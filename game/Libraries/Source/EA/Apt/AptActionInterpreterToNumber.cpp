@@ -183,7 +183,8 @@ struct Rva008A1110Value : public Rva00899560Value
 class Rva008D29A0;
 class Rva008D2A10;
 extern Rva008D29A0 *g_rva008D29A0;
-extern Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 
 static __forceinline AptValue *makeFloat(float value)
 {

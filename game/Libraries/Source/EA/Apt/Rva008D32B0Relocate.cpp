@@ -49,7 +49,8 @@ struct Rva008D32B0Pool {
 };
 // Chain head at 0x013387D0; defined in game/GameEngine/Source/Common/Rva008D2A10Link.cpp
 class Rva008D2A10;
-extern Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 // Retail 0x01337810 is ?g_rva01337810GcRoots@@3PAURva00899560Pool@@A (data_rows.csv,
 // Apt/Apt.cpp); g_rva8CD130IdleHook was only a pin.
 struct Rva00899560Pool;

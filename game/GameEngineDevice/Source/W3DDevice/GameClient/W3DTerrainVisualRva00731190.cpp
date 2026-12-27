@@ -191,7 +191,8 @@ private:
 	UnsignedInt m_runtimeFlags;
 };
 struct MapObjectList { MapObject *m_head; };
-extern MapObjectList *BfmeTheMapObjectListHolder;
+extern "C" MapObjectList *__identifier("?BfmeTheMapObjectListHolder@@3PAVBfmeMapObjectListHolder@@A");
+#define BfmeTheMapObjectListHolder __identifier("?BfmeTheMapObjectListHolder@@3PAVBfmeMapObjectListHolder@@A")
 
 class DataChunkInput
 {

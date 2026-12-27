@@ -106,7 +106,8 @@ class BfmeWideForwardC
 public:
 	BfmeWideResult bfmeForwardWideC(Int, Real, Int, Int, Int);
 };
-extern BfmeWideForwardC *ThePartitionManager;
+extern "C" BfmeWideForwardC *__identifier("?ThePartitionManager@@3PAVPartitionManager@@A");
+#define ThePartitionManager __identifier("?ThePartitionManager@@3PAVPartitionManager@@A")
 
 struct FindPositionOptions
 {

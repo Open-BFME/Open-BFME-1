@@ -72,7 +72,8 @@ public:
 };
 #undef GAMESPY_SLOT
 
-extern GameSpyInfo *TheGameSpyInfo;
+extern "C" GameSpyInfo *__identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A");
+#define TheGameSpyInfo __identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A")
 
 struct Rva00579160Manager;
 extern "C" Rva00579160Manager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");

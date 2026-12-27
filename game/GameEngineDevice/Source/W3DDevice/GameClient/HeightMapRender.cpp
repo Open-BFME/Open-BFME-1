@@ -295,7 +295,8 @@ public:
 	virtual bool slot28();
 };
 
-extern struct GlobalData *TheWritableGlobalData;
+extern "C" struct GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern bool g_Va012F800C;
 extern bool HighlightRendering;
 extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
@@ -355,7 +356,8 @@ public:
 	void rva006D3480(RenderInfoClass &rinfo);
 };
 
-extern HeightMapRenderObjClass *TheTerrainRenderObject;
+extern "C" HeightMapRenderObjClass *__identifier("?TheTerrainRenderObject@@3PAVBaseHeightMapRenderObjClass@@A");
+#define TheTerrainRenderObject __identifier("?TheTerrainRenderObject@@3PAVBaseHeightMapRenderObjClass@@A")
 
 void HeightMapRenderObjClass::rva006D3480(RenderInfoClass &rinfo)
 {

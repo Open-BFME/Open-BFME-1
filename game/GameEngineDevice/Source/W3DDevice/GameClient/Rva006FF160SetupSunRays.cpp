@@ -88,7 +88,8 @@ struct Rva006C9270GlobalData
 	bool m_xdbc;
 };
 
-extern Rva006C9270GlobalData *TheWritableGlobalData;
+extern "C" Rva006C9270GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 bool Flag0133F42F;
 
 class Rva009EB7A0RefOwner

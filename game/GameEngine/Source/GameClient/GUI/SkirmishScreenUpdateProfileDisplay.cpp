@@ -98,7 +98,8 @@ class GameInfo {
 public:
   GameSlot *getSlot(int);
 };
-extern GameInfo *TheSkirmishGameInfo;
+extern "C" GameInfo *__identifier("?TheSkirmishGameInfo@@3PAVSkirmishGameInfo@@A");
+#define TheSkirmishGameInfo __identifier("?TheSkirmishGameInfo@@3PAVSkirmishGameInfo@@A")
 class PlayerTemplate {
 public:
   char field00[8];

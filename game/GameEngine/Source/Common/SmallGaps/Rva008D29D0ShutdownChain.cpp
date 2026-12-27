@@ -12,7 +12,8 @@ struct Rva008D29D0Node {
 // Rva008D2A10Link.cpp); spell the reference with its defining type so it
 // resolves to ?g_rva008D2A10@@3PAVRva008D2A10@@A.
 class Rva008D2A10;
-extern Rva008D2A10* g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 void shutdownChain008D29D0()
 {
 	while (g_rva008D2A10) {

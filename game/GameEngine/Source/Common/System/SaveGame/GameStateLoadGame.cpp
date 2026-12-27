@@ -321,9 +321,11 @@ extern GameLogic *TheGameLogic;
 extern GameStateMap *TheGameStateMap;
 extern GameEngine *TheGameEngine;
 extern GhostObjectManager *TheGhostObjectManager;
-extern PartitionManager *TheShroudManager;
+extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
 extern AI *TheAI;
-extern BfmeDisplay *TheDisplay;
+extern "C" BfmeDisplay *__identifier("?TheDisplay@@3PAVDisplay@@A");
+#define TheDisplay __identifier("?TheDisplay@@3PAVDisplay@@A")
 extern VideoPlayerInterface *TheVideoPlayer;
 extern AudioManager *TheAudio;
 extern Watchdog *Watchdog0040F780;

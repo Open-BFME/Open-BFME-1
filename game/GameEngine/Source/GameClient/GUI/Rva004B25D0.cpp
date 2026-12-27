@@ -38,7 +38,8 @@ inline void set004B25D0(UnicodeString& a, const UnicodeString& b) {
 
 class Object;
 class GameLogic { public: Object *findObjectByID(int); };
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 class BfmeHostERH { public: int bfmeGoERH(); };
 class Overridable { public: virtual ~Overridable(); Overridable *m_nextOverride;
     const Overridable *getFinalOverride() const { if (m_nextOverride) return m_nextOverride->getFinalOverride(); return this; } };

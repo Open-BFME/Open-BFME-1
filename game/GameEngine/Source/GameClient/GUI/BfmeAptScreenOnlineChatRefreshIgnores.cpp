@@ -60,7 +60,8 @@ class GameSpyInfo : public SlotRunB<55>
 public:
 	virtual IgnoreMap *slot130() = 0;
 };
-extern GameSpyInfo *TheGameSpyInfo;
+extern "C" GameSpyInfo *__identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A");
+#define TheGameSpyInfo __identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A")
 
 class GameWindowManager : public SlotRun<47>
 {

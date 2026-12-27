@@ -326,7 +326,8 @@ public:
 	const ThingTemplate *findTemplate(const AsciiString *name) { return findTemplate(*name); }
 };
 
-extern BfmeThingFactory *TheThingFactory;
+extern "C" BfmeThingFactory *__identifier("?TheThingFactory@@3PAVThingFactory@@A");
+#define TheThingFactory __identifier("?TheThingFactory@@3PAVThingFactory@@A")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ObjectTypes.h
 class ObjectTypes

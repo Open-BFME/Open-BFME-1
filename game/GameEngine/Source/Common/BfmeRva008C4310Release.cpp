@@ -30,7 +30,8 @@ struct BfmePickWorld1284
 	BfmeObj4310 *m_bfmeCurrent;				// +0x126c
 };
 
-extern BfmeTracker4310 *g_bfmeTracker4310;			// retail 0x013377F8
+extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
+#define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")			// retail 0x013377F8
 extern BfmePickWorld1284 *g_bfmeHolderBU;			// retail 0x013377D8
 
 class BfmeNodeEA;

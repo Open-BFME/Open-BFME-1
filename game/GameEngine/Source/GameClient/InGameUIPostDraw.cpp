@@ -259,13 +259,15 @@ public:
 
 extern Display *TheDisplay;
 extern View *TheTacticalView;
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 extern GameTextInterface *TheGameText;
 extern ScriptEngine *TheScriptEngine;
 class GlobalLanguage;
 extern GlobalLanguage *TheGlobalLanguageData;	// retail 0x012F1484 (data_rows.csv)
 extern FontLibrary *TheFontLibrary;
-extern LookAtTranslator *g_bfmeSingletonVVD;
+extern "C" LookAtTranslator *__identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A");
+#define g_bfmeSingletonVVD __identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A")
 
 // Retail .data 0x012B54BC holds cdcc4c3e (0.2f, one logic frame in seconds at
 // BFME's five frames a second); postDraw +0x7A8 is its only reference.

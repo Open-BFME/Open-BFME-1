@@ -333,7 +333,8 @@ struct GlobalData
 	bool m_bfmeA77;
 	float m_bfmeA78;
 };
-extern GlobalData *TheWritableGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 struct SHADOW_DECAL_VERTEX
 {

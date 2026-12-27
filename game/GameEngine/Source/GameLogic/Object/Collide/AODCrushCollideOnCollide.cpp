@@ -82,7 +82,8 @@ public:
     unsigned char m_unmodelled00[0x3c];
     unsigned m_frame;
 };
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 struct Rva00215E50Physics
 {

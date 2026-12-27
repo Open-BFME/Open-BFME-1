@@ -18,7 +18,8 @@ public:
 
 
 class AssetRegistry;
-extern AssetRegistry *g_theAssetRegistry;
+extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
+#define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")
 
 void Rva009EB940Receiver::bump()
 {

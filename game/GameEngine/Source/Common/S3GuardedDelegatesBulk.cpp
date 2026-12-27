@@ -462,7 +462,8 @@ public:
 };
 class AssetManagerImpl;
 class AssetRegistry;
-extern AssetRegistry *g_theAssetRegistry;				// 0x134faac
+extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
+#define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")				// 0x134faac
 class Gen_009EBB60Target
 {
 public:

@@ -266,7 +266,8 @@ public:
 extern TerrainTracksRenderObjClassSystem *TheTerrainTracksRenderObjClassSystem;
 
 struct BfmeGlobalData { char m_pad[0x218]; int m_timeOfDay; int m_21C; bool m_220; };
-extern BfmeGlobalData *TheWritableGlobalData;
+extern "C" BfmeGlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 class Overridable
 {

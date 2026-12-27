@@ -236,7 +236,8 @@ public:
 	Real m_gravity;
 };
 
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 extern GlobalData *TheWritableGlobalData;
 
 // getCollapseHeight() (0x002AE680) runs on the module at object+0x00.

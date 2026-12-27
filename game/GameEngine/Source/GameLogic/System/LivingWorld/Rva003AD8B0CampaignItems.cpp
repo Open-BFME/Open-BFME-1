@@ -54,7 +54,8 @@ public:
 
 extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
 #define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
-extern BfmeLivingWorldCampaignManager *TheLivingWorldCampaignManager;
+extern "C" BfmeLivingWorldCampaignManager *__identifier("?TheLivingWorldCampaignManager@@3PAVLivingWorldCampaignManager@@A");
+#define TheLivingWorldCampaignManager __identifier("?TheLivingWorldCampaignManager@@3PAVLivingWorldCampaignManager@@A")
 
 class Glo012F1024Item
 {

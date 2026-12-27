@@ -111,7 +111,8 @@ public:
     int contains008956C0(RefHandle008956C0 candidate);
 };
 class BfmeTracker4310;
-extern BfmeTracker4310 *g_bfmeTracker4310;
+extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
+#define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
 
 class Rva00893030Manager
 {

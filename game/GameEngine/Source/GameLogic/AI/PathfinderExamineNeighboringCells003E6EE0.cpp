@@ -95,7 +95,8 @@ typedef Int (Rva003E6EE0Call::*Rva0026F940)();
 // Retail compiled bfmeStepE0930 with the lookup body visible.
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "../../Common/Thing/GameLogicObjectLookup.h"
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 class TerrainLogic
 {

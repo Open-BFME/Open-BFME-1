@@ -388,7 +388,8 @@ public:
 };
 extern TerrainLogic *TheTerrainLogic;
 class GameLogic;
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 class AI;
 extern AI *TheAI;
 extern const float BfmeZeroRange;

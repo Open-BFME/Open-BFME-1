@@ -35,7 +35,8 @@ struct GlobalData
 	char m_padding[0x40];
 	int m_use3WayTerrainBlends;
 };
-extern GlobalData *TheWritableGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 class GameEngine
 {

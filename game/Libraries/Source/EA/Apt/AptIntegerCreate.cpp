@@ -44,7 +44,8 @@ struct Rva00899560Pool
 // defining type.  AptBoolean and the Rva008D2A30 chain use the distinct
 // 0x013387D4 head.
 class Rva008D2A10;
-extern Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 // Retail RVA 0x008A11EE and 0x008A124E load VA 0x01337810,
 // the verified canonical GC-root pointer owned by Apt.cpp.
 extern Rva00899560Pool *g_rva01337810GcRoots;

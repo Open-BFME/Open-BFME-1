@@ -87,7 +87,8 @@ public:
 
 class AssetManagerImpl;
 class AssetRegistry;
-extern AssetRegistry *g_theAssetRegistry;
+extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
+#define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")
 extern void __cdecl Rva00DEFBE0ThreadProc(void *);
 
 typedef std::hash_map<int, Gen_t_009f1470_p12cd> GenHashMap1470;

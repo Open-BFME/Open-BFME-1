@@ -221,7 +221,8 @@ class View;
 extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
 #define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern GameClient *TheGameClient;
-extern BfmeGameLogicPause *TheGameLogic;
+extern "C" BfmeGameLogicPause *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 extern ScriptEngine *TheScriptEngine;
 extern View *TheTacticalView;
 extern TerrainTracksRenderObjClassSystem *TheTerrainTracksRenderObjClassSystem;

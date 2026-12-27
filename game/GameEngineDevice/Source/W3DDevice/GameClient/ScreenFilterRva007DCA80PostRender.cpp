@@ -123,7 +123,8 @@ struct GlobalData
 	char pad[0xdbd];
 	bool active;
 };
-extern GlobalData *TheWritableGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 extern Real GridFrameScale;
 extern Real g_Va013073B8;	// phase of the glow pulse, 0 to 13

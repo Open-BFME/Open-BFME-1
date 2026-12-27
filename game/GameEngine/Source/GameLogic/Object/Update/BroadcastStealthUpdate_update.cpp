@@ -213,7 +213,8 @@ public:
 	BfmeWideResult bfmeForwardWideC(int, int, int, int, int);
 };
 
-extern BfmeWideForwardC *ThePartitionManager;
+extern "C" BfmeWideForwardC *__identifier("?ThePartitionManager@@3PAVPartitionManager@@A");
+#define ThePartitionManager __identifier("?ThePartitionManager@@3PAVPartitionManager@@A")
 
 class ObjectModule
 {

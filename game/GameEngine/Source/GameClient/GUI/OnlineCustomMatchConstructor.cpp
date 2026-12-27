@@ -116,7 +116,8 @@ public:
 	virtual void s08();
 };
 
-extern GameSpyInfo *TheGameSpyInfo;
+extern "C" GameSpyInfo *__identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A");
+#define TheGameSpyInfo __identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A")
 
 class __multiple_inheritance FunctorTarget;
 typedef void ( FunctorTarget::*FunctorMethod )( void );

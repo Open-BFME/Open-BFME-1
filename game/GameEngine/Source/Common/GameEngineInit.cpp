@@ -277,7 +277,8 @@ extern LightPointSystem *TheLightPointSystem;
 extern ExperienceLevelSystem *TheExperienceLevelSystem;
 extern "C" class WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
 #define Rva00579160TheManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
-extern struct RetailLivingWorldManager *TheLivingWorldManager;
+extern "C" struct RetailLivingWorldManager *__identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A");
+#define TheLivingWorldManager __identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
 extern GameClient *TheGameClient;
 extern AI *TheAI;
 extern AerialPathfinder *TheAerialPathfinder;
@@ -297,7 +298,8 @@ extern Radar *TheRadar;
 extern VictoryConditionsInterface *TheVictoryConditions;
 extern MetaMap *TheMetaMap;
 extern HouseColorSystem *TheHouseColorSystem;
-extern class BfmeLivingWorldCampaignManager *TheLivingWorldCampaignManager;
+extern "C" class BfmeLivingWorldCampaignManager *__identifier("?TheLivingWorldCampaignManager@@3PAVLivingWorldCampaignManager@@A");
+#define TheLivingWorldCampaignManager __identifier("?TheLivingWorldCampaignManager@@3PAVLivingWorldCampaignManager@@A")
 extern VictorySystem *TheVictorySystem;
 extern ActionManager *TheActionManager;
 extern GameStateMap *TheGameStateMap;

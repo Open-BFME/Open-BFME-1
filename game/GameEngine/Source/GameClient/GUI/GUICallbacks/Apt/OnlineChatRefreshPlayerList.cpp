@@ -196,7 +196,8 @@ public:
 
 class GameSpyInfo;
 class GameSpyConfig;
-extern GameSpyInfo *TheGameSpyInfo;
+extern "C" GameSpyInfo *__identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A");
+#define TheGameSpyInfo __identifier("?TheGameSpyInfo@@3PAVGameSpyInfoInterface@@A")
 extern GameSpyConfigInterface *TheGameSpyConfig;
 extern GameWindowManager *TheWindowManager;
 extern Color GameSpyColor[];

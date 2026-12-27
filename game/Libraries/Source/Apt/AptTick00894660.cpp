@@ -24,7 +24,8 @@ extern unsigned char g_rva0133780C;
 extern "C" int __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A");
 #define g_stack01338748 __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")
 class BfmeTracker4310 { public: void rva00896710(); };
-extern BfmeTracker4310 *g_bfmeTracker4310;
+extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
+#define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
 struct Rva00899560Pool;
 // Retail 0x01337810 is ?g_rva01337810GcRoots@@3PAURva00899560Pool@@A (data_rows.csv,
 // Apt/Apt.cpp); g_rva8CD130IdleHook was only a pin.

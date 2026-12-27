@@ -243,10 +243,13 @@ struct GlobalData {
 };
 extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
 #define ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
-extern GlobalData *TheWritableGlobalData;
-extern CampaignManager *TheLivingWorldLogic;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
+extern "C" CampaignManager *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define TheLivingWorldLogic __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 extern GameLogic *TheGameLogic;
-extern BfmeThingFactory *TheThingFactory;
+extern "C" BfmeThingFactory *__identifier("?TheThingFactory@@3PAVThingFactory@@A");
+#define TheThingFactory __identifier("?TheThingFactory@@3PAVThingFactory@@A")
 extern "C" WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
 #define g_theWindowManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern GameTextInterface *TheGameText;

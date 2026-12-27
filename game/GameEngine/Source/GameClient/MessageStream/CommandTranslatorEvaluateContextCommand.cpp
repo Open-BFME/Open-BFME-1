@@ -344,7 +344,8 @@ class ActionManager;
 extern ActionManager* TheActionManager;
 extern Keyboard* TheKeyboard;
 extern TerrainLogic* TheTerrainLogic;
-extern PartitionManager* TheShroudManager;
+extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
 class AI { public: char pad00[0xc]; Pathfinder* m_pathfinder; Pathfinder* getPathfinder() const { return m_pathfinder; } };
 extern AI* TheAI;
 extern BfmeThingND* TheUpgradeCenter;

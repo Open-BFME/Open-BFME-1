@@ -121,7 +121,8 @@ extern "C" BfmeRegistryKind1 *__identifier("?g_rva01337810GcRoots@@3PAURva008995
 #define g_bfmeRegistryVNF __identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A")
 extern "C" Rva008A9B00 *__identifier("?g_rva01338478NodeHead@@3PAURva008C3B60Node@@A");
 #define g_rva008C3B60Free __identifier("?g_rva01338478NodeHead@@3PAURva008C3B60Node@@A")
-extern Rva8CD130Value *g_bfmeFallbackDB;
+extern "C" Rva8CD130Value *__identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A");
+#define g_bfmeFallbackDB __identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A")
 class Rva008B2EA0Node { public: void append(void *); };
 
 // ?rva8CDE50Continue@@YAXPAVRva8CEE00State@@PAURva8CEE00Cursor@@@Z

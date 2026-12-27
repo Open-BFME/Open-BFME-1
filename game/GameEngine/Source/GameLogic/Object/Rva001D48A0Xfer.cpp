@@ -184,7 +184,8 @@ extern Radar *TheRadar;
 extern void *TheAI;
 // Retail 0x012EF4CC: use the existing data owner; retain the local pointee view.
 extern class TerrainLogic *TheTerrainLogic;
-extern NameKeyGenerator *g_theNameKeyGenerator;
+extern "C" NameKeyGenerator *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");
+#define g_theNameKeyGenerator __identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A")
 
 __forceinline void rva001D48A0SetID(void *owner, unsigned int id)
 {

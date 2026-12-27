@@ -469,7 +469,8 @@ struct BfmeThing78F
 	void *reg25C( void );							///< 0x002678F0, on the disguise module
 };
 
-extern LookAtTranslator *g_bfmeSingletonVVD;		///< retail 0x012F4C84
+extern "C" LookAtTranslator *__identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A");
+#define g_bfmeSingletonVVD __identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A")		///< retail 0x012F4C84
 struct Gen_005B53D0
 {
 	UnsignedByte bfmeExpired( void );				///< 0x005B53D0, on g_bfmeSingletonVVD
@@ -504,7 +505,8 @@ struct BfmeHintMouseTooltipView
 
 extern "C" Rva002EE330PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
 #define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
-extern PartitionManager *TheShroudManager;				///< retail 0x012ED5BC
+extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")				///< retail 0x012ED5BC
 
 // ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z
 void InGameUI::createMouseoverHint( const GameMessage *msg )

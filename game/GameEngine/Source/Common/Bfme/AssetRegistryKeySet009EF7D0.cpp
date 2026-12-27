@@ -147,7 +147,8 @@ Rva009F2140AssetSetGroup AssetManagerImpl::Collect_Keys_009EF7D0()
 }
 
 class AssetRegistry;
-extern AssetRegistry *g_theAssetRegistry;
+extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
+#define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")
 
 // ?Rva009EC050@@YA?AURva009F2140AssetSetGroup@@XZ
 Rva009F2140AssetSetGroup Rva009EC050()

@@ -34,7 +34,8 @@ struct Rva00899560Pool
 
 // Free list head of the pooled integers.
 class Rva008D2A10;
-extern Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 extern "C" Rva00899560Pool *__identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A");
 #define g_rva8CD130IdleHook __identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A")
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);

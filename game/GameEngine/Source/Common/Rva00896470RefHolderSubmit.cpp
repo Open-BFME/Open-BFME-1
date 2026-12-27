@@ -110,7 +110,8 @@ class Gen_uw_00893e70
 {
 };
 
-extern BfmeTracker4310 *g_bfmeTracker4310;
+extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
+#define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
 extern int g_bfme1017I;
 Gen_uw_00893e70 *g_rva013377F0 = 0;
 

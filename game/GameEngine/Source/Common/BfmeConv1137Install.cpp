@@ -288,7 +288,8 @@ class Rva006E1BD0 { public: static int s_value; };
 struct RetailGlobalWeatherSystem { char before_0c[0xC]; int m_textureChoice; };
 extern RetailGlobalWeatherSystem *TheGlobalWeatherSystem;
 class GameLogic { public: char before_3c[0x3C]; int m_frame; };
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 #define SLOTS4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 class GameClient
 {

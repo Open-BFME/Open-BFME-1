@@ -104,7 +104,8 @@ public:
 	LivingWorldLogicSub *m_sub;
 };
 
-extern CampaignObject *TheLivingWorldLogic;
+extern "C" CampaignObject *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define TheLivingWorldLogic __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 class BfmeLivingWorldManager
 {

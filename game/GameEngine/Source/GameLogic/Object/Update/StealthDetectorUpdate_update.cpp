@@ -367,7 +367,8 @@ virtual void slot0c();
 virtual void __cdecl message(UnicodeString,...);
 
 };
-extern InGameUI *TheInGameUI;
+extern "C" InGameUI *__identifier("?TheInGameUI@@3PAVInGameUI@@A");
+#define TheInGameUI __identifier("?TheInGameUI@@3PAVInGameUI@@A")
 
 // ?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z, ?attachToDrawable@ParticleSystem@@QAEXPBVDrawable@@@Z
 // and ?attachToObject@ParticleSystem@@QAEXPBVObject@@@Z are matched retail bodies.

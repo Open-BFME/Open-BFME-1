@@ -94,7 +94,8 @@ struct Rva00899560Pool
 // (see game/GameEngine/Source/Common/Rva008D2A10Link.cpp); it has no header,
 // so forward-declare it and spell the reference with its defining type.
 class Rva008D2A10;
-extern Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
 

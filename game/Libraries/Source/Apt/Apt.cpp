@@ -273,7 +273,8 @@ private:
 	int m_fields[6];
 };
 class BfmeTracker4310;
-extern BfmeTracker4310 *g_bfmeTracker4310;
+extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
+#define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
 
 class Rva00892640Item
 {

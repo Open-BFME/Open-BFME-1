@@ -10,7 +10,8 @@
 
 
 // DIR32: TheNameKeyGenerator
-extern NameKeyGenerator *g_theNameKeyGenerator;
+extern "C" NameKeyGenerator *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");
+#define g_theNameKeyGenerator __identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A")
 // empty string literal for null AsciiString data
 
 

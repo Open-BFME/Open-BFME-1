@@ -6,7 +6,8 @@ public:
 	void bfmeDoKA();
 };
 
-extern BfmeItemKA **g_bfmeBegKA;
+extern "C" BfmeItemKA **__identifier("?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A");
+#define g_bfmeBegKA __identifier("?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A")
 BfmeItemKA **g_bfmeEndKA = 0;
 
 void bfmeGoKA(void)

@@ -63,7 +63,8 @@ struct Rva008A1940Holder
 };
 // VA 0x013377D8 is the one pointer defined as g_bfmeHolderBU with another class.
 #pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAURva008A1940Holder@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
-extern Rva008A1940Holder *g_bfmeHolderBU;
+extern "C" Rva008A1940Holder *__identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A");
+#define g_bfmeHolderBU __identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
 
 extern AptValue *g_bfmeFallbackDB;
 

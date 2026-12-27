@@ -71,7 +71,8 @@ extern ControlBar *TheControlBar;
 // ctor/dtor store the singleton at 0x012F4C64; 0x012F4C84 is BfmeOwnVVD
 // (g_bfmeSingletonVVD, written by ??0BfmeOwnVVD). Type stays LookAtTranslator*
 // so resetModes keeps its existing pin.
-extern LookAtTranslator *g_bfmeSingletonVVD;	///< retail 0x012F4C84
+extern "C" LookAtTranslator *__identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A");
+#define g_bfmeSingletonVVD __identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A")	///< retail 0x012F4C84
 
 class ScriptActions
 {

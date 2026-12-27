@@ -152,7 +152,8 @@ struct Rva008D0F10Context {
     int m_unknown0C;
     Rva8CD130Value *m_global;
 };
-extern Rva8CD130Value *g_bfmeFallbackDB;
+extern "C" Rva8CD130Value *__identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A");
+#define g_bfmeFallbackDB __identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A")
 class Rva89ACB0Holder;
 extern Rva89ACB0Holder *g_Va013379C0;
 int bfmeCompareVSC(const char *, const char *);

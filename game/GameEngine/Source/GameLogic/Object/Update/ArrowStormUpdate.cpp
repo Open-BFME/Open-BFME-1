@@ -72,7 +72,8 @@ private:
 	ObjectPtrHash m_objHash;
 };
 
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 class TerrainLogic
 {

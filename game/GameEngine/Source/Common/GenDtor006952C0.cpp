@@ -39,7 +39,8 @@ class BfmeItemKA
 {
 };
 
-extern BfmeItemKA **g_bfmeBegKA;
+extern "C" BfmeItemKA **__identifier("?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A");
+#define g_bfmeBegKA __identifier("?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A")
 extern BfmeItemKA **g_bfmeEndKA;
 
 extern "C" __declspec(dllimport) void *memmove(

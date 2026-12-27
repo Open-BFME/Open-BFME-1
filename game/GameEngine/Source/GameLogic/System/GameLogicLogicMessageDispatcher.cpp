@@ -114,8 +114,10 @@ static int thePlanSubjectCount;
 // Dispatch397540Calls names callees by address only: each member is an
 // abi-view pin on the body at that RVA, not an identity claim.
 class CampaignManager;
-extern CampaignManager *TheLivingWorldLogic;
-extern LookAtTranslator *g_bfmeSingletonVVD;
+extern "C" CampaignManager *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define TheLivingWorldLogic __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
+extern "C" LookAtTranslator *__identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A");
+#define g_bfmeSingletonVVD __identifier("?g_bfmeSingletonVVD@@3PAVBfmeOwnVVD@@A")
 class Rva00150D80Group { public: void dispatch(void*,int,void*); };
 class BfmeMgr2B0 { public: void forwardVal(void*); }; // 0x003838E0
 class Rva00027D6DMoney { public: void unidentified_00027d6d(unsigned,bool); };

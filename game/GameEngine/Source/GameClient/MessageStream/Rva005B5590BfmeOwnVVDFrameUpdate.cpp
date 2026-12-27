@@ -68,7 +68,8 @@ struct GlobalData
 	unsigned char m_padc0d[0xcc8 - 0xc0d];
 	float m_keyboardCameraRotateSpeed;	// +0xCC8
 };
-extern GlobalData *TheWritableGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 class GameMessage
 {

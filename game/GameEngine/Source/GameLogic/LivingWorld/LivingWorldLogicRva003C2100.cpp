@@ -70,7 +70,8 @@ public:
 	void rva003838A0(const AsciiString &name, int index, const Coord2D *position, bool autoSummon);
 };
 
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 struct Rva003BFB80String;
 

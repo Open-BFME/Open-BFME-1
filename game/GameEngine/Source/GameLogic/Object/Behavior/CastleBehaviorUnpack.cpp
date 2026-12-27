@@ -231,7 +231,8 @@ public:
 	}
 };
 extern TerrainLogic *TheTerrainLogic;
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *check, const char *format, ...);

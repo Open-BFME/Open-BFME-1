@@ -88,7 +88,8 @@ public:
 	unsigned char m_pad00[0x3c];
 	UnsignedInt m_frame;
 };
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 class AttributeModifierDefinitionStore
 {

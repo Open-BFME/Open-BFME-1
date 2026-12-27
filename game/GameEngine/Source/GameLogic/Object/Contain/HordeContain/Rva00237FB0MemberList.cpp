@@ -49,7 +49,8 @@ public:
 	unsigned char m_head[ 0xb0 ];
 	ObjectPtrHash m_objHash;
 };
-extern GameLogic *TheBfmeGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheBfmeGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 
 template <int N> class SlotRun : public SlotRun<N - 1>
 {

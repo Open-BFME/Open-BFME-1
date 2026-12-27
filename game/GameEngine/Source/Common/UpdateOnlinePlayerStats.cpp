@@ -203,7 +203,8 @@ virtual bool isPlayerDefeated(int);
 };extern VictoryConditionsInterface*TheVictoryConditions;
 static const unsigned LOGIC_FRAMES_PER_SECOND = 5;
 struct GameLogic {unsigned getFrame()const{return frame;}char prefix[0x3c];unsigned frame;char gap40[0x2c];bool sawCRCMismatch;char gap6D[0x290-0x6d];int rva290;};
-extern GameLogic*TheGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 class Display {public:
 virtual void slot0();
 virtual void slot1();

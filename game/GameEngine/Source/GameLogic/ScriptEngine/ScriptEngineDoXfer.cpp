@@ -83,7 +83,8 @@ struct GameLogic {
 		return (*it).second;
 	}
 };
-extern GameLogic *TheGameLogic;
+extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
 class MidVirtualSlot90Receiver;
 Xfer &Rva0010C3C0(MidVirtualSlot90Receiver *, void *);
 void Rva0010BDE0(MidVirtualSlot90Receiver *, void *);

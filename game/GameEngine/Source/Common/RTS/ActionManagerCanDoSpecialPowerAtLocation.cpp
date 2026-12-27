@@ -336,7 +336,8 @@ public:
   CellShroudStatus getShroudStatusForPlayer(int, const Coord3D *) const;
 };
 extern PartitionManager *ThePartitionManager;
-extern PartitionManager *TheShroudManager;
+extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
 struct LocCoord : Coord3D {
   LocCoord(const Coord3D &p) {
     x = p.x;

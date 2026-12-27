@@ -112,8 +112,10 @@ public:
 	virtual unsigned height();     // +0x30
 };
 
-extern BfmeGameLogic *TheGameLogic;
-extern CampaignObject *TheLivingWorldLogic;
+extern "C" BfmeGameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
+#define TheGameLogic __identifier("?TheGameLogic@@3PAVGameLogic@@A")
+extern "C" CampaignObject *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define TheLivingWorldLogic __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 extern "C" BfmeGlobal012F706C *__identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A");
 #define TheBfmeGlobal012F706C __identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
 extern "C" GenFallback *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
@@ -121,8 +123,10 @@ extern "C" GenFallback *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A"
 extern Mouse *TheMouse;
 extern "C" BfmeStateDF *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
 #define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
-extern BfmeDisplay *TheDisplay;
-extern BfmeShell *TheShell;
+extern "C" BfmeDisplay *__identifier("?TheDisplay@@3PAVDisplay@@A");
+#define TheDisplay __identifier("?TheDisplay@@3PAVDisplay@@A")
+extern "C" BfmeShell *__identifier("?TheShell@@3PAVShell@@A");
+#define TheShell __identifier("?TheShell@@3PAVShell@@A")
 
 #define LIVING_WORLD_ALLOWED() (((Rva003BDEC0 *)TheLivingWorldLogic)->allowed() && !TheBfmeGlobal012F706C->m_locked)
 

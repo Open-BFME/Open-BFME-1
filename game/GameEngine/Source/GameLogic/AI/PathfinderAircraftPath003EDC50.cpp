@@ -255,7 +255,8 @@ struct GlobalData
 };
 
 extern AI *TheAI;
-extern GlobalData *TheWritableGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 // Zero Hour's Coord2D arithmetic, inlined by retail.
 struct Vector2D : public Coord2D
