@@ -2,6 +2,7 @@
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
+#include <memory>
 #define private public
 #include <hash_map>
 #undef private

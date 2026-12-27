@@ -5,6 +5,7 @@
 // cl: /O2 /Ob0 /EHsc /MD /D_STLP_USE_STATIC_LIB
 // stlport
 
+#include <memory>
 #define private public
 #include <locale>
 #undef private

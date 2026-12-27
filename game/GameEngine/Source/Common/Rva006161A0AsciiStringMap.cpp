@@ -8,6 +8,7 @@
 // The retail caller consumes the hashtable node returned by _M_find rather
 // than materializing STLport's two-pointer const_iterator.  This access is
 // confined to this TU and uses the vendor implementation's real layout.
+#include <memory>
 #define private public
 #include <hash_map>
 #undef private

@@ -85,6 +85,7 @@ class RecorderClass
 {
 public:
 	Bool isMultiplayer(void);
+	void cleanUpReplayFile(void);
 
 private:
 	char m_slice_padA[0x18];			// retail this+0x00 .. +0x17, untouched
@@ -92,6 +93,12 @@ private:
 	char m_slice_padB[0x20 - 0x1C];			// this+0x1C, untouched
 	GameInfo m_gameInfo;				// this+0x20
 };
+
+// Retail 0x00097350 is empty: the reference copies replays only in a debug build.
+// ?cleanUpReplayFile@RecorderClass@@QAEXXZ
+void RecorderClass::cleanUpReplayFile( void )
+{
+}
 
 Bool RecorderClass::isMultiplayer( void )
 {

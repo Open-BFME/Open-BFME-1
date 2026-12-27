@@ -3057,12 +3057,6 @@ public:
 	void bfmeReleaseZM(void);
 };
 
-class BfmeSceneVectorElement
-{
-public:
-	static void __cdecl operator delete[](void *value);
-};
-
 class BfmeReleaseNode
 {
 public:
@@ -3293,7 +3287,7 @@ void Pathfinder::reset( void )
 	}
 	void *mapStorage = *reinterpret_cast<void **>(base + 0x10);
 	*reinterpret_cast<void **>(base + 0xc) = 0;
-	BfmeSceneVectorElement::operator delete[](mapStorage);
+	::operator delete[](mapStorage);
 	state[4] = 0;
 
 	state[8] = 0;

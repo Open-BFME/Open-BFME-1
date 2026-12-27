@@ -60,8 +60,11 @@ class __node_alloc
 	friend class vector;
 	static void *_M_allocate(unsigned int bytes);
 
+private:
+	static void _M_deallocate(void *p, unsigned int bytes);
+
 public:
-	static void _M_deallocate(void *address, unsigned int bytes);
+	static __forceinline void deallocate(void *p, unsigned int bytes) { _M_deallocate(p, bytes); }
 };
 template <class Type, class Allocator>
 class vector
@@ -78,7 +81,7 @@ protected:
 			if (bytes > 128)
 				::operator delete(start);
 			else
-				__node_alloc<true, 0>::_M_deallocate(start, bytes);
+				__node_alloc<true, 0>::deallocate(start, bytes);
 		}
 	}
 

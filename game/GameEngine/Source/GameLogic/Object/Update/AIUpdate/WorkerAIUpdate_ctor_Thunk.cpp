@@ -114,7 +114,7 @@ extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(void *allocator = (void *)&Rva01336E50EmptyString, int zero = 0);
+	AudioEventRTS(const AsciiString &eventName = Rva01336E50EmptyString, int timeOfDay = 0);
 	virtual ~AudioEventRTS();
 	AudioEventRTS &operator=(const AudioEventRTS &right);
 

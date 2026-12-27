@@ -1,6 +1,7 @@
 // cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 
+#include <memory>
 #define private public
 #include <map>
 #undef private
@@ -189,7 +190,7 @@ void BfmeSubBDB::bfmeDoBDB(void *what, int flag)
 		_STL::_Rb_global<bool>::_Rebalance_for_erase(node,
 			header->_M_parent, header->_M_left, header->_M_right);
 	if (erased)
-		_STL::__node_alloc<true, 0>::_M_deallocate(erased, 0x1c);
+		_STL::__node_alloc<true, 0>::deallocate(erased, 0x1c);
 	--tree->nodeCount;
 }
 

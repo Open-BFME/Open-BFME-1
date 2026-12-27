@@ -291,7 +291,7 @@ public:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(void *allocator, Int extra);
+	AudioEventRTS(const AsciiString &eventName, Int timeOfDay);
 	AudioEventRTS(const AudioEventRTS &other);
 	AudioEventRTS &operator=(const AudioEventRTS &other);
 	~AudioEventRTS();
@@ -444,7 +444,7 @@ void StealthUpdate::changeVisualDisguise()
 			successfulReveal = 1;
 
 		{
-			AudioEventRTS sound((void *)&Rva01336E50EmptyString, 0);
+			AudioEventRTS sound(Rva01336E50EmptyString, 0);
 			if (successfulReveal)
 			{
 				BFMERetailAsciiString eventName("DisguiseRevealedSuccess");

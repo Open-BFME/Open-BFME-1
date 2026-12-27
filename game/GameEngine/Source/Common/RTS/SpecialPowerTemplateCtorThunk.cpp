@@ -13,7 +13,7 @@ private:
 	unsigned char m_data[0x6c];
 
 public:
-	AudioEventRTS(void *allocator = (void *)&Rva01336E50EmptyString, int zero = 0);
+	AudioEventRTS(const AsciiString &eventName = Rva01336E50EmptyString, int timeOfDay = 0);
 	virtual ~AudioEventRTS();
 };
 

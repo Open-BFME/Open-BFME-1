@@ -71,7 +71,7 @@ extern "C" int __identifier("?TheEmptyString@AsciiString@@2V1@A");
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(void *event = &g_bfmeDefaultBG, int value = 0);
+	AudioEventRTS(const AsciiString &eventName = *(const AsciiString *)&g_bfmeDefaultBG, int timeOfDay = 0);
 	virtual ~AudioEventRTS();
 
 private:

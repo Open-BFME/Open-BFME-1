@@ -7,9 +7,13 @@ enum RecorderModeType { RECORDER_MODE_RECORD = 0, RECORDER_MODE_PLAYBACK = 1, RE
 
 template <class T> class StringBase
 {
+	friend class AsciiString;
+	friend class UnicodeString;
 protected:
 	StringBase() {}
+private:
 	StringBase(const StringBase &other);
+protected:
 	T *m_data;
 };
 

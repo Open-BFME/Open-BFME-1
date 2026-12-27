@@ -3,8 +3,12 @@
 template <typename Character>
 class StringBase
 {
-public:
+	friend class AsciiString;
+	friend class UnicodeString;
+	friend class LANPlayerUnicodeString;
+private:
 	StringBase(const StringBase &other);
+public:
 	~StringBase(void);
 
 private:

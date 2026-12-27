@@ -10,6 +10,7 @@
 
 #include "Lib/BaseType.h"
 #define _STLP_NO_EXCEPTIONS 1
+#include <memory>
 #define private public
 #include <map>
 #include <hash_map>

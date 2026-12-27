@@ -13,9 +13,15 @@ typedef unsigned char Bool;
 template <typename T>
 class StringBase
 {
+	friend class AsciiString;
+	friend class UnicodeString;
+	friend class MapDisplayNameTail;
+	friend class MapDescriptionTail;
 public:
 	StringBase() : m_data(0) {}
+private:
 	StringBase(const StringBase &other);
+public:
 
 private:
 	struct Data

@@ -61,8 +61,11 @@ __forceinline Type *uninitialized_fill_n( Type *result, unsigned int count,
 template <bool Threads, int Instance>
 class __node_alloc
 {
+private:
+	static void _M_deallocate(void *p, unsigned int bytes);
+
 public:
-	static void _M_deallocate( void *address, unsigned int bytes );
+	static __forceinline void deallocate(void *p, unsigned int bytes) { _M_deallocate(p, bytes); }
 };
 
 template <class Type, class Allocator>
@@ -80,7 +83,7 @@ protected:
 			if ( bytes > 128 )
 				::operator delete( start );
 			else
-				__node_alloc<true, 0>::_M_deallocate( start, bytes );
+				__node_alloc<true, 0>::deallocate( start, bytes );
 		}
 	}
 

@@ -5,14 +5,19 @@ class File {};
 namespace _STL {
 template <class T> class char_traits {};
 template <class T> class allocator {};
-template <bool threads, int instance> class __node_alloc { public: static void _M_deallocate(void *, unsigned int); };
+template <bool threads, int instance> class __node_alloc {
+private:
+	static void _M_deallocate(void *p, unsigned int bytes);
+
+public:
+	static __forceinline void deallocate(void *p, unsigned int bytes) { _M_deallocate(p, bytes); }};
 template <class C, class T, class A> class basic_string {
 public:
 	~basic_string() {
 		unsigned int bytes = (unsigned int)(m_storageEnd - m_start) * sizeof(C);
 		if (m_start) {
 			if (bytes > 128) ::operator delete(m_start);
-			else __node_alloc<true, 0>::_M_deallocate(m_start, bytes);
+			else __node_alloc<true, 0>::deallocate(m_start, bytes);
 		}
 	}
 	C *m_start; C *m_finish; C *m_storageEnd;

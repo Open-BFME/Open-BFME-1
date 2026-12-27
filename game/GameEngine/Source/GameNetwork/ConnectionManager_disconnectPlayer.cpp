@@ -78,7 +78,9 @@ private:
 	StringBase(const StringBase &other);
 	~StringBase();
 	void releaseBuffer();
+public:
 	void set(const StringBase &other);
+private:
 	BFMEStringData<T> *m_data;
 };
 

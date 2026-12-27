@@ -98,7 +98,7 @@ public:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS( void *, int );
+	AudioEventRTS( const AsciiString &eventName, int timeOfDay );
 	virtual ~AudioEventRTS();
 
 private:
@@ -154,7 +154,7 @@ SpecialAbilityUpdate::SpecialAbilityUpdate( Thing *thing, const ModuleData *modu
 	  m_28( 0 ),
 	  m_2c( 0 ),
 	  m_30( 0 ),
-	  m_prepSoundLoop( reinterpret_cast<void *>( &Rva01336E50EmptyString ), 0 ),
+	  m_prepSoundLoop( Rva01336E50EmptyString, 0 ),
 	  m_prepFrames( 1 ),
 	  m_animFrames( 0 ),
 	  m_targetID( 0 ),

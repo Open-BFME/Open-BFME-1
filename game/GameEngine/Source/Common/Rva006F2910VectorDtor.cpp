@@ -3,6 +3,7 @@
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
+#include <memory>
 #define private public
 #include <vector>
 #undef private
@@ -58,7 +59,7 @@ public:
 		if (bytes > 0x80)
 			::operator delete(memory);
 		else
-			_STL::__node_alloc<true, 0>::_M_deallocate(memory, bytes);
+			_STL::__node_alloc<true, 0>::deallocate(memory, bytes);
 	}
 };
 

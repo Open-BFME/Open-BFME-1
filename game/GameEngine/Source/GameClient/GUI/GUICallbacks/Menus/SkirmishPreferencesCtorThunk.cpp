@@ -30,7 +30,9 @@ private:
 	Bool nextToken(StringBase<T> *token, const T *separators);
 
 	private:
+public:
 	void set(const StringBase<T> &other);
+private:
 	void trim(void);
 	void releaseBuffer(void);
 

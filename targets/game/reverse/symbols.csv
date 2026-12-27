@@ -1644,7 +1644,6 @@ name,address,notes
 ??0?$SimpleParameterClass@M$0N@@@QAE@PAXPBD@Z,0x00002874,pinharvest x3 (thunk)
 ??0?$StringBase@D@@AAE@ABV0@@Z,0x00887B60,ScriptActions doPlayerSetOverrideRelationToTeam AsciiString temporary copy
 ??0?$StringBase@D@@AAE@PBD@Z,0x00888BC0,StringBase<char> const char ctor used by populateSideInfo format temps
-??0?$StringBase@D@@IAE@ABV0@@Z,0x00887B60,protected StringBase char copy ctor
 ??0?$StringBase@D@@IAE@PBD@Z,0x00888BC0,protected narrow StringBase(const char*) forwarded by the inline BFMERetailAsciiString ctor in registerAptLivingWorldUICallbacks 0x0051AB40
 ??0?$StringBase@D@@QAE@ABV0@@Z,0x00887B60,public narrow StringBase copy used by notification dispatch
 ??0?$StringBase@G@@AAE@ABV0@@Z,0x00888400,callee of SkirmishPreferences::getUserName 0x0009FA60
@@ -2486,7 +2485,6 @@ name,address,notes
 ??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z,0x0001EC13,"Lead verified ILT to matched thin extra ctorB2D90; 70B AudioEventRTS, name reference and zero extra"
 ??0AudioEventRTS@@QAE@ABVAsciiString@@PBUCoord3D@@H@Z,0x0004941D,Open-BFME5 positional AudioEventRTS constructor ILT used by ScriptActions doPlaySoundEffectAt
 ??0AudioEventRTS@@QAE@ABVAsciiString@@W4ObjectID@@@Z,0x00025306,doAudioFeedback AudioEventRTS constructor thunk
-??0AudioEventRTS@@QAE@PAXH@Z,0x00025306,Open-BFME5 AudioEventRTS retail constructor
 ??0AudioLoopUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x00046EA7,link thunk to the AudioLoopUpgrade constructor; named from the ModuleFactory registration that pairs "AudioLoopUpgrade" with factory 0x0011E0B0
 ??0AutoDepositUpdate@@QAE@PAVThing@@PBVModuleData@@@Z,0x00C15D,module ctor (friend_newModuleInstance retail call target)
 ??0AutoFindHealingUpdate@@QAE@PAVThing@@PBVModuleData@@@Z,0x02E12C,module ctor (friend_newModuleInstance retail call target)
@@ -79269,7 +79267,6 @@ name,address,notes
 ?bfmeNotifyEVI@BfmeSinkEVI@@QAEX_N@Z,0x0004326B,pin notify thunk for BfmeConv1999
 ?bfmeNotifyGG@BfmeThingGG@@QAEXXZ,0x0002191D,pin notify for BfmeConv2064
 ?bfmeNotifyVIM@BfmeThingVIM@@QAEXXZ,0x0083E8F0,pin
-?bfmeNotifyVKP@BfmeNotifyVKP@@QAEXPAVBfmeBlockVKP@@HH@Z,0x0001343F,pin
 ?bfmeNotifyVLL@BfmeCtlVLL@@QAEXXZ,0x0083E8F0,pin
 ?bfmeNotifyVLN@BfmeCtlVLN@@QAEXXZ,0x0083E8F0,pin
 ?bfmeNotifyVM@BfmeOwnerVM@@QAEXPAVBfmeItemVM@@@Z,0x0003B372,pin
@@ -81066,7 +81063,6 @@ name,address,notes
 ?clear@DetailedArchivedDirectoryInfo@@QAEXXZ,0x009D1040,retail clear body called by ArchiveFile constructor at 0x009D10B0; direct target and map/string cleanup semantics
 ?clear@Dict@@QAEXXZ,0x00033F46
 ?clear@GameWindowHashtableClearShim@_STL@@QAEXXZ,0x004984F0,_STL hashtable clear GameWindowVideo dual incremental-link thunk target through a TU-local forwarding shim
-?clear@Gen003BFC20Owner@@QAEXXZ,0x00040016,ILT to clear body 0x003CAD90; callee of 0x003BFC20
 ?clear@GenBase003BB1E0@@QAEXXZ,0x003B9450,niladic member called from the BODY of the base destructor at 0x003BB260; address-derived name
 ?clear@INILineBuffer@@QAEXXZ,0x009CBF50,empties INI::m_lines and operator-deletes its storage; called by unPrepFile
 ?clear@LocomotorSet@@QAEXXZ,0x00023ECA,LocomotorSet clear thunk used by chooseLocomotorSetExplicit
@@ -81660,7 +81656,6 @@ name,address,notes
 ?destroy@NameKeyObjectCreationPairDestructorShim@_STL@@QAEXXZ,0x00654BA0,destructor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@ParticleSystem@@QAEXXZ,0x0000E525,Open-BFME5 ILT; ?destroyParticleSystemByID@ParticleSystemManager@@QAEXW4ParticleSystemID@@@Z at 0x005C3C10 calls it on the system it looked up
 ?destroy@ParticleSystemManagerDestroyByIDShim@@QAEXW4ParticleSystemID@@@Z,0x005C3C10,ParticleSystemManager destroyParticleSystemByID incremental-link thunk target through a TU-local forwarding shim
-?destroy@PlayerTemplateDestructorShim@@QAEXXZ,0x000E27A0,PlayerTemplate destructor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@PlayerTemplateVectorDestructorShim@_STL@@QAEXXZ,0x000E3D80,destructor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@ProductionPrerequisiteDestroyShim@_STL@@SAXPAVProductionPrerequisite@@0@Z,0x003A9010,_STL _Destroy ProductionPrerequisite incremental-link thunk target through a TU-local forwarding shim
 ?destroy@ProductionPrerequisiteDestructorShim@@QAEXXZ,0x00753450,ProductionPrerequisite destructor incremental-link thunk target through a TU-local forwarding shim
@@ -82395,7 +82390,6 @@ name,address,notes
 ?finish@Rva003BEED0@@QAEXXZ,0x003BEC30,niladic member tail-jumped by the two-call forwarder at 0x003BEED0; address-derived name
 ?finish@Rva003BFAB0@@QAEXXZ,0x0000A754,ILT to finish body 0x003BEC30; callee of 0x003BFAB0
 ?finish@Rva003BFB20@@QAEXXZ,0x0000A754,ILT to finish body 0x003BEC30; callee of 0x003BFB20
-?finish@Rva003BFC20@@QAEXXZ,0x0000A754,ILT to finish body 0x003BEC30; callee of 0x003BFC20
 ?finish@Rva00592A10Owner@@QAEXXZ,0x0002E014,address-derived tail cleanup thunk called by the 0x00592A10 reset
 ?finish@Rva0069AEB0Node@@QAEXPAX@Z,0x000287F4,AEB0 release callee via ILT
 ?finish@Rva0080A940Owner@@QAE_NXZ,0x008099A0,FESL thiscall finish the 0x0080A940 init calls
@@ -84557,7 +84551,6 @@ name,address,notes
 ?getNthInList@ObjectTypes@@QBE?AVAsciiString@@H@Z,0x000177A6,BFME inline object type list accessor forwards to the vector thunk
 ?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z,0x0000EB56,"Full13B2F097B validates signedindex and20B count, AsciiString copy ofnugget0 orsharedempty intohiddenreturnbuffer,ret8"
 ?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z,0x00044F30,pinned by SupplyWarehouseCreate::onCreate packet 002505a0
-?getNthPlayer@Rva000F4250PlayerListCall@@QAEPAVPlayer@@H@Z,0x00044F30,Team destructor retail call via proven ILT
 ?getNthPlayerTemplate@PlayerTemplateStore@@QAEPBVPlayerTemplate@@H@Z,0x00037BD2,ILT thunk to the indexed PlayerTemplate lookup
 ?getNthPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@H@Z,0x00037BD2,Skirmish callback retail ILT target
 ?getNumChunks@NetWrapperCommandMsg@@QAEIXZ,0x00018BEC,ILT thunk; real body 0xA73F20 (mov eax,[ecx+0x30];ret)
@@ -85804,7 +85797,6 @@ name,address,notes
 ?handleMatch@BfmeBaseDF9@@QAEXPAX0@Z,0x000240EB,pin
 ?handleNested@Rva0024C2A0Owner@@QAEXPAVObject@@PAX@Z,0x00047690,assigned-body helper; all three aligned calls in exact 0x0024C2A0 containment pass target ILT 0x00047690
 ?handleNode@Rva006BDB00@@QAEXPAVRva006BDB00Node@@@Z,0x00004043,address-derived callee of Rva006BDB00::drain; ILT to 0x006BD1A0
-?handlePartitionCellMaintenance@BfmeVisionPartition@@QAEXPAX@Z,0x00004462,address-derived partition-cell callee used by the BFME vision-spied edge handlers
 ?handleStartPositionSelection@@YAXHH@Z,0x004F44E0,SetupSystem dependent TU-private helper independently decoded497B; optimized internal convention ECX=startPos plus caller-cleaned player stack arg; retained static source definition reproduces this ABI; StartPos=%d UTM branch proves identity; evidence=identity_evidence/004f5d10-setup-system-native.md
 ?handleStateTwo@BfmeMessageStateHandler@@QAEXH@Z,0x0003FFDA,message handler state-two transition call
 ?handleXKResponse@Rva0065B350@@QAEHPAXHPBDHH@Z,0x0065B500,bfmeCbXK callback 0x0065BD00 calls +0x27 via ILT 0x00049BFC with five args; map owner this in ECX
@@ -86872,7 +86864,6 @@ name,address,notes
 ?notify@BfmeSubVfn1A6@@QAEXHPAX@Z,0x00044319,pin
 ?notify@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z,0x00008A62,address-derived callee of Gen0002857E::release; ILT to 0x00693EC0
 ?notify@Gen003BFB20Owner@@QAEXXZ,0x0002DE89,ILT to bfmeNotify 0x003CAD20; callee of 0x003BFB20
-?notify@Gen003BFC20Owner@@QAEXXZ,0x0002DE89,ILT to bfmeNotify 0x003CAD20; callee of 0x003BFC20
 ?notify@Gen00587600@@QAEXXZ,0x000271FB,Open-BFME5 ILT target of the guarded notifier at 0x0051A6E0
 ?notify@Module@@QAEXPAX@Z,0x00008F7B,Gen00374800 CastleBehavior module notification ILT
 ?notify@PartitionManager@@QAEXXZ,0x008F7420,DF8A0 TheShroudManager no-arg notify ILT
@@ -87149,7 +87140,6 @@ name,address,notes
 ?portableMapPathToRealMapPath@GameState@@QBE?AV?$StringBase@D@@ABV2@@Z,0x0010F550,legacy StringBase<char>-spelled ABI alias used by existing caller TUs; verified same sret/thiscall body as the named AsciiString ledger row; compatibility route not function identity; campaign=luna36h-20260907;lane=xfer
 ?positionStartSpots@@YAXVAsciiString@@QAPAVGameWindow@@PAV2@2@Z,0x0003D901,BFME map preview helper thunk used by the GameInfo wrapper
 ?postLoad@ExperienceLevelSystem@@QAEXPAVObject@@@Z,0x00008DFA,ExperienceTracker transfer calls the retail ExperienceLevelSystem post-load helper through its ILT
-?postTimedOp@@YAXVLoadGameFadeHolder@@PAX@Z,0x0000FC72,ILT -> 0x0007BA90; cdecl (Holder key) poster used by postLoadGameFadeSteps
 ?postTimedOp@@YA_NVLoadGameFadeHolder@@PAI@Z,0xfc72,"Independent wrapper/table/callback ABI review; timed-operation pump passes elapsed float and firstCall bool, returns unsigned flags; post writes serial key and owns by-value release"
 ?post_process@MeshModelClass@@IAEXXZ,0x0096E750,BFME mesh post-process called by Load_W3D
 ?pre@Gen0004A5A7@@QAEXXZ,0x0004A5A7,leading member call of the 0x003D0EE0 nested walk reached via incremental-link thunk; address-derived name
@@ -87407,7 +87397,6 @@ name,address,notes
 ?registerAptCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VBannerAptCallbackHolder@@@Z,0x00023083,BannerUI APT callback registry ILT
 ?registerBannerAptCallbacks@@YAXXZ,0x0003DE6F,BannerUI init ILT to the helper that registers AptBannerUI OnBttnBanner and OnInitialized callbacks
 ?registerGameWindow@AnimateWindowManager@@QAEXPAVGameWindow@@H_NHH@Z,0x00045322,ILT thunk to the window animation registration
-?registerGameWindow@BfmeAnimateWindowManager@@QAEXPAVGameWindow@@H_NHH@Z,0x00045322,Open-BFME5 view-class spelling of the ILT already pinned as ?registerGameWindow@AnimateWindowManager@@QAEXPAVGameWindow@@H_NHH@Z; ControlBar::animateSpecialPowerShortcut reaches it through the view that carries the retail field offsets
 ?registerItem@BfmeSinkAM@@QAEXHPAVGen_003BEA30@@H@Z,0x0001DF02,"Lead traced6176A0: handle key, item float coordinates, integer variant selects template; ret12"
 ?registerObj@BfmeMgrF1D@@QAEPAXPAX@Z,0x00028560,pin
 ?registerObject@PartitionManager@@QAEXPAVObject@@@Z,0x001086C0,Open-BFME5 callee of ?friend_notifyOfNewMapBoundary@Object@@QAEXXZ at 0x001BED80 via ILT 0x00001F5A
@@ -87763,7 +87752,6 @@ name,address,notes
 ?revealMapForPlayerPermanently@PartitionManager@@QAEXH@Z,0x008F73E0,REL32 pin from ScriptActions::doBorderSwitch @0x2EFC50
 ?revealVariant@Rva008F77E0ShroudImpl@@QAEXHHHHHI@Z,0x008FA070,still-unmatched dump sibling of processShroudRevealCircle008F9A70/008F9B10; called with 6 args (cellX cellY cellRadius extra1 extra2 playerMask) from 0x008F77E0
 ?reverse@GameWindowTransitionsHandler@@QAEXVAsciiString@@@Z,0x0048AEC0,WOLLoginMenuShutdown transition helper
-?reverseAnimateWindow@BfmeAnimateWindowManager@@QAEXXZ,0x00027B65,Open-BFME5 ILT reached by ControlBar::animateSpecialPowerShortcut; NOT an alias of an existing pin -- this address was previously unpinned, taken from the donor and byte-proved by the rel32 in that call
 ?rotateCameraOneFrame@W3DView@@AAEXXZ,0x00743860,address-derived BFME W3DView camera helper
 ?run@BfmeRva49250AI@@QAEXH@Z,0x00008337,assigned body helper for Rva00249250
 ?run@BfmeSub58_ACF@@QAE_NPAX0@Z,0x00004633,pin
@@ -88421,7 +88409,6 @@ name,address,notes
 ?set@?$StringBase@D@@AAEXPBDH@Z,0x00887D20,private StringBase<char>::set(text length) is the matched body at 0x00887D20; parser call ABI proof; campaign=luna36h-20260907;lane=mid
 ?set@?$StringBase@D@@IAEXABV1@@Z,0x00887C90,protected StringBase<char>::set used by TeamFactory::findTeamPrototype
 ?set@?$StringBase@D@@QAEXABV1@@Z,0x00887C90,additive: retail call target of the red row ?parseAnimSet@GenericObjectCreationNugget@@SAXPAVINI@@PAX1PBX@Z
-?set@?$StringBase@G@@AAEXABV1@@Z,0x00888530,callee of SkirmishPreferences::getUserName 0x0009FA60
 ?set@?$bitset@$0ED@@_STL@@QAEAAV12@IH@Z,0x00019BCD,pinharvest x1 (thunk)
 ?set@AsciiString@@AAEXABV1@@Z,0x00887C90,Open-BFME5 private AsciiString copy-set body
 ?set@AsciiString@@QAEXABV1@@Z,0x00887C90,same body the ledger claims as ?set@?$StringBase@D@@QAEXABV1@@Z; operator= inlines to a call to it

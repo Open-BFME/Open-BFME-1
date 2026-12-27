@@ -5,12 +5,15 @@
 
 template <typename T> class StringBase
 {
+	friend class AsciiString;
 	friend class UnicodeString;
 
 private:
 	StringBase() : m_data( 0 ) {}
 	StringBase( const StringBase<T> &other );
+public:
 	void set( const StringBase<T> &other );
+private:
 	void trim();
 	void releaseBuffer();
 

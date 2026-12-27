@@ -27,8 +27,11 @@ class __node_alloc
 	friend struct ::BFMENetworkList;
 	static void *_M_allocate(unsigned int bytes);
 
-public:
+private:
 	static void _M_deallocate(void *p, unsigned int bytes);
+
+public:
+	static __forceinline void deallocate(void *p, unsigned int bytes) { _M_deallocate(p, bytes); }
 };
 
 template <class T, class Allocator>
@@ -288,7 +291,7 @@ public:
 			if (bytes > 128)
 				::operator delete(start);
 			else
-				_STL::__node_alloc<true, 0>::_M_deallocate(start, bytes);
+				_STL::__node_alloc<true, 0>::deallocate(start, bytes);
 		}
 	}
 

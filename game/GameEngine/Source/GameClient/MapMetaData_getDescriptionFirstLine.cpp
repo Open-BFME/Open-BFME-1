@@ -9,6 +9,7 @@ extern const unsigned short BFMEEmptyUnicodeString;
 
 template <typename T> class StringBase
 {
+	friend class AsciiString;
 	friend class UnicodeString;
 
 private:
@@ -26,7 +27,9 @@ private:
 	~StringBase() { releaseBuffer(); }
 private:
 	void releaseBuffer();
+public:
 	void set(const StringBase<T> &other);
+private:
 
 	Header *m_data;
 };

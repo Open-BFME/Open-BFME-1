@@ -25,13 +25,17 @@ template <typename T> class StringBase
 
 protected:
 	StringBase() : m_data(0) {}
+private:
 	StringBase(const StringBase<T> &other);
+protected:
 	~StringBase() { releaseBuffer(); }
 	BfmeStringData<T> *m_data;
 
 private:
 	StringBase(const T *text);
+public:
 	void set(const StringBase<T> &other);
+private:
 	void releaseBuffer();
 };
 

@@ -21,8 +21,13 @@
 
 template <class T> class StringBase
 {
+	friend class AsciiString;
+	friend class UnicodeString;
+	friend class BFMERetailAsciiString;
 protected:
+private:
 	StringBase( const StringBase &other );
+protected:
 	StringBase( const T *text );
 	T *m_data;
 };

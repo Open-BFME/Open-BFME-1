@@ -1,6 +1,7 @@
 // cl: /O2 /Ob0 /EHsc /MD /D_STLP_USE_STATIC_LIB
 // stlport
 // Focused narrow time_get year specialization with retail call boundaries.
+#include <memory>
 #define private public
 #include <locale>
 #undef private

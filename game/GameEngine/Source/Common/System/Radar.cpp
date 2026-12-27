@@ -236,11 +236,6 @@ struct BfmeRadarContainView
 	virtual Player *getApparentControllingPlayer( const Player * ) const = 0;
 };
 
-struct Rva000F4250PlayerListCall
-{
-	Player *getNthPlayer( Int index );
-};
-
 // PRIVATE ////////////////////////////////////////////////////////////////////////////////////////
 #define RADAR_QUEUE_TERRAIN_REFRESH_DELAY (LOGICFRAMES_PER_SECOND * 3.0f)
 
@@ -669,7 +664,7 @@ allocate_radar_object:
 					BfmeIsPlayerActive( clientPlayer ) )
 				{
 					Player *disguisedPlayer =
-						((Rva000F4250PlayerListCall *)rva002EE330ThePlayers())->getNthPlayer(
+						ThePlayerList->getNthPlayer(
 							update->getDisguisedPlayerIndex() );
 					//Neutrals and enemies will see this disguised unit as the team it's disguised as.
 					player = disguisedPlayer;

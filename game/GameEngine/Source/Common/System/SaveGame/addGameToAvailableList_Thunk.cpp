@@ -33,15 +33,20 @@ template <typename T> struct BfmeStringData
 
 template <typename T> class StringBase
 {
+	friend class UnicodeString;
 	friend class AsciiString;
 
 protected:
 	StringBase() : m_data(0) {}
+private:
 	StringBase(const StringBase<T> &other);
+protected:
 	~StringBase() { releaseBuffer(); }
 
 	private:
+public:
 	void set(const StringBase<T> &other);
+private:
 	BfmeStringData<T> *m_data;
 
 	void releaseBuffer();

@@ -31,6 +31,7 @@ class UnicodeString;
 template <typename T>
 class StringBase
 {
+	friend class AsciiString;
 	friend class UnicodeString;
 
 public:
@@ -42,7 +43,9 @@ public:
 		T text[1];
 	};
 
+private:
 	StringBase(const StringBase<T> &);
+public:
 	~StringBase() throw();
 
 private:

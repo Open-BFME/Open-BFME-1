@@ -156,8 +156,12 @@ extern "C" void _WriteBarrier();
 template <typename T>
 class StringBase
 {
-public:
+	friend class AsciiString;
+	friend class UnicodeString;
+	friend struct BfmeEntry1025;
+private:
 	StringBase(const StringBase<T> &other);
+public:
 	~StringBase() { releaseBuffer(); }
 
 	void *m_bfmeBuffer;

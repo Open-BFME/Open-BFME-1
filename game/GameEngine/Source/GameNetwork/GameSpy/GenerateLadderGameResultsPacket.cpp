@@ -10,16 +10,21 @@ extern "C" int __cdecl memcmp(const void *,const void *,unsigned int);
 #pragma intrinsic(strlen,memcmp)
 template<class T> struct StringData {int refs; unsigned short length,capacity; T text[1];};
 template<class T> class StringBase {
+	friend class UnicodeString;
  friend class AsciiString;
 protected:
  StringBase():m_data(0){}
+private:
  StringBase(const StringBase&);
+protected:
  ~StringBase(){releaseBuffer();}
  StringData<T>*m_data;
 private:
  StringBase(const T*);
  void releaseBuffer();
+public:
  void set(const StringBase&);
+private:
 public:
  void set(const T*,int);
  void concat(const T*,int);

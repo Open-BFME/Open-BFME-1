@@ -17,6 +17,8 @@ extern void j_00018f52();
 
 template <typename T> class StringBase
 {
+	friend class AsciiString;
+	friend class UnicodeString;
 public:
 	struct Data
 	{
@@ -26,7 +28,9 @@ public:
 	};
 
 	StringBase() : m_data( 0 ) {}
+private:
 	StringBase( const StringBase<T> &other );
+public:
 	~StringBase() {}
 	void set( const StringBase<T> &other );
 	void concat( const T *text, int length );

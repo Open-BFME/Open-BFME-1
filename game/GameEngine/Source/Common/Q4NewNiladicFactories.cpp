@@ -55,7 +55,11 @@
 	}
 
 Q4_NEW_NILADIC_ROW_FACTORY( Gen0048D200, IMEManager, 0x3060, make0048D380 )
-Q4_NEW_NILADIC_ROW_FACTORY( Gen00642300, Rva00641C60Queue, 0x80,   make006426E0 )
+// Retail 0x006426E0 is GameResultsInterface::createNewGameResultsInterface. It keeps the
+// _bfme_ spelling its caller uses: GameResultsThread.cpp still emits the plain name.
+class Rva00641C60Queue { public: Rva00641C60Queue(); char m_storage[0x80]; };
+class GameResultsInterface { public: static GameResultsInterface *_bfme_createNewGameResultsInterface(); };
+GameResultsInterface *GameResultsInterface::_bfme_createNewGameResultsInterface() { return reinterpret_cast<GameResultsInterface *>(new Rva00641C60Queue); }
 Q4_NEW_NILADIC_ROW_FACTORY( Gen00660FD0, Pinger, 0xb4,   make00661490 )
 Q4_NEW_NILADIC_ROW_FACTORY( Gen006B0E00, MilesAudioManager, 0xb78,  make006B5890 )
 Q4_NEW_NILADIC_ROW_FACTORY( Gen006FB500, Rva006FB500, 0x11c,  make006BA850 )

@@ -7,13 +7,13 @@ public:
 	~PlayerTemplate();
 };
 
-class PlayerTemplateDestructorShim
+class PlayerTemplate000E27A0
 {
 public:
-	void destroy();
+	~PlayerTemplate000E27A0();
 };
 
 PlayerTemplate::~PlayerTemplate()
 {
-	((PlayerTemplateDestructorShim *)this)->destroy();
+	((PlayerTemplate000E27A0 *)this)->~PlayerTemplate000E27A0();
 }

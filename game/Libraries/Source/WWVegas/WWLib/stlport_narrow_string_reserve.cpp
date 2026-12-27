@@ -29,8 +29,11 @@ void __cdecl vectorLargeDeallocate(void *p);			// retail 0x00881EB0
 template <bool threads, int inst>
 class __node_alloc
 {
+private:
+	static void _M_deallocate(void *p, unsigned int bytes);
+
 public:
-	static void _M_deallocate(void *p, unsigned int bytes);	// retail 0x0082E5F0
+	static __forceinline void deallocate(void *p, unsigned int bytes) { _M_deallocate(p, bytes); }
 };
 
 template <class T>
@@ -72,7 +75,7 @@ public:
 			if (bytes > 128)
 				vectorLargeDeallocate(p);
 			else
-				__node_alloc<true, 0>::_M_deallocate(p, bytes);
+				__node_alloc<true, 0>::deallocate(p, bytes);
 		}
 	}
 };

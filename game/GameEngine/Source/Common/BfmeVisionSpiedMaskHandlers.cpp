@@ -1,25 +1,25 @@
 // cl: /DNDEBUG /MD /EHsc
-// BFME's vision-spied edge handlers update the aggregate mask, notify the
-// partition cell, then maintain the per-player reference bit selected by the
+// BFME's vision-spied edge handlers update the aggregate mask, refresh the
+// weapon set, then maintain the per-player reference bit selected by the
 // retail player-index table.
 
 #include "../../Include/Common/ScalarTypes.h"
 
 
-class BfmeVisionPartition
+class Object;
+
+class WeaponSet
 {
 public:
-	void handlePartitionCellMaintenance(void *object);
+	void updateWeaponSet( const Object *object );
 };
 
-class BfmeBlockVKP
-{
-};
+class ModelConditionFlags;
 
-class BfmeNotifyVKP
+class Drawable
 {
 public:
-	void bfmeNotifyVKP( BfmeBlockVKP *counts, Int unused1, Int unused2 );
+	void replaceModelConditionState( const ModelConditionFlags &flags, UnsignedInt unused1, UnsignedInt unused2 );
 };
 
 class BfmeUpdVKP
@@ -37,11 +37,11 @@ public:
 
 private:
 	char m_pad00[0x80];
-	BfmeNotifyVKP *m_drawable;
+	Drawable *m_drawable;
 	char m_pad84[0x8c];
 	Int m_visionSpiedBy[16];
 	char m_pad150[0x114];
-	BfmeVisionPartition m_partition;
+	WeaponSet m_weaponSet;
 	char m_pad268[0x34];
 	UnsignedInt m_visionSpiedMask;
 };
@@ -53,18 +53,18 @@ public:
 
 private:
 	char m_pad00[0x80];
-	BfmeNotifyVKP *m_drawable;
+	Drawable *m_drawable;
 	char m_pad84[0x8c];
 	Int m_visionSpiedBy[16];
 	char m_pad150[0x114];
-	BfmeVisionPartition m_partition;
+	WeaponSet m_weaponSet;
 	char m_pad268[0x34];
 	UnsignedInt m_visionSpiedMask;
 };
 
-static BfmeNotifyVKP *visionDrawable( void *self )
+static Drawable *visionDrawable( void *self )
 {
-	return *(BfmeNotifyVKP **)((char *)self + 0x80);
+	return *(Drawable **)((char *)self + 0x80);
 }
 
 static BfmeUpdVKP *visionUpdate( void *self )
@@ -74,9 +74,9 @@ static BfmeUpdVKP *visionUpdate( void *self )
 
 static void refreshVision( Gen001C9A10 *self )
 {
-	BfmeNotifyVKP *drawable = visionDrawable( self );
+	Drawable *drawable = visionDrawable( self );
 	if( drawable )
-		drawable->bfmeNotifyVKP( (BfmeBlockVKP *)((char *)self + 0x110), 0, 0 );
+		drawable->replaceModelConditionState( *(const ModelConditionFlags *)((char *)self + 0x110), 0, 0 );
 
 	BfmeUpdVKP *update = visionUpdate( self );
 	if( update )
@@ -87,7 +87,7 @@ void Gen001C9A10::handle( Int player )
 {
 	UnsignedInt bit = 1 << (player & 0x1f);
 	m_visionSpiedMask |= bit;
-	m_partition.handlePartitionCellMaintenance( this );
+	m_weaponSet.updateWeaponSet( reinterpret_cast<const Object *>( this ) );
 
 	UnsignedInt mapped = (UnsignedInt)g_bfmeVisionPlayerMap[player];
 	if( mapped == -1 )
@@ -101,9 +101,9 @@ void Gen001C9A10::handle( Int player )
 
 static void refreshVision( Gen001C9AC0 *self )
 {
-	BfmeNotifyVKP *drawable = visionDrawable( self );
+	Drawable *drawable = visionDrawable( self );
 	if( drawable )
-		drawable->bfmeNotifyVKP( (BfmeBlockVKP *)((char *)self + 0x110), 0, 0 );
+		drawable->replaceModelConditionState( *(const ModelConditionFlags *)((char *)self + 0x110), 0, 0 );
 
 	BfmeUpdVKP *update = visionUpdate( self );
 	if( update )
@@ -114,7 +114,7 @@ void Gen001C9AC0::handle( Int player )
 {
 	UnsignedInt bit = 1 << (player & 0x1f);
 	m_visionSpiedMask &= ~bit;
-	m_partition.handlePartitionCellMaintenance( this );
+	m_weaponSet.updateWeaponSet( reinterpret_cast<const Object *>( this ) );
 
 	UnsignedInt mapped = (UnsignedInt)g_bfmeVisionPlayerMap[player];
 	if( mapped == -1 )

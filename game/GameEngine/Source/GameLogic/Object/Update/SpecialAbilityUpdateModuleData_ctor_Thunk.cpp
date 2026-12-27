@@ -21,7 +21,7 @@ extern AsciiString TheEmptyString;
 class AudioEventRTS
 {
 public:
-	AudioEventRTS( void *allocator, int zero );
+	AudioEventRTS( const AsciiString &eventName, int timeOfDay );
 	virtual ~AudioEventRTS();
 
 private:
@@ -59,10 +59,10 @@ private:
 
 // ??0SpecialAbilityUpdateModuleData@@QAE@XZ
 SpecialAbilityUpdateModuleData::SpecialAbilityUpdateModuleData()
-	: m_packSound( (void *)&TheEmptyString, 0 ),
-	  m_unpackSound( (void *)&TheEmptyString, 0 ),
-	  m_prepSoundLoop( (void *)&TheEmptyString, 0 ),
-	  m_triggerSound( (void *)&TheEmptyString, 0 )
+	: m_packSound( TheEmptyString, 0 ),
+	  m_unpackSound( TheEmptyString, 0 ),
+	  m_prepSoundLoop( TheEmptyString, 0 ),
+	  m_triggerSound( TheEmptyString, 0 )
 {
 	specialAbilityStoreZero( reinterpret_cast<volatile unsigned int *>( (unsigned char *)this + 0x1d4 ) );
 	specialAbilityStoreZero( reinterpret_cast<volatile unsigned int *>( (unsigned char *)this + 0x1e0 ) );

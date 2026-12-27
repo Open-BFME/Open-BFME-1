@@ -28,10 +28,13 @@ extern const unsigned short BFMEEmptyUnicodeString;
 
 template <typename T> class StringBase
 {
+	friend class AsciiString;
 	friend class UnicodeString;
 public:
 	StringBase() : m_data( 0 ) {}
+private:
 	StringBase( const StringBase<T> &other );
+public:
 
 	void set( const StringBase<T> &other );
 private:

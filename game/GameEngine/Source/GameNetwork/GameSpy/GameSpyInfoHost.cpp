@@ -12,13 +12,17 @@ template<class T> class StringBase {
  friend class AsciiString;friend class UnicodeString;
 protected:
  StringBase():m_data(0){}
+private:
  StringBase(const StringBase&);
+protected:
  ~StringBase(){releaseBuffer();}
  StringData<T>*m_data;
 private:
  StringBase(const T*);
  void releaseBuffer();
+public:
  void set(const StringBase&);
+private:
 public:
  void set(const T*,int);
  void concat(const T*,int);

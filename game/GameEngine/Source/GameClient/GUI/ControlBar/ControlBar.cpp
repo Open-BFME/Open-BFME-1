@@ -3205,10 +3205,6 @@ public:
 	virtual void unused02();
 	virtual void unused03();
 	virtual void reset(void);				///< vtable +0x10
-
-	void registerGameWindow(GameWindow *win, Int animType, Bool needsToFinish,
-			Int ms, Int delayMs);				///< ILT 0x00045322
-	void reverseAnimateWindow(void);			///< ILT 0x00027B65
 };
 
 struct BfmeControlBarShortcutFields
@@ -3244,11 +3240,11 @@ void ControlBar::animateSpecialPowerShortcut( Bool isOn )
 	if(isOn)
 	{	
 		self->m_animateWindowManagerForGenShortcuts->reset();
-		self->m_animateWindowManagerForGenShortcuts->registerGameWindow(self->m_specialPowerShortcutParent,WIN_ANIMATION_SLIDE_RIGHT,TRUE,500,0);
+		((AnimateWindowManager *)self->m_animateWindowManagerForGenShortcuts)->registerGameWindow(self->m_specialPowerShortcutParent,WIN_ANIMATION_SLIDE_RIGHT,TRUE,500,0);
 	}
 	else
 	{
-		self->m_animateWindowManagerForGenShortcuts->reverseAnimateWindow();
+		((AnimateWindowManager *)self->m_animateWindowManagerForGenShortcuts)->reverseAnimateWindow();
 	}
 }
 

@@ -1,14 +1,11 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
-// Open-BFME: retail 0x0033C9E0, 82 bytes. Nothing calls it directly (its only
-// reference is ILT 0x00012E36), so the owner and method keep address-derived
-// names. The receiver's fields sit in the ScriptEngine range: it pushes the
-// byte at +0x1762C to TheScriptActions' slot 11, then walks the STLport
-// map<AsciiString, byte> at +0x16068 (node key at +0x10, value at +0x14,
-// _Rb_global<bool>::_M_increment at 0x0082B870) and hands each pair to slot
-// 12. Zero Hour's ScriptEngine::loadPostProcess opens the same way
-// (doEnableOrDisableObjectDifficultyBonuses), which is a lead, not identity.
+// Open-BFME: ScriptEngine::LoadPostProcess, retail 0x0033C9E0, 82 bytes: slot 1
+// of the Snapshot table 0x010E7A18, entered with the Snapshot base at +8. It
+// pushes the byte at +0x17634 to TheScriptActions' slot 11, then walks the
+// STLport map<AsciiString, byte> at +0x16070 (node key at +0x10, value at +0x14)
+// and hands each pair to slot 12.
 //
 // Both byte arguments are widened as `xor edx,edx; mov dl,[m]`: that is
 // what VC7.1 emits for an unsigned char parameter; a bool parameter gives a
@@ -17,6 +14,9 @@
 #include <map>
 
 #include "ascii_string.h"
+typedef bool Bool;
+#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "GameEngine/Source/Common/System/snapshot.h"
 
 typedef _STL::map<AsciiString, unsigned char> Rva0033C9E0FlagMap;
 
@@ -40,19 +40,25 @@ public:
 
 extern ScriptActionsInterface *TheScriptActions;
 
-class Rva0033C9E0Owner
+class ScriptEngine : public SubsystemInterface, public Snapshot
 {
-public:
-	void sync();
+protected:
+	virtual void init();
+	virtual void reset();
+	virtual void update();
+	virtual const char *GetSnapshotName();
+	virtual void LoadPostProcess();
+	virtual void DoXfer(Xfer &xfer);
 
 private:
-	unsigned char m_pad00[0x16068];
-	Rva0033C9E0FlagMap m_flags;				// +0x16068
-	unsigned char m_pad16074[0x1762C - 0x16074];
-	unsigned char m_flag;					// +0x1762C
+	unsigned char m_pad0C[0x16070 - 0x0C];
+	Rva0033C9E0FlagMap m_flags;				// +0x16070
+	unsigned char m_pad1607C[0x17634 - 0x1607C];
+	unsigned char m_flag;					// +0x17634
 };
 
-void Rva0033C9E0Owner::sync()
+// ?LoadPostProcess@ScriptEngine@@MAEXXZ
+void ScriptEngine::LoadPostProcess()
 {
 	TheScriptActions->slot11(m_flag);
 	for (Rva0033C9E0FlagMap::iterator it = m_flags.begin(); it != m_flags.end(); ++it)

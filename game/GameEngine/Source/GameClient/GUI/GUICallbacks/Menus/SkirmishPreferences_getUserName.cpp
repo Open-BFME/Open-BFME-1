@@ -32,7 +32,9 @@ private:
 	StringBase(const StringBase<T> &other);
 	~StringBase() { releaseBuffer(); }
 
+public:
 	void set(const StringBase<T> &other);
+private:
 	void trim();
 	bool isEmpty() const { return m_data == 0 || m_data->m_length == 0; }
 	void releaseBuffer();

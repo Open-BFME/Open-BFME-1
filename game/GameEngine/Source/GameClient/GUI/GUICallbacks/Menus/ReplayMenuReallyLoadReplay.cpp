@@ -24,7 +24,9 @@ private:
 	StringBase( const StringBase<T> &other );
 	void releaseBuffer();
 	~StringBase() { releaseBuffer(); }
+public:
 	void set( const StringBase<T> &other );
+private:
 
 	Header *m_data;
 };

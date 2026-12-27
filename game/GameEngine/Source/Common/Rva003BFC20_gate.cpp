@@ -1,10 +1,13 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
 //
-// Rva003BFC20::run, retail 0x003BFC20, 92 bytes.
-//
-// Sibling gate on d_003b8450: if m_at3D, vcall+clear+notify on m_at20; if
-// m_at70, read m_at78 then slide this back 8 for step/finish and the
-// +0x78/+0xC8/+0xCC settle writes.
+// LivingWorldLogic::LoadPostProcess, retail 0x003BFC20, 92 bytes: slot 1 of the
+// Snapshot table 0x010EDBC8, so it is entered with the Snapshot base at +8.
+
+#include "ascii_string.h"
+typedef bool Bool;
+#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "GameEngine/Source/Common/System/snapshot.h"
 
 class Glo012F1024Type
 {
@@ -38,40 +41,43 @@ public:
 	void finish();
 };
 
-class Rva003BFC20
+class LivingWorldLogic : public SubsystemInterface, public Snapshot
 {
 public:
-	void run();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
+	virtual const char *GetSnapshotName();
+	virtual void LoadPostProcess();
+	virtual void DoXfer(Xfer &xfer);
 
 private:
-	char m_pad00[ 0x20 ];
-	Glo012F1028Sub *m_at20;
-	char m_pad24[ 0x3D - 0x24 ];
-	bool m_at3D;
-	char m_pad3E[ 0x70 - 0x3E ];
-	bool m_at70;
-	char m_pad71[ 0x78 - 0x71 ];
+	char m_pad0C[ 0x28 - 0x0C ];
+	Glo012F1028Sub *m_at28;
+	char m_pad2C[ 0x45 - 0x2C ];
+	bool m_at45;
+	char m_pad46[ 0x78 - 0x46 ];
 	bool m_at78;
-	char m_pad79[ 0xC8 - 0x79 ];
+	char m_pad79[ 0x80 - 0x79 ];
+	bool m_at80;
+	char m_pad81[ 0xC8 - 0x81 ];
 	bool m_atC8;
 	char m_padC9[ 0xCC - 0xC9 ];
 	int m_atCC;
 };
 
-// ?run@Rva003BFC20@@QAEXXZ
-void Rva003BFC20::run()
+// ?LoadPostProcess@LivingWorldLogic@@UAEXXZ
+void LivingWorldLogic::LoadPostProcess()
 {
-	Rva003BFC20 *self = this;
-	if( !self->m_at3D )
+	if( !m_at45 )
 		return;
-	self->m_at20->vslot1();
-	self->m_at20->refresh003CAD90();
-	self->m_at20->bfmeNotify();
-	if( !self->m_at70 )
+	m_at28->vslot1();
+	m_at28->refresh003CAD90();
+	m_at28->bfmeNotify();
+	if( !m_at78 )
 		return;
-	unsigned char flag = (unsigned char)self->m_at78;
-	self = (Rva003BFC20 *)( (char *)self - 8 );
-	if( flag )
+	LivingWorldLogic *self = this;
+	if( self->m_at80 )
 	{
 		((Glo012F1024Type *)TheLivingWorldCampaignManager)->step();
 		((Rva003BEED0 *)self)->finish();

@@ -178,7 +178,7 @@ public:
 	void *m_ptr;
 };
 
-void postTimedOp( LoadGameFadeHolder holder, void *key );
+bool postTimedOp( LoadGameFadeHolder holder, void *key );
 
 // ?_bfme_leaveScoreScreen@@YAXXZ
 void _bfme_leaveScoreScreen()
