@@ -20,7 +20,7 @@ public:
 	WinDrawData m_hiliteDrawData[MAX_DRAW_DATA];
 };
 
-extern void j_00034991();
+extern "C" void __identifier("?winGetInstanceData@GameWindow@@QAEPAVWinInstanceData@@XZ")() throw(...);
 
 class GameWindow
 {
@@ -38,7 +38,7 @@ void Rva00485460CopyDrawData(GameWindow *destination, GameWindow *source,
 	WinInstanceData *destinationData;
 	WinInstanceData *sourceData;
 	typedef WinInstanceData * (GameWindow::*Fn)(void);
-	union { void (*thunk)(); Fn call; } u = { j_00034991 };
+	union { void (*thunk)(); Fn call; } u = { __identifier("?winGetInstanceData@GameWindow@@QAEPAVWinInstanceData@@XZ") };
 
 	if (destination == 0)
 		return;

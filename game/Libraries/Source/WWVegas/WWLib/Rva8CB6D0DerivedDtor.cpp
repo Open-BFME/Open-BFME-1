@@ -17,7 +17,7 @@
 // Retail calls this member's destructor through the jmp thunk 0x0089CC70, whose
 // pinned name is ??1Q4Sub00C9CC70@@QAE@XZ (as in Rva008B2DF0Destructor.cpp).
 #define Q3EhMember0089C900 Q4Sub00C9CC70
-#pragma comment(linker, "/alternatename:??1Q4Sub00C9CC70@@QAE@XZ=?j_0089cc70@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Q4Sub00C9CC70@@QAE@XZ=??1Q3EhMember0089C900@@QAE@XZ")
 class Q3EhMember0089C900
 {
 public:

@@ -73,8 +73,8 @@ protected:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a();
-extern void j_0000e570();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 typedef void (__cdecl *Rva00174730CritterDesyncLog)(void *, const char *);
 typedef Object *(__fastcall *Rva00174730GetObject)(Rva00174730StateMachine *);
@@ -88,14 +88,14 @@ public:
 static void rva00174730_log(const char *message)
 {
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((Rva00174730CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck, message);
+		((Rva00174730CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck, message);
 }
 
 StateReturnType Rva00174730State::update()
 {
 	Rva00174730StateMachine *machine = m_machine;
 	Rva00174730Object *owner = machine->m_owner;
-	Object *goal = ((Rva00174730GetObject)j_0000e570)(machine);
+	Object *goal = ((Rva00174730GetObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(machine);
 	Rva00174730AIUpdate *ai = m_machine->m_owner->m_ai;
 	if (!goal || !ai)
 		return STATE_FAILURE;

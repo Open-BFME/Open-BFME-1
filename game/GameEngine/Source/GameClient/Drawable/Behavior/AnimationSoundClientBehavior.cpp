@@ -3,7 +3,7 @@
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ModuleInfo::getNthName: retail calls ILT 0x0000EB56, whose body 0x0013B2F0 is
 // matched under another class view (Rva0013B2F0StringGetter.cpp).
-#pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z=?j_0000eb56@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z=?getField0@Rva0013B2F0StringTable@@QBE?AVAsciiString@@H@Z")
 // RVA-derived type: method of a subobject at Object+0x64.  The body is the
 // ZH PartitionData::attachToObject ghost-object predicate (KINDOF_IMMOBILE
 // plus a W3DDefaultDraw scan on the template draw-module vector at +0x2A0).

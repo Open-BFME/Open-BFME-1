@@ -53,7 +53,7 @@ namespace _STL
 // Neither virtual spelling has a ledger row, so an /alternatename is not
 // judgeable; each override forwards into the pinned ILT instead of inventing a
 // body.
-void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
 void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 
 class PartitionFilter

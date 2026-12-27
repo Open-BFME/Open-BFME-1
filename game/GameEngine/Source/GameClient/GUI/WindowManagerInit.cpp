@@ -43,8 +43,8 @@ private:
 // parameter block.
 extern void Rva00894800( Gen_004659D0 *parameters );
 
-extern void j_00025086();
-extern void j_00039f1d();
+extern "C" void __identifier("?registerAptCallbacks0046FD40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?registerAptCallbacks00464080@@YAXXZ")() throw(...);
 struct Rva00899560Pool;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 
@@ -82,8 +82,8 @@ void WindowManager::init()
 	Rva00894800( &parameters );
 	*reinterpret_cast< unsigned int * >(
 		reinterpret_cast< unsigned char * >( &g_rva01337810GcRoots ) + 8 ) |= 2;
-	j_00025086();
-	j_00039f1d();
+	__identifier("?registerAptCallbacks0046FD40@@YAXXZ")();
+	__identifier("?registerAptCallbacks00464080@@YAXXZ")();
 
 	windowIndex = loadAptWindow(
 		"Apt\\", "AptLevel0.apt", 1, 0, 0 );

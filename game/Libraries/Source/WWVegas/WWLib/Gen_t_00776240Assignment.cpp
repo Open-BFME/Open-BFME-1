@@ -46,7 +46,7 @@ extern void j_0000583f();
 extern void j_0002c719();
 extern void j_00010feb();
 extern void j_000063d4();
-extern void j_0001c288();
+extern "C" void __identifier("??4?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 
 struct Gen_t_00776240_p128pod : public AsciiString
 {
@@ -92,7 +92,7 @@ Gen_t_00776240_p128pod &Gen_t_00776240_p128pod::operator=(
 		byte6c = other.byte6c;
 		for (int i = 0; i < 4; ++i)
 		{
-			BFME_COPY_THUNK(j_0001c288, &vector7c[i],
+			BFME_COPY_THUNK(__identifier("??4?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &vector7c[i],
 				&other.vector7c[i]);
 		}
 	}

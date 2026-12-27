@@ -40,7 +40,7 @@ public:
 	const AudioEventRTS *getPerUnitSound(const AsciiString &name) const;
 };
 
-#pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=?j_00047b27@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=??0AudioEventRTS@@QAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??1AudioEventRTS@@QAE@XZ=?j_00026f35@@YAXXZ")
 #pragma comment(linker, "/alternatename:?setObjectID@AudioEventRTS@@QAEXI@Z=?j_00019a6a@@YAXXZ")
 #pragma comment(linker, "/alternatename:?setPlayerIndex@AudioEventRTS@@QAEXH@Z=?j_0003ac88@@YAXXZ")
@@ -102,7 +102,7 @@ public:
 	Object *m_owner;
 };
 
-#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?j_0000e570@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?getGoalObject@StateMachine@@QAEPAVObject@@XZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameAudio.h
 class AudioManager

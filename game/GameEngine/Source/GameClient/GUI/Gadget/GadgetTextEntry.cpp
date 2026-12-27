@@ -190,7 +190,7 @@ static GameWindow *curWindow = NULL;  /**< so we can keep track of the input
 extern void GadgetTextEntrySetCursorPositionRva004BE210( GameWindow *window, UnsignedInt pos );
 // Nothing defines this name; its pin is the five-byte ILT ?j_000148a8@@YAXXZ
 // (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x008be210), so bind it there.
-#pragma comment(linker, "/alternatename:?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z=?j_000148a8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z=?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z")
 
 
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////

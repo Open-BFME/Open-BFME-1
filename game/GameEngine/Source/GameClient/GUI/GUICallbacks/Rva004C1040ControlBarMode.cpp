@@ -12,13 +12,13 @@ extern GameWindowManager *TheWindowManager;
 class ControlBar;
 extern ControlBar *TheControlBar;
 
-void j_00002847(void);
-void j_00024848(void);
-void j_00012f21(void);
+extern "C" void __identifier("?HideControlBar@@YAX_N@Z")() throw(...);
+extern "C" void __identifier("?ShowControlBar@@YAX_N@Z")() throw(...);
+extern "C" void __identifier("?Rva0049E5A0@ControlBar@@QAEHXZ")() throw(...);
 
 typedef void (__cdecl *ControlBarLetterboxFn)(bool immediate);
-#define HideControlBar(immediate) (((ControlBarLetterboxFn)j_00002847)(immediate))
-#define ShowControlBar(immediate) (((ControlBarLetterboxFn)j_00024848)(immediate))
+#define HideControlBar(immediate) (((ControlBarLetterboxFn)__identifier("?HideControlBar@@YAX_N@Z"))(immediate))
+#define ShowControlBar(immediate) (((ControlBarLetterboxFn)__identifier("?ShowControlBar@@YAX_N@Z"))(immediate))
 
 void Rva004C1040(int unused)
 {
@@ -26,7 +26,7 @@ void Rva004C1040(int unused)
 	if (TheWindowManager != 0)
 	{
 		HideControlBar(1);
-		int mode = ((int (__fastcall *)(ControlBar *))j_00012f21)(TheControlBar);
+		int mode = ((int (__fastcall *)(ControlBar *))__identifier("?Rva0049E5A0@ControlBar@@QAEHXZ"))(TheControlBar);
 		if (mode > 0 && mode <= 2)
 			ShowControlBar(1);
 	}

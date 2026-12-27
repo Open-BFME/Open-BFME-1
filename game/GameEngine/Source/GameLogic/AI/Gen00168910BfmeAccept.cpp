@@ -143,7 +143,7 @@ struct XferErrorStorage { char *text; int tag; };
 // Named directly, so no stand-in spelling can hide a wrong reference.
 extern "C" void *__identifier("??_7TeamInQueue@@6B@")[];
 extern void j_0002fee6();
-extern void j_0003e81f();
+extern "C" void __identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 
 typedef void (__cdecl *BfmeFieldXfer)(BfmeSeedTarget *target, void *value);
 
@@ -375,7 +375,7 @@ void Gen_00168910::bfmeAccept(BfmeSeedTarget *target)
 	target->xferUnsignedInt((UnsignedInt *)&m_field1C);
 	(void)&Rva0010C3C0((MidVirtualSlot90Receiver *)target, m_field74);
 	target->xferUnsignedInt((UnsignedInt *)&m_field28);
-	((BfmeFieldXfer)j_0003e81f)(target, &m_field2C);
+	((BfmeFieldXfer)__identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(target, &m_field2C);
 	target->xferUnsignedInt((UnsignedInt *)&m_field30);
 	target->xferObjectID(&m_field34);
 	target->xferBool((Bool *)&m_field40);

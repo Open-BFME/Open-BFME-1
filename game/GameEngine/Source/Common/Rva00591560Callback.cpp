@@ -12,7 +12,7 @@ void __cdecl operator delete( void *block ) throw();
 extern void j_00046538();							// ?j_00046538@@YAXXZ, ILT 0x00046538
 extern void j_00011900();							// ?j_00011900@@YAXXZ, ILT 0x00011900
 extern void j_00006bfe();							// ?j_00006bfe@@YAXXZ, ILT 0x00006BFE
-extern void j_00002e69();							// ?j_00002e69@@YAXXZ, ILT 0x00002E69
+extern "C" void __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z")() throw(...);							// ?j_00002e69@@YAXXZ, ILT 0x00002E69
 
 class Rva00591560Resource
 {
@@ -72,7 +72,7 @@ int __cdecl rva00591560Callback( Rva00591560Context *context, int message )
 	Rva00591560FindTarget findTarget = { &j_00046538 };
 	Rva00591560RunTarget runTarget = { &j_00011900 };
 	Rva00591560DestroyTarget destroyTarget = { &j_00006bfe };
-	Rva00591560ClearTarget clearTarget = { &j_00002e69 };
+	Rva00591560ClearTarget clearTarget = { &__identifier("?winSetUserData@GameWindow@@QAEXPAX@Z") };
 
 	if( context )
 	{

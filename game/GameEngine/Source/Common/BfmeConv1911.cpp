@@ -39,7 +39,7 @@ public:
 	virtual void bfmeByteBG(unsigned char *dst);
 };
 
-extern void j_00008ca1(void);
+extern "C" void __identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 extern void j_00034815(void);
 typedef void (__cdecl *BfmeXferCall)(BfmeAgentBG *, void *);
 extern "C" void _ReadWriteBarrier(void);
@@ -157,7 +157,7 @@ void BfmeHostBG::bfmeSaveBG(BfmeAgentBG *ag)
 {
 	ag->bfmeMarkBG(m_bfmeSlotHBG);
 
-	((BfmeXferCall)j_00008ca1)(ag, m_bfmeSlotABG);
+	((BfmeXferCall)__identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(ag, m_bfmeSlotABG);
 	((BfmeXferCall)j_00034815)(ag, m_bfmeSlotBBG);
 
 	ag->bfmeByteBG(&m_bfmeSlotCBG);

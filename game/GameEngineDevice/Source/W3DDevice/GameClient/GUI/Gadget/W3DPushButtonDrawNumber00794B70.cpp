@@ -90,11 +90,11 @@ public:
 	Int winGetSize( Int *width, Int *height );
 };
 
-extern void j_0002db7d();
+extern "C" void __identifier("?winGetFont@GameWindow@@QAEPAVGameFont@@XZ")() throw(...);
 static __forceinline GameFont *winGetFontViaIlt( GameWindow *window )
 {
 	typedef GameFont *(GameWindow::*GetFont)();
-	union { void (*fn)(); GetFont call; } get = { j_0002db7d };
+	union { void (*fn)(); GetFont call; } get = { __identifier("?winGetFont@GameWindow@@QAEPAVGameFont@@XZ") };
 	return (window->*get.call)();
 }
 

@@ -20,7 +20,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00026ab2@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1CivilianSpawnUpdateModuleDataMemberB@@QAE@XZ=?j_00026ab2@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1CivilianSpawnUpdateModuleDataMemberB@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
 private:
 	unsigned char m_pad[0x4];
 };

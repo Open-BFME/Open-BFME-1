@@ -121,7 +121,7 @@ extern AI *TheAI;
 extern TeamFactory *TheTeamFactory;
 extern int GetGameLogicRandomValue(Int lo, Int hi, char *file, Int line);
 extern void j_0000314d();
-extern void j_00044c2e();
+extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
 extern void j_0002a054();
 
 // ?onEnter@GiantBirdGuardReturnState@@UAE?AW4StateReturnType@@XZ
@@ -149,7 +149,7 @@ StateReturnType GiantBirdGuardReturnState::onEnter()
 				void *asVoid;
 				FindTeamCall asMember;
 			} findTeamCast;
-			findTeamCast.asVoid = (void *)j_00044c2e;
+			findTeamCast.asVoid = (void *)__identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z");
 			Team *team = (TheTeamFactory->*findTeamCast.asMember)(machine->m_otherID);
 			if (team)
 			{

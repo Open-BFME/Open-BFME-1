@@ -26,7 +26,7 @@ struct PreferenceNode
 };
 
 // Retail lookup ILT 0x0000AEAC reaches the ledger tree body at 0x00080600.
-extern void j_0000aeac();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 class PreferenceMap
 {
@@ -34,7 +34,7 @@ public:
 	__forceinline PreferenceNode *find(const AsciiString &key) const
 	{
 		typedef PreferenceNode *(PreferenceMap::*Find)(const AsciiString &) const;
-		union { void (*fn)(); Find call; } lookup = { j_0000aeac };
+		union { void (*fn)(); Find call; } lookup = { __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z") };
 		return (this->*lookup.call)(key);
 	}
 	PreferenceNode *end(void) const { return m_end; }

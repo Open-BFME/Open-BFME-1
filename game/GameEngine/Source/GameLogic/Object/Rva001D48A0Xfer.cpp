@@ -83,28 +83,28 @@ template<class R> __forceinline R rva001D48A0Call0(void (*fn)(), void *self)
     return (reinterpret_cast<Receiver *>(self)->*call.member)();
 }
 
-void j_00031656();
-void j_00033fcd();
-void j_000361ce();
-void j_0000335f();
+extern "C" void __identifier("?removeObjectFromLookupTable@GameLogic@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?addObjectToLookupTable@GameLogic@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?xfer@?$BitFlags@$0MA@@@QAEXPAVXfer@@@Z")() throw(...);
 
-void j_0003c8e9();
-void j_00009b01();
-void j_0000e570();
-void j_00005a7e();
-void j_00035a0d();
-void j_00026dd7();
-void j_00044c2e();
-void j_0002c566();
-void j_00008e72();
-void j_000251e4();
-void j_00049945();
-void j_00044ce7();
-void j_0002fc1b();
-void j_0003fbcf();
-void j_0000b81b();
-void j_0003f75b();
-void j_00009025();
+extern "C" void __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z")() throw(...);
+extern "C" void __identifier("?getID@Drawable@@QBE?AW4DrawableID@@XZ")() throw(...);
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
+extern "C" void __identifier("?setID@Drawable@@QAEXW4DrawableID@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSaveBH@BfmeSubTwoBH@@QAEXPAVBfmeAgentBH@@@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
+extern "C" void __identifier("?setOrRestoreTeam@Object@@IAEXPAVTeam@@_N@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva001C4CC0@@QAEXPAVRva001C4CC0XferView@@@Z")() throw(...);
+extern "C" void __identifier("?removeObject@Radar@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?clear@?$_List_base@UGen_t_001c6230_p8cd@@V?$allocator@UGen_t_001c6230_p8cd@@@_STL@@@_STL@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?xfer@BfmeWeaponSetFlags@@QAEXPAVBfmeWeaponSetXferView@@@Z")() throw(...);
+extern "C" void __identifier("?transfer@NamedBits1CB730@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva001C2E50@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeTakeHP@BfmeThingHP@@QAEXPAVBfmeItemHP@@@Z")() throw(...);
+extern "C" void __identifier("??$__copy@PAVDamageInfo@@PAV1@H@_STL@@YAPAVDamageInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z")() throw(...);
 
 class MidVirtualSlot90Receiver;
 Xfer &Rva0010C3C0(MidVirtualSlot90Receiver *, void *);
@@ -193,10 +193,10 @@ __forceinline void rva001D48A0SetID(void *owner, unsigned int id)
     if (rva001D48A0Field<unsigned int>(owner, 0x74) == id)
         return;
     if (rva001D48A0Field<unsigned int>(owner, 0x74))
-        rva001D48A0Call<void, void *>(j_00031656, reinterpret_cast<void *>(TheGameLogic), owner);
+        rva001D48A0Call<void, void *>(__identifier("?removeObjectFromLookupTable@GameLogic@@QAEXPAVObject@@@Z"), reinterpret_cast<void *>(TheGameLogic), owner);
     rva001D48A0Field<unsigned int>(owner, 0x74) = id;
     if (id)
-        rva001D48A0Call<void, void *>(j_00033fcd, reinterpret_cast<void *>(TheGameLogic), owner);
+        rva001D48A0Call<void, void *>(__identifier("?addObjectToLookupTable@GameLogic@@QAEXPAVObject@@@Z"), reinterpret_cast<void *>(TheGameLogic), owner);
 }
 __forceinline unsigned int rva001D48A0StateID(void *ai)
 {
@@ -207,7 +207,7 @@ __forceinline unsigned int rva001D48A0StateID(void *ai)
 }
 __forceinline void *rva001D48A0Goal(void *ai)
 {
-    return rva001D48A0Call0<void *>(j_0000e570, rva001D48A0Field<void *>(ai, 0x30));
+    return rva001D48A0Call0<void *>(__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"), rva001D48A0Field<void *>(ai, 0x30));
 }
 __forceinline unsigned int rva001D48A0GoalID(void *ai)
 {
@@ -281,7 +281,7 @@ template<> __forceinline Rva001D28F0Element *__copy<Rva001D28F0Element *, Rva001
 {
     typedef Rva001D28F0Element *(__cdecl *Copy)(Rva001D28F0Element *, Rva001D28F0Element *,
                                             Rva001D28F0Element *, const random_access_iterator_tag &, int *);
-    union { void (*fn)(); Copy copy; } call = { j_00009025 };
+    union { void (*fn)(); Copy copy; } call = { __identifier("??$__copy@PAVDamageInfo@@PAV1@H@_STL@@YAPAVDamageInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z") };
     return call.copy(first, last, result, tag, distance);
 }
 }
@@ -361,13 +361,13 @@ void Object::DoXfer(Xfer &xfer)
         Rva001D48A0Matrix matrix = field<Rva001D48A0Matrix>(-0x58);
         BfmeParticleSystemXferMatrix(xfer, &matrix);
         if (receiver->IsLoading())
-            rva001D48A0Call<void, const Rva001D48A0Matrix *>(j_000361ce, owner, &matrix);
+            rva001D48A0Call<void, const Rva001D48A0Matrix *>(__identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z"), owner, &matrix);
     }
     receiver->unsignedByte(&field<unsigned char>(0x2e4));
     if (nonLightCRC)
         xferBlob_0010CC40(&xfer, &field<unsigned int>(0x1c4));
     else
-        rva001D48A0Call<void, Xfer *>(j_0000335f, &field<unsigned int>(0x1c4), &xfer);
+        rva001D48A0Call<void, Xfer *>(__identifier("?xfer@?$BitFlags@$0MA@@@QAEXPAVXfer@@@Z"), &field<unsigned int>(0x1c4), &xfer);
     receiver->snapshot(field<void *>(0x1b0));
     receiver->unsignedInteger(&field<unsigned int>(0x240));
     if (receiver->IsLightCRC())
@@ -406,7 +406,7 @@ void Object::DoXfer(Xfer &xfer)
         }
         for (int i = 0; i < 4; ++i)
         {
-            void *weapon = rva001D48A0Call<void *, int>(j_0003c8e9, &field<unsigned int>(0x204), i);
+            void *weapon = rva001D48A0Call<void *, int>(__identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z"), &field<unsigned int>(0x204), i);
             if (weapon) receiver->snapshot(weapon);
         }
         return;
@@ -417,7 +417,7 @@ void Object::DoXfer(Xfer &xfer)
     Rva0010C3C0(typed, &field<unsigned int>(0x18));
     Rva0010C3C0(typed, &field<unsigned int>(0x1c));
     Rva001D48A0VirtualView *draw = reinterpret_cast<Rva001D48A0VirtualView *>(owner)->pointer28();
-    unsigned int drawableId = draw ? rva001D48A0Call0<unsigned int>(j_00009b01, draw) : 0;
+    unsigned int drawableId = draw ? rva001D48A0Call0<unsigned int>(__identifier("?getID@Drawable@@QBE?AW4DrawableID@@XZ"), draw) : 0;
     if (!receiver->IsCRC()) Rva0010C3E0(typed, &drawableId);
     if (receiver->IsLoading())
     {
@@ -426,18 +426,18 @@ void Object::DoXfer(Xfer &xfer)
             Rva001D48A0Exception error;
             rva001D48A0Throw(error, 0);
         }
-        rva001D48A0Call<void, unsigned int>(j_00005a7e, draw, drawableId);
+        rva001D48A0Call<void, unsigned int>(__identifier("?setID@Drawable@@QAEXW4DrawableID@@@Z"), draw, drawableId);
     }
     receiver->text(&field<AsciiString>(0x24));
-    rva001D48A0Call<void, Xfer *>(j_00035a0d, &field<unsigned int>(0x30), &xfer);
+    rva001D48A0Call<void, Xfer *>(__identifier("?bfmeSaveBH@BfmeSubTwoBH@@QAEXPAVBfmeAgentBH@@@Z"), &field<unsigned int>(0x30), &xfer);
     receiver->integerCoord2(&field<int>(0x3c));
     receiver->integerCoord2(&field<int>(0x44));
-    rva001D48A0Call<void, Xfer *>(j_00026dd7, &field<unsigned int>(0xb0), &xfer);
+    rva001D48A0Call<void, Xfer *>(__identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z"), &field<unsigned int>(0xb0), &xfer);
     receiver->unsignedByte(&field<unsigned char>(0x2e3));
     receiver->unsignedInteger(&field<unsigned int>(0x30c));
     if (receiver->IsLoading())
     {
-        team = rva001D48A0Call<void *, unsigned int>(j_00044c2e, TheTeamFactory, teamId);
+        team = rva001D48A0Call<void *, unsigned int>(__identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z"), TheTeamFactory, teamId);
         if (!team)
         {
             Rva001D48A0Exception error;
@@ -445,19 +445,19 @@ void Object::DoXfer(Xfer &xfer)
         }
         struct Restore { void method(void *, bool); };
         typedef void (Restore::*Fn)(void *, bool);
-        union { void (*fn)(); Fn member; } call = { j_0002c566 };
+        union { void (*fn)(); Fn member; } call = { __identifier("?setOrRestoreTeam@Object@@IAEXPAVTeam@@_N@Z") };
         (reinterpret_cast<Restore *>(owner)->*call.member)(team, true);
     }
     receiver->snapshot(&field<unsigned int>(0x4c));
     receiver->real(&field<float>(0x134));
     receiver->real(&field<float>(0x138));
     receiver->real(&field<float>(0x13c));
-    rva001D48A0Call<void, Xfer *>(j_00008e72, &field<unsigned int>(0x144), &xfer);
+    rva001D48A0Call<void, Xfer *>(__identifier("?xfer@Rva001C4CC0@@QAEXPAVRva001C4CC0XferView@@@Z"), &field<unsigned int>(0x144), &xfer);
     receiver->boolean(&field<bool>(0x2e7));
     for (int i = 0; i < 11; ++i)
         receiver->unsignedInteger(&field<unsigned int>(0x148 + i * 4));
     if (receiver->IsLoading() && field<void *>(0x1ac))
-        rva001D48A0Call<void, void *>(j_000251e4, TheRadar, owner);
+        rva001D48A0Call<void, void *>(__identifier("?removeObject@Radar@@QAEXPAVObject@@@Z"), TheRadar, owner);
     if (receiver->IsStoring())
     {
         void *container = field<void *>(0x1b4);
@@ -477,7 +477,7 @@ void Object::DoXfer(Xfer &xfer)
     Rva0010C3C0(typed, &field<unsigned int>(0x254));
     typedef _STL::pair<int, AsciiString> MissingTrigger;
     _STL::list<MissingTrigger> &missingTriggers = field<_STL::list<MissingTrigger> >(0x2b0);
-    rva001D48A0Call0<void>(j_00049945, &missingTriggers);
+    rva001D48A0Call0<void>(__identifier("?clear@?$_List_base@UGen_t_001c6230_p8cd@@V?$allocator@UGen_t_001c6230_p8cd@@@_STL@@@_STL@@QAEXXZ"), &missingTriggers);
     *receiver == field<signed char>(0x2e6);
     receiver->unsignedInteger(&field<unsigned int>(0x2a0));
     receiver->integerCoord3(&field<int>(0x2a4));
@@ -547,11 +547,11 @@ void Object::DoXfer(Xfer &xfer)
     Rva0010C3C0(typed, &field<unsigned int>(0x270));
     receiver->unsignedInteger(&field<unsigned int>(0x274));
     receiver->snapshot(field<void *>(0x188));
-    rva001D48A0Call<void, Xfer *>(j_00044ce7, &field<unsigned int>(0x23c), &xfer);
+    rva001D48A0Call<void, Xfer *>(__identifier("?xfer@BfmeWeaponSetFlags@@QAEXPAVBfmeWeaponSetXferView@@@Z"), &field<unsigned int>(0x23c), &xfer);
     signed char *weaponSlot = &field<signed char>(0x244);
     for (int i = 0; i < 4; ++i) *receiver == weaponSlot[i];
     receiver->snapshot(&field<unsigned int>(0x204));
-    rva001D48A0Call<void, Xfer *>(j_0002fc1b, &field<unsigned int>(0x260), &xfer);
+    rva001D48A0Call<void, Xfer *>(__identifier("?transfer@NamedBits1CB730@@QAEXPAVXfer@@@Z"), &field<unsigned int>(0x260), &xfer);
     receiver->text(&field<AsciiString>(0x2c8));
     if (version.version >= 11) receiver->text(&field<AsciiString>(0x2cc));
     receiver->boolean(&field<bool>(0x2e1));
@@ -573,7 +573,7 @@ void Object::DoXfer(Xfer &xfer)
         for (unsigned int i = 0; i < count; ++i)
         {
             Rva001D28F0Element item;
-            rva001D48A0Call<void, Xfer *>(j_0003f75b, &item, &xfer);
+            rva001D48A0Call<void, Xfer *>(__identifier("?bfmeTakeHP@BfmeThingHP@@QAEXPAVBfmeItemHP@@@Z"), &item, &xfer);
             field<_STL::vector<Rva001D28F0Element> >(0x2ec).push_back(item);
         }
     }
@@ -593,7 +593,7 @@ void Object::DoXfer(Xfer &xfer)
             receiver->text(&oldName);
         }
         if (version.version >= 7)
-            rva001D48A0Call<void, Xfer *>(j_0003fbcf, &field<unsigned int>(0x314), &xfer);
+            rva001D48A0Call<void, Xfer *>(__identifier("?xfer@Rva001C2E50@@QAEXPAVXfer@@@Z"), &field<unsigned int>(0x314), &xfer);
         else if (version.version >= 6)
         {
             receiver->integer(&field<int>(0x318));
@@ -625,7 +625,7 @@ void Object::DoXfer(Xfer &xfer)
         if (rva001D48A0Field<unsigned int>(const_cast<Rva001D48A0Override *>(objectTemplate), 0xcc) & 0x08000000)
         {
             if (!(field<unsigned char>(0x2e4) & 1) || (field<Rva001D48A0VirtualView *>(0x1a0) && !field<Rva001D48A0VirtualView *>(0x1a0)->boolean20()))
-                rva001D48A0Call<void, void *>(j_0000b81b, rva001D48A0Field<void *>(TheAI, 0xc), owner);
+                rva001D48A0Call<void, void *>(__identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z"), rva001D48A0Field<void *>(TheAI, 0xc), owner);
         }
     }
 }

@@ -78,7 +78,7 @@ protected:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *);
 
@@ -92,7 +92,7 @@ Bool AIFollowPathAsTeamState::computePath()
 {
 	if (Glo012F0239 && TheCRCParameterCheck)
 	{
-		((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: ComputePath33");
 	}
 
@@ -117,7 +117,7 @@ Bool AIFollowPathAsTeamState::computePath()
 
 	if (Glo012F0239 && TheCRCParameterCheck)
 	{
-		((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: ComputePath34");
 	}
 	AIUpdateInterface *fallbackAI = m_machine->m_owner->m_ai;

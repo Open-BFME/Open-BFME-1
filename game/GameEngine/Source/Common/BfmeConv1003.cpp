@@ -8,7 +8,7 @@
 extern void j_00020c84();
 extern void j_0000a754();
 extern void j_0003fbf7();
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 typedef void (__fastcall *VoidOn)(void *object);
 typedef void *(__fastcall *GoalOf)(void *object);
@@ -77,9 +77,9 @@ int BfmeC1003::bfmeGo1003C()
 	if (!m_bfmeSink)
 		return -2;
 
-	void *g = ((GoalOf)j_0000e570)(m_bfmeHold);
+	void *g = ((GoalOf)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_bfmeHold);
 
-	if (g && g != ((GoalOf)j_0000e570)(m_bfmeSink))
+	if (g && g != ((GoalOf)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_bfmeSink))
 		m_bfmeSink->bfmeSet1003(g);
 
 	return m_bfmeSink->bfmeRun1003();

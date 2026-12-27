@@ -12,7 +12,7 @@ public:
 	AptMovieRecord *find(const AsciiString &movie);
 // Nothing defines this name; its pin is the ILT ?j_00014d49@@YAXXZ
 // (gen-thunk thunks_009.cpp; target 0x0086a470), so bind it there.
-#pragma comment(linker, "/alternatename:?find@AptMovieRegistry@@QAEPAUAptMovieRecord@@ABVAsciiString@@@Z=?j_00014d49@@YAXXZ")
+#pragma comment(linker, "/alternatename:?find@AptMovieRegistry@@QAEPAUAptMovieRecord@@ABVAsciiString@@@Z=??$_M_find@VAsciiString@@@?$hashtable@URva0046A470Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0046A470ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0046A470Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva0046A470Value@@@1@ABVAsciiString@@@Z")
 
 };
 

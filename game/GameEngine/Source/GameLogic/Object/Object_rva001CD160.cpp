@@ -75,13 +75,13 @@ public:
 	virtual HordeContainInterface *getHordeContainInterface() = 0;
 };
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003251f();
 
 void Object::rva001CD160(const BitFlags<320> &flags)
 {
 	typedef const Rva001CD160OverrideView *(Rva001CD160OverrideView::*FinalOverrideFn)() const;
-	union { void (*fn)(); FinalOverrideFn call; } finalOverride = { j_000022bb };
+	union { void (*fn)(); FinalOverrideFn call; } finalOverride = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 
 	Rva001CD160TemplateView *thingTemplate =
 		reinterpret_cast<Rva001CD160TemplateView *>(m_template);

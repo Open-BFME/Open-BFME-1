@@ -53,7 +53,7 @@ public:
 };
 
 void j_0000432c();
-void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 typedef unsigned char (__fastcall *Rva00175C00IsGoalDestroyed)(Rva00175C00StateMachine *);
 typedef void *(__fastcall *Rva00175C00GetGoalObject)(Rva00175C00StateMachine *);
@@ -64,7 +64,7 @@ StateReturnType AIAttackMeleeHordeWaitPathState::onEnter()
 
     if (((Rva00175C00IsGoalDestroyed)j_0000432c)(m_machine))
         return STATE_SUCCESS;
-    if (!((Rva00175C00GetGoalObject)j_0000e570)(m_machine))
+    if (!((Rva00175C00GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine))
         return STATE_SUCCESS;
 
     m_goalFrame = TheGameLogic->m_frame;

@@ -21,9 +21,9 @@ inline void Coord3D::add(const Coord3DBase *c) {x+=c->x;y+=c->y;z+=c->z;}
 extern void j_0003a391();
 extern void j_00015ae6();
 extern void j_00027bc9();
-extern void j_000171e8();
+extern "C" void __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z")() throw(...);
 extern void j_00009a89();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class Call003E3B20 {};
 template<class P> __forceinline P callPointer003E3B20(void (*f)())
 {
@@ -77,11 +77,11 @@ void VectorAdjust003E3B20::adjust(Object003E3B20 *source,Object003E3B20 *target,
         position.scale((float)count);
         position.add(&origin);
         ICoord2D coordinate;
-        if (CALL(WorldCall,this,j_000171e8)(&position,&coordinate)) return;
+        if (CALL(WorldCall,this,__identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z"))(&position,&coordinate)) return;
         PathfindCell *cell=cellAt(layer,coordinate);
         if (!cell) return;
         Template003E3B20 *t=target->m_template;
-        if (t && t->nextOverride) t=CALL(OverrideCall,t->nextOverride,j_000022bb)();
+        if (t && t->nextOverride) t=CALL(OverrideCall,t->nextOverride,__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ"))();
         if (t->uCC & 0x08000000) {
             int cellLayer=cell->getLayer();
             if (cellLayer>=17 && cellLayer<=64) continue;

@@ -11,10 +11,10 @@
 // ??0Rva006FB780Product@@QAE@P6AXXZ00@Z is pinned at ILT 0x0003574C, the 5-byte row ?j_0003574c@@YAXXZ whose target is an
 // already-matched body; nothing defines the name, so bind it to the stub row
 // the retail call uses rather than adding a second voice of that body.
-#pragma comment(linker, "/alternatename:??0Rva006FB780Product@@QAE@P6AXXZ00@Z=?j_0003574c@@YAXXZ")
-extern void j_0002fb3f(void);
-extern void j_0003be9e(void);
-extern void j_0003dfb4(void);
+#pragma comment(linker, "/alternatename:??0Rva006FB780Product@@QAE@P6AXXZ00@Z=?bfmeGo1050F@BfmeF1050@@QAEPAV1@HHH@Z")
+extern "C" void __identifier("?bfmeHeaderTemplateRegistryLanguage@@YA?AVHeaderTemplateString@@XZ")() throw(...);
+extern "C" void __identifier("?lookup@Rva00434A90@@SA_NPBDPAVUnicodeString@@@Z")() throw(...);
+extern "C" void __identifier("?rva004349D0CreateSubtitleEntry@@YAPAVSubtitleEntry@@PAVAsciiString@@HABVUnicodeString@@IHHHHH@Z")() throw(...);
 
 class Rva006FB780Product
 {
@@ -34,5 +34,5 @@ public:
 // ?create@Rva006FB780Host@@QAEPAVRva006FB780Product@@XZ
 Rva006FB780Product *Rva006FB780Host::create(void)
 {
-	return new Rva006FB780Product(j_0002fb3f, j_0003be9e, j_0003dfb4);
+	return new Rva006FB780Product(__identifier("?bfmeHeaderTemplateRegistryLanguage@@YA?AVHeaderTemplateString@@XZ"), __identifier("?lookup@Rva00434A90@@SA_NPBDPAVUnicodeString@@@Z"), __identifier("?rva004349D0CreateSubtitleEntry@@YAPAVSubtitleEntry@@PAVAsciiString@@HABVUnicodeString@@IHHHHH@Z"));
 }

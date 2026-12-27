@@ -16,10 +16,10 @@
 // slot 0 body 0x007AB170, Get_Obj_Space_Bounding_Sphere (0x007AB240) and
 // Get_Obj_Space_Bounding_Box (0x007AB270).
 void j_00040b1f();
-void j_000156a9();
-void j_000299a6();
+extern "C" void __identifier("?Get_Obj_Space_Bounding_Sphere@WaterTracksObj@@UBEXAAVSphereClass@@@Z")() throw(...);
+extern "C" void __identifier("?Get_Obj_Space_Bounding_Box@WaterTracksObj@@UBEXAAVAABoxClass@@@Z")() throw(...);
 
-extern "C" void (* const bfmeVftSH[3])() = { j_00040b1f, j_000156a9, j_000299a6 };
+extern "C" void (* const bfmeVftSH[3])() = { j_00040b1f, __identifier("?Get_Obj_Space_Bounding_Sphere@WaterTracksObj@@UBEXAAVSphereClass@@@Z"), __identifier("?Get_Obj_Space_Bounding_Box@WaterTracksObj@@UBEXAAVAABoxClass@@@Z") };
 
 class TextureBaseClass
 {

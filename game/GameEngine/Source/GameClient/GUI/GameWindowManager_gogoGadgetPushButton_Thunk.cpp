@@ -143,7 +143,7 @@ extern GameWindowManager *TheWindowManager;
 // Retail reaches these three helpers through incremental-link entry points;
 // call the thunks directly instead of aliasing a folded name onto them.
 extern void j_00047230();
-extern void j_00002e69();
+extern "C" void __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z")() throw(...);
 extern void j_000424f1();
 
 // ?gogoGadgetPushButton@GameWindowManager@@UAEPAVGameWindow@@PAV2@PAVGameFont@@_N@Z
@@ -159,7 +159,7 @@ GameWindow *GameWindowManager::gogoGadgetPushButton(GameWindow *parent,
 	union { void (*fn)(); SetOwner call; } setOwner = { j_00047230 };
 	(button->*setOwner.call)(parent->owner);
 	typedef void (GameWindow::*SetUserData)(void *) const;
-	union { void (*fn)(); SetUserData call; } setUserData = { j_00002e69 };
+	union { void (*fn)(); SetUserData call; } setUserData = { __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z") };
 	(button->*setUserData.call)(0);
 	assignDefaultGadgetLook(button, font, visual);
 	UnicodeString text = winTextLabelToText(parent->instanceData->textLabel);

@@ -54,11 +54,11 @@ protected:
 
 // Retail dispatch cells contain the deleting destructor and parse callback.
 extern void *g_0109BFB0[2];
-void j_00018e26();
-void j_00013b10();
+extern "C" void __identifier("??_GGen_dtor_001906d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?guard@Rva00190700Guard@@QAE_NPAX0@Z")() throw(...);
 extern "C" void *__identifier("?g_0109BFB0@@3PAPAXA")[2] =
 {
-    (void *)j_00018e26, (void *)j_00013b10
+    (void *)__identifier("??_GGen_dtor_001906d0@@UAEPAXI@Z"), (void *)__identifier("?guard@Rva00190700Guard@@QAE_NPAX0@Z")
 };
 
 class Rva00190610ParserRegistration : public BfmeParserRegistrationVE

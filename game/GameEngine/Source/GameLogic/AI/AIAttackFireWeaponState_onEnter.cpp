@@ -250,7 +250,7 @@ private:
 // ?j_000314d@@YAXXZ row or pin anywhere (gen-thunk neighbours are
 // 0x000314D0/D5/DA/DF), so the address is only reachable through the
 // pinned ?setGoalPosition@StateMachine name at that RVA.
-extern void j_000016a4();
+extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...);
 extern void j_00032dee();
 extern void j_0003960d();
 extern void j_000296a9();
@@ -372,7 +372,7 @@ StateReturnType AIAttackFireWeaponState::onEnter()
 
 	{
 		typedef Bool (Object::*ObjectFn_testStatus)(Int) const;
-		union { void (*fn)(); ObjectFn_testStatus call; } test_status_016a4 = { j_000016a4 };
+		union { void (*fn)(); ObjectFn_testStatus call; } test_status_016a4 = { __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z") };
 		if ((obj->*test_status_016a4.call)(0x25) &&
 			(*(const unsigned char *)((const char *)TheGameLogic + 0x3c) & 1))
 		{

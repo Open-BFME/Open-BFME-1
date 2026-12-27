@@ -79,7 +79,7 @@ typedef _STL::map<AsciiString, AsciiString, _STL::less<AsciiString>,
 
 // The retail map lookup is reached through this existing ILT. Keep its
 // observed member ABI without depending on competing template emitters.
-extern void j_0003e6da();
+extern "C" void __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")() throw(...);
 
 
 class UserPreferences : public PreferenceMap
@@ -128,7 +128,7 @@ int Rva004327E0(int, bool start)
                 void (*raw)();
                 AsciiString &(PreferenceMap::*lookup)(const AsciiString &);
             } target;
-            target.raw = j_0003e6da;
+            target.raw = __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z");
             assignText((static_cast<PreferenceMap &>(prefs).*target.lookup)("HasSeenLogoMovies"), "yes");
 			prefs.write();
 		}

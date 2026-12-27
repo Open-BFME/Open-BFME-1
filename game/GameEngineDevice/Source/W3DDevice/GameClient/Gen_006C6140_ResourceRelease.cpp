@@ -4,7 +4,7 @@
 // and guard shape of this body.
 
 extern void j_0004add1(void);
-extern void j_0000a2c2(void);
+extern "C" void __identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ")() throw(...);
 extern void j_00018403(void);
 extern void j_0004a07f(void);
 
@@ -33,7 +33,7 @@ public:
 			void (*function)(void);
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0000a2c2;
+		thunk.function = __identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 };

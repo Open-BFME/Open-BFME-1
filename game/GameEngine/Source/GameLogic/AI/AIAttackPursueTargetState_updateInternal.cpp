@@ -183,14 +183,14 @@ public:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *BfmePursueCritterDesyncLog)(void *, const char *);
 
 static void bfmePursueLog(const char *message)
 {
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((BfmePursueCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck, message);
+		((BfmePursueCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck, message);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h

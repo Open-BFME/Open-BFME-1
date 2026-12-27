@@ -41,7 +41,7 @@ enum KindOfType
 #include "../../Common/Thing/thing.h"
 
 // Retail routes these two calls through incremental-link thunks.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003251f();
 
 class Object;
@@ -98,7 +98,7 @@ public:
 void Object::rva001CD420(const ModelConditionFlags &flags, Bool forceReplace)
 {
 	typedef const Overridable *(Overridable::*FinalOverrideFn)() const;
-	union { void (*fn)(); FinalOverrideFn call; } finalOverride = { j_000022bb };
+	union { void (*fn)(); FinalOverrideFn call; } finalOverride = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 
 	ThingTemplate *thingTemplate = m_template;
 	if (thingTemplate != 0 && thingTemplate->m_nextOverride != 0)

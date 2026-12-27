@@ -15,7 +15,7 @@
 
 // Incremental-link thunks the retail body calls through directly.
 extern void j_00001140(void);
-extern void j_000022bb(void);
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0002369b(void);
 extern void j_0002990b(void);
 extern void j_00029c08(void);
@@ -95,7 +95,7 @@ static __forceinline const Overridable *finalOverride(const Overridable *overrid
 	{
 		void (*fn)();
 		Fn call;
-	} u = { j_000022bb };
+	} u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 
 	return (overridable->*u.call)();
 }

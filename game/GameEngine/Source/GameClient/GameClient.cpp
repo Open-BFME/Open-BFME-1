@@ -189,7 +189,7 @@ public:
 };
 
 
-void j_00041349();
+extern "C" void __identifier("?bfmeReset@@YAXXZ")() throw(...);
 void __cdecl bfmeDeallocate(void *block, unsigned int bytes);
 extern const char g_Rva0107301CEmptyString[];
 
@@ -276,7 +276,7 @@ void GameClient::reset( void )
 	reinterpret_cast<BfmeResetSubsystem *>(TheRayEffects)->reset();
 	reinterpret_cast<BfmeResetSubsystem *>(TheVideoPlayer)->reset();
 	((BfmeResetSubsystem *)TheAnimationSoundModuleManager)->reset();
-	j_00041349();
+	__identifier("?bfmeReset@@YAXXZ")();
 
 	BfmeResetSubsystem *subsystem = reinterpret_cast<BfmeResetSubsystem *>(TheSnowManager);
 	if (subsystem)

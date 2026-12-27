@@ -218,7 +218,7 @@ typedef Real (PolygonTrigger::*GetAreaValueCall)() const;
 extern void j_00007ad6();
 extern void j_0001f253();
 extern void j_000241fe();
-extern void j_00044c2e();
+extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
 extern void j_00045a02();
 
 typedef Object *(GameLogic::*FindObjectByIDCall)(Int);
@@ -268,7 +268,7 @@ StateReturnType AIGuardInnerState::onEnter()
 			void *asVoid;
 			FindTeamByIDCall asMember;
 		} findTeamCast;
-		findTeamCast.asVoid = (void *)j_00044c2e;
+		findTeamCast.asVoid = (void *)__identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z");
 		Team *targetTeam = (TheTeamFactory->*findTeamCast.asMember)(
 			machine->m_teamToGuard);
 

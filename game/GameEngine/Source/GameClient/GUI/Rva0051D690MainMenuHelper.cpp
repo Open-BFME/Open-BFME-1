@@ -30,7 +30,7 @@ typedef unsigned int AudioHandle;
 // Retail constructs and destroys this 0x70-byte AudioEventRTS (the MiscAudio
 // sound at +0xD90) through the incremental-link thunks 0x00047b27 and
 // 0x00026f35, so the two calls are written against the thunks themselves.
-extern void j_00047b27();
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
 extern void j_00026f35();
 
 // EA's AudioEventRTS is defined in
@@ -48,7 +48,7 @@ public:
 	__forceinline Rva0051D690EventStorage(const Rva0051D690EventStorage &source)
 	{
 		union { void (*plain)(); void (Rva0051D690EventStorage::*call)(const Rva0051D690EventStorage &); }
-			target = { j_00047b27 };
+			target = { __identifier("??0AudioEventRTS@@QAE@ABV0@@Z") };
 		(this->*target.call)(source);
 	}
 	__forceinline ~Rva0051D690EventStorage()

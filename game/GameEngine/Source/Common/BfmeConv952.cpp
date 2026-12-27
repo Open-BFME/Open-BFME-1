@@ -25,14 +25,14 @@ public:
 	float m_bfmeY;
 };
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 typedef BfmeTarget952 *(__fastcall *BfmeGoalThunk952)(BfmeHolder952 *);
 
 bool BfmeCheck952::bfmeNear952()
 {
 	BfmeTarget952 *t = reinterpret_cast<BfmeGoalThunk952>(
-		&j_0000e570)(m_bfmeHolder);
+		&__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_bfmeHolder);
 	if (t) {
 		float dx = t->m_bfmeX - m_bfmeX;
 		float dy = t->m_bfmeY - m_bfmeY;

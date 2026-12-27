@@ -249,7 +249,7 @@ public:
 	~Rva000C0B90MapMetaDataReader();
 };
 
-#pragma comment(linker, "/alternatename:??1Rva000C0B90MapMetaDataReader@@QAE@XZ=?j_0003404f@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva000C0B90MapMetaDataReader@@QAE@XZ=??1MapMetaDataReader@@QAE@XZ")
 
 // INIMapCache.cpp defines the parse table and its two coordinate callbacks.
 
@@ -322,4 +322,4 @@ void Rva000C1E50::parseMapCacheDefinition( INI *ini )
 #undef md
 
 // 0x0002756B (ILT, body 0x00078540): the MapMetaData destructor.
-#pragma comment(linker, "/alternatename:??1Gen_uw_0002756b@@QAE@XZ=?j_0002756b@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Gen_uw_0002756b@@QAE@XZ=??1MapMetaData@@QAE@XZ")

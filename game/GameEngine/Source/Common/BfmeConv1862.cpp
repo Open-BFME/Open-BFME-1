@@ -2,7 +2,7 @@
 #include "StringInline.h"
 void __cdecl operator delete(void *block);
 
-extern void j_0002756b();
+extern "C" void __identifier("??1MapMetaData@@QAE@XZ")() throw(...);
 
 class BfmeChildYJ
 {
@@ -34,7 +34,7 @@ BfmeOwnerYJ::~BfmeOwnerYJ()
 
 	if (child != 0)
 	{
-		CleanTarget target = { &j_0002756b };
+		CleanTarget target = { &__identifier("??1MapMetaData@@QAE@XZ") };
 		(child->*target.memberFunction)();
 		operator delete(child);
 	}

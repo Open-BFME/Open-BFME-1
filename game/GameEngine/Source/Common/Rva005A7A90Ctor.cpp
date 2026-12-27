@@ -2,12 +2,12 @@
 
 // Retail .rdata 0x0110D63C, 8 bytes: CommandTranslator's vftable per the
 // translateGameMessage row (slot 0), two ILT slots (vtable_lookup.py).
-void j_00022183();
-void j_0001e501();
+extern "C" void __identifier("?translateGameMessage@CommandTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005a7ad0@@UAEPAXI@Z")() throw(...);
 void *g_0110D63C[] =
 {
-	(void *)&j_00022183,
-	(void *)&j_0001e501,
+	(void *)&__identifier("?translateGameMessage@CommandTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z"),
+	(void *)&__identifier("??_GGen_dtor_005a7ad0@@UAEPAXI@Z"),
 };
 
 class Rva005A7A90

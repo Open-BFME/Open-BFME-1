@@ -32,7 +32,7 @@ extern unsigned char g_aptPalantirShowRequested;
 extern int g_aptPalantirWindow;
 extern const char g_rva01080FC0[2];
 extern const char g_rva01081238[];
-extern "C" void __cdecl __identifier("?j_00015235@@YAXXZ")();
+extern "C" void __cdecl __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 // ?aptPalantirOnInitialized@@YAXXZ
 void aptPalantirOnInitialized()
@@ -54,7 +54,7 @@ void aptPalantirOnInitialized()
 	}
 	union { void (*raw)(); char *(WindowManager::*member)(void *, const char *,
 		int, void *, int, int, int, int); }
-		add = { __identifier("?j_00015235@@YAXXZ") };
+		add = { __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z") };
 	(g_rva012F19E8WindowManager->*add.member)( (void *)g_aptPalantirWindow,
 		"BrightenJewel", 1, (void *)jewel, 0, 0, 0, 0 );
 }

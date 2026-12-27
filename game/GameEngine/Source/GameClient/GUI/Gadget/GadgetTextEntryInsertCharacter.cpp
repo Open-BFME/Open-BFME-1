@@ -128,9 +128,9 @@ WideChar character, signed char flags);
 extern void __cdecl GadgetTextEntryUpdateComposition(GameWindow *window);
 // Retail calls the 5-byte ILT thunk at 0x000148A8 (ledger row ?j_000148a8@@YAXXZ,
 // jmp to the cursor helper FUN_008be210), so the call names that row's symbol.
-extern void j_000148a8(void);
+extern "C" void __identifier("?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z")() throw(...);
 #define GadgetTextEntrySetCursorPosition \
-	(reinterpret_cast<void (__cdecl *)(GameWindow *, UnsignedInt)>(j_000148a8))
+	(reinterpret_cast<void (__cdecl *)(GameWindow *, UnsignedInt)>(__identifier("?GadgetTextEntrySetCursorPositionRva004BE210@@YAXPAVGameWindow@@I@Z")))
 
 typedef bool (__cdecl *BfmeCharacterValidator)(
 	WideChar character, UnsignedInt flags);

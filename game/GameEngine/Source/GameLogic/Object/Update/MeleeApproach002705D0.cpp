@@ -20,8 +20,8 @@ __forceinline void Melee002705D0AssignCoord(Coord3DBase &d, const Coord3DBase &s
 }
 
 class Melee002705D0Route {};
-extern void j_0001c675(); extern void j_0002f3c9();
-extern void j_000294e2(); extern void j_0003a17a();
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...); extern void j_0002f3c9();
+extern void j_000294e2(); extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_000176c5(); extern void j_000157da();
 extern void j_000065e1(); extern void j_00013eee();
 
@@ -49,7 +49,7 @@ public:
     virtual float slot01c(float x,float y,int layer,void *normal,bool flag) = 0;
     __forceinline int layer(Melee002705D0Object *obj,const Coord3D *pos) {
         typedef int (Melee002705D0Route::*Call)(Melee002705D0Object *,const Coord3D *);
-        union { void (*address)(); Call member; } route={j_0001c675};
+        union { void (*address)(); Call member; } route={__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")};
         return (((Melee002705D0Route *)this)->*route.member)(obj,pos);
     }
 };
@@ -155,7 +155,7 @@ bool AIUpdateInterface::requestMeleeApproachPath(Coord3D *destination,bool flag)
         distance.y-=pos.y;
         if (!(sqrt(distance.x*distance.x+distance.y*distance.y)<20.0f)) {
             if (Glo012F0239 && TheCRCParameterCheck)
-            ((void (__cdecl *)(void *,const char *,...))j_0003a17a)(TheCRCParameterCheck,
+            ((void (__cdecl *)(void *,const char *,...))__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                 "CritterDesync: requestMeleeApproachPath1 -- m_requestedDestination changing from %g,%g,%g to %g,%g,%g",
                 m_requestedDestination.x,m_requestedDestination.y,m_requestedDestination.z,pos.x,pos.y,pos.z);
             Melee002705D0AssignCoord(m_requestedDestination,pos);

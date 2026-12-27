@@ -303,11 +303,11 @@ Bool Pathfinder::adjustDestination(Object *obj,const LocomotorSet &locomotorSet,
 }
 
 #pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@RadiusContract003DEE30@@QAEPAV12@XZ=?j_000022bb@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getRadiusAndCenter@Pathfinder@RadiusContract003DEE30@@IAEXPBVObject@2@AAHAA_N@Z=?j_000461ff@@YAXXZ")
-#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@@QAEPAV1@XZ=?j_000022bb@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getRadiusAndCenter@Pathfinder@RadiusContract003DEE30@@IAEXPBVObject@2@AAHAA_N@Z=?getRadiusAndCenter@Pathfinder@@IAEXPBVObject@@AAHAA_N@Z")
+#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
 #pragma comment(linker, "/alternatename:?call@Rva003F4F70@@QAE_NPBUICoord2D@@HPAU2@PAX@Z=?j_0000e28c@@YAXXZ")
 #pragma comment(linker, "/alternatename:?test@BfmeCellTesterRva003F5340@@QAE_NHH@Z=?j_00046e6b@@YAXXZ")
-#pragma comment(linker, "/alternatename:_bfmeRetailCritterDesyncLog=?j_0003a17a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?call@Rva003F5340@@QAE_NPBUICoord2D@@HPAX@Z=?j_00011027@@YAXXZ")
-#pragma comment(linker, "/alternatename:?checkPathCost@Rva003E11E0@@QAEHPAVObject@@ABVLocomotorSet@@PBVCoord3D@@2@Z=?j_00038f19@@YAXXZ")
-#pragma comment(linker, "/alternatename:?tightenPath@Pathfinder@@IAEXPAVObject@@ABVLocomotorSet@@PAVCoord3D@@PBV4@@Z=?j_0000874c@@YAXXZ")
+#pragma comment(linker, "/alternatename:_bfmeRetailCritterDesyncLog=_bfmeRetailCritterDesyncLog")
+#pragma comment(linker, "/alternatename:?call@Rva003F5340@@QAE_NPBUICoord2D@@HPAX@Z=_Rva003F5340@12")
+#pragma comment(linker, "/alternatename:?checkPathCost@Rva003E11E0@@QAEHPAVObject@@ABVLocomotorSet@@PBVCoord3D@@2@Z=?checkPathCost@Pathfinder@@IAEHPAVObject@@ABVLocomotorSet@@PBUCoord3D@@2@Z")
+#pragma comment(linker, "/alternatename:?tightenPath@Pathfinder@@IAEXPAVObject@@ABVLocomotorSet@@PAVCoord3D@@PBV4@@Z=?tightenPath@Pathfinder@@IAEXPAVObject@@ABVLocomotorSet@@PAUCoord3D@@PBU4@@Z")

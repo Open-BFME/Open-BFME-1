@@ -103,7 +103,7 @@ public:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *, ...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h
@@ -195,7 +195,7 @@ StateReturnType AIFollowPathAsTeamState::onEnter()
 	ai->m_currentGoalPathIndex = m_index;
 
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(nextPos=%s) 44", nextPos ? "VALID" : "NULL");
 	setAdjustsDestination(nextPos != 0);
 	m_adjustFinal = true;
@@ -211,14 +211,14 @@ StateReturnType AIFollowPathAsTeamState::onEnter()
 			offset += 40.0f;
 		setPathExtraDistanceVia(ai, offset);
 		if (Glo012F0239 && TheCRCParameterCheck)
-			((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 				"CritterDesync: setAdjustDestination(FALSE) 45");
 		setAdjustsDestination(false);
 	}
 	else
 	{
 		if (Glo012F0239 && TheCRCParameterCheck)
-			((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 				"CritterDesync: setAdjustDestination(m_adjustFinal=%s) 46", m_adjustFinal ? "TRUE" : "FALSE");
 		setAdjustsDestination(m_adjustFinal);
 		setPathExtraDistanceVia(ai, 0.0f);

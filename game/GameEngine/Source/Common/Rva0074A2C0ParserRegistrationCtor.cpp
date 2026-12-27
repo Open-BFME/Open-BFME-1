@@ -51,11 +51,11 @@ protected:
 
 // Retail dispatch array; the following zero separator is outside its extent.
 extern void *g_01121AF0[2];
-void j_00034b0d();
-void j_0003a878();
+extern "C" void __identifier("??_GGen_dtor_0074a380@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0074FF10@@QAEXXZ")() throw(...);
 extern "C" void *__identifier("?g_01121AF0@@3PAPAXA")[2] =
 {
-    (void *)j_00034b0d, (void *)j_0003a878
+    (void *)__identifier("??_GGen_dtor_0074a380@@UAEPAXI@Z"), (void *)__identifier("?invoke@Rva0074FF10@@QAEXXZ")
 };
 
 class Rva0074A2C0ParserRegistration : public BfmeParserRegistrationVE

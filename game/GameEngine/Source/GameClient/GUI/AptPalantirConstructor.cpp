@@ -7,7 +7,7 @@
 // The destructor witnesses the base size, texture field, and three Coord2D arrays.
 #include "ascii_string.h"
 
-extern void j_0001d606();
+extern "C" void __identifier("?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z")() throw(...);
 extern void j_000336ae();
 
 // Empty routes for the two image ILT thunks: a member-pointer call through one
@@ -91,7 +91,7 @@ public:
 		{
 			void (*fn)();
 			Find call;
-		} u = { j_0001d606 };
+		} u = { __identifier("?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z") };
 		m_image = (((Route0001D606 *)TheMappedImageCollection)->*u.call)(
 			*(const AsciiString *)&name );
 	}

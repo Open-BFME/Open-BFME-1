@@ -105,7 +105,7 @@ public:
 	Object *m_containedBy;
 };
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003251f();
 extern void j_0001343f();
 extern void j_0003611a();
@@ -120,7 +120,7 @@ void Object::bfmePrepare(int value)
 		if (sub != 0)
 		{
 			typedef int (BfmeSubBIA::*Fn)();
-			union { void (*fn)(); Fn call; } u = { j_000022bb };
+			union { void (*fn)(); Fn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 			resolved = (BfmeResolvedThing *)(sub->*u.call)();
 		}
 	}

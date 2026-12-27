@@ -222,7 +222,7 @@ extern float g_bfmeDefaultBU;
 #define DRAWABLE_ICON_TWO 2.0f
 #define DRAWABLE_ICON_FOUR 4.0f
 
-extern void j_000016a4();
+extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...);
 extern void j_0001ff91();
 extern void j_00020824();
 extern void j_000211fc();
@@ -256,7 +256,7 @@ void Drawable::drawIconUI( void )
 	if ( DRAWABLE_ICON_TACTICAL_VIEW->worldToScreen(
 		&locals.m_healthBoxPosition, &locals.m_screenCenter ) )
 	{
-		DrawableIconStatusCall status = { j_000016a4 };
+		DrawableIconStatusCall status = { __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z") };
 		if ( !(reinterpret_cast<DrawableIconObjectCall *>( object )->*status.memberFunction)( 2 ) )
 			return;
 

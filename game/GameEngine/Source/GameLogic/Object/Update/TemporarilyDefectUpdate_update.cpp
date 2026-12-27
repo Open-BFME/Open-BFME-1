@@ -166,7 +166,7 @@ extern InGameUI *TheInGameUI;
 
 extern void j_00020824();
 extern void j_0001f253();
-extern void j_0002bcec();
+extern "C" void __identifier("?appendObjectIDArgument@GameMessage@@QAEXI@Z")() throw(...);
 
 // Retail calls Object::getControllingPlayer through ILT 0x00020824.
 static __forceinline Player *callGetControllingPlayer(Object *object)
@@ -188,7 +188,7 @@ static __forceinline Object *callFindObjectByID(GameLogic *logic, int id)
 static __forceinline void callAppendObjectIDArgument(GameMessage *message, UnsignedInt id)
 {
 	typedef void (GameMessage::*Fn)(UnsignedInt);
-	union { void (*fn)(); Fn call; } u = { j_0002bcec };
+	union { void (*fn)(); Fn call; } u = { __identifier("?appendObjectIDArgument@GameMessage@@QAEXI@Z") };
 	(message->*u.call)(id);
 }
 

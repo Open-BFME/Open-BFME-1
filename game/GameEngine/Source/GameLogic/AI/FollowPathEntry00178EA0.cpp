@@ -22,7 +22,7 @@ template<class T> struct PathVector00178EA0 {
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_0000a9d4();
 extern void j_0000ebab();
 extern void j_0003251f();
@@ -88,7 +88,7 @@ int hub() {
     return ((AIInternalMoveToState *)this)->AIInternalMoveToState::onEnter();
 } int run();
 };
-#define PATH_LOG ((void (__cdecl *)(void*,const char*,...))j_0003a17a)
+#define PATH_LOG ((void (__cdecl *)(void*,const char*,...))__identifier("bfmeRetailCritterDesyncLog"))
 int FollowPathEntry00178EA0::run() {
     FollowPathEntry00178EA0Object *obj=m_machine->m_owner;
     FollowPathEntry00178EA0AI *ai=obj->m_ai;

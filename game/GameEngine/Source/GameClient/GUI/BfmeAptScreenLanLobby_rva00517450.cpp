@@ -45,7 +45,7 @@ extern LANAPI *TheLAN;
 class GameEngine;
 extern GameEngine *TheGameEngine;
 extern void j_00010f8c();
-extern void j_00015235();
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 class BfmeX1070;
 
@@ -98,7 +98,7 @@ void Rva00517450LanLobby::rva00517450()
 	self->m_state = 0;
 	BfmeX1070 *owner = self->m_actionOwner;
 	// Retail calls ILT 0x00015235 (-> 0x004675F0); member-pointer call keeps ECX.
-	union { void (*fn)(); BfmeR1070Fn call; } target = { j_00015235 };
+	union { void (*fn)(); BfmeR1070Fn call; } target = { __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z") };
 	( ((BfmeR1070 *)g_rva012F19E8WindowManager)->*target.call )( owner, "CancelGame", 0, 0, 0, 0, 0, 0 );
 	MessageBoxOk( TheGameText->fetch( "GUI:HostLeftTitle" ),
 		TheGameText->fetch( "GUI:HostLeft" ), 0 );

@@ -257,7 +257,7 @@ extern class CRCParameterCheck *TheCRCParameterCheck;
 // __real@43160000 (150.0f), checked through the literal operands below.
 // The variadic DEBUG_LOG printer uses the existing ILT 0x0003A17A.
 // Both diagnostic strings below are read straight out of the retail image.
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void(__cdecl *DebugLogCall)(void *, const char *, ...);
 
 static const Real FAST_AS_POSSIBLE = 999999.0f;
@@ -339,7 +339,7 @@ StateReturnType AIFollowWaypointPathState::onEnter() {
 
   if (m_currentWaypoint->getNumLinks() > 0) {
     if (Glo012F0239 && reinterpret_cast<void *>(TheCRCParameterCheck))
-      ((DebugLogCall)j_0003a17a)(
+      ((DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(
           reinterpret_cast<void *>(TheCRCParameterCheck),
           "CritterDesync: setAdjustDestination(FALSE) 54");
     m_adjustDestinations = 0;
@@ -347,7 +347,7 @@ StateReturnType AIFollowWaypointPathState::onEnter() {
     // Retail evaluates isDoingGroundMovement() once for the log and again
     // for the store, in that order.
     if (Glo012F0239 && reinterpret_cast<void *>(TheCRCParameterCheck))
-      ((DebugLogCall)j_0003a17a)(
+      ((DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(
           reinterpret_cast<void *>(TheCRCParameterCheck),
           "CritterDesync: setAdjustDestination(ai->isDoingGroundMovement()=%s) "
           "55",

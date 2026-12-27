@@ -134,7 +134,7 @@ public:
 typedef void (Rva006C8D40::*AddTerrainBibCall)(Vector3 *, ObjectID, Bool);
 
 // ILT of the tail thunk 0x006C8D40, matched as ?invoke@Rva006C8D40@@QAEXXZ.
-extern void j_0000a704(void);
+extern "C" void __identifier("?invoke@Rva006C8D40@@QAEXXZ")() throw(...);
 
 class W3DTerrainVisualSnapshot
 {
@@ -210,7 +210,7 @@ void W3DTerrainVisual::addFactionBib(Object *factionBuilding,
 			void (*asFunction)(void);
 			AddTerrainBibCall asMember;
 		} addBib;
-		addBib.asFunction = j_0000a704;
+		addBib.asFunction = __identifier("?invoke@Rva006C8D40@@QAEXXZ");
 		(m_terrainRenderObject->*addBib.asMember)(corners, factionBuilding->getID(), highlight);
 	}
 }

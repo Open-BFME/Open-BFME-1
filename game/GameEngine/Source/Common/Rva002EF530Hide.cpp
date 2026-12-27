@@ -2,13 +2,13 @@
 
 // Retail calls HideControlBar(bool) through the five-byte ILT thunk at
 // 0x00002847 (?j_00002847@@YAXXZ), not the 0x004C0C80 body directly.
-extern void j_00002847();
+extern "C" void __identifier("?HideControlBar@@YAX_N@Z")() throw(...);
 
 typedef void (__cdecl *HideControlBarFn)(bool immediate);
 
 void Rva002EF530()
 {
 	union { void (*raw)(); HideControlBarFn call; } hide;
-	hide.raw = j_00002847;
+	hide.raw = __identifier("?HideControlBar@@YAX_N@Z");
 	hide.call(1);
 }

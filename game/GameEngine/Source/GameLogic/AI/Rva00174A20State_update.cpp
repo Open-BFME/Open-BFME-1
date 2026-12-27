@@ -171,14 +171,14 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
 extern AudioManager *TheAudio;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *Rva00174A20CritterDesyncLog)(void *, const char *);
 
 static void rva00174A20_log(const char *message)
 {
 	if (g_012F0239 && g_012ED4FC)
-		((Rva00174A20CritterDesyncLog)j_0003a17a)(g_012ED4FC, message);
+		((Rva00174A20CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC, message);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIStateMachine.h

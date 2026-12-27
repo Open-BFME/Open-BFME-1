@@ -47,7 +47,7 @@ struct Rva003BBE50Pair : Rva003BBE50PairBase {
 };
 class Rva003BBE50CallJ378F8 {};
 typedef void (Rva003BBE50CallJ378F8::*Rva003BBE50Invoke)(Rva003BBE50Pair, float);
-extern void j_000378f8();
+extern "C" void __identifier("?bfmeGoHI@BfmeThingHI@@QAEXHHH@Z")() throw(...);
 class Rva003BBE50Owner {
 public:
     unsigned char step(unsigned char enabled);
@@ -71,7 +71,7 @@ unsigned char Rva003BBE50Owner::step(unsigned char enabled)
         (m_tree.*treeCall.member)(m_count, &value);
         Rva000643F0Triple output;
         union { void (*raw)(); Rva003BBE50Invoke member; } stateCall;
-        stateCall.raw = j_000378f8;
+        stateCall.raw = __identifier("?bfmeGoHI@BfmeThingHI@@QAEXHHH@Z");
         (reinterpret_cast<Rva003BBE50CallJ378F8 *>(g_rva012F7048LivingWorld)->*stateCall.member)(
             *reinterpret_cast<Rva003BBE50PairBase *>(
                 reinterpret_cast<const Rva000643F0Value *>(&value)->copyTo(&output)),

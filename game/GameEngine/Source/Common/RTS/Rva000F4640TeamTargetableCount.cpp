@@ -4,7 +4,7 @@
 
 // Retail ILT thunks these bodies route their calls through.
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 class Rva000F4640Overridable
 {
@@ -115,7 +115,7 @@ int Rva000F4640Team::getTargetableCount() const
 					// 0x004022BB (?j_000022bb@@YAXXZ).
 					typedef const Rva000F4640Overridable *(
 						Rva000F4640Overridable::*GetFinal)() const;
-					union { void (*fn)(); GetFinal call; } u = { j_000022bb };
+					union { void (*fn)(); GetFinal call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 					raw = (Rva000F4640Overridable *)(next->*u.call)();
 				}
 			}

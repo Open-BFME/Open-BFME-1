@@ -2,7 +2,7 @@
 
 typedef unsigned char Bool;
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003251f();
 extern void j_000102a8();
 
@@ -133,7 +133,7 @@ private:
 static __forceinline int askThunk002434D0(BfmeSubBIA *self)
 {
 	typedef int (BfmeSubBIA::*Ask)();
-	union { void (*fn)(); Ask call; } route = { j_000022bb };
+	union { void (*fn)(); Ask call; } route = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 	return (self->*route.call)();
 }
 

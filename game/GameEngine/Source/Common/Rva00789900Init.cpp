@@ -1,21 +1,21 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
-extern void j_0001c756(void);
-extern void j_0001a893(void);
-extern void j_00033cad(void);
-extern void j_0001647d(void);
-extern void j_0003ca10(void);
-extern void j_00017189(void);
+extern "C" void __identifier("??_GGen_dtor_00789950@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?rva00789980@Rva00789900Init@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?renderViewport00789BF0@Rva00789900Init@@UAEXHHHH@Z")() throw(...);
+extern "C" void __identifier("?renderSetup@Rva00789900Init@@UAEXABVAsciiString@@00@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEZ@BfmeThingEZ@@QAEXHHHH@Z")() throw(...);
+extern "C" void __identifier("?bfmeUpdateQW@BfmeOwnerQW@@QAEXHPAX@Z")() throw(...);
 
 // Retail 0x01126CCC: the owner's six-slot dispatch table (vtable_lookup.py);
 // each slot is the ILT thunk retail stores there.
 void *g_Rva00789900Table[] = {
-	(void *)&j_0001c756,
-	(void *)&j_0001a893,
-	(void *)&j_00033cad,
-	(void *)&j_0001647d,
-	(void *)&j_0003ca10,
-	(void *)&j_00017189,
+	(void *)&__identifier("??_GGen_dtor_00789950@@UAEPAXI@Z"),
+	(void *)&__identifier("?rva00789980@Rva00789900Init@@UAEXXZ"),
+	(void *)&__identifier("?renderViewport00789BF0@Rva00789900Init@@UAEXHHHH@Z"),
+	(void *)&__identifier("?renderSetup@Rva00789900Init@@UAEXABVAsciiString@@00@Z"),
+	(void *)&__identifier("?bfmeGoEZ@BfmeThingEZ@@QAEXHHHH@Z"),
+	(void *)&__identifier("?bfmeUpdateQW@BfmeOwnerQW@@QAEXHPAX@Z"),
 };
 
 class Rva00789900Init

@@ -21,7 +21,7 @@
 
 #include "ascii_string.h"
 
-extern void j_0002e5a5(void);
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00460C00Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00460C00ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00460C00Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00460C00Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 // address-derived stand-in for the hashtable instance living at 0x012F19A4.
 // The previous reference spelled ?g_rva012F19A4@@3URva00C6B860Init@@A,
@@ -37,7 +37,7 @@ struct Rva00C6B860Init
 			void (*function)(void);
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0002e5a5;
+		thunk.function = __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00460C00Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00460C00ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00460C00Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00460C00Value@@@1@ABVAsciiString@@@Z");
 		return (this->*thunk.member)(key);
 	}
 };

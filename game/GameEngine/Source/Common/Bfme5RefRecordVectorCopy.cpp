@@ -7,8 +7,8 @@
 // gen-thunk pair ?j_00046853@@YAXXZ / ?j_00035b07@@YAXXZ. Call them under
 // that spelling, keeping this TU's own view of the two signatures.
 
-extern void j_00035b07();
-extern void j_00046853();
+extern "C" void __identifier("??0?$_Vector_base@UGen_t_00194ab0_p16cd@@V?$allocator@UGen_t_00194ab0_p16cd@@@_STL@@@_STL@@QAE@IABV?$allocator@UGen_t_00194ab0_p16cd@@@1@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00192f20@@QAEHH@Z")() throw(...);
 
 struct BfmeRefRecord
 {
@@ -54,8 +54,8 @@ BfmeRefRecordVector::BfmeRefRecordVector(
 		AllocateThunk member;
 	} allocateThunk;
 
-	allocatorThunk.function = j_00046853;
-	allocateThunk.function = j_00035b07;
+	allocatorThunk.function = __identifier("?m@Gen_00192f20@@QAEHH@Z");
+	allocateThunk.function = __identifier("??0?$_Vector_base@UGen_t_00194ab0_p16cd@@V?$allocator@UGen_t_00194ab0_p16cd@@@_STL@@@_STL@@QAE@IABV?$allocator@UGen_t_00194ab0_p16cd@@@1@@Z");
 	(this->*allocateThunk.member)((source.m_end - source.m_begin),
 		(source.*allocatorThunk.member)());
 

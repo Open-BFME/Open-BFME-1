@@ -5,7 +5,7 @@
 
 // ??1ButterflyDrawModule@FXParticleSystem@@UAE@XZ is pinned at 0x0002CEB7, the ILT row ?j_0002ceb7@@YAXXZ; nothing defines the name, so bind
 // it to that row (the address retail calls) instead of adding a second voice.
-#pragma comment(linker, "/alternatename:??1ButterflyDrawModule@FXParticleSystem@@UAE@XZ=?j_0002ceb7@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1ButterflyDrawModule@FXParticleSystem@@UAE@XZ=??1Rva005E5C60@@UAE@XZ")
 namespace FXParticleSystem
 {
 class ButterflyDrawModule

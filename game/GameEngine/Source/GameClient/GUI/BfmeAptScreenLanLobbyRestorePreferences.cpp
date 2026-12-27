@@ -46,14 +46,14 @@ public:
 // The shared map-index route consumes a const AsciiString reference and
 // returns the stored AsciiString by reference. Its receiver is the map base,
 // four bytes after the preference object, including on the local copy.
-extern void j_0003e6da();
+extern "C" void __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")() throw(...);
 class __single_inheritance LanPreferenceMap
 {
 public:
  typedef AsciiString &(LanPreferenceMap::*Index)(const AsciiString &);
  AsciiString &operator[](const AsciiString &key)
  {
-  union Bits {Index member;void(*code)();} bits;bits.code=j_0003e6da;
+  union Bits {Index member;void(*code)();} bits;bits.code=__identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z");
   return (this->*bits.member)(key);
  }
 private:

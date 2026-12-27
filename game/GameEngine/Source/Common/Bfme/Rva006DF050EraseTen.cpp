@@ -9,7 +9,7 @@
 // jmp to 0x00ADefc0).  Retail calls it thiscall on each 12-byte slot with the
 // key address in the stack slot, so the route is a member-pointer union over
 // the defined thunk symbol instead of a TU-local placeholder method.
-extern void j_0002f0ea();
+extern "C" void __identifier("?erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@@2@@_STL@@QAEIABH@Z")() throw(...);
 
 class Rva006DF050Slot
 {
@@ -37,7 +37,7 @@ void Rva006DF050::eraseKey(int key)
 
 	if (key)
 	{
-		route.raw = j_0002f0ea;
+		route.raw = __identifier("?erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_006defc0_p12cd@@@_STL@@@2@@_STL@@QAEIABH@Z");
 		Rva006DF050Slot *slot = m_slots;
 		int count = 10;
 		do

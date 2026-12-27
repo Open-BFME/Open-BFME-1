@@ -9,7 +9,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0000e570@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?getGoalObject@BfmeStateMachine@@QAEPAVBfmeTargetObject@@XZ=?j_0000e570@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?getGoalObject@BfmeStateMachine@@QAEPAVBfmeTargetObject@@XZ=?getGoalObject@StateMachine@@QAEPAVObject@@XZ")
 };
 
 #define BFME_EIGHT_SLOTS(prefix) \

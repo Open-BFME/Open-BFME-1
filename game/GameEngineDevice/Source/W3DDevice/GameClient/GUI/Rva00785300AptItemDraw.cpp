@@ -39,10 +39,10 @@ extern Rva00785FD0Renderer *g_rva00785FD0Renderer;
 // and 0x0078AE70. The recorded names of the last three leave out the EDX
 // argument or the returned cursor that this caller uses, and the first is
 // recorded with the renderer as a struct while its global is a class.
-void j_00031a52();
-void j_00042f73();
-void j_000361d3();
-void j_00039559();
+extern "C" void __identifier("?rva0078C300RendererAppend@@YIPAXPAURva00785FD0Renderer@@H@Z")() throw(...);
+extern "C" void __identifier("?rva0078C430DoubleDispatch@@YIXPAXH@Z")() throw(...);
+extern "C" void __identifier("?closeA@Rva0078AE40@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?closeB@Rva0078AE40@@QAEXXZ")() throw(...);
 
 int bfmeHelpWI(int color);
 extern int g_Va012BB860;
@@ -151,10 +151,10 @@ public:
 
 typedef LineVertex0078B040 *(__fastcall *Rva00785300ReserveFn)(Rva00785FD0Renderer *, int);
 typedef void (__fastcall *Rva00785300CloseFn)(Rva00785FD0Renderer *, void *);
-#define reserveTriangles ((Rva00785300ReserveFn)j_00031a52)
-#define reserveLines ((Rva00785300ReserveFn)j_00042f73)
-#define closeTriangles ((Rva00785300CloseFn)j_000361d3)
-#define closeLines ((Rva00785300CloseFn)j_00039559)
+#define reserveTriangles ((Rva00785300ReserveFn)__identifier("?rva0078C300RendererAppend@@YIPAXPAURva00785FD0Renderer@@H@Z"))
+#define reserveLines ((Rva00785300ReserveFn)__identifier("?rva0078C430DoubleDispatch@@YIXPAXH@Z"))
+#define closeTriangles ((Rva00785300CloseFn)__identifier("?closeA@Rva0078AE40@@QAEXXZ"))
+#define closeLines ((Rva00785300CloseFn)__identifier("?closeB@Rva0078AE40@@QAEXXZ"))
 
 static inline TextureFilterClass *filterOf(Rva007849F0Handle &tex)
 {

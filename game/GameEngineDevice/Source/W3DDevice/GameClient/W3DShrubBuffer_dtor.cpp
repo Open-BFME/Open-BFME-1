@@ -89,12 +89,12 @@ private:
 // thunk plus a call to the CRT helper, which no declaration can name.
 #pragma comment(linker, "/alternatename:??1TTreeType@@QAE@XZ=?j_00032cf9@@YAXXZ")
 // ??1W3DShrubBuffer@@UAE@XZ
-extern void j_0000a2c2();
+extern "C" void __identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ")() throw(...);
 
 W3DShrubBuffer::~W3DShrubBuffer(void)
 {
 	clearAllTrees();
-	((void (__fastcall *)(W3DShrubBuffer *))j_0000a2c2)(this);
+	((void (__fastcall *)(W3DShrubBuffer *))__identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ"))(this);
 }
 
 // Slots 1 and 2 of the table at VA 0x01120F94; identity_evidence/010a1678-four-snapshot-tables.md.

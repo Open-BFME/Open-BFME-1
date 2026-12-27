@@ -64,7 +64,7 @@ struct Rva00776240Vector54
 	char m_body[ 0x0C ];
 };
 
-#pragma comment(linker, "/alternatename:??0Rva00776240Vector54@@QAE@ABU0@@Z=?j_00046141@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00776240Vector54@@QAE@ABU0@@Z=??0?$vector@UOpen2Elem7716A0@@V?$allocator@UOpen2Elem7716A0@@@_STL@@@_STL@@QAE@ABV01@@Z")
 
 struct Rva00776240Vector60
 {
@@ -82,7 +82,7 @@ struct Rva00776240Vector70
 	char m_body[ 0x0C ];
 };
 
-#pragma comment(linker, "/alternatename:??0Rva00776240Vector70@@QAE@ABU0@@Z=?j_00014547@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00776240Vector70@@QAE@ABU0@@Z=??0?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@@_STL@@QAE@ABV01@@Z")
 
 struct Rva00776240Vector70Holder : public Rva00776240Vector70
 {
@@ -104,9 +104,9 @@ struct Rva00776240Field7C
 	char m_body[ 0x0C ];
 };
 
-#pragma comment(linker, "/alternatename:??0Rva00776240Field7C@@QAE@XZ=?j_00018647@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1Rva00776240Field7C@@QAE@XZ=?j_000455e8@@YAXXZ")
-#pragma comment(linker, "/alternatename:??4Rva00776240Field7C@@QAEAAU0@ABU0@@Z=?j_0001c288@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00776240Field7C@@QAE@XZ=?invoke@Rva00769480ByteOutForwarder@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00776240Field7C@@QAE@XZ=?release@Rva0076A7C0@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??4Rva00776240Field7C@@QAEAAU0@ABU0@@Z=??4?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")
 
 struct Rva00776240ByteAC
 {

@@ -79,7 +79,7 @@ public:
 };
 
 extern void j_00020824();
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_0000432c();
 extern void j_0002056d();
 extern void j_00004c37();
@@ -103,7 +103,7 @@ static Object *machineGetGoalObject(StateMachine *self)
 	struct Thunk { void *call(); };
 	typedef void *(Thunk::*Function)();
 	union { void (*raw)(); Function member; } fn;
-	fn.raw = j_0000e570;
+	fn.raw = __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ");
 	return reinterpret_cast<Object *>((reinterpret_cast<Thunk *>(self)->*fn.member)());
 }
 

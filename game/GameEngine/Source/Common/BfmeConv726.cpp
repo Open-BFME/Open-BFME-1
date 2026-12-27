@@ -3,7 +3,7 @@
 // operator delete (0x00881EB0) bodies. VC7.1 cannot spell the CRT helper's
 // reserved front-end name or a free __thiscall callback type in C++, so both
 // addresses are passed unchanged. Convention follows BfmeConv728.cpp.
-extern "C" void __cdecl __identifier("?j_0000d59e@@YAXXZ")();
+extern "C" void __cdecl __identifier("??1?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAE@XZ")() throw(...);
 extern "C" void __cdecl __identifier("??_M@YGXPAXIHP6EX0@Z@Z")();
 typedef void (__stdcall *VectorDestructorIterator)(
 	void *base, unsigned int size, int count, void (*dtor)());
@@ -32,13 +32,13 @@ void *BfmeThingDLI::bfmeGoDLI(unsigned char flags)
 	{
 		char *base = (char *)this - 4;
 		((VectorDestructorIterator)__identifier("??_M@YGXPAXIHP6EX0@Z@Z"))(
-			this, 0xa0, *(int *)base, __identifier("?j_0000d59e@@YAXXZ"));
+			this, 0xa0, *(int *)base, __identifier("??1?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAE@XZ"));
 		if (flags & 1)
 			operator delete[](base);
 		return base;
 	}
 	DtorThunkDLI dtor;
-	dtor.raw = __identifier("?j_0000d59e@@YAXXZ");
+	dtor.raw = __identifier("??1?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAE@XZ");
 	(this->*dtor.member)();
 	if (flags & 1)
 		operator delete(this);

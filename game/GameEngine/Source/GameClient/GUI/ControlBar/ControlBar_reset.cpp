@@ -150,7 +150,7 @@ public:
 	void remove(AsciiString groupName, Bool skipPending);
 };
 
-void __cdecl j_0003836b(void);
+extern "C" void __identifier("?GadgetButtonSetData@@YAXPAVGameWindow@@PAX@Z")() throw(...);
 typedef void (__cdecl *CommandWindowReset)(GameWindow *window, Int value);
 
 extern GameWindowTransitionsHandler *TheTransitionHandler;
@@ -278,7 +278,7 @@ void ControlBar::reset(void)
 	while (count)
 	{
 		if (*window)
-			((CommandWindowReset)j_0003836b)(*window, zero);
+			((CommandWindowReset)__identifier("?GadgetButtonSetData@@YAXPAVGameWindow@@PAX@Z"))(*window, zero);
 		++window;
 		--count;
 	}

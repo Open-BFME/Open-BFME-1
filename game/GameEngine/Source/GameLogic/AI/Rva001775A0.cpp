@@ -89,7 +89,7 @@ public:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void (__cdecl *Rva001775A0CritterLog)(void *, const char *, ...);
 
 class Rva001775A0
@@ -142,7 +142,7 @@ StateReturnType Rva001775A0::method()
 			if (!machine->isGoalObjectDestroyed())
 			{
 				if (Glo012F0239 && TheCRCParameterCheck)
-					((Rva001775A0CritterLog)j_0003a17a)(TheCRCParameterCheck,
+					((Rva001775A0CritterLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 						"CritterDesync: setAdjustDestination(FALSE) 33");
 
 				m_field4c = 0;
@@ -161,7 +161,7 @@ StateReturnType Rva001775A0::method()
 							owner->m_ai->destroyPath();
 
 							if (Glo012F0239 && TheCRCParameterCheck)
-								((Rva001775A0CritterLog)j_0003a17a)(TheCRCParameterCheck,
+								((Rva001775A0CritterLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 									"CritterDesync: ComputePath22");
 
 							if (rvaSlot17())

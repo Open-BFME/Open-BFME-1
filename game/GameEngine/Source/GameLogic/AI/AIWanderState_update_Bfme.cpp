@@ -31,13 +31,13 @@ class Object;
 class Waypoint;
 
 extern void j_0000ab1e();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00012ebd();
 extern void j_00019dc1();
 extern void j_0002191d();
 
 extern void j_0002d24f();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern int GetGameLogicRandomValue(int, int, char *, int);
 
 class StateMachine
@@ -181,7 +181,7 @@ public:
 		{
 			typedef BfmeThingTemplate *(BfmeThingTemplate::*FinalOverrideCall)();
 			union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-			overrideCast.asVoid = (void *)j_000022bb;
+			overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 			thing = (thing->m_nextOverride->*overrideCast.asMember)();
 		}
 		return (thing->m_kindOfFlags & 0x00200000) != 0;
@@ -274,7 +274,7 @@ StateReturnType AIWanderState::update()
 	{
 		typedef BfmeThingTemplate *(BfmeThingTemplate::*FinalOverrideCall)();
 		union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-		overrideCast.asVoid = (void *)j_000022bb;
+		overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		thing = (thing->m_nextOverride->*overrideCast.asMember)();
 	}
 	if ((thing->m_kindOfFlags & 0x00002000) != 0)
@@ -310,7 +310,7 @@ StateReturnType AIWanderState::update()
 			{
 				typedef BfmeLocomotorTemplate *(BfmeLocomotorTemplate::*FinalOverrideCall)();
 				union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-				overrideCast.asVoid = (void *)j_000022bb;
+				overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 				locoTemplate = (locoTemplate->m_nextOverride->*overrideCast.asMember)();
 			}
 			if (locoTemplate->getWanderWidthFactor() > 0.0f)
@@ -334,7 +334,7 @@ StateReturnType AIWanderState::update()
 
 		computeGoal(0);
 		if (Glo012F0239 && TheCRCParameterCheck)
-			((DebugLogFunction)j_0003a17a)(TheCRCParameterCheck, "CritterDesync: ComputePath39");
+			((DebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck, "CritterDesync: ComputePath39");
 		computePath();
 		return STATE_CONTINUE;
 	}

@@ -47,7 +47,7 @@ public:
  // Nothing defines this name; its pin is the five-byte ILT ?j_0003a828@@YAXXZ, a matched
  // gen-thunk that pin_consistency routes to the body the call was byte-matched
  // against, so bind it there.
- #pragma comment(linker, "/alternatename:?rva003db900@Pathfinder@@QAEHPAVPathfindCell@@0@Z=?j_0003a828@@YAXXZ")
+ #pragma comment(linker, "/alternatename:?rva003db900@Pathfinder@@QAEHPAVPathfindCell@@0@Z=?rva003DB900@Pathfinder@@QAEIPAVPathfindCell@@0@Z")
  char pad00[0x24]; struct { ICoord2D lo,hi; } m_logicalExtent;
  char pad34[0x83c-0x34]; bool m_isTunneling;
  char pad83d[0xc9c-0x83d]; BfmeGridAL m_zoneManager;

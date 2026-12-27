@@ -16,7 +16,7 @@ struct BfmeSubBPF
 // A member-function union pun (BfmeConv1850.cpp,
 // game/GameEngine/Source/Common/INI/INIWindowTransition.cpp) is not needed for a
 // __cdecl free function.
-extern void j_00022ab6();
+extern "C" void __identifier("?updateMapStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@_N@Z")() throw(...);
 
 typedef void (*BfmeDoBPFDispatch)(void *, void *, void *);
 
@@ -33,5 +33,5 @@ void BfmeThingBPF::bfmeGoBPF(void *one, void *two)
 	if (one != 0)
 		// __cdecl on both sides, so the cast is a pure re-spelling of the thunk's
 		// address; MSVC folds it back into retail's direct three-argument call.
-		reinterpret_cast<BfmeDoBPFDispatch>(j_00022ab6)(one, &m_bfmeSub, two);
+		reinterpret_cast<BfmeDoBPFDispatch>(__identifier("?updateMapStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@_N@Z"))(one, &m_bfmeSub, two);
 }

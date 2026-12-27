@@ -36,7 +36,7 @@ class GameWindow
 {
 };
 
-extern void j_00002e69();
+extern "C" void __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z")() throw(...);
 extern void j_00048365();
 extern void j_0004b501();
 extern void j_00008936();
@@ -94,7 +94,7 @@ GameWindow *GameWindowManager::gogoGadgetTabControl(
 	Rva0047D090TabControlData *tabData = new Rva0047D090TabControlData;
 	*tabData = *source;
 	typedef void (GameWindow::*SetUserData)(void *);
-	union { void (*fn)(); SetUserData call; } setUserData = { j_00002e69 };
+	union { void (*fn)(); SetUserData call; } setUserData = { __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z") };
 	(tabControl->*setUserData.call)(tabData);
 	typedef void (__cdecl *ComputeTabRegion)(GameWindow *);
 	union { void (*fn)(); ComputeTabRegion call; } computeTabRegion = { j_00048365 };

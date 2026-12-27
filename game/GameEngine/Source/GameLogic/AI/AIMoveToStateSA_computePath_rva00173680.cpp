@@ -138,7 +138,7 @@ public:
 
 extern AI *TheAI;
 extern GameLogic *TheGameLogic;
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 
 
@@ -151,9 +151,9 @@ bool Rva00173620State::computePath()
 	if (m_waitingForPath)
 		return true;
 
-	if (((GetGoalObject)j_0000e570)(m_machine))
+	if (((GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine))
 	{
-		Rva00027BC9Object *goal = (Rva00027BC9Object *)((GetGoalObject)j_0000e570)(m_machine);
+		Rva00027BC9Object *goal = (Rva00027BC9Object *)((GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 		m_goalPosition = goal->m_position;
 		goal->getPosition(&m_goalPosition);
 	}

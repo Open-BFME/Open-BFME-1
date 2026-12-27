@@ -314,14 +314,14 @@ class RenderObjClass;
 RenderObjClass *Create_Render_Obj(const char*);
 class Rva00776AC0Sub148 { public: void rva001CB270(Xfer*); };
 extern void j_0002fd88();
-extern void j_00026dd7();
-extern void j_00008ca1();
+extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 extern void j_000037ba();
 extern void j_00001a50();
 extern void j_00001ca8();
 static __forceinline void rva00776AC0Invoke(Rva00776AC0Owner* o,Xfer* x) { typedef void (Rva00776AC0Owner::*M)(Xfer*); union { void (*raw)(); M m; } u; u.raw = j_0002fd88; (o->*u.m)(x); }
-static __forceinline void rva00776AC0Flags(Rva00776AC0Sub148& s,Xfer* x) { typedef void (Rva00776AC0Sub148::*M)(Xfer*); union { void (*raw)(); M m; } u; u.raw = j_00026dd7; (s.*u.m)(x); }
-static __forceinline void rva00776AC0C3E0(Xfer* x,void* p) { typedef void (__cdecl *F)(Xfer*,void*); ((F)j_00008ca1)(x,p); }
+static __forceinline void rva00776AC0Flags(Rva00776AC0Sub148& s,Xfer* x) { typedef void (Rva00776AC0Sub148::*M)(Xfer*); union { void (*raw)(); M m; } u; u.raw = __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z"); (s.*u.m)(x); }
+static __forceinline void rva00776AC0C3E0(Xfer* x,void* p) { typedef void (__cdecl *F)(Xfer*,void*); ((F)__identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(x,p); }
 static __forceinline void rva00776AC0IdSet(Xfer* x,void* p) { typedef void (__cdecl *F)(Xfer*,void*); ((F)j_000037ba)(x,p); }
 static __forceinline void rva00776AC0HandOver(Xfer* x,void* p) { typedef void (__cdecl *F)(Xfer*,void*); ((F)j_00001a50)(x,p); }
 static __forceinline void rva00776AC0Apply(Rva00776AC0Owner* o,void* p,float v,bool b0,bool b1,bool b2) { typedef void (Rva00776AC0Owner::*M)(void*,float,bool,bool,bool); union { void (*raw)(); M m; } u; u.raw = j_00001ca8; (o->*u.m)(p,v,b0,b1,b2); }

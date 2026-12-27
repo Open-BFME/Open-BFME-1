@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-extern void j_0001df43(void);
+extern "C" void __identifier("?method_0046CF80@WindowManager@@QAEPADPBD@Z")() throw(...);
 class WindowManager
 {
 public:
@@ -29,7 +29,7 @@ typedef void (Rva0046CF80Thunk::*Rva0046CF80Call)(const char *name);
 		void (*asFunction)();
 		Rva0046CF80Call asMember;
 	} functionCast;
-	functionCast.asFunction = j_0001df43;
+	functionCast.asFunction = __identifier("?method_0046CF80@WindowManager@@QAEPADPBD@Z");
 	(((Rva0046CF80Thunk *)g_rva012F19E8WindowManager)->*functionCast.asMember)(name);
 }
 

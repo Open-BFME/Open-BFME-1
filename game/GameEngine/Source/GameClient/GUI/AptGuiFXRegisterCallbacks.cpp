@@ -105,15 +105,15 @@ public:
 		AptMapPreviewFunctorHolder callback );
 };
 
-extern void j_00023083();
+extern "C" void __identifier("?bindShown@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
 
 extern WindowManager *g_rva012F19E8WindowManager;
 int g_guiFxWindowHandle = -1;
 AsciiString g_guiFxFile( "GuiFX.apt" );
 unsigned char g_guiFxLoaded = 0;
 extern void construct00510AC0();
-extern void j_000279df();
-extern void j_0003ef8b();
+extern "C" void __identifier("?Rva00510DB0SetFlag@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeMark1264@@YAXPAUBfmeVec1264@@0@Z")() throw(...);
 
 void registerGuiFXCallbacks00510FA0()
 {
@@ -129,17 +129,17 @@ void registerGuiFXCallbacks00510FA0()
 		BFMERetailAsciiString name( "AptGuiFX::OnInitialized" );
 		typedef void (WindowManager::*Register)( const BFMERetailAsciiString &,
 			BannerAptCallbackHolder );
-		union { void (*fn)(); Register call; } reg = { j_00023083 };
+		union { void (*fn)(); Register call; } reg = { __identifier("?bindShown@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z") };
 		( g_rva012F19E8WindowManager->*reg.call )( name,
 			BannerAptCallbackHolder(
-				j_000279df ) );
+				__identifier("?Rva00510DB0SetFlag@@YAXXZ") ) );
 	}
 
 	{
 		AsciiString name( "ToolTipText" );
 		g_rva012F19E8WindowManager->registerAptCallback( name,
 			AptMapPreviewFunctorHolder(
-				j_0003ef8b ) );
+				__identifier("?bfmeMark1264@@YAXPAUBfmeVec1264@@0@Z") ) );
 	}
 
 	construct00510AC0();

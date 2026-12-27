@@ -274,10 +274,10 @@ public:
 
 extern void j_00001f41();
 extern void j_00004048();
-extern void j_000095ed();
-extern void j_0000b81b();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
+extern "C" void __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z")() throw(...);
 extern void j_0000d990();
-extern void j_0000da8a();
+extern "C" void __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z")() throw(...);
 extern void j_00023033();
 extern void j_0003a1a7();
 extern void j_0003aa8f();
@@ -411,7 +411,7 @@ static __forceinline Int bfmeCalcCost(const ThingTemplate *what,
 	const Player *player, Int buildIndex)
 {
 	CalcCostCallBits call;
-	call.raw = j_0000da8a;
+	call.raw = __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z");
 	return ((Rva002B7C80ThingTemplate *)what->*call.member)(
 		player, buildIndex);
 }
@@ -465,7 +465,7 @@ static __forceinline void bfmeAddObject(Rva002B7C80Pathfinder *pathfinder,
 	Object *object)
 {
 	AddObjectCallBits call;
-	call.raw = j_0000b81b;
+	call.raw = __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z");
 	(pathfinder->*call.member)(object);
 }
 
@@ -482,7 +482,7 @@ static __forceinline void bfmeClearAndSet(Object *object,
 	const Rva002B7C80ModelMask &clear)
 {
 	ClearAndSetCallBits call;
-	call.raw = j_000095ed;
+	call.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(((Rva002B7C80Object *)object)->*call.member)(clear, set);
 }
 
@@ -568,7 +568,7 @@ Object *Rva002B7C80DozerAIInterface::construct(const ThingTemplate *buildTemplat
 	ConstructSetCallBits setCall;
 	setCall.raw = j_00004048;
 	ClearAndSetCallBits clearAndSet;
-	clearAndSet.raw = j_000095ed;
+	clearAndSet.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(((Rva002B7C80Object *)constructedObject)->*clearAndSet.member)(
 		(const Rva002B7C80ModelMask &)*(setMask.*setCall.member)(
 			0, 0x43, 0x44),

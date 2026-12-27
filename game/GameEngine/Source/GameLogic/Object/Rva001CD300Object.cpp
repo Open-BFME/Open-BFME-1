@@ -159,7 +159,7 @@ public:
 	void bfmeSetVKP(Int, Int);
 };
 
-extern void j_000095ed();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
 
 typedef void (BfmeThingVKP::*BfmeSetVKPCall)(Int, Int);
 
@@ -200,7 +200,7 @@ void Object::rva001CD300(Int first, Int second)
 	_STL::list<Object *> members(source);
 	_STL::list<Object *>::iterator iterator = members.begin();
 	BfmeSetVKPCallBits setCall;
-	setCall.freeFunction = j_000095ed;
+	setCall.freeFunction = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	while (iterator != members.end())
 	{
 		BfmeThingVKP *member = (BfmeThingVKP *)*iterator;

@@ -68,15 +68,15 @@ private:
 	float m_level;
 };
 
-extern "C" void __cdecl __identifier("?j_000206bc@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00027c0a@@YAXXZ")();
+extern "C" void __cdecl __identifier("?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("??0WaterTracksObj@@QAE@XZ")() throw(...);
 
 void WaterTracksRenderSystemInitShim::init(void)
 {
 	union { void (*raw)(); void (WaterTracksRenderSystemInitShim::*member)(); }
-		reacquire = { __identifier("?j_000206bc@@YAXXZ") };
+		reacquire = { __identifier("?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ") };
 	union { void (*raw)(); WaterTracksObjInitShim *(WaterTracksObjInitShim::*member)(); }
-		construct = { __identifier("?j_00027c0a@@YAXXZ") };
+		construct = { __identifier("??0WaterTracksObj@@QAE@XZ") };
 	m_stripSizeX = 2;
 	m_stripSizeY = 2;
 	m_level = *(float *)((unsigned char *)TheWritableGlobalData + 0x7c);

@@ -25,7 +25,7 @@ public:
     virtual unsigned char slot5();
 };
 // 0x0089CC70, this destructor, is the jump that the row j_0089cc70 owns.
-#pragma comment(linker, "/alternatename:??1Rva0089C860State@@QAE@XZ=?j_0089cc70@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva0089C860State@@QAE@XZ=??1Q3EhMember0089C900@@QAE@XZ")
 class Rva0089C860State
 {
 public:

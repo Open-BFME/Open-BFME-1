@@ -494,7 +494,7 @@ extern void j_0000314d();
 extern void j_000065e1();
 extern void j_00017099();
 extern void j_00036aa2();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 //--------------------------------------------------------------------------------------
 StateReturnType AIGuardReturnState::onEnter( void )
@@ -575,7 +575,7 @@ doEnter:
 	if (Glo012F0239 && TheCRCParameterCheck)
 	{
 		typedef void (__cdecl *CritterDesyncLog)(void *, const char *);
-		((CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(TRUE) 3");
 	}
 	self->m_adjustsDestination = true;

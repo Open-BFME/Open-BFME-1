@@ -11,7 +11,7 @@ public:
     // Nothing defines this name; its pin is the five-byte ILT ?j_0002fc48@@YAXXZ, a matched
     // gen-thunk that pin_consistency routes to the body the call was matched against,
     // so bind it there.
-    #pragma comment(linker, "/alternatename:??1QuadDrawModule@FXParticleSystem@@UAE@XZ=?j_0002fc48@@YAXXZ")
+    #pragma comment(linker, "/alternatename:??1QuadDrawModule@FXParticleSystem@@UAE@XZ=??1Rva005E5BD0@@UAE@XZ")
 private:
     unsigned char m_data[0x18];
 };

@@ -6,7 +6,7 @@
 
 // Retail reaches these two bodies through incremental-link thunks.
 extern void j_00001140();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 template <int NUMBITS>
 class BitFlags
@@ -67,7 +67,7 @@ public:
 	const T *operator->() const
 	{
 		typedef const Overridable *(Overridable::*Fn)() const;
-		union { void (*fn)(); Fn call; } u = { j_000022bb };
+		union { void (*fn)(); Fn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 
 		const T *value = m_overridable;
 		if (value && value->m_nextOverride)

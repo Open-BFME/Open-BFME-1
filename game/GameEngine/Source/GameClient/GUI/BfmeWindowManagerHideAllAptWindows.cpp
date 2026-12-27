@@ -9,7 +9,7 @@ struct BfmeWindowManagerAptSlot
 	char m_pad11[3];
 };
 
-void j_0003f3e1();
+extern "C" void __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z")() throw(...);
 
 struct BfmeW1183CallView
 {
@@ -47,7 +47,7 @@ void BfmeW1183::hideAllAptWindows()
 			// retains ECX and the stack argument while keeping the direct
 			// ILT relocation.
 			union { void (*asFunction)(void); BfmeHideCall asMember; } hideCast;
-			hideCast.asFunction = j_0003f3e1;
+			hideCast.asFunction = __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z");
 			(reinterpret_cast<BfmeW1183CallView *>(this)->*hideCast.asMember)(index);
 			m_aptWindows[index].m_flags |= 1;
 		}

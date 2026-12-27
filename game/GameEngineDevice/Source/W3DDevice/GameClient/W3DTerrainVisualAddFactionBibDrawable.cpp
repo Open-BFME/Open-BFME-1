@@ -138,7 +138,7 @@ private:
 	Bool m_isWaterGridRenderingEnabled;
 };
 
-extern void j_00029fa0(void);
+extern "C" void __identifier("?invoke@Rva006C8D50@@QAEXXZ")() throw(...);
 
 // ?invoke@Rva006C8D50@@QAEXXZ
 struct Rva006C8D50Call
@@ -191,7 +191,7 @@ void W3DTerrainVisual::addFactionBibDrawable(Drawable *factionBuilding,
 			void (*asFunction)(void);
 			AddTerrainBibDrawableCall asMember;
 		} addBib;
-		addBib.asFunction = j_00029fa0;
+		addBib.asFunction = __identifier("?invoke@Rva006C8D50@@QAEXXZ");
 		(reinterpret_cast<Rva006C8D50Call *>(m_terrainRenderObject)->*
 			addBib.asMember)(corners, factionBuilding->getID(), highlight);
 	}

@@ -41,14 +41,14 @@ private:
 	int m_counter;
 };
 
-extern void j_0001ee93();
+extern "C" void __identifier("?reset@Rva005A41F0@@QAEXXZ")() throw(...);
 
 void Rva005A41F0::tick(void)
 {
 	// Retail calls the reset step through the incremental-link thunk at
 	// 0x0001EE93, so the reference goes to that thunk directly.
 	typedef void (Rva005A41F0::*Reset)(void);
-	union { void (*fn)(); Reset call; } reset = { j_0001ee93 };
+	union { void (*fn)(); Reset call; } reset = { __identifier("?reset@Rva005A41F0@@QAEXXZ") };
 	m_events.clear();
 	unsigned int eventWord;
 	int eventValue;

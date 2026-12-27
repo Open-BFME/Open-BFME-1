@@ -10,7 +10,7 @@
 class Object;
 
 // ILT thunk reached through Rva002BD630TeamFactory::find(Int).
-extern void j_00044c2e();
+extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic
@@ -109,7 +109,7 @@ Int Rva002BD630State::run()
 	Rva002BD630Machine *machine = m_machine;
 	Rva002BD630Object *object = (Rva002BD630Object *)TheGameLogic->findObjectByID(machine->m_teamID);
 	typedef void *(Rva002BD630TeamFactory::*Find)(Int);
-	union { void (*fn)(); Find call; } u = { j_00044c2e };
+	union { void (*fn)(); Find call; } u = { __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z") };
 	Team *teamResult = (Team *)(((Rva002BD630TeamFactory *)TheTeamFactory)->*u.call)(machine->m_otherID);
 	if (object)
 	{

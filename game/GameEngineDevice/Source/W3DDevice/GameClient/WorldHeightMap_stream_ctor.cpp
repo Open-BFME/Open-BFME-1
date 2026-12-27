@@ -112,7 +112,7 @@ public:
 // member call on `this`, which is what makes the call direct instead of the
 // indirect `call reg` a pointer-to-member on the polymorphic WorldHeightMap
 // would produce.
-extern void j_00038a6e();
+extern "C" void __identifier("?parse@WorldHeightMap@@IAEXAAVDataChunkInput@@_N@Z")() throw(...);
 
 class Rva0074EB10LoaderThunk
 {
@@ -221,6 +221,6 @@ WorldHeightMap::WorldHeightMap(ChunkInputStream *stream, Bool parseSizeOnly)
 
 	DataChunkInput input(stream);
 	union { void (*fn)(); void (Rva0074EB10LoaderThunk::*call)(DataChunkInput &, Bool); }
-		load = { j_00038a6e };
+		load = { __identifier("?parse@WorldHeightMap@@IAEXAAVDataChunkInput@@_N@Z") };
 	(reinterpret_cast<Rva0074EB10LoaderThunk *>(this)->*load.call)(input, parseSizeOnly);
 }

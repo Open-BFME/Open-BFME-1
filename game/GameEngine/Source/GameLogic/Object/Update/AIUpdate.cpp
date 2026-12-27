@@ -114,10 +114,10 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a( void );
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_00008a9e( void );
 extern void j_00049413( void );
-extern void j_000022bb( void );
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 // Retail 0x01075350 is ?g_rva01075350@@3MB (data_rows.csv,
 // Common/BfmeAngleWrap0079D0.cpp); BfmeBoundaryZero3D was only a pin.
 extern const float g_rva01075350;
@@ -330,7 +330,7 @@ public:
 };
 
 extern void j_000082ba(void);
-extern void j_000016a4(void);
+extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...);
 extern void j_00001bae(void);
 extern void j_00001fd7(void);
 extern void j_00003b1b(void);
@@ -469,7 +469,7 @@ public:
 		{
 			typedef BFMELocomotorOverride *(BFMELocomotorOverride::*FinalOverrideCall)();
 			union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-			overrideCast.asVoid = (void *)j_000022bb;
+			overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 			locoTemplate = (locoTemplate->m_nextOverride->*overrideCast.asMember)();
 		}
 		return *(const Real *)((const char *)locoTemplate + 0xEC);
@@ -621,7 +621,7 @@ struct Rva00279A50ObjectIntBoolCall
 static __forceinline Bool rva00279A50ObjectIntBool(const void *object, Int value)
 {
 	union { void (*raw)(void); Rva00279A50ObjectIntBoolCall::Function member; } route;
-	route.raw = j_000016a4;
+	route.raw = __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z");
 	return (reinterpret_cast<Rva00279A50ObjectIntBoolCall *>(const_cast<void *>(object))->*route.member)(value);
 }
 
@@ -1569,7 +1569,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: doPathfind1 -- m_requestedDestination=%g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 			retail->m_requestedDestination.z);
@@ -1615,7 +1615,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 		reinterpret_cast<Rva003D5620DwordSlot *>(BFME_PATH_AI->pathfinder())->set(0);
 		if (g_012F0239 && g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: doPathfind2 -- m_requestedDestination=%g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z);
@@ -1637,7 +1637,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 		}
 		if (g_012F0239 && g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: doPathfind3 -- m_requestedDestination=%g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z);
@@ -1647,7 +1647,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 		{
 			if (g_012F0239 && g_012ED4FC)
 			{
-				((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: doPathfind4 -- m_requestedDestination=%g,%g,%g",
 					retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 					retail->m_requestedDestination.z);
@@ -1661,7 +1661,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 					"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x20F);
 				if (g_012F0239 && g_012ED4FC)
 				{
-					((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+					((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 						"CritterDesync: doPathfind5 -- m_requestedDestination=%g,%g,%g",
 						retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 						retail->m_requestedDestination.z);
@@ -1671,7 +1671,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 			reinterpret_cast<Rva003D5620DwordSlot *>(BFME_PATH_AI->pathfinder())->set(0);
 			if (g_012F0239 && g_012ED4FC)
 			{
-				((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: doPathfind6 -- m_requestedDestination=%g,%g,%g",
 					retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 					retail->m_requestedDestination.z);
@@ -1685,7 +1685,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 			retail->m_requestedDestination = *victim->getPosition();
 			if (g_012F0239 && g_012ED4FC)
 			{
-				((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: doPathfind7 -- m_requestedDestination=%g,%g,%g",
 					retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 					retail->m_requestedDestination.z);
@@ -1697,7 +1697,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 				locomotor, object, locomotor, &retail->m_requestedDestination);
 			if (g_012F0239 && g_012ED4FC)
 			{
-				((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: doPathfind8 -- m_requestedDestination=%g,%g,%g",
 					retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 					retail->m_requestedDestination.z);
@@ -1715,7 +1715,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 		destroyPath();
 		if (g_012F0239 && g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: doPathfind8.5 -- m_requestedDestination=%g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z);
@@ -1726,7 +1726,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 			&retail->m_requestedDestination, retail->m_isBlockedAndStuck, 0.05f, FALSE);
 		if (g_012F0239 && g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: doPathfind9 -- m_requestedDestination=%g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z);
@@ -1740,7 +1740,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x23C);
 			if (g_012F0239 && g_012ED4FC)
 			{
-				((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: doPathfind10 -- m_requestedDestination=%g,%g,%g",
 					retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 					retail->m_requestedDestination.z);
@@ -1779,7 +1779,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 					!(crushableLevel < 4));
 				if (g_012F0239 && g_012ED4FC)
 				{
-					((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+					((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 						"CritterDesync: doPathfind11 -- m_requestedDestination=%g,%g,%g",
 						retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 						retail->m_requestedDestination.z);
@@ -1792,7 +1792,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: ComputePath42 -- m_requestedDestination=%g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 			retail->m_requestedDestination.z);
@@ -1800,7 +1800,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 	reinterpret_cast<BFMEComputePathRoute *>(this)->invoke(pathfinder, &retail->m_requestedDestination);
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: doPathfind12 -- m_requestedDestination=%g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 			retail->m_requestedDestination.z);
@@ -1815,7 +1815,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\AIUpdate.cpp", 0x26C);
 		if (g_012F0239 && g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: doPathfind13 -- m_requestedDestination=%g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z);
@@ -1842,7 +1842,7 @@ void AIUpdateInterface::requestPath( Coord3D *destination, Bool isFinalGoal )
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: requestPath1-- m_requestedDestination changing from %g,%g,%g to %g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 			retail->m_requestedDestination.z, destination->x, destination->y, destination->z);
@@ -1886,7 +1886,7 @@ void AIUpdateInterface::requestAttackPath( ObjectID victimID, const Coord3D* vic
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: requestAttackPath1-- m_requestedDestination changing from %g,%g,%g to %g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 			retail->m_requestedDestination.z, victimPos->x, victimPos->y, victimPos->z);
@@ -1932,7 +1932,7 @@ void AIUpdateInterface::requestApproachPath( Coord3D *destination )
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)( g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))( g_012ED4FC,
 			"CritterDesync: requestApproachPath1 -- m_requestedDestination changing from %g,%g,%g to %g,%g,%g",
 			retail->m_requestedDestination.x, retail->m_requestedDestination.y, retail->m_requestedDestination.z,
 			destination->x, destination->y, destination->z );
@@ -1986,11 +1986,11 @@ void AIUpdateInterface::requestSafePath( ObjectID repulsor )
 	retail->m_waitingForPath = TRUE;
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: requestSafePath 'I don't believe this line accomplishes anything' ");
 		if (g_012ED4FC)
 		{
-			((BFMEPathDebugLogFunction)j_0003a17a)(g_012ED4FC,
+			((BFMEPathDebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"-- m_requestedDestination changing from %g,%g,%g to %g,%g,%g",
 				retail->m_requestedDestination.x, retail->m_requestedDestination.y,
 				retail->m_requestedDestination.z, retail->m_object->getPosition()->x,

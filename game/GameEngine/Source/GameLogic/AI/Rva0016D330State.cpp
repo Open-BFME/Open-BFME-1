@@ -74,12 +74,12 @@ public:
 };
 
 // Retail calls this through the incremental-link thunk at 0x0000e570.
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 int Rva0016D330State::rva0016D330()
 {
 	typedef Object *(StateMachine::*GoalObjectFn)();
-	union { void (*fn)(); GoalObjectFn call; } goalFn = { j_0000e570 };
+	union { void (*fn)(); GoalObjectFn call; } goalFn = { __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ") };
 	StateMachine *machine = m_machine;
 	Object *owner = machine->m_owner;
 	Object *goal = (machine->*goalFn.call)();

@@ -9,7 +9,7 @@ public: bool isAboveTerrainOrWater() const;
 #include "thing.h"
 #undef THING_TU_MEMBERS
 
-extern void j_00001c30();
+extern "C" void __identifier("?getHeightAboveTerrain@Thing@@QBEMXZ")() throw(...);
 
 bool Thing::isAboveTerrainOrWater() const
 {
@@ -18,6 +18,6 @@ bool Thing::isAboveTerrainOrWater() const
         void (*raw)();
         float (Thing::*member)() const;
     } route;
-    route.raw = j_00001c30;
+    route.raw = __identifier("?getHeightAboveTerrain@Thing@@QBEMXZ");
     return (this->*route.member)() > 0.0f;
 }

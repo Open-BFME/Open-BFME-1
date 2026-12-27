@@ -46,7 +46,7 @@ typedef _STL::_Rb_tree<Rva0019BC70Key, Rva0019BC70Pair,
 	_STL::_Select1st<Rva0019BC70Pair>, _STL::less<Rva0019BC70Key>,
 	_STL::allocator<Rva0019BC70Pair> > Rva0019BC70Tree;
 
-extern void j_00017fd0( void );
+extern "C" void __identifier("??$_Construct@URva001954D0@@U1@@_STL@@YAXPAURva001954D0@@ABU1@@Z")() throw(...);
 
 // The node insert at 0x00198190 constructs its pair through ILT 0x00017FD0. Spelling that
 // call here lets this file's copy of the insert compile to the retail bytes.
@@ -54,7 +54,7 @@ namespace _STL
 {
 template <> inline void _Construct( Rva0019BC70Pair *destination, const Rva0019BC70Pair &value )
 {
-	((void (__cdecl *)( Rva0019BC70Pair *, const Rva0019BC70Pair & ))j_00017fd0)( destination, value );
+	((void (__cdecl *)( Rva0019BC70Pair *, const Rva0019BC70Pair & ))__identifier("??$_Construct@URva001954D0@@U1@@_STL@@YAXPAURva001954D0@@ABU1@@Z"))( destination, value );
 }
 
 // Retail inlines the node allocation, without STLport's exception block.

@@ -15,7 +15,7 @@ private:
 // Retail's calls into AudioEventRTS's copy constructor go through the ILT
 // thunk at 0x00047b27, so the union call below replaces the stand-in
 // spelling directly.
-extern void j_00047b27(void);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
 
 // DynamicAudioEventRTS's retail vftable is compiler-emitted by
 // INIParseDynamicAudioEventRTS.cpp.  Reference its real decorated symbol so
@@ -31,7 +31,7 @@ struct Rva003CC780OwnedAudio
 		: m_vft(&__identifier("??_7DynamicAudioEventRTS@@6B@"))
 	{
 		typedef void (AudioEventRTS::*Copy)(const AudioEventRTS &);
-		union { void (*fn)(); Copy call; } u = { j_00047b27 };
+		union { void (*fn)(); Copy call; } u = { __identifier("??0AudioEventRTS@@QAE@ABV0@@Z") };
 		(this->m_audio.*u.call)(other.m_audio);
 	}
 };

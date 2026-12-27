@@ -104,7 +104,7 @@ void BfmeA993::bfmeGo993A(int unused)
 // pushes eight arguments, so its object goes through a pointer-to-member taken
 // out of a union, the pattern the other matched bodies in the tree already use.
 extern void j_00008ed1();
-extern void j_00015235();
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 // Both calls take their object through ECX only, so both go through a
 // pointer-to-member taken out of a union; the tree's other matched bodies use
@@ -158,6 +158,6 @@ void bfmeGo993B(void)
 
 	char *s = asked ? "0" : const_cast<char *>(g_rva01080FC0);
 
-	CALL993(Rva00015235, g_rva012F19E8WindowManager, j_00015235)
+	CALL993(Rva00015235, g_rva012F19E8WindowManager, __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z"))
 		(g_aptPalantirWindow, "HideScroll", 1, s, 0, 0, 0, 0);
 }

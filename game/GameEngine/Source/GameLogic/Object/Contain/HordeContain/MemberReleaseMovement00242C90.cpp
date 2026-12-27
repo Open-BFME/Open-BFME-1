@@ -34,7 +34,7 @@ template <class T> __forceinline T rva00242c90Member(void (*raw)())
 	return u.member;
 }
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0001336d();
 extern void j_00018223();
 extern void j_0001eb1e();
@@ -230,7 +230,7 @@ void MemberReleaseMovement00242C90::method(Bool enabled) {
     ((Rva00242C90Owner*)((char*)this-0xe4))->releaseMember(member);
     if(owner->m_status[0]&4) {
      const ThingTemplate *t=owner->m_template;
-     if(t && t->m_nextOverride) t=(const ThingTemplate*)(t->m_nextOverride->*rva00242c90Member<Rva00242C90FinalOverride>(j_000022bb))();
+     if(t && t->m_nextOverride) t=(const ThingTemplate*)(t->m_nextOverride->*rva00242c90Member<Rva00242C90FinalOverride>(__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")))();
      if(!(t->m_kindof&0x200)) {
       MemberAI *ai=(MemberAI*)member->m_ai;
       if(ai) {

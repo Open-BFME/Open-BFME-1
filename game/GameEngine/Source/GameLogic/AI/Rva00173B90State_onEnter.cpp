@@ -165,8 +165,8 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
 extern AI *TheAI;
-extern void j_0003a17a();
-extern void j_0000e570();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 typedef void (__cdecl *DebugLogFunction)(void *, const char *);
 typedef Object *(__fastcall *GetEnemyFunction)(StateMachine *);
@@ -184,12 +184,12 @@ public:
 StateReturnType Rva00173B90State::onEnter()
 {
 	if (g_012F0239 && g_012ED4FC)
-		((DebugLogFunction)j_0003a17a)(g_012ED4FC,
+		((DebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: setAdjustDestination(FALSE) 9");
 
 	setAdjustsDestination(false);
 	Object *owner = getMachineOwner();
-	Object *enemy = ((GetEnemyFunction)j_0000e570)(m_machine);
+	Object *enemy = ((GetEnemyFunction)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 	AIUpdateInterface *ai = getMachineOwner()->getAI();
 	if (!enemy || !ai)
 		return STATE_FAILURE;

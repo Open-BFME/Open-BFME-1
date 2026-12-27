@@ -38,7 +38,7 @@ enum ModelConditionFlagType
 	MODELCONDITION_BLOCKED = 0x92
 };
 
-#pragma comment(linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
 #pragma comment(linker, "/alternatename:?canComputeQuickPath@AIUpdateInterface@@QAE_NXZ=?j_00038307@@YAXXZ")
 #pragma comment(linker, "/alternatename:?rva002774c0@AIUpdateInterface@@QAEMXZ=?j_000333ac@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCellTypeTwo@Pathfinder@@QAEHPBUCoord3D@@W4PathfindLayerEnum@@@Z=?j_0001c26f@@YAXXZ")
@@ -426,7 +426,7 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
 extern const Real g_rva01075350;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern "C" double sqrt(double);
 
 extern const Real g_01076C24;
@@ -587,7 +587,7 @@ StateReturnType AIInternalMoveToStateUpdateShim::update()
 			&m_pathGoalPosition, &m_goalPosition))
 		{
 			if (g_012F0239 && g_012ED4FC)
-				((DebugLogFunction)j_0003a17a)(g_012ED4FC,
+				((DebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: ComputePath2");
 
 			if (!computePath())

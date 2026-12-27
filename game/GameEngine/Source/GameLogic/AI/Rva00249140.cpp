@@ -79,7 +79,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002bcec@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?consume@BfmeRva9140GlobalBResult@@QAEXH@Z=?j_0002bcec@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?consume@BfmeRva9140GlobalBResult@@QAEXH@Z=?appendObjectIDArgument@GameMessage@@QAEXI@Z")
 };
 
 class BfmeRva9140GlobalB

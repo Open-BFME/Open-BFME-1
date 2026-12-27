@@ -28,7 +28,7 @@ typedef _STL::map<AsciiString, AsciiString, _STL::less<AsciiString>,
 
 // The retail map lookup is reached through this existing ILT. Keep its
 // observed member ABI without depending on competing template emitters.
-extern void j_0003e6da();
+extern "C" void __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")() throw(...);
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UserPreferences.h
@@ -54,6 +54,6 @@ void OptionPreferences::setCampaignDifficulty(int value)
         void (*raw)();
         AsciiString &(PreferenceMap::*lookup)(const AsciiString &);
     } target;
-    target.raw = j_0003e6da;
+    target.raw = __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z");
     (reinterpret_cast<PreferenceMap *>(reinterpret_cast<char *>(this) + 4)->*target.lookup)("CampaignDifficulty") = text;
 }

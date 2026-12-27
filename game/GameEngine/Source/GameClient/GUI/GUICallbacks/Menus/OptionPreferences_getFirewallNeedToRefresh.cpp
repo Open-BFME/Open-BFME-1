@@ -21,7 +21,7 @@
 // The map lookup is reached through retail's ILT thunk at 0x0000AEAC (the
 // ledger's ?j_0000aeac@@YAXXZ, the STLport hashtable find body), so the call
 // goes to that thunk rather than to a TU-local member.
-extern void j_0000aeac();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 #include "ascii_string.h"
 
@@ -64,7 +64,7 @@ bool OptionPreferences::getFirewallNeedToRefresh(void)
 			void (*raw)();
 			PreferenceNode *(PreferenceMap::*member)(const AsciiString &) const;
 		} route;
-		route.raw = j_0000aeac;
+		route.raw = __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z");
 		it = ( ( &m_prefs )->*route.member )( key );
 	}
 

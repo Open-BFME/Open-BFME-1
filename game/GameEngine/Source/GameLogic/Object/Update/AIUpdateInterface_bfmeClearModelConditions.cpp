@@ -34,7 +34,7 @@ public:
 // thunk, which the ledger owns as ?j_000095ed@@YAXXZ
 // (game/gen_small/thunks_004.cpp). Call it by its defining name instead of
 // through an undefined member.
-extern void j_000095ed();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
 typedef void (Object::*ClearAndSetModelConditionFlagsCall)(
 	const ModelConditionFlags &, const ModelConditionFlags & );
 
@@ -60,6 +60,6 @@ void AIUpdateInterface::bfmeClearModelConditions()
 		0x3C, 0x7D, 0x7E, 0x81, 0x82, 0x7F, 0x80, 0x93);
 	ModelConditionFlags set;
 	union { void (*raw)(); ClearAndSetModelConditionFlagsCall member; } call;
-	call.raw = j_000095ed;
+	call.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(obj->*call.member)(*clr, set);
 }

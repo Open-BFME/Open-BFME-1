@@ -176,65 +176,65 @@ extern Gen_00C70080Target TheBfmeObject_00C70080;
 #define aptWindowMap (*reinterpret_cast<Rva00461630Map *>(&TheBfmeObject_00C70080))
 extern void *g_rva012F198CLoadScreen;
 
-extern void j_0000ed59();
-extern void j_00031980();
-extern void j_00049c47();
-extern void j_0003dca3();
-extern void j_00029b63();
+extern "C" void __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z")() throw(...);
+extern "C" void __identifier("?Rva00463BA0@@YAXPBUCoord2D@@0PBDPAX@Z")() throw(...);
+extern "C" void __identifier("?Rva00462D40@@YAXPAX@Z")() throw(...);
+extern "C" void __identifier("?Rva00462CB0@@YAXPAX@Z")() throw(...);
+extern "C" void __identifier("?Rva00465770MovieProperties@@YAXPAXPBDPAVGameWindow@@@Z")() throw(...);
 
 void registerAptCallbacks00464080()
 {
 	{
 		AsciiString name( "GameWindow" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "HorzSlider" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "ComboBox" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "ImageComboBox" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "CheckBox" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "TextEntry" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "ListBox" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "PushButton" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "BinkMovie" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000ed59 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463E30@@YAXPBURva0045DD90FloatPair@@0PBD1@Z") );
 	}
 	{
 		AsciiString name( "View3D" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_00031980 );
+		g_rva012F19E8WindowManager->registerAptCallback( name, __identifier("?Rva00463BA0@@YAXPBUCoord2D@@0PBDPAX@Z") );
 	}
 	{
 		AsciiString name( "DisableComponents" );
-		g_rva012F19E8WindowManager->bindShown( name, j_00049c47 );
+		g_rva012F19E8WindowManager->bindShown( name, __identifier("?Rva00462D40@@YAXPAX@Z") );
 	}
 	{
 		AsciiString name( "EnableComponents" );
-		g_rva012F19E8WindowManager->bindShown( name, j_0003dca3 );
+		g_rva012F19E8WindowManager->bindShown( name, __identifier("?Rva00462CB0@@YAXPAX@Z") );
 	}
 	{
 		AsciiString name( "BinkMovieInit" );
-		_bfme_setAptScreenRef( name, j_00029b63 );
+		_bfme_setAptScreenRef( name, __identifier("?Rva00465770MovieProperties@@YAXPAXPBDPAVGameWindow@@@Z") );
 	}
 
 	aptWindowMap[ AsciiString( "apt/combobox.wnd" ) ] = Rva00461630MappedZero;

@@ -25,7 +25,7 @@ public:
 // function lands on that thunk, and nothing defines the generated
 // ?bfmeRankPointsFromStats spelling, so the cdecl call goes through the
 // thunk's own address, which is where retail's own call lands.
-extern void j_00022976();
+extern "C" void __identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z")() throw(...);
 
 // The rank thresholds are the first member of the shared rank-point table,
 // retail 0x012F401C (TheRankPointValues).
@@ -38,7 +38,7 @@ extern RankPoints *TheRankPointValues;
 
 int __cdecl bfmePointsToNextRank( Gen_uw_00025c1b stats )
 {
-	int value = ((int(__cdecl *)(Gen_uw_00025c1b *, int))j_00022976)(&stats, stats.m_points);
+	int value = ((int(__cdecl *)(Gen_uw_00025c1b *, int))__identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z"))(&stats, stats.m_points);
 	int index = 1;
 	while ( index < 10 && value >= TheRankPointValues->m_ranks[ index ] )
 		++index;

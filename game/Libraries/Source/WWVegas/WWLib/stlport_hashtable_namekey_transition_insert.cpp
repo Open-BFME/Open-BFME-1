@@ -21,7 +21,7 @@
 
 
 // Retail ILT 0x0000266C -> resize at 0x0048A970 uses ECX and RET4.
-extern "C" void __cdecl __identifier("?j_0000266c@@YAXXZ")();
+extern "C" void __cdecl __identifier("?resize@?$hashtable@URva0048A970Value@@IU?$hash@I@_STL@@URva0048A970ExtractKey@@U?$equal_to@I@3@V?$allocator@URva0048A970Value@@@3@@_STL@@QAEXI@Z")() throw(...);
 
 #include "../../../../GameEngine/Include/Common/NameKeyType.h"
 
@@ -154,7 +154,7 @@ Value &hashtable<Value, Key, HashFcn, ExtractKey, EqualKey, Alloc>::_M_insert(co
 		void (__cdecl *symbol)();
 		void (hashtable::*member)(size_type);
 	} grow;
-	grow.symbol = &__identifier("?j_0000266c@@YAXXZ");
+	grow.symbol = &__identifier("?resize@?$hashtable@URva0048A970Value@@IU?$hash@I@_STL@@URva0048A970ExtractKey@@U?$equal_to@I@3@V?$allocator@URva0048A970Value@@@3@@_STL@@QAEXI@Z");
 	(this->*grow.member)(_M_num_elements + 1);
 
 	size_type n = _M_bkt_num(obj);

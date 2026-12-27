@@ -88,7 +88,7 @@ extern void j_0001b919(void);
 
 extern void j_000294e2(void);
 extern void j_00033749(void);
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_0003a391(void);
 
 typedef int (Pathfinder::*Rva00178C30CheckAttackView)(Object *, Coord3D *);
@@ -185,7 +185,7 @@ StateReturnType Rva00178C30State::onEnter()
 	m_goalPosition = owner->m_position;
 	if (Glo012F0239 && TheCRCParameterCheck)
 	{
-		((Rva00178C30CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((Rva00178C30CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(TRUE) 37");
 	}
 	m_adjustDestinations = 1;

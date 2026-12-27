@@ -4,7 +4,7 @@ public:
 	void bfmeDoBLD(void *what, int flag);
 // Nothing defines this name; its pin is the ILT ?j_00043e4b@@YAXXZ
 // (gen-thunk thunks_032.cpp; target 0x00992d60), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeDoBLD@BfmeSinkBLD@@QAEXPAXH@Z=?j_00043e4b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDoBLD@BfmeSinkBLD@@QAEXPAXH@Z=?update@Rva00592D60Owner@@QAEXHH@Z")
 
 };
 

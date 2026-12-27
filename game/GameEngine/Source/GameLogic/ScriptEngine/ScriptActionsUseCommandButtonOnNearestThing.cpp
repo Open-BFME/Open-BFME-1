@@ -234,7 +234,7 @@ extern ThingFactory *TheThingFactory;
 extern PartitionManager *ThePartitionManager;
 extern TerrainLogic *TheTerrainLogic;
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_000414d9();
 extern void j_0002990b();
 
@@ -261,7 +261,7 @@ static __forceinline const ThingTemplate *bfmeGetFinalOverride(
 {
 	typedef const BfmeOverridableView *(BfmeOverridableView::*Function)() const;
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_000022bb;
+	fn.raw = __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 	return (const ThingTemplate *)
 		(reinterpret_cast<const BfmeOverridableView *>(nextOverride)->*
 		fn.member)();

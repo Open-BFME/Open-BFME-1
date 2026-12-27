@@ -39,7 +39,7 @@ typedef void (MemberCall00245420::*Apply)(void*,const Coord3D*,int);
 typedef void (MemberCall00245420::*Adjust)(void*,Coord3D*,void*,bool);
 typedef void (MemberCall00245420::*UpdateGoal)(void*,const Coord3D*,int,const char*,int);
 extern void j_00044774(); extern void j_00043ced(); extern void j_0001336d();
-extern void j_000016a4(); extern void j_00012486(); extern void j_0002191d();
+extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...); extern void j_00012486(); extern void j_0002191d();
 extern void j_0003251f(); extern void j_0003a1a7(); 
 extern void j_0001a9dd(); extern void j_0003a391(); extern void j_000294e2();
 extern void j_000047c8(); extern void j_00030d5f(); extern void j_00006dcf();
@@ -233,7 +233,7 @@ void HordeMemberOrder00245420::apply(MemberObject00245420 *obj,const Coord3D *po
             CALL(Command,(char*)ai+0x20,j_0001336d)(0,2);
     }
     if (ai->slot184()) {
-        bool status=CALL(BoolInt,obj,j_000016a4)(74);
+        bool status=CALL(BoolInt,obj,__identifier("?testStatus@BFMEActionObject@@QBE_NH@Z"))(74);
         if (!CALL(Bool0,ownerAI,j_00044774)() || !status) {
             if (CALL(Bool0,ai,j_00044774)()) CALL(Void0,ai,j_00012486)();
             obj->clear114();

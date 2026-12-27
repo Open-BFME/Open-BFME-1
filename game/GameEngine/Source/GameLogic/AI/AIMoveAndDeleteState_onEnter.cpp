@@ -25,7 +25,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *AIMoveAndDeleteCritterDesyncLog)(void *, const char *);
 
@@ -34,7 +34,7 @@ typedef void (__cdecl *AIMoveAndDeleteCritterDesyncLog)(void *, const char *);
 static void aiMoveAndDelete_log(const char *message)
 {
 	if (g_012F0239 && g_012ED4FC)
-		((AIMoveAndDeleteCritterDesyncLog)j_0003a17a)(g_012ED4FC, message);
+		((AIMoveAndDeleteCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC, message);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h

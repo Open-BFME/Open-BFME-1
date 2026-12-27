@@ -477,14 +477,14 @@ struct Gen_005B53D0
 };
 
 // 0x004C15D0, thiscall on TheControlBar with the record, ret 4.
-extern void j_00043702( void );
-extern void j_000346e9( void );
+extern "C" void __identifier("?bfmeShowDN@ControlBar@@QAEXPAUBfmeMsgDN@@@Z")() throw(...);
+extern "C" void __identifier("?setCursorTooltip@Mouse@@QAEXVUnicodeString@@HPBURGBColor@@M@Z")() throw(...);
 struct Rva004C15D0ControlBar
 {
 	__forceinline void rva004C15D0( Inner010EDAA0 *record )
 	{
 		union { void (*thunk)( void ); void (Rva004C15D0ControlBar::*method)( Inner010EDAA0 * ); } call;
-		call.thunk = j_00043702;
+		call.thunk = __identifier("?bfmeShowDN@ControlBar@@QAEXPAUBfmeMsgDN@@@Z");
 		(this->*call.method)( record );
 	}
 };
@@ -497,7 +497,7 @@ struct BfmeHintMouseTooltipView
 	static __forceinline SetCursorTooltip setCursorTooltip( void )
 	{
 		union { void (*thunk)( void ); SetCursorTooltip method; } call;
-		call.thunk = j_000346e9;
+		call.thunk = __identifier("?setCursorTooltip@Mouse@@QAEXVUnicodeString@@HPBURGBColor@@M@Z");
 		return call.method;
 	}
 };

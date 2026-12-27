@@ -28,7 +28,7 @@ class BfmeHandlerAN
 
 struct Rva000C4280Call {};
 
-extern "C" void __identifier("?j_0003c8e9@@YAXXZ")();
+extern "C" void __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z")() throw(...);
 extern "C" void __identifier("?j_00034c93@@YAXXZ")();
 extern "C" void __identifier("?j_00025ee1@@YAXXZ")();
 
@@ -36,7 +36,7 @@ static __forceinline BfmeHandlerAN *rva000C4280Find(const void *map, void *key)
 {
 	typedef BfmeHandlerAN *(Rva000C4280Call::*Call)(void *) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = __identifier("?j_0003c8e9@@YAXXZ");
+	route.raw = __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z");
 	return (reinterpret_cast<Rva000C4280Call *>(const_cast<void *>(map))->*route.member)(key);
 }
 

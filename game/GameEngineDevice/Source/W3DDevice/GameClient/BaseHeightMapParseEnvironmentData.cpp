@@ -48,13 +48,13 @@ public:
 extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
 // Retail calls go through incremental-link thunks; call those directly.
-extern void j_0002e5e1();
-extern void j_0000c234();
+extern "C" void __identifier("?readReal@DataChunkInput@@QAEMXZ")() throw(...);
+extern "C" void __identifier("?readByte@DataChunkInput@@QAEDXZ")() throw(...);
 
-extern void j_00003ce2();
-extern void j_00003b66();
+extern "C" void __identifier("?updateMacroTexture@BaseHeightMapRenderObjClass@@QAEXVAsciiString@@_N@Z")() throw(...);
+extern "C" void __identifier("?updateTexture@Gen006CBA30Owner@@QAEXVUnicodeString@@@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?bfmeReadAsciiString@DataChunkInput@@QAE?AVAsciiString@@XZ=?j_000041c9@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeReadAsciiString@DataChunkInput@@QAE?AVAsciiString@@XZ=?readAsciiString@DataChunkInput@@QAE?AVAsciiString@@XZ")
 
 Bool BaseHeightMapRenderObjClass::ParseEnvironmentData(
 	DataChunkInput &file, DataChunkInfo *info, void *userData)
@@ -63,10 +63,10 @@ Bool BaseHeightMapRenderObjClass::ParseEnvironmentData(
 	typedef Byte (DataChunkInput::*ReadByte)();
 	typedef void (BaseHeightMapRenderObjClass::*UpdateMacroTexture)(AsciiString, Bool);
 	typedef void (BaseHeightMapRenderObjClass::*UpdateTexture)(AsciiString);
-	union { void (*fn)(); ReadReal call; } readReal = { j_0002e5e1 };
-	union { void (*fn)(); ReadByte call; } readByte = { j_0000c234 };
-	union { void (*fn)(); UpdateMacroTexture call; } updateMacroTexture = { j_00003ce2 };
-	union { void (*fn)(); UpdateTexture call; } updateTexture = { j_00003b66 };
+	union { void (*fn)(); ReadReal call; } readReal = { __identifier("?readReal@DataChunkInput@@QAEMXZ") };
+	union { void (*fn)(); ReadByte call; } readByte = { __identifier("?readByte@DataChunkInput@@QAEDXZ") };
+	union { void (*fn)(); UpdateMacroTexture call; } updateMacroTexture = { __identifier("?updateMacroTexture@BaseHeightMapRenderObjClass@@QAEXVAsciiString@@_N@Z") };
+	union { void (*fn)(); UpdateTexture call; } updateTexture = { __identifier("?updateTexture@Gen006CBA30Owner@@QAEXVUnicodeString@@@Z") };
 
 	Bool force = false;
 	Real first = TheTerrainRenderObject->m_environmentFirst;

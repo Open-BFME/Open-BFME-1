@@ -35,7 +35,7 @@ struct GarrisonLoadDrawable
     char pad[0x250];
     LoadFlags flags;
 };
-extern void j_000095ed();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
 extern void j_000107ad();
 extern void j_00023277();
 extern void j_00017607();
@@ -62,7 +62,7 @@ class GarrisonLoadObject
             void (*raw)();
             Fn member;
         } call;
-        call.raw = j_000095ed;
+        call.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
         return (this->*call.member)(a, b);
     }
     int getMultiLogicalBonePosition(const char *a, int b, Coord3D *c, Matrix3D *d, bool e,

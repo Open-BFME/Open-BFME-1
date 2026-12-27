@@ -3,12 +3,12 @@
 // Layout/callee witnesses: docs/analysis/0x00172600.md, Neighbour notes.
 // Method identity is unproved; the address is retained deliberately.
 extern void j_0000432c();
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_00006eec();
 extern void j_00031a7f();
 extern void j_0002e85c();
 extern void j_000065e1();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 struct Position00176580 { float x, y, z; };
 struct Owner00176580;
 struct Weapon00176580 {
@@ -52,7 +52,7 @@ struct Machine00176580 {
     }
     Owner00176580* goal() {
         typedef Owner00176580* (Machine00176580::*Call)();
-        union { void* raw; Call method; } u; u.raw=(void*)j_0000e570;
+        union { void* raw; Call method; } u; u.raw=(void*)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ");
         return (this->*u.method)();
     }
 };
@@ -83,7 +83,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck* TheCRCParameterCheck;
 typedef void (__cdecl *Log00176580)(CRCParameterCheck*, const char*, ...);
-#define log00176580 ((Log00176580)j_0003a17a)
+#define log00176580 ((Log00176580)__identifier("bfmeRetailCritterDesyncLog"))
 
 int RangeCheckedMove00176580::enter()
 {

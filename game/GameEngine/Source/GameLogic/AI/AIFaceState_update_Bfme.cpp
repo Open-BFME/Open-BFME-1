@@ -75,7 +75,7 @@ public:
 	virtual StateReturnType update();
 };
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_0002be77();
 extern void j_00049413();
 extern void j_00003b39();
@@ -94,7 +94,7 @@ StateReturnType AIFaceState::update()
 
 	if (m_mode)
 	{
-		Object *goal = ((GetGoalObject)j_0000e570)(machine);
+		Object *goal = ((GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(machine);
 		if (!goal)
 			return STATE_FAILURE;
 		position = (const Coord3D *)((const unsigned char *)goal + 0x38);

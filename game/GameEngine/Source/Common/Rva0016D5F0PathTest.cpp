@@ -58,7 +58,7 @@ extern GameLogic *TheGameLogic;
 extern AI *TheAI;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern void j_00006eec(void);
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_000296b8(void);
 
 class Rva0016D5F0Pathfinder;
@@ -115,7 +115,7 @@ Bool Rva0016D5F0PathTest::run(Object *target)
 
 	if (TheGameLogic->m_desyncLogFrameCount > 0 && TheCRCParameterCheck != 0)
 	{
-		((BfmeCritterDesyncLog)j_0003a17a)(
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(
 			TheCRCParameterCheck,
 			"FUCK OFF DESYNC: AIAttackFireDuringApproachState::computePath will call "
 			"FindMeleeEngagmentLocation with pos=%f,%f",

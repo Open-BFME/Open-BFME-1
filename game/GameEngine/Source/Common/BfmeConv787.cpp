@@ -6,7 +6,7 @@
 #pragma comment(linker, "/alternatename:??0BfmeStrAVTV@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??0BfmeStrFM@@QAE@ABV0@@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:?bfmeOneDVB@BfmeSubDVB@@QAEXPAX0@Z=?j_000431a3@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeThreeDVB@BfmeSubDVB@@QAEXPAX0@Z=?j_00025bbc@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeThreeDVB@BfmeSubDVB@@QAEXPAX0@Z=?bfmeThreeDVB@BfmeSubDVB@@QAE?AVBfmeStrAVTV@@H@Z")
 #pragma comment(linker, "/alternatename:?bfmeTwoDVB@BfmeSubDVB@@QAEXPAX0@Z=?j_0002ab0d@@YAXXZ")
 class BfmeStrFM
 {

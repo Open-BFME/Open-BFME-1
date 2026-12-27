@@ -2,8 +2,8 @@
 
 typedef void (*BfmeProcVB)(void);
 
-extern "C" void __identifier("?j_007831e0@@YAXXZ")(void);
-extern "C" void __identifier("?j_007831f0@@YAXXZ")(void);
+extern "C" void __identifier("??_U@YAPAXI@Z")(void) throw(...);
+extern "C" void __identifier("??_V@YAXPAX@Z")(void) throw(...);
 extern "C" void __identifier("?Rva00783200Store@@YAXXZ")(void);
 extern "C" void __identifier("?Rva00783F90StorePackedColor@@YAXI@Z")(void);
 extern "C" void __identifier("?Rva00783210Format@@YAXPBDZZ")(void);
@@ -74,8 +74,8 @@ BfmeProcVB g_bfmeSlot32VB;
 
 void bfmeInstallHandlersVB(void)
 {
-	g_bfmeSlot00VB = __identifier("?j_007831e0@@YAXXZ");
-	g_bfmeSlot01VB = __identifier("?j_007831f0@@YAXXZ");
+	g_bfmeSlot00VB = __identifier("??_U@YAPAXI@Z");
+	g_bfmeSlot01VB = __identifier("??_V@YAXPAX@Z");
 	g_bfmeSlot02VB = __identifier("?Rva00783200Store@@YAXXZ");
 	g_bfmeSlot03VB = __identifier("?Rva00783F90StorePackedColor@@YAXI@Z");
 	g_bfmeSlot04VB = __identifier("?Rva00783210Format@@YAXPBDZZ");

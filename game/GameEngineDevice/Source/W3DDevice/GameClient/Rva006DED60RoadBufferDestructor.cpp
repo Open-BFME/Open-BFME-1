@@ -27,7 +27,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002266f@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadRef@@QAE@XZ=?j_0002266f@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadRef@@QAE@XZ=?invoke@Rva006DB570@@QAEXXZ")
 
 	Rva006DED60RoadResource *m_resource;
 	unsigned int m_name;
@@ -41,7 +41,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00029b9f@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadSet@@QAE@XZ=?j_00029b9f@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Rva006DED60RoadSet@@QAE@XZ=??1?$_Rb_tree@UGen_t_006de840_k4@@U1@U?$_Identity@UGen_t_006de840_k4@@@_STL@@U?$less@UGen_t_006de840_k4@@@3@V?$allocator@UGen_t_006de840_k4@@@3@@_STL@@QAE@XZ")
 
 private:
 	unsigned int m_data[3];

@@ -14,15 +14,15 @@ inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short>*)this)->re
 class AsciiString;class GameFont;class DisplayString;class DisplayStringManager;
 extern DisplayStringManager *TheDisplayStringManager;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern void j_0001d0a2();extern void j_00004e67();extern void j_0000abc3();
+extern "C" void __identifier("?UpdateDiplomacyBriefingText@@YAXABVUnicodeString@@_N@Z")() throw(...);extern "C" void __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z")() throw(...);extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
 class FontLibrary { public: GameFont *getFont(AsciiString*,float,bool); };
 class GlobalLanguage { public: int adjustFontSize(int); };
 extern GlobalLanguage *TheGlobalLanguageData;extern FontLibrary *TheFontLibrary;
 class Rva00441D30Calls {};
 typedef int (Rva00441D30Calls::*Adjust)(int);
 typedef GameFont *(Rva00441D30Calls::*Font)(const AsciiString&,float,bool);
-__forceinline Adjust adjustCall(){union{void(*raw)();Adjust m;}p;p.raw=j_00004e67;return p.m;}
-__forceinline Font fontCall(){union{void(*raw)();Font m;}p;p.raw=j_0000abc3;return p.m;}
+__forceinline Adjust adjustCall(){union{void(*raw)();Adjust m;}p;p.raw=__identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z");return p.m;}
+__forceinline Font fontCall(){union{void(*raw)();Font m;}p;p.raw=__identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z");return p.m;}
 // Address-qualified ABI view for the native display's BFME slots, including
 // native UnicodeString transport and its canonical substring constructor.
 class Rva0043E5C0Display {
@@ -76,7 +76,7 @@ class Rva00441D30OwnerSlots { public:
 void Rva00441D30::method(UnicodeString text,int duration)
 {
  ((Rva00441D30OwnerSlots*)this)->s54();
- ((void(*)(const UnicodeString&,bool))j_0001d0a2)(text,false);
+ ((void(*)(const UnicodeString&,bool))__identifier("?UpdateDiplomacyBriefingText@@YAXABVUnicodeString@@_N@Z"))(text,false);
  StringBase<unsigned short> &base=*(StringBase<unsigned short>*)&text;
  if(base.isEmpty() || duration<=0) return;
  int keepDuration=duration; duration=32;base.concat((unsigned short*)&duration,1);
@@ -106,7 +106,7 @@ typedef char Rva00441D30MemberWidth[(sizeof(Adjust)==4 && sizeof(Font)==4)?1:-1]
 // block of Zero Hour's InGameUI::update, but counts milliseconds instead of frames. The font
 // getters are called as real members: through the union views above MSVC 7.1 keeps the line
 // pointer in a register across the call, and retail reads it again.
-extern void j_0001bd88();		// ILT to 0x0040BD20, splits a colour into r, g, b, a
+extern "C" void __identifier("?GameGetColorComponents@@YAXHPAE000@Z")() throw(...);		// ILT to 0x0040BD20, splits a colour into r, g, b, a
 
 class Shell
 {
@@ -170,7 +170,7 @@ void Rva0043E700InGameUI::updateMilitarySubtitle()
 		if( m_subtitle->f38 > m_subtitle->f30 )
 		{
 			unsigned char red, green, blue, alpha;
-			((void (*)( unsigned int, unsigned char *, unsigned char *, unsigned char *, unsigned char * ))j_0001bd88)(
+			((void (*)( unsigned int, unsigned char *, unsigned char *, unsigned char *, unsigned char * ))__identifier("?GameGetColorComponents@@YAXHPAE000@Z"))(
 				m_subtitle->f40, &red, &green, &blue, &alpha );
 			int amount = (int)( delta * 0.1f + 1.0f );
 			if( (int)alpha - amount < 0 )

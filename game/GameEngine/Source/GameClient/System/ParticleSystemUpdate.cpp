@@ -199,7 +199,7 @@ private:
 };
 
 // Thunked bodies whose ledger names are address-derived placeholders.
-extern void j_00017512();
+extern "C" void __identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ")() throw(...);
 extern void j_00044ebd();
 extern void j_00002153();
 
@@ -212,7 +212,7 @@ static __forceinline const Matrix3D *drawableTransform( Drawable *draw )
 {
 	typedef const Matrix3D *( Rva005D1140Call::*Function )();
 	union { void ( *raw )(); Function member; } fn;
-	fn.raw = j_00017512;
+	fn.raw = __identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ");
 	return ( reinterpret_cast<Rva005D1140Call *>( draw )->*fn.member )();
 }
 

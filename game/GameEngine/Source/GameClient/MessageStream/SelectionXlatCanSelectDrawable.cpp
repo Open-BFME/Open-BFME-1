@@ -124,7 +124,7 @@ class BFMESelectionObjectStatus
 public:
     Bool testStatus(int status) const;
     // The call target is ILT 0x000016A4 (body 0x000C4D40, testStatus).
-    #pragma comment(linker, "/alternatename:?testStatus@BFMESelectionObjectStatus@@QBE_NH@Z=?j_000016a4@@YAXXZ")
+    #pragma comment(linker, "/alternatename:?testStatus@BFMESelectionObjectStatus@@QBE_NH@Z=?testStatus@BFMEActionObject@@QBE_NH@Z")
 };
 
 class BFMESelectionStatusBits

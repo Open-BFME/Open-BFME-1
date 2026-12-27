@@ -275,7 +275,7 @@ public:
 
 extern int __cdecl bfmeBandChecked(int value);
 extern int __cdecl Rva0046F910(int rank, AsciiString *side);
-extern void j_00022976();
+extern "C" void __identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z")() throw(...);
 
 class UserPreferences
 {
@@ -457,7 +457,7 @@ void AptLoadScreen::init(GameInfo *game)
 						}
 						else
 						{
-							int points = ((int (__cdecl *)(PSPlayerStats *, int))j_00022976)(&stats, sideIndex);
+							int points = ((int (__cdecl *)(PSPlayerStats *, int))__identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z"))(&stats, sideIndex);
 							rankImage = Rva0046F910(bfmeBandChecked(points), &side);
 						}
 					}

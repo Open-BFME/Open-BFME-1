@@ -229,7 +229,7 @@ extern ThingFactory *TheThingFactory;
 extern void j_00028560();
 
 extern void j_0002b62f();
-extern void j_0000da8a();
+extern "C" void __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z")() throw(...);
 
 static const ThingTemplate *bfmeFindTemplate(const AsciiString *name)
 {
@@ -277,7 +277,7 @@ Bool AIPlayer::isPossibleToBuildTeam(TeamPrototype *proto,
 				typedef Int (ThingTemplate::*CalcCostCall)(const Player *,
 					Int) const;
 				union { void (*raw)(void); CalcCostCall member; } call;
-				call.raw = j_0000da8a;
+				call.raw = __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z");
 				thingCost = (thing->*call.member)(m_player, -1);
 			}
 			else

@@ -144,12 +144,12 @@ extern Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options,
 
 #pragma comment(linker, "/alternatename:?compare@UnicodeString@@QBEHABV1@@Z=?j_000226ec@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0UserPreferences@@QAE@XZ=?j_0004b19b@@YAXXZ")
-#pragma comment(linker, "/alternatename:??0Rva00003409Open2SlotOwner@@QAE@XZ=?j_00003409@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1Rva00003409Open2SlotOwner@@UAE@XZ=?j_00008797@@YAXXZ")
-#pragma comment(linker, "/alternatename:?setName@Rva0000F150GameSlot@@QAEXVBfmeUnicodeStringArgumentView0009E130@@@Z=?j_0000f150@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00003409Open2SlotOwner@@QAE@XZ=??0SkirmishGameInfo@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1Rva00003409Open2SlotOwner@@UAE@XZ=??1BfmeOwnerBZ@@QAE@XZ")
+#pragma comment(linker, "/alternatename:?setName@Rva0000F150GameSlot@@QAEXVBfmeUnicodeStringArgumentView0009E130@@@Z=?setName@GameSlot@@QAEXVUnicodeString@@@Z")
 #pragma comment(linker, "/alternatename:??0BfmeUnicodeStringBaseCopyView0009E130@@IAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??1BfmeUnicodeStringBaseCopyView0009E130@@IAE@XZ=??1?$StringBase@G@@AAE@XZ")
-#pragma comment(linker, "/alternatename:?getSlotList@Rva0000BAD7Owner@@QAE?AVAsciiString@@XZ=?j_0000bad7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getSlotList@Rva0000BAD7Owner@@QAE?AVAsciiString@@XZ=?getSlotList@SkirmishPreferences@@QAE?AVAsciiString@@XZ")
 
 SkirmishBattleHonors::SkirmishBattleHonors(UnicodeString userName)
 {

@@ -79,7 +79,7 @@ void j_00028560();
 void j_0004494a();
 void j_0003a1a7();
 void j_000364ad();
-void j_000050c9();
+extern "C" void __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
 void j_00037f83();
 struct Rva0025C010Pos { void setPosition(const Coord3D *); };
 typedef char Rva0025C010PtrOk[
@@ -118,7 +118,7 @@ void *Rva0025C7C0Owner::applyAt0025C010(Rva0025C7C0Location *location,const Asci
                 place.raw=j_000364ad;
                 (TheTerrainLogic->*place.fn)(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
             } else if (thingTemplate->wordD0&0x40000000) {
-                place.raw=j_000050c9;
+                place.raw=__identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z");
                 (TheTerrainLogic->*place.fn)(thingTemplate,reinterpret_cast<const Coord3D *>(location),&matrix,extra);
             } else {
                 place.raw=j_00037f83;

@@ -29,7 +29,7 @@
 
 #include "ascii_string.h"
 
-extern void j_00042f78(void);
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00460CD0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00460CD0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00460CD0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00460CD0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 // address-derived stand-in for the hashtable instance living at 0x012F19B8.
 // The global itself is defined once, by the TU that owns its dynamic
@@ -49,7 +49,7 @@ struct Rva00C6B880Init
 			void (*function)(void);
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_00042f78;
+		thunk.function = __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00460CD0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00460CD0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00460CD0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00460CD0Value@@@1@ABVAsciiString@@@Z");
 		return (this->*thunk.member)(key);
 	}
 };

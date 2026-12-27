@@ -92,7 +92,7 @@ void bfmeGo995B(void);
 void bfmeGo1074A(float a, float b);
 
 // ILT route to the unconverted cdecl body at 0x00510DC0 (five stack arguments).
-extern void j_00033280();
+extern "C" void __identifier("?Rva00510DC0@@YAXPAVUnicodeString@@PAVAsciiString@@HEI@Z")() throw(...);
 
 typedef void (*BfmeTooltipDispatch)(UnicodeString *, AsciiString *, int, bool,
 	UnsignedInt);
@@ -212,7 +212,7 @@ void Mouse::drawTooltip()
 			}
 
 			BfmeTooltipDispatchThunk tooltipDispatch;
-			tooltipDispatch.function = j_00033280;
+			tooltipDispatch.function = __identifier("?Rva00510DC0@@YAXPAVUnicodeString@@PAVAsciiString@@HEI@Z");
 			tooltipDispatch.typed(&m_tooltipState, &fontName, fontSize, fontBold,
 				(static_cast<UnsignedInt>(m_tooltipColorAlpha) << 24) |
 				(static_cast<UnsignedInt>(m_tooltipColorRed) << 16) |

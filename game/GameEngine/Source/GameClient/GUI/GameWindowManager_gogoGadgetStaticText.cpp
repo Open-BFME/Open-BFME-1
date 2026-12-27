@@ -185,7 +185,7 @@ extern DisplayStringManager *TheDisplayStringManager;
 
 // Retail calls these incremental-link entry points directly.
 extern void j_00047230();
-extern void j_00002e69();
+extern "C" void __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z")() throw(...);
 extern void j_0002c16f();
 
 GameWindow *GameWindowManager::gogoGadgetStaticText(GameWindow *parent,
@@ -196,7 +196,7 @@ GameWindow *GameWindowManager::gogoGadgetStaticText(GameWindow *parent,
 	typedef void (GameWindow::*SetUserData)(void *);
 	typedef void (__cdecl *SetStaticText)(GameWindow *, UnicodeString);
 	union { void (*fn)(); SetOwner setOwner; } uOwner = { j_00047230 };
-	union { void (*fn)(); SetUserData setUserData; } uUserData = { j_00002e69 };
+	union { void (*fn)(); SetUserData setUserData; } uUserData = { __identifier("?winSetUserData@GameWindow@@QAEXPAX@Z") };
 	union { void (*fn)(); SetStaticText setStaticText; } uStaticText = { j_0002c16f };
 
 	parent->instanceData->style &= ~0x1000;

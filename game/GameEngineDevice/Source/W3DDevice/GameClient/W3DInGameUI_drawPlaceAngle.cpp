@@ -39,7 +39,7 @@ class Drawable {};
 // machine ABI leaves the Drawable in ECX and returns the matrix in EAX.  Keep
 // the thunk's real COFF identity and type the call locally rather than using
 // the conflicting candidate pin for Drawable::getTransformMatrix.
-extern void j_00017512(void);
+extern "C" void __identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ")() throw(...);
 typedef const Matrix3D *(__fastcall *GetTransformMatrixThunk)(Drawable *);
 
 class RenderObjClass
@@ -223,12 +223,12 @@ void W3DInGameUI::drawPlaceAngle(View * /*view*/)
 	{
 		if (m_placeIcon[0])
 			m_buildingPlacementAnchor->Set_Transform(
-				*((GetTransformMatrixThunk)j_00017512)(m_placeIcon[0]));
+				*((GetTransformMatrixThunk)__identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ"))(m_placeIcon[0]));
 	}
 	else if (arrowInScene)
 	{
 		if (m_placeIcon[0])
 			m_buildingPlacementArrow->Set_Transform(
-				*((GetTransformMatrixThunk)j_00017512)(m_placeIcon[0]));
+				*((GetTransformMatrixThunk)__identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ"))(m_placeIcon[0]));
 	}
 }

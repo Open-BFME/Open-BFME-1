@@ -203,7 +203,7 @@ private:
 #pragma comment(linker, "/alternatename:??0Rva0050F840FunctorHolder@@QAE@UFunctorBindingSingle@@@Z=?j_000367ff@@YAXXZ")
 #pragma comment(linker, "/alternatename:?_bfme_showAptScreenOnlineQuickMatch@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z=?j_000338ed@@YAXXZ")
 #pragma comment(linker, "/alternatename:?_bfme_setAptScreenRefOnlineQuickMatch@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z=?j_0003df14@@YAXXZ")
-#pragma comment(linker, "/alternatename:?findImageByName@MappedImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z=?j_0001d606@@YAXXZ")
+#pragma comment(linker, "/alternatename:?findImageByName@MappedImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z=?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?updateCache@MapCache@@QAEXXZ=?j_00018f0c@@YAXXZ")
 
 class NAT;

@@ -129,7 +129,7 @@ struct Rva00173FB0FrameView
 extern GameLogic *TheGameLogic;
 extern Bool Glo012F0239;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 typedef void (__cdecl *CritterDesyncLog)(CRCParameterCheck *, const char *, ...);
@@ -220,7 +220,7 @@ StateReturnType AIFearState::update()
 			m_goalPosition = *(const Coord3D *)position;
 
 			if (Glo012F0239 && TheCRCParameterCheck)
-				((CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+				((CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 					"CritterDesync: setAdjustDestination(FALSE) 14");
 
 			m_adjustDestinations = false;

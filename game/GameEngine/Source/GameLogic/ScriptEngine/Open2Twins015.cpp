@@ -32,7 +32,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000444ea@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Open2FlagName344B20@@QAE@XZ=?j_000444ea@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Open2FlagName344B20@@QAE@XZ=??1?$pair@$$CBUGen_t_000dfb20_k4@@UGen_t_000dfb20_p12cd@@@_STL@@QAE@XZ")
 
 private:
 	AsciiString m_canonical;
@@ -53,7 +53,7 @@ struct Open2FlagMap344B20
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003b32c@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?find@Open2FlagMap344B20@@QAEPAUOpen2FlagNode344B20@@ABVOpen2FlagName344B20@@@Z=?j_0003b32c@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?find@Open2FlagMap344B20@@QAEPAUOpen2FlagNode344B20@@ABVOpen2FlagName344B20@@@Z=??$_M_find@U?$pair@VAsciiString@@V1@@_STL@@@?$_Rb_tree@U?$pair@VAsciiString@@V1@@_STL@@URva0033FC40Value@@URva0033FC40KeyOfValue@@U?$less@U?$pair@VAsciiString@@V1@@_STL@@@2@V?$allocator@URva0033FC40Value@@@2@@_STL@@ABEPAU?$_Rb_tree_node@URva0033FC40Value@@@1@ABU?$pair@VAsciiString@@V1@@1@@Z")
 };
 
 
@@ -67,7 +67,7 @@ private:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00036336@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?canonicalFlagName@Open2Lookup344B20@@AAE?AVAsciiString@@ABV2@@Z=?j_00036336@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?canonicalFlagName@Open2Lookup344B20@@AAE?AVAsciiString@@ABV2@@Z=?bfmeName@BfmeScriptEngineSlashName@@QAE?AVAsciiString@@AAV2@@Z")
 	char m_flagMapPad[0x16040];
 	Open2FlagMap344B20 m_flags;
 };

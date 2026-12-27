@@ -50,7 +50,7 @@ public:
 	virtual StateReturnType update();
 };
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 typedef Object *(__fastcall *Rva00173900GetGoalObject)(Rva00173900StateMachine *machine);
 
 class Rva00173620State : public AIInternalMoveToState
@@ -83,7 +83,7 @@ StateReturnType Rva00173620State::update()
 		return STATE_CONTINUE;
 	}
 
-	Object *goalObject = ((Rva00173900GetGoalObject)j_0000e570)(m_machine);
+	Object *goalObject = ((Rva00173900GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 	if (goalObject)
 		m_goalPosition = goalObject->m_position;
 	return AIInternalMoveToState::update();

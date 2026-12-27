@@ -67,7 +67,7 @@ public:
 extern TerrainLogic *TheTerrainLogic;
 
 
-extern void j_000095ed();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
 
 class Object
 {
@@ -79,7 +79,7 @@ public:
         const ModelConditionFlags &set)
     {
         typedef void (Object::*Update)(const ModelConditionFlags &, const ModelConditionFlags &);
-        union { void (*fn)(); Update call; } route = {j_000095ed};
+        union { void (*fn)(); Update call; } route = {__identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")};
         (this->*route.call)(clear,set);
     }
 	void setStatus(const ObjectStatusMaskType &status, Bool set);

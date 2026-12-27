@@ -53,7 +53,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *CritterDesyncLog)(void *, const char *);
 
@@ -61,7 +61,7 @@ Bool AIPickUpCrateState::computePath()
 {
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((CritterDesyncLog)j_0003a17a)(g_012ED4FC,
+		((CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: ComputePath4");
 	}
 

@@ -57,12 +57,12 @@ public:
 	bool testStatus(int) const;
 };
 
-extern void j_000016a4();
+extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...);
 
 static __forceinline bool object_test_status(const Object *object, int status)
 {
 	typedef bool (Object::*TestStatus)(int) const;
-	union { void (*fn)(); TestStatus call; } u = { j_000016a4 };
+	union { void (*fn)(); TestStatus call; } u = { __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z") };
 	return (object->*u.call)(status);
 }
 

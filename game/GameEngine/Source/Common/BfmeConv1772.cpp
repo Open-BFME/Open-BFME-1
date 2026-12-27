@@ -11,7 +11,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00028bfa@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeStepCN@BfmeTargetCN@@QAEDH@Z=?j_00028bfa@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeStepCN@BfmeTargetCN@@QAEDH@Z=?parse@DataChunkInput@@QAE_NPAX@Z")
 };
 
 extern "C" void __identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z")() throw(...);
@@ -37,7 +37,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000120c1@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??0BfmeScopeCN@@QAE@PAXPAVBfmeTargetCN@@0@Z=?j_000120c1@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??0BfmeScopeCN@@QAE@PAXPAVBfmeTargetCN@@0@Z=??0Rva00088E20ParserRegistration@@QAE@PAXPAVDataChunkInput@@PAVAsciiString@@@Z")
 	~BfmeScopeCN()
 	{
 		m_bfmeVfCN = __identifier("??_7BfmeParserBindingBaseVE@@6B@");

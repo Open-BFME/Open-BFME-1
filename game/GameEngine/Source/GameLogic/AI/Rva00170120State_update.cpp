@@ -11,7 +11,7 @@ typedef unsigned char Bool;
 
 
 extern const Real g_rva01075350;
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_0002cc23();
 
 struct Rva00170120Object;
@@ -72,7 +72,7 @@ StateReturnType Rva00170120State::update()
 		check = 0;
 
 	m_check = check;
-	Rva00170120Object *goal = ((Rva00170120GetGoal)j_0000e570)(m_machine);
+	Rva00170120Object *goal = ((Rva00170120GetGoal)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 	if (m_mode && goal == 0)
 		return STATE_FAILURE;
 

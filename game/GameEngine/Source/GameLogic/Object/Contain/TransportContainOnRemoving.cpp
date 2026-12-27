@@ -327,7 +327,7 @@ class AICommandInterface {public:void aiIdle(CommandSourceType);};
 // Zero Hour twin does at the same point.
 extern "C" void __identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z")() throw(...);void j_0000da03();void j_0002dbfa();void j_00030d37();void j_0002a6e4();
 extern "C" void __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
-void j_00009b01();
+extern "C" void __identifier("?getID@Drawable@@QBE?AW4DrawableID@@XZ")() throw(...);
 class ExitCalls0022E340 { public:
  void attitude(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=__identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z");(this->*c.member)(n);}
  void mood(){union{void(*raw)();void(ExitCalls0022E340::*member)();} c;c.raw=j_0000da03;(this->*c.member)();}
@@ -335,7 +335,7 @@ class ExitCalls0022E340 { public:
  void drawableRemove(unsigned n){union{void(*raw)();void(ExitCalls0022E340::*member)(unsigned);} c;c.raw=j_00030d37;(this->*c.member)(n);}
  void drawableValue(float n){union{void(*raw)();void(ExitCalls0022E340::*member)(float);} c;c.raw=j_0002a6e4;(this->*c.member)(n);}
  void status(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=__identifier("?handle@Gen001C9AC0@@QAEXH@Z");(this->*c.member)(n);}
- unsigned id(){union{void(*raw)();unsigned(ExitCalls0022E340::*member)();} c;c.raw=j_00009b01;return (this->*c.member)();}
+ unsigned id(){union{void(*raw)();unsigned(ExitCalls0022E340::*member)();} c;c.raw=__identifier("?getID@Drawable@@QBE?AW4DrawableID@@XZ");return (this->*c.member)();}
 };
 
 class GameLogic { public: UnsignedInt getFrame( void ); private: char pad[0x3c]; UnsignedInt m_frame; };

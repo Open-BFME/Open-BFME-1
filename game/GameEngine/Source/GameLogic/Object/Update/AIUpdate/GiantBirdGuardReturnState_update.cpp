@@ -154,7 +154,7 @@ extern void j_0002a054();
 extern void j_0002f527();
 extern void j_00036aa2();
 extern void j_0003d609();
-extern void j_00044c2e();
+extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
 extern void j_000241fe();
 
 typedef Bool (GiantBirdGuardMachine::*UpdateStateMachineCall)();
@@ -198,7 +198,7 @@ StateReturnType GiantBirdGuardReturnState::update()
 			void *asVoid;
 			FindTeamCall asMember;
 		} findTeamCast;
-		findTeamCast.asVoid = (void *)j_00044c2e;
+		findTeamCast.asVoid = (void *)__identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z");
 		Team *team = (Team *)(TheBfmeTeamFactory->*findTeamCast.asMember)( machine->m_otherID );
 		if (team)
 		{

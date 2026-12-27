@@ -96,7 +96,7 @@ public:
 };
 
 extern void j_000364ad();
-extern void j_000050c9();
+extern "C" void __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
 extern void j_00037f83();
 
 // Placement helpers at 0x001AD080, 0x001A7A90 and 0x001A34C0, called through their thunks. The last two
@@ -114,7 +114,7 @@ public:
 	__forceinline void addShrub(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale)
 	{
 		union { void (*entry)(); Placer member; } call;
-		call.entry = j_000050c9;
+		call.entry = __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z");
 		(this->*call.member)(tmpl, pos, mtx, scale);
 	}
 	__forceinline void addProp(const ThingTemplate *tmpl, const Coord3D *pos, const Matrix3D *mtx, Real scale)

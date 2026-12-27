@@ -16,25 +16,25 @@
 
 
 // Retail ILT thunks every call below leaves through; named by address only.
-extern void j_000022bb();
-extern void j_00005e48();
-extern void j_00010ea1();
-extern void j_0001264d();
-extern void j_000169c3();
-extern void j_000171e8();
-extern void j_0001c675();
-extern void j_00020671();
-extern void j_00021da0();
-extern void j_00024ef1();
-extern void j_00032b5f();
-extern void j_0003398d();
-extern void j_0003a828();
-extern void j_0003d1a9();
-extern void j_0003d3ed();
-extern void j_0003e9f5();
-extern void j_00040313();
-extern void j_000461ff();
-extern void j_0004b3b7();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+extern "C" void __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?rva003DAE40@Pathfinder@@QAEXPAVPathfindCell@@PAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?costSoFar@PathfindCell@@QAEIPAV1@@Z")() throw(...);
+extern "C" void __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@HH@Z")() throw(...);
+extern "C" void __identifier("?bfmeAcquirePathfindCellInfo@@YAPAVPathfindCellInfo@@PAPAV1@PAVPathfindCell@@PBUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z")() throw(...);
+extern "C" void __identifier("?reset@PathfindCellInfoPool@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?rva003DB900@Pathfinder@@QAEIPAVPathfindCell@@0@Z")() throw(...);
+extern "C" void __identifier("?allocateCellInfos@PathfindCellInfo@@SAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTakeFirstLive@Gen_003D6490@@QAEPAVGen_003F69E0@@XZ")() throw(...);
+extern "C" void __identifier("?startPathfind@PathfindCell@@QAE_NPAV1@@Z")() throw(...);
+extern "C" void __identifier("?setParentCellHierarchical@PathfindCell@@QAEXPAV1@@Z")() throw(...);
+extern "C" void __identifier("?getRadiusAndCenter@Pathfinder@@IAEXPBVObject@@AAHAA_N@Z")() throw(...);
+extern "C" void __identifier("?finishReset@Rva003F7380State@@QAEXXZ")() throw(...);
 
 struct BfmeMovementPositionInfo
 {
@@ -81,10 +81,10 @@ public:
 		if (m_info == 0)
 		{
 			if (g_rva012F1094 == 0)
-				j_0003d1a9();
+				__identifier("?allocateCellInfos@PathfindCellInfo@@SAXXZ")();
 			typedef PathfindCellInfo *(__cdecl *AcquireFn)(PathfindCellInfo **freeList,
 				PathfindCell *cell, const ICoord2D *pos);
-			m_info = ((AcquireFn)(void *)j_00021da0)(reinterpret_cast<PathfindCellInfo **>(&g_rva012F1094), this, pos);
+			m_info = ((AcquireFn)(void *)__identifier("?bfmeAcquirePathfindCellInfo@@YAPAVPathfindCellInfo@@PAPAV1@PAVPathfindCell@@PBUICoord2D@@@Z"))(reinterpret_cast<PathfindCellInfo **>(&g_rva012F1094), this, pos);
 		}
 		else
 		{
@@ -130,7 +130,7 @@ public:
 		if (d == 0)
 			return d;
 		typedef const Overridable *(Overridable::*FinalOverride)(void);
-		union { void (*fn)(); FinalOverride call; } u = { j_000022bb };
+		union { void (*fn)(); FinalOverride call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		Overridable *next = const_cast<Overridable *>(d->m_nextOverride);
 		return (const ThingTemplate *)(next ? (next->*u.call)() : d);
 	}
@@ -256,14 +256,14 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 	PathfindLayerEnum goalLayer;
 	{
 		typedef PathfindLayerEnum (TerrainLogic::*LayerForDestination)(Object *, const Coord3D *);
-		union { void (*fn)(); LayerForDestination call; } u = { j_0001c675 };
+		union { void (*fn)(); LayerForDestination call; } u = { __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z") };
 		goalLayer = (TheTerrainLogic->*u.call)(obj, to);
 	}
 	Int goalX, goalY;
 	{
 		ICoord2D cell;
 		typedef Bool (Pathfinder::*WorldToCell)(const Coord3D *, ICoord2D *);
-		union { void (*fn)(); WorldToCell call; } u = { j_000171e8 };
+		union { void (*fn)(); WorldToCell call; } u = { __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z") };
 		(this->*u.call)(to, &cell);
 		goalX = cell.x;
 		goalY = cell.y;
@@ -271,7 +271,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 	PathfindCell *goalCell;
 	{
 		typedef PathfindCell *(Pathfinder::*GetCellXY)(PathfindLayerEnum, Int, Int);
-		union { void (*fn)(); GetCellXY call; } u = { j_00020671 };
+		union { void (*fn)(); GetCellXY call; } u = { __identifier("?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@HH@Z") };
 		goalCell = (this->*u.call)(goalLayer, goalX, goalY);
 	}
 	if (goalCell == 0)
@@ -281,7 +281,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 		Bool center;
 		Int radius;
 		typedef void (Pathfinder::*RadiusAndCenter)(const Object *, Int &, Bool &);
-		union { void (*fn)(); RadiusAndCenter call; } u = { j_000461ff };
+		union { void (*fn)(); RadiusAndCenter call; } u = { __identifier("?getRadiusAndCenter@Pathfinder@@IAEXPBVObject@@AAHAA_N@Z") };
 		(this->*u.call)(obj, radius, center);
 	}
 
@@ -290,18 +290,18 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 		ICoord2D startCellNdx;
 		{
 			typedef Bool (Pathfinder::*WorldToCell)(const Coord3D *, ICoord2D *);
-			union { void (*fn)(); WorldToCell call; } u = { j_000171e8 };
+			union { void (*fn)(); WorldToCell call; } u = { __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z") };
 			(this->*u.call)(from, &startCellNdx);
 		}
 		PathfindLayerEnum fromLayer;
 		{
 			typedef PathfindLayerEnum (TerrainLogic::*LayerForDestination)(Object *, const Coord3D *);
-			union { void (*fn)(); LayerForDestination call; } u = { j_0001c675 };
+			union { void (*fn)(); LayerForDestination call; } u = { __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z") };
 			fromLayer = (TheTerrainLogic->*u.call)(obj, from);
 		}
 		{
 			typedef PathfindCell *(Pathfinder::*GetCellPos)(PathfindLayerEnum, const Coord3D *);
-			union { void (*fn)(); GetCellPos call; } u = { j_0003398d };
+			union { void (*fn)(); GetCellPos call; } u = { __identifier("?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@PBUCoord3D@@@Z") };
 			parentCell = (this->*u.call)(fromLayer, from);
 		}
 		if (parentCell == 0)
@@ -309,7 +309,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 		ICoord2D pos2d;
 		{
 			typedef Bool (Pathfinder::*WorldToCell)(const Coord3D *, ICoord2D *);
-			union { void (*fn)(); WorldToCell call; } u = { j_000171e8 };
+			union { void (*fn)(); WorldToCell call; } u = { __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z") };
 			(this->*u.call)(to, &pos2d);
 		}
 		goalCell->allocateInfo(&pos2d);
@@ -323,7 +323,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 	Bool isCrusher;
 	{
 		typedef Bool (Object::*IsComputerControlled)(void) const;
-		union { void (*fn)(); IsComputerControlled call; } u = { j_00010ea1 };
+		union { void (*fn)(); IsComputerControlled call; } u = { __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ") };
 		isCrusher = (obj->*u.call)();
 	}
 	stepInfo.m_surfaces = locomotorSet.getValidSurfaces();
@@ -334,7 +334,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 	if (!bfmeStepD4F90(&stepInfo, parentCell))
 	{
 		typedef void (PathfindCell::*ReleaseInfo)(void);
-		union { void (*fn)(); ReleaseInfo call; } u = { j_0004b3b7 };
+		union { void (*fn)(); ReleaseInfo call; } u = { __identifier("?finishReset@Rva003F7380State@@QAEXXZ") };
 		(parentCell->*u.call)();
 		(goalCell->*u.call)();
 		return MAX_COST;
@@ -342,28 +342,28 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 
 	{
 		typedef Bool (PathfindCell::*StartPathfind)(PathfindCell *);
-		union { void (*fn)(); StartPathfind call; } u = { j_0003e9f5 };
+		union { void (*fn)(); StartPathfind call; } u = { __identifier("?startPathfind@PathfindCell@@QAE_NPAV1@@Z") };
 		(parentCell->*u.call)(goalCell);
 	}
 	{
 		typedef UnsignedInt (Pathfinder::*CostToGoal)(PathfindCell *, PathfindCell *);
-		union { void (*fn)(); CostToGoal call; } u = { j_0003a828 };
+		union { void (*fn)(); CostToGoal call; } u = { __identifier("?rva003DB900@Pathfinder@@QAEIPAVPathfindCell@@0@Z") };
 		parentCell->m_info->m_totalCost = (UnsignedShort)(this->*u.call)(parentCell, goalCell);
 	}
 	{
 		typedef void (Pathfinder::*OpenCost)(PathfindCell *);
-		union { void (*fn)(); OpenCost call; } u = { j_00024ef1 };
+		union { void (*fn)(); OpenCost call; } u = { __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z") };
 		(this->*u.call)(parentCell);
 	}
 
 	{
 		typedef PathfindCell *(Pathfinder::*NextOpenCell)(void);
-		union { void (*fn)(); NextOpenCell call; } u = { j_0003d3ed };
+		union { void (*fn)(); NextOpenCell call; } u = { __identifier("?bfmeTakeFirstLive@Gen_003D6490@@QAEPAVGen_003F69E0@@XZ") };
 		while ((parentCell = (this->*u.call)()) != 0)
 		{
 			{
 				typedef void (PathfindCell::*CloseInfo)(PathfindCellInfo **);
-				union { void (*fn)(); CloseInfo call; } u = { j_00005e48 };
+				union { void (*fn)(); CloseInfo call; } u = { __identifier("?bfmeMoveNO@BfmeThingNO@@QAEXPAPAUBfmeNodeNO@@@Z") };
 				(parentCell->*u.call)(&m_closedList);
 			}
 
@@ -373,7 +373,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 				m_isTunneling = false;
 				{
 					typedef void (Pathfinder::*ClearTunneling)(void);
-					union { void (*fn)(); ClearTunneling call; } u = { j_00032b5f };
+					union { void (*fn)(); ClearTunneling call; } u = { __identifier("?reset@PathfindCellInfoPool@@QAEXXZ") };
 					(this->*u.call)();
 				}
 				return cost;
@@ -384,7 +384,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 
 			{
 				typedef void (Pathfinder::*ExpandCell)(PathfindCell *, Object *);
-				union { void (*fn)(); ExpandCell call; } u = { j_0001264d };
+				union { void (*fn)(); ExpandCell call; } u = { __identifier("?rva003DAE40@Pathfinder@@QAEXPAVPathfindCell@@PAVObject@@@Z") };
 				(this->*u.call)(parentCell, obj);
 			}
 
@@ -407,7 +407,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 
 				{
 					typedef PathfindCell *(Pathfinder::*GetCellXY)(PathfindLayerEnum, Int, Int);
-					union { void (*fn)(); GetCellXY call; } u = { j_00020671 };
+					union { void (*fn)(); GetCellXY call; } u = { __identifier("?getCell@Pathfinder@@QAEPAVPathfindCell@@W4PathfindLayerEnum@@HH@Z") };
 					newCell = (this->*u.call)(parentCell->getLayer(), nx, ny);
 				}
 				if (newCell == 0)
@@ -432,13 +432,13 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 				UnsignedInt newCostSoFar;
 				{
 					typedef UnsignedInt (PathfindCell::*CostSoFar)(PathfindCell *);
-					union { void (*fn)(); CostSoFar call; } u = { j_000169c3 };
+					union { void (*fn)(); CostSoFar call; } u = { __identifier("?costSoFar@PathfindCell@@QAEIPAV1@@Z") };
 					newCostSoFar = (newCell->*u.call)(parentCell);
 				}
 				newCell->m_info->m_flags &= ~1u;
 				{
 					typedef void (PathfindCell::*SetParentCell)(PathfindCell *);
-					union { void (*fn)(); SetParentCell call; } u = { j_00040313 };
+					union { void (*fn)(); SetParentCell call; } u = { __identifier("?setParentCellHierarchical@PathfindCell@@QAEXPAV1@@Z") };
 					(newCell->*u.call)(parentCell);
 				}
 				PathfindCell *costGoal = *(PathfindCell *volatile *)&goalCell;
@@ -446,13 +446,13 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 				UnsignedInt costRemaining;
 				{
 					typedef UnsignedInt (Pathfinder::*CostToGoal)(PathfindCell *, PathfindCell *);
-					union { void (*fn)(); CostToGoal call; } u = { j_0003a828 };
+					union { void (*fn)(); CostToGoal call; } u = { __identifier("?rva003DB900@Pathfinder@@QAEIPAVPathfindCell@@0@Z") };
 					costRemaining = (this->*u.call)(newCell, costGoal);
 				}
 				newCell->m_info->m_totalCost = newCell->m_info->m_costSoFar + costRemaining;
 				{
 					typedef void (Pathfinder::*OpenCost)(PathfindCell *);
-					union { void (*fn)(); OpenCost call; } u = { j_00024ef1 };
+					union { void (*fn)(); OpenCost call; } u = { __identifier("?bfmeCopyIndexed@Gen_003D6400@@QAEXPAVBfmeThingBRE@@@Z") };
 					(this->*u.call)(newCell);
 				}
 			}
@@ -463,12 +463,12 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet &locomotorSet,
 	if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen())
 	{
 		typedef void (PathfindCell::*ReleaseInfo)(void);
-		union { void (*fn)(); ReleaseInfo call; } u = { j_0004b3b7 };
+		union { void (*fn)(); ReleaseInfo call; } u = { __identifier("?finishReset@Rva003F7380State@@QAEXXZ") };
 		(goalCell->*u.call)();
 	}
 	{
 		typedef void (Pathfinder::*ClearTunneling)(void);
-		union { void (*fn)(); ClearTunneling call; } u = { j_00032b5f };
+		union { void (*fn)(); ClearTunneling call; } u = { __identifier("?reset@PathfindCellInfoPool@@QAEXXZ") };
 		(this->*u.call)();
 	}
 	return MAX_COST;

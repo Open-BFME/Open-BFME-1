@@ -71,9 +71,9 @@ static __forceinline void bfmeChunkParserVE()
     typedef void (__cdecl *Function)();
     reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
 }
-void j_0004a755();
-void j_00043c93();
-void j_000283a3();
+extern "C" void __identifier("?loadTeams@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?parseSidesDataChunkAt0019BF40@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")() throw(...);
 
 // ---- parser registrations ---------------------------------------------
 
@@ -378,12 +378,12 @@ void WorldHeightMap::parse(DataChunkInput &file, Bool parseSizeOnly)
 		Rva00190E10PolygonParser polygonTriggers(&file, 0);
 		((Rva0019BE80SidesList *)TheSidesList)->clearSideStorageAt0019B4C0();
 
-		ParserBinding0074ACB0 teams(TheSidesList, rva0074ACB0Callback((unsigned int)j_0004a755),
+		ParserBinding0074ACB0 teams(TheSidesList, rva0074ACB0Callback((unsigned int)__identifier("?loadTeams@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")),
 			&file, AsciiString("Teams"));
 		BfmeOwnCP scripts(TheSidesList, &file, 0);
-		ParserBinding0074ACB0 sides(TheSidesList, rva0074ACB0Callback((unsigned int)j_00043c93),
+		ParserBinding0074ACB0 sides(TheSidesList, rva0074ACB0Callback((unsigned int)__identifier("?parseSidesDataChunkAt0019BF40@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")),
 			&file, AsciiString("SidesList"));
-		ParserBinding0074ACB0 libraries(TheSidesList, rva0074ACB0Callback((unsigned int)j_000283a3),
+		ParserBinding0074ACB0 libraries(TheSidesList, rva0074ACB0Callback((unsigned int)__identifier("?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")),
 			&file, AsciiString("LibraryMapLists"));
 
 		if (!file.parse(this))

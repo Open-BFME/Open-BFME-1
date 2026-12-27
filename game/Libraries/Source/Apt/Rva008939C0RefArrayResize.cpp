@@ -2,7 +2,7 @@
 // Same retail body, RVA 0x00892B80.
 #pragma comment(linker, "/alternatename:??0Rva008947A0Elem@@QAE@XZ=?rva00892B80@Rva00892B80@@QAEXXZ")
 // Retail calls ILT 0x000463AD (body 0x00784A70) here.
-#pragma comment(linker, "/alternatename:??1Rva008947A0Elem@@QAE@XZ=?j_000463ad@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva008947A0Elem@@QAE@XZ=??1RefHandle008958D0@@QAE@XZ")
 
 #include <new>
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);

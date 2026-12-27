@@ -109,7 +109,7 @@ extern UpgradeCenter *TheUpgradeCenter;
 static inline BfmeThingFactory *localThingFactory() { return (BfmeThingFactory *)TheThingFactory; }
 
 extern void j_00028560();
-extern void j_00026dd7();
+extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
 
 static __forceinline const ThingTemplate *bfmeFindTemplate(
 	BfmeThingFactory *factory, const AsciiString &name)
@@ -245,7 +245,7 @@ static __forceinline void bfmeXferFlags(BfmeModelConditionFlags *flags,
 {
 	typedef void (BfmeModelConditionFlags::*FlagsXferCall)(Xfer *);
 	union { void (*raw)(void); FlagsXferCall member; } call;
-	call.raw = j_00026dd7;
+	call.raw = __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z");
 	(flags->*call.member)(xfer);
 }
 

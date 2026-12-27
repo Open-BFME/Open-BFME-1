@@ -44,7 +44,7 @@
 
 class Object;
 
-void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
 void j_000034db();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 void j_00027958();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
 void j_0003e748();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70

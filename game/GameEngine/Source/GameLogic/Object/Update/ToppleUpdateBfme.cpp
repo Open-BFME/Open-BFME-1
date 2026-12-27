@@ -116,12 +116,12 @@ private:
 
 // This BFME transform-copy body is independently owned at RVA 0x00132200.
 // Keep its actual ILT: the donor setTransformMatrix name also names another body.
-extern void j_000361ce();
+extern "C" void __identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")() throw(...);
 class BfmeThingTransformTarget { public: void copyTransform(const Matrix3D *); };
 static inline void bfmeCopyThingTransform(Object *object,const Matrix3D *matrix)
 {
  union { void (*function)(); void (BfmeThingTransformTarget::*method)(const Matrix3D *); } target;
- target.function=j_000361ce;
+ target.function=__identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z");
  (reinterpret_cast<BfmeThingTransformTarget *>(object)->*target.method)(matrix);
 }
 

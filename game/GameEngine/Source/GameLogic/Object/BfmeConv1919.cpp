@@ -18,7 +18,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000251e4@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeRemoveBU@Radar@@QAEXPAVBfmeHostBU@@@Z=?j_000251e4@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeRemoveBU@Radar@@QAEXPAVBfmeHostBU@@@Z=?removeObject@Radar@@QAEXPAVObject@@@Z")
 };
 
 extern Radar *TheRadar;
@@ -30,7 +30,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b81b@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeDropBU@BfmePathBU@@QAEXPAVBfmeHostBU@@@Z=?j_0000b81b@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeDropBU@BfmePathBU@@QAEXPAVBfmeHostBU@@@Z=?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z")
 };
 
 class AI

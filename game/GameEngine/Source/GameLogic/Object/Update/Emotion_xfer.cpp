@@ -9,7 +9,7 @@
 // and jumping to the matched body this TU only declares. symbols.csv pins the
 // name below at that ILT, but a pin is an address, not a definition, so bind the
 // name the call emits to the rowed thunk (call-site codegen unchanged).
-#pragma comment(linker, "/alternatename:??AEmotionShortMap@@QAEAAHABG@Z=?j_00028d0d@@YAXXZ")
+#pragma comment(linker, "/alternatename:??AEmotionShortMap@@QAEAAHABG@Z=??A?$map@GHU?$less@G@_STL@@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEAAHABG@Z")
 
 struct XferVersion
 {

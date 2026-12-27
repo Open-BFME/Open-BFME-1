@@ -29,7 +29,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000023d8@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Rva00199180Tail@@QAE@XZ=?j_000023d8@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Rva00199180Tail@@QAE@XZ=?clearChainedNodesAt00197860@BfmeIndexedNodesFM@@QAEXXZ")
 };
 
 class Rva00199180Owner

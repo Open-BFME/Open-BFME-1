@@ -1391,7 +1391,7 @@ struct BfmePlayerTeamFields
 //   0x00044C60 -> 0x000DF5A0  player relationship mask
 extern void j_00001140();
 extern void j_00022a70();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00044c60();
 
 class BfmeTeamInstanceLink

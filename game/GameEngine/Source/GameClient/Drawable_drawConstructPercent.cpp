@@ -289,8 +289,8 @@ union ConstructCenterValue
 	ConstructCenterCall memberFunction;
 };
 
-extern void j_00004e67();
-extern void j_0000abc3();
+extern "C" void __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z")() throw(...);
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
 extern void j_000084b8();
 
 extern void j_000351d9();
@@ -351,8 +351,8 @@ void Drawable::drawConstructPercent()
 		m_constructDisplayString =
 			DRAWABLE_CONSTRUCT_GLOBAL( DisplayStringManager, TheDisplayStringManager )->newDisplayString();
 		CaptionFontNameValue fontNameCall = { j_0003b75f };
-		GetFontValue getFontCall = { j_0000abc3 };
-		AdjustFontSizeValue adjustCall = { j_00004e67 };
+		GetFontValue getFontCall = { __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z") };
+		AdjustFontSizeValue adjustCall = { __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z") };
 		m_constructDisplayString->setFont(
 			(DRAWABLE_CONSTRUCT_GLOBAL( FontLibrary, TheFontLibrary )->*getFontCall.memberFunction)(
 				&(DRAWABLE_CONSTRUCT_GLOBAL( InGameUI, TheInGameUI )->*fontNameCall.memberFunction)(),

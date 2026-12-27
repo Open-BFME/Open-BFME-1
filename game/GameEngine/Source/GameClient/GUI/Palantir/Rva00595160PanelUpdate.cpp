@@ -35,8 +35,8 @@ struct Rva00595160Slot
 	char m_pad04[ 0x14 ];
 };
 
-extern void j_000022bb();
-extern void j_0000c117();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+extern "C" void __identifier("?_bfme_getSelectedPortraitImage@@YAPBVImage@@PBVThingTemplatePortraitShim@@0@Z")() throw(...);
 class Rva00595160;
 
 // STLport's private node-pool entry point at retail 0x0082E5F0.
@@ -72,7 +72,7 @@ void Rva00595160::update( Rva00595160Argument *argument )
 	if ( object != 0 && object->m_nextOverride != 0 )
 	{
 		Rva00595160OverrideCall overrideCall =
-			(Rva00595160OverrideCall)j_000022bb;
+			(Rva00595160OverrideCall)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		object = overrideCall( object->m_nextOverride );
 	}
 
@@ -83,11 +83,11 @@ void Rva00595160::update( Rva00595160Argument *argument )
 	if ( checkObject != 0 && checkObject->m_nextOverride != 0 )
 	{
 		Rva00595160OverrideCall overrideCall =
-			(Rva00595160OverrideCall)j_000022bb;
+			(Rva00595160OverrideCall)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		checkObject = overrideCall( checkObject->m_nextOverride );
 	}
 
-	Rva00595160CheckCall check = (Rva00595160CheckCall)j_0000c117;
+	Rva00595160CheckCall check = (Rva00595160CheckCall)__identifier("?_bfme_getSelectedPortraitImage@@YAPBVImage@@PBVThingTemplatePortraitShim@@0@Z");
 	if ( !check( checkObject, argument ) )
 		return;
 

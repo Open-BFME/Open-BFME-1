@@ -52,7 +52,7 @@ void BfmeA995::bfmeGo995A(BfmeArg995 *a)
 
 // Retail calls ILT 0x00015235 (-> 0x004675F0) from both callers: spell the
 // callee as the ledgered ?j_00015235 thunk through a member-pointer call.
-extern void j_00015235();
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 class BfmeLog995
 {
@@ -89,7 +89,7 @@ extern Rva00510DC0DisplayView *Rva00510DC0Display;
 
 void bfmeGo995B(void)
 {
-	union { void (*fn)(); BfmeLog995Fn call; } target = { j_00015235 };
+	union { void (*fn)(); BfmeLog995Fn call; } target = { __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z") };
 	(((BfmeLog995 *)g_rva012F19E8WindowManager)->*target.call)(g_guiFxWindowHandle, "HideToolTip", 0, 0, 0, 0, 0, 0);
 
 	if (reinterpret_cast<void * &>(Rva00510DC0Display)) {
@@ -123,7 +123,7 @@ void BfmeC995::bfmeGo995C(int unused)
 	if (m_bfmeState != 0xa)
 		return;
 
-	union { void (*fn)(); BfmeLog995Fn call; } target = { j_00015235 };
+	union { void (*fn)(); BfmeLog995Fn call; } target = { __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z") };
 	(((BfmeLog995 *)g_rva012F19E8WindowManager)->*target.call)(m_bfmeOwner->m_bfmeId, "CallChild", 1,
 			"ClosePassword", 0, 0, 0, 0);
 

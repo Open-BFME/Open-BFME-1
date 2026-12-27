@@ -191,18 +191,18 @@ union Rva005B5E50Argument {
     int integer() const {return value;}
     const ICoord2DBase &pixel() const { return *(const ICoord2DBase*)coordinate; }
 };
-extern void j_00045ae3();
-extern void j_0000ccde();
-extern void j_0000e11f();
-extern void j_0002523e();
-extern void j_0002d281();
-extern void j_00034d15();
+extern "C" void __identifier("?getArgument@GameMessage@@QBEPBTGameMessageArgumentType@@H@Z")() throw(...);
+extern "C" void __identifier("?isBeyondRange@Rva005A49E0RangeTest@@QBE_NPBURva005A49E0Point@@0@Z")() throw(...);
+extern "C" void __identifier("?getInputEnabled@InGameUI@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?setScrolling@LookAtTranslator@@AAEXH@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005A4620@@QAEXPAURva005A4620Out@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1095B@BfmeW1095@@QAEXXZ")() throw(...);
 class Rva005B5E50Message {
 public:
     char pad000[16]; int at010;
     const Rva005B5E50Argument *argument(int n) const {
         typedef const Rva005B5E50Argument *(Rva005B5E50Message::*P)(int) const;
-        union {void(*raw)();P method;} route={j_00045ae3};
+        union {void(*raw)();P method;} route={__identifier("?getArgument@GameMessage@@QBEPBTGameMessageArgumentType@@H@Z")};
         return (this->*route.method)(n);
     }
 };
@@ -381,7 +381,7 @@ class Rva005B5E50UI { public:
     virtual void slot0a8()=0;
     virtual bool slot0ac()=0;
     char pad004[9]; bool at00d,at00e;
-    bool enabled() { typedef bool(Rva005B5E50UI::*P)(); union {void(*raw)();P method;} route={j_0000e11f}; return (this->*route.method)(); }
+    bool enabled() { typedef bool(Rva005B5E50UI::*P)(); union {void(*raw)();P method;} route={__identifier("?getInputEnabled@InGameUI@@QAE_NXZ")}; return (this->*route.method)(); }
 };
 class Rva005B5E50Client { public:
     virtual void slot000()=0;
@@ -448,12 +448,12 @@ struct Rva005B5E50Mouse {
     char pad000[0x4d10]; Rva005B5E50MouseState at4d10;
     bool compare(const Rva005B5E50Pixel *a,const Rva005B5E50Pixel *b) {
         typedef bool(Rva005B5E50Mouse::*P)(const Rva005B5E50Pixel*,const Rva005B5E50Pixel*);
-        union {void(*raw)();P method;} route={j_0000ccde};
+        union {void(*raw)();P method;} route={__identifier("?isBeyondRange@Rva005A49E0RangeTest@@QBE_NPBURva005A49E0Point@@0@Z")};
         return (this->*route.method)(a,b);
     }
     void region(Rva005B5E50Region *out) {
         typedef void(Rva005B5E50Mouse::*P)(Rva005B5E50Region*);
-        union {void(*raw)();P method;} route={j_0002d281};
+        union {void(*raw)();P method;} route={__identifier("?get@Rva005A4620@@QAEXPAURva005A4620Out@@@Z")};
         (this->*route.method)(out);
     }
 };
@@ -490,12 +490,12 @@ public:
     bool at154,at155,at156,at157;
     void start(int mode) {
         typedef void(Rva005B5E50::*P)(int);
-        union {void(*raw)();P method;} route={j_0002523e};
+        union {void(*raw)();P method;} route={__identifier("?setScrolling@LookAtTranslator@@AAEXH@Z")};
         (this->*route.method)(mode);
     }
     void stop() {
         typedef void(Rva005B5E50::*P)();
-        union {void(*raw)();P method;} route={j_00034d15};
+        union {void(*raw)();P method;} route={__identifier("?bfmeGo1095B@BfmeW1095@@QAEXXZ")};
         (this->*route.method)();
     }
 };

@@ -5,9 +5,9 @@
 // the clear below touch it here, so no TU-local view of the pointee is needed.
 class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
-extern void __cdecl j_0003f3e1();
+extern "C" void __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z")() throw(...);
 extern void __cdecl dup_00894A90(int);
-extern void __cdecl j_0002b314();
+extern "C" void __identifier("?bfmeStep1_004647E0@@YAXXZ")() throw(...);
 
 typedef void (__stdcall *BfmeStdIntCall)( int );
 
@@ -26,9 +26,9 @@ void Gen00783F60_00466610::gen00466610()
 	if ( g_rva012F19E8WindowManager != 0 )
 	{
 		if ( (m_flags & 2) != 0 )
-			(reinterpret_cast<BfmeStdIntCall>( j_0003f3e1 ))( 0 );
+			(reinterpret_cast<BfmeStdIntCall>( __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z") ))( 0 );
 		dup_00894A90(1);
-		j_0002b314();
+		__identifier("?bfmeStep1_004647E0@@YAXXZ")();
 		g_rva012F19E8WindowManager = 0;
 	}
 }

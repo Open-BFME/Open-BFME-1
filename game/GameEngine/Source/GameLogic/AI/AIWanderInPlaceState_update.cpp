@@ -144,7 +144,7 @@ public:
 };
 
 extern AI *TheAI;
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern int GetGameLogicRandomValue(int low, int high, char *file, int line);
 
 #define BfmeScaleBK (0.1f)
@@ -163,7 +163,7 @@ StateReturnType AIWanderInPlaceState::update()
 	{
 		typedef BfmeThingTemplate *(BfmeThingTemplate::*FinalOverrideCall)();
 		union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-		overrideCast.asVoid = (void *)j_000022bb;
+		overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		thing = (thing->m_nextOverride->*overrideCast.asMember)();
 	}
 	if ((thing->m_kindOfFlags & 0x00002000) != 0)
@@ -190,7 +190,7 @@ StateReturnType AIWanderInPlaceState::update()
 			{
 				typedef BfmeLocomotorTemplate *(BfmeLocomotorTemplate::*FinalOverrideCall)();
 				union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-				overrideCast.asVoid = (void *)j_000022bb;
+				overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 				locoTemplate = (locoTemplate->m_nextOverride->*overrideCast.asMember)();
 			}
 			delta = REAL_TO_INT_FLOOR(locoTemplate->m_wanderAboutPointRadius * BfmeScaleBK + 0.5f);

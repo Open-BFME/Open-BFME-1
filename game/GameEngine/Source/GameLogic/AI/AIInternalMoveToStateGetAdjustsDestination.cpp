@@ -59,7 +59,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *, ...);
 
 class State
@@ -84,7 +84,7 @@ Bool AIInternalMoveToState::getAdjustsDestination() const
 {
 	AIInternalMoveToState *self = (AIInternalMoveToState *)this;
 	if (g_012F0239 && g_012ED4FC)
-		((BfmeCritterDesyncLog)j_0003a17a)(g_012ED4FC,
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: getAdjustsDestination() entered.");
 
 	StateMachine *machine = self->m_machine;
@@ -92,7 +92,7 @@ Bool AIInternalMoveToState::getAdjustsDestination() const
 	if (obj->m_status & 0x80)
 	{
 		if (g_012F0239 && g_012ED4FC)
-			((BfmeCritterDesyncLog)j_0003a17a)(g_012ED4FC,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: getAdjustsDestination1 - parachuting returning FALSE.");
 		return false;
 	}
@@ -101,13 +101,13 @@ Bool AIInternalMoveToState::getAdjustsDestination() const
 	if (ai && !ai->isAllowedToAdjustDestination())
 	{
 		if (g_012F0239 && g_012ED4FC)
-			((BfmeCritterDesyncLog)j_0003a17a)(g_012ED4FC,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: getAdjustsDestination1 - isAllowedToAdjustDestination FALSE, returning FALSE.");
 		return false;
 	}
 
 	if (g_012F0239 && g_012ED4FC)
-		((BfmeCritterDesyncLog)j_0003a17a)(g_012ED4FC,
+		((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: getAdjustsDestination1 - m_adjustsDestinations = %s",
 			self->m_adjustDestinations ? "TRUE" : "FALSE");
 

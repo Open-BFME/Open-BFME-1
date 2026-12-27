@@ -12,7 +12,7 @@
 // the thunk instead, the way HordeContain/Rva002458B0FormationPosition.cpp
 // reaches ?j_0001f91f. The address the ctor pushes is still this TU's
 // ??1Rva00740BC0Elem@@QAE@XZ, which the ledger pins at 0x0001DF2A.
-extern void j_0001df2a();
+extern "C" void __identifier("?invoke@Rva00740960@@QAEXXZ")() throw(...);
 
 class Rva00740BC0Elem
 {
@@ -21,7 +21,7 @@ public:
 	{
 		typedef void (Rva00740BC0Elem::*Fn)();
 		union { void (*raw)(); Fn member; } f;
-		f.raw = j_0001df2a;
+		f.raw = __identifier("?invoke@Rva00740960@@QAEXXZ");
 		(this->*f.member)();
 	}
 

@@ -57,7 +57,7 @@ class Object
 // into the pinned ILT instead of inventing a body.
 extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
 extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
-extern void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
 
 // Retail vtable 0x01097144; the matched consumer at 0x0041E9E0 uses the same
 // table with the player payload at +8.
@@ -108,7 +108,7 @@ class Rva00265150RJFilter : public PartitionFilter
 	virtual bool Allow(const Object &) const;
 	virtual unsigned int AllowPlayer() const {
 		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003b9e4)(const_cast<Rva00265150RJFilter *>(this));
+		return ((Call)__identifier("?AllowPlayer@PartitionFilter@@UBEIXZ"))(const_cast<Rva00265150RJFilter *>(this));
 	}
 
 	void *m_subobject;

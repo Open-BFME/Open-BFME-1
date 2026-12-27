@@ -42,7 +42,7 @@ class StatsSlots005578A0 { public:
 #undef S
  virtual PSPlayerStats stats();
 };
-extern void j_00022976();
+extern "C" void __identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z")() throw(...);
 extern void j_0000132f();
 template<class T> inline const T &clamp005578A0(const T &low,const T &value,const T &high)
 { const T &bounded = value<low ? low:value; return bounded<high ? bounded:high; }
@@ -61,7 +61,7 @@ void OnlineRankProgress005578A0::write(int side,char *output,bool skip)
  }
  PSPlayerStats stats=((StatsSlots005578A0*)TheGameSpyInfo)->stats();
  typedef int (__cdecl *RankPointsFn)(PSPlayerStats*,int);
- int points=((RankPointsFn)j_00022976)(&stats,category);
+ int points=((RankPointsFn)__identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z"))(&stats,category);
  int rank=1;
  while(rank<10 && points>=TheRankPointValues->m_ranks[rank]) ++rank;
  typedef int (__cdecl *NextPoints)(PSPlayerStats,int);

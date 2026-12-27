@@ -33,11 +33,11 @@ class BfmeLinkNode;
 extern BfmeLinkNode *g_Rva00EEF41C;
 // Retail dispatch cells contain the deleting destructor and parse callback.
 extern void *g_0109BFBC[2];
-void j_00017837();
-void j_00022f02();
+extern "C" void __identifier("??_GGen_dtor_00190ec0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?rva00190f10@Rva00190F10Owner@@QAE_NPAXPAVRva00190F10Arg@@@Z")() throw(...);
 extern "C" void *__identifier("?g_0109BFBC@@3PAPAXA")[2] =
 {
-    (void *)j_00017837, (void *)j_00022f02
+    (void *)__identifier("??_GGen_dtor_00190ec0@@UAEPAXI@Z"), (void *)__identifier("?rva00190f10@Rva00190F10Owner@@QAE_NPAXPAVRva00190F10Arg@@@Z")
 };
 
 class Rva00190E10PolygonParser : public Rva00190610ParserRegistration

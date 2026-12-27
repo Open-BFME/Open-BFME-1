@@ -10,7 +10,7 @@
 
 
 #include "ascii_string.h"
-extern void j_00026ab2();
+extern "C" void __identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../Libraries/Source/WWVegas/WWMath/color.h"
@@ -66,6 +66,6 @@ BuffNuggetFXNugget::~BuffNuggetFXNugget()
 {
 	typedef void (BuffNuggetFXNuggetMember::*Destructor)();
 	union { void *asVoid; Destructor asMember; } destructorCast;
-	destructorCast.asVoid = (void *)j_00026ab2;
+	destructorCast.asVoid = (void *)__identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ");
 	(m_member.*destructorCast.asMember)();
 }

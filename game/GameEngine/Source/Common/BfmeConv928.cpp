@@ -135,7 +135,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00007ea5@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeTail928F@BfmeSub928F@@QAEXXZ=?j_00007ea5@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeTail928F@BfmeSub928F@@QAEXXZ=?freeAllTextures@W3DShadowTextureManager@@QAEXXZ")
 };
 
 struct Rva007B4CD0Entry
@@ -164,7 +164,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c9a9@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeTwo928F@BfmeThing928F@@QAEXXZ=?j_0001c9a9@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeTwo928F@BfmeThing928F@@QAEXXZ=?releaseLists@Rva007AEB10Owner@@QAEXXZ")
 
 	void *m_pad00;
 	Rva007B4CD0Entry *m_list04;

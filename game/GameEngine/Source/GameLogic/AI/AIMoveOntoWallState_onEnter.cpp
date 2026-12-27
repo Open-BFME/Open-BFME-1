@@ -68,14 +68,14 @@ private:
 
 // Retail reaches these members through ILT thunks: the call sites resolve to
 // 0x0000E570 (getGoalObject) and 0x0000314D (setGoalPosition).
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_0000314d();
 
 // ?onEnter@AIMoveOntoWallState@@UAE?AW4StateReturnType@@XZ
 StateReturnType AIMoveOntoWallState::onEnter()
 {
 	typedef Object *(StateMachine::*GetGoalObject)();
-	union { void (*fn)(); GetGoalObject call; } getGoalObject = { j_0000e570 };
+	union { void (*fn)(); GetGoalObject call; } getGoalObject = { __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ") };
 	typedef void (StateMachine::*SetGoalPosition)( const Coord3D * );
 	union { void (*fn)(); SetGoalPosition call; } setGoalPosition = { j_0000314d };
 

@@ -44,10 +44,10 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_00012f17();
 extern void j_000300bc();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *CritterDesyncLog)(void *, const char *);
 typedef Object *(__fastcall *GetGoalObject)(StateMachine *);
@@ -67,12 +67,12 @@ StateReturnType AIMoveToPositionAndEnterState::onEnter()
 	BfmeMoveStateFields *self = (BfmeMoveStateFields *)this;
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((CritterDesyncLog)j_0003a17a)(g_012ED4FC,
+		((CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: setAdjustDestination(FALSE) 61");
 	}
 
 	self->m_adjustDestinations = 0;
-	Object *goal = ((GetGoalObject)j_0000e570)(self->m_machine);
+	Object *goal = ((GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(self->m_machine);
 	void *contain = *(void **)((UnsignedByte *)goal + 0x1fc);
 	const Coord3D *position = ((GetContainedObjectPosition)
 		(*(void ***)contain)[0x148 / sizeof(void *)])(contain);

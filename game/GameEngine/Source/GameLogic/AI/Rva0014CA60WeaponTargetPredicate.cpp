@@ -209,7 +209,7 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 // direct call target is the 5-byte ILT thunk `?j_...@@YAXXZ`, not the member.
 extern void j_00028f74();
 extern void j_0002e85c();
-extern void j_0003c8e9();
+extern "C" void __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z")() throw(...);
 extern void j_0003251f();
 extern void j_00048112();
 extern void j_0003a391();
@@ -262,7 +262,7 @@ Bool __cdecl rva0014ca60(BfmeOutOfWeaponRangeObject *source,
 			typedef Int (Object::*Layer)() const;
 			typedef Real (Object::*DistSq)(const Object *) const;
 			typedef Real (Object::*Vision)() const;
-			union { void (*fn)(); SlotGet call; } slotGet = { j_0003c8e9 };
+			union { void (*fn)(); SlotGet call; } slotGet = { __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z") };
 			union { void (*fn)(); InRange call; } inRange = { j_0002e85c };
 			union { void (*fn)(); Leech call; } leech = { j_00028f74 };
 			union { void (*fn)(); Layer call; } layer = { j_0003a391 };
@@ -321,7 +321,7 @@ Bool __cdecl rva0014ca60(BfmeOutOfWeaponRangeObject *source,
 		typedef Int (Object::*Layer)() const;
 		typedef Real (Object::*DistSq)(const Object *) const;
 		typedef Real (Object::*Vision)() const;
-		union { void (*fn)(); SlotGet call; } slotGet = { j_0003c8e9 };
+		union { void (*fn)(); SlotGet call; } slotGet = { __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z") };
 		union { void (*fn)(); InRange call; } inRange = { j_0002e85c };
 		union { void (*fn)(); Leech call; } leech = { j_00028f74 };
 		union { void (*fn)(); Layer call; } layer = { j_0003a391 };

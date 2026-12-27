@@ -77,7 +77,7 @@ template <> struct _List_node<Object *> : public _List_node_base {
 // at 0x0002BCEC (-> body 0x0008ABB0), which no ledger row defines under the
 // ObjectID-typed name; reach it the way retail does, through the ILT (same
 // pattern as GUICommandTranslator_doGuardCommand.cpp).
-extern void j_0002bcec();
+extern "C" void __identifier("?appendObjectIDArgument@GameMessage@@QAEXI@Z")() throw(...);
 
 class GameMessageObjectIDIlt
 {
@@ -88,7 +88,7 @@ public:
 static void appendObjectIDArgumentViaILT(GameMessage *msg, ObjectID id)
 {
 	typedef void (GameMessageObjectIDIlt::*AppendCall)(ObjectID);
-	union { void (*fn)(); AppendCall call; } append = { j_0002bcec };
+	union { void (*fn)(); AppendCall call; } append = { __identifier("?appendObjectIDArgument@GameMessage@@QAEXI@Z") };
 	(reinterpret_cast<GameMessageObjectIDIlt *>(msg)->*append.call)(id);
 }
 

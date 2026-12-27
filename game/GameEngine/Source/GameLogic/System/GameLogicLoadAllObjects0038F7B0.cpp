@@ -38,7 +38,7 @@ enum PathfindLayerEnum { LAYER_INVALID = 0 };
 // 0x000E0640 is ledgered as SidesList::addSide(const Dict *) but receives
 // ECX = ThePlayerList, a by-value AsciiString and the MapObject, and returns the
 // Team. Until those rows are re-identified the calls are bound by ILT name.
-void j_000050c9();
+extern "C" void __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
 extern "C" void __identifier("?rva001A34C0@@YGXHHPAVMatrix3D@@H@Z")() throw(...);
 extern "C" void __identifier("?Rva000E0640@PlayerList@@QAEPAVTeam@@VAsciiString@@PAVMapObject@@@Z")() throw(...);
 
@@ -212,7 +212,7 @@ public:
 	__forceinline void addShrub(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
 	{
 		union { void (*entry)(); void (TerrainLogic::*member)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real); } call;
-		call.entry = j_000050c9;
+		call.entry = __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z");
 		(this->*call.member)(t, pos, mtx, scale);
 	}
 	__forceinline void addProp(const ThingTemplate *t, const Coord3D *pos, const Matrix3D *mtx, Real scale)
@@ -1001,9 +1001,9 @@ extern "C" void __identifier("?placeAt001AD080@Rva001AD080TerrainLogic@@QAEXPBVT
 typedef void (Receiver00394260::*PM_D000364AD)(void*, Coord00394260*, Matrix00394260*, float);
 static __forceinline PM_D000364AD D000364AD_pm() { union { void (*entry)(); PM_D000364AD member; } call; call.entry=__identifier("?placeAt001AD080@Rva001AD080TerrainLogic@@QAEXPBVThingTemplate@@PBUCoord3D@@PBVMatrix3D@@M@Z"); return call.member; }
 #define D000364AD(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D000364AD_pm())(a0, a1, a2, a3))
-extern void j_000050c9();
+extern "C" void __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D000050C9)(void*, Coord00394260*, Matrix00394260*, float);
-static __forceinline PM_D000050C9 D000050C9_pm() { union { void (*entry)(); PM_D000050C9 member; } call; call.entry=j_000050c9; return call.member; }
+static __forceinline PM_D000050C9 D000050C9_pm() { union { void (*entry)(); PM_D000050C9 member; } call; call.entry=__identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z"); return call.member; }
 #define D000050C9(self, a0, a1, a2, a3) ((((Receiver00394260*)(self))->*D000050C9_pm())(a0, a1, a2, a3))
 extern "C" void __identifier("?rva0038F7B0@GameLogic@@QAEXPAUObjectMapVector@@PBW4KindOfType@@1_N@Z")() throw(...);
 typedef void (Receiver00394260::*PM_D0001FD39)(ObjectMapVector00394260*, int*, bool, bool);
@@ -1269,13 +1269,13 @@ struct Wide00394260 {
  ~Wide00394260() { union { void(*entry)();void(Receiver00394260::*member)(); } c; c.entry=b_008881d0; (((Receiver00394260*)this)->*c.member)(); }
  const unsigned short *str() const { return p?(const unsigned short*)((char*)p+8):(const unsigned short*)L""; }
 };
-extern "C" void __identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ")() throw(...); extern void j_00025c98();
+extern "C" void __identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ")() throw(...); extern "C" void __identifier("?WideCharStringToMultiByte@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBG@Z")() throw(...);
 typedef Wide00394260(Receiver00394260::*WideMember00394260)();
 static __forceinline WideMember00394260 wideMember00394260() {
  union {void(*entry)();WideMember00394260 member;}c;c.entry=__identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ");return c.member;
 }
 #define D0002C7B4(self) ((((Receiver00394260*)(self))->*wideMember00394260())())
-#define D00025C98(s) (((_STL::string(__cdecl*)(const unsigned short*))j_00025c98)(s))
+#define D00025C98(s) (((_STL::string(__cdecl*)(const unsigned short*))__identifier("?WideCharStringToMultiByte@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBG@Z"))(s))
 // Witnessed 12-byte reference node, same vtable/layout as Bfme5NodeMakers.cpp.
 extern "C" void *__identifier("??_7Rva00385E50VptrZeroObject@@6B@");
 #define g_bfme5RefVtable __identifier("??_7Rva00385E50VptrZeroObject@@6B@")

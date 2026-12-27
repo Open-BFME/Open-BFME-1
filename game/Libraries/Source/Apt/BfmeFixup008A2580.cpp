@@ -37,7 +37,7 @@ public:
 
 // The generated thunk's full target is independently cdecl with four words.
 // Keep the existing linker identity, without adding a routing pin.
-extern "C" void __cdecl __identifier("?j_008cc560@@YAXXZ")(
+extern "C" void __cdecl __identifier("?gen008CBDF0@@YAXPAX0H0@Z")(
 	void *, void *, BfmeFixupChunk2580 *, int *);
 
 class Rva00894D80Accessor
@@ -223,7 +223,7 @@ void BfmeFixup2580::helper(void *pBase, BfmeFixupChunk2580 *pConstantFile,
 					for (int j = 0; j < m_characters[i]->m_case4.m_count34; ++j)
 					{
 						RVA008A2130_OFFSET(m_characters[i]->m_case4.m_conditions38[j].m_actions.m_stream);
-						__identifier("?j_008cc560@@YAXXZ")(
+						__identifier("?gen008CBDF0@@YAXPAX0H0@Z")(
 							m_characters[i]->m_case4.m_conditions38[j].m_actions.m_stream,
 							pBase, pConstantFile, &m_flag);
 					}

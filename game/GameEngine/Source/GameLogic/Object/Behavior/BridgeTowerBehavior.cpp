@@ -155,7 +155,7 @@ public:
 	virtual BridgeTowerBehaviorInterface *getBridgeTowerBehaviorInterface();
 };
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 BridgeTowerBehaviorInterface *BridgeTowerBehavior::getBridgeTowerBehaviorInterfaceFromObject( Object *obj )
 {
@@ -168,7 +168,7 @@ BridgeTowerBehaviorInterface *BridgeTowerBehavior::getBridgeTowerBehaviorInterfa
 	if( thingTemplate != NULL && thingTemplate->m_nextOverride != NULL )
 	{
 		typedef BridgeTowerThingTemplateView *(__fastcall *FinalOverrideCall)(BridgeTowerThingTemplateView *);
-		FinalOverrideCall overrideCall = (FinalOverrideCall)j_000022bb;
+		FinalOverrideCall overrideCall = (FinalOverrideCall)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		thingTemplate = overrideCall( thingTemplate->m_nextOverride );
 	}
 

@@ -300,9 +300,9 @@ public:
     void *m_next;
     void *m_prev;
 };
-extern "C" ParticleSystem *__cdecl __identifier("?j_00001b18@@YAXXZ")();
+extern "C" ParticleSystem *__cdecl __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")();
 inline ParticleSystem *ParticleSystemHandle_LocalView::get() const {
-    return m_system ? m_system : __identifier("?j_00001b18@@YAXXZ")();
+    return m_system ? m_system : __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")();
 }
 class ParticleSystemManager
 {

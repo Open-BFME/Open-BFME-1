@@ -6,8 +6,8 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCallEOD@BfmeThingEOD@@QAEXPAX@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:?bfmeInitEOE@@YGXPAUBfmeThingEOE@@HHP6AXXZ1@Z=??_L@YGXPAXIHP6EX0@Z1@Z")
-#pragma comment(linker, "/alternatename:_bfmeCbEOEa=?j_0003a760@@YAXXZ")
-#pragma comment(linker, "/alternatename:_bfmeCbEOEb=?j_0001f951@@YAXXZ")
+#pragma comment(linker, "/alternatename:_bfmeCbEOEa=??0Rva000C0B00@@QAE@XZ")
+#pragma comment(linker, "/alternatename:_bfmeCbEOEb=?invoke@Rva000782A0@@QAEXXZ")
 // stlport
 
 #include <string.h>

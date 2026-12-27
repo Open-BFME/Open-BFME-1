@@ -165,7 +165,7 @@ const char *g_bfmeOnlineProfileImageLevelIconB = "OnlineProfile/componentImages/
 const char *g_bfmeOnlineProfileImageLevelIconC = "OnlineProfile/componentImages/ImageLevelIconC";
 const char *g_bfmeOnlineProfileImageLevelIconD = "OnlineProfile/componentImages/ImageLevelIconD";
 extern void j_0003cc54();
-extern void j_00022976();
+extern "C" void __identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z")() throw(...);
 extern void j_0000132f();
 extern void j_000136a1();
 extern void j_0001681a();
@@ -227,7 +227,7 @@ static __forceinline unsigned int countTail(PerGeneralMap &map, int key) {
     return result;
 }
 static __forceinline int rank(PSPlayerStats &stats, int side) {
-    int points = ((int(__cdecl *)(PSPlayerStats *, int))j_00022976)(&stats, side);
+    int points = ((int(__cdecl *)(PSPlayerStats *, int))__identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z"))(&stats, side);
     int result = 1;
     while (result < 10 && points >= TheRankPointValues->m_ranks[result])
         ++result;

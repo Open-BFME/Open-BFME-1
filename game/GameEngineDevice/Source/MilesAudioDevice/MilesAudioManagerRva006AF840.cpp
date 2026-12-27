@@ -298,7 +298,7 @@ struct Rva006AF840InsertResult
 extern void j_0001547e();
 extern void j_00038555();
 extern void j_0003f6fc();
-extern void j_0000abc3();
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
 extern void j_0001ccce();
 
 class Rva006AF840Call
@@ -396,7 +396,7 @@ void MilesAudioManager::rva00695B80(const UnicodeString &text)
 			typedef GameFont *(FontLibraryBFMERetail::*GetFont)(AsciiString *, float,
 				unsigned char);
 			union { void (*raw)(); GetFont member; } fn;
-			fn.raw = j_0000abc3;
+			fn.raw = __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z");
 			font = (reinterpret_cast<FontLibraryBFMERetail *>(TheFontLibrary)->*fn.member)((AsciiString *)&fontOptions->m_58,
 				(float)fontOptions->m_5c, fontOptions->m_60);
 

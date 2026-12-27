@@ -48,7 +48,7 @@ extern ImageCollection *TheMappedImageCollection;
 
 #pragma comment(linker, "/alternatename:?resolveNames@ProductionPrerequisite@@QAEXXZ=?j_0002dfbf@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getAllPossibleBuildFacilityTemplates@ProductionPrerequisite@@QBEHPAPBVThingTemplate@@H@Z=?j_000335c8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?findImageByName@MappedImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z=?j_0001d606@@YAXXZ")
+#pragma comment(linker, "/alternatename:?findImageByName@MappedImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z=?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?releaseBuffer@AsciiString@@AAEXXZ=?releaseBuffer@BFMERetailAsciiString@@AAEXXZ")
 
 class ThingTemplate

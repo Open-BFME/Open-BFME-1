@@ -1017,7 +1017,7 @@ public:
 // the thunk rows (?j_XXXXXXXX) are the names the ledger resolves.
 extern void j_000044c1(); extern void j_0000c9b4(); extern void j_00004b79(); extern void j_0003c529();
 extern void j_000111da(); extern void j_0003786c(); extern void j_000068fc(); extern void j_00016c1b();
-extern void j_00026dd7(); extern void j_00002dec(); extern void j_00035a0d();
+extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...); extern void j_00002dec(); extern "C" void __identifier("?bfmeSaveBH@BfmeSubTwoBH@@QAEXPAVBfmeAgentBH@@@Z")() throw(...);
 class ThunkReceiver {};
 static __forceinline void thunkThis1(void (*p)(), void *self, Xfer *x)
 { union { void (*p)(); void (ThunkReceiver::*f)(Xfer *); } u; u.p = p; (((ThunkReceiver *)self)->*u.f)(x); }
@@ -1133,8 +1133,8 @@ void AIUpdateInterface::DoXfer(Xfer &xferRef)
  m_extra224.DoXfer(*xfer);
  thunkFree2(j_0000c9b4, xfer, &m_extra238);
  *xfer == m_b338;
- thunkThis1(j_00026dd7, &m_flags220, xfer);
- thunkThis1(j_00026dd7, &m_flags248, xfer);
+ thunkThis1(__identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z"), &m_flags220, xfer);
+ thunkThis1(__identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z"), &m_flags248, xfer);
  *xfer == m_b339;
  *xfer == m_b31C;
  thunkThis1(j_00002dec, &m_lastOutsideCommand, xfer);
@@ -1158,7 +1158,7 @@ void AIUpdateInterface::DoXfer(Xfer &xferRef)
   xfer->XferRawBytes(&m_guardMode, 4);
   *xfer == m_extra174;
   *xfer == m_extra234;
-  thunkThis1(j_00035a0d, &m_flags270, xfer);
+  thunkThis1(__identifier("?bfmeSaveBH@BfmeSubTwoBH@@QAEXPAVBfmeAgentBH@@@Z"), &m_flags270, xfer);
  }
  if (version.m_minimum >= 4) *xfer == m_b33B;
  if (version.m_minimum >= 6) *xfer == m_i33C;

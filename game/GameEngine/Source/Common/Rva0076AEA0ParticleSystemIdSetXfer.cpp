@@ -86,7 +86,7 @@ extern void __cdecl BfmeParticleSystemXferHandle(Xfer &, void *);
 // Nothing defines this name; its pin is the five-byte ILT ?j_00008ca1@@YAXXZ, a
 // matched gen-thunk that pin_consistency routes to the particle-system handle
 // serialization helper the retail calls reach, so bind it there.
-#pragma comment(linker, "/alternatename:?BfmeParticleSystemXferHandle@@YAXAAVXfer@@PAX@Z=?j_00008ca1@@YAXXZ")
+#pragma comment(linker, "/alternatename:?BfmeParticleSystemXferHandle@@YAXAAVXfer@@PAX@Z=?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")
 // Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
 // ?g_guardTargetTypeThrowInfo@@3HA, before the _CxxThrowException import thunk.
 // `throw XferException(4,...)` would reference a fresh __TI1?AVXferException@@

@@ -44,14 +44,14 @@ private:
 extern int g_bfmeBlendSrc;
 
 // Retail passes the renderer in ECX; the ledger thunk has a void signature.
-void j_0001569f(void);
+extern "C" void __identifier("?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ")() throw(...);
 void Rva00933810StencilStateA(void);
 void Rva00933B80StencilBlendA(void);
 void Rva00933BF0StencilBlendB(void);
 
 void Rva00785FD0Renderer::Rva0078C440(void)
 {
-    reinterpret_cast<void (__fastcall *)(void *)>(j_0001569f)(this);
+    reinterpret_cast<void (__fastcall *)(void *)>(__identifier("?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ"))(this);
     DX8Wrapper::Set_Transform(D3DTS_VIEW, m_view);
     DX8Wrapper::Set_Transform(D3DTS_PROJECTION, m_projection);
 

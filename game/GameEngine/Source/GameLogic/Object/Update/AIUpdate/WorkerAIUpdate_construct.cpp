@@ -281,10 +281,10 @@ public:
 
 extern void j_00001f41();
 extern void j_00004048();
-extern void j_000095ed();
-extern void j_0000b81b();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
+extern "C" void __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z")() throw(...);
 extern void j_0000d990();
-extern void j_0000da8a();
+extern "C" void __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z")() throw(...);
 extern void j_0003a1a7();
 extern void j_00032dee();
 extern void j_0003aa8f();
@@ -424,7 +424,7 @@ static __forceinline Int bfmeCalcCost(const ThingTemplate *what,
 	const Player *player, Int buildIndex)
 {
 	CalcCostCallBits call;
-	call.raw = j_0000da8a;
+	call.raw = __identifier("?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z");
 	return ((Rva002C96D0ThingTemplate *)what->*call.member)(player, buildIndex);
 }
 
@@ -481,7 +481,7 @@ static __forceinline void bfmeAddObject(Rva002C96D0Pathfinder *pathfinder,
 	Object *object)
 {
 	AddObjectCallBits call;
-	call.raw = j_0000b81b;
+	call.raw = __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z");
 	(pathfinder->*call.member)(object);
 }
 
@@ -497,7 +497,7 @@ static __forceinline void bfmeClearAndSet(Object *object,
 	const Rva002C96D0ModelMask &set, const Rva002C96D0ModelMask &clear)
 {
 	ClearAndSetCallBits call;
-	call.raw = j_000095ed;
+	call.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(((Rva002C96D0Object *)object)->*call.member)(clear, set);
 }
 
@@ -589,7 +589,7 @@ Object *Rva002C96D0WorkerAIUpdate::construct(const ThingTemplate *buildTemplate,
 	ConstructSetCallBits setCall;
 	setCall.raw = j_00004048;
 	ClearAndSetCallBits clearAndSet;
-	clearAndSet.raw = j_000095ed;
+	clearAndSet.raw = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 	(((Rva002C96D0Object *)constructedObject)->*clearAndSet.member)(
 		(const Rva002C96D0ModelMask &)*(setMask.*setCall.member)(0, 0x43, 0x44),
 		(const Rva002C96D0ModelMask &)*(clearMask.*clearCall.member)(0, 0x42));

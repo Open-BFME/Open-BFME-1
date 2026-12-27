@@ -1575,7 +1575,7 @@ Team::~Team()
 // BFME keeps the prototype at Team+0x04 and its owning player at
 // TeamPrototype+0x08, where the vendored header lands them at +0x08 and +0x0c,
 // and retail guards the prototype rather than dereferencing it blind.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00014b91();
 extern void j_00039b5d();
 

@@ -65,7 +65,7 @@ public:
 // five-byte ILT ?j_000361ce@@YAXXZ (gen_small/thunks_026.cpp, a matched 5-byte
 // gen-thunk), so bind the call to that body: same __thiscall, one pointer
 // argument, no byte moves.
-#pragma comment(linker, "/alternatename:?bfmeAdd1054@BfmeD1054@@QAEXPAVBfmeSubC1054@@@Z=?j_000361ce@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeAdd1054@BfmeD1054@@QAEXPAVBfmeSubC1054@@@Z=?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")
 
 class Object
 {

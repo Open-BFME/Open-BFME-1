@@ -176,7 +176,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00032975@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeTailELGb@BfmeSubELGb@@QAEXPAX@Z=?j_00032975@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeTailELGb@BfmeSubELGb@@QAEXPAX@Z=?bfmeGoELGa@BfmeThingELGa@@QAEXPAX@Z")
 };
 
 struct BfmeThingELGb

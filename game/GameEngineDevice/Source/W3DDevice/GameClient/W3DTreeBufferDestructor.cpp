@@ -134,7 +134,7 @@ private:
 // Every indirect vtable relocation below is to the retail ILT entry, rather
 // than to a new neutral alias or an invented implementation.  The two array
 // callbacks are the exact compiler ABI used by the retail vector helpers.
-#pragma comment(linker, "/alternatename:??1Rva00736590TreeRecord@@QAE@XZ=?j_0003a495@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00736590TreeRecord@@QAE@XZ=?Rva00732950Noop@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Rva00736590TreeType@@QAE@XZ=?j_00008247@@YAXXZ")
 #pragma comment(linker, "/alternatename:?loadPostProcess@W3DTreeBuffer@@UAEXXZ=?j_0001a7d5@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getSnapshotName@W3DTreeBuffer@@UBEPBDXZ=?j_000312be@@YAXXZ")

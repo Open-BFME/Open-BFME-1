@@ -23,10 +23,10 @@ public:
 	int getRankDisplay( AsciiString name ) const;
 };
 
-void __cdecl j_00043a59( void );
+extern "C" void __identifier("?Rva0046F910@@YAHHPAVAsciiString@@@Z")() throw(...);
 
 int SkirmishBattleHonors::getRankDisplay( AsciiString name ) const
 {
 	int rank = getRank( name );
-	return ((int (__cdecl *)( int, AsciiString * ))j_00043a59)( rank, &name );
+	return ((int (__cdecl *)( int, AsciiString * ))__identifier("?Rva0046F910@@YAHHPAVAsciiString@@@Z"))( rank, &name );
 }

@@ -64,8 +64,8 @@ typedef std::list<Coord3D> Coord3DList;
 // Retail constructs each slot with the 0x14-byte record body at 0x000C0B00
 // and destroys it through 0x000782A0; both are the existing ledger rows the
 // already matched MapMetaData constructor routes to.
-#pragma comment(linker, "/alternatename:??0PlayerPosition@@QAE@XZ=?j_0003a760@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1PlayerPosition@@QAE@XZ=?j_0001f951@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0PlayerPosition@@QAE@XZ=??0Rva000C0B00@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??1PlayerPosition@@QAE@XZ=?invoke@Rva000782A0@@QAEXXZ")
 
 class PlayerPosition
 {

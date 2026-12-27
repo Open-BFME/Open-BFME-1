@@ -13,7 +13,7 @@
 // ?j_00018f52@@YAXXZ (functions.csv), used here as a function-pointer value.
 extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define g_bfmeEmptyAE __identifier("?g_bfmeEmptyAscii@@3QBDB")
-extern void j_00018f52();
+extern "C" void __identifier("?newLocomotor@Rva00465AB0LocomotorStore@@QBEPAVLocomotor@@PBVLocomotorTemplate@@@Z")() throw(...);
 
 template <typename T> class StringBase
 {
@@ -196,7 +196,7 @@ extern GameWindowManager *TheWindowManager;
 #pragma comment(linker, "/alternatename:?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z=?j_0003add7@@YAXXZ")
 #pragma comment(linker, "/alternatename:?rva00105480@FunctionLexicon@@QAEPAXW4NameKeyType@@W4TableIndex@1@@Z=?j_00015a28@@YAXXZ")
 #pragma comment(linker, "/alternatename:?findFunction@FunctionLexicon@@IAEPAXW4NameKeyType@@W4TableIndex@1@@Z=?j_00025cd4@@YAXXZ")
-#pragma comment(linker, "/alternatename:?winSetText@GameWindow@@QAEHVUnicodeString@@@Z=?j_00049c33@@YAXXZ")
+#pragma comment(linker, "/alternatename:?winSetText@GameWindow@@QAEHVUnicodeString@@@Z=?winSetText@GameWindow@@UAEHVUnicodeString@@@Z")
 #pragma comment(linker, "/alternatename:??1?$StringBase@D@@QAE@XZ=?releaseBuffer@BFMERetailAsciiString@@AAEXXZ")
 #pragma comment(linker, "/alternatename:??1?$StringBase@G@@QAE@XZ=?releaseBuffer@StringBaseG@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?push_back@?$list@PAVGameWindow@@V?$allocator@PAVGameWindow@@@std@@@std@@QAEXABQAVGameWindow@@@Z=?j_000452a0@@YAXXZ")
@@ -258,7 +258,7 @@ GameWindow *Rva0046A870Manager::createMainWindow( const AsciiString &filename,
 			FunctionLexicon::TABLE_MAIN_WINDOW );
 		info->m_callback = function;
 		if ( function == 0 )
-			info->m_callback = (void *)j_00018f52;
+			info->m_callback = (void *)__identifier("?newLocomotor@Rva00465AB0LocomotorStore@@QBEPAVLocomotor@@PBVLocomotorTemplate@@@Z");
 	}
 
 	return (GameWindow *)result;

@@ -14,7 +14,7 @@
 // thunks are referenced directly instead of the stand-in member names.
 extern void j_000230b5();
 extern void j_0001dde5();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00022a70();
 
 class Parameter
@@ -107,7 +107,7 @@ typedef const Overridable *(Overridable::*FinalOverridePtr)() const;
 static __forceinline FinalOverridePtr finalOverridePtr()
 {
 	typedef const Overridable *(Overridable::*Fn)() const;
-	union { void (*fn)(); Fn call; } u = { j_000022bb };
+	union { void (*fn)(); Fn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 	return u.call;
 }
 

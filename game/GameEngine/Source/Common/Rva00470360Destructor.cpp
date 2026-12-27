@@ -38,7 +38,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff0a@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=?j_0001ff0a@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=??1WindowLayout@@UAE@XZ")
 };
 
 struct Rva00470360Inner

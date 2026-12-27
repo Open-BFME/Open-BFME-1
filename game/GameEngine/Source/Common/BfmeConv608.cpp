@@ -10,7 +10,7 @@ extern "C" unsigned char __identifier("??_7Gen_000B5240@@6B@")[];
 // name nothing defines.  __thiscall only adds ECX over __stdcall, and retail
 // never reloads ECX for this call (this is saved into esi, not ECX), so the
 // typedef reproduces the reference byte for byte.
-extern "C" void __cdecl __identifier("?j_00013c73@@YAXXZ")();
+extern "C" void __cdecl __identifier("??0AudioEventInfo@@QAE@ABU0@@Z")() throw(...);
 typedef void (__stdcall *BfmeBaseCJAThunk)(void *what);
 
 struct BfmeThingCJA
@@ -25,7 +25,7 @@ struct BfmeThingCJA
 
 BfmeThingCJA *BfmeThingCJA::bfmeInitCJA(void *what, void *owner)
 {
-	((BfmeBaseCJAThunk)&__identifier("?j_00013c73@@YAXXZ"))(what);
+	((BfmeBaseCJAThunk)&__identifier("??0AudioEventInfo@@QAE@ABU0@@Z"))(what);
 	m_bfmeVft = bfmeVftCJA;
 	m_bfmeA = 0;
 	m_bfmeB = 0;

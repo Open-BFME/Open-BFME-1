@@ -1,12 +1,12 @@
 // cl: /O2 /Ob0
 
-void j_000300df();
-void j_00040d54();
+extern "C" void __identifier("?dispatch@Rva005B1C70@@QAEHPBVGameMessage@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005b1a50@@UAEPAXI@Z")() throw(...);
 
 // Retail table VA 0x0110DDFC: the two existing ILT entries.
 void *g_Va0110DDFC[2] = {
-	reinterpret_cast<void *>(&j_000300df),
-	reinterpret_cast<void *>(&j_00040d54)
+	reinterpret_cast<void *>(&__identifier("?dispatch@Rva005B1C70@@QAEHPBVGameMessage@@@Z")),
+	reinterpret_cast<void *>(&__identifier("??_GGen_dtor_005b1a50@@UAEPAXI@Z"))
 };
 
 class Rva005B1A00

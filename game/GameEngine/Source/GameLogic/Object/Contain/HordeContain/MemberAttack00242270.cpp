@@ -10,13 +10,13 @@
 #include <set>
 #include <list>
 #include "../../object.h"
-extern void j_000022bb(); extern void j_00031a7f(); extern void j_00028f74();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...); extern void j_00031a7f(); extern void j_00028f74();
 extern void j_00014b4b(); extern void j_0003f990(); extern void j_0002edcf();
 class Route00242270 {};
 struct Template00242270 {
  void *at000; Template00242270 *at004; char pad008[0xd4-8]; unsigned at0d4;
  __forceinline Template00242270 *finalOverride() {
-  if(at004) { typedef Template00242270 *(Route00242270::*Call)(); union {void(*fn)();Call call;} route={j_000022bb}; return (((Route00242270*)at004)->*route.call)(); }
+  if(at004) { typedef Template00242270 *(Route00242270::*Call)(); union {void(*fn)();Call call;} route={__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")}; return (((Route00242270*)at004)->*route.call)(); }
   return this;
  }
 };

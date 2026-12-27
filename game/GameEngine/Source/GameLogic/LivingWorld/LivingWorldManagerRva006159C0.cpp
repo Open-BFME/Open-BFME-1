@@ -25,9 +25,9 @@
 #include <hash_map>
 
 // Retail reaches HideControlBar(bool) through ILT 0x00002847.
-void j_00002847(void);
+extern "C" void __identifier("?HideControlBar@@YAX_N@Z")() throw(...);
 typedef void (__cdecl *HideControlBarFn)(bool immediate);
-#define HideControlBar(immediate) (((HideControlBarFn)j_00002847)(immediate))
+#define HideControlBar(immediate) (((HideControlBarFn)__identifier("?HideControlBar@@YAX_N@Z"))(immediate))
 
 // The mapped value type. Only the one method this file calls is needed and that
 // method is real (see the header comment), so no layout is invented here; the

@@ -14,8 +14,8 @@ struct BfmeTagWR
 // ?j_0003f369@@YAXXZ (thunks_030.cpp) and ?j_00012efe@@YAXXZ (thunks_008.cpp).
 // Both are called through a function / thiscall member pointer of the real
 // shape, as BfmeConv1816.cpp does.
-extern void j_0003f369();
-extern void j_00012efe();
+extern "C" void __identifier("??$__copy@PBV?$BitFlags@$0HF@@@PAV1@H@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z")() throw(...);
+extern "C" void __identifier("?_M_fill_insert@?$vector@UGen_t_0074e320_p16pod@@V?$allocator@UGen_t_0074e320_p16pod@@@_STL@@@_STL@@QAEXPAUGen_t_0074e320_p16pod@@IABU3@@Z")() throw(...);
 
 typedef BfmePod16WR *(__cdecl *BfmeCopyWRThunk)(BfmePod16WR *first, BfmePod16WR *last, BfmePod16WR *result, const BfmeTagWR &, int *);
 
@@ -48,12 +48,12 @@ void BfmeVecWR::resize(unsigned n, BfmePod16WR value)
 	if (n < size())
 	{
 		BfmePod16WR *dest = m_start + n;
-		m_finish = ((BfmeCopyWRThunk)&::j_0003f369)(end(), end(), dest, *reinterpret_cast<BfmeTagWR *>(&n), (int *)0);
+		m_finish = ((BfmeCopyWRThunk)&__identifier("??$__copy@PBV?$BitFlags@$0HF@@@PAV1@H@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z"))(end(), end(), dest, *reinterpret_cast<BfmeTagWR *>(&n), (int *)0);
 	}
 	else
 		{
 		BfmeFillInsertCast cast;
-		cast.freeFunction = &::j_00012efe;
+		cast.freeFunction = &__identifier("?_M_fill_insert@?$vector@UGen_t_0074e320_p16pod@@V?$allocator@UGen_t_0074e320_p16pod@@@_STL@@@_STL@@QAEXPAUGen_t_0074e320_p16pod@@IABU3@@Z");
 		(this->*cast.memberFunction)(end(), n - size(), value);
 	}
 }
@@ -65,13 +65,13 @@ void BfmeVecWR::resize(unsigned n)
 	if (n < size())
 	{
 		BfmePod16WR *dest = m_start + n;
-		m_finish = ((BfmeCopyWRThunk)&::j_0003f369)(end(), end(), dest,
+		m_finish = ((BfmeCopyWRThunk)&__identifier("??$__copy@PBV?$BitFlags@$0HF@@@PAV1@H@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z"))(end(), end(), dest,
 			*reinterpret_cast<BfmeTagWR *>(&n), (int *)0);
 	}
 	else
 		{
 		BfmeFillInsertCast cast;
-		cast.freeFunction = &::j_00012efe;
+		cast.freeFunction = &__identifier("?_M_fill_insert@?$vector@UGen_t_0074e320_p16pod@@V?$allocator@UGen_t_0074e320_p16pod@@@_STL@@@_STL@@QAEXPAUGen_t_0074e320_p16pod@@IABU3@@Z");
 		(this->*cast.memberFunction)(end(), n - size(), value);
 	}
 }

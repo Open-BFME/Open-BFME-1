@@ -61,7 +61,7 @@ public:
 class GlobalLanguage;
 extern GlobalLanguage *TheGlobalLanguageData;				///< retail [0x012F1484]
 extern FontLibrary *TheFontLibrary;							///< retail [0x012F1B38]
-extern "C" void __cdecl __identifier("?j_0000abc3@@YAXXZ")();
+extern "C" void __cdecl __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/HeaderTemplate.h
 class HeaderTemplateManager
@@ -75,7 +75,7 @@ class HeaderTemplateManager
 void HeaderTemplateManager::populateGameFonts(void)
 {
 	union { void (*raw)(); GameFont *(FontLibrary::*member)(AsciiString *, Real, Bool); }
-		fontCall = { __identifier("?j_0000abc3@@YAXXZ") };
+		fontCall = { __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z") };
 	HeaderTemplateNode *it = m_headerTemplateList->m_next;
 	while (it != m_headerTemplateList)
 	{

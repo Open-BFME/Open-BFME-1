@@ -227,7 +227,7 @@ public:
 
 // Retail calls these through incremental-link thunks; the local views below
 // keep the call shape but name the thunk directly.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003251f();
 extern void j_000307e7();
 extern void j_0002191d();
@@ -245,7 +245,7 @@ void HordeContain::onRemoving(Object *member)
 	if (memberTemplate != 0 && memberTemplate->m_nextOverride != 0)
 	{
 		typedef const Overridable *(Overridable::*GetFinalOverride)(void) const;
-		union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { j_000022bb };
+		union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		memberTemplate = (ThingTemplate *)(memberTemplate->m_nextOverride->*getFinalOverride.call)();
 	}
 	if ((memberTemplate->m_kindFlags0 & 0x00000800) != 0)
@@ -254,7 +254,7 @@ void HordeContain::onRemoving(Object *member)
 	if (memberTemplate != 0 && memberTemplate->m_nextOverride != 0)
 	{
 		typedef const Overridable *(Overridable::*GetFinalOverride)(void) const;
-		union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { j_000022bb };
+		union { void (*fn)(); GetFinalOverride call; } getFinalOverride = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		memberTemplate = (ThingTemplate *)(memberTemplate->m_nextOverride->*getFinalOverride.call)();
 	}
 	if ((memberTemplate->m_kindFlags2 & 0x10000000) != 0)

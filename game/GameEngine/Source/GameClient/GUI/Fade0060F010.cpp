@@ -211,7 +211,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000378f8@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ378F8@@QAEXUGen003BDC50CallPair@@H@Z=?j_000378f8@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ378F8@@QAEXUGen003BDC50CallPair@@H@Z=?bfmeGoHI@BfmeThingHI@@QAEXHHH@Z")
 };
 
 class BfmeHostESM;

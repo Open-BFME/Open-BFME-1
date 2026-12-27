@@ -20,7 +20,7 @@ class FontLibrary
 };
 
 extern FontLibrary *TheFontLibrary;
-extern void j_0000abc3(void);
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
 
 struct SubtitleEntryGetFontCallView
 {
@@ -68,7 +68,7 @@ SubtitleEntry *rva004349D0CreateSubtitleEntry(AsciiString *fontName,
 		GameFont *(SubtitleEntryGetFontCallView::*asMember)(
 			AsciiString *, Real, Bool);
 	} call;
-	call.asVoid = reinterpret_cast<void *>(j_0000abc3);
+	call.asVoid = reinterpret_cast<void *>(__identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z"));
 	GameFont *font = (reinterpret_cast<SubtitleEntryGetFontCallView *>(
 		TheFontLibrary)->*call.asMember)(fontName, (Real)pointSize, false);
 	return new Rva00434810SubtitleEntry(font, text, color, style, alignment,

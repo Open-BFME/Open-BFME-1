@@ -705,7 +705,7 @@ void Mouse::draw( void )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-void j_0002497e();
+extern "C" void __identifier("?bfmeGo995B@@YAXXZ")() throw(...);
 void Mouse::resetTooltipDelay( void )
 {
 	char *self = reinterpret_cast<char *>(this);
@@ -714,7 +714,7 @@ void Mouse::resetTooltipDelay( void )
 	*reinterpret_cast<Bool *>(self + 0x110c) = FALSE;
 	if (!tooltip->isEmpty())
 	{
-		j_0002497e();
+		__identifier("?bfmeGo995B@@YAXXZ")();
 		tooltip->clear();
 	}
 	reinterpret_cast<UnicodeString *>(self + 0x1100)->clear();

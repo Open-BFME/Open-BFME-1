@@ -187,7 +187,7 @@ template<class T> __forceinline T member(void(*raw)()) { union { void(*raw)(); T
 extern void j_00028f74();
 extern void j_00003b1b();
 extern void j_0000b8ac();
-extern void j_00023042();
+extern "C" void __identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z")() throw(...);
 extern void j_00019ff1();
 extern void j_0003a391();
 extern void j_0001bb3f();
@@ -270,7 +270,7 @@ StateReturnType AIAttackApproachTargetState::updateInternal()
     inRange=CALL(GoalPosRangeQuery,weapon,j_0003a4e5)(source,source->getPosition(),victim,&target,0);
    } else inRange=CALL(ObjectRangeQuery,weapon,j_0002e85c)(source,victim,0);
   }
-  bool viewBlocked=CALL(ViewBlockedQuery,TheAI->rva0c,j_00023042)(source,source->getPosition(),victim,victim->getPosition());
+  bool viewBlocked=CALL(ViewBlockedQuery,TheAI->rva0c,__identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z"))(source,source->getPosition(),victim,victim->getPosition());
   if(weapon && CALL(BoolQuery,weapon->rva04,j_0000b8ac)() && inRange) return STATE_SUCCESS;
   if(m_stopIfInRange && weapon && inRange) {
    if(ai->isDoingGroundMovement() && !CALL(BoolQuery,victim,j_00019ff1)() && !viewBlocked) return STATE_SUCCESS;
@@ -327,7 +327,7 @@ StateReturnType AIAttackApproachTargetState::updateInternal()
   }
   if(m_stopIfInRange && weapon && CALL(PositionRangeQuery,weapon,j_0002e951)(source,&m_goalPosition,0)) {
    bool viewBlocked=false;
-   if(ai->isDoingGroundMovement()) viewBlocked=CALL(ViewBlockedQuery,TheAI->pathfinder(),j_00023042)(source,source->getPosition(),0,&m_goalPosition);
+   if(ai->isDoingGroundMovement()) viewBlocked=CALL(ViewBlockedQuery,TheAI->pathfinder(),__identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z"))(source,source->getPosition(),0,&m_goalPosition);
    if(!viewBlocked) return STATE_SUCCESS;
   }
   if(!computePath()) return STATE_FAILURE;

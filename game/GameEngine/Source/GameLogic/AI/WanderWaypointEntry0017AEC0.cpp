@@ -2,7 +2,7 @@
 // Retail 0017AEC0..0017B003, source twin AIWanderState::onEnter (ZH AIStates.cpp).
 // Keep the address: the earlier AIFollowWaypointPathExactState attribution is wrong.
 // Shared hub ABI and extra-distance setter: docs/analysis/0x00172600.md.
-extern void j_000022bb(); extern void j_00012ebd(); extern void j_00019dc1();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...); extern void j_00012ebd(); extern void j_00019dc1();
 extern void j_000428e8(); extern void j_0000ebab();
 extern int GetGameLogicRandomValue(int,int,char*,int);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
@@ -23,7 +23,7 @@ struct Template0017AEC0 {
     unsigned char pad008[0xe4]; float widthFactor;
     Template0017AEC0* finalOverride() {
         typedef Template0017AEC0* (Template0017AEC0::*Call)();
-        union { void* raw; Call method; } u; u.raw=(void*)j_000022bb;
+        union { void* raw; Call method; } u; u.raw=(void*)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
         return (this->*u.method)();
     }
 };

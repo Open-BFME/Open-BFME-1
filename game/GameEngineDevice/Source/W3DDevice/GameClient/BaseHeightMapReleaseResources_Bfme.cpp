@@ -22,7 +22,7 @@ class Receiver
 extern void j_0002b2bf(void);
 extern void j_0000e683(void);
 extern void j_000269a4(void);
-extern void j_000315f2(void);
+extern "C" void __identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ")() throw(...);
 extern void j_0003445f(void);
 extern void j_00009b60(void);
 extern void j_0003552b(void);
@@ -168,7 +168,7 @@ void BaseHeightMapRenderObjClass::ReleaseResources(void)
 	if (m_2FE8)
 		CALL_TARGET(j_000269a4, m_2FE8);
 	if (m_2FDC)
-		CALL_TARGET(j_000315f2, m_2FDC);
+		CALL_TARGET(__identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ"), m_2FDC);
 	if (m_2FE0)
 		CALL_TARGET(j_0003445f, m_2FE0);
 

@@ -154,7 +154,7 @@ extern void *g_Rva00F36E5C;
 extern void _bfme_debugRecordCallsite(int kind);
 extern void W3DRadarResetLock(void);
 extern char bfmeUnlock1179(void);
-extern void j_000315f2(void);
+extern "C" void __identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ")() throw(...);
 extern void Rva008FCE00SurfaceOperation(void);
 
 static __forceinline void BFME_DX8_ErrorCode(int result)
@@ -204,7 +204,7 @@ void W3DFloorBuffer::init(void)
 	{
 		typedef void (W3DFloorBuffer::*Cleanup)(void);
 		union { void *asVoid; Cleanup asMember; } cleanup;
-		cleanup.asVoid = reinterpret_cast<void *>(j_000315f2);
+		cleanup.asVoid = reinterpret_cast<void *>(__identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ"));
 		(this->*cleanup.asMember)();
 	}
 

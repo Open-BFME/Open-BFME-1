@@ -50,7 +50,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000444ea@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1BFMEFlagName@@QAE@XZ=?j_000444ea@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1BFMEFlagName@@QAE@XZ=??1?$pair@$$CBUGen_t_000dfb20_k4@@UGen_t_000dfb20_p12cd@@@_STL@@QAE@XZ")
 
 private:
 	AsciiString m_canonical;
@@ -71,7 +71,7 @@ struct BFMEFlagMap
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000243cf@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?find@BFMEFlagMap@@QAEPAUBFMEFlagMapNode@@ABVBFMEFlagName@@@Z=?j_000243cf@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?find@BFMEFlagMap@@QAEPAUBFMEFlagMapNode@@ABVBFMEFlagName@@@Z=??$_M_find@U?$pair@VAsciiString@@V1@@_STL@@@?$_Rb_tree@U?$pair@VAsciiString@@V1@@_STL@@URva0033FE60Value@@URva0033FE60KeyOfValue@@U?$less@U?$pair@VAsciiString@@V1@@_STL@@@2@V?$allocator@URva0033FE60Value@@@2@@_STL@@ABEPAU?$_Rb_tree_node@URva0033FE60Value@@@1@ABU?$pair@VAsciiString@@V1@@1@@Z")
 };
 
 class BFMEScriptEngineFlagLookup
@@ -84,7 +84,7 @@ private:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00036336@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?canonicalFlagName@BFMEScriptEngineFlagLookup@@AAE?AVAsciiString@@ABV2@@Z=?j_00036336@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?canonicalFlagName@BFMEScriptEngineFlagLookup@@AAE?AVAsciiString@@ABV2@@Z=?bfmeName@BfmeScriptEngineSlashName@@QAE?AVAsciiString@@AAV2@@Z")
 	char m_flagMapPad[0x1604C];
 	BFMEFlagMap m_flags;
 };

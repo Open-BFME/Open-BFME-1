@@ -112,7 +112,7 @@ public:
 
 // Retail reaches getFinalOverride through the incremental-link thunk
 // ?j_000022bb@@YAXXZ, which the call below names directly.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 // upstream layout: .../Common/Overridable.h
 class Overridable
@@ -149,7 +149,7 @@ public:
 		if (tmpl->m_nextOverride)
 		{
 			typedef const Overridable *(Overridable::*Fn)() const;
-			union { void (*fn)(); Fn call; } u = { j_000022bb };
+			union { void (*fn)(); Fn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 			tmpl = (const ThingTemplate *)(tmpl->m_nextOverride->*u.call)();
 		}
 		return tmpl;

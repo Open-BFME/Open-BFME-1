@@ -5,12 +5,12 @@
 // caller's complete retail instructions. Reuses Rva0016D5F0PathTest call views.
 #include "basetype.h"
 
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_0001f253();
 extern void j_00031a7f();
 extern void j_0003a4e5();
 extern void j_000296b8();
-extern void j_0001c675();
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 extern void j_000294e2();
 extern void j_00015d93();
 
@@ -108,7 +108,7 @@ public:
 bool Rva00170680ApproachPath::computePath()
 {
     if (Glo012F0239 && TheCRCParameterCheck)
-        ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+        ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
             "CritterDesync: ComputePath15");
     bool forceRepath = false;
     Rva00170680Machine *machine = m_machine;
@@ -133,19 +133,19 @@ bool Rva00170680ApproachPath::computePath()
             return false;
         position54 = victim->m_position;
         if (TheGameLogic->m_desyncLogFrameCount > 0 && !forceRepath && TheCRCParameterCheck)
-            ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+            ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                 "masiwar called by AIAttackFireDuringApproachState::computePath [1]");
         if (!forceRepath && CALL(Rva001E6930,weapon,j_0003a4e5)(source,&m_goalPosition,victim,&position54,0.0f))
             return true;
         m_goalPosition = position54;
         if (TheGameLogic->m_desyncLogFrameCount > 0 && TheCRCParameterCheck)
-            ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+            ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                 "AIAttackFireDuringApproachState::computePath will call FindMeleeEngagmentLocation with m_goalPosition=%f,%f",
                 (double)m_goalPosition.x,(double)m_goalPosition.y);
         CALL(Rva003E8E10,TheAI->m_pathfinder,j_000296b8)(source,weapon,(char*)ai+0x1a8,&m_goalPosition,victim);
         void *pathfinder = TheAI->m_pathfinder;
         CALL(Rva003E9720,pathfinder,j_000294e2)(source,&m_goalPosition,
-            CALL(Rva001A7C20,TheTerrainLogic,j_0001c675)(source,&m_goalPosition),
+            CALL(Rva001A7C20,TheTerrainLogic,__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z"))(source,&m_goalPosition),
             "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp",0x1812);
         CALL(Rva00270470,ai,j_00015d93)(&m_goalPosition);
         flag4d = ai->flag31e;

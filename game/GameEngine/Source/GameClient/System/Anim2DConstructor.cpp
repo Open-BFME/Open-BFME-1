@@ -79,17 +79,17 @@ class GameClient;
 extern GameClient *TheGameClient;
 static inline ClientFrameSubsystem *theGameClientView() { return (ClientFrameSubsystem *)TheGameClient; }
 extern const void *g_0110F29C[4];
-extern void j_0001247c();
+extern "C" void __identifier("??_GAnim2D@@MAEPAXI@Z")() throw(...);
 extern void j_00020bf3();
-extern void j_000404b2();
-extern void j_0001fb04();
+extern "C" void __identifier("?name@Rva005BA660Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005BAC70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 
 extern "C" const void *__identifier("?g_0110F29C@@3PAPBXA")[4] =
 {
-	(const void *)j_0001247c,
+	(const void *)__identifier("??_GAnim2D@@MAEPAXI@Z"),
 	(const void *)j_00020bf3,
-	(const void *)j_000404b2,
-	(const void *)j_0001fb04
+	(const void *)__identifier("?name@Rva005BA660Named@@QBEPBDXZ"),
+	(const void *)__identifier("?bfmeSeed@Gen_005BAC70@@QAEXPAVBfmeSeedTarget@@@Z")
 };
 extern Int __cdecl GetGameClientRandomValue(Int lo, Int hi, char *file, Int line);
 

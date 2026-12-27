@@ -5,9 +5,9 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeFind926C@BfmeKey926C@@QAEPAUBfmeObj926C@@XZ=?j_00020824@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeMake926B@@YAPAUBfmeNodeLC@@XZ=?j_00012765@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeMake926B@@YAPAUBfmeNodeLC@@XZ=?getNewPushButtonData@@YAPAU_PushButtonData@@XZ")
 #pragma comment(linker, "/alternatename:?bfmeTail926D@BfmeTail926C@@QAEHH@Z=?j_00036165@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeUse926B@BfmeKeyLC@@QAEXPAUBfmeNodeLC@@@Z=?j_00002e69@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeUse926B@BfmeKeyLC@@QAEXPAUBfmeNodeLC@@@Z=?winSetUserData@GameWindow@@QAEXPAX@Z")
 // stlport
 // Open-BFME5 conversions.
 

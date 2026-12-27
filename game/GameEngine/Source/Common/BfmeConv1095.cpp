@@ -6,7 +6,7 @@
 #pragma comment(linker, "/alternatename:?bfmeFirst1095@BfmeP1095@@QAEHHH@Z=?j_0004b290@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGet1095@BfmeQ1095A@@QAEPAUBfmeZ1095B@@H@Z=?j_0002F95A@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeLook1095@BfmeD1095A@@QAEPAVBfmeR1095@@PAF@Z=?j_0002ee60@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTail1095@BfmeT1095@@QAEXXZ=?j_00010fb4@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTail1095@BfmeT1095@@QAEXXZ=?endScrollTime@StatsCollector@@QAEXXZ")
 // Open-BFME5 conversions.
 
 struct BfmeZ1095B

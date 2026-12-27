@@ -222,7 +222,7 @@ public:
 // Retail calls these three placement helpers as TerrainLogic methods (ECX is
 // loaded with TheTerrainLogic), through their ILT thunks.
 void j_000364ad();
-void j_000050c9();
+extern "C" void __identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z")() throw(...);
 void j_00037f83();
 
 class TerrainLogic
@@ -237,7 +237,7 @@ public:
 	virtual Real getGroundHeight(Real x, Real y, Coord3D *normal) const;	// slot 6
 	typedef void (TerrainLogic::*Placer)(const ThingTemplate *, const Coord3D *, const Matrix3D *, Real);
 	void rva001AD080(const ThingTemplate *t, const Coord3D *p, const Matrix3D *m, Real s) { union { void (*entry)(); Placer method; } fn; fn.entry = &j_000364ad; (this->*fn.method)(t, p, m, s); }
-	void rva001A7A90(const ThingTemplate *t, const Coord3D *p, const Matrix3D *m, Real s) { union { void (*entry)(); Placer method; } fn; fn.entry = &j_000050c9; (this->*fn.method)(t, p, m, s); }
+	void rva001A7A90(const ThingTemplate *t, const Coord3D *p, const Matrix3D *m, Real s) { union { void (*entry)(); Placer method; } fn; fn.entry = &__identifier("?Rva001A7A90AddShrub@@YGXPBVThingTemplate@@PBUCoord3D@@MM@Z"); (this->*fn.method)(t, p, m, s); }
 	void rva001A34C0(const ThingTemplate *t, const Coord3D *p, const Matrix3D *m, Real s) { union { void (*entry)(); Placer method; } fn; fn.entry = &j_00037f83; (this->*fn.method)(t, p, m, s); }
 };
 extern TerrainLogic *TheTerrainLogic;

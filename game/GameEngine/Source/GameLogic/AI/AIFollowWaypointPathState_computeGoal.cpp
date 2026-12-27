@@ -73,7 +73,7 @@
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *);
 // AIFollowWaypointPathState::computeGoal, retail RVA 0x0017A600, 586 bytes.
 // Identity: named update/onEnter callers reach this body through their ILT;
@@ -149,14 +149,14 @@ void AIFollowWaypointPathState::computeGoal(Bool useGroupOffsets)
 		// We are in the middle of a path, so don't set the final goal location yet.
 		if (Glo012F0239 && TheCRCParameterCheck)
 		{
-			((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 				"CritterDesync: setAdjustDestination(FALSE) 51");
 		}
 		setAdjustsDestination(false);
 	} else {
 		if (Glo012F0239 && TheCRCParameterCheck)
 		{
-			((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 				"CritterDesync: setAdjustDestination(TRUE) 52");
 		}
 		setAdjustsDestination(true);
@@ -196,7 +196,7 @@ void AIFollowWaypointPathState::computeGoal(Bool useGroupOffsets)
 	if (!extent.isInRegionNoZ(&m_goalPosition)) {
 		if (Glo012F0239 && TheCRCParameterCheck)
 		{
-			((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+			((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 				"CritterDesync: setAdjustDestination(FALSE) 53");
 		}
 		setAdjustsDestination(false); // moving off the map.

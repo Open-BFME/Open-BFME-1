@@ -12,7 +12,7 @@ typedef int ObjectID;
 #include "../../../../Include/Common/ScalarTypes.h"
 
 // Retail ILT thunk reached in place of the Overridable::getFinalOverride call.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 
 
@@ -77,7 +77,7 @@ static __forceinline const Overridable *getFinalOverride0022bb(
 	Overridable *overridable)
 {
 	typedef const Overridable *(Overridable::*FinalOverrideFn)() const;
-	union { void (*fn)(); FinalOverrideFn call; } u = { j_000022bb };
+	union { void (*fn)(); FinalOverrideFn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 	return (overridable->*u.call)();
 }
 

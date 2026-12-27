@@ -48,7 +48,7 @@ struct Rva00785FD0Renderer
 };
 
 // Retail passes the renderer in ECX; the ledger thunk has a void signature.
-void j_0001569f(void);
+extern "C" void __identifier("?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ")() throw(...);
 
 void * __fastcall rva0078C300RendererAppend(Rva00785FD0Renderer *renderer, int count)
 {
@@ -57,11 +57,11 @@ void * __fastcall rva0078C300RendererAppend(Rva00785FD0Renderer *renderer, int c
 		return 0;
 
 	if (renderer->pending || renderer->changed)
-		reinterpret_cast<void (__fastcall *)(void *)>(j_0001569f)(renderer);
+		reinterpret_cast<void (__fastcall *)(void *)>(__identifier("?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ"))(renderer);
 
 	if (renderer->vertexOffset + renderer->vertexCount + vertexCount > 0x4e20)
 	{
-		reinterpret_cast<void (__fastcall *)(void *)>(j_0001569f)(renderer);
+		reinterpret_cast<void (__fastcall *)(void *)>(__identifier("?rva0078BD40@Rva00785FD0Renderer@@QAEXXZ"))(renderer);
 		renderer->vertexOffset = 0;
 	}
 

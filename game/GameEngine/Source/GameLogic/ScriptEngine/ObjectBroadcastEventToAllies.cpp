@@ -240,4 +240,4 @@ int ObjectBroadcastEventToAllies(lua_State *state)
 // matched five-byte ILT ?j_00013156@@YAXXZ (game/gen_small/thunks_008.cpp), the
 // thunk the four broadcast callbacks' own rows already call, so bind it there
 // instead of giving the class a destructor body retail keeps elsewhere.
-#pragma comment(linker, "/alternatename:??1BfmeDelayedLuaEventList@@QAE@XZ=?j_00013156@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeDelayedLuaEventList@@QAE@XZ=??1Rva000EDC40@@QAE@XZ")

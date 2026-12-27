@@ -1,14 +1,14 @@
 // Open-BFME5 conversions.
 
-void j_0003a666();
-void j_0003b9e4();
+extern "C" void __identifier("??_GGen_dtor_001dd550@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);
 extern "C" void __identifier("?allow@BfmeA1196@@QAE_NPAVObject@@@Z")();
 
 // Retail VA0109FB78 has three ILT pointer slots, then zero at VA0109FB84.
 void *g_Va0109FB78[3] = {
-	(void *)&j_0003a666,
+	(void *)&__identifier("??_GGen_dtor_001dd550@@UAEPAXI@Z"),
 	(void *)&__identifier("?allow@BfmeA1196@@QAE_NPAVObject@@@Z"),
-	(void *)&j_0003b9e4
+	(void *)&__identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")
 };
 
 struct BfmeSrc1196

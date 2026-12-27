@@ -179,8 +179,8 @@ extern GameLogic *TheGameLogic;
 extern ScriptEngine *TheScriptEngine;
 extern int TheCurrentBannerMovie;
 unsigned fadeQueueKey = 0;
-extern void __cdecl j_00020194();
-extern void __cdecl j_0000fbb9();
+extern "C" void __identifier("?movieCallback00582A10@@YAHH_N@Z")() throw(...);
+extern "C" void __identifier("?finishBannerMovie@@YAHXZ")() throw(...);
 
 class BfmeGlobDXI
 {
@@ -233,8 +233,8 @@ void BfmeGlobDXI::bfmeUseDXI(int id)
 		reinterpret_cast<BfmeThingDVB *>(TheGameLogic)->bfmeGoDVBb(
 			entry->m_argument));
 	TheCurrentBannerMovie = movieId;
-	postTimedOp(LoadGameFadeHolder((void *)&j_00020194), &fadeQueueKey);
-	postTimedOp(LoadGameFadeHolder((void *)&j_0000fbb9), &fadeQueueKey);
+	postTimedOp(LoadGameFadeHolder((void *)&__identifier("?movieCallback00582A10@@YAHH_N@Z")), &fadeQueueKey);
+	postTimedOp(LoadGameFadeHolder((void *)&__identifier("?finishBannerMovie@@YAHXZ")), &fadeQueueKey);
 }
 
 void bfmeGoDXI(void *a)

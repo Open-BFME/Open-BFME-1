@@ -3245,7 +3245,7 @@ void Drawable::replaceModelConditionFlags( const ModelConditionFlags &flags, Boo
 // Drawable::setIndicatorColor is retail 0x004186E0, owned by Drawable_setIndicatorColor.cpp
 // (spelled QAEXI@Z there). This unit's Color (Int) spelling has no body of its own: bind it
 // to the pinned ILT 0x00028C09, which jumps to that body.
-#pragma comment(linker, "/alternatename:?setIndicatorColor@Drawable@@QAEXH@Z=?j_00028c09@@YAXXZ")
+#pragma comment(linker, "/alternatename:?setIndicatorColor@Drawable@@QAEXH@Z=?setIndicatorColor@Drawable@@QAEXI@Z")
 
 // ------------------------------------------------------------------------------------------------
 // ?getDrawableGeometryInfo@Drawable@@QBEABVGeometryInfo@@XZ present-unmatched

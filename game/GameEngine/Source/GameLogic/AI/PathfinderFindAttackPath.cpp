@@ -619,7 +619,7 @@ extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const ch
 #define CHECKDEST_LOG(args) \
 	do { if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog args; } while (0)
 
-extern void j_00010ea1();
+extern "C" void __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ")() throw(...);
 extern void j_0001a36b();
 extern void j_00024c99();
 extern void j_0003251f();
@@ -880,7 +880,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 	Int numCellsAbove = iRadius;
 	if (centerInCell) ++numCellsAbove;
 
-	if (RVA003DF580_CALL(Rva001BE410, obj, j_00010ea1)())
+	if (RVA003DF580_CALL(Rva001BE410, obj, __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ"))())
 	{
 		CHECKDEST_LOG((TheCRCParameterCheck, "          human controlled"));
 		if (!m_logicalExtent.contains(cellX - iRadius, cellX + numCellsAbove, cellY - iRadius, cellY + numCellsAbove))
@@ -927,7 +927,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 					CHECKDEST_LOG((TheCRCParameterCheck, "          cell is CELL_IMPASSABLE, return false: i=%d, j=%d", i, j));
 					return false;
 				}
-				if ((cell->getPlayerImpassableByte() & 1) && RVA003DF580_CALL(Rva001BE410, obj, j_00010ea1)())
+				if ((cell->getPlayerImpassableByte() & 1) && RVA003DF580_CALL(Rva001BE410, obj, __identifier("?bfmeIsComputerControlled@Object@@QBE_NXZ"))())
 				{
 					CHECKDEST_LOG((TheCRCParameterCheck, "          cell is playerImpassable and obj is human controlled, return false: i=%d, j=%d", i, j));
 					return false;

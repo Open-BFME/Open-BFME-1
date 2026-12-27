@@ -15,7 +15,7 @@
 // member teardown in reverse declaration order (list @ +0x20, texture ref
 // @ +0x1C, texture ref @ +0x10), then the base installs its own vtable.
 
-extern void j_000315f2(void);
+extern "C" void __identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ")() throw(...);
 extern void j_0003cc9f(void);
 
 class TextureClass
@@ -76,7 +76,7 @@ private:
 			void (*function)(void);
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_000315f2;
+		thunk.function = __identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 

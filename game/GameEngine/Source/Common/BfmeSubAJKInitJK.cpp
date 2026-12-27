@@ -40,7 +40,7 @@ public:
 	Gen36_0074E820 *m_end;
 };
 
-void j_00025bf3(void);
+extern "C" void __identifier("?resize@?$vector@UGen_t_0074d9c0_p128pod@@V?$allocator@UGen_t_0074d9c0_p128pod@@@_STL@@@_STL@@QAEXIUGen_t_0074d9c0_p128pod@@@Z")() throw(...);
 
 union ResizeThunk_0074E820
 {
@@ -72,6 +72,6 @@ void BfmeSubAJK::bfmeInitJK(int a)
 	element.m_mode = 0;
 
 	ResizeThunk_0074E820 resize;
-	resize.raw = j_00025bf3;
+	resize.raw = __identifier("?resize@?$vector@UGen_t_0074d9c0_p128pod@@V?$allocator@UGen_t_0074d9c0_p128pod@@@_STL@@@_STL@@QAEXIUGen_t_0074d9c0_p128pod@@@Z");
 	(reinterpret_cast<Vec36_0074E820 *>(this)->*resize.mem)(a, element);
 }

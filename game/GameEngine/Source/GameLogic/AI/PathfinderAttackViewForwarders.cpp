@@ -57,7 +57,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00023042@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@01@Z=?j_00023042@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@01@Z=?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z")
 	bool isAttackViewBlockedByObstacle(const Object *source, const Object *target);
 	bool isAttackViewBlockedByObstacle(const Object *source, const Coord3D *sourcePosition, const Object *target, const Coord3D *targetPosition);
 };

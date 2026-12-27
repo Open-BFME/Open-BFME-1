@@ -123,7 +123,7 @@ extern unsigned int g_Va012F4A70[8];
 class GlobalLanguage;
 extern GlobalLanguage *TheGlobalLanguageData;
 extern void j_0003cc54();
-extern void j_00022976();
+extern "C" void __identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z")() throw(...);
 extern void j_00008b9d();
 extern void j_000136a1();
 extern void j_0001681a();
@@ -167,7 +167,7 @@ void BfmeAptScreenOnlineHome::rva00547730() {
   setText("APT:PlayerHistory",text);
   int side=stats.lastSide;
   if(side<0 || side>=4) side=1;
-  int level=((int(__cdecl*)(int))j_00008b9d)(((int(__cdecl*)(PSPlayerStats*,int))j_00022976)(&stats,side));
+  int level=((int(__cdecl*)(int))j_00008b9d)(((int(__cdecl*)(PSPlayerStats*,int))__identifier("?bfmeRankPointsFromStats@@YAHPAVGen_uw_00025c1b@@H@Z"))(&stats,side));
   text.format(TheGameText->fetch("APT:CurrentLevelNumFormat"),level);
   setText("APT:CurrentLevelNum",text);
   void *image=((void*(__cdecl*)(int,int))j_000136a1)(level,side);

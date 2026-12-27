@@ -116,7 +116,7 @@ private:
 
 extern "C" __declspec(dllimport) double __cdecl floor(double value);
 extern int GetGameLogicRandomValue(int low, int high, char *file, int line);
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 __forceinline int fast_float2long_round(float value)
 {
@@ -138,7 +138,7 @@ __forceinline BfmeLocomotorTemplate *BfmeLocomotor::getFinalTemplate() const
 	{
 		typedef BfmeLocomotorTemplate *(BfmeLocomotorTemplate::*FinalOverrideCall)();
 		union { void *asVoid; FinalOverrideCall asMember; } finalOverride;
-		finalOverride.asVoid = (void *)j_000022bb;
+		finalOverride.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		return (locoTemplate->m_nextOverride->*finalOverride.asMember)();
 	}
 	return locoTemplate;

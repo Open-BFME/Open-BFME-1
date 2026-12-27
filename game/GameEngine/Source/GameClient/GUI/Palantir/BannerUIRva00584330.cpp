@@ -124,7 +124,7 @@ extern GameLogic *TheGameLogic;
 
 void AddBanner( int id, const AsciiString &name, const AsciiString &label );
 
-extern void j_00048bd0();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00583580Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00583580ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00583580Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00583580Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 struct BannerTypeIterator
 {
@@ -184,7 +184,7 @@ done:
 
 	void *types = m_types;
 	BannerTypeIterator it;
-	it.m_node = ( ( (BannerTypeLookup *)types )->*bannerCall<FindTypeCall>( j_00048bd0 ) )( type.ascii() );
+	it.m_node = ( ( (BannerTypeLookup *)types )->*bannerCall<FindTypeCall>( __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00583580Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00583580ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00583580Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00583580Value@@@1@ABVAsciiString@@@Z") ) )( type.ascii() );
 	it.m_table = types;
 	if ( it.m_node == 0 )
 		return -1;

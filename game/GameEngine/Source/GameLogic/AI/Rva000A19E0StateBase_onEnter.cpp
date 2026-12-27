@@ -99,7 +99,7 @@ public:
 	Rva0016ED40ObjectView *m_owner;
 };
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 typedef Rva0016ED40ObjectView *(__fastcall *Rva0016ED40GetGoalObject)(
 	Rva0016ED40StateMachineView *machine);
 
@@ -112,7 +112,7 @@ StateReturnType Rva000A19E0StateBase::onEnter()
 		return STATE_FAILURE;
 
 	Rva0016ED40ObjectView *goal =
-		((Rva0016ED40GetGoalObject)j_0000e570)(machine);
+		((Rva0016ED40GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(machine);
 	if (goal == 0)
 		return STATE_FAILURE;
 

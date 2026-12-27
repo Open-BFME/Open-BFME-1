@@ -31,7 +31,7 @@ struct LocoLocomotor;
 struct LocoPath;
 struct LocoInfo { float at000; Coord3D at004,at010; int at01c,at020; };
 
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00036a3e();
 extern void j_000230ab();
 extern void j_000179ef();
@@ -42,7 +42,7 @@ extern void j_0003a1a7();
 extern void j_0001e6fa();
 extern void j_0000ca68();
 extern void j_00008a9e();
-extern void j_0001c675();
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 extern void j_0000cb3f();
 extern void j_0002ecad();
 extern void j_00046ad3();
@@ -60,11 +60,11 @@ extern void j_0000e52a();
 extern void j_00004386();
 extern void j_0003a391();
 extern void j_00020eeb();
-extern void j_00001c30();
+extern "C" void __identifier("?getHeightAboveTerrain@Thing@@QBEMXZ")() throw(...);
 extern void j_00032dee();
 extern void j_00031f7a();
 struct LocoCalls {
-    __forceinline LocoOverride* r_000022bb() { typedef LocoOverride*(LocoCalls::*P)(); union {void(*f)();P p;} u={j_000022bb}; return (this->*u.p)(); }
+    __forceinline LocoOverride* r_000022bb() { typedef LocoOverride*(LocoCalls::*P)(); union {void(*f)();P p;} u={__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")}; return (this->*u.p)(); }
     __forceinline void r_00036a3e() { typedef void(LocoCalls::*P)(); union {void(*f)();P p;} u={j_00036a3e}; return (this->*u.p)(); }
     __forceinline float r_000230ab(LocoObject* a0) { typedef float(LocoCalls::*P)(LocoObject*); union {void(*f)();P p;} u={j_000230ab}; return (this->*u.p)(a0); }
     __forceinline void r_000179ef(const Coord3D* a0) { typedef void(LocoCalls::*P)(const Coord3D*); union {void(*f)();P p;} u={j_000179ef}; return (this->*u.p)(a0); }
@@ -75,7 +75,7 @@ struct LocoCalls {
     __forceinline LocoPath* r_0001e6fa(LocoObject* a0, const Coord3D* a1) { typedef LocoPath*(LocoCalls::*P)(LocoObject*,const Coord3D*); union {void(*f)();P p;} u={j_0001e6fa}; return (this->*u.p)(a0,a1); }
     __forceinline void r_0000ca68() { typedef void(LocoCalls::*P)(); union {void(*f)();P p;} u={j_0000ca68}; return (this->*u.p)(); }
     __forceinline void r_00008a9e(LocoObject* a0, LocoLocomotor* a1, LocoInfo* a2, bool a3) { typedef void(LocoCalls::*P)(LocoObject*,LocoLocomotor*,LocoInfo*,bool); union {void(*f)();P p;} u={j_00008a9e}; return (this->*u.p)(a0,a1,a2,a3); }
-    __forceinline int r_0001c675(LocoObject* a0, const Coord3D* a1) { typedef int(LocoCalls::*P)(LocoObject*,const Coord3D*); union {void(*f)();P p;} u={j_0001c675}; return (this->*u.p)(a0,a1); }
+    __forceinline int r_0001c675(LocoObject* a0, const Coord3D* a1) { typedef int(LocoCalls::*P)(LocoObject*,const Coord3D*); union {void(*f)();P p;} u={__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")}; return (this->*u.p)(a0,a1); }
     __forceinline void r_0000cb3f(int a0) { typedef void(LocoCalls::*P)(int); union {void(*f)();P p;} u={j_0000cb3f}; return (this->*u.p)(a0); }
     __forceinline float r_0002ecad() { typedef float(LocoCalls::*P)(); union {void(*f)();P p;} u={j_0002ecad}; return (this->*u.p)(); }
     __forceinline bool r_00046ad3(LocoObject* a0) { typedef bool(LocoCalls::*P)(LocoObject*); union {void(*f)();P p;} u={j_00046ad3}; return (this->*u.p)(a0); }
@@ -94,7 +94,7 @@ struct LocoCalls {
     __forceinline bool r_00004386() { typedef bool(LocoCalls::*P)(); union {void(*f)();P p;} u={j_00004386}; return (this->*u.p)(); }
     __forceinline int r_0003a391() { typedef int(LocoCalls::*P)(); union {void(*f)();P p;} u={j_0003a391}; return (this->*u.p)(); }
     __forceinline bool r_00020eeb(LocoObject* a0) { typedef bool(LocoCalls::*P)(LocoObject*); union {void(*f)();P p;} u={j_00020eeb}; return (this->*u.p)(a0); }
-    __forceinline float r_00001c30() { typedef float(LocoCalls::*P)(); union {void(*f)();P p;} u={j_00001c30}; return (this->*u.p)(); }
+    __forceinline float r_00001c30() { typedef float(LocoCalls::*P)(); union {void(*f)();P p;} u={__identifier("?getHeightAboveTerrain@Thing@@QBEMXZ")}; return (this->*u.p)(); }
     __forceinline void r_00032dee(int a0, bool a1) { typedef void(LocoCalls::*P)(int,bool); union {void(*f)();P p;} u={j_00032dee}; return (this->*u.p)(a0,a1); }
     __forceinline void r_00031f7a(int a0) { typedef void(LocoCalls::*P)(int); union {void(*f)();P p;} u={j_00031f7a}; return (this->*u.p)(a0); }
 };

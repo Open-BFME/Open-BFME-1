@@ -14,7 +14,7 @@
 // Retail calls ILT 0x00046ABF (body 0x000C4390) here.
 #pragma comment(linker, "/alternatename:?rva000C4390@BFMEActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z=?j_00046abf@@YAXXZ")
 // Retail calls ILT 0x000044E9 (body 0x000C46A0) here.
-#pragma comment(linker, "/alternatename:?rva000C46A0@BFMEActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z=?j_000044e9@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva000C46A0@BFMEActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z=?bfmeAllowXK@@YG_NPAVBfmeActorXK@@PAVBfmeHolderXK@@H@Z")
 
 enum KindOfType { KINDOF_INVALID = 0 };
 #include "../../Include/Common/ObjectID.h"

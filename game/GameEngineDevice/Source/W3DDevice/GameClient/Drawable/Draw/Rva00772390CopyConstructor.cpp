@@ -36,7 +36,7 @@ namespace _STL { template<> vector<Open2Elem7716A0>::~vector(); }
 struct Rva00776240Vector54 : _STL::vector<Open2Elem7716A0> {
  Rva00776240Vector54(const Rva00776240Vector54&);
 };
-#pragma comment(linker, "/alternatename:??0Rva00776240Vector54@@QAE@ABU0@@Z=?j_00046141@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00776240Vector54@@QAE@ABU0@@Z=??0?$vector@UOpen2Elem7716A0@@V?$allocator@UOpen2Elem7716A0@@@_STL@@@_STL@@QAE@ABV01@@Z")
 struct Gen_uwm_0003ffd0 { void *start, *finish, *end;
  __forceinline ~Gen_uwm_0003ffd0()
  {

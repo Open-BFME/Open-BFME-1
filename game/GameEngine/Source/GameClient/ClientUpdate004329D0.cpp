@@ -226,10 +226,10 @@ public:
 };
 bool postTimedOp(LoadGameFadeHolder,void *);
 extern unsigned fadeQueueKey;
-void j_00048b03();
-void j_00049977();
-void j_00012ac6();
-void j_0000743c();
+extern "C" void __identifier("?Rva0042ED50@@YAHH_N@Z")() throw(...);
+extern "C" void __identifier("?Rva004327E0@@YAHH_N@Z")() throw(...);
+extern "C" void __identifier("?Rva0042EE70@@YAHH_N@Z")() throw(...);
+extern "C" void __identifier("?titleScreenIntroStep@@YAHH_N@Z")() throw(...);
 class Shell: public Dispatch004329D0 {
 public:
     Shell();
@@ -337,10 +337,10 @@ void ClientUpdate004329D0::update() {
     ((Calls004329D0 *)g_bfmeSingletonVVD)->rva005B5590();
     ((Calls004329D0 *)g_bfmeInstanceXE)->rva005B4D40();
     if (g_Va012B534C) {
-        postTimedOp(LoadGameFadeSlot((void *)j_00048b03),&fadeQueueKey);
-        postTimedOp(LoadGameFadeSlot((void *)j_00049977),&fadeQueueKey);
-        postTimedOp(LoadGameFadeSlot((void *)j_00012ac6),&fadeQueueKey);
-        postTimedOp(LoadGameFadeSlot((void *)j_0000743c),&fadeQueueKey);
+        postTimedOp(LoadGameFadeSlot((void *)__identifier("?Rva0042ED50@@YAHH_N@Z")),&fadeQueueKey);
+        postTimedOp(LoadGameFadeSlot((void *)__identifier("?Rva004327E0@@YAHH_N@Z")),&fadeQueueKey);
+        postTimedOp(LoadGameFadeSlot((void *)__identifier("?Rva0042EE70@@YAHH_N@Z")),&fadeQueueKey);
+        postTimedOp(LoadGameFadeSlot((void *)__identifier("?titleScreenIntroStep@@YAHH_N@Z")),&fadeQueueKey);
     }
     g_Va012B534C = false;
     if (TheSnowManager) ((Dispatch004329D0 *)TheSnowManager)->v14();

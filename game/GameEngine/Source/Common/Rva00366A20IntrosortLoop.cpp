@@ -23,7 +23,7 @@ struct Rva00364980HeapElement
 #pragma comment(linker, "/alternatename:??0Rva00364980HeapElement@@QAE@ABU0@@Z=?j_0001fe6f@@YAXXZ")
 // Nothing defines this name either; its pin is the five-byte ILT ?j_000470f0@@YAXXZ
 // (game/gen_small/thunks_034.cpp, matched gen-thunk, target 0x00761b30).
-#pragma comment(linker, "/alternatename:??4Rva00364980HeapElement@@QAEAAU0@ABU0@@Z=?j_000470f0@@YAXXZ")
+#pragma comment(linker, "/alternatename:??4Rva00364980HeapElement@@QAEAAU0@ABU0@@Z=?copyFrom@LivingWorldArmy@@QAEXABV1@@Z")
 
 struct Rva00364980HeapCompare
 {

@@ -147,8 +147,8 @@ public:
 
 extern void j_000029d7();
 extern void j_00004048();
-extern void j_000095ed();
-extern void j_0000e570();
+extern "C" void __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z")() throw(...);
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_000158b1();
 extern void j_0003251f();
 extern void j_0003d424();
@@ -212,7 +212,7 @@ StateReturnType DozerActionMoveToActionPosState::update()
 {
 	register DozerActionMoveToActionPosState *self = this;
 	typedef Object * (__fastcall *GetGoalObject)(BfmeMoveStateMachine *);
-	Object *goalObject = ((GetGoalObject)j_0000e570)(self->m_machine);
+	Object *goalObject = ((GetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(self->m_machine);
 	BfmeMoveObject *dozer = (BfmeMoveObject *)self->m_machine->m_owner;
 	if (goalObject == 0 || dozer == 0)
 		return STATE_FAILURE;
@@ -263,7 +263,7 @@ StateReturnType DozerActionMoveToActionPosState::update()
 			constructBitSet.freeFunction = j_0003d424;
 
 			ClearAndSetCall clearAndSet;
-			clearAndSet.freeFunction = j_000095ed;
+			clearAndSet.freeFunction = __identifier("?clearAndSetModelConditionFlags@Object@@QAEXABV?$BitFlags@$0BEA@@@0@Z");
 			((BfmeModelConditionObject *)goalObject->*clearAndSet.memberFunction)(
 				(const BfmeC1166 &)*(clearMask.*constructBitSet.memberFunction)(
 					0, 0x42),

@@ -10,7 +10,7 @@ class WeaponTemplate;
 class Xfer;
 
 // Retail vtable 0x010A13F4: ??_G, loadPostProcess, name getter 0x001E53B0, xfer.
-#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?j_0000fd08@@YAXXZ")
+#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?name@Rva001E53B0Named@@QBEPBDXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic

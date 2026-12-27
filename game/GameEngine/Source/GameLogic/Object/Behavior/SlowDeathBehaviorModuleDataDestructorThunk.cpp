@@ -104,7 +104,7 @@ SlowDeathBehaviorModuleData::~SlowDeathBehaviorModuleData()
 
 // Nothing defines ??1Gen_uw_00026ab2@@QAE@XZ; its pin 0x00026AB2 is thunks_018.cpp,
 // so bind the declaration there instead of giving it a second body.
-#pragma comment(linker, "/alternatename:??1Gen_uw_00026ab2@@QAE@XZ=?j_00026ab2@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Gen_uw_00026ab2@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
 // Nothing defines ??1Gen_uwm_0000513c@@QAE@XZ; its pin 0x0000513C is thunks_001.cpp,
 // so bind the declaration there instead of giving it a second body.
 #pragma comment(linker, "/alternatename:??1Gen_uwm_0000513c@@QAE@XZ=?j_0000513c@@YAXXZ")

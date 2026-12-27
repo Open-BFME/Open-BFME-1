@@ -61,7 +61,7 @@ public:
 	void requestSafePath(ObjectID enemyID);
 };
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
@@ -123,7 +123,7 @@ public:
 StateReturnType Rva00174670State::onEnter()
 {
 	Rva00174670State *self = this;
-	Object *enemy = ((Object *(__fastcall *)(StateMachine *))j_0000e570)(self->m_machine);
+	Object *enemy = ((Object *(__fastcall *)(StateMachine *))__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(self->m_machine);
 	Object *owner = self->m_machine->getOwner();
 	AIUpdateInterface *ai = owner->getAI();
 	if (enemy && ai)

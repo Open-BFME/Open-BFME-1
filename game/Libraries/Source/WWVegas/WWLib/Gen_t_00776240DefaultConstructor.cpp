@@ -81,8 +81,8 @@ struct Rva00776240Field7C
 	unsigned int m_body[ 3 ];
 };
 
-#pragma comment(linker, "/alternatename:??0Rva00776240Field7C@@QAE@XZ=?j_00018647@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1Rva00776240Field7C@@QAE@XZ=?j_000455e8@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00776240Field7C@@QAE@XZ=?invoke@Rva00769480ByteOutForwarder@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00776240Field7C@@QAE@XZ=?release@Rva0076A7C0@@QAEXXZ")
 
 struct Rva00776240ByteAC
 {

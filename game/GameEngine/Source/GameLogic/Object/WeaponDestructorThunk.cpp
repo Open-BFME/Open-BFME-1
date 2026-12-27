@@ -15,7 +15,7 @@
 
 // Retail vtable 0x010A13F4: ??_G, loadPostProcess, the literal name getter
 // 0x001E53B0 (returns "Weapon"), xfer -- BFME's Snapshot order, no crc slot.
-#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?j_0000fd08@@YAXXZ")
+#pragma comment(linker, "/alternatename:?GetSnapshotName@Weapon@@MAEPBDXZ=?name@Rva001E53B0Named@@QBEPBDXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;

@@ -385,7 +385,7 @@ Bool ScriptConditions::rva00326f40(
 }
 
 #pragma comment( linker, "/alternatename:?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVBfmePlayerObjectDlinkObject@@XZ=?j_00001140@@YAXXZ" )
-#pragma comment( linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ" )
+#pragma comment( linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ" )
 // The ObjectTypesTemp constructor stays stand-in-named too: dropping the
 // declaration makes the local trivially constructed, and MSVC 7.1 then widens
 // the frame by 0x10 and adds a redundant zero store before the constructor

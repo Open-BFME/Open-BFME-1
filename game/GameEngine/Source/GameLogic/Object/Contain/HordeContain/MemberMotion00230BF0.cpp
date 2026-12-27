@@ -39,7 +39,7 @@ template<class T> __forceinline T method230BF0(void (*raw)()) {
 extern void j_000423c0(); extern void j_0002191d(); extern void j_0001fb9a();
  extern void j_00006c12(); extern void j_00021017();
 extern void j_000230ab(); extern void j_00024ea6(); extern void j_00019736();
-extern void j_00049413(); extern void j_000361ce(); extern void j_0003a1a7(); extern void j_0000d81e();
+extern void j_00049413(); extern "C" void __identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")() throw(...); extern void j_0003a1a7(); extern void j_0000d81e();
 typedef void (Call00230BF0::*Void0)();
 typedef void (Call00230BF0::*VoidBool)(bool);
 typedef void (Call00230BF0::*VoidPtr)(const void*);
@@ -265,7 +265,7 @@ void MemberMotion00230BF0::apply(MemberObject00230BF0 *obj,const Coord3D *destin
  transform.Set_Y_Translation(position.y);
  transform.Set_Z_Translation(position.z);
  transform.Rotate_Z(orientation);
- CALL(VoidPtr,obj,j_000361ce)(&transform);
+ CALL(VoidPtr,obj,__identifier("?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z"))(&transform);
  CALL(VoidPtr,obj,j_0003a1a7)(&position);
  memcpy(&obj->value178,&position,sizeof(Coord3D));
  obj->flag186=true;

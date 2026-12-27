@@ -22,7 +22,7 @@ typedef _STL::_Rb_tree<unsigned short,
 	_STL::allocator<UnsignedShortIntPair> > UnsignedShortIntTree;
 
 // The binary calls the independently matched insertion ILT.
-extern void j_0001f32a();
+extern "C" void __identifier("?_M_insert@?$_Rb_tree@GU?$pair@$$CBGH@_STL@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBGH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBGH@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBGH@2@0@Z")() throw(...);
 
 template <>
 inline _STL::pair<UnsignedShortIntTree::iterator, bool>
@@ -34,7 +34,7 @@ UnsignedShortIntTree::insert_unique(const UnsignedShortIntPair &__v)
             _STL::_Rb_tree_node_base *, const UnsignedShortIntPair &,
             _STL::_Rb_tree_node_base *);
     } target;
-    target.raw = j_0001f32a;
+    target.raw = __identifier("?_M_insert@?$_Rb_tree@GU?$pair@$$CBGH@_STL@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBGH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBGH@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBGH@2@0@Z");
     _Link_type __y = this->_M_header._M_data;
     _Link_type __x = _M_root();
     bool __comp = true;

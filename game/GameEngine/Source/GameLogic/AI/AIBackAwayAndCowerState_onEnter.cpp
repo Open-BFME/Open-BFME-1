@@ -32,7 +32,7 @@ public:
 static __forceinline Object *getOwnerOf(StateMachine *machine) { return machine->m_owner; }
 
 
-#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?j_0000e570@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?getGoalObject@StateMachine@@QAEPAVObject@@XZ")
 
 class BackAwayAndCowerStateMachine
 {

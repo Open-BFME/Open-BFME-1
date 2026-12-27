@@ -158,7 +158,7 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName, const Coord3D *posit
 // Retail's AudioEventRTS::setEventName is the 140-byte body at 0x000B38C0 (ledgered as
 // AudioEventTQ::bfmeSetNameTQ), reached through ILT 0x00025266. The Zero Hour body that
 // stood here is not retail's and the link kept it; bind the name to the ILT.
-#pragma comment(linker, "/alternatename:?setEventName@AudioEventRTS@@QAEXVAsciiString@@@Z=?j_00025266@@YAXXZ")
+#pragma comment(linker, "/alternatename:?setEventName@AudioEventRTS@@QAEXVAsciiString@@@Z=?bfmeSetNameTQ@AudioEventTQ@@QAEXVBfmeStrTQ@@@Z")
 
 //-------------------------------------------------------------------------------------------------
 // ?generateFilename@AudioEventRTS@@ present-unmatched

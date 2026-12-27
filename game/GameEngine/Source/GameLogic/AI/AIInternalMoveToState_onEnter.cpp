@@ -213,7 +213,7 @@ extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
 extern Real g_01083B6C;
 
-extern void j_000022bb(void);
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0000979b(void);
 extern void j_0000ebab(void);
 extern void j_00010109(void);
@@ -221,7 +221,7 @@ extern void j_0001246d(void);
 extern void j_00012486(void);
 extern void j_0001a36b(void);
 extern void j_0001c26f(void);
-extern void j_0001c675(void);
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 extern void j_0001c7e2(void);
 
 extern void j_00027ffc(void);
@@ -230,7 +230,7 @@ extern void j_0002b3f0(void);
 extern void j_0003251f(void);
 extern void j_000333ac(void);
 extern void j_00034c16(void);
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_0003a391(void);
 extern void j_00046ad3(void);
 extern void j_00048ca7(void);
@@ -293,14 +293,14 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		if (templateForLog != 0 && templateForLog->m_override != 0)
 		{
 			Rva00172600FinalOverrideCast finalOverrideCast;
-			finalOverrideCast.asVoid = (void *)j_000022bb;
+			finalOverrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 			templateForLog = (Rva00172600Template *)
 				(((Rva00172600Calls *)templateForLog->m_override)
 					->*finalOverrideCast.asMember)();
 		}
 		const char *objectName = templateForLog->m_name ?
             (const char *)templateForLog->m_name + 8 : "";
-		((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+		((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: AIInternalMoveToState::onEnter() entered. Object %s(%d) m_goalPosition=%g,%g,%g", objectName, objectId,
 			m_goalPosition.x, m_goalPosition.y, m_goalPosition.z);
 	}
@@ -309,7 +309,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 	{
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() immobile, returning STATE_FAILURE");
 		}
 		return STATE_FAILURE;
@@ -334,7 +334,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 
 	if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 	{
-		((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+		((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: AIInternalMoveToState::onEnter() pre-adjustDestination. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 			m_goalPosition.y, m_goalPosition.z);
 	}
@@ -347,7 +347,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 	{
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() will adjustDestination");
 		}
 
@@ -369,7 +369,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		{
 			if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 			{
-				((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+				((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: AIInternalMoveToState::onEnter() AdjustDestination failed, snap pos. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 					m_goalPosition.y, m_goalPosition.z);
 			}
@@ -379,20 +379,20 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 				owner, &m_goalPosition);
 			if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 			{
-				((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+				((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: AIInternalMoveToState::onEnter() post-SnapClosestGoalPosition. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 					m_goalPosition.y, m_goalPosition.z);
 			}
 		}
 		else if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() AdjustDestination succeeded. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 				m_goalPosition.y, m_goalPosition.z);
 		}
 
 		Rva00172600CallCast<Rva00172600IntObjectCoordCall> getLayerCall;
-		getLayerCall.asVoid = (void *)j_0001c675;
+		getLayerCall.asVoid = (void *)__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z");
 		Rva00172600CallCast<Rva00172600VoidUpdateGoalCall> updateGoalCall;
 		updateGoalCall.asVoid = (void *)j_000294e2;
 		(((Rva00172600Calls *)pathfinder)->*updateGoalCall.asMember)(
@@ -402,7 +402,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 			"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x909);
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() post-UpdateGoalPosition. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 				m_goalPosition.y, m_goalPosition.z);
 		}
@@ -410,7 +410,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 	}
 	else if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 	{
-		((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+		((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: AIInternalMoveToState::onEnter() NOT adjustingDestination!!!");
 	}
 
@@ -425,7 +425,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		startSound = 1;
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() getLengthEstimate2D succeeds. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 				m_goalPosition.y, m_goalPosition.z);
 		}
@@ -442,7 +442,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		{
 			if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 			{
-				((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+				((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: AIInternalMoveToState::onEnter() blah1. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 					m_goalPosition.y, m_goalPosition.z);
 			}
@@ -465,7 +465,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		{
 			if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 			{
-				((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+				((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: AIInternalMoveToState::onEnter() blah2. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 					m_goalPosition.y, m_goalPosition.z);
 			}
@@ -474,7 +474,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		else
 		{
 			if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
-				((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+				((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 					"CritterDesync: AIInternalMoveToState::onEnter() blah3. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 					m_goalPosition.y, m_goalPosition.z);
 		}
@@ -484,7 +484,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 		startSound = 0;
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() getLengthEstimate2D fails. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 				m_goalPosition.y, m_goalPosition.z);
 		}
@@ -492,7 +492,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 
 	if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 	{
-		((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+		((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: AIInternalMoveToState::onEnter() calling ComputePath1. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 			m_goalPosition.y, m_goalPosition.z);
 	}
@@ -504,7 +504,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 	{
 		if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 		{
-			((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+			((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 				"CritterDesync: AIInternalMoveToState::onEnter() ComputePath1 failed. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 				m_goalPosition.y, m_goalPosition.z);
 		}
@@ -516,7 +516,7 @@ StateReturnType AIInternalMoveToStateOnEnterShim::onEnter()
 
 	if ((*reinterpret_cast<unsigned char *>(&Glo012F0239)) && g_012ED4FC)
 	{
-		((Rva00172600DebugLogCall)j_0003a17a)(g_012ED4FC,
+		((Rva00172600DebugLogCall)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: AIInternalMoveToState::onEnter() ComputePath1 succeeded. m_goalPosition=%g,%g,%g", m_goalPosition.x,
 			m_goalPosition.y, m_goalPosition.z);
 	}

@@ -119,8 +119,8 @@ extern ActionManager *TheActionManager;
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0000e570();
-extern void j_0003a17a();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef Object *(__fastcall *BFMEGetGoalObject)(StateMachine *);
 typedef void (__cdecl *BFMECritterDesyncLog)(void *, const char *);
@@ -129,7 +129,7 @@ StateReturnType AIEnterState::onEnter()
 {
 	m_entryToClear = (ObjectID)0;
 	Object *obj = *(Object **)((char *)m_machine + 0x10);
-	Object *goal = ((BFMEGetGoalObject)j_0000e570)(m_machine);
+	Object *goal = ((BFMEGetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 	if (goal)
 	{
 		if( !(*reinterpret_cast<BFMEActionManager **>(&TheActionManager))->canEnterObject(
@@ -156,12 +156,12 @@ StateReturnType AIEnterState::onEnter()
 	}
 
 	AIUpdateInterface *ai = ((BFMEObjectAI *)obj)->getAI();
-	ai->ignoreObstacle(((BFMEGetGoalObject)j_0000e570)(m_machine));
+	ai->ignoreObstacle(((BFMEGetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine));
 	void *locomotor = *(void **)((char *)ai + 0x1cc);
 	if (locomotor)
 		*(unsigned int *)((char *)locomotor + 0x40) |= 2;
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((BFMECritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((BFMECritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(FALSE) 57");
 	m_adjustDestinations = 0;
 	return AIInternalMoveToState::onEnter();

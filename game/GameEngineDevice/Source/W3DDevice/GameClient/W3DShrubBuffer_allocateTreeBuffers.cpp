@@ -112,7 +112,7 @@ private:
 };
 
 extern void Rva008FCE00SurfaceOperation(void);
-extern void j_0000a2c2(void);
+extern "C" void __identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ")() throw(...);
 
 class BFMEIndexBufferDebugStream
 {
@@ -246,7 +246,7 @@ public:
 void W3DShrubBuffer::allocateTreeBuffers(void)
 {
 	union { void *asVoid; BfmeTreeBufferFreeOperation asMember; } freeCast;
-	freeCast.asVoid = reinterpret_cast<void *>(j_0000a2c2);
+	freeCast.asVoid = reinterpret_cast<void *>(__identifier("?freeTreeBuffers@W3DShrubBuffer@@QAEXXZ"));
 	(reinterpret_cast<BfmeTreeBufferFreeThunk *>(this)->*freeCast.asMember)();
 	BfmeRadarResetGuard lock;
 

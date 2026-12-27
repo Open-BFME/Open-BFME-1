@@ -1122,7 +1122,7 @@ public:
 // Retail reached these helpers through incremental-link thunks, so the calls
 // below name the thunk directly (through a member-function pointer cast) rather
 // than an undefined member of one of the local views above.
-extern void j_0000e570();  // BfmeOutOfWeaponRangeStateMachine::getGoalObject
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);  // BfmeOutOfWeaponRangeStateMachine::getGoalObject
 extern void j_00031a7f();  // BfmeOutOfWeaponRangeObject::getCurrentWeapon
 extern void j_0000b8ac();  // BfmeOutOfWeaponRangeTemplate::isContactWeapon
 extern void j_00028f74();  // BfmeOutOfWeaponRangeTemplate::isLeechRangeWeapon
@@ -1130,7 +1130,7 @@ extern void j_0000b1a4();  // BfmeOutOfWeaponRangeWeapon::hasLeechRange
 extern void j_0002e85c();  // BfmeOutOfWeaponRangeWeapon::isWithinAttackRange
 extern void j_0003251f();  // BfmeOutOfWeaponRangeObject::isKindOf
 extern void j_00019ff1();  // BfmeOutOfWeaponRangeObject::isSignificantlyAboveTerrain
-extern void j_00023042();  // BfmeOutOfWeaponRangePathfinder::isAttackViewBlockedByObstacle
+extern "C" void __identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z")() throw(...);  // BfmeOutOfWeaponRangePathfinder::isAttackViewBlockedByObstacle
 
 // State transition conditions ----------------------------------------------------------------------------
 /**
@@ -1151,13 +1151,13 @@ Bool outOfWeaponRangeObject( State *thisState, void* userData )
 	typedef Bool (BfmeOutOfWeaponRangeWeapon::*HasLeechRange)() const;
 	typedef Bool (BfmeOutOfWeaponRangeWeapon::*IsWithinAttackRange)(
 		const BfmeOutOfWeaponRangeObject *, const BfmeOutOfWeaponRangeObject *, Int) const;
-	union { void (*fn)(); GetGoalObject call; } getGoalObject = { j_0000e570 };
+	union { void (*fn)(); GetGoalObject call; } getGoalObject = { __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ") };
 	union { void (*fn)(); GetCurrentWeapon call; } getCurrentWeapon = { j_00031a7f };
 	union { void (*fn)(); IsKindOf call; } isKindOf = { j_0003251f };
 	union { void (*fn)(); IsContactWeapon call; } isContactWeapon = { j_0000b8ac };
 	union { void (*fn)(); IsLeechRangeWeapon call; } isLeechRangeWeapon = { j_00028f74 };
 	union { void (*fn)(); IsAboveTerrain call; } isAboveTerrain = { j_00019ff1 };
-	union { void (*fn)(); IsViewBlocked call; } isViewBlocked = { j_00023042 };
+	union { void (*fn)(); IsViewBlocked call; } isViewBlocked = { __identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z") };
 	union { void (*fn)(); HasLeechRange call; } hasLeechRange = { j_0000b1a4 };
 	union { void (*fn)(); IsWithinAttackRange call; } isWithinAttackRange = { j_0002e85c };
 
@@ -1873,7 +1873,9 @@ void AIMoveAndTightenState::loadPostProcess( void )
 extern "C" unsigned char __identifier("?Glo012F0239@@3_NA");
 #define g_012F0239 __identifier("?Glo012F0239@@3_NA")
 
-extern void j_0003a17a(void);
+class CRCParameterCheck;
+extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck*,const char*,...) throw(...);
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *);
 
 struct BfmeMoveStateMachineFields
@@ -1916,7 +1918,7 @@ StateReturnType AIMoveAndTightenState::onEnter()
 
 	if (g_012F0239 && reinterpret_cast<void * >(TheCRCParameterCheck))
 	{
-		((BfmeCritterDesyncLog)j_0003a17a)(reinterpret_cast<void * >(TheCRCParameterCheck),
+		((BfmeCritterDesyncLog)bfmeRetailCritterDesyncLog)(reinterpret_cast<void * >(TheCRCParameterCheck),
 			"CritterDesync: setAdjustDestination(FALSE) 7");
 	}
 	BfmeMoveStateMachineFields *machine = self->m_machine;
@@ -2838,11 +2840,9 @@ StateReturnType AIFollowPathState::update()
 {
 	extern Bool Glo012F0239;
 	extern CRCParameterCheck *TheCRCParameterCheck;
-	extern void j_0003a17a(void);
 	extern void j_0002f93c(void);
 	extern void j_0000a9d4(void);
 	extern void j_0000ebab(void);
-	extern void j_0001c675(void);
 	extern void j_000294e2(void);
 	typedef void (__cdecl *FollowPathCritterLog)(CRCParameterCheck *, const char *, ...);
 	typedef void (AIFollowPathStateUpdateCalls::*FollowPathIgnoreObstacle)(UnsignedInt);
@@ -2908,14 +2908,14 @@ StateReturnType AIFollowPathState::update()
 			(((AIFollowPathStateUpdateCalls *)ai)->*AIFollowPathStateUpdateMember<FollowPathSetExtraDistance>(j_0000ebab))(offset);
 			// We are in the middle of a path, so don't set the final goal location yet.
 			if (Glo012F0239 && TheCRCParameterCheck)
-				((FollowPathCritterLog)j_0003a17a)(TheCRCParameterCheck,
+				((FollowPathCritterLog)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck,
 					"CritterDesync: setAdjustDestination(FALSE) 42");
 			setAdjustsDestination(false);
 		} 
 		else 
 		{
 			if (Glo012F0239 && TheCRCParameterCheck)
-				((FollowPathCritterLog)j_0003a17a)(TheCRCParameterCheck,
+				((FollowPathCritterLog)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck,
 					"CritterDesync: setAdjustDestination(m_adjustFinal=%s && (m_adjustFinalOverride=%s || ai->isDoingGroundMovement()=%s) 43",
 					m_adjustFinal ? "TRUE" : "FALSE",
 					m_adjustFinalOverride ? "TRUE" : "FALSE",
@@ -2933,7 +2933,7 @@ StateReturnType AIFollowPathState::update()
 				pathfinder = TheAI->pathfinder();
 				(((AIFollowPathStateUpdateCalls *)pathfinder)->*AIFollowPathStateUpdateMember<FollowPathUpdateGoal>(j_000294e2))(
 					goalOwner, &m_goalPosition,
-					(((AIFollowPathStateUpdateCalls *)TheTerrainLogic)->*AIFollowPathStateUpdateMember<FollowPathGetLayer>(j_0001c675))(
+					(((AIFollowPathStateUpdateCalls *)TheTerrainLogic)->*AIFollowPathStateUpdateMember<FollowPathGetLayer>(__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")))(
 						goalOwner, &m_goalPosition),
 					"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp", 0x1EEB);
 			}
@@ -2947,7 +2947,7 @@ StateReturnType AIFollowPathState::update()
 			}
 		}
 		if (Glo012F0239 && TheCRCParameterCheck)
-			((FollowPathCritterLog)j_0003a17a)(TheCRCParameterCheck,
+			((FollowPathCritterLog)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck,
 				"CritterDesync: ComputePath32");
 		((AIFollowPathStateComputePathView *)this)->computePath();
 		return STATE_CONTINUE;
@@ -6570,7 +6570,7 @@ void AIFaceState::onExit( StateExitType status )
 // classes retain their existing providers; these views do not change them.
 class Gen_0026f940 { public: int m(); }; // existing address-derived getter provider
 extern Bool Glo012F0239;
-extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck*,const char*,...);
+extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck*,const char*,...) throw(...);
 namespace Rva00173470 {
 struct ObjectView {
  unsigned char pad000[4];

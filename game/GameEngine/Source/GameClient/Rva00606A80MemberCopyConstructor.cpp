@@ -8,7 +8,7 @@ public:
 };
 
 // The audio event copy constructor is reached through retail ILT 0x00047B27.
-extern void j_00047b27(void);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
 
 // Each item is a DynamicAudioEventRTS; the TUs that define that class emit its vftable.
 extern "C" int __identifier("??_7DynamicAudioEventRTS@@6B@");
@@ -23,7 +23,7 @@ struct Rva00606A80Item
 	{
 		typedef void (AudioEventRTS::*Copy)(const AudioEventRTS &);
 		union { void *address; Copy member; } call;
-		call.address = (void *)j_00047b27;
+		call.address = (void *)__identifier("??0AudioEventRTS@@QAE@ABV0@@Z");
 		(this->m_audio.*call.member)(other.m_audio);
 	}
 };

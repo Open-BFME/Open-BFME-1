@@ -6,7 +6,7 @@ class Object;
 class PartitionManager;
 #include "game_logic_dispatch.h"
 extern NameKeyGenerator *TheNameKeyGenerator;
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0001b185();
 extern void j_0002ae23();
 extern void j_0002c471();
@@ -87,7 +87,7 @@ class Rva002FEE90ScriptActions {public: void apply(const AsciiString&,Rva002FEE9
 void Rva002FEE90ScriptActions::apply(const AsciiString &name,Rva002FEE90Parameter *waypoint,Rva002FEE90Parameter *radius) {
  Object *unit=TheScriptEngine->getUnitNamed(name); if(!unit)return;
  Rva002FEE90Template *data=unit->template04;
- if(data && data->next) data=call0<Rva002FEE90Template*>(j_000022bb,data->next);
+ if(data && data->next) data=call0<Rva002FEE90Template*>(__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ"),data->next);
  if(!(data->flagsD0&0x10000000))return;
  Rva002FEE90Special *power=call1<Rva002FEE90Special*>(j_0001b185,unit,0x2e);
  if(!power || !power->ready())return;

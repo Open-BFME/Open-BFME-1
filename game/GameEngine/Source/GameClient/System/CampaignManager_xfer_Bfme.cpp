@@ -66,7 +66,7 @@ public:
 };
 
 class MidVirtualSlot90Receiver;
-extern void j_0003e81f();
+extern "C" void __identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 
 class Campaign
 {
@@ -117,7 +117,7 @@ void CampaignManager::xfer(Xfer *xfer)
 
     xfer->xferInt(&m_currentRankPoints);
     typedef void (__cdecl *UserXfer)(MidVirtualSlot90Receiver *, void *);
-    ((UserXfer)j_0003e81f)((MidVirtualSlot90Receiver *)xfer, &m_difficulty);
+    ((UserXfer)__identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))((MidVirtualSlot90Receiver *)xfer, &m_difficulty);
     xfer->xferBool(&m_victorious);
 
     if (xfer->getXferMode())

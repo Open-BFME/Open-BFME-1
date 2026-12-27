@@ -2,13 +2,13 @@
 
 extern "C" void *__cdecl memset(void *d, int c, unsigned int n);
 // Retail D26B14 contains five ordinary ILT pointers, then a zero terminator.
-void j_0000b587();
-void j_0001967d();
-void j_0001628e();
-void j_00045efd();
-void j_000407fa();
+extern "C" void __identifier("??_GGen_dtor_00788220@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?get@Rva007874B0@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?getThis@Rva007874C0Object@@QAEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva007873B0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00782D90Zero@@YAHXZ")() throw(...);
 extern "C" void (*g_bfmeV1159[5])() = {
-    j_0000b587, j_0001967d, j_0001628e, j_00045efd, j_000407fa
+    __identifier("??_GGen_dtor_00788220@@UAEPAXI@Z"), __identifier("?get@Rva007874B0@@QBEHXZ"), __identifier("?getThis@Rva007874C0Object@@QAEPAV1@XZ"), __identifier("?get@Rva007873B0@@QAEPAXXZ"), __identifier("?Rva00782D90Zero@@YAHXZ")
 };
 
 class BfmeA1159

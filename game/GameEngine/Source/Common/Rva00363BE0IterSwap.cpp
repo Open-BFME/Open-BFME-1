@@ -19,7 +19,7 @@ struct Rva00364980HeapElement
 // (game/gen_small/thunks_015.cpp, matched gen-thunk, target 0x00762f30), so bind it there.
 // Nothing defines this name either; its pin is the five-byte ILT ?j_000470f0@@YAXXZ
 // (game/gen_small/thunks_034.cpp, matched gen-thunk, target 0x00761b30).
-#pragma comment(linker, "/alternatename:??4Rva00364980HeapElement@@QAEAAU0@ABU0@@Z=?j_000470f0@@YAXXZ")
+#pragma comment(linker, "/alternatename:??4Rva00364980HeapElement@@QAEAAU0@ABU0@@Z=?copyFrom@LivingWorldArmy@@QAEXABV1@@Z")
 
 void rva00363BE0IterSwap( Rva00364980HeapElement *left,
 	Rva00364980HeapElement *right )

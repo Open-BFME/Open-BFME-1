@@ -12,11 +12,11 @@
 // ordered load/store per component.
 #include "basetype.h"
 
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern void j_00031a7f();
 extern void j_0003a4e5();
 extern void j_000296b8();
-extern void j_0001c675();
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 extern void j_000294e2();
 
 class Rva00177A90Receiver {};
@@ -98,7 +98,7 @@ static __declspec(noinline) Bool isSamePosition(const Coord3D *ourPos,
 }
 
 
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_00027bc9();
 extern void j_0002056d();
 extern void j_00040246();
@@ -156,7 +156,7 @@ __forceinline void AIAttackMeleeEngageState::setGoalAlongDirection00177A90(const
 Bool AIAttackMeleeEngageState::computePath()
 {
     if (Glo012F0239 && TheCRCParameterCheck)
-        ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+        ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
             "CritterDesync: ComputePath26");
     bool forceRepath = false;
     AIUpdateInterface *ai = m_machine->m_owner->m_ai;
@@ -173,16 +173,16 @@ Bool AIAttackMeleeEngageState::computePath()
     if (!forceRepath && TheGameLogic->m_frame - frame58 < 5)
         return true;
     frame58 = TheGameLogic->m_frame;
-    if (CALL(Rva000A1490,m_machine,j_0000e570)())
+    if (CALL(Rva000A1490,m_machine,__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))())
     {
         Rva00177A90Object *source = m_machine->m_owner;
         if (!forceRepath && isSamePosition(&source->m_cachedPos,&position5c,
-            &CALL(Rva000A1490,m_machine,j_0000e570)()->m_cachedPos))
+            &CALL(Rva000A1490,m_machine,__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))()->m_cachedPos))
             return true;
         void *weapon = CALL(Rva001BE230,source,j_00031a7f)(0);
         if (!weapon)
             return false;
-        Rva00177A90Object *victim = CALL(Rva000A1490,m_machine,j_0000e570)();
+        Rva00177A90Object *victim = CALL(Rva000A1490,m_machine,__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))();
         Coord3D victimPosition;
         victimPosition.x = victim->m_cachedPos.x;
         victimPosition.y = victim->m_cachedPos.y;
@@ -195,7 +195,7 @@ Bool AIAttackMeleeEngageState::computePath()
                 CALL(Rva00132140,victim,j_00040246)(), victim, victimPosition);
             CALL(Rva003EAC80,TheAI->m_pathfinder,j_00011252)(source,(char*)ai+0x1a8,&m_goalPosition);
             if (Glo012F0239 && TheCRCParameterCheck)
-                ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+                ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                     "CritterDesync: setAdjustDestination(FALSE) 34");
             m_adjustDestinations = false;
             CALL(Rva0027BD90,ai,j_0003bcff)(&m_goalPosition,false);
@@ -205,12 +205,12 @@ Bool AIAttackMeleeEngageState::computePath()
             return true;
         }
         if (TheGameLogic->m_field1A0 > 0 && !forceRepath && TheCRCParameterCheck)
-            ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+            ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                 "masiwar called by AIAttackMeleeEngageState::computePath [1]");
         if (!forceRepath && CALL(Rva001E6930,weapon,j_0003a4e5)(source,&m_goalPosition,victim,&position5c,0.0f))
             return true;
         if (TheGameLogic->m_field1A0 > 0 && TheCRCParameterCheck)
-            ((BfmeCritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+            ((BfmeCritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,
                 "AIAttackFireDuringApproachState::computePath[2] will call FindMeleeEngagmentLocation with %f,%f (m_goalPosition:%f,%f = m_prevVictimPosition:%f, %f;)",
                 (double)m_goalPosition.x,(double)m_goalPosition.y,
                 (double)m_goalPosition.x,(double)m_goalPosition.y,
@@ -233,7 +233,7 @@ Bool AIAttackMeleeEngageState::computePath()
         }
         void *pathfinder = TheAI->m_pathfinder;
         CALL(Rva003E9720,pathfinder,j_000294e2)(source,&m_goalPosition,
-            CALL(Rva001A7C20,TheTerrainLogic,j_0001c675)(source,&m_goalPosition),
+            CALL(Rva001A7C20,TheTerrainLogic,__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z"))(source,&m_goalPosition),
             "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIStates.cpp",0x1c38);
         CALL(Rva0027BD90,ai,j_0003bcff)(&m_goalPosition,true);
         flag4d = ai->flag31e;

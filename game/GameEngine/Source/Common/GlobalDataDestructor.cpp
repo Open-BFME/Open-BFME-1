@@ -218,4 +218,4 @@ GlobalData::~GlobalData()
 #pragma comment(linker, "/alternatename:??1AttributeModifierAuraUpdateModuleDataMemberC@@QAE@XZ=?j_0001a401@@YAXXZ")
 // Nothing defines ??1Rva00026AB2Vec12@@QAE@XZ; its pin 0x00026AB2 is thunks_018.cpp,
 // so bind the declaration there instead of giving it a second body.
-#pragma comment(linker, "/alternatename:??1Rva00026AB2Vec12@@QAE@XZ=?j_00026ab2@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00026AB2Vec12@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")

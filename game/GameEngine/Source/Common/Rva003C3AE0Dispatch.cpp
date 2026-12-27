@@ -1,6 +1,6 @@
 // ?dispatch@Rva003C3AE0Owner@@QAEXPAX@Z
 // ?report@Glo012F4B98Type@@QAEXPAXPBD@Z is pinned at 0x00043E4B (symbols.csv), the 5-byte ILT that game/gen_small/thunks_032.cpp already defines as ?j_00043e4b@@YAXXZ (matched gen-thunk, route 0x00592D60 = 90 B ?update@Rva00592D60Owner@@QAEXHH@Z); nothing defines the name. Bind the call there.
-#pragma comment(linker, "/alternatename:?report@Glo012F4B98Type@@QAEXPAXPBD@Z=?j_00043e4b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?report@Glo012F4B98Type@@QAEXPAXPBD@Z=?update@Rva00592D60Owner@@QAEXHH@Z")
 
 // cl: /DNDEBUG /MD /EHsc
 

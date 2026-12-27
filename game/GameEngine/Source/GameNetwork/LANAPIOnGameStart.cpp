@@ -446,4 +446,4 @@ void LANAPI::OnGameStart(void)
 }
 
 // 0x0003E6DA (ILT, body 0x0007DF70): the string map index 0x0007DF70, reached through its jump.
-#pragma comment(linker, "/alternatename:??APreferenceMap@@QAEAAVAsciiString@@ABV1@@Z=?j_0003e6da@@YAXXZ")
+#pragma comment(linker, "/alternatename:??APreferenceMap@@QAEAAVAsciiString@@ABV1@@Z=??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")

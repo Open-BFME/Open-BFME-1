@@ -119,7 +119,7 @@ public:
 
 // Retail reaches Overridable::getFinalOverride through the ILT thunk at
 // 0x000022BB, so the call site names the thunk directly.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h
 class ThingTemplate : public Overridable
@@ -151,7 +151,7 @@ public:
 			{
 				void (*fn)();
 				GetFinalOverride call;
-			} u = { j_000022bb };
+			} u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 			tmpl = (const ThingTemplate *)(tmpl->m_nextOverride->*u.call)();
 		}
 		return tmpl;

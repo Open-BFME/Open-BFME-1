@@ -128,9 +128,9 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 extern void j_000261a2();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef Object *(__fastcall *BFMEGetGoalObject)(StateMachine *);
 typedef Object *(__fastcall *BFMEGetCurrentVictim)(AIUpdateInterface *);
@@ -143,7 +143,7 @@ StateReturnType Rva0017DB30State::onEnter()
 	ObjectID zero = (ObjectID)0;
 	m_entryToClear = zero;
 	Object *obj = *(Object **)((char *)m_machine + 0x10);
-	Object *goal = ((BFMEGetGoalObject)j_0000e570)(m_machine);
+	Object *goal = ((BFMEGetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine);
 	AIUpdateInterface *ai = ((BFMEObjectAI *)obj)->getAI();
 	Object *victim = ((BFMEGetCurrentVictim)j_000261a2)(ai);
 	Object *nullObject = (Object *)zero;
@@ -177,12 +177,12 @@ StateReturnType Rva0017DB30State::onEnter()
 		return STATE_FAILURE;
 	}
 
-	ai->ignoreObstacle(((BFMEGetGoalObject)j_0000e570)(m_machine));
+	ai->ignoreObstacle(((BFMEGetGoalObject)__identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ"))(m_machine));
 	void *locomotor = *(void **)((char *)ai + 0x1cc);
 	if (locomotor)
 		*(unsigned int *)((char *)locomotor + 0x40) |= 2;
 	if (g_012F0239 && g_012ED4FC)
-		((BFMECritterDesyncLog)j_0003a17a)(g_012ED4FC,
+		((BFMECritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(g_012ED4FC,
 			"CritterDesync: setAdjustDestination(FALSE) 59");
 	m_adjustDestinations = 0;
 	return AIInternalMoveToState::onEnter();

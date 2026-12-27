@@ -29,8 +29,8 @@ template <typename T, typename Alloc> struct _Vector_base
 };
 }
 
-#pragma comment(linker, "/alternatename:??0?$_Vector_base@VRva00762170@@V?$allocator@VRva00762170@@@_STL@@@_STL@@QAE@IABV?$allocator@VRva00762170@@@1@@Z=?j_00018845@@YAXXZ")
-#pragma comment(linker, "/alternatename:?get_allocator@Rva00776240Vector2C@@QBE?AV?$allocator@VRva00762170@@@_STL@@XZ=?j_00022255@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0?$_Vector_base@VRva00762170@@V?$allocator@VRva00762170@@@_STL@@@_STL@@QAE@IABV?$allocator@VRva00762170@@@1@@Z=??0Gen_00760CA0@@QAE@IPAX@Z")
+#pragma comment(linker, "/alternatename:?get_allocator@Rva00776240Vector2C@@QBE?AV?$allocator@VRva00762170@@@_STL@@XZ=?m@Gen_00760c60@@QAEHH@Z")
 
 struct Rva00776240Vector2C
 	: public _STL::_Vector_base<

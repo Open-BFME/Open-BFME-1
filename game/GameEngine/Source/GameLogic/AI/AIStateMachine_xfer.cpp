@@ -39,7 +39,7 @@ public:
 // releaseBuffer body at 0x00887940 (symbols.csv pins this name there), and
 // Waypoint::getName is reached through its ILT 0x0001026C (?j_0001026c).
 #pragma comment(linker, "/alternatename:??1BfmeWaypointNameString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?getName@Waypoint@@QBE?AVBfmeWaypointNameString@@XZ=?j_0001026c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getName@Waypoint@@QBE?AVBfmeWaypointNameString@@XZ=?getString@Rva000EE6D0StringAccessor@@QAE?AVAsciiString@@XZ")
 
 class Squad
 {

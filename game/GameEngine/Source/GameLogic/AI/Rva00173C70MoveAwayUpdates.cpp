@@ -59,7 +59,7 @@ public:
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 typedef void (__cdecl *Rva00173C70CritterDesyncLog)(void *, const char *);
 
 class Rva00173C70State : public AIInternalMoveToState
@@ -108,7 +108,7 @@ public:
 static void rva00173c70_log(const char *message)
 {
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((Rva00173C70CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck, message);
+		((Rva00173C70CritterDesyncLog)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck, message);
 }
 
 StateReturnType Rva00173C70State::update()

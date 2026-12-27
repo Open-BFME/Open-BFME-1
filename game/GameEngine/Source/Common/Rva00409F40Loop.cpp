@@ -31,7 +31,7 @@ public:
 // ?getPosition@BFMERopeDrawable@@QBEPBUCoord3D@@XZ; 0x00046AFB's only definition
 // is the void thunk ?j_00046afb@@YAXXZ, which drops the return value, so keep
 // the target's call shape while naming the recorded thunk.
-void j_00046afb();
+extern "C" void __identifier("?setPositions@Rva00409930@@QAEXABUBlock3@@@Z")() throw(...);
 
 union BfmeObj9FUse
 {
@@ -46,7 +46,7 @@ void BfmeObj9F::bfmeGo9F(unsigned a0, unsigned char on)
 	if (p != (BFMERopeDrawable *)z)
 	{
 		BfmeObj9FUse use;
-		use.function = &j_00046afb;
+		use.function = &__identifier("?setPositions@Rva00409930@@QAEXABUBlock3@@@Z");
 		(this->*use.member)(p->getPosition());
 	}
 	if (on == (unsigned char)z)

@@ -12,15 +12,15 @@ struct Point001AEFF0 {float x,y,z; float length2()const {return x*x+y*y+z*z;} };
 struct Bounds001AEFF0 {Point001AEFF0 lo,hi;};
 struct Rva0087DC00Vec {int x,y,z;};
 class Rva0087DC00 {public: void get(Rva0087DC00Vec*);};
-extern void j_000187d2();
-extern void j_0000ac2c();
+extern "C" void __identifier("??1?$vector@UGen000FF7D0@@V?$allocator@UGen000FF7D0@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$vector@UGen000FF700@@V?$allocator@UGen000FF700@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 struct ShapeVector001AEFF0 {
  char bytes[12];
- ~ShapeVector001AEFF0() {typedef void (__fastcall *Call)(void*);((Call)j_0000ac2c)(this);}
+ ~ShapeVector001AEFF0() {typedef void (__fastcall *Call)(void*);((Call)__identifier("??1?$vector@UGen000FF700@@V?$allocator@UGen000FF700@@@_STL@@@_STL@@QAE@XZ"))(this);}
 };
 struct RecordVector001AEFF0 {
  char bytes[12];
- ~RecordVector001AEFF0() {typedef void (__fastcall *Call)(void*);((Call)j_000187d2)(this);}
+ ~RecordVector001AEFF0() {typedef void (__fastcall *Call)(void*);((Call)__identifier("??1?$vector@UGen000FF7D0@@V?$allocator@UGen000FF7D0@@@_STL@@@_STL@@QAE@XZ"))(this);}
 };
 #include "../../../Include/Common/Enums/GeometryType.h"
 class GeometryInfo:public Snapshot {

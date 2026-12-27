@@ -4,10 +4,10 @@
 
 #include "../../../Libraries/Include/Lib/Coord2D.h"
 
-extern void j_00026f49(void);
-extern void j_00009bc9(void);
-extern void j_0002805b(void);
-extern void j_0000365c(void);
+extern "C" void __identifier("?bfmePathLeafAfterMarker@@YAPBDPBD@Z")() throw(...);
+extern "C" void __identifier("?Rva00462DE0@@YAPAXPBD@Z")() throw(...);
+extern "C" void __identifier("?Rva00462E80@@YAPAXPBD0@Z")() throw(...);
+extern "C" void __identifier("?Rva004605F0@@YAXPAX0@Z")() throw(...);
 
 typedef const char *(__cdecl *Rva00463BA0LeafFn)(const char *);
 typedef void *(__cdecl *Rva00463BA0LookupFn)(const char *);
@@ -32,16 +32,16 @@ public:
 // 0x00463c0e, t=20m model=Codex); every name here is address-derived.
 void Rva00463BA0(const Coord2D *a, const Coord2D *b, const char *c, void *d)
 {
-	const char *leaf = ((Rva00463BA0LeafFn)j_00026f49)(c);
-	void *node = ((Rva00463BA0LookupFn)j_00009bc9)(leaf);
+	const char *leaf = ((Rva00463BA0LeafFn)__identifier("?bfmePathLeafAfterMarker@@YAPBDPBD@Z"))(c);
+	void *node = ((Rva00463BA0LookupFn)__identifier("?Rva00462DE0@@YAPAXPBD@Z"))(leaf);
 	if (!node)
 	{
-		node = ((Rva00463BA0FallbackFn)j_0002805b)(c, d);
+		node = ((Rva00463BA0FallbackFn)__identifier("?Rva00462E80@@YAPAXPBD0@Z"))(c, d);
 		if (!node)
 			return;
 	}
 
-	((Rva00463BA0UpdateFn)j_0000365c)(node, d);
+	((Rva00463BA0UpdateFn)__identifier("?Rva004605F0@@YAXPAX0@Z"))(node, d);
 
 	((Rva00463BA0Node *)node)->setBounds(
 		(int)a->x, (int)a->y, (int)b->x, (int)b->y);

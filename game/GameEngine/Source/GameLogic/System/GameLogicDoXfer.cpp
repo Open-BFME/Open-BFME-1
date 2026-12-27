@@ -110,7 +110,7 @@ struct Rva00391C40ErrorStorage
     char *text;
     int tagValue;
 };
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00008170();
 extern void j_0000c9b4();
 extern void j_00010898();
@@ -125,7 +125,7 @@ extern void j_0002fb80();
 extern void j_00030bb1();
 extern void j_00033a96();
 extern void j_0003b59d();
-extern void j_0003e81f();
+extern "C" void __identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 extern void j_000424b0();
 extern void j_0004494a();
 extern void j_00045935();
@@ -177,7 +177,7 @@ inline void transferBuildable(Xfer *xfer, BuildableStatus *p)
 inline void transferDifficulty(Xfer *xfer, int *p)
 {
     typedef void(__cdecl * P)(Xfer *, int *);
-    ((P)j_0003e81f)(xfer, p);
+    ((P)__identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, p);
 }
 namespace rts
 {
@@ -251,7 +251,7 @@ struct Rva00391C40Redirect
         {
             void (*raw)();
             P member;
-        } r = {j_000022bb};
+        } r = {__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")};
         return (this->*r.member)();
     }
 };

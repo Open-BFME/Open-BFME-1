@@ -104,7 +104,7 @@ private:
 // that mangled name, and the set must stay a scope object with an implicit
 // destructor for the unwind state byte and the .text$x cleanup thunks to come
 // out identical, so it cannot be respelled or called through a member pointer.
-#pragma comment(linker, "/alternatename:??1?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less_than_nocase@VAsciiString@@@rts@@V?$allocator@VAsciiString@@@3@@_STL@@QAE@XZ=?j_000124db@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less_than_nocase@VAsciiString@@@rts@@V?$allocator@VAsciiString@@@3@@_STL@@QAE@XZ=??1?$_Rb_tree@UGen_t_00197ae0_k4@@U1@U?$_Identity@UGen_t_00197ae0_k4@@@_STL@@U?$less@UGen_t_00197ae0_k4@@@3@V?$allocator@UGen_t_00197ae0_k4@@@3@@_STL@@QAE@XZ")
 
 // ?loadLocalLadders@LadderList@@AAEXXZ
 void LadderList::loadLocalLadders()

@@ -74,7 +74,7 @@ extern void j_0001c65c();
 extern void j_00021aee();
 extern void j_000347e3();
 extern void j_0003add7();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0002ae23();
 
 #include "../../../Include/Common/NameKeyType.h"
@@ -104,7 +104,7 @@ class Overridable
 static __forceinline const Overridable *rva00022BB(Overridable *overridable)
 {
 	typedef const Overridable *(Overridable::*Fn)();
-	union { void (*fn)(); Fn call; } lookup = { j_000022bb };
+	union { void (*fn)(); Fn call; } lookup = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 	return (overridable->*lookup.call)();
 }
 

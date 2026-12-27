@@ -19,12 +19,12 @@
 #include "sharebuf.h"
 #include "ascii_string.h"
 #include "texture.h"
-extern void j_00001b18();
-extern void j_00038a5f();
-extern void j_000309f9();
-extern void j_00037308();
-extern void j_0001153b();
-extern void j_00022796();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+extern "C" void __identifier("?isInvisible@Particle@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?Rva005C30A0@Rva005C30A0Owner@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?dispatch@Rva005C3180@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?Rva005C3160@Rva005C3160Owner@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?Rva005C3120@Rva005C30A0Owner@@QBEMXZ")() throw(...);
 class Receiver005F8010 {};
 template<class R> inline R invoke005F8010(void*obj,void(*entry)()) {
  typedef R (Receiver005F8010::*Method)();
@@ -72,7 +72,7 @@ struct Bounds005F8010 { Vector3 center,extent; };
 class Rva005F8010 {
 public:
  int render(RenderInfoClass&,const Bounds005F8010*,int*);
- System005F8010 *system() const { return !system04 ? ((System005F8010*(*)())j_00001b18)() : system04; }
+ System005F8010 *system() const { return !system04 ? ((System005F8010*(*)())__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))() : system04; }
  char pad00[4]; System005F8010 *system04;
 };
 int Rva005F8010::render(RenderInfoClass &renderInfo,const Bounds005F8010 *bounds,int *fieldCount)
@@ -86,9 +86,9 @@ int Rva005F8010::render(RenderInfoClass &renderInfo,const Bounds005F8010 *bounds
  float beX=bounds->extent.X,beY=bounds->extent.Y,beZ=bounds->extent.Z;
  unsigned personalities[512];
  for(Particle005F8010 *p=system()->firstA0;p;p=p->next3C) {
-  if(invoke005F8010<bool>(p,j_00038a5f)) continue;
+  if(invoke005F8010<bool>(p,__identifier("?isInvisible@Particle@@QAE_NXZ"))) continue;
   const Vector3 *pos=&p->position1C;
-  float psize=invoke005F8010<float>(p,j_000309f9);
+  float psize=invoke005F8010<float>(p,__identifier("?Rva005C30A0@Rva005C30A0Owner@@QBEMXZ"));
   if(WWMath::Fabs(pos->X-bcX)>(beX+psize)) continue;
   if(WWMath::Fabs(pos->Y-bcY)>(beY+psize)) continue;
   if(WWMath::Fabs(pos->Z-bcZ)>(beZ+psize)) continue;
@@ -96,11 +96,11 @@ int Rva005F8010::render(RenderInfoClass &renderInfo,const Bounds005F8010 *bounds
   personalities[count]=p->personality58;
   posArray[count].X=pos->X; posArray[count].Y=pos->Y; posArray[count].Z=pos->Z;
   sizeArray[count]=psize;
-  const Vector3 *color=invoke005F8010<const Vector3*>(p,j_00037308);
+  const Vector3 *color=invoke005F8010<const Vector3*>(p,__identifier("?dispatch@Rva005C3180@@QBEHXZ"));
   if(color) { rgbaArray[count].X=color->X; rgbaArray[count].Y=color->Y; rgbaArray[count].Z=color->Z; }
   else { rgbaArray[count].X=0.0f; rgbaArray[count].Y=0.0f; rgbaArray[count].Z=0.0f; }
-  rgbaArray[count].W=invoke005F8010<float>(p,j_0001153b);
-  angleArray[count]=(unsigned char)(invoke005F8010<float>(p,j_00022796)*g_Va011135A8);
+  rgbaArray[count].W=invoke005F8010<float>(p,__identifier("?Rva005C3160@Rva005C3160Owner@@QBEMXZ"));
+  angleArray[count]=(unsigned char)(invoke005F8010<float>(p,__identifier("?Rva005C3120@Rva005C30A0Owner@@QBEMXZ"))*g_Va011135A8);
   if(++count==512) break;
  }
  if(g_rva005F7FA0Resource && count>=2) {

@@ -6,7 +6,7 @@
 // against retail VA 0x0109A180. No original owner name is claimed.
 extern void j_00037e34();
 extern void j_0000d3b9();
-extern void j_0003a17a();
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
@@ -85,7 +85,7 @@ int Rva0017DA80::m()
 		target->slot05c();
 
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((void (__cdecl *)(void *, const char *))j_0003a17a)(
+		((void (__cdecl *)(void *, const char *))__identifier("bfmeRetailCritterDesyncLog"))(
 			TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(FALSE) 58");
 

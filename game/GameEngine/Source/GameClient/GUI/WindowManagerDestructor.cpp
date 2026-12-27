@@ -153,7 +153,7 @@ public:
 }
 
 
-extern void __cdecl j_0002b314();
+extern "C" void __identifier("?bfmeStep1_004647E0@@YAXXZ")() throw(...);
 extern void __cdecl dup_00894A90(int);
 
 struct AptElement
@@ -194,7 +194,7 @@ WindowManager::~WindowManager()
 		if ((m_aptWindows[0].m_flags & 2) != 0)
 			hideAptWindowInternal(0);
 		dup_00894A90(1);
-		j_0002b314();
+		__identifier("?bfmeStep1_004647E0@@YAXXZ")();
 		g_rva012F19E8WindowManager = 0;
 	}
 }

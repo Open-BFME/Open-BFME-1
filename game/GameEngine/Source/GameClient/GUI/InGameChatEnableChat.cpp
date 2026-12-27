@@ -4,7 +4,7 @@
 // send button.  Movie at +0x250; a cached GameWindow at +0x260 is given focus
 // when enabling.
 
-extern void j_00015235();
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 class WindowManager
 {
@@ -75,7 +75,7 @@ void AptInGameChat::_bfme_enableChat( bool enable )
 		void (WindowManager::*asMember)(int, const char *, int,
 			const void *, const void *, int, int, int);
 	} route;
-	route.asFunction = j_00015235;
+	route.asFunction = __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
 
 	const char *entry = enable ? "EnableChatEntryField" : "DisableChatEntryField";
 	(g_rva012F19E8WindowManager->*route.asMember)(

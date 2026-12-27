@@ -19,7 +19,7 @@ class LocomotorSet;
 // the callee.  Nothing defines a member named checkForAdjust, so the call names
 // the thunk the ledger owns; the bridge sits at the call site, and Pathfinder
 // stays only the receiver view so no body is emitted under the pinned name.
-void j_0002aa04();
+extern "C" void __identifier("?checkForAdjustRva003F0F40@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@_NHHW4PathfindLayerEnum@@H2PAUCoord3D@@PBU5@MPAPAXH@Z")() throw(...);
 
 class Pathfinder {};
 
@@ -67,7 +67,7 @@ Int TightenPathCallbackInfo::cellCallback(PathfindCell *previousCell,
 		Bool (Pathfinder::*typed)(Object *, const LocomotorSet &, Bool, Int, Int, Int, Int, Bool,
 			Coord3D *, const Coord3D *, Real, PathfindCell **, Int);
 	} checkForAdjust;
-	checkForAdjust.raw = &j_0002aa04;
+	checkForAdjust.raw = &__identifier("?checkForAdjustRva003F0F40@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@_NHHW4PathfindLayerEnum@@H2PAUCoord3D@@PBU5@MPAPAXH@Z");
 	if (!(m_pathfinder->*checkForAdjust.typed)(m_object, *m_locomotorSet, 1,
 		cellX, cellY, candidateCell->getLayer(), m_radius, m_centerInCell, &m_candidatePosition,
 		0, 0.0f, &previousCell, 0))

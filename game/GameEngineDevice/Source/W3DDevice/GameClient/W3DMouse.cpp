@@ -235,7 +235,7 @@ public:
 	void *m_surface;
 	Open2ComHandle &operator=(const Open2ComHandle &other);
 };
-extern void j_00008030(void);
+extern "C" void __identifier("??4Open2ComHandle@@QAEAAV0@ABV0@@Z")() throw(...);
 extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *buffer, const char *format, ...);
@@ -295,7 +295,7 @@ Bool W3DMouse::loadD3DCursorTextures(MouseCursor cursor)
 		{
 			void (*fn)();
 			SlotAssign call;
-		} u = { j_00008030 };
+		} u = { __identifier("??4Open2ComHandle@@QAEAAV0@ABV0@@Z") };
 		(((Open2ComHandle *)&m_currentD3DSurface[0])->*u.call)(
 			*(const Open2ComHandle *)&((W3DRadarResetTexture *)&g_w3dMouseCursorTextures[cursor][0])->getSurfaceLevel());
 		m_currentFrames = 1;
@@ -623,10 +623,10 @@ float Rva006E2440Field::get() const { return value; }
 // The generated thunk is the proven direct route to Display::drawImage's
 // float-coordinate implementation.  Its placeholder declaration is void(),
 // so the call site supplies the recovered ABI through a typed cast.
-extern void j_0000a114( void );
-extern void j_00023fa6( void );
-extern void j_00032e39( void );
-extern void j_000350bc( void );
+extern "C" void __identifier("?bfmeRunE@Bfme5Host@@QAEXPBVImage@@MMMMHH@Z")() throw(...);
+extern "C" void __identifier("?test@Rva005A44B0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?drawCursorText@Mouse@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?drawTooltip@Mouse@@QAEXXZ")() throw(...);
 class GlobalData;
 extern GlobalData *TheWritableGlobalData;
 
@@ -830,7 +830,7 @@ void W3DMouse::draw(void)
 				void (*function)(void);
 				BfmeDisplayDrawImage member;
 			} drawImageThunk;
-			drawImageThunk.function = j_0000a114;
+			drawImageThunk.function = __identifier("?bfmeRunE@Bfme5Host@@QAEXPBVImage@@MMMMHH@Z");
 			(TheDisplay->*drawImageThunk.member)(
 				image,
 				((BfmeMouseDrawLayout *)this)->pos.first-m_currentHotSpot.x,
@@ -850,7 +850,7 @@ void W3DMouse::draw(void)
 			void (*function)(void);
 			BfmeCursorVisibility member;
 		} cursorVisibilityThunk;
-		cursorVisibilityThunk.function = j_00023fa6;
+		cursorVisibilityThunk.function = __identifier("?test@Rva005A44B0@@QAEHXZ");
 		if ( W3DDisplay::m_3DInterfaceScene && m_camera &&
 			(this->*cursorVisibilityThunk.member)())
 		{
@@ -915,7 +915,7 @@ void W3DMouse::draw(void)
 			void (*function)(void);
 			BfmeDrawCursorText member;
 		} drawCursorTextThunk;
-		drawCursorTextThunk.function = j_00032e39;
+		drawCursorTextThunk.function = __identifier("?drawCursorText@Mouse@@QAEXXZ");
 		(reinterpret_cast<Mouse *>(this)->*drawCursorTextThunk.member)();
 	}
 
@@ -929,7 +929,7 @@ void W3DMouse::draw(void)
 		void (*function)(void);
 		BfmeCursorVisibility member;
 	} tooltipVisibilityThunk;
-	tooltipVisibilityThunk.function = j_00023fa6;
+	tooltipVisibilityThunk.function = __identifier("?test@Rva005A44B0@@QAEHXZ");
 	Bool tooltipFlagE54 = tooltipData->fieldE54;
 	if ((tooltipData->fieldA90 || tooltipData->fieldA88 || tooltipFlagE54) &&
 		(reinterpret_cast<Win32Mouse *>(this)->*tooltipVisibilityThunk.member)() && !isThread)
@@ -940,7 +940,7 @@ void W3DMouse::draw(void)
 			void (*function)(void);
 			BfmeDrawTooltip member;
 		} drawTooltipThunk;
-		drawTooltipThunk.function = j_000350bc;
+		drawTooltipThunk.function = __identifier("?drawTooltip@Mouse@@QAEXXZ");
 		(reinterpret_cast<Mouse *>(this)->*drawTooltipThunk.member)();
 	}
 

@@ -3,7 +3,7 @@
 // hub and setter ABIs: docs/analysis/0x00172600.md, Callee contracts/Neighbour notes.
 // ZH AIFollowWaypointPathExactState::onEnter is the source twin; no class identity claim.
 extern void j_0000314d(); extern void j_00012f17(); extern void j_000300bc();
-extern void j_00009c2d(); extern void j_0003a17a(); extern void j_000494db();
+extern void j_00009c2d(); extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...); extern void j_000494db();
 extern void j_00048ca7();
 struct Position0017AC30 { float x,y,z; };
 struct Offset0017AC30 { float x,y; };
@@ -95,7 +95,7 @@ int WaypointPathEntry0017AC30::enter()
     ai->field328 = true;
     ai->field326 = false;
     if (Glo012F0239 && TheCRCParameterCheck)
-        ((Log0017AC30)j_0003a17a)(TheCRCParameterCheck,"CritterDesync: setAdjustDestination(FALSE) 56");
+        ((Log0017AC30)__identifier("bfmeRetailCritterDesyncLog"))(TheCRCParameterCheck,"CritterDesync: setAdjustDestination(FALSE) 56");
     adjustsDestination = false;
     goal = waypoint->position;
     int result = ((AIInternalMoveToState*)this)->AIInternalMoveToState::onEnter();

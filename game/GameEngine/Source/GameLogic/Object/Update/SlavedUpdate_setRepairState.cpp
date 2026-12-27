@@ -233,10 +233,10 @@ private:
 #pragma comment(linker, "/alternatename:?moveToNewRepairSpot@SlavedUpdate@@QAEXXZ=?j_00020e5f@@YAXXZ")
 #pragma comment(linker, "/alternatename:?isEmpty@?$StringBase@D@@QBE_NXZ=?j_0000c752@@YAXXZ")
 #pragma comment(linker, "/alternatename:?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z=?j_00015267@@YAXXZ")
-#pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVBfmeParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?j_0000ebe7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVBfmeParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 #pragma comment(linker, "/alternatename:?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z=?j_00021832@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1BfmeParticleSystemHandle@@QAE@XZ=?j_00013994@@YAXXZ")
-#pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=?j_00047b27@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=??0AudioEventRTS@@QAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??1AudioEventRTS@@QAE@XZ=?j_00026f35@@YAXXZ")
 #pragma comment(linker, "/alternatename:?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z=?j_00001e88@@YAXXZ")
 

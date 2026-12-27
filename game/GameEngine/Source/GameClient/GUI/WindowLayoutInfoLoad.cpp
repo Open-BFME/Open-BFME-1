@@ -77,7 +77,7 @@ class BfmeAptManager
 };
 
 // Retail ILT thunk for the 0x0046A870 loader body; called as a member below.
-extern void j_000429a6();
+extern "C" void __identifier("?createMainWindow@Rva0046A870Manager@@QAEPAVGameWindow@@ABVAsciiString@@PAVWindowLayoutInfo@@@Z")() throw(...);
 
 class WindowManager;
 
@@ -121,7 +121,7 @@ Bool WindowLayoutInfo::load(AsciiString filename)
 	{
 		void (*thunk)();
 		LoadLayoutFn loadLayout;
-	} aptLoader = { j_000429a6 };
+	} aptLoader = { __identifier("?createMainWindow@Rva0046A870Manager@@QAEPAVGameWindow@@ABVAsciiString@@PAVWindowLayoutInfo@@@Z") };
 
 	while (extension != end)
 	{

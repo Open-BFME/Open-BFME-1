@@ -6,7 +6,7 @@
 #pragma comment(linker, "/alternatename:?bfmeCall934A@BfmeOther934A@@QAEXPAUBfmeSub934A@@@Z=?j_0001a44c@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCall934D@BfmeNode934D@@QAEXXZ=?j_00006235@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCall934F@BfmeOther934F@@QAEXPAUBfmeSlot934F@@0@Z=?j_00008e68@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCount932D@BfmeGlob932D@@QAEHPAXH@Z=?j_0000c284@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCount932D@BfmeGlob932D@@QAEHPAXH@Z=?bfmeExperienceForNextLevel@ExperienceLevelSystem@@QAEHPAVObject@@PAH@Z")
 #pragma comment(linker, "/alternatename:?bfmeOne934G@BfmeThing934G@@QAEHXZ=?j_00048761@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwo934G@BfmeThing934G@@QAEHXZ=?j_00031afc@@YAXXZ")
 // Open-BFME5 conversions.

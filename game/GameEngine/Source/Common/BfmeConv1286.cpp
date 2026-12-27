@@ -7,7 +7,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000361ce@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeBind1282@BfmeQ1282@@QAEXPAX@Z=?j_000361ce@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?bfmeBind1282@BfmeQ1282@@QAEXPAX@Z=?rva00132200@Thing@@QAEXPBVMatrix3D@@@Z")
 };
 
 // ILT 0x00012F5D targets the movement setup at 0x001B9C50.

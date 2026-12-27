@@ -54,7 +54,7 @@ private:
 // typedef, so the pointer-to-member cast idiom (as BfmeConv1002.cpp uses for
 // the same ?j_0003f5da ILT) keeps the proven shape: ECX holds the child, the
 // dtor takes no stack argument and its callee pops none.
-extern void j_0089cc70();
+extern "C" void __identifier("??1Q3EhMember0089C900@@QAE@XZ")() throw(...);
 struct BfmeChildDtorThunk1285 { void Call(); };
 typedef void (BfmeChildDtorThunk1285::*BfmeChildDtorCall1285)();
 
@@ -81,7 +81,7 @@ public:
 		BfmeChildB *child = m_child;
 		if (child)
 		{
-			fnCast.asFunction = j_0089cc70;
+			fnCast.asFunction = __identifier("??1Q3EhMember0089C900@@QAE@XZ");
 			(reinterpret_cast<BfmeChildDtorThunk1285 *>(child)->*fnCast.asMember)();
 			TheBfmeFree(child, 0x10);
 		}

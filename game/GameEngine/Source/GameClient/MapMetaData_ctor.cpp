@@ -97,7 +97,7 @@ struct PlayerPosition
 // The slot record's body and its EH-vector destructor thunk are still ledger
 // placeholders. Their retail addresses are independently established by the
 // 0x000C0B00 and 0x0001F951 rows.
-#pragma comment(linker, "/alternatename:??0PlayerPosition@@QAE@XZ=?j_0003a760@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0PlayerPosition@@QAE@XZ=??0Rva000C0B00@@QAE@XZ")
 #pragma comment(linker, "/alternatename:??0PlayerPosition@@QAE@ABU0@@Z=??0Gen_000C0DF0@@QAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:??1PlayerPosition@@QAE@XZ=??1Rva00078460Elem@@QAE@XZ")
 

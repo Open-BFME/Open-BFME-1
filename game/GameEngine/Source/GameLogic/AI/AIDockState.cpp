@@ -82,7 +82,7 @@ public:
 
 // Retail reaches the goal-object getter through the ILT thunk at 0x0000E570,
 // so the call site names the thunk directly instead of a stand-in member.
-extern void j_0000e570();
+extern "C" void __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ")() throw(...);
 
 // Slot 0 is the scalar deleting destructor onExit's `delete` goes through, and
 // halt sits one slot past setGoalObject, at +0x3C.
@@ -136,7 +136,7 @@ public:
 	Object *getMachineGoalObject()
 	{
 		typedef Object *(StateMachine::*Fn)();
-		union { void (*fn)(); Fn call; } u = { j_0000e570 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?getGoalObject@StateMachine@@QAEPAVObject@@XZ") };
 		return (m_machine->*u.call)();
 	}
 

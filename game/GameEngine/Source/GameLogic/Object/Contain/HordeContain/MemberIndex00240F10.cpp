@@ -5,7 +5,7 @@
 #include <list>
 #include "../../object.h"
 #include "ascii_string.h"
-extern void j_00028560(); extern void j_000022bb(); extern void j_0003e80b();
+extern void j_00028560(); extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...); extern void j_0003e80b();
 extern void j_0001f91f(); extern void j_000499f9();
 class Route00240F10 {};
 
@@ -14,7 +14,7 @@ struct TemplateView00240F10 {
  __forceinline TemplateView00240F10 *finalOverride() {
   if(at004) {
    typedef TemplateView00240F10 *(Route00240F10::*Call)();
-   union { void (*fn)(); Call call; } route={j_000022bb};
+   union { void (*fn)(); Call call; } route={__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")};
    return (((Route00240F10*)at004)->*route.call)();
   }
   return this;

@@ -6,7 +6,7 @@
 
 
 #include <stddef.h>
-extern void j_000022bb( void );
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 // This view class declares friend_getFinalOverride but nothing defines it, so
 // its call sites were unresolved.  Retail's ?rebuildPathFromStatePoints calls
 // the ILT ?j_000022bb@@YAXXZ (0x000022BB -> 0x00087A80, the matched
@@ -75,7 +75,7 @@ public:
 		{
 			typedef BFMELocomotorOverride *(BFMELocomotorOverride::*FinalOverrideCall)();
 			union { void *asVoid; FinalOverrideCall asMember; } overrideCast;
-			overrideCast.asVoid = (void *)j_000022bb;
+			overrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 			locoTemplate = (locoTemplate->m_nextOverride->*overrideCast.asMember)();
 		}
 		return *(const Real *)((const char *)locoTemplate + 0xEC);

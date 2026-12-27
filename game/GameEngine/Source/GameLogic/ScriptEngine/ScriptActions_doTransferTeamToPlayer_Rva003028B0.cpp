@@ -20,7 +20,7 @@ class Player;
 // a local pointer/member-pointer view instead of a neutral ledger identity
 // for the generated callee.
 extern void j_00001140();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_00024d70();
 extern void j_00025806();
 extern void j_0002ae5f();
@@ -58,7 +58,7 @@ public:
 				void (*fn)();
 				const Overridable *(Overridable::*call)() const;
 			} u;
-			u.fn = j_000022bb;
+			u.fn = __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 			value = (const T *)((value->m_nextOverride->*u.call)());
 		}
 		return value;

@@ -18,7 +18,7 @@ public:
 };
 }
 
-extern void j_00008d4b(void);
+extern "C" void __identifier("?bfmeEnd982C0078B4F0@BfmeHub982@@QAEXXZ")() throw(...);
 
 
 class DX8VertexBufferClass;
@@ -90,5 +90,5 @@ void Rva00785FD0Renderer::rva0078C070(void)
 
 	DX8Wrapper::Set_Transform(D3DTS_WORLD, m_world);
 	m_vertexOffset = 0;
-	reinterpret_cast<void (__fastcall *)(void *)>(j_00008d4b)(this);
+	reinterpret_cast<void (__fastcall *)(void *)>(__identifier("?bfmeEnd982C0078B4F0@BfmeHub982@@QAEXXZ"))(this);
 }

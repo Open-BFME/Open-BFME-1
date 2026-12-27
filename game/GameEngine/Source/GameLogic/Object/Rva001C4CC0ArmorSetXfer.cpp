@@ -6,7 +6,7 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeLookupA@@YAHPAX@Z=?j_0000b1ae@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeLookupA@@YAHPAX@Z=?getSingleBitFromName@?$BitFlags@$0ED@@@SAHPBD@Z")
 // stlport
 
 struct Rva001C4CC0Version
@@ -122,7 +122,7 @@ extern int __cdecl bfmeLookupA(void *name);
 
 // Retail calls BitFlags<N>::xfer through the ILT thunk at RVA 0x42ac3, so the
 // thunk address is what the code actually references.
-extern void j_00042ac3();
+extern "C" void __identifier("?xfer@?$BitFlags@$0L@@@QAEXPAVXfer@@@Z")() throw(...);
 
 class Rva001C4CC0
 {
@@ -142,7 +142,7 @@ void Rva001C4CC0::xfer(Rva001C4CC0XferView *xfer)
 	if (xfer->IsLightCRC())
 	{
 		typedef void (BitFlags<11>::*Fn)(Xfer *);
-		union { void (*fn)(); Fn call; } u = { j_00042ac3 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?xfer@?$BitFlags@$0L@@@QAEXPAVXfer@@@Z") };
 		(reinterpret_cast<BitFlags<11> *>(this)->*u.call)(reinterpret_cast<Xfer *>(xfer));
 		return;
 	}

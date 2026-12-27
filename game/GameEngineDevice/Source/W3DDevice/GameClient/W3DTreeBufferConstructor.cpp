@@ -48,8 +48,8 @@ private:
 };
 
 // The array helpers receive the ILT entries retail pushes; the type constructor is its own ledger row.
-#pragma comment(linker, "/alternatename:??0Rva00736590TreeRecord@@QAE@XZ=?j_0000985e@@YAXXZ")
-#pragma comment(linker, "/alternatename:??1Rva00736590TreeRecord@@QAE@XZ=?j_0003a495@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva00736590TreeRecord@@QAE@XZ=?m@Gen_00734720@@QAEPAXXZ")
+#pragma comment(linker, "/alternatename:??1Rva00736590TreeRecord@@QAE@XZ=?Rva00732950Noop@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Rva00735D80TreeType@@QAE@XZ=?j_00008247@@YAXXZ")
 
 class TextureClass;

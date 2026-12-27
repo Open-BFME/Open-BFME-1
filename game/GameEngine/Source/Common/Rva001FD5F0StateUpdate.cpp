@@ -46,7 +46,7 @@ extern void j_00048d6a();
 extern void j_00013d95();
 extern void j_0000c1ee();
 extern void j_00020c20();
-extern void j_0000b81b();
+extern "C" void __identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z")() throw(...);
 
 class Rva001FD5F0Owner
 {
@@ -116,7 +116,7 @@ void Rva001FD5F0Owner::update()
 	(reinterpret_cast<Rva001FD5F0ResetTarget *>(object)->*
 		resetCast.asMember)(1);
 	union { void *asVoid; Rva001FD5F0PathCall asMember; } addCast;
-	addCast.asVoid = (void *)j_0000b81b;
+	addCast.asVoid = (void *)__identifier("?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z");
 	(TheAI->m_pathfinder->*addCast.asMember)(object);
 }
 

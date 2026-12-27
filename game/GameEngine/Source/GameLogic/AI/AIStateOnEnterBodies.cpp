@@ -88,7 +88,7 @@ public:
 	Coord3D m_goalPosition;
 };
 
-#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?j_0000e570@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getGoalObject@StateMachine@@QAEPAVObject@@XZ=?getGoalObject@StateMachine@@QAEPAVObject@@XZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
 class AIUpdateInterface : public VirtualSlots<104>
@@ -226,7 +226,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a(void);
+extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
 
 typedef void (__cdecl *DebugLogFunction)(void *, const char *);
 
@@ -317,7 +317,7 @@ StateReturnType AIPickUpCrateState::onEnter()
 
 	if (g_012F0239 && g_012ED4FC)
 	{
-		((DebugLogFunction)j_0003a17a)(
+		((DebugLogFunction)__identifier("bfmeRetailCritterDesyncLog"))(
 			g_012ED4FC,
 			"CritterDesync: setAdjustDestination(TRUE) 38");
 	}

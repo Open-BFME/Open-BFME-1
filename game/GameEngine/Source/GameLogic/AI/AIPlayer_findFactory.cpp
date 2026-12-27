@@ -19,7 +19,7 @@
 // getFinalOverride is reached through ILT 0x000022BB (body 0x00087A80, matched as
 // Overridable::getFinalOverride); the ledger defines that ILT as ?j_000022bb@@YAXXZ,
 // so the call names it through a member pointer.
-extern void j_000022bb(void);
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 
 class Object;
@@ -228,7 +228,7 @@ Object *AIPlayer::findFactory(const ThingTemplate *thing, Bool busyOK,
 
 		ThingTemplate *factoryTemplate = factory->m_template;
 		union { void (*raw)(void); ThingTemplate *(ThingTemplate::*member)(); } finalOverride;
-		finalOverride.raw = j_000022bb;
+		finalOverride.raw = __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		if (factoryTemplate != NULL && factoryTemplate->m_nextOverride != NULL)
 			factoryTemplate = (factoryTemplate->m_nextOverride->*finalOverride.member)();
 		if ((factoryTemplate->m_shadowOffsetY & 0x40000000) == 0)

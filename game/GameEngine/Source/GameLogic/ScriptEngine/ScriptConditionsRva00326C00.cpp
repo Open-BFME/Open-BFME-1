@@ -25,7 +25,7 @@ typedef UnsignedShort PlayerMaskType;
 // no linker alias stand-in is needed.
 extern void j_00001140();
 extern void j_00022a70();
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 extern void j_0003e80b();
 extern void j_00028560();
 extern void j_0000d3b9();
@@ -90,7 +90,7 @@ static __forceinline const Overridable *getFinalOverride_thunk(
 	if( self->m_nextOverride )
 	{
 		typedef const Overridable *( Overridable::*Fn )() const;
-		union { void ( *fn )(); Fn call; } u = { j_000022bb };
+		union { void ( *fn )(); Fn call; } u = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		return ( self->m_nextOverride->*u.call )();
 	}
 	return self;

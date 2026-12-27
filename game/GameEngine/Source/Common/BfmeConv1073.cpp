@@ -4,7 +4,7 @@ class BfmeX1073;
 
 // Retail ILT 0x00015235 is matched as ?j_00015235@@YAXXZ.
 // Retail 0x0107388B is matched as ?g_bfmeEmptyAscii@@3QBDB.
-extern "C" void __identifier("?j_00015235@@YAXXZ")(void);
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")(void) throw(...);
 extern const char g_bfmeEmptyAscii[];
 
 class BfmeR1073
@@ -14,7 +14,7 @@ public:
 	{
 		typedef void (BfmeR1073::*Fn)(BfmeX1073 *, char *, int, char *, char *, char *, char *, char *);
 		union { void (*raw)(void); Fn fn; } u;
-		u.raw = __identifier("?j_00015235@@YAXXZ");
+		u.raw = __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
 		(this->*u.fn)(a, b, c, d, e, f, g, h);
 	}
 };
