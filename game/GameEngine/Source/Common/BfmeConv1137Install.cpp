@@ -106,7 +106,8 @@ private:
 	static unsigned SyncTime;
 };
 
-class ShaderClass { public: static bool ShaderDirty; };
+class ShaderClass { protected: static bool ShaderDirty; };
+struct ShaderClassState : public ShaderClass { using ShaderClass::ShaderDirty; };
 
 class VertexMaterialClass
 {
@@ -338,7 +339,7 @@ void BfmeB1137::Install_Materials(void) const
 		return;
 
 	DX8Wrapper::Invalidate_Cached_Render_States();
-	ShaderClass::ShaderDirty = true;
+	ShaderClassState::ShaderDirty = true;
 	VertexMaterialClass *presetMaterial = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
 	DX8Wrapper::Set_Material(presetMaterial);
 	if (presetMaterial)

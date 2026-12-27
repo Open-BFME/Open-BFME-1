@@ -28,10 +28,11 @@ public:
 	virtual void slot50();
 };
 
-// Retail 0x012D6DFC is matched as Rva012D6DFCShaderDirty.
+// Retail 0x012D6DFC is ShaderClass::ShaderDirty.
 // Retail ILT 0x000243B6 is matched as ?j_000243b6@@YAXXZ.
 extern "C" void __identifier("?j_000243b6@@YAXXZ")(void);
-extern bool Rva012D6DFCShaderDirty;
+extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define Rva012D6DFCShaderDirty __identifier("?ShaderDirty@ShaderClass@@1_NA")
 
 class Rva007A2330
 {

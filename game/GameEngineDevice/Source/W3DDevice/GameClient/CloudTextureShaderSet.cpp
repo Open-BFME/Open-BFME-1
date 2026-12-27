@@ -4,11 +4,26 @@
 // Evidence: targets/game/reverse/identity_evidence/007c34e0-ordered-initialization.md
 
 #define Matrix4x4 Matrix4
+// Get_String and Free_String are private; only this header is opened up.
 #define private public
-#define protected public
-#include "dx8wrapper.h"
+#include "wwstring.h"
 #undef private
-#undef protected
+#include "dx8wrapper.h"
+// The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::TextureStageStates;
+	using DX8Wrapper::matrix_changes;
+	using DX8Wrapper::render_state;
+	using DX8Wrapper::render_state_changed;
+	using DX8Wrapper::texture_stage_state_changes;
+};
+struct ShaderClassState : public ShaderClass
+{
+	using ShaderClass::ShaderDirty;
+};
+extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
+#define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "d3dx8math.h"
 class BFMETextureRelease { public: void Release_Ref(); };
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
@@ -38,7 +53,7 @@ class BFMEValueName
 
 public:
 	BFMEValueName(int initial_len, bool hint_temporary, bool observed = false)
-		: m_Buffer(StringClass::m_EmptyString)
+		: m_Buffer(StringClassEmptyString)
 	{
 		((StringClass *)this)->Get_String(initial_len, hint_temporary);
 		if (observed) {
@@ -66,7 +81,7 @@ enum { BFME_SET_TSS_SLOT = 67 };
 		(*(BFMESetTSSFn **)tss_raw_)[BFME_SET_TSS_SLOT](tss_raw_,                            \
 			(stage_), (state_), (value_));                                                   \
 		number_of_DX8_calls++;                                                               \
-	} else if (DX8Wrapper::TextureStageStates[stage_][state_] != (unsigned)(value_)) {       \
+	} else if (DX8WrapperState::TextureStageStates[stage_][state_] != (unsigned)(value_)) {       \
 		if (WW3D::Is_Snapshot_Activated()) {                                                 \
 			BFMEValueName value_name(0, true, (state_) == D3DTSS_ALPHAARG1 || (state_) == D3DTSS_ALPHAOP);                                               \
 			DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(*(StringClass *)&value_name, \
@@ -75,12 +90,12 @@ enum { BFME_SET_TSS_SLOT = 67 };
 				(stage_), DX8Wrapper::Get_DX8_Texture_Stage_State_Name(                    \
 					(D3DTEXTURESTAGESTATETYPE)(state_)), value_name));                         \
 		}                                                                                    \
-		DX8Wrapper::TextureStageStates[stage_][state_] = (value_);                           \
+		DX8WrapperState::TextureStageStates[stage_][state_] = (value_);                           \
 		IDirect3DDevice8 *tss_device_ = DX8Wrapper::_Get_D3D_Device8();                      \
 		(*(BFMESetTSSFn **)tss_device_)[BFME_SET_TSS_SLOT](tss_device_,                      \
 			(stage_), (state_), (value_));                                                   \
 		number_of_DX8_calls++;                                                               \
-		DX8Wrapper::texture_stage_state_changes++;                                           \
+		DX8WrapperState::texture_stage_state_changes++;                                           \
 	}
 
 #define BFME_SET_SAMP(stage_, type_, value_)                                                 \
@@ -89,7 +104,7 @@ enum { BFME_SET_TSS_SLOT = 67 };
 		(*(BFMESetTSSFn **)samp_device_)[BFME_SET_SAMP_SLOT](samp_device_,                    \
 			(stage_), (type_), (value_));                                                     \
 		number_of_DX8_calls++;                                                                \
-		DX8Wrapper::texture_stage_state_changes++;                                            \
+		DX8WrapperState::texture_stage_state_changes++;                                            \
 	}
 
 enum { BFME_SAMP_MINFILTER = 6, BFME_SAMP_MAGFILTER = 5,
@@ -161,10 +176,10 @@ int CloudTextureShader007C34E0::set(int stage)
     if (stage == 0)
     {
         const ShaderClass &shader = ShaderClass::_PresetMultiplicativeSpriteShader;
-        if (ShaderClass::ShaderDirty || (unsigned &)shader != (unsigned &)DX8Wrapper::render_state.shader)
+        if (ShaderClassState::ShaderDirty || (unsigned &)shader != (unsigned &)DX8WrapperState::render_state.shader)
         {
-            DX8Wrapper::render_state.shader = shader;
-            DX8Wrapper::render_state_changed |= 0x8000;
+            DX8WrapperState::render_state.shader = shader;
+            DX8WrapperState::render_state_changed |= 0x8000;
             BFMEValueName value_name(0, false);
         }
     }
@@ -175,7 +190,7 @@ int CloudTextureShader007C34E0::set(int stage)
 	BFME_SET_TSS(stage, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION);
 	BFME_SET_TSS(stage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
 	{
-		DX8Wrapper::matrix_changes++;
+		DX8WrapperState::matrix_changes++;
 		IDirect3DDevice8 *device = DX8Wrapper::_Get_D3D_Device8();
 		typedef HRESULT (__stdcall *SetTransformFn)(IDirect3DDevice8 *, DWORD, const Matrix4 *);
 		(*(SetTransformFn **)device)[44](device, D3DTS_TEXTURE0 + stage, &curView);

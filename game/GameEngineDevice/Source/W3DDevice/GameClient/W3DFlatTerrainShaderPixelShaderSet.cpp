@@ -28,11 +28,23 @@
 
 // The state caches and counters updated in line below are protected statics of
 // DX8Wrapper. Confined to this include so no later member is re-mangled.
+// Get_String and Free_String are private; only this header is opened up.
 #define private public
-#define protected public
-#include "dx8wrapper.h"
+#include "wwstring.h"
 #undef private
-#undef protected
+#include "dx8wrapper.h"
+// The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::Pixel_Shader_Constants;
+	using DX8Wrapper::RenderStates;
+	using DX8Wrapper::TextureStageStates;
+	using DX8Wrapper::matrix_changes;
+	using DX8Wrapper::render_state_changes;
+	using DX8Wrapper::texture_stage_state_changes;
+};
+extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
+#define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "Lib/BaseType.h"
 #include "W3DDevice/GameClient/W3DShaderManager.h"
 #include "W3DDevice/GameClient/W3DShroud.h"
@@ -252,7 +264,7 @@ class FlatTerrainValueName
 
 public:
 	__forceinline FlatTerrainValueName(int initial_len, bool hint_temporary)
-		: m_Buffer(StringClass::m_EmptyString)
+		: m_Buffer(StringClassEmptyString)
 	{
 		((StringClass *)this)->Get_String(initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
@@ -266,7 +278,7 @@ public:
 
 __forceinline void flatSetTransform(D3DTRANSFORMSTATETYPE type, const Matrix4x4 &m)
 {
-	DX8Wrapper::matrix_changes++;
+	DX8WrapperState::matrix_changes++;
 	flatDevice()->SetTransform(type, &m);
 	number_of_DX8_calls++;
 }
@@ -316,8 +328,8 @@ struct FlatTerrainConstant
 // Uploads one pixel shader constant unless the cached copy already holds it.
 __forceinline void flatSetConstant(int reg, const FlatTerrainConstant &constant)
 {
-	if (memcmp(constant.values, &DX8Wrapper::Pixel_Shader_Constants[reg], 16) != 0) {
-		memcpy(&DX8Wrapper::Pixel_Shader_Constants[reg], constant.values, 16);
+	if (memcmp(constant.values, &DX8WrapperState::Pixel_Shader_Constants[reg], 16) != 0) {
+		memcpy(&DX8WrapperState::Pixel_Shader_Constants[reg], constant.values, 16);
 		flatDevice()->SetPixelShaderConstant(reg, constant.values, 1);
 		number_of_DX8_calls++;
 	}
@@ -336,7 +348,7 @@ __forceinline void flatMultiplyCopy(D3DXMATRIX *out, const D3DXMATRIX &left, con
 	{ \
 		flatDevice()->SetSamplerState((stage_), (type_), (value_)); \
 		number_of_DX8_calls++; \
-		DX8Wrapper::texture_stage_state_changes++; \
+		DX8WrapperState::texture_stage_state_changes++; \
 	}
 
 // Macros because MSVC 7.1 won't inline a function that builds an object with a destructor.
@@ -344,29 +356,29 @@ __forceinline void flatMultiplyCopy(D3DXMATRIX *out, const D3DXMATRIX &left, con
 	if ((unsigned)(stage_) >= MAX_TEXTURE_STAGES) { \
 		flatDevice()->SetTextureStageState((stage_), (state_), (value_)); \
 		number_of_DX8_calls++; \
-	} else if (DX8Wrapper::TextureStageStates[stage_][state_] != (unsigned)(value_)) { \
+	} else if (DX8WrapperState::TextureStageStates[stage_][state_] != (unsigned)(value_)) { \
 		if (WW3D::Is_Snapshot_Activated()) { \
 			FlatTerrainValueName value_name(0, true); \
 			DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(*(StringClass *)&value_name, \
 				(D3DTEXTURESTAGESTATETYPE)(state_), (value_)); \
 		} \
-		DX8Wrapper::TextureStageStates[stage_][state_] = (value_); \
+		DX8WrapperState::TextureStageStates[stage_][state_] = (value_); \
 		flatDevice()->SetTextureStageState((stage_), (state_), (value_)); \
 		number_of_DX8_calls++; \
-		DX8Wrapper::texture_stage_state_changes++; \
+		DX8WrapperState::texture_stage_state_changes++; \
 	}
 
 #define FLAT_SET_RS(state_, value_) \
-	if (DX8Wrapper::RenderStates[state_] != (unsigned)(value_)) { \
+	if (DX8WrapperState::RenderStates[state_] != (unsigned)(value_)) { \
 		if (WW3D::Is_Snapshot_Activated()) { \
 			FlatTerrainValueName value_name(0, true); \
 			DX8Wrapper::Get_DX8_Render_State_Value_Name(*(StringClass *)&value_name, \
 				(D3DRENDERSTATETYPE)(state_), (value_)); \
 		} \
-		DX8Wrapper::RenderStates[state_] = (value_); \
+		DX8WrapperState::RenderStates[state_] = (value_); \
 		flatDevice()->SetRenderState((state_), (value_)); \
 		number_of_DX8_calls++; \
-		DX8Wrapper::render_state_changes++; \
+		DX8WrapperState::render_state_changes++; \
 	}
 
 // Projects the shroud over the terrain and binds its texture to one stage.

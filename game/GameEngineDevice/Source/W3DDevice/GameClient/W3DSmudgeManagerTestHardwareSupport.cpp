@@ -211,6 +211,8 @@ public:
 		Free_String();
 	}
 	char *m_Buffer;
+
+private:
 	static char m_NullChar;
 	static char *m_EmptyString;
 };
@@ -219,7 +221,6 @@ class ShaderClass
 {
 public:
 	unsigned int ShaderBits;
-	static bool ShaderDirty;
 	static ShaderClass _PresetOpaqueShader;
 
 	ShaderClass(const ShaderClass &other)
@@ -238,6 +239,10 @@ public:
 		ShaderBits &= ~8U;
 		ShaderBits |= ((unsigned int)value << 3);
 	}
+
+protected:
+	friend class DX8Wrapper;
+	static bool ShaderDirty;
 };
 
 struct RenderStateStruct
@@ -280,6 +285,7 @@ extern unsigned number_of_DX8_calls;
 
 class DX8Wrapper
 {
+protected:
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
 	static IDirect3DBaseTexture8 *Textures[8];

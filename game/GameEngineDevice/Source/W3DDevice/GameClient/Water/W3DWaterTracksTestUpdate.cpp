@@ -197,8 +197,8 @@ static __forceinline void drawEditorLine(float x1,float y1,float x2,float y2,flo
  (((Rva007ACBD0DisplayCall*)TheDisplay)->*target.member)(x1,y1,x2,y2,width,color);
 }
 class DX8Wrapper { public: static void Invalidate_Cached_Render_States(); };
-extern "C" char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" char __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define g_rva007A2330Flag __identifier("?ShaderDirty@ShaderClass@@1_NA")
 extern void *ApplicationHWnd;
 static Bool pauseWaves;
 inline __declspec(noinline) WaterTracksObj *WaterTracksRenderSystem::bindTrack(waveType type)
@@ -468,4 +468,4 @@ void TestWaterUpdate(void)
 	}
 }
 
-// One byte at VA 0x012D6DFC, defined in Shadow/Rva007BB060.cpp.
+// One byte at VA 0x012D6DFC, ShaderClass::ShaderDirty (shader.cpp).

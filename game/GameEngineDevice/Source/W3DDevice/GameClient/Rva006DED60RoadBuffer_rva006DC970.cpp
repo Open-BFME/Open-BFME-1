@@ -59,11 +59,11 @@ extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
 class DX8Wrapper
 {
 	friend class Rva006DED60RoadBuffer;
+
+protected:
 	static IDirect3DDevice8 *D3DDevice;
 	static unsigned TextureStageStates[8][32];
 	static unsigned matrix_changes;
-
-protected:
 	static unsigned RenderStates[256];
 	static int ZBias;
 

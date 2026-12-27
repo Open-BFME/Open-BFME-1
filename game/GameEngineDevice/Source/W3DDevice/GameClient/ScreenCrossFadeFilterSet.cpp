@@ -26,8 +26,9 @@ struct DeviceVtable {
 };
 struct Device{DeviceVtable *v;};
 #define ScreenOpaqueShader (ShaderClass::_PresetAlphaShader.Get_Bits())
-// VA 0x012D6DFC: the shader-dirty flag, defined once in Shadow/Rva007BB060.cpp.
-extern bool Rva012D6DFCShaderDirty;
+// VA 0x012D6DFC: ShaderClass::ShaderDirty, defined in shader.cpp.
+extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define Rva012D6DFCShaderDirty __identifier("?ShaderDirty@ShaderClass@@1_NA")
 extern unsigned number_of_DX8_calls;
 #include "dx8wrapper.h"
 #include "ww3d.h"

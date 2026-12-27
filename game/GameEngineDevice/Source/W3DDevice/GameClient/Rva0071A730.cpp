@@ -8,11 +8,26 @@
 #define Matrix4x4 Matrix4
 #include "../../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 #include "winbase_shim.h"
+// Get_String and Free_String are private; only this header is opened up.
 #define private public
-#define protected public
-#include "dx8wrapper.h"
+#include "wwstring.h"
 #undef private
-#undef protected
+#include "dx8wrapper.h"
+// The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::TextureStageStates;
+	using DX8Wrapper::matrix_changes;
+	using DX8Wrapper::render_state;
+	using DX8Wrapper::render_state_changed;
+	using DX8Wrapper::texture_stage_state_changes;
+};
+struct ShaderClassState : public ShaderClass
+{
+	using ShaderClass::ShaderDirty;
+};
+extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
+#define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "d3dx8math.h"
 
 class ShroudFilter;
@@ -25,7 +40,7 @@ class BFMEWaterTrackTextureHandle { public:
 namespace Rva0071A730Detail {
 struct StringClass {
  TCHAR *m_Buffer;
- StringClass(int n, bool temporary, volatile TCHAR &terminator) : m_Buffer(::StringClass::m_EmptyString) {
+ StringClass(int n, bool temporary, volatile TCHAR &terminator) : m_Buffer(::StringClassEmptyString) {
   ((::StringClass*)this)->Get_String(n,temporary);
   m_Buffer[0]=terminator;
  }
@@ -148,16 +163,16 @@ typedef HRESULT (__stdcall *GetMatrix)(IDirect3DDevice8*,DWORD,D3DXMATRIX*);
 typedef HRESULT (__stdcall *SetMatrix)(IDirect3DDevice8*,DWORD,const D3DXMATRIX*);
 typedef HRESULT (__stdcall *SetTSS)(IDirect3DDevice8*,DWORD,DWORD,DWORD);
 __forceinline void setMatrix(unsigned n,const D3DXMATRIX &m) {
- DX8Wrapper::matrix_changes++;
+ DX8WrapperState::matrix_changes++;
  IDirect3DDevice8 *d=DX8Wrapper::_Get_D3D_Device8();
  (*(SetMatrix**)d)[44](d,n,&m); number_of_DX8_calls++;
 }
 #define SETTSS(stage,state,value) \
- if(DX8Wrapper::TextureStageStates[stage][state]!=value) { \
+ if(DX8WrapperState::TextureStageStates[stage][state]!=value) { \
   if(WW3D::Is_Snapshot_Activated()) { Rva0071A730Detail::StringClass name(0,true,StringClass::m_NullChar); DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(name,(D3DTEXTURESTAGESTATETYPE)state,value); } \
-  DX8Wrapper::TextureStageStates[stage][state]=value; \
+  DX8WrapperState::TextureStageStates[stage][state]=value; \
   IDirect3DDevice8 *d=DX8Wrapper::_Get_D3D_Device8(); (*(SetTSS**)d)[67](d,stage,state,value); \
-  number_of_DX8_calls++; DX8Wrapper::texture_stage_state_changes++; \
+  number_of_DX8_calls++; DX8WrapperState::texture_stage_state_changes++; \
  }
 class Rva0071A730 { public:
  void method();
@@ -186,8 +201,8 @@ void Rva0071A730::method() {
  BoxSetTexture(0,*(TextureBaseClass**)&field44.p); BoxSetTexture(1,*(TextureBaseClass**)&field48.p);
  ShaderClass shader=ShaderClass::_PresetMultiplicativeShader; *(unsigned*)&shader=(*(unsigned*)&shader&0xfe9fffff)|0x800000;
  // The local StringClass view preserves the volatile terminator read.
- if(ShaderClass::ShaderDirty || *(unsigned*)&shader!=*(unsigned*)&DX8Wrapper::render_state.shader) {
-  DX8Wrapper::render_state.shader=shader; DX8Wrapper::render_state_changed|=0x8000; Rva0071A730Detail::StringClass str(0,false,StringClass::m_NullChar);
+ if(ShaderClassState::ShaderDirty || *(unsigned*)&shader!=*(unsigned*)&DX8WrapperState::render_state.shader) {
+  DX8WrapperState::render_state.shader=shader; DX8WrapperState::render_state_changed|=0x8000; Rva0071A730Detail::StringClass str(0,false,StringClass::m_NullChar);
  }
  DX8Wrapper::Apply_Render_State_Changes();
  D3DXMATRIX current, inverse, scale, translate, center;

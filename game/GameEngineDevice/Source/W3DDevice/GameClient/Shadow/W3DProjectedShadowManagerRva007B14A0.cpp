@@ -137,11 +137,14 @@ class ShaderClass
 public:
 	unsigned int ShaderBits;
 	ShaderClass(unsigned int bits) : ShaderBits(bits) {}
-	static bool ShaderDirty;
 	static ShaderClass _PresetOpaqueShader;
 	static ShaderClass _PresetAdditiveShader;
 	static ShaderClass _PresetAlphaShader;
 	static ShaderClass _PresetMultiplicativeShader;
+
+protected:
+	friend class DX8Wrapper;
+	static bool ShaderDirty;
 };
 
 // Three further shader words the stencil paths select; nothing names them.
@@ -300,7 +303,7 @@ public:
 		++render_state_changes;
 	}
 
-private:
+protected:
 	static IDirect3DDevice8 *D3DDevice;
 // The three counters/tables below are the protected static members
 // dx8wrapper.h declares (the header's "Protected Member Variables" block), and

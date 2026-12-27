@@ -27,8 +27,9 @@ struct Device{DeviceVtable *v;};
 #define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
-extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define ScreenShaderDirty __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+// ShaderDirty is protected in ShaderClass; this view keeps its link name.
+struct ShaderClassState : public ShaderClass { using ShaderClass::ShaderDirty; };
+#define ScreenShaderDirty ShaderClassState::ShaderDirty
 // Retail keeps ShaderClass::_PresetOpaqueShader (0x012D6E08) beside the screen
 // filter's own shader cache word; the header declares the real identity.
 extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");

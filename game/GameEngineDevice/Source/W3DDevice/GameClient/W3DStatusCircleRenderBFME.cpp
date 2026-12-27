@@ -138,8 +138,8 @@ extern ScriptEngine *TheScriptEngine;
 // retired debt: ??m_needUpdate@W3DStatusCircle@@1_NA@@3_NA replaced with ?m_needUpdate@W3DStatusCircle@@1_NA
 extern "C" bool __identifier("?m_needUpdate@W3DStatusCircle@@1_NA");
 #define g_worldMatrix ((float *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 460))
-extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" unsigned char __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define g_rva007A2330Flag __identifier("?ShaderDirty@ShaderClass@@1_NA")
 extern float g_bfmeDefaultBU;
 
 // Retail 0x01075350 is ?g_rva01075350@@3MB (data_rows.csv,

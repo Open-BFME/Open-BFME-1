@@ -18,12 +18,16 @@
 // inside the class -- so parse the header first, honestly.
 #include "../../../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 #include "wwstring.h"
-#define private public
-#define protected public
 #include "../../../../../Libraries/Source/WWVegas/WW3D2/ww3d.h"
 #include "../../../../../Libraries/Source/WWVegas/WW3D2/dx8wrapper.h"
-#undef protected
-#undef private
+// The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::Pixel_Shader_Constants;
+	using DX8Wrapper::TextureStageStates;
+	using DX8Wrapper::matrix_changes;
+	using DX8Wrapper::texture_stage_state_changes;
+};
 #include <string.h>
 
 class ShroudFilter {};
@@ -182,7 +186,7 @@ struct WaterShaderDevice007A7240 {
 static inline WaterShaderDevice007A7240 *waterDevice() { return (WaterShaderDevice007A7240 *)DX8Wrapper::_Get_D3D_Device8(); }
 static inline void addressState(unsigned stage, unsigned long state, unsigned value) {
     waterDevice()->SetSamplerState(stage,state,value);
-    ++number_of_DX8_calls; ++DX8Wrapper::texture_stage_state_changes;
+    ++number_of_DX8_calls; ++DX8WrapperState::texture_stage_state_changes;
 }
 // DX8Wrapper::Set_DX8_Texture_Stage_State as dx8wrapper.h writes it, snapshot
 // branch included, but calling through the device view: BFME's device puts
@@ -192,18 +196,18 @@ static __forceinline void stageState(unsigned stage, D3DTEXTURESTAGESTATETYPE st
         waterDevice()->SetTextureStageState(stage,state,value); ++number_of_DX8_calls;
         return;
     }
-    if (DX8Wrapper::TextureStageStates[stage][(unsigned int)state]==value) return;
+    if (DX8WrapperState::TextureStageStates[stage][(unsigned int)state]==value) return;
     if (WW3D::Is_Snapshot_Activated()) {
         StringClass value_name(0,true);
         DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(value_name,state,value);
     }
-    DX8Wrapper::TextureStageStates[stage][(unsigned int)state]=value;
+    DX8WrapperState::TextureStageStates[stage][(unsigned int)state]=value;
     waterDevice()->SetTextureStageState(stage,state,value); ++number_of_DX8_calls;
-    ++DX8Wrapper::texture_stage_state_changes;
+    ++DX8WrapperState::texture_stage_state_changes;
 }
 static __forceinline void pixelConstant(int reg,const void *data) {
-    if(memcmp(data,&DX8Wrapper::Pixel_Shader_Constants[reg],16)==0) return;
-    memcpy(&DX8Wrapper::Pixel_Shader_Constants[reg],data,16);
+    if(memcmp(data,&DX8WrapperState::Pixel_Shader_Constants[reg],16)==0) return;
+    memcpy(&DX8WrapperState::Pixel_Shader_Constants[reg],data,16);
     waterDevice()->SetPixelShaderConstant(reg,data,1); ++number_of_DX8_calls;
 }
 class WaterShader007A7240 { public: void setup(char *settings); };
@@ -246,7 +250,7 @@ void WaterShader007A7240::setup(char *settings) {
         WaterMatrix007A7240 destMatrix=inv*scale;
         D3DXMatrixTranslation((D3DXMATRIX *)&scale,*(float *)(settings+0x5c),*(float *)(settings+0x5c),0);
         destMatrix=destMatrix*scale;
-        ++DX8Wrapper::matrix_changes;
+        ++DX8WrapperState::matrix_changes;
         waterDevice()->SetTransform(18,&destMatrix); ++number_of_DX8_calls;
     } else {
         stageState(1,(D3DTEXTURESTAGESTATETYPE)1,1);

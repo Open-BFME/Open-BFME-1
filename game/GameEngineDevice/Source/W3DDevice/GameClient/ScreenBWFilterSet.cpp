@@ -98,8 +98,9 @@ struct BfmeDevice
 #define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
-extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define ScreenShaderDirty __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+// ShaderDirty is protected in ShaderClass; this view keeps its link name.
+struct ShaderClassState : public ShaderClass { using ShaderClass::ShaderDirty; };
+#define ScreenShaderDirty ShaderClassState::ShaderDirty
 extern "C" unsigned int __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
 #define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
 extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
@@ -120,7 +121,7 @@ public:
 		unsigned long, unsigned int);
 	static BfmeDevice *_Get_D3D_Device8()
 	{
-		return D3DDevice;
+		return ScreenDevice;
 	}
 
 	static __forceinline void Set_DX8_Render_State(unsigned long state,
@@ -151,8 +152,7 @@ public:
 		++number_of_DX8_calls;
 	}
 
-private:
-	static BfmeDevice *D3DDevice;
+protected:
 	static Vector4 Pixel_Shader_Constants[8];
 };
 

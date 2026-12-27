@@ -50,8 +50,8 @@ void *Rva004581C0Address::address()
 
 // mov byte ptr [<address>],<imm8> / ret -- a fixed byte written to a .data
 // global with no arguments at all.  Two members write the same global.
-extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define g_Va012D6DFC __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" unsigned char __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define g_Va012D6DFC __identifier("?ShaderDirty@ShaderClass@@1_NA")
 unsigned char g_Va012EF1DC = 0;		// retail 0x012EF1DC
 // Retail 0x012F13FC: use the existing data owner; retain the local pointee view.
 extern bool g_bfmeDirtyCU;

@@ -171,8 +171,8 @@ extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");		
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 #define g_worldMatrix ((Real *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 460))
 extern unsigned short Rva0134112CIndexBaseOffset;// 0x0134112C, the cached index offset
-extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");					// 0x012D6DFC
-#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");					// 0x012D6DFC
+#define g_rva007A2330Flag __identifier("?ShaderDirty@ShaderClass@@1_NA")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/shader.h
 class ShaderClass

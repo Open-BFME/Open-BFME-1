@@ -24,31 +24,44 @@ public:
 class ShaderClass
 {
 public:
-	static bool ShaderDirty;
 	static void Invalidate() { ShaderDirty = true; }
+
+protected:
+	static bool ShaderDirty;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/dx8wrapper.h
 class DX8Wrapper
 {
 public:
-	static bool FogEnable;
-	static unsigned FogColor;
 	static void Set_DX8_Render_State(unsigned long state, unsigned value);
 	static void Set_DX8_ZBias(int zbias);
 	static void Clear(bool clear_color, bool clear_z, bool clear_stencil,
 		const Vector3 &color, float dest_alpha = 0.0f, float z = 1.0f,
 		unsigned stencil = 0);
 	static unsigned Convert_Color(const Vector3 &color, float alpha);
+
+protected:
+	static bool FogEnable;
+	static unsigned long FogColor;
+};
+
+// FogEnable and FogColor are protected in DX8Wrapper; this view keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::FogEnable;
+	using DX8Wrapper::FogColor;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/ww3d.h
 class WW3D
 {
 public:
-	static bool IsTexturingEnabled;
 	static bool Is_Texturing_Enabled() { return IsTexturingEnabled; }
 	static void Enable_Texturing(bool b);
+
+private:
+	static bool IsTexturingEnabled;
 };
 
 __forceinline unsigned DX8Wrapper::Convert_Color(const Vector3 &color, float alpha)
@@ -108,8 +121,8 @@ not_changed:
 
 __forceinline void Set_Fog(bool enable, const Vector3 &color, float start, float end)
 {
-	DX8Wrapper::FogEnable = enable;
-	DX8Wrapper::FogColor = DX8Wrapper::Convert_Color(color, 0.0f);
+	DX8WrapperState::FogEnable = enable;
+	DX8WrapperState::FogColor = DX8Wrapper::Convert_Color(color, 0.0f);
 	ShaderClass::Invalidate();
 	DX8Wrapper::Set_DX8_Render_State(36, *(unsigned *)(&start));
 	DX8Wrapper::Set_DX8_Render_State(37, *(unsigned *)(&end));

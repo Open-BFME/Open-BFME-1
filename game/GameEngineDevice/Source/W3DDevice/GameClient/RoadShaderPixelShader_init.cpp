@@ -6,12 +6,23 @@
 // stlport
 #define __PLACEMENT_VEC_NEW_INLINE
 #define Matrix4x4 Matrix4
+// Get_String and Free_String are private; only this header is opened up.
 #define private public
-#define protected public
-#include "../../../../Libraries/Source/WWVegas/WWLib/wwstring.h"
-#include "dx8wrapper.h"
+#include "wwstring.h"
 #undef private
-#undef protected
+#include "dx8wrapper.h"
+// The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
+struct DX8WrapperState : public DX8Wrapper
+{
+	using DX8Wrapper::Pixel_Shader_Constants;
+	using DX8Wrapper::RenderStates;
+	using DX8Wrapper::TextureStageStates;
+	using DX8Wrapper::matrix_changes;
+	using DX8Wrapper::render_state_changes;
+	using DX8Wrapper::texture_stage_state_changes;
+};
+extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
+#define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "d3dx8math.h"
 class BFMETextureRelease { public: void Release_Ref(); };
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
@@ -41,7 +52,7 @@ class BFMEValueName
 
 public:
 	__forceinline BFMEValueName(int initial_len, bool hint_temporary)
-		: m_Buffer(StringClass::m_EmptyString)
+		: m_Buffer(StringClassEmptyString)
 	{
 		((StringClass *)this)->Get_String(initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
@@ -59,7 +70,7 @@ class BFMEValueNameLate
 
 public:
 	BFMEValueNameLate(int initial_len, bool hint_temporary)
-		: m_Buffer(StringClass::m_EmptyString)
+		: m_Buffer(StringClassEmptyString)
 	{
 		((StringClass *)this)->Get_String(initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
@@ -83,7 +94,7 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 		(*(BFMESetTSSFn **)tss_raw_)[BFME_SET_TSS_SLOT](tss_raw_,                            \
 			(stage_), (state_), (value_));                                                   \
 		number_of_DX8_calls++;                                                               \
-	} else if (DX8Wrapper::TextureStageStates[stage_][state_] != (unsigned)(value_)) {       \
+	} else if (DX8WrapperState::TextureStageStates[stage_][state_] != (unsigned)(value_)) {       \
 		if (WW3D::Is_Snapshot_Activated()) {                                                 \
 			BFMEValueName value_name(0, true);                                               \
 			DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(*(StringClass *)&value_name, \
@@ -92,12 +103,12 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 				(stage_), DX8Wrapper::Get_DX8_Texture_Stage_State_Name(                    \
 					(D3DTEXTURESTAGESTATETYPE)(state_)), value_name));                         \
 		}                                                                                    \
-		DX8Wrapper::TextureStageStates[stage_][state_] = (value_);                           \
+		DX8WrapperState::TextureStageStates[stage_][state_] = (value_);                           \
 		IDirect3DDevice8 *tss_device_ = DX8Wrapper::_Get_D3D_Device8();                      \
 		(*(BFMESetTSSFn **)tss_device_)[BFME_SET_TSS_SLOT](tss_device_,                      \
 			(stage_), (state_), (value_));                                                   \
 		number_of_DX8_calls++;                                                               \
-		DX8Wrapper::texture_stage_state_changes++;                                           \
+		DX8WrapperState::texture_stage_state_changes++;                                           \
 	}
 
 #define BFME_SET_TSS_LATE(stage_, state_, value_)                                            \
@@ -106,7 +117,7 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 		(*(BFMESetTSSFn **)tss_raw_)[BFME_SET_TSS_SLOT](tss_raw_,                             \
 			(stage_), (state_), (value_));                                                    \
 		number_of_DX8_calls++;                                                               \
-	} else if (DX8Wrapper::TextureStageStates[stage_][state_] != (unsigned)(value_)) {      \
+	} else if (DX8WrapperState::TextureStageStates[stage_][state_] != (unsigned)(value_)) {      \
 		if (WW3D::Is_Snapshot_Activated()) {                                                 \
 			BFMEValueNameLate value_name(0, true);                                            \
 			DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(*(StringClass *)&value_name,    \
@@ -115,26 +126,26 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 				(stage_), DX8Wrapper::Get_DX8_Texture_Stage_State_Name(                          \
 					(D3DTEXTURESTAGESTATETYPE)(state_)), value_name));                             \
 		}                                                                                    \
-		DX8Wrapper::TextureStageStates[stage_][state_] = (value_);                            \
+		DX8WrapperState::TextureStageStates[stage_][state_] = (value_);                            \
 		IDirect3DDevice8 *tss_device_ = DX8Wrapper::_Get_D3D_Device8();                      \
 		(*(BFMESetTSSFn **)tss_device_)[BFME_SET_TSS_SLOT](tss_device_,                      \
 			(stage_), (state_), (value_));                                                    \
 		number_of_DX8_calls++;                                                               \
-		DX8Wrapper::texture_stage_state_changes++;                                           \
+		DX8WrapperState::texture_stage_state_changes++;                                           \
 	}
 
 #define BFME_SET_RS(state_, value_)                                                          \
-	if (DX8Wrapper::RenderStates[state_] != (unsigned)(value_)) {                            \
+	if (DX8WrapperState::RenderStates[state_] != (unsigned)(value_)) {                            \
 		if (WW3D::Is_Snapshot_Activated()) {                                                 \
 			StringClass value_name(0, true);                                                 \
 			DX8Wrapper::Get_DX8_Render_State_Value_Name(value_name,                          \
 				(D3DRENDERSTATETYPE)(state_), (value_));                                     \
 		}                                                                                    \
-		DX8Wrapper::RenderStates[state_] = (value_);                                         \
+		DX8WrapperState::RenderStates[state_] = (value_);                                         \
 		IDirect3DDevice8 *rs_device_ = DX8Wrapper::_Get_D3D_Device8();                       \
 		(*(BFMESetRSFn **)rs_device_)[BFME_SET_RS_SLOT](rs_device_, (state_), (value_));     \
 		number_of_DX8_calls++;                                                               \
-		DX8Wrapper::render_state_changes++;                                                  \
+		DX8WrapperState::render_state_changes++;                                                  \
 	}
 
 class TextureObject
@@ -214,7 +225,7 @@ extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 		(*(BFMESetTSSFn **)samp_device_)[BFME_SET_SAMP_SLOT](samp_device_,                    \
 			(stage_), (type_), (value_));                                                     \
 		number_of_DX8_calls++;                                                                \
-		DX8Wrapper::texture_stage_state_changes++;                                            \
+		DX8WrapperState::texture_stage_state_changes++;                                            \
 	}
 
 // BFME hoisted the per-stage min/mag/mip filter selection (TheGlobalData's
@@ -304,7 +315,7 @@ class FlatTerrainValueNameRva007C5690
 
 public:
 	__forceinline FlatTerrainValueNameRva007C5690(int initial_len, bool hint_temporary)
-		: m_Buffer(StringClass::m_EmptyString)
+		: m_Buffer(StringClassEmptyString)
 	{
 		((StringClass *)this)->Get_String(initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
@@ -317,7 +328,7 @@ public:
 };
 __forceinline void bfmeFlatSetTransform(D3DTRANSFORMSTATETYPE type, const Matrix4x4 &m)
 {
-    DX8Wrapper::matrix_changes++;
+    DX8WrapperState::matrix_changes++;
     DX8Wrapper::_Get_D3D_Device8()->SetTransform(type, (const D3DMATRIX *)&m);
     number_of_DX8_calls++;
 }
@@ -361,9 +372,9 @@ static __forceinline void bfmeSetPixelShaderConstant(int reg, const void *data, 
 {
     int memsize = sizeof(Vector4) * count;
     // may be incorrect if shaders are created and destroyed dynamically
-    if (memcmp(data, &DX8Wrapper::Pixel_Shader_Constants[reg], memsize) == 0)
+    if (memcmp(data, &DX8WrapperState::Pixel_Shader_Constants[reg], memsize) == 0)
         return;
-    memcpy(&DX8Wrapper::Pixel_Shader_Constants[reg], data, memsize);
+    memcpy(&DX8WrapperState::Pixel_Shader_Constants[reg], data, memsize);
     IDirect3DDevice8 *device = DX8Wrapper::_Get_D3D_Device8();
     typedef HRESULT (__stdcall *SetFn)(IDirect3DDevice8 *, unsigned, const void *, unsigned);
     (*(SetFn **)device)[109](device, reg, data, count);

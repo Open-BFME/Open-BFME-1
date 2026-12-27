@@ -66,7 +66,7 @@ public:
     using DX8Wrapper::render_state;
     using DX8Wrapper::render_state_changed;
 };
-bool Rva012D6DFCShaderDirty = 1;
+struct Rva007BB060ShaderState : public ShaderClass { using ShaderClass::ShaderDirty; };
 // 0x012D6E08 is ShaderClass::_PresetOpaqueShader; shader.h declares the identity.
 
 
@@ -95,7 +95,7 @@ void Rva007BB060()
     Rva007BB060DX8State::render_state.material = material;
     Rva007BB060DX8State::render_state_changed |= 0x4000;
     if (material) material->Release_Ref();
-    if (Rva012D6DFCShaderDirty || ShaderClass::_PresetOpaqueShader.Get_Bits() != *(unsigned int *)&Rva007BB060DX8State::render_state.shader) {
+    if (Rva007BB060ShaderState::ShaderDirty || ShaderClass::_PresetOpaqueShader.Get_Bits() != *(unsigned int *)&Rva007BB060DX8State::render_state.shader) {
         *(unsigned int *)&Rva007BB060DX8State::render_state.shader = ShaderClass::_PresetOpaqueShader.Get_Bits();
         Rva007BB060DX8State::render_state_changed |= 0x8000;
         StringClass text;

@@ -208,10 +208,12 @@ extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define Rva0133F49CChanged __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern ShaderClass Rva012BB14CShader, Rva012BB150Shader;
-extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
-#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define g_rva007A2330Flag __identifier("?ShaderDirty@ShaderClass@@1_NA")
 class DX8Wrapper {
   friend class W3DTreeBuffer;
+
+protected:
   static IDirect3DDevice8 *D3DDevice;
   static Vector4 Vertex_Shader_Constants[256], Pixel_Shader_Constants[8];
   static unsigned TextureStageStates[8][32];

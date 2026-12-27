@@ -150,9 +150,10 @@ struct BfmeCallsTDB
 	void (__stdcall *m_bfmeRunTDB)(BfmeObjTDB *o, int f);
 };
 
-// Retail 0x00904BA0 is matched as bfmeApplyBQ; 0x012D6DFC is matched as Rva012D6DFCShaderDirty.
+// Retail 0x00904BA0 is matched as bfmeApplyBQ; 0x012D6DFC is ShaderClass::ShaderDirty.
 extern unsigned int number_of_DX8_calls;
-extern bool Rva012D6DFCShaderDirty;
+extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");
+#define Rva012D6DFCShaderDirty __identifier("?ShaderDirty@ShaderClass@@1_NA")
 
 void bfmeApplyBQ(void);
 
