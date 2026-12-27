@@ -666,7 +666,8 @@ class LuaScriptEngine; extern LuaScriptEngine *TheLuaScriptEngine;
 class ScriptEngine; extern ScriptEngine *TheScriptEngine;
 class VictoryConditionsInterface; extern VictoryConditionsInterface *TheVictoryConditions;
 class GameLogic; extern GameLogic *TheGameLogic;
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 class LargeGroupAudio; extern LargeGroupAudio *TheLargeGroupAudio;
 class Display; extern Display *TheDisplay;
 class GameClient; extern GameClient *TheGameClient;

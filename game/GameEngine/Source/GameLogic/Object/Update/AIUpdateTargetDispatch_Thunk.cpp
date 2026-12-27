@@ -41,7 +41,8 @@ public:
 	void attackTarget(Thing *target, int maxShotsToFire, int commandSource);
 };
 
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 
 // Retail's global at 0x012F0898 is EA's `GameLogic *TheGameLogic`, defined once
 // in game/GameEngine/Source/GameLogic/System/GameLogic.cpp.  This TU keeps its

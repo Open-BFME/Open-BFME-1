@@ -70,8 +70,8 @@ extern Registry008C3F10 *g_registry01337814;
 class BfmeStrVKI { public: BfmeStringData3AF0 *m_data; };
 extern BfmeStrVKI g_String012D5140;
 extern int g_bfme1017H;
-extern "C" int __identifier("?g_bfmeCount1233@@3HA");
-#define g_stack01338748 __identifier("?g_bfmeCount1233@@3HA")
+extern "C" int __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A");
+#define g_stack01338748 __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")
 
 class Rva00894A60SizedDeleting { public: virtual ~Rva00894A60SizedDeleting(); };
 class Rva00894350SizedDeleting { public: virtual ~Rva00894350SizedDeleting(); };

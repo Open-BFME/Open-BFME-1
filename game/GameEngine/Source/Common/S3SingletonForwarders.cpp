@@ -97,7 +97,8 @@ public:
 	void bfmeForward(void);					// retail 0x00014538
 };
 
-extern Gen_00C6FE70Target TheBfmeObject_00C6FE70;		// 0x12f08a0
+extern "C" Gen_00C6FE70Target __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define TheBfmeObject_00C6FE70 __identifier("?g012F08A0@@3URva0038C1E0@@A")		// 0x12f08a0
 class Gen_00C6FEF0Target
 {
 public:
@@ -564,7 +565,8 @@ public:
 	void bfmeForward(void);					// retail 0x0081D040
 };
 
-extern Gen_00C70C70Target TheBfmeObject_00C70C70;		// 0x130b19c
+extern "C" Gen_00C70C70Target __identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A");
+#define TheBfmeObject_00C70C70 __identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")		// 0x130b19c
 class Gen_00C70C80Target
 {
 public:

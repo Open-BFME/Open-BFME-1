@@ -26610,5 +26610,25 @@
   "after_sha256": "c516be1aa6c48d8ed994cb97c550e41ff2fbc2404d131bb1f65b99678175dab1",
   "evidence": "targets/game/reverse/identity_evidence/011098b0-button-state-names.md",
   "reason": "g_Va011098B0 was an address-derived stand-in that nothing defined. _bfmeTabEAC is the byte-verified data row that owns VA 0x011098B0, so the reader now links to it. Retail does not name the table."
+ },
+ {
+  "old_path": "targets/game/reverse/data_rows.csv",
+  "new_path": "targets/game/reverse/data_rows.csv",
+  "old_name": "g_bfmeVideoTableBegin",
+  "new_name": "Rva0130B19CVideoTable",
+  "before_sha256": "26664e3c94d7a6e19c7d90a332fa17ea871e1920bf85d2f124d93f7d353b7ad7",
+  "after_sha256": "7922f7c35cbbb37fdb0d840b3b1214cdec9e8687d417eee70240d3f754af5009",
+  "evidence": "targets/game/reverse/identity_evidence/012f08a0-whole-object-storage.md",
+  "reason": "Not a rename. The begin-pointer row owned 4 of the 12 bytes of the video vector at VA 0x0130B19C; the row of the whole vector, under its already recorded name, replaces it."
+ },
+ {
+  "old_path": "targets/game/reverse/data_rows.csv",
+  "new_path": "targets/game/reverse/data_rows.csv",
+  "old_name": "g_bfmeCount1233",
+  "new_name": "Rva008AE770TheStack",
+  "before_sha256": "e023888f83c9745539ed04716a3f8f5b57014ff209226dbf3782c97661852422",
+  "after_sha256": "fd741e3e69fdb58129fcf9b0f73a5d62dd11fef268df59bfdef7f2127728de11",
+  "evidence": "targets/game/reverse/identity_evidence/012f08a0-whole-object-storage.md",
+  "reason": "Not a rename. The depth row owned 4 of the 88 bytes of the Apt script stack at VA 0x01338748; the row of the whole stack, under its already recorded name, replaces it."
  }
 ]

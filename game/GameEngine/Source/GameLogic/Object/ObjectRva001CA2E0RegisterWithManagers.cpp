@@ -110,7 +110,8 @@ extern PartitionManager *ThePartitionManager;
 extern CollisionManager *TheCollisionManager;
 extern LuaScriptEngine *TheLuaScriptEngine;
 extern AI *TheAI;
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 
 // ?rva001CA2E0@Object@@QAEXXZ
 void Object::rva001CA2E0()

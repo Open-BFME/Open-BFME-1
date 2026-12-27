@@ -53,8 +53,8 @@ struct Rva008A1940Interpreter
 	Rva008A15F0Stack primary;
 };
 // VA 0x01338748 is the script stack that Rva00C6DCC0StaticInit.cpp defines.
-#pragma comment(linker, "/alternatename:?Rva01338748State@@3URva008A1940Interpreter@@A=?Rva008AE770TheStack@@3URva008AE770Stack@@A")
-extern Rva008A1940Interpreter Rva01338748State;
+extern "C" Rva008A1940Interpreter __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A");
+#define Rva01338748State __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")
 
 struct Rva008A1940Holder
 {

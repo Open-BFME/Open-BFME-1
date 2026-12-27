@@ -240,8 +240,8 @@ class Gen_00602DB0
 public:
 	Bool bfmeStoreXK(AsciiStringXK label, Int unused);
 };
-extern "C" bool __identifier("?g_aiTargetDispatchSuppressed@@3_NA");
-#define Rva012F08A0 __identifier("?g_aiTargetDispatchSuppressed@@3_NA")
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define Rva012F08A0 __identifier("?g012F08A0@@3URva0038C1E0@@A")
 
 class W3DTerrainVisual
 {

@@ -303,7 +303,8 @@ static __forceinline Rva00730590GlobalData *localWritableGlobalData()
 {
 	return (Rva00730590GlobalData *)TheWritableGlobalData;
 }
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 
 class Rva00730590
 {

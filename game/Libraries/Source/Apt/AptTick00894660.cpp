@@ -21,8 +21,8 @@ extern struct BfmePickWorld1284 *g_bfmeHolderBU;
 extern int g_rva00891FA0Ready;
 extern int g_rva00891FA0Value;
 extern unsigned char g_rva0133780C;
-extern "C" int __identifier("?g_bfmeCount1233@@3HA");
-#define g_stack01338748 __identifier("?g_bfmeCount1233@@3HA")
+extern "C" int __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A");
+#define g_stack01338748 __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")
 class BfmeTracker4310 { public: void rva00896710(); };
 extern BfmeTracker4310 *g_bfmeTracker4310;
 struct Rva00899560Pool;

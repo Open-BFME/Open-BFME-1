@@ -59,8 +59,9 @@ enum INILoadType
 	INI_LOAD_INVALID = 0,
 	INI_LOAD_OVERWRITE = 1
 };
-extern Video *g_bfmeVideoTableBegin; // retail 0x0130B19C
-extern Video *g_bfmeVideoTableEnd;   // retail 0x0130B1A0
+extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[];
+#define g_bfmeVideoTableBegin (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[0])
+#define g_bfmeVideoTableEnd (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[1]) // retail 0x0130B1A0
 
 // sizeof(INI) is 0x848: the two locals sit at [esp+0x20] and [esp+0x868].
 // The third load argument is the parse callback; the second is a flag the

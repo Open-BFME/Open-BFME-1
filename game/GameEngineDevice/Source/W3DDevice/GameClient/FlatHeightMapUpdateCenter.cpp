@@ -22,7 +22,8 @@ public:
 struct Rva006D2A00State { int value; unsigned char changed; char pad5[3]; };
 struct Rva006D2A00Map { char pad[0x120e8]; int field_120e8,field_120ec; };
 struct Rva006D2A00Global { char pad[0xecc]; int field_ecc; };
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 // Retail 0x012ED5C8: use the existing data owner; retain the local pointee view.
 extern class GlobalData *TheWritableGlobalData;
 #define Rva00EF08A0 g_aiTargetDispatchSuppressed

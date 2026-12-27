@@ -14,8 +14,11 @@ private:
 	void releaseBuffer();
 };
 
-extern bool g_aiTargetDispatchSuppressed;
-extern StringBase<char> g_012F08A8;
+// VA 0x012F08A0 is one 0x98-byte object (Rva00C6B240AiSuppressInit.cpp): the
+// flag at +0x00 and this string handle at +0x08.
+extern "C" char __identifier("?g012F08A0@@3URva0038C1E0@@A")[];
+#define g_aiTargetDispatchSuppressed (*(bool *)__identifier("?g012F08A0@@3URva0038C1E0@@A"))
+#define g_012F08A8 (*(StringBase<char> *)(__identifier("?g012F08A0@@3URva0038C1E0@@A") + 8))
 
 // Local view of the two bytes this body writes; the canonical global at
 // 0x012ED5C8 is defined once by game/GameEngine/Source/Common/GlobalData.cpp

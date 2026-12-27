@@ -71,7 +71,9 @@ void Rva006D2130Elem::rva0072EAA0()
 	}
 }
 
-bool g_aiTargetDispatchSuppressed = false;
+// First byte of the 0x98-byte state object Rva00C6B240AiSuppressInit.cpp defines.
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 
 class Rva006D2130
 {

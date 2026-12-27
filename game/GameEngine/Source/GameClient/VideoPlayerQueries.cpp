@@ -34,8 +34,9 @@ inline int compareVideoNames(const AsciiString &left, const AsciiString &right)
 }
 
 // Both retail queries read the same 28-byte table at VA0130B19C/0130B1A0.
-extern Video *g_bfmeVideoTableBegin;
-extern Video *g_bfmeVideoTableEnd;
+extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[];
+#define g_bfmeVideoTableBegin (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[0])
+#define g_bfmeVideoTableEnd (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[1])
 
 class VideoPlayer
 {

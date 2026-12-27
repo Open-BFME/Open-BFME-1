@@ -8,7 +8,8 @@ class AptValue { public: int toInteger() const; };
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack;
 extern Rva008AE770Stack Rva008AE770TheStack;
-int g_bfmeCount1233 = 0;		// 0x01338748
+extern "C" int __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A");	// 0x01338748: the depth is the first word
+#define g_bfmeCount1233 __identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")
 struct Rva008B6D70Obj {
 	char m_pad0[0x20];
 	int m_rect[8];

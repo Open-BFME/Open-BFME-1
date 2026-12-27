@@ -150,7 +150,8 @@ public:
 
 #pragma comment(linker, "/alternatename:??0AICommandParmsStorage@@QAE@ABUAICommandParms@@@Z=?j_00019e2a@@YAXXZ")
 
-extern bool g_aiTargetDispatchSuppressed;
+extern "C" bool __identifier("?g012F08A0@@3URva0038C1E0@@A");
+#define g_aiTargetDispatchSuppressed __identifier("?g012F08A0@@3URva0038C1E0@@A")
 extern void j_00006dcf();
 extern void j_000359bd();
 extern void j_0002308d();

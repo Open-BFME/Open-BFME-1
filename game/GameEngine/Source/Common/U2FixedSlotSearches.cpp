@@ -26,8 +26,9 @@
 // Identity is not recovered; every name is derived from an address.
 
 #include "../../Include/GameClient/Video.h"
-extern Video *g_bfmeVideoTableBegin;
-extern Video *g_bfmeVideoTableEnd;
+extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[];
+#define g_bfmeVideoTableBegin (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[0])
+#define g_bfmeVideoTableEnd (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[1])
 
 int Rva0081C5C0Count()
 {
