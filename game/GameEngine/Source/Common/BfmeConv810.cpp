@@ -1,12 +1,13 @@
 // The two EGA/EGB refresh helpers are reached through the five-byte ILT
 // thunk 0x00048C61 (?j_00048c61@@YAXXZ in game/gen_small/thunks_035.cpp),
-// the only name the ledger defines at that address, and the hashtable probe
+// and the hashtable probe
 // through the ILT thunk 0x00038E4C (?j_00038e4c@@YAXXZ in thunks_027.cpp).
-// Each declaration carries no C++ name: __identifier spells the retail symbol
+// Each declaration carries no C++ name: __identifier spells the matched body
+// behind the thunk
 // and the call sites load ecx themselves, which is all a no-argument thiscall
 // needs.
-extern "C" void *__identifier("?j_00048c61@@YAXXZ")();
-extern "C" void *__identifier("?j_00038e4c@@YAXXZ")();
+extern "C" void *__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")();
+extern "C" void *__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva004246F0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva004246F0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva004246F0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva004246F0Value@@@1@ABVAsciiString@@@Z")();
 
 struct BfmeThingEGA;
 
@@ -30,7 +31,7 @@ void *__stdcall bfmeGoEGAa(void *a, BfmeThingEGA *b)
 	BfmeSubEGA *s = b->m_bfmeS;
 	if (s)
 	{
-		b = (BfmeThingEGA *)__identifier("?j_00048c61@@YAXXZ")();
+		b = (BfmeThingEGA *)__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")();
 		return b->m_bfmeX;
 	}
 	return b->m_bfmeY;
@@ -57,7 +58,7 @@ void *__stdcall bfmeGoEGAb(void *a, BfmeThingEGB *b)
 	BfmeSubEGB *s = b->m_bfmeS;
 	if (s)
 	{
-		b = (BfmeThingEGB *)__identifier("?j_00048c61@@YAXXZ")();
+		b = (BfmeThingEGB *)__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")();
 		return b->m_bfmeX;
 	}
 	return b->m_bfmeY;
@@ -87,7 +88,7 @@ int BfmeThingEGCa::bfmeGoEGCa(void *a)
 		void *(*thunk)();
 		BfmeResEGC *(BfmeSubEGCa::*find)(void *);
 	} findCall;
-	findCall.thunk = (void *(*)())&__identifier("?j_00038e4c@@YAXXZ");
+	findCall.thunk = (void *(*)())&__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva004246F0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva004246F0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva004246F0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva004246F0Value@@@1@ABVAsciiString@@@Z");
 	BfmeResEGC *r = (m_bfmeSub.*findCall.find)(a);
 	if (!r)
 		return -1;

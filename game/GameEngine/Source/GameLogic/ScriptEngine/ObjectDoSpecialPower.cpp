@@ -73,7 +73,7 @@ extern SpecialPowerStore *TheSpecialPowerStore;
 
 // Retail calls ILT 0x00020F04, which jumps to the lookup at 0x000BA930.
 // Preserve that route instead of selecting an unrelated inline COMDAT copy.
-extern void j_00020f04();
+extern "C" void __identifier("?findSpecialPowerTemplate@SpecialPowerStore@@QAEPBVSpecialPowerTemplate@@VAsciiString@@@Z")() throw(...);
 
 #define TheAudioClientUpdate ((void *)TheAudio)
 
@@ -92,7 +92,7 @@ int ObjectDoSpecialPower(lua_State *state)
 	{
 		typedef const SpecialPowerTemplate *(SpecialPowerStore::*Function)(AsciiString);
 		union { void (*raw)(void); Function member; } fn;
-		fn.raw = j_00020f04;
+		fn.raw = __identifier("?findSpecialPowerTemplate@SpecialPowerStore@@QAEPBVSpecialPowerTemplate@@VAsciiString@@@Z");
 		power = (TheSpecialPowerStore->*fn.member)(lua_tostring(state, 2));
 	}
 	if (!power)

@@ -2,7 +2,7 @@
 
 // Retail's call goes through the ILT thunk at 0x00008E68, whose ledger row is
 // ?j_00008e68@@YAXXZ (game/gen_small/thunks_003.cpp).
-extern void j_00008e68();
+extern "C" void __identifier("?testSetAndClear@?$BitFlags@$0FG@@@QBE_NABV1@0@Z")() throw(...);
 
 struct BfmePartBMC492
 {
@@ -44,5 +44,5 @@ __forceinline R call2(void (*p)(), void *self, A a, B b)
 bool PartitionFilterRejectByObjectStatus::Allow(const Object &object) const
 {
 	BfmeOwnerBMC492 *owner = (BfmeOwnerBMC492 *)&object;
-	return !call2<unsigned char>(j_00008e68, &owner->m_bfmeSub, &m_bfmeA, &m_bfmeB);
+	return !call2<unsigned char>(__identifier("?testSetAndClear@?$BitFlags@$0FG@@@QBE_NABV1@0@Z"), &owner->m_bfmeSub, &m_bfmeA, &m_bfmeB);
 }

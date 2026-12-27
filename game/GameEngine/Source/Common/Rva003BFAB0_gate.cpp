@@ -51,7 +51,7 @@ private:
 // ?j_0000a754@@YAXXZ (symbols.csv pins ?finish@Rva003BFAB0@@QAEXXZ there and
 // nothing defines it), through a raw pointer bridge that keeps the thiscall
 // shape.
-void j_0000a754();
+extern "C" void __identifier("?finish@Rva003BEED0@@QAEXXZ")() throw(...);
 
 // ?run@Rva003BFAB0@@QAEX_N@Z
 void Rva003BFAB0::run( bool flag )
@@ -70,7 +70,7 @@ void Rva003BFAB0::run( bool flag )
 	{
 		((Glo012F1024Type *)TheLivingWorldCampaignManager)->step();
 		union { void (*raw)( void ); void (Rva003BFAB0::*typed)( void ); } finish;
-		finish.raw = &j_0000a754;
+		finish.raw = &__identifier("?finish@Rva003BEED0@@QAEXXZ");
 		(this->*finish.typed)();
 	}
 }

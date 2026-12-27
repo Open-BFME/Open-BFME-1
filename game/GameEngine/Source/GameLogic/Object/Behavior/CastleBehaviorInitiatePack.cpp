@@ -59,13 +59,13 @@ public:
 	void bfmeInit962(int);
 };
 
-extern void j_00010820();
-extern void j_000279f8();
-extern void j_0002191d();
-extern void j_00026094();
-extern void j_00047c58();
-extern void j_000022bb();
-extern void j_0003a17a();
+extern "C" void __identifier("?playEvaEventsForCastlePacking@CastleBehavior@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00375650@CastleBehavior@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?notifyModelConditionChanged@Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00371ee0@CastleBehavior@@QAEXW4ObjectStatusTypes@@_N@Z")() throw(...);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHI@_STL@@@2@@Z")() throw(...);
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+extern "C" void bfmeRetailCritterDesyncLog() throw(...);
 
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
@@ -140,7 +140,7 @@ struct Rva00376C70Tree
 	{
 		if (m_size)
 		{
-			call00376C70(j_00047c58, this, m_header->parent);
+			call00376C70(__identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHI@_STL@@@2@@Z"), this, m_header->parent);
 			m_header->left = m_header;
 			m_header->parent = 0;
 			m_header->right = m_header;
@@ -162,9 +162,9 @@ void CastleBehavior::initiatePack()
 	Object *object = field00376C70<Object *>(this, 8);
 	if (!object)
 		return;
-	call00376C70<void>(j_00010820, this);
+	call00376C70<void>(__identifier("?playEvaEventsForCastlePacking@CastleBehavior@@QAEXXZ"), this);
 	field00376C70<int>(this, 0x9c) = 5;
-	call00376C70(j_000279f8, this, object);
+	call00376C70(__identifier("?rva00375650@CastleBehavior@@QAEXPAVObject@@@Z"), this, object);
 	int delay = (int)(data->m_wait28 * 30.0f);
 	for (_STL::vector<ObjectID>::iterator it = field00376C70<_STL::vector<ObjectID> >(this, 0xb8).begin(); it != field00376C70<_STL::vector<ObjectID> >(this, 0xb8).end(); ++it)
 	{
@@ -187,19 +187,19 @@ void CastleBehavior::initiatePack()
 	if (object->m_modelConditionFlags.test(207))
 	{
 		object->m_modelConditionFlags.reset(207);
-		call00376C70<void>(j_0002191d, object);
+		call00376C70<void>(__identifier("?notifyModelConditionChanged@Object@@QAEXXZ"), object);
 	}
 	if (object->m_modelConditionFlags.test(95) || !object->m_modelConditionFlags.test(93))
 	{
 		object->m_modelConditionFlags.reset(95);
 		object->m_modelConditionFlags.set(93);
-		call00376C70<void>(j_0002191d, object);
+		call00376C70<void>(__identifier("?notifyModelConditionChanged@Object@@QAEXXZ"), object);
 	}
 	ObjectStatusMaskType mask;
 	mask.set(3);
 	object->setStatus(mask, false);
 	object->getDrawable()->applyPendingModelConditionFlags(false);
-	call00376C70(j_00026094, this, 5, true);
+	call00376C70(__identifier("?rva00371ee0@CastleBehavior@@QAEXW4ObjectStatusTypes@@_N@Z"), this, 5, true);
 	field00376C70<float>(this, 0xa8) = data->m_wait28;
 	field00376C70<Rva00376C70Tree>(this, 0x108).clear();
 	if (field00376C70<int>(TheGameLogic, 0x1a0) > 0 && TheCRCParameterCheck)
@@ -210,9 +210,9 @@ void CastleBehavior::initiatePack()
 		if (!tmpl)
 			tmpl = 0;
 		else if (field00376C70<void *>(tmpl, 4))
-			tmpl = call00376C70<ThingTemplate *>(j_000022bb, field00376C70<void *>(tmpl, 4));
+			tmpl = call00376C70<ThingTemplate *>(__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ"), field00376C70<void *>(tmpl, 4));
 		const char *name = field00376C70<AsciiString>(tmpl, 0x20).str();
 		typedef void (__cdecl *Log)(void *, const char *, ...);
-		((Log)j_0003a17a)(TheCRCParameterCheck, "CAMP: Frame %d: Castle %s(%d) ::initiatePack(aka:DIE) called by %s", field00376C70<int>(TheGameLogic, 0x3c), name, id, caller);
+		((Log)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck, "CAMP: Frame %d: Castle %s(%d) ::initiatePack(aka:DIE) called by %s", field00376C70<int>(TheGameLogic, 0x3c), name, id, caller);
 	}
 }

@@ -438,13 +438,13 @@ Bool AIGroup::checkSpecial(const Coord3D *position, Int commandSource)
 // through retail's ILT 0x00048C57; the symbols.csv pin routes the name there.
 
 // Independent caller 00177915 supplies TheAI in ECX before ILT 0003F990.
-extern void j_0003f990(void);
+extern "C" void __identifier("?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z")() throw(...);
 // ?rva0014d120@AI@@QAEPAVObject@@PAV1@MHHH@Z absent-from-retail
 __forceinline Object *AI::rva0014d120(Object *object, Real range, Int a, Int b, Int c)
 {
 	typedef Object *(AI::*Call)(Object *, Real, Int, Int, Int);
 	union { void (*function)(void); Call member; } target;
-	target.function = j_0003f990;
+	target.function = __identifier("?findClosestEnemy@AI@@QAEPAVObject@@PBV2@MIPBVAttackPriorityInfo@@PAVPartitionFilter@@@Z");
 	return (this->*target.member)(object, range, a, b, c);
 }
 

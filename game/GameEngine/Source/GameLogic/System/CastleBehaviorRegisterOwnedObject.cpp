@@ -42,24 +42,24 @@ class NameKeyGenerator { public: NameKeyType nameToKey(const char*); };
 extern NameKeyGenerator* TheNameKeyGenerator;
 class GameLogic { public: void destroyObject(Object*); };
 extern GameLogic* TheGameLogic;
-extern void j_000169cd();
-extern void j_00023678();
-extern void j_0001da34();
-extern void j_0003a279();
+extern "C" void __identifier("?push_back@?$vector@UGen_t_00152780_p4pod@@V?$allocator@UGen_t_00152780_p4pod@@@_STL@@@_STL@@QAEXABUGen_t_00152780_p4pod@@@Z")() throw(...);
+extern "C" void __identifier("?handle@Gen002BA240@@QAEXI@Z")() throw(...);
+extern "C" void __identifier("?accepts@Rva2225E0Filter@@QAE_NPAVObject@@PAVPlayer@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeCallFEA@BfmeGlobFEA@@QAEXPAXH@Z")() throw(...);
 struct ObjectIDs00373220 {
- void append(const int& id) { union { void* p; void (ObjectIDs00373220::*f)(const int&); } u; u.p=(void*)j_000169cd; (this->*u.f)(id); }
+ void append(const int& id) { union { void* p; void (ObjectIDs00373220::*f)(const int&); } u; u.p=(void*)__identifier("?push_back@?$vector@UGen_t_00152780_p4pod@@V?$allocator@UGen_t_00152780_p4pod@@@_STL@@@_STL@@QAEXABUGen_t_00152780_p4pod@@@Z"); (this->*u.f)(id); }
 };
 struct Filter00373220 {
- bool accepts(Object* object,Player* player) { union { void* p; bool (Filter00373220::*f)(Object*,Player*); } u; u.p=(void*)j_0001da34; return (this->*u.f)(object,player); }
+ bool accepts(Object* object,Player* player) { union { void* p; bool (Filter00373220::*f)(Object*,Player*); } u; u.p=(void*)__identifier("?accepts@Rva2225E0Filter@@QAE_NPAVObject@@PAVPlayer@@@Z"); return (this->*u.f)(object,player); }
 };
 struct Logic00373220 {
- void notify(Object* object,int value) { union { void* p; void (Logic00373220::*f)(Object*,int); } u; u.p=(void*)j_0003a279; (this->*u.f)(object,value); }
+ void notify(Object* object,int value) { union { void* p; void (Logic00373220::*f)(Object*,int); } u; u.p=(void*)__identifier("?bfmeCallFEA@BfmeGlobFEA@@QAEXPAXH@Z"); (this->*u.f)(object,value); }
 };
 class CastleBehavior {
 public:
  void registerOwnedObject(Object* object);
  void prepareOwnedObjectForUnpack(Object* object);
- void notify(unsigned id) { union { void* p; void (CastleBehavior::*f)(unsigned); } u; u.p=(void*)j_00023678; (this->*u.f)(id); }
+ void notify(unsigned id) { union { void* p; void (CastleBehavior::*f)(unsigned); } u; u.p=(void*)__identifier("?handle@Gen002BA240@@QAEXI@Z"); (this->*u.f)(id); }
 };
 void CastleBehavior::registerOwnedObject(Object* object) {
  void* data=field373220<void*>(this,4);

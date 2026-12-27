@@ -1,15 +1,15 @@
 // cl: /O2 /Ob0
 
-void j_00039f04();
-void j_0000783d();
-void j_0003b9e4();
+extern "C" void __identifier("??_GGen_dtor_0014ab10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?isMatch@BfmeThingCAB@@QAE_NPAX@Z")() throw(...);
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);
 
 // Retail VA010956C4: three existing ILT entries (vtable_lookup.py 0x010956C4), the
 // vftable of the partition filter stored by the AI and filter constructors.
 const void *g_010956C4[3] = {
-	reinterpret_cast<const void *>(&j_00039f04),
-	reinterpret_cast<const void *>(&j_0000783d),
-	reinterpret_cast<const void *>(&j_0003b9e4),
+	reinterpret_cast<const void *>(&__identifier("??_GGen_dtor_0014ab10@@UAEPAXI@Z")),
+	reinterpret_cast<const void *>(&__identifier("?isMatch@BfmeThingCAB@@QAE_NPAX@Z")),
+	reinterpret_cast<const void *>(&__identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")),
 };
 
 class Rva00149E60

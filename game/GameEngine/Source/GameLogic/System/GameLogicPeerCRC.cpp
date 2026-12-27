@@ -17,7 +17,7 @@ class BfmeThingEC { public: int bfmeTakeEC(int *size); };
 
 void j_0001debc(); // push_back, 0x00387F20
 void j_0002b571(); // size, 0x00387F00
-void j_000042aa(); // pop_front, 0x003872B0
+extern "C" void __identifier("?pop_front@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXXZ")() throw(...); // pop_front, 0x003872B0
 typedef _STL::list<BfmeByteStream *> BFMECRCStreamList;
 
 struct CRCRecord
@@ -135,7 +135,7 @@ void GameLogic::bfme_processLogicCRC(unsigned crc,int player,unsigned frame,Game
 					free((void *)((BfmeThingEC *)oldStream)->bfmeTakeEC(&byteCount));
 				}
 				typedef void (BFMECRCStreamList::*PopFront)();
-				union { void (*entry)(); PopFront call; } pop = { j_000042aa };
+				union { void (*entry)(); PopFront call; } pop = { __identifier("?pop_front@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXXZ") };
 				(streams.*pop.call)();
 			}
 		}

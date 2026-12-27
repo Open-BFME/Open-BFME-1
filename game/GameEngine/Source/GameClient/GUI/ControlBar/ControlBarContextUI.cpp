@@ -127,7 +127,7 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
 
 typedef void (*ContainIterateFunc)(Object *, void *);
-extern void j_0003fd5f();
+extern "C" void __identifier("?populateInvDataCallback@ControlBar@@KAXPAVObject@@PAX@Z")() throw(...);
 
 class ContainModuleInterface
 {
@@ -534,9 +534,8 @@ protected:
 };
 
 // Retail calls the structure-inventory population through the ILT thunk at
-// 0x0001DF4D, so the call site names that thunk directly rather than the
-// member it stands for.
-extern void j_0001df4d();
+// 0x0001DF4D, and the call site names the matched body behind it.
+extern "C" void __identifier("?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z")() throw(...);
 
 ControlBar::ContainEntry ControlBar::m_containData[MAX_COMMANDS_PER_SET];
 
@@ -726,7 +725,7 @@ void ControlBar::updateContextStructureInventory(void)
 	{
 		typedef void (ControlBar::*PopulateStructureInventory)(Object *, Bool);
 		union { void (*raw)(void); PopulateStructureInventory member; } call;
-		call.raw = j_0001df4d;
+		call.raw = __identifier("?populateStructureInventory@ControlBar@@IAEXPAVObject@@_N@Z");
 		(this->*call.member)(reinterpret_cast<Object *>(source), false);
 	}
 }
@@ -815,7 +814,7 @@ void ControlBar::doTransportInventoryUI(Object *transport, const CommandSet *com
 		data.currIndex = firstInventoryIndex;
 		data.maxIndex = lastInventoryIndex;
 		data.transport = transport;
-		contain->slot63((ContainIterateFunc)j_0003fd5f, &data, true);
+		contain->slot63((ContainIterateFunc)__identifier("?populateInvDataCallback@ControlBar@@KAXPAVObject@@PAX@Z"), &data, true);
 	}
 
 	m_lastRecordedInventoryCount = contain->getContainCount(false);

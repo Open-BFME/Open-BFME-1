@@ -51,11 +51,11 @@ enum KindOfType
 };
 
 // ILT 0x00046A1F -> 0x00410D80, a Drawable member taking a frame count.
-void j_00046a1f();
+extern "C" void __identifier("?bfmeGo1057A@BfmeA1057@@QAEXH@Z")() throw(...);
 class Drawable
 {
 public:
-	void bfmeDelayB(Int frames) { union {void (*raw)(); void(Drawable::*member)(int);} c; c.raw=&j_00046a1f; (this->*c.member)(frames); }
+	void bfmeDelayB(Int frames) { union {void (*raw)(); void(Drawable::*member)(int);} c; c.raw=&__identifier("?bfmeGo1057A@BfmeA1057@@QAEXH@Z"); (this->*c.member)(frames); }
 };
 
 template<int N> class BitFlags {public: _STL::bitset<N> bits;};
@@ -325,14 +325,16 @@ class AICommandInterface {public:void aiIdle(CommandSourceType);};
 // Calls this body makes through ILT thunks whose targets have no proven
 // signature under their current ledger names; the helper names say what the
 // Zero Hour twin does at the same point.
-void j_00030553();void j_0000da03();void j_0002dbfa();void j_00030d37();void j_0002a6e4();void j_000122ab();void j_00009b01();
+extern "C" void __identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z")() throw(...);void j_0000da03();void j_0002dbfa();void j_00030d37();void j_0002a6e4();
+extern "C" void __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
+void j_00009b01();
 class ExitCalls0022E340 { public:
- void attitude(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=j_00030553;(this->*c.member)(n);}
+ void attitude(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=__identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z");(this->*c.member)(n);}
  void mood(){union{void(*raw)();void(ExitCalls0022E340::*member)();} c;c.raw=j_0000da03;(this->*c.member)();}
  void scatter(Object* n){union{void(*raw)();void(ExitCalls0022E340::*member)(Object*);} c;c.raw=j_0002dbfa;(this->*c.member)(n);}
  void drawableRemove(unsigned n){union{void(*raw)();void(ExitCalls0022E340::*member)(unsigned);} c;c.raw=j_00030d37;(this->*c.member)(n);}
  void drawableValue(float n){union{void(*raw)();void(ExitCalls0022E340::*member)(float);} c;c.raw=j_0002a6e4;(this->*c.member)(n);}
- void status(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=j_000122ab;(this->*c.member)(n);}
+ void status(int n){union{void(*raw)();void(ExitCalls0022E340::*member)(int);} c;c.raw=__identifier("?handle@Gen001C9AC0@@QAEXH@Z");(this->*c.member)(n);}
  unsigned id(){union{void(*raw)();unsigned(ExitCalls0022E340::*member)();} c;c.raw=j_00009b01;return (this->*c.member)();}
 };
 

@@ -36,10 +36,10 @@ extern Display *TheDisplay;
 // game_logic.cpp). This TU calls through a local view type, so keep the view
 // and cast at the use; the global itself uses the canonical spelling. The
 // query itself is an ILT thunk at 0x0001E0AB (?j_0001e0ab@@YAXXZ in
-// game/gen_small/thunks_014.cpp), the only name the ledger defines at that
-// address, so __identifier spells it and the union's member-pointer view types
+// game/gen_small/thunks_014.cpp), so __identifier spells the matched body
+// behind it and the union's member-pointer view types
 // the thiscall.
-extern "C" Bool __identifier("?j_0001e0ab@@YAXXZ")();
+extern "C" Bool __identifier("?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ")();
 
 class GameLogicShim
 {
@@ -94,7 +94,7 @@ void VictoryConditions::hideEndGame(void)
 		Bool (*thunk)();
 		Bool (GameLogicShim::*query)(void);
 	} queryCall;
-	queryCall.thunk = (Bool (*)())&__identifier("?j_0001e0ab@@YAXXZ");
+	queryCall.thunk = (Bool (*)())&__identifier("?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ");
 
 	if ((reinterpret_cast<GameLogicShim *>(TheGameLogic)->*queryCall.query)())
 	{

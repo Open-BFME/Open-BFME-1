@@ -6,10 +6,11 @@
 // ?j_0000d4cc@@YAXXZ (game/gen_small/thunks_025.cpp, thunks_005.cpp).  Both
 // call sites keep ECX as the receiver and push every real argument (the find
 // returns a 4-byte iterator, so its hidden return pointer is pushed first), so
-// they are spelled as thiscall member pointers taken from the thunk symbols:
+// they are spelled as thiscall member pointers taken from the bodies behind
+// the thunks:
 // that keeps the direct ILT relocation and the ECX-plus-stack-argument shape.
 extern void j_00034243();
-extern void j_0000d4cc();
+extern "C" void __identifier("??4BuildListInfo@@QAEAAV0@ABV0@@Z")() throw(...);
 
 struct BfmeIndexedMapRecord
 {
@@ -87,7 +88,7 @@ bool BfmeIndexedMapOwner::bfmeFindAndUse(
 		return false;
 
 	union { void (*raw)(); void (BfmeIndexedMapConsumer::*member)(BfmeIndexedMapRecord *); } useRoute;
-	useRoute.raw = j_0000d4cc;
+	useRoute.raw = __identifier("??4BuildListInfo@@QAEAAV0@ABV0@@Z");
 	(consumer->*useRoute.member)(&node->m_records[index]);
 	return true;
 }

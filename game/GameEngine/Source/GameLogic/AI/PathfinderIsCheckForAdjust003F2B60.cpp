@@ -19,10 +19,11 @@ extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const ch
 // the ledger's 5-byte row ?j_0002aa04@@YAXXZ (game/gen_small/thunks_020.cpp),
 // whose body at 0x003F0F40 is the matched gen dump ?d_003f0f40@@YAXXZ
 // (game/gen_asm/d_003eeb90.asm), as tools/callees.py 0x3f2b60 355 prints for the
-// callee.  Nothing defines a member named checkForAdjust, so the call names the
-// thunk the ledger owns; the bridge sits at the call site, and Pathfinder stays
+// callee. Nothing defines a member named checkForAdjust, so the call names the
+// matched body behind the thunk; the bridge sits at the call site, and
+// Pathfinder stays
 // only the receiver view so no body is emitted under the pinned name.
-void j_0002aa04();
+extern "C" void __identifier("?checkForAdjustRva003F0F40@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@_NHHW4PathfindLayerEnum@@H2PAUCoord3D@@PBU5@MPAPAXH@Z")() throw(...);
 
 class Pathfinder {};
 
@@ -66,7 +67,7 @@ bool BfmeCellTesterRva003F5340::test(Int cellX, Int cellY)
 		Bool (Pathfinder::*typed)(Object *, const LocomotorSet &, Bool, Int, Int, Int, Int, Bool,
 			Coord3D *, const Coord3D *, Real, PathfindCell **, Int);
 	} checkForAdjust;
-	checkForAdjust.raw = &j_0002aa04;
+	checkForAdjust.raw = &__identifier("?checkForAdjustRva003F0F40@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@_NHHW4PathfindLayerEnum@@H2PAUCoord3D@@PBU5@MPAPAXH@Z");
 	if (!(m_pathfinder->*checkForAdjust.typed)(m_obj, *m_arg3, m_notComputer, cellX, cellY, m_layer, m_radius,
 			m_center, &m_pos, m_groupPos, m_arg6, (PathfindCell **)&count, m_arg7))
 	{

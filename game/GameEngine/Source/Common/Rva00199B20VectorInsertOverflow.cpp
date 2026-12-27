@@ -12,7 +12,7 @@ struct Gen_t_0019a890_p16cd
 	Gen_t_0019a890_p16cd &operator=(const Gen_t_0019a890_p16cd &);
 };
 
-extern void j_000351cf();
+extern "C" void __identifier("?_M_clear@?$vector@UGen_t_00198030_p16cd@@V?$allocator@UGen_t_00198030_p16cd@@@_STL@@@_STL@@IAEXXZ")() throw(...);
 
 namespace _STL
 {
@@ -123,7 +123,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	}
 
 	typedef void (vector<Type, Allocator>::*Fn)();
-	union { void (*fn)(); Fn call; } u = { j_000351cf };
+	union { void (*fn)(); Fn call; } u = { __identifier("?_M_clear@?$vector@UGen_t_00198030_p16cd@@V?$allocator@UGen_t_00198030_p16cd@@@_STL@@@_STL@@IAEXXZ") };
 	(this->*u.call)();
 
 	_M_finish = newFinish;

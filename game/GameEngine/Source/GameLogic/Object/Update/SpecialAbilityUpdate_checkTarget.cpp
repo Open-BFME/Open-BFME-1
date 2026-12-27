@@ -16,14 +16,14 @@ public:
 
 class UpgradeCenter;
 extern UpgradeCenter *TheUpgradeCenter;
-extern void j_0001df16();
-extern void j_000077b6();
+extern "C" void __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z")() throw(...);
+extern "C" void __identifier("?affectedByUpgrade@Object@@QBE_NPBVUpgradeTemplate@@@Z")() throw(...);
 
 static void *bfmeFindUpgrade(const UnsignedInt *mask)
 {
 	typedef void *(BfmeThingND::*Function)(const UnsignedInt *);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0001df16;
+	fn.raw = __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z");
 	return (reinterpret_cast<BfmeThingND *>(TheUpgradeCenter)->*fn.member)(mask);
 }
 
@@ -120,7 +120,7 @@ Bool SpecialAbilityUpdate::checkTarget(Object *target)
 	}
 
 	typedef Bool (Object::*AffectedByUpgrade)(const UpgradeTemplate *) const;
-	union { void (*fn)(); AffectedByUpgrade call; } u = { j_000077b6 };
+	union { void (*fn)(); AffectedByUpgrade call; } u = { __identifier("?affectedByUpgrade@Object@@QBE_NPBVUpgradeTemplate@@@Z") };
 	if ((target->*u.call)(
 		reinterpret_cast<const UpgradeTemplate *>(upgrade)))
 		return true;

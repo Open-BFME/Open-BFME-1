@@ -100,7 +100,7 @@ public:
 	void set(int first, int second);
 };
 
-extern void j_000103b6();
+extern "C" void __identifier("?Rva00372BA0ConditionalDispatcher@@YAXPAX0_N@Z")() throw(...);
 
 class Matrix3D;
 
@@ -152,7 +152,7 @@ void BfmeOwnerAA::rva00375060(Rva00375060Entry *entry)
 	if (entry == 0)
 		return;
 
-	((Rva0018F030PairSlot *)entry)->set((int)j_000103b6, (int)this);
+	((Rva0018F030PairSlot *)entry)->set((int)__identifier("?Rva00372BA0ConditionalDispatcher@@YAXPAX0_N@Z"), (int)this);
 	((Rva0018F660 *)entry)->transformPoints(
 		(const Matrix3D *)((const char *)m_bfmePartAA + 8));
 	m_rva00375060Vector.push_back(

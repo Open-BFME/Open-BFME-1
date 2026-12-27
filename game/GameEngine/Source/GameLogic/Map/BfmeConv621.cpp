@@ -6,7 +6,7 @@ struct BfmeVec4CMB
 	void *m_bfmeD;
 };
 
-void j_00032231();
+extern "C" void __identifier("?updateBounds@PolygonTrigger@@IBEXXZ")() throw(...);
 
 class BfmeThingCMB
 {
@@ -23,7 +23,7 @@ void BfmeThingCMB::bfmeGoCMB(BfmeVec4CMB *out)
 	if (out != 0)
 	{
 		if (m_bfmeFlag)
-			j_00032231();
+			__identifier("?updateBounds@PolygonTrigger@@IBEXXZ")();
 		*out = m_bfmeCache;
 	}
 }

@@ -196,10 +196,10 @@ class AI;
 extern AI *TheAI;
 class NameKeyGenerator {public:NameKeyType nameToKey(const char*);};
 extern NameKeyGenerator *TheNameKeyGenerator;
-extern void j_0000142e();
+extern "C" void __identifier("?bfmeGoEGFa@BfmeThingEGF@@QAE_NXZ")() throw(...);
 // ILT 0x0001A95B routes to verified Pathfinder::getLayer (0x003D93A0).
 // Its struct-tag signature differs from the shared Coord3D class tag.
-extern void j_0001a95b();
+extern "C" void __identifier("?getLayer@Pathfinder@@QAEHPBUCoord3D@@@Z")() throw(...);
 class ThiscallReceiverView {};
 template<class T> __forceinline T member(void(*raw)()) {union{void(*raw)();T ptr;}f;f.raw=raw;return f.ptr;}
 typedef bool(ThiscallReceiverView::*BoolQuery)();
@@ -212,10 +212,10 @@ bool ActionManager::canDoSpecialPower(const Object *obj,const SpecialPowerTempla
 {
  if(!spTemplate)return false;
  if(checkSourceRequirements && !obj->hasSpecialPower(spTemplate->getSpecialPowerType()))return false;
- if(obj && obj->rva204 && CALL(BoolQuery,obj->rva204,j_0000142e)()) {
+ if(obj && obj->rva204 && CALL(BoolQuery,obj->rva204,__identifier("?bfmeGoEGFa@BfmeThingEGF@@QAE_NXZ"))()) {
   Coord3D pos=obj->rva38;
   pos.z+=500.0f;
-  if(TheAI && CALL(LayerQuery,((Rva000C5FF0AI*)TheAI)->pathfinder(),j_0001a95b)(&pos)>=17)return false;
+  if(TheAI && CALL(LayerQuery,((Rva000C5FF0AI*)TheAI)->pathfinder(),__identifier("?getLayer@Pathfinder@@QAEHPBUCoord3D@@@Z"))(&pos)>=17)return false;
  }
  SpecialPowerModuleInterface *mod=obj->getSpecialPowerModule(spTemplate);
  if(mod) {

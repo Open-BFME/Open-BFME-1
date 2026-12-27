@@ -37,12 +37,12 @@ template <> __forceinline void vector<bool>::clear() {
 inline UnicodeString::~UnicodeString() {
   ((StringBase<wchar_t> *)this)->releaseBuffer();
 }
-extern void j_00028560();
-extern void j_00047e38();
-extern void j_0002bf0d();
-extern void j_0001681a();
-extern void j_000045d4();
-extern void j_0000a2db();
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage@@XZ")() throw(...);
+extern "C" void __identifier("?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoBIF@BfmeThingBIF@@QAEXPAX0@Z")() throw(...);
+extern "C" void __identifier("?set@Rva000E8900@@QAEXHHH@Z")() throw(...);
+extern "C" void __identifier("?getButtonImage@CommandButton@@QBEPBVImage@@XZ")() throw(...);
 template <class M> __forceinline M retailMethod(void (*raw)()) {
   union {
     void (*entry)();
@@ -78,12 +78,12 @@ struct LivingWorldPlayerArmy {
   _STL::vector<LivingWorldArmy> field30;
 };
 typedef _STL::vector<LivingWorldPlayerArmy *> ArmyVector;
-extern void j_00031507();
+extern "C" void __identifier("?collectModeFourArmyPointers@BfmeLivingWorldPlayerArmyCollection@@QAE?AVRvaPointerVector@@XZ")() throw(...);
 class Rva00364E70Owner {
 public:
   ArmyVector collect() {
     typedef ArmyVector (Rva00364E70Owner::*M)();
-    return (this->*retailMethod<M>(j_00031507))();
+    return (this->*retailMethod<M>(__identifier("?collectModeFourArmyPointers@BfmeLivingWorldPlayerArmyCollection@@QAE?AVRvaPointerVector@@XZ")))();
   }
 };
 class GameLogic {
@@ -101,7 +101,7 @@ struct Rva00575B70Template {
   int field4d0;
   const Image *portrait() const {
     typedef const Image *(Rva00575B70Template::*M)() const;
-    return (this->*retailMethod<M>(j_00047e38))();
+    return (this->*retailMethod<M>(__identifier("?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage@@XZ")))();
   }
 };
 struct S4SortElem12 {
@@ -176,7 +176,7 @@ class Rva003BDF70Owner {
 public:
   int combinedSpanCount();
 };
-extern void j_00047992();
+extern "C" void __identifier("?bfmeLookupAI@BfmeTableAI@@QAE?AVAsciiStringAI@@V2@@Z")() throw(...);
 class Rva00573580Lookup {
 public:
   __declspec(noinline) AsciiString number(int n) {
@@ -186,7 +186,7 @@ public:
 }
   AsciiString lookup(AsciiString key) {
     typedef AsciiString (Rva00573580Lookup::*M)(AsciiString);
-    return (this->*retailMethod<M>(j_00047992))(key);
+    return (this->*retailMethod<M>(__identifier("?bfmeLookupAI@BfmeTableAI@@QAE?AVAsciiStringAI@@V2@@Z")))(key);
   }
 };
 struct Rva00575B70Region {
@@ -199,7 +199,7 @@ struct Rva00575B70Region {
   int get80() const { return field80; }
   const Image *image() const {
     typedef const Image *(Rva00575B70Region::*M)() const;
-    return (this->*retailMethod<M>(j_0000a2db))();
+    return (this->*retailMethod<M>(__identifier("?getButtonImage@CommandButton@@QBEPBVImage@@XZ")))();
   }
 };
 class BfmeThingBIF {
@@ -359,7 +359,7 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
       typedef const Rva00575B70Template *(BfmeThingFactory::*M)(
           const AsciiString &);
       const Rva00575B70Template *object =
-          (TheThingFactory->*retailMethod<M>(j_00028560))(
+          (TheThingFactory->*retailMethod<M>(__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")))(
               ArmyRecords(records.begin())[(int)j].getName());
       if (object && (object->fieldd0 & 0x02000000)) {
         S4SortElem12 hero;
@@ -392,7 +392,7 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
         field2e8.size() + 1);
     {
       typedef void (WindowManager::*ImageM)(const AsciiString &, const Image *);
-      (g_theWindowManager->*retailMethod<ImageM>(j_0001681a))(
+      (g_theWindowManager->*retailMethod<ImageM>(__identifier("?bfmeGoBIF@BfmeThingBIF@@QAEXPAX0@Z")))(
           key, hero->m_bfmeSecond);
     }
     if (hero->flag)
@@ -427,11 +427,11 @@ void BfmeAptScreenScoreScreen::_bfme_populateSinglePlayer() {
   typedef Rva00575B70Region *(LivingWorldRegionManager::*RegionM)(
       const AsciiString &);
   Rva00575B70Region *region =
-      (livingWorldRegions()->*retailMethod<RegionM>(j_0002bf0d))(regionName);
+      (livingWorldRegions()->*retailMethod<RegionM>(__identifier("?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z")))(regionName);
   if (!region)
     return;
   typedef void (ScoreKeeper::*SetM)(int, int, int);
-  (keeper->*retailMethod<SetM>(j_000045d4))(region->get78(), region->get7c(),
+  (keeper->*retailMethod<SetM>(__identifier("?set@Rva000E8900@@QAEXHHH@Z")))(region->get78(), region->get7c(),
                                             region->get80());
   {
     int value, product;

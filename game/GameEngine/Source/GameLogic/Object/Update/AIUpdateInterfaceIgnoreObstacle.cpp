@@ -69,7 +69,7 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 #define g_012ED4FC ( (void *)TheCRCParameterCheck )
-extern void j_0003a17a(void);
+extern "C" void bfmeRetailCritterDesyncLog() throw(...);
 
 class GameLogic
 {
@@ -95,7 +95,7 @@ void AIUpdateInterface::ignoreObstacle(const Object *obj)
 		if (obj)
 		{
 			if (g_012ED4FC)
-				((CritterLog)j_0003a17a)(g_012ED4FC,
+				((CritterLog)bfmeRetailCritterDesyncLog)(g_012ED4FC,
 					"  CritterDesync - Critter %s(%d) set to ignore %s(%d)",
 					getTemplate(m_object)->m_name.str(), m_object->getID(),
 					getTemplate(obj)->m_name.str(), obj->getID());
@@ -106,7 +106,7 @@ void AIUpdateInterface::ignoreObstacle(const Object *obj)
 			if (old)
 			{
 				if (g_012ED4FC)
-					((CritterLog)j_0003a17a)(g_012ED4FC,
+					((CritterLog)bfmeRetailCritterDesyncLog)(g_012ED4FC,
 						"  CritterDesync - Critter %s(%d) set to ignore NOTHING. Was previously ignoring %s(%d)",
 						getTemplate(m_object)->m_name.str(), m_object->getID(),
 						getTemplate(obj)->m_name.str(), obj->getID(),
@@ -116,7 +116,7 @@ void AIUpdateInterface::ignoreObstacle(const Object *obj)
 			{
 				void *sink = g_012ED4FC;
 				if (sink)
-					((CritterLog)j_0003a17a)(sink,
+					((CritterLog)bfmeRetailCritterDesyncLog)(sink,
 						"  CritterDesync - Critter %s(%d) set to ignore NOTHING. Was previously ignoring NOTHING",
 						getTemplate(m_object)->m_name.str(), m_object->getID(),
 						getTemplate(obj)->m_name.str(), obj->getID());

@@ -475,17 +475,17 @@ template<class T> inline void StringBase<T>::concat(const T* s) { concat(s, strl
 // callee; no semantic name or pin is invented. The temporary's retail ctor
 // and dtor own construction/destruction of Dict and vector subobjects; the
 // trivial storage views avoid constructing them a second time.
-void j_0002c6c4();
-void j_00020d97();
-void j_0000fdf8();
-void j_000023d8();
-void j_00045dc7();
-void j_0002cd8b();
-void j_0001e5bf();
-void j_000384e7();
-void j_0000aa9c();
+extern "C" void __identifier("?bfmeMakeCH@BfmeOwnCH@@QAEPAV1@PAX@Z")() throw(...);
+extern "C" void __identifier("?bfmePrepareRelease@BfmeIndexedNodesFM@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeRelease@BfmeIndexedNodesFM@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?clearChainedNodesAt00197860@BfmeIndexedNodesFM@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?append@Rva0019BE80TeamRec@@QAEHPBVDict@@@Z")() throw(...);
+extern "C" void __identifier("?findPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@W4NameKeyType@@@Z")() throw(...);
+extern "C" void __identifier("?fillAll@Rva001A0320Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rvaClearActiveRecords@Rva00359E40HeldBody@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?removeSideRecordAt0019B640@Rva0019B640SidesList@@QAEXH@Z")() throw(...);
 struct Rva001A0390NodeBase { virtual ~Rva001A0390NodeBase(); };
-struct Rva00359E40 : Rva001A0390NodeBase { void rva00359E40() { union { void (*entry)(); void (Rva00359E40::*method)(); } fn; fn.entry=&j_000384e7; (this->*fn.method)(); } };
+struct Rva00359E40 : Rva001A0390NodeBase { void rva00359E40() { union { void (*entry)(); void (Rva00359E40::*method)(); } fn; fn.entry=&__identifier("?rvaClearActiveRecords@Rva00359E40HeldBody@@QAEXXZ"); (this->*fn.method)(); } };
 template<class T> inline void rva001A0390Swap(T& a,T& b) { T t=a;a=b;b=t; }
 struct Rva001A0390VectorStorage {
     unsigned words[3];
@@ -518,11 +518,11 @@ struct Rva001A0390Teams {
     Rva001A0390TeamNode* rva0C;
     unsigned rva10,rva14;
     short rva18,rva1A;
-    Rva001A0390Teams& rva0019DA80(const Rva001A0390Teams& rhs) { union { void (*entry)(); Rva001A0390Teams& (Rva001A0390Teams::*method)(const Rva001A0390Teams&); } fn; fn.entry=&j_0002c6c4; return (this->*fn.method)(rhs); }
-    void rva00197750(int i) { union { void (*entry)(); void (Rva001A0390Teams::*method)(int); } fn; fn.entry=&j_00020d97; (this->*fn.method)(i); }
-    void rva001977F0(int i) { union { void (*entry)(); void (Rva001A0390Teams::*method)(int); } fn; fn.entry=&j_0000fdf8; (this->*fn.method)(i); }
-    void rva00197860() { union { void (*entry)(); void (Rva001A0390Teams::*method)(); } fn; fn.entry=&j_000023d8; (this->*fn.method)(); }
-    void rva0019BA40(const Dict* dict) { union { void (*entry)(); void (Rva001A0390Teams::*method)(const Dict*); } fn; fn.entry=&j_00045dc7; (this->*fn.method)(dict); }
+    Rva001A0390Teams& rva0019DA80(const Rva001A0390Teams& rhs) { union { void (*entry)(); Rva001A0390Teams& (Rva001A0390Teams::*method)(const Rva001A0390Teams&); } fn; fn.entry=&__identifier("?bfmeMakeCH@BfmeOwnCH@@QAEPAV1@PAX@Z"); return (this->*fn.method)(rhs); }
+    void rva00197750(int i) { union { void (*entry)(); void (Rva001A0390Teams::*method)(int); } fn; fn.entry=&__identifier("?bfmePrepareRelease@BfmeIndexedNodesFM@@QAEXH@Z"); (this->*fn.method)(i); }
+    void rva001977F0(int i) { union { void (*entry)(); void (Rva001A0390Teams::*method)(int); } fn; fn.entry=&__identifier("?bfmeRelease@BfmeIndexedNodesFM@@QAEXH@Z"); (this->*fn.method)(i); }
+    void rva00197860() { union { void (*entry)(); void (Rva001A0390Teams::*method)(); } fn; fn.entry=&__identifier("?clearChainedNodesAt00197860@BfmeIndexedNodesFM@@QAEXXZ"); (this->*fn.method)(); }
+    void rva0019BA40(const Dict* dict) { union { void (*entry)(); void (Rva001A0390Teams::*method)(const Dict*); } fn; fn.entry=&__identifier("?append@Rva0019BE80TeamRec@@QAEHPBVDict@@@Z"); (this->*fn.method)(dict); }
     void erase(int i) {
         rva00197750(i);
         Rva001A0390TeamNode& node=rva0C[i];
@@ -546,18 +546,19 @@ struct Rva001A0390GameInfo {
     virtual void slot30(); virtual bool slot34();
 };
 struct Rva001A0390Template { char rva00[0x10c]; AsciiString rva10C; };
-struct Rva000E0F30 { Rva001A0390Template* rva000E0F30(NameKeyType key) { union { void (*entry)(); Rva001A0390Template* (Rva000E0F30::*method)(NameKeyType); } fn; fn.entry=&j_0002cd8b; return (this->*fn.method)(key); } };
+struct Rva000E0F30 { Rva001A0390Template* rva000E0F30(NameKeyType key) { union { void (*entry)(); Rva001A0390Template* (Rva000E0F30::*method)(NameKeyType); } fn; fn.entry=&__identifier("?findPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@W4NameKeyType@@@Z"); return (this->*fn.method)(key); } };
 class GameInfo;
 extern GameInfo *TheGameInfo;
 extern PlayerTemplateStore *ThePlayerTemplateStore;
 // 0x012A7918 is TheKey_playerName, already declared const by Common/WellKnownKeys.h.
 extern const StaticNameKey TheKey_playerAIType;
 
-void j_00032ec5(); void j_000238ad();
+extern "C" void __identifier("??0SidesList@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1SidesList@@UAE@XZ")() throw(...);
 class Rva001A0390Layout {
 public:
-    Rva001A0390Layout() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&j_00032ec5; (this->*fn.method)(); }
-    ~Rva001A0390Layout() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&j_000238ad; (this->*fn.method)(); }
+    Rva001A0390Layout() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&__identifier("??0SidesList@@QAE@XZ"); (this->*fn.method)(); }
+    ~Rva001A0390Layout() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&__identifier("??1SidesList@@UAE@XZ"); (this->*fn.method)(); }
     public:
     char rva00[0x28];
     int rva28;
@@ -568,8 +569,8 @@ public:
     char rva668[0x384];
 public:
 
-    void rva0019B640(int i) { union { void (*entry)(); void (Rva001A0390Layout::*method)(int); } fn; fn.entry=&j_0000aa9c; (this->*fn.method)(i); }
-    void rva001A0290() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&j_0001e5bf; (this->*fn.method)(); }
+    void rva0019B640(int i) { union { void (*entry)(); void (Rva001A0390Layout::*method)(int); } fn; fn.entry=&__identifier("?removeSideRecordAt0019B640@Rva0019B640SidesList@@QAEXH@Z"); (this->*fn.method)(i); }
+    void rva001A0290() { union { void (*entry)(); void (Rva001A0390Layout::*method)(); } fn; fn.entry=&__identifier("?fillAll@Rva001A0320Owner@@QAEXXZ"); (this->*fn.method)(); }
 
     void addSide(const Dict* dict) { if(rva28<32) { int i=rva28; ++rva28; rva2C[i].init(dict); } }
 };

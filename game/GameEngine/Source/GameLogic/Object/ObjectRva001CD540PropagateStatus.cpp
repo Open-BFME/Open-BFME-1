@@ -9,7 +9,7 @@
 // The two external lookups are the witnessed ILT thunks ?j_000022bb@@YAXXZ
 // (Overridable::getFinalOverride) and ?j_0003251f@@YAXXZ (Thing::isKindOf);
 // they are called through a member-pointer union of the same signature, so the
-// object references the thunks directly and needs no alternate name.
+// object references the bodies behind them and needs no alternate name.
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
@@ -28,8 +28,8 @@ public:
 
 typedef BitFlags<86> ObjectStatusMaskType;
 
-extern void j_000022bb();
-extern void j_0003251f();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 
 class Overridable
 {
@@ -121,7 +121,7 @@ void Object::rva001CD540(const ObjectStatusMaskType * volatile flags, Bool set)
 	ThingTemplate *thingTemplate = m_template;
 	if (thingTemplate != 0 && thingTemplate->m_nextOverride != 0)
 	{
-		union { void (*fn)(); FinalOverride call; } u22bb = { j_000022bb };
+		union { void (*fn)(); FinalOverride call; } u22bb = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 		thingTemplate = const_cast<ThingTemplate *>(
 			reinterpret_cast<const ThingTemplate *>((thingTemplate->m_nextOverride->*u22bb.call)()));
 	}
@@ -132,7 +132,7 @@ void Object::rva001CD540(const ObjectStatusMaskType * volatile flags, Bool set)
 	else
 	{
 		Object *container = m_containedBy;
-		union { void (*fn)(); IsKindOf call; } u3251f = { j_0003251f };
+		union { void (*fn)(); IsKindOf call; } u3251f = { __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z") };
 		if (container == 0 || !((reinterpret_cast<const Thing *>(container)->*u3251f.call)((KindOfType)0x6c)))
 			target = 0;
 		else

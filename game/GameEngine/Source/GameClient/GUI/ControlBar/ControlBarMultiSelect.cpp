@@ -133,7 +133,7 @@ public:
 	void call(void);
 };
 
-extern void j_0003672d(void);
+extern "C" void __identifier("?updateContextCommand@ControlBar@@IAEXXZ")() throw(...);
 
 
 // 0x004A4240 takes command, window, object, percent out-pointer and force flag
@@ -145,7 +145,7 @@ public:
 		Real *percent, Bool forceDisabledEvaluation) const;
 };
 
-extern void j_000414d4(void);
+extern "C" void __identifier("?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z")() throw(...);
 
 
 extern Real g_bfmeDefaultBU;					// 1.0f at 0x01075334
@@ -243,8 +243,8 @@ public:
 
 extern InGameUI *TheInGameUI;
 
-extern void j_00011cd4( void );
-extern void j_00006938( void );
+extern "C" void __identifier("?set@Rva0049AF00@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?call@Rva0049BA80@@QBEXPAVObject@@_N@Z")() throw(...);
 
 struct Rva004A9010ButtonCalls
 {
@@ -263,7 +263,7 @@ static void callRva00011CD4( const CommandButton *button, Int value )
 		void (*asFunction)();
 		Rva004A9010StateCall asMember;
 	} functionCast;
-	functionCast.asFunction = j_00011cd4;
+	functionCast.asFunction = __identifier("?set@Rva0049AF00@@QAEXH@Z");
 	(((Rva004A9010ButtonCalls *)button)->*functionCast.asMember)( value );
 }
 
@@ -275,7 +275,7 @@ static void callRva00006938( const CommandButton *button, Object *object, Int mo
 		void (*asFunction)();
 		Rva004A9010ObjectCall asMember;
 	} functionCast;
-	functionCast.asFunction = j_00006938;
+	functionCast.asFunction = __identifier("?call@Rva0049BA80@@QBEXPAVObject@@_N@Z");
 	(((Rva004A9010ButtonCalls *)button)->*functionCast.asMember)( object, mode );
 }
 
@@ -316,7 +316,7 @@ void ControlBar::updateContextMultiSelect(void)
 	{
 		typedef void (BfmeRva004A5950ControlBarContextCommandView::*ContextFunction)(void);
 		union { void (*raw)(void); ContextFunction member; } contextCall;
-		contextCall.raw = j_0003672d;
+		contextCall.raw = __identifier("?updateContextCommand@ControlBar@@IAEXXZ");
 		(reinterpret_cast<BfmeRva004A5950ControlBarContextCommandView *>(this)->*contextCall.member)();
 		return;
 	}
@@ -359,7 +359,7 @@ void ControlBar::updateContextMultiSelect(void)
 			typedef Int (BfmeRva004A4240CommandAvailabilityView::*AvailabilityFunction)(
 				const CommandButton *, GameWindow *, Object *, Real *, Bool) const;
 			union { void (*raw)(void); AvailabilityFunction member; } availabilityCall;
-			availabilityCall.raw = j_000414d4;
+			availabilityCall.raw = __identifier("?call@BfmeRva004A4240CommandAvailabilityView@@QBEHPBVCommandButton@@PAVGameWindow@@PAVObject@@PAM_N@Z");
 			Int availability =
 				(reinterpret_cast<const BfmeRva004A4240CommandAvailabilityView *>(this)->*availabilityCall.member)(
 					command, win, obj, &percent, false);

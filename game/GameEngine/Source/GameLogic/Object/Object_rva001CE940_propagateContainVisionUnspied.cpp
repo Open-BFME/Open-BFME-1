@@ -76,8 +76,8 @@ public:
 	void handle(Int kind);
 };
 
-extern void j_000022bb();
-extern void j_0003251f();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 
 class Object
 {
@@ -106,7 +106,7 @@ void Rva001CE940Object::rva001CE940(Int player)
 	BfmeTemplate *objectTemplate = m_template;
 	if (objectTemplate != 0 && objectTemplate->m_finalOverride != 0)
 	{
-		BfmeOverrideCall overrideCall = (BfmeOverrideCall)j_000022bb;
+		BfmeOverrideCall overrideCall = (BfmeOverrideCall)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		objectTemplate = overrideCall(objectTemplate->m_finalOverride);
 	}
 
@@ -122,7 +122,7 @@ void Rva001CE940Object::rva001CE940(Int player)
 			return;
 
 		union { void (*raw)(); BfmeKindOfCall member; } kindOf;
-		kindOf.raw = j_0003251f;
+		kindOf.raw = __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
 		if (!(reinterpret_cast<BfmeThingAIA *>(container)->*kindOf.member)(0x6c))
 			return;
 

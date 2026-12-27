@@ -23,7 +23,7 @@ public:
 };
 
 // Retail calls copyFrom through the five-byte ILT thunk 0x000470F0.
-extern void j_000470f0();
+extern "C" void __identifier("?copyFrom@LivingWorldArmy@@QAEXABV1@@Z")() throw(...);
 typedef void ( LivingWorldArmy::*CopyFromThunk )( const LivingWorldArmy &other );
 
 class BfmeOwnVUM
@@ -67,7 +67,7 @@ struct Rva00364980HeapCompare
 void rva00362360UnguardedLinearInsert( Rva00364980HeapElement *last,
 	Rva00364980HeapElement value, Rva00364980HeapCompare compare )
 {
-	union { void ( *fn )(); CopyFromThunk call; } copyFrom = { j_000470f0 };
+	union { void ( *fn )(); CopyFromThunk call; } copyFrom = { __identifier("?copyFrom@LivingWorldArmy@@QAEXABV1@@Z") };
 	Rva00364980HeapElement *next = last;
 	--next;
 	while( compare( value, *next ) )

@@ -12,7 +12,7 @@ extern "C" int strcmp(const char *left, const char *right);
 
 
 extern void j_000336ae();
-extern void j_00016239();
+extern "C" void __identifier("?rva00521160@AptMapPreview@@QAEXPAVMapMetaData@@@Z")() throw(...);
 class BfmeObjENK;
 class MapMetaData
 {
@@ -202,6 +202,6 @@ void AptMapPreview::rva00521390(MapMetaData *metadata)
 	Rva00521160Unnamed *tail = (Rva00521160Unnamed *)this;
 	// Preserve the receiver and metadata without assigning a sibling identity.
 	typedef void (Rva00521160Unnamed::*CallFn)(MapMetaData *);
-	union { void (*fn)(); CallFn call; } target = { j_00016239 };
+	union { void (*fn)(); CallFn call; } target = { __identifier("?rva00521160@AptMapPreview@@QAEXPAVMapMetaData@@@Z") };
 	(tail->*target.call)(metadata);
 }

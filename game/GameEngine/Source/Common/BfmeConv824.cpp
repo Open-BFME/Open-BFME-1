@@ -1,6 +1,6 @@
 
 extern void *g_activeObj12F0610;
-extern "C" void __identifier("?j_0003ebad@@YAXXZ")(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 void __cdecl bfmeNotify1_574(void *obj, void *param);
 int __cdecl bfmeNotify2_574(void *obj, void *param);
 
@@ -8,7 +8,7 @@ void __cdecl bfmeHandleDeactivation574(void *obj, void *param)
 {
 	if (g_activeObj12F0610 == obj) {
 		g_activeObj12F0610 = 0;
-		__identifier("?j_0003ebad@@YAXXZ")("Step to ");
+		__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("Step to ");
 		bfmeNotify1_574(obj, param);
 		bfmeNotify2_574(obj, param);
 	}

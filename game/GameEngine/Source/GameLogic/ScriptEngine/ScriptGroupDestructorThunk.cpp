@@ -25,12 +25,12 @@ public:
 // through the class-qualified members: the group object's is 0x00002338 and
 // the script object's is 0x00022039, each a five-byte E9 rel32 claimed by
 // ?j_XXXXXXXX@@YAXXZ in game/gen_small/thunks_000.cpp and thunks_016.cpp.
-// Those thunk names are the only ones the ledger defines at those addresses,
-// so the calls name them; the member-pointer view of the union types the call
+// The calls name the matched bodies behind them; the member-pointer view of
+// the union types the call
 // thiscall (ecx = the pooled object, the flag 1 pushed by the caller) while
-// emitting a direct call to the thunk.
-extern "C" void __identifier("?j_00002338@@YAXXZ")();
-extern "C" void __identifier("?j_00022039@@YAXXZ")();
+// emitting a direct call.
+extern "C" void __identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_G?$PoolAllocation@VScriptPoolObject@@@@QAEPAXI@Z")() throw(...);
 
 // The pooled deletions are the two 38-byte bodies retail links at 0x00350E00
 // (script) and 0x00350E30 (group): each checks the pooled pointer, calls the
@@ -64,7 +64,7 @@ inline PoolAllocation<ScriptGroupPoolObject>::~PoolAllocation()
 			void (ScriptGroupPoolObject::*bfmeDelete)(int);
 		} drop;
 
-		drop.bfmeThunk = (void (*)())&__identifier("?j_00002338@@YAXXZ");
+		drop.bfmeThunk = (void (*)())&__identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z");
 		(m_object->*drop.bfmeDelete)(1);
 	}
 }
@@ -79,7 +79,7 @@ inline PoolAllocation<ScriptPoolObject>::~PoolAllocation()
 			void (ScriptPoolObject::*bfmeDelete)(int);
 		} drop;
 
-		drop.bfmeThunk = (void (*)())&__identifier("?j_00022039@@YAXXZ");
+		drop.bfmeThunk = (void (*)())&__identifier("??_G?$PoolAllocation@VScriptPoolObject@@@@QAEPAXI@Z");
 		(m_object->*drop.bfmeDelete)(1);
 	}
 }

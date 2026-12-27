@@ -20,7 +20,7 @@ private:
 	int m_head1;
 };
 
-extern void j_0000cec8();
+extern "C" void __identifier("?bfmeDoZN@Rva0035E710Owner@@QAEXPAXPAPAUBfmeNodeZN@@0@Z")() throw(...);
 
 struct BfmeNodeZN
 {
@@ -86,7 +86,7 @@ void BfmeNodeEAT::bfmeLinkEAT(BfmeNodeEAT *node, int *a, int *b)
 	while (!links.empty()) {
 		// Retail calls helper 0x0035E5A0 through its ILT thunk 0x0000CEC8.
 		typedef void (Rva0035E710Owner::*DoZN)(void *, BfmeNodeZN **, void *);
-		union { void (*fn)(); DoZN call; } doZN = { j_0000cec8 };
+		union { void (*fn)(); DoZN call; } doZN = { __identifier("?bfmeDoZN@Rva0035E710Owner@@QAEXPAXPAPAUBfmeNodeZN@@0@Z") };
 		(owner->*doZN.call)(node, links.back(), b);
 		links.pop_back();
 	}

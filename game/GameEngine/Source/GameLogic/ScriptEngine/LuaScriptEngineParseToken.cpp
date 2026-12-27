@@ -55,10 +55,10 @@ private:
 
 // getTailEAN (ILT 0x000262BA) and the EventList handler (ILT 0x0003ED33) are
 // reached through their five-byte thunks, called as thiscall members.
-extern void j_000262ba(void);
-extern void j_0003ed33(void);
+extern "C" void __identifier("?m@Gen_0035ef40@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?rva002EC0A0ParseTokenEventList@LuaScriptEngine@@QAEXPAVBfmeLexEAN@@@Z")() throw(...);
 
-extern void j_00049ae4();
+extern "C" void __identifier("?rva0035EE70@XmlNameSlotList@@QAEHXZ")() throw(...);
 
 typedef char *(BfmeLexEAN::*BfmeGetTailThunk)(void);
 typedef void (LuaScriptEngine::*LuaEventListThunk)(BfmeLexEAN *parser);
@@ -86,9 +86,9 @@ union XmlFinishCast
 void LuaScriptEngine::rva002EC770ParseToken(BfmeLexEAN *parser)
 {
 	XmlFinishCast finishCall;
-	finishCall.raw = &::j_00049ae4;
+	finishCall.raw = &__identifier("?rva0035EE70@XmlNameSlotList@@QAEHXZ");
 	BfmeGetTailCast tailCall;
-	tailCall.raw = &::j_000262ba;
+	tailCall.raw = &__identifier("?m@Gen_0035ef40@@QAEHXZ");
 	char *tail = (parser->*tailCall.member)();
 	int cmp = strcmp(tail, "SageLuaScriptSection");
 	if (cmp != 0)
@@ -112,7 +112,7 @@ void LuaScriptEngine::rva002EC770ParseToken(BfmeLexEAN *parser)
 			if (cmpEventList != 0)
 				return;
 			LuaEventListCast eventList;
-			eventList.raw = &::j_0003ed33;
+			eventList.raw = &__identifier("?rva002EC0A0ParseTokenEventList@LuaScriptEngine@@QAEXPAVBfmeLexEAN@@@Z");
 			(this->*eventList.member)(parser);
 		}
 		status = ((XmlNameSlotList *)parser->*finishCall.member)();

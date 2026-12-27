@@ -161,9 +161,9 @@ union AdjustFontSizeValue
 	AdjustFontSizeCall memberFunction;
 };
 
-extern void j_0003b75f();
-extern void j_0000abc3();
-extern void j_00004e67();
+extern "C" void __identifier("?copyStringAt7C4@Rva00415BF0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
+extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
+extern "C" void __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z")() throw(...);
 
 extern DisplayStringManager *TheDisplayStringManager;
 extern LanguageFilter *TheLanguageFilter;
@@ -194,9 +194,9 @@ void Drawable::setCaptionText( const UnicodeString &captionText )
 
 		if ( m_captionDisplayString == 0 )
 		{
-			CaptionFontNameValue fontNameCall = { j_0003b75f };
-			GetFontValue getFontCall = { j_0000abc3 };
-			AdjustFontSizeValue adjustCall = { j_00004e67 };
+			CaptionFontNameValue fontNameCall = { __identifier("?copyStringAt7C4@Rva00415BF0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ") };
+			GetFontValue getFontCall = { __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z") };
+			AdjustFontSizeValue adjustCall = { __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z") };
 			m_captionDisplayString = DRAWABLE_CAPTION_GLOBAL( DisplayStringManager, TheDisplayStringManager )
 				->newDisplayString();
 			GameFont *font =

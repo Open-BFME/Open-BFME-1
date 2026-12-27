@@ -4,9 +4,9 @@
 // The entry is a BfmeOwnVVB: the call goes through ILT 0x0000504C to the
 // matched BfmeOwnVVB::BfmeOwnVVB(void *) at 0x00190340.
 
-extern void j_0003f0bc();
-extern void j_0000bf2d();
-extern void j_00004e35();
+extern "C" void __identifier("?d_0036ef70Method@Rva0036EF70Owner@@QAE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?method@Rva00196C60@@QAE_NHHPAVGen_0018F210@@@Z")() throw(...);
+extern "C" void __identifier("?rva00375060@BfmeOwnerAA@@QAEXPAURva00375060Entry@@@Z")() throw(...);
 
 struct Gen00375590GetReceiver
 {
@@ -58,7 +58,7 @@ public:
 			void *asVoid;
 			Get asMember;
 		} getFunction;
-		getFunction.asVoid = (void *)j_0003f0bc;
+		getFunction.asVoid = (void *)__identifier("?d_0036ef70Method@Rva0036EF70Owner@@QAE?AW4NameKeyType@@XZ");
 		return (reinterpret_cast<Gen00375590GetReceiver *>(this)->*
 			getFunction.asMember)();
 	}
@@ -70,7 +70,7 @@ public:
 			void *asVoid;
 			Remove asMember;
 		} removeFunction;
-		removeFunction.asVoid = (void *)j_00004e35;
+		removeFunction.asVoid = (void *)__identifier("?rva00375060@BfmeOwnerAA@@QAEXPAURva00375060Entry@@@Z");
 		(reinterpret_cast<Gen00375590RemoveReceiver *>(this)->*
 			removeFunction.asMember)(entry);
 	}
@@ -92,7 +92,7 @@ void Gen_00375590::createPlayerObject()
 			void *asVoid;
 			Accept asMember;
 		} acceptFunction;
-		acceptFunction.asVoid = (void *)j_0000bf2d;
+		acceptFunction.asVoid = (void *)__identifier("?method@Rva00196C60@@QAE_NHHPAVGen_0018F210@@@Z");
 		if (!(reinterpret_cast<Gen00375590AcceptReceiver *>(
 			(Gen00375590PlayerList *)TheSidesList)->*acceptFunction.asMember)(
 			templateObject, index, entry))

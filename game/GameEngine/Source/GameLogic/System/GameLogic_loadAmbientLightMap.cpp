@@ -103,8 +103,8 @@ public:
 };
 extern TerrainLogic *TheTerrainLogic;
 
-extern void j_00010c8f();
-extern void j_00002ae5();
+extern "C" void __identifier("?loadAmbientLightMap@TerrainLogic@@QAEXVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?body@Rva001A3D10@@QAEXXZ")() throw(...);
 
 class GameLogic
 {
@@ -144,7 +144,7 @@ void GameLogic::loadAmbientLightMap(AsciiString mapName)
             void (*generic)();
             LoadAmbientLightMapCall typed;
         } loadAmbientLightMap;
-        loadAmbientLightMap.generic = j_00010c8f;
+        loadAmbientLightMap.generic = __identifier("?loadAmbientLightMap@TerrainLogic@@QAEXVAsciiString@@@Z");
 		(reinterpret_cast<TerrainLogic *>(TheTerrainLogic)->*
 			loadAmbientLightMap.typed)(AsciiString(fullFledgeFilename));
     }
@@ -156,7 +156,7 @@ void GameLogic::loadAmbientLightMap(AsciiString mapName)
             void (*generic)();
             ClearAmbientLightMapCall typed;
         } clearAmbientLightMap;
-        clearAmbientLightMap.generic = j_00002ae5;
+        clearAmbientLightMap.generic = __identifier("?body@Rva001A3D10@@QAEXXZ");
 		(reinterpret_cast<TerrainLogic *>(TheTerrainLogic)->*
 			clearAmbientLightMap.typed)();
 	}

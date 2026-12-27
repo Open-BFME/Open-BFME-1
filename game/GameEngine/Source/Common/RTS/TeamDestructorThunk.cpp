@@ -18,14 +18,14 @@ class Player;
 // The calls below are incremental-link thunks at the exact retail call sites.
 // The receiver and argument types are carried by the local shims; their
 // address-derived names do not claim an unproven source-level callee.
-extern void j_00042910();
-extern void j_0000e6b5();
-extern void j_00044f30();
-extern void j_00014dcb();
-extern void j_0001e416();
-extern void j_0001f1bd();
-extern void j_0001fe2e();
-extern void j_00049eb8();
+extern "C" void __identifier("?notifyOfTeamDestruction@ScriptEngine@@QAEXPAVTeam@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSetNeedsGateOpenRaw@Team@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z")() throw(...);
+extern "C" void __identifier("?preTeamDestroy@Player@@QAEXPBVTeam@@@Z")() throw(...);
+extern "C" void __identifier("?removeFrom_TeamInstanceList@TeamPrototype@@QAEXPAVTeam@@@Z")() throw(...);
+extern "C" void __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@@2@@_STL@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@UGen_t_000ef440_k4@@U1@U?$_Identity@UGen_t_000ef440_k4@@@_STL@@U?$less@UGen_t_000ef440_k4@@@3@V?$allocator@UGen_t_000ef440_k4@@@3@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
 
 // Receiver views for the thunked calls below.  They carry no members: the
 // thiscall shape of each call travels in the function-local member-pointer
@@ -59,14 +59,14 @@ public:
 	void clear()
 	{
 		typedef void (Rva000F4250Hash::*Fn)();
-		union { void (*fn)(); Fn call; } u = { j_0001f1bd };
+		union { void (*fn)(); Fn call; } u = { __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000f1c80_m4cd@@@_STL@@@2@@_STL@@QAEXXZ") };
 		(this->*u.call)();
 	}
 
 	void destroy()
 	{
 		typedef void (Rva000F4250Hash::*Fn)();
-		union { void (*fn)(); Fn call; } u = { j_00049eb8 };
+		union { void (*fn)(); Fn call; } u = { __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000f3980_p12cd@@@_STL@@@2@@_STL@@QAE@XZ") };
 		(this->*u.call)();
 	}
 
@@ -82,7 +82,7 @@ public:
 	void destroy()
 	{
 		typedef void (Rva000F4250GateSet::*Fn)();
-		union { void (*fn)(); Fn call; } u = { j_0001fe2e };
+		union { void (*fn)(); Fn call; } u = { __identifier("??1?$_Rb_tree@UGen_t_000ef440_k4@@U1@U?$_Identity@UGen_t_000ef440_k4@@@_STL@@U?$less@UGen_t_000ef440_k4@@@3@V?$allocator@UGen_t_000ef440_k4@@@3@@_STL@@QAE@XZ") };
 		(this->*u.call)();
 	}
 
@@ -288,15 +288,15 @@ private:
 Team::~Team()
 {
 	typedef void (Rva000F4250ScriptCall::*ScriptNotifyFn)( Team * );
-	union { void (*fn)(); ScriptNotifyFn call; } scriptNotify = { j_00042910 };
+	union { void (*fn)(); ScriptNotifyFn call; } scriptNotify = { __identifier("?notifyOfTeamDestruction@ScriptEngine@@QAEXPAVTeam@@@Z") };
 	typedef void (Rva000F4250GateCall::*GateSetFn)( UnsignedInt, UnsignedInt );
-	union { void (*fn)(); GateSetFn call; } gateSet = { j_0000e6b5 };
+	union { void (*fn)(); GateSetFn call; } gateSet = { __identifier("?bfmeSetNeedsGateOpenRaw@Team@@QAEXHH@Z") };
 	typedef Player *(Rva000F4250PlayerListCall::*NthPlayerFn)( int );
-	union { void (*fn)(); NthPlayerFn call; } nthPlayer = { j_00044f30 };
+	union { void (*fn)(); NthPlayerFn call; } nthPlayer = { __identifier("?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z") };
 	typedef void (Rva000F4250PlayerCall::*PreTeamDestroyFn)( const Team * );
-	union { void (*fn)(); PreTeamDestroyFn call; } preTeamDestroy = { j_00014dcb };
+	union { void (*fn)(); PreTeamDestroyFn call; } preTeamDestroy = { __identifier("?preTeamDestroy@Player@@QAEXPBVTeam@@@Z") };
 	typedef void (Rva000F4250PrototypeCall::*RemoveFn)( Team * );
-	union { void (*fn)(); RemoveFn call; } removeFromPrototype = { j_0001e416 };
+	union { void (*fn)(); RemoveFn call; } removeFromPrototype = { __identifier("?removeFrom_TeamInstanceList@TeamPrototype@@QAEXPAVTeam@@@Z") };
 
 	if ( TheScriptEngine )
 		(((Rva000F4250ScriptCall *)TheScriptEngine)->*scriptNotify.call)( this );

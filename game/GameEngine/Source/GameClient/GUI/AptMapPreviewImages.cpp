@@ -55,7 +55,7 @@ public:
     void _bfme_setTexture(const Rva0044F4D0 &texture);
 // Nothing defines this name; its pin is the five-byte ILT ?j_0002c9c1@@YAXXZ
 // (game/gen_small/thunks_021.cpp, matched gen-thunk, target 0x009d2330), so bind it there.
-#pragma comment(linker, "/alternatename:?_bfme_setTexture@Image@@QAEXABVRva0044F4D0@@@Z=?j_0002c9c1@@YAXXZ")
+#pragma comment(linker, "/alternatename:?_bfme_setTexture@Image@@QAEXABVRva0044F4D0@@@Z=?assign@Rva005D2330TextureRefOwner@@QAEXABURva005D2330TextureRef@@@Z")
 
     unsigned int setStatus(unsigned int bit);
     void setUV(Region2D *uv) { if (uv) m_uv = *uv; }
@@ -113,10 +113,10 @@ class MappedImageCollection
 class ImageCollection;
 extern ImageCollection *TheMappedImageCollection;
 
-// Retail reaches both callees through incremental-link thunks, so the calls
-// name the thunks directly: 0x0004032C and 0x0001D606.
-extern void j_0004032c();
-extern void j_0001d606();
+// Retail reaches both callees through incremental-link thunks, 0x0004032C and
+// 0x0001D606; the calls name the matched bodies behind them.
+extern "C" void __identifier("?_bfme_createMapPictureImage@@YAPAVImage@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z")() throw(...);
 
 class MapMetaData
 {
@@ -153,7 +153,7 @@ void AptMapPreview::bfmeSetMapPicture(MapMetaData *map)
 	if (map)
 	{
 		typedef Image *(__cdecl *CreateFn)(const AsciiString &);
-		union { void (*fn)(); CreateFn call; } uCreate = { j_0004032c };
+		union { void (*fn)(); CreateFn call; } uCreate = { __identifier("?_bfme_createMapPictureImage@@YAPAVImage@@ABVAsciiString@@@Z") };
 		picture = uCreate.call(map->m_mapName);
 		m_pictureOwned = true;
 	}
@@ -162,7 +162,7 @@ void AptMapPreview::bfmeSetMapPicture(MapMetaData *map)
 		{
 			AsciiString missingMap("MissingMap");
 			typedef const Image *(MappedImageCollection::*FindFn)(const AsciiString &);
-			union { void (*fn)(); FindFn call; } uFind = { j_0001d606 };
+			union { void (*fn)(); FindFn call; } uFind = { __identifier("?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z") };
 			picture = (Image *)(reinterpret_cast<MappedImageCollection *>(TheMappedImageCollection)->*uFind.call)(missingMap);
 		}
 		m_pictureOwned = false;

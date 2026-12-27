@@ -23,7 +23,7 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 
 NameKeyType NAMEKEY(const char *name);
 
-extern "C" void __identifier("?j_0003ebad@@YAXXZ")(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 int bfmeNotify2_574(void *state, void *parameter);
 extern "C" int io_debug(lua_State *state);
 
@@ -63,7 +63,7 @@ struct BfmeCallJ63
 // Nothing defines this name; symbols.csv pins it at 0x0000634D, the five-byte
 // ILT ?j_0000634d@@YAXXZ (game/gen_small/thunks_002.cpp, matched gen-thunk) that
 // retail's broadcast callbacks reach with the event pointer, so bind it there.
-#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
+#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?rva002E4CA0@Rva002E4CA0@@QBEPAXH@Z")
 // ?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@W4NameKeyType@@1@Z is pinned at 0x0026ED80 (symbols.csv), which game/GameEngine/Source/Common/BfmeConv818.cpp already defines as the matched 22-byte body ?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@@Z (retail 0x0026ED80, 22 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
 #pragma comment(linker, "/alternatename:?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@W4NameKeyType@@1@Z=?doProcess@BfmeThingED8@@QAEXPAUBfmeArgED8@@@Z")
 };
@@ -119,7 +119,7 @@ int ObjectSpy(lua_State *state)
 	}
 
 debugMode:
-	__identifier("?j_0003ebad@@YAXXZ")(
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(
 		"\nEntering LUA debug mode.  Type ? for help, 'cont' to exit debug mode\n");
 	bfmeNotify2_574(state, 0);
 	return 0;

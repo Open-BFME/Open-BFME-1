@@ -58,12 +58,12 @@ private:
 
 // Retail reaches body 0x0035C400 (still a gen-dump row, no definition of
 // findOrCreateIndex) through ILT 0x000333C5.
-extern void j_000333c5();
+extern "C" void __identifier("?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z")() throw(...);
 
 int Rva00359330StringRecordTable::addNode(AsciiString *name)
 {
 	typedef int (Rva00359330StringRecordTable::*FindFn)(AsciiString *name);
-	union { void (*fn)(); FindFn call; } find = { j_000333c5 };
+	union { void (*fn)(); FindFn call; } find = { __identifier("?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z") };
 	int index = (this->*find.call)(name);
 	if (index != -1)
 	{

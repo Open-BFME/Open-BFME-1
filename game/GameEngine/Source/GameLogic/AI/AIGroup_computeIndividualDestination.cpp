@@ -109,7 +109,7 @@ public:
 extern TerrainLogic *TheTerrainLogic;
 
 // Retail ILT thunk at 0x000294E2 reached from AIGroup::computeIndividualDestination.
-extern void j_000294e2();
+extern "C" void __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z")() throw(...);
 
 extern "C" void __identifier("?adjustDestination@Pathfinder@@QAE_NPAVObject@@ABVLocomotorSet@@PAVCoord3D@@PBV4@@Z")(void);
 
@@ -254,7 +254,7 @@ inline __declspec(noinline) void AIGroup::computeIndividualDestination(Coord3D *
 			// Retail routes this call through the ILT thunk at 0x000294E2.
 			typedef void (Pathfinder::*Fn)(Object *, const Coord3D *, int,
 				const char *, int);
-			union { void (*fn)(); Fn call; } u = { j_000294e2 };
+			union { void (*fn)(); Fn call; } u = { __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z") };
 			(TheAI->pathfinder()->*u.call)(object, individualDestination, 1,
 				"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Ai\\AIGroup.cpp", 0x233);
 		}

@@ -152,7 +152,7 @@ public:
 // at 0x0001192D, which the ledger defines as ?j_0001192d@@YAXXZ
 // (game/gen_small/thunks_008.cpp).  Reference that stub by its ledger name and
 // reach it through the usual thiscall cast so the emitted call is unchanged.
-extern void j_0001192d();
+extern "C" void __identifier("?releaseWeaponLock@WeaponSet@@QAEXW4WeaponLockType@@@Z")() throw(...);
 
 template <typename Ret, typename Recv, typename Arg>
 static Ret CallOn(Recv *object, void (*function)(void), Arg arg)
@@ -190,5 +190,5 @@ void BfmeThing916D::bfmeGo916D(void *a)
 	BfmeSub916D *s = m_bfmeSub;
 	if (s)
 		s->bfmeVirt916D(a);
-	CallOn<void>(&m_bfmeTail, j_0001192d, a);
+	CallOn<void>(&m_bfmeTail, __identifier("?releaseWeaponLock@WeaponSet@@QAEXW4WeaponLockType@@@Z"), a);
 }

@@ -17,14 +17,14 @@ extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 inline AsciiString::~AsciiString(){((StringBase<char>*)this)->~StringBase<char>();}
 inline AsciiString &AsciiString::operator=(const char *s){((StringBase<char>*)this)->set(s,s?strlen(s):0);return *this;}
-extern void j_0003e6da();
-extern void j_0001391c();
+extern "C" void __identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z")() throw(...);
+extern "C" void __identifier("?testMinimumRequirements@@YA_NPAW4ChipsetType@@PAW4CpuType@@PAH2PAM33@Z")() throw(...);
 class __single_inheritance Rva0007E0F0Calls{};
 // A local helper, not a specialization of operator[]: a specialization is emitted
 // as a COMDAT that competes with the matched map operator at 0x0007DF70.
 static __forceinline AsciiString &preferenceValue(std::map<AsciiString,AsciiString> &map,const AsciiString &key){
  typedef AsciiString &(Rva0007E0F0Calls::*F)(const AsciiString&);
- union{void(*p)();F f;}u;u.p=j_0003e6da;
+ union{void(*p)();F f;}u;u.p=__identifier("??A?$map@VAsciiString@@V1@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAVAsciiString@@ABV2@@Z");
  return (((Rva0007E0F0Calls*)&map)->*u.f)(key);
 }
 static const char *StaticGameLODNames[]={"VeryLow","Low","Medium","High","UltraHigh","Custom"};
@@ -57,7 +57,7 @@ StaticGameLODLevel GameLODManager::findStaticLODLevel(void)
 		view->m_idealDetailLevel = (StaticGameLODLevel)0;
 
 		//get system configuration - only need video chip type, got rest in ::init().
-		((void (__cdecl *)(Int*,Int*,Int*,Int*,Real*,Real*,Real*))j_0001391c)(&view->m_videoChipType,0,0,0,0,0,0);
+		((void (__cdecl *)(Int*,Int*,Int*,Int*,Real*,Real*,Real*))__identifier("?testMinimumRequirements@@YA_NPAW4ChipsetType@@PAW4CpuType@@PAH2PAM33@Z"))(&view->m_videoChipType,0,0,0,0,0,0);
 		if (view->m_videoChipType == DC_UNKNOWN)
 			view->m_videoChipType = 1;	//presume it's at least GeForce2 level
 

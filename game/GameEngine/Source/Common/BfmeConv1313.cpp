@@ -1,92 +1,93 @@
 // Open-BFME5 conversions.
 //
 // The retail calls land on ILT thunks (0x00039C2F, 0x0001E402, 0x0003F9EA,
-// 0x0000C9B4), so each reference is spelled as that thunk's real symbol, the
-// idiom BfmeConv1808.cpp uses. VC7.1 rejects __thiscall on a free function
+// 0x0000C9B4), so each reference names the matched body behind its thunk; the
+// few whose body has no unambiguous name keep the thunk's symbol. VC7.1
+// rejects __thiscall on a free function
 // pointer (C4234), so the thunks called with ecx = this go through a
 // member-function pointer, the idiom MilesAudioManagerRva006A5E60.cpp uses.
 
-extern "C" void __cdecl __identifier("?j_00039c2f@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0001e402@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0003f9ea@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0000c9b4@@YAXXZ")(void *what, int *tail);
+extern "C" void __identifier("??0Rva0006B690TailDtor@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?setDisabled@Object@@QAEXW4DisabledType@@@Z")() throw(...);
+extern "C" void __identifier("?onEnterReached@DockUpdate@@UAEXPAVObject@@@Z")() throw(...);
+extern "C" void __cdecl __identifier("?Rva0010C3C0@@YAAAVXfer@@PAVMidVirtualSlot90Receiver@@PAX@Z")(void *what, int *tail);
 
 extern "C" __declspec(dllimport) void *__stdcall SetErrorMode(int a);
 
 // 0x0111C9A8 is the W3D/Win32 GameEngine vftable; symbols.csv pins it as
 // ?g_bfme928Vft@@3PADA, the spelling BfmeConv928.cpp already uses.
-extern "C" void __cdecl __identifier("?j_00021571@@YAXXZ")();
+extern "C" void __identifier("??_GGen_dtor_006bafa0@@UAEPAXI@Z")() throw(...);
 extern "C" void __cdecl __identifier("?j_0002badf@@YAXXZ")();
 extern "C" void __cdecl __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")();
-extern "C" void __cdecl __identifier("?j_000436b2@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00018d81@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00045ac0@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00033497@@YAXXZ")();
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Win32GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Win32GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
 extern "C" void __cdecl __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")();
 extern "C" void __cdecl __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")();
-extern "C" void __cdecl __identifier("?j_0003f512@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_000173e6@@YAXXZ")();
+extern "C" void __identifier("?init@GameEngine@@UAEXHQAPAD@Z")() throw(...);
+extern "C" void __identifier("?execute@GameEngine@@UAEXXZ")() throw(...);
 extern "C" void __cdecl __identifier("?j_000190f6@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00040435@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0002a0ea@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0002700c@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00034ee6@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0001c6cf@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0003e789@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00023b7d@@YAXXZ")();
+extern "C" void __identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?setFirstUpdate@AcademyStats@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?getQuitting@GameEngine@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?Gen_0006c170@@YAXXZ")() throw(...);
+extern "C" void __identifier("?serviceWindowsOS@Win32GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0006b6b0@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?setGameInProgress@GameInfo@@QAEX_N@Z")() throw(...);
 extern "C" void __cdecl __identifier("?j_0000eb7e@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0003da96@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0001c4ae@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_000418f3@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00025644@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_000260f8@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00041605@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0000c9c3@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00038eb0@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00041ab0@@YAXXZ")();
+extern "C" void __identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ")() throw(...);
+extern "C" void __identifier("?createGameLogic@Win32GameEngine@@MAEPAVGameLogic@@XZ")() throw(...);
+extern "C" void __identifier("?make006BA850@@YAPAVGen006FB500@@XZ")() throw(...);
+extern "C" void __identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ")() throw(...);
+extern "C" void __identifier("?createModuleFactory@Win32GameEngine@@MAEPAVModuleFactory@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeNewRva006C0570@@YAPAVRva006C0570@@XZ")() throw(...);
+extern "C" void __identifier("?createFunctionLexicon@Win32GameEngine@@MAEPAVFunctionLexicon@@XZ")() throw(...);
+extern "C" void __identifier("?make006BAA10@@YAPAVGen006C1D70@@XZ")() throw(...);
+extern "C" void __identifier("?make006BA9A0@@YAPAVGen006FA630@@XZ")() throw(...);
 extern "C" void __cdecl __identifier("?j_00023df3@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0001dc7d@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0002cd45@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00008ce7@@YAXXZ")();
+extern "C" void __identifier("?make006BAA90@@YAPAVGen0078ABB0@@XZ")() throw(...);
+extern "C" void __identifier("?_bfme_updateNetworkAndLogic@GameEngine@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?_bfme_updateClientSubsystems@GameEngine@@UAEXXZ")() throw(...);
 // C++ view of the same symbol: 33 four-byte slots (sizes the datum).
 extern char g_bfme928Vft[132];
 // Retail 0x0111C9A8 slots, read from the image (vtable_lookup.py); each is the
 // ILT thunk or direct body retail stores there.
 extern "C" void *__identifier("?g_bfme928Vft@@3PADA")[] =
 {
-	(void *)&__identifier("?j_00021571@@YAXXZ"),
+	(void *)&__identifier("??_GGen_dtor_006bafa0@@UAEPAXI@Z"),
 	(void *)&__identifier("?j_0002badf@@YAXXZ"),
 	(void *)&__identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ"),
-	(void *)&__identifier("?j_000436b2@@YAXXZ"),
-	(void *)&__identifier("?j_00018d81@@YAXXZ"),
-	(void *)&__identifier("?j_00045ac0@@YAXXZ"),
-	(void *)&__identifier("?j_00033497@@YAXXZ"),
+	(void *)&__identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ"),
+	(void *)&__identifier("?reset@Win32GameEngine@@UAEXXZ"),
+	(void *)&__identifier("?update@Win32GameEngine@@UAEXXZ"),
+	(void *)&__identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z"),
 	(void *)&__identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ"),
 	(void *)&__identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z"),
-	(void *)&__identifier("?j_0003f512@@YAXXZ"),
-	(void *)&__identifier("?j_000173e6@@YAXXZ"),
+	(void *)&__identifier("?init@GameEngine@@UAEXHQAPAD@Z"),
+	(void *)&__identifier("?execute@GameEngine@@UAEXXZ"),
 	(void *)&__identifier("?j_000190f6@@YAXXZ"),
-	(void *)&__identifier("?j_00040435@@YAXXZ"),
-	(void *)&__identifier("?j_0002a0ea@@YAXXZ"),
-	(void *)&__identifier("?j_0002700c@@YAXXZ"),
-	(void *)&__identifier("?j_00034ee6@@YAXXZ"),
-	(void *)&__identifier("?j_0001c6cf@@YAXXZ"),
-	(void *)&__identifier("?j_0003e789@@YAXXZ"),
-	(void *)&__identifier("?j_00023b7d@@YAXXZ"),
+	(void *)&__identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ"),
+	(void *)&__identifier("?setFirstUpdate@AcademyStats@@QAEX_N@Z"),
+	(void *)&__identifier("?getQuitting@GameEngine@@UAE_NXZ"),
+	(void *)&__identifier("?Gen_0006c170@@YAXXZ"),
+	(void *)&__identifier("?serviceWindowsOS@Win32GameEngine@@UAEXXZ"),
+	(void *)&__identifier("?m@Gen_0006b6b0@@QAEDXZ"),
+	(void *)&__identifier("?setGameInProgress@GameInfo@@QAEX_N@Z"),
 	(void *)&__identifier("?j_0000eb7e@@YAXXZ"),
-	(void *)&__identifier("?j_0003da96@@YAXXZ"),
-	(void *)&__identifier("?j_0001c4ae@@YAXXZ"),
-	(void *)&__identifier("?j_000418f3@@YAXXZ"),
-	(void *)&__identifier("?j_00025644@@YAXXZ"),
-	(void *)&__identifier("?j_000260f8@@YAXXZ"),
-	(void *)&__identifier("?j_00041605@@YAXXZ"),
-	(void *)&__identifier("?j_0000c9c3@@YAXXZ"),
-	(void *)&__identifier("?j_00038eb0@@YAXXZ"),
-	(void *)&__identifier("?j_00041ab0@@YAXXZ"),
+	(void *)&__identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ"),
+	(void *)&__identifier("?createGameLogic@Win32GameEngine@@MAEPAVGameLogic@@XZ"),
+	(void *)&__identifier("?make006BA850@@YAPAVGen006FB500@@XZ"),
+	(void *)&__identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ"),
+	(void *)&__identifier("?createModuleFactory@Win32GameEngine@@MAEPAVModuleFactory@@XZ"),
+	(void *)&__identifier("?bfmeNewRva006C0570@@YAPAVRva006C0570@@XZ"),
+	(void *)&__identifier("?createFunctionLexicon@Win32GameEngine@@MAEPAVFunctionLexicon@@XZ"),
+	(void *)&__identifier("?make006BAA10@@YAPAVGen006C1D70@@XZ"),
+	(void *)&__identifier("?make006BA9A0@@YAPAVGen006FA630@@XZ"),
 	(void *)&__identifier("?j_00023df3@@YAXXZ"),
-	(void *)&__identifier("?j_0001dc7d@@YAXXZ"),
-	(void *)&__identifier("?j_0002cd45@@YAXXZ"),
-	(void *)&__identifier("?j_00008ce7@@YAXXZ")
+	(void *)&__identifier("?make006BAA90@@YAPAVGen0078ABB0@@XZ"),
+	(void *)&__identifier("?_bfme_updateNetworkAndLogic@GameEngine@@UAEXH@Z"),
+	(void *)&__identifier("?_bfme_updateClientSubsystems@GameEngine@@UAEXXZ")
 };
 
 class BfmeThingTGE
@@ -132,7 +133,7 @@ union UseThunkTGB
 BfmeThingTGE::BfmeThingTGE()
 {
 	BaseThunkTGE base;
-	base.raw = __identifier("?j_00039c2f@@YAXXZ");
+	base.raw = __identifier("??0Rva0006B690TailDtor@@QAE@XZ");
 	(this->*base.member)();
 	m_bfmeVft = __identifier("?g_bfme928Vft@@3PADA");
 	m_bfmeHandle = SetErrorMode(1);
@@ -141,11 +142,11 @@ BfmeThingTGE::BfmeThingTGE()
 void BfmeThingTGB::bfmeGoTGB(int a)
 {
 	SetThunkTGB set;
-	set.raw = __identifier("?j_0001e402@@YAXXZ");
+	set.raw = __identifier("?setDisabled@Object@@QAEXW4DisabledType@@@Z");
 	((*(BfmeSubTGB **)((char *)this - 0x18))->*set.member)(3);
 
 	UseThunkTGB use;
-	use.raw = __identifier("?j_0003f9ea@@YAXXZ");
+	use.raw = __identifier("?onEnterReached@DockUpdate@@UAEXPAVObject@@@Z");
 	(this->*use.member)(a);
 }
 
@@ -189,5 +190,5 @@ public:
 
 void bfmeGoTGC(BfmeSourceTGC *src, BfmeArgTGC *p)
 {
-	__identifier("?j_0000c9b4@@YAXXZ")(src->bfmeGetTGC(p), &p->m_bfmeTail);
+	__identifier("?Rva0010C3C0@@YAAAVXfer@@PAVMidVirtualSlot90Receiver@@PAX@Z")(src->bfmeGetTGC(p), &p->m_bfmeTail);
 }

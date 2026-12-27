@@ -2,7 +2,7 @@
 //
 // Retail 0x0055C480: set APT:ChatFriendLogInMessage then invoke ChatMessageOpen
 // on the movie at this+0x250.
-extern void j_00015235();
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 struct AptChatFriendLogInDispatchReceiver
 {
@@ -49,7 +49,7 @@ void BfmeAptChatFriendLogIn::showFriendLogIn( const UnicodeString &text )
 		void *asVoid;
 		Dispatch asMember;
 	} dispatchFunction;
-	dispatchFunction.asVoid = (void *)j_00015235;
+	dispatchFunction.asVoid = (void *)__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
 	(reinterpret_cast<AptChatFriendLogInDispatchReceiver *>(g_rva012F19E8WindowManager)->*
 		dispatchFunction.asMember)(m_movie, "ChatMessageOpen", 0, 0, 0, 0, 0, 0);
 }

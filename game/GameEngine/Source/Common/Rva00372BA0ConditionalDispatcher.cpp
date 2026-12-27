@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX
 
-void j_00045c7d();
-void j_00041eca();
+extern "C" void __identifier("?rva00370DE0@CastleBehavior@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeRemove@Gen_00371090@@QAEXPAVBfmeKeyThing@@@Z")() throw(...);
 
 typedef void (__stdcall *Rva00372BA0TrueHandler)(void *);
 
@@ -22,12 +22,12 @@ void Rva00372BA0ConditionalDispatcher(void *first, void *second, bool enabled)
 		if (enabled)
 		{
 			void *value = firstValue;
-			((Rva00372BA0TrueHandler)j_00045c7d)(value);
+			((Rva00372BA0TrueHandler)__identifier("?rva00370DE0@CastleBehavior@@QAEXPAVObject@@@Z"))(value);
 			return;
 		}
 
 		union { void *asVoid; Rva00372BA0FalseHandler asMember; } removeCast;
-		removeCast.asVoid = (void *)j_00041eca;
+		removeCast.asVoid = (void *)__identifier("?bfmeRemove@Gen_00371090@@QAEXPAVBfmeKeyThing@@@Z");
 		(secondValue->*removeCast.asMember)(firstValue);
 	}
 }

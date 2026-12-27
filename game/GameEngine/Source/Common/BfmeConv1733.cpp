@@ -26,11 +26,11 @@ public:
 	BfmeTagZBRefCounted *m_bfmeTagZB;
 };
 
-extern void j_0004782a();
+extern "C" void __identifier("?Rva00522990ConfigureMessageBox@@YAXHABVUnicodeStringYX@@0URva522990RefPtr@@1@Z")() throw(...);
 
 void __cdecl bfmeSendZB(void *first, void *second, void *third, BfmeTagZB tag)
 {
-	((void (__cdecl *)(void *, void *, void *, BfmeTagZB, BfmeTagZB))j_0004782a)(
+	((void (__cdecl *)(void *, void *, void *, BfmeTagZB, BfmeTagZB))__identifier("?Rva00522990ConfigureMessageBox@@YAXHABVUnicodeStringYX@@0URva522990RefPtr@@1@Z"))(
 		first, second, third, tag, BfmeTagZB());
 }
 

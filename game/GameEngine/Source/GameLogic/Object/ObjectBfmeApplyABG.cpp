@@ -62,9 +62,9 @@ extern ControlBar *TheControlBar;
 
 class Object;
 // doCommandButton is reached through ILT 0x000063CF, the ledger's 5-byte row
-// ?j_000063cf@@YAXXZ (symbols.csv pins the method name there and nothing
-// defines it), through a raw pointer bridge that keeps the thiscall shape.
-void j_000063cf();
+// ?j_000063cf@@YAXXZ; the call names the matched body behind it, through a raw
+// pointer bridge that keeps the thiscall shape.
+extern "C" void __identifier("?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z")() throw(...);
 typedef void (Object::*ObjectDoCommandButton)(const CommandButton *button, Int source, Int extra);
 
 class Object
@@ -129,7 +129,7 @@ void BfmeK1094::bfmeApplyABG(void *a, void *b)
 				else
 				{
 					union { void (*raw)(void); ObjectDoCommandButton typed; } doCommandButton;
-					doCommandButton.raw = &j_000063cf;
+					doCommandButton.raw = &__identifier("?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z");
 					(((Object *)this)->*doCommandButton.typed)(button, source, 0);
 					return;
 				}

@@ -18,7 +18,7 @@ public:
 	void invoke(const AsciiString &name, bool a, int b, int c, int d);
 };
 
-extern void j_000391c6();
+extern "C" void __identifier("?invoke@S4Sink004135C0@@QAEXABVAsciiString@@HHHH@Z")() throw(...);
 
 
 
@@ -59,7 +59,7 @@ int ObjectHideSubObject(lua_State *state)
 	{
 		AsciiString name(lua_tostring(state, 2));
 		typedef void (S4Sink004135C0::*Invoke)(const AsciiString &, bool, int, int, int);
-		union { void (*fn)(); Invoke call; } u = { j_000391c6 };
+		union { void (*fn)(); Invoke call; } u = { __identifier("?invoke@S4Sink004135C0@@QAEXABVAsciiString@@HHHH@Z") };
 		(object->getDrawable()->*u.call)(
 			name, Rva00990210Lookup(state, 3) == 0, 0, 0, 0);
 	}

@@ -123,8 +123,8 @@ extern "C" int _bfmeVftXB[];
 extern "C" int __identifier("??_7BfmeParserBindingVE@@6B@")[];
 #define g_0109BFD4 __identifier("??_7BfmeParserBindingVE@@6B@")
 void bfmeChunkParserVE();
-void j_0004a755();
-void j_000283a3();
+extern "C" void __identifier("?loadTeams@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")() throw(...);
 class ParserBase0019EC80 {
 public:
  ParserBase0019EC80(DataChunkInput *file,const AsciiString &label,const AsciiString &parent) {
@@ -182,9 +182,9 @@ SidesList *CachedSidesLoader0019EC80::load(const AsciiString &name) {
   SidesList *sides=new SidesList;
   sides->addEmptySide();sides->addEmptySide();
   DataChunkInput input(&file);
-  ParserBinding0019EC80 teams(sides,callbackAt0019EC80((unsigned)j_0004a755),&input,AsciiString("Teams"));
+  ParserBinding0019EC80 teams(sides,callbackAt0019EC80((unsigned)__identifier("?loadTeams@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")),&input,AsciiString("Teams"));
   BfmeOwnCP scripts(sides,&input);
-  ParserBinding0019EC80 libraries(sides,callbackAt0019EC80((unsigned)j_000283a3),&input,AsciiString("LibraryMapLists"));
+  ParserBinding0019EC80 libraries(sides,callbackAt0019EC80((unsigned)__identifier("?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")),&input,AsciiString("LibraryMapLists"));
   if(!input.parse(0)) return 0;
   file.close();
   entries_.push_back(_STL::make_pair(name,sides));

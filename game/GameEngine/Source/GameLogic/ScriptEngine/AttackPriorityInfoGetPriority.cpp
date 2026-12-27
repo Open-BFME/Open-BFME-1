@@ -43,9 +43,9 @@ private:
 };
 
 // getFinalOverride is reached through ILT 0x000022BB (body 0x00087A80, matched as
-// Overridable::getFinalOverride); the ledger defines that ILT as ?j_000022bb@@YAXXZ,
-// so the call names it through a member pointer.
-extern void j_000022bb(void);
+// Overridable::getFinalOverride); the call names that body through a member
+// pointer.
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 // bfmeFind is reached through ILT 0x0001FF05, which the ledger defines as j_0001ff05.
 extern void j_0001ff05(void);
@@ -58,7 +58,7 @@ Int AttackPriorityInfo::getPriority(const ThingTemplate *thingTemplate) const
 	{
 		const ThingTemplate *resolved = thingTemplate;
 		union { void (*raw)(void); ThingTemplate *(ThingTemplate::*member)(); } finalOverride;
-		finalOverride.raw = j_000022bb;
+		finalOverride.raw = __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 		if (thingTemplate->m_nextOverride)
 			resolved = (thingTemplate->m_nextOverride->*finalOverride.member)();
 

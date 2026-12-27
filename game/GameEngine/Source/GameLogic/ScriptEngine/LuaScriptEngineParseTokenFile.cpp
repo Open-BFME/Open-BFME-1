@@ -36,9 +36,9 @@ public:
 
 extern FileSystem *TheFileSystem;
 
-extern void j_0000e7a0();      // retail ILT thunk for the BfmeLexEAN cleanup
-extern void j_00049ae4();      // retail ILT thunk for the XmlNameSlotList slot
-extern void j_0000ed95();      // retail ILT thunk for LuaScriptEngine::ParseToken
+extern "C" void __identifier("?bfmeFlush@Gen_0035EE50@@QAEXXZ")() throw(...);      // retail ILT thunk for the BfmeLexEAN cleanup
+extern "C" void __identifier("?rva0035EE70@XmlNameSlotList@@QAEHXZ")() throw(...);      // retail ILT thunk for the XmlNameSlotList slot
+extern "C" void __identifier("?rva002EC770ParseToken@LuaScriptEngine@@QAEXPAVBfmeLexEAN@@@Z")() throw(...);      // retail ILT thunk for LuaScriptEngine::ParseToken
 
 class BfmeLexEAN
 {
@@ -46,12 +46,12 @@ public:
 	BfmeLexEAN(char *text, char *buffer, Int limit);
 
 	// Retail cleans the lexer up through its ILT thunk at 0x0000e7a0, so the
-	// cleanup body is written here and inlined at every scope exit: the
-	// generated call carries the thunk's own name.
+	// cleanup body is written here and inlined at every scope exit: the generated
+	// call carries the name of the body behind it.
 	__forceinline ~BfmeLexEAN()
 	{
 		typedef void (BfmeLexEAN::*Cleanup)(void);
-		union { void (*fn)(); Cleanup call; } cleanup = { j_0000e7a0 };
+		union { void (*fn)(); Cleanup call; } cleanup = { __identifier("?bfmeFlush@Gen_0035EE50@@QAEXXZ") };
 		(this->*cleanup.call)();
 	}
 
@@ -102,13 +102,13 @@ void LuaScriptEngine::rva002EC840ParseTokenFile(const char *filename, Bool keepO
 		typedef void (LuaScriptEngine::*ParseToken)(BfmeLexEAN *);
 		for (;;)
 		{
-			union { void (*fn)(); Slot call; } slot = { j_00049ae4 };
+			union { void (*fn)(); Slot call; } slot = { __identifier("?rva0035EE70@XmlNameSlotList@@QAEHXZ") };
 			Int status = (((XmlNameSlotList *)&parser)->*slot.call)();
 			if (status == 0)
 				break;
 			if (--status != 0)
 				return;
-			union { void (*fn)(); ParseToken call; } parse = { j_0000ed95 };
+			union { void (*fn)(); ParseToken call; } parse = { __identifier("?rva002EC770ParseToken@LuaScriptEngine@@QAEXPAVBfmeLexEAN@@@Z") };
 			(this->*parse.call)(&parser);
 		}
 

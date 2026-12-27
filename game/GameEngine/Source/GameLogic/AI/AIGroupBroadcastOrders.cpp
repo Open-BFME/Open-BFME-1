@@ -159,9 +159,9 @@ public:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h
 class UpgradeCenter {};
 
-extern "C" void __cdecl __identifier("?j_000063cf@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00026ef4@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_0001cea9@@YAXXZ")();
+extern "C" void __identifier("?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z")() throw(...);
+extern "C" void __identifier("?doCommandButtonAtPosition@Object@@QAEXPBVCommandButton@@PBVCoord3D@@W4CommandSourceType@@_N@Z")() throw(...);
+extern "C" void __identifier("?canAffordUpgrade@UpgradeCenter@@QBE_NPAVPlayer@@PBVUpgradeTemplate@@PBVThingTemplate@@_N@Z")() throw(...);
 
 extern BuildAssistant *TheBuildAssistant;
 extern UpgradeCenter *TheUpgradeCenter;
@@ -225,7 +225,7 @@ void AIGroup::groupDoCommandButton( const CommandButton *commandButton, CommandS
 		union {
 			void (*raw)();
 			void (Object::*member)(const CommandButton *, Int, Int);
-		} handoff = { __identifier("?j_000063cf@@YAXXZ") };
+		} handoff = { __identifier("?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z") };
 		(source->*handoff.member)( commandButton, commandSource, 0 );
 	}  // end for, i
 }
@@ -248,7 +248,7 @@ void AIGroup::groupDoCommandButtonAtPosition( const CommandButton *commandButton
 		union {
 			void (*raw)();
 			void (Object::*member)(const CommandButton *, const Coord3D *, CommandSourceType, Bool);
-		} handoff = { __identifier("?j_00026ef4@@YAXXZ") };
+		} handoff = { __identifier("?doCommandButtonAtPosition@Object@@QAEXPBVCommandButton@@PBVCoord3D@@W4CommandSourceType@@_N@Z") };
 		(source->*handoff.member)( commandButton, position, commandSource, false );
 	}  // end for, i
 }
@@ -298,7 +298,7 @@ void AIGroup::queueUpgrade( const UpgradeTemplate *upgrade, Bool bfmeFlag )
 		union {
 			void (*raw)();
 			Bool (UpgradeCenter::*member)(Player *, const UpgradeTemplate *, Bool, Bool) const;
-		} handoff = { __identifier("?j_0001cea9@@YAXXZ") };
+		} handoff = { __identifier("?canAffordUpgrade@UpgradeCenter@@QBE_NPAVPlayer@@PBVUpgradeTemplate@@PBVThingTemplate@@_N@Z") };
 		if( ! (TheUpgradeCenter->*handoff.member)( thisMember->getControllingPlayer(), upgrade, bfmeFlag, false ) )
 		{
 			continue;

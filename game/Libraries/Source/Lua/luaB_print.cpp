@@ -13,7 +13,7 @@ void lua_error(lua_State *state, const char *message);
 }
 
 // Retail's 0x3EBAD logger thunk is defined under its address-derived ILT name.
-extern "C" void __identifier("?j_0003ebad@@YAXXZ")(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 
 extern "C" int luaB_print(lua_State *state)
 {
@@ -31,10 +31,10 @@ extern "C" int luaB_print(lua_State *state)
         if (text == 0)
             lua_error(state, "`tostring' must return a string to `print'");
         if (index > 1)
-            __identifier("?j_0003ebad@@YAXXZ")( "\t" );
-        __identifier("?j_0003ebad@@YAXXZ")( text );
+            __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")( "\t" );
+        __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")( text );
         lua_settop(state, -2);
     }
-    __identifier("?j_0003ebad@@YAXXZ")( "\n" );
+    __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")( "\n" );
     return 0;
 }

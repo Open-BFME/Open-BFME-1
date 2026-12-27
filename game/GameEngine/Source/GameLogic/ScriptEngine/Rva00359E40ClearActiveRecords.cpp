@@ -7,7 +7,7 @@ struct Rva00359E40Version;
 
 void __cdecl operator delete(void *block);
 
-extern void j_00028ec0();
+extern "C" void __identifier("?invoke@Rva00354A60@@QAEXXZ")() throw(...);
 
 class BfmeNodeY
 {
@@ -20,7 +20,7 @@ public:
 			void (__cdecl *raw)(void);
 			Destructor member;
 		} thunk;
-		thunk.raw = ::j_00028ec0;
+		thunk.raw = __identifier("?invoke@Rva00354A60@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 
@@ -72,7 +72,7 @@ void Rva003594A0::method()
 	}
 }
 
-extern void j_00042a32();
+extern "C" void __identifier("??1Rva00354A00Node@@QAE@XZ")() throw(...);
 
 class Rva003592A0NodeLink
 {
@@ -87,7 +87,7 @@ public:
 			void (__cdecl *raw)(void);
 			Destructor member;
 		} thunk;
-		thunk.raw = ::j_00042a32;
+		thunk.raw = __identifier("??1Rva00354A00Node@@QAE@XZ");
 		(this->*thunk.member)();
 	}
 };
@@ -148,9 +148,9 @@ private:
 	Rva00359E40Table m_groupTable;
 };
 
-extern void j_00020b53();
-extern void j_00029429();
-extern void j_0003bed0();
+extern "C" void __identifier("?rvaProcess@Rva00359E40HeldBody@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?rva003592A0@Rva00359E40Table@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?method@Rva003594A0@@QAEXXZ")() throw(...);
 
 static __forceinline void rva00359E40Process(
 	Rva00359E40HeldBody *owner, void *heads)
@@ -161,7 +161,7 @@ static __forceinline void rva00359E40Process(
 		void (*raw)(void);
 		Process member;
 	} thunk;
-	thunk.raw = j_00020b53;
+	thunk.raw = __identifier("?rvaProcess@Rva00359E40HeldBody@@QAEXPAX@Z");
 	(owner->*thunk.member)(heads);
 }
 
@@ -173,7 +173,7 @@ static __forceinline void rva00359E40ScriptTableInit(Rva00359E40Table *table)
 		void (*raw)(void);
 		Init member;
 	} thunk;
-	thunk.raw = j_00029429;
+	thunk.raw = __identifier("?rva003592A0@Rva00359E40Table@@QAEXXZ");
 	(table->*thunk.member)();
 }
 
@@ -185,7 +185,7 @@ static __forceinline void rva00359E40GroupTableInit(Rva00359E40Table *table)
 		void (*raw)(void);
 		Init member;
 	} thunk;
-	thunk.raw = j_0003bed0;
+	thunk.raw = __identifier("?method@Rva003594A0@@QAEXXZ");
 	(table->*thunk.member)();
 }
 

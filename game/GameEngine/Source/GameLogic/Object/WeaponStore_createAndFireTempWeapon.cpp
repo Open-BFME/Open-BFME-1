@@ -62,7 +62,7 @@ public:
 extern WeaponStore *TheWeaponStore;
 extern GameLogic *TheGameLogic;
 
-extern "C" void __cdecl __identifier("?j_00030a8a@@YAXXZ")();
+extern "C" void __identifier("?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z")() throw(...);
 
 void WeaponStore::createAndFireTempWeapon(const WeaponTemplate *weaponTemplate, const Coord3D *sourcePos,
 	const Object *source, const Coord3D *pos, int extra)
@@ -73,7 +73,7 @@ void WeaponStore::createAndFireTempWeapon(const WeaponTemplate *weaponTemplate, 
 	temporaryWeapon->loadAmmoNow(source);
 	union { void (*raw)(); void (Weapon::*member)(const Object *, const Coord3D *,
 		const Object *, int, const Coord3D *, int, int, int, int *); }
-		fire = { __identifier("?j_00030a8a@@YAXXZ") };
+		fire = { __identifier("?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z") };
 	(temporaryWeapon->*fire.member)(source, sourcePos, 0, 0, pos, 1, 0, extra, 0);
 	if (temporaryWeapon)
 		temporaryWeapon->deleteInstance();
@@ -90,7 +90,7 @@ void WeaponStore::createAndFireTempWeapon(const WeaponTemplate *weaponTemplate, 
 	temporaryWeapon->m_when = TheGameLogic->m_frame + 1;
 	union { void (*raw)(); void (Weapon::*member)(const Object *, const Coord3D *,
 		const Object *, int, const Coord3D *, int, int, int, int *); }
-		fire = { __identifier("?j_00030a8a@@YAXXZ") };
+		fire = { __identifier("?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z") };
 	(temporaryWeapon->*fire.member)(source, &source->m_position, 0, 0, pos, 0, 0, 0, 0);
 	temporaryWeapon->deleteInstance();
 }
@@ -106,7 +106,7 @@ void WeaponStore::createAndFireTempWeapon(const WeaponTemplate *weaponTemplate, 
 	temporaryWeapon->m_when = TheGameLogic->m_frame + 1;
 	union { void (*raw)(); void (Weapon::*member)(const Object *, const Coord3D *,
 		const Object *, int, const Coord3D *, int, int, int, int *); }
-		fire = { __identifier("?j_00030a8a@@YAXXZ") };
+		fire = { __identifier("?rva001E9FD0@Weapon@@QAE_NPBVObject@@PBUCoord3D@@PAV2@H1_N3IPAH@Z") };
 	(temporaryWeapon->*fire.member)(source, &source->m_position, target, target->m_id, 0, 0, 0, 0, 0);
 	temporaryWeapon->deleteInstance();
 }

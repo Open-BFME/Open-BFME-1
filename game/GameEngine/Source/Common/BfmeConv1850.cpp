@@ -1,11 +1,12 @@
 // The shared bucket helpers are reached through retail's ILT thunks: the index
 // lookup is 0x000333C5 and the release is 0x00019574 (visible as the call
 // targets at 0x0035CDF0 and 0x0035CE60). Both addresses are the matched
-// gen-thunks ?j_000333c5@@YAXXZ / ?j_00019574@@YAXXZ in game/gen_small, so the
-// reference has to carry those names; the thiscall shape (owner in ECX, one
+// gen-thunks ?j_000333c5@@YAXXZ / ?j_00019574@@YAXXZ in game/gen_small, and
+// the references name the bodies behind them; the thiscall shape (owner in
+// ECX, one
 // stack argument) and the int return of the lookup are read off the call sites.
-extern void j_000333c5();
-extern void j_00019574();
+extern "C" void __identifier("?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?release@Rva00359330StringRecordTable@@QAEXH@Z")() throw(...);
 
 struct BfmeNodeXQ
 {
@@ -45,7 +46,7 @@ typedef void (BfmeOwnerXQ::*TouchBucket)(int index);
 
 int BfmeOwnerXQ::bfmeMoveXQ(int from, void *key)
 {
-	int to = (this->*bfmeMemberOf<FindBucketIndex>(j_000333c5))(key);
+	int to = (this->*bfmeMemberOf<FindBucketIndex>(__identifier("?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z")))(key);
 
 	if (to == -1)
 		return from;
@@ -60,7 +61,7 @@ int BfmeOwnerXQ::bfmeMoveXQ(int from, void *key)
 	node->m_bfmeNextXQ = dst->m_bfmeHeadXQ;
 	dst->m_bfmeHeadXQ = node;
 
-	(this->*bfmeMemberOf<TouchBucket>(j_00019574))(from);
+	(this->*bfmeMemberOf<TouchBucket>(__identifier("?release@Rva00359330StringRecordTable@@QAEXH@Z")))(from);
 
 	return to;
 }
@@ -68,7 +69,7 @@ int BfmeOwnerXQ::bfmeMoveXQ(int from, void *key)
 int BfmeOwnerXQ::bfmeMoveXQ(BfmeOwnerXQ *source, int from)
 {
 	BfmeSlotXQ *src = &source->m_bfmeTableXQ[from];
-	int to = (this->*bfmeMemberOf<FindBucketIndex>(j_000333c5))(&src->m_bfmePadXQ[8]);
+	int to = (this->*bfmeMemberOf<FindBucketIndex>(__identifier("?rva0035C400@Rva00359330StringRecordTable@@QAEHPAVAsciiString@@@Z")))(&src->m_bfmePadXQ[8]);
 
 	if (to == -1)
 		return to;
@@ -80,7 +81,7 @@ int BfmeOwnerXQ::bfmeMoveXQ(BfmeOwnerXQ *source, int from)
 	node->m_bfmeNextXQ = dst->m_bfmeHeadXQ;
 	dst->m_bfmeHeadXQ = node;
 
-	(source->*bfmeMemberOf<TouchBucket>(j_00019574))(from);
+	(source->*bfmeMemberOf<TouchBucket>(__identifier("?release@Rva00359330StringRecordTable@@QAEXH@Z")))(from);
 
 	return to;
 }

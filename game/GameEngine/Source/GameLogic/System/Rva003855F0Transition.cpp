@@ -4,9 +4,9 @@
 // The original member name is unknown, so the owner and method keep the RVA.
 // Calls through the existing ILT thunk symbols preserve each physical route.
 // See targets/game/reverse/identity_evidence/0x003855f0-transition-call-routes.md.
-extern void j_0002c8f9();
-extern void j_00031313();
-extern void j_00048068();
+extern "C" void __identifier("?method_00361D10@Rva00361D10Sub@@QBEXXZ")() throw(...);
+extern "C" void __identifier("?rva00365df0@BfmeLivingWorldPlayerArmyCollection@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?rva00612070Post@@YAXXZ")() throw(...);
 
 #include "../../../Include/Common/ScalarTypes.h"
 // ?clearGameData@GameLogic@@QAEX_N_N@Z is pinned at 0x00396B00 (symbols.csv), which game/GameEngine/Source/Common/U4Sink0060D3B0_push.cpp already defines as the matched 451-byte body ?push@U4Sink0060D3B0@@QAEX_N0@Z (retail 0x00396B00, 451 B); nothing defines this spelling of the name. Bind the call to the body the pin names.
@@ -119,14 +119,14 @@ private:
 void Rva003855F0Owner::reset_003855F0()
 {
 	Rva00361D10Sub *sub = reinterpret_cast<Rva00361D10Sub *>(reinterpret_cast<char *>(this) + 0x170);
-	((void (__fastcall *)(Rva00361D10Sub *))j_0002c8f9)(sub);
+	((void (__fastcall *)(Rva00361D10Sub *))__identifier("?method_00361D10@Rva00361D10Sub@@QBEXXZ"))(sub);
 	// The one-argument callee uses thiscall.  A member pointer retains ECX
 	// and the stack argument while keeping the direct ILT relocation.
 	union { void (*raw)(); void (Rva00361D10Sub::*member)(int); } route;
-	route.raw = j_00031313;
+	route.raw = __identifier("?rva00365df0@BfmeLivingWorldPlayerArmyCollection@@QAEXPAVObject@@@Z");
 	(sub->*route.member)(m_atA8);
 	if (reinterpret_cast<BfmeLivingWorldManager *>(g_bfmeGameCW)->isCampaignVictorious() && !g_bfmeStateDF->m_flag)
-		return ((void (__fastcall *)(BfmeGameCW *))j_00048068)(g_bfmeGameCW);
+		return ((void (__fastcall *)(BfmeGameCW *))__identifier("?rva00612070Post@@YAXXZ"))(g_bfmeGameCW);
 	reinterpret_cast<GameLogic *>(this)->clearGameData(true, false);
 	reinterpret_cast<BfmeSubBZF *>(sub)->bfmeOneBZF();
 	reinterpret_cast<Rva003BDC50 *>(Glo012F1028)->run();

@@ -26,7 +26,7 @@ public:
     LivingWorldRegion *rva003C8300(const ICoord2D *pair);
 };
 
-extern void j_00046150();
+extern "C" void __identifier("?rva003C8160@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@PAUCoord3D@@@Z")() throw(...);
 
 // The retail call is to this existing ILT, not directly to 0x003C8160.
 // Its target's pointer return and Coord3D* argument are independently matched.
@@ -35,7 +35,7 @@ static __forceinline LivingWorldRegion *callRegionLookup(
 {
     typedef LivingWorldRegion *(LivingWorldRegionManager::*Lookup)(Coord3D *);
     union { void (*plain)(); Lookup member; } route;
-    route.plain = j_00046150;
+    route.plain = __identifier("?rva003C8160@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@PAUCoord3D@@@Z");
     return (manager->*route.member)(position);
 }
 

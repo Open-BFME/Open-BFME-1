@@ -101,7 +101,7 @@ public:
 
 // The retail call is the ILT at 0x000022BB; its body is the resolved
 // ?getFinalOverride@Overridable@@QBEPBV1@XZ at 0x00087A80.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
 class Rva00364B10Summary
 {
@@ -229,7 +229,7 @@ int Rva00364B10LivingWorldPlayerArmyCollection::scanArmyGroups(
 						if( override != 0 && override->m_nextOverride != 0 )
 						{
 							typedef const Overridable *( Overridable::*FinalOverrideFn )() const;
-							union { void (*fn)(); FinalOverrideFn call; } overrideThunk = { j_000022bb };
+							union { void (*fn)(); FinalOverrideFn call; } overrideThunk = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
 							override = (Overridable *)(override->m_nextOverride->*overrideThunk.call)();
 						}
 

@@ -167,9 +167,9 @@ class LivingWorldArmy {
     BitFlags<320> field50;
     UnicodeString field78;
 };
-extern void j_0003a279();
-extern void j_000326f5();
-extern void j_0000faa6();
+extern "C" void __identifier("?bfmeCallFEA@BfmeGlobFEA@@QAEXPAXH@Z")() throw(...);
+extern "C" void __identifier("?setExperienceAndLevel@ExperienceTracker@@QAEXM_N@Z")() throw(...);
+extern "C" void __identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z")() throw(...);
 // ABI read from the calls and their retail targets:
 // 3A279 takes Object* and the owner index; 326F5 takes float and bool;
 // 0FAA6 takes one bool and returns the linked Object*.
@@ -218,10 +218,10 @@ void ArmyObjectSpawner00363E30::spawn(const LivingWorldArmy *army,int count,_STL
             CreateInterface363E30 *create=(*module)->getCreate();
             if(create)create->onCreate();
         }
-        call2<void>(j_0003a279,TheGameLogic,object,field04);
+        call2<void>(__identifier("?bfmeCallFEA@BfmeGlobFEA@@QAEXPAXH@Z"),TheGameLogic,object,field04);
         float experience=army->field08;
         if(object->m_experienceTracker->field0c < experience) {
-            call2<void>(j_000326f5,object->m_experienceTracker,experience,true);
+            call2<void>(__identifier("?setExperienceAndLevel@ExperienceTracker@@QAEXM_N@Z"),object->m_experienceTracker,experience,true);
             object->m_experienceTracker->field24=false;
         }
         *(_STL::bitset<192>*)object->m_objectUpgradesCompleted |= army->field10;
@@ -232,7 +232,7 @@ void ArmyObjectSpawner00363E30::spawn(const LivingWorldArmy *army,int count,_STL
         object->setRestoreState363E30(army->field48);
         if(!static_cast<const StringBase<char> &>(army->getLabel()).isEmpty()) at363E30<AsciiString>(object,0x38c)=army->getLabel();
         object->clearAndSetModelConditionFlags(BitFlags<320>(),army->getFlags());
-        Object *other=call1<Object*>(j_0000faa6,object,false);
+        Object *other=call1<Object*>(__identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z"),object,false);
         if(other && other->getContain() && other->getContain()->getInterface())other->getContain()->getInterface()->apply(&army->field10,false);
         output->push_back(object);
     }

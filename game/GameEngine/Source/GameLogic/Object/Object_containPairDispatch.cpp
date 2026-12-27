@@ -135,8 +135,8 @@ private:
 	Rva001D5DB0Inner *m_contain;
 };
 
-extern void j_000202ed();
-extern void j_00007a45();
+extern "C" void __identifier("?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ")() throw(...);
+extern "C" void __identifier("?erase@?$vector@UGen_t_001d2940_p16cd@@V?$allocator@UGen_t_001d2940_p16cd@@@_STL@@@_STL@@QAEPAUGen_t_001d2940_p16cd@@PAU3@0@Z")() throw(...);
 
 void BfmeThingAFB::bfmeGoAFB()
 {
@@ -155,7 +155,7 @@ void BfmeThingAFB::bfmeGoAFB()
 		void (*raw)();
 		BfmeBoxAFB *(BfmeThingAFB::*method)();
 	} getBox;
-	getBox.raw = &j_000202ed;
+	getBox.raw = &__identifier("?findAttributeModifierPoolUpdate@Object@@ABEPAVAttributeModifierPoolUpdate@@XZ");
 	BfmeBoxAFB *helper = (this->*getBox.method)();
 	if (helper)
 	{
@@ -164,7 +164,7 @@ void BfmeThingAFB::bfmeGoAFB()
 			void (*raw)();
 			void (BfmeBoxAFB::*method)(void *, void *);
 		} send;
-		send.raw = &j_00007a45;
+		send.raw = &__identifier("?erase@?$vector@UGen_t_001d2940_p16cd@@V?$allocator@UGen_t_001d2940_p16cd@@@_STL@@@_STL@@QAEPAUGen_t_001d2940_p16cd@@PAU3@0@Z");
 		(pair->*send.method)(pair->first, pair->second);
 	}
 }

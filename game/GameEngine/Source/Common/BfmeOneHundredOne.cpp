@@ -193,13 +193,13 @@ public:
 };
 
 extern AI *TheAI;
-extern void j_00011833();
-extern void j_00030cb0();
-extern void j_0003b570();
-extern void j_0002b7e2();
-extern void j_0002059a();
-extern void j_00003918();
-extern void j_00015f69();
+extern "C" void __identifier("?lookupInitialWalkOnWaypoints@@YG_NPAPAVWaypoint@@0@Z")() throw(...);
+extern "C" void __identifier("?lookupWaypoints@BfmeFirstWalkOnArmy@@QAE_NPBVBfmePointNC@@PAPAVWaypoint@@1@Z")() throw(...);
+extern "C" void __identifier("?createGroup@AI@@QAEPAVAIGroup@@XZ")() throw(...);
+extern "C" void __identifier("?add@AIGroup@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?rva00150A70@AIGroup@@QAEXPAUCoord3D@@PBU2@H@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo986C@BfmeC986@@QAEXHHHH@Z")() throw(...);
+extern "C" void __identifier("?destroyGroup@AI@@QAEXPAVAIGroup@@@Z")() throw(...);
 
 typedef bool (BfmeFirstWalkOnArmy::*LookupInitialWaypointsCall)(Waypoint **, Waypoint **);
 typedef bool (BfmeFirstWalkOnArmy::*LookupWaypointsCall)(const BfmePointNC *, Waypoint **, Waypoint **);
@@ -215,9 +215,9 @@ void BfmeFirstWalkOnArmy::moveObjects(
 	Waypoint *spawn;
 	Waypoint *gather;
 	union { void *raw; LookupInitialWaypointsCall call; } initialLookup;
-	initialLookup.raw = (void *)j_00011833;
+	initialLookup.raw = (void *)__identifier("?lookupInitialWalkOnWaypoints@@YG_NPAPAVWaypoint@@0@Z");
 	union { void *raw; LookupWaypointsCall call; } axisLookup;
-	axisLookup.raw = (void *)j_00030cb0;
+	axisLookup.raw = (void *)__identifier("?lookupWaypoints@BfmeFirstWalkOnArmy@@QAE_NPBVBfmePointNC@@PAPAVWaypoint@@1@Z");
 	if ((!initial || !(this->*initialLookup.call)(&spawn, &gather)) &&
 		!(this->*axisLookup.call)(point, &spawn, &gather))
 	{
@@ -225,13 +225,13 @@ void BfmeFirstWalkOnArmy::moveObjects(
 	}
 
 	union { void *raw; CreateGroupCall call; } create;
-	create.raw = (void *)j_0003b570;
+	create.raw = (void *)__identifier("?createGroup@AI@@QAEPAVAIGroup@@XZ");
 	AIGroup *group = (TheAI->*create.call)();
 	if (group == 0)
 		return;
 
 	union { void *raw; AddObjectCall call; } add;
-	add.raw = (void *)j_0002b7e2;
+	add.raw = (void *)__identifier("?add@AIGroup@@QAEXPAVObject@@@Z");
 	for (BfmeObjectNode *it = objects->sentinel->next; it != objects->sentinel; it = it->next)
 	{
 		if (it->object != 0)
@@ -239,14 +239,14 @@ void BfmeFirstWalkOnArmy::moveObjects(
 	}
 
 	union { void *raw; PrepareWalkOnCall call; } prepare;
-	prepare.raw = (void *)j_0002059a;
+	prepare.raw = (void *)__identifier("?rva00150A70@AIGroup@@QAEXPAUCoord3D@@PBU2@H@Z");
 	const Coord3D *gatherLocation = &gather->m_location;
 	(group->*prepare.call)(&spawn->m_location, gatherLocation, 2);
 	union { void *raw; MoveWalkOnCall call; } move;
-	move.raw = (void *)j_00003918;
+	move.raw = (void *)__identifier("?bfmeGo986C@BfmeC986@@QAEXHHHH@Z");
 	(group->*move.call)(gatherLocation, 2, 0, 1);
 	objects->clear();
 	union { void *raw; DestroyGroupCall call; } destroy;
-	destroy.raw = (void *)j_00015f69;
+	destroy.raw = (void *)__identifier("?destroyGroup@AI@@QAEXPAVAIGroup@@@Z");
 	(TheAI->*destroy.call)(group);
 }

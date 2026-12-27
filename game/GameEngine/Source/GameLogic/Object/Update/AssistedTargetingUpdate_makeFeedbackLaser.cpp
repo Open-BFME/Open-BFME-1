@@ -87,9 +87,9 @@ class GameLogic
 
 extern GameLogic *TheGameLogic;
 
-extern void j_0001d0de();
-extern void j_00031d2c();
-extern void j_0004494a();
+extern "C" void __identifier("?destroyObject@GameLogic@@QAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?findClientUpdateModule@Drawable@@QAEPAVClientUpdateModule@@W4NameKeyType@@@Z")() throw(...);
+extern "C" void __identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z")() throw(...);
 
 typedef Object *(ThingFactory::*ThingFactoryNewObjectCall)(
 	const ThingTemplate *, Team *, const volatile ObjectStatusMaskType &, void *);
@@ -102,7 +102,7 @@ static __forceinline Object *newLaserObject(ThingFactory *factory,
 	void *extra = 0)
 {
 	union { void (*raw)(); ThingFactoryNewObjectCall member; } newObjectCall;
-	newObjectCall.raw = j_0004494a;
+	newObjectCall.raw = __identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z");
 	return (factory->*newObjectCall.member)(laserTemplate, laserTeam,
 		statusBits, extra);
 }
@@ -141,13 +141,13 @@ void AssistedTargetingUpdate::makeFeedbackLaser(const ThingTemplate *laserTempla
 	static NameKeyType key_LaserUpdate =
 		TheNameKeyGenerator->nameToKey("LaserUpdate");
 	union { void (*raw)(); DrawableFindClientUpdateCall member; } findCall;
-	findCall.raw = j_00031d2c;
+	findCall.raw = __identifier("?findClientUpdateModule@Drawable@@QAEPAVClientUpdateModule@@W4NameKeyType@@@Z");
 	LaserUpdate *update = (LaserUpdate *)
 		(draw->*findCall.member)(key_LaserUpdate);
 	if (!update)
 	{
 		union { void (*raw)(); GameLogicDestroyObjectCall member; } destroyCall;
-		destroyCall.raw = j_0001d0de;
+		destroyCall.raw = __identifier("?destroyObject@GameLogic@@QAEXPAVObject@@@Z");
 		(TheGameLogic->*destroyCall.member)(laser);
 		return;
 	}

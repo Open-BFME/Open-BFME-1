@@ -87,10 +87,10 @@ private:
 // 0x0003B417, 0x0000577C, 0x0001FB18), whose ledger owners are the
 // ?j_XXXXXXXX@@YAXXZ gen-thunks, so each is reached through a member-call
 // cast exactly as GiantBirdGuardReturnState_update.cpp does.
-extern void j_00045b88();
-extern void j_0003b417();
-extern void j_0000577c();
-extern void j_0001fb18();
+extern "C" void __identifier("?consume@Glo012F1028Sub@@QAEXPAVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00383850@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?findIndex@BfmeLivingWorldCampaignManager@@QAEHPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeRewindZU@BfmeRewindZU@@QAEXXZ")() throw(...);
 
 typedef void (Glo012F1028Sub::*ConsumeCall)(AsciiString *);
 typedef void (GameLogic::*InvokeCall)();
@@ -107,7 +107,7 @@ void Glo012F1024Type::setCampaign(AsciiString *key)
 			void *asVoid;
 			ConsumeCall asMember;
 		} consumeCast;
-		consumeCast.asVoid = (void *)j_00045b88;
+		consumeCast.asVoid = (void *)__identifier("?consume@Glo012F1028Sub@@QAEXPAVAsciiString@@@Z");
 		(sub->*consumeCast.asMember)(key);
 		sub->refresh003CAD90();
 	}
@@ -117,7 +117,7 @@ void Glo012F1024Type::setCampaign(AsciiString *key)
 		void *asVoid;
 		InvokeCall asMember;
 	} invokeCast;
-	invokeCast.asVoid = (void *)j_0003b417;
+	invokeCast.asVoid = (void *)__identifier("?invoke@Rva00383850@@QAEXXZ");
 	(TheGameLogic->*invokeCast.asMember)();
 
 	if (TheWritableGlobalData->m_flag8E
@@ -128,7 +128,7 @@ void Glo012F1024Type::setCampaign(AsciiString *key)
 			void *asVoid;
 			LookupCall asMember;
 		} lookupCast;
-		lookupCast.asVoid = (void *)j_0000577c;
+		lookupCast.asVoid = (void *)__identifier("?findIndex@BfmeLivingWorldCampaignManager@@QAEHPAX@Z");
 		int n = (this->*lookupCast.asMember)(key);
 		m_bfmeIndex = n;
 		if (n != -1)
@@ -140,7 +140,7 @@ void Glo012F1024Type::setCampaign(AsciiString *key)
 				void *asVoid;
 				StepFlagCall asMember;
 			} stepFlagCast;
-			stepFlagCast.asVoid = (void *)j_0001fb18;
+			stepFlagCast.asVoid = (void *)__identifier("?bfmeRewindZU@BfmeRewindZU@@QAEXXZ");
 			(start[n].*stepFlagCast.asMember)();
 		}
 		else

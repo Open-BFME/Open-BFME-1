@@ -115,8 +115,8 @@ extern const char *TheBfmeWeaponSetFlagNames[29];
 int __cdecl bfmeLookupB(void *name);
 
 // Retail routes this BitFlags<29>::xfer call through ILT thunk 0x000335BE
-// (5-byte j_ thunk), so the call site names the thunk directly.
-extern void j_000335be();
+// (5-byte j_ thunk), and the call site names the matched body behind it.
+extern "C" void __identifier("?xfer@?$BitFlags@$0BN@@@QAEXPAVXfer@@@Z")() throw(...);
 
 class BfmeWeaponSetFlags
 {
@@ -136,7 +136,7 @@ void BfmeWeaponSetFlags::xfer(BfmeWeaponSetXferView *xfer)
 	if (xfer->IsLightCRC())
 	{
 		typedef void (BitFlags<29>::*Fn)(Xfer *);
-		union { void (*fn)(); Fn call; } u = { j_000335be };
+		union { void (*fn)(); Fn call; } u = { __identifier("?xfer@?$BitFlags@$0BN@@@QAEXPAVXfer@@@Z") };
 		(reinterpret_cast<BitFlags<29> *>(this)->*u.call)(reinterpret_cast<Xfer *>(xfer));
 		return;
 	}

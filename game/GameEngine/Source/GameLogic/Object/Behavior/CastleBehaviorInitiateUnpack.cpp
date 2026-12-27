@@ -82,7 +82,7 @@ public:
 	Int m_packUnpackGate;
 };
 
-extern void j_00047c58(void);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHI@_STL@@@2@@Z")() throw(...);
 
 struct OwnedObjectNode
 {
@@ -103,7 +103,7 @@ struct OwnedObjectTree
 		{
 			typedef void (OwnedObjectTree::*EraseCall)(OwnedObjectNode *);
 			union { void *asVoid; EraseCall asMember; } eraseCast;
-			eraseCast.asVoid = (void *)j_00047c58;
+			eraseCast.asVoid = (void *)__identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHI@_STL@@U?$_Select1st@U?$pair@$$CBHI@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHI@_STL@@@2@@Z");
 			OwnedObjectNode *header = m_header;
 			(this->*eraseCast.asMember)(header->m_parent);
 			m_header->m_left = m_header;
@@ -139,11 +139,11 @@ private:
 extern GameLogic *TheGameLogic;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern void j_000084d6(void);
-extern void j_0002191d(void);
-extern void j_000022bb(void);
+extern "C" void __identifier("?unpack@CastleBehavior@@AAEX_N@Z")() throw(...);
+extern "C" void __identifier("?notifyModelConditionChanged@Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 
-extern void j_0003a17a(void);
+extern "C" void bfmeRetailCritterDesyncLog() throw(...);
 
 typedef void (CastleBehavior::*BoolCall)(Int);
 typedef void (Object::*NotifyCall)();
@@ -164,7 +164,7 @@ void CastleBehavior::initiateUnpack(Bool unpack,
 	{
 		BoolCall unpackCall;
 		union { void *asVoid; BoolCall asMember; } unpackCast;
-		unpackCast.asVoid = (void *)j_000084d6;
+		unpackCast.asVoid = (void *)__identifier("?unpack@CastleBehavior@@AAEX_N@Z");
 		(this->*unpackCast.asMember)(1);
 
 		if ((object->m_status & 0x8000) == 0)
@@ -172,7 +172,7 @@ void CastleBehavior::initiateUnpack(Bool unpack,
 			object->m_status |= 0x8000;
 			NotifyCall notifyCall;
 			union { void *asVoid; NotifyCall asMember; } notifyCast;
-			notifyCast.asVoid = (void *)j_0002191d;
+			notifyCast.asVoid = (void *)__identifier("?notifyModelConditionChanged@Object@@QAEXXZ");
 			(object->*notifyCast.asMember)();
 		}
 
@@ -205,7 +205,7 @@ void CastleBehavior::initiateUnpack(Bool unpack,
 			{
 				FinalOverrideCall finalOverrideCall;
 				union { void *asVoid; FinalOverrideCall asMember; } finalOverrideCast;
-				finalOverrideCast.asVoid = (void *)j_000022bb;
+				finalOverrideCast.asVoid = (void *)__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
 				finalTemplate = (const ThingTemplate *)
 					(thingTemplate->m_nextOverride->*finalOverrideCast.asMember)();
 			}
@@ -215,7 +215,7 @@ void CastleBehavior::initiateUnpack(Bool unpack,
 
 		const char *castleName = finalTemplate->m_name.str();
 
-		((DebugLogFunction)j_0003a17a)(TheCRCParameterCheck,
+		((DebugLogFunction)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck,
 			"CAMP: Frame %d: Castle %s(%d) ::initiateUnpack() called by %s",
 			TheGameLogic->m_frame,
 			castleName, castleID, callerName);

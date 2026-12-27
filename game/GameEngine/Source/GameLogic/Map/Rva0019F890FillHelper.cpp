@@ -36,14 +36,14 @@ class Rva0019A1D0Owner;
 class Rva0019BE80TeamRec {public:int append(const Dict*);};
 class Rva00357800Owner {public:void swap(Rva00357800Owner*);};
 namespace Rva0035E510 {class BfmeNodeEAT {public:void bfmeSwapEAT(BfmeNodeEAT*);};}
-extern void j_00020d92();
+extern "C" void __identifier("??0ScriptList@@QAE@ABV0@@Z")() throw(...);
 class ScriptList {
  char body[0x4c];
 public:
  __forceinline ScriptList(ScriptList *source) {
   typedef void (ScriptList::*Ctor)(ScriptList*);
   union {void (*raw)();Ctor member;} ctor;
-  ctor.raw=j_00020d92;
+  ctor.raw=__identifier("??0ScriptList@@QAE@ABV0@@Z");
   (this->*ctor.member)(source);
  }
  ~ScriptList();

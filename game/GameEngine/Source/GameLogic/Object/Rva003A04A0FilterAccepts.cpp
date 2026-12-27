@@ -10,7 +10,7 @@ class Player;
 // Preserve the bank's established ABI-view names. The existing ILT reaches
 // the matched Overridable::getFinalOverride at RVA 00087A80; the next-override
 // link is at +4, as in the upstream Overridable declaration.
-extern void j_000022bb();
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 struct BfmeOverridable
 {
     unsigned char m_bfmeHead[4];
@@ -18,7 +18,7 @@ struct BfmeOverridable
     const void *resolve() const
     {
         typedef const void *(BfmeOverridable::*Method)() const;
-        union { void (*raw)(); Method method; } call = { j_000022bb };
+        union { void (*raw)(); Method method; } call = { __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ") };
         return (this->*call.method)();
     }
 };
@@ -29,7 +29,7 @@ class Rva0039F0A0
 // ?j_0001b437@@YAXXZ (symbols.csv pins ?accepts@Rva0039F0A0@@... there and
 // nothing defines it), through a raw pointer bridge that keeps the thiscall
 // shape.
-void j_0001b437();
+extern "C" void __identifier("?accepts@Rva0039F0A0@@QAE_NPBXPAVPlayer@@1@Z")() throw(...);
 struct Rva2225E0Filter
 {
     bool accepts(Object *object, Player *player);
@@ -48,6 +48,6 @@ bool Rva2225E0Filter::accepts(Object *object, Player *player)
     else
         walked = overrides;
     union { void (*raw)(void); bool (Rva0039F0A0::*typed)(const void *, Player *, Player *); } test;
-    test.raw = &j_0001b437;
+    test.raw = &__identifier("?accepts@Rva0039F0A0@@QAE_NPBXPAVPlayer@@1@Z");
     return (((Rva0039F0A0 *)this)->*test.typed)(walked, object->getControllingPlayer(), player);
 }

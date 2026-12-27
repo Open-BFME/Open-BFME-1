@@ -15,7 +15,7 @@ public:
 };
 
 // Retail calls ILT 0x00002338, which the ledger defines as ?j_00002338@@YAXXZ.
-extern void j_00002338();
+extern "C" void __identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z")() throw(...);
 
 class ScriptGroupPoolObject
 {
@@ -24,7 +24,7 @@ public:
 	{
 		typedef void (ScriptGroupPoolObject::*DeleteCall)(int);
 		union { void (*plain)(); DeleteCall member; } call;
-		call.plain = j_00002338;
+		call.plain = __identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z");
 		(this->*call.member)(destroy);
 	}
 };

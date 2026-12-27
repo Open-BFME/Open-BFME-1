@@ -76,7 +76,7 @@ private:
 	BfmeNodeZZ *m_bfmeListZZ;
 };
 
-extern void j_000441a2();
+extern "C" void __identifier("?remove@AIGroup@@QAE_NPAVObject@@@Z")() throw(...);
 
 Bool BfmeOwnerZZ::bfmeScanZZ(BfmeSubjectZZ *subject)
 {
@@ -90,7 +90,7 @@ Bool BfmeOwnerZZ::bfmeScanZZ(BfmeSubjectZZ *subject)
 			BfmeItemZZ *member = node->m_bfmeItemZZ;
 			BfmeNodeZZ *next = node->m_bfmeNextZZ;
 			typedef Bool (BfmeOwnerZZ::*TryFn)(BfmeItemZZ *item);
-			union { void (*fn)(); TryFn call; } try_ = { j_000441a2 };
+			union { void (*fn)(); TryFn call; } try_ = { __identifier("?remove@AIGroup@@QAE_NPAVObject@@@Z") };
 			if (!hub->bfmeAcceptZZ(member, 0) && (this->*try_.call)(member))
 				return false;
 			node = next;

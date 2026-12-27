@@ -578,7 +578,8 @@ void ScriptEngine::applyNamed(void *object, void *slot)
 // ?update@ScriptEngine@@UAEXXZ
 // Retail 0x0034B9A0, 1212 bytes: ZH ScriptEngine::update; vtable 010E7A30 slot 5
 // -> ILT 00025A3B. Same TU as _adjustVariable for its private EDI convention.
-extern "C" void __identifier("?Rva00339A80ParticleSystemSinkStart@@YAXXZ")(); extern void j_0000fcbd();
+extern "C" void __identifier("?Rva00339A80ParticleSystemSinkStart@@YAXXZ")();
+extern "C" void __identifier("?evaluateAndProgressAllSequentialScripts@ScriptEngine@@IAEXXZ")() throw(...);
 static __forceinline void callUpdateMember(ScriptEngine *p, void (*raw)()) {
  union {void (*raw)(); void (ScriptEngine::*member)();} u;
  u.raw=raw; (p->*u.member)();
@@ -628,7 +629,7 @@ void ScriptEngine::update() {
   old->value.~AsciiString(); _STL::__node_alloc<true,0>::deallocate(old,12);
  }
  at17270->next=at17270; at17270->prev=at17270;
- at17637=true; callUpdateMember(this,j_0000fcbd);
+ at17637=true; callUpdateMember(this,__identifier("?evaluateAndProgressAllSequentialScripts@ScriptEngine@@IAEXXZ"));
  at17637=false; CurrentFrame=(CurrentFrame+1);
  // Preserve the three separate temporary AsciiString lifetimes/EH states.
  if(TheScriptDebugWindowDLL && !isTimeFast()) {

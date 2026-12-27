@@ -63,9 +63,9 @@ private:
 #include "../object.h"
 
 // Retail routes these three member calls through ILT thunks.
-extern void j_00007d74();
-extern void j_0002191d();
-extern void j_000157da();
+extern "C" void __identifier("?framesUntilNext@ObjectSMCHelper@@AAEHXZ")() throw(...);
+extern "C" void __identifier("?notifyModelConditionChanged@Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 struct Rva002571A0Elem
 {
@@ -132,7 +132,7 @@ class Route0157da {};
 static __forceinline int callFramesUntilNext(ObjectSMCHelper *self)
 {
 	typedef int (Route007d74::*FramesUntilNext)();
-	union { void (*fn)(); FramesUntilNext call; } u = { j_00007d74 };
+	union { void (*fn)(); FramesUntilNext call; } u = { __identifier("?framesUntilNext@ObjectSMCHelper@@AAEHXZ") };
 	return ((Route007d74 *)self->*u.call)();
 }
 
@@ -140,7 +140,7 @@ static __forceinline void callSetWakeFrame(UpdateModule *self, Object *object,
 	UpdateSleepTime sleepTime)
 {
 	typedef void (Route0157da::*SetWakeFrame)(Object *, UpdateSleepTime);
-	union { void (*fn)(); SetWakeFrame call; } u = { j_000157da };
+	union { void (*fn)(); SetWakeFrame call; } u = { __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z") };
 	((Route0157da *)self->*u.call)(object, sleepTime);
 }
 
@@ -179,7 +179,7 @@ set_condition:
 	{
 		object->m_modelConditionFlags.set(condition);
 		typedef void (Object::*Notify)();
-		union { void (*fn)(); Notify call; } notify = { j_0002191d };
+		union { void (*fn)(); Notify call; } notify = { __identifier("?notifyModelConditionChanged@Object@@QAEXXZ") };
 		(object->*notify.call)();
 	}
 

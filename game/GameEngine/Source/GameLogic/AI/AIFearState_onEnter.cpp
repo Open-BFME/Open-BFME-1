@@ -44,8 +44,8 @@ inline Coord3D &Coord3D::Sub(const Coord3DBase &left, const Coord3DBase &right) 
 inline Coord3D::Coord3D(const Coord3D &that) { x=that.x; y=that.y; z=that.z; }
 
 
-extern void j_0002b355();
-extern void j_000309f4();
+extern "C" void __identifier("??0GeometryInfo@@QAE@ABV0@@Z")() throw(...);
+extern "C" void __identifier("??1Rva000FFCA0@@QAE@XZ")() throw(...);
 
 class GeometryInfo;
 class GeometryInfo
@@ -98,7 +98,7 @@ class AIUpdateInterfaceVTable
 #undef BFME_VTABLE_SLOT
 };
 
-extern void j_0003bcff();
+extern "C" void __identifier("?requestPath@AIUpdateInterface@@QAEXPAUCoord3D@@_N@Z")() throw(...);
 
 class AIUpdateInterface : public AIUpdateInterfaceVTable
 {
@@ -108,7 +108,7 @@ public:
         struct Call { void invoke(Coord3D *, Bool); };
         typedef void (Call::*Fn)(Coord3D *, Bool);
         union { void (*raw)(); Fn fn; } u;
-        u.raw=j_0003bcff;
+        u.raw=__identifier("?requestPath@AIUpdateInterface@@QAEXPAUCoord3D@@_N@Z");
         (reinterpret_cast<Call *>(this)->*u.fn)(destination,isFinalGoal);
     }
 };
@@ -194,11 +194,8 @@ extern AI *TheAI;
 
 
 
-extern void j_0002b355();
 
-extern void j_000309f4();
-extern void j_0003a17a();
-extern void j_0003bcff();
+extern "C" void bfmeRetailCritterDesyncLog() throw(...);
 
 typedef void (__cdecl *CritterDesyncLog)(void *, const char *, ...);
 
@@ -207,7 +204,7 @@ StateReturnType AIFearState::onEnter()
 {
 	AIFearState *self = this;
 	if (Glo012F0239 && TheCRCParameterCheck)
-		((CritterDesyncLog)j_0003a17a)(TheCRCParameterCheck,
+		((CritterDesyncLog)bfmeRetailCritterDesyncLog)(TheCRCParameterCheck,
 			"CritterDesync: setAdjustDestination(FALSE) 13");
 
 	Object *owner;

@@ -245,7 +245,7 @@ SLOT(80) SLOT(84) SLOT(88) SLOT(8C) SLOT(90)
 extern void *g_Rva00F36E5C; // VA 01336E5C debug manager cell (data_rows.csv owner)
 #define TheBfmeAwakenDebug (static_cast<BfmeAwakenDebug *>(g_Rva00F36E5C))
 extern void *g_activeObj12F0610;
-extern "C" void __identifier("?j_0003ebad@@YAXXZ")(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 extern void __cdecl bfmeNotify1_574(void *state, void *activation);
 
 int __cdecl bfmeNotify2_574(void *state, void *parameter)
@@ -258,36 +258,36 @@ int __cdecl bfmeNotify2_574(void *state, void *parameter)
 		lua_getstack((lua_State *)state, 1, &activation);
 	}
 
-	__identifier("?j_0003ebad@@YAXXZ")("> ");
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("> ");
 readCommand:
 	if (TheBfmeAwakenDebug->slot94(command, 250, &inputAvailable) > 0) {
 		if (strcmp(command, "cont") == 0) {
-			__identifier("?j_0003ebad@@YAXXZ")("cont - Exiting LUA debug mode.\n");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("cont - Exiting LUA debug mode.\n");
 			g_activeObj12F0610 = 0;
 			return 0;
 		}
 		if (strcmp(command, "step") == 0) {
-			__identifier("?j_0003ebad@@YAXXZ")("step\n");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("step\n");
 			g_activeObj12F0610 = state;
 			return 0;
 		}
 		if (strcmp(command, "where") == 0) {
 			bfmeNotify1_574(state, parameter);
-			__identifier("?j_0003ebad@@YAXXZ")("> ");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("> ");
 		} else if (strncmp(command, "?", 1) == 0) {
-			__identifier("?j_0003ebad@@YAXXZ")("cont - continue, step - single step script, where - describe current execution point.\n");
-			__identifier("?j_0003ebad@@YAXXZ")("Any other text is passed to the LUA interpreter.  Try print('something')\n");
-			__identifier("?j_0003ebad@@YAXXZ")("> ");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("cont - continue, step - single step script, where - describe current execution point.\n");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("Any other text is passed to the LUA interpreter.  Try print('something')\n");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("> ");
 		} else {
-			__identifier("?j_0003ebad@@YAXXZ")(command);
-			__identifier("?j_0003ebad@@YAXXZ")("\n");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(command);
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("\n");
 			lua_dostring((lua_State *)state, command);
 			lua_settop((lua_State *)state, 0);
-			__identifier("?j_0003ebad@@YAXXZ")("> ");
+			__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("> ");
 		}
 	}
 	if (inputAvailable)
 		goto readCommand;
-	__identifier("?j_0003ebad@@YAXXZ")("No console input devices.  Exiting LUA debug mode.\n");
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("No console input devices.  Exiting LUA debug mode.\n");
 	return 0;
 }

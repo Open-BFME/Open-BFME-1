@@ -31,7 +31,7 @@ public:
 
 // Retail's 0x00144DC0 two-argument walker has no owned body yet; call sites
 // reach it through the ILT thunk at 0x00017A12 (game/gen_small/thunks_011.cpp).
-extern void j_00017a12();
+extern "C" void __identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z")() throw(...);
 
 class ThingTemplate
 {
@@ -136,7 +136,7 @@ static void collectAsset(const ThingTemplate *thing, void *assets, void *context
 		// The thunk's own prototype is void(void); the thiscall ABI is spelled
 		// here so the emitted call is the retail two-push indirect thiscall.
 		union { void (*entry)(); void (ThingTemplate::*member)(void *, void *); } walk;
-		walk.entry = j_00017a12;
+		walk.entry = __identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z");
 		(const_cast<ThingTemplate *>(thing)->*walk.member)(assets, context);
 	}
 }

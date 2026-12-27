@@ -9,7 +9,7 @@
 
 
 struct DataChunkInfo;
-extern void j_0002df65();
+extern "C" void __identifier("?clear@TeamsInfoRec@@QAEXXZ")() throw(...);
 
 struct Rva0019BE80TeamRecClearReceiver
 {
@@ -66,7 +66,7 @@ bool Rva0019BE80SidesList::loadTeams(DataChunkInput &file, DataChunkInfo *info)
 		void *asVoid;
 		Clear asMember;
 	} clearFunction;
-	clearFunction.asVoid = (void *)j_0002df65;
+	clearFunction.asVoid = (void *)__identifier("?clear@TeamsInfoRec@@QAEXXZ");
 	(reinterpret_cast<Rva0019BE80TeamRecClearReceiver *>(&m_teamrec)->*
 		clearFunction.asMember)();
 	(reinterpret_cast<Rva0019BE80TeamRecClearReceiver *>(&m_skirmishTeamrec)->*

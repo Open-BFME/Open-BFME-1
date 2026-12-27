@@ -34,8 +34,8 @@ extern BfmeAptScreenOnlineShell *g_obj12F4ACC;
 #define Rva01336E50EmptyAscii AsciiString::TheEmptyString
 // The same empty string, VA 0x01336E50.
 #pragma comment(linker, "/alternatename:?Rva01336E50EmptyAscii@@3VAsciiString@@B=?TheEmptyString@AsciiString@@2V1@A")
-void j_00016473();
-inline void still00386190(AsciiString* p) { ((void (__cdecl*)(AsciiString*))j_00016473)(p); }
+extern "C" void __identifier("?assignRandomStillImage@@YAXPAVAsciiString@@HH@Z")() throw(...);
+inline void still00386190(AsciiString* p) { ((void (__cdecl*)(AsciiString*))__identifier("?assignRandomStillImage@@YAXPAVAsciiString@@HH@Z"))(p); }
 class GameLogic {
  char pad000[0x78];
  AsciiString at078,at07c,at080,at084,at088;

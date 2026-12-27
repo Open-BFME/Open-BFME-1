@@ -1,17 +1,17 @@
 // cl: /O2 /Ob0
 
-void j_00028718();
-void j_0002a7b1();
-void j_0003fa85();
-void j_0003e185();
+extern "C" void __identifier("??_GScriptGroup@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@ScriptGroup@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00352940@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@ScriptGroup@@MAEXPAVXfer@@@Z")() throw(...);
 
 // Retail VA010E855C: four existing ILT entries (vtable_lookup.py), the vftable installed by
 // the script-record constructors, copy constructors and clone.
 void *g_ScriptNodeVftable[4] = {
-	reinterpret_cast<void *>(&j_00028718),
-	reinterpret_cast<void *>(&j_0002a7b1),
-	reinterpret_cast<void *>(&j_0003fa85),
-	reinterpret_cast<void *>(&j_0003e185),
+	reinterpret_cast<void *>(&__identifier("??_GScriptGroup@@MAEPAXI@Z")),
+	reinterpret_cast<void *>(&__identifier("?loadPostProcess@ScriptGroup@@MAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?m@Gen_00352940@@QAEIXZ")),
+	reinterpret_cast<void *>(&__identifier("?xfer@ScriptGroup@@MAEXPAVXfer@@@Z")),
 };
 
 class Rva003525E0Pair

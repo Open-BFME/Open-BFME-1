@@ -32,12 +32,12 @@ public:
 // The value query at 0x001C9310 loads template+0x448 and optionally scales it
 // by Object+0x210 / +0x28; its semantic method name is not established.
 // Both direct calls retain their independently decoded retail ILTs.
-void j_0001cd91();
+extern "C" void __identifier("?value@Rva001C9310@@QAEHXZ")() throw(...);
 inline Int Object::getBountyValueRva001C9310() const
 {
     typedef Int (Object::*Query)() const;
     union { void (*raw)(); Query method; } target;
-    target.raw = j_0001cd91;
+    target.raw = __identifier("?value@Rva001C9310@@QAEHXZ");
     return (this->*target.method)();
 }
 #pragma comment(linker, "/alternatename:?getAttributeModifierBonus@Object@@QBE_NHPAM@Z=?j_0000bece@@YAXXZ")

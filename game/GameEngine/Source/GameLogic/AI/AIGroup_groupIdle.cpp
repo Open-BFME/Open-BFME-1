@@ -21,7 +21,7 @@ public:
 };
 
 extern NameKeyGenerator *TheNameKeyGenerator;
-extern void j_0003add7();
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")() throw(...);
 
 static NameKeyType nameKeyViaIlt(const char *name)
 {
@@ -31,7 +31,7 @@ static NameKeyType nameKeyViaIlt(const char *name)
 		void *asVoid;
 		NameKeyCall asMember;
 	} nameKeyCast;
-	nameKeyCast.asVoid = (void *)j_0003add7;
+	nameKeyCast.asVoid = (void *)__identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z");
 	return (TheNameKeyGenerator->*nameKeyCast.asMember)(name);
 }
 
@@ -64,7 +64,7 @@ public:
 	void aiIdle(CommandSourceType commandSource);
 };
 
-extern void j_00024d70();
+extern "C" void __identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z")() throw(...);
 
 static void aiIdleViaIlt(AICommandInterface *commands,
 	CommandSourceType commandSource)
@@ -75,7 +75,7 @@ static void aiIdleViaIlt(AICommandInterface *commands,
 		void *asVoid;
 		AIIdleCall asMember;
 	} aiIdleCast;
-	aiIdleCast.asVoid = (void *)j_00024d70;
+	aiIdleCast.asVoid = (void *)__identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z");
 	(commands->*aiIdleCast.asMember)(commandSource);
 }
 
@@ -102,7 +102,7 @@ public:
 	}
 };
 
-extern void j_00006ece();
+extern "C" void __identifier("?storeAndClear@Rva0026FA40StoreAndClear@@QAEXI@Z")() throw(...);
 
 static void setNextMoodCheckTimeViaIlt(AIUpdateInterface *ai,
 	UnsignedInt frame)
@@ -113,7 +113,7 @@ static void setNextMoodCheckTimeViaIlt(AIUpdateInterface *ai,
 		void *asVoid;
 		SetMoodFrameCall asMember;
 	} setMoodFrameCast;
-	setMoodFrameCast.asVoid = (void *)j_00006ece;
+	setMoodFrameCast.asVoid = (void *)__identifier("?storeAndClear@Rva0026FA40StoreAndClear@@QAEXI@Z");
 	(ai->*setMoodFrameCast.asMember)(frame);
 }
 
@@ -207,7 +207,7 @@ private:
 	AIUpdateInterface *m_ai;
 };
 
-extern void j_00044201();
+extern "C" void __identifier("?getSpawnBehaviorInterface@Object@@QBEPAVSpawnBehaviorInterface@@XZ")() throw(...);
 
 static SpawnBehaviorInterface *getSpawnBehaviorInterfaceViaIlt(
 	const Object *object)
@@ -218,7 +218,7 @@ static SpawnBehaviorInterface *getSpawnBehaviorInterfaceViaIlt(
 		void *asVoid;
 		GetSpawnBehaviorCall asMember;
 	} getSpawnBehaviorCast;
-	getSpawnBehaviorCast.asVoid = (void *)j_00044201;
+	getSpawnBehaviorCast.asVoid = (void *)__identifier("?getSpawnBehaviorInterface@Object@@QBEPAVSpawnBehaviorInterface@@XZ");
 	return (object->*getSpawnBehaviorCast.asMember)();
 }
 
@@ -303,4 +303,4 @@ void AIGroup::groupIdle(Int commandSource)
 }
 
 // Retail 0x00001BAE jumps to the matched GetGameLogicRandomValue at 0x00096CF0.
-#pragma comment(linker, "/alternatename:?GetGameLogicRandomValue@@YAHHHPBDH@Z=?j_00001bae@@YAXXZ")
+#pragma comment(linker, "/alternatename:?GetGameLogicRandomValue@@YAHHHPBDH@Z=?GetGameLogicRandomValue@@YAHHHPADH@Z")

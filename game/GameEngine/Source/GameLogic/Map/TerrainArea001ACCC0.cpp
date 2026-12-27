@@ -31,14 +31,14 @@ public:
  virtual ~PartitionFilterAcceptByKindOf() {}
  virtual bool Allow(const Object &) const;
 };
-extern void j_0002c471();
+extern "C" void __identifier("?bfmeGoCAD@BfmeThingCAD@@QAEXXZ")() throw(...);
 struct Entry001ACCC0 {Object *object; unsigned unknown04;};
 struct Result001ACCC0 {std::vector<Entry001ACCC0> entries; Entry001ACCC0 *current;int references;};
 struct BfmeWideResult {
  Result001ACCC0 *value;
  BfmeWideResult();
  BfmeWideResult(const BfmeWideResult&);
- ~BfmeWideResult() {typedef void (__fastcall *Call)(void*);((Call)j_0002c471)(this);}
+ ~BfmeWideResult() {typedef void (__fastcall *Call)(void*);((Call)__identifier("?bfmeGoCAD@BfmeThingCAD@@QAEXXZ"))(this);}
  Object *next(Object *&object) {
   if(value->current==value->entries.end())return 0;
   object=(value->current++)->object;

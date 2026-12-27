@@ -66,7 +66,7 @@ extern Rva00EF1000Storage Rva00EF1000Global;
 // Retail comparison returns one unsigned byte in AL (ECX/RET4);
 // construction is cdecl/RET0, and overflow is ECX/RET20.
 extern "C" void __identifier("??8Gen_t_0039e9d0_p128pod@@QBEEABU0@@Z")();
-extern "C" void __cdecl __identifier("?j_00008049@@YAXXZ")(
+extern "C" void __cdecl __identifier("??$_Construct@U?$pair@$$CBUGen_t_0039e0a0_k4@@UGen_t_0039e0a0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0039e0a0_k4@@UGen_t_0039e0a0_p12cd@@@0@ABU10@@Z")(
 	FlightDeckBehavior::RunwayInfo *, const FlightDeckBehavior::RunwayInfo &);
 extern "C" void __identifier("?_M_insert_overflow@?$vector@URunwayInfo@FlightDeckBehavior@@V?$allocator@URunwayInfo@FlightDeckBehavior@@@_STL@@@_STL@@IAEXPAURunwayInfo@FlightDeckBehavior@@ABU34@ABU__false_type@2@I_N@Z")();
 
@@ -98,7 +98,7 @@ UnsignedInt bfmeInternAttributeEntry(Gen00043699 *entry)
 	entry->m_useCount = 1;
 	if (TheBfmeAttributePool.m_finish != TheBfmeAttributePool.m_end)
 	{
-		__identifier("?j_00008049@@YAXXZ")(
+		__identifier("??$_Construct@U?$pair@$$CBUGen_t_0039e0a0_k4@@UGen_t_0039e0a0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0039e0a0_k4@@UGen_t_0039e0a0_p12cd@@@0@ABU10@@Z")(
 			(FlightDeckBehavior::RunwayInfo *)TheBfmeAttributePool.m_finish,
 			*(FlightDeckBehavior::RunwayInfo *)entry);
 		TheBfmeAttributePool.m_finish += 1;

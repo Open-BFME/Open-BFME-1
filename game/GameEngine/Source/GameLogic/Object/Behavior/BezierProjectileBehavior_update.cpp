@@ -173,9 +173,9 @@ extern GlobalData *TheWritableGlobalData;
 #pragma comment(linker, "/alternatename:?setPosition@Object@@QAEXPBUCoord3D@@@Z=?j_0003a1a7@@YAXXZ")
 
 
-void j_0003e748();		// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
-void j_00027958();		// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
-void j_0003b9e4();		// ILT onto the shared getPlayerMask leaf 0x000C3BA0
+extern "C" void __identifier("?rva001dcd70@@YGHPAVObj001DCD70@@@Z")() throw(...);		// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
+extern "C" void __identifier("?Allow@PartitionFilterSameMapStatus@@MBE_NABVObject@@@Z")() throw(...);		// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);		// ILT onto the shared getPlayerMask leaf 0x000C3BA0
 
 // ---- partition filters and the owning result (Rva002113A0NearbyObjects.cpp) ----
 class PartitionFilter
@@ -201,7 +201,7 @@ public:
 	// Retail's vtable slot [1] is 0x00427958 = ?j_00027958 (target 0x001DCDB0).
 	virtual bool Allow(const Object &that) const { Object *obj = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00027958)(obj);
+		return ((Call)__identifier("?Allow@PartitionFilterSameMapStatus@@MBE_NABVObject@@@Z"))(obj);
 	}
 
 	Object *m_object;
@@ -228,7 +228,7 @@ public:
 	// Retail's vtable slot [1] is 0x0043E748 = ?j_0003e748 (target 0x001DCD70).
 	virtual bool Allow(const Object &that) const { Object *obj = (Object *)&that;
 		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_0003e748)(obj);
+		return ((Call)__identifier("?rva001dcd70@@YGHPAVObj001DCD70@@@Z"))(obj);
 	}
 };
 

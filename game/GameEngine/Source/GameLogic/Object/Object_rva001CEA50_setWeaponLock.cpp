@@ -18,9 +18,9 @@ class BfmeWeaponSetCall
 
 typedef void (BfmeModeCall::*BfmeModeFunction)( int, int );
 
-extern void j_00032dee();
-extern void j_00031f7a();
-extern void j_0004705f();
+extern "C" void __identifier("?setStatusBit@Object@@QAEXH_N@Z")() throw(...);
+extern "C" void __identifier("?clearStatus@Object@@QAEXW4ObjectStatusTypes@@@Z")() throw(...);
+extern "C" void __identifier("?setWeaponLock@WeaponSet@@QAE_NW4WeaponSlotType@@W4WeaponLockType@@@Z")() throw(...);
 
 class BfmeContainInterface
 {
@@ -91,7 +91,7 @@ void Object::setWeaponLock( int weaponSlot, int lockType )
 	{
 		BfmeModeFunction mode;
 		union { void (*raw)(); BfmeModeFunction member; } modeCast;
-		modeCast.raw = j_00032dee;
+		modeCast.raw = __identifier("?setStatusBit@Object@@QAEXH_N@Z");
 		mode = modeCast.member;
 		(reinterpret_cast<BfmeModeCall *>(this)->*mode)( 0x50, 1 );
 	}
@@ -99,13 +99,13 @@ void Object::setWeaponLock( int weaponSlot, int lockType )
 	{
 		typedef void (BfmeDropCall::*DropFunction)( int );
 		union { void (*raw)(); DropFunction member; } dropCast;
-		dropCast.raw = j_00031f7a;
+		dropCast.raw = __identifier("?clearStatus@Object@@QAEXW4ObjectStatusTypes@@@Z");
 		(reinterpret_cast<BfmeDropCall *>(this)->*dropCast.member)( 0x50 );
 	}
 
 	typedef void (BfmeWeaponSetCall::*WeaponSetFunction)( int, int );
 	union { void (*raw)(); WeaponSetFunction member; } weaponSetCast;
-	weaponSetCast.raw = j_0004705f;
+	weaponSetCast.raw = __identifier("?setWeaponLock@WeaponSet@@QAE_NW4WeaponSlotType@@W4WeaponLockType@@@Z");
 	(reinterpret_cast<BfmeWeaponSetCall *>((char *)this + 0x264)->*weaponSetCast.member)(
 		weaponSlot, lockType );
 }

@@ -21,7 +21,7 @@ class Rva003C6200Global
 {
 };
 
-extern void j_0004669b();
+extern "C" void __identifier("?invoke@Rva00594000@@QAEXPAX@Z")() throw(...);
 
 static void Rva003C6200VisitItem( Rva003C6200Item *item )
 {
@@ -31,7 +31,7 @@ static void Rva003C6200VisitItem( Rva003C6200Item *item )
 		void (*plain)();
 		Visit member;
 	} target;
-	target.plain = j_0004669b;
+	target.plain = __identifier("?invoke@Rva00594000@@QAEXPAX@Z");
 	( Glo012F4B98->*target.member )( item );
 }
 

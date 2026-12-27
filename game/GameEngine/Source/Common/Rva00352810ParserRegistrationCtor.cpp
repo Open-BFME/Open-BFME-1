@@ -16,14 +16,14 @@ class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
 extern void bfmeChunkParserVE();
-extern void j_00004877();
-extern void j_0004a6dd();
-extern void j_00035aad();
+extern "C" void __identifier("?ParseScriptListDataChunk@ScriptList@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003528d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z")() throw(...);
 // Address-derived, as an unrecorded datum must be: no class name is known for
 // this two-slot vtable. Retail .rdata VA 0x010E8538 holds ILT 0x0004A6DD
 // (0x003528D0) and ILT 0x00035AAD (0x0035BFB0, the parse slot below).
 extern "C" void (*const g_Va010E8538[])();
-void (*const g_Va010E8538[])() = { j_0004a6dd, j_00035aad };
+void (*const g_Va010E8538[])() = { __identifier("??_GGen_dtor_003528d0@@UAEPAXI@Z"), __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z") };
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
 
 class DataChunkInput
@@ -104,7 +104,7 @@ bool Rva00352810ParserRegistration::bfmeReadScripts_0035BFB0(
 {
     {
         AsciiString name("ScriptList");
-        file.registerParser(name, label, (BfmeParserCallback)j_00004877, 0);
+        file.registerParser(name, label, (BfmeParserCallback)__identifier("?ParseScriptListDataChunk@ScriptList@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z"), 0);
     }
 
     BfmeScriptListReadInfo readInfo;

@@ -26,29 +26,29 @@ public:
 	}
 };
 
-// The class's table at retail 0x01115C60: ten slots, ended by zero dwords. Each
-// slot names the link thunk it holds, by its ledger row.
-extern void j_0002259d();
-extern void j_00038997();
-extern void j_0002441a();
-extern void j_00025ced();
-extern void j_00037290();
-extern void j_00037df3();
-extern void j_00005b78();
-extern void j_00010069();
-extern void j_0002c25a();
-extern void j_00005498();
+// The class's table at retail 0x01115C60: ten slots, ended by zero dwords.
+// Each slot names the matched body behind the link thunk it holds.
+extern "C" void __identifier("?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?refresh@Gen0060BE20@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?rva0061DF60@BfmeAnimationHolder@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0061d140@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")() throw(...);
 extern "C" void *const bfmeVftableBG[] = {
-	reinterpret_cast<void *>(&j_0002259d),
-	reinterpret_cast<void *>(&j_00038997),
-	reinterpret_cast<void *>(&j_0002441a),
-	reinterpret_cast<void *>(&j_00025ced),
-	reinterpret_cast<void *>(&j_00037290),
-	reinterpret_cast<void *>(&j_00037df3),
-	reinterpret_cast<void *>(&j_00005b78),
-	reinterpret_cast<void *>(&j_00010069),
-	reinterpret_cast<void *>(&j_0002c25a),
-	reinterpret_cast<void *>(&j_00005498),
+	reinterpret_cast<void *>(&__identifier("?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")),
+	reinterpret_cast<void *>(&__identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")),
+	reinterpret_cast<void *>(&__identifier("?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z")),
+	reinterpret_cast<void *>(&__identifier("?refresh@Gen0060BE20@@AAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?rva0061DF60@BfmeAnimationHolder@@UAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")),
+	reinterpret_cast<void *>(&__identifier("?m@Gen_0061d140@@QAEXXZ")),
+	reinterpret_cast<void *>(&__identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")),
 };
 
 class BfmeNamedBG

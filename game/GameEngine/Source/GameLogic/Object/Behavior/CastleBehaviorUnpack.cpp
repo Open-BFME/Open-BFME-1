@@ -208,8 +208,8 @@ class ThingFactory;
 extern ThingFactory *TheThingFactory;	// 0x012EF1D8, defined in ThingFactory.cpp
 extern NameKeyGenerator *TheNameKeyGenerator;
 // Retail calls these bodies through their ILT thunks, which carry no name pin,
-// so the calls go through the generated j_ thunk symbols. Current ledger names
-// of the bodies: tools/ilt_oracle.py confirms only chargePlayerForUnpack at its
+// so the calls name the bodies behind them by their current ledger names:
+// tools/ilt_oracle.py confirms only chargePlayerForUnpack at its
 // ILT and contradicts the other seven, so their real names are still unknown.
 //   j_0002d740  0x001ACCC0  TerrainArea001ACCC0::clear
 //   j_0003091d  0x0036F1B0  SetMemberPayload0036F1B0
@@ -219,14 +219,14 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 //   j_000293f7  0x00374F20  Rva00374F20Receiver::instantiateBuildListObjects
 //   j_00036070  0x00375590  Gen_00375590::createPlayerObject
 //   j_0000796e  0x00371D10  Rva00371D10Owner::bfmeGo00371D10
-extern void j_0002d740(void);
+extern "C" void __identifier("?clear@TerrainArea001ACCC0@@QAEXPBXH@Z")() throw(...);
 class TerrainLogic
 {
 public:
 	void clearArea(const Coord3D *pos, Real radius)
 	{
 		union { void *raw; void (TerrainLogic::*fn)(const Coord3D *, Real); } clear;
-		clear.raw = (void *)j_0002d740;
+		clear.raw = (void *)__identifier("?clear@TerrainArea001ACCC0@@QAEXPBXH@Z");
 		(this->*clear.fn)(pos, radius);
 	}
 };
@@ -237,13 +237,13 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *check, const char *format, ...);
 
-extern void j_0003091d(void);
-extern void j_0003d0af(void);
-extern void j_0000eb97(void);
-extern void j_000150cd(void);
-extern void j_000293f7(void);
-extern void j_00036070(void);
-extern void j_0000796e(void);
+extern "C" void __identifier("?SetMemberPayload0036F1B0@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z")() throw(...);
+extern "C" void __identifier("?createOwnedObject@CastleBehavior@@QAEPAVObject@@PAX@Z")() throw(...);
+extern "C" void __identifier("?withdrawPurchaseCost@Rva0036BA60PurchaseContext@@QBEIPBVRva0036BA60Cost@@@Z")() throw(...);
+extern "C" void __identifier("?chargePlayerForUnpack@CastleBehavior@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?instantiateBuildListObjects@Rva00374F20Receiver@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?createPlayerObject@Gen_00375590@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo00371D10@Rva00371D10Owner@@QAEXXZ")() throw(...);
 
 class CastleBehavior
 {
@@ -294,13 +294,13 @@ void CastleBehavior::unpack(Bool unpack)
 		if (tmpl)
 		{
 			union { void *raw; Object *(CastleBehavior::*fn)(const ThingTemplate *); } create;
-			create.raw = (void *)j_0003d0af;
+			create.raw = (void *)__identifier("?createOwnedObject@CastleBehavior@@QAEPAVObject@@PAX@Z");
 			Object *created = (this->*create.fn)(tmpl);
 			UnsignedInt cost = 0;
 			if (!unpack)
 			{
 				union { void *raw; UnsignedInt (CastleBehavior::*fn)(const ThingTemplate *); } withdraw;
-				withdraw.raw = (void *)j_0000eb97;
+				withdraw.raw = (void *)__identifier("?withdrawPurchaseCost@Rva0036BA60PurchaseContext@@QBEIPBVRva0036BA60Cost@@@Z");
 				cost = (this->*withdraw.fn)(tmpl);
 			}
 			if (created)
@@ -314,14 +314,14 @@ void CastleBehavior::unpack(Bool unpack)
 		{
 			m_unpackCost0B4 = 0;
 			union { void *raw; void (CastleBehavior::*fn)(); } charge;
-			charge.raw = (void *)j_000150cd;
+			charge.raw = (void *)__identifier("?chargePlayerForUnpack@CastleBehavior@@AAEXXZ");
 			(this->*charge.fn)();
 		}
 		union { void *raw; void (CastleBehavior::*fn)(Bool); } instantiate;
-		instantiate.raw = (void *)j_000293f7;
+		instantiate.raw = (void *)__identifier("?instantiateBuildListObjects@Rva00374F20Receiver@@QAEX_N@Z");
 		(this->*instantiate.fn)(unpack);
 		union { void *raw; void (CastleBehavior::*fn)(); } createPlayerObject;
-		createPlayerObject.raw = (void *)j_00036070;
+		createPlayerObject.raw = (void *)__identifier("?createPlayerObject@Gen_00375590@@QAEXXZ");
 		(this->*createPlayerObject.fn)();
 	}
 
@@ -334,9 +334,9 @@ void CastleBehavior::unpack(Bool unpack)
 	}
 
 	typedef void (__cdecl *SetMemberPayload)(_STL::vector<ObjectID> *, Int);
-	((SetMemberPayload)j_0003091d)(&m_members0B8, m_castleID0A0);
-	((SetMemberPayload)j_0003091d)(&m_members0C4, m_castleID0A0);
-	((SetMemberPayload)j_0003091d)(&m_members0DC, m_castleID0A0);
+	((SetMemberPayload)__identifier("?SetMemberPayload0036F1B0@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z"))(&m_members0B8, m_castleID0A0);
+	((SetMemberPayload)__identifier("?SetMemberPayload0036F1B0@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z"))(&m_members0C4, m_castleID0A0);
+	((SetMemberPayload)__identifier("?SetMemberPayload0036F1B0@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z"))(&m_members0DC, m_castleID0A0);
 	m_unpackFrame0B0 = TheBfmeGameLogic->getFrame();
 
 	for (_STL::vector<ObjectID>::iterator it = m_members0B8.begin(); it != m_members0B8.end(); ++it)
@@ -373,7 +373,7 @@ void CastleBehavior::unpack(Bool unpack)
 	obj->setStatus(ObjectStatusMaskType(ObjectStatusMaskType::kInit, 3), true);
 	obj->getDrawable()->applyPendingModelConditionFlags(false);
 	union { void *raw; void (CastleBehavior::*fn)(); } refresh;
-	refresh.raw = (void *)j_0000796e;
+	refresh.raw = (void *)__identifier("?bfmeGo00371D10@Rva00371D10Owner@@QAEXXZ");
 	(this->*refresh.fn)();
 
 	if (TheBfmeGameLogic->getCRCTraceLevel() > 0)

@@ -12,8 +12,9 @@ unsigned Rva00990210Lookup(lua_State *range, int index);
 
 #include "ascii_string.h"
 
-// Retail 0x391C6 is an incremental-link thunk to FUN_008135c0; call it directly.
-extern void j_000391c6();
+// Retail 0x391C6 is an incremental-link thunk to FUN_008135c0; the call names
+// that body.
+extern "C" void __identifier("?invoke@S4Sink004135C0@@QAEXABVAsciiString@@HHHH@Z")() throw(...);
 
 class S4Sink004135C0
 {
@@ -58,7 +59,7 @@ int ObjectHideSubObjectPermanently(lua_State *state)
 	{
 		AsciiString name(lua_tostring(state, 2));
 		typedef void (S4Sink004135C0::*Invoke)(const AsciiString &, bool, int, int, int);
-		union { void (*fn)(); Invoke call; } u = { j_000391c6 };
+		union { void (*fn)(); Invoke call; } u = { __identifier("?invoke@S4Sink004135C0@@QAEXABVAsciiString@@HHHH@Z") };
 		(object->getDrawable()->*u.call)(
 			name, Rva00990210Lookup(state, 3) == 0, 1, 0, 0);
 	}

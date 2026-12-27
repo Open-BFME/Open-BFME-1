@@ -3,7 +3,7 @@
 // arguments of its own: it jumps with the thiscall `this` in ECX and the
 // caller's arguments already in place, so the call is spelled through a
 // thiscall member pointer of the same shape.
-extern void j_00024d70();
+extern "C" void __identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z")() throw(...);
 
 struct BfmeInnerBUA
 {
@@ -36,7 +36,7 @@ void bfmeGoBUA(BfmeOwnerBUA *owner, void **what)
 	{
 		BfmeDoBUAThunkCast cast;
 		cast.freeFunction = reinterpret_cast<void (__cdecl *)(void *)>(
-			&::j_00024d70);
+			&__identifier("?aiIdle@AICommandInterface@@QAEXW4CommandSourceType@@@Z"));
 		(owner->m_bfmeSub->m_bfmeInner.*cast.memberFunction)(*what);
 	}
 }

@@ -16,8 +16,8 @@ public:
 };
 
 void __cdecl operator delete(void *pointer);
-extern "C" void __cdecl __identifier("?j_00022039@@YAXXZ")();
-extern "C" void __cdecl __identifier("?j_00002338@@YAXXZ")();
+extern "C" void __identifier("??_G?$PoolAllocation@VScriptPoolObject@@@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z")() throw(...);
 
 struct Rva00359E40Version
 {
@@ -76,7 +76,7 @@ private:
 	Rva00359E40Table m_groupTable;
 };
 
-extern void j_00020b53();
+extern "C" void __identifier("?rvaProcess@Rva00359E40HeldBody@@QAEXPAX@Z")() throw(...);
 
 static __forceinline void rva00359E40Process(
 	Rva00359E40HeldBody *owner, void *heads)
@@ -87,16 +87,16 @@ static __forceinline void rva00359E40Process(
 		void (*raw)(void);
 		Process member;
 	} thunk;
-	thunk.raw = j_00020b53;
+	thunk.raw = __identifier("?rvaProcess@Rva00359E40HeldBody@@QAEXPAX@Z");
 	(owner->*thunk.member)(heads);
 }
 
 void Rva00359E40HeldBody::rvaProcess(void *heads)
 {
 	union { void (*raw)(); void (ScriptPoolObject::*member)(int); }
-		dropScript = { __identifier("?j_00022039@@YAXXZ") };
+		dropScript = { __identifier("??_G?$PoolAllocation@VScriptPoolObject@@@@QAEPAXI@Z") };
 	union { void (*raw)(); void (ScriptGroupPoolObject::*member)(int); }
-		dropGroup = { __identifier("?j_00002338@@YAXXZ") };
+		dropGroup = { __identifier("??_G?$PoolAllocation@VScriptGroupPoolObject@@@@QAEPAXI@Z") };
 	void *headBase = heads;
 	Rva00359E40HeldBody *self = this;
 	Rva00359E40ScriptHandle * volatile *link =

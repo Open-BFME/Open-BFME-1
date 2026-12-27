@@ -20,9 +20,9 @@ struct Rva002EE330PlayerList {
 };
 class PlayerList;
 extern PlayerList *ThePlayerList;
-extern void j_0001e056();
-extern void j_0001df16();
-extern void j_0003fe09();
+extern "C" void __identifier("?rva000D42A0ReplaceSciences@Player@@QAEXABV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z")() throw(...);
+extern "C" void __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z")() throw(...);
 // Typed calls through existing ILT symbols retain their address identity.
 // 1E056 -> D42A0 takes a three-word campaign value by pointer.
 // 1DF16 -> 10B500 selects the next upgrade from a 192-bit mask.
@@ -149,10 +149,10 @@ void Rva00367810Entries::startNewGame() {
         TheGameLogic->m_byte90=saved;
         campaign->m_sciencePurchasePoints=Campaign->fielda0;
         ((Rva000C97B0DwordSlot*)campaign)->set(Campaign->fielda4);
-        call1<void>(j_0001e056,campaign,&Campaign->field94);
+        call1<void>(__identifier("?rva000D42A0ReplaceSciences@Player@@QAEXABV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@@Z"),campaign,&Campaign->field94);
         _STL::bitset<192> bits=Campaign->fielda8;
         while((int)bits.count()>0) {
-            Upgrade367470 *upgrade=call1<Upgrade367470*>(j_0001df16,TheUpgradeCenter,&bits);
+            Upgrade367470 *upgrade=call1<Upgrade367470*>(__identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z"),TheUpgradeCenter,&bits);
             if(!upgrade) break;
             campaign->addUpgrade((const UpgradeTemplate*)upgrade,UPGRADE_STATUS_COMPLETE);
             bits._Unchecked_reset(upgrade->field20);
@@ -169,7 +169,7 @@ void Rva00367810Entries::startNewGame() {
             if(equal) {
                 field14=m_first[i].delay();
                 m_first[i].activate();
-                call2<void>(j_0003fe09,m_first+i,&field08,true);
+                call2<void>(__identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z"),m_first+i,&field08,true);
             }
             else m_first[i].resetState(0);
         }

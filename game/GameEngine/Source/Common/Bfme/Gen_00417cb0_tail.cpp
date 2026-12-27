@@ -54,7 +54,7 @@ private:
 	bool m_bfmeFlagC;					// +0x0143
 };
 
-extern void j_0002cb79();					// ILT 0x0002CB79 to body 0x00417710
+extern "C" void __identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z")() throw(...);					// ILT 0x0002CB79 to body 0x00417710
 
 // ?tail@Gen_00417cb0@@QAEXPAX@Z
 void Gen_00417cb0::tail(void *param)
@@ -70,7 +70,7 @@ void Gen_00417cb0::tail(void *param)
 			value = holder->m_bfmeSource->bfmeCurrent();
 
 		typedef void (Gen_00417cb0::*Emit)(void *, void *);
-		union { void (*fn)(); Emit call; } emit = { j_0002cb79 };
+		union { void (*fn)(); Emit call; } emit = { __identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z") };
 		(this->*emit.call)(value, param);
 	}
 }

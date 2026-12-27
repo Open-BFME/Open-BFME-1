@@ -45,16 +45,16 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 
 // The addSide call goes through the ILT thunk at 0x0001CA12 in retail
 // (body 0x0019A780), and that body is not the one the ledger currently
-// places ?addSide@SidesList@@QAEXPBVDict@@@Z at, so the call site names the
-// address-only thunk rather than the SidesList member.
-void j_0001ca12(void);
+// places ?addSide@SidesList@@QAEXPBVDict@@@Z at, so the call site names that
+// body by its own ledger name rather than the SidesList member.
+extern "C" void __identifier("?bfmeAddCMC@BfmeThingCMC@@QAEHPAX@Z")() throw(...);
 
 struct BfmeSidesListObserverShim
 {
 	void rva0001CA12(const Dict *d)
 	{
 		union { void (*entry)(); void (BfmeSidesListObserverShim::*method)(const Dict *); } fn;
-		fn.entry = &j_0001ca12;
+		fn.entry = &__identifier("?bfmeAddCMC@BfmeThingCMC@@QAEHPAX@Z");
 		(this->*fn.method)(d);
 	}
 };

@@ -80,7 +80,7 @@ private:
 };
 
 // Retail calls ILT 0x00015307, which the ledger defines as ?j_00015307@@YAXXZ.
-extern void j_00015307();
+extern "C" void __identifier("?markZonesDirty@PathfindZoneManager@@QAEX_N0@Z")() throw(...);
 typedef void (PathfindZoneManager::*MarkZonesDirtyIlt)(const IRegion2D *bounds, Bool force);
 template<class T> T iltMemberCall(void (*p)()) { union { void (*plain)(); T member; } call; call.plain = p; return call.member; }
 
@@ -188,6 +188,6 @@ void Pathfinder::classifyFence(Object *fenceObject, Bool insertFence)
 
 	if (cellBounds.hiX != -1)
 	{
-		(m_zoneManager.*iltMemberCall<MarkZonesDirtyIlt>(j_00015307))(&cellBounds, false);
+		(m_zoneManager.*iltMemberCall<MarkZonesDirtyIlt>(__identifier("?markZonesDirty@PathfindZoneManager@@QAEX_N0@Z")))(&cellBounds, false);
 	}
 }

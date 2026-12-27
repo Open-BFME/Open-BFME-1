@@ -48,11 +48,11 @@ protected:
 
 // Two retail dispatch cells; the following zero dword is outside the array.
 extern void *g_010E8580[2];
-void j_0003cf1f();
-void j_00005c6d();
+extern "C" void __identifier("??_GGen_dtor_00352b70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?parse@Rva0035DD40GroupParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
 extern "C" void *__identifier("?g_010E8580@@3PAPAXA")[2] =
 {
-    (void *)j_0003cf1f, (void *)j_00005c6d
+    (void *)__identifier("??_GGen_dtor_00352b70@@UAEPAXI@Z"), (void *)__identifier("?parse@Rva0035DD40GroupParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")
 };
 
 class Rva00352AB0ParserRegistration : public BfmeParserRegistrationVE

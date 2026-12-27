@@ -5,9 +5,9 @@
 #define OBJECT_TU_MEMBERS Object *bfmePostClosest(const Object *owner, Bool add);
 #include "object.h"
 
-extern void j_0003251f(void);
-extern void j_00028f74(void);
-extern void j_0002e631(void);
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva001E1770ByteField@@QBEEXZ")() throw(...);
+extern "C" void __identifier("?getAttackRange@Weapon@@QBEMPBVObject@@@Z")() throw(...);
 
 class HordeContainInterface
 {
@@ -90,7 +90,7 @@ static Bool bfmeIsKindOf(const Object *object, Int kind)
 {
 	typedef Bool (BfmeKindOfCall::*Function)(Int);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0003251f;
+	fn.raw = __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
 	return (reinterpret_cast<BfmeKindOfCall *>(const_cast<Object *>(object))->*fn.member)(kind);
 }
 
@@ -103,7 +103,7 @@ static Bool bfmeIsLeechRangeWeapon(const BfmeLeechRangeTemplate *object)
 {
 	typedef Bool (BfmeLeechRangeTemplate::*Function)() const;
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_00028f74;
+	fn.raw = __identifier("?get@Rva001E1770ByteField@@QBEEXZ");
 	return (object->*fn.member)();
 }
 
@@ -116,7 +116,7 @@ static Real bfmeGetAttackRange(const Weapon *weapon, const Object *owner)
 {
 	typedef Real (BfmeAttackRangeWeapon::*Function)(const Object *) const;
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_0002e631;
+	fn.raw = __identifier("?getAttackRange@Weapon@@QBEMPBVObject@@@Z");
 	return (reinterpret_cast<const BfmeAttackRangeWeapon *>(weapon)->*fn.member)(owner);
 }
 

@@ -1,6 +1,6 @@
 // Open-BFME: field store followed by notification reconstructed from retail RVA 0x001BF2E0.
 
-void j_0002f0a4();
+extern "C" void __identifier("?notifyBehaviorModulesOfValue@Object@@QAEXXZ")() throw(...);
 
 class Rva001BF2E0Source
 {
@@ -15,5 +15,5 @@ private:
 void Rva001BF2E0Source::setAndNotify(int value)
 {
     m_value = value;
-    j_0002f0a4();
+    __identifier("?notifyBehaviorModulesOfValue@Object@@QAEXXZ")();
 }

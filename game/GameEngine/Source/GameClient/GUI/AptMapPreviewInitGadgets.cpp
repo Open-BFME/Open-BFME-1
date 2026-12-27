@@ -93,8 +93,8 @@ public:
 
 
 extern WindowManager *g_rva012F19E8WindowManager;
-extern void j_00036df9();
-extern void j_0000afab();
+extern "C" void __identifier("?mapGadgetInit@AptMapPreview@@QAEXPBDPAXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?picture@AptMapPreview@@QAEXPBUCoord2D@@0PAX1@Z")() throw(...);
 
 void _bfme_setAptScreenRef( const AsciiString &name,
     Rva0050F840FunctorHolder callback );
@@ -113,7 +113,7 @@ void AptMapPreview::initGadgets()
         void (*raw)( void );
         FunctorMethodSingle member;
     } callback;
-    callback.raw = j_00036df9;
+    callback.raw = __identifier("?mapGadgetInit@AptMapPreview@@QAEXPBDPAXPAVGameWindow@@@Z");
     AptMapPreview *self = this;
     {
         AsciiString name( "AptMapPreview::MapGadgetInit" );
@@ -122,7 +122,7 @@ void AptMapPreview::initGadgets()
                 FunctorBindingSingle( callback.member, self ) ) );
     }
 
-    callback.raw = j_0000afab;
+    callback.raw = __identifier("?picture@AptMapPreview@@QAEXPBUCoord2D@@0PAX1@Z");
     {
         AsciiString name( "AptMapPreview::Picture" );
         g_rva012F19E8WindowManager->registerAptCallback( name,

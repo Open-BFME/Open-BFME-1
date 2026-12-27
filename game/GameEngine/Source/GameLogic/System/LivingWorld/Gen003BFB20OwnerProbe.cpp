@@ -145,14 +145,14 @@ public:
 	void recomputeIlt();
 };
 
-extern void j_000349f5();
+extern "C" void __identifier("?rva003CB640@LivingWorldRegionManager@@QAEXXZ")() throw(...);
 
 // ?recomputeIlt@Gen003BFB20Owner@@QAEXXZ absent-from-retail
 __forceinline void Gen003BFB20Owner::recomputeIlt()
 {
 	typedef void (Gen003BFB20Owner::*Call)();
 	union { void (*raw)(); Call member; } target;
-	target.raw = j_000349f5;
+	target.raw = __identifier("?rva003CB640@LivingWorldRegionManager@@QAEXXZ");
 	(this->*target.member)();
 }
 
