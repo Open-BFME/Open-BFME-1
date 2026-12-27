@@ -174,18 +174,18 @@ private:
 // game/masm_dumps/Rva00C6C4A0EFunclets.asm (destructor routes through
 // 00030652 to 0005CC00).
 extern TextureClass *g_w3dMouseCursorTextures[50][21];
-extern void *g_w3dMouseCursorModels[50];
-extern void *g_w3dMouseCursorAnims[50];
+void *g_w3dMouseCursorModels[50];
+void *g_w3dMouseCursorAnims[50];
 extern MouseThreadClass g_rva012F9808Object;
 class MutexClass;
 extern MutexClass g_w3dMouseThreadRunLock;
-extern bool g_w3dMouseIsThread;
+bool g_w3dMouseIsThread;
 // Retail's singleton at 0x012F4C5C is EA's Mouse *TheMouse; (defined once in
 // GameClient/Input/Mouse.cpp).  The Mouse class above is this TU's own view of
 // it, and W3DMouseDrawInterface is the view the draw call needs, so the
 // reference links to the one global.
 extern Mouse *TheMouse;
-extern void *g_w3dMouseCursorImages[50];
+void *g_w3dMouseCursorImages[50];
 
 W3DMouse::W3DMouse() : m_camera(0)
 {

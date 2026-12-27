@@ -87,8 +87,8 @@ public:
 extern Shell *TheShell;
 
 extern bool g_bfmeDirtyYH;
-extern int g_bfmeArgAAV;
-extern unsigned char g_bfmeFlagAAV;
+int g_bfmeArgAAV = 1;
+unsigned char g_bfmeFlagAAV = 1;
 extern void *g_bfmePtrAAV;
 unsigned char g_bfmeDoneAAV = 0;
 

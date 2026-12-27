@@ -3,9 +3,9 @@
 typedef void (__cdecl *Rva009C84D0FilterCopy)(void *, void *, int, int);
 typedef void (__cdecl *Rva009C84D0FilterRow)(void *, int, int);
 
-extern Rva009C84D0FilterCopy g_rva01356B40;
-extern Rva009C84D0FilterRow g_rva01356E8C;
-extern Rva009C84D0FilterRow g_rva01356E98;
+Rva009C84D0FilterCopy g_rva01356B40;
+Rva009C84D0FilterRow g_rva01356E8C;
+Rva009C84D0FilterRow g_rva01356E98;
 
 struct Rva009C84D0Vp6Context
 {

@@ -144,7 +144,8 @@ class CRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *log, const char *format, ...);
 
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern bool g_Va012F0238;
+extern "C" bool __identifier("?g_Va012F0238@@3EA");
+#define g_Va012F0238 __identifier("?g_Va012F0238@@3EA")
 extern GameLogic *TheGameLogic;
 extern AI *TheAI;
 

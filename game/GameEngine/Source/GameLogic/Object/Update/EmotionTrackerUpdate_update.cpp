@@ -255,7 +255,8 @@ public:
 extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
 #define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern TerrainLogic *TheTerrainLogic;
-extern View *ShaderTacticalView;
+extern "C" View *__identifier("?TheTacticalView@@3PAVView@@A");
+#define ShaderTacticalView __identifier("?TheTacticalView@@3PAVView@@A")
 extern PartitionManager *ThePartitionManager;
 extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
 #define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")

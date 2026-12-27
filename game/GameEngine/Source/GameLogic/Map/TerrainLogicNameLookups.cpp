@@ -244,7 +244,8 @@ public:
 extern Waypoint *g_waypointListHead;
 
 extern int *g_rva0018EC80;		// retail 0x012ACB50, defined in Rva0018EC80Get.cpp
-extern "C" WaterHandle g_bfmeGridWaterHandle;
+extern "C" WaterHandle __identifier("?m_gridWaterHandle@TerrainLogic@@1VWaterHandle@@A");
+#define g_bfmeGridWaterHandle __identifier("?m_gridWaterHandle@TerrainLogic@@1VWaterHandle@@A")
 
 // getWaypointByName compares the by-value AsciiString argument against the
 // by-value name Waypoint::getName hands back, and retail wrote that comparison

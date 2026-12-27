@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include <string.h>
 
-extern char g_bfmeFormatBuffer[2048];
+char g_bfmeFormatBuffer[2048];
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char *, unsigned int, const char *, va_list);
 // The allocation helper at retail VA 0x00881F70 is operator new[], matched as
 // ??_U@YAPAXI@Z in game/Libraries/Source/WWVegas/WWLib/mem_ops.cpp; __identifier

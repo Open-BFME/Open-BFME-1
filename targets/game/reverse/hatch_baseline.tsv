@@ -798,12 +798,12 @@ address_global	game/GameEngine/Source/GameClient/GUI/Rva00472000Data.cpp	g_Rva00
 address_global	game/GameEngine/Source/GameClient/GUI/Rva0048FC90ShowText.cpp	g_Va010F9AA8	3	allow=97a11c525b39a8a3c5763291b9cd73d93dea74b1
 address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Rva00F06914Transform	2
 address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Rva00F0692CTransform	13
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB860	3	allow=83f982a4999f73632be2d37f9613656a29758e46
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB86C	8	allow=83f982a4999f73632be2d37f9613656a29758e46
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB870	8	allow=83f982a4999f73632be2d37f9613656a29758e46
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB874	3	allow=83f982a4999f73632be2d37f9613656a29758e46
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB878	3	allow=83f982a4999f73632be2d37f9613656a29758e46
-address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va0130699C	9	allow=83f982a4999f73632be2d37f9613656a29758e46
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB860	3
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB86C	8
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB870	8
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB874	3
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va012BB878	3
+address_global	game/GameEngine/Source/GameClient/GUI/Rva007833E0AptScaledTransform.cpp	g_Va0130699C	9
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00783F90PackedColor.cpp	g_Va0130696C	2	allow=3d888464e261d36ae03ba47bc3f9cf02157d3313
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00783F90PackedColor.cpp	g_Va01306970	2	allow=3d888464e261d36ae03ba47bc3f9cf02157d3313
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00783F90PackedColor.cpp	g_Va01306974	2	allow=3d888464e261d36ae03ba47bc3f9cf02157d3313
@@ -859,6 +859,7 @@ address_global	game/GameEngine/Source/GameLogic/Object/Gen001B1040ObjectTemplate
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02D4	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02DC	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIGiantBirdSwoopStateOnEnter.cpp	g_Rva012F02E4	2
+address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate_update.cpp	g_Va012F0238	24	allow=ee314030f00dd884132b2b14d1e990d170f620d3
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionMoveToActionPosState_update.cpp	g_Va010C6788	3	allow=778db65b413f2d4094d6663f5fc91e9f66ebb189
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAttackMoveToStateOnEnter.cpp	g_Rva012F02D4	2
 address_global	game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdGuardStateConstructors.cpp	g_Rva002C03F0StateVTable	2
@@ -880,6 +881,7 @@ address_global	game/GameEngine/Source/GameLogic/ScriptEngine/Parameter_WritePara
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp	g_bfmeVftRva0033C070TailDtor	2
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAttackInfo.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngine/Source/GameLogic/System/BfmeCellGrid.cpp	g_Rva00F36E5C	2
+address_global	game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp	g_Va012F089C	3	allow=f260851152616f5606bc02c9c0dbff4e3a45e834
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC6C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC7C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
 address_global	game/GameEngine/Source/GameNetwork/FeslBrowserFactory_ctor.cpp	g_Rva00803890Vt2	2
@@ -1140,6 +1142,7 @@ address_global	game/Libraries/Source/debug/Debug_PostStaticInit_0088AF60.cpp	g_R
 address_global	game/Libraries/Source/debug/Debug_PreStaticInit_00889500.cpp	g_Rva00F36E5C	2
 address_global	game/Libraries/Source/debug/Debug_StaticExit_0088A720.cpp	g_Rva00F36E5C	2
 address_global	game/Libraries/Source/debug/Rva00889300DebugForwarders.cpp	g_Rva00F36E5C	3
+address_global	game/Libraries/Source/debug/Rva0088D240MiniDump.cpp	g_Va01336E80	3	allow=49bc1b5e44d4ef1e37c42de60a5a0f116749682c
 address_global	game/Libraries/Source/debug/Rva00F36E5C.cpp	g_Rva00F36E5C	1
 address_global	game/Libraries/Source/debug/debug_internal.cpp	g_Rva00F36E5C	5
 address_global	game/Libraries/Source/debug/debug_purecall.cpp	g_Rva00F36E5C	3

@@ -105,7 +105,7 @@ struct Rva007D6B70Snap {
 class Rva007D6B70;
 // Retail 0x012F9CEC receives the address of the static instance at 0x01307228,
 // whose atexit forwarder 0x00C70B50 runs ??1Rva007D6B70 (0x007D6AB0).
-extern Rva007D6B70 *Rva007D6B70Slot012F9CEC;
+Rva007D6B70 *Rva007D6B70Slot012F9CEC;
 extern Rva007D6B70 Rva007D6B70Instance01307228;
 
 class Rva007D6B70 {

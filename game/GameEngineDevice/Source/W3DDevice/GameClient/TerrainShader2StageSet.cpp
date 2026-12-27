@@ -112,7 +112,8 @@
 // out-of-line body that can auto-delete via the vtable. The shim's
 // TextureBaseClass only spells the inline one, so name the real entry point.
 class BFMETextureRelease { public: void Release_Ref(); };
-extern TCHAR g_bfmeCh1035;
+extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
+#define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
 // bfmeGet returns this one-pointer handle by hidden sret storage.  The
 // returned texture owns a reference which the caller releases at scope exit;

@@ -24,7 +24,7 @@ void BoxSetTexture(unsigned int,TextureBaseClass*&);
 struct Device;
 struct DeviceVtable {char pad[0xe4]; int (__stdcall *SetRenderState)(Device*,unsigned long,unsigned);};
 struct Device{DeviceVtable *v;};
-extern VertexMaterialClass *ScreenMaterial;
+#define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
@@ -33,8 +33,10 @@ extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
 // filter's own shader cache word; the header declares the real identity.
 extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
 #define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
-extern bool ScreenSnapshot;
-extern unsigned ScreenRenderStates[];
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define ScreenSnapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
+extern "C" unsigned __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
+#define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 #define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern unsigned ScreenStateChanges,number_of_DX8_calls;

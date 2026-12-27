@@ -157,7 +157,8 @@ public:
 	char m_pad44[0x69 - 0x44];
 	char m_69, m_6A;
 };
-extern Gen012F8048Target *Gen012F8048;
+extern "C" Gen012F8048Target *__identifier("?Rva012F8048StateInstance@@3PAURva012F8048State@@A");
+#define Gen012F8048 __identifier("?Rva012F8048StateInstance@@3PAURva012F8048State@@A")
 
 class Rva006E1AE0
 {

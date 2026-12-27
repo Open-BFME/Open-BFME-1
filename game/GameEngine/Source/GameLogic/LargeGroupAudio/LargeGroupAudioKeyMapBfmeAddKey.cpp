@@ -51,7 +51,7 @@ typedef _STL::_Rb_tree<AsciiString, Rva003D3F90Pair,
 	_STL::allocator<Rva003D3F90Pair> > Rva003D3F90Tree;
 
 extern Rva003D3F90Tree g_lgaKeyRecords;
-extern unsigned int g_lgaNextKey;
+unsigned int g_lgaNextKey;
 
 // The word vector is vector<unsigned int>: see Rva003D3D50VectorFillInsert.cpp.
 class LargeGroupAudioKeyMap :

@@ -164,7 +164,7 @@ __declspec(noinline) UnsignedInt ConnectionManager::getNextPacketRouterSlot(Unsi
 	return layout->m_packetRouterFallback[index];
 }
 
-extern Int g_bfmeDisconnectPingResult;
+Int g_bfmeDisconnectPingResult = 2;
 
 #ifdef _INTERNAL
 // for occasional debugging...

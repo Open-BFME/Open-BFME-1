@@ -66,7 +66,8 @@ public:
     void bfmeSetVector3(const BfmeVector3BG *value, int index);
 };
 
-extern "C" WaterHandle g_bfmeGridWaterHandle;
+extern "C" WaterHandle __identifier("?m_gridWaterHandle@TerrainLogic@@1VWaterHandle@@A");
+#define g_bfmeGridWaterHandle __identifier("?m_gridWaterHandle@TerrainLogic@@1VWaterHandle@@A")
 
 class TerrainVisualDispatch
 {

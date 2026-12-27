@@ -339,7 +339,7 @@ extern "C" WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowM
 #define g_theWindowManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern Mouse *TheMouse;
 extern AudioManager *TheAudio;
-extern Real g_Va012F089C;
+Real g_Va012F089C;
 extern UnsignedInt fadeQueueKey;
 
 // ?rva0038D100@GameLogic@@QAE_NXZ

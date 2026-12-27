@@ -95,15 +95,17 @@ struct BfmeDevice
 	BfmeDeviceVtable *v;
 };
 
-extern VertexMaterialClass *ScreenMaterial;
+#define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
 #define ScreenShaderDirty __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 extern "C" unsigned int __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
 #define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
-extern bool ScreenSnapshot;
-extern unsigned int ScreenRenderStates[];
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define ScreenSnapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
+extern "C" unsigned int __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
+#define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 extern "C" BfmeDevice *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 #define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern "C" unsigned int __identifier("?render_state_changes@DX8Wrapper@@1IA");

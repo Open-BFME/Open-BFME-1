@@ -119,7 +119,8 @@ public:
 private:
 	int NumRefs;
 };
-extern VertexMaterialClass *ScreenMaterial; // 0x01340EC4
+extern "C" char __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")[]; // 0x01340EC4
+#define ScreenMaterial (*(VertexMaterialClass * *)(__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 
 extern unsigned number_of_DX8_calls;
 

@@ -28,7 +28,7 @@ extern "C" __declspec(dllimport) int __cdecl _snprintf( char *b, int n, const ch
 
 __declspec(dllimport) void __stdcall bfmeClose1033( int h );
 
-extern int g_Va01336E80;
+int g_Va01336E80;
 
 struct Rva0088D240Time
 {

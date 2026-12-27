@@ -41,7 +41,8 @@
 
 // A BFME texture is released through an out-of-line body, not RefCountClass's inline one.
 class BFMETextureRelease { public: void Release_Ref(); };
-extern TCHAR g_bfmeCh1035;
+extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
+#define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
 // The counted one-pointer handle the texture getters return by value.
 class BfmeHandleCX

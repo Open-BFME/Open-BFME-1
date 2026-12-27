@@ -4,7 +4,7 @@ typedef unsigned long ulong;
 
 extern "C" __declspec(dllimport) void *__cdecl malloc(unsigned int);
 
-extern ulong mem_array[2][20];
+ulong mem_array[2][20];
 extern int mem_array_ents;
 extern int global_align;
 

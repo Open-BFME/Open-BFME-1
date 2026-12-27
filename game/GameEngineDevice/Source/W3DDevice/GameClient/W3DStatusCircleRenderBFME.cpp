@@ -98,11 +98,13 @@ struct Device
 	DeviceVtable *v;
 };
 
-extern VertexMaterialClass *ScreenMaterial;
+#define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
-extern bool ScreenSnapshot;
-extern unsigned ScreenRenderStates[];
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define ScreenSnapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
+extern "C" unsigned __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
+#define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
 #define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
 extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
@@ -135,7 +137,7 @@ extern GameEngine *TheGameEngine;
 extern ScriptEngine *TheScriptEngine;
 // retired debt: ??m_needUpdate@W3DStatusCircle@@1_NA@@3_NA replaced with ?m_needUpdate@W3DStatusCircle@@1_NA
 extern "C" bool __identifier("?m_needUpdate@W3DStatusCircle@@1_NA");
-extern float g_worldMatrix[16];
+#define g_worldMatrix ((float *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 460))
 extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
 #define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 extern float g_bfmeDefaultBU;

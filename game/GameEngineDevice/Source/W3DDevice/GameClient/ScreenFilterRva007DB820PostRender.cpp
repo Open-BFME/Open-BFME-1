@@ -19,9 +19,12 @@ struct DeviceVtable {
 struct Device { DeviceVtable*v; };
 extern "C" struct IDirect3DDevice8 *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 #define ScreenDevice (*(Device **)&__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A"))
-extern bool ScreenSnapshot;
-extern unsigned ScreenRenderStates[];
-extern unsigned ScreenTextureStageStates[][32];
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define ScreenSnapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
+extern "C" unsigned __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
+#define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
+extern "C" unsigned __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")[][32];
+#define ScreenTextureStageStates __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")
 extern unsigned ScreenStateChanges, ScreenTextureStageStateChanges, number_of_DX8_calls;
 
 

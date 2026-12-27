@@ -22,7 +22,9 @@ public:
 	void *m_bfme60;
 };
 
-extern BfmeE1243 **g_bfmeArr1243;
+// +0x08 of the script stack: its value array.
+extern "C" BfmeE1243 **__identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")[];
+#define g_bfmeArr1243 (__identifier("?Rva008AE770TheStack@@3URva008AE770Stack@@A")[2])
 struct Rva008AE770Stack { int field00; };
 extern Rva008AE770Stack Rva008AE770TheStack;
 class AptValue;

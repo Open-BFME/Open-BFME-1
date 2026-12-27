@@ -21,10 +21,10 @@ struct DeviceVtable {
 struct Device {DeviceVtable *v;};
 struct Rect {long left,top,right,bottom;};
 extern "C" long __stdcall D3DXLoadSurfaceFromMemory(Surface*,const void*,const Rect*,const void*,unsigned,unsigned,const void*,const Rect*,unsigned,unsigned);
-extern unsigned HighlightVertexSupport,HighlightPixelSupport;
+unsigned HighlightVertexSupport,HighlightPixelSupport;
 // Retail 0x012F9CDC. Rva007DCA80::init stores a sibling pointer at 0x012F9CE0
 // under the same HighlightActive name.
-extern void *ScreenHilightFilterActive;
+void *ScreenHilightFilterActive;
 int bfmeCheck986B();
 unsigned bfmeCurrentCU();
 void bfmeCopyCuSnap(void*,void*);

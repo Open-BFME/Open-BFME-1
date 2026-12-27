@@ -67,8 +67,10 @@ struct Device
 
 extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 #define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
-extern unsigned ScreenTextureStageStates[8][32];
-extern bool ScreenSnapshot;
+extern "C" unsigned __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")[8][32];
+#define ScreenTextureStageStates __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define ScreenSnapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
 extern unsigned number_of_DX8_calls;
 extern "C" unsigned __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
 #define ScreenTextureStageStateChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")

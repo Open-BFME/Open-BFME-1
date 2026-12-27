@@ -10,7 +10,8 @@
 #undef protected
 #include "d3dx8math.h"
 class BFMETextureRelease { public: void Release_Ref(); };
-extern TCHAR g_bfmeCh1035;
+extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
+#define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
 class BfmeHandleCX
 {

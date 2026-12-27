@@ -155,7 +155,7 @@ struct Rva012F8048State
 {
 	char pad000[1];
 };
-extern Rva012F8048State *Rva012F8048StateInstance;
+Rva012F8048State *Rva012F8048StateInstance;
 
 extern unsigned char g_bfmeRva00EF9C32;		// retail 0x012F9C32
 

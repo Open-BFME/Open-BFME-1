@@ -18,7 +18,8 @@ extern W3DShadowManager *TheW3DShadowManager; // 0x01306EEC
 extern ShaderClass TheScorchShader; // 0x012BAD70
 
 
-extern VertexMaterialClass *ScreenMaterial;   // 0x01340EC4
+extern "C" struct RenderStateStruct __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");       // 0x0133F49C
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 

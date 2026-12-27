@@ -249,7 +249,7 @@ extern TerrainLogic *TheTerrainLogic;
 extern GameLogic *TheGameLogic;
 extern PartitionManager *ThePartitionManager;
 extern bool Glo012F0239;
-extern unsigned char g_Va012F0238; // the CritterDesync log switch
+unsigned char g_Va012F0238; // the CritterDesync log switch
 class CRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *sink, const char *format, ...);
 extern CRCParameterCheck *TheCRCParameterCheck;

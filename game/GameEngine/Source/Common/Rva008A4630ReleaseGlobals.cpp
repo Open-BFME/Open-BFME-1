@@ -10,24 +10,24 @@ public:
 	virtual void release();
 };
 
-extern Rva008A4630Item *g_rva008A4630_0;
-extern Rva008A4630Item *g_rva008A4630_1;
-extern Rva008A4630Item *g_rva008A4630_2;
-extern Rva008A4630Item *g_rva008A4630_3;
-extern Rva008A4630Item *g_rva008A4630_4;
-extern Rva008A4630Item *g_rva008A4630_5;
-extern Rva008A4630Item *g_rva008A4630_6;
-extern Rva008A4630Item *g_rva008A4630_7;
-extern Rva008A4630Item *g_rva008A4630_8;
-extern Rva008A4630Item *g_rva008A4630_9;
-extern Rva008A4630Item *g_rva008A4630_10;
-extern Rva008A4630Item *g_rva008A4630_11;
-extern Rva008A4630Item *g_rva008A4630_12;
-extern Rva008A4630Item *g_rva008A4630_13;
-extern Rva008A4630Item *g_rva008A4630_14;
-extern Rva008A4630Item *g_rva008A4630_15;
-extern Rva008A4630Item *g_rva008A4630_16;
-extern Rva008A4630Item *g_rva008A4630_17;
+Rva008A4630Item *g_rva008A4630_0;
+Rva008A4630Item *g_rva008A4630_1;
+Rva008A4630Item *g_rva008A4630_2;
+Rva008A4630Item *g_rva008A4630_3;
+Rva008A4630Item *g_rva008A4630_4;
+Rva008A4630Item *g_rva008A4630_5;
+Rva008A4630Item *g_rva008A4630_6;
+Rva008A4630Item *g_rva008A4630_7;
+Rva008A4630Item *g_rva008A4630_8;
+Rva008A4630Item *g_rva008A4630_9;
+Rva008A4630Item *g_rva008A4630_10;
+Rva008A4630Item *g_rva008A4630_11;
+Rva008A4630Item *g_rva008A4630_12;
+Rva008A4630Item *g_rva008A4630_13;
+Rva008A4630Item *g_rva008A4630_14;
+Rva008A4630Item *g_rva008A4630_15;
+Rva008A4630Item *g_rva008A4630_16;
+Rva008A4630Item *g_rva008A4630_17;
 
 void rva008A4630ReleaseGlobals()
 {

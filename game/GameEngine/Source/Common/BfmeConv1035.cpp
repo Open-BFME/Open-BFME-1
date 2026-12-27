@@ -133,7 +133,8 @@ void BfmeF1035::bfmeGo1035F(void)
 
 class BfmeG1035;
 
-extern char g_bfmeCh1035;
+extern "C" char __identifier("?m_NullChar@StringClass@@0DA");
+#define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 void bfmeFix1035(char **slot, char *lit, BfmeG1035 *o);
 
 class BfmeG1035

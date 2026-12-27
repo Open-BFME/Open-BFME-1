@@ -8,8 +8,8 @@
 struct ResolutionAccess007833E0 : DX8Wrapper { using DX8Wrapper::Get_Device_Resolution; };
 // Retail copies the six floats then derives display scales from APT and DX8 dimensions.
 struct Rva007845D0Transform { float m[6]; };
-extern Rva007845D0Transform g_Rva00F0692CTransform;
-extern Rva007845D0Transform g_Rva00F06914Transform;
+Rva007845D0Transform g_Rva00F0692CTransform;
+Rva007845D0Transform g_Rva00F06914Transform;
 int g_Va0130699C[4] = {0, 0, 0, 0};
 float g_Va012BB86C = 1.0f;
 float g_Va012BB870 = 1.0f;

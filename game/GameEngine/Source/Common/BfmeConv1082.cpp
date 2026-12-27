@@ -158,14 +158,14 @@ public:
 	virtual void bfmeSlot1082S_1(void);
 };
 
-extern BfmeS1082 *g_bfmeS1082_0;
-extern BfmeS1082 *g_bfmeS1082_1;
-extern BfmeS1082 *g_bfmeS1082_2;
-extern BfmeS1082 *g_bfmeS1082_3;
-extern BfmeS1082 *g_bfmeS1082_4;
-extern BfmeS1082 *g_bfmeS1082_5;
-extern BfmeS1082 *g_bfmeS1082_6;
-extern BfmeS1082 *g_bfmeS1082_7;
+BfmeS1082 *g_bfmeS1082_0;
+BfmeS1082 *g_bfmeS1082_1;
+BfmeS1082 *g_bfmeS1082_2;
+BfmeS1082 *g_bfmeS1082_3;
+BfmeS1082 *g_bfmeS1082_4;
+BfmeS1082 *g_bfmeS1082_5;
+BfmeS1082 *g_bfmeS1082_6;
+BfmeS1082 *g_bfmeS1082_7;
 
 void bfmeGo1082B(void)
 {

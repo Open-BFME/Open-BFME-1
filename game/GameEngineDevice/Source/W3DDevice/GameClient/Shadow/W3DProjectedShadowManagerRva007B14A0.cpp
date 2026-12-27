@@ -218,7 +218,8 @@ struct RenderStateStruct
 };
 extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define Rva0133F49CChanged __identifier("?render_state_changed@DX8Wrapper@@1IA")
-extern bool Rva0133F451Snapshot;
+extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
+#define Rva0133F451Snapshot __identifier("?SnapshotActivated@WW3D@@0_NA")
 extern unsigned int number_of_DX8_calls;
 
 class DX8Wrapper

@@ -89,7 +89,7 @@ struct Rva006C9270GlobalData
 };
 
 extern Rva006C9270GlobalData *TheWritableGlobalData;
-extern bool Flag0133F42F;
+bool Flag0133F42F;
 
 class Rva009EB7A0RefOwner
 {

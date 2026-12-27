@@ -19,7 +19,8 @@ int g_bfmeTableJX;
 // Individually named blob cells (not part of either 65-slot array); no real
 // identity yet, address-derived names, pinned in targets/game/reverse/symbols.csv.
 extern void *g_bfmeSlotABC;
-extern void *g_bfmeSlotB40;
+extern "C" void *__identifier("?g_rva01356B40@@3P6AXPAX0HH@ZA");
+#define g_bfmeSlotB40 __identifier("?g_rva01356B40@@3P6AXPAX0HH@ZA")
 extern void *g_bfmeSlotB44;
 extern "C" void *__identifier("?g_bfmeToneReady@@3P6AXXZA");
 #define g_bfmeSlotB48 __identifier("?g_bfmeToneReady@@3P6AXXZA")

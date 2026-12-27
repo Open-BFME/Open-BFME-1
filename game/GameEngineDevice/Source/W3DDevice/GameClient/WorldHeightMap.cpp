@@ -1367,7 +1367,7 @@ Int WorldHeightMap::countTiles(InputStream *pStr, Bool *halfTile)
 /*Break down a .tga file into a collection of tiles.  numRows * numRows total tiles.*/
 // BFME reads a whole TGA row into the shared buffer at 0x01303808 and walks
 // it as BGRA, where Zero Hour decoded pixel by pixel through a 4-byte local.
-extern UnsignedByte g_bfmeTgaRow01303808[];
+UnsignedByte g_bfmeTgaRow01303808[4 * 0x400];
 
 Bool WorldHeightMap::readTiles(InputStream *pStr, TileData **tiles, Int numRows)
 {

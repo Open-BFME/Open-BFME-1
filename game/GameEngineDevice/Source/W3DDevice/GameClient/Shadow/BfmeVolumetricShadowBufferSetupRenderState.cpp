@@ -20,7 +20,8 @@ static inline int decrementRef(int *p) { return --*p; }
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/vertmaterial.h
 
 
-extern VertexMaterialClass *ScreenMaterial;      // 0x1340EC4 -- shared model global
+extern "C" struct RenderStateStruct __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define ScreenMaterial (*(VertexMaterialClass * *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 4))
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");          // 0x133F49C -- shared model global
 #define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 
@@ -32,7 +33,7 @@ extern ShaderClass Rva012BBF14Shader;
 
 
 
-extern float g_worldMatrix[16];   // 0x134108C, one 4x4 identity matrix
+#define g_worldMatrix ((float *)((char *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A") + 460))
 
 struct Device { void **vt; };
 
