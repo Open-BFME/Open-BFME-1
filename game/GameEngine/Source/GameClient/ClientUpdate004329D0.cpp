@@ -287,7 +287,8 @@ extern Display *TheDisplay;
 class GameWindowManager;
 extern GameWindowManager *TheWindowManager;
 
-extern FadeView *FadeTacticalView;
+extern "C" FadeView *__identifier("?TheTacticalView@@3PAVView@@A");
+#define FadeTacticalView __identifier("?TheTacticalView@@3PAVView@@A")
 // ScriptEngine.cpp owns the native singleton at VA012F076C.
 extern ScriptEngine *TheScriptEngine;
 extern GameLogic *TheGameLogic;

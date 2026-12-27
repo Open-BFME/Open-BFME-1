@@ -40,7 +40,7 @@ void Rva007832B0InvokeCallbackWithArg(const char *name, void *context)
 }
 
 // Handler slot 15 installed by bfmeInstallHandlersVB (DIR32 0x007894DC,
-// recorded there as bfmeHandler15VB): deletes the object through its virtual
+// recorded there as Rva007832F0): deletes the object through its virtual
 // destructor when any of the 0x406 flag bits is set.
 class Rva007832F0Object
 {
@@ -55,7 +55,7 @@ void Rva007832F0(Rva007832F0Object *object, unsigned int flags)
 		delete object;
 }
 
-// Handler slot 24 (DIR32 0x00789536, recorded as bfmeHandler24VB): returns a
+// Handler slot 24 (DIR32 0x00789536, recorded as Rva00786C90): returns a
 // block to its memory pool.
 class MemoryPool;
 

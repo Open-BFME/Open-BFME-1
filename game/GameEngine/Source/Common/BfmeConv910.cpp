@@ -17,10 +17,17 @@ void *BfmeThingUEW::bfmeGoUE(unsigned int flags)
 	return this;
 }
 
+extern "C" void __identifier("??1BfmeDropObjectA@@QAE@XZ")() throw(...);
+
 class BfmeSubVBW
 {
 public:
-	void bfmeDtorVBW();
+	__forceinline void bfmeDtorVBW()
+	{
+		union { void (*symbol)(); void (BfmeSubVBW::*member)(); } call;
+		call.symbol = &__identifier("??1BfmeDropObjectA@@QAE@XZ");
+		(this->*call.member)();
+	}
 	int m_refCount;
 };
 

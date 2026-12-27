@@ -137,8 +137,9 @@ extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationAxis( D3DXMATRIX *out, const 
 
 class DX8Wrapper
 {
-private:
+protected:
 	static unsigned render_state_changed;
+private:
 	static Matrix4 render_state_view;
 
 public:

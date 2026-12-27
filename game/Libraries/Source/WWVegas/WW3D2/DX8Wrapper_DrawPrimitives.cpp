@@ -311,6 +311,8 @@ extern bool HighlightRendering;
 extern unsigned number_of_DX8_calls;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/dx8wrapper.h
+extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+
 class DX8Wrapper
 {
 	enum ChangedStates
@@ -343,8 +345,8 @@ protected:
 	static bool _EnableTriangleDraw;
 private:
 	static unsigned DrawPolygonLowBoundLimit;
+protected:
 	static IDirect3DDevice8 *D3DDevice;
-	static BfmeApplyCapsView *CurrentCaps;
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
 	static unsigned matrix_changes;
@@ -352,7 +354,8 @@ private:
 	static unsigned index_buffer_changes;
 	static unsigned light_changes;
 	static unsigned draw_calls;
-	static unsigned char CurrentDX8LightEnables[4];
+	static bool CurrentDX8LightEnables[4];
+private:
 
 	static IDirect3DDevice8 *_Get_D3D_Device8() { return D3DDevice; }
 
@@ -391,7 +394,7 @@ void DX8Wrapper::Apply_Render_State_Changes()
 		render_state.shader.Apply();
 
 	unsigned mask = TEXTURE0_CHANGED;
-	for (int index = 0; index < CurrentCaps->max_textures; ++index, mask <<= 1) {
+	for (int index = 0; index < ((BfmeApplyCapsView *)__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"))->max_textures; ++index, mask <<= 1) {
 		if (render_state_changed & mask)
 			render_state.Textures[index].Apply(index);
 	}

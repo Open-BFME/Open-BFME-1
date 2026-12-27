@@ -34,7 +34,8 @@ void *BfmeThingTXA::bfmeDelTXA(unsigned char flags)
 	return this;
 }
 
-extern void *g_bfmeVftTXB[];
+extern "C" void *__identifier("??_7Rva009C85B0@@6B@")[];
+#define g_bfmeVftTXB __identifier("??_7Rva009C85B0@@6B@")
 
 class BfmeResTXB
 {

@@ -18,22 +18,41 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
+extern "C" void __identifier("?bfmeForward@Gen_006C8A20@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_006C8A40@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_006C89F0@@QAE_NPAX0@Z")() throw(...);
+
 class Gen_00730EB0Target
 {
 public:
-	Bool bfmeForward(void *a, void *b);			// ILT 0x00049328
+	__forceinline Bool bfmeForward(void *a, void *b)
+	{
+		union { void (*symbol)(); Bool (Gen_00730EB0Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C89F0@@QAE_NPAX0@Z");
+		return (this->*call.member)(a, b);
+	}			// ILT 0x00049328
 };
 
 class Gen_00730ED0Target
 {
 public:
-	Bool bfmeForward(void *a, void *b);			// ILT 0x00027EE9
+	__forceinline Bool bfmeForward(void *a, void *b)
+	{
+		union { void (*symbol)(); Bool (Gen_00730ED0Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C8A20@@QAE_NPAX0@Z");
+		return (this->*call.member)(a, b);
+	}			// ILT 0x00027EE9
 };
 
 class Gen_00730EF0Target
 {
 public:
-	Bool bfmeForward(void *a, void *b);			// ILT 0x0002CAF7
+	__forceinline Bool bfmeForward(void *a, void *b)
+	{
+		union { void (*symbol)(); Bool (Gen_00730EF0Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C8A40@@QAE_NPAX0@Z");
+		return (this->*call.member)(a, b);
+	}			// ILT 0x0002CAF7
 };
 
 class Gen_006C89F0Target

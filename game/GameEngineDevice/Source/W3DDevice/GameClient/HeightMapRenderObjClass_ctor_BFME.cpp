@@ -1,9 +1,13 @@
 // cl: /O2 /Ob0
 
-extern "C" char g_heightMapRenderObjVtableAtZero[];
-extern "C" char g_heightMapRenderObjVtableAtEight[];
-extern "C" char g_heightMapRenderObjVtableAtC8[];
-extern "C" char g_heightMapRenderObjVtableAtCC[];
+extern "C" char __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtZero@@@")[];
+#define g_heightMapRenderObjVtableAtZero __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtZero@@@")
+extern "C" char __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtEight@@@")[];
+#define g_heightMapRenderObjVtableAtEight __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtEight@@@")
+extern "C" char __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtC8@@@")[];
+#define g_heightMapRenderObjVtableAtC8 __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtC8@@@")
+extern "C" char __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtCC@@@")[];
+#define g_heightMapRenderObjVtableAtCC __identifier("??_7HeightMapRenderObjClass@@6BHeightMapBaseAtCC@@@")
 
 class HeightMapRenderObjClass;
 extern HeightMapRenderObjClass *TheHeightMap;

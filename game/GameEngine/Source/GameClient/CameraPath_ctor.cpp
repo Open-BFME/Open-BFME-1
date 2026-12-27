@@ -15,10 +15,17 @@ private:
 	unsigned char m_body[0x14];
 };
 
+extern "C" void __identifier("?setEaseTimes@ParabolicEase@@QAEXMMM@Z")() throw(...);
+
 class Gen0002A1B2
 {
 public:
-	void set(int a, int b, float c);
+	__forceinline void set(int a, int b, float c)
+	{
+		union { void (*symbol)(); void (Gen0002A1B2::*member)(int, int, float); } call;
+		call.symbol = &__identifier("?setEaseTimes@ParabolicEase@@QAEXMMM@Z");
+		(this->*call.member)(a, b, c);
+	}
 
 private:
 	unsigned char m_body[8];

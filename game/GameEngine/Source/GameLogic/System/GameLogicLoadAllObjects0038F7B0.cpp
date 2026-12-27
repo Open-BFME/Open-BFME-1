@@ -645,7 +645,8 @@ class TaintManager; extern TaintManager *TheTaintManager;
 class GlobalData; extern GlobalData *TheWritableGlobalData;
 class BfmeMapObjectListHolder; extern BfmeMapObjectListHolder *BfmeTheMapObjectListHolder;
 class MultiplayerSettings; extern MultiplayerSettings *TheMultiplayerSettings;
-class BfmeGenAE; extern BfmeGenAE *TheBfmeGenAE;
+class BfmeGenAE; extern "C" BfmeGenAE *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");
+#define TheBfmeGenAE __identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A")
 class RecorderClass; extern RecorderClass *TheRecorder;
 class StatsCollector; extern StatsCollector *TheStatsCollector;
 class AudioManager; extern AudioManager *TheAudio;
@@ -672,7 +673,8 @@ class LargeGroupAudio; extern LargeGroupAudio *TheLargeGroupAudio;
 class Display; extern Display *TheDisplay;
 class GameClient; extern GameClient *TheGameClient;
 class InGameUI; extern InGameUI *TheInGameUI;
-extern void *TheTacticalView;
+extern "C" void *__identifier("?TheTacticalView@@3PAVView@@A");
+#define TheTacticalView __identifier("?TheTacticalView@@3PAVView@@A")
 class WindowManager; extern WindowManager *g_rva012F19E8WindowManager;
 class GameWindowManager; extern GameWindowManager *TheWindowManager;
 class GameWindowTransitionsHandler; extern GameWindowTransitionsHandler *TheTransitionHandler;

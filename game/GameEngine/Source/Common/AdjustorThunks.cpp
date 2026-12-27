@@ -151,6 +151,32 @@ extern "C" void __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem
 	{                                                                     \
 	}
 
+#define BFME_ADJUSTOR_THUNK_HEAD_TO( NAME, BODY )                                  \
+	class NAME##Lead                                                      \
+	{                                                                     \
+	public:                                                               \
+		virtual void handle();                                            \
+	};                                                                    \
+	class NAME##Alternate                                                 \
+	{                                                                     \
+	public:                                                               \
+		virtual void handle();                                            \
+	};                                                                    \
+	class NAME : public NAME##Lead, public NAME##Alternate                \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		virtual void handle()                                                \
+		{                                                                    \
+			union { void (*symbol)(); void ( BfmeAdjustorBody::*member )(); } call;\
+			call.symbol = &BODY;                                                \
+			( reinterpret_cast<BfmeAdjustorBody *>( this )->*call.member )();   \
+		}                                                                    \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+	}
+
 // The override behind Rva005E7BF0 (0x00600890) ends with ret 4: it takes the
 // target it passes on to its +0x0C base (Rva00600890AdjustedHandle.cpp), so
 // that slot is spelled with the argument.
@@ -179,6 +205,9 @@ extern "C" void __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem
 
 extern "C" void __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GW3DParticleSystemManager@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GW3DInGameUI@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GW3DTerrainVisual@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GW3DTerrainVisualBase@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
@@ -435,7 +464,7 @@ BFME_ADJUSTOR_THUNK( Rva005ED010, 28 )
 BFME_ADJUSTOR_THUNK( Rva005ED1F0, 32 )
 BFME_ADJUSTOR_THUNK( Rva005EE030, 28 )
 BFME_ADJUSTOR_THUNK( Rva005FEC30, 28 )
-BFME_ADJUSTOR_THUNK_HEAD( Rva00602D20 )
+BFME_ADJUSTOR_THUNK_HEAD_TO( Rva00602D20, __identifier("??_GW3DTerrainVisualBase@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva006174C0, 8 )
 BFME_ADJUSTOR_THUNK( Rva00619830, 88 )
 BFME_ADJUSTOR_THUNK( Rva00699070, 112 )
@@ -450,9 +479,9 @@ BFME_ADJUSTOR_THUNK( Rva006D25C0, 8 )
 BFME_ADJUSTOR_THUNK( Rva006F5C40, 8 )
 BFME_ADJUSTOR_THUNK_TO( Rva006FA6E0, 8, __identifier("??_GW3DParticleSystemManager@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva006FBD60, 8 )
-BFME_ADJUSTOR_THUNK( Rva006FC3B0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva006FC3B0, 8, __identifier("??_GW3DInGameUI@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva00725FC0, 8 )
-BFME_ADJUSTOR_THUNK_HEAD( Rva00731040 )
+BFME_ADJUSTOR_THUNK_HEAD_TO( Rva00731040, __identifier("??_GW3DTerrainVisual@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva00746160, 180 )
 BFME_ADJUSTOR_THUNK( Rva007461A0, 252 )
 BFME_ADJUSTOR_THUNK( Rva0079D350, 8 )

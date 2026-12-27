@@ -97,7 +97,8 @@ public:
 };
 
 extern GameLogic *TheGameLogic;
-extern "C" Real g_bfmeScaleBK;
+extern "C" Real __identifier("_real@3dcccccd");
+#define g_bfmeScaleBK __identifier("_real@3dcccccd")
 extern "C" __declspec(dllimport) double __cdecl BfmeFloorER(double value);
 
 struct BfmeWaypointView

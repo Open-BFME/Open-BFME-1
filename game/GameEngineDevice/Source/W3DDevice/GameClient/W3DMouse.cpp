@@ -168,6 +168,8 @@ void W3DMouse::freePolygonAssets(void)
 // each cell holds one counted texture pointer.
 extern TextureClass *g_w3dMouseCursorTextures[50][MAX_2D_CURSOR_ANIM_FRAMES];
 
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+
 // The counted handle BFMEGetWaterTrackTexture hands back; its destructor is
 // inlined here and tracked by the EH states. The release goes through the
 // pinned 0x009EB7A0 leaf under its WaterTracks surrogate pin; the ZH header's
@@ -175,7 +177,12 @@ extern TextureClass *g_w3dMouseCursorTextures[50][MAX_2D_CURSOR_ANIM_FRAMES];
 class BFMEWaterTrackTexture
 {
 public:
-	void Release_Ref();
+	__forceinline void Release_Ref()
+	{
+		union { void (*symbol)(); void (BFMEWaterTrackTexture::*member)(); } call;
+		call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 class BFMEWaterTrackTextureHandle
 {

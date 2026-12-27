@@ -342,10 +342,14 @@ extern unsigned number_of_DX8_calls;
 
 class DX8Wrapper
 {
+protected:
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
+private:
 	static IDirect3DBaseTexture8 *Textures[8];
+protected:
 	static IDirect3DDevice8 *D3DDevice;
+private:
 	static unsigned texture_changes;
 	static unsigned texture_stage_state_changes;
 	static unsigned TextureStageStates[8][32];

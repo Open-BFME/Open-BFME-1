@@ -4,7 +4,8 @@
 // 0x01336E54 (UnicodeString), i.e. the two `TheEmptyString` data objects.
 #include "unicode_string.h"
 
-extern "C" unsigned char bfmeTextTwoAZB[];
+extern "C" unsigned char __identifier("?TheEmptyString@AsciiString@@2V1@A")[];
+#define bfmeTextTwoAZB __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 extern "C" void __identifier("?Open2SendNotice51B2F0@@YAXH@Z")() throw(...);
 static __forceinline void bfmeStopAZB(int what)

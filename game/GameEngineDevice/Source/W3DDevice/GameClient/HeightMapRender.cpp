@@ -17,11 +17,18 @@
 #include "dx8wrapper.h"
 #include "multilist.h"
 
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+
 // BFME releases textures out of line and counts references in 16 bits at +4.
 class BFMETextureRelease
 {
 public:
-	void Release_Ref();
+	__forceinline void Release_Ref()
+	{
+		union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
+		call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+		(this->*call.member)();
+	}
 
 	int m_bfme00;
 	unsigned short m_bfmeRefCount;

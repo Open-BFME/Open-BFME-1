@@ -267,10 +267,17 @@ struct Rva00899560Pool
 	}
 };
 
+extern "C" void __identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ")() throw(...);
+
 class Rva8CD130IdleHook
 {
 public:
-	void run();
+	__forceinline void run()
+	{
+		union { void (*symbol)(); void (Rva8CD130IdleHook::*member)(); } call;
+		call.symbol = &__identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 extern Rva00899560Pool *g_rva01337810GcRoots;

@@ -68,7 +68,8 @@ public:
 class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 #define g_bfmeGameCW ( *(BfmeGameXB **)&TheLivingWorldManager )
-extern "C" unsigned char rva00618600Vft[];
+extern "C" unsigned char __identifier("??_7Rva00618600Poly@@6B@")[];
+#define rva00618600Vft __identifier("??_7Rva00618600Poly@@6B@")
 extern "C" const char *rva00618600Names[];
 
 static __forceinline const char *rva00618600Name(int which)

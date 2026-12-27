@@ -74,16 +74,30 @@ void __stdcall bfmeGoQC(void *a)
 	W3DDisplay::m_3DScene->bfmeTwoQC(8);
 }
 
+extern "C" void __identifier("?m@Gen_00602c20@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva007B7600@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@WaterRenderObjClass@@QAEXXZ")() throw(...);
+
 class BfmeSubQE
 {
 public:
-	void bfmeTwoQE();
+	__forceinline void bfmeTwoQE()
+	{
+		union { void (*symbol)(); void (BfmeSubQE::*member)(); } call;
+		call.symbol = &__identifier("?update@WaterRenderObjClass@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class BfmeGlobQE
 {
 public:
-	void bfmeThreeQE();
+	__forceinline void bfmeThreeQE()
+	{
+		union { void (*symbol)(); void (BfmeGlobQE::*member)(); } call;
+		call.symbol = &__identifier("?Rva007B7600@@YAXXZ");
+		(this->*call.member)();
+	}
 };
 
 
@@ -92,7 +106,12 @@ class BfmeThingQE
 {
 public:
 	void bfmeGoQE();
-	void bfmeOneQE();
+	__forceinline void bfmeOneQE()
+	{
+		union { void (*symbol)(); void (BfmeThingQE::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_00602c20@@QAEXXZ");
+		(this->*call.member)();
+	}
 	char m_bfmePad[0x10];
 	BfmeSubQE *m_bfmeSub;
 };

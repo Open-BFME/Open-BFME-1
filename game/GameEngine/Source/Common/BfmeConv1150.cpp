@@ -6,7 +6,8 @@ extern "C" void *__cdecl bfmeMalloc1150(unsigned int n);
 extern "C" unsigned int g_bfmeHeapSize1150;
 extern "C" char *g_bfmeHeapEnd1150;
 extern "C" char *g_bfmeHeapCur1150;
-extern "C" char *g_bfmeFreeList1150[];
+extern "C" char *__identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")[];
+#define g_bfmeFreeList1150 __identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")
 
 char *bfmeChunk1150(unsigned int size, int *nobjs)
 {

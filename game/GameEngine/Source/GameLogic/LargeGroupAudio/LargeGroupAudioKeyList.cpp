@@ -44,7 +44,8 @@ typedef _STL::_Rb_tree<AsciiString, Rva003D3F90Pair,
 	_STL::_Select1st<Rva003D3F90Pair>, BfmeStringNoCaseLess,
 	_STL::allocator<Rva003D3F90Pair> > Rva003D3F90Tree;
 
-extern Rva003D3F90Tree g_lgaKeyRecords;
+extern "C" Rva003D3F90Tree __identifier("?TheBfmeObject_00C6FF00@@3VGen_00C6FF00Target@@A");
+#define g_lgaKeyRecords __identifier("?TheBfmeObject_00C6FF00@@3VGen_00C6FF00Target@@A")
 extern unsigned int g_lgaNextKey;
 
 class LGA_MemberObj

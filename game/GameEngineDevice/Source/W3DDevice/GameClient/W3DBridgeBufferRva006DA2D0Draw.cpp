@@ -153,7 +153,7 @@ public:
 		StringClass str;
 	}
 
-private:
+protected:
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
 };

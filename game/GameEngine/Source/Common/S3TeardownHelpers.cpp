@@ -8,15 +8,34 @@
 // passing the element count at +0x04 scaled by four; the scale is a shl, so
 // the count is a count and not a byte size.
 
+extern "C" void __identifier("?drawFloatingText@InGameUI@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?handleRadiusCursor@InGameUI@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?updateAndDrawWorldAnimations@InGameUI@@IAEXXZ")() throw(...);
+
 class Gen_004410A0
 {
 public:
 	void bfmeRun(void);
 
 private:
-	void bfmeStep1(void);					// ILT 0x000459CB
-	void bfmeStep2(void);					// ILT 0x0000B613
-	void bfmeStep3(void);					// ILT 0x0002E8CA
+	__forceinline void bfmeStep1(void)
+	{
+		union { void (*symbol)(); void (Gen_004410A0::*member)(); } call;
+		call.symbol = &__identifier("?handleRadiusCursor@InGameUI@@IAEXXZ");
+		(this->*call.member)();
+	}					// ILT 0x000459CB
+	__forceinline void bfmeStep2(void)
+	{
+		union { void (*symbol)(); void (Gen_004410A0::*member)(); } call;
+		call.symbol = &__identifier("?drawFloatingText@InGameUI@@IAEXXZ");
+		(this->*call.member)();
+	}					// ILT 0x0000B613
+	__forceinline void bfmeStep3(void)
+	{
+		union { void (*symbol)(); void (Gen_004410A0::*member)(); } call;
+		call.symbol = &__identifier("?updateAndDrawWorldAnimations@InGameUI@@IAEXXZ");
+		(this->*call.member)();
+	}					// ILT 0x0002E8CA
 };
 
 class Gen_0077F000

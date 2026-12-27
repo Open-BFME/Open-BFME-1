@@ -279,7 +279,8 @@ public:
 
 class InGameUI;
 extern InGameUI *TheInGameUI;
-extern BfmeE1095 *g_bfmeE1095;
+extern "C" BfmeE1095 *__identifier("?TheTacticalView@@3PAVView@@A");
+#define g_bfmeE1095 __identifier("?TheTacticalView@@3PAVView@@A")
 class Mouse;
 extern Mouse *TheMouse;
 class StatsCollector;

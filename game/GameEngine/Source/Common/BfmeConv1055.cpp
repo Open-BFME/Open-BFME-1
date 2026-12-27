@@ -1,7 +1,9 @@
 // Open-BFME5 conversions.
 
-extern "C" void *bfmeVft1055B[];
-extern "C" void *bfmeVft1055C[];
+extern "C" void *__identifier("??_7Rva008D5FD0TailDtor@@6B@")[];
+#define bfmeVft1055B __identifier("??_7Rva008D5FD0TailDtor@@6B@")
+extern "C" void *__identifier("??_7Rva008D5FF0TailDtor@@6B@")[];
+#define bfmeVft1055C __identifier("??_7Rva008D5FF0TailDtor@@6B@")
 
 extern "C" void __identifier("??0Rva01137770Value@@QAE@IIPAVRvaD60Virtual@@@Z")() throw(...);
 class BfmeB1055

@@ -38,7 +38,7 @@ class DX8Wrapper { public:
  static void Apply_Render_State_Changes();
  static void Set_Material(const VertexMaterialClass *material);
  static void Draw_Triangles(unsigned short,unsigned short,unsigned short,unsigned short);
- private: static unsigned render_state_changed;
+ protected: static unsigned render_state_changed;
  friend class FloorBuffer006F9380;
 };
 class W3DShaderManager { public:

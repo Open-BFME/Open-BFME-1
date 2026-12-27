@@ -97,8 +97,10 @@ struct BfmeWideResult
 
 extern "C" const unsigned char bfmeVftPartitionFilter[];
 extern "C" const unsigned char bfmeVftRva0025ED50RootFilter[];
-extern "C" const unsigned char bfmeVftPartitionFilterRelationship[];
-extern "C" const unsigned char bfmeVftPartitionFilterSameMapStatus[];
+extern "C" const unsigned char __identifier("??_7PartitionFilterRelationship@@6B@")[];
+#define bfmeVftPartitionFilterRelationship __identifier("??_7PartitionFilterRelationship@@6B@")
+extern "C" const unsigned char __identifier("??_7Rva0025ED50ObjectFilter@@6B@")[];
+#define bfmeVftPartitionFilterSameMapStatus __identifier("??_7Rva0025ED50ObjectFilter@@6B@")
 
 // The banked filter names retain the witnessed constructor and destructor views.
 class PartitionFilter

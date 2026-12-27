@@ -29,6 +29,15 @@ class W3DVolumetricShadowManager;
 extern W3DVolumetricShadowManager *TheW3DVolumetricShadowManager;
 
 #define S3_H( ADDR ) __declspec(noinline) void h##ADDR();
+// A member whose body the ledger defines under another name.
+#define S3_H_TO( CLASS, ADDR, BODY ) __forceinline void h##ADDR()              \
+	{                                                                     \
+		union { void (*symbol)(); void (CLASS::*member)(); } call;           \
+		call.symbol = &__identifier( BODY );                                 \
+		(this->*call.member)();                                              \
+	}
+extern "C" void __identifier("?m@Gen_007c10f0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo928F@BfmeThing928F@@QAEXXZ")() throw(...);
 
 struct GenAlphaNode
 {
@@ -58,12 +67,13 @@ public:
 class GenBeta
 {
 public:
-	S3_H(00015BF4) S3_H(00008ACB) S3_H(00043743) S3_H(000217DD) S3_H(00005592)
+	S3_H_TO( GenBeta, 00015BF4, "?m@Gen_007c10f0@@QAEXXZ" )
+	 S3_H(00008ACB) S3_H(00043743) S3_H(000217DD) S3_H(00005592)
 	void *m_00;
 	void *m_04;
 	GenBetaNode *m_head;
 };
-class GenGamma { public: S3_H(0004AB42) S3_H(000131E2) S3_H(0001FE8D) S3_H(00048C70) S3_H(0000C919) };
+class GenGamma { public: S3_H_TO( GenGamma, 0004AB42, "?bfmeGo928F@BfmeThing928F@@QAEXXZ" ) S3_H(000131E2) S3_H(0001FE8D) S3_H(00048C70) S3_H(0000C919) };
 
 
 class W3DProjectedShadowManager;

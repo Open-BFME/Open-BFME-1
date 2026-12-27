@@ -12,7 +12,8 @@
 // the answer of slot 5. The unwind map frees 0x24 bytes through 0x00897670 and
 // 0x1C bytes through 0x00897590.
 
-extern void *(*WideAllocPtr)(unsigned int bytes);
+extern "C" void *(*__identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA"))(unsigned int bytes);
+#define WideAllocPtr __identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA")
 class BfmeItemDX;
 void __cdecl bfmePush(BfmeItemDX *item);
 
@@ -169,7 +170,15 @@ struct Rva00899C20Registry
 };
 extern Rva00899C20Registry *g_Va013387D8;
 
-class Rva8CD130IdleHook { public: void run(); };
+extern "C" void __identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ")() throw(...);
+
+class Rva8CD130IdleHook { public:
+ __forceinline void run()
+ {
+ 	union { void (*symbol)(); void (Rva8CD130IdleHook::*member)(); } call;
+ 	call.symbol = &__identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ");
+ 	(this->*call.member)();
+ } };
 struct Rva00899560Pool;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 

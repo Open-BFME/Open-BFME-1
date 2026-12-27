@@ -135,7 +135,8 @@ class BfmeG1035;
 
 extern "C" char __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
-void bfmeFix1035(char **slot, char *lit, BfmeG1035 *o);
+extern "C" int __cdecl __identifier("?Format@StringClass@@QAAHPBDZZ")(char **slot, char *lit, BfmeG1035 *o);
+#define bfmeFix1035 __identifier("?Format@StringClass@@QAAHPBDZZ")
 
 class BfmeG1035
 {

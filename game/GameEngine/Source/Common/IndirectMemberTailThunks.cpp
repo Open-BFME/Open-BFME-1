@@ -26,6 +26,23 @@
 		void handle();                                                    \
 	};
 
+// The same callee when the ledger defines the body under another name.
+#define BFME_POINTER_TAIL_CALLEE_TO( ADDR, BODY )\
+	class Gen##ADDR                                                       \
+	{                                                                     \
+	public:                                                               \
+		__forceinline void handle()                                          \
+		{                                                                    \
+			union { void (*symbol)(); void (Gen##ADDR::*member)(); } call;      \
+			call.symbol = &__identifier( BODY );                                \
+			(this->*call.member)();                                             \
+		}                                                                    \
+	};
+
+extern "C" void __identifier("?setModelConditionState@ObjectSMCHelper@@QAEXHI@Z")() throw(...);
+extern "C" void __identifier("?removeHighlighting@W3DBibBuffer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?clearAllBibs@W3DBibBuffer@@QAEXXZ")() throw(...);
+
 #define BFME_POINTER_TAIL_THUNK( NAME, CALLEE, OFFSET )                   \
 	class NAME                                                            \
 	{                                                                     \
@@ -173,11 +190,11 @@ void Rva009F2630::invoke()
 // needs a dword encoding (mov ecx,[ecx+0x30A0]) is byte-identical to nothing
 // and falls out as a singleton.  The 11-byte encoding is the same source.
 
-BFME_POINTER_TAIL_CALLEE( 00012B70 )
+BFME_POINTER_TAIL_CALLEE_TO( 00012B70, "?setModelConditionState@ObjectSMCHelper@@QAEXHI@Z" )
 BFME_POINTER_TAIL_CALLEE( 0003CAC4 )
 BFME_POINTER_TAIL_CALLEE( 0000C5CC )
-BFME_POINTER_TAIL_CALLEE( 00015D84 )
-BFME_POINTER_TAIL_CALLEE( 000404D0 )
+BFME_POINTER_TAIL_CALLEE_TO( 00015D84, "?removeHighlighting@W3DBibBuffer@@QAEXXZ" )
+BFME_POINTER_TAIL_CALLEE_TO( 000404D0, "?clearAllBibs@W3DBibBuffer@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE( 00047280 )
 BFME_POINTER_TAIL_CALLEE( 0094F300 )
 

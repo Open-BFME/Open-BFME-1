@@ -25,7 +25,15 @@ struct ShaderClassState : public ShaderClass
 extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 #define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "d3dx8math.h"
-class BFMETextureRelease { public: void Release_Ref(); };
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+
+class BFMETextureRelease { public:
+ __forceinline void Release_Ref()
+ {
+ 	union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
+ 	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+ 	(this->*call.member)();
+ } };
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 

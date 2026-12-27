@@ -178,10 +178,12 @@ class W3DProjectedShadowManager { public:
 #include <d3d8.h>
 extern unsigned number_of_DX8_calls;
 class DX8Wrapper {
-public:
+ friend class W3DProjectedShadowManager;
+protected:
  static unsigned RenderStates[256];
  static unsigned render_state_changes;
  static IDirect3DDevice8 *D3DDevice;
+public:
  static bool Has_Stencil();
  static void Set_DX8_Render_State007B6520(unsigned long,unsigned);
  static void Get_DX8_Render_State_Value_Name(StringClass &,unsigned long,unsigned);

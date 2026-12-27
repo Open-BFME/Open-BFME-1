@@ -344,14 +344,27 @@ inline const T &bfmeMax(const T &a, const T &b)
 	return a < b ? b : a;
 }
 
+extern "C" void __identifier("?updateHiddenStatus@Drawable@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSetEX@BfmeHostEX@@QAEXM@Z")() throw(...);
+
 class Drawable : public Thing
 {
 public:
 	void updateDrawable(void);
 	void colorFlash(const RGBColor *color, UnsignedInt decayFrames = 4,
 		UnsignedInt attackFrames = 0, UnsignedInt sustainAtPeak = 0);
-	void bfmeSetOpacity412430(Real opacity);
-	void bfmeRefresh411CD0(void);
+	__forceinline void bfmeSetOpacity412430(Real opacity)
+	{
+		union { void (*symbol)(); void (Drawable::*member)(Real); } call;
+		call.symbol = &__identifier("?bfmeSetEX@BfmeHostEX@@QAEXM@Z");
+		(this->*call.member)(opacity);
+	}
+	__forceinline void bfmeRefresh411CD0(void)
+	{
+		union { void (*symbol)(); void (Drawable::*member)(); } call;
+		call.symbol = &__identifier("?updateHiddenStatus@Drawable@@IAEXXZ");
+		(this->*call.member)();
+	}
 
 	void **getModuleList(Int which) { return m_modules150[which]; }
 	DrawModule **getDrawModules(void) { return (DrawModule **)getModuleList(0); }

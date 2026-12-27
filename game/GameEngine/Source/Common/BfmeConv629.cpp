@@ -1,6 +1,7 @@
 extern "C" unsigned char __identifier("??_7DamageInfo@@6B@")[];
 #define bfmeVftCNIa __identifier("??_7DamageInfo@@6B@")
-extern "C" unsigned char bfmeVftCNIb[];
+extern "C" unsigned char __identifier("??_7DamageInfoOutput@@6B@")[];
+#define bfmeVftCNIb __identifier("??_7DamageInfoOutput@@6B@")
 
 extern "C" void __identifier("??0Gen_001C07A0@@QAE@ABV0@@Z")() throw(...);
 struct BfmeBaseCNI

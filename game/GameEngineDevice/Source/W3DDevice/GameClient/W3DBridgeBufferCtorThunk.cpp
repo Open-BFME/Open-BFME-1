@@ -43,7 +43,7 @@ public:
 	W3DBridgeBuffer();
 	void clearAllBridges(void);		///< ILT 0x00003E59 -> 0x006D7900
 
-private:
+protected:
 	void allocateBridgeBuffers(void);	///< ILT 0x0002EF2D
 
 	W3DBridge m_bridges[200];		///< retail this+0x18 .. +0xD7B8

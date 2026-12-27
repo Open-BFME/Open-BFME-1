@@ -47,7 +47,7 @@ static inline BfmeStringBlock1226 *rva012D5298Block()
 // (0x01337828 ?Rva008C5D70Alloc, 0x0133782C ?g_bfmeFreeDWF, 0x01337830
 // ?TheBfmeFree); this one does not yet, and it is the name the proven writer TU
 // itself declares (`extern BfmeProcVB g_bfmeSlot04VB;` and
-// `g_bfmeSlot04VB = bfmeHandler04VB;`), so the reference is respelled from the
+// `g_bfmeSlot04VB = Rva00783210Format;`), so the reference is respelled from the
 // invented _g_bfmeCallback1226 -- which no object defines and no owner TU uses -- to
 // that owner spelling.  The DIR32 target is unchanged.
 //

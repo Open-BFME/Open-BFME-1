@@ -37,9 +37,7 @@ private:
 	static bool IsInitted;
 	static bool IsRendering;
 	static bool AreStaticSortListsEnabled;
-public:
 	static bool SnapshotActivated;
-private:
 	static StaticSortListClass *CurrentStaticSortLists;
 	friend void bfme_render_and_clear_static_sort_lists(RenderInfoClass &);
 public:
@@ -69,6 +67,7 @@ public:
 	static const char *Get_DX8_Render_State_Name(D3DRENDERSTATETYPE state);
 
 	static Vector3 Ambient_Color;
+protected:
 	static unsigned RenderStates[256];
 	static unsigned render_state_changes;
 	static IDirect3DDevice8 *D3DDevice;

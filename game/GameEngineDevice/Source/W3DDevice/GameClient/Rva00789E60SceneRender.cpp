@@ -49,6 +49,7 @@ public:
 	static const char *Get_DX8_Render_State_Name(D3DRENDERSTATETYPE state);
 	static IDirect3DDevice8 *_Get_D3D_Device8(void) { return D3DDevice; }
 
+protected:
 	static unsigned RenderStates[256];
 	static unsigned render_state_changes;
 	static IDirect3DDevice8 *D3DDevice;

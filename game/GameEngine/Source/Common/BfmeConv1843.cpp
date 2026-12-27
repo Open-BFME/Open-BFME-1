@@ -1,6 +1,7 @@
 // _STL::_Locale_impl vftable, under its retail symbol.
 extern "C" void *__identifier("??_7_Locale_impl@_STL@@6B@")[];
-extern "C" char *g_bfmeFreeList1150[];
+extern "C" char *__identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")[];
+#define g_bfmeFreeList1150 __identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")
 extern "C" int g_bfmeGuardXH;
 
 // 0x0082C760 is STLport's _STL::_STLP_mutex_spin<0>::_M_do_lock, owned by

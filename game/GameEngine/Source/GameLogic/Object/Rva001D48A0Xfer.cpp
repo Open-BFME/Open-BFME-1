@@ -181,7 +181,8 @@ class TeamFactory;
 class Radar;
 extern TeamFactory *TheTeamFactory;
 extern Radar *TheRadar;
-extern void *TheAI;
+extern "C" void *__identifier("?TheAI@@3PAVAI@@A");
+#define TheAI __identifier("?TheAI@@3PAVAI@@A")
 // Retail 0x012EF4CC: use the existing data owner; retain the local pointee view.
 extern class TerrainLogic *TheTerrainLogic;
 extern "C" NameKeyGenerator *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");

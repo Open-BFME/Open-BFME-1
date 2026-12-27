@@ -2,7 +2,8 @@
 // element destructor, and the vector shift helper establish this owner and
 // the 20-byte element layout.
 extern const float g_rva01075350;
-extern "C" const float _bfmeScaleCB;
+extern "C" const float __identifier("_real@3e2aaaab");
+#define _bfmeScaleCB __identifier("_real@3e2aaaab")
 
 struct BfmeUniBufCB
 {

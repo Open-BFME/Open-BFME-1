@@ -5,7 +5,8 @@
 // slot zero is the 30-byte wrapper at 0x0083B310. The wrapper calls the exact
 // 83-byte implementation destructor at 0x00836520.
 
-extern "C" char *g_bfmeFreeList1150[];
+extern "C" char *__identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")[];
+#define g_bfmeFreeList1150 __identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C")
 extern "C" int g_bfmeGuardXH;
 extern "C" void __cdecl bfmeLockXH(void *guard);
 

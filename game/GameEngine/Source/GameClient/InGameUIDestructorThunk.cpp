@@ -140,7 +140,8 @@ extern "C" Glo012F4B98Type *__identifier("?TheAptPalantir@@3PAVAptPalantir@@A");
 #define Glo012F4B98 __identifier("?TheAptPalantir@@3PAVAptPalantir@@A")
 extern "C" BfmeGlobal_012f4b70 *__identifier("?TheBannerUI@@3PAVBannerUI@@A");
 #define TheBfmeGlobal_012f4b70 __identifier("?TheBannerUI@@3PAVBannerUI@@A")
-extern void *g_bfmeSubsystem012F4B78;
+class Gen00587600;
+extern Gen00587600 *g_bfmeSubsystem012F4B78;
 
 // TheMouse: capture at slot 16 (+0x40), setCursor(int) at slot 14 (+0x38).
 class Mouse
@@ -232,7 +233,8 @@ extern "C" Glo012F4B98Type *__identifier("?TheAptPalantir@@3PAVAptPalantir@@A");
 #define Glo012F4B98 __identifier("?TheAptPalantir@@3PAVAptPalantir@@A")
 extern "C" BfmeGlobal_012f4b70 *__identifier("?TheBannerUI@@3PAVBannerUI@@A");
 #define TheBfmeGlobal_012f4b70 __identifier("?TheBannerUI@@3PAVBannerUI@@A")
-extern void *g_bfmeSubsystem012F4B78;
+class Gen00587600;
+extern Gen00587600 *g_bfmeSubsystem012F4B78;
 extern Mouse *TheMouse;
 
 // 0x0043FBB0 (ledger ?bfmeClear@Gen_0043FBB0@@QAEXXZ): BFME's list clear called
@@ -256,7 +258,9 @@ public:
 	virtual void DoXfer(Xfer &);
 	virtual void removeMilitarySubtitle();
 	virtual void stopCameoMovie();
+protected:
 	void destroyPlacementIcons();
+public:
 	void freeMessageResources();
 protected:
 	void clearFloatingText();
@@ -350,7 +354,7 @@ InGameUI::~InGameUI()
 	delete TheBfmeGlobal_012f4b70;
 	TheBfmeGlobal_012f4b70 = 0;
 
-	delete (Rva0044AE70Glo12F4B78 *)g_bfmeSubsystem012F4B78;
+	delete (Rva0044AE70Glo12F4B78 *)(void *)g_bfmeSubsystem012F4B78;
 	g_bfmeSubsystem012F4B78 = 0;
 
 	InGameUI::removeMilitarySubtitle();

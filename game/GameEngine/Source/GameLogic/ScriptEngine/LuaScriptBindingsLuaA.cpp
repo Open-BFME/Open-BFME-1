@@ -117,7 +117,8 @@ int Rva002E6170ObjectRandomChance( lua_State *state )
 }
 
 extern "C" void lua_pushstring( lua_State *state, const char *str );
-extern "C" const char g_bfmeEmptyAscii[];
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeEmptyAscii __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 struct Rva002E5FF0Str
 {

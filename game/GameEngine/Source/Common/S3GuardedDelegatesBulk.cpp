@@ -168,10 +168,21 @@ private:
 	char m_bfmeHead[0x4];
 	Gen_0043A570Target *m_bfmeImpl;				// +0x4
 };
+extern "C" void __identifier("?rva0048FC90@Rva0048FAC0Owner@@QAEXABVUnicodeString@@H@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_006C8A60@@QAE_NPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_006C8870@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?removeTree@BaseHeightMapRenderObjClass@@QAEXW4DrawableID@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_006C89D0@@QAEHPAX0@Z")() throw(...);
+
 class Gen_0043BC10Target
 {
 public:
-	void bfmeForward(void *a0, void *a1);		// retail 0x000198B2
+	__forceinline void bfmeForward(void *a0, void *a1)
+	{
+		union { void (*symbol)(); void (Gen_0043BC10Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?rva0048FC90@Rva0048FAC0Owner@@QAEXABVUnicodeString@@H@Z");
+		(this->*call.member)(a0, a1);
+	}		// retail 0x000198B2
 };
 class Gen_0043BC10
 {
@@ -372,7 +383,12 @@ private:
 class Gen_00730E00Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x0001E597
+	__forceinline void bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); void (Gen_00730E00Target::*member)(void *); } call;
+		call.symbol = &__identifier("?removeTree@BaseHeightMapRenderObjClass@@QAEXW4DrawableID@@@Z");
+		(this->*call.member)(a0);
+	}		// retail 0x0001E597
 };
 class Gen_00730E00
 {
@@ -386,7 +402,12 @@ private:
 class Gen_00730E60Target
 {
 public:
-	int bfmeForward(void *a0, void *a1);		// retail 0x0001847B
+	__forceinline int bfmeForward(void *a0, void *a1)
+	{
+		union { void (*symbol)(); int (Gen_00730E60Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C89D0@@QAEHPAX0@Z");
+		return (this->*call.member)(a0, a1);
+	}		// retail 0x0001847B
 };
 class Gen_00730E60
 {
@@ -400,7 +421,12 @@ private:
 class Gen_00730F10Target
 {
 public:
-	bool bfmeForward(void *a0);		// retail 0x000164FF
+	__forceinline bool bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); bool (Gen_00730F10Target::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C8A60@@QAE_NPAX@Z");
+		return (this->*call.member)(a0);
+	}		// retail 0x000164FF
 };
 class Gen_00730F10
 {
@@ -414,7 +440,12 @@ private:
 class Gen_00730F50Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x00047604
+	__forceinline void bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); void (Gen_00730F50Target::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeForward@Gen_006C8870@@QAEXPAX@Z");
+		(this->*call.member)(a0);
+	}		// retail 0x00047604
 };
 class Gen_00730F50
 {

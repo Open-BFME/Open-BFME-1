@@ -35,6 +35,8 @@ public:
 template <bool Threads, int Instance>
 NodeAllocMutex _Node_Alloc_Lock<Threads, Instance>::_S_lock;
 
+extern "C" void *__identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0PAPAU_Obj@12@A")[];
+
 template <bool Threads, int Instance>
 class __node_alloc
 {
@@ -43,8 +45,6 @@ public:
 	{
 		_Obj *_M_free_list_link;
 	};
-
-	static _Obj *_S_free_list[0x10];
 };
 
 template <class CharT>
@@ -173,7 +173,7 @@ ios_base::~ios_base()
 		{
 			typedef __node_alloc<true, 0>::_Obj Node;
 			Node *volatile *my_free_list =
-				__node_alloc<true, 0>::_S_free_list + ((bytes - 1) >> 3);
+				(Node **)__identifier("?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0PAPAU_Obj@12@A") + ((bytes - 1) >> 3);
 			_STLP_mutex_spin<0>::_M_do_lock(
 				(volatile long *)&_Node_Alloc_Lock<true, 0>::_S_lock);
 			((Node *)start)->_M_free_list_link = *my_free_list;

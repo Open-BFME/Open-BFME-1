@@ -39,7 +39,8 @@ private:
 	void *m_bfmeSurface;					// +0x00
 };
 
-extern void *BfmeSentenceSurfaceTable[];
+extern "C" void *__identifier("??_7?$VectorClass@PAVRender2DClass@@@@6B@")[];
+#define BfmeSentenceSurfaceTable __identifier("??_7?$VectorClass@PAVRender2DClass@@@@6B@")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/render2dsentence.h
 class Render2DSentenceClass

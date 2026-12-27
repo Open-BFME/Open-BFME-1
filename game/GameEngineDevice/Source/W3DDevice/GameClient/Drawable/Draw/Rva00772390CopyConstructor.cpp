@@ -13,8 +13,17 @@ namespace _STL {
 template<> vector<AsciiString>::vector(const vector<AsciiString>&);
 template<> vector<AsciiString>::~vector();
 }
+extern "C" void __identifier("??1?$vector@URva0013C2D0Record@@V?$allocator@URva0013C2D0Record@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?Rva0013C110@Gen0013BF00Owner@@QAEXXZ")() throw(...);
+
 // These member layouts use the existing copy-constructor signatures pinned at their ILTs.
-struct Gen_uw_000096b5 { char body[4]; ~Gen_uw_000096b5(); };
+struct Gen_uw_000096b5 { char body[4];
+ __forceinline ~Gen_uw_000096b5()
+ {
+ 	union { void (*symbol)(); void (Gen_uw_000096b5::*member)(); } call;
+ 	call.symbol = &__identifier("?Rva0013C110@Gen0013BF00Owner@@QAEXXZ");
+ 	(this->*call.member)();
+ } };
 struct Rva00776240List50 : Gen_uw_000096b5 {
  Rva00776240List50(const Rva00776240List50&);
 };
@@ -28,7 +37,13 @@ struct Rva00776240Vector54 : _STL::vector<Open2Elem7716A0> {
  Rva00776240Vector54(const Rva00776240Vector54&);
 };
 #pragma comment(linker, "/alternatename:??0Rva00776240Vector54@@QAE@ABU0@@Z=?j_00046141@@YAXXZ")
-struct Gen_uwm_0003ffd0 { void *start, *finish, *end; ~Gen_uwm_0003ffd0(); };
+struct Gen_uwm_0003ffd0 { void *start, *finish, *end;
+ __forceinline ~Gen_uwm_0003ffd0()
+ {
+ 	union { void (*symbol)(); void (Gen_uwm_0003ffd0::*member)(); } call;
+ 	call.symbol = &__identifier("??1?$vector@URva0013C2D0Record@@V?$allocator@URva0013C2D0Record@@@_STL@@@_STL@@QAE@XZ");
+ 	(this->*call.member)();
+ } };
 struct Rva00776240Vector60 : Gen_uwm_0003ffd0 {
  Rva00776240Vector60(const Rva00776240Vector60&);
 };

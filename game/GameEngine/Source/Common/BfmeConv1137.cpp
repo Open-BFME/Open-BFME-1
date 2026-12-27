@@ -48,7 +48,8 @@ BfmeA1137::BfmeA1137(void)
 	m_bfme98 = 0;
 }
 
-extern "C" char g_bfmeV1137B[];
+extern "C" char __identifier("??_7BfmeB1137@@6B@")[];
+#define g_bfmeV1137B __identifier("??_7BfmeB1137@@6B@")
 
 class BfmeBase1137B
 {

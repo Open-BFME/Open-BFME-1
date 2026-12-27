@@ -215,8 +215,19 @@ enum WaterType { WATER_TYPE_0,WATER_TYPE_1,WATER_TYPE_2 };
 enum TimeOfDay { TOD_0,TOD_1,TOD_2,TOD_3,TOD_4 };
 struct SkySettings007A5200 { int m_00; AsciiString m_04,m_08,m_0c,m_10,m_14; };
 struct SkyNode007A5200 { void *m_00; AsciiString m_04; SkySettings007A5200 *m_08; };
-class SkyMap007A5200 { public: SkyNode007A5200 *find000B8A10(const AsciiString&); };
-extern SkyMap007A5200 skyMap012F1404;
+extern "C" void __identifier("?initBumpMap@WaterRenderObjClass@@QAEJPAPAXABVBFMEWaterTrackTextureHandle@@@Z")() throw(...);
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva000B8A10Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000B8A10ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000B8A10Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva000B8A10Value@@@1@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@WaterRenderObjClass@@QAEXXZ")() throw(...);
+
+class SkyMap007A5200 { public:
+ __forceinline SkyNode007A5200 * find000B8A10(const AsciiString& a0)
+ {
+ 	union { void (*symbol)(); SkyNode007A5200 * (SkyMap007A5200::*member)(const AsciiString&); } call;
+ 	call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva000B8A10Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000B8A10ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000B8A10Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva000B8A10Value@@@1@ABVAsciiString@@@Z");
+ 	return (this->*call.member)(a0);
+ } };
+extern "C" SkyMap007A5200 __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A");
+#define skyMap012F1404 __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A")
 struct Shader007A5200 { unsigned bits; void disableCull(){bits &= ~0x100000;} };
 extern Shader007A5200 shader012BBBA8;
 class WaterRenderObjClass { public:
@@ -248,8 +259,18 @@ class WaterRenderObjClass { public:
 protected:
  void loadSetting(Setting*,TimeOfDay);
 public:
- void resources007A0500();
- void initBump0079E700(void **,const BFMEWaterTrackTextureHandle&);
+ __forceinline void resources007A0500()
+ {
+ 	union { void (*symbol)(); void (WaterRenderObjClass::*member)(); } call;
+ 	call.symbol = &__identifier("?ReAcquireResources@WaterRenderObjClass@@QAEXXZ");
+ 	(this->*call.member)();
+ }
+ __forceinline void initBump0079E700(void ** a0, const BFMEWaterTrackTextureHandle& a1)
+ {
+ 	union { void (*symbol)(); void (WaterRenderObjClass::*member)(void **, const BFMEWaterTrackTextureHandle&); } call;
+ 	call.symbol = &__identifier("?initBumpMap@WaterRenderObjClass@@QAEJPAPAXABVBFMEWaterTrackTextureHandle@@@Z");
+ 	(this->*call.member)(a0, a1);
+ }
  void clamp007A0960(RenderObjClass*);
 };
 int WaterRenderObjClass::init(float waterLevel,float dx,float dy,SceneClass *parentScene,WaterType type) {
