@@ -64,8 +64,8 @@ public:
 class AudioEventRTS {
 public: char bytes[0x70]; AudioEventRTS(const AsciiString&,int); void rva000b2ba0(Xfer*);
 };
-extern AsciiString Rva01336e50;
-class Rva0041D290Ambient { public: virtual ~Rva0041D290Ambient(); AudioEventRTS event; Rva0041D290Ambient():event(Rva01336e50,0){} };
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
+class Rva0041D290Ambient { public: virtual ~Rva0041D290Ambient(); AudioEventRTS event; Rva0041D290Ambient():event(__identifier("?TheEmptyString@AsciiString@@2V1@A"),0){} };
 class Rva0041D290Audio {
 public:
  virtual void v00();

@@ -38,7 +38,15 @@ typedef OrthoEmissionVelocityModuleTag OrthoEmissionVelocityTag;
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **orthoEmissionVelocitySourceAt4;
 extern void **orthoEmissionVelocitySourceAt8;
-extern void *orthoEmissionVelocityVtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVOrthoEmissionVelocityModuleTemplate@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVOrthoEmissionVelocityModuleTemplate@2@XZ")() throw(...);
+// Retail .rdata 0x011113F4, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x00026D5A and 0x00043626; the next word is zero.
+void *orthoEmissionVelocityVtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVOrthoEmissionVelocityModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVOrthoEmissionVelocityModuleTemplate@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<OrthoEmissionVelocityTag>

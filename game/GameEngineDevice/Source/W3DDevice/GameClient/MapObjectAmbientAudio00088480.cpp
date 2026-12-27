@@ -186,7 +186,7 @@ public:
 extern AudioManager *TheAudio;
 void *g_bfmeCurEYE = 0;
 // Rename counter for customized map-object infos, retail VA 0x012ED5E8.
-extern Int g_Va012ED5E8;
+Int g_Va012ED5E8;
 
 class Dict
 {

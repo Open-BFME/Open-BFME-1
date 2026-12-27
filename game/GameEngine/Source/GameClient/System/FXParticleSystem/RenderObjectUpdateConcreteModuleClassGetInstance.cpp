@@ -46,7 +46,15 @@ typedef ModuleTag<2, RENDEROBJECT_UPDATE_MODULE_KEY,
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **renderObjectUpdateSourceAt4;
 extern void **renderObjectUpdateSourceAt8;
-extern void *renderObjectUpdateVtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVRenderObjectUpdateModuleTemplate@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVRenderObjectUpdateModuleTemplate@2@XZ")() throw(...);
+// Retail .rdata 0x01110ED0, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x0003200B and 0x00015406; the next word is zero.
+void *renderObjectUpdateVtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVRenderObjectUpdateModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVRenderObjectUpdateModuleTemplate@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<RenderObjectUpdateTag>

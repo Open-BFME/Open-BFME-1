@@ -208,8 +208,8 @@ extern "C" unsigned long __stdcall bfme_timeGetTime();
 // Frame pacing statistics; the names follow the line they print or the address.
 extern Int BfmeSkippedClientFrames;
 extern UnsignedInt g_Va012ED50C;	// total sleep time
-extern Int g_Va012ED510;		// last sleep
-extern Int g_Va012ED514;		// last frame delta
+Int g_Va012ED510;		// last sleep
+Int g_Va012ED514;		// last frame delta
 extern UnsignedInt g_Va012ED51C;	// engine start time
 extern Bool g_Va012ED520;		// frame rate is limited
 extern Real g_Va012A72A4;		// logic time scale

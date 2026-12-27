@@ -76,7 +76,9 @@ address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01307200	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01340574	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2
-address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED51C	2	allow=58ead072bf1e6b95e9aa3a1dbecce45fd652cd2b
+address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED50C	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
+address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED518	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
+address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED51C	2
 address_global	game/GameEngine/Source/Common/GameLOD.cpp	g_Va012A7418	2	allow=f0b17c0e9d82e645be7253e4d45d251e6ba218a5
 address_global	game/GameEngine/Source/Common/GameLODManagerGetAudioLODIndex.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngine/Source/Common/Gen009D9990.cpp	g_bfmeRva01144500LabelFormat	2
@@ -839,6 +841,8 @@ address_global	game/GameEngine/Source/GameLogic/AI/PathfindGetRadiusAndCenterE30
 address_global	game/GameEngine/Source/GameLogic/AI/PathfindGetRadiusAndCenterE30.cpp	g_Rva010977E0	2
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderCellConstants.cpp	g_Rva01095F98	1
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderCellConstants.cpp	g_Rva010977E0	1
+address_global	game/GameEngine/Source/GameLogic/AI/PathfinderClassifyWall003F9310.cpp	g_Va012F10A4	3	allow=7189e3f6b0854fd9a4b7479363ac0352fd3487b9
+address_global	game/GameEngine/Source/GameLogic/AI/PathfinderClassifyWall003F9310.cpp	g_Va012F10A8	3	allow=7189e3f6b0854fd9a4b7479363ac0352fd3487b9
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp	g_Rva01095F98	2
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp	g_Rva010977E0	2
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRva003DF250.cpp	g_Rva01095F98	2
@@ -887,6 +891,7 @@ address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAttackI
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0760	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0764	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
 address_global	game/GameEngine/Source/GameLogic/System/BfmeCellGrid.cpp	g_Rva00F36E5C	2
+address_global	game/GameEngine/Source/GameLogic/System/GameLogicReportDesync.cpp	g_Va012F4C68	2	allow=1fc9e82f918dddfeecdbf1421c3ac5a038134561
 address_global	game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp	g_Va012F089C	3	allow=f260851152616f5606bc02c9c0dbff4e3a45e834
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC6C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC7C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
@@ -951,6 +956,7 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/G
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawAttachableSubModels.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/AptDisplayStringAllocation_ctor.cpp	g_Va012BB864	2	allow=621684bc8c41539052e3afc76e8a04d286d9cf61
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva00786060AptRoundedBounds.cpp	g_Rva00F0692CTransform	2
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectAmbientAudio00088480.cpp	g_Va012ED5E8	3	allow=703828795cb2fd95e2e7fe020953218bfc1b2173
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneCustomizedRender.cpp	g_bfmeRva00EF9C32	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006D53A0Update.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006D5750Update.cpp	g_Rva00F36E5C	3
@@ -964,6 +970,8 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FDE50Scen
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FE200Scroll.cpp	g_Va012BAC50	5	allow=c336cb88a857ad019069e645fbb4ed96486897d6
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FE200Scroll.cpp	g_Va012BAC54	2	allow=c336cb88a857ad019069e645fbb4ed96486897d6
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006FE200Scroll.cpp	g_Va012F8274	2	allow=c336cb88a857ad019069e645fbb4ed96486897d6
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherNetworkStats.cpp	g_Va012ED510	3	allow=57043cd09b74ad7c0a9c4fc1bec8c947b984dff1
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherNetworkStats.cpp	g_Va012ED514	3	allow=57043cd09b74ad7c0a9c4fc1bec8c947b984dff1
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayTransition006E8310.cpp	g_Va012BAA30	2	allow=9181c935119a7ec9f54d3c0c87e7205cd13942f8
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFloorBuffer_init.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShrubBufferRva0071DAF0.cpp	g_Rva00F36E5C	5

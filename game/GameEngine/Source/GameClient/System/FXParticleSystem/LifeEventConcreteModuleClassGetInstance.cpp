@@ -43,7 +43,15 @@ typedef ModuleTag<8, LIFE_EVENT_MODULE_KEY, LIFE_EVENT_MODULE_NAME,
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **lifeEventSourceAt4;
 extern void **lifeEventSourceAt8;
-extern void *lifeEventVtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVLifeEventModuleTemplate@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVLifeEventModuleTemplate@2@XZ")() throw(...);
+// Retail .rdata 0x011113E8, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x00019CD6 and 0x00048FD6; the next word is zero.
+void *lifeEventVtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVLifeEventModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVLifeEventModuleTemplate@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<LifeEventTag>

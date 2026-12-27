@@ -1,7 +1,7 @@
 // cl: /O2 /MD
 // Address-derived initialization routine: INT3 / MOV [absolute], address / RET / INT3.
 extern void *Rva00EF6C90;
-namespace FXParticleSystem { extern void **defaultModuleTag6SourceAt4; }
+namespace FXParticleSystem { void **defaultModuleTag6SourceAt4; }
 // 0x00C6BED0: independent INT3-bounded initializer (?Rva00EF6C98@@3PAPAXA).
 void Rva00C6BED0() { FXParticleSystem::defaultModuleTag6SourceAt4 = &Rva00EF6C90; }
 
@@ -30,47 +30,47 @@ extern void *Rva00EF6C94;
 // 0x00C6BEC0: independent INT3-bounded initializer.
 void Rva00C6BEC0() { Rva00EF6C94 = (void *)FXParticleSystem::DefaultModuleName<6>::Read(); }
 
-namespace FXParticleSystem { extern void **defaultModuleTag6SourceAt8; }
+namespace FXParticleSystem { void **defaultModuleTag6SourceAt8; }
 // 0x00C6BEE0: independent INT3-bounded initializer (?Rva00EF6C9C@@3PAXA).
 void Rva00C6BEE0() { FXParticleSystem::defaultModuleTag6SourceAt8 = (void **)&Rva00EF6C94; }
 
 // Retire ?Rva00EF6CA0@@3PAXA: retail VA 0x012F6CA0 records the FX pointer.
-namespace FXParticleSystem { extern void **streakDrawSourceAt8; }
+namespace FXParticleSystem { void **streakDrawSourceAt8; }
 extern char Rva00D139F4;
 // 0x00C6BEF0: independent INT3-bounded initializer.
 void Rva00C6BEF0() { FXParticleSystem::streakDrawSourceAt8 = (void **)&Rva00D139F4; }
 
 namespace FXParticleSystem {
-extern void **streakDrawSourceAt4;
-extern void **quadDrawSourceAt8;
-extern void **quadDrawSourceAt4;
-extern void **butterflyDrawSourceAt8;
-extern void **butterflyDrawSourceAt4;
-extern void **lightningDrawSourceAt8;
-extern void **defaultModuleTag1SourceAt4;
-extern void **defaultModuleTag1SourceAt8;
-extern void **terrainCollisionSourceAt8;
-extern void **terrainCollisionSourceAt4;
-extern void **sphericalEmissionVelocitySourceAt4;
-extern void **pointEmissionVolumeSourceAt4;
-extern void **pointEmissionVolumeSourceAt8;
-extern void **sphereEmissionVolumeSourceAt4;
-extern void **cylinderEmissionVolumeSourceAt4;
+void **streakDrawSourceAt4;
+void **quadDrawSourceAt8;
+void **quadDrawSourceAt4;
+void **butterflyDrawSourceAt8;
+void **butterflyDrawSourceAt4;
+void **lightningDrawSourceAt8;
+void **defaultModuleTag1SourceAt4;
+void **defaultModuleTag1SourceAt8;
+void **terrainCollisionSourceAt8;
+void **terrainCollisionSourceAt4;
+void **sphericalEmissionVelocitySourceAt4;
+void **pointEmissionVolumeSourceAt4;
+void **pointEmissionVolumeSourceAt8;
+void **sphereEmissionVolumeSourceAt4;
+void **cylinderEmissionVolumeSourceAt4;
 extern void **defaultModuleTag6SourceAt8;
-extern void **defaultModuleTag0SourceAt8;
-extern void **defaultModuleTag3SourceAt4;
-extern void **defaultModuleTag2SourceAt4;
-extern void **lifeEventSourceAt8;
-extern void **renderObjectUpdateSourceAt8;
-extern void **sphericalEmissionVelocitySourceAt8;
-extern void **boxEmissionVolumeSourceAt8;
-extern void **lightningEmissionSourceAt4;
-extern void **renderObjectDrawSourceAt8;
-extern void **defaultModuleTag0SourceAt4;
-extern void **defaultModuleTag2SourceAt8;
-extern void **renderObjectUpdateSourceAt4;
-extern void **orthoEmissionVelocitySourceAt4;
-extern void **defaultModuleTag3SourceAt8;
+void **defaultModuleTag0SourceAt8;
+void **defaultModuleTag3SourceAt4;
+void **defaultModuleTag2SourceAt4;
+void **lifeEventSourceAt8;
+void **renderObjectUpdateSourceAt8;
+void **sphericalEmissionVelocitySourceAt8;
+void **boxEmissionVolumeSourceAt8;
+void **lightningEmissionSourceAt4;
+void **renderObjectDrawSourceAt8;
+void **defaultModuleTag0SourceAt4;
+void **defaultModuleTag2SourceAt8;
+void **renderObjectUpdateSourceAt4;
+void **orthoEmissionVelocitySourceAt4;
+void **defaultModuleTag3SourceAt8;
 void **hemisphericalEmissionVelocitySourceAt4;
 }
 
@@ -99,7 +99,7 @@ extern char Rva00D13798;
 void Rva00C6BF50() { FXParticleSystem::renderObjectDrawSourceAt8 = (void **)&Rva00D13798; }
 
 // Retire ?Rva00EF6CBC@@3PAXA: retail VA 0x012F6CBC records the FX pointer.
-namespace FXParticleSystem { extern void **renderObjectDrawSourceAt4; }
+namespace FXParticleSystem { void **renderObjectDrawSourceAt4; }
 extern char Rva00D1379C;
 // 0x00C6BF60: independent INT3-bounded initializer.
 void Rva00C6BF60() { FXParticleSystem::renderObjectDrawSourceAt4 = (void **)&Rva00D1379C; }
@@ -109,7 +109,7 @@ extern char Rva00D13670;
 void Rva00C6BF70() { FXParticleSystem::lightningDrawSourceAt8 = (void **)&Rva00D13670; }
 
 // Retire ?Rva00EF6CC4@@3PAXA: retail VA 0x012F6CC4 records the FX pointer.
-namespace FXParticleSystem { extern void **lightningDrawSourceAt4; }
+namespace FXParticleSystem { void **lightningDrawSourceAt4; }
 extern char Rva00D13674;
 // 0x00C6BF80: independent INT3-bounded initializer.
 void Rva00C6BF80() { FXParticleSystem::lightningDrawSourceAt4 = (void **)&Rva00D13674; }
@@ -179,12 +179,12 @@ extern void *Rva00EF6D0C;
 void Rva00C6C0A0() { Rva00EF6D0C = (void *)FXParticleSystem::DefaultModuleName<7>::Read(); }
 
 // Gate debt ?Rva00EF6D10@@3PAXA: reference recorded ?defaultModuleTag7SourceAt4@FXParticleSystem@@3PAPAXA.
-namespace FXParticleSystem { extern void **defaultModuleTag7SourceAt4; }
+namespace FXParticleSystem { void **defaultModuleTag7SourceAt4; }
 // 0x00C6C0B0: independent INT3-bounded initializer.
 void Rva00C6C0B0() { FXParticleSystem::defaultModuleTag7SourceAt4 = (void **)&Rva00EF6D08; }
 
 // Retire ?Rva00EF6D14@@3PAXA: retail VA 0x012F6D14 records the FX pointer.
-namespace FXParticleSystem { extern void **defaultModuleTag7SourceAt8; }
+namespace FXParticleSystem { void **defaultModuleTag7SourceAt8; }
 // 0x00C6C0C0: independent INT3-bounded initializer.
 void Rva00C6C0C0() { FXParticleSystem::defaultModuleTag7SourceAt8 = (void **)&Rva00EF6D0C; }
 
@@ -193,7 +193,7 @@ extern char Rva00D143E8;
 void Rva00C6C0D0() { FXParticleSystem::lifeEventSourceAt8 = (void **)&Rva00D143E8; }
 
 // Retire ?Rva00EF6D1C@@3PAXA: retail VA 0x012F6D1C records the FX pointer.
-namespace FXParticleSystem { extern void **lifeEventSourceAt4; }
+namespace FXParticleSystem { void **lifeEventSourceAt4; }
 extern char Rva00D143EC;
 // 0x00C6C0E0: independent INT3-bounded initializer.
 void Rva00C6C0E0() { FXParticleSystem::lifeEventSourceAt4 = (void **)&Rva00D143EC; }
@@ -219,7 +219,7 @@ extern char Rva00D13EF8;
 void Rva00C6C130() { FXParticleSystem::orthoEmissionVelocitySourceAt4 = (void **)&Rva00D13EF8; }
 
 // Retire ?Rva00EF6D34@@3PAXA: retail VA 0x012F6D34 records the FX pointer.
-namespace FXParticleSystem { extern void **orthoEmissionVelocitySourceAt8; }
+namespace FXParticleSystem { void **orthoEmissionVelocitySourceAt8; }
 extern char Rva00D13EFC;
 // 0x00C6C140: independent INT3-bounded initializer.
 void Rva00C6C140() { FXParticleSystem::orthoEmissionVelocitySourceAt8 = (void **)&Rva00D13EFC; }
@@ -262,7 +262,7 @@ extern char Rva00D13F8C;
 void Rva00C6C1B0() { FXParticleSystem::outwardEmissionVelocitySourceAt8 = (void **)&Rva00D13F8C; }
 
 // Retire ?Rva00EF6D54@@3PAXA: retail VA 0x012F6D54 records the FX pointer.
-namespace FXParticleSystem { extern void **outwardEmissionVelocitySourceAt4; }
+namespace FXParticleSystem { void **outwardEmissionVelocitySourceAt4; }
 extern char Rva00D13F90;
 // 0x00C6C1C0: independent INT3-bounded initializer.
 void Rva00C6C1C0() { FXParticleSystem::outwardEmissionVelocitySourceAt4 = (void **)&Rva00D13F90; }
@@ -276,13 +276,13 @@ extern char Rva00D14024;
 void Rva00C6C1E0() { FXParticleSystem::pointEmissionVolumeSourceAt8 = (void **)&Rva00D14024; }
 
 // retired debt: ?Rva00EF6D60@@3PAXA replaced with ?lineEmissionVolumeSourceAt8@FXParticleSystem@@3PAPAXA
-namespace FXParticleSystem { extern void **lineEmissionVolumeSourceAt8; }
+namespace FXParticleSystem { void **lineEmissionVolumeSourceAt8; }
 extern char Rva00D13DD4;
 // 0x00C6C1F0: independent INT3-bounded initializer.
 void Rva00C6C1F0() { FXParticleSystem::lineEmissionVolumeSourceAt8 = (void **)&Rva00D13DD4; }
 
 // Retire ?Rva00EF6D64@@3PAXA: retail VA 0x012F6D64 records the FX pointer.
-namespace FXParticleSystem { extern void **lineEmissionVolumeSourceAt4; }
+namespace FXParticleSystem { void **lineEmissionVolumeSourceAt4; }
 extern char Rva00D13DD8;
 // 0x00C6C200: independent INT3-bounded initializer.
 void Rva00C6C200() { FXParticleSystem::lineEmissionVolumeSourceAt4 = (void **)&Rva00D13DD8; }
@@ -292,13 +292,13 @@ extern char Rva00D13A34;
 void Rva00C6C210() { FXParticleSystem::boxEmissionVolumeSourceAt8 = (void **)&Rva00D13A34; }
 
 // Retire ?Rva00EF6D6C@@3PAXA: retail VA 0x012F6D6C records the FX pointer.
-namespace FXParticleSystem { extern void **boxEmissionVolumeSourceAt4; }
+namespace FXParticleSystem { void **boxEmissionVolumeSourceAt4; }
 extern char Rva00D13A38;
 // 0x00C6C220: independent INT3-bounded initializer.
 void Rva00C6C220() { FXParticleSystem::boxEmissionVolumeSourceAt4 = (void **)&Rva00D13A38; }
 
 // Retire ?Rva00EF6D70@@3PAXA: retail VA 0x012F6D70 records the FX pointer.
-namespace FXParticleSystem { extern void **sphereEmissionVolumeSourceAt8; }
+namespace FXParticleSystem { void **sphereEmissionVolumeSourceAt8; }
 extern char Rva00D14100;
 // 0x00C6C230: independent INT3-bounded initializer.
 void Rva00C6C230() { FXParticleSystem::sphereEmissionVolumeSourceAt8 = (void **)&Rva00D14100; }
@@ -308,7 +308,7 @@ extern char Rva00D14104;
 void Rva00C6C240() { FXParticleSystem::sphereEmissionVolumeSourceAt4 = (void **)&Rva00D14104; }
 
 // Retire ?Rva00EF6D78@@3PAXA: retail VA 0x012F6D78 records the FX pointer.
-namespace FXParticleSystem { extern void **cylinderEmissionVolumeSourceAt8; }
+namespace FXParticleSystem { void **cylinderEmissionVolumeSourceAt8; }
 extern char Rva00D13C4C;
 // 0x00C6C250: independent INT3-bounded initializer.
 void Rva00C6C250() { FXParticleSystem::cylinderEmissionVolumeSourceAt8 = (void **)&Rva00D13C4C; }
@@ -318,7 +318,7 @@ extern char Rva00D13C50;
 void Rva00C6C260() { FXParticleSystem::cylinderEmissionVolumeSourceAt4 = (void **)&Rva00D13C50; }
 
 // Retire ?Rva00EF6D80@@3PAXA: retail VA 0x012F6D80 records the FX pointer.
-namespace FXParticleSystem { extern void **lightningEmissionSourceAt8; }
+namespace FXParticleSystem { void **lightningEmissionSourceAt8; }
 extern char Rva00D14268;
 // 0x00C6C270: independent INT3-bounded initializer.
 void Rva00C6C270() { FXParticleSystem::lightningEmissionSourceAt8 = (void **)&Rva00D14268; }

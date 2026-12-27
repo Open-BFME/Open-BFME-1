@@ -53,6 +53,13 @@ extern W3DShadowManager *TheW3DShadowManager;
 
 extern const StaticNameKey TheKey_playerAIType;
 const StaticNameKey TheKey_playerAIType("playerAIType");
+// Keys the map cache reads: retail VA 0x012A79A8 holds { 0, "mapDescription" },
+// VA 0x012A79E8 { 0, "isScenarioMultiplayer" }.
+extern const StaticNameKey TheKey_mapDescription;
+extern const StaticNameKey TheKey_isScenarioMultiplayer;
+const StaticNameKey TheKey_mapDescription("mapDescription");
+const StaticNameKey TheKey_isScenarioMultiplayer("isScenarioMultiplayer");
+
 // BFME keys outside Zero Hour's WellKnownKeys list: retail VA 0x012A7910 holds
 // {0, "alignToTerrain"} and 0x012A7800 {0, "objectPrototypeScale"}; GameLogic
 // 0x0038F7B0 reads both map-object properties through the key thunk.

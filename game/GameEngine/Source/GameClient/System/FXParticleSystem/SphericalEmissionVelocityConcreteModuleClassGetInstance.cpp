@@ -50,7 +50,15 @@ typedef ModuleTag<4, SPHERICAL_EMISSION_VELOCITY_MODULE_KEY,
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **sphericalEmissionVelocitySourceAt4;
 extern void **sphericalEmissionVelocitySourceAt8;
-extern void *sphericalEmissionVelocityVtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVSphericalEmissionVelocityModuleTemplate@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVSphericalEmissionVelocityModuleTemplate@2@XZ")() throw(...);
+// Retail .rdata 0x01110EE8, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x0002A734 and 0x000051F5; the next word is zero.
+void *sphericalEmissionVelocityVtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVSphericalEmissionVelocityModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEPAVSphericalEmissionVelocityModuleTemplate@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<SphericalEmissionVelocityTag>

@@ -36,21 +36,22 @@
 // WellKnownKeys.h declares 14 of the 15.  The exception is the datum at
 // 0x012A7848: the image holds no "objectScriptAttachment" string, and that
 // site reads the key whose retail string is "objectEventsList".
-extern const StaticNameKey Rva012A7808;       // "objectMaxHPs"
-extern const StaticNameKey Rva012A7810;       // "objectEnabled"
-extern const StaticNameKey Rva012A7818;       // "objectIndestructible"
-extern const StaticNameKey Rva012A7828;       // "objectTargetable"
-extern const StaticNameKey Rva012A7840;       // "objectPowered"
-extern const StaticNameKey Rva012A7848;       // "objectEventsList"
-extern const StaticNameKey Rva012A7850;       // "objectAggressiveness"
-extern const StaticNameKey Rva012A7858;       // "objectVisualRange"
-extern const StaticNameKey Rva012A7860;       // "objectShroudClearingDistance"
-extern const StaticNameKey Rva012A7870;       // "objectRecruitableAI"
-extern const StaticNameKey Rva012A7878;       // "objectSelectable"
-extern const StaticNameKey Rva012A7888;       // "objectTime"
-extern const StaticNameKey Rva012A7890;       // "objectWeather"
-extern const StaticNameKey Rva012A78A8;       // "objectStoppingDistance"
-extern const StaticNameKey Rva012A78B8;       // "objectGrantUpgrade"
+extern const StaticNameKey TheKey_objectMaxHPs;
+extern const StaticNameKey TheKey_objectEnabled;
+extern const StaticNameKey TheKey_objectIndestructible;
+extern const StaticNameKey TheKey_objectTargetable;
+extern const StaticNameKey TheKey_objectPowered;
+extern const StaticNameKey TheKey_objectEventsList;
+const StaticNameKey TheKey_objectEventsList("objectEventsList");
+extern const StaticNameKey TheKey_objectAggressiveness;
+extern const StaticNameKey TheKey_objectVisualRange;
+extern const StaticNameKey TheKey_objectShroudClearingDistance;
+extern const StaticNameKey TheKey_objectRecruitableAI;
+extern const StaticNameKey TheKey_objectSelectable;
+extern const StaticNameKey TheKey_objectTime;
+extern const StaticNameKey TheKey_objectWeather;
+extern const StaticNameKey TheKey_objectStoppingDistance;
+extern const StaticNameKey TheKey_objectGrantUpgrade;
 
 inline AsciiString::~AsciiString(){((StringBase<char>*)this)->StringBase<char>::~StringBase();}
 template<class T> inline bool StringBase<T>::isEmpty() const {return !m_data || m_data->length==0;}
@@ -401,7 +402,7 @@ class Rva001D0610Lua {public:void *rva002EBF60(const AsciiString&);};
 // cast at use.
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
-extern const StaticNameKey Rva012A7800;
+extern const StaticNameKey TheKey_objectPrototypeScale;
 void rva000B6030(Dict*,Rva001D0610Drawable*,void*,bool*,Rva001D0610Ref<Rva001D0610AudioInfo>*,bool*);
 extern "C" void __identifier("?isMassSelectable@Object@@QBE_NXZ")() throw(...);
 class Rva001D0610Object {public:
@@ -449,7 +450,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 		rva001D0610Field<AsciiString>(this,0x84)=valStr;
 	}
 
-	valInt = properties->getInt(Rva012A7808, &exists);
+	valInt = properties->getInt(TheKey_objectMaxHPs, &exists);
 	if (exists && valInt >= 0) {
 		Rva001D0610Body* body = o->body();
 		if (body)	{
@@ -466,7 +467,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
  }
 
 	// set the aggressiveness/mood
-	valInt = properties->getInt(Rva012A7850, &exists);
+	valInt = properties->getInt(TheKey_objectAggressiveness, &exists);
 	if (exists) {
 		Rva001D0610AI *ai = o->ai();
 		if (ai)
@@ -476,7 +477,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// set recruitable
-	valBool = properties->getBool(Rva012A7870, &exists);
+	valBool = properties->getBool(TheKey_objectRecruitableAI, &exists);
 	if (exists) {
 		if (o->ai())
 		{
@@ -485,7 +486,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// set selectable
-	valBool = properties->getBool(Rva012A7878, &exists);
+	valBool = properties->getBool(TheKey_objectSelectable, &exists);
 	if (exists) {
 		if (valBool != o->rva001C98C0()) {
 			o->selectable(valBool);
@@ -493,7 +494,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// set the stopping distance
-	valReal = properties->getReal(Rva012A78A8, &exists);
+	valReal = properties->getReal(TheKey_objectStoppingDistance, &exists);
 	if (exists && valReal >= 0.5f)
 	{
 		if (o->ai() && rva001D0610Field<void*>(o->ai(),0x1cc))
@@ -504,19 +505,19 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// set the disabledness of this object
-	valBool = properties->getBool(Rva012A7810, &exists);
+	valBool = properties->getBool(TheKey_objectEnabled, &exists);
 	if (exists) {
 		setScriptStatus(OBJECT_STATUS_SCRIPT_DISABLED, !valBool);
 	}
 
 	// set the disabledness of this object
-	valBool = properties->getBool(Rva012A7840, &exists);
+	valBool = properties->getBool(TheKey_objectPowered, &exists);
 	if (exists) {
 		setScriptStatus(OBJECT_STATUS_SCRIPT_UNPOWERED, !valBool);
 	}
 
 	// set the invulnerability of the object
-	valBool = properties->getBool(Rva012A7818, &exists);
+	valBool = properties->getBool(TheKey_objectIndestructible, &exists);
 	if (exists) {
 		Rva001D0610Body* body = o->body();
 		if (body)	{
@@ -531,7 +532,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	//Set the player targetable setting of the object
-	valBool = properties->getBool( Rva012A7828, &exists );
+	valBool = properties->getBool( TheKey_objectTargetable, &exists );
 	if( exists ) 
 	{
 		setScriptStatus(OBJECT_STATUS_SCRIPT_TARGETABLE, valBool);
@@ -539,7 +540,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// adjust the vision distance of this object, overriding its default vision distance
-	valInt = properties->getInt(Rva012A7858, &exists);
+	valInt = properties->getInt(TheKey_objectVisualRange, &exists);
 	if (exists)
 	{
 		if (valInt < 0)
@@ -548,7 +549,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	}
 
 	// adjust the shroud clearing distance of this object, overriding its default distance
-	valInt = properties->getInt(Rva012A7860, &exists);
+	valInt = properties->getInt(TheKey_objectShroudClearingDistance, &exists);
 	if (exists)
 	{
 		if (valInt < 0)
@@ -561,7 +562,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	do 
 	{
 		AsciiString keyName;
-		keyName.format("%s%d", TheNameKeyGenerator->keyToName(Rva012A78B8).str(), upgradeNum);
+		keyName.format("%s%d", TheNameKeyGenerator->keyToName(TheKey_objectGrantUpgrade).str(), upgradeNum);
 		valStr = properties->getAsciiString(NAMEKEY(keyName), &exists);
 
 		if (exists) 
@@ -581,9 +582,9 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	Rva001D0610Drawable *drawable = o->slot28();
   if ( drawable )
   {
-    float scale=properties->getReal(Rva012A7800,&exists);
+    float scale=properties->getReal(TheKey_objectPrototypeScale,&exists);
     if(exists && scale!=1.0f)drawable->scale(scale);
-    valInt = properties->getInt(Rva012A7888, &exists);
+    valInt = properties->getInt(TheKey_objectTime, &exists);
     if (exists)
     {
       switch (valInt)
@@ -599,7 +600,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
       }
     }
 
-    valInt = properties->getInt(Rva012A7890, &exists);
+    valInt = properties->getInt(TheKey_objectWeather, &exists);
     if (exists)
     {
       switch (valInt)
@@ -616,7 +617,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
     }
 
 
-    valStr=properties->getAsciiString(Rva012A7848,&exists);
+    valStr=properties->getAsciiString(TheKey_objectEventsList,&exists);
     if(exists && !valStr.isEmpty()){
      Rva001D0610AI *ai=o->ai();void *script=((Rva001D0610Lua*)TheLuaScriptEngine)->rva002EBF60(valStr);if(ai)ai->rva0026ED70(script);
     }

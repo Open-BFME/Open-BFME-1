@@ -27,7 +27,7 @@ __forceinline long fast_float2long_round( float value )
 extern const float g_bfmeDirectionWeight1285;
 // ?g_Rva010977E0@@3MB: retail readonly VA 0x010977E0 is 20.0f.
 // Retail readonly VA 0x01075350 is 0.0f (existing matched data row).
-extern float g_Rva01095F98;
+extern "C" float __identifier("?g_Rva01095F98@@3MA");
 
 class BfmeOverridable
 {
@@ -146,7 +146,7 @@ inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *o
 		object->getTemplate()->getFinalOverride())->m_level;
 	}
 
-	radius = REAL_TO_INT_FLOOR( diameter / 10.0f + g_Rva01095F98 );
+	radius = REAL_TO_INT_FLOOR( diameter / 10.0f + __identifier("?g_Rva01095F98@@3MA") );
 	centerInCell = false;
 	if (radius == 0) radius++;
 	if (radius & 1) {

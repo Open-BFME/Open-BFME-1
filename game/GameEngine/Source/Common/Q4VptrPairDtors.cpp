@@ -89,7 +89,7 @@ class __declspec( novtable ) Q4NotifyItem
 	virtual void release();
 };
 
-extern void (*Rva008A30A0ReleasePtr)( void * );
+extern "C" void (*__identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA"))( void * );
 
 struct Q4NotifyState
 {
@@ -107,7 +107,7 @@ void Q4Base00D35D68::notify( int a, int b )
 		state->m_items[ index ]->release();
 	}
 
-	Rva008A30A0ReleasePtr( state->m_items );
+	__identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA")( state->m_items );
 	state->m_count = (unsigned char)b;
 	state->m_items = (Q4NotifyItem **)a;
 

@@ -234,8 +234,8 @@ extern bool _bfme_debugReportingEnabled(void);
 extern void _bfme_debugRecordCallsite(int kind);
 
 #define Rva01336E50EmptyString AsciiString::TheEmptyString
-extern int g_Va012F10A8;
-extern bool g_Va012F10A4;
+int g_Va012F10A8;
+bool g_Va012F10A4;
 
 typedef _STL::set<Rva000EEC50Key> WallIDSet;
 // Out-of-line view of the set's tree find: retail calls it through ILT 0x00016C70 and it

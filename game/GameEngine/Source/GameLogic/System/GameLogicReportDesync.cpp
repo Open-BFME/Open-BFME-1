@@ -87,8 +87,8 @@ class Player { public: char pad[0x1c]; AsciiString m_playerName; };
 class PlayerList { public: Player *getLocalPlayer() { return m_local; } char pad[0xc]; Player *m_local; };
 extern PlayerList *ThePlayerList;
 extern bool ignoreCRCMismatches;
-extern bool g_Va012F4C68;
-extern bool g_binaryDeepCRC;
+bool g_Va012F4C68;
+extern "C" bool __identifier("?g_binaryDeepCRC@@3DA");
 extern int forcedCRCFrame;
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char *buffer, unsigned long *size);
 extern "C" __declspec(dllimport) void __cdecl free(void *block);
@@ -224,7 +224,7 @@ void GameLogic::bfme_reportDesync(BfmeByteStream *stream, unsigned int frame, in
 	((DumpXferStream)__identifier("?d_009d9d90@@YAXXZ"))(input, output);
 	input->close();
 	output->close();
-	if (g_binaryDeepCRC)
+	if (__identifier("?g_binaryDeepCRC@@3DA"))
 	{
 		if (frame > 0)
 			filename.format("BIN_DESYNC-%s-%s-%s.bin", frameName.str(), map, playerName.str());

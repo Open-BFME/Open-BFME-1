@@ -132,12 +132,12 @@ class MapMetaData;
 
 // MapUtil file-scope state (ZH m_waypoints, m_width, m_height, m_borderSize,
 // m_mapDX, m_mapDY); the retail addresses name them, as in MapCacheAddMap.cpp.
-extern WaypointMap *Rva012F1588;
-extern Int Rva012F1574;
-extern Int Rva012F1578;
-extern Int Rva012F157C;
-extern Int Rva012F158C;
-extern Int Rva012F1590;
+extern "C" WaypointMap *__identifier("?m_waypoints@@3PAVWaypointMap@@A");
+Int Rva012F1574;
+Int Rva012F1578;
+Int Rva012F157C;
+Int Rva012F158C;
+Int Rva012F1590;
 
 // Chunk callbacks registered by this body (matched rows 0x004542E0,
 // 0x0044F710 and 0x00454A60).
@@ -169,7 +169,7 @@ Bool loadMap(AsciiString filename, MapMetaData *metadata)
 	ChunkInputStream *pStrm = &fileStrm;
 	DataChunkInput file(pStrm);
 
-	Rva012F1588 = new WaypointMap;
+	__identifier("?m_waypoints@@3PAVWaypointMap@@A") = new WaypointMap;
 
 	file.registerParser(AsciiString("HeightMapData"),
 		AsciiString::TheEmptyString, ParseSizeOnlyInChunk);

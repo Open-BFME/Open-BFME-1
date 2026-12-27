@@ -72,7 +72,7 @@ TimedOperationNode::TimedOperationNode(LoadGameFadeHolder holder, void *key)
 }
 
 TimedOperationNode *g_timedOperationHead = 0;
-extern unsigned int g_timedOperationSerial;
+unsigned int g_timedOperationSerial = 1234;
 
 // ?postTimedOp@@YA_NVLoadGameFadeHolder@@PAX@Z
 bool postTimedOp(LoadGameFadeHolder holder, void *key)

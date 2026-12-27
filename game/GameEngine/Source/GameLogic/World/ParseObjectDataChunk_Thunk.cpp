@@ -243,7 +243,7 @@ class WaypointMap : public _STL::map<AsciiString, Rva000C0D00Value, Rva000C0D00L
 };
 
 // MapUtil file-scope m_waypoints and m_techPositions.
-extern WaypointMap *Rva012F1588;
+extern "C" WaypointMap *__identifier("?m_waypoints@@3PAVWaypointMap@@A");
 // retail 0x012F15A8, the tech-position list, already recorded under this name
 class Gen_00C70010Target;
 extern Gen_00C70010Target TheBfmeObject_00C70010;
@@ -285,7 +285,7 @@ Bool ParseObjectDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userD
 	{
 		pThisOne->setIsWaypoint();
 
-		(*Rva012F1588)[reinterpret_cast<MapObject *>(pThisOne)->getWaypointName()] = reinterpret_cast<const Rva000C0D00Value &>(loc);
+		(*__identifier("?m_waypoints@@3PAVWaypointMap@@A"))[reinterpret_cast<MapObject *>(pThisOne)->getWaypointName()] = reinterpret_cast<const Rva000C0D00Value &>(loc);
 	}
 	else if (pThisOne->getThingTemplate() && (pThisOne->getThingTemplate()->m_kindOf & 0x1000))
 	{

@@ -38,7 +38,15 @@ typedef PointEmissionVolumeModuleTag PointEmissionVolumeTag;
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **pointEmissionVolumeSourceAt4;
 extern void **pointEmissionVolumeSourceAt8;
-extern void *pointEmissionVolumeVtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVPointEmissionVolumeModuleTemplate@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVPointEmissionVolumeModuleTemplate@2@XZ")() throw(...);
+// Retail .rdata 0x01111400, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x0000A8B2 and 0x00019B50; the next word is zero.
+void *pointEmissionVolumeVtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVPointEmissionVolumeModuleTemplate@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEPAVPointEmissionVolumeModuleTemplate@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<PointEmissionVolumeTag>

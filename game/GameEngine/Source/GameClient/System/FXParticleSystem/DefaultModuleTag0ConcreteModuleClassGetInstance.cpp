@@ -38,7 +38,15 @@ typedef DefaultModuleTag<0> DefaultModuleTag0Tag;
 // declarations; their DIR32 relocations are checked against those operands.
 extern void **defaultModuleTag0SourceAt4;
 extern void **defaultModuleTag0SourceAt8;
-extern void *defaultModuleTag0Vtable[];
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@PAVINI@@@Z")() throw(...);
+extern "C" void __identifier("?createTemplate@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ")() throw(...);
+// Retail .rdata 0x011113B8, 8 bytes: the two createTemplate overloads, reached
+// through ILT 0x00047168 and 0x00010564; the next word is zero.
+void *defaultModuleTag0Vtable[] =
+{
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@PAVINI@@@Z"),
+	(void *)&__identifier("?createTemplate@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ"),
+};
 
 template <>
 class ConcreteModuleClass<DefaultModuleTag0Tag>

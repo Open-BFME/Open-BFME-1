@@ -64,15 +64,15 @@ static __forceinline void Rva0091DA30Init()
     reinterpret_cast<Function>(&__identifier("?bfmeResetDynXZ@@YAXXZ"))();
 }
 
-extern void *Rva01340510Device;
-extern TextureFilterMode Rva012D6D98FilterMode;
+extern "C" void *__identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A");
+extern "C" TextureFilterMode __identifier("?TextureFilter@WW3D@@0HA");
 extern DX8MeshRendererClass *TheDX8MeshRenderer;
 
 // ?Do_Onetime_Device_Dependent_Inits@DX8Wrapper@@SAXXZ
 void DX8Wrapper::Do_Onetime_Device_Dependent_Inits( void )
 {
-	Rva00906E70ComputeCaps( Rva01340510Device );
-	TextureFilterClass::_Init_Filters( Rva012D6D98FilterMode );
+	Rva00906E70ComputeCaps( __identifier("?DisplayFormat@DX8Wrapper@@1W4_D3DFORMAT@@A") );
+	TextureFilterClass::_Init_Filters( __identifier("?TextureFilter@WW3D@@0HA") );
 	TheDX8MeshRenderer = new DX8MeshRendererClass;
 	TheDX8MeshRenderer->Init();
 	TheDX8MeshRenderer->Rva00944C40Empty();

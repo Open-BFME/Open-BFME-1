@@ -27,7 +27,7 @@ template<typename T> inline const T *StringBase<T>::reverseFind(T c) const {
  return 0;
 }
 inline AsciiString &AsciiString::operator=(const char *s) {StringBase<char>::set(s);return *this;}
-extern AsciiString Rva01336e50;
+extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 class File {
 public:
  virtual void slot0();virtual void slot4();virtual void close();
@@ -126,7 +126,7 @@ Image *getMapPreviewImage(AsciiString mapName) {
  filename=tgaName.reverseFind('\\')+1;
  filename.concat(".tga");tgaName.concat(".tga");
  AsciiString portableName=TheGameState->realMapPathToPortableMapPath(name);
- tempName.set(Rva01336e50);
+ tempName.set(__identifier("?TheEmptyString@AsciiString@@2V1@A"));
  for(int i=0;i<portableName.getLength();++i) {
   char c=portableName.getCharAt(i);
   if(c=='\\' || c==':') tempName.concat('_'); else tempName.concat(c);

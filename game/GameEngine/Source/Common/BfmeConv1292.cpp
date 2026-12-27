@@ -34,8 +34,8 @@ namespace rts
 typedef _STL::hash_map<AsciiString, Rva00460A70Mapped *, rts::hash<AsciiString>,
 	_STL::equal_to<AsciiString> > BfmeSJAHash;
 
-extern char g_bfmeOneSJA[];
-extern char g_bfmeTwoSJA[];
+extern "C" char __identifier("?TheBfmeObject_00C70070@@3VGen_00C70070Target@@A")[];
+extern "C" char __identifier("?TheBfmeObject_00C700A0@@3VGen_00C700A0Target@@A")[];
 extern char g_bfmeDoneSJA;
 
 void bfmeReadSJA(void *slot, void *p, char *out)
@@ -93,7 +93,7 @@ void bfmeLoadSJA(void *slot, void *p, char *out)
 void bfmeGoSJA(void *p)
 {
 	char v;
-	bfmeReadSJA(g_bfmeOneSJA, p, &v);
-	bfmeLoadSJA(g_bfmeTwoSJA, p, &v);
+	bfmeReadSJA(__identifier("?TheBfmeObject_00C70070@@3VGen_00C70070Target@@A"), p, &v);
+	bfmeLoadSJA(__identifier("?TheBfmeObject_00C700A0@@3VGen_00C700A0Target@@A"), p, &v);
 	g_bfmeDoneSJA = 0;
 }

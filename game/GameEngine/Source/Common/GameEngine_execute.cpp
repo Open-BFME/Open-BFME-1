@@ -206,7 +206,7 @@ int BfmeSavedClientFrame = 0;
 // arithmetic on the same storage, so it names the recorded symbols exactly.
 extern "C" UnsignedInt __identifier("?g_Va012ED510@@3HA");
 extern "C" UnsignedInt __identifier("?g_Va012ED514@@3HA");
-extern UnsignedInt g_Va012ED518;
+UnsignedInt g_Va012ED518;
 UnsignedInt g_Va012ED51C = 0;	// first frame time; execute() is the only writer
 extern bool g_deepCRC;
 extern bool g_liteCRC;
@@ -216,7 +216,7 @@ extern bool g_liteCRC;
 
 extern GlobalLanguage *TheGlobalLanguageData;
 extern float g_Va012A72A4;
-extern UnsignedInt g_Va012ED50C;
+UnsignedInt g_Va012ED50C;
 
 #define TheWatchdog Watchdog0040F780
 #define LogicTimeScale g_Va012A72A4
