@@ -53,7 +53,7 @@
 #include "vector3i.h"
 #include "sortingrenderer.h"
 
-static SegLineRendererClass _LineRenderer;
+// Retail's _LineRenderer (0x013466C8) is defined in Rva00C6DF10StaticInit.cpp with its 0x50-byte layout.
 
 // BFME's second renderer setter is the ICF twin at 0x0095C7A0, not the
 // canonical SegLineRendererClass body at 0x00960050.  Keep that call target
