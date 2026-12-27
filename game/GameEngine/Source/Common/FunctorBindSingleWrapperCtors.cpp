@@ -83,51 +83,186 @@ class FunctorSingleWrapperHead
 public:
 	FunctorSingleWrapperHead() : m_refCount( 0 ) {}
 
-	virtual void functorSingleWrapperAnchor();
+	virtual void functorSingleWrapperAnchor() = 0;
 
 	unsigned int m_refCount;
 };
 
-#define BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( NAME )                              \
+extern "C" void __identifier("??_GGen_dtor_0049a150@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva0049AB20@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("??_GBfmeAptScreenMapTransfer@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005102D0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051be20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0051BE10FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00520b30@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00520AE0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00520b70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00520B20FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005225b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005225A0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00525a70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00525A60FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052e2c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0052E270FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052e300@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0052E2B0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005465d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00546540FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00546610@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00546580FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00546650@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005465C0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0054d8f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0054D8A0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0054d930@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0054D8E0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00554320@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005542D0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00554360@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00554310FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00558ec0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00558E30FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00558f00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00558E70FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00558f40@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00558EB0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00566aa0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00566A90FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005824b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?set@Rva005824A0@@QAEXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d2c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058CF40FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d300@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeShowTG@BfmeOwnerTG@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d340@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?copyPair@Rva0058CFB0Owner@@QBE?AURva0058CFB0Pair@@PBX@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d380@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoMB@BfmeThingMB@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d3c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058D060FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d400@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058FD60@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d440@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058D0D0FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d480@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058D110FunctorInvoke@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d580@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0058D210FunctorInvoke@@QAEXXZ")() throw(...);
+
+// A table slot is a plain jump to the body the retail table holds.  The body is
+// reached through the base whose table the slot belongs to, so "this" keeps the
+// offset the caller passed.
+#define BFME_TABLE_SLOT( METHOD, BASE, SYMBOL )                               \
+	virtual void METHOD()                                                     \
+	{                                                                         \
+		struct Body {};                                                       \
+		union { void (*symbol)(); void (Body::*member)(); } call;             \
+		call.symbol = (void (*)())&__identifier( SYMBOL );                    \
+		(reinterpret_cast<Body &>(static_cast<BASE &>(*this)).*call.member)(); \
+	}
+
+#define BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( NAME, DELETING, INVOKE )          \
 	class NAME : public FunctorSingleWrapperHead                              \
 	{                                                                         \
 	public:                                                                   \
 		NAME( const FunctorBindingSingle &binding );                          \
+		BFME_TABLE_SLOT( functorSingleWrapperAnchor, FunctorSingleWrapperHead, DELETING ) \
+		BFME_TABLE_SLOT( invokeBinding, FunctorSingleWrapperHead, INVOKE )    \
                                                                               \
 		FunctorBindingSingle m_binding;                                       \
 	};                                                                        \
 	NAME::NAME( const FunctorBindingSingle &binding ) : m_binding( binding ) {}
 
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0049A120FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005102A0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0051BDE0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00520AB0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00520AF0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00522570FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00525A30FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0052E240FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0052E280FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546510FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546550FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546590FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0054D870FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0054D8B0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005542A0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005542E0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E00FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E40FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E80FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00566A60FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00582470FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF10FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF50FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF80FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CFD0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D030FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D070FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D0A0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D0E0FunctorSingleWrapper )
-BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D1E0FunctorSingleWrapper )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0049A120FunctorSingleWrapper,
+	"??_GGen_dtor_0049a150@@UAEPAXI@Z",
+	"?forward@Rva0049AB20@@QAEXHH@Z" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005102A0FunctorSingleWrapper,
+	"??_GBfmeAptScreenMapTransfer@@MAEPAXI@Z",
+	"?invoke@Rva005102D0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0051BDE0FunctorSingleWrapper,
+	"??_GGen_dtor_0051be20@@UAEPAXI@Z",
+	"?invoke@Rva0051BE10FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00520AB0FunctorSingleWrapper,
+	"??_GGen_dtor_00520b30@@UAEPAXI@Z",
+	"?invoke@Rva00520AE0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00520AF0FunctorSingleWrapper,
+	"??_GGen_dtor_00520b70@@UAEPAXI@Z",
+	"?invoke@Rva00520B20FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00522570FunctorSingleWrapper,
+	"??_GGen_dtor_005225b0@@UAEPAXI@Z",
+	"?invoke@Rva005225A0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00525A30FunctorSingleWrapper,
+	"??_GGen_dtor_00525a70@@UAEPAXI@Z",
+	"?invoke@Rva00525A60FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0052E240FunctorSingleWrapper,
+	"??_GGen_dtor_0052e2c0@@UAEPAXI@Z",
+	"?invoke@Rva0052E270FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0052E280FunctorSingleWrapper,
+	"??_GGen_dtor_0052e300@@UAEPAXI@Z",
+	"?invoke@Rva0052E2B0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546510FunctorSingleWrapper,
+	"??_GGen_dtor_005465d0@@UAEPAXI@Z",
+	"?invoke@Rva00546540FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546550FunctorSingleWrapper,
+	"??_GGen_dtor_00546610@@UAEPAXI@Z",
+	"?invoke@Rva00546580FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00546590FunctorSingleWrapper,
+	"??_GGen_dtor_00546650@@UAEPAXI@Z",
+	"?invoke@Rva005465C0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0054D870FunctorSingleWrapper,
+	"??_GGen_dtor_0054d8f0@@UAEPAXI@Z",
+	"?invoke@Rva0054D8A0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0054D8B0FunctorSingleWrapper,
+	"??_GGen_dtor_0054d930@@UAEPAXI@Z",
+	"?invoke@Rva0054D8E0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005542A0FunctorSingleWrapper,
+	"??_GGen_dtor_00554320@@UAEPAXI@Z",
+	"?invoke@Rva005542D0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva005542E0FunctorSingleWrapper,
+	"??_GGen_dtor_00554360@@UAEPAXI@Z",
+	"?invoke@Rva00554310FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E00FunctorSingleWrapper,
+	"??_GGen_dtor_00558ec0@@UAEPAXI@Z",
+	"?invoke@Rva00558E30FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E40FunctorSingleWrapper,
+	"??_GGen_dtor_00558f00@@UAEPAXI@Z",
+	"?invoke@Rva00558E70FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00558E80FunctorSingleWrapper,
+	"??_GGen_dtor_00558f40@@UAEPAXI@Z",
+	"?invoke@Rva00558EB0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00566A60FunctorSingleWrapper,
+	"??_GGen_dtor_00566aa0@@UAEPAXI@Z",
+	"?invoke@Rva00566A90FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva00582470FunctorSingleWrapper,
+	"??_GGen_dtor_005824b0@@UAEPAXI@Z",
+	"?set@Rva005824A0@@QAEXI@Z" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF10FunctorSingleWrapper,
+	"??_GGen_dtor_0058d2c0@@UAEPAXI@Z",
+	"?invoke@Rva0058CF40FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF50FunctorSingleWrapper,
+	"??_GGen_dtor_0058d300@@UAEPAXI@Z",
+	"?bfmeShowTG@BfmeOwnerTG@@QAEXH@Z" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CF80FunctorSingleWrapper,
+	"??_GGen_dtor_0058d340@@UAEPAXI@Z",
+	"?copyPair@Rva0058CFB0Owner@@QBE?AURva0058CFB0Pair@@PBX@Z" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058CFD0FunctorSingleWrapper,
+	"??_GGen_dtor_0058d380@@UAEPAXI@Z",
+	"?bfmeGoMB@BfmeThingMB@@QAEXPAX@Z" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D030FunctorSingleWrapper,
+	"??_GGen_dtor_0058d3c0@@UAEPAXI@Z",
+	"?invoke@Rva0058D060FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D070FunctorSingleWrapper,
+	"??_GGen_dtor_0058d400@@UAEPAXI@Z",
+	"?invoke@Rva0058FD60@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D0A0FunctorSingleWrapper,
+	"??_GGen_dtor_0058d440@@UAEPAXI@Z",
+	"?invoke@Rva0058D0D0FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D0E0FunctorSingleWrapper,
+	"??_GGen_dtor_0058d480@@UAEPAXI@Z",
+	"?invoke@Rva0058D110FunctorInvoke@@QAEXXZ" )
+BFME_FUNCTOR_SINGLE_WRAPPER_CTOR( Rva0058D1E0FunctorSingleWrapper,
+	"??_GGen_dtor_0058d580@@UAEPAXI@Z",
+	"?invoke@Rva0058D210FunctorInvoke@@QAEXXZ" )
 
 #define BFME_FUNCTOR_SINGLE_HOLDER_FROM_REFERENCE( NAME, WRAPPER )                       \
 	class NAME                                                                \

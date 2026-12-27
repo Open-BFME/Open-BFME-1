@@ -42,9 +42,176 @@
 // names the adjusted-to type, which is why it appears only as an incomplete
 // `OwnerY<RVA>`.
 //
-#define Q4_MID_DECL( T, MIDEXTRA )                                        	class OwnerY##T;                                                      	class BaseY##T                                                        	{                                                                     	public:                                                               		BaseY##T( OwnerY##T *owner );                                     		virtual void b0();                                                	};                                                                    	class MidY##T { public: virtual void m0(); MIDEXTRA };                	class TailY##T { public: virtual void t0(); };
+extern "C" void __identifier("??_GGen_dtor_005e54b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005EA190@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?createModule@Rva005E5590Template@@QAEPAXPAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E4CB0@@WM@AEXXZ")() throw(...);
+extern "C" void __identifier("?rva005E4C90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e4ca0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7e30@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9750@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E8150@@QAEPAVRva005E8150Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?b_005e60b0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E60C0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7fd0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9BC0@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E6200@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E61E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E61F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e80a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9DE0@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?createModule@Rva005E6350Template@@QAEPAXPAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E6330@@WM@AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E6310@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e6320@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva005FC5E0Caller@@QAEXPAVRva005FC5E0Target@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7c90@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E92E0@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E7420@@QAEPAVRva005E7420Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E7400@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E73E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E73F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7f00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9970@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E76C0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005EA020@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E79E0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 
-#define Q4_MID_BODY( T, PAD )                                             	class GenY##T : public BaseY##T                                       	{                                                                     	public:                                                               		GenY##T( OwnerY##T *owner ) : BaseY##T( owner ) { }               		virtual void b0();                                                		MidY##T m_mid;                                                    		TailY##T m_tail;                                                  		PAD                                                               	};                                                                    	class HostY##T { public: GenY##T *create(); };                        	GenY##T *HostY##T::create()                                           	{                                                                     		return new GenY##T( (OwnerY##T *)( (char *)this - 0x14 ) );       	}
+// A table slot is a plain jump to the body the retail table holds.  The body is
+// reached through the base whose table the slot belongs to, so "this" keeps the
+// offset the caller passed.
+#define BFME_TABLE_SLOT( METHOD, BASE, SYMBOL )                               \
+	virtual void METHOD()                                                     \
+	{                                                                         \
+		struct Body {};                                                       \
+		union { void (*symbol)(); void (Body::*member)(); } call;             \
+		call.symbol = (void (*)())&__identifier( SYMBOL );                    \
+		(reinterpret_cast<Body &>(static_cast<BASE &>(*this)).*call.member)(); \
+	}
+
+#define Q4_GENY_SLOTS_005E4C10 \
+	BFME_TABLE_SLOT( b0, BaseY005E4C10, "??_GGen_dtor_005e54b0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E4C10, "?clone@Rva005EA190@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E4C10, "?createModule@Rva005E5590Template@@QAEPAXPAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E4C10 \
+	BFME_TABLE_SLOT( m0, MidY005E4C10, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E4C10 \
+	BFME_TABLE_SLOT( t0, TailY005E4C10, "?handle@Rva005E4CB0@@WM@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E4C10, "?rva005E4C90@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E4C10, "?m@Gen_005e4ca0@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E4C10, "?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Q4_GENY_SLOTS_005E6030 \
+	BFME_TABLE_SLOT( b0, BaseY005E6030, "??_GGen_dtor_005e7e30@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E6030, "?clone@Rva005E9750@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E6030, "?create@V3HostRva005E8150@@QAEPAVRva005E8150Object@@PAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E6030 \
+	BFME_TABLE_SLOT( m0, MidY005E6030, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E6030 \
+	BFME_TABLE_SLOT( t0, TailY005E6030, "?handle@Rva005E60D0@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E6030, "?b_005e60b0@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E6030, "?name@Rva005E60C0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E6030, "?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z" )
+
+#define Q4_GENY_SLOTS_005E6160 \
+	BFME_TABLE_SLOT( b0, BaseY005E6160, "??_GGen_dtor_005e7fd0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E6160, "?clone@Rva005E9BC0@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E6160, "?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E6160 \
+	BFME_TABLE_SLOT( m0, MidY005E6160, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E6160 \
+	BFME_TABLE_SLOT( t0, TailY005E6160, "?handle@Rva005E6200@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E6160, "?Rva005E61E0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E6160, "?name@Rva005E61F0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E6160, "?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Q4_GENY_SLOTS_005E6290 \
+	BFME_TABLE_SLOT( b0, BaseY005E6290, "??_GGen_dtor_005e80a0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E6290, "?clone@Rva005E9DE0@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E6290, "?createModule@Rva005E6350Template@@QAEPAXPAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E6290 \
+	BFME_TABLE_SLOT( m0, MidY005E6290, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E6290 \
+	BFME_TABLE_SLOT( t0, TailY005E6290, "?handle@Rva005E6330@@WM@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E6290, "?Rva005E6310@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E6290, "?m@Gen_005e6320@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E6290, "?invoke@Rva005FC5E0Caller@@QAEXPAVRva005FC5E0Target@@@Z" )
+
+#define Q4_GENY_SLOTS_005E7360 \
+	BFME_TABLE_SLOT( b0, BaseY005E7360, "??_GGen_dtor_005e7c90@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E7360, "?clone@Rva005E92E0@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E7360, "?create@V3HostRva005E7420@@QAEPAVRva005E7420Object@@PAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E7360 \
+	BFME_TABLE_SLOT( m0, MidY005E7360, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E7360 \
+	BFME_TABLE_SLOT( t0, TailY005E7360, "?handle@Rva005E7400@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E7360, "?Rva005E73E0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E7360, "?name@Rva005E73F0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E7360, "?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Q4_GENY_SLOTS_005E7620 \
+	BFME_TABLE_SLOT( b0, BaseY005E7620, "??_GGen_dtor_005e7f00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, BaseY005E7620, "?clone@Rva005E9970@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, BaseY005E7620, "?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E7620 \
+	BFME_TABLE_SLOT( m0, MidY005E7620, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E7620 \
+	BFME_TABLE_SLOT( t0, TailY005E7620, "?handle@Rva005E76C0@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E7620, "?Rva005E76A0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E7620, "?name@Rva005E76B0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E7620, "?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Q4_GENY_SLOTS_005E7940 \
+	BFME_TABLE_SLOT( b0, Rva005EA080, "??_GGen_dtor_005e7a00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( b1, Rva005EA080, "?clone@Rva005EA020@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( b2, Rva005EA080, "?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z" )
+
+#define Q4_MIDY_SLOTS_005E7940 \
+	BFME_TABLE_SLOT( m0, MidY005E7940, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Q4_TAILY_SLOTS_005E7940 \
+	BFME_TABLE_SLOT( t0, TailY005E7940, "?handle@Rva005E79E0@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, TailY005E7940, "?Rva005E79C0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, TailY005E7940, "?m@Gen_005e79d0@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, TailY005E7940, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Q4_MID_DECL( T, MIDEXTRA )                                        	class OwnerY##T;                                                      	class BaseY##T                                                        	{                                                                     	public:                                                               		BaseY##T( OwnerY##T *owner );                                     		virtual void b0() = 0;                                                	};                                                                    	class MidY##T { public: Q4_MIDY_SLOTS_##T MIDEXTRA };                	class TailY##T { public: Q4_TAILY_SLOTS_##T };
+
+#define Q4_MID_BODY( T, PAD )                                             	class GenY##T : public BaseY##T                                       	{                                                                     	public:                                                               		GenY##T( OwnerY##T *owner ) : BaseY##T( owner ) { }               		Q4_GENY_SLOTS_##T                                                		MidY##T m_mid;                                                    		TailY##T m_tail;                                                  		PAD                                                               	};                                                                    	class HostY##T { public: GenY##T *create(); };                        	GenY##T *HostY##T::create()                                           	{                                                                     		return new GenY##T( (OwnerY##T *)( (char *)this - 0x14 ) );       	}
 
 Q4_MID_DECL( 005E4C10, char m_data[ 4 ]; )
 Q4_MID_BODY( 005E4C10, char m_pad[ 0xc ]; )
@@ -74,8 +241,8 @@ public:
 	Rva005EA080( OwnerY005E7940 *owner );
 	virtual void b0();
 };
-class MidY005E7940 { public: virtual void m0(); };
-class TailY005E7940 { public: virtual void t0(); };
+class MidY005E7940 { public: Q4_MIDY_SLOTS_005E7940 };
+class TailY005E7940 { public: Q4_TAILY_SLOTS_005E7940 };
 #define BaseY005E7940 Rva005EA080
 Q4_MID_BODY( 005E7940, char m_pad[ 0x34 ]; )
 #undef BaseY005E7940

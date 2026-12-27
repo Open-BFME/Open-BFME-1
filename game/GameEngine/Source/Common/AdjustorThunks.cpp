@@ -67,6 +67,34 @@ class BfmeAdjustorBody
 {
 };
 
+extern "C" void __identifier("?bfmeSeed@Gen_005FA3C0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e6aa0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e65e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005F9E40@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb670@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e69a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FA160@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e68b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005F8F70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FA8D0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e6da0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FA6D0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e67c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e66d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005F0CC0Caller@@QAEXPAVRva005F0CC0Target@@@Z")() throw(...);
+extern "C" void __identifier("??_GButterflyDrawModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GStreakDrawModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva005F54B0Caller@@QAEXPAVRva005F54B0Target@@@Z")() throw(...);
+extern "C" void __identifier("??_GQuadDrawModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GPointEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7c20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ebb00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb900@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eba00@@UAEPAXI@Z")() throw(...);
+
 #define BFME_ADJUSTOR_THUNK_TO( NAME, OFFSET, BODY )                               \
 	class NAME##Lead                                                      \
 	{                                                                     \
@@ -254,11 +282,11 @@ BFME_ADJUSTOR_THUNK( Rva005DD270, 8 )
 BFME_ADJUSTOR_THUNK( Rva005DD280, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E2510, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E2520, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E2590, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E2590, 24, __identifier("?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E25A0, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E2610, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E2620, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E2690, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E2620, 24, __identifier("?invoke@Rva005F54B0Caller@@QAEXPAVRva005F54B0Target@@@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E2690, 24, __identifier("?invoke@Rva005F0CC0Caller@@QAEXPAVRva005F0CC0Target@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E26A0, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E2720, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E2730, 24 )
@@ -282,24 +310,24 @@ BFME_ADJUSTOR_THUNK( Rva005E32C0, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E32D0, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E32E0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E32F0, 8 )
-BFME_ADJUSTOR_THUNK( Rva005E3430, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E3440, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3430, 28, __identifier("??_GPointEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3440, 28, __identifier("?bfmeSeed@Gen_005FA3C0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3560, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3570, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3670, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3680, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3770, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E3780, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3780, 28, __identifier("?bfmeSeed@Gen_005FA8D0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3890, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E38A0, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E39D0, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E39D0, 24, __identifier("?bfmeSeed@Gen_005F9E40@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E39E0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E3AC0, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3AC0, 24, __identifier("?bfmeSeed@Gen_005FA6D0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3AD0, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E3B50, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E3C40, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3C40, 24, __identifier("?bfmeSeed@Gen_005F8F70@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3C50, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E3D40, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3D40, 24, __identifier("?bfmeSeed@Gen_005FA160@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3D50, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E4CB0, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E4FA0, 24 )
@@ -316,9 +344,9 @@ BFME_ADJUSTOR_THUNK( Rva005E5550, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E5640, 16 )
 BFME_ADJUSTOR_THUNK( Rva005E5650, 16 )
 BFME_ADJUSTOR_THUNK( Rva005E5880, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E58E0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E5940, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E59A0, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E58E0, 24, __identifier("??_GStreakDrawModule@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E5940, 24, __identifier("??_GQuadDrawModule@FXParticleSystem@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E59A0, 24, __identifier("??_GButterflyDrawModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E5A00, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E5A60, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E5E40, 8 )
@@ -334,15 +362,15 @@ BFME_ADJUSTOR_THUNK( Rva005E6400, 16 )
 BFME_ADJUSTOR_THUNK( Rva005E6410, 16 )
 BFME_ADJUSTOR_THUNK( Rva005E64F0, 32 )
 BFME_ADJUSTOR_THUNK( Rva005E6560, 32 )
-BFME_ADJUSTOR_THUNK( Rva005E65C0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E66B0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E67A0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E6890, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E6980, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E6A80, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E65C0, 24, __identifier("??_GGen_dtor_005e65e0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E66B0, 24, __identifier("??_GGen_dtor_005e66d0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E67A0, 24, __identifier("??_GGen_dtor_005e67c0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E6890, 24, __identifier("??_GGen_dtor_005e68b0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E6980, 24, __identifier("??_GGen_dtor_005e69a0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E6A80, 28, __identifier("??_GGen_dtor_005e6aa0@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E6B80, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E6C80, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E6D80, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E6D80, 28, __identifier("??_GGen_dtor_005e6da0@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E6E80, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E6F80, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E7340, 28 )
@@ -355,12 +383,12 @@ BFME_ADJUSTOR_THUNK( Rva005E7610, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E76C0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E7800, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E7810, 12 )
-BFME_ADJUSTOR_THUNK( Rva005E7920, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7920, 28, __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7930, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E79E0, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E79E0, 8, __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7A60, 8 )
 BFME_ADJUSTOR_THUNK_TAKING( Rva005E7BF0, 12, BfmeSeedTarget )
-BFME_ADJUSTOR_THUNK( Rva005E7C00, 12 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7C00, 12, __identifier("??_GGen_dtor_005e7c20@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7CF0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E7DC0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E7E90, 8 )
@@ -381,11 +409,11 @@ BFME_ADJUSTOR_THUNK( Rva005EB240, 12 )
 BFME_ADJUSTOR_THUNK( Rva005EB380, 16 )
 BFME_ADJUSTOR_THUNK( Rva005EB4F0, 28 )
 BFME_ADJUSTOR_THUNK( Rva005EB560, 28 )
-BFME_ADJUSTOR_THUNK( Rva005EB5D0, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005EB5D0, 28, __identifier("??_GGen_dtor_005eb670@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005EB770, 24 )
-BFME_ADJUSTOR_THUNK( Rva005EB8F0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005EB9F0, 24 )
-BFME_ADJUSTOR_THUNK( Rva005EBAF0, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005EB8F0, 24, __identifier("??_GGen_dtor_005eb900@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005EB9F0, 24, __identifier("??_GGen_dtor_005eba00@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005EBAF0, 24, __identifier("??_GGen_dtor_005ebb00@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005EBC50, 24 )
 BFME_ADJUSTOR_THUNK( Rva005EBED0, 24 )
 BFME_ADJUSTOR_THUNK( Rva005EC220, 28 )
