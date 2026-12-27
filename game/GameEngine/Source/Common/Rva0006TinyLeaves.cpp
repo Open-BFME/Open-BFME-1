@@ -38,22 +38,6 @@ class Rva0006E700Null { public: void *get(); };
 // ?get@Rva0006E700Null@@QAEPAXXZ
 void *Rva0006E700Null::get() { return 0; }
 
-class Rva00075CC0Null { public: void *get(); };
-// ?get@Rva00075CC0Null@@QAEPAXXZ
-void *Rva00075CC0Null::get() { return 0; }
-
-class Rva00075CD0Null { public: void *get(); };
-// ?get@Rva00075CD0Null@@QAEPAXXZ
-void *Rva00075CD0Null::get() { return 0; }
-
-class Rva00075D10False { public: unsigned char get(); };
-// ?get@Rva00075D10False@@QAEEXZ
-unsigned char Rva00075D10False::get() { return 0; }
-
-class Rva00075D20False { public: unsigned char get(); };
-// ?get@Rva00075D20False@@QAEEXZ
-unsigned char Rva00075D20False::get() { return 0; }
-
 class Rva0007B590Field { public: void *get(); private: char m_pad[0x14]; void *m_value; };
 // ?get@Rva0007B590Field@@QAEPAXXZ
 void *Rva0007B590Field::get() { return m_value; }

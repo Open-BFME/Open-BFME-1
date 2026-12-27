@@ -4,6 +4,8 @@
 #include "ascii_string.h"
 
 class GameSlot;
+class LANGameInfo;
+class GameSpyStagingRoom;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Money.h
 class Money
@@ -20,7 +22,20 @@ class GameInfo
 {
 public:
 	GameInfo();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
 	virtual void reset();
+	virtual void startGame(int gameID);
+	virtual bool amIHost() const;
+	virtual int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual bool isSkirmish();
+	virtual bool isMultiPlayer();
+	virtual bool isSandbox();
+	virtual bool isSinglePlayerSkirmish();
 
 private:
 	int m_preorderMask;

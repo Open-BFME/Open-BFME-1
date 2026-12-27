@@ -53,6 +53,9 @@ private:
 	unsigned char m_body[0x3C];
 };
 
+class LANGameInfo;
+class GameSpyStagingRoom;
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameInfo
 {
@@ -60,9 +63,20 @@ public:
 	GameInfo();
 	GameInfo( const GameInfo &other );
 	~GameInfo();
-	virtual Int bfmeVtableSlot0();
-	virtual Int bfmeVtableSlot1();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
 	virtual void reset();
+	virtual void startGame(int gameID);
+	virtual bool amIHost() const;
+	virtual int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual bool isSkirmish();
+	virtual bool isMultiPlayer();
+	virtual bool isSandbox();
+	virtual bool isSinglePlayerSkirmish();
 
 	void setSlotPointer( Int index, GameSlot *slot );
 
@@ -93,7 +107,12 @@ public:
 	// No explicit copy ctor: the implicit, compiler-synthesized one is the
 	// match (retail uses the standard MSVC array-copy-construct-with-cleanup
 	// helper for m_slots, which only the implicit copy ctor emits).
-	virtual void reset();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
+	virtual void startGame(int gameID);
+	virtual bool amIHost() const;
+	virtual int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void init();
 
 private:
 	GameSpyGameSlot m_slots[8];

@@ -490,11 +490,7 @@ GameSpyGameSlot * GameSpyStagingRoom::getGameSpySlot( Int index )
 	return (GameSpyGameSlot *)slot;
 }
 
-// ?init@GameSpyStagingRoom@@ present-unmatched
-void GameSpyStagingRoom::init( void )
-{
-	GameInfo::init();
-}
+// GameSpyStagingRoom::init: the retail body 0x00637D20 lives in GameSpyGameSlot_setPingString.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp
 // ?setPingString@GameSpyStagingRoom@@QAEXVAsciiString@@@Z: retail body 0x006382C0 lives in game/GameEngine/Source/GameNetwork/GameSpy/GameSpyGameSlot_setPingString.cpp; the Zero Hour body here was a second strong definition.

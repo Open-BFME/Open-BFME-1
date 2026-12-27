@@ -181,13 +181,12 @@ public:
 	GameInfo &operator=( const GameInfo &other );	///< out of line in BFME (0x004F07F0)
 
 	// BFME's GameInfo vtable (retail 0x01102F7C) has two leading virtuals at
-	// slots 0/1 that compile to `xor eax,eax; ret` (Int 0; bodies 0x00475CC0
-	// and 0x00475CD0). They shift every Generals virtual down two slots, so
+	// slots 0/1 that compile to `xor eax,eax; ret` (bodies 0x00475CC0 and
+	// 0x00475CD0). They shift every Generals virtual down two slots, so
 	// amIHost lands at slot 0x10 and getLocalSlotNum at slot 0x14 (Generals
-	// put them at 0x08/0x0C). Names are placeholders for these BFME-only
-	// virtuals; the retail bodies are tiny Int-0 stubs.
-	virtual Int _bfme_gi_slot0( void );
-	virtual Int _bfme_gi_slot1( void );
+	// put them at 0x08/0x0C). Slots 10-13 are virtual here as well.
+	virtual class LANGameInfo *asLANGameInfo( void );
+	virtual class GameSpyStagingRoom *asGameSpyStagingRoom( void );
 
 	void init( void );
 	virtual void reset( void );
@@ -255,9 +254,10 @@ public:
 	Bool haveWeSurrendered(void) { return m_surrendered; }
 	void markAsSurrendered(void) { m_surrendered = TRUE; }
 
-	Bool isSkirmish(void); // TRUE if 1 human & 1+ AI are present && !isSandbox()
-	Bool isMultiPlayer(void); // TRUE if 2+ human are present
-	Bool isSandbox(void); // TRUE if everybody is on the same team
+	virtual Bool isSkirmish(void); // TRUE if 1 human & 1+ AI are present && !isSandbox()
+	virtual Bool isMultiPlayer(void); // TRUE if 2+ human are present
+	virtual Bool isSandbox(void); // TRUE if everybody is on the same team
+	virtual Bool isSinglePlayerSkirmish(void);
 	
 	Bool isPlayerPreorder(Int index);
 	void markPlayerAsPreorder(Int index);

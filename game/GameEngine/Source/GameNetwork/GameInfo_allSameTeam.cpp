@@ -1,4 +1,5 @@
-// Probe reconstruction for the BFME GameInfo same-team predicate at 0x0061EB40.
+// GameInfo::isSandbox at 0x0061EB40, and the small GameInfo virtuals whose
+// bodies need BFME's own layout: the local address at +0x34 carries a port.
 // The body calls the BFME getLocalSlotNum virtual at vtable +0x14 and walks the
 // eight slot pointers directly.
 
@@ -36,17 +37,39 @@ private:
 	int m_startPos;
 	int m_playerTemplate;
 	int m_teamNumber;
+	char m_pad1c[0x14];
+
+public:
+	bool isPlayerAt(int ip, unsigned short port) const
+	{
+		return m_state == SLOT_PLAYER && m_ip == ip && m_port == port;
+	}
+
+private:
+	int m_ip;
+	unsigned short m_port;
 };
+
+class LANGameInfo;
+class GameSpyStagingRoom;
 
 class GameInfo
 {
 public:
-	virtual int _bfmeSlot0();
-	virtual int _bfmeSlot1();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
 	virtual void reset();
 	virtual void startGame(int gameID);
-	virtual Bool amIHost() const;
+	virtual bool amIHost() const;
 	virtual int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual bool isSkirmish();
+	virtual bool isMultiPlayer();
+	virtual bool isSandbox();
+	virtual bool isSinglePlayerSkirmish();
 
 	GameSlot *getSlot(int index) const
 	{
@@ -54,8 +77,6 @@ public:
 			return m_slots[index];
 		return 0;
 	}
-
-	Bool allPlayersSameTeam() const;
 
 private:
 	int m_preorderMask;
@@ -66,10 +87,47 @@ private:
 	char m_pad0f;
 	int m_gameID;
 	GameSlot *m_slots[8];
+	int m_localIP;
+	unsigned short m_localPort;
 };
 
-// ?allPlayersSameTeam@GameInfo@@QBE_NXZ
-Bool GameInfo::allPlayersSameTeam() const
+LANGameInfo *GameInfo::asLANGameInfo()
+{
+	return 0;
+}
+
+GameSpyStagingRoom *GameInfo::asGameSpyStagingRoom()
+{
+	return 0;
+}
+
+bool GameInfo::isSinglePlayerSkirmish()
+{
+	return false;
+}
+
+bool GameInfo::amIHost() const
+{
+	if (!m_inGame)
+		return false;
+	return m_slots[0]->isPlayerAt(m_localIP, m_localPort);
+}
+
+int GameInfo::getLocalSlotNum() const
+{
+	if (!m_inGame)
+		return -1;
+
+	for (int index = 0; index < 8; ++index)
+	{
+		GameSlot *slot = getSlot(index);
+		if (slot != 0 && slot->isPlayerAt(m_localIP, m_localPort))
+			return index;
+	}
+	return -1;
+}
+
+bool GameInfo::isSandbox()
 {
 	int localSlotNum = getLocalSlotNum();
 	int localTeam = -1;

@@ -19,12 +19,29 @@ private:
 	unsigned char m_storage[0x44];
 };
 
+class LANGameInfo;
+class GameSpyStagingRoom;
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameInfo
 {
 public:
 	GameInfo();
-	virtual ~GameInfo();
+	~GameInfo();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
+	virtual void reset();
+	virtual void startGame(int gameID);
+	virtual bool amIHost() const;
+	virtual int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual bool isSkirmish();
+	virtual bool isMultiPlayer();
+	virtual bool isSandbox();
+	virtual bool isSinglePlayerSkirmish();
 	void setSlotPointer(int index, GameSlot *slot);
 private:
 	unsigned char m_storage[0x54];
@@ -47,6 +64,9 @@ class SkirmishGameInfo : public GameInfo, public Snapshot
 public:
 	SkirmishGameInfo();
 	virtual ~SkirmishGameInfo();
+	virtual bool isSkirmish();
+	virtual bool isMultiPlayer();
+	virtual bool isSinglePlayerSkirmish();
 protected:
 	virtual void LoadPostProcess();
 	virtual const char *GetSnapshotName();
@@ -70,4 +90,19 @@ void SkirmishGameInfo::LoadPostProcess()
 const char *SkirmishGameInfo::GetSnapshotName()
 {
 	return "SkirmishGameInfo";
+}
+
+bool SkirmishGameInfo::isSkirmish()
+{
+	return true;
+}
+
+bool SkirmishGameInfo::isMultiPlayer()
+{
+	return false;
+}
+
+bool SkirmishGameInfo::isSinglePlayerSkirmish()
+{
+	return false;
 }

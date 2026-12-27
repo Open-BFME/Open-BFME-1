@@ -56,18 +56,6 @@ void *Rva004FA1A0Self::get() const
 	return (void *)this;
 }
 
-class Rva004FA680Self
-{
-public:
-	void *get() const;
-};
-
-// ?get@Rva004FA680Self@@QBEPAXXZ
-void *Rva004FA680Self::get() const
-{
-	return (void *)this;
-}
-
 // ?Rva0050D930Ret4@@YGXPAX@Z
 void __stdcall Rva0050D930Ret4(void *)
 {

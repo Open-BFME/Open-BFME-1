@@ -173,22 +173,22 @@ protected:
 class Snapshot
 {
 protected:
-    virtual void crc(Xfer *xfer) = 0;
-    virtual void xfer(Xfer *xfer) = 0;
-    virtual void loadPostProcess() = 0;
+    virtual void LoadPostProcess() = 0;
+    virtual const char *GetSnapshotName() = 0;
+    virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 class SinglePlayerSkirmishGameInfo : public GameInfo, public Snapshot
 {
 protected:
-    virtual void xfer(Xfer *xfer);
+    virtual void DoXfer(Xfer &xfer);
 };
 
 extern void __cdecl xferMapName(Xfer *xfer, AsciiString *mapName);
 
-// ?xfer@SinglePlayerSkirmishGameInfo@@MAEXPAVXfer@@@Z
-void SinglePlayerSkirmishGameInfo::xfer(Xfer *xfer)
+void SinglePlayerSkirmishGameInfo::DoXfer(Xfer &xferRef)
 {
+    Xfer *xfer = &xferRef;
     if (!xfer->isDraft())
     {
         {

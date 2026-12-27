@@ -13,18 +13,6 @@ void *Rva00097E50Identity::identity()
 	return this;
 }
 
-class Rva00098F40False
-{
-public:
-	static bool get();
-};
-
-// ?get@Rva00098F40False@@SA_NXZ
-bool Rva00098F40False::get()
-{
-	return false;
-}
-
 class Rva0009C1C0Dword
 {
 	char m_padding[0x0C];

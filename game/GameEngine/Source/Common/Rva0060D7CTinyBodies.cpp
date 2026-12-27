@@ -279,12 +279,6 @@ int Rva00618F10DwordField::get() const
 	return m_value;
 }
 
-// ?Rva006197E0False@@YA_NXZ
-bool Rva006197E0False()
-{
-	return false;
-}
-
 class Rva0061CD70FloatField
 {
 	char m_lead[0x48];

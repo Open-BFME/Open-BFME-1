@@ -115,21 +115,7 @@ const LANGameSlot* LANGameInfo::getConstLANSlot( Int slotNum ) const
 	return &m_LANSlot[slotNum];
 }
 
-// ?getLocalSlotNum@LANGameInfo@@UBEHXZ present-unmatched
-Int LANGameInfo::getLocalSlotNum( void ) const
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for local game slot while not in game"));
-	if (!m_inGame)
-		return -1;
-
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		const LANGameSlot *slot = getConstLANSlot(i);
-		if (slot->isLocalPlayer())
-			return i;
-	}
-	return -1;
-}
+// LANGameInfo::getLocalSlotNum: the retail body 0x0068D440 lives in LANGameInfoBodies.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp
 // ?getSlotNum@LANGameInfo@@QAEHVUnicodeString@@@Z: retail body 0x0068EB10 lives in game/GameEngine/Source/GameNetwork/LANGameInfoSlotLookup.cpp; the Zero Hour body here was a second strong definition.

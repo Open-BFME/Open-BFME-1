@@ -433,37 +433,11 @@ const GameSlot* GameInfo::getConstSlot( Int slotNum ) const
 	return m_slot[slotNum];
 }
 
-// ?getLocalSlotNum@GameInfo@@UBEHXZ present-unmatched
-Int GameInfo::getLocalSlotNum( void ) const
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for local game slot while not in game"));
-	if (!m_inGame)
-		return -1;
-
-	for (Int i=0; i<MAX_SLOTS; ++i)
-	{
-		const GameSlot *slot = getConstSlot(i);
-		if (slot == NULL) {
-			continue;
-		}
-		if (slot->isPlayer(m_localIP))
-			return i;
-	}
-	return -1;
-}
+// GameInfo::getLocalSlotNum: the retail body 0x0061E920 lives in GameInfo_allSameTeam.cpp.
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameInfo_getSlotNum_Thunk.cpp
 
-// ?amIHost@GameInfo@@UBE_NXZ present-unmatched
-Bool GameInfo::amIHost( void ) const
-{
-	DEBUG_ASSERTCRASH(m_inGame, ("Looking for game slot while not in game"));
-	if (!m_inGame)
-		return false;
-
-	return getConstSlot(0)->isPlayer(m_localIP);
-}
-
+// GameInfo::amIHost: the retail body 0x0061E980 lives in GameInfo_allSameTeam.cpp.
 
 void GameInfo::setMapContentsMask( Int mask )
 {

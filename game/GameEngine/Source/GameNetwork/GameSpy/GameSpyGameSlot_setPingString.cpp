@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?getLocalSlotNum@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
-// readable body of ?reset@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
+// readable body of ?init@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 // readable body of ?resetAccepted@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 // readable body of ?setPingString@GameSpyGameSlot@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 // readable body of ?setPingString@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
@@ -104,17 +104,27 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
+class LANGameInfo;
+class GameSpyStagingRoom;
+
 class GameInfo
 {
 public:
-	virtual Int bfmeVtableSlot0();
-	virtual Int bfmeVtableSlot1();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
 	virtual void reset();
 	virtual void startGame(Int gameID);
 	virtual Bool amIHost() const;
 	virtual Int getLocalSlotNum() const;
-	const GameSlot *getConstSlot(Int index) const;
 	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual Bool isSkirmish();
+	virtual Bool isMultiPlayer();
+	virtual Bool isSandbox();
+	virtual Bool isSinglePlayerSkirmish();
+	const GameSlot *getConstSlot(Int index) const;
 	void leaveGame();
 
 protected:
@@ -140,7 +150,8 @@ class GameSpyStagingRoom : public GameInfo
 {
 public:
 	void setPingString(AsciiString pingString);
-	virtual void reset();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
+	virtual void init();
 	virtual Bool amIHost() const;
 	virtual Int getLocalSlotNum() const;
 	virtual void resetAccepted();
@@ -188,7 +199,12 @@ void GameSpyStagingRoom::resetAccepted()
 	amIHost();
 }
 
-void GameSpyStagingRoom::reset()
+GameSpyStagingRoom *GameSpyStagingRoom::asGameSpyStagingRoom()
+{
+	return this;
+}
+
+void GameSpyStagingRoom::init()
 {
 	// ILT 0x00049D14 leads to leaveGame at 0x0061E640, which jumps on to reset.
 	GameInfo::leaveGame();

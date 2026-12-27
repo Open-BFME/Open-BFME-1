@@ -231,17 +231,35 @@ class SkirmishScreenState;
 extern SkirmishScreenState *TheSkirmishScreenState;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
+class LANGameInfo;
+class GameSpyStagingRoom;
+
 class GameInfo
 {
 public:
 	GameInfo();
-	virtual ~GameInfo();
-	virtual Int getLocalSlotNum(void) const;
+	~GameInfo();
+	virtual LANGameInfo *asLANGameInfo();
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom();
+	virtual void reset();
+	virtual void startGame(Int gameID);
+	virtual Bool amIHost() const;
+	virtual Int getLocalSlotNum() const;
+	virtual void resetAccepted();
+	virtual void resetStartSpots();
+	virtual void adjustSlotsForMap();
+	virtual void closeOpenSlots();
+	virtual Bool isSkirmish();
+	virtual Bool isMultiPlayer();
+	virtual Bool isSandbox();
+	virtual Bool isSinglePlayerSkirmish();
 
 	void setSlotPointer(Int index, GameSlot *slot);
 
 protected:
-	unsigned char m_gap04[0x30];
+	unsigned char m_gap04[8];
+	Bool m_inGame;				// this+0x0c
+	unsigned char m_gap0d[0x27];
 	LANAddress m_localAddress;			// this+0x34
 	unsigned char m_gap3c[0x1c];
 };
@@ -251,7 +269,8 @@ class LANGameInfo : public GameInfo
 {
 public:
 	LANGameInfo();
-	virtual ~LANGameInfo();
+	~LANGameInfo();
+	virtual LANGameInfo *asLANGameInfo();
 	virtual Int getLocalSlotNum(void) const;
 	virtual void resetAccepted(void);
 
@@ -263,6 +282,13 @@ public:
 	void setLastHeard(UnsignedInt lastHeard) { m_lastHeard = lastHeard; }	// 0x00684BF0
 	LANGameInfo *getNext(void) { return m_next; }			// 0x00684C00
 	void setNext(LANGameInfo *next) { m_next = next; }		// 0x00684C10
+
+	const LANGameSlot *getConstLANSlot(Int slotNum) const
+	{
+		if (slotNum < 0 || slotNum >= MAX_SLOTS)
+			return 0;
+		return &m_LANSlot[slotNum];
+	}
 
 private:
 	LANGameSlot m_LANSlot[MAX_SLOTS];		// this+0x58, stride 0x68
@@ -432,4 +458,29 @@ Bool LANGameSlot::isLocalPlayer() const
 	localAddress.port = (UnsignedShort)(localAddress.port + 8);
 	return localAddress.ip == m_address.ip &&
 		localAddress.port == m_address.port;
+}
+
+LANGameInfo *LANGameInfo::asLANGameInfo()
+{
+	return this;
+}
+
+// LANGameInfo::getLocalSlotNum, retail 0x0068D440 (67 bytes).
+Int LANGameInfo::getLocalSlotNum(void) const
+{
+	Int result = -1;
+
+	if (m_inGame)
+	{
+		for (Int index = 0; index < MAX_SLOTS; index++)
+		{
+			if (getConstLANSlot(index)->isLocalPlayer())
+			{
+				result = index;
+				break;
+			}
+		}
+	}
+
+	return result;
 }
