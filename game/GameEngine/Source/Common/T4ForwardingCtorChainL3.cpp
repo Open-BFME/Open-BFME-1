@@ -31,11 +31,96 @@
 
 // ------------------------------- the chain below this level, declared only ---
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005e7f00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9970@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E76C0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7fd0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9BC0@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E6200@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E61E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E61F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e80a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005E9DE0@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?createModule@Rva005E6350Template@@QAEPAXPAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005EA020@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E79E0@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e54b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?clone@Rva005EA190@@QBEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?createModule@Rva005E5590Template@@QAEPAXPAX@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E4CB0@@WM@AEXXZ")() throw(...);
+extern "C" void __identifier("?rva005E4C90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e4ca0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+
+#define Rva005E99A0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7f00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m1, T4P0_Rva005E9AE0, "?clone@Rva005E9970@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( m2, T4P0_Rva005E9AE0, "?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z" ) \
+	BFME_TABLE_SLOT( s0, T4A2_0110F9E8, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
+	BFME_TABLE_SLOT( t0, Gen_005e9a20, "?handle@Rva005E76C0@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, Gen_005e9a20, "?Rva005E76A0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, Gen_005e9a20, "?name@Rva005E76B0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, Gen_005e9a20, "?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Rva005E9BF0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e7fd0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m1, T4P0_Rva005E9D00, "?clone@Rva005E9BC0@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( m2, T4P0_Rva005E9D00, "?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z" ) \
+	BFME_TABLE_SLOT( s0, T4A2_0110FA14, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
+	BFME_TABLE_SLOT( t0, T4B005E9C70, "?handle@Rva005E6200@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, T4B005E9C70, "?Rva005E61E0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, T4B005E9C70, "?name@Rva005E61F0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, T4B005E9C70, "?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Rva005E9E10_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9F40, "??_GGen_dtor_005e80a0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m1, T4P0_Rva005E9F40, "?clone@Rva005E9DE0@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( m2, T4P0_Rva005E9F40, "?createModule@Rva005E6350Template@@QAEPAXPAX@Z" ) \
+	BFME_TABLE_SLOT( s0, T4A2_0107375C, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
+
+#define Rva005EA050_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7a00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m1, T4P0_Rva005E9AE0, "?clone@Rva005EA020@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( m2, T4P0_Rva005E9AE0, "?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z" ) \
+	BFME_TABLE_SLOT( s0, T4A2_0110F9E8, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
+	BFME_TABLE_SLOT( t0, T4B005EA0D0, "?handle@Rva005E79E0@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, T4B005EA0D0, "?Rva005E79C0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, T4B005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, T4B005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
+
+#define Rva005EA1C0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9F40, "??_GGen_dtor_005e54b0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m1, T4P0_Rva005E9F40, "?clone@Rva005EA190@@QBEPAV1@XZ" ) \
+	BFME_TABLE_SLOT( m2, T4P0_Rva005E9F40, "?createModule@Rva005E5590Template@@QAEPAXPAX@Z" ) \
+	BFME_TABLE_SLOT( s0, T4A2_0107375C, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
+	BFME_TABLE_SLOT( t0, T4B005EA240, "?handle@Rva005E4CB0@@WM@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, T4B005EA240, "?rva005E4C90@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, T4B005EA240, "?m@Gen_005e4ca0@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, T4B005EA240, "?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z" )
+
 #define T4_SECOND_BASE( VT )                                                  \
-	class T4A2_##VT { public: virtual void s0(); };
+	class T4A2_##VT { public: BFME_TABLE_BASE virtual void s0() = 0; };
 
 #define T4_TWO_VPTR_LEAF( NAME, VT )                                          \
-	class T4P0_##NAME { public: virtual void s0(); };                         \
+	class T4P0_##NAME { public: BFME_TABLE_BASE virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0; };                         \
 	class NAME : public T4P0_##NAME, public T4A2_##VT                         \
 	{                                                                         \
 	public:                                                                   \
@@ -78,7 +163,11 @@ public:
 	{                                                                         \
 	public:                                                                   \
 		T4B##ADDR( const T4B##ADDR &other );                                  \
-		virtual void s0();                                                    \
+		BFME_TABLE_BASE \
+		virtual void t0() = 0; \
+		virtual void t1() = 0; \
+		virtual void t2() = 0; \
+		virtual void t3() = 0;                                                    \
 		void *m_field04;                                                      \
 	};
 
@@ -88,7 +177,11 @@ class T4B005EA0D0
 {
 public:
 	T4B005EA0D0( const T4B005EA0D0 &other );
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void t0() = 0;
+	virtual void t1() = 0;
+	virtual void t2() = 0;
+	virtual void t3() = 0;
 	void *m_field[ 13 ];
 };
 
@@ -96,7 +189,11 @@ class T4B005EA240
 {
 public:
 	T4B005EA240( const T4B005EA240 &other );
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void t0() = 0;
+	virtual void t1() = 0;
+	virtual void t2() = 0;
+	virtual void t3() = 0;
 	void *m_field04;
 	void *m_field08;
 	unsigned char m_field0C;
@@ -106,7 +203,11 @@ class Gen_005e9a20
 {
 public:
 	Gen_005e9a20( const Gen_005e9a20 &other );
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void t0() = 0;
+	virtual void t1() = 0;
+	virtual void t2() = 0;
+	virtual void t3() = 0;
 	int m_field[ 7 ];
 };
 
@@ -143,6 +244,7 @@ T4_TWO_BASE_FORWARD_DECL( 005E9E40, Rva005E9F00, SimpleVecClass< Vector3 > )
 	class Rva##ROW : public BASE                                              \
 	{                                                                         \
 	public:                                                                   \
+		Rva##ROW##_SLOTS                                                  \
 		Rva##ROW( unsigned int a );                                           \
 	};                                                                        \
 	Rva##ROW::Rva##ROW( unsigned int a ) : BASE( a )                          \

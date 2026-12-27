@@ -1,5 +1,15 @@
 // cl: /DNDEBUG /MD /GX /O2 /Ob2
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ecdf0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?slot01@Rva005FC450LifeEventFamily@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FC540@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?Rva005E3140Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E3150Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3160@@WCA@AEXXZ")() throw(...);
+
 class BfmeListCU
 {
 };
@@ -16,7 +26,8 @@ class BfmeHolderCU
 {
 public:
 	BfmeHolderCU( BfmeListCU **list, void *user );
-	virtual void unusedVirtual();
+	BFME_TABLE_BASE
+	virtual void module0() = 0;
 
 private:
 	unsigned int m_storage[ 4 ];
@@ -63,8 +74,9 @@ class LifeEventModuleTemplate;
 class LifeEventCategorySlice
 {
 public:
-	virtual void unusedVirtual();
-	virtual __declspec( nothrow ) ~LifeEventCategorySlice() {}
+	BFME_TABLE_BASE
+	virtual void category0() = 0;
+	__declspec( nothrow ) ~LifeEventCategorySlice() {}
 };
 
 class LifeEventFlagsSlice
@@ -78,8 +90,9 @@ public:
 		*(volatile unsigned char *)( (unsigned char *)this + 4 ) = one;
 		*(volatile unsigned char *)( (unsigned char *)this + 5 ) = one;
 	}
-	virtual void unusedVirtual();
-	virtual __declspec( nothrow ) ~LifeEventFlagsSlice() {}
+	BFME_TABLE_BASE
+	virtual void flags0() = 0;
+	__declspec( nothrow ) ~LifeEventFlagsSlice() {}
 
 private:
 	bool m_flag0;
@@ -97,7 +110,10 @@ class LifeEventModuleInfo : public Snapshot
 public:
 	LifeEventModuleInfo();
 	virtual ~LifeEventModuleInfo();
-	virtual void unusedVirtual();
+	BFME_TABLE_BASE
+	virtual void info1() = 0;
+	virtual void info2() = 0;
+	virtual void info3() = 0;
 
 protected:
 	unsigned int m_eventName;
@@ -119,6 +135,10 @@ class ParticleLifeEventModule
 	  public LifeEventFlagsSlice
 {
 public:
+	BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005eceb0@@UAEPAXI@Z" )
+	virtual void module1() = 0;
+	virtual void module2() = 0;
+	virtual void module3() = 0;
 	__forceinline ParticleLifeEventModule(
 		TrackingPtr<ParticleSystem> &system, const void *source )
 		: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( &system ),
@@ -132,6 +152,13 @@ class Rva005FC920LifeEventModule
 	  public LifeEventModuleInfo
 {
 public:
+	BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005ecdf0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module1, BfmeHolderCU, "?slot01@Rva005FC450LifeEventFamily@@UAEXXZ" )
+	virtual void module2() = 0;
+	BFME_TABLE_SLOT( module3, BfmeHolderCU, "?bfmeSeed@Gen_005FC540@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( info1, LifeEventModuleInfo, "?Rva005E3140Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( info2, LifeEventModuleInfo, "?name@Rva005E3150Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( info3, LifeEventModuleInfo, "?handle@Rva005E3160@@WCA@AEXXZ" )
 	Rva005FC920LifeEventModule( TrackingPtr<ParticleSystem> &system,
 		const LifeEventModuleTemplate *source );
 

@@ -95,6 +95,14 @@ extern "C" void __identifier("??_GGen_dtor_005ebb00@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eb900@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eba00@@UAEPAXI@Z")() throw(...);
 
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GSphereEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GSphericalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GCylindricalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+
 #define BFME_ADJUSTOR_THUNK_TO( NAME, OFFSET, BODY )                               \
 	class NAME##Lead                                                      \
 	{                                                                     \
@@ -305,9 +313,9 @@ BFME_ADJUSTOR_THUNK( Rva005E3200, 32 )
 BFME_ADJUSTOR_THUNK( Rva005E3280, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3290, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E32A0, 12 )
-BFME_ADJUSTOR_THUNK( Rva005E32B0, 12 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E32B0, 12, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E32C0, 12 )
-BFME_ADJUSTOR_THUNK( Rva005E32D0, 12 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E32D0, 12, __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E32E0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E32F0, 8 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3430, 28, __identifier("??_GPointEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z") )
@@ -316,19 +324,19 @@ BFME_ADJUSTOR_THUNK( Rva005E3560, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3570, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3670, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E3680, 28 )
-BFME_ADJUSTOR_THUNK( Rva005E3770, 28 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3770, 28, __identifier("??_GSphereEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3780, 28, __identifier("?bfmeSeed@Gen_005FA8D0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3890, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E38A0, 28 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E39D0, 24, __identifier("?bfmeSeed@Gen_005F9E40@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E39E0, 24 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3AC0, 24, __identifier("?bfmeSeed@Gen_005FA6D0@@QAEXPAVBfmeSeedTarget@@@Z") )
-BFME_ADJUSTOR_THUNK( Rva005E3AD0, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3AD0, 24, __identifier("??_GSphericalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3B50, 24 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3C40, 24, __identifier("?bfmeSeed@Gen_005F8F70@@QAEXPAVBfmeSeedTarget@@@Z") )
-BFME_ADJUSTOR_THUNK( Rva005E3C50, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3C50, 24, __identifier("??_GCylindricalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3D40, 24, __identifier("?bfmeSeed@Gen_005FA160@@QAEXPAVBfmeSeedTarget@@@Z") )
-BFME_ADJUSTOR_THUNK( Rva005E3D50, 24 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E3D50, 24, __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E4CB0, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E4FA0, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E5020, 24 )
@@ -386,7 +394,7 @@ BFME_ADJUSTOR_THUNK( Rva005E7810, 12 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7920, 28, __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7930, 28 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E79E0, 8, __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z") )
-BFME_ADJUSTOR_THUNK( Rva005E7A60, 8 )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7A60, 8, __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TAKING( Rva005E7BF0, 12, BfmeSeedTarget )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7C00, 12, __identifier("??_GGen_dtor_005e7c20@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7CF0, 8 )

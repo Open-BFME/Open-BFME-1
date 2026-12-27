@@ -63,6 +63,107 @@ typedef bool Bool;
 #include "System/subsystem_interface.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/refcount.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_006c05a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva001330C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?rva001354D0@Rva001354D0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@ThingFactory@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva001330D0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoENI@@YG_NPAX@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0078add0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva0078AC00TailPairForwarder@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva00465B70Empty@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@WindowManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoSGA@BfmeThingSGA@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0078ABE0TailPairForwarder@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00782e60@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00782e70@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?rva0078ac80@@YGXPAUCoord2D@@000@Z")() throw(...);
+extern "C" void __identifier("?bfmeFwdWI@@YGHH@Z")() throw(...);
+extern "C" void __identifier("?rva0078adb0@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva008AC6B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GRva008BD7B0SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?init@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?init@ActionManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@ActionManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@ActionManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?UPDATE@SubsystemInterface@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Shutdown@ShdRendererClass@@SAXXZ")() throw(...);
+extern "C" void __identifier("?Rva003220F0NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z")() throw(...);
+extern "C" void __identifier("?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z")() throw(...);
+extern "C" void __identifier("?evaluateTeamIsContained@ScriptConditions@@MAE_NPAVParameter@@_N@Z")() throw(...);
+extern "C" void __identifier("?bfmeCheckERM@@YGDPAX@Z")() throw(...);
+
+#define Rva006C0570_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva006C0570, "??_GGen_dtor_006c05a0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva006C0570, "?Rva001330C0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle2, Rva006C0570, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" ) \
+	BFME_TABLE_SLOT( handle3, Rva006C0570, "?rva001354D0@Rva001354D0Owner@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( handle4, Rva006C0570, "?reset@ThingFactory@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( handle5, Rva006C0570, "?Rva001330D0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle6, Rva006C0570, "?bfmeGoENI@@YG_NPAX@Z" ) \
+	BFME_TABLE_SLOT( handle7, Rva006C0570, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( handle8, Rva006C0570, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
+
+#define Rva0078ABB0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva0078ABB0, "??_GGen_dtor_0078add0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva0078ABB0, "?invoke@Rva0078AC00TailPairForwarder@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( handle2, Rva0078ABB0, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" ) \
+	BFME_TABLE_SLOT( handle3, Rva0078ABB0, "?postProcessLoad@SubsystemInterface@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( handle4, Rva0078ABB0, "?Rva00465B70Empty@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle5, Rva0078ABB0, "?update@WindowManager@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( handle6, Rva0078ABB0, "?rva00067940@SubsystemInterface@@UAE_NH@Z" ) \
+	BFME_TABLE_SLOT( handle7, Rva0078ABB0, "?bfmeGoSGA@BfmeThingSGA@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( handle8, Rva0078ABB0, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" ) \
+	BFME_TABLE_SLOT( handle9, Rva0078ABB0, "?invoke@Rva0078ABE0TailPairForwarder@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( handle10, Rva0078ABB0, "?m@Gen_00782e60@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( handle11, Rva0078ABB0, "?m@Gen_00782e70@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( handle12, Rva0078ABB0, "?rva0078ac80@@YGXPAUCoord2D@@000@Z" ) \
+	BFME_TABLE_SLOT( handle13, Rva0078ABB0, "?bfmeFwdWI@@YGHH@Z" ) \
+	BFME_TABLE_SLOT( handle14, Rva0078ABB0, "?rva0078adb0@@YGXH@Z" ) \
+	BFME_TABLE_SLOT( handle15, Rva0078ABB0, "?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z" )
+
+#define Rva008BD2B0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva008BD2B0, "?invoke@Rva008AC6B0@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( handle1, Rva008BD2B0, "??_GRva008BD7B0SizedDeleting@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle2, Rva008BD2B0, "?go@Rva008A2C60@@QAEXXZ" )
+
+#define Rva0006B0D0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( init, Rva0006B0D0, "?init@Rva0006B140TailDtor@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( reset, Rva0006B0D0, "?reset@Rva0006B140TailDtor@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( update, Rva0006B0D0, "?update@Rva0006B140TailDtor@@UAEXXZ" )
+
+#define Rva000C3FF0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( init, Rva000C3FF0, "?init@ActionManager@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( reset, Rva000C3FF0, "?reset@ActionManager@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( update, Rva000C3FF0, "?update@ActionManager@@UAEXXZ" )
+
+#define Rva00324490_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( init, Rva00324490, "?UPDATE@SubsystemInterface@@QAEXXZ" ) \
+	BFME_TABLE_SLOT( reset, Rva00324490, "?Shutdown@ShdRendererClass@@SAXXZ" ) \
+	BFME_TABLE_SLOT( update, Rva00324490, "?Rva003220F0NoOp@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle, Rva00324490, "?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva00324490, "?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z" ) \
+	BFME_TABLE_SLOT( handle2, Rva00324490, "?evaluateTeamIsContained@ScriptConditions@@MAE_NPAVParameter@@_N@Z" ) \
+	BFME_TABLE_SLOT( handle3, Rva00324490, "?bfmeCheckERM@@YGDPAX@Z" )
+
 
 #define BFME_VPTR_BASE( NAME )                                            \
 	class NAME                                                            \
@@ -78,6 +179,18 @@ typedef bool Bool;
 	public:                                                               \
 		NAME();                                                           \
 		virtual void handle();                                            \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+	}
+
+// VPTR_DERIVED_TABLE: the same constructor, with the slots of retail's own table.
+#define BFME_VPTR_DERIVED_TABLE( NAME, BASE )                                   \
+	class NAME : public BASE                                              \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		NAME##_SLOTS \
 	};                                                                    \
 	NAME::NAME()                                                          \
 	{                                                                     \
@@ -157,6 +270,17 @@ BFME_VPTR_BASE( GenBase009CA9E0 )
 	{                                                                     \
 	}
 
+#define BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( NAME )                                 \
+	class NAME : public SubsystemInterface                                 \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		NAME##_SLOTS \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+	}
+
 // ??0GenBase00944940@@QAE@XZ -- the base of the four Rva* below.  Its own vftable
 // (0x011135AC) starts with the same RefCountClass::Delete_This thunk, so it adds
 // no virtual of its own either; the ctor name stays the pinned stand-in because
@@ -167,12 +291,12 @@ public:
 	GenBase00944940();
 };
 
-BFME_VPTR_DERIVED_SUBSYSTEM( Rva0006B0D0 )
-BFME_VPTR_DERIVED_SUBSYSTEM( Rva000C3FF0 )
+BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( Rva0006B0D0 )
+BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( Rva000C3FF0 )
 BFME_VPTR_DERIVED( Rva002DCE70, GenBase002DF2B0 )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva002ED840 )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva00322090 )
-BFME_VPTR_DERIVED_SUBSYSTEM( Rva00324490 )
+BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( Rva00324490 )
 BFME_VPTR_DERIVED( Rva003BB2E0, GenBase003BB1E0 )
 BFME_VPTR_DERIVED( Rva003BB310, GenBase003BB1E0 )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva0048CD10 )
@@ -180,14 +304,14 @@ BFME_VPTR_DERIVED( Rva005166B0, GenBase00479230 )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva0063FCF0 )
 BFME_VPTR_DERIVED( Rva006709F0, GenBase004B2C80 )
 BFME_VPTR_DERIVED( Rva00670A10, GenBase004B2C80 )
-BFME_VPTR_DERIVED( Rva006C0570, GenBase00138960 )
+BFME_VPTR_DERIVED_TABLE( Rva006C0570, GenBase00138960 )
 BFME_VPTR_DERIVED_INHERITED( Rva006FCAD0, GenBase00944940 )
 BFME_VPTR_DERIVED_INHERITED( Rva00711B00, GenBase00944940 )
 BFME_VPTR_DERIVED_INHERITED( Rva00789650, GenBase00944940 )
-BFME_VPTR_DERIVED( Rva0078ABB0, GenBase0046E5E0 )
+BFME_VPTR_DERIVED_TABLE( Rva0078ABB0, GenBase0046E5E0 )
 BFME_VPTR_DERIVED_INHERITED( Rva0079D030, GenBase00944940 )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva0081C500 )
-BFME_VPTR_DERIVED( Rva008BD2B0, GenBase008AD3F0 )
+BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )
 BFME_VPTR_DERIVED( Rva00972880, GenBase009EB7D0 )
 BFME_VPTR_DERIVED( Rva009CC350, GenBase009CA9E0 )

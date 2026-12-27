@@ -66,13 +66,69 @@
 // 109 bytes, vtable 0x00D1126C) so the call resolves against the matched
 // constructor rather than an address-derived placeholder.  Declaration only:
 // retail's `call` proves it is defined in another translation unit.
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005ec290@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ecbe0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec990@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec9c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
+
+#define T4Derived_005EEA10_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec290@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005FC870_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ece80@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005FEA00_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005FFB60_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec990@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005FFD60_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec9c0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005F2C60_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005eb800@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define T4Derived_005FC8C0_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005eceb0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
 class BfmeListCU;
 
 class BfmeHolderCU
 {
 public:
 	BfmeHolderCU( BfmeListCU **list, void *b );
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void m0() = 0;
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void m3() = 0;
 	int m_pad[ 4 ];
 };
 
@@ -93,7 +149,7 @@ public:
 // A secondary base is a bare vptr.  Named after the vftable address retail
 // stores through it.
 #define T4_SECOND_BASE( VT )                                                  \
-	class T4A2_##VT { public: virtual void s0(); };
+	class T4A2_##VT { public: BFME_TABLE_BASE virtual void s0() = 0; };
 
 // The fourth base of 0x005FC8C0: no vptr, two bytes set true by its own
 // inlined constructor.
@@ -111,6 +167,7 @@ public:
 		: public T1A1_005DD290, public T4A2_##VT1, public T4A2_##VT2           \
 	{                                                                         \
 	public:                                                                   \
+		T4Derived_##ROW##_SLOTS                                           \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \
@@ -124,6 +181,7 @@ public:
 		: public T1A1_005DD290, public T4A2_##VT1                              \
 	{                                                                         \
 	public:                                                                   \
+		T4Derived_##ROW##_SLOTS                                           \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \
@@ -138,6 +196,7 @@ public:
 		  public T4A4_Flags2                                                  \
 	{                                                                         \
 	public:                                                                   \
+		T4Derived_##ROW##_SLOTS                                           \
 		T4Derived_##ROW( void *a, void *b );                                  \
 	};                                                                        \
 	T4Derived_##ROW::T4Derived_##ROW( void *a, void *b )                      \

@@ -18,6 +18,62 @@
 // of its constructor; the virtual member is declared and never defined, which
 // is all the vftable emission needs.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GRva0035FF30Deleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeDelTXB@BfmeThingTXB@@QAEPAXE@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003bc2e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?d_003bbe30@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003BBE40Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva003BB9A0@@QAEXPAVGenXferInterface@@@Z")() throw(...);
+extern "C" void __identifier("?emit@Rva003BB970Input@@QAEEXZ")() throw(...);
+extern "C" void __identifier("?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z")() throw(...);
+extern "C" void __identifier("?rva_1141d0_constant_four@@YAIXZ")() throw(...);
+extern "C" void __identifier("?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042e440@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?dispatch@MessageDispatch005B22B0@@QAEHPBUMessage005B22B0@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042e490@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeKindCheck@@YGHPAVBfmeThingGQ@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042e4e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
+
+#define Rva0035FF10_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva0035FF10, "??_GRva0035FF30Deleting@@UAEPAXI@Z" )
+
+#define Rva009C85B0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva009C85B0, "?bfmeDelTXB@BfmeThingTXB@@QAEPAXE@Z" )
+
+#define Rva003BD6F0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva003BD6F0, "??_GGen_dtor_003bc2e0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( slot1, Rva003BD6F0, "?d_003bbe30@@YAXXZ" ) \
+	BFME_TABLE_SLOT( slot2, Rva003BD6F0, "?name@Rva003BBE40Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( slot3, Rva003BD6F0, "?xfer@Rva003BB9A0@@QAEXPAVGenXferInterface@@@Z" ) \
+	BFME_TABLE_SLOT( slot4, Rva003BD6F0, "?emit@Rva003BB970Input@@QAEEXZ" ) \
+	BFME_TABLE_SLOT( slot5, Rva003BD6F0, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" ) \
+	BFME_TABLE_SLOT( slot6, Rva003BD6F0, "?rva_1141d0_constant_four@@YAIXZ" )
+
+#define Rva0042E430_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva0042E430, "?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z" ) \
+	BFME_TABLE_SLOT( slot1, Rva0042E430, "??_GGen_dtor_0042e440@@UAEPAXI@Z" )
+
+#define Rva0042E480_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva0042E480, "?dispatch@MessageDispatch005B22B0@@QAEHPBUMessage005B22B0@@@Z" ) \
+	BFME_TABLE_SLOT( slot1, Rva0042E480, "??_GGen_dtor_0042e490@@UAEPAXI@Z" )
+
+#define Rva0042E4D0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva0042E4D0, "?bfmeKindCheck@@YGHPAVBfmeThingGQ@@@Z" ) \
+	BFME_TABLE_SLOT( slot1, Rva0042E4D0, "??_GGen_dtor_0042e4e0@@UAEPAXI@Z" )
+
+#define Rva0047CF90_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva0047CF90, "??_GRva0047CFA0Deleting@@UAEPAXI@Z" )
+
 #define BFME_VFPTR_CTOR( NAME )                                           \
 	class NAME                                                             \
 	{                                                                      \
@@ -29,11 +85,23 @@
 	{                                                                      \
 	}
 
-BFME_VFPTR_CTOR( Rva0035FF10 )
+// VFPTR_TABLE_CTOR: the same constructor, with the slots of retail's own table.
+#define BFME_VFPTR_TABLE_CTOR( NAME )                                           \
+	class NAME                                                             \
+	{                                                                      \
+	public:                                                                \
+		NAME();                                                             \
+		NAME##_SLOTS \
+	};                                                                     \
+	NAME::NAME()                                                           \
+	{                                                                      \
+	}
+
+BFME_VFPTR_TABLE_CTOR( Rva0035FF10 )
 BFME_VFPTR_CTOR( Rva007E4960 )
 BFME_VFPTR_CTOR( Rva007F02F0 )
 BFME_VFPTR_CTOR( Rva00848AB0 )
-BFME_VFPTR_CTOR( Rva009C85B0 )
+BFME_VFPTR_TABLE_CTOR( Rva009C85B0 )
 BFME_VFPTR_CTOR( Rva009CDE10 )
 BFME_VFPTR_CTOR( Rva0005BB20 )
 BFME_VFPTR_CTOR( Rva0006E0C0 )
@@ -114,16 +182,16 @@ BFME_VFPTR_CTOR( Rva002D9A90 )
 BFME_VFPTR_CTOR( Rva003BC8B0 )
 BFME_VFPTR_CTOR( Rva003BCEF0 )
 BFME_VFPTR_CTOR( Rva003BD6C0 )
-BFME_VFPTR_CTOR( Rva003BD6F0 )
+BFME_VFPTR_TABLE_CTOR( Rva003BD6F0 )
 BFME_VFPTR_CTOR( Rva003D5530 )
 BFME_VFPTR_CTOR( Rva00409000 )
 BFME_VFPTR_CTOR( Rva0042E350 )
-BFME_VFPTR_CTOR( Rva0042E430 )
-BFME_VFPTR_CTOR( Rva0042E480 )
-BFME_VFPTR_CTOR( Rva0042E4D0 )
+BFME_VFPTR_TABLE_CTOR( Rva0042E430 )
+BFME_VFPTR_TABLE_CTOR( Rva0042E480 )
+BFME_VFPTR_TABLE_CTOR( Rva0042E4D0 )
 BFME_VFPTR_CTOR( Rva0043BCE0 )
 BFME_VFPTR_CTOR( Rva00470820 )
-BFME_VFPTR_CTOR( Rva0047CF90 )
+BFME_VFPTR_TABLE_CTOR( Rva0047CF90 )
 BFME_VFPTR_CTOR( Rva00495290 )
 BFME_VFPTR_CTOR( Rva004C1200 )
 BFME_VFPTR_CTOR( Rva005165D0 )

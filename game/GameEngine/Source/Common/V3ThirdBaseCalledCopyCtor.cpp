@@ -51,6 +51,8 @@
 // from the target, leaving 101 of the 125 bytes concrete.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
 
 // ---- the first base, landed in V3HeadNodeCopyCtors.cpp; declared only -------
 
@@ -65,7 +67,8 @@ public:
 class V3Vt0110F97C
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class Rva005EB7B0 : public V3Head14, public V3Vt0110F97C

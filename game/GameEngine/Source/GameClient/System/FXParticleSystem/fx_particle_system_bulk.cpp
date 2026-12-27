@@ -21,6 +21,19 @@ extern template FXParticleSystem::CategoryModuleClass<7> *
     FXParticleSystem::CategoryModuleClassBase<7>::s_defaultModule;
 #include <memory.h>
 #include <memory>
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@2@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E32D0@@WM@AEXXZ")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@LifeEventModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@LifeEventModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@LifeEventModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@2@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E32B0@@WM@AEXXZ")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@TerrainCollisionModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@TerrainCollisionModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@TerrainCollisionModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+
 
 // Category 5's destructor (retail 0x005BFB80) is owned by
 // CategoryModuleTemplate04DestructorThunk.cpp.
@@ -1719,11 +1732,16 @@ public:
     PLEMT_Base();
     virtual ~PLEMT_Base();
 };
-class __declspec(novtable) PLEMT_IfaceA { public: virtual void slot(); private: unsigned int m_pad; };
-class __declspec(novtable) PLEMT_IfaceB { public: virtual void slot(); };
+class __declspec(novtable) PLEMT_IfaceA { public: BFME_TABLE_BASE virtual void class0() = 0; private: unsigned int m_pad; };
+class __declspec(novtable) PLEMT_IfaceB { public: BFME_TABLE_BASE virtual void info0() = 0; virtual void info1() = 0; virtual void info2() = 0; virtual void info3() = 0; };
 class ParticleLifeEventModuleTemplate : public PLEMT_Base, public PLEMT_IfaceA, public PLEMT_IfaceB
 {
 public:
+    BFME_TABLE_SLOT( class0, PLEMT_IfaceA, "?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@2@XZ" )
+    BFME_TABLE_SLOT( info0, PLEMT_IfaceB, "?handle@Rva005E32D0@@WM@AEXXZ" )
+    BFME_TABLE_SLOT( info1, PLEMT_IfaceB, "?LoadPostProcess@LifeEventModuleInfo@FXParticleSystem@@UAEXXZ" )
+    BFME_TABLE_SLOT( info2, PLEMT_IfaceB, "?GetSnapshotName@LifeEventModuleInfo@FXParticleSystem@@UAEPBDXZ" )
+    BFME_TABLE_SLOT( info3, PLEMT_IfaceB, "?DoXfer@LifeEventModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
     ParticleLifeEventModuleTemplate() {}
 
 private:
@@ -2219,7 +2237,8 @@ private:
 
 class __declspec(novtable) TerrainCollisionTemplateIfaceA {
 public:
-    virtual void slot();
+    BFME_TABLE_BASE
+    virtual void class0() = 0;
 
 private:
     unsigned int m_pad;
@@ -2227,12 +2246,22 @@ private:
 
 class __declspec(novtable) TerrainCollisionTemplateIfaceB {
 public:
-    virtual void slot();
+    BFME_TABLE_BASE
+    virtual void info0() = 0;
+    virtual void info1() = 0;
+    virtual void info2() = 0;
+    virtual void info3() = 0;
 };
 
 class ParticleTerrainCollisionModuleTemplate : public TerrainCollisionModuleTemplate,
                                                public TerrainCollisionTemplateIfaceA,
                                                public TerrainCollisionTemplateIfaceB {
+public:
+	BFME_TABLE_SLOT( class0, TerrainCollisionTemplateIfaceA, "?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@2@XZ" )
+	BFME_TABLE_SLOT( info0, TerrainCollisionTemplateIfaceB, "?handle@Rva005E32B0@@WM@AEXXZ" )
+	BFME_TABLE_SLOT( info1, TerrainCollisionTemplateIfaceB, "?LoadPostProcess@TerrainCollisionModuleInfo@FXParticleSystem@@UAEXXZ" )
+	BFME_TABLE_SLOT( info2, TerrainCollisionTemplateIfaceB, "?GetSnapshotName@TerrainCollisionModuleInfo@FXParticleSystem@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( info3, TerrainCollisionTemplateIfaceB, "?DoXfer@TerrainCollisionModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 private:
     unsigned char m_pad[0x18];
 };

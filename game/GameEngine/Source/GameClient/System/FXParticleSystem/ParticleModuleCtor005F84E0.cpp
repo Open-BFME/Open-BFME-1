@@ -17,11 +17,35 @@
 // IDENTITY IS NOT RECOVERED.  The name is address-derived and the vftable
 // dwords are DIR32 operands copied from retail.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_EStreakDrawModuleInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@StreakDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@StreakDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@StreakDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb900@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva005E2570Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z")() throw(...);
+extern "C" void __identifier("?render@Rva005F8010@@QAEHAAVRenderInfoClass@@PBUBounds005F8010@@PAH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEIBe@BfmeThingEIB@@QAEPAVBfmeOtherEIB@@PAV2@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005F7F30@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005EB8F0@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005F7ED0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E2580Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E2590@@WBI@AEXXZ")() throw(...);
+
 class T1A1_005DD290
 {
 public:
 	T1A1_005DD290( void *first, void *second );
-	virtual void primarySlot();
+	BFME_TABLE_BASE
+	virtual void module0() = 0;
+	virtual void module1() = 0;
+	virtual void module2() = 0;
+	virtual void module3() = 0;
+	virtual void module4() = 0;
+	virtual void module5() = 0;
+	virtual void module6() = 0;
 	virtual ~T1A1_005DD290();
 
 private:
@@ -31,7 +55,8 @@ private:
 class ParticleModuleInterface005F2CA0
 {
 public:
-	virtual void interfaceSlot();
+	BFME_TABLE_BASE
+	virtual void category0() = 0;
 };
 
 class ParticleModule005F2CA0
@@ -40,13 +65,16 @@ class ParticleModule005F2CA0
 {
 public:
 	ParticleModule005F2CA0( void *first, void *second );
-	virtual void moduleSlot();
 };
 
 class T1P2_005F84E0
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( info0, T1P2_005F84E0, "??_EStreakDrawModuleInfo@FXParticleSystem@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( info1, T1P2_005F84E0, "?LoadPostProcess@StreakDrawModuleInfo@FXParticleSystem@@UAEXXZ" )
+	BFME_TABLE_SLOT( info2, T1P2_005F84E0, "?GetSnapshotName@StreakDrawModuleInfo@FXParticleSystem@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( info3, T1P2_005F84E0, "?DoXfer@StreakDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 };
 
 class T1Base_005F84E0
@@ -54,8 +82,18 @@ class T1Base_005F84E0
 	  public T1P2_005F84E0
 {
 public:
+	BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005eb900@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module1, T1A1_005DD290, "?Rva005E2570Noop@@YAXXZ" )
+	virtual void module2() = 0;
+	BFME_TABLE_SLOT( module3, T1A1_005DD290, "?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z" )
+	BFME_TABLE_SLOT( module4, T1A1_005DD290, "?render@Rva005F8010@@QAEHAAVRenderInfoClass@@PBUBounds005F8010@@PAH@Z" )
+	BFME_TABLE_SLOT( module5, T1A1_005DD290, "?bfmeGoEIBe@BfmeThingEIB@@QAEPAVBfmeOtherEIB@@PAV2@@Z" )
+	BFME_TABLE_SLOT( module6, T1A1_005DD290, "?get@Rva005F7F30@@QAEHXZ" )
+	BFME_TABLE_SLOT( info0, T1P2_005F84E0, "?handle@Rva005EB8F0@@WBI@AEXXZ" )
+	BFME_TABLE_SLOT( info1, T1P2_005F84E0, "?Rva005F7ED0@@YAXXZ" )
+	BFME_TABLE_SLOT( info2, T1P2_005F84E0, "?name@Rva005E2580Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( info3, T1P2_005F84E0, "?handle@Rva005E2590@@WBI@AEXXZ" )
 	T1Base_005F84E0( void *a, void *b );
-	virtual void derivedSlot();
 };
 
 // ??0T1Base_005F84E0@@QAE@PAX0@Z

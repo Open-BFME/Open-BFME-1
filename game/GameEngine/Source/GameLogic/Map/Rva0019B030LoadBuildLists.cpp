@@ -21,6 +21,11 @@
 // on the Others stream is what puts it below the Camps stream in the frame.
 
 #include "AsciiString.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00192270@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00192120FunctorInvoker@@QAEXXZ")() throw(...);
+
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.
@@ -142,6 +147,7 @@ extern "C" void __identifier("?bfmeSetStatusTrue@Object@@QAEXV?$BitFlags@$0CN@@@
 // registerParser call are untouched, preserving layout and bytes.
 class BfmeParserBindingBaseVE {
 public:
+  BFME_TABLE_BASE
   BfmeParserBindingBaseVE(DataChunkInput *table, const AsciiString &name, const AsciiString &parent) {
     table_ = table;
     parser_ = table->registerParser(name, parent, (CallbackBase0019B030)bfmeChunkParserVE, this);
@@ -166,8 +172,8 @@ public:
     owner_ = owner;
     callback_ = callback;
   }
-  virtual void bfmeSlot0(void);
-  virtual void bfmeSlot1(void);
+  BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "??_GGen_dtor_00192270@@UAEPAXI@Z" )
+  BFME_TABLE_SLOT( bfmeSlot1, BfmeParserBindingBaseVE, "?invoke@Rva00192120FunctorInvoker@@QAEXXZ" )
 };
 
 void BfmeTableERJ::rva0019B030(void) {

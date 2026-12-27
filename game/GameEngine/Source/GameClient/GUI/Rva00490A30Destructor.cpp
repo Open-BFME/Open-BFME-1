@@ -10,7 +10,7 @@ class Rva00490350Base
 {
 public:
 	virtual ~Rva00490350Base();
-	virtual void slot1();
+	virtual void slot1() = 0;
 protected:
 	void *m_link;
 	int m_unused;

@@ -46,6 +46,20 @@
 // spelled `float`.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00113ef0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva00113B80Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00113b90@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00113b40@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva00113B50Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva00113B60@W3DLightDraw@@UAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ea150@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+
 
 // ---------------------------------------------------------------------------
 // 0x005FF910 -- the default constructor of Gen_005e9a20.  The class is spelled
@@ -98,7 +112,11 @@ class T4B005EA0D0 : public T4Scale005EA0D0
 public:
 	T4B005EA0D0();
 	T4B005EA0D0( const T4B005EA0D0 &other );
-	virtual void s0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( t0, T4B005EA0D0, "??_GGen_dtor_005ea150@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( t1, T4B005EA0D0, "?Rva005E79C0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( t2, T4B005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" )
+	BFME_TABLE_SLOT( t3, T4B005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 	Int m_field10;
 	Int m_field14;
@@ -133,7 +151,15 @@ class T4Ctor00604E90
 {
 public:
 	T4Ctor00604E90( const T4Ctor00604E90 &other );
-	virtual void s0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( t0, T4Ctor00604E90, "??_GGen_dtor_00113ef0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( t1, T4Ctor00604E90, "?Rva00113B80Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( t2, T4Ctor00604E90, "?m@Gen_00113b90@@QAEIXZ" )
+	BFME_TABLE_SLOT( t3, T4Ctor00604E90, "?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
+	virtual void t4() = 0;
+	BFME_TABLE_SLOT( t5, T4Ctor00604E90, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( t6, T4Ctor00604E90, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( t7, T4Ctor00604E90, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
 	void *m_field04;
 };
 

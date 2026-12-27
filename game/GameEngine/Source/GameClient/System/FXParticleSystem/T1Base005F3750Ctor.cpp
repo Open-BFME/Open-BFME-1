@@ -12,6 +12,15 @@
 #include <set>
 
 #include "ascii_string.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005eb780@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva005E24F0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva005F30F0Caller@@QAEXPAVRva005F30F0Target@@@Z")() throw(...);
+extern "C" void __identifier("?method@Rva005F31A0@@QAEHAAVRenderInfoClass@@PBVAABoxClass@@PAH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEIBb@BfmeThingEIB@@QAEPAVBfmeOtherEIB@@PAV2@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005F30D0@@QAEHXZ")() throw(...);
+
 
 class Xfer;
 
@@ -30,7 +39,14 @@ public:
 class T1A1_005DD290 {
 public:
     T1A1_005DD290(void *first, void *second);
-    virtual void primarySlot();
+    BFME_TABLE_BASE
+    virtual void module0() = 0;
+    virtual void module1() = 0;
+    virtual void module2() = 0;
+    virtual void module3() = 0;
+    virtual void module4() = 0;
+    virtual void module5() = 0;
+    virtual void module6() = 0;
     virtual ~T1A1_005DD290();
 
     unsigned int m_storage[4];
@@ -38,7 +54,8 @@ public:
 
 class ParticleModuleInterface005F2CA0 {
 public:
-    virtual void interfaceSlot();
+    BFME_TABLE_BASE
+    virtual void category0() = 0;
 };
 
 class ParticleModule005F2CA0
@@ -46,7 +63,6 @@ class ParticleModule005F2CA0
       public ParticleModuleInterface005F2CA0 {
 public:
     ParticleModule005F2CA0(void *first, void *second);
-    virtual void moduleSlot();
 };
 
 struct Rva001408C0Target;
@@ -84,6 +100,13 @@ class T1Base_005F3750
     : public ::ParticleModule005F2CA0,
       public FXParticleSystem::DefaultDrawModuleInfo {
 public:
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005eb780@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module1, T1A1_005DD290, "?Rva005E24F0Noop@@YAXXZ" )
+    virtual void module2() = 0;
+    BFME_TABLE_SLOT( module3, T1A1_005DD290, "?invoke@Rva005F30F0Caller@@QAEXPAVRva005F30F0Target@@@Z" )
+    BFME_TABLE_SLOT( module4, T1A1_005DD290, "?method@Rva005F31A0@@QAEHAAVRenderInfoClass@@PBVAABoxClass@@PAH@Z" )
+    BFME_TABLE_SLOT( module5, T1A1_005DD290, "?bfmeGoEIBb@BfmeThingEIB@@QAEPAVBfmeOtherEIB@@PAV2@@Z" )
+    BFME_TABLE_SLOT( module6, T1A1_005DD290, "?get@Rva005F30D0@@QAEHXZ" )
     T1Base_005F3750(void *first, void *second);
     virtual ~T1Base_005F3750();
 };

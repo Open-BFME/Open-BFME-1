@@ -7,6 +7,11 @@
 // defined locally so `new Wrapper(slot)` inlines; poster is the ILT at
 // 0x0000FC72 (body 0x0007BA90). Slot immediates are the ILTs, not the bodies.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GLoadGameFadeWrapper@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva003BE920Object@@QAEXHH@Z")() throw(...);
+
 struct LoadGameFadeSlot
 {
 	LoadGameFadeSlot(void *fn) : m_fn(fn) {}
@@ -18,7 +23,9 @@ class LoadGameFadeWrapperHead
 {
 public:
 	LoadGameFadeWrapperHead() throw() : m_refCount(0) {}
-	virtual void loadGameFadeWrapperAnchor();
+	BFME_TABLE_BASE
+	virtual void functor0() = 0;
+	virtual void functor1() = 0;
 
 	unsigned int m_refCount;
 };
@@ -26,6 +33,8 @@ public:
 class LoadGameFadeWrapper : public LoadGameFadeWrapperHead
 {
 public:
+	BFME_TABLE_SLOT( functor0, LoadGameFadeWrapperHead, "??_GLoadGameFadeWrapper@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functor1, LoadGameFadeWrapperHead, "?forward@Rva003BE920Object@@QAEXHH@Z" )
 	__forceinline LoadGameFadeWrapper(const LoadGameFadeSlot &slot) throw()
 		: m_slot(slot) {}
 

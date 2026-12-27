@@ -23,6 +23,11 @@
 //    local, matching retail's register rotation.
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 #include "../../../GameEngine/Include/Common/ScalarTypes.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?invoke@Rva008AC6B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
+
 
 extern "C" int memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)
@@ -98,6 +103,7 @@ struct Alloc008BE760
 class Rva008BE760Record : public Alloc008BE760
 {
 public:
+	BFME_TABLE_BASE
 	virtual void slot0();
 	int m_04;
 	int m_08;
@@ -123,7 +129,8 @@ class Rva008BD2B0 : public Gen_008AC620
 {
 public:
 	Rva008BD2B0() {}
-	virtual void handle();
+	BFME_TABLE_SLOT( slot0, Rva008BE760Record, "?invoke@Rva008AC6B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( handle, Rva008BE760Record, "?go@Rva008A2C60@@QAEXXZ" )
 };
 
 class BfmeDerived1283 : public Rva008BE760Record

@@ -27,6 +27,55 @@
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.
 
 // polymorphic: vptr at offset 0 written first, then one member
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_003bc060@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva003BBC00Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003BBC10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeRunCZ@BfmeHostCZ@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z")() throw(...);
+extern "C" void __identifier("?parseNoLogOrCrash@@YAHQAPADH@Z")() throw(...);
+extern "C" void __identifier("??_GDelayedWorldTextEventModule@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?dup_003bc150@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003BC160Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva003BB930@@QAEXPAVGenXferInterface@@@Z")() throw(...);
+extern "C" void __identifier("?rva003BC1E0@DelayedWorldTextEventModule@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?rva_114780_constant_two@@YAIXZ")() throw(...);
+extern "C" void __identifier("?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042ec80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
+
+#define Rva003BD6D0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva003BD6D0, "??_GGen_dtor_003bc060@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva003BD6D0, "?Rva003BBC00Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle2, Rva003BD6D0, "?name@Rva003BBC10Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( handle3, Rva003BD6D0, "?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z" ) \
+	BFME_TABLE_SLOT( handle4, Rva003BD6D0, "?bfmeRunCZ@BfmeHostCZ@@QAEDXZ" ) \
+	BFME_TABLE_SLOT( handle5, Rva003BD6D0, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" ) \
+	BFME_TABLE_SLOT( handle6, Rva003BD6D0, "?parseNoLogOrCrash@@YAHQAPADH@Z" )
+
+#define Rva003BEA00_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva003BEA00, "??_GDelayedWorldTextEventModule@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva003BEA00, "?dup_003bc150@@YAXXZ" ) \
+	BFME_TABLE_SLOT( handle2, Rva003BEA00, "?name@Rva003BC160Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( handle3, Rva003BEA00, "?xfer@Rva003BB930@@QAEXPAVGenXferInterface@@@Z" ) \
+	BFME_TABLE_SLOT( handle4, Rva003BEA00, "?rva003BC1E0@DelayedWorldTextEventModule@@UAE_NXZ" ) \
+	BFME_TABLE_SLOT( handle5, Rva003BEA00, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" ) \
+	BFME_TABLE_SLOT( handle6, Rva003BEA00, "?rva_114780_constant_two@@YAIXZ" )
+
+#define Rva0042EC60_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva0042EC60, "?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva0042EC60, "??_GGen_dtor_0042ec80@@UAEPAXI@Z" )
+
+#define Rva0042ECB0_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva0042ECB0, "?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z" ) \
+	BFME_TABLE_SLOT( handle1, Rva0042ECB0, "??_GGen_dtor_0042ecd0@@UAEPAXI@Z" )
+
 #define BFME_VPTR_MEMBER_CTOR( NAME, TYPE, VALUE )                        \
 	class NAME                                                            \
 	{                                                                     \
@@ -40,12 +89,41 @@
 		m_value = VALUE;                                                  \
 	}
 
+// VPTR_MEMBER_TABLE_CTOR: the same constructor, with the slots of retail's own table.
+#define BFME_VPTR_MEMBER_TABLE_CTOR( NAME, TYPE, VALUE )                        \
+	class NAME                                                            \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		NAME##_SLOTS \
+		TYPE m_value;                                                     \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+		m_value = VALUE;                                                  \
+	}
+
 #define BFME_VPTR_GAP_MEMBER_CTOR( NAME, TYPE, PAD, VALUE )               \
 	class NAME                                                            \
 	{                                                                     \
 	public:                                                               \
 		NAME();                                                           \
 		virtual void handle();                                            \
+		char m_gap[ PAD ];                                                \
+		TYPE m_value;                                                     \
+	};                                                                    \
+	NAME::NAME()                                                          \
+	{                                                                     \
+		m_value = VALUE;                                                  \
+	}
+
+// VPTR_GAP_MEMBER_TABLE_CTOR: the same constructor, with the slots of retail's own table.
+#define BFME_VPTR_GAP_MEMBER_TABLE_CTOR( NAME, TYPE, PAD, VALUE )               \
+	class NAME                                                            \
+	{                                                                     \
+	public:                                                               \
+		NAME();                                                           \
+		NAME##_SLOTS \
 		char m_gap[ PAD ];                                                \
 		TYPE m_value;                                                     \
 	};                                                                    \
@@ -111,10 +189,10 @@ BFME_VPTR_GAP_MEMBER_CTOR( Rva001246D0, int, 4, 1 )
 BFME_LEADING_FIRST_CTOR( Rva002320A0, int, 0, int, -1 )
 BFME_VPTR_MEMBER_CTOR( Rva00336720, int, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva003B7B60, int, 0 )
-BFME_VPTR_GAP_MEMBER_CTOR( Rva003BD6D0, int, 8, 0 )
-BFME_VPTR_GAP_MEMBER_CTOR( Rva003BEA00, int, 8, 0 )
-BFME_VPTR_MEMBER_CTOR( Rva0042EC60, int, 1 )
-BFME_VPTR_MEMBER_CTOR( Rva0042ECB0, int, 0 )
+BFME_VPTR_GAP_MEMBER_TABLE_CTOR( Rva003BD6D0, int, 8, 0 )
+BFME_VPTR_GAP_MEMBER_TABLE_CTOR( Rva003BEA00, int, 8, 0 )
+BFME_VPTR_MEMBER_TABLE_CTOR( Rva0042EC60, int, 1 )
+BFME_VPTR_MEMBER_TABLE_CTOR( Rva0042ECB0, int, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva005FDB40, int, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva005FE8C0, int, 0 )
 BFME_VPTR_GAP_MEMBER_CTOR( Rva0073A790, int, 40, 0 )

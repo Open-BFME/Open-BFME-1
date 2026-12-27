@@ -8,6 +8,10 @@
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_003beac0@@UAEPAXI@Z")() throw(...);
+
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }
 inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
@@ -21,7 +25,8 @@ extern "C" void __identifier("?bfmeGoCWB@@YAHXZ")() throw(...);
 class __declspec(novtable) Rva003BD700Base
 {
 public:
-	virtual void slot00();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot00, Rva003BD700Base, "??_GGen_dtor_003beac0@@UAEPAXI@Z" )
 	virtual void slot04()
 	{
 		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;

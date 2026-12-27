@@ -62,6 +62,33 @@
 // remaining twenty-four are the per-row pair: a class's own table (the
 // V3Vt-prefixed suffix) and its secondary base's table (the V3Slot-suffix)
 // four bytes below it.
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005e98b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9b00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9d20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9f60@@UAEPAXI@Z")() throw(...);
+
+#define Rva005E9890_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9890, "??_GGen_dtor_005e98b0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0;
+
+#define Rva005E9AE0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b00@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0;
+
+#define Rva005E9D00_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e9d20@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0;
+
+#define Rva005E9F40_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9F40, "??_GGen_dtor_005e9f60@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0;
+
 extern "C" const void *__identifier("??_7V3Vt0110F978@@6B@")[];        // 0x0110F978
 extern "C" const void *__identifier("??_7V3Vt01073760@@6B@")[];        // 0x01073760
 extern "C" const void *__identifier("??_7V3Vt0107375C@@6B@")[];        // 0x0107375C
@@ -190,13 +217,14 @@ Rva005FC6E0::Rva005FC6E0( unsigned int a, unsigned int b )
 // the bytes do not.
 // ---------------------------------------------------------------------------
 #define T4_SECOND_BASE( VT )                                                \
-	class T4A2_##VT { public: virtual void s0(); };
+	class T4A2_##VT { public: BFME_TABLE_BASE virtual void s0() = 0; };
 
 #define T4_TWO_VPTR_LEAF( NAME, VT )                                        \
-	class T4P0_##NAME { public: virtual void s0(); };                       \
+	class T4P0_##NAME { public: BFME_TABLE_BASE virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0; };                       \
 	class NAME : public T4P0_##NAME, public T4A2_##VT                       \
 	{                                                                       \
 	public:                                                                 \
+		NAME##_SLOTS                                                      \
 		NAME( unsigned int a );                                             \
 	};                                                                      \
 	NAME::NAME( unsigned int a )                                            \

@@ -4,6 +4,8 @@
 // The clone factory at 0x005EBCC0 calls this constructor.  Retail copies two
 // 90-element arrays of three dwords, then copies the eleven dwords at +0x8B8.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
 class V3Head14
 {
 public:
@@ -14,7 +16,8 @@ public:
 class V3Vt0110F97C
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class Rva005EB7B0 : public V3Head14, public V3Vt0110F97C

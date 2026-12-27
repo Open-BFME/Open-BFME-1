@@ -11,6 +11,11 @@ class VideoPlayerInterface;
 extern VideoPlayerInterface *TheVideoPlayer;
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GLoadGameFadeWrapper@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva003BE920Object@@QAEXHH@Z")() throw(...);
+
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 class Dispatch004329D0 {
 public:
@@ -172,11 +177,15 @@ struct LoadGameFadeSlot { LoadGameFadeSlot(void *fn): m_fn(fn) {} void *m_fn; };
 class LoadGameFadeWrapperHead {
 public:
     LoadGameFadeWrapperHead() throw(): m_refCount(0) {}
-    virtual void loadGameFadeWrapperAnchor();
+    BFME_TABLE_BASE
+    virtual void functor0() = 0;
+    virtual void functor1() = 0;
     unsigned int m_refCount;
 };
 class LoadGameFadeWrapper: public LoadGameFadeWrapperHead {
 public:
+    BFME_TABLE_SLOT( functor0, LoadGameFadeWrapperHead, "??_GLoadGameFadeWrapper@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( functor1, LoadGameFadeWrapperHead, "?forward@Rva003BE920Object@@QAEXHH@Z" )
     __forceinline LoadGameFadeWrapper(const LoadGameFadeSlot &slot) throw(): m_slot(slot) {}
     LoadGameFadeSlot m_slot;
 };

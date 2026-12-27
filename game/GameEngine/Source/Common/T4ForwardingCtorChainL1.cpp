@@ -51,11 +51,36 @@
 
 // ------------------------------------------------------- bases, declared only
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005e9910@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9b60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9d80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9fc0@@UAEPAXI@Z")() throw(...);
+
+#define Rva005E9860_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9890, "??_GGen_dtor_005e9910@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void s0() = 0;
+
+#define Rva005E9AB0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b60@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void s0() = 0;
+
+#define Rva005E9CD0_SLOTS \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e9d80@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void s0() = 0;
+
 #define T4_SECOND_BASE( VT )                                                  \
-	class T4A2_##VT { public: virtual void s0(); };
+	class T4A2_##VT { public: BFME_TABLE_BASE virtual void s0() = 0; };
 
 #define T4_TWO_VPTR_LEAF( NAME, VT )                                          \
-	class T4P0_##NAME { public: virtual void s0(); };                         \
+	class T4P0_##NAME { public: BFME_TABLE_BASE virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0; };                         \
 	class NAME : public T4P0_##NAME, public T4A2_##VT                         \
 	{                                                                         \
 	public:                                                                   \
@@ -78,6 +103,7 @@ T4_TWO_VPTR_LEAF( Rva005E9F40, 0107375C )
 	class Rva##ROW : public BASE                                              \
 	{                                                                         \
 	public:                                                                   \
+		Rva##ROW##_SLOTS                                                  \
 		Rva##ROW( unsigned int a );                                           \
 	};                                                                        \
 	Rva##ROW::Rva##ROW( unsigned int a ) : BASE( a )                          \
@@ -102,6 +128,10 @@ public:
 class Rva005E9F00 : public Rva005E9F40, public T4Flag005E9F00
 {
 public:
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9F40, "??_GGen_dtor_005e9fc0@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void s0() = 0;
 	Rva005E9F00( unsigned int a );
 };
 

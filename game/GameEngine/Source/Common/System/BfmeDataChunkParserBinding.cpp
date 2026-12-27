@@ -6,6 +6,10 @@
 // and binding vtable 0x0109BFD4 is the one the SidesList loaders 0x0019EC80
 // and 0x0074ACB0 install inline. The class name stays address-free but unproven.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_00192270@@UAEPAXI@Z")() throw(...);
+
 typedef void (__cdecl *BfmeChunkParserVE)(void);
 
 extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
@@ -36,6 +40,7 @@ extern "C" void __identifier("?bfmeKillVE@BfmeThingVE@@QAEPAXH@Z")() throw(...);
 class BfmeParserBindingBaseVE
 {
 public:
+	BFME_TABLE_BASE
 	BfmeParserBindingBaseVE(BfmeParserRegistryVE *registry,
 		void *label, void *parentLabel)
 		: m_registry(registry)
@@ -67,7 +72,7 @@ public:
 	BfmeParserBindingVE(SidesList *owner, BfmeSidesListChunkCallback callback,
 		DataChunkInput *input, const AsciiString &label, const AsciiString &parentLabel);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "??_GGen_dtor_00192270@@UAEPAXI@Z" )
 	virtual void bfmeSlot1()
 	{
 		struct __single_inheritance Body {};

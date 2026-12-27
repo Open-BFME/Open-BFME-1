@@ -1,9 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 
-class MemoryPoolObject
+class __declspec(novtable) MemoryPoolObject
 {
-public:
-	virtual void memoryPoolAnchor();
+protected:
+	virtual ~MemoryPoolObject() {}
 };
 
 #include "ascii_string.h"

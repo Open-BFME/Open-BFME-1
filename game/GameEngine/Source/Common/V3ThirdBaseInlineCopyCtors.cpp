@@ -57,6 +57,55 @@
 // the 116 bytes concrete.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_ESphericalEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("??_ECylindricalEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_EOutwardEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_EDefaultPhysicsModuleInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3C50@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3C40@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3D50@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3D40@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3AD0@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E3AC0@@WBI@AEXXZ")() throw(...);
+
+#define V3Third01110B78_SLOTS \
+	BFME_TABLE_SLOT( t0, V3Third01110B78, "??_ECylindricalEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( t1, V3Third01110B78, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( t2, V3Third01110B78, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, V3Third01110B78, "?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
+
+#define V3Third01110BB8_SLOTS \
+	BFME_TABLE_SLOT( t0, V3Third01110BB8, "??_EOutwardEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( t1, V3Third01110BB8, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( t2, V3Third01110BB8, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, V3Third01110BB8, "?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
+
+#define Rva005ED590_SLOTS \
+	BFME_TABLE_SLOT( t0, V3Third01110B78, "?handle@Rva005E3C50@@WBI@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, V3Third01110B78, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( t2, V3Third01110B78, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, V3Third01110B78, "?handle@Rva005E3C40@@WBI@AEXXZ" )
+
+#define Rva005ED6B0_SLOTS \
+	BFME_TABLE_SLOT( t0, V3Third01110BB8, "?handle@Rva005E3D50@@WBI@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, V3Third01110BB8, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( t2, V3Third01110BB8, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, V3Third01110BB8, "?handle@Rva005E3D40@@WBI@AEXXZ" )
+
+#define Rva005ED3E0_SLOTS \
+	BFME_TABLE_SLOT( t0, V3Third01110B0C, "?handle@Rva005E3AD0@@WBI@AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, V3Third01110B0C, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
+	BFME_TABLE_SLOT( t2, V3Third01110B0C, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, V3Third01110B0C, "?handle@Rva005E3AC0@@WBI@AEXXZ" )
+
 
 // ---- the first base, landed in V3HeadNodeCopyCtors.cpp; declared only here ---
 
@@ -71,7 +120,8 @@ public:
 class V3Vt0110F9CC
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class Rva005ED310 : public V3Head14, public V3Vt0110F9CC
@@ -98,7 +148,8 @@ public:
 	class NAME                                                            \
 	{                                                                     \
 	public:                                                               \
-		virtual void t0();                                                \
+		BFME_TABLE_BASE \
+		NAME##_SLOTS \
 		V3Triple12 m_first;		/* +0x04 */                               \
 		V3Triple12 m_second;	/* +0x10 */                               \
 	};
@@ -112,7 +163,11 @@ V3_THIRD_BASE( V3Third01110BB8 )
 class V3Third01110B0C
 {
 public:
-	virtual void t0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( t0, V3Third01110B0C, "??_ESphericalEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( t1, V3Third01110B0C, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" )
+	BFME_TABLE_SLOT( t2, V3Third01110B0C, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( t3, V3Third01110B0C, "?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 	V3Triple12 m_first;		/* +0x04 */
 };
 
@@ -126,7 +181,11 @@ public:
 class V3Third01110BF8
 {
 public:
-	virtual void t0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( t0, V3Third01110BF8, "??_EDefaultPhysicsModuleInfo@FXParticleSystem@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( t1, V3Third01110BF8, "?LoadPostProcess@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXXZ" )
+	BFME_TABLE_SLOT( t2, V3Third01110BF8, "?GetSnapshotName@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( t3, V3Third01110BF8, "?DoXfer@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 	Int m_a, m_b, m_c, m_d;	/* +0x04 .. +0x10 */
 	V3Triple12 m_second;	/* +0x14 */
 };
@@ -134,13 +193,15 @@ public:
 class V3Vt0111082C
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class V3Vt0110F9E4
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void q0() = 0;
 };
 
 class Rva005EC730 : public V3Head14, public V3Vt0111082C, public V3Vt0110F9E4
@@ -159,6 +220,7 @@ class V3Mid01113120 : public Rva005EC730
 	class NAME : public V3Mid01111994, public THIRD                       \
 	{                                                                     \
 	public:                                                               \
+		NAME##_SLOTS                                                      \
 		NAME( const NAME & );                                             \
 	};                                                                    \
 	NAME::NAME( const NAME &o ) : V3Mid01111994( o ), THIRD( o ) {}

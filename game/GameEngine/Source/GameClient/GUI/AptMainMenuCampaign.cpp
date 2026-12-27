@@ -6,6 +6,11 @@
 // AQA operation through the proven 0x00040840 thunk, then posts the observed
 // LoadGameFadeHolder callback sequence and marks +0x25c active.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GLoadGameFadeWrapper@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva003BE920Object@@QAEXHH@Z")() throw(...);
+
 class Rva012F706COwner
 {
 public:
@@ -43,7 +48,9 @@ class LoadGameFadeWrapperHead
 {
 public:
 	LoadGameFadeWrapperHead() throw() : m_refCount( 0 ) {}
-	virtual void loadGameFadeWrapperAnchor();
+	BFME_TABLE_BASE
+	virtual void functor0() = 0;
+	virtual void functor1() = 0;
 
 	unsigned int m_refCount;
 };
@@ -51,6 +58,8 @@ public:
 class LoadGameFadeWrapper : public LoadGameFadeWrapperHead
 {
 public:
+	BFME_TABLE_SLOT( functor0, LoadGameFadeWrapperHead, "??_GLoadGameFadeWrapper@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functor1, LoadGameFadeWrapperHead, "?forward@Rva003BE920Object@@QAEXHH@Z" )
 	__forceinline LoadGameFadeWrapper( const LoadGameFadeSlot &slot ) throw()
 		: m_slot( slot ) {}
 

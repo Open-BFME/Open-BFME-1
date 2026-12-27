@@ -25,7 +25,7 @@ protected:
 	Object *m_object;
 };
 class BehaviorModuleInterface { public: virtual void slot() = 0; };
-class UpdateModuleInterface { public: virtual void slot(); };
+class UpdateModuleInterface { public: virtual void slot() = 0; };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {

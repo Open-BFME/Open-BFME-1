@@ -36,22 +36,30 @@
 // concrete.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GT1Del_005E56E0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb130@@UAEPAXI@Z")() throw(...);
+
 
 // ---- the first base, landed in V3InlineTwoBaseCopyCtors.cpp; declared only --
 
 class V3Vt01111D90
 {
 public:
-	virtual void s0();
-	virtual ~V3Vt01111D90() {}
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GT1Del_005E56E0@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	~V3Vt01111D90() {}
 	Int m_unreconstructed_04;
 };
 
 class V3Vt0107375C
 {
 public:
-	virtual void s0();
-	virtual ~V3Vt0107375C() {}
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
+	~V3Vt0107375C() {}
 };
 
 class Rva005EB090 : public V3Vt01111D90, public V3Vt0107375C
@@ -73,6 +81,10 @@ public:
 class Rva005EB050 : public Rva005EB090, public V3Byte0C
 {
 public:
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eb130@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void m3() = 0;
 	Rva005EB050( const Rva005EB050 & );
 };
 

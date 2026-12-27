@@ -1,6 +1,16 @@
 // ??0TerrainCollisionModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVTerrainCollisionModuleTemplate@1@@Z
 // cl: /DNDEBUG /MD /GX /O2 /Ob2
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ed200@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?slot1@Rva005FCF70TerrainCollisionFamily@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@TerrainCollisionModule@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?Rva005E31D0NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E31E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E31F0@@WCA@AEXXZ")() throw(...);
+
 class BfmeListCU
 {
 };
@@ -17,7 +27,8 @@ class BfmeHolderCU
 {
 public:
     BfmeHolderCU(BfmeListCU **list, void *user);
-    virtual void unusedVirtual();
+    BFME_TABLE_BASE
+    virtual void module0() = 0;
 
 private:
     unsigned int m_storage[4];
@@ -62,7 +73,8 @@ class CategoryModuleInfo
 {
 public:
     CategoryModuleInfo() {}
-    virtual void unusedVirtual();
+    BFME_TABLE_BASE
+    virtual void flags0() = 0;
 
 protected:
     ~CategoryModuleInfo() {}
@@ -84,8 +96,9 @@ public:
 class TerrainCollisionCategorySlice
 {
 public:
-    virtual void unusedVirtual();
-    virtual __declspec(nothrow) ~TerrainCollisionCategorySlice() {}
+    BFME_TABLE_BASE
+    virtual void category0() = 0;
+    __declspec(nothrow) ~TerrainCollisionCategorySlice() {}
 };
 
 // The third subobject's vtable is the CategoryModuleInfo<8> table retail
@@ -133,7 +146,10 @@ class TerrainCollisionModuleInfo : public Snapshot
 public:
     TerrainCollisionModuleInfo();
     virtual ~TerrainCollisionModuleInfo();
-    virtual void unusedVirtual();
+    BFME_TABLE_BASE
+    virtual void info1() = 0;
+    virtual void info2() = 0;
+    virtual void info3() = 0;
 
 protected:
     unsigned int m_eventName;
@@ -159,6 +175,10 @@ class TerrainCollisionParticleBase
       public TerrainCollisionFlagBytes
 {
 public:
+    BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005eceb0@@UAEPAXI@Z" )
+    virtual void module1() = 0;
+    virtual void module2() = 0;
+    virtual void module3() = 0;
     __forceinline TerrainCollisionParticleBase(
         TrackingPtr<ParticleSystem> &system, const void *source)
         : BfmeHolderCU(reinterpret_cast<BfmeListCU **>(&system),
@@ -172,6 +192,13 @@ class TerrainCollisionModule
       public TerrainCollisionModuleInfo
 {
 public:
+    BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005ed200@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module1, BfmeHolderCU, "?slot1@Rva005FCF70TerrainCollisionFamily@@UAEXXZ" )
+    virtual void module2() = 0;
+    BFME_TABLE_SLOT( module3, BfmeHolderCU, "?DoXfer@TerrainCollisionModule@FXParticleSystem@@UAEXAAVXfer@@@Z" )
+    BFME_TABLE_SLOT( info1, TerrainCollisionModuleInfo, "?Rva005E31D0NoOp@@YAXXZ" )
+    BFME_TABLE_SLOT( info2, TerrainCollisionModuleInfo, "?name@Rva005E31E0Named@@QBEPBDXZ" )
+    BFME_TABLE_SLOT( info3, TerrainCollisionModuleInfo, "?handle@Rva005E31F0@@WCA@AEXXZ" )
     TerrainCollisionModule(TrackingPtr<ParticleSystem> &system,
         const TerrainCollisionModuleTemplate *source);
 

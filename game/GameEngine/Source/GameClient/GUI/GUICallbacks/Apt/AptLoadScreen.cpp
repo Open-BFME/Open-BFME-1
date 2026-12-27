@@ -185,7 +185,7 @@ extern "C" BfmeLinkedSingleton *__identifier("?g_bfmeHeadCA@@3PAVGen_004902A0@@A
 class BfmeLinkedSingleton
 {
 public:
-	virtual void bfmeSlot00(void);
+	virtual ~BfmeLinkedSingleton();
 
 	BfmeLinkedSingleton *m_bfmeNext;
 };

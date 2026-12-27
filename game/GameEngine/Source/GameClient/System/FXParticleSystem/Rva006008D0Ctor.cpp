@@ -21,11 +21,36 @@
 // Identity not recovered; names are address-derived.
 
 // upstream layout: game/GameEngine/Source/Common/V3ChainedCopyCtorsWithSecondBase.cpp
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005eac50@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb250@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?update@T4Host00600400@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005E7B60FloatField@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?get@Rva005E7B70FloatField@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?get@Rva005E7B80FloatField@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?getBoundingCircleRadius@GeometryInfo@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?Get_Point_Size@PointGroupClass@@QAEMXZ")() throw(...);
+extern "C" void __identifier("?setFrameToEvaluate@Script@@QAEXI@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005E7BC0DwordField@@QBEIXZ")() throw(...);
+
 class V3Slot0N
 {
 public:
 	V3Slot0N( void *owner ) : m_a( owner ) {}
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void m0() = 0;
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void m3() = 0;
+	virtual void m4() = 0;
+	virtual void m5() = 0;
+	virtual void m6() = 0;
+	virtual void m7() = 0;
+	virtual void m8() = 0;
+	virtual void m9() = 0;
+	virtual void m10() = 0;
 
 	void *m_a;
 };
@@ -33,7 +58,8 @@ public:
 class V3Vt0110F9E8
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class __declspec( novtable ) V3Slot1 : public V3Vt0110F9E8
@@ -49,6 +75,18 @@ public:
 class Rva005EAB80 : public Rva005EABB0
 {
 public:
+	BFME_TABLE_SLOT( m0, V3Slot0N, "??_GGen_dtor_005eac50@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void m3() = 0;
+	virtual void m4() = 0;
+	virtual void m5() = 0;
+	virtual void m6() = 0;
+	virtual void m7() = 0;
+	virtual void m8() = 0;
+	virtual void m9() = 0;
+	virtual void m10() = 0;
+	virtual void s0() = 0;
 	Rva005EAB80( void *owner ) : Rva005EABB0( owner ) {}
 };
 
@@ -84,6 +122,18 @@ public:
 class Rva005EB1F0 : public Rva005EAB80, public Rva005EA0D0
 {
 public:
+	BFME_TABLE_SLOT( m0, V3Slot0N, "??_GGen_dtor_005eb250@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m1, V3Slot0N, "?update@T4Host00600400@@QAEXXZ" )
+	virtual void m2() = 0;
+	BFME_TABLE_SLOT( m3, V3Slot0N, "?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( m4, V3Slot0N, "?get@Rva005E7B60FloatField@@QBEMXZ" )
+	BFME_TABLE_SLOT( m5, V3Slot0N, "?get@Rva005E7B70FloatField@@QBEMXZ" )
+	BFME_TABLE_SLOT( m6, V3Slot0N, "?get@Rva005E7B80FloatField@@QBEMXZ" )
+	BFME_TABLE_SLOT( m7, V3Slot0N, "?getBoundingCircleRadius@GeometryInfo@@QBEMXZ" )
+	BFME_TABLE_SLOT( m8, V3Slot0N, "?Get_Point_Size@PointGroupClass@@QAEMXZ" )
+	BFME_TABLE_SLOT( m9, V3Slot0N, "?setFrameToEvaluate@Script@@QAEXI@Z" )
+	BFME_TABLE_SLOT( m10, V3Slot0N, "?get@Rva005E7BC0DwordField@@QBEIXZ" )
+	virtual void s0() = 0;
 	Rva005EB1F0( void *owner, V3HostRva005E7AD0 *source );
 };
 

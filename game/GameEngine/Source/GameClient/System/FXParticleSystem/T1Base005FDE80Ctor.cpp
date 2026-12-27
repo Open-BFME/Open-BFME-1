@@ -7,6 +7,15 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/GameEngine/Source/GameClient/System /Igame/GameEngine/Source/GameClient/System/FXParticleSystem /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Source/Common /Igame/GameEngine/Include /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
 
 #include "FXParticleSystem/fx_particle_system.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005ec7c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec700@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?d_005E2FF0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva005E3000FloatField@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?get@Rva005E3010Offset20@@QBEPAXXZ")() throw(...);
+
 
 // Same assignment body as game_client_random_variable.cpp, visible inline
 // here because retail inlines its three-dword aggregate copy.
@@ -25,7 +34,13 @@ inline GameClientRandomVariable &GameClientRandomVariable::operator=(
 class T1A1_005DD290 {
 public:
     T1A1_005DD290(void *first, void *second);
-    virtual void primarySlot();
+    BFME_TABLE_BASE
+    virtual void module0() = 0;
+    virtual void module1() = 0;
+    virtual void module2() = 0;
+    virtual void module3() = 0;
+    virtual void module4() = 0;
+    virtual void module5() = 0;
     virtual ~T1A1_005DD290();
 private:
     unsigned int m_storage[4];
@@ -33,11 +48,13 @@ private:
 
 class T1Vt0111082C {
 public:
-    virtual void unusedVirtual();
+    BFME_TABLE_BASE
+    virtual void category0() = 0;
 };
 class T1Vt0110F9E4 {
 public:
-    virtual void unusedVirtual();
+    BFME_TABLE_BASE
+    virtual void physics0() = 0;
 };
 
 class T1Intermediate_005FDE80
@@ -45,6 +62,12 @@ class T1Intermediate_005FDE80
       public T1Vt0111082C,
       public T1Vt0110F9E4 {
 public:
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005ec7c0@@UAEPAXI@Z" )
+    virtual void module1() = 0;
+    virtual void module2() = 0;
+    virtual void module3() = 0;
+    virtual void module4() = 0;
+    virtual void module5() = 0;
     T1Intermediate_005FDE80(void *first, void *second)
         : T1A1_005DD290(first, second) {}
     virtual ~T1Intermediate_005FDE80();
@@ -64,6 +87,12 @@ class T1Base_005FDE80
     : public T1Intermediate_005FDE80,
       public FXParticleSystem::DefaultPhysicsModuleInfo {
 public:
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005ec700@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module1, T1A1_005DD290, "?d_005E2FF0@@YAXXZ" )
+    virtual void module2() = 0;
+    BFME_TABLE_SLOT( module3, T1A1_005DD290, "?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z" )
+    BFME_TABLE_SLOT( module4, T1A1_005DD290, "?get@Rva005E3000FloatField@@QBEMXZ" )
+    BFME_TABLE_SLOT( module5, T1A1_005DD290, "?get@Rva005E3010Offset20@@QBEPAXXZ" )
     T1Base_005FDE80(void *first, void *source);
     virtual ~T1Base_005FDE80();
 };

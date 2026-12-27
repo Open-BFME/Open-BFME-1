@@ -15,6 +15,12 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 #include "../../../Common/System/game_client_random_variable.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GGen_dtor_005e9b00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e9b60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
+
 
 class BfmeHandleERU;
 
@@ -105,24 +111,37 @@ public:
 class T4P0_Rva005E9AE0
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void m0() = 0;
+	virtual void m1() = 0;
+	virtual void m2() = 0;
 };
 
 class T4A2_0110F9E8
 {
 public:
-	virtual void s0();
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
 };
 
 class Rva005E9AE0 : public T4P0_Rva005E9AE0, public T4A2_0110F9E8
 {
 public:
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b00@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void s0() = 0;
 	Rva005E9AE0() {}
 	virtual ~Rva005E9AE0();
 };
 
 class Rva005E9AB0 : public Rva005E9AE0
 {
+public:
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b60@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void s0() = 0;
 };
 
 // The thirteen-dword value block whose copy constructor is 0x005EA0D0.
@@ -149,6 +168,10 @@ protected:
 class Rva005EA080 : public Rva005E9AB0, public T4B005EA0D0
 {
 public:
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7a70@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	virtual void m2() = 0;
+	virtual void s0() = 0;
 	Rva005EA080( OwnerY005E7940 *owner );
 };
 

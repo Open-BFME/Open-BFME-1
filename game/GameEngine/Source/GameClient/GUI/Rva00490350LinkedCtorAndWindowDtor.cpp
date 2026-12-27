@@ -43,7 +43,7 @@ public:
 		if( Rva00490350Head == this )
 			Rva00490350Head = (Rva00490350Base *)m_link;
 	}
-	virtual void slot1();
+	virtual void slot1() = 0;
 protected:
 	Rva00490350Link *m_link;
 	int m_unused;

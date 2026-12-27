@@ -50,11 +50,59 @@
 // leaving 17 of the 41 bytes concrete.
 
 // first base -- vftable 0x01111D90, vptr plus one int, so eight bytes wide
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("??_GT1Del_005E56E0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ea470@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ea730@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ea9f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eabf0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eaeb0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb0d0@@UAEPAXI@Z")() throw(...);
+
+#define Rva005EA430_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005ea470@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define Rva005EA6F0_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005ea730@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define Rva005EA9B0_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005ea9f0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define Rva005EABB0_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eabf0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define Rva005EAE70_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eaeb0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
+#define Rva005EB090_SLOTS \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eb0d0@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0;
+
 class V3Vt01111D90
 {
 public:
-	virtual void s0();
-	virtual ~V3Vt01111D90() {}
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GT1Del_005E56E0@@UAEPAXI@Z" )
+	virtual void m1() = 0;
+	~V3Vt01111D90() {}
 	int m_unreconstructed_04;
 };
 
@@ -62,16 +110,18 @@ public:
 	class V3Vt##ADDR                                                      \
 	{                                                                     \
 	public:                                                               \
-		virtual void s0();                                                \
-		virtual ~V3Vt##ADDR() {}                                          \
+		BFME_TABLE_BASE \
+		virtual void s0() = 0;                                                \
+		~V3Vt##ADDR() {}                                          \
 	};
 
 #define V3_SECOND_BASE_WIDE( ADDR )                                       \
 	class V3Vt##ADDR                                                      \
 	{                                                                     \
 	public:                                                               \
-		virtual void s0();                                                \
-		virtual ~V3Vt##ADDR() {}                                          \
+		BFME_TABLE_BASE \
+		virtual void s0() = 0;                                                \
+		~V3Vt##ADDR() {}                                          \
 		int m_unreconstructed_04;                                         \
 	};
 
@@ -86,6 +136,7 @@ V3_SECOND_BASE_WIDE( 0107375C )
 	class NAME : public V3Vt01111D90, public SECOND                       \
 	{                                                                     \
 	public:                                                               \
+		NAME##_SLOTS                                                      \
 		NAME( const NAME & );                                             \
 	};                                                                    \
 	NAME::NAME( const NAME &o ) : V3Vt01111D90( o ) {}

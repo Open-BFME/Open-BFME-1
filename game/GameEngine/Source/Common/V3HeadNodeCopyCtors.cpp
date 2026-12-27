@@ -51,6 +51,73 @@
 // action, so this TU emits that inline destructor out of line as well.  No ledger
 // row claims it here.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
+extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005decb0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005dec80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec290@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec520@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec790@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec990@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ecbe0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
+
+#define Rva005EB7B0_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005eb800@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005ED310_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005decb0@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005ED8B0_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005dec80@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005EC230_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec290@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005EC4C0_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec520@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005EC730_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec790@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005EC930_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec990@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005ECB80_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
+#define Rva005ECE20_SLOTS \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ece80@@UAEPAXI@Z" ) \
+	virtual void head1() = 0; \
+	virtual void head2() = 0; \
+	virtual void head3() = 0;
+
 struct GenNode_006fa270;
 
 struct GenOwner_006fa270
@@ -100,7 +167,10 @@ inline __declspec(noinline) GenNode_006fa270::GenNode_006fa270( const GenNode_00
 class V3NodeHead
 {
 public:
-	virtual ~V3NodeHead() {}
+	BFME_TABLE_BASE
+	~V3NodeHead() {}
+	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
+	virtual void head1() = 0;
 	GenNode_006fa270 m_node;		// +4
 	int m_unreconstructed_10;		// +0x10
 };
@@ -109,8 +179,9 @@ public:
 	class V3Vt##ADDR                                                      \
 	{                                                                     \
 	public:                                                               \
-		virtual void s0();                                                \
-		virtual ~V3Vt##ADDR() {}                                          \
+		BFME_TABLE_BASE \
+		virtual void s0() = 0;                                                \
+		~V3Vt##ADDR() {}                                          \
 	};
 
 // second bases, at 0x14
@@ -134,8 +205,9 @@ V3_VT_BASE( 0110FA14 )
 class V3Vt0107375C
 {
 public:
-	virtual void s0();
-	virtual ~V3Vt0107375C() {}
+	BFME_TABLE_BASE
+	virtual void s0() = 0;
+	~V3Vt0107375C() {}
 	int m_unreconstructed_04;
 };
 
@@ -143,6 +215,7 @@ public:
 	class NAME : public V3NodeHead, public SECOND                         \
 	{                                                                     \
 	public:                                                               \
+		NAME##_SLOTS                                                      \
 		NAME( const NAME & );                                             \
 	};                                                                    \
 	NAME::NAME( const NAME &o ) : V3NodeHead( o ) {}
@@ -151,6 +224,7 @@ public:
 	class NAME : public V3NodeHead, public SECOND, public THIRD           \
 	{                                                                     \
 	public:                                                               \
+		NAME##_SLOTS                                                      \
 		NAME( const NAME & );                                             \
 	};                                                                    \
 	NAME::NAME( const NAME &o ) : V3NodeHead( o ) {}
