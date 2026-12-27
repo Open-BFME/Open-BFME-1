@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftBTB[];
+extern "C" unsigned char __identifier("??_7DynamicAudioEventRTS@@6B@")[];
+#define bfmeVftBTB __identifier("??_7DynamicAudioEventRTS@@6B@")
 
 struct BfmeSubBTB
 {

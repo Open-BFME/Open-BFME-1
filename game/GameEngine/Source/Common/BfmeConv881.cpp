@@ -70,7 +70,8 @@ Gen_009D83D0::Gen_009D83D0(void)
 {
 }
 
-extern "C" unsigned char bfmeVftEOA[];
+extern "C" unsigned char __identifier("??_7BFMECRCWriter@@6B@")[];
+#define bfmeVftEOA __identifier("??_7BFMECRCWriter@@6B@")
 
 struct BfmeThingEOA
 {

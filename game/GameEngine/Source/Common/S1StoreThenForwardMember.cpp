@@ -26,7 +26,8 @@
 // address reads like a vftable, but a vftable store and `m_p = &SomeConst;` are
 // the same four copied bytes.
 
-extern const int Rdata00C73728;
+extern "C" const int __identifier("??_7Image@Gdiplus@@6B@");
+#define Rdata00C73728 __identifier("??_7Image@Gdiplus@@6B@")
 
 void __stdcall b_009f6bc8( int value );
 

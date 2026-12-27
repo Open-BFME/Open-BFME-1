@@ -20,7 +20,8 @@ public:
 	Rva003B7E90();
 };
 
-extern "C" const void *bfmeVftBfmeOwnVUO[];
+extern "C" const void *__identifier("??_7BfmeOwnVUO@@6B@")[];
+#define bfmeVftBfmeOwnVUO __identifier("??_7BfmeOwnVUO@@6B@")
 #pragma comment(linker, "/alternatename:_bfmeVftBfmeOwnVUO=??_7BfmeOwnVUO@@6B@")
 
 Rva003B7E90::Rva003B7E90()

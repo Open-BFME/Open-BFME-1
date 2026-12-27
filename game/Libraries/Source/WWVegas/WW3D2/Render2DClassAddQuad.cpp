@@ -33,7 +33,8 @@ struct BfmeRenderVertex
 
 typedef BfmeUInt32 (__cdecl *BfmeColorConverter)(BfmeUInt32 color);
 
-extern float g_bfmeStencilDepthRef;
+extern "C" float __identifier("?rva01346DD8@@3IA");
+#define g_bfmeStencilDepthRef __identifier("?rva01346DD8@@3IA")
 #define g_BfmeRender2DZ g_bfmeStencilDepthRef
 
 // retail 0x012D7198: the one definition of this storage is the static member

@@ -41,7 +41,8 @@ public:
 	void bfmeForward(void);					// retail 0x00002603
 };
 
-extern Gen_006D1870Target TheBfmeObject_006D1870;		// 0x12f7ff0
+extern "C" Gen_006D1870Target __identifier("?Allocator@?$AutoPoolClass@VAABTreeNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VAABTreeNodeClass@@$0BAA@@@A");
+#define TheBfmeObject_006D1870 __identifier("?Allocator@?$AutoPoolClass@VAABTreeNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VAABTreeNodeClass@@$0BAA@@@A")		// 0x12f7ff0
 class Gen_009372E0Target
 {
 public:
@@ -721,7 +722,8 @@ public:
 	void bfmeForward(void);					// retail 0x009035E0
 };
 
-extern Gen_00C71000Target TheBfmeObject_00C71000;		// 0x1340ec0
+extern "C" Gen_00C71000Target __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define TheBfmeObject_00C71000 __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")		// 0x1340ec0
 class Gen_00C71010Target
 {
 public:

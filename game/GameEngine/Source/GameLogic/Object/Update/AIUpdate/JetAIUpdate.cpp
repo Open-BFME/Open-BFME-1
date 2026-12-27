@@ -82,6 +82,10 @@ public:
 #include "GameLogic/PartitionManager.h"
 #include "GameLogic/Weapon.h"
 
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
+
 const Real BIGNUM = 99999.0f;
 
 #ifdef _INTERNAL

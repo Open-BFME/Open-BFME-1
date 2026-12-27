@@ -43,9 +43,12 @@ public:
 	ObjectHelper(Thing *, const ModuleData *);	///< pinned at 0x00021BE8
 };
 
-extern "C" char ObjectDefectionHelper_vtbl0;	///< retail 0x0109E574
-extern "C" char ObjectDefectionHelper_vtbl0C;	///< retail 0x0109E4B0
-extern "C" char ObjectDefectionHelper_vtbl10;	///< retail 0x0109E4A0
+extern "C" char __identifier("??_7ObjectDefectionHelper@@6BObjectModule@@@");
+#define ObjectDefectionHelper_vtbl0 __identifier("??_7ObjectDefectionHelper@@6BObjectModule@@@")	///< retail 0x0109E574
+extern "C" char __identifier("??_7ObjectDefectionHelper@@6BBehaviorModuleInterface@@@");
+#define ObjectDefectionHelper_vtbl0C __identifier("??_7ObjectDefectionHelper@@6BBehaviorModuleInterface@@@")	///< retail 0x0109E4B0
+extern "C" char __identifier("??_7ObjectDefectionHelper@@6B@");
+#define ObjectDefectionHelper_vtbl10 __identifier("??_7ObjectDefectionHelper@@6B@")	///< retail 0x0109E4A0
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ObjectDefectionHelper.h
 class ObjectDefectionHelper : public ObjectHelper

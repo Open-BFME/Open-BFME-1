@@ -154,7 +154,8 @@ extern CloudEffect TheCloudEffectSaved;			// 0x012F1108
 // 0x012F1198 is the destination global Rva0040B7D0Assign.cpp defines as
 // g_rva0040b7d0_dst (dir32_addresses.csv); spelling it TheCloudEffectActive
 // claimed a second name on an address nothing defines.
-extern CloudEffect g_rva0040b7d0_dst;			// 0x012F1198
+extern "C" CloudEffect __identifier("?TheCloudEffectActive@@3UCloudEffect@@A");
+#define g_rva0040b7d0_dst __identifier("?TheCloudEffectActive@@3UCloudEffect@@A")			// 0x012F1198
 // A different pointer from the one CloudBreakEffect.cpp reaches at 0x012F10F0:
 // this block pokes 0x012F1104. Spelled apart rather than sharing that name,
 // which would claim one global at two addresses.

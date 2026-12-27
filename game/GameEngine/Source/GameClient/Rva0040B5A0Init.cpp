@@ -11,7 +11,8 @@ struct Triple
 struct CloudEffect;	// defined in Rva0040B7D0Assign.cpp, the global below
 
 extern AsciiString g_s0C;
-extern CloudEffect g_rva0040b7d0_dst;	// 0x012F1198, CloudEffect's first member
+extern "C" CloudEffect __identifier("?TheCloudEffectActive@@3UCloudEffect@@A");
+#define g_rva0040b7d0_dst __identifier("?TheCloudEffectActive@@3UCloudEffect@@A")	// 0x012F1198, CloudEffect's first member
 extern AsciiString g_s10;
 float g_f14 = 0;		// retail 0x012F11A4
 extern float g_millisecondsToSeconds;

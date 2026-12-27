@@ -11,8 +11,10 @@ public:
 	void destroy();
 };
 
-extern "C" char RenderObjectDrawCategory_vtbl4;
-extern "C" char ModuleTemplate_vtbl0;
+extern "C" char __identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@");
+#define RenderObjectDrawCategory_vtbl4 __identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@")
+extern "C" char __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@");
+#define ModuleTemplate_vtbl0 __identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")
 
 class __declspec(novtable) RenderObjectDrawTemplateBase
 {

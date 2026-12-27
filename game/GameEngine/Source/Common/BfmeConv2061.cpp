@@ -1,4 +1,5 @@
-extern char *g_bfmeTwoSJA;
+extern "C" char *__identifier("?TheBfmeObject_00C700A0@@3VGen_00C700A0Target@@A");
+#define g_bfmeTwoSJA __identifier("?TheBfmeObject_00C700A0@@3VGen_00C700A0Target@@A")
 
 class BfmeNodeGE
 {

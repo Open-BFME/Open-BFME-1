@@ -25,7 +25,11 @@ extern "C" unsigned __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
 #define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 extern "C" unsigned __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")[][32];
 #define ScreenTextureStageStates __identifier("?TextureStageStates@DX8Wrapper@@1PAY0CA@IA")
-extern unsigned ScreenStateChanges, ScreenTextureStageStateChanges, number_of_DX8_calls;
+extern unsigned number_of_DX8_calls;
+extern "C" unsigned __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define ScreenTextureStageStateChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
+extern "C" unsigned __identifier("?render_state_changes@DX8Wrapper@@1IA");
+#define ScreenStateChanges __identifier("?render_state_changes@DX8Wrapper@@1IA")
 
 
 class Rva012F1600Interface {

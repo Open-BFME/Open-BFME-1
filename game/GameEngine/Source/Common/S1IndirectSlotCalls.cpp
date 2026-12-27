@@ -44,7 +44,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 // pointer the call reads, so only the symbol name changes.
 extern "C" BfmeStdcallFlagSlot Rva01358F30;
 
-extern const int Rdata00C766DC;
+extern "C" const int __identifier("??_7FunctorNotSet@@6B@");
+#define Rdata00C766DC __identifier("??_7FunctorNotSet@@6B@")
 extern const int Rdata00CE7524;
 extern const int Rdata00CE75B4;
 

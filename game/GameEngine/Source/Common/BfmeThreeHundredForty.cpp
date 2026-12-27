@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftTA[];
+extern "C" unsigned char __identifier("??_7Rva007B12F0Base@@6B@")[];
+#define bfmeVftTA __identifier("??_7Rva007B12F0Base@@6B@")
 
 class BfmeThingTA
 {

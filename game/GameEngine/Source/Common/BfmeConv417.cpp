@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftARCa[];
+extern "C" unsigned char __identifier("??_7CrushDieModuleDataBase@@6B@")[];
+#define bfmeVftARCa __identifier("??_7CrushDieModuleDataBase@@6B@")
 extern "C" unsigned char bfmeVftARCb[];
 extern "C" unsigned char bfmeVftARCc[];
 

@@ -26,7 +26,8 @@ public:
     NameKeyType nameToKey(const char *name);
 };
 
-extern "C" NameKeyGenerator *g_theNameKeyGenerator;
+extern "C" NameKeyGenerator *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");
+#define g_theNameKeyGenerator __identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A")
 extern "C" const char *__identifier("?TheVeterancyNames@@3PAPBDA")[];
 #define g_theVeterancyNames __identifier("?TheVeterancyNames@@3PAPBDA")
 

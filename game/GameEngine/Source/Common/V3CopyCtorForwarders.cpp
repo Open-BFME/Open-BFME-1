@@ -151,7 +151,8 @@ V3_DERIVED_PLAIN( Rva005ECCC0, Rva005ECD00 )
 V3_DERIVED_PLAIN( Rva005ED0D0, Rva005ED110 )
 
 // Vftables the copy constructors below stamp; g_ names stand for addresses without a declarable name.
-extern "C" void *bfmeVftCUAb[];
+extern "C" void *__identifier("??_7V3NodeHead@@6B@")[];
+#define bfmeVftCUAb __identifier("??_7V3NodeHead@@6B@")
 // retired debt: ?g_0110F9AC@@3QBDB replaced with ??_7?$CategoryModuleInfo@$04@FXParticleSystem@@6B@
 extern "C" const char __identifier("??_7?$CategoryModuleInfo@$04@FXParticleSystem@@6B@")[];
 // retired debt: ?g_011106F4@@3QBDB replaced with ??_7ParticleModuleSnapshotSlice@FXParticleSystem@@6B@

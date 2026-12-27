@@ -28,7 +28,8 @@ public:
 	static void buildFieldParse(WideMulti &p);
 };
 
-extern const char g_bfmeTokA450[];
+extern "C" const char __identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")[];
+#define g_bfmeTokA450 __identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")
 extern void bfmeParseA450();
 extern const char g_bfmeUserA450[];
 

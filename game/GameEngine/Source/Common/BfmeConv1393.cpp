@@ -117,8 +117,10 @@ int BfmeThingVJR::bfmeGoVJR(int force)
 
 void __cdecl bfmeDelArrVJS(void *p);
 
-extern int g_bfmeVftAVJS[];
-extern int g_bfmeVftBVJS[];
+extern "C" int __identifier("??_7AABTreeClass@@6B@")[];
+#define g_bfmeVftAVJS __identifier("??_7AABTreeClass@@6B@")
+extern "C" int __identifier("??_7BfmeBaseVVE@@6B@")[];
+#define g_bfmeVftBVJS __identifier("??_7BfmeBaseVVE@@6B@")
 
 class BfmeThingVJS
 {

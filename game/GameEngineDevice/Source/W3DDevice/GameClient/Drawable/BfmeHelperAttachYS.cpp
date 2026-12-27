@@ -22,7 +22,8 @@ public:
 	NameKeyType nameToKey(const char *name);
 };
 
-extern "C" NameKeyGenerator *g_theNameKeyGenerator;
+extern "C" NameKeyGenerator *__identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A");
+#define g_theNameKeyGenerator __identifier("?TheNameKeyGenerator@@3PAVNameKeyGenerator@@A")
 extern char g_bfmeDefault996[];			// retail 0x0112233C "(NULL)"
 
 struct Rva00754970Record

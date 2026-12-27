@@ -89,6 +89,10 @@
 //------------------------------------------------------------------------------ Performance Timers 
 #include "Common/PerfMetrics.h"
 #include "Common/PerfTimer.h"
+
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
 #undef getParentCell
 #undef getParentCell_
 #undef getParentCell_void

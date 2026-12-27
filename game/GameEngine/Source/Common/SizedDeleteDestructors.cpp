@@ -28,7 +28,8 @@
 //
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.
 
-extern void ( __cdecl *g_Va01337830 )( void *storage, unsigned int size );
+extern "C" void ( __cdecl *__identifier("?TheBfmeFree@@3P6AXPAXI@ZA") )( void *storage, unsigned int size );
+#define g_Va01337830 __identifier("?TheBfmeFree@@3P6AXPAXI@ZA")
 
 class SizedDeleteBase
 {

@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftTK[];
+extern "C" unsigned char __identifier("??_7INIMemberA@@6B@")[];
+#define bfmeVftTK __identifier("??_7INIMemberA@@6B@")
 
 class BfmeThingTK
 {

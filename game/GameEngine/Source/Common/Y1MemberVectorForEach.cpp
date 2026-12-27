@@ -190,7 +190,8 @@ public:
 
 extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 #define TheBfmeCrateNameDefault __identifier("?TheEmptyString@AsciiString@@2V1@A")
-extern "C" unsigned char bfmeVftBTB[];
+extern "C" unsigned char __identifier("??_7DynamicAudioEventRTS@@6B@")[];
+#define bfmeVftBTB __identifier("??_7DynamicAudioEventRTS@@6B@")
 
 class BfmeThingBaseBTB
 {

@@ -226,7 +226,8 @@ extern GameSpyPSMessageQueueInterface *TheGameSpyPSMessageQueue;
 
 extern GameTextInterface *TheGameText;
 extern Mouse *TheMouse;
-extern int *g_bfmeLimitsDF;
+extern "C" int *__identifier("?TheRankPointValues@@3PAURankPoints@@A");
+#define g_bfmeLimitsDF __identifier("?TheRankPointValues@@3PAURankPoints@@A")
 extern const char *const g_012B7888[];
 extern const char *const g_012B7860[];
 

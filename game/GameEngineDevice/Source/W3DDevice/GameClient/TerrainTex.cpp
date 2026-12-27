@@ -598,7 +598,9 @@ struct Rva006C9270Device
 		Rva006C9270Texture *texture);
 };
 
-extern Rva006C9270Texture *Rva0133F478Textures[];
+// Textures is protected in DX8Wrapper; this view keeps its link name.
+struct DX8WrapperState : public DX8Wrapper { using DX8Wrapper::Textures; };
+#define Rva0133F478Textures ((Rva006C9270Texture **)DX8WrapperState::Textures)
 extern "C" unsigned int __identifier("?texture_changes@DX8Wrapper@@1IA");
 #define Rva01340560TextureChanges __identifier("?texture_changes@DX8Wrapper@@1IA")
 

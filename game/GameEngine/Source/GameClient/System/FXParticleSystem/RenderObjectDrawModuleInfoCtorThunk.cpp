@@ -6,7 +6,8 @@
 namespace FXParticleSystem
 {
 
-extern "C" char RenderObjectDrawModuleInfo_vtbl;
+extern "C" char __identifier("??_7RenderObjectDrawModuleInfo@FXParticleSystem@@6B@");
+#define RenderObjectDrawModuleInfo_vtbl __identifier("??_7RenderObjectDrawModuleInfo@FXParticleSystem@@6B@")
 
 class __declspec(novtable) RenderObjectDrawModuleInfo
 {

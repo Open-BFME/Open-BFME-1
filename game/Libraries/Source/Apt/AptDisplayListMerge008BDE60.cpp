@@ -6,7 +6,8 @@
 // VA 0x01337830 (one pointer) and VA 0x013377D8 (one pointer) are defined under
 // other types in Rva00F37830SizedDeallocation.cpp and as g_bfmeHolderBU.
 #pragma comment(linker, "/alternatename:?TheBfmeBufferFree@@3P6AXPAXH@ZA=?TheBfmeFree@@3P6AXPAXI@ZA")
-extern void (*TheBfmeBufferFree)(void *, int);
+extern "C" void (*__identifier("?TheBfmeFree@@3P6AXPAXI@ZA"))(void *, int);
+#define TheBfmeBufferFree __identifier("?TheBfmeFree@@3P6AXPAXI@ZA")
 
 class EAStringC
 {

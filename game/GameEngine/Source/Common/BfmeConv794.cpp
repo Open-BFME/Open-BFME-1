@@ -6,7 +6,8 @@
 #include <algorithm>
 
 
-extern void (__cdecl *g_bfmeFreeDXG)(void *what);
+extern "C" void (__cdecl *__identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA"))(void *what);
+#define g_bfmeFreeDXG __identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA")
 
 // retail 0x00893990: the cleanup bfmeGoDXG runs on itself.
 class Gen_00893990
@@ -33,7 +34,8 @@ class BfmeSubDXH
 	unsigned char m_bfmeHead[4];
 };
 
-extern void (__cdecl *g_bfmeDropDXH)(BfmeSubDXH *what);
+extern "C" void (__cdecl *__identifier("?g_bfmeSlot26VB@@3P6AXXZA"))(BfmeSubDXH *what);
+#define g_bfmeDropDXH __identifier("?g_bfmeSlot26VB@@3P6AXXZA")
 void __cdecl bfmeCallDXH(BfmeSubDXH *a, void *b, BfmeSubDXH *c);
 
 struct BfmeThingDXH

@@ -4,7 +4,8 @@
 
 // Open-BFME5 conversions: allocate-then-initialise bodies.
 
-extern void *g_bfme5RefVtable;
+extern "C" void *__identifier("??_7Rva00385E50VptrZeroObject@@6B@");
+#define g_bfme5RefVtable __identifier("??_7Rva00385E50VptrZeroObject@@6B@")
 
 struct Bfme5RefNode
 {

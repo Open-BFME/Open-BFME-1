@@ -35,20 +35,26 @@
 
 extern int R2Data01075520;
 extern int R2Data01083CFC;
-extern int R2Data01085DBC;
-extern int R2Data01088838;
+extern "C" int __identifier("??_7DamageInfoOutput@@6B@");
+#define R2Data01085DBC __identifier("??_7DamageInfoOutput@@6B@")
+extern "C" int __identifier("??_7RadarObject@@6B@");
+#define R2Data01088838 __identifier("??_7RadarObject@@6B@")
 extern int R2Data0109FB98;
 extern int R2Data010BA790;
 extern int R2Data010EC760;
-extern int R2Data010EC768;
-extern int R2Data01112ABC;
+extern "C" int __identifier("??_7Rva003B7740@@6B@");
+#define R2Data010EC768 __identifier("??_7Rva003B7740@@6B@")
+extern "C" int __identifier("??_7OwnerFieldsY005E4C10@@6B@");
+#define R2Data01112ABC __identifier("??_7OwnerFieldsY005E4C10@@6B@")
 extern int R2Data01126B2C;
 extern int R2Data011289D4;
 extern int R2Data01128A2C;
 extern int R2Data0109608C;
 extern "C" int __identifier("?g_NuggetVftableD8800@@3PAPAXA")[];
-extern int R2Data010EC784;
-extern int R2Data010F0540;
+extern "C" int __identifier("??_7Rva003B85F0@@6B@");
+#define R2Data010EC784 __identifier("??_7Rva003B85F0@@6B@")
+extern "C" int __identifier("??_7Rva0040AD80ReferenceState@@6B@");
+#define R2Data010F0540 __identifier("??_7Rva0040AD80ReferenceState@@6B@")
 extern int R2Data010F0FA0;
 extern int R2Data01126AFC;
 extern "C" int bfmeVftVG;

@@ -11,7 +11,8 @@
 
 #include "vector3.h"
 
-extern float g_bfmeStencilDepthRef;
+extern "C" float __identifier("?rva01346DD8@@3IA");
+#define g_bfmeStencilDepthRef __identifier("?rva01346DD8@@3IA")
 #define g_BfmeRender2DZ g_bfmeStencilDepthRef
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/render2d.h

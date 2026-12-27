@@ -226,7 +226,9 @@ extern "C" BfmeGameLogicPause *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
 extern ScriptEngine *TheScriptEngine;
 extern View *TheTacticalView;
 extern TerrainTracksRenderObjClassSystem *TheTerrainTracksRenderObjClassSystem;
-extern int g_bfmeY1058,TheW3DFrameLengthInMsec;
+extern int TheW3DFrameLengthInMsec;
+extern "C" int __identifier("?s_value@Rva0075B2F0@@2HA");
+#define g_bfmeY1058 __identifier("?s_value@Rva0075B2F0@@2HA")
 // Retail's counter at 0x012F804C is TU-local: only this unit's draw and the
 // 0x006EAB10 callback touch it, and draw's load/dec/store schedule needs that.
 static int g_006eab10;

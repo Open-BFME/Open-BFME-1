@@ -47,6 +47,10 @@
 #include "GameLogic/Module/HordeUpdate.h"
 #include "GameClient/Drawable.h"
 
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
+
 // BFME defines BitFlags<116>::parseFromINI once, out of line (retail
 // 0x00129810, BitFlagsParseFromINI.cpp); reference that body instead of
 // instantiating BitFlagsIO.h's Zero Hour template here.

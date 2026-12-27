@@ -15,6 +15,10 @@
 #include "Common/KindOf.h"
 #include "GameLogic/ObjectIter.h"
 
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
+
 class Object;
 class Player;
 typedef BitFlags<192> Rva00260180KindOfMask;

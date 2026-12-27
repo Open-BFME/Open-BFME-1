@@ -646,7 +646,8 @@ inline int Rva006F0300OwnedCount(void *player) {
     return rva006F0300Field<int,0x3d4>(player)-rva006F0300Field<int,0x3d8>(player);
 }
 class BFMERopeDrawable { public: const Coord3D *getPosition() const; };
-extern const char g_bfmeTokA450[];
+extern "C" const char __identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")[];
+#define g_bfmeTokA450 __identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")
 extern const char *const Rva00209130StatusNames[];
 struct Rva006F0300Drawable {
     char m_prefix[0xfc]; Object *m_object;

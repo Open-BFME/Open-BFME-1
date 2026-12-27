@@ -755,7 +755,9 @@ struct LightingData00747FF0 {
  char pad0950[0x46C]; bool field0DBC, field0DBD;
 };
 extern bool Flag0133F42F;
-extern LightingCoord00747FF0 Value012B4FC8,Value012B4FD8,Value012B4FE8;
+extern LightingCoord00747FF0 Value012B4FD8, Value012B4FE8;
+extern "C" LightingCoord00747FF0 __identifier("?g_bfmeTableFA@@3PAVBfmeEntryFA@@A");
+#define Value012B4FC8 __identifier("?g_bfmeTableFA@@3PAVBfmeEntryFA@@A")
 struct ShadowData00747FF0 { void *field00; unsigned int field04; };
 
 class Rva0074A680ParserRegistration {

@@ -1,7 +1,9 @@
 // Open-BFME5 conversions.
 
-extern "C" char g_bfmeVA1199[];
-extern "C" char g_bfmeVB1199[];
+extern "C" char __identifier("??_7Rva00490280@@6B@")[];
+#define g_bfmeVA1199 __identifier("??_7Rva00490280@@6B@")
+extern "C" char __identifier("??_7MapTransferLoadScreen@@6B@")[];
+#define g_bfmeVB1199 __identifier("??_7MapTransferLoadScreen@@6B@")
 
 class BfmeA1199;
 

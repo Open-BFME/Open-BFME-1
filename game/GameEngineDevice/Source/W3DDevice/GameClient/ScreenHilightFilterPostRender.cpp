@@ -32,7 +32,8 @@ struct ShaderComResource;
 extern "C" ShaderComResource *__identifier("?m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A");
 extern unsigned number_of_DX8_calls,HighlightColorIndex;
 struct Color{float x,y,z,w;};extern Color HighlightColors[];
-extern Color HighlightPixelConstants[];
+extern "C" Color __identifier("?Pixel_Shader_Constants@DX8Wrapper@@1PAVVector4@@A")[];
+#define HighlightPixelConstants __identifier("?Pixel_Shader_Constants@DX8Wrapper@@1PAVVector4@@A")
 unsigned bfmeCurrentCU();struct Cu{unsigned f[8];};
 void bfmeHighlightDrawQuad(unsigned);
 void bfmeHighlightApply(unsigned,void*,unsigned,Texture*,IDirect3DSurface8*,Texture*,IDirect3DSurface8*);

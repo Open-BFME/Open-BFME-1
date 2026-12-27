@@ -185,8 +185,10 @@ class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 #define g_bfmeStateDF ( *(Gen_00609320 **)&g_rva012F7048LivingWorld )
 
-extern const void *BfmeAptScreenQuitMenuVftable[];
-extern const void *BfmeAptScreenQuitMenuSecondaryVftable[];
+extern "C" const void *__identifier("??_7BfmeAptScreenQuitMenu@@6B_bfme_AptGameWindow@@@")[];
+#define BfmeAptScreenQuitMenuVftable __identifier("??_7BfmeAptScreenQuitMenu@@6B_bfme_AptGameWindow@@@")
+extern "C" const void *__identifier("??_7BfmeAptScreenQuitMenu@@6BBfmeAptScreenQuitMenuSecondary@@@")[];
+#define BfmeAptScreenQuitMenuSecondaryVftable __identifier("??_7BfmeAptScreenQuitMenu@@6BBfmeAptScreenQuitMenuSecondary@@@")
 class BfmeAptScreenQuitMenu;
 BfmeAptScreenQuitMenu *g_obj12F4B40 = 0;
 extern const char *g_012B7E30;

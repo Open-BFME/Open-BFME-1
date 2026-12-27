@@ -1275,7 +1275,8 @@ static __forceinline WideMember00394260 wideMember00394260() {
 #define D0002C7B4(self) ((((Receiver00394260*)(self))->*wideMember00394260())())
 #define D00025C98(s) (((_STL::string(__cdecl*)(const unsigned short*))j_00025c98)(s))
 // Witnessed 12-byte reference node, same vtable/layout as Bfme5NodeMakers.cpp.
-extern void *g_bfme5RefVtable;
+extern "C" void *__identifier("??_7Rva00385E50VptrZeroObject@@6B@");
+#define g_bfme5RefVtable __identifier("??_7Rva00385E50VptrZeroObject@@6B@")
 struct Bfme5RefNode { void *m_bfmeVptr; int m_bfmeRefCount; int m_bfmePad; };
 class TimedOperation00394260 { public: virtual void release(int deletingFlag); int m_refCount; };
 class LoadGameFadeHolder {

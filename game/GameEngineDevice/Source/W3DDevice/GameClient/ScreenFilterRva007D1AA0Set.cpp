@@ -44,7 +44,9 @@ extern "C" unsigned __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
 #define ScreenRenderStates __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 #define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
-extern unsigned ScreenStateChanges,number_of_DX8_calls;
+extern unsigned number_of_DX8_calls;
+extern "C" unsigned __identifier("?render_state_changes@DX8Wrapper@@1IA");
+#define ScreenStateChanges __identifier("?render_state_changes@DX8Wrapper@@1IA")
 class DX8Wrapper {
 public:
  static void Apply_Render_State_Changes();

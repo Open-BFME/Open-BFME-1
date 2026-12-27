@@ -575,8 +575,14 @@ enum {
 
 // BFME tests the two device globals directly where the reference calls
 // W3DShaderManager::canRenderToTexture().
-extern void *g_deviceGlobal;								///< retail [0x012F9D04]
-extern void *g_pixelShaderGlobal;							///< retail [0x012F9D0C]
+// Both surfaces are protected in W3DShaderManager; this view keeps their link names.
+struct W3DShaderManagerState : public W3DShaderManager
+{
+	using W3DShaderManager::m_oldRenderSurface;
+	using W3DShaderManager::m_newRenderSurface;
+};
+#define g_deviceGlobal W3DShaderManagerState::m_oldRenderSurface								///< retail [0x012F9D04]
+#define g_pixelShaderGlobal W3DShaderManagerState::m_newRenderSurface							///< retail [0x012F9D0C]
 
 // getChipset is DEFINED in this TU, and MSVC then reaches it with its private
 // convention for a static whose call sites it can all see -- which lets the

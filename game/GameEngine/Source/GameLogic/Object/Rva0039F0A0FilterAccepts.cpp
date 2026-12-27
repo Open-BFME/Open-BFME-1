@@ -105,7 +105,8 @@ public:
 private:
 	UnsignedInt m_words[6];
 };
-extern const BitFlags<116> KINDOFMASK_NONE;
+extern "C" const BitFlags<116> __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
 
 class ThingTemplate
 {

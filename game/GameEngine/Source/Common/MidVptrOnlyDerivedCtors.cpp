@@ -99,7 +99,8 @@ typedef bool Bool;
 // This base is the one non-empty member of the otherwise vptr-only family.
 // Keep the halfword clear and the bitfield updates in their retail order;
 // the late vptr write is the base constructor's own vftable store.
-extern "C" char GenBase009EB7D0_vtbl;
+extern "C" char __identifier("??_7ShdDefFactoryClass@@6B@");
+#define GenBase009EB7D0_vtbl __identifier("??_7ShdDefFactoryClass@@6B@")
 
 class __declspec(novtable) GenBase009EB7D0
 {

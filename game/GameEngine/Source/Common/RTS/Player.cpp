@@ -145,6 +145,10 @@ template Int BitFlags<116>::size() const;
 // link, so the AsciiString keys below go through the const char* overload.
 
 #include "GameNetwork/GameInfo.h"
+
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
 #undef aiMoveToPosition
 
 // Retail's BuildListInfo merges ZH's MemoryPoolObject and Snapshot bases (see

@@ -106,6 +106,10 @@
 
 #ifdef PM_CACHE_TERRAIN_HEIGHT
 #include "common/mapobject.h"
+
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
 #endif
 
 #ifdef DUMP_PERF_STATS

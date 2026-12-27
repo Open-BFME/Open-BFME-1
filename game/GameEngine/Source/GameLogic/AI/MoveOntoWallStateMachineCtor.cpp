@@ -37,10 +37,12 @@ public:
 	Rva000A19E0StateBase( void *machine, AsciiString name );
 };
 
-extern int g_AIEnterStateVTable;
+extern "C" int __identifier("??_7AIEnterState@@6B@");
+#define g_AIEnterStateVTable __identifier("??_7AIEnterState@@6B@")
 extern "C" int bfmeVftableAV;
 #define g_Rva01098188StateVTable bfmeVftableAV
-extern int g_AIMoveToStateVTable;
+extern "C" int __identifier("??_7AIMoveToState@@6B@");
+#define g_AIMoveToStateVTable __identifier("??_7AIMoveToState@@6B@")
 
 class AIEnterState : public Rva0014F280StateBase
 {

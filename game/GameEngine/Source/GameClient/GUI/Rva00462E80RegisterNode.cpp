@@ -32,7 +32,8 @@ class Rva00462DE0Table : public Rva004613F0Map
 {
 };
 
-extern Rva00462DE0Table g_Rva00462DE0_table;
+extern "C" Rva00462DE0Table __identifier("?TheBfmeObject_00C70070@@3VGen_00C70070Target@@A");
+#define g_Rva00462DE0_table __identifier("?TheBfmeObject_00C70070@@3VGen_00C70070Target@@A")
 
 // retail AsciiString view: buffer header with the length word at +4 and the
 // characters at +8, inlined by retail at every check below

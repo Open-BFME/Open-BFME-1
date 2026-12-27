@@ -1,4 +1,5 @@
-extern "C" void *BfmeBaseVUQVft[];
+extern "C" void *__identifier("??_7CrushDieModuleDataBase@@6B@")[];
+#define BfmeBaseVUQVft __identifier("??_7CrushDieModuleDataBase@@6B@")
 
 class BfmeMemAAO
 {

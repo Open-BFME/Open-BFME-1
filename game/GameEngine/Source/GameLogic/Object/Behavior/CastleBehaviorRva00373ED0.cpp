@@ -165,7 +165,8 @@ struct VptrZeroBlock24
 struct KindOfMaskType : public VptrZeroBlock24
 {
 };
-extern const KindOfMaskType KINDOFMASK_NONE;
+extern "C" const KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
 
 class KindOfMask
 {

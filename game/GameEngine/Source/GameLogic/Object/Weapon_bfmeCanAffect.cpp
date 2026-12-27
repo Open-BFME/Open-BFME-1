@@ -11,6 +11,10 @@
 #include "Common/GameType.h"
 #include "Common/KindOf.h"
 
+// KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
+extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
+#define KINDOFMASK_NONE __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B")
+
 enum WeaponStatus
 {
 	RVA001E6CE0_READY_TO_FIRE = 0,

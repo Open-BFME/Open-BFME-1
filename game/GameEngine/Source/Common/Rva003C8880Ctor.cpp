@@ -25,7 +25,8 @@ public:
 	Rva003C8880();
 };
 
-extern "C" const void *bfmeVftLivingWorldRegionManager[];
+extern "C" const void *__identifier("??_7LivingWorldRegionManager@@6B@")[];
+#define bfmeVftLivingWorldRegionManager __identifier("??_7LivingWorldRegionManager@@6B@")
 #pragma comment(linker, "/alternatename:_bfmeVftLivingWorldRegionManager=??_7LivingWorldRegionManager@@6B@")
 
 Rva003C8880::Rva003C8880()

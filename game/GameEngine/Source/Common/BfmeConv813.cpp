@@ -60,7 +60,8 @@ BfmeMadeEFA* __stdcall bfmeMakeEFA(void *arg)
 	return p;
 }
 
-extern "C" void *bfmeGlobalTable12A6918[];
+extern "C" void *__identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")[];
+#define bfmeGlobalTable12A6918 __identifier("?s_bitNameList@?$BitFlags@$0BDA@@@0PAPBDA")
 
 struct BfmeBitSetEFA
 {
