@@ -18,13 +18,23 @@ extern template std::basic_string<char, std::char_traits<char>, std::allocator<c
 // Byte-grouping never clusters these: the object address and the jump target
 // differ in every one, so no two share a masked byte pattern.
 
-class Gen_0005C450Target
+void bfmeForward_0005C450(void);
+namespace ATL
 {
-public:
-	void bfmeForward(void);					// retail 0x00018205
+class CImage
+{
+	// Token at +0, critical section at +4, image count at +0x1C (atlimage.h).
+	class CInitGDIPlus
+	{
+	public:
+		bool Init();
+	private:
+		unsigned char m_storage[32];
+	};
+	static CInitGDIPlus s_initGDIPlus;		// 0x0134FB18
+	friend void ::bfmeForward_0005C450(void);
 };
-
-extern Gen_0005C450Target TheBfmeObject_0005C450;		// 0x134fb18
+}
 class Gen_006D1870Target
 {
 public:
@@ -846,7 +856,7 @@ extern Gen_00C71580Target TheBfmeObject_00C71580;		// 0x134edf8
 // ?bfmeForward_0005C450@@YAXXZ
 void bfmeForward_0005C450(void)
 {
-	TheBfmeObject_0005C450.bfmeForward();
+	ATL::CImage::s_initGDIPlus.Init();
 }
 // ?bfmeForward_006D1870@@YAXXZ
 void bfmeForward_006D1870(void)

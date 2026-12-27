@@ -22,9 +22,17 @@ public:
 };
 }
 
-extern _STL::vector<Rva006F2910Element, Rva006F2910Allocator<Rva006F2910Element> > g_Va012F820C;
+typedef _STL::vector<Rva006F2910Element, Rva006F2910Allocator<Rva006F2910Element> > Rva006F2910Vector;
+
+// Begin, end and end of storage. Plain storage, so that this unit adds no
+// second initializer or teardown.
+struct Rva012F820CVectorStorage
+{
+	void *m_pointers[3];
+};
+Rva012F820CVectorStorage g_Va012F820C;
 
 void Rva00C70980Teardown()
 {
-	g_Va012F820C.~vector();
+	((Rva006F2910Vector *)&g_Va012F820C)->~vector();
 }

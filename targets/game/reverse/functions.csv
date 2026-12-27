@@ -14092,7 +14092,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DefragmentWedges@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ,,0x00A1617A,1717,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?DefragmentWedges@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ,,0x00A15B05,1589,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Deinit@SortingRendererClass@@SAXXZ,,0x0093BD60,151,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,
-?DeinitLanGameGadgets@@YAXXZ,,0x004CB010,301,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu_Deinit.cpp,matched,ILT-backed BFME LAN game options gadget teardown with descriptive state names
+?DeinitLanGameGadgets@@YAXXZ,,0x004CB010,301,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp,matched,ILT-backed BFME LAN game options gadget teardown with descriptive state names
 ?DelayOutputs@CProgram@D3DXShader@@IAEJXZ,,0x00A6FFF0,619,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Deleta_All_Values@RegistryClass@@QAEXXZ,,0x009DD400,235,game/Libraries/Source/WWVegas/WWLib/registry.cpp,matched,
 ?Delete@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A2688D,59,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -18730,7 +18730,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva000DFA50Noop@@YAXXZ,,0x000DFA50,1,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,carved one-byte return with no proven semantic owner; address-derived no-op name
 ?Rva000DFB80@@YAPAVR1DwordPair@@PAV1@HH@Z,,0x000DFB80,18,game/GameEngine/Source/Common/R1SmallFieldInitialisers.cpp,matched,small field initialiser; ten unrelated shapes that shared only a mnemonic sequence; identity not recovered
 ?Rva000E0D00Noop@@YAXXZ,,0x000E0D00,1,game/GameEngine/Source/Common/Rva000E0D00Noop.cpp,matched,carved ret boundary and generated thunk caller prove an empty cdecl body; no semantic owner evidence
-?Rva000E3750Get@@YAPAXXZ,,0x000E3750,6,game/GameEngine/Source/Common/Bfme/Rva000E3750Get.cpp,matched,address-derived constant pointer leaf; immediate and return recovered directly
+?getFieldParse@PlayerTemplate@@SAPBUFieldParse@@XZ,,0x000E3750,6,game/GameEngine/Source/Common/RTS/PlayerTemplate.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000e3750-player-template-field-parse.md
 ?Rva000E3C10@@YAPAURva000E3C10Elem@@PAU1@IPAX@Z,,0x000E3C10,44,game/GameEngine/Source/Common/Q3StridedElementInitLoop.cpp,matched,strided per-element init loop; stride axis plus helper axis; identity not recovered
 ?Rva000E43B0Noop@@YAXXZ,,0x000E43B0,1,game/GameEngine/Source/Common/Rva000E43B0TinyNoops.cpp,matched,carved one-byte ret reached only through unresolved ILT 0x00023B96; no semantic owner evidence; address-qualified no-op
 ?Rva000E43D0@@YAXXZ,,0x000E43D0,1,game/GameEngine/Source/Common/RvaTinyCarvedSet.cpp,matched,carved ret-only boundary at 0x000E43D0; generated thunk caller gives no semantic identity; address-derived name

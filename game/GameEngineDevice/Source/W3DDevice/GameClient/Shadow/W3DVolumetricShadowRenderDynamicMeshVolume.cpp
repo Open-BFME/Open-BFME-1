@@ -211,12 +211,9 @@ class ShadowDebug007BC270 { public:
  virtual void slot68();
  virtual ShadowLog007BC270* stream(int,int);
 };
-// Retail 0x01336E5C is the debug-manager pointer cell; the dir32 record already
-// holds the address spelling below, so reference the slot by address and cast.
-// Retired spelling this TU alone emitted: ?debug01336E5C@@3PAVShadowDebug007BC270@@A
-class VDispatch;
-extern VDispatch *g_Va01336E5C;
-static inline ShadowDebug007BC270 *debugAt() { return (ShadowDebug007BC270 *)g_Va01336E5C; }
+// The debug-manager pointer cell 0x01336E5C, defined in Rva00F36E5C.cpp.
+extern void *g_Rva00F36E5C;
+static inline ShadowDebug007BC270 *debugAt() { return (ShadowDebug007BC270 *)g_Rva00F36E5C; }
 bool _bfme_debugReportingEnabled();
 void _bfme_debugRecordCallsite(int);
 class RenderObjClass { public:
@@ -310,6 +307,3 @@ void W3DVolumetricShadow::RenderDynamicMeshVolume(int meshIndex,int lightIndex,c
  nShadowVertsInBuf+=numVerts; nShadowStartBatchVertex=nShadowVertsInBuf;
  nShadowIndicesInBuf+=numIndex; nShadowStartBatchIndex=nShadowIndicesInBuf;
 }
-
-// Both names are the datum at 0x01336E5C.
-#pragma comment(linker, "/alternatename:?g_Va01336E5C@@3PAVVDispatch@@A=?g_Rva00F36E5C@@3PAXA")

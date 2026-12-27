@@ -11,14 +11,28 @@ private:
     unsigned char m_storage[32];
 };
 
-// 32-byte critical section, under the name dir32_addresses.csv records.
-extern unsigned long g_token0134FB18;
+void bfmeRva00C6E2F2InitializeCriticalSection();
+namespace ATL
+{
+class CImage
+{
+	// Token at +0, critical section at +4, image count at +0x1C (atlimage.h).
+	class CInitGDIPlus
+	{
+		unsigned char m_storage[32];
+	};
+	static CInitGDIPlus s_initGDIPlus;		// 0x0134FB18
+	friend void ::bfmeRva00C6E2F2InitializeCriticalSection();
+};
+}
+ATL::CImage::CInitGDIPlus ATL::CImage::s_initGDIPlus;
+
 void rva00C715AARelease();
 extern "C" int __cdecl atexit(void (__cdecl *callback)());
 
 void bfmeRva00C6E2F2InitializeCriticalSection()
 {
-    new (&g_token0134FB18) Rva009F67EDCriticalSection;
+    new (&ATL::CImage::s_initGDIPlus) Rva009F67EDCriticalSection;
     atexit(rva00C715AARelease);
 }
 

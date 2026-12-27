@@ -19,9 +19,10 @@ struct BfmeStaticAAO
 	BfmeMemBAAO m_bfme2CAAO;
 	unsigned char m_bfmeGapAAO[0x38 - 0x2c - 1];
 	BfmeMemAAO m_bfme38AAO;
+	unsigned char m_bfmeTailAAO[0x5c - 0x38 - 1];		// GeometryInfo is 0x5C bytes
 };
 
-extern BfmeStaticAAO g_bfmeStaticAAO;
+BfmeStaticAAO g_bfmeStaticAAO;
 
 void bfmeTeardownAAO();
 

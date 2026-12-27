@@ -18,8 +18,20 @@ class Rva009F67EDCriticalSection
 {
     unsigned char m_storage[32];
 };
-// 32-byte critical section, under the name dir32_addresses.csv records.
-extern unsigned long g_token0134FB18;
+void rva00C715AARelease();
+namespace ATL
+{
+class CImage
+{
+	// Token at +0, critical section at +4, image count at +0x1C (atlimage.h).
+	class CInitGDIPlus
+	{
+		unsigned char m_storage[32];
+	};
+	static CInitGDIPlus s_initGDIPlus;		// 0x0134FB18
+	friend void ::rva00C715AARelease();
+};
+}
 class BfmeK1040
 {
 public:
@@ -29,6 +41,6 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
 
 void rva00C715AARelease()
 {
-    ((BfmeK1040 *)&g_token0134FB18)->bfmeGo1040K();
-    DeleteCriticalSection((char *)&g_token0134FB18 + 4);
+    ((BfmeK1040 *)&ATL::CImage::s_initGDIPlus)->bfmeGo1040K();
+    DeleteCriticalSection((char *)&ATL::CImage::s_initGDIPlus + 4);
 }

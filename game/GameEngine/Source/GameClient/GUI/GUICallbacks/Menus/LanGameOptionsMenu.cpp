@@ -1294,7 +1294,36 @@ if (TheLAN != NULL)
 }
 
 // The retail teardown is defined in LanGameOptionsMenu_Deinit.cpp.
-void DeinitLanGameGadgets( void );
+// LANAPI's active game window at +0x5C, cleared with the gadgets.
+struct LanActiveGameWindowView
+{
+	char m_fields[0x5c];
+	void *m_activeGameWindow;
+};
+
+void DeinitLanGameGadgets( void )
+{
+	parentLanGameOptions = NULL;
+	buttonEmote = NULL;
+	buttonSelectMap = NULL;
+	buttonStart = NULL;
+	buttonBack = NULL;
+	listboxChatWindowLanGame = NULL;
+	if (TheLAN)
+		((LanActiveGameWindowView *)TheLAN)->m_activeGameWindow = NULL;
+	textEntryChat = NULL;
+	textEntryMapDisplay = NULL;
+	windowMap = NULL;
+	for (Int i = 0; i < MAX_SLOTS; i++)
+	{
+		comboBoxPlayer[i] = NULL;
+		comboBoxColor[i] = NULL;
+		comboBoxPlayerTemplate[i] = NULL;
+		comboBoxTeam[i] = NULL;
+		buttonAccept[i] = NULL;
+		buttonMapStartPosition[i] = NULL;
+	}
+}
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the Lan Game Options Menu */
