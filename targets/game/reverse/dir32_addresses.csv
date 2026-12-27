@@ -941,7 +941,6 @@ name,va
 ??_7AnimationSoundClientBehavior@@6BRva00605710Middle@@@,0x011155A0
 ??_7AnimationSoundClientBehaviorModuleData@@6B@,0x011155E0
 ??_7AnimationSoundClientBehaviorModuleDataBase@@6B@,0x01073744
-??_7AnimationSteeringUpdateModuleData@@6B@,0x01080EE0
 ??_7ApplyRandomForceNugget@@6B@,0x010EC764
 ??_7AptInteger@@6B@,0x01136400
 ??_7AptMapPreviewFunctorWrapper@@6B@,0x01106818
@@ -2812,7 +2811,6 @@ name,va
 ??_7OverchargeBehavior@@6BPB_Iface1@@@,0x010A7130
 ??_7OverchargeBehavior@@6BPB_Iface2@@@,0x010A7124
 ??_7OverchargeBehaviorInterface@@6B@,0x010A1BFC
-??_7OverchargeBehaviorModuleData@@6B@,0x0107D534
 ??_7Overridable@@6B@,0x0107FCB0
 ??_7OwnerFieldsY005E4C10@@6B@,0x01112ABC
 ??_7OwnerFieldsY005E6290@@6B@,0x01112A4C
@@ -3641,7 +3639,6 @@ name,va
 ??_7Rva0033C070TailDtor@@6B@,0x010E75C0
 ??_7Rva0034C5E0@@6B@,0x010E7D00
 ??_7Rva0034E2E0@@6B@,0x010E7D00
-??_7Rva0035F110TailDtor@@6B@,0x010E8D28
 ??_7Rva0035FF10@@6B@,0x010E8EA8
 ??_7Rva0035FF30Deleting@@6B@,0x010E8EA8
 ??_7Rva003851B0Deleting@@6B@,0x010EAD58
@@ -5252,7 +5249,6 @@ name,va
 ??_7TeamRelationMap@@6B@,0x01085EE0
 ??_7TeamRelationPoolObject@@6B@,0x01073744
 ??_7TeamTemplateInfo@@6B@,0x01085E70
-??_7TechBuildingBehaviorModuleData@@6B@,0x0107D534
 ??_7TemporarilyDefectUpdate@@6BPB_DeepBase@@@,0x010C4DCC
 ??_7TemporarilyDefectUpdate@@6BPB_Iface1@@@,0x010C4D08
 ??_7TemporarilyDefectUpdate@@6BPB_Iface2@@@,0x010C4CF8

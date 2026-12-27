@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// Twenty-four 67-byte __thiscall destructors, one shape.  Retail:
+// Twenty-three 67-byte __thiscall destructors, one shape.  Retail:
 //
 //     push -1 / push <ehdata> / fs:[0] frame ; EH state 0, `this` at [esp+4]
 //     lea ecx,[esi+<OFFSET>] / call <REL32>   ; destroy the member at OFFSET
@@ -176,7 +176,6 @@ struct Mem0027E9C0Element
 // that vector also makes the already-matched 0x0027EED0 owner call it directly.
 typedef _STL::vector<Mem0027E9C0Element> Mem0027E9C0;
 
-BFME_TWO_MEMBER_DTOR( Rva00126CF0, Inner01073744, Rva00887940Member, 4 )
 BFME_TWO_MEMBER_DTOR( Rva00126FC0, Inner01073744, Rva00887940Member, 64 )
 BFME_TWO_MEMBER_DTOR( Rva00127190, Inner01073744, Rva00887940Member, 64 )
 BFME_TWO_MEMBER_DTOR( Rva00127220, Inner01073744, Rva00887940Member, 64 )

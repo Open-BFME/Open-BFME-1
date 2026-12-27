@@ -19,7 +19,7 @@ void bfmeGo1016T(void);
 
 STARTUP_SUBSYSTEM( Rva01075FC4Subsystem )	// ThePlayerAITypeSet
 STARTUP_SUBSYSTEM( Rva01075F6CSubsystem )	// TheAttributeModifierStore
-STARTUP_SUBSYSTEM( Rva01075D24Subsystem )	// TheHouseColorSystem
+STARTUP_SUBSYSTEM( HouseColorSystem )	// TheHouseColorSystem
 
 void Rva01075FC4Subsystem::init() {}
 void Rva01075FC4Subsystem::reset() {}
@@ -32,10 +32,10 @@ void Rva01075F6CSubsystem::init()
 void Rva01075F6CSubsystem::reset() {}
 void Rva01075F6CSubsystem::update() {}
 
-void Rva01075D24Subsystem::init()
+void HouseColorSystem::init()
 {
 	bfmeGo1016T();
 }
-void Rva01075D24Subsystem::reset() {}
-void Rva01075D24Subsystem::update() {}
+void HouseColorSystem::reset() {}
+void HouseColorSystem::update() {}
 

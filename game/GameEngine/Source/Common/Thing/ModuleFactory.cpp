@@ -1,11 +1,9 @@
-// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/modulefactorymoduledatadtors /Iinputs/reference/shims/asciistring8 /Iinputs/reference/shims/specialpowermoduledata /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
+// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/modulefactorymoduledatadtors /Iinputs/reference/shims/moduledata /Iinputs/reference/shims/asciistring8 /Iinputs/reference/shims/specialpowermoduledata /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
-// BFME: retail's ModuleData constructors run a 16-byte base constructor at
-// 0x009A1A30 -- vptr store plus a zeroed dword at +4 -- and every byte-verified
-// caller in this TU encodes it. The ZH headers spell that base `Snapshot`, whose
-// own ledger body (0x0006B180, 9 bytes) no retail call site reaches at all, so
-// the TU-local spelling below is what carries the address; eight other TUs pin
-// their own stand-in name at 0x009A1A30 the same way.
+// BFME: retail's ModuleData constructors run Snapshot's inline -- the factories'
+// own bodies (0x00123970, 0x00125B10) store their table and call nothing. The
+// moduledata shim's Snapshot.h spells that. Its destructor stays a call to the
+// TU-local name below, whose address the byte-verified destructors encode.
 #define Snapshot BfmeModuleFactoryBase
 
 /*

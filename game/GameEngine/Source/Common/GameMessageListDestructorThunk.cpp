@@ -1,22 +1,10 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /O2
 
-class __declspec(novtable) GameMessageList
-{
-public:
-	virtual ~GameMessageList();
-};
+// Incremental-link thunk 0x0000E421: one jump to GameMessageList's destructor
+// at 0x0008A450, which MessageStream's and CommandList's destructors call.
+extern "C" void __identifier("??1GameMessageList@@UAE@XZ")();
 
-class GameMessageListDestructorShim
+void j_0000e421()
 {
-public:
-	void destroy();
-};
-
-GameMessageList::~GameMessageList()
-{
-	((GameMessageListDestructorShim *)this)->destroy();
+	__identifier("??1GameMessageList@@UAE@XZ")();
 }
-
-// The callees below have a byte-matched retail body under another name;
-// each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?destroy@GameMessageListDestructorShim@@QAEXXZ=??1OverchargeBehaviorModuleData@@UAE@XZ")

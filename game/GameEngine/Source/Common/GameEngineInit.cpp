@@ -58,6 +58,9 @@ public:
 	virtual void postProcessLoad();
 	virtual void reset();
 	virtual void update();
+	virtual bool rva00067940(int arg);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int arg);
 	void setName(AsciiString name) { m_name = name; }
 protected:
 	AsciiString m_name;
@@ -107,13 +110,10 @@ public:
 // These subsystem constructors are called here, but the ledger already files
 // their bodies under other names.  The calls keep the ledger's names; the
 // registered subsystem names below are the evidence for what they build.
-class DeletionUpdateModuleData { public: DeletionUpdateModuleData(); char m_data[0x10]; };
 class Rva000659C0 { public: Rva000659C0(); char m_data[0x10]; };
-class AnimationSteeringUpdateModuleData { public: AnimationSteeringUpdateModuleData(); char m_data[0xc]; };
 class FileSystem { public: FileSystem(); void init(); char m_data[0x14]; };
 class Rva001B0BC0Store { public: Rva001B0BC0Store(); char m_data[0x1c]; };
 class Gen_000FDA80 { public: Gen_000FDA80(); char m_data[0x14]; };
-class SupplyCenterProductionExitUpdateModuleData { public: SupplyCenterProductionExitUpdateModuleData(); char m_data[0x20]; };
 class Rva00076B60 { public: Rva00076B60(); char m_data[0x10]; };
 class Rva00880F00Subsystem { public: Rva00880F00Subsystem(); char m_data[0x10]; };
 class BfmeOwnBY { public: BfmeOwnBY(); char m_data[0x2c]; };
@@ -126,7 +126,7 @@ class GlobalLanguage { public: GlobalLanguage(); char m_data[0x138]; };
 class Eva { public: Eva(); char m_data[0x6c]; };
 class UpgradeCenter { public: UpgradeCenter(); char m_data[0x14]; };
 class MultiplayerSettings { public: MultiplayerSettings(); char m_data[0x88]; };
-class TerrainTypeCollection;
+class TerrainTypeCollection { public: TerrainTypeCollection(); char m_data[0xc]; };
 class TerrainRoadCollection { public: TerrainRoadCollection(); char m_data[0x10]; };
 class GlobalWeatherSystem { public: GlobalWeatherSystem(); char m_data[0x50]; };
 class SidesList { public: SidesList(); char m_data[0x9ec]; };
@@ -141,7 +141,7 @@ class SpecialPowerStore { public: SpecialPowerStore(); char m_data[0x18]; };
 class DamageFXStore { public: DamageFXStore(); char m_data[0x1c]; };
 class ArmorStore;
 class BuildAssistant;
-class EmotionSystem;
+class EmotionSystem { public: EmotionSystem(); char m_data[0x20]; };
 class LightPointSystem { public: LightPointSystem(); char m_data[0x14]; };
 class ExperienceLevelSystem { public: ExperienceLevelSystem(); char m_data[0x30]; };
 class LivingWorldManager { public: LivingWorldManager(); char m_data[0x2a4]; };
@@ -202,12 +202,11 @@ public:
 private:
 	void *m_first, *m_last, *m_end;
 };
-class HouseColorSystem;
-class Rva01075D24Subsystem : public SubsystemInterface
+class HouseColorSystem : public SubsystemInterface
 {
 public:
-	Rva01075D24Subsystem() : m_first(0), m_last(0) {}
-	virtual ~Rva01075D24Subsystem();
+	HouseColorSystem() : m_first(0), m_last(0) {}
+	virtual ~HouseColorSystem();
 	virtual void init();
 	virtual void reset();
 	virtual void update();
@@ -320,7 +319,7 @@ extern GameResultsInterface *TheGameResultsQueue;
 extern SubsystemInterfaceList *TheSubsystemList;
 class NameKeyGenerator { public: NameKeyGenerator(); virtual void slot0(); virtual void init(); char m_data[0x2bf58]; };
 extern NameKeyGenerator *TheNameKeyGenerator;
-class CommandList { public: virtual void slot0(); virtual void init(); };
+class CommandList { public: CommandList(); virtual void slot0(); virtual void init(); char m_data[0xc]; };
 extern CommandList *TheCommandList;
 extern char *CommandsAt012ED5F4;
 extern FileSystem *TheFileSystem;
@@ -485,9 +484,6 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 class GameEngine : public SubsystemInterface
 {
 public:
-	virtual void g18();
-	virtual void g1c();
-	virtual void g20();
 	virtual void init(Int argc, char *argv[]);
 	virtual void g28();
 	virtual void setFramesPerSecondLimit(Int fps);
@@ -570,9 +566,9 @@ void GameEngine::init(Int argc, char *argv[])
 		Rva009C8660Body(language.str());
 		TheNameKeyGenerator = new NameKeyGenerator;
 		TheNameKeyGenerator->init();
-		TheCommandList = (CommandList *)new DeletionUpdateModuleData;
+		TheCommandList = new CommandList;
 		TheCommandList->init();
-		(CommandList *&)CommandsAt012ED5F4 = (CommandList *)new DeletionUpdateModuleData;
+		(CommandList *&)CommandsAt012ED5F4 = new CommandList;
 		((CommandList *)CommandsAt012ED5F4)->init();
 
 		BFMECRCWriter xferCRC(true);
@@ -600,7 +596,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheScienceStore, "TheScienceStore", new ScienceStore, xfer);
 		initSubsystem(TheUpgradeCenter, "TheUpgradeCenter", new UpgradeCenter, xfer);
 		initSubsystem(TheMultiplayerSettings, "TheMultiplayerSettings", new MultiplayerSettings, xfer);
-		initSubsystem(TheTerrainTypes, "TheTerrainTypes", (TerrainTypeCollection *)new AnimationSteeringUpdateModuleData, xfer);
+		initSubsystem(TheTerrainTypes, "TheTerrainTypes", new TerrainTypeCollection, xfer);
 		initSubsystem(TheTerrainRoads, "TheTerrainRoads", new TerrainRoadCollection, xfer);
 		initSubsystem(TheCDManager, "TheCDManager", CreateCDManager(), 0);
 		initSubsystem((GlobalWeatherSystem *&)TheGlobalWeatherSystem, "TheGlobalWeatherSystem", new GlobalWeatherSystem, 0);
@@ -621,7 +617,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheDamageFXStore, "TheDamageFXStore", new DamageFXStore, xfer);
 		initSubsystem(TheArmorStore, "TheArmorStore", (ArmorStore *)new Rva001B0BC0Store, xfer);
 		initSubsystem(TheBuildAssistant, "TheBuildAssistant", (BuildAssistant *)new Gen_000FDA80, 0);
-		initSubsystem(TheEmotionSystem, "TheEmotionSystem", (EmotionSystem *)new SupplyCenterProductionExitUpdateModuleData, 0);
+		initSubsystem(TheEmotionSystem, "TheEmotionSystem", new EmotionSystem, 0);
 		initSubsystem(TheThingFactory, "TheThingFactory", createThingFactory(), xfer);
 		initSubsystem(TheLightPointSystem, "TheLightPointSystem", new LightPointSystem, xfer);
 		initSubsystem(TheExperienceLevelSystem, "TheExperienceLevelSystem", new ExperienceLevelSystem, xfer);
@@ -644,7 +640,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheRadar, "TheRadar", createRadar(), 0);
 		initSubsystem(TheVictoryConditions, "TheVictoryConditions", createVictoryConditions(), 0);
 		initSubsystem(TheMetaMap, "TheMetaMap", new MetaMap, 0);
-		initSubsystem(TheHouseColorSystem, "TheHouseColorSystem", (HouseColorSystem *)new Rva01075D24Subsystem, 0);
+		initSubsystem(TheHouseColorSystem, "TheHouseColorSystem", new HouseColorSystem, 0);
 		initSubsystem((LivingWorldCampaignManager *&)TheLivingWorldCampaignManager, "TheLivingWorldCampaignManager", (LivingWorldCampaignManager *)new BfmeOwnBY, 0);
 		initSubsystem(TheVictorySystem, "TheVictorySystem", new VictorySystem, 0);
 		AsciiString commandMap;

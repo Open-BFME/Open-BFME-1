@@ -1,4 +1,4 @@
-// Seven destructors that end -- do not begin -- with a vftable store, and the
+// Six destructors that end -- do not begin -- with a vftable store, and the
 // mnemonic family turned out to be TWO NESTING DEPTHS.
 //
 // WHAT THE BYTES SHOW.  A __thiscall with the standard fs:[0] frame, two
@@ -12,13 +12,13 @@
 // subobject sitting at offset 0 whose destructor body is empty, so that all it
 // leaves behind is its own vptr store.  It follows that the class ITSELF is not
 // polymorphic -- there is no opening store -- and that the offset-0 subobject
-// is destroyed last, i.e. declared first.  ALL SEVEN ROWS STORE THE SAME
-// VFTABLE ADDRESS, so all seven contain the same offset-0 type; that is a
-// DIR32 operand, so it costs no pin and one class covers all seven without
+// is destroyed last, i.e. declared first.  ALL SIX ROWS STORE THE SAME
+// VFTABLE ADDRESS, so all six contain the same offset-0 type; that is a
+// DIR32 operand, so it costs no pin and one class covers all six without
 // tripping the one-class-one-address rule.
 //
 // THE SPLIT IS IN THE EH STATE NUMBERS, AND IT IS A REAL SOURCE DIFFERENCE.
-// Four rows drive the state 1 then 0 (the second store shrinking to a byte
+// Three rows drive the state 1 then 0 (the second store shrinking to a byte
 // form, hence 80 bytes); three drive it 0 then 1 (both stores full dwords,
 // hence 83).  MSVC numbers destructor unwind states by how deeply the cleanup
 // is nested, and probing settles it: a FLAT class {P; A; B} gives 1 then 0,
@@ -108,7 +108,6 @@ struct AttributeModifierAuraUpdateModuleDataMemberD
 };
 
 R4_VPTR_TAIL_FLAT( Rva000FFCA0, 0x28, Gen000FF700, Gen000FF7D0 )
-R4_VPTR_TAIL_FLAT( Rva00126DD0, 4, Gen00887940, Gen00887940 )
 R4_VPTR_TAIL_FLAT_TIGHT( Rva001DC400, Gen00887940, Gen000658A0 )
 
 R4_VPTR_TAIL_NESTED( Rva0012B8E0, AttributeModifierAuraUpdateModuleDataMemberD, 0x64, Gen00887940 )

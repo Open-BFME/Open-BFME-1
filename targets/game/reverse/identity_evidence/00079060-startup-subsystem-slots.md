@@ -24,5 +24,5 @@ The two destructors 0x00078D90 and 0x00077560 destroy a vector at +8 and then
 the SubsystemInterface base, and only these classes' deleting destructors call
 them.
 
-Open: 0x0006E2F0 and 0x0006E320 are filed as HijackerUpdateModuleData. This
-table says they belong to TheHouseColorSystem's class. That is not changed here.
+0x0006E2F0 and 0x0006E320 belong to the class of TheHouseColorSystem as well; see
+0008a430-subsystems-not-module-data.md.

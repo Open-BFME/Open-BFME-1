@@ -1,39 +1,39 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
-// Open-BFME5: clean C++ lift of the retail module-data destructor.
+// EmotionSystem dtor, slot 0 of vtable 0x010EA8D4. Filed as
+// SupplyCenterProductionExitUpdate module data before, hence the file name.
+// Evidence: targets/game/reverse/identity_evidence/0008a430-subsystems-not-module-data.md
 
 #include <vector>
 
-class SupplyCenterProductionExitEntry
+class EmotionTrackerUpdateEntry
 {
 public:
-	~SupplyCenterProductionExitEntry();
+	~EmotionTrackerUpdateEntry();
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class S4Base009A1A40
+class SubsystemInterface
 {
 public:
-	virtual ~S4Base009A1A40();
+	virtual ~SubsystemInterface();
 
 private:
-	unsigned int m_moduleTagNameKey;
+	unsigned int m_name;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyCenterProductionExitUpdate.h
-class SupplyCenterProductionExitUpdateModuleData : public S4Base009A1A40
+class EmotionSystem : public SubsystemInterface
 {
 public:
-	virtual ~SupplyCenterProductionExitUpdateModuleData();
+	virtual ~EmotionSystem();
 
 private:
-	std::vector<SupplyCenterProductionExitEntry *> m_entries;
+	std::vector<EmotionTrackerUpdateEntry *> m_entries;
 	std::vector<unsigned int> m_values;
 };
 
-// ??1SupplyCenterProductionExitUpdateModuleData@@UAE@XZ
-SupplyCenterProductionExitUpdateModuleData::~SupplyCenterProductionExitUpdateModuleData()
+// ??1EmotionSystem@@UAE@XZ
+EmotionSystem::~EmotionSystem()
 {
-	for (std::vector<SupplyCenterProductionExitEntry *>::iterator it = m_entries.begin(); it != m_entries.end(); ++it)
+	for (std::vector<EmotionTrackerUpdateEntry *>::iterator it = m_entries.begin(); it != m_entries.end(); ++it)
 		delete *it;
 }

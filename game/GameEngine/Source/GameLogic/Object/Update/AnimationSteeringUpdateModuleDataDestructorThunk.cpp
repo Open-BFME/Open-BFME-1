@@ -1,42 +1,42 @@
 // cl: /DNDEBUG /MD /EHsc
-// Open-BFME5: lift ModuleData dtor MASM dump to clean C++.
+// TerrainTypeCollection dtor, slot 0 of vtable 0x01080EE0. Filed as
+// AnimationSteeringUpdate module data before, hence the file name.
+// Evidence: targets/game/reverse/identity_evidence/0008a430-subsystems-not-module-data.md
 // Retail SEH dtor walking the linked list at this+0x08 (m_next at +0x20),
 // deleting each node via its scalar deleting destructor and storing the
 // advanced head back each iteration, then calling the base class dtor
-// (ICF-folded @0x009A1A40).
+// at 0x009A1A40.
 
-class SteeringNode
+class TerrainType
 {
 public:
-	virtual ~SteeringNode();
+	virtual ~TerrainType();
 	char m_pad[0x1c];
-	SteeringNode *m_next;	// +0x20
+	TerrainType *m_next;	// +0x20
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class S4Base009A1A40
+class SubsystemInterface
 {
 public:
-	virtual ~S4Base009A1A40();	// out-of-line; pinned at 0x009A1A40
-	unsigned int m_04;
+	virtual ~SubsystemInterface();	// out-of-line; pinned at 0x009A1A40
+	unsigned int m_name;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AnimationSteeringUpdate.h
-class AnimationSteeringUpdateModuleData : public S4Base009A1A40
+class TerrainTypeCollection : public SubsystemInterface
 {
 public:
-	virtual ~AnimationSteeringUpdateModuleData();
+	virtual ~TerrainTypeCollection();
 
 private:
-	SteeringNode *m_head;	// +0x08
+	TerrainType *m_head;	// +0x08
 };
 
-// ??1AnimationSteeringUpdateModuleData@@UAE@XZ
-AnimationSteeringUpdateModuleData::~AnimationSteeringUpdateModuleData()
+// ??1TerrainTypeCollection@@UAE@XZ
+TerrainTypeCollection::~TerrainTypeCollection()
 {
 	while (m_head)
 	{
-		SteeringNode *next = m_head->m_next;
+		TerrainType *next = m_head->m_next;
 		delete m_head;
 		m_head = next;
 	}

@@ -1,38 +1,39 @@
 // cl: /DNDEBUG /MD /EHsc
-// Open-BFME5: DeletionUpdateModuleData dtor.
+// CommandList dtor, slot 0 of vtable 0x0107D5BC. Filed as DeletionUpdate module
+// data before, hence the file name.
+// Evidence: targets/game/reverse/identity_evidence/0008a430-subsystems-not-module-data.md
 // Walk list at +0x08 (next +0x04), delete, zero head and +0x0c, base dtor.
 
-class DeletionNode
+class GameMessage
 {
 public:
-	virtual ~DeletionNode();
-	DeletionNode *m_next; // +0x04
+	virtual ~GameMessage();
+	GameMessage *m_next; // +0x04
 };
 
-class DeletionUpdateModuleDataBase
+class GameMessageList
 {
 public:
-	virtual ~DeletionUpdateModuleDataBase();
+	virtual ~GameMessageList();
 	unsigned int m_04;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DeletionUpdate.h
-class DeletionUpdateModuleData : public DeletionUpdateModuleDataBase
+class CommandList : public GameMessageList
 {
 public:
-	virtual ~DeletionUpdateModuleData();
+	virtual ~CommandList();
 private:
-	DeletionNode *m_head; // +0x08
+	GameMessage *m_head; // +0x08
 	unsigned int m_0c; // +0x0c zeroed after walk
 };
 
-// ??1DeletionUpdateModuleData@@UAE@XZ
-DeletionUpdateModuleData::~DeletionUpdateModuleData()
+// ??1CommandList@@UAE@XZ
+CommandList::~CommandList()
 {
-	DeletionNode *p = m_head;
+	GameMessage *p = m_head;
 	while (p)
 	{
-		DeletionNode *next = p->m_next;
+		GameMessage *next = p->m_next;
 		delete p;
 		p = next;
 	}

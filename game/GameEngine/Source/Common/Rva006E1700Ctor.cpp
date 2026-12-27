@@ -1,16 +1,16 @@
 // cl: /O2 /Ob0
 
-class Rva006E1700Base
+class Rva0040B200Subsystem
 {
 public:
-	Rva006E1700Base();
+	Rva0040B200Subsystem();
 	virtual void handle();
 
 private:
 	char m_pad[0x08];
 };
 
-class Rva006E1700 : public Rva006E1700Base
+class Rva006E1700 : public Rva0040B200Subsystem
 {
 	int m_0C;
 	int m_10;

@@ -2665,7 +2665,6 @@ name,address,notes
 ??0BfmeMeshVecERF@@QAE@PAVBfmeMeshERF@@@Z,0x00946FE0,pin
 ??0BfmeMidZL@@QAE@PAV0@@Z,0x00036246
 ??0BfmeModuleDataSnapshotBase@@QAE@XZ,0x009A1A30,"BFME module-data base constructor: the 16-byte body every ModuleData ctor calls, folded with ??0SubsystemInterface@@QAE@XZ"
-??0BfmeModuleFactoryBase@@QAE@XZ,0x009A1A30,ModuleFactory TU-local name for the base constructor its ModuleData ctors run
 ??0BfmeMsg1052@@QAE@PADH@Z,0x007E8850,FESL message ctor alias used by bfmeDo1052
 ??0BfmeMsg803A00@@QAE@PADH@Z,0x007E8850,FESL msg ctor for 0x00803A00
 ??0BfmeMsg803B60@@QAE@PADH@Z,0x007E8850,FESL msg ctor for 0x00803B60
@@ -3741,7 +3740,6 @@ name,address,notes
 ??0Rva006DED60RoadBuffer@@QAE@XZ,0x006DED60,constructor identity from BaseHeightMap road-buffer allocation and matching reset call
 ??0Rva006DED60RoadRef@@QAE@XZ,0x0001F3B1,first road-buffer array element constructor used by retail EH vector construction
 ??0Rva006DED60RoadSet@@QAE@XZ,0x00029BE5,road-buffer set element constructor used by retail EH vector construction
-??0Rva006E1700Base@@QAE@XZ,0x0002ACD4,Open-BFME5 fresh thiscall ctor at ILT of derived ctor 0x006E1700
 ??0Rva006E6C10Base@@QAE@XZ,0x00032F1F,Open-BFME5 fresh thiscall ctor at ILT of derived ctor 0x006E6C10
 ??0Rva006F6330@@QAE@XZ,0x00034F86,W3DDisplay init calls the retail ILT for the matched W3DFileSystem constructor; this local four-byte receiver facade preserves the observed allocation and thunk call
 ??0Rva006FB780Product@@QAE@P6AXXZ00@Z,0x0003574C,ILT to product ctor body 0x007E3A80
@@ -5195,7 +5193,6 @@ name,address,notes
 ??1DelayedWeaponSetUpgradeUpdate@@MAE@XZ,0x000241EF,destructor ILT to 0x0028C230
 ??1DelayedWorldTextEventModule@@UAE@XZ,0x00013183,vtable 0x00CED9C0 slots name DelayedWorldTextEventModule; protected complete destructor called by wrapper 0x003BC2B0;ilt-verified=T1-access(efp=4.57e-03)
 ??1DeletionUpdate@@MAE@XZ,0x00021B93,vtable 0x00CBD69C slots name DeletionUpdate; protected complete destructor called by wrapper 0x0028C6B0
-??1DeletionUpdateModuleDataBase@@UAE@XZ,0x0000E421,Open-BFME5 pin
 ??1DemoTrapUpdate@@MAE@XZ,0x00010FD7,vtable 0x00CBD7A4 slots name DemoTrapUpdate; protected complete destructor called by wrapper 0x0028C900
 ??1DemoTrapUpdateModuleData@@MAE@XZ,0x0000F1C3,exact constructor 0x0028C9E0 and dedicated vtable 0x00CBD7D8 establish the protected complete destructor called by wrapper 0x0028CA30
 ??1DestroyDie@@MAE@XZ,0x00039A13,vtable 0x00CB2DD4 slots name DestroyDie; protected complete destructor called by wrapper 0x00255070
@@ -5300,7 +5297,6 @@ name,address,notes
 ??1GameFont@@MAE@XZ,0x00047064,destructor ILT to 0x004734B0 used by the retail scalar deleting wrapper
 ??1GameFont@@UAE@XZ,0x0000B636,GameFont destructor ILT used by the scalar-deleting destructor at 0x004735C0
 ??1GameLODManager@@QAE@XZ,0x0007C150,GameLODManager destructor (bare RET; ZH ~GameLODManager is empty and out of line): retail 0x0007B420 +0x95 calls it through ILT 0x0003E3F6 on TheGameLODManager (0x012ED5AC) immediately before operator delete of the same pointer
-??1GameMessageList@@UAE@XZ,0x0000E421
 ??1GameMessageParser@@UAE@XZ,0x00623530,GameMessageParser complete destructor; existing protected body 0x00623530 is shared by the scalar-deleting wrapper at 0x006235B0 and exact parser constructors 0x00623510/0x006236D0
 ??1GameResultsCounter@@QAE@XZ,0x009DB350,Open-BFME5 GameResultsQueue counter destructor
 ??1GameResultsCounterWide@@QAE@XZ,0x009DB350,near-twin pin of ??1GameResultsCounter@@QAE@XZ for GameResultsQueueDestructorWide.cpp
@@ -8993,7 +8989,6 @@ name,address,notes
 ??1HideShowSubObjInfo@ModelConditionInfo@@QAE@XZ,0x0000466F,rel32 pin for exact-ambiguous landing
 ??1HighlanderBody@@MAE@XZ,0x000408F9,destructor ILT to 0x00213800;ilt-verified=T1-access(efp=1.63e-03)
 ??1HijackerUpdate@@MAE@XZ,0x0000D76F,vtable 0x00CBF7E4 slots name HijackerUpdate; protected complete destructor called by wrapper 0x00295C40
-??1HijackerUpdateModuleDataBase@@UAE@XZ,0x009A1A40,Open-BFME5 base pin
 ??1HijackerUpdateModuleDataMemberA@@QAE@XZ,0x00887940,Open-BFME5 pin
 ??1HijackerUpdateModuleDataMemberB@@QAE@XZ,0x00887940,Open-BFME5 pin
 ??1HitReactionBehavior@@MAE@XZ,0x00041704,vtable 0x00CA4CB4 slots name HitReactionBehavior; protected complete destructor called by wrapper 0x00200350
@@ -9766,7 +9761,6 @@ name,address,notes
 ??1SpawnBehaviorModuleDataMemberA@@QAE@XZ,0x00026AB2,Open-BFME5 pin
 ??1SpawnBehaviorModuleDataMemberB@@QAE@XZ,0x0001B97D,Open-BFME5 pin
 ??1SpawnPointProductionExitUpdate@@UAE@XZ,0x0003FF58,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002D17A0
-??1SpawnPointProductionExitUpdateModuleData@@UAE@XZ,0x0003C457,public complete destructor ILT called by scalar wrapper 0x0035F120; exact constructor 0x0035F0F0 installs dedicated vtable 0x010E8D28
 ??1SpawnTownsmenBehavior@@MAE@XZ,0x00007D8D,vtable 0x00CA6DD4 slots name SpawnTownsmenBehavior; protected complete destructor called by wrapper 0x0020CD70
 ??1SpawnUnitBehavior@@MAE@XZ,0x00035922,vtable 0x00CA6F94 slots name SpawnUnitBehavior; protected complete destructor called by wrapper 0x0020D230
 ??1SpecialAbilityUpdate@@UAE@XZ,0x000243A7,base destructor ILT to matched body 0x002AA910
@@ -9915,7 +9909,6 @@ name,address,notes
 ??1SupplyCenterCreate@@MAE@XZ,0x0000A7BD,destructor ILT to 0x002502B0
 ??1SupplyCenterDockUpdate@@MAE@XZ,0x000016E5,destructor ILT to 0x002CF170
 ??1SupplyCenterDockUpdateModuleData@@UAE@XZ,0x0002EE56,destructor ILT to 0x002CF600
-??1SupplyCenterProductionExitEntry@@QAE@XZ,0x00028FCE,Open-BFME5 SupplyCenter production-exit entry destructor thunk pin
 ??1SupplyCenterProductionExitUpdate@@MAE@XZ,0x0001CA3A,vtable 0x00CCB9F4 slots name SupplyCenterProductionExitUpdate; protected complete destructor called by wrapper 0x002D2490
 ??1SupplyTruckAIUpdate@@UAE@XZ,0x00042F2D,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002C5580
 ??1SupplyTruckAIUpdateModuleDataBase@@UAE@XZ,0x00029D02,Open-BFME5 base pin
@@ -11097,7 +11090,6 @@ name,address,notes
 ??_7Snapshot@@6B@,0x00C73744,Snapshot vtable (deleting dtor + crc/xfer/loadPostProcess): installed by ??0Snapshot 0x0006B180 and 0x0005C530; 63 byte-verified references give ??_7Snapshot@@6B@ this address (dir32_addresses.csv)
 ??_7SortingIndexBufferClass@@6B@,0x00D3BD20,SortingIndexBufferClass vftable stored by its destructor 0x0091D300
 ??_7SoundFXNugget@@6B@,0x00CF33D8,vtable whose slots name SoundFXNugget
-??_7SpawnPointProductionExitUpdateModuleData@@6B@,0x00CE8D28,exact constructor 0x0035F0F0 installs this dedicated vtable; slot zero ILT 0x0002AEF0 reaches scalar wrapper 0x0035F120
 ??_7SpawnTownsmenBehavior@@6B@,0x00CA6DD4,vtable whose slots name SpawnTownsmenBehavior
 ??_7SpawnUnitBehavior@@6BSpawnUnitBehaviorGrandBase@@@,0x00CA6F94,vtable whose slots name SpawnUnitBehavior
 ??_7SpecialAbilityUpdateModuleData@@6B@,0x00CC2D58,SpecialAbilityUpdateModuleData retail vtable stored by ctor at 0x002A5AA0
@@ -81670,7 +81662,6 @@ name,address,notes
 ?destroy@CustomAsciiStringShim@@QAEXXZ,0x00887940,CustomMatchPreferences getter key destructor shim
 ?destroy@DeliverPayloadNuggetPayloadDestructorShim@@QAEXXZ,0x0036CC00,DeliverPayloadNugget::Payload dtor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@EvaSideSoundVector@@QAEXXZ,0x00037BF0,TU-local BFME ABI declaration for Eva::init side-sound table destroy (ILT thunk)
-?destroy@GameMessageListDestructorShim@@QAEXXZ,0x0008A450,GameMessageList dtor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@HashTemplateEntryDestructorShim@@QAEXXZ,0x005D5760,destructor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@ICoord2DVectorDestructorShim@_STL@@QAEXXZ,0x000A5120,destructor incremental-link thunk target through a TU-local forwarding shim
 ?destroy@ModelConditionInfoHideShowSubObjInfoDestructorShim@@QAEXXZ,0x00339930,ModelConditionInfo::HideShowSubObjInfo dtor incremental-link thunk target through a TU-local forwarding shim
