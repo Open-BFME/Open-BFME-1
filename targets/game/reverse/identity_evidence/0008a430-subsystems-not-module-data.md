@@ -41,3 +41,25 @@ other reason given, that the body writes +0x08 and not m_terrainList, does not
 hold: behind SubsystemInterface's eight bytes m_terrainList is the field at
 +0x08. GameEngine::init's "TheTerrainTypes" call decides it, and the tombstone
 is lifted.
+
+## The slot bodies
+
+Each body below is held once by the class's own table, through its thunk. Most
+are a single `ret`, so the slot is the only evidence of what they are.
+
+| table | class | init (1) | reset (4) | update (5) |
+|---|---|---|---|---|
+| 0x0107D534 | GameMessageList | 0x0008A200 | 0x0008A210 | 0x0008A220 |
+| 0x0107D574 | MessageStream | 0x0008A660 | 0x0008A670 | 0x0008A680 |
+| 0x0107D5BC | CommandList | 0x0008A970 | 0x0008AF30 | 0x0008A980 |
+| 0x010EA8D4 | EmotionSystem | 0x0037CEB0 | 0x0037CEE0 | 0x0037CAC0 |
+| 0x010F0648 | Rva0040B200Subsystem | 0x0040B1B0 | 0x0040B150 | 0x0040B1C0 |
+
+CommandList::reset (was BfmeThingIB::bfmeClearIB) deletes the list at +0x08 and
+clears both ends. EmotionSystem's init and reset (were BfmeThingJO::bfmeFlushJO
+and BfmeThingJU::bfmeFlushJU) erase the vector at +0x14, which addNugget fills.
+
+Table 0x010F0648 has a tenth slot, 0x0040B130 (was Rva0040B130::run). It assigns
+the string at +0x08 that the constructor and destructor own. Its deleting
+destructor 0x0040B1D0 keeps the generator's row: a class without a proven name
+cannot take it over.

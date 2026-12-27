@@ -1,5 +1,4 @@
-// Two errands: a newcomer marked when it is not already known, and a chain let
-// go of link by link.
+// A newcomer marked when it is not already known.
 
 struct BfmePairIA
 {
@@ -41,40 +40,4 @@ void BfmeThingIA::bfmeTakeIA(BfmeItemIA *item)
 
 		item->bfmeMarkIA(&both);
 	}
-}
-
-class BfmeNodeIB
-{
-public:
-	virtual void bfmeGoneIB(int how) = 0;
-
-	BfmeNodeIB *m_bfmeNext;			// 0x4
-};
-
-class BfmeThingIB
-{
-public:
-	void bfmeClearIB(void);
-
-private:
-	unsigned char m_bfmeHead[8];		// 0x0
-	BfmeNodeIB *m_bfmeFirst;		// 0x8
-	BfmeNodeIB *m_bfmeLast;			// 0xc
-};
-
-void BfmeThingIB::bfmeClearIB(void)
-{
-	BfmeNodeIB *at = m_bfmeFirst;
-
-	while (at != 0)
-	{
-		BfmeNodeIB *next = at->m_bfmeNext;
-
-		at->bfmeGoneIB(1);
-
-		at = next;
-	}
-
-	m_bfmeFirst = 0;
-	m_bfmeLast = 0;
 }

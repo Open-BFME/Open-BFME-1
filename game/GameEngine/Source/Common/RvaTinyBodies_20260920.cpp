@@ -302,16 +302,6 @@ void Rva001222F0Noop()
 {
 }
 
-// The carved boundary at 0x0040B1B0 contains only a return.
-void Rva0040B1B0Noop()
-{
-}
-
-// ?Rva0040B1C0Noop@@YAXXZ
-void Rva0040B1C0Noop()
-{
-}
-
 // Three immediate stores into the first three dwords and `this` left in eax:
 // a constructor of a flat POD whose middle field starts at -1.  The carved
 // extent at 0x00350020 is 23 bytes and holds nothing else.

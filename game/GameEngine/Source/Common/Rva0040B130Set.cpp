@@ -9,16 +9,18 @@ public:
 
 UnicodeString g_rva0040b130;
 
-class Rva0040B130
+// Slot 9 of vtable 0x010F0648.
+class Rva0040B200Subsystem
 {
-	char m_lead[8];
-	UnicodeString m_str;
-
 public:
-	void run();
+	virtual void run();
+
+private:
+	void *m_name;
+	UnicodeString m_str;
 };
 
-void Rva0040B130::run()
+void Rva0040B200Subsystem::run()
 {
 	m_str.set(g_rva0040b130);
 }

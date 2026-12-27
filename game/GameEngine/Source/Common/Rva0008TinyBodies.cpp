@@ -390,11 +390,6 @@ void *Rva00097950Self::get()
     return this;
 }
 
-// ?d_0008a680@@YAXXZ
-void d_0008a680(void)
-{
-}
-
 // ?Rva005C1290Noop@@YAXXZ
 void Rva005C1290Noop(void)
 {
@@ -407,10 +402,5 @@ void dup_005c12a0(void)
 
 // ?dup_00579640@@YAXXZ
 void dup_00579640(void)
-{
-}
-
-// ?dup_0008a980@@YAXXZ
-void dup_0008a980(void)
 {
 }

@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /O2 /EHsc
 
-// Constructors of six startup subsystems, with the deleting destructors their
+// Constructors of seven startup subsystems, with the deleting destructors their
 // tables emit. Each constructor runs SubsystemInterface's at 0x009A1A30 and
 // installs a table whose slots 2, 3 and 6 to 8 are SubsystemInterface's own.
 // Evidence: targets/game/reverse/identity_evidence/0008a430-subsystems-not-module-data.md
@@ -125,6 +125,30 @@ inline GameMessageList::GameMessageList()
 }
 
 CommandList::CommandList() {}
+
+// 0x0008A600, vtable 0x0107D574, TheMessageStream
+class MessageStream : public GameMessageList
+{
+public:
+	MessageStream();
+	virtual ~MessageStream();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
+	virtual GameMessage *appendMessage(GameMessage::Type type);
+	virtual GameMessage *insertMessage(GameMessage::Type type, GameMessage *after);
+
+private:
+	void *m_firstTranslator, *m_lastTranslator;
+	unsigned int m_nextTranslatorID;
+};
+
+MessageStream::MessageStream()
+{
+	m_firstTranslator = 0;
+	m_lastTranslator = 0;
+	m_nextTranslatorID = 1;
+}
 
 class AsciiString;
 class Player;

@@ -10,7 +10,14 @@ public:
 UnicodeString g_rva0040b150_src;
 UnicodeString g_rva0040b150_dst;
 
-void rva0040b150()
+// Slot 4 of vtable 0x010F0648.
+class Rva0040B200Subsystem
+{
+public:
+	virtual void reset();
+};
+
+void Rva0040B200Subsystem::reset()
 {
 	g_rva0040b150_dst.set(g_rva0040b150_src);
 }

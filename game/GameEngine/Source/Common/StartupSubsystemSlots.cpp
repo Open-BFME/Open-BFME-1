@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /O2 /EHsc
 
-// init, reset and update of three subsystems GameEngine::init builds in
+// init, reset and update of the subsystems GameEngine::init builds in
 // place. The vtable each one installs holds these bodies in slots 1, 4 and 5,
 // where SubsystemInterface declares the three. The classes keep the names
 // GameEngineInit.cpp uses; only the slots defined here are declared.
@@ -39,3 +39,89 @@ void HouseColorSystem::init()
 void HouseColorSystem::reset() {}
 void HouseColorSystem::update() {}
 
+STARTUP_SUBSYSTEM( MessageStream )	// TheMessageStream
+STARTUP_SUBSYSTEM( GameMessageList )	// base of MessageStream and CommandList
+
+void MessageStream::init() {}
+void MessageStream::reset() {}
+void MessageStream::update() {}
+
+void GameMessageList::init() {}
+void GameMessageList::reset() {}
+void GameMessageList::update() {}
+
+class GameMessage
+{
+public:
+	virtual void *deletingDestructor( int flags );
+
+	GameMessage *m_next;
+};
+
+class CommandList	// TheCommandList
+{
+public:
+	virtual void init();
+	virtual void reset();
+	virtual void update();
+
+private:
+	void *m_name;
+	GameMessage *m_firstMessage;	// +0x08
+	GameMessage *m_lastMessage;
+};
+
+void CommandList::init() {}
+
+void CommandList::reset()
+{
+	GameMessage *message = m_firstMessage;
+	while (message != 0)
+	{
+		GameMessage *next = message->m_next;
+		message->deletingDestructor(1);
+		message = next;
+	}
+	m_firstMessage = 0;
+	m_lastMessage = 0;
+}
+
+void CommandList::update() {}
+
+class EmotionNugget;
+
+class EmotionSystem	// TheEmotionSystem
+{
+public:
+	virtual void init();
+	virtual void reset();
+	virtual void update();
+
+private:
+	void eraseValues()
+	{
+		EmotionNugget **from = m_valuesEnd;
+		EmotionNugget **to = m_values;
+		for (int count = m_valuesEnd - from; count > 0; --count)
+		{
+			*to = *from;
+			++from;
+			++to;
+		}
+		m_valuesEnd = to;
+	}
+
+	void *m_name;
+	void *m_emotions, *m_emotionsEnd, *m_emotionsLimit;
+	EmotionNugget **m_values, **m_valuesEnd, **m_valuesLimit;	// +0x14
+};
+
+void EmotionSystem::init()
+{
+	eraseValues();
+}
+
+void EmotionSystem::reset()
+{
+	eraseValues();
+}
