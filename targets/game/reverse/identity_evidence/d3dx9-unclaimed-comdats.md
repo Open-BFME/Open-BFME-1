@@ -170,3 +170,34 @@ not a claim.
 | 0x00A2C42B | 6 | cblt.obj | 25 | `?BltBox2D_R8G8B8@CBlt@D3DXTex@@IAEJXZ` |
 | 0x00A2D163 | 6 | cblt.obj | 63 | `?BltBox2D_A8P8@CBlt@D3DXTex@@IAEJXZ` |
 | 0x00A2D169 | 6 | cblt.obj | 65 | `?BltBox2D_P8@CBlt@D3DXTex@@IAEJXZ` |
+
+## SSE vector class members
+
+Source: `game/Libraries/Source/D3DX9/D3DXSseVectorHelpers.cpp`. `skinning.obj` and `arraymath.obj` both hold the two assignment operators; the
+symbols agree, so only the contributing member is open.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A9CD2F | 6 | d3dxmathsse.obj | 75 | `??0F32vec4@@QAE@U__m128@@@Z` |
+| 0x00A9CD5C | 13 | d3dxmathsse.obj | 79 | `??BF32vec4@@QBE?AU__m128@@XZ` |
+| 0x00A9CDB9 | 6 | d3dxmathsse.obj | 85 | `??0F32vec1@@QAE@U__m128@@@Z` |
+| 0x00A9CDBF | 13 | d3dxmathsse.obj | 87 | `??BF32vec1@@QBE?AU__m128@@XZ` |
+| 0x00A9D1D0 | 3 | arraymath.obj | 3 | `??0F32vec4@@QAE@XZ` |
+| 0x00A9D215 | 15 | skinning.obj | 19 | `??4F32vec4@@QAEAAV0@ABV0@@Z` |
+| 0x00A9D224 | 15 | skinning.obj | 21 | `??4F32vec4@@QAEAAV0@ABU__m128@@@Z` |
+| 0x00A9E03D | 15 | skinning.obj | 11 | `??0F32vec4@@QAE@ABV0@@Z` |
+
+## Codec leaves
+
+Source: `game/Libraries/Source/D3DX9/D3DXCodecLeaves.cpp`. The jpeg sections are 16 bytes including `nop` padding; the rows
+claim only the body through its `ret`.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00AAAFB0 | 3 | jcmarker.obj | 12 | `?emit_dac@D3DX@@YGXPAUjpeg_compress_struct@1@@Z` |
+| 0x00AC2120 | 5 | jdcoefct.obj | 8 | `?dummy_consume_data@D3DX@@YGHPAUjpeg_decompress_struct@1@@Z` |
+| 0x00AC7250 | 3 | jdcolor.obj | 22 | `?start_pass_dcolor@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z` |
+| 0x00ACBE50 | 3 | jcsample.obj | 2 | `?start_pass_downsample@D3DX@@YGXPAUjpeg_compress_struct@1@@Z` |
+| 0x00ACD150 | 3 | jccolor.obj | 18 | `?null_method@D3DX@@YGXPAUjpeg_compress_struct@1@@Z` |
+| 0x00ACDECB | 1 | trees.obj | 4 | `_tr_static_init@0` |
+| 0x00ACF648 | 6 | zutil.obj | 12 | `_d3dx_zlibVersion@0` |
