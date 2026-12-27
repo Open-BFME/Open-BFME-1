@@ -56,7 +56,7 @@
 
 // -----------------------------------------------------
 
-/*static*/ AsciiString AsciiString::TheEmptyString;
+// AsciiString::TheEmptyString is defined in Common/Bfme/Rva00C6DC10StaticInit.cpp.
 
 //-----------------------------------------------------------------------------
 // BFME tokenization and its private helpers are owned by

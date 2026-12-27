@@ -7,6 +7,8 @@ UnicodeString::TheEmptyString. Matched code that uses the Zero Hour name
 (AudioEventRTS, GameAudio, GameSounds and others) reads 0x01336E50.
 Rva00C6DC10StaticInit.cpp therefore defines the member, and the copies that
 NameKeyGenerator.cpp and BoneFXUpdate_initTimes.cpp defined are removed.
+System/AsciiString.cpp no longer defines it either; its default constructor
+COMDAT (0x00062030) is emitted beside the initializer that calls it.
 
 File-scope objects below are now visible to the at-exit bodies that destroy
 them, under the names dir32_addresses.csv records. Sizes come from the class
