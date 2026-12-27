@@ -66,19 +66,21 @@ private:
 	BfmeVecEnd m_bfmeEnd;					// +0x08
 };
 
-class BfmeDtorBase_00077560
+class SubsystemInterface
 {
 public:
-	~BfmeDtorBase_00077560(void);			// retail 0x009A1A40
+	virtual ~SubsystemInterface(void);			// retail 0x009A1A40
 
 private:
-	int m_bfmeFields[2];					// +0x00
+	int m_bfmeName;						// +0x04
 };
 
-class Gen_00077560 : public BfmeDtorBase_00077560
+// TheAttributeModifierStore's class: slot 0 of vtable 0x01075F6C reaches this
+// destructor. novtable because retail's body does not store the vptr again.
+class __declspec(novtable) Rva01075F6CSubsystem : public SubsystemInterface
 {
 public:
-	~Gen_00077560(void);
+	virtual ~Rva01075F6CSubsystem(void);
 
 private:
 	BfmeVecMember m_bfmeVector;				// +0x08
@@ -142,8 +144,8 @@ private:
 	BfmeVecMember m_bfmeVector;				// +0x04
 };
 
-// ??1Gen_00077560@@QAE@XZ
-Gen_00077560::~Gen_00077560(void)
+// ??1Rva01075F6CSubsystem@@UAE@XZ
+Rva01075F6CSubsystem::~Rva01075F6CSubsystem(void)
 {
 }
 
@@ -165,7 +167,6 @@ Gen_00619F60::~Gen_00619F60(void)
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:??1BfmeDtorBase_00077560@@QAE@XZ=??1SubsystemInterface@@UAE@XZ")
 #pragma comment(linker, "/alternatename:??1BfmeDtorBase_0049A4B0@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
 #pragma comment(linker, "/alternatename:?bfmeStart@BfmeVecMember@@QAEXPAX0PAPAX@Z=??$_M_initialize_aux@H@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXHHABU__true_type@1@@Z")
 #pragma comment(linker, "/alternatename:??1BfmeDtorBase_00619F60@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

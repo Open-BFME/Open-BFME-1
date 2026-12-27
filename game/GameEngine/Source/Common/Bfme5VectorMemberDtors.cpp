@@ -227,23 +227,31 @@ Gen_00366B90::Gen_00366B90(void)
 	m_bfmeVector.clear();
 }
 
-class BfmeMidB
+// Two hash tables keyed by int. Their destructors are matched under these names
+// (gen_small/tgrid_131.cpp); the mapped types are only known by address.
+struct Gen_t_009d82d0_p12cd;
+struct Gen_t_009d7a70_p12cd;
+namespace _STL
+{
+template <class T1, class T2> struct pair;
+template <class T> struct hash;
+template <class T> struct equal_to;
+template <class T> struct _Select1st;
+template <class T> class allocator;
+template <class V, class K, class HF, class ExK, class EqK, class A>
+class hashtable
 {
 public:
-	~BfmeMidB(void);					// retail 0x009D82D0
+	~hashtable();
 
 private:
 	int m_bfmeField;
 };
-
-class BfmeMidC
-{
-public:
-	~BfmeMidC(void);					// retail 0x009D7A70
-
-private:
-	int m_bfmeField;
-};
+}
+typedef _STL::pair<const int, Gen_t_009d82d0_p12cd> BfmePairMidB;
+typedef _STL::pair<const int, Gen_t_009d7a70_p12cd> BfmePairMidC;
+typedef _STL::hashtable<BfmePairMidB, int, _STL::hash<int>, _STL::_Select1st<BfmePairMidB>, _STL::equal_to<int>, _STL::allocator<BfmePairMidB> > BfmeMidB;
+typedef _STL::hashtable<BfmePairMidC, int, _STL::hash<int>, _STL::_Select1st<BfmePairMidC>, _STL::equal_to<int>, _STL::allocator<BfmePairMidC> > BfmeMidC;
 
 class BfmeBaseR_009D83D0
 {

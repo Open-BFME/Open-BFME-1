@@ -57,7 +57,7 @@ class ActiveBodyModuleData { public: virtual ~ActiveBodyModuleData(); };
 class AttributeModifierAuraUpdateModuleDataMemberD { public: ~AttributeModifierAuraUpdateModuleDataMemberD(); };
 class AttributeHandleStandIn { public: ~AttributeHandleStandIn(); };
 class Rva0090D090 { public: virtual ~Rva0090D090(); };
-class SubsystemInterface { public: virtual ~SubsystemInterface(); };
+class SubsystemInterface { public: virtual ~SubsystemInterface(); private: int m_name; };
 
 template<class T> class StringBase
 {
@@ -108,7 +108,19 @@ BFME_ROW_DTOR( 009A1A40, SubsystemInterface )
 BFME_ROW_DTOR( 0090D090, Rva0090D090 )
 class RowMember009DB7A0 { public: ~RowMember009DB7A0() { reinterpret_cast<StringClass *>(this)->Free_String(); } };
 
-BFME_PAIR_DTOR( Rva00078D90, RowMember009A1A40, RowMember00078B80, 7 )
+// ThePlayerAITypeSet's class: slot 0 of vtable 0x01075FC4 reaches this destructor,
+// so the subobject at 0 is its SubsystemInterface base. novtable because retail's
+// body does not store the vptr again.
+class __declspec(novtable) Rva01075FC4Subsystem : public SubsystemInterface
+{
+public:
+	virtual ~Rva01075FC4Subsystem();
+private:
+	Vector00078B80 m_at08;
+};
+Rva01075FC4Subsystem::~Rva01075FC4Subsystem()
+{
+}
 BFME_PAIR_DTOR( Rva00198550, RowMember00197BC0, Mem00197C60, 11 )
 BFME_PAIR_DTOR( Rva00212BB0, RowMember00128C50, RowMember0039D550, 91 )
 BFME_PAIR_DTOR( Rva00212C70, RowMember00128C50, RowMember0039D550, 91 )

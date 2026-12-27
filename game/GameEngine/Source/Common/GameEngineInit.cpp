@@ -184,6 +184,9 @@ class Rva01075FC4Subsystem : public SubsystemInterface
 public:
 	Rva01075FC4Subsystem() : m_first(0), m_last(0), m_end(0) {}
 	virtual ~Rva01075FC4Subsystem();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 private:
 	void *m_first, *m_last, *m_end;
 };
@@ -193,6 +196,9 @@ class Rva01075F6CSubsystem : public SubsystemInterface
 public:
 	Rva01075F6CSubsystem() : m_first(0), m_last(0), m_end(0) {}
 	virtual ~Rva01075F6CSubsystem();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 private:
 	void *m_first, *m_last, *m_end;
 };
@@ -202,15 +208,21 @@ class Rva01075D24Subsystem : public SubsystemInterface
 public:
 	Rva01075D24Subsystem() : m_first(0), m_last(0) {}
 	virtual ~Rva01075D24Subsystem();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 private:
 	void *m_first, *m_last;
 };
 class SplineService;
-class Rva0006B0D0 : public SubsystemInterface
+class Rva0006B140TailDtor : public SubsystemInterface
 {
 public:
-	Rva0006B0D0() {}
-	virtual ~Rva0006B0D0();
+	Rva0006B140TailDtor() {}
+	virtual ~Rva0006B140TailDtor();
+	virtual void init();
+	virtual void reset();
+	virtual void update();
 };
 class FunctionLexicon;
 class ModuleFactory;
@@ -619,7 +631,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheAI, "TheAI", new AI, xfer);
 		initSubsystem(TheAerialPathfinder, "TheAerialPathfinder", (AerialPathfinder *)new Rva00076B60, xfer);
 		initSubsystem((LivingWorldLogic *&)Glo012F1028, "TheLivingWorldLogic", new LivingWorldLogic, xfer);
-		initSubsystem((SplineService *&)g_bfmeMgrGK, "TheSplineService", (SplineService *)new Rva0006B0D0, xfer);
+		initSubsystem((SplineService *&)g_bfmeMgrGK, "TheSplineService", (SplineService *)new Rva0006B140TailDtor, xfer);
 		initSubsystem((AttributeModifierStore *&)TheAttributeModifierDefinitionStore, "TheAttributeModifierStore", (AttributeModifierStore *)new Rva01075F6CSubsystem, xfer);
 		initSubsystem(TheTaintManager, "TheTaintManager", (TaintManager *)new Rva00880F00Subsystem, 0);
 		initSubsystem(TheScriptEngine, "TheScriptEngine", new ScriptEngine, 0);

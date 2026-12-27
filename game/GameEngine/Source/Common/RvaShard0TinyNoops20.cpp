@@ -2,7 +2,6 @@
 
 // Anonymous carved leaves whose complete retail bodies are one `ret`.
 // Address-qualified names avoid unsupported semantic owner claims.
-void dup_00078cf0() {}
 void dup_000be810() {}
 void dup_000ca6c0() {}
 void dup_000e45c0() {}
