@@ -61,14 +61,19 @@ struct Rva00475680Node
 	Rva004779C0Vector *m_value;
 };
 
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00475680Value@@URva00475680KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00475680Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00475680Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class Rva00475680Tree
 {
 public:
-	Rva00475680Node *find( const AsciiString &key ) const;
+	__forceinline Rva00475680Node *find(const AsciiString &key) const
+	{
+		union { void (*symbol)(); Rva00475680Node * (Rva00475680Tree::*member)(const AsciiString &) const; } call;
+		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00475680Value@@URva00475680KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00475680Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00475680Value@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)(key);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000019c9@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?find@Rva00475680Tree@@QBEPAURva00475680Node@@ABVAsciiString@@@Z=?j_000019c9@@YAXXZ")
 	Rva004779C0Vector **at( const AsciiString &key );
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00032a3d@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched

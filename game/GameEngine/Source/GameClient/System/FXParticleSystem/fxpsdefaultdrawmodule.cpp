@@ -80,7 +80,12 @@ public:
     unsigned char m_before00A0[0x18];
     Particle *m_field00A0;
 };
-extern ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 class Rva005F31A0SystemHandle {
 public:
     ParticleSystem *operator->() const {

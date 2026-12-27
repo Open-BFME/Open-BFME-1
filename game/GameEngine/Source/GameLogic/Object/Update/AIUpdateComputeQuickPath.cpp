@@ -228,7 +228,7 @@ inline void Path::prependNode( const Coord3D *pos, PathfindLayerEnum layer )
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 // Pathfinder::getAircraftPath (0x003EDC50) is still a dump with no pinned
 // name; the call is spelled through the ILT placeholder 0x000328A3.
-extern void j_000328a3();
+extern "C" void __cdecl __identifier("?getAircraftPathRva003EDC50@Pathfinder@@QAEPAVPath@@PBVObject@@PBUCoord3D@@@Z")() throw(...);
 
 class Pathfinder
 {
@@ -240,7 +240,7 @@ public:
 	__declspec(dllimport) __forceinline Path *getAircraftPath( const Object *obj, const Coord3D *to )
 	{
 		typedef Path *(Pathfinder::*Call)( const Object *, const Coord3D * );
-		union { void (*address)(); Call member; } route = { j_000328a3 };
+		union { void (*address)(); Call member; } route = { __identifier("?getAircraftPathRva003EDC50@Pathfinder@@QAEPAVPath@@PBVObject@@PBUCoord3D@@@Z") };
 		return (this->*route.member)( obj, to );
 	}
 };

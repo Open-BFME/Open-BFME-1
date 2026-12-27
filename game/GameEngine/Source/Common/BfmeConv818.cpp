@@ -1,12 +1,17 @@
 
+extern "C" void __identifier("?add@Rva002E2110@@QAEXPAXHH@Z")() throw(...);
 class BfmeSubED8
 {
 public:
-	void process(void *val);
+	__forceinline void process(void *val)
+	{
+		union { void (*symbol)(); void (BfmeSubED8::*member)(void *); } call;
+		call.symbol = &__identifier("?add@Rva002E2110@@QAEXPAXHH@Z");
+		(this->*call.member)(val);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000283f8@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?process@BfmeSubED8@@QAEXPAX@Z=?j_000283f8@@YAXXZ")
 };
 
 struct BfmeArgED8

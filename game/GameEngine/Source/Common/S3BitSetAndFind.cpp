@@ -24,7 +24,12 @@ private:
 	int m_bfmeWord;
 };
 
-int bfmeLookupB(void *key);					// ILT 0x000052CC
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BN@@@SAHPBD@Z")() throw(...);
+static __forceinline int bfmeLookupB(void *key)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BN@@@SAHPBD@Z"))(key);
+}// ILT 0x000052CC
 
 class Gen_001C4020
 {

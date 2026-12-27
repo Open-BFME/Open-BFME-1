@@ -203,14 +203,19 @@ public:
 extern NetworkInterface *TheNetwork;
 extern void createTheNetwork(void);
 
+extern "C" void __identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z")() throw(...);
 class BfmeGameLogicPause
 {
 public:
-	void clearGameData(Bool showScoreScreen, Bool unused);
+	__forceinline void clearGameData(Bool showScoreScreen, Bool unused)
+	{
+		union { void (*symbol)(); void (BfmeGameLogicPause::*member)(Bool, Bool); } call;
+		call.symbol = &__identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z");
+		(this->*call.member)(showScoreScreen, unused);
+	}
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0001c46d@@YAXXZ
 // (game/gen_small/thunks_013.cpp, matched gen-thunk, target 0x00796b00), so bind it there.
-#pragma comment(linker, "/alternatename:?clearGameData@BfmeGameLogicPause@@QAEX_N0@Z=?j_0001c46d@@YAXXZ")
 
 
 class GameLogic;

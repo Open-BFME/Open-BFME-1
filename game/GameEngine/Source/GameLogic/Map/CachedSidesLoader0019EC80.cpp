@@ -128,7 +128,12 @@ extern "C" int _bfmeVftXB[];
 // ?g_0109BFD4@@3PAHA: retail 0x0109BFD4 is ??_7BfmeParserBindingVE@@6B@
 extern "C" int __identifier("??_7BfmeParserBindingVE@@6B@")[];
 #define g_0109BFD4 __identifier("??_7BfmeParserBindingVE@@6B@")
-void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 extern "C" void __identifier("?loadTeams@Rva0019BE80SidesList@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
 extern "C" void __identifier("?readDataChunk@LibraryMapLists@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")() throw(...);
 class ParserBase0019EC80 {

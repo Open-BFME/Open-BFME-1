@@ -144,6 +144,7 @@ class Rva0036B410Collection {
     public:
     Rva0036B410Subobject *subobjectAt(int index) const;
 };
+extern "C" void __identifier("?itemAt@Rva0036B140Collection@@QBEPAVRva0036B140Item@@H@Z")() throw(...);
 class AttributeModifierDefinitionStore {
     public:
     Int indexOf(Int key) const;
@@ -152,11 +153,15 @@ class AttributeModifierDefinitionStore {
     Int primaryValueAt(Int,const Object*)const;
     Int secondaryValueAt(Int,const Object*)const;
     Bool getValue(Int,Int,float*)const;
-    AttributeModifierDefinition *findDefinition(UnsignedInt modifierIndex);
+    __forceinline AttributeModifierDefinition *findDefinition(UnsignedInt modifierIndex)
+    {
+        union { void (*symbol)(); AttributeModifierDefinition * (AttributeModifierDefinitionStore::*member)(UnsignedInt); } call;
+        call.symbol = &__identifier("?itemAt@Rva0036B140Collection@@QBEPAVRva0036B140Item@@H@Z");
+        return (this->*call.member)(modifierIndex);
+    }
     // Nothing defines this name; its pin is the five-byte ILT ?j_0001dbba@@YAXXZ, a matched
     // gen-thunk that pin_consistency routes to the body the call was byte-matched
     // against, so bind it there.
-    #pragma comment(linker, "/alternatename:?findDefinition@AttributeModifierDefinitionStore@@QAEPAUAttributeModifierDefinition@@I@Z=?j_0001dbba@@YAXXZ")
 };
 // 0x0036B330 twins the pinned 0x0036B250 getter (thiscall, hidden return, ret 8).
 // Its ILT entry is the 5-byte thunk j_00018e3f (targets/game/reverse/symbols.csv

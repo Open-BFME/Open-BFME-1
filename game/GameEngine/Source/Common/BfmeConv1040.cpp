@@ -127,10 +127,16 @@ struct BfmeE1040
 	int m_bfmeH;
 };
 
+extern "C" void __identifier("?winGetUserData@GameWindow@@QAEPAXXZ")() throw(...);
 class BfmeD1040
 {
 public:
-	BfmeE1040 *bfmeGet1040(void);
+	__forceinline BfmeE1040 *bfmeGet1040()
+	{
+		union { void (*symbol)(); BfmeE1040 * (BfmeD1040::*member)(); } call;
+		call.symbol = &__identifier("?winGetUserData@GameWindow@@QAEPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
 void bfmeQuery1040(int h, int *out);
@@ -175,7 +181,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BfmeCs1040 
 void __stdcall bfmeFree1040E(void *p);
 
 // Pinned to thunks 0x00046538 (-> 0x00478C70) and 0x00008945 (-> 0x004B77E0).
-#pragma comment(linker, "/alternatename:?bfmeGet1040@BfmeD1040@@QAEPAUBfmeE1040@@XZ=?j_00046538@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeQuery1040@@YAXHPAH@Z=?j_00008945@@YAXXZ")
 
 class BfmeK1040

@@ -7,14 +7,19 @@ extern template _STL::basic_ostream<char, _STL::char_traits<char> >&
 _STL::_M_put_num<char, _STL::char_traits<char>, double>(
 	_STL::basic_ostream<char, _STL::char_traits<char> >&, double);
 
+extern "C" void __identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z")() throw(...);
 class StreamWriter
 {
 public:
-	void separate(int value);
+	__forceinline void separate(int value)
+	{
+		union { void (*symbol)(); void (StreamWriter::*member)(int); } call;
+		call.symbol = &__identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z");
+		(this->*call.member)(value);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002408c@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?separate@StreamWriter@@QAEXH@Z=?j_0002408c@@YAXXZ")
 };
 
 struct BfmeVecXZ

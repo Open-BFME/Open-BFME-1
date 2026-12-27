@@ -47,7 +47,12 @@ public:
 	void zero() { x = 0.0f; y = 0.0f; z = 0.0f; }
 };
 
-extern ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class ParticleSystemHandle
 {

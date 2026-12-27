@@ -4,13 +4,18 @@
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+extern "C" void __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")() throw(...);
 class CRCParameterList
 {
 public:
-	void erase( AsciiString *first, AsciiString *last );
+	__forceinline void erase(AsciiString *first, AsciiString *last)
+	{
+		union { void (*symbol)(); void (CRCParameterList::*member)(AsciiString *, AsciiString *); } call;
+		call.symbol = &__identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z");
+		(this->*call.member)(first, last);
+	}
 // Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ
 // (game/gen_small/thunks_017.cpp, matched gen-thunk, target 0x00465960), so bind it there.
-#pragma comment(linker, "/alternatename:?erase@CRCParameterList@@QAEXPAVAsciiString@@0@Z=?j_00024c17@@YAXXZ")
 
 
 	AsciiString *m_first;

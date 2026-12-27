@@ -71,14 +71,19 @@ public:
 	#pragma comment(linker, "/alternatename:?hasCondition@Rva0025FA10Object@@QAE_NH@Z=?j_0004a74b@@YAXXZ")
 };
 
+extern "C" void __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
 class BfmeRvaAA70MemberAction
 {
 public:
-	void set(int value);
+	__forceinline void set(int value)
+	{
+		union { void (*symbol)(); void (BfmeRvaAA70MemberAction::*member)(int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9A10@@QAEXH@Z");
+		(this->*call.member)(value);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?set@BfmeRvaAA70MemberAction@@QAEXH@Z=?j_000348ec@@YAXXZ")
 };
 
 class BfmeRvaAA70Owner

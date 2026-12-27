@@ -13,9 +13,14 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 // dir32_addresses.csv also records ??_7BfmeParserBindingBaseVE@@6B@ for the same address.
 extern "C" int _bfmeVftVE[];
 
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
 // Retail 0x0041579E, recorded as ?bfmeChunkParserVE@@YAXXZ
 // (game/GameEngine/Source/Common/System/BfmeDataChunkParserBinding.cpp).
-extern void __cdecl bfmeChunkParserVE(void);
+static __forceinline void __cdecl bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 
 class UserParser;
 class DataChunkInput;

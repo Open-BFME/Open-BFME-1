@@ -71,14 +71,19 @@ public:
 	#pragma comment(linker, "/alternatename:?bfmeChk1100@BfmeB1100@@QAEDH@Z=?j_0000b63b@@YAXXZ")
 };
 
+extern "C" void __identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z")() throw(...);
 class BfmeZ1100
 {
 public:
-	void bfmeEnd1100(int a);
+	__forceinline void bfmeEnd1100(int a)
+	{
+		union { void (*symbol)(); void (BfmeZ1100::*member)(int); } call;
+		call.symbol = &__identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z");
+		(this->*call.member)(a);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003d578@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeEnd1100@BfmeZ1100@@QAEXH@Z=?j_0003d578@@YAXXZ")
 };
 
 // Retail 0x12f7048: use the existing data owner; retain the local pointee view.

@@ -3,7 +3,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeCallJA@BfmeHookJA@@QAEPAUBfmeSlotJA@@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCount932D@BfmeGlob932D@@QAEHPAXH@Z=?j_0000c284@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeQuery932C@BfmeSub932C@@QAEEXZ=?j_00048928@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTail932E@BfmeThing932E@@QAEXXZ=?update@AIInternalMoveToState@@UAE?AW4StateReturnType@@XZ")
@@ -12,10 +11,16 @@
 
 struct BfmeSlotJA;
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BfmeHookJA
 {
 public:
-	BfmeSlotJA *bfmeCallJA();
+	__forceinline BfmeSlotJA *bfmeCallJA()
+	{
+		union { void (*symbol)(); BfmeSlotJA * (BfmeHookJA::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 };
 
 struct BfmeSlotJA

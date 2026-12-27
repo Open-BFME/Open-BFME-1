@@ -91,14 +91,19 @@ public:
 	#pragma comment(linker, "/alternatename:?trigger@BfmeObjEB2@@QAEXHH@Z=?j_00014506@@YAXXZ")
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeMgrEB2
 {
 public:
-	BfmeObjEB2* find(int id);
+	__forceinline BfmeObjEB2*find(int id)
+	{
+		union { void (*symbol)(); BfmeObjEB2* (BfmeMgrEB2::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?find@BfmeMgrEB2@@QAEPAVBfmeObjEB2@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 class GameLogic;

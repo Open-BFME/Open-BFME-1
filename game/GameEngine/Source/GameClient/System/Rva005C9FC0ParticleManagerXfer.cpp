@@ -93,7 +93,7 @@ public:
 };
 extern void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
 extern int g_guardTargetTypeThrowInfo;
-extern "C" void __cdecl __identifier("?j_0000240a@@YAXXZ")(Xfer *,void *);
+extern "C" void __cdecl __identifier("?Rva0010C2E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")(Xfer *,void *);
 namespace FXParticleSystem { class ParticleSystemManager {
 public:
     ParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *,bool);
@@ -122,7 +122,7 @@ void Rva005C9FC0::method(Xfer &xfer) {
     if(xfer.IsLightCRC()) return;
     Rva005C9FC0Version version(1,2);
     xfer==version;
-    __identifier("?j_0000240a@@YAXXZ")(&xfer,&value74);
+    __identifier("?Rva0010C2E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")(&xfer,&value74);
     unsigned systemCount=value84;
     xfer==systemCount;
     if(version.data[1]>=2) { xfer==value88; xfer==value90; }

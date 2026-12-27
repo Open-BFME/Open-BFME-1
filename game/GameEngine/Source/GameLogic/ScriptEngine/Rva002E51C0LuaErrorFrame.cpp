@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) int __cdecl sprintf(
 	char *buffer, const char *format, ...);
 // Retail 0x0003EBAD game-logger ILT is only defined under its address-derived name
 // (game/gen_small/thunks_030.cpp); luaB_debug.cpp spells it the same way.
-extern "C" void __identifier("?j_0003ebad@@YAXXZ")(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 
 // ?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z
 void __cdecl Rva002E51C0LuaErrorFrame(lua_State *state, lua_Debug *activation)
@@ -66,18 +66,18 @@ void __cdecl Rva002E51C0LuaErrorFrame(lua_State *state, lua_Debug *activation)
 	}
 	}
 
-	__identifier("?j_0003ebad@@YAXXZ")(buffer);
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(buffer);
 	if (activation->currentline > 0)
 	{
 		sprintf(buffer, " at line %d",
 			activation->currentline);
-		__identifier("?j_0003ebad@@YAXXZ")(buffer);
+		__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(buffer);
 	}
 	if (activation->source)
 	{
 		sprintf(buffer, " [%.70s]",
 			activation->short_src);
-		__identifier("?j_0003ebad@@YAXXZ")(buffer);
+		__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(buffer);
 	}
-	__identifier("?j_0003ebad@@YAXXZ")("\n");
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("\n");
 }

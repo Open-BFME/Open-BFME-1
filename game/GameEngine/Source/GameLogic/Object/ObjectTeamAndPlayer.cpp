@@ -104,21 +104,31 @@ public:
 	}
 };
 
+extern "C" void __identifier("?invoke@Rva000C93C0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva000C93D0@@QAEXXZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Player.h
 class Player
 {
 public:
 	Bool isPlayerDead() const;
-	void bfmeObjectEnteringInfluence(Object *object);
+	__forceinline void bfmeObjectEnteringInfluence(Object *object)
+	{
+		union { void (*symbol)(); void (Player::*member)(Object *); } call;
+		call.symbol = &__identifier("?invoke@Rva000C93C0@@QAEXXZ");
+		(this->*call.member)(object);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00029875@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeObjectEnteringInfluence@Player@@QAEXPAVObject@@@Z=?j_00029875@@YAXXZ")
-	void bfmeObjectLeavingInfluence(Object *object);
+	__forceinline void bfmeObjectLeavingInfluence(Object *object)
+	{
+		union { void (*symbol)(); void (Player::*member)(Object *); } call;
+		call.symbol = &__identifier("?invoke@Rva000C93D0@@QAEXXZ");
+		(this->*call.member)(object);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0000eaca@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeObjectLeavingInfluence@Player@@QAEXPAVObject@@@Z=?j_0000eaca@@YAXXZ")
 
 	PlayerType getPlayerType() const { return m_playerType; }
 

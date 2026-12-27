@@ -17,18 +17,29 @@ public:
     void set(int i) { if(i>=0) bits._Unchecked_set(i); }
 };
 typedef BitFlags<320> ConditionMask0026CF90;
-int bfmeLookup_001c62b0(void*);
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z")() throw(...);
+static __forceinline int bfmeLookup_001c62b0(void*a1)
+{
+    typedef int (__cdecl *Function)(void*);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(a1);
+}
 // Nothing defines this name; its pin is the five-byte ILT ?j_000190f1@@YAXXZ, a matched
 // gen-thunk that pin_consistency routes to the body the call was byte-matched
 // against, so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeLookup_001c62b0@@YAHPAX@Z=?j_000190f1@@YAXXZ")
 inline int lookupCondition0026CF90(const char* s) { return bfmeLookup_001c62b0((void*)s); }
 // Existing pinned ABI spellings below are retained solely to resolve retail calls.
 // They are not new semantic identities or new layout claims.
 class BfmeOwnFDH { public: char bfmeAskFDH(int); };
-class BfmeRvaBA00Object { public: void action(int); };
+extern "C" void __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
+class BfmeRvaBA00Object { public:
+ __forceinline void action(int a1)
+ {
+     union { void (*symbol)(); void (BfmeRvaBA00Object::*member)(int); } call;
+     call.symbol = &__identifier("?handle@Gen001C9AC0@@QAEXH@Z");
+     (this->*call.member)(a1);
+ }
+ };
 // Nothing defines this name either; its pin is the five-byte ILT ?j_000122ab@@YAXXZ.
-#pragma comment(linker, "/alternatename:?action@BfmeRvaBA00Object@@QAEXH@Z=?j_000122ab@@YAXXZ")
 class BfmeObjE10 { public: void actionA(int); };
 class BfmeItemRY { public: void bfmeDoRY(void*,void*); };
 class SpecialPowerModule { public: virtual void doSpecialPower(unsigned); };

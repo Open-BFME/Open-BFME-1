@@ -4,7 +4,6 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:??1BfmeElemF@@QAE@XZ=?j_000452fa@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeNotify@BfmeOwnedE@@QAEXXZ=?j_000263eb@@YAXXZ")
 // Two more vector clears that copy an empty range over themselves, each with
 // work of its own around the walk.
 //
@@ -33,12 +32,18 @@ extern "C" __declspec(dllimport) void *__cdecl memmove(void *destination, const 
 
 void __cdecl operator delete(void *block);			// retail 0x00881EB0
 
+extern "C" void __identifier("?bfmeStopTwoAQA@BfmeSubAQA@@QAEXXZ")() throw(...);
 class BfmeOwnedE
 {
 public:
 	virtual ~BfmeOwnedE(void);				// slot +0x00
 
-	void bfmeNotify(void);					// retail thunk 0x000263EB -> 0x003C9320
+	__forceinline void bfmeNotify()
+	{
+		union { void (*symbol)(); void (BfmeOwnedE::*member)(); } call;
+		call.symbol = &__identifier("?bfmeStopTwoAQA@BfmeSubAQA@@QAEXXZ");
+		(this->*call.member)();
+	} // retail thunk 0x000263EB -> 0x003C9320
 };
 
 inline BfmeOwnedE **bfmeCopySlots(BfmeOwnedE **destination, BfmeOwnedE **first, BfmeOwnedE **last)

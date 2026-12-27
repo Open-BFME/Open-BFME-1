@@ -695,10 +695,16 @@ struct BfmeInvalidGarrisonPointsView
 	Int pointsInUse;
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeInvalidGarrisonGameLogic
 {
 public:
-	Object *findObjectByID(Int id);
+	__forceinline Object *findObjectByID(Int id)
+	{
+		union { void (*symbol)(); Object * (BfmeInvalidGarrisonGameLogic::*member)(Int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 };
 
 class BfmeInvalidGarrisonObject
@@ -714,7 +720,6 @@ public:
 	Rva001E1770ByteField *m_template;
 };
 
-#pragma comment(linker, "/alternatename:?findObjectByID@BfmeInvalidGarrisonGameLogic@@QAEPAVObject@@H@Z=?j_0001f253@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getCurrentWeapon@BfmeInvalidGarrisonObject@@QAEPAVWeapon@@PAW4WeaponSlotType@@@Z=?j_00031a7f@@YAXXZ")
 
 void GarrisonContain::removeInvalidObjectsFromGarrisonPoints( void )

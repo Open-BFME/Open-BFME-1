@@ -1606,11 +1606,17 @@ struct BfmeTeamProtoField
 	BfmeTeamPrototypeOwner *m_proto;			///< retail this+0x04
 };
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BfmeTeamControlOverridable
 {
 public:
 	virtual ~BfmeTeamControlOverridable();
-	const BfmeTeamControlOverridable *getFinalOverride() const;
+	__forceinline const BfmeTeamControlOverridable *getFinalOverride() const
+	{
+		union { void (*symbol)(); const BfmeTeamControlOverridable * (BfmeTeamControlOverridable::*member)() const; } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 	BfmeTeamControlOverridable *m_nextOverride;
 };
 
@@ -1703,7 +1709,6 @@ struct BfmeTeamControlFields
 };
 
 #pragma comment(linker, "/alternatename:?dlink_next_TeamMemberList@BfmeTeamControlObjectDlinkBase@@QBEPAVBfmeTeamControlObject@@XZ=?j_00001140@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getFinalOverride@BfmeTeamControlOverridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTransferPowerInfluence@BfmeTeamControlObject@@QAEXPAVPlayer@@0@Z=?j_00014b91@@YAXXZ")
 #pragma comment(linker, "/alternatename:?refreshTeamMember@BfmeTeamControlObject@@QAEXXZ=?j_00039b5d@@YAXXZ")
 

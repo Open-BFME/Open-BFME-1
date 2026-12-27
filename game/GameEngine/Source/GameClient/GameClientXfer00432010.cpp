@@ -5,7 +5,6 @@
 // Retail calls the ILT entry 0x000249C4 (body 0x004C3340).
 // The import thunk 0x009F6D00, defined by game/gen_small/imports_000.cpp.
 #pragma comment(linker, "/alternatename:?_CxxThrowException@@YGXPAX0@Z=?ji_009f6d00@@YAXXZ")
-#pragma comment(linker, "/alternatename:?GetBriefingTextList@@YAPAV?$list@VUnicodeString@@V?$allocator@VUnicodeString@@@_STL@@@_STL@@XZ=?j_000249c4@@YAXXZ")
 #include "xfer.h"
 #include <list>
 #include "ascii_string.h"
@@ -125,7 +124,12 @@ class StaticNameKey { public: NameKeyType key() const; };
 class Dict { public: float getReal(NameKeyType, bool *) const; void setReal(NameKeyType, float); };
 class MapObject { public: static Dict TheWorldDict; };
 typedef std::list<UnicodeString> BriefingList;
-BriefingList *GetBriefingTextList();
+extern "C" void __identifier("?m@Gen_004c3340@@QAEIXZ")() throw(...);
+static __forceinline BriefingList * GetBriefingTextList()
+{
+    typedef BriefingList * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?m@Gen_004c3340@@QAEIXZ"))();
+}
 // Inlined in retail; GameClient.cpp defines the shared name.
 // ?findTOCEntryById_LocalView@GameClient@@AAEPAUDrawableTOCEntry@1@G@Z absent-from-retail
 inline GameClient::DrawableTOCEntry *GameClient::findTOCEntryById_LocalView(unsigned short id)

@@ -28,10 +28,10 @@ extern const float g_rva0107533C;
 // GiantBirdGuardReturnState_update.cpp does.  append and separate are members
 // (ecx = writer); formatReal and bfmeFormatIntYS are free functions that take
 // the writer as their first argument.
-extern void j_0002dfec();
-extern void j_0002408c();
+extern "C" void __cdecl __identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z")() throw(...);
+extern "C" void __cdecl __identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z")() throw(...);
 extern void j_0002ce5d();
-extern void j_0000f376();
+extern "C" void __cdecl __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")() throw(...);
 
 typedef const char *(StreamWriter::*AppendCall)(const char *);
 typedef void (StreamWriter::*SeparateCall)(int);
@@ -43,9 +43,9 @@ StreamWriter *bfmeWriteYR(StreamWriter *w, Vector3 *v)
 	union { void *asVoid; AppendCall asMember; } appendCast;
 	union { void *asVoid; SeparateCall asMember; } separateCast;
 	union { void *asVoid; FormatRealCall asFunction; } formatRealCast;
-	appendCast.asVoid = (void *)j_0002dfec;
-	separateCast.asVoid = (void *)j_0002408c;
-	formatRealCast.asVoid = (void *)j_0000f376;
+	appendCast.asVoid = (void *)__identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z");
+	separateCast.asVoid = (void *)__identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z");
+	formatRealCast.asVoid = (void *)__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z");
 
 	(w->*appendCast.asMember)("X:");
 
@@ -69,8 +69,8 @@ StreamWriter *bfmeWriteYS(StreamWriter *w, Vector3 *v)
 	union { void *asVoid; AppendCall asMember; } appendCast;
 	union { void *asVoid; SeparateCall asMember; } separateCast;
 	union { void *asVoid; FormatIntCall asFunction; } formatIntCast;
-	appendCast.asVoid = (void *)j_0002dfec;
-	separateCast.asVoid = (void *)j_0002408c;
+	appendCast.asVoid = (void *)__identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z");
+	separateCast.asVoid = (void *)__identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z");
 	formatIntCast.asVoid = (void *)j_0002ce5d;
 
 	(w->*appendCast.asMember)("R:");

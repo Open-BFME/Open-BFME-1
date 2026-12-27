@@ -79,7 +79,12 @@ public:
 // is real C++ in SubsystemRefreshCallbacks.cpp and takes its three arguments;
 // the second remains a byte dump under the no-argument name.
 void d_001072a0( Int a1, Int a2, Int a3 );
-void d_001072f0( void );
+extern "C" void __identifier("?d_001072f0@@YAXHHE@Z")() throw(...);
+static __forceinline void d_001072f0()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?d_001072f0@@YAXHHE@Z"))();
+}
 
 typedef void (*SubsystemRefreshProc3)( Int, Int, Int );
 typedef void (*SubsystemRefreshProc)( void );

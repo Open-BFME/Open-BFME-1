@@ -30,14 +30,19 @@ struct Gen003BDC50CallPair : Gen003BDC50CallPairBase
 
 };
 
+extern "C" void __identifier("?fallback@Rva003C9470Owner@@QAE_NPAVRva003C9470Key@@PAURva003C9470Output@@@Z")() throw(...);
 class Gen003C9470Owner
 {
 public:
-	void fill( void * source, Gen003BC9C0Pair * result );
+	__forceinline void fill(void *source, Gen003BC9C0Pair *result)
+	{
+		union { void (*symbol)(); void (Gen003C9470Owner::*member)(void *, Gen003BC9C0Pair *); } call;
+		call.symbol = &__identifier("?fallback@Rva003C9470Owner@@QAE_NPAVRva003C9470Key@@PAURva003C9470Output@@@Z");
+		(this->*call.member)(source, result);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00033eba@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?fill@Gen003C9470Owner@@QAEXPAXPAUGen003BC9C0Pair@@@Z=?j_00033eba@@YAXXZ")
 };
 
 // Local adapter to the incremental-link thunk at 0x000378F8. The body that

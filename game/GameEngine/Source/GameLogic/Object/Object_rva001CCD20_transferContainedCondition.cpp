@@ -9,17 +9,29 @@
 
 #include <list>
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BfmeSubBIA
 {
 public:
-	int ask();
+	__forceinline int ask()
+	{
+		union { void (*symbol)(); int (BfmeSubBIA::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 };
 
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 struct BfmeThingAIA
 {
 	char m_padding00[4];
 	BfmeSubBIA *m_sub;
-	Bool bfmeAskAIA(int kind);
+	__forceinline Bool bfmeAskAIA(int kind)
+	{
+		union { void (*symbol)(); Bool (BfmeThingAIA::*member)(int); } call;
+		call.symbol = &__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
+		return (this->*call.member)(kind);
+	}
 };
 
 struct BfmeResolvedThing
@@ -130,8 +142,6 @@ public:
 	Object *m_containedBy;
 };
 
-#pragma comment(linker, "/alternatename:?ask@BfmeSubBIA@@QAEHXZ=?j_000022bb@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeAskAIA@BfmeThingAIA@@QAE_NH@Z=?j_0003251f@@YAXXZ")
 #pragma comment(linker, "/alternatename:?notify@BfmeNotifyThunk@@QAEXPAVBfmeBlockVKP@@HH@Z=?j_0001343f@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeUpdateVKP@BfmeUpdVKP@@QAEXXZ=?j_0003611a@@YAXXZ")
 

@@ -12,13 +12,18 @@ struct BfmeObjectIdSlot
 	BfmeObjectIdValue *m_value;
 };
 
+extern "C" void __identifier("?getAllIDs@AIGroup@@QBEABV?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@XZ")() throw(...);
 class BfmeObjectReference
 {
 public:
-	BfmeObjectIdSlot *getObjectIdSlot();
+	__forceinline BfmeObjectIdSlot *getObjectIdSlot()
+	{
+		union { void (*symbol)(); BfmeObjectIdSlot * (BfmeObjectReference::*member)(); } call;
+		call.symbol = &__identifier("?getAllIDs@AIGroup@@QBEABV?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@XZ");
+		return (this->*call.member)();
+	}
 // Nothing defines this name; its pin is the ILT ?j_00017436@@YAXXZ
 // (gen-thunk thunks_010.cpp; target 0x00554ad0), so bind it there.
-#pragma comment(linker, "/alternatename:?getObjectIdSlot@BfmeObjectReference@@QAEPAUBfmeObjectIdSlot@@XZ=?j_00017436@@YAXXZ")
 
 	Object *resolve();
 };

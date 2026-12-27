@@ -221,15 +221,20 @@ struct BfmeInfoE10
 	int m_count;
 };
 
+extern "C" void __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
 class BfmeObjE10
 {
 public:
 	void actionA(int code);
-	void actionB(int code);
+	__forceinline void actionB(int code)
+	{
+		union { void (*symbol)(); void (BfmeObjE10::*member)(int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9AC0@@QAEXH@Z");
+		(this->*call.member)(code);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000122ab@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?actionB@BfmeObjE10@@QAEXH@Z=?j_000122ab@@YAXXZ")
 };
 
 void __stdcall bfmeLookupAndActionE10(void *key, BfmeInfoE10 *info)
@@ -298,15 +303,20 @@ struct BfmeNode2B0
 	void *m_val4;
 };
 
+extern "C" void __identifier("?invoke@Rva003838E0@@QAEXXZ")() throw(...);
 class BfmeMgr2B0
 {
 public:
 	BfmeNode2B0* lookupByField(void *field10);
-	void forwardVal(void *val4);
+	__forceinline void forwardVal(void *val4)
+	{
+		union { void (*symbol)(); void (BfmeMgr2B0::*member)(void *); } call;
+		call.symbol = &__identifier("?invoke@Rva003838E0@@QAEXXZ");
+		(this->*call.member)(val4);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000201da@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?forwardVal@BfmeMgr2B0@@QAEXPAX@Z=?j_000201da@@YAXXZ")
 };
 
 struct BfmeArg2B0

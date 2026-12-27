@@ -16,7 +16,12 @@ class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
 extern "C" int g_Va010E84E4[];
-extern void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
 
 class DataChunkInput

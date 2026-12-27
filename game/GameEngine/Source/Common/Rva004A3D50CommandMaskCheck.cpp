@@ -2,7 +2,7 @@
 // Two BFME command-mask arrays are checked before a command is exposed.
 // The helper is the retail bit-mask intersection thunk at ILT 0x003F18E.
 
-extern void j_0003f18e();
+extern "C" void __cdecl __identifier("?intersects@Rva001ED9A0Mask@@QAE_NPBI@Z")() throw(...);
 
 struct BfmeCommandMaskOwner
 {
@@ -27,7 +27,7 @@ static bool testCommandMask(const void *maskObject, const unsigned int *mask)
 		void *asVoid;
 		MaskCallFn asMember;
 	} fnCast;
-	fnCast.asVoid = reinterpret_cast<void *>(j_0003f18e);
+	fnCast.asVoid = reinterpret_cast<void *>(__identifier("?intersects@Rva001ED9A0Mask@@QAE_NPBI@Z"));
 	return (reinterpret_cast<MaskCall *>(const_cast<void *>(maskObject))->*
 		fnCast.asMember)(mask);
 }

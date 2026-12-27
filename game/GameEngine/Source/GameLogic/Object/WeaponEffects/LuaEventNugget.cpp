@@ -76,7 +76,6 @@ public:
 //   ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (78 B, 0x001DC910).
 // Both virtual spellings have no ledger row, so each override forwards into the
 // pinned ILT instead of inventing a body.
-#pragma comment(linker, "/alternatename:?invoke@BfmeObjectEventDispatch@@QAEXPAX0PAUBfmeDelayedLuaEventList@@@Z=?j_0003d4e7@@YAXXZ")
 #pragma comment(linker, "/alternatename:?iterate@PartitionManager@@QAE?AURva0025ED50WideResult@@PBUCoord3D@@MW4IterOrderType@@PAVPartitionFilter@@_N@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
 
 void j_0003b9e4();	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
@@ -186,10 +185,16 @@ public:
 	void *rva002E4CA0(Int key) const;
 };
 
+extern "C" void __identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z")() throw(...);
 class BfmeObjectEventDispatch
 {
 public:
-	void invoke(void *event, void *object, BfmeDelayedLuaEventList *eventList);
+	__forceinline void invoke(void *event, void *object, BfmeDelayedLuaEventList *eventList)
+	{
+		union { void (*symbol)(); void (BfmeObjectEventDispatch::*member)(void *, void *, BfmeDelayedLuaEventList *); } call;
+		call.symbol = &__identifier("?dispatch@Rva002E5790Call@@QAEXPAPAXPAVObject@@PAX@Z");
+		(this->*call.member)(event, object, eventList);
+	}
 };
 
 // First argument: opaque; the body reads only the object ID at +8.

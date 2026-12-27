@@ -1164,6 +1164,7 @@ ParticleSystem::~ParticleSystem()
 // The retail stop body is emitted by ParticleSystemStop.cpp.
 
 
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
 // ------------------------------------------------------------------------------------------------
 /** Stop emitting, wait for all of our particles to die, then destroy self. */
 // ------------------------------------------------------------------------------------------------
@@ -1177,7 +1178,11 @@ ParticleSystem::~ParticleSystem()
 // to this same function, and the compiler turns that into a walk down the slave
 // chain. The source below is the reference's recursion unchanged; the loop is the
 // compiler's doing, which is why nothing here spells one.
-ParticleSystem *Make00001B18( void );
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class BfmeParticleSystemPtr
 {

@@ -73,15 +73,26 @@ class Rec003AD560Vector : public _STL::vector<Rec003AD560>
 {
 };
 
+extern "C" void __identifier("?rva003BD9C0@Glo012F1028Type@@QAEXPAXPAURva003BDA10String@@0@Z")() throw(...);
+extern "C" void __identifier("?run@Rva003C0E40@@QAEXH@Z")() throw(...);
 class Glo012F1028Type
 {
 public:
 	void *getSub() const { return m_sub; }
-	void runInt(const AsciiString &target);	// 0x003C0E40
+	__forceinline void runInt(const AsciiString &target)
+	{
+		union { void (*symbol)(); void (Glo012F1028Type::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?run@Rva003C0E40@@QAEXH@Z");
+		(this->*call.member)(target);
+	} // 0x003C0E40
 	void addPair(ICoord2D pair, const AsciiString &first, bool flag,
 		const AsciiString &second);			// 0x003C1DD0
-	void call36264(const AsciiString &first, const AsciiString &second,
-		const Rva003BDA10Pair &pair);		// 0x003BD9C0
+	__forceinline void call36264(const AsciiString &first, const AsciiString &second, const Rva003BDA10Pair &pair)
+	{
+		union { void (*symbol)(); void (Glo012F1028Type::*member)(const AsciiString &, const AsciiString &, const Rva003BDA10Pair &); } call;
+		call.symbol = &__identifier("?rva003BD9C0@Glo012F1028Type@@QAEXPAXPAURva003BDA10String@@0@Z");
+		(this->*call.member)(first, second, pair);
+	} // 0x003BD9C0
 	void call1713E(const ICoord2D &position, const AsciiString &name,
 		const Rva003BDA10Pair &pair);		// 0x003BDA10
 
@@ -129,9 +140,7 @@ void Glo012F1024Item::j_000250d6(void)
 // each alias lands on the address the pin or row already records.
 #pragma comment(linker, "/alternatename:?addPair@Glo012F1028Type@@QAEXUICoord2D@@ABVAsciiString@@_N1@Z=?j_00033186@@YAXXZ")
 #pragma comment(linker, "/alternatename:?call1713E@Glo012F1028Type@@QAEXABUICoord2D@@ABVAsciiString@@ABURva003BDA10Pair@@@Z=?j_0001713e@@YAXXZ")
-#pragma comment(linker, "/alternatename:?call36264@Glo012F1028Type@@QAEXABVAsciiString@@0ABURva003BDA10Pair@@@Z=?j_00036264@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getAt04@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_000279b7@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getAt08@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0002b3e6@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getAt0C@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0004959e@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getAt18@Rec003AD560@@QAE?AVAsciiString@@XZ=?j_0001c792@@YAXXZ")
-#pragma comment(linker, "/alternatename:?runInt@Glo012F1028Type@@QAEXABVAsciiString@@@Z=?j_0003e531@@YAXXZ")

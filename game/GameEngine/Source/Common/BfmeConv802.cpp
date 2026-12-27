@@ -6,11 +6,9 @@
 #pragma comment(linker, "/alternatename:?bfmeCalcEBH@BfmeThingEBH@@QAEMM@Z=?j_0001feec@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallEBC@BfmeOwnerEBC@@QAEXXZ=?j_0003c740@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallEBD@BfmeSubEBD@@QAEXXZ=?j_000349c8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeLookEBE@BfmeGlobEBE@@QAEPAXPAX@Z=?j_0001f253@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOneEBF@BfmeThingEBF@@QAEXXZ=?j_000286a0@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOneEBG@BfmeThingEBG@@QAEXXZ=?j_00026684@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoEBF@@YAXXZ=?j_00012d9b@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTwoEBG@@YAXXZ=?j_0000fb9b@@YAXXZ")
 class BfmeOwnerEBC
 {
 public:
@@ -51,10 +49,16 @@ void BfmeThingEBD::bfmeGoEBD()
 	m_bfmeFlag = 0;
 }
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeGlobEBE
 {
 public:
-	void *bfmeLookEBE(void *p);
+	__forceinline void *bfmeLookEBE(void *p)
+	{
+		union { void (*symbol)(); void * (BfmeGlobEBE::*member)(void *); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(p);
+	}
 };
 
 // retail global at 0x012F0898 is EA's `GameLogic *TheGameLogic`, defined once in
@@ -109,7 +113,12 @@ void BfmeThingEBF::bfmeGoEBF()
 	m_bfmeFlag = 0;
 }
 
-void bfmeTwoEBG();
+extern "C" void __identifier("?s4Second@@YAXXZ")() throw(...);
+static __forceinline void bfmeTwoEBG()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?s4Second@@YAXXZ"))();
+}
 
 struct BfmeThingEBG
 {

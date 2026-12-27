@@ -619,14 +619,19 @@ Int AerialPathfinder::rva00149130SampleAirspace(Object *object,
 	return best > 0.0f;
 }
 
+extern "C" void __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z")() throw(...);
 class Pathfinder
 {
 public:
 	Bool adjustDestination(Object *object, const LocomotorSet &locomotors,
 		Coord3D *destination, const Coord3D *group);
 	void removeGoal(Object *object);
-	void updateGoal003E9720(Object *object, const Coord3D *goal, Int layer,
-		const char *file, Int line);
+	__forceinline void updateGoal003E9720(Object *object, const Coord3D *goal, Int layer, const char *file, Int line)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(Object *, const Coord3D *, Int, const char *, Int); } call;
+		call.symbol = &__identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z");
+		(this->*call.member)(object, goal, layer, file, line);
+	}
 };
 
 class AI
@@ -939,4 +944,3 @@ Bool AerialPathfinder::rva00149470ComputePath(Object *object,
 #pragma comment(linker, "/alternatename:?bfmeCheckGK@BfmeMgrGK@@QAEDPAVBfmeObjGK@@HH@Z=?j_000481fd@@YAXXZ")
 
 // Retail calls this body through its incremental-link thunk.
-#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

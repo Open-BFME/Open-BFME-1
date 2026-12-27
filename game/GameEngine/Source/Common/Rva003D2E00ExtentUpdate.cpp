@@ -37,7 +37,7 @@ public:
 	virtual void getMaximumPathfindExtent(Rva003D2E00Region *extent) const = 0;
 };
 
-extern void j_0002588d(void);
+extern "C" void __cdecl __identifier("?apply@Rva003D2E00ElementCall@@QAEXPBURva003D2E00Region@@@Z")() throw(...);
 
 class Rva003D2E00ElementCall
 {
@@ -85,7 +85,7 @@ void Rva003D2E00::refresh()
 			void (*raw)(void);
 			Function member;
 		} fn;
-		fn.raw = j_0002588d;
+		fn.raw = __identifier("?apply@Rva003D2E00ElementCall@@QAEXPBURva003D2E00Region@@@Z");
 		((*it)->*fn.member)(&extent);
 		++it;
 	}

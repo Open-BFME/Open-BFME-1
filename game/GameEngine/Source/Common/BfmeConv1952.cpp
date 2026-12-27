@@ -3,27 +3,40 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeBusyERH@BfmePlayersERH@@QAEDXZ=?j_000330dc@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFindERH@BfmeHostERH@@QAEPAVBfmeModuleERH@@H@Z=?j_0002ae23@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeNameToKeyERH@BfmeKeyGenERH@@QAEHPBD@Z=?j_0003add7@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeRelERH@BfmeLocalERH@@QAEHH@Z=?j_0003e77a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeStateERH@BfmeModuleERH@@QAEHXZ=?j_0002c39a@@YAXXZ")
+extern "C" void __identifier("?reg260@BfmeThing78F@@QAEPAXXZ")() throw(...);
 class BfmeModuleERH
 {
 public:
-	int bfmeStateERH();
+	__forceinline int bfmeStateERH()
+	{
+		union { void (*symbol)(); int (BfmeModuleERH::*member)(); } call;
+		call.symbol = &__identifier("?reg260@BfmeThing78F@@QAEPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
+extern "C" void __identifier("?getRelationship@Player@@QBE?AW4Relationship@@PBVTeam@@@Z")() throw(...);
 class BfmeLocalERH
 {
 public:
-	int bfmeRelERH(int team);
+	__forceinline int bfmeRelERH(int team)
+	{
+		union { void (*symbol)(); int (BfmeLocalERH::*member)(int); } call;
+		call.symbol = &__identifier("?getRelationship@Player@@QBE?AW4Relationship@@PBVTeam@@@Z");
+		return (this->*call.member)(team);
+	}
 };
 
+extern "C" void __identifier("?inactive@Rva000DF7F0@@QBEHXZ")() throw(...);
 class BfmePlayersERH
 {
 public:
-	char bfmeBusyERH();
+	__forceinline char bfmeBusyERH()
+	{
+		union { void (*symbol)(); char (BfmePlayersERH::*member)(); } call;
+		call.symbol = &__identifier("?inactive@Rva000DF7F0@@QBEHXZ");
+		return (this->*call.member)();
+	}
 
 	unsigned char m_bfmeHeadERH[0xc];
 	BfmeLocalERH *m_bfmeLocalERH;
@@ -34,10 +47,16 @@ public:
 class PlayerList;
 extern PlayerList *ThePlayerList;
 
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")() throw(...);
 class BfmeKeyGenERH
 {
 public:
-	int bfmeNameToKeyERH(const char *name);
+	__forceinline int bfmeNameToKeyERH(const char *name)
+	{
+		union { void (*symbol)(); int (BfmeKeyGenERH::*member)(const char *); } call;
+		call.symbol = &__identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z");
+		return (this->*call.member)(name);
+	}
 };
 
 // Retail 0x012ED600 is the name-key generator singleton; the call reaches
@@ -46,11 +65,17 @@ public:
 class NameKeyGenerator;
 extern NameKeyGenerator *TheNameKeyGenerator;
 
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")() throw(...);
 class BfmeHostERH
 {
 public:
 	int bfmeGoERH();
-	BfmeModuleERH *bfmeFindERH(int key);
+	__forceinline BfmeModuleERH *bfmeFindERH(int key)
+	{
+		union { void (*symbol)(); BfmeModuleERH * (BfmeHostERH::*member)(int); } call;
+		call.symbol = &__identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z");
+		return (this->*call.member)(key);
+	}
 
 	unsigned char m_bfmeHeadERH[0x130];
 	int m_bfmeFlagsERH;

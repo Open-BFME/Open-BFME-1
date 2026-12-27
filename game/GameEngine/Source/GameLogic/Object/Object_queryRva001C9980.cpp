@@ -3,14 +3,19 @@
 
 class BfmeThingZK;
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BfmeInnerZK
 {
 public:
-	BfmeThingZK *bfmeResolveZK(void);
+	__forceinline BfmeThingZK *bfmeResolveZK()
+	{
+		union { void (*symbol)(); BfmeThingZK * (BfmeInnerZK::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000022bb@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeResolveZK@BfmeInnerZK@@QAEPAVBfmeThingZK@@XZ=?j_000022bb@@YAXXZ")
 };
 
 class BfmeThingZK
@@ -22,26 +27,36 @@ public:
 	char m_bfmeStateZK;
 };
 
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 class BfmeActorZK
 {
 public:
-	bool bfmeCanZK(int what);
+	__forceinline bool bfmeCanZK(int what)
+	{
+		union { void (*symbol)(); bool (BfmeActorZK::*member)(int); } call;
+		call.symbol = &__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
+		return (this->*call.member)(what);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003251f@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeCanZK@BfmeActorZK@@QAE_NH@Z=?j_0003251f@@YAXXZ")
 
 	unsigned char m_bfmeHeadZK[0x90];
 	unsigned char m_bfmeFlagsZK;
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 struct Rva00367E30Logic
 {
-	BfmeActorZK *bfmeFindZK(void *key);
+	__forceinline BfmeActorZK *bfmeFindZK(void *key)
+	{
+		union { void (*symbol)(); BfmeActorZK * (Rva00367E30Logic::*member)(void *); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(key);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFindZK@Rva00367E30Logic@@QAEPAVBfmeActorZK@@PAX@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012F0898 is ?TheGameLogic@@3PAVGameLogic@@A (data_rows.csv,
@@ -50,14 +65,19 @@ class GameLogic;
 extern GameLogic *TheGameLogic;
 #define TheBfmeGameLogic ( reinterpret_cast<Rva00367E30Logic *>( TheGameLogic ) )
 
+extern "C" void __identifier("?isMassSelectable@Object@@QBE_NXZ")() throw(...);
 class BfmeOwnerZK
 {
 public:
-	char bfmeCheckZK(void);
+	__forceinline char bfmeCheckZK()
+	{
+		union { void (*symbol)(); char (BfmeOwnerZK::*member)(); } call;
+		call.symbol = &__identifier("?isMassSelectable@Object@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00001c03@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeCheckZK@BfmeOwnerZK@@QAEDXZ=?j_00001c03@@YAXXZ")
 };
 
 class Object

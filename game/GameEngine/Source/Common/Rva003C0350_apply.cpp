@@ -38,14 +38,19 @@ public:
 	bool bfmePairAt( int index, BfmePairGM *out ) const;
 };
 
+extern "C" void __identifier("?fallback@Rva003C9470Owner@@QAE_NPAVRva003C9470Key@@PAURva003C9470Output@@@Z")() throw(...);
 class Gen003C9470Owner
 {
 public:
-	void fill( void *source, Gen003BC9C0Pair *out );
+	__forceinline void fill(void *source, Gen003BC9C0Pair *out)
+	{
+		union { void (*symbol)(); void (Gen003C9470Owner::*member)(void *, Gen003BC9C0Pair *); } call;
+		call.symbol = &__identifier("?fallback@Rva003C9470Owner@@QAE_NPAVRva003C9470Key@@PAURva003C9470Output@@@Z");
+		(this->*call.member)(source, out);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00033eba@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?fill@Gen003C9470Owner@@QAEXPAXPAUGen003BC9C0Pair@@@Z=?j_00033eba@@YAXXZ")
 };
 
 class Gen003C0350Range
@@ -92,19 +97,28 @@ private:
 	Gen003C0350Range m_pairs;
 };
 
+extern "C" void __identifier("?bfmeGoBOC@BfmeThingBOC@@QAEXPAUBfmePairBOC@@@Z")() throw(...);
 class Gen003C0350Lookup
 {
 public:
-	void apply( void * local );
+	__forceinline void apply(void *local)
+	{
+		union { void (*symbol)(); void (Gen003C0350Lookup::*member)(void *); } call;
+		call.symbol = &__identifier("?bfmeGoBOC@BfmeThingBOC@@QAEXPAUBfmePairBOC@@@Z");
+		(this->*call.member)(local);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002e898@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?apply@Gen003C0350Lookup@@QAEXPAX@Z=?j_0002e898@@YAXXZ")
 };
 
-Gen003C0350Lookup * __stdcall Gen003C0350Find( void * key );
+extern "C" void __identifier("?findByName@Rva003C0110Owner@@QAEPAURva003C0110ElementResult@1@PAV?$StringBase@D@@@Z")() throw(...);
+static __forceinline Gen003C0350Lookup * __stdcall Gen003C0350Find(void *key)
+{
+    typedef Gen003C0350Lookup * (__stdcall *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?findByName@Rva003C0110Owner@@QAEPAURva003C0110ElementResult@1@PAV?$StringBase@D@@@Z"))(key);
+}
 // Nothing defines this name; its pin is the ILT ?j_00032a56@@YAXXZ (body 0x003C0110).
-#pragma comment(linker, "/alternatename:?Gen003C0350Find@@YGPAVGen003C0350Lookup@@PAX@Z=?j_00032a56@@YAXXZ")
 
 class Rva003C0350
 {

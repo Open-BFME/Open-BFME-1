@@ -28,6 +28,7 @@ private:
 	void *m_data;
 };
 
+extern "C" void __identifier("??4?$vector@UGen_t_002e13b0_p12cd@@V?$allocator@UGen_t_002e13b0_p12cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 class BfmeSortElem20Tail
 {
 public:
@@ -39,14 +40,18 @@ public:
 		return *this;
 	}
 
-	void set(const BfmeSortElem20Tail &other);
+	__forceinline void set(const BfmeSortElem20Tail &other)
+	{
+		union { void (*symbol)(); void (BfmeSortElem20Tail::*member)(const BfmeSortElem20Tail &); } call;
+		call.symbol = &__identifier("??4?$vector@UGen_t_002e13b0_p12cd@@V?$allocator@UGen_t_002e13b0_p12cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
+		(this->*call.member)(other);
+	}
 
 private:
 	int m_bfmeBody[3];
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_00033640@@YAXXZ
 // (game/gen_small/thunks_024.cpp, matched gen-thunk, target 0x006e13b0), so bind it there.
-#pragma comment(linker, "/alternatename:?set@BfmeSortElem20Tail@@QAEXABV1@@Z=?j_00033640@@YAXXZ")
 
 struct S4SortElem20
 {

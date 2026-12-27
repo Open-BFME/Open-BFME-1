@@ -134,7 +134,7 @@ public:
 // These two retail callees are already identified in the BFME ledger.  The
 // setter reaches them through the same Drawable storage, so only their
 // established names are needed here; their bodies stay in their own TUs.
-extern void j_0002cb79();	// ILT 0x0002CB79 to body 0x00417710
+extern "C" void __cdecl __identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z")() throw(...);
 
 class Gen_00417cb0
 {
@@ -331,7 +331,7 @@ void Drawable::setCustomSoundAmbientInfo( DynamicAudioEventInfo **customAmbientI
 		if ( object )
 			value = object->m_drawInterface->getAmbientValue();
 		typedef void (Gen_00417cb0::*Emit)( void *, void * );
-		union { void (*fn)(); Emit call; } emit = { j_0002cb79 };
+		union { void (*fn)(); Emit call; } emit = { __identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z") };
 		(reinterpret_cast<Gen_00417cb0 *>( this )->*emit.call)( value, 0 );
 	}
 }

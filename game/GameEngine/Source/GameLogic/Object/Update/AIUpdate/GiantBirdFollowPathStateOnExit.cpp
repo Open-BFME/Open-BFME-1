@@ -34,13 +34,18 @@ public:
 #define OBJECT_TU_MEMBERS void notifyModelConditionChanged(void);
 #include "GameEngine/Source/GameLogic/Object/object.h"
 
+extern "C" void __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class Pathfinder
 {
 public:
 	void removeGoal(Object *object);
-	void updateGoal003E9720(Object *object, const Coord3D *position, int layer,
-		const char *file, Int line);
+	__forceinline void updateGoal003E9720(Object *object, const Coord3D *position, int layer, const char *file, Int line)
+	{
+		union { void (*symbol)(); void (Pathfinder::*member)(Object *, const Coord3D *, int, const char *, Int); } call;
+		call.symbol = &__identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z");
+		(this->*call.member)(object, position, layer, file, line);
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
@@ -98,4 +103,3 @@ void GiantBirdFollowPathState::onExit(StateExitType status)
 }
 
 // Retail calls this body through its incremental-link thunk.
-#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

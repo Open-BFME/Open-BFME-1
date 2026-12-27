@@ -6,14 +6,19 @@ struct BfmeRec1014
 	char m_bfmeFlags;
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeStore1014
 {
 public:
-	BfmeRec1014 *bfmeFind1014(int id);
+	__forceinline BfmeRec1014 *bfmeFind1014(int id)
+	{
+		union { void (*symbol)(); BfmeRec1014 * (BfmeStore1014::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFind1014@BfmeStore1014@@QAEPAUBfmeRec1014@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012f0898: use the existing data owner; retain the local pointee view.

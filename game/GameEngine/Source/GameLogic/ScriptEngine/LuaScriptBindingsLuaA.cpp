@@ -148,7 +148,12 @@ int Rva002E5FF0ObjectFieldName( lua_State *state )
 	return 1;
 }
 
-int bfmeLookup_001c62b0( void *name );
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z")() throw(...);
+static __forceinline int bfmeLookup_001c62b0(void *name)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(name);
+}
 
 // ?ObjectTestModelCondition@@YAHPAUlua_State@@@Z
 int ObjectTestModelCondition( lua_State *state )
@@ -471,13 +476,18 @@ class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 #define g_obj12F060C ( *(LuaDrawableState **)&TheLuaScriptEngine )
 
+extern "C" void __identifier("?rva002E4CA0@Rva002E4CA0@@QBEPAXH@Z")() throw(...);
 struct BfmeCallJ63
 {
-	void *invoke( void *event );
+	__forceinline void *invoke(void *event)
+	{
+		union { void (*symbol)(); void * (BfmeCallJ63::*member)(void *); } call;
+		call.symbol = &__identifier("?rva002E4CA0@Rva002E4CA0@@QBEPAXH@Z");
+		return (this->*call.member)(event);
+	}
 // Nothing defines this name; symbols.csv pins it at 0x0000634D, the five-byte
 // ILT ?j_0000634d@@YAXXZ (game/gen_small/thunks_002.cpp, matched gen-thunk) that
 // retail's broadcast callbacks reach with the event pointer, so bind it there.
-#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
 };
 
 struct BfmeObjectEventDispatch

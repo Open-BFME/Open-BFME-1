@@ -112,11 +112,17 @@ public:
 	StateMachine *m_stateMachine;
 };
 
+extern "C" void __identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
 {
 public:
-	Object *bfmeResolveMeleeTarget(int index);
+	__forceinline Object *bfmeResolveMeleeTarget(int index)
+	{
+		union { void (*symbol)(); Object * (Object::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z");
+		return (this->*call.member)(index);
+	}
 	AIUpdateInterface *getAI() { return m_ai; }
 	const Coord3D *getPosition() const { return &m_position; }
 	UnsignedInt getID() const { return m_id; }
@@ -131,7 +137,6 @@ public:
 	AIUpdateInterface *m_ai;
 };
 
-#pragma comment(linker, "/alternatename:?bfmeResolveMeleeTarget@Object@@QAEPAV1@H@Z=?j_0000faa6@@YAXXZ")
 
 // The sub-machine a hunt state runs; only its default-state entry is reached
 // from here, at the same vslot StateMachine puts it.

@@ -3,7 +3,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeDefaultERU@@YAPAVBfmeThingERU@@XZ=?j_00001b18@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGetERU@BfmeMgrERU@@QAE?AVBfmeHandleERU@@H@Z=?j_0002a216@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeStartERU@BfmeThingERU@@QAEXXZ=?j_00013075@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeStopERU@BfmeThingERU@@QAEXXZ=?j_0000e525@@YAXXZ")
@@ -19,7 +18,12 @@ public:
 	void bfmeStopERU();
 };
 
-BfmeThingERU *bfmeDefaultERU();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline BfmeThingERU * bfmeDefaultERU()
+{
+    typedef BfmeThingERU * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class BfmeHandleERU
 {

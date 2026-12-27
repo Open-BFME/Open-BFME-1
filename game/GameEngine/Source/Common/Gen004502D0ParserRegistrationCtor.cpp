@@ -13,8 +13,13 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 // exactly, so the store below references the defining name.
 extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
 
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
 // Retail 0x0041579E, recorded as ?bfmeChunkParserVE@@YAXXZ.
-extern void __cdecl bfmeChunkParserVE(void);
+static __forceinline void __cdecl bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 
 class UserParser;
 class DataChunkInput;

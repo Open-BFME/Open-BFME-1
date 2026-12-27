@@ -1,7 +1,6 @@
 // cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 // Thunk 0x0000762B is retail's spelling-independent route to PlayerList::getLocalPlayer.
-#pragma comment(linker, "/alternatename:?getLocalPlayer@Rva002EE330PlayerList@@QAEPAVRva00589320Player@@XZ=?j_0000762b@@YAXXZ")
 /*
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
@@ -988,10 +987,16 @@ Bool AudioManager::isCurrentSpeakerTypeSurroundSound()
 //-------------------------------------------------------------------------------------------------
 class Rva00589320Player;
 
+extern "C" void __identifier("?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ")() throw(...);
 class Rva002EE330PlayerList
 {
 public:
-	Rva00589320Player *getLocalPlayer();
+	__forceinline Rva00589320Player *getLocalPlayer()
+	{
+		union { void (*symbol)(); Rva00589320Player * (Rva002EE330PlayerList::*member)(); } call;
+		call.symbol = &__identifier("?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ");
+		return (this->*call.member)();
+	}
 };
 
 class Counted

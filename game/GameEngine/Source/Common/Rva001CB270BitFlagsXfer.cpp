@@ -26,7 +26,12 @@ public:
 	char *text;
 	int tag;
 };
-extern int __cdecl bfmeLookup_001c62b0(void *);
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z")() throw(...);
+static __forceinline int __cdecl bfmeLookup_001c62b0(void *a1)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(a1);
+}
 // Retail pushes ThrowInfo VA 0x011DFE5C, which the data ledger owns as
 // ?g_guardTargetTypeThrowInfo@@3HA. `throw XferException(0,0)` would reference a
 // fresh __TI1?AVXferException@@ COMDAT the DIR32 gate cannot own, so the site

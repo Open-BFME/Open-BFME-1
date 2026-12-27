@@ -6,8 +6,6 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCallEOD@BfmeThingEOD@@QAEXPAX@Z=??0?$StringBase@D@@AAE@ABV0@@Z")
 #pragma comment(linker, "/alternatename:?bfmeInitEOE@@YGXPAUBfmeThingEOE@@HHP6AXXZ1@Z=??_L@YGXPAXIHP6EX0@Z1@Z")
-#pragma comment(linker, "/alternatename:?bfmeOneCEF@BfmeThingCEF@@QAEXXZ=?j_00004075@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeUpdEOG@BfmeNodeEOG@@QAEPAU1@XZ=?j_00048c61@@YAXXZ")
 #pragma comment(linker, "/alternatename:_bfmeCbEOEa=?j_0003a760@@YAXXZ")
 #pragma comment(linker, "/alternatename:_bfmeCbEOEb=?j_0001f951@@YAXXZ")
 // stlport
@@ -138,10 +136,16 @@ class AudioManager;
 
 extern AudioManager *TheAudio;
 
+extern "C" void __identifier("?gen00087C30@Gen00087C30_00088480@@QAEXXZ")() throw(...);
 class BfmeThingCEF
 {
 public:
-	void bfmeOneCEF();
+	__forceinline void bfmeOneCEF()
+	{
+		union { void (*symbol)(); void (BfmeThingCEF::*member)(); } call;
+		call.symbol = &__identifier("?gen00087C30@Gen00087C30_00088480@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 struct BfmeThingEOC
@@ -263,9 +267,15 @@ void *BfmeThingEOF::bfmeGoEOF()
 	return v;
 }
 
+extern "C" void __identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")() throw(...);
 struct BfmeNodeEOG
 {
-	BfmeNodeEOG *bfmeUpdEOG();
+	__forceinline BfmeNodeEOG *bfmeUpdEOG()
+	{
+		union { void (*symbol)(); BfmeNodeEOG * (BfmeNodeEOG::*member)(); } call;
+		call.symbol = &__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ");
+		return (this->*call.member)();
+	}
 	unsigned char m_bfmeHead[4];
 	BfmeNodeEOG *m_bfmeQ;
 	unsigned char m_bfmePad[0x108];

@@ -40,25 +40,40 @@
 // IDENTITY IS NOT RECOVERED.  Every name is address-derived; the two callees
 // are pinned in targets/game/reverse/symbols.csv at the addresses their REL32s resolve to.
 
+extern "C" void __identifier("?put@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@D@Z")() throw(...);
+extern "C" void __identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 class INI
 {
 public:
-	void u4Indent( int width );
+	__forceinline void u4Indent(int width)
+	{
+		union { void (*symbol)(); void (INI::*member)(int); } call;
+		call.symbol = &__identifier("?put@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@D@Z");
+		(this->*call.member)(width);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001b77a@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?u4Indent@INI@@QAEXH@Z=?j_0001b77a@@YAXXZ")
-	void u4Append( const void *value );
+	__forceinline void u4Append(const void *value)
+	{
+		union { void (*symbol)(); void (INI::*member)(const void *); } call;
+		call.symbol = &__identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z");
+		(this->*call.member)(value);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002dfec@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?u4Append@INI@@QAEXPBX@Z=?j_0002dfec@@YAXXZ")
-	void u4Finish( int radix );
+	__forceinline void u4Finish(int radix)
+	{
+		union { void (*symbol)(); void (INI::*member)(int); } call;
+		call.symbol = &__identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z");
+		(this->*call.member)(radix);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002408c@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?u4Finish@INI@@QAEXH@Z=?j_0002408c@@YAXXZ")
 };
 struct U4Vec3
 {

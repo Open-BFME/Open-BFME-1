@@ -12,14 +12,19 @@ public:
 	virtual void bfmeEndFW(void);
 };
 
+extern "C" void __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")() throw(...);
 class BfmeSubFW
 {
 public:
-	void bfmeApplyFW(void *first, void *second);
+	__forceinline void bfmeApplyFW(void *first, void *second)
+	{
+		union { void (*symbol)(); void (BfmeSubFW::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z");
+		(this->*call.member)(first, second);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeApplyFW@BfmeSubFW@@QAEXPAX0@Z=?j_00024c17@@YAXXZ")
 
 	void *m_bfmeFirstFW;
 	void *m_bfmeSecondFW;

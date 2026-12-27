@@ -79,14 +79,19 @@ public:
 	void clear();
 };
 
+extern "C" void __identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z")() throw(...);
 class BfmeZ1100
 {
 public:
-	void bfmeEnd1100(Int visible);
+	__forceinline void bfmeEnd1100(Int visible)
+	{
+		union { void (*symbol)(); void (BfmeZ1100::*member)(Int); } call;
+		call.symbol = &__identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z");
+		(this->*call.member)(visible);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003d578@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeEnd1100@BfmeZ1100@@QAEXH@Z=?j_0003d578@@YAXXZ")
 	virtual void slot00();
 	virtual void slot04();
 	virtual void slot08();

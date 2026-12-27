@@ -24,7 +24,12 @@ inline UnicodeString::UnicodeString( const UnicodeString &other )
 		*(const StringBase<wchar_t> *)&other);
 }
 
-void b_00042a50( void );
+extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
+static __forceinline void b_00042a50()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?Rva004C5490@@YAXXZ"))();
+}
 
 extern GameWinMsgBoxFunc okFunc;
 extern GameWinMsgBoxFunc cancelFunc;

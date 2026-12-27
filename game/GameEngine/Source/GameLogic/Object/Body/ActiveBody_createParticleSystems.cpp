@@ -61,7 +61,12 @@ public:
 	ParticleSystemID m_systemID;
 };
 
-extern ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class BfmeParticleSystemHandle
 {

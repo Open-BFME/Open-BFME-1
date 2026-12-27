@@ -1,6 +1,6 @@
 // 0x000179BD is retail's 5-byte ILT thunk (?j_000179bd@@YAXXZ); the
 // __thiscall member behind it is routed through the thunk's address.
-extern void j_000179bd();
+extern "C" void __cdecl __identifier("?isPlayerActive@Player@@QBE_NXZ")() throw(...);
 
 class BfmeMemberRV
 {
@@ -9,7 +9,7 @@ public:
 	{
 		typedef bool (BfmeMemberRV::*Call)();
 		union { void *raw; Call method; } u;
-		u.raw = (void *)j_000179bd;
+		u.raw = (void *)__identifier("?isPlayerActive@Player@@QBE_NXZ");
 		return (this->*u.method)();
 	}
 };

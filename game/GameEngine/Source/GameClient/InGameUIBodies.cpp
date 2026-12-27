@@ -215,19 +215,24 @@ private:
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 // Retail's 0x0043251f ILT is Thing::isKindOf.  Keep this TU-local facade
 // honest about the call shape while preserving the BFME ILT target.
 class BFMEActionThing
 {
 public:
-	Bool isKindOf(Int kind) const;
+	__forceinline Bool isKindOf(Int kind) const
+	{
+		union { void (*symbol)(); Bool (BFMEActionThing::*member)(Int) const; } call;
+		call.symbol = &__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
+		return (this->*call.member)(kind);
+	}
 };
 
 // The pin for this facade sits on the five-byte ILT ?j_0003251f@@YAXXZ
 // (game/gen_small/thunks_024.cpp, matched), which tail-calls retail's
 // Thing::isKindOf at 0x004a2cf0; that thunk is where retail's call goes, and
 // nothing defines the mangled name, so bind it there.
-#pragma comment(linker, "/alternatename:?isKindOf@BFMEActionThing@@QBE_NH@Z=?j_0003251f@@YAXXZ")
 
 
 struct IRegion2D

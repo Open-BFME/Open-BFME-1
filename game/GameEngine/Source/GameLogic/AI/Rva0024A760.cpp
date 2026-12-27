@@ -1,6 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME: Horde member refresh and status update at retail 0x0024A760.
 
+extern "C" void __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
 class BfmeRvaA760Object
 {
 public:
@@ -12,11 +13,15 @@ public:
 	};
 	unsigned int m_status;
 
-	void apply(int value);
+	__forceinline void apply(int value)
+	{
+		union { void (*symbol)(); void (BfmeRvaA760Object::*member)(int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9AC0@@QAEXH@Z");
+		(this->*call.member)(value);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000122ab@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?apply@BfmeRvaA760Object@@QAEXH@Z=?j_000122ab@@YAXXZ")
 	void notify(void);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002191d@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched

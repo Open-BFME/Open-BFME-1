@@ -53,11 +53,17 @@ struct MapCacheNode
 	unsigned int m_CRC;
 };
 
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/MapUtil.h
 class MapCache
 {
 public:
-	MapCacheNode *bfmeFind(const AsciiString &mapName);
+	__forceinline MapCacheNode *bfmeFind(const AsciiString &mapName)
+	{
+		union { void (*symbol)(); MapCacheNode * (MapCache::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)(mapName);
+	}
 
 	MapCacheNode *m_head;
 };
@@ -67,7 +73,6 @@ extern MapCache *TheMapCache;
 // symbols.csv pins MapCache::bfmeFind's spelling to 0x000263D7, the rowed
 // five-byte incremental-link thunk ?j_000263d7 (target 0x004773E0) the retail
 // tree lookup is called through; the call site keeps retail's target.
-#pragma comment(linker, "/alternatename:?bfmeFind@MapCache@@QAEPAUMapCacheNode@@ABVAsciiString@@@Z=?j_000263d7@@YAXXZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
 class GameSlot

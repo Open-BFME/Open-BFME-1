@@ -34,14 +34,26 @@ struct Rva0035D2B0Record
 	Rva0035D2B0Node *m_nodes;
 };
 
+extern "C" void __identifier("?release@Rva00359530StringRecordTable@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?rva0035C620@Rva00359530StringRecordTable@@QAEHPAVAsciiString@@@Z")() throw(...);
 class Rva0035D2B0StringRecordTable
 {
 public:
 	int addNode(AsciiString *name);
-	void release(int index);
+	__forceinline void release(int index)
+	{
+		union { void (*symbol)(); void (Rva0035D2B0StringRecordTable::*member)(int); } call;
+		call.symbol = &__identifier("?release@Rva00359530StringRecordTable@@QAEXH@Z");
+		(this->*call.member)(index);
+	}
 
 private:
-	int findOrCreateIndex(AsciiString *name);
+	__forceinline int findOrCreateIndex(AsciiString *name)
+	{
+		union { void (*symbol)(); int (Rva0035D2B0StringRecordTable::*member)(AsciiString *); } call;
+		call.symbol = &__identifier("?rva0035C620@Rva00359530StringRecordTable@@QAEHPAVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 
 	int *m_nameIndexesBegin;
 	int *m_nameIndexesEnd;
@@ -54,10 +66,8 @@ private:
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0003e85b@@YAXXZ
 // (game/gen_small/thunks_030.cpp, matched gen-thunk, target 0x00759530), so bind it there.
-#pragma comment(linker, "/alternatename:?release@Rva0035D2B0StringRecordTable@@QAEXH@Z=?j_0003e85b@@YAXXZ")
 // Nothing defines this name either; its pin is the five-byte ILT ?j_0004599e@@YAXXZ
 // (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x0075c620).
-#pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva0035D2B0StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_0004599e@@YAXXZ")
 // The default-node entry's own table view calls the same accessor under its
 // 0x00359330 spelling; its pin is the five-byte ILT ?j_000333c5@@YAXXZ
 // (game/gen_small/thunks_024.cpp, matched gen-thunk, target 0x0075C400), so bind that spelling too.

@@ -64,8 +64,12 @@ struct Rva0005DC70Flags
     bool noCase;
 };
 // Retail calls ILT 0x0000A8D5, which jumps to 0x0005DC70.
-#pragma comment(linker, "/alternatename:?Rva0005DC70CompareWideLengths@@YAHPBGH0HURva0005DC70Flags@@@Z=?j_0000a8d5@@YAXXZ")
-int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a, int aLen, const wchar_t *b, int bLen, Rva0005DC70Flags flags);
+extern "C" void __identifier("?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z")() throw(...);
+static __forceinline int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a, int aLen, const wchar_t *b, int bLen, Rva0005DC70Flags flags)
+{
+    typedef int (__cdecl *Function)(const wchar_t *, int, const wchar_t *, int, Rva0005DC70Flags);
+    return reinterpret_cast<Function>(&__identifier("?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z"))(a, aLen, b, bLen, flags);
+}
 
 
 // Per-character-type buffer lock. Retail guards each instantiation's shared

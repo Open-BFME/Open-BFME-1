@@ -92,13 +92,18 @@ public:
 	Bool m_invalidSettings;
 };
 
+extern "C" void __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
 class BfmeObjE10
 {
 public:
-	void actionA(Int flag);
+	__forceinline void actionA(Int flag)
+	{
+		union { void (*symbol)(); void (BfmeObjE10::*member)(Int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9A10@@QAEXH@Z");
+		(this->*call.member)(flag);
+	}
 // Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ
 // (game/gen_small/thunks_025.cpp, matched gen-thunk, target 0x005c9a10), so bind it there.
-#pragma comment(linker, "/alternatename:?actionA@BfmeObjE10@@QAEXH@Z=?j_000348ec@@YAXXZ")
 
 };
 

@@ -81,7 +81,12 @@ public:
     void setDefaultTeam();
 };
 void d_001072a0(int,int,int);
-void d_001072f0();
+extern "C" void __identifier("?d_001072f0@@YAXHHE@Z")() throw(...);
+static __forceinline void d_001072f0()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?d_001072f0@@YAXHHE@Z"))();
+}
 class ShroudManager { public: __declspec(noinline) void m_008F7380(int,void (*)(int,int,int)); };
 class Gen_012ED5C0 { public: void m_00880E10(void (*)()); };
 extern ShroudManager *TheShroudManager;

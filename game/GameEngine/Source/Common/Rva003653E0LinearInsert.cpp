@@ -4,7 +4,6 @@
 // and jumping to the matched body this TU only declares. symbols.csv pins the
 // name below at that ILT, but a pin is an address, not a definition, so bind the
 // name the call emits to the rowed thunk (call-site codegen unchanged).
-#pragma comment(linker, "/alternatename:?rva003624E0CopyBackward@@YAPAURva00364980HeapElement@@PAU1@00ABURva003653E0RandomAccessIteratorTag@@PAH@Z=?j_000466ff@@YAXXZ")
 
 struct Rva00364980HeapElement
 {
@@ -43,10 +42,12 @@ struct Rva003653E0RandomAccessIteratorTag
 {
 };
 
-Rva00364980HeapElement *rva003624E0CopyBackward(
-	Rva00364980HeapElement *first, Rva00364980HeapElement *last,
-	Rva00364980HeapElement *result,
-	const Rva003653E0RandomAccessIteratorTag &, int * );
+extern "C" void __identifier("??$__copy_backward@PAURva00364980HeapElement@@PAU1@H@_STL@@YAPAURva00364980HeapElement@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z")() throw(...);
+static __forceinline Rva00364980HeapElement * rva003624E0CopyBackward(Rva00364980HeapElement *first, Rva00364980HeapElement *last, Rva00364980HeapElement *result, const Rva003653E0RandomAccessIteratorTag &a4, int *a5)
+{
+    typedef Rva00364980HeapElement * (__cdecl *Function)(Rva00364980HeapElement *, Rva00364980HeapElement *, Rva00364980HeapElement *, const Rva003653E0RandomAccessIteratorTag &, int *);
+    return reinterpret_cast<Function>(&__identifier("??$__copy_backward@PAURva00364980HeapElement@@PAU1@H@_STL@@YAPAURva00364980HeapElement@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"))(first, last, result, a4, a5);
+}
 
 void rva00362360UnguardedLinearInsert( Rva00364980HeapElement *last,
 	Rva00364980HeapElement value, Rva00364980HeapCompare compare );

@@ -5,12 +5,16 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeApplyEQW@BfmeSubEQW@@QAEXPAVBfmeThingEQW@@H@Z=?j_00022bba@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeDoEQW@BfmeModuleEQW@@QAEXXZ=?j_0000e8db@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFindEQW@BfmeThingEQW@@QAEPAVBfmeModuleEQW@@H@Z=?j_0002ae23@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeNameToKeyEQW@NameKeyGenerator@@QAEHPBD@Z=?j_0003add7@@YAXXZ")
+extern "C" void __identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z")() throw(...);
 class NameKeyGenerator
 {
 public:
-	int bfmeNameToKeyEQW(const char *name);
+	__forceinline int bfmeNameToKeyEQW(const char *name)
+	{
+		union { void (*symbol)(); int (NameKeyGenerator::*member)(const char *); } call;
+		call.symbol = &__identifier("?nameToKey@NameKeyGenerator@@QAE?AW4NameKeyType@@PBD@Z");
+		return (this->*call.member)(name);
+	}
 };
 
 // Retail 0x012ED600: the name-key generator singleton, defined once as
@@ -23,10 +27,16 @@ public:
 	void bfmeDoEQW();
 };
 
+extern "C" void __identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z")() throw(...);
 class BfmeThingEQW
 {
 public:
-	BfmeModuleEQW *bfmeFindEQW(int key);
+	__forceinline BfmeModuleEQW *bfmeFindEQW(int key)
+	{
+		union { void (*symbol)(); BfmeModuleEQW * (BfmeThingEQW::*member)(int); } call;
+		call.symbol = &__identifier("?findModule@Object@@IBEPAVModule@@W4NameKeyType@@@Z");
+		return (this->*call.member)(key);
+	}
 };
 
 class BfmeSubEQW

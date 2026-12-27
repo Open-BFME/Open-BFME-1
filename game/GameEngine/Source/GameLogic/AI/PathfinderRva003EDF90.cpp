@@ -164,14 +164,18 @@ public:
 		const PathfindMovementProfile &profile, zoneStorageType zone ) const;
 };
 
+extern "C" void __identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z")() throw(...);
 class BfmeAttackQuery
 {
 public:
-	bool validMovement(Int layer, Int fromZone, zoneStorageType toZone,
-		const void *extra);
+	__forceinline bool validMovement(Int layer, Int fromZone, zoneStorageType toZone, const void *extra)
+	{
+		union { void (*symbol)(); bool (BfmeAttackQuery::*member)(Int, Int, zoneStorageType, const void *); } call;
+		call.symbol = &__identifier("?rva003ED070@Pathfinder@@QAE_NPAVObject@@HHPAVLocomotorSet@@@Z");
+		return (this->*call.member)(layer, fromZone, toZone, extra);
+	}
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0002f798@@YAXXZ.
-#pragma comment(linker, "/alternatename:?validMovement@BfmeAttackQuery@@QAE_NHHGPBX@Z=?j_0002f798@@YAXXZ")
 
 class Pathfinder
 {

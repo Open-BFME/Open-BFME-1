@@ -15,7 +15,6 @@
 // class-gate: allow UnicodeString retail inlines str() with its null test here; the canonical header calls StringBase<unsigned short>::str out of line
 
 // Retail pushes 0x0041D98A here, the thunk 0x0001D98A of d_001072f0.
-#pragma comment(linker, "/alternatename:?d_001072f0@@YAXXZ=?j_0001d98a@@YAXXZ")
 
 typedef int Int;
 typedef bool Bool;
@@ -138,7 +137,12 @@ private:
 
 // SubsystemRefreshCallbacks.cpp
 void d_001072a0(Int, Int, Int);
-void d_001072f0();
+extern "C" void __identifier("?d_001072f0@@YAXHHE@Z")() throw(...);
+static __forceinline void d_001072f0()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?d_001072f0@@YAXHHE@Z"))();
+}
 
 typedef void (*ShroudRefreshProc)(Int, Int, Int);
 typedef void (*TaintRefreshProc)();

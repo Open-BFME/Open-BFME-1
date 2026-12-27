@@ -2,7 +2,7 @@
 
 extern "C" int memcmp(const void *left, const void *right, unsigned int count);
 #pragma intrinsic(memcmp)
-extern void j_00033640();
+extern "C" void __cdecl __identifier("??4?$vector@UGen_t_002e13b0_p12cd@@V?$allocator@UGen_t_002e13b0_p12cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 
 #include "ascii_string.h"
 
@@ -66,7 +66,7 @@ void __pop_heap<S4SortElem20 *, S4SortElem20, S4Cmp002EB8E0, int>(
     result->m_bfmeFlag = source->m_bfmeFlag;
     typedef void (BfmeSortElem20Tail::*SetTail)(const BfmeSortElem20Tail &);
     union { void *asVoid; SetTail asMember; } setTailCast;
-    setTailCast.asVoid = (void *)j_00033640;
+    setTailCast.asVoid = (void *)__identifier("??4?$vector@UGen_t_002e13b0_p12cd@@V?$allocator@UGen_t_002e13b0_p12cd@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
     (result->m_bfmeTail.*setTailCast.asMember)(source->m_bfmeTail);
     __adjust_heap(first, 0, (int)(((char *)last - (char *)first) / 20),
         value, comp);

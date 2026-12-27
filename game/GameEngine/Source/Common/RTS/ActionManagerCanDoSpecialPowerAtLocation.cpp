@@ -45,7 +45,8 @@ enum CellShroudStatus { CELLSHROUD_CLEAR = 0, CELLSHROUD_SHROUDED = 2 };
 class Object;
 class SpecialPowerTemplate;
 class Module;
-extern void j_0002fe0f(), j_00043464(), j_000226ab();
+extern "C" void __cdecl __identifier("?bfmeGo1275@BfmeA1275@@QAEHHHHH@Z")() throw(...);
+extern void j_0002fe0f(), j_00043464();
 class BfmeThingCAD {
 public:
   void bfmeGoCAD();
@@ -271,7 +272,7 @@ public:
       void (*f)();
       M m;
     } u;
-    u.f = j_000226ab;
+    u.f = __identifier("?bfmeGo1275@BfmeA1275@@QAEHHHHH@Z");
     return (this->*u.m)(p, f, a, b);
   }
 };

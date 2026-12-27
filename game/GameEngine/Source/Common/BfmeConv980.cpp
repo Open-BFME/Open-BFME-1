@@ -33,24 +33,33 @@ public:
 	void *bfmeApply980B(int a, int b);
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 class BfmeFindA980
 {
 public:
-	BfmeUseA980 *bfmeFind980A(BfmeRecA980 *r);
+	__forceinline BfmeUseA980 *bfmeFind980A(BfmeRecA980 *r)
+	{
+		union { void (*symbol)(); BfmeUseA980 * (BfmeFindA980::*member)(BfmeRecA980 *); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(r);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFind980A@BfmeFindA980@@QAEPAVBfmeUseA980@@PAUBfmeRecA980@@@Z=?j_00028560@@YAXXZ")
 };
 
 class BfmeFindB980
 {
 public:
-	BfmeUseB980 *bfmeFind980B(BfmeRecB980 *r);
+	__forceinline BfmeUseB980 *bfmeFind980B(BfmeRecB980 *r)
+	{
+		union { void (*symbol)(); BfmeUseB980 * (BfmeFindB980::*member)(BfmeRecB980 *); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(r);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFind980B@BfmeFindB980@@QAEPAVBfmeUseB980@@PAUBfmeRecB980@@@Z=?j_00028560@@YAXXZ")
 };
 
 // Retail 0x012ef1d8: use the existing data owner; retain the local pointee view.

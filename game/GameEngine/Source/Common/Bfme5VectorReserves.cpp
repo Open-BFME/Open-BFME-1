@@ -55,6 +55,7 @@ private:
 struct BfmeElem_00359B50 { char m_bfmeBytes[0x14]; };
 
 extern "C" void __identifier("??$_M_allocate_and_copy@PBURva003553A0Element@@@?$vector@URva003553A0Element@@V?$allocator@URva003553A0Element@@@_STL@@@_STL@@IAEPAURva003553A0Element@@IPBU2@0@Z")() throw(...);
+extern "C" void __identifier("??1?$vector@UGen00351980@@V?$allocator@UGen00351980@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 class Gen_00359B50
 {
 public:
@@ -65,7 +66,12 @@ public:
 		call.symbol = &__identifier("??$_M_allocate_and_copy@PBURva003553A0Element@@@?$vector@URva003553A0Element@@V?$allocator@URva003553A0Element@@@_STL@@@_STL@@IAEPAURva003553A0Element@@IPBU2@0@Z");
 		return (this->*call.member)(count, first, last);
 	} // retail 0x00004FD9
-	void bfmeReleaseOld(void);				// retail 0x00015E56
+	__forceinline void bfmeReleaseOld()
+	{
+		union { void (*symbol)(); void (Gen_00359B50::*member)(); } call;
+		call.symbol = &__identifier("??1?$vector@UGen00351980@@V?$allocator@UGen00351980@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	} // retail 0x00015E56
 
 private:
 	BfmeElem_00359B50 *m_bfmeStart;				// +0x00
@@ -151,7 +157,6 @@ void Gen_00359B50::bfmeReserve(unsigned int count)
 		// Nothing defines this name; its pin is the five-byte ILT ?j_00015e56@@YAXXZ, a matched
 		// gen-thunk that pin_consistency routes to the body the call was byte-matched
 		// against, so bind it there.
-		#pragma comment(linker, "/alternatename:?bfmeReleaseOld@Gen_00359B50@@QAEXXZ=?j_00015e56@@YAXXZ")
 	}
 	else if (count)
 	{

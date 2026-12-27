@@ -98,7 +98,12 @@ class GameInfo {public:
 class MapCache { public: const MapMetaData *findMap(AsciiString); };
 extern MapCache *TheMapCache;
 extern GameInfo *TheGameInfo;
-int GetGameLogicRandomValue(int,int,const char*,int);
+extern "C" void __identifier("?GetGameLogicRandomValue@@YAHHHPADH@Z")() throw(...);
+static __forceinline int GetGameLogicRandomValue(int a1, int a2, const char*a3, int a4)
+{
+    typedef int (__cdecl *Function)(int, int, const char*, int);
+    return reinterpret_cast<Function>(&__identifier("?GetGameLogicRandomValue@@YAHHHPADH@Z"))(a1, a2, a3, a4);
+}
 inline float sqr(float x){return x*x;}
 static void populateRandomStartPosition(GameInfo *game) {
  if(!game) return;
@@ -202,4 +207,3 @@ void Rva00390F90PopulateCaller( GameInfo *game )
 }
 
 // Retail 0x00001BAE jumps to the matched GetGameLogicRandomValue at 0x00096CF0.
-#pragma comment(linker, "/alternatename:?GetGameLogicRandomValue@@YAHHHPBDH@Z=?j_00001bae@@YAXXZ")

@@ -100,7 +100,12 @@ inline Rva00606180Iterator Rva00606180Tree::insert(const AnimationSoundInfo &inf
  call.raw=j_0000aab5;
  return (this->*call.member)(info);
 }
-int bfmeLookup_001c62b0(void *);
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z")() throw(...);
+static __forceinline int bfmeLookup_001c62b0(void *a1)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(a1);
+}
 
 // ?setBitByName@ModelConditionFlags@@QAE_NPBD@Z absent-from-retail
 // The inlined form of the bit setter at 0x001C62B0.

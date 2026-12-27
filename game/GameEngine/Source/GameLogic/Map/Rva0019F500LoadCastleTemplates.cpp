@@ -124,10 +124,14 @@ typedef bool (*CallbackBase0019F500)(DataChunkInput&,DataChunkInfo*,void*);
 extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
 extern "C" int __identifier("??_7BfmeParserBindingVE@@6B@")[];
 #define g_0109BFD4 __identifier("??_7BfmeParserBindingVE@@6B@")
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
 // The parser callback is the ILT entry 0x0001579E (target 0x001028D0), which
 // has its body under its thunk name.
-void bfmeChunkParserVE();
-#pragma comment(linker, "/alternatename:?bfmeChunkParserVE@@YAXXZ=?j_0001579e@@YAXXZ")
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 extern "C" void __identifier("?read@BuildListsReader0019F1E0@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")();
 
 class ParserBase0019F500

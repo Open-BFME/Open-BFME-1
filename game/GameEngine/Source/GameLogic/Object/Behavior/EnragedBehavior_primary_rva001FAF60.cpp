@@ -177,9 +177,9 @@ public:
 // Each takes its receiver in ECX and its arguments on the stack, so the call
 // goes through a member pointer loaded from the thunk address: that keeps the
 // exact symbol the thunks own and still reaches the right ABI.
-extern void j_000307e7();
-extern void j_000122ab();
-extern void j_000157da();
+extern "C" void __cdecl __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z")() throw(...);
+extern "C" void __cdecl __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
+extern "C" void __cdecl __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 class PB_DeepBase
 {
@@ -230,11 +230,11 @@ void EnragedBehavior::rva001FAF60()
 	flags.m_bfmeBitsXT[1] |= 0x200000;
 
 	union { void (*entry)(); void (Object::*setStatus)(const ModelConditionFlags &, bool); } apply;
-	apply.entry = j_000307e7;
+	apply.entry = __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z");
 	(object->*apply.setStatus)(flags, false);
 
 	union { void (*entry)(); void (BfmeObjE10::*action)(int); } act;
-	act.entry = j_000122ab;
+	act.entry = __identifier("?handle@Gen001C9AC0@@QAEXH@Z");
 	(((BfmeObjE10 *)object)->*act.action)(0x16);
 
 	BfmeSinkXT *sink = object->m_bfme204XT;
@@ -246,6 +246,6 @@ void EnragedBehavior::rva001FAF60()
 	// a this-adjustment the retail call does not have.
 	class WakeSetter { public: void setWakeFrame(Object *object, unsigned int whenToWakeUp); };
 	union { void (*entry)(); void (WakeSetter::*setWakeFrame)(Object *, unsigned int); } wake;
-	wake.entry = j_000157da;
+	wake.entry = __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
 	(((WakeSetter *)this)->*(wake.setWakeFrame))(getObject(), 0x3fffffff);
 }

@@ -63,10 +63,14 @@ extern "C" int __identifier("??_7BfmeParserBindingBaseVE@@6B@")[];
 // ?g_0109BFD4@@3PAHA: retail 0x0109BFD4 is ??_7BfmeParserBindingVE@@6B@
 extern "C" int __identifier("??_7BfmeParserBindingVE@@6B@")[];
 #define g_0109BFD4 __identifier("??_7BfmeParserBindingVE@@6B@")
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
 // The parser callback is the ILT entry 0x0001579E (target 0x001028D0), which
 // has its body under its thunk name.
-void bfmeChunkParserVE();
-#pragma comment(linker, "/alternatename:?bfmeChunkParserVE@@YAXXZ=?j_0001579e@@YAXXZ")
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 void j_0004a755();
 void j_00043c93();
 void j_000283a3();

@@ -54,7 +54,6 @@
 // Retail jumps through the ILT entry 0x00021927.
 #pragma comment(linker, "/alternatename:?u1FormatPointer@@YAXPAVINI@@PAX@Z=?j_00021927@@YAXXZ")
 // Retail jumps through the ILT entry 0x0000F376.
-#pragma comment(linker, "/alternatename:?u4FormatFloat@@YAPAVINI@@PAV1@N@Z=?j_0000f376@@YAXXZ")
 class U1ByteFlagged
 {
 public:
@@ -100,7 +99,12 @@ public:
 extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define g_u1Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 void __cdecl u1FormatPointer( INI *ini, void *value );
-INI *__cdecl u4FormatFloat( INI *ini, double value );
+extern "C" void __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")() throw(...);
+static __forceinline INI *__cdecl u4FormatFloat(INI *ini, double value)
+{
+    typedef INI * (__cdecl *Function)(INI *, double);
+    return reinterpret_cast<Function>(&__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z"))(ini, value);
+}
 
 void u1Do_005C7410( void *a, void *b, void *c, U1ByteFlagged *d );
 void u1Do_005C90D0( void *a, void *b, void *c, U1DwordFlagged *d );

@@ -8,7 +8,12 @@ class Particle;
 class ParticleSystem;
 class ParticleSystemManager;
 
-extern ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 extern ParticleSystemManager *TheParticleSystemManager;
 
 // Public, as in fx_particle_system.h, whose ??_7BfmeBaseVUQ@@6B@ copy the

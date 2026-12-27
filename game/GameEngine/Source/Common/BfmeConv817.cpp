@@ -9,14 +9,19 @@ public:
 	#pragma comment(linker, "/alternatename:?trigger@BfmeObjF62@@QAEXHH@Z=?j_00014506@@YAXXZ")
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeMgrF62
 {
 public:
-	BfmeObjF62* find(int id);
+	__forceinline BfmeObjF62*find(int id)
+	{
+		union { void (*symbol)(); BfmeObjF62* (BfmeMgrF62::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?find@BfmeMgrF62@@QAEPAVBfmeObjF62@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 // Retail 0x012f0898: use the existing data owner; retain the local pointee view.
@@ -81,14 +86,19 @@ int BfmeThingC9E::check(BfmeArgC9E *arg)
 	return 0;
 }
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BfmeSubInnerD77
 {
 public:
-	void* getFinal();
+	__forceinline void*getFinal()
+	{
+		union { void (*symbol)(); void* (BfmeSubInnerD77::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000022bb@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?getFinal@BfmeSubInnerD77@@QAEPAXXZ=?j_000022bb@@YAXXZ")
 };
 
 struct BfmeSubD77

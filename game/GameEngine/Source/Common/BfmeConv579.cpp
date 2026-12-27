@@ -4,10 +4,16 @@ struct BfmeResultCCH
 	void *m_bfmeVal;
 };
 
+extern "C" void __identifier("?winGetUserData@GameWindow@@QAEPAXXZ")() throw(...);
 class BfmeSubCCH
 {
 public:
-	BfmeResultCCH *bfmeGetCCH();
+	__forceinline BfmeResultCCH *bfmeGetCCH()
+	{
+		union { void (*symbol)(); BfmeResultCCH * (BfmeSubCCH::*member)(); } call;
+		call.symbol = &__identifier("?winGetUserData@GameWindow@@QAEPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
 class BfmeThingCCH
@@ -21,7 +27,6 @@ int bfmeCallCCH(void *value, void *what, int spare);
 
 // Both callees are pinned to thunks: 0x00046538 (-> 0x00478C70) and
 // 0x00009084 (-> 0x004B84F0).
-#pragma comment(linker, "/alternatename:?bfmeGetCCH@BfmeSubCCH@@QAEPAUBfmeResultCCH@@XZ=?j_00046538@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallCCH@@YAHPAX0H@Z=?j_00009084@@YAXXZ")
 
 // Select-any COMDAT: a strong definition would collide in the link with the

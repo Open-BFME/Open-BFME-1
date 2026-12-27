@@ -85,7 +85,12 @@ public:
 	Rva00779F10ColorSink *m_colorSink;
 };
 
-ParticleSystem *Make00001B18(void);
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 // The intrusive handle the BFME particle-system manager hands out: the handle
 // links itself into the system's handle list at +0x98/+0x9C.

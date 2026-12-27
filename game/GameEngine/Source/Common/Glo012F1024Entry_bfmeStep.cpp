@@ -6,12 +6,6 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:??0BfmeSubA@@QAE@ABV0@@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
 #pragma comment(linker, "/alternatename:??1BfmeSubA@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCall3426b@BfmeGlobal_012f1024@@QAEXPAX00@Z=?j_0003426b@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCall40F39@BfmeGlobal_012f1024@@QAEXPAX00E@Z=?j_00040f39@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeGoDGE@BfmeGlobal_012f706c@@QAEXPAX0@Z=?j_00035779@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getUser@BfmeGlobal_012f1024@@QAEPAVUser@@PAX@Z=?j_00042523@@YAXXZ")
-#pragma comment(linker, "/alternatename:?j_00008c0b@Glo012F1028Type@@QAEXXZ=?j_00008c0b@@YAXXZ")
-#pragma comment(linker, "/alternatename:?j_00019c36@Glo012F1028Sub@@QAEXAAVBfmeSubA@@H@Z=?j_00019c36@@YAXXZ")
 
 // Open-BFME5: Glo012F1024Entry::bfmeStep, retail 0x003A7320, 62 bytes. The body
 // carried only a machine byte-dump row; the pin naming it went in with
@@ -298,21 +292,45 @@ public:
 	#pragma comment(linker, "/alternatename:?GetName@User@@QAE?AVAsciiString@@XZ=?j_0000ca95@@YAXXZ")
 };
 
+extern "C" void __identifier("?bfmeGoDGE@@YGXPAX0@Z")() throw(...);
 class BfmeGlobal_012f706c
 {
 public:
-	void bfmeGoDGE(void *a, void *b);
+	__forceinline void bfmeGoDGE(void *a, void *b)
+	{
+		union { void (*symbol)(); void (BfmeGlobal_012f706c::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeGoDGE@@YGXPAX0@Z");
+		(this->*call.member)(a, b);
+	}
 };
 
 // Retail 0x012F706C: use the existing data owner; retain the local pointee view.
 extern class LivingWorldManager *TheLivingWorldManager;
 
+extern "C" void __identifier("?bfmeGoFGE@@YGXPAX00@Z")() throw(...);
+extern "C" void __identifier("?bfmeReplenishPair@BfmeLivingWorldCampaignManager@@QAEXPAX00E@Z")() throw(...);
+extern "C" void __identifier("?selectEntry@Glo012F1024Type@@QAEPAVGlo012F1024Item@@PAVAsciiString@@@Z")() throw(...);
 class BfmeGlobal_012f1024
 {
 public:
-	void bfmeCall40F39(void *a, void *b, void *c, unsigned char d);
-	void bfmeCall3426b(void *a, void *b, void *c);
-	User *getUser(void *key);
+	__forceinline void bfmeCall40F39(void *a, void *b, void *c, unsigned char d)
+	{
+		union { void (*symbol)(); void (BfmeGlobal_012f1024::*member)(void *, void *, void *, unsigned char); } call;
+		call.symbol = &__identifier("?bfmeReplenishPair@BfmeLivingWorldCampaignManager@@QAEXPAX00E@Z");
+		(this->*call.member)(a, b, c, d);
+	}
+	__forceinline void bfmeCall3426b(void *a, void *b, void *c)
+	{
+		union { void (*symbol)(); void (BfmeGlobal_012f1024::*member)(void *, void *, void *); } call;
+		call.symbol = &__identifier("?bfmeGoFGE@@YGXPAX00@Z");
+		(this->*call.member)(a, b, c);
+	}
+	__forceinline User *getUser(void *key)
+	{
+		union { void (*symbol)(); User * (BfmeGlobal_012f1024::*member)(void *); } call;
+		call.symbol = &__identifier("?selectEntry@Glo012F1024Type@@QAEPAVGlo012F1024Item@@PAVAsciiString@@@Z");
+		return (this->*call.member)(key);
+	}
 };
 
 // Retail 0x012F1024: use the existing data owner; retain the local pointee view.
@@ -356,19 +374,31 @@ public:
 
 #define g_Rva0060D620 ((Rva0060D620 *)TheLivingWorldManager)
 
+extern "C" void __identifier("?bfmeGo923G@@YGDPAX0@Z")() throw(...);
 class Glo012F1028Sub
 {
 public:
 	void bfmeNotify(void);					// ILT 0x0002DE89
-	void j_00019c36(BfmeSubA &name, int flag);
+	__forceinline void j_00019c36(BfmeSubA &name, int flag)
+	{
+		union { void (*symbol)(); void (Glo012F1028Sub::*member)(BfmeSubA &, int); } call;
+		call.symbol = &__identifier("?bfmeGo923G@@YGDPAX0@Z");
+		(this->*call.member)(name, flag);
+	}
 };
 
+extern "C" void __identifier("?bfmeClear@Gen_003C1230@@QAEXXZ")() throw(...);
 class Glo012F1028Type
 {
 public:
 	char m_bfmeHead[0x28];
 	Glo012F1028Sub *m_bfmeSub;				// +0x28
-	void j_00008c0b(void);
+	__forceinline void j_00008c0b()
+	{
+		union { void (*symbol)(); void (Glo012F1028Type::*member)(); } call;
+		call.symbol = &__identifier("?bfmeClear@Gen_003C1230@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 // The address-derived Glo012F1028 spelling is only a pin; read the defined name above.

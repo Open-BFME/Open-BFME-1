@@ -2,14 +2,17 @@
 //
 // BFME Skirmish.apt close/profile-popup callback, retail 0x0057CE00.
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class WindowManager
 {
 public:
-	void unidentified_00015235( int movie, const char *function,
-		int argumentCount, const void *argument1, const void *argument2,
-		int unused1, int unused2, int unused3 );
+	__forceinline void unidentified_00015235(int movie, const char *function, int argumentCount, const void *argument1, const void *argument2, int unused1, int unused2, int unused3)
+	{
+		union { void (*symbol)(); void (WindowManager::*member)(int, const char *, int, const void *, const void *, int, int, int); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(movie, function, argumentCount, argument1, argument2, unused1, unused2, unused3);
+	}
 	// Pinned to the scripted-UI dispatcher ILT ?j_00015235@@YAXXZ (body 0x004675F0).
-	#pragma comment(linker, "/alternatename:?unidentified_00015235@WindowManager@@QAEXHPBDHPBX1HHH@Z=?j_00015235@@YAXXZ")
 	void hideQuitMenu();
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000290d2@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched

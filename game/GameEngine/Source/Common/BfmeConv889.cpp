@@ -49,26 +49,31 @@ struct BfmeArgEZF
 	BfmeSubEZF m_bfmeSub;
 };
 
+extern "C" void __identifier("?triggerRadarAttackGlow@ControlBar@@QAEXXZ")() throw(...);
 class BfmeGlobEZF
 {
 public:
-	void bfmeRunEZF();
+	__forceinline void bfmeRunEZF()
+	{
+		union { void (*symbol)(); void (BfmeGlobEZF::*member)(); } call;
+		call.symbol = &__identifier("?triggerRadarAttackGlow@ControlBar@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00009ec1@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeRunEZF@BfmeGlobEZF@@QAEXXZ=?j_00009ec1@@YAXXZ")
 };
 
 class ControlBar;
 
 extern ControlBar *TheControlBar;
 // Retail calls the five-byte ILT entry for 0x108520 with this signature.
-void j_0001b6d0();
+extern "C" void __cdecl __identifier("?tryEvent@Radar@@QAE_NW4RadarEventType@@PBUCoord3D@@@Z")() throw(...);
 typedef bool (__stdcall *BfmeAskEZFCall)(int k, BfmeSubEZF *s);
 
 void __stdcall bfmeGoEZF(BfmeArgEZF *a)
 {
-	if (a && reinterpret_cast<BfmeAskEZFCall>(j_0001b6d0)(3, &a->m_bfmeSub))
+	if (a && reinterpret_cast<BfmeAskEZFCall>(__identifier("?tryEvent@Radar@@QAE_NW4RadarEventType@@PBUCoord3D@@@Z"))(3, &a->m_bfmeSub))
 		((BfmeGlobEZF *)TheControlBar)->bfmeRunEZF();
 }
 

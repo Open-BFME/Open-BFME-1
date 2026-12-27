@@ -67,7 +67,12 @@ public:
 	ParticleSystemHandle *m_lastHandle;
 };
 
-ParticleSystem *Make00001B18(void);
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 extern void j_00013075();
 
 class ParticleSystemHandle

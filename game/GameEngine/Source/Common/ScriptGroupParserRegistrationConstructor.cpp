@@ -13,7 +13,12 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 
 // Retail vtable 0x0107C7D0, pinned as _bfmeVftVE (targets/game/reverse/symbols.csv).
 extern "C" int _bfmeVftVE[];
-extern void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 
 class UserParser;
 class DataChunkInput;

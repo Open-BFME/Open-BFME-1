@@ -5,11 +5,9 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeDone1038@BfmeB1038@@QAEXXZ=?j_000142a9@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFind1038@@YGPAVBfmeY1038@@H@Z=?j_000181fb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeFlush1038@@YAXXZ=?Rva00897110ArenaReadyThunk@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeStep1038@BfmeA1038@@QAEXXZ=?j_000168c4@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeStop1038F@BfmeAObj1038@@QAEXXZ=?bfmeClearHH@AptAnimationPoolData@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?bfmeVal1038@BfmeY1038@@QAEHXZ=?j_00033ac8@@YAXXZ")
 // Open-BFME5 conversions.
 
 struct Rva008BD5B0Key
@@ -143,13 +141,24 @@ void BfmeD1038::bfmeGo1038D(void)
 		Rva007EB810Get()->report("Error leaving critical section\n");
 }
 
+extern "C" void __identifier("?currentCommandPoints@LivingWorldPlayerArmy@@QBEHXZ")() throw(...);
 class BfmeY1038
 {
 public:
-	int bfmeVal1038(void);
+	__forceinline int bfmeVal1038()
+	{
+		union { void (*symbol)(); int (BfmeY1038::*member)(); } call;
+		call.symbol = &__identifier("?currentCommandPoints@LivingWorldPlayerArmy@@QBEHXZ");
+		return (this->*call.member)();
+	}
 };
 
-BfmeY1038 * __stdcall bfmeFind1038(int a);
+extern "C" void __identifier("?findByField10@Rva00363360LivingWorldEntryStore@@QAEPAVRva00361960@@ABVBfmeSharedString@@@Z")() throw(...);
+static __forceinline BfmeY1038 * __stdcall bfmeFind1038(int a)
+{
+    typedef BfmeY1038 * (__stdcall *Function)(int);
+    return reinterpret_cast<Function>(&__identifier("?findByField10@Rva00363360LivingWorldEntryStore@@QAEPAVRva00361960@@ABVBfmeSharedString@@@Z"))(a);
+}
 
 int __stdcall bfmeGo1038E(int a)
 {

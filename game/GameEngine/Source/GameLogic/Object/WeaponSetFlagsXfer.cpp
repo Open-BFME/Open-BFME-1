@@ -6,7 +6,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeLookupB@@YAHPAX@Z=?j_000052cc@@YAXXZ")
 // stlport
 
 struct BfmeWeaponVersion
@@ -112,7 +111,12 @@ public:
 }
 #endif
 extern const char *TheBfmeWeaponSetFlagNames[29];
-int __cdecl bfmeLookupB(void *name);
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BN@@@SAHPBD@Z")() throw(...);
+static __forceinline int __cdecl bfmeLookupB(void *name)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BN@@@SAHPBD@Z"))(name);
+}
 
 // Retail routes this BitFlags<29>::xfer call through ILT thunk 0x000335BE
 // (5-byte j_ thunk), and the call site names the matched body behind it.

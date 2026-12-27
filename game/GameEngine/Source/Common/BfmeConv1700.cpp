@@ -14,21 +14,31 @@ class AsciiString;
 
 class BfmeTableFQ;
 
+extern "C" void __identifier("?release@Rva00359530StringRecordTable@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?rva0035C620@Rva00359530StringRecordTable@@QAEHPAVAsciiString@@@Z")() throw(...);
 class Rva0035D2B0StringRecordTable
 {
 	friend class BfmeTableFQ;
 
-	int findOrCreateIndex(AsciiString *name);
+	__forceinline int findOrCreateIndex(AsciiString *name)
+	{
+		union { void (*symbol)(); int (Rva0035D2B0StringRecordTable::*member)(AsciiString *); } call;
+		call.symbol = &__identifier("?rva0035C620@Rva00359530StringRecordTable@@QAEHPAVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 
 public:
-	void release(int index);
+	__forceinline void release(int index)
+	{
+		union { void (*symbol)(); void (Rva0035D2B0StringRecordTable::*member)(int); } call;
+		call.symbol = &__identifier("?release@Rva00359530StringRecordTable@@QAEXH@Z");
+		(this->*call.member)(index);
+	}
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0003e85b@@YAXXZ
 // (game/gen_small/thunks_030.cpp, matched gen-thunk, target 0x00759530), so bind it there.
-#pragma comment(linker, "/alternatename:?release@Rva0035D2B0StringRecordTable@@QAEXH@Z=?j_0003e85b@@YAXXZ")
 // Nothing defines this name either; its pin is the five-byte ILT ?j_0004599e@@YAXXZ
 // (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x0075c620).
-#pragma comment(linker, "/alternatename:?findOrCreateIndex@Rva0035D2B0StringRecordTable@@AAEHPAVAsciiString@@@Z=?j_0004599e@@YAXXZ")
 // ?bfmeAdvanceFR@BfmeTableFR@@QAEHHH@Z is pinned at 0x0000A817 (symbols.csv), the 5-byte ILT that game/gen_small/gthunks_010.cpp already defines as ?j_0000a817@@YAXXZ (matched gen-thunk, route 0x0035CDF0 = 85 B ?bfmeMoveXQ@BfmeOwnerXQ@@QAEHHPAX@Z); nothing defines the name. Bind the call there.
 #pragma comment(linker, "/alternatename:?bfmeAdvanceFR@BfmeTableFR@@QAEHHH@Z=?j_0000a817@@YAXXZ")
 

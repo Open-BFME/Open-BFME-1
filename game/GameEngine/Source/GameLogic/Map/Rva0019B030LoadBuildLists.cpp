@@ -125,7 +125,12 @@ static __forceinline BuildListCallback0019B030 callbackAt0019B030(unsigned addre
 }
 
 typedef bool (*CallbackBase0019B030)(DataChunkInput &, DataChunkInfo *, void *);
-extern void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 extern "C" void __identifier("?parseAt0019A720@Rva0019A470Owner@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")();
 extern "C" void __identifier("?bfmeSetStatusTrue@Object@@QAEXV?$BitFlags@$0CN@@@@Z")();
 // retired debt ??_7ParserBase0019B030@@6B@: retail base vtable 0x0107C7D0 is

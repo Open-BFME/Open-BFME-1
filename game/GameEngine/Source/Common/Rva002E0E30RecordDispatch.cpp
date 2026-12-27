@@ -35,7 +35,7 @@ extern GameLogic *TheGameLogic;
 
 class LuaScriptEngine;
 
-extern void j_000122a6(void);
+extern "C" void __cdecl __identifier("?dispatch@Rva002E5A70Call@@QAEXPAXPAVObject@@00@Z")() throw(...);
 
 class Rva002E5A70Call
 {
@@ -53,7 +53,7 @@ static __forceinline void callRva002E5A70(LuaScriptEngine *owner,
         void (*raw)(void);
         Function member;
     } fn;
-    fn.raw = j_000122a6;
+    fn.raw = __identifier("?dispatch@Rva002E5A70Call@@QAEXPAXPAVObject@@00@Z");
     (reinterpret_cast<Rva002E5A70Call *>(owner)->*fn.member)(recordData,
         object, argument2, argument3);
 }

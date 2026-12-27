@@ -6,14 +6,19 @@
 #pragma comment(linker, "/alternatename:?bfmeAlloc1051@@YAPAXH@Z=?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
 #pragma comment(linker, "/alternatename:?bfmeCount1051@@YAHHHPADH@Z=?j_00001bae@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeInit1051@@YAXPAUBfmeSubN1051@@H@Z=?j_0000317f@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeLog1051@BfmeLog1051@@QAEXHPADH0HHHH@Z=?j_00015235@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSend1051@BfmeSub1051@@QAEXHHHHHH@Z=?getBestContactPoint@GeometryInfo@@QBE_NPAUCoord3D@@PBU2@PBDHH_N@Z")
 // Open-BFME5 conversions.
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeLog1051
 {
 public:
-	void bfmeLog1051(int a, char *f, int n, char *t, int p, int q, int r, int s);
+	__forceinline void bfmeLog1051(int a, char *f, int n, char *t, int p, int q, int r, int s)
+	{
+		union { void (*symbol)(); void (BfmeLog1051::*member)(int, char *, int, char *, int, int, int, int); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, f, n, t, p, q, r, s);
+	}
 };
 
 // Retail's WindowManager global at 0x012F19E8, under the one linked-build

@@ -18,7 +18,12 @@ public:
 	bool rva003CAE00(LivingWorldRegion *region);
 };
 
-int __cdecl bfmeCallFHA(void *a, void *b);
+extern "C" void __identifier("?Rva003C92A0@@YAHHH@Z")() throw(...);
+static __forceinline int __cdecl bfmeCallFHA(void *a, void *b)
+{
+    typedef int (__cdecl *Function)(void *, void *);
+    return reinterpret_cast<Function>(&__identifier("?Rva003C92A0@@YAHHH@Z"))(a, b);
+}
 
 bool LivingWorldRegionManager::rva003CAE00(LivingWorldRegion *region)
 {
@@ -168,14 +173,19 @@ struct BfmeSubFHH
 	unsigned char m_bfmeHead[4];
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 class BfmeGlobFHH
 {
 public:
-	BfmeResFHH *bfmeLookFHH(BfmeSubFHH *s);
+	__forceinline BfmeResFHH *bfmeLookFHH(BfmeSubFHH *s)
+	{
+		union { void (*symbol)(); BfmeResFHH * (BfmeGlobFHH::*member)(BfmeSubFHH *); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(s);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00028560@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeLookFHH@BfmeGlobFHH@@QAEPAVBfmeResFHH@@PAUBfmeSubFHH@@@Z=?j_00028560@@YAXXZ")
 };
 
 class ThingFactory;

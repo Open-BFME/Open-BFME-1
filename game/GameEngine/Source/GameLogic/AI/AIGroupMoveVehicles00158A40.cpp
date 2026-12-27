@@ -172,11 +172,17 @@ public:
  void makeEmpty();
  void sort(IterOrderType);
 };
+extern "C" void __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z")() throw(...);
 class Pathfinder {
 public:
  void removeGoal003E3D20(Object *);
  Bool adjustDestination(Object *,const LocomotorSet &,Coord3D *,const Coord3D *);
- void updateGoal003E9720(Object *,const Coord3D *,Int,const char *,Int);
+ __forceinline void updateGoal003E9720(Object *a1, const Coord3D *a2, Int a3, const char *a4, Int a5)
+ {
+     union { void (*symbol)(); void (Pathfinder::*member)(Object *, const Coord3D *, Int, const char *, Int); } call;
+     call.symbol = &__identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z");
+     (this->*call.member)(a1, a2, a3, a4, a5);
+ }
 };
 class AI {
 public:
@@ -597,4 +603,3 @@ void AICommandInterface::aiBfmeCommand9FollowPath( const _STL::vector<Coord3D> *
 }
 
 // Retail calls this body through its incremental-link thunk.
-#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

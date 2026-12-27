@@ -6,7 +6,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeEmit@Gen_00417cb0@@AAEXPAX0@Z=?j_0002cb79@@YAXXZ")
 // ModuleInfo::getNthName: retail calls ILT 0x0000EB56, whose body 0x0013B2F0 is
 // matched under another class view (Rva0013B2F0StringGetter.cpp).
 #pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z=?j_0000eb56@@YAXXZ")
@@ -251,11 +250,17 @@ public:
 	BodyModule00418DA0 *m_200;
 };
 
+extern "C" void __identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z")() throw(...);
 // The body at 0x00417710 (ILT 0x0002CB79), existing pinned spelling.
 class Gen_00417cb0
 {
 	friend class Drawable;
-	void bfmeEmit(void *, void *);
+	__forceinline void bfmeEmit(void *a1, void *a2)
+	{
+		union { void (*symbol)(); void (Gen_00417cb0::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?startAmbientSound@Drawable@@IAEXW4BodyDamageType@@_N@Z");
+		(this->*call.member)(a1, a2);
+	}
 };
 
 class RefTarget00418DA0

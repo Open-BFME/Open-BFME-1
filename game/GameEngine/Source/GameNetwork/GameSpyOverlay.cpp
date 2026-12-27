@@ -88,11 +88,15 @@ inline UnicodeString::UnicodeString( const UnicodeString &other )
 }
 
 void bfmeGo1086B( void );
-void b_00042a50( void );
+extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
+static __forceinline void b_00042a50()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?Rva004C5490@@YAXXZ"))();
+}
 // symbols.csv pins the b_ helper to 0x00042A50, where the rowed body is the
 // five-byte incremental-link thunk ?j_00042a50 (target 0x008C5490) that the
 // three raiseOverlays arms call through.
-#pragma comment(linker, "/alternatename:?b_00042a50@@YAXXZ=?j_00042a50@@YAXXZ")
 static void raiseOverlays( void );
 
 // BFME WindowLayout vtable order (see game/.../window_layout.h):

@@ -9,7 +9,6 @@
 // GarrisonContain::m_object (GarrisonContainTrackTargets.cpp).
 
 // Nothing defines this name; its pin is the ILT entry below.
-#pragma comment(linker, "/alternatename:?clearCondition@Object@@QAEXH@Z=?j_000348ec@@YAXXZ")
 
 typedef bool Bool;
 typedef unsigned int UnsignedInt;
@@ -87,6 +86,7 @@ private:
 typedef BitFlags<86> ObjectStatusMaskType;
 #define MAKE_OBJECT_STATUS_MASK(k) ObjectStatusMaskType(ObjectStatusMaskType::kInit, (k))
 
+extern "C" void __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
 class Object
 {
 public:
@@ -96,7 +96,12 @@ public:
 	virtual Drawable *getDrawable();
 	void *unidentified_001BFE20( void ) const;
 	void setStatus( const ObjectStatusMaskType &objectStatus, Bool set );
-	void clearCondition( Int condition );
+	__forceinline void clearCondition(Int condition)
+	{
+		union { void (*symbol)(); void (Object::*member)(Int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9A10@@QAEXH@Z");
+		(this->*call.member)(condition);
+	}
 
 	unsigned char m_unmodelled_004[ 0x94 - 4 ];
 	unsigned char m_flags94;			// +0x94, bit 0x20 tested

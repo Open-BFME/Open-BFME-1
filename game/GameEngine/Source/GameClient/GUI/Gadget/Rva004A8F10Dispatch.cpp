@@ -14,14 +14,19 @@ public:
 	virtual bool isReady( void );
 };
 
+extern "C" void __identifier("?inactive@Rva000DF7F0@@QBEHXZ")() throw(...);
 class Rva004A8F10Gate
 {
 public:
-	bool isSet( void );
+	__forceinline bool isSet()
+	{
+		union { void (*symbol)(); bool (Rva004A8F10Gate::*member)(); } call;
+		call.symbol = &__identifier("?inactive@Rva000DF7F0@@QBEHXZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000330dc@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?isSet@Rva004A8F10Gate@@QAE_NXZ=?j_000330dc@@YAXXZ")
 };
 
 class Rva004A8F10Sink

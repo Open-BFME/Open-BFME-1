@@ -1,11 +1,16 @@
+extern "C" void __identifier("?rva00618980@Rva00618980Object@@QAEXH@Z")() throw(...);
 class BfmeSubDGH
 {
 public:
-	void bfmeRunDGH(void *b);
+	__forceinline void bfmeRunDGH(void *b)
+	{
+		union { void (*symbol)(); void (BfmeSubDGH::*member)(void *); } call;
+		call.symbol = &__identifier("?rva00618980@Rva00618980Object@@QAEXH@Z");
+		(this->*call.member)(b);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00036f7a@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeRunDGH@BfmeSubDGH@@QAEXPAX@Z=?j_00036f7a@@YAXXZ")
 };
 
 void j_00032786(); // ILT to 0x615cb0

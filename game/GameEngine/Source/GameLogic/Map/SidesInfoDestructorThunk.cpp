@@ -21,14 +21,19 @@ private:
 	void *m_data;
 };
 
+extern "C" void __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")() throw(...);
 class SidesInfoSegmentShim
 {
 public:
-	void finish(void *, void *);
+	__forceinline void finish(void *a1, void *a2)
+	{
+		union { void (*symbol)(); void (SidesInfoSegmentShim::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z");
+		(this->*call.member)(a1, a2);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00024c17@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?finish@SidesInfoSegmentShim@@QAEXPAX0@Z=?j_00024c17@@YAXXZ")
 };
 
 class MemberA

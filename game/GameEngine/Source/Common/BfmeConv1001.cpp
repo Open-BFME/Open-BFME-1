@@ -16,14 +16,19 @@ struct BfmeY1001
 	char m_bfmeFlags;
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class BfmeLook1001
 {
 public:
-	BfmeX1001 *bfmeFindA1001(int id);
+	__forceinline BfmeX1001 *bfmeFindA1001(int id)
+	{
+		union { void (*symbol)(); BfmeX1001 * (BfmeLook1001::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFindA1001@BfmeLook1001@@QAEPAVBfmeX1001@@H@Z=?j_0001f253@@YAXXZ")
 	BfmeY1001 *bfmeFindB1001(int id);
 };
 
@@ -56,6 +61,7 @@ void BfmeA1001::bfmeGo1001A(void *a)
 	m_bfmeId = 0;
 }
 
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 class BfmeUnit1001
 {
 public:
@@ -64,11 +70,15 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?bfmeReady1001@BfmeUnit1001@@QAEDXZ=?j_000331c7@@YAXXZ")
-	char bfmeKind1001(int k);
+	__forceinline char bfmeKind1001(int k)
+	{
+		union { void (*symbol)(); char (BfmeUnit1001::*member)(int); } call;
+		call.symbol = &__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
+		return (this->*call.member)(k);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003251f@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeKind1001@BfmeUnit1001@@QAEDH@Z=?j_0003251f@@YAXXZ")
 };
 
 struct BfmeHold1001

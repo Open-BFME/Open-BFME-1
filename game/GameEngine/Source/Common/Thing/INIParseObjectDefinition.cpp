@@ -38,16 +38,21 @@ struct Rva00137E80Iterator
 	Rva00137E80Iterator( Rva001366A0Node *n, Rva00137E80Map *ht ) : m_cur( n ), m_ht( ht ) {}
 	bool operator!=( const Rva00137E80Iterator &it ) const { return m_cur != it.m_cur; }
 };
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva001366A0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva001366A0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva001366A0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva001366A0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class Rva00137E80Map
 {
 public:
-	Rva001366A0Node *find( const AsciiString & );
+	__forceinline Rva001366A0Node *find(const AsciiString &a1)
+	{
+		union { void (*symbol)(); Rva001366A0Node * (Rva00137E80Map::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva001366A0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva001366A0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva001366A0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva001366A0Value@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)(a1);
+	}
 	Rva00137E80Iterator findIterator( const AsciiString &k ) { return Rva00137E80Iterator( find( k ), this ); }
 	Rva00137E80Iterator end() { return Rva00137E80Iterator( 0, this ); }
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0001460a@@YAXXZ
 // (game/gen_small/thunks_009.cpp, matched gen-thunk, target 0x005366a0), so bind it there.
-#pragma comment(linker, "/alternatename:?find@Rva00137E80Map@@QAEPAURva001366A0Node@@ABVAsciiString@@@Z=?j_0001460a@@YAXXZ")
 
 
 // Existing retail lookup owner at 0x00137E80.

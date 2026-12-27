@@ -10,10 +10,14 @@
 // A null arg1 returns true. Otherwise the holder at +4 yields a subobject
 // at +0x3C that is called with (arg1+4, arg2+4, arg3, arg4).
 
-int __cdecl bfmeCallFHA(void *a, void *b);
+extern "C" void __identifier("?Rva003C92A0@@YAHHH@Z")() throw(...);
+static __forceinline int __cdecl bfmeCallFHA(void *a, void *b)
+{
+    typedef int (__cdecl *Function)(void *, void *);
+    return reinterpret_cast<Function>(&__identifier("?Rva003C92A0@@YAHHH@Z"))(a, b);
+}
 // Nothing defines this name; its pin is the five-byte ILT ?j_00041164@@YAXXZ
 // (game/gen_small/thunks_031.cpp, matched gen-thunk, target 0x007c92a0), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeCallFHA@@YAHPAX0@Z=?j_00041164@@YAXXZ")
 
 
 class BfmeObjHC

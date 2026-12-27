@@ -3,7 +3,6 @@
 // Module update whose this is the interface subobject at base+0x10; base fields are read at negative offsets.
 
 // Nothing defines this name; its pin is the ILT entry below.
-#pragma comment(linker, "/alternatename:?clearCondition@Object@@QAEXH@Z=?j_000348ec@@YAXXZ")
 
 class Player;
 class Object;
@@ -157,6 +156,7 @@ public:
 	virtual double w5();
 };
 
+extern "C" void __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
 class Object
 {
 public:
@@ -165,7 +165,12 @@ public:
 	// Object::clearStatus(ObjectStatusTypes) at 0x00162CD0.
 	void clearStatus(ObjectStatusTypes status);
 	void setMode(int flag, int value);
-	void clearCondition(int flag);
+	__forceinline void clearCondition(int flag)
+	{
+		union { void (*symbol)(); void (Object::*member)(int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9A10@@QAEXH@Z");
+		(this->*call.member)(flag);
+	}
 	bool testStatus(int status) const;
 	void setDisabledUntil(DisabledType type, unsigned int frame);
 

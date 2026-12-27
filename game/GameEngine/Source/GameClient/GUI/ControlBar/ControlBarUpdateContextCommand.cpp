@@ -201,14 +201,19 @@ public:
 };
 
 class BfmeCommandButtonDispatchILT;
+extern "C" void __identifier("?getThingTemplate@BfmeOwnerLU@@QAEPAVThingTemplate@@XZ")() throw(...);
 class BfmeCommandButtonResolveILT
 {
 public:
-	BfmeCommandButtonDispatchILT *resolve();
+	__forceinline BfmeCommandButtonDispatchILT *resolve()
+	{
+		union { void (*symbol)(); BfmeCommandButtonDispatchILT * (BfmeCommandButtonResolveILT::*member)(); } call;
+		call.symbol = &__identifier("?getThingTemplate@BfmeOwnerLU@@QAEPAVThingTemplate@@XZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000205cc@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?resolve@BfmeCommandButtonResolveILT@@QAEPAVBfmeCommandButtonDispatchILT@@XZ=?j_000205cc@@YAXXZ")
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Player.h
@@ -262,17 +267,22 @@ public:
 enum { MAX_COMMANDS_PER_SET = 20 };
 enum { CP_BUILD_QUEUE = 3 };
 
+extern "C" void __identifier("?setPortraitByObject@ControlBar@@IAEXPAVObject@@@Z")() throw(...);
 class ControlBar
 {
 protected:
 	void updateContextCommand();
 
 private:
-	void setPortraitByObject( Object *obj );
+	__forceinline void setPortraitByObject(Object *obj)
+	{
+		union { void (*symbol)(); void (ControlBar::*member)(Object *); } call;
+		call.symbol = &__identifier("?setPortraitByObject@ControlBar@@IAEXPAVObject@@@Z");
+		(this->*call.member)(obj);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002262e@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?setPortraitByObject@ControlBar@@AAEXPAVObject@@@Z=?j_0002262e@@YAXXZ")
 	void evaluateContextUI()
 	{
 		union { void (*raw)(); void (ControlBar::*fn)(); } call = { __identifier("?evaluateContextUI@ControlBar@@IAEXXZ") };

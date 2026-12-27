@@ -4,14 +4,10 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCallEFC@@YGXPAUBfmeAEFC@@M@Z=?j_0001536b@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCopyEFG@BfmeThingEFG@@QAEXPAV1@@Z=?j_000201a3@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOneEFF@@YAPAXPAXH@Z=_lua_tostring")
 #pragma comment(linker, "/alternatename:?bfmeTwoEFF@@YAXHPAX@Z=?j_0001327d@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoEFFb@@YAXHPAX@Z=?j_0001327d@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeUpdEFE@BfmeNodeEFE@@QAEPAU1@XZ=?j_00048c61@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeUpdEFH@BfmeNodeEFH@@QAEPAU1@XZ=?j_00048c61@@YAXXZ")
 // ?bfmeClearEFG@BfmeThingEFG@@QAEXXZ is pinned at 0x0001D4B7 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_013.cpp already defines as ?j_0001d4b7@@YAXXZ (matched gen-thunk, route 0x000D66F0 = 95 B Gen_hashraw_000d66f0); nothing defines the name. Bind the call there.
-#pragma comment(linker, "/alternatename:?bfmeClearEFG@BfmeThingEFG@@QAEXXZ=?j_0001d4b7@@YAXXZ")
 struct BfmeAEFC
 {
 	unsigned char m_bfmeHead[0x40];
@@ -42,9 +38,15 @@ void __stdcall bfmeGoEFCb(BfmeAEFC *a, BfmeBEFD *b)
 	bfmeCallEFC(a, b->m_bfmeF - a->m_bfmeF);
 }
 
+extern "C" void __identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ")() throw(...);
 struct BfmeNodeEFE
 {
-	BfmeNodeEFE *bfmeUpdEFE();
+	__forceinline BfmeNodeEFE *bfmeUpdEFE()
+	{
+		union { void (*symbol)(); BfmeNodeEFE * (BfmeNodeEFE::*member)(); } call;
+		call.symbol = &__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ");
+		return (this->*call.member)();
+	}
 	unsigned char m_bfmeHead[4];
 	BfmeNodeEFE *m_bfmeQ;
 	unsigned char m_bfmePad[0x18];
@@ -82,13 +84,25 @@ int bfmeGoEFFa(void *a)
 	return 0;
 }
 
+extern "C" void __identifier("?_M_copy_from@?$hashtable@URva000D6770Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000D6770ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000D6770Value@@@7@@_STL@@QAEXABV12@@Z")() throw(...);
+extern "C" void __identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@@2@@_STL@@QAEXXZ")() throw(...);
 class BfmeThingEFG
 {
 public:
 	BfmeThingEFG *bfmeGoEFGa(BfmeThingEFG *o);
 	BfmeThingEFG *bfmeGoEFGb(BfmeThingEFG *o);
-	void bfmeClearEFG();
-	void bfmeCopyEFG(BfmeThingEFG *o);
+	__forceinline void bfmeClearEFG()
+	{
+		union { void (*symbol)(); void (BfmeThingEFG::*member)(); } call;
+		call.symbol = &__identifier("?clear@?$hashtable@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000d66f0_m4cd@@@_STL@@@2@@_STL@@QAEXXZ");
+		(this->*call.member)();
+	}
+	__forceinline void bfmeCopyEFG(BfmeThingEFG *o)
+	{
+		union { void (*symbol)(); void (BfmeThingEFG::*member)(BfmeThingEFG *); } call;
+		call.symbol = &__identifier("?_M_copy_from@?$hashtable@URva000D6770Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva000D6770ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva000D6770Value@@@7@@_STL@@QAEXABV12@@Z");
+		(this->*call.member)(o);
+	}
 };
 
 BfmeThingEFG *BfmeThingEFG::bfmeGoEFGa(BfmeThingEFG *o)
@@ -121,7 +135,12 @@ int bfmeGoEFFb(void *a)
 
 struct BfmeNodeEFH
 {
-	BfmeNodeEFH *bfmeUpdEFH();
+	__forceinline BfmeNodeEFH *bfmeUpdEFH()
+	{
+		union { void (*symbol)(); BfmeNodeEFH * (BfmeNodeEFH::*member)(); } call;
+		call.symbol = &__identifier("?friend_getFinalOverride@Overridable@@QAEPAV1@XZ");
+		return (this->*call.member)();
+	}
 	unsigned char m_bfmeHead[4];
 	BfmeNodeEFH *m_bfmeQ;
 	unsigned char m_bfmePad[0x10c];

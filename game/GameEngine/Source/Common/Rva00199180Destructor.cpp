@@ -1,13 +1,18 @@
 // cl: /O2 /EHs-c-
 
+extern "C" void __identifier("?rvaClearActiveRecords@Rva00359E40HeldBody@@QAEXXZ")() throw(...);
 class Rva00199180Held
 {
 public:
-	void release();
+	__forceinline void release()
+	{
+		union { void (*symbol)(); void (Rva00199180Held::*member)(); } call;
+		call.symbol = &__identifier("?rvaClearActiveRecords@Rva00359E40HeldBody@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000384e7@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?release@Rva00199180Held@@QAEXXZ=?j_000384e7@@YAXXZ")
 };
 
 struct Rva00199180Slot

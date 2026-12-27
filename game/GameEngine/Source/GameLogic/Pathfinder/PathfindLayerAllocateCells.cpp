@@ -91,6 +91,7 @@ __forceinline long fast_float2long_round(float f)
 struct Region2D { Coord2D lo, hi; };
 struct IRegion2D { ICoord2D lo, hi; };
 
+extern "C" void __identifier("?bfmeGoCMB@BfmeThingCMB@@QAEXPAUBfmeVec4CMB@@@Z")() throw(...);
 // upstream: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/TerrainLogic.h:203
 // (and this repo's game/GameEngine/Include/GameLogic/TerrainLogic.h:207), which
 // declares `Bridge *getNext(void)` over a `Bridge *m_next` first data member and
@@ -102,10 +103,14 @@ class Bridge
 {
 public:
 	// pin: targets/game/reverse/symbols.csv ?getBounds@Bridge@@QBEXPAURegion2D@@@Z -> ILT 0x0000FEE8
-	void getBounds(Region2D *bounds) const;
+	__forceinline void getBounds(Region2D *bounds) const
+	{
+		union { void (*symbol)(); void (Bridge::*member)(Region2D *) const; } call;
+		call.symbol = &__identifier("?bfmeGoCMB@BfmeThingCMB@@QAEXPAUBfmeVec4CMB@@@Z");
+		(this->*call.member)(bounds);
+	}
 // Nothing defines this name; its pin is the five-byte ILT ?j_0000fee8@@YAXXZ
 // (game/gen_small/thunks_007.cpp, matched gen-thunk, target 0x0058f830), so bind it there.
-#pragma comment(linker, "/alternatename:?getBounds@Bridge@@QBEXPAURegion2D@@@Z=?j_0000fee8@@YAXXZ")
 
 	Bridge *getNext(void) const { return m_next; }
 private:

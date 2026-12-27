@@ -9,26 +9,41 @@ public:
 	void *m_what;
 };
 
-bool __cdecl rva00592D60Ask();
+extern "C" void __identifier("?bfmeQuiet@@YAHXZ")() throw(...);
+static __forceinline bool __cdecl rva00592D60Ask()
+{
+    typedef bool (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeQuiet@@YAHXZ"))();
+}
 
+extern "C" void __identifier("?bfmeStepCDA@BfmeThingCDA@@QAEXXZ")() throw(...);
 class BfmeThingBRF : public BfmeThingAOA
 {
 public:
-	void bfmeStepBRF();
+	__forceinline void bfmeStepBRF()
+	{
+		union { void (*symbol)(); void (BfmeThingBRF::*member)(); } call;
+		call.symbol = &__identifier("?bfmeStepCDA@BfmeThingCDA@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00047b6d@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeStepBRF@BfmeThingBRF@@QAEXXZ=?j_00047b6d@@YAXXZ")
 };
 
+extern "C" void __identifier("?refresh00597130@BfmeThingCDA@@QAEXXZ")() throw(...);
 class BfmeThingCDA
 {
 public:
-	void j_0001bc70();
+	__forceinline void j_0001bc70()
+	{
+		union { void (*symbol)(); void (BfmeThingCDA::*member)(); } call;
+		call.symbol = &__identifier("?refresh00597130@BfmeThingCDA@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001bc70@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?j_0001bc70@BfmeThingCDA@@QAEXXZ=?j_0001bc70@@YAXXZ")
 };
 
 class Rva005976B0

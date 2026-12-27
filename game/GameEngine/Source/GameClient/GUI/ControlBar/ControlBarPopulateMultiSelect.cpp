@@ -193,11 +193,16 @@ struct Rva005976B0
 };
 extern AptPalantir *TheAptPalantir;
 // Retail tail call: ILT 0x00033F19 -> 0x004B1720.
-#pragma comment(linker, "/alternatename:?bfmeTailB1044@BfmeB1044@@QAEXXZ=?j_00033f19@@YAXXZ")
+extern "C" void __identifier("?bfmeClear@Gen_004B1720@@QAEXXZ")() throw(...);
 class BfmeB1044
 {
 public:
-	void bfmeTailB1044();
+	__forceinline void bfmeTailB1044()
+	{
+		union { void (*symbol)(); void (BfmeB1044::*member)(); } call;
+		call.symbol = &__identifier("?bfmeClear@Gen_004B1720@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class CommandButton;

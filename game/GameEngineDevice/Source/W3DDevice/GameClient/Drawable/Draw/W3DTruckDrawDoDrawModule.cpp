@@ -48,7 +48,12 @@ class Object : public Thing { public: float bfmeGetNonnegativePreferredLocomotor
 struct TWheelInfo { float m_frontLeftHeightOffset, m_frontRightHeightOffset, m_rearLeftHeightOffset, m_rearRightHeightOffset, m_wheelAngle; };
 class Drawable { public: const TWheelInfo *getWheelInfo() const; char head[0xfc]; Object *object; char before138[0x38]; void *m_locoInfo; Object *getObject() const { return object; } };
 class ParticleSystem { public: void stop(); };
-ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 struct Rva00781660Handle { ParticleSystem *system; void *previous, *next; operator bool() const { return system != 0; } ParticleSystem *operator->() const { if (!system) return Make00001B18(); return system; } };
 class GlobalData { public:  char head[0xa80]; bool m_showClientPhysics; };
 // The defined global is ?TheWritableGlobalData@@3PAVGlobalData@@A (data_rows).

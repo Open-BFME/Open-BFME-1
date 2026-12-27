@@ -106,7 +106,12 @@ extern void j_00012319();
 // ILT 0x22AAC routes StructureToppleUpdate::doPhaseStuff.
 extern void j_00022aac();
 
-ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class BfmeParticleSystemHandle
 {

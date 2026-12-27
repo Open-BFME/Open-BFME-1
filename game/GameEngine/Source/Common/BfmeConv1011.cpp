@@ -147,14 +147,19 @@ class AICommandInterface
 public:
 	void aiIdle(CommandSourceType);
 };
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 class UpdateModule
 {
 public:
-	void setWakeFrame(Object*,int);
+	__forceinline void setWakeFrame(Object*a1, int a2)
+	{
+		union { void (*symbol)(); void (UpdateModule::*member)(Object*, int); } call;
+		call.symbol = &__identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
+		(this->*call.member)(a1, a2);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000157da@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?setWakeFrame@UpdateModule@@QAEXPAVObject@@H@Z=?j_000157da@@YAXXZ")
 };
 class SpecialAbilityUpdate
 {

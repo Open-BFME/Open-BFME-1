@@ -7,7 +7,6 @@
 #pragma comment(linker, "/alternatename:?bfmeCallEBL@BfmeObjEBL@@QAEXPAX0@Z=?j_0000a803@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCmpEBMa@@YADPAX0@Z=?j_00013c78@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCmpEBMb@@YADPAX0@Z=?j_000397ac@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeGetEBN@BfmeObjEBN@@QAEPAUBfmeSubEBN@@XZ=?j_00046538@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoEBK@BfmeObjEBK@@QAEXPAX0@Z=?bfmeGoCIB@BfmeThingCIB@@QAEXPAX0@Z")
 // BfmeObjEBJ only ever receives the INI* receiver of INI::initFromINI, so the
 // call below goes through the real header rather than a stand-in member whose
@@ -86,10 +85,16 @@ struct BfmeSubEBN
 	void *m_bfmeP;
 };
 
+extern "C" void __identifier("?winGetUserData@GameWindow@@QAEPAXXZ")() throw(...);
 class BfmeObjEBN
 {
 public:
-	BfmeSubEBN *bfmeGetEBN();
+	__forceinline BfmeSubEBN *bfmeGetEBN()
+	{
+		union { void (*symbol)(); BfmeSubEBN * (BfmeObjEBN::*member)(); } call;
+		call.symbol = &__identifier("?winGetUserData@GameWindow@@QAEPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
 void *bfmeGoEBNa(BfmeObjEBN *o)

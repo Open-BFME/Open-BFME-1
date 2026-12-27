@@ -34,6 +34,7 @@ public:
 	#pragma comment(linker, "/alternatename:?isSignificantlyAboveTerrain@Object@@QBE_NXZ=?j_00019ff1@@YAXXZ")
 };
 
+extern "C" void __identifier("?rva003E49F0@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class Pathfinder
 {
@@ -42,11 +43,15 @@ public:
 	int bfmeCheckAttackViewAltHelper(Object *object, Coord3D *cachedPosition, void *targetPosition);
 
 	int bfmeCheckAttackView(Object *object, void *targetPosition);
-	int bfmeCheckAttackViewHelper(Object *object, Coord3D *cachedPosition, void *targetPosition);
+	__forceinline int bfmeCheckAttackViewHelper(Object *object, Coord3D *cachedPosition, void *targetPosition)
+	{
+		union { void (*symbol)(); int (Pathfinder::*member)(Object *, Coord3D *, void *); } call;
+		call.symbol = &__identifier("?rva003E49F0@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z");
+		return (this->*call.member)(object, cachedPosition, targetPosition);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00005484@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeCheckAttackViewHelper@Pathfinder@@QAEHPAVObject@@PAUCoord3D@@PAX@Z=?j_00005484@@YAXXZ")
 
 	bool isAttackViewBlockedByObstacle(const Object *source, const Coord3D *targetPosition);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00023042@@YAXXZ, a matched

@@ -119,6 +119,7 @@ protected:
 	Coord3D m_cachedPos;
 };
 
+extern "C" void __identifier("?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z")() throw(...);
 class Object : public Thing
 {
 public:
@@ -126,11 +127,15 @@ public:
 	Module *findModule(NameKeyType key) const;
 
 	// Retail 0x001C2380 (ILT 0x0001D31D); its semantic name is not evidenced.
-	Real rva001C2380(const Coord3D *pos, const Object *other, const Coord3D *goalPos) const;
+	__forceinline Real rva001C2380(const Coord3D *pos, const Object *other, const Coord3D *goalPos) const
+	{
+		union { void (*symbol)(); Real (Object::*member)(const Coord3D *, const Object *, const Coord3D *) const; } call;
+		call.symbol = &__identifier("?rva001c2380Distance@Object@@QBEMPBUCoord3D@@PBV1@0@Z");
+		return (this->*call.member)(pos, other, goalPos);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d31d@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?rva001C2380@Object@@QBEMPBUCoord3D@@PBV1@0@Z=?j_0001d31d@@YAXXZ")
 
 	char m_unreconstructed_044[0x74 - 0x44];
 	UnsignedInt m_id;
@@ -152,11 +157,15 @@ public:
 	void method(Coord3D *out);
 };
 
-MemoryPool *SiegeDeploySpecialPower_getPool(Object *object);
+extern "C" void __identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z")() throw(...);
+static __forceinline MemoryPool * SiegeDeploySpecialPower_getPool(Object *object)
+{
+    typedef MemoryPool * (__cdecl *Function)(Object *);
+    return reinterpret_cast<Function>(&__identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z"))(object);
+}
 // Nothing defines this spelling; its pin is the five-byte ILT ?j_0002fc7a@@YAXXZ,
 // a matched gen-thunk to the body at 0x001F8AB0 the retail call reaches, so bind
 // it there (docs/shape_levers.md, pinned-yet-unresolved).
-#pragma comment(linker, "/alternatename:?SiegeDeploySpecialPower_getPool@@YAPAVMemoryPool@@PAVObject@@@Z=?j_0002fc7a@@YAXXZ")
 
 class Rva00266340
 {
@@ -170,15 +179,20 @@ public:
 	float get() const;
 };
 
+extern "C" void __identifier("?rva003E49F0@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class Pathfinder
 {
 public:
-	Int bfmeCheckAttackViewHelper(Object *object, Coord3D *pos, void *ids);
+	__forceinline Int bfmeCheckAttackViewHelper(Object *object, Coord3D *pos, void *ids)
+	{
+		union { void (*symbol)(); Int (Pathfinder::*member)(Object *, Coord3D *, void *); } call;
+		call.symbol = &__identifier("?rva003E49F0@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z");
+		return (this->*call.member)(object, pos, ids);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00005484@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeCheckAttackViewHelper@Pathfinder@@QAEHPAVObject@@PAUCoord3D@@PAX@Z=?j_00005484@@YAXXZ")
 	Int bfmeCheckAttackViewAltHelper(Object *object, Coord3D *pos, void *ids);
 	// Retail 0x003E4DA0 (ILT 0x00037196).
 	Bool rva003E4DA0(const Object *source, const Coord3D *goalPos);

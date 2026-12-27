@@ -16,7 +16,7 @@ struct BfmeVec3
 // That thunk symbol is the only name defined at the call target, so reference
 // it under its own spelling; the hidden return pointer plus the three cdecl
 // arguments keep the same call shape.
-extern "C" BfmeVec3 __cdecl __identifier("?j_000209dc@@YAXXZ")(
+extern "C" BfmeVec3 __cdecl __identifier("?makeParticleSystemHandle005C33E0@@YA?AVParticleSystemHandle@@PBVParticleSystemTemplate@@W4ParticleSystemID@@_N@Z")(
 	void *src, int id, void *extra );
 
 class Rva005C3A30
@@ -34,5 +34,5 @@ BfmeVec3 Rva005C3A30::make( void *src, void *extra )
 	if ( src == 0 )
 		return BfmeVec3( 0, 0, 0 );
 
-	return __identifier("?j_000209dc@@YAXXZ")( src, ++m_id, extra );
+	return __identifier("?makeParticleSystemHandle005C33E0@@YA?AVParticleSystemHandle@@PBVParticleSystemTemplate@@W4ParticleSystemID@@_N@Z")( src, ++m_id, extra );
 }

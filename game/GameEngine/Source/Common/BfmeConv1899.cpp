@@ -13,13 +13,18 @@ public:
 // ?TheGameLogic@@3PAVGameLogic@@A from GameLogic/System/GameLogic.cpp.
 class GameLogic;
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 struct Rva00367E30Logic
 {
-	BfmeObjAS *bfmeFindAS(int id);
+	__forceinline BfmeObjAS *bfmeFindAS(int id)
+	{
+		union { void (*symbol)(); BfmeObjAS * (Rva00367E30Logic::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f253@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFindAS@Rva00367E30Logic@@QAEPAVBfmeObjAS@@H@Z=?j_0001f253@@YAXXZ")
 };
 
 extern GameLogic *TheGameLogic;

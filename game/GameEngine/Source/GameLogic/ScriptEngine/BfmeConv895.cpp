@@ -223,14 +223,19 @@ struct BfmeResFFG
 	int m_bfmeK;
 };
 
+extern "C" void __identifier("?bfmeMakeZP@BfmeTail926C@@QAEPAXPAUBfmeTripleZP@@@Z")() throw(...);
 class BfmeMidFFG
 {
 public:
-	BfmeResFFG *bfmeFindFFG(BfmeSubFFG *s);
+	__forceinline BfmeResFFG *bfmeFindFFG(BfmeSubFFG *s)
+	{
+		union { void (*symbol)(); BfmeResFFG * (BfmeMidFFG::*member)(BfmeSubFFG *); } call;
+		call.symbol = &__identifier("?bfmeMakeZP@BfmeTail926C@@QAEPAXPAUBfmeTripleZP@@@Z");
+		return (this->*call.member)(s);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003b890@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFindFFG@BfmeMidFFG@@QAEPAUBfmeResFFG@@PAUBfmeSubFFG@@@Z=?j_0003b890@@YAXXZ")
 };
 
 struct BfmeHeldFFG

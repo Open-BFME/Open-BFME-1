@@ -155,37 +155,37 @@ extern "C" char DefaultModuleTemplate6Concrete_vtbl8;
 extern "C" char DefaultModuleTemplate6Concrete_vtbl4;
 extern "C" char DefaultModuleTemplate6Concrete_vtbl0;
 extern void *g_vtbl_01110E20[4];
-void j_00022a6b();
-void j_0003d88e();
-void j_0004009d();
-void j_0001b1a3();
+extern "C" void __cdecl __identifier("?handle@Rva005DD190@@W7AEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("?LoadPostProcess@StreakDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("?GetSnapshotName@StreakDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __cdecl __identifier("?DoXfer@StreakDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E20@@3PAPAXA")[4] =
 {
-    (void *)j_00022a6b, (void *)j_0003d88e, (void *)j_0004009d, (void *)j_0001b1a3
+    (void *)__identifier("?handle@Rva005DD190@@W7AEXXZ"), (void *)__identifier("?LoadPostProcess@StreakDrawModuleInfo@FXParticleSystem@@UAEXXZ"), (void *)__identifier("?GetSnapshotName@StreakDrawModuleInfo@FXParticleSystem@@UAEPBDXZ"), (void *)__identifier("?DoXfer@StreakDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
 };
 extern void *g_vtbl_01110E34[1];
-void j_00002dc9();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E34@@3PAPAXA")[1] =
 {
-    (void *)j_00002dc9
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")
 };
 extern void *g_vtbl_01110E38[4];
-void j_0000173f();
-void j_0004183f();
-void j_0001da7a();
-void j_00042465();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVStreakDrawModuleTemplate@2@XZ")() throw(...);
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVStreakDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
+extern "C" void __cdecl __identifier("?writeINI@StreakDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E38@@3PAPAXA")[4] =
 {
-    (void *)j_0000173f, (void *)j_0004183f, (void *)j_0001da7a, (void *)j_00042465
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"), (void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVStreakDrawModuleTemplate@2@XZ"), (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?STREAK_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?STREAK_DRAW_MODULE_NAME@2@3QBDBVStreakDrawModule@2@VStreakDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVStreakDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"), (void *)__identifier("?writeINI@StreakDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 extern void *g_vtbl_01110E4C[4];
-void j_0002507c();
-void j_000205e5();
-void j_00024839();
-void j_0001b3ab();
+extern "C" void __cdecl __identifier("?handle@Rva005DD110@@W7AEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("?LoadPostProcess@QuadDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("?GetSnapshotName@QuadDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
+extern "C" void __cdecl __identifier("?DoXfer@QuadDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E4C@@3PAPAXA")[4] =
 {
-    (void *)j_0002507c, (void *)j_000205e5, (void *)j_00024839, (void *)j_0001b3ab
+    (void *)__identifier("?handle@Rva005DD110@@W7AEXXZ"), (void *)__identifier("?LoadPostProcess@QuadDrawModuleInfo@FXParticleSystem@@UAEXXZ"), (void *)__identifier("?GetSnapshotName@QuadDrawModuleInfo@FXParticleSystem@@UAEPBDXZ"), (void *)__identifier("?DoXfer@QuadDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
 };
 extern void *g_vtbl_01110E60[];
 extern void *g_vtbl_01110E64[];
@@ -8031,27 +8031,27 @@ void TerrainCollisionModuleTemplate::writeINI(File &file, unsigned int flags) co
 } // namespace FXParticleSystem
 
 extern void *g_vtbl_01110E60[1];
-void j_00005b5f();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E60@@3PAPAXA")[1] =
 {
-    (void *)j_00005b5f
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")
 };
 
 extern void *g_vtbl_01110E64[4];
-void j_00024ce4();
-void j_00048d5b();
-void j_000347bb();
-void j_0004748d();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVQuadDrawModuleTemplate@2@XZ")() throw(...);
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVQuadDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
+extern "C" void __cdecl __identifier("?writeINI@QuadDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" void *__identifier("?g_vtbl_01110E64@@3PAPAXA")[4] =
 {
-    (void *)j_00024ce4, (void *)j_00048d5b, (void *)j_000347bb, (void *)j_0004748d
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"), (void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVQuadDrawModuleTemplate@2@XZ"), (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?QUAD_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?QUAD_DRAW_MODULE_NAME@2@3QBDBVQuadDrawModule@2@VQuadDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVQuadDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"), (void *)__identifier("?writeINI@QuadDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 
 extern void *g_vtbl_01110E8C[1];
-void j_000245c8();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void *const __identifier("?g_vtbl_01110E8C@@3PAPAXA")[1] =
 {
-    (void *)j_000245c8
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")
 };
 
 void j_0000f673();

@@ -6,7 +6,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeFind1011@GameLogic@@QAEPAVObject@@H@Z=?j_0001f253@@YAXXZ")
 // stlport
 // Retail RVA 0x002E8370, 658 bytes.  The Lua registration at 0x002EC990
 // binds ILT 0x00014D67 to this callback as ObjectBroadcastEventToEnemies.
@@ -47,10 +46,16 @@ public:
 	Coord3D m_position;
 };
 
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class GameLogic
 {
 public:
-	Object *bfmeFind1011(int id);
+	__forceinline Object *bfmeFind1011(int id)
+	{
+		union { void (*symbol)(); Object * (GameLogic::*member)(int); } call;
+		call.symbol = &__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
+		return (this->*call.member)(id);
+	}
 };
 
 extern GameLogic *TheGameLogic;
@@ -91,13 +96,18 @@ class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 #define g_obj12F060C ( *(LuaDrawableState **)&TheLuaScriptEngine )
 
+extern "C" void __identifier("?rva002E4CA0@Rva002E4CA0@@QBEPAXH@Z")() throw(...);
 struct BfmeCallJ63
 {
-	void *invoke(void *event);
+	__forceinline void *invoke(void *event)
+	{
+		union { void (*symbol)(); void * (BfmeCallJ63::*member)(void *); } call;
+		call.symbol = &__identifier("?rva002E4CA0@Rva002E4CA0@@QBEPAXH@Z");
+		return (this->*call.member)(event);
+	}
 // Nothing defines this name; symbols.csv pins it at 0x0000634D, the five-byte
 // ILT ?j_0000634d@@YAXXZ (game/gen_small/thunks_002.cpp, matched gen-thunk) that
 // retail's broadcast callbacks reach with the event pointer, so bind it there.
-#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ63@@QAEPAXPAX@Z=?j_0000634d@@YAXXZ")
 };
 
 struct BfmeObjectEventDispatch

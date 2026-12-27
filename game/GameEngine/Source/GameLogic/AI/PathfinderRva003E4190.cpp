@@ -19,14 +19,19 @@ extern "C" void _ReadWriteBarrier(void);
 
 
 
+extern "C" void __identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ")() throw(...);
 class BFMEObjectLayerQuery
 {
 public:
-	Int getLayer() const;
+	__forceinline Int getLayer() const
+	{
+		union { void (*symbol)(); Int (BFMEObjectLayerQuery::*member)() const; } call;
+		call.symbol = &__identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a391@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?getLayer@BFMEObjectLayerQuery@@QBEHXZ=?j_0003a391@@YAXXZ")
 };
 
 class Object : public BFMEObjectLayerQuery

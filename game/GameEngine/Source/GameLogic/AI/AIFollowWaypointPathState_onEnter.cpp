@@ -191,12 +191,17 @@ private:
   Pathfinder *m_pathfinder;
 };
 
+extern "C" void __identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z")() throw(...);
 class Pathfinder {
 public:
   Bool adjustDestination(Object *object, const LocomotorSet &locomotorSet,
                          Coord3D *destination, const Coord3D *groupDestination);
-  void updateGoal003E9720(Object *object, const Coord3D *destination, int layer,
-                  const char *source, int line);
+  __forceinline void updateGoal003E9720(Object *object, const Coord3D *destination, int layer, const char *source, int line)
+  {
+      union { void (*symbol)(); void (Pathfinder::*member)(Object *, const Coord3D *, int, const char *, int); } call;
+      call.symbol = &__identifier("?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@W4PathfindLayerEnum@@PBDH@Z");
+      (this->*call.member)(object, destination, layer, source, line);
+  }
 };
 
 class Locomotor {
@@ -369,4 +374,3 @@ StateReturnType AIFollowWaypointPathState::onEnter() {
 }
 
 // Retail calls this body through its incremental-link thunk.
-#pragma comment(linker, "/alternatename:?updateGoal003E9720@Pathfinder@@QAEXPAVObject@@PBUCoord3D@@HPBDH@Z=?j_000294e2@@YAXXZ")

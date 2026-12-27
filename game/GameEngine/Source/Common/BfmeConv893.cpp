@@ -5,7 +5,6 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeApply@BfmeEntrySink@@QAEXPAUBfmeEntry@@EHHH@Z=?j_000391c6@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeAskFDH@BfmeOwnFDH@@QAEDH@Z=?j_000225f7@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeLookFDA@BfmeGlobFDA@@QAEPAUBfmeResFDA@@PAUBfmeSubFDA@@@Z=?j_00028560@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoFDD@BfmeSubFDD@@QAEXPAXH@Z=?j_0003926b@@YAXXZ")
 struct BfmeSubFDA
 {
@@ -23,10 +22,16 @@ struct BfmeResFDA
 	unsigned char m_bfmeHead[4];
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 class BfmeGlobFDA
 {
 public:
-	BfmeResFDA *bfmeLookFDA(BfmeSubFDA *s);
+	__forceinline BfmeResFDA *bfmeLookFDA(BfmeSubFDA *s)
+	{
+		union { void (*symbol)(); BfmeResFDA * (BfmeGlobFDA::*member)(BfmeSubFDA *); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(s);
+	}
 };
 
 // Retail's global at 0x012EF1D8 is EA's `ThingFactory *TheThingFactory`; this

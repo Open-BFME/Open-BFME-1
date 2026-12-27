@@ -27,14 +27,14 @@ namespace FXParticleSystem
 extern const char *const RotationTypeNames[7];
 }
 
-void j_00036615();
+extern "C" void __cdecl __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z")() throw(...);
 extern "C" const FieldParse DefaultModuleTemplate01FieldParse[] =
 {
-	{ "SizeRate",	(INIFieldParseProc)j_00036615,	0,	0xC },
-	{ "SizeRateDamping",	(INIFieldParseProc)j_00036615,	0,	0x18 },
-	{ "AngleZ",	(INIFieldParseProc)j_00036615,	0,	0x24 },
-	{ "AngularRateZ",	(INIFieldParseProc)j_00036615,	0,	0x30 },
-	{ "AngularDamping",	(INIFieldParseProc)j_00036615,	0,	0x3C },
+	{ "SizeRate",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0xC },
+	{ "SizeRateDamping",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x18 },
+	{ "AngleZ",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x24 },
+	{ "AngularRateZ",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x30 },
+	{ "AngularDamping",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x3C },
 	{ "Rotation",	INI::parseIndexList,	FXParticleSystem::RotationTypeNames,	0x48 },
 	{ 0,	0,	0,	0 }
 };

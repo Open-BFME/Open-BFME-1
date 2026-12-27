@@ -32,9 +32,15 @@ struct BFMEDamageInfoInput
 	Bool m_kill;
 };
 
+extern "C" void __identifier("??0DamageInfo@@QAE@XZ")() throw(...);
 struct BFMEDamageInfo
 {
-	BFMEDamageInfo();
+	__forceinline BFMEDamageInfo()
+	{
+		union { void (*symbol)(); void (BFMEDamageInfo::*member)(); } call;
+		call.symbol = &__identifier("??0DamageInfo@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 	BFMEDamageInfoInput in;
 	unsigned char m_unreconstructed_24[0x5c - 0x24];
@@ -203,7 +209,6 @@ Bool Team::damageTeamMembers(Real amount)
 
 
 #pragma comment(linker, "/alternatename:?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@@Z=?j_00001140@@YAXXZ")
-#pragma comment(linker, "/alternatename:??0BFMEDamageInfo@@QAE@XZ=?j_0002c9d5@@YAXXZ")
 
 #define DLINK_ITERATOR BfmeDlinkIterator
 

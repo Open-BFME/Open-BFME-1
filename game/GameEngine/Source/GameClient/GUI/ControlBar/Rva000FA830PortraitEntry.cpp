@@ -44,7 +44,7 @@ static inline GameLogicRva000FA830 *TheGameLogicRva000FA830View() { return (Game
 
 // Retail calls the entry getter and the portrait getter through ILT thunks.
 extern void j_000055e7();
-extern void j_0000d2a6();
+extern "C" void __cdecl __identifier("?getPortrait@Rva000FA610@@QAEPBVImage@@PAVPlayer@@@Z")() throw(...);
 
 bool Rva000FA830PortraitList::updateEntry(
     Int index, Int key, const Image **image)
@@ -77,7 +77,7 @@ bool Rva000FA830PortraitList::updateEntry(
     }
 
     typedef const Image *(Rva000FA830PortraitEntry::*Portrait)(Player *) const;
-    union { void (*fn)(); Portrait call; } p = { j_0000d2a6 };
+    union { void (*fn)(); Portrait call; } p = { __identifier("?getPortrait@Rva000FA610@@QAEPBVImage@@PAVPlayer@@@Z") };
     *image = (entry->*p.call)(m_player);
     return true;
 }
@@ -92,6 +92,6 @@ const Image *Rva000FA830PortraitList::rva000FA800(Int index)
     if (!entry)
         return 0;
     typedef const Image *(Rva000FA830PortraitEntry::*Portrait)(Player *) const;
-    union { void (*fn)(); Portrait call; } p = { j_0000d2a6 };
+    union { void (*fn)(); Portrait call; } p = { __identifier("?getPortrait@Rva000FA610@@QAEPBVImage@@PAVPlayer@@@Z") };
     return (entry->*p.call)(m_player);
 }

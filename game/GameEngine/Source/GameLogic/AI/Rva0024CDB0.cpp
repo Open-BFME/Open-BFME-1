@@ -15,6 +15,7 @@ public:
 	void notifyModelConditionChanged(void);				// ILT 0x0002191D
 };
 
+extern "C" void __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
 class BfmeRvaCDB0Member
 {
 public:
@@ -26,11 +27,15 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?check@BfmeRvaCDB0Member@@QAE_NH@Z=?j_0004a74b@@YAXXZ")
-	void set(int value);
+	__forceinline void set(int value)
+	{
+		union { void (*symbol)(); void (BfmeRvaCDB0Member::*member)(int); } call;
+		call.symbol = &__identifier("?handle@Gen001C9A10@@QAEXH@Z");
+		(this->*call.member)(value);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000348ec@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?set@BfmeRvaCDB0Member@@QAEXH@Z=?j_000348ec@@YAXXZ")
 };
 
 class BfmeRvaCDB0Result

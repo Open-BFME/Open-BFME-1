@@ -13,11 +13,11 @@
 // VelocityDamping through ILT 0x00036615 (-> 0x004B8F60,
 // parseGameClientRandomVariable, 0x1C) and DriftVelocity
 // (INI::parseCoord3D, 0xC), plus the zero terminator.
-void j_00036615();
+extern "C" void __cdecl __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z")() throw(...);
 extern "C" const FieldParse DefaultModuleTemplate02FieldParse[] =
 {
 	{ "Gravity",	INI::parseReal,	0,	0x18 },
-	{ "VelocityDamping",	(INIFieldParseProc)j_00036615,	0,	0x1C },
+	{ "VelocityDamping",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x1C },
 	{ "DriftVelocity",	INI::parseCoord3D,	0,	0xC },
 	{ 0,	0,	0,	0 }
 };

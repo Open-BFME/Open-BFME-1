@@ -41,7 +41,6 @@ enum ModelConditionFlagType
 #pragma comment(linker, "/alternatename:?getFinalOverride@Overridable@@QBEPBV1@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?canComputeQuickPath@AIUpdateInterface@@QAE_NXZ=?j_00038307@@YAXXZ")
 #pragma comment(linker, "/alternatename:?rva002774c0@AIUpdateInterface@@QAEMXZ=?j_000333ac@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getLayer@Object@@QBEHXZ=?j_0003a391@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCellTypeTwo@Pathfinder@@QAEHPBUCoord3D@@W4PathfindLayerEnum@@@Z=?j_0001c26f@@YAXXZ")
 #pragma comment(linker, "/alternatename:?effectiveMaxSpeed@Rva001B7E90Receiver@@QAEMPAVObject@@@Z=?j_000230ab@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getPreferredHeight@Locomotor@@QBEMXZ=?j_0002ecad@@YAXXZ")
@@ -341,6 +340,7 @@ private:
 
 typedef BitFlags<320> ModelConditionFlags;
 
+extern "C" void __identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ")() throw(...);
 class Object
 {
 public:
@@ -355,7 +355,12 @@ public:
 
 	const Coord3D *getPosition() const { return &m_position; }
 	AIUpdateInterface *getAI() const { return m_ai; }
-	int getLayer() const;
+	__forceinline int getLayer() const
+	{
+		union { void (*symbol)(); int (Object::*member)() const; } call;
+		call.symbol = &__identifier("?bfmeScale@Gen_001BEC20@@QBEHXZ");
+		return (this->*call.member)();
+	}
 
 	void notifyModelConditionChanged();
 };

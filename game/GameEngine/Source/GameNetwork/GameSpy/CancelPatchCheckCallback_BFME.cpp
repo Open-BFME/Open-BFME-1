@@ -24,7 +24,12 @@ extern volatile unsigned char g_rva012F7178PatchCheckLayoutActive;
 extern Bool checkingForPatchBeforeGameSpy;
 extern int checksLeftBeforeOnline;
 
-void b_00042a50();
+extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
+static __forceinline void b_00042a50()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?Rva004C5490@@YAXXZ"))();
+}
 
 extern std::list<QueuedDownload> queuedDownloads;
 extern char *MOTDBuffer;

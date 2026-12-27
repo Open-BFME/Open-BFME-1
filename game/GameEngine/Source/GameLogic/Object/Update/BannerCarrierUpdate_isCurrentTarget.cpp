@@ -18,6 +18,7 @@ public:
 	virtual void prefix##4(); virtual void prefix##5(); \
 	virtual void prefix##6(); virtual void prefix##7()
 
+extern "C" void __identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z")() throw(...);
 class BfmeTargetObject
 {
 public:
@@ -36,11 +37,15 @@ public:
 	virtual void m0();
 	virtual char hasCurrentTarget();
 
-	BfmeTargetObject *resolveMeleeTarget(char includeContained);
+	__forceinline BfmeTargetObject *resolveMeleeTarget(char includeContained)
+	{
+		union { void (*symbol)(); BfmeTargetObject * (BfmeTargetObject::*member)(char); } call;
+		call.symbol = &__identifier("?bfmeParentAS@BfmeObjAS@@QAEPAV1@H@Z");
+		return (this->*call.member)(includeContained);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0000faa6@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?resolveMeleeTarget@BfmeTargetObject@@QAEPAV1@D@Z=?j_0000faa6@@YAXXZ")
 
 	unsigned char m_pad04[0x2c];
 	BfmeStateMachine *m_stateMachine;

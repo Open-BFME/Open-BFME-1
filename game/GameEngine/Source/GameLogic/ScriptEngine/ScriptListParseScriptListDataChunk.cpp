@@ -120,14 +120,19 @@ private:
 	char m_pad[0x4c];
 };
 
+extern "C" void __identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z")() throw(...);
 class BfmeInnerCN
 {
 public:
-	void bfmeCloseCN( void *value );
+	__forceinline void bfmeCloseCN(void *value)
+	{
+		union { void (*symbol)(); void (BfmeInnerCN::*member)(void *); } call;
+		call.symbol = &__identifier("?handle@Q1Forwardee0000871A@@QAEXH@Z");
+		(this->*call.member)(value);
+	}
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0000871a@@YAXXZ
 // (game/gen_small/thunks_003.cpp, matched gen-thunk, target 0x00502610), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeCloseCN@BfmeInnerCN@@QAEXPAX@Z=?j_0000871a@@YAXXZ")
 
 // Retail vtable 0x0107C7D0 is recorded as ??_7BfmeParserBindingBaseVE@@6B@,
 // defined by Common/System/BfmeDataChunkParserBinding.cpp (the C spelling

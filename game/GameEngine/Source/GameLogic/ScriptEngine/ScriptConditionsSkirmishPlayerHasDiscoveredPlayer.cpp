@@ -62,16 +62,21 @@ struct BfmePlayerTeamFields
 	Player::PlayerTeamList m_playerTeamPrototypes;		// this+0x288
 };
 
+extern "C" void __identifier("?_bfme_nextInInstanceList@Team@@QBEPAV1@XZ")() throw(...);
 // Same team-instance / team-member dlink shape as
 // game/GameEngine/Source/Common/RTS/Player_addScience_bfme.cpp.
 class BfmeTeamInstanceLink
 {
 public:
-	BfmeTeamInstanceLink *_bfme_nextInInstanceList();
+	__forceinline BfmeTeamInstanceLink *_bfme_nextInInstanceList()
+	{
+		union { void (*symbol)(); BfmeTeamInstanceLink * (BfmeTeamInstanceLink::*member)(); } call;
+		call.symbol = &__identifier("?_bfme_nextInInstanceList@Team@@QBEPAV1@XZ");
+		return (this->*call.member)();
+	}
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_00022a70@@YAXXZ
 // (game/gen_small/thunks_016.cpp, matched gen-thunk, target 0x004c8a30), so bind it there.
-#pragma comment(linker, "/alternatename:?_bfme_nextInInstanceList@BfmeTeamInstanceLink@@QAEPAV1@XZ=?j_00022a70@@YAXXZ")
 
 class BfmePlayerObjectDlinkObject;
 

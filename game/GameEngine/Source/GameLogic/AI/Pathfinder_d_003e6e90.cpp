@@ -8,7 +8,7 @@ typedef unsigned char Bool;
 // a member-call shape (which is the only one MSVC 7.1 gives callee-cleanup
 // argument pushes without preloading the first two arguments into ecx/edx)
 // while the referenced name stays the ledger's address-derived thunk.
-void j_00049f3f(void);
+extern "C" void __cdecl __identifier("?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z")() throw(...);
 
 class Inner39Query
 {
@@ -36,7 +36,7 @@ Bool Pathfinder::bfmeWrapE6E90(void *a1, void *a2, void *a3, void *a4, void *a5,
 		void (*raw)(void);
 		Inner39QueryCall member;
 	} call;
-	call.raw = j_00049f3f;
+	call.raw = __identifier("?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z");
 
 	if (!(reinterpret_cast<Inner39Query *>(this)->*call.member)(
 			a1, a2, a3, a4, a5, a6, &a6, 0))

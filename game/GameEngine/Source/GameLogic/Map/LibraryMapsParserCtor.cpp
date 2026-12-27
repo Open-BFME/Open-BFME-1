@@ -18,7 +18,12 @@ extern "C" int _bfmeVftVE[];
 extern "C" int g_Va0109C030[];
 
 typedef bool (*BfmeParserCallback)(DataChunkInput &, DataChunkInfo *, void *);
-void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 
 class DataChunkInput
 {

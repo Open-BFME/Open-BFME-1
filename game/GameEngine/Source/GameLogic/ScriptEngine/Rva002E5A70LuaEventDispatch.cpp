@@ -17,8 +17,12 @@ extern "C" void lua_settop(lua_State *state, int index);
 extern void *g_activeObj12F0610;
 extern void bfmeGo1039E(BfmeQ1039 *q, int value);
 // Retail calls ILT 0x0003EBAD (body 0x002E5090) here.
-#pragma comment(linker, "/alternatename:?bfmePrintTGD@@YAXPBD@Z=?j_0003ebad@@YAXXZ")
-extern void bfmePrintTGD(const char *message);
+extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")() throw(...);
+static __forceinline void bfmePrintTGD(const char *message)
+{
+    typedef void (__cdecl *Function)(const char *);
+    reinterpret_cast<Function>(&__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z"))(message);
+}
 
 class SortedStrings2E1F80
 {

@@ -18,10 +18,16 @@ public:
 	virtual int mode();
 };
 
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 class Rva0021F4E0Owner
 {
 public:
-	bool has(int value);
+	__forceinline bool has(int value)
+	{
+		union { void (*symbol)(); bool (Rva0021F4E0Owner::*member)(int); } call;
+		call.symbol = &__identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z");
+		return (this->*call.member)(value);
+	}
 
 	unsigned char m_head[0x200];
 	Rva0021F4E0Range *m_range;
@@ -45,7 +51,6 @@ public:
 };
 
 #pragma comment(linker, "/alternatename:?test@Rva0021F4E0Sub@@QAE_NPAX0@Z=?j_000237b8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?has@Rva0021F4E0Owner@@QAE_NH@Z=?j_0003251f@@YAXXZ")
 
 char Rva0021F4E0::ready(void *first, void *second)
 {

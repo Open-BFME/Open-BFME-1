@@ -3,7 +3,6 @@
 // stlport
 
 // Retail calls the ILT entry 0x0001E0AB (body 0x00382C20).
-#pragma comment(linker, "/alternatename:?unidentified_0001e0ab@GameLogicShim@@QAE_NXZ=?j_0001e0ab@@YAXXZ")
 #include "PreRTS.h"
 #include "Common/UnicodeString.h"
 #include "GameClient/Color.h"
@@ -81,10 +80,16 @@ private:
 	Real m_cashBountyPercent;
 };
 
+extern "C" void __identifier("?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ")() throw(...);
 class GameLogicShim
 {
 public:
-	Bool unidentified_0001e0ab();
+	__forceinline Bool unidentified_0001e0ab()
+	{
+		union { void (*symbol)(); Bool (GameLogicShim::*member)(); } call;
+		call.symbol = &__identifier("?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 class GameLogicPortraitShim

@@ -21,6 +21,7 @@ public:
 	#pragma comment(linker, "/alternatename:?update@BfmeRva491F0View@@QAEXPAXH@Z=?j_0002ce44@@YAXXZ")
 };
 
+extern "C" void __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z")() throw(...);
 class BfmeRva491F0Object
 {
 public:
@@ -29,11 +30,15 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?activate@BfmeRva491F0Object@@QAEXXZ=?j_0002ae5f@@YAXXZ")
-	void setStatus(const ObjectStatusMaskType &, Bool);
+	__forceinline void setStatus(const ObjectStatusMaskType &a1, Bool a2)
+	{
+		union { void (*symbol)(); void (BfmeRva491F0Object::*member)(const ObjectStatusMaskType &, Bool); } call;
+		call.symbol = &__identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z");
+		(this->*call.member)(a1, a2);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000307e7@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?setStatus@BfmeRva491F0Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z=?j_000307e7@@YAXXZ")
 
 	char m_head[0x368];
 	unsigned char m_active;

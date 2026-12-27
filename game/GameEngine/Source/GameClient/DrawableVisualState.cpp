@@ -21,7 +21,7 @@ inline void StringBase<T>::concat(const StringBase<T> &other)
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *);
-extern void j_0001d002();
+extern "C" void __cdecl __identifier("?bfmeGoWB@BfmeThingWB@@QAEXPAX@Z")() throw(...);
 
 // The BFME parameter is an intrusive holder, not Zero Hour's raw pointer.
 // Drawable::xfer increments the outgoing pointee+4; this body releases it.
@@ -40,7 +40,7 @@ public:
             void (*raw)();
             void (Rva00417330AudioInfo::*member)(const AsciiString &);
         } target;
-        target.raw = j_0001d002;
+        target.raw = __identifier("?bfmeGoWB@BfmeThingWB@@QAEXPAX@Z");
         (this->*target.member)(name);
     }
 

@@ -6,7 +6,6 @@
 #pragma comment(linker, "/alternatename:?bfmeBase988D@BfmeD988@@QAEXH@Z=?onExit@AIInternalMoveToState@@UAEXW4StateExitType@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeDrop988@BfmeReg988@@QAEXPAVBfmeE988@@@Z=?j_00010f46@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeReset988D@BfmeUnit988@@QAEXXZ=?j_000065e1@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeSet988@BfmeE988@@QAEXHH@Z=?j_000157da@@YAXXZ")
 // Open-BFME5 conversions.
 
 class BfmeE988;
@@ -20,12 +19,18 @@ public:
 // Retail 0x012F1044: use the existing data owner; retain the local pointee view.
 extern class LargeGroupAudio *TheLargeGroupAudio;
 
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 class BfmeE988
 {
 public:
 	void bfmeGo988A();
 	void bfmeGo988B();
-	void bfmeSet988(int a, int b);
+	__forceinline void bfmeSet988(int a, int b)
+	{
+		union { void (*symbol)(); void (BfmeE988::*member)(int, int); } call;
+		call.symbol = &__identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
+		(this->*call.member)(a, b);
+	}
 
 	char m_bfmePad[8];
 	int m_bfmeVal;

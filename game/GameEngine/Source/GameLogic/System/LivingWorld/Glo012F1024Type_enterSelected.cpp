@@ -43,14 +43,19 @@ public:
 	void bfmeNotify(void);
 };
 
+extern "C" void __identifier("?m@Gen_003bcb40@@QAEXH@Z")() throw(...);
 class Glo012F1028Type
 {
 public:
-	void m(const AsciiString &name);
+	__forceinline void m(const AsciiString &name)
+	{
+		union { void (*symbol)(); void (Glo012F1028Type::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?m@Gen_003bcb40@@QAEXH@Z");
+		(this->*call.member)(name);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00030b3e@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?m@Glo012F1028Type@@QAEXABVAsciiString@@@Z=?j_00030b3e@@YAXXZ")
 	char m_bfmeHead[0x28];
 	Glo012F1028Sub *m_bfmeSub;
 };

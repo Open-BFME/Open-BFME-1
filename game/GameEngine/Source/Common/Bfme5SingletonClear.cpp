@@ -3,8 +3,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeRemove@BfmeSingletonH@@QAEXH@Z=?j_00010ffa@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeSwapEnds@@YAXPAPAPAVBfmeOwnedI@@0@Z=?j_00032fe7@@YAXXZ")
 // A vector clear that hands every element to a singleton before emptying, and
 // one that swaps its vector aside first.
 //
@@ -36,10 +34,16 @@ public:
 // the call.
 class BfmeGameCW;
 
+extern "C" void __identifier("?bfmeDrop@BfmeSinkAM@@QAEXH@Z")() throw(...);
 class BfmeSingletonH
 {
 public:
-	void bfmeRemove(int handle);				// retail thunk 0x00010FFA -> 0x003C6D40
+	__forceinline void bfmeRemove(int handle)
+	{
+		union { void (*symbol)(); void (BfmeSingletonH::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeDrop@BfmeSinkAM@@QAEXH@Z");
+		(this->*call.member)(handle);
+	} // retail thunk 0x00010FFA -> 0x003C6D40
 };
 
 // Retail 0x012F706C is ?TheLivingWorldManager@@3PAVLivingWorldManager@@A (data_rows.csv,
@@ -115,7 +119,12 @@ public:
 	virtual ~BfmeOwnedI(void);				// slot +0x00
 };
 
-void __cdecl bfmeSwapEnds(BfmeOwnedI ***left, BfmeOwnedI ***right);	// retail thunk 0x00032FE7 -> 0x00432FE7
+extern "C" void __identifier("??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_003be750_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_003be750_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_003be750_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_003be750_p12cd@@@_STL@@@2@@0@0@Z")() throw(...);
+static __forceinline void __cdecl bfmeSwapEnds(BfmeOwnedI ***left, BfmeOwnedI ***right)
+{
+    typedef void (__cdecl *Function)(BfmeOwnedI ***, BfmeOwnedI ***);
+    reinterpret_cast<Function>(&__identifier("??$swap@V?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_003be750_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_003be750_p12cd@@@_STL@@@2@@_STL@@@_STL@@YAXAAV?$_STLP_alloc_proxy@PAU?$_List_node@UGen_t_003be750_p12cd@@@_STL@@U12@V?$allocator@U?$_List_node@UGen_t_003be750_p12cd@@@_STL@@@2@@0@0@Z"))(left, right);
+}// retail thunk 0x00032FE7 -> 0x00432FE7
 
 inline BfmeOwnedI **bfmeCopyOwned(BfmeOwnedI **destination, BfmeOwnedI **first, BfmeOwnedI **last)
 {

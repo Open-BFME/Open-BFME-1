@@ -3,7 +3,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeAskFBD@BfmeObjFBD@@QAE_NXZ=?j_0002188c@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallFBB@BfmeGlobFBB@@QAEDPAX00@Z=?j_0000f844@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallFBC@BfmeObjFBC@@QAEDPAX0H0@Z=?j_00005c4a@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeFindFBD@BfmeGlobFBD@@QAEPAUBfmeObjFBD@@PAX@Z=?j_0001f253@@YAXXZ")
@@ -109,9 +108,15 @@ bool PartitionFilterValidCommandButtonTarget::Allow(const Object &object) const
 	return m_bfmeObj->bfmeCallFBC(m_bfme8, a, 0, m_bfme14) == m_bfme10;
 }
 
+extern "C" void __identifier("?isCurWeaponLocked@Object@@QBE_NXZ")() throw(...);
 struct BfmeObjFBD
 {
-	bool bfmeAskFBD();
+	__forceinline bool bfmeAskFBD()
+	{
+		union { void (*symbol)(); bool (BfmeObjFBD::*member)(); } call;
+		call.symbol = &__identifier("?isCurWeaponLocked@Object@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 class BfmeGlobFBD

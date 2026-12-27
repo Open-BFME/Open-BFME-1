@@ -1,15 +1,23 @@
 // cl: /O2 /Ob0
 
-bool __cdecl rva00592D60Ask();
+extern "C" void __identifier("?bfmeQuiet@@YAHXZ")() throw(...);
+static __forceinline bool __cdecl rva00592D60Ask()
+{
+    typedef bool (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeQuiet@@YAHXZ"))();
+}
+extern "C" void __identifier("?bfmeGo1085A@@YAXXZ")() throw(...);
 // Nothing defines this name; its pin is the five-byte ILT ?j_0002c714@@YAXXZ, a matched
 // gen-thunk that pin_consistency routes to the body the call was byte-matched
 // against, so bind it there.
-#pragma comment(linker, "/alternatename:?rva00592D60Ask@@YA_NXZ=?j_0002c714@@YAXXZ")
-void __cdecl rva00592D60Notify();
+static __forceinline void __cdecl rva00592D60Notify()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeGo1085A@@YAXXZ"))();
+}
 // Nothing defines this name; its pin is the five-byte ILT ?j_00040386@@YAXXZ, a matched
 // gen-thunk that pin_consistency routes to the body the call was byte-matched
 // against, so bind it there.
-#pragma comment(linker, "/alternatename:?rva00592D60Notify@@YAXXZ=?j_00040386@@YAXXZ")
 // Retail global 0x012F19E8. EA's own name for this pointer; see
 // game/GameEngine/Source/GameClient/GUI/WindowManager.cpp for the definition.
 // This TU only null-tests it, so the pointee type is not read through.

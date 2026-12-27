@@ -55,15 +55,20 @@ public:
 	Overridable *m_override;				// +0x04
 };
 
+extern "C" void __identifier("?get@Rva001BE010@@QAEHXZ")() throw(...);
 // Shim: this class NAME is what the ledger pins for the accessor, so the member
 // object is cast to it rather than the method being moved onto Object.
 class BfmeUpdateObject
 {
 public:
-	BfmeAIUpdateInterface *getAIUpdateInterface();		// ILT 0x00021017
+	__forceinline BfmeAIUpdateInterface *getAIUpdateInterface()
+	{
+		union { void (*symbol)(); BfmeAIUpdateInterface * (BfmeUpdateObject::*member)(); } call;
+		call.symbol = &__identifier("?get@Rva001BE010@@QAEHXZ");
+		return (this->*call.member)();
+	} // ILT 0x00021017
 };
 // Nothing defines the accessor under this spelling; bind it to its pinned ILT.
-#pragma comment(linker, "/alternatename:?getAIUpdateInterface@BfmeUpdateObject@@QAEPAVBfmeAIUpdateInterface@@XZ=?j_00021017@@YAXXZ")
 
 class TAiData
 {
@@ -161,16 +166,21 @@ private:
 	BfmeGroupAI *m_ai;						// +0x204
 };
 
+extern "C" void __identifier("?bfmeRunGK@BfmeOwnerGK@@QAEXXZ")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AI.h
 class AIGroup
 {
 public:
 	char isReady();
-	void prepSpecial();
+	__forceinline void prepSpecial()
+	{
+		union { void (*symbol)(); void (AIGroup::*member)(); } call;
+		call.symbol = &__identifier("?bfmeRunGK@BfmeOwnerGK@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00006258@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?prepSpecial@AIGroup@@QAEXXZ=?j_00006258@@YAXXZ")
 	bool checkSpecial(const Coord3D *position, int commandSource);
 	void prepFollowRva0015AB50(CommandSourceType commandSource, int flag);
 	// Formerly sendSpecial here, a name ilt_oracle contradicts at ILT 0x0001A6B3; the body

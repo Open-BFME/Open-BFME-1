@@ -36,11 +36,16 @@ struct Coord3D
 class Matrix3D;
 class ParticleSystemTemplate;
 
+extern "C" void __identifier("?getPristineBonePositions@BFMEDrawableBoneQuery@@QBEHPBDHPAUCoord3D@@PAVMatrix3D@@HH@Z")() throw(...);
 class Drawable
 {
 public:
-	Int getPristineBonePositions(const char *boneNamePrefix, Int startIndex,
-		Coord3D *positions, Matrix3D *transforms, Int maxBones, Int extra) const;
+	__forceinline Int getPristineBonePositions(const char *boneNamePrefix, Int startIndex, Coord3D *positions, Matrix3D *transforms, Int maxBones, Int extra) const
+	{
+		union { void (*symbol)(); Int (Drawable::*member)(const char *, Int, Coord3D *, Matrix3D *, Int, Int) const; } call;
+		call.symbol = &__identifier("?getPristineBonePositions@BFMEDrawableBoneQuery@@QBEHPBDHPAUCoord3D@@PAVMatrix3D@@HH@Z");
+		return (this->*call.member)(boneNamePrefix, startIndex, positions, transforms, maxBones, extra);
+	}
 };
 
 class Object
@@ -77,7 +82,12 @@ public:
 	void setPosition(const Coord3D *position);
 };
 
-extern ParticleSystem *Make00001B18();
+extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
+static __forceinline ParticleSystem * Make00001B18()
+{
+    typedef ParticleSystem * (__cdecl *Function)();
+    return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
+}
 
 class U1Sub
 {
@@ -224,10 +234,8 @@ private:
 #pragma comment(linker, "/alternatename:?isEmpty@?$StringBase@D@@QBE_NXZ=?j_0000c752@@YAXXZ")
 #pragma comment(linker, "/alternatename:?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z=?j_00015267@@YAXXZ")
 #pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVBfmeParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?j_0000ebe7@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getPristineBonePositions@Drawable@@QBEHPBDHPAUCoord3D@@PAVMatrix3D@@HH@Z=?j_0002319b@@YAXXZ")
 #pragma comment(linker, "/alternatename:?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z=?j_00021832@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1BfmeParticleSystemHandle@@QAE@XZ=?j_00013994@@YAXXZ")
-#pragma comment(linker, "/alternatename:?Make00001B18@@YAPAVParticleSystem@@XZ=?j_00001b18@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=?j_00047b27@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1AudioEventRTS@@QAE@XZ=?j_00026f35@@YAXXZ")
 #pragma comment(linker, "/alternatename:?setPosition@AudioEventRTS@@QAEXPBUCoord3D@@@Z=?j_00001e88@@YAXXZ")

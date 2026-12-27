@@ -2,14 +2,19 @@
 
 class BfmeX1078;
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeR1078
 {
 public:
-	void bfmeRun1078(BfmeX1078 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
+	__forceinline void bfmeRun1078(BfmeX1078 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h)
+	{
+		union { void (*symbol)(); void (BfmeR1078::*member)(BfmeX1078 *, char *, int, char *, char *, char *, char *, char *); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, b, c, d, e, f, g, h);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00015235@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeRun1078@BfmeR1078@@QAEXPAVBfmeX1078@@PADH11111@Z=?j_00015235@@YAXXZ")
 };
 
 // Retail's WindowManager global at 0x012F19E8, under the one linked-build

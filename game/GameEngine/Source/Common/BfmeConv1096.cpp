@@ -6,7 +6,6 @@
 #pragma comment(linker, "/alternatename:?bfmeAdj1096@BfmeR1096@@QAEXH@Z=?j_0000e881@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeFirst1096@BfmeP1096@@QAEHHH@Z=?j_0004b290@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeLook1096@BfmeD1096@@QAEPAVBfmeR1096@@PAF@Z=?j_0002ee60@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeMake1096@BfmeM1096@@QAEPAVBfmeS1096@@H@Z=?j_00028560@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOff1096@BfmeR1096@@QAEXPAVBfmeS1096@@@Z=?j_0003d90b@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOn1096@BfmeR1096@@QAEXPAVBfmeS1096@@@Z=?j_0003529c@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSet1096@BfmeR1096@@QAEXH@Z=?j_00049b02@@YAXXZ")
@@ -29,10 +28,16 @@ public:
 	char m_bfme681;
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 class BfmeM1096
 {
 public:
-	BfmeS1096 *bfmeMake1096(int a);
+	__forceinline BfmeS1096 *bfmeMake1096(int a)
+	{
+		union { void (*symbol)(); BfmeS1096 * (BfmeM1096::*member)(int); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(a);
+	}
 };
 
 // Retail's global at 0x012EF1D8 is EA's `ThingFactory *TheThingFactory`; this

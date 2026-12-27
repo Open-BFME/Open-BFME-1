@@ -15,7 +15,12 @@ class UserParser;
 class DataChunkInput;
 struct DataChunkInfo;
 extern "C" int _bfmeVftVE[];
-extern void bfmeChunkParserVE();
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 extern "C" void __identifier("?ParseScriptListDataChunk@ScriptList@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_003528d0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z")() throw(...);
@@ -121,7 +126,6 @@ bool Rva00352810ParserRegistration::bfmeReadScripts_0035BFB0(
 }
 
 // 0x0001579E (ILT, body 0x001028D0): the chunk-parser callback slot.
-#pragma comment(linker, "/alternatename:?bfmeChunkParserVE@@YAXXZ=?j_0001579e@@YAXXZ")
 
 // 0x00C7C7D0: the parser binding base vtable.
 #pragma comment(linker, "/alternatename:__bfmeVftVE=??_7BfmeParserBindingBaseVE@@6B@")

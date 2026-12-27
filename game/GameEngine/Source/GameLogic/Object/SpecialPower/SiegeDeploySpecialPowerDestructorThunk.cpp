@@ -44,7 +44,12 @@ public:
 	virtual ~SiegeDeploySpecialPower();
 };
 
-extern MemoryPool *SiegeDeploySpecialPower_getPool(Object *object);
+extern "C" void __identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z")() throw(...);
+static __forceinline MemoryPool * SiegeDeploySpecialPower_getPool(Object *object)
+{
+    typedef MemoryPool * (__cdecl *Function)(Object *);
+    return reinterpret_cast<Function>(&__identifier("?rva001F8AB0@@YAPAVBehaviorModule@@PAVObject@@@Z"))(object);
+}
 
 // ??1SiegeDeploySpecialPower@@UAE@XZ
 SiegeDeploySpecialPower::~SiegeDeploySpecialPower()

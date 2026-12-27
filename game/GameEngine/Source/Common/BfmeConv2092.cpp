@@ -164,9 +164,9 @@ public:
 // Each carries its receiver in ECX and its arguments on the stack, so the call
 // goes through a member pointer loaded from the thunk address: that keeps the
 // exact symbol the thunks own while still reaching the right ABI.
-extern void j_000307e7();
-extern void j_000348ec();
-extern void j_000157da();
+extern "C" void __cdecl __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z")() throw(...);
+extern "C" void __cdecl __identifier("?handle@Gen001C9A10@@QAEXH@Z")() throw(...);
+extern "C" void __cdecl __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 class BfmeHostXT
 {
@@ -193,11 +193,11 @@ void BfmeHostXT::bfmeRunXT()
 	flags.m_bfmeBitsXT[1] |= 0x200000;
 
 	union { void (*entry)(); void (Object::*setStatus)(const ModelConditionFlags &, bool); } apply;
-	apply.entry = j_000307e7;
+	apply.entry = __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z");
 	(obj->*apply.setStatus)(flags, true);
 
 	union { void (*entry)(); void (Object::*handle)(int); } clear;
-	clear.entry = j_000348ec;
+	clear.entry = __identifier("?handle@Gen001C9A10@@QAEXH@Z");
 	(obj->*clear.handle)(0x16);
 
 	BfmeSinkXT *sink = obj->m_bfme204XT;
@@ -206,6 +206,6 @@ void BfmeHostXT::bfmeRunXT()
 		sink->bfmeNoteXT(8);
 
 	union { void (*entry)(); void (BfmeHostXT::*setWakeFrame)(Object *, int); } wake;
-	wake.entry = j_000157da;
+	wake.entry = __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
 	(this->*wake.setWakeFrame)(m_bfme08XT, 1);
 }

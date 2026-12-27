@@ -2,14 +2,19 @@
 // Reset the display and game services before returning the next display state.
 #include "../../Include/Common/ScalarTypes.h"
 
+extern "C" void __identifier("?bfmePop@Gen_004674E0@@QAEXH@Z")() throw(...);
 class WindowManager
 {
 public:
-    void unidentified_000144bb(int value);
+    __forceinline void unidentified_000144bb(int value)
+    {
+        union { void (*symbol)(); void (WindowManager::*member)(int); } call;
+        call.symbol = &__identifier("?bfmePop@Gen_004674E0@@QAEXH@Z");
+        (this->*call.member)(value);
+    }
     // Nothing defines this name; its pin is the five-byte ILT ?j_000144bb@@YAXXZ, a matched
     // gen-thunk that pin_consistency routes to the body the call was byte-matched
     // against, so bind it there.
-    #pragma comment(linker, "/alternatename:?unidentified_000144bb@WindowManager@@QAEXH@Z=?j_000144bb@@YAXXZ")
 };
 
 class Shell
@@ -116,14 +121,19 @@ public:
     virtual void slot17() = 0;
 };
 
+extern "C" void __identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z")() throw(...);
 class BfmeHost961
 {
 public:
-    void bfmeFallback961(int first, int second);
+    __forceinline void bfmeFallback961(int first, int second)
+    {
+        union { void (*symbol)(); void (BfmeHost961::*member)(int, int); } call;
+        call.symbol = &__identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z");
+        (this->*call.member)(first, second);
+    }
     // Nothing defines this name; its pin is the five-byte ILT ?j_0001c46d@@YAXXZ, a matched
     // gen-thunk that pin_consistency routes to the body the call was byte-matched
     // against, so bind it there.
-    #pragma comment(linker, "/alternatename:?bfmeFallback961@BfmeHost961@@QAEXHH@Z=?j_0001c46d@@YAXXZ")
 };
 
 class GameLogic : public BfmeHost961

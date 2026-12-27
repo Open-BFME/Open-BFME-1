@@ -9,14 +9,19 @@
 // Straight-line; unused first int places bool at [esp+8] like sibling steps.
 // Always returns 2.
 
+extern "C" void __identifier("?bfmePop@Gen_004674E0@@QAEXH@Z")() throw(...);
 class WindowManager
 {
 public:
-	void unidentified_000144bb(int a);
+	__forceinline void unidentified_000144bb(int a)
+	{
+		union { void (*symbol)(); void (WindowManager::*member)(int); } call;
+		call.symbol = &__identifier("?bfmePop@Gen_004674E0@@QAEXH@Z");
+		(this->*call.member)(a);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_000144bb@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?unidentified_000144bb@WindowManager@@QAEXH@Z=?j_000144bb@@YAXXZ")
 };
 // Retail 0x012F19E8 is ?g_rva012F19E8WindowManager@@3PAVWindowManager@@A
 // (data_rows.csv, GUI/WindowManager.cpp); g_theWindowManager was only a pin.

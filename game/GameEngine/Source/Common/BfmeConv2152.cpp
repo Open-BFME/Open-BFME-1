@@ -5,9 +5,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeEraseCA@BfmeMapCA@@QAEXPAUBfmeIterCA@@@Z=?j_00016f36@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFindCA@BfmeMapCA@@QAEPAVBfmeNodeCA@@PBVBFMERetailAsciiString@@@Z=?j_00031d68@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeStopCA@BfmeThingCA@@QAEXH@Z=?j_00036f7a@@YAXXZ")
 class BFMERetailAsciiString
 {
 public:
@@ -27,12 +24,18 @@ public:
 	__forceinline ~BfmeRetString() { releaseBuffer(); }
 };
 
+extern "C" void __identifier("?rva00618980@Rva00618980Object@@QAEXH@Z")() throw(...);
 class BfmeThingCA
 {
 public:
 	virtual void bfmeDropCA(int flag);
 
-	void bfmeStopCA(int a) throw();
+	__forceinline void bfmeStopCA(int a)
+	{
+		union { void (*symbol)(); void (BfmeThingCA::*member)(int); } call;
+		call.symbol = &__identifier("?rva00618980@Rva00618980Object@@QAEXH@Z");
+		(this->*call.member)(a);
+	}
 };
 
 class BfmeNodeCA
@@ -48,11 +51,23 @@ struct BfmeIterCA
 	void *m_bfmeMapCA;
 };
 
+extern "C" void __identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@U?$_Const_traits@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@2@@Z")() throw(...);
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00613BB0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00613BB0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00613BB0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00613BB0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class BfmeMapCA
 {
 public:
-	BfmeNodeCA *bfmeFindCA(const BFMERetailAsciiString *k) throw();
-	void bfmeEraseCA(BfmeIterCA *it) throw();
+	__forceinline BfmeNodeCA *bfmeFindCA(const BFMERetailAsciiString *k)
+	{
+		union { void (*symbol)(); BfmeNodeCA * (BfmeMapCA::*member)(const BFMERetailAsciiString *); } call;
+		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00613BB0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00613BB0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00613BB0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00613BB0Value@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)(k);
+	}
+	__forceinline void bfmeEraseCA(BfmeIterCA *it)
+	{
+		union { void (*symbol)(); void (BfmeMapCA::*member)(BfmeIterCA *); } call;
+		call.symbol = &__identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@U?$_Const_traits@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@2@@Z");
+		(this->*call.member)(it);
+	}
 };
 
 class BfmeHostCA

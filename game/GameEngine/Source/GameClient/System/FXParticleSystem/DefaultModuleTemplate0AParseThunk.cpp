@@ -9,19 +9,19 @@
 // parseRGBColorKeyframe ILT and ColorScale through the ILT to
 // parseGameClientRandomVariable (0x004B8F60), plus the zero terminator.
 // Parsers are named by their incremental-link thunk rows.
-void j_0000fabf();
-void j_00036615();
+extern "C" void __cdecl __identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z")() throw(...);
+extern "C" void __cdecl __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z")() throw(...);
 extern "C" const FieldParse DefaultModuleTemplate0AFieldParse[] =
 {
-	{ "Color1",	(INIFieldParseProc)j_0000fabf,	0,	0xC },
-	{ "Color2",	(INIFieldParseProc)j_0000fabf,	0,	0x1C },
-	{ "Color3",	(INIFieldParseProc)j_0000fabf,	0,	0x2C },
-	{ "Color4",	(INIFieldParseProc)j_0000fabf,	0,	0x3C },
-	{ "Color5",	(INIFieldParseProc)j_0000fabf,	0,	0x4C },
-	{ "Color6",	(INIFieldParseProc)j_0000fabf,	0,	0x5C },
-	{ "Color7",	(INIFieldParseProc)j_0000fabf,	0,	0x6C },
-	{ "Color8",	(INIFieldParseProc)j_0000fabf,	0,	0x7C },
-	{ "ColorScale",	(INIFieldParseProc)j_00036615,	0,	0x8C },
+	{ "Color1",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0xC },
+	{ "Color2",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x1C },
+	{ "Color3",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x2C },
+	{ "Color4",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x3C },
+	{ "Color5",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x4C },
+	{ "Color6",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x5C },
+	{ "Color7",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x6C },
+	{ "Color8",	(INIFieldParseProc)__identifier("?parseRGBColorKeyframe@ParticleSystemTemplate@@SAXPAVINI@@PAX1PBX@Z"),	0,	0x7C },
+	{ "ColorScale",	(INIFieldParseProc)__identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"),	0,	0x8C },
 	{ 0,	0,	0,	0 }
 };
 

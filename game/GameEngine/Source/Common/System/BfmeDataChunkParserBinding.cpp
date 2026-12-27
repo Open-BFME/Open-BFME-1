@@ -8,7 +8,12 @@
 
 typedef void (__cdecl *BfmeChunkParserVE)(void);
 
-extern void __cdecl bfmeChunkParserVE(void);
+extern "C" void __identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z")() throw(...);
+static __forceinline void __cdecl bfmeChunkParserVE()
+{
+    typedef void (__cdecl *Function)();
+    reinterpret_cast<Function>(&__identifier("?bfmeAskCW@@YAEPAX0PAVBfmeTargetCW@@@Z"))();
+}
 
 class AsciiString;
 class DataChunkInput;

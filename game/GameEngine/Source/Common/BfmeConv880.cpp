@@ -9,7 +9,6 @@
 #pragma comment(linker, "/alternatename:?bfmeCallENG@BfmeGlobENG@@QAEXXZ=?j_0000e0b6@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallENJ@@YAXPAX0@Z=?j_00004c37@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCmpENF@BfmeSubENF@@QAEHPBD@Z=?j_000405e8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeGetENK@BfmeObjENK@@QAEPAUBfmeSubENK@@XZ=?j_00046538@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeJoinENLa@@YAPAXPAX0@Z=?j_00023254@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeJoinENLb@@YAPAXPAX0@Z=?j_0003f7ce@@YAXXZ")
 struct BfmeThingENA
@@ -142,10 +141,16 @@ struct BfmeSubENK
 	char m_bfmeC;
 };
 
+extern "C" void __identifier("?winGetUserData@GameWindow@@QAEPAXXZ")() throw(...);
 class BfmeObjENK
 {
 public:
-	BfmeSubENK *bfmeGetENK();
+	__forceinline BfmeSubENK *bfmeGetENK()
+	{
+		union { void (*symbol)(); BfmeSubENK * (BfmeObjENK::*member)(); } call;
+		call.symbol = &__identifier("?winGetUserData@GameWindow@@QAEPAXXZ");
+		return (this->*call.member)();
+	}
 };
 
 void bfmeGoENK(BfmeObjENK *o, char v)

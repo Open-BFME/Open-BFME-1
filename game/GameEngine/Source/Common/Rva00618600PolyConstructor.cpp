@@ -16,7 +16,6 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeLookupXB@BfmeGameXB@@QAEPAVBfmeEntryXB@@PBVBFMERetailAsciiString@@@Z=?j_00032c86@@YAXXZ")
 
 class BFMERetailAsciiString
 {
@@ -52,10 +51,16 @@ public:
 	int m_bfme0CXB;
 };
 
+extern "C" void __identifier("?rva006128f0@BfmeLivingWorldManager@@QAEPAXABVAsciiString@@@Z")() throw(...);
 class BfmeGameXB
 {
 public:
-	BfmeEntryXB *bfmeLookupXB(const BFMERetailAsciiString *name);
+	__forceinline BfmeEntryXB *bfmeLookupXB(const BFMERetailAsciiString *name)
+	{
+		union { void (*symbol)(); BfmeEntryXB * (BfmeGameXB::*member)(const BFMERetailAsciiString *); } call;
+		call.symbol = &__identifier("?rva006128f0@BfmeLivingWorldManager@@QAEPAXABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 };
 
 // Retail 0x012F706C is ?TheLivingWorldManager@@3PAVLivingWorldManager@@A (data_rows.csv,

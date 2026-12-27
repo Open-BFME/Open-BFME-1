@@ -7,10 +7,15 @@
 #pragma comment(linker, "/alternatename:?bfmeClearAAV@@YAXH@Z=?j_0002cfa7@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGoAAV@Shell40D9@@QAEX_N@Z=?j_000428ed@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeShowAAV@Shell40D9@@QAEXXZ=?j_00006aaa@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeStopAAV@Rva00367E30Logic@@QAEXHH@Z=?j_0001c46d@@YAXXZ")
+extern "C" void __identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z")() throw(...);
 struct Rva00367E30Logic
 {
-	void bfmeStopAAV(int a, int b);
+	__forceinline void bfmeStopAAV(int a, int b)
+	{
+		union { void (*symbol)(); void (Rva00367E30Logic::*member)(int, int); } call;
+		call.symbol = &__identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z");
+		(this->*call.member)(a, b);
+	}
 };
 
 class GameLogic;

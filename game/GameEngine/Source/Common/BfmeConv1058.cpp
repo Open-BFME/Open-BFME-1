@@ -7,7 +7,6 @@
 #pragma comment(linker, "/alternatename:?bfmeConv1058@@YAHHH@Z=?j_0003b971@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGet1058@@YAXHPAH@Z=?j_0003b75a@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeSet1058@BfmeStr1058@@QAEXPADH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
-#pragma comment(linker, "/alternatename:?bfmeSet1058J@BfmeJ1058@@QAEXH_N@Z=?j_00027237@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeUse1058@BfmeK1058@@QAEXH@Z=?j_00028e93@@YAXXZ")
 // Open-BFME5 conversions.
 
@@ -82,10 +81,16 @@ void BfmeA1058::bfmeGo1058A(void)
 	m_bfme24 = (short)z;
 }
 
+extern "C" void __identifier("?gainLevel@ExperienceLevelSystem@@QAEXPAVObject@@_N@Z")() throw(...);
 class BfmeJ1058
 {
 public:
-	void bfmeSet1058J(int a, bool on);
+	__forceinline void bfmeSet1058J(int a, bool on)
+	{
+		union { void (*symbol)(); void (BfmeJ1058::*member)(int, bool); } call;
+		call.symbol = &__identifier("?gainLevel@ExperienceLevelSystem@@QAEXPAVObject@@_N@Z");
+		(this->*call.member)(a, on);
+	}
 };
 
 // Retail 0x012F0888: use the existing data owner; retain the local pointee view.

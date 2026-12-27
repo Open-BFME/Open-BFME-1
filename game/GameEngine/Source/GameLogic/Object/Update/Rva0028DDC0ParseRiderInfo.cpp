@@ -39,7 +39,12 @@ private:
     const char *m_message;
 };
 
-int bfmeLookup_001c62b0(void *name);
+extern "C" void __identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z")() throw(...);
+static __forceinline int bfmeLookup_001c62b0(void *name)
+{
+    typedef int (__cdecl *Function)(void *);
+    return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(name);
+}
 
 // 320-bit model-condition mask, cleared wholesale on construction.
 class BfmeConditionFlags

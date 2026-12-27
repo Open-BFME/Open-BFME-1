@@ -23,7 +23,7 @@
 
 // Retail calls ILT 0x0000E4D0 -> hashtable::resize at 0x00430F10.
 // The target receives this in ECX and one unsigned stack argument (RET4).
-extern "C" void __cdecl __identifier("?j_0000e4d0@@YAXXZ")();
+extern "C" void __cdecl __identifier("?resize@?$hashtable@URva00430F10Value@@IU?$hash@I@_STL@@URva00430F10ExtractKey@@U?$equal_to@I@3@V?$allocator@URva00430F10Value@@@3@@_STL@@QAEXI@Z")();
 
 namespace _STL
 {
@@ -142,7 +142,7 @@ Value &hashtable<Value, Key, HashFcn, ExtractKey, EqualKey, Alloc>::_M_insert(co
 		void (__cdecl *symbol)();
 		void (hashtable::*member)(size_type);
 	} grow;
-	grow.symbol = &__identifier("?j_0000e4d0@@YAXXZ");
+	grow.symbol = &__identifier("?resize@?$hashtable@URva00430F10Value@@IU?$hash@I@_STL@@URva00430F10ExtractKey@@U?$equal_to@I@3@V?$allocator@URva00430F10Value@@@3@@_STL@@QAEXI@Z");
 	(this->*grow.member)(_M_num_elements + 1);
 
 	size_type n = _M_bkt_num(obj);

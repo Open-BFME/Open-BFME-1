@@ -13,7 +13,6 @@ extern void j_000022bb( void );
 // Overridable::getFinalOverride) at both sites, and symbols.csv already pins this
 // spelling to that ILT.  Bind the declared name to the thunk, the way the other
 // units that reach this walk do.
-#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BFMELocomotorOverride@@QAEPAV1@XZ=?j_000022bb@@YAXXZ")
 
 #include "../../../../../Include/Common/Enums/PathfindLayerEnum.h"
 
@@ -58,10 +57,16 @@ private:
 	char m_tailPad[0x24 - 0x10];
 };
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 class BFMELocomotorOverride
 {
 public:
-	BFMELocomotorOverride *friend_getFinalOverride();
+	__forceinline BFMELocomotorOverride *friend_getFinalOverride()
+	{
+		union { void (*symbol)(); BFMELocomotorOverride * (BFMELocomotorOverride::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 
 	Real getWanderWidthFactor() const
 	{

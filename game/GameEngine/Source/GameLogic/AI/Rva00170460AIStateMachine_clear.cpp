@@ -26,7 +26,7 @@ public:
 };
 
 extern GameLogic *TheGameLogic;
-extern void j_0003d613();
+extern "C" void __cdecl __identifier("?bfmeClear@Gen_0028EFD0@@QAEXXZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
 class State
@@ -48,7 +48,7 @@ class Rva00170460GoalHelper
 	unsigned char m_unreconstructed_000[0x1];
 };
 
-extern void j_00027b42();
+extern "C" void __cdecl __identifier("?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
 class StateMachine
@@ -80,7 +80,7 @@ void Rva00170460AIStateMachine::clear()
 		m_temporaryState->onExit(EXIT_RESET);
 		Object *goalObject = TheGameLogic->findObjectByID(m_goalObjectID);
 		typedef void (Rva00170460GoalHelper::*Fn)(const Object *);
-		union { void (*fn)(); Fn call; } u = { j_00027b42 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z") };
 		((Rva00170460GoalHelper *)this->*u.call)(goalObject);
 		((StateMachine *)this)->setGoalPosition(&m_goalPosition);
 		m_goalObjectID = 0;
@@ -89,7 +89,7 @@ void Rva00170460AIStateMachine::clear()
 		Object *owner = m_owner;
 		if (owner && owner->m_tail)
 		{
-			((Rva00170460Tail)j_0003d613)(owner->m_tail);
+			((Rva00170460Tail)__identifier("?bfmeClear@Gen_0028EFD0@@QAEXXZ"))(owner->m_tail);
 		}
 	}
 }

@@ -83,7 +83,6 @@ int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 //   call at 0x00028560, the rowed 5-byte thunk ?j_00028560 onto 0x00537E80
 //   (?findTemplate@BfmeThingFactory@@..., the same 1-argument query).
 #pragma comment(linker, "/alternatename:?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z=?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HHHHH@Z")
-#pragma comment(linker, "/alternatename:?findTemplate@ThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z=?j_00028560@@YAXXZ")
 
 class Player;
 class Team;
@@ -97,10 +96,16 @@ public:
 	UnsignedInt m_bits[(N + 31) / 32];
 };
 
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
 class ThingFactory
 {
 public:
-	const ThingTemplate *findTemplate(const AsciiString &name);
+	__forceinline const ThingTemplate *findTemplate(const AsciiString &name)
+	{
+		union { void (*symbol)(); const ThingTemplate * (ThingFactory::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+		return (this->*call.member)(name);
+	}
 	Object *newObject(const ThingTemplate *tmplate, Team *team,
 		const BitFlags<86> &statusBits, UnsignedInt id);
 };

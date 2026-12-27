@@ -70,29 +70,53 @@ public:
   return p;
  }
 };
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
 class TerrainLogic {
 public:
  virtual void slot0(); virtual void slot1(); virtual void slot2();
  virtual void slot3(); virtual void slot4(); virtual void slot5(); virtual void slot6();
  virtual Real getLayerHeight(Real,Real,PathfindLayerEnum,Coord3D *,Bool) const;
- PathfindLayerEnum getLayerForDestination(Object *,const Coord3D *);
+ __forceinline PathfindLayerEnum getLayerForDestination(Object *a1, const Coord3D *a2)
+ {
+     union { void (*symbol)(); PathfindLayerEnum (TerrainLogic::*member)(Object *, const Coord3D *); } call;
+     call.symbol = &__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z");
+     return (this->*call.member)(a1, a2);
+ }
 };
 extern TerrainLogic *TheTerrainLogic;
 class Rva003F4F70 { public: Bool call(const ICoord2D *, Int, ICoord2D *, void *); };
 class Rva003F5340 { public: Bool call(const ICoord2D *, Int, void *); };
 class Rva003E11E0 { public: Int checkPathCost(Object *, const LocomotorSet &, const Coord3D *, const Coord3D *); };
+extern "C" void __identifier("?adjustCoordToCell@Pathfinder@@IAEXHH_NAAUCoord3D@@W4PathfindLayerEnum@@@Z")() throw(...);
+extern "C" void __identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z")() throw(...);
 class Pathfinder {
 public:
  Bool adjustDestination(Object *,const LocomotorSet &,Coord3D *,const Coord3D *);
- Bool worldToCell(const Coord3D *,ICoord2D *);
+ __forceinline Bool worldToCell(const Coord3D *a1, ICoord2D *a2)
+ {
+     union { void (*symbol)(); Bool (Pathfinder::*member)(const Coord3D *, ICoord2D *); } call;
+     call.symbol = &__identifier("?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z");
+     return (this->*call.member)(a1, a2);
+ }
 protected:
  void getRadiusAndCenter(const Object *,Int &,Bool &);
- void adjustCoordToCell(Int,Int,Bool,Coord3D &,PathfindLayerEnum);
+ __forceinline void adjustCoordToCell(Int a1, Int a2, Bool a3, Coord3D &a4, PathfindLayerEnum a5)
+ {
+     union { void (*symbol)(); void (Pathfinder::*member)(Int, Int, Bool, Coord3D &, PathfindLayerEnum); } call;
+     call.symbol = &__identifier("?adjustCoordToCell@Pathfinder@@IAEXHH_NAAUCoord3D@@W4PathfindLayerEnum@@@Z");
+     (this->*call.member)(a1, a2, a3, a4, a5);
+ }
  void tightenPath(Object *,const LocomotorSet &,Coord3D *,const Coord3D *);
 };
+extern "C" void __identifier("??0Rva003E6110Info@@QAE@PAVPathfinder@@PAVObject@@PAXPBUCoord3D@@3HH@Z")() throw(...);
 class Rva003E6110Info {
 public:
- Rva003E6110Info(Pathfinder *,Object *,void *,const Coord3D *,const Coord3D *,Int,Int);
+ __forceinline Rva003E6110Info(Pathfinder *a1, Object *a2, void *a3, const Coord3D *a4, const Coord3D *a5, Int a6, Int a7)
+ {
+     union { void (*symbol)(); void (Rva003E6110Info::*member)(Pathfinder *, Object *, void *, const Coord3D *, const Coord3D *, Int, Int); } call;
+     call.symbol = &__identifier("??0Rva003E6110Info@@QAE@PAVPathfinder@@PAVObject@@PAXPBUCoord3D@@3HH@Z");
+     (this->*call.member)(a1, a2, a3, a4, a5, a6, a7);
+ }
  Pathfinder *volatile m_pathfinder;
  Object *volatile m_obj;
  void *volatile m_arg3;
@@ -287,7 +311,3 @@ Bool Pathfinder::adjustDestination(Object *obj,const LocomotorSet &locomotorSet,
 #pragma comment(linker, "/alternatename:?call@Rva003F5340@@QAE_NPBUICoord2D@@HPAX@Z=?j_00011027@@YAXXZ")
 #pragma comment(linker, "/alternatename:?checkPathCost@Rva003E11E0@@QAEHPAVObject@@ABVLocomotorSet@@PBVCoord3D@@2@Z=?j_00038f19@@YAXXZ")
 #pragma comment(linker, "/alternatename:?tightenPath@Pathfinder@@IAEXPAVObject@@ABVLocomotorSet@@PAVCoord3D@@PBV4@@Z=?j_0000874c@@YAXXZ")
-#pragma comment(linker, "/alternatename:?adjustCoordToCell@Pathfinder@@IAEXHH_NAAVCoord3D@@W4PathfindLayerEnum@@@Z=?j_000411d2@@YAXXZ")
-#pragma comment(linker, "/alternatename:??0Rva003E6110Info@@QAE@PAVPathfinder@@PAVObject@@PAXPBVCoord3D@@3HH@Z=?j_000136bf@@YAXXZ")
-#pragma comment(linker, "/alternatename:?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBVCoord3D@@@Z=?j_0001c675@@YAXXZ")
-#pragma comment(linker, "/alternatename:?worldToCell@Pathfinder@@QAE_NPBVCoord3D@@PAUICoord2D@@@Z=?j_000171e8@@YAXXZ")
