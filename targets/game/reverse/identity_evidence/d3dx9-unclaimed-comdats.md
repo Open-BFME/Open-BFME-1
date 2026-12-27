@@ -147,3 +147,26 @@ Source: `game/Libraries/Source/D3DX9/D3DXShaderLeaves.cpp`. 0x00A452E6 loads `s_
 | 0x00A99E77 | 3 | loadutil.obj | 104 | `??0SLoadVertex@@QAE@XZ` |
 | 0x00A99F7B | 3 | loadutil.obj | 108 | `??0SCorner@@QAE@XZ` |
 | 0x00AB713B | 5 | cshaderprogram.obj | 185 | `?EmitSrcSwizzle@CShaderProgram@D3DXShader@@IAEJK@Z` |
+
+## Texture leaves and empty math constructors
+
+Source: `game/Libraries/Source/D3DX9/D3DXTextureLeaves.cpp`. The four `MathType` constructors keep opaque names: more identical sections fit
+those positions than there are bodies, so the listed symbol is one candidate,
+not a claim.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x009F9FFB | 3 | d3dxmath.obj | 85 | `??0D3DXVECTOR2@@QAE@XZ` |
+| 0x009FA011 | 3 | d3dxmath.obj | 85 | `??0D3DXVECTOR2@@QAE@XZ` |
+| 0x009FA014 | 3 | d3dxmath.obj | 87 | `??0D3DXVECTOR3@@QAE@XZ` |
+| 0x009FF5F6 | 3 | d3dx9tex.obj | 24 | `??0D3DXVECTOR3@@QAE@XZ` |
+| 0x00A28E06 | 3 | cimage.obj | 33 | `?d3dx_jpeg_ignore_message@D3DXTex@@YGXPAUjpeg_common_struct@D3DX@@@Z` |
+| 0x00A28E26 | 3 | cimage.obj | 37 | `?d3dx_jpeg_init_source@D3DXTex@@YGXPAUjpeg_decompress_struct@D3DX@@@Z` |
+| 0x00A28E54 | 3 | cimage.obj | 43 | `?d3dx_jpeg_term_source@D3DXTex@@YGXPAUjpeg_decompress_struct@D3DX@@@Z` |
+| 0x00A29B5E | 1 | cimage.obj | 65 | `?d3dx_png_read_warning_fn@D3DXTex@@YAXPAUpng_struct_def@D3DX@@PBD@Z` |
+| 0x00A29B6B | 1 | cimage.obj | 69 | `?d3dx_png_write_warning_fn@D3DXTex@@YAXPAUpng_struct_def@D3DX@@PBD@Z` |
+| 0x00A29B8F | 1 | cimage.obj | 73 | `?flush_png_data@D3DXTex@@YAXPAUpng_struct_def@D3DX@@@Z` |
+| 0x00A2C01D | 9 | cblt.obj | 14 | `??1TF_Row@D3DXTex@@QAE@XZ` |
+| 0x00A2C42B | 6 | cblt.obj | 25 | `?BltBox2D_R8G8B8@CBlt@D3DXTex@@IAEJXZ` |
+| 0x00A2D163 | 6 | cblt.obj | 63 | `?BltBox2D_A8P8@CBlt@D3DXTex@@IAEJXZ` |
+| 0x00A2D169 | 6 | cblt.obj | 65 | `?BltBox2D_P8@CBlt@D3DXTex@@IAEJXZ` |
