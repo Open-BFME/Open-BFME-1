@@ -2677,3 +2677,6 @@ _bfmeVft1028A,0x0111A174,va,12,.rdata,game/GameEngine/Source/Common/BfmeConv1028
 ?mem_array@@3PAY0BE@KA,0x013563A0,va,160,.data,game/Libraries/Source/Benchmark/AllocateMemory.cpp,matched,targets/game/reverse/identity_evidence/012f0238-undefined-storage-cells.md,claude-opus-5-6
 ?TheEmptyString@AsciiString@@2V1@A,0x01336E50,va,4,.data,game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp,matched,targets/game/reverse/identity_evidence/01336e50-ascii-empty-string.md,claude-opus-5-6
 ?ShaderDirty@ShaderClass@@1_NA,0x012D6DFC,va,1,.data,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,targets/game/reverse/identity_evidence/012d6dfc-shader-dirty.md,claude-opus-5-6
+?TheSubsystemLegend@@3PAVSubsystemLegend@@A,0x0134C6C4,va,4,.data,game/GameEngine/Source/Common/System/SubsystemLegend.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-callees.md,claude-opus-5-6
+?g_Va012ED51C@@3IA,0x012ED51C,va,4,.data,game/GameEngine/Source/Common/GameEngine_execute.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-callees.md,claude-opus-5-6
+?g_Va012ED270@@3PADA,0x012ED270,va,616,.data,game/Main/WinMain.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-callees.md,claude-opus-5-6

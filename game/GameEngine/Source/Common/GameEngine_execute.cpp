@@ -207,7 +207,7 @@ int BfmeSavedClientFrame = 0;
 extern "C" UnsignedInt __identifier("?g_Va012ED510@@3HA");
 extern "C" UnsignedInt __identifier("?g_Va012ED514@@3HA");
 extern UnsignedInt g_Va012ED518;
-extern UnsignedInt g_Va012ED51C;
+UnsignedInt g_Va012ED51C = 0;	// first frame time; execute() is the only writer
 extern bool g_deepCRC;
 extern bool g_liteCRC;
 

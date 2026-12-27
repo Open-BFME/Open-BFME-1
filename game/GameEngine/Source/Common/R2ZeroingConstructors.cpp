@@ -33,7 +33,8 @@
 // from an address.  Members that share a layout are still separate rows at
 // separate addresses and are instantiated separately.
 
-extern int R2Data01075520;
+extern "C" int __identifier("??_7Rva000659E0MultiTailDtor@@6B@");
+#define R2Data01075520 __identifier("??_7Rva000659E0MultiTailDtor@@6B@")
 extern int R2Data01083CFC;
 extern "C" int __identifier("??_7DamageInfoOutput@@6B@");
 #define R2Data01085DBC __identifier("??_7DamageInfoOutput@@6B@")

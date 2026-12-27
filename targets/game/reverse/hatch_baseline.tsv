@@ -75,7 +75,8 @@ address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8B0	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01307200	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01340574	2
-address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2	allow=42858e2a876c76327304f7ea8949164eb1aa181d
+address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2
+address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED51C	2	allow=58ead072bf1e6b95e9aa3a1dbecce45fd652cd2b
 address_global	game/GameEngine/Source/Common/GameLODManagerGetAudioLODIndex.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngine/Source/Common/Gen009D9990.cpp	g_bfmeRva01144500LabelFormat	2
 address_global	game/GameEngine/Source/Common/Gen009D9990.cpp	g_bfmeRva01144508HexFormat	5
@@ -1149,6 +1150,7 @@ address_global	game/Libraries/Source/debug/debug_purecall.cpp	g_Rva00F36E5C	3
 address_global	game/Libraries/Source/ini/INILoadBFMERetail.cpp	g_Va0130CE54	3	allow=0612850084ead10436a3de134c6fb13ebad0294b
 address_global	game/Libraries/Source/memorypool/memorypool_allocator.cpp	g_bfmeRva0130EA10Owner	2
 address_global	game/Libraries/Source/memorypool/memorypool_tracker_allocate.cpp	g_Va01336CDC	2	allow=a7cb0b96b6652e3882e82d2d495c457d98530fb0
+address_global	game/Main/WinMain.cpp	g_Va012ED270	3	allow=6b1c7a72223bc7063ff43c3a5d9d240a0cd0e0e0
 alternatename	game/GameEngine/Source/Common/Audio/MiscAudioDeletingDestructor.cpp	??1MiscAudio@@UAE@XZ	1
 alternatename	game/GameEngine/Source/Common/Bfme/Rva003A6F40CopyRecord.cpp	_bfmeVftRva003B7190Record	1
 alternatename	game/GameEngine/Source/Common/BfmeAltAAV.cpp	??0LANAPI@@QAE@XZ	1
@@ -124744,7 +124746,6 @@ present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	execute@GameEngin
 present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	init@GameEngine@@	2
 present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	isMultiplayerSession@GameEngine@@UAE_NXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	reset@DeepCRCSanityCheck@@	1
-present_unmatched	game/GameEngine/Source/Common/GameEngine_execute.cpp	execute@GameEngine@@UAEXXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0DynamicGameLODInfo@@QAE@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0GameLODManager@@QAE@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0StaticGameLODInfo@@QAE@XZ	1

@@ -89,15 +89,15 @@ public:
 struct INIException { const char *mFailureMessage; };
 enum ErrorCode { ERROR_INVALID_D3D = 0xDEAD0007 };
 
-class Rva009D8630BlockWriter
+class Gen009D6DD0 { public: void bfmeClose(); };
+class Gen_009D83D0
 {
 public:
-	Rva009D8630BlockWriter();
-	virtual ~Rva009D8630BlockWriter();
-	void close();
+	Gen_009D83D0();
+	virtual ~Gen_009D83D0();
 	char m_04[0x3c];
 };
-class BFMECRCWriter : public Rva009D8630BlockWriter
+class BFMECRCWriter : public Gen_009D83D0
 {
 public:
 	BFMECRCWriter(bool full) : m_full(full), m_crc(0) {}
@@ -131,7 +131,7 @@ class TerrainRoadCollection { public: TerrainRoadCollection(); char m_data[0x10]
 class GlobalWeatherSystem { public: GlobalWeatherSystem(); char m_data[0x50]; };
 class SidesList { public: SidesList(); char m_data[0x9ec]; };
 class CaveSystem;
-class Rva003785E0Cave { public: Rva003785E0Cave(); char m_data[0x18]; };
+class Gen_00378650 { public: Gen_00378650(); char m_data[0x18]; };	// CaveSystem's constructor
 class PlayerTemplateStore { public: PlayerTemplateStore(); char m_data[0x14]; };
 class FXListStore { public: FXListStore(); char m_data[0x1c]; };
 class WeaponStore { public: WeaponStore(); char m_data[0x14]; };
@@ -596,7 +596,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheModuleFactory, "TheModuleFactory", createModuleFactory(), 0);
 		initSubsystem(TheMessageStream, "TheMessageStream", createMessageStream(), 0);
 		initSubsystem(TheSidesList, "TheSidesList", new SidesList, 0);
-		initSubsystem(TheCaveSystem, "TheCaveSystem", (CaveSystem *)new Rva003785E0Cave, 0);
+		initSubsystem(TheCaveSystem, "TheCaveSystem", (CaveSystem *)new Gen_00378650, 0);
 		initSubsystem(TheRankInfoStore, "TheRankInfoStore", new RankInfoStore, xfer);
 		initSubsystem(ThePlayerAITypeSet, "ThePlayerAITypeSet", (PlayerAITypeSet *)new Rva01075FC4Subsystem, 0);
 		initSubsystem(ThePlayerTemplateStore, "ThePlayerTemplateStore", new PlayerTemplateStore, xfer);
@@ -642,7 +642,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem(TheGameStateMap, "TheGameStateMap", new GameStateMap, 0);
 		initSubsystem(TheGameState, "TheGameState", new GameState, 0);
 		initSubsystem(TheGameResultsQueue, "TheGameResultsQueue", GameResultsInterface::_bfme_createNewGameResultsInterface(), 0);
-		xferCRC.close();
+		reinterpret_cast<Gen009D6DD0 *>(&xferCRC)->bfmeClose();
 		TheSubsystemList->m_xfer = 0;
 		TheGlobalData->m_iniCRC = xferCRC.m_crc;
 		TheSubsystemList->postProcessLoadAll();

@@ -87,11 +87,18 @@ typedef bool Bool;
 class Gen_00378650 : public SubsystemInterface, public Snapshot
 {
 public:
+	Gen_00378650(void);
 	virtual ~Gen_00378650(void);
 
 private:
 	BfmeVecMemberV m_bfmeVector;				// +0x0C
 };
+
+// GameEngine::init builds TheCaveSystem with this body.
+// ??0Gen_00378650@@QAE@XZ
+Gen_00378650::Gen_00378650(void)
+{
+}
 
 // ??1Gen_00378650@@UAE@XZ
 Gen_00378650::~Gen_00378650(void)

@@ -43,7 +43,9 @@ class GlobalData;
 extern GlobalData *TheWritableGlobalData;
 class Rva0006B610 { public: void apply(); };
 void bfmeBootBZ(void*,void*);
-extern char g_Va012ED270[];
+// Command-line copy that WinMain splits. Retail leaves 0x268 zero bytes before
+// the next referenced object, 0x012ED4D8.
+char g_Va012ED270[0x268];
 extern bool g_Va012ED23C;
 extern void *g_Va012ED24C;
 typedef bool WindowedFlag;

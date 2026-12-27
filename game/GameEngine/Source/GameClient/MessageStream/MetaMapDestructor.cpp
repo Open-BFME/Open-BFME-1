@@ -44,18 +44,25 @@ struct MetaMapRec
 class SubsystemInterface
 {
 public:
+	SubsystemInterface();
 	virtual ~SubsystemInterface();
 };
 
 class MetaMap : public SubsystemInterface
 {
 public:
+	MetaMap();
 	virtual ~MetaMap();
 
 private:
 	unsigned char m_unreconstructed04[ 8 - 4 ];
 	MetaMapRec *m_metaMaps;				// +0x08
 };
+
+// ??0MetaMap@@QAE@XZ
+MetaMap::MetaMap() : m_metaMaps(0)
+{
+}
 
 // ??1MetaMap@@UAE@XZ
 MetaMap::~MetaMap()

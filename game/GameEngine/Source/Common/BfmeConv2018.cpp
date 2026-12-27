@@ -25,7 +25,11 @@ LocalFileSystem *TheLocalFileSystem = 0;
 extern ArchiveFileSystem *TheArchiveFileSystem;
 extern char g_rva00061DE0;
 
-void bfmeInitFileSystemsEBB()
+// GameEngine::init calls this on the object createFileSystem returns; the body
+// uses nothing of it.
+class FileSystem { public: void init(); };
+
+void FileSystem::init()
 {
 	TheLocalFileSystem = new LocalFileSystem();
 	TheArchiveFileSystem = new ArchiveFileSystem();

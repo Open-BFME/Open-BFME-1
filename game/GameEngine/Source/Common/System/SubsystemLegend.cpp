@@ -97,6 +97,9 @@ Int SubsystemLegend::getEntryCount() const
 	return m_entries.size();
 }
 
+// The one legend, created by GameEngine::init. Retail VA 0x0134C6C4, zero.
+SubsystemLegend *TheSubsystemLegend = NULL;
+
 // ?findEntry@SubsystemLegend@@QAEPAUSubsystemLegendEntry@@VAsciiString@@@Z
 // The lookup the whole legend exists for: SubsystemInterface::loadIniFilesFromLegend
 // calls this with the subsystem's own name. It is also the only body in the TU
