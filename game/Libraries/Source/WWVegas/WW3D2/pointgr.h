@@ -215,12 +215,13 @@ protected:
 	// arrays, and the Shutdown function (which is called by WW3D::Shutdown()
 	// releases them.
 public:
-	static void				_Init(void);
-	static void				_Shutdown(void);
-
-private:
+	// The split vertex fill shares the public orientation tables.
 	static Vector3 _TriVertexLocationOrientationTable[256][3];
 	static Vector3 _QuadVertexLocationOrientationTable[256][4];
+
+private:
+	friend void Rva00917280Init(void);
+	friend void Rva00912CF0(void);
 	static Vector3 _ScreenspaceVertexLocationSizeTable[2][3];
 	static Vector2 *_TriVertexUVFrameTable[5];
 	static Vector2 *_QuadVertexUVFrameTable[5];

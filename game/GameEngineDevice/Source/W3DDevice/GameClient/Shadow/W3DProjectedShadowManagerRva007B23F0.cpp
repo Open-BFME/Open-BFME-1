@@ -406,13 +406,8 @@ extern int nShadowDecalPolysInBatch;
 // internal linkage (docs/shape_levers.md). The matched W3DProjectedShadow.cpp
 // owns the storage at VA 0x01306E20.
 static int nShadowDecalVertsInBatch;
-// The part of the terrain being drawn. No ledger row owns these four words yet,
-// so they keep address names; the aliases are Zero Hour's.
-extern int g_Va01306DF4, g_Va01306DF8, g_Va01306DFC, g_Va01306E00;
-#define drawEdgeX g_Va01306DF4
-#define drawEdgeY g_Va01306DF8
-#define drawStartX g_Va01306DFC
-#define drawStartY g_Va01306E00
+// Bounds shared with the single-decal path in W3DProjectedShadow.cpp.
+extern int drawEdgeX, drawEdgeY, drawStartX, drawStartY;
 
 #define SHADOW_DECAL_VERTEX_SIZE 32768
 #define SHADOW_DECAL_INDEX_SIZE 65536

@@ -9,12 +9,13 @@ class DynamicIBAccessClass{public:class WriteLockClass{DynamicIBAccessClass*acce
 struct Vertex{float x,y,z,rhw;unsigned color;float u0,v0,u1,v1,u2,v2,u3,v3;};
 class BoxDynamicVBAccessClass{public:class WriteLockClass{BoxDynamicVBAccessClass*access;public:Vertex*vertices;WriteLockClass(BoxDynamicVBAccessClass*);~WriteLockClass();};};
 struct GridGlobals{char pad[0x54];float scale;};GridGlobals*GridScaleRva007D95B0();
-extern float GridFrameScale;static float Grid95Phase0,Grid95Phase1;
+extern float BfmeCameraGlobal12BB214;
+static float Grid95Phase0,Grid95Phase1;
 static float Grid95Wave0Amplitude=0.2f,Grid95Wave0Frequency=12.566370964f,Grid95Wave0Phase=2.0f;
 static float Grid95Wave1Amplitude=0.5f,Grid95Wave1Frequency=12.566370964f,Grid95Wave1Phase=2.0f;
 class ScreenGridRva007D95B0{char pad[0x20];float scrollX,scrollY,spread;public:void update(DynamicIBAccessClass*,int,BoxDynamicVBAccessClass*,int,int,int,float,float,float,float,Coord2D*);};
 void ScreenGridRva007D95B0::update(DynamicIBAccessClass*ib,int a,BoxDynamicVBAccessClass*vb,int b,int columns,int rows,float left,float top,float width,float height,Coord2D*dims){
- ++columns;++rows;float scale=GridFrameScale*0.0125f;
+ ++columns;++rows;float scale=BfmeCameraGlobal12BB214*0.0125f;
  if(scale>6.0f)scale=6.0f;else if(scale<0.6f)scale=0.6f;
  float amplitude=scale*GridScaleRva007D95B0()->scale;
  {

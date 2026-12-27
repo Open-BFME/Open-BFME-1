@@ -101,11 +101,11 @@ extern int nShadowStartBatchIndex;
 extern int SHADOW_VERTEX_SIZE;
 extern int SHADOW_INDEX_SIZE;
 
-//Bounding rectangle around rendered portion of terrain.
-static Int drawEdgeX=0;
-static Int drawEdgeY=0;
-static Int drawStartX=0;
-static Int drawStartY=0;
+// Terrain bounds shared by the single and paired decal projection paths.
+Int drawEdgeX = 0;
+Int drawEdgeY = 0;
+Int drawStartX = 0;
+Int drawStartY = 0;
 
 //Global streaming vertex buffer with x,y,z,u,v type.
 struct SHADOW_DECAL_VERTEX	//vertex structure passed to D3D

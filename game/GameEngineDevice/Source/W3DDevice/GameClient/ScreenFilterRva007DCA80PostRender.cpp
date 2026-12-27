@@ -126,7 +126,7 @@ struct GlobalData
 extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
 #define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
-extern Real GridFrameScale;
+extern Real BfmeCameraGlobal12BB214;
 extern Real g_Va013073B8;	// phase of the glow pulse, 0 to 13
 extern bool g_Va012BC2C3;	// additive blending instead of alpha blending
 
@@ -197,7 +197,7 @@ bool Rva007DCA80::postRender(FilterModes mode, Coord2D &unused, bool &extra,
 		return false;
 	// Glow width for each step of the pulse, for an 80-unit frame scale.
 	int frameCounts[13] = { 15, 16, 15, 17, 18, 17, 20, 21, 19, 20, 17, 18, 16 };
-	Real frameScale = 80.0f / GridFrameScale;
+	Real frameScale = 80.0f / BfmeCameraGlobal12BB214;
 
 	Real frame = g_Va013073B8 + 0.6f;
 	g_Va013073B8 = frame;

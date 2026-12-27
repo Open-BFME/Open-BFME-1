@@ -51,7 +51,7 @@ struct GridGlobals {
  float m_4C, m_50, scale; int count, count1;
 };
 GridGlobals *GridScaleRva007D95B0();
-extern float GridFrameScale;
+extern float BfmeCameraGlobal12BB214;
 class BoxDynamicVBAccessClass {
  void *m_bfmeSlot;
  unsigned m_bfmeType,m_bfmeFVF,m_bfmeStart;
@@ -133,7 +133,7 @@ bool Rva007DB820::postRender(FilterModes mode,Coord2D &scrollDelta,bool &doExtra
 	scrollY += filterSettings()->m_4C * 0.03f;
 	scrollX -= filterSettings()->m_4C * 0.0225f;
 	spread += filterSettings()->m_50 * 0.005;
-	float scale = GridFrameScale * 0.0125f;
+	float scale = BfmeCameraGlobal12BB214 * 0.0125f;
 	if (scale > 6.0f) scale = 6.0f;
 	else if (scale < 0.6f) scale = 0.6f;
 	float amplitude = filterSettings()->scale * scale;

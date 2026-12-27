@@ -181,7 +181,7 @@ struct GridGlobals
 GridGlobals *GridScaleRva007D4AF0();
 void bfmeHighlightApply(unsigned int, void *, unsigned int, Texture *, IDirect3DSurface8 *, Texture *,
                         IDirect3DSurface8 *);
-extern Real GridFrameScale;
+extern Real BfmeCameraGlobal12BB214;
 // Only read here. They are file statics: retail reads the first one before the
 // store through doExtraRender.
 static Bool g_Va01307281; // glow enabled
@@ -247,7 +247,7 @@ Bool Rva007D6B70::postRender(FilterModes mode, Coord2D &scrollDelta, Bool &doExt
 	m_scrollY += GridScaleRva007D4AF0()->m_4C * 0.03f;
 	m_scrollX -= GridScaleRva007D4AF0()->m_4C * 0.0225f;
 	m_spread += GridScaleRva007D4AF0()->m_50 * 0.005;
-	Real scale = GridFrameScale * 0.0125f;
+	Real scale = BfmeCameraGlobal12BB214 * 0.0125f;
 	if (scale > 6.0f)
 		scale = 6.0f;
 	else if (scale < 0.6f)
