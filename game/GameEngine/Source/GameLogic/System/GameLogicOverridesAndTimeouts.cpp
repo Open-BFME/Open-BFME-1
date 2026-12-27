@@ -18,7 +18,8 @@
 
 class CommandButton;
 
-extern const char g_NAMEKEY_empty_string;
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB");
+#define g_NAMEKEY_empty_string __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 struct BfmeAsciiStringBuffer
 {

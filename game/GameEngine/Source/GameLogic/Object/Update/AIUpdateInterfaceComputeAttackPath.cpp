@@ -253,8 +253,10 @@ extern AI *TheAI;
 extern TerrainLogic *TheTerrainLogic;
 extern GlobalData *TheWritableGlobalData;
 extern GameLogic *TheGameLogic;
-extern unsigned char g_012F0239;
-extern void *g_012ED4FC;
+extern "C" unsigned char __identifier("?Glo012F0239@@3_NA");
+#define g_012F0239 __identifier("?Glo012F0239@@3_NA")
+extern "C" void *__identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A");
+#define g_012ED4FC __identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A")
 void Gen0003A17A(void *file, const char *message);
 
 class State

@@ -37,7 +37,8 @@ public:
 };
 
 extern WindowLayout *theLayout;
-extern GameWindow *theWindow;
+extern "C" GameWindow *__identifier("?g_bfmeGlobLF@@3PAVBfmeGlobLF@@A");
+#define theWindow __identifier("?g_bfmeGlobLF@@3PAVBfmeGlobLF@@A")
 extern InGameUI *TheInGameUI;
 extern AnimateWindowManager *theAnimateWindowManager;
 

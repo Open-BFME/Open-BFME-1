@@ -6,7 +6,6 @@
 // VA 0x01337830 (one pointer) and VA 0x013377D8 (one pointer) are defined under
 // other types in Rva00F37830SizedDeallocation.cpp and as g_bfmeHolderBU.
 #pragma comment(linker, "/alternatename:?TheBfmeBufferFree@@3P6AXPAXH@ZA=?TheBfmeFree@@3P6AXPAXI@ZA")
-#pragma comment(linker, "/alternatename:?Rva008A5380Holder@@3PADA=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
 extern void (*TheBfmeBufferFree)(void *, int);
 
 class EAStringC
@@ -113,7 +112,8 @@ struct Pool008BDE60
 	char m_pad014[0x126c - 0x14];
 	Node008BDE60 *m_126c;
 };
-extern char *Rva008A5380Holder;
+extern "C" char *__identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A");
+#define Rva008A5380Holder __identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
 #define POOL ((Pool008BDE60 *)Rva008A5380Holder)
 
 class BfmeThingBE

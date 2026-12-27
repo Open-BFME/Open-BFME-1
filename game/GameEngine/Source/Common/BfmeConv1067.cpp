@@ -16,7 +16,8 @@ public:
 class WindowManager;
 
 extern WindowManager *g_rva012F19E8WindowManager;
-extern BfmeX1067 *g_bfmeV1067;
+extern "C" BfmeX1067 *__identifier("?g_aptLivingWorldWindowIndex@@3PAXA");
+#define g_bfmeV1067 __identifier("?g_aptLivingWorldWindowIndex@@3PAXA")
 
 // The global at 0x012B7D80 is EA's `int g_aptPalantirWindow` (defined once in
 // game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptPalantir.cpp). This
@@ -25,7 +26,8 @@ extern BfmeX1067 *g_bfmeV1067;
 // different global (0x012F49A8) and keeps its own name.
 extern int g_aptPalantirWindow;
 extern char g_bfmeFmtD1067[];
-extern char g_bfmeLit1067[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeLit1067 __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 extern "C" __declspec(dllimport) int __cdecl _snprintf(char *b, unsigned int n, char *f, int a);
 BfmeX1067 *__cdecl bfmeMk1067(BfmeX1067 *a, BfmeX1067 *b);

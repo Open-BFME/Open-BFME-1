@@ -176,7 +176,8 @@ public:
 };
 
 extern PartitionManager *ThePartitionManager;
-extern Real g_bfmeDefaultBR;
+extern "C" Real __identifier("?g_rva01075350@@3MB");
+#define g_bfmeDefaultBR __identifier("?g_rva01075350@@3MB")
 
 class BfmeThingEQW;
 class BfmeHostEQW

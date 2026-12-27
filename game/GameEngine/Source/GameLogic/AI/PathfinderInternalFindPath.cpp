@@ -47,7 +47,8 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 static unsigned g_rva012F1060;
-extern PathfindCellInfo *g_bfmePathfindFreeList;
+extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
+#define g_bfmePathfindFreeList __identifier("?g_rva012F1094@@3PAXA")
 
 #define TRACE(msg) if (Glo012F0239 && TheCRCParameterCheck) bfmeRetailCritterDesyncLog(TheCRCParameterCheck, "CritterDesync:    Pathfinder::InternalFindPath() " msg)
 

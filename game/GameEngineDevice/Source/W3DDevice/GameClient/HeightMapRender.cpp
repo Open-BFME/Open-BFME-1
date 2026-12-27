@@ -298,7 +298,8 @@ public:
 extern struct GlobalData *TheWritableGlobalData;
 extern bool g_Va012F800C;
 extern bool HighlightRendering;
-extern bool Rva012F08A0;
+extern "C" bool __identifier("?g_aiTargetDispatchSuppressed@@3_NA");
+#define Rva012F08A0 __identifier("?g_aiTargetDispatchSuppressed@@3_NA")
 extern CloudEffectSystem *TheCloudEffectSystem;
 extern RetailGlobalWeatherSystem *TheGlobalWeatherSystem;
 extern GameLODManager *TheGameLODManager;

@@ -1870,7 +1870,8 @@ void AIMoveAndTightenState::loadPostProcess( void )
 // m_goalPosition sit four bytes earlier than the header would place them. These
 // are views rather than a header edit, because 157 rows in this file compile
 // against the shared declarations.
-extern unsigned char g_012F0239;
+extern "C" unsigned char __identifier("?Glo012F0239@@3_NA");
+#define g_012F0239 __identifier("?Glo012F0239@@3_NA")
 
 extern void j_0003a17a(void);
 typedef void (__cdecl *BfmeCritterDesyncLog)(void *, const char *);

@@ -27,7 +27,8 @@ public:
 };
 
 extern "C" NameKeyGenerator *g_theNameKeyGenerator;
-extern "C" const char *g_theVeterancyNames[];
+extern "C" const char *__identifier("?TheVeterancyNames@@3PAPBDA")[];
+#define g_theVeterancyNames __identifier("?TheVeterancyNames@@3PAPBDA")
 
 namespace _STL
 {

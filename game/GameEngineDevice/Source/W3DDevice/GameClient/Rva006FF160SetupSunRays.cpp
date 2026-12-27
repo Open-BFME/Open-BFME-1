@@ -32,7 +32,8 @@ struct Coord3D
 	float z;
 };
 
-extern char Rva006A16B0Empty[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 class Rva006FF160Name
 {
@@ -76,7 +77,8 @@ public:
 	Rva006FF160Settings m_settings;			// +0x0C
 };
 
-extern BfmeGameCW *g_bfmeGameCW;
+extern "C" BfmeGameCW *__identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A");
+#define g_bfmeGameCW __identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
 
 struct Rva006C9270GlobalData
 {
@@ -431,5 +433,4 @@ void Rva00700030::rva006ff160()
 }
 
 // The two singletons under the types this file views them with.
-#pragma comment(linker, "/alternatename:?g_bfmeGameCW@@3PAVBfmeGameCW@@A=?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
 #pragma comment(linker, "/alternatename:?TheWritableGlobalData@@3PAURva006C9270GlobalData@@A=?TheWritableGlobalData@@3PAVGlobalData@@A")

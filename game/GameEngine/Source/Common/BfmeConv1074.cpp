@@ -33,7 +33,8 @@ class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
 
 extern int g_guiFxWindowHandle;
-extern BfmeX1074 *g_bfmeV1074;
+extern "C" BfmeX1074 *__identifier("?g_aptLivingWorldWindowIndex@@3PAXA");
+#define g_bfmeV1074 __identifier("?g_aptLivingWorldWindowIndex@@3PAXA")
 extern char g_bfmeFmtD1074[];
 
 BfmeX1074 *__cdecl bfmeMk1074(BfmeX1074 *a, BfmeX1074 *b);

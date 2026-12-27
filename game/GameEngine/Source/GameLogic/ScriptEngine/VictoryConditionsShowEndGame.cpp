@@ -57,7 +57,8 @@ private:
 };
 
 extern GameTextInterface *TheGameText;
-extern WindowManager *g_theWindowManager;
+extern "C" WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
+#define g_theWindowManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern Display *TheDisplay;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 

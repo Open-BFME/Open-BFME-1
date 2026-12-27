@@ -4,7 +4,8 @@
 
 
 Int g_Va0133F408 = 0;
-extern const Real g_bfmeK1253;
+extern "C" const Real __identifier("?g_rva0107533C@@3MB");
+#define g_bfmeK1253 __identifier("?g_rva0107533C@@3MB")
 extern const Real g_bfmeK1266B = 4.0f;
 extern const Real g_rva003D2B80NegHalf = -0.5f;
 extern "C" Real __cdecl cosf(Real angle);

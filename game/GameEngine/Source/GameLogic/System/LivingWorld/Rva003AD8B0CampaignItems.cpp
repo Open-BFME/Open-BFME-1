@@ -52,7 +52,8 @@ public:
 	void rva003B4250(const AsciiString &key, const AsciiString &b, const AsciiString &c);
 };
 
-extern Glo012F1028Type *Glo012F1028;
+extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 extern BfmeLivingWorldCampaignManager *TheLivingWorldCampaignManager;
 
 class Glo012F1024Item

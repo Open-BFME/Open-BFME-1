@@ -5,10 +5,14 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *p);
 extern "C" __declspec(dllimport) void __stdcall ReleaseMutex(void *h);
 extern "C" int __cdecl bfmeTid1179(void);
 
-extern "C" volatile int g_bfmeOwner1179;
-extern "C" volatile int g_bfmeCount1179;
-extern "C" char g_bfmeCs1179[];
-extern "C" void *volatile g_bfmeEv1179;
+extern "C" volatile int __identifier("?g_bfmeOwnerVHM@@3HC");
+#define g_bfmeOwner1179 __identifier("?g_bfmeOwnerVHM@@3HC")
+extern "C" volatile int __identifier("?g_bfmeDepthVHM@@3HC");
+#define g_bfmeCount1179 __identifier("?g_bfmeDepthVHM@@3HC")
+extern "C" char __identifier("?g_bfmeCsVHM@@3UBfmeCsVHM@@A")[];
+#define g_bfmeCs1179 __identifier("?g_bfmeCsVHM@@3UBfmeCsVHM@@A")
+extern "C" void *volatile __identifier("?g_bfmeEventVHM@@3PAXA");
+#define g_bfmeEv1179 __identifier("?g_bfmeEventVHM@@3PAXA")
 
 char bfmeUnlock1179(void)
 {

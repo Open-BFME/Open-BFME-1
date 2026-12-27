@@ -64,7 +64,8 @@ public:
 	void m0003CAD3( int value );
 };
 
-extern Q1Receiver012F4820 *g_q1Receiver012F4820;
+extern "C" Q1Receiver012F4820 *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");
+#define g_q1Receiver012F4820 __identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A")
 
 #define Q1_GLOBAL_GUARDED_FORWARD( NAME, GLOBAL, METHOD )                 \
 	void NAME( int value );                                               \

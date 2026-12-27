@@ -176,7 +176,8 @@ public:
 	unsigned char m_pad24[0x28 - 0x24];
 	PathfindCell *m_cell;					// +0x28
 };
-extern PathfindCellInfo *g_bfmePathfindFreeList;
+extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
+#define g_bfmePathfindFreeList __identifier("?g_rva012F1094@@3PAXA")
 PathfindCellInfo *bfmeAcquirePathfindCellInfo( PathfindCellInfo **freeList,
 	PathfindCell *cell, const ICoord2D *pos );
 // Ledger names of the cell-list helpers (all __thiscall on the cell).

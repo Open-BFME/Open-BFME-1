@@ -194,9 +194,9 @@ public:
 
 extern TerrainLogic *TheTerrainLogic;
 
-extern Real g_bfmeDefaultBR;                    // 0.0f
+extern "C" Real __identifier("?g_rva01075350@@3MB");                    // 0.0f
+#define g_bfmeDefaultBR __identifier("?g_rva01075350@@3MB")
 // The shared read-only zero at 0x01075350, owned by BfmeAngleWrap0079D0.cpp.
-#pragma comment(linker, "/alternatename:?g_bfmeDefaultBR@@3MA=?g_rva01075350@@3MB")
 Real g_Va012B20E0 = 225.0f;                       // 225.0f, Zero Hour's CLOSE_ENOUGH_SQR
 
 // Object helpers that the ledger holds under address-derived owners.

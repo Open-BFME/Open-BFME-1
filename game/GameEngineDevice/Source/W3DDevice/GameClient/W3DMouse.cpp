@@ -229,7 +229,8 @@ public:
 	Open2ComHandle &operator=(const Open2ComHandle &other);
 };
 extern void j_00008030(void);
-extern char Rva006A16B0Empty[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *buffer, const char *format, ...);
 
 // Loop-body cell assignment, inlined: bump the source's count, release the

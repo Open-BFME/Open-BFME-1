@@ -25,7 +25,8 @@ struct BfmeStringPoolVKI
 	void (__cdecl *free)(void *);
 };
 
-extern BfmeStringPoolVKI *g_bfmeStringPool1284;
+extern "C" BfmeStringPoolVKI *__identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A");
+#define g_bfmeStringPool1284 __identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")
 extern const char g_Rva0107301CEmptyString[];
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)

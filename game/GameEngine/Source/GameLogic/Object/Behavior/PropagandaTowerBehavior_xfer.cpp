@@ -64,7 +64,8 @@ public:
 };
 extern void __declspec(noreturn) __stdcall _CxxThrowException(
 	void *object, void *throwInfo);
-extern int g_rva005c5100ThrowInfo;
+extern "C" int __identifier("?g_guardTargetTypeThrowInfo@@3HA");
+#define g_rva005c5100ThrowInfo __identifier("?g_guardTargetTypeThrowInfo@@3HA")
  class MidVirtualSlot90Receiver;
 Xfer & Rva0010C3C0(MidVirtualSlot90Receiver *receiver, void *context);
 

@@ -65,7 +65,8 @@ struct XferErrorStorage { char *text; int tag; };
 	_CxxThrowException(&xferErrorStorage, &g_guardTargetTypeThrowInfo); } while (0)
 extern void __declspec(noreturn) __stdcall _CxxThrowException(
 	void *object, void *throwInfo);
-extern int g_rva005c5100ThrowInfo;
+extern "C" int __identifier("?g_guardTargetTypeThrowInfo@@3HA");
+#define g_rva005c5100ThrowInfo __identifier("?g_guardTargetTypeThrowInfo@@3HA")
 
 class Snapshot
 {

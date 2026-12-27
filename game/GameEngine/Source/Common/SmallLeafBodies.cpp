@@ -55,7 +55,8 @@ extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
 unsigned char g_Va012EF1DC = 0;		// retail 0x012EF1DC
 // Retail 0x012F13FC: use the existing data owner; retain the local pointee view.
 extern bool g_bfmeDirtyCU;
-extern unsigned char g_Va012F1B23;
+extern "C" unsigned char g_bfmeFlagZM;
+#define g_Va012F1B23 g_bfmeFlagZM
 unsigned char g_Va012F4125 = 0;		// retail 0x012F4125
 unsigned char g_Va012F4126 = 0;		// retail 0x012F4126
 extern unsigned char g_guiFxLoaded;
@@ -333,7 +334,8 @@ void Rva006E7050StoreFlag( unsigned char value )
 
 // mov eax,[esp+4] / mov eax,[<address>+eax*4] / ret -- a global dword array
 // indexed by the argument.
-extern int g_Va011098B0[];
+extern "C" int bfmeTabEAC[];
+#define g_Va011098B0 bfmeTabEAC
 extern int g_Va012B49FC[];
 extern int g_Va012BBD98[];
 extern int g_Va012F9C40[];

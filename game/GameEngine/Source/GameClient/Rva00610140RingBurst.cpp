@@ -78,9 +78,9 @@ class BfmeStateDF : public SlotRun<8>
 public:
 	virtual void screenToWorld( const ICoord2D *screen, Rva00610140Position *world ) = 0;
 };
-extern BfmeStateDF *g_bfmeStateDF;
+extern "C" BfmeStateDF *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
+#define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 // Retail 0x012F7048 is defined by LivingWorld.cpp under this name.
-#pragma comment(linker, "/alternatename:?g_bfmeStateDF@@3PAVBfmeStateDF@@A=?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 
 class AsciiString;
 

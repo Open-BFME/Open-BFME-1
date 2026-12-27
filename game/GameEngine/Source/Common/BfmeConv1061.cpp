@@ -63,7 +63,8 @@ public:
 
 class ObjectCreationListStore;
 extern ObjectCreationListStore *TheObjectCreationListStore;
-extern char g_bfmeLit1061[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeLit1061 __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 class BfmeB1061
 {

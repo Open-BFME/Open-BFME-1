@@ -1620,7 +1620,8 @@ private:
 	int m_fieldAt24;
 };
 
-extern void *TheBfmeQuickMatchScreenSlot;   // 0x012F4820
+extern "C" void *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");   // 0x012F4820
+#define TheBfmeQuickMatchScreenSlot __identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A")
 
 inline BfmeQuickMatchScreen::BfmeQuickMatchScreen( void *context )
 	: BfmeQuickMatchScreenBase( context )

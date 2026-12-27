@@ -141,7 +141,8 @@ struct Rva002DB5E0Info
 	UnsignedInt m_frame;
 };
 
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern GameLogic *TheGameLogic;
 extern ThingFactory *TheThingFactory;
 extern NameKeyGenerator *TheNameKeyGenerator;

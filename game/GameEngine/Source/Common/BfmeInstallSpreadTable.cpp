@@ -21,7 +21,8 @@ int g_bfmeTableJX;
 extern void *g_bfmeSlotABC;
 extern void *g_bfmeSlotB40;
 extern void *g_bfmeSlotB44;
-extern void *g_bfmeSlotB48;
+extern "C" void *__identifier("?g_bfmeToneReady@@3P6AXXZA");
+#define g_bfmeSlotB48 __identifier("?g_bfmeToneReady@@3P6AXXZA")
 extern void *g_bfmeSlotB4C;
 extern void *g_bfmeSlotB50;
 extern void *g_bfmeSlotB54;

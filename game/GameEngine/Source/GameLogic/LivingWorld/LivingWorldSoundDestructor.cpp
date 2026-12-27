@@ -92,7 +92,8 @@ public:
 	virtual void startAudio(int one, int two, int three);
 };
 
-extern Rva005A00B0AudioClient *TheAudioClientUpdate;
+extern "C" Rva005A00B0AudioClient *__identifier("?TheAudio@@3PAVAudioManager@@A");
+#define TheAudioClientUpdate __identifier("?TheAudio@@3PAVAudioManager@@A")
 
 class LivingWorldSound : public Snapshot
 {

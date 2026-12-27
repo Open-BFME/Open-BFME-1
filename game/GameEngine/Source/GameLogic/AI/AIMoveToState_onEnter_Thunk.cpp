@@ -156,7 +156,8 @@ extern bool Glo012F0239;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(void *, const char *, ...);
-extern const Real g_bfmeK1253;
+extern "C" const Real __identifier("?g_rva0107533C@@3MB");
+#define g_bfmeK1253 __identifier("?g_rva0107533C@@3MB")
 #define BFME_KINDOF_PROJECTILE 0x02000000u
 
 StateReturnType AIMoveToState::onEnter()

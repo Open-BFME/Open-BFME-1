@@ -357,7 +357,8 @@ extern unsigned char g_0133F500[0x40];
 // Retail owns each of these as a zero dword in .data; dir32_addresses.csv
 // records the name at the VA, and this unit is where they are read and written.
 extern void *g_013405CC;
-extern void *g_013405D0;
+extern "C" void *__identifier("?D3D8Lib@@3PAXA");
+#define g_013405D0 __identifier("?D3D8Lib@@3PAXA")
 unsigned g_01340598 = 0;		// retail 0x01340598
 unsigned g_0134059C = 0;		// retail 0x0134059C
 unsigned g_013405A0 = 0;		// retail 0x013405A0

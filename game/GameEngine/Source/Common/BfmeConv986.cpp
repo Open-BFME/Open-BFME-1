@@ -4,7 +4,8 @@ extern int *g_bfmeA986B;
 extern int *g_bfmeB986B;
 extern int ZoomCurrentFrame;
 extern char *g_bfmePtr986B;
-extern char g_bfmeTarget986B[];
+extern "C" char __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")[];
+#define g_bfmeTarget986B __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")
 
 int bfmeCheck986B(void);
 

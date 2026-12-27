@@ -10,7 +10,8 @@
 struct BfmeStringData3AF0 { unsigned short m_refCount, m_length, m_capacity, m_unknown06; };
 struct BfmeStringPool3AF0 { void *m_unknown00; void (__cdecl *free)(void *); };
 extern BfmeStringData3AF0 g_bfmeDefaultString1284;
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+extern "C" BfmeStringPool3AF0 *__identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A");
+#define g_bfmeStringPool1284 __identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")
 class BfmeStrVKI;
 class BfmeStrVKK { public: void bfmeTruncVKK(unsigned); };
 class Rva8CD130String {
@@ -115,8 +116,10 @@ struct BfmeRegistryKind1 {
         ++*pcount;
     }
 };
-extern "C" BfmeRegistryKind1 *g_bfmeRegistryVNF;
-extern Rva008A9B00 *g_rva008C3B60Free;
+extern "C" BfmeRegistryKind1 *__identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A");
+#define g_bfmeRegistryVNF __identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A")
+extern "C" Rva008A9B00 *__identifier("?g_rva01338478NodeHead@@3PAURva008C3B60Node@@A");
+#define g_rva008C3B60Free __identifier("?g_rva01338478NodeHead@@3PAURva008C3B60Node@@A")
 extern Rva8CD130Value *g_bfmeFallbackDB;
 class Rva008B2EA0Node { public: void append(void *); };
 

@@ -201,7 +201,8 @@ public:
 	virtual void slot64(); virtual void slot68();
 	virtual Debug *stream(int a, int b);
 };
-extern BfmeAwakenDebug *TheBfmeAwakenDebug;
+extern "C" BfmeAwakenDebug *__identifier("?g_Rva00F36E5C@@3PAXA");
+#define TheBfmeAwakenDebug __identifier("?g_Rva00F36E5C@@3PAXA")
 extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite(int kind);
 

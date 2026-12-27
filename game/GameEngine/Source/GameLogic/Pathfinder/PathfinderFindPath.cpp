@@ -23,7 +23,8 @@ extern CRCParameterCheck *TheCRCParameterCheck;
 extern bool Glo012F0239;			///< the desync trace is switched on
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const char *, ...);
 
-extern char Rva006A16B0Empty[];		///< the shared empty string
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];		///< the shared empty string
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 // The payload pointer is the only member; the characters start eight bytes in.
 class BfmeAsciiString

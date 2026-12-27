@@ -252,15 +252,19 @@ public:
 	virtual void drawCircle(const Coord3D *position, float radius, unsigned int color, int flags);
 };
 
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern TerrainLogic *TheTerrainLogic;
 extern View *ShaderTacticalView;
 extern PartitionManager *ThePartitionManager;
-extern PlayerList *Rva002EE330ThePlayers;
-extern Rva002EEDA0ShroudManager *Rva002EEDA0TheShroudManager;
+extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
+#define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
+extern "C" Rva002EEDA0ShroudManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define Rva002EEDA0TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
 extern EmotionSystem *TheEmotionSystem;
 extern GameLogic *TheGameLogic;
-extern BfmeThingFactory *Rva0020AA00TheRegistry;
+extern "C" BfmeThingFactory *__identifier("?TheThingFactory@@3PAVThingFactory@@A");
+#define Rva0020AA00TheRegistry __identifier("?TheThingFactory@@3PAVThingFactory@@A")
 
 float GetGameLogicRandomValueReal(float low, float high, char *file, int line);
 

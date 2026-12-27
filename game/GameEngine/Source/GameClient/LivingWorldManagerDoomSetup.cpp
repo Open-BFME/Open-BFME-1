@@ -169,7 +169,8 @@ public:
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern Gen_00609320 *g_bfmeStateDF;
+extern "C" Gen_00609320 *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
+#define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 
 class BfmeItemAM;
 
@@ -280,4 +281,3 @@ void BfmeLivingWorldManager::rva006164e0()
 }
 
 // Same address as the defined data row (dir32_addresses.csv).
-#pragma comment(linker, "/alternatename:?g_bfmeStateDF@@3PAVGen_00609320@@A=?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")

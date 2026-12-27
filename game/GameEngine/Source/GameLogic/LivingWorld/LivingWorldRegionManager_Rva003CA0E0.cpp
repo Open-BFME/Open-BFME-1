@@ -90,7 +90,8 @@ public:
 	AsciiString m_field30;
 };
 
-extern Glo012F1028Type *Glo012F1028;
+extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 class Rva003968A0
 {

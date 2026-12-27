@@ -10,13 +10,15 @@
 // restore it, which is what makes this a scoped override rather than a setter.
 // The old value goes through a one-byte local rather than staying in a register,
 // which is why the frame exists at all.
-extern char g_Rva012C391CFlag;
+extern "C" char g_Rva012C391CSeparator;
+#define g_Rva012C391CFlag g_Rva012C391CSeparator
 
 // 0x007EBCA0, the tag lookup both bodies at the end of this file feed; pinned
 // by address and still a dump.
 // A 256-byte case-folding table at 0x0112A210; the lookup below indexes it
 // with a byte read through movzx, so it is unsigned.
-extern const unsigned char g_Rva0112A210Lower[];
+extern "C" const unsigned char g_Rva0112A210Fold[];
+#define g_Rva0112A210Lower g_Rva0112A210Fold
 
 // Defined at the end of this file; the three wrappers above it all call it.
 char *Rva007EBCA0( const char *text, const char *tag );   // 0x007EBCA0

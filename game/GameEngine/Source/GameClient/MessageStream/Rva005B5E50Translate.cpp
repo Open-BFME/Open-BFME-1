@@ -469,7 +469,8 @@ extern class Display *TheDisplay;
 #define g_Rva005B5E50Display ((Rva005B5E50Display *)TheDisplay)
 extern class GameLogic *TheGameLogic;
 #define g_Rva005B5E50Logic ((Rva005B5E50Logic *)TheGameLogic)
-extern class GlobalData *TheGlobalData;
+extern "C" class GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 #define g_Rva005B5E50Global ((Rva005B5E50Global *)TheGlobalData)
 extern class Shell *TheShell;
 #define g_Rva005B5E50Shell ((Rva005B5E50Shell *)TheShell)

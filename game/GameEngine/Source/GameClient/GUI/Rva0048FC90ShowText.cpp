@@ -96,7 +96,8 @@ public:
 	virtual DisplayString *newDisplayString(void);         // +0x24
 	virtual void freeDisplayString(DisplayString *string); // +0x28
 };
-extern Rva0048EC80Manager *Rva0048EC80TheManager;
+extern "C" Rva0048EC80Manager *__identifier("?TheDisplayStringManager@@3PAVDisplayStringManager@@A");
+#define Rva0048EC80TheManager __identifier("?TheDisplayStringManager@@3PAVDisplayStringManager@@A")
 
 class Display
 {

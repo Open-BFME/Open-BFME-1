@@ -291,7 +291,8 @@ public:
 };
 
 class Gen00049FDA;
-extern Gen00049FDA *R2Ptr012F0FE0;
+extern "C" Gen00049FDA *__identifier("?TheGlobalWeatherSystem@@3PAURetailGlobalWeatherSystem@@A");
+#define R2Ptr012F0FE0 __identifier("?TheGlobalWeatherSystem@@3PAURetailGlobalWeatherSystem@@A")
 inline BfmeObjectReferenceStore *TheBfmeObjectReferenceStore()
 {
 	return (BfmeObjectReferenceStore *)R2Ptr012F0FE0;

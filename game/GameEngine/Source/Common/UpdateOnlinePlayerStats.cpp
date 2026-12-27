@@ -291,7 +291,10 @@ virtual float getAverageFPS();};extern Display*TheDisplay;
 enum StaticGameLODLevel;
 class GameLODManager {public:StaticGameLODLevel findStaticLODLevel();};extern GameLODManager*TheGameLODManager;
 // Best ladder ranks of this session: 1v1 at 0x012B9660 and 2v2 at 0x012B9664.
-extern int g_bfmeBMG, g_bfmeAMG;
+extern "C" int __identifier("?g_bfmePeerReqE4@@3HA");
+#define g_bfmeBMG __identifier("?g_bfmePeerReqE4@@3HA")
+extern "C" int __identifier("?g_bfmePeerReqE8@@3HA");
+#define g_bfmeAMG __identifier("?g_bfmePeerReqE8@@3HA")
 template <class T> inline const T &bfmeMax(const T &a, const T &b) { return a > b ? a : b; }
 
 enum { PSREQUEST_UPDATEPLAYERSTATS = 1, PSREQUEST_SENDGAMERESULTS = 6, PSREQUEST_NOGAMERESULTS = 7 };

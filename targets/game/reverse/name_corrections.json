@@ -26600,5 +26600,15 @@
   "after_sha256": "7421a38efa75e6f067b48cde99b7f5a051f0bfe5437cd140f596319ec9588755",
   "evidence": "targets/game/reverse/identity_evidence/004cb010-lan-gadget-storage.md",
   "reason": "Not a rename. LanGameGadgetState was a stand-in struct over separate gadget variables and is removed because the function now uses those variables. BfmeStartPositionRecord is an unrelated type that LanGameOptionsMenu.cpp already declared."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/SmallLeafBodies.cpp",
+  "new_path": "game/GameEngine/Source/Common/SmallLeafBodies.cpp",
+  "old_name": "g_Va011098B0",
+  "new_name": "bfmeTabEAC",
+  "before_sha256": "bd7b0b49813bcd641c3f2d136c8108b855141c87aadcbd957e9f4cd4c4099038",
+  "after_sha256": "c516be1aa6c48d8ed994cb97c550e41ff2fbc2404d131bb1f65b99678175dab1",
+  "evidence": "targets/game/reverse/identity_evidence/011098b0-button-state-names.md",
+  "reason": "g_Va011098B0 was an address-derived stand-in that nothing defined. _bfmeTabEAC is the byte-verified data row that owns VA 0x011098B0, so the reader now links to it. Retail does not name the table."
  }
 ]

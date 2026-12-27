@@ -96,7 +96,8 @@ struct AI
 	BfmeD1081 *m_pathfinder;
 };
 
-extern AI *g_bfmeQ1081;
+extern "C" AI *__identifier("?TheAI@@3PAVAI@@A");
+#define g_bfmeQ1081 __identifier("?TheAI@@3PAVAI@@A")
 
 char __stdcall bfmeGo1081B(int a, int b)
 {

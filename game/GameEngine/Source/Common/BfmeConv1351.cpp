@@ -53,7 +53,8 @@ char BfmeThingVFC::bfmeGoVFC(BfmeChunkVFC *cload)
 	return r;
 }
 
-extern char g_bfmeEmptyVFD[];
+extern "C" char __identifier("?g_Rva0107301CEmptyString@@3QBDB")[];
+#define g_bfmeEmptyVFD __identifier("?g_Rva0107301CEmptyString@@3QBDB")
 
 // jabba util.cpp container, defined out of line at 0x008002C0
 // (game/GameEngine/Source/GameNetwork/Y2FeslBufferAndChain.cpp).

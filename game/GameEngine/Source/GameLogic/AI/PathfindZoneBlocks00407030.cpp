@@ -80,7 +80,8 @@ public:
 	_STL::map<unsigned, Rva00407030Pair> pairs;
 };
 
-extern bool g_Va012B4D2C;
+extern "C" bool __identifier("?zonePairsFromMapCells@@3_NA");
+#define g_Va012B4D2C __identifier("?zonePairsFromMapCells@@3_NA")
 
 class Rva00407030
 {
@@ -338,4 +339,3 @@ void Rva00407030::process(PathfindCell **pmap, const IRegion2D &bounds, const IR
 #pragma comment(linker, "/alternatename:?merge@PairMerge00406EC0@@QAEXPBVPathfindCell@@0@Z=?j_0001ea06@@YAXXZ")
 
 // Same byte, defined under its row name in PathfindProfileZones00404B10.cpp.
-#pragma comment(linker, "/alternatename:?g_Va012B4D2C@@3_NA=?zonePairsFromMapCells@@3_NA")

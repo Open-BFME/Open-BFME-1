@@ -1,7 +1,8 @@
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *buffer,
 	const char *format, ...);
 
-extern const char g_bfmeEmptyESP[];
+extern "C" const char __identifier("?g_Rva0107301CEmptyString@@3QBDB")[];
+#define g_bfmeEmptyESP __identifier("?g_Rva0107301CEmptyString@@3QBDB")
 
 void bfmeApplyESP(const char *first, const char *second);
 void bfmeRemoveESP(unsigned int index);

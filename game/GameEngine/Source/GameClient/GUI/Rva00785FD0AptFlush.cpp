@@ -27,7 +27,8 @@ struct Rva00785FD0Node
 
 extern char g_rva00785FD0Dirty;
 extern Rva00785FD0Renderer *g_rva00785FD0Renderer;
-extern Rva00785FD0Node *g_rva00785FD0Queue;
+extern "C" Rva00785FD0Node *__identifier("?g_rva01306978Object@@3VRvaList@@A");
+#define g_rva00785FD0Queue __identifier("?g_rva01306978Object@@3VRvaList@@A")
 
 void rva00785FD0Flush()
 {

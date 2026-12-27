@@ -266,7 +266,8 @@ extern GlobalData *TheWritableGlobalData;
 // is this TU's view of the same pointer's vtable.
 class AudioManager;
 extern AudioManager *TheAudio;
-extern const Real Rva00C75334One;
+extern "C" const Real __identifier("?g_bfmeDefaultBU@@3MA");
+#define Rva00C75334One __identifier("?g_bfmeDefaultBU@@3MA")
 
 class SpecialAbilityUpdate
 {

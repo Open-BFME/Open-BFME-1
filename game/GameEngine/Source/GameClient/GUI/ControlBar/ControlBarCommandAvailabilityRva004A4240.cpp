@@ -511,7 +511,8 @@ class PlayerList
 public:
 	UnsignedByte isLocalAlliedWith(Object *obj);
 };
-extern PlayerList *ThePlayers;
+extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
+#define ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
 
 class GameLogic
 {
@@ -538,7 +539,8 @@ public:
 extern UpgradeCenter *TheUpgradeCenter;
 
 extern Real g_bfmeDefaultBU;
-extern const Real Rva00C75350Zero;
+extern "C" const Real __identifier("?g_rva01075350@@3MB");
+#define Rva00C75350Zero __identifier("?g_rva01075350@@3MB")
 
 class ControlBar
 {

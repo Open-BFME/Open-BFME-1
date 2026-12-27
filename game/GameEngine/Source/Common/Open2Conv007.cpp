@@ -44,7 +44,8 @@ class Rva00785FD0Renderer;
 extern Rva00785FD0Renderer *g_rva00785FD0Renderer;
 extern unsigned int g_open2SyncA;
 extern unsigned int g_open2SyncB;
-extern int g_open2ResetA;
+extern "C" int __identifier("?rva01346DD8@@3IA");
+#define g_open2ResetA __identifier("?rva01346DD8@@3IA")
 extern int g_open2ResetB;
 
 class Open2Hub

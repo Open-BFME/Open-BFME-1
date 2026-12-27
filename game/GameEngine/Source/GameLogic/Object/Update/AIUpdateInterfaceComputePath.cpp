@@ -216,8 +216,10 @@ public:
 extern AI *TheAI;
 extern TerrainLogic *TheTerrainLogic;
 extern GameLogic *TheGameLogic;
-extern unsigned char g_012F0239;
-extern void *g_012ED4FC;
+extern "C" unsigned char __identifier("?Glo012F0239@@3_NA");
+#define g_012F0239 __identifier("?Glo012F0239@@3_NA")
+extern "C" void *__identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A");
+#define g_012ED4FC __identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A")
 extern "C" void bfmeRetailCritterDesyncLog(void *file, const char *format, ...);
 
 class State

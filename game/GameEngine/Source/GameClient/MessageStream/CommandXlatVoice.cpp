@@ -478,8 +478,10 @@ extern MultiplayerSettings* TheMultiplayerSettings;
 extern GameInfo* TheGameInfo;
 extern AudioManager* TheAudio;
 extern Display* TheDisplay;
-extern Rva004891C0* g_va012F3330;
-extern Rva003968A0* g_va012F1028;
+extern "C" Rva004891C0* __identifier("?TheTransitionHandler@@3PAVGameWindowTransitionsHandler@@A");
+#define g_va012F3330 __identifier("?TheTransitionHandler@@3PAVGameWindowTransitionsHandler@@A")
+extern "C" Rva003968A0* __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define g_va012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 class GameSpyBuddyMessageQueueInterface;
 extern GameSpyBuddyMessageQueueInterface *TheGameSpyBuddyMessageQueue;
 class Rva005127A0InGameChat;

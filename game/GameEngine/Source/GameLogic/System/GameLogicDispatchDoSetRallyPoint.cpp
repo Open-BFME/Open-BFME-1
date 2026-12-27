@@ -270,7 +270,8 @@ private:
 extern NameKeyGenerator *TheNameKeyGenerator;
 extern AI *TheAI;
 extern LocomotorStore *TheLocomotorStore;
-extern AudioClient *TheAudioClientUpdate;
+extern "C" AudioClient *__identifier("?TheAudio@@3PAVAudioManager@@A");
+#define TheAudioClientUpdate __identifier("?TheAudio@@3PAVAudioManager@@A")
 extern GameTextInterface *TheGameText;
 extern InGameUI *TheInGameUI;
 extern ControlBar *TheControlBar;

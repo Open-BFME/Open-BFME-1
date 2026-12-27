@@ -3338,7 +3338,8 @@ struct BfmeEvaluateContextControlBarView
 
 // The purchase-science screen singleton at retail 0x012F4C38 (pinned
 // ?g_obj12F4C38@@3PAXA); its visible byte is at +0x259.
-extern void *g_obj12F4C38;
+extern "C" void *__identifier("?g_purchaseScienceWindow@@3PAVBfmeAptScreenSpellStore@@A");
+#define g_obj12F4C38 __identifier("?g_purchaseScienceWindow@@3PAVBfmeAptScreenSpellStore@@A")
 
 // The purchase-science window singleton, its visible byte at +0x259
 // (ControlBarPurchaseScience.cpp reads the same byte).

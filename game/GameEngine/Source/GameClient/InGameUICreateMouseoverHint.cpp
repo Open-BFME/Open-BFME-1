@@ -208,7 +208,8 @@ struct Rva002EE330PlayerList
 	Rva00589320Player *getLocalPlayer( void );
 };
 
-extern Rva002EE330PlayerList *Rva002EE330ThePlayers;
+extern "C" Rva002EE330PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
+#define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
 static __forceinline const char *bfmeMessageText( const AsciiString &text )
 {
 	const char *data = *reinterpret_cast<const char *const *>( &text );
@@ -501,7 +502,8 @@ struct BfmeHintMouseTooltipView
 };
 
 
-extern Rva002EE330PlayerList *Rva002EE330ThePlayers;
+extern "C" Rva002EE330PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
+#define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
 extern PartitionManager *TheShroudManager;				///< retail 0x012ED5BC
 
 // ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z

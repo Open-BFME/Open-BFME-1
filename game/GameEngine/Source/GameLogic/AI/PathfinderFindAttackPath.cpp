@@ -40,7 +40,8 @@ struct IRegion2D { ICoord2D lo, hi;
 
 class PathfindCell;
 class PathfindCellInfo;
-extern PathfindCellInfo *g_bfmePathfindFreeList;
+extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
+#define g_bfmePathfindFreeList __identifier("?g_rva012F1094@@3PAXA")
 extern int g_rva012F1098;
 extern "C" __declspec(dllimport) double __cdecl floor( double );
 __forceinline long fast_float2long_round( float value )

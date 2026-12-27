@@ -53,7 +53,8 @@ void BfmeThingTA::bfmeGoTA()
 	((Gen_00832090 *)this)->m();
 }
 
-extern int g_bfmeCountTB;
+extern "C" int __identifier("?_Bfme_classic_locale_refs@_STL@@3HA");
+#define g_bfmeCountTB __identifier("?_Bfme_classic_locale_refs@_STL@@3HA")
 namespace _STL
 {
 class _Locale_impl;

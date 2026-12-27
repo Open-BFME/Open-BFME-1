@@ -5,7 +5,8 @@
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 
-extern char g_bfmeEmptyF9[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeEmptyF9 __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 struct BfmeAsciiDataF9
 {

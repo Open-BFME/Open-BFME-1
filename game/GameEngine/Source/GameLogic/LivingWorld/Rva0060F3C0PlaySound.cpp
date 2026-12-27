@@ -88,7 +88,8 @@ public:
 #undef SLOT
 };
 
-extern ClientSubsystem *TheAudioClientUpdate;
+extern "C" ClientSubsystem *__identifier("?TheAudio@@3PAVAudioManager@@A");
+#define TheAudioClientUpdate __identifier("?TheAudio@@3PAVAudioManager@@A")
 
 struct LivingWorldLogicSub
 {

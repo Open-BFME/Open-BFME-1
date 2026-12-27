@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeInfoDNG[];
+extern "C" unsigned char __identifier("?g_Rva0107301CEmptyString@@3QBDB")[];
+#define bfmeInfoDNG __identifier("?g_Rva0107301CEmptyString@@3QBDB")
 
 class BfmeOtherDNG
 {

@@ -71,7 +71,8 @@ struct Rva008A1110Value : Rva00899560Value {
     __forceinline Rva008A1110Value(int value) : Rva00899560Value(7), m_value(value) {}
 };
 
-extern Rva008A1110Value *g_free013387D0;
+extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_free013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 // 0x013379BC is the fallback value database pointer, defined as AptValue *
 // by Bfme5AppendFallback8CAFF0.cpp (?g_bfmeFallbackDB@@3PAVAptValue@@A).
 extern AptValue *g_bfmeFallbackDB;

@@ -195,7 +195,8 @@ class Display00487F80 { public:
 // casts to the two-method view it reads.
 // Retired spelling this TU alone emitted: ?display00487F80@@3PAVDisplay00487F80@@A
 class VDispatch;
-extern VDispatch *g_Va012F1270;
+extern "C" VDispatch *__identifier("?TheDisplay@@3PAVDisplay@@A");
+#define g_Va012F1270 __identifier("?TheDisplay@@3PAVDisplay@@A")
 class HeaderTemplateManager { public: GameFont *getFontFromTemplate(AsciiString name); };
 extern HeaderTemplateManager *TheHeaderTemplateManager;
 void readUntilSemicolon(File*,char*,int);

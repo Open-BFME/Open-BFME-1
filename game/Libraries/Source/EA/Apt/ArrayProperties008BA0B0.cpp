@@ -37,7 +37,8 @@ struct Rva008A1110Value : Rva00899560Value {
     };
     __forceinline Rva008A1110Value(int x) : Rva00899560Value(7), m_value(x) {}
 };
-extern Rva008A1110Value *Rva013387D0;
+extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 static __forceinline Rva008A1110Value *pooledInteger(int value) {
     Rva008A1110Value *v = Rva013387D0;
     if (v) {

@@ -607,7 +607,8 @@ void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[
 void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow);
 void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow, Bool onLoadScreen );
 
-extern char g_bfmeBuf1023[];
+extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
+#define g_bfmeBuf1023 __identifier("?g_rva004CAF70_f@@3PADA")
 extern void lanUpdateSlotList004CAF70( void );
 struct BfmeObj935C;
 class BfmeAptScreenLanLobby;

@@ -75,7 +75,8 @@ public:
 extern GameSpyInfo *TheGameSpyInfo;
 
 struct Rva00579160Manager;
-extern Rva00579160Manager *Rva00579160TheManager;
+extern "C" Rva00579160Manager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
+#define Rva00579160TheManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 
 class BfmeThingBIF
 {

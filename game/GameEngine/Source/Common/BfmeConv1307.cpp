@@ -78,7 +78,8 @@ public:
 	int m_bfmeFrame;
 };
 
-extern BfmeOverrideTBA *g_bfmeGlo012F15F8;
+extern "C" BfmeOverrideTBA *__identifier("?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A");
+#define g_bfmeGlo012F15F8 __identifier("?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A")
 // Retail 0x012F0FE0 is ?TheGlobalWeatherSystem@@3PAURetailGlobalWeatherSystem@@A (data_rows.csv,
 // System/WeatherData.cpp); g_bfmeGlo012F0FE0 was only a pin.
 struct RetailGlobalWeatherSystem;
@@ -165,6 +166,5 @@ void BfmeThingTBB::bfmeGoTBB(int a)
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?g_bfmeGlo012F15F8@@3PAVBfmeOverrideTBA@@A=?TheWeatherSetting@@3V?$OVERRIDE@VWeatherSetting@@@@A")
 #pragma comment(linker, "/alternatename:?bfmeUseTBB@BfmeThingTBB@@QAEXH@Z=?onExit@GiantBirdNormalFlightState@@UAEXW4StateExitType@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeOneTBA@BfmeThingTBA@@QAEXXZ=?reset@SnowManager@@UAEXXZ")

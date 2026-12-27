@@ -279,7 +279,8 @@ public:
 	virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
 	virtual void v64(); virtual void v68(); virtual Debug &v6c(int, int);
 };
-extern BfmeAwakenDebug *TheBfmeAwakenDebug;
+extern "C" BfmeAwakenDebug *__identifier("?g_Rva00F36E5C@@3PAXA");
+#define TheBfmeAwakenDebug __identifier("?g_Rva00F36E5C@@3PAXA")
 extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite(int);
 

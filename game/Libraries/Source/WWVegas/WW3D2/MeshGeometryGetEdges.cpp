@@ -16,7 +16,6 @@
 // converting constructor, and the unit compiles with _STLP_NO_EXCEPTIONS.
 
 // Retail operand 0x01336E5C, defined by debug/Rva00F36E5C.cpp.
-#pragma comment(linker, "/alternatename:?TheBfmeAwakenDebug@@3PAVBfmeAwakenDebug@@A=?g_Rva00F36E5C@@3PAXA")
 #include <map>
 #include <vector>
 #include <hash_map>
@@ -211,7 +210,8 @@ public:
 	virtual BfmeAwakenLog *slot6C(int first, int second);
 };
 
-extern BfmeAwakenDebug *TheBfmeAwakenDebug;
+extern "C" BfmeAwakenDebug *__identifier("?g_Rva00F36E5C@@3PAXA");
+#define TheBfmeAwakenDebug __identifier("?g_Rva00F36E5C@@3PAXA")
 extern void _bfme_debugRecordCallsite(int kind);
 extern bool _bfme_debugReportingEnabled();
 

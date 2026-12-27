@@ -214,7 +214,8 @@ struct BfmeStringData3AF0
 {
 	unsigned short m_refs;
 };
-extern BfmeRefEMI *g_bfmeRefEMIa;
+extern "C" BfmeRefEMI *__identifier("?g_String012D5140@@3VBfmeStrVKI@@A");
+#define g_bfmeRefEMIa __identifier("?g_String012D5140@@3VBfmeStrVKI@@A")
 extern BfmeStringData3AF0 g_bfmeDefaultString1284;
 extern unsigned char g_bfmeDispatchEnabled1281;
 

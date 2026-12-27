@@ -59,8 +59,8 @@ typedef void (__cdecl *Rva009B5530Unpack)(unsigned char *, void *, int);
 void *g_bfmeSlotB50 = 0;		// 0x01356B50
 void *g_bfmeSlotB54 = 0;		// 0x01356B54
 // Same retail table, VA 0x01142BA0 (BfmeVp6PredictValue.cpp).
-#pragma comment(linker, "/alternatename:?g_bfmeVp6SelectorMap@@3PAEA=?Rva01142BA0Table@@3QBGB")
-extern unsigned char g_bfmeVp6SelectorMap[40];
+extern "C" unsigned char __identifier("?Rva01142BA0Table@@3QBGB")[40];
+#define g_bfmeVp6SelectorMap __identifier("?Rva01142BA0Table@@3QBGB")
 void __cdecl Rva009C84D0Vp6Filter(Rva009C84D0Vp6Context *context, void *output, int first, int second);	// 0x009C84D0
 int __cdecl rva009C8130(const unsigned char *pixels, int stride);	// 0x009C8130, block variance
 

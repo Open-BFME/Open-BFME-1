@@ -214,7 +214,8 @@ extern UnsignedInt g_Va012ED51C;	// engine start time
 extern Bool g_Va012ED520;		// frame rate is limited
 extern Real g_Va012A72A4;		// logic time scale
 extern Real g_Va012F8050;		// average frame rate ratio
-extern Int g_Va012F8054;		// frame of the last run-ahead change
+extern "C" Int __identifier("?g_012F8054@@3HA");		// frame of the last run-ahead change
+#define g_Va012F8054 __identifier("?g_012F8054@@3HA")
 extern Int g_Va012F81C0;		// last run-ahead ceiling hits
 
 enum { NETWORK_DEBUG_LINES = 17 };

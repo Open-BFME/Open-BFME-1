@@ -295,7 +295,8 @@ struct Rva004EE510Login
 	char gap[11];
 	bool atAC;
 };
-extern Rva004EE510Login *Rva012F4AACLoginScreen;
+extern "C" Rva004EE510Login *__identifier("?TheBfmeOnlineLogin@@3PAVBfmeAptScreenOnlineLogin@@A");
+#define Rva012F4AACLoginScreen __identifier("?TheBfmeOnlineLogin@@3PAVBfmeAptScreenOnlineLogin@@A")
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 void bfmeGo1086B();
 void Rva004EBA70NotificationDispatch(AsciiString, UnicodeString);

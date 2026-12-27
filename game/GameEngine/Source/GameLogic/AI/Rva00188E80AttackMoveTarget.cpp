@@ -115,7 +115,8 @@ public:
 };
 
 extern PartitionManager *ThePartitionManager;
-extern float g_bfmeDefaultBR;	// 0.0f
+extern "C" float __identifier("?g_rva01075350@@3MB");	// 0.0f
+#define g_bfmeDefaultBR __identifier("?g_rva01075350@@3MB")
 
 // Squared 2D gap between the two bounding circles, 0 when they overlap.
 static inline Real boundingDistanceSquared( const Object *a, const Object *b )

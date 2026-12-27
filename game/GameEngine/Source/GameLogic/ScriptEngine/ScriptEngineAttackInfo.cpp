@@ -139,7 +139,8 @@ public:
 	BfmeAIFactors *m_factors;
 };
 
-extern "C" BfmeAIRoot *TheAIParseDefinitionAI;
+extern "C" BfmeAIRoot *__identifier("?TheAI@@3PAVAI@@A");
+#define TheAIParseDefinitionAI __identifier("?TheAI@@3PAVAI@@A")
 
 class BfmeDebugReport
 {

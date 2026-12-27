@@ -48,7 +48,8 @@ extern const int Rdata00C766DC;
 extern const int Rdata00CE7524;
 extern const int Rdata00CE75B4;
 
-extern bool Data00EEF1DC;
+extern "C" bool __identifier("?g_Va012EF1DC@@3EA");
+#define Data00EEF1DC __identifier("?g_Va012EF1DC@@3EA")
 
 // Constructor: call the slot, then park a fixed .rdata address in the object's
 // first dword, then return this.

@@ -126,7 +126,8 @@ public:
 
 class AssetRegistry;
 extern AssetRegistry *g_theAssetRegistry;
-extern char g_bfmeLit1025[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeLit1025 __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 struct BfmeR1025
 {

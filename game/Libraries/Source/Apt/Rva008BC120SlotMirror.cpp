@@ -35,7 +35,8 @@ struct Rva00899560Pool
 // Free list head of the pooled integers.
 class Rva008D2A10;
 extern Rva008D2A10 *g_rva008D2A10;
-extern Rva00899560Pool *g_rva8CD130IdleHook;
+extern "C" Rva00899560Pool *__identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A");
+#define g_rva8CD130IdleHook __identifier("?g_rva01337810GcRoots@@3PAURva00899560Pool@@A")
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
 
 struct Rva00899560Value
@@ -92,7 +93,8 @@ struct BfmeStringPool3AF0
 	void *field00;
 	void (__cdecl *free)(void *);
 };
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+extern "C" BfmeStringPool3AF0 *__identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A");
+#define g_bfmeStringPool1284 __identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")
 
 class BfmeStrVKI
 {

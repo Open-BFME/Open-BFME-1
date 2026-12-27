@@ -13,9 +13,11 @@
 #include "matrix3d.h"
 #include <string.h>
 
-extern const float Rva00C75350Zero;
+extern "C" const float __identifier("?g_rva01075350@@3MB");
+#define Rva00C75350Zero __identifier("?g_rva01075350@@3MB")
 extern float g_bfmeDefaultBU;
-extern const float g_bfmeK1253;
+extern "C" const float __identifier("?g_rva0107533C@@3MB");
+#define g_bfmeK1253 __identifier("?g_rva0107533C@@3MB")
 
 class Rva005FB4D0Host;
 class ParticleSystemZA;

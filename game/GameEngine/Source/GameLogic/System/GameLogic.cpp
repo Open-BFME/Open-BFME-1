@@ -5124,7 +5124,10 @@ public:
 };
 extern class ScriptEngine *TheScriptEngine;
 // 012F1600 is EA's tactical view singleton; GameClient/View.h declares TheTacticalView.
-extern Rva0038DA10CommandList *g012ED5F0, *g012ED5EC;
+extern "C" Rva0038DA10CommandList *__identifier("?TheCommandList@@3PAVCommandList@@A");
+#define g012ED5F0 __identifier("?TheCommandList@@3PAVCommandList@@A")
+extern "C" Rva0038DA10CommandList *__identifier("?TheMessageStream@@3PAVMessageStream@@A");
+#define g012ED5EC __identifier("?TheMessageStream@@3PAVMessageStream@@A")
 class GameClient;
 extern GameClient *TheGameClient;
 extern class NetworkInterface *TheNetwork;
@@ -5139,7 +5142,24 @@ extern LivingWorldManager *TheLivingWorldManager;
 // and the two call sites reinterpret the real global rather than declaring a
 // second stand-in name at the same address.
 extern TerrainLogic *TheTerrainLogic;
-extern Rva0038DA10System *g012F060C,*g012EF734,*g012ED5B8,*g012ED5C4,*g012ED5BC,*g012ED5C0,*g012F1044,*g012F079C,*g012F0888;
+extern "C" Rva0038DA10System *__identifier("?TheLuaScriptEngine@@3PAVLuaScriptEngine@@A");
+#define g012F060C __identifier("?TheLuaScriptEngine@@3PAVLuaScriptEngine@@A")
+extern "C" Rva0038DA10System *__identifier("?TheVictorySystem@@3PAVVictorySystem@@A");
+#define g012EF734 __identifier("?TheVictorySystem@@3PAVVictorySystem@@A")
+extern "C" Rva0038DA10System *__identifier("?ThePartitionManager@@3PAVPartitionManager@@A");
+#define g012ED5B8 __identifier("?ThePartitionManager@@3PAVPartitionManager@@A")
+extern "C" Rva0038DA10System *__identifier("?TheCollisionManager@@3PAVCollisionManager@@A");
+#define g012ED5C4 __identifier("?TheCollisionManager@@3PAVCollisionManager@@A")
+extern "C" Rva0038DA10System *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
+#define g012ED5BC __identifier("?TheShroudManager@@3PAVShroudManager@@A")
+extern "C" Rva0038DA10System *__identifier("?TheTaintManager@@3PAVTaintManager@@A");
+#define g012ED5C0 __identifier("?TheTaintManager@@3PAVTaintManager@@A")
+extern "C" Rva0038DA10System *__identifier("?TheLargeGroupAudio@@3PAVLargeGroupAudio@@A");
+#define g012F1044 __identifier("?TheLargeGroupAudio@@3PAVLargeGroupAudio@@A")
+extern "C" Rva0038DA10System *__identifier("?TheVictoryConditions@@3PAVVictoryConditionsInterface@@A");
+#define g012F079C __identifier("?TheVictoryConditions@@3PAVVictoryConditionsInterface@@A")
+extern "C" Rva0038DA10System *__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A");
+#define g012F0888 __identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")
 extern WeaponStore *TheWeaponStore;
 extern LocomotorStore *TheLocomotorStore;
 extern BuildAssistant *TheBuildAssistant;

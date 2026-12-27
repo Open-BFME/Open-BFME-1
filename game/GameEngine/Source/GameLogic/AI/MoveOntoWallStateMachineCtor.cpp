@@ -38,7 +38,8 @@ public:
 };
 
 extern int g_AIEnterStateVTable;
-extern int g_Rva01098188StateVTable;
+extern "C" int bfmeVftableAV;
+#define g_Rva01098188StateVTable bfmeVftableAV
 extern int g_AIMoveToStateVTable;
 
 class AIEnterState : public Rva0014F280StateBase

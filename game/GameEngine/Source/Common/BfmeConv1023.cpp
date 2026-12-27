@@ -147,7 +147,8 @@ public:
 extern LANAPI *TheLAN;
 class GameWindow;
 extern GameWindow *windowMap;
-extern char g_bfmeBuf1023[];
+extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
+#define g_bfmeBuf1023 __identifier("?g_rva004CAF70_f@@3PADA")
 void bfmeEmit1023(void *a, char *b, void *c, int d);
 
 void bfmeGo1023F(void)

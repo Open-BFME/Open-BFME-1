@@ -184,7 +184,8 @@ public:
 	virtual BFMEIndexBufferDebugStream *Get_Stream(void *owner, void *context);
 };
 
-extern BFMEIndexBufferDebugClass *g_BFMEIndexBufferDebug;
+extern "C" BFMEIndexBufferDebugClass *__identifier("?g_Rva00F36E5C@@3PAXA");
+#define g_BFMEIndexBufferDebug __identifier("?g_Rva00F36E5C@@3PAXA")
 extern void _bfme_debugRecordCallsite(int kind);
 bool __cdecl _bfme_debugReportingEnabled(void);
 

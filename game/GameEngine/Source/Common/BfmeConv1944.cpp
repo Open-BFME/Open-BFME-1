@@ -1,4 +1,5 @@
-extern char g_bfmeEmptyEHR[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeEmptyEHR __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 struct BfmeStrDataEHR
 {

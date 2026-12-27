@@ -32,7 +32,8 @@ public:
 	unsigned char m_unmodelled_00[ 0x28 ];
 	Rva003C9530Owner *m_regions;					// +0x28
 };
-extern Glo012F1028Type *Glo012F1028;				// 0x012F1028
+extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");				// 0x012F1028
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 struct BfmeCoordESM
 {
@@ -47,7 +48,8 @@ class BfmeHostESM
 public:
 	char bfmeRunESM( BfmeCoordESM position, float *height );
 };
-extern BfmeHostESM *g_bfmeStateDF;					// 0x012F7048
+extern "C" BfmeHostESM *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");					// 0x012F7048
+#define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 
 extern int g_bfmeRingReset;							// 0x012F4B7C
 

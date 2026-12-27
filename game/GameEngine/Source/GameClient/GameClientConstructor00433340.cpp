@@ -162,7 +162,8 @@ extern LanguageFilter *TheLanguageFilter;
 extern Anim2DCollection *TheAnim2DCollection;
 extern ImageCollection *TheMappedImageCollection;
 extern Keyboard *TheKeyboard;
-extern Rva0048EC80Manager *Rva0048EC80TheManager;
+extern "C" Rva0048EC80Manager *__identifier("?TheDisplayStringManager@@3PAVDisplayStringManager@@A");
+#define Rva0048EC80TheManager __identifier("?TheDisplayStringManager@@3PAVDisplayStringManager@@A")
 extern SnowManager *TheSnowManager;
 extern CloudEffectSystem *TheCloudEffectSystem;
 extern CloudSystem *TheCloudSystem;

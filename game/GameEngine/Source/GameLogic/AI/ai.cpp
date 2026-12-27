@@ -449,7 +449,8 @@ public:
 	void newOverride();
 };
 
-extern "C" AIParseDefinitionAIShim *TheAIParseDefinitionAI;
+extern "C" AIParseDefinitionAIShim *__identifier("?TheAI@@3PAVAI@@A");
+#define TheAIParseDefinitionAI __identifier("?TheAI@@3PAVAI@@A")
 
 // Retail AI FieldParse contains 68 fields and a complete zero terminator.
 // Each record uses the four-argument cdecl INI parser contract.

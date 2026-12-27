@@ -335,7 +335,8 @@ extern NetworkInterface *TheNetwork;
 extern GameLogic *TheGameLogic;
 extern Display *TheDisplay;
 extern GlobalData *TheWritableGlobalData;
-extern WindowManager *g_theWindowManager;
+extern "C" WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
+#define g_theWindowManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern Mouse *TheMouse;
 extern AudioManager *TheAudio;
 extern Real g_Va012F089C;

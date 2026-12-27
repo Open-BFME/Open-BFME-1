@@ -50,7 +50,8 @@ public:
 	PathfindCellInfo **m_freePrevLink;	// +0x30
 };
 
-extern PathfindCellInfo *g_bfmePathfindFreeList;
+extern "C" PathfindCellInfo *__identifier("?g_rva012F1094@@3PAXA");
+#define g_bfmePathfindFreeList __identifier("?g_rva012F1094@@3PAXA")
 extern Int g_bfmePathfindInfoIssued;
 
 inline __declspec(noinline) PathfindCellInfo *__cdecl bfmeAcquirePathfindCellInfo(

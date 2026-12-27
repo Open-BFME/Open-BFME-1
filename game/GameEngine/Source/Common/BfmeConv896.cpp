@@ -112,7 +112,8 @@ void BfmeThingFGC::bfmeGoFGC(int i)
 		m_bfmeArr[i].m_bfmeV = ((BfmeGlobFGC *)TheGameLogic)->m_bfmeV;
 }
 
-extern "C" unsigned char bfmeEmptyFGD[];
+extern "C" unsigned char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define bfmeEmptyFGD __identifier("?g_bfmeEmptyAscii@@3QBDB")
 void __cdecl bfmeCmpFGD(const char *a, const char *b);
 
 struct BfmeStrFGD

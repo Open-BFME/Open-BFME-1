@@ -56,8 +56,10 @@ class Rva008A4C00Value : public Rva00899560Value {
 };
 class Rva008D2A80;
 extern Rva008D2A80 *g_rva008D2A80;
-extern Rva008A1110Value *Rva013387D0;
-extern Rva008A4C00Value *Rva008AF330Head;
+extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
+extern "C" Rva008A4C00Value *__identifier("?g_rva008D29A0@@3PAVRva008D29A0@@A");
+#define Rva008AF330Head __identifier("?g_rva008D29A0@@3PAVRva008D29A0@@A")
 template <class T, class V> __forceinline T *pooled(T *&head, V value) {
     T *v = head;
     if (v) {
@@ -80,7 +82,8 @@ class EAStringC {
     class StringDataC;
 };
 extern EAStringC::StringDataC g_rva012D5298Empty;
-extern BfmeStringPool3AF0 *g_bfmeStringPool1284;
+extern "C" BfmeStringPool3AF0 *__identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A");
+#define g_bfmeStringPool1284 __identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")
 class BfmeStrVKI {
   public:
     BfmeStringData3AF0 *m_data;

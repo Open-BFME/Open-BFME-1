@@ -51,7 +51,6 @@
 // address.
 
 // Retail operand 0x0107388B, the empty string Rva00C7388BEmptyAscii.cpp defines.
-#pragma comment(linker, "/alternatename:?g_u1Empty@@3QBDB=?g_bfmeEmptyAscii@@3QBDB")
 // Retail jumps through the ILT entry 0x00021927.
 #pragma comment(linker, "/alternatename:?u1FormatPointer@@YAXPAVINI@@PAX@Z=?j_00021927@@YAXXZ")
 // Retail jumps through the ILT entry 0x0000F376.
@@ -98,7 +97,8 @@ public:
 	void u4Finish( int radix );
 };
 
-extern const char g_u1Empty[];
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_u1Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 void __cdecl u1FormatPointer( INI *ini, void *value );
 INI *__cdecl u4FormatFloat( INI *ini, double value );
 

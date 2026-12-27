@@ -17,7 +17,8 @@ private:
 	char m_pad[0x4E14 - 4];
 };
 
-extern "C" int g_bfmeSITable[0x190];
+extern "C" int __identifier("?cursorResources@@3PAY07PAXA")[0x190];
+#define g_bfmeSITable __identifier("?cursorResources@@3PAY07PAXA")
 
 class BfmeThingSI : public Mouse
 {

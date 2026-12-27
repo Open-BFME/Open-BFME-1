@@ -5,7 +5,8 @@ extern "C" char g_bfmeVB1199[];
 
 class BfmeA1199;
 
-extern "C" BfmeA1199 *volatile g_bfmeList1199;
+extern "C" BfmeA1199 *volatile __identifier("?g_bfmeHeadCA@@3PAVGen_004902A0@@A");
+#define g_bfmeList1199 __identifier("?g_bfmeHeadCA@@3PAVGen_004902A0@@A")
 
 class BfmeBase1199
 {

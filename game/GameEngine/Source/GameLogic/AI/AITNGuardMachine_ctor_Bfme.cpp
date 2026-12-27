@@ -95,7 +95,8 @@ extern int g_AITNGuardReturnStateVTable;
 extern int g_AITNGuardIdleStateVTable;
 extern int g_AITNGuardInnerStateVTable;
 extern int g_AITNGuardOuterStateVTable;
-extern int g_AITNGuardPickUpCrateStateVTable;
+extern "C" int bfmeVftableAW;
+#define g_AITNGuardPickUpCrateStateVTable bfmeVftableAW
 extern int g_AITNGuardAttackAggressorStateVTable;
 extern int g_Va0109B558;
 

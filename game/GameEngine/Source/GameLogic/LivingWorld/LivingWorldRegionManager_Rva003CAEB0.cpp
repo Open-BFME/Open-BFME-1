@@ -25,7 +25,8 @@ public:
 	ICoord2D m_cursor;				// +0x20
 };
 
-extern Glo012F1028Type *Glo012F1028;
+extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 class Glo012F7048CampaignGateMode
 {
@@ -41,7 +42,8 @@ public:
 	virtual void slot20(const ICoord2D *screen, Coord3D *world) = 0;
 };
 
-extern Glo012F7048CampaignGateMode *Glo012F7048;
+extern "C" Glo012F7048CampaignGateMode *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
+#define Glo012F7048 __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 
 class LivingWorldRegion
 {

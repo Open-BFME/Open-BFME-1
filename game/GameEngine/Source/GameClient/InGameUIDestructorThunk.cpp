@@ -107,8 +107,10 @@ class Glo012F4B98Type { public: virtual ~Glo012F4B98Type(); };
 class BfmeGlobal_012f4b70 { public: virtual ~BfmeGlobal_012f4b70(); };
 class Rva0044AE70Glo12F4B78 { public: virtual ~Rva0044AE70Glo12F4B78(); };
 extern ControlBar *TheControlBar;
-extern Glo012F4B98Type *Glo012F4B98;
-extern BfmeGlobal_012f4b70 *TheBfmeGlobal_012f4b70;
+extern "C" Glo012F4B98Type *__identifier("?TheAptPalantir@@3PAVAptPalantir@@A");
+#define Glo012F4B98 __identifier("?TheAptPalantir@@3PAVAptPalantir@@A")
+extern "C" BfmeGlobal_012f4b70 *__identifier("?TheBannerUI@@3PAVBannerUI@@A");
+#define TheBfmeGlobal_012f4b70 __identifier("?TheBannerUI@@3PAVBannerUI@@A")
 extern void *g_bfmeSubsystem012F4B78;
 
 // TheMouse: capture at slot 16 (+0x40), setCursor(int) at slot 14 (+0x38).
@@ -197,8 +199,10 @@ public:
 };
 
 extern ControlBar *TheControlBar;
-extern Glo012F4B98Type *Glo012F4B98;
-extern BfmeGlobal_012f4b70 *TheBfmeGlobal_012f4b70;
+extern "C" Glo012F4B98Type *__identifier("?TheAptPalantir@@3PAVAptPalantir@@A");
+#define Glo012F4B98 __identifier("?TheAptPalantir@@3PAVAptPalantir@@A")
+extern "C" BfmeGlobal_012f4b70 *__identifier("?TheBannerUI@@3PAVBannerUI@@A");
+#define TheBfmeGlobal_012f4b70 __identifier("?TheBannerUI@@3PAVBannerUI@@A")
 extern void *g_bfmeSubsystem012F4B78;
 extern Mouse *TheMouse;
 

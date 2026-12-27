@@ -1850,7 +1850,8 @@ public:
 };
 
 extern int *g_rva0018EC80;		// retail 0x012ACB50, defined in Rva0018EC80Get.cpp
-extern "C" BFMETerrainWaterVisualView *g_bfmeTerrainVisual;
+extern "C" BFMETerrainWaterVisualView *__identifier("?TheTerrainVisual@@3PAVTerrainVisual@@A");
+#define g_bfmeTerrainVisual __identifier("?TheTerrainVisual@@3PAVTerrainVisual@@A")
 extern "C" WaterHandle g_bfmeGridWaterHandle;
 
 // ------------------------------------------------------------------------------------------------

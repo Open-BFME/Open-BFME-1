@@ -141,7 +141,8 @@ extern LadderList *TheLadderList;
 // BFME GlobalData words read here: +0xBC8 is compared with the room's INI CRC,
 // +0xBD0 seeds the hooked exe-CRC call, +0xBD4 is compared with room +0x438.
 class GlobalData {public: char field_000[0xbc8]; unsigned m_iniCRC, field_bcc, m_bfmeExeCRCSeed, m_bfmeBD4;};
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 int Rva0009B4B0(int,int);
 // Retail unwind states 0 and 1 (FuncInfo 0x00E2FEEC): two class-typed
 // lifetimes in a scope the optimizer deleted, numbered before checkTooltip

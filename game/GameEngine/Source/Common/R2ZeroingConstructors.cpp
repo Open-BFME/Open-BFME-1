@@ -51,7 +51,8 @@ extern int R2Data010EC784;
 extern int R2Data010F0540;
 extern int R2Data010F0FA0;
 extern int R2Data01126AFC;
-extern int R2Data010C0D90;
+extern "C" int bfmeVftVG;
+#define R2Data010C0D90 bfmeVftVG
 
 class Rva000659C0
 {

@@ -45,7 +45,8 @@ extern char g_bfmeFmtD1077[];
 extern "C" __declspec(dllimport) int __cdecl _snprintf(char *b, unsigned int n, char *f, ...);
 BfmeX1077 *__cdecl bfmeMk1077(BfmeX1077 *a, BfmeX1077 *b);
 
-extern BfmeX1077 *g_bfmeV1077;
+extern "C" BfmeX1077 *__identifier("?g_aptLivingWorldWindowIndex@@3PAXA");
+#define g_bfmeV1077 __identifier("?g_aptLivingWorldWindowIndex@@3PAXA")
 
 void bfmeGo1077A(int a, float b, float c)
 {

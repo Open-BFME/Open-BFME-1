@@ -218,7 +218,8 @@ struct Rva006F3FC0Global {
 class GlobalData;
 class GameClient;
 class View;
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern GameClient *TheGameClient;
 extern BfmeGameLogicPause *TheGameLogic;
 extern ScriptEngine *TheScriptEngine;

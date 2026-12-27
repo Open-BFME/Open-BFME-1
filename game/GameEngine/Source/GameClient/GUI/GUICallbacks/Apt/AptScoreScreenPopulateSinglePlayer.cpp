@@ -241,12 +241,14 @@ struct GlobalData {
       field123c;
   int field1240, field1244, field1248, field124c, field1250;
 };
-extern PlayerList *ThePlayers;
+extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
+#define ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
 extern GlobalData *TheWritableGlobalData;
 extern CampaignManager *TheLivingWorldLogic;
 extern GameLogic *TheGameLogic;
 extern BfmeThingFactory *TheThingFactory;
-extern WindowManager *g_theWindowManager;
+extern "C" WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
+#define g_theWindowManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern GameTextInterface *TheGameText;
 // Seven {a, b, a*b} records at +0x294; roles unproven.
 struct Rva00575B70Line {

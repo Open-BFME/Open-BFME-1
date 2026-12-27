@@ -11,7 +11,8 @@
 // g_bfmeEmptyAE is the pooled empty string at 0x0107388B (dir32_addresses.csv,
 // ?g_bfmeEmptyAE@@3QBDB).  0x00418F52 is the matched 5-byte ILT thunk
 // ?j_00018f52@@YAXXZ (functions.csv), used here as a function-pointer value.
-extern const char g_bfmeEmptyAE[];
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define g_bfmeEmptyAE __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern void j_00018f52();
 
 template <typename T> class StringBase

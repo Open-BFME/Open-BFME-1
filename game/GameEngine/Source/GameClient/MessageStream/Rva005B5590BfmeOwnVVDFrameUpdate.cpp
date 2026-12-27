@@ -304,7 +304,8 @@ extern InGameUI *TheInGameUI;
 extern View *TheTacticalView;
 extern Display *TheDisplay;
 extern MessageStream *TheMessageStream;
-extern BfmeHostESM *g_bfmeStateDF;
+extern "C" BfmeHostESM *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
+#define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 extern int (*g_bfmeNowVNH)();
 
 static bool scrollDir[4];

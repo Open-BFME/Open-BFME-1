@@ -50,7 +50,8 @@ public:
 extern LANAPI *TheLAN;
 class GameWindow;
 extern GameWindow *windowMap;
-extern char g_lanEndpointBuffer[];
+extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
+#define g_lanEndpointBuffer __identifier("?g_rva004CAF70_f@@3PADA")
 
 void publishLanEndpoint( LANGameInfo *game, char *buffer,
 	void *connection, int flags );

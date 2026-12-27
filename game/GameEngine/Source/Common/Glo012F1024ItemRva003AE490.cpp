@@ -34,7 +34,8 @@ public:
 	Bool rva003C0250(const AsciiString &third, const ICoord2D &position, Bool flag,
 		const AsciiString &second, const AsciiString &first, Real value);
 };
-extern Glo012F1028Type *Glo012F1028;
+extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 class Glo012F1024Item
 {

@@ -78,7 +78,8 @@ public:
 	bool m_bfmeSecond;					// +0x2D
 };
 
-extern BfmeStateDO *g_bfmeStateDO;				// retail 0x012F1028
+extern "C" BfmeStateDO *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");				// retail 0x012F1028
+#define g_bfmeStateDO __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
 class BfmeThingDO
 {

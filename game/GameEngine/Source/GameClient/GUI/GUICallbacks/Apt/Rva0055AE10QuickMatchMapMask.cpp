@@ -560,7 +560,8 @@ public:
     return ((Rva005053C0Owner *)this)->lookup();
   }
 };
-extern Rva00506720Windows *Rva012F4820QuickMatchWindows;
+extern "C" Rva00506720Windows *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");
+#define Rva012F4820QuickMatchWindows __identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A")
 #define quickmatchTextWindow (Rva012F4820QuickMatchWindows->getTextWindow())
 #define buttonWiden (Rva012F4820QuickMatchWindows->widen)
 #define getLadderInfo() (Rva012F4820QuickMatchWindows->getLadderInfo())

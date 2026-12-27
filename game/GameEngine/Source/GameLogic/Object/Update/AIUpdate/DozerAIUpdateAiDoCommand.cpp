@@ -70,7 +70,8 @@ typedef struct _iobuf FILE;
 
 
 // BFME's logic random log file (data ledger 0x00DFEFF0).
-extern "C" FILE *theLogicRandomLogFile;
+extern "C" FILE *__identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A");
+#define theLogicRandomLogFile __identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A")
 
 // Docking diagnostics flags are owned by WorkerAIUpdateNewTaskBfme.cpp.
 // This command body does not reference them; do not emit another definition.

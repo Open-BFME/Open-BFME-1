@@ -70,7 +70,8 @@ struct QuickMatchScreen
 class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GameEngine *TheGameEngine;
-extern QuickMatchScreen *TheQuickMatchScreen;
+extern "C" QuickMatchScreen *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");
+#define TheQuickMatchScreen __identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A")
 class Image;
 extern const Image *selectedImage;
 extern const Image *unselectedImage;

@@ -179,7 +179,8 @@ extern SkirmishGameInfo *TheSkirmishGameInfo;
 int bfmeAptLevel00465CE0(BfmeH1065 *window);
 
 class BfmeLinkedSingleton;
-extern BfmeLinkedSingleton *TheBfmeSingletonHead;
+extern "C" BfmeLinkedSingleton *__identifier("?g_bfmeHeadCA@@3PAVGen_004902A0@@A");
+#define TheBfmeSingletonHead __identifier("?g_bfmeHeadCA@@3PAVGen_004902A0@@A")
 
 class BfmeLinkedSingleton
 {

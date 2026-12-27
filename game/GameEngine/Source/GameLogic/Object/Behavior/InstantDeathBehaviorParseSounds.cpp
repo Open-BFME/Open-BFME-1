@@ -65,7 +65,8 @@ public:
 	virtual void slot65(); virtual void slot66(); virtual void slot67(); virtual void slot68(); virtual void slot69();
 	virtual Rva000BD3B0Element findAudioEventInfo( const AsciiString &name ) = 0;
 };
-extern Rva0051D690Audio *TheAudioClientUpdate;
+extern "C" Rva0051D690Audio *__identifier("?TheAudio@@3PAVAudioManager@@A");
+#define TheAudioClientUpdate __identifier("?TheAudio@@3PAVAudioManager@@A")
 typedef _STL::vector<Rva000BD3B0Element> SoundVec;
 class InstantDeathBehaviorModuleData
 {

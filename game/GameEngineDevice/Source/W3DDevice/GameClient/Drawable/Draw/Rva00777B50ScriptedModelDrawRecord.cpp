@@ -60,7 +60,8 @@ public:
 	virtual void vslot04();
 	virtual void vslot08(Rva00777B50RefObject *object);
 };
-extern BfmeGlobPB *g_bfmeGlobPB;
+extern "C" BfmeGlobPB *__identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A");
+#define g_bfmeGlobPB __identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A")
 
 class Rva00777B50RenderObj
 {

@@ -324,7 +324,8 @@ struct GlobalData
 	unsigned exeCRC;
 	unsigned extraCRC;
 };
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 class MapMetaData
 {
 public:

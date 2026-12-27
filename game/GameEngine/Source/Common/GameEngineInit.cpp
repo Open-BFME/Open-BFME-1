@@ -275,12 +275,14 @@ extern EmotionSystem *TheEmotionSystem;
 extern ThingFactory *TheThingFactory;
 extern LightPointSystem *TheLightPointSystem;
 extern ExperienceLevelSystem *TheExperienceLevelSystem;
-extern class WindowManager *Rva00579160TheManager;
+extern "C" class WindowManager *__identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A");
+#define Rva00579160TheManager __identifier("?g_rva012F19E8WindowManager@@3PAVWindowManager@@A")
 extern struct RetailLivingWorldManager *TheLivingWorldManager;
 extern GameClient *TheGameClient;
 extern AI *TheAI;
 extern AerialPathfinder *TheAerialPathfinder;
-extern class Glo012F1028Type *Glo012F1028;
+extern "C" class Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
+#define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 extern class BfmeMgrGK *g_bfmeMgrGK;
 extern class AttributeModifierDefinitionStore *TheAttributeModifierDefinitionStore;
 extern TaintManager *TheTaintManager;
@@ -453,7 +455,8 @@ public:
 	virtual void d25(); virtual void d26();
 	virtual DebugStream *stream(Int a, Int b);
 };
-extern class Gen001336E5C *TheGen001336E5C;
+extern "C" class Gen001336E5C *__identifier("?g_Rva00F36E5C@@3PAXA");
+#define TheGen001336E5C __identifier("?g_Rva00F36E5C@@3PAXA")
 #define theDebug ((Debug *)TheGen001336E5C)
 void __cdecl _bfme_debugRecordCallsite(int kind);
 extern void *ApplicationHWnd;

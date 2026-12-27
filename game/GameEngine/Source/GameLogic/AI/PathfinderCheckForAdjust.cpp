@@ -28,7 +28,8 @@ class CRCParameterCheck;
 
 extern bool Glo012F0239;
 extern CRCParameterCheck *TheCRCParameterCheck;
-extern char Rva006A16B0Empty[];
+extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *context, const char *format, ...);
 
 #define CRITTER_DESYNC_LOG(args)                                                                             \

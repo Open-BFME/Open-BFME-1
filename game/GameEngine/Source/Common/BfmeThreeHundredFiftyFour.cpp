@@ -39,7 +39,8 @@ public:
 	BfmeNodeUC *m_bfmeNext;
 };
 
-extern BfmeNodeUC *g_bfmeThingUCHead; // 0x0130B198
+extern "C" BfmeNodeUC *g_bfmeHeadEQB; // 0x0130B198
+#define g_bfmeThingUCHead g_bfmeHeadEQB
 
 // Retail 0x0081E4B0 is this base destructor, as the VP6 EH cleanup proves.
 // Keep its established table external instead of synthesizing a partial one.

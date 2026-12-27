@@ -108,7 +108,8 @@ public:
 	char m_pad00[0x1ac];
 	Real m_gravity;
 };
-extern GlobalData *TheGlobalData;
+extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define TheGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 class Object
 {
@@ -238,4 +239,3 @@ void PhysicsBehavior::rva0029AC40(const Coord3D *velocity)
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?TheGlobalData@@3PAVGlobalData@@A=?TheWritableGlobalData@@3PAVGlobalData@@A")

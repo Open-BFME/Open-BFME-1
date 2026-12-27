@@ -17,7 +17,8 @@ template<class T> inline T rotation_sweep_copy_(T value) { return value; }
 
 typedef int Color;
 
-extern const char Rva006A16B0Empty[];
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 
 // The AsciiString helper copies one pointer and increments the word at +4.
 // This BFME view matches TextureClass's pointer and reference-count layout.

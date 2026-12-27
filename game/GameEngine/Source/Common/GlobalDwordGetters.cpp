@@ -72,7 +72,8 @@ extern SkirmishScreenState *TheSkirmishScreenState;
 extern void *g_obj12F49E4;
 class BfmeAptScreenOnlineCustomMatch;
 extern BfmeAptScreenOnlineCustomMatch *TheBfmeOnlineCustomMatch;
-extern int g_Va012F4AAC;
+extern "C" int __identifier("?TheBfmeOnlineLogin@@3PAVBfmeAptScreenOnlineLogin@@A");
+#define g_Va012F4AAC __identifier("?TheBfmeOnlineLogin@@3PAVBfmeAptScreenOnlineLogin@@A")
 class BfmeAptScreenOnlineQuickMatch;
 extern BfmeAptScreenOnlineQuickMatch *g_s4Guard0055BC20;
 class BfmeAptScreenOnlineShell;
@@ -108,7 +109,8 @@ public:
 };
 // Retail 0x0130A5A0: use the existing data owner; retain the local pointee view.
 extern struct Rva007EB810Diag *g_Va0130A5A0;
-extern int g_Va0130B198;
+extern "C" int g_bfmeHeadEQB;
+#define g_Va0130B198 g_bfmeHeadEQB
 extern int g_Va01336E80;
 class Rva00892360
 {

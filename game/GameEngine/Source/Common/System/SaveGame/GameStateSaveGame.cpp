@@ -11,7 +11,8 @@
 typedef unsigned short UnsignedShort;
 typedef bool Bool;
 
-extern const char Rva006A16B0Empty[];
+extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
+#define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern const unsigned short BFMEEmptyUnicodeString;
 
 template <typename T> struct BfmeStringData

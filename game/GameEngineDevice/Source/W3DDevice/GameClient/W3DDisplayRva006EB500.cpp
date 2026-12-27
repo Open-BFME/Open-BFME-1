@@ -317,7 +317,8 @@ public:
 	char m_pad000[0x868];
 	Int m_868;
 };
-extern BfmeGlobPB *g_bfmeGlobPB;
+extern "C" BfmeGlobPB *__identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A");
+#define g_bfmeGlobPB __identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A")
 
 class W3DShroud { public: void render(CameraClass *camera); };
 class Rva00727E00 { public: void update(CameraClass *camera); };
@@ -651,7 +652,6 @@ Bool W3DDisplay::rva006EB500(UnsignedInt now)
 }
 
 // Both names are the datum at 0x012F8058.
-#pragma comment(linker, "/alternatename:?g_bfmeGlobPB@@3PAVBfmeGlobPB@@A=?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A")
 // Both names are the body at 0x003968A0.
 #pragma comment(linker, "/alternatename:?test@Rva003968A0@@QAE_NXZ=?test@Rva003968A0@@QAEHXZ")
 // Both names are the body at 0x000652A0.

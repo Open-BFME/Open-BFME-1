@@ -114,10 +114,13 @@ public:
 
 extern BfmeGameLogic *TheGameLogic;
 extern CampaignObject *TheLivingWorldLogic;
-extern BfmeGlobal012F706C *TheBfmeGlobal012F706C;
-extern GenFallback *GenFallback0012ED5C8;
+extern "C" BfmeGlobal012F706C *__identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A");
+#define TheBfmeGlobal012F706C __identifier("?TheLivingWorldManager@@3PAVLivingWorldManager@@A")
+extern "C" GenFallback *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A");
+#define GenFallback0012ED5C8 __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 extern Mouse *TheMouse;
-extern BfmeStateDF *g_bfmeStateDF;
+extern "C" BfmeStateDF *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
+#define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
 extern BfmeDisplay *TheDisplay;
 extern BfmeShell *TheShell;
 

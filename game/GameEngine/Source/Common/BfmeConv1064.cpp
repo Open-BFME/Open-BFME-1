@@ -51,7 +51,8 @@ void AptLanLobby::bfmeSet1064B(char a)
 
 extern "C" __declspec(dllimport) int __cdecl _snprintf(char *b, unsigned int n, char *f, int a);
 
-extern BfmeX1064 *g_bfmeV1064;
+extern "C" BfmeX1064 *__identifier("?g_aptLivingWorldWindowIndex@@3PAXA");
+#define g_bfmeV1064 __identifier("?g_aptLivingWorldWindowIndex@@3PAXA")
 extern char *g_bfmeTbl1064[];
 extern char g_bfmeFmtD1064[];
 
