@@ -191,7 +191,8 @@ UnicodeString GadgetTextEntryGetText( GameWindow *textentry );
 void GadgetTextEntrySetText( GameWindow *textentry, UnicodeString text );
 void HideSaveLoadMenu( void );
 // UnicodeString::TheEmptyString; the WWLib UnicodeString model has no static member.
-extern const UnicodeString Rva01336E54EmptyUnicode;
+extern "C" const UnicodeString __identifier("?TheEmptyString@UnicodeString@@2V1@B");
+#define Rva01336E54EmptyUnicode __identifier("?TheEmptyString@UnicodeString@@2V1@B")
 void rva00569D80( void );
 extern void j_000225ed( void );
 
@@ -340,4 +341,3 @@ WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
 }
 
 // The empty string at VA 0x01336E54 is UnicodeString::TheEmptyString.
-#pragma comment(linker, "/alternatename:?Rva01336E54EmptyUnicode@@3VUnicodeString@@B=?TheEmptyString@UnicodeString@@2V1@B")

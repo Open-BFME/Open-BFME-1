@@ -18,7 +18,8 @@ public:
 	AsciiString *setAsciiString(AsciiString name);
 };
 
-extern Dict g_theWaypointNameDict;
+extern "C" Dict __identifier("?TheKey_waypointName@@3VStaticNameKey@@B");
+#define g_theWaypointNameDict __identifier("?TheKey_waypointName@@3VStaticNameKey@@B")
 
 class AsciiStringField
 {
@@ -47,4 +48,3 @@ void MapObject::setWaypointName(AsciiString name)
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?set@AsciiStringField@@QAEXPAVAsciiString@@@Z=?setAsciiString@Dict@@QAEXW4NameKeyType@@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?setAsciiString@Dict@@QAEPAVAsciiString@@V2@@Z=?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ")
-#pragma comment(linker, "/alternatename:?g_theWaypointNameDict@@3VDict@@A=?TheKey_waypointName@@3VStaticNameKey@@B")

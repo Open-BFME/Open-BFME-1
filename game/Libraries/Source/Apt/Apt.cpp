@@ -216,7 +216,8 @@ struct BfmeStringData3AF0
 };
 extern "C" BfmeRefEMI *__identifier("?g_String012D5140@@3VBfmeStrVKI@@A");
 #define g_bfmeRefEMIa __identifier("?g_String012D5140@@3VBfmeStrVKI@@A")
-extern BfmeStringData3AF0 g_bfmeDefaultString1284;
+extern "C" BfmeStringData3AF0 __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A");
+#define g_bfmeDefaultString1284 __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A")
 extern unsigned char g_bfmeDispatchEnabled1281;
 
 class BfmeSpecXA;

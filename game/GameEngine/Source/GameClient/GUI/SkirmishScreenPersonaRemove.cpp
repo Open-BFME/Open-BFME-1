@@ -133,7 +133,8 @@ public:
 
 extern WindowManager *g_rva012F19E8WindowManager;	///< retail [0x012F19E8]
 extern GameWindowManager *TheWindowManager;
-extern UnicodeString g_personaText;
+extern "C" UnicodeString __identifier("?TheEmptyString@UnicodeString@@2V1@B");
+#define g_personaText __identifier("?TheEmptyString@UnicodeString@@2V1@B")
 extern void GadgetTextEntrySetText( GameWindow *window, UnicodeString text );
 
 class BfmeAptScreenSkirmish

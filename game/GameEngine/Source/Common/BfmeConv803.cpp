@@ -57,7 +57,8 @@ public:
 	void *m_bfmeB;
 };
 
-extern BfmeObjEBL g_bfmeObjEBL;
+extern "C" BfmeObjEBL __identifier("?Rva00EF1000Global@@3URva00EF1000Storage@@A");
+#define g_bfmeObjEBL __identifier("?Rva00EF1000Global@@3URva00EF1000Storage@@A")
 
 void bfmeGoEBL()
 {

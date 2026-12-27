@@ -54,8 +54,8 @@ class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 #define g_bfmeGameCW ( *(BfmeGameCW **)&TheLivingWorldManager )
 // Retail VA 0x012F7078 is defined by BfmeBoxInitYP.cpp.
-#pragma comment(linker, "/alternatename:?Rva012F7078Region@@3URegion2D@@A=?g_bfmeBoxYP@@3URegion2D@@A")
-extern Region2D Rva012F7078Region;
+extern "C" Region2D __identifier("?g_bfmeBoxYP@@3URegion2D@@A");
+#define Rva012F7078Region __identifier("?g_bfmeBoxYP@@3URegion2D@@A")
 
 extern "C" void __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseCoord2D@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);

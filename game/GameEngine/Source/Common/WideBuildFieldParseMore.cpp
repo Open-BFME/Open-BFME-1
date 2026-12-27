@@ -74,7 +74,8 @@ void Rva0013E170::buildFieldParse( WideMulti &p )
 	WIDE_MULTI_APPEND( p, g_voiceFieldParse, 224 );
 }
 
-extern const WideFieldParse WideTblA00212CD0[];
+extern "C" const WideFieldParse __identifier("?g_bfmeBaseTableABF@@3QBUFieldParse@@B")[];
+#define WideTblA00212CD0 __identifier("?g_bfmeBaseTableABF@@3QBUFieldParse@@B")
 extern const WideFieldParse WideTblB00212CD0[];
 
 class Rva00212CD0

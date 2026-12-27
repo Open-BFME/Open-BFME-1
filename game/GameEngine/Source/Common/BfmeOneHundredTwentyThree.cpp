@@ -36,8 +36,10 @@ void bfmeHandler30VB(void);
 void bfmeHandler31VB(void);
 void bfmeHandler32VB(void);
 
-extern BfmeProcVB g_bfmeSlot00VB;
-extern BfmeProcVB g_bfmeSlot01VB;
+extern "C" BfmeProcVB __identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA");
+#define g_bfmeSlot00VB __identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA")
+extern "C" BfmeProcVB __identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA");
+#define g_bfmeSlot01VB __identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA")
 BfmeProcVB g_bfmeSlot02VB;
 BfmeProcVB g_bfmeSlot03VB;
 BfmeProcVB g_bfmeSlot04VB;

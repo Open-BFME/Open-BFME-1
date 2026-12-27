@@ -104,7 +104,8 @@ public:
 	void bfmeForward(void);					// retail 0x000422B7
 };
 
-extern Gen_00C6FEF0Target TheBfmeObject_00C6FEF0;		// 0x12f1000
+extern "C" Gen_00C6FEF0Target __identifier("?Rva00EF1000Global@@3URva00EF1000Storage@@A");		// 0x12f1000
+#define TheBfmeObject_00C6FEF0 __identifier("?Rva00EF1000Global@@3URva00EF1000Storage@@A")
 class Gen_00C6FF00Target
 {
 public:
@@ -274,7 +275,8 @@ public:
 	void bfmeForward(void);					// retail 0x00026F35
 };
 
-extern Gen_00C70110Target TheBfmeObject_00C70110;		// 0x12f3370
+extern "C" Gen_00C70110Target __identifier("?g_q3IndexedFallback@@3UQ3IndexedItem@@A");		// 0x12f3370
+#define TheBfmeObject_00C70110 __identifier("?g_q3IndexedFallback@@3UQ3IndexedItem@@A")
 class Gen_00C70130Target
 {
 public:
@@ -449,7 +451,8 @@ public:
 	void bfmeForward(void);					// retail 0x00046BD2
 };
 
-extern Gen_00C70AB0Target TheBfmeObject_00C70AB0;		// 0x1306978
+extern "C" Gen_00C70AB0Target __identifier("?g_rva01306978Object@@3VRvaList@@A");		// 0x1306978
+#define TheBfmeObject_00C70AB0 __identifier("?g_rva01306978Object@@3VRvaList@@A")
 class Gen_00C70AD0Target
 {
 public:
@@ -464,7 +467,8 @@ public:
 	void bfmeForward(void);					// retail 0x000461DC
 };
 
-extern Gen_00C70B00Target TheBfmeObject_00C70B00;		// 0x1306f3c
+extern "C" Gen_00C70B00Target __identifier("?ShadowPoolA@@3UShadowPool@@A");		// 0x1306f3c
+#define TheBfmeObject_00C70B00 __identifier("?ShadowPoolA@@3UShadowPool@@A")
 extern Gen_00C70B00Target g_Va0134B0F4;		// 0x134b0f4
 extern Gen_00C70B00Target g_Va0134B10C;		// 0x134b10c
 // ILT 0x0002880D destructor target (pinned there as the gen-uw spelling).
@@ -479,7 +483,8 @@ public:
 	void bfmeForward(void);					// retail 0x000461DC
 };
 
-extern Gen_00C70B10Target TheBfmeObject_00C70B10;		// 0x1306f54
+extern "C" Gen_00C70B10Target __identifier("?ShadowPoolB@@3UShadowPool@@A");		// 0x1306f54
+#define TheBfmeObject_00C70B10 __identifier("?ShadowPoolB@@3UShadowPool@@A")
 class Gen_00C70B40Target
 {
 public:
@@ -675,7 +680,8 @@ public:
 	void bfmeForward(void);					// retail 0x0003B304
 };
 
-extern Gen_00C70F10Target TheBfmeObject_00C70F10;		// 0x1336e54
+// VA 0x1336e54: UnicodeString.h declares the owner.
+#define TheBfmeObject_00C70F10 (*(Gen_00C70F10Target *)&UnicodeString::TheEmptyString)
 class Gen_00C70F80Target
 {
 public:
@@ -697,7 +703,8 @@ public:
 	void bfmeForward(void);					// retail 0x008FFF30
 };
 
-extern Gen_00C70FC0Target TheBfmeObject_00C70FC0;		// 0x133f468
+extern "C" Gen_00C70FC0Target __identifier("?g_bfmeList1016@@3VBfmeList1016@@A");		// 0x133f468
+#define TheBfmeObject_00C70FC0 __identifier("?g_bfmeList1016@@3VBfmeList1016@@A")
 class Gen_00C70FD0Target
 {
 public:

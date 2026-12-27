@@ -5,7 +5,6 @@
 // Retail does not prove the class or method name.
 
 // Retail operand 0x012A7918, the key WorldHeightMap.cpp defines.
-#pragma comment(linker, "/alternatename:?GenKey0012A7918@@3VGenKey@@A=?TheKey_playerName@@3VStaticNameKey@@B")
 typedef int Int;
 typedef bool Bool;
 
@@ -124,7 +123,8 @@ private:
 
 extern const StaticNameKey TheKey_teamLibraryMapName;
 extern const StaticNameKey TheKey_teamOwner;
-extern GenKey GenKey0012A7918;
+extern "C" GenKey __identifier("?TheKey_playerName@@3VStaticNameKey@@B");
+#define GenKey0012A7918 __identifier("?TheKey_playerName@@3VStaticNameKey@@B")
 
 void SideTeams00198F00::removeOwnedTeams(int index)
 {

@@ -92,7 +92,9 @@ extern ShareBufferClass<Vector4> *g_vector4Buffer;
 extern Gen0090F680 *TheGen012F6D88;
 // Preset shaders without a recorded name. By declaration order in shader.h 24 is
 // Additive2D, 28 Alpha2D, 48 ATestSprite and 60 MultiplicativeSprite.
-extern ShaderClass g_Va012D6E24, g_Va012D6E28, g_Va012D6E30, g_Va012D6E48, g_Va012D6E60;
+extern ShaderClass g_Va012D6E24, g_Va012D6E28, g_Va012D6E30, g_Va012D6E48;
+extern "C" ShaderClass __identifier("?_PresetMultiplicativeSpriteShader@ShaderClass@@2V1@A");
+#define g_Va012D6E60 __identifier("?_PresetMultiplicativeSpriteShader@ShaderClass@@2V1@A")
 
 class Rva005F1370Owner {
   public:

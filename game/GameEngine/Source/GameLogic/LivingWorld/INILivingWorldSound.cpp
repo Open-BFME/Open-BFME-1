@@ -30,7 +30,8 @@ struct Region2DBase
 	float yMax;
 };
 
-extern const Region2DBase TheInvalidRegion;
+extern "C" const Region2DBase __identifier("?g_bfmeBoxYP@@3URegion2D@@A");
+#define TheInvalidRegion __identifier("?g_bfmeBoxYP@@3URegion2D@@A")
 
 struct LivingWorldSoundEvent
 {

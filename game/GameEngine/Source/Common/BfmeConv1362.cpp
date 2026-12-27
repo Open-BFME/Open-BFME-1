@@ -13,7 +13,8 @@
 struct BfmeParseVHI;
 
 extern BfmeParseVHI g_bfmeParseAVHI[];
-extern BfmeParseVHI g_bfmeParseBVHI[];
+extern "C" BfmeParseVHI __identifier("?g_bfmeBaseTableABF@@3QBUFieldParse@@B")[];
+#define g_bfmeParseBVHI __identifier("?g_bfmeBaseTableABF@@3QBUFieldParse@@B")
 
 const BfmeParseVHI *bfmeGetParseCVHI();
 

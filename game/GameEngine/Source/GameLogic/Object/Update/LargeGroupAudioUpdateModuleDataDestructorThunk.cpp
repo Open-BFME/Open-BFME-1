@@ -10,7 +10,8 @@ public:
     void remove(void **handle);
 };
 
-extern LGA_Global g_lgaGlobal;
+extern "C" LGA_Global __identifier("?TheBfmeObject_00C6FE10@@3VGen_00C6FE10Target@@A");
+#define g_lgaGlobal __identifier("?TheBfmeObject_00C6FE10@@3VGen_00C6FE10Target@@A")
 
 class LGA_MemberObj
 {

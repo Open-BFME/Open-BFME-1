@@ -52,7 +52,8 @@ public:
 	}
 };
 
-extern BfmeObjECFPtr g_bfmeObjECF;
+extern "C" BfmeObjECFPtr __identifier("?Rva00959410Dispatch@@3URva00959410Ptr@@A");
+#define g_bfmeObjECF __identifier("?Rva00959410Dispatch@@3URva00959410Ptr@@A")
 
 class DX8WebBrowser
 {
@@ -71,4 +72,3 @@ __declspec(noinline) bool forceIsBrowserOpen(const char *browsername)
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?g_bfmeObjECF@@3VBfmeObjECFPtr@@A=?Rva00959410Dispatch@@3URva00959410Ptr@@A")

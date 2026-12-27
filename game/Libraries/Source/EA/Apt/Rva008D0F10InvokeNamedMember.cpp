@@ -7,7 +7,8 @@
 // proprietary identity claim; types follow Rva008D16A0StringDispatch.cpp.
 struct BfmeStringData3AF0 { unsigned short m_refCount, m_length, m_capacity, m_unknown06; };
 struct BfmeStringPool3AF0 { void *m_unknown00; void (__cdecl *free)(void *); };
-extern BfmeStringData3AF0 g_bfmeDefaultString1284;
+extern "C" BfmeStringData3AF0 __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A");
+#define g_bfmeDefaultString1284 __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A")
 extern "C" BfmeStringPool3AF0 *__identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A");
 #define g_bfmeStringPool1284 __identifier("?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A")
 class BfmeStrVKI {

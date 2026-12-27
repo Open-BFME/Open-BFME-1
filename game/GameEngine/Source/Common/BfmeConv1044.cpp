@@ -81,7 +81,8 @@ public:
 	void *bfmeGet1044(void);
 };
 
-extern BfmeSrc1044 g_bfmeSrc1044;
+extern "C" BfmeSrc1044 __identifier("?TheDcPool@@3VDcPool@@A");
+#define g_bfmeSrc1044 __identifier("?TheDcPool@@3VDcPool@@A")
 extern "C" __declspec(dllimport) void * __stdcall SelectObject(void *h, int k);
 
 class BfmeF1044

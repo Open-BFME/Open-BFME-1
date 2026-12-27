@@ -24,7 +24,8 @@ struct BfmeStringPool3AF0
 	void (__cdecl *free)(void *);
 };
 
-extern EAStringData g_emptyStringData;
+extern "C" EAStringData __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A");
+#define g_emptyStringData __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A")
 extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 template <typename T>

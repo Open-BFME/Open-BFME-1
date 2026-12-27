@@ -32,7 +32,8 @@ typedef _STL::_Rb_tree<Rva00296ED0Key, Rva00296ED0Key,
 	_STL::allocator<Rva00296ED0Key> > Rva00296ED0Tree;
 
 class LGA_Global;
-extern LGA_Global g_lgaGlobal;
+extern "C" LGA_Global __identifier("?TheBfmeObject_00C6FE10@@3VGen_00C6FE10Target@@A");
+#define g_lgaGlobal __identifier("?TheBfmeObject_00C6FE10@@3VGen_00C6FE10Target@@A")
 
 class LargeGroupAudioUpdateModuleData : public LargeGroupAudioUpdateModuleDataBase
 {

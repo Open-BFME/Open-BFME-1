@@ -34,7 +34,8 @@ extern ShaderClass g_Va012D6E24;
 extern ShaderClass g_Va012D6E28;
 extern ShaderClass g_Va012D6E30;
 extern ShaderClass g_Va012D6E48;
-extern ShaderClass g_Va012D6E60;
+extern "C" ShaderClass __identifier("?_PresetMultiplicativeSpriteShader@ShaderClass@@2V1@A");
+#define g_Va012D6E60 __identifier("?_PresetMultiplicativeSpriteShader@ShaderClass@@2V1@A")
 
 class Rva005C30A0Owner {
 public:

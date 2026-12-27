@@ -5,7 +5,8 @@ struct BfmeGuidUKA
 	char m_bfmeBytes[16];
 };
 
-extern BfmeGuidUKA g_bfmeIidUKA;
+extern "C" BfmeGuidUKA __identifier("?g_bfmeIidTSA@@3UBfmeGuidTSA@@A");
+#define g_bfmeIidUKA __identifier("?g_bfmeIidTSA@@3UBfmeGuidTSA@@A")
 
 class BfmeThingUKA;
 

@@ -76,7 +76,8 @@ class EAStringC
 	bool rva0089F660(const char *pStrText);
 };
 
-extern EAStringC::StringDataC g_emptyStringData;
+extern "C" EAStringC::StringDataC __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A");
+#define g_emptyStringData __identifier("?g_rva012D5298Empty@@3VStringDataC@EAStringC@@A")
 
 __forceinline EAStringC::EAStringC()
 {
