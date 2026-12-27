@@ -2947,7 +2947,6 @@ name,address,notes
 ??0FunctorNotSet@@QAE@ABV0@@Z,0x00017107,FunctorNotSet copy constructor: copy ctor field of retail catchable type 0xDE1CB4 is ILT VA 0x00417107 jmp to body 0x7B850 (route=0x7B850)
 ??0FunctorNotSet@@QAE@XZ,0x00013A8E,FunctorNotSet default constructor ILT (jmp to imported std::exception ctor): called before each retail throw pushing ThrowInfo 0xDE1CE4 (retail 0x7B811 and 25 more sites); replaces BfmeErr1042/1043/FatalErrorContext aliases
 ??0GBB_DeepBase@@QAE@PAVThing@@PBVModuleData@@@Z,0x000170E4,GettingBuiltBehavior ModuleFactory body calls the shared ObjectModule constructor ILT
-??0GODupBase@@QAE@XZ,0x0001901A,local helper name for shared Snapshot+SubsystemInterface combined base ctor (retail body 0x001B0D20/thunk 0x0001901A); real retail identity unknown, additive pin for dup_6bc530 call resolution
 ??0GameFont@@QAE@XZ,0x000310A7,constructor ILT to 0x004735A0
 ??0GameInfo@@QAE@XZ,0x0002D5BF,SkirmishGameInfo retail base-constructor thunk
 ??0GameLogic@@QAE@XZ,0x003928E0,Win32GameEngine::createGameLogic calls this body before installing W3DGameLogic primary and Snapshot vtables; body begins with SubsystemInterface construction and initializes the GameLogic layout established by its matched destructor
