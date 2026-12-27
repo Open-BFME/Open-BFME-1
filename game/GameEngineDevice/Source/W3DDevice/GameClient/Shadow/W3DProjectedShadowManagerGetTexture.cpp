@@ -12,7 +12,7 @@ public:
 	void Release_Ref(void);
 };
 
-class BFMEWaterTrackTexture
+class TextureBaseClass
 {
 public:
 	void Release_Ref(void);
@@ -26,14 +26,14 @@ public:
 	~BFMEWaterTrackTextureHandle(void)
 	{
 		if (m_texture)
-			((BFMEWaterTrackTexture *)m_texture)->Release_Ref();
+			((TextureBaseClass *)m_texture)->Release_Ref();
 	}
 	BFMEWaterTrackTextureHandle &operator=(const BFMEWaterTrackTextureHandle &that)
 	{
 		if (that.m_texture)
 			++*(unsigned short *)((Char *)that.m_texture + 4);
 		if (m_texture)
-			((BFMEWaterTrackTexture *)m_texture)->Release_Ref();
+			((TextureBaseClass *)m_texture)->Release_Ref();
 		m_texture = that.m_texture;
 		return *this;
 	}
@@ -96,11 +96,6 @@ class W3DShadowTexture : public RefCountClass, public HashableClass
 public:
 	W3DShadowTexture(void) throw();
 
-	void Set_Name(const Char *name)
-	{
-		strncpy(m_namebuf, name, sizeof(m_namebuf) - 1);
-		m_namebuf[sizeof(m_namebuf) - 1] = 0;
-	}
 	void setTexture(const BFMEWaterTrackTextureHandle &texture) { m_texture = texture; }
 
 	Char m_namebuf[32];
@@ -161,7 +156,8 @@ W3DShadowTexture *W3DProjectedShadowManager::getTexture(const Char *name)
 		((ShroudTexture *)&handle)->getFilter()->Set_Mip_Mapping(TextureFilterClass::FILTER_TYPE_NONE);
 
 		W3DShadowTexture *created = new W3DShadowTexture;
-		created->Set_Name(textureName);
+		strncpy(created->m_namebuf, textureName, sizeof(created->m_namebuf) - 1);
+		created->m_namebuf[sizeof(created->m_namebuf) - 1] = 0;
 		m_W3DShadowTextureManager->addTexture(created);
 		created->setTexture(handle);
 		texture = created;

@@ -9,6 +9,8 @@ extern "C" double sin(double); extern "C" double cos(double);
 class DamageInfo;
 class SlowDeathBehavior { public: virtual void beginSlowDeath(const DamageInfo *); };
 struct Rva0029AB10Coord3D { float x,y,z; };
+#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+template <int N> class BitFlags { public: unsigned int words[6]; };
 struct SixWords001FFFC0 { unsigned int words[6]; };
 struct Data001FFFC0 { char pad000[0x224]; SixWords001FFFC0 field224; float field23c; };
 struct Speed001FFFC0 { char pad000[0x470]; float field470; };
@@ -99,7 +101,7 @@ virtual void slot144();
 virtual void slot148();
 virtual void slot14c();
 virtual Speed001FFFC0 *slot150();
-int rva0027B000(float, Rva0029AB10Coord3D *, Rva0029AB10Coord3D *, SixWords001FFFC0);
+bool findClearPosition0027B000(float, const Coord3D *, Coord3D *, BitFlags<192>);
 };
 class TerrainLogic { public:
 virtual void slot00();
@@ -136,7 +138,7 @@ void DeathFlight001FFFC0::begin(const DamageInfo *info)
     physics->field5d=true;
    }
   }
-  ai->rva0027B000(data->field23c,&position,&position,data->field224);
+  ai->findClearPosition0027B000(data->field23c,(const Coord3D *)&position,(Coord3D *)&position,*(BitFlags<192> *)&data->field224);
  }
  position.z=TheTerrainLogic->slot18(position.x,position.y,0);
  fielda0=position;

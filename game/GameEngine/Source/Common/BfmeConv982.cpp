@@ -5,6 +5,13 @@
 
 class BfmeZ982;
 
+class ProjectileUpdateInterface;
+class Object
+{
+public:
+	ProjectileUpdateInterface *getProjectileUpdateInterface() const;
+};
+
 class BfmeY982
 {
 public:
@@ -15,8 +22,6 @@ public:
 	virtual void bfmeVY4982();
 	virtual void bfmeVY5982();
 	virtual BfmeZ982 *bfmeNext982B();
-
-	BfmeY982 *bfmeConv982B();
 };
 
 class BfmeSrc982
@@ -95,7 +100,8 @@ void __stdcall bfmeGo982B(int a)
 	if (!y)
 		return;
 
-	BfmeZ982 *z = y->bfmeConv982B()->bfmeNext982B();
+	BfmeZ982 *z = reinterpret_cast<BfmeY982 *>(
+		reinterpret_cast<const Object *>(y)->getProjectileUpdateInterface())->bfmeNext982B();
 
 	if (!z)
 		return;
@@ -116,25 +122,14 @@ public:
 	void bfmeEnd982C0078B4F0();
 };
 
-class Rva00785FD0Renderer;
+class Rva00785FD0Renderer
+{
+public:
+	void Rva0078C440();
+};
 extern Rva00785FD0Renderer *g_rva00785FD0Renderer;
 
-void bfmeStep982C(void);
-
-void bfmeGo982C(BfmeT982 *t)
-{
-	if (!t)
-		return;
-
-	bfmeStep982C();
-
-	if (!g_rva00785FD0Renderer)
-		return;
-
-	reinterpret_cast<BfmeHub982 *>(g_rva00785FD0Renderer)->bfmeBegin982C();
-	t->bfmeTouch982C();
-	reinterpret_cast<BfmeHub982 *>(g_rva00785FD0Renderer)->bfmeEnd982C0078B4F0();
-}
+void rva00785FD0Flush(void);
 
 int __cdecl bfmeHelpWI(int color);
 
@@ -252,4 +247,19 @@ void Rva007845D0::method(void)
 		m_backend->slot38((int)x, (int)y, 1, 1);
 	else
 		m_backend->slot34((int)x, (int)y);
+}
+
+void bfmeGo982C(BfmeT982 *t)
+{
+	if (!t)
+		return;
+
+	rva00785FD0Flush();
+
+	if (!g_rva00785FD0Renderer)
+		return;
+
+	g_rva00785FD0Renderer->Rva0078C440();
+	reinterpret_cast<Rva007845D0 *>(t)->method();
+	reinterpret_cast<BfmeHub982 *>(g_rva00785FD0Renderer)->bfmeEnd982C0078B4F0();
 }

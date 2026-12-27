@@ -89,6 +89,8 @@ class basic_ostream : virtual public basic_ios<CharT, Traits>
 public:
 	basic_ostream(basic_streambuf<CharT, Traits> *streambuf);
 	virtual ~basic_ostream();
+	void _M_put_nowiden(const CharT *text);
+	basic_ostream<CharT, Traits> &put(CharT character);
 };
 
 template <class CharT, class Traits, class Alloc>
@@ -185,11 +187,11 @@ void writeDefaultAlphaHeader(const void *self, File *file,
 	const char *name = ((ModuleClassView *)((unsigned char *)self + 4))
 		->getClass()->name;
 	for (unsigned int indent = *flags; indent > 0; --indent)
-		reinterpret_cast<StreamWriter *>(&stream)->indent(' ');
-	reinterpret_cast<StreamWriter *>(&stream)->append(
+		stream.put(' ');
+	stream._M_put_nowiden(
 		FXParticleSystem::GetKey(FXParticleSystem::MODULE_CATEGORY_ALPHA));
-	reinterpret_cast<StreamWriter *>(&stream)->append(" = ");
-	reinterpret_cast<StreamWriter *>(&stream)->append(name);
+	stream._M_put_nowiden(" = ");
+	stream._M_put_nowiden(name);
 	reinterpret_cast<StreamWriter *>(&stream)->separate('\n');
 	writeStreamText(*file,
 		reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());

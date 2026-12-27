@@ -65,17 +65,17 @@ public:
 		return StringBase<WideChar>::compare( *(const StringBase<WideChar> *)&other );
 	}
 
-	void concat( const UnicodeString &other )
-	{
-		const Int length = other.m_data ? other.m_data->m_length : 0;
-		const WideChar *text = other.m_data
-			? other.m_data->m_text
-			: &BFMEEmptyUnicodeString;
-		StringBase<WideChar>::concat( text, length );
-	}
-
 	void translate( const AsciiString &src );
 };
+
+static __forceinline void appendUnicode( UnicodeString &dst, const UnicodeString &src )
+{
+	struct Raw { struct { int r; unsigned short len; unsigned short cap; WideChar t[1]; } *d; };
+	const Raw *other = (const Raw *)&src;
+	const Int length = other->d ? other->d->len : 0;
+	const WideChar *text = other->d ? other->d->t : &BFMEEmptyUnicodeString;
+	((StringBase<WideChar> *)&dst)->concat( text, length );
+}
 
 inline Bool operator==( const UnicodeString &left, const UnicodeString &right )
 {
@@ -125,7 +125,7 @@ UnicodeString GetReplayFilenameFromListbox( GameWindow *listbox, Int index )
 
 	UnicodeString ext;
 	ext.translate( RecorderClass::getReplayExtention() );
-	fname.concat( ext );
+	appendUnicode( fname, ext );
 
 	return fname;
 }
