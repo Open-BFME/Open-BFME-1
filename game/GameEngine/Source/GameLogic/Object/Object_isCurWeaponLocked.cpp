@@ -4,13 +4,18 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
+extern "C" void __identifier("?m@Gen_001eaf40@@QAEHXZ")() throw(...);
 class BFMEWeaponSetLockShim
 {
 public:
-	int getCurWeaponLockedStatus() const;
+	__forceinline int getCurWeaponLockedStatus() const
+	{
+		union { void (*symbol)(); int (BFMEWeaponSetLockShim::*member)() const; } call;
+		call.symbol = &__identifier("?m@Gen_001eaf40@@QAEHXZ");
+		return (this->*call.member)();
+	}
 // Nothing defines this name; its pin is the five-byte ILT ?j_000201e4@@YAXXZ
 // (game/gen_small/thunks_015.cpp, matched gen-thunk, target 0x005eaf40), so bind it there.
-#pragma comment(linker, "/alternatename:?getCurWeaponLockedStatus@BFMEWeaponSetLockShim@@QBEHXZ=?j_000201e4@@YAXXZ")
 
 };
 

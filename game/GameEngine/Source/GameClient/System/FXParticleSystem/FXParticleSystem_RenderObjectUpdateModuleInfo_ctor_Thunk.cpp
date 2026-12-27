@@ -4,6 +4,7 @@ class Xfer;
 
 namespace FXParticleSystem {
 
+extern "C" void __identifier("?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z")() throw(...);
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ClientRandomValue.h
 class GameClientRandomVariable
 {
@@ -19,7 +20,12 @@ public:
 	{
 	}
 
-	void setRange(float minimum, float maximum, DistributionType distribution);
+	__forceinline void setRange(float minimum, float maximum, DistributionType distribution)
+	{
+		union { void (*symbol)(); void (GameClientRandomVariable::*member)(float, float, DistributionType); } call;
+		call.symbol = &__identifier("?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z");
+		(this->*call.member)(minimum, maximum, distribution);
+	}
 
 private:
 	DistributionType m_distribution;

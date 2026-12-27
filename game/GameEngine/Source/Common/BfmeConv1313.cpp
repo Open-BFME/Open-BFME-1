@@ -27,7 +27,7 @@ extern "C" void __cdecl __identifier("?unidentifiedSlot07@SubsystemInterface@@UA
 extern "C" void __cdecl __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")();
 extern "C" void __identifier("?init@GameEngine@@UAEXHQAPAD@Z")() throw(...);
 extern "C" void __identifier("?execute@GameEngine@@UAEXXZ")() throw(...);
-extern "C" void __cdecl __identifier("?j_000190f6@@YAXXZ")();
+extern "C" void __cdecl __identifier("?setFramesPerSecondLimit@GameEngine@@UAEXH@Z")();
 extern "C" void __identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?setFirstUpdate@AcademyStats@@QAEX_N@Z")() throw(...);
 extern "C" void __identifier("?getQuitting@GameEngine@@UAE_NXZ")() throw(...);
@@ -66,7 +66,7 @@ extern "C" void *__identifier("?g_bfme928Vft@@3PADA")[] =
 	(void *)&__identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z"),
 	(void *)&__identifier("?init@GameEngine@@UAEXHQAPAD@Z"),
 	(void *)&__identifier("?execute@GameEngine@@UAEXXZ"),
-	(void *)&__identifier("?j_000190f6@@YAXXZ"),
+	(void *)&__identifier("?setFramesPerSecondLimit@GameEngine@@UAEXH@Z"),
 	(void *)&__identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ"),
 	(void *)&__identifier("?setFirstUpdate@AcademyStats@@QAEX_N@Z"),
 	(void *)&__identifier("?getQuitting@GameEngine@@UAE_NXZ"),

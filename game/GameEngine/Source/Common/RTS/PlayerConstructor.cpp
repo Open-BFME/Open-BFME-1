@@ -19,6 +19,9 @@ inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->r
 class BfmeBaseVUQ { public: virtual ~BfmeBaseVUQ() {} };
 class Handicap { public: Handicap(); float m_handicaps[2][2]; };
 class Xfer;
+extern "C" void __identifier("?bfmeSeed@Gen_000C7C40@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva000CBB30Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?Rva000CBB20Noop@@YAXXZ")() throw(...);
 // Command: retail names it through its Snapshot name getter (literal "Command");
 // its own unit is CommandLifetime000CBAF0.cpp. Slot order follows Snapshot.
 class Command : public BfmeBaseVUQ {
@@ -26,9 +29,24 @@ public:
     Command() : m_04(100),m_08(0),m_0c(0),m_10(0),m_14(0) {}
     virtual ~Command();
 protected:
-    virtual void LoadPostProcess();
-    virtual const char *GetSnapshotName();
-    virtual void DoXfer(Xfer &xfer);
+    virtual void LoadPostProcess()
+    {
+        union { void (*symbol)(); void (Command::*member)(); } call;
+        call.symbol = &__identifier("?Rva000CBB20Noop@@YAXXZ");
+        (this->*call.member)();
+    }
+    virtual const char *GetSnapshotName()
+    {
+        union { void (*symbol)(); const char * (Command::*member)(); } call;
+        call.symbol = &__identifier("?name@Rva000CBB30Named@@QBEPBDXZ");
+        return (this->*call.member)();
+    }
+    virtual void DoXfer(Xfer &xfer)
+    {
+        union { void (*symbol)(); void (Command::*member)(Xfer &); } call;
+        call.symbol = &__identifier("?bfmeSeed@Gen_000C7C40@@QAEXPAVBfmeSeedTarget@@@Z");
+        (this->*call.member)(xfer);
+    }
 public:
     int m_04,m_08,m_0c,m_10,m_14;
 };

@@ -162,7 +162,7 @@ public:
 };
 
 // Retail calls ILT 0x0001E64B, which the ledger defines as ?j_0001e64b@@YAXXZ.
-extern void j_0001e64b();
+extern "C" void __cdecl __identifier("?bfmeGo934E@BfmeThing934E@@QAEDPAX@Z")() throw(...);
 typedef bool (BfmeSinkBUB::*BfmeAskBUBCall)(void *);
 template<class T> T iltMemberCall(void (*p)()) { union { void (*plain)(); T member; } call; call.plain = p; return call.member; }
 
@@ -191,7 +191,7 @@ static __declspec(noinline) bool rva0058B610(Object *object, int *rank, float *f
 	Rva0037F220Iterator nextRaw = TheExperienceLevelSystem->rva0037F220(*(Rva0037F220Iterator *)&node);
 	const Iterator004B25D0 &next = *(Iterator004B25D0 *)&nextRaw;
 	if ((TheExperienceLevelSystem->*check)(next)
-		&& (((BfmeSinkBUB *)TheExperienceLevelSystem)->*iltMemberCall<BfmeAskBUBCall>(j_0001e64b))(object))
+		&& (((BfmeSinkBUB *)TheExperienceLevelSystem)->*iltMemberCall<BfmeAskBUBCall>(__identifier("?bfmeGo934E@BfmeThing934E@@QAEDPAX@Z")))(object))
 	{
 		int cap;
 		if (!object->m_210->m((int)&cap) || *rank < cap)

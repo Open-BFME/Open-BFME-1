@@ -381,6 +381,7 @@ virtual void slot34();
 };
 extern "C" void __identifier("?setRva0026ED70@AIUpdateInterface@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z")() throw(...);
+extern "C" void __identifier("?friend_notifyStateMachineChanged@AIUpdateInterface@@UAEXXZ")() throw(...);
 class Rva001D0610AI {public:
 __forceinline void rva0027DEF0(int a1)
 {
@@ -388,7 +389,12 @@ __forceinline void rva0027DEF0(int a1)
     call.symbol = &__identifier("?setAttitude@AIUpdateInterface@@QAEXW4AttitudeType@@@Z");
     (this->*call.member)(a1);
 }
-void rva0026ED10();
+__forceinline void rva0026ED10()
+{
+    union { void (*symbol)(); void (Rva001D0610AI::*member)(); } call;
+    call.symbol = &__identifier("?friend_notifyStateMachineChanged@AIUpdateInterface@@UAEXXZ");
+    (this->*call.member)();
+}
 __forceinline void rva0026ED70(void*a1)
 {
     union { void (*symbol)(); void (Rva001D0610AI::*member)(void*); } call;

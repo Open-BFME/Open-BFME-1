@@ -123,10 +123,16 @@ int __stdcall bfmeGo939D(char v)
 
 extern char g_bfme939Str[];
 
+extern "C" void __identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z")() throw(...);
 class BfmeSub939E
 {
 public:
-	void bfmeCall939E(int *out, char *s);
+	__forceinline void bfmeCall939E(int *out, char *s)
+	{
+		union { void (*symbol)(); void (BfmeSub939E::*member)(int *, char *); } call;
+		call.symbol = &__identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z");
+		(this->*call.member)(out, s);
+	}
 };
 
 void bfmeGo939E(BfmeSub939E *a)

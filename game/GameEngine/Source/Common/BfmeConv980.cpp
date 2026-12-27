@@ -65,15 +65,20 @@ public:
 // Retail 0x012ef1d8: use the existing data owner; retain the local pointee view.
 extern class ThingFactory *TheThingFactory;
 
+extern "C" void __identifier("?bfmeAtVLH@BfmeVecVLH@@QAEPAUBfmeElemVLH@@H@Z")() throw(...);
 class BfmeA980
 {
 public:
 	void *bfmeGo980A(int a);
-	BfmeRecA980 *bfmeMake980A(int a);
+	__forceinline BfmeRecA980 *bfmeMake980A(int a)
+	{
+		union { void (*symbol)(); BfmeRecA980 * (BfmeA980::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeAtVLH@BfmeVecVLH@@QAEPAUBfmeElemVLH@@H@Z");
+		return (this->*call.member)(a);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00025347@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeMake980A@BfmeA980@@QAEPAUBfmeRecA980@@H@Z=?j_00025347@@YAXXZ")
 
 	char m_bfmePad[0x10];
 	int m_bfmeSlot;
@@ -98,11 +103,15 @@ class BfmeB980
 {
 public:
 	void *bfmeGo980B(int a);
-	BfmeRecB980 *bfmeMake980B(int a);
+	__forceinline BfmeRecB980 *bfmeMake980B(int a)
+	{
+		union { void (*symbol)(); BfmeRecB980 * (BfmeB980::*member)(int); } call;
+		call.symbol = &__identifier("?bfmeAtVLH@BfmeVecVLH@@QAEPAUBfmeElemVLH@@H@Z");
+		return (this->*call.member)(a);
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00025347@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeMake980B@BfmeB980@@QAEPAUBfmeRecB980@@H@Z=?j_00025347@@YAXXZ")
 
 	char m_bfmePad[0x10];
 	int m_bfmeSlot;

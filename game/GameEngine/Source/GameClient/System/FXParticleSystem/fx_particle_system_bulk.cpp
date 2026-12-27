@@ -638,8 +638,18 @@ static __forceinline void xferInteger_272CD(Xfer &xfer, int &value)
     typedef void (__cdecl *Function)(Xfer &, int &);
     reinterpret_cast<Function>(&__identifier("?xferIntegerParticlePriority@@YAXAAVXfer@@AAH@Z"))(xfer, value);
 }
-void xferInteger_44FD0(Xfer &xfer, int &value);
-void xferInteger_48851(Xfer &xfer, int &value);
+extern "C" void __identifier("?Rva0010C380@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
+static __forceinline void xferInteger_44FD0(Xfer &xfer, int &value)
+{
+    typedef void (__cdecl *Function)(Xfer &, int &);
+    reinterpret_cast<Function>(&__identifier("?Rva0010C380@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, value);
+}
+extern "C" void __identifier("?Rva0010C360@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
+static __forceinline void xferInteger_48851(Xfer &xfer, int &value)
+{
+    typedef void (__cdecl *Function)(Xfer &, int &);
+    reinterpret_cast<Function>(&__identifier("?Rva0010C360@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, value);
+}
 void parseFXList_851EE0(INI *ini, void *data, void *store, const void *userData);
 
 // The store global: ?TheFXListStore@@3PAVFXListStore@@A @ 0x012F144C, defined in
@@ -648,6 +658,8 @@ void parseFXList_851EE0(INI *ini, void *data, void *store, const void *userData)
 class FXListStore;
 extern FXListStore *TheFXListStore;
 
+extern "C" void __identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z")() throw(...);
+extern "C" void __identifier("?Rva005F2E00WriteCollisionHeader@@YAXPBXPAVFile@@PAI@Z")() throw(...);
 namespace FXParticleSystem {
 
 // CategoryModuleTemplate<6>'s destructor (0x005BFDD0) is defined in
@@ -660,8 +672,16 @@ template<> CategoryModuleTemplateBase<6>::~CategoryModuleTemplateBase();
 // CategoryModuleTemplateBase04DestructorThunk.cpp.
 template<> CategoryModuleTemplateBase<5>::~CategoryModuleTemplateBase();
 
-void writeDrawTemplateBase(const void *self, File &file, const unsigned int *flags);
-void writeDrawInfo(File &file, const unsigned int *flags);
+static __forceinline void writeDrawTemplateBase(const void *self, File &file, const unsigned int *flags)
+{
+    typedef void (__cdecl *Function)(const void *, File &, const unsigned int *);
+    reinterpret_cast<Function>(&__identifier("?Rva005F2E00WriteCollisionHeader@@YAXPBXPAVFile@@PAI@Z"))(self, file, flags);
+}
+static __forceinline void writeDrawInfo(File &file, const unsigned int *flags)
+{
+    typedef void (__cdecl *Function)(File &, const unsigned int *);
+    reinterpret_cast<Function>(&__identifier("?Rva005EE1D0Finish@@YAXPAVFile@@PAI@Z"))(file, flags);
+}
 
 class FileWriteShim
 {
@@ -1654,9 +1674,15 @@ private:
     unsigned char m_storage[0x0c];
 };
 
+extern "C" void __identifier("??0QuadDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class QuadDrawTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (QuadDrawTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0QuadDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 class QuadDrawModuleCtorShim {
@@ -1760,9 +1786,15 @@ public:
     }
 };
 
+extern "C" void __identifier("??0StreakDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 class StreakDrawTemplateCopyCtorShim {
 public:
-    void construct(const void *source);
+    __forceinline void construct(const void *source)
+    {
+        union { void (*symbol)(); void (StreakDrawTemplateCopyCtorShim::*member)(const void *); } call;
+        call.symbol = &__identifier("??0StreakDrawModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z");
+        (this->*call.member)(source);
+    }
 };
 
 class StreakDrawTemplateAllocation {

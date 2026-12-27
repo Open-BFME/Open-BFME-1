@@ -117,10 +117,16 @@ public:
 	void notify(BfmeBlockVKP *block, int unused1, int unused2);
 };
 
+extern "C" void __identifier("?friend_notifyStateMachineChanged@AIUpdateInterface@@UAEXXZ")() throw(...);
 class BfmeUpdVKP
 {
 public:
-	void bfmeUpdateVKP();
+	__forceinline void bfmeUpdateVKP()
+	{
+		union { void (*symbol)(); void (BfmeUpdVKP::*member)(); } call;
+		call.symbol = &__identifier("?friend_notifyStateMachineChanged@AIUpdateInterface@@UAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class Object
@@ -143,7 +149,6 @@ public:
 };
 
 #pragma comment(linker, "/alternatename:?notify@BfmeNotifyThunk@@QAEXPAVBfmeBlockVKP@@HH@Z=?j_0001343f@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeUpdateVKP@BfmeUpdVKP@@QAEXXZ=?j_0003611a@@YAXXZ")
 
 void Object::rva001CCD20TransferContainedCondition(int clearBit, int setBit)
 {

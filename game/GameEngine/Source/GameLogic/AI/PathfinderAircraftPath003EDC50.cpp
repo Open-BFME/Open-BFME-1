@@ -29,13 +29,19 @@ enum LocomotorAppearance
 	LOCO_WINGS = 3
 };
 
+extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
 // The BFME locomotor template uses the existing typed override-chain helper
 // at ILT 0x000022BB; its one-level view is distinct from the Zero Hour
 // Overridable spelling used by the shared headers.
 class LocomotorOverridable
 {
 public:
-	LocomotorOverridable *friend_getFinalOverride(void);
+	__forceinline LocomotorOverridable *friend_getFinalOverride()
+	{
+		union { void (*symbol)(); LocomotorOverridable * (LocomotorOverridable::*member)(); } call;
+		call.symbol = &__identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ");
+		return (this->*call.member)();
+	}
 
 	// The inline OVERRIDE access below advances one link before calling the
 	// typed retail walker at 0x000022BB.

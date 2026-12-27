@@ -39,11 +39,17 @@ public:
 	void release();
 };
 
+extern "C" void __identifier("??0Rva003CC780Record@@QAE@ABU0@@Z")() throw(...);
 // 0x003CC780 is the record's copy constructor (Rva003CC780RecordCopyConstructor.cpp).
 class Rva003CC780CopyView
 {
 public:
-	void rva003CC780( const void *other );
+	__forceinline void rva003CC780(const void *other)
+	{
+		union { void (*symbol)(); void (Rva003CC780CopyView::*member)(const void *); } call;
+		call.symbol = &__identifier("??0Rva003CC780Record@@QAE@ABU0@@Z");
+		(this->*call.member)(other);
+	}
 };
 
 // The grid's cell record.  Its vector shares every body with the vector of

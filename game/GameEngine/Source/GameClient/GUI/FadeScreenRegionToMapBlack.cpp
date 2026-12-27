@@ -63,14 +63,19 @@ public:
 };
 extern GameWindowTransitionsHandler *TheTransitionHandler;
 
+extern "C" void __identifier("?isFinished@GameWindowTransitionsHandler@@QAE_NXZ")() throw(...);
 class TransitionHandler
 {
 public:
-	bool isFinished();
+	__forceinline bool isFinished()
+	{
+		union { void (*symbol)(); bool (TransitionHandler::*member)(); } call;
+		call.symbol = &__identifier("?isFinished@GameWindowTransitionsHandler@@QAE_NXZ");
+		return (this->*call.member)();
+	}
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00042e6f@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?isFinished@TransitionHandler@@QAE_NXZ=?j_00042e6f@@YAXXZ")
 };
 
 class Rva004893D0ByteClear

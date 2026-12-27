@@ -12,6 +12,7 @@ public:
 	int m_value;
 };
 
+extern "C" void __identifier("?erase@?$vector@UBfmeVecElem_000FAFF0@@V?$allocator@UBfmeVecElem_000FAFF0@@@_STL@@@_STL@@QAEPAUBfmeVecElem_000FAFF0@@PAU3@0@Z")() throw(...);
 class BfmeSubCC
 {
 public:
@@ -20,7 +21,12 @@ public:
 	{
 	}
 
-	void bfmeInitCC(int first, int second);
+	__forceinline void bfmeInitCC(int first, int second)
+	{
+		union { void (*symbol)(); void (BfmeSubCC::*member)(int, int); } call;
+		call.symbol = &__identifier("?erase@?$vector@UBfmeVecElem_000FAFF0@@V?$allocator@UBfmeVecElem_000FAFF0@@@_STL@@@_STL@@QAEPAUBfmeVecElem_000FAFF0@@PAU3@0@Z");
+		(this->*call.member)(first, second);
+	}
 
 	int m_bfmeACC;
 	int m_bfmeBCC;

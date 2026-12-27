@@ -6,6 +6,7 @@
 #include "../../../Include/Lib/Coord3D.h"
 
 
+extern "C" void __identifier("??$__uninitialized_copy@PAUCoord3D@@PAU1@@_STL@@YAPAUCoord3D@@PAU1@00ABU__false_type@0@@Z")() throw(...);
 namespace _STL
 {
 struct __false_type {};
@@ -24,8 +25,11 @@ class __node_alloc
 };
 static inline void *vectorLargeAllocate(unsigned int bytes) { return ::operator new(bytes); }
 static inline void *vectorSmallAllocate(unsigned int bytes) { return __node_alloc<true, 0>::_M_allocate(bytes); }
-Coord3D *__cdecl coord3DUninitializedCopy(const Coord3D *first,
-	const Coord3D *last, Coord3D *result, const __false_type &);
+static __forceinline Coord3D *__cdecl coord3DUninitializedCopy(const Coord3D *first, const Coord3D *last, Coord3D *result, const __false_type &a4)
+{
+    typedef Coord3D * (__cdecl *Function)(const Coord3D *, const Coord3D *, Coord3D *, const __false_type &);
+    return reinterpret_cast<Function>(&__identifier("??$__uninitialized_copy@PAUCoord3D@@PAU1@@_STL@@YAPAUCoord3D@@PAU1@00ABU__false_type@0@@Z"))(first, last, result, a4);
+}
 
 template <class Type>
 class allocator {};

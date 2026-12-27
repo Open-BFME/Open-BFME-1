@@ -12,7 +12,7 @@ struct BfmeNode1105;
 extern "C" BfmeNode1105 *__cdecl __identifier(
 	"?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z")(
 	BfmeNode1105 *);
-extern "C" void __cdecl __identifier("?j_0000cea5@@YAXXZ")();
+extern "C" void __cdecl __identifier("?clear@GenBase003BB1E0@@QAEXXZ")();
 
 typedef void (__fastcall *BfmeDrop1105Thunk)(BfmeK1105 *);
 
@@ -44,7 +44,7 @@ void BfmeW1105::bfmeGo1105A(void)
 
 	while (p != h) {
 		if (p->m_bfme14)
-			((BfmeDrop1105Thunk)__identifier("?j_0000cea5@@YAXXZ"))(p->m_bfme14);
+			((BfmeDrop1105Thunk)__identifier("?clear@GenBase003BB1E0@@QAEXXZ"))(p->m_bfme14);
 		p = __identifier(
 			"?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z")(p);
 		h = m_bfme00;

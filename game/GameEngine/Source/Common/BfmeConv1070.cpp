@@ -2,10 +2,16 @@
 
 class BfmeX1070;
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeR1070
 {
 public:
-	void bfmeRun1070(BfmeX1070 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
+	__forceinline void bfmeRun1070(BfmeX1070 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h)
+	{
+		union { void (*symbol)(); void (BfmeR1070::*member)(BfmeX1070 *, char *, int, char *, char *, char *, char *, char *); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, b, c, d, e, f, g, h);
+	}
 };
 
 // The global at 0x012F19E8 is EA's

@@ -13,6 +13,9 @@
 
 #include "../System/snapshot.h"
 
+extern "C" void __identifier("?bfmeSeed@Gen_000C7C40@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva000CBB30Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?Rva000CBB20Noop@@YAXXZ")() throw(...);
 class Command : public Snapshot
 {
 public:
@@ -20,9 +23,24 @@ public:
 	virtual ~Command();
 
 protected:
-	virtual void LoadPostProcess();
-	virtual const char *GetSnapshotName();
-	virtual void DoXfer(Xfer &xfer);
+	virtual void LoadPostProcess()
+	{
+		union { void (*symbol)(); void (Command::*member)(); } call;
+		call.symbol = &__identifier("?Rva000CBB20Noop@@YAXXZ");
+		(this->*call.member)();
+	}
+	virtual const char *GetSnapshotName()
+	{
+		union { void (*symbol)(); const char * (Command::*member)(); } call;
+		call.symbol = &__identifier("?name@Rva000CBB30Named@@QBEPBDXZ");
+		return (this->*call.member)();
+	}
+	virtual void DoXfer(Xfer &xfer)
+	{
+		union { void (*symbol)(); void (Command::*member)(Xfer &); } call;
+		call.symbol = &__identifier("?bfmeSeed@Gen_000C7C40@@QAEXPAVBfmeSeedTarget@@@Z");
+		(this->*call.member)(xfer);
+	}
 
 private:
 	int m_04;

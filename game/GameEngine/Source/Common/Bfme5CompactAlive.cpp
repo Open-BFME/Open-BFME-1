@@ -4,16 +4,12 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeIsAlive@BfmeItemAK@@QAE_NXZ=?j_00001c03@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeRestart@Gen_0018BC70@@AAEXXZ=?j_0003f1fc@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeResume@Gen_0018BC70@@AAEXXZ=?j_0000764e@@YAXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeIsAlive@BfmeItemAK@@QAE_NXZ=?j_00001c03@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeRestart@Gen_0018BC70@@AAEXXZ=?j_0003f1fc@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeResume@Gen_0018BC70@@AAEXXZ=?j_0000764e@@YAXXZ")
 // A compaction that drops the entries whose owner says they are done and
 // hands the vector back to the caller.
 //
@@ -60,14 +56,26 @@ public:
 	BfmeItemAK **m_bfmeEnd;					// +0x08
 };
 
+extern "C" void __identifier("?liveObjects@Rva0018BB10Roster@@QAEABV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeResume@Gen_0018BC70@@AAEPAVBfmeVecAK@@XZ")() throw(...);
 class Gen_0018BC70
 {
 public:
 	BfmeVecAK *bfmeCompact(bool restart);
 
 private:
-	void bfmeRestart(void);					// retail thunk 0x0003F1FC -> 0x0043F1FC
-	void bfmeResume(void);					// retail thunk 0x0000764E -> 0x0040764E
+	__forceinline void bfmeRestart()
+	{
+		union { void (*symbol)(); void (Gen_0018BC70::*member)(); } call;
+		call.symbol = &__identifier("?liveObjects@Rva0018BB10Roster@@QAEABV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@XZ");
+		(this->*call.member)();
+	} // retail thunk 0x0003F1FC -> 0x0043F1FC
+	__forceinline void bfmeResume()
+	{
+		union { void (*symbol)(); void (Gen_0018BC70::*member)(); } call;
+		call.symbol = &__identifier("?bfmeResume@Gen_0018BC70@@AAEPAVBfmeVecAK@@XZ");
+		(this->*call.member)();
+	} // retail thunk 0x0000764E -> 0x0040764E
 
 	int m_bfmeHead[4];					// +0x00
 	BfmeVecAK m_bfmeVector;					// +0x10

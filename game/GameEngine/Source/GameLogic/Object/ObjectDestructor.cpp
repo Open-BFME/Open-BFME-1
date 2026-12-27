@@ -178,10 +178,33 @@ extern ShroudManager *TheShroudManager;
 class AIGroup { public: bool remove(Object *); };
 class BfmeQ1086 { public: void bfmeGo1086A(); };
 
+extern "C" void __identifier("?DoXfer@Object@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001D3E60Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva001CEE10@Object@@MAEXXZ")() throw(...);
 class Object : public Thing, public Snapshot, public Rva00C9EE28, public Rva00C9EE00, public Rva00C9EDD0
 {
 public:
-	virtual const char *GetSnapshotName(); virtual void LoadPostProcess(); virtual void DoXfer(Xfer &);
+	virtual const char *GetSnapshotName()
+	{
+		struct Body {};
+		union { void (*symbol)(); const char * (Body::*member)(); } call;
+		call.symbol = &__identifier("?name@Rva001D3E60Named@@QBEPBDXZ");
+		return (reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)();
+	}
+	virtual void LoadPostProcess()
+	{
+		struct Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?rva001CEE10@Object@@MAEXXZ");
+		(reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)();
+	}
+ virtual void DoXfer(Xfer &a1)
+ {
+     struct Body {};
+     union { void (*symbol)(); void (Body::*member)(Xfer &); } call;
+     call.symbol = &__identifier("?DoXfer@Object@@MAEXAAVXfer@@@Z");
+     (reinterpret_cast<Body &>(static_cast<Snapshot &>(*this)).*call.member)(a1);
+ }
 	virtual void reactToTransformChange(const Matrix3D *, const Coord3D *, Real);
 	virtual void base064Slot0(); virtual void base06CSlot0(); virtual void base070Slot0();
 	virtual void vbaseSlot0(); virtual void vbaseSlot1(); virtual void vbaseSlot2(); virtual void vbaseSlot3(); virtual void vbaseSlot4();

@@ -18,7 +18,7 @@ inline __declspec(noinline) const T *StringBase<T>::reverseFind(T c) const
 }
 
 
-extern void j_00017bd9();
+extern "C" void __cdecl __identifier("??0AsciiString@@QAE@XZ")() throw(...);
 class BFMERetailAsciiString
 {
 public:
@@ -37,7 +37,7 @@ class Rva002E5090StaticMessage
 public:
     __forceinline Rva002E5090StaticMessage()
     {
-        (reinterpret_cast<Rva002E5090CtorCall *>(this)->*Rva002E5090CtorPointer<Rva002E5090Ctor>(j_00017bd9))();
+        (reinterpret_cast<Rva002E5090CtorCall *>(this)->*Rva002E5090CtorPointer<Rva002E5090Ctor>(__identifier("??0AsciiString@@QAE@XZ")))();
     }
     // The static's atexit teardown (0x00C6FE40, _$E2) jumps to the
     // out-of-line string destructor through its ILT 0x0000D828.

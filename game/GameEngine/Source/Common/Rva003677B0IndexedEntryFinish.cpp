@@ -29,7 +29,7 @@ private:
 	Rva003677B0Entry *m_last;
 };
 
-extern void j_0003fe09();
+extern "C" void __cdecl __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z")() throw(...);
 
 class Rva003677B0IndexedEntries
 {
@@ -52,7 +52,7 @@ void Rva003677B0IndexedEntries::finish( int index )
 		entry.m_state = 4;
 		typedef void (Rva003677B0Entry::*Call)(void *, bool);
 		union { void (*raw)(); Call member; } call;
-		call.raw = j_0003fe09;
+		call.raw = __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z");
 		(entry.*call.member)( &entry.m_value, false );
 	}
 }

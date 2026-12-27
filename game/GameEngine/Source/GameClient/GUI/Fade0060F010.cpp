@@ -35,7 +35,7 @@ public:
 };
 
 extern GameLogic *TheGameLogic;
-extern void j_0002615c();
+extern "C" void __cdecl __identifier("?bfmeGoEN@BfmeThingEN@@QAEXPAVBfmeItemEN@@@Z")() throw(...);
 
 class LivingWorldRegion
 {
@@ -251,7 +251,7 @@ static __forceinline void clearRegion( Glo012F1028Type *owner )
 {
 	reinterpret_cast<Rva003C48E0 *>( owner )->rva003C48E0();
 }
-extern void j_000353b4();
+extern "C" void __cdecl __identifier("?load003C4160@Transfer003C3D90@@QAEHPAVXfer@@@Z")() throw(...);
 
 void Rva003C48E0::rva003C48E0()
 {
@@ -275,13 +275,13 @@ void Rva003C48E0::rva003C48E0()
 	xfer.readAt009D89E0( file, &fileVersion );
 	typedef int (Rva003C48E0::*LoadFunction)( Xfer * );
 	union { void (*raw)(void); LoadFunction member; } loadFunction;
-	loadFunction.raw = j_000353b4;
+	loadFunction.raw = __identifier("?load003C4160@Transfer003C3D90@@QAEHPAVXfer@@@Z");
 	int version = (this->*loadFunction.member)( &xfer );
 	livingWorldCampaignManagerView()->transfer( &xfer );
 	m_field28->transfer( &xfer );
 	typedef int (GameLogic::*LogicFunction)( Xfer * );
 	union { void (*raw)(void); LogicFunction member; } logicFunction;
-	logicFunction.raw = j_0002615c;
+	logicFunction.raw = __identifier("?bfmeGoEN@BfmeThingEN@@QAEXPAVBfmeItemEN@@@Z");
 	(TheGameLogic->*logicFunction.member)( &xfer );
 	g_bfmeGameCW->transfer( &xfer );
 

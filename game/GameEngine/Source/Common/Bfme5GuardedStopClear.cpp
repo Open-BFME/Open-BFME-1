@@ -11,7 +11,7 @@ public:
 	BfmeStopState *m_bfmeState;
 };
 
-void j_00015e2e();
+extern "C" void __cdecl __identifier("?rva0037C600@Rva0037C310Owner@@QAEXXZ")() throw(...);
 
 class Gen_0028EFD0
 {
@@ -32,7 +32,7 @@ void Gen_0028EFD0::bfmeClear(void)
 	{
 		// One-argument fastcall places this in ECX, like a no-argument thiscall.
 		typedef void (__fastcall *BfmeStopCall)(BfmeStopF *);
-		reinterpret_cast<BfmeStopCall>(&j_00015e2e)(stopper);
+		reinterpret_cast<BfmeStopCall>(&__identifier("?rva0037C600@Rva0037C310Owner@@QAEXXZ"))(stopper);
 		m_bfmeStopper = 0;
 	}
 }

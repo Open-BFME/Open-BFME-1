@@ -121,14 +121,19 @@ inline BfmeElemF **bfmeCopyElems(BfmeElemF **destination, BfmeElemF **first, Bfm
 	return (BfmeElemF **)((char *)memmove(destination, first, bytes) + bytes);
 }
 
+extern "C" void __identifier("?rva0037C600@Rva0037C310Owner@@QAEXXZ")() throw(...);
 class BfmeStopF
 {
 public:
-	void bfmeStop(void);					// retail thunk 0x00015E2E -> 0x0037C600
+	__forceinline void bfmeStop()
+	{
+		union { void (*symbol)(); void (BfmeStopF::*member)(); } call;
+		call.symbol = &__identifier("?rva0037C600@Rva0037C310Owner@@QAEXXZ");
+		(this->*call.member)();
+	} // retail thunk 0x00015E2E -> 0x0037C600
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_00015e2e@@YAXXZ
 // (game/gen_small/thunks_010.cpp, matched gen-thunk), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeStop@BfmeStopF@@QAEXXZ=?j_00015e2e@@YAXXZ")
 
 class Gen_002901C0
 {

@@ -6,7 +6,7 @@ public:
 	bool active() const;
 };
 
-extern void j_000179bd();
+extern "C" void __cdecl __identifier("?isPlayerActive@Player@@QBE_NXZ")() throw(...);
 
 typedef bool (__fastcall *Rva000DF7F0ActiveCall)(const Rva000DF7F0Player *);
 
@@ -21,5 +21,5 @@ public:
 
 int Rva000DF7F0::inactive() const
 {
-	return !((Rva000DF7F0ActiveCall)j_000179bd)(m_player);
+	return !((Rva000DF7F0ActiveCall)__identifier("?isPlayerActive@Player@@QBE_NXZ"))(m_player);
 }

@@ -19,10 +19,15 @@
 // Retail IAT VA 0x0135945C imports MSVCR71!memmove.
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *dest, const void *src, unsigned int count);
 
+extern "C" void __identifier("??2@YAPAXI@Z")() throw(...);
 namespace _STL
 {
 
-void *__cdecl vectorLargeAllocate(unsigned int bytes);		// retail 0x00881F30
+static __forceinline void *__cdecl vectorLargeAllocate(unsigned int bytes)
+{
+    typedef void * (__cdecl *Function)(unsigned int);
+    return reinterpret_cast<Function>(&__identifier("??2@YAPAXI@Z"))(bytes);
+}// retail 0x00881F30
 void *__cdecl vectorSmallAllocate(unsigned int bytes);		// retail 0x0082E540
 void __cdecl vectorLargeDeallocate(void *p);			// retail 0x00881EB0
 

@@ -80,13 +80,19 @@ inline static Bool areAllies(const Player *p1, const Player *p2)
 	return false;
 }
 
+extern "C" void __identifier("?UPDATE@SubsystemInterface@@QAEXXZ")() throw(...);
 //-------------------------------------------------------------------------------------------------
 class VictoryConditions : public VictoryConditionsInterface
 {
 public:
 	VictoryConditions();
 	
-	void init( void );
+	__forceinline void init()
+	{
+		union { void (*symbol)(); void (VictoryConditions::*member)(); } call;
+		call.symbol = &__identifier("?UPDATE@SubsystemInterface@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void reset( void );
 	void update( void );
 
@@ -121,7 +127,6 @@ private:
 //-------------------------------------------------------------------------------------------------
 // ?init@VictoryConditions@@UAEXXZ: retail body 0x35f1d0 lives in game/GameEngine/Source/GameClient/GameClient.cpp;
 // the Zero Hour body here was a second strong definition.
-#pragma comment(linker, "/alternatename:?init@VictoryConditions@@UAEXXZ=?j_0004585e@@YAXXZ")
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/victory_conditions.cpp

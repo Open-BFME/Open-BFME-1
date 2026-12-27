@@ -136,10 +136,16 @@ void BfmeThingFGD::bfmeGoFGD()
 	bfmeCmpFGD(sb, sa);
 }
 
+extern "C" void __identifier("?bfmeGo1034A@@YGXHH@Z")() throw(...);
 class BfmeResFGE
 {
 public:
-	void bfmeUseFGE(void *b, void *c);
+	__forceinline void bfmeUseFGE(void *b, void *c)
+	{
+		union { void (*symbol)(); void (BfmeResFGE::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?bfmeGo1034A@@YGXHH@Z");
+		(this->*call.member)(b, c);
+	}
 };
 
 class BfmeGlobFGE

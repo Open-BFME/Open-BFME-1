@@ -12,22 +12,267 @@ class Snapshot { public: virtual ~Snapshot(); };
 class BfmeByteStream;
 extern "C" void __identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeActivate@Gen009D6300@@QAE_NPAX@Z")() throw(...);
+extern "C" void __identifier("?IsLoading@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0006B390True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?IsCRC@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?IsLightCRC@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?endBlock@XferSave@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?method@Rva009D6E00@@UAEXI@Z")() throw(...);
+extern "C" void __identifier("?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z")() throw(...);
+extern "C" void __identifier("?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVVersion@0@@Z")() throw(...);
+extern "C" void __identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBColor@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURealRange@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURegion2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVCoord2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURegion3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUICoord3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAM@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AA_J@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAI@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAH@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAG@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAF@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAE@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAD@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AA_N@Z")() throw(...);
+extern "C" void __identifier("?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z")() throw(...);
+extern "C" void __identifier("?XferEnum@XferSave@@UAEXPAXPBXI@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0006b3a0@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?getShouldFade@AudioEventRTS@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z")() throw(...);
+extern "C" void __identifier("?XferImpl@XferMD5CRC@@QAEXPAXPBXI@Z")() throw(...);
 class Rva009D8630BlockWriter {
 public:
 	Rva009D8630BlockWriter();
 	virtual ~Rva009D8630BlockWriter();
-	virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4();
-	virtual int beginBlock(const char *name); virtual void slot6(); virtual void slot7(); virtual void slot8();
-	virtual void slot9(); virtual void slot10(); virtual void slot11();
-	virtual void xferSnapshot(Snapshot*);
-	virtual void slot13(); virtual void slot14(); virtual void slot15(); virtual void slot16();
-	virtual void slot17(); virtual void slot18(); virtual void slot19(); virtual void slot20();
-	virtual void slot21(); virtual void slot22(); virtual void slot23(); virtual void slot24();
-	virtual void slot25(); virtual void slot26(); virtual void slot27(); virtual void slot28();
-	virtual void xferUnsignedInt(unsigned int*);
-	virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33();
-	virtual void slot34(); virtual void slot35(); virtual void slot36();
-	virtual void xferEnum(void *context, const void *bytes, unsigned int count);
+	virtual void slot1()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?IsLoading@Xfer@@UBE_NXZ");
+		(this->*call.member)();
+	}
+	virtual void slot2()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?get@Rva0006B390True@@QBE_NXZ");
+		(this->*call.member)();
+	}
+	virtual void slot3()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?IsCRC@Xfer@@UBE_NXZ");
+		(this->*call.member)();
+	}
+	virtual void slot4()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?IsLightCRC@Xfer@@UBE_NXZ");
+		(this->*call.member)();
+	}
+	virtual int beginBlock(const char *name);
+	virtual void slot6()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?endBlock@XferSave@@UAEXXZ");
+		(this->*call.member)();
+	}
+	virtual void slot7()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?method@Rva009D6E00@@UAEXI@Z");
+		(this->*call.member)();
+	}
+	virtual void slot8()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z");
+		(this->*call.member)();
+	}
+	virtual void slot9()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z");
+		(this->*call.member)();
+	}
+	virtual void slot10()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVVersion@0@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot11()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z");
+		(this->*call.member)();
+	}
+	virtual void xferSnapshot(Snapshot *snapshot)
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(Snapshot *); } call;
+		call.symbol = &__identifier("?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z");
+		(this->*call.member)(snapshot);
+	}
+	virtual void slot13()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot14()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot15()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBColor@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot16()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURealRange@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot17()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot18()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURegion2D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot19()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUICoord2D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot20()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVCoord2D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot21()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot22()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURegion3D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot23()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUICoord3D@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot24()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot25()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot26()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVAsciiString@@@Z");
+		(this->*call.member)();
+	}
+	virtual void slot27()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAM@Z");
+		(this->*call.member)();
+	}
+	virtual void slot28()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AA_J@Z");
+		(this->*call.member)();
+	}
+	virtual void xferUnsignedInt(unsigned int *value)
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(unsigned int *); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAI@Z");
+		(this->*call.member)(value);
+	}
+	virtual void slot30()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAH@Z");
+		(this->*call.member)();
+	}
+	virtual void slot31()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAG@Z");
+		(this->*call.member)();
+	}
+	virtual void slot32()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAF@Z");
+		(this->*call.member)();
+	}
+	virtual void slot33()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAE@Z");
+		(this->*call.member)();
+	}
+	virtual void slot34()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAD@Z");
+		(this->*call.member)();
+	}
+	virtual void slot35()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AA_N@Z");
+		(this->*call.member)();
+	}
+	virtual void slot36()
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(); } call;
+		call.symbol = &__identifier("?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z");
+		(this->*call.member)();
+	}
+	virtual void xferEnum(void *context, const void *bytes, unsigned int count)
+	{
+		union { void (*symbol)(); void (Rva009D8630BlockWriter::*member)(void *, const void *, unsigned int); } call;
+		call.symbol = &__identifier("?XferEnum@XferSave@@UAEXPAXPBXI@Z");
+		(this->*call.member)(context, bytes, count);
+	}
 	__forceinline bool open(BfmeByteStream*a1)
 	{
 		union { void (*symbol)(); bool (Rva009D8630BlockWriter::*member)(BfmeByteStream*); } call;
@@ -46,9 +291,37 @@ class BFMECRCWriter: public Rva009D8630BlockWriter {
 public:
 	BFMECRCWriter(bool full): full(full), crc(0) {}
 	// These slots differ from the base writer in retail vtable 0x01075B08.
-	virtual void slot3(); virtual void slot4(); virtual int beginBlock(const char *name); virtual void slot11();
+	virtual void slot3()
+	{
+		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
+		call.symbol = &__identifier("?m@Gen_0006b3a0@@QAE_NXZ");
+		(this->*call.member)();
+	}
+	virtual void slot4()
+	{
+		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
+		call.symbol = &__identifier("?getShouldFade@AudioEventRTS@@QBE_NXZ");
+		(this->*call.member)();
+	}
+	virtual int beginBlock(const char *name)
+	{
+		union { void (*symbol)(); int (BFMECRCWriter::*member)(const char *); } call;
+		call.symbol = &__identifier("?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z");
+		return (this->*call.member)(name);
+	}
+	virtual void slot11()
+	{
+		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
+		call.symbol = &__identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z");
+		(this->*call.member)();
+	}
 	// Final slot +0x94 is the recovered rotate/add accumulator at 0x009D6330.
-	virtual void xferEnum(void *context, const void *bytes, unsigned int count);
+	virtual void xferEnum(void *context, const void *bytes, unsigned int count)
+	{
+		union { void (*symbol)(); void (BFMECRCWriter::*member)(void *, const void *, unsigned int); } call;
+		call.symbol = &__identifier("?XferImpl@XferMD5CRC@@QAEXPAXPBXI@Z");
+		(this->*call.member)(context, bytes, count);
+	}
 	bool full; unsigned int crc;
 };
 // The exact parameter-check transfer is currently ledgered with this older

@@ -7,10 +7,16 @@
 
 extern int g_bfmeVtableVY[];					// retail 0x010EDAD8
 
+extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
 class BfmeWideVY
 {
 public:
-	BfmeWideVY(const BfmeWideVY &other);
+	__forceinline BfmeWideVY(const BfmeWideVY &other)
+	{
+		union { void (*symbol)(); void (BfmeWideVY::*member)(const BfmeWideVY &); } call;
+		call.symbol = &__identifier("??0?$StringBase@G@@AAE@ABV0@@Z");
+		(this->*call.member)(other);
+	}
 	~BfmeWideVY(void);
 
 private:

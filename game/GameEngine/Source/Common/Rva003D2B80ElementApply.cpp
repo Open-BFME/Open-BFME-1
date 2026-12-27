@@ -15,8 +15,8 @@ struct Rva003D2E00Region
 
 class Rva003D2B80Source;
 
-extern void j_00020af4(void);
-extern void j_0004afcf(void);
+extern "C" void __cdecl __identifier("??1?$vector@UGen003D1380Elem@@V?$allocator@UGen003D1380Elem@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __cdecl __identifier("?update@Rva003D2B80Child@@QAEXPAV1@00@Z")() throw(...);
 
 extern void rva003D2B80ReleaseRaw(void);
 
@@ -73,7 +73,7 @@ void Rva003D2E00ElementCall::apply(const Rva003D2E00Region *)
 				void (*raw)(void);
 				void (Rva003D2B80Entries::*member)();
 			} dtor;
-			dtor.raw = j_00020af4;
+			dtor.raw = __identifier("??1?$vector@UGen003D1380Elem@@V?$allocator@UGen003D1380Elem@@@_STL@@@_STL@@QAE@XZ");
 			(((Rva003D2B80Entries *)&child->m_entries)->*dtor.member)();
 			union
 			{
@@ -102,7 +102,7 @@ void Rva003D2E00ElementCall::apply(const Rva003D2E00Region *)
 		void (*raw)(void);
 		void (Rva003D2B80Child::*member)(Rva003D2B80Child *, Rva003D2B80Child *, Rva003D2B80Child *);
 	} update;
-	update.raw = j_0004afcf;
+	update.raw = __identifier("?update@Rva003D2B80Child@@QAEXPAV1@00@Z");
 	(m_children[0]->*update.member)(m_children[1], m_children[2], m_children[3]);
 	(m_children[1]->*update.member)(m_children[0], m_children[3], m_children[2]);
 	(m_children[2]->*update.member)(m_children[3], m_children[0], m_children[1]);
