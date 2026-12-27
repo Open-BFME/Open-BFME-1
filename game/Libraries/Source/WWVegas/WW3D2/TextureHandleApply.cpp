@@ -120,10 +120,12 @@ public:
 };
 #undef BFME_D3D_SLOT
 
-extern Rva006C9270Device *Rva01340534Device;
+extern "C" Rva006C9270Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define Rva01340534Device __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern Rva006C9270Texture *Rva0133F478Textures[];
 extern unsigned int number_of_DX8_calls;
-extern unsigned int Rva01340560TextureChanges;
+extern "C" unsigned int __identifier("?texture_changes@DX8Wrapper@@1IA");
+#define Rva01340560TextureChanges __identifier("?texture_changes@DX8Wrapper@@1IA")
 
 static __forceinline void Set_DX8_Texture(unsigned int stage, Rva006C9270Texture *texture)
 {

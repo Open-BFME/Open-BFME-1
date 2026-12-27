@@ -67,7 +67,8 @@ public:
 	unsigned m_caps;
 };
 
-extern W3DRadarFormatCaps *TheW3DRadarFormatCaps;
+extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define TheW3DRadarFormatCaps (*(W3DRadarFormatCaps **)&__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"))
 extern Vector3 ShadowCameraPosition;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h

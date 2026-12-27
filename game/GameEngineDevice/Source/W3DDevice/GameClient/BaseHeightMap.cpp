@@ -150,7 +150,8 @@ __declspec(noinline) void __cdecl BaseHeightMapScorchSetZBias(Int bias)
 	BFMEZBiasSetter::set(static_cast<Real>(bias));
 }
 void __cdecl BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
-extern UnsignedInt BaseHeightMapScorchStageChanges;
+extern "C" UnsignedInt __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define BaseHeightMapScorchStageChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
 
 namespace {
 	typedef HRESULT (__stdcall *BFMESetSamplerState)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);

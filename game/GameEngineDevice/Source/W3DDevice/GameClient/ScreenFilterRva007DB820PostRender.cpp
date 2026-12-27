@@ -17,7 +17,8 @@ struct DeviceVtable {
  char p7[4]; long (__stdcall *SetPixelShaderConstantF)(Device*,unsigned,const float*,unsigned);
 };
 struct Device { DeviceVtable*v; };
-extern Device *ScreenDevice;
+extern "C" struct IDirect3DDevice8 *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define ScreenDevice (*(Device **)&__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A"))
 extern bool ScreenSnapshot;
 extern unsigned ScreenRenderStates[];
 extern unsigned ScreenTextureStageStates[][32];

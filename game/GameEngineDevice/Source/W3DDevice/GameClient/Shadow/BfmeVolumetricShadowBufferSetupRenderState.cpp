@@ -21,7 +21,8 @@ static inline int decrementRef(int *p) { return --*p; }
 
 
 extern VertexMaterialClass *ScreenMaterial;      // 0x1340EC4 -- shared model global
-extern unsigned TheBoxTextureDirtyMask;          // 0x133F49C -- shared model global
+extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");          // 0x133F49C -- shared model global
+#define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 
 class ShaderClass;
 

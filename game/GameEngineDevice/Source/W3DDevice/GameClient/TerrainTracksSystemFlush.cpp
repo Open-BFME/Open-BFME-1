@@ -165,11 +165,14 @@ class TextureBaseClass;
 void BoxSetTexture(unsigned int stage, TextureBaseClass *&texture);
 
 extern VertexMaterialClass *ScreenMaterial;		// 0x01340EC4
-extern unsigned int ScreenCurrentShader;		// 0x01340EC0
-extern unsigned int TheBoxTextureDirtyMask;		// 0x0133F49C
+extern "C" unsigned int __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");		// 0x01340EC0
+#define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
+extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");		// 0x0133F49C
+#define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern Real g_worldMatrix[16];					// 0x0134108C
 extern unsigned short Rva0134112CIndexBaseOffset;// 0x0134112C, the cached index offset
-extern bool g_rva007A2330Flag;					// 0x012D6DFC
+extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");					// 0x012D6DFC
+#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/shader.h
 class ShaderClass

@@ -19,7 +19,8 @@ extern ShaderClass TheScorchShader; // 0x012BAD70
 
 
 extern VertexMaterialClass *ScreenMaterial;   // 0x01340EC4
-extern unsigned TheBoxTextureDirtyMask;       // 0x0133F49C
+extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");       // 0x0133F49C
+#define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 
 struct Device;
 struct DeviceVtable { char pad[0xE8]; long (__stdcall *GetVSConstant)(Device *, unsigned, void *); };
@@ -31,7 +32,8 @@ struct Device { DeviceVtable *v; };
 void bfmeDrawFilterUV(int, int, Coord2D *);
 
 class DX8CapsLike { public: char pad[0x28]; char npatches; };
-extern DX8CapsLike *TheDX8Caps; // 0x01340578
+extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"); // 0x01340578
+#define TheDX8Caps (*(DX8CapsLike **)&__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"))
 
 
 void Rva00711600FilterDraw(unsigned color, unsigned mask, bool useAltCluster, unsigned altMaskValue)

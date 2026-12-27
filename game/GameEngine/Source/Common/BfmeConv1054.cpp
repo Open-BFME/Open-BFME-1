@@ -207,7 +207,8 @@ struct BfmeE1054
 	BfmeVt1054 *m_bfmeVt;
 };
 
-extern int g_bfmeCount1054;
+extern "C" unsigned int __identifier("?matrix_changes@DX8Wrapper@@1IA");
+#define g_bfmeCount1054 (*(int *)&__identifier("?matrix_changes@DX8Wrapper@@1IA"))
 extern unsigned int number_of_DX8_calls;
 
 void bfmeGo1054E(int a, int b)

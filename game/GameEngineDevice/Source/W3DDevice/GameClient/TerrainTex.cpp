@@ -547,7 +547,8 @@ struct Rva006D4FF0Device
 #undef ALPHA_DEVICE_SLOT
 
 extern unsigned int number_of_DX8_calls;
-extern unsigned int Rva01340568StageChanges;
+extern "C" unsigned int __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define Rva01340568StageChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
 
 struct Rva006C9270Texture
 {
@@ -598,7 +599,8 @@ struct Rva006C9270Device
 };
 
 extern Rva006C9270Texture *Rva0133F478Textures[];
-extern unsigned int Rva01340560TextureChanges;
+extern "C" unsigned int __identifier("?texture_changes@DX8Wrapper@@1IA");
+#define Rva01340560TextureChanges __identifier("?texture_changes@DX8Wrapper@@1IA")
 
 static __forceinline void AlphaSetTexture(unsigned int stage,
 	Rva006C9270Texture *texture)

@@ -87,7 +87,8 @@ public:
 	Bool supportTextureFormat(WW3DFormat format);
 };
 
-extern W3DRadarFormatCaps *TheW3DRadarFormatCaps;
+extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define TheW3DRadarFormatCaps (*(W3DRadarFormatCaps **)&__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"))
 
 static __declspec(noinline) WW3DFormat findFormat(const WW3DFormat formats[])
 {

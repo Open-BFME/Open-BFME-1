@@ -64,7 +64,8 @@ class DX8Wrapper
 extern int g_rva009371E0;
 extern int g_bfmeBytesEA;
 extern int g_bfmeBlocksEA;
-extern unsigned char *BfmeCurrentCaps;
+extern "C" unsigned char *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define BfmeCurrentCaps __identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A")
 extern unsigned NPatchesLevel;
 
 static int sorting_polygons;

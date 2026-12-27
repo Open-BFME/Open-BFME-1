@@ -558,7 +558,8 @@ struct BFMEInvalidateDevice8
 };
 
 // Retail sets this byte while releasing the current render-state buffers.
-extern unsigned char g_rva007A2330Flag;
+extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
+#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 
 // Retail calls ILT 0x000261E3 in ExactStaticThunks.cpp for these six stage changes.
 extern "C" void __cdecl __identifier("?Set_DX8_Texture_Stage_State@DX8Wrapper@@SAXIKI@Z")(unsigned, unsigned long, unsigned);

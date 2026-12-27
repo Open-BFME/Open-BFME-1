@@ -46,8 +46,10 @@ public:
 };
 extern int g_Va012C8394;
 int g_Va012D6DB0 = -1;
-extern int g_Va012D6DB4;
-extern int g_Va012D6DB8;
+extern "C" int __identifier("?ResolutionWidth@DX8Wrapper@@1HA");
+#define g_Va012D6DB4 __identifier("?ResolutionWidth@DX8Wrapper@@1HA")
+extern "C" int __identifier("?ResolutionHeight@DX8Wrapper@@1HA");
+#define g_Va012D6DB8 __identifier("?ResolutionHeight@DX8Wrapper@@1HA")
 extern int g_Va012D7198;
 int g_Va012ED614 = 0;
 class Waypoint;
@@ -117,7 +119,8 @@ int g_Va0133F460 = 0;					// retail 0x0133F460
 int g_Va013400CC = 0;					// retail 0x013400CC
 int g_Va013400F8 = 0;					// retail 0x013400F8
 int g_Va0134052C = 0;					// retail 0x0134052C
-extern int g_Va01340578;
+extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define g_Va01340578 (*(int *)&__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"))
 int g_Va01341140 = 0;					// retail 0x01341140
 namespace Debug_Statistics { extern int last_frame_sorting_polygons; }
 namespace Debug_Statistics { extern int last_frame_dx8_skin_vertices; }

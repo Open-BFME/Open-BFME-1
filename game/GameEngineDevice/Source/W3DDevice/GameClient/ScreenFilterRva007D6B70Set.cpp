@@ -27,12 +27,16 @@ struct Device;
 struct DeviceVtable {char pad[0xe4]; int (__stdcall *SetRenderState)(Device*,unsigned long,unsigned);};
 struct Device{DeviceVtable *v;};
 extern VertexMaterialClass *ScreenMaterial;
-extern unsigned TheBoxTextureDirtyMask;
-extern bool ScreenShaderDirty;
-extern unsigned ScreenCurrentShader;
+extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
+#define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
+extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
+#define ScreenShaderDirty __identifier("?Rva012D6DFCShaderDirty@@3_NA")
+extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
 extern bool ScreenSnapshot;
 extern unsigned ScreenRenderStates[];
-extern Device *ScreenDevice;
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern unsigned ScreenStateChanges,number_of_DX8_calls;
 class DX8Wrapper {
 public:

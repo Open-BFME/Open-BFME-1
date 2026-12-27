@@ -65,11 +65,13 @@ struct Device
 	DeviceVtable *v;
 };
 
-extern Device *ScreenDevice;
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern unsigned ScreenTextureStageStates[8][32];
 extern bool ScreenSnapshot;
 extern unsigned number_of_DX8_calls;
-extern unsigned ScreenTextureStageStateChanges;
+extern "C" unsigned __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define ScreenTextureStageStateChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
 
 class DX8Wrapper
 {

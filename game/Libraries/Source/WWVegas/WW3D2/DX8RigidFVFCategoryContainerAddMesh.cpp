@@ -173,7 +173,8 @@ public:
 	VertexMaterialClass *Peek_Single_Material(int pass) const { return CurMatDesc->Material[pass]; }
 };
 
-extern unsigned char *BfmeCurrentCaps;
+extern "C" unsigned char *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define BfmeCurrentCaps __identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A")
 extern unsigned NPatchesLevel;
 
 class Vertex_Split_Table

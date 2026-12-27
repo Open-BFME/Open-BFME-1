@@ -49,8 +49,10 @@ class TextureBaseClass;
 class VertexBufferClass;
 class IndexBufferClass;
 extern unsigned number_of_DX8_calls;
-extern unsigned ScreenRenderStateChanges;
-extern unsigned BaseHeightMapScorchStageChanges;
+extern "C" unsigned __identifier("?render_state_changes@DX8Wrapper@@1IA");
+#define ScreenRenderStateChanges __identifier("?render_state_changes@DX8Wrapper@@1IA")
+extern "C" unsigned __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define BaseHeightMapScorchStageChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
 extern bool Rva0133F451Snapshot;
 
 class DX8Wrapper

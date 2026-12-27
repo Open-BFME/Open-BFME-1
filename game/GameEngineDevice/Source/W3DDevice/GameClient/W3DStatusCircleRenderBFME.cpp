@@ -99,12 +99,16 @@ struct Device
 };
 
 extern VertexMaterialClass *ScreenMaterial;
-extern unsigned TheBoxTextureDirtyMask;
+extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
+#define TheBoxTextureDirtyMask __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern bool ScreenSnapshot;
 extern unsigned ScreenRenderStates[];
-extern unsigned ScreenCurrentShader;
-extern Device *ScreenDevice;
-extern unsigned ScreenStateChanges;
+extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define ScreenCurrentShader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
+extern "C" unsigned __identifier("?render_state_changes@DX8Wrapper@@1IA");
+#define ScreenStateChanges __identifier("?render_state_changes@DX8Wrapper@@1IA")
 extern unsigned number_of_DX8_calls;
 
 class DX8Wrapper
@@ -132,7 +136,8 @@ extern ScriptEngine *TheScriptEngine;
 // retired debt: ??m_needUpdate@W3DStatusCircle@@1_NA@@3_NA replaced with ?m_needUpdate@W3DStatusCircle@@1_NA
 extern "C" bool __identifier("?m_needUpdate@W3DStatusCircle@@1_NA");
 extern float g_worldMatrix[16];
-extern unsigned char g_rva007A2330Flag;
+extern "C" unsigned char __identifier("?Rva012D6DFCShaderDirty@@3_NA");
+#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 extern float g_bfmeDefaultBU;
 
 // Retail 0x01075350 is ?g_rva01075350@@3MB (data_rows.csv,

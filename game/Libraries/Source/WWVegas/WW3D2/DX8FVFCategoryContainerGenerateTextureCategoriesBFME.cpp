@@ -7,7 +7,6 @@
 // BfmeHandleCX handle, as the matched Change_Polygon_Renderer_* siblings do.
 
 // Retail 0x01340578 is DX8Wrapper::CurrentCaps (dxwrapper.cpp).
-#pragma comment(linker, "/alternatename:?BfmeCurrentCaps@@3PAEA=?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A")
 #include "../WWLib/multilist.h"
 
 class TextureClass
@@ -140,7 +139,8 @@ public:
 	SortingIndexBufferClass(unsigned short index_count);
 };
 
-extern unsigned char *BfmeCurrentCaps;
+extern "C" unsigned char *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A");
+#define BfmeCurrentCaps __identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A")
 extern unsigned NPatchesLevel;
 
 const unsigned MAX_ADDED_TYPE_COUNT = 64;

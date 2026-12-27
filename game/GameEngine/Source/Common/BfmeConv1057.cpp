@@ -122,7 +122,8 @@ struct BfmeE1057
 };
 
 extern unsigned int number_of_DX8_calls;
-extern int g_bfmeB1057;
+extern "C" unsigned int __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define g_bfmeB1057 (*(int *)&__identifier("?texture_stage_state_changes@DX8Wrapper@@1IA"))
 
 void bfmeGo1057C(int a, int b, int c)
 {

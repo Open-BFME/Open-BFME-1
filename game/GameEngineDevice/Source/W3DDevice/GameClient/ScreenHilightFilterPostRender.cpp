@@ -19,7 +19,8 @@ struct Device{DeviceVtable*v;};
 #include "../../../../Libraries/Include/Lib/Coord2D.h"
 class Vector3{public:float X,Y,Z;};
 class DX8Wrapper{public:static void Set_Render_Target(IDirect3DSurface8*,bool);static void Clear(bool,bool,bool,const Vector3&,float,float,unsigned);static void Set_DX8_Render_State(unsigned long,unsigned);static void Apply_Render_State_Changes();};
-extern Device *HighlightDevice;
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define HighlightDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern bool HighlightRendering;
 // Retail's highlight "Settings" pointer is the GlobalData global at 0x012ED5C8;
 // keep only the member view this function reads.

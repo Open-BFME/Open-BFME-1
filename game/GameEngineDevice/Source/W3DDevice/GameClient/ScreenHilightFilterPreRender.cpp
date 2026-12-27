@@ -13,7 +13,8 @@ class W3DRadarResetSurface{public:IDirect3DSurface8*p;~W3DRadarResetSurface();};
 W3DRadarResetSurface getBackBufferSurface006e(int);
 #include "../../../../Libraries/Source/WWVegas/WWMath/vector3.h"
 class DX8Wrapper{public:static void Set_Render_Target(IDirect3DSurface8*,bool);static void Clear(bool,bool,bool,const Vector3&,float,float,unsigned);};
-extern Device *HighlightDevice;
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define HighlightDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 extern bool g_bfmeDirtyCU;
 // Retail spells the global at 0x012ED5C8 `GlobalData *TheWritableGlobalData`;
 // this TU only reads the highlight `active` flag, so it keeps a local view of
@@ -65,4 +66,3 @@ bool ScreenHilightFilter::preRender(bool &skip,int &mode){
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?bfmeCurrentCU@@YAIXZ=?m@Gen_00421e10@@QAEIXZ")
 #pragma comment(linker, "/alternatename:?bfmeCopyCuSnap@@YAXPAX0@Z=?rva00719CD0CreateGaussianVector@W3DShaderManager@@SAXPAV?$vector@URva00719AF0Element@@V?$allocator@URva00719AF0Element@@@_STL@@@_STL@@PBUGaussianParams@@@Z")
-#pragma comment(linker, "/alternatename:?HighlightDevice@@3PAUDevice@@A=?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")

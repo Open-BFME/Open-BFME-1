@@ -216,7 +216,8 @@ struct RenderStateStruct
 	ShaderClass shader;
 	VertexMaterialClass *material;
 };
-extern unsigned int Rva0133F49CChanged;
+extern "C" unsigned int __identifier("?render_state_changed@DX8Wrapper@@1IA");
+#define Rva0133F49CChanged __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern bool Rva0133F451Snapshot;
 extern unsigned int number_of_DX8_calls;
 

@@ -199,11 +199,16 @@ public:
   static int setShroudTex(int);
 };
 extern unsigned number_of_DX8_calls;
-extern unsigned BaseHeightMapScorchStageChanges;
+extern "C" unsigned __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA");
+#define BaseHeightMapScorchStageChanges __identifier("?texture_stage_state_changes@DX8Wrapper@@1IA")
 extern bool Rva0133F451Snapshot;
-extern unsigned Rva01340EC0Shader, Rva0133F49CChanged;
+extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");
+#define Rva01340EC0Shader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
+extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
+#define Rva0133F49CChanged __identifier("?render_state_changed@DX8Wrapper@@1IA")
 extern ShaderClass Rva012BB14CShader, Rva012BB150Shader;
-extern bool g_rva007A2330Flag;
+extern "C" bool __identifier("?Rva012D6DFCShaderDirty@@3_NA");
+#define g_rva007A2330Flag __identifier("?Rva012D6DFCShaderDirty@@3_NA")
 class DX8Wrapper {
   friend class W3DTreeBuffer;
   static IDirect3DDevice8 *D3DDevice;

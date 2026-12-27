@@ -110,7 +110,8 @@ __forceinline long fast_float2long_round(float value)
 	return result;
 }
 
-extern Device *ScreenDevice;
+extern "C" Device *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
+#define ScreenDevice __identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A")
 class View;
 extern View *TheTacticalView;
 static inline BfmeTacticalView *tacticalView() { return (BfmeTacticalView *)TheTacticalView; }
