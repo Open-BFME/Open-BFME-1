@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) RvaProcAddress __stdcall GetProcAddress(
 extern __declspec(noreturn) void __stdcall _CxxThrowException(
 	void *object, void *throwInfo);
 
-extern "C" unsigned char bfmeVftDWL[];
+extern "C" void (*const bfmeVftDWL[])();
 extern "C" void *bfmeVft1043P[];
 extern "C" const char __identifier("??_7ShellGameLoadScreen@@6B@")[];
 
@@ -26,7 +26,7 @@ class Rva0033AF00Exception : public exception
 public:
 	Rva0033AF00Exception() : exception()
 	{
-		*reinterpret_cast<void **>(this) = bfmeVftDWL;
+		*reinterpret_cast<const void **>(this) = bfmeVftDWL;
 	}
 
 private:

@@ -2689,3 +2689,4 @@ _bfmeVft1028A,0x0111A174,va,12,.rdata,game/GameEngine/Source/Common/BfmeConv1028
 ?g_Va012ED898@@3_KA,0x012ED898,va,8,.data,game/GameEngine/Source/GameClient/GUI/ProcessAnimateWindowSlideFromBottomTimed_initReverseAnimateWindow_Thunk.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-globals.md,claude-opus-5-6
 ?g_Va012A7418@@3PAPADA,0x012A7418,va,20,.data,game/GameEngine/Source/Common/GameLOD.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-globals.md,claude-opus-5-6
 ?TheEmotionSystem@@3PAVEmotionSystem@@A,0x012F0878,va,4,.data,game/GameEngine/Source/Common/INI/INI_Emotion.cpp,matched,targets/game/reverse/identity_evidence/00079060-startup-globals.md,claude-opus-5-6
+_bfmeVftDWL,0x010E75B4,va,8,.rdata,game/GameEngine/Source/Common/BfmeConv792.cpp,matched,targets/game/reverse/identity_evidence/0033aee0-dllhandle-copy.md,gpt-6
