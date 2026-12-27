@@ -116,11 +116,10 @@ static __forceinline double __cdecl bfmeRandom2B7(int a, float b, const char *fi
     typedef double (__cdecl *Function)(int, float, const char *, int);
     return reinterpret_cast<Function>(&__identifier("?Rva0002CCA5GetGameLogicRandomValueRealThunk@@YAMMMPADH@Z"))(a, b, file, line);
 }
-extern const char bfmeString10CF498[];
 
 int __cdecl bfmeAction2B7(void *arg)
 {
-	double val = bfmeRandom2B7(0, 1.0f, bfmeString10CF498, 0x973);
+	double val = bfmeRandom2B7(0, 1.0f, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\ScriptEngine\\LuaScriptEngine.cpp", 0x973);
 	lua_pushnumber(reinterpret_cast<lua_State *>(arg), val);
 	return 1;
 }

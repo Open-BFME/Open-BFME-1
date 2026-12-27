@@ -17,7 +17,21 @@
 // would make the compiler reload ecx that retail does not reload.
 
 void b_00490420(void);
-extern const void *g_01105FCC[];
+extern "C" void __cdecl __identifier("??_GGen_dtor_0051bcb0@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?Rva0051B6E0Ret4@@YGXPAX@Z")();
+extern "C" void __cdecl __identifier("?Rva0051BCE0@@YGXPAX@Z")();
+extern "C" void __cdecl __identifier("?bfmeGo1019A@@YAXXZ")();
+extern "C" void __cdecl __identifier("?Rva0051B6F0Ret8@@YGXPAX0@Z")();
+extern "C" void __cdecl __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")();
+const void *g_01105FCC[6] =
+{
+	(const void *)&__identifier("??_GGen_dtor_0051bcb0@@UAEPAXI@Z"),
+	(const void *)&__identifier("?Rva0051B6E0Ret4@@YGXPAX@Z"),
+	(const void *)&__identifier("?Rva0051BCE0@@YGXPAX@Z"),
+	(const void *)&__identifier("?bfmeGo1019A@@YAXXZ"),
+	(const void *)&__identifier("?Rva0051B6F0Ret8@@YGXPAX0@Z"),
+	(const void *)&__identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")
+};
 
 struct Gen_0051b690
 {

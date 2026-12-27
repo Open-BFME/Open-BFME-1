@@ -41,10 +41,20 @@ struct ModuleCategoryEntry {
 };
 
 // dir32,0x01110500: the category table GetKey/GetName index sits at retail
-// 0x01110500 -- the operand dwords of both bodies witness it -- and neither
-// dir32_addresses.csv nor data_rows.csv owns the datum, so it keeps the
+// 0x01110500 -- the operand dwords of both bodies witness it. It keeps the
 // address as its name, the spelling the dir32 rule reads.
 extern const ModuleCategoryEntry g_Va01110500[];
+const ModuleCategoryEntry g_Va01110500[] = {
+    { "Color", "Color" },
+    { "Alpha", "Alpha" },
+    { "Update", "Update" },
+    { "Physics", "Physics" },
+    { "Emission Velocity", "EmissionVelocity" },
+    { "Emission Volume", "EmissionVolume" },
+    { "Draw", "Draw" },
+    { "Wind", "Wind" },
+    { "Event", "Event" }
+};
 
 const char *GetKey(ModuleCategory category)
 {
@@ -1060,3 +1070,459 @@ FXPS_GET_CLASS(TerrainCollisionTag)
 #undef FXPS_GET_CLASS
 
 }
+
+// Read-only tables the module constructors and parsers in
+// fx_particle_system_bulk.cpp install or read. Every cell was read from retail
+// and names the matched body or string behind it.
+struct ModuleFieldParse
+{
+    const char *token;
+    void (__cdecl *parse)();
+    const void *userData;
+    int offset;
+};
+extern "C" const char *const __identifier("?RotationTypeNames@FXParticleSystem@@3QBQBDB")[];
+extern "C" const char *const __identifier("?g_rva01110180Names@@3QBQBDB")[];
+extern "C" void __cdecl __identifier("?handle@Rva005DD1D0@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?LoadPostProcess@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXXZ")();
+extern "C" void __cdecl __identifier("?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")();
+extern "C" void __cdecl __identifier("?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UButterflyDrawModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVButterflyDrawModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVButterflyDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@ButterflyDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD070@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?LoadPostProcess@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEXXZ")();
+extern "C" void __cdecl __identifier("?GetSnapshotName@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEPBDXZ")();
+extern "C" void __cdecl __identifier("?DoXfer@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("?bfmeGoDLI@BfmeThingDLI@@QAEPAXE@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@URenderObjectUpdateModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVRenderObjectUpdateModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVRenderObjectUpdateModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@RenderObjectUpdateModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD1A0@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ")();
+extern "C" void __cdecl __identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ")();
+extern "C" void __cdecl __identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVOrthoEmissionVelocityModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QAEPAVOrthoEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD160@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVSphericalEmissionVelocityModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVSphericalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DCFD0@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UHemisphericalEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVHemisphericalEmissionVelocityModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVHemisphericalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD050@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UCylindricalEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVCylindricalEmissionVelocityModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVCylindricalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD130@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UOutwardEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVOutwardEmissionVelocityModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVOutwardEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD100@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?LoadPostProcess@EmissionVolumeInfo@FXParticleSystem@@UAEXXZ")();
+extern "C" void __cdecl __identifier("?GetSnapshotName@EmissionVolumeInfo@FXParticleSystem@@UAEPBDXZ")();
+extern "C" void __cdecl __identifier("?DoXfer@EmissionVolumeInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVPointEmissionVolumeModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QAEPAVPointEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@PointEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?handle@Rva005DD170@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ")();
+extern "C" void __cdecl __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")();
+extern "C" void __cdecl __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVSphereEmissionVolumeModuleTemplate@2@XZ")();
+extern "C" void __cdecl __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVSphereEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")();
+extern "C" void __cdecl __identifier("?writeINI@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")();
+extern "C" void __cdecl __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseIndexList@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseEventFXListName@LifeEventModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __cdecl __identifier("?parseEventFXListName@TerrainCollisionModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z")();
+
+// ConcreteModuleTemplate dispatch tables. Each address-named cell run ends at a
+// null boundary or at the next table its constructor installs.
+
+void *g_Va01110E78[4] =
+{
+    (void *)__identifier("?handle@Rva005DD1D0@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va01110E90[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UButterflyDrawModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVButterflyDrawModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?BUTTERFLY_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?BUTTERFLY_DRAW_MODULE_NAME@2@3QBDBVButterflyDrawModule@2@VButterflyDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVButterflyDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@ButterflyDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va0111105C[4] =
+{
+    (void *)__identifier("?handle@Rva005DD070@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@RenderObjectUpdateModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va01111070[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va01111074[4] =
+{
+    (void *)__identifier("?bfmeGoDLI@BfmeThingDLI@@QAEPAXE@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@URenderObjectUpdateModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVRenderObjectUpdateModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVRenderObjectUpdateModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@RenderObjectUpdateModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va01111088[4] =
+{
+    (void *)__identifier("?handle@Rva005DD1A0@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va0111109C[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va011110A0[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVOrthoEmissionVelocityModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@UOrthoEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@QAEPAVOrthoEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@OrthoEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va011110B4[4] =
+{
+    (void *)__identifier("?handle@Rva005DD160@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va011110C8[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va011110CC[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVSphericalEmissionVelocityModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?SPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVSphericalEmissionVelocityModule@2@VSphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVSphericalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va011110E0[4] =
+{
+    (void *)__identifier("?handle@Rva005DCFD0@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va011110F4[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va011110F8[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UHemisphericalEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVHemisphericalEmissionVelocityModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?HEMISPHERICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVHemisphericalEmissionVelocityModule@2@VHemisphericalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVHemisphericalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@SphericalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va0111110C[4] =
+{
+    (void *)__identifier("?handle@Rva005DD050@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va01111120[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va01111124[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UCylindricalEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVCylindricalEmissionVelocityModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDRICAL_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVCylindricalEmissionVelocityModule@2@VCylindricalEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVCylindricalEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va01111138[4] =
+{
+    (void *)__identifier("?handle@Rva005DD130@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va0111114C[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va01111150[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UOutwardEmissionVelocityModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVOutwardEmissionVelocityModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$03$E?OUTWARD_EMISSION_VELOCITY_MODULE_KEY@FXParticleSystem@@3QBDB$E?OUTWARD_EMISSION_VELOCITY_MODULE_NAME@2@3QBDBVOutwardEmissionVelocityModule@2@VOutwardEmissionVelocityModuleTemplate@2@V?$DefaultParticleModule@$03@2@V?$DefaultParticleModuleTemplate@$03@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVOutwardEmissionVelocityModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@OutwardEmissionVelocityModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va01111164[4] =
+{
+    (void *)__identifier("?handle@Rva005DD100@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVolumeInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVolumeInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVolumeInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va01111178[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@UPointEmissionVolumeModuleTag@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va0111117C[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@UBEPAVPointEmissionVolumeModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@UPointEmissionVolumeModuleTag@FXParticleSystem@@@FXParticleSystem@@QAEPAVPointEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@PointEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+void *g_Va011111E8[4] =
+{
+    (void *)__identifier("?handle@Rva005DD170@@W7AEXXZ"),
+    (void *)__identifier("?LoadPostProcess@EmissionVolumeInfo@FXParticleSystem@@UAEXXZ"),
+    (void *)__identifier("?GetSnapshotName@EmissionVolumeInfo@FXParticleSystem@@UAEPBDXZ"),
+    (void *)__identifier("?DoXfer@EmissionVolumeInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
+};
+
+void *g_Va011111FC[1] =
+{
+    (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ")
+};
+
+void *g_Va01111200[4] =
+{
+    (void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
+    (void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVSphereEmissionVolumeModuleTemplate@2@XZ"),
+    (void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?SPHERE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?SPHERE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVSphereEmissionVolumeModule@2@VSphereEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVSphereEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
+    (void *)__identifier("?writeINI@SphereEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
+};
+
+// INI field tables passed to INI::initFromINI by the module template parsers.
+
+namespace FXParticleSystem { extern const char BUTTERFLY_DRAW_MODULE_TEMPLATE_PARSE_TABLE[16]; }
+extern "C" extern const ModuleFieldParse __identifier("?BUTTERFLY_DRAW_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char LIGHTNING_DRAW_MODULE_TEMPLATE_PARSE_TABLE[96]; }
+extern "C" extern const ModuleFieldParse __identifier("?LIGHTNING_DRAW_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "OffsetX", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "OffsetY", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { "OffsetZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x24 },
+    { "MultiChance", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x30 },
+    { "TileTexture", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x34 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char QUAD_DRAW_MODULE_TEMPLATE_PARSE_TABLE[16]; }
+extern "C" extern const ModuleFieldParse __identifier("?QUAD_DRAW_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char RENDER_OBJECT_DRAW_MODULE_TEMPLATE_PARSE_TABLE[256]; }
+extern "C" extern const ModuleFieldParse __identifier("?RENDER_OBJECT_DRAW_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "MultiRenderObjects", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x14 },
+    { "RenderGroup1", __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { "NumObjects1", __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x1C },
+    { "Percent1", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x20 },
+    { "Shader1", __identifier("?parseIndexList@INI@@SAXPAV1@PAX1PBX@Z"), __identifier("?g_rva01110180Names@@3QBQBDB"), 0x24 },
+    { "RenderGroup2", __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x28 },
+    { "NumObjects2", __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x2C },
+    { "Percent2", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x30 },
+    { "Shader2", __identifier("?parseIndexList@INI@@SAXPAV1@PAX1PBX@Z"), __identifier("?g_rva01110180Names@@3QBQBDB"), 0x34 },
+    { "RenderGroup3", __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x38 },
+    { "NumObjects3", __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3C },
+    { "Percent3", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x40 },
+    { "Shader3", __identifier("?parseIndexList@INI@@SAXPAV1@PAX1PBX@Z"), __identifier("?g_rva01110180Names@@3QBQBDB"), 0x44 },
+    { "SinkOnTerrainCollision", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "SinkRate", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char STREAK_DRAW_MODULE_TEMPLATE_PARSE_TABLE[16]; }
+extern "C" extern const ModuleFieldParse __identifier("?STREAK_DRAW_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char BOX_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[48]; }
+extern "C" extern const ModuleFieldParse __identifier("?BOX_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "IsHollow", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "HalfSize", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char CYLINDRICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE[48]; }
+extern "C" extern const ModuleFieldParse __identifier("?CYLINDRICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "Radial", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "Normal", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char CYLINDER_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[80]; }
+extern "C" extern const ModuleFieldParse __identifier("?CYLINDER_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "IsHollow", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "Radius", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { "Length", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x14 },
+    { "Offset", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char LINE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[64]; }
+extern "C" extern const ModuleFieldParse __identifier("?LINE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "IsHollow", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "StartPoint", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { "EndPoint", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x1C },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char ORTHO_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE[64]; }
+extern "C" extern const ModuleFieldParse __identifier("?ORTHO_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "X", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "Y", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { "Z", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x24 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char OUTWARD_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE[48]; }
+extern "C" extern const ModuleFieldParse __identifier("?OUTWARD_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "Speed", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "OtherSpeed", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char POINT_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[32]; }
+extern "C" extern const ModuleFieldParse __identifier("?POINT_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "IsHollow", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char SPHERICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE[32]; }
+extern "C" extern const ModuleFieldParse __identifier("?SPHERICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "Speed", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char SPHERE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[48]; }
+extern "C" extern const ModuleFieldParse __identifier("?SPHERE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "IsHollow", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "Radius", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char LIGHTNING_EMISSION_MODULE_TEMPLATE_PARSE_TABLE[192]; }
+extern "C" extern const ModuleFieldParse __identifier("?LIGHTNING_EMISSION_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "StartPoint", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+    { "EndPoint", __identifier("?parseCoord3D@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x1C },
+    { "Amplitude1", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x28 },
+    { "Frequency1", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x34 },
+    { "Phase1", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x40 },
+    { "Amplitude2", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x4C },
+    { "Frequency2", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x58 },
+    { "Phase2", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x64 },
+    { "Amplitude3", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x70 },
+    { "Frequency3", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x7C },
+    { "Phase3", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x88 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char LIFE_EVENT_MODULE_TEMPLATE_PARSE_TABLE[80]; }
+extern "C" extern const ModuleFieldParse __identifier("?LIFE_EVENT_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "EventTime", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x14 },
+    { "EventFX", __identifier("?parseEventFXListName@LifeEventModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x10 },
+    { "PerParticle", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x8 },
+    { "KillAfterEvent", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x9 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char TERRAIN_COLLISION_MODULE_TEMPLATE_PARSE_TABLE[96]; }
+extern "C" extern const ModuleFieldParse __identifier("?TERRAIN_COLLISION_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "HeightOffset", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x14 },
+    { "EventFX", __identifier("?parseEventFXListName@TerrainCollisionModuleTemplate@FXParticleSystem@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x10 },
+    { "OrientFXToTerrain", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x20 },
+    { "PerParticle", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x8 },
+    { "KillAfterEvent", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x9 },
+    { 0, 0, 0, 0 }
+};
+
+namespace FXParticleSystem { extern const char RENDER_OBJECT_UPDATE_MODULE_TEMPLATE_PARSE_TABLE[224]; }
+extern "C" extern const ModuleFieldParse __identifier("?RENDER_OBJECT_UPDATE_MODULE_TEMPLATE_PARSE_TABLE@FXParticleSystem@@3QBDB")[] =
+{
+    { "StartSizeX", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xC },
+    { "StartSizeY", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x18 },
+    { "StartSizeZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x24 },
+    { "SizeRateX", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x30 },
+    { "SizeRateY", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3C },
+    { "SizeRateZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x48 },
+    { "SizeDampingX", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x54 },
+    { "SizeDampingY", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x60 },
+    { "SizeDampingZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x6C },
+    { "AngleZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x78 },
+    { "AngularRateZ", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x84 },
+    { "AngularDamping", __identifier("?parseGameClientRandomVariable@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x90 },
+    { "Rotation", __identifier("?parseIndexList@INI@@SAXPAV1@PAX1PBX@Z"), __identifier("?RotationTypeNames@FXParticleSystem@@3QBQBDB"), 0x9C },
+    { 0, 0, 0, 0 }
+};

@@ -3,8 +3,8 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-extern volatile const Real TheBfmeCountScaleA;
-extern volatile const Real TheBfmeCountScaleB;
+extern volatile const Real TheBfmeCountScaleA = 1.0f / 30.0f;
+extern volatile const Real TheBfmeCountScaleB = 5.09295797f; // 16 / pi
 
 int __stdcall bfmeScaledCount(Real first, Real second)
 {

@@ -5,7 +5,7 @@
 // the head of the body, so it is issued from the string member's own
 // initializer rather than from the table member's.
 
-extern int g_bfmeVtableVY[];					// retail 0x010EDAD8
+extern "C" int __identifier("??_7Rva003BD700@@6B@")[];					// retail 0x010EDAD8
 
 extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
 class BfmeWideVY
@@ -51,7 +51,7 @@ public:
 __forceinline const BfmeWideVY &bfmeInstallVY(Gen_0049A070 *self,
 	const BfmeWideVY &value)
 {
-	self->m_bfmeVtable = g_bfmeVtableVY;
+	self->m_bfmeVtable = __identifier("??_7Rva003BD700@@6B@");
 
 	return value;
 }

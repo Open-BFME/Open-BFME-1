@@ -4,8 +4,8 @@ namespace FXParticleSystem
 {
 
 // globals referenced by retail ctor
-extern void *g_windGlobalA; // 0x012F7004
-extern void *g_windGlobalB; // 0x012B8E00
+void *g_windGlobalA = 0; // 0x012F7004
+void *g_windGlobalB = (void *)0x40AFEDE0; // 0x012B8E00, float 7*pi/4
 
 class WindModuleInfo
 {

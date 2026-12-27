@@ -11,6 +11,9 @@ void Rva00917280Init(void);
 #include "dx8indexbuffer.h"
 #include "always.h"
 
+extern "C" Vector2 *__identifier("?_TriVertexUVFrameTable@PointGroupClass@@0PAPAVVector2@@A")[5];
+extern "C" Vector2 *__identifier("?_QuadVertexUVFrameTable@PointGroupClass@@0PAPAVVector2@@A")[5];
+extern "C" VertexMaterialClass *__identifier("?PointMaterial@PointGroupClass@@0PAVVertexMaterialClass@@A");
 extern DX8IndexBufferClass *Tris;
 extern DX8IndexBufferClass *Quads;
 extern SortingIndexBufferClass *SortingTris;
@@ -71,8 +74,8 @@ void Rva00917280Init(void)
 	for (i = 0; i < 5; i++) {
 		unsigned int rows = 1 << i;
 		unsigned int count = rows * rows;
-		Vector2 *tri_table = PointGroupClass::_TriVertexUVFrameTable[i] = W3DNEWARRAY Vector2[count * 3];
-		Vector2 *quad_table = PointGroupClass::_QuadVertexUVFrameTable[i] = W3DNEWARRAY Vector2[count * 4];
+		Vector2 *tri_table = __identifier("?_TriVertexUVFrameTable@PointGroupClass@@0PAPAVVector2@@A")[i] = W3DNEWARRAY Vector2[count * 3];
+		Vector2 *quad_table = __identifier("?_QuadVertexUVFrameTable@PointGroupClass@@0PAPAVVector2@@A")[i] = W3DNEWARRAY Vector2[count * 4];
 		Vector2 corner(0.0f, 0.0f);
 		float scale = 1.0f / (float)rows;
 		int tri_idx = 0;
@@ -144,7 +147,7 @@ void Rva00917280Init(void)
 		}
 	}
 
-	PointGroupClass::PointMaterial =
+	__identifier("?PointMaterial@PointGroupClass@@0PAVVertexMaterialClass@@A") =
 		VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
 }
 

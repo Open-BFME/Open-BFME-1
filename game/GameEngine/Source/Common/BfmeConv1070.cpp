@@ -27,7 +27,6 @@ extern WindowManager *g_rva012F19E8WindowManager;
 // cast at the use and the pushed bytes stay identical.
 extern int g_aptPalantirWindow;
 
-extern char g_bfmeFmtD1070[];
 
 class BfmeSub1070
 {
@@ -105,6 +104,6 @@ void bfmeGo1070B(float a)
 		n = 1;
 	else if (n > 100)
 		n = 100;
-	sprintf(buf, g_bfmeFmtD1070, n);
+	sprintf(buf, "%d", n);
 	((BfmeR1070 *)g_rva012F19E8WindowManager)->bfmeRun1070((BfmeX1070 *)g_aptPalantirWindow, "SetRankProgressBar", 1, buf, 0, 0, 0, 0);
 }

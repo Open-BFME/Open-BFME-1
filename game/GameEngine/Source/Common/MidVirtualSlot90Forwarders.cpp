@@ -85,10 +85,9 @@ BFME_SLOT90_FORWARD( Rva0010C3A0, "BridgeTowerType" )
 // ObjectID transfer preserves slot 0x90's Xfer receiver return in EAX.
 // The native StateMachine serializer uses it to continue its transfer chain.
 // Proof: targets/game/reverse/identity_evidence/0010c3c0-objectid-return.md.
-extern int g_slot90_0010C3C0;
 Xfer &Rva0010C3C0( MidVirtualSlot90Receiver *receiver, void *context )
 {
-	return receiver->dispatch( &g_slot90_0010C3C0, context, 4 );
+	return receiver->dispatch( "ObjectID", context, 4 );
 }
 BFME_SLOT90_FORWARD( Rva0010C3E0, "DrawableID" )
 BFME_SLOT90_FORWARD( Rva0010C400, "LivingWorldUniqueID" )

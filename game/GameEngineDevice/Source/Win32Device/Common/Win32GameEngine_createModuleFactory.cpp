@@ -12,7 +12,17 @@ private:
 };
 
 extern const void *g_0111CAAC[];
-extern const void *g_0111CA98[];
+extern "C" void __cdecl __identifier("?handle@Rva006BAF50@@W7AEXXZ")();
+extern "C" void __cdecl __identifier("?Rva00128F70@@YAXXZ")();
+extern "C" void __cdecl __identifier("?name@Rva00128F80Named@@QBEPBDXZ")();
+extern "C" void __cdecl __identifier("?visitAll@Rva00124C70Owner@@QAEXPAURva00124C70Visitor@@@Z")();
+const void *g_0111CA98[4] =
+{
+	(const void *)&__identifier("?handle@Rva006BAF50@@W7AEXXZ"),
+	(const void *)&__identifier("?Rva00128F70@@YAXXZ"),
+	(const void *)&__identifier("?name@Rva00128F80Named@@QBEPBDXZ"),
+	(const void *)&__identifier("?visitAll@Rva00124C70Owner@@QAEXPAURva00124C70Visitor@@@Z")
+};
 
 class W3DModuleFactory : public ModuleFactory
 {
