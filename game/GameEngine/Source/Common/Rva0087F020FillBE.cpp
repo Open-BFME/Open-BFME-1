@@ -30,8 +30,11 @@ struct BfmeFalseBE
 template <class T>
 class StringBase
 {
-public:
+private:
+	friend class BfmeElemBE;
+	friend class BfmeGroup10BE;
 	StringBase(const StringBase &other);
+public:
 	~StringBase();
 
 private:

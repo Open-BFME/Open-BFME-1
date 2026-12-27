@@ -49,15 +49,28 @@ private:
 	void bfmeStep3(void);					// ILT 0x0001B32E
 };
 
+extern "C" void __identifier("?load@Rva00785930@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?enumerateGeometry@Rva00789010Owner@@QAEXXZ")() throw(...);
+
 class Gen_007892D0
 {
 public:
 	void bfmeRun(void);
 
 private:
-	void bfmeStep1(void);					// ILT 0x000270FC
+	__forceinline void bfmeStep1(void)
+	{
+		union { void (*symbol)(); void (Gen_007892D0::*member)(); } call;
+		call.symbol = &__identifier("?load@Rva00785930@@QAEXXZ");
+		(this->*call.member)();
+	}					// ILT 0x000270FC
 	void bfmeStep2(void);					// ILT 0x0003879E
-	void bfmeStep3(void);					// ILT 0x0004264A
+	__forceinline void bfmeStep3(void)
+	{
+		union { void (*symbol)(); void (Gen_007892D0::*member)(); } call;
+		call.symbol = &__identifier("?enumerateGeometry@Rva00789010Owner@@QAEXXZ");
+		(this->*call.member)();
+	}					// ILT 0x0004264A
 };
 
 struct BfmeRefBlock

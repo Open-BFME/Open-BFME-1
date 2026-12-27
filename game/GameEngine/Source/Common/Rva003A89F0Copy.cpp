@@ -8,7 +8,8 @@
 template <typename T>
 class StringBase
 {
-public:
+private:
+	friend class Rva003A89F0;
 	StringBase(const StringBase<T> &src);
 
 private:

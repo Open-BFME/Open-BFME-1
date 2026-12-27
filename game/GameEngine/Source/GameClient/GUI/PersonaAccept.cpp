@@ -10,7 +10,9 @@ template <typename T> class StringBase
 private:
     StringBase() : m_data( 0 ) {}
     StringBase( const StringBase<T> &other );
+public:
     void trim();
+private:
 public:
     void set( const StringBase<T> &other );
 private:

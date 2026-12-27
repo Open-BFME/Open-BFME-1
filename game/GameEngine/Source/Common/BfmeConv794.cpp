@@ -36,7 +36,8 @@ class BfmeSubDXH
 
 extern "C" void (__cdecl *__identifier("?g_bfmeSlot26VB@@3P6AXXZA"))(BfmeSubDXH *what);
 #define g_bfmeDropDXH __identifier("?g_bfmeSlot26VB@@3P6AXXZA")
-void __cdecl bfmeCallDXH(BfmeSubDXH *a, void *b, BfmeSubDXH *c);
+extern "C" void __cdecl __identifier("?bfmeMul1208@@YAXPBUBfmeM1208@@0PAU1@@Z")(BfmeSubDXH *a, void *b, BfmeSubDXH *c);
+#define bfmeCallDXH __identifier("?bfmeMul1208@@YAXPBUBfmeM1208@@0PAU1@@Z")
 
 struct BfmeThingDXH
 {

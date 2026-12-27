@@ -1,4 +1,4 @@
-extern "C" unsigned char bfmeTextAOA[];
+extern "C" const unsigned char bfmeTextAOA[] = "ControlBar.wnd:LeftHUD";
 
 struct BfmeOneAOA
 {

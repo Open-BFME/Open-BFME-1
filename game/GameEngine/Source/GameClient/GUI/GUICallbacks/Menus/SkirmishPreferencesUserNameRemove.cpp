@@ -24,7 +24,9 @@ template <class T> class StringBase
 
 public:
 	StringBase(void) : m_data(0) {}
+private:
 	StringBase(const StringBase<T> &other);
+public:
 	void concat(const T *text, int length);
 
 	private:

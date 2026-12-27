@@ -12,7 +12,9 @@ class StringBase
 {
 public:
 	StringBase() {}
+private:
 	StringBase(const StringBase<T> &other);
+public:
 
 	char *m_data;
 private:

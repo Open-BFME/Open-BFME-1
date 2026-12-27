@@ -310,10 +310,18 @@ private:
 	char m_bfmeHead[0x30B0];
 	Gen_006C7690Target *m_bfmeImpl;				// +0x30B0
 };
+extern "C" void __identifier("?rva006DEE60@Rva006DE5A0LodRenderSlot@@QAEPAURva006DE9B0Target@@PAVDrawable@@PAURva006DE5A0Input@@@Z")() throw(...);
+extern "C" void __identifier("?unitMoved@W3DShrubBuffer@@QAEXPAVObject@@@Z")() throw(...);
+
 class Gen_006C8870Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x00014051
+	__forceinline void bfmeForward(void *a0)
+	{
+		union { void (*symbol)(); void (Gen_006C8870Target::*member)(void *); } call;
+		call.symbol = &__identifier("?unitMoved@W3DShrubBuffer@@QAEXPAVObject@@@Z");
+		(this->*call.member)(a0);
+	}		// retail 0x00014051
 };
 class Gen_006C8870
 {
@@ -327,7 +335,12 @@ private:
 class Gen_006C89D0Target
 {
 public:
-	int bfmeForward(void *a0, void *a1);		// retail 0x0002E771
+	__forceinline int bfmeForward(void *a0, void *a1)
+	{
+		union { void (*symbol)(); int (Gen_006C89D0Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?rva006DEE60@Rva006DE5A0LodRenderSlot@@QAEPAURva006DE9B0Target@@PAVDrawable@@PAURva006DE5A0Input@@@Z");
+		return (this->*call.member)(a0, a1);
+	}		// retail 0x0002E771
 };
 class Gen_006C89D0
 {

@@ -89,12 +89,25 @@ void Rva00893030(Rva00893030Ref value, void *first, void *second, void *third);
 
 void Rva007892F0LoadAnimation(const char *name, Rva00893030Ref value) throw();
 
+extern "C" void __identifier("?load@Rva00785930@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?enumerateGeometry@Rva00789010Owner@@QAEXXZ")() throw(...);
+
 class Gen_007892D0
 {
 	friend void Rva007892F0LoadAnimation(const char *name, Rva00893030Ref value) throw();
-	void bfmeStep1(void);
+	__forceinline void bfmeStep1(void)
+	{
+		union { void (*symbol)(); void (Gen_007892D0::*member)(); } call;
+		call.symbol = &__identifier("?load@Rva00785930@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void bfmeStep2(void);
-	void bfmeStep3(void);
+	__forceinline void bfmeStep3(void)
+	{
+		union { void (*symbol)(); void (Gen_007892D0::*member)(); } call;
+		call.symbol = &__identifier("?enumerateGeometry@Rva00789010Owner@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 // Owner built by the matched constructor 0x00789220: name, data, two 100-bucket

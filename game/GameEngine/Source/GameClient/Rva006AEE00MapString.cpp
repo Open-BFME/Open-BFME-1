@@ -9,8 +9,9 @@ template <typename T> class StringBase
 {
 	friend class Rva006AEE00;
 
-	public:
+	private:
 	StringBase(const StringBase<T> &other);
+public:
 	~StringBase();
 
 	private:

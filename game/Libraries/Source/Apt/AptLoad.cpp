@@ -57,7 +57,8 @@ public:
 };
 
 extern void (*TheBfmeFree)(void *p, unsigned int bytes);
-extern void (__cdecl *g_rva01337850)(void *value);
+extern "C" void (__cdecl *__identifier("?g_bfmeSlot09VB@@3P6AXXZA"))(void *value);
+#define g_rva01337850 __identifier("?g_bfmeSlot09VB@@3P6AXXZA")
 
 class Rva00893030Ref
 {

@@ -7,9 +7,9 @@ public:
 	virtual void bfmeSlot1083S_1(void);
 };
 
-extern BfmeS1083 *g_bfmeS1083_0;
-extern BfmeS1083 *g_bfmeS1083_1;
-extern BfmeS1083 *g_bfmeS1083_2;
+BfmeS1083 *g_bfmeS1083_0;
+BfmeS1083 *g_bfmeS1083_1;
+BfmeS1083 *g_bfmeS1083_2;
 
 void bfmeGo1083A(void)
 {

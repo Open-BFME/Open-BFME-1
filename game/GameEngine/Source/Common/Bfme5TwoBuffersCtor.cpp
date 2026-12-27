@@ -3,7 +3,8 @@
 
 #define _STLP_NO_EXCEPTIONS 1
 
-void *bfmeAlloc1134(unsigned int bytes);
+extern "C" void *__cdecl __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")(unsigned int bytes) throw(...);
+#define bfmeAlloc1134 __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
 
 #include "Common/STLTypedefs.h"
 #include <map>

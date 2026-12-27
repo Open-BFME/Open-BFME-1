@@ -14,12 +14,14 @@ struct ShadowPool
 	char m_prefix[4];
 	Vector3 *buffer;
 	int available;
+	char m_flags[4];
+	int limit;
 };
 
 // Retail 0x01306F54 / 0x01306F64. The ctor at 0x007BB520 names these
 // ShadowPoolB / ShadowPoolBLimit; ShadowPoolA lives at 0x01306F3C.
 extern ShadowPool ShadowPoolB;
-extern int ShadowPoolBLimit;
+#define ShadowPoolBLimit ShadowPoolB.limit
 
 class W3DShadowGeometryMesh
 {

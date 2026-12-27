@@ -16,8 +16,9 @@ template <typename T> struct StringInlineData
 
 template <typename T> class StringBase
 {
-public:
+private:
 	StringBase(const StringBase &other);
+public:
 	~StringBase();
 
 private:

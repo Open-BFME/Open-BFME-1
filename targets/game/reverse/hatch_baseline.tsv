@@ -75,6 +75,7 @@ address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8B0	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01307200	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01340574	2
+address_global	game/GameEngine/Source/Common/GameEngineFramePacing.cpp	g_Va012A72A4	2	allow=c3fa0b13571db95727c9a52cdf2d85042d07cc62
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED50C	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED518	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
@@ -1107,6 +1108,16 @@ address_global	game/Libraries/Source/EA/Apt/Bfme5AppendGlobal8CB020.cpp	g_Va0133
 address_global	game/Libraries/Source/EA/Apt/Rva00899800TableSet.cpp	g_Rva01337A28Index	5
 address_global	game/Libraries/Source/EA/Apt/Rva00899C20NodePredicate.cpp	g_Va013385F8	2
 address_global	game/Libraries/Source/EA/Apt/Rva00899C20NodePredicate.cpp	g_Va013387D8	3
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013379C0	2	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338504	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338530	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338544	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338548	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385E8	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385F8	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013386E4	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133870C	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
+address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133873C	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
 address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A20	2
 address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A28Index	2
 address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379AC	2

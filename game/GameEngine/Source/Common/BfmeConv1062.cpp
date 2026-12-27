@@ -33,8 +33,8 @@ public:
 	virtual void bfmeSlot1062C_1(void);
 };
 
-extern BfmeC1062 *g_bfmeC1062;
-extern BfmeC1062 *g_bfmeD1062;
+BfmeC1062 *g_bfmeC1062;
+BfmeC1062 *g_bfmeD1062;
 
 void bfmeGo1062B(void)
 {

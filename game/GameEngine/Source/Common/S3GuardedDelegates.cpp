@@ -55,10 +55,18 @@ public:
 	}			// ILT 0x0002CAF7
 };
 
+extern "C" void __identifier("?method@Rva007331F0@@QAE_NPAXPBUCoord3D@@M@Z")() throw(...);
+extern "C" void __identifier("?findAndSet@Rva00734730@@QAE_NPAXH@Z")() throw(...);
+
 class Gen_006C89F0Target
 {
 public:
-	Bool bfmeApply(void *a, void *b, Bool flag);		// ILT 0x000486EE
+	__forceinline Bool bfmeApply(void *a, void *b, Bool flag)
+	{
+		union { void (*symbol)(); Bool (Gen_006C89F0Target::*member)(void *, void *, Bool); } call;
+		call.symbol = &__identifier("?method@Rva007331F0@@QAE_NPAXPBUCoord3D@@M@Z");
+		return (this->*call.member)(a, b, flag);
+	}		// ILT 0x000486EE
 };
 
 class Gen_006C8A20Target
@@ -70,7 +78,12 @@ public:
 class Gen_006C8A40Target
 {
 public:
-	Bool bfmeForward(void *a, void *b);			// ILT 0x0001551E
+	__forceinline Bool bfmeForward(void *a, void *b)
+	{
+		union { void (*symbol)(); Bool (Gen_006C8A40Target::*member)(void *, void *); } call;
+		call.symbol = &__identifier("?findAndSet@Rva00734730@@QAE_NPAXH@Z");
+		return (this->*call.member)(a, b);
+	}			// ILT 0x0001551E
 };
 
 class Gen_00730EB0

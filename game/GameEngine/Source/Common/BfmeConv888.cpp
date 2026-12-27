@@ -23,8 +23,8 @@ int bfmeGoEYA()
 }
 
 extern "C" char *bfmeTabEYC[];
-extern "C" unsigned char bfmeStrAEYC[];
-extern "C" unsigned char bfmeStrBEYC[];
+extern "C" const unsigned char bfmeStrAEYC[] = "Unknown";
+extern "C" const unsigned char bfmeStrBEYC[] = "?";
 
 const char *__stdcall bfmeGoEYC(int i)
 {

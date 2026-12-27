@@ -188,22 +188,22 @@ AptValue *rva00899800(void *, int);
 
 // Names the built-in classes are registered under; only their addresses are
 // passed on. The spellings already recorded for three of them are kept.
-extern char g_rva8D0D80CreateTag;
-extern unsigned char g_Va01338504;
-extern unsigned char g_Va013386E4;
-extern unsigned char g_Va01338530;
-extern unsigned char g_Va01338544;
-extern unsigned char g_Va0133870C;
-extern unsigned char g_Va013385F8;
-extern unsigned char g_Va0133873C;
-extern unsigned char g_Va013385E8;
-extern unsigned char g_Va01338548;
-extern char *g_rva008C8350Builtin86F4;
+char g_rva8D0D80CreateTag;
+unsigned char g_Va01338504;
+unsigned char g_Va013386E4;
+unsigned char g_Va01338530;
+unsigned char g_Va01338544;
+unsigned char g_Va0133870C;
+unsigned char g_Va013385F8;
+unsigned char g_Va0133873C;
+unsigned char g_Va013385E8;
+unsigned char g_Va01338548;
+char *g_rva008C8350Builtin86F4;
 // VA 0x013379F4: the root prototype object, written here and compared by
 // AptSetVariable008CC690.cpp, which spells it as the holder type.
 class Rva89ACB0Holder;
 Rva89ACB0Holder *g_Va013379F4;
-extern AptLinkedValue *g_Va013379C0;
+AptLinkedValue *g_Va013379C0;
 extern int g_bfmeRegisterClass1015;
 
 static __forceinline void addBuiltin(const void *key)

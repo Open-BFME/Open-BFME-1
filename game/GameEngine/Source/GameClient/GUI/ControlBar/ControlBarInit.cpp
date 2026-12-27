@@ -473,3 +473,7 @@ void ControlBar::init()
         switchToContext(CB_CONTEXT_NONE, 0);
     }
 }
+
+const Image *ControlBar::m_rankVeteranIcon;
+const Image *ControlBar::m_rankEliteIcon;
+const Image *ControlBar::m_rankHeroicIcon;

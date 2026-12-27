@@ -9,6 +9,8 @@
 #include <vector>
 #pragma intrinsic(memcpy)
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 struct Z1Elem0013BF00
 {
 	UnicodeString m_text;
@@ -20,7 +22,12 @@ struct Z1Elem0013BF00
 	unsigned int m_dword18;
 	unsigned int m_dword1C;
 	unsigned char m_byte20;
-	~Z1Elem0013BF00();
+	__forceinline ~Z1Elem0013BF00()
+	{
+		union { void (*symbol)(); void (Z1Elem0013BF00::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class Open2Elem771DF0

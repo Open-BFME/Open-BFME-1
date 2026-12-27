@@ -4,11 +4,11 @@
 class W3DShadowGeometryManager { char m_storage[8]; public: W3DShadowGeometryManager(); };
 class W3DBufferManager { char m_storage[0x4265c]; public: W3DBufferManager(); };
 extern W3DBufferManager *TheW3DBufferManager;
-struct ShadowPool { bool allocate(int, int); char m_storage[8]; int available; };
+struct ShadowPool { bool allocate(int, int); char m_storage[8]; int available; char m_flags[4]; int limit; int growth; };
 extern ShadowPool ShadowPoolA;
 extern ShadowPool ShadowPoolB;
-extern int ShadowPoolALimit;
-extern int ShadowPoolBLimit;
+#define ShadowPoolALimit ShadowPoolA.limit
+#define ShadowPoolBLimit ShadowPoolB.limit
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h
 class W3DVolumetricShadowManager {

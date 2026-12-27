@@ -19,7 +19,9 @@ class StringBase
 
 public:
     StringBase(void) : m_data(0) {}
+private:
     StringBase(const StringBase<T> &other); // retail 0x00887B60
+public:
     ~StringBase() { releaseBuffer(); }
     private:
     void releaseBuffer();

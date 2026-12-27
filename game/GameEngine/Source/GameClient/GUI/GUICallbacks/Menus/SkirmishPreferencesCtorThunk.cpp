@@ -33,7 +33,9 @@ private:
 public:
 	void set(const StringBase<T> &other);
 private:
+public:
 	void trim(void);
+private:
 	void releaseBuffer(void);
 
 	void *m_data;

@@ -35,7 +35,9 @@ private:
 public:
 	void set(const StringBase<T> &other);
 private:
+public:
 	void trim();
+private:
 	bool isEmpty() const { return m_data == 0 || m_data->m_length == 0; }
 	void releaseBuffer();
 

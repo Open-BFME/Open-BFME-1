@@ -7,12 +7,12 @@ public:
 	virtual void release();
 };
 
-extern Rva008B2BD0Item *g_rva008B2BD0_0;
-extern Rva008B2BD0Item *g_rva008B2BD0_1;
-extern Rva008B2BD0Item *g_rva008B2BD0_2;
-extern Rva008B2BD0Item *g_rva008B2BD0_3;
-extern Rva008B2BD0Item *g_rva008B2BD0_4;
-extern Rva008B2BD0Item *g_rva008B2BD0_5;
+Rva008B2BD0Item *g_rva008B2BD0_0;
+Rva008B2BD0Item *g_rva008B2BD0_1;
+Rva008B2BD0Item *g_rva008B2BD0_2;
+Rva008B2BD0Item *g_rva008B2BD0_3;
+Rva008B2BD0Item *g_rva008B2BD0_4;
+Rva008B2BD0Item *g_rva008B2BD0_5;
 
 void rva008B2BD0ReleaseGlobals()
 {

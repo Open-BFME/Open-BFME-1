@@ -229,7 +229,7 @@ class SkyMap007A5200 { public:
 extern "C" SkyMap007A5200 __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A");
 #define skyMap012F1404 __identifier("?TheSkyboxTextureSets@@3V?$hash_map@VAsciiString@@PAVSkyboxTextureSet@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@PAVSkyboxTextureSet@@@_STL@@@_STL@@@_STL@@A")
 struct Shader007A5200 { unsigned bits; void disableCull(){bits &= ~0x100000;} };
-extern Shader007A5200 shader012BBBA8;
+Shader007A5200 shader012BBBA8 = { 0x000198bb };
 class WaterRenderObjClass { public:
  struct Setting { char data[0x30]; };
  void *m_vptr;

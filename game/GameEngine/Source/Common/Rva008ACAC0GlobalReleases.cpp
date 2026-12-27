@@ -8,32 +8,32 @@ public:
 	virtual void release(void);
 };
 
-extern Rva008ACAC0Releaseable *g_013382FC;
-extern Rva008ACAC0Releaseable *g_013382F8;
-extern Rva008ACAC0Releaseable *g_01338348;
-extern Rva008ACAC0Releaseable *g_01338344;
-extern Rva008ACAC0Releaseable *g_0133833C;
-extern Rva008ACAC0Releaseable *g_01338340;
-extern Rva008ACAC0Releaseable *g_01338338;
-extern Rva008ACAC0Releaseable *g_01338300;
-extern Rva008ACAC0Releaseable *g_01338304;
-extern Rva008ACAC0Releaseable *g_01338308;
-extern Rva008ACAC0Releaseable *g_0133830C;
-extern Rva008ACAC0Releaseable *g_01338310;
-extern Rva008ACAC0Releaseable *g_01338318;
-extern Rva008ACAC0Releaseable *g_01338314;
-extern Rva008ACAC0Releaseable *g_0133831C;
-extern Rva008ACAC0Releaseable *g_01338328;
-extern Rva008ACAC0Releaseable *g_01338330;
-extern Rva008ACAC0Releaseable *g_0133832C;
-extern Rva008ACAC0Releaseable *g_01338334;
-extern Rva008ACAC0Releaseable *g_01338358;
-extern Rva008ACAC0Releaseable *g_0133835C;
-extern Rva008ACAC0Releaseable *g_01338354;
-extern Rva008ACAC0Releaseable *g_0133834C;
-extern Rva008ACAC0Releaseable *g_01338350;
-extern Rva008ACAC0Releaseable *g_01338320;
-extern Rva008ACAC0Releaseable *g_01338324;
+Rva008ACAC0Releaseable *g_013382FC;
+Rva008ACAC0Releaseable *g_013382F8;
+Rva008ACAC0Releaseable *g_01338348;
+Rva008ACAC0Releaseable *g_01338344;
+Rva008ACAC0Releaseable *g_0133833C;
+Rva008ACAC0Releaseable *g_01338340;
+Rva008ACAC0Releaseable *g_01338338;
+Rva008ACAC0Releaseable *g_01338300;
+Rva008ACAC0Releaseable *g_01338304;
+Rva008ACAC0Releaseable *g_01338308;
+Rva008ACAC0Releaseable *g_0133830C;
+Rva008ACAC0Releaseable *g_01338310;
+Rva008ACAC0Releaseable *g_01338318;
+Rva008ACAC0Releaseable *g_01338314;
+Rva008ACAC0Releaseable *g_0133831C;
+Rva008ACAC0Releaseable *g_01338328;
+Rva008ACAC0Releaseable *g_01338330;
+Rva008ACAC0Releaseable *g_0133832C;
+Rva008ACAC0Releaseable *g_01338334;
+Rva008ACAC0Releaseable *g_01338358;
+Rva008ACAC0Releaseable *g_0133835C;
+Rva008ACAC0Releaseable *g_01338354;
+Rva008ACAC0Releaseable *g_0133834C;
+Rva008ACAC0Releaseable *g_01338350;
+Rva008ACAC0Releaseable *g_01338320;
+Rva008ACAC0Releaseable *g_01338324;
 
 #define BFME_ACAC0_GLOBAL( NAME ) \
 	(NAME)

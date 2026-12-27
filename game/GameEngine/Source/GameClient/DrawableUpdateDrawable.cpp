@@ -322,9 +322,9 @@ extern GameLogic *TheGameLogic;
 extern GameEngine *TheGameEngine;
 class GameClient;
 extern GameClient *TheGameClient;
-extern const RGBColor g_rva00CF1058TintColor;
-extern const RGBColor g_rva00CF1064TintColor;
-extern Real g_rva00EB4F98;
+extern const RGBColor g_rva00CF1058TintColor = { -0.5f, -0.5f, -0.5f };
+extern const RGBColor g_rva00CF1064TintColor = { 0.5f, -0.5f, -0.5f };
+Real g_rva00EB4F98 = 1.0f / 30.0f;
 
 class Thing
 {

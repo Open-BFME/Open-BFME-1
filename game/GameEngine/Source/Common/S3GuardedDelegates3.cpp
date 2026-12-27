@@ -44,7 +44,8 @@ public:
 };
 
 void bfmeStep1_004647E0(void);					// ILT 0x0002B314
-void bfmeStep2_004647E0(void);					// ILT 0x00039F1D
+extern "C" void __identifier("?registerAptCallbacks00464080@@YAXXZ")(void);
+#define bfmeStep2_004647E0 __identifier("?registerAptCallbacks00464080@@YAXXZ")					// ILT 0x00039F1D
 void bfmeStep1_00589680(void);					// ILT 0x0003643A
 void bfmeStep2_00589680(void);					// ILT 0x000216D9
 void bfmeStep1_009A75E0(void);					// retail 0x009B3A00

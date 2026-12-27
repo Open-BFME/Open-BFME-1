@@ -40,7 +40,7 @@ Gen_008BE660::Gen_008BE660(void)
 
 extern void *g_bfmeBufDWG;					// retail 0x013378D0
 extern char *g_bfmeArenaCursor;					// retail 0x013378D4
-extern char *g_bfmeArenaEnd;					// retail 0x013378D8
+char *g_bfmeArenaEnd;					// retail 0x013378D8
 
 void __cdecl bfmeArenaReady(void);				// retail 0x00897050
 

@@ -126,7 +126,8 @@ BfmeThingUNC::BfmeThingUNC(int a, BfmeOwnerUNC *o)
 	m_bfmeSink->bfmeRegisterUNC(this);
 }
 
-extern char g_bfmeEmptyUND[];
+extern "C" char __identifier("?TheEmptyString@AsciiString@@2V1@A")[];
+#define g_bfmeEmptyUND __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class BfmeStrUND
 {

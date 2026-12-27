@@ -26,9 +26,16 @@ struct Gen00776240Field2C
 	unsigned int m_dword44;
 };
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+
 struct Z1Elem0013BF00
 {
-	~Z1Elem0013BF00();
+	__forceinline ~Z1Elem0013BF00()
+	{
+		union { void (*symbol)(); void (Z1Elem0013BF00::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+		(this->*call.member)();
+	}
 	char m_body[0x24];
 };
 

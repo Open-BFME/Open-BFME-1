@@ -208,6 +208,8 @@ protected:
 	virtual ~DrawableIconInfo();
 };
 
+extern "C" void __identifier("?notify00419F00@Drawable@@QAEXXZ")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Drawable.h
 class Drawable
 {
@@ -229,7 +231,12 @@ public:
 
 private:
 	void drawEmoticon();
-	void updateHiddenStatus();
+	__forceinline void updateHiddenStatus()
+	{
+		union { void (*symbol)(); void (Drawable::*member)(); } call;
+		call.symbol = &__identifier("?notify00419F00@Drawable@@QAEXXZ");
+		(this->*call.member)();
+	}
 	// This no-argument member is the retail callee reached through ILT
 	// 0x0002E564. Its identity is not present in the surviving symbols.
 	void refreshAmbientSound0041AE50();

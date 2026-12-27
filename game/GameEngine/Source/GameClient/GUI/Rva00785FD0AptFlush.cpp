@@ -5,10 +5,17 @@
 // 0x0003DDED, stencil helper ILT 0x00041EC0 -> 0x0078B280, queue sentinel
 // 0x01306978, element cleanup ILT 0x00049062 -> 0x00785300.
 
+extern "C" void __identifier("?bfmeAdvanceStencil@Rva0078B280Renderer@@QAEXXZ")() throw(...);
+
 class Rva00785FD0Renderer
 {
 public:
-	void stencil();
+	__forceinline void stencil()
+	{
+		union { void (*symbol)(); void (Rva00785FD0Renderer::*member)(); } call;
+		call.symbol = &__identifier("?bfmeAdvanceStencil@Rva0078B280Renderer@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void __fastcall setMode(int mode);
 };
 

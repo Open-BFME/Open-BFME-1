@@ -286,7 +286,7 @@ extern Mouse *TheMouse;
 class StatsCollector;
 extern StatsCollector *TheStatsCollector;
 
-extern int g_bfmeV1095;
+int g_bfmeV1095 = 2;
 
 class BfmeW1095
 {

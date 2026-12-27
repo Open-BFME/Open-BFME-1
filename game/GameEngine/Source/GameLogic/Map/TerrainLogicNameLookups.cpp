@@ -68,8 +68,9 @@ struct BfmeAsciiStringData
 // AsciiString-named forwarder at 0x0005EE50.
 template <typename T> class StringBase
 {
-public:
+private:
 	StringBase(const StringBase<T> &other);	// retail 0x00887B60
+public:
 
 	const BfmeAsciiStringData *m_data;
 private:

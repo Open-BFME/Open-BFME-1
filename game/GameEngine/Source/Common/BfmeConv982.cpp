@@ -109,16 +109,29 @@ void __stdcall bfmeGo982B(int a)
 	((BfmeOut982 *)TheBuildAssistant)->bfmeSend982B(z);
 }
 
+extern "C" void __identifier("?Rva0078C440@Rva00785FD0Renderer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?method@Rva007845D0@@QAEXXZ")() throw(...);
+
 class BfmeT982
 {
 public:
-	void bfmeTouch982C();
+	__forceinline void bfmeTouch982C()
+	{
+		union { void (*symbol)(); void (BfmeT982::*member)(); } call;
+		call.symbol = &__identifier("?method@Rva007845D0@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class BfmeHub982
 {
 public:
-	void bfmeBegin982C();
+	__forceinline void bfmeBegin982C()
+	{
+		union { void (*symbol)(); void (BfmeHub982::*member)(); } call;
+		call.symbol = &__identifier("?Rva0078C440@Rva00785FD0Renderer@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void bfmeEnd982C0078B4F0();
 };
 

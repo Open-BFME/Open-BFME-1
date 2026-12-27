@@ -44,7 +44,10 @@ class StringBase
 {
 public:
 	StringBase() : m_data(0) {}
+private:
+	friend class AsciiString;
 	StringBase(const StringBase<T> &src);		// ??0?$StringBase@D@@QAE@ABV0@@Z
+public:
 	T *getBufferForRead(Int len);				// ?getBufferForRead@?$StringBase@D@@QAEPADH@Z
 
 protected:

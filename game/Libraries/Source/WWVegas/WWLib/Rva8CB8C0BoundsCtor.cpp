@@ -24,7 +24,7 @@ struct Rva8CB8C0BoundsBlock
 	int m_1c;
 };
 
-extern void (__cdecl *g_rva8CB8C0InitBounds)(Rva8CB8C0BoundsBlock *, int);
+void (__cdecl *g_rva8CB8C0InitBounds)(Rva8CB8C0BoundsBlock *, int);
 
 class Rva8CB8C0Bounds : public Rva899F00Base
 {

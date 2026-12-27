@@ -79,7 +79,10 @@ class StringBase
 {
 public:
 	StringBase(void) : m_data(0) {}
+private:
+	friend class AsciiString;
 	StringBase(const StringBase &other);
+public:
 	T *getBufferForRead(Int len);
 	// ?set@?$StringBase@D@@QAEXABV1@@Z aliases the retail
 	// ?set@UnicodeString@@QAEXABV1@@Z pin (see symbols.csv) -- both types

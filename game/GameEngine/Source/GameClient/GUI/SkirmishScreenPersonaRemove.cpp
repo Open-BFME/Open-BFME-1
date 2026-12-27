@@ -14,7 +14,9 @@ private:
 public:
 	void set( const StringBase<T> &other );
 private:
+public:
 	void trim();
+private:
 	void releaseBuffer();
 
 public:

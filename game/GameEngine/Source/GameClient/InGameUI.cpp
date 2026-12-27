@@ -2380,7 +2380,8 @@ extern Gen00587600 *g_bfmeSubsystem012F4B78;
 // The by-value text argument goes through the TU's BfmeUnicodeStringArg view,
 // which records the unwind slot before loading the copy's `this` as retail
 // does; the view only changes the mangled type, the callee is the same ILT.
-extern void GadgetStaticTextSetText( GameWindow *g, BfmeUnicodeStringArg text );
+extern "C" void __identifier("?GadgetStaticTextSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")( GameWindow *g, BfmeUnicodeStringArg text );
+#define GadgetStaticTextSetText __identifier("?GadgetStaticTextSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")
 
 void InGameUI::update( void )
 {
@@ -4892,7 +4893,8 @@ void InGameUI::showIdleWorkerLayout( void )
 	view->currentIdleWorkerDisplay = reinterpret_cast<BfmeInGameUIVirtualView *>(this)->getIdleWorkerCount();
 }
 
-extern void GadgetRadioSetText( GameWindow *g, BfmeUnicodeStringArg text );
+extern "C" void __identifier("?GadgetRadioSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")( GameWindow *g, BfmeUnicodeStringArg text );
+#define GadgetRadioSetText __identifier("?GadgetRadioSetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")
 
 void InGameUI::hideIdleWorkerLayout( void )
 {

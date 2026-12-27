@@ -67,9 +67,9 @@ BfmeHandleCX Gen_0092C9D0::bfmeGet(int row, int column) const
 	return m_bfmeSlots[column + row * 2];
 }
 
-extern int g_bfmeBytesEA;					// retail 0x01346E58
+int g_bfmeBytesEA;					// retail 0x01346E58
 namespace Debug_Statistics { extern int dx8_renders; }					// retail 0x01346E68
-extern int g_bfmeBlocksEA;					// retail 0x01346E6C
+int g_bfmeBlocksEA;					// retail 0x01346E6C
 
 // ?bfmeAccount@@YAXHH@Z
 void __cdecl bfmeAccount(int bytes, int blocks)

@@ -28,12 +28,12 @@ static __forceinline void *bfmeArgDZF()
 	return (void *)g_aptPalantirWindow;
 }
 
-extern "C" unsigned char bfmeFmtStrDZF[];
+extern "C" const unsigned char bfmeFmtStrDZF[] = "%d";
 
 extern "C" unsigned char bfmeMsgDZFa[];
-extern "C" unsigned char bfmeMsgDZFb[];
-extern "C" unsigned char bfmeMsgDZFc[];
-extern "C" unsigned char bfmeMsgDZFd[];
+extern "C" const unsigned char bfmeMsgDZFb[] = "CreateRegionPortrait";
+extern "C" const unsigned char bfmeMsgDZFc[] = "DestroyRegionPortrait";
+extern "C" const unsigned char bfmeMsgDZFd[] = "CloseRegionPortrait";
 
 void bfmeGoDZFa(int a)
 {

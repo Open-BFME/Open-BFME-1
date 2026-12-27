@@ -838,7 +838,7 @@ __forceinline bool rva002ACD90(const Coord3D* a,const Coord3D* b) const {
 };
 class Rva001BE3F0 { public: char pad00[0x24]; int field24; };
 bool Rva003723A0(int,const Coord3D*,const Coord3D*);
-extern Coord3D g_va012B87AC;
+Coord3D g_va012B87AC = { 3.402823466e+38f, -3.402823466e+38f, 3.402823466e+38f };
 __forceinline bool Rva003723A0(int a,const Coord3D* b,const Coord3D* c) {
  typedef bool (__cdecl *Function)(int,const Coord3D*,const Coord3D*);
  return reinterpret_cast<Function>(bfmeGo1098B)(a,b,c);

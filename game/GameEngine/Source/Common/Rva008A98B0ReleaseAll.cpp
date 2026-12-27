@@ -7,18 +7,18 @@ public:
 	virtual void release(void) = 0;
 };
 
-extern Rva008A98B0Releasable *g_rva008A98B0_0;
-extern Rva008A98B0Releasable *g_rva008A98B0_1;
-extern Rva008A98B0Releasable *g_rva008A98B0_2;
-extern Rva008A98B0Releasable *g_rva008A98B0_3;
-extern Rva008A98B0Releasable *g_rva008A98B0_4;
-extern Rva008A98B0Releasable *g_rva008A98B0_5;
-extern Rva008A98B0Releasable *g_rva008A98B0_6;
-extern Rva008A98B0Releasable *g_rva008A98B0_7;
-extern Rva008A98B0Releasable *g_rva008A98B0_8;
-extern Rva008A98B0Releasable *g_rva008A98B0_9;
-extern Rva008A98B0Releasable *g_rva008A98B0_10;
-extern Rva008A98B0Releasable *g_rva008A98B0_11;
+Rva008A98B0Releasable *g_rva008A98B0_0;
+Rva008A98B0Releasable *g_rva008A98B0_1;
+Rva008A98B0Releasable *g_rva008A98B0_2;
+Rva008A98B0Releasable *g_rva008A98B0_3;
+Rva008A98B0Releasable *g_rva008A98B0_4;
+Rva008A98B0Releasable *g_rva008A98B0_5;
+Rva008A98B0Releasable *g_rva008A98B0_6;
+Rva008A98B0Releasable *g_rva008A98B0_7;
+Rva008A98B0Releasable *g_rva008A98B0_8;
+Rva008A98B0Releasable *g_rva008A98B0_9;
+Rva008A98B0Releasable *g_rva008A98B0_10;
+Rva008A98B0Releasable *g_rva008A98B0_11;
 
 void rva008A98B0ReleaseAll(void)
 {

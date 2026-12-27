@@ -26,10 +26,11 @@ static __forceinline void *bfmeArgDZE()
 }
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *buf, const char *fmt, int v);
-extern "C" unsigned char bfmeFmtStrDZE[];
+extern "C" const unsigned char bfmeFmtStrDZF[];
+#define bfmeFmtStrDZE bfmeFmtStrDZF
 
 extern "C" unsigned char bfmeMsgDZEa[];
-extern "C" unsigned char bfmeMsgDZEb[];
+extern "C" const unsigned char bfmeMsgDZEb[] = "PlayHeroSelectButtonAttackedEffect";
 extern "C" unsigned char bfmeMsgDZEc[];
 extern "C" unsigned char bfmeMsgDZEd[];
 

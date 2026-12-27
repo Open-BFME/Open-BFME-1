@@ -5,7 +5,8 @@
 template <typename Character>
 class StringBase
 {
-public:
+private:
+	friend class BFMERetailAsciiString;
 	StringBase(const StringBase &);
 
 private:

@@ -4,7 +4,7 @@
 struct Rva00784030Rec { int m_id; float x; float y; float z; };
 struct Rva00784030Pair { Rva00784030Rec m_first; Rva00784030Rec m_second; };
 extern Rva00784030Rec Rva00784030First;
-extern Rva00784030Rec Rva00784030Second;
+Rva00784030Rec Rva00784030Second;
 void storeTwoRecordsRva00784030(const Rva00784030Pair* pair)
 {
 	const Rva00784030Rec &a = pair->m_first;

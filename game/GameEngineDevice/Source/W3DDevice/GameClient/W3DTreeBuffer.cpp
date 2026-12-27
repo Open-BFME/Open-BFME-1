@@ -410,7 +410,8 @@ private:
 };
 
 extern void Rva008FCE00SurfaceOperation(void);
-extern void d_00732960(void);
+extern "C" void __identifier("?freeTreeBuffers@W3DTreeBuffer@@IAEXXZ")(void);
+#define d_00732960 __identifier("?freeTreeBuffers@W3DTreeBuffer@@IAEXXZ")
 
 class BFMEIndexBufferDebugStream
 {

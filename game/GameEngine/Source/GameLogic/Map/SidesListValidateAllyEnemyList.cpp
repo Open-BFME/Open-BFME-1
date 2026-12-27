@@ -8,8 +8,9 @@ class StringBase
 {
 	friend class AsciiString;
 
-public:
+private:
 	StringBase(const StringBase &source);
+public:
 	StringBase &operator=(const StringBase &source);
 	void clear(void);
 	void concat(const StringBase &source);

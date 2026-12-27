@@ -222,7 +222,8 @@ __forceinline unsigned int rva001D48A0TeamID(void *team)
 }
 
 struct Rva001D48A0Exception { char *text; int tag; };
-extern "C" Rva001D48A0Exception *__cdecl bfmeFormatText(Rva001D48A0Exception *, int, const char *, ...);
+extern "C" Rva001D48A0Exception *__cdecl __identifier("??0XferException@@QAA@HPBDZZ")(Rva001D48A0Exception *, int, const char *, ...);
+#define bfmeFormatText __identifier("??0XferException@@QAA@HPBDZZ")
 int g_guardTargetTypeThrowInfo = 0;
 extern "C" void __stdcall _CxxThrowException(void *, _ThrowInfo *);
 __declspec(noreturn) __forceinline void rva001D48A0Throw(Rva001D48A0Exception &error, int tag)

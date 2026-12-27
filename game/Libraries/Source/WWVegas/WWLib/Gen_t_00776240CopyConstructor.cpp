@@ -7,8 +7,11 @@
 template <typename T>
 class StringBase
 {
-public:
+private:
+	friend class AsciiStringVX;
+	friend class Gen_t_00776240_p128pod;
 	StringBase( const StringBase<T> &other );
+public:
 	~StringBase();
 
 private:
