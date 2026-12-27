@@ -6,11 +6,11 @@
 // The byte-verified ModuleFactory friend allocator fixes this class at 0x30
 // bytes. Its clean destructor proves the two member subobjects at +0x18/+0x1C.
 
-class HRBMD_Buffer
+class AttributeHandleStandIn
 {
 public:
-    HRBMD_Buffer();
-    ~HRBMD_Buffer();
+    AttributeHandleStandIn();
+    ~AttributeHandleStandIn();
 
 private:
     unsigned int m_value;
@@ -36,8 +36,8 @@ public:
     virtual ~HitReactionBehaviorModuleData();
 
 private:
-    HRBMD_Buffer m_bufferA;
-    HRBMD_Buffer m_bufferB;
+    AttributeHandleStandIn m_bufferA;
+    AttributeHandleStandIn m_bufferB;
     unsigned int m_field20;
     unsigned int m_field24;
     unsigned int m_field28;

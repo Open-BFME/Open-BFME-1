@@ -77,6 +77,7 @@ address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va013072
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01340574	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED51C	2	allow=58ead072bf1e6b95e9aa3a1dbecce45fd652cd2b
+address_global	game/GameEngine/Source/Common/GameLOD.cpp	g_Va012A7418	2	allow=f0b17c0e9d82e645be7253e4d45d251e6ba218a5
 address_global	game/GameEngine/Source/Common/GameLODManagerGetAudioLODIndex.cpp	g_Rva00F36E5C	3
 address_global	game/GameEngine/Source/Common/Gen009D9990.cpp	g_bfmeRva01144500LabelFormat	2
 address_global	game/GameEngine/Source/Common/Gen009D9990.cpp	g_bfmeRva01144508HexFormat	5
@@ -794,6 +795,7 @@ address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Rva005127A0InG
 address_global	game/GameEngine/Source/GameClient/GUI/InGameChatDestructor.cpp	g_Rva005127A0InGameChat	3
 address_global	game/GameEngine/Source/GameClient/GUI/OnlineShellDestructor.cpp	g_Rva005127A0InGameChat	2
 address_global	game/GameEngine/Source/GameClient/GUI/OnlineShellHandleKey.cpp	g_Rva005127A0InGameChat	3
+address_global	game/GameEngine/Source/GameClient/GUI/ProcessAnimateWindowSlideFromBottomTimed_initReverseAnimateWindow_Thunk.cpp	g_Va012ED898	3	allow=b48fb8e01a96c9cb8c17ff4168cb85eae0148ad5
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00462E80RegisterNode.cpp	g_Rva00462DE0_table	2
 address_global	game/GameEngine/Source/GameClient/GUI/Rva00472000Data.cpp	g_Rva00CF7608	1
 address_global	game/GameEngine/Source/GameClient/GUI/Rva0048FC90ShowText.cpp	g_Va010F9AA8	3	allow=97a11c525b39a8a3c5763291b9cd73d93dea74b1
@@ -881,6 +883,8 @@ address_global	game/GameEngine/Source/GameLogic/Pathfinder/PathfinderValidMoveme
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/Parameter_WriteParameter_Thunk.cpp	g_bfmeRva012AA068	4
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp	g_bfmeVftRva0033C070TailDtor	2
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAttackInfo.cpp	g_Rva00F36E5C	3
+address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0760	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
+address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0764	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
 address_global	game/GameEngine/Source/GameLogic/System/BfmeCellGrid.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp	g_Va012F089C	3	allow=f260851152616f5606bc02c9c0dbff4e3a45e834
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC6C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
@@ -124747,20 +124751,14 @@ present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	init@GameEngine@@
 present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	isMultiplayerSession@GameEngine@@UAE_NXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameEngine.cpp	reset@DeepCRCSanityCheck@@	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0DynamicGameLODInfo@@QAE@XZ	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0GameLODManager@@QAE@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	0StaticGameLODInfo@@QAE@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	1GameLODManager@@QAE@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	applyDynamicLODLevel@GameLODManager@@IAEXW4DynamicGameLODLevel@@@Z	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	applyStaticLODLevel@GameLODManager@@IAEXW4StaticGameLODLevel@@@Z	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	didMemPass@GameLODManager@@QAE_NXZ	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	findDynamicLODLevel@GameLODManager@@QAE?AW4DynamicGameLODLevel@@M@Z	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	findStaticLODLevel@GameLODManager@@QAE?AW4StaticGameLODLevel@@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	getLevelTextureReduction@GameLODManager@@QAEHW4StaticGameLODLevel@@@Z	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	getRecommendedTextureReduction@GameLODManager@@QAEHXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	init@GameLODManager@@QAEXXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	newBenchProfile@GameLODManager@@QAEPAUBenchProfile@@XZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	newLODPreset@GameLODManager@@QAEPAULODPresetInfo@@W4StaticGameLODLevel@@@Z	1
-present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	parseStaticGameLODLevel@INI@@SAXPAV1@PAX1PBX@Z	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	refreshCustomStaticLODLevel@GameLODManager@@IAEXXZ	1
 present_unmatched	game/GameEngine/Source/Common/GameLOD.cpp	setDynamicLODLevel@GameLODManager@@QAE_NW4DynamicGameLODLevel@@@Z	1
 present_unmatched	game/GameEngine/Source/Common/INI/INIMapCache.cpp	parseMapCacheDefinition@INI@@	1

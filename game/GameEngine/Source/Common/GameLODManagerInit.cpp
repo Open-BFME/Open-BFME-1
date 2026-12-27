@@ -131,7 +131,7 @@ public:
 extern AudioManager *TheAudio;
 
 // GameLOD.cpp's static CPUNames table (retail 0x012A7418: XX P3 P4 K7 NULL);
-// it is file-static there, so this unit reaches it by address.
+// GameLOD.cpp defines it under this name.
 extern char *g_Va012A7418[];
 #define CPUNames g_Va012A7418
 extern const char *StaticGameLODNames[];
@@ -152,17 +152,16 @@ struct BenchProfile
 	Real m_memBenchIndex;
 };
 
+// Zero Hour's refreshCustomStaticLODLevel: ilt_oracle confirms that name at
+// ILT 0x00023DAD; its body 0x0007C1D0 is matched under this name.
+class BfmeA1144 { public: void bfmeGo1144(void); };
+
 class GameLODManager
 {
 public:
 	void init(void);
 	const char *getStaticGameLODLevelNameLocal(StaticGameLODLevel level) { return StaticGameLODNames[level]; }
 	Bool setStaticLODLevel(StaticGameLODLevel level);
-
-	// Zero Hour's refreshCustomStaticLODLevel: ilt_oracle confirms that name
-	// at ILT 0x00023DAD; the pinned placeholder is kept until the body
-	// 0x0007C1D0 is renamed.
-	void rva0007C1D0(void);
 
 private:
 	char m_pad0000[0x180];
@@ -196,7 +195,7 @@ void GameLODManager::init(void)
 	ini.load( AsciiString( "Data\\INI\\GameLOD.ini" ), INI_LOAD_OVERWRITE, NULL );
 	ini.load( AsciiString( "Data\\INI\\GameLODPresets.ini" ), INI_LOAD_OVERWRITE, NULL );
 
-	rva0007C1D0();
+	reinterpret_cast<BfmeA1144 *>(this)->bfmeGo1144();
 
 	OptionPreferences optionPref;
 

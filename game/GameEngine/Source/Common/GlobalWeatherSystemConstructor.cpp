@@ -21,11 +21,11 @@ private:
 	unsigned int m_name;
 };
 
-class HRBMD_Buffer
+class AttributeHandleStandIn
 {
 public:
-	HRBMD_Buffer();                                            ///< pinned 0x0003747A
-	~HRBMD_Buffer();                                           ///< pinned 0x0001A401
+	AttributeHandleStandIn();                                            ///< pinned 0x0003747A
+	~AttributeHandleStandIn();                                           ///< pinned 0x0001A401
 
 private:
 	unsigned int m_body;
@@ -70,7 +70,7 @@ private:
 	unsigned int m_at0C;
 	unsigned int m_at10;
 	unsigned int m_at14;
-	HRBMD_Buffer m_buffer;                                     ///< +0x18
+	AttributeHandleStandIn m_buffer;                                     ///< +0x18
 	BFMERetailAsciiString m_str;                               ///< +0x1C
 	unsigned int m_at20;
 	unsigned int m_at24;                                       ///< +0x24, untouched

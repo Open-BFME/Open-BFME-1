@@ -83,7 +83,7 @@ private:
 	std::vector<EmotionNugget *> m_nuggets;
 };
 
-extern EmotionSystem *TheEmotionSystem;			// 0x012F0878
+EmotionSystem *TheEmotionSystem = NULL;			// 0x012F0878
 
 // ?parseEmotionNugget@@YAXPAVINI@@@Z
 void parseEmotionNugget( INI *ini )

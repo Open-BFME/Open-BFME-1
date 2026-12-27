@@ -1644,7 +1644,20 @@ Object* ObjectCreationList::createInternal( const Object* primary, const Object*
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-ObjectCreationListStore::ObjectCreationListStore()
+// ??0ObjectCreationListStore@@QAE@XZ is ObjectCreationListStoreCtor.cpp. This
+// holder keeps emitting the matched tree helpers the constructor here brought in.
+struct ObjectCreationListMapHolder
+{
+	ObjectCreationListMapHolder();
+	~ObjectCreationListMapHolder();
+	std::map< NameKeyType, ObjectCreationList, std::less<NameKeyType> > m_ocls;
+};
+// ??0ObjectCreationListMapHolder@@QAE@XZ present-unmatched
+ObjectCreationListMapHolder::ObjectCreationListMapHolder()
+{
+}
+// ??1ObjectCreationListMapHolder@@QAE@XZ present-unmatched
+ObjectCreationListMapHolder::~ObjectCreationListMapHolder()
 {
 }
 

@@ -9,7 +9,7 @@
 // table at 0x00CF2480 names those offsets; the BFME vftable at 0x010F23A0 and
 // the 24 named nugget parser callers establish this constructor's identity.
 //
-// `HRBMD_Buffer` is the existing TU-local spelling for the four-byte BFME
+// `AttributeHandleStandIn` is the ledger name of the four-byte BFME
 // member whose constructor is the ICF-folded ILT at 0x0003747A.  It is used
 // here only to select that already-pinned constructor call; the public owner
 // recovered by this body is FXNugget.  STLport's bitset default constructor
@@ -22,11 +22,11 @@
 
 // Existing BFME ICF-folded four-byte member constructor spelling.  The actual
 // body is shared by several unrelated member classes at ILT 0x0003747A.
-class HRBMD_Buffer
+class AttributeHandleStandIn
 {
 public:
-	HRBMD_Buffer();
-	~HRBMD_Buffer();
+	AttributeHandleStandIn();
+	~AttributeHandleStandIn();
 
 private:
 	UnsignedInt m_value;
@@ -47,8 +47,8 @@ public:
 
 private:
 	UnsignedInt m_nuggetType;                         // +0x04
-	HRBMD_Buffer m_sourceObjectFilter;               // +0x08
-	HRBMD_Buffer m_objectFilter;                      // +0x0C
+	AttributeHandleStandIn m_sourceObjectFilter;               // +0x08
+	AttributeHandleStandIn m_objectFilter;                      // +0x0C
 	BitFlags<320> m_requiredSourceModelConditions;   // +0x10
 	BitFlags<320> m_excludedSourceModelConditions;   // +0x38
 	BitFlags<320> m_requiredSecondaryModelConditions;// +0x60

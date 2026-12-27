@@ -9,15 +9,20 @@ class SubsystemInterface
 {
 public:
 	SubsystemInterface();
-	virtual void subsystemInterfaceAnchor();
+
+protected:
+	void *m_vtable;
 
 private:
 	unsigned int m_name;
 };
 
-extern "C" char WeaponStore_vtbl;
+// Weapon.cpp emits the vtable. Neither class is polymorphic in this view, so
+// the constructor can store it by its real name.
+extern "C" char __identifier("??_7WeaponStore@@6B@");
+#define WeaponStore_vtbl __identifier("??_7WeaponStore@@6B@")
 
-class __declspec(novtable) WeaponStore : public SubsystemInterface
+class WeaponStore : public SubsystemInterface
 {
 public:
 	WeaponStore();

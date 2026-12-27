@@ -230,8 +230,8 @@ protected:
 // read "scriptFrame012F0760" as an address either, so both counters now keep
 // the address as their name and the inner assignment clears 0x012F0760 first,
 // matching retail's store order.
-extern int g_Va012F0760;
-extern int g_Va012F0764;
+int g_Va012F0760 = 0;
+int g_Va012F0764 = 0;
 extern bool g_012F075D;
 #define LogicCanAppContinue g_012F075D
 extern bool g_012F075C;

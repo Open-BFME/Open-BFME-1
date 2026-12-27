@@ -68,14 +68,14 @@ Rva000ED460::Rva000ED460()
 }
 
 // Offset 0 is never stored: the body assigns six of the seven fields.
-class Rva001976D0
+class Rva001976F0
 {
 public:
-	Rva001976D0();
+	Rva001976F0();
 	int m_00;
 	int m_04, m_08, m_0C, m_10, m_14, m_18;
 };
-Rva001976D0::Rva001976D0()
+Rva001976F0::Rva001976F0()
 {
 	m_04 = 0;
 	m_08 = 0;

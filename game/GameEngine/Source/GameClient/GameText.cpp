@@ -160,6 +160,7 @@ class GameTextManager : public GameTextInterface
 
 		virtual UnicodeString fetch( const Char *label, Bool *exists = NULL );		///< Returns the associated labeled unicode text
 		virtual UnicodeString fetch( AsciiString label, Bool *exists = NULL );		///< Returns the associated labeled unicode text
+		UnicodeString fetchZeroHour( const Char *label, Bool *exists );		///< not a virtual; see the body
 		virtual AsciiStringVec& getStringsWithLabelPrefix(AsciiString label);
 
 		virtual void					initMapStringFile( const AsciiString& filename );
@@ -1043,7 +1044,10 @@ quit:
 // *GameTextManager::fetch
 //============================================================================
 
-UnicodeString GameTextManager::fetch( const Char *label, Bool *exists )
+// BFME's fetch is GameTextFetchLabel.cpp and owns that name. Zero Hour's body
+// stays under its own name because matched helpers are emitted from it.
+// ?fetchZeroHour@GameTextManager@@ present-unmatched
+UnicodeString GameTextManager::fetchZeroHour( const Char *label, Bool *exists )
 {
 	DEBUG_ASSERTCRASH ( m_initialized, ("String Manager has not been m_initialized") );
 

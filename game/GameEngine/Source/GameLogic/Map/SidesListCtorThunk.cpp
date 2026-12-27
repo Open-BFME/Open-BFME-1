@@ -60,7 +60,6 @@ class Rva0019A1D0Owner
 public:
 	Rva0019A1D0Owner();
 	~Rva0019A1D0Owner();
-	void clear();
 
 private:
 	char m_layout[0x1c];
@@ -137,6 +136,15 @@ private:
 
 typedef char Rva001976F0SizeCheck[sizeof(Rva001976F0) == 0x1c ? 1 : -1];
 
+// The matched bodies at 0x001991F0 and 0x0019B4C0 are owned by these names.
+class TeamsInfoRec { public: void clear(); };
+class Rva0019BE80SidesList
+{
+	friend class SidesList;
+private:
+	void clearSideStorageAt0019B4C0();
+};
+
 // The 296-byte side-storage cleanup at 0x0019B4C0.  This ctor reaches it
 // through ILT 0x00017BAC with this = the list, exactly as the two matched
 // SidesList reset/clear bodies do.
@@ -149,8 +157,6 @@ public:
 	virtual ~SidesList();
 
 private:
-	void clearSideStorageAt0019B4C0();
-
 	// STLport list<T> is one pointer wide in this ABI.  Its constructor
 	// emits the retail "node = 0" store followed by the self-linked sentinel.
 	_STL::list<AsciiString> m_strings;
@@ -173,8 +179,8 @@ typedef char SidesListSizeCheck[sizeof(SidesList) == 0x9ec ? 1 : -1];
 SidesList::SidesList()
 	: m_numSides(0), m_numSkirmishSides(0), m_flag(1)
 {
-	clearSideStorageAt0019B4C0();
-	m_teamrec.clear();
-	m_skirmishTeamrec.clear();
+	((Rva0019BE80SidesList *)this)->clearSideStorageAt0019B4C0();
+	((TeamsInfoRec *)&m_teamrec)->clear();
+	((TeamsInfoRec *)&m_skirmishTeamrec)->clear();
 	m_flag = 1;
 }

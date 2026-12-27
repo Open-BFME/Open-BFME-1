@@ -162,7 +162,8 @@ DynamicGameLODInfo::DynamicGameLODInfo(void)
 };
 
 //Keep this in sync with enum in GameLOD.h
-static char *CPUNames[] = 
+#define CPUNames g_Va012A7418	// GameLODManagerInit.cpp reads the same table
+char *g_Va012A7418[] = 
 {
 	"XX","P3", "P4","K7", NULL
 };

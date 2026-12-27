@@ -1,6 +1,9 @@
-extern "C" int _bfmeVftAVBb[];
-extern "C" int _bfmeVftAVBc[];
-extern "C" int _bfmeVftARCa[];
+extern "C" int __identifier("??_7BfmeThingAVB@@6BS4Base009A1A40@@@")[];
+#define _bfmeVftAVBb __identifier("??_7BfmeThingAVB@@6BS4Base009A1A40@@@")
+extern "C" int __identifier("??_7BfmeThingAVB@@6BBfmeThingAVBSecondary@@@")[];
+#define _bfmeVftAVBc __identifier("??_7BfmeThingAVB@@6BBfmeThingAVBSecondary@@@")
+extern "C" int __identifier("??_7Snapshot@@6B@")[];
+#define _bfmeVftARCa __identifier("??_7Snapshot@@6B@")
 
 class SubsystemInterface
 {

@@ -166,7 +166,7 @@ void DeepCRCSanityCheck::reset(void)
 GameEngine *TheGameEngine = NULL;
 
 //-------------------------------------------------------------------------------------------------
-SubsystemInterfaceList* TheSubsystemList = NULL;
+extern SubsystemInterfaceList* TheSubsystemList;	// defined in Libraries/Source/subsystem/SubsystemInterface.cpp
 
 //-------------------------------------------------------------------------------------------------
 template<class SUBSYSTEM>
@@ -272,10 +272,19 @@ void GameEngine::setFramesPerSecondLimit( Int fps )
  * Initialize the game engine by initializing the GameLogic and GameClient.
  */
 // ?init@GameEngine@@ present-unmatched
+// Zero Hour's init and execute. BFME's bodies are GameEngineInit.cpp and
+// GameEngine_execute.cpp and own the GameEngine names; these drafts stay under a
+// name of their own because matched helpers are emitted from them.
+struct ZeroHourGameEngine : public GameEngine
+{
+	void init( int argc, char *argv[] );
+	void execute( void );
+};
+
 void GameEngine::init( void ) {} /// @todo: I changed this to take argc & argv so we can parse those after the GDF is loaded.  We need to rethink this immediately as it is a nasty hack
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameEngineInit.cpp
 // ?init@GameEngine@@ present-unmatched
-void GameEngine::init( int argc, char *argv[] )
+void ZeroHourGameEngine::init( int argc, char *argv[] )
 {
 	try {
 		//create an INI object to use for loading stuff
@@ -759,7 +768,7 @@ extern HWND ApplicationHWnd;
 // evidence either body has belongs to that other TU: its two EH funclets
 // uw_0006BC3E and uw_0006BCB9 are `matched` rows naming it.  Nothing here is
 // verified against BFME -- read GameEngine_execute.cpp instead.
-void GameEngine::execute( void )
+void ZeroHourGameEngine::execute( void )
 {
 	
 	DWORD prevTime = timeGetTime();
