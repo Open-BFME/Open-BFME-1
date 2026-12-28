@@ -66,7 +66,7 @@ struct Rva007719C0Element
     Rva007719C0Element() : m_name() {}
     ~Rva007719C0Element()
     {
-        ((AsciiString *)&m_name)->~AsciiString();
+        m_name.releaseBuffer();
     }
 };
 

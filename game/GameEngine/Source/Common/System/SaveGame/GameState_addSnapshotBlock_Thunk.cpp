@@ -30,8 +30,8 @@ protected:
 	StringBase() : m_data(0) {}
 private:
 	StringBase(const StringBase<T> &other);
-protected:
 	~StringBase() { releaseBuffer(); }
+protected:
 	BfmeStringData<T> *m_data;
 
 private:
