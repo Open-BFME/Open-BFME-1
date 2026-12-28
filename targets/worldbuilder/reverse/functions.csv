@@ -304,3 +304,15 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?find@?$StringBase@G@@QBEPBGG@Z,0x0012B950,65,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
 ?reverseFind@?$StringBase@D@@QBEPBDD@Z,0x0012CAE0,67,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
 ?reverseFind@?$StringBase@G@@QBEPBGG@Z,0x0012B9A0,66,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?endsWith@?$StringBase@G@@QBE_NPBG@Z,0x0012BDE0,52,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?endsWithNoCase@?$StringBase@G@@QBE_NPBG@Z,0x0012BE60,52,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?concat@?$StringBase@D@@QAEXPBDH@Z,0x0012C910,52,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?concat@?$StringBase@G@@QAEXPBGH@Z,0x0012D150,52,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?toLower@?$StringBase@D@@QAEXXZ,0x0012C950,72,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?toLower@?$StringBase@G@@QAEXXZ,0x0012D190,78,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?toUpper@?$StringBase@D@@QAEXXZ,0x0012C9A0,72,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?toUpper@?$StringBase@G@@QAEXXZ,0x0012D1E0,78,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?format_va@?$StringBase@D@@QAEXABV1@PAD@Z,0x0012D420,56,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?format_va@?$StringBase@G@@QAEXABV1@PAD@Z,0x0012D460,56,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?format@?$StringBase@D@@QAAXPBDZZ,0x0012D720,20,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6
+?format@?$StringBase@G@@QAAXPBGZZ,0x0012D980,20,matched,worldbuilder/Libraries/Source/string/StringBaseSpeed.cpp,engine-speed,export,claude-opus-5-6

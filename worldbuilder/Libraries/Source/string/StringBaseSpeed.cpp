@@ -121,6 +121,82 @@ const wchar_t *StringBase<wchar_t>::reverseFind(wchar_t c) const
     return 0;
 }
 
+template <>
+bool StringBase<wchar_t>::endsWith(const wchar_t *str) const
+{
+    return endsWith(str, str ? (int)wcslen(str) : 0);
+}
+
+template <>
+bool StringBase<wchar_t>::endsWithNoCase(const wchar_t *str) const
+{
+    return endsWithNoCase(str, str ? (int)wcslen(str) : 0);
+}
+
+template <>
+void StringBase<char>::toLower()
+{
+    if (!m_data) {
+        return;
+    }
+    ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+    for (char *p = &m_data->data[0], *end = p + m_data->length; p != end; ++p) {
+        char c = *p;
+        *p = (char)tolower(c);
+    }
+}
+
+template <>
+void StringBase<wchar_t>::toLower()
+{
+    if (!m_data) {
+        return;
+    }
+    ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+    for (wchar_t *p = &m_data->data[0], *end = p + m_data->length; p != end; ++p) {
+        wchar_t c = *p;
+        *p = (wchar_t)towlower(c);
+    }
+}
+
+template <>
+void StringBase<char>::toUpper()
+{
+    if (!m_data) {
+        return;
+    }
+    ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+    for (char *p = &m_data->data[0], *end = p + m_data->length; p != end; ++p) {
+        char c = *p;
+        *p = (char)toupper(c);
+    }
+}
+
+template <>
+void StringBase<wchar_t>::toUpper()
+{
+    if (!m_data) {
+        return;
+    }
+    ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+    for (wchar_t *p = &m_data->data[0], *end = p + m_data->length; p != end; ++p) {
+        wchar_t c = *p;
+        *p = (wchar_t)towupper(c);
+    }
+}
+
+template <>
+void StringBase<char>::format_va(const StringBase<char> &fmt, char *args)
+{
+    format_va(fmt.m_data ? fmt.peek() : &EMPTY_TEXT, args);
+}
+
+template <>
+void StringBase<wchar_t>::format_va(const StringBase<wchar_t> &fmt, char *args)
+{
+    format_va(fmt.m_data ? fmt.peek() : &EMPTY_WIDE_TEXT, args);
+}
+
 template StringBase<char>::StringBase(char);
 template StringBase<wchar_t>::StringBase(wchar_t);
 template StringBase<char>::StringBase(const StringBase<char> &, int, int);
@@ -128,3 +204,7 @@ template StringBase<wchar_t>::StringBase(const StringBase<wchar_t> &, int, int);
 template StringBase<char> &StringBase<char>::operator=(const StringBase<char> &);
 template StringBase<wchar_t> &StringBase<wchar_t>::operator=(const StringBase<wchar_t> &);
 template bool StringBase<wchar_t>::isNotEmpty() const;
+template void StringBase<char>::concat(const char *, int);
+template void StringBase<wchar_t>::concat(const wchar_t *, int);
+template void __cdecl StringBase<char>::format(const char *, ...);
+template void __cdecl StringBase<wchar_t>::format(const wchar_t *, ...);
