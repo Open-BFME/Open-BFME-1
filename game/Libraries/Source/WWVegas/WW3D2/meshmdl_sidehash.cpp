@@ -32,10 +32,12 @@ struct TriangleSide
 	Vector3 loc1;
 	Vector3 loc2;
 	TriangleSide(const Vector3& l1,const Vector3& l2);
-	TriangleSide() {}
+	TriangleSide();
 
 	bool operator== (const TriangleSide& s);
 };
+
+TriangleSide::TriangleSide() {}
 
 TriangleSide::TriangleSide(const Vector3& l1,const Vector3& l2)
 {
