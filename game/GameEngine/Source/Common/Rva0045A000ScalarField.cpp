@@ -255,3 +255,9 @@ float Rva0045A000::sample( float x, float y )
 		return height;
 	}
 }
+
+// Name keys of {cached key, name}, read from the retail image.
+struct NameRva0045KeyData { int key; const char *name; };
+extern "C" NameRva0045KeyData __identifier("?GenKey0012A79E0@@3VGenKey@@A") = { 0, "cameraMapHeightSmoothnessScalar" };	// retail 0x012A79E0
+extern "C" NameRva0045KeyData __identifier("?GenKey0012A79F0@@3VGenKey@@A") = { 0, "cameraGroundMinHeight" };	// retail 0x012A79F0
+extern "C" NameRva0045KeyData __identifier("?GenKey0012A79F8@@3VGenKey@@A") = { 0, "cameraGroundMaxHeight" };	// retail 0x012A79F8

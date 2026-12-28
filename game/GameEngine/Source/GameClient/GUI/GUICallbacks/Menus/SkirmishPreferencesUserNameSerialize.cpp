@@ -157,3 +157,7 @@ void Gen0009FC90Owner::Rva0009FC90(void)
 
 	(*this)["UserNames"] = UnicodeStringToQuotedPrintable(names);
 }
+
+// retail 0x010806D8
+extern const WideChar g_Va010806D8[2];
+extern "C" const unsigned short __identifier("?g_Va010806D8@@3QBGB")[2] = { ',', 0 };

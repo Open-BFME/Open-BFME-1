@@ -288,3 +288,7 @@ BfmeAptScreenMapTransfer::BfmeAptScreenMapTransfer( void *context )
 			TheGameText->fetch( "GUI:Status" ) );
 	}
 }
+
+// retail 0x01084C34: one space, despite the name
+extern const unsigned short BFMEEmptyString[2];
+extern "C" const unsigned short __identifier("?BFMEEmptyString@@3QBGB")[2] = { ' ', 0 };

@@ -595,3 +595,69 @@ extern "C" void * __identifier("?g008ABF40@@3QBUR4Word@@B")[60] =
 	(void *)"type",
 	(void *)0x10
 };
+
+// retail 0x012D5490, read from the retail image.
+extern const R4Word g008A44A0[17];
+extern "C" void * __identifier("?g008A44A0@@3QBUR4Word@@B")[34] =
+{
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"load", (void *)0x1,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"loaded", (void *)0x6,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"toString", (void *)0x7,
+	(void *)"send", (void *)0x2,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"contentType", (void *)0x8,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"getBytesTotal", (void *)0x4,
+	(void *)"getBytesLoaded", (void *)0x5,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"sendAndLoad", (void *)0x3,
+};
+
+// retail 0x012D64B8, read from the retail image.
+extern const R4Word g008D4F80[37];
+extern "C" void * __identifier("?g008D4F80@@3QBUR4Word@@B")[74] =
+{
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"url", (void *)0x10,
+	(void *)"size", (void *)0xE,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"target", (void *)0xD,
+	(void *)"leading", (void *)0x9,
+	(void *)"tabStops", (void *)0xC,
+	(void *)"underline", (void *)0xF,
+	(void *)"align", (void *)0x1,
+	(void *)"rightMargin", (void *)0xB,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"font", (void *)0x6,
+	(void *)"color", (void *)0x5,
+	(void *)"indent", (void *)0x7,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"bold", (void *)0x3,
+	(void *)"leftMargin", (void *)0xA,
+	(void *)"bullet", (void *)0x4,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"italic", (void *)0x8,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)g_Rva0107301CEmptyString, (void *)0x0,
+	(void *)"blockIndent", (void *)0x2,
+};

@@ -1127,3 +1127,7 @@ void Rva0076C080::rva00765FB0(State00765FB0 *prev, float prevFraction, bool keep
 	((Draw00765FB0 *)this)->play00760660(motion, info->flag, mode, blend, (float)start, end, 0, rate);
 	motion->Release_Ref();
 }
+
+// retail 0x01123918
+extern char g_bfmeTag1028[92];
+extern "C" const char __identifier("?g_bfmeTag1028@@3PADA")[92] = "F:\\bfme\\Code\\gameenginedevice\\Source\\W3DDevice\\GameClient\\Drawable\\W3DScriptedModelDraw.cpp";

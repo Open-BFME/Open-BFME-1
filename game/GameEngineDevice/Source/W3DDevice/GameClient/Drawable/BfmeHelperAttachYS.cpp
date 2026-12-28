@@ -113,3 +113,7 @@ void Gen_00755E70::bfmeBeginYS(void)
 
 	bfmeFinishYS();
 }
+
+// retail 0x0112233C
+extern char g_bfmeDefault996[7];
+extern "C" const char __identifier("?g_bfmeDefault996@@3PADA")[7] = "(NULL)";

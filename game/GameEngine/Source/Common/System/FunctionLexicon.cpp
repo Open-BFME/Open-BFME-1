@@ -757,3 +757,241 @@ WindowLayoutInitFunc FunctionLexicon::winLayoutInitFunc( NameKeyType key, TableI
 	// search the specified table
 	return (WindowLayoutInitFunc)findFunction( key, index );
 }
+
+// retail 0x012A9308, read from the retail image.
+extern "C" void __identifier("?createAptScreenDisconnectScreen@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenLanLobby@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenLoadScreen@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenMainMenu@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenOnlineShell@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenOptions@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenSaveLoad@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenSkirmish@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenQuickMatchMenu@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenQuitMenu@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenObjectives@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenScoreScreen@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenCampaignReview@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenInGameChat@@YGPAXPAX@Z")();
+extern "C" void __identifier("?createAptScreenSpellStore@@YGPAXPAX@Z")();
+extern FunctionLexicon::TableEntry g_Va012A9308[17];
+extern "C" void * __identifier("?g_Va012A9308@@3PAUTableEntry@FunctionLexicon@@A")[51] =
+{
+	(void *)0x0, (void *)"DisconnectScreen.apt", (void *)&__identifier("?createAptScreenDisconnectScreen@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"LanLobby.apt", (void *)&__identifier("?createAptScreenLanLobby@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"LoadScreen.apt", (void *)&__identifier("?createAptScreenLoadScreen@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"MainMenu.apt", (void *)&__identifier("?createAptScreenMainMenu@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"OnlineShell.apt", (void *)&__identifier("?createAptScreenOnlineShell@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"Options.apt", (void *)&__identifier("?createAptScreenOptions@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"SaveLoad.apt", (void *)&__identifier("?createAptScreenSaveLoad@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"Skirmish.apt", (void *)&__identifier("?createAptScreenSkirmish@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"QuickMatchMenu", (void *)&__identifier("?createAptScreenQuickMatchMenu@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"QuitMenu.apt", (void *)&__identifier("?createAptScreenQuitMenu@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"Objectives.apt", (void *)&__identifier("?createAptScreenObjectives@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"PlayerStatus.apt", (void *)&__identifier("?createAptScreenObjectives@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"ScoreScreen.apt", (void *)&__identifier("?createAptScreenScoreScreen@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"CampaignReview.apt", (void *)&__identifier("?createAptScreenCampaignReview@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"InGameChat.apt", (void *)&__identifier("?createAptScreenInGameChat@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)"SpellStore.apt", (void *)&__identifier("?createAptScreenSpellStore@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x012A93D4, read from the retail image.
+extern "C" void __identifier("?createAptScreenWOLQuickMatchMenu@@YGPAXPAX@Z")();
+extern FunctionLexicon::TableEntry g_Va012A93D4[2];
+extern "C" void * __identifier("?g_Va012A93D4@@3PAUTableEntry@FunctionLexicon@@A")[6] =
+{
+	(void *)0x0, (void *)"WOLQuickMatchMenu", (void *)&__identifier("?createAptScreenWOLQuickMatchMenu@@YGPAXPAX@Z"),
+	(void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x012A9960, read from the retail image.
+extern "C" void __identifier("?SaveLoadMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?SaveLoadMenuFullScreenInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupCommunicatorInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?KeyboardOptionsMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?SinglePlayerMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?MapSelectMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanLobbyMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?ReplayMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?CreditsMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanGameOptionsMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanMapSelectMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLoginMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLocaleSelectInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLobbyMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLGameSetupMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?Rva00503FA0InitializeMapSelectMenu@@YAXXZ")();
+extern "C" void __identifier("?WOLBuddyOverlayInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLBuddyOverlayRCMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?RCGameDetailsMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?GameSpyPlayerInfoOverlayInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLMessageWindowInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLWelcomeMenuInit@Rva0050C160Twin@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLStatusMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLQMScoreScreenInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLCustomScoreScreenInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupHostGameInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupJoinGameInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupLadderSelectInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?InGamePopupMessageInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?GameInfoWindowInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?init@Rva004E8DC0ScoreScreen@@SAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?DownloadMenuInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?DifficultySelectInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupReplayInit@@YAXPAVWindowLayout@@PAX@Z")();
+extern FunctionLexicon::TableEntry g_Va012A9960[36];
+extern "C" void * __identifier("?g_Va012A9960@@3PAUTableEntry@FunctionLexicon@@A")[108] =
+{
+	(void *)0x0, (void *)"SaveLoadMenuInit", (void *)&__identifier("?SaveLoadMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"SaveLoadMenuFullScreenInit", (void *)&__identifier("?SaveLoadMenuFullScreenInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupCommunicatorInit", (void *)&__identifier("?PopupCommunicatorInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"KeyboardOptionsMenuInit", (void *)&__identifier("?KeyboardOptionsMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"SinglePlayerMenuInit", (void *)&__identifier("?SinglePlayerMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"MapSelectMenuInit", (void *)&__identifier("?MapSelectMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanLobbyMenuInit", (void *)&__identifier("?LanLobbyMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ReplayMenuInit", (void *)&__identifier("?ReplayMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"CreditsMenuInit", (void *)&__identifier("?CreditsMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanGameOptionsMenuInit", (void *)&__identifier("?LanGameOptionsMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanMapSelectMenuInit", (void *)&__identifier("?LanMapSelectMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLoginMenuInit", (void *)&__identifier("?WOLLoginMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLocaleSelectInit", (void *)&__identifier("?WOLLocaleSelectInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLobbyMenuInit", (void *)&__identifier("?WOLLobbyMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLGameSetupMenuInit", (void *)&__identifier("?WOLGameSetupMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMapSelectMenuInit", (void *)&__identifier("?Rva00503FA0InitializeMapSelectMenu@@YAXXZ"),
+	(void *)0x0, (void *)"WOLBuddyOverlayInit", (void *)&__identifier("?WOLBuddyOverlayInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLBuddyOverlayRCMenuInit", (void *)&__identifier("?WOLBuddyOverlayRCMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"RCGameDetailsMenuInit", (void *)&__identifier("?RCGameDetailsMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"GameSpyPlayerInfoOverlayInit", (void *)&__identifier("?GameSpyPlayerInfoOverlayInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMessageWindowInit", (void *)&__identifier("?WOLMessageWindowInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLWelcomeMenuInit", (void *)&__identifier("?WOLWelcomeMenuInit@Rva0050C160Twin@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLStatusMenuInit", (void *)&__identifier("?WOLStatusMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLQMScoreScreenInit", (void *)&__identifier("?WOLQMScoreScreenInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLCustomScoreScreenInit", (void *)&__identifier("?WOLCustomScoreScreenInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"NetworkDirectConnectInit", (void *)&__identifier("?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupHostGameInit", (void *)&__identifier("?PopupHostGameInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupJoinGameInit", (void *)&__identifier("?PopupJoinGameInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupLadderSelectInit", (void *)&__identifier("?PopupLadderSelectInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"InGamePopupMessageInit", (void *)&__identifier("?InGamePopupMessageInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"GameInfoWindowInit", (void *)&__identifier("?GameInfoWindowInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ScoreScreenInit", (void *)&__identifier("?init@Rva004E8DC0ScoreScreen@@SAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"DownloadMenuInit", (void *)&__identifier("?DownloadMenuInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"DifficultySelectInit", (void *)&__identifier("?DifficultySelectInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupReplayInit", (void *)&__identifier("?PopupReplayInit@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x012A9B10, read from the retail image.
+extern "C" void __identifier("?SinglePlayerMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?MapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanLobbyMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?ReplayMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?SaveLoadMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?CreditsMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanGameOptionsMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanMapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLoginMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLocaleSelectUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLobbyMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLGameSetupMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLMapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLBuddyOverlayUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?GameSpyPlayerInfoOverlayUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLMessageWindowUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLWelcomeMenuUpdate@Rva0050CA80Twin@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLStatusMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLQMScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLCustomScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?NetworkDirectConnectUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?ScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?DownloadMenuUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupReplayUpdate@@YAXPAVWindowLayout@@PAX@Z")();
+extern FunctionLexicon::TableEntry g_Va012A9B10[25];
+extern "C" void * __identifier("?g_Va012A9B10@@3PAUTableEntry@FunctionLexicon@@A")[75] =
+{
+	(void *)0x0, (void *)"SinglePlayerMenuUpdate", (void *)&__identifier("?SinglePlayerMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"MapSelectMenuUpdate", (void *)&__identifier("?MapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanLobbyMenuUpdate", (void *)&__identifier("?LanLobbyMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ReplayMenuUpdate", (void *)&__identifier("?ReplayMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"SaveLoadMenuUpdate", (void *)&__identifier("?SaveLoadMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"CreditsMenuUpdate", (void *)&__identifier("?CreditsMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanGameOptionsMenuUpdate", (void *)&__identifier("?LanGameOptionsMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanMapSelectMenuUpdate", (void *)&__identifier("?LanMapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLoginMenuUpdate", (void *)&__identifier("?WOLLoginMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLocaleSelectUpdate", (void *)&__identifier("?WOLLocaleSelectUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLobbyMenuUpdate", (void *)&__identifier("?WOLLobbyMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLGameSetupMenuUpdate", (void *)&__identifier("?WOLGameSetupMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMapSelectMenuUpdate", (void *)&__identifier("?WOLMapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLBuddyOverlayUpdate", (void *)&__identifier("?WOLBuddyOverlayUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"GameSpyPlayerInfoOverlayUpdate", (void *)&__identifier("?GameSpyPlayerInfoOverlayUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMessageWindowUpdate", (void *)&__identifier("?WOLMessageWindowUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLWelcomeMenuUpdate", (void *)&__identifier("?WOLWelcomeMenuUpdate@Rva0050CA80Twin@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLStatusMenuUpdate", (void *)&__identifier("?WOLStatusMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLQMScoreScreenUpdate", (void *)&__identifier("?WOLQMScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLCustomScoreScreenUpdate", (void *)&__identifier("?WOLCustomScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"NetworkDirectConnectUpdate", (void *)&__identifier("?NetworkDirectConnectUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ScoreScreenUpdate", (void *)&__identifier("?ScoreScreenUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"DownloadMenuUpdate", (void *)&__identifier("?DownloadMenuUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupReplayUpdate", (void *)&__identifier("?PopupReplayUpdate@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x012A9C40, read from the retail image.
+extern "C" void __identifier("?SaveLoadMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupCommunicatorShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?KeyboardOptionsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?SinglePlayerMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?MapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanLobbyMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?ReplayMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?CreditsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanGameOptionsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?LanMapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLoginMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLocaleSelectShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLLobbyMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLGameSetupMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLMapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLBuddyOverlayShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?GameSpyPlayerInfoOverlayShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLMessageWindowShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLWelcomeMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLStatusMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLQMScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?WOLCustomScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?NetworkDirectConnectShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?ScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?DownloadMenuShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern "C" void __identifier("?PopupReplayShutdown@@YAXPAVWindowLayout@@PAX@Z")();
+extern FunctionLexicon::TableEntry g_Va012A9C40[27];
+extern "C" void * __identifier("?g_Va012A9C40@@3PAUTableEntry@FunctionLexicon@@A")[81] =
+{
+	(void *)0x0, (void *)"SaveLoadMenuShutdown", (void *)&__identifier("?SaveLoadMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupCommunicatorShutdown", (void *)&__identifier("?PopupCommunicatorShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"KeyboardOptionsMenuShutdown", (void *)&__identifier("?KeyboardOptionsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"SinglePlayerMenuShutdown", (void *)&__identifier("?SinglePlayerMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"MapSelectMenuShutdown", (void *)&__identifier("?MapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanLobbyMenuShutdown", (void *)&__identifier("?LanLobbyMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ReplayMenuShutdown", (void *)&__identifier("?ReplayMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"CreditsMenuShutdown", (void *)&__identifier("?CreditsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanGameOptionsMenuShutdown", (void *)&__identifier("?LanGameOptionsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"LanMapSelectMenuShutdown", (void *)&__identifier("?LanMapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLoginMenuShutdown", (void *)&__identifier("?WOLLoginMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLocaleSelectShutdown", (void *)&__identifier("?WOLLocaleSelectShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLLobbyMenuShutdown", (void *)&__identifier("?WOLLobbyMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLGameSetupMenuShutdown", (void *)&__identifier("?WOLGameSetupMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMapSelectMenuShutdown", (void *)&__identifier("?WOLMapSelectMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLBuddyOverlayShutdown", (void *)&__identifier("?WOLBuddyOverlayShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"GameSpyPlayerInfoOverlayShutdown", (void *)&__identifier("?GameSpyPlayerInfoOverlayShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLMessageWindowShutdown", (void *)&__identifier("?WOLMessageWindowShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLWelcomeMenuShutdown", (void *)&__identifier("?WOLWelcomeMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLStatusMenuShutdown", (void *)&__identifier("?WOLStatusMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLQMScoreScreenShutdown", (void *)&__identifier("?WOLQMScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"WOLCustomScoreScreenShutdown", (void *)&__identifier("?WOLCustomScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"NetworkDirectConnectShutdown", (void *)&__identifier("?NetworkDirectConnectShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"ScoreScreenShutdown", (void *)&__identifier("?ScoreScreenShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"DownloadMenuShutdown", (void *)&__identifier("?DownloadMenuShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)"PopupReplayShutdown", (void *)&__identifier("?PopupReplayShutdown@@YAXPAVWindowLayout@@PAX@Z"),
+	(void *)0x0, (void *)0x0, (void *)0x0,
+};

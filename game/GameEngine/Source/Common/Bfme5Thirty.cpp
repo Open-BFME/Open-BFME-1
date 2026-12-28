@@ -167,3 +167,6 @@ void Gen_00733E00::bfmeMarkAll(void)
 	m_bfmeE = true;
 	m_bfmeB = true;
 }
+
+// retail 0x012F8234
+float g_bfmeDefaultRateCX = 0.0f;

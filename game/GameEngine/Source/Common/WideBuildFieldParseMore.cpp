@@ -122,3 +122,12 @@ void Rva00753A80::buildFieldParse( WideMulti &p )
 	WIDE_MULTI_APPEND( p, WideTblA00753A80, 0 );
 	Gen00022584::buildFieldParse( p );
 }
+
+// retail 0x0112274C, read from the retail image.
+extern "C" void __identifier("?parseLodOptions@W3DModelDrawModuleData@@SAXPAVINI@@PAX1PBX@Z")();
+extern const WideFieldParse WideTblA00753A80[2];
+extern "C" void * const __identifier("?WideTblA00753A80@@3QBVWideFieldParse@@B")[8] =
+{
+	(void *)"LodOptions", (void *)&__identifier("?parseLodOptions@W3DModelDrawModuleData@@SAXPAVINI@@PAX1PBX@Z"), (void *)0x0, (void *)0x0,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
