@@ -42,7 +42,7 @@ public:
  }
 };
 class FxClone0042CDF0 { public: FxHandle0042CDF0 clone(const char*); };
-// ILT 0x0004B26D (thunks_036.cpp) and 0x00016626 (thunks_010.cpp): _Construct bodies for 0x007742A0 / 0x00774410.
+// ILT 0x0004B26D (thunks_036.cpp) -> 0x00768AE0 (Open2Conv006.cpp) and 0x00016626 (thunks_010.cpp) -> 0x00768B60 (Open2Construct.cpp).
 extern void j_0004b26d();
 extern void j_00016626();
 namespace _STL {

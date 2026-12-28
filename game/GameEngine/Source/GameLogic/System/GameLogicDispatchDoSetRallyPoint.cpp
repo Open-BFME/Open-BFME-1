@@ -177,17 +177,11 @@ public:
 	NameKeyType nameToKey(const char *name);
 };
 
-// Retail 0x001BA9E0 is matched as Gen_001BA9E0::~Gen_001BA9E0 in Bfme5MultiMemberVectorDtors.cpp.
-class Gen_001BA9E0
-{
-public:
-	virtual ~Gen_001BA9E0();
-};
-
-class LocomotorSet : public Gen_001BA9E0
+class LocomotorSet
 {
 public:
 	LocomotorSet();
+	virtual ~LocomotorSet();
 	void addLocomotor(const LocomotorTemplate *lt);
 
 	// 0x001B7450 zero-fills through +0x20 behind the vtable pointer.
@@ -266,13 +260,12 @@ public:
 class ControlBar
 {
 public:
+	void markUIDirty() { m_uiDirty = true; }
+
+private:
 	unsigned char m_unmodelled[0x24];
 	Bool m_uiDirty;
 };
-static __forceinline void markControlBarDirty(ControlBar *cb)
-{
-	cb->m_uiDirty = true;
-}
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 extern AI *TheAI;
@@ -350,7 +343,7 @@ Bool doSetRallyPoint(Object *object, const Coord3D &position,
 		TheAudioClientUpdate->addAudioEvent(&rallyPointSet);
 
 		if (drawable && drawable->isSelected())
-			markControlBarDirty(TheControlBar);
+			TheControlBar->markUIDirty();
 	}
 
 	return true;

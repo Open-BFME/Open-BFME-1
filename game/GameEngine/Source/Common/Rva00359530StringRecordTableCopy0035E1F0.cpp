@@ -57,7 +57,7 @@ void clearRva00359530Nodes(Rva00359530Record *record);
 class BfmeSecondY;
 void bfmeUnregisterY(BfmeSecondY *table);
 
-// ILT 0x0002DE52 (thunks_021.cpp): _Construct body for Rva0035B130Element (0x0035B130).
+// ILT 0x0002DE52 (thunks_021.cpp): _Construct body at 0x003550F0 (Open2Construct.cpp).
 extern void j_0002de52();
 namespace _STL
 {

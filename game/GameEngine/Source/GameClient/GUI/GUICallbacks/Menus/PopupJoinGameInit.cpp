@@ -203,8 +203,8 @@ void GadgetStaticTextSetText(GameWindow *window, UnicodeString text);
 
 namespace PopupJoinGameState
 {
-    // Retail 0x012F3F44 (.data, zero-filled); registered via tools/add_data_match.py.
-    int parentPopupID = 0;
+    // Retail 0x012F3F44, defined in PopupJoinGame.cpp.
+    extern NameKeyType parentPopupID;
     extern NameKeyType textEntryGamePasswordID;
     extern NameKeyType buttonCancelID;
     extern GameWindow *parentPopup;
