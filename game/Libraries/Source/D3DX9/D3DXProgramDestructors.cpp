@@ -142,4 +142,26 @@ namespace D3DXShader
 	Rva00A95F8EVSProgram::~Rva00A95F8EVSProgram()
 	{
 	}
+
+	class CFXLProgram : public CShaderProgram
+	{
+	public:
+		virtual ~CFXLProgram() {}
+		virtual long IndexSemantic(CArgument *argument, int index);
+		virtual long GenerateCode(ID3DXBuffer **buffer, CProgram *program);
+
+	protected:
+		virtual long InitCaps();
+		virtual long Reschedule();
+	};
+
+	class Rva00A98C9FFXLProgram : public CFXLProgram
+	{
+	public:
+		virtual ~Rva00A98C9FFXLProgram();
+	};
+
+	Rva00A98C9FFXLProgram::~Rva00A98C9FFXLProgram()
+	{
+	}
 }
