@@ -48,11 +48,11 @@ struct NarrowHeader0037C030 { int refs; unsigned short len,cap; char text[1]; };
 inline const NarrowHeader0037C030 *header0037C030(const AsciiString &s) { return *(const NarrowHeader0037C030 *const *)&s; }
 inline bool empty0037C030(const AsciiString &s) { const NarrowHeader0037C030 *p=header0037C030(s); return !p || !p->len; }
 inline const char *text0037C030(const AsciiString &s) { const NarrowHeader0037C030 *p=header0037C030(s); return p?p->text:""; }
+extern "C" void __identifier("?copyStringAtF4@Rva0037B100Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
 struct Config0037C030 {
     char pad00[0xc]; unsigned delay0c,delay10,delay14,delay18; char pad1c[0x14]; FXList *fx30; char pad34[4]; FXList *fx38;
     char pad3c[4]; unsigned delay40; bool flag44; char pad45[3]; int value48; int state4c;
     char pad50[4]; ModelConditionFlags flags54,flags7c,flagsa4,flagscc;
-    AsciiString copyString0037B100();
     unsigned getDelay40() const { return delay40; }
     int getValue48() const { return value48; }
 };
@@ -93,9 +93,13 @@ void Rva0037C310Owner::apply0037C030(Object *target)
             Object *object=object00;
             if(!(object->m_modelConditionFlags.bits[5]&0x40000000)) { object->m_modelConditionFlags.bits[5]|=0x40000000; object->notifyModelConditionChanged(); }
         }
-        if(!empty0037C030(data04->copyString0037B100())) {
-            BfmeElem939B *event=(BfmeElem939B *)((Rva002E4CA0 *)TheLuaScriptEngine)->rva002E4CA0(TheNameKeyGenerator->nameToKey(text0037C030(data04->copyString0037B100())));
-            if(event) { DelayedLuaEventList list; ((BfmeOwnerBR *)TheLuaScriptEngine)->bfmeTail939B(event,object00,&list); }
+        {
+            union { void (*symbol)(); AsciiString (Config0037C030::*member)(); } fn;
+            fn.symbol = &__identifier("?copyStringAtF4@Rva0037B100Host@@QAE?AV?$BFMERetailStringBase@D@@XZ");
+            if(!empty0037C030((data04->*fn.member)())) {
+                BfmeElem939B *event=(BfmeElem939B *)((Rva002E4CA0 *)TheLuaScriptEngine)->rva002E4CA0(TheNameKeyGenerator->nameToKey(text0037C030((data04->*fn.member)())));
+                if(event) { DelayedLuaEventList list; ((BfmeOwnerBR *)TheLuaScriptEngine)->bfmeTail939B(event,object00,&list); }
+            }
         }
     }
 }
