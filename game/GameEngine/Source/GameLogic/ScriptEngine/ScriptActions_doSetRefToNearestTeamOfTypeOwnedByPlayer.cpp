@@ -93,6 +93,7 @@ public:
 
 	
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public:
 
 private:

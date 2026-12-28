@@ -120,6 +120,7 @@ public:
 protected:
 	
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public:
 
 public:
@@ -141,6 +142,9 @@ struct SimpleObjectIterator
 };
 
 // The owning result of a range query: a pointer to the counted iterator.
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct SimpleObjectIteratorHandle
 {
 	SimpleObjectIterator *m_mpo;
@@ -149,7 +153,7 @@ struct SimpleObjectIteratorHandle
 	~SimpleObjectIteratorHandle()
 	{
 		if (--m_mpo->m_refCount == 0)
-			delete m_mpo;
+			::delete reinterpret_cast<BfmeObjectIterator *>(m_mpo);
 	}
 
 	Object *next() const
@@ -164,10 +168,27 @@ struct SimpleObjectIteratorHandle
 	}
 };
 
-struct BfmeWideResult : public SimpleObjectIteratorHandle
+struct BfmeWideResult
 {
+	SimpleObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
+	~BfmeWideResult()
+	{
+		if (--m_mpo->m_refCount == 0)
+			::delete reinterpret_cast<BfmeObjectIterator *>(m_mpo);
+	}
+
+	Object *next() const
+	{
+		if (m_mpo->m_cursor == m_mpo->m_entries.end())
+			return 0;
+		SimpleObjectIteratorClump *cursor = m_mpo->m_cursor;
+		Object *object = cursor->m_object;
+		++cursor;
+		m_mpo->m_cursor = cursor;
+		return object;
+	}
 };
 
 class PartitionManager;

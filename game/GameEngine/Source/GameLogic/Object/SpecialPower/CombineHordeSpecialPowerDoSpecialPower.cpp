@@ -71,6 +71,7 @@ public:
 	virtual ~PartitionFilterPlayer() {}
 	
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public:
 	const Player *m_player;
 	Bool m_match;
@@ -87,6 +88,9 @@ struct Rva00259910Payload
 	Rva00259910Item *m_cursor;
 	int m_refCount;
 };
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { std::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	Rva00259910Payload *m_value;
@@ -94,7 +98,7 @@ struct BfmeWideResult
 	{
 		--m_value->m_refCount;
 		if (m_value->m_refCount == 0)
-			delete m_value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(m_value);
 	}
 	Object *next()
 	{
