@@ -29,7 +29,8 @@
 extern "C" const int __identifier("??_7Image@Gdiplus@@6B@");
 #define Rdata00C73728 __identifier("??_7Image@Gdiplus@@6B@")
 
-void __stdcall b_009f6bc8( int value );
+// Retail 0x009F6BC8 is the matched GdipDisposeImage import stub (?ji_009f6bc8@@YAXXZ).
+extern "C" void __identifier("?ji_009f6bc8@@YAXXZ")() throw(...);
 
 #define BFME_STORE_THEN_FORWARD( NAME )                                   \
 	class NAME                                                            \
@@ -42,7 +43,7 @@ void __stdcall b_009f6bc8( int value );
 	void NAME::dispatch()                                                 \
 	{                                                                     \
 		m_target = &Rdata00C73728;                                        \
-		b_009f6bc8( m_value );                                            \
+		((void (__stdcall *)( int ))__identifier("?ji_009f6bc8@@YAXXZ"))( m_value ); \
 	}
 
 BFME_STORE_THEN_FORWARD( Rva0005BC00 )

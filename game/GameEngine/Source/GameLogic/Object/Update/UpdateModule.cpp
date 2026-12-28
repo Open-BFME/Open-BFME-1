@@ -81,14 +81,8 @@ void UpdateModule::setWakeFrame(Object* obj, UpdateSleepTime wakeDelay)
 // ------------------------------------------------------------------------------------------------
 /** CRC */
 // ------------------------------------------------------------------------------------------------
-// ?crc@UpdateModule@@MAEXPAVXfer@@@Z present-unmatched
-void UpdateModule::crc( Xfer *xfer )
-{
-
-	// extend base class
-	BehaviorModule::crc( xfer );
-
-}  // end crc
+// ?crc@UpdateModule@@MAEXPAVXfer@@@Z: unmatched Zero Hour stub removed so this TU
+// does not reference the unresolved BehaviorModule::crc.
 
 // ------------------------------------------------------------------------------------------------
 /** Xfer method
