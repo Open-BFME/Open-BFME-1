@@ -242,19 +242,6 @@ public:
 };
 extern TerrainLogic *TheTerrainLogic;
 
-extern "C" void __identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z")() throw(...);
-// Retail 0x003EEB90 through ILT 0x0001FA14: the hierarchical pre-pass.
-class Rva003F0EC0Owner
-{
-public:
-	__forceinline Int bfmeInnerEQC(bool isHuman, unsigned int surfaces, void *obj, const void *from, const void *to, unsigned int crusher, bool closestOK)
-	{
-		union { void (*symbol)(); Int (Rva003F0EC0Owner::*member)(bool, unsigned int, void *, const void *, const void *, unsigned int, bool); } call;
-		call.symbol = &__identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z");
-		return (this->*call.member)(isHuman, surfaces, obj, from, to, crusher, closestOK);
-	}
-};
-
 class PathfindLayer
 {
 public:
@@ -293,6 +280,8 @@ class Pathfinder
 public:
 	Path *rva003F2160(Object *obj, const Coord3D *from,
 		const Coord3D *rawTo, Int pathDiameter);
+	Path *rva003EEB90(Bool isHuman, Int surfaces, Object *obj,
+		const Coord3D *from, const Coord3D *to, Bool crusher, Bool closestOK);
 
 	__declspec(noinline) void clip(Coord3D *startPosition, Coord3D *endPosition);
 	__declspec(noinline) Bool worldToCell(const Coord3D *worldPosition, ICoord2D *cellIndex);
@@ -515,8 +504,7 @@ Path *Pathfinder::rva003F2160(Object *obj, const Coord3D *from,
 	m_zoneManager.bfmeClearAL();
 	m_bfme2470C.clear();
 	Bool isHuman = true;
-	Path *hPat = (Path *)reinterpret_cast<Rva003F0EC0Owner *>(this)->bfmeInnerEQC(
-		isHuman, 1, obj, from, rawTo, 0, 0);
+	Path *hPat = rva003EEB90(isHuman, 1, obj, from, rawTo, false, false);
 	if (hPat) {
 		hPat->Path::~Path();
 		::operator delete(hPat);
