@@ -807,6 +807,15 @@ the callee needs no other callee-saved register; it is a hypothesis that
 this generalises (0x001E49E0, which keeps EBX for a temporary, still gets
 its source in EDX). Commit 961eef3a58.
 
+## A body with no callers that reads its argument from EAX is an inlined file-local function (2026-12-28)
+
+0x0090C260 (19 B: `cmp eax,60; jl; cmp eax,64; jg; mov eax,1; ret; xor eax,eax; ret`) and 0x0048E3F0
+(4 B: `shl eax,24; ret`) have no reference anywhere in retail. When VC7.1 `/O2` inlines every call to a
+`static` function it can still emit the body, with a private register convention, so the source is an
+ordinary `static` function plus one use of it in the same file. Do not mark it `noinline`: the range test
+then returns its bool through AL (16 bytes, not 19).
+Measured in `game/Libraries/Source/WWVegas/WW3D2/Rva0090C260InRange60To64.cpp`.
+
 ## Reload a member after a native aggregate update
 
 At `0x00733000`, native `Vector3`, `Matrix3D`, and `SphereClass` operations
