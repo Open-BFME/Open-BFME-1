@@ -25,8 +25,9 @@ private:
 void Rva009A5800Forward(int, int, int);
 typedef void (__cdecl *Rva009A5800Decode5)(int, char *, unsigned int, int, int);
 
-extern void *g_Va01309840;
-extern int g_Va0130983C;
+// Retail 0x01309840 and 0x0130983C (.data, zero-filled).
+void *g_Va01309840 = 0;
+int g_Va0130983C = 0;
 
 class Rva007E3D30Vp6Stream
 {

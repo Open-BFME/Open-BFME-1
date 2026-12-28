@@ -19,6 +19,8 @@
 // The local accessor reads that measured retail field.
 
 #define _STLP_NO_EXCEPTIONS 1
+// Rename the header's inline Coord2D::toAngle locally so coord2d.cpp owns the retail body.
+#define toAngle toAngle_LocalView
 #include <math.h>
 #include "GameLogic/Module/UpdateModule.h"
 #include "Common/Overridable.h"
@@ -168,6 +170,16 @@ protected:
 	Bool m_flag04;										///< +0x04 (HordeContain +0xE8)
 };
 
+// ILT 0x00046E52 jumps to coord2d.cpp's matched strong Coord2D::toAngle (0x001A5CB0).
+extern void j_00046e52();
+static __forceinline Real coord2DToAngle(const Coord2D *dir)
+{
+	typedef Real (Coord2D::*ToAngleFn)() const;
+	union { void (*raw)(); ToAngleFn member; } u;
+	u.raw = j_00046e52;
+	return (dir->*u.member)();
+}
+
 class Rva00239E00HordeContain : public Rva00239E00HordeHead, public Rva00239E00HordeInterface
 {
 public:
@@ -226,7 +238,7 @@ void Rva00239E00HordeContain::rva00239E00()
 				Coord2D dir;
 				dir.x = -((Rva00206100Owner *)dock)->point(best).x;
 				dir.y = -((Rva00206100Owner *)dock)->point(best).y;
-				obj->setOrientation(dir.toAngle());
+				obj->setOrientation(coord2DToAngle(&dir));
 			}
 		}
 		else if (!onBridge)

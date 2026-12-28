@@ -31,11 +31,15 @@ struct ShaderComResource;
 // retired debt: ??m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A@@3PAUShaderComResource@@A replaced with ?m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A
 extern "C" ShaderComResource *__identifier("?m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A");
 extern unsigned number_of_DX8_calls,HighlightColorIndex;
-struct Color{float x,y,z,w;};extern Color HighlightColors[];
+struct Color{float x,y,z,w;};
+// Retail 0x012B4FC8 is defined as g_bfmeTableFA in Bfme5SeventySeven.cpp (48 B).
+extern "C" Color __identifier("?g_bfmeTableFA@@3PAVBfmeEntryFA@@A")[];
+#define HighlightColors __identifier("?g_bfmeTableFA@@3PAVBfmeEntryFA@@A")
 extern "C" Color __identifier("?Pixel_Shader_Constants@DX8Wrapper@@1PAVVector4@@A")[];
 #define HighlightPixelConstants __identifier("?Pixel_Shader_Constants@DX8Wrapper@@1PAVVector4@@A")
 unsigned bfmeCurrentCU();struct Cu{unsigned f[8];};
-void bfmeHighlightDrawQuad(unsigned);
+// Retail 0x00716F50 is matched as ShaderQuadRva00716F50 in W3DShaderViewport.cpp.
+void ShaderQuadRva00716F50(int);
 void bfmeHighlightApply(unsigned,void*,unsigned,Texture*,IDirect3DSurface8*,Texture*,IDirect3DSurface8*);
 void bfmeDrawFilterUV(int,int,Coord2D*);
 class ScreenHilightFilter{
@@ -60,7 +64,7 @@ bool ScreenHilightFilter::postRender(int mode,unsigned unused,bool&extra,Coord2D
   color.x=HighlightColors[HighlightColorIndex].x-1.0f;color.y=HighlightColors[HighlightColorIndex].y-1.0f;color.z=HighlightColors[HighlightColorIndex].z-1.0f;color.w=0;
   if(memcmp(&color,HighlightPixelConstants,16)!=0){HighlightPixelConstants[0]=color;HighlightDevice->v->SetPixelShaderConstantF(HighlightDevice,0,&color.x,1);++number_of_DX8_calls;}
   dev->v->SetRenderState(dev,27,0);dev->v->SetRenderState(dev,19,2);dev->v->SetRenderState(dev,20,1);
-  bfmeHighlightDrawQuad(size);DX8Wrapper::Set_Render_Target(0,true);
+  ShaderQuadRva00716F50(size);DX8Wrapper::Set_Render_Target(0,true);
  }
  bfmeHighlightApply(((Cu*)bfmeCurrentCU())->f[2],snap,size,texture[0],surface[index+1],texture[index+1],surface[0]);
  HighlightDevice->v->SetTexture(HighlightDevice,0,texture[0]);

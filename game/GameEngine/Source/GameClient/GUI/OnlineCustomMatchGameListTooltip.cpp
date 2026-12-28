@@ -103,11 +103,19 @@ struct StagingRoomMapIterator
 	StagingRoomMapNode *node;
 };
 
+// ILT 0x0001990C jumps to PeerDefs.cpp's matched map<int, GameSpyStagingRoom *>::find (0x004D7DE0).
+extern void j_0001990c();
 struct StagingRoomMap
 {
 	StagingRoomMapNode *header;
-	StagingRoomMapIterator find( const Int &key );
 };
+static __forceinline StagingRoomMapIterator *findStagingRoom(StagingRoomMap *rooms, StagingRoomMapIterator *out, const Int &key)
+{
+	typedef StagingRoomMapIterator *(StagingRoomMap::*FindFn)(StagingRoomMapIterator *, const Int &);
+	union { void (*raw)(); FindFn member; } u;
+	u.raw = j_0001990c;
+	return (rooms->*u.member)(out, key);
+}
 
 class GameSlot
 {
@@ -189,11 +197,12 @@ void customMatchGameListTooltip( GameWindow *window, WinInstanceData *, Unsigned
 
 		StagingRoomMap *rooms = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->getStagingRoomList();
 		Int gameID = (Int)GadgetListBoxGetItemData( window, row, 0 );
-		StagingRoomMapIterator it = rooms->find( gameID );
+		StagingRoomMapNode *itNode;
+		findStagingRoom( rooms, reinterpret_cast<StagingRoomMapIterator *>(&itNode), gameID );
 		StagingRoomMapNode *header = rooms->header;
-		if ( it.node == header )
+		if ( itNode == header )
 			return;
-		room = it.node->room;
+		room = itNode->room;
 	}
 	{
 		UnicodeString tooltip;
@@ -223,6 +232,3 @@ void customMatchGameListTooltip( GameWindow *window, WinInstanceData *, Unsigned
 	// Dead address-taken local: VC7.1 packs retail's frame slots only with it present.
 	{ Int unused = 0; Int *ref = &unused; (void)ref; }
 }
-
-// 0x0001990C (ILT, body 0x004D7DE0): std::map<int, GameSpyStagingRoom *>::find.
-#pragma comment(linker, "/alternatename:?find@StagingRoomMap@@QAE?AUStagingRoomMapIterator@@ABH@Z=??$find@H@?$_Rb_tree@HU?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$C")
