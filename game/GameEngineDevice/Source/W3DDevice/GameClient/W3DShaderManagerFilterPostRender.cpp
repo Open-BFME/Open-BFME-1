@@ -23,7 +23,9 @@ public:
 	virtual bool postRender(FilterModes mode, Coord2D &scrollDelta, bool &doExtraRender, int callerStackWord);
 };
 
-static W3DFilterInterface *W3DFilters[1];
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" W3DFilterInterface * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define W3DFilters __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DShaderManager.h
 class W3DShaderManager

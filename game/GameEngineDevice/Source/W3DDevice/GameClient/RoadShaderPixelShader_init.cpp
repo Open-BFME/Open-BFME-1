@@ -519,8 +519,11 @@ int RoadShaderPixelShader::set007CCF50(int pass)
 
 extern int g_bfmeDefaultFE[];
 extern int g_bfmeAltFE[];
-int g_bfmeFlagsFE[4] = { 0 };
-int *g_bfmePointersFE[4] = { 0 };
+// Slots of the two shader tables W3DShaderManager.cpp owns (0x012F9C88, 0x012F9C40).
+extern "C" int __identifier("?W3DShadersPassCount@@3PAHA")[17];
+extern "C" int *__identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[17];
+#define g_bfmeFlagsFE ( __identifier("?W3DShadersPassCount@@3PAHA") + 7 )
+#define g_bfmePointersFE ( __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A") + 7 )
 
 enum { BFME_DC_GENERIC_PIXEL_SHADER_1_1 = 3 };
 

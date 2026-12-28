@@ -402,16 +402,17 @@ void Rva0079D090::run() { m_pointee->m_at00 = m_value; }
 		return 1;                                                         \
 	}
 
-// Retail loader-zero .bss cells: each publisher below writes one four-byte
-// pointer slot and one four-byte flag. Storage ownership is byte-verified.
-void *g_Va012F9CB4 = 0;
-void *g_Va012F9C9C = 0;
-extern void *R2Glob012F9CC8;
-void *g_Va012F9CA0 = 0;
-int g_Va012F9C6C = 0;
-int g_Va012F9C54 = 0;
-int g_Va012F9C80 = 0;
-int g_Va012F9C58 = 0;
+// Slots of the two shader tables W3DShaderManager.cpp owns (0x012F9C88, 0x012F9C40).
+extern "C" void *__identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[17];
+extern "C" int __identifier("?W3DShadersPassCount@@3PAHA")[17];
+#define g_Va012F9CB4 __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[11]
+#define g_Va012F9C9C __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[5]
+#define R2Glob012F9CC8 __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[16]
+#define g_Va012F9CA0 __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[6]
+#define g_Va012F9C6C __identifier("?W3DShadersPassCount@@3PAHA")[11]
+#define g_Va012F9C54 __identifier("?W3DShadersPassCount@@3PAHA")[5]
+#define g_Va012F9C80 __identifier("?W3DShadersPassCount@@3PAHA")[16]
+#define g_Va012F9C58 __identifier("?W3DShadersPassCount@@3PAHA")[6]
 extern int R2Data012BBF48;
 extern int R2Data012BBF84;
 extern int R2Data012BBF90;

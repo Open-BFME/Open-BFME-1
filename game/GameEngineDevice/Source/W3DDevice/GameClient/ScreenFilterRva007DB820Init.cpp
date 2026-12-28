@@ -115,7 +115,9 @@ struct Rva007DB820Snap {
 // Retail 0x0130733C. Same static Rva007DB820::set already names Rva007DB820FadeCurrentFrame.
 extern int Rva007DB820FadeCurrentFrame;
 // Retail 0x012F9CE8 (.data, zero-filled): active ring-filter singleton slot.
-void *RingFilterSlot = 0;
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" void * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define RingFilterSlot __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[7]
 class Rva007DB820;
 extern Rva007DB820 RingFilterObject;
 

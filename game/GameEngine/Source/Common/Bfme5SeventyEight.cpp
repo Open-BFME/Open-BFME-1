@@ -1,8 +1,11 @@
 // One more: four pairs of globals reset together.
 
 extern int g_bfmeDefaultFE[];					// retail 0x012BC0C8
-extern int g_bfmeFlagsFE[4];					// retail 0x012F9C5C
-extern int *g_bfmePointersFE[4];				// retail 0x012F9CA4
+// Slots of the two shader tables W3DShaderManager.cpp owns (0x012F9C88, 0x012F9C40).
+extern "C" int __identifier("?W3DShadersPassCount@@3PAHA")[17];
+extern "C" int *__identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[17];
+#define g_bfmeFlagsFE ( __identifier("?W3DShadersPassCount@@3PAHA") + 7 )
+#define g_bfmePointersFE ( __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A") + 7 )
 
 // ?bfmeResetFE@@YAXXZ
 void __cdecl bfmeResetFE(void)

@@ -50,8 +50,12 @@ public:
 	virtual int shutdown();
 };
 
-static ShaderInterface *W3DShaders[17];
-static FilterInterface *W3DFilters[10];
+// W3DShaderManager.cpp owns the shader table.
+extern "C" ShaderInterface *__identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")[17];
+#define W3DShaders __identifier("?W3DShaders@@3PAPAVW3DShaderInterface@@A")
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" FilterInterface * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define W3DFilters __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")
 
 #include "../../../../GameEngine/Include/Common/Enums/FilterTypes.h"
 

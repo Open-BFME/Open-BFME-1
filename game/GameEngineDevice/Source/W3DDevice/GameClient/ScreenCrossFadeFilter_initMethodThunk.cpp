@@ -79,7 +79,7 @@ protected:
 	static int m_curFadeFrame;
 };
 
-extern W3DFilterInterface *W3DFilters[];
+extern W3DFilterInterface *W3DFilterTable[];
 extern ScreenCrossFadeFilter screenCrossFadeFilter;
 
 // ?init@ScreenCrossFadeFilter@@UAEHXZ
@@ -106,6 +106,6 @@ int ScreenCrossFadeFilter::init(void)
 	reinterpret_cast<ShroudTexture &>(g_bfmeCurrentCZ).getFilter()->m_vAddress = result;
 	reinterpret_cast<TextureFilterClass *>(reinterpret_cast<ShroudTexture &>(g_bfmeCurrentCZ).getFilter())->Set_Mip_Mapping(TextureFilterClass::FILTER_TYPE_NONE);
 
-	W3DFilters[4] = &screenCrossFadeFilter;
+	W3DFilterTable[3] = &screenCrossFadeFilter;
 	return result;
 }

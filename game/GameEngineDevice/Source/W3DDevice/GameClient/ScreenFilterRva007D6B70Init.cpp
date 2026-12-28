@@ -106,7 +106,9 @@ struct Rva007D6B70Snap {
 class Rva007D6B70;
 // Retail 0x012F9CEC receives the address of the static instance at 0x01307228,
 // whose atexit forwarder 0x00C70B50 runs ??1Rva007D6B70 (0x007D6AB0).
-Rva007D6B70 *Rva007D6B70Slot012F9CEC;
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" Rva007D6B70 * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define Rva007D6B70Slot012F9CEC __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[8]
 extern Rva007D6B70 Rva007D6B70Instance01307228;
 
 class Rva007D6B70 {

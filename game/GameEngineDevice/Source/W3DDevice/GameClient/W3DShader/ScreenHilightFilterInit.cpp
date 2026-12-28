@@ -26,7 +26,9 @@ extern "C" unsigned __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDir
 extern "C" unsigned __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 // Retail 0x012F9CDC. Rva007DCA80::init stores a sibling pointer at 0x012F9CE0
 // under the same HighlightActive name.
-void *ScreenHilightFilterActive;
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" void * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define ScreenHilightFilterActive __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[4]
 int bfmeCheck986B();
 unsigned bfmeCurrentCU();
 void bfmeCopyCuSnap(void*,void*);

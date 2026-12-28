@@ -5,7 +5,9 @@ extern "C" int *__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3
 extern "C" int *__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 #define g_bfmeB986B __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
 extern int ZoomCurrentFrame;
-char *g_bfmePtr986B;
+// W3DShaderManager.cpp owns the table at 0x012F9CCC.
+extern "C" char * __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[10];
+#define g_bfmePtr986B __identifier("?W3DFilterTable@@3PAPAVW3DFilterInterface@@A")[6]
 extern "C" char __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")[];
 #define g_bfmeTarget986B __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")
 

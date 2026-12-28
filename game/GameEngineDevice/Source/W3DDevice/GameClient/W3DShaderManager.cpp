@@ -359,9 +359,12 @@ protected:
 };
 
 //this table will contain custom versions of each shader tuned for specific video card and user options.
-static W3DFilterInterface *W3DFilters[10];
-static W3DShaderInterface *W3DShaders[W3DShaderManager::ST_MAX];
-static Int W3DShadersPassCount[W3DShaderManager::ST_MAX];	//number of passes for each of the above shaders
+// Retail 0x012F9CCC. dir32_addresses.csv holds the name W3DFilters four bytes
+// lower, so the one table every filter unit shares links as W3DFilterTable.
+W3DFilterInterface *W3DFilterTable[10];
+#define W3DFilters W3DFilterTable
+W3DShaderInterface *W3DShaders[W3DShaderManager::ST_MAX];
+Int W3DShadersPassCount[W3DShaderManager::ST_MAX];	//number of passes for each of the above shaders
 struct ShaderComResource;
 // retired debt: ??m_resource012F9D14@W3DShaderManager@@1PAUShaderComResource@@A@@3PAUShaderComResource@@A replaced with ?m_resource012F9D14@W3DShaderManager@@1PAUShaderComResource@@A
 extern "C" ShaderComResource *__identifier("?m_resource012F9D14@W3DShaderManager@@1PAUShaderComResource@@A"); // BFME shader resource cleared by shutdown.
@@ -434,7 +437,7 @@ Int ScreenDefaultFilter::init(void)
 		}
 	}
 
-	W3DFilters[FT_VIEW_DEFAULT]=&screenDefaultFilter;
+	W3DFilters[9]=&screenDefaultFilter;	// retail 0x012F9CF0; slot 4 is the hilight filter
 
 	return TRUE;
 }
