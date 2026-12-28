@@ -4015,3 +4015,12 @@ struct ResolutionForce
 	}
 };
 template struct ResolutionForce<&RenderDeviceDescClass::add_resolution, &RenderDeviceDescClass::reset_resolution_list>;
+
+// retail 0x0133F4A8
+unsigned char g_Va0133F4A8[0x40] = { 0 };
+
+// retail 0x0133F500
+unsigned char g_0133F500[0x40] = { 0 };
+
+// retail 0x0133F548
+unsigned char g_Va0133F548[0x40] = { 0 };
