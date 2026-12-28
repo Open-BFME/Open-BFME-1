@@ -207,3 +207,14 @@ claim only the body through its `ret`.
 Source: `game/Libraries/Source/D3DX9/D3DXCodecUyvyDeletingDtor.cpp`. 0x00A3BA78 (28 bytes) is `ccodec.obj` section 549,
 `??_GCCodec_UYVY@D3DXTex@@UAEPAXI@Z`. Its call at 0x00A3BA7B goes to 0x00A3A72F, the attached
 `??1CCodecYUV@D3DXTex@@UAE@XZ` row, so the unit derives from that class and needs no pin.
+
+## jpeg emit_byte
+
+Source: `game/Libraries/Source/D3DX9/D3DXJpegEmitByte.cpp`. The archive section is 48 bytes; its last three are `nop`
+padding. The symbol is file-local (storage class 3), and retail reads `cinfo` from ESI,
+so the C++ stays `static` with a caller in the unit. `/O2 /MD` reloads the output pointer
+after the byte store (53 bytes); `/Oa` or `/Ow` gives the 45 retail bytes.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00AAAB40 | 45 | jcmarker.obj | 2 | `?emit_byte@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z` |
