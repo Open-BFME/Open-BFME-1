@@ -280,3 +280,15 @@ name,target_rva,target_size,status,source,profile,evidence,model
 ?compareNoCase@?$StringBase@D@@QBEHABV1@@Z,0x0001F97C,52,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
 ?compareNoCase@?$StringBase@G@@QBEHABV1@@Z,0x0001F9FE,52,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
 ?concat@?$StringBase@D@@QAEXABV1@@Z,0x0001F93B,52,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?concat@?$StringBase@G@@QAEXABV1@@Z,0x0001F9BD,52,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?find@?$StringBase@D@@QBEPBDD@Z,0x00055B2B,57,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?compare@?$StringBase@D@@QBEHPBD@Z,0x00056344,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?compareNoCase@?$StringBase@D@@QBEHPBD@Z,0x000274F7,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?startsWith@?$StringBase@D@@QBE_NPBD@Z,0x00021B25,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?startsWithNoCase@?$StringBase@D@@QBE_NPBD@Z,0x00075BC4,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?endsWith@?$StringBase@D@@QBE_NPBD@Z,0x0009582A,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+?endsWithNoCase@?$StringBase@D@@QBE_NPBD@Z,0x000B3B10,37,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+??$?8G@@YA_NABV?$StringBase@G@@0@Z,0x0005A143,19,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+??$?8D@@YA_NABV?$StringBase@D@@PBD@Z,0x00056421,19,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+??$?8D@@YA_NPBDABV?$StringBase@D@@@Z,0x0008C32F,19,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6
+??$?9D@@YA_NABV?$StringBase@D@@PBD@Z,0x00088218,20,matched,worldbuilder/Libraries/Source/string/StringBase.cpp,engine-size,export,claude-opus-5-6

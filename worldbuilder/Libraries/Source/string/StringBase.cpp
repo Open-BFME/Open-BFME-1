@@ -117,6 +117,19 @@ void StringBase<T>::concat(const StringBase<T> &str)
 }
 
 template <typename T>
+const T *StringBase<T>::find(T c) const
+{
+    const T *p = str();
+    const T *end = p + getLength();
+    for (; p != end; ++p) {
+        if (*p == c) {
+            return p;
+        }
+    }
+    return 0;
+}
+
+template <typename T>
 bool operator==(const StringBase<T> &left, const T *right)
 {
     return left.compare(right) == 0;
@@ -132,6 +145,48 @@ template <typename T>
 bool operator!=(const StringBase<T> &left, const T *right)
 {
     return left.compare(right) != 0;
+}
+
+template <>
+int StringBase<char>::compare(const char *str) const
+{
+    return compare(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+int StringBase<char>::compareNoCase(const char *str) const
+{
+    return compareNoCase(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+bool StringBase<char>::startsWith(const char *str) const
+{
+    return startsWith(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+bool StringBase<char>::startsWithNoCase(const char *str) const
+{
+    return startsWithNoCase(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+bool StringBase<char>::endsWith(const char *str) const
+{
+    return endsWith(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+bool StringBase<char>::endsWithNoCase(const char *str) const
+{
+    return endsWithNoCase(str, str ? (int)strlen(str) : 0);
+}
+
+template <>
+bool operator==(const StringBase<wchar_t> &left, const StringBase<wchar_t> &right)
+{
+    return left.compare(right) == 0;
 }
 
 template void StringBase<char>::debugIgnoreLeaks();
@@ -157,3 +212,8 @@ template int StringBase<wchar_t>::compare(const StringBase<wchar_t> &) const;
 template int StringBase<char>::compareNoCase(const StringBase<char> &) const;
 template int StringBase<wchar_t>::compareNoCase(const StringBase<wchar_t> &) const;
 template void StringBase<char>::concat(const StringBase<char> &);
+template void StringBase<wchar_t>::concat(const StringBase<wchar_t> &);
+template const char *StringBase<char>::find(char) const;
+template bool operator==(const StringBase<char> &, const char *);
+template bool operator==(const char *, const StringBase<char> &);
+template bool operator!=(const StringBase<char> &, const char *);
