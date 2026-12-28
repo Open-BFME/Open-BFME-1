@@ -65,7 +65,7 @@ BfmeSubENE *BfmeThingENE::bfmeGoENE(void *a)
 	return s;
 }
 
-extern "C" unsigned char bfmeStrENF[];
+static const char bfmeStrENF[] = "NoSound";
 
 class BfmeSubENF
 {

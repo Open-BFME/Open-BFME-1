@@ -30,7 +30,7 @@ static __forceinline void *bfmeArgDZF()
 
 extern "C" const unsigned char bfmeFmtStrDZF[] = "%d";
 
-extern "C" unsigned char bfmeMsgDZFa[];
+extern "C" const unsigned char bfmeMsgDZFa[] = "FadeOutRadarPing";
 extern "C" const unsigned char bfmeMsgDZFb[] = "CreateRegionPortrait";
 extern "C" const unsigned char bfmeMsgDZFc[] = "DestroyRegionPortrait";
 extern "C" const unsigned char bfmeMsgDZFd[] = "CloseRegionPortrait";

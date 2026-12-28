@@ -114,7 +114,7 @@ void BfmeThingFGC::bfmeGoFGC(int i)
 
 extern "C" unsigned char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define bfmeEmptyFGD __identifier("?g_bfmeEmptyAscii@@3QBDB")
-void __cdecl bfmeCmpFGD(const char *a, const char *b);
+void __cdecl bfmeRegisterHouseColor(const char *a, const char *b);
 
 struct BfmeStrFGD
 {
@@ -133,7 +133,7 @@ void BfmeThingFGD::bfmeGoFGD()
 {
 	const char *sa = m_bfmeA ? (const char *)m_bfmeA + 8 : (const char *)bfmeEmptyFGD;
 	const char *sb = m_bfmeB ? (const char *)m_bfmeB + 8 : (const char *)bfmeEmptyFGD;
-	bfmeCmpFGD(sb, sa);
+	bfmeRegisterHouseColor(sb, sa);
 }
 
 extern "C" void __identifier("?bfmeGo1034A@@YGXHH@Z")() throw(...);

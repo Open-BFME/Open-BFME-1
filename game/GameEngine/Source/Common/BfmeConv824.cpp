@@ -30,10 +30,10 @@ struct BfmeStrHolder43D
 	}
 };
 
-void __cdecl bfmeHelper996070(void *field, void *arg1, void *arg2, const char *name);
-
+// 0x00996070 is lua_dobuffer (game/Libraries/Source/Lua/ldo.c, vendored lua-4.0.1).
 // 0x0098FDE0 is lua_settop (game/Libraries/Source/Lua/lapi.c, vendored lua-4.0.1).
 struct lua_State;
+extern "C" int __cdecl lua_dobuffer(lua_State *state, const char *buff, unsigned int size, const char *name);
 extern "C" void __cdecl lua_settop(lua_State *state, int index);
 
 struct BfmeThing43D
@@ -48,14 +48,14 @@ struct BfmeThing43D
 void BfmeThing43D::doDispatch8(void *arg1, void *arg2, BfmeStrHolder43D *nameHolder)
 {
 	const char *str = nameHolder->str();
-	bfmeHelper996070(m_field8, arg1, arg2, str);
+	lua_dobuffer((lua_State *)m_field8, (const char *)arg1, (unsigned int)arg2, str);
 	lua_settop((lua_State *)m_field8, 0);
 }
 
 void BfmeThing43D::doDispatchC(void *arg1, void *arg2, BfmeStrHolder43D *nameHolder)
 {
 	const char *str = nameHolder->str();
-	bfmeHelper996070(m_fieldC, arg1, arg2, str);
+	lua_dobuffer((lua_State *)m_fieldC, (const char *)arg1, (unsigned int)arg2, str);
 	lua_settop((lua_State *)m_fieldC, 0);
 }
 
