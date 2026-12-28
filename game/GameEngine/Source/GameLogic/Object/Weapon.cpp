@@ -187,88 +187,272 @@ WeaponStore *TheWeaponStore = NULL;					///< the weapon store definition
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-const FieldParse WeaponTemplate::TheWeaponTemplateFieldParseTable[] = 
-{
-
-	{ "PrimaryDamage",						INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_primaryDamage) },		
-	{ "PrimaryDamageRadius",			INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_primaryDamageRadius) },		
-	{ "SecondaryDamage",					INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_secondaryDamage) },		
-	{ "SecondaryDamageRadius",		INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_secondaryDamageRadius) },		
-	{ "ShockWaveAmount",					INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_shockWaveAmount) },		
-	{ "ShockWaveRadius",					INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_shockWaveRadius) },		
-	{ "ShockWaveTaperOff",				INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_shockWaveTaperOff) },		
-	{ "AttackRange",							INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_attackRange) },		
-	{ "MinimumAttackRange",				INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_minimumAttackRange) },		
-	{ "RequestAssistRange",				INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_requestAssistRange) },		
-	{ "AcceptableAimDelta",				INI::parseAngleReal,										NULL,							offsetof(WeaponTemplate, m_aimDelta) },		
-	{ "ScatterRadius",						INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_scatterRadius) },		
-	{ "ScatterTargetScalar",			INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_scatterTargetScalar) },		
-	{ "ScatterRadiusVsInfantry",	INI::parseReal,													NULL,							offsetof( WeaponTemplate, m_infantryInaccuracyDist ) },
-	{ "DamageType",								DamageTypeFlags::parseSingleBitFromINI,	NULL,							offsetof(WeaponTemplate, m_damageType) },		
-	{ "DamageStatusType",					ObjectStatusMaskType::parseSingleBitFromINI,	NULL,				offsetof(WeaponTemplate, m_damageStatusType) },		
-	{ "DeathType",								INI::parseIndexList,										TheDeathNames,		offsetof(WeaponTemplate, m_deathType) },		
-	{ "WeaponSpeed",							INI::parseVelocityReal,									NULL,							offsetof(WeaponTemplate, m_weaponSpeed) },		
-	{ "MinWeaponSpeed",						INI::parseVelocityReal,									NULL,							offsetof(WeaponTemplate, m_minWeaponSpeed) },		
-	{ "ScaleWeaponSpeed",					INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_isScaleWeaponSpeed) },		
-	{ "WeaponRecoil",							INI::parseAngleReal,										NULL,							offsetof(WeaponTemplate, m_weaponRecoil) },		
-	{ "MinTargetPitch",						INI::parseAngleReal,										NULL,							offsetof(WeaponTemplate, m_minTargetPitch) },		
-	{ "MaxTargetPitch",						INI::parseAngleReal,										NULL,							offsetof(WeaponTemplate, m_maxTargetPitch) },		
-	{ "RadiusDamageAngle",				INI::parseAngleReal,										NULL,							offsetof(WeaponTemplate, m_radiusDamageAngle) },		
-	{ "ProjectileObject",					INI::parseAsciiString,									NULL,							offsetof(WeaponTemplate, m_projectileName) },		
-	{ "FireSound",								INI::parseAudioEventRTS,								NULL,							offsetof(WeaponTemplate, m_fireSound) },		
-	{ "FireSoundLoopTime",				INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_fireSoundLoopTime) },		
-	{ "FireFX",											parseAllVetLevelsFXList,							NULL,							offsetof(WeaponTemplate, m_fireFXs) },		
-	{ "ProjectileDetonationFX",			parseAllVetLevelsFXList,							NULL,							offsetof(WeaponTemplate, m_projectileDetonateFXs) },		
-	{ "FireOCL",										parseAllVetLevelsAsciiString,					NULL,							offsetof(WeaponTemplate, m_fireOCLNames) },		
-	{ "ProjectileDetonationOCL",		parseAllVetLevelsAsciiString,					NULL,							offsetof(WeaponTemplate, m_projectileDetonationOCLNames) },		
-	{ "ProjectileExhaust",					parseAllVetLevelsPSys,								NULL,							offsetof(WeaponTemplate, m_projectileExhausts) },		
-	{ "VeterancyFireFX",										parsePerVetLevelFXList,				NULL,							offsetof(WeaponTemplate, m_fireFXs) },		
-	{ "VeterancyProjectileDetonationFX",		parsePerVetLevelFXList,				NULL,							offsetof(WeaponTemplate, m_projectileDetonateFXs) },		
-	{ "VeterancyFireOCL",										parsePerVetLevelAsciiString,	NULL,							offsetof(WeaponTemplate, m_fireOCLNames) },		
-	{ "VeterancyProjectileDetonationOCL",		parsePerVetLevelAsciiString,	NULL,							offsetof(WeaponTemplate, m_projectileDetonationOCLNames) },		
-	{ "VeterancyProjectileExhaust",					parsePerVetLevelPSys,					NULL,							offsetof(WeaponTemplate, m_projectileExhausts) },		
-	{ "ClipSize",									INI::parseInt,													NULL,							offsetof(WeaponTemplate, m_clipSize) },		
-	{ "ContinuousFireOne",				INI::parseInt,													NULL,							offsetof(WeaponTemplate, m_continuousFireOneShotsNeeded) },		
-	{ "ContinuousFireTwo",				INI::parseInt,													NULL,							offsetof(WeaponTemplate, m_continuousFireTwoShotsNeeded) },		
-	{ "ContinuousFireCoast",			INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_continuousFireCoastFrames) },		
- 	{ "AutoReloadWhenIdle",				INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_autoReloadWhenIdleFrames) },		
-	{ "ClipReloadTime",						INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_clipReloadTime) },		
-	{ "DelayBetweenShots",				WeaponTemplate::parseShotDelay,					NULL,							0 },
-	{ "ShotsPerBarrel",						INI::parseInt,													NULL,							offsetof(WeaponTemplate, m_shotsPerBarrel) },
-	{ "DamageDealtAtSelfPosition",INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_damageDealtAtSelfPosition) },		
-	{ "RadiusDamageAffects",			INI::parseBitString32,	TheWeaponAffectsMaskNames,				offsetof(WeaponTemplate, m_affectsMask) },		
-	{ "ProjectileCollidesWith",		INI::parseBitString32,	TheWeaponCollideMaskNames,				offsetof(WeaponTemplate, m_collideMask) },		
-	{ "AntiAirborneVehicle",			INI::parseBitInInt32,										(void*)WEAPON_ANTI_AIRBORNE_VEHICLE,	offsetof(WeaponTemplate, m_antiMask) },		
-	{ "AntiGround",								INI::parseBitInInt32,										(void*)WEAPON_ANTI_GROUND,						offsetof(WeaponTemplate, m_antiMask) },		
-	{ "AntiProjectile",						INI::parseBitInInt32,										(void*)WEAPON_ANTI_PROJECTILE,				offsetof(WeaponTemplate, m_antiMask) },		
-	{ "AntiSmallMissile",					INI::parseBitInInt32,										(void*)WEAPON_ANTI_SMALL_MISSILE,			offsetof(WeaponTemplate, m_antiMask) },
-	{ "AntiMine",									INI::parseBitInInt32,										(void*)WEAPON_ANTI_MINE,							offsetof(WeaponTemplate, m_antiMask) },
-	{ "AntiParachute",						INI::parseBitInInt32,										(void*)WEAPON_ANTI_PARACHUTE,					offsetof(WeaponTemplate, m_antiMask) },
-	{ "AntiAirborneInfantry",			INI::parseBitInInt32,										(void*)WEAPON_ANTI_AIRBORNE_INFANTRY, offsetof(WeaponTemplate, m_antiMask) },
-	{ "AntiBallisticMissile",			INI::parseBitInInt32,										(void*)WEAPON_ANTI_BALLISTIC_MISSILE, offsetof(WeaponTemplate, m_antiMask) },
-	{ "AutoReloadsClip",					INI::parseIndexList,										TheWeaponReloadNames,							offsetof(WeaponTemplate, m_reloadType) },		
-	{ "ProjectileStreamName",			INI::parseAsciiString,									NULL,							offsetof(WeaponTemplate, m_projectileStreamName) },
-	{ "LaserName",								INI::parseAsciiString,									NULL,							offsetof(WeaponTemplate, m_laserName) },
-	{ "LaserBoneName",						INI::parseAsciiString,									NULL,							offsetof(WeaponTemplate, m_laserBoneName) },
-	{ "WeaponBonus",							WeaponTemplate::parseWeaponBonusSet,		NULL,							0 },		
-	{ "HistoricBonusTime",				INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_historicBonusTime) },		
-	{ "HistoricBonusRadius",			INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_historicBonusRadius) },		
-	{ "HistoricBonusCount",				INI::parseInt,													NULL,							offsetof(WeaponTemplate, m_historicBonusCount) },		
-	{ "HistoricBonusWeapon",			INI::parseWeaponTemplate,								NULL,							offsetof(WeaponTemplate, m_historicBonusWeapon) },		
-	{ "LeechRangeWeapon",					INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_leechRangeWeapon) },
-	{ "ScatterTarget",						WeaponTemplate::parseScatterTarget,			NULL,							0 },		
-	{ "CapableOfFollowingWaypoints", INI::parseBool,											NULL,							offsetof(WeaponTemplate, m_capableOfFollowingWaypoint) },
-	{ "ShowsAmmoPips",						INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_isShowsAmmoPips) },
-	{ "AllowAttackGarrisonedBldgs", INI::parseBool,												NULL,							offsetof(WeaponTemplate, m_allowAttackGarrisonedBldgs) },
-	{ "PlayFXWhenStealthed",			INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_playFXWhenStealthed) },
-	{ "PreAttackDelay",						INI::parseDurationUnsignedInt,					NULL,							offsetof( WeaponTemplate, m_preAttackDelay ) },
-	{ "PreAttackType",						INI::parseIndexList,										TheWeaponPrefireNames, offsetof(WeaponTemplate, m_prefireType) },		
-	{ "ContinueAttackRange",			INI::parseReal,													NULL,							offsetof(WeaponTemplate, m_continueAttackRange) },
-	{ "SuspendFXDelay",						INI::parseDurationUnsignedInt,					NULL,							offsetof(WeaponTemplate, m_suspendFXDelay) },		
-	{ "MissileCallsOnDie",			INI::parseBool,													NULL,							offsetof(WeaponTemplate, m_dieOnDetonate) },
-	{ NULL,												NULL,																		NULL,							0 }  // keep this last
-
+extern "C" void __identifier("?run@IniParseObjectFilterShim@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parsePercentToReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseMinMaxDuration@@YAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseShotDelay@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseScatterTarget@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseLinearTarget@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseWeaponBonusSet@WeaponTemplate@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseDamageNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseClearNuggets@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseDamageFieldNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseWeaponOCLNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseProjectileNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseMetaImpactNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseHordeAttackNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseSpawnAndFadeNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseGrabNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseAttributeModifierNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseSpecialModelConditionNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseParalyzeNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+extern "C" void __identifier("?parseLuaEventNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z")();
+// 0x012AD43C
+const char *TheWeaponPreAttackNames[] = {
+	"PER_SHOT",
+	"PER_ATTACK",
+	"PER_CLIP",
+	"PER_POSITION",
+	NULL
 };
+// 0x012AD42C
+const char *TheWeaponAutoReloadNames[] = {
+	"YES",
+	"NO",
+	"RETURN_TO_BASE",
+	NULL
+};
+// 0x012AD450
+const char *TheWeaponAffectsNames[] = {
+	"SELF",
+	"ALLIES",
+	"ENEMIES",
+	"NEUTRALS",
+	"SUICIDE",
+	"NOT_SIMILAR",
+	"NOT_AIRBORNE",
+	"PROJECTILES",
+	"SAME_HEIGHT_ONLY",
+	"MINES",
+	NULL
+};
+// 0x012AD47C
+const char *TheWeaponCollideNames[] = {
+	"ALLIES",
+	"ENEMIES",
+	"NEUTRAL",
+	"STRUCTURES",
+	"SHRUBBERY",
+	"PROJECTILES",
+	"WALLS",
+	"SMALL_MISSILES",
+	"BALLISTIC_MISSILES",
+	"CONTROLLED_STRUCTURES",
+	"MONSTERS",
+	NULL
+};
+// 0x012AD2EC
+const char *TheWeaponFXTriggerNames[] = {
+	"NONE",
+	"CATAPULT_ROCK",
+	"TREBUCHET_ROCK",
+	NULL
+};
+// 0x012AD348
+const char *TheWeaponDamageTypeNames[] = {
+	"FORCE",
+	"CRUSH",
+	"SLASH",
+	"PIERCE",
+	"SIEGE",
+	"STRUCTURAL",
+	"FLAME",
+	"HEALING",
+	"UNRESISTABLE",
+	"WATER",
+	"PENALTY",
+	"FALLING",
+	"TOPPLING",
+	"REFLECTED",
+	"PASSENGER",
+	"MAGIC",
+	"CHOP",
+	"HERO",
+	"SPECIALIST",
+	"URUK",
+	"HERO_RANGED",
+	"FLY_INTO",
+	"UNDEFINED",
+	NULL
+};
+// 0x012AD3A8
+const char *TheWeaponDeathTypeNames[] = {
+	"NORMAL",
+	"NONE",
+	"CRUSHED",
+	"BURNED",
+	"EXPLODED",
+	"POISONED",
+	"TOPPLED",
+	"FLOODED",
+	"SUICIDED",
+	"LASERED",
+	"DETONATED",
+	"SPLATTED",
+	"POISONED_BETA",
+	"EXTRA_2",
+	"EXTRA_3",
+	"EXTRA_4",
+	"EXTRA_5",
+	"EXTRA_6",
+	"EXTRA_7",
+	"EXTRA_8",
+	"KNOCKBACK",
+	"SUPERNATURAL",
+	"FADED",
+	NULL
+};
+// 0x012AD300
+const char *TheWeaponDamageFXNames[] = {
+	"SWORD_SLASH",
+	"WITCH_KING_MORGUL_BLADE",
+	"REFLECTED",
+	"GOOD_ARROW_PIERCE",
+	"EVIL_ARROW_PIERCE",
+	"SMALL_ROCK",
+	"BIG_ROCK",
+	"CLUBBING",
+	"FLAME",
+	"MAGIC",
+	"BALROG_SWORD",
+	"BALROG_WHIP",
+	"ELECTRIC",
+	"GIMLI_LEAP",
+	"STRUCTURAL",
+	"UNDEFINED",
+	NULL
+};
+// 0x0109FE18, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse WeaponTemplate::TheWeaponTemplateFieldParseTable[] = {
+	{ "AttackRange", INI::parseReal, NULL, 0x14 },
+	{ "MinimumAttackRange", INI::parseReal, NULL, 0x18 },
+	{ "RequestAssistRange", INI::parseReal, NULL, 0x1c },
+	{ "AcceptableAimDelta", INI::parseAngleReal, NULL, 0x20 },
+	{ "AimDirection", INI::parseAngleReal, NULL, 0x24 },
+	{ "ScatterRadius", INI::parseReal, NULL, 0x28 },
+	{ "ScatterTargetScalar", INI::parseReal, NULL, 0x2c },
+	{ "ScatterRadiusVsInfantry", INI::parseReal, NULL, 0x514 },
+	{ "ScatterIndependently", INI::parseBool, NULL, 0x30 },
+	{ "DisableScatterForTargetsOnWall", INI::parseBool, NULL, 0x31 },
+	{ "WeaponSpeed", INI::parseVelocityReal, NULL, 0x58 },
+	{ "MinWeaponSpeed", INI::parseVelocityReal, NULL, 0x5c },
+	{ "MaxWeaponSpeed", INI::parseVelocityReal, NULL, 0x60 },
+	{ "ScaleWeaponSpeed", INI::parseBool, NULL, 0x64 },
+	{ "CanBeDodged", INI::parseBool, NULL, 0x65 },
+	{ "IdleAfterFiringDelay", INI::parseDurationUnsignedInt, NULL, 0x68 },
+	{ "HoldAfterFiringDelay", INI::parseDurationUnsignedInt, NULL, 0x6c },
+	{ "CanFireWhileMoving", INI::parseBool, NULL, 0x70 },
+	{ "CanFireWhileCharging", INI::parseBool, NULL, 0x71 },
+	{ "CanSwoop", INI::parseBool, NULL, 0x72 },
+	{ "WeaponRecoil", INI::parseAngleReal, NULL, 0x74 },
+	{ "MinTargetPitch", INI::parseAngleReal, NULL, 0x78 },
+	{ "MaxTargetPitch", INI::parseAngleReal, NULL, 0x7c },
+	{ "PreferredTargetBone", INI::parseAsciiString, NULL, 0x80 },
+	{ "FireSound", INI::parseAudioEventRTS, NULL, 0xb4 },
+	{ "FireSoundLoopTime", INI::parseDurationUnsignedInt, NULL, 0x124 },
+	{ "FireFX", parseAllVetLevelsFXList, NULL, 0x94 },
+	{ "PreAttackFX", parseAllVetLevelsFXList, NULL, 0xa4 },
+	{ "ProjectileExhaust", parseAllVetLevelsPSys, NULL, 0x84 },
+	{ "VeterancyFireFX", parsePerVetLevelFXList, NULL, 0x94 },
+	{ "VeterancyProjectileExhaust", parsePerVetLevelPSys, NULL, 0x84 },
+	{ "ClipSize", INI::parseInt, NULL, 0x4ac },
+	{ "ContinuousFireOne", INI::parseInt, NULL, 0x4c0 },
+	{ "ContinuousFireTwo", INI::parseInt, NULL, 0x4c4 },
+	{ "ContinuousFireCoast", INI::parseDurationUnsignedInt, NULL, 0x4c8 },
+	{ "AutoReloadWhenIdle", INI::parseDurationUnsignedInt, NULL, 0x4cc },
+	{ "ShotsPerBarrel", INI::parseInt, NULL, 0x4d0 },
+	{ "DamageDealtAtSelfPosition", INI::parseBool, NULL, 0x4e4 },
+	{ "ProjectileFilterInContainer", (INIFieldParseProc)&__identifier("?run@IniParseObjectFilterShim@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x4e8 },
+	{ "ProjectileSelf", INI::parseBool, NULL, 0x4ec },
+	{ "MeleeWeapon", INI::parseBool, NULL, 0x4ed },
+	{ "ChaseWeapon", INI::parseBool, NULL, 0x4ee },
+	{ "LeechRangeWeapon", INI::parseBool, NULL, 0x4f8 },
+	{ "HitStoredTarget", INI::parseBool, NULL, 0x4f9 },
+	{ "CapableOfFollowingWaypoints", INI::parseBool, NULL, 0x4fa },
+	{ "ShowsAmmoPips", INI::parseBool, NULL, 0x4fb },
+	{ "AllowAttackGarrisonedBldgs", INI::parseBool, NULL, 0x4fc },
+	{ "PlayFXWhenStealthed", INI::parseBool, NULL, 0x4fd },
+	{ "FiringDuration", INI::parseDurationUnsignedInt, NULL, 0x50c },
+	{ "ContinueAttackRange", INI::parseReal, NULL, 0x510 },
+	{ "SuspendFXDelay", INI::parseDurationUnsignedInt, NULL, 0x518 },
+	{ "IgnoreLinearFirstTarget", INI::parseBool, NULL, 0x51c },
+	{ "ForceDisplayPercentReady", INI::parseBool, NULL, 0x51d },
+	{ "IsAimingWeapon", INI::parseBool, NULL, 0x51e },
+	{ "NoVictimNeeded", INI::parseBool, NULL, 0x533 },
+	{ "RotatingTurret", INI::parseBool, NULL, 0x534 },
+	{ "HitPercentage", (INIFieldParseProc)&__identifier("?parsePercentToReal@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x520 },
+	{ "HitPassengerPercentage", (INIFieldParseProc)&__identifier("?parsePercentToReal@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x524 },
+	{ "PreAttackDelay", INI::parseDurationUnsignedInt, NULL, 0x500 },
+	{ "PreAttackRandomAmount", INI::parseDurationUnsignedInt, NULL, 0x504 },
+	{ "PassengerProportionalAttack", INI::parseBool, NULL, 0x508 },
+	{ "MaxAttackPassengers", INI::parseInt, NULL, 0x509 },
+	{ "FinishAttackOnceStarted", INI::parseBool, NULL, 0x529 },
+	{ "OverrideVoiceAttackSound", INI::parseAudioEventRTS, NULL, 0x128 },
+	{ "OverrideVoiceAttackGroupSound", INI::parseAudioEventRTS, NULL, 0x198 },
+	{ "OverrideVoiceAttack2Sound", INI::parseAudioEventRTS, NULL, 0x208 },
+	{ "OverrideVoiceAttackGroup2Sound", INI::parseAudioEventRTS, NULL, 0x278 },
+	{ "OverrideVoiceEnterStateAttackSound", INI::parseAudioEventRTS, NULL, 0x2e8 },
+	{ "OverrideVoiceEnterStateAttackGroupSound", INI::parseAudioEventRTS, NULL, 0x358 },
+	{ "OverrideVoiceEnterStateAttack2Sound", INI::parseAudioEventRTS, NULL, 0x3c8 },
+	{ "OverrideVoiceEnterStateAttackGroup2Sound", INI::parseAudioEventRTS, NULL, 0x438 },
+	{ "RestrictedHeightRange", INI::parseReal, NULL, 0x52c },
+	{ "CannotTargetCastleVictims", INI::parseBool, NULL, 0x530 },
+	{ "RequireFollowThru", INI::parseBool, NULL, 0x531 },
+	{ "ShareTimers", INI::parseBool, NULL, 0x532 },
+	{ "ShouldPlayUnderAttackEvaEvent", INI::parseBool, NULL, 0x535 },
+	{ "PreAttackType", INI::parseIndexList, TheWeaponPreAttackNames, 0x4f4 },
+	{ "AutoReloadsClip", INI::parseIndexList, TheWeaponAutoReloadNames, 0x4f0 },
+	{ "RadiusDamageAffects", INI::parseBitString32, TheWeaponAffectsNames, 0x4d8 },
+	{ "ProjectileCollidesWith", INI::parseBitString32, TheWeaponCollideNames, 0x4e0 },
+	{ "FXTrigger", INI::parseIndexList, TheWeaponFXTriggerNames, 0x10 },
+	{ "DamageType", INI::parseIndexList, TheWeaponDamageTypeNames, 0x4c },
+	{ "DeathType", INI::parseIndexList, TheWeaponDeathTypeNames, 0x50 },
+	{ "DamageFXType", INI::parseIndexList, TheWeaponDamageFXNames, 0x54 },
+	{ "AntiAirborneVehicle", INI::parseBitInInt32, (const void *)0x1, 0x4d4 },
+	{ "AntiGround", INI::parseBitInInt32, (const void *)0x2, 0x4d4 },
+	{ "AntiProjectile", INI::parseBitInInt32, (const void *)0x4, 0x4d4 },
+	{ "AntiSmallMissile", INI::parseBitInInt32, (const void *)0x8, 0x4d4 },
+	{ "AntiMine", INI::parseBitInInt32, (const void *)0x10, 0x4d4 },
+	{ "AntiParachute", INI::parseBitInInt32, (const void *)0x80, 0x4d4 },
+	{ "AntiAirborneInfantry", INI::parseBitInInt32, (const void *)0x20, 0x4d4 },
+	{ "AntiAirborneMonster", INI::parseBitInInt32, (const void *)0x200, 0x4d4 },
+	{ "AntiBallisticMissile", INI::parseBitInInt32, (const void *)0x40, 0x4d4 },
+	{ "AntiStructure", INI::parseBitInInt32, (const void *)0x100, 0x4d4 },
+	{ "DelayBetweenShots", (INIFieldParseProc)&__identifier("?parseMinMaxDuration@@YAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "ClipReloadTime", (INIFieldParseProc)&__identifier("?parseShotDelay@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "ScatterTarget", (INIFieldParseProc)&__identifier("?parseScatterTarget@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "LinearTarget", (INIFieldParseProc)&__identifier("?parseLinearTarget@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "WeaponBonus", (INIFieldParseProc)&__identifier("?parseWeaponBonusSet@WeaponTemplate@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "DamageNugget", (INIFieldParseProc)&__identifier("?parseDamageNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "ClearNuggets", (INIFieldParseProc)&__identifier("?parseClearNuggets@WeaponTemplate@@CAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "DamageFieldNugget", (INIFieldParseProc)&__identifier("?parseDamageFieldNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "WeaponOCLNugget", (INIFieldParseProc)&__identifier("?parseWeaponOCLNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "ProjectileNugget", (INIFieldParseProc)&__identifier("?parseProjectileNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "MetaImpactNugget", (INIFieldParseProc)&__identifier("?parseMetaImpactNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "HordeAttackNugget", (INIFieldParseProc)&__identifier("?parseHordeAttackNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "SpawnAndFadeNugget", (INIFieldParseProc)&__identifier("?parseSpawnAndFadeNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "GrabNugget", (INIFieldParseProc)&__identifier("?parseGrabNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "AttributeModifierNugget", (INIFieldParseProc)&__identifier("?parseAttributeModifierNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "SpecialModelConditionNugget", (INIFieldParseProc)&__identifier("?parseSpecialModelConditionNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "ParalyzeNugget", (INIFieldParseProc)&__identifier("?parseParalyzeNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ "LuaEventNugget", (INIFieldParseProc)&__identifier("?parseLuaEventNugget@@YAXPAVINI@@PAVWeaponTemplate@@@Z"), NULL, 0x0 },
+	{ NULL, NULL, NULL, 0 }
+};
+
+// The retail table no longer names these two; other units use the bodies emitted here.
+template void BitFlags<38>::parseSingleBitFromINI( INI *, void *, void *, const void * );
+template void BitFlags<45>::parseSingleBitFromINI( INI *, void *, void *, const void * );
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
