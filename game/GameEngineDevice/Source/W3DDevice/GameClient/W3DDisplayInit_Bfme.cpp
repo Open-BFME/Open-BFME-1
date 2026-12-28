@@ -53,6 +53,8 @@ extern void *ApplicationHWnd;
 
 enum WW3DErrorType { RvaWW3DErrorZero, RvaWW3DErrorOne };
 class Rva008FE150 { public: static void store(int); };
+extern "C" int __identifier("?PrelitMode@WW3D@@0W4PrelitModeEnum@1@A");
+extern "C" bool __identifier("?g_Va012D6D84@@3EA");
 class WW3D {
 public:
     enum PrelitModeEnum { PRELIT_MODE_LIGHTMAP_MULTI_PASS=1 };
@@ -60,16 +62,15 @@ public:
     static bool Shutdown();
     static void Set_Texture_Reduction(int,int);
     static bool Set_Render_Device(int,int,int,int,int,bool,bool,bool);
-    static void Set_Prelit_Mode(PrelitModeEnum v) { Rva012D6D80=v; }
+    static void Set_Prelit_Mode(PrelitModeEnum v) { __identifier("?PrelitMode@WW3D@@0W4PrelitModeEnum@1@A")=v; }
     static void Set_Collision_Box_Display_Mask(int);
     static void Set_Ext_Swap_Interval(long);
     static void Enable_Static_Sort_Lists(bool v) { AreStaticSortListsEnabled=v; }
-    static void Set_Thumbnail_Enabled(bool v) { Rva012D6D84=v; }
+    static void Set_Thumbnail_Enabled(bool v) { __identifier("?g_Va012D6D84@@3EA")=v; }
     static void Set_Screen_UV_Bias(bool v) { IsScreenUVBiased=v; }
     static void Set_Texture_Bitdepth(int);
 private:
-    static int Rva012D6D80;
-    static bool AreStaticSortListsEnabled,Rva012D6D84,IsScreenUVBiased;
+    static bool AreStaticSortListsEnabled,IsScreenUVBiased;
 };
 void bfmeSetSize(unsigned);
 class Render2DClass {

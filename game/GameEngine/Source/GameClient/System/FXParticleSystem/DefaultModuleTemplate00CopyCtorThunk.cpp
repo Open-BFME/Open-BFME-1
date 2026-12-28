@@ -21,9 +21,9 @@ public:
 	virtual void dummy();
 };
 
-extern "C" char DefaultModuleTemplate00_vtbl0;
-extern "C" char DefaultModuleTemplate00_vtbl4;
-extern "C" char DefaultModuleTemplate00_sub_vtbl;
+extern "C" char __identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6BModuleTemplate@1@@");
+extern "C" char __identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@");
+extern "C" char __identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6B@");
 
 template <int N>
 class DefaultModuleTemplate
@@ -48,9 +48,9 @@ DefaultModuleTemplate<N>::DefaultModuleTemplate(const DefaultModuleTemplate &tha
 		(DefaultModuleTemplate00SubCopyShim *)((char *)this + 8);
 	sub->construct_from(sub_src);
 	// Sub vtbl then outer dual vtbls (retail store order).
-	*(void **)sub = &DefaultModuleTemplate00_sub_vtbl;
-	m_v0 = &DefaultModuleTemplate00_vtbl0;
-	m_v4 = &DefaultModuleTemplate00_vtbl4;
+	*(void **)sub = &__identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6B@");
+	m_v0 = &__identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6BModuleTemplate@1@@");
+	m_v4 = &__identifier("??_7?$DefaultModuleTemplate@$00@FXParticleSystem@@6B?$CategoryModuleInfo@$00@1@@");
 }
 
 template DefaultModuleTemplate<1>::DefaultModuleTemplate(const DefaultModuleTemplate &);

@@ -9,7 +9,7 @@ extern "C" void * __cdecl memset(void *block, int value, unsigned int bytes);
 
 #pragma intrinsic(memset)
 
-extern int g_bfmeVtableWA[];					// retail 0x010F760C
+extern "C" int __identifier("??_7Rva00471F80@@6B@")[];					// retail 0x010F760C
 
 extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
 class BfmeStrWA
@@ -63,7 +63,7 @@ public:
 
 __forceinline int bfmeInstallWA(Gen_00471EC0 *self, int value)
 {
-	self->m_bfmeVtable = g_bfmeVtableWA;
+	self->m_bfmeVtable = __identifier("??_7Rva00471F80@@6B@");
 
 	return value;
 }

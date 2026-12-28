@@ -76,7 +76,7 @@ class WindowManager { public: void bfme_bindAptText(const AsciiString&,const Uni
 extern WindowManager *g_rva012F19E8WindowManager;
 // Retail byte load at 0x0078776B reads this initialized one-byte cell.
 bool g_Va012BB864 = true;
-extern float Rva012BB86CScaleX,Rva012BB870ScaleY;
+extern "C" float __identifier("?g_Va012BB86C@@3MA"),__identifier("?g_Va012BB870@@3MA");
 class Rva00788290Base { public: virtual ~Rva00788290Base() {} };
 class Rva00788290Object {
 public:
@@ -120,11 +120,11 @@ Rva00788290Allocation::Rva00788290Allocation(Rva00788290Object *source):
  float right=source->m_right;
  float bottom=source->m_bottom;
  if(m_at2c) {
-  fontSize *= Rva012BB86CScaleX < Rva012BB870ScaleY ? Rva012BB86CScaleX : Rva012BB870ScaleY;
-  x*=Rva012BB86CScaleX;
-  y*=Rva012BB870ScaleY;
-  right*=Rva012BB86CScaleX;
-  bottom*=Rva012BB870ScaleY;
+  fontSize *= __identifier("?g_Va012BB86C@@3MA") < __identifier("?g_Va012BB870@@3MA") ? __identifier("?g_Va012BB86C@@3MA") : __identifier("?g_Va012BB870@@3MA");
+  x*=__identifier("?g_Va012BB86C@@3MA");
+  y*=__identifier("?g_Va012BB870@@3MA");
+  right*=__identifier("?g_Va012BB86C@@3MA");
+  bottom*=__identifier("?g_Va012BB870@@3MA");
  }
  setRect00787710(x,y,right,bottom);
  GameFont *font;

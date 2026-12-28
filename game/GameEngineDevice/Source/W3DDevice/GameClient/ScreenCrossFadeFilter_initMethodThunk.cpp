@@ -53,8 +53,8 @@ public:
 // observed here, so the forward declaration is all this TU needs.
 class Display;
 extern Display *TheDisplay;
-extern int g_bfmeGateBT;
-extern volatile int g_bfmeProbeBT;
+extern "C" int __identifier("?HighlightVertexSupport@@3IA");
+extern "C" volatile int __identifier("?HighlightPixelSupport@@3IA");
 class BfmeHandleCX;
 extern BfmeHandleCX g_bfmeCurrentCZ;
 
@@ -90,9 +90,9 @@ int ScreenCrossFadeFilter::init(void)
 
 	ScreenCrossFadeFilter::m_curFadeFrame = 0;
 
-	if (!g_bfmeGateBT)
+	if (!__identifier("?HighlightVertexSupport@@3IA"))
 		return 0;
-	if (!g_bfmeProbeBT)
+	if (!__identifier("?HighlightPixelSupport@@3IA"))
 		return 0;
 
 	reinterpret_cast<ShroudTexture &>(g_bfmeCurrentCZ).bind(

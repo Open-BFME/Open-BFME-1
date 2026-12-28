@@ -147,7 +147,7 @@ public:
 	virtual char bfmeSlot1083D_114(void);
 };
 
-extern BfmeD1083 *g_bfmeD1083;
+extern "C" BfmeD1083 *__identifier("?TheTacticalView@@3PAVView@@A");
 
 extern "C" void __identifier( "?isGamePaused@BfmeGameLogicPause@@QAE_NXZ" )() throw( ... );
 class BfmeB1083
@@ -211,7 +211,7 @@ extern Mouse *TheMouse;
 // ?rva005A4570@Mouse@@QAEXXZ
 void Mouse::rva005A4570(void)
 {
-	if (g_bfmeD1083 && g_bfmeD1083->bfmeSlot1083D_114() && !bfmeB1083()->bfmeChk1083())
+	if (__identifier("?TheTacticalView@@3PAVView@@A") && __identifier("?TheTacticalView@@3PAVView@@A")->bfmeSlot1083D_114() && !bfmeB1083()->bfmeChk1083())
 		((BfmeZ1083 *)TheMouse)->bfmeSlot1083Z_17();
 	else
 		((BfmeZ1083 *)TheMouse)->bfmeSlot1083Z_17();

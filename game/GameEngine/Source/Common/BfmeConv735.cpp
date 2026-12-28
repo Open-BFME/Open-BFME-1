@@ -1,4 +1,4 @@
-extern "C" unsigned char bfmeInfoDNC[];
+extern "C" unsigned char __identifier("?TheEmptyString@AsciiString@@2V1@A")[];
 
 extern "C" void __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )() throw( ... );
 class BfmeOtherDNC
@@ -21,6 +21,6 @@ public:
 BfmeOtherDNC *BfmeThingDNC::bfmeGoDNC(BfmeOtherDNC *other, void *spare)
 {
 	volatile int tmp = 0;
-	other->bfmeCallDNC(bfmeInfoDNC);
+	other->bfmeCallDNC(__identifier("?TheEmptyString@AsciiString@@2V1@A"));
 	return other;
 }

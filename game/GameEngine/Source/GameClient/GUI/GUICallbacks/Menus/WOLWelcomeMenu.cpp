@@ -279,6 +279,12 @@ public:
 };
 typedef char Rva0050D030BuddyRequestSizeCheck[sizeof(BuddyRequest) == 0x2B8 ? 1 : -1];
 
+// The queues are defined under their real class names, not under the renamed reference views.
+extern "C" Rva0050D030ReferencePeerMessageQueueInterface *__identifier("?TheGameSpyPeerMessageQueue@@3PAVGameSpyPeerMessageQueueInterface@@A");
+extern "C" Rva0050D030ReferenceBuddyMessageQueueInterface *__identifier("?TheGameSpyBuddyMessageQueue@@3PAVGameSpyBuddyMessageQueueInterface@@A");
+#define TheGameSpyPeerMessageQueue __identifier("?TheGameSpyPeerMessageQueue@@3PAVGameSpyPeerMessageQueueInterface@@A")
+#define TheGameSpyBuddyMessageQueue __identifier("?TheGameSpyBuddyMessageQueue@@3PAVGameSpyBuddyMessageQueueInterface@@A")
+
 // The BFME queue interfaces retain addRequest at vtable slot 6 (+0x18), but
 // the request element type is the TU-local BFME mirror above.
 class Rva0050D030PeerMessageQueue

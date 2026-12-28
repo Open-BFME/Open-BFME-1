@@ -123,7 +123,7 @@ public:
 };
 
 // GameLogicLoadAllObjects0038F7B0.cpp defines this pointer as a plain void *.
-extern void *g_Va012F7090;
+extern "C" void *__identifier("?g_Va012F7090@@3PAXA");
 
 class Glo012F1028Sub
 {
@@ -229,12 +229,12 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 			else
 				regionAsciiCall(m_selectedRegion, j_00002e46, AsciiString::TheEmptyString);
 
-			if (g_Va012F7090 != 0)
+			if (__identifier("?g_Va012F7090@@3PAXA") != 0)
 			{
 				const char *mapName = m_selectedRegion->m_mapName.str();
 				AsciiString path;
 				path.format("maps\\%s\\%s.map", mapName, mapName);
-				((GameInfo *)g_Va012F7090)->setMap(path);
+				((GameInfo *)__identifier("?g_Va012F7090@@3PAXA"))->setMap(path);
 			}
 		}
 	}

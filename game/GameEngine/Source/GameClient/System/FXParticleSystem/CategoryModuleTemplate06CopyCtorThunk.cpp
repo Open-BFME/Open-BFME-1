@@ -21,9 +21,9 @@ public:
 	virtual void dummy();
 };
 
-extern "C" char CategoryModuleTemplate06_vtbl0;
-extern "C" char CategoryModuleTemplate06_vtbl4;
-extern "C" char CategoryModuleTemplate06_sub_vtbl;
+extern "C" char __identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6BModuleTemplate@1@@");
+extern "C" char __identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6B?$CategoryModuleInfo@$06@1@@");
+extern "C" char __identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6B@");
 
 template <int N>
 class CategoryModuleTemplate
@@ -46,9 +46,9 @@ CategoryModuleTemplate<N>::CategoryModuleTemplate(const CategoryModuleTemplate &
 	CategoryModuleTemplate06SubCopyShim *sub =
 		(CategoryModuleTemplate06SubCopyShim *)((char *)this + 8);
 	sub->construct_from(sub_src);
-	*(void **)sub = &CategoryModuleTemplate06_sub_vtbl;
-	m_v0 = &CategoryModuleTemplate06_vtbl0;
-	m_v4 = &CategoryModuleTemplate06_vtbl4;
+	*(void **)sub = &__identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6B@");
+	m_v0 = &__identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6BModuleTemplate@1@@");
+	m_v4 = &__identifier("??_7?$CategoryModuleTemplate@$06@FXParticleSystem@@6B?$CategoryModuleInfo@$06@1@@");
 }
 
 template CategoryModuleTemplate<7>::CategoryModuleTemplate(const CategoryModuleTemplate &);

@@ -112,7 +112,7 @@ public:
 		return (this->*call.member)( a0 );
 	}
 };
-extern ExperienceView004B25D0 *Experience004B25D0;
+extern "C" ExperienceView004B25D0 *__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A");
 extern "C" void __identifier( "?m@Gen_001b2030@@QAE_NH@Z" )() throw( ... );
 class RankLimit004B25D0 { public: __forceinline bool at001B2030( int* a0 )
 	{
@@ -142,20 +142,20 @@ static __declspec(noinline) void Rva004B2260(Object *object,void *templ,int& mel
 }
 static __declspec(noinline) int rank004B24F0(Object *object) {
     Iterator004B25D0 it;
-    Experience004B25D0->at0037F190(&it,object);
-    if (!Experience004B25D0->at0037E810(it)) return 0;
-    return Experience004B25D0->at0037D810(it);
+    __identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037F190(&it,object);
+    if (!__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037E810(it)) return 0;
+    return __identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037D810(it);
 }
 static __declspec(noinline) int Rva004B2330(Object *object) {
     Iterator004B25D0 it;
-    Experience004B25D0->at0037F190(&it,object);
-    if (!Experience004B25D0->at0037E810(it)) return 0;
-    Iterator004B25D0 next=Experience004B25D0->at0037F220(it);
-    while (Experience004B25D0->at0037E810(next)) {
+    __identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037F190(&it,object);
+    if (!__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037E810(it)) return 0;
+    Iterator004B25D0 next=__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037F220(it);
+    while (__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037E810(next)) {
         it=next;
-        next=Experience004B25D0->at0037F220(it);
+        next=__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037F220(it);
     }
-    int rank=Experience004B25D0->at0037D810(it);
+    int rank=__identifier("?TheExperienceLevelSystem@@3PAVExperienceLevelSystem@@A")->at0037D810(it);
     int cap;
     if (field004B25D0<RankLimit004B25D0*>(object,0x210)->at001B2030(&cap) && cap<rank) rank=cap;
     return rank;

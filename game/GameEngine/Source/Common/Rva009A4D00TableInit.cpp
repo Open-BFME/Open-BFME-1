@@ -22,7 +22,7 @@ static const short *const g_01141D08 = reinterpret_cast<const short *>(g_bfmeApp
 static const short *const g_01141D88 = reinterpret_cast<const short *>(g_bfmeApplyTableC) + 64;
 
 typedef void (__cdecl *Rva009A8550Fn)(void *);
-extern Rva009A8550Fn volatile g_rva01356DA0;
+extern "C" Rva009A8550Fn volatile __identifier("?g_bfmeHook1040@@3P6AXPAUBfmeS1040@@@ZA");
 
 extern int g_rva01142408[];
 extern int g_rva01142308[];
@@ -48,18 +48,18 @@ void Rva009A8550Init(void)
 
 	if (tierC != 0)
 	{
-		g_rva01356DA0 = (Rva009A8550Fn)&initBlocksRva009B3EC0;
+		__identifier("?g_bfmeHook1040@@3P6AXPAUBfmeS1040@@@ZA") = (Rva009A8550Fn)&initBlocksRva009B3EC0;
 		return;
 	}
 
 	if (tierA != 0)
 	{
-		g_rva01356DA0 = (Rva009A8550Fn)&initBlocksRva009B3E40;
+		__identifier("?g_bfmeHook1040@@3P6AXPAUBfmeS1040@@@ZA") = (Rva009A8550Fn)&initBlocksRva009B3E40;
 	}
 	else
 	{
-		g_rva01356DA0 = (Rva009A8550Fn)&initBlocksRva009B3E40;
-		g_rva01356DA0 = &Rva009A6600InitBlocks;
+		__identifier("?g_bfmeHook1040@@3P6AXPAUBfmeS1040@@@ZA") = (Rva009A8550Fn)&initBlocksRva009B3E40;
+		__identifier("?g_bfmeHook1040@@3P6AXPAUBfmeS1040@@@ZA") = &Rva009A6600InitBlocks;
 	}
 }
 

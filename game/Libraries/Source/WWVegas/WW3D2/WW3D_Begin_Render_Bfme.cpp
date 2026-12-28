@@ -21,6 +21,7 @@ extern int Rva00AFE950Get(void);
 extern int Rva00AFE960Get(void);
 extern void Rva00AFE940(void);
 
+extern "C" void *__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 class BfmeD3DDevice
 {
 public:
@@ -101,7 +102,7 @@ bool WW3D::Begin_Render(bool clear, bool clearz, const Vector3 &color,
 		return false;
 
 	{
-		BfmeD3DDevice *device = (BfmeD3DDevice *)DX8Wrapper::D3DDevice;
+		BfmeD3DDevice *device = (BfmeD3DDevice *)__identifier("?D3DDevice@DX8Wrapper@@1PAUIDirect3DDevice8@@A");
 		if (device)
 		{
 			long hr = device->TestCooperativeLevel();

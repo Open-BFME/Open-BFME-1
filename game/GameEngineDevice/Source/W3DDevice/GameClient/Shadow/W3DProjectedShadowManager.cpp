@@ -16,8 +16,8 @@
 //
 // The two device buffers live at fixed addresses rather than in the object,
 // and the pair is what ties these two bodies together: ReAcquireResources
-// creates the index buffer into g_Va01306E08 and the vertex buffer into
-// g_Va01306E04, and ReleaseResources releases and clears exactly those two.
+// creates the index buffer into shadowDecalIndexBufferD3D and the vertex buffer into
+// shadowDecalVertexBufferD3D, and ReleaseResources releases and clears exactly those two.
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes/Win32/HRESULT.h"
 #include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
@@ -72,8 +72,8 @@ protected:
 	static IDirect3DDevice8 *D3DDevice;
 };
 
-extern ShadowBuffer *g_Va01306E04;
-extern ShadowBuffer *g_Va01306E08;
+extern "C" ShadowBuffer *__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A");
+extern "C" ShadowBuffer *__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A");
 
 class ShadowLightEnvironment007AF5A0
 {
@@ -186,13 +186,13 @@ void W3DProjectedShadowManager::removeAllShadows(void)
 bool W3DProjectedShadowManager::ReAcquireResources()
 {
 	ShadowDevice *device = (ShadowDevice *)DX8Wrapper::D3DDevice;
-	ShadowBuffer **indexBuffer = &g_Va01306E08;
+	ShadowBuffer **indexBuffer = &__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A");
 	if (device->createIndexBuffer(0x20000, 0x208, 101, 0, indexBuffer, 0) < 0)
 		return false;
 
-	if (g_Va01306E04 == 0
+	if (__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A") == 0
 		&& device->createVertexBuffer(0x100000, 0x208, 0, 0,
-			&g_Va01306E04, 0) < 0)
+			&__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A"), 0) < 0)
 		return false;
 
 	return true;
@@ -204,13 +204,13 @@ void W3DProjectedShadowManager::ReleaseResources(void)
 	W3DShadowContainerShim *container = m_24C;
 	container->release();
 	ShadowBuffer *first =
-		g_Va01306E08;
+		__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A");
 	if (first)
 		((ShadowBufferRelease)(*(void ***)first)[2])(first);
 	ShadowBuffer *second =
-		g_Va01306E04;
+		__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A");
 	if (second)
 		((ShadowBufferRelease)(*(void ***)second)[2])(second);
-	g_Va01306E08 = 0;
-	g_Va01306E04 = 0;
+	__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A") = 0;
+	__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A") = 0;
 }

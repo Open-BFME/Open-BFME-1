@@ -318,6 +318,7 @@ public:
 	virtual void Remove_Render_Object( RenderObjClass *obj );
 };
 
+extern "C" SceneClass *__identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A");
 class W3DDisplay
 {
 public:
@@ -761,7 +762,7 @@ W3DModelDraw::~W3DModelDraw()
 	if (m_renderObject)
 	{
 		if (m_renderObject->Is_In_Scene())
-			W3DDisplay::m_3DScene->Remove_Render_Object( m_renderObject );
+			__identifier("?m_3DScene@W3DDisplay@@2PAVRTS3DScene@@A")->Remove_Render_Object( m_renderObject );
 		if (m_renderObject)
 		{
 			m_renderObject->Release_Ref();
