@@ -23,11 +23,11 @@ extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 
-class __declspec(novtable) Rva899F00Base
+class __declspec(novtable) Rva00899F00Base
 {
 public:
-	Rva899F00Base(const char *id, int kind);
-	__forceinline virtual ~Rva899F00Base() { union { void (*raw)(); void (Rva899F00Base::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
+	Rva00899F00Base(unsigned int id, int kind);
+	__forceinline virtual ~Rva00899F00Base() { union { void (*raw)(); void (Rva00899F00Base::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_base[0x1c];
@@ -67,7 +67,7 @@ struct Rva8CB8C0BoundsBlock
 
 void (__cdecl *g_rva8CB8C0InitBounds)(Rva8CB8C0BoundsBlock *, int);
 
-class Rva8CB8C0Bounds : public Rva899F00Base
+class Rva8CB8C0Bounds : public Rva00899F00Base
 {
 public:
 	Rva8CB8C0Bounds(int value18, int value14, int value10, int value08,
@@ -80,29 +80,29 @@ private:
 	Rva8CB8C0BoundsBlock m_second;
 	int m_offset;
 public:
-	BFME_TABLE_SLOT( tableSlot01, Rva899F00Base, "?release@Rva00899560Value@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot02, Rva899F00Base, "?invoke@Rva00891810Object@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot03, Rva899F00Base, "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" )
-	BFME_TABLE_SLOT( tableSlot04, Rva899F00Base, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
-	BFME_TABLE_SLOT( tableSlot05, Rva899F00Base, "?value@Rva00899480True@@QBE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot06, Rva899F00Base, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
-	BFME_TABLE_SLOT( tableSlot07, Rva899F00Base, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot08, Rva899F00Base, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot09, Rva899F00Base, "?value@Rva008994A0True@@QBE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot10, Rva899F00Base, "?rva008B73B0@@YGPAVRva00899FC0@@PAXPBURva008B73B0String@@@Z" )
-	BFME_TABLE_SLOT( tableSlot11, Rva899F00Base, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Rva899F00Base, "?apply@Rva008918A0@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva899F00Base, "??_GRva008CB9F0HeaderedDeleting@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( tableSlot14, Rva899F00Base, "?Rva008918B0Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( tableSlot15, Rva899F00Base, "?process@Rva00899460Object@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot16, Rva899F00Base, "?notify@Q4Base00D35D68@@QAEXHH@Z" )
-	BFME_TABLE_SLOT( tableSlot17, Rva899F00Base, "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )
-	BFME_TABLE_SLOT( tableSlot18, Rva899F00Base, "?contains@Rva008994D0@@QAE_NPAI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, Rva00899F00Base, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00899F00Base, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00899F00Base, "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00899F00Base, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00899F00Base, "?value@Rva00899480True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Rva00899F00Base, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
+	BFME_TABLE_SLOT( tableSlot07, Rva00899F00Base, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot08, Rva00899F00Base, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Rva00899F00Base, "?value@Rva008994A0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot10, Rva00899F00Base, "?rva008B73B0@@YGPAVRva00899FC0@@PAXPBURva008B73B0String@@@Z" )
+	BFME_TABLE_SLOT( tableSlot11, Rva00899F00Base, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, Rva00899F00Base, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899F00Base, "??_GRva008CB9F0HeaderedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot14, Rva00899F00Base, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, Rva00899F00Base, "?process@Rva00899460Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot16, Rva00899F00Base, "?notify@Q4Base00D35D68@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot17, Rva00899F00Base, "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )
+	BFME_TABLE_SLOT( tableSlot18, Rva00899F00Base, "?contains@Rva008994D0@@QAE_NPAI@Z" )
 };
 
 Rva8CB8C0Bounds::Rva8CB8C0Bounds(int value18, int value14, int value10,
 	int value08, int value04, int value00, int value1c) :
-	Rva899F00Base(reinterpret_cast<const char *>(0x1d), 8),
+	Rva00899F00Base(0x1d, 8),
 	m_offset(0)
 {
 	g_rva8CB8C0InitBounds(&m_first, 1);
