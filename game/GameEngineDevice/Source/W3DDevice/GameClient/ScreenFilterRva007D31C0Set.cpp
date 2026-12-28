@@ -23,9 +23,8 @@ public:
  static VertexMaterialClass *Get_Preset(PresetType);
  void Release_Ref(){if (!--refs) Delete_This();}
 };
-class TextureClass { public: void Release_Ref(); };
-class TextureBaseClass;
-class TextureHandle { public: TextureClass *p; TextureHandle():p(0){} ~TextureHandle(){if(p)p->Release_Ref();} };
+class TextureBaseClass { public: void Release_Ref(); };
+class TextureHandle { public: TextureBaseClass *p; TextureHandle():p(0){} ~TextureHandle(){if(p)p->Release_Ref();} };
 void BoxSetTexture(unsigned int,TextureBaseClass*&);
 struct Device;
 struct DeviceVtable {char pad[0xe4]; int (__stdcall *SetRenderState)(Device*,unsigned long,unsigned);};

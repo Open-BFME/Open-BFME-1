@@ -67,7 +67,7 @@ public:
 	}
 };
 
-class TextureClass
+class TextureBaseClass
 {
 public:
 	void Release_Ref();
@@ -76,7 +76,7 @@ public:
 class TextureHandle
 {
 public:
-	TextureClass *p;
+	TextureBaseClass *p;
 	TextureHandle() : p(0) {}
 	~TextureHandle()
 	{
@@ -275,7 +275,7 @@ void Rva00726290W3DStatusCircle::Render(RenderInfoClass &)
 		}
 		{
 			TextureHandle texture;
-			BoxSetTexture(0, (TextureBaseClass *&)texture.p);
+			BoxSetTexture(0, texture.p);
 		}
 		DX8Wrapper::Set_Index_Buffer(indexBuffer, 0);
 		DX8Wrapper::Set_Vertex_Buffer(
@@ -318,7 +318,7 @@ void Rva00726290W3DStatusCircle::Render(RenderInfoClass &)
 		DX8Wrapper::Set_Index_Buffer(indexBuffer, 0);
 		{
 			TextureHandle texture;
-			BoxSetTexture(0, (TextureBaseClass *&)texture.p);
+			BoxSetTexture(0, texture.p);
 		}
 	}
 

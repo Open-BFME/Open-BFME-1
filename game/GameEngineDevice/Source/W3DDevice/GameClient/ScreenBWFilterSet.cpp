@@ -57,7 +57,7 @@ public:
 	}
 };
 
-class TextureClass
+class TextureBaseClass
 {
 public:
 	void Release_Ref();
@@ -66,9 +66,9 @@ public:
 class TextureHandle
 {
 public:
-	TextureClass *p;
+	TextureBaseClass *p;
 	TextureHandle() : p(0) {}
-	~TextureHandle() throw()
+	~TextureHandle()
 	{
 		if (p)
 			p->Release_Ref();
@@ -308,7 +308,7 @@ Int Rva007D1020ScreenBWFilter::set(FilterModes mode)
 		}
 		{
 			TextureHandle tex;
-			BoxSetTexture(0, (TextureBaseClass *&)tex.p);
+			BoxSetTexture(0, tex.p);
 		}
 
 		DX8Wrapper::Apply_Render_State_Changes();
