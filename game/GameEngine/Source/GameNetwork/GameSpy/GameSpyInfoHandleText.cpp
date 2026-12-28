@@ -46,7 +46,59 @@ private:
 	UnicodeStringData *m_data;
 };
 
-#include "GameNetwork/GameSpy/PeerThread.h"
+#include <string>
+#include <vector>
+
+#include "../../../Include/Common/ScalarTypes.h"
+
+static const Int MAX_SLOTS = 8;
+
+// Out-of-line PeerRequest::PeerRequest/dtor live in PeerDefs.cpp (0x004D51B0 / 0x004D52D0);
+// PeerThread.h would emit inline duplicates. Layout matches inputs/reference/shims/nat/GameNetwork/GameSpy/PeerThread.h.
+class PeerRequest
+{
+public:
+	enum
+	{
+		PEERREQUEST_MAX = 0x15
+	} peerRequestType;
+
+	PeerRequest();
+	~PeerRequest();
+
+	std::string nick;
+	std::wstring text;
+	std::string password;
+	std::string email;
+	std::string id;
+	std::string options;
+	std::string ladderIP;
+	std::string hostPingStr;
+	std::string gameOptsMapName;
+	std::string gameOptsPlayerNames[ MAX_SLOTS ];
+
+	std::vector<bool> qmMaps;
+
+	union
+	{
+		Int m_unmodelled[ 44 ];
+	};
+};
+
+typedef char PeerRequestSizeCheck[ sizeof( PeerRequest ) == 0x194 ? 1 : -1 ];
+
+class GameSpyPeerMessageQueueInterface
+{
+public:
+	virtual ~GameSpyPeerMessageQueueInterface() {}
+	virtual void startThread() = 0;
+	virtual void endThread() = 0;
+	virtual Int isThreadRunning() = 0;
+	virtual Int isConnected() = 0;
+	virtual Int isConnecting() = 0;
+	virtual void addRequest( const PeerRequest &request ) = 0;
+};
+extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 
 class GameSpyInfo
 {
@@ -77,7 +129,8 @@ Bool GameSpyInfo::handleText( UnicodeString message )
 	PeerRequest request;
 	request.text = message.str();
 
-	message.trim();
+	// Retail 0x00888ED0 is matched as StringBase<unsigned short>::trim in StringBase.cpp.
+	((StringBase<unsigned short> *)&message)->trim();
 	if ( !message.isEmpty() )
 	{
 		request.peerRequestType = PeerRequest::PEERREQUEST_MAX;

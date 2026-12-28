@@ -9,11 +9,20 @@
 
 #include "PlayerHotkeyClear.h"
 
+// ILT 0x0002411D (thunks_017.cpp) -> 0x0018B950 (Rva0018B9A0AddObjectID.cpp).
+extern void j_0002411d();
 class Rva0018B9A0Holder
 {
 public:
 	void addObject(Object *object);
 };
+typedef void (Rva0018B9A0Holder::*AddObjectFn)(Object *);
+static __forceinline AddObjectFn rva0018B9A0AddObjectFn()
+{
+	union { void (*raw)(); AddObjectFn member; } u;
+	u.raw = j_0002411d;
+	return u.member;
+}
 
 class GameLogic
 {
@@ -43,7 +52,7 @@ void Player::processCreateTeamGameMessage(Int hotkeyNum, GameMessage *msg)
 		if (object != NULL)
 		{
 			removeObjectFromHotkeySquad(object);
-			((BFMEPlayerHotkeySquads *)this)->m_squads[hotkeyNum]->addObject(object);
+			(((BFMEPlayerHotkeySquads *)this)->m_squads[hotkeyNum]->*rva0018B9A0AddObjectFn())(object);
 		}
 	}
 }

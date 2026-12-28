@@ -105,7 +105,8 @@ void BfmeAptScreenLanLobby::submitNameRva00516C50()
 	GameWindow *entry = m_nameEntry.m_owner;
 	UnicodeString text = GadgetTextEntryGetText(entry);
 	UnicodeString trimmed(text);
-	trimmed.trim();
+	// Retail 0x00888ED0 is matched as StringBase<unsigned short>::trim in StringBase.cpp.
+	((StringBase<unsigned short> *)&trimmed)->trim();
 	if (trimmed.isEmpty())
 		text.set(m_userNamePrefs.m_userName);
 	if (TheLanguageFilter)

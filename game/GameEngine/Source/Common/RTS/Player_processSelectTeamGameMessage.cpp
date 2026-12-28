@@ -56,11 +56,20 @@ public:
 	BfmeVecAK *bfmeCompact(Bool restart);
 };
 
+// ILT 0x0002411D (thunks_017.cpp) -> 0x0018B950 (Rva0018B9A0AddObjectID.cpp).
+extern void j_0002411d();
 class Rva0018B9A0Holder
 {
 public:
 	void addObject(Object *object);
 };
+typedef void (Rva0018B9A0Holder::*AddObjectFn)(Object *);
+static __forceinline AddObjectFn rva0018B9A0AddObjectFn()
+{
+	union { void (*raw)(); AddObjectFn member; } u;
+	u.raw = j_0002411d;
+	return u.member;
+}
 
 class GameLogic
 {
@@ -113,8 +122,8 @@ void Player::processSelectTeamGameMessage(Int hotkeyNum, GameMessage *msg)
 	for (Int i = 0; i < numObjects; ++i)
 	{
 		Object *object = (Object *)holder.objects->begin()[i];
-		((Rva0018B9A0Holder *)
-			((BFMEPlayerSelectionView *)this)->m_currentSelection)->addObject(object);
+		(((Rva0018B9A0Holder *)
+			((BFMEPlayerSelectionView *)this)->m_currentSelection)->*rva0018B9A0AddObjectFn())(object);
 		PlayerMaskType playerMask =
 			(PlayerMaskType)(1 << ((BFMEPlayerIndexView *)this)->m_playerIndex);
 		TheGameLogic->selectObject(object, FALSE,
@@ -143,7 +152,7 @@ void Player::processAddTeamGameMessage(Int hotkeyNum, GameMessage *msg)
 	for (Int i = 0; i < numObjects; ++i)
 	{
 		Object *object = (Object *)holder.objects->begin()[i];
-		((Rva0018B9A0Holder *)selectionView->m_currentSelection)->addObject(object);
+		(((Rva0018B9A0Holder *)selectionView->m_currentSelection)->*rva0018B9A0AddObjectFn())(object);
 		PlayerMaskType playerMask =
 			(PlayerMaskType)(1 << ((BFMEPlayerIndexView *)this)->m_playerIndex);
 		TheGameLogic->selectObject(object, createNewSelection, playerMask, FALSE);

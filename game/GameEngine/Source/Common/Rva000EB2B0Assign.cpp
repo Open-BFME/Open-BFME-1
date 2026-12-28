@@ -18,11 +18,11 @@ private:
 	void *m_item;
 };
 
-// ILT 0x0001F753 leads to AudioEventRTS::assign at 0x000B2690.
+// ILT 0x0001F753 leads to 0x000B2690, matched as AudioEventRTS::operator= in AudioEventRTSCopyAndLifetime.cpp.
 class AudioEventRTS
 {
 public:
-	AudioEventRTS &assign(const AudioEventRTS &other);
+	AudioEventRTS &operator=(const AudioEventRTS &other);
 
 private:
 	char m_pad[0x70];
@@ -59,8 +59,8 @@ Rva000EB2B0 &Rva000EB2B0::operator=(const Rva000EB2B0 &other)
 	m_18 = other.m_18;
 	m_1C = other.m_1C;
 	m_20 = other.m_20;
-	m_24.assign(other.m_24);
-	m_94.assign(other.m_94);
+	m_24 = other.m_24;
+	m_94 = other.m_94;
 	m_104 = other.m_104;
 	m_108 = other.m_108;
 	m_10C = other.m_10C;
