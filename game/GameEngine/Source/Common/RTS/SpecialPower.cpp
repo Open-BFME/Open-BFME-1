@@ -182,24 +182,26 @@ void forceSpecialPowerTemplateHelpers( std::vector<SpecialPowerTemplate *> &temp
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-/* static */ const FieldParse SpecialPowerTemplate::m_specialPowerFieldParse[] = 
-{
-	
-	{ "ReloadTime",								INI::parseDurationUnsignedInt,		NULL,	offsetof( SpecialPowerTemplate, m_reloadTime ) },
-	{ "RequiredScience",					INI::parseScience,								NULL, offsetof( SpecialPowerTemplate, m_requiredScience ) },
-	{ "InitiateSound",						INI::parseAudioEventRTS,					NULL,	offsetof( SpecialPowerTemplate, m_initiateSound ) },
-	{ "InitiateAtLocationSound",	INI::parseAudioEventRTS,					NULL,	offsetof( SpecialPowerTemplate, m_initiateAtLocationSound ) },
-	{ "PublicTimer",							INI::parseBool,										NULL, offsetof( SpecialPowerTemplate, m_publicTimer ) },
-	{ "Enum",											INI::parseIndexList,							SpecialPowerMaskType::getBitNames(), offsetof( SpecialPowerTemplate, m_type ) },
-	{ "DetectionTime",						INI::parseDurationUnsignedInt,		NULL,	offsetof( SpecialPowerTemplate, m_detectionTime ) },
-	{ "SharedSyncedTimer",				INI::parseBool,										NULL, offsetof( SpecialPowerTemplate, m_sharedNSync ) },
-	{ "ViewObjectDuration",				INI::parseDurationUnsignedInt,		NULL,	offsetof( SpecialPowerTemplate, m_viewObjectDuration ) },
-	{ "ViewObjectRange",					INI::parseReal,										NULL,	offsetof( SpecialPowerTemplate, m_viewObjectRange ) },
-	{ "RadiusCursorRadius",				INI::parseReal,										NULL,	offsetof( SpecialPowerTemplate, m_radiusCursorRadius ) },
-	{ "ShortcutPower",						INI::parseBool,										NULL, offsetof( SpecialPowerTemplate, m_shortcutPower ) },
-	{ "AcademyClassify",					INI::parseIndexList,			TheAcademyClassificationTypeNames, offsetof( SpecialPowerTemplate, m_academyClassificationType ) },
-	{ NULL,	NULL, NULL,	0 }  // keep this last
-
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")();
+extern const char *names1CB730[];
+// 0x012A8FA0, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse SpecialPowerTemplate::m_specialPowerFieldParse[] = {
+	{ "ReloadTime", INI::parseDurationUnsignedInt, NULL, 0x18 },
+	{ "RequiredScience", INI::parseScience, NULL, 0x1c },
+	{ "LightPointCost", (INIFieldParseProc)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x20 },
+	{ "InitiateSound", INI::parseAudioEventRTS, NULL, 0x24 },
+	{ "InitiateAtLocationSound", INI::parseAudioEventRTS, NULL, 0x94 },
+	{ "PublicTimer", INI::parseBool, NULL, 0x114 },
+	{ "Enum", INI::parseIndexList, names1CB730, 0x14 },
+	{ "DetectionTime", INI::parseDurationUnsignedInt, NULL, 0x104 },
+	{ "SharedSyncedTimer", INI::parseBool, NULL, 0x115 },
+	{ "ViewObjectDuration", INI::parseDurationUnsignedInt, NULL, 0x108 },
+	{ "ViewObjectRange", INI::parseReal, NULL, 0x10c },
+	{ "RadiusCursorRadius", INI::parseReal, NULL, 0x110 },
+	{ "PalantirMovie", (INIFieldParseProc)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x118 },
+	{ NULL, NULL, NULL, 0 }
 };
 
 //-------------------------------------------------------------------------------------------------

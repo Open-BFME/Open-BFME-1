@@ -291,15 +291,17 @@ CrateTemplate *CrateSystem::friend_findCrateTemplate(AsciiString name)
 //--------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------
-const FieldParse CrateTemplate::TheCrateTemplateFieldParseTable[] = 
-{
-	{ "CreationChance",		INI::parseReal,													NULL,									offsetof( CrateTemplate, m_creationChance ) },
-	{ "VeterancyLevel",		INI::parseIndexList,										TheVeterancyNames,		offsetof( CrateTemplate, m_veterancyLevel ) },
-	{ "KilledByType",			KindOfMaskType::parseFromINI,												NULL,									offsetof( CrateTemplate, m_killedByTypeKindof) },
-	{ "CrateObject",			CrateTemplate::parseCrateCreationEntry,	NULL,									NULL },
-	{ "KillerScience",		INI::parseScience,											NULL,									offsetof( CrateTemplate, m_killerScience) },
-	{ "OwnedByMaker",			INI::parseBool,													NULL,									offsetof( CrateTemplate, m_isOwnedByMaker) },
-	{ NULL,								NULL,																		NULL,									NULL },		// keep this last!
+extern "C" void __identifier("?parseFromINI@?$BitFlags@$0HE@@@SAXPAVINI@@PAX1PBX@Z")();
+// 0x010EA270, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse CrateTemplate::TheCrateTemplateFieldParseTable[] = {
+	{ "CreationChance", INI::parseReal, NULL, 0x10 },
+	{ "VeterancyLevel", INI::parseIndexList, TheVeterancyNames, 0x14 },
+	{ "KilledByType", (INIFieldParseProc)&__identifier("?parseFromINI@?$BitFlags@$0HE@@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x18 },
+	{ "CrateObject", CrateTemplate::parseCrateCreationEntry, NULL, 0x0 },
+	{ "KillerScience", INI::parseScience, NULL, 0x30 },
+	{ "OwnedByMaker", INI::parseBool, NULL, 0x38 },
+	{ NULL, NULL, NULL, 0 }
 };
 
 CrateTemplate::CrateTemplate()

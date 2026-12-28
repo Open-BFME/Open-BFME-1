@@ -118,37 +118,37 @@ void parseTechPositionsCoord3D( INI* ini, void * instance, void * /*store*/, con
 
 }
 
-const FieldParse MapMetaDataReader::m_mapFieldParseTable[] = 
-{
-
-	{ "isOfficial",							INI::parseBool,			NULL,	offsetof( MapMetaDataReader, m_isOfficial ) },
-	{ "isMultiplayer",					INI::parseBool,			NULL,	offsetof( MapMetaDataReader, m_isMultiplayer ) },
-	{ "extentMin",							INI::parseCoord3D,	NULL, offsetof( MapMetaDataReader, m_extent.lo ) },
-	{ "extentMax",							INI::parseCoord3D,	NULL, offsetof( MapMetaDataReader, m_extent.hi ) },
-	{ "numPlayers",							INI::parseInt,			NULL,	offsetof( MapMetaDataReader, m_numPlayers ) },
-	{ "fileSize",								INI::parseUnsignedInt,	NULL,	offsetof( MapMetaDataReader, m_filesize ) },
-	{ "fileCRC",								INI::parseUnsignedInt,	NULL,	offsetof( MapMetaDataReader, m_CRC ) },
-	{ "timestampLo",						INI::parseInt,			NULL,	offsetof( MapMetaDataReader, m_timestamp.m_lowTimeStamp ) },
-	{ "timestampHi",						INI::parseInt,			NULL,	offsetof( MapMetaDataReader, m_timestamp.m_highTimeStamp ) },
-	{ "displayName",						INI::parseAsciiString,	NULL,	offsetof( MapMetaDataReader, m_asciiDisplayName ) },
-	{ "nameLookupTag",					INI::parseAsciiString,	NULL,	offsetof( MapMetaDataReader, m_asciiNameLookupTag ) },
-
-	{ "supplyPosition",					parseSupplyPositionCoord3D,	NULL, NULL },
-	{ "techPosition",						parseTechPositionsCoord3D,	NULL, NULL },
-
-	{ "Player_1_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) },
-	{ "Player_2_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 1 },
-	{ "Player_3_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 2 },
-	{ "Player_4_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 3 },
-	{ "Player_5_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 4 },
-	{ "Player_6_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 5 },
-	{ "Player_7_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 6 },
-	{ "Player_8_Start",					INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_waypoints ) + sizeof(Coord3D) * 7 },
-
-	{ "InitialCameraPosition",	INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_initialCameraPosition ) },
-
-	{ NULL,					NULL,						NULL,						0 }  // keep this last
-
+extern "C" void __identifier("?parseCoord3DListA@Rva000BF470@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseCoord3DListB@Rva000BF470@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?bfmeGoVHG@@YAXPAVBfmeIniVHG@@PAVBfmeThingVHG@@@Z")();
+// 0x01082F58, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse MapMetaDataReader::m_mapFieldParseTable[] = {
+	{ "isOfficial", INI::parseBool, NULL, 0x28 },
+	{ "isMultiplayer", INI::parseBool, NULL, 0x1c },
+	{ "isScenarioMP", INI::parseBool, NULL, 0x1d },
+	{ "extentMin", INI::parseCoord3D, NULL, 0x0 },
+	{ "extentMax", INI::parseCoord3D, NULL, 0xc },
+	{ "numPlayers", INI::parseInt, NULL, 0x18 },
+	{ "fileSize", INI::parseUnsignedInt, NULL, 0x34 },
+	{ "fileCRC", INI::parseUnsignedInt, NULL, 0x38 },
+	{ "timestampLo", INI::parseInt, NULL, 0x2c },
+	{ "timestampHi", INI::parseInt, NULL, 0x30 },
+	{ "displayName", INI::parseAsciiString, NULL, 0x20 },
+	{ "description", INI::parseAsciiString, NULL, 0x24 },
+	{ "supplyPosition", (INIFieldParseProc)&__identifier("?parseCoord3DListA@Rva000BF470@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "techPosition", (INIFieldParseProc)&__identifier("?parseCoord3DListB@Rva000BF470@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ "Player_1_Start", INI::parseCoord3D, NULL, 0x3c },
+	{ "Player_2_Start", INI::parseCoord3D, NULL, 0x48 },
+	{ "Player_3_Start", INI::parseCoord3D, NULL, 0x54 },
+	{ "Player_4_Start", INI::parseCoord3D, NULL, 0x60 },
+	{ "Player_5_Start", INI::parseCoord3D, NULL, 0x6c },
+	{ "Player_6_Start", INI::parseCoord3D, NULL, 0x78 },
+	{ "Player_7_Start", INI::parseCoord3D, NULL, 0x84 },
+	{ "Player_8_Start", INI::parseCoord3D, NULL, 0x90 },
+	{ "InitialCameraPosition", INI::parseCoord3D, NULL, 0x9c },
+	{ "PlayerPosition", (INIFieldParseProc)&__identifier("?bfmeGoVHG@@YAXPAVBfmeIniVHG@@PAVBfmeThingVHG@@@Z"), NULL, 0x0 },
+	{ NULL, NULL, NULL, 0 }
 };
 
 // ?parseMapCacheDefinition@INI@@ present-unmatched
