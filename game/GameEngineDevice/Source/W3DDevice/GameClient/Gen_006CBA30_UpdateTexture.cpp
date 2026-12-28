@@ -32,22 +32,21 @@ public:
 	char m_padding04[0x10];
 };
 
-class BFMERetailAsciiString
+template <typename T>
+class StringBase
 {
-public:
-	void releaseBuffer(void);
+	friend class UnicodeString;
+private:
+	~StringBase() { releaseBuffer(); }
+	void releaseBuffer();
+	char *m_data;
 };
 
-class UnicodeString
+class UnicodeString : private StringBase<char>
 {
 public:
 	void set(const UnicodeString &other);
-	~UnicodeString(void)
-	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
-	}
-
-	char *m_data;
+	char *&dataPtr() { return m_data; }
 };
 
 class TextureBaseClass { public: void Release_Ref(); };
@@ -94,8 +93,8 @@ private:
 
 void Gen006CBA30Owner::updateTexture(UnicodeString textureName)
 {
-	if (textureName.m_data == 0 ||
-		*(unsigned short *)((char *)textureName.m_data + 4) == 0)
+	if (textureName.dataPtr() == 0 ||
+		*(unsigned short *)((char *)textureName.dataPtr() + 4) == 0)
 	{
 		textureName.set(m_defaultTextureName);
 	}
@@ -103,8 +102,8 @@ void Gen006CBA30Owner::updateTexture(UnicodeString textureName)
 	m_textureName.set(textureName);
 
 	const char *text;
-	if (m_textureName.m_data)
-		text = m_textureName.m_data + 8;
+	if (m_textureName.dataPtr())
+		text = m_textureName.dataPtr() + 8;
 	else
 		text = "";
 

@@ -33,7 +33,7 @@ class PlayerList {
 };
 extern PlayerList *ThePlayerList;
 // 0x012F0958: the player-template name scratch buffer filled by sprintf.
-extern char g_rva012F0958PlayerTemplateName[];
+char g_rva012F0958PlayerTemplateName[256];
 
 // Twelve dwords per slot from +0x1B0; status 0 n/a, 1 graceful, 2 voted out.
 struct PlayerLeaveStatus {
