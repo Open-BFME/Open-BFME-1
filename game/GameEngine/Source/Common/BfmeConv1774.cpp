@@ -81,7 +81,7 @@ public:
 class Rva0035BFB0CallTarget
 {
 public:
-	__forceinline bool invoke(void * a0, void * a1) { union { void (*raw)(); bool (Rva0035BFB0CallTarget::*call)(void *, void *); } u; u.raw = __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z"); return (this->*u.call)(a0, a1); }
+	__declspec(dllimport) __forceinline bool invoke(void * a0, void * a1) { union { void (*raw)(); bool (Rva0035BFB0CallTarget::*call)(void *, void *); } u; u.raw = __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z"); return (this->*u.call)(a0, a1); }
 };
 
 class BfmeOwnCP : public BfmeBaseVE

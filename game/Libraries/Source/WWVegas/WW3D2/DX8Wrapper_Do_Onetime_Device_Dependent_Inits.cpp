@@ -27,7 +27,7 @@ class DX8MeshRendererClass
 public:
 	DX8MeshRendererClass();
 	void Init( void );
-	__forceinline void Rva00944C40Empty()
+	__declspec(dllimport) __forceinline void Rva00944C40Empty()
 	{
 		union { void (*symbol)(); void (DX8MeshRendererClass::*member)(); } call;
 		call.symbol = &__identifier("?m@Gen_00944c40@@QAEXXZ");
