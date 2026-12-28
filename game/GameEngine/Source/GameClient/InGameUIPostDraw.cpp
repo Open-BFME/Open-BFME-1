@@ -195,12 +195,13 @@ class SpecialPowerTemplate : public Overridable
 {
 public:
 	UnsignedByte pad2[0x115 - 8];
-	Bool isSharedNSync() const {
-  const SpecialPowerTemplate *self=this;
-  return ((const SpecialPowerTemplate*)self->friend_getFinalOverride())->m_sharedNSync;
- }
- Bool m_sharedNSync;										///< +0x115
+	Bool m_sharedNSync;										///< +0x115
 };
+
+static __forceinline Bool isSharedNSync(const SpecialPowerTemplate *self)
+{
+	return ((const SpecialPowerTemplate *)self->friend_getFinalOverride())->m_sharedNSync;
+}
 
 class SuperweaponInfo
 {
@@ -236,10 +237,11 @@ struct NamedTimerInfo
 
 struct ScriptCounter { Int m_value; };
 
-class ScriptEngine
+class ScriptEngine;
+class Open2Lookup344B20
 {
 public:
-	ScriptCounter *getCounter(AsciiString name);
+	bool *findFlag(AsciiString name);
 };
 
 class GlobalLanguageData
@@ -461,7 +463,7 @@ void InGameUI::postDraw()
 
 						startY = (Int)(info->m_nameDisplayString->getFont()->height + (Real)startY);
 
-						if (info->m_powerTemplate->isSharedNSync())
+						if (isSharedNSync(info->m_powerTemplate))
 							break;
 					}
 				}
@@ -482,7 +484,7 @@ void InGameUI::postDraw()
 			{
 				UnicodeString line;
 				Int framesLeft = 0;
-				ScriptCounter *counter = TheScriptEngine->getCounter(timerName);
+				ScriptCounter *counter = (ScriptCounter *)((Open2Lookup344B20 *)TheScriptEngine)->findFlag(timerName);
 				if (counter)
 					framesLeft = counter->m_value;
 				UnsignedInt readyFrame = TheBfmeGameLogic->getFrame();

@@ -68,7 +68,7 @@ public:
 class Object
 {
 public:
-	class SupplyWarehouseDockUpdate *findUpdateModule(Int key);
+	class Module *findModule(NameKeyType key) const;
 	const ThingTemplate *resolveTemplate() const
 	{
 		const ThingTemplate *d = m_template;
@@ -216,6 +216,7 @@ public:
 	Bool m_match;
 protected:
 	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 };
 
 class PartitionFilterOnMap : public PartitionFilter
@@ -299,7 +300,7 @@ Object *AIPlayer::findSupplyCenter(Int minimumCash)
 			if (!(candidateObject->resolveTemplate()->m_kindD0 & 0x200000u)) continue;
 			static const NameKeyType key_warehouseUpdate =
 				TheNameKeyGenerator->nameToKey("SupplyWarehouseDockUpdate");
-			SupplyWarehouseDockUpdate *warehouseModule = candidateObject->findUpdateModule(key_warehouseUpdate);
+			SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate *)candidateObject->findModule(key_warehouseUpdate);
 			if (warehouseModule) {
 				Int availableCash = warehouseModule->getBoxesStored() * TheWritableGlobalData->m_baseValuePerSupplyBox;
 				if (availableCash < minimumCash) continue;

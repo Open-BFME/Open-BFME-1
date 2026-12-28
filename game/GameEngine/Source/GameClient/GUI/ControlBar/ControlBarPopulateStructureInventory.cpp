@@ -23,16 +23,17 @@ class GameWindow
 public:
 	int winHide(bool hide) throw();
 	int winEnable(bool enable);
-	__forceinline void winSetStatus(unsigned int status)
-	{
-		union { void (*symbol)(); void (GameWindow::*member)(unsigned int); } call;
-		call.symbol = &__identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z");
-		(this->*call.member)(status);
-	}
 	unsigned int winClearStatus(unsigned int status) throw();
 	unsigned int winGetStatus() throw();
 	int winSetEnabledImage(int index, const Image *image) throw();
 };
+
+static __forceinline void winSetStatusHelper(GameWindow *w, unsigned int status)
+{
+	union { void (*symbol)(); void (GameWindow::*member)(unsigned int); } call;
+	call.symbol = &__identifier("?_bfme_winSetStatus@GameWindow@@QAEII@Z");
+	(w->*call.member)(status);
+}
 
 void GadgetButtonDrawOverlayImage(GameWindow *g, const Image *image);
 
@@ -131,14 +132,14 @@ public:
 extern "C" void __identifier("?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 class Rva004A4090
 {
-public:
-	__forceinline void call(unsigned int count)
-	{
-		union { void (*symbol)(); void (Rva004A4090::*member)(unsigned int); } call;
-		call.symbol = &__identifier("?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z");
-		(this->*call.member)(count);
-	}
 };
+
+static __forceinline void reserveWindowVector(void *vec, unsigned int count)
+{
+	union { void (*symbol)(); void (Rva004A4090::*member)(unsigned int); } call;
+	call.symbol = &__identifier("?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z");
+	(((Rva004A4090 *)vec)->*call.member)(count);
+}
 
 class PlayerList
 {
@@ -214,7 +215,7 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 	bool overlay = TheControlBar->getInventoryMode() == 1;
 	const Image *buttonImage = building->getTemplate()->getSelectedPortraitImage();
 	std::vector<GameWindow *> windows;
-	((Rva004A4090 *)&windows)->call(MAX_STRUCTURE_INVENTORY_BUTTONS);
+	reserveWindowVector(&windows, MAX_STRUCTURE_INVENTORY_BUTTONS);
 	unsigned char ally = ThePlayerList->isLocalAlliedWith(building);
 	bool disableUnavailable = !((Rva004A8F10Gate *)ThePlayerList)->isSet();
 
@@ -225,13 +226,13 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 		m_commandWindows[i]->winHide(false);
 		if (overlay && ally)
 		{
-			m_commandWindows[i]->winSetStatus(0x4000000);
+			winSetStatusHelper(m_commandWindows[i], 0x4000000);
 			windows.push_back(m_commandWindows[i]);
 		}
 		else
 			m_commandWindows[i]->winClearStatus(0x4000000);
 		m_commandWindows[i]->winEnable(false);
-		m_commandWindows[i]->winSetStatus(0x1000000);
+		winSetStatusHelper(m_commandWindows[i], 0x1000000);
 		m_commandWindows[i]->winClearStatus(0x400000);
 		m_commandWindows[i]->winClearStatus(0x80000000);
 		setControlCommand(m_commandWindows[i], exitCommand);
@@ -241,7 +242,7 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 		if (disableUnavailable && (m_commandWindows[i]->winGetStatus() & 8))
 		{
 			m_commandWindows[i]->winEnable(false);
-			m_commandWindows[i]->winSetStatus(0x40000000);
+			winSetStatusHelper(m_commandWindows[i], 0x40000000);
 		}
 	}
 	for (i = containMax; i < MAX_STRUCTURE_INVENTORY_BUTTONS; ++i)
@@ -253,12 +254,12 @@ void ControlBar::populateStructureInventory(Object *building, bool contested)
 	m_commandWindows[EVACUATE_ID]->winHide(false);
 	if (overlay && ally)
 	{
-		m_commandWindows[EVACUATE_ID]->winSetStatus(0x4000000);
+		winSetStatusHelper(m_commandWindows[EVACUATE_ID], 0x4000000);
 		windows.push_back(m_commandWindows[EVACUATE_ID]);
 		if (disableUnavailable && (m_commandWindows[EVACUATE_ID]->winGetStatus() & 8))
 		{
 			m_commandWindows[EVACUATE_ID]->winEnable(false);
-			m_commandWindows[EVACUATE_ID]->winSetStatus(0x40000000);
+			winSetStatusHelper(m_commandWindows[EVACUATE_ID], 0x40000000);
 		}
 	}
 	else

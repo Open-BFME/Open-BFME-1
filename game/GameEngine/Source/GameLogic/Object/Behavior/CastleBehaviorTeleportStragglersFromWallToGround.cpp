@@ -83,6 +83,9 @@ struct WideResultData
 	Int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { std::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	WideResultData *value;
@@ -91,7 +94,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--value->references == 0)
-			delete value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(value);
 	}
 	Object *next()
 	{
@@ -207,7 +210,7 @@ public:
 
 	Int getLayer() const;
 	Relationship getRelationship(const Object *that) const;
-	Coord3D getPlanarDirectionTo(const Object *that) const;
+	Coord3D bfmeGo941G(const Object *that) const;
 	Object *bfmeResolveMeleeTarget(Int flag);
 	void *unidentified_001BFE20() const;
 
@@ -293,7 +296,7 @@ void CastleBehavior::teleportStragglersFromWallToGround(Bool onlyWallLayers)
 				continue;
 
 			Object *owner = m_object;
-			Real distance = length(owner->getPlanarDirectionTo(wall));
+			Real distance = length(owner->bfmeGo941G(wall));
 			if (object->getRelationship(wall) == ENEMIES)
 			{
 				options.minRadius = distance * 1.3;
