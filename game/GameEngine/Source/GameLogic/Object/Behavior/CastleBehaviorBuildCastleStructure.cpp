@@ -139,12 +139,14 @@ private:
 	BitFlags<218> m_kindOf;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingFactory.h
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
+
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingFactory.h
+class ThingFactory;
 
 extern ThingFactory *TheThingFactory;
 
@@ -314,7 +316,7 @@ Object *CastleBehavior::buildCastleStructure(BuildListInfo &record, Bool instant
 	AsciiString name = record.getTemplateName();
 	if (isStringEmpty(name))
 		return created;
-	const ThingTemplate *type = TheThingFactory->findTemplate(name);
+	const ThingTemplate *type = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(name);
 	if (!type)
 		return created;
 	if (type->isKindOf(KINDOF_99))

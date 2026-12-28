@@ -85,10 +85,15 @@ private:
 	UnsignedInt m_frame;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject(const ThingTemplate *tmplate, Team *team,
 		const ObjectStatusMaskType &statusBits = ObjectStatusMaskType(),
 		UnsignedInt flags = 0);
@@ -163,7 +168,7 @@ private:
 void Made001E5940::rva002DB5E0(Rva002DB5E0Info *info, const Coord3D *pos)
 {
 	const AsciiString &name = TheGlobalData->m_name14;
-	const ThingTemplate *tmpl = TheThingFactory->findTemplate(name);
+	const ThingTemplate *tmpl = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(name);
 	if (tmpl == 0)
 		return;
 

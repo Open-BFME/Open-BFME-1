@@ -31,11 +31,13 @@ public:
 	Player *getControllingPlayer() const;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
+
+class ThingFactory;
 
 extern ThingFactory *TheThingFactory;
 
@@ -115,7 +117,7 @@ Object *SpawnBehavior::reclaimOrphanSpawn()
 	{
 		if (prevName.StringBase<char>::compare(*tempName))
 			continue;
-		orphanData.m_matchTemplate = TheThingFactory->findTemplate(*tempName);
+		orphanData.m_matchTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(*tempName);
 		orphanData.m_source = getObject();
 		orphanData.m_closest = 0;
 		orphanData.m_closestDistSq = BIG_DISTANCE;

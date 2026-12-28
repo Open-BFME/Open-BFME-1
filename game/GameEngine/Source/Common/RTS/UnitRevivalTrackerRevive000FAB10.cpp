@@ -83,10 +83,15 @@ public:
 	UnsignedInt m_flagsDC;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate( const AsciiString &name );
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject( const ThingTemplate *tmpl, Team *team,
 		const BitFlags<86> &status = BitFlags<86>(), UnsignedInt flags = 0 );
 };
@@ -195,7 +200,7 @@ Object *Rva000FAB10Tracker::revive000FAB10( Int key, const Coord3D *position )
 		if( it->m_key != key )
 			continue;
 
-		const ThingTemplate *tmpl = TheThingFactory->findTemplate( it->m_templateName );
+		const ThingTemplate *tmpl = reinterpret_cast<BfmeThingFactory *>( TheThingFactory )->findTemplate( it->m_templateName );
 		if( tmpl == 0 )
 			break;
 

@@ -116,10 +116,15 @@ protected:
 	Module *findModule(NameKeyType key) const;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject(const ThingTemplate *tmplate, Team *team, const BitFlags<86> &statusBits, unsigned int flags);
 };
 extern ThingFactory *TheThingFactory;
@@ -158,7 +163,7 @@ void SpecialPowerModule::createViewObject(const Coord3D *location)
 	if (objectName.StringBase<char>::isEmpty())
 		return;
 
-	const ThingTemplate *viewObjectTemplate = TheThingFactory->findTemplate(objectName);
+	const ThingTemplate *viewObjectTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(objectName);
 	if (viewObjectTemplate == 0)
 		return;
 

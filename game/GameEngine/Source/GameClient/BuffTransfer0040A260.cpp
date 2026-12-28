@@ -28,7 +28,8 @@ class ThingTemplate;
 // TU-local view of the 0x012EF1D8 template singleton. findTemplate is a real
 // ThingFactory member, so the view keeps the class name (callee mangling) and
 // the global takes the canonical spelling.
-class ThingFactory { public: const ThingTemplate *findTemplate(const AsciiString&); };
+class BfmeThingFactory { public: const ThingTemplate *findTemplate(const AsciiString&); };
+class ThingFactory;
 extern ThingFactory *TheThingFactory;
 struct BuffLogic { Snapshot0040A260 *addBuff(const ThingTemplate*,void*); };
 // Retail 0x012EF4F0 is defined once as ?g_012EF4F0@@3PAVManager012EF4F0@@A
@@ -59,7 +60,7 @@ void BuffTransfer0040A260::transfer(Xfer *xfer) {
  if(xfer->IsLoading()) {
   if(hasTemplate) {
    *xfer == name;
-   field1c=TheThingFactory->findTemplate(name);
+   field1c=reinterpret_cast<BfmeThingFactory*>(TheThingFactory)->findTemplate(name);
    if(!field1c) THROW_XFER_0040A260(4,0);
   } else field1c=0;
  } else if(hasTemplate) {

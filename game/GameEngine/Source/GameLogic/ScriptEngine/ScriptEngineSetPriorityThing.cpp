@@ -82,11 +82,13 @@ public:
 
 class ThingTemplate;
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
+
+class ThingFactory;
 
 extern ThingFactory *TheThingFactory;
 
@@ -139,7 +141,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 	ObjectTypes *types = TheScriptEngine->getObjectTypes(typeArgument);
 	if (!types)
 	{
-		const ThingTemplate *thingTemplate = TheThingFactory->findTemplate(typeArgument);
+		const ThingTemplate *thingTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(typeArgument);
 		if (!thingTemplate)
 		{
 			{
@@ -166,7 +168,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 		for (Int typeIndex = 0; typeIndex < types->getListSize(); typeIndex++)
 		{
 			AsciiString thisTypeName = types->getNthInList(typeIndex);
-			const ThingTemplate *thisType = TheThingFactory->findTemplate(thisTypeName);
+			const ThingTemplate *thisType = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(thisTypeName);
 			if (!thisType)
 			{
 				{

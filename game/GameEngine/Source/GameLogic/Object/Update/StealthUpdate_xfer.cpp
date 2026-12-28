@@ -77,11 +77,13 @@ public:
 	}
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
+
+class ThingFactory;
 
 extern ThingFactory *TheThingFactory;
 
@@ -168,7 +170,7 @@ void StealthUpdate::xfer(Xfer *xfer)
 		m_disguiseAsTemplate = 0;
 		if (!name.isEmpty())
 		{
-			m_disguiseAsTemplate = TheThingFactory->findTemplate(name);
+			m_disguiseAsTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(name);
 			if (m_disguiseAsTemplate == 0)
 			{
 				Rva002AC200ErrorStorage error;

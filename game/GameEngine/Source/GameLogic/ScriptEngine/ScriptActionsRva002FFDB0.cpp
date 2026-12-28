@@ -110,11 +110,13 @@ public:
 	const UpgradeTemplate *findUpgrade(const AsciiString &name) const;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
+
+class ThingFactory;
 
 class Overridable
 {
@@ -318,7 +320,7 @@ void ScriptActions::doUpgradeNearestWallRva002FFDB0(ScriptActionParameter *baseN
 	ObjectTypes *types = TheScriptEngine->getObjectTypes(typeName->getString());
 	if (!types)
 	{
-		wanted = TheThingFactory->findTemplate(typeName->getString());
+		wanted = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(typeName->getString());
 		if (!wanted)
 			return;
 	}
@@ -344,7 +346,7 @@ void ScriptActions::doUpgradeNearestWallRva002FFDB0(ScriptActionParameter *baseN
 			matched = false;
 			for (UnsignedInt i = 0; i < types->getListSize(); ++i)
 			{
-				const ThingTemplate *candidate = TheThingFactory->findTemplate(types->getNthInList(i));
+				const ThingTemplate *candidate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(types->getNthInList(i));
 				if (candidate && candidate->isEquivalentTo(tmpl))
 				{
 					matched = true;

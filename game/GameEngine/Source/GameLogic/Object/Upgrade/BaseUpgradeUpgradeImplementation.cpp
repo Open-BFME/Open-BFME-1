@@ -189,10 +189,15 @@ public:
 	void setPosition(const Coord3D *position);
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject(const ThingTemplate *thingTemplate, Team *team,
 		const ObjectStatusMaskType &status, UnsignedInt unknown);
 };
@@ -268,7 +273,7 @@ void BaseUpgrade::upgradeImplementation()
 	if (drawable == 0)
 		return;
 
-	const ThingTemplate *thingTemplate = TheThingFactory->findTemplate(
+	const ThingTemplate *thingTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(
 		moduleData->m_buildingTemplateName);
 	if (thingTemplate == 0)
 		return;

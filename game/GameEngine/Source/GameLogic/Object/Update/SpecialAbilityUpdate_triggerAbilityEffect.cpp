@@ -262,10 +262,15 @@ class Rva001AA5B0Receiver
 class TerrainLogic;
 extern TerrainLogic *TheTerrainLogic;
 
-class ThingFactory
+class BfmeThingFactory
 {
   public:
     const ThingTemplate *findTemplate(const AsciiString &);
+};
+
+class ThingFactory
+{
+  public:
     Object *newObject(const ThingTemplate *, Team *, const BitFlags<86> &, unsigned);
 };
 extern ThingFactory *TheThingFactory;
@@ -693,7 +698,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
                 if (!body->getGrabObject().StringBase<char>::isEmpty())
                 {
                     const ThingTemplate *thing =
-                        TheThingFactory->findTemplate(target->m_body->getGrabObject());
+                        reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(target->m_body->getGrabObject());
                     Object *created = TheThingFactory->newObject(thing, 0, BitFlags<86>(), 0);
                     if (created)
                     {

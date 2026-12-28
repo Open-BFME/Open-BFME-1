@@ -111,10 +111,15 @@ public:
 	AsciiString m_parachuteName;
 };
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject(const ThingTemplate *thingTemplate, Team *team,
 		const ObjectStatusMaskType &statusBits, UnsignedInt extra);
 };
@@ -333,7 +338,7 @@ UpdateSleepTime HijackerUpdate::update(void)
 
 			if (m_wasTargetAirborne)
 			{
-				const ThingTemplate *putInContainerTmpl = TheThingFactory->findTemplate(
+				const ThingTemplate *putInContainerTmpl = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(
 					getModuleData()->m_parachuteName);
 				if (putInContainerTmpl)
 				{

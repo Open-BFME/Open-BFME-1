@@ -45,10 +45,15 @@ private:
 typedef BitFlags<86> ObjectStatusMaskType;
 typedef char ObjectStatusMask0020CE30Size[sizeof(ObjectStatusMaskType) == 12 ? 1 : -1];
 
-class ThingFactory
+class BfmeThingFactory
 {
 public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
+class ThingFactory
+{
+public:
 	Object *newObject(const ThingTemplate *thing, Team *team,
 		const ObjectStatusMaskType &status, UnsignedInt extra);
 };
@@ -205,7 +210,7 @@ UpdateSleepTime SpawnTownsmenBehavior::update()
 
 	if (data->m_townsmanCount - living > 0)
 	{
-		const ThingTemplate *tmpl = TheThingFactory->findTemplate(data->m_townsmanTemplateName);
+		const ThingTemplate *tmpl = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(data->m_townsmanTemplateName);
 		if (tmpl != 0)
 		{
 			ObjectStatusMaskType status;

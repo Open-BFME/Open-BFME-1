@@ -105,12 +105,17 @@ public:
 	BehaviorModule **m_behaviors;
 };
 
+class BfmeThingFactory
+{
+public:
+	const ThingTemplate *findTemplate(const AsciiString &name);
+};
+
 class ThingFactory
 {
 public:
 	Object *newObject(const ThingTemplate *thingTemplate, Team *team,
 		const ObjectStatusMaskType &statusBits, UnsignedInt extra);
-	const ThingTemplate *findTemplate(const AsciiString &name);
 };
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -137,7 +142,7 @@ Object *ThingFactory::newObject(const ThingTemplate *thingTemplate, Team *team,
 		int variationIndex = GetGameLogicRandomValue(0, buildVariations.size() - 1,
 			"F:\\bfme\\Code\\gameengine\\Source\\Common\\Thing\\ThingFactory.cpp",
 			0x184);
-		const ThingTemplate *variationTemplate = findTemplate(buildVariations[variationIndex]);
+		const ThingTemplate *variationTemplate = reinterpret_cast<BfmeThingFactory *>(this)->findTemplate(buildVariations[variationIndex]);
 		if (variationTemplate != 0)
 			thingTemplate = variationTemplate;
 	}

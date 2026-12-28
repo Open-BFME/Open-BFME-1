@@ -321,10 +321,14 @@ public:
 private:
     unsigned int m_bits[(N + 31) / 32];
 };
-class ThingFactory
+class BfmeThingFactory
 {
 public:
     const ThingTemplate *findTemplate(const AsciiString &name);
+};
+class ThingFactory
+{
+public:
     Object *newObject(const ThingTemplate *tmplate, Team *team, const BitFlags<0x56> &flags = BitFlags<0x56>(), unsigned int id = 0);
 };
 extern ThingFactory *TheThingFactory;
@@ -444,7 +448,7 @@ void ScriptActions::doCreateReinforcements(const AsciiString &team, const AsciiS
     Object *transport = 0;
     if (!isEmptyString(pInfo->m_transportUnitType))
     {
-        transportTemplate = TheThingFactory->findTemplate(pInfo->m_transportUnitType);
+        transportTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(pInfo->m_transportUnitType);
         if (transportTemplate)
         {
             BitFlags<0x56> mask;
@@ -462,7 +466,7 @@ void ScriptActions::doCreateReinforcements(const AsciiString &team, const AsciiS
     int i, j;
     for (i = 0; i < pInfo->m_numUnitsInfo; i++)
     {
-        const ThingTemplate *unitTemplate = TheThingFactory->findTemplate(pInfo->m_unitsInfo[i].unitThingName);
+        const ThingTemplate *unitTemplate = reinterpret_cast<BfmeThingFactory *>(TheThingFactory)->findTemplate(pInfo->m_unitsInfo[i].unitThingName);
         Coord3D pos = origin;
         if (unitTemplate && theTeam)
         {
