@@ -90,7 +90,7 @@ typedef char PeerRequestSizeCheck[ sizeof( PeerRequest ) == 0x194 ? 1 : -1 ];
 class GameSpyPeerMessageQueueInterface
 {
 public:
-	virtual ~GameSpyPeerMessageQueueInterface() {}
+	virtual ~GameSpyPeerMessageQueueInterface();
 	virtual void startThread() = 0;
 	virtual void endThread() = 0;
 	virtual Int isThreadRunning() = 0;
