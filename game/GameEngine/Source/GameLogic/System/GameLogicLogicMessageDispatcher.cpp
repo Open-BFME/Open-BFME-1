@@ -32,7 +32,19 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
+// BFME's sound events take (name, int), retail 0x000B2CC0. Zero Hour's header does not
+// declare that constructor, so add it to the class ahead of generateFilename.
+// PreRTS.h already includes that header, so this has to come first.
+#define generateFilename bfmeUnusedBeforeGenerateFilename( void ); \
+	AudioEventRTS( const AsciiString& eventName, int extra ); \
+	void generateFilename
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Common/AudioEventRTS.h"
+#undef generateFilename
+
+// Retail releases the four sound names below by calling StringBase<char>::releaseBuffer
+// (0x00887940) in place, where the out-of-line destructor would call 0x0005EE90.
+inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
 #include "Common/CRCDebug.h"
 #include "Common/GameAudio.h"
@@ -1160,7 +1172,7 @@ dozerConstruct: {
     const Coord3D *src=&msg->getArgument(1)->location; Coord3D dispatchPosition; dispatchPosition.x=src->x; dispatchPosition.y=src->y; dispatchPosition.z=src->z;
     float angle=msg->getArgument(2)->real;
     ((VDispatch5<0x24,void,const void*,const void*,const void*,float,const void*>*)(TheBuildAssistant))->invoke(object,what,&dispatchPosition,angle,owner);
-    static AudioEventRTS placeBuilding(AsciiString("PlaceBuilding"),(ObjectID)0);
+    static AudioEventRTS placeBuilding(AsciiString("PlaceBuilding"),0);
     placeBuilding.setObjectID((ObjectID)FIELD(unsigned,(object),0x74));
     ((VDispatch1<0x44,void,const void*>*)(TheAudio))->invoke(&placeBuilding);
     break;
@@ -1195,7 +1207,7 @@ case 0x443:
 					if (thisPlayer == PL->getLocal())
 					{
 						((Rva397540Message<0x34>*)TheInGameUI)->invoke( ((VDispatch2<0x28,UnicodeString,const char*,bool*>*)TheGameText)->invoke("GUI:TooManyBeacons",0) );
-						static AudioEventRTS aSound("BeaconPlacementFailed",(ObjectID)0);
+						static AudioEventRTS aSound("BeaconPlacementFailed",0);
 						aSound.setPosition(&dispatchPosition);
 						aSound.setPlayerIndex(PV(thisPlayer)->getIndex());
 						((VDispatch1<0x44,unsigned,const AudioEventRTS*>*)(TheAudio))->invoke((const AudioEventRTS*)&aSound);
@@ -1211,7 +1223,7 @@ Object *object=CALLS(TheThingFactory)->rva00138520(thing,PV(thisPlayer)->getTeam
 					UnicodeString s;
 					s.format(((VDispatch2<0x28,UnicodeString,const char*,bool*>*)TheGameText)->invoke("GUI:BeaconPlaced",0), dispatchUnicodeText(thisPlayer->getPlayerDisplayName()));
 					((Rva397540Message<0x40>*)TheInGameUI)->invoke(s);
-					static AudioEventRTS aSound("Gui_BeaconPlaced",(ObjectID)0);
+					static AudioEventRTS aSound("Gui_BeaconPlaced",0);
 					aSound.setPlayerIndex(PV(thisPlayer)->getIndex());
 					aSound.setPosition(&dispatchPosition);
 					((VDispatch1<0x44,unsigned,const AudioEventRTS*>*)(TheAudio))->invoke((const AudioEventRTS*)&aSound);
@@ -1243,7 +1255,7 @@ Object *object=CALLS(TheThingFactory)->rva00138520(thing,PV(thisPlayer)->getTeam
 			else
 			{
 				((Rva397540Message<0x34>*)TheInGameUI)->invoke( ((VDispatch2<0x28,UnicodeString,const char*,bool*>*)TheGameText)->invoke("GUI:BeaconPlacementFailed",0) );
-				static AudioEventRTS aSound("BeaconPlacementFailed",(ObjectID)0);
+				static AudioEventRTS aSound("BeaconPlacementFailed",0);
 				aSound.setPosition(&dispatchPosition);
 				aSound.setPlayerIndex(PV(thisPlayer)->getIndex());
 				((VDispatch1<0x44,unsigned,const AudioEventRTS*>*)(TheAudio))->invoke((const AudioEventRTS*)&aSound);
