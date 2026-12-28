@@ -8,6 +8,12 @@ struct BfmeFl1065
 	float m_bfme04;
 };
 
+class BfmeLevelAN
+{
+public:
+	char *bfmeBuildAN(unsigned int a, int b, int c, int d, int e, int f, int g, int h);
+};
+
 class BfmeR1065
 {
 public:
@@ -23,7 +29,6 @@ public:
 	virtual void bfmeSlot1065R_9(void);
 	virtual void bfmeSlot1065R_10(void);
 	virtual BfmeFl1065 * bfmeSlot1065R_11(void);
-	void bfmeRun1065(BfmeX1065 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
 };
 
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as
@@ -58,8 +63,8 @@ public:
 void BfmeH1065::bfmeGo1065B(int a, int b)
 {
 	sprintf((char *)&a, g_bfmeFmtD1065, a + 1);
-	((BfmeR1065 *)g_rva012F19E8WindowManager)->bfmeRun1065(bfmeConv1065(this), g_bfmeFmtF1065, 2, (char *)&a,
-		g_bfmeTbl1065[b], 0, 0, 0);
+	((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN((unsigned int)bfmeConv1065(this), (int)g_bfmeFmtF1065, 2, (int)&a,
+		(int)g_bfmeTbl1065[b], 0, 0, 0);
 }
 
 extern "C" __declspec(dllimport) int __cdecl _snprintf(char *b, unsigned int n, char *f, double d);
@@ -69,5 +74,5 @@ void bfmeGo1065C(int a)
 	char buf[0x10];
 
 	_snprintf(buf, 0x10, "%g", a * ((BfmeR1065 *)g_rva012F19E8WindowManager)->bfmeSlot1065R_11()->m_bfme04);
-	((BfmeR1065 *)g_rva012F19E8WindowManager)->bfmeRun1065((BfmeX1065 *)g_aptPalantirWindow, "ShowHelpBox", 1, buf, 0, 0, 0, 0);
+	((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN((unsigned int)g_aptPalantirWindow, (int)"ShowHelpBox", 1, (int)buf, 0, 0, 0, 0);
 }

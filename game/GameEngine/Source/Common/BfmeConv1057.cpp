@@ -69,10 +69,16 @@ void BfmeA1057::bfmeGo1057A(int a)
 	m_bfme308 = theGameClientView()->bfmeNow1057();
 }
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeLog1057
 {
 public:
-	void bfmeLog1057(int a, char *f, int n, char *t, int p, int q, int r, int s);
+	__forceinline void bfmeLog1057(int a, char *f, int n, char *t, int p, int q, int r, int s)
+	{
+		union { void (*symbol)(); void (BfmeLog1057::*member)(int, char *, int, char *, int, int, int, int); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, f, n, t, p, q, r, s);
+	}
 };
 
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as

@@ -57,10 +57,16 @@ public:
 class LANAPI;
 extern LANAPI *TheLAN;
 
+extern "C" void __identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ")() throw(...);
 class BfmeT1070
 {
 public:
-	void bfmeTail1070(void);
+	__forceinline void bfmeTail1070(void)
+	{
+		union { void (*symbol)(); void (BfmeT1070::*member)(void); } call;
+		call.symbol = &__identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class GameEngine;
