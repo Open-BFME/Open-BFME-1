@@ -270,3 +270,11 @@ archive section includes it and so do the 12-byte rows. Retail calls the import 
 | 0x00A29B5F | 12 | cimage.obj | 67 | `?d3dx_png_write_error_fn@D3DXTex@@YAXPAUpng_struct_def@D3DX@@PBD@Z` |
 | 0x00A62C09 | 12 | pngerror.obj | 5 | `?png_default_error@D3DX@@YGXPAUpng_struct_def@1@PBD@Z` |
 | 0x00A62C15 | 3 | pngerror.obj | 7 | `?png_default_warning@D3DX@@YGXPAUpng_struct_def@1@PBD@Z` |
+
+## Not landed: CBufferA16 constructor
+
+0x00A571C7 (14 bytes) is `cbuffer.obj` section 47, `??0CBufferA16@D3DXCore@@QAE@XZ`. The
+bank reproduces it, but only with `??0CBuffer@D3DXCore@@QAE@XZ` (0x00A57151) defined out of
+line in the same unit: the body keeps `this` in ECX across that call. Spelled inline the base
+constructor gives 18 bytes. The out-of-line form is a second strong definition beside
+`d3dx9.lib`, so the body is banked instead.
