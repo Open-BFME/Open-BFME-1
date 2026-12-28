@@ -26670,5 +26670,15 @@
   "after_sha256": "31bc7764feb09f4d7ed330b6c8ddd7814c9387c4777fe7144dbdd29503a51246",
   "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
   "reason": "Retail's SimpleObjectIterator (constructor 0x001DDF90, destructor 0x001DDFD0) starts with vtable 0x0109FB9C. This payload has no vtable: a vector at +0x00 and a count at +0x10, destroyed by 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "TextureHandle",
+  "new_name": "BfmeHandleCX",
+  "before_sha256": "02a209fa04b1c6aee659f21601e074f98a6d181c151befec3b0655b3134153b5",
+  "after_sha256": "de49cd214b50734c430424096c24f575dc1ade813a297dffe5f01437a12802a4",
+  "evidence": "targets/game/reverse/identity_evidence/006d3480-terrain-draw-handles.md",
+  "reason": "False pairing: TextureHandle is not removed, it gains a base. The two conditional handles retail destroys in unwind states 14 and 15 of 0x006D3480 go to 0x0005CC00, whose matched row is ??1BfmeHandleCX@@QAE@XZ; the ILT oracle contradicts ??1TextureHandle@@QAE@XZ there."
  }
 ]

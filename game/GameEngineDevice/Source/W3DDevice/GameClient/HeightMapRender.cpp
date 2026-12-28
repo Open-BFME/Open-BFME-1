@@ -34,20 +34,32 @@ public:
 	unsigned short m_bfmeRefCount;
 };
 
-class TextureHandle
+// The base handle, whose destructor is the matched body at 0x0005CC00. The two
+// conditional handles drawRoads is given are temporaries of this type: retail's
+// unwind states 14 and 15 call that destructor.
+class BfmeHandleCX
 {
 public:
-	TextureHandle(int = 0) : m_p(0) {}
-	TextureHandle(const TextureHandle &other) : m_p(other.m_p)
+	BfmeHandleCX(int = 0) : m_p(0) {}
+	BfmeHandleCX(const BfmeHandleCX &other) : m_p(other.m_p)
 	{
 		if (m_p)
 			++m_p->m_bfmeRefCount;
 	}
-	~TextureHandle()
+	~BfmeHandleCX()
 	{
 		if (m_p)
 			m_p->Release_Ref();
 	}
+
+	BFMETextureRelease *m_p;
+};
+
+class TextureHandle : public BfmeHandleCX
+{
+public:
+	TextureHandle(int = 0) {}
+	TextureHandle(const TextureHandle &other) : BfmeHandleCX(other) {}
 	TextureHandle &operator=(const TextureHandle &other)
 	{
 		if (other.m_p)
@@ -58,8 +70,6 @@ public:
 		return *this;
 	}
 	operator TextureBaseClass *&() const { return *(TextureBaseClass **)&m_p; }
-
-	BFMETextureRelease *m_p;
 };
 
 extern TextureHandle g_bfmeTableDU[8];
@@ -485,8 +495,10 @@ void HeightMapRenderObjClass::rva006D3480(RenderInfoClass &rinfo)
 				Rva006D3480Iterator lights;
 				lights.first(scene->getDynamicLights());
 				if (m_roadBuffer)
-					m_roadBuffer->drawRoads(&rinfo.Camera, doCloud ? field_3058 : 0,
-						TheWritableGlobalData->field44 ? field_305c : 0, field_3008,
+					m_roadBuffer->drawRoads(&rinfo.Camera,
+						(const TextureHandle &)(doCloud ? (const BfmeHandleCX &)field_3058 : 0),
+						(const TextureHandle &)(TheWritableGlobalData->field44 ?
+							(const BfmeHandleCX &)field_305c : 0), field_3008,
 						xMin - m_map->field10, xMax - m_map->field10, yMin - m_map->field10,
 						yMax - m_map->field10, (RefMultiListIterator<RenderObjClass> *)&lights);
 			}
