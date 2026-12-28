@@ -5,6 +5,7 @@
 // tail-calls the matched W3DModelDraw destructor.
 
 #include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )() throw( ... );
 extern "C" void __identifier("?Rva00758D80@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva0077DBD0NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?advanceRecord@Rva0076BE90Cursor@@QAEXXZ")() throw(...);
@@ -237,6 +238,7 @@ class W3DSupplyDraw : public W3DModelDraw, public W3DModelDrawInterface
 protected:
 	virtual ~W3DSupplyDraw();
 public:
+	BFME_TABLE_SLOT( w3dModelDrawInterfaceAnchor, W3DModelDrawInterface, "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot01, W3DModelDrawInterface, "?clientOnly_getRenderObjBoundBox@W3DModelDraw@@UBE_NPAVOBBoxClass@@@Z" )
 	BFME_TABLE_SLOT( tableSlot02, W3DModelDrawInterface, "?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot03, W3DModelDrawInterface, "?getPristineBonePositionsForConditionState@W3DModelDraw@@UBEHABV?$BitFlags@$0HF@@@PBDHPAUCoord3D@@PAVMatrix3D@@HPAH@Z" )

@@ -16,6 +16,71 @@
 #include <stddef.h>
 #include <string.h>
 #include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1058E@BfmeE1058@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva007739E0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getModuleNameKey@W3DScriptedModelDraw@@UBE?AW4NameKeyType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113b40@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?onDrawableBoundToObject@W3DScriptedModelDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?go@Rva0076EFE0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?b_00113b70@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?method@Rva0077B3F0@@QAEXPBVMatrix3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeSetOn@Gen_0075B930@@QAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?reset@Rva0075B910Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?allocateShadows@W3DModelDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?update@Rva007647D0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setHidden@W3DModelDraw@@QAEXE@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0075B900ByteField@@QBEEXZ" )() throw( ... );
+extern "C" void __identifier( "?rva007633A0@W3DModelDraw@@UAEXPAURva007633A0Input@@@Z" )() throw( ... );
+extern "C" void __identifier( "?setTerrainDecal@W3DModelDraw@@UAEXW4TerrainDecalType@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeSetPair@Gen_0075BDB0@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?setTerrainDecalOpacity@W3DModelDraw@@UAEXM@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0076B6E0@Rva0076B6E0View@@QAEXPBVRadiusDecalTemplate@@@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0075BE00@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoSQA@BfmeThingSQA@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeForward@Gen_0075BE40@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0075BE60@Rva0075BE60@@UAEXIH@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva0075BF20@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva0075BF30Forwarder@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDBD@BfmeThingDBD@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeSet@Gen_0075BFB0@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo928C@BfmeThing928C@@QAEXPAUBfmeArg928C@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeSendZF@BfmeOwnerZF@@QAEXPAX00@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0075C040@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setFullyObscuredByShroud@W3DModelDraw@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0077AB30@W3DModelDraw@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeAskHS@BfmeThingHS@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?reactToTransformChange@W3DModelDraw@@UAEXPBVMatrix3D@@PBUCoord3D@@M@Z" )() throw( ... );
+extern "C" void __identifier( "?dup_00751d60@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva007500D0@DrawModule@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?value@Rva00751D90@@QBEPAXXZ" )() throw( ... );
+extern "C" void __identifier( "?getDebrisDrawInterface@DrawModule@@UBEPBVDebrisDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getDebrisDrawInterface@DrawModule@@UAEPAVDebrisDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getRopeDrawInterface@DrawModule@@UBEPBVRopeDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getRopeDrawInterface@DrawModule@@UAEPAVRopeDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getLaserDrawInterface@DrawModule@@UBEPBVLaserDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getLaserDrawInterface@DrawModule@@UAEPAVLaserDrawInterface@@XZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00751db0@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeHeightZC@BfmeHostZC@@QAEMXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoVGF@BfmeThingVGF@@QAEXPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoVGG@BfmeThingVGF@@QAEXPBDH@Z" )() throw( ... );
+extern "C" void __identifier( "?hasText@Rva007609B0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?setHeld@Gen0075C1C0@@QAEXPAVRva0091FC90Reference@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeApplyEW@BfmeOwnerEW@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00767FB0@W3DModelDraw@@UAEXPAVAsciiString@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoTND@BfmeThingTND@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?set@Rva00751DD0ByteSlot@@QAEXE@Z" )() throw( ... );
+extern "C" void __identifier( "?set@Rva00751D80ByteSlot@@QAEXE@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeForward@Gen_00751D50@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?update@Rva0076BF20AnimationUpdate@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva0075CC80@Rva0075CC80Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00751DC0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00778590@W3DModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00758D80@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1028B@@YGXH@Z" )() throw( ... );
+
 extern "C" void __identifier("??1?$_Vector_base@UGen_p12cd@@V?$allocator@UGen_p12cd@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?Rva0075B8E0NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0075B8F0Noop@@YAXXZ")() throw(...);
@@ -93,10 +158,74 @@ class DrawableModule
 public:
 	DrawableModule(Thing *, const ModuleData *);
 	virtual ~DrawableModule();
-	virtual void drawModuleAnchor();
 
 private:
 	unsigned char m_data[8];
+public:
+	BFME_TABLE_BASE
+	virtual void drawableModuleSlot01() = 0;
+	virtual void drawableModuleSlot02() = 0;
+	virtual void drawableModuleSlot03() = 0;
+	virtual void drawableModuleSlot04() = 0;
+	virtual void drawableModuleSlot05() = 0;
+	virtual void drawableModuleSlot06() = 0;
+	virtual void drawableModuleSlot07() = 0;
+	virtual void drawableModuleSlot08() = 0;
+	virtual void drawableModuleSlot09() = 0;
+	virtual void drawableModuleSlot10() = 0;
+	virtual void drawableModuleSlot11() = 0;
+	virtual void drawableModuleSlot12() = 0;
+	virtual void drawableModuleSlot13() = 0;
+	virtual void drawableModuleSlot14() = 0;
+	virtual void drawableModuleSlot15() = 0;
+	virtual void drawableModuleSlot16() = 0;
+	virtual void drawableModuleSlot17() = 0;
+	virtual void drawableModuleSlot18() = 0;
+	virtual void drawableModuleSlot19() = 0;
+	virtual void drawableModuleSlot20() = 0;
+	virtual void drawableModuleSlot21() = 0;
+	virtual void drawableModuleSlot22() = 0;
+	virtual void drawableModuleSlot23() = 0;
+	virtual void drawableModuleSlot24() = 0;
+	virtual void drawableModuleSlot25() = 0;
+	virtual void drawableModuleSlot26() = 0;
+	virtual void drawableModuleSlot27() = 0;
+	virtual void drawableModuleSlot28() = 0;
+	virtual void drawableModuleSlot29() = 0;
+	virtual void drawableModuleSlot30() = 0;
+	virtual void drawableModuleSlot31() = 0;
+	virtual void drawableModuleSlot32() = 0;
+	virtual void drawableModuleSlot33() = 0;
+	virtual void drawableModuleSlot34() = 0;
+	virtual void drawableModuleSlot35() = 0;
+	virtual void drawableModuleSlot36() = 0;
+	virtual void drawableModuleSlot37() = 0;
+	virtual void drawableModuleSlot38() = 0;
+	virtual void drawableModuleSlot39() = 0;
+	virtual void drawableModuleSlot40() = 0;
+	virtual void drawableModuleSlot41() = 0;
+	virtual void drawableModuleSlot42() = 0;
+	virtual void drawableModuleSlot43() = 0;
+	virtual void drawableModuleSlot44() = 0;
+	virtual void drawableModuleSlot45() = 0;
+	virtual void drawableModuleSlot46() = 0;
+	virtual void drawableModuleSlot47() = 0;
+	virtual void drawableModuleSlot48() = 0;
+	virtual void drawableModuleSlot49() = 0;
+	virtual void drawableModuleSlot50() = 0;
+	virtual void drawableModuleSlot51() = 0;
+	virtual void drawableModuleSlot52() = 0;
+	virtual void drawableModuleSlot53() = 0;
+	virtual void drawableModuleSlot54() = 0;
+	virtual void drawableModuleSlot55() = 0;
+	virtual void drawableModuleSlot56() = 0;
+	virtual void drawableModuleSlot57() = 0;
+	virtual void drawableModuleSlot58() = 0;
+	virtual void drawableModuleSlot59() = 0;
+	virtual void drawableModuleSlot60() = 0;
+	virtual void drawableModuleSlot61() = 0;
+	virtual void drawableModuleSlot62() = 0;
+	virtual void drawableModuleSlot63() = 0;
 };
 
 // The model-draw interface at +0x0C. Its own vftable is the one recorded for
@@ -154,7 +283,6 @@ class __declspec(novtable) Va01123D38PrimaryBase : public DrawableModule
 {
 public:
 	Va01123D38PrimaryBase(Thing *thing, const ModuleData *moduleData) : DrawableModule(thing, moduleData) {}
-	virtual void va01123D38Anchor();
 };
 
 class __declspec(novtable) W3DModelDrawInterface : public Rva0075B850
@@ -164,7 +292,6 @@ class __declspec(novtable) W3DModelDrawInterface : public Rva0075B850
 class __declspec(novtable) Va01123C68InterfaceBase : public W3DModelDrawInterface
 {
 public:
-	virtual void va01123C68Anchor();
 };
 
 class BfmeParticleSystemHandle
@@ -401,6 +528,7 @@ public:
  float m_field264;
 	int m_field268;
 	float m_bounds[4];
+	BFME_TABLE_SLOT( w3dModelDrawInterfaceAnchor, Rva0075B850, "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot01, Rva0075B850, "?clientOnly_getRenderObjBoundBox@W3DModelDraw@@UBE_NPAVOBBoxClass@@@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Rva0075B850, "?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot03, Rva0075B850, "?getPristineBonePositionsForConditionState@W3DModelDraw@@UBEHABV?$BitFlags@$0HF@@@PBDHPAUCoord3D@@PAVMatrix3D@@HPAH@Z" )
@@ -442,6 +570,70 @@ public:
 	BFME_TABLE_SLOT( tableSlot39, Rva0075B850, "?bfmePrevAAJ@BfmeViewAAJ@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot40, Rva0075B850, "?advanceRecord@Rva0076BE90Cursor@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot41, Rva0075B850, "?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z" )
+public:
+	BFME_TABLE_SLOT( drawableModuleSlot01, DrawableModule, "?bfmeGo1058E@BfmeE1058@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot02, DrawableModule, "?name@Rva007739E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot03, DrawableModule, "?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot04, DrawableModule, "?getModuleNameKey@W3DScriptedModelDraw@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot05, DrawableModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot06, DrawableModule, "?onDrawableBoundToObject@W3DScriptedModelDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot07, DrawableModule, "?go@Rva0076EFE0@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot08, DrawableModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot09, DrawableModule, "?method@Rva0077B3F0@@QAEXPBVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot10, DrawableModule, "?bfmeSetOn@Gen_0075B930@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot11, DrawableModule, "?reset@Rva0075B910Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot12, DrawableModule, "?allocateShadows@W3DModelDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot13, DrawableModule, "?update@Rva007647D0@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot14, DrawableModule, "?setHidden@W3DModelDraw@@QAEXE@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot15, DrawableModule, "?get@Rva0075B900ByteField@@QBEEXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot16, DrawableModule, "?rva007633A0@W3DModelDraw@@UAEXPAURva007633A0Input@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot17, DrawableModule, "?setTerrainDecal@W3DModelDraw@@UAEXW4TerrainDecalType@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot18, DrawableModule, "?bfmeSetPair@Gen_0075BDB0@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot19, DrawableModule, "?setTerrainDecalOpacity@W3DModelDraw@@UAEXM@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot20, DrawableModule, "?rva0076B6E0@Rva0076B6E0View@@QAEXPBVRadiusDecalTemplate@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot21, DrawableModule, "?invoke@Rva0075BE00@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot22, DrawableModule, "?bfmeGoSQA@BfmeThingSQA@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot23, DrawableModule, "?bfmeForward@Gen_0075BE40@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot24, DrawableModule, "?rva0075BE60@Rva0075BE60@@UAEXIH@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot25, DrawableModule, "?method@Rva0075BF20@@UAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot26, DrawableModule, "?apply@Rva0075BF30Forwarder@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot27, DrawableModule, "?bfmeGoDBD@BfmeThingDBD@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot28, DrawableModule, "?bfmeSet@Gen_0075BFB0@@QAEXH@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot29, DrawableModule, "?bfmeGo928C@BfmeThing928C@@QAEXPAUBfmeArg928C@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot30, DrawableModule, "?bfmeSendZF@BfmeOwnerZF@@QAEXPAX00@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot31, DrawableModule, "?invoke@Rva0075C040@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot32, DrawableModule, "?setFullyObscuredByShroud@W3DModelDraw@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot33, DrawableModule, "?rva0077AB30@W3DModelDraw@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot34, DrawableModule, "?bfmeAskHS@BfmeThingHS@@QAEHXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot35, DrawableModule, "?reactToTransformChange@W3DModelDraw@@UAEXPBVMatrix3D@@PBUCoord3D@@M@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot36, DrawableModule, "?dup_00751d60@@YAXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot37, DrawableModule, "?rva007500D0@DrawModule@@UBE_NXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot38, DrawableModule, "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot39, DrawableModule, "?value@Rva00751D90@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot40, DrawableModule, "?getDebrisDrawInterface@DrawModule@@UBEPBVDebrisDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot41, DrawableModule, "?getDebrisDrawInterface@DrawModule@@UAEPAVDebrisDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot42, DrawableModule, "?getRopeDrawInterface@DrawModule@@UBEPBVRopeDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot43, DrawableModule, "?getRopeDrawInterface@DrawModule@@UAEPAVRopeDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot44, DrawableModule, "?getLaserDrawInterface@DrawModule@@UBEPBVLaserDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot45, DrawableModule, "?getLaserDrawInterface@DrawModule@@UAEPAVLaserDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot46, DrawableModule, "?m@Gen_00751db0@@QAEHXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot47, DrawableModule, "?bfmeHeightZC@BfmeHostZC@@QAEMXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot48, DrawableModule, "?bfmeGoVGF@BfmeThingVGF@@QAEXPBD@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot49, DrawableModule, "?bfmeGoVGG@BfmeThingVGF@@QAEXPBDH@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot50, DrawableModule, "?hasText@Rva007609B0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot51, DrawableModule, "?setHeld@Gen0075C1C0@@QAEXPAVRva0091FC90Reference@@@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot52, DrawableModule, "?bfmeApplyEW@BfmeOwnerEW@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot53, DrawableModule, "?rva00767FB0@W3DModelDraw@@UAEXPAVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot54, DrawableModule, "?bfmeGoTND@BfmeThingTND@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot55, DrawableModule, "?set@Rva00751DD0ByteSlot@@QAEXE@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot56, DrawableModule, "?set@Rva00751D80ByteSlot@@QAEXE@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot57, DrawableModule, "?bfmeForward@Gen_00751D50@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot58, DrawableModule, "?update@Rva0076BF20AnimationUpdate@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot59, DrawableModule, "?rva0075CC80@Rva0075CC80Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot60, DrawableModule, "?invoke@Rva00751DC0@@QAEXXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot61, DrawableModule, "?rva00778590@W3DModelDraw@@UAE_NPBUModelConditionInfo@@_N0@Z" )
+	BFME_TABLE_SLOT( drawableModuleSlot62, DrawableModule, "?Rva00758D80@@YAHXZ" )
+	BFME_TABLE_SLOT( drawableModuleSlot63, DrawableModule, "?bfmeGo1028B@@YGXH@Z" )
 };
 
 typedef char W3DScriptedModelDraw_size_check

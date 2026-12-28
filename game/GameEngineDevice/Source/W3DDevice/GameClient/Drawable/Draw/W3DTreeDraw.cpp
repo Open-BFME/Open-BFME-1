@@ -1,4 +1,5 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /DBFME_MODULE_NO_MPO /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Benchmark /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWAudio /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+// cl: /Iinputs/reference/shims/drawmodule /DNDEBUG /DWIN32 /D_WINDOWS /DBFME_MODULE_NO_MPO /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Benchmark /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWAudio /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+#define DrawableModule ZeroHourDrawableModule  // BFME's own is in shims/drawmodule
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
@@ -39,6 +40,37 @@
 #include "Common/Xfer.h"
 #include "GameLogic/Object.h"
 #include "GameClient/Drawable.h"
+#include "Common/DrawModule.h"
+extern "C" void __identifier( "?name@Rva0077F1F0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0077F280Caller@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getClassMemoryPool@W3DTreeDraw@@CAPAVMemoryPool@@XZ" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva0077F270Class@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?body@Rva0077F200Body@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva0077F210@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0077F220Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0077F230@@YGXH@Z" )() throw( ... );
+extern "C" void __identifier( "?body@Rva0077F260Body@@QAEXHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva0077F240Noop@@YAXXZ" )() throw( ... );
+// The slots W3DTreeDraw replaces in its retail vftable at 0x00D25BE8.
+#undef MAKE_STANDARD_MODULE_MACRO
+#define MAKE_STANDARD_MODULE_MACRO( cls ) \
+public: \
+	static Module *friend_newModuleInstance( Thing *thing, const ModuleData *moduleData ) { return reinterpret_cast<Module *>( ::new cls( thing, moduleData ) ); } \
+	BFME_TABLE_SLOT( drawModuleSlot02, DrawableModule, "?name@Rva0077F1F0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( drawModuleSlot03, DrawableModule, "?invoke@Rva0077F280Caller@@QAEXPAVFlagPairTarget@@@Z" ) \
+	BFME_TABLE_SLOT( drawModuleSlot04, DrawableModule, "?getClassMemoryPool@W3DTreeDraw@@CAPAVMemoryPool@@XZ" ) \
+	BFME_TABLE_SLOT( drawModuleSlot09, DrawableModule, "?clear@Rva0077F270Class@@QAEXPAX@Z" ) \
+	BFME_TABLE_SLOT( drawModuleSlot10, DrawableModule, "?body@Rva0077F200Body@@QAEXH@Z" ) \
+	BFME_TABLE_SLOT( drawModuleSlot11, DrawableModule, "?Rva0077F210@@YAXXZ" ) \
+	BFME_TABLE_SLOT( drawModuleSlot12, DrawableModule, "?Rva0077F220Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( drawModuleSlot32, DrawableModule, "?Rva0077F230@@YGXH@Z" ) \
+	BFME_TABLE_SLOT( drawModuleSlot35, DrawableModule, "?body@Rva0077F260Body@@QAEXHHH@Z" ) \
+	BFME_TABLE_SLOT( drawModuleSlot36, DrawableModule, "?Rva0077F240Noop@@YAXXZ" ) \
+	virtual NameKeyType getModuleNameKey() const { static NameKeyType nk = NAMEKEY(#cls); return nk; } \
+protected: \
+	virtual void crc( Xfer *xfer ); \
+	virtual void xfer( Xfer *xfer ); \
+	virtual void loadPostProcess( void );
 #include "W3DDevice/GameClient/Module/W3DTreeDraw.h"
 #include "W3DDevice/GameClient/BaseHeightMap.h"
 

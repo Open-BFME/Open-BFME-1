@@ -13,6 +13,7 @@
 // checked that they agreed about the same header.
 
 #include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )() throw( ... );
 extern "C" void __identifier("?Rva001139F0@@YA_NXZ")() throw(...);
 extern "C" void __identifier("?Rva00113A00@@YA_NXZ")() throw(...);
 extern "C" void __identifier("?Rva00113A10@@YA_NXZ")() throw(...);
@@ -317,6 +318,7 @@ private:
 	int m_unmodelled_27C;			// +0x27C, set to -1
 	int m_unmodelled_280;			// +0x280, zeroed
 public:
+	BFME_TABLE_SLOT( w3dModelDrawInterfaceAnchor, W3DModelDrawInterface, "?clientOnly_getRenderObjInfo@W3DModelDraw@@UBE_NPAUCoord3D@@PAMPAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot01, W3DModelDrawInterface, "?clientOnly_getRenderObjBoundBox@W3DModelDraw@@UBE_NPAVOBBoxClass@@@Z" )
 	BFME_TABLE_SLOT( tableSlot02, W3DModelDrawInterface, "?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z" )
 	BFME_TABLE_SLOT( tableSlot03, W3DModelDrawInterface, "?getPristineBonePositionsForConditionState@W3DModelDraw@@UBEHABV?$BitFlags@$0HF@@@PBDHPAUCoord3D@@PAVMatrix3D@@HPAH@Z" )
