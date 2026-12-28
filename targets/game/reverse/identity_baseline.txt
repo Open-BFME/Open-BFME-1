@@ -36,7 +36,7 @@ multi_name.different = 0
 size_outlier.indicted = 1
 ctor_vtable.contradicted = 18
 ctor_vtable.unreadable = 0
-one_identity.surplus = 2033
+one_identity.surplus = 2032
 # Retail registration proves DynamicPortalBehaviour owns ctor 001F8B80 and factory 001156B0; four false aliases retired.
 # fcf825b4f7 retired the false FXNugget zero-store claim; the body still has aliases.
 # 4c8346b3c9 retired the GDIFileStream ctor over-claim at 0x00087A50 (a zero-store body).
@@ -67,8 +67,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x0000B9CE ?Clear@?$VectorClass@VTangentsClass@HermiteSpline1DClass@@@@UAEXXZ
 @ one_identity.surplus 0x0000B9CE ?Clear@?$VectorClass@VTangentsClass@HermiteSpline3DClass@@@@UAEXXZ
 @ one_identity.surplus 0x0000B9CE ?getClassMemoryPool@ObjectDefectionHelper@@SAPAVMemoryPool@@XZ
-@ one_identity.surplus 0x00010F1E ?insert_unique@?$_Rb_tree@$$CBV?$BitFlags@$0BB@@@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0BB@@@PBVWeaponTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$
-@ one_identity.surplus 0x00010F1E ?insert_unique@?$_Rb_tree@$$CBV?$BitFlags@$0LL@@@U?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@_STL@@U?$_Select1st@U?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@_STL@@@3@UMapHelper@?$SparseMatchFinder@VWeaponTemplateSet@@V?$BitFlags@$0LL@@@@@V?$allocator@U?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@_STL@@@2@@2@U32@ABU?$pair@$$CBV?$BitFlags@$0LL@@@PBVWeaponTemplateSet@@@2@@Z
 @ one_identity.surplus 0x00013101 ??1Entry@?$HashTemplateClass@VStringClass@@H@@QAE@XZ
 @ one_identity.surplus 0x00013101 ??1Entry@?$HashTemplateClass@VStringClass@@PAV?$DynamicVectorClass@PAVDefinitionClass@@@@@@QAE@XZ
 @ one_identity.surplus 0x00013101 ??1Entry@?$HashTemplateClass@VStringClass@@PAVHTreeClass@@@@QAE@XZ

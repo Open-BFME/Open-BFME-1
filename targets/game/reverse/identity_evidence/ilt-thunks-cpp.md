@@ -11,6 +11,7 @@ entries and jumps directly to an already-matched C++ function in
 
 | Thunk RVA | Size | Retail bytes | Target RVA | Matched target symbol (`functions.csv`) | Previous status |
 | --- | ---: | --- | --- | --- | --- |
+| `0x00010F1E` | 5 | `e9 9d 1a 13 00` | `0x001429C0` | `?insert_unique@?$_Rb_tree@$$CBV?$BitFlags@$0BB@@@...` | `__declspec(naked) _emit` lifts (`STLWeaponTemplateSetBitFlagsInsertUniqueThunk.cpp`, `SparseMatchFinderBitFlagsTreeInsertUniqueThunk.cpp`) |
 | `0x00036F11` | 5 | `e9 fa 7b 73 00` | `0x0076EB10` | `?rva0076EB10@Rva0076EB50@@QAEHXZ` | unclaimed |
 
 ## Naming
