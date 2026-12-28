@@ -98,6 +98,18 @@ Source: `game/Libraries/Source/D3DX9/D3DXMathDispatchWrappers.cpp`.
 | 0x009FC012 | 365 | `_D3DXMatrixAffineTransformation2D@20` | +0x120 |
 | 0x009FC8F6 | 395 | `_D3DXMatrixShadow@12` | +0x6C |
 | 0x009FC909 | 399 | `_D3DXMatrixReflect@8` | +0x70 |
+| 0x009FC91C | 403 | `_D3DXQuaternionToAxisAngle@12` | +0x5C |
+| 0x009FC964 | 409 | `_D3DXQuaternionRotationMatrix@8` | +0x60 |
+| 0x009FCABE | 417 | `_D3DXQuaternionRotationAxis@12` | +0x74 |
+| 0x009FCCE3 | 435 | `_D3DXQuaternionNormalize@8` | +0x50 |
+| 0x009FD0D3 | 467 | `_D3DXQuaternionSquad@24` | +0xAC |
+| 0x009FD141 | 473 | `_D3DXQuaternionSquadSetup@28` | +0xB4 |
+| 0x009FD176 | 477 | `_D3DXQuaternionBaryCentric@24` | +0x90 |
+| 0x009FD2C5 | 489 | `_D3DXPlaneIntersectLine@16` | +0x58 |
+| 0x009FD3C5 | 501 | `_D3DXPlaneFromPoints@16` | +0x34 |
+| 0x009FD47A | 507 | `_D3DXPlaneTransform@12` | +0x88 |
+| 0x009FD530 | 513 | `_D3DXPlaneTransformArray@24` | +0x110 |
+| 0x009FD9BB | 536 | `?D3DXPSGPTessellateNPatch@@YGXPAUD3DXVECTOR3@@PAUD3DXVECTOR2@@KPAM222K@Z` | +0x118 |
 
 ## d3dxmath.obj scalar and four-float helpers
 
