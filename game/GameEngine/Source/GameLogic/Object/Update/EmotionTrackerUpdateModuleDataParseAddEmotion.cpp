@@ -87,8 +87,8 @@ public:
 	EmotionNugget *findNugget(const BfmeEmotionName &name);
 };
 
-// Retail VA 0x012F0878, zero-initialized; this file is its only definer.
-EmotionSystem *TheEmotionSystem;
+// Retail VA 0x012F0878, defined in game/GameEngine/Source/Common/INI/INI_Emotion.cpp.
+extern EmotionSystem *TheEmotionSystem;
 
 class BfmeThingVKC
 {

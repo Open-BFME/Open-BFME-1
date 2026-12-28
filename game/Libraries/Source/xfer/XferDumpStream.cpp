@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /O2 /Ob1 /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // Retail 0x009D9D90 (5,472 B): reads a tagged save stream ('EALA', version 'RTS1' or 'RTS2')
 // record by record and writes it to a second file as indented text. Writes nothing and
 // returns false when the header is wrong or the stream carries no tags.

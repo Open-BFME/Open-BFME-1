@@ -135,7 +135,6 @@ public:
 class Locomotor
 {
 public:
-	Real getAccelPitchLimit() const { return m_template->m_accelPitchLimit; }
 	Real getPitchStiffness() const { return m_template->m_pitchStiffness; }
 	Real getRollStiffness() const { return m_template->m_rollStiffness; }
 	Real getPitchDamping() const { return m_template->m_pitchDamping; }
@@ -145,6 +144,11 @@ public:
 	void *m_vtbl;
 	OVERRIDE<LocomotorTemplate> m_template;		// +0x04
 };
+
+static __forceinline Real getLocomotorAccelPitchLimit(const Locomotor *locomotor)
+{
+	return locomotor->m_template->m_accelPitchLimit;
+}
 
 class DrawableLocoInfo
 {
@@ -279,7 +283,7 @@ void Drawable::calcPhysicsXformThrustRva00420B60( const Locomotor *locomotor, Ph
 	if (m_locoInfo == NULL)
 		m_locoInfo = new DrawableLocoInfo;
 
-	const Real ACCEL_PITCH_LIMIT = locomotor->getAccelPitchLimit();
+	const Real ACCEL_PITCH_LIMIT = getLocomotorAccelPitchLimit(locomotor);
 	const Real PITCH_STIFFNESS = locomotor->getPitchStiffness();
 	const Real ROLL_STIFFNESS = locomotor->getRollStiffness();
 	const Real PITCH_DAMPING = locomotor->getPitchDamping();
