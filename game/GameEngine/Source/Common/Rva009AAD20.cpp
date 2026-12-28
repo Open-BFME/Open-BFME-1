@@ -16,9 +16,10 @@ struct Rva009AAD20State {
  void *m_270; unsigned char pad274[0x284-0x274]; void *m_284;
 };
 struct Rva009B5830State;
-extern void *g_bfmeSlotD84;
-extern void *g_bfmeSlotD88;
-extern void *g_bfmeSlotD8C;
+// Retail 0x01356D84, 0x01356D88, 0x01356D8C (.data, zero-filled callback pointers).
+void *g_bfmeSlotD84 = 0;
+void *g_bfmeSlotD88 = 0;
+void *g_bfmeSlotD8C = 0;
 int g_rva00ED7770Vp6ModeDispatch[8] = { 0, 0, 1, 1, 1, 0, 1, 1 };
 
 typedef void (__cdecl *Rva009AAD20CallD84)(
