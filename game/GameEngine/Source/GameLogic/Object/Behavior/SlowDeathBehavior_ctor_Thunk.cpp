@@ -4,6 +4,14 @@
 // source establish the class identity; the module-data vectors explain BFME's
 // derived has-effect flag.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getDisabledTypesToProcess@OCLUpdate@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@SlowDeathBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002077D0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00207D00Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?dup_001f6f40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_001f6f20@@YAXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -21,15 +29,22 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
-class BehaviorModuleInterface { public: virtual void behaviorSlot(); };
-class UpdateModuleInterface { public: virtual void updateSlot(); };
+class BehaviorModuleInterface { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+class UpdateModuleInterface { public: virtual void updateSlot();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 class UpdateModule : public ObjectModule,
 	public BehaviorModuleInterface, public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *data)
 		: ObjectModule(thing, data), m_nextCallFrameAndPhase(0),
 		  m_indexInLogic(-1), m_updateState(-1) {}
@@ -40,6 +55,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class SlowDeathBehaviorInterface { public: virtual void slowDeathSlot(); };
@@ -79,6 +96,8 @@ class SlowDeathBehavior : public UpdateModule,
 	public SlowDeathBehaviorInterface, public DieModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_001f6f20@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?dup_001f6f40@@YAXXZ" )
 	SlowDeathBehavior(Thing *, const ModuleData *);
 protected:
 	virtual ~SlowDeathBehavior();
@@ -98,6 +117,11 @@ private:
 	bool m_value48;
 	unsigned char m_pad49[3];
 	int m_value4c;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva00207D00Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_002077D0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@SlowDeathBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@OCLUpdate@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0SlowDeathBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

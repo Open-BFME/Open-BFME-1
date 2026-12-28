@@ -16,6 +16,12 @@
 // the 0x000E5E70 copy of _List_base<int>::~_List_base.
 
 
+#include "../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@DelayedLuaEventUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@DelayedLuaEventUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSaveBD@BfmeHostBD@@QAEXPAVBfmeAgentBD@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva0028BD50Named@@QBEPBDXZ")() throw(...);
+
 class Gen_uw_00013156
 {
 public:
@@ -29,7 +35,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -37,6 +43,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -49,25 +56,32 @@ private:
 	const void *m_moduleData;
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	unsigned int m_updateState;					///< out to sizeof() == 0x20
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class DelayedLuaEventUpdate : public UpdateModule
@@ -82,6 +96,11 @@ private:
 	// pin rather than inventing a type -- the same convention the model file
 	// already uses for Gen_dtor_00113d40.
 	Gen_uw_00013156 m_member;					///< retail this+0x24
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0028BD50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSaveBD@BfmeHostBD@@QAEXPAVBfmeAgentBD@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@DelayedLuaEventUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@DelayedLuaEventUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??1DelayedLuaEventUpdate@@MAE@XZ

@@ -1,5 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@OneRingPenaltyUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_00298FD0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00298EE0Named@@QBEPBDXZ")() throw(...);
+
 class Module
 {
 public:
@@ -7,33 +12,41 @@ public:
 
 private:
 	unsigned int m_moduleStorage[2];
+public:
+	BFME_MODULE_SLOTS
 };
 
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BehaviorModule : public Module, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( Module )
 };
 
 class UpdateModuleInterface
 {
 public:
 	virtual void updateAnchor();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
 	unsigned int m_updateModuleStorage[3];
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( Module )
 };
 
 class OneRingPenaltyUpdateInterface
@@ -49,6 +62,10 @@ public:
 
 protected:
 	virtual ~OneRingPenaltyUpdate();
+public:
+	BFME_TABLE_SLOT( moduleSlot02, Module, "?name@Rva00298EE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Module, "?bfmeSeed@Gen_00298FD0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, Module, "?getModuleNameKey@OneRingPenaltyUpdate@@UBE?AW4NameKeyType@@XZ" )
 };
 
 OneRingPenaltyUpdate::~OneRingPenaltyUpdate()

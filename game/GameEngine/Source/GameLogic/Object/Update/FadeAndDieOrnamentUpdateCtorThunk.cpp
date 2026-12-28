@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@FadeAndDieOrnamentUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002923B0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva002922E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo987A@BfmeA987@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -13,13 +20,15 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -27,6 +36,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterfaceAnchor();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class FadeAndDieOrnamentData
@@ -55,6 +65,8 @@ class FadeAndDieOrnamentUpdate : public ObjectModule,
 	public UpdateModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_BEHAVIOR_MODULE_COMMON_SLOTS
 	FadeAndDieOrnamentUpdate(Thing *, const ModuleData *);
 
 private:
@@ -64,6 +76,16 @@ private:
 	unsigned int m_20;
 	unsigned int m_24;
 	FadeAndDieOrnamentData m_data;
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?bfmeGo987A@BfmeA987@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002922E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_002923B0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@FadeAndDieOrnamentUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, ObjectModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot06, ObjectModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot07, ObjectModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, ObjectModule, "?Rva00113D10@@YGXHH@Z" )
 };
 
 // ??0FadeAndDieOrnamentUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

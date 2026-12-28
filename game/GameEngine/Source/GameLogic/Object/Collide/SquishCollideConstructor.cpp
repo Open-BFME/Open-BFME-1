@@ -10,6 +10,9 @@
 // *SpecialPower constructors, where the middle constructor is out of line and
 // only one round appears.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_002162c0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -31,7 +34,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CollideModule.h
@@ -47,6 +50,7 @@ class CollideModule : public BehaviorModule,
 	public CollideModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	CollideModule( Thing *thing, const ModuleData *moduleData )
 		: BehaviorModule( thing, moduleData )
 	{
@@ -57,6 +61,7 @@ public:
 class SquishCollide : public CollideModule
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_002162c0@@QAEPADXZ" )
 	SquishCollide( Thing *thing, const ModuleData *moduleData );
 };
 

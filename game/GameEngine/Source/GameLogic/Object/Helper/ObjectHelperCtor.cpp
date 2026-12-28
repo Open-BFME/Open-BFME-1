@@ -5,6 +5,9 @@ class ModuleData;
 class Object;
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001C0E60Named@@QBEPBDXZ")() throw(...);
 
 
 
@@ -20,6 +23,8 @@ public:
 protected:
 	void *m_moduleData;
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -27,13 +32,14 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateInterfaceAnchor() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // Upstream layout: GameLogic/Module/UpdateModule.h.
@@ -43,6 +49,7 @@ class UpdateModule : public ObjectModule,
 	public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0), m_indexInLogic(-1), m_pad(-1)
@@ -57,6 +64,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_pad;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // Upstream layout: GameLogic/Module/ObjectHelper.h.
@@ -66,6 +75,8 @@ class ObjectHelper : public UpdateModule
 public:
 	ObjectHelper(Thing *, const ModuleData *);
 	virtual ~ObjectHelper();
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001C0E60Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z" )
 };
 
 ObjectHelper::ObjectHelper(Thing *thing, const ModuleData *moduleData)

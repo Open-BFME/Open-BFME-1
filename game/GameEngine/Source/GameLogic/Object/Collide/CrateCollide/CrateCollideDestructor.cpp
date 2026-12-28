@@ -8,6 +8,8 @@
 // vtable stores) and tail-jumps to the ObjectModule destructor ILT 0x00047C53.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+
 class Module
 {
 public:
@@ -25,20 +27,24 @@ public:
 
 private:
 	void *m_thing;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CollideModule.h

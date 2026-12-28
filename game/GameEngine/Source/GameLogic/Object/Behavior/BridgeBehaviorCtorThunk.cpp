@@ -27,6 +27,15 @@ class ObjectCreationList;
 class FXList;
 
 #include "../../../../Include/Common/ObjectID.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeClear@Gen_001F2AA0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@BridgeBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001F3570Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001f35e0@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?field@Rva001F35C0Part@@QAEPAVRva001F35C0Field@@XZ")() throw(...);
+extern "C" void __identifier("?dup_001f35a0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_001f3580@@YAXXZ")() throw(...);
 typedef std::list<ObjectID> ObjectIDList;
 
 enum { BRIDGE_MAX_TOWERS = 4 };
@@ -52,21 +61,25 @@ public:
 private:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBody();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData) {}
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -74,11 +87,13 @@ class UpdateModuleInterface
 {
 public:
 	virtual void update();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: BehaviorModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0), m_indexInLogic(-1), m_updateState(-1) {}
@@ -87,6 +102,8 @@ private:
 	UnsignedInt m_nextCallFrameAndPhase;
 	Int m_indexInLogic;
 	Int m_updateState;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // Address 0x010A2580 is one table with one recorded identity:
@@ -129,6 +146,10 @@ class BridgeBehavior : public UpdateModule,
 					   public DieModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_001f35a0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva001F35C0Part@@QAEPAVRva001F35C0Field@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001f35e0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot11, BehaviorModuleInterface, "?dup_001f3580@@YAXXZ" )
 	BridgeBehavior(Thing *thing, const ModuleData *moduleData);
 	virtual ~BridgeBehavior();
 
@@ -144,6 +165,11 @@ private:
 	Bool m_scaffoldPresent;
 	ObjectIDList m_scaffoldObjectIDList;
 	UnsignedInt m_deathFrame;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001F3570Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@BridgeBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?bfmeClear@Gen_001F2AA0@@QAEXXZ" )
 };
 
 // ??0BridgeBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

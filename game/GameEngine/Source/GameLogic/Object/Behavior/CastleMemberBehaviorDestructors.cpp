@@ -4,6 +4,13 @@
 // this shared class identity. The inherited retail ABI slice is unchanged.
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameAudio.h
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@CastleMemberBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSaveBE@BfmeHostBE@@QAEXPAVBfmeAgentBE@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva0036BC40Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z")() throw(...);
+extern "C" void __identifier("?dup_0036bc50@@YAXXZ")() throw(...);
+
 class AudioManager
 {
 public:
@@ -39,13 +46,15 @@ public:
 
 private:
 	unsigned char m_data[ 8 ];
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 struct ModuleInterfaceDispatch { };
@@ -60,6 +69,7 @@ class BehaviorModule : public ObjectModule,
 	public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() { }
 
 protected:
@@ -70,12 +80,21 @@ protected:
 	unsigned int m_audioHandle;
 	bool m_24;
 	bool m_25;
+public:
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class CastleMemberBehavior : public BehaviorModule
 {
+public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_0036bc50@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z" )
 protected:
 	virtual ~CastleMemberBehavior();
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0036BC40Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSaveBE@BfmeHostBE@@QAEXPAVBfmeAgentBE@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@CastleMemberBehavior@@UBE?AW4NameKeyType@@XZ" )
 };
 
 CastleMemberBehavior::~CastleMemberBehavior()

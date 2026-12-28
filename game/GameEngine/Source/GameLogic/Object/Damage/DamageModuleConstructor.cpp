@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -18,7 +21,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BfmeDamageModuleInterface
@@ -40,6 +43,9 @@ class DamageModule : public ObjectModule,
 	public BfmeDamageModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_BEHAVIOR_MODULE_SLOTS_01_07_09_40
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 	DamageModule( Thing *thing, const ModuleData *moduleData );
 
 private:

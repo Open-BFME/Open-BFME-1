@@ -11,6 +11,8 @@
 // The interface vftables are the constructor TU's COMDATs, named by their
 // decorated symbols; novtable keeps this TU from emitting its own copies.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 extern "C" const void *__identifier("??_7BridgeTowerBehavior@@6BBridgeTowerBehaviorIface2@@@")[];
 extern "C" const void *__identifier("??_7BridgeTowerBehavior@@6BBridgeTowerBehaviorIface3@@@")[];
 extern "C" const void *__identifier("??_7BridgeTowerBehavior@@6BBridgeTowerBehaviorIface4@@@")[];
@@ -33,20 +35,24 @@ public:
 
 private:
 	void *m_thing;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class __declspec(novtable) BridgeTowerBehavior : public BehaviorModule

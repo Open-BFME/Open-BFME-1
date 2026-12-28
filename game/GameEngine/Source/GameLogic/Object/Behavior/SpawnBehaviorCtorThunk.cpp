@@ -4,6 +4,18 @@
 #include <list>
 
 #include "../../../../Include/Common/ScalarTypes.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@SpawnBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?onDelete@SpawnBehavior@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@SpawnBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@Serialize0020C190@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0020b010@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Gen_0020a7e0@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0020B0A0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?field@Rva0020B060Part@@QAEPAVRva0020B060Field@@XZ")() throw(...);
+extern "C" void __identifier("?dup_0020b080@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_0020b040@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_0020b020@@YAXXZ")() throw(...);
 class Thing;
 class ModuleData;
 class ThingTemplate;
@@ -34,13 +46,15 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Thing *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -48,23 +62,27 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData)
 	{
 	}
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: BehaviorModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0),
@@ -77,6 +95,8 @@ protected:
 	UnsignedInt m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	UnsignedInt m_updateState;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 template <int Number>
@@ -114,6 +134,11 @@ class SpawnBehavior
 	  public SpawnBehaviorFourthBase
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?field@Rva0020B060Part@@QAEPAVRva0020B060Field@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_0020b040@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?dup_0020b020@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?get@Rva0020B0A0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot29, BehaviorModuleInterface, "?dup_0020b080@@YAXXZ" )
 	SpawnBehavior(Thing *thing, const ModuleData *moduleData);
 	virtual ~SpawnBehavior() {}
 private:
@@ -133,6 +158,13 @@ private:
 	UnsignedInt m_selfTaskingSpawnCount;
 	UnsignedInt m_initialBurstCountdown;
 	AsciiString *m_templateNameIterator;
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?loadPostProcess@Gen_0020a7e0@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_0020b010@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@Serialize0020C190@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@SpawnBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?onDelete@SpawnBehavior@@UAEXXZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@SpawnBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 SpawnBehavior::SpawnBehavior(Thing *thing, const ModuleData *moduleData)

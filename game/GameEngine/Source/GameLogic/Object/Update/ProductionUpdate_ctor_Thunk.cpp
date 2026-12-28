@@ -6,6 +6,13 @@
 
 #include <list>
 #include <string.h>
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getDisabledTypesToProcess@ProductionUpdate@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@ProductionUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@ProductionUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva0029CBD0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?dup_0029cc00@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_0029cbe0@@YAXXZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -18,22 +25,26 @@ public:
 private:
 	const ModuleData *m_moduleData;
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 class BehaviorModuleInterface
 {
-public: virtual void behaviorSlot();
+public: BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class UpdateModuleInterface
 {
 public: virtual void updateSlot();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public ObjectModule,
 	public BehaviorModuleInterface, public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *data)
 		: ObjectModule(thing, data), m_nextCallFrameAndPhase(0),
 		  m_indexInLogic(-1), m_updateState(-1) {}
@@ -42,6 +53,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class ProductionUpdateInterface
@@ -80,6 +93,8 @@ class ProductionUpdate : public UpdateModule,
 	public ProductionUpdateInterface, public DieModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_0029cc00@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot27, BehaviorModuleInterface, "?dup_0029cbe0@@YAXXZ" )
 	ProductionUpdate(Thing *, const ModuleData *);
 	virtual ~ProductionUpdate();
 	virtual void productionSlot();
@@ -103,6 +118,11 @@ private:
 	_STL::list<int> m_list;
 	unsigned int m_listCount;
 	unsigned int m_valueE4;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0029CBD0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@ProductionUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@ProductionUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@ProductionUpdate@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0ProductionUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

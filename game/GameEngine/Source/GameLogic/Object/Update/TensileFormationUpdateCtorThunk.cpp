@@ -1,6 +1,14 @@
 // cl: /DNDEBUG /MD /EHsc
 
 #include <string.h>
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?onHealing@TransitionDamageFX@@UAEXPAVDamageInfo@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoFDE@BfmeThingFDE@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@TransitionDamageFX@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_00251BC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00252FD0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva002539F0@TransitionDamageFX@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?dup_002506f0@@YAXXZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -18,7 +26,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual BodyModuleInterface *getBody() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
@@ -30,6 +38,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual UpdateSleepTime update() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class ObjectModule : public Module
@@ -39,10 +48,15 @@ public:
 
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
+
 protected:
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData)
@@ -51,6 +65,7 @@ protected:
 
 public:
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // Retail teardown restores a distinct +0x10 vtable instead of the one shared by
@@ -69,6 +84,7 @@ protected:
 
 public:
 	virtual ~TensileFormationUpdateBase() {}
+	virtual void updateSlot01() = 0;
 };
 
 class TensileFormationUpdateMember
@@ -90,12 +106,20 @@ private:
 class TensileFormationUpdate : public TensileFormationUpdateBase
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_002506f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?rva002539F0@TransitionDamageFX@@UAEXH@Z" )
 	TensileFormationUpdate(Thing *, const ModuleData *);
 	virtual ~TensileFormationUpdate();
 
 private:
 	unsigned char m_pad[0xb4];
 	TensileFormationUpdateMember m_member;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva00252FD0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_00251BC0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@TransitionDamageFX@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot06, ObjectModule, "?bfmeGoFDE@BfmeThingFDE@@QAEXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?onHealing@TransitionDamageFX@@UAEXPAVDamageInfo@@@Z" )
 };
 
 TensileFormationUpdate::TensileFormationUpdate(Thing *thing, const ModuleData *moduleData)

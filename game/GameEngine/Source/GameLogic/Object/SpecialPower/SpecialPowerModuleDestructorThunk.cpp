@@ -1,6 +1,12 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/asciistring8outofline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 
 #include "Common/AsciiString.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@SpecialPowerModule@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_00268060@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00269060Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@SpecialPowerModule@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?dup_00258290@@YAXXZ")() throw(...);
 
 typedef int ObjectID;
 
@@ -93,21 +99,27 @@ public:
 protected:
     const SpecialPowerModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
 class BehaviorModuleInterface
 {
 public:
-    virtual void behaviorModuleAnchor();
+    BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BehaviorModule : public Module, public BehaviorModuleInterface
 {
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
+
 protected:
     virtual ~BehaviorModule() {}
 
 public:
     virtual void behaviorAnchor();
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( Module )
 };
 
 class SpecialPowerModuleInterface
@@ -162,6 +174,7 @@ class SpecialPowerModule : public BehaviorModule,
     public SpecialPowerModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?dup_00258290@@YAXXZ" )
     AsciiString getPowerName() const
     {
         return getSpecialPowerModuleData()->m_specialPowerTemplate->getName();
@@ -177,6 +190,11 @@ protected:
 private:
     const SpecialPowerModuleData *getSpecialPowerModuleData() const { return m_moduleData; }
     Object *getObject() const { return m_object; }
+public:
+	BFME_TABLE_SLOT( moduleSlot01, Module, "?loadPostProcess@SpecialPowerModule@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, Module, "?name@Rva00269060Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Module, "?bfmeSeed@Gen_00268060@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, Module, "?getModuleNameKey@SpecialPowerModule@@UBE?AW4NameKeyType@@XZ" )
 };
 
 SpecialPowerModule::~SpecialPowerModule()

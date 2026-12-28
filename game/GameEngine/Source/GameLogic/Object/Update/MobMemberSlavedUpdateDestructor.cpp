@@ -20,6 +20,14 @@
 // The class view is the constructor unit's
 // (MobMemberSlavedUpdateConstructor.cpp), declaration for declaration.
 #include "object.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@FireWeaponWhenDamagedBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@FireWeaponWhenDamagedBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@FireWeaponWhenDamagedBehavior@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001FB1E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Gen_001fb490@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001fb1f0@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?field@Rva001FB210Part@@QAEPAVRva001FB210Field@@XZ")() throw(...);
 
 class ModuleData;
 class WeaponTemplate;
@@ -66,7 +74,7 @@ extern WeaponStore *TheWeaponStore;
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -74,6 +82,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -89,20 +98,25 @@ protected:
 
 protected:
 	Object *m_object;									///< retail this+0x08
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData) :
 		BehaviorModule(thing, moduleData),
 		m_nextCallFrameAndPhase(0),
@@ -119,6 +133,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;				///< retail this+0x14
 	int m_indexInLogic;									///< retail this+0x18
 	unsigned int m_updateState;							///< retail this+0x1C, out to sizeof() == 0x20
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpgradeModule.h
@@ -200,6 +216,8 @@ class MobMemberSlavedUpdate
 	  public MobMemberSlavedUpdateSecondaryBase2						///< vptr at 0x28
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?field@Rva001FB210Part@@QAEPAVRva001FB210Field@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_001fb1f0@@QAEPADXZ" )
 	MobMemberSlavedUpdate(Thing *thing, const ModuleData *moduleData);
 	virtual ~MobMemberSlavedUpdate();
 
@@ -219,6 +237,12 @@ private:
 	Weapon *m_continuousWeaponDamaged;					///< retail this+0x40
 	Weapon *m_continuousWeaponReallyDamaged;			///< retail this+0x44
 	Weapon *m_continuousWeaponRubble;					///< retail this+0x48
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?loadPostProcess@Gen_001fb490@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001FB1E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@FireWeaponWhenDamagedBehavior@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FireWeaponWhenDamagedBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@FireWeaponWhenDamagedBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??1MobMemberSlavedUpdate@@UAE@XZ

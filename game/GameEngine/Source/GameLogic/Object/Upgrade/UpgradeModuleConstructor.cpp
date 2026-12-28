@@ -14,6 +14,8 @@
 // vptr (0x010A1BFC) is stored before the UpgradeModule round. Unwind state 0
 // covers the constructed BehaviorModule while the mux is built.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 class Thing;
 class ModuleData;
 
@@ -25,22 +27,26 @@ public:
 private:
 	const ModuleData *m_moduleData;
 	Thing *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBody();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData)
 	{
 	}
 	virtual ~BehaviorModule();
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class Rva002D9B80

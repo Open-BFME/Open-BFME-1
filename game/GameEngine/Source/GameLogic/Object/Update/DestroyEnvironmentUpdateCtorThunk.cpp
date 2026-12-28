@@ -1,6 +1,11 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: lift the DestroyEnvironmentUpdate constructor to clean C++.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@DestroyEnvironmentUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_0028CE90@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva0028CDF0Named@@QBEPBDXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -28,13 +33,15 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class BehaviorModuleInterface
 {
 public:
-    virtual void behaviorModuleInterfaceAnchor();
+    BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class ModuleInterface
@@ -49,6 +56,7 @@ class UpdateModule : public ObjectModule,
     public ModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
     UpdateModule(Thing *thing, const ModuleData *moduleData)
         : ObjectModule(thing, moduleData), m_f14(0), m_f18(-1), m_f1c(-1)
     {
@@ -61,6 +69,8 @@ private:
     unsigned int m_f14;
     int m_f18;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class DestroyEnvironmentUpdate : public UpdateModule
@@ -73,6 +83,10 @@ public:
 private:
     unsigned int m_nextCallFrame;
     unsigned int m_flags;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0028CDF0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_0028CE90@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@DestroyEnvironmentUpdate@@UBE?AW4NameKeyType@@XZ" )
 };
 
 // ??0DestroyEnvironmentUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

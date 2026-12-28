@@ -5,6 +5,17 @@
 // on the audio manager singleton TheAudio (0x012ED668), passing a field at
 // +0x2c rather than clearing a handle at +0x34 afterward.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?Rva002D3630Seed@@YGPAHPAH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1022F@BfmeF1022@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@AudioLoopUpgrade@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002D35A0@@QAEXPAVBfmeSeedTarget_NT@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva002D3130Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Gen_002d31b0@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ")() throw(...);
+extern "C" void __identifier("?dup_002d3190@@YAXXZ")() throw(...);
+
 class Gen_dtor_00113f20
 {
 public:
@@ -17,25 +28,30 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class ObjectModule : public Gen_dtor_00113f20
 {
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
@@ -47,6 +63,7 @@ private:
 
 public:
 	virtual ~UpdateModule() {}
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class DamageModuleInterface
@@ -88,10 +105,20 @@ class Rva002D3080
 	: public Rva002D3080WithField, public Rva002D3080ExtraInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_002d3190@@YAXXZ" )
 	virtual ~Rva002D3080();
 
 private:
 	unsigned int m_audioHandle;
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?loadPostProcess@Gen_002d31b0@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002D3130Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_002D35A0@@QAEXPAVBfmeSeedTarget_NT@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@AudioLoopUpgrade@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?bfmeGo1022F@BfmeF1022@@QAEHXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?Rva002D3630Seed@@YGPAHPAH@Z" )
 };
 
 // ??1Rva002D3080@@UAE@XZ

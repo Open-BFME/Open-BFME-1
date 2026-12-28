@@ -14,6 +14,8 @@
 // copies, and the interfaces are left out of the base list so the names do
 // not bind to this TU's own vftables.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 extern "C" const void *__identifier("??_7SlowDeathBehavior@@6BSlowDeathBehaviorInterface@@@")[];
 extern "C" const void *__identifier("??_7SlowDeathBehavior@@6BDieModuleInterface@@@")[];
 
@@ -35,20 +37,24 @@ public:
 
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -56,13 +62,16 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterfaceAnchor() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class __declspec(novtable) SlowDeathBehavior : public UpdateModule

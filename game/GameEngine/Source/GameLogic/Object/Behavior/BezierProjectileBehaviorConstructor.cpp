@@ -25,6 +25,13 @@
 #include <vector>
 
 #include "../../../../Include/Common/ScalarTypes.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@BezierProjectileBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@BezierProjectileBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@BezierProjectileBehavior@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001F0340Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?dup_001f0370@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_001f0350@@YAXXZ")() throw(...);
 typedef unsigned int ObjectID;
 
 
@@ -43,7 +50,6 @@ class Module
 public:
 	Module(const ModuleData *moduleData) : m_moduleData(moduleData) {}
 	virtual ~Module() {}						///< non-trivial: see the header note on the unwind states
-	virtual void moduleAnchor() = 0;
 
 private:
 	const ModuleData *m_moduleData;
@@ -59,13 +65,15 @@ protected:
 
 private:
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: .../Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: .../Include/GameLogic/Module/UpdateModule.h
@@ -73,12 +81,15 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *data) : ObjectModule(thing, data) {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream: .../Include/GameLogic/Module/UpdateModule.h
@@ -97,6 +108,7 @@ enum SleepyUpdatePhase
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *data)
 		: BehaviorModule(thing, data),
 		  m_nextCallFrameAndPhase(0),
@@ -112,6 +124,8 @@ private:
 	UnsignedInt m_nextCallFrameAndPhase;
 	Int m_indexInLogic;
 	SleepyUpdatePhase m_currentUpdatePhase;		///< out to sizeof() == 0x20
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // Plain virtuals rather than virtual destructors, as in the matched destructor:
@@ -153,6 +167,8 @@ class BezierProjectileBehavior
 	  public BezierProjectileBehaviorSecondaryBase<2>
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_001f0350@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot17, BehaviorModuleInterface, "?dup_001f0370@@YAXXZ" )
 	BezierProjectileBehavior(Thing *, const ModuleData *);
 
 private:
@@ -173,6 +189,11 @@ private:
 	Bool m_hasDetonated;						///< retail this+0x80
 	char m_pad81[3];
 	Real m_heightScale;							///< retail this+0x84
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001F0340Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@BezierProjectileBehavior@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@BezierProjectileBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@BezierProjectileBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0BezierProjectileBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

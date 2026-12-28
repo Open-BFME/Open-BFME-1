@@ -16,6 +16,13 @@
 // array-delete-iterator helper -- count 0xA (== MAX_SPAWN_POINTS == 10),
 // element size 0xC, array base at this+0x2C, matching the ctor's layout.
 
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@SpawnPointProductionExitUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva002D1690Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?dup_002d16a0@@YAXXZ")() throw(...);
+
 class Gen_dtor_00113f20
 {
 public:
@@ -30,13 +37,15 @@ class ObjectModule : public Gen_dtor_00113f20
 {
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -44,25 +53,31 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterfaceAnchor() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
 	unsigned int m_14;
 	int m_18;
 	int m_1c;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class FoundationAIUpdateIface3
@@ -87,6 +102,7 @@ class SpawnPointProductionExitUpdate : public UpdateModule,
 	public FoundationAIUpdateIface3
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?dup_002d16a0@@YAXXZ" )
 	virtual ~SpawnPointProductionExitUpdate();
 
 private:
@@ -97,6 +113,11 @@ private:
 	Coord3D m_worldCoordSpawnPoints[MAX_SPAWN_POINTS];
 	float m_worldAngleSpawnPoints[MAX_SPAWN_POINTS];
 	unsigned int m_spawnPointOccupier[MAX_SPAWN_POINTS];
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002D1690Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterfaceAnchor, UpdateModuleInterface, "?update@SpawnPointProductionExitUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??1SpawnPointProductionExitUpdate@@UAE@XZ

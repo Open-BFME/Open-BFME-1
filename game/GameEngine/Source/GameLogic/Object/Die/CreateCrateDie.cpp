@@ -121,6 +121,11 @@ class DamageInfo
 };
 
 #include "../../../../Include/Common/Enums/Relationship.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getClassMemoryPool@CreateCrateDie@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00253F90Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00253ec0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?dup_00200b40@@YAXXZ")() throw(...);
 
 
 
@@ -250,13 +255,15 @@ protected:
 
 private:
 	unsigned char m_data[8];
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
@@ -272,6 +279,7 @@ class DieModule : public ObjectModule,
 	public DieModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	DieModule( Thing *thing, const ModuleData *moduleData )
 		: ObjectModule( thing, moduleData )
 	{
@@ -280,12 +288,15 @@ public:
 	const DieModuleData *getDieModuleData( void ) const { return (const DieModuleData *)getModuleData(); }
 protected:
 	bool isDieApplicable( const DamageInfo *damageInfo ) const { return getDieModuleData()->m_dieMuxData.isDieApplicable( getObject(), damageInfo ); }
+public:
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CreateCrateDie.h
 class CreateCrateDie : public DieModule
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00200b40@@YAXXZ" )
 	CreateCrateDie( Thing *thing, const ModuleData *moduleData );
 	virtual void onDie( const DamageInfo *damageInfo );
 	const CreateCrateDieModuleData *getCreateCrateDieModuleData( void ) const { return (const CreateCrateDieModuleData *)getModuleData(); }
@@ -294,6 +305,16 @@ private:
 	__declspec(noinline) bool testKillerType( CrateTemplate const *currentCrateData, Object *killer );
 	bool testKillerScience( CrateTemplate const *currentCrateData, Object *killer );
 	Object *createCrate( CrateTemplate const *currentCrateData );
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?m@Gen_001ef410@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_00253ec0@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?invoke@Rva00253F90Caller@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@CreateCrateDie@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, ObjectModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot06, ObjectModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot07, ObjectModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, ObjectModule, "?Rva00113D10@@YGXHH@Z" )
 };
 
 CreateCrateDie::CreateCrateDie( Thing *thing, const ModuleData *moduleData )

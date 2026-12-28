@@ -3,6 +3,14 @@
 
 #include <set>
 #include <vector>
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@EmotionTrackerUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva0028FDC0@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@EmotionTrackerUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@EmotionTrackerUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva0028FDB0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?pick@Rva0028F4D0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?dup_0028fdd0@@YAXXZ")() throw(...);
 
 class ModuleData;
 class Object;
@@ -31,13 +39,15 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Thing *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -45,21 +55,25 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData) {}
 	virtual ~BehaviorModule();
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: BehaviorModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0),
@@ -71,6 +85,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_updateState;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class EmotionTrackerUpdateSecondaryBase
@@ -126,6 +142,7 @@ class EmotionTrackerUpdate
 	  public EmotionTrackerUpdateSecondaryBase
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?dup_0028fdd0@@YAXXZ" )
 	EmotionTrackerUpdate(Thing *thing, const ModuleData *moduleData);
 	virtual ~EmotionTrackerUpdate();
 
@@ -138,6 +155,13 @@ private:
 	unsigned int m_distributionIndex;
 	std::set<Gen_t_000ef440_k4> m_emotionTypes;
 	EmotionTrackerStateTail m_state;
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?pick@Rva0028F4D0@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0028FDB0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@EmotionTrackerUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@EmotionTrackerUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot10, ObjectModule, "?get@Rva0028FDC0@@QBEHXZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@EmotionTrackerUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 EmotionTrackerUpdate::EmotionTrackerUpdate(Thing *thing, const ModuleData *moduleData)

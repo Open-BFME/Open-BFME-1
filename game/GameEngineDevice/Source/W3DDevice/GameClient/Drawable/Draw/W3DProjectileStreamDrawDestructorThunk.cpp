@@ -6,6 +6,12 @@
 // pinned ObjectModule destructor. Same base-teardown tail as
 // SpawnPointProductionExitUpdate::~SpawnPointProductionExitUpdate.
 
+#include "../../../../../../GameEngine/Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@AttributeModifierPoolUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@AttributeModifierPoolUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@AttributeModifierPoolUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00369d90@@QAEIXZ")() throw(...);
+
 class Gen_dtor_00113f20
 {
 public:
@@ -20,13 +26,15 @@ class ObjectModule : public Gen_dtor_00113f20
 {
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -34,25 +42,31 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterfaceAnchor() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
 	unsigned int m_14;
 	int m_18;
 	int m_1c;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class W3DProjectileStreamResources
@@ -69,6 +83,11 @@ public:
 
 private:
 	W3DProjectileStreamResources m_resources;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_00369d90@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@AttributeModifierPoolUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@AttributeModifierPoolUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterfaceAnchor, UpdateModuleInterface, "?update@AttributeModifierPoolUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??1W3DProjectileStreamDraw@@UAE@XZ

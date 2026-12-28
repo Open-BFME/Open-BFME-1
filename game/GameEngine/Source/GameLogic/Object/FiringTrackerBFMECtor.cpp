@@ -8,6 +8,13 @@ class ModuleData;
 class Object;
 
 #include "../../../Include/GameLogic/Module/UpdateSleepTime.h"
+#include "../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getDisabledTypesToProcess@PoisonedBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
+extern "C" void __identifier("?update@FiringTracker@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?dup_001b2d70@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@FiringTracker@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@FiringTracker@@MAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva001B2D40Named@@QBEPBDXZ")() throw(...);
 
 
 
@@ -16,7 +23,7 @@ class Object;
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -24,6 +31,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -44,23 +52,28 @@ public:
 
 protected:
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *data) :
 		ObjectModule(thing, data)
 	{
 	}
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *data) :
 		BehaviorModule(thing, data),
 		m_nextCallFrameAndPhase(0),
@@ -77,6 +90,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_pad;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
@@ -117,6 +132,13 @@ private:
 	Coord3D m_lastShotPosition;
 	unsigned int m_value54;
 	AudioHandle m_audioHandle;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001B2D40Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@FiringTracker@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FiringTracker@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot10, ObjectModule, "?dup_001b2d70@@YAXXZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@FiringTracker@@UAE?AW4UpdateSleepTime@@XZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@PoisonedBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 FiringTracker::FiringTracker(Thing *thing, const ModuleData *data) :

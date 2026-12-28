@@ -52,6 +52,20 @@ bool operator==(const Gen_t_002237f0_p4pod&, const Gen_t_002237f0_p4pod&);
 bool operator<(const Gen_t_002237f0_p4pod&, const Gen_t_002237f0_p4pod&);
 
 #include "../object.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@OpenContain@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_002193c0@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?onDelete@OpenContain@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@OpenContain@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?DoXfer@OpenContain@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00226440@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?rva00225960@Rva00225960Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00219380@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?field@Rva00219360Part@@QAEPAVRva00219360Field@@XZ")() throw(...);
+extern "C" void __identifier("?dup_0021b7e0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_00219320@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva002207D0@@YGXPAX@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic
@@ -68,7 +82,7 @@ extern GameLogic *TheGameLogic;
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -76,6 +90,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -88,25 +103,32 @@ private:
 	const void *m_moduleData;
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	unsigned int m_updateState;							///< out to sizeof() == 0x20
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // Declared with a plain virtual rather than a virtual destructor: these are the
@@ -129,6 +151,12 @@ class OpenContain
 	  public OpenContainSecondaryBase<7>				///< vptr at 0x34
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?dup_00219320@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?dup_0021b7e0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?get@Rva00219380@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva00219360Part@@QAEPAVRva00219360Field@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?Rva002207D0@@YGXPAX@Z" )
 	virtual ~OpenContain();
 
 private:
@@ -141,6 +169,14 @@ private:
 	_STL::list<int> m_xferContainIDList;				///< retail this+0x70
 	unsigned char m_unreconstructed_74[0x54];
 	_STL::map<int, Gen_t_002237f0_p4pod> m_mapD;		///< retail this+0xC8
+public:
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?rva00225960@Rva00225960Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_00226440@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?DoXfer@OpenContain@@MAEXAAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@OpenContain@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?onDelete@OpenContain@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, ObjectModule, "?m@Gen_002193c0@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@OpenContain@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??1OpenContain@@UAE@XZ

@@ -13,6 +13,9 @@
 
 
 #include "../../../../Include/Common/Enums/DamageType.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_001fe480@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?d_001fe4d0@@YAXXZ")() throw(...);
 
 
 
@@ -51,7 +54,7 @@ protected:
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class UpdateModuleInterface
@@ -63,12 +66,14 @@ public:
 class BehaviorModule : public Gen_dtor_0110A4F4, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:
@@ -105,6 +110,8 @@ class Rva001FEB50
 	: public UpdateModule, public Rva001FEB50ExtraInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot31, BehaviorModuleInterface, "?m@Gen_001fe480@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?d_001fe4d0@@YAXXZ" )
 	virtual ~Rva001FEB50();
 
 private:

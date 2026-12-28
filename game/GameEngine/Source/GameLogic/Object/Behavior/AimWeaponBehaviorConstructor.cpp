@@ -9,6 +9,10 @@ class ModuleData;
 class Object;
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@AimWeaponBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_001ED0C0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_001ecff0@@QAEIXZ")() throw(...);
 
 
 
@@ -25,6 +29,8 @@ public:
 protected:
 	void *m_moduleData;
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -32,13 +38,14 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateInterfaceAnchor();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // Upstream layout: GameLogic/Module/UpdateModule.h.
@@ -48,6 +55,7 @@ class UpdateModule : public ObjectModule,
 	public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0), m_indexInLogic(-1), m_pad(-1)
@@ -62,6 +70,8 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_indexInLogic;
 	int m_pad;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // BFME-specific subclass; the retail constructor and factory prove this view.
@@ -75,6 +85,10 @@ public:
 
 private:
 	bool m_unreconstructed_20;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_001ecff0@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_001ED0C0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@AimWeaponBehavior@@UBE?AW4NameKeyType@@XZ" )
 };
 
 AimWeaponBehavior::AimWeaponBehavior(Thing *thing, const ModuleData *moduleData)

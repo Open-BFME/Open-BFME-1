@@ -24,6 +24,13 @@ class Object;
 
 
 #include "../../../../Include/Common/ObjectID.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?onDelete@BattlePlanUpdate@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?onObjectCreated@BattlePlanUpdate@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@BattlePlanUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?Rva00286C40@Rva00286C40Self@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00285740Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00285770@@QAEPADXZ")() throw(...);
 
 enum { BRIDGE_MAX_TOWERS = 4 };
 enum { BODY_PRISTINE = 0, BODYDAMAGETYPE_COUNT = 4 };
@@ -48,21 +55,25 @@ public:
 private:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBody();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData) {}
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -70,11 +81,13 @@ class UpdateModuleInterface
 {
 public:
 	virtual void update();
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: BehaviorModule(thing, moduleData),
 		  m_nextCallFrameAndPhase(0), m_indexInLogic(-1), m_updateState(-1) {}
@@ -83,6 +96,8 @@ private:
 	UnsignedInt m_nextCallFrameAndPhase;
 	Int m_indexInLogic;
 	Int m_updateState;
+public:
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 
@@ -138,6 +153,7 @@ class SpecialPowerModule;
 class BattlePlanUpdate : public UpdateModule, public SpecialPowerUpdateInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?m@Gen_00285770@@QAEPADXZ" )
 	BattlePlanUpdate(Thing *thing, const ModuleData *moduleData);
 protected:
 	virtual ~BattlePlanUpdate();
@@ -158,6 +174,12 @@ private:
 	BattlePlanBonuses *m_bonuses;
 	AudioEventRTS m_audio[16];
 	ObjectID m_visionObjectID;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva00285740Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?Rva00286C40@Rva00286C40Self@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@BattlePlanUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, ObjectModule, "?onObjectCreated@BattlePlanUpdate@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?onDelete@BattlePlanUpdate@@UAEXXZ" )
 };
 
 // ??0BattlePlanUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -66,6 +66,8 @@ class Thing;
 class Object;
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_002b1160@@YAXXZ")() throw(...);
 
 // Retail destroys this member with a direct call to
 // StringBase<char>::releaseBuffer (0x00887940) -- the member is a retail
@@ -158,7 +160,9 @@ public:
 	virtual ~BehaviorModule() {}
 };
 
-class BehaviorModuleInterface { public: virtual void behaviorAnchor(); };
+class BehaviorModuleInterface { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
 class UpdateModuleInterface { public: virtual void updateAnchor(); };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -167,6 +171,7 @@ class UpdateModuleInterface { public: virtual void updateAnchor(); };
 class UpdateModule : public BehaviorModule, public BehaviorModuleInterface, public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
 		: BehaviorModule(thing, moduleData), m_nextCallFrameAndPhase(0), m_f18(-1), m_f1c(-1) {}
 	virtual ~UpdateModule() {}
@@ -187,6 +192,7 @@ class CollideModuleInterface { public: virtual void onCollide(); };
 class ToppleUpdate : public UpdateModule, public CollideModuleInterface
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_002b1160@@YAXXZ" )
 	ToppleUpdate(Thing *, const ModuleData *);
 
 protected:

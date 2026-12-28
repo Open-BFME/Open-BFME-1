@@ -17,6 +17,11 @@
 // bytes that fill members with 0xFFFFFFFE and never touch a Thing. This body
 // takes two arguments and forwards both.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_001b2ad0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?dup_0036bc50@@YAXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -36,7 +41,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class ModuleInterface
@@ -53,6 +58,7 @@ class UpdateModule : public BehaviorModule,
 	public ModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	UpdateModule( Thing *thing, const ModuleData *moduleData )
 		: BehaviorModule( thing, moduleData ),
 			m_14( 0 ),
@@ -75,6 +81,9 @@ protected:
 class CastleMemberBehavior : public UpdateModule
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_0036bc50@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z" )
 	CastleMemberBehavior( Thing *thing, const ModuleData *moduleData );
 };
 

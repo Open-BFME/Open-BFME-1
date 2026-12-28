@@ -7,6 +7,12 @@
 // +0x14/+0x18.  These TU-local declarations preserve that ABI without changing
 // the shared reference headers.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getClassMemoryPool@FireWeaponCollide@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?seed@Rva00216570@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva002162E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_002162c0@@QAEPADXZ")() throw(...);
+
 class ModuleData;
 class WeaponTemplate;
 
@@ -42,22 +48,26 @@ protected:
 
 private:
 	Thing *m_thing;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData)
 	{
 	}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class FireWeaponCollideModuleInterface
@@ -116,6 +126,7 @@ extern WeaponStore *TheWeaponStore;
 class FireWeaponCollide : public CollideModule
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_002162c0@@QAEPADXZ" )
 	FireWeaponCollide(Thing *, const ModuleData *);
 	virtual ~FireWeaponCollide();
 
@@ -128,6 +139,10 @@ private:
 
 	Weapon *m_collideWeapon;
 	bool m_everFired;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002162E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?seed@Rva00216570@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FireWeaponCollide@@CAPAVMemoryPool@@XZ" )
 };
 
 // ??0FireWeaponCollide@@QAE@PAVThing@@PBVModuleData@@@Z

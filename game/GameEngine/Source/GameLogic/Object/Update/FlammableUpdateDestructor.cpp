@@ -1,5 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@FlameStep00294410@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva00293360Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?dup_00293370@@YAXXZ")() throw(...);
+
 class Gen_dtor_00113f20
 {
 public:
@@ -13,7 +21,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void getBehaviorModuleInterface() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -21,6 +29,7 @@ class UpdateModuleInterface
 {
 public:
 	virtual void updateModuleInterface() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -28,13 +37,17 @@ class ObjectModule : public Gen_dtor_00113f20
 {
 private:
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -47,6 +60,7 @@ private:
 
 public:
 	virtual ~UpdateModule() {}
+	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DamageModule.h
@@ -88,6 +102,9 @@ extern AudioManager *TheAudio;
 class FlammableUpdate
 	: public UpdateModule, public DamageModuleInterface
 {
+public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_00293370@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
 protected:
 	virtual ~FlammableUpdate();
 
@@ -97,6 +114,11 @@ private:
 	unsigned int m_burnedEndFrame;
 	unsigned int m_damageEndFrame;
 	unsigned int m_audioHandle;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva00293360Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@FlameStep00294410@@QAEHXZ" )
 };
 
 // ??1FlammableUpdate@@MAE@XZ

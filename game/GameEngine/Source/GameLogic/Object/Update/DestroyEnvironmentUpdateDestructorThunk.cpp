@@ -6,6 +6,8 @@
 // attached helper when present, destroys the object, clears the ID, and then
 // runs the shared UpdateModule base teardown at 0x00047C53.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 class ModuleData;
 class Object;
 
@@ -80,7 +82,7 @@ protected:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 class UpdateModuleInterface
@@ -92,12 +94,14 @@ public:
 class BehaviorModule : public BFU_DeepBase, public BehaviorModuleInterface
 {
 public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 	virtual ~BehaviorModule() {}
 };
 
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface
 {
 public:
+	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 
 private:

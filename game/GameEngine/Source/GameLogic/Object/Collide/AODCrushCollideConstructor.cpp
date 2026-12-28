@@ -17,6 +17,9 @@
 // and loses the fields with it. Two levels is past what MSVC inlines on its own
 // - it emits a call to CrushCollide's instead - so both carry __forceinline.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_00215ce0@@YAXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -36,7 +39,7 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -52,6 +55,7 @@ class UpdateModule : public BehaviorModule,
 	public UpdateModuleInterface
 {
 public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
 	__forceinline UpdateModule( Thing *thing, const ModuleData *moduleData )
 		: BehaviorModule( thing, moduleData ),
 		  m_unmodelled_14( 0 ),
@@ -93,6 +97,7 @@ private:
 class AODCrushCollide : public CrushCollide
 {
 public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_00215ce0@@YAXXZ" )
 	AODCrushCollide( Thing *thing, const ModuleData *moduleData );
 };
 
