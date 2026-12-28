@@ -6,7 +6,7 @@
 
 #include "../../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002d16a0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002D1690Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@SpawnPointProductionExitUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -102,7 +102,7 @@ private:
     float m_worldAngleSpawnPoints[MAX_SPAWN_POINTS];
     unsigned int m_spawnPointOccupier[MAX_SPAWN_POINTS];
 public:
-	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?dup_002d16a0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, SPEU_DeepBase, "?name@Rva002D1690Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, SPEU_DeepBase, "?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, SPEU_DeepBase, "?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ" )

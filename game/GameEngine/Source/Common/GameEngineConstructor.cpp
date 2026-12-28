@@ -16,6 +16,31 @@
 // constructors have their bodies here, as in BigObfHookWrappers.cpp, because the
 // compiler has to see that they keep neither argument address.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Enable_Per_Texture_Time_Stamp@ThumbnailManagerClass@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?Gen_0006c170@@YAXXZ")() throw(...);
+extern "C" void __identifier("?_bfme_updateClientSubsystems@GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?_bfme_updateNetworkAndLogic@GameEngine@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ")() throw(...);
+extern "C" void __identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ")() throw(...);
+extern "C" void __identifier("?execute@GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?getQuitting@GameEngine@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?init@GameEngine@@UAEXHQAPAD@Z")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0006b6b0@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0006b700@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?rva0007B420@Rva01075C14Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?serviceWindowsOS@GameEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?setFramesPerSecondLimit@GameEngine@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?setGameInProgress@GameInfo@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@GameEngine@@UAEXXZ")() throw(...);
+
 extern "C" __declspec(dllimport) unsigned int __stdcall timeBeginPeriod( unsigned int period );
 
 typedef int (__cdecl *BigObfHook)( __int64, __int64 );
@@ -153,6 +178,15 @@ public:
 	virtual ~SubsystemInterface();
 
 	void *m_name;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Rva0006B690TailDtor : public SubsystemInterface	// GameEngine
@@ -177,6 +211,33 @@ public:
 	int m_metric50;
 	float m_metric54;
 	int m_metric58;
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?m@Gen_0006b700@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@GameEngine@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@GameEngine@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?init@GameEngine@@UAEXHQAPAD@Z" )
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?execute@GameEngine@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?setFramesPerSecondLimit@GameEngine@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, SubsystemInterface, "?getFramesPerSecondLimit@GameEngine@@UAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot13, SubsystemInterface, "?Enable_Per_Texture_Time_Stamp@ThumbnailManagerClass@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot14, SubsystemInterface, "?getQuitting@GameEngine@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot15, SubsystemInterface, "?Gen_0006c170@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot16, SubsystemInterface, "?serviceWindowsOS@GameEngine@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot17, SubsystemInterface, "?m@Gen_0006b6b0@@QAEDXZ" )
+	BFME_TABLE_SLOT( tableSlot18, SubsystemInterface, "?setGameInProgress@GameInfo@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot19, SubsystemInterface, "?rva0007B420@Rva01075C14Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot20, SubsystemInterface, "?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ" )
+	virtual void tableSlot21() = 0;
+	virtual void tableSlot22() = 0;
+	BFME_TABLE_SLOT( tableSlot23, SubsystemInterface, "?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ" )
+	virtual void tableSlot24() = 0;
+	virtual void tableSlot25() = 0;
+	virtual void tableSlot26() = 0;
+	virtual void tableSlot27() = 0;
+	virtual void tableSlot28() = 0;
+	virtual void tableSlot29() = 0;
+	virtual void tableSlot30() = 0;
+	BFME_TABLE_SLOT( tableSlot31, SubsystemInterface, "?_bfme_updateNetworkAndLogic@GameEngine@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot32, SubsystemInterface, "?_bfme_updateClientSubsystems@GameEngine@@UAEXXZ" )
 };
 
 Rva0006B690TailDtor::Rva0006B690TailDtor()

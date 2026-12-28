@@ -2,6 +2,13 @@
 #include "ascii_string.h"
 #include "Common/INI/INI.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_0042e440@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042e490@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042e4e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042ec80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
+
 template <> inline bool StringBase<char>::isEmpty() const
 {
     return m_data == 0 || m_data->length == 0;
@@ -145,6 +152,8 @@ public:
     Rva0042ECB0() : m_value(0) {}
     virtual void handle();
     int m_value;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table2Slot01, Rva0042ECB0, "??_GGen_dtor_0042ecd0@@UAEPAXI@Z" )
 };
 class Rva0042EC60
 {
@@ -152,10 +161,21 @@ public:
     Rva0042EC60() : m_value(1) {}
     virtual void handle();
     int m_value;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva0042EC60, "??_GGen_dtor_0042ec80@@UAEPAXI@Z" )
 };
-class Rva0042E430 { public: virtual void slot(); };
-class Rva0042E480 { public: virtual void slot(); };
-class Rva0042E4D0 { public: virtual void slot(); };
+class Rva0042E430 { public: virtual void slot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table3Slot01, Rva0042E430, "??_GGen_dtor_0042e440@@UAEPAXI@Z" )
+};
+class Rva0042E480 { public: virtual void slot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table4Slot01, Rva0042E480, "??_GGen_dtor_0042e490@@UAEPAXI@Z" )
+};
+class Rva0042E4D0 { public: virtual void slot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table5Slot01, Rva0042E4D0, "??_GGen_dtor_0042e4e0@@UAEPAXI@Z" )
+};
 
 #define TRANSLATOR(T, N) class T { public: T(); unsigned char m_bytes[N]; };
 TRANSLATOR(LookAtTranslator, 0x1F8)

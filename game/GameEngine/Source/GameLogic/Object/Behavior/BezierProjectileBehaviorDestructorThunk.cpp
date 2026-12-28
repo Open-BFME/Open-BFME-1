@@ -23,8 +23,8 @@ extern "C" void __identifier("?update@BezierProjectileBehavior@@UAE?AW4UpdateSle
 extern "C" void __identifier("?getModuleNameKey@BezierProjectileBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?xfer@BezierProjectileBehavior@@MAEXPAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva001F0340Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_001f0370@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_001f0350@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
@@ -98,8 +98,8 @@ class BezierProjectileBehavior
 	  public BezierProjectileBehaviorSecondaryBase<2>		///< vptr at 0x24
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_001f0350@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot17, BehaviorModuleInterface, "?dup_001f0370@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot17, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 protected:
 	virtual ~BezierProjectileBehavior();
 

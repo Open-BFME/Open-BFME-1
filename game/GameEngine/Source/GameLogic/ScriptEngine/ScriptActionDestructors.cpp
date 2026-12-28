@@ -11,6 +11,10 @@ void __cdecl operator delete(void *);
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_00351010@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+
 class ObjectStatusMask
 {
 	unsigned int m_bits[2];
@@ -50,6 +54,10 @@ private:
 	ScriptAction *m_nextAction;
 	bool m_hasWarnings;
 	int m_bfmeActionTail;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, ScriptAction, "??_GGen_dtor_00351010@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, ScriptAction, "?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
 };
 
 ScriptAction::~ScriptAction(void)

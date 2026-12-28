@@ -56,8 +56,8 @@ extern "C" void __identifier("?rva00225960@Rva00225960Owner@@QAEXXZ")() throw(..
 extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?get@Rva00219380@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?field@Rva00219360Part@@QAEPAVRva00219360Field@@XZ")() throw(...);
-extern "C" void __identifier("?dup_0021b7e0@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_00219320@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0022ef00@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?Rva002207D0@@YGXPAX@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
@@ -203,8 +203,8 @@ class OpenContain
 {
 public:
 	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
-	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?dup_00219320@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?dup_0021b7e0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?m@Gen_0022ef00@@QAEPADXZ" )
 	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?get@Rva00219380@@QAEPAXXZ" )
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva00219360Part@@QAEPAVRva00219360Field@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?Rva002207D0@@YGXPAX@Z" )

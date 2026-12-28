@@ -1,3 +1,8 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva000EDC20NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_000edc30@@QAEIXZ")() throw(...);
+
 extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /O2
 //
@@ -55,12 +60,19 @@ class BfmeSnapshotBase
 {
 public:
 	virtual ~BfmeSnapshotBase(void) {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class DelayedLuaEventList : public BfmeSnapshotBase
 {
 public:
 	BfmeDelayedLuaEvent m_bfmeEvents[3];			// +0x04
+	BFME_TABLE_SLOT( tableSlot01, BfmeSnapshotBase, "?Rva000EDC20NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeSnapshotBase, "?m@Gen_000edc30@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeSnapshotBase, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
 };
 
 class BfmeOwnerBR

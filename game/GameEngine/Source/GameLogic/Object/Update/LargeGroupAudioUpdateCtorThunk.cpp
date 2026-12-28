@@ -7,7 +7,7 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeGo988B@BfmeE988@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSaveBH@BfmeHostBH@@QAEXPAVBfmeAgentBH@@@Z")() throw(...);
-extern "C" void __identifier("?dup_00295f90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@LargeGroupAudioUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00297370FlagGuard@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva00296D40Named@@QBEPBDXZ")() throw(...);
@@ -115,7 +115,7 @@ private:
     bool m_f65;
 public:
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot35, BehaviorModuleInterface, "?dup_00295f90@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot35, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, LGAU_DeepBase, "?name@Rva00296D40Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, LGAU_DeepBase, "?bfmeSaveBH@BfmeHostBH@@QAEXPAVBfmeAgentBH@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, LGAU_DeepBase, "?getModuleNameKey@LargeGroupAudioUpdate@@UBE?AW4NameKeyType@@XZ" )

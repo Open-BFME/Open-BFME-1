@@ -12,6 +12,16 @@
 // function (missing its ecx=this argument) -- fixed here by modelling it as
 // a member call so the compiler reloads ecx=esi itself, matching retail.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_004705f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bringForward@WindowLayout@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?destroyWindows@WindowLayout@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?hide@WindowLayout@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z")() throw(...);
+
 class BfmeMgr19E
 {
 public:
@@ -39,6 +49,15 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=??1WindowLayout@@UAE@XZ")
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
 };
 
 struct Rva00470360Inner
@@ -69,6 +88,15 @@ public:
 private:
 	unsigned char m_pad[ 0x24 - 4 ];
 	Rva00470360Inner *m_ptr;
+public:
+	BFME_TABLE_SLOT( tableSlot01, Rva0001FF0ABase, "??_GGen_dtor_004705f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva0001FF0ABase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva0001FF0ABase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, Rva0001FF0ABase, "?hide@WindowLayout@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva0001FF0ABase, "?bringForward@WindowLayout@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Rva0001FF0ABase, "?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot07, Rva0001FF0ABase, "?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot08, Rva0001FF0ABase, "?destroyWindows@WindowLayout@@UAEXXZ" )
 };
 
 // ??1Rva00470360@@UAE@XZ

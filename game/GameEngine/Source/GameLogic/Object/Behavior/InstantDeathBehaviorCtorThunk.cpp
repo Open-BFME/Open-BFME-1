@@ -7,7 +7,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_ranges.h"
 extern "C" void __identifier("??_GInstantDeathBehavior@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?dup_00200b40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@InstantDeathBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00200890Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00200BF0Named@@QBEPBDXZ")() throw(...);
@@ -65,7 +65,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?Rva00119EE0@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?Rva00119EF0ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00200b40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )

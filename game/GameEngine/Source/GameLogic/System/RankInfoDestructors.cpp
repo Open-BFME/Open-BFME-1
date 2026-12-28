@@ -28,6 +28,16 @@
 
 #include "unicode_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?init@RankInfoStore@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@RankInfoStore@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@RankInfoStore@@UAEXXZ")() throw(...);
+
 // Retail inlines ~UnicodeString: temporaries are released by a direct call to
 // StringBase<unsigned short>::releaseBuffer (0x008881D0), not the ??1UnicodeString stub.
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
@@ -85,6 +95,16 @@ public:
 
 private:
 	int m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/RankInfo.h
@@ -95,6 +115,10 @@ public:
 
 private:
 	std::vector<RankInfo *> m_ranks;
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@RankInfoStore@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@RankInfoStore@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@RankInfoStore@@UAEXXZ" )
 };
 
 // ??1RankInfo@@MAE@XZ

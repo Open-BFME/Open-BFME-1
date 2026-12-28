@@ -5,7 +5,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002B2150@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002b2360@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@WallUpgradeUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?m@Gen_002b2350@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?update@WallUpgradeUpdate@@MAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -72,7 +72,7 @@ private:
     unsigned int m_f2c;
     bool m_f30;
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_002b2360@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, WUU_DeepBase, "?m@Gen_002b2350@@QAEIXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, WUU_DeepBase, "?bfmeSeed@Gen_002B2150@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, WUU_DeepBase, "?getModuleNameKey@WallUpgradeUpdate@@UBE?AW4NameKeyType@@XZ" )

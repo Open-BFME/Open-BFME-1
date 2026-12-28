@@ -34,8 +34,8 @@ extern "C" void __identifier("?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z")() throw(..
 extern "C" void __identifier("?name@Rva001F3570Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_001f35e0@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?field@Rva001F35C0Part@@QAEPAVRva001F35C0Field@@XZ")() throw(...);
-extern "C" void __identifier("?dup_001f35a0@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_001f3580@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 typedef std::list<ObjectID> ObjectIDList;
 
 enum { BRIDGE_MAX_TOWERS = 4 };
@@ -147,10 +147,10 @@ class BridgeBehavior : public UpdateModule,
 					   public DieModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_001f35a0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva001F35C0Part@@QAEPAVRva001F35C0Field@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001f35e0@@QAEPADXZ" )
-	BFME_TABLE_SLOT( behaviorSlot11, BehaviorModuleInterface, "?dup_001f3580@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot11, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BridgeBehavior(Thing *thing, const ModuleData *moduleData);
 	virtual ~BridgeBehavior();
 

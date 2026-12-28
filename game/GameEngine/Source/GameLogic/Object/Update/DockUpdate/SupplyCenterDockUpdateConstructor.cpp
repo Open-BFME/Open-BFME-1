@@ -7,7 +7,7 @@
 extern "C" void __identifier("??_GDockUpdate@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GSupplyCenterDockUpdate@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?apply@Rva002CF610@@QAEHXZ")() throw(...);
-extern "C" void __identifier("?dup_002cf150@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@SupplyCenterDockUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva002CF1A0Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?loadPostProcess@DockUpdate@@MAEXXZ")() throw(...);
@@ -90,7 +90,7 @@ class SupplyCenterDockUpdate : public DockUpdate
 {
 public:
 	SupplyCenterDockUpdate(Thing *thing, const ModuleData *moduleData);
-	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?dup_002cf150@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GSupplyCenterDockUpdate@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva002CF140Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva002CF1A0Caller@@QAEXPAVFlagPairTarget@@@Z" )

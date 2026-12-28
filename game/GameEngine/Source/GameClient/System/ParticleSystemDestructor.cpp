@@ -22,6 +22,13 @@
 // spellings; m_nameBC keeps its offset.
 #include "ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@ParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?createParticle@ParticleSystem@@MAEPAVParticle@@PBVParticleInfo@@W4ParticlePriorityType@@_N@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@ParticleSystem@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005CE3A0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@ParticleSystem@@UAE_NH@Z")() throw(...);
+
 typedef unsigned int ParticleSystemID;
 typedef unsigned int DrawableID;
 typedef unsigned int ObjectID;
@@ -58,6 +65,12 @@ class ParticleSystemInfo
 public:
 	virtual ~ParticleSystemInfo();
 	unsigned char m_info[0x94];
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
 };
 }
 
@@ -152,6 +165,12 @@ private:
 	BfmeThingOF *m_controlParticle;			// +0x1A0
 	unsigned char m_pad1A4[0x1B0 - 0x1A4];
 	Rva005CDFF0 m_member1B0;			// +0x1B0
+public:
+	BFME_TABLE_SLOT( tableSlot01, ParticleSystemInfo, "?loadPostProcess@ParticleSystem@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ParticleSystemInfo, "?name@Rva005CE3A0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, ParticleSystemInfo, "?DoXfer@ParticleSystem@@UAEXAAVXfer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, ParticleSystemInfo, "?update@ParticleSystem@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, ParticleSystemInfo, "?createParticle@ParticleSystem@@MAEPAVParticle@@PBVParticleInfo@@W4ParticlePriorityType@@_N@Z" )
 };
 
 // ??0ParticleSystemHandle@@QAE@PAVParticleSystem@@@Z absent-from-retail

@@ -30,6 +30,21 @@
 // locally rather than through a shim header because any file under
 // inputs/reference/shims/ forces the full gate.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZM@BfmeOrderZM@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZN@BfmeOrderZN@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00673830Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00673A40WordGetter@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getSortNumber@NetAckStage1CommandMsg@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 typedef int Int;
 
 enum { MAX_SLOTS = 8 };
@@ -85,6 +100,11 @@ protected:
 	UnsignedShort m_id;								// this+0x10
 	NetCommandType m_commandType;					// this+0x14
 	Int m_referenceCount;							// this+0x18
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 void NetCommandMsg::attach()
@@ -123,6 +143,7 @@ public:
 	UnsignedByte getLeavingPlayerID();
 	void setLeavingPlayerID(UnsignedByte v);
 	UnsignedByte m_leavingPlayerID;
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZM@BfmeOrderZM@@QAE?AVAsciiString@@XZ" )
 };
 
 NetPlayerLeaveCommandMsg::NetPlayerLeaveCommandMsg() : NetCommandMsg()
@@ -140,6 +161,7 @@ public:
 	void setPlayerIndex(UnsignedInt v);
 	UnsignedInt getPlayerIndex();
 	UnsignedInt m_playerIndex;
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZN@BfmeOrderZN@@QAE?AVAsciiString@@XZ" )
 };
 
 NetDestroyPlayerCommandMsg::NetDestroyPlayerCommandMsg() : NetCommandMsg()
@@ -319,6 +341,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20, BFME-only
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?getSortNumber@NetAckStage1CommandMsg@@UAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ" )
 };
 
 NetAckStage1CommandMsg::NetAckStage1CommandMsg() : NetCommandMsg()
@@ -382,6 +406,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20, BFME-only
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00673830Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ" )
 };
 
 NetAckBothCommandMsg::NetAckBothCommandMsg() : NetCommandMsg()
@@ -415,6 +441,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20, BFME-only
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00673A40WordGetter@@QBEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ" )
 };
 
 NetAckStage2CommandMsg::NetAckStage2CommandMsg() : NetCommandMsg()
@@ -578,6 +606,7 @@ public:
 
 	UnsignedInt m_leaveFrame; // +0x1C
 	Int m_leavingPlayerID; // +0x20
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ" )
 };
 
 BFMENetInformPlayerLeaveFrameCommandMsg::BFMENetInformPlayerLeaveFrameCommandMsg()
@@ -617,6 +646,7 @@ public:
 
 	UnsignedInt m_firstFrame; // +0x1C
 	UnsignedInt m_lastFrame; // +0x20
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ" )
 };
 
 BFMENetRequestFrameDataCommandMsg::BFMENetRequestFrameDataCommandMsg()

@@ -4,6 +4,10 @@
 // The owner releases its array and linked-list members, then destroys the
 // inline element array and its two strings in reverse declaration order.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_001906d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?guard@Rva00190700Guard@@QAE_NPAX0@Z")() throw(...);
+
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -46,6 +50,10 @@ private:
 	AsciiString m_description;
 	char m_gap2[0x10];
 	BfmeElemBX m_elements[6];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeOwnVVB, "??_GGen_dtor_001906d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeOwnVVB, "?guard@Rva00190700Guard@@QAE_NPAX0@Z" )
 };
 
 BfmeOwnVVB::~BfmeOwnVVB()

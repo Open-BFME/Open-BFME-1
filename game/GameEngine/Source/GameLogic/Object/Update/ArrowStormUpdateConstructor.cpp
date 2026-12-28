@@ -13,7 +13,7 @@
 #include <list>
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_00257830@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ")() throw(...);
 
 class Thing;
@@ -71,7 +71,7 @@ private:
     unsigned char m_pad[0xC4];
 public:
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_00257830@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ" )
 };
 

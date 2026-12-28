@@ -23,6 +23,8 @@
 //     stores instead of being hoisted over.
 // The instruction stream is unchanged by either device; both only pin order.
 
+#include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+
 class Thing;
 class ModuleData;
 class Drawable;
@@ -51,6 +53,8 @@ class DebrisDrawInterface
 {
 public:
 	virtual void debrisDrawInterfaceAnchor();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 class __declspec(novtable) W3DDebrisDraw : public DrawModule, public DebrisDrawInterface

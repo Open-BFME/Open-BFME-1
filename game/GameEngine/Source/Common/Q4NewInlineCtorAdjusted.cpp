@@ -1,4 +1,9 @@
 // cl: /EHsc
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva005E5E20Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_00007289@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E5E30Named@@QBEPBDXZ")() throw(...);
+
 //
 // Seven 102-byte __thiscall members identical in shape to
 // Q4NewInlineCtorMembers.cpp except that the receiver is ADJUSTED BY -0x14
@@ -276,6 +281,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ(void) { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 // The matched 133-byte BfmeA1189 body is also defined here.
@@ -286,6 +295,9 @@ public:
 	BfmeA1189(void);
 	BfmeQuad1189 m_bfme04[8];
 	float m_bfme84;
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?Rva005E5E20Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva005E5E30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?bfmeAccept@BfmeSubAccept_00007289@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 BfmeA1189::BfmeA1189(void)

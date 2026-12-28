@@ -5,7 +5,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002A1280@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002a1600@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDisabledTypesToProcess@SlowDeathBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@RespawnUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002A15F0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@RespawnUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -80,7 +80,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, RU_DeepBase, "?bfmeSeed@Gen_002A1280@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, RU_DeepBase, "?getModuleNameKey@RespawnUpdate@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@RespawnUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
-	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_002a1600@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@SlowDeathBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0RespawnUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

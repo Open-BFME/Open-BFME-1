@@ -12,6 +12,14 @@
 // (freeAllTextures, then its two hash tables), destroys the light environment at +0x24
 // and restores the base vtable 0x011283AC.
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?addDecal@Rva007B4180Manager@@QAEPAVW3DProjectedShadow@@PAVRenderObjClass@@PAUBFMEShadowTypeInfo@@_N2@Z")() throw(...);
+extern "C" void __identifier("?addDecal@W3DProjectedShadowManager@@UAEPAVShadow@@PAUShadowTypeInfo@2@@Z")() throw(...);
+extern "C" void __identifier("?createShadowPairRva007B4940@W3DProjectedShadowManager@@UAEPAVRva007B3B80@@HPAVRenderObjClass@@PAUBFMEShadowTypeInfo@@1@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva007AE9C0Dispatcher@@QAEXIII@Z")() throw(...);
+extern "C" void __identifier("?forwardIf@Rva007AE9C0Dispatcher@@QAEIIPAXII@Z")() throw(...);
+extern "C" void __identifier("?rva007B4620@W3DProjectedShadowManager@@UAEXXZ")() throw(...);
+
 class HashTableClass
 {
 public:
@@ -93,6 +101,12 @@ class ProjectedShadowManager
 {
 public:
 	virtual ~ProjectedShadowManager() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
 };
 
 class W3DProjectedShadowManager : public ProjectedShadowManager
@@ -112,6 +126,13 @@ private:
 	ShadowLightEnvironment m_lightEnvironment;	// +0x24
 	BfmeSub928F *m_textureManager;	// +0x24C
 	void *m_250;
+public:
+	BFME_TABLE_SLOT( tableSlot01, ProjectedShadowManager, "?rva007B4620@W3DProjectedShadowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ProjectedShadowManager, "?addDecal@W3DProjectedShadowManager@@UAEPAVShadow@@PAUShadowTypeInfo@2@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, ProjectedShadowManager, "?addDecal@Rva007B4180Manager@@QAEPAVW3DProjectedShadow@@PAVRenderObjClass@@PAUBFMEShadowTypeInfo@@_N2@Z" )
+	BFME_TABLE_SLOT( tableSlot04, ProjectedShadowManager, "?forward@Rva007AE9C0Dispatcher@@QAEXIII@Z" )
+	BFME_TABLE_SLOT( tableSlot05, ProjectedShadowManager, "?forwardIf@Rva007AE9C0Dispatcher@@QAEIIPAXII@Z" )
+	BFME_TABLE_SLOT( tableSlot06, ProjectedShadowManager, "?createShadowPairRva007B4940@W3DProjectedShadowManager@@UAEPAVRva007B3B80@@HPAVRenderObjClass@@PAUBFMEShadowTypeInfo@@1@Z" )
 };
 
 W3DProjectedShadowManager::~W3DProjectedShadowManager()

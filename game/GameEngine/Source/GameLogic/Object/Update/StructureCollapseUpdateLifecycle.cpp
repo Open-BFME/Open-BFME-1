@@ -11,7 +11,7 @@ class BodyModuleInterface;
 extern "C" void __identifier("?getModuleNameKey@StructureCollapseUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002AE710@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva002AE2E0Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_002ae2f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Module
 {
@@ -71,7 +71,7 @@ class DieModuleInterface { public: virtual void onDie(); };
 class StructureCollapseUpdate : public UpdateModule, public DieModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_002ae2f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
     StructureCollapseUpdate(Thing *, const ModuleData *);
 protected:
     virtual ~StructureCollapseUpdate();

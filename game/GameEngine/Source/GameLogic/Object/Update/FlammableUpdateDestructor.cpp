@@ -6,7 +6,7 @@ extern "C" void __identifier("?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPo
 extern "C" void __identifier("?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00293360Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
-extern "C" void __identifier("?dup_00293370@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Gen_dtor_00113f20
 {
@@ -104,7 +104,7 @@ class FlammableUpdate
 	: public UpdateModule, public DamageModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_00293370@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
 protected:
 	virtual ~FlammableUpdate();

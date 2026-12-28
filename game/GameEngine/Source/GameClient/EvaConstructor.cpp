@@ -58,6 +58,15 @@
 #include "ascii_string.h"
 #include <hash_map>
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Eva@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@Eva@@UAEXXZ")() throw(...);
+
 // Retail's unwind map registers a cleanup entry for each of the three vector
 // members and for the live check vector, so all four are non-trivially
 // destructible here.  A destructor defined empty inside the class is dropped
@@ -206,6 +215,15 @@ public:
 
 private:
 	void *m_name;				// +0x04
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // BFME-only: the global settings bundle INI::parseMiscEvaData parses at
@@ -242,6 +260,9 @@ private:
 	Int                  m_resetCount;			// +0x58
 	Bool                 m_enabled;				// +0x5c
 	MiscEvaDataFields    m_miscEvaData;			// +0x60
+public:
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@Eva@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@Eva@@UAEXXZ" )
 };
 
 Eva::Eva( void )

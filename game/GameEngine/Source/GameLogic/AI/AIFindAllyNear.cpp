@@ -11,6 +11,9 @@
 
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z")() throw(...);
+
 class Object
 {
 public:
@@ -35,6 +38,8 @@ public:
 
 protected:
 	PartitionFilter *m_next;
+public:
+	BFME_TABLE_BASE
 };
 
 // Each filter below is an ordinary (non-novtable) class, so VC7.1 emits its
@@ -88,6 +93,7 @@ public:
 	virtual ~BfmeObjEQT() {}
 
 	Object *m_object;
+	BFME_TABLE_SLOT( tableSlot03, PartitionFilter, "?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z" )
 };
 
 class __declspec(novtable) PartitionFilterRejectBuildings : public PartitionFilter

@@ -1,4 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeReset@Gen_00490C50@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?init@GameSpyLoadScreen@@UAEXPAVGameInfo@@@Z")() throw(...);
+extern "C" void __identifier("?processProgress@GameSpyLoadScreen@@UAEXHH@Z")() throw(...);
+extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+
 // Open-BFME7: two more members of the address-derived linked-object family
 // whose base destructor landed in Rva00490350LinkedDestructor.cpp. The base
 // keeps every instance on a singly linked list headed by Rva00490350Head
@@ -52,6 +58,8 @@ protected:
 		int m_token;
 		bool m_flag;
 	};
+public:
+	BFME_TABLE_BASE
 };
 
 extern "C" void __identifier("?updateProgress@Rva00490350Derived@@UAEXH@Z")() throw(...);
@@ -101,6 +109,10 @@ class Rva00490470 : public Rva00490350Base
 public:
 	virtual ~Rva00490470();
 	virtual void slot1();
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350Base, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 Rva00490470::~Rva00490470()
@@ -137,6 +149,11 @@ private:
 	int m_count130;
 	int m_table9[8];
 	int m_table10[8];
+public:
+	BFME_TABLE_SLOT( tableSlot02, Rva00490350Base, "?init@GameSpyLoadScreen@@UAEXPAVGameInfo@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00490350Base, "?bfmeReset@Gen_00490C50@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00490350Base, "?processProgress@GameSpyLoadScreen@@UAEXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350Base, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 Rva00490A30::Rva00490A30()

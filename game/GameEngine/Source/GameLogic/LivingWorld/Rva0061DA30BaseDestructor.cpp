@@ -9,6 +9,17 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 #include "ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")() throw(...);
+extern "C" void __identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0061d140@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?refresh@Gen0060BE20@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?rva0061DF60@BfmeAnimationHolder@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z")() throw(...);
+
 extern const char g_Rva0107301CEmptyString[];
 
 // The reference-counted objects at +0x08..+0x10: slot 0 deletes, the count
@@ -67,6 +78,16 @@ public:
 	Rva0061E3E0RefObject *m_object10;
 	Rva0077B3F0Handle m_particleSystem;
 	ParticleSystemID m_particleSystemID;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva01117624Owner, "?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva01117624Owner, "?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva01117624Owner, "?refresh@Gen0060BE20@@AAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva01117624Owner, "?rva0061DF60@BfmeAnimationHolder@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Rva01117624Owner, "?Rva0061E080@Rva0061E080Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Rva01117624Owner, "?Rva0061E230@Rva0061E230Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, Rva01117624Owner, "?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot08, Rva01117624Owner, "?m@Gen_0061d140@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, Rva01117624Owner, "?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ" )
 };
 
 // ??1Rva01117624Owner@@QAE@XZ

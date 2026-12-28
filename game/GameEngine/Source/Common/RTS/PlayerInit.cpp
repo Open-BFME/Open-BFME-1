@@ -20,6 +20,11 @@
 
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@Squad@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva000D1970Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Squad@@MAEXPAVXfer@@@Z")() throw(...);
+
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)
 
@@ -145,6 +150,10 @@ protected:
 	virtual ~Squad();
 public:
 	UnsignedInt m_04, m_08, m_0c, m_10, m_14, m_18;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Squad, "?loadPostProcess@Squad@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Squad, "?name@Rva000D1970Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Squad, "?xfer@Squad@@MAEXPAVXfer@@@Z" )
 };
 
 class Rva000C81E0

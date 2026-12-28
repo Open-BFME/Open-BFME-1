@@ -1,4 +1,45 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAD@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAE@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAF@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAG@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAH@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAI@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAM@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUICoord3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURGBColor@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURealRange@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURegion2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAURegion3D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVCoord2D@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVSnapshot@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AAVVersion@0@@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AA_J@Z")() throw(...);
+extern "C" void __identifier("??8Xfer@@UAEAAV0@AA_N@Z")() throw(...);
+extern "C" void __identifier("?IsCRC@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?IsLightCRC@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?IsLoading@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?IsStoring@Xfer@@UBE_NXZ")() throw(...);
+extern "C" void __identifier("?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z")() throw(...);
+extern "C" void __identifier("?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z")() throw(...);
+extern "C" void __identifier("?XferEnum@XferSave@@UAEXPAXPBXI@Z")() throw(...);
+extern "C" void __identifier("?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z")() throw(...);
+extern "C" void __identifier("?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z")() throw(...);
+extern "C" void __identifier("?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z")() throw(...);
+extern "C" void __identifier("?endBlock@XferSave@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0006B390True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?method@Rva009D6E00@@UAEXI@Z")() throw(...);
+extern "C" void __identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z")() throw(...);
+
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -18,6 +59,44 @@ class BfmeBaseR_009D83D0
 {
 public:
 	virtual ~BfmeBaseR_009D83D0(void) {}
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseR_009D83D0, "?IsLoading@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseR_009D83D0, "?IsStoring@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseR_009D83D0, "?IsCRC@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeBaseR_009D83D0, "?IsLightCRC@Xfer@@UBE_NXZ" )
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	BFME_TABLE_SLOT( tableSlot08, BfmeBaseR_009D83D0, "?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z" )
+	BFME_TABLE_SLOT( tableSlot09, BfmeBaseR_009D83D0, "?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot10, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAVVersion@0@@Z" )
+	virtual void tableSlot11() = 0;
+	BFME_TABLE_SLOT( tableSlot12, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAVSnapshot@@@Z" )
+	BFME_TABLE_SLOT( tableSlot13, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z" )
+	BFME_TABLE_SLOT( tableSlot14, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z" )
+	BFME_TABLE_SLOT( tableSlot15, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURGBColor@@@Z" )
+	BFME_TABLE_SLOT( tableSlot16, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURealRange@@@Z" )
+	BFME_TABLE_SLOT( tableSlot17, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot18, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURegion2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot19, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAUICoord2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot20, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAVCoord2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot21, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot22, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAURegion3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot23, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAUICoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot24, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z" )
+	BFME_TABLE_SLOT( tableSlot25, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot26, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot27, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAM@Z" )
+	BFME_TABLE_SLOT( tableSlot28, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AA_J@Z" )
+	BFME_TABLE_SLOT( tableSlot29, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAI@Z" )
+	BFME_TABLE_SLOT( tableSlot30, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAH@Z" )
+	BFME_TABLE_SLOT( tableSlot31, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAG@Z" )
+	BFME_TABLE_SLOT( tableSlot32, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAF@Z" )
+	BFME_TABLE_SLOT( tableSlot33, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAE@Z" )
+	BFME_TABLE_SLOT( tableSlot34, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AAD@Z" )
+	BFME_TABLE_SLOT( tableSlot35, BfmeBaseR_009D83D0, "??8Xfer@@UAEAAV0@AA_N@Z" )
+	BFME_TABLE_SLOT( tableSlot36, BfmeBaseR_009D83D0, "?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z" )
+	virtual void tableSlot37() = 0;
 };
 
 struct Gen_t_009d80b0_p12cd
@@ -61,6 +140,14 @@ private:
 	_STL::vector<int> m_bfmeVector;
 	BfmeHashMapA009D83D0 m_bfmeB;
 	BfmeHashMapB009D83D0 m_bfmeC;
+public:
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseR_009D83D0, "?get@Rva0006B390True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeBaseR_009D83D0, "?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeBaseR_009D83D0, "?endBlock@XferSave@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeBaseR_009D83D0, "?method@Rva009D6E00@@UAEXI@Z" )
+	BFME_TABLE_SLOT( tableSlot11, BfmeBaseR_009D83D0, "?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z" )
+	BFME_TABLE_SLOT( tableSlot12, BfmeBaseR_009D83D0, "?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot37, BfmeBaseR_009D83D0, "?XferEnum@XferSave@@UAEXPAXPBXI@Z" )
 };
 
 Gen_009D83D0::Gen_009D83D0(void)

@@ -3,8 +3,8 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("??_GDeflectSpecialPower@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_0025A590@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_0025a220@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_0025a240@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?get@Rva0025A300@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@DeflectSpecialPower@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva0025A2F0Named@@QBEPBDXZ")() throw(...);
@@ -91,8 +91,8 @@ private:
 	unsigned char m_byte3D;
 public:
 	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?get@Rva0025A300@@QAEPAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?dup_0025a240@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_0025a220@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GDeflectSpecialPower@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva0025A2F0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?bfmeSeed@Gen_0025A590@@QAEXPAVBfmeSeedTarget@@@Z" )

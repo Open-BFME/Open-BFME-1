@@ -1,6 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
 #include "../../../../Include/Common/bfme_table_slot.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E61F0Named@@QBEPBDXZ")() throw(...);
+
 extern "C" void __identifier("??_GGen_dtor_005e8040@@UAEPAXI@Z")() throw(...);
 
 extern float GetGameClientRandomValueReal( float low, float high,
@@ -31,6 +35,10 @@ public:
 
 protected:
 	float m_sample;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot02, BaseY005E6160Value, "?name@Rva005E61F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BaseY005E6160Value, "?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class BaseY005E6160

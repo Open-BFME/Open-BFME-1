@@ -1,4 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@ObjectTypes@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001DC250Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@ObjectTypes@@MAEXPAVXfer@@@Z")() throw(...);
+
 // Open-BFME: lift the gen-asm dump for ObjectTypes::ObjectTypes() (GameLogic/Object/ObjectTypes.cpp)
 // to a standalone C++ thunk.
 //
@@ -42,6 +47,11 @@ private:
     void *m_objTypesBegin;
     void *m_objTypesEnd;
     void *m_objTypesCap;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, ObjectTypes, "?loadPostProcess@ObjectTypes@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ObjectTypes, "?name@Rva001DC250Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, ObjectTypes, "?xfer@ObjectTypes@@MAEXPAVXfer@@@Z" )
 };
 
 // ??0ObjectTypes@@QAE@XZ

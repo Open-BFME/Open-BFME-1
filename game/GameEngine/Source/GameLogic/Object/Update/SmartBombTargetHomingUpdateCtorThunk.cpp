@@ -5,7 +5,7 @@
 extern "C" void __identifier("?Rva00287400Seed@@YGPAHPAH@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00286E30@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeUpdate@Gen_00287670@@QAEHXZ")() throw(...);
-extern "C" void __identifier("?dup_00287050@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@BloodthirstyUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva00287040Named@@QBEPBDXZ")() throw(...);
 
@@ -90,7 +90,7 @@ private:
     unsigned int m_targetY;
     unsigned int m_targetZ;
 public:
-	BFME_TABLE_SLOT( behaviorSlot36, BehaviorModuleInterface, "?dup_00287050@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot36, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00287040Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00286E30@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@BloodthirstyUpdate@@UBE?AW4NameKeyType@@XZ" )

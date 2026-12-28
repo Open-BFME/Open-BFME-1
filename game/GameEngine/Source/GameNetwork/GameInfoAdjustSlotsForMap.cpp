@@ -7,6 +7,10 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include "ascii_string.h"
 #include "unicode_string.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?get@Rva0006E6F0Null@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0006E700Null@@QAEPAXXZ")() throw(...);
+
 inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::UnicodeString(const UnicodeString &s) {
   ((StringBase<unsigned short> *)this)
@@ -121,6 +125,10 @@ private:
   int m_nat;
   unsigned int m_lastFrameInGame;
   bool m_disconnected;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, GameSlot, "?get@Rva0006E6F0Null@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, GameSlot, "?get@Rva0006E700Null@@QAEPAXXZ" )
 };
 typedef char GameSlotSizeCheck[sizeof(GameSlot) == 0x44 ? 1 : -1];
 

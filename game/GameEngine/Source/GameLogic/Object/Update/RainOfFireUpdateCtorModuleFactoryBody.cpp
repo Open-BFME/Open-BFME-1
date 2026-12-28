@@ -4,7 +4,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002A0B40@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002a0a10@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getKey@Rva002A0A40@@SAIXZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Gen002A0BD0@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva002A0A00Named@@QBEPBDXZ")() throw(...);
@@ -94,7 +94,7 @@ private:
     unsigned int m_f30;
     float m_f34;
 public:
-	BFME_TABLE_SLOT( behaviorSlot30, BehaviorModuleInterface, "?dup_002a0a10@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot30, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot01, ROFU_DeepBase, "?loadPostProcess@Gen002A0BD0@@UAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, ROFU_DeepBase, "?name@Rva002A0A00Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ROFU_DeepBase, "?bfmeSeed@Gen_002A0B40@@QAEXPAVBfmeSeedTarget@@@Z" )

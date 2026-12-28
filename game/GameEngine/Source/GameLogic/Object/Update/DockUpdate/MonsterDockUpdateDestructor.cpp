@@ -2,7 +2,7 @@
 
 #include "../../../../../Include/Common/bfme_behavior_module_ranges.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002CDC70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002cdaa0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@MonsterDockUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@DockUpdate@@MAEXXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_002cda90@@QAEIXZ")() throw(...);
@@ -67,7 +67,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?Rva00119FD0Zero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot20, BehaviorModuleInterface, "?Rva00119FE0ReturnZero@@YAHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?dup_002cdaa0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?Rva0011A000ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot23, BehaviorModuleInterface, "?Rva0011A010ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )

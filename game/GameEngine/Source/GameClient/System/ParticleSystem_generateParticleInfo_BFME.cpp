@@ -33,6 +33,11 @@
 #define INT_TO_REAL(x) ((Real)(x))
 #define MAX_SIZE_BONUS 50
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeSeed@Gen_005BDC70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@ParticleInfo@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005BDC50Named@@QBEPBDXZ")() throw(...);
+
 template <typename NUM> inline const NUM &bfmeMin(const NUM &x, const NUM &y) { return ((x) < (y) ? (x) : (y)); }
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
@@ -95,6 +100,10 @@ public:
 	UnsignedInt m_value5c;
 	UnsignedInt m_value60;
 	UnsignedInt m_value64;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, ParticleInfo, "?loadPostProcess@ParticleInfo@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ParticleInfo, "?name@Rva005BDC50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, ParticleInfo, "?bfmeSeed@Gen_005BDC70@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class Rva005D0530ModuleValue

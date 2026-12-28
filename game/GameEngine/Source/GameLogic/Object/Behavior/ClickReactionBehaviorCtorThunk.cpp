@@ -2,7 +2,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_001F7A70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_001f77e0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@ClickReactionBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva001F7920Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@ClickReactionBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -83,7 +83,7 @@ private:
     unsigned int m_f24;
     unsigned int m_f28;
 public:
-	BFME_TABLE_SLOT( behaviorSlot32, BehaviorModuleInterface, "?dup_001f77e0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot32, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva001F7920Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_001F7A70@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@ClickReactionBehavior@@UBE?AW4NameKeyType@@XZ" )

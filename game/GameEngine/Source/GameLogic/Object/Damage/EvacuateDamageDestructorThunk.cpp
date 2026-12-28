@@ -16,7 +16,7 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_00212790@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00250A80@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002506f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@EvacuateDamage@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?name@Rva0020E530Named@@QBEPBDXZ")() throw(...);
@@ -77,7 +77,7 @@ private:
 	std::list<EvacuationRecord> m_pendingEvacuations;
 public:
 	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_002506f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00251140Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00250A80@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@EvacuateDamage@@UBE?AW4NameKeyType@@XZ" )

@@ -25,6 +25,11 @@
 
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00106B60NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00106B70Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@RadarObject@@MAEXPAVXfer@@@Z")() throw(...);
+
 typedef Int Color;
 
 
@@ -72,6 +77,10 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 // The BFME Xfer interface is not layout-compatible with the reference ZH
@@ -151,6 +160,10 @@ protected:
 	Object *m_object;
 	RadarObject *m_next;
 	Color m_color;
+public:
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?Rva00106B60NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?name@Rva00106B70Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Snapshot, "?xfer@RadarObject@@MAEXPAVXfer@@@Z" )
 };
 
 struct RadarObjectListXferLocal

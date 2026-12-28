@@ -1,3 +1,8 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001B7480Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001B7490Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@LocomotorSet@@MAEXPAVXfer@@@Z")() throw(...);
+
 extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 // Two destructors over several members, one of them a vector.
 //
@@ -64,6 +69,10 @@ class BfmeBaseW
 {
 public:
 	virtual ~BfmeBaseW(void) {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Gen_001BA9E0 : public BfmeBaseW
@@ -78,6 +87,10 @@ private:
 	int m_bfmePad[2];					// +0x10
 	BfmeTailW m_bfmeA;					// +0x18
 	BfmeTailW m_bfmeB;					// +0x1C
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseW, "?Rva001B7480Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseW, "?name@Rva001B7490Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseW, "?xfer@LocomotorSet@@MAEXPAVXfer@@@Z" )
 };
 
 // ??1Gen_001BA9E0@@UAE@XZ

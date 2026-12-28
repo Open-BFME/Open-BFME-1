@@ -5,7 +5,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z")() throw(...);
-extern "C" void __identifier("?dup_00293370@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva00293360Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@FlameStep00294410@@QAEHXZ")() throw(...);
@@ -106,7 +106,7 @@ private:
     unsigned int m_field48;
     bool m_flag4c;
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_00293370@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, FU_DeepBase, "?name@Rva00293360Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, FU_DeepBase, "?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, FU_DeepBase, "?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ" )

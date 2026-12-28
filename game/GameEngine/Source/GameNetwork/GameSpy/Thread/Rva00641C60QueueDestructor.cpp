@@ -12,16 +12,51 @@
 // Member types are opaque address-derived shells with out-of-line
 // destructors.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00641DA0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?addRequest@GameResultsQueue@@UAEXABVGameResultsRequest@@@Z")() throw(...);
+extern "C" void __identifier("?addResponse@GameResultsQueue@@UAEXABVGameResultsResponse@@@Z")() throw(...);
+extern "C" void __identifier("?areGameResultsBeingSent@GameResultsQueue@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?areThreadsRunning@GameResultsQueue@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?b_00641d90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?b_00641db0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeStartTF@BfmeHostTF@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getRequest@GameResultsQueue@@UAE_NAAVGameResultsRequest@@@Z")() throw(...);
+extern "C" void __identifier("?getResponse@GameResultsQueue@@UAE_NAAVGameResultsResponse@@@Z")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?shutdown@Rva006407D0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 class SubsystemInterface
 {
 public:
 	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class GameResultsInterface : public SubsystemInterface
 {
 public:
 	virtual ~GameResultsInterface() {}
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	virtual void tableSlot12() = 0;
+	virtual void tableSlot13() = 0;
+	virtual void tableSlot14() = 0;
+	virtual void tableSlot15() = 0;
+	virtual void tableSlot16() = 0;
 };
 
 class GameResultsCounter
@@ -99,6 +134,18 @@ private:
 	ThreadClass *m_backend;
 	GameResultsCounter m_counter74;
 	Rva00641C60LockHolder m_lockHolder;
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?b_00641d90@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?Rva00641DA0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?b_00641db0@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?bfmeStartTF@BfmeHostTF@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?shutdown@Rva006407D0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?areThreadsRunning@GameResultsQueue@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot12, SubsystemInterface, "?addRequest@GameResultsQueue@@UAEXABVGameResultsRequest@@@Z" )
+	BFME_TABLE_SLOT( tableSlot13, SubsystemInterface, "?getRequest@GameResultsQueue@@UAE_NAAVGameResultsRequest@@@Z" )
+	BFME_TABLE_SLOT( tableSlot14, SubsystemInterface, "?addResponse@GameResultsQueue@@UAEXABVGameResultsResponse@@@Z" )
+	BFME_TABLE_SLOT( tableSlot15, SubsystemInterface, "?getResponse@GameResultsQueue@@UAE_NAAVGameResultsResponse@@@Z" )
+	BFME_TABLE_SLOT( tableSlot16, SubsystemInterface, "?areGameResultsBeingSent@GameResultsQueue@@UAE_NXZ" )
 };
 
 // ??1Rva00641C60Queue@@UAE@XZ

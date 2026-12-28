@@ -4,6 +4,9 @@
 #include "../../Include/Common/ScalarTypes.h"
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva004341A0@Rva00434810SubtitleEntry@@UAEXHPAVRva0081D520Owner@@MMMM@Z")() throw(...);
+
 // The empty wide payload at 0x0107388C is the recorded
 // ?BFMEEmptyUnicodeString@@3GB.  The wcstok delimiter string at 0x01084C10
 // is not in dir32_addresses.csv, so it keeps an address-derived name.
@@ -70,6 +73,9 @@ private:
 	Int m_startFrame;
 	Int m_endFrame;
 	bool m_displayed;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 class DisplayString
@@ -126,6 +132,8 @@ private:
 	DisplayString *m_displayStrings[3];
 	Int m_displayStringCount;
 	Int m_displayStringCapacity;
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubtitleEntry, "?rva004341A0@Rva00434810SubtitleEntry@@UAEXHPAVRva0081D520Owner@@MMMM@Z" )
 };
 
 Rva00434810SubtitleEntry::Rva00434810SubtitleEntry(GameFont *font,

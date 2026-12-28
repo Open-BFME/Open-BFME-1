@@ -9,6 +9,18 @@
 
 #include "subsystem_interface.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?init@Rva003CDF50@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003CEFF0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?run@Rva003D0EE0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@LargeGroupAudio@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva003D1020@@QAEXPAVXfer@@@Z")() throw(...);
+
 namespace _STL
 {
 
@@ -44,6 +56,9 @@ public:
 		call.symbol = &__identifier("?Rva003CEFE0NoOp@@YAXXZ");
 		(this->*call.member)();
 	}
+	BFME_TABLE_BASE
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class GenLargeGroupAudioElement
@@ -92,6 +107,15 @@ public:
 	virtual ~Rva004948B0Base();
 
 	char m_name[4];
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	virtual void table2Slot02() = 0;
+	virtual void table2Slot03() = 0;
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	virtual void table2Slot06() = 0;
+	virtual void table2Slot07() = 0;
+	virtual void table2Slot08() = 0;
 };
 
 class LargeGroupAudio : public Rva004948B0Base,
@@ -104,6 +128,16 @@ public:
 	AudioVector m_18;
 	AudioVector m_24;
 	GenLargeGroupAudioElement *m_unusedKnownKeys;
+	BFME_TABLE_SLOT( tableSlot02, HordeContainModuleDataBase, "?name@Rva003CEFF0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, HordeContainModuleDataBase, "?xfer@Rva003D1020@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( table2Slot01, Rva004948B0Base, "?init@Rva003CDF50@@QAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot02, Rva004948B0Base, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, Rva004948B0Base, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, Rva004948B0Base, "?run@Rva003D0EE0@@QAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, Rva004948B0Base, "?update@LargeGroupAudio@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot06, Rva004948B0Base, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, Rva004948B0Base, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, Rva004948B0Base, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // ??1LargeGroupAudio@@UAE@XZ

@@ -9,6 +9,15 @@
 // destructor; the other has no vptr at all, and those six bytes are the whole
 // difference between them.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeApplyVUY@BfmeOwnVUY@@QAEDVBfmeStrNVUY@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoBRA@BfmeThingBRA@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?getAsciiString@UserPreferences@@QBE?AVAsciiString@@V2@0@Z")() throw(...);
+extern "C" void __identifier("?load@UserPreferences@@UAE_NABVUnicodeString@@@Z")() throw(...);
+extern "C" void __identifier("?load@UserPreferences@@UAE_NVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?method@Rva000AA030Owner@@QAE_NABV?$StringBase@G@@@Z")() throw(...);
+extern "C" void __identifier("?setAsciiString@UserPreferences@@QAEXVAsciiString@@0@Z")() throw(...);
+
 namespace _STL
 {
 // retail 0x0082E5F0 is STLport's private node-pool entry; reach it under its real name.
@@ -72,6 +81,15 @@ public:
 
 private:
 	char m_bfmePad[0x10];					// +0x04
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
 };
 
 class BfmeDtorBaseV
@@ -97,6 +115,14 @@ public:
 
 private:
 	BfmeListA m_bfmeList;					// +0x14
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeDtorBaseW, "?load@UserPreferences@@UAE_NABVUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeDtorBaseW, "?load@UserPreferences@@UAE_NVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeDtorBaseW, "?bfmeGoBRA@BfmeThingBRA@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeDtorBaseW, "?method@Rva000AA030Owner@@QAE_NABV?$StringBase@G@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeDtorBaseW, "?bfmeApplyVUY@BfmeOwnVUY@@QAEDVBfmeStrNVUY@@@Z" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeDtorBaseW, "?getAsciiString@UserPreferences@@QBE?AVAsciiString@@V2@0@Z" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeDtorBaseW, "?setAsciiString@UserPreferences@@QAEXVAsciiString@@0@Z" )
 };
 
 class Gen_00080950 : public BfmeDtorBaseV

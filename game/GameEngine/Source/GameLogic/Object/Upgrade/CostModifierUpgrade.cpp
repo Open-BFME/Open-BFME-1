@@ -1,11 +1,11 @@
 // cl: /DNDEBUG /MD /EHsc
 
 #include "../../../../Include/Common/bfme_behavior_module_ranges.h"
-extern "C" void __identifier("??_GCostModifierUpgrade@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?method@Rva002D46A0@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_001f8a70@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002D4710@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002D9BD0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_001f8a30@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?forward@Rva002D4510VCall@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?get@Rva001F8A50@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?get@Rva002D45E0@@QAEPAXXZ")() throw(...);
@@ -73,7 +73,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00119f10@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_001f8a30@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )
 	BFME_MODULE_PRIMARY_COMMON_SLOTS( ObjectModule )
@@ -99,7 +99,7 @@ private:
 	bool m_enabled;
 public:
 	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?get@Rva002D45E0@@QAEPAXXZ" )
-	BFME_TABLE_SLOT( moduleSlot00, ObjectModule, "??_GCostModifierUpgrade@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot00, ObjectModule, "?method@Rva002D46A0@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002D45D0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_002D4710@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@CostModifierUpgrade@@CAPAVMemoryPool@@XZ" )

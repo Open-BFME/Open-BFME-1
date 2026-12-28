@@ -15,7 +15,7 @@
 #include "../../../../Include/Common/Enums/DamageType.h"
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?m@Gen_001fe480@@QAEPADXZ")() throw(...);
-extern "C" void __identifier("?d_001fe4d0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invokeIgnoringArgument@EmbeddedVirtualSlot2CallOwner@@QAEXH@Z")() throw(...);
 
 
 
@@ -111,7 +111,7 @@ class Rva001FEB50
 {
 public:
 	BFME_TABLE_SLOT( behaviorSlot31, BehaviorModuleInterface, "?m@Gen_001fe480@@QAEPADXZ" )
-	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?d_001fe4d0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?invokeIgnoringArgument@EmbeddedVirtualSlot2CallOwner@@QAEXH@Z" )
 	virtual ~Rva001FEB50();
 
 private:

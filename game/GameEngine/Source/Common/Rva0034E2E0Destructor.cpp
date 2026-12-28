@@ -9,10 +9,19 @@
 // (retail 0x00881EB0) are already pinned/landed callees; the class's real
 // name is not recovered, so it keeps an address-derived name.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?d_0034c650@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0034C660Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@AttackPriorityInfo@@MAEXPAVXfer@@@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 #include "ascii_string.h"
@@ -67,6 +76,10 @@ private:
 	AsciiString m_str;                                         ///< +0x04
 	unsigned int m_pad08;                                      ///< +0x08 (untouched by this body)
 	ThingTemplateRbTree *m_tree;                                ///< +0x0C
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?d_0034c650@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva0034C660Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?xfer@AttackPriorityInfo@@MAEXPAVXfer@@@Z" )
 };
 
 // @??1Rva0034C5E0@@UAE@XZ 0x0034E2E0 (one class with the ctor at 0x0034C5E0;

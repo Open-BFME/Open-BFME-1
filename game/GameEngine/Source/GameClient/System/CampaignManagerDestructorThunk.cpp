@@ -5,6 +5,11 @@
 
 #include <list>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva005BC4C0@CampaignManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva005BC4D0@CampaignManager@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@CampaignManager@@UAEXPAVXfer@@@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h
 class Campaign
 {
@@ -21,6 +26,11 @@ public:
 
 protected:
 	virtual void crc() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h
@@ -36,6 +46,10 @@ private:
 
 protected:
 	virtual void crc() { }
+public:
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?rva005BC4C0@CampaignManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?rva005BC4D0@CampaignManager@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Snapshot, "?xfer@CampaignManager@@UAEXPAVXfer@@@Z" )
 };
 
 // ??1CampaignManager@@QAE@XZ

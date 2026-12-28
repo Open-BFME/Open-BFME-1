@@ -36,6 +36,24 @@
 // is matched as BfmeQ1086::bfmeGo1086A but runs on this Object; 0x00595160 is
 // matched as Rva00595160::update and receives this Object.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeIntersectsObject@BfmeGeometryCollisionSource@@QBEEPBVObject@@PAUCoord3D@@1@Z")() throw(...);
+extern "C" void __identifier("?bfmeQueryERW@BfmeHostERW@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeTellLM@BfmeThingLM@@QAEXPAUBfmeOtherLM@@PAX1@Z")() throw(...);
+extern "C" void __identifier("?get@Rva001D3EB0Minus6C@@QBEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3EC0Minus6C@@QBEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3EE0Dword@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3EF0Minus70Owner@@QBEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3F00Minus70@@QBEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3F10DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3FB0OffsetPointer@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001D3FC0Float@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?getMax@ObjectGeometryBoundsShim@@QBEXAAUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_001d3f30@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?query@Rva001CAB00@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?set@Rva001D3ED0DwordSlot@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?set@Rva001D3F20DwordSlot@@QAEXH@Z")() throw(...);
+
 enum Rva001D4010Kind { kind143 = 143, kind89 = 89, kind25 = 25, kind88 = 88 };
 struct Rva001D4010Template;
 #define THING_TU_MEMBERS const Rva001D4010Template *getTemplate() const; bool isKindOf(Rva001D4010Kind kind) const;
@@ -102,8 +120,28 @@ struct Rva00C9EDB8VirtualBase
 	virtual void vbaseSlot0(); virtual void vbaseSlot1(); virtual void vbaseSlot2(); virtual void vbaseSlot3(); virtual void vbaseSlot4();
 };
 struct Rva00C9EE28 : virtual Rva00C9EDB8VirtualBase { virtual void base064Slot0(); };
-struct Rva00C9EE00 { virtual void base06CSlot0(); };
-struct Rva00C9EDD0 { virtual void base070Slot0(); };
+struct Rva00C9EE00 { virtual void base06CSlot0();
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	virtual void table2Slot02() = 0;
+	virtual void table2Slot03() = 0;
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	virtual void table2Slot06() = 0;
+	virtual void table2Slot07() = 0;
+};
+struct Rva00C9EDD0 { virtual void base070Slot0();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+};
 
 // Owned objects deleted through their virtual scalar-deleting destructor (slot 0).
 struct Rva001D4010Owned { virtual ~Rva001D4010Owned(); };
@@ -256,6 +294,22 @@ public:
 	char bytes390[0x20];
 	void *m_partitionData;						// +0x3B0
 	char bytes3b4[8];
+	BFME_TABLE_SLOT( tableSlot01, Rva00C9EDD0, "?getMax@ObjectGeometryBoundsShim@@QBEXAAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00C9EDD0, "?get@Rva001D3EF0Minus70Owner@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00C9EDD0, "?get@Rva001D3F00Minus70@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00C9EDD0, "?get@Rva001D3F10DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00C9EDD0, "?query@Rva001CAB00@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Rva00C9EDD0, "?set@Rva001D3F20DwordSlot@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, Rva00C9EDD0, "?m@Gen_001d3f30@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot08, Rva00C9EDD0, "?bfmeIntersectsObject@BfmeGeometryCollisionSource@@QBEEPBVObject@@PAUCoord3D@@1@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Rva00C9EDD0, "?bfmeTellLM@BfmeThingLM@@QAEXPAUBfmeOtherLM@@PAX1@Z" )
+	BFME_TABLE_SLOT( table2Slot01, Rva00C9EE00, "?get@Rva001D3FB0OffsetPointer@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( table2Slot02, Rva00C9EE00, "?get@Rva001D3FC0Float@@QBEMXZ" )
+	BFME_TABLE_SLOT( table2Slot03, Rva00C9EE00, "?get@Rva001D3EC0Minus6C@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, Rva00C9EE00, "?get@Rva001D3EB0Minus6C@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, Rva00C9EE00, "?set@Rva001D3ED0DwordSlot@@QAEXH@Z" )
+	BFME_TABLE_SLOT( table2Slot06, Rva00C9EE00, "?get@Rva001D3EE0Dword@@QBEIXZ" )
+	BFME_TABLE_SLOT( table2Slot07, Rva00C9EE00, "?bfmeQueryERW@BfmeHostERW@@QAEHXZ" )
 };
 BFME_LAYOUT_CHECK(Object, m_id, 0x74);
 BFME_LAYOUT_CHECK(Object, m_geometryInfo, 0xac);

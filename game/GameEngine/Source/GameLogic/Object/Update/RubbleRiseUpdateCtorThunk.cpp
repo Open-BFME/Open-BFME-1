@@ -3,7 +3,7 @@
 // helpers fix this BFME-specific layout.
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_002a3730@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@RubbleRiseUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002A3720Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@RubbleRiseStep002A3B40@@QAEIXZ")() throw(...);
@@ -99,7 +99,7 @@ public:
 private:
     RRU_State m_state;
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_002a3730@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, RRU_DeepBase, "?name@Rva002A3720Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, RRU_DeepBase, "?xfer@RubbleRiseUpdate@@MAEXPAVXfer@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, RRU_DeepBase, "?getModuleNameKey@RubbleRiseUpdate@@UBE?AW4NameKeyType@@XZ" )

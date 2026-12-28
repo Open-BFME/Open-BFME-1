@@ -15,6 +15,56 @@
 #include <vector>
 #include <stddef.h>
 #include <string.h>
+#include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva0075B8E0NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0075B8F0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?advanceRecord@Rva0076BE90Cursor@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva0075C8A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCountNM@BfmeOwnerNM@@QAEHH@Z")() throw(...);
+extern "C" void __identifier("?bfmeFetchVSM@BfmeIterVSM@@QAEDHPAUBfmeEntVSM@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1028D@BfmeD1028@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmePrevAAJ@BfmeViewAAJ@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSetXP@BfmeOwnerXP@@QAEXI@Z")() throw(...);
+extern "C" void __identifier("?body@Rva0075B860Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?body@Rva0075C890Body@@QAEXHHH@Z")() throw(...);
+extern "C" void __identifier("?canBribeUnit@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z")() throw(...);
+extern "C" void __identifier("?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?clientOnly_getRenderObjBoundBox@W3DModelDraw@@UBE_NPAVOBBoxClass@@@Z")() throw(...);
+extern "C" void __identifier("?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z")() throw(...);
+extern "C" void __identifier("?dispatch@Rva0075C7B0VirtualSlot25DispatchThunk@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?eraseId@Rva00769D00Owner@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("?forwardString@Rva00769B60Interface@@QAE_NPAURva00766AA0Buffer@@PAPAX1@Z")() throw(...);
+extern "C" void __identifier("?forwardString@Rva00769C30Interface@@QAE_NPAURva00766AA0Buffer@@PAPAX1@Z")() throw(...);
+extern "C" void __identifier("?get@Rva0075BD90@@QAEPAURva0075BD90Sub@@XZ")() throw(...);
+extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
+extern "C" void __identifier("?getBlend@Rva0076EDA0Holder@@QAEXHPAURva0076EDA0Output@@0@Z")() throw(...);
+extern "C" void __identifier("?getCurrentBonePositions@W3DModelDraw@@UBEHPBDHPAUCoord3D@@PAVMatrix3D@@H@Z")() throw(...);
+extern "C" void __identifier("?getCurrentWorldspaceClientBonePositions@W3DModelDraw@@UBE_NPBDAAVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?getPristineBonePositionsForConditionState@W3DModelDraw@@UBEHABV?$BitFlags@$0HF@@@PBDHPAUCoord3D@@PAVMatrix3D@@HPAH@Z")() throw(...);
+extern "C" void __identifier("?getProjectileLaunchOffset@Rva00775470ModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z")() throw(...);
+extern "C" void __identifier("?handleWeaponFireFX@W3DScriptedModelDraw@@QAE_NW4WeaponSlotType@@HPBVFXList@@MPBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00751D70@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0075b890@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00760600@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00764700@@QAEXPAUBfmeParamD64700@@@Z")() throw(...);
+extern "C" void __identifier("?method@BfmeRva64290@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?method@Gen_007639E0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?method@Rva007638E0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?method@Rva00767B30@@QAEHPAX@Z")() throw(...);
+extern "C" void __identifier("?method@Rva00767C70@@QAEHPAX@Z")() throw(...);
+extern "C" void __identifier("?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?rva00762F40@W3DModelDraw@@UAE_N_N@Z")() throw(...);
+extern "C" void __identifier("?rva0076B980@Rva0076B980ScriptedModelDraw@@QAEXABV?$BitFlags@$0BDA@@@_NH@Z")() throw(...);
+extern "C" void __identifier("?rva0076EB10@Rva0076EB50@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?rva00777D10@Rva00777B50Owner@@UAEXVAsciiString@@_NH@Z")() throw(...);
+extern "C" void __identifier("?setAnimationLoopDuration@W3DModelDraw@@UAEXI@Z")() throw(...);
+extern "C" void __identifier("?setPauseAnimation@W3DModelDraw@@UAEX_N@Z")() throw(...);
+extern "C" void __identifier("?setSelectable@W3DModelDraw@@UAEX_N@Z")() throw(...);
+extern "C" void __identifier("?setup@Rva00764220@@QAEXHVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?update@SubObjectVisibility00775C70@@QAEXABVAsciiString@@_N1MM@Z")() throw(...);
+extern "C" void __identifier("?value@Rva0075B8A0IntConstant@@QBEHXZ")() throw(...);
+
 extern "C" void __identifier("?invoke@Rva00769710ByteOutForwarder@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??1?$vector@UGen_t_00770500_p24cd@@V?$allocator@UGen_t_00770500_p24cd@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 
@@ -55,6 +105,48 @@ class Rva0075B850
 {
 public:
 	virtual void w3dModelDrawInterfaceAnchor() = 0;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	virtual void tableSlot12() = 0;
+	virtual void tableSlot13() = 0;
+	virtual void tableSlot14() = 0;
+	virtual void tableSlot15() = 0;
+	virtual void tableSlot16() = 0;
+	virtual void tableSlot17() = 0;
+	virtual void tableSlot18() = 0;
+	virtual void tableSlot19() = 0;
+	virtual void tableSlot20() = 0;
+	virtual void tableSlot21() = 0;
+	virtual void tableSlot22() = 0;
+	virtual void tableSlot23() = 0;
+	virtual void tableSlot24() = 0;
+	virtual void tableSlot25() = 0;
+	virtual void tableSlot26() = 0;
+	virtual void tableSlot27() = 0;
+	virtual void tableSlot28() = 0;
+	BFME_TABLE_SLOT( tableSlot29, Rva0075B850, "?body@Rva0075B860Body@@QAEXH@Z" )
+	virtual void tableSlot30() = 0;
+	virtual void tableSlot31() = 0;
+	BFME_TABLE_SLOT( tableSlot32, Rva0075B850, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot33, Rva0075B850, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot34, Rva0075B850, "?m@Gen_0075b890@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot35, Rva0075B850, "?value@Rva0075B8A0IntConstant@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot36, Rva0075B850, "?canBribeUnit@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z" )
+	BFME_TABLE_SLOT( tableSlot37, Rva0075B850, "?canBribeUnit@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@@Z" )
+	BFME_TABLE_SLOT( tableSlot38, Rva0075B850, "?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z" )
+	BFME_TABLE_SLOT( tableSlot39, Rva0075B850, "?Rva0075B8E0NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot40, Rva0075B850, "?Rva0075B8F0Noop@@YAXXZ" )
+	virtual void tableSlot41() = 0;
 };
 
 class __declspec(novtable) Va01123D38PrimaryBase : public DrawableModule
@@ -308,6 +400,47 @@ public:
  float m_field264;
 	int m_field268;
 	float m_bounds[4];
+	BFME_TABLE_SLOT( tableSlot01, Rva0075B850, "?clientOnly_getRenderObjBoundBox@W3DModelDraw@@UBE_NPAVOBBoxClass@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva0075B850, "?clientOnly_getRenderObjBoneTransform@W3DModelDraw@@UBE_NABVAsciiString@@PAVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva0075B850, "?getPristineBonePositionsForConditionState@W3DModelDraw@@UBEHABV?$BitFlags@$0HF@@@PBDHPAUCoord3D@@PAVMatrix3D@@HPAH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, Rva0075B850, "?getCurrentBonePositions@W3DModelDraw@@UBEHPBDHPAUCoord3D@@PAVMatrix3D@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva0075B850, "?getCurrentWorldspaceClientBonePositions@W3DModelDraw@@UBE_NPBDAAVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot06, Rva0075B850, "?getProjectileLaunchOffset@Rva00775470ModelDraw@@UBE_NABV?$BitFlags@$0HF@@@W4WeaponSlotType@@HPAVMatrix3D@@W4WhichTurretType@@PAUCoord3D@@4@Z" )
+	BFME_TABLE_SLOT( tableSlot07, Rva0075B850, "?body@Rva0075C890Body@@QAEXHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot08, Rva0075B850, "?invoke@Rva00751D70@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Rva0075B850, "?rva0076EB10@Rva0076EB50@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, Rva0075B850, "?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot11, Rva0075B850, "?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z" )
+	BFME_TABLE_SLOT( tableSlot12, Rva0075B850, "?get@Rva0075BD90@@QAEPAURva0075BD90Sub@@XZ" )
+	BFME_TABLE_SLOT( tableSlot13, Rva0075B850, "?getBlend@Rva0076EDA0Holder@@QAEXHPAURva0076EDA0Output@@0@Z" )
+	BFME_TABLE_SLOT( tableSlot14, Rva0075B850, "?bfmeGo1028D@BfmeD1028@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot15, Rva0075B850, "?setup@Rva00764220@@QAEXHVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot16, Rva0075B850, "?apply@Rva0075C8A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot17, Rva0075B850, "?eraseId@Rva00769D00Owner@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot18, Rva0075B850, "?m@Gen_00760600@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot19, Rva0075B850, "?rva0076B980@Rva0076B980ScriptedModelDraw@@QAEXABV?$BitFlags@$0BDA@@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot20, Rva0075B850, "?bfmeSetXP@BfmeOwnerXP@@QAEXI@Z" )
+	BFME_TABLE_SLOT( tableSlot21, Rva0075B850, "?handleWeaponFireFX@W3DScriptedModelDraw@@QAE_NW4WeaponSlotType@@HPBVFXList@@MPBUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot22, Rva0075B850, "?bfmeCountNM@BfmeOwnerNM@@QAEHH@Z" )
+	BFME_TABLE_SLOT( tableSlot23, Rva0075B850, "?setSelectable@W3DModelDraw@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot24, Rva0075B850, "?setAnimationLoopDuration@W3DModelDraw@@UAEXI@Z" )
+	BFME_TABLE_SLOT( tableSlot25, Rva0075B850, "?dispatch@Rva0075C7B0VirtualSlot25DispatchThunk@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot26, Rva0075B850, "?rva00762F40@W3DModelDraw@@UAE_N_N@Z" )
+	BFME_TABLE_SLOT( tableSlot27, Rva0075B850, "?setPauseAnimation@W3DModelDraw@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot28, Rva0075B850, "?method@BfmeRva64290@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot29, Rva0075B850, "?m@Gen_00764700@@QAEXPAUBfmeParamD64700@@@Z" )
+	BFME_TABLE_SLOT( tableSlot30, Rva0075B850, "?update@SubObjectVisibility00775C70@@QAEXABVAsciiString@@_N1MM@Z" )
+	BFME_TABLE_SLOT( tableSlot31, Rva0075B850, "?rva00777D10@Rva00777B50Owner@@UAEXVAsciiString@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot32, Rva0075B850, "?method@Rva00767B30@@QAEHPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot33, Rva0075B850, "?method@Rva00767C70@@QAEHPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot34, Rva0075B850, "?method@Rva007638E0@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot35, Rva0075B850, "?method@Gen_007639E0@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot36, Rva0075B850, "?forwardString@Rva00769B60Interface@@QAE_NPAURva00766AA0Buffer@@PAPAX1@Z" )
+	BFME_TABLE_SLOT( tableSlot37, Rva0075B850, "?forwardString@Rva00769C30Interface@@QAE_NPAURva00766AA0Buffer@@PAPAX1@Z" )
+	BFME_TABLE_SLOT( tableSlot38, Rva0075B850, "?bfmeFetchVSM@BfmeIterVSM@@QAEDHPAUBfmeEntVSM@@@Z" )
+	BFME_TABLE_SLOT( tableSlot39, Rva0075B850, "?bfmePrevAAJ@BfmeViewAAJ@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot40, Rva0075B850, "?advanceRecord@Rva0076BE90Cursor@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot41, Rva0075B850, "?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z" )
 };
 
 typedef char W3DScriptedModelDraw_size_check

@@ -17,6 +17,56 @@
 
 #include "ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva003433F0@ScriptEngine@@IAEXABVAsciiString@@0PAVTeam@@@Z")() throw(...);
+extern "C" void __identifier("?Rva003490C0@ScriptEngine@@QAEXABVAsciiString@@PAVScriptAction@@PAVTeam@@@Z")() throw(...);
+extern "C" void __identifier("?adjustToppleDirection@ScriptEngine@@UAEXPAVObject@@PAUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeAppend@Gen_0034E210@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeCallZC@BfmeOwnZC@@QAEXABVBfmeRoomZC@@PAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeDropEM@BfmeThingEM@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeForget@Gen_00339940@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1047D@BfmeD1047@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1047E@BfmeD1047@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGuardedCM@BfmeOwnCM@@QAEDPAX000@Z")() throw(...);
+extern "C" void __identifier("?bfmeMakeCJ@BfmeOwnCJ@@QAEPAXPAX00@Z")() throw(...);
+extern "C" void __identifier("?didUnitExist@ScriptEngine@@UAE_NABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?doObjectTypeListMaintenance@ScriptEngine@@UAEXABVAsciiString@@0_N@Z")() throw(...);
+extern "C" void __identifier("?evaluateConditions@ScriptEngine@@UAE_NPAVScript@@PAVTeam@@PAVPlayer@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva00336C30@@QAEPAXH@Z")() throw(...);
+extern "C" void __identifier("?get@Rva00336C60@@QAEPAXH@Z")() throw(...);
+extern "C" void __identifier("?getCurrentPlayer@ScriptEngine@@QAEPAVPlayer@@XZ")() throw(...);
+extern "C" void __identifier("?getObjectTypes@ScriptEngine@@UAEPAVObjectTypes@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getQualifiedTriggerAreaByName@ScriptEngine@@UAEPAVPolygonTrigger@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getSkirmishEnemyPlayer@ScriptEngine@@UAEPAVPlayer@@XZ")() throw(...);
+extern "C" void __identifier("?getTeamNamed@ScriptEngine@@UAEPAVTeam@@VAsciiString@@_N@Z")() throw(...);
+extern "C" void __identifier("?getTeamPrototypeNamed@ScriptEngine@@QAEPAVTeamPrototype@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getUnitNamedByValue@ScriptEngine@@UAEPAVObject@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?insert@Rva0034DEB0OwnerA@@QAEXHABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?insert@Rva0034DEB0OwnerB@@QAEXHABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?insert@Rva0034DEB0OwnerC@@QAEXHABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?insert@Rva0034DEB0OwnerD@@QAEXHABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?invokePair@Rva0034C4D0Host@@QAEXPAXPAURva0034C4D0Pair@@@Z")() throw(...);
+extern "C" void __identifier("?isAudioComplete@Rva0034E5B0ScriptEngine@@UAE_NABVAsciiString@@_N@Z")() throw(...);
+extern "C" void __identifier("?isScienceAcquired@ScriptEngine@@UAE_NHW4ScienceType@@_N@Z")() throw(...);
+extern "C" void __identifier("?isSpecialPowerComplete@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z")() throw(...);
+extern "C" void __identifier("?isSpecialPowerMidway@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z")() throw(...);
+extern "C" void __identifier("?isSpecialPowerTriggered@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z")() throw(...);
+extern "C" void __identifier("?isSpeechComplete@Rva0034E810ScriptEngine@@UAE_NABVAsciiString@@_N@Z")() throw(...);
+extern "C" void __identifier("?isUpgradeComplete@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z")() throw(...);
+extern "C" void __identifier("?m@Rva0034E490@@QAE_NABUBFMEFindAsciiStringView@@_N@Z")() throw(...);
+extern "C" void __identifier("?m@Rva0034E520@@QAE_NABUBFMEFindAsciiStringView@@_N@Z")() throw(...);
+extern "C" void __identifier("?newMap@ScriptEngine@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?notifyOfAcquiredScience@ScriptEngine@@QAEXHW4ScienceType@@@Z")() throw(...);
+extern "C" void __identifier("?resolveUnit@ScriptEngine@@UAEPAVObject@@PAVScriptActionParameter@@@Z")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?rva00349730@ScriptEngine@@QAEXPAVObject@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?set@Rva003368B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?set@Rva003368C0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?set@Rva003368D0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?transferObjectName@ScriptEngine@@QAEXABVAsciiString@@PAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 class Xfer;
 class Object;
 class SequentialScript;
@@ -43,6 +93,11 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Snapshot
@@ -221,6 +276,52 @@ protected:
 	double m_17648;
 	double m_17650;
 	double m_17658;
+public:
+	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?newMap@ScriptEngine@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?get@Rva00336C30@@QAEPAXH@Z" )
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?get@Rva00336C60@@QAEPAXH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, SubsystemInterface, "?set@Rva003368C0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, SubsystemInterface, "?set@Rva003368B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot14, SubsystemInterface, "?set@Rva003368D0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, SubsystemInterface, "?Rva003433F0@ScriptEngine@@IAEXABVAsciiString@@0PAVTeam@@@Z" )
+	BFME_TABLE_SLOT( tableSlot16, SubsystemInterface, "?getTeamPrototypeNamed@ScriptEngine@@QAEPAVTeamPrototype@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot17, SubsystemInterface, "?getTeamNamed@ScriptEngine@@UAEPAVTeam@@VAsciiString@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot18, SubsystemInterface, "?getSkirmishEnemyPlayer@ScriptEngine@@UAEPAVPlayer@@XZ" )
+	BFME_TABLE_SLOT( tableSlot19, SubsystemInterface, "?getCurrentPlayer@ScriptEngine@@QAEPAVPlayer@@XZ" )
+	BFME_TABLE_SLOT( tableSlot20, SubsystemInterface, "?getObjectTypes@ScriptEngine@@UAEPAVObjectTypes@@ABVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot21, SubsystemInterface, "?doObjectTypeListMaintenance@ScriptEngine@@UAEXABVAsciiString@@0_N@Z" )
+	BFME_TABLE_SLOT( tableSlot22, SubsystemInterface, "?getQualifiedTriggerAreaByName@ScriptEngine@@UAEPAVPolygonTrigger@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot23, SubsystemInterface, "?evaluateConditions@ScriptEngine@@UAE_NPAVScript@@PAVTeam@@PAVPlayer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot24, SubsystemInterface, "?bfmeGuardedCM@BfmeOwnCM@@QAEDPAX000@Z" )
+	BFME_TABLE_SLOT( tableSlot25, SubsystemInterface, "?Rva003490C0@ScriptEngine@@QAEXABVAsciiString@@PAVScriptAction@@PAVTeam@@@Z" )
+	BFME_TABLE_SLOT( tableSlot26, SubsystemInterface, "?resolveUnit@ScriptEngine@@UAEPAVObject@@PAVScriptActionParameter@@@Z" )
+	BFME_TABLE_SLOT( tableSlot27, SubsystemInterface, "?getUnitNamedByValue@ScriptEngine@@UAEPAVObject@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot28, SubsystemInterface, "?didUnitExist@ScriptEngine@@UAE_NABVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot29, SubsystemInterface, "?rva00349730@ScriptEngine@@QAEXPAVObject@@ABVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot30, SubsystemInterface, "?bfmeForget@Gen_00339940@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot31, SubsystemInterface, "?transferObjectName@ScriptEngine@@QAEXABVAsciiString@@PAVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot32, SubsystemInterface, "?bfmeDropEM@BfmeThingEM@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot33, SubsystemInterface, "?bfmeGo1047D@BfmeD1047@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot34, SubsystemInterface, "?bfmeGo1047E@BfmeD1047@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot35, SubsystemInterface, "?insert@Rva0034DEB0OwnerA@@QAEXHABVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot36, SubsystemInterface, "?insert@Rva0034DEB0OwnerB@@QAEXHABVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot37, SubsystemInterface, "?insert@Rva0034DEB0OwnerC@@QAEXHABVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot38, SubsystemInterface, "?insert@Rva0034DEB0OwnerD@@QAEXHABVAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot39, SubsystemInterface, "?notifyOfAcquiredScience@ScriptEngine@@QAEXHW4ScienceType@@@Z" )
+	BFME_TABLE_SLOT( tableSlot40, SubsystemInterface, "?bfmeAppend@Gen_0034E210@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot41, SubsystemInterface, "?m@Rva0034E520@@QAE_NABUBFMEFindAsciiStringView@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot42, SubsystemInterface, "?m@Rva0034E490@@QAE_NABUBFMEFindAsciiStringView@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot43, SubsystemInterface, "?isAudioComplete@Rva0034E5B0ScriptEngine@@UAE_NABVAsciiString@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot44, SubsystemInterface, "?isSpeechComplete@Rva0034E810ScriptEngine@@UAE_NABVAsciiString@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot45, SubsystemInterface, "?isSpecialPowerTriggered@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot46, SubsystemInterface, "?isSpecialPowerMidway@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot47, SubsystemInterface, "?isSpecialPowerComplete@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot48, SubsystemInterface, "?isUpgradeComplete@ScriptEngine@@QAE_NHABVAsciiString@@_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot49, SubsystemInterface, "?isScienceAcquired@ScriptEngine@@UAE_NHW4ScienceType@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot50, SubsystemInterface, "?adjustToppleDirection@ScriptEngine@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot51, SubsystemInterface, "?invokePair@Rva0034C4D0Host@@QAEXPAXPAURva0034C4D0Pair@@@Z" )
+	BFME_TABLE_SLOT( tableSlot52, SubsystemInterface, "?bfmeCallZC@BfmeOwnZC@@QAEXABVBfmeRoomZC@@PAX@Z" )
+	BFME_TABLE_SLOT( tableSlot53, SubsystemInterface, "?bfmeMakeCJ@BfmeOwnCJ@@QAEPAXPAX00@Z" )
 };
 
 // dir32,0x012F0760 and dir32,0x012F0764: this constructor clears the two

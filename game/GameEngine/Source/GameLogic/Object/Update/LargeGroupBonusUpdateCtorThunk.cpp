@@ -2,7 +2,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSaveAV@BfmeHostAV@@QAEXPAVBfmeAgentAV@@@Z")() throw(...);
-extern "C" void __identifier("?dup_00297740@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@LargeGroupBonusUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?go@Rva00297890@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva00297730Named@@QBEPBDXZ")() throw(...);
@@ -103,7 +103,7 @@ private:
     bool m_f29;
     bool m_f2a;
 public:
-	BFME_TABLE_SLOT( behaviorSlot28, BehaviorModuleInterface, "?dup_00297740@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot28, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, LargeGroupBonusDeepBase, "?name@Rva00297730Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, LargeGroupBonusDeepBase, "?bfmeSaveAV@BfmeHostAV@@QAEXPAVBfmeAgentAV@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, LargeGroupBonusDeepBase, "?getModuleNameKey@LargeGroupBonusUpdate@@UBE?AW4NameKeyType@@XZ" )

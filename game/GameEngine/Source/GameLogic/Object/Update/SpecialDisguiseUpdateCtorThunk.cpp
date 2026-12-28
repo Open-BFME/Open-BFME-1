@@ -8,7 +8,7 @@
 // initialisers, which is why the derived body is empty.
 
 #include "../../../../Include/Common/bfme_behavior_module_ranges.h"
-extern "C" void __identifier("?dup_00257830@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?get@Rva00267640@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ")() throw(...);
 
@@ -93,7 +93,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_00257830@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ" )
 	BFME_UPDATE_MODULE_SLOT_01
 };

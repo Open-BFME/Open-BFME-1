@@ -12,6 +12,33 @@
 // the answer of slot 5. The unwind map frees 0x24 bytes through 0x00897670 and
 // 0x1C bytes through 0x00897590.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GRva00899E80HeaderedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
+extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1035B@BfmeB1035@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
+extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
+extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
+extern "C" void __identifier("?field@Rva00899490FieldAddress@@QAEPAHXZ")() throw(...);
+extern "C" void __identifier("?getBit8@Rva008993E0Owner@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00899D50True@@QBE_NXZ")() throw(...);
+
 extern "C" void *(*__identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA"))(unsigned int bytes);
 #define WideAllocPtr __identifier("?Rva008C5D70Alloc@@3P6APAXI@ZA")
 class BfmeItemDX;
@@ -98,6 +125,35 @@ public:
 	__forceinline void mark() { m_flags = (m_flags & 0xffffc07f) | 0x40; }
 
 	unsigned int m_flags;
+	BFME_TABLE_BASE
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	virtual void tableSlot12() = 0;
+	virtual void tableSlot13() = 0;
+	virtual void tableSlot14() = 0;
+	virtual void tableSlot15() = 0;
+	virtual void tableSlot16() = 0;
+	virtual void tableSlot17() = 0;
+	virtual void tableSlot18() = 0;
+	virtual void tableSlot19() = 0;
+	virtual void tableSlot20() = 0;
+	virtual void tableSlot21() = 0;
+	virtual void tableSlot22() = 0;
+	virtual void tableSlot23() = 0;
+	virtual void tableSlot24() = 0;
+	virtual void tableSlot25() = 0;
+	virtual void tableSlot26() = 0;
+	virtual void tableSlot27() = 0;
+	virtual void tableSlot28() = 0;
+	virtual void tableSlot29() = 0;
+	virtual void tableSlot30() = 0;
+	virtual void tableSlot31() = 0;
+	virtual void tableSlot32() = 0;
+	virtual void tableSlot33() = 0;
+	virtual void tableSlot34() = 0;
 };
 
 class Rva89ACB0Holder :
@@ -115,6 +171,34 @@ public:
 
 	Rva0089C860State m_state;
 	AptTaggedValue *m_held;
+	BFME_TABLE_SLOT( tableSlot07, AptTaggedValue, "?value@Rva00891850Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot08, AptTaggedValue, "?body@Rva00891860Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, AptTaggedValue, "?value@Rva00899D50True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot10, AptTaggedValue, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( tableSlot11, AptTaggedValue, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, AptTaggedValue, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, AptTaggedValue, "??_GRva00899E80HeaderedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot14, AptTaggedValue, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, AptTaggedValue, "?bfmeGo1035B@BfmeB1035@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot16, AptTaggedValue, "?bfmeBump@Gen_008991B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot17, AptTaggedValue, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot18, AptTaggedValue, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot19, AptTaggedValue, "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot20, AptTaggedValue, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot21, AptTaggedValue, "?value@Rva00899480True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot22, AptTaggedValue, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
+	BFME_TABLE_SLOT( tableSlot23, AptTaggedValue, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot24, AptTaggedValue, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot25, AptTaggedValue, "?value@Rva008994A0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot26, AptTaggedValue, "?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z" )
+	BFME_TABLE_SLOT( tableSlot27, AptTaggedValue, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot28, AptTaggedValue, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot29, AptTaggedValue, "??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot30, AptTaggedValue, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot31, AptTaggedValue, "?process@Rva00899460Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot32, AptTaggedValue, "?notify@Q4Base00D35D68@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot33, AptTaggedValue, "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )
+	BFME_TABLE_SLOT( tableSlot34, AptTaggedValue, "?contains@Rva008994D0@@QAE_NPAI@Z" )
 };
 
 typedef Rva89ACB0Holder AptLinkedValue;

@@ -6,6 +6,15 @@
 // directly from this body. Every member body here is __thiscall, so the
 // flag does not move their bytes.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoFGF@BfmeThingFGF@@QAEXPAUBfmeSinkFGF@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_003bc430@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_003bc450@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?refresh@Rva003BBA00@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z")() throw(...);
+extern "C" void __identifier("?step@Rva003BBE50Owner@@QAEEE@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva003BBA40@@QAEXPAVGenXferInterface@@@Z")() throw(...);
+
 // (body owned by game/Libraries/Source/WWVegas/WWLib/STL_new_alloc_allocateThunk.cpp)
 namespace _STL
 {
@@ -36,6 +45,12 @@ public:
 
 	unsigned m_bfme04;
 	char m_bfme08;
+	BFME_TABLE_BASE
+	virtual void tableSlot02() = 0;
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVNI, "?bfmeGoFGF@BfmeThingFGF@@QAEXPAUBfmeSinkFGF@@@Z" )
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, BfmeBaseVNI, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" )
+	virtual void tableSlot06() = 0;
 };
 
 // ?BfmeBaseVNI::BfmeBaseVNI present-unmatched
@@ -87,6 +102,11 @@ public:
 	BfmeVNITree m_tree;
 	int m_at14;
 	int m_at18;
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVNI, "?m@Gen_003bc450@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVNI, "?xfer@Rva003BBA40@@QAEXPAVGenXferInterface@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeBaseVNI, "?refresh@Rva003BBA00@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeBaseVNI, "?step@Rva003BBE50Owner@@QAEEE@Z" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeBaseVNI, "?m@Gen_003bc430@@QAEIXZ" )
 };
 
 // ??0BfmeRectVNI@@QAE@ID@Z

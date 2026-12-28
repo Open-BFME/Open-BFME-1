@@ -13,6 +13,9 @@
 // member-init list and which are assigned in the body: an init list runs in
 // declaration order, so +0xE0 and +0xE4 coming last means they are statements.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -43,8 +46,11 @@ struct FreeLifeBodyModuleData
 class BodyModuleInterface
 {
 public:
-	virtual void bodyModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef BodyModuleInterface BehaviorModuleInterface;
 
 class ModuleInterface
 {
@@ -63,6 +69,10 @@ protected:
 
 private:
 	unsigned char m_unmodelled_14[ 0xE0 - 0x14 ];
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS_01_07_09_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 };
 
 class FreeLifeBody : public RespawnBody

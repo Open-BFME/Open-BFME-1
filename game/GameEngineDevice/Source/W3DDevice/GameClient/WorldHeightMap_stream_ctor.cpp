@@ -19,6 +19,9 @@
 // the state numbers 0x0B/0x0C/0x11/0x12 retail writes.
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GWorldHeightMap@@UAEPAXI@Z")() throw(...);
+
 extern "C" void __identifier("?invoke@Rva00749770@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??0Rva0074AC80@@QAE@XZ")() throw(...);
 
@@ -211,6 +214,9 @@ private:
 	Rva0074EB10TextureRef m_texture3;
 	Int m_drawOriginX;
 	Int m_drawOriginY;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, WorldHeightMap, "??_GWorldHeightMap@@UAEPAXI@Z" )
 };
 
 // ??0WorldHeightMap@@QAE@PAVChunkInputStream@@_N@Z

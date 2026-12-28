@@ -3,6 +3,12 @@
 // renderer singleton as a pointer and passes the geometry's SKIN flag through
 // the BFME four-argument Reset overload.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Compute_Bounds@MeshGeometryClass@@MAEXPAVVector3@@@Z")() throw(...);
+extern "C" void __identifier("?Compute_Plane_Equations@MeshGeometryClass@@MAEXPAVVector4@@@Z")() throw(...);
+extern "C" void __identifier("?Compute_Vertex_Normals@MeshGeometryClass@@MAEXPAVVector3@@_N@Z")() throw(...);
+extern "C" void __identifier("?Load_W3D@MeshModelClass@@UAE_NAAVChunkLoadClass@@@Z")() throw(...);
+
 class RefCountClass
 {
 public:
@@ -18,6 +24,8 @@ protected:
 
 private:
 	int NumRefs;
+public:
+	BFME_TABLE_BASE
 };
 
 class MultiListObjectClass
@@ -87,6 +95,11 @@ private:
 	BfmeHolderBY *GapFiller;
 	void *BfmeExtra;
 	bool HasBeenInUse;
+public:
+	BFME_TABLE_SLOT( tableSlot02, RefCountClass, "?Load_W3D@MeshModelClass@@UAE_NAAVChunkLoadClass@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, RefCountClass, "?Compute_Plane_Equations@MeshGeometryClass@@MAEXPAVVector4@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, RefCountClass, "?Compute_Vertex_Normals@MeshGeometryClass@@MAEXPAVVector3@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot05, RefCountClass, "?Compute_Bounds@MeshGeometryClass@@MAEXPAVVector3@@@Z" )
 };
 
 // ??1MeshModelClass@@UAE@XZ

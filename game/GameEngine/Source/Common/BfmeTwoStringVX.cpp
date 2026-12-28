@@ -8,6 +8,19 @@
 // of its pushed argument. The direct base's table store is suppressed via
 // __declspec(novtable).
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGo1020G@BfmeG1020@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo1082A@BfmeQ1082@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeShowJV@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeShowJW@@YGXHH@Z")() throw(...);
+extern "C" void __identifier("?bfmeShowJX@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeShowJY@@YGXHH@Z")() throw(...);
+extern "C" void __identifier("?isAllowed@Rva004910C0AudioEvent@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?rva004916D0@Gen_00491580@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?rva00491A40@Gen_00491880@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@LoadScreen@@UAEXH@Z")() throw(...);
+
 class Rva00490350Base;
 
 // Retail 0x012F3350: use the existing data owner; retain the local pointee view.
@@ -101,6 +114,12 @@ public:
 	Rva00490350Base *m_bfmeNext;				// +0x04
 	int m_bfmeCount;					// +0x08
 	bool m_bfmeArmed;					// +0x0C
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
 };
 
 // Its destructor is 0x00490470, which ~Gen_00491580 (0x00491620) ends by calling.
@@ -108,6 +127,8 @@ class __declspec(novtable) Rva00490470 : public Rva00490350BaseView
 {
 public:
 	virtual ~Rva00490470(void);
+	BFME_TABLE_SLOT( tableSlot01, Rva00490350BaseView, "?update@LoadScreen@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350BaseView, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 class Gen_00491580 : public Rva00490470
@@ -119,6 +140,10 @@ public:
 
 	BfmeStrVX m_bfmeFirst;					// +0x10
 	BfmeStrVX m_bfmeSecond;					// +0x14
+	BFME_TABLE_SLOT( tableSlot01, Rva00490350BaseView, "?bfmeShowJV@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00490350BaseView, "?rva004916D0@Gen_00491580@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00490350BaseView, "?bfmeGo1020G@BfmeG1020@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00490350BaseView, "?bfmeShowJW@@YGXHH@Z" )
 };
 
 // ??0Gen_00491580@@QAE@ABVAsciiStringVX@@0@Z
@@ -150,6 +175,11 @@ public:
 	BfmeStrVX m_bfmeThird;					// +0x18
 	int m_bfmeCount;					// +0x1C
 	int m_bfmeLimit;					// +0x20
+	BFME_TABLE_SLOT( tableSlot01, Rva00490350BaseView, "?bfmeShowJX@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00490350BaseView, "?rva00491A40@Gen_00491880@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00490350BaseView, "?bfmeGo1082A@BfmeQ1082@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00490350BaseView, "?bfmeShowJY@@YGXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350BaseView, "?isAllowed@Rva004910C0AudioEvent@@QAE_NXZ" )
 };
 
 // ??0Gen_00491880@@QAE@ABVAsciiStringVX@@00@Z

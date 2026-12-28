@@ -11,7 +11,7 @@ class Object;
 #include "../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?getDisabledTypesToProcess@PoisonedBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?update@FiringTracker@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
-extern "C" void __identifier("?dup_001b2d70@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva_115580_constant_three@@YAIXZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@FiringTracker@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?xfer@FiringTracker@@MAEXPAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva001B2D40Named@@QBEPBDXZ")() throw(...);
@@ -137,7 +137,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001B2D40Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@FiringTracker@@MAEXPAVXfer@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FiringTracker@@CAPAVMemoryPool@@XZ" )
-	BFME_TABLE_SLOT( moduleSlot10, ObjectModule, "?dup_001b2d70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot10, ObjectModule, "?rva_115580_constant_three@@YAIXZ" )
 	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@FiringTracker@@UAE?AW4UpdateSleepTime@@XZ" )
 	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@PoisonedBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };

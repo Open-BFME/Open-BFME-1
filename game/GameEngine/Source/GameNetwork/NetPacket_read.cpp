@@ -43,6 +43,22 @@ void *__cdecl operator new[](unsigned int size);
 
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00673830Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00673A40WordGetter@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetFrameCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getSortNumber@NetAckStage1CommandMsg@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?method@Rva00675A80@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 enum { NETCOMMANDTYPE_FRAMEINFO = 3, NETCOMMANDTYPE_ROUTERFALLBACK = 22 };
 
 enum { MAX_SLOTS = 8 };
@@ -120,6 +136,11 @@ protected:
 	UnsignedShort m_id;								// this+0x10
 	Int m_commandType;								// this+0x14
 	Int m_referenceCount;							// this+0x18
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -147,6 +168,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00673830Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -160,6 +183,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?getSortNumber@NetAckStage1CommandMsg@@UAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -173,6 +198,8 @@ public:
 	UnsignedShort m_commandID;						// this+0x1C
 	UnsignedByte m_originalPlayerID;				// this+0x1E
 	UnsignedInt m_originalExecutionFrame;			// this+0x20
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00673A40WordGetter@@QBEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -213,6 +240,7 @@ public:
 	void setLeaveFrame(UnsignedInt frame);
 	UnsignedInt m_leaveFrame;
 	Int m_leavingPlayerID;
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ" )
 };
 
 class BFMENetRequestFrameDataCommandMsg : public NetCommandMsg
@@ -223,6 +251,7 @@ public:
 	void setLastFrame(UnsignedInt frame);
 	UnsignedInt m_firstFrame;
 	UnsignedInt m_lastFrame;
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ" )
 };
 
 // Type 3, the frame-info command, and the only one whose constructor retail
@@ -248,6 +277,7 @@ public:
 	UnsignedInt m_frame;							// this+0x1C
 	UnsignedInt m_field20;							// this+0x20
 	UnsignedInt m_commandCount;						// this+0x24
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetFrameCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 // BFME-only type 22: the router fallback list published by 0x00666000.
@@ -334,6 +364,7 @@ public:
 	void setText1C(AsciiString text);
 
 	AsciiString m_text1C;							// this+0x1C
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?method@Rva00675A80@@QAE?AVAsciiString@@XZ" )
 };
 
 class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
@@ -345,6 +376,7 @@ public:
 
 	AsciiString m_text1C;							// this+0x1C
 	AsciiString m_text20;							// this+0x20
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetPacket.h

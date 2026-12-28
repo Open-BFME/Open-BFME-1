@@ -33,6 +33,12 @@
 #undef DamageInfoOutput
 #undef DamageInfo
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GBfmeDelayedLuaEvent@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva000ED480NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva000ED490Named@@QBEPBDXZ")() throw(...);
+
 static inline float waterRadius(float squaredRadius)
 {
     return (float)sqrt(squaredRadius);
@@ -168,6 +174,11 @@ protected:
 public:
     DamageInfoInput in;
     DamageInfoOutput out;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, DamageInfo, "??_GBfmeDelayedLuaEvent@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, DamageInfo, "?Rva000ED480NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, DamageInfo, "?name@Rva000ED490Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot04, DamageInfo, "?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class Object

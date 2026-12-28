@@ -6,7 +6,7 @@
 
 #include "../../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002CFFD0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002cfe20@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@DefaultProductionExitUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002CFE10Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@DefaultProductionExitUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -93,7 +93,7 @@ private:
     Coord3D m_rallyPoint;
     bool m_rallyPointExists;
 public:
-	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?dup_002cfe20@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, DPEU_DeepBase, "?name@Rva002CFE10Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, DPEU_DeepBase, "?bfmeSeed@Gen_002CFFD0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, DPEU_DeepBase, "?getClassMemoryPool@DefaultProductionExitUpdate@@CAPAVMemoryPool@@XZ" )

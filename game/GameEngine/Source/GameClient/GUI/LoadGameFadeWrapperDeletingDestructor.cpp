@@ -6,10 +6,15 @@
 // establish the concrete callback wrapper. Its complete destructor is reached
 // through ILT 0x0001EE20.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?forward@Rva003BE920Object@@QAEXHH@Z")() throw(...);
+
 class LoadGameFadeWrapper
 {
 public:
 	virtual ~LoadGameFadeWrapper();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, LoadGameFadeWrapper, "?forward@Rva003BE920Object@@QAEXHH@Z" )
 };
 
 void forceLoadGameFadeWrapperDeletingDestructor()

@@ -11,6 +11,13 @@
 // the member, so the reload is real, and the local is what puts the bound in a
 // register for the entry test as well.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?body@Rva00782CD0Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?body@Rva00782CE0Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?body@Rva00782CF0Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00786BC0ReturnThis@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00786bb0@@QAEHXZ")() throw(...);
+
 // retail 0x0082E5F0: STLport's private node-pool entry, reached under its
 // real name (the ledger row in node_alloc_M_deallocateThunk.cpp).
 namespace _STL
@@ -117,6 +124,11 @@ class BfmeBaseO
 {
 public:
 	virtual ~BfmeBaseO(void) {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseO, "?body@Rva00782CD0Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseO, "?body@Rva00782CE0Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeBaseO, "?body@Rva00782CF0Body@@QBEHXZ" )
 };
 
 class Gen_007875E0 : public BfmeBaseO
@@ -126,6 +138,9 @@ public:
 
 private:
 	BfmeVecOfPtr m_bfmeVector;				// +0x04
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseO, "?m@Gen_00786bb0@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseO, "?get@Rva00786BC0ReturnThis@@QAEPAXXZ" )
 };
 
 // ??1Gen_007875E0@@UAE@XZ

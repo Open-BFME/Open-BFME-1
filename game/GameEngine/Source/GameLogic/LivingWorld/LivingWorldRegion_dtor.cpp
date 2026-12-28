@@ -9,10 +9,19 @@
 // BFMERetailAsciiString at +0xb8, and two more opaque shells at +0x9c and
 // +4 (Gen_uwm_00023a7e / Gen_uwm_0004178b).
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00618ED0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0061A850Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva0061B170@LivingWorldRegion@@QAEXPAVXfer@@@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Gen_dtor_0061a440
@@ -77,6 +86,10 @@ private:
 	AttributeModifierAuraUpdateModuleDataMemberB m_fieldD4;	// +0xd4
 	char m_unreconstructedD5[ 0xec - 0xd5 ];
 	Gen_dtor_0061a440 *m_ptrEC;			// +0xec
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?Rva00618ED0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva0061A850Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?rva0061B170@LivingWorldRegion@@QAEXPAVXfer@@@Z" )
 };
 
 // ??1LivingWorldRegion@@UAE@XZ

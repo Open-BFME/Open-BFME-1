@@ -1,3 +1,8 @@
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva000EDC20NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_000edc30@@QAEIXZ")() throw(...);
+
 extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 
@@ -41,6 +46,11 @@ public:
 
 private:
 	BfmeDelayedLuaEvent m_bfmeEvents[3];			// +0x04
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, DelayedLuaEventList, "?Rva000EDC20NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, DelayedLuaEventList, "?m@Gen_000edc30@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, DelayedLuaEventList, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
 };
 
 // ??0DelayedLuaEventList@@QAE@XZ

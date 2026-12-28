@@ -11,7 +11,7 @@
 #include "../../../../Include/Common/ScalarTypes.h"
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("??_GBeaconClientUpdate@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?method@Rva00603210Wrapper@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00603240@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?get@Rva00603110False@@QBEEXZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
@@ -55,7 +55,7 @@ private:
 	int m_unmodelled_0C;					// +0x0C
 	UnsignedInt m_createdFrame;				// +0x10
 public:
-	BFME_TABLE_SLOT( moduleSlot00, DrawModule, "??_GBeaconClientUpdate@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot00, DrawModule, "?method@Rva00603210Wrapper@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( moduleSlot01, DrawModule, "?rva006032B0@@YAXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, DrawModule, "?m@Gen_00603100@@QAEIXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, DrawModule, "?bfmeSeed@Gen_00603240@@QAEXPAVBfmeSeedTarget@@@Z" )

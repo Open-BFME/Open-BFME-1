@@ -8,6 +8,13 @@
 
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZK@BfmeMessageZK@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?is@Rva00673690@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 enum NetCommandType
 {
 	NETCOMMANDTYPE_UNKNOWN = -1,
@@ -46,6 +53,11 @@ protected:
 	UnsignedShort m_id;								// this+0x10
 	NetCommandType m_commandType;					// this+0x14
 	Int m_referenceCount;							// this+0x18
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 // NetCommandMsg::NetCommandMsg is deliberately NOT defined here -- it is already
@@ -61,6 +73,8 @@ public:
 	virtual ~NetGameCommandMsg();
 
 	UnsignedInt m_gameMessageFields[5];			// this+0x1C .. +0x2F
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?is@Rva00673690@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZK@BfmeMessageZK@@QAE?AVAsciiString@@XZ" )
 };
 
 // ??0NetGameCommandMsg@@QAE@XZ

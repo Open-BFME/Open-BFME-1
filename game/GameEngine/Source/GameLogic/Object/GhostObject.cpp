@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001B3A90Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@GhostObjectManager@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001B3AE0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@GhostObjectManager@@MAEXPAVXfer@@@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GhostObject.h
 // Slot zero of the dedicated table 0x00C9CE28 is this class's scalar deleting
 // destructor (ILT 0x0003837F -> 0x001B3B40): the manager's virtual destructor,
@@ -13,6 +20,14 @@ class GhostObjectManager
 public:
 	GhostObjectManager( void );
 	virtual ~GhostObjectManager();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, GhostObjectManager, "?loadPostProcess@GhostObjectManager@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, GhostObjectManager, "?name@Rva001B3AE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, GhostObjectManager, "?xfer@GhostObjectManager@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, GhostObjectManager, "?Rva001B3A90Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, GhostObjectManager, "?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z" )
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
 };
 
 GhostObjectManager::GhostObjectManager( void )

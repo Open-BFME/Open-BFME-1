@@ -3,6 +3,10 @@
 #include "../../../Common/System/game_client_random_variable.h"
 
 #include "../../../../Include/Common/bfme_table_slot.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E60C0Named@@QBEPBDXZ")() throw(...);
+
 extern "C" void __identifier("??_GGen_dtor_005e7ea0@@UAEPAXI@Z")() throw(...);
 
 
@@ -36,6 +40,10 @@ public:
 
 protected:
 	float m_sample;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot02, BaseY005E6030Value, "?name@Rva005E60C0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BaseY005E6030Value, "?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z" )
 };
 
 class BaseY005E6030

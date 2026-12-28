@@ -8,7 +8,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_00281CD0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_00281ba0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@AutoPickUpUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva00281B90Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@AutoPickUpUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -91,7 +91,7 @@ private:
 	bool m_alwaysHeal;
 	bool m_neverHeal;
 public:
-	BFME_TABLE_SLOT( behaviorSlot26, BehaviorModuleInterface, "?dup_00281ba0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot26, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00281B90Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00281CD0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@AutoPickUpUpdate@@UBE?AW4NameKeyType@@XZ" )

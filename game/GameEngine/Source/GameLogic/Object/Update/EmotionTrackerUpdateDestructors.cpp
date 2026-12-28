@@ -17,7 +17,7 @@ extern "C" void __identifier("?getModuleNameKey@EmotionTrackerUpdate@@UBE?AW4Nam
 extern "C" void __identifier("?xfer@EmotionTrackerUpdate@@MAEXPAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva0028FDB0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?pick@Rva0028F4D0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?dup_0028fdd0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
@@ -92,7 +92,7 @@ class EmotionTrackerUpdate
 	  public EmotionTrackerUpdateSecondaryBase
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?dup_0028fdd0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	virtual ~EmotionTrackerUpdate();
 
 private:

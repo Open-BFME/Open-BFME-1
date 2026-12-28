@@ -11,7 +11,7 @@
 extern "C" void __identifier("?Rva002D3630Seed@@YGPAHPAH@Z")() throw(...);
 extern "C" void __identifier("?bfmeGo1022F@BfmeF1022@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002D35A0@@QAEXPAVBfmeSeedTarget_NT@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002d3190@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@AudioLoopUpgrade@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Gen_002d31b0@@MAEXXZ")() throw(...);
@@ -88,7 +88,7 @@ private:
 	int m_x2c;
 public:
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_002d3190@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot01, ALU_DeepBase, "?loadPostProcess@Gen_002d31b0@@MAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, ALU_DeepBase, "?name@Rva002D3130Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ALU_DeepBase, "?bfmeSeed@Gen_002D35A0@@QAEXPAVBfmeSeedTarget_NT@@@Z" )

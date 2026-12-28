@@ -12,6 +12,11 @@
 // for changing this game-logic identity. Keep the override receiver mutable:
 // a separate getType temporary changes MSVC receiver allocation.
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z")() throw(...);
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z")() throw(...);
+
 struct ContactString002A79B0 { struct Data {int refs;unsigned short length,capacity;char text[1];}; Data* data;
  bool empty() const {return !data || !data->length;} const char* str() const {return data?data->text:"";}
 };
@@ -24,6 +29,10 @@ class BfmeBaseEQT { public: BfmeBaseEQT():zero(0) {} int zero; };
 class BfmeObjEQT:public BfmeBaseEQT { public:
  BfmeObjEQT(BfmeThingEQT* p):owner(p) {} virtual ~BfmeObjEQT() {}
  char bfmeRunEQT(void*); BfmeThingEQT* owner;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeObjEQT, "?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeObjEQT, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeObjEQT, "?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z" )
 };
 class BfmeVec3HN;
 class BfmeCheckHN { public: bool bfmeTestHN(BfmeVec3HN*); };

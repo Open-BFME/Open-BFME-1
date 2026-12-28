@@ -3,7 +3,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002AB430@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002ab680@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@StealthDetectorUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002AB580Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@StealthDetectorUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -76,7 +76,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_002AB430@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@StealthDetectorUpdate@@CAPAVMemoryPool@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@StealthDetectorUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
-	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_002ab680@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 #define GameLogicRandomValue(lo, hi) GetGameLogicRandomValue((lo), (hi), __FILE__, __LINE__)

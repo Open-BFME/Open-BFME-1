@@ -17,6 +17,11 @@
 #include "../../../Common/System/game_client_random_variable.h"
 #include "../../../../Include/Common/bfme_table_slot.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
+
 extern "C" void __identifier("??_GGen_dtor_005e9b00@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005e9b60@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
@@ -163,6 +168,11 @@ protected:
 	float m_value0, m_value1, m_value2, m_value3, m_value4;
 	float m_value5, m_value6, m_value7, m_value8;
 	unsigned int m_trailingValue;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, T4B005EA0D0, "?Rva005E79C0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, T4B005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, T4B005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class Rva005EA080 : public Rva005E9AB0, public T4B005EA0D0

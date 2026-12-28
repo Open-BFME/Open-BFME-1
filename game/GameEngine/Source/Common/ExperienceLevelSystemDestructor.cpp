@@ -10,6 +10,11 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <cstring>
 void __cdecl operator delete(void *block);
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 extern "C" void *(__cdecl *_imp__memmove)(void *, const void *, unsigned int);
 #define bfme_memmove_ptr _imp__memmove
 #define memmove (*bfme_memmove_ptr)
@@ -35,6 +40,11 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 struct Gen_t_003808e0_p12cd

@@ -37,6 +37,17 @@
 
 #include <string.h>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva005A3180Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?advance@Rva005A41F0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?createStreamMessages@Keyboard@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva005A3160@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 #pragma comment(linker, "/alternatename:??1Keyboard@@UAE@XZ=??1Rva005A3B20@@UAE@XZ")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
@@ -46,6 +57,15 @@ public:
 	virtual ~SubsystemInterface();
 	void *m_name;
 	SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // The three dwords at +0x0C..+0x18 are constructed, not assigned: retail's
@@ -83,6 +103,12 @@ public:
 	// Declared only: the implicit inline destructor would emit a non-retail
 	// ??1Keyboard COMDAT; retail's body is 0x005A3B20.
 	virtual ~Keyboard();
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?reset@Rva005A3160@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?Rva005A3180Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?advance@Rva005A41F0@@QAEXXZ" )
+	virtual void tableSlot09() = 0;
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?createStreamMessages@Keyboard@@UAEXXZ" )
+	virtual void tableSlot11() = 0;
 };
 
 Keyboard::Keyboard()

@@ -6,10 +6,19 @@
 // returning "CampaignManager". Its slot zero routes here, and this wrapper
 // calls the matched complete destructor at 0x005BC4E0 through the ILT.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva005BC4C0@CampaignManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva005BC4D0@CampaignManager@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@CampaignManager@@UAEXPAVXfer@@@Z")() throw(...);
+
 class CampaignManager
 {
 public:
 	virtual ~CampaignManager();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, CampaignManager, "?rva005BC4C0@CampaignManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, CampaignManager, "?rva005BC4D0@CampaignManager@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, CampaignManager, "?xfer@CampaignManager@@UAEXPAVXfer@@@Z" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

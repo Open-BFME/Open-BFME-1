@@ -2,7 +2,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_001EE830@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_001eeac0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?field@Rva001EEAE0Part@@QAEPAVRva001EEAE0Field@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@AutoHealBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?getDisabledTypesToProcess@AIUpdateInterface@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
@@ -138,7 +138,7 @@ private:
     bool m_active;
 public:
 	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?field@Rva001EEAE0Part@@QAEPAVRva001EEAE0Field@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_001eeac0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot01, PB_DeepBase, "?loadPostProcess@Gen_001ee8a0@@MAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva001EEAB0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_001EE830@@QAEXPAVBfmeSeedTarget@@@Z" )

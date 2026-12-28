@@ -6,6 +6,9 @@
 #include "ascii_string.h"
 #include "coord.h"
 #include "../../Common/System/snapshot.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z")() throw(...);
+
 extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 enum KindOfType { KINDOF_INVALID=0 };
 class Overridable { public: const Overridable *getFinalOverride() const; void *vptr; Overridable *next; };
@@ -40,6 +43,8 @@ class DelayedLuaEventList {
 public:
     DelayedLuaEventList() throw() {}
     virtual const char *GetSnapshotName(); virtual void LoadPostProcess(); virtual void DoXfer(Xfer &);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot03, DelayedLuaEventList, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
 };
 struct Rva001C8D80EntryListBase { ~Rva001C8D80EntryListBase() { *(int **)this=bfmeVtable000A1B30; } };
 struct Rva001C8D80EntryList : Rva001C8D80EntryListBase { DelayedLuaEventList head; BfmeDelayedLuaEvent events[3]; };

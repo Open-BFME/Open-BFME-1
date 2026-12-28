@@ -8,6 +8,11 @@
 // takes a source object and an int, zeroes its state, and copies the source's
 // flag (+0x3B1), scale and three-word position when a source is given.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva006DAD20Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva006DAC30Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@TBuff@@UAEXPAVXfer@@@Z")() throw(...);
+
 extern int g_012F801C;
 
 
@@ -25,6 +30,10 @@ class Rva006DABB0Base
 {
 public:
 	virtual ~Rva006DABB0Base() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
@@ -71,6 +80,9 @@ public:
 	unsigned char m_44;
 	Rva006DABB0Position m_48;
 	float m_54;
+	BFME_TABLE_SLOT( tableSlot01, Rva006DABB0Base, "?Rva006DAD20Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Rva006DABB0Base, "?name@Rva006DAC30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva006DABB0Base, "?xfer@TBuff@@UAEXPAVXfer@@@Z" )
 };
 
 TBuff::TBuff(Drawable *src, int extra)

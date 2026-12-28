@@ -22,6 +22,11 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva000EDC20NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_000edc30@@QAEIXZ")() throw(...);
+
 enum StateExitType { STATE_EXIT_UNKNOWN = 0 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
@@ -78,6 +83,10 @@ class BfmeSnapshotBase
 {
 public:
 	virtual ~BfmeSnapshotBase() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class __declspec(novtable) DelayedLuaEventList : public BfmeSnapshotBase
@@ -86,6 +95,9 @@ public:
 	DelayedLuaEventList();
 	__forceinline ~DelayedLuaEventList() {}
 	BfmeDelayedLuaEvent m_events[3];
+	BFME_TABLE_SLOT( tableSlot01, BfmeSnapshotBase, "?Rva000EDC20NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeSnapshotBase, "?m@Gen_000edc30@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeSnapshotBase, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
 };
 
 class BfmeOwnerBR

@@ -1,3 +1,19 @@
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?doParticles006FA9B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z")() throw(...);
+extern "C" void __identifier("?getOnScreenParticleCount@W3DParticleSystemManager@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?init@ParticleSystemManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?queueParticleRender@W3DParticleSystemManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z")() throw(...);
+extern "C" void __identifier("?reset@ParticleSystemManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?rva005CB720@ParticleSystemManager@FXParticleSystem@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?setOnScreenParticleCount@ParticleSystemManager@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update005C37E0@ParticleSystemManager@@UAEXXZ")() throw(...);
+
 extern "C" void __identifier("?invoke@Rva006FA490ByteOutForwarder@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeDestroy@Gen_006FA4E0@@QAEXXZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
@@ -14,6 +30,15 @@ class SubsystemInterface
 public:
 	virtual ~SubsystemInterface();
 	int m_name;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 extern "C" void __identifier("?handle@Rva006FA6E0@@W7AEXXZ")() throw(...);
@@ -83,6 +108,16 @@ private:
 	unsigned char m_unmodelled_94[0x28];
 	unsigned char m_bc;
 	W3DDisplayElem m_arr[2];
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@ParticleSystemManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@ParticleSystemManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update005C37E0@ParticleSystemManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?getOnScreenParticleCount@W3DParticleSystemManager@@UAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?setOnScreenParticleCount@ParticleSystemManager@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?doParticles006FA9B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( tableSlot12, SubsystemInterface, "?render006FB0B0@W3DParticleSystemManager@@UAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( tableSlot13, SubsystemInterface, "?queueParticleRender@W3DParticleSystemManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot14, SubsystemInterface, "?rva005CB720@ParticleSystemManager@FXParticleSystem@@UAEXXZ" )
 };
 
 // ??0W3DParticleSystemManager@@QAE@XZ

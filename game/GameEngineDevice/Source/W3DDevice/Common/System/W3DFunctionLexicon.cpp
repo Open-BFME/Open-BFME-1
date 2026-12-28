@@ -3,6 +3,11 @@
 // members; its empty constructor therefore only calls the base constructor
 // and installs the W3D vftable.
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 // Keep this ABI view TU-local.  The W3D header is not on the BFME build
 // profile's include path. This partial polymorphic view supplies the base
 // constructor and the named W3D vtable needed by this constructor; it does
@@ -18,6 +23,10 @@ public:
 	virtual void reset( void );
 	virtual void update( void );
 	virtual void draw( void );
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot06, FunctionLexicon, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, FunctionLexicon, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, FunctionLexicon, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class W3DFunctionLexicon : public FunctionLexicon

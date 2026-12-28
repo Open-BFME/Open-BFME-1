@@ -6,7 +6,7 @@ extern "C" void __identifier("?getModuleNameKey@SpecialPowerModule@@UBE?AW4NameK
 extern "C" void __identifier("?bfmeSeed@Gen_00268060@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00269060Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@SpecialPowerModule@@MAEXXZ")() throw(...);
-extern "C" void __identifier("?dup_00258290@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 typedef int ObjectID;
 
@@ -174,7 +174,7 @@ class SpecialPowerModule : public BehaviorModule,
     public SpecialPowerModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?dup_00258290@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
     AsciiString getPowerName() const
     {
         return getSpecialPowerModuleData()->m_specialPowerTemplate->getName();

@@ -3,7 +3,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002AF780@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002af2f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@StructureToppleUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002AF2E0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@StructureToppleUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -108,7 +108,7 @@ private:
     Coord3D m_delayBurstLocation;
     float m_buildingHeight;
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_002af2f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva002AF2E0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_002AF780@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@StructureToppleUpdate@@UBE?AW4NameKeyType@@XZ" )

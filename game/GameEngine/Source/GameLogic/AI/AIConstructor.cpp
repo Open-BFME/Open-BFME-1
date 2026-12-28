@@ -2,6 +2,13 @@
 // stlport
 #include <list>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoDSV@BfmeThingDSV@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@AI@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 class SubsystemInterface
 {
 public:
@@ -13,6 +20,13 @@ public:
 
 private:
 	unsigned char padding[4];
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 extern "C" const void *bfmeVftSnapshot[];
@@ -61,6 +75,9 @@ private:
 	TAiData *m_aiData;
 	int m_nextGroupID;
 	int m_nextFormationID;
+public:
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@AI@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?bfmeGoDSV@BfmeThingDSV@@QAEXXZ" )
 };
 
 AI::AI() :

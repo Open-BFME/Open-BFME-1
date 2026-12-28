@@ -5,10 +5,27 @@
 // calls SubsystemInterface at 0x009A1A30, installs the two family vtables, and
 // builds the five eight-byte elements at +0x28 through the CRT vector helper.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva0039B010NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0039B500Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo1058A@BfmeA1058@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoDSP@BfmeThingDSP@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0039b510@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva0039B2B0@@QAEXPAVXfer@@@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class SubsystemInterface
@@ -19,6 +36,16 @@ public:
 
 private:
 	unsigned int m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	BFME_TABLE_SLOT( table2Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	BFME_TABLE_SLOT( table2Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class AttributeHandleStandIn
@@ -100,6 +127,13 @@ private:
     };
 
     ElementArrayLifetime<Rva0039B450Element, 5> m_array;                             ///< +0x28
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?bfmeGoDSP@BfmeThingDSP@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?m@Gen_0039b510@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?xfer@Rva0039B2B0@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( table2Slot01, SubsystemInterface, "?Rva0039B010NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?bfmeGo1058A@BfmeA1058@@QAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, SubsystemInterface, "?Rva0039B500Noop@@YAXXZ" )
 };
 
 // ??0GlobalWeatherSystem@@QAE@XZ

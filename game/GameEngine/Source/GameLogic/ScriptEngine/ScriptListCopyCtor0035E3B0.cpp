@@ -8,6 +8,11 @@
 // family, landed at 0x005EC600 as ??0Rva005EC600@@QAE@ABV0@@Z.
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@ScriptList@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0035BC10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@ScriptList@@MAEXPAVXfer@@@Z")() throw(...);
+
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -16,6 +21,10 @@ class Snapshot
 public:
 	__forceinline Snapshot() { _ReadWriteBarrier(); }
 	virtual ~Snapshot();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva003525E0Pair
@@ -68,6 +77,10 @@ public:
 private:
 	Rva0035E030 m_at0C;
 	NestedAt2C m_at2C;
+public:
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?loadPostProcess@ScriptList@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?name@Rva0035BC10Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Snapshot, "?xfer@ScriptList@@MAEXPAVXfer@@@Z" )
 };
 
 static Rva0035E030 &hostAt0C(const void *other)

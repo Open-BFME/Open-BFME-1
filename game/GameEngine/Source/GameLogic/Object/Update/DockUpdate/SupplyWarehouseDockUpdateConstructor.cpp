@@ -15,6 +15,21 @@
 // vftable stores and dereferences it after - scheduling around the four
 // independent stores, not two separate statements.
 
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("??_GDockUpdate@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_001b3020@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GSupplyWarehouseDockUpdate@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002CF710@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@SupplyWarehouseDockUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@DockUpdate@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@SupplyWarehouseDockUpdate@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_002cce70@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_002cf6f0@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?name@Rva002CF6E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?onObjectCreated@SupplyWarehouseDockUpdate@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@DockUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@DockUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -22,7 +37,7 @@ class ModuleData;
 class BehaviorModule
 {
 public:
-	virtual void behaviorModuleAnchor();
+	virtual void moduleSlot00() = 0;
 
 protected:
 	const ModuleData *getModuleData() const { return m_moduleData; }
@@ -30,6 +45,8 @@ protected:
 private:
 	const ModuleData *m_moduleData;		// +0x04
 	unsigned char m_unmodelled_08[4];
+public:
+	BFME_MODULE_SLOTS
 };
 
 // Only the one field this constructor reads.
@@ -47,14 +64,17 @@ struct SupplyWarehouseDockUpdateModuleData
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModuleInterface
 {
 public:
-	virtual void updateModuleInterfaceAnchor();
+	virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -73,6 +93,11 @@ private:
 	// The three module bases reach +0x14; the dock interface pointer is at
 	// +0x20, so this is what sits between.
 	unsigned char m_unmodelled_14[ 0x0C ];
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( BehaviorModule )
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GGen_dtor_001b3020@@UAEPAXI@Z" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DockUpdate.h
@@ -83,6 +108,12 @@ public:
 
 private:
 	unsigned char m_unmodelled_24[ 0x88 - 0x24 ];
+public:
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GDockUpdate@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot01, BehaviorModule, "?loadPostProcess@DockUpdate@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?m@Gen_002cce70@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?xfer@DockUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@DockUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyWarehouseDockUpdate.h
@@ -93,6 +124,14 @@ public:
 
 private:
 	int m_boxesRemaining;			// +0x88
+public:
+	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?m@Gen_002cf6f0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GSupplyWarehouseDockUpdate@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot01, BehaviorModule, "?loadPostProcess@SupplyWarehouseDockUpdate@@MAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva002CF6E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?bfmeSeed@Gen_002CF710@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getClassMemoryPool@SupplyWarehouseDockUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, BehaviorModule, "?onObjectCreated@SupplyWarehouseDockUpdate@@UAEXXZ" )
 };
 
 SupplyWarehouseDockUpdate::SupplyWarehouseDockUpdate( Thing *thing, const ModuleData *moduleData )

@@ -1,5 +1,14 @@
 // cl: /O2 /Ob0
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?ReAcquireResources@SmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@W3DSmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ReleaseResources@SmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ReleaseResources@W3DSmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?init@SmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?init@W3DSmudgeManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@SmudgeManager@@UAEXXZ")() throw(...);
+
 class SmudgeManager
 {
 public:
@@ -8,6 +17,12 @@ public:
 
 private:
 	char m_pad[0x20];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, SmudgeManager, "?init@SmudgeManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, SmudgeManager, "?reset@SmudgeManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SmudgeManager, "?ReleaseResources@SmudgeManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SmudgeManager, "?ReAcquireResources@SmudgeManager@@UAEXXZ" )
 };
 
 // Native W3DSmudge.cpp owns this base-interface singleton. Retail terrain init
@@ -28,6 +43,9 @@ class W3DSmudgeManager : public SmudgeManager
 
 public:
 	W3DSmudgeManager();
+	BFME_TABLE_SLOT( tableSlot01, SmudgeManager, "?init@W3DSmudgeManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SmudgeManager, "?ReleaseResources@W3DSmudgeManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SmudgeManager, "?ReAcquireResources@W3DSmudgeManager@@UAEXXZ" )
 };
 
 W3DSmudgeManager::W3DSmudgeManager()

@@ -6,6 +6,24 @@
 // +8), and on overflow clear bit 0x40000000. Then store derived vptr 0x01137140
 // and the stack argument at +8. Failure is the fallthrough (jl to the insert).
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva008CB690SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
+extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891840Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva008CB670Zero@@QBEHXZ")() throw(...);
+
 class BfmeBaseVNF;
 
 struct BfmeRegistryVNF
@@ -43,6 +61,23 @@ public:
 
 private:
 	unsigned int m_flags;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVNF, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVNF, "?invoke@Rva00891810Object@@QAEXXZ" )
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, BfmeBaseVNF, "?value@Rva00891830False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeBaseVNF, "?value@Rva00891840Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeBaseVNF, "?value@Rva00891850Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot08, BfmeBaseVNF, "?body@Rva00891860Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, BfmeBaseVNF, "?value@Rva00891870False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot10, BfmeBaseVNF, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( tableSlot11, BfmeBaseVNF, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, BfmeBaseVNF, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, BfmeBaseVNF, "??_GMemoryPoolObject@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot14, BfmeBaseVNF, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, BfmeBaseVNF, "?Rva008918C0Noop@@YAXXZ" )
 };
 
 __forceinline int BfmeRegistryVNF::add(BfmeBaseVNF *obj)
@@ -67,6 +102,10 @@ public:
 
 private:
 	int m_value;
+public:
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVNF, "?value@Rva008CB670Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeBaseVNF, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot13, BfmeBaseVNF, "??_GRva008CB690SizedDeleting@@UAEPAXI@Z" )
 };
 
 BfmeDerivedVNF::BfmeDerivedVNF(int value) :

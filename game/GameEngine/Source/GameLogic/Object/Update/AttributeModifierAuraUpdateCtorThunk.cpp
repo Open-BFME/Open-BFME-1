@@ -30,7 +30,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_002802F0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002801f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@AttributeModifierAuraUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?m@Gen_002801e0@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?update@AttributeModifierAuraUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -151,7 +151,7 @@ class AttributeModifierAuraUpdate : public UpdateModule,
 {
 public:
 	AttributeModifierAuraUpdate(Thing *, const ModuleData *);
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_002801f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?m@Gen_002801e0@@QAEIXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_002802F0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@AttributeModifierAuraUpdate@@UBE?AW4NameKeyType@@XZ" )

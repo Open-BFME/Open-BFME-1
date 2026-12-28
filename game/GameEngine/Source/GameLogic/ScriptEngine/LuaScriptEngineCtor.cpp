@@ -9,6 +9,12 @@
 // described in targets/game/reverse/gameengine_init_subsystems.tsv. The vtable at
 // 0x010CFAC4 and the name literal at 0x002EB5B0 identify this class.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 class SubsystemInterface
 {
 public:
@@ -22,6 +28,11 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 struct Gen_002df780
@@ -105,6 +116,8 @@ private:
 	int m_functionTable;
 	unsigned char m_initialized;
 	int m_functionDataTail;
+public:
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 };
 
 // ??0LuaScriptEngine@@QAE@XZ

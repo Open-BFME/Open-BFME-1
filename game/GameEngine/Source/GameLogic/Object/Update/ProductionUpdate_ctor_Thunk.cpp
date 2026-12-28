@@ -11,8 +11,8 @@ extern "C" void __identifier("?getDisabledTypesToProcess@ProductionUpdate@@UBE?A
 extern "C" void __identifier("?getClassMemoryPool@ProductionUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?xfer@ProductionUpdate@@MAEXPAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva0029CBD0Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_0029cc00@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_0029cbe0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -94,8 +94,8 @@ class ProductionUpdate : public UpdateModule,
 	public ProductionUpdateInterface, public DieModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_0029cc00@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot27, BehaviorModuleInterface, "?dup_0029cbe0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot27, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	ProductionUpdate(Thing *, const ModuleData *);
 	virtual ~ProductionUpdate();
 	virtual void productionSlot();

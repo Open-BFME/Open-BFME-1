@@ -5,10 +5,16 @@
 // reach it through ILT 0x0002B8C8. The class adds no cleanup; only the base
 // vtable 0x01073744 (recorded as Inner01073744) is restored.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class Inner01073744
 {
 public:
 	virtual ~Inner01073744() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva0002B8C8TailBase : public Inner01073744

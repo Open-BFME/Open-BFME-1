@@ -4,7 +4,7 @@
 extern "C" void __identifier("?getClassMemoryPool@UpgradeDie@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00256200Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00256130Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_00200b40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -54,7 +54,7 @@ public:
 class UpgradeDie : public DieModule
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00200b40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	UpgradeDie( Thing *thing, const ModuleData *moduleData );
 	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?m@Gen_001ef410@@QAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva00256130Named@@QBEPBDXZ" )

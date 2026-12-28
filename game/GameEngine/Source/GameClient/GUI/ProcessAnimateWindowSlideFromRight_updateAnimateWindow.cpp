@@ -5,6 +5,13 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?b_004952b0@@YGXPAX@Z")() throw(...);
+extern "C" void __identifier("?initAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAEXPAVAnimateWindow@@@Z")() throw(...);
+extern "C" void __identifier("?initReverseAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAEXPAVAnimateWindow@@I@Z")() throw(...);
+extern "C" void __identifier("?reverseAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAE_NPAVAnimateWindow@@@Z")() throw(...);
+extern "C" void __identifier("?updateAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAE_NPAVAnimateWindow@@@Z")() throw(...);
+
 // ??1ProcessAnimateWindowSlideFromRight@@MAE@XZ is pinned at ILT 0x00043FB8,
 // the 5-byte row ?j_00043fb8@@YAXXZ (game/gen_small/thunks_032.cpp) whose target
 // is the matched 7-byte empty destructor at 0x00495690; nothing defines the
@@ -140,6 +147,13 @@ protected:
 	virtual ~ProcessAnimateWindowSlideFromRight();
 private:
 	friend void forceProcessAnimateWindowSlideFromRightDeletingDestructor(const ProcessAnimateWindowSlideFromRight &);
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, ProcessAnimateWindowSlideFromRight, "?initAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAEXPAVAnimateWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, ProcessAnimateWindowSlideFromRight, "?initReverseAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAEXPAVAnimateWindow@@I@Z" )
+	BFME_TABLE_SLOT( tableSlot03, ProcessAnimateWindowSlideFromRight, "?updateAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAE_NPAVAnimateWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, ProcessAnimateWindowSlideFromRight, "?reverseAnimateWindow@ProcessAnimateWindowSlideFromRight@@UAE_NPAVAnimateWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, ProcessAnimateWindowSlideFromRight, "?b_004952b0@@YGXPAX@Z" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

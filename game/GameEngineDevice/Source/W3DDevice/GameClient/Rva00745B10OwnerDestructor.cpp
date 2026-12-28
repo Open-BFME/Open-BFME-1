@@ -1,4 +1,22 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?append@Rva003A3B50Owner@@QAEXPBURva003A3B50Input@@@Z")() throw(...);
+extern "C" void __identifier("?build@Rva006E0580State@@QAEXPAVGen_006DFC60@@@Z")() throw(...);
+extern "C" void __identifier("?draw@W3DView@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?forward@Rva003A3580@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva007461A0@@WPM@AEXXZ")() throw(...);
+extern "C" void __identifier("?insert@Rva003A3A90Owner@@QAEXABURva003A3A90Input@@@Z")() throw(...);
+extern "C" void __identifier("?insertAfterIndex@Rva003A39C0Owner@@QAEXABURva003A39C0Words@@@Z")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?method@Rva003A3770Obj@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@W3DView@@WPM@AEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?setup@Rva003A1080Owner@@QAEXHHMMH_N@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@W3DView@@UAEXXZ")() throw(...);
+
 // Open-BFME7: the destructor at 0x007461B0 (390 B) of the 0x2450-byte owner
 // whose constructor is the 977-byte dump at 0x00745B10. Three bases: a primary
 // base destroyed out of line through the ILT at 0x0003732B, a second base at
@@ -84,6 +102,9 @@ public:
 	virtual void dummy();
 	~Rva00740AE0Base() {}
 	char m_body[0x28];
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
 };
 
 class Rva007461B0Path : public Rva00740AE0Base
@@ -93,6 +114,13 @@ public:
 private:
 	GiantBirdNestedTail m_records;
 	char m_tail[0x64 - 0x2c - 12];
+public:
+	BFME_TABLE_SLOT( tableSlot01, Rva00740AE0Base, "?method@Rva003A3770Obj@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00740AE0Base, "?setup@Rva003A1080Owner@@QAEXHHMMH_N@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00740AE0Base, "?forward@Rva003A3580@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00740AE0Base, "?insertAfterIndex@Rva003A39C0Owner@@QAEXABURva003A39C0Words@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00740AE0Base, "?insert@Rva003A3A90Owner@@QAEXABURva003A3A90Input@@@Z" )
+	BFME_TABLE_SLOT( tableSlot06, Rva00740AE0Base, "?append@Rva003A3B50Owner@@QAEXPBURva003A3B50Input@@@Z" )
 };
 
 class Rva00740BC0Member
@@ -115,12 +143,23 @@ class Rva007461B0BaseS
 public:
 	virtual ~Rva007461B0BaseS() {}
 	char m_body[0x48 - 4];
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table2Slot01, Rva007461B0BaseS, "?build@Rva006E0580State@@QAEXPAVGen_006DFC60@@@Z" )
 };
 
 class SubsystemInterface
 {
 public:
 	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void table3Slot01() = 0;
+	BFME_TABLE_SLOT( table3Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table3Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table3Slot04() = 0;
+	virtual void table3Slot05() = 0;
+	BFME_TABLE_SLOT( table3Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table3Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table3Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Rva00745B10Owner : public Rva0045C1B0Base, public Rva007461B0BaseS, public SubsystemInterface
@@ -142,6 +181,11 @@ private:
 	AsciiString m_2430;
 	char m_gap2434[0x2448 - 0x2434];
 	Rva00459D50Member m_2448;
+public:
+	BFME_TABLE_SLOT( table3Slot01, SubsystemInterface, "?handle@Rva007461A0@@WPM@AEXXZ" )
+	BFME_TABLE_SLOT( table3Slot04, SubsystemInterface, "?reset@W3DView@@WPM@AEXXZ" )
+	BFME_TABLE_SLOT( table3Slot05, SubsystemInterface, "?update@W3DView@@UAEXXZ" )
+	BFME_TABLE_SLOT( table3Slot07, SubsystemInterface, "?draw@W3DView@@UAEXXZ" )
 };
 
 Rva00745B10Owner::~Rva00745B10Owner()

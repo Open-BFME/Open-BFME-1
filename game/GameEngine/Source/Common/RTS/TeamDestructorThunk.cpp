@@ -1,4 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@Team@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Team@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva000F44B0Named@@QBEPBDXZ")() throw(...);
+
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ??1Team@@MAE@XZ, retail RVA 0x000F4250 (480 bytes).
@@ -253,6 +258,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Team : public BfmeBaseVUQ
@@ -278,6 +287,10 @@ private:
 	unsigned char m_gap[ 0x100 - 0xf4 ];
 	Rva000F4250TransferList m_xferMemberIDList; // +0x100
 	Rva000F4250GateSet m_gateSet;            // +0x104
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@Team@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva000F44B0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?DoXfer@Team@@MAEXAAVXfer@@@Z" )
 };
 
 // The calls below are incremental-link thunks at the exact retail call sites.

@@ -10,7 +10,14 @@
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-struct Gen01073744 { virtual ~Gen01073744() {} };
+#include "../../../Include/Common/bfme_table_slot.h"
+
+struct Gen01073744 { virtual ~Gen01073744() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+};
 
 
 class __declspec(novtable) SequentialScript : public Gen01073744

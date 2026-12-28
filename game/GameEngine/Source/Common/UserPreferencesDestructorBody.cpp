@@ -1,5 +1,14 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeApplyVUY@BfmeOwnVUY@@QAEDVBfmeStrNVUY@@@Z")() throw(...);
+extern "C" void __identifier("?getAsciiString@UserPreferences@@QBE?AVAsciiString@@V2@0@Z")() throw(...);
+extern "C" void __identifier("?load@UserPreferences@@UAE_NABVUnicodeString@@@Z")() throw(...);
+extern "C" void __identifier("?load@UserPreferences@@UAE_NVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?method@Rva000AA030Owner@@QAE_NABV?$StringBase@G@@@Z")() throw(...);
+extern "C" void __identifier("?setAsciiString@UserPreferences@@QAEXVAsciiString@@0@Z")() throw(...);
+extern "C" void __identifier("?write@UserPreferences@@UAE_NXZ")() throw(...);
+
 class UserPreferencesMap
 {
 public:
@@ -34,6 +43,15 @@ public:
 
 private:
 	UserPreferencesFilename m_filename;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, UserPreferencesBodyShim, "?load@UserPreferences@@UAE_NABVUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, UserPreferencesBodyShim, "?load@UserPreferences@@UAE_NVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, UserPreferencesBodyShim, "?write@UserPreferences@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot04, UserPreferencesBodyShim, "?method@Rva000AA030Owner@@QAE_NABV?$StringBase@G@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, UserPreferencesBodyShim, "?bfmeApplyVUY@BfmeOwnVUY@@QAEDVBfmeStrNVUY@@@Z" )
+	BFME_TABLE_SLOT( tableSlot06, UserPreferencesBodyShim, "?getAsciiString@UserPreferences@@QBE?AVAsciiString@@V2@0@Z" )
+	BFME_TABLE_SLOT( tableSlot07, UserPreferencesBodyShim, "?setAsciiString@UserPreferences@@QAEXVAsciiString@@0@Z" )
 };
 
 UserPreferencesBodyShim::~UserPreferencesBodyShim()

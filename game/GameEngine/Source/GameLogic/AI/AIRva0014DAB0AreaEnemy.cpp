@@ -24,6 +24,10 @@
 #include "Common/BitFlags.h"
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);
+extern "C" void __identifier("?allow@Rva001DCC20Filter@@QAE_NPAVObject@@@Z")() throw(...);
+
 class Object;
 class ThingTemplate;
 class PolygonTrigger;
@@ -228,6 +232,9 @@ public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
 	virtual ~VptrZeroHead() {}
 	UnsignedInt m_unmodelled_04;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, VptrZeroHead, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
 };
 
 class Rva001DCBB0Filter : public VptrZeroHead
@@ -237,6 +244,7 @@ public:
 	virtual ~Rva001DCBB0Filter() {}
 	void *m_player;
 	unsigned char m_match;
+	BFME_TABLE_SLOT( tableSlot01, VptrZeroHead, "?allow@Rva001DCC20Filter@@QAE_NPAVObject@@@Z" )
 };
 
 typedef BitFlags<86> ObjectStatusMask0014DAB0;

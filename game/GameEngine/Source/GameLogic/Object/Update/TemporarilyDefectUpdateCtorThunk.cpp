@@ -6,7 +6,7 @@
 // member zeroings, then setWakeFrame(getObject(), 0x3fffffff).
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_002b0cf0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@TemporarilyDefectUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva002B0B90Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?process@Gen002B0C60@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
@@ -75,7 +75,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?process@Gen002B0C60@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@TemporarilyDefectUpdate@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@TemporarilyDefectUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
-	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_002b0cf0@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0TemporarilyDefectUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

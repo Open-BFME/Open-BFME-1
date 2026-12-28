@@ -16,6 +16,19 @@
 // reference local.
 #include "Common/AsciiString.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_004705f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GWindowLayout@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bringForward@WindowLayout@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?destroyWindows@WindowLayout@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?hide@WindowLayout@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?runShutdown@WindowLayout@@UAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?runUpdate@WindowLayout@@QAEXPAX@Z")() throw(...);
+
 class GameWindow
 {
 public:
@@ -65,6 +78,15 @@ public:
 	unsigned char m_pad04[ 4 ];
 	int m_bfme08;
 	unsigned char m_pad0C[ 0x24 - 0xC ];
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GWindowLayout@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeQuickMatchScreenBase, "?runUpdate@WindowLayout@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeQuickMatchScreenBase, "?runShutdown@WindowLayout@@UAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeQuickMatchScreenBase, "?hide@WindowLayout@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeQuickMatchScreenBase, "?bringForward@WindowLayout@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeQuickMatchScreenBase, "?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeQuickMatchScreenBase, "?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot08, BfmeQuickMatchScreenBase, "?destroyWindows@WindowLayout@@UAEXXZ" )
 };
 
 // Retail's unwind funclet destroys the base subobject through ILT 0x0001FF0A,
@@ -85,6 +107,9 @@ public:
 
 	GameWindow *m_window;
 	bool m_registered;
+	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GGen_dtor_004705f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeQuickMatchScreenBase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeQuickMatchScreenBase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
 };
 
 Rva00470360::Rva00470360( void *screen ) : Rva0001FF0ABase( screen )

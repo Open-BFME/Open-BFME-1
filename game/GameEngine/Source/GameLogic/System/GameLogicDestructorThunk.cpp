@@ -1,4 +1,15 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00383040Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?init@GameLogic@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@GameLogic@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@Rva0038DA10GameLogic@@UAEXH@Z")() throw(...);
+
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
@@ -194,6 +205,16 @@ public:
 
 private:
 	int m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 
@@ -511,6 +532,14 @@ private:
 	unsigned char m_pad1A9[3];                        // +0x1A9
 	Rva00389AB0ObjectList m_objectTOC;                // +0x1AC
 	PlayerLeaveStatus m_playerLeaveStatus[8]; // +0x1B0
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@GameLogic@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@GameLogic@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?Rva00383040Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?update@Rva0038DA10GameLogic@@UAEXH@Z" )
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
 };
 
 // Retail layout checks: 4-byte string handles, 12-byte vector triples,

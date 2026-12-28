@@ -20,6 +20,14 @@
 // g_Va01306E04, and ReleaseResources releases and clears exactly those two.
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes/Win32/HRESULT.h"
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?addDecal@Rva007B4180Manager@@QAEPAVW3DProjectedShadow@@PAVRenderObjClass@@PAUBFMEShadowTypeInfo@@_N2@Z")() throw(...);
+extern "C" void __identifier("?addDecal@W3DProjectedShadowManager@@UAEPAVShadow@@PAUShadowTypeInfo@2@@Z")() throw(...);
+extern "C" void __identifier("?createShadowPairRva007B4940@W3DProjectedShadowManager@@UAEPAVRva007B3B80@@HPAVRenderObjClass@@PAUBFMEShadowTypeInfo@@1@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva007AE9C0Dispatcher@@QAEXIII@Z")() throw(...);
+extern "C" void __identifier("?forwardIf@Rva007AE9C0Dispatcher@@QAEIIPAXII@Z")() throw(...);
+extern "C" void __identifier("?rva007B4620@W3DProjectedShadowManager@@UAEXXZ")() throw(...);
+
 extern "C" void __identifier("??0LightEnvironmentClass@@QAE@XZ")() throw(...);
 
 // The manager holds no pointer to these: retail addresses both buffers as
@@ -131,6 +139,14 @@ private:
 	ShadowLightEnvironment007AF5A0 m_lightEnvironment;	// +0x24 .. +0x24B
 	W3DShadowContainerShim *m_24C;
 	void *m_250;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, W3DProjectedShadowManager, "?rva007B4620@W3DProjectedShadowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, W3DProjectedShadowManager, "?addDecal@W3DProjectedShadowManager@@UAEPAVShadow@@PAUShadowTypeInfo@2@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, W3DProjectedShadowManager, "?addDecal@Rva007B4180Manager@@QAEPAVW3DProjectedShadow@@PAVRenderObjClass@@PAUBFMEShadowTypeInfo@@_N2@Z" )
+	BFME_TABLE_SLOT( tableSlot04, W3DProjectedShadowManager, "?forward@Rva007AE9C0Dispatcher@@QAEXIII@Z" )
+	BFME_TABLE_SLOT( tableSlot05, W3DProjectedShadowManager, "?forwardIf@Rva007AE9C0Dispatcher@@QAEIIPAXII@Z" )
+	BFME_TABLE_SLOT( tableSlot06, W3DProjectedShadowManager, "?createShadowPairRva007B4940@W3DProjectedShadowManager@@UAEPAVRva007B3B80@@HPAVRenderObjClass@@PAUBFMEShadowTypeInfo@@1@Z" )
 };
 
 // ??0W3DProjectedShadowManager@@QAE@XZ

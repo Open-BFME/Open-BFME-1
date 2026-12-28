@@ -1,3 +1,10 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeEquals@Gen_004b2190@@QBEHPBV1@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCWC@@YAHXZ")() throw(...);
+extern "C" void __identifier("?clone@Rva004B2300@@UAE?AVRva004B2470Handle@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_004b2180@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z")() throw(...);
+
 struct BfmeMsgDN
 {
 	BfmeMsgDN(int id)
@@ -10,6 +17,12 @@ struct BfmeMsgDN
 
 	int m_bfmeIdDN;
 	int m_bfmeZeroDN;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeMsgDN, "?clone@Rva004B2300@@UAE?AVRva004B2470Handle@@XZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeMsgDN, "?m@Gen_004b2180@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeMsgDN, "?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeMsgDN, "?bfmeEquals@Gen_004b2190@@QBEHPBV1@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeMsgDN, "?bfmeGoCWC@@YAHXZ" )
 };
 
 class Object;

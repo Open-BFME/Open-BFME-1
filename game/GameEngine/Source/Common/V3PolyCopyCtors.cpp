@@ -38,6 +38,20 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva005E5E20Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E73E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_00007289@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_005e4ca0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E5E30Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E73F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva005E4C90@@YAXXZ")() throw(...);
+
 struct V3Block16 { Int m_v[16]; };
 struct V3Block32 { Int m_v[32]; };
 
@@ -70,6 +84,10 @@ public:
 	Int m_field04;
 	Int m_field08;
 	char m_field0C;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table2Slot01, Rva005EA240, "?rva005E4C90@@YAXXZ" )
+	BFME_TABLE_SLOT( table2Slot02, Rva005EA240, "?m@Gen_005e4ca0@@QAEIXZ" )
+	BFME_TABLE_SLOT( table2Slot03, Rva005EA240, "?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 Rva005EA240::Rva005EA240( const Rva005EA240 &other )
@@ -100,6 +118,10 @@ public:
 	Int m_field2C;
 	Int m_field30;
 	Int m_field34;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva005EA0D0, "?Rva005E79C0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Rva005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 Rva005EA0D0::Rva005EA0D0( const Rva005EA0D0 &other )
@@ -128,6 +150,10 @@ public:
 	virtual ~Rva005E9390();
 
 	V3Block16 m_block;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table3Slot01, Rva005E9390, "?Rva005E73E0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( table3Slot02, Rva005E9390, "?name@Rva005E73F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( table3Slot03, Rva005E9390, "?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 Rva005E9390::Rva005E9390( const Rva005E9390 &other )
@@ -145,6 +171,10 @@ public:
 
 	V3Block32 m_block;
 	Int m_field84;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table4Slot01, Rva005E95C0, "?Rva005E5E20Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( table4Slot02, Rva005E95C0, "?name@Rva005E5E30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( table4Slot03, Rva005E95C0, "?bfmeAccept@BfmeSubAccept_00007289@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 Rva005E95C0::Rva005E95C0( const Rva005E95C0 &other )

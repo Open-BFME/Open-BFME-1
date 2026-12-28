@@ -3,7 +3,7 @@
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeSeed@Gen_0020D890@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_0020d690@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@SupplyWarehouseCripplingBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva0020D680Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@SupplyWarehouseCripplingBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -84,7 +84,7 @@ private:
     unsigned int m_lastHordeRefreshFrame;
     unsigned int m_flags;
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_0020d690@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva0020D680Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_0020D890@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@SupplyWarehouseCripplingBehavior@@CAPAVMemoryPool@@XZ" )

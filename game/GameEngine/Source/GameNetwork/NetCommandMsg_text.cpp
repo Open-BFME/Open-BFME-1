@@ -24,6 +24,13 @@
 // operator=, which is the 19-byte forwarder at 0x008881B0. Retail really does
 // write m_x.set(s), not m_x = s.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?method@Rva00675A80@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 template <typename T>
 class StringBase
 {
@@ -103,6 +110,11 @@ protected:
 	UnsignedShort m_id;								// this+0x10
 	NetCommandType m_commandType;					// this+0x14
 	Int m_referenceCount;							// this+0x18
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -188,6 +200,8 @@ protected:
 	// 0x006737E0. The family is reference-counted through detach(), so nothing
 	// outside deletes one directly.
 	virtual ~BFMENetRequestGameSpyStatsAuthKeyCommandMsg();
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?method@Rva00675A80@@QAE?AVAsciiString@@XZ" )
 };
 
 BFMENetRequestGameSpyStatsAuthKeyCommandMsg::BFMENetRequestGameSpyStatsAuthKeyCommandMsg()
@@ -222,6 +236,7 @@ public:
 
 	AsciiString m_text1C;							// this+0x1C
 	AsciiString m_text20;							// this+0x20
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
 
 BFMENetGameSpyStatsAuthKeyCommandMsg::BFMENetGameSpyStatsAuthKeyCommandMsg()

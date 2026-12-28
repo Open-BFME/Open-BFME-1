@@ -14,7 +14,7 @@
 extern "C" void __identifier("??_GGen_dtor_0020e540@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GReflectDamage@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00212790@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_002506f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@ReflectDamage@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00251830Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
@@ -77,7 +77,7 @@ class ReflectDamage : public DamageModule
 public:
 	ReflectDamage( Thing *thing, const ModuleData *moduleData );
 	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_002506f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GReflectDamage@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva00251740Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva00251830Caller@@QAEXPAVFlagPairTarget@@@Z" )

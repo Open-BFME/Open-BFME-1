@@ -10,10 +10,19 @@
 // field and GeometryInfo layout agree with the ghost allocation and snapshot
 // paths. Internal interface names remain opaque ABI placeholders.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@GhostObject@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@GhostObject@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001B3DE0Named@@QBEPBDXZ")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva001B3E60VBase
@@ -100,6 +109,10 @@ private:
 	Rva001B3E60State m_state;
 	GeometryInfo m_member;
 	unsigned int m_7C;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@GhostObject@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva001B3DE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?DoXfer@GhostObject@@MAEXAAVXfer@@@Z" )
 };
 
 // @??0GhostObject@@QAE@XZ 0x001B3CF0

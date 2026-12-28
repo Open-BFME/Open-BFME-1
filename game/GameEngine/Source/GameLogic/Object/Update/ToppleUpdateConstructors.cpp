@@ -67,7 +67,7 @@ class Object;
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_002b1160@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 // Retail destroys this member with a direct call to
 // StringBase<char>::releaseBuffer (0x00887940) -- the member is a retail
@@ -192,7 +192,7 @@ class CollideModuleInterface { public: virtual void onCollide(); };
 class ToppleUpdate : public UpdateModule, public CollideModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_002b1160@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	ToppleUpdate(Thing *, const ModuleData *);
 
 protected:

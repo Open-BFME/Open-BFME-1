@@ -19,9 +19,9 @@ extern "C" void __identifier("?m@Gen_0020b010@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Gen_0020a7e0@@MAEXXZ")() throw(...);
 extern "C" void __identifier("?get@Rva0020B0A0@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?field@Rva0020B060Part@@QAEPAVRva0020B060Field@@XZ")() throw(...);
-extern "C" void __identifier("?dup_0020b080@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_0020b040@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_0020b020@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
@@ -93,10 +93,10 @@ class SpawnBehavior
 {
 public:
 	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?field@Rva0020B060Part@@QAEPAVRva0020B060Field@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_0020b040@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?dup_0020b020@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?get@Rva0020B0A0@@QAEPAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot29, BehaviorModuleInterface, "?dup_0020b080@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot29, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	virtual ~SpawnBehavior();
 
 private:

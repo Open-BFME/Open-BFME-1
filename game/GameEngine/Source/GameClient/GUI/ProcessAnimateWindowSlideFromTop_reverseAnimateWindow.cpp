@@ -9,6 +9,9 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?b_004952b0@@YGXPAX@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct Coord2D
 {
@@ -75,6 +78,9 @@ private:
 	Int m_slowDownThreshold;
 	Real m_slowDownRatio;
 	Real m_speedUpRatio;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot05, ProcessAnimateWindowSlideFromTop, "?b_004952b0@@YGXPAX@Z" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

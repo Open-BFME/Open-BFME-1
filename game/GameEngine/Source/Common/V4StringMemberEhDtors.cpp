@@ -36,6 +36,13 @@
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address; the callee
 // pins are address-derived and additive.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?clear@Rva003B92D0@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?get@Rva003BB250ByteAt20@@QBEEXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva003B7120Object@@QAEXE@Z")() throw(...);
+extern "C" void __identifier("?run@Rva003B8CC0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?toggleKeys@Rva003B9690@@QAEXABVAsciiString@@_N@Z")() throw(...);
+
 extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 
 // Four bytes wide, and the member offsets say so: the three members of
@@ -167,6 +174,12 @@ public:
 	Mem003AB460  m_at04;
 	char         m_pad0C[ 0x8 ];
 	Mem003BB060  m_at14;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, GenBase003BB1E0, "?reset@Rva003B7120Object@@QAEXE@Z" )
+	BFME_TABLE_SLOT( tableSlot02, GenBase003BB1E0, "?clear@Rva003B92D0@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot03, GenBase003BB1E0, "?toggleKeys@Rva003B9690@@QAEXABVAsciiString@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot04, GenBase003BB1E0, "?run@Rva003B8CC0Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, GenBase003BB1E0, "?get@Rva003BB250ByteAt20@@QBEEXZ" )
 };
 GenBase003BB1E0::~GenBase003BB1E0()
 {

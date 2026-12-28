@@ -1,6 +1,11 @@
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva000EDC20NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_000edc30@@QAEIXZ")() throw(...);
+
 // Retail 0x00293E50: update-state and model-condition cleanup with Lua notification.
 template<int N> class BitFlags { public: enum Init { kInit }; BitFlags(Init,int bit) { bits.set(bit); } _STL::bitset<N> bits; };
 class Drawable { friend class FlameCleanup00293E50; private: void applyPendingModelConditionFlags(bool); };
@@ -16,8 +21,17 @@ class Rva002918E0Object { public: void set(unsigned char); };
 class BfmeDelayedLuaEvent { public: ~BfmeDelayedLuaEvent(); char data[0x18]; };
 // Base vtable 01073744 is the Snapshot base vtable (dir32 records it as
 // ??_7BfmeSnapshotBase@@6B@, mirroring Team_notifyTeamOfObjectDeath.cpp).
-class BfmeSnapshotBase { public: virtual ~BfmeSnapshotBase() {} };
-class __declspec(novtable) DelayedLuaEventList : public BfmeSnapshotBase { public: DelayedLuaEventList(); __forceinline ~DelayedLuaEventList() {} BfmeDelayedLuaEvent events[3]; };
+class BfmeSnapshotBase { public: virtual ~BfmeSnapshotBase() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+};
+class __declspec(novtable) DelayedLuaEventList : public BfmeSnapshotBase { public: DelayedLuaEventList(); __forceinline ~DelayedLuaEventList() {} BfmeDelayedLuaEvent events[3];
+	BFME_TABLE_SLOT( tableSlot01, BfmeSnapshotBase, "?Rva000EDC20NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeSnapshotBase, "?m@Gen_000edc30@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeSnapshotBase, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
+};
 class BfmeOwnerBR { public: void bfmeGo939B(int,Object*,DelayedLuaEventList*); };
 extern class LuaScriptEngine *TheLuaScriptEngine;
 enum UpdateSleepTime { SLEEP1=1 };

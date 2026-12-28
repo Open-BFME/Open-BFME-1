@@ -1,6 +1,26 @@
 // ?rva8C77F0PushStringLength@@YAXPAVRva8C77F0State@@@Z
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva008A11A0SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
+extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva008D2A10@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?link@Rva008D2A20Node@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891840Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?value@Rva008A1180Zero@@QBEHXZ")() throw(...);
+
 struct BfmeStringData3AF0
 {
 	unsigned short m_refCount;
@@ -67,6 +87,22 @@ public:
 	virtual ~AptValue() {}
 	unsigned int m_flags;
 	__forceinline AptValue(int type);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, AptValue, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, AptValue, "?invoke@Rva00891810Object@@QAEXXZ" )
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, AptValue, "?value@Rva00891830False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, AptValue, "?value@Rva00891840Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot07, AptValue, "?value@Rva00891850Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot08, AptValue, "?body@Rva00891860Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, AptValue, "?value@Rva00891870False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot10, AptValue, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( tableSlot11, AptValue, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, AptValue, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, AptValue, "??_GMemoryPoolObject@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot14, AptValue, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, AptValue, "?Rva008918C0Noop@@YAXXZ" )
 };
 
 struct Rva00899560Pool
@@ -147,6 +183,11 @@ public:
 
 		return new AptInteger(value);
 	}
+	BFME_TABLE_SLOT( tableSlot02, AptValue, "?link@Rva008D2A20Node@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, AptValue, "?value@Rva008A1180Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, AptValue, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot12, AptValue, "?apply@Rva008D2A10@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, AptValue, "??_GRva008A11A0SizedDeleting@@UAEPAXI@Z" )
 };
 
 // ?rva8C77F0PushStringLength@@YAXPAVRva8C77F0State@@@Z

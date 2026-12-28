@@ -20,6 +20,11 @@
 #include <vector>
 #include <hash_map>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@Squad@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva000D1970Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Squad@@MAEXPAVXfer@@@Z")() throw(...);
+
 // 0x0005FEB0
 template <> inline int StringBase<char>::compare(const StringBase<char> &str) const
 {
@@ -166,6 +171,10 @@ public:
 	Squad() : idsBegin(0), idsEnd(0), idsCapacity(0), objectsBegin(0), objectsEnd(0), objectsCapacity(0) {}
 	virtual ~Squad();
 	unsigned int idsBegin, idsEnd, idsCapacity, objectsBegin, objectsEnd, objectsCapacity;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Squad, "?loadPostProcess@Squad@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Squad, "?name@Rva000D1970Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Squad, "?xfer@Squad@@MAEXPAVXfer@@@Z" )
 };
 typedef _STL::hashtable<_STL::pair<const int, Relationship>, int, _STL::hash<int>, _STL::_Select1st<_STL::pair<const int, Relationship> >, _STL::equal_to<int>, _STL::allocator<_STL::pair<const int, Relationship> > > PlayerRelationTable;
 typedef _STL::hashtable<_STL::pair<const unsigned int, Relationship>, unsigned int, _STL::hash<unsigned int>, _STL::_Select1st<_STL::pair<const unsigned int, Relationship> >, _STL::equal_to<unsigned int>, _STL::allocator<_STL::pair<const unsigned int, Relationship> > > TeamRelationTable;

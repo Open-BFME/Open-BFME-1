@@ -2,6 +2,8 @@
 
 #include "unicode_string.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+
 // Retail inlines the UnicodeString forwarding members and calls the
 // StringBase<unsigned short> copy and release bodies directly.
 inline UnicodeString::UnicodeString(const UnicodeString &other)
@@ -34,6 +36,9 @@ private:
 	int m_startFrame;
 	int m_endFrame;
 	bool m_displayed;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 SubtitleEntry::SubtitleEntry(const UnicodeString &text, unsigned int color,

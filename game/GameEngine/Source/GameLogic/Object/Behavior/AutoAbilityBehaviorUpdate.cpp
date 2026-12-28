@@ -24,6 +24,9 @@
 // Handoff: targets/game/reverse/attempt_support/20261107-001edca0-autoability-update.md
 #include "../../../../Include/Common/ScalarTypes/Source/UInt.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z")() throw(...);
+
 class Player;
 #include "Lib/Coord3D.h"
 #include "command_source_type.h"
@@ -110,6 +113,7 @@ public:
 	virtual unsigned int AllowPlayer() const;
     PartitionFilter *link(PartitionFilter *);
     PartitionFilter *m_next;
+	BFME_TABLE_BASE
 };
 class Rva0025ED50ObjectFilter : public PartitionFilter {
 public:
@@ -125,6 +129,7 @@ public:
     virtual bool Allow(const Object &) const;
     virtual unsigned int AllowPlayer() const;
     Object *m_object;
+	BFME_TABLE_SLOT( tableSlot03, PartitionFilter, "?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z" )
 };
 class Rva0025ED50RootFilter : public PartitionFilter {
 public:

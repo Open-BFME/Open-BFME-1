@@ -3,7 +3,7 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?invoke@Rva00253CE0Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00253C80Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_00253c90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -39,7 +39,7 @@ class DestroyModuleInterface { public: virtual void onDestroy() = 0; };
 class DestroyModule : public BehaviorModule, public DestroyModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?dup_00253c90@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	DestroyModule(Thing *, const ModuleData *);
 protected:
 	virtual ~DestroyModule();

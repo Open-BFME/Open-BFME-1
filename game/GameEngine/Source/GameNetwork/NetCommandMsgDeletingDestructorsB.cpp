@@ -4,11 +4,41 @@
 // messages. Their exact constructors and dedicated vtable slot-zero routes
 // independently establish every identity below.
 
-class NetDisconnectKeepAliveCommandMsg { public: NetDisconnectKeepAliveCommandMsg(); virtual ~NetDisconnectKeepAliveCommandMsg(); };
-class NetDisconnectPlayerCommandMsg { public: NetDisconnectPlayerCommandMsg(); virtual ~NetDisconnectPlayerCommandMsg(); };
-class NetDisconnectVoteCommandMsg { public: NetDisconnectVoteCommandMsg(); virtual ~NetDisconnectVoteCommandMsg(); };
-class NetProgressCommandMsg { public: NetProgressCommandMsg(); virtual ~NetProgressCommandMsg(); };
-class NetFileProgressCommandMsg { public: NetFileProgressCommandMsg(); virtual ~NetFileProgressCommandMsg(); };
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
+class NetDisconnectKeepAliveCommandMsg { public: NetDisconnectKeepAliveCommandMsg(); virtual ~NetDisconnectKeepAliveCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetDisconnectKeepAliveCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetDisconnectKeepAliveCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetDisconnectKeepAliveCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
+};
+class NetDisconnectPlayerCommandMsg { public: NetDisconnectPlayerCommandMsg(); virtual ~NetDisconnectPlayerCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table2Slot01, NetDisconnectPlayerCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( table2Slot02, NetDisconnectPlayerCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, NetDisconnectPlayerCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
+};
+class NetDisconnectVoteCommandMsg { public: NetDisconnectVoteCommandMsg(); virtual ~NetDisconnectVoteCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table3Slot01, NetDisconnectVoteCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( table3Slot02, NetDisconnectVoteCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table3Slot03, NetDisconnectVoteCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
+};
+class NetProgressCommandMsg { public: NetProgressCommandMsg(); virtual ~NetProgressCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table4Slot01, NetProgressCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( table4Slot02, NetProgressCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table4Slot03, NetProgressCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
+};
+class NetFileProgressCommandMsg { public: NetFileProgressCommandMsg(); virtual ~NetFileProgressCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( table5Slot01, NetFileProgressCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( table5Slot02, NetFileProgressCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table5Slot03, NetFileProgressCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
+};
 
 // Copy construction emits each deleting destructor without synthesizing
 // a second default constructor beside NetCommandMsg_ctors.cpp.

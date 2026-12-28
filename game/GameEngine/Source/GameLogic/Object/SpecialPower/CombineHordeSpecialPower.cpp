@@ -4,7 +4,7 @@
 extern "C" void __identifier("??_GCombineHordeSpecialPower@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GSpecialPowerModule@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00268060@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_00258290@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@CombineHordeSpecialPower@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@SpecialPowerModule@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00259780Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
@@ -63,7 +63,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?Rva00119EF0ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00119f10@@QAEHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?dup_00258290@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )

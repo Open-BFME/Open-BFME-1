@@ -5,6 +5,11 @@
 // +0x08 and +0x30, a forty-byte block at +0x54 that copies as a rep movsd, and
 // plain words either side.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@BuildListInfo@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@BuildListInfo@@MAEPBDXZ")() throw(...);
+extern "C" void __identifier("?LoadPostProcess@BuildListInfo@@MAEXXZ")() throw(...);
+
 class AsciiStringWW
 {
 public:
@@ -71,6 +76,10 @@ public:
 	int m_bfme80;						// +0x80
 	int m_bfme84;						// +0x84
 	bool m_bfme88;						// +0x88
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Gen_00193D50, "?LoadPostProcess@BuildListInfo@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Gen_00193D50, "?GetSnapshotName@BuildListInfo@@MAEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Gen_00193D50, "?DoXfer@BuildListInfo@@MAEXAAVXfer@@@Z" )
 };
 
 // ??0Gen_00193D50@@QAE@ABV0@@Z

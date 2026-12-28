@@ -125,7 +125,7 @@ class DamageInfo
 extern "C" void __identifier("?getClassMemoryPool@CreateCrateDie@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00253F90Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
 extern "C" void __identifier("?m@Gen_00253ec0@@QAEIXZ")() throw(...);
-extern "C" void __identifier("?dup_00200b40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 
 
@@ -296,7 +296,7 @@ public:
 class CreateCrateDie : public DieModule
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00200b40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	CreateCrateDie( Thing *thing, const ModuleData *moduleData );
 	virtual void onDie( const DamageInfo *damageInfo );
 	const CreateCrateDieModuleData *getCreateCrateDieModuleData( void ) const { return (const CreateCrateDieModuleData *)getModuleData(); }

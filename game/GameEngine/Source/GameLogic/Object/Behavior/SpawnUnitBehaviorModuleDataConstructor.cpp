@@ -15,6 +15,24 @@
 // defines; MSVC folds the copy this TU emits with every other TU's, and the
 // relocated bytes are unchanged (build.sh reports 2 empty-string refs verified).
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001139F0@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A00@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A10@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A50@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A60@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A70@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A80@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A90@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AA0@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AB0Noop@ModuleData@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AC0Name@ModuleData@@UBEPBDXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AD0@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a20@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a30@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a40@@QAEHXZ")() throw(...);
+
 // +0x00 is the vtable this constructor installs and +0x04 is never written;
 // the base is one word past it, so the derived record starts at +0x08. The
 // vtable is written by the derived constructor because the base contributes no
@@ -25,6 +43,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class SpawnUnitBehaviorModuleData : public BfmeBaseVUQ
@@ -45,6 +67,23 @@ private:
 	int m_bfme14;
 	int m_bfme18;
 	bool m_bfme1c;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeBaseVUQ, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeBaseVUQ, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeBaseVUQ, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeBaseVUQ, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot08, BfmeBaseVUQ, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( tableSlot09, BfmeBaseVUQ, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, BfmeBaseVUQ, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot11, BfmeBaseVUQ, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot12, BfmeBaseVUQ, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot13, BfmeBaseVUQ, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot14, BfmeBaseVUQ, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot15, BfmeBaseVUQ, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot16, BfmeBaseVUQ, "?Rva00113AA0@@YA_NXZ" )
 };
 
 // ??0SpawnUnitBehaviorModuleData@@QAE@XZ

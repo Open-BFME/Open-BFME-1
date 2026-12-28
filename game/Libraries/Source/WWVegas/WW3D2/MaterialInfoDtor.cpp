@@ -5,6 +5,13 @@
 // Nonthrowing array deallocation removes the spurious EH state before the
 // final POD vector cleanup; TextureClass::Release_Ref can still unwind.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??8?$VectorClass@PAVPrototypeClass@@@@UBE_NABV0@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@PAVFontCharsBuffer@@@@UAEHPBQAVFontCharsBuffer@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@PAVPrototypeClass@@@@UAEHABQAVPrototypeClass@@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$VectorClass@VBfmeHandleCX@@@@UAE_NHPBVBfmeHandleCX@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeClearUHA@BfmeThingUHA@@QAEXXZ")() throw(...);
+
 class VertexMaterialClass;
 extern "C" const void *__identifier("??_7?$VectorClass@PAVVertexMaterialClass@@@@6B@")[];
 void __cdecl operator delete[](void *) throw();
@@ -51,6 +58,13 @@ private:
 	bool IsValid;
 	bool IsAllocated;
 	bool VectorClassPad[2];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, TextureVectorBaseCtorShim, "??8?$VectorClass@PAVPrototypeClass@@@@UBE_NABV0@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, TextureVectorBaseCtorShim, "?Resize@?$VectorClass@VBfmeHandleCX@@@@UAE_NHPBVBfmeHandleCX@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, TextureVectorBaseCtorShim, "?bfmeClearUHA@BfmeThingUHA@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, TextureVectorBaseCtorShim, "?ID@?$VectorClass@PAVPrototypeClass@@@@UAEHABQAVPrototypeClass@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, TextureVectorBaseCtorShim, "?ID@?$VectorClass@PAVFontCharsBuffer@@@@UAEHPBQAVFontCharsBuffer@@@Z" )
 };
 
 class MaterialVector {

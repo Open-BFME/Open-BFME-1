@@ -11,6 +11,11 @@
 
 #include <memory>
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva000D1710Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva000D1720Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva0039C930Owner@@QAEXPAVXfer@@@Z")() throw(...);
+
 // TU-local on purpose: this is a helper invented to spell the deallocate
 // dispatch, not a retail body, and several sibling TUs declare their own
 // helper under the same name with different bodies. Giving it external
@@ -47,6 +52,11 @@ public:
 
 private:
 	int m_bfmeField;					// +0x04
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Gen_000D1730 : public BfmeDtorBaseY
@@ -56,6 +66,10 @@ public:
 
 private:
 	BfmeVecMemberY m_bfmeVector;				// +0x08
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeDtorBaseY, "?Rva000D1710Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeDtorBaseY, "?name@Rva000D1720Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeDtorBaseY, "?xfer@Rva0039C930Owner@@QAEXPAVXfer@@@Z" )
 };
 
 // ??1Gen_000D1730@@UAE@XZ

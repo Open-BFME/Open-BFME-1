@@ -9,6 +9,11 @@
 
 #include <vector>
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?d_003b2da0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_003b5150@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?method@Rva003B46A0@@QAEXPAVXfer@@@Z")() throw(...);
+
 // The ILTs name the vector destructor instantiations already defined in
 // Q4VectorDtorPolymorphic.cpp and R5VectorDtorEHFramedPolymorphic.cpp.
 struct Gen003B47F0;
@@ -32,6 +37,11 @@ struct BfmeThingAVBSecondary
 
 private:
 	int m_field04;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 // dir32_addresses.csv records this base's subobject table at 0x010ECB78 as
@@ -55,6 +65,10 @@ private:
 	char m_pad1E;
 	char m_pad1F;
 	_STL::vector<Gen00363750> m_vec20;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeThingAVBSecondary, "?d_003b2da0@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeThingAVBSecondary, "?m@Gen_003b5150@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeThingAVBSecondary, "?method@Rva003B46A0@@QAEXPAVXfer@@@Z" )
 };
 
 // ??1BfmeThingAVB@@UAE@XZ

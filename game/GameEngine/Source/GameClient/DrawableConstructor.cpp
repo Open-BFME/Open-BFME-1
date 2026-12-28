@@ -1,4 +1,22 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/Common/System /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_00132940@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0041b990@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva00132100Zero@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00132130@@YAXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva004199E0Body@@QAEPAV1@XZ")() throw(...);
+extern "C" void __identifier("?broadcast@Rva004116C0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?forward@BfmeGuardedForward414050@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva00414030GuardedVCall@@QAEXHHH@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva00414080GuardedVCall@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva004140A0GuardedVCall@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?forward@Rva004140C0GuardedVCall@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?get@Rva00132110Owner@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001320f0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00132120@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_004199f0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z")() throw(...);
+
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
@@ -100,6 +118,15 @@ public:
 
 private:
 	char m_04[0x5c];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Thing, "?get@Rva00132110Owner@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Thing, "?m@Gen_001320f0@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Thing, "?m@Gen_00132120@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Thing, "?Rva00132100Zero@@YAHXZ" )
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, Thing, "?Rva00132130@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, Thing, "??_GGen_dtor_00132940@@UAEPAXI@Z" )
 };
 
 // Module-data virtuals the constructor reads.
@@ -441,6 +468,17 @@ private:
 	void *m_3bc;
 	UnsignedInt m_3c0;
 	char m_3c4[0x10];
+public:
+	BFME_TABLE_SLOT( tableSlot03, Thing, "?m@Gen_004199f0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Thing, "?body@Rva004199E0Body@@QAEPAV1@XZ" )
+	BFME_TABLE_SLOT( tableSlot05, Thing, "?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, Thing, "??_GGen_dtor_0041b990@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot08, Thing, "?forward@BfmeGuardedForward414050@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Thing, "?forward@Rva00414080GuardedVCall@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot10, Thing, "?forward@Rva004140A0GuardedVCall@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot11, Thing, "?forward@Rva004140C0GuardedVCall@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot12, Thing, "?forward@Rva00414030GuardedVCall@@QAEXHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Thing, "?broadcast@Rva004116C0@@QAEXXZ" )
 };
 
 Drawable::Drawable(const ThingTemplate *thingTemplate, DrawableStatus statusBits, Int drawableID)

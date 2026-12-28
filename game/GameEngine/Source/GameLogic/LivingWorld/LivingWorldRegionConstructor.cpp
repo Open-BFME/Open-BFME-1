@@ -5,7 +5,17 @@
 #include "ascii_string.h"
 #include <vector>
 #include <new>
-class BfmeBaseVUQ { public: virtual ~BfmeBaseVUQ() {} };
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00618ED0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0061A850Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva0061B170@LivingWorldRegion@@QAEXPAVXfer@@@Z")() throw(...);
+
+class BfmeBaseVUQ { public: virtual ~BfmeBaseVUQ() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+};
 class Rva0061A5F0 { public: Rva0061A5F0(const AsciiString&); ~Rva0061A5F0(); char body[0x98]; };
 struct Gen0061A200 { virtual ~Gen0061A200(); char body[0x20]; };
 class Rva0076F980Mid { public:
@@ -34,6 +44,9 @@ class LivingWorldRegion : public BfmeBaseVUQ { public:
  unsigned char m_e8,m_e9;
  Gen_0061A3D0 *m_ec;
  int m_f0;
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?Rva00618ED0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva0061A850Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?rva0061B170@LivingWorldRegion@@QAEXPAVXfer@@@Z" )
 };
 LivingWorldRegion::LivingWorldRegion(const AsciiString& name)
  :m_04(name),m_a8(0),m_ac(0),m_b4(Rva003C9220(0,0)),m_c4(0),m_c8(0),m_cc(0),m_d0(0),m_d1(0),m_e8(0),m_e9(0),m_f0(0)

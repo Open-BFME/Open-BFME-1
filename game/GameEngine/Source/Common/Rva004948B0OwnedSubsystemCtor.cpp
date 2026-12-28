@@ -7,6 +7,14 @@
 // allocates 0x38 bytes and passes one function pointer, which lands at +0x30.
 
 #include "../../Include/Common/bfme_table_slot.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?resetNestedState@Rva00494640@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?run@Rva004942C0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@Rva00494670@@QAEXXZ")() throw(...);
+
 extern "C" void __identifier("?Rva004942B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
@@ -22,6 +30,13 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Rva004948B0Resource;
@@ -49,6 +64,10 @@ private:
 	void *m_field2C;
 	void *m_factory;
 	void *m_field34;
+public:
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?resetNestedState@Rva00494640@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@Rva00494670@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?run@Rva004942C0Owner@@QAEXXZ" )
 };
 
 Rva004948B0OwnedSubsystem::Rva004948B0OwnedSubsystem( void *factory )

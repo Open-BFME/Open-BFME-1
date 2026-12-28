@@ -5,10 +5,19 @@
 // complete destructor at 0x00675E60, and recovered text accessors and packet
 // handlers establish the class. The destructor ILT is 0x0002413B.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 class BFMENetGameSpyStatsAuthKeyCommandMsg
 {
 public:
 	virtual ~BFMENetGameSpyStatsAuthKeyCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BFMENetGameSpyStatsAuthKeyCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BFMENetGameSpyStatsAuthKeyCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BFMENetGameSpyStatsAuthKeyCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

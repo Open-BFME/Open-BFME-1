@@ -4,6 +4,12 @@
 // retail RVA 0x00784480.  The owning type's original identity is not recovered;
 // the address-derived wrapper records the observed layout without inventing it.
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?body@Rva00782CD0Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00785180@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?parseNoLogOrCrash@@YAHQAPADH@Z")() throw(...);
+extern "C" void __identifier("?peek@AsciiStringData@AsciiString@@QAEPADXZ")() throw(...);
+
 // Retail reads the constant 1.0f out of the compiler's own float literal pool
 // at image VA 0x01075334, whose neighbours 0x01075338 (3.0f) and 0x0107533C
 // (0.5f, dir32 name __real@3f000000) hold the rest of the run.  It is a code
@@ -201,6 +207,11 @@ class Rva00785140Handle
 public:
  virtual ~Rva00785140Handle();
  Rva00785140Target *m_target;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva00785140Handle, "?parseNoLogOrCrash@@YAHQAPADH@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00785140Handle, "?body@Rva00782CD0Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00785140Handle, "?get@Rva00785180@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00785140Handle, "?peek@AsciiStringData@AsciiString@@QAEPADXZ" )
 };
 struct BfmeTextureEntry
 {

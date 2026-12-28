@@ -1,4 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?fieldAt08@Rva000AF870@@QBEPAXXZ")() throw(...);
+
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
@@ -166,6 +169,7 @@ class BfmeBaseASCa
 {
 public:
 	virtual ~BfmeBaseASCa() { }
+	BFME_TABLE_BASE
 };
 
 struct Rva000B0DF0VectorHolder
@@ -200,6 +204,8 @@ private:
 	Gen00018E5DMember m_decaySounds;
 	unsigned char m_unreconstructed70[ 0x8C - 0x70 ];
 	Rva000B0DF0VectorHolder m_vector8C;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseASCa, "?fieldAt08@Rva000AF870@@QBEPAXXZ" )
 };
 
 // ??1AudioEventInfo@@UAE@XZ

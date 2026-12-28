@@ -14,7 +14,7 @@ extern "C" void __identifier("?name@Rva002D3130Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Gen_002d31b0@@MAEXXZ")() throw(...);
 extern "C" void __identifier("?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ")() throw(...);
-extern "C" void __identifier("?dup_002d3190@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Gen_dtor_00113f20
 {
@@ -108,7 +108,7 @@ class Rva002D3080
 public:
 	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?field@Rva002D3170Part@@QAEPAVRva002D3170Field@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_002d3190@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	virtual ~Rva002D3080();
 
 private:

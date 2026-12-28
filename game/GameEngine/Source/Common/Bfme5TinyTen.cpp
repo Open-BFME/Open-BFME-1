@@ -5,6 +5,8 @@
 // narrowed to a byte on both sides of it; written on the whole word MSVC
 // complements the register.
 
+#include "../../Include/Common/bfme_table_slot.h"
+
 class Gen_004891C0
 {
 public:
@@ -35,6 +37,8 @@ public:
 	virtual ~Gen_004902A0(void);				// slot +0x00
 
 	Gen_004902A0 *m_bfmeNext;				// +0x04
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 // ??1Gen_004902A0@@UAE@XZ

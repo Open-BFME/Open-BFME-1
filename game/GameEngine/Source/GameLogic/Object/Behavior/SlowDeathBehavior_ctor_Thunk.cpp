@@ -9,8 +9,8 @@ extern "C" void __identifier("?getDisabledTypesToProcess@OCLUpdate@@UBE?AV?$BitF
 extern "C" void __identifier("?getModuleNameKey@SlowDeathBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002077D0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00207D00Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_001f6f40@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_001f6f20@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -97,8 +97,8 @@ class SlowDeathBehavior : public UpdateModule,
 	public SlowDeathBehaviorInterface, public DieModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_001f6f20@@YAXXZ" )
-	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?dup_001f6f40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?m@Gen_00219340@@QAEPADXZ" )
 	SlowDeathBehavior(Thing *, const ModuleData *);
 protected:
 	virtual ~SlowDeathBehavior();

@@ -13,10 +13,19 @@
 // 17-slot virtual interface purely to reach slot 0 (Delete_This) and slot
 // 0x40 (an address-derived "notify" method) at the right vtable offsets.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@W3DRenderObjectSnapshot@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_006bce00@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva006BCE40Member
@@ -49,6 +58,9 @@ private:
 public:
 
 	Rva006BCE40Member *m_member;                              ///< +0x04
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@W3DRenderObjectSnapshot@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?m@Gen_006bce00@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z" )
 };
 
 // @??1Rva006BCE40@@UAEXXZ 0x006BCE40

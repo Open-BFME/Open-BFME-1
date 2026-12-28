@@ -1,6 +1,55 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /D_STLP_USE_STATIC_LIB
 // stlport
 #include <memory>
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001ADD20Get@@YAHXZ")() throw(...);
+extern "C" void __identifier("?addBridgeToLogic@TerrainLogic@@UAEXPAVBridgeInfo@@PAVDict@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?addLandmarkBridgeToLogic@TerrainLogic@@UAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?alignOnTerrain@TerrainLogic@@UAE?AW4PathfindLayerEnum@@MABUCoord3D@@_NAAVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1127@BfmeA1127@@QAEMHH@Z")() throw(...);
+extern "C" void __identifier("?changeWaterHeightOverTime@TerrainLogic@@UAEXPBVWaterHandle@@MMM@Z")() throw(...);
+extern "C" void __identifier("?deleteBridge@TerrainLogic@@UAEXPAVBridge@@@Z")() throw(...);
+extern "C" void __identifier("?deleteBridges@TerrainLogic@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?findBridgeAt@TerrainLogic@@UBEPAVBridge@@PBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?findBridgeLayerAt@TerrainLogic@@UBEPAVBridge@@PBUCoord3D@@W4PathfindLayerEnum@@_N@Z")() throw(...);
+extern "C" void __identifier("?findClosestEdgePoint@TerrainLogic@@UBE?AUCoord3D@@PBU2@@Z")() throw(...);
+extern "C" void __identifier("?findFarthestEdgePoint@TerrainLogic@@UBE?AUCoord3D@@PBU2@@Z")() throw(...);
+extern "C" void __identifier("?getClosestWaypointOnPath@TerrainLogic@@UAEPAVWaypoint@@PBUCoord3D@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getField@Rva001ADD30Owner@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?getGroundHeight@TerrainLogic@@UBEMMMPAUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?getLayerHeight@TerrainLogic@@UBEMMMW4PathfindLayerEnum@@PAUCoord3D@@_N@Z")() throw(...);
+extern "C" void __identifier("?getTextureDamaged@TerrainRoadType@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getTriggerAreaByName@TerrainLogic@@UAEPAVPolygonTrigger@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getWaterHandle@TerrainLogic@@UAEPBVWaterHandle@@MM@Z")() throw(...);
+extern "C" void __identifier("?getWaterHandleByName@TerrainLogic@@UAEPBVWaterHandle@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getWaterHeight@TerrainLogic@@UAEMPBVWaterHandle@@@Z")() throw(...);
+extern "C" void __identifier("?getWaypointByID@TerrainLogic@@UAEPAVWaypoint@@I@Z")() throw(...);
+extern "C" void __identifier("?getWaypointByName@TerrainLogic@@UAEPAVWaypoint@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getWaypointByPath@TerrainLogic@@UAEPAVWaypoint@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?isPurposeOfPath@TerrainLogic@@UAE_NPAVWaypoint@@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?isUnderwater@TerrainLogic@@UAE_NMMPAM0@Z")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?loadMapAbi@TerrainLogic@@QAE_NVAsciiString@@PAVChunkInputStream@@_N2@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_001a2bd0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001ADD40Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?newMap@TerrainLogic@@UAEX_N@Z")() throw(...);
+extern "C" void __identifier("?objectInteractsWithBridgeEnd@TerrainLogic@@UBE_NPAVObject@@H@Z")() throw(...);
+extern "C" void __identifier("?objectInteractsWithBridgeLayer@TerrainLogic@@UBE_NPAVObject@@H_N@Z")() throw(...);
+extern "C" void __identifier("?pickBridge@TerrainLogic@@UAE_NABVVector3@@0PAV2@@Z")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reject@Rva1A2DE0FalseWithTwoArgumentsThunk@@QAE_NHH@Z")() throw(...);
+extern "C" void __identifier("?reject@Rva1A2DF0FalseWithTwoArgumentsThunk@@QAE_NHH@Z")() throw(...);
+extern "C" void __identifier("?reject@Rva1ADD00FalseWithTwoArgumentsThunk@@QAE_NHH@Z")() throw(...);
+extern "C" void __identifier("?reject@Rva1ADD10FalseWithTwoArgumentsThunk@@QAE_NHH@Z")() throw(...);
+extern "C" void __identifier("?reset@TerrainLogic@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?setWaterHeight@TerrainLogic@@UAEXPBVWaterHandle@@MM_N@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@TerrainLogic@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?updateBridgeDamageStates@TerrainLogic@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?xferTerrainState@TerrainLogic@@IAEXPAVXfer@@@Z")() throw(...);
+
 extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
 // Open-BFME5: TerrainLogicBase::TerrainLogicBase, retail 0x001ADB80.
 // The layout and member initialization are corroborated by TerrainLogic::reset
@@ -10,6 +59,10 @@ class TerrainLogicBaseFirst
 {
 public:
 	virtual ~TerrainLogicBaseFirst();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class SubsystemInterface
@@ -17,6 +70,15 @@ class SubsystemInterface
 public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	BFME_TABLE_SLOT( table2Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	BFME_TABLE_SLOT( table2Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 struct TerrainWaterSlot
@@ -132,6 +194,57 @@ private:
 	char m_pad18f5[3];
 	int m_field18f8;
 	int m_field18fc;
+public:
+	BFME_TABLE_SLOT( tableSlot01, TerrainLogicBaseFirst, "?deleteBridges@TerrainLogic@@IAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, TerrainLogicBaseFirst, "?name@Rva001ADD40Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, TerrainLogicBaseFirst, "?xferTerrainState@TerrainLogic@@IAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot04, TerrainLogicBaseFirst, "?loadMapAbi@TerrainLogic@@QAE_NVAsciiString@@PAVChunkInputStream@@_N2@Z" )
+	BFME_TABLE_SLOT( tableSlot05, TerrainLogicBaseFirst, "?newMap@TerrainLogic@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot06, TerrainLogicBaseFirst, "?getGroundHeight@TerrainLogic@@UBEMMMPAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot07, TerrainLogicBaseFirst, "?getLayerHeight@TerrainLogic@@UBEMMMW4PathfindLayerEnum@@PAUCoord3D@@_N@Z" )
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	virtual void tableSlot12() = 0;
+	BFME_TABLE_SLOT( tableSlot13, TerrainLogicBaseFirst, "?findClosestEdgePoint@TerrainLogic@@UBE?AUCoord3D@@PBU2@@Z" )
+	BFME_TABLE_SLOT( tableSlot14, TerrainLogicBaseFirst, "?findFarthestEdgePoint@TerrainLogic@@UBE?AUCoord3D@@PBU2@@Z" )
+	virtual void tableSlot15() = 0;
+	virtual void tableSlot16() = 0;
+	BFME_TABLE_SLOT( tableSlot17, TerrainLogicBaseFirst, "?getTextureDamaged@TerrainRoadType@@QAE?AVAsciiString@@XZ" )
+	BFME_TABLE_SLOT( tableSlot18, TerrainLogicBaseFirst, "?alignOnTerrain@TerrainLogic@@UAE?AW4PathfindLayerEnum@@MABUCoord3D@@_NAAVMatrix3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot19, TerrainLogicBaseFirst, "?isUnderwater@TerrainLogic@@UAE_NMMPAM0@Z" )
+	BFME_TABLE_SLOT( tableSlot20, TerrainLogicBaseFirst, "?reject@Rva1A2DE0FalseWithTwoArgumentsThunk@@QAE_NHH@Z" )
+	BFME_TABLE_SLOT( tableSlot21, TerrainLogicBaseFirst, "?reject@Rva1A2DF0FalseWithTwoArgumentsThunk@@QAE_NHH@Z" )
+	BFME_TABLE_SLOT( tableSlot22, TerrainLogicBaseFirst, "?reject@Rva1ADD00FalseWithTwoArgumentsThunk@@QAE_NHH@Z" )
+	BFME_TABLE_SLOT( tableSlot23, TerrainLogicBaseFirst, "?reject@Rva1ADD10FalseWithTwoArgumentsThunk@@QAE_NHH@Z" )
+	BFME_TABLE_SLOT( tableSlot24, TerrainLogicBaseFirst, "?bfmeGo1127@BfmeA1127@@QAEMHH@Z" )
+	BFME_TABLE_SLOT( tableSlot25, TerrainLogicBaseFirst, "?getWaterHandle@TerrainLogic@@UAEPBVWaterHandle@@MM@Z" )
+	BFME_TABLE_SLOT( tableSlot26, TerrainLogicBaseFirst, "?getWaterHandleByName@TerrainLogic@@UAEPBVWaterHandle@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot27, TerrainLogicBaseFirst, "?getWaterHeight@TerrainLogic@@UAEMPBVWaterHandle@@@Z" )
+	BFME_TABLE_SLOT( tableSlot28, TerrainLogicBaseFirst, "?setWaterHeight@TerrainLogic@@UAEXPBVWaterHandle@@MM_N@Z" )
+	BFME_TABLE_SLOT( tableSlot29, TerrainLogicBaseFirst, "?changeWaterHeightOverTime@TerrainLogic@@UAEXPBVWaterHandle@@MMM@Z" )
+	BFME_TABLE_SLOT( tableSlot30, TerrainLogicBaseFirst, "?Rva001ADD20Get@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot31, TerrainLogicBaseFirst, "?getWaypointByName@TerrainLogic@@UAEPAVWaypoint@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot32, TerrainLogicBaseFirst, "?getWaypointByID@TerrainLogic@@UAEPAVWaypoint@@I@Z" )
+	BFME_TABLE_SLOT( tableSlot33, TerrainLogicBaseFirst, "?getClosestWaypointOnPath@TerrainLogic@@UAEPAVWaypoint@@PBUCoord3D@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot34, TerrainLogicBaseFirst, "?getWaypointByPath@TerrainLogic@@UAEPAVWaypoint@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot35, TerrainLogicBaseFirst, "?isPurposeOfPath@TerrainLogic@@UAE_NPAVWaypoint@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot36, TerrainLogicBaseFirst, "?getTriggerAreaByName@TerrainLogic@@UAEPAVPolygonTrigger@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot37, TerrainLogicBaseFirst, "?getField@Rva001ADD30Owner@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot38, TerrainLogicBaseFirst, "?findBridgeAt@TerrainLogic@@UBEPAVBridge@@PBUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot39, TerrainLogicBaseFirst, "?findBridgeLayerAt@TerrainLogic@@UBEPAVBridge@@PBUCoord3D@@W4PathfindLayerEnum@@_N@Z" )
+	BFME_TABLE_SLOT( tableSlot40, TerrainLogicBaseFirst, "?objectInteractsWithBridgeLayer@TerrainLogic@@UBE_NPAVObject@@H_N@Z" )
+	BFME_TABLE_SLOT( tableSlot41, TerrainLogicBaseFirst, "?objectInteractsWithBridgeEnd@TerrainLogic@@UBE_NPAVObject@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot42, TerrainLogicBaseFirst, "?pickBridge@TerrainLogic@@UAE_NABVVector3@@0PAV2@@Z" )
+	BFME_TABLE_SLOT( tableSlot43, TerrainLogicBaseFirst, "?addBridgeToLogic@TerrainLogic@@UAEXPAVBridgeInfo@@PAVDict@@VAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot44, TerrainLogicBaseFirst, "?addLandmarkBridgeToLogic@TerrainLogic@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot45, TerrainLogicBaseFirst, "?deleteBridge@TerrainLogic@@UAEXPAVBridge@@@Z" )
+	BFME_TABLE_SLOT( tableSlot46, TerrainLogicBaseFirst, "?updateBridgeDamageStates@TerrainLogic@@UAEXXZ" )
+	virtual void tableSlot47() = 0;
+	BFME_TABLE_SLOT( table2Slot01, SubsystemInterface, "?m@Gen_001a2bd0@@QAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?reset@TerrainLogic@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, SubsystemInterface, "?update@TerrainLogic@@UAEXXZ" )
 };
 
 TerrainLogicBase::TerrainLogicBase() :

@@ -4,6 +4,11 @@
 #define __SUBSYSTEMINTERFACE_H_
 #define __SNAPSHOT_H_
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 class SubsystemInterface
 {
 public:
@@ -17,6 +22,11 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Xfer;

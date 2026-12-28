@@ -11,7 +11,7 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeGo940C@BfmeThing940C@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_001FE050@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?d_001fe4d0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invokeIgnoringArgument@EmbeddedVirtualSlot2CallOwner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@GettingBuiltBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?m@Gen_001fe480@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?name@Rva001FE470Named@@QBEPBDXZ")() throw(...);
@@ -87,7 +87,7 @@ private:
 	unsigned int m_x38;
 public:
 	BFME_TABLE_SLOT( behaviorSlot31, BehaviorModuleInterface, "?m@Gen_001fe480@@QAEPADXZ" )
-	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?d_001fe4d0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?invokeIgnoringArgument@EmbeddedVirtualSlot2CallOwner@@QAEXH@Z" )
 	BFME_TABLE_SLOT( moduleSlot01, GBB_DeepBase, "?bfmeGo940C@BfmeThing940C@@QAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot02, GBB_DeepBase, "?name@Rva001FE470Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, GBB_DeepBase, "?bfmeSeed@Gen_001FE050@@QAEXPAVBfmeSeedTarget@@@Z" )

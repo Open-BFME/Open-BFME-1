@@ -39,6 +39,19 @@
 // sibling 0x001073F0 writes on the same offsets.  Their meaning is not
 // recovered, so they are named by address; the constants are the bytes.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001076C0Empty@@YAXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?newMap@Radar@@UAEXPAVTerrainLogic@@@Z")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?queueTerrainRefresh@Radar@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?refreshTerrain@Radar@@UAEXPAVTerrainLogic@@@Z")() throw(...);
+extern "C" void __identifier("?reset@Radar@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@Rva001077D0Radar@@QAEXXZ")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
@@ -49,6 +62,7 @@ public:
 	virtual void crc(Xfer *) = 0;
 	virtual void xfer(Xfer *) = 0;
 	virtual void loadPostProcess() = 0;
+	BFME_TABLE_BASE
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
@@ -61,6 +75,16 @@ public:
 
 private:
 	unsigned int m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	BFME_TABLE_SLOT( table2Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	BFME_TABLE_SLOT( table2Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 struct RadarCoord3D
@@ -121,6 +145,18 @@ protected:
 	unsigned int m_bfme1460;					///< +0x1460
 	bool m_bfme1464;							///< +0x1464
 	unsigned int m_bfme1468;					///< +0x1468
+public:
+	BFME_TABLE_SLOT( tableSlot04, Snapshot, "?refreshTerrain@Radar@@UAEXPAVTerrainLogic@@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Snapshot, "?queueTerrainRefresh@Radar@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Snapshot, "?newMap@Radar@@UAEXPAVTerrainLogic@@@Z" )
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	BFME_TABLE_SLOT( table2Slot01, SubsystemInterface, "?Rva001076C0Empty@@YAXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?reset@Radar@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, SubsystemInterface, "?update@Rva001077D0Radar@@QAEXXZ" )
 };
 
 // ??0Radar@@QAE@XZ

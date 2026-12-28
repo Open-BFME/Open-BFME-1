@@ -14,7 +14,7 @@
 #include "../../../../Include/Common/bfme_behavior_module_ranges.h"
 extern "C" void __identifier("??_GBridgeTowerBehavior@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_001F61B0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("?dup_001f6090@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?get@Rva001F60B0@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?get@Rva001F60D0@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@BridgeTowerBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
@@ -95,7 +95,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot10, BehaviorModuleInterface, "?Rva00119F40ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot11, BehaviorModuleInterface, "?Rva00119F50ReturnZero@@YAHXZ" )
-	BFME_TABLE_SLOT( behaviorSlot12, BehaviorModuleInterface, "?dup_001f6090@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot12, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot13, BehaviorModuleInterface, "?Rva00119F70ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot14, BehaviorModuleInterface, "?Rva00119F80ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot15, BehaviorModuleInterface, "?Rva00119F90ReturnZero@@YAHXZ" )

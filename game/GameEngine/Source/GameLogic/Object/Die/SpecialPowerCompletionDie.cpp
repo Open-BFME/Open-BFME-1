@@ -4,7 +4,7 @@
 extern "C" void __identifier("?getClassMemoryPool@SpecialPowerCompletionDie@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00255F60@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00255E90Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_00200b40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -106,7 +106,7 @@ public:
 class SpecialPowerCompletionDie : public DieModule
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00200b40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	SpecialPowerCompletionDie( Thing *, const ModuleData * );
 
 	virtual ~SpecialPowerCompletionDie();	///< ILT 0x00017981

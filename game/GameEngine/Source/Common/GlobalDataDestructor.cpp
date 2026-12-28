@@ -1,4 +1,14 @@
 // ??1GlobalData@@UAE@XZ
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?d_000844d0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@GlobalData@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?rva00083100@@YAXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 // partial score=0.86 date=2026-09-09
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
@@ -32,6 +42,16 @@ public:
 	virtual ~SubsystemInterface();
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // BFMERetailAsciiString/UnicodeString mirror the shim used across this
@@ -187,6 +207,10 @@ private:
 	BFMERetailAsciiString m_s127c;								// +0x127c
 	UnicodeString m_u1280;										// +0x1280
 	BFMERetailAsciiString m_s1284, m_s1288;					// +0x1284, +0x1288
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?rva00083100@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@GlobalData@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?d_000844d0@@YAXXZ" )
 };
 
 // Zero Hour's GlobalData::m_theOriginal = NULL, defined once here; retail

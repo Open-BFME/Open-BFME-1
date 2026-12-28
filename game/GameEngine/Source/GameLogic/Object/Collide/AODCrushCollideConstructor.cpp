@@ -18,7 +18,7 @@
 // - it emits a call to CrushCollide's instead - so both carry __forceinline.
 
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_00215ce0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -97,7 +97,7 @@ private:
 class AODCrushCollide : public CrushCollide
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_00215ce0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	AODCrushCollide( Thing *thing, const ModuleData *moduleData );
 };
 

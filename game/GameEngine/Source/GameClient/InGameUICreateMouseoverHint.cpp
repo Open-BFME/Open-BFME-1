@@ -53,6 +53,10 @@
 // reaches it transitively, and its own #define would otherwise land after
 // ours and silently restore ZH's ::operator delete routing.
 #include "Common/GameMemory.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeEquals@Gen_004b2190@@QBEHPBV1@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCWC@@YAHXZ")() throw(...);
+
 extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
 #pragma push_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
@@ -266,6 +270,9 @@ public:
 	virtual void bfmeSlot1( void ) = 0;
 	virtual void bfmeSlot2( void ) = 0;
 	virtual void bfmeSlot3( void ) = 0;
+	BFME_TABLE_BASE
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
 };
 
 struct BfmeMsgDN : public Inner010EDAA0
@@ -279,6 +286,8 @@ public:
 	BFME_TABLE_SLOT( bfmeSlot3, BfmeMsgDN, "?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z" )
 	Int m_field4;
 	Int m_field8;
+	BFME_TABLE_SLOT( tableSlot04, Inner010EDAA0, "?bfmeEquals@Gen_004b2190@@QBEHPBV1@@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Inner010EDAA0, "?bfmeGoCWC@@YAHXZ" )
 };
 
 namespace {

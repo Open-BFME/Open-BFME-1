@@ -22,10 +22,19 @@
 // novtable reproduces the missing re-seat (as AI/AIDockMoveToEntryStateDestructor.cpp)
 // and keeps this TU from emitting the subclass vftables.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+
 class NetCommandMsg
 {
 public:
 	virtual ~NetCommandMsg() {}
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 #define BFME_NET_COMMAND_MSG_DTOR( NAME )                                     \

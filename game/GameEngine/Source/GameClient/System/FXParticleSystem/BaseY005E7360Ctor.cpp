@@ -14,6 +14,10 @@
 
 #include "../../../Common/System/game_client_random_variable.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E73F0Named@@QBEPBDXZ")() throw(...);
+
 struct OwnerY005E7360Record
 {
 	GameClientRandomVariable value;
@@ -54,6 +58,9 @@ public:
 	virtual ~BaseY005E7360Pairs() {}
 	virtual void pairs() {}
 	BaseY005E7360Pair entries[ 8 ];
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot02, BaseY005E7360Pairs, "?name@Rva005E73F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BaseY005E7360Pairs, "?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class BaseY005E7360 : public BaseY005E7360Primary,

@@ -7,6 +7,9 @@
 #include "../../../Include/Common/ScalarTypes/UnsignedInt.h"
 #include "../../../Include/Common/ScalarTypes/Int.h"
 #include "../../../Include/Common/ScalarTypes/Real.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?b_004952b0@@YGXPAX@Z")() throw(...);
+
 // Retail mangles this class's Bool virtuals and its Bool setter as `_N`, not `E`: the
 // AnimateWindow view here has to spell Bool the way the class really does or every
 // reference it makes lands on a name no definition carries (`?setFinished@AnimateWindow@@
@@ -76,6 +79,8 @@ public:
 	virtual void initReverseAnimateWindow(AnimateWindow *, UnsignedInt);
 	virtual Bool updateAnimateWindow(AnimateWindow *);
 	virtual Bool reverseAnimateWindow(AnimateWindow *);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot05, ProcessAnimateWindowSlideFromRightFast, "?b_004952b0@@YGXPAX@Z" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

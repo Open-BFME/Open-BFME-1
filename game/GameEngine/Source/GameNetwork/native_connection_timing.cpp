@@ -6,6 +6,20 @@
 #include <map>
 #include <string.h>
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZK@BfmeMessageZK@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZM@BfmeOrderZM@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZN@BfmeOrderZN@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?getContentsAsAsciiString@NetFrameCommandMsg@@UAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?method@Rva00675A80@@QAE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ")() throw(...);
+
 // TU-scoped extension of the canonical StringInline owning ABI for format().
 template <typename T> struct StringInlineData
 {
@@ -151,6 +165,9 @@ protected:
 	UnsignedShort m_id;
 	NetCommandType m_commandType;
 	int m_referenceCount;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -176,6 +193,8 @@ private:
 	unsigned int m_frame;
 	unsigned int m_playerFrame;
 	int m_commandCount;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?getContentsAsAsciiString@NetFrameCommandMsg@@UAE?AVAsciiString@@XZ" )
 };
 
 class NetAckBothCommandMsg : public NetCommandMsg
@@ -189,6 +208,8 @@ private:
 	UnsignedShort m_commandID;
 	unsigned char m_originalPlayerID;
 	unsigned int m_originalExecutionFrame;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZH@BfmeOrderZH@@QAE?AVAsciiString@@XZ" )
 };
 
 class NetAckStage1CommandMsg : public NetCommandMsg
@@ -199,6 +220,8 @@ private:
 	UnsignedShort m_commandID;
 	unsigned char m_originalPlayerID;
 	unsigned int m_originalExecutionFrame;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZI@BfmeOrderZI@@QAE?AVAsciiString@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -213,6 +236,8 @@ private:
 	UnsignedShort m_commandID;
 	unsigned char m_originalPlayerID;
 	unsigned int m_originalExecutionFrame;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?rva00674E10@NetAckStage2CommandMsg@@QAE?AVAsciiString@@XZ" )
 };
 
 class GameMessage;
@@ -231,6 +256,8 @@ private:
 	int m_type;
 	GameMessageArgument *m_argList;
 	GameMessageArgument *m_argTail;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZK@BfmeMessageZK@@QAE?AVAsciiString@@XZ" )
 };
 
 int DoesCommandRequireACommandID(NetCommandType type);
@@ -292,6 +319,8 @@ public:
 	void setLeavingPlayerID(unsigned char playerID);
 private:
 	unsigned char m_leavingPlayerID;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZM@BfmeOrderZM@@QAE?AVAsciiString@@XZ" )
 };
 class NetDestroyPlayerCommandMsg : public NetCommandMsg
 {
@@ -300,6 +329,8 @@ public:
 	void setPlayerIndex(unsigned int playerID);
 private:
 	unsigned int m_playerIndex;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZN@BfmeOrderZN@@QAE?AVAsciiString@@XZ" )
 };
 // Retail copies this address as two dwords and aligns its local copy to eight
 // bytes. The storage view expresses that alignment without changing ip/port.
@@ -380,6 +411,7 @@ class BFMENetInformPlayerLeaveFrameCommandMsg : public NetCommandMsg
 public:
 	unsigned int getLeaveFrame();
 	int getLeavingPlayerID();
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZO@BfmeOrderZO@@QAE?AVAsciiStringZO@@XZ" )
 };
 
 class BFMENetRequestFrameDataCommandMsg : public NetCommandMsg
@@ -393,6 +425,8 @@ public:
 private:
 	unsigned int m_firstFrame;
 	unsigned int m_lastFrame;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZQ@BfmeOrderZQ@@QAE?AVAsciiString@@XZ" )
 };
 
 class BFMENetRequestPlayerLeaveCommandMsg : public NetCommandMsg
@@ -531,6 +565,8 @@ public:
 	void setText1C(AsciiString text);
 private:
 	AsciiString m_text1C;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?method@Rva00675A80@@QAE?AVAsciiString@@XZ" )
 };
 class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
 {
@@ -541,6 +577,8 @@ public:
 private:
 	AsciiString m_text1C;
 	AsciiString m_text20;
+public:
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
 // BFME adds two C-string accessors after the reference interface's eleven slots.
 // Their names describe use here; no claim of recovered retail source names.

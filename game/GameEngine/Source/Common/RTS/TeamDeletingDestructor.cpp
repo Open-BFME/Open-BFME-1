@@ -5,12 +5,22 @@
 // at 0x000F4250, and the BFME Team member-list/relation-map implementation
 // establish the authentic class identity.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@Team@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Team@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva000F44B0Named@@QBEPBDXZ")() throw(...);
+
 class Team
 {
 	friend void forceTeamDeletingDestructorCopy(const Team &that);
 protected:
 	__declspec(noinline) virtual ~Team();
 	friend void Force_Team_Deleting_Destructor(Team *value);
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Team, "?loadPostProcess@Team@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Team, "?name@Rva000F44B0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Team, "?DoXfer@Team@@MAEXAAVXfer@@@Z" )
 };
 
 

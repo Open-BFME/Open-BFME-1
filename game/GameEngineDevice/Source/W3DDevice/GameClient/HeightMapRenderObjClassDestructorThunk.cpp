@@ -2,6 +2,9 @@
 // readable body of ??1HeightMapRenderObjClass@@UAE@XZ: game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMap.cpp
 // Open-BFME5: lift HeightMapRenderObjClass destructor to standalone C++.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?ReAcquireResources@BaseHeightMapRenderObjClass@@UAEXXZ")() throw(...);
+
 class HeightMapRenderObjClass;
 
 class HeightMapBaseAtZero
@@ -26,6 +29,8 @@ class HeightMapBaseAtC8
 {
 public:
 	virtual ~HeightMapBaseAtC8();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 class HeightMapBaseAtCC
@@ -51,6 +56,7 @@ class HeightMapRenderObjClass : public BaseHeightMapRenderObjClass
 public:
 	virtual ~HeightMapRenderObjClass();
 	virtual int freeMapResources();
+	BFME_TABLE_SLOT( tableSlot01, HeightMapBaseAtC8, "?ReAcquireResources@BaseHeightMapRenderObjClass@@UAEXXZ" )
 };
 
 // ??1HeightMapRenderObjClass@@UAE@XZ

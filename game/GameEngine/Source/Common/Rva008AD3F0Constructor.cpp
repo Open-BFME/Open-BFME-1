@@ -1,4 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_008AC620@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?scalarDelete@Gen_008AB930@@QAEPAXI@Z")() throw(...);
+
 // Retail 0x008AD3F0, 284 bytes. The installed vtable 0x0113693C
 // leads to the matched Gen_008AC620 deleting/complete destructors at
 // 0x008AD510/0x008AC620; derived vptr-only constructors also call this body.
@@ -98,6 +103,9 @@ public:
     int m_18;
     unsigned int m_1c;
     int m_20;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Gen_008AC620Base, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Gen_008AC620Base, "?go@Rva008A2C60@@QAEXXZ" )
 };
 class Gen_008AC620 : public Gen_008AC620Base
 {
@@ -106,6 +114,7 @@ public:
     virtual ~Gen_008AC620();
     Gen_008BE660 m_member24;
     int m_2c;
+	BFME_TABLE_SLOT( tableSlot01, Gen_008AC620Base, "??_GGen_008AC620@@QAEPAXI@Z" )
 };
 
 Gen_008AC620::Gen_008AC620()

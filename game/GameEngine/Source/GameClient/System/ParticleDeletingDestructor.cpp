@@ -4,6 +4,11 @@
 // routes to the wrapper through ILT 0x0043F558. Slot 1 is Particle's load
 // post-process method and slot 2 returns "FXParticle".
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@Particle@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005CEAA0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?seed@Rva005CC860Particle@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+
 class Particle;
 class ParticleSystem;
 class ParticleSystemManager;
@@ -22,6 +27,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class ParticleSystem
@@ -105,6 +114,10 @@ protected:
 	BfmeParticleSystemHandle m_destroySystem;
 	unsigned int m_destroySystemID;
 	Rva005CE920 m_tail;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@Particle@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva005CEAA0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?seed@Rva005CC860Particle@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 Particle::~Particle()

@@ -9,7 +9,7 @@ extern "C" void __identifier("?getModuleNameKey@CastleMemberBehavior@@UBE?AW4Nam
 extern "C" void __identifier("?bfmeSaveBE@BfmeHostBE@@QAEXPAVBfmeAgentBE@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva0036BC40Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z")() throw(...);
-extern "C" void __identifier("?dup_0036bc50@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 class AudioManager
 {
@@ -87,7 +87,7 @@ public:
 class CastleMemberBehavior : public BehaviorModule
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_0036bc50@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?onLevelStart@CastleMemberBehavior@@UAEXPAVDict@@@Z" )
 protected:
 	virtual ~CastleMemberBehavior();

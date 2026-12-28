@@ -1,5 +1,8 @@
 // One more: a constructor that registers itself as the one instance.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005b4350@@UAEPAXI@Z")() throw(...);
+
 class Gen_005B42F0;
 extern Gen_005B42F0 *g_bfmeInstanceXE;
 
@@ -27,6 +30,9 @@ private:
 	unsigned char m_bfmeN;						// +0x32
 	unsigned char m_bfmeO;						// +0x33
 	unsigned char m_bfmeP;						// +0x34
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Gen_005B42F0, "??_GGen_dtor_005b4350@@UAEPAXI@Z" )
 };
 
 #pragma pack(pop)

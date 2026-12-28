@@ -8,7 +8,7 @@ extern "C" void __identifier("?getClassMemoryPool@TransitionDamageFX@@CAPAVMemor
 extern "C" void __identifier("?bfmeSeed@Gen_00251BC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00252FD0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?rva002539F0@TransitionDamageFX@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("?dup_002506f0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
 
 class Thing;
 class ModuleData;
@@ -106,7 +106,7 @@ private:
 class TensileFormationUpdate : public TensileFormationUpdateBase
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_002506f0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?rva002539F0@TransitionDamageFX@@UAEXH@Z" )
 	TensileFormationUpdate(Thing *, const ModuleData *);
 	virtual ~TensileFormationUpdate();

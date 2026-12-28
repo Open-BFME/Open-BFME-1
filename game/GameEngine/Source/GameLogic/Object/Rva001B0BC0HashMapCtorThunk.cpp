@@ -10,6 +10,12 @@
 
 #include <hash_map>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001B08C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
 class SubsystemInterface
 {
@@ -23,6 +29,12 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 struct Rva001B0BC0Value
@@ -69,6 +81,8 @@ public:
 
 private:
 	_STL::hash_map<int, Rva001B0BC0Value, _STL::hash<int>, _STL::equal_to<int>, _STL::allocator<Rva001B0BC0MapPair> > m_map;
+public:
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?Rva001B08C0Noop@@YAXXZ" )
 };
 
 // address-derived: ?d_001b0bc0@@YAXXZ real name and identity not recovered

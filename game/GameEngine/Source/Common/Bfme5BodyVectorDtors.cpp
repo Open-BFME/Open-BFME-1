@@ -10,6 +10,17 @@
 // walk, and the element call takes the pointer stored in the slot rather than
 // the slot itself.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeClear@Gen_0048FA30@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCreateChild@Gen_0048E400@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?resetBounds@Rva0048EE10Display@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@Rva0048E480@@QAEXXZ")() throw(...);
+
 namespace _STL
 {
 // retail 0x0082E5F0 is STLport's private node-pool entry; reach it under its real name.
@@ -63,6 +74,16 @@ public:
 
 private:
 	int m_name;					// +0x04
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Gen_0048FA30
@@ -79,6 +100,11 @@ public:
 private:
 	BfmeOwnedT *m_bfmePtr;					// +0x08
 	BfmeVecMemberT m_bfmeVector;				// +0x0C
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?bfmeCreateChild@Gen_0048E400@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?bfmeClear@Gen_0048FA30@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@Rva0048E480@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?resetBounds@Rva0048EE10Display@@QAEXXZ" )
 };
 
 // ??1Gen_00490100@@UAE@XZ

@@ -4,7 +4,7 @@
 extern "C" void __identifier("?getModuleNameKey@ToppleUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002B1490@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva002B1150Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_002b1160@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Module
 {
@@ -46,7 +46,7 @@ class CollideModuleInterface { public: virtual void onCollide(); };
 class ToppleUpdate : public UpdateModule, public CollideModuleInterface
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?dup_002b1160@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	static void forceDestructorEmission();
 protected:
 	virtual ~ToppleUpdate();

@@ -2,6 +2,17 @@
 
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeDispatch@Gen_004655b0@@QAEHPAX0@Z")() throw(...);
+extern "C" void __identifier("?bfmeDispatch@Gen_00477d30@@QAEHPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo934C@BfmeThing934C@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoEHCa@BfmeThingEHCa@@QAEHPAX00@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEHCb@BfmeThingEHCb@@QAEHPAX00@Z")() throw(...);
+extern "C" void __identifier("?has@Rva004653C0@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?is@Rva00477D80@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?is@Rva00477DD0@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_004653e0@@QAE_NXZ")() throw(...);
+
 class GameWindow;
 
 class Glo012F3344Type
@@ -74,6 +85,18 @@ protected:
 	GameWindowInputData *m_inputData;
 	char m_data2[ 0x38 ];
 	Open2Dtor4793C0 *m_editData;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, GameWindow, "?bfmeGoEHCa@BfmeThingEHCa@@QAEHPAX00@Z" )
+	BFME_TABLE_SLOT( tableSlot02, GameWindow, "?bfmeGoEHCb@BfmeThingEHCb@@QAEHPAX00@Z" )
+	BFME_TABLE_SLOT( tableSlot03, GameWindow, "?bfmeDispatch@Gen_00477d30@@QAEHPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot04, GameWindow, "?bfmeDispatch@Gen_004655b0@@QAEHPAX0@Z" )
+	BFME_TABLE_SLOT( tableSlot05, GameWindow, "?bfmeGo934C@BfmeThing934C@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot06, GameWindow, "?is@Rva00477D80@@QBE_NXZ" )
+	virtual void tableSlot07() = 0;
+	BFME_TABLE_SLOT( tableSlot08, GameWindow, "?is@Rva00477DD0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot09, GameWindow, "?has@Rva004653C0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot10, GameWindow, "?m@Gen_004653e0@@QAE_NXZ" )
 };
 
 GameWindow::~GameWindow()

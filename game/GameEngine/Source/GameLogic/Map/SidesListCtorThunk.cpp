@@ -21,6 +21,19 @@
 #include <list>
 #include <map>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?init@SidesList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@SidesList@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0019E7E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva0019BE80SidesList@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@SidesList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?xfer@BfmeHostBJ@@QAEXPAVXfer@@@Z")() throw(...);
+
 class AsciiString
 {
 public:
@@ -35,6 +48,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
@@ -48,6 +65,16 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	BFME_TABLE_SLOT( table2Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	BFME_TABLE_SLOT( table2Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // The two team records at +0x630 and +0x64c are the 0x1c BFME-expanded
@@ -171,6 +198,13 @@ private:
 	unsigned char m_flag;
 	unsigned char m_padding[3];
 	Rva001976F0 m_auxiliary[32];
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@SidesList@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva0019E7E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?xfer@BfmeHostBJ@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( table2Slot01, SubsystemInterface, "?init@SidesList@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?reset@Rva0019BE80SidesList@@QAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, SubsystemInterface, "?update@SidesList@@UAEXXZ" )
 };
 
 typedef char SidesListSizeCheck[sizeof(SidesList) == 0x9ec ? 1 : -1];

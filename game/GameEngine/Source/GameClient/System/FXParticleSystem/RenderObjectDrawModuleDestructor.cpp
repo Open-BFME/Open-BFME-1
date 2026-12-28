@@ -5,6 +5,8 @@
 // RenderObjectDrawModuleInfo field layout. The two pre-info base names remain
 // opaque because their exact identities are not established here.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 struct GenOwner_006fa270;
 
 struct GenNode_006fa270
@@ -25,6 +27,8 @@ public:
 	virtual ~V3NodeHead() {}
 	GenNode_006fa270 m_node;
 	int m_unreconstructed_10;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
 };
 
 class V3Vt0110F97C

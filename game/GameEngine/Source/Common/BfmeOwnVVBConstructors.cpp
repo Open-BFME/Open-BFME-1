@@ -1,4 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_001906d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?guard@Rva00190700Guard@@QAE_NPAX0@Z")() throw(...);
+
 // Open-BFME7: the two constructors of the BfmeOwnVVB owner whose destructor
 // landed in BfmeOwnVVBDestructor.cpp: 0x001903F0 (id, arg) and 0x00190340
 // (arg, id drawn from the global counter PolygonTrigger::s_currentID). The node-list pointer at
@@ -51,6 +55,10 @@ private:
 	void *m_extra3c;
 	char m_gap40[8];
 	BfmeElemBX m_elements[6];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeOwnVVB, "??_GGen_dtor_001906d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeOwnVVB, "?guard@Rva00190700Guard@@QAE_NPAX0@Z" )
 };
 
 BfmeOwnVVB::BfmeOwnVVB(int id, void *arg)

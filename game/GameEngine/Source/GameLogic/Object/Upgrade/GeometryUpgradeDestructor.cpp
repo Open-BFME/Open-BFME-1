@@ -9,6 +9,13 @@
 #include "PreRTS.h"
 #include "Common/AsciiString.h"
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_002D5740@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva001F8A50@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@GeometryUpgrade@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_002d5830@@QAEIXZ")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ObjectModule
 {
@@ -18,19 +25,26 @@ public:
 private:
 	void *m_moduleData;
 	void *m_object;
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 class GeometryUpgradeBehaviorInterface
 {
 public:
-	virtual void behaviorInterfaceAnchor() = 0;
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef GeometryUpgradeBehaviorInterface BehaviorModuleInterface;
 
 class GeometryUpgradeBehaviorModule : public ObjectModule,
 	public GeometryUpgradeBehaviorInterface
 {
 public:
 	virtual ~GeometryUpgradeBehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_SLOTS
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class GeometryUpgradeMux
@@ -63,6 +77,12 @@ public:
 
 private:
 	AsciiString m_upgradeName;
+public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?get@Rva001F8A50@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getCollide@CollideModule@@UAEPAVCollideModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_002d5830@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_002D5740@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@GeometryUpgrade@@UBE?AW4NameKeyType@@XZ" )
 };
 
 // ??1GeometryUpgrade@@UAE@XZ

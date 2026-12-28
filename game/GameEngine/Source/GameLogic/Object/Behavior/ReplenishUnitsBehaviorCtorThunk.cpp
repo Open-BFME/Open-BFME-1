@@ -8,13 +8,13 @@ class Object;
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
-extern "C" void __identifier("?dup_00204760@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@ReplenishUnitsBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00204710@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva00204620Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Gen_002043f0@@MAEXXZ")() throw(...);
-extern "C" void __identifier("?dup_00204630@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 
 
@@ -121,7 +121,7 @@ struct ReplenishUnitsBehaviorModuleDataView
 class ReplenishUnitsBehavior : public UpdateModule, public SpawnBehaviorFourthBase
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?dup_00204630@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	ReplenishUnitsBehavior(Thing *thing, const ModuleData *moduleData);
 protected:
 	virtual ~ReplenishUnitsBehavior() {}
@@ -131,7 +131,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_00204710@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@ReplenishUnitsBehavior@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@ReplenishUnitsBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
-	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_00204760@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@AutoHealBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0ReplenishUnitsBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

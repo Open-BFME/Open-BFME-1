@@ -1,3 +1,7 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?configure@Rva0073C700@@QAEXHHHHHH@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00740BB0Ret4@@QAEXI@Z")() throw(...);
+
 extern "C" void __identifier("??0Rva00740940@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 //
@@ -48,6 +52,9 @@ public:
 	int m_20;
 	char m_24;
 	int m_28;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
 };
 
 // ?Rva00740AE0Base::Rva00740AE0Base present-unmatched
@@ -72,6 +79,9 @@ public:
 private:
 	Rva00740BC0Elem m_arr255[255];
 	Rva00740BC0Elem m_arr4[4];
+public:
+	BFME_TABLE_SLOT( tableSlot01, Rva00740AE0Base, "?invoke@Rva00740BB0Ret4@@QAEXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00740AE0Base, "?configure@Rva0073C700@@QAEXHHHHHH@Z" )
 };
 
 Rva00740AE0::Rva00740AE0() {}

@@ -6,10 +6,17 @@
 // The named shadow-manager allocation corroborates identity; the wrapper calls
 // the complete destructor through ILT 0x0001B6AD.
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?go@Rva007C0510@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?run@Rva007BAA90@@QAEXXZ")() throw(...);
+
 class W3DVolumetricShadow
 {
 public:
 	virtual ~W3DVolumetricShadow();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, W3DVolumetricShadow, "?go@Rva007C0510@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, W3DVolumetricShadow, "?run@Rva007BAA90@@QAEXXZ" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

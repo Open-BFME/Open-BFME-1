@@ -11,16 +11,34 @@
 // member at +0x20 is destroyed automatically (retail 0x00026F35) before the
 // bases unwind.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?get@Rva0018D050@@QAEHH@Z")() throw(...);
+extern "C" void __identifier("?isInLanGame@GameLogic@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@TurretAI@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0018d6d0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0018d6e0@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?notifyNewVictimChosen@TurretAI@@UAEXPAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?xfer@Rva0018C480Owner@@QAEXPAVRva0018C480Xfer@@@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ() { }
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva0018D600Base2
 {
 public:
 	virtual void bfmeSlot0(void) { }
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	virtual void table2Slot02() = 0;
+	virtual void table2Slot03() = 0;
+	virtual void table2Slot04() = 0;
 };
 
 class AudioEventRTS
@@ -73,6 +91,14 @@ private:
 	unsigned char m_pad18[0x20 - 0x18];                          ///< +0x18, untouched by this body
 	AudioEventRTS m_audio;                                       ///< +0x20
 	unsigned int m_at2C;                                         ///< +0x2C
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?loadPostProcess@TurretAI@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?m@Gen_0018d6e0@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?xfer@Rva0018C480Owner@@QAEXPAVRva0018C480Xfer@@@Z" )
+	BFME_TABLE_SLOT( table2Slot01, Rva0018D600Base2, "?notifyNewVictimChosen@TurretAI@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( table2Slot02, Rva0018D600Base2, "?get@Rva0018D050@@QAEHH@Z" )
+	BFME_TABLE_SLOT( table2Slot03, Rva0018D600Base2, "?isInLanGame@GameLogic@@QAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot04, Rva0018D600Base2, "?m@Gen_0018d6d0@@QAEHXZ" )
 };
 
 // @??1Rva0018D600@@UAE@XZ 0x0018D600

@@ -5,6 +5,12 @@
 #include <bitset>
 #include "../../Common/Thing/GameLogicObjectLookup.h"
 #include "../../../Include/Common/Enums/RadarEventType.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GBfmeDelayedLuaEvent@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva000ED480NoOp@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva000ED490Named@@QBEPBDXZ")() throw(...);
+
 extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 
 // Object::onDie, retail 0x001CEFC0 (1493 bytes).  Identity: retail ILT
@@ -133,6 +139,11 @@ public:
 	virtual void xfer();
 	DamageInfoInput in;
 	DamageInfoOutput out;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, DamageInfo, "??_GBfmeDelayedLuaEvent@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot02, DamageInfo, "?Rva000ED480NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, DamageInfo, "?name@Rva000ED490Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot04, DamageInfo, "?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 enum DamageType { DAMAGE_UNRESISTABLE = 8 };

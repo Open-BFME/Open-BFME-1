@@ -14,6 +14,10 @@
 // Hour's Particle alpha setup: value = key[0].value, target key 1, and
 // computeAlphaRate's early-out on a zero frame. Names stay address-derived.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E73F0Named@@QBEPBDXZ")() throw(...);
+
 extern "C" void *bfmeVft0ZL[];
 extern "C" void *bfmeVft1ZL[];
 extern "C" void *bfmeVft2ZL[];
@@ -50,6 +54,9 @@ public:
 	virtual ~BaseY005E7360Pairs() {}
 	virtual void pairs() {}
 	BaseY005E7360Pair entries[ 8 ];
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot02, BaseY005E7360Pairs, "?name@Rva005E73F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BaseY005E7360Pairs, "?bfmeAccept@BfmeSubAccept_000061B3@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 class V3HostRva005E7420

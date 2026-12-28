@@ -14,6 +14,15 @@
 // constructors' parameter type keeps its AsciiStringVX spelling.
 #include "ascii_string.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGo1082A@BfmeQ1082@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeShowJX@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeShowJY@@YGXHH@Z")() throw(...);
+extern "C" void __identifier("?isAllowed@Rva004910C0AudioEvent@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?rva00491A40@Gen_00491880@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@LoadScreen@@UAEXH@Z")() throw(...);
+
 class AsciiStringVX;
 
 class BfmeStrVX : private AsciiString
@@ -34,6 +43,13 @@ protected:
 	void *m_payload;
 	bool m_flag;
 	char m_flagPadding[3];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva00490470, "?update@LoadScreen@@UAEXH@Z" )
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, Rva00490470, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 class ClientSubsystem
@@ -118,6 +134,12 @@ private:
 	BfmeStrVX m_bfmeThird;
 	int m_bfmeCount;
 	int m_bfmeLimit;
+public:
+	BFME_TABLE_SLOT( tableSlot01, Rva00490470, "?bfmeShowJX@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00490470, "?rva00491A40@Gen_00491880@@UAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00490470, "?bfmeGo1082A@BfmeQ1082@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00490470, "?bfmeShowJY@@YGXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00490470, "?isAllowed@Rva004910C0AudioEvent@@QAE_NXZ" )
 };
 
 // ??1Gen_00491880@@UAE@XZ

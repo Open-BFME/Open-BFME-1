@@ -1,5 +1,15 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?init@UpgradeCenter@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@UpgradeCenter@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?validate@AsciiString@@ABEXXZ")() throw(...);
+
 // Walk the list, delete each node, then the base destructor.
 //
 // The next pointer at +0x108 is read before the delete rather than after, which
@@ -28,6 +38,15 @@ class SubsystemInterface
 {
 public:
 	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h
@@ -39,6 +58,10 @@ public:
 private:
 	int m_04;
 	UpgradeTemplate *m_upgradeList;
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@UpgradeCenter@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@UpgradeCenter@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?validate@AsciiString@@ABEXXZ" )
 };
 
 // ??1UpgradeCenter@@UAE@XZ

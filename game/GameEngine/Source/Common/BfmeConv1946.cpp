@@ -1,5 +1,10 @@
 #include "../../Include/Common/ScalarTypes.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z")() throw(...);
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z")() throw(...);
+
 enum KindOfType
 {
 	KINDOF_INVALID = 0
@@ -48,6 +53,10 @@ public:
 	char bfmeRunEQT(void *arg);
 
 	BfmeThingEQT *m_bfmeOwnerEQT;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, BfmeObjEQT, "?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeObjEQT, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeObjEQT, "?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z" )
 };
 
 char bfmeCheckEQT(BfmeThingEQT *thing, void *arg, BfmeHoldEQT *hold)

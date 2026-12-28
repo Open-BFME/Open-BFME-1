@@ -7,6 +7,11 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@SequentialScript@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00339A70Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@SequentialScript@@UAEXPAVXfer@@@Z")() throw(...);
+
 class Script;
 
 class Bfme5CtorA0
@@ -36,6 +41,10 @@ public:
 	Int m_framesToWait;
 	Bool m_dontAdvanceInstruction;
 	Bfme5CtorA0 *m_nextScriptInSequence;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Bfme5CtorA0, "?loadPostProcess@SequentialScript@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Bfme5CtorA0, "?name@Rva00339A70Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Bfme5CtorA0, "?xfer@SequentialScript@@UAEXPAVXfer@@@Z" )
 };
 
 // Helper copy: the retail definition lives in Bfme5FlatCtors.cpp.

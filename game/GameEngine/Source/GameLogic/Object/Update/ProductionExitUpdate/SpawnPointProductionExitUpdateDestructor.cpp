@@ -21,7 +21,7 @@ extern "C" void __identifier("?update@SpawnPointProductionExitUpdate@@UAE?AW4Upd
 extern "C" void __identifier("?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva002D1690Named@@QBEPBDXZ")() throw(...);
-extern "C" void __identifier("?dup_002d16a0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
 class Gen_dtor_00113f20
 {
@@ -103,7 +103,7 @@ class SpawnPointProductionExitUpdate : public UpdateModule,
 	public FoundationAIUpdateIface3
 {
 public:
-	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?dup_002d16a0@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	virtual ~SpawnPointProductionExitUpdate();
 
 private:

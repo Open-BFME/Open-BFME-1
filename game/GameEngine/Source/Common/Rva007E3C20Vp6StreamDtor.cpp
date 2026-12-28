@@ -14,11 +14,54 @@
 // __forceinline SAFE_DELETE_ARRAY helper inside an outer `if` reproduces it;
 // a raw nested if, a local copy, or a barrier all fold the inner test.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva007E4760Noop@@YGXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCT@BfmeThingCT@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva007E3C00Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?body@Rva007E4740Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?body@Rva007E4770Body@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?decodeFrame@Rva007E3D30Vp6Stream@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva007E4750GetOffset3C@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva007E4780Field@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva007E4940ChainedFloat@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0081E4D0DwordField@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva007E3C20Vp6Stream@@UAEDABVAsciiString@@H_N@Z")() throw(...);
+extern "C" void __identifier("?invokeNext@VirtualSlot10IncrementedMemberCallThunk@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?isAtOrAfterPrevious@Rva007E4790@@QBEEXZ")() throw(...);
+extern "C" void __identifier("?isBelowTransformed@Rva007E4AA0Threshold@@QBE_NH@Z")() throw(...);
+extern "C" void __identifier("?ratio@Rva007E3C10SignedRatio@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?setAudio@Rva007E5420Vp6Stream@@QAEHABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?setValue@Rva007E4950ChainedDword@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?tryAttach@Rva007E47A0Self@@QAE_NPAVRva007E47A0Peer@@@Z")() throw(...);
+extern "C" void __identifier("?update@Rva007E4B80Vp6Stream@@QAEHH@Z")() throw(...);
+extern "C" void __identifier("?upload@YuvUpload007E3E60@@QAEXXZ")() throw(...);
+
 class Gen_0081E480
 {
 public:
     virtual ~Gen_0081E480(void);
     int m_count; int m_first; int m_second; int m_flags;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
+	virtual void tableSlot09() = 0;
+	virtual void tableSlot10() = 0;
+	virtual void tableSlot11() = 0;
+	virtual void tableSlot12() = 0;
+	virtual void tableSlot13() = 0;
+	virtual void tableSlot14() = 0;
+	virtual void tableSlot15() = 0;
+	virtual void tableSlot16() = 0;
+	virtual void tableSlot17() = 0;
+	virtual void tableSlot18() = 0;
+	virtual void tableSlot19() = 0;
+	virtual void tableSlot20() = 0;
 };
 
 // real, already-matched member dtor for the parser-shaped slot (Rva007E3450Destructor.cpp)
@@ -97,6 +140,27 @@ private:
     int m_at58;
     int m_at5c;
     int m_at60;
+public:
+	BFME_TABLE_SLOT( tableSlot01, Gen_0081E480, "?get@Rva0081E4D0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Gen_0081E480, "?decodeFrame@Rva007E3D30Vp6Stream@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Gen_0081E480, "?upload@YuvUpload007E3E60@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Gen_0081E480, "?invokeNext@VirtualSlot10IncrementedMemberCallThunk@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Gen_0081E480, "?isBelowTransformed@Rva007E4AA0Threshold@@QBE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot06, Gen_0081E480, "?update@Rva007E4B80Vp6Stream@@QAEHH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, Gen_0081E480, "?bfmeGoCT@BfmeThingCT@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, Gen_0081E480, "?body@Rva007E4740Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot09, Gen_0081E480, "?get@Rva007E4750GetOffset3C@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, Gen_0081E480, "?Rva007E4760Noop@@YGXPAX@Z" )
+	BFME_TABLE_SLOT( tableSlot11, Gen_0081E480, "?body@Rva007E4770Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot12, Gen_0081E480, "?get@Rva007E4780Field@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot13, Gen_0081E480, "?isAtOrAfterPrevious@Rva007E4790@@QBEEXZ" )
+	BFME_TABLE_SLOT( tableSlot14, Gen_0081E480, "?tryAttach@Rva007E47A0Self@@QAE_NPAVRva007E47A0Peer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot15, Gen_0081E480, "?body@Rva007E3C00Body@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot16, Gen_0081E480, "?ratio@Rva007E3C10SignedRatio@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot17, Gen_0081E480, "?setValue@Rva007E4950ChainedDword@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot18, Gen_0081E480, "?get@Rva007E4940ChainedFloat@@QBEMXZ" )
+	BFME_TABLE_SLOT( tableSlot19, Gen_0081E480, "?invoke@Rva007E3C20Vp6Stream@@UAEDABVAsciiString@@H_N@Z" )
+	BFME_TABLE_SLOT( tableSlot20, Gen_0081E480, "?setAudio@Rva007E5420Vp6Stream@@QAEHABVAsciiString@@@Z" )
 };
 
 Rva007E3C20Vp6Stream::~Rva007E3C20Vp6Stream(void)

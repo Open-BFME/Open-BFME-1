@@ -3,6 +3,11 @@
 // cl: /DNDEBUG /MD /EHsc
 // readable body of ??1ScriptList@@UAE@XZ: game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@ScriptList@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0035BC10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@ScriptList@@MAEXPAVXfer@@@Z")() throw(...);
+
 class Gen_0035B8A0
 {
 public:
@@ -47,6 +52,10 @@ public:
 		(this->*call.member)();
 	}
 	~ScriptListInterface() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class ScriptListBase
@@ -88,6 +97,10 @@ public:
 private:
 	Gen_0035B8A0 m_first;
 	Gen_0035B960 m_second;
+public:
+	BFME_TABLE_SLOT( tableSlot01, ScriptListInterface, "?loadPostProcess@ScriptList@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ScriptListInterface, "?name@Rva0035BC10Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, ScriptListInterface, "?xfer@ScriptList@@MAEXPAVXfer@@@Z" )
 };
 
 // ??1ScriptList@@QAE@XZ

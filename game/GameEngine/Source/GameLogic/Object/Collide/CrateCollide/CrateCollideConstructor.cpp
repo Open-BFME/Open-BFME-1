@@ -10,6 +10,9 @@
 // *SpecialPower constructors, where the middle constructor is out of line and
 // only one round appears.
 
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_002162c0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -28,8 +31,11 @@ private:
 class InlineCollideModuleInterface
 {
 public:
-	virtual void collideModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef InlineCollideModuleInterface BehaviorModuleInterface;
 
 class ModuleInterface
 {
@@ -47,6 +53,7 @@ public:
 		: BehaviorModule( thing, moduleData )
 	{
 	}
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CrateCollide.h
@@ -57,6 +64,8 @@ public:
 
 private:
 	bool m_everExecuted;			// +0x14, right after the three module bases
+public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_002162c0@@QAEPADXZ" )
 };
 
 CrateCollide::CrateCollide( Thing *thing, const ModuleData *moduleData )

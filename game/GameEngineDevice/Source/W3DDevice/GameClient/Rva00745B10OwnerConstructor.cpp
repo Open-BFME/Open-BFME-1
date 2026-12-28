@@ -27,6 +27,18 @@
 #include "ascii_string.h"
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?build@Rva006E0580State@@QAEXPAVGen_006DFC60@@@Z")() throw(...);
+extern "C" void __identifier("?draw@W3DView@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?handle@Rva007461A0@@WPM@AEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@W3DView@@WPM@AEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@W3DView@@UAEXXZ")() throw(...);
+
 struct Coord2D { Real x, y; Coord2D() : x(0), y(0) {} };
 // This unit's Coord3D view emits an inline Coord3D that differs from
 // retail's 0x00083330; rename it so only retail-equal copies carry the
@@ -171,6 +183,8 @@ public:
 	char m_pad04[0x2c - 4];
 	struct Zero { int v; Zero() : v(0) {} } m_2c;	// +0xe0 in the owner
 	char m_pad30[0x48 - 0x30];
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Rva007461B0BaseS, "?build@Rva006E0580State@@QAEXPAVGen_006DFC60@@@Z" )
 };
 
 class SubsystemInterface
@@ -179,6 +193,15 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 	char *m_name;
+	BFME_TABLE_BASE
+	virtual void table2Slot01() = 0;
+	BFME_TABLE_SLOT( table2Slot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( table2Slot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void table2Slot04() = 0;
+	virtual void table2Slot05() = 0;
+	BFME_TABLE_SLOT( table2Slot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 class Rva00745B10Owner : public View, public Rva007461B0BaseS, public SubsystemInterface
@@ -253,6 +276,11 @@ private:
 	bool m_24b0;
 	int m_24b4;
 	Rva006DF550 m_24b8;
+public:
+	BFME_TABLE_SLOT( table2Slot01, SubsystemInterface, "?handle@Rva007461A0@@WPM@AEXXZ" )
+	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?reset@W3DView@@WPM@AEXXZ" )
+	BFME_TABLE_SLOT( table2Slot05, SubsystemInterface, "?update@W3DView@@UAEXXZ" )
+	BFME_TABLE_SLOT( table2Slot07, SubsystemInterface, "?draw@W3DView@@UAEXXZ" )
 };
 
 Rva00745B10Owner::Rva00745B10Owner()

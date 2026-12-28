@@ -3,6 +3,19 @@
 #define Matrix4x4 Matrix4
 #define __PLACEMENT_VEC_NEW_INLINE
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGo1034G@BfmeG1034@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?init@PlayerList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?newGame@PlayerList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?newMap@PlayerList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@PlayerList@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?update@PlayerList@@UAEXXZ")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
 class SubsystemInterface
 {
@@ -11,6 +24,16 @@ public:
 
 private:
 	void *m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 // BFME Snapshot: the PE-exported virtual destructor and its shared declaration.
@@ -33,6 +56,13 @@ private:
 	Player *m_local;
 	int m_playerCount;
 	Player *m_players[32];
+public:
+	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@PlayerList@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@PlayerList@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@PlayerList@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?newGame@PlayerList@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?bfmeGo1034G@BfmeG1034@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?newMap@PlayerList@@UAEXXZ" )
 };
 
 extern PlayerList *ThePlayerList;

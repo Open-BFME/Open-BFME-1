@@ -10,6 +10,12 @@
 // five-table offsets proven by the already matched MultiPlayer
 // update/processProgress/init methods.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeReset@Gen_00490990@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?init@MultiPlayerLoadScreen@@UAEXPAVGameInfo@@@Z")() throw(...);
+extern "C" void __identifier("?processProgress@MultiPlayerLoadScreen@@UAEXHH@Z")() throw(...);
+extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+
 class Rva00490350Base;
 // Retail 0x012F3350 is ?g_bfmeHeadCA@@3PAVGen_004902A0@@A (data_rows.csv,
 // Common/Bfme5TinyTen.cpp); Rva00490350Head was only a pin.
@@ -35,6 +41,8 @@ protected:
 	int m_unused;
 	bool m_flag;
 	char m_flagPadding[ 3 ];
+public:
+	BFME_TABLE_BASE
 };
 
 extern "C" void __identifier("?update@LoadScreen@@UAEXH@Z")() throw(...);
@@ -52,6 +60,10 @@ public:
 		call.symbol = &__identifier("?update@LoadScreen@@UAEXH@Z");
 		(this->*call.member)();
 	}
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350Base, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 class ClientSubsystem
@@ -92,6 +104,10 @@ private:
 	int m_playerLookup[ 8 ];
 	void *m_mapPreview;
 	void *m_buttonMapStartPosition[ 8 ];
+public:
+	BFME_TABLE_SLOT( tableSlot02, Rva00490350Base, "?init@MultiPlayerLoadScreen@@UAEXPAVGameInfo@@@Z" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00490350Base, "?bfmeReset@Gen_00490990@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00490350Base, "?processProgress@MultiPlayerLoadScreen@@UAEXHH@Z" )
 };
 
 MultiPlayerLoadScreen::MultiPlayerLoadScreen()

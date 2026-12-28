@@ -4,8 +4,8 @@
 #include "../../../../Include/Common/bfme_behavior_module_slots.h"
 extern "C" void __identifier("?bfmeGoBMD@BfmeThingBMD@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?dispatch@Rva00202EB0VirtualSlot11DispatchThunk@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?dup_00203010@@YAXXZ")() throw(...);
-extern "C" void __identifier("?dup_00203030@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
+extern "C" void __identifier("?getDisabledTypesToProcess@SlowDeathBehavior@@UBE?AV?$BitFlags@$0N@@@XZ")() throw(...);
 extern "C" void __identifier("?getClassMemoryPool@PropagandaTowerBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva00203000Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?onCapture@PropagandaTowerBehavior@@UAEXPAVPlayer@@0@Z")() throw(...);
@@ -85,7 +85,7 @@ private:
     void *m_insideList;
     const void *m_upgradeRequired;
 public:
-	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00203010@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00203000Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?xfer@PropagandaTowerBehavior@@MAEXPAVXfer@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@PropagandaTowerBehavior@@CAPAVMemoryPool@@XZ" )
@@ -93,7 +93,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot08, PB_DeepBase, "?dispatch@Rva00202EB0VirtualSlot11DispatchThunk@@QAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot09, PB_DeepBase, "?onCapture@PropagandaTowerBehavior@@UAEXPAVPlayer@@0@Z" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@PropagandaTowerBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
-	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_00203030@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@SlowDeathBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // ??0PropagandaTowerBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

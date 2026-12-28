@@ -5,6 +5,11 @@
 
 void j_00018a2f();
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?name@Rva003C88D0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva003CA0E0@LivingWorldRegionManager@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?rva003CB640@LivingWorldRegionManager@@QAEXXZ")() throw(...);
+
 class Gen_dtor_003c9b30
 {
 public:
@@ -15,6 +20,10 @@ class BfmeBaseVUQ
 {
 public:
     virtual ~BfmeBaseVUQ() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class LivingWorldRegionManager : public BfmeBaseVUQ
@@ -27,6 +36,10 @@ private:
     int m_20;
     int m_24;
     std::vector<Gen_dtor_003c9b30 *> m_campaigns28;
+public:
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseVUQ, "?rva003CB640@LivingWorldRegionManager@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVUQ, "?name@Rva003C88D0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVUQ, "?rva003CA0E0@LivingWorldRegionManager@@QAEXPAVXfer@@@Z" )
 };
 
 LivingWorldRegionManager::~LivingWorldRegionManager()

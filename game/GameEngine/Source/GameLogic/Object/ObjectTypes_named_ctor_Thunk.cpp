@@ -5,6 +5,11 @@
 // The empty base destructor is what gives the constructor its SEH frame
 // (same trick as AttackNugget_ctor_Thunk.cpp).
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?loadPostProcess@ObjectTypes@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001DC250Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@ObjectTypes@@MAEXPAVXfer@@@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 // Retail's AsciiString derives from StringBase<char>: its own copy ctor is the
 // forwarder at 0x0005EE50 and it holds nothing of its own, so a caller that
@@ -63,6 +68,11 @@ private:
 	void *m_objTypesBegin;
 	void *m_objTypesEnd;
 	void *m_objTypesCap;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, ObjectTypes, "?loadPostProcess@ObjectTypes@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, ObjectTypes, "?name@Rva001DC250Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, ObjectTypes, "?xfer@ObjectTypes@@MAEXPAVXfer@@@Z" )
 };
 
 ObjectTypes::ObjectTypes(const AsciiString &listName)
