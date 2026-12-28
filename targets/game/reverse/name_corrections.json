@@ -26730,5 +26730,35 @@
   "after_sha256": "7c081419ec502bc884bb4ec3078bd3467f9aff37bb8a94b098a00ab7d0471b43",
   "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
   "reason": "WidePayload was a local label for the range query's payload: a vector at +0x00 and a count at +0x10, released inline at 0x00297B9A. The body that destroys this type is 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp",
+  "old_name": "hidePurchaseScience",
+  "new_name": "rva00598F30",
+  "before_sha256": "dd013a6ec68a68bb103873c2af4d47176e7cb80a85a65ea0ad51477ee97a707b",
+  "after_sha256": "304eb3e5d6953f611e40f414d9710c02ff9504d84354aa82b451c3139211272d",
+  "evidence": "targets/game/reverse/identity_evidence/0049d0a0-controlbar-hidepurchasescience.md",
+  "reason": "Retail's ControlBar::hidePurchaseScience is the five-byte forwarder at 0x0049D0A0, where ilt_oracle.py confirms the name. The free function it jumps to, 0x00598F30, contradicts both the method's name and ?hidePurchaseScience@@YAXXZ, and has no proven name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPurchaseScience.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPurchaseScience.cpp",
+  "old_name": "hidePurchaseScience",
+  "new_name": "rva00598F30",
+  "before_sha256": "8ea8ad7eb5d7b21b71690d3ce3919ed21d7f8fd179a82617be51c11c294d2852",
+  "after_sha256": "94a04f134580284cef947652d3a9586867eacf400d1e12085596f0b9f3b7d9c8",
+  "evidence": "targets/game/reverse/identity_evidence/0049d0a0-controlbar-hidepurchasescience.md",
+  "reason": "Retail's ControlBar::hidePurchaseScience is the five-byte forwarder at 0x0049D0A0, where ilt_oracle.py confirms the name. The free function it jumps to, 0x00598F30, contradicts both the method's name and ?hidePurchaseScience@@YAXXZ, and has no proven name."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "hidePurchaseScience",
+  "new_name": "rva00598F30",
+  "before_sha256": "6f1b979a6f4c7d5feb887c841f55cbcdf7f6d0c4a3d9d378816cd39d1b7a280d",
+  "after_sha256": "4304d92aead2495819d5cc1c14517f3afbb9569e03c7a2c9032b17d3e9c9a157",
+  "evidence": "targets/game/reverse/identity_evidence/0049d0a0-controlbar-hidepurchasescience.md",
+  "reason": "Retail's ControlBar::hidePurchaseScience is the five-byte forwarder at 0x0049D0A0, where ilt_oracle.py confirms the name. The free function it jumps to, 0x00598F30, contradicts both the method's name and ?hidePurchaseScience@@YAXXZ, and has no proven name."
  }
 ]

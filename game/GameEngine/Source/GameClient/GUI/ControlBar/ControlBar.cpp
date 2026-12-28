@@ -2611,7 +2611,7 @@ public:
 	virtual void s24() = 0; virtual void s28() = 0;
 	virtual Bool isMultiPlayer() const = 0;
 };
-void hidePurchaseScience( void );
+void rva00598F30( void ); // hides the purchase-science window
 
 // ?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z
 // Retail 0x0049F8B0 (790 B): inlines switchToContext(9, NULL) and showRallyPoint.
@@ -2704,7 +2704,7 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 	}
 	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
 
-	::hidePurchaseScience();
+	rva00598F30();
 }
 
 // ?setControlBarSchemeByName@ControlBar@@QAEXABVAsciiString@@@Z
@@ -2822,45 +2822,11 @@ void ControlBar::updatePurchaseScience( void )
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_showPurchaseScience.cpp
 // ?showPurchaseScience@ControlBar@@QAEXXZ: retail body 0x004A2290 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarPurchaseScience.cpp; the Zero Hour body here was a second strong definition.
 
-// The BFME purchase-science path uses these singleton slots directly.  The
-// ZH declarations describe a different window and Shell layout, so the
-// retail offsets stay local to this recovered body.
-struct BfmePurchaseScienceWindowView
-{
-	char m_pad000[0x254];
-	unsigned char m_hidden;
-};
-
-class BfmeAptScreenSpellStore;
-extern BfmeAptScreenSpellStore *g_purchaseScienceWindow;
-class Shell;
-extern Shell *TheShell;
-
-struct BfmeShellStateView
-{
-	char m_pad000[0x50];
-	unsigned char m_isShellActive;
-};
-
-// ILT 0x000290D2 -> 0x00465B80, matched ?apply@Rva00465B80@@QAEXXZ (sets the
-// byte at +0x1AC to 1), called on the window manager at 0x012F19E8.
-class Rva00465B80
-{
-public:
-	void apply();
-};
-class WindowManager;
-extern WindowManager *g_rva012F19E8WindowManager;
-
+// Retail 0x0049D0A0: the method only forwards to the free function at
+// 0x00598F30 (Rva00598F30HideSpellStore.cpp).
 void ControlBar::hidePurchaseScience( void )
 {
-	BfmePurchaseScienceWindowView *purchaseWindow =
-		reinterpret_cast<BfmePurchaseScienceWindowView *>(reinterpret_cast<int &>(g_purchaseScienceWindow));
-	if(purchaseWindow == NULL || purchaseWindow->m_hidden)
-		return;
-	purchaseWindow->m_hidden = TRUE;
-	reinterpret_cast<BfmeShellStateView *>(TheShell)->m_isShellActive = TRUE;
-	((Rva00465B80 *)g_rva012F19E8WindowManager)->apply();
+	rva00598F30();
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_togglePurchaseScience.cpp

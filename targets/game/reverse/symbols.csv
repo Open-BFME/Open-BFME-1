@@ -85868,7 +85868,6 @@ name,address,notes
 ?hideAptWindow@WindowManager@@QAE_NH@Z,0x0002144A,BannerUI::hide(TRUE) call; WindowManager entry 0x00467460 hides the indexed APT window when its slot is active
 ?hideAptWindowInternal@WindowManager@@QAE_NH@Z,0x0003F3E1,ILT already pinned as bfmeHide1183; hideAptWindow returns this bool thiscall
 ?hideEndGame@VictoryConditions@@UAEXXZ,0x0035F770,VictoryConditions dtor direct call same body as _bfme_hideEndGameScreen
-?hidePurchaseScience@@YAXXZ,0x0003576F,ILT to ControlBar::hidePurchaseScience used as toggle tail
 ?hidePurchaseScience@ControlBar@@QAEXXZ,0x00020347
 ?hideQuitMenu@WindowManager@@QAEXXZ,0x000290D2,HideQuitMenu tail-call target
 ?hideScreen@DisconnectMenu@@QAEXXZ,0x00024D6B,ILT thunk; real body 0x50E5A0 (from DisconnectManager::turnOffScreen)

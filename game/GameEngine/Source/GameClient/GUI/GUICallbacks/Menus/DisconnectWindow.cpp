@@ -65,9 +65,8 @@ extern GameWindowManager *TheWindowManager;
 
 void HideDiplomacy( void );
 void HideInGameChat( void );
-// ControlBar::hidePurchaseScience at 0x00598F30, reached this-less through
-// ILT 0x0003576F where the ZH twin called HideQuitMenu.
-void j_0003576f( void );
+// Hides the purchase-science window, where the ZH twin called HideQuitMenu.
+void rva00598F30( void );
 void HideSaveLoadMenu( void );
 
 // upstream: reference ShowDisconnectWindow loads Menus/DisconnectScreen.wnd;
@@ -80,7 +79,7 @@ void ShowDisconnectWindow( void )
 	{
 		HideDiplomacy();
 		HideInGameChat();
-		j_0003576f();
+		rva00598F30();
 		HideSaveLoadMenu();
 		TheInGameUI->setQuitMenuVisible( true );
 		disconnectMenuLayout = TheWindowManager->winCreateLayout(

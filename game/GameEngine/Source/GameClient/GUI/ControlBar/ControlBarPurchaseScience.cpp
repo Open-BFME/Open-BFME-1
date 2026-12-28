@@ -57,7 +57,7 @@ class BfmeAptScreenSpellStore;
 extern BfmeAptScreenSpellStore *g_purchaseScienceWindow;
 
 void finishShowPurchaseScience( void );
-void hidePurchaseScience( void );
+void rva00598F30( void ); // hides the purchase-science window
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
 class ControlBar
@@ -97,7 +97,7 @@ void ControlBar::togglePurchaseScience( void )
 {
 	if ( reinterpret_cast<PurchaseScienceWindow * &>(g_purchaseScienceWindow) && reinterpret_cast<PurchaseScienceWindow * &>(g_purchaseScienceWindow)->m_visible )
 	{
-		hidePurchaseScience();
+		rva00598F30();
 		return;
 	}
 	if ( TheScriptEngine->isGameEnding() )
@@ -113,5 +113,4 @@ void ControlBar::togglePurchaseScience( void )
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?hidePurchaseScience@@YAXXZ=?hidePurchaseScience@ControlBar@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?hasPurchaseScience@Player@@QAE_NXZ=?isPlayerActive@Player@@QBE_NXZ")
