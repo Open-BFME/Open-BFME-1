@@ -533,20 +533,9 @@ static Bool parseDefaultFont( GameFont *font, File *inFile, char *buffer )
 
 }  // end parseDefaultFont
 
-// parseTooltip ===============================================================
-/** Parse the tooltip field */
-//=============================================================================
-static Bool parseTooltip( char *token, WinInstanceData *instData, 
-													char *buffer, void *data )
-{
-	UnicodeString tooltip;
-	tooltip.set(L"Need tooltip translation");
-	/// @todo need to parse the tooltip in multibyte here
-
-	instData->setTooltipText( tooltip );
-	return TRUE;
-
-}  // end parseTooltip
+// Defined in GameWindowManagerScript_parseTooltip.cpp (0x00485AB0).
+extern Bool parseTooltip( char *token, WinInstanceData *instData,
+                          char *buffer, void *data );
 
 // parseScreenRect ============================================================
 /** Parse the screen rect entry which tells us the position and size
@@ -629,7 +618,7 @@ static Bool parseScreenRect( char *token, char *buffer,
 // parseImageOffset ===========================================================
 /** Parse the image draw offset */
 //=============================================================================
-static Bool parseImageOffset( char *token, WinInstanceData *instData, 
+Bool parseImageOffset( char *token, WinInstanceData *instData, 
 															char *buffer, void *data )
 {
   char *c;
@@ -644,84 +633,18 @@ static Bool parseImageOffset( char *token, WinInstanceData *instData,
 
 }  // end parseImageOffset
 
-// parseFont ==================================================================
-/** Parse the font field */
-//=============================================================================
-static Bool parseFont( char *token, WinInstanceData *instData, 
-											 char *buffer, void *data )
-{
-	char *c, *ptr;
-	char *seps = " ,\n\r\t";
-	char *stringSeps = ":,\n\r\t\"";
-	char fontName[ 256 ];
-	Int fontSize;
-	Int fontBold;
+// Defined in parseFont_Thunk.cpp (0x00485B50).
+extern Bool parseFont( char *token, WinInstanceData *instData,
+                       char *buffer, void *data );
 
-	// "NAME"
-	c = strtok( buffer, seps );  // label
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the "
-	c = strtok( ptr, stringSeps );  // value
-	strcpy( fontName, c );
-
-	// "SIZE"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanInt( c, fontSize );
-
-	// "BOLD"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanInt( c, fontBold );
-
-	if( TheFontLibrary )
-	{
-		GameFont *font;
-
-		font = TheFontLibrary->getFont( AsciiString(fontName), fontSize, fontBold );
-		if( font )
-			instData->m_font = font;
-
-	}  // end if
-
-	return TRUE;
-
-}  // end parseFont
-
-// parseName =================================================================
-/** Parse the NAME field */
-//=============================================================================
-static Bool parseName( char *token, WinInstanceData *instData,
-											 char *buffer, void *data )
-{
-	char *c, *ptr;
-//	char *seps = " ,\n\r\t";
-	char *stringSeps = "\"";
-
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the first "
-	c = strtok( ptr, stringSeps );  // name value
-	instData->m_decoratedNameString = c;
-
-	// given the name assign a window ID from the
-	assert( TheNameKeyGenerator );
-	if( TheNameKeyGenerator )
-		instData->m_id = (Int)TheNameKeyGenerator->nameToKey( instData->m_decoratedNameString );
-	
-	return TRUE;
-
-}  // end parseName
+// Defined in parseName_Thunk.cpp (0x004866F0).
+extern Bool parseName( char *token, WinInstanceData *instData,
+                       char *buffer, void *data );
 
 // parseStatus ================================================================
 /** Parse the STATUS field */
 //=============================================================================
-static Bool parseStatus( char *token, WinInstanceData *instData, 
+Bool parseStatus( char *token, WinInstanceData *instData, 
 												 char *buffer, void *data )
 {
 
@@ -735,7 +658,7 @@ static Bool parseStatus( char *token, WinInstanceData *instData,
 // parseStyle =================================================================
 /** Parse the STYLE field */
 //=============================================================================
-static Bool parseStyle( char *token, WinInstanceData *instData, 
+Bool parseStyle( char *token, WinInstanceData *instData, 
 												char *buffer, void *data )
 {
 
@@ -779,117 +702,22 @@ Bool parseSystemCallback( char *token, WinInstanceData *instData,
 
 }  // end parseSystemCallback
 
-// parseInputCallback =========================================================
-/** Parse the Input method callback for a window */
-//=============================================================================
-static Bool parseInputCallback( char *token, WinInstanceData *instData,
-																char *buffer, void *data )
-{
-	char *c, *ptr;
-//	char *seps = " ,\n\r\t";
-	char *stringSeps = "\"";
-
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the first "
-	c = strtok( ptr, stringSeps );  // name value
-
-	// save a pointer of the function address
-	DEBUG_ASSERTCRASH( TheNameKeyGenerator && TheFunctionLexicon, ("Invalid singletons") );
-	theInputString = c;
-	NameKeyType key = TheNameKeyGenerator->nameToKey( theInputString );
-	inputFunc = TheFunctionLexicon->gameWinInputFunc( key );
-
-	return TRUE;
-
-}  // end parseInputCallback
-
-// parseTooltipCallback =======================================================
-/** Parse the Tooltip method callback for a window */
-//=============================================================================
-static Bool parseTooltipCallback( char *token, WinInstanceData *instData,
-																  char *buffer, void *data )
-{
-	char *c, *ptr;
-//	char *seps = " ,\n\r\t";
-	char *stringSeps = "\"";
-
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the first "
-	c = strtok( ptr, stringSeps );  // name value
-
-	// save a pointer of the function address
-	DEBUG_ASSERTCRASH( TheNameKeyGenerator && TheFunctionLexicon, ("Invalid singletons") );
-	theTooltipString = c;
-	NameKeyType key = TheNameKeyGenerator->nameToKey( theTooltipString );
-	tooltipFunc = TheFunctionLexicon->gameWinTooltipFunc( key );
-
-	return TRUE;
-
-}  // end parseTooltipCallback
-
-// parseDrawCallback ==========================================================
-/** Parse the Draw method callback for a window */
-//=============================================================================
-static Bool parseDrawCallback( char *token, WinInstanceData *instData,
-															 char *buffer, void *data )
-{
-	char *c, *ptr;
-//	char *seps = " ,\n\r\t";
-	char *stringSeps = "\"";
-
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the first "
-	c = strtok( ptr, stringSeps );  // name value
-
-	// save a pointer of the function address
-	DEBUG_ASSERTCRASH( TheNameKeyGenerator && TheFunctionLexicon, ("Invalid singletons") );
-	theDrawString = c;
-	NameKeyType key = TheNameKeyGenerator->nameToKey( theDrawString );
-	drawFunc = TheFunctionLexicon->gameWinDrawFunc( key );
-
-	return TRUE;
-
-}  // end parseDrawCallback
-
-// parseHeaderTemplate ==========================================================
-/** Parse the Draw method callback for a window */
-//=============================================================================
-static Bool parseHeaderTemplate( char *token, WinInstanceData *instData,
-															 char *buffer, void *data )
-{
-	char *c, *ptr;
-//	char *seps = " ,\n\r\t";
-	char *stringSeps = "\"";
-
-	// scan to the first " mark
-	ptr = buffer;
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the first "
-	c = strtok( ptr, stringSeps );  // name value
-
-	// save a pointer of the function address
-	DEBUG_ASSERTCRASH( TheNameKeyGenerator && TheFunctionLexicon, ("Invalid singletons") );
-	
-	instData->m_headerTemplateName = c;
-	
-	return TRUE;
-
-}  // end parseDrawCallback
+// Defined in parseInputCallback_Thunk.cpp (0x00486900),
+// WindowFieldParsersBfme.cpp (0x004869B0, 0x00485CE0), and
+// parseDrawCallback_Thunk.cpp (0x00486A60).
+extern Bool parseInputCallback( char *token, WinInstanceData *instData,
+                                char *buffer, void *data );
+extern Bool parseTooltipCallback( char *token, WinInstanceData *instData,
+                                  char *buffer, void *data );
+extern Bool parseDrawCallback( char *token, WinInstanceData *instData,
+                               char *buffer, void *data );
+extern Bool parseHeaderTemplate( char *token, WinInstanceData *instData,
+                                 char *buffer, void *data );
 
 // parseListboxData ===========================================================
 /** Parse listbox data entry */
 //=============================================================================
-static Bool parseListboxData( char *token, WinInstanceData *instData,
+Bool parseListboxData( char *token, WinInstanceData *instData,
 															char *buffer, void *data )
 {
 	ListboxData *listData = (ListboxData *)data;
@@ -962,44 +790,14 @@ static Bool parseListboxData( char *token, WinInstanceData *instData,
 
 }  // end parseListboxData
 
-// parseComboBoxData ===========================================================
-/** Parse Combo Box data entry */
-//=============================================================================
-static Bool parseComboBoxData( char *token, WinInstanceData *instData,
-															char *buffer, void *data )
-{
-	ComboBoxData *comboData = (ComboBoxData *)data;
-	char *c;
-	char *seps = " :,\n\r\t";
-
-	c = strtok( buffer, seps );  // label
-	c = strtok( NULL, seps );	// value
-  scanBool( c, comboData->isEditable );
-
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );	// value
-  scanInt( c, comboData->maxChars );
-	
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );	// value
-  scanInt( c, comboData->maxDisplay );
-	
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );	// value
-  scanBool( c, comboData->asciiOnly );
-	
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );	// value
-  scanBool( c, comboData->lettersAndNumbersOnly );
-	
-
-  return TRUE;
-}//parseComboBoxData
+// Defined in parseComboBoxData_Thunk.cpp (0x004849E0).
+extern Bool parseComboBoxData( char *token, WinInstanceData *instData,
+                               char *buffer, void *data );
 
 // parseSliderData ============================================================
 /** Parse slider data entry */
 //=============================================================================
-static Bool parseSliderData( char *token, WinInstanceData *instData,
+Bool parseSliderData( char *token, WinInstanceData *instData,
 														 char *buffer, void *data )
 {
 	SliderData *sliderData = (SliderData *)data;
@@ -1023,7 +821,7 @@ static Bool parseSliderData( char *token, WinInstanceData *instData,
 // parseRadioButtonData =======================================================
 /** Parse radio button data entry */
 //=============================================================================
-static Bool parseRadioButtonData( char *token, WinInstanceData *instData,
+Bool parseRadioButtonData( char *token, WinInstanceData *instData,
 																	char *buffer, void *data )
 {
 	RadioButtonData *radioData = (RadioButtonData *)data;
@@ -1040,43 +838,14 @@ static Bool parseRadioButtonData( char *token, WinInstanceData *instData,
 }  // end parseRadioButtonData
 
 
-// parseTooltipText ===========================================================
-/** Parse the TOOLTIPTEXT field */
-//=============================================================================
-static Bool parseTooltipText( char *token, WinInstanceData *instData, 
-											 char *buffer, void *data )
-{
-	char *ptr = buffer;
-	char *c;
-	char *stringSeps = "\n\r\t\""; 
-
-	// scan to the first " mark
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the "
-	if(strlen( ptr ) == 1 )
-		return TRUE;
-	c = strtok( ptr, stringSeps );  // value
-	if( strlen( c ) >= MAX_TEXT_LABEL )
-	{
-		
-		DEBUG_LOG(( "TextTooltip label '%s' is too long, max is '%d'\n", c, MAX_TEXT_LABEL ));
-		assert( 0 );
-		return FALSE;
-
-	}  // end if
-	instData->m_tooltipString.set(c);
-	instData->setTooltipText(TheGameText->fetch(c));
-	
-
-  return TRUE;
-
-}  // end parseTooltipText
+// Defined in WindowFieldParsersBfme.cpp (0x00485D60).
+extern Bool parseTooltipText( char *token, WinInstanceData *instData,
+                              char *buffer, void *data );
 
 // parseTooltipDelay =======================================================
 /** Parse the tooltip delay */
 //=============================================================================
-static Bool parseTooltipDelay( char *token, WinInstanceData *instData,
+Bool parseTooltipDelay( char *token, WinInstanceData *instData,
 																	char *buffer, void *data )
 {
 	//RadioButtonData *radioData = (RadioButtonData *)data;
@@ -1092,41 +861,15 @@ static Bool parseTooltipDelay( char *token, WinInstanceData *instData,
 }  // end parseTooltipDelay
 
 
-// parseText ==================================================================
-/** Parse the TEXT field */
-//=============================================================================
-static Bool parseText( char *token, WinInstanceData *instData, 
-											 char *buffer, void *data )
-{
-	char *ptr = buffer;
-	char *c;
-	char *stringSeps = "\n\r\t\""; 
-
-	// scan to the first " mark
-	while( *ptr != '"' )
-		ptr++;
-	ptr++;  // skip the "
-	c = strtok( ptr, stringSeps );  // value
-	if( strlen( c ) >= MAX_TEXT_LABEL )
-	{
-		
-		DEBUG_LOG(( "Text label '%s' is too long, max is '%d'\n", c, MAX_TEXT_LABEL ));
-		assert( 0 );
-		return FALSE;
-
-	}  // end if
-	instData->m_textLabelString = c;
-	
-
-  return TRUE;
-
-}  // end parseText
+// Defined in WindowFieldParsersBfme.cpp (0x00485E30).
+extern Bool parseText( char *token, WinInstanceData *instData,
+                       char *buffer, void *data );
 
 // parseTextColor =============================================================
 /** Parse text color entries for enabled, disabled, and hilite with
 	* drop shadow colors */
 //=============================================================================
-static Bool parseTextColor( char *token, WinInstanceData *instData,
+Bool parseTextColor( char *token, WinInstanceData *instData,
 														char *buffer, void *data )
 {
 	char *c;
@@ -1192,7 +935,7 @@ static Bool parseTextColor( char *token, WinInstanceData *instData,
 // parseStaticTextData ========================================================
 /** Parse static text data entry */
 //=============================================================================
-static Bool parseStaticTextData( char *token, WinInstanceData *instData,
+Bool parseStaticTextData( char *token, WinInstanceData *instData,
 																 char *buffer, void *data )
 {
 	TextData *textData = (TextData *)data;
@@ -1208,49 +951,14 @@ static Bool parseStaticTextData( char *token, WinInstanceData *instData,
 
 }  // end parseStaticTextDAta
 
-// parseTextEntryData =========================================================
-/** Parse text entry data entry */
-//=============================================================================
-static Bool parseTextEntryData( char *token, WinInstanceData *instData,
-																char *buffer, void *data )
-{
-	EntryData *entryData = (EntryData *)data;
-	char *c;
-	char *seps       = " :,\n\r\t";
-
-	// "MAXLEN"
-	c = strtok( buffer, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanShort( c, entryData->maxTextLen );
-
-	// "SECRETTEXT"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanBool( c, entryData->secretText );
-
-	// "NUMERICALONLY"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanBool( c, entryData->numericalOnly );
-
-	// "ALPHANUMERICALONLY"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanBool( c, entryData->alphaNumericalOnly );
-
-	// "ASCIIONLY"
-	c = strtok( NULL, seps );  // label
-	c = strtok( NULL, seps );  // value
-	scanBool( c, entryData->aSCIIOnly );
-
-	return TRUE;
-
-}  // end parseStaticTextDAta
+// Defined in parseTextEntryData_Thunk.cpp (0x00484C80).
+extern Bool parseTextEntryData( char *token, WinInstanceData *instData,
+                                char *buffer, void *data );
 
 // parseTabControlData =========================================================
 /** Parse tab control data entry */
 //=============================================================================
-static Bool parseTabControlData( char *token, WinInstanceData *instData,
+Bool parseTabControlData( char *token, WinInstanceData *instData,
 																char *buffer, void *data )
 {
 	TabControlData *tabControlData = (TabControlData *)data;
@@ -1675,13 +1383,19 @@ static GameWindow *createWindow( char *type,
 }  // end createWindow
 #endif
 
-// lookup table for parsing functions
-static GameWindowParse gameWindowFieldList[] = 
+// Retail 0x00886850 / 0x008867A0 (parseInputCallback_Thunk.cpp): window-field
+// parsers registered in gameWindowFieldList at VA 0x012B5AB0 (48 entries, 384 B).
+extern Bool Rva00486850( char *token, WinInstanceData *instData, char *buffer, void *data );
+extern Bool Rva004867A0( char *token, WinInstanceData *instData, char *buffer, void *data );
+
+// lookup table for parsing functions (external: GameWindowManagerScriptParseWindow.cpp)
+GameWindowParse gameWindowFieldList[] = 
 {
 	{ "NAME", parseName },
 	{ "STATUS", parseStatus },
 	{ "STYLE", parseStyle },
-	{ "SYSTEMCALLBACK", parseSystemCallback },
+	{ "SYSTEMCALLBACK", Rva00486850 },
+	{ "WINCLASS", Rva004867A0 },
 	{ "INPUTCALLBACK", parseInputCallback },
 	{ "TOOLTIPCALLBACK", parseTooltipCallback },
 	{ "DRAWCALLBACK", parseDrawCallback },
