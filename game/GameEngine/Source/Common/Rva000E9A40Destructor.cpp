@@ -34,6 +34,10 @@ class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ(void) { }
+	// Retail's table 0x01073744 has three pure-call slots after the destructor.
+	virtual void LoadPostProcess() = 0;
+	virtual const char *GetSnapshotName() = 0;
+	virtual void DoXfer(class Xfer &xfer) = 0;
 };
 
 extern "C" void __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);

@@ -102,13 +102,16 @@ public:
 
 // Retail WorkOrder's installed BFME snapshot table at 0x01096964 is
 // destructor/post-load/name/transfer; this TU stores that existing vptr and emits no table.
-extern int Gen01096964;
+extern "C" char __identifier("??_7WorkOrder@@6B@")[];	// 0x01096964, WorkOrder.cpp
+
+// The inline constructor of this view has no retail body of its own.
+#define WorkOrder WorkOrder_LocalView
 
 class WorkOrder
 {
 public:
 	WorkOrder()
-		: m_vptr((void *)&Gen01096964), m_thing(0), m_factoryID(0), m_next(0),
+		: m_vptr((void *)__identifier("??_7WorkOrder@@6B@")), m_thing(0), m_factoryID(0), m_next(0),
 		  m_numCompleted(0), m_numRequired(1), m_isResourceGatherer(false)
 	{
 	}

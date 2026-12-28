@@ -136,13 +136,11 @@ extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationY( D3DXMATRIX *out, float ang
 extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationAxis( D3DXMATRIX *out, const Vector3 *axis, float angle );
 
 extern "C" char __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")[];
+#undef protected	// render_state_changed's linker name carries its access
 class DX8Wrapper
 {
 protected:
-protected:
 	static unsigned render_state_changed;
-public:
-private:
 
 public:
 	// Get_Transform(D3DTS_VIEW, m) of dx8wrapper.h, with the identity built by value.

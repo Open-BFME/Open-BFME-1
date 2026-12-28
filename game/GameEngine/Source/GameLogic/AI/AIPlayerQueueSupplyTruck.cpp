@@ -84,6 +84,9 @@ class DLINK_ITERATOR
 class Team;
 class Player;
 class BuildListInfo;
+// The inline constructor of this view has no retail body of its own (0x001611A0 is WorkOrder.cpp's).
+#define WorkOrder WorkOrder_LocalView
+
 class WorkOrder;
 enum Relationship
 {
@@ -566,8 +569,8 @@ extern PartitionManager *ThePartitionManager;
 
 class Xfer;
 
-// WorkOrder's vtable, under the name the ledger records for 0x01096964.
-extern int Gen01096964;
+// WorkOrder's vtable; this TU emits none of its own.
+extern "C" char __identifier("??_7WorkOrder@@6B@")[];	// 0x01096964, WorkOrder.cpp
 class WorkOrder
 {
   public:
@@ -586,7 +589,7 @@ class WorkOrder
     WorkOrder *m_next;
     int m_numCompleted, m_numRequired;
     bool m_required, m_isResourceGatherer;
-    WorkOrder() : m_vptr((void *)&Gen01096964), m_thing(0), m_factoryID(0), m_next(0), m_numCompleted(0), m_numRequired(1)
+    WorkOrder() : m_vptr((void *)__identifier("??_7WorkOrder@@6B@")), m_thing(0), m_factoryID(0), m_next(0), m_numCompleted(0), m_numRequired(1)
     {
         m_isResourceGatherer = false;
     }

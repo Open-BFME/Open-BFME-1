@@ -81,7 +81,6 @@ BFME_LITERAL_NAME_GETTER( Rva0015F0E0Named, "AIGuardRetaliateAttackAggressorStat
 BFME_LITERAL_NAME_GETTER( Rva0015F740Named, "AIHarvestMachine" )
 BFME_LITERAL_NAME_GETTER( Rva0015FD50Named, "AIHarvestApproachSiteState" )
 BFME_LITERAL_NAME_GETTER( Rva0015FE10Named, "AIHarvestPrepareSiteState" )
-BFME_LITERAL_NAME_GETTER( Rva001611E0Named, "WorkOrder" )
 BFME_LITERAL_NAME_GETTER( Rva00168700Named, "AISkirmishPlayer" )
 BFME_LITERAL_NAME_GETTER( Rva0016AB10Named, "AttackStateMachine" )
 BFME_LITERAL_NAME_GETTER( Rva0016AB60Named, "AttackMeleeStateMachine" )

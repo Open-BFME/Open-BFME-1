@@ -123,7 +123,12 @@ private:	\
 		inline ~DLINK_##LISTNAME() { }	\
 	};	\
 	DLINK_##LISTNAME m_dlink_##LISTNAME;
+// Declare WorkOrder's constructor only: retail's body is 0x001611A0 (WorkOrder.cpp). Zero Hour's
+// inline one goes to an overload nobody calls; __LINE__ keeps it apart from the declaration
+// that the pool glue's ~WorkOrder() picks up.
+#define WorkOrder() WorkOrder(); WorkOrder(char (&)[__LINE__])
 #include "GameLogic/AIPlayer.h"
+#undef WorkOrder
 #pragma pop_macro("MAKE_DLINK")
 #include "GameLogic/SidesList.h"
 #include "GameLogic/AI.h"

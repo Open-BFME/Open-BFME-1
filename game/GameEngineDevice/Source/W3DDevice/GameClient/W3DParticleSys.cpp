@@ -60,28 +60,10 @@
 
 
 #include "Common/QuickTrig.h"
-// ??0W3DParticleSystemManager@@ present-unmatched
-W3DParticleSystemManager::W3DParticleSystemManager()
-{
-	m_pointGroup = NULL;
-	m_streakLine = NULL;
-	m_posBuffer = NULL;
-	m_RGBABuffer = NULL;
-	m_sizeBuffer = NULL;
-	m_angleBuffer = NULL;
-	m_readyToRender = false;
-
-	m_onScreenParticleCount = 0;
-
-	m_pointGroup = NEW PointGroupClass();
-	//m_streakLine = NULL;
-	m_streakLine = NEW StreakLineClass();
-	
-	m_posBuffer = NEW_REF( ShareBufferClass<Vector3>, (MAX_POINTS_PER_GROUP, "W3DParticleSystemManager::m_posBuffer") );
-	m_RGBABuffer = NEW_REF( ShareBufferClass<Vector4>, (MAX_POINTS_PER_GROUP, "W3DParticleSystemManager::m_RGBABuffer") );
-	m_sizeBuffer = NEW_REF( ShareBufferClass<float>, (MAX_POINTS_PER_GROUP, "W3DParticleSystemManager::m_sizeBuffer") );
-	m_angleBuffer = NEW_REF( ShareBufferClass<uint8>, (MAX_POINTS_PER_GROUP, "W3DParticleSystemManager::m_angleBuffer") );
-}
+// The constructor is defined in W3DDisplay_ctor.cpp (retail 0x006FA630). Zero Hour's body
+// also emitted these two buffer constructors, 0x005F3D60 among them; ask for them here.
+template ShareBufferClass<Vector3>::ShareBufferClass(int count, const char *msg, int flags);
+template ShareBufferClass<Vector4>::ShareBufferClass(int count, const char *msg, int flags);
 
 // ??1W3DParticleSystemManager@@ present-unmatched
 W3DParticleSystemManager::~W3DParticleSystemManager()

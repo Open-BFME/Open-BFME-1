@@ -5481,6 +5481,8 @@ struct Rva005A00B0AudioClientVtable
 namespace _STL
 {
 template <> void list<Drawable *, allocator<Drawable *> >::push_back(Drawable *const &);
+template <> list<Drawable *, allocator<Drawable *> >::list(const allocator<Drawable *> &);
+template <> _List_base<Drawable *, allocator<Drawable *> >::~_List_base();
 }
 
 // The matched CaveContain::changeTeamOnAllConnectedCaves caller invokes Object::defect for each connected cave.

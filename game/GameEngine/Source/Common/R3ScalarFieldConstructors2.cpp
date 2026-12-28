@@ -34,7 +34,6 @@
 // 0x01083E78 is retail's Squad vftable, spelled by its exact decorated name:
 // a vftable is compiler-emitted, so C++ cannot spell it otherwise.
 extern "C" char *__identifier("??_7Squad@@6B@");
-extern int Gen01096964;
 extern int Gen010A31A0;
 extern int Gen010C74D4;
 extern "C" int __identifier("?g_ScriptNodeVftable@@3PAPAXA")[];
@@ -106,25 +105,6 @@ Rva000D1930::Rva000D1930()
 	}
 
 BFME_ADDR_THEN_OUT_OF_ORDER_ZEROS( Rva002BBBB0, Gen010C74D4 )
-
-class Rva001611A0
-{
-public:
-	Rva001611A0();
-	int *m_vtable;
-	int m_04, m_08, m_0C, m_10, m_14;
-	char m_18, m_19;
-};
-Rva001611A0::Rva001611A0()
-{
-	m_vtable = &Gen01096964;
-	m_04 = 0;
-	m_08 = 0;
-	m_0C = 0;
-	m_10 = 0;
-	m_14 = 1;
-	m_19 = 0;
-}
 
 class Rva001C2E50
 {

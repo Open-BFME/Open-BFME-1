@@ -53,8 +53,9 @@
 #define getName(arg) BFME_GETNAME_##arg
 #define BFME_GETNAME_ getName()
 #define BFME_GETNAME_void getName(void); UnicodeString getName_LocalView(void)
-// Declare the destructor: retail's body is 0x006858A0 (LANGameInfoBodies.cpp).
-#define LANGameSlot() ~LANGameSlot(); LANGameSlot()
+// Declare the destructor and the copy constructor: retail's bodies are 0x006858A0
+// (LANGameInfoBodies.cpp) and 0x00686D50 (LANGameSlot_copy.cpp).
+#define LANGameSlot() ~LANGameSlot(); LANGameSlot(const LANGameSlot &that); LANGameSlot()
 #include "GameNetwork/LANGameInfo.h"
 #undef LANGameSlot
 #undef getName

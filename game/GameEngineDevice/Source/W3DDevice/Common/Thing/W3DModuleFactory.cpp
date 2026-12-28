@@ -91,6 +91,13 @@ public: \
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
 #include "W3DDevice/GameClient/Module/W3DLaserDraw.h"
 #include "W3DDevice/GameClient/Module/W3DOverlordTankDraw.h"
+// BFME's W3DTruckDrawModuleData is 0x1C4 bytes (the factory at 0x006BF4F0 allocates that);
+// Zero Hour's is 0xD0. Only the size matters here: this unit never names a member.
+// Included ahead of W3DOverlordTruckDraw.h, which includes it too.
+#define m_powerslideRotationAddition m_powerslideRotationAddition; char m_bfmeTail[0x1C4 - 0xD0]
+#include "W3DDevice/GameClient/Module/W3DTruckDraw.h"
+#undef m_powerslideRotationAddition
+typedef char W3DTruckDrawModuleDataSize[sizeof(W3DTruckDrawModuleData) == 0x1C4 ? 1 : -1];
 #include "W3DDevice/GameClient/Module/W3DOverlordTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DOverlordAircraftDraw.h"
 #include "W3DDevice/GameClient/Module/W3DPoliceCarDraw.h"
@@ -99,7 +106,6 @@ public: \
 #include "W3DDevice/GameClient/Module/W3DSupplyDraw.h"
 #include "W3DDevice/GameClient/Module/W3DScienceModelDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTankDraw.h"
-#include "W3DDevice/GameClient/Module/W3DTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTankTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTracerDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTreeDraw.h"

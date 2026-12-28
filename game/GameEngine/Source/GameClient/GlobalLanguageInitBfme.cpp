@@ -2,7 +2,8 @@
 // stlport
 // BFME GlobalLanguage::init, 978 bytes at RVA 00439560.
 // Identity, paired-string list and File ABI: identity_evidence/00439560-font-init.md.
-// The address-qualified view preserves BFME layout without changing ZH headers.
+// This GlobalLanguage states BFME's layout only: the font list at +0x134. It is never
+// constructed here, so no vtable is emitted (GlobalLanguageConstructor.cpp owns it).
 #define _STLP_USE_STATIC_LIB 1
 #define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
@@ -35,12 +36,12 @@ virtual void slot9();
 virtual void slot10();
 virtual int sizeAt11();virtual void slot12();virtual char *readEntireAndCloseAt13();};
 struct Rva00439560FontEntry {AsciiString sourcePath;AsciiString extractedPath;};
-class Rva00439560GlobalLanguage {public: void init();char opaque00[0x134];std::list<Rva00439560FontEntry> localFonts;};
+class GlobalLanguage {public: virtual void init();char opaque04[0x130];std::list<Rva00439560FontEntry> localFonts;};
 typedef char Rva00439560IniSize[sizeof(INI)==0x848 ? 1 : -1];
 typedef char Rva00439560FontEntrySize[sizeof(Rva00439560FontEntry)==8 ? 1 : -1];
 
-// ?init@Rva00439560GlobalLanguage@@QAEXXZ
-void Rva00439560GlobalLanguage::init()
+// ?init@GlobalLanguage@@UAEXXZ
+void GlobalLanguage::init()
 {
 	INI ini;
 	AsciiString fname;

@@ -70,6 +70,11 @@ class Drawable;
 // units that hold their rows, and the copy this unit would emit differs.
 namespace _STL
 {
+// Retail's Drawable lists have 12-byte nodes too (constructor 0x000FD720).
+template <> struct _List_node<Drawable *> : public _List_node_base {
+	Drawable *_M_data;
+	__TRIVIAL_STUFF(_List_node)
+};
 template <> void list<Drawable *, allocator<Drawable *> >::push_back(Drawable *const &);
 template <> list<Drawable *, allocator<Drawable *> >::iterator
 list<Drawable *, allocator<Drawable *> >::insert(iterator, Drawable *const &);

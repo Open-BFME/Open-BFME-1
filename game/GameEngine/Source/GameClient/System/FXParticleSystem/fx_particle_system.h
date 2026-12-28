@@ -23,11 +23,15 @@ class TrackingPtr {
 };
 
 // The base vptr every 7-byte ModuleInfo destructor restores is retail
-// 0x01073744, ??_7BfmeBaseVUQ@@6B@ (symbols.csv).
+// 0x01073744, ??_7BfmeBaseVUQ@@6B@ (symbols.csv): Snapshot's table, a destructor
+// and three pure-call slots.
 class BfmeBaseVUQ
 {
 public:
     virtual ~BfmeBaseVUQ() {}
+    virtual void LoadPostProcess() = 0;
+    virtual const char *GetSnapshotName() = 0;
+    virtual void DoXfer(Xfer &xfer) = 0;
 };
 
 namespace FXParticleSystem {

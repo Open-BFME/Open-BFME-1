@@ -218,25 +218,6 @@ private:
 	char m_bfmeItem2;				// +0x54
 };
 
-class Gen_00161080
-{
-public:
-	void bfmeSeed(BfmeSeedTarget *target);
-
-private:
-	char m_bfmePad0[0x4];
-	char m_bfmeItem0;				// +0x04
-	char m_bfmePad1[0x3];
-	char m_bfmeItem1;				// +0x08
-	char m_bfmePad2[0x7];
-	char m_bfmeItem2;				// +0x10
-	char m_bfmePad3[0x3];
-	char m_bfmeItem3;				// +0x14
-	char m_bfmePad4[0x3];
-	char m_bfmeItem4;				// +0x18
-	char m_bfmeItem5;				// +0x19
-};
-
 class Gen_002DFE90
 {
 public:
@@ -476,26 +457,6 @@ void Gen_0018A070::bfmeSeed(BfmeSeedTarget *target)
 
 		if (pair.m_bfmeSecond >= 2)
 			target->bfmeTakeAt24(&m_bfmeItem2, 4);
-	}
-}
-
-// ?bfmeSeed@Gen_00161080@@QAEXPAVBfmeSeedTarget@@@Z		119 bytes
-void Gen_00161080::bfmeSeed(BfmeSeedTarget *target)
-{
-	if ( !target->bfmeSkip() )
-	{
-		BfmeSeedPair pair;
-
-		pair.m_bfmeFirst = 1;
-		pair.m_bfmeSecond = 1;
-
-		target->bfmeSeed(&pair);
-		bfmeHandOver_000353C8(target, &m_bfmeItem0);
-		(void)&Rva0010C3C0((MidVirtualSlot90Receiver *)target, &m_bfmeItem1);
-		target->bfmeTakeAt78(&m_bfmeItem2);
-		target->bfmeTakeAt78(&m_bfmeItem3);
-		target->bfmeTakeAt8C(&m_bfmeItem4);
-		target->bfmeTakeAt8C(&m_bfmeItem5);
 	}
 }
 
