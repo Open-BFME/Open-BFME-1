@@ -275,6 +275,8 @@ private:
 
 extern "C" void *__identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
 extern "C" void *__identifier("??_7PartitionFilter@@6B@")[];
+// Recorded name of 0x010CFFF0; its slot 1 is 0x001DD1F0.
+extern "C" void *__identifier("??_7Rva002ED5C0VptrZeroObject@@6B@")[];
 
 class PartitionFilter
 {
@@ -310,7 +312,7 @@ public:
 		int source)
 	{
 		m_next = 0;
-		m_vptr = 0x010cfff0;
+		m_vptr = (UnsignedInt)__identifier("??_7Rva002ED5C0VptrZeroObject@@6B@");
 		m_player = player;
 		m_match = match;
 		m_source = source;

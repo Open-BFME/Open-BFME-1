@@ -93019,3 +93019,13 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?Allow@Rva00410750VptrZeroBlockObject@@UBE_NABVObject@@@Z,0x00031CAA,slot 1 of the filter's retail vtable holds this ILT (route=0x001DCD30); the class name is a stand-in
 ?Allow@Rva001FC280VptrZeroBlockObject@@UBE_NABVObject@@@Z,0x0000CDFB,slot 1 of the filter's retail vtable holds this ILT (route=0x001DD870); the class name is a stand-in
 ?Allow@Rva00260180SelfFilter@@UBE_NABVObject@@@Z,0x00045F02,slot 1 of the filter's retail vtable holds this ILT (route=0x001DD250); the class name is a stand-in
+?Allow@Rva00149F20VptrZeroObject@@UBE_NABVObject@@@Z,0x00034752,slot 1 of retail filter table 0x010956E4 holds this ILT (route=0x001DCEA0); the class name is a stand-in
+?Allow@Rva0016D590VptrZeroObject@@UBE_NABVObject@@@Z,0x000455A7,slot 1 of retail filter table 0x01097744 holds this ILT (route=0x0016D5F0); the class name is a stand-in
+?AllowPlayer@Rva0016D590VptrZeroObject@@UBEIXZ,0x000437BB,slot 2 of retail filter table 0x01097744 holds this ILT (route=0x0016D5C0); the class name is a stand-in
+?Allow@Rva001F6FC0VptrZeroObject@@UBE_NABVObject@@@Z,0x00004C50,slot 1 of retail filter table 0x010A3118 holds this ILT (route=0x001F6FF0); the class name is a stand-in
+?Allow@Rva00297440VptrZeroObject@@UBE_NABVObject@@@Z,0x000355B7,slot 1 of retail filter table 0x010BFAB8 holds this ILT (route=0x001DCA60); the class name is a stand-in
+?Allow@Rva002ED5C0VptrZeroObject@@UBE_NABVObject@@@Z,0x0001923B,slot 1 of retail filter table 0x010CFFF0 holds this ILT (route=0x001DD1F0); the class name is a stand-in
+?Allow@Rva0015B940VptrZeroObject@@UBE_NABVObject@@@Z,0x0004B3F8,slot 1 of retail filter table 0x01095FCC holds this ILT (route=0x0015B980); the class name is a stand-in
+?Allow@Rva00160BB0VptrZeroObject@@UBE_NABVObject@@@Z,0x00027273,slot 1 of retail filter table 0x0109685C holds this ILT (route=0x001DCC20); the class name is a stand-in
+?Allow@Rva0016AA20VptrZeroObject@@UBE_NABVObject@@@Z,0x0003D569,slot 1 of retail filter table 0x01097154 holds this ILT (route=0x001DCF50); the class name is a stand-in
+?Allow@Rva00264A70VptrZeroObject@@UBE_NABVObject@@@Z,0x00005AFB,slot 1 of retail filter table 0x010B6B64 holds this ILT (route=0x00264B80); the class name is a stand-in
