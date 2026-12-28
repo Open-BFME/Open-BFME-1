@@ -153,3 +153,8 @@ Rva00434810SubtitleEntry::Rva00434810SubtitleEntry(GameFont *font,
 		++m_displayStringCount;
 	}
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x01084C10: wide string of one newline
+extern const WideChar g_Va01084C10[2];
+extern "C" unsigned int __identifier("?g_Va01084C10@@3QBGB") = 0xA;

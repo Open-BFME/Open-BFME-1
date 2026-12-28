@@ -11,7 +11,7 @@ template<> inline bool StringBase<char>::isEmpty() const
 #include "../../GameLogic/ScriptEngine/game_logic_dispatch.h"
 #include "../../../Include/Common/Enums/Relationship.h"
 enum PlayerType { PLAYER_HUMAN = 0 };
-class StaticNameKey { public: NameKeyType key() const; };
+class StaticNameKey { public: NameKeyType key() const; private: mutable NameKeyType m_key; const char *m_name; };
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 // Retail's defining decoration for 0x012A7918 is
@@ -203,3 +203,11 @@ void PlayerList::newGame()
         p->setDefaultTeam();
     }
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012A7978: StaticNameKey: key 0 and its name, same shape as CameraYawAngleKey
+extern "C" void * __identifier("?TheKey_multiplayerIsLocal@@3VStaticNameKey@@A")[2] =
+{
+	0,
+	(void *)"multiplayerIsLocal"
+};

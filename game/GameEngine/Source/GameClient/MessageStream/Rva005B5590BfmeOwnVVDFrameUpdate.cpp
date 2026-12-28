@@ -307,7 +307,8 @@ extern Display *TheDisplay;
 extern MessageStream *TheMessageStream;
 extern "C" BfmeHostESM *__identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A");
 #define g_bfmeStateDF __identifier("?g_rva012F7048LivingWorld@@3PAVRva006092D0State@@A")
-extern int (*g_bfmeNowVNH)();
+extern "C" int (*__identifier("_imp__timeGetTime@0"))();
+#define g_bfmeNowVNH __identifier("_imp__timeGetTime@0")
 
 static bool scrollDir[4];
 

@@ -314,3 +314,7 @@ void BfmeTracker4310::rva00896710(void)
 		((Rva008A1940Queue *)g_bfmeHolderBU)->flush();
 	}
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x01337854: callback pointer in zero-initialised data
+extern "C" unsigned int __identifier("?g_Va01337854@@3P6AXPAD0@ZA") = 0;

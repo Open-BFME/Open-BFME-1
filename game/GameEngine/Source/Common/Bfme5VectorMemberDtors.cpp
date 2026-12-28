@@ -37,8 +37,9 @@ inline void bfmeRelease(void *block, unsigned int bytes)
 		bfmeDeallocate(block, bytes);
 }
 
-extern void * (__cdecl *bfmeMemCopy)(void *destination, const void *source,
+extern "C" void * (__cdecl *_imp__memmove)(void *destination, const void *source,
 	unsigned int bytes);
+#define bfmeMemCopy _imp__memmove
 
 inline int *bfmeCtorCopyRange(int *destination, const int *first,
 	const int *last)

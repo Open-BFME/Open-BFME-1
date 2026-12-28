@@ -54,7 +54,7 @@ public:
     }
 };
 
-extern "C" int (__cdecl *__imp__tolower)(int character);
+extern "C" int (__cdecl *_imp__tolower)(int character);
 
 // ?SearchStringMatches@@YA_NVBFMERetailAsciiString@@0@Z
 Bool SearchStringMatches(BFMERetailAsciiString str, BFMERetailAsciiString searchString)
@@ -71,7 +71,7 @@ Bool SearchStringMatches(BFMERetailAsciiString str, BFMERetailAsciiString search
 
     const char *c1 = str.str();
     const char *c2 = searchString.str();
-    int (__cdecl *toLower)(int) = __imp__tolower;
+    int (__cdecl *toLower)(int) = _imp__tolower;
 
     while ((toLower(*c1) == toLower(*c2)) || (*c2 == '?') || (*c2 == '*')) {
         if ((toLower(*c1) == toLower(*c2)) || (*c2 == '?')) {

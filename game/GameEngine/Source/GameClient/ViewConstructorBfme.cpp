@@ -65,7 +65,9 @@ private:
 	Real m_bfmea8;
 	UnsignedInt m_bfmeac;
 	UnsignedInt m_bfmeb0;
+protected:
 	static UnsignedInt m_idNext;
+private:
 };
 
 // The base vftable at VA 0x010F6940 is the pinned View table
@@ -132,3 +134,7 @@ View::View()
 	m_bfmeac = 0;
 	m_bfmeb0 = 0;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012B5778: next view id, starts at 1
+extern "C" unsigned int __identifier("?m_idNext@View@@1IA") = 0x1;

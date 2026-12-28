@@ -1,9 +1,10 @@
 // Three more: the PickAndPlayInfo constructor (position seeded from three globals), a two-level
 // comparator, and an angle from an inline arctangent.
 
-extern int g_bfmeFirstEG;					// retail 0x012B87AC
-extern int g_bfmeSecondEG;					// retail 0x012B87B0
-extern int g_bfmeThirdEG;					// retail 0x012B87B4
+extern "C" int __identifier("?g_va012B87AC@@3VCoord3D@@A")[3];	// retail 0x012B87AC
+#define g_bfmeFirstEG __identifier("?g_va012B87AC@@3VCoord3D@@A")[0]
+#define g_bfmeSecondEG __identifier("?g_va012B87AC@@3VCoord3D@@A")[1]
+#define g_bfmeThirdEG __identifier("?g_va012B87AC@@3VCoord3D@@A")[2]
 
 // Retail ILT 0x0000F164 (pinned ??0PickAndPlayInfo) lands here; the layout is
 // ZH CommandXlat.h PickAndPlayInfo (m_air, m_drawTarget, m_weaponSlot,

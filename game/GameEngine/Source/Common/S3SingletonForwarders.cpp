@@ -53,6 +53,7 @@ extern Gen_009372E0Target TheBfmeObject_009372E0;		// 0x1346e74
 class Gen_00C6FC80Target
 {
 public:
+	unsigned int m_storage[4];
 	void bfmeForward(void);					// retail 0x0003CD49
 };
 
@@ -60,6 +61,7 @@ extern Gen_00C6FC80Target TheBfmeObject_00C6FC80;		// 0x12ed570
 class Gen_00C6FC90Target
 {
 public:
+	unsigned int m_storage[4];
 	void bfmeForward(void);					// retail 0x0003F76A
 };
 
@@ -67,6 +69,7 @@ extern Gen_00C6FC90Target TheBfmeObject_00C6FC90;		// 0x12ed55c
 class Gen_00C6FCA0Target
 {
 public:
+	unsigned int m_storage[4];
 	void bfmeForward(void);					// retail 0x0003F76A
 };
 
@@ -74,6 +77,7 @@ extern Gen_00C6FCA0Target TheBfmeObject_00C6FCA0;		// 0x12ed548
 class Gen_00C6FCB0Target
 {
 public:
+	unsigned int m_storage[4];
 	void bfmeForward(void);					// retail 0x0003FC29
 };
 
@@ -1470,3 +1474,37 @@ void bfmeForward_00C71580(void)
 {
 	TheBfmeObject_00C71580.bfmeForward();
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012ED570: zero-initialised object; the next recorded global starts 16 bytes later
+extern "C" unsigned int __identifier("?TheBfmeObject_00C6FC80@@3VGen_00C6FC80Target@@A")[4] =
+{
+	0x0,
+	0x0,
+	0x0,
+	0x0
+};
+// retail 0x012ED55C: zero-initialised object; the next recorded global starts 16 bytes later
+extern "C" unsigned int __identifier("?TheBfmeObject_00C6FC90@@3VGen_00C6FC90Target@@A")[4] =
+{
+	0x0,
+	0x0,
+	0x0,
+	0x0
+};
+// retail 0x012ED548: zero-initialised object; the next recorded global starts 16 bytes later
+extern "C" unsigned int __identifier("?TheBfmeObject_00C6FCA0@@3VGen_00C6FCA0Target@@A")[4] =
+{
+	0x0,
+	0x0,
+	0x0,
+	0x0
+};
+// retail 0x012ED534: zero-initialised object; the next recorded global starts 16 bytes later
+extern "C" unsigned int __identifier("?TheBfmeObject_00C6FCB0@@3VGen_00C6FCB0Target@@A")[4] =
+{
+	0x0,
+	0x0,
+	0x0,
+	0x0
+};

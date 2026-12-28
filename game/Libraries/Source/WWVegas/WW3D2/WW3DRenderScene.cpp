@@ -338,3 +338,6 @@ bool WW3D::Render(SceneClass *scene, CameraClass *cam,
 
 
 
+
+// retail 0x01340C40: Vector3 in zero-initialised data
+Vector3 DX8Wrapper::Ambient_Color;

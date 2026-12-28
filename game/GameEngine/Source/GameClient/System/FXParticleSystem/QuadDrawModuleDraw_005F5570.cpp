@@ -135,18 +135,20 @@ extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationX( D3DXMATRIX *out, float ang
 extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationY( D3DXMATRIX *out, float angle );
 extern "C" D3DXMATRIX *__stdcall D3DXMatrixRotationAxis( D3DXMATRIX *out, const Vector3 *axis, float angle );
 
+extern "C" char __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")[];
 class DX8Wrapper
 {
 protected:
+protected:
 	static unsigned render_state_changed;
+public:
 private:
-	static Matrix4 render_state_view;
 
 public:
 	// Get_Transform(D3DTS_VIEW, m) of dx8wrapper.h, with the identity built by value.
 	static __forceinline void getViewTransform( Matrix4 &m )
 	{
-		const Matrix4 &view = render_state_view;
+		const Matrix4 &view = *(const Matrix4 *)&__identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")[524];
 		if (render_state_changed & 0x80000)
 			m = Matrix4( Vector4( 1, 0, 0, 0 ), Vector4( 0, 1, 0, 0 ), Vector4( 0, 0, 1, 0 ), Vector4( 0, 0, 0, 1 ) );
 		else

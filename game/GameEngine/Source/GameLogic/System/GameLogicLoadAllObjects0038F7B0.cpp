@@ -1647,3 +1647,7 @@ void GameLogic::startNewGame(Bool loadingSaveGame)
     BfmeSavedClientFrame=0; Rva009EBC00(0);
     if((*(void**)&Watchdog0040F780)) D00030071((*(void**)&Watchdog0040F780));
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012F7090: game info pointer in zero-initialised data
+extern "C" unsigned int __identifier("?g_Va012F7090@@3PAXA") = 0;

@@ -1451,3 +1451,44 @@ static void TestWaterUpdate(void)
 }
 
 // Retail bodies of the names above, matched under another name.
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("?bfmeGo1035G@BfmeG1035@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?bfmeMakeGP@BfmeHostGP@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva0090E8C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo937B@BfmeThing937B@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva0044F360Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?Rva0090C5F0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0090C600Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo911E@BfmeThing911E@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0090e8e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?ready@Rva009EB940Receiver@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?method@Rva009EB8A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo1024E@BfmeE1024@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0044f300@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?bytes@Rva0090C5C0TextureBytes@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0090C610@@QAEXI@Z")() throw(...);
+extern "C" void __identifier("?value@Rva0090E8D0True@@QBE_NXZ")() throw(...);
+// retail 0x0113A6F8: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern const void *g_Va0113A6F8[17];
+extern "C" void * __identifier("?g_Va0113A6F8@@3PAPBXA")[17] =
+{
+	(void *)__identifier("?bfmeGo1035G@BfmeG1035@@QAEPADXZ"),
+	(void *)__identifier("?bfmeMakeGP@BfmeHostGP@@QAEXXZ"),
+	(void *)__identifier("?Rva0090E8C0Noop@@YAXXZ"),
+	(void *)__identifier("?bfmeGo937B@BfmeThing937B@@QAEXXZ"),
+	(void *)__identifier("?body@Rva0044F360Body@@QAEXH@Z"),
+	(void *)__identifier("?Rva0090C5F0Noop@@YAXXZ"),
+	(void *)__identifier("?Rva0090C600Noop@@YAXXZ"),
+	(void *)__identifier("?bfmeGo911E@BfmeThing911E@@QAEXXZ"),
+	(void *)__identifier("?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ"),
+	(void *)__identifier("??_GGen_dtor_0090e8e0@@UAEPAXI@Z"),
+	(void *)__identifier("?ready@Rva009EB940Receiver@@QAE_NXZ"),
+	(void *)__identifier("?method@Rva009EB8A0@@QAEXXZ"),
+	(void *)__identifier("?bfmeGo1024E@BfmeE1024@@QAEXXZ"),
+	(void *)__identifier("?m@Gen_0044f300@@QAEIXZ"),
+	(void *)__identifier("?bytes@Rva0090C5C0TextureBytes@@QBEIXZ"),
+	(void *)__identifier("?invoke@Rva0090C610@@QAEXI@Z"),
+	(void *)__identifier("?value@Rva0090E8D0True@@QBE_NXZ")
+};

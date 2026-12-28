@@ -10,7 +10,7 @@ extern "C" void lua_pushnil( lua_State *state );
 
 unsigned Rva00990030Lookup( lua_State *range, int index );
 
-extern "C" char _bfmeString10CF498[];
+#define _bfmeString10CF498 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\ScriptEngine\\LuaScriptEngine.cpp"
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 

@@ -61,3 +61,49 @@ public:
 BfmeOwnerBZ::~BfmeOwnerBZ(void)
 {
 }
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
+extern "C" int __cdecl _purecall( void );
+extern "C" int __cdecl _purecall( void );
+extern "C" int __cdecl _purecall( void );
+extern "C" void __identifier("??_GGen_dtor_00192770@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?rva001916f0@BfmeOwnCP@@QAE_NPAX0@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00450520@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?invoke@Rva00450550@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00194120@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?parse@LibraryMapsParser@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00351010@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+// retail 0x01073744: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern "C" void * bfmeVftableBZ[4] =
+{
+	(void *)__identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z"),
+	(void *)_purecall,
+	(void *)_purecall,
+	(void *)_purecall
+};
+// retail 0x0109BFC8: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern "C" void * _bfmeVftXB[2] =
+{
+	(void *)__identifier("??_GGen_dtor_00192770@@UAEPAXI@Z"),
+	(void *)__identifier("?rva001916f0@BfmeOwnCP@@QAE_NPAX0@Z")
+};
+// retail 0x010F5E84: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern "C" void * g_Va010F5E84[2] =
+{
+	(void *)__identifier("??_GGen_dtor_00450520@@UAEPAXI@Z"),
+	(void *)__identifier("?invoke@Rva00450550@@QAEXXZ")
+};
+// retail 0x0109C030: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern "C" void * g_Va0109C030[2] =
+{
+	(void *)__identifier("??_GGen_dtor_00194120@@UAEPAXI@Z"),
+	(void *)__identifier("?parse@LibraryMapsParser@@QAE_NAAVDataChunkInput@@PAVDataChunkInfo@@@Z")
+};
+// retail 0x010E84E4: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern "C" void * g_Va010E84E4[2] =
+{
+	(void *)__identifier("??_GGen_dtor_00351010@@UAEPAXI@Z"),
+	(void *)__identifier("?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")
+};

@@ -343,9 +343,7 @@ class DX8Wrapper
 
 protected:
 	static bool _EnableTriangleDraw;
-private:
 	static unsigned DrawPolygonLowBoundLimit;
-protected:
 	static IDirect3DDevice8 *D3DDevice;
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
@@ -712,3 +710,7 @@ void DX8Wrapper::Draw_Strip( UnsignedShort a, UnsignedShort b, UnsignedShort c, 
 {
 	Draw( 5, a, b, c, d, 1 );
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x0134057C: unsigned limit in zero-initialised data
+extern "C" unsigned int __identifier("?DrawPolygonLowBoundLimit@DX8Wrapper@@1IA") = 0;

@@ -15,7 +15,8 @@ void rva0082ADB0Fill(char *a, char *b, const char &c);
 void *bfmeBigAllocPR(unsigned n);
 void *bfmeNodeAllocV46(unsigned n);
 void bfmeFreeV46(void *p, unsigned n);
-extern "C" void *(__cdecl *bfme_memmove_ptr)(void *, const void *, unsigned int);
+extern "C" void *(__cdecl *_imp__memmove)(void *, const void *, unsigned int);
+#define bfme_memmove_ptr _imp__memmove
 
 class BfmeStrV48
 {

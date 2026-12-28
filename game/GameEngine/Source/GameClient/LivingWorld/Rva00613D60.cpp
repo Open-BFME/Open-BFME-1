@@ -215,7 +215,8 @@ extern InGameUI *TheInGameUI;
 // cannot own it: its retail .data cell holds a runtime pointer, not a zero or a
 // relocatable address, so tools/add_data_match.py cannot verify the datum.
 class SinglePlayerSkirmishGameInfo;
-extern SinglePlayerSkirmishGameInfo *g_Va012F7090;
+extern "C" SinglePlayerSkirmishGameInfo *__identifier("?g_Va012F7090@@3PAXA");
+#define g_Va012F7090 __identifier("?g_Va012F7090@@3PAXA")
 
 class GameInfo
 {

@@ -1,5 +1,5 @@
 extern "C" void __identifier("??0Rva00352810ParserRegistration@@QAE@PAX0PAVDataChunkInput@@PAVAsciiString@@@Z")() throw(...);
-extern "C" unsigned char bfmeVftXB[];
+extern "C" unsigned char _bfmeVftXB[];
 
 class BfmeThingXB
 {
@@ -18,6 +18,6 @@ BfmeThingXB *BfmeThingXB::bfmeInitXB(void *one, void *two, void *three)
 	bfmeSetupXB(m_bfmeInner, &m_bfmeFlag, two, three);
 	m_bfmeOne = one;
 	m_bfmeFlag = 0;
-	m_bfmeVft = bfmeVftXB;
+	m_bfmeVft = _bfmeVftXB;
 	return this;
 }

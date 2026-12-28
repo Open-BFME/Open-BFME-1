@@ -114,3 +114,11 @@ void *BfmeThingEYG::bfmeGoEYG()
 	bfmeFreeEYG(n, 0xc);
 	return v;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012A7410: two audio detail names; the matched lookup loop runs i < 2
+extern "C" char * bfmeTabEYC[2] =
+{
+	(char *)"Low",
+	(char *)"High"
+};

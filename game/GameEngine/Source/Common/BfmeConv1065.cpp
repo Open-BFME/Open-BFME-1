@@ -39,8 +39,8 @@ extern WindowManager *g_rva012F19E8WindowManager;
 // TU only pushes its address as the run() interface argument, so the int is
 // cast at the use and the pushed bytes stay identical.
 extern int g_aptPalantirWindow;
-extern char g_bfmeFmtD1065[];
-extern char g_bfmeFmtF1065[];
+#define g_bfmeFmtD1065 "%d"
+#define g_bfmeFmtF1065 "SetSpellButtonState"
 extern char *g_bfmeTbl1065[];
 
 class BfmeH1065;

@@ -47,3 +47,28 @@ ModuleFactory *Win32GameEngine::createModuleFactory()
 {
     return new W3DModuleFactory;
 }
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?init@W3DModuleFactory@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva00128F50Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?j_00038848@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+// retail 0x0111CAAC: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern const void *g_0111CAAC[9];
+extern "C" void * __identifier("?g_0111CAAC@@3PAPBXA")[9] =
+{
+	(void *)__identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z"),
+	(void *)__identifier("?init@W3DModuleFactory@@UAEXXZ"),
+	(void *)__identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ"),
+	(void *)__identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ"),
+	(void *)__identifier("?Rva00128F50Noop@@YAXXZ"),
+	(void *)__identifier("?j_00038848@@YAXXZ"),
+	(void *)__identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z"),
+	(void *)__identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ"),
+	(void *)__identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")
+};

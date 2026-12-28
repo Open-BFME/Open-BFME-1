@@ -162,3 +162,19 @@ void BfmeThing939G::bfmeGo939G(void *a)
 	if (!a && s->m_bfmeP)
 		s->bfmeGo1042D();
 }
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("?parseSlopeLimits@@YAXPAVINI@@@Z")() throw(...);
+// retail 0x012B49B4: one INI field entry (SlopeLimits, parser) plus the all-zero terminator; next recorded global follows directly
+extern char g_bfme939Str[32];
+extern "C" void * __identifier("?g_bfme939Str@@3PADA")[8] =
+{
+	(void *)"SlopeLimits",
+	(void *)__identifier("?parseSlopeLimits@@YAXPAVINI@@@Z"),
+	0,
+	0,
+	0,
+	0,
+	0,
+	0
+};

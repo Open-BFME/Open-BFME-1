@@ -252,6 +252,9 @@ class CDManagerInterface;
 extern CDManagerInterface *TheCDManager;
 #define AuxiliarySubsystem ((ClientSubsystem *)TheCDManager)
 extern int *g_Va012A7244;
+// retail 0x012A7244 points at the int before it, which starts at 10
+int g_Va012A7240 = 10;
+extern "C" int *__identifier("?g_Va012A7244@@3PAHA") = &g_Va012A7240;
 extern int BfmeSavedClientFrame;
 int BfmeSkippedClientFrames = 0;
 #define SavedClientFrame BfmeSavedClientFrame

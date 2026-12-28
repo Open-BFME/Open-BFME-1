@@ -452,3 +452,7 @@ void ClientUpdate004329D0::update() {
 extern "C" unsigned int __identifier("?g_012B5348@@3IA") = 0xffffffffu;
 
 extern "C" unsigned int __identifier("?g_012F1468@@3IA") = 0;
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012B534C: bool, starts true
+extern "C" unsigned char __identifier("?g_Va012B534C@@3_NA") = 0x1;

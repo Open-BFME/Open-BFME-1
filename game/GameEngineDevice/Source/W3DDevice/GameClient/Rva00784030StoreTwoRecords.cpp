@@ -3,7 +3,9 @@
 // No caller supplies an original method name; retain the address in the symbol.
 struct Rva00784030Rec { int m_id; float x; float y; float z; };
 struct Rva00784030Pair { Rva00784030Rec m_first; Rva00784030Rec m_second; };
-extern Rva00784030Rec Rva00784030First;
+// The first record starts four bytes into the list object at retail 0x01306978.
+extern "C" char __identifier("?g_rva01306978Object@@3VRvaList@@A")[];
+#define Rva00784030First (*(Rva00784030Rec *)(__identifier("?g_rva01306978Object@@3VRvaList@@A") + 4))
 Rva00784030Rec Rva00784030Second;
 void storeTwoRecordsRva00784030(const Rva00784030Pair* pair)
 {

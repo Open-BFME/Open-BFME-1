@@ -104,3 +104,48 @@ BfmeThingVDW *BfmeThingVDW::bfmeGoVD()
 	m_bfmeVft = g_bfmeVftVDW;
 	return this;
 }
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("?Rva0089A490Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0089A4A0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
+extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?field@Rva00899490FieldAddress@@QAEPAHXZ")() throw(...);
+extern "C" void __identifier("?getBit8@Rva008993E0Owner@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z")() throw(...);
+extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
+extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
+// retail 0x01136238: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
+extern char g_bfmeVftVDW[76];
+extern "C" void * __identifier("?g_bfmeVftVDW@@3PADA")[19] =
+{
+	(void *)__identifier("?Rva0089A490Noop@@YAXXZ"),
+	(void *)__identifier("?Rva0089A4A0Noop@@YAXXZ"),
+	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
+	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
+	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
+	(void *)__identifier("?value@Rva00899480True@@QBE_NXZ"),
+	(void *)__identifier("?field@Rva00899490FieldAddress@@QAEPAHXZ"),
+	(void *)__identifier("?getBit8@Rva008993E0Owner@@QAEHXZ"),
+	(void *)__identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z"),
+	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
+	(void *)__identifier("?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z"),
+	(void *)__identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z"),
+	(void *)__identifier("?apply@Rva008918A0@@QAEXXZ"),
+	(void *)__identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z"),
+	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
+	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
+	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
+	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
+	(void *)__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")
+};

@@ -354,7 +354,6 @@ private:
 	static unsigned texture_stage_state_changes;
 	static unsigned TextureStageStates[8][32];
 	static Matrix4 render_state_world;
-	static Matrix4 render_state_view;
 
 public:
 	enum {
@@ -385,7 +384,7 @@ public:
 			render_state_changed &= ~(unsigned)WORLD_IDENTITY;
 			break;
 		case 2:
-			render_state_view = m;
+			*(Matrix4 *)((char *)&render_state + 524) = m;
 			render_state_changed |= (unsigned)VIEW_CHANGED;
 			render_state_changed &= ~(unsigned)VIEW_IDENTITY;
 			break;

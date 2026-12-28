@@ -142,7 +142,8 @@ class Rva00077a90
 public:
 	void grow( InputArg *arg );
 };
-extern unsigned int g_Va012A7244;
+extern "C" unsigned int __identifier("?g_Va012A7244@@3PAHA");
+#define g_Va012A7244 __identifier("?g_Va012A7244@@3PAHA")
 extern unsigned int g_Va012A7248;
 
 class SubsystemInterface

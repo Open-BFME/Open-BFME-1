@@ -91,3 +91,7 @@ TBuff::~TBuff()
 		g_012EF4F0->unregister(this);
 	--g_012F801C;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012F801C: reference counter in zero-initialised data
+extern "C" unsigned int __identifier("?g_012F801C@@3HA") = 0;

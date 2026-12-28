@@ -97,3 +97,7 @@ void setScaledTransform007833E0(const Rva007845D0Transform *transform)
 }
 
 
+
+// Globals this unit owns, read from the retail image.
+// retail 0x01126A68: float 0.0001
+extern "C" unsigned int __identifier("?Rva01126A68Threshold@@3MA") = 0x38D1B717;

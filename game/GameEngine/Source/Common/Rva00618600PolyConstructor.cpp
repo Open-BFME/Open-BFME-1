@@ -131,3 +131,15 @@ Rva00618600Poly::Rva00618600Poly(int which, int first, int second)
 	if (rva00618600Resolve(m_bfme04XB)->m_bfme0CJA == 0)
 		m_bfme20XB = 5;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012AA020: five names and the null terminator
+extern "C" const char * rva00618600Names[6] =
+{
+	"ARMY",
+	"PLAYER_ARMY",
+	"BATTLE_MARKER",
+	"CLOUD",
+	"DEFAULT",
+	0
+};

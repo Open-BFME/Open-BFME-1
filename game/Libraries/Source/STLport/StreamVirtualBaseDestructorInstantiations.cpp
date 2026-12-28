@@ -26,3 +26,7 @@ template const _STL::codecvt<char, char, int> &
 _STL::use_facet<_STL::codecvt<char, char, int> >(const _STL::locale &);
 template const _STL::codecvt<wchar_t, char, int> &
 _STL::use_facet<_STL::codecvt<wchar_t, char, int> >(const _STL::locale &);
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012C7444: locale::id index of numpunct<char>
+extern "C" unsigned int __identifier("?id@?$numpunct@D@_STL@@2V0locale@2@A") = 0x6;

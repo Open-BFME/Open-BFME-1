@@ -66,6 +66,9 @@ address_global	game/GameEngine/Source/Common/BfmeMovieThreadWait.cpp	g_Rva00F36E
 address_global	game/GameEngine/Source/Common/BfmeNormalizeEVF.cpp	g_Rva0107301CEmptyString	2
 address_global	game/GameEngine/Source/Common/BfmeOneHundredEight.cpp	g_Va0112E8AC	13
 address_global	game/GameEngine/Source/Common/BfmeOwnerCDECount.cpp	g_Rva00F36E5C	2
+address_global	game/GameEngine/Source/Common/BfmeOwnerDtorBZ.cpp	g_Va0109C030	1	allow=65f1816ee5351dc8680785ad3d2819f10f39220c
+address_global	game/GameEngine/Source/Common/BfmeOwnerDtorBZ.cpp	g_Va010E84E4	1	allow=65f1816ee5351dc8680785ad3d2819f10f39220c
+address_global	game/GameEngine/Source/Common/BfmeOwnerDtorBZ.cpp	g_Va010F5E84	1	allow=65f1816ee5351dc8680785ad3d2819f10f39220c
 address_global	game/GameEngine/Source/Common/BfmeStateAU.cpp	g_Va01096348	2	allow=73dd67e6bd132ba0cd3e8b66e72b5cc2002ce77f
 address_global	game/GameEngine/Source/Common/BfmeThreeHundredFortyTwo.cpp	g_bfmeRva011051ECVt	2
 address_global	game/GameEngine/Source/Common/DownloadManagerCallbackRva006279F0.cpp	g_Va012F70A4	2
@@ -75,7 +78,9 @@ address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va0112E8B0	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01307200	2
 address_global	game/GameEngine/Source/Common/FloatConstantGetters.cpp	g_Va01340574	2
-address_global	game/GameEngine/Source/Common/GameEngineFramePacing.cpp	g_Va012A72A4	2	allow=c3fa0b13571db95727c9a52cdf2d85042d07cc62
+address_global	game/GameEngine/Source/Common/GameEngineFramePacing.cpp	g_Va012A7240	2	allow=7c66558ceea5c12d8d82d67b9212c2c178c4b9cc
+address_global	game/GameEngine/Source/Common/GameEngineFramePacing.cpp	g_Va012A7244	3	allow=7c66558ceea5c12d8d82d67b9212c2c178c4b9cc
+address_global	game/GameEngine/Source/Common/GameEngineFramePacing.cpp	g_Va012A72A4	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED50C	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
 address_global	game/GameEngine/Source/Common/GameEngine_execute.cpp	g_Va012ED518	2	allow=3d7260c128ac39f2c3c0a9200299458b0da0f249
@@ -720,6 +725,7 @@ address_global	game/GameEngine/Source/Common/VirtualCallForwarders.cpp	g_Va012F1
 address_global	game/GameEngine/Source/Common/VirtualCallForwarders.cpp	g_Va012F7014	2
 address_global	game/GameEngine/Source/Common/VirtualCallForwarders.cpp	g_Va01336E5C	4
 address_global	game/GameEngine/Source/Common/WatchdogReport.cpp	g_Rva00F36E5C	3
+address_global	game/GameEngine/Source/GameClient/ClientUpdate004329D0.cpp	g_Va012B534C	4	allow=ba2d4c56b4a3b289ccefd71fabe42a164a5b2e94
 address_global	game/GameEngine/Source/GameClient/CloudBreakEffect.cpp	g_Va010B3AD4	2	allow=51e94486418dd4f6251e510d44f0fd53adc7f238
 address_global	game/GameEngine/Source/GameClient/CloudEffect.cpp	g_Va01075378	2	allow=6fc88c49ae3123969224e95128fe8b719b19dfb1
 address_global	game/GameEngine/Source/GameClient/CloudEffect.cpp	g_Va010F0898	2	allow=6fc88c49ae3123969224e95128fe8b719b19dfb1
@@ -748,7 +754,8 @@ address_global	game/GameEngine/Source/GameClient/CloudEffect.cpp	g_Va010F0AA8	2	
 address_global	game/GameEngine/Source/GameClient/CloudEffect.cpp	g_Va010F0AB8	2	allow=6fc88c49ae3123969224e95128fe8b719b19dfb1
 address_global	game/GameEngine/Source/GameClient/CloudEffect.cpp	g_Va010F0ACC	2	allow=6fc88c49ae3123969224e95128fe8b719b19dfb1
 address_global	game/GameEngine/Source/GameClient/Display.cpp	g_Rva00F36E5C	3
-address_global	game/GameEngine/Source/GameClient/Display.cpp	g_Va012F1290	2	allow=70b4e57e8d2ffcdc9e97ded1a8c4834ace792cbc
+address_global	game/GameEngine/Source/GameClient/Display.cpp	g_Va012F1290	2
+address_global	game/GameEngine/Source/GameClient/Display.cpp	g_Va012F12B8	3	allow=a0afff4171898d2dbc09e83e1e4d61e41a41ed9c
 address_global	game/GameEngine/Source/GameClient/DrawableRegionRenderA.cpp	g_Va012F13B8	5	allow=3831097ae989655c5b36b9a177c7eb0c61530dad
 address_global	game/GameEngine/Source/GameClient/DrawableRegionRenderA.cpp	g_Va012F13BC	3	allow=3831097ae989655c5b36b9a177c7eb0c61530dad
 address_global	game/GameEngine/Source/GameClient/DrawableRegionRenderA.cpp	g_Va012F13C0	3	allow=3831097ae989655c5b36b9a177c7eb0c61530dad
@@ -831,6 +838,7 @@ address_global	game/GameEngine/Source/GameClient/Rva006A9800.cpp	g_Rva13596A8	2
 address_global	game/GameEngine/Source/GameClient/Rva006A9800.cpp	g_Rva13596C0	2
 address_global	game/GameEngine/Source/GameClient/Rva006AEE00Init.cpp	g_Va01336E50	1
 address_global	game/GameEngine/Source/GameClient/Rva006AEE00MapString.cpp	g_Va01336E50	3
+address_global	game/GameEngine/Source/GameClient/SubtitleEntryConstructor.cpp	g_Va01084C10	5	allow=a4753b233759dd7cb7f62364107423bec3fc709a
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va01110500	4	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va01110E78	1	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va01110E90	1	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
@@ -858,6 +866,11 @@ address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_part
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va011111E8	1	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va011111FC	1	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
 address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp	g_Va01111200	1	allow=2183ee6c1442c2f31b409878d899928c0d4c0f14
+address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp	g_Va011135A8	3	allow=91e0fd91aebade288da4e7afefc53d31b3faa0ed
+address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp	g_Va012D6E24	3	allow=91e0fd91aebade288da4e7afefc53d31b3faa0ed
+address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp	g_Va012D6E28	3	allow=91e0fd91aebade288da4e7afefc53d31b3faa0ed
+address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp	g_Va012D6E30	3	allow=91e0fd91aebade288da4e7afefc53d31b3faa0ed
+address_global	game/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp	g_Va012D6E48	3	allow=91e0fd91aebade288da4e7afefc53d31b3faa0ed
 address_global	game/GameEngine/Source/GameClient/VideoPlayerQueries.cpp	g_Rva00D2CD30	2	allow=a04a7f8fea77b9fc4f98a03c503f3aa40e9f80ef
 address_global	game/GameEngine/Source/GameLogic/AI/AIFollowWaypointPathState_onEnter.cpp	g_bfmeRva0109A028	3
 address_global	game/GameEngine/Source/GameLogic/AI/AITNGuard.cpp	g_Va0109B558	1	allow=ad26331c00dcf32763bde141d606cb68e99dd35d
@@ -871,6 +884,8 @@ address_global	game/GameEngine/Source/GameLogic/AI/PathfinderCellConstants.cpp	g
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderCellConstants.cpp	g_Rva010977E0	1
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderClassifyWall003F9310.cpp	g_Va012F10A4	3	allow=7189e3f6b0854fd9a4b7479363ac0352fd3487b9
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderClassifyWall003F9310.cpp	g_Va012F10A8	3	allow=7189e3f6b0854fd9a4b7479363ac0352fd3487b9
+address_global	game/GameEngine/Source/GameLogic/AI/PathfinderFindGroundPath.cpp	g_Va012B4B10	3	allow=85abba637b6e30bd1d583df33ca591bd0299088a
+address_global	game/GameEngine/Source/GameLogic/AI/PathfinderFindGroundPath.cpp	g_Va012B4B38	3	allow=85abba637b6e30bd1d583df33ca591bd0299088a
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp	g_Rva01095F98	2
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRemoveGoal003E3D20.cpp	g_Rva010977E0	2
 address_global	game/GameEngine/Source/GameLogic/AI/PathfinderRva003DF250.cpp	g_Rva01095F98	2
@@ -919,6 +934,7 @@ address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAttackI
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0760	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
 address_global	game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineRva00347E60.cpp	g_Va012F0764	2	allow=f86551f841ff1b1b730ae9d70440d951c0b60bee
 address_global	game/GameEngine/Source/GameLogic/System/BfmeCellGrid.cpp	g_Rva00F36E5C	2
+address_global	game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp	g_Va012F7090	3	allow=8a2bb459cdadbec01445a42b05d000e524fd2176
 address_global	game/GameEngine/Source/GameLogic/System/GameLogicReportDesync.cpp	g_Va012F4C68	2	allow=1fc9e82f918dddfeecdbf1421c3ac5a038134561
 address_global	game/GameEngine/Source/GameLogic/System/GameLogicRva0038D100.cpp	g_Va012F089C	3	allow=f260851152616f5606bc02c9c0dbff4e3a45e834
 address_global	game/GameEngine/Source/GameLogic/System/WeatherData.cpp	g_Va010EBC6C	2	allow=15e3d0ed5efddb254b66b73f63be59976a847f22
@@ -984,6 +1000,8 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/G
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawAttachableSubModels.cpp	g_Rva00F36E5C	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/AptDisplayStringAllocation_ctor.cpp	g_Va012BB864	2	allow=621684bc8c41539052e3afc76e8a04d286d9cf61
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva00786060AptRoundedBounds.cpp	g_Rva00F0692CTransform	2
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva007892F0LoadAnimation.cpp	g_Va01306948	3	allow=819f08404c540d8e2a514fcecbcf8875b9af79a1
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/Rva007892F0LoadAnimation.cpp	g_Va0130694C	3	allow=819f08404c540d8e2a514fcecbcf8875b9af79a1
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectAmbientAudio00088480.cpp	g_Va012ED5E8	3	allow=703828795cb2fd95e2e7fe020953218bfc1b2173
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/RTS3DSceneCustomizedRender.cpp	g_bfmeRva00EF9C32	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Rva006D53A0Update.cpp	g_Rva00F36E5C	3
@@ -1018,10 +1036,12 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewRva00743
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewRva00743F80.cpp	g_Va012BB218	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewRva00743F80.cpp	g_Va012F9DDC	6	allow=cca64c5c8525b98fdf8975d1e97bfa6c00ca8256
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewRva00743F80.cpp	g_Va012F9DE0	6	allow=cca64c5c8525b98fdf8975d1e97bfa6c00ca8256
+address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWaterTracks.cpp	g_Va0113A6F8	4	allow=914cac893a55e7258a26c925e9550913f8b04d8d
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRenderObjUpdate.cpp	g_Rva00EEF418	3
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012A7A48	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012ED5E0	2
 address_global	game/Libraries/Source/Apt/AptOpcodeTable.cpp	g_Va012D5A68	1	allow=56377889af7751570ac577439740fa67cf05a28c
+address_global	game/Libraries/Source/Apt/Rva00896710TrackerLink.cpp	g_Va01337854	4	allow=b24aec4beb2ca3bd2a02a054227830d281398ca3
 address_global	game/Libraries/Source/Benchmark/nbench1.c	g_Rva0107301CEmptyString	9
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112C9C8	4
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112CB48	3
@@ -1201,6 +1221,7 @@ address_global	game/Libraries/Source/debug/debug_purecall.cpp	g_Rva00F36E5C	3
 address_global	game/Libraries/Source/ini/INILoadBFMERetail.cpp	g_Va0130CE54	3	allow=0612850084ead10436a3de134c6fb13ebad0294b
 address_global	game/Libraries/Source/memorypool/memorypool_allocator.cpp	g_bfmeRva0130EA10Owner	2
 address_global	game/Libraries/Source/memorypool/memorypool_tracker_allocate.cpp	g_Va01336CDC	2	allow=a7cb0b96b6652e3882e82d2d495c457d98530fb0
+address_global	game/Libraries/Source/partitionmanager/BfmeP1050QuadtreeClosest.cpp	g_Va012DBD60	4	allow=b4500c17a98995a6c83b71e342e5962ce8b93535
 address_global	game/Main/WinMain.cpp	g_Va012ED270	3	allow=6b1c7a72223bc7063ff43c3a5d9d240a0cd0e0e0
 alternatename	game/GameEngine/Source/Common/Audio/MiscAudioDeletingDestructor.cpp	??1MiscAudio@@UAE@XZ	1
 alternatename	game/GameEngine/Source/Common/Bfme/Rva003A6F40CopyRecord.cpp	_bfmeVftRva003B7190Record	1

@@ -149,6 +149,7 @@ extern "C" void *__identifier("??_7EmissionVolumeInfo@FXParticleSystem@@6B@")[];
 extern "C" void *__identifier("??_7?$CategoryModuleInfo@$04@FXParticleSystem@@6B@")[];
 // ?g_vtbl_0110F9CC@@3PAPAXA: use recorded owner ??_7?$CategoryModuleInfo@$03@FXParticleSystem@@6B@
 extern "C" void *__identifier("??_7?$CategoryModuleInfo@$03@FXParticleSystem@@6B@")[];
+extern "C" void *__identifier("??_7?$CategoryModuleClass@$0A@@FXParticleSystem@@6B@")[];
 extern "C" void *__identifier("??_7?$CategoryModuleClass@$05@FXParticleSystem@@6B@")[];
 extern "C" void *__identifier("??_7?$CategoryModuleClass@$04@FXParticleSystem@@6B@")[];
 // ?g_vtbl_0110F9E4@@3PAPAXA: use recorded owner ??_7?$CategoryModuleInfo@$02@FXParticleSystem@@6B@
@@ -2399,7 +2400,7 @@ extern const char SPHERE_EMISSION_VOLUME_MODULE_TEMPLATE_PARSE_TABLE[];
 extern const char SPHERICAL_EMISSION_VELOCITY_MODULE_TEMPLATE_PARSE_TABLE[];
 extern const char STREAK_DRAW_MODULE_TEMPLATE_PARSE_TABLE[];
 extern const char TERRAIN_COLLISION_MODULE_TEMPLATE_PARSE_TABLE[];
-extern const void *CATEGORY_MODULE_CLASS_0_VTABLE;
+#define CATEGORY_MODULE_CLASS_0_VTABLE __identifier("??_7?$CategoryModuleClass@$0A@@FXParticleSystem@@6B@")
 // ?g_01113A7C@FXParticleSystem@@3QBDB: 9 retail bytes including the NUL.
 extern const char g_01113A7C[] = "IsHollow";
 // ?g_01113A70@FXParticleSystem@@3QBDB: twelve retail bytes including the NUL.

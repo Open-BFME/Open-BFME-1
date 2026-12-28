@@ -688,3 +688,7 @@ Display::DebugDisplayCallback *Display::getDebugDisplayCallback()
 {
 	return m_debugDisplayCallback;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012F12B8: int in zero-initialised data
+extern "C" unsigned int __identifier("?g_Va012F12B8@@3HA") = 0;

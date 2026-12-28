@@ -244,3 +244,7 @@ void registerAptCallbacks00464080()
 	context.m_word04 = 0x08000000;
 	g_rva012F198CLoadScreen = createAptScreenLoadScreen( &context );
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012F198C: load screen pointer in zero-initialised data
+extern "C" unsigned int __identifier("?g_rva012F198CLoadScreen@@3PAXA") = 0;

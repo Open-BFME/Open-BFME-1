@@ -61,7 +61,8 @@ class Gen_00C70080Target;
 class Gen_00C700A0Target;
 extern Gen_00C70080Target TheBfmeObject_00C70080;
 extern Gen_00C700A0Target TheBfmeObject_00C700A0;
-extern void *g_Va012F198C;
+extern void *g_rva012F198CLoadScreen;
+#define g_Va012F198C g_rva012F198CLoadScreen
 #define Rva00463850Tree (*(Rva004618B0Tree *)&TheBfmeObject_00C70080)
 #define Rva00463850Map (*(Rva00461BF0Map *)&TheBfmeObject_00C700A0)
 struct Rva00463850Node { char pad[0x14]; GameWindow *field14; };

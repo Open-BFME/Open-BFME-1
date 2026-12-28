@@ -707,3 +707,29 @@ Path *Pathfinder::rva003F2160(Object *obj, const Coord3D *from,
 	rva003D5FC0();
 	return 0;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012B4B38: eight x offsets
+extern "C" unsigned int __identifier("?g_Va012B4B38@@3PAHA")[8] =
+{
+	0x1,
+	0x0,
+	0xFFFFFFFF,
+	0x0,
+	0x1,
+	0xFFFFFFFF,
+	0xFFFFFFFF,
+	0x1
+};
+// retail 0x012B4B10: eight y offsets
+extern "C" unsigned int __identifier("?g_Va012B4B10@@3PAHA")[8] =
+{
+	0x0,
+	0x1,
+	0x0,
+	0xFFFFFFFF,
+	0x1,
+	0x1,
+	0xFFFFFFFF,
+	0xFFFFFFFF
+};

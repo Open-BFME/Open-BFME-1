@@ -143,3 +143,9 @@ void Rva007892F0LoadAnimation(const char *name, Rva00893030Ref value) throw()
 	void *data = owner->m_data;
 	Rva00893030(value, data, constants, owner);
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x01306948: int in zero-initialised data
+extern "C" unsigned int __identifier("?g_Va01306948@@3HA") = 0;
+// retail 0x0130694C: int in zero-initialised data
+extern "C" unsigned int __identifier("?g_Va0130694C@@3HA") = 0;

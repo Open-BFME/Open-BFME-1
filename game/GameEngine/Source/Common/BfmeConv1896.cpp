@@ -2,7 +2,8 @@
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <cstring>
-extern "C" void *(__cdecl *bfme_memmove_ptr)(void *dst, const void *src, unsigned int count);
+extern "C" void *(__cdecl *_imp__memmove)(void *dst, const void *src, unsigned int count);
+#define bfme_memmove_ptr _imp__memmove
 #define memmove (*bfme_memmove_ptr)
 #include <algorithm>
 #include <vector>

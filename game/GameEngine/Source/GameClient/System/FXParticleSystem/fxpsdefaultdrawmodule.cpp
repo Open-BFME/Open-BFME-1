@@ -173,3 +173,15 @@ int Rva005F31A0::method(RenderInfoClass &info, const AABoxClass *box, int *outpu
     }
     return count;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x012D6E24: one ShaderClass word
+extern "C" unsigned int __identifier("?g_Va012D6E24@@3VShaderClass@@A") = 0x114037;
+// retail 0x012D6E28: one ShaderClass word
+extern "C" unsigned int __identifier("?g_Va012D6E28@@3VShaderClass@@A") = 0x1180B7;
+// retail 0x012D6E30: one ShaderClass word
+extern "C" unsigned int __identifier("?g_Va012D6E30@@3VShaderClass@@A") = 0x194033;
+// retail 0x012D6E48: one ShaderClass word
+extern "C" unsigned int __identifier("?g_Va012D6E48@@3VShaderClass@@A") = 0x15401B;
+// retail 0x011135A8: float 255/(2 pi)
+extern "C" unsigned int __identifier("?g_Va011135A8@@3MB") = 0x4222568A;

@@ -33,7 +33,7 @@ extern "C" int memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)
 
 extern void *(*Rva008C5D70Alloc)(unsigned int);
-extern "C" void (*TheBfmeFree)(void *, unsigned int);
+extern void (*TheBfmeFree)(void *, unsigned int);
 
 // EAStringC's shared data block (see game/Libraries/Source/Apt/string/EAString.cpp).
 struct BfmeStringData3AF0

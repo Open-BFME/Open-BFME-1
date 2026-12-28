@@ -101,3 +101,9 @@ HTreeClass *Get_HTree(const char *name)
 		object->slot11();
 	return object->m_tree;
 }
+
+// Globals this unit owns, read from the retail image.
+// retail 0x0113E7EC: first two bytes of the copied prefix
+extern "C" unsigned short __identifier("?Rva00D3E7ECPrefixWord@@3GB") = 0x2A68;
+// retail 0x0113E7EE: third byte of the copied prefix
+extern "C" unsigned char __identifier("?Rva00D3E7EEPrefixByte@@3EB") = 0x0;

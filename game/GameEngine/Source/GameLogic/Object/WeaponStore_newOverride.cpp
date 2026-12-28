@@ -13,7 +13,8 @@
 
 #include <vector>
 
-extern "C" void *(__cdecl *bfme_memmove_ptr)(void *, const void *, unsigned int);
+extern "C" void *(__cdecl *_imp__memmove)(void *, const void *, unsigned int);
+#define bfme_memmove_ptr _imp__memmove
 #define memmove (*bfme_memmove_ptr)
 
 class WeaponTemplate

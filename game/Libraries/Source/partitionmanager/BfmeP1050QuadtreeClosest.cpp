@@ -352,3 +352,18 @@ void *PartitionManagerImpl::GetClosestObject(int position, int maxDistance, int 
 	}
 	return closestObject;
 }
+
+// Globals this unit owns, read from the retail image.
+extern "C" void __identifier("?Rva009F4070DistanceSquared@@YAMPBUCoord2DBase@@PAVRva009F4070PositionProvider@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeSignedEJ@@YAMPBVBfmePosEJ@@PAVBfmeObjEJ@@@Z")() throw(...);
+extern "C" void __identifier("?distanceSquared@@YAMPBUCoord3DBase@@PAVRva009F40A0PositionProvider@@@Z")() throw(...);
+extern "C" void __identifier("?distCalcProc_BoundaryAndBoundary_3D@@YAMPBUCoord3D@@PBVObject@@H@Z")() throw(...);
+// retail 0x012DBD60: distance procedures indexed by the four distance types (centre/bounding sphere, 2D/3D)
+extern BfmeDistanceProc1050 g_Va012DBD60[4];
+extern "C" void * __identifier("?g_Va012DBD60@@3PAP6AMPBX0H@ZA")[4] =
+{
+	(void *)__identifier("?Rva009F4070DistanceSquared@@YAMPBUCoord2DBase@@PAVRva009F4070PositionProvider@@@Z"),
+	(void *)__identifier("?bfmeSignedEJ@@YAMPBVBfmePosEJ@@PAVBfmeObjEJ@@@Z"),
+	(void *)__identifier("?distanceSquared@@YAMPBUCoord3DBase@@PAVRva009F40A0PositionProvider@@@Z"),
+	(void *)__identifier("?distCalcProc_BoundaryAndBoundary_3D@@YAMPBUCoord3D@@PBVObject@@H@Z")
+};
