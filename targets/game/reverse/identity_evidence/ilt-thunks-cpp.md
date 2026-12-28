@@ -19,6 +19,7 @@ Six of the rows previously lived in `game/gen_asm/d_0001466e.asm` as raw
 | `0x000282D6` | 5 | `e9 85 11 34 00` | `0x00369460` | `?getAttributeModifierBonus@AttributeModifierPoolUpdate@@QAE_NHPAM@Z` | `game/gen_asm/d_0001466e.asm` |
 | `0x0002B062` | 5 | `e9 c9 9a 2a 00` | `0x002D4B30` | `??0CostModifierUpgradeModuleData@@QAE@XZ` | `game/gen_asm/d_0001466e.asm` |
 | `0x0002F6FD` | 5 | `e9 be 77 69 00` | `0x006C6EC0` | `?query@Gen006C6EC0Terrain@@QAE_NMM@Z` | `game/gen_asm/d_0001466e.asm` |
+| `0x0002FF6D` | 5 | `e9 0e 86 03 00` | `0x00068580` | `?getAsciiString@Dict@@QBE?AVAsciiString@@W4NameKeyType@@PA_N@Z` | `game/masm_dumps/Rva0002FF6DStringPresenceThunk.asm` |
 | `0x00035C42` | 5 | `e9 89 79 5d 00` | `0x0060D5D0` | `?Rva0060D5D0Noop@@YGXPAX@Z` | `game/gen_asm/d_0001466e.asm` |
 | `0x00036F11` | 5 | `e9 fa 7b 73 00` | `0x0076EB10` | `?rva0076EB10@Rva0076EB50@@QAEHXZ` | unclaimed |
 | `0x000376CD` | 5 | `e9 ee ca 3d 00` | `0x004141C0` | `?broadcast@Rva004141C0@@QAEXXZ` | `game/gen_asm/d_0001466e.asm` |

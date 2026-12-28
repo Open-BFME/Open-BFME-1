@@ -18,6 +18,7 @@ extern "C" void __cdecl __identifier("??0BridgeBehaviorModuleData@@QAE@XZ")();
 extern "C" void __cdecl __identifier("?getAttributeModifierBonus@AttributeModifierPoolUpdate@@QAE_NHPAM@Z")();
 extern "C" void __cdecl __identifier("??0CostModifierUpgradeModuleData@@QAE@XZ")();
 extern "C" void __cdecl __identifier("?query@Gen006C6EC0Terrain@@QAE_NMM@Z")();
+extern "C" void __cdecl __identifier("?getAsciiString@Dict@@QBE?AVAsciiString@@W4NameKeyType@@PA_N@Z")();
 extern "C" void __cdecl __identifier("?Rva0060D5D0Noop@@YGXPAX@Z")();
 extern "C" void __cdecl __identifier("?rva0076EB10@Rva0076EB50@@QAEHXZ")();
 extern "C" void __cdecl __identifier("?broadcast@Rva004141C0@@QAEXXZ")();
@@ -26,6 +27,7 @@ void j_0001f7f3() { __identifier("??0BridgeBehaviorModuleData@@QAE@XZ")(); }
 void j_000282d6() { __identifier("?getAttributeModifierBonus@AttributeModifierPoolUpdate@@QAE_NHPAM@Z")(); }
 void j_0002b062() { __identifier("??0CostModifierUpgradeModuleData@@QAE@XZ")(); }
 void j_0002f6fd() { __identifier("?query@Gen006C6EC0Terrain@@QAE_NMM@Z")(); }
+void j_0002ff6d() { __identifier("?getAsciiString@Dict@@QBE?AVAsciiString@@W4NameKeyType@@PA_N@Z")(); }
 void j_00035c42() { __identifier("?Rva0060D5D0Noop@@YGXPAX@Z")(); }
 void j_00036f11() { __identifier("?rva0076EB10@Rva0076EB50@@QAEHXZ")(); }
 void j_000376cd() { __identifier("?broadcast@Rva004141C0@@QAEXXZ")(); }
