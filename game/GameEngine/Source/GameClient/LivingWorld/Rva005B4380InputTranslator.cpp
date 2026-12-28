@@ -22,7 +22,14 @@ class LivingWorldRegion;
 class LivingWorldLogic { public: bool rva003C3850(LivingWorldRegion *); };
 struct Rva00615D50Object;
 class Glo012F706CType { public: Rva00615D50Object *lookup(const ICoord2D *, int); };
-class Rva006140C0 { public: void method(Rva00615D50Object *, int); };
+extern "C" void __identifier("?bfmeDispatchAAX@@YGXPAUBfmeArgAAX@@H@Z")() throw(...);
+class Rva006140C0 {};
+static __forceinline void callBfmeDispatchAAX(void *self, Rva00615D50Object *obj, int mode)
+{
+	union { void (*symbol)(); void (Rva006140C0::*member)(Rva00615D50Object *, int); } fn;
+	fn.symbol = &__identifier("?bfmeDispatchAAX@@YGXPAUBfmeArgAAX@@H@Z");
+	(((Rva006140C0 *)self)->*fn.member)(obj, mode);
+}
 void setFPMode();
 
 struct BfmeGameLogic
@@ -368,7 +375,7 @@ int Rva005B4380::method(GameMessage *msg)
 					Rva00615D50Object *object = ((Glo012F706CType *)TheBfmeGlobal012F706C)->lookup(&where, 2);
 					if (object)
 					{
-						((Rva006140C0 *)TheBfmeGlobal012F706C)->method(object, 2);
+						callBfmeDispatchAAX(TheBfmeGlobal012F706C, object, 2);
 						goto handled;
 					}
 					else
@@ -376,7 +383,7 @@ int Rva005B4380::method(GameMessage *msg)
 						object = ((Glo012F706CType *)TheBfmeGlobal012F706C)->lookup(&where, 1);
 						if (object)
 						{
-							((Rva006140C0 *)TheBfmeGlobal012F706C)->method(object, 1);
+							callBfmeDispatchAAX(TheBfmeGlobal012F706C, object, 1);
 							result = 1;
 							break;
 						}
@@ -407,6 +414,3 @@ done:
 	--TheGameLogic->m_fpGuard;
 	return result;
 }
-
-// The body at 0x006140C0 is rowed as __stdcall, but this caller loads ecx; bind the pinned thunk.
-#pragma comment(linker, "/alternatename:?method@Rva006140C0@@QAEXPAURva00615D50Object@@H@Z=?j_0003a91d@@YAXXZ")
