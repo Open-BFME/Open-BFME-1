@@ -394,30 +394,182 @@ const Image* ControlBar::m_rankHeroicIcon		= NULL;
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-const FieldParse CommandButton::m_commandButtonFieldParseTable[] = 
-{
-
-	{ "Command",							CommandButton::parseCommand, NULL, offsetof( CommandButton, m_command ) },
-	{ "Options",							INI::parseBitString32,		   TheCommandOptionNames, offsetof( CommandButton, m_options ) },
-	{ "Object",								INI::parseThingTemplate,		 NULL, offsetof( CommandButton, m_thingTemplate ) },
-	{ "Upgrade",							INI::parseUpgradeTemplate,	 NULL, offsetof( CommandButton, m_upgradeTemplate ) },
-	{ "WeaponSlot",						INI::parseLookupList,				 TheWeaponSlotTypeNamesLookupList, offsetof( CommandButton, m_weaponSlot ) },
-	{ "MaxShotsToFire",				INI::parseInt,							 NULL, offsetof( CommandButton, m_maxShotsToFire ) },
-	{ "Science",							INI::parseScienceVector,					 NULL, offsetof( CommandButton, m_science ) },
-	{ "SpecialPower",					INI::parseSpecialPowerTemplate,			 NULL, offsetof( CommandButton, m_specialPower ) },
-	{ "TextLabel",						INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_textLabel ) },
-	{ "DescriptLabel",				INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_descriptionLabel ) },
-	{ "PurchasedLabel",				INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_purchasedLabel ) },
-	{ "ConflictingLabel",			INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_conflictingLabel ) },
-	{ "ButtonImage",					INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_buttonImageName ) },
-	{ "CursorName",						INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_cursorName ) },
-	{ "InvalidCursorName",		INI::parseAsciiString,       NULL, offsetof( CommandButton, m_invalidCursorName ) },
-	{ "ButtonBorderType",			INI::parseLookupList,				 CommandButtonMappedBorderTypeNames, offsetof( CommandButton, m_commandButtonBorder ) },
-	{ "RadiusCursorType",			INI::parseIndexList,				 TheRadiusCursorNames, offsetof( CommandButton, m_radiusCursor ) },
-	{ "UnitSpecificSound",		INI::parseAudioEventRTS,		 NULL, offsetof( CommandButton, m_unitSpecificSound ) }, 
-
-	{ NULL,						NULL,												 NULL, 0 }  // keep this last
-
+extern "C" void __identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?Rva001EB560@@YAXPAVGen008509C0@@HPAVGen00049A2B@@@Z")();
+extern "C" void __identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseDoubleClick@CommandButton@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseFromINI@?$BitFlags@$0HE@@@SAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?Rva00369AD0@@YAXPAVGen008509C0@@HPAVGen000140D8@@@Z")();
+// 0x012B5EF8
+const char *TheCommandButtonOptionNames[] = {
+	"NEED_TARGET_ENEMY_OBJECT",
+	"NEED_TARGET_NEUTRAL_OBJECT",
+	"NEED_TARGET_ALLY_OBJECT",
+	"NO_PLAY_UNIT_SPECIFIC_SOUND_FOR_AUTO_ABILITY",
+	"ALLOW_SHRUBBERY_TARGET",
+	"NEED_TARGET_POS",
+	"NEED_UPGRADE",
+	"NEED_SPECIAL_POWER_SCIENCE",
+	"OK_FOR_MULTI_SELECT",
+	"CONTEXTMODE_COMMAND",
+	"CHECK_LIKE",
+	"NEEDS_CASTLE_KINDOF",
+	"ATTACK_OBJECTS_POSITION",
+	"OPTION_ONE",
+	"OPTION_TWO",
+	"OPTION_THREE",
+	"NOT_QUEUEABLE",
+	"SINGLE_USE_COMMAND",
+	"---DO-NOT-USE---",
+	"SCRIPT_ONLY",
+	"IGNORES_UNDERPOWERED",
+	"ALLOW_ROCK_TARGET",
+	"HIDE_WHILE_DISABLED",
+	"TOGGLE_IMAGE_ON_WEAPON",
+	"TOGGLE_IMAGE_ON_WEAPONSET",
+	"TOGGLE_IMAGE_ON_FORMATION",
+	"MOUNTED_ONLY",
+	"UNMOUNTED_ONLY",
+	"NONPRESSABLE",
+	"AUTO_ABILITY_TRIGGERED",
+	"ON_GROUND_ONLY",
+	"CANCELABLE",
+	NULL
+};
+// 0x010A159C
+extern const LookupListRec TheCommandWeaponSlotLookup[] = {
+	{ "PRIMARY", 0 },
+	{ "SECONDARY", 1 },
+	{ "TERTIARY", 2 },
+	{ NULL, 0 }
+};
+// 0x010FA380
+extern const LookupListRec TheCommandButtonBorderLookup[] = {
+	{ "NONE", 0 },
+	{ "BUILD", 1 },
+	{ "UPGRADE", 2 },
+	{ "ACTION", 3 },
+	{ "SYSTEM", 4 },
+	{ "ALTERED", 5 },
+	{ NULL, 0 }
+};
+// 0x012B6078
+const char *TheCommandRadiusCursorNames[] = {
+	"NONE",
+	"ATTACK_DAMAGE_AREA",
+	"ATTACK_SCATTER_AREA",
+	"ATTACK_CONTINUE_AREA",
+	"GUARD_AREA",
+	"EMERGENCY_REPAIR",
+	"FRIENDLY_SPECIALPOWER",
+	"OFFENSIVE_SPECIALPOWER",
+	"SUPERWEAPON_SCATTER_AREA",
+	"PARTICLECANNON",
+	"A10STRIKE",
+	"CARPETBOMB",
+	"DAISYCUTTER",
+	"PARADROP",
+	"REVEAL_MAP_AREA",
+	"SPELL_BOOK_ELVEN_WOOD",
+	"SPELL_BOOK_TAINT",
+	"NUCLEARMISSILE",
+	"ARTILLERYBARRAGE",
+	"CLUSTERMINES",
+	"SCUDSTORM",
+	"ANTHRAXBOMB",
+	"AMBUSH",
+	"RADAR",
+	"SPYDRONE",
+	"ARROWSTORM",
+	"LIGHTNING_SWORD",
+	"SUMMON_BALROG",
+	"FIRE_BREATH",
+	"TRAINING",
+	"LEAP",
+	"SUMMON_OATH_BREAKERS",
+	"ATHELAS",
+	"FELL_BEAST_SWOOP",
+	"EAGLE_SWOOP",
+	"INDUSTRY",
+	"DEVASTATION",
+	"TAINT",
+	"EYE_OF_SAURON",
+	"HEAL",
+	"ELVEN_ALLIES",
+	"ROHAN_ALLIES",
+	"ELVEN_WOOD",
+	"ENT_ALLIES",
+	"ARMY_OF_THE_DEAD",
+	"EAGLE_ALLIES",
+	"KINGS_FAVOR",
+	"DOMINATE",
+	"SPEECH_CRAFT",
+	"CAPTAIN_OF_GONDOR",
+	"ARCHERY_TRAINING",
+	"WAR_CHANT",
+	"PALANTIR_VISION",
+	NULL
+};
+// 0x010FA3B8, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse CommandButton::m_commandButtonFieldParseTable[] = {
+	{ "Command", CommandButton::parseCommand, NULL, 0x10 },
+	{ "Options", INI::parseBitString32, TheCommandButtonOptionNames, 0x18 },
+	{ "Object", INI::parseThingTemplate, NULL, 0x1c },
+	{ "Upgrade", INI::parseUpgradeTemplate, NULL, 0x20 },
+	{ "NeededUpgrade", INI::parseUpgradeTemplate, NULL, 0x24 },
+	{ "BuildUpgrades", (INIFieldParseProc)&__identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x28 },
+	{ "WeaponSlot", INI::parseLookupList, TheCommandWeaponSlotLookup, 0x6c },
+	{ "WeaponSlotToggle1", INI::parseLookupList, TheCommandWeaponSlotLookup, 0x70 },
+	{ "WeaponSlotToggle2", INI::parseLookupList, TheCommandWeaponSlotLookup, 0x74 },
+	{ "WeaponSlotToggle3", INI::parseLookupList, TheCommandWeaponSlotLookup, 0x78 },
+	{ "FlagsUsedForToggle", (INIFieldParseProc)&__identifier("?Rva001EB560@@YAXPAVGen008509C0@@HPAVGen00049A2B@@@Z"), NULL, 0x7c },
+	{ "MaxShotsToFire", INI::parseInt, NULL, 0x80 },
+	{ "Science", INI::parseScienceVector, NULL, 0x84 },
+	{ "SpecialPower", INI::parseSpecialPowerTemplate, NULL, 0x34 },
+	{ "TextLabel", (INIFieldParseProc)&__identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x44 },
+	{ "DescriptLabel", (INIFieldParseProc)&__identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x50 },
+	{ "PurchasedLabel", INI::parseAsciiString, NULL, 0x5c },
+	{ "ConflictingLabel", INI::parseAsciiString, NULL, 0x60 },
+	{ "LacksPrerequisiteLabel", INI::parseAsciiString, NULL, 0x64 },
+	{ "ButtonImage", (INIFieldParseProc)&__identifier("?parseAsciiStringVector@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x94 },
+	{ "CursorName", INI::parseAsciiString, NULL, 0x3c },
+	{ "InvalidCursorName", INI::parseAsciiString, NULL, 0x40 },
+	{ "ButtonBorderType", INI::parseLookupList, TheCommandButtonBorderLookup, 0x90 },
+	{ "RadiusCursorType", INI::parseIndexList, TheCommandRadiusCursorNames, 0x38 },
+	{ "UnitSpecificSound", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xa8 },
+	{ "UnitSpecificSoundGroup", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xb4 },
+	{ "UnitSpecificSound2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xc0 },
+	{ "UnitSpecificSoundGroup2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xcc },
+	{ "SetAutoAbilityUnitSound", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xd8 },
+	{ "SetAutoAbilityUnitSoundGroup", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xe4 },
+	{ "SetAutoAbilityUnitSound2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xf0 },
+	{ "SetAutoAbilityUnitSoundGroup2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0xfc },
+	{ "UnsetAutoAbilityUnitSound", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x108 },
+	{ "UnsetAutoAbilityUnitSoundGroup", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x114 },
+	{ "UnsetAutoAbilityUnitSound2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x120 },
+	{ "UnsetAutoAbilityUnitSoundGroup2", (INIFieldParseProc)&__identifier("?rva000BD640@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x12c },
+	{ "DoubleClick", (INIFieldParseProc)&__identifier("?parseDoubleClick@CommandButton@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x14c },
+	{ "Radial", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x14d },
+	{ "ShowProductionCount", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x150 },
+	{ "InPalantir", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x14e },
+	{ "IsClickable", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x151 },
+	{ "ShowButton", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x152 },
+	{ "RequireLevel", INI::parseInt, NULL, 0x154 },
+	{ "RequiresValidContainer", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x153 },
+	{ "AutoAbility", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x158 },
+	{ "AffectsAllies", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x174 },
+	{ "AffectsKindOf", (INIFieldParseProc)&__identifier("?parseFromINI@?$BitFlags@$0HE@@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x15c },
+	{ "TriggerWhenReady", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x175 },
+	{ "PresetRange", (INIFieldParseProc)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x178 },
+	{ "AutoDelay", (INIFieldParseProc)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x17c },
+	{ "NeedDamagedTarget", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x180 },
+	{ "CommandTrigger", INI::parseAsciiString, NULL, 0x184 },
+	{ "EnableOnModelCondition", (INIFieldParseProc)&__identifier("?Rva00369AD0@@YAXPAVGen008509C0@@HPAVGen000140D8@@@Z"), NULL, 0x188 },
+	{ "DisableOnModelCondition", (INIFieldParseProc)&__identifier("?Rva00369AD0@@YAXPAVGen008509C0@@HPAVGen000140D8@@@Z"), NULL, 0x1b0 },
+	{ NULL, NULL, NULL, 0 }
 };
 // Retail loads TheScienceStore here, not TheControlBar, and calls
 // ScienceStore::friend_lookupScience -- the seventeen bytes at 0x000B8F40 are
