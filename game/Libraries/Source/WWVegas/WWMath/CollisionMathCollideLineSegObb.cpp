@@ -56,6 +56,7 @@
 */
 struct BoxTestStruct
 {
+	BoxTestStruct();
 	Vector3		Min;
 	Vector3		Max;
 	Vector3		P0;
@@ -65,6 +66,8 @@ struct BoxTestStruct
 	int			Axis;
 	int			Side;
 };
+
+BoxTestStruct::BoxTestStruct() {}
 
 /*
 ** Enumeration which can be used to categorize a point with respect to the projection
