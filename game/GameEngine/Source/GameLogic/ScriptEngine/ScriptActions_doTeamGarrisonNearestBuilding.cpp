@@ -273,6 +273,9 @@ private:
 	Object *m_head;
 };
 
+extern "C" void *__identifier("??_7PartitionFilterSameMapStatus@@6B@")[];
+extern "C" void *__identifier("??_7PartitionFilter@@6B@")[];
+
 class PartitionFilter
 {
 public:
@@ -288,13 +291,13 @@ public:
 	PartitionFilterSameMapStatus(const Object *object)
 	{
 		m_next = 0;
-		m_vptr = 0x01085dd0;
+		m_vptr = (UnsignedInt)__identifier("??_7PartitionFilterSameMapStatus@@6B@");
 		m_object = object;
 	}
 
 	~PartitionFilterSameMapStatus(void)
 	{
-		m_vptr = 0x01083b5c;
+		m_vptr = (UnsignedInt)__identifier("??_7PartitionFilter@@6B@");
 	}
 
 	const Object *m_object;
@@ -315,7 +318,7 @@ public:
 
 	~PartitionFilterGarrisonableByPlayer(void)
 	{
-		m_vptr = 0x01083b5c;
+		m_vptr = (UnsignedInt)__identifier("??_7PartitionFilter@@6B@");
 	}
 
 	const Player *m_player;

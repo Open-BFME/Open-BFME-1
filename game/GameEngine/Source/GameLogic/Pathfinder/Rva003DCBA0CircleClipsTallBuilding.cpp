@@ -29,7 +29,7 @@ public:
 
 #define BFME_HAVE_COORD3D
 #define THING_TU_MEMBERS const Coord3D *getPosition() const { return &m_cachedPos; }
-#define OBJECT_TU_MEMBERS const GeometryInfo &getGeometryInfo() const { return *(const GeometryInfo *)m_geometryInfo; }
+#define OBJECT_TU_MEMBERS const GeometryInfo &getGeometryInfo_LocalView() const { return *(const GeometryInfo *)m_geometryInfo; }
 #include "object.h"
 
 class Object;
@@ -56,7 +56,7 @@ private:
 	KindOfMaskType m_mustBeClear;
 };
 
-__declspec(noinline) PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
+inline __declspec(noinline) PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
     const KindOfMaskType &mustBeSet, const KindOfMaskType &mustBeClear)
     : m_mustBeSet(mustBeSet), m_mustBeClear(mustBeClear) {}
 
@@ -135,7 +135,7 @@ Bool Rva003DCBA0::circleClipsTallBuilding(const Coord3D *from,
 		(int)to, *(const int *)&circleRadius, FROM_BOUNDINGSPHERE_2D,
 		(int)&PartitionFilterAcceptByKindOf(MAKE_KINDOF_MASK(Rva003DCBA0KindBit65), KINDOFMASK_NONE));
 	if (tallBuilding) {
-		Real radius = tallBuilding->getGeometryInfo().getBoundingCircleRadius()
+		Real radius = tallBuilding->getGeometryInfo_LocalView().getBoundingCircleRadius()
 			+ 20.0f;
 		computeNormalRadialOffset(*from, *adjustTo, *to, tallBuilding,
 			circleRadius + radius);
@@ -143,7 +143,7 @@ Bool Rva003DCBA0::circleClipsTallBuilding(const Coord3D *from,
 			(int)adjustTo, *(const int *)&circleRadius, FROM_BOUNDINGSPHERE_2D,
 			(int)&PartitionFilterAcceptByKindOf(MAKE_KINDOF_MASK(Rva003DCBA0KindBit65), KINDOFMASK_NONE));
 		if (otherTallBuilding && otherTallBuilding != tallBuilding) {
-			radius = otherTallBuilding->getGeometryInfo()
+			radius = otherTallBuilding->getGeometryInfo_LocalView()
 				.getBoundingCircleRadius() + 20.0f;
 			Coord3D tmpTo = {adjustTo->x, adjustTo->y, adjustTo->z};
 			computeNormalRadialOffset(*from, *adjustTo, tmpTo,

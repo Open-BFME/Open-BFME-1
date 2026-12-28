@@ -11,6 +11,18 @@ class INI
 {
 public:
 	void initFromINI(void *, const FieldParse *);
+	static void parseICoord2D(INI *, void *, void *, const void *);
+	static void parseMappedImage(INI *, void *, void *, const void *);
+	static void parseColorInt(INI *, void *, void *, const void *);
+	static void parseInt(INI *, void *, void *, const void *);
+};
+
+struct FieldParse
+{
+	const char *token;
+	void (__cdecl *parse)(INI *, void *, void *, const void *);
+	const void *userData;
+	int offset;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ShellMenuScheme.h
@@ -55,19 +67,28 @@ private:
 	friend class ShellMenuSchemeManager;
 };
 
-// Retail 0x0110B638: the ImagePart field-parse table. The dir32 record spells the
-// datum as a const byte array (?g_shellMenuSchemeImageFieldParse@@3QBEB), which is
-// the only spelling the table's own TU can emit until its three parse functions
-// (retail 0x00C53420 x2, 0x0040FC3B) are in the ledger, so reference it that way
-// and cast. Retired spelling this TU alone emitted:
-// ?g_shellMenuSchemeImageFieldParse@@3QBUFieldParse@@B
-extern const unsigned char g_shellMenuSchemeImageFieldParse[];
-// Retail 0x0110B6A0: the LinePart field-parse table, same story as the ImagePart
-// one above (record spelling ?g_shellMenuSchemeLineFieldParse@@3QBEB; its four
-// entries are StartPosition/EndPosition/Width/Color at +0x00/+0x10/+0x20/+0x30
-// then a terminator). Retired spelling this TU alone emitted:
-// ?g_shellMenuSchemeLineFieldParse@@3QBUFieldParse@@B
-extern const unsigned char g_shellMenuSchemeLineFieldParse[];
+// Retail 0x0110B638 (64 bytes): the ImagePart field-parse table. ImageName is
+// parsed through ILT 0x0000FC3B (-> INI::parseMappedImage 0x000BAAA0). The dir32
+// record's older spelling of the datum is ?g_shellMenuSchemeImageFieldParse@@3QBEB.
+extern const FieldParse g_shellMenuSchemeImageFieldParse[] =
+{
+	{ "Position", INI::parseICoord2D, 0, 0x04 },
+	{ "Size", INI::parseICoord2D, 0, 0x0C },
+	{ "ImageName", INI::parseMappedImage, 0, 0x14 },
+	{ 0, 0, 0, 0 }
+};
+// Retail 0x0110B6A0 (80 bytes): the LinePart field-parse table (older
+// record spelling ?g_shellMenuSchemeLineFieldParse@@3QBEB); its four
+// entries are StartPosition/EndPosition/Color/Width at +0x00/+0x10/+0x20/+0x30
+// then a terminator.
+extern const FieldParse g_shellMenuSchemeLineFieldParse[] =
+{
+	{ "StartPosition", INI::parseICoord2D, 0, 0x00 },
+	{ "EndPosition", INI::parseICoord2D, 0, 0x08 },
+	{ "Color", INI::parseColorInt, 0, 0x14 },
+	{ "Width", INI::parseInt, 0, 0x10 },
+	{ 0, 0, 0, 0 }
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ShellMenuScheme.h
 class ShellMenuSchemeManager
@@ -82,7 +103,7 @@ void __cdecl ShellMenuSchemeManager::parseImagePart(INI *ini, void *instance,
 	void *, const void *)
 {
 	ShellMenuSchemeImage *schemeImage = new ShellMenuSchemeImage;
-	ini->initFromINI(schemeImage, (const FieldParse *)g_shellMenuSchemeImageFieldParse);
+	ini->initFromINI(schemeImage, g_shellMenuSchemeImageFieldParse);
 
 	if (schemeImage != 0)
 	{
@@ -96,7 +117,7 @@ void __cdecl ShellMenuSchemeManager::parseLinePart(INI *ini, void *instance,
 	void *, const void *)
 {
 	ShellMenuSchemeLine *schemeLine = new ShellMenuSchemeLine;
-	ini->initFromINI(schemeLine, (const FieldParse *)g_shellMenuSchemeLineFieldParse);
+	ini->initFromINI(schemeLine, g_shellMenuSchemeLineFieldParse);
 
 	if (schemeLine != 0)
 	{

@@ -53,7 +53,9 @@ protected:
 // machine's own vtable, 0x01096650, is the one the compiler stores.
 //
 // The three state constructors belong in this unit: the machine's constructor
-// matches retail only while their bodies are visible to it.
+// matches retail only while their bodies are visible to it. The inline _LocalView
+// spellings keep these expanded copies off the names whose rowed bodies live in
+// StateSelfNamingCtors.cpp and StateSelfNamingCtorsWithFields.cpp.
 #define _bfmeVftAIHarvestApproachSiteState __identifier("??_7Rva0015FD00State@@6B@")
 extern "C" void *_bfmeVftAIHarvestApproachSiteState[];
 #define _bfmeVftRva0015FDB0State __identifier("??_7Rva0015FDB0State@@6B@")
@@ -61,44 +63,47 @@ extern "C" void *_bfmeVftRva0015FDB0State[];
 #define _bfmeVftRva0015FE20State __identifier("??_7Rva0015FE20State@@6B@")
 extern "C" void *_bfmeVftRva0015FE20State[];
 
-class Rva0015FD00State : public AIInternalMoveToState
+class Rva0015FD00State_LocalView : public AIInternalMoveToState
 {
 public:
-	Rva0015FD00State(void *machine);
+	Rva0015FD00State_LocalView(void *machine);
 };
 
-Rva0015FD00State::Rva0015FD00State(void *machine)
+// ??0Rva0015FD00State_LocalView@@QAE@PAX@Z absent-from-retail
+inline Rva0015FD00State_LocalView::Rva0015FD00State_LocalView(void *machine)
 	: AIInternalMoveToState(machine, AsciiString("AIHarvestApproachSiteState"))
 {
 	m_vptr = _bfmeVftAIHarvestApproachSiteState;
 }
 
-class Rva0015FDB0State : public Rva000A19E0StateBase
+class Rva0015FDB0State_LocalView : public Rva000A19E0StateBase
 {
 public:
-	Rva0015FDB0State(void *machine);
+	Rva0015FDB0State_LocalView(void *machine);
 
 private:
 	unsigned int m_stateField24;
 };
 
-Rva0015FDB0State::Rva0015FDB0State(void *machine)
+// ??0Rva0015FDB0State_LocalView@@QAE@PAX@Z absent-from-retail
+inline Rva0015FDB0State_LocalView::Rva0015FDB0State_LocalView(void *machine)
 	: Rva000A19E0StateBase(machine, AsciiString("AIHarvestPrepareSiteState"))
 {
 	m_vptr = _bfmeVftRva0015FDB0State;
 	m_stateField24 = 0;
 }
 
-class Rva0015FE20State : public Rva000A19E0StateBase
+class Rva0015FE20State_LocalView : public Rva000A19E0StateBase
 {
 public:
-	Rva0015FE20State(void *machine);
+	Rva0015FE20State_LocalView(void *machine);
 
 private:
 	unsigned int m_stateField24;
 };
 
-Rva0015FE20State::Rva0015FE20State(void *machine)
+// ??0Rva0015FE20State_LocalView@@QAE@PAX@Z absent-from-retail
+inline Rva0015FE20State_LocalView::Rva0015FE20State_LocalView(void *machine)
 	: Rva000A19E0StateBase(machine, AsciiString("AIHarvestWorkSiteState"))
 {
 	m_vptr = _bfmeVftRva0015FE20State;
@@ -119,7 +124,7 @@ protected:
 AIHarvestMachine::AIHarvestMachine(Object *owner)
 	: StateMachine(owner, AsciiString("AIHarvestMachine"), false)
 {
-	defineState(0, (State *)new Rva0015FD00State(this), 1, 9999, 0);
-	defineState(1, (State *)new Rva0015FDB0State(this), 2, 0, 0);
-	defineState(2, (State *)new Rva0015FE20State(this), 9998, 9999, 0);
+	defineState(0, (State *)new Rva0015FD00State_LocalView(this), 1, 9999, 0);
+	defineState(1, (State *)new Rva0015FDB0State_LocalView(this), 2, 0, 0);
+	defineState(2, (State *)new Rva0015FE20State_LocalView(this), 9998, 9999, 0);
 }

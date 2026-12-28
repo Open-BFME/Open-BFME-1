@@ -482,3 +482,7 @@ void ScriptActions::doTeamUseCommandButtonOnNearestObjectType(
 			useCommandButtonOnNearestThing_002FDAC0(member, button, thingTemplate);
 	}
 }
+
+// The pin sits on ILT 0x00026EF4; the row of its body spells Coord3D as a class.
+// Calling that name through a member pointer moves registers in all three rows here.
+#pragma comment(linker, "/alternatename:?doCommandButtonAtPosition@Object@@QAEXPBVCommandButton@@PBUCoord3D@@W4CommandSourceType@@_N@Z=?j_00026ef4@@YAXXZ")

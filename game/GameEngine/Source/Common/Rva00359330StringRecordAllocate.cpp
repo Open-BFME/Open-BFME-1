@@ -44,6 +44,11 @@ struct Gen_t_00356ed0_p4pod
 {
 	int m_value;
 };
+// Declared only: the matched body is linked from tgrid_111.cpp.
+namespace _STL
+{
+template <> void vector<Gen_t_00356ed0_p4pod >::reserve(size_t);
+}
 
 // The element names are the ones the ledger holds for the two insert overflow
 // helpers (0x0035AFC0 and 0x0035B130).

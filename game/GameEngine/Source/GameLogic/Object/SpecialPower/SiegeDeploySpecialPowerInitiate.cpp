@@ -89,6 +89,16 @@ public:
 	UnsignedInt m_bits[6];
 };
 
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
+
 struct VptrZeroBlock24
 {
 	UnsignedInt m_dwords[6];
@@ -314,7 +324,7 @@ void SiegeDeploySpecialPower::rva002672B0(const void *specialPowerTemplate, cons
 	{
 		BfmeWideResult hits = ((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC((Int)&targetObj->m_position,
 			*(const Int *)&getData()->m_searchRadius, 0,
-			(Int)&Rva00251980VptrZeroBlockObject(*(const VptrZeroBlock24 *)&BitFlags<192>(BitFlags<192>::kInit, 0x3B)), 1);
+			(Int)&Rva00251980VptrZeroBlockObject(*(const VptrZeroBlock24 *)&KindOfMaskTypeAltThunk(BitFlags<192>::kInit, 0x3B)), 1);
 		Object *other;
 		while ((other = hits.next()) != 0)
 		{

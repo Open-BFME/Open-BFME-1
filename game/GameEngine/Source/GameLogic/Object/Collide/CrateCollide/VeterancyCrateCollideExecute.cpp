@@ -89,7 +89,7 @@ struct Rva00218EE0Item
     Object *m_object;
     float m_distance;
 };
-struct Rva00218EE0Payload
+struct BfmeObjectIterator
 {
     std::vector<Rva00218EE0Item> m_items;
     Rva00218EE0Item *m_cursor;
@@ -97,7 +97,7 @@ struct Rva00218EE0Payload
 };
 struct BfmeWideResult
 {
-    Rva00218EE0Payload *m_value;
+    BfmeObjectIterator *m_value;
     ~BfmeWideResult()
     {
         --m_value->m_refCount;

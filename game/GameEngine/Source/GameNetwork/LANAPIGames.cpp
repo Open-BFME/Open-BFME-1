@@ -56,7 +56,7 @@ class UnicodeString
 public:
 	~UnicodeString() { ((StringBase<WideChar> *)this)->releaseBuffer(); }
 
-	Int compareNoCase(const UnicodeString &other) const
+	Int compareNoCase_LocalView(const UnicodeString &other) const
 	{
 		return ((const StringBase<WideChar> *)this)->compareNoCase(*(const StringBase<WideChar> *)&other);
 	}
@@ -86,7 +86,7 @@ public:
 		return m_data ? reinterpret_cast<const char *>(m_data) + 8 : &TheNullChr;
 	}
 
-	int getLength() const
+	int getLength_LocalView() const
 	{
 		return m_data ? *reinterpret_cast<const UnsignedShort *>(
 			reinterpret_cast<const UnsignedByte *>(m_data) + 4) : 0;
@@ -240,7 +240,7 @@ void LANAPI::addGame( LANGameInfo *game )
 	}
 	else
 	{
-		if (game->getName().compareNoCase(m_games->getName()) < 0)
+		if (game->getName().compareNoCase_LocalView(m_games->getName()) < 0)
 		{
 			game->setNext(m_games);
 			m_games = game;
@@ -249,7 +249,7 @@ void LANAPI::addGame( LANGameInfo *game )
 		else
 		{
 			LANGameInfo *g = m_games;
-			while (g->getNext() && g->getNext()->getName().compareNoCase(game->getName()) > 0)
+			while (g->getNext() && g->getNext()->getName().compareNoCase_LocalView(game->getName()) > 0)
 			{
 				g = g->getNext();
 			}
@@ -268,7 +268,7 @@ void LANAPI::handleHasMap(LANMessage *msg, UnsignedInt senderIP)
 		AsciiString portableMapName = TheGameState->realMapPathToPortableMapPath(m_currentGame->getMap());
 		if (msg->mapCRC != BFMEComputeCRC(
 			reinterpret_cast<const unsigned char *>(portableMapName.str()),
-			portableMapName.getLength(), 0))
+			portableMapName.getLength_LocalView(), 0))
 		{
 			return;
 		}

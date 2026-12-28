@@ -52,16 +52,25 @@ class GeometryInfo
 public:
 	GeometryInfo(GeometryType type, Bool isSmall, Real height,
 		Real majorRadius, Real minorRadius);
-	// ??1Rva000FFCA0@@QAE@XZ
-	~GeometryInfo()
-	{
-		typedef void (__fastcall *DestroyCall)(GeometryInfo *);
-		((DestroyCall)j_000309f4)(this);
-	}
 
 private:
 	void *m_vtable;
 	unsigned char m_unmodelled[0x58];
+};
+
+// The destructor call sits in its own class: a forwarding ??1GeometryInfo here
+// would compete with the copies compiled from the shared header.
+class GeometryInfo_LocalView : public GeometryInfo
+{
+public:
+	GeometryInfo_LocalView(GeometryType type, Bool isSmall, Real height,
+		Real majorRadius, Real minorRadius)
+		: GeometryInfo(type, isSmall, height, majorRadius, minorRadius) {}
+	~GeometryInfo_LocalView()
+	{
+		typedef void (__fastcall *DestroyCall)(GeometryInfo *);
+		((DestroyCall)j_000309f4)(this);
+	}
 };
 
 class TerrainVisual
@@ -118,7 +127,14 @@ struct VptrZeroBlock24
 	}
 };
 
-class Rva000C3DD0VptrZeroBlockObject : public PartitionFilter
+// Retail's table for this filter holds this class's matched Allow in slot 1.
+class __declspec(novtable) PartitionFilterAcceptByKindOf : public PartitionFilter
+{
+public:
+	virtual bool Allow(const Object &) const;
+};
+
+class Rva000C3DD0VptrZeroBlockObject : public PartitionFilterAcceptByKindOf
 {
 public:
 	// Complete body of the 102-byte constructor at 0x000C3DD0; visible and
@@ -127,7 +143,6 @@ public:
 		const VptrZeroBlock24 &first, const VptrZeroBlock24 &second)
 		: m_first(first), m_second(second) {}
 	virtual ~Rva000C3DD0VptrZeroBlockObject() {}
-	virtual bool Allow(const Object &) const;
 
 	VptrZeroBlock24 m_first;
 	VptrZeroBlock24 m_second;
@@ -146,7 +161,7 @@ struct Rva001AE1E0Entry
 	unsigned unknown04;
 };
 
-struct Rva001AE1E0ResultData
+struct BfmeObjectIterator
 {
 	std::vector<Rva001AE1E0Entry> entries;
 	Rva001AE1E0Entry *current;
@@ -155,7 +170,7 @@ struct Rva001AE1E0ResultData
 
 struct BfmeWideResult
 {
-	Rva001AE1E0ResultData *value;
+	BfmeObjectIterator *value;
 
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &);
@@ -244,7 +259,7 @@ void BfmeT1035::bfmeUse1035(BfmeX1035 *p, int b)
 	while (iterator.next(obj))
 		TheGameLogic->destroyObject(obj);
 
-	GeometryInfo geom(GEOMETRY_CYLINDER, false, 25.0f, 25.0f, 25.0f);
+	GeometryInfo_LocalView geom(GEOMETRY_CYLINDER, false, 25.0f, 25.0f, 25.0f);
 	{
 		Coord3D pos;
 		pos.x = p->m_pos.x;

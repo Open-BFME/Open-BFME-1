@@ -38,14 +38,26 @@ struct Coord3D
 template <> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"
 
-inline __declspec(noinline) float Coord3D::GetLengthEstimate() const
+static __forceinline float estimateLength2D(float a, float b)
 {
-	float ax = (float)fabs(x), ay = (float)fabs(y), az = (float)fabs(z);
-	float xy = ax > ay ? ax + 0.25f * ay : ay + 0.25f * ax;
-	return xy > az ? xy + 0.25f * az : az + 0.25f * xy;
+	if (a > b)
+		return a + 0.25f * b;
+	return b + 0.25f * a;
 }
 
-inline float Coord3D::GetLengthEstimate2D() const
+inline __declspec(noinline) float Coord3D::GetLengthEstimate() const
+{
+	// Same expression as Coord3D.cpp, so this copy is retail's body too.
+	float ax = fabs(x);
+	float ay = fabs(y);
+	float xy = estimateLength2D(ax, ay);
+	float az = fabs(z);
+	if (xy > az)
+		return estimateLength2D(ax, ay) + 0.25f * az;
+	return az + 0.25f * estimateLength2D(ax, ay);
+}
+
+__forceinline float Coord3D::GetLengthEstimate2D() const
 {
 	if (fabs(x) > fabs(y))
 		return fabs(x) + 0.25f * fabs(y);
@@ -277,6 +289,15 @@ template <int N> __declspec(noinline) BitFlags<N>::BitFlags(BogusInitType, int a
 
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
 class PartitionFilter
 {
@@ -462,7 +483,7 @@ UpdateSleepTime AnimalAIUpdate::update()
 				"CritterDesync:  animal %s(%d) dice roll suceeded for wanderpercentage",
 				animalDebugName(animal), animalID(animal));
 		Object *emitter = ThePartitionManager->getClosestObject(animalPosition(animal),
-			(float)data->m_fleeRange, 1, &PartitionFilterAcceptByKindOf(KindOfMaskType(KindOfMaskType::kInit, 0x91), KINDOFMASK_NONE));
+			(float)data->m_fleeRange, 1, &PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(KindOfMaskType::kInit, 0x91), KINDOFMASK_NONE));
 		rva1fc(LOCOMOTORSET_NORMAL);
 		if (emitter)
 		{

@@ -37,12 +37,12 @@ template <Int NUMBITS>
 class BitFlags
 {
 public:
-	enum BogusInitType
+	enum BogusInitType_LocalView	// keeps the expanded constructor off the shared name
 	{
 		kInit = 0
 	};
 
-	BitFlags(BogusInitType, Int idx)
+	BitFlags(BogusInitType_LocalView, Int idx)
 	{
 		memset(m_bits, 0, sizeof(m_bits));
 		m_bits[idx >> 5] |= 1u << (idx & 31);
@@ -98,7 +98,7 @@ public:
 		return *reinterpret_cast<const GeometryInfo *>(m_geometryInfo);
 	}
 
-	Real friend_calcVisionRange() const
+	Real friend_calcVisionRange_LocalView() const
 	{
 		return m_visionRange;
 	}
@@ -114,8 +114,8 @@ private:
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Thing.h
-#define THING_TU_MEMBERS const ThingTemplate *getTemplate() const { const ThingTemplate *tmpl = m_template; if (tmpl && tmpl->m_nextOverride) tmpl = static_cast<const ThingTemplate *>(tmpl->m_nextOverride->getFinalOverride()); return tmpl; }
-#define OBJECT_TU_MEMBERS UnsignedInt getKindOfWord(Int word) const { return getTemplate()->getKindOfWord(word); } UnsignedInt getStatusBits() const { return m_privateStatus; }
+#define THING_TU_MEMBERS const ThingTemplate *getTemplate_LocalView() const { const ThingTemplate *tmpl = m_template; if (tmpl && tmpl->m_nextOverride) tmpl = static_cast<const ThingTemplate *>(tmpl->m_nextOverride->getFinalOverride()); return tmpl; }
+#define OBJECT_TU_MEMBERS UnsignedInt getKindOfWord(Int word) const { return getTemplate_LocalView()->getKindOfWord(word); } UnsignedInt getStatusBits() const { return m_privateStatus; }
 #include "../../GameLogic/Object/object.h"
 
 struct SimpleObjectIteratorClump
@@ -124,7 +124,7 @@ struct SimpleObjectIteratorClump
 	Int m_distanceBits;
 };
 
-struct SimpleObjectIterator
+struct BfmeObjectIterator
 {
 	_STL::vector<SimpleObjectIteratorClump> m_entries;
 	SimpleObjectIteratorClump *m_cursor;
@@ -134,7 +134,7 @@ struct SimpleObjectIterator
 struct BfmeWideResult
 {
 public:
-	SimpleObjectIterator *m_mpo;
+	BfmeObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
 
@@ -268,7 +268,7 @@ protected:
 // ?addBibs@BuildAssistant@@UAEXPBUCoord3D@@PBVThingTemplate@@@Z
 void BuildAssistant::addBibs(const Coord3D *worldPos, const ThingTemplate *build)
 {
-	Real range = build->friend_calcVisionRange();
+	Real range = build->friend_calcVisionRange_LocalView();
 	range += 3 * build->getTemplateGeometryInfo().getMajorRadius();
 
 	const BfmeWideResult &found =

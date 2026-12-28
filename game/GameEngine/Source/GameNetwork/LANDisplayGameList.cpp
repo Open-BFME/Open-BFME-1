@@ -39,14 +39,15 @@ public:
 	~UnicodeString() {}
 
 	const WideChar *str() const { return m_data ? m_data->data : L""; }
-	Int getLength() const { return m_data ? m_data->length : 0; }
+	// Expanded in place here; the _LocalView names keep these copies off the shared ones.
+	Int getLength_LocalView() const { return m_data ? m_data->length : 0; }
 
-	UnicodeString &operator=(const WideChar *text)
+	UnicodeString &assign_LocalView(const WideChar *text)
 	{
 		set(text, wcslen(text));
 		return *this;
 	}
-	void concat(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength()); }
+	void concatDisplay_LocalView(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength_LocalView()); }
 
 	void __cdecl format(UnicodeString fmt, ...);		// 0x00889190
 };
@@ -203,12 +204,12 @@ void LANDisplayGameList( GameWindow *gameListbox, LANGameInfo *gameList )
 		while (gameList)
 		{
 			UnicodeString txtGName;
-			txtGName = L"";
+			txtGName.assign_LocalView(L"");
 			if( gameList->isGameInProgress() )
 			{
 				lanDisplayConcat(&txtGName, L"[");
 			}
-			txtGName.concat(gameList->getPlayerName(0));
+			txtGName.concatDisplay_LocalView(gameList->getPlayerName(0));
 			if( gameList->isGameInProgress() )
 			{
 				lanDisplayConcat(&txtGName, L"]");

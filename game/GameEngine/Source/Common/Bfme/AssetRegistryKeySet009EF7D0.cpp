@@ -2,6 +2,10 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 //
+// This file defines only the global wrapper Rva009EC050. The body described
+// below, 0x009EF7D0, is defined in
+// game/Libraries/Source/assetmanager/AssetRegistryKeySet009EF7D0.cpp.
+//
 // A member of the registry g_theAssetRegistry (0x0134FAAC) points at. The
 // layout is the one the landed constructor ??0Gen_dtor_009eb9e0@@QAE@XZ
 // size-checks: the critical section at +0x2C and the hash_map at +0x44 whose
@@ -76,6 +80,7 @@ struct Rva009F2140AssetSetGroup
 		m_active = true;
 	}
 
+	~Rva009F2140AssetSetGroup();	// retail 0x00141CC0, defined in Rva009EB960Ctor.cpp
 	explicit Rva009F2140AssetSetGroup(const KeyTreeCopyView009EE8E0 &tree)
 		: m_tree(tree)
 	{
@@ -133,18 +138,7 @@ private:
 	GenHashMap14C0 m_map44;
 };
 
-Rva009F2140AssetSetGroup AssetManagerImpl::Collect_Keys_009EF7D0()
-{
-	CriticalSectionLock lock(&m_lock2c);
-	LocalKeySet009EF7D0 keys;
-	GenHashMap14C0::iterator it;
-	for (it = m_map44.begin(); it != m_map44.end(); ++it)
-	{
-		keys.m_tree.insert(*(const Rva001408C0Key *)&(*it).first);
-	}
-	return Rva009F2140AssetSetGroup(
-		*(const KeyTreeCopyView009EE8E0 *)&keys.m_tree);
-}
+// Collect_Keys_009EF7D0 is defined in game/Libraries/Source/assetmanager/AssetRegistryKeySet009EF7D0.cpp.
 
 class AssetRegistry;
 extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");

@@ -107,7 +107,14 @@ class BfmeItemDX;
 void bfmePush(BfmeItemDX *object);
 class BfmeHeld99CB0;
 
-class Rva89ACB0Holder
+// The unwind funclet frees through the matched sized delete at 0x00897590.
+class Rva00897590HeaderedDelete
+{
+public:
+	static void operator delete(void *, unsigned);
+};
+
+class Rva89ACB0Holder : public Rva00897590HeaderedDelete
 {
 public:
 	Rva89ACB0Holder(BfmeHeld99CB0 *value);
@@ -118,7 +125,6 @@ public:
 		bfmePush((BfmeItemDX *)object);
 		return object;
 	}
-	static void operator delete(void *object, unsigned size);
 
 private:
 	char m_gap00[0x1c];

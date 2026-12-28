@@ -115,7 +115,7 @@ public:
 		kInit = 0
 	};
 
-	BitFlags(BogusInitType k, Int idx1);					///< 0x000C4B00 (ILT 0x00008D0F)
+	BitFlags(BogusInitType k, Int idx1);					///< canonical copy 0x001C5450
 
 private:
 	UnsignedInt m_bits[NUMBITS / 32];
@@ -123,6 +123,15 @@ private:
 
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
 class Object;
 class PartitionFilter
@@ -268,7 +277,7 @@ Bool StealthUpdate::allowedToStealthAt002ACD90(const Coord3D *pos, const Coord3D
 	{
 		Object *nearby = ThePartitionManager->getClosestObject(pos, 50.0f, FROM_CENTER_2D,
 			Rva0025ED50RootFilter().link(&PartitionFilterAcceptByKindOf(
-				KindOfMaskType(KindOfMaskType::kInit, KIND_5D), KINDOFMASK_NONE)));
+				KindOfMaskTypeAltThunk(KindOfMaskType::kInit, KIND_5D), KINDOFMASK_NONE)));
 		if (!nearby || nearby->isEffectivelyDead())
 		{
 			if (!TheTerrainLogic->queryPointAt001A62D0(pos, 50.0f, true, false))

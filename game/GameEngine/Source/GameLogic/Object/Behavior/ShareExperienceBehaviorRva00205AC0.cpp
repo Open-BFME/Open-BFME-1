@@ -163,7 +163,7 @@ struct SimpleObjectIteratorClump
 	Object *m_object;
 	Real m_distance;
 };
-struct SimpleObjectIterator
+struct BfmeObjectIterator
 {
 	_STL::vector<SimpleObjectIteratorClump> m_entries;
 	SimpleObjectIteratorClump *m_cursor;
@@ -171,7 +171,7 @@ struct SimpleObjectIterator
 };
 struct BfmeWideResult
 {
-	SimpleObjectIterator *m_mpo;
+	BfmeObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
 	~BfmeWideResult()
@@ -192,6 +192,12 @@ class PartitionManager
 {
 public:
 	BfmeWideResult iterate(const Coord3D *, Real, IterOrderType, PartitionFilter *, Bool);
+};
+// PartitionManager::iterate is the wrapper at 0x009F2960, whose row carries this stand-in name.
+class BfmeWideForwardC
+{
+public:
+	BfmeWideResult bfmeForwardWideC(int position, int radius, int order, int filter, int farthest);
 };
 extern PartitionManager *ThePartitionManager;
 
@@ -256,8 +262,9 @@ void ShareExperienceBehavior::rva00205AC0(Real experience)
 		return;
 
 	Bool isKind = object->isKindOf(KINDOF_59);
-	BfmeWideResult iter = ThePartitionManager->iterate(object->getPosition(), data->m_radius, ITER_FASTEST,
-		Rva00260180SelfFilter(object)
+	BfmeWideResult iter = ((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
+		(int)object->getPosition(), *(const int *)&data->m_radius, ITER_FASTEST,
+		(int)Rva00260180SelfFilter(object)
 			.link(&Rva0025ED50RootFilter())
 			->link(&PartitionFilterRelationship(object, 4, false))
 			->link(&PartitionFilterSameMapStatus(object))
@@ -282,3 +289,6 @@ void ShareExperienceBehavior::rva00205AC0(Real experience)
 		}
 	}
 }
+
+// Slot 1 of the retail table 0x01095724 holds this ILT; see the pin.
+#pragma comment(linker, "/alternatename:?Allow@Rva00260180SelfFilter@@UBE_NABVObject@@@Z=?j_00045f02@@YAXXZ")

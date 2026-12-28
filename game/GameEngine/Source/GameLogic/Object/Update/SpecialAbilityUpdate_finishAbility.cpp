@@ -60,6 +60,15 @@ private:
 };
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
 class PartitionFilter
 {
@@ -185,7 +194,7 @@ void SpecialAbilityUpdate::finishAbility()
 				Object *mine = ThePartitionManager->getClosestObject(
 					&pos, data->m_fleeRangeAfterCompletion, 0,
 					PartitionFilterAcceptByKindOf(
-						KindOfMaskType(KindOfMaskType::kInit, 54), KINDOFMASK_NONE).link(&PartitionFilterSamePlayer(player)));
+						KindOfMaskTypeAltThunk(KindOfMaskType::kInit, 54), KINDOFMASK_NONE).link(&PartitionFilterSamePlayer(player)));
 				if (mine)
 				{
 					Coord3D dir;

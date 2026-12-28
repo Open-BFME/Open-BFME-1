@@ -26640,5 +26640,35 @@
   "after_sha256": "3a8d469a478cff3a40e93659e3197b9ba31871e41bdeac777f4f07e99ba9ce53",
   "evidence": "targets/game/reverse/identity_evidence/000e79f0-science-and-rank-store-slots.md",
   "reason": "0x000D3F50 was filed as ScienceStore::init. ScienceStore's table 0x01075F14 holds 0x000E79F0 in the init slot; 0x000D3F50 is in no table and has no caller, so retail gives this copy of the 43-byte body no name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/BuildAssistantAddBibs.cpp",
+  "new_path": "game/GameEngine/Source/Common/System/BuildAssistantAddBibs.cpp",
+  "old_name": "SimpleObjectIterator",
+  "new_name": "BfmeObjectIterator",
+  "before_sha256": "f3fedeaed5caef0611b70d6f44dc50065f7db5fbac688b758ec23ad6abe688db",
+  "after_sha256": "46d53a34bae7334aa65e3899ee4a51b58fe5552b400c10767cfccdf1121cf9fb",
+  "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
+  "reason": "Retail's SimpleObjectIterator (constructor 0x001DDF90, destructor 0x001DDFD0) starts with vtable 0x0109FB9C. This payload has no vtable: a vector at +0x00 and a count at +0x10, destroyed by 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehaviorRva00205AC0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehaviorRva00205AC0.cpp",
+  "old_name": "SimpleObjectIterator",
+  "new_name": "BfmeObjectIterator",
+  "before_sha256": "6672e30cbb849fab20d247f463d123fffe382a02f4d7d47458eabd35739a4ba3",
+  "after_sha256": "2e4dd121d9c961d532c3e7ab880ed42fc266ee55f11588ff93f39d44d1e74d6b",
+  "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
+  "reason": "Retail's SimpleObjectIterator (constructor 0x001DDF90, destructor 0x001DDFD0) starts with vtable 0x0109FB9C. This payload has no vtable: a vector at +0x00 and a count at +0x10, destroyed by 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryIdleState_update.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerPrimaryIdleState_update.cpp",
+  "old_name": "SimpleObjectIterator",
+  "new_name": "BfmeObjectIterator",
+  "before_sha256": "07ac115812d5c41ce2552db778d9353c936a32782f41f4e1d91676d8f05a18c4",
+  "after_sha256": "31bc7764feb09f4d7ed330b6c8ddd7814c9387c4777fe7144dbdd29503a51246",
+  "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
+  "reason": "Retail's SimpleObjectIterator (constructor 0x001DDF90, destructor 0x001DDFD0) starts with vtable 0x0109FB9C. This payload has no vtable: a vector at +0x00 and a count at +0x10, destroyed by 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
  }
 ]

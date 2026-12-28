@@ -69,9 +69,18 @@ private:
 
 typedef BitFlags<192> KindOfMaskType;
 
-#define MAKE_KINDOF_MASK(bit) KindOfMaskType(KindOfMaskType::kInit, (bit))
+#define MAKE_KINDOF_MASK(bit) KindOfMaskTypeAltThunk(KindOfMaskType::kInit, (bit))
 
 extern const KindOfMaskType KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	__declspec(nothrow) KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 
 class Object;
 
@@ -169,7 +178,6 @@ class Object : public Thing
 public:
 	void kill(DamageType damageType = DAMAGE_UNRESISTABLE, DeathType deathType = DEATH_NORMAL);
 	const Coord3D *getPosition() const { return &m_position; }
-	const GeometryInfo &getGeometryInfo() const { return m_geometryInfo; }
 	Object *getContainedBy() const { return m_containedBy; }
 	unsigned char m_pad000[0x38];
 	Coord3D m_position;				// +0x38
@@ -289,7 +297,7 @@ UpdateSleepTime HeightDieUpdate::update( void )
 				Real tallestHeight = 0.0f;
 
 				// scan all objects in the radius of our extent and find the tallest height among them
-				Real range = getObject()->getGeometryInfo().m_boundingCircleRadius;
+				Real range = getObject()->m_geometryInfo.m_boundingCircleRadius;
 				BfmeWideResult iter = reinterpret_cast<BfmeWideForwardC *>(ThePartitionManager)->bfmeForwardWideC( (Int)getObject()->getPosition(),
 					*(Int *)&range, FROM_BOUNDINGSPHERE_3D,
 					(Int)&Rva000C3DD0VptrZeroBlockObject( *(const VptrZeroBlock24 *)&MAKE_KINDOF_MASK( 7 ),
@@ -304,7 +312,7 @@ UpdateSleepTime HeightDieUpdate::update( void )
 						continue;
 
 					// store the height of the tallest object under us
-					thisHeight = obj->getGeometryInfo().getMaxHeightAbovePosition();
+					thisHeight = obj->m_geometryInfo.getMaxHeightAbovePosition();
 					if( thisHeight > tallestHeight )
 						tallestHeight = thisHeight;
 				}

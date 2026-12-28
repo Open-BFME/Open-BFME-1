@@ -47,7 +47,7 @@ public:
 	{
 		return m_text ? (const char *)(m_text + 8) : "";
 	}
-	int getLength() const
+	int getLength_LocalView() const
 	{
 		return m_text ? *(const unsigned short *)(m_text + 4) : 0;
 	}
@@ -56,9 +56,9 @@ public:
 		return ((const StringBase<char> *)this)->compareNoCase(
 			*(const StringBase<char> *)&that);
 	}
-	void concat(const AsciiString &that)
+	void concat_LocalView(const AsciiString &that)
 	{
-		((StringBase<char> *)this)->concat(that.str(), that.getLength());
+		((StringBase<char> *)this)->concat(that.str(), that.getLength_LocalView());
 	}
 
 private:
@@ -88,18 +88,14 @@ Int Template::getUiStrings(AsciiString strings[MAX_PARMS]) const
 	return m_numUiStrings;
 }
 
-Int ScriptAction::getUiStrings(AsciiString strings[MAX_PARMS])
-{
-	const ActionTemplate *pTemplate = TheScriptEngine->getActionTemplate(m_actionType);
-	return pTemplate->getUiStrings(strings);
-}
-
 // ?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ
 AsciiString ScriptAction::getUiText(void)
 {
 	AsciiString uiText;
 	AsciiString strings[MAX_PARMS];
-	Int numStrings = getUiStrings(strings);
+	// ScriptAction::getUiStrings (its own body is in Scripts.cpp), expanded.
+	const ActionTemplate *pTemplate = TheScriptEngine->getActionTemplate(m_actionType);
+	Int numStrings = pTemplate->getUiStrings(strings);
 	Int i;
 
 	if (m_hasWarnings) {
@@ -108,10 +104,10 @@ AsciiString ScriptAction::getUiText(void)
 
 	for (i = 0; i < MAX_PARMS; i++) {
 		if (i < numStrings) {
-			uiText.concat(strings[i]);
+			uiText.concat_LocalView(strings[i]);
 		}
 		if (i < m_numParms) {
-			uiText.concat(m_parms[i]->getUiText());
+			uiText.concat_LocalView(m_parms[i]->getUiText());
 		}
 	}
 

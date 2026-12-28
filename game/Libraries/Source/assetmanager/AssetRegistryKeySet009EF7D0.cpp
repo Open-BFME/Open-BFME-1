@@ -69,6 +69,7 @@ struct Rva009F2140AssetSetGroup
 	bool m_active;
 	unsigned char m_padding[3];
 
+	~Rva009F2140AssetSetGroup();	// retail 0x00141CC0, defined in Rva009EB960Ctor.cpp
 	explicit Rva009F2140AssetSetGroup(const KeyTreeCopyView009EE8E0 &tree)
 		: m_tree(tree)
 	{

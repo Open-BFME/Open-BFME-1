@@ -52,7 +52,7 @@ struct BfmeWideResultItem
 	UnsignedInt m_distance;
 };
 
-struct BfmeWideResultPayload
+struct BfmeObjectIterator
 {
 	std::vector<BfmeWideResultItem> m_items;
 	BfmeWideResultItem *m_cursor;
@@ -61,11 +61,11 @@ struct BfmeWideResultPayload
 
 struct BfmeWideResult
 {
-	BfmeWideResultPayload *m_value;
+	BfmeObjectIterator *m_value;
 
 	~BfmeWideResult()
 	{
-		BfmeWideResultPayload *&payload = m_value;
+		BfmeObjectIterator *&payload = m_value;
 		--payload->m_refCount;
 		if (payload->m_refCount == 0)
 			delete payload;

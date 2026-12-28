@@ -176,7 +176,7 @@ struct Rva0025ED50Entry
 	Object *object;
 	unsigned int unknown04;
 };
-struct Rva0025ED50ResultData
+struct BfmeObjectIterator
 {
 	std::vector<Rva0025ED50Entry> entries;
 	Rva0025ED50Entry *current;
@@ -184,7 +184,7 @@ struct Rva0025ED50ResultData
 };
 struct Rva0025ED50WideResult
 {
-	Rva0025ED50ResultData *value;
+	BfmeObjectIterator *value;
 	Rva0025ED50WideResult();
 	Rva0025ED50WideResult(const Rva0025ED50WideResult &);
 	~Rva0025ED50WideResult()

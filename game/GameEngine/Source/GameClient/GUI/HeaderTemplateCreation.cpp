@@ -43,11 +43,29 @@ public:
 
 typedef char AsciiStringSizeCheck[(sizeof(AsciiString) == 4) ? 1 : -1];
 
-struct FieldParse;
+class INI;
+typedef void (__cdecl *INIFieldParseProc)(INI *, void *, void *, const void *);
+struct FieldParse
+{
+	const char *token;
+	INIFieldParseProc parse;
+	const void *userData;
+	int offset;
+};
 
 class GameFont;
-// Retire ?g_010F9830@@3QBUFieldParse@@B: use the recorded table at VA 0x010F9830.
-extern "C" const FieldParse __identifier("?g_010F9830@@3QBEB")[];
+// Retail 0x010F9830 (64 bytes): the header template field table. The dir32
+// record's older spelling of it is ?g_010F9830@@3QBEB.
+extern "C" void __identifier("?parseQuotedAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern const FieldParse g_010F9830[] =
+{
+	{ "Font", __identifier("?parseQuotedAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x08 },
+	{ "Point", __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x0C },
+	{ "Bold", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x10 },
+	{ 0, 0, 0, 0 }
+};
 
 class HeaderTemplate
 {
@@ -71,7 +89,7 @@ public:
 	// The owning table uses BFME's Font/Point/Bold offsets at +8/+C/+10.
 	const FieldParse *getFieldParse( void ) const
 	{
-		return __identifier("?g_010F9830@@3QBEB");
+		return g_010F9830;
 	}
 
 private:

@@ -69,14 +69,14 @@ struct Rva0025ED50Entry {
     UnsignedInt unknown04;
 };
 
-struct Rva0025ED50ResultData {
+struct BfmeObjectIterator {
     std::vector<Rva0025ED50Entry> entries;
     Rva0025ED50Entry *current;
     Int references;
 };
 
 struct Rva0025ED50WideResult {
-    Rva0025ED50ResultData *value;
+    BfmeObjectIterator *value;
 
     Rva0025ED50WideResult();
     Rva0025ED50WideResult(const Rva0025ED50WideResult &);
@@ -135,7 +135,9 @@ public:
 // is kept for the member call and the canonical global is cast at the use.
 class TerrainLogic;
 extern TerrainLogic *TheTerrainLogic;
-extern Rva002113A0View *TheTacticalView;
+// Likewise EA's `View *TheTacticalView` (0x012F1600), defined in GameClient/View.cpp.
+class View;
+extern View *TheTacticalView;
 class Rva002113A0Owner {
 public:
  void rva002113a0();
@@ -154,7 +156,7 @@ void Rva002113A0Owner::rva002113a0()
   position.y=object->m_position.y;
   position.z=object->m_position.z;
   position.z=((Rva002113A0Terrain *)TheTerrainLogic)->slot18(position.x,position.y,0);
-  TheTacticalView->slot30(&position,data->m_range,0xFFFF8000,0);
+  ((Rva002113A0View *)TheTacticalView)->slot30(&position,data->m_range,0xFFFF8000,0);
  }
  Rva0025ED50WideResult iterator=ThePartitionManager->iterate(
   &object->m_position,data->m_range,ITER_FASTEST,

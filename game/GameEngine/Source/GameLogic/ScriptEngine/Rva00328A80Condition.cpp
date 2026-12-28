@@ -50,6 +50,15 @@ virtual Object *getUnitNamed(Parameter*)=0;
 };
 class BfmeScriptEngine_getPlayerMaskFromAsciiString { public: unsigned short getPlayerMaskFromAsciiString(const AsciiString&,bool*); };
 template<size_t N> class BitFlags { public: enum BogusInitType { kInit=0 }; BitFlags(BogusInitType,int); private: _STL::bitset<N> m_bits; };
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, Int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const BitFlags<192> KINDOFMASK_NONE;
 class Object;
 class PartitionFilter { public: PartitionFilter():m_next(0){} virtual ~PartitionFilter(){}
@@ -58,10 +67,12 @@ class PartitionFilter { public: PartitionFilter():m_next(0){} virtual ~Partition
  PartitionFilter *link(PartitionFilter*); PartitionFilter *m_next; };
 class PartitionFilterPlayer:public PartitionFilter { public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} 
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public: private: const Player*m_player;bool m_match; };
 class PartitionFilterAcceptByKindOf:public PartitionFilter { public: PartitionFilterAcceptByKindOf(const BitFlags<192>&,const BitFlags<192>&); virtual bool Allow(const Object &) const; private: BitFlags<192> setBits,clearBits; };
 class PartitionManager { public: Object *getClosestObject(const Coord3D*,float,int,PartitionFilter*); };
-// WWMath defines Coord3D as a class; the existing engine pin spells the same 12-byte type as struct.
+// getClosestObject is the wrapper at 0x009F26A0, whose row carries a stand-in name.
+extern "C" void __identifier("?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")();
 
 class Rva0036DB90Item;
 class Rva0036DB90Collection { public: Rva0036DB90Item *itemAt(unsigned int) const; };
@@ -82,7 +93,8 @@ bool Rva00328A80Condition::evaluate(Parameter *unitParam, Parameter *targetParam
   Player *player=ThePlayerList->getPlayerFromMask(mask);
   if(player) return false;
   PartitionFilterPlayer playerFilter(0,true);
-  target=ThePartitionManager->getClosestObject(&unit->m_cachedPos,1000000.0f,0,PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit,119),KINDOFMASK_NONE).link(&playerFilter));
+  union { void (*fn)(); Object *(PartitionManager::*call)(const Coord3D*,float,int,PartitionFilter*); } getClosestObject={ __identifier("?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z") };
+  target=(ThePartitionManager->*getClosestObject.call)(&unit->m_cachedPos,1000000.0f,0,PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(BitFlags<192>::kInit,119),KINDOFMASK_NONE).link(&playerFilter));
  }
  if(!target) return false;
  static NameKeyType key=TheNameKeyGenerator->nameToKey("CastleBehavior");

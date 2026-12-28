@@ -62,6 +62,15 @@ class TerrainLogic { public:
 };
 template<unsigned N> class BitFlags { public: enum BogusInitType {kInit}; BitFlags(BogusInitType,int); unsigned bits[6]; };
 extern const BitFlags<192> KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 class PartitionFilter { public:
  PartitionFilter():m_next(0) {} virtual ~PartitionFilter() {}
 	virtual bool Allow(const Object &object) const = 0;
@@ -93,7 +102,7 @@ void Rva002FEE90ScriptActions::apply(const AsciiString &name,Rva002FEE90Paramete
  if(!power || !power->ready())return;
  Rva002FEE90Waypoint *wp=TheTerrainLogic->findWaypoint(waypoint->string10); if(!wp)return;
  Coord3D position; position.x=wp->position.x; position.y=wp->position.y; position.z=wp->position.z; float distance=radius->value0C;
- BfmeWideResult iterator=((BfmeWideForwardC*)ThePartitionManager)->bfmeForwardWideC((int)&position,*reinterpret_cast<const int*>(&distance),0,(int)&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit,59),KINDOFMASK_NONE),1);
+ BfmeWideResult iterator=((BfmeWideForwardC*)ThePartitionManager)->bfmeForwardWideC((int)&position,*reinterpret_cast<const int*>(&distance),0,(int)&PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(BitFlags<192>::kInit,59),KINDOFMASK_NONE),1);
  Object *target;
  while((iterator.next(target))!=0) {
   static int key=call1<int>(j_0003add7,TheNameKeyGenerator,(const char*)"SiegeDockingBehavior");

@@ -75,11 +75,11 @@ public:
 	UnicodeString &operator=(const WideChar *text);
 
 	const WideChar *str() const { return m_data ? m_data->m_text : &BFMEEmptyUnicodeString; }
-	Int getLength() const { return m_data ? m_data->m_length : 0; }
+	Int getLength_LocalView() const { return m_data ? m_data->m_length : 0; }
 
-	void concat(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength()); }
-	void concat(const WideChar *text) { StringBase<WideChar>::concat(text, wcslen(text)); }
-	void concat(WideChar c) { StringBase<WideChar>::concat(&c, 1); }
+	void concat_LocalView(const UnicodeString &other) { StringBase<WideChar>::concat(other.str(), other.getLength_LocalView()); }
+	void concat_LocalView(const WideChar *text) { StringBase<WideChar>::concat(text, wcslen(text)); }
+	void concat_LocalView(WideChar c) { StringBase<WideChar>::concat(&c, 1); }
 };
 
 struct IPAddr
@@ -233,15 +233,15 @@ void LANAPI::OnChat(UnicodeString player, const IPAddr &address,
 	{
 		case LANCHAT_SYSTEM:
 			unicodeChat = L"";
-			unicodeChat.concat(message);
-			unicodeChat.concat(L"");
+			unicodeChat.concat_LocalView(message);
+			unicodeChat.concat_LocalView(L"");
 			index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatSystemColor, -1, -1, true);
 			break;
 		case LANCHAT_EMOTE:
 		{
 			unicodeChat = player;
-			unicodeChat.concat(L' ');
-			unicodeChat.concat(message);
+			unicodeChat.concat_LocalView(L' ');
+			unicodeChat.concat_LocalView(message);
 			IPAddr *local = getLocalAddress();
 			if (address.m_ip == local->m_ip && address.m_port == local->m_port)
 				index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatLocalActionColor, -1, -1, true);
@@ -271,9 +271,9 @@ void LANAPI::OnChat(UnicodeString player, const IPAddr &address,
 			}
 
 			unicodeChat = L"[";
-			unicodeChat.concat(player);
-			unicodeChat.concat(L"] ");
-			unicodeChat.concat(message);
+			unicodeChat.concat_LocalView(player);
+			unicodeChat.concat_LocalView(L"] ");
+			unicodeChat.concat_LocalView(message);
 			IPAddr *local = getLocalAddress();
 			if (address.m_ip == local->m_ip && address.m_port == local->m_port)
 				index = GadgetListBoxAddEntryText(m_chatWindow, unicodeChat, chatColor, -1, -1, true);

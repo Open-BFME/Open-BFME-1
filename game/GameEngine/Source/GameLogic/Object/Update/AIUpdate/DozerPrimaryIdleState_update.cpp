@@ -334,7 +334,7 @@ struct SimpleObjectIteratorClump
 	float m_numeric;
 };
 
-struct SimpleObjectIterator
+struct BfmeObjectIterator
 {
 	std::vector<SimpleObjectIteratorClump> m_entries;
 	SimpleObjectIteratorClump *m_cursor;
@@ -343,7 +343,7 @@ struct SimpleObjectIterator
 
 struct BfmeWideResult
 {
-	SimpleObjectIterator *m_mpo;
+	BfmeObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
 	~BfmeWideResult()

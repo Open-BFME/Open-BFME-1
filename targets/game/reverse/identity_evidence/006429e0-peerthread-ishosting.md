@@ -13,5 +13,4 @@ Three seven-byte getters carried this one object symbol as generated aliases:
   `0x00642F70`).
 
 `PeerThread.cpp` reconstructs the flag at `+0xB0`, so its copy is not this
-function. It keeps the copy under a local-view name, as
-`PeerThreadQRPlayerKeyCallback.cpp` already does.
+function. It keeps the copy under a local-view name.

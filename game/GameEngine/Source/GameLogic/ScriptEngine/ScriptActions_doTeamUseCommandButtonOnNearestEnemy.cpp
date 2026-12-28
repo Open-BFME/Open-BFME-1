@@ -208,12 +208,18 @@ struct VptrZeroBlock24
     unsigned int m_dword14;
 };
 
-class Rva000C3DD0VptrZeroBlockObject : public PartitionFilter
+// Retail's table for this filter holds this class's matched Allow in slot 1.
+class __declspec(novtable) PartitionFilterAcceptByKindOf : public PartitionFilter
+{
+public:
+    virtual bool Allow(const Object &) const;
+};
+
+class Rva000C3DD0VptrZeroBlockObject : public PartitionFilterAcceptByKindOf
 {
 public:
     __declspec(noinline) Rva000C3DD0VptrZeroBlockObject(
         const VptrZeroBlock24 &first, const VptrZeroBlock24 &second) : m_first(first), m_second(second) {}
-    virtual bool Allow(const Object &) const;
 
     VptrZeroBlock24 m_first;
     VptrZeroBlock24 m_second;

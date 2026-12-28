@@ -16,6 +16,15 @@ public:
  BitFlags(BogusInitType,int);
 };
 extern const BitFlags<192> KINDOFMASK_NONE;
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. This subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int bit);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 class Object;
 class PartitionFilter {
 public:
@@ -66,7 +75,7 @@ public:
 void TerrainArea001ACCC0::clear(const void *position,int radius) {
  if(!position||!(*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))||!ThePartitionManager||!TheGameLogic)return;
  BfmeWideResult iterator=((BfmeWideForwardC*)ThePartitionManager)->bfmeForwardWideC((int)position,radius,0,
-  (int)&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit,151),KINDOFMASK_NONE),1);
+  (int)&PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(BitFlags<192>::kInit,151),KINDOFMASK_NONE),1);
  Object *object;
  while(iterator.next(object)) {
   clearOne001AC3D0((char*)object+0x38,radius);
@@ -110,7 +119,7 @@ void TerrainArea001ACCC0::clearOne001AC3D0(const void *position,int radius) {
  if(!position||!(*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))||!ThePartitionManager||!TheGameLogic)return;
  (*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))->bfmeApplyCircleWorld((const BfmePointFC*)position,*(float*)&radius,128,true);
  BfmeWideResult iterator=((BfmeWideForwardC*)ThePartitionManager)->bfmeForwardWideC((int)position,radius,0,
-  (int)&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit,173),KINDOFMASK_NONE),1);
+  (int)&PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(BitFlags<192>::kInit,173),KINDOFMASK_NONE),1);
  Object *object;
  while(iterator.next(object)) TheGameLogic->destroyObject(object);
  ((TerrainLogicP48ClearNear*)this)->clearNear((const Coord3D*)position,*(float*)&radius);

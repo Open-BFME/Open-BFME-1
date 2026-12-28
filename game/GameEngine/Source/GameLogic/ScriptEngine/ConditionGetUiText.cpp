@@ -47,7 +47,7 @@ public:
 	{
 		return m_text ? (const char *)(m_text + 8) : "";
 	}
-	int getLength() const
+	int getLength_LocalView() const
 	{
 		return m_text ? *(const unsigned short *)(m_text + 4) : 0;
 	}
@@ -56,9 +56,9 @@ public:
 		return ((const StringBase<char> *)this)->compareNoCase(
 			*(const StringBase<char> *)&that);
 	}
-	void concat(const AsciiString &that)
+	void concat_LocalView(const AsciiString &that)
 	{
-		((StringBase<char> *)this)->concat(that.str(), that.getLength());
+		((StringBase<char> *)this)->concat(that.str(), that.getLength_LocalView());
 	}
 
 private:
@@ -74,12 +74,14 @@ static bool operator==(const AsciiString &left, const AsciiString &right)
 // the CRT's duplicate inline overloads suppressed in this TU.
 #define __PLACEMENT_NEW_INLINE
 #define __PLACEMENT_VEC_NEW_INLINE
+// Template::getUiStrings is expanded here only; ScriptAction_getUiText_Thunk.cpp owns the retail body.
+#define getUiStrings getUiStrings_LocalView
 #include "GameLogic/ScriptEngine.h"
 
 // The definitions precede Condition::getUiText just as they do in the
 // original Scripts.cpp translation unit.  This keeps the template copy loop
 // and ScriptEngine lookup inline at this call site.
-Int Template::getUiStrings(AsciiString strings[MAX_PARMS]) const
+inline Int Template::getUiStrings(AsciiString strings[MAX_PARMS]) const
 {
 	Int i;
 	for (i = 0; i < m_numUiStrings; i++) {
@@ -88,18 +90,14 @@ Int Template::getUiStrings(AsciiString strings[MAX_PARMS]) const
 	return m_numUiStrings;
 }
 
-Int Condition::getUiStrings(AsciiString strings[MAX_PARMS])
-{
-	const ConditionTemplate *pTemplate = TheScriptEngine->getConditionTemplate(m_conditionType);
-	return pTemplate->getUiStrings(strings);
-}
-
 // ?getUiText@Condition@@QAE?AVAsciiString@@XZ
 AsciiString Condition::getUiText(void)
 {
 	AsciiString uiText;
 	AsciiString strings[MAX_PARMS];
-	Int numStrings = getUiStrings(strings);
+	// Condition::getUiStrings (its own body is in Scripts.cpp), expanded.
+	const ConditionTemplate *pTemplate = TheScriptEngine->getConditionTemplate(m_conditionType);
+	Int numStrings = pTemplate->getUiStrings(strings);
 	Int i;
 
 	if (m_hasWarnings) {
@@ -108,10 +106,10 @@ AsciiString Condition::getUiText(void)
 
 	for (i = 0; i < MAX_PARMS; i++) {
 		if (i < numStrings) {
-			uiText.concat(strings[i]);
+			uiText.concat_LocalView(strings[i]);
 		}
 		if (i < m_numParms) {
-			uiText.concat(m_parms[i]->getUiText());
+			uiText.concat_LocalView(m_parms[i]->getUiText());
 		}
 	}
 

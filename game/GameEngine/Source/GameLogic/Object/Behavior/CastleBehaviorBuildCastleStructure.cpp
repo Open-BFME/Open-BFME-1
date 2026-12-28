@@ -156,7 +156,7 @@ public:
 	// (m_objectID, as in AIPlayerOnStructureProduced.cpp) and a frame at +0x4C,
 	// the order of Zero Hour's m_objectID and m_objectTimestamp, while the
 	// layout witness names +0x4C m_objectID.
-	void setObjectTimestamp(UnsignedInt frame)
+	void setObjectTimestamp_LocalView(UnsignedInt frame)
 	{
 		*(UnsignedInt *)((char *)this + 0x4c) = frame;
 	}
@@ -338,12 +338,12 @@ Object *CastleBehavior::buildCastleStructure(BuildListInfo &record, Bool instant
 	if (created)
 	{
 		record.m_objectID = created->getID();
-		record.setObjectTimestamp(TheGameLogic->getFrame() + 1);
+		record.setObjectTimestamp_LocalView(TheGameLogic->getFrame() + 1);
 		if (TheWritableGlobalData->m_debugAI)
 		{
 			AsciiString message;
-			message.concat(name);
-			message.concat(" - Building completed.");
+			((StringBase<char> &)message).concat((const StringBase<char> &)name);
+			((StringBase<char> &)message).concat(" - Building completed.");
 			ScriptEngine *engine = TheScriptEngine;
 			engine->AppendDebugMessage(name, false);
 		}

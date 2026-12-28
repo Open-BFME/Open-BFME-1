@@ -271,7 +271,7 @@ struct BfmeFBAResultEntry
 	unsigned int m_distanceBits;
 };
 
-struct BfmeFBAResultData
+struct BfmeObjectIterator
 {
 	std::vector<BfmeFBAResultEntry> m_entries;
 	std::vector<BfmeFBAResultEntry>::iterator m_current;
@@ -280,7 +280,7 @@ struct BfmeFBAResultData
 
 struct BfmeWideResult
 {
-	BfmeFBAResultData *value;
+	BfmeObjectIterator *value;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &);
 	~BfmeWideResult()
