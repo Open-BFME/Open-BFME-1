@@ -118,27 +118,28 @@ public:
 		++number_of_DX8_calls;
 		++ScreenRenderStateChanges;
 	}
-	static __forceinline void Set_DX8_Texture_Stage_State(unsigned stage, unsigned long state, unsigned value)
+};
+
+static __forceinline void setDX8TextureStageState(unsigned stage, unsigned long state, unsigned value)
+{
+	if (stage >= 8)
 	{
-		if (stage >= 8)
-		{
-			ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
-			++number_of_DX8_calls;
-			return;
-		}
-		if (ScreenTextureStageStates[stage][state] == value)
-			return;
-		if (ScreenSnapshot)
-		{
-			StringClass s(0, true);
-			Get_DX8_Texture_Stage_State_Value_Name(s, state, value);
-		}
-		ScreenTextureStageStates[stage][state] = value;
 		ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
 		++number_of_DX8_calls;
-		++ScreenTextureStageStateChanges;
+		return;
 	}
-};
+	if (ScreenTextureStageStates[stage][state] == value)
+		return;
+	if (ScreenSnapshot)
+	{
+		StringClass s(0, true);
+		DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(s, state, value);
+	}
+	ScreenTextureStageStates[stage][state] = value;
+	ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
+	++number_of_DX8_calls;
+	++ScreenTextureStageStateChanges;
+}
 class TextureBaseClass
 {
 public:
@@ -178,7 +179,8 @@ struct GridGlobals
 	char pad[0x4c - 0x28];
 	Real m_4C, m_50, m_54;
 };
-GridGlobals *GridScaleRva007D4AF0();
+extern "C" GridGlobals *__identifier("?m@Gen_00421e70@@QAEIXZ")(void) throw();
+#define GridScaleRva007D4AF0 __identifier("?m@Gen_00421e70@@QAEIXZ")
 void bfmeHighlightApply(unsigned int, void *, unsigned int, Texture *, IDirect3DSurface8 *, Texture *,
                         IDirect3DSurface8 *);
 extern Real BfmeCameraGlobal12BB214;
@@ -308,13 +310,13 @@ Bool Rva007D6B70::postRender(FilterModes mode, Coord2D &scrollDelta, Bool &doExt
 	DX8Wrapper::Apply_Render_State_Changes();
 	pDev->v->SetTexture(pDev, 0, m_renderTexture);
 	pDev->v->SetTexture(pDev, 1, 0);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 2, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 3, 1);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 1, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 5, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 6, 1);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 4, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 11, 0);
+	setDX8TextureStageState(0, 2, 2);
+	setDX8TextureStageState(0, 3, 1);
+	setDX8TextureStageState(0, 1, 2);
+	setDX8TextureStageState(0, 5, 2);
+	setDX8TextureStageState(0, 6, 1);
+	setDX8TextureStageState(0, 4, 2);
+	setDX8TextureStageState(0, 11, 0);
 	DynamicIBAccessClass ib(2, 606);
 	BoxDynamicVBAccessClass vb(2, 14, 202, 0);
 	((ScreenGridRva007D4AF0 *)this)

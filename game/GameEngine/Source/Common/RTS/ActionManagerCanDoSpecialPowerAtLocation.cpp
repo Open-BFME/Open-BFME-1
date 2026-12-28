@@ -172,17 +172,19 @@ public:
 #pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const KindOfMask192 KINDOFMASK_NONE;
 extern "C" void __identifier("??0BfmeJ1166@@QAE@HII@Z")() throw(...);
-// Recorded name of the constructor that sets two bits of the same mask.
+// Call BfmeJ1166::BfmeJ1166(int, unsigned int, unsigned int) (0x000C4B50)
+// through a free helper so this TU does not emit a losing
+// ??0KindOfMask@@QAE@HHH@Z COMDAT body.
 class KindOfMask {
 public:
-  __forceinline KindOfMask(int a1, int a2, int a3)
-  {
-      union { void (*symbol)(); void (KindOfMask::*member)(int, int, int); } call;
-      call.symbol = &__identifier("??0BfmeJ1166@@QAE@HII@Z");
-      (this->*call.member)(a1, a2, a3);
-  }
   unsigned int words[6];
 };
+static __forceinline void initKindOfMask(KindOfMask *self, int a1, int a2, int a3)
+{
+    union { void (*symbol)(); void (KindOfMask::*member)(int, int, int); } call;
+    call.symbol = &__identifier("??0BfmeJ1166@@QAE@HII@Z");
+    (self->*call.member)(a1, a2, a3);
+}
 class Thing {
 public:
   bool isKindOf(KindOfType) const;
@@ -299,10 +301,6 @@ public:
   virtual bool Allow(const Object &) const;
   KindOfMask192 m_yes, m_no;
 };
-inline __declspec(noinline)
-PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
-    const KindOfMask192 &a, const KindOfMask192 &b)
-    : m_yes(a), m_no(b) {}
 struct Rva0025ED50Entry {
   Object *object;
   unsigned int unknown04;
@@ -435,7 +433,8 @@ bool ActionManager::canDoSpecialPowerAtLocation(
         Object *other;
         while ((other = iter.next()) != 0) {
           KU_(loc)
-          KindOfMask reject(KindOfMask192::kInit, 2, 7);
+          KindOfMask reject;
+          initKindOfMask(&reject, KindOfMask192::kInit, 2, 7);
           if (other->isAnyKindOf(
                   reinterpret_cast<const BitFlags<116> &>(reject)) &&
               !other->isKindOf((KindOfType)119))

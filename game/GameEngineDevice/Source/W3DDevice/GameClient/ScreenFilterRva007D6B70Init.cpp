@@ -66,9 +66,9 @@ public:
 	}
 };
 
-class BfmeShaderLoader16 {
+class Rva00718B70ShaderLoader {
 public:
-	static int LoadAndCreateD3DShader(const char *, unsigned *);
+	static long LoadAndCreateD3DShader(const char *, unsigned long *);
 };
 
 struct Rva007D6B70Sample {
@@ -166,9 +166,9 @@ int Rva007D6B70::init()
 		return 0;
 	}
 
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring.nvp", &shader[0]);
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring1.nvp", &shader[1]);
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring2.nvp", &shader[2]);
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring.nvp", (unsigned long *)&shader[0]);
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring1.nvp", (unsigned long *)&shader[1]);
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring2.nvp", (unsigned long *)&shader[2]);
 
 	Rva007D6B70Slot012F9CEC = &Rva007D6B70Instance01307228;
 

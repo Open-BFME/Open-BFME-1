@@ -8,7 +8,9 @@
 class DynamicIBAccessClass{public:class WriteLockClass{DynamicIBAccessClass*access;public:unsigned short*indices;WriteLockClass(DynamicIBAccessClass*);~WriteLockClass();};};
 struct Vertex{float x,y,z,rhw;unsigned color;float u0,v0,u1,v1,u2,v2,u3,v3;};
 class BoxDynamicVBAccessClass{public:class WriteLockClass{BoxDynamicVBAccessClass*access;public:Vertex*vertices;WriteLockClass(BoxDynamicVBAccessClass*);~WriteLockClass();};};
-struct GridGlobals{char pad[0x54];float scale;};GridGlobals*GridScaleRva007D4AF0();
+struct GridGlobals{char pad[0x54];float scale;};
+extern "C" GridGlobals *__identifier("?m@Gen_00421e70@@QAEIXZ")(void) throw();
+#define GridScaleRva007D4AF0 __identifier("?m@Gen_00421e70@@QAEIXZ")
 extern float BfmeCameraGlobal12BB214;
 static float GridPhase0,GridPhase1;
 static float GridWave0Amplitude=0.2f,GridWave0Frequency=12.566370964f,GridWave0Phase=2.0f;
