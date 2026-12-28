@@ -44,10 +44,19 @@ private:
 	BfmeAsciiStringBuffer *buffer;
 };
 
+// j_00008170 (game/gen_small/thunks_003.cpp) -> 0x00390750
+// (game/Libraries/Source/WWVegas/WWLib/RvaHashIndexAsciiString.cpp).
+extern void j_00008170();
+
 class ControlBarOverrideMapABI
 {
 public:
-	const CommandButton *&findOrInsert(const AsciiString &key);
+	__forceinline const CommandButton *&findOrInsert(const AsciiString &key)
+	{
+		typedef const CommandButton *&(ControlBarOverrideMapABI::*Fn)(const AsciiString &);
+		union { void (*raw)(); Fn call; } target = { j_00008170 };
+		return (this->*target.call)(key);
+	}
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h

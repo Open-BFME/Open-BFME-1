@@ -54,6 +54,17 @@ Rva0006A9D0State &Rva0006A9D0State::operator=(const Rva0006A9D0State &other)
 	copy->m_value1C = 0.0f;
 	reinterpret_cast<BfmeStateGQ *>(this)->swap(
 		reinterpret_cast<BfmeStateGQ *>(copy));
-	copy->m_values.~Rva0006A9D0Vector();
+	// Inline the trivial-element vector storage release instead of calling
+	// ~vector(), which instantiates a duplicate _Destroy COMDAT here.
+	Gen_t_00069cc0_p16cd *start = copy->m_values.begin();
+	if (start != 0)
+	{
+		unsigned int bytes =
+			copy->m_values.capacity() * sizeof(Gen_t_00069cc0_p16cd);
+		if (bytes > 128)
+			::operator delete(start);
+		else
+			_STL::__node_alloc<true, 0>::deallocate(start, bytes);
+	}
 	return *this;
 }

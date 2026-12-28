@@ -116,10 +116,19 @@ public:
 
 extern InGameUI *TheInGameUI;
 
+// j_00043f31 (game/gen_small/thunks_032.cpp) -> 0x004306B0
+// (game/gen_small/tgrid_009.cpp).
+extern void j_00043f31();
+
 class BfmeDrawableLookupTable
 {
 public:
-	void bfmeErase(const unsigned int &id);
+	__forceinline void bfmeErase(const unsigned int &id)
+	{
+		typedef void (BfmeDrawableLookupTable::*Fn)(const unsigned int &);
+		union { void (*raw)(); Fn call; } target = { j_00043f31 };
+		(this->*target.call)(id);
+	}
 };
 
 class GameClient
