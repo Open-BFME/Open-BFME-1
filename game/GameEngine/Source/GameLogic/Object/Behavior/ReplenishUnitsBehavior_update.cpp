@@ -99,7 +99,7 @@ public:
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 		: m_object(object), m_flags(flags), m_match(match) {}
 	virtual ~PartitionFilterRelationship() {}
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 
 	Object *m_object;
 	Int m_flags;

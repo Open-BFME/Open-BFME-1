@@ -174,6 +174,7 @@ protected:
   * GameInfo class - maintains information about the game setup and
 	* the contents of its slot list hroughout the game.
 	*/
+#define BFME_GAMEINFO_TABLE	// GameInfo below has retail's 14 table slots; derived headers add their overrides
 class GameInfo
 {
 public:
@@ -328,6 +329,10 @@ protected:
 	virtual void loadPostProcess( void );
 
 public:
+	virtual Bool isSkirmish(void);
+	virtual Bool isMultiPlayer(void);
+	virtual Bool isSinglePlayerSkirmish(void);
+
 	SkirmishGameInfo()
 	{
 		for (Int i = 0; i< MAX_SLOTS; ++i)

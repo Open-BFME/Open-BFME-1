@@ -85,6 +85,9 @@ bool operator<(const AsciiString &left, const AsciiString &right);
 #include "GameClient/ShellHooks.h"
 #include "GameClient/GameText.h"
 #include "GameNetwork/GameSpy/LadderDefs.h"
+// The renamed layout cannot override asGameSpyStagingRoom(): GameInfo has already
+// declared it with the real class.  It inherits that slot instead.
+#undef BFME_GAMEINFO_TABLE
 #define GameSpyStagingRoom BfmeHeaderStagingRoom
 #include "GameNetwork/GameSpy/PeerDefsImplementation.h"
 #undef GameSpyStagingRoom

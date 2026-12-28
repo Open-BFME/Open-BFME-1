@@ -20,10 +20,13 @@ public:
 	SubsystemInterface();
 	virtual ~SubsystemInterface();
 	virtual void init() = 0;
-	virtual void postProcessLoadStandIn() {}
+	virtual bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
 	virtual void reset() = 0;
 	virtual void update() = 0;
-	virtual void draw() {}
+	virtual bool rva00067940(int arg);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int arg);
 
 private:
 	AsciiString m_name;
@@ -131,6 +134,7 @@ public:
 	virtual int getOnScreenParticleCount() = 0;
 	virtual void setOnScreenParticleCount(int count);
 	virtual void doParticles(void *) = 0;
+	virtual void render006FB0B0(void *) = 0;
 	virtual void queueParticleRender() = 0;
 	virtual void preloadAssets(int timeOfDay)
 	{

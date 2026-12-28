@@ -226,7 +226,7 @@ public:
 		: m_player(player), m_match(match) {}
 	virtual ~PartitionFilterPlayer() {}
 	
-	protected: virtual bool Allow(const Object &) const;
+	protected: virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 	public:
 	const Player *m_player;
 	Bool m_match;

@@ -106,7 +106,7 @@ protected:
 class PartitionFilterRelationship : public PartitionFilter
 {
 public:
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 	PartitionFilterRelationship(Object *object, Int flags, Bool match)
 	{
 		m_object = object;

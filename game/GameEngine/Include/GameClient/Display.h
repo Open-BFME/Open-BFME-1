@@ -80,9 +80,11 @@ public:
 	virtual void update( void );																	///< Update system
 
 	// BFME added three virtual slots here, shifting getWidth/getHeight from 0x20/0x24 to 0x2c/0x30
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// subsystem_nine_slots.h supplies them in the base
 	virtual void bfmeDisplaySlot0( void ) = 0;
 	virtual void bfmeDisplaySlot1( void ) = 0;
 	virtual void bfmeDisplaySlot2( void ) = 0;
+#endif
 
 	//---------------------------------------------------------------------------------------
 	// Display attribute methods

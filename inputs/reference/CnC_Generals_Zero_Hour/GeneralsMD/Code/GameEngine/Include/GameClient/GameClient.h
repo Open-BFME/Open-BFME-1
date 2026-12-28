@@ -126,22 +126,34 @@ public:
 	virtual void unloadMap( AsciiString mapName );  ///< unload the specified map from our scene
 
 	virtual void iterateDrawablesInRegion( Region3D *region, GameClientFuncPtr userFunc, void *userData );		///< Calls userFunc for each drawable contained within the region
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail slots 21 (RVA 0x00431A60) and 22 (RVA 0x0042E660); names pending RE.
+	virtual void bfmeGameClientSlot21( void ) { }
+	virtual void bfmeGameClientSlot22( void ) { }
+#endif
 
 	virtual Drawable *friend_createDrawable( const ThingTemplate *thing, DrawableStatus statusBits = DRAWABLE_STATUS_NONE ) = 0;
 	virtual void destroyDrawable( Drawable *draw );											///< Destroy the given drawable
 
 	virtual void setTimeOfDay( TimeOfDay tod );													///< Tell all the drawables what time of day it is now
 
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// not virtual in BFME: getFrame follows setTimeOfDay
 	virtual void selectDrawablesInGroup( Int group );									///< select all drawables belong to the specifies group
 	virtual void assignSelectedDrawablesToGroup( Int group );						///< assign all selected drawables to the specified group
+#else
+	void selectDrawablesInGroup( Int group );									///< select all drawables belong to the specifies group
+	void assignSelectedDrawablesToGroup( Int group );						///< assign all selected drawables to the specified group
+#endif
 	//---------------------------------------------------------------------------------------
 
 	// BFME: retail GameClient has 3 more virtuals before getFrame (getFrame is
 	// called through vtable slot 0x68 == index 26 in retail). Stub slots keep
 	// call-site encodings byte-identical until the real BFME methods are ported.
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// subsystem_nine_slots.h supplies them in the base
 	virtual void bfmeVirtualStub00( void ) { }
 	virtual void bfmeVirtualStub01( void ) { }
 	virtual void bfmeVirtualStub02( void ) { }
+#endif
 	virtual UnsignedInt getFrame( void ) { return m_frame; }						///< Returns the current simulation frame number
 
 	//---------------------------------------------------------------------------

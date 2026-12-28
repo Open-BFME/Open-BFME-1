@@ -33,7 +33,7 @@ class PartitionFilterRelationship : public PartitionFilter
 public:
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship);
 
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 
 private:
 	const Object *m_obj;

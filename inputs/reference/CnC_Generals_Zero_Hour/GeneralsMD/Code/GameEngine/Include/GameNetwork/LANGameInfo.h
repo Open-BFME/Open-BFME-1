@@ -82,6 +82,9 @@ private:
 
 public:
 	LANGameInfo();
+#ifdef BFME_GAMEINFO_TABLE
+	virtual LANGameInfo *asLANGameInfo( void );
+#endif
 	void setSlot( Int slotNum, LANGameSlot slotInfo );	///< Set the slot state (human, open, AI, etc)
 	LANGameSlot* getLANSlot( Int slotNum );							///< Get the slot
 	const LANGameSlot* getConstLANSlot( Int slotNum ) const;							///< Get the slot

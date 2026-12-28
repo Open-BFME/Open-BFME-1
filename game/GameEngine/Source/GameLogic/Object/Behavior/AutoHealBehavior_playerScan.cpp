@@ -343,7 +343,7 @@ public:
 
 	PartitionFilterRelationship(const Object *obj, Int flags, Bool bfmeFlag = false)
 		: m_obj(obj), m_flags(flags), m_bfmeFlag10(bfmeFlag) {}
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 	virtual ~PartitionFilterRelationship() {}
 
 private:

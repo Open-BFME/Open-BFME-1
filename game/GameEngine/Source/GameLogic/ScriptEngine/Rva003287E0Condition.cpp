@@ -49,7 +49,7 @@ class PartitionFilter { public:
 extern const BitFlags<192> KINDOFMASK_NONE;
 class PartitionFilterPlayer:public PartitionFilter {
 public: PartitionFilterPlayer(const Player*p,bool match):m_player(p),m_match(match){} 
-	protected: virtual bool Allow(const Object &) const;
+	protected: virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 	public:
 private: const Player*m_player; bool m_match;
 };

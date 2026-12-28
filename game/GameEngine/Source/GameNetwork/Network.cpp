@@ -31,6 +31,47 @@ NetworkInterface *TheNetwork = 0;
 // Matched data provider: ?NET_CRC_INTERVAL@@3HA.
 Int NET_CRC_INTERVAL = 100;
 
+extern "C" void __identifier("?dup_00681910@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00681920@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@Network@@UAEX_N@Z")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00681960@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?bfmeSetPair@Gen_00681980@@QAEXPBVBfmePairCW@@@Z")() throw(...);
+extern "C" void __identifier("?set@Rva006819C0Owner@@QAEXPAVBfmeThingHT@@@Z")() throw(...);
+extern "C" void __identifier("?go@Rva006819B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?is@Rva00681A00@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00682310@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00681A10@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva00681A20@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?apply@Rva00681A40@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?go@Rva00681A80@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoNF@BfmeThingNF@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?get@Rva00681A90Owner@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?call@Rva00681B40@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00681B60@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00681B80@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00681bc0@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoND@BfmeThingND@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?at00681C10@Rva00681C10@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?at00681C70@Rva00681C10@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?at00681CA0@Rva00681C10@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?at00681CD0@Rva00681C10@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?at00681D00@Rva00681C10@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?bfmeRemaining@Gen_00681D30@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00681D60DwordGetter@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?bfmeSlot@Gen_00681DB0@@QBEHH@Z")() throw(...);
+extern "C" void __identifier("?isSet@Rva00681BD0@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?bfmeForward@Gen_00681DD0@@QAE_NPAX@Z")() throw(...);
+
+// A jump to SYMBOL that keeps the slot's own signature (compare BFME_TABLE_SLOT).
+#define NETWORK_TABLE_SLOT( RET, METHOD, PARAMS, ARGS, SYMBOL )               \
+	virtual RET METHOD PARAMS                                                 \
+	{                                                                         \
+		struct __single_inheritance Body {};                                  \
+		union { void (*symbol)(); RET (Body::*member) PARAMS; } call;         \
+		call.symbol = &__identifier( SYMBOL );                                \
+		return (reinterpret_cast<Body *>(this)->*call.member) ARGS;           \
+	}
+
 class Network : public NetworkInterface
 {
 public:
@@ -38,18 +79,10 @@ public:
 	~Network();
 
 	virtual void init(void);
-	virtual void reset(void);
-	virtual void update(void);
-	virtual void liteupdate(void);
+	virtual void liteupdate(Bool phase);
 	Bool deinit(void);
 
-	virtual void setLocalAddress(UnsignedInt ip, UnsignedInt port);
-	virtual UnsignedInt getRunAhead(void);		// body needs an offset this TU has not recovered
-	virtual UnsignedInt getFrameRate(void);		// likewise
-	virtual UnsignedInt getPacketArrivalCushion(void);
-	virtual Bool isFrameDataReady(void);
-	virtual void parseUserList(const GameInfo *game);
-	virtual void startGame(void);
+	void startGame(void);	// Zero Hour virtual; no slot of retail's table is proven to be it
 
 	virtual void sendChat(UnicodeString text, Int playerMask);
 	virtual void sendDisconnectChat(UnicodeString text);
@@ -57,52 +90,63 @@ public:
 	virtual void sendFile(AsciiString path, UnsignedByte playerMask, UnsignedShort commandID);
 	virtual UnsignedShort sendFileAnnounce(AsciiString path, UnsignedByte playerMask);
 	virtual Int getFileTransferProgress(Int playerID, AsciiString path);
-	virtual Bool areAllQueuesEmpty(void);
 
 	virtual void quitGame();
-	virtual void selfDestructPlayer(Int index);
 
-	virtual void voteForPlayerDisconnect(Int slot);
 	virtual Bool isPacketRouter(void);
 
-	virtual Real getIncomingBytesPerSecond(void);
 	virtual Real getIncomingPacketsPerSecond(void);
-	virtual Real getOutgoingBytesPerSecond(void);
-	virtual Real getOutgoingPacketsPerSecond(void);
-	virtual Real getUnknownBytesPerSecond(void);
-	virtual Real getUnknownPacketsPerSecond(void);
 
 	virtual void updateLoadProgress(Int percent);
-	virtual void loadProgressComplete(void);
-	virtual void sendTimeOutGameStart(void);
 
-#if defined(_INTERNAL) || defined(_DEBUG)
-	virtual void toggleNetworkOn();
-#endif
-
-	virtual UnsignedInt getLocalPlayerID(void);
 	virtual UnicodeString getPlayerName(Int playerNum);
-	virtual Int getNumPlayers(void);
 
-	virtual Int getAverageFPS() { return m_conMgr->getAverageFPS(); }
 	virtual Int getSlotAverageFPS(Int slot);
-
-	virtual void attachTransport(Transport *transport);
-	virtual void initTransport();
 
 	virtual void setSawCRCMismatch(void);
 	virtual void _bfme_clearSawCRCMismatch(void);	// slot 42, no Zero Hour counterpart
-	virtual Bool sawCRCMismatch(void) { return m_sawCRCMismatch; }
 	virtual Bool isPlayerConnected(Int playerID);
 
-	virtual void notifyOthersOfCurrentFrame(void);
-	virtual void notifyOthersOfNewFrame(UnsignedInt frame);
-
-	virtual Int getExecutionFrame(void);
-
-	virtual UnsignedInt getPingFrame();
 	virtual Int getPingsSent();
 	virtual Int getPingsRecieved();
+
+	// Declared by BFME only.
+	virtual Int IsFrameReady(void);
+	virtual Int PeekFrameReady(void);
+	virtual Int _bfme_getFrameHeadroom(void);
+	virtual Bool _bfme_isSlotLocalOrLive(Int slot);
+
+	// Slots whose matched body the ledger holds under another name.
+	NETWORK_TABLE_SLOT( void, reset, (void), (), "?dup_00681910@@YAXXZ" )	// 4
+	NETWORK_TABLE_SLOT( void, update, (void), (), "?Rva00681920@@YAXXZ" )	// 5
+	NETWORK_TABLE_SLOT( void, unidentifiedSlot10, (Bool phase), (phase), "?update@Network@@UAEX_N@Z" )	// 10
+	NETWORK_TABLE_SLOT( void, parseUserList, (const GameInfo *game), (game), "?bfmeForward@Gen_00681960@@QAEXPAX@Z" )	// 11
+	NETWORK_TABLE_SLOT( void, setLocalAddress, (const struct TransportAddress *address), (address), "?bfmeSetPair@Gen_00681980@@QAEXPBVBfmePairCW@@@Z" )	// 12
+	NETWORK_TABLE_SLOT( void, attachTransport, (Transport *transport), (transport), "?set@Rva006819C0Owner@@QAEXPAVBfmeThingHT@@@Z" )	// 13
+	NETWORK_TABLE_SLOT( void, initTransport, (void), (), "?go@Rva006819B0@@QAEXXZ" )	// 14
+	NETWORK_TABLE_SLOT( Bool, unidentifiedSlot18, (void), (), "?is@Rva00681A00@@QBE_NXZ" )	// 18
+	NETWORK_TABLE_SLOT( void, unidentifiedSlot19, (void), (), "?invoke@Rva00682310@@QAEXXZ" )	// 19
+	NETWORK_TABLE_SLOT( Bool, areAllQueuesEmpty, (void), (), "?invoke@Rva00681A10@@QAEXXZ" )	// 25
+	NETWORK_TABLE_SLOT( void, unidentifiedSlot26, (void), (), "?apply@Rva00681A20@@QAEXXZ" )	// 26
+	NETWORK_TABLE_SLOT( void, unidentifiedSlot27, (void), (), "?apply@Rva00681A40@@QAEXXZ" )	// 27
+	NETWORK_TABLE_SLOT( void, loadProgressComplete, (void), (), "?go@Rva00681A80@@QAEXXZ" )	// 29
+	NETWORK_TABLE_SLOT( void, voteForPlayerDisconnect, (Int slot), (slot), "?bfmeGoNF@BfmeThingNF@@QAEXPAX@Z" )	// 31
+	NETWORK_TABLE_SLOT( UnsignedInt, getPingFrame, (void), (), "?get@Rva00681A90Owner@@QAEHXZ" )	// 32
+	NETWORK_TABLE_SLOT( Int, getPacketRouterSlot, (void), (), "?call@Rva00681B40@@QAEHXZ" )	// 36
+	NETWORK_TABLE_SLOT( Int, getNumPlayers, (void), (), "?bfmeForward@Gen_00681B60@@QAEHXZ" )	// 37
+	NETWORK_TABLE_SLOT( UnsignedInt, getLocalPlayerID, (void), (), "?bfmeForward@Gen_00681B80@@QAEHXZ" )	// 38
+	NETWORK_TABLE_SLOT( Bool, sawCRCMismatch, (void), (), "?m@Gen_00681bc0@@QAEDXZ" )	// 40
+	NETWORK_TABLE_SLOT( Int, unidentifiedSlot44, (void), (), "?bfmeGoND@BfmeThingND@@QAEHXZ" )	// 44
+	NETWORK_TABLE_SLOT( Real, getIncomingBytesPerSecond, (void), (), "?at00681C10@Rva00681C10@@QBEMXZ" )	// 45
+	NETWORK_TABLE_SLOT( Real, getOutgoingBytesPerSecond, (void), (), "?at00681C70@Rva00681C10@@QBEMXZ" )	// 47
+	NETWORK_TABLE_SLOT( Real, getOutgoingPacketsPerSecond, (void), (), "?at00681CA0@Rva00681C10@@QBEMXZ" )	// 48
+	NETWORK_TABLE_SLOT( Real, getUnknownBytesPerSecond, (void), (), "?at00681CD0@Rva00681C10@@QBEMXZ" )	// 49
+	NETWORK_TABLE_SLOT( Real, getUnknownPacketsPerSecond, (void), (), "?at00681D00@Rva00681C10@@QBEMXZ" )	// 50
+	NETWORK_TABLE_SLOT( Int, unidentifiedSlot51, (void), (), "?bfmeRemaining@Gen_00681D30@@QBEHXZ" )	// 51
+	NETWORK_TABLE_SLOT( UnsignedInt, unidentifiedSlot52, (void), (), "?get@Rva00681D60DwordGetter@@QBEIXZ" )	// 52
+	NETWORK_TABLE_SLOT( Int, unidentifiedSlot54, (Int slot), (slot), "?bfmeSlot@Gen_00681DB0@@QBEHH@Z" )	// 54
+	NETWORK_TABLE_SLOT( Bool, unidentifiedSlot55, (void), (), "?isSet@Rva00681BD0@@QBE_NXZ" )	// 55
+	NETWORK_TABLE_SLOT( Bool, unidentifiedSlot56, (Int slot), (slot), "?bfmeForward@Gen_00681DD0@@QAE_NPAX@Z" )	// 56
 
 protected:
 	void GetCommandsFromCommandList(void);

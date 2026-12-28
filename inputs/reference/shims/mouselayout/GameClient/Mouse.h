@@ -267,6 +267,9 @@ public:
 	
 	virtual void draw( void );													///< draw the mouse
 	virtual void setPosition( Int x, Int y );						///< set the mouse position
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	virtual void bfmeMouseSlot13( UnsignedInt *a, UnsignedInt *b ) { }	// retail RVA 0x005A4660; name pending RE
+#endif
 	virtual void setCursor( MouseCursor cursor ) = 0;		///< set mouse cursor
 
 	virtual void capture( void ) = 0;					///< capture the mouse
@@ -281,6 +284,12 @@ public:
 	void setCursorTooltip( UnicodeString tooltip, Int tooltipDelay = -1, const RGBColor *color = NULL, Real width = 1.0f );		///< set tooltip string at cursor
 	void setMouseText( UnicodeString text, const RGBAColorInt *color, const RGBAColorInt *dropColor );					///< set the cursor text, *NOT* the tooltip text
 	virtual void setMouseLimits( void );					///< update the limit extents the mouse can move in
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail slots 18 to 20 (RVAs 0x005A5600, 0x005A5610, 0x005A5620); names pending RE.
+	virtual void bfmeMouseSlot18( Int, Int ) { }
+	virtual void bfmeMouseSlot19( Int, Int, Int, Int ) { }
+	virtual void bfmeMouseSlot20( Int ) { }
+#endif
 	MouseCursor getMouseCursor(void) { return m_currentCursor; }	///< get the current mouse cursor image type
 	virtual void setRedrawMode(RedrawMode mode)	{m_currentRedrawMode=mode;} ///<set cursor drawing method.
 	virtual RedrawMode getRedrawMode(void) { return m_currentRedrawMode; } //get cursor drawing method

@@ -157,7 +157,7 @@ public:
 
 protected:
 	
-	protected: virtual bool Allow(const Object &) const;
+	protected: virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 	public:
 
 private:

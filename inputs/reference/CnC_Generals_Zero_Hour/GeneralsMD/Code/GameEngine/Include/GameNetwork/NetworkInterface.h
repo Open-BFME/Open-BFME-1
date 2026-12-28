@@ -64,6 +64,59 @@ public:
 	virtual void init( void ) = 0;																		///< Initialize the network
 	virtual void reset( void ) = 0;																		///< Re-initialize the network
 	virtual void update( void ) = 0;																	///< Updates the network
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail's table (RVA 0x00D1A968), slots 9 to 57 in order. Names come from Zero
+	// Hour where the body or a matched caller proves the slot.
+	virtual void liteupdate(Bool phase) = 0;	// 9
+	virtual void unidentifiedSlot10(Bool phase) = 0;	// 10, Network::update(Bool); an overload of update() would move ahead of slot 9
+	virtual void parseUserList(const GameInfo *game) = 0;	// 11
+	virtual void setLocalAddress(const struct TransportAddress *address) = 0;	// 12
+	virtual void attachTransport(Transport *transport) = 0;	// 13
+	virtual void initTransport(void) = 0;	// 14
+	virtual Int IsFrameReady(void) = 0;	// 15
+	virtual Int PeekFrameReady(void) = 0;	// 16
+	virtual Int _bfme_getFrameHeadroom(void) = 0;	// 17
+	virtual Bool unidentifiedSlot18(void) = 0;	// 18
+	virtual void unidentifiedSlot19(void) = 0;	// 19
+	virtual void sendChat(UnicodeString text, Int playerMask) = 0;	// 20
+	virtual void sendDisconnectChat(UnicodeString text) = 0;	// 21
+	virtual void sendFile(AsciiString path, UnsignedByte playerMask, UnsignedShort commandID) = 0;	// 22
+	virtual UnsignedShort sendFileAnnounce(AsciiString path, UnsignedByte playerMask) = 0;	// 23
+	virtual Int getFileTransferProgress(Int playerID, AsciiString path) = 0;	// 24
+	virtual Bool areAllQueuesEmpty(void) = 0;	// 25
+	virtual void unidentifiedSlot26(void) = 0;	// 26
+	virtual void unidentifiedSlot27(void) = 0;	// 27
+	virtual void updateLoadProgress(Int percent) = 0;	// 28
+	virtual void loadProgressComplete(void) = 0;	// 29
+	virtual void quitGame(void) = 0;	// 30
+	virtual void voteForPlayerDisconnect(Int slot) = 0;	// 31
+	virtual UnsignedInt getPingFrame(void) = 0;	// 32
+	virtual Int getPingsSent(void) = 0;	// 33
+	virtual Int getPingsRecieved(void) = 0;	// 34
+	virtual Bool isPacketRouter(void) = 0;	// 35
+	virtual Int getPacketRouterSlot(void) = 0;	// 36
+	virtual Int getNumPlayers(void) = 0;	// 37
+	virtual UnsignedInt getLocalPlayerID(void) = 0;	// 38
+	virtual UnicodeString getPlayerName(Int playerNum) = 0;	// 39
+	virtual Bool sawCRCMismatch(void) = 0;	// 40
+	virtual void setSawCRCMismatch(void) = 0;	// 41
+	virtual void _bfme_clearSawCRCMismatch(void) = 0;	// 42
+	virtual Bool isPlayerConnected(Int playerID) = 0;	// 43
+	virtual Int unidentifiedSlot44(void) = 0;	// 44
+	virtual Real getIncomingBytesPerSecond(void) = 0;	// 45
+	virtual Real getIncomingPacketsPerSecond(void) = 0;	// 46
+	virtual Real getOutgoingBytesPerSecond(void) = 0;	// 47
+	virtual Real getOutgoingPacketsPerSecond(void) = 0;	// 48
+	virtual Real getUnknownBytesPerSecond(void) = 0;	// 49
+	virtual Real getUnknownPacketsPerSecond(void) = 0;	// 50
+	virtual Int unidentifiedSlot51(void) = 0;	// 51
+	virtual UnsignedInt unidentifiedSlot52(void) = 0;	// 52
+	virtual Int getSlotAverageFPS(Int slot) { return 0; }	// 53, a body in the base table as well (RVA 0x00681870)
+	virtual Int unidentifiedSlot54(Int slot) = 0;	// 54
+	virtual Bool unidentifiedSlot55(void) = 0;	// 55
+	virtual Bool unidentifiedSlot56(Int slot) = 0;	// 56
+	virtual Bool _bfme_isSlotLocalOrLive(Int slot) = 0;	// 57
+#else
 	virtual void liteupdate( void ) = 0;															///< does a lightweight update for passing messages around.
 
 	virtual void setLocalAddress(UnsignedInt ip, UnsignedInt port) = 0;	///< Tell the network what local ip and port to bind to.
@@ -128,6 +181,7 @@ public:
 	virtual UnsignedInt getPingFrame() = 0;
 	virtual Int getPingsSent() = 0;
 	virtual Int getPingsRecieved() = 0;
+#endif
 };
 
 

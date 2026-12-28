@@ -438,7 +438,7 @@ public:
 	    : m_object(object), m_flags(flags), m_match(match)
 	{
 	}
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 
 	Object *m_object;
 	Int m_flags;

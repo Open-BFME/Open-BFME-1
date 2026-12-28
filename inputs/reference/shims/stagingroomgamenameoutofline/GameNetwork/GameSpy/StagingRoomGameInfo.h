@@ -152,6 +152,9 @@ public:
 	void markGameAsQM( void ) { m_isQM = TRUE; }
 	Bool isQMGame( void ) { return m_isQM; }
 
+#ifdef BFME_GAMEINFO_TABLE
+	virtual GameSpyStagingRoom *asGameSpyStagingRoom( void );
+#endif
 	virtual void init(void);
 	virtual void resetAccepted(void);															///< Reset the accepted flag on all players
 

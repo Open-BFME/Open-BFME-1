@@ -371,6 +371,12 @@ public:  // ********************************************************************
 	// interface for the popup messages
 	virtual void popupMessage( const AsciiString& message, Int x, Int y, Int width, Bool pause, Bool pauseMusic);
 	virtual void popupMessage( const AsciiString& message, Int x, Int y, Int width, Color textColor, Bool pause, Bool pauseMusic);
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail slots 11 to 13 (RVAs 0x0043DEF0, 0x0043DED0, 0x0043DEE0); names pending RE.
+	virtual void bfmeInGameUISlot11( void ) { }
+	virtual void bfmeInGameUISlot12( void ) { }
+	virtual void bfmeInGameUISlot13( void ) { }
+#endif
 	PopupMessageData *getPopupMessageData( void ) { return m_popupMessageData; }
 	void clearPopupMessageData( void );
 
@@ -381,12 +387,21 @@ public:  // ********************************************************************
 	virtual void message( AsciiString stringManagerLabel, ... );///< display a message to the user
 	virtual void toggleMessages( void ) { m_messagesOn = 1 - m_messagesOn; }	///< toggle messages on/off
 	virtual Bool isMessagesOn( void ) { return m_messagesOn; }	///< are the display messages on
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail slot 19 (RVA 0x00441D30); name pending RE.
+	virtual void bfmeInGameUISlot19( void ) { }
+#endif
 	void freeMessageResources( void );				///< free resources for the ui messages
 	Color getMessageColor(Bool altColor) { return (altColor)?m_messageColor2:m_messageColor1; }
 	
 	// interface for military style messages
 	virtual void militarySubtitle( const AsciiString& label, Int duration );			// time in milliseconds
 	virtual void removeMilitarySubtitle( void );
+#ifdef BFME_SUBSYSTEM_NINE_SLOTS
+	// Retail slots 22 and 23 (RVAs 0x0043BC10, 0x0043BC30); names pending RE.
+	virtual void bfmeInGameUISlot22( void ) { }
+	virtual void bfmeInGameUISlot23( void ) { }
+#endif
 	
 	// for can't build messages
 	virtual void displayCantBuildMessage( LegalBuildCode lbc ); ///< display message to use as to why they can't build here
@@ -424,6 +439,7 @@ public:  // ********************************************************************
 	// +0x90, and the two keep their four-slot spacing. Names and signatures
 	// are unknown; they are parked immediately before the first pinned slot
 	// so that nothing below them moves.
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// three are in the base, six stand where retail has them
 	virtual void _bfme_ingameui_slot0( void ) { }
 	virtual void _bfme_ingameui_slot1( void ) { }
 	virtual void _bfme_ingameui_slot2( void ) { }
@@ -433,6 +449,7 @@ public:  // ********************************************************************
 	virtual void _bfme_ingameui_slot6( void ) { }
 	virtual void _bfme_ingameui_slot7( void ) { }
 	virtual void _bfme_ingameui_slot8( void ) { }
+#endif
 	virtual Bool isScrolling( void );														///< are we scrolling?
 	virtual void setSelecting( Bool isSelecting );							///< set drag select mode
 	virtual Bool isSelecting( void );														///< are we selecting?

@@ -181,12 +181,18 @@ protected:
   * GameInfo class - maintains information about the game setup and
 	* the contents of its slot list hroughout the game.
 	*/
+#define BFME_GAMEINFO_TABLE	// GameInfo below has retail's 14 table slots; derived headers add their overrides
 class GameInfo
 {
 public:
 	GameInfo();
 	GameInfo &operator=( const GameInfo &other );	///< out of line in BFME (0x004F07F0)
 	
+	// Retail's table (RVA 0x00D02F7C) starts with these two; the last four slots
+	// are the is... queries below.
+	virtual class LANGameInfo *asLANGameInfo( void );
+	virtual class GameSpyStagingRoom *asGameSpyStagingRoom( void );
+
 	void init( void );
 	virtual void reset( void );
 
@@ -253,9 +259,10 @@ public:
 	Bool haveWeSurrendered(void) { return m_surrendered; }
 	void markAsSurrendered(void) { m_surrendered = TRUE; }
 
-	Bool isSkirmish(void); // TRUE if 1 human & 1+ AI are present && !isSandbox()
-	Bool isMultiPlayer(void); // TRUE if 2+ human are present
-	Bool isSandbox(void); // TRUE if everybody is on the same team
+	virtual Bool isSkirmish(void); // TRUE if 1 human & 1+ AI are present && !isSandbox()
+	virtual Bool isMultiPlayer(void); // TRUE if 2+ human are present
+	virtual Bool isSandbox(void); // TRUE if everybody is on the same team
+	virtual Bool isSinglePlayerSkirmish(void);
 	
 	Bool isPlayerPreorder(Int index);
 	void markPlayerAsPreorder(Int index);
@@ -326,6 +333,10 @@ protected:
 	virtual void loadPostProcess( void );
 
 public:
+	virtual Bool isSkirmish(void);
+	virtual Bool isMultiPlayer(void);
+	virtual Bool isSinglePlayerSkirmish(void);
+
 	SkirmishGameInfo()
 	{
 		for (Int i = 0; i< MAX_SLOTS; ++i)

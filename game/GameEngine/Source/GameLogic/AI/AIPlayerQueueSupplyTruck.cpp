@@ -539,7 +539,7 @@ class PartitionFilterPlayer : public PartitionFilter
     Player *m_player;
     Bool m_match;
 protected:
-	virtual bool Allow(const Object &) const;
+	virtual bool Allow(const Object &) const; virtual unsigned int AllowPlayer() const;
 };
 
 class PartitionFilterOnMap : public PartitionFilter

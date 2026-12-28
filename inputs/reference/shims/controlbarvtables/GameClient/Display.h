@@ -87,9 +87,11 @@ public:
 	// 0x24. The pair stays one slot apart in both, so the three added methods
 	// all sit before getWidth; exactly where, and what they do, is unknown, so
 	// they are stubs placed immediately in front of the pin.
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// subsystem_nine_slots.h supplies them in the base
 	virtual void _bfme_display_slot8( void ) { }
 	virtual void _bfme_display_slot9( void ) { }
 	virtual void _bfme_display_slot10( void ) { }
+#endif
 	virtual UnsignedInt getWidth( void ) { return m_width; }			///< Returns the width of the display
 	virtual UnsignedInt getHeight( void ) { return m_height; }		///< Returns the height of the display
 	virtual void setBitDepth( UnsignedInt bitDepth ) { m_bitDepth = bitDepth; }
