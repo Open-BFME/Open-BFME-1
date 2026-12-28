@@ -340,7 +340,8 @@ extern "C" int bfmeTabEAC[];
 #define g_Va011098B0 bfmeTabEAC
 extern int g_Va012B49FC[];
 extern int g_Va012BBD98[];
-extern int g_Va012F9C40[];
+extern "C" int __identifier("?W3DShadersPassCount@@3PAHA")[17];
+#define g_Va012F9C40 __identifier("?W3DShadersPassCount@@3PAHA")
 extern "C" int __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];
 #define g_Va01340100 __identifier("?RenderStates@DX8Wrapper@@1PAIA")
 
