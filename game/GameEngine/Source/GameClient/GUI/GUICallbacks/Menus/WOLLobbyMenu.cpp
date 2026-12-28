@@ -82,10 +82,19 @@
 #include "GameNetwork/GameSpy/LobbyUtils.h"
 #include "GameNetwork/RankPointValue.h"
 
-// Zero Hour only: its own order type keeps this set, which uses the new allocator,
-// apart from the set<int> functions that retail shares.
+// Zero Hour only: its own order type and allocator keep this set, which uses
+// the new allocator, apart from the set<int> / _Rb_tree_base<int, allocator<int>>
+// functions that retail shares.
 struct LobbyIndexLess_LocalView : public std::less<Int> {};
-typedef std::set<Int, LobbyIndexLess_LocalView> LobbyIndexSet_LocalView;
+template <class T>
+struct LobbyIndexAlloc_LocalView : public std::allocator<T>
+{
+	template <class U> struct rebind { typedef LobbyIndexAlloc_LocalView<U> other; };
+	LobbyIndexAlloc_LocalView() {}
+	LobbyIndexAlloc_LocalView(const LobbyIndexAlloc_LocalView &) {}
+	template <class U> LobbyIndexAlloc_LocalView(const LobbyIndexAlloc_LocalView<U> &) {}
+};
+typedef std::set<Int, LobbyIndexLess_LocalView, LobbyIndexAlloc_LocalView<Int> > LobbyIndexSet_LocalView;
 
 #undef PlayerInfo
 #undef GameSpyGroupRoom

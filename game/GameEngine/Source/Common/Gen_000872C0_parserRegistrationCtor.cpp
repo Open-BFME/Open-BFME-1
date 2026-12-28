@@ -39,11 +39,21 @@ private:
 	UserParser *m_parser;
 };
 
-BfmeParserRegistrationVE::BfmeParserRegistrationVE(
+// inline: the 13 derived parser registration TUs emit the same constructor body
+// as a pick-any COMDAT; a strong definition here collides with them as duplicates.
+inline __declspec(noinline) BfmeParserRegistrationVE::BfmeParserRegistrationVE(
 	DataChunkInput *table, AsciiString *name, AsciiString *label)
 {
 	m_vftable = _bfmeVftVE;
 	m_table = table;
 	m_parser = table->registerParser(*name, *label,
 		(BfmeParserCallback)bfmeChunkParserVE, this);
+}
+
+// ?forceBfmeParserRegistrationVECtor@@YAXPAVDataChunkInput@@PAVAsciiString@@1@Z absent-from-retail
+void forceBfmeParserRegistrationVECtor(DataChunkInput *table,
+	AsciiString *name, AsciiString *label)
+{
+	BfmeParserRegistrationVE tmp(table, name, label);
+	(void)&tmp;
 }
