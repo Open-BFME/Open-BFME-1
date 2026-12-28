@@ -26,7 +26,7 @@ public:
 class Rva00808CB0LanGameEntry : public SnapshotDupReplica
 {
 public:
-	Rva00808CB0LanGameEntry()
+	__declspec(dllimport) __forceinline Rva00808CB0LanGameEntry()
 	{
 		m_field08 = 0;
 		m_field0c = 0;

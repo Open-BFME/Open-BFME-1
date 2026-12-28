@@ -22,6 +22,8 @@ Rva007E86B0Base::~Rva007E86B0Base()
 class Rva00808CB0LanGameEntry : public Rva007E86B0Base
 {
 public:
+	struct ForceDeletingDtorTag {};
+	Rva00808CB0LanGameEntry(ForceDeletingDtorTag) {}
 	virtual ~Rva00808CB0LanGameEntry();
 };
 
@@ -31,5 +33,6 @@ Rva00808CB0LanGameEntry::~Rva00808CB0LanGameEntry()
 
 void forceRva00808CB0LanGameEntryDeletingDestructor()
 {
-	Rva00808CB0LanGameEntry value;
+	Rva00808CB0LanGameEntry::ForceDeletingDtorTag tag;
+	Rva00808CB0LanGameEntry value(tag);
 }

@@ -38,7 +38,7 @@ private:
 class BFMERetailAsciiString : private StringBase<char>
 {
 public:
-    BFMERetailAsciiString(const char *text) : StringBase<char>(text) {}
+    __declspec(dllimport) __forceinline BFMERetailAsciiString(const char *text) : StringBase<char>(text) {}
     BFMERetailAsciiString(const BFMERetailAsciiString &other)
         : StringBase<char>(other) {}
     ~BFMERetailAsciiString() {}
