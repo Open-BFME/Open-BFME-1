@@ -40,7 +40,7 @@ void Rva0025C7C0Owner::chooseAt0025C7C0(Rva0025C7C0Location *location)
         cumulative=static_cast<int>(cumulative+settings->choices[i].weight);
         if (random<cumulative) {
             if (settings->choices[i].name.isEmpty()) return;
-            chosen.set(settings->choices[i].name.str());
+            ((StringBase<char> &)chosen).set(settings->choices[i].name.str());
             break;
         }
     }

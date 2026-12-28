@@ -67,7 +67,7 @@ extern "C" void __identifier("??0Gen003A0410@@QAE@XZ")() throw(...);
 class PassiveAreaEffectBehaviorModuleDataMemberB
 {
 public:
-	__forceinline PassiveAreaEffectBehaviorModuleDataMemberB()
+	__declspec(dllimport) __forceinline PassiveAreaEffectBehaviorModuleDataMemberB()
 	{
 		union { void (*symbol)(); void (PassiveAreaEffectBehaviorModuleDataMemberB::*member)(); } call;
 		call.symbol = &__identifier("??0Gen003A0410@@QAE@XZ");

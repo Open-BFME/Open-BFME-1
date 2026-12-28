@@ -36,7 +36,7 @@ public:
 class BfmeParserRegistrationVE
 {
 public:
-    BfmeParserRegistrationVE(DataChunkInput *table, AsciiString *name,
+    __declspec(dllimport) __forceinline BfmeParserRegistrationVE(DataChunkInput *table, AsciiString *name,
         AsciiString *label)
     {
         m_vftable = __identifier("??_7BfmeParserBindingBaseVE@@6B@");
