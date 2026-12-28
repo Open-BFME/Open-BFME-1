@@ -319,7 +319,8 @@ static void rva003d60e0RadialOffset(const Coord3D &from, Coord3D &insert, const 
 // If the straight line between two nodes meets a tall building, either moves the
 // next node or the start out of its radius, or returns the three detour points.
 // ?rva003ECC70@Pathfinder@@QAE_NPBVPathNode@@PAV2@HPAUCoord3D@@22@Z
-Bool Pathfinder::rva003ECC70(const PathNode *curNode, PathNode *nextNode, ObjectID ignoreBuilding,
+// Select-any COMDAT: PathfinderAircraftPath003EDC50.cpp needs a visible inline copy.
+inline __declspec(noinline) Bool Pathfinder::rva003ECC70(const PathNode *curNode, PathNode *nextNode, ObjectID ignoreBuilding,
 	Coord3D *insertPos1, Coord3D *insertPos2, Coord3D *insertPos3)
 {
 	Rva003E3650Struct info;
@@ -369,4 +370,12 @@ Bool Pathfinder::rva003ECC70(const PathNode *curNode, PathNode *nextNode, Object
 		}
 	}
 	return false;
+}
+
+// ?forceRva003ECC70@@YAPAXXZ absent-from-retail
+void *forceRva003ECC70()
+{
+	Bool (Pathfinder::*function)(const PathNode *, PathNode *, ObjectID,
+		Coord3D *, Coord3D *, Coord3D *) = &Pathfinder::rva003ECC70;
+	return *(void **)&function;
 }

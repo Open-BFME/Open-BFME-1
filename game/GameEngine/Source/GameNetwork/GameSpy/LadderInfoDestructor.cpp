@@ -33,6 +33,15 @@ public:
 	Int index;
 };
 
-LadderInfo::~LadderInfo()
+// Inline, so that this copy may stand beside the implicit ones of LadderDefs.cpp (same
+// bytes; it owns the unwind rows) and LadderParse.cpp instead of duplicating them.
+inline __declspec(noinline) LadderInfo::~LadderInfo()
 {
+}
+
+// The explicit call makes cl emit the COMDAT above.
+// ?bfmeEmitLadderInfoDestructor@@YAXPAVLadderInfo@@@Z absent-from-retail
+void bfmeEmitLadderInfoDestructor(LadderInfo *info)
+{
+	info->~LadderInfo();
 }

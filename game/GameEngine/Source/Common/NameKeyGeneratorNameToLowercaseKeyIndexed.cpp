@@ -5,6 +5,10 @@
 // reverse key-to-Bucket index. The asset library's older table (0x009EDD70) is
 // NameKeyGeneratorNameToLowercaseKey.cpp.
 
+// Bucket's placement delete (retail 0x007EFFF0) is matched in
+// BucketPlacementDelete.cpp. The enum appears only in its signature and in the
+// file-static operator new, so renaming it keeps this unit's emitted copy apart.
+#define BucketMagicEnum BucketMagicEnum_LocalView
 #include "PreRTS.h"
 
 UnsignedInt calcHashForLowercaseString(const char *name);

@@ -30,8 +30,9 @@ public:
 	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
 	~AsciiString() {}
 
-	void concat(const char *text, Int length);
-	void concat(char c) { concat(&c, 1); }
+	// Retail calls StringBase<char>::concat (0x00887D60) directly; there is no AsciiString copy.
+	using StringBase<char>::concat;
+	void concatChar_LocalView(char c) { concat(&c, 1); }
 
 	const char *str(void) const
 	{
@@ -95,7 +96,7 @@ void ScriptActions::doDisplayCounter(AsciiString counterName,
 {
 	AsciiString name =
 		((BfmeScriptEngineSlashName *)TheScriptEngine)->bfmeName(counterName);
-	name.concat('/');
+	name.concatChar_LocalView('/');
 	name.concat(counterName.str(), counterName.getLength());
 	TheInGameUI->addNamedTimer(name, TheGameText->fetch(counterText, 0), false);
 }

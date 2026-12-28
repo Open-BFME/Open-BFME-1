@@ -47,7 +47,12 @@
 #include "Common/ThingTemplate.h"
 
 #include "GameLogic/Locomotor.h"
+// The Zero Hour header leaves PhysicsBehaviorModuleData's destructor implicit, so this unit
+// would emit a copy of ??1PhysicsBehaviorModuleData@@UAE@XZ that wins over retail's 7-byte
+// 0x0029A640 (PhysicsBehaviorModuleDataDestructor.cpp).  Declare it in the class instead.
+#define PhysicsBehaviorModuleData() virtual ~PhysicsBehaviorModuleData(); PhysicsBehaviorModuleData()
 #include "GameLogic/Module/RailroadGuideAIUpdate.h"
+#undef PhysicsBehaviorModuleData
 #include "GameLogic/Object.h"
 #include "GameLogic/PartitionManager.h"
 #include "GameLogic/Module/ContainModule.h"

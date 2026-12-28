@@ -1159,7 +1159,10 @@ ShaderClass Bfme_Default_Shader_For_Inline_Emission()
 	return ShaderClass();
 }
 
-Textures_Material_And_Shader_Booking_Struct::Textures_Material_And_Shader_Booking_Struct()
+// Select-any COMDAT: a strong definition would collide in the link with the
+// inline copies in DX8FVFCategoryContainerGenerateTextureCategoriesBFME.cpp and
+// DX8RigidFVFCategoryContainerAddMesh.cpp.
+inline __declspec(noinline) Textures_Material_And_Shader_Booking_Struct::Textures_Material_And_Shader_Booking_Struct()
 {
 	rva00906340VecCtor(
 		this,
@@ -1773,4 +1776,16 @@ void *forceWorldIdentity()
 {
 	void (*f)() = &DX8Wrapper::Set_World_Identity;
 	return *(void **)&f;
+}
+
+struct ForceBookingStructTag {};
+inline void *operator new(unsigned int, void *memory, ForceBookingStructTag *)
+{
+	return memory;
+}
+
+// ?forceTexturesMaterialAndShaderBookingStruct@@YAXPAX@Z absent-from-retail
+void forceTexturesMaterialAndShaderBookingStruct(void *memory)
+{
+	new (memory, (ForceBookingStructTag *)0) Textures_Material_And_Shader_Booking_Struct;
 }

@@ -17,13 +17,29 @@
 extern "C" unsigned int __cdecl strlen( const char *text );
 #pragma intrinsic(strlen)
 
+// Retail calls StringBase<char>::releaseBuffer (0x00887940) and ::concat (0x00887D60)
+// directly; there are no AsciiString copies.
+template <class T> class StringBase
+{
+	friend class AsciiString;
+
+public:
+	void concat(const T *text, Int length);
+
+private:
+	void releaseBuffer();
+};
+
+// This unit's string view emits inline copies that differ from the copies the
+// link keeps; rename them so they do not compete.
+#define isNotEmpty isNotEmpty_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+class AsciiString : private StringBase<char>
 {
 public:
-	void clear();
-	void concat( const char *text, Int length );
-	void concat( const char *text )
+	using StringBase<char>::releaseBuffer;
+	using StringBase<char>::concat;
+	void concatText_LocalView( const char *text )
 	{
 		concat( text, text ? strlen( text ) : 0 );
 	}
@@ -73,7 +89,7 @@ private:
 void Open2Flags1292C0::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -84,7 +100,7 @@ void Open2Flags1292C0::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva00128510BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )
@@ -114,7 +130,7 @@ private:
 void Open2Flags142D20::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -125,7 +141,7 @@ void Open2Flags142D20::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva00141320BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )
@@ -155,7 +171,7 @@ private:
 void Open2Flags204A80::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -166,7 +182,7 @@ void Open2Flags204A80::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva00204770BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )
@@ -196,7 +212,7 @@ private:
 void Open2Flags29CE10::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -207,7 +223,7 @@ void Open2Flags29CE10::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva0029C7B0BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )
@@ -237,7 +253,7 @@ private:
 void Open2Flags369790::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -248,7 +264,7 @@ void Open2Flags369790::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva00368EA0BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )
@@ -278,7 +294,7 @@ private:
 void Open2Flags61CC40::parse( INI *ini, AsciiString *description )
 {
 	if( description )
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -289,7 +305,7 @@ void Open2Flags61CC40::parse( INI *ini, AsciiString *description )
 		{
 			if( description->isNotEmpty() )
 				description->concat( " ", 1 );
-			description->concat( token );
+			description->concatText_LocalView( token );
 		}
 
 		if( !( (Rva0061C870BitFlagsParser *)this )->parseToken( token, &foundNormal, &foundAddOrSub ) )

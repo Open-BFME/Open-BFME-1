@@ -66,7 +66,11 @@ class Rva008A9120HeaderedDelete { public: static void operator delete(void *, un
 class Rva00897670HeaderedDelete { public: static void operator delete(void *, unsigned); };
 class Rva00899FC0 : public Rva00897670HeaderedDelete {
 public:
-    static void *operator new(unsigned n) { return Rva00897640(n); }
+    // dllimport __forceinline emits no copy here (docs/shape_levers.md):
+    // Rva008B4DA0CandidateLookup.cpp emits the retail body 0x00897640.
+    typedef void *Memory;
+    typedef unsigned Size;
+    __declspec(dllimport) static __forceinline Memory operator new(Size n) { return Rva00897640(n); }
     Rva00899FC0(int);
     virtual void retain();
     unsigned m_flags;

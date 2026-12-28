@@ -24,18 +24,23 @@ template <class T> class StringBase
 	friend class AsciiString;
 	friend class UnicodeString;
 public:
+	void concat(const T *text, Int length);
 	void set(const StringBase<T> &other);
 private:
 	void releaseBuffer();
 };
-class AsciiString
+// This unit's string view emits inline copies that differ from the copies the
+// link keeps; rename them so they do not compete.
+#define getLength getLength_LocalView
+class AsciiString : private StringBase<char>
 {
 public:
 	AsciiString(const AsciiString &other);
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
-	void concat(const char *text, Int length);
-	void concat(char c) { concat(&c, 1); }
+	// Retail calls StringBase<char>::concat (0x00887D60) directly; there is no AsciiString copy.
+	using StringBase<char>::concat;
+	void concatChar_LocalView(char c) { concat(&c, 1); }
 
 	const char *str(void) const { return m_data ? m_data->m_text : ""; }
 	Int getLength(void) const { return m_data ? m_data->m_numChars : 0; }
@@ -76,7 +81,7 @@ void ScriptActions::doHideCounter(AsciiString counterName)
 {
 	AsciiString name =
 		((BfmeScriptEngineSlashName *)TheScriptEngine)->bfmeName(counterName);
-	name.concat('/');
+	name.concatChar_LocalView('/');
 	name.concat(counterName.str(), counterName.getLength());
 	TheInGameUI->removeNamedTimer(name);
 }

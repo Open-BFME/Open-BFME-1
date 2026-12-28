@@ -18,13 +18,29 @@
 extern "C" unsigned int __cdecl strlen(const char *text);
 #pragma intrinsic(strlen)
 
+// Retail calls StringBase<char>::releaseBuffer (0x00887940) and ::concat (0x00887D60)
+// directly; there are no AsciiString copies.
+template <class T> class StringBase
+{
+	friend class AsciiString;
+
+public:
+	void concat(const T *text, Int length);
+
+private:
+	void releaseBuffer();
+};
+
+// This unit's string view emits inline copies that differ from the copies the
+// link keeps; rename them so they do not compete.
+#define isNotEmpty isNotEmpty_LocalView
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+class AsciiString : private StringBase<char>
 {
 public:
-	void clear();
-	void concat(const char *text, Int length);
-	void concat(const char *text)
+	using StringBase<char>::releaseBuffer;
+	using StringBase<char>::concat;
+	void concatText_LocalView(const char *text)
 	{
 		concat(text, text ? strlen(text) : 0);
 	}
@@ -97,7 +113,7 @@ template <>
 void BitFlags<17>::parse(INI *ini, AsciiString *description)
 {
 	if (description)
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -108,7 +124,7 @@ void BitFlags<17>::parse(INI *ini, AsciiString *description)
 		{
 			if (description->isNotEmpty())
 				description->concat(" ", 1);
-			description->concat(token);
+			description->concatText_LocalView(token);
 		}
 
 		if (!((Rva001EB180BitFlagsParser *)this)->parseToken(token, &foundNormal, &foundAddOrSub))
@@ -120,7 +136,7 @@ template <>
 void BitFlags<117>::parse(INI *ini, AsciiString *description)
 {
 	if (description)
-		description->clear();
+		description->releaseBuffer();
 
 	Bool foundNormal = false;
 	Bool foundAddOrSub = false;
@@ -131,7 +147,7 @@ void BitFlags<117>::parse(INI *ini, AsciiString *description)
 		{
 			if (description->isNotEmpty())
 				description->concat(" ", 1);
-			description->concat(token);
+			description->concatText_LocalView(token);
 		}
 
 		if (!((Gen000140D8 *)this)->handle((GenItem *)token, &foundNormal, &foundAddOrSub))

@@ -38,6 +38,63 @@ namespace _STL
 		return (Rva00719AF0Element *)__copy((Gen_p12pod *)first, (Gen_p12pod *)last,
 			(Gen_p12pod *)result, tag, distance);
 	}
+
+	// _M_insert_overflow (0x00719AF0) reaches the 12-byte uninitialized helpers at
+	// 0x00717B80 and 0x00717BD0 through ILTs 0x000216FC and 0x00025018. The pins
+	// name them BfmeRva00719AF0Copy and BfmeRva00719AF0FillN. The bodies stay
+	// visible here: the compiler has to see that they keep no address of the
+	// sample, which decides the frame of the kernel builder.
+	inline __declspec(noinline) Rva00719AF0Element *BfmeRva00719AF0Copy(Rva00719AF0Element *first,
+		Rva00719AF0Element *last, Rva00719AF0Element *result, const __false_type &)
+	{
+		Rva00719AF0Element *current = result;
+		for (; first != last; ++first, ++current)
+			_Construct(&*current, *first);
+		return current;
+	}
+
+	inline __declspec(noinline) Rva00719AF0Element *BfmeRva00719AF0FillN(Rva00719AF0Element *first,
+		unsigned int count, const Rva00719AF0Element &value, const __false_type &)
+	{
+		Rva00719AF0Element *current = first;
+		for (; count > 0; --count, ++current)
+			_Construct(&*current, value);
+		return current;
+	}
+
+	// Same body as in Rva00719AF0VectorInsertOverflowBody.cpp: the vendored
+	// template gives other registers, and this unit's copy has to equal retail.
+	template <>
+	inline __declspec(noinline) void vector<Rva00719AF0Element, allocator<Rva00719AF0Element> >::_M_insert_overflow(
+		Rva00719AF0Element *position, const Rva00719AF0Element &value,
+		const __false_type &, size_type fillLength, bool atEnd)
+	{
+		size_type oldSize = (size_type)(_M_finish - _M_start);
+		const size_type &growth = oldSize < fillLength ? fillLength : oldSize;
+		size_type length = growth + oldSize;
+
+		Rva00719AF0Element *newStart = _M_end_of_storage.allocate(length);
+		Rva00719AF0Element *newFinish = BfmeRva00719AF0Copy(_M_start, position, newStart,
+			reinterpret_cast<const __false_type &>(atEnd));
+
+		if (fillLength == 1)
+		{
+			_Construct(newFinish, value);
+			++newFinish;
+		}
+		else
+			newFinish = BfmeRva00719AF0FillN(newFinish, fillLength, value,
+				reinterpret_cast<const __false_type &>(atEnd));
+		if (!atEnd)
+			newFinish = BfmeRva00719AF0Copy(position, _M_finish, newFinish,
+				reinterpret_cast<const __false_type &>(atEnd));
+		if (_M_start)
+			_M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+
+		_M_finish = newFinish;
+		_M_start = newStart;
+		_M_end_of_storage._M_data = newStart + length;
+	}
 }
 
 typedef _STL::vector<Rva00719AF0Element> GaussianVector;

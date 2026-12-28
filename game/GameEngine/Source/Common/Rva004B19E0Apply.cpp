@@ -18,8 +18,13 @@ extern int bfmeSameAH(const BfmeRunAH *, const BfmeRunAH *);
 namespace _STL
 {
     typedef _STLP_alloc_proxy<GameWindow **, GameWindow *, allocator<GameWindow *> > Proxy004B0130;
-    // The capacity-proxy swap stays external at its independently decoded body.
-    template <> void swap(Proxy004B0130 &, Proxy004B0130 &);
+    // The capacity-proxy swap is an out-of-line call to its own body, retail 0x004B0130.
+    template <> inline __declspec(noinline) void swap(Proxy004B0130 &left, Proxy004B0130 &right)
+    {
+        Proxy004B0130 saved = left;
+        left = right;
+        right = saved;
+    }
 }
 
 class Rva004B19E0

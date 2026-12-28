@@ -155,11 +155,13 @@ enum
 // still owns the qmMaps vector copy constructor at 0x00645970.
 template _STL::vector<bool>::vector(const _STL::vector<bool> &);
 
-// The matched body at 0x00648920 is in GameSpyThreadDequeBodies.cpp.
+// The matched bodies at 0x00648920 and 0x00648760 are in GameSpyThreadDequeBodies.cpp.
 namespace _STL
 {
 template <>
 void deque<PeerResponse, allocator<PeerResponse> >::_M_push_back_aux_v(const PeerResponse &value);
+template <>
+void deque<PeerResponse, allocator<PeerResponse> >::pop_front();
 }
 
 typedef std::queue<PeerRequest> RequestQueue;

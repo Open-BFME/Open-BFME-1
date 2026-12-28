@@ -233,7 +233,10 @@ Coord2D &Coord2D::Rotate(Coord2D &coord, float sine, float cosine)
     return *this;
 }
 
-float Coord2D::toAngle() const
+// Select-any COMDAT: a strong definition would collide in the link with the
+// Zero Hour inline copies that InGameUI.cpp, TerrainLogic.cpp,
+// W3DBridgeBuffer.cpp and others emit from BaseType.h.
+inline __declspec(noinline) float Coord2D::toAngle() const
 {
     const float len = length();
     if (len == g_rva01075350)
@@ -354,6 +357,13 @@ Debug &operator<<(Debug &debug, const Coord2D &coord)
 {
     debug << "(" << coord.x << ", " << coord.y << ")";
     return debug;
+}
+
+// ?forceCoord2DToAngle@@YAPAXXZ absent-from-retail
+void *forceCoord2DToAngle()
+{
+	float (Coord2D::*function)() const = &Coord2D::toAngle;
+	return *(void **)&function;
 }
 
 // ?forceCoord2DNormalize@@YAPAXXZ absent-from-retail

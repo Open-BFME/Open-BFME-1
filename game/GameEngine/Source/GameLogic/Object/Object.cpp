@@ -175,7 +175,12 @@ template Int BitFlags<116>::getSingleBitFromName(const char *);
 #include "GameLogic/Object.h"
 #include "GameLogic/PartitionManager.h"
 #include "GameLogic/PolygonTrigger.h"
+#include "GameLogic/Scripts.h"
+// Zero Hour's inline AttackPriorityInfo::getName is not retail's body 0x001C2E20
+// (AsciiStringMemberGetters.cpp): declare it, keep the inline copy under a local name.
+#define getName(args) getName(args) const; AsciiString getName_LocalView(args)
 #include "GameLogic/ScriptEngine.h"
+#undef getName
 #include "GameLogic/Weapon.h"
 #include "GameLogic/WeaponSet.h"
 #include "GameLogic/Module/RadarUpdate.h"

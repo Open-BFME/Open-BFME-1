@@ -47,6 +47,9 @@ private:
     StringBase() : data(0) {}
     StringBase(const StringBase &);
     StringBase(const T *);
+public:
+    void concat(const T *, int);
+private:
     void releaseBuffer();
     ~StringBase() { releaseBuffer(); }
     void *data;
@@ -58,6 +61,10 @@ public:
     ~UnicodeString() {}
 };
 
+// This unit's string view emits inline copies that differ from the copies the
+// link keeps; rename them so they do not compete.
+#define getLength getLength_LocalView
+#define isNotEmpty isNotEmpty_LocalView
 class AsciiString : private StringBase<char> {
 public:
     AsciiString() : StringBase<char>() {}
@@ -68,9 +75,10 @@ public:
     void translate(const UnicodeString &);
     int getLength() const { return data ? *((unsigned short *)data + 2) : 0; }
     bool isNotEmpty() const { return data && *((unsigned short *)data + 2) != 0; }
-    void concat(const char *, int);
-    void concat(char c) { concat(&c, 1); }
-    void concat(const AsciiString &s) { concat(s.str(), s.getLength()); }
+    // Retail calls StringBase<char>::concat (0x00887D60) directly; there is no AsciiString copy.
+    using StringBase<char>::concat;
+    void concatChar_LocalView(char c) { concat(&c, 1); }
+    void concatAscii_LocalView(const AsciiString &s) { concat(s.str(), s.getLength()); }
     const char *str() const { return data ? (char *)data + 8 : ""; }
 };
 
@@ -136,8 +144,8 @@ void NAT::notifyUsersOfConnectionDone(int nodeIndex)
         AsciiString name;
         name.translate(slotList[i]->getName());
         if (names.isNotEmpty())
-            names.concat(',');
-        names.concat(name);
+            names.concatChar_LocalView(',');
+        names.concatAscii_LocalView(name);
     }
     req.nick = names.str();
     req.options = options.str();

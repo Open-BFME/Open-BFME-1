@@ -48,19 +48,20 @@ public:
 		static const char TheNullChr = 0;
 		return m_data ? &m_data->data[0] : &TheNullChr;
 	}
-	void set(const AsciiString &source)
+	void setString_LocalView(const AsciiString &source)
 	{
 		StringBase<char>::set(source);
 	}
-	void concat(const char *text, int length);
+	// Retail calls StringBase<char>::concat (0x00887D60) directly; there is no AsciiString copy.
+	using StringBase<char>::concat;
 	friend AsciiString operator+(AsciiString left, const char *right);
 };
 
 void *bfmeGoEMEb(void *value);
 bool __cdecl Render_Obj_Exists(const char *name);
 
-struct Rva0013FA60Target;
-typedef Rva0013FA60Target *Rva00769DD0Key;
+struct Rva001408C0Target;
+typedef Rva001408C0Target *Rva00769DD0Key;
 typedef _STL::set<Rva00769DD0Key, _STL::less<Rva00769DD0Key>,
 	_STL::allocator<Rva00769DD0Key> > Rva00769DD0Set;
 
@@ -169,7 +170,7 @@ void Rva00769DD0ModelConditionInfo::preloadAssets(AssetList *assets, void *conte
 		}
 
 		if (!Render_Obj_Exists(current.str()))
-			current.set(*it);
+			current.setString_LocalView(*it);
 
 		if (extra)
 		{

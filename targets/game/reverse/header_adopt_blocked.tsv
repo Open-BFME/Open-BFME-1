@@ -573,3 +573,4 @@ game/GameEngine/Source/GameClient/GUI/AptMainMenuMultiplayerButton.cpp	UnicodeSt
 game/GameEngine/Source/Common/RTS/PlayerListObserveNextPlayer.cpp	StringBase	game\GameEngine\Source\Common\RTS\PlayerListObserveNextPlayer.cpp(38) : error C2039: 'm_text' : is not a member of 'StringBase<T>::Header'
 game/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContainParseComboInfo.cpp	AsciiString	game\GameEngine\Source\GameLogic\Object\Contain\HordeContain\HordeContainParseComboInfo.cpp(46) : error C2953: 'StringBase' : template class has already been defined
 game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp	AsciiString	game\GameEngine\Source\GameClient\GUI\ControlBar\ControlBarCommandAvailabilityRva004A4240.cpp(51) : error C2953: 'StringBase' : template class has already been defined
+game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAttackInfo.cpp	AsciiString	build.sh exited 49

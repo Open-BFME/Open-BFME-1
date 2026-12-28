@@ -6,6 +6,9 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
+
 // The by-value strings use the same inline StringBase forwarders as the landed
 // WindowManager callers.  The length-taking overloads are the two retail calls
 // in this body, so keep them visible rather than expanding the implementation.
@@ -54,17 +57,28 @@ public:
 		return ((const StringBase<char> *)this)->endsWith(text);
 	}
 
-	void concat(const char *text, int length);
+	// Retail calls StringBase<char>::concat (0x00887D60) directly; there is no AsciiString copy.
+	using StringBase<char>::concat;
 
-	void concat(const char *text)
+	void concatText_LoadAptWindow(const char *text)
 	{
 		((StringBase<char> *)this)->concat(text);
+	}
+
+	int compare(const AsciiString &str) const
+	{
+		const int len = str.m_data ? str.m_data->m_length : 0;
+		const char *data = str.m_data ? &str.m_data->m_text[0] : "";
+		const int myLen = m_data ? m_data->m_length : 0;
+		const char *myData = m_data ? &m_data->m_text[0] : "";
+		int result = memcmp(myData, data, myLen < len ? myLen : len);
+		return result != 0 ? result : myLen - len;
 	}
 };
 
 static bool operator==(const AsciiString &left, const AsciiString &right)
 {
-	return *(const void * const *)&left == *(const void * const *)&right;
+	return left.compare(right) == 0;
 }
 
 namespace rts
@@ -191,7 +205,7 @@ selected_slot:
 
 	if (!directory.endsWith("\\", 1) &&
 		!directory.endsWithViaStringBase("/"))
-		directory.concat("\\");
+		directory.concatText_LoadAptWindow("\\");
 
 	m_aptWindows[index].set(index,
 		*(const Rva0036CA00Str *)&directory,

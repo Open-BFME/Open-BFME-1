@@ -41,6 +41,17 @@
 #include "Common/Xfer.h"
 #include "GameLogic/Object.h"
 #include "GameClient/Drawable.h"
+// The retail getModuleNameKey (0x007593C0) is matched in ModuleNameKeys_02.cpp;
+// declare it here so the vtable refers to that body instead of an inline copy.
+#undef MAKE_STANDARD_MODULE_MACRO
+#define MAKE_STANDARD_MODULE_MACRO( cls ) \
+public: \
+	static Module* friend_newModuleInstance( Thing *thing, const ModuleData* moduleData ) { return ::new cls( thing, moduleData ); } \
+	virtual NameKeyType getModuleNameKey() const; \
+protected: \
+	virtual void crc( Xfer *xfer ); \
+	virtual void xfer( Xfer *xfer ); \
+	virtual void loadPostProcess( void );
 #include "W3DDevice/GameClient/Module/W3DPropDraw.h"
 #include "W3DDevice/GameClient/BaseHeightMap.h"
 

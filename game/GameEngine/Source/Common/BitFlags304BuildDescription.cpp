@@ -11,12 +11,25 @@
 // (parseModelConditionFlags.cpp); read it under that name.
 extern const char *Rva00EA6918ModelConditionNames[];
 
+// Retail calls StringBase<char>::releaseBuffer (0x00887940) and ::concat (0x00887D60)
+// directly; there are no AsciiString copies.
+template <class T> class StringBase
+{
+	friend class AsciiString;
+
+public:
+	void concat(const T *text, Int length);
+
+private:
+	void releaseBuffer();
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
+class AsciiString : private StringBase<char>
 {
 public:
-	void clear();
-	void concat( const char *text, Int length );
+	using StringBase<char>::releaseBuffer;
+	using StringBase<char>::concat;
 };
 
 template <size_t NUMBITS>
@@ -35,7 +48,7 @@ void BitFlags<NUMBITS>::buildDescription( AsciiString *str, Int maxPerLine ) con
 	if ( str == 0 )
 		return;
 
-	str->clear();
+	str->releaseBuffer();
 	Bool first = true;
 	Int count = 0;
 	for ( Int i = 0; i < static_cast<Int>( NUMBITS ); ++i )

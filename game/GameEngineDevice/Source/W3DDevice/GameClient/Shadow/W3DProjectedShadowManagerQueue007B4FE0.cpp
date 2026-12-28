@@ -140,6 +140,15 @@ public:
 	enum BogusInitType { kInit = 0 };
 	BitFlags(BogusInitType, int);
 };
+// Retail builds the mask through ILT 0x00008D0F, the alternate thunk to the
+// constructor copy 0x000C4B00, not the canonical 0x001C5450. This TU-only
+// subclass binds that thunk.
+class KindOfMaskTypeAltThunk : public BitFlags<192>
+{
+public:
+	KindOfMaskTypeAltThunk(BogusInitType, int);
+};
+#pragma comment(linker, "/alternatename:??0KindOfMaskTypeAltThunk@@QAE@W4BogusInitType@?$BitFlags@$0MA@@@H@Z=?j_00008d0f@@YAXXZ")
 extern const BitFlags<192> KINDOFMASK_NONE;
 
 class Object;
@@ -327,8 +336,9 @@ public:
 };
 extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 
-struct GlobalData
+class GlobalData
 {
+public:
 	char pad000[0xa77];
 	bool m_bfmeA77;
 	float m_bfmeA78;
@@ -498,7 +508,7 @@ void W3DProjectedShadowManager::queue007B4FE0(Shadow007B6D30 *shadow, int flagA,
 					shadow->m_decalSizeY5c * shadow->m_decalSizeY5c) + shadowQueueRadiusMargin;
 				Rva0025ED50WideResult iter = ThePartitionManager->iterate(&decalPos, radius,
 					ITER_SORTED_NEAR_TO_FAR,
-					&PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit, 0x3b), KINDOFMASK_NONE),
+					&PartitionFilterAcceptByKindOf(KindOfMaskTypeAltThunk(BitFlags<192>::kInit, 0x3b), KINDOFMASK_NONE),
 					false);
 				int i;
 				for (i = 0; i < 16; ++i) {

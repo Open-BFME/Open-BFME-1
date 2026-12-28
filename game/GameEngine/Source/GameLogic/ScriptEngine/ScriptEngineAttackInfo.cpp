@@ -34,9 +34,9 @@ class AsciiString
 public:
 	AsciiString(const AsciiString &that);
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
-	void set(const AsciiString &that);
+	void set_LocalView(const AsciiString &that) { ((StringBase<char> *)this)->set((const StringBase<char> &)that); }
 
-	Int getLength(void) const
+	Int getLength_LocalView(void) const
 	{
 		return m_data ? m_data->m_numChars : 0;
 	}
@@ -46,11 +46,12 @@ public:
 		return m_data ? (const char *)(m_data + 1) : "";
 	}
 
-	Int compare(const AsciiString &other) const
+	// Inlined here; the local name keeps this copy off 0x000220C5's compare thunk.
+	Int compare_LocalView(const AsciiString &other) const
 	{
-		Int lenOther = other.getLength();
+		Int lenOther = other.getLength_LocalView();
 		const char *pOther = other.str();
-		Int lenThis = getLength();
+		Int lenThis = getLength_LocalView();
 		const char *pThis = str();
 		Int shorter = lenThis < lenOther ? lenThis : lenOther;
 
@@ -61,9 +62,9 @@ public:
 		return lenThis - lenOther;
 	}
 
-	Bool operator==(const AsciiString &rhs) const
+	Bool equals_LocalView(const AsciiString &rhs) const
 	{
-		return compare(rhs) == 0;
+		return compare_LocalView(rhs) == 0;
 	}
 
 private:
@@ -84,8 +85,8 @@ class AttackPriorityInfo
 {
 public:
 	void setPriority(const ThingTemplate *thing, Int priority);
-	AsciiString getName(void) const { return m_name; }
-	void friend_setName(const AsciiString &name) { m_name.set(name); }
+	AsciiString getName(void) const;		// 0x001C2E20, AsciiStringMemberGetters.cpp
+	void friend_setName(const AsciiString &name) { m_name.set_LocalView(name); }
 
 	void *m_unreconstructed_00;
 	AsciiString m_name;
@@ -210,7 +211,7 @@ AttackPriorityInfo *ScriptEngine::findAttackInfo(const AsciiString &name, Bool a
 	Int i;
 	for (i = 1; i < m_numAttackInfo; i++)
 	{
-		if (m_attackPriorityInfo[i].getName() == name)
+		if (m_attackPriorityInfo[i].getName().equals_LocalView(name))
 			return &m_attackPriorityInfo[i];
 	}
 	if (addIfNotFound && m_numAttackInfo < 256)
@@ -227,7 +228,7 @@ const AttackPriorityInfo *ScriptEngine::getAttackInfo(const AsciiString &name)
 	Int i;
 	for (i = 1; i < m_numAttackInfo; ++i)
 	{
-		if (m_attackPriorityInfo[i].getName() == name)
+		if (m_attackPriorityInfo[i].getName().equals_LocalView(name))
 			return &m_attackPriorityInfo[i];
 	}
 
@@ -236,7 +237,7 @@ const AttackPriorityInfo *ScriptEngine::getAttackInfo(const AsciiString &name)
 	BfmeAttackPrioritySet *set = factors->m_attackPrioritySets;
 	for (; set; set = set->m_next)
 	{
-		if (set->m_name == name)
+		if (set->m_name.equals_LocalView(name))
 		{
 			AttackPriorityInfo *info = findAttackInfo(name, true);
 			if (!info)
