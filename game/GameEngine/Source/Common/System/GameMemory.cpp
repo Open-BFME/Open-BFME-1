@@ -1757,50 +1757,7 @@ void* MemoryPool::allocateBlockImplementation(DECLARE_LITERALSTRING_ARG1)
 	free a block allocated by this pool. it's ok to pass null.
 */
 // byte-exact reconstruction: game/Libraries/Source/WWVegas/WWLib/BitFlagsBBCountInverseIntersectionThunk.cpp
-// ?freeBlock@MemoryPool@@ present-unmatched
-void MemoryPool::freeBlock(void* pBlockPtr)
-{
-	if (!pBlockPtr)
-		return;	// my, that was easy
-
-	ScopedCriticalSection scopedCriticalSection(TheMemoryPoolCriticalSection);
-
-	MemoryPoolSingleBlock *block = MemoryPoolSingleBlock::recoverBlockFromUserData(pBlockPtr);
-	MemoryPoolBlob *blob = block->getOwningBlob();
-#ifdef MEMORYPOOL_DEBUG
-	const char* tagString = block->debugGetLiteralTagString();
-#endif
-	
-	DEBUG_ASSERTCRASH(blob && blob->getOwningPool() == this, ("block does not belong to this pool"));
-
-#ifdef MEMORYPOOL_CHECKPOINTING
-	BlockCheckpointInfo *bi = block->debugGetCheckpointInfo();
-	DEBUG_ASSERTCRASH(bi, ("hmm, no checkpoint info"));
-	if (bi)
-		bi->debugSetFreepoint(m_factory->getCurCheckpoint());
-#endif
-
-	blob->freeSingleBlock(block);
-	
-	// if we want to free the blobs as they become empty, do that here.
-	// normally we don't bother, but just in case this is ever desired, here's how you'd do it...
-	//
-	// if (blob->m_usedBlocksInBlob == 0) 
-	// {
-	//	freeBlob(blob);
-	//	return;
-	//} 
-	
-	if (!m_firstBlobWithFreeBlocks)
-		m_firstBlobWithFreeBlocks = blob;
-
-	// bookkeeping
-	--m_usedBlocksInPool;
-
-#ifdef MEMORYPOOL_DEBUG
-	m_factory->adjustTotals(tagString, -1*getAllocationSize(), 0);
-#endif
-}
+// Removed unmatched Zero Hour MemoryPool::freeBlock duplicate so the link keeps the retail body.
 
 //-----------------------------------------------------------------------------
 // ?countBlobsInPool@MemoryPool@@ present-unmatched
