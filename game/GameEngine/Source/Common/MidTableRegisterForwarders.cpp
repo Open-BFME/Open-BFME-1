@@ -182,3 +182,43 @@ BFME_TABLE_REGISTER( Rva007504A0, g_table_007504A0 )
 BFME_TABLE_REGISTER( Rva00758840, g_table_00758840 )
 BFME_TABLE_REGISTER( Rva0077D4F0, g_table_0077D4F0 )
 BFME_TABLE_REGISTER( Rva0077F4F0, g_table_0077F4F0 )
+
+// retail 0x01121E64, read from the retail image.
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?g_table_007504A0@@3HA")[12] =
+{
+	(void *)"ModelName", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x8,
+	(void *)"PreDraw", (void *)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0xC,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x01122D18, read from the retail image.
+extern "C" void __identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?g_table_00758840@@3HA")[44] =
+{
+	(void *)"Ambient", (void *)&__identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x8,
+	(void *)"Diffuse", (void *)&__identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)"Specular", (void *)&__identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x20,
+	(void *)"Radius", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x2C,
+	(void *)"Intensity", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x30,
+	(void *)"FlickerAmplitude", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x34,
+	(void *)"FlickerFrequency", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x38,
+	(void *)"PulseAmplitude", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x3C,
+	(void *)"PulseFrequency", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x40,
+	(void *)"AttachToBoneInAnotherModule", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x44,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x01125430, read from the retail image.
+extern "C" void __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?g_table_0077D4F0@@3HA")[24] =
+{
+	(void *)"Length", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x8,
+	(void *)"Width", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0xC,
+	(void *)"Color", (void *)&__identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"Texture", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x20,
+	(void *)"NumSegments", (void *)&__identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x1C,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

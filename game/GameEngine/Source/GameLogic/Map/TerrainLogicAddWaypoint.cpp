@@ -38,7 +38,15 @@ public:
 // The six name keys addWaypoint reads sit at 0x012A77B8..0x012A77E0, one 8-byte
 // Key001ABC90 each; retail's operand dwords witness the addresses and nothing in
 // the record or the data ledger owns them, so they keep the address as their name.
-extern Key001ABC90 g_Va012A77B8,g_Va012A77C0,g_Va012A77C8,g_Va012A77D0,g_Va012A77D8,g_Va012A77E0;
+extern "C" Key001ABC90 __identifier("?TheKey_waypointPathLabel1@@3VStaticNameKey@@B");
+#define g_Va012A77B8 __identifier("?TheKey_waypointPathLabel1@@3VStaticNameKey@@B")
+extern "C" Key001ABC90 __identifier("?TheKey_waypointPathLabel2@@3VStaticNameKey@@B");
+#define g_Va012A77C0 __identifier("?TheKey_waypointPathLabel2@@3VStaticNameKey@@B")
+extern "C" Key001ABC90 __identifier("?TheKey_waypointPathLabel3@@3VStaticNameKey@@B");
+#define g_Va012A77C8 __identifier("?TheKey_waypointPathLabel3@@3VStaticNameKey@@B")
+extern "C" Key001ABC90 __identifier("?TheKey_waypointPathBiDirectional@@3VStaticNameKey@@B");
+#define g_Va012A77D0 __identifier("?TheKey_waypointPathBiDirectional@@3VStaticNameKey@@B")
+extern Key001ABC90 g_Va012A77D8,g_Va012A77E0;
 
 class Rva0002FF6DStringPresenceThunk {
 public: AsciiString forward(int key, bool *exists) const;
@@ -78,3 +86,8 @@ void TerrainLogic::addWaypoint(MapObject *object) {
   (object->properties001ABC90()->*intCall.typed)(g_Va012A77D8.key(),&exists),
   object->properties001ABC90()->forward(g_Va012A77E0.key(),&exists));
 }
+
+// Name keys of {cached key, name}, read from the retail image.
+struct NameTerrainKeyData { int key; const char *name; };
+extern "C" NameTerrainKeyData __identifier("?g_Va012A77D8@@3VKey001ABC90@@A") = { 0, "waypointType" };	// retail 0x012A77D8
+extern "C" NameTerrainKeyData __identifier("?g_Va012A77E0@@3VKey001ABC90@@A") = { 0, "waypointTypeOption" };	// retail 0x012A77E0
