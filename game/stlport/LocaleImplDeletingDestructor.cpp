@@ -21,6 +21,7 @@ public:
 	virtual ~_Locale_impl();
 	virtual void incrementReference() = 0;
 	virtual void decrementReference() = 0;
+	unsigned int size() const;
 
 private:
 	void *m_facets;
@@ -51,6 +52,12 @@ _Locale_impl::~_Locale_impl()
 			g_bfmeGuardXH = 0;
 		}
 	}
+}
+
+// ?size@_Locale_impl@_STL@@QBEIXZ
+unsigned int _Locale_impl::size() const
+{
+	return m_facetCount;
 }
 
 void forceLocaleImplDeletingDestructor(_Locale_impl *value)
