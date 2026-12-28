@@ -4,6 +4,13 @@
 // Base call then interim dual iface vtbls at +0xC/+0x10, then three
 // most-derived vtbls at +0/+0xC/+0x10.
 
+#include "../../../../Include/Common/bfme_behavior_module_ranges.h"
+extern "C" void __identifier("??_GCivilianSpawnCollide@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@CivilianSpawnCollide@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00217550Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_002162c0@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00217430@@QAEIXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -24,9 +31,11 @@ public:
 	ObjectModule(Thing *thing, const ModuleData *moduleData);
 
 private:
-	virtual void objectModuleAnchor() = 0;
+	virtual void moduleSlot00() = 0;
 
 	unsigned char m_data[8];
+public:
+	BFME_OBJECT_MODULE_SLOTS
 };
 
 ///< CivilianSpawnCollide's first base. Retail records the table this
@@ -41,13 +50,17 @@ class CivilianSpawnCollideBase : public ObjectModule
 public:
 	CivilianSpawnCollideBase(Thing *thing, const ModuleData *moduleData)
 		: ObjectModule(thing, moduleData) {}
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( ObjectModule )
 };
 
 class CivilianSpawnCollideIface1
 {
 public:
-	virtual void civilianSpawnCollideIface1Anchor() = 0;
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef CivilianSpawnCollideIface1 BehaviorModuleInterface;
 
 class CivilianSpawnCollideIface2
 {
@@ -61,6 +74,25 @@ class CivilianSpawnCollide : public CivilianSpawnCollideBase,
 {
 public:
 	CivilianSpawnCollide(Thing *thing, const ModuleData *moduleData);
+	BFME_BEHAVIOR_MODULE_SLOTS_10_17
+	BFME_BEHAVIOR_MODULE_SLOTS_19_23
+	BFME_BEHAVIOR_MODULE_SLOTS_25_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_002162c0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?m@Gen_00119ed0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?Rva00119EE0@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?Rva00119EF0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00119f10@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleSlot00, ObjectModule, "??_GCivilianSpawnCollide@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?m@Gen_00217430@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?invoke@Rva00217550Caller@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@CivilianSpawnCollide@@UBE?AW4NameKeyType@@XZ" )
 };
 
 // ??0CivilianSpawnCollide@@QAE@PAVThing@@PBVModuleData@@@Z

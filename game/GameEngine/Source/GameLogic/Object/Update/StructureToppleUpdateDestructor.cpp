@@ -42,6 +42,7 @@ private:
 	unsigned int m_updateModuleStorage[3];
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( Module )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DieModuleInterface { public: virtual void onDie(); };

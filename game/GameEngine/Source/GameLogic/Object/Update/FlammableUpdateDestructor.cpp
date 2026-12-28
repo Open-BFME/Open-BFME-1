@@ -61,6 +61,7 @@ private:
 public:
 	virtual ~UpdateModule() {}
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DamageModule.h

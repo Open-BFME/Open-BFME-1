@@ -4,6 +4,11 @@
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_00291DC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@EntEnragedUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva00291AE0Named@@QBEPBDXZ")() throw(...);
+
 extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva001B2AC0Zero@@YAHXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00119ed0@@QAEHXZ")() throw(...);
@@ -72,6 +77,8 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
 class BehaviorModuleInterface { public: BFME_TABLE_BASE virtual void behavior0() = 0; virtual void behavior1() = 0; virtual void behavior2() = 0; virtual void behavior3() = 0; virtual void behavior4() = 0; virtual void behavior5() = 0; virtual void behavior6() = 0; virtual void behavior7() = 0; virtual void behavior8() = 0; virtual void behavior9() = 0; virtual void behavior10() = 0; virtual void behavior11() = 0; virtual void behavior12() = 0; virtual void behavior13() = 0; virtual void behavior14() = 0; virtual void behavior15() = 0; virtual void behavior16() = 0; virtual void behavior17() = 0; virtual void behavior18() = 0; virtual void behavior19() = 0; virtual void behavior20() = 0; virtual void behavior21() = 0; virtual void behavior22() = 0; virtual void behavior23() = 0; virtual void behavior24() = 0; virtual void behavior25() = 0; virtual void behavior26() = 0; virtual void behavior27() = 0; virtual void behavior28() = 0; virtual void behavior29() = 0; virtual void behavior30() = 0; virtual void behavior31() = 0; virtual void behavior32() = 0; virtual void behavior33() = 0; virtual void behavior34() = 0; virtual void behavior35() = 0; virtual void behavior36() = 0; virtual void behavior37() = 0; virtual void behavior38() = 0; virtual void behavior39() = 0; virtual void behavior40() = 0; };
@@ -131,6 +138,10 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_field18;
 	int m_field1C;
+public:
+	BFME_MODULE_PRIMARY_COMMON_SLOTS( PB_DeepBase )
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva001B3010Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z" )
 };
 
 class EntEnragedUpdate : public UpdateModule
@@ -193,6 +204,10 @@ private:
 	bool m_field2E;
 	bool m_field2F;
 	bool m_field30;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00291AE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00291DC0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@EntEnragedUpdate@@UBE?AW4NameKeyType@@XZ" )
 };
 
 // ??0EntEnragedUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

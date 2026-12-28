@@ -6,6 +6,10 @@
 
 #include <list>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_00257830@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ")() throw(...);
+
 class ArrowStormUpdateRootBase
 {
 public:
@@ -15,8 +19,15 @@ private:
     unsigned char m_pad[8];
 };
 
-class ArrowStormUpdateBaseInterface1 { public: virtual void slot(); };
-class ArrowStormUpdateBaseInterface2 { public: virtual void slot(); private: unsigned char m_pad[0xC]; };
+class ArrowStormUpdateBaseInterface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef ArrowStormUpdateBaseInterface1 BehaviorModuleInterface;
+typedef class ArrowStormUpdateBaseInterface2 UpdateModuleInterface;
+class ArrowStormUpdateBaseInterface2 { public: virtual void updateSlot00() = 0; private: unsigned char m_pad[0xC];
+public:
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 class ArrowStormUpdateBaseInterface3 { public: virtual void slot(); };
 
 class ArrowStormUpdateObjectModule : public ArrowStormUpdateRootBase
@@ -28,6 +39,7 @@ class ArrowStormUpdateBehaviorModule : public ArrowStormUpdateObjectModule,
 {
 public:
     virtual ~ArrowStormUpdateBehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class ArrowStormUpdateUpdateModule : public ArrowStormUpdateBehaviorModule,
@@ -36,6 +48,7 @@ class ArrowStormUpdateUpdateModule : public ArrowStormUpdateBehaviorModule,
 {
 public:
     virtual ~ArrowStormUpdateUpdateModule() {}
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialAbilityUpdate.h
@@ -46,6 +59,10 @@ public:
 
 private:
     unsigned char m_pad[0xC4];
+public:
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_00257830@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ" )
 };
 
 class ArrowStormUpdate : public SpecialAbilityUpdate

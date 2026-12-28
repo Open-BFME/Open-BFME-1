@@ -10,6 +10,14 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("??_GBeaconClientUpdate@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_00603240@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?get@Rva00603110False@@QBEEXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00603100@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?rva006032B0@@YAXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -29,10 +37,12 @@ class DrawModule
 public:
 	DrawModule( Thing *thing, const ModuleData *moduleData );
 
-	virtual void drawModuleAnchor();
+	virtual void moduleSlot00() = 0;
 
 private:
 	unsigned char m_data[8];
+public:
+	BFME_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Module/BeaconClientUpdate.h
@@ -44,6 +54,17 @@ public:
 private:
 	int m_unmodelled_0C;					// +0x0C
 	UnsignedInt m_createdFrame;				// +0x10
+public:
+	BFME_TABLE_SLOT( moduleSlot00, DrawModule, "??_GBeaconClientUpdate@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot01, DrawModule, "?rva006032B0@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, DrawModule, "?m@Gen_00603100@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, DrawModule, "?bfmeSeed@Gen_00603240@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, DrawModule, "?getModuleNameKey@BeaconClientUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, DrawModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot06, DrawModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot07, DrawModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, DrawModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, DrawModule, "?get@Rva00603110False@@QBEEXZ" )
 };
 
 // ??0BeaconClientUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

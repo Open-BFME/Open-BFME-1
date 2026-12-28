@@ -8,6 +8,9 @@
 // field base, while the true at +0xD8 is written after it and is the derived
 // body. It stores an immediate, so it stays put.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@OpenContain@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -28,14 +31,16 @@ public:
 	virtual void caveContainIface1Anchor();
 };
 
+typedef class CaveContainIface2 UpdateModuleInterface;
 class __declspec(novtable) CaveContainIface2
 {
 public:
-	virtual void caveContainIface2Anchor();
+	virtual void updateSlot00() = 0;
 
 	unsigned int m_14;
 	unsigned int m_18;
 	unsigned int m_1c;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class __declspec(novtable) CaveContainIface3
@@ -117,6 +122,8 @@ class CaveContain : public CaveContainBase,
 {
 public:
 	CaveContain(Thing *thing, const ModuleData *moduleData);
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@OpenContain@@UAE?AW4UpdateSleepTime@@XZ" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // ??0CaveContain@@QAE@PAVThing@@PBVModuleData@@@Z

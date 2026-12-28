@@ -2,6 +2,13 @@
 // ModuleFactory's 0x48-byte allocation and the adjacent RubbleRiseUpdate
 // helpers fix this BFME-specific layout.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_002a3730@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@RubbleRiseUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva002A3720Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@RubbleRiseStep002A3B40@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?xfer@RubbleRiseUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -16,10 +23,18 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class RRU_Iface1 { public: virtual void slot(); };
-class RRU_Iface2 { public: virtual void slot(); };
+class RRU_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef RRU_Iface1 BehaviorModuleInterface;
+typedef class RRU_Iface2 UpdateModuleInterface;
+class RRU_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public RRU_DeepBase, public RRU_Iface1, public RRU_Iface2
@@ -40,6 +55,10 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( RRU_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DieModuleInterface { public: virtual void onDie(); };
@@ -79,6 +98,12 @@ public:
 
 private:
     RRU_State m_state;
+public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_002a3730@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, RRU_DeepBase, "?name@Rva002A3720Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, RRU_DeepBase, "?xfer@RubbleRiseUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, RRU_DeepBase, "?getModuleNameKey@RubbleRiseUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@RubbleRiseStep002A3B40@@QAEIXZ" )
 };
 
 // ??0RubbleRiseUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

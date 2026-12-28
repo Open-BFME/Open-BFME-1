@@ -3,6 +3,13 @@
 // Hour names the fields through +0x3C; the remaining tail is BFME-only state
 // whose initialization order is fixed by the retail constructor.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z")() throw(...);
+extern "C" void __identifier("?dup_00293370@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva00293360Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@FlameStep00294410@@QAEHXZ")() throw(...);
+
 class Thing;
 class GameLogic;
 extern GameLogic *TheGameLogic;
@@ -19,10 +26,18 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class FU_Iface1 { public: virtual void slot(); };
-class FU_Iface2 { public: virtual void slot(); };
+class FU_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef FU_Iface1 BehaviorModuleInterface;
+typedef class FU_Iface2 UpdateModuleInterface;
+class FU_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public FU_DeepBase, public FU_Iface1, public FU_Iface2
@@ -40,6 +55,10 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( FU_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DamageModuleInterface { public: virtual void slot(); };
@@ -86,6 +105,12 @@ private:
     unsigned int m_field44;
     unsigned int m_field48;
     bool m_flag4c;
+public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_00293370@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, FU_DeepBase, "?name@Rva00293360Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, FU_DeepBase, "?bfmeSaveAZ@BfmeHostAZ@@QAEXPAVBfmeAgentAZ@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, FU_DeepBase, "?getClassMemoryPool@FlammableUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@FlameStep00294410@@QAEHXZ" )
 };
 
 // ??0FlammableUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

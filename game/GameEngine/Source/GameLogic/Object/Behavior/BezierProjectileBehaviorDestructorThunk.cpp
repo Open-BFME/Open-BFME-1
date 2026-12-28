@@ -77,6 +77,7 @@ private:
 	unsigned int m_updateState;					///< out to sizeof() == 0x20
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // vector elements: trivially destructible, so only their size reaches the bytes

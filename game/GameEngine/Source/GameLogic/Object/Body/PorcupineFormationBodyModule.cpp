@@ -1,6 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
 // Retire ??_7PorcupineFormationBodyModule@@6BObjectModule@@@: use ??_7PorcupineFormationBodyModule@@6BBehaviorModule@@@
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class DamageInfo;
@@ -20,7 +23,9 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual BodyModuleInterface *getBody() = 0;
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BodyModule.h
@@ -38,6 +43,9 @@ class ActiveBody : public BehaviorModule,
 public:
 	ActiveBody( Thing *thing, const ModuleData *moduleData );
 	virtual ~ActiveBody();
+	BFME_BEHAVIOR_MODULE_SLOTS_01_07_09_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 };
 
 class PorcupineFormationBodyModule : public ActiveBody

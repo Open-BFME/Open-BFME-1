@@ -1,5 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSaveAV@BfmeHostAV@@QAEXPAVBfmeAgentAV@@@Z")() throw(...);
+extern "C" void __identifier("?dup_00297740@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@LargeGroupBonusUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?go@Rva00297890@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00297730Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@LargeGroupBonusUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -23,10 +31,18 @@ public:
 protected:
     const LargeGroupBonusModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class LargeGroupBonusIface1 { public: virtual void slot(); };
-class LargeGroupBonusIface2 { public: virtual void slot(); };
+class LargeGroupBonusIface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef LargeGroupBonusIface1 BehaviorModuleInterface;
+typedef class LargeGroupBonusIface2 UpdateModuleInterface;
+class LargeGroupBonusIface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public LargeGroupBonusDeepBase,
@@ -48,6 +64,10 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( LargeGroupBonusDeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class LargeGroupBonusInterface { public: virtual void slot(); };
@@ -82,6 +102,13 @@ private:
     bool m_f28;
     bool m_f29;
     bool m_f2a;
+public:
+	BFME_TABLE_SLOT( behaviorSlot28, BehaviorModuleInterface, "?dup_00297740@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, LargeGroupBonusDeepBase, "?name@Rva00297730Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, LargeGroupBonusDeepBase, "?bfmeSaveAV@BfmeHostAV@@QAEXPAVBfmeAgentAV@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, LargeGroupBonusDeepBase, "?getModuleNameKey@LargeGroupBonusUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot06, LargeGroupBonusDeepBase, "?go@Rva00297890@@QAEXXZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@LargeGroupBonusUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0LargeGroupBonusUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

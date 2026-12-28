@@ -64,6 +64,7 @@ private:
     int m_bfmeField1c;
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DieModuleInterface { public: virtual void onDie(); };

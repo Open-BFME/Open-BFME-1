@@ -3,6 +3,9 @@
 // Open-BFME5: RespawnBody module ctor.
 // Out-of-line base MI, then three most-derived vtbls at +0/+0xC/+0x10.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -19,7 +22,9 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
 
 class BodyModuleInterface
@@ -35,6 +40,9 @@ class ActiveBody : public BehaviorModule,
 public:
 	ActiveBody(Thing *thing, const ModuleData *moduleData);
 	virtual ~ActiveBody();
+	BFME_BEHAVIOR_MODULE_SLOTS_01_07_09_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
 };
 
 class RespawnBody : public ActiveBody

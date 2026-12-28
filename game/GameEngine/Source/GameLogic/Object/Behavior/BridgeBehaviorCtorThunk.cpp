@@ -104,6 +104,7 @@ private:
 	Int m_updateState;
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // Address 0x010A2580 is one table with one recorded identity:

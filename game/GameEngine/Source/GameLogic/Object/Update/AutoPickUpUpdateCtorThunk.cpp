@@ -6,6 +6,13 @@
 // AutoPickUpUpdate interface, and then installs the four most-derived vtables.
 // The sole named caller is friend_newModuleInstance at 0x00119AB0.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_00281CD0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?dup_00281ba0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@AutoPickUpUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva00281B90Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@AutoPickUpUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class ModuleData;
 
 class Thing;
@@ -31,18 +38,25 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Thing *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
 class PB_Iface1
 {
 public:
-	virtual void slot();
-};
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 
+};
+typedef PB_Iface1 BehaviorModuleInterface;
+
+typedef class PB_Iface2 UpdateModuleInterface;
 class PB_Iface2
 {
 public:
-	virtual void slot();
+	virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
@@ -55,6 +69,10 @@ private:
 	unsigned int m_f14;
 	int m_f18;
 	int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class AutoPickUpUpdateIface
@@ -72,6 +90,12 @@ private:
 	int m_updateDelay;
 	bool m_alwaysHeal;
 	bool m_neverHeal;
+public:
+	BFME_TABLE_SLOT( behaviorSlot26, BehaviorModuleInterface, "?dup_00281ba0@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00281B90Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00281CD0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@AutoPickUpUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@AutoPickUpUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0AutoPickUpUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

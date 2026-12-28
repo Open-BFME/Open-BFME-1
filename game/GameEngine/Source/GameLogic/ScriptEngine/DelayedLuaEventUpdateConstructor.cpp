@@ -1,5 +1,11 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSaveBD@BfmeHostBD@@QAEXPAVBfmeAgentBD@@@Z")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@DelayedLuaEventUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva0028BD50Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@DelayedLuaEventUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -20,18 +26,25 @@ protected:
     // 0x00113C83 stores it at this+4. Common/Module.h names m_moduleData.
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
 class DelayedLuaEventUpdateInterface1
 {
 public:
-    virtual void slot();
-};
+    
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 
+};
+typedef DelayedLuaEventUpdateInterface1 BehaviorModuleInterface;
+
+typedef class DelayedLuaEventUpdateInterface2 UpdateModuleInterface;
 class DelayedLuaEventUpdateInterface2
 {
 public:
-    virtual void slot();
+    virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -55,6 +68,10 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( DelayedLuaEventUpdateBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DelayedLuaEventList
@@ -78,6 +95,11 @@ private:
     unsigned int m_f70;
     bool m_f74;
     bool m_f75;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, DelayedLuaEventUpdateBase, "?name@Rva0028BD50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, DelayedLuaEventUpdateBase, "?bfmeSaveBD@BfmeHostBD@@QAEXPAVBfmeAgentBD@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, DelayedLuaEventUpdateBase, "?getModuleNameKey@DelayedLuaEventUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@DelayedLuaEventUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0DelayedLuaEventUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

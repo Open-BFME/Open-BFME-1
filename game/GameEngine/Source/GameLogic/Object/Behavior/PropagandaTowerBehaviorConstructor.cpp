@@ -1,6 +1,17 @@
 // cl: /DNDEBUG /MD /EHsc
 // readable body of ??0PropagandaTowerBehavior@@: game/GameEngine/Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeGoBMD@BfmeThingBMD@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?dispatch@Rva00202EB0VirtualSlot11DispatchThunk@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?dup_00203010@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_00203030@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@PropagandaTowerBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva00203000Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?onCapture@PropagandaTowerBehavior@@UAEXPAVPlayer@@0@Z")() throw(...);
+extern "C" void __identifier("?update@PropagandaTowerBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@PropagandaTowerBehavior@@MAEXPAVXfer@@@Z")() throw(...);
+
 // The retail BFME UpdateModule prefix has three interface vptrs before the
 // PropagandaTowerBehavior interface.  Keep that verified view local to this
 // constructor; the shared ZH declaration has a different base layout.
@@ -22,10 +33,18 @@ public:
 protected:
     void *m_f04;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class PB_Iface1 { public: virtual void slot(); };
-class PB_Iface2 { public: virtual void slot(); };
+class PB_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef PB_Iface1 BehaviorModuleInterface;
+typedef class PB_Iface2 UpdateModuleInterface;
+class PB_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
@@ -42,6 +61,10 @@ private:
     unsigned int m_f14;
     int m_f18;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class PropagandaTowerBehaviorIface
@@ -61,6 +84,16 @@ private:
     unsigned int m_lastScanFrame;
     void *m_insideList;
     const void *m_upgradeRequired;
+public:
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_00203010@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva00203000Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?xfer@PropagandaTowerBehavior@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@PropagandaTowerBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, PB_DeepBase, "?bfmeGoBMD@BfmeThingBMD@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, PB_DeepBase, "?dispatch@Rva00202EB0VirtualSlot11DispatchThunk@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, PB_DeepBase, "?onCapture@PropagandaTowerBehavior@@UAEXPAVPlayer@@0@Z" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@PropagandaTowerBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?dup_00203030@@YAXXZ" )
 };
 
 // ??0PropagandaTowerBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

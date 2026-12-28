@@ -4,6 +4,11 @@
 // Base call, interim vtbl at +0x50, then most-derived vtbls at
 // +0/+0xC/+0x10/+0x20/+0x24/+0x50.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_001f6f20@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_001f6f40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001f6fa0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -20,8 +25,11 @@ private:
 class ClearanceTestingSlowDeathBehaviorIface1
 {
 public:
-	virtual void clearanceTestingSlowDeathBehaviorIface1Anchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef ClearanceTestingSlowDeathBehaviorIface1 BehaviorModuleInterface;
 
 class ClearanceTestingSlowDeathBehaviorIface2
 {
@@ -61,6 +69,7 @@ class ClearanceTestingSlowDeathBehaviorBase : public BehaviorModule,
 {
 public:
 	ClearanceTestingSlowDeathBehaviorBase(Thing *thing, const ModuleData *moduleData);
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class ClearanceTestingSlowDeathBehavior : public ClearanceTestingSlowDeathBehaviorBase,
@@ -68,6 +77,10 @@ class ClearanceTestingSlowDeathBehavior : public ClearanceTestingSlowDeathBehavi
 {
 public:
 	ClearanceTestingSlowDeathBehavior(Thing *thing, const ModuleData *moduleData);
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?dup_001f6f20@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?dup_001f6f40@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot23, BehaviorModuleInterface, "?m@Gen_001f6fa0@@QAEPADXZ" )
 };
 
 // ??0ClearanceTestingSlowDeathBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

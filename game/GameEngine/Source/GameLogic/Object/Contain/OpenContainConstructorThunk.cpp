@@ -136,6 +136,7 @@ private:
 	unsigned int m_updateState;							///< out to sizeof() == 0x20
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // The six interface subobjects. Each interface's implicit constructor stores

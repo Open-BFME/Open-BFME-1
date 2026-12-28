@@ -1,5 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_ranges.h"
+extern "C" void __identifier("?bfmeTickD820@BfmeTailD820@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?dup_00257830@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class WeaponTemplate;
@@ -18,17 +23,21 @@ private:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModuleInterface
 {
 public:
-	virtual void updateModuleInterfaceAnchor();
+	virtual void updateSlot00() = 0;
 
 private:
 	unsigned char m_data[12];
+public:
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class ModuleInterface
@@ -48,6 +57,23 @@ class SpecialAbilityUpdate : public BehaviorModule,
 public:
 	SpecialAbilityUpdate(Thing *thing, const ModuleData *moduleData);
 	virtual ~SpecialAbilityUpdate();
+	BFME_BEHAVIOR_MODULE_SLOTS_10_17
+	BFME_BEHAVIOR_MODULE_SLOTS_19_23
+	BFME_BEHAVIOR_MODULE_SLOTS_25_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?Rva001B2AC0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?m@Gen_00119ed0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?Rva00119EE0@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?Rva00119EF0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00119f10@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_00257830@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 template <class T>
@@ -108,6 +134,8 @@ public:
 
 private:
 	Weapon *m_weapon;
+public:
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?bfmeTickD820@BfmeTailD820@@QAEXXZ" )
 };
 
 // ??0WeaponFireSpecialAbilityUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

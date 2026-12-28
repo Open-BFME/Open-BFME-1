@@ -20,6 +20,14 @@
 
 #include <vector>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dispatch00210BA0@Rva00210BA0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@ActiveBody@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?handle@Gen0020F330@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0020FA50Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?rva00210730@Rva00210730Owner@@QAEXXZ")() throw(...);
+
 class ModuleData;
 class Object;
 
@@ -31,9 +39,14 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class Rva0020F8E0_Iface1 { public: virtual void slot(); };
+class Rva0020F8E0_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef Rva0020F8E0_Iface1 BehaviorModuleInterface;
 class Rva0020F8E0_Iface2 { public: virtual void slot(); };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
@@ -41,6 +54,8 @@ class BehaviorModule : public Rva0020F8E0_DeepBase, public Rva0020F8E0_Iface1
 {
 public:
 	virtual ~BehaviorModule() {}
+	BFME_BEHAVIOR_MODULE_SLOTS
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( Rva0020F8E0_DeepBase )
 };
 
 // The +0x10 table stored after the vector teardown, 0x010A7418, is not
@@ -69,6 +84,13 @@ public:
 private:
 	unsigned char m_unreconstructed_18[0xa8];
 	std::vector<Gen_p12pod> m_vector;			///< retail this+0xC0
+public:
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_TABLE_SLOT( moduleSlot01, Rva0020F8E0_DeepBase, "?rva00210730@Rva00210730Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, Rva0020F8E0_DeepBase, "?name@Rva0020FA50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Rva0020F8E0_DeepBase, "?handle@Gen0020F330@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, Rva0020F8E0_DeepBase, "?getClassMemoryPool@ActiveBody@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot08, Rva0020F8E0_DeepBase, "?dispatch00210BA0@Rva00210BA0Owner@@QAEXXZ" )
 };
 
 // ??1Rva0020F8E0Owner@@UAE@XZ

@@ -10,6 +10,13 @@
 // *SpecialPower constructors, where the middle constructor is out of line and
 // only one round appears.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("??_GHordeMemberCollide@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@HordeMemberCollide@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva002168C0Caller@@QAEXPAVFlagPairTarget@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_002162c0@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?name@Rva002167F0Named@@QBEPBDXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -19,17 +26,22 @@ class BehaviorModule
 public:
 	BehaviorModule( Thing *thing, const ModuleData *moduleData );
 
-	virtual void behaviorModuleAnchor();
+	virtual void moduleSlot00() = 0;
 
 private:
 	unsigned char m_data[8];
+public:
+	BFME_MODULE_SLOTS
 };
 
 class InlineCollideModuleInterface
 {
 public:
-	virtual void collideModuleInterfaceAnchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef InlineCollideModuleInterface BehaviorModuleInterface;
 
 class ModuleInterface
 {
@@ -47,12 +59,19 @@ public:
 		: BehaviorModule( thing, moduleData )
 	{
 	}
+	BFME_BEHAVIOR_MODULE_SLOTS
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( BehaviorModule )
 };
 
 class HordeMemberCollide : public CollideModule
 {
 public:
 	HordeMemberCollide( Thing *thing, const ModuleData *moduleData );
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_002162c0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GHordeMemberCollide@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva002167F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva002168C0Caller@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getModuleNameKey@HordeMemberCollide@@UBE?AW4NameKeyType@@XZ" )
 };
 
 HordeMemberCollide::HordeMemberCollide( Thing *thing, const ModuleData *moduleData )

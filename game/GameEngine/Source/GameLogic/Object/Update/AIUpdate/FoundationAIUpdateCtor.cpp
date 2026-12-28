@@ -124,6 +124,7 @@ private:
 	int m_pad;
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // Address 0x010C722C is one table with one recorded identity:

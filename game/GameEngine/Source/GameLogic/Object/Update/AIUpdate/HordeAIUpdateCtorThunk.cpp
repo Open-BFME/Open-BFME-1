@@ -7,6 +7,11 @@
 // the whole body is the wake call, so the interface base at +0x340 needs no
 // field split.
 
+#include "../../../../../Include/Common/bfme_behavior_module_ranges.h"
+extern "C" void __identifier("?get@Rva0027F1E0Owner@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva002C41E0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0027f1f0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -30,8 +35,11 @@ public:
 class __declspec(novtable) HordeAIUpdateIface1
 {
 public:
-	virtual void hordeAIIface1Anchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef HordeAIUpdateIface1 BehaviorModuleInterface;
 
 class __declspec(novtable) HordeAIUpdateIface2
 {
@@ -84,6 +92,26 @@ public:
 
 protected:
 	Object *getObject(void) const { return m_object; }
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS_10_17
+	BFME_BEHAVIOR_MODULE_SLOTS_25_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_0027f1f0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?m@Gen_00119ed0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?Rva00119EE0@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?Rva00119EF0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?m@Gen_00119f10@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?get@Rva0027F1E0Owner@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot19, BehaviorModuleInterface, "?Rva00119FD0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot20, BehaviorModuleInterface, "?Rva00119FE0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot21, BehaviorModuleInterface, "?get@Rva002C41E0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot22, BehaviorModuleInterface, "?Rva0011A000ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot23, BehaviorModuleInterface, "?Rva0011A010ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )
 };
 
 // ??0HordeAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

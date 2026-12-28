@@ -67,6 +67,7 @@ private:
 	int m_1c;
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class W3DProjectileStreamResources

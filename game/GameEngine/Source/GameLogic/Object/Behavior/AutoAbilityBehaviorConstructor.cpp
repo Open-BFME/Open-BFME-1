@@ -73,6 +73,7 @@ private:
 	int m_pad;
 public:
 	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // BFME-specific subclass; the retail constructor and factory prove this view.

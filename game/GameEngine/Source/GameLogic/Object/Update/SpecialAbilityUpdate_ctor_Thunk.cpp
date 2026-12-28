@@ -8,6 +8,10 @@
 
 #include <list>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?dup_00257830@@YAXXZ")() throw(...);
+extern "C" void __identifier("?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ")() throw(...);
+
 class AsciiString;
 
 // The interned empty AsciiString at retail 0x01336E50, defined by
@@ -53,17 +57,22 @@ protected:
 class SpecialAbilityUpdateBaseC
 {
 public:
-	virtual void specialAbilityBaseCAnchor();
-};
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 
+};
+typedef SpecialAbilityUpdateBaseC BehaviorModuleInterface;
+
+typedef class SpecialAbilityUpdateBase10 UpdateModuleInterface;
 class SpecialAbilityUpdateBase10
 {
 public:
-	virtual void specialAbilityBase10Anchor();
+	virtual void updateSlot00() = 0;
 
 	unsigned int m_14;
 	unsigned int m_18;
 	unsigned int m_1c;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class __declspec(novtable) SpecialAbilityUpdateBase20
@@ -92,6 +101,8 @@ public:
 		*reinterpret_cast<char *volatile *>( whole + 0x20 ) = &SpecialAbilityUpdateBase_vtbl20;
 	}
 	virtual ~SpecialAbilityUpdateBase();
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AudioEventRTS.h
@@ -146,6 +157,9 @@ private:
 	unsigned char m_flag7;
 	unsigned char m_flag8;
 	unsigned char m_flag9;
+public:
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_00257830@@YAXXZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SpecialAbilityUpdateUpdateInterface002AA9D0@@QAEHXZ" )
 };
 
 SpecialAbilityUpdate::SpecialAbilityUpdate( Thing *thing, const ModuleData *moduleData )

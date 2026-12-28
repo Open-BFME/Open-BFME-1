@@ -26,6 +26,16 @@
 
 
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?Rva00113990Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00603B80Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@LaserUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00602eb0@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00113E50Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00603810Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@LaserUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ParticleSys.h
 class ParticleSystemManager
 {
@@ -71,6 +81,7 @@ class Rva0002B8C8TailBase
 {
 public:
 	virtual ~Rva0002B8C8TailBase();
+	BFME_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ClientUpdateModule.h
@@ -86,6 +97,15 @@ public:
 protected:
 	char m_pad04[4];
 	Drawable *m_drawable;					// +0x08
+public:
+	BFME_TABLE_SLOT( moduleSlot01, Rva0002B8C8TailBase, "?Rva00113990Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, Rva0002B8C8TailBase, "?name@Rva00113E50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Rva0002B8C8TailBase, "?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot05, Rva0002B8C8TailBase, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot06, Rva0002B8C8TailBase, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot07, Rva0002B8C8TailBase, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, Rva0002B8C8TailBase, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, Rva0002B8C8TailBase, "?m@Gen_00602eb0@@QAE_NXZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/LaserUpdate.h
@@ -103,6 +123,11 @@ private:
 	ParticleSystemID m_targetParticleSystemID;		// +0x2C
 	char m_pad30[0x3C - 0x30];
 	float m_currentWidthScalar;				// +0x3C
+public:
+	BFME_TABLE_SLOT( moduleSlot01, Rva0002B8C8TailBase, "?Rva00603B80Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, Rva0002B8C8TailBase, "?name@Rva00603810Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Rva0002B8C8TailBase, "?xfer@LaserUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, Rva0002B8C8TailBase, "?getClassMemoryPool@LaserUpdate@@CAPAVMemoryPool@@XZ" )
 };
 
 // ??1LaserUpdate@@UAE@XZ

@@ -86,6 +86,7 @@ public:
 	BFME_TABLE_SLOT( moduleSlot07, ObjectModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
 	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?b_00113b70@@YAXXZ" )
 	BFME_TABLE_SLOT( moduleSlot09, ObjectModule, "?Rva00113D10@@YGXHH@Z" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // ??0FadeAndDieOrnamentUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

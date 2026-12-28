@@ -69,6 +69,7 @@ private:
 public:
 	virtual ~UpdateModule() {}
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class PartTheHeavensUpdatePointee

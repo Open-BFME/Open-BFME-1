@@ -1,6 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: clean-C++ reconstruction of the retail CleanupHazardUpdate ctor.
 #pragma intrinsic(_ReadWriteBarrier)
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 extern "C" void _ReadWriteBarrier(void);
 
 extern "C" void *__identifier("??_7ExitInterface@@6B@")[];
@@ -27,8 +29,11 @@ protected:
 class CleanupHazardUpdateBehaviorInterface
 {
 public:
-    virtual void slot();
+    
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef CleanupHazardUpdateBehaviorInterface BehaviorModuleInterface;
 
 class CleanupHazardUpdateUpdateInterface
 {
@@ -54,6 +59,8 @@ protected:
     volatile unsigned int m_nextCallFrameAndPhase;
     volatile int m_indexInLogic;
     volatile int m_reserved;
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class __declspec(novtable) CleanupHazardUpdateInterface

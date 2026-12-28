@@ -31,6 +31,10 @@
 
 #include <bitset>
 
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?get@Rva0027F1E0Owner@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0027f1f0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -46,7 +50,10 @@ public:
 	Object *m_object;							///< retail this+0x08
 };
 
-class GiantBirdIface1 { public: virtual void slot() = 0; };
+class GiantBirdIface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef GiantBirdIface1 BehaviorModuleInterface;
 class GiantBirdIface2 { public: virtual void slot() = 0; };
 class GiantBirdIface3 { public: virtual void slot() = 0; };
 
@@ -64,6 +71,7 @@ class GiantBirdUpdateBase : public GiantBirdRoot,
 {
 public:
 	unsigned char m_state14[0x0c];				///< retail this+0x14 .. +0x20
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 // The base the constructor calls: the ledger owns its constructor (0x0027F4B0)
@@ -75,6 +83,9 @@ class AIUpdateInterface : public GiantBirdUpdateBase,
 public:
 	AIUpdateInterface(Thing *thing, const ModuleData *moduleData);
 	virtual ~AIUpdateInterface();
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_0027f1f0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?get@Rva0027F1E0Owner@@QAEPAXXZ" )
 };
 
 // The +0x34C member; symbols.csv pins its constructor at ILT 0x0001A9B0.

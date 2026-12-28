@@ -3,6 +3,12 @@
 #include "../../../../Include/Common/ScalarTypes.h"
 
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_00297F70@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@LifetimeUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva00298200Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@LifetimeUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class ModuleData;
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 #include "../../../../Include/Common/Enums/KindOfType.h"
@@ -103,10 +109,18 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class LU_Iface1 { public: virtual void slot(); };
-class LU_Iface2 { public: virtual void slot(); };
+class LU_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef LU_Iface1 BehaviorModuleInterface;
+typedef class LU_Iface2 UpdateModuleInterface;
+class LU_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public LU_DeepBase, public LU_Iface1, public LU_Iface2
@@ -127,6 +141,10 @@ private:
     UnsignedInt m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_updateState;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( LU_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/LifetimeUpdate.h
@@ -152,6 +170,11 @@ private:
     __forceinline UnsignedInt calcSleepDelayInline(UnsignedInt, UnsignedInt);
     UnsignedInt m_dieFrame;
     UnsignedInt m_birthFrame;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, LU_DeepBase, "?name@Rva00298200Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, LU_DeepBase, "?bfmeSeed@Gen_00297F70@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, LU_DeepBase, "?getClassMemoryPool@LifetimeUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@LifetimeUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ?calcSleepDelayInline@LifetimeUpdate@@ absent-from-retail

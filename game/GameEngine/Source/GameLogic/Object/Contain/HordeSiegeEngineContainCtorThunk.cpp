@@ -7,6 +7,9 @@
 #include <list>
 #include <map>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@HordeTransportContain@@QAEXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -36,14 +39,17 @@ protected:
 template <int Number> class __declspec(novtable) HordeTransportIface
 { public: virtual void slot() = 0; };
 
+typedef class HordeTransportWideIface UpdateModuleInterface;
 class __declspec(novtable) HordeTransportWideIface
 {
 public:
-	virtual void slot() = 0;
+	virtual void updateSlot00() = 0;
 private:
 	unsigned int m_14;
 	unsigned int m_18;
 	unsigned int m_1c;
+public:
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class __declspec(novtable) HordeTransportPaddedIface
@@ -74,6 +80,9 @@ protected:
 	unsigned char m_unreconstructed_d8[0x0c];
 	int m_e4;
 	bool m_e8;
+public:
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@HordeTransportContain@@QAEXXZ" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 struct Gen_t_00223550_p4pod { int a[1]; };

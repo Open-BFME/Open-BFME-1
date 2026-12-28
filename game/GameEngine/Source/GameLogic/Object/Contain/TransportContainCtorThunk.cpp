@@ -7,6 +7,9 @@
 // the three members behind it, so the vtbl and the fields are split across two
 // subobjects -- a four-byte polymorphic base then a plain field base.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@TransportContain@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -27,14 +30,16 @@ public:
 	virtual void transportContainIface1Anchor();
 };
 
+typedef class TransportContainIface2 UpdateModuleInterface;
 class __declspec(novtable) TransportContainIface2
 {
 public:
-	virtual void transportContainIface2Anchor();
+	virtual void updateSlot00() = 0;
 
 	unsigned int m_14;
 	unsigned int m_18;
 	unsigned int m_1c;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class __declspec(novtable) TransportContainIface3
@@ -117,6 +122,8 @@ class TransportContain : public TransportContainBase,
 {
 public:
 	TransportContain(Thing *thing, const ModuleData *moduleData);
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@TransportContain@@UAE?AW4UpdateSleepTime@@XZ" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // ??0TransportContain@@QAE@PAVThing@@PBVModuleData@@@Z

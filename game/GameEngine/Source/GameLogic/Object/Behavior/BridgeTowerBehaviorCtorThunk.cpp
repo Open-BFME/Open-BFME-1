@@ -11,6 +11,15 @@
 // where base-subobject member initialisers run -- before the most-derived vtbl
 // writes. They therefore belong to the last interface base, not to the body.
 
+#include "../../../../Include/Common/bfme_behavior_module_ranges.h"
+extern "C" void __identifier("??_GBridgeTowerBehavior@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_001F61B0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?dup_001f6090@@YAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001F60B0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva001F60D0@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@BridgeTowerBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva001F6080Named@@QBEPBDXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -19,17 +28,21 @@ class Object;
 class BehaviorModule
 {
 public:
-	virtual void behaviorModuleAnchor();
+	virtual void moduleSlot00() = 0;
 
 	unsigned int m_04;
 	Object *m_object;							///< retail this+0x08
+	BFME_MODULE_SLOTS
 };
 
 class BridgeTowerBehaviorIface1
 {
 public:
-	virtual void bridgeTowerIface1Anchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef BridgeTowerBehaviorIface1 BehaviorModuleInterface;
 
 class BridgeTowerBehaviorIface2
 {
@@ -57,6 +70,7 @@ class BridgeTowerBehaviorBase : public BehaviorModule
 {
 public:
 	BridgeTowerBehaviorBase(Thing *thing, const ModuleData *moduleData);
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( BehaviorModule )
 };
 
 class BridgeTowerBehavior : public BridgeTowerBehaviorBase,
@@ -67,6 +81,32 @@ class BridgeTowerBehavior : public BridgeTowerBehaviorBase,
 {
 public:
 	BridgeTowerBehavior(Thing *thing, const ModuleData *moduleData);
+	BFME_BEHAVIOR_MODULE_SLOTS_19_23
+	BFME_BEHAVIOR_MODULE_SLOTS_25_40
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?Rva001B2AC0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot02, BehaviorModuleInterface, "?m@Gen_00119ed0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot03, BehaviorModuleInterface, "?Rva00119EE0@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?get@Rva001F60B0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot05, BehaviorModuleInterface, "?m@Gen_00119f00@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot06, BehaviorModuleInterface, "?get@Rva001F60D0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?m@Gen_00119f20@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?m@Gen_001b2ad0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?m@Gen_00119f30@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot10, BehaviorModuleInterface, "?Rva00119F40ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot11, BehaviorModuleInterface, "?Rva00119F50ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot12, BehaviorModuleInterface, "?dup_001f6090@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot13, BehaviorModuleInterface, "?Rva00119F70ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot14, BehaviorModuleInterface, "?Rva00119F80ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot15, BehaviorModuleInterface, "?Rva00119F90ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot16, BehaviorModuleInterface, "?m@Gen_00119fa0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot17, BehaviorModuleInterface, "?m@Gen_00119fb0@@QAEHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?Rva00119FC0ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GBridgeTowerBehavior@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva001F6080Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?bfmeSeed@Gen_001F61B0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getClassMemoryPool@BridgeTowerBehavior@@CAPAVMemoryPool@@XZ" )
 };
 
 // ??0BridgeTowerBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -8,6 +8,16 @@
 // interface base stores +0x20, then the most-derived class overwrites all
 // four slots.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeGo940C@BfmeThing940C@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_001FE050@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?d_001fe4d0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@GettingBuiltBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001fe480@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?name@Rva001FE470Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?onDelete@GettingBuiltBehavior@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@GettingBuiltBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -23,10 +33,18 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class GBB_Iface1 { public: virtual void slot(); };
-class GBB_Iface2 { public: virtual void slot(); };
+class GBB_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef GBB_Iface1 BehaviorModuleInterface;
+typedef class GBB_Iface2 UpdateModuleInterface;
+class GBB_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 class GBB_UpdateModule : public GBB_DeepBase, public GBB_Iface1, public GBB_Iface2
 {
@@ -42,6 +60,10 @@ private:
 	unsigned int m_nextCallFrameAndPhase;
 	int m_f18;
 	int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( GBB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class GBB_Iface3 { public: virtual void slot(); };
@@ -63,6 +85,15 @@ private:
 	bool m_x35;
 	bool m_x36;
 	unsigned int m_x38;
+public:
+	BFME_TABLE_SLOT( behaviorSlot31, BehaviorModuleInterface, "?m@Gen_001fe480@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot39, BehaviorModuleInterface, "?d_001fe4d0@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot01, GBB_DeepBase, "?bfmeGo940C@BfmeThing940C@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, GBB_DeepBase, "?name@Rva001FE470Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, GBB_DeepBase, "?bfmeSeed@Gen_001FE050@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, GBB_DeepBase, "?getModuleNameKey@GettingBuiltBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot08, GBB_DeepBase, "?onDelete@GettingBuiltBehavior@@UAEXXZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@GettingBuiltBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0GettingBuiltBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

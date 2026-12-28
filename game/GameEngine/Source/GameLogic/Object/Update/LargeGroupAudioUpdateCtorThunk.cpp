@@ -4,6 +4,14 @@
 
 #include <string.h>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeGo988B@BfmeE988@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSaveBH@BfmeHostBH@@QAEXPAVBfmeAgentBH@@@Z")() throw(...);
+extern "C" void __identifier("?dup_00295f90@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@LargeGroupAudioUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva00297370FlagGuard@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00296D40Named@@QBEPBDXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -17,9 +25,14 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class LGAU_Iface1 { public: virtual void slot(); };
+class LGAU_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef LGAU_Iface1 BehaviorModuleInterface;
 class LGAU_Iface2 { public: virtual void slot(); };
 
 class LGAU_UpdateModule : public LGAU_DeepBase,
@@ -38,6 +51,9 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_indexInLogic;
     int m_updateState;
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
+	BFME_BEHAVIOR_MODULE_PRIMARY_SLOTS( LGAU_DeepBase )
 };
 
 class LGAU_Interface { public: virtual void slot(); };
@@ -97,6 +113,14 @@ private:
     LGAU_State3B m_state58;
     bool m_f64;
     bool m_f65;
+public:
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot35, BehaviorModuleInterface, "?dup_00295f90@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, LGAU_DeepBase, "?name@Rva00296D40Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, LGAU_DeepBase, "?bfmeSaveBH@BfmeHostBH@@QAEXPAVBfmeAgentBH@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, LGAU_DeepBase, "?getModuleNameKey@LargeGroupAudioUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, LGAU_DeepBase, "?invoke@Rva00297370FlagGuard@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, LGAU_DeepBase, "?bfmeGo988B@BfmeE988@@QAEXXZ" )
 };
 
 // ??0LargeGroupAudioUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

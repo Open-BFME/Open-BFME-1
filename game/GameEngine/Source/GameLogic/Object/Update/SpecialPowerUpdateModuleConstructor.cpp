@@ -8,6 +8,8 @@
 // WeaponModeSpecialPowerUpdate call it. The BFME 2 reference has the same body in
 // WeaponModeSpecialPowerUpdateBaseCtor.cpp.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 typedef unsigned int UnsignedInt;
 typedef int Int;
 typedef bool Bool;
@@ -108,13 +110,16 @@ protected:
 class BehaviorModuleInterface
 {
 public:
-	virtual void behaviorInterfaceSlot00(void);
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
 
 class __declspec(novtable) BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 public:
 	BehaviorModule(Thing *thing, const ModuleData *moduleData) : ObjectModule(thing, moduleData) {}
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -147,6 +152,8 @@ private:
 	UnsignedInt m_nextCallFrameAndPhase;	// +0x14
 	Int m_indexInLogic;			// +0x18
 	Int m_unreconstructed_1C;		// +0x1C, BFME
+public:
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerUpdateModule.h

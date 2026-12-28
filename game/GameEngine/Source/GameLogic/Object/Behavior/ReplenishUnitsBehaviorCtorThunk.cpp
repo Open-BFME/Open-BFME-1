@@ -87,6 +87,7 @@ protected:
 	UnsignedInt m_updateState;
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class SpawnBehaviorFourthBase

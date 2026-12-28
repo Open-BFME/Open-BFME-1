@@ -2,6 +2,10 @@
 // stlport
 // Open-BFME5: lift MASM dump to standalone C++ thunk.
 
+#include "../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?get@Rva0027F1E0Owner@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0027f1f0@@QAEPADXZ")() throw(...);
+
 class GiantBirdRoot
 {
 public:
@@ -12,7 +16,10 @@ private:
 	void *m_p8;
 };
 
-class GiantBirdIface1 { public: virtual void slot() = 0; };
+class GiantBirdIface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef GiantBirdIface1 BehaviorModuleInterface;
 class GiantBirdIface2 { public: virtual void slot() = 0; };
 class GiantBirdIface3 { public: virtual void slot() = 0; };
 class GiantBirdIface4 { public: virtual void slot() = 0; };
@@ -22,6 +29,8 @@ class GiantBirdUpdateBase : public GiantBirdRoot, public GiantBirdIface1,
 {
 private:
 	unsigned char m_state14[0x0c];
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class GiantBirdAIBase : public GiantBirdUpdateBase, public GiantBirdIface3,
@@ -86,6 +95,10 @@ private:
 	GiantBirdMemberB m_memberB;
 	unsigned char m_pad3ed[0x13];
 	GiantBirdNested m_nested;
+public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_0027f1f0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?get@Rva0027F1E0Owner@@QAEPAXXZ" )
 };
 
 // ??1GiantBirdMemberA@@QAE@XZ (retail 0x0027AF40) is owned by

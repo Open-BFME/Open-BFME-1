@@ -4,6 +4,10 @@
 // Out-of-line base MI, then five most-derived vtbls at
 // +0/+0xC/+0x10/+0x20/+0x24.
 
+#include "../../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?get@Rva0027F1E0Owner@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0027f1f0@@QAEPADXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -20,8 +24,11 @@ private:
 class SiegeAIUpdateIface1
 {
 public:
-	virtual void siegeAIUpdateIface1Anchor();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef SiegeAIUpdateIface1 BehaviorModuleInterface;
 
 class SiegeAIUpdateIface2
 {
@@ -52,12 +59,16 @@ class SiegeAIUpdateBase : public BehaviorModule,
 {
 public:
 	SiegeAIUpdateBase(Thing *thing, const ModuleData *moduleData);
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class SiegeAIUpdate : public SiegeAIUpdateBase
 {
 public:
 	SiegeAIUpdate(Thing *thing, const ModuleData *moduleData);
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?m@Gen_0027f1f0@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+	BFME_TABLE_SLOT( behaviorSlot18, BehaviorModuleInterface, "?get@Rva0027F1E0Owner@@QAEPAXXZ" )
 };
 
 // ??0SiegeAIUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

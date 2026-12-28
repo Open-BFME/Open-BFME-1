@@ -72,6 +72,7 @@ public:
 	BFME_UPDATE_MODULE_SLOTS
 	virtual ~UpdateModule() {}
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class __declspec(novtable) SlowDeathBehavior : public UpdateModule

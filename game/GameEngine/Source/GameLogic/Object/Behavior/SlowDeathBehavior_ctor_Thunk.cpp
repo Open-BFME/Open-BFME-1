@@ -57,6 +57,7 @@ private:
 	int m_updateState;
 public:
 	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class SlowDeathBehaviorInterface { public: virtual void slowDeathSlot(); };

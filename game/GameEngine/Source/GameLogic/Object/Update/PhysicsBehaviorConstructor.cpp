@@ -6,6 +6,13 @@
 
 #include <vector>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?Rva0029AA20Seed@@YGPAHPAH@Z")() throw(...);
+extern "C" void __identifier("?bfmeSaveBB@BfmeHostBB@@QAEXPAVBfmeAgentBB@@@Z")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@PhysicsBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva0029A980Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@PhysicsBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class Object;
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
@@ -27,10 +34,18 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class PB_Iface1 { public: virtual void slot(); };
-class PB_Iface2 { public: virtual void slot(); };
+class PB_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef PB_Iface1 BehaviorModuleInterface;
+typedef class PB_Iface2 UpdateModuleInterface;
+class PB_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
@@ -49,6 +64,10 @@ private:
     unsigned int m_nextCallFrameAndPhase;
     int m_f18;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
@@ -89,6 +108,12 @@ private:
     bool m_allowBouncing;
     bool m_flag5e;
     bool m_flag5f;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva0029A980Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSaveBB@BfmeHostBB@@QAEXPAVBfmeAgentBB@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@PhysicsBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@PhysicsBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
+	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?Rva0029AA20Seed@@YGPAHPAH@Z" )
 };
 
 // ??0PhysicsBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -1,6 +1,13 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Open-BFME5: lift the StickyBombUpdate constructor dump to clean C++.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_0020D890@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?dup_0020d690@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@SupplyWarehouseCripplingBehavior@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva0020D680Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@SupplyWarehouseCripplingBehavior@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -19,10 +26,18 @@ public:
 protected:
     void *m_f04;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class PB_Iface1 { public: virtual void slot(); };
-class PB_Iface2 { public: virtual void slot(); };
+class PB_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef PB_Iface1 BehaviorModuleInterface;
+typedef class PB_Iface2 UpdateModuleInterface;
+class PB_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
@@ -39,6 +54,10 @@ private:
     unsigned int m_f14;
     int m_f18;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class StickyBombUpdateInterface
@@ -56,6 +75,12 @@ public:
 private:
     unsigned int m_targetID;
     unsigned int m_dieFrame;
+public:
+	BFME_TABLE_SLOT( behaviorSlot04, BehaviorModuleInterface, "?dup_0020d690@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva0020D680Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_0020D890@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@SupplyWarehouseCripplingBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@SupplyWarehouseCripplingBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0StickyBombUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -7,6 +7,9 @@
 // derived body: they use immediates rather than a shared register, so there is
 // nothing for MSVC to group them with above the vtbls.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?update@HordeTransportContain@@QAEXXZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -27,14 +30,16 @@ public:
 	virtual void hordeTransportIface1Anchor();
 };
 
+typedef class HordeTransportContainIface2 UpdateModuleInterface;
 class __declspec(novtable) HordeTransportContainIface2
 {
 public:
-	virtual void hordeTransportIface2Anchor();
+	virtual void updateSlot00() = 0;
 
 	unsigned int m_14;
 	unsigned int m_18;
 	unsigned int m_1c;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class __declspec(novtable) HordeTransportContainIface3
@@ -105,6 +110,9 @@ protected:
 	unsigned char m_unreconstructed_d8[0xC];	///< retail this+0xD8 .. +0xE4
 	int m_e4;									///< retail this+0xE4
 	bool m_e8;									///< retail this+0xE8
+public:
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@HordeTransportContain@@QAEXXZ" )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // ??0HordeTransportContain@@QAE@PAVThing@@PBVModuleData@@@Z

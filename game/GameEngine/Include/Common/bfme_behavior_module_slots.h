@@ -231,9 +231,13 @@ extern "C" void __identifier("?getDisabledTypesToProcess@PropagandaTowerBehavior
 	BFME_MODULE_PRIMARY_COMMON_SLOTS( BASE ) \
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( BASE )
 
-// UpdateModuleInterface has two slots (RVA 0x00C9CBAC); this is the second.
+// UpdateModuleInterface has two pure slots (RVA 0x00C9CBA0); this is the second.
 #define BFME_UPDATE_MODULE_INTERFACE_SLOT_01 \
 	BFME_TABLE_BASE \
+	virtual void updateSlot01() = 0;
+
+// In UpdateModule (RVA 0x00C9CBAC), which fills it.
+#define BFME_UPDATE_MODULE_SLOT_01 \
 	BFME_TABLE_SLOT( updateSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 
 #endif

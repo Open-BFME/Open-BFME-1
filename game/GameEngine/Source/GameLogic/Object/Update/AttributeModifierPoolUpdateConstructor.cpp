@@ -6,6 +6,12 @@
 // stlport
 #include <vector>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?getModuleNameKey@AttributeModifierPoolUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00369d90@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?update@AttributeModifierPoolUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+extern "C" void __identifier("?xfer@AttributeModifierPoolUpdate@@MAEXPAVXfer@@@Z")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -24,18 +30,25 @@ public:
 protected:
 	void *m_f04;
 	Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
 class PB_BehaviorModuleInterface
 {
 public:
-	virtual void behaviorModuleInterfaceAnchor() = 0;
-};
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 
+};
+typedef PB_BehaviorModuleInterface BehaviorModuleInterface;
+
+typedef class PB_UpdateModuleInterface UpdateModuleInterface;
 class PB_UpdateModuleInterface
 {
 public:
-	virtual void updateModuleInterfaceAnchor() = 0;
+	virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class UpdateModule : public PB_DeepBase,
@@ -62,6 +75,10 @@ protected:
 	unsigned int m_f14;
 	int m_f18;
 	int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 extern "C" void __identifier("?invoke@Rva001C4230@@QAEXXZ")() throw(...);
@@ -108,6 +125,11 @@ private:
 	volatile unsigned int m_maxFrame;
 	ZeroArray m_initial;
 	volatile unsigned int m_tail[7];
+public:
+	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?m@Gen_00369d90@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?xfer@AttributeModifierPoolUpdate@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@AttributeModifierPoolUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@AttributeModifierPoolUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0AttributeModifierPoolUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

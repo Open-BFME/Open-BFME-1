@@ -4,6 +4,8 @@
 
 #include <string.h>
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+
 class Thing;
 class ModuleData;
 class Object;
@@ -26,8 +28,11 @@ protected:
 class TransitionDamageFXIface1
 {
 public:
-	virtual void slot();
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+
 };
+typedef TransitionDamageFXIface1 BehaviorModuleInterface;
 
 class TransitionDamageFXIface2
 {
@@ -48,6 +53,8 @@ private:
 	volatile unsigned int m_fD4;
 	volatile unsigned int m_fD8;
 	volatile unsigned int m_fDC;
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 // ??0TransitionDamageFX@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -3,6 +3,12 @@
 // explicit retail layout keeps this per-TU copy independent of the reference
 // header's Zero Hour offsets.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?bfmeSeed@Gen_0028C760@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?getClassMemoryPool@DeletionUpdate@@CAPAVMemoryPool@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva0028C610Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@DeletionUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 class Object;
@@ -32,10 +38,18 @@ public:
 protected:
     const ModuleData *m_moduleData;
     Object *m_object;
+public:
+	BFME_MODULE_SLOTS
 };
 
-class DU_Iface1 { public: virtual void slot(); };
-class DU_Iface2 { public: virtual void slot(); };
+class DU_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef DU_Iface1 BehaviorModuleInterface;
+typedef class DU_Iface2 UpdateModuleInterface;
+class DU_Iface2 { public: virtual void updateSlot00() = 0;
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
+};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModule : public DU_DeepBase, public DU_Iface1, public DU_Iface2
@@ -53,6 +67,10 @@ private:
     unsigned int m_f14;
     int m_f18;
     int m_f1c;
+public:
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( DU_DeepBase )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DeletionUpdate.h
@@ -76,6 +94,11 @@ private:
     __forceinline unsigned int calcSleepDelay(unsigned int minFrames,
                                                unsigned int maxFrames);
     unsigned int m_dieFrame;
+public:
+	BFME_TABLE_SLOT( moduleSlot02, DU_DeepBase, "?name@Rva0028C610Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, DU_DeepBase, "?bfmeSeed@Gen_0028C760@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, DU_DeepBase, "?getClassMemoryPool@DeletionUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@DeletionUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 __forceinline unsigned int DeletionUpdate::calcSleepDelay(

@@ -85,6 +85,7 @@ private:
 	unsigned int m_updateState;					///< out to sizeof() == 0x20
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // Element of the 4x4 array. Non-trivially destructible; only its size and its

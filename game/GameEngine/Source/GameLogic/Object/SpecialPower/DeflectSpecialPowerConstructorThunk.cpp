@@ -1,5 +1,15 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("??_GDeflectSpecialPower@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_0025A590@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?dup_0025a220@@YAXXZ")() throw(...);
+extern "C" void __identifier("?dup_0025a240@@YAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0025A300@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?getModuleNameKey@DeflectSpecialPower@@UBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?name@Rva0025A2F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@DeflectSpecialPower@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
+
 class Thing;
 class ModuleData;
 
@@ -7,25 +17,33 @@ class ModuleData;
 class BehaviorModule
 {
 public:
-	virtual void behaviorModuleAnchor();
+	virtual void moduleSlot00() = 0;
 
 private:
 	unsigned char m_data[8];
+public:
+	BFME_MODULE_SLOTS
 };
 
 class DeflectSpecialPowerIface1
 {
 public:
-	virtual void deflectSpecialPowerIface1Anchor();
-};
+	
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
 
+};
+typedef DeflectSpecialPowerIface1 BehaviorModuleInterface;
+
+typedef class DeflectSpecialPowerIface2 UpdateModuleInterface;
 class DeflectSpecialPowerIface2
 {
 public:
-	virtual void deflectSpecialPowerIface2Anchor();
+	virtual void updateSlot00() = 0;
 
 private:
 	unsigned char m_pad[0xC];
+public:
+	BFME_UPDATE_MODULE_INTERFACE_SLOT_01
 };
 
 class DeflectSpecialPowerIface3
@@ -51,6 +69,9 @@ class SpecialPowerUpdateModule : public BehaviorModule,
 {
 public:
 	SpecialPowerUpdateModule(Thing *, const ModuleData *);
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( BehaviorModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 class DeflectSpecialPowerIface5
@@ -68,6 +89,15 @@ public:
 private:
 	unsigned char m_byte3C;
 	unsigned char m_byte3D;
+public:
+	BFME_TABLE_SLOT( behaviorSlot01, BehaviorModuleInterface, "?get@Rva0025A300@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot07, BehaviorModuleInterface, "?dup_0025a240@@YAXXZ" )
+	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?dup_0025a220@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot00, BehaviorModule, "??_GDeflectSpecialPower@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva0025A2F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?bfmeSeed@Gen_0025A590@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getModuleNameKey@DeflectSpecialPower@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@DeflectSpecialPower@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0DeflectSpecialPower@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -126,6 +126,7 @@ private:
 	SleepyUpdatePhase m_currentUpdatePhase;		///< out to sizeof() == 0x20
 public:
 	BFME_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+	BFME_UPDATE_MODULE_SLOT_01
 };
 
 // Plain virtuals rather than virtual destructors, as in the matched destructor:

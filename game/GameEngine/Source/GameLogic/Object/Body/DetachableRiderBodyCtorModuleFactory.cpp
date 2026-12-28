@@ -3,6 +3,10 @@
 // registration string and 0xE8-byte allocation identify the retail-only
 // DetachableRiderBody class.
 
+#include "../../../../Include/Common/bfme_behavior_module_slots.h"
+extern "C" void __identifier("?get@Rva00212D70@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0020e500@@QAEPADXZ")() throw(...);
+
 class Thing;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
@@ -23,7 +27,10 @@ protected:
     void *m_object;
 };
 
-class DRB_Iface1 { public: virtual void slot(); };
+class DRB_Iface1 { public: 
+	BFME_BEHAVIOR_MODULE_INTERFACE_SLOTS
+ };
+typedef DRB_Iface1 BehaviorModuleInterface;
 class DRB_Iface2 { public: virtual void slot(); };
 
 class DRB_BodyModule : public DRB_Primary, public DRB_Iface1, public DRB_Iface2
@@ -33,6 +40,8 @@ public:
 
 private:
     unsigned char m_pad[0xcc];
+public:
+	BFME_BEHAVIOR_MODULE_SLOTS
 };
 
 class DRB_UpgradeMux
@@ -71,6 +80,8 @@ class DetachableRiderBody : public DRB_BodyModule, public DRB_UpgradeMux
 {
 public:
     DetachableRiderBody(Thing *, const ModuleData *);
+	BFME_TABLE_SLOT( behaviorSlot00, BehaviorModuleInterface, "?m@Gen_0020e500@@QAEPADXZ" )
+	BFME_TABLE_SLOT( behaviorSlot09, BehaviorModuleInterface, "?get@Rva00212D70@@QAEPAXXZ" )
 };
 
 // ??0DetachableRiderBody@@QAE@PAVThing@@PBVModuleData@@@Z
