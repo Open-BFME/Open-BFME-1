@@ -15,11 +15,14 @@
 //
 // validate() is empty in both targets. The members below leave the call out, because
 // the compiler lists an inlined member as one more body and no WorldBuilder export
-// can claim it.
+// can claim it. The destructor is only declared for the same reason.
 template <typename T>
 class StringBase {
     friend class AsciiString;
     friend class UnicodeString;
+    // Not a retail claim: Xfer's string transfer has getLength(), str() and clear()
+    // expanded in place, and a file that spells those calls would list them as its own.
+    friend class Xfer;
 
 public:
     void debugIgnoreLeaks();
@@ -94,10 +97,7 @@ private:
     StringBase(const T *str, int len);
     StringBase(const StringBase<T> &src);
     StringBase(const StringBase<T> &src, int start, int len);
-    ~StringBase()
-    {
-        releaseBuffer();
-    }
+    ~StringBase();
     void validate() const {}
     T *peek() const;
     void releaseBuffer();

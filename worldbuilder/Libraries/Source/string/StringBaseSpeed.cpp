@@ -197,6 +197,106 @@ void StringBase<wchar_t>::format_va(const StringBase<wchar_t> &fmt, char *args)
     format_va(fmt.m_data ? fmt.peek() : &EMPTY_WIDE_TEXT, args);
 }
 
+// The editor compares without case through _memicmp (IAT 0x01087068), and takes the
+// text pointer before it evaluates the comparison's other arguments.
+template <>
+bool StringBase<char>::startsWith(const char *str, int len) const
+{
+    if (*str == 0) {
+        return true;
+    }
+    if ((m_data ? m_data->length : 0) < len) {
+        return false;
+    }
+    const char *text = peek();
+    return memcmp(text, str, len) == 0;
+}
+
+template <>
+bool StringBase<char>::startsWithNoCase(const char *str, int len) const
+{
+    if (*str == 0) {
+        return true;
+    }
+    if ((m_data ? m_data->length : 0) < len) {
+        return false;
+    }
+    const char *text = peek();
+    return _memicmp(text, str, len) == 0;
+}
+
+template <>
+bool StringBase<char>::endsWith(const char *str, int len) const
+{
+    if (*str == 0) {
+        return true;
+    }
+    if ((m_data ? m_data->length : 0) < len) {
+        return false;
+    }
+    const char *text = peek() + ((m_data ? m_data->length : 0) - len);
+    return memcmp(text, str, len) == 0;
+}
+
+template <>
+bool StringBase<char>::endsWithNoCase(const char *str, int len) const
+{
+    if (*str == 0) {
+        return true;
+    }
+    if ((m_data ? m_data->length : 0) < len) {
+        return false;
+    }
+    const char *text = peek() + ((m_data ? m_data->length : 0) - len);
+    return _memicmp(text, str, len) == 0;
+}
+
+// startsWithNoCase(const char *, int) above, expanded in place. An empty argument
+// goes straight to `return true` at 0x0012C247 without loading a pointer.
+template <>
+bool StringBase<char>::startsWithNoCase(const StringBase<char> &str) const
+{
+    return startsWithNoCase(str.m_data ? str.peek() : "", str.m_data ? str.m_data->length : 0);
+}
+
+template <typename T>
+void StringBase<T>::removeLastChar()
+{
+    if (!m_data) {
+        return;
+    }
+    ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+    int len = m_data->length - 1;
+    if (len > 0) {
+        m_data->data[len] = 0;
+        m_data->length = len;
+    } else {
+        releaseBuffer();
+    }
+}
+
+template <>
+void StringBase<char>::trim()
+{
+    if (!m_data) {
+        return;
+    }
+    const char *start = peek();
+    while (*start && isspace(*start)) {
+        ++start;
+    }
+    if (start != peek()) {
+        set(start, peek() + (m_data ? m_data->length : 0) - start);
+    }
+    for (int i = m_data ? m_data->length : 0; i > 0;) {
+        --i;
+        if (!isspace(getCharAt(i))) {
+            break;
+        }
+        removeLastChar();
+    }
+}
+
 template StringBase<char>::StringBase(char);
 template StringBase<wchar_t>::StringBase(wchar_t);
 template StringBase<char>::StringBase(const StringBase<char> &, int, int);
@@ -208,3 +308,5 @@ template void StringBase<char>::concat(const char *, int);
 template void StringBase<wchar_t>::concat(const wchar_t *, int);
 template void __cdecl StringBase<char>::format(const char *, ...);
 template void __cdecl StringBase<wchar_t>::format(const wchar_t *, ...);
+template void StringBase<char>::removeLastChar();
+template void StringBase<wchar_t>::removeLastChar();

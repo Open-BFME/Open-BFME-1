@@ -189,6 +189,36 @@ bool operator==(const StringBase<wchar_t> &left, const StringBase<wchar_t> &righ
     return left.compare(right) == 0;
 }
 
+// The stream call is the fifteenth virtual of the editor's Debug (0x0001F232 calls
+// through +0x38), the slot the game's StringBase.cpp reaches with the same shim.
+class DebugStringOutputShim
+{
+public:
+    virtual void pad00();
+    virtual void pad01();
+    virtual void pad02();
+    virtual void pad03();
+    virtual void pad04();
+    virtual void pad05();
+    virtual void pad06();
+    virtual void pad07();
+    virtual void pad08();
+    virtual void pad09();
+    virtual void pad10();
+    virtual void pad11();
+    virtual void pad12();
+    virtual void pad13();
+    virtual DebugStringOutputShim &write(const char *text);
+};
+
+// A template in the editor's export table, unlike the game's plain overload.
+template <typename T>
+Debug &operator<<(Debug &debug, const StringBase<T> &str)
+{
+    ((DebugStringOutputShim &)debug).write(str.str());
+    return debug;
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
@@ -217,3 +247,4 @@ template const char *StringBase<char>::find(char) const;
 template bool operator==(const StringBase<char> &, const char *);
 template bool operator==(const char *, const StringBase<char> &);
 template bool operator!=(const StringBase<char> &, const char *);
+template Debug &operator<<(Debug &, const StringBase<char> &);
