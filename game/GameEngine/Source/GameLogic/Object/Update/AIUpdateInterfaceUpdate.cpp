@@ -211,7 +211,6 @@ public:
 			notifyModelConditionChanged();
 		}
 	}
-	const GeometryInfo &getGeometryInfo() const { return m_geometryInfo; }
 	AIUpdateInterface *getAI() const { return m_ai; }
 	Bool crushPolicy( Object *other, CrushSquishTestType test ) const;
 	Real getDistanceSquared( const Object *other ) const;
@@ -317,12 +316,6 @@ public:
 	Object *getObject() const { return m_object; }
 	const AIUpdateModuleData *getAIUpdateModuleData() const { return m_moduleData; }
 	StateMachine *getStateMachine() const { return m_stateMachine; }
-	Object *getCurrentVictim() const
-	{
-		if ( m_currentVictimID != 0 )
-			return TheGameLogic->findObjectByID( m_currentVictimID );
-		return 0;
-	}
 
 	char m_unmodelled_024[0x30 - 0x24];
 	StateMachine *m_stateMachine;		///< +0x30
@@ -342,6 +335,13 @@ enum
 	MODELCONDITION_IN_OWNER_RANGE = 277,	///< retail Object+0x130 & 0x200000
 	KINDOF_RANGE_OWNER_WORD3_BIT = 13	///< retail template+0xD4 & 0x2000
 };
+
+static __forceinline Object *getCurrentVictimHelper( const AIUpdateInterface *ai )
+{
+	if ( ai->m_currentVictimID != 0 )
+		return TheGameLogic->findObjectByID( ai->m_currentVictimID );
+	return 0;
+}
 
 // ?update@AIUpdateInterface@@UAE?AW4UpdateSleepTime@@XZ
 UpdateSleepTime AIUpdateInterface::update()
@@ -388,11 +388,11 @@ UpdateSleepTime AIUpdateInterface::update()
 		AIUpdateInterface *ai = source->getAI();
 		if ( ai->getAIUpdateModuleData()->m_rangeLocomotorSet != 0 )
 		{
-			Object *victim = ai->getCurrentVictim();
+			Object *victim = getCurrentVictimHelper( ai );
 			Bool inRange;
 			if ( victim == 0 )
 			{
-				GeometryInfo geom( source->getGeometryInfo() );
+				GeometryInfo geom( source->m_geometryInfo );
 				{
 				Coord3D offset = source->rva001E3E40( getObject() );
 				inRange = offset.GetLengthEstimate2D() < geom.getBoundingCircleRadius() * 2.0f;

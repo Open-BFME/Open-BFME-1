@@ -90,8 +90,8 @@ struct BfmeLANSlot
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/LANGameInfo.h
-// The view's inline setter is expanded at its only call.
-#define setLastHeard setLastHeard_LocalView
+// The view's +0x39C setter is expanded via a TU-local free helper so no
+// out-of-line setLastHeard_LocalView COMDAT is emitted.
 class LANGameInfo
 {
 public:
@@ -99,12 +99,12 @@ public:
 	Bool m_inProgress;					// +0x0d
 	UnsignedByte m_bfmeHeadB[0x88 - 0x0e];
 	BfmeLANSlot m_slot[LAN_MAX_SLOTS];			// +0x88
-
-	void setLastHeard(UnsignedInt time)
-	{
-		*(UnsignedInt *)((UnsignedByte *)this + 0x39c) = time;
-	}
 };
+
+static __forceinline void setLastHeardLocalView(LANGameInfo *g, UnsignedInt time)
+{
+	*(UnsignedInt *)((UnsignedByte *)g + 0x39c) = time;
+}
 
 class GameInfo;
 
@@ -258,7 +258,7 @@ Bool LANAPI::_bfme_onSerializedGameInfo_00689170(
 		->*guardCheck.asMember)())
 		return false;
 
-	m_currentGame->setLastHeard(timeGetTime());
+	setLastHeardLocalView(m_currentGame, timeGetTime());
 	char *bufferCopy = buffer;
 	UnsignedInt sizeCopy = size;
 	const AsciiString oldOptions(GameInfoToAsciiString(

@@ -27,6 +27,7 @@ extern "C" void __cdecl __identifier("?clear@Rva004893D0ByteClear@@QAEXXZ")();
 extern "C" void __cdecl __identifier("?h00489410@Glo00EF3330@@QAEXXZ")();
 extern "C" void __cdecl __identifier("?h004893E0@Glo00EF3330@@QAEXXZ")();
 extern "C" void __cdecl __identifier("?bfmeForward@Gen_00382CC0@@QAEXPAX@Z")();
+extern "C" void __cdecl __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")();
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -426,7 +427,11 @@ Bool GameLogic::rva0038D100(void)
 						{
 							TheDisplay->vslotE8(m_string70, 1, 0x30);
 							postFadeOp("FadeWholeScreen");
-							m_string70.clear();
+							{
+								union { void (__cdecl *symbol)(); void (AsciiString::*member)(void); } c;
+								c.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
+								(m_string70.*c.member)();
+							}
 						}
 						else
 						{

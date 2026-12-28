@@ -137,11 +137,17 @@ public:
 	static ChipsetType getChipset(void);
 };
 
+extern "C" void __identifier("?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ")() throw();
 class WaterTracksRenderSystem
 {
-public:
-	void ReAcquireResources(void);
 };
+
+static __forceinline void reAcquireWaterTracks(WaterTracksRenderSystem *sys)
+{
+	union { void (*symbol)(); void (WaterTracksRenderSystem::*member)(void); } call;
+	call.symbol = &__identifier("?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ");
+	(sys->*call.member)();
+}
 
 // Retail writes this declaration as four eight-byte descriptors of two
 // sixteen-bit then four eight-bit fields.
@@ -274,7 +280,7 @@ void WaterRenderObjClass::ReAcquireResources(void)
 	}
 
 	if (m_waterTrackSystem)
-		m_waterTrackSystem->ReAcquireResources();
+		reAcquireWaterTracks(m_waterTrackSystem);
 
 	if (W3DShaderManager::getChipset() >= DC_GENERIC_PIXEL_SHADER_1_1)
 	{
