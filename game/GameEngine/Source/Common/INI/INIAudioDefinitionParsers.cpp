@@ -2,7 +2,8 @@
 // BFME audio parsers. INI registry entries and the exception/default literals
 // identify the individual event categories; MusicTrack is at RVA 0x000B1B70.
 // AudioManager slots +0x110/+0x118 are the matched factories returning
-// AudioEventInfoRef; the common field table is VA 0x010813F8.
+// AudioEventInfoRef; the common field table is
+// AudioEventInfo::m_audioEventInfo, VA 0x010813F8.
 #include <string.h>
 
 #include "Common/INIException.h"
@@ -11,7 +12,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *value);
 
 struct FieldParse;
-extern const FieldParse g_Va010813F8[];
+
+class AudioEventInfo
+{
+public:
+	static const FieldParse m_audioEventInfo[];
+};
 
 #include "ascii_string.h"
 
@@ -162,7 +168,7 @@ void INI::parseMusicTrackDefinition(INI *ini)
 	}
 	audioInfo->m_audioName = name;
 	audioInfo->m_soundType = 0;
-	ini->initFromINI(audioInfo, g_Va010813F8);
+	ini->initFromINI(audioInfo, AudioEventInfo::m_audioEventInfo);
 }
 
 void INI::parseDialogDefinition(INI *ini)
@@ -189,7 +195,7 @@ void INI::parseDialogDefinition(INI *ini)
 	}
 	audioInfo->m_audioName = name;
 	audioInfo->m_soundType = 1;
-	ini->initFromINI(audioInfo, g_Va010813F8);
+	ini->initFromINI(audioInfo, AudioEventInfo::m_audioEventInfo);
 }
 
 void INI::parseStreamedSoundDefinition(INI *ini)
@@ -216,7 +222,7 @@ void INI::parseStreamedSoundDefinition(INI *ini)
 	}
 	audioInfo->m_audioName = name;
 	audioInfo->m_soundType = 4;
-	ini->initFromINI(audioInfo, g_Va010813F8);
+	ini->initFromINI(audioInfo, AudioEventInfo::m_audioEventInfo);
 }
 
 void INI::parseAmbientStreamDefinition(INI *ini)
@@ -243,7 +249,7 @@ void INI::parseAmbientStreamDefinition(INI *ini)
 	}
 	audioInfo->m_audioName = name;
 	audioInfo->m_soundType = 3;
-	ini->initFromINI(audioInfo, g_Va010813F8);
+	ini->initFromINI(audioInfo, AudioEventInfo::m_audioEventInfo);
 }
 
 // Retail diagnostics use the BFME debug vtable: start +0x60; stream +0x6C;
@@ -338,7 +344,7 @@ void INI::parseAudioEventDefinition(INI *ini)
 	}
 	audioInfo->m_audioName = name;
 	audioInfo->m_soundType = 2;
-	ini->initFromINI(audioInfo, g_Va010813F8);
+	ini->initFromINI(audioInfo, AudioEventInfo::m_audioEventInfo);
 
 	if (audioInfo->m_control & 4) {
 		if (_bfme_debugReportingEnabled()) {

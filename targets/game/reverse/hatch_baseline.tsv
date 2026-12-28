@@ -516,6 +516,10 @@ address_global	game/GameEngine/Source/Common/GlobalFlagClearers_05.cpp	g_Va0134C
 address_global	game/GameEngine/Source/Common/GlobalFlagClearers_05.cpp	g_Va0134C6B8	2
 address_global	game/GameEngine/Source/Common/GlobalFlagClearers_05.cpp	g_Va0134FB14	2
 address_global	game/GameEngine/Source/Common/HeaderedDeleteDestructors.cpp	g_Va01337830	3
+address_global	game/GameEngine/Source/Common/INI/INIAudioEventInfo.cpp	g_Va010813E8	2	allow=ac32bc6d1dfa2b98f45f71335132cce589e417a9
+address_global	game/GameEngine/Source/Common/INI/INIAudioEventInfo.cpp	g_Va010813EC	2	allow=ac32bc6d1dfa2b98f45f71335132cce589e417a9
+address_global	game/GameEngine/Source/Common/INI/INIAudioEventInfo.cpp	g_Va010813F0	2	allow=ac32bc6d1dfa2b98f45f71335132cce589e417a9
+address_global	game/GameEngine/Source/Common/INI/INIAudioEventInfo.cpp	g_Va012A8280	2	allow=ac32bc6d1dfa2b98f45f71335132cce589e417a9
 address_global	game/GameEngine/Source/Common/INI/INIWaterTextureList.cpp	g_Va012ED648	2	allow=865a0a3e28a7732ecf5b4e166e4645d7f3c2d829
 address_global	game/GameEngine/Source/Common/INI/INI_ExperienceScalarTable.cpp	g_Va010EA910	2	allow=55ba4d71276a585802a404c87bfc023bbdc5cd09
 address_global	game/GameEngine/Source/Common/Q2ScatteredFieldConstructor.cpp	g_Rva00789720Table	2

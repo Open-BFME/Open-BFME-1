@@ -93,11 +93,17 @@ public:
 extern "C" Glo012F1028Type *__identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A");
 #define Glo012F1028 __identifier("?TheLivingWorldLogic@@3PAVLivingWorldLogic@@A")
 
-class Rva003968A0
+// The matched flag test at 0x003968A0 is recorded as returning int; both calls
+// here test the result as a bool.
+extern "C" void __identifier("?test@Rva003968A0@@QAEHXZ")() throw(...);
+
+static __forceinline bool livingWorldFlagTest(Glo012F1028Type *logic)
 {
-public:
-	bool test();
-};
+	typedef bool (Glo012F1028Type::*FlagTest)();
+	union { void (*raw)(); FlagTest call; } target;
+	target.raw = __identifier("?test@Rva003968A0@@QAEHXZ");
+	return (logic->*target.call)();
+}
 
 class Rva003C0110Owner
 {
@@ -116,7 +122,8 @@ public:
 	void setMap(AsciiString mapName);
 };
 
-extern GameInfo *g_Va012F7090;
+// GameLogicLoadAllObjects0038F7B0.cpp defines this pointer as a plain void *.
+extern void *g_Va012F7090;
 
 class Glo012F1028Sub
 {
@@ -195,7 +202,7 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 		{
 			Glo012F1028Type *logic = Glo012F1028;
 			if (logic != 0 && logic->m_flag2c
-				&& !((Rva003968A0 *)logic)->test())
+				&& !livingWorldFlagTest(logic))
 			{
 				const AsciiString &source = logic->m_field30;
 				campaignName = source;
@@ -211,7 +218,7 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 			Rva003C0110Owner::Rva003C0110ElementResult *found = 0;
 			if (region->m_armyEnd - region->m_armyBegin != 0
 				&& Glo012F1028 != 0 && Glo012F1028->isActive()
-				&& !((Rva003968A0 *)Glo012F1028)->test())
+				&& !livingWorldFlagTest(Glo012F1028))
 			{
 				const AsciiString &source = region->m_fieldB8;
 				AsciiString key(source);
@@ -227,7 +234,7 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 				const char *mapName = m_selectedRegion->m_mapName.str();
 				AsciiString path;
 				path.format("maps\\%s\\%s.map", mapName, mapName);
-				g_Va012F7090->setMap(path);
+				((GameInfo *)g_Va012F7090)->setMap(path);
 			}
 		}
 	}

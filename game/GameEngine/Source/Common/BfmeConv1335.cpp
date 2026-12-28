@@ -46,7 +46,7 @@ long BfmeThingUKA::bfmeGoUKA(void *a)
 	return hr;
 }
 
-extern float g_bfmeKUKC;
+float g_bfmeKUKC = 5.0f; // 0x010E8F14
 
 class BfmeThingUKC
 {
