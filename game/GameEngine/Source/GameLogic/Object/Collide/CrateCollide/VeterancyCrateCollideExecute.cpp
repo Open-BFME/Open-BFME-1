@@ -75,14 +75,14 @@ public:
     virtual bool Allow(const Object &) const;
     Object *m_object;
 };
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-    Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
-    virtual ~Rva0016A9F0FunctorValueWrapper() {}
+    PartitionFilterSamePlayer(const Player *player) : m_player(player) {}
+    virtual ~PartitionFilterSamePlayer() {}
     virtual bool Allow(const Object &) const;
     virtual unsigned int AllowPlayer() const;
-    Player *m_player;
+    const Player *m_player;
 };
 struct Rva00218EE0Item
 {
@@ -282,7 +282,7 @@ Bool VeterancyCrateCollide::executeCrateBehavior(Object *other)
     {
         BfmeWideResult result = ((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
             (int)((char *)other + 0x38), *reinterpret_cast<const int*>(&range), 0,
-            (int)Rva0016A9F0FunctorValueWrapper(player(other)).link(&Rva0025ED50ObjectFilter(other)), 0);
+            (int)PartitionFilterSamePlayer(player(other)).link(&Rva0025ED50ObjectFilter(other)), 0);
         while (Object *potential = result.next())
         {
             ExperienceTracker *tracker = *(ExperienceTracker **)((char *)potential + 0x210);

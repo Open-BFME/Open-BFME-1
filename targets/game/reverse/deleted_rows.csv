@@ -40372,3 +40372,6 @@ Gen_f265_b7a8aa_0036b490,0x0036B490,"gen-shim scaffold placeholder superseded by
 ?dup_0018b520@@YAXXZ,0x0018B520,claim superseded by the gate-required claim for ?isOnSquad@Squad@@QBE_NPBVObject@@@Z at 0x0018B520/38B from game/GameEngine/Source/GameLogic/AI/Squad_isOnSquad.cpp. The prior claim at 0x0018B520/38B from game/GameEngine/Source/GameLogic/AI/Squad_isOnSquad.cpp was retired.
 ?addObject@Rva0018B9A0Holder@@QAEXPAVObject@@@Z,0x0018B950,renamed ?addObject@Squad@@QAEXPAVObject@@@Z; identity_evidence/001523d0-objectid-vector.md
 ?addObjectID@Rva0018B9A0Holder@@QAEXW4ObjectID@@@Z,0x0018B9A0,renamed ?addObjectID@Squad@@QAEXW4ObjectID@@@Z; identity_evidence/001523d0-objectid-vector.md
+??0Rva0016A9F0FunctorValueWrapper@@QAE@PAX@Z,0x0016A9F0,renamed ??0PartitionFilterSamePlayer@@QAE@PBVPlayer@@@Z; identity_evidence/01083b5c-partitionfilter-tables.md
+??_GGen_dtor_0016e510@@UAEPAXI@Z,0x0016E510,renamed ??_GPartitionFilterSamePlayer@@UAEPAXI@Z; identity_evidence/01083b5c-partitionfilter-tables.md
+?m@Gen_0016aa10@@QAEXXZ,0x0016AA10,renamed ??1PartitionFilterSamePlayer@@UAE@XZ; identity_evidence/01083b5c-partitionfilter-tables.md

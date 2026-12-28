@@ -9243,6 +9243,7 @@ name,address,notes
 ??1PartitionFilterRejectBuildings@@UAE@XZ,0x0002C9AD,vtable 0x00C9FB64 slots name PartitionFilterRejectBuildings; protected complete destructor called by wrapper 0x001DD430;ilt-verified=T1-access(efp=3.91e-03)
 ??1PartitionFilterRejectByKindOf@@UAE@XZ,0x00034F04,vtable 0x00C9686C slots name PartitionFilterRejectByKindOf; protected complete destructor called by wrapper 0x00161300;ilt-verified=T1-access(efp=6.85e-03)
 ??1PartitionFilterRelationship@@UAE@XZ,0x00004C87,vtable 0x00C85DC0 slots name PartitionFilterRelationship; public complete destructor called by wrapper 0x000ED500
+??1PartitionFilterSamePlayer@@UAE@XZ,0x0004AACF,table 0x01097144 slots name PartitionFilterSamePlayer; complete destructor called by wrapper 0x0016E510
 ??1PartitionFilterWouldCollide@@UAE@XZ,0x00021D14,destructor ILT to 0x000FBD00; identity_evidence/000fc6f0-partitionfilterwouldcollide-dtor.md
 ??1PassiveAreaEffectBehavior@@MAE@XZ,0x000116E4,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x002022B0;ilt-verified=T1-access(efp=9.78e-04)
 ??1PassiveAreaEffectBehaviorModuleData@@UAE@XZ,0x0002F0C2,destructor ILT used by the PassiveAreaEffectBehaviorModuleData scalar-deleting destructor

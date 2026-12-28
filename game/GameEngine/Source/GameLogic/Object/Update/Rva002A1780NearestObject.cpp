@@ -41,22 +41,10 @@ class Object
 	Player *getControllingPlayer() const;
 };
 
-// Three virtuals this unit references had no body; each is read from the two
-// tables this row itself installs (+0x2F loads 0x01097144, +0x5B loads
-// 0x010A5158):
-//   table 0x00C97144 (VA 0x01097144) slot [1] = 0x00430C6F = ?j_00030c6f onto
-//   the rowed 28-byte ?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z
-//   (0x001DC8B0) -- Rva0016A9F0FunctorValueWrapper::allow;
-//   the same table slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
-//   ?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ (0x001DC890) -- its getPlayerMask, so this
-//   player filter really does override the mask accessor;
-//   table 0x00CA5158 (VA 0x010A5158, Rva00265150RJFilter) slot [2] = 0x0043B9E4
-//   = ?j_0003b9e4 onto the rowed 4-byte leaf ?AllowPlayer@PartitionFilter@@UBEIXZ
-//   (0x000C3BA0) -- the shared base mask.
-// All three are virtual spellings with no ledger row, so each override forwards
-// into the pinned ILT instead of inventing a body.
-extern void j_00030c6f();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
-extern void j_0003a9e0();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
+// Table 0x010A5158 (Rva00265150RJFilter) slot [2] = 0x0043B9E4 = ?j_0003b9e4
+// onto the rowed 4-byte leaf ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0),
+// the shared base mask. The override has no ledger row, so it forwards into the
+// pinned ILT instead of inventing a body.
 extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")() throw(...);	// ILT onto ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0)
 
 // Retail vtable 0x01097144; the matched consumer at 0x0041E9E0 uses the same
@@ -75,25 +63,15 @@ class PartitionFilter
 };
 
 // vtable 0x01097144: base vtable, m_next, Player* at +8.
-// The private view was earlier named PlayerFilter002A1780 after this row's own RVA;
-// dir32_addresses.csv records 0x01097144 as ??_7Rva0016A9F0FunctorValueWrapper@@6B@,
-// the spelling AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp
-// already use for this same filter shape.
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
   public:
-	Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)j_00030c6f)(object);
-	}
-	virtual unsigned int AllowPlayer() const {
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)j_0003a9e0)(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
-	}
+	PartitionFilterSamePlayer(const Player *p) : m_08(p) {}
+	virtual ~PartitionFilterSamePlayer() {}
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
-	Player *m_08;
+	const Player *m_08;
 };
 
 // Retail vtable 0x010A5158 -- the table the matched 0x00265150 body installs;
@@ -142,7 +120,7 @@ Object *Rva002A1780Module::nearestObject002A1780()
 	Object *object = m_object;
 	char *moduleData = m_moduleData;
 	Player *player = object->getControllingPlayer();
-	Rva0016A9F0FunctorValueWrapper playerFilter(player);
+	PartitionFilterSamePlayer playerFilter(player);
 	Rva00265150RJFilter rjFilter((void *)(moduleData + 8),
 		object->getControllingPlayer(), 1);
 	playerFilter.link(&rjFilter);

@@ -60,3 +60,13 @@ bodies cannot be theirs. The oracle contradicts all eleven names.
 `??0PartitionFilterPossibleToAttack` (0x004C12B0) is contradicted as well, but
 no other row covers that body. It stays, now verified from
 PartitionFilters_allow_Thunk.cpp, and its identity remains open.
+
+## PartitionFilterSamePlayer: table, constructor and deleting destructor
+
+Table 0x01097144 routes to 0x0016E510, 0x001DC8B0 and 0x001DC890. The last two
+are PartitionFilterSamePlayer's matched Allow and AllowPlayer, so the table is
+that class's. The matched constructor 0x0016A9F0 installs it. ilt_oracle.py
+returns CONFIRMED (exact) for `??0PartitionFilterSamePlayer@@QAE@PBVPlayer@@@Z`
+at 0x0016A9F0 (p_false 7.83e-04) and for its scalar deleting destructor at
+0x0016E510 (p_false 3.65e-03). The former address-derived class name
+`Rva0016A9F0FunctorValueWrapper` is retired in all ten units that spelled it.

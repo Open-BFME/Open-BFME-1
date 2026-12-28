@@ -266,10 +266,10 @@ class Rva00149E60 : public PartitionFilter {
     Rva00149E60(AbleToAttackType t, const Object *obj, CommandSourceType commandSource);
     virtual bool Allow(const Object &) const;
 };
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter {
+class PartitionFilterSamePlayer : public PartitionFilter {
   public:
-    Player *m_08;
-    Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p) {}
+    const Player *m_08;
+    PartitionFilterSamePlayer(const Player *p) : m_08(p) {}
     virtual bool Allow(const Object &) const;
     virtual unsigned int AllowPlayer() const;
 };
@@ -349,7 +349,7 @@ StateReturnType AIAttackFireWeaponState::update() {
                     PartitionFilterSameMapStatus mapFilter(obj);
                     victim = ThePartitionManager->getClosestObject(
                         original, range, 0,
-                        Rva0016A9F0FunctorValueWrapper(victim->getControllingPlayer())
+                        PartitionFilterSamePlayer(victim->getControllingPlayer())
                             .link(Rva00149E60(ATTACK_NEW_TARGET, obj, (CommandSourceType)cmd).link(&mapFilter)));
                 }
                 if (victim) {

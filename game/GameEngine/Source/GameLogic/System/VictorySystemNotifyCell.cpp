@@ -29,15 +29,15 @@ public:
 	PartitionFilter *m_next;
 };
 
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper(Player *player) : m_08(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
+	PartitionFilterSamePlayer(const Player *player) : m_08(player) {}
+	virtual ~PartitionFilterSamePlayer() {}
 	virtual bool Allow(const Object &) const;
 	virtual unsigned int AllowPlayer() const;
 
-	Player *m_08;
+	const Player *m_08;
 };
 
 class ExperienceTracker
@@ -118,7 +118,7 @@ void VictorySystem::bfmeNotifyCell(UnsignedInt playerIndex, BfmeVec1268 *pos)
 	if ((m_playerParameterIndex[playerIndex] & 0x80000000) != 0)
 		return;
 
-	Rva0016A9F0FunctorValueWrapper filter(ThePlayerList->getNthPlayer(playerIndex));
+	PartitionFilterSamePlayer filter(ThePlayerList->getNthPlayer(playerIndex));
 	BfmeWideResult result = (*reinterpret_cast<BfmeWideForwardC **>(&ThePartitionManager))->bfmeForwardWideC(
 		(Int)pos, m_field1c, 1, (Int)&filter, 0);
 	BfmeWideResultItem *end = result.m_value->m_items.end();

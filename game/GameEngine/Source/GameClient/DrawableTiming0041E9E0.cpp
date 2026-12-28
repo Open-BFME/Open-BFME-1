@@ -50,23 +50,19 @@ class PartitionFilter
     PartitionFilter *link(PartitionFilter *);
     PartitionFilter *m_next;
 };
-// The player filter this unit builds is the class whose table dir32_addresses.csv
-// records at 0x01097144 as ??_7Rva0016A9F0FunctorValueWrapper@@6B@, the same
-// destructor/allow/getPlayerMask shape AIAttackFireWeaponStateUpdateThunk.cpp and
-// LargeGroupBonusUpdate_update.cpp already spell that way; the private view was
-// earlier named PlayerFilter0041E9E0 after this row's own RVA.
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+// Retail table 0x01097144.
+class PartitionFilterSamePlayer : public PartitionFilter
 {
   public:
-    Rva0016A9F0FunctorValueWrapper(Player *p) : m_08(p)
+    PartitionFilterSamePlayer(const Player *p) : m_08(p)
     {
     }
-    virtual ~Rva0016A9F0FunctorValueWrapper()
+    virtual ~PartitionFilterSamePlayer()
     {
     }
     virtual bool Allow(const Object &) const;
     virtual unsigned int AllowPlayer() const;
-    Player *m_08;
+    const Player *m_08;
 };
 // Retail 0x010C995C is already recorded (dir32_addresses.csv) as
 // ?g_target_002C74F0@@3HA, so this private filter spelling was the debt: the
@@ -162,7 +158,7 @@ void DrawableTiming0041E9E0::update()
         const Overridable *t = finalTemplate();
         if (player && t)
         {
-            Rva0016A9F0FunctorValueWrapper f1(player);
+            PartitionFilterSamePlayer f1(player);
             RootFilter0041E9E0 f2;
             f1.link(&f2);
             float radius = *(float *)((char *)t + 0x400);

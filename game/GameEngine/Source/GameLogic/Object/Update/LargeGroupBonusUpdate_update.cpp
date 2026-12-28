@@ -223,17 +223,16 @@ public:
 	Bool m_match;
 };
 
-// vtable 0x01097144: Player* at +8; the class keeps the address-derived name
-// the DIR32 ledger records for that vtable (dir32_addresses.csv).
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+// Retail table 0x01097144.
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper( Player *p ) : m_player( p ) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
+	PartitionFilterSamePlayer( const Player *p ) : m_player( p ) {}
+	virtual ~PartitionFilterSamePlayer() {}
 	virtual bool Allow(const Object &) const;
 	virtual unsigned int AllowPlayer() const;
 
-	Player *m_player;
+	const Player *m_player;
 };
 
 class Rva0025ED50RootFilter : public PartitionFilter
@@ -380,7 +379,7 @@ UpdateSleepTime LargeGroupBonusUpdate::update()
 			m_lastFrame = gameLogic->getFrame();
 			const void *memberFilter = data->m_hordeMemberFilter;
 			Rva00297440VptrZeroObject filterMember( memberFilter, true );
-			Rva0016A9F0FunctorValueWrapper filterPlayer( obj->getControllingPlayer() );
+			PartitionFilterSamePlayer filterPlayer( obj->getControllingPlayer() );
 			Rva0025ED50RootFilter filterAlive;
 			Rva0025ED50ObjectFilter filterNotThis( obj );
 			BfmeWideResult hits = reinterpret_cast<BfmeWideForwardC *>(ThePartitionManager)->bfmeForwardWideC(

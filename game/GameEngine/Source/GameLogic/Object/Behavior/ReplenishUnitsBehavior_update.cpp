@@ -118,15 +118,15 @@ public:
 	unsigned char m_match;
 };
 
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-	explicit Rva0016A9F0FunctorValueWrapper(void *player) : m_player(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
+	PartitionFilterSamePlayer(const Player *player) : m_player(player) {}
+	virtual ~PartitionFilterSamePlayer() {}
 	virtual bool Allow(const Object &) const;
 	virtual unsigned int AllowPlayer() const;
 
-	void *m_player;
+	const Player *m_player;
 };
 
 struct VptrZeroBlock12
@@ -260,7 +260,7 @@ UpdateSleepTime ReplenishUnitsBehavior::update()
 	{
 		Object *found = ThePartitionManager->getClosestObject(object->getPosition(),
 			data->m_replenishRadius, 0,
-			Rva0016A9F0FunctorValueWrapper(object->getControllingPlayer()).link(
+			PartitionFilterSamePlayer(object->getControllingPlayer()).link(
 				Rva001FC280VptrZeroBlockObject(data->m_kindOf, VptrZeroBlock12().reset().set(49)).link(
 					Rva0025ED50RootFilter().link(
 						Rva0025ED50ObjectFilter(object).link(

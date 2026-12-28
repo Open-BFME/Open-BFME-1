@@ -112,17 +112,10 @@ extern const KindOfMaskType KINDOFMASK_NONE;
 //   ?AllowPlayer@PartitionFilter@@UBEIXZ (0x000C3BA0); Relationship getPlayerMask -> table
 //   0x00C85DC0 slot [2] = 0x004034DB = ?j_000034db onto the rowed non-virtual
 //   ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (78 B, 0x001DC910).
-//   The player filter this row builds (a private view earlier spelled
-//   PlayerFilter0028AE90 after the row's own RVA 0x0028AE90) is the class whose
-//   table dir32_addresses.csv records at 0x01097144 as
-//   ??_7Rva0016A9F0FunctorValueWrapper@@6B@ -- the spelling
-//   AIAttackFireWeaponStateUpdateThunk.cpp and LargeGroupBonusUpdate_update.cpp
-//   already use for the same shape -- and this row's own table
-//   (VA 0x00C97144) names slot [1] = 0x00430C6F = ?j_00030c6f onto the rowed
-//   28-byte ?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z (0x001DC8B0) and
-//   slot [2] = 0x0043A9E0 = ?j_0003a9e0 onto the rowed 14-byte
-//   ?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ (0x001DC890).
-// The six virtual spellings have no ledger row, so each override forwards into
+//   The player filter is PartitionFilterSamePlayer: this row's own table
+//   (VA 0x01097144) routes to its matched Allow (0x001DC8B0) and AllowPlayer
+//   (0x001DC890).
+// The other virtual spellings have no ledger row, so each override forwards into
 // the pinned ILT instead of inventing a body; the two non-virtual spellings are
 // bound with /alternatename using link_check's mangled text verbatim.
 #pragma comment(linker, "/alternatename:?getClosestObject@PartitionManager@@QAEPAVObject@@PBUCoord3D@@MHPAVPartitionFilter@@@Z=?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z")
@@ -132,8 +125,6 @@ extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")();	// ILT o
 extern "C" void __identifier("?AllowPlayer@PartitionFilterRelationship@@UBEIXZ")();	// ILT onto ?AllowPlayer@PartitionFilterRelationship@@UBEIXZ (0x001DC910)
 extern "C" void __identifier("?Allow@PartitionFilterSameMapStatus@@MBE_NABVObject@@@Z")();	// ILT onto Rva0025ED50ObjectFilter::allow body 0x001DCDB0
 extern "C" void __identifier("?rva001dcd70@@YGHPAVObj001DCD70@@@Z")();	// ILT onto Rva0025ED50RootFilter::allow body 0x001DCD70
-extern "C" void __identifier("?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z")();	// ILT onto Rva0016A9F0FunctorValueWrapper::allow body 0x001DC8B0
-extern "C" void __identifier("?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ")();	// ILT onto Rva0016A9F0FunctorValueWrapper::getPlayerMask body 0x001DC890
 
 class PartitionFilter
 {
@@ -214,21 +205,15 @@ public:
 };
 
 // vtable 0x01097144 (three slots: destructor, allow, getPlayerMask).
-class Rva0016A9F0FunctorValueWrapper : public PartitionFilter
+class PartitionFilterSamePlayer : public PartitionFilter
 {
 public:
-	Rva0016A9F0FunctorValueWrapper(Player *player) : m_player(player) {}
-	virtual ~Rva0016A9F0FunctorValueWrapper() {}
-	virtual bool Allow(const Object &that) const { Object *object = (Object *)&that;
-		typedef Bool (__stdcall *Call)(Object *);
-		return ((Call)__identifier("?Allow@PartitionFilterSamePlayer@@UBE_NABVObject@@@Z"))(object);
-	}
-	virtual unsigned int AllowPlayer() const {
-		typedef Int (__fastcall *Call)(void *);
-		return ((Call)__identifier("?AllowPlayer@PartitionFilterSamePlayer@@UBEIXZ"))(const_cast<Rva0016A9F0FunctorValueWrapper *>(this));
-	}
+	PartitionFilterSamePlayer(const Player *player) : m_player(player) {}
+	virtual ~PartitionFilterSamePlayer() {}
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
-	Player *m_player;
+	const Player *m_player;
 };
 
 struct BfmeWideResultItem
@@ -581,7 +566,7 @@ Object *CommandButtonHuntUpdate::scanClosestTarget()
 				Real range = spTemplate->getViewObjectRange();
 				Object *mine;
 				{
-					Rva0016A9F0FunctorValueWrapper filterPlayer(me->getControllingPlayer());
+					PartitionFilterSamePlayer filterPlayer(me->getControllingPlayer());
 					mine = ThePartitionManager->getClosestObject(
 						other->getPosition(), range, 1,
 						PartitionFilterAcceptByKindOf(
