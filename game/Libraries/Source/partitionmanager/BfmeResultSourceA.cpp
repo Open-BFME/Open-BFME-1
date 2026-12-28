@@ -55,6 +55,19 @@ struct Rva009F39F0Result
 	void append(int first, int second);
 };
 
+struct BfmeResultEntry
+{
+	void *m_object;
+	unsigned int m_word04;
+};
+
+struct BfmeResultData
+{
+	_STL::vector<BfmeResultEntry> m_entries;
+	BfmeResultEntry *m_current;
+	int m_references;
+};
+
 struct BfmeResultA : private Rva009F39F0Result
 {
 	BfmeResultA()
@@ -71,7 +84,7 @@ struct BfmeResultA : private Rva009F39F0Result
 	__forceinline ~BfmeResultA()
 	{
 		if (--m_value->m_refCount == 0)
-			delete m_value;
+			delete reinterpret_cast<BfmeResultData *>(m_value);
 	}
 };
 

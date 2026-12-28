@@ -78,22 +78,22 @@ public:
 	BehaviorModule **behaviors;
 };
 
-struct Rva0028D0C0IterEntry
+struct BfmeResultEntry
 {
 	Object *object;
 	UnsignedInt word04;
 };
 
-struct Rva0028D0C0IterData
+struct BfmeResultData
 {
-	std::vector<Rva0028D0C0IterEntry> entries;
-	Rva0028D0C0IterEntry *current;
+	std::vector<BfmeResultEntry> entries;
+	BfmeResultEntry *current;
 	Int references;
 };
 
 struct BfmeResultA
 {
-	Rva0028D0C0IterData *value;
+	BfmeResultData *value;
 	BfmeResultA();
 	BfmeResultA(const BfmeResultA &);
 	~BfmeResultA()

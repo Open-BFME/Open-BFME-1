@@ -96,22 +96,22 @@ public:
 	Bool m_match;
 };
 
-struct Rva002622D0IterEntry
+struct BfmeResultEntry
 {
 	Object *object;
 	UnsignedInt word04;
 };
 
-struct Rva002622D0IterData
+struct BfmeResultData
 {
-	std::vector<Rva002622D0IterEntry> entries;
-	Rva002622D0IterEntry *current;
+	std::vector<BfmeResultEntry> entries;
+	BfmeResultEntry *current;
 	Int references;
 };
 
 struct BfmeResultA
 {
-	Rva002622D0IterData *value;
+	BfmeResultData *value;
 
 	BfmeResultA();
 	BfmeResultA(const BfmeResultA &);
