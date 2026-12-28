@@ -57,6 +57,7 @@ public:
 
 extern "C" void __identifier("?method@Rva007331F0@@QAE_NPAXPBUCoord3D@@M@Z")() throw(...);
 extern "C" void __identifier("?findAndSet@Rva00734730@@QAE_NPAXH@Z")() throw(...);
+extern "C" Bool __fastcall Rva00736AF0LookupDispatch(void *, void *, void *, void *);
 
 class Gen_006C89F0Target
 {
@@ -72,7 +73,12 @@ public:
 class Gen_006C8A20Target
 {
 public:
-	Bool bfmeForward(void *a, void *b);			// ILT 0x0003A03A
+	__forceinline Bool bfmeForward(void *a, void *b)
+	{
+		union { Bool (__fastcall *symbol)(void *, void *, void *, void *); Bool (Gen_006C8A20Target::*member)(void *, void *); } call;
+		call.symbol = &Rva00736AF0LookupDispatch;
+		return (this->*call.member)(a, b);
+	}			// ILT 0x0003A03A
 };
 
 class Gen_006C8A40Target

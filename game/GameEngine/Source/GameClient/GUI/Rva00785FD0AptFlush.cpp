@@ -6,6 +6,8 @@
 // 0x01306978, element cleanup ILT 0x00049062 -> 0x00785300.
 
 extern "C" void __identifier("?bfmeAdvanceStencil@Rva0078B280Renderer@@QAEXXZ")() throw(...);
+struct Rva0078AEA0;
+void __fastcall rva0078AEA0(Rva0078AEA0 *self, unsigned int mode);
 
 class Rva00785FD0Renderer
 {
@@ -16,7 +18,10 @@ public:
 		call.symbol = &__identifier("?bfmeAdvanceStencil@Rva0078B280Renderer@@QAEXXZ");
 		(this->*call.member)();
 	}
-	void __fastcall setMode(int mode);
+	__forceinline void setMode(int mode)
+	{
+		rva0078AEA0((Rva0078AEA0 *)this, (unsigned int)mode);
+	}
 };
 
 class Rva00785FD0Item
