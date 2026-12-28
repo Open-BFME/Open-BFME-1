@@ -62,6 +62,31 @@ the shape of the twenty siblings already matched there (`D3DX*Init.cpp`).
 | 0x009FD3B8 | 499 | `init_D3DXPlaneFromPoints` | +0x34 |
 | 0x009FD46D | 505 | `init_D3DXPlaneTransform` | +0x88 |
 
+## d3dxmath.obj dispatch wrappers
+
+Each public entry is the 6-byte `jmp [g_D3DXFastTable + cell]` (`FF 25 <cell>`)
+immediately following its `init_D3DX*` initializer in `obj\i386\d3dxmath.obj`
+section order. For every row below, the retail `.data` cell initially holds the
+matched `init_D3DX*` body (`D3DXMathDispatchInits.cpp` or `d3dx9.lib`).
+Source: `game/Libraries/Source/D3DX9/D3DXMathDispatchWrappers.cpp`.
+
+| RVA | section | archive symbol | cell |
+| --- | ---: | --- | ---: |
+| 0x009F9D2E | 25 | `_D3DXVec2Normalize@8` | +0xB8 |
+| 0x009F9D5E | 29 | `_D3DXVec2Hermite@24` | +0x44 |
+| 0x009F9E1C | 37 | `_D3DXVec2CatmullRom@24` | +0xBC |
+| 0x009F9F00 | 47 | `_D3DXVec2BaryCentric@24` | +0xC0 |
+| 0x009F9F6D | 57 | `_D3DXVec2TransformArray@24` | +0xEC |
+| 0x009F9FB0 | 69 | `_D3DXVec2TransformCoordArray@24` | +0xF0 |
+| 0x009F9FF5 | 83 | `_D3DXVec2TransformNormalArray@24` | +0xF4 |
+| 0x009FA041 | 105 | `_D3DXVec3Hermite@24` | +0xC4 |
+| 0x009FA37D | 135 | `_D3DXVec3TransformArray@24` | +0xF8 |
+| 0x009FA548 | 163 | `_D3DXVec3TransformNormalArray@24` | +0x100 |
+| 0x009FA5DD | 169 | `_D3DXVec3Project@24` | +0x38 |
+| 0x009FA5F4 | 173 | `_D3DXVec3ProjectArray@36` | +0x108 |
+| 0x009FA60B | 179 | `_D3DXVec3Unproject@24` | +0x3C |
+| 0x009FA64F | 185 | `_D3DXVec3UnprojectArray@36` | +0x10C |
+
 ## d3dxmath.obj scalar and four-float helpers
 
 Inline functions of `d3dx9math.inl` that d3dxmath.obj emitted out of line; no
