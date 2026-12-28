@@ -211,24 +211,11 @@ class AnimateWindowManager
 
 
 
-extern "C" void __identifier("?initObserverControls@ControlBar@@QAEXXZ")() throw(...);
-
-// The old ledger calls this observer-window setup body a destructor. Keep its
-// address identity until the separate 0x004A9CD0 observer claim is audited.
-class Rva004A9980
-{
-  public:
-    __forceinline void call()
-    {
-    	union { void (*symbol)(); void (Rva004A9980::*member)(); } call;
-    	call.symbol = &__identifier("?initObserverControls@ControlBar@@QAEXXZ");
-    	(this->*call.member)();
-    }
-};
 class ControlBar
 {
   public:
     virtual void init();
+    void initObserverControls();
     void setControlCommand(GameWindow *, const CommandButton *);
 
   protected:
@@ -467,7 +454,7 @@ void ControlBar::init()
             TheMappedImageCollection ? TheMappedImageCollection->findImageByName("SSChevron2L") : 0;
         m_rankHeroicIcon =
             TheMappedImageCollection ? TheMappedImageCollection->findImageByName("SSChevron3L") : 0;
-        ((Rva004A9980 *)this)->call();
+        initObserverControls();
         memcpy(field100, field1A0, sizeof(field100));
         field2EC = 1;
         updateContextCommand();
