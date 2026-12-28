@@ -114,19 +114,19 @@ private:
 	char m_body[0x28];
 };
 
-class Rva0074DE60RefCountClass
+class RefCountClass
 {
 public:
 	virtual void Delete_This(void);
 
 protected:
-	virtual ~Rva0074DE60RefCountClass(void) {}
+	virtual ~RefCountClass(void) {}
 
 private:
 	int NumRefs;
 };
 
-class Rva0074DE60WorldHeightMap : public Rva0074DE60RefCountClass
+class Rva0074DE60WorldHeightMap : public RefCountClass
 {
 public:
 	virtual ~Rva0074DE60WorldHeightMap(void);
