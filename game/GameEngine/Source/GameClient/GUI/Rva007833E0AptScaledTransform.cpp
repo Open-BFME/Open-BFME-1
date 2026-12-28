@@ -5,7 +5,6 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #include "dx8wrapper.h"
 #include <math.h>
-struct ResolutionAccess007833E0 : DX8Wrapper { using DX8Wrapper::Get_Device_Resolution; };
 // Retail copies the six floats then derives display scales from APT and DX8 dimensions.
 struct Rva007845D0Transform { float m[6]; };
 Rva007845D0Transform g_Rva00F0692CTransform;
@@ -60,7 +59,8 @@ void setScaledTransform007833E0(const Rva007845D0Transform *transform)
  int dimensions[5];
  bool windowed;
  Rva00892A00Query((void **)&dimensions[3], (void **)&dimensions[4]);
- ResolutionAccess007833E0::Get_Device_Resolution(dimensions[1],dimensions[2],dimensions[0],windowed);
+ // Retail calls WW3D's forwarder at 0x008FD200, not DX8Wrapper's body.
+ WW3D::Get_Device_Resolution(dimensions[1],dimensions[2],dimensions[0],windowed);
  // Keeping width separately preserves the retail load scheduling.
  int width = dimensions[1];
  if ((int)dimensions[3] != g_Va0130699C[0] ||

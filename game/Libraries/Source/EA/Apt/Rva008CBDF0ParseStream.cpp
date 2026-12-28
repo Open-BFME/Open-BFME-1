@@ -533,3 +533,11 @@ void __cdecl gen008CBDF0(void *incomingActionStream, void *base, int constantFil
 		g_rva01337810GcRoots->ReleaseValues();
 	}
 }
+
+// Retail 0x008CC560 (5 bytes): forwards to the relocator above by tail jump. The
+// movie fixups at 0x008A2130 and 0x008D32B0 call this one.
+// ?rva008CC560@@YAXPAX0H0@Z
+void __cdecl rva008CC560(void *incomingActionStream, void *base, int constantFile, void *currentConstantIndex)
+{
+	gen008CBDF0(incomingActionStream, base, constantFile, currentConstantIndex);
+}

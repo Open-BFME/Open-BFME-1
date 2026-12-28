@@ -168,3 +168,11 @@ void __cdecl rva00897360(bool skipItems)
 	shutdownChain2();
 	shutdownChain();
 }
+
+// Retail 0x00897470 (5 bytes): forwards to the cleanup above by tail jump.
+// Its one caller is the Apt tick at 0x00894660.
+// ?rva00897470@@YAX_N@Z
+void __cdecl rva00897470(bool skipItems)
+{
+	rva00897360(skipItems);
+}

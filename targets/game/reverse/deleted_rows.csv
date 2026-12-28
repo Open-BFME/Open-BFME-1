@@ -40379,3 +40379,5 @@ Gen_f265_b7a8aa_0036b490,0x0036B490,"gen-shim scaffold placeholder superseded by
 ?bfmeGoDPG@BfmeThingDPG@@QAE?AVUnicodeString@@XZ,0x00479B80,renamed GameWindow::winGetText; identity_evidence/005cb9f0-stream-text.md
 ?bfmeGetText1176@BfmeW1176@@QAEPAVBfmeS1176@@PAV2@@Z,0x005CAB10,renamed basic_stringbuf<char>::str; identity_evidence/005cb9f0-stream-text.md
 ?j_0001ca26@@YAXXZ,0x0001CA26,renamed ?j_0001ca26_rva005CB9F0@@YAXXZ; identity_evidence/005cb9f0-stream-text.md
+?j_00897470@@YAXXZ,0x00897470,"gen-thunk scaffold placeholder superseded by the real identity of these bytes: ?rva00897470@@YAX_N@Z, a gate-required claim from game/Libraries/Source/Apt/AptGCShutdown.cpp over the same 5-byte range. The game/gen_small/thunks_037.cpp scaffold reproduces those bytes but carries no identity."
+?j_008cc560@@YAXXZ,0x008CC560,"gen-thunk scaffold placeholder superseded by the real identity of these bytes: ?rva008CC560@@YAXPAX0H0@Z, a gate-required claim from game/Libraries/Source/EA/Apt/Rva008CBDF0ParseStream.cpp over the same 5-byte range. The game/gen_small/thunks_037.cpp scaffold reproduces those bytes but carries no identity."

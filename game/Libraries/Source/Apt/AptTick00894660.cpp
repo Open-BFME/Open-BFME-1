@@ -35,7 +35,7 @@ void Rva00894380();
 extern void d_00891fa0();
 extern "C" void __cdecl __identifier("?rva00896710@BfmeTracker4310@@QAEXXZ")();
 extern void d_008a30c0();
-extern "C" void __identifier("?rva00897360@@YAX_N@Z")() throw(...);
+extern "C" void __identifier("?rva00897470@@YAX_N@Z")() throw(...);
 class Gen_008C6BC0 { public: void bfmeReset(); };
 class Rva008A1940Queue { public: void flush(); };
 class BfmeSlotDispatcher1281 { public: void bfmeFlushSlots1289(); };
@@ -110,7 +110,7 @@ void bfmeRva00894660(unsigned elapsed)
     (((Rva008A30C0Call *)g_rva8CD130IdleHook)->*memberCall<IdleCall>(d_008a30c0))();
     if (g_rva0133780C)
     {
-        ((void (__cdecl *)(bool))__identifier("?rva00897360@@YAX_N@Z"))(false);
+        ((void (__cdecl *)(bool))__identifier("?rva00897470@@YAX_N@Z"))(false);
         g_rva0133780C = 0;
     }
 }

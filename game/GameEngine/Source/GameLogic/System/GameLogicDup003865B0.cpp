@@ -42,6 +42,9 @@ extern "C" StaticNameKey __identifier("?TheKey_multiplayerIsLocal@@3VStaticNameK
 // StringBase<char>::releaseBuffer (0x00887940) directly, never the
 // 0x0005EE90 jmp body the out-of-line declaration would bind to.
 inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
+// Likewise the wide text goes straight to StringBase<unsigned short>'s constructor
+// (0x00888DE0), not to the UnicodeString one at 0x00065410.
+inline UnicodeString::UnicodeString(const WideChar *s) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(s); }
 
 // The addSide call goes through the ILT thunk at 0x0001CA12 in retail
 // (body 0x0019A780), and that body is not the one the ledger currently

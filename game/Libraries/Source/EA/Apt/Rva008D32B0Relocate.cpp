@@ -85,11 +85,8 @@ __forceinline Rva008D32B0Value *rva008D32B0Integer(int value) {
 class Rva8D0D80String;
 class Rva8D0D80Value;
 class Rva8D0D80Table { public: void add(Rva8D0D80String *, Rva8D0D80Value *); };
-// Retail reaches FUN_00ccbdf0 through the 5-byte ILT thunk at 0x008CC560, so
-// the call target is ?j_008cc560@@YAXXZ; declare that name and call it with the
-// same four stack arguments.
-extern "C" void __identifier("?gen008CBDF0@@YAXPAX0H0@Z")() throw(...);
-typedef void (__cdecl *Rva008D32B0Thunk)(void *, void *, int, void *);
+// Retail calls the 5-byte forwarder at 0x008CC560, not its target 0x008CBDF0.
+void rva008CC560(void *, void *, int, void *);
 struct Rva008D32B0Command { int m_00; unsigned m_04, m_08; unsigned m_0c[10]; unsigned m_34, m_38, m_3c; };
 struct Rva008D32B0Row { int m_count; Rva008D32B0Command **m_commands; };
 struct Rva008D32B0Item { unsigned m_00, m_04; void *m_08; };
@@ -112,11 +109,11 @@ void Rva008D32B0::relocate(unsigned base, int arg2, void *arg3) {
             switch (m_rows[i].m_commands[j]->m_00) {
             case 1:
                 RVA_RELOCATE(m_rows[i].m_commands[j]->m_04);
-                ((Rva008D32B0Thunk)(void *)__identifier("?gen008CBDF0@@YAXPAX0H0@Z"))((void *)m_rows[i].m_commands[j]->m_04, (void *)base, arg2, arg3);
+                rva008CC560((void *)m_rows[i].m_commands[j]->m_04, (void *)base, arg2, arg3);
                 break;
             case 8:
                 RVA_RELOCATE(m_rows[i].m_commands[j]->m_08);
-                ((Rva008D32B0Thunk)(void *)__identifier("?gen008CBDF0@@YAXPAX0H0@Z"))((void *)m_rows[i].m_commands[j]->m_08, (void *)base, arg2, arg3);
+                rva008CC560((void *)m_rows[i].m_commands[j]->m_08, (void *)base, arg2, arg3);
                 break;
             case 3: {
                 RVA_RELOCATE(m_rows[i].m_commands[j]->m_34);
@@ -126,7 +123,7 @@ void Rva008D32B0::relocate(unsigned base, int arg2, void *arg3) {
                     RVA_RELOCATE(sub->m_items);
                     for (int k = 0; k < sub->m_count; ++k) {
                         RVA_RELOCATE(sub->m_items[k].m_08);
-                        ((Rva008D32B0Thunk)(void *)__identifier("?gen008CBDF0@@YAXPAX0H0@Z"))(sub->m_items[k].m_08, (void *)base, arg2, arg3);
+                        rva008CC560(sub->m_items[k].m_08, (void *)base, arg2, arg3);
                     }
                 }
                 break;
