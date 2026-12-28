@@ -76,3 +76,10 @@ template class _STL::basic_filebuf<wchar_t, _STL::char_traits<wchar_t> >;
 // former xsgetn caller is deferred to the verified provider.
 template wchar_t
 _STL::basic_streambuf<wchar_t, _STL::char_traits<wchar_t> >::sbumpc();
+
+// Explicit fpos<mbstate_t> accessors used by stdio_streambuf_base::seekpos
+// (0x00849B90) and basic_filebuf::seekpos (0x00841D40 / 0x008426F0):
+//   0x00849AE0 (3B): operator streamoff() const  (mov eax, [ecx]; ret)
+//   0x0084A6A0 (4B): state() const               (mov eax, [ecx+4]; ret)
+template _STL::fpos<mbstate_t>::operator _STL::streamoff() const;
+template mbstate_t _STL::fpos<mbstate_t>::state() const;
