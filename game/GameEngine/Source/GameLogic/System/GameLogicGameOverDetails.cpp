@@ -32,8 +32,9 @@ class PlayerList {
     Player *getNthPlayer(int);
 };
 extern PlayerList *ThePlayerList;
-// 0x012F0958: the player-template name scratch buffer filled by sprintf.
-extern char g_rva012F0958PlayerTemplateName[];
+// 0x012F0958: zero-filled .data (BSS) scratch buffer filled by sprintf.
+// Verified absent from data_rows.csv and dir32_addresses.csv (gap 0x012F0938..0x012F0A90).
+char g_rva012F0958PlayerTemplateName[256];
 
 // Twelve dwords per slot from +0x1B0; status 0 n/a, 1 graceful, 2 voted out.
 struct PlayerLeaveStatus {

@@ -16,6 +16,17 @@ namespace _STL {
 template <>
 void _Construct<pair<const Int, AsciiString>, pair<const Int, AsciiString> >(
 	pair<const Int, AsciiString> *, const pair<const Int, AsciiString> &);
+template <>
+_Rb_tree_node<pair<const Int, AsciiString> > *
+_Rb_tree<Int, pair<const Int, AsciiString>, _Select1st<pair<const Int, AsciiString> >,
+	less<Int>, allocator<pair<const Int, AsciiString> > >::_M_copy(
+	_Rb_tree_node<pair<const Int, AsciiString> > *,
+	_Rb_tree_node<pair<const Int, AsciiString> > *);
+template <>
+_Rb_tree_node<pair<const Int, AsciiString> > *
+_Rb_tree<Int, pair<const Int, AsciiString>, _Select1st<pair<const Int, AsciiString> >,
+	less<Int>, allocator<pair<const Int, AsciiString> > >::_M_create_node(
+	const pair<const Int, AsciiString> &);
 }
 
 void GameSpyInfo::loadSavedIgnoreList()
