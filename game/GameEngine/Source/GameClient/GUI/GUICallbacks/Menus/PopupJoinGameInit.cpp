@@ -52,7 +52,7 @@ public:
     static UnicodeString TheEmptyString;
     UnicodeString(const UnicodeString &other)
         : StringBase<unsigned short>(other) {}
-    ~UnicodeString() {}
+    ~UnicodeString();
 };
 
 class NameKeyGenerator
@@ -203,8 +203,8 @@ void GadgetStaticTextSetText(GameWindow *window, UnicodeString text);
 
 namespace PopupJoinGameState
 {
-    // ?parentPopupID@PopupJoinGameState@@3W4NameKeyType@@A: reference recorded ?parentPopupID@PopupJoinGameState@@3HA
-    extern int parentPopupID;
+    // Retail 0x012F3F44 (.data, zero-filled); registered via tools/add_data_match.py.
+    int parentPopupID = 0;
     extern NameKeyType textEntryGamePasswordID;
     extern NameKeyType buttonCancelID;
     extern GameWindow *parentPopup;

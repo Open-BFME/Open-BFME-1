@@ -26,7 +26,8 @@ extern "C" __declspec(dllimport) int __stdcall LookupPrivilegeValueA( unsigned l
 extern "C" __declspec(dllimport) int __stdcall AdjustTokenPrivileges( void *token, unsigned long disableAll, void *newState, unsigned long bufLen, void *prevState, unsigned long *retLen );
 extern "C" __declspec(dllimport) int __cdecl _snprintf( char *b, int n, const char *f, ... );
 
-__declspec(dllimport) void __stdcall bfmeClose1033( int h );
+// Retail IAT 0x01358CCC is kernel32 CloseHandle.
+extern "C" __declspec(dllimport) int __stdcall CloseHandle( void *h );
 
 int g_Va01336E80;
 
@@ -119,6 +120,6 @@ extern "C" void d_0088d240( void *exptr, bool fullMemory )
 
 	if ( adjusted )
 		AdjustTokenPrivileges( token, 0, &previous, 0, 0, 0 );
-	bfmeClose1033( (int)token );
-	bfmeClose1033( (int)file );
+	CloseHandle( token );
+	CloseHandle( file );
 }

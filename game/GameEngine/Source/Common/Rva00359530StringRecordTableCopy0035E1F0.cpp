@@ -57,6 +57,8 @@ void clearRva00359530Nodes(Rva00359530Record *record);
 class BfmeSecondY;
 void bfmeUnregisterY(BfmeSecondY *table);
 
+// ILT 0x0002DE52 (thunks_021.cpp): _Construct body for Rva0035B130Element (0x0035B130).
+extern void j_0002de52();
 namespace _STL
 {
 template<class Type> void _Construct(Type *dest, const Type &src);
@@ -75,7 +77,10 @@ struct Rva0035B130Element
     BfmeNodeY *m_nodes;
     Rva0035B130Element() : m_nodes(0) {}
 };
-template<> void _Construct<Rva0035B130Element>(Rva0035B130Element *dest, const Rva0035B130Element &src);
+template<> inline void _Construct<Rva0035B130Element>(Rva0035B130Element *dest, const Rva0035B130Element &src)
+{
+    ((void (__cdecl *)(Rva0035B130Element *, const Rva0035B130Element &))::j_0002de52)(dest, src);
+}
 template<> void vector<Rva0035B130Element>::_M_clear();
 // ??$__uninitialized_copy@URva0035B130Element@_STL@@@_STL@@YAPAURva0035B130Element@0@PAU10@00@Z absent-from-retail
 template<class Type> static __forceinline Type *__uninitialized_copy(Type *first, Type *last, Type *result)
