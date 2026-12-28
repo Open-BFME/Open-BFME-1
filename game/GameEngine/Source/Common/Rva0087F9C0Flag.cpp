@@ -48,11 +48,19 @@ struct BfmeShapeF9
 	char m_pad20[3];
 };
 
+class BfmeObjF9;
+
+// Matched in game/GameEngine/Source/Common/System/GeometryInfoCalcBoundingStuff.cpp (0x0087EE60).
+class GeometryInfo
+{
+	void calcBoundingStuff();
+	friend class BfmeObjF9;
+};
+
 class BfmeObjF9
 {
 public:
 	void setFlag(const BfmeStrF9 &name, char flag);
-	void afterWalk();
 
 	unsigned char m_pad[0x2C];
 	BfmeShapeF9 *m_start;
@@ -67,5 +75,5 @@ void BfmeObjF9::setFlag(const BfmeStrF9 &name, char flag)
 		if (s->m_1C == name)
 			s->m_20 = flag;
 	}
-	self->afterWalk();
+	((GeometryInfo *)self)->calcBoundingStuff();
 }

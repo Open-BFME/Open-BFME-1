@@ -36,7 +36,6 @@ class DX8Wrapper
 {
 public:
 	static void Set_DX8_Render_State(unsigned long state, unsigned value);
-	static __forceinline void Set_DX8_ZBias(int a0) { union { void (*raw)(); void (*call)(int); } u; u.raw = __identifier("?BaseHeightMapScorchSetZBias@@YAXH@Z"); u.call(a0); }
 	static void Clear(bool clear_color, bool clear_z, bool clear_stencil,
 		const Vector3 &color, float dest_alpha = 0.0f, float z = 1.0f,
 		unsigned stencil = 0);
@@ -180,6 +179,13 @@ private:
 	virtual void Post_Render_Processing(RenderInfoClass & rinfo) {}
 };
 
+static __forceinline void callBaseHeightMapScorchSetZBias(int a0)
+{
+	union { void (*raw)(); void (*call)(int); } u;
+	u.raw = __identifier("?BaseHeightMapScorchSetZBias@@YAXH@Z");
+	u.call(a0);
+}
+
 void SceneClass::Render(RenderInfoClass & rinfo)
 {
 	Pre_Render_Processing(rinfo);
@@ -192,20 +198,20 @@ void SceneClass::Render(RenderInfoClass & rinfo)
 	else {
 		bool old_enable = WW3D::Is_Texturing_Enabled();
 
-		DX8Wrapper::Set_DX8_ZBias(0);
+		callBaseHeightMapScorchSetZBias(0);
 		Customized_Render(rinfo);
 		switch (Get_Extra_Pass_Polygon_Mode()) {
 		case EXTRA_PASS_LINE:
 			WW3D::Enable_Texturing(false);
 			DX8Wrapper::Set_DX8_Render_State(8, 2);
-			DX8Wrapper::Set_DX8_ZBias(7);
+			callBaseHeightMapScorchSetZBias(7);
 			Customized_Render(rinfo);
 			break;
 		case EXTRA_PASS_CLEAR_LINE:
 			DX8Wrapper::Clear(true, false, false, Vector3(0.0f, 0.0f, 0.0f));
 			WW3D::Enable_Texturing(false);
 			DX8Wrapper::Set_DX8_Render_State(8, 2);
-			DX8Wrapper::Set_DX8_ZBias(7);
+			callBaseHeightMapScorchSetZBias(7);
 			Customized_Render(rinfo);
 			break;
 		}

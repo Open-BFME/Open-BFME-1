@@ -112,14 +112,18 @@ public:
 	virtual void bfmeSlot1082C_57(void);
 	virtual void bfmeSlot1082C_58(void);
 	virtual void bfmeSlot1082C_59(void);
-	void bfmeStop1082(void);
 };
 
 // Retail 0x012F1270 is EA's `Display *TheDisplay`, defined once in
 // game/GameEngine/Source/GameClient/Display.cpp. This TU only drives the
 // movie-playback path, so the reference carries the canonical spelling and the
 // observed vtable slice stays a TU-local view cast at each use.
-class Display;
+class Display
+{
+public:
+	// Matched in game/GameEngine/Source/GameClient/GUI/Shell/Shell_hide.cpp (0x0040EFF0).
+	void bfmeStopMovie(void);
+};
 extern Display *TheDisplay;
 
 static inline BfmeC1082 *bfmeConv1082TheDisplay() { return (BfmeC1082 *)TheDisplay; }
@@ -147,7 +151,7 @@ void BfmeQ1082::bfmeGo1082A(void)
 	}
 	((BfmeB1082 *)TheGameLogic)->m_bfme74 = 0;
 	bfmeConv1082TheDisplay()->bfmeSlot1082C_59();
-	bfmeConv1082TheDisplay()->bfmeStop1082();
+	TheDisplay->bfmeStopMovie();
 	m_bfme08 = 0;
 }
 

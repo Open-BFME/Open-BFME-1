@@ -16,6 +16,13 @@ public:
 	virtual GameMessage *appendMessage(int type);
 };
 
+// Matched in game/GameEngine/Source/GameLogic/ScriptEngine/BfmeInGameUISetInputEnabledThunk.cpp (0x0043B280).
+class BfmeInGameUI_setInputEnabled
+{
+public:
+	void setInputEnabled(Bool enabled);
+};
+
 class InGameUI
 {
 public:
@@ -36,8 +43,6 @@ public:
 	virtual void slot56(); virtual void slot57();
 	virtual void clearAttackMoveToMode();
 
-	void setInputEnabled(Bool enabled);
-
 private:
 	unsigned char m_fields[0x12B0 - 4];
 
@@ -45,10 +50,15 @@ public:
 	Bool m_waypointMode;
 };
 
-class Mouse
+// Matched in game/GameEngine/Source/Common/promoted__setVisibility_BfmeMouse_setVisibility_QAEX_N_Z_005A4BA0.cpp (0x005A4BA0).
+class BfmeMouse_setVisibility
 {
 public:
 	void setVisibility(Bool visible);
+};
+
+class Mouse
+{
 };
 
 class ControlBar
@@ -82,8 +92,8 @@ protected:
 
 void ScriptActions::doDisableInput()
 {
-	TheInGameUI->setInputEnabled(false);
-	TheMouse->setVisibility(false);
+	((BfmeInGameUI_setInputEnabled *)TheInGameUI)->setInputEnabled(false);
+	((BfmeMouse_setVisibility *)TheMouse)->setVisibility(false);
 	GameMessage *message = TheMessageStream->appendMessage(0x3EB);
 	message->appendBooleanArgument(true);
 	TheInGameUI->clearAttackMoveToMode();

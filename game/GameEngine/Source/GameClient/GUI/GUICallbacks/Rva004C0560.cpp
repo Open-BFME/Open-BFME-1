@@ -193,7 +193,9 @@ void HideSaveLoadMenu( void );
 // UnicodeString::TheEmptyString; the WWLib UnicodeString model has no static member.
 extern "C" const UnicodeString __identifier("?TheEmptyString@UnicodeString@@2V1@B");
 #define Rva01336E54EmptyUnicode __identifier("?TheEmptyString@UnicodeString@@2V1@B")
-void rva00569D80( void );
+// Retail calls ILT 0x000204B4 -> 0x00569D80 (dup_00569d80, object-symbol=bfmeGo947C in BfmeConv947.cpp);
+// j_000204b4 matches that ILT thunk (same pattern as j_000225ed below).
+extern void j_000204b4( void );
 extern void j_000225ed( void );
 
 WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
@@ -294,7 +296,7 @@ WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
             }
             else if( controlID == buttonOptions )
             {
-                rva00569D80();
+                j_000204b4();
             }
             else if( controlID == buttonIdleWorker )
             {

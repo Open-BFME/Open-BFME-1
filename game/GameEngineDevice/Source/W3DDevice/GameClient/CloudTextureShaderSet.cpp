@@ -4,10 +4,8 @@
 // Evidence: targets/game/reverse/identity_evidence/007c34e0-ordered-initialization.md
 
 #define Matrix4x4 Matrix4
-// Get_String and Free_String stay private; the string view below is a friend.
-#define private friend class BFMEValueName; private
+// Get_String and Free_String stay private; the anonymous-namespace helper calls their pins directly.
 #include "wwstring.h"
-#undef private
 #include "dx8wrapper.h"
 // The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
 struct DX8WrapperState : public DX8Wrapper
@@ -27,25 +25,41 @@ extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 #include "d3dx8math.h"
 extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
 
-class BFMETextureRelease { public:
- __forceinline void Release_Ref()
- {
- 	union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
- 	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
- 	(this->*call.member)();
- } };
+extern "C" void __identifier("?Free_String@StringClass@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?Get_String@StringClass@@AAEXH_N@Z")() throw(...);
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
+static __forceinline void releaseTextureRef(void *tex)
+{
+	union { void (*symbol)(); void (TextureBaseClass::*member)(); } call;
+	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+	(((TextureBaseClass *)tex)->*call.member)();
+}
+
+static __forceinline void callStringClassGetString(void *self, int initial_len, bool hint_temporary)
+{
+	union { void (*symbol)(); void (StringClass::*member)(int, bool); } call;
+	call.symbol = &__identifier("?Get_String@StringClass@@AAEXH_N@Z");
+	(((StringClass *)self)->*call.member)(initial_len, hint_temporary);
+}
+
+static __forceinline void callStringClassFreeString(void *self)
+{
+	union { void (*symbol)(); void (StringClass::*member)(); } call;
+	call.symbol = &__identifier("?Free_String@StringClass@@AAEXXZ");
+	(((StringClass *)self)->*call.member)();
+}
+
 class BfmeHandleCX
 {
-	BFMETextureRelease *m_bfmeThing;
+	void *m_bfmeThing;
 
 public:
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			releaseTextureRef(m_bfmeThing);
 	}
 	operator TextureBaseClass *&()
 	{
@@ -55,6 +69,7 @@ public:
 
 BfmeHandleCX __cdecl bfmeGet(int index);
 
+namespace {
 class BFMEValueName
 {
 	TCHAR *m_Buffer;
@@ -63,7 +78,7 @@ public:
 	BFMEValueName(int initial_len, bool hint_temporary, bool observed = false)
 		: m_Buffer(StringClassEmptyString)
 	{
-		((StringClass *)this)->Get_String(initial_len, hint_temporary);
+		callStringClassGetString(this, initial_len, hint_temporary);
 		if (observed) {
 			*(volatile TCHAR *)*(TCHAR *volatile *)&m_Buffer = g_bfmeCh1035;
 		} else {
@@ -75,9 +90,10 @@ public:
 
 	~BFMEValueName()
 	{
-		((StringClass *)this)->Free_String();
+		callStringClassFreeString(this);
 	}
 };
+}
 
 typedef HRESULT (__stdcall *BFMESetTextureFn)(IDirect3DDevice8 *, DWORD, IDirect3DBaseTexture8 *);
 typedef HRESULT (__stdcall *BFMESetTSSFn)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);

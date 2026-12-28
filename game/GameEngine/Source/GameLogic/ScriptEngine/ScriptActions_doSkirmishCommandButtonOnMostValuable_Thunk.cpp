@@ -190,7 +190,13 @@ struct BfmeWideResult {
  Object *next() { if(m_value->m_cur==m_value->m_entries.end()) return 0; return (m_value->m_cur++)->m_obj; }
 };
 enum IterOrderType {};
-class PartitionManager { public: BfmeWideResult iterate(const Coord3D*,float,IterOrderType,PartitionFilter*,bool); };
+// Matched in game/GameEngine/Source/Common/BfmeWideResultForward.cpp (0x009F2960).
+class BfmeWideForwardC
+{
+public:
+	BfmeWideResult bfmeForwardWideC(int a, int b, int c, int d, int e);
+};
+class PartitionManager {};
 
 extern ScriptEngine *TheScriptEngine;
 extern AI *TheAI;
@@ -253,8 +259,8 @@ void ScriptActions::doSkirmishCommandButtonOnMostValuable(
 
 
  if (commandButton->needsPosition()) {
-  BfmeWideResult result=ThePartitionManager->iterate(&pos,range,(IterOrderType)0,
-   PartitionFilterPlayerAffiliation(team->getControllingPlayer(),ALLOW_ENEMIES,true).link(&PartitionFilterSameMapStatus(srcObj)),false);
+  BfmeWideResult result=((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC((int)&pos,*(int *)&range,0,
+   (int)PartitionFilterPlayerAffiliation(team->getControllingPlayer(),ALLOW_ENEMIES,true).link(&PartitionFilterSameMapStatus(srcObj)),0);
   Object *target=result.first();
 
   while((srcObj=result.next())!=0) {
@@ -264,9 +270,9 @@ void ScriptActions::doSkirmishCommandButtonOnMostValuable(
   }
   if(target) theGroup->groupDoCommandButtonAtPosition(commandButton,target->getPosition(),CMD_FROM_SCRIPT);
  } else {
-  BfmeWideResult result=ThePartitionManager->iterate(&pos,range,(IterOrderType)0,
-   PartitionFilterPlayerAffiliation(team->getControllingPlayer(),ALLOW_ENEMIES,true).link(
-    PartitionFilterValidCommandButtonTarget(srcObj,commandButton,true,CMD_FROM_SCRIPT).link(&PartitionFilterSameMapStatus(srcObj))),false);
+  BfmeWideResult result=((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC((int)&pos,*(int *)&range,0,
+   (int)PartitionFilterPlayerAffiliation(team->getControllingPlayer(),ALLOW_ENEMIES,true).link(
+    PartitionFilterValidCommandButtonTarget(srcObj,commandButton,true,CMD_FROM_SCRIPT).link(&PartitionFilterSameMapStatus(srcObj))),0);
   Object *target=result.first();
 
   while((srcObj=result.next())!=0) {

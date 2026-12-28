@@ -148,26 +148,8 @@ public:
 	void setLossStreak(AsciiString side, Int val);
 	Int getWorstLossStreak(AsciiString side) const;
 	void setWorstLossStreak(AsciiString side, Int val);
-	__forceinline Int getOverallWinStreak() const
-	{
-		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
-		call.symbol = &__identifier("?Rva0009CEA0@Gen000A9490Owner@@QAEXXZ");
-		return (this->*call.member)();
-	}
 	void setOverallWinStreak(Int val);
-	__forceinline Int getOverallBestWinStreak() const
-	{
-		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
-		call.symbol = &__identifier("?Rva0009CF00@Gen000A9490Owner@@QAEXXZ");
-		return (this->*call.member)();
-	}
 	void setOverallBestWinStreak(Int val);
-	__forceinline Int getOverallLossStreak() const
-	{
-		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
-		call.symbol = &__identifier("?Rva0009CF60@Gen000A9490Owner@@QAEXXZ");
-		return (this->*call.member)();
-	}
 	void setOverallLossStreak(Int val);
 	Int getOverallWorstLossStreak() const;
 	void setOverallWorstLossStreak(Int val);
@@ -214,6 +196,25 @@ static Bool isSlotLocalAlly(GameInfo *game, const GameSlot *slot)
 		return FALSE;
 
 	return slot->getTeamNumber() == localSlot->getTeamNumber();
+}
+
+static __forceinline Int getOverallWinStreakFor(const SkirmishBattleHonors &stats)
+{
+	union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
+	call.symbol = &__identifier("?Rva0009CEA0@Gen000A9490Owner@@QAEXXZ");
+	return (stats.*call.member)();
+}
+static __forceinline Int getOverallBestWinStreakFor(const SkirmishBattleHonors &stats)
+{
+	union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
+	call.symbol = &__identifier("?Rva0009CF00@Gen000A9490Owner@@QAEXXZ");
+	return (stats.*call.member)();
+}
+static __forceinline Int getOverallLossStreakFor(const SkirmishBattleHonors &stats)
+{
+	union { void (*symbol)(); Int (SkirmishBattleHonors::*member)() const; } call;
+	call.symbol = &__identifier("?Rva0009CF60@Gen000A9490Owner@@QAEXXZ");
+	return (stats.*call.member)();
 }
 
 void _bfme_updateSkirmishBattleHonors(Player *player)
@@ -274,8 +275,8 @@ void _bfme_updateSkirmishBattleHonors(Player *player)
 		stats.setWins(side, stats.getWins(side) + 1);
 		stats.setWinStreak(side, stats.getWinStreak(side) + 1);
 		stats.setBestWinStreak(side, max(stats.getBestWinStreak(side), stats.getWinStreak(side)));
-		stats.setOverallWinStreak(stats.getOverallWinStreak() + 1);
-		stats.setOverallBestWinStreak(max(stats.getOverallBestWinStreak(), stats.getOverallWinStreak()));
+		stats.setOverallWinStreak(getOverallWinStreakFor(stats) + 1);
+		stats.setOverallBestWinStreak(max(getOverallBestWinStreakFor(stats), getOverallWinStreakFor(stats)));
 		stats.setLossStreak(side, 0);
 		stats.setOverallLossStreak(0);
 		bfmeRva000A3820(stats);
@@ -285,8 +286,8 @@ void _bfme_updateSkirmishBattleHonors(Player *player)
 		stats.setLosses(side, stats.getLosses(side) + 1);
 		stats.setLossStreak(side, stats.getLossStreak(side) + 1);
 		stats.setWorstLossStreak(side, max(stats.getWorstLossStreak(side), stats.getLossStreak(side)));
-		stats.setOverallLossStreak(stats.getOverallLossStreak() + 1);
-		stats.setOverallWorstLossStreak(max(stats.getOverallWorstLossStreak(), stats.getOverallLossStreak()));
+		stats.setOverallLossStreak(getOverallLossStreakFor(stats) + 1);
+		stats.setOverallWorstLossStreak(max(stats.getOverallWorstLossStreak(), getOverallLossStreakFor(stats)));
 		stats.setWinStreak(side, 0);
 		stats.setOverallWinStreak(0);
 	}
