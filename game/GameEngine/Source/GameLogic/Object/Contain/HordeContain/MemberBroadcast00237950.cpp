@@ -15,7 +15,7 @@
 class Player;
 #include "GameLogic/Object/object.h"
 extern void j_00020824();
-extern void d_000376cd();
+extern void j_000376cd();
 struct PlayerList00237950 {char at000[12]; Player *m_local;};
 struct GlobalData00237950 {char at000[0xa76]; bool atA76;};
 class PlayerList;
@@ -43,7 +43,7 @@ public:
 class Rva004141C0 {};
 static __forceinline void broadcast00237950(void *drawable) {
  typedef void (Rva004141C0::*Fn)();
- union { void (*fn)(); Fn call; } u = { d_000376cd };
+ union { void (*fn)(); Fn call; } u = { j_000376cd };
  ((Rva004141C0*)drawable->*u.call)();
 }
 void MemberBroadcast00237950::run() {

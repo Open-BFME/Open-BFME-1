@@ -233,7 +233,7 @@ extern void j_000307e7();
 extern void j_0002191d();
 extern void j_00032e61();
 extern void j_00013435();
-extern void d_000376cd();
+extern void j_000376cd();
 
 void HordeContain::onRemoving(Object *member)
 {
@@ -336,6 +336,6 @@ afterFormation:
 		}
 	}
 	typedef void (Rva004141C0::*Broadcast)(void);
-	union { void (*fn)(); Broadcast call; } broadcast = { d_000376cd };
+	union { void (*fn)(); Broadcast call; } broadcast = { j_000376cd };
 	(((Rva004141C0 *)drawable)->*broadcast.call)();
 }

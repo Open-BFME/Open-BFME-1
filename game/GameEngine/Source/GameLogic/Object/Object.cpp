@@ -4050,14 +4050,14 @@ struct BfmeObjectVisionFields
 // BFME scales the stored vision range by a bonus it queries from a per-object
 // source. Neither the source getter nor the query is declared by the reference
 // Object.h, so both are spelled as views onto the retail entry points.
-extern "C" void __identifier("?d_000282d6@@YAXXZ")() throw(...);
+extern "C" void __identifier("?j_000282d6@@YAXXZ")() throw(...);
 class BfmeVisionBonusSource
 {
 public:
 	__forceinline Bool rva00369460(Int which, Real *out)
 	{
 		union { void (*symbol)(); Bool (BfmeVisionBonusSource::*member)(Int, Real *); } call;
-		call.symbol = &__identifier("?d_000282d6@@YAXXZ");
+		call.symbol = &__identifier("?j_000282d6@@YAXXZ");
 		return (this->*call.member)(which, out);
 	}
 };
