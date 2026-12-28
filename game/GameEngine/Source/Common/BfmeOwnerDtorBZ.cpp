@@ -8,13 +8,14 @@
 
 #include "Common/INI.h"
 #include "GameNetwork/GameInfo.h"
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 
 extern "C" void *bfmeVftableBZ[];
 
 class StringBaseNarrowBZ
 {
 protected:
-	~StringBaseNarrowBZ(void);
+	__forceinline ~StringBaseNarrowBZ() { union { void (*raw)(); void (StringBaseNarrowBZ::*call)(); } u; u.raw = __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ"); (this->*u.call)(); }
 
 	char *m_bfmeNarrowBZ;
 };

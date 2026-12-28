@@ -1,6 +1,6 @@
 // cl: /O2
 
-extern void j_00023b14(void);
+extern "C" void __identifier("?setCellCliffFlagFromHeights@Rva00749EA0HeightGrid@@QAEXHH@Z")() throw(...);
 
 class BfmeGridWM
 {
@@ -24,7 +24,7 @@ void BfmeGridWM::walk()
 			{
 				void (*function)(void);
 				BfmeGridWMCellCall method;
-			} cell = { j_00023b14 };
+			} cell = { __identifier("?setCellCliffFlagFromHeights@Rva00749EA0HeightGrid@@QAEXHH@Z") };
 			(this->*cell.method)(x, y);
 		}
 }

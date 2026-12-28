@@ -28,6 +28,7 @@
 // defining class, taken from the real Common/INI.h.
 
 #include "Common/INI.h"
+extern "C" void __identifier("?buildFieldParse@W3DModelDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z")() throw(...);
 
 class WideFieldParse
 {
@@ -56,7 +57,7 @@ public:
 class Gen00022584
 {
 public:
-	static void buildFieldParse( WideMulti &p );
+	static __forceinline void buildFieldParse(WideMulti & a0) { union { void (*raw)(); void (*call)(WideMulti &); } u; u.raw = __identifier("?buildFieldParse@W3DModelDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z"); u.call(a0); }
 };
 
 extern "C" const FieldParse __identifier("?s_objectFieldParseTable@ThingTemplate@@0QBUFieldParse@@B")[];

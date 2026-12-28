@@ -20,7 +20,7 @@ class SpecialPowerModuleInterface;
 extern void j_0004b466();
 extern void j_0002cdc7();
 extern void j_000120ad();
-extern void j_0004067e();
+extern "C" void __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")() throw(...);
 extern void j_00040a3e();
 
 struct Coord3D
@@ -369,7 +369,7 @@ Bool SpecialAbilityUpdate::continuePreparation()
 					saturate.raw = j_000120ad;
 					(targetDraw->*saturate.member)(myHouseColor, saturation);
 					union { void (*raw)(void); FlashCall member; } flash;
-					flash.raw = j_0004067e;
+					flash.raw = __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z");
 					(targetDraw->*flash.member)(&myHouseColor);
 					AudioEventRTS defectorTimerSound =
 						((ClientSubsystem *)TheAudio)->getMiscAudio()->m_defectorTimerTickSound;

@@ -92,7 +92,8 @@ Boolean008A58C0 *aptCallStrings008A58C0(KeyValuePairs00898D80 *, int);
 Boolean008A58C0 *aptReplacePairs008A5BF0(Owner008A5BF0 *, int);
 AptValue *aptCallbackFloat008A60A0();
 AptValue *aptCallbackFloat008A60D0();
-void d_008a6100();
+extern "C" void __identifier("?aptCallbackString008A6100@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")() throw(...);
+#define d_008a6100 __identifier("?aptCallbackString008A6100@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")
 
 struct StringBlock008A73E0 { unsigned short refs, length; };
 struct String008A73E0 { StringBlock008A73E0 *data; };

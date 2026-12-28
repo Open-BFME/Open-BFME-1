@@ -1,3 +1,4 @@
+extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /O2
 //
 // Retail 0x002E7530, 225 bytes.  A __thiscall member with three arguments that
@@ -41,7 +42,7 @@ private:
 class BfmeDelayedLuaEvent
 {
 public:
-	BfmeDelayedLuaEvent(void);				// ILT 0x0003A1C5
+	__forceinline BfmeDelayedLuaEvent() { union { void (*raw)(); void (BfmeDelayedLuaEvent::*call)(); } u; u.raw = __identifier("??0Rva000ED460@@QAE@XZ"); (this->*u.call)(); }				// ILT 0x0003A1C5
 	~BfmeDelayedLuaEvent(void);				// ILT 0x00041362
 
 private:

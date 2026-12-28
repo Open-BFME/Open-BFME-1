@@ -1,9 +1,10 @@
+extern "C" void __identifier("??0Rva006910F0Handle@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 
 class BfmeBinkPlayerMember
 {
 public:
-	BfmeBinkPlayerMember();
+	__forceinline BfmeBinkPlayerMember() { union { void (*raw)(); void (BfmeBinkPlayerMember::*call)(); } u; u.raw = __identifier("??0Rva006910F0Handle@@QAE@XZ"); (this->*u.call)(); }
 	~BfmeBinkPlayerMember();
 
 private:

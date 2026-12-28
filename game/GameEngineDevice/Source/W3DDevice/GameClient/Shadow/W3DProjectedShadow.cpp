@@ -1248,7 +1248,7 @@ struct BFMEShadowTypeInfo
 	Bool force;
 };
 
-extern void j_000193bc();
+extern "C" void __identifier("?rva007B3E70@W3DProjectedShadowManager@@QAEPAVBfmeThingSE@@PAVW3DShadowTexture@@PAVRefCountClass@@H_NMMMMMPAPAV2@2PAVDrawable@@2@Z")() throw(...);
 
 class BFMEShadowManagerLayout
 {
@@ -1280,7 +1280,7 @@ Shadow *W3DProjectedShadowManager::addDecal(Shadow::ShadowTypeInfo *shadowInfo)
 		void (*raw)();
 		W3DProjectedShadow *(BFMEShadowManagerLayout::*member)(W3DShadowTexture *, RenderObjClass *, ShadowType, Bool, Real, Real, Int, Real, Real, W3DProjectedShadow **, Bool, Drawable *, Bool);
 	} route;
-	route.raw = j_000193bc;
+	route.raw = __identifier("?rva007B3E70@W3DProjectedShadowManager@@QAEPAVBfmeThingSE@@PAVW3DShadowTexture@@PAVRefCountClass@@H_NMMMMMPAPAV2@2PAVDrawable@@2@Z");
 
 	if (info == NULL)
 		return NULL;
@@ -1465,7 +1465,7 @@ W3DProjectedShadow* W3DProjectedShadowManager::addShadow(RenderObjClass *robj, S
 		void (*raw)();
 		W3DProjectedShadow *(BFMEShadowManagerLayout::*member)(W3DShadowTexture *, RenderObjClass *, ShadowType, Bool, Real, Real, Int, Real, Real, W3DProjectedShadow **, Bool, Drawable *, Bool);
 	} route;
-	route.raw = j_000193bc;
+	route.raw = __identifier("?rva007B3E70@W3DProjectedShadowManager@@QAEPAVBfmeThingSE@@PAVW3DShadowTexture@@PAVRefCountClass@@H_NMMMMMPAPAV2@2PAVDrawable@@2@Z");
 
 	if (info == NULL)
 		return NULL;

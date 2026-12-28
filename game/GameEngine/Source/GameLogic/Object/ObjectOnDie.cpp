@@ -5,6 +5,7 @@
 #include <bitset>
 #include "../../Common/Thing/GameLogicObjectLookup.h"
 #include "../../../Include/Common/Enums/RadarEventType.h"
+extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 
 // Object::onDie, retail 0x001CEFC0 (1493 bytes).  Identity: retail ILT
 // 0x0003369F jumps here and ilt_oracle CONFIRMS ?onDie@Object@@QAEXPAVDamageInfo@@@Z
@@ -480,7 +481,7 @@ public:
 class BfmeDelayedLuaEvent
 {
 public:
-	BfmeDelayedLuaEvent();
+	__forceinline BfmeDelayedLuaEvent() { union { void (*raw)(); void (BfmeDelayedLuaEvent::*call)(); } u; u.raw = __identifier("??0Rva000ED460@@QAE@XZ"); (this->*u.call)(); }
 	~BfmeDelayedLuaEvent();
 	char m_body[0x18];
 };

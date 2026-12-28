@@ -37,7 +37,7 @@ public:
 };
 
 // ILT 0x0004067E reaches the matched selection flash at 0x0041A2E0.
-extern void j_0004067e();
+extern "C" void __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z")() throw(...);
 struct RGBColor;
 class Rva0041A2E0
 {
@@ -120,7 +120,7 @@ int __stdcall rva005A9BD0(Rva005A9BD0Holder *holder1, Rva005A9BD0Holder *holder2
 				void (*thunk)();
 				void (Rva0041A2E0::*member)(const RGBColor *);
 			} call;
-			call.thunk = j_0004067e;
+			call.thunk = __identifier("?flash@Rva0041A2E0@@QAEXPBURGBColor@@@Z");
 			(((Rva0041A2E0 *)target)->*call.member)(0);
 		}
 	}

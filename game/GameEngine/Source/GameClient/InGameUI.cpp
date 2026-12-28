@@ -55,6 +55,7 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include <list>
+extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
 class Object;
 namespace _STL {
 // Object lists retain native 12-byte nodes; the other list payloads still need the tail.
@@ -998,7 +999,7 @@ class BfmeUnicodeArgBase
 {
 	friend class BfmeUnicodeStringArg;
 private:
-	BfmeUnicodeArgBase( const BfmeUnicodeArgBase &other );	///< retail StringBase<G> copy ctor 0x00888400
+	__forceinline BfmeUnicodeArgBase(const BfmeUnicodeArgBase & a0) { union { void (*raw)(); void (BfmeUnicodeArgBase::*call)(const BfmeUnicodeArgBase &); } u; u.raw = __identifier("??0?$StringBase@G@@AAE@ABV0@@Z"); (this->*u.call)(a0); }	///< retail StringBase<G> copy ctor 0x00888400
 	~BfmeUnicodeArgBase();
 };
 

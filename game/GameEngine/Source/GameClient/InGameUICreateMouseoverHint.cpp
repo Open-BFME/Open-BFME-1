@@ -53,6 +53,7 @@
 // reaches it transitively, and its own #define would otherwise land after
 // ours and silently restore ZH's ::operator delete routing.
 #include "Common/GameMemory.h"
+extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
 #pragma push_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
 extern "C" void free(void *);
@@ -185,7 +186,7 @@ class BfmeUnicodeArgBase
 {
 	friend class BfmeUnicodeStringArg;
 private:
-	BfmeUnicodeArgBase( const BfmeUnicodeArgBase &other );	///< retail StringBase<G> copy ctor 0x00888400
+	__forceinline BfmeUnicodeArgBase(const BfmeUnicodeArgBase & a0) { union { void (*raw)(); void (BfmeUnicodeArgBase::*call)(const BfmeUnicodeArgBase &); } u; u.raw = __identifier("??0?$StringBase@G@@AAE@ABV0@@Z"); (this->*u.call)(a0); }	///< retail StringBase<G> copy ctor 0x00888400
 	~BfmeUnicodeArgBase();
 };
 

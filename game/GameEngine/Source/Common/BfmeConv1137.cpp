@@ -51,15 +51,15 @@ BfmeA1137::BfmeA1137(void)
 extern "C" char __identifier("??_7BfmeB1137@@6B@")[];
 #define g_bfmeV1137B __identifier("??_7BfmeB1137@@6B@")
 
-class BfmeBase1137B
+class MaterialPassClass
 {
 public:
-	BfmeBase1137B(void) throw();
+	MaterialPassClass(void) throw();
 	char *volatile m_bfme00;
 	int m_bfme04;
 };
 
-class BfmeB1137 : public BfmeBase1137B
+class BfmeB1137 : public MaterialPassClass
 {
 public:
 	BfmeB1137(void);

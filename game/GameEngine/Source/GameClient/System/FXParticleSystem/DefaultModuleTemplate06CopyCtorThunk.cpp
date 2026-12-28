@@ -1,3 +1,4 @@
+extern "C" void __identifier("??0?$CategoryModuleTemplate@$06@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
 // Open-BFME5: DefaultModuleTemplate (ledger $06 / N=7) copy ctor
@@ -9,7 +10,7 @@ namespace FXParticleSystem
 class DefaultModuleTemplate7CopyCtorShim
 {
 public:
-	void construct_from(const void *src);
+	__forceinline void construct_from(const void * a0) { union { void (*raw)(); void (DefaultModuleTemplate7CopyCtorShim::*call)(const void *); } u; u.raw = __identifier("??0?$CategoryModuleTemplate@$06@FXParticleSystem@@QAE@ABV01@@Z"); (this->*u.call)(a0); }
 };
 
 extern "C" char DefaultModuleTemplate6_vtbl0;

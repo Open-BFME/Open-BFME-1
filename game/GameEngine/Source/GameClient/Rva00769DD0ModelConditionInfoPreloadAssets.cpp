@@ -6,6 +6,7 @@
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <set>
 #include <string.h>
+extern "C" void __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z")() throw(...);
 
 template <typename T>
 class StringBase
@@ -91,7 +92,7 @@ public:
 class Gen_002DDCC0Target
 {
 public:
-	void bfmeForward(void *one, void *two);
+	__forceinline void bfmeForward(void * a0, void * a1) { union { void (*raw)(); void (Gen_002DDCC0Target::*call)(void *, void *); } u; u.raw = __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z"); (this->*u.call)(a0, a1); }
 };
 
 enum Rva00769DD0Mode

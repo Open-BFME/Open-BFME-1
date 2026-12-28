@@ -46,7 +46,7 @@ public:
 // address-identified thunk ?j_0003b5d9@@YAXXZ (matched row in
 // game/gen_small/gthunks_066.cpp). No retail body carries a free-function
 // W3DLightDraw field-parse alias, so nothing may be declared under that name here.
-void j_0003b5d9();	// ILT 0x0043B5D9, the matched ?j_0003b5d9@@YAXXZ row
+extern "C" void __identifier("?Rva00758840@@YAXPAVGen00850920@@@Z")() throw(...);	// ILT 0x0043B5D9, the matched ?j_0003b5d9@@YAXXZ row
 
 class W3DLightDraw
 {
@@ -60,6 +60,6 @@ ModuleData *W3DLightDraw::friend_newModuleData(INI *ini)
 	W3DLightDrawModuleData *data = new W3DLightDrawModuleData;
 	if (ini)
 		ini->initFromINIMultiProc(data,
-			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(j_0003b5d9));
+			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(__identifier("?Rva00758840@@YAXPAVGen00850920@@@Z")));
 	return (ModuleData *)data;
 }

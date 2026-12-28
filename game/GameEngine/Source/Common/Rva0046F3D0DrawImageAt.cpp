@@ -96,7 +96,7 @@ inline void drawImage(Display *display, const Image *image, Real x0,
 // (?j_00008fee@@YAXXZ, game/gen_small/thunks_003.cpp, tail-jumping to the
 // still-dumped body at 0x0046C7D0); the member below stays declaration-only
 // and supplies the call's type.
-void j_00008fee();
+extern "C" void __identifier("?bfmeLookup46C7D0@Rva00579160Manager@@QBEPAXPBD@Z")() throw(...);
 
 struct Rva00579160Manager
 {
@@ -172,7 +172,7 @@ void Rva0046F3D0DrawImageAt(const Coord2D *pos, const Coord2D *size,
 	{
 		Rva00579160Manager *manager = (Rva00579160Manager *)g_rva012F19E8WindowManager;
 		union { void (*raw)(); void *(Rva00579160Manager::*m)(Int); } call;
-		call.raw = j_00008fee;
+		call.raw = __identifier("?bfmeLookup46C7D0@Rva00579160Manager@@QBEPAXPBD@Z");
 		image = (const Image *)((manager->*call.m)(imageKey));
 	}
 	if (!image)

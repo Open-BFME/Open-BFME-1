@@ -26,6 +26,8 @@
 // vs. body-assigned members).
 
 #include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00396AC0@@YAXXZ")() throw(...);
+extern "C" void __identifier("??0Rva00396AD0@@QAE@XZ")() throw(...);
 
 extern "C" void __identifier("??_GRva0042E2D0Deleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z")() throw(...);
@@ -35,8 +37,8 @@ extern "C" void __identifier("?bfmeSlot@Gen_005B53B0@@QAEPAXXZ")() throw(...);
 class BfmeElemVVD
 {
 public:
-	BfmeElemVVD();
-	~BfmeElemVVD();
+	__forceinline BfmeElemVVD() { union { void (*raw)(); void (BfmeElemVVD::*call)(); } u; u.raw = __identifier("??0Rva00396AD0@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~BfmeElemVVD() { union { void (*raw)(); void (BfmeElemVVD::*call)(); } u; u.raw = __identifier("?Rva00396AC0@@YAXXZ"); (this->*u.call)(); }
 	char m_bfmePad00[0x20];
 };
 

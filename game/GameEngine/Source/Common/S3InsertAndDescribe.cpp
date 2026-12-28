@@ -1,3 +1,5 @@
+extern "C" void __identifier("??0Rva008F92F0Table@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // cl: /GX
 
 // Eight more bodies in two shapes.
@@ -341,8 +343,8 @@ public:
 class ShroudManagerImpl008FBA40Element
 {
 public:
-	ShroudManagerImpl008FBA40Element();
-	~ShroudManagerImpl008FBA40Element();
+	__forceinline ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("??0Rva008F92F0Table@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("?Rva008F9330Empty@@YAXXZ"); (this->*u.call)(); }
 
 	char m_bfmeHead[4];					// +0x00
 	char m_bfmePayload[0x60];				// +0x04

@@ -1,3 +1,5 @@
+extern "C" void __identifier("??0?$CategoryModuleTemplateBase@$06@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??0WindModuleInfo@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
 // Open-BFME5: CategoryModuleTemplate (N=7 / $06) copy ctor
@@ -9,13 +11,13 @@ namespace FXParticleSystem
 class CategoryModuleTemplate06BaseCopyShim
 {
 public:
-	void construct_from(const void *src);
+	__forceinline void construct_from(const void * a0) { union { void (*raw)(); void (CategoryModuleTemplate06BaseCopyShim::*call)(const void *); } u; u.raw = __identifier("??0?$CategoryModuleTemplateBase@$06@FXParticleSystem@@QAE@ABV01@@Z"); (this->*u.call)(a0); }
 };
 
 class CategoryModuleTemplate06SubCopyShim
 {
 public:
-	void construct_from(const void *src_sub_or_null);
+	__forceinline void construct_from(const void * a0) { union { void (*raw)(); void (CategoryModuleTemplate06SubCopyShim::*call)(const void *); } u; u.raw = __identifier("??0WindModuleInfo@FXParticleSystem@@QAE@ABV01@@Z"); (this->*u.call)(a0); }
 	virtual void dummy();
 };
 

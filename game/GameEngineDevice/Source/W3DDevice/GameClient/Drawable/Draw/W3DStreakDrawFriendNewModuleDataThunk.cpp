@@ -46,7 +46,7 @@ public:
 // address-identified thunk ?j_0001dab6@@YAXXZ (matched row in
 // game/gen_small/gthunks_032.cpp). No retail body carries a free-function
 // W3DStreakDraw field-parse alias, so nothing may be declared under that name here.
-void j_0001dab6();	// ILT 0x0041DAB6, the matched ?j_0001dab6@@YAXXZ row
+extern "C" void __identifier("?Rva0077D4F0@@YAXPAVGen00850920@@@Z")() throw(...);	// ILT 0x0041DAB6, the matched ?j_0001dab6@@YAXXZ row
 
 class W3DStreakDraw
 {
@@ -60,6 +60,6 @@ ModuleData *W3DStreakDraw::friend_newModuleData(INI *ini)
 	W3DStreakDrawModuleData *data = new W3DStreakDrawModuleData;
 	if (ini)
 		ini->initFromINIMultiProc(data,
-			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(j_0001dab6));
+			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(__identifier("?Rva0077D4F0@@YAXPAVGen00850920@@@Z")));
 	return (ModuleData *)data;
 }

@@ -5,7 +5,7 @@
 
 // ??1?$DefaultModule@$05@FXParticleSystem@@UAE@XZ is pinned at 0x000278B8, the ILT row ?j_000278b8@@YAXXZ; nothing defines the name, so bind
 // it to that row (the address retail calls) instead of adding a second voice.
-#pragma comment(linker, "/alternatename:??1?$DefaultModule@$05@FXParticleSystem@@UAE@XZ=?j_000278b8@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1?$DefaultModule@$05@FXParticleSystem@@UAE@XZ=??1Rva005E5AB0@@UAE@XZ")
 namespace FXParticleSystem
 {
 template<int Category> class DefaultModule

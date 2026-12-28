@@ -163,7 +163,8 @@ void u1Call_005C7110(void *stream, void *flags, void *name, void **value);
 
 // The category-7 header writer at 0x005FF160 and the shared INI tail at
 // 0x005EE1D0; both are reached through their retail addresses and called cdecl.
-void b_005ff160();
+extern "C" void __identifier("?Rva005FF160WriteWindHeader@@YAXPBXPAVFile@@PAI@Z")() throw(...);
+#define b_005ff160 __identifier("?Rva005FF160WriteWindHeader@@YAXPBXPAVFile@@PAI@Z")
 void Rva005EE1D0Finish(File *file, unsigned int *indent);
 
 extern const float g_rva01075350;

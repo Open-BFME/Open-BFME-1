@@ -30,7 +30,7 @@ extern const float g_rva0107533C;
 // the writer as their first argument.
 extern "C" void __cdecl __identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z")() throw(...);
 extern "C" void __cdecl __identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z")() throw(...);
-extern void j_0002ce5d();
+extern "C" void __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@J@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@J@Z")() throw(...);
 extern "C" void __cdecl __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")() throw(...);
 
 typedef const char *(StreamWriter::*AppendCall)(const char *);
@@ -71,7 +71,7 @@ StreamWriter *bfmeWriteYS(StreamWriter *w, Vector3 *v)
 	union { void *asVoid; FormatIntCall asFunction; } formatIntCast;
 	appendCast.asVoid = (void *)__identifier("?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z");
 	separateCast.asVoid = (void *)__identifier("?_M_put_char@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXD@Z");
-	formatIntCast.asVoid = (void *)j_0002ce5d;
+	formatIntCast.asVoid = (void *)__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@J@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@J@Z");
 
 	(w->*appendCast.asMember)("R:");
 

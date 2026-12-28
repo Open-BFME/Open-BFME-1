@@ -116,10 +116,10 @@ extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
-	BFME_TABLE_SLOT( t0, T4B005EA0D0, "?handle@Rva005E7A60@@W7AEXXZ" ) \
-	BFME_TABLE_SLOT( t1, T4B005EA0D0, "?Rva005E79C0Noop@@YAXXZ" ) \
-	BFME_TABLE_SLOT( t2, T4B005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" ) \
-	BFME_TABLE_SLOT( t3, T4B005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( t0, Rva005EA0D0, "?handle@Rva005E7A60@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, Rva005EA0D0, "?Rva005E79C0Noop@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, Rva005EA0D0, "?m@Gen_005e79d0@@QAEIXZ" ) \
+	BFME_TABLE_SLOT( t3, Rva005EA0D0, "?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005EA1F0_SLOTS \
 	BFME_TABLE_SLOT( m0, T4P0_Rva005E9F40, "??_GGen_dtor_005e5560@@UAEPAXI@Z" ) \
@@ -196,10 +196,10 @@ T4_SECOND_BASE_1DWORD( 005E9800 )
 T4_SECOND_BASE_1DWORD( 005E9C70 )
 
 // Thirteen dwords after the vptr; copy constructor at 0x005EA0D0.
-class T4B005EA0D0
+class Rva005EA0D0
 {
 public:
-	T4B005EA0D0( const T4B005EA0D0 &other );
+	Rva005EA0D0( const Rva005EA0D0 &other );
 	BFME_TABLE_BASE
 	virtual void t0() = 0;
 	virtual void t1() = 0;
@@ -273,7 +273,7 @@ protected:
 T4_TWO_BASE_FORWARD( 005E97B0, Rva005E9860, T4B005E9800 )
 T4_TWO_BASE_FORWARD( 005E99D0, Rva005E9AB0, Gen_005e9a20 )
 T4_TWO_BASE_FORWARD( 005E9C20, Rva005E9CD0, T4B005E9C70 )
-T4_TWO_BASE_FORWARD( 005EA080, Rva005E9AB0, T4B005EA0D0 )
+T4_TWO_BASE_FORWARD( 005EA080, Rva005E9AB0, Rva005EA0D0 )
 T4_TWO_BASE_FORWARD( 005EA1F0, Rva005E9F00, T4B005EA240 )
 
 class Rva005E9E40 : public Rva005E9F00, public SimpleVecClass< Vector3 >

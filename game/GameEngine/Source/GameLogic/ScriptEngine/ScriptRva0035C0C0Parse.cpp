@@ -57,9 +57,9 @@ struct DataChunkInfo;
 typedef Bool (__cdecl *BfmeParserCallback)( DataChunkInput &, DataChunkInfo *, void * );
 
 // Incremental-link thunks of the three nested parsers (game/gen_small/gthunks_*.cpp).
-void j_00016568();
-void j_0002f70c();
-void j_00025de2();
+extern "C" void __identifier("?ParseOrConditionDataChunk@OrCondition@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z")() throw(...);
+extern "C" void __identifier("?ParseActionDataChunk@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z")() throw(...);
+extern "C" void __identifier("?ParseActionDataChunk00359030@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z")() throw(...);
 
 class DataChunkInput
 {
@@ -119,11 +119,11 @@ Bool Script::Rva0035C0C0( DataChunkInput &file, unsigned short version )
 	}
 
 	file.registerParser( AsciiString( "OrCondition" ), AsciiString( "Script" ),
-		(BfmeParserCallback)j_00016568, 0 );
+		(BfmeParserCallback)__identifier("?ParseOrConditionDataChunk@OrCondition@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z"), 0 );
 	file.registerParser( AsciiString( "ScriptAction" ), AsciiString( "Script" ),
-		(BfmeParserCallback)j_0002f70c, 0 );
+		(BfmeParserCallback)__identifier("?ParseActionDataChunk@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z"), 0 );
 	file.registerParser( AsciiString( "ScriptActionFalse" ), AsciiString( "Script" ),
-		(BfmeParserCallback)j_00025de2, 0 );
+		(BfmeParserCallback)__identifier("?ParseActionDataChunk00359030@ScriptAction@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z"), 0 );
 
 	return file.parse( this );
 }

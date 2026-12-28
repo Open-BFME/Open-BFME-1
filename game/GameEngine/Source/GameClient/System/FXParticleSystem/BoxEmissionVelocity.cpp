@@ -63,9 +63,9 @@ Rva005F86C0Coord3D Rva005F86C0BoxCallbackView::Rva005F86C0Velocity(
 // Globals this unit owns, read from the retail image.
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$01@2@XZ")() throw(...);
-extern "C" void __identifier("?j_00030e5e@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$01@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$01@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
-extern "C" void __identifier("?j_000376eb@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD230@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@DefaultUpdateModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@DefaultUpdateModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
@@ -76,32 +76,32 @@ extern "C" void __identifier("?GetSnapshotName@EmissionVolumeInfo@FXParticleSyst
 extern "C" void __identifier("?DoXfer@EmissionVolumeInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVBoxEmissionVolumeModuleTemplate@2@XZ")() throw(...);
-extern "C" void __identifier("?j_0002c002@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVBoxEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@BoxEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
-extern "C" void __identifier("?j_0004a331@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$06@2@XZ")() throw(...);
-extern "C" void __identifier("?j_0001a4f1@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$06@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$06@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD0D0@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@WindModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@WindModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@WindModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
-extern "C" void __identifier("?j_0002ce6c@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD260@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVLineEmissionVolumeModuleTemplate@2@XZ")() throw(...);
-extern "C" void __identifier("?j_00033645@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVLineEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@LineEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
-extern "C" void __identifier("?j_00012ba2@@YAXXZ")() throw(...);
-extern "C" void __identifier("?j_0003d087@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD0F0@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@DefaultAlphaModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@DefaultAlphaModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@DefaultAlphaModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeGoDLH@BfmeThingDLH@@QAEPAXE@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$00@2@XZ")() throw(...);
-extern "C" void __identifier("?j_0003cf5b@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$00@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$00@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD180@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@DefaultColorModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
@@ -109,23 +109,23 @@ extern "C" void __identifier("?GetSnapshotName@DefaultColorModuleInfo@FXParticle
 extern "C" void __identifier("?DoXfer@DefaultColorModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?j_00008350@@YAXXZ")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ")() throw(...);
-extern "C" void __identifier("?j_000271f1@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$0A@@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$0A@@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
-extern "C" void __identifier("?j_00009741@@YAXXZ")() throw(...);
-extern "C" void __identifier("?j_0003c2a4@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@2@XZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD010@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@DefaultPhysicsModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$02@2@XZ")() throw(...);
-extern "C" void __identifier("?j_00016734@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$02@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$02@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005DD1E0@@W7AEXXZ")() throw(...);
-extern "C" void __identifier("?j_00009b8d@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVCylinderEmissionVolumeModuleTemplate@2@XZ")() throw(...);
-extern "C" void __identifier("?j_0000ce14@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVCylinderEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 extern "C" int __cdecl _purecall( void );
 extern "C" void __identifier("??_E?$CategoryModuleTemplate@$07@FXParticleSystem@@UAEPAXI@Z")() throw(...);
@@ -135,28 +135,28 @@ extern "C" void __identifier("?GetSnapshotName@DefaultDrawModuleInfo@FXParticleS
 extern "C" void __identifier("?DoXfer@DefaultDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$05@2@XZ")() throw(...);
-extern "C" void __identifier("?j_00037c04@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$05@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$05@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
-extern "C" void __identifier("?j_00003f1c@@YAXXZ")() throw(...);
-extern "C" void __identifier("?j_0001f195@@YAXXZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$05@FXParticleSystem@@@2@XZ")() throw(...);
+extern "C" void __identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E32E0@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@RenderObjectDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@RenderObjectDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@RenderObjectDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVRenderObjectDrawModuleTemplate@2@XZ")() throw(...);
-extern "C" void __identifier("?j_00040a89@@YAXXZ")() throw(...);
+extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVRenderObjectDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@RenderObjectDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
 // retail 0x01110FF0: 4-slot table the module template constructors store at +0; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate2Concrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$01@2@XZ"),
-	(void *)__identifier("?j_00030e5e@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$01@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$01@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01110FEC: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate2Concrete_vtbl4 = (void *)__identifier("?j_000376eb@@YAXXZ");
+extern "C" void * DefaultModuleTemplate2Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@2@XZ");
 // retail 0x01110FD8: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate2Concrete_vtbl8[4] =
 {
@@ -178,17 +178,17 @@ extern "C" void * BoxEmissionVolumeConcrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVBoxEmissionVolumeModuleTemplate@2@XZ"),
-	(void *)__identifier("?j_0002c002@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVBoxEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@BoxEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x011111D0: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * BoxEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?j_0004a331@@YAXXZ");
+extern "C" void * BoxEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?BOX_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?BOX_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVBoxEmissionVolumeModule@2@VBoxEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ");
 // retail 0x01111048: 4-slot table the module template constructors store at +0; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate7Concrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$06@2@XZ"),
-	(void *)__identifier("?j_0001a4f1@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$06@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$06@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01111030: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
@@ -200,7 +200,7 @@ extern "C" void * DefaultModuleTemplate7Concrete_vtbl8[4] =
 	(void *)__identifier("?DoXfer@WindModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
 };
 // retail 0x01111044: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate7Concrete_vtbl4 = (void *)__identifier("?j_0002ce6c@@YAXXZ");
+extern "C" void * DefaultModuleTemplate7Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@2@XZ");
 // retail 0x01111190: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
 extern "C" void * LineEmissionVolumeConcrete_vtbl8[4] =
 {
@@ -214,13 +214,13 @@ extern "C" void * LineEmissionVolumeConcrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVLineEmissionVolumeModuleTemplate@2@XZ"),
-	(void *)__identifier("?j_00033645@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVLineEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@LineEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x011111A4: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * LineEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?j_00012ba2@@YAXXZ");
+extern "C" void * LineEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?LINE_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?LINE_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVLineEmissionVolumeModule@2@VLineEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ");
 // retail 0x01110F68: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate1Concrete_vtbl4 = (void *)__identifier("?j_0003d087@@YAXXZ");
+extern "C" void * DefaultModuleTemplate1Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@2@XZ");
 // retail 0x01110F54: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate1Concrete_vtbl8[4] =
 {
@@ -234,7 +234,7 @@ extern "C" void * DefaultModuleTemplate1Concrete_vtbl0[4] =
 {
 	(void *)__identifier("?bfmeGoDLH@BfmeThingDLH@@QAEPAXE@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$00@2@XZ"),
-	(void *)__identifier("?j_0003cf5b@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$00@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$00@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01110F80: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
@@ -250,13 +250,13 @@ extern "C" void * DefaultModuleTemplate0Concrete_vtbl0[4] =
 {
 	(void *)__identifier("?j_00008350@@YAXXZ"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ"),
-	(void *)__identifier("?j_000271f1@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$0A@@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$0A@@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01110F94: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate0Concrete_vtbl4 = (void *)__identifier("?j_00009741@@YAXXZ");
+extern "C" void * DefaultModuleTemplate0Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@2@XZ");
 // retail 0x01110FC0: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate3Concrete_vtbl4 = (void *)__identifier("?j_0003c2a4@@YAXXZ");
+extern "C" void * DefaultModuleTemplate3Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@2@XZ");
 // retail 0x01110FAC: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate3Concrete_vtbl8[4] =
 {
@@ -270,7 +270,7 @@ extern "C" void * DefaultModuleTemplate3Concrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$02@2@XZ"),
-	(void *)__identifier("?j_00016734@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$02@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$02@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01111214: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
@@ -282,13 +282,13 @@ extern "C" void * CylinderEmissionVolumeConcrete_vtbl8[4] =
 	(void *)__identifier("?DoXfer@EmissionVolumeInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
 };
 // retail 0x01111228: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * CylinderEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?j_00009b8d@@YAXXZ");
+extern "C" void * CylinderEmissionVolumeConcrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@2@XZ");
 // retail 0x0111122C: 4-slot table the module template constructors store at +0; every slot holds a matched function and the next dword ends it
 extern "C" void * CylinderEmissionVolumeConcrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVCylinderEmissionVolumeModuleTemplate@2@XZ"),
-	(void *)__identifier("?j_0000ce14@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$04$E?CYLINDER_EMISSION_VOLUME_MODULE_KEY@FXParticleSystem@@3QBDB$E?CYLINDER_EMISSION_VOLUME_MODULE_NAME@2@3QBDBVCylinderEmissionVolumeModule@2@VCylinderEmissionVolumeModuleTemplate@2@V?$DefaultParticleModule@$04@2@V?$DefaultParticleModuleTemplate@$04@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVCylinderEmissionVolumeModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@CylinderEmissionVolumeModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01073844: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
@@ -314,13 +314,13 @@ extern "C" void * DefaultModuleTemplate6Concrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$05@2@XZ"),
-	(void *)__identifier("?j_00037c04@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$05@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$05@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };
 // retail 0x01110E08: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * DefaultModuleTemplate6Concrete_vtbl4 = (void *)__identifier("?j_00003f1c@@YAXXZ");
+extern "C" void * DefaultModuleTemplate6Concrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$05@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$DefaultModuleTag@$05@FXParticleSystem@@@2@XZ");
 // retail 0x01111394: 1-slot table the module template constructors store at +4; every slot holds a matched function and the next dword ends it
-extern "C" void * RenderObjectDrawConcrete_vtbl4 = (void *)__identifier("?j_0001f195@@YAXXZ");
+extern "C" void * RenderObjectDrawConcrete_vtbl4 = (void *)__identifier("?getClass@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEABV?$ConcreteModuleClass@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@2@XZ");
 // retail 0x01111380: 4-slot table the module template constructors store at +8; every slot holds a matched function and the next dword ends it
 extern "C" void * RenderObjectDrawConcrete_vtbl8[4] =
 {
@@ -334,6 +334,6 @@ extern "C" void * RenderObjectDrawConcrete_vtbl0[4] =
 {
 	(void *)__identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@UBEPAVRenderObjectDrawModuleTemplate@2@XZ"),
-	(void *)__identifier("?j_00040a89@@YAXXZ"),
+	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RENDEROBJECT_DRAW_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_DRAW_MODULE_NAME@2@3QBDBVRenderObjectDrawModule@2@VRenderObjectDrawModuleTemplate@2@V?$DefaultParticleModule@$05@2@V?$DefaultParticleModuleTemplate@$05@2@@FXParticleSystem@@@FXParticleSystem@@QAEPAVRenderObjectDrawModule@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@RenderObjectDrawModuleTemplate@FXParticleSystem@@UBEXAAVFile@@I@Z")
 };

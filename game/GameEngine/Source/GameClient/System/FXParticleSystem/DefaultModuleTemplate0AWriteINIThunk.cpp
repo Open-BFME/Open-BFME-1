@@ -79,15 +79,17 @@ public:
 // The retail calls at 0x005F0562 and 0x005F060F enter these existing ILT
 // thunks. Their concrete callees are not named; retain the address-backed
 // aliases rather than assigning an unproven helper identity.
-extern void j_0003ddfc();
-extern void j_00047401();
+extern "C" void __identifier("?Rva005F0380WriteDefaultHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z")() throw(...);
+extern "C" void __identifier("?bfmeWriteYS@@YAPAVStreamWriter@@PAV1@PAUVector3@@@Z")() throw(...);
 __forceinline void writeStreamText(File &file, const StreamText &text)
 {
 	reinterpret_cast<FileWriteShim *>(&file)->write(
 		text.m_start, (int)(text.m_finish - text.m_start));
 }
-StreamWriter *formatInteger(StreamWriter *stream, unsigned int value);
-StreamWriter *formatReal(StreamWriter *stream, double value);
+extern "C" StreamWriter *__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@K@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@K@Z")(StreamWriter *stream, unsigned int value) throw(...);
+#define formatInteger __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@K@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@K@Z")
+extern "C" StreamWriter *__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")(StreamWriter *stream, double value) throw(...);
+#define formatReal __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")
 extern const float g_rva01075350;
 
 namespace FXParticleSystem {
@@ -122,7 +124,7 @@ private:
 void DefaultModuleTemplate<0>::writeINI(File &file, unsigned int flags) const
 {
 	typedef void (__cdecl *UnknownBaseWriter)(const void *self, File *file, unsigned int *flags);
-	reinterpret_cast<UnknownBaseWriter>(j_0003ddfc)(this, &file, &flags);
+	reinterpret_cast<UnknownBaseWriter>(__identifier("?Rva005F0380WriteDefaultHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z"))(this, &file, &flags);
 	OutputStream stream(0x10);
 	ColorKeyWriteView *key = (ColorKeyWriteView *)colorKeys_;
 	for (unsigned int keyIndex = 0; keyIndex < 8; ++keyIndex, ++key) {
@@ -135,7 +137,7 @@ void DefaultModuleTemplate<0>::writeINI(File &file, unsigned int flags) const
 				reinterpret_cast<StreamWriter *>(&stream), keyIndex + 1);
 			writer->append(" = ");
 			typedef StreamWriter *(__cdecl *UnknownColorWriter)(StreamWriter *, const float *);
-			writer = reinterpret_cast<UnknownColorWriter>(j_00047401)(
+			writer = reinterpret_cast<UnknownColorWriter>(__identifier("?bfmeWriteYS@@YAPAVStreamWriter@@PAV1@PAUVector3@@@Z"))(
 				reinterpret_cast<StreamWriter *>(&stream), &key->red);
 			writer->separate(' ');
 			unsigned int frame = key->frame;

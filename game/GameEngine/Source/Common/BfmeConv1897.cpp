@@ -29,8 +29,8 @@ class BfmeHandlerAN
 struct Rva000C4280Call {};
 
 extern "C" void __identifier("?getWeaponInWeaponSlot@WeaponSet@@QBEPAVWeapon@@W4WeaponSlotType@@@Z")() throw(...);
-extern "C" void __identifier("?j_00034c93@@YAXXZ")();
-extern "C" void __identifier("?j_00025ee1@@YAXXZ")();
+extern "C" void __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeCanAffect@Weapon@@QBE_NPBVObject@@0@Z")() throw(...);
 
 static __forceinline BfmeHandlerAN *rva000C4280Find(const void *map, void *key)
 {
@@ -44,7 +44,7 @@ static __forceinline int rva000C4280Check(const void *obj, int mode, void *b, vo
 {
 	typedef int (Rva000C4280Call::*Call)(int, void *, void *) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = __identifier("?j_00034c93@@YAXXZ");
+	route.raw = __identifier("?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@@Z");
 	return (reinterpret_cast<Rva000C4280Call *>(const_cast<void *>(obj))->*route.member)(mode, b, c);
 }
 
@@ -52,7 +52,7 @@ static __forceinline char rva000C4280Do(const void *handler, BfmeThingAN *obj, v
 {
 	typedef char (Rva000C4280Call::*Call)(BfmeThingAN *, void *) const;
 	union { void (*raw)(); Call member; } route;
-	route.raw = __identifier("?j_00025ee1@@YAXXZ");
+	route.raw = __identifier("?bfmeCanAffect@Weapon@@QBE_NPBVObject@@0@Z");
 	return (reinterpret_cast<Rva000C4280Call *>(const_cast<void *>(handler))->*route.member)(obj, b);
 }
 

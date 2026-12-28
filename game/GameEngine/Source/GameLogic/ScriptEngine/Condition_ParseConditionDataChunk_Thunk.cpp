@@ -15,6 +15,7 @@
 
 #include "../../../Include/Common/ScalarTypes/Source/DataChunkVersionType.h"
 #include "../../../Include/Common/NameKeyType.h"
+extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
 class BfmeStringLiteralBase
 {
@@ -35,7 +36,7 @@ public:
 	}
 	BFMERetailAsciiString(const BFMERetailAsciiString &text);
 	~BFMERetailAsciiString() { releaseBuffer(); }
-	void set(const BFMERetailAsciiString &text);
+	__forceinline void set(const BFMERetailAsciiString & a0) { union { void (*raw)(); void (BFMERetailAsciiString::*call)(const BFMERetailAsciiString &); } u; u.raw = __identifier("?set@?$StringBase@D@@QAEXABV1@@Z"); (this->*u.call)(a0); }
 
 private:
 	void releaseBuffer();

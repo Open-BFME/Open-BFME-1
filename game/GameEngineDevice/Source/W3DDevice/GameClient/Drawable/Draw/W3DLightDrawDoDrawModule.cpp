@@ -12,7 +12,7 @@ class Drawable
 {
 };
 
-extern void j_0003ee55();
+extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
 
 class RenderObjClass
 {
@@ -107,7 +107,7 @@ void W3DLightDraw::doDrawModule(const Matrix3D *)
 		destination[9] = source[9];
 		destination[10] = source[10];
 		destination[11] = source[11];
-		const Coord3D *position = ((const Coord3D *(__fastcall *)(Drawable *))j_0003ee55)(drawable);
+		const Coord3D *position = ((const Coord3D *(__fastcall *)(Drawable *))__identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ"))(drawable);
 		Vector3 positionVector(position->x, position->y, position->z);
 		transform.Set_Translation(positionVector);
 		m_light->Set_Transform(transform);

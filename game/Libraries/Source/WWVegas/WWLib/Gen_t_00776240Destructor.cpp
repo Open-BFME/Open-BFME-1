@@ -5,6 +5,12 @@
 
 #include <list>
 #include <vector>
+extern "C" void __identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?release@Rva0076A7C0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$vector@URva0013C2D0Record@@V?$allocator@URva0013C2D0Record@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1?$vector@URva00770270Elem@@V?$allocator@URva00770270Elem@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva0013B8E0@@QAEXXZ")() throw(...);
 
 class BFMERetailAsciiString
 {
@@ -21,7 +27,7 @@ public:
 
 struct Gen00776240Field2C
 {
-	~Gen00776240Field2C();
+	__forceinline ~Gen00776240Field2C() { union { void (*raw)(); void (Gen00776240Field2C::*call)(); } u; u.raw = __identifier("??1?$vector@URva00770270Elem@@V?$allocator@URva00770270Elem@@@_STL@@@_STL@@QAE@XZ"); (this->*u.call)(); }
 	char m_body[0x18];
 	unsigned int m_dword44;
 };
@@ -45,7 +51,7 @@ class Open2Elem7716A0
 {
 	public:
 	Open2Elem7716A0(const Open2Elem7716A0 &other);
-	~Open2Elem7716A0();
+	__forceinline ~Open2Elem7716A0() { union { void (*raw)(); void (Open2Elem7716A0::*call)(); } u; u.raw = __identifier("?invoke@Rva0013B8E0@@QAEXXZ"); (this->*u.call)(); }
 	char m_storage[20];
 };
 
@@ -53,25 +59,25 @@ typedef _STL::vector<Open2Elem7716A0> Gen00776240Field54;
 
 struct Gen00776240Field60
 {
-	~Gen00776240Field60();
+	__forceinline ~Gen00776240Field60() { union { void (*raw)(); void (Gen00776240Field60::*call)(); } u; u.raw = __identifier("??1?$vector@URva0013C2D0Record@@V?$allocator@URva0013C2D0Record@@@_STL@@@_STL@@QAE@XZ"); (this->*u.call)(); }
 	char m_body[0x10];
 };
 
 struct Gen00776240Field70
 {
-	~Gen00776240Field70();
+	__forceinline ~Gen00776240Field70() { union { void (*raw)(); void (Gen00776240Field70::*call)(); } u; u.raw = __identifier("??1?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@@_STL@@QAE@XZ"); (this->*u.call)(); }
 	char m_body[0x0c];
 };
 
 struct Gen00776240Field7C
 {
-	~Gen00776240Field7C();
+	__forceinline ~Gen00776240Field7C() { union { void (*raw)(); void (Gen00776240Field7C::*call)(); } u; u.raw = __identifier("?release@Rva0076A7C0@@QAEXXZ"); (this->*u.call)(); }
 	char m_body[0x0c];
 };
 
 struct Gen00776240FieldB0
 {
-	~Gen00776240FieldB0();
+	__forceinline ~Gen00776240FieldB0() { union { void (*raw)(); void (Gen00776240FieldB0::*call)(); } u; u.raw = __identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ"); (this->*u.call)(); }
 	unsigned int m_body[3];
 };
 

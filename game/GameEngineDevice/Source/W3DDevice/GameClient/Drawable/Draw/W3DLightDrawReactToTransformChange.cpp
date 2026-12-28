@@ -49,7 +49,7 @@ public:
 
 // Retail routes this bone-position query through the incremental-link thunk
 // at 0x0003EC11, whose body is Drawable::getCurrentWorldspaceClientBonePositions.
-extern void j_0003ec11();
+extern "C" void __identifier("?getCurrentWorldspaceClientBonePositions@Drawable@@QBE_NPBDAAVMatrix3D@@@Z")() throw(...);
 
 class W3DDynamicLight
 {
@@ -100,7 +100,7 @@ void W3DLightDraw::reactToTransformChange(const Matrix3D *, const Coord3D *, flo
 			const char *boneName = m_moduleData->boneName.str();
 			Drawable *draw = m_drawable;
 			typedef bool (Drawable::*Fn)(const char *, Matrix3D &) const;
-			union { void (*fn)(); Fn call; } u = { j_0003ec11 };
+			union { void (*fn)(); Fn call; } u = { __identifier("?getCurrentWorldspaceClientBonePositions@Drawable@@QBE_NPBDAAVMatrix3D@@@Z") };
 			if ((draw->*u.call)(boneName, boneTransform))
 				transform = boneTransform;
 		}

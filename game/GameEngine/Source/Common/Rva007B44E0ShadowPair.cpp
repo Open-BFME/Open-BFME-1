@@ -24,7 +24,7 @@ public:
 
 // The 0xAF38 initializer thunk has only its address-derived ledger name. Use a
 // single-inheritance member-call view so the call keeps its receiver in ECX.
-extern "C" void __identifier("?j_0000af38@@YAXXZ")();
+extern "C" void __identifier("?bfmeBase1050@BfmeB1050@@QAEXXZ")() throw(...);
 typedef void (BfmeB1050::*Rva0000AF38Call)();
 union Rva0000AF38CallAddress
 {
@@ -63,7 +63,7 @@ Bool BfmeB1159::initialize(void)
 	{
 		BfmeB1050 *initialized = resource;
 		Rva0000AF38CallAddress initialize;
-		initialize.raw = (void *)&__identifier("?j_0000af38@@YAXXZ");
+		initialize.raw = (void *)&__identifier("?bfmeBase1050@BfmeB1050@@QAEXXZ");
 		(initialized->*initialize.member)();
 		initialized->m_bfme58 = 0;
 		initialized->m_bfme5c = 0;
@@ -87,7 +87,7 @@ Bool BfmeB1159::initialize(void)
 	{
 		BfmeB1050 *initialized = resource;
 		Rva0000AF38CallAddress initialize;
-		initialize.raw = (void *)&__identifier("?j_0000af38@@YAXXZ");
+		initialize.raw = (void *)&__identifier("?bfmeBase1050@BfmeB1050@@QAEXXZ");
 		(initialized->*initialize.member)();
 		initialized->m_bfme58 = 0;
 		initialized->m_bfme5c = 0;

@@ -17,6 +17,7 @@
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 #include <vector>
+extern "C" void __identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z")() throw(...);
 
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
@@ -166,7 +167,7 @@ public:
 		call.symbol = &__identifier("?rva003DF580@Pathfinder@@QAE_NPBVObject@@HHW4PathfindLayerEnum@@H_NPAH2@Z");
 		return (this->*call.member)(a1, a2, a3, a4, a5, a6, a7, a8);
 	}
-	Path *internalFindHierarchicalPathRva003EEB90(bool, int, Object *, const Coord3D *, const Coord3D *, bool, bool);
+	__forceinline Path * internalFindHierarchicalPathRva003EEB90(bool a0, int a1, Object * a2, const Coord3D * a3, const Coord3D * a4, bool a5, bool a6) { union { void (*raw)(); Path * (Pathfinder::*call)(bool, int, Object *, const Coord3D *, const Coord3D *, bool, bool); } u; u.raw = __identifier("?rva003EEB90@Pathfinder@@QAEPAVPath@@_NHPAVObject@@PBUCoord3D@@200@Z"); return (this->*u.call)(a0, a1, a2, a3, a4, a5, a6); }
 
 protected:
 	void getRadiusAndCenter(const Object *, int &, bool &);

@@ -43,6 +43,13 @@ extern "C" void __identifier("?setModelConditionState@ObjectSMCHelper@@QAEXHI@Z"
 extern "C" void __identifier("?removeHighlighting@W3DBibBuffer@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?clearAllBibs@W3DBibBuffer@@QAEXXZ")() throw(...);
 
+extern "C" void __identifier("?bfmeGuardedCO@BfmeOwnCO@@QAEDPAVBfmeTargetCN@@PAX@Z")() throw(...);
+extern "C" void __identifier("?ParseHeightMapData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?ParseSizeOnly@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?parseBlendTileData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
+extern "C" void __identifier("?addBib@W3DBibBuffer@@QAEXQAVVector3@@W4ObjectID@@_N@Z")() throw(...);
+extern "C" void __identifier("?addBibDrawable@W3DBibBuffer@@QAEXQAVVector3@@W4DrawableID@@_N@Z")() throw(...);
+
 #define BFME_POINTER_TAIL_THUNK( NAME, CALLEE, OFFSET )                   \
 	class NAME                                                            \
 	{                                                                     \
@@ -73,14 +80,14 @@ BFME_POINTER_TAIL_CALLEE( 001E1760 )
 BFME_POINTER_TAIL_CALLEE( 001E1770 )
 BFME_POINTER_TAIL_CALLEE( 001E1780 )
 BFME_POINTER_TAIL_CALLEE( 001E1790 )
-BFME_POINTER_TAIL_CALLEE( 004503C0 )
+BFME_POINTER_TAIL_CALLEE_TO( 004503C0, "?bfmeGuardedCO@BfmeOwnCO@@QAEDPAVBfmeTargetCN@@PAX@Z" )
 BFME_POINTER_TAIL_CALLEE( 00478C70 )
 BFME_POINTER_TAIL_CALLEE( 0055C1C0 )
 BFME_POINTER_TAIL_CALLEE( 00662DF0 )
 BFME_POINTER_TAIL_CALLEE( 00665D10 )
-BFME_POINTER_TAIL_CALLEE( 0074ECD0 )
-BFME_POINTER_TAIL_CALLEE( 0074EF50 )
-BFME_POINTER_TAIL_CALLEE( 0074F1F0 )
+BFME_POINTER_TAIL_CALLEE_TO( 0074ECD0, "?ParseHeightMapData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
+BFME_POINTER_TAIL_CALLEE_TO( 0074EF50, "?ParseSizeOnly@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
+BFME_POINTER_TAIL_CALLEE_TO( 0074F1F0, "?parseBlendTileData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
 BFME_POINTER_TAIL_CALLEE( 00752F40 )
 BFME_POINTER_TAIL_CALLEE( 00765B70 )
 BFME_POINTER_TAIL_CALLEE( 00765DC0 )
@@ -191,8 +198,8 @@ void Rva009F2630::invoke()
 // and falls out as a singleton.  The 11-byte encoding is the same source.
 
 BFME_POINTER_TAIL_CALLEE_TO( 00012B70, "?setModelConditionState@ObjectSMCHelper@@QAEXHI@Z" )
-BFME_POINTER_TAIL_CALLEE( 0003CAC4 )
-BFME_POINTER_TAIL_CALLEE( 0000C5CC )
+BFME_POINTER_TAIL_CALLEE_TO( 0003CAC4, "?addBib@W3DBibBuffer@@QAEXQAVVector3@@W4ObjectID@@_N@Z" )
+BFME_POINTER_TAIL_CALLEE_TO( 0000C5CC, "?addBibDrawable@W3DBibBuffer@@QAEXQAVVector3@@W4DrawableID@@_N@Z" )
 BFME_POINTER_TAIL_CALLEE_TO( 00015D84, "?removeHighlighting@W3DBibBuffer@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE_TO( 000404D0, "?clearAllBibs@W3DBibBuffer@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE( 00047280 )

@@ -34,11 +34,11 @@ static Rva003525E0Pair &rva0035E3B0Link(const void *other)
 	return *(Rva003525E0Pair *)(other ? (const char *)other + 4 : 0);
 }
 
-class NestedAt0C
+class Rva0035E030
 {
 public:
-	NestedAt0C(const NestedAt0C &other);
-	~NestedAt0C();
+	Rva0035E030(const Rva0035E030 &other);
+	~Rva0035E030();
 private:
 	unsigned char m_data[0x20];
 };
@@ -66,13 +66,13 @@ protected:
 public:
 
 private:
-	NestedAt0C m_at0C;
+	Rva0035E030 m_at0C;
 	NestedAt2C m_at2C;
 };
 
-static NestedAt0C &hostAt0C(const void *other)
+static Rva0035E030 &hostAt0C(const void *other)
 {
-	return *(NestedAt0C *)((const char *)other + 0xC);
+	return *(Rva0035E030 *)((const char *)other + 0xC);
 }
 
 static NestedAt2C &hostAt2C(const void *other)

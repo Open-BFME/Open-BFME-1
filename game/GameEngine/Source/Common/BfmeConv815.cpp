@@ -138,7 +138,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00034c93@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?checkState@BfmeSubHelperCAB@@QAEHPAX00@Z=?j_00034c93@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?checkState@BfmeSubHelperCAB@@QAEHPAX00@Z=?getAbleToAttackSpecificObject@Object@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBV1@W4CommandSourceType@@@Z")
 };
 
 struct BfmeThingCAB

@@ -27,6 +27,7 @@
 #include <set>
 #include <vector>
 #include <string.h>
+extern "C" void __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z")() throw(...);
 
 // TU-local string shim instead of WWLib/ascii_string.h: that header forwards
 // isEmpty, getLength, str and concat(const char *) to out-of-line StringBase
@@ -117,7 +118,7 @@ static inline AssetList &insertAsset(AssetList &list, const AsciiString &name)
 class Gen_002DDCC0Target
 {
 public:
-	void bfmeForward(void *one, void *two);
+	__forceinline void bfmeForward(void * a0, void * a1) { union { void (*raw)(); void (Gen_002DDCC0Target::*call)(void *, void *); } u; u.raw = __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z"); (this->*u.call)(a0, a1); }
 };
 
 class Rva00769490Client1C

@@ -1,3 +1,4 @@
+extern "C" void __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z")() throw(...);
 extern "C" void __identifier("?evaluateContextCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBVCoord3D@@W4CommandEvaluateType@1@@Z")() throw(...);
 // Thirty-six guarded delegates, written from the shape they share.
 //
@@ -75,7 +76,7 @@ private:
 class Gen_002DDCC0Target
 {
 public:
-	void bfmeForward(void *a0, void *a1);		// retail 0x00022D86
+	__forceinline void bfmeForward(void * a0, void * a1) { union { void (*raw)(); void (Gen_002DDCC0Target::*call)(void *, void *); } u; u.raw = __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z"); (this->*u.call)(a0, a1); }		// retail 0x00022D86
 };
 class Gen_002DDCC0
 {

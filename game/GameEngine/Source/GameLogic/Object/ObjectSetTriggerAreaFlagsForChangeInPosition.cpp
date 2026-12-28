@@ -6,6 +6,7 @@
 #include "ascii_string.h"
 #include "coord.h"
 #include "../../Common/System/snapshot.h"
+extern "C" void __identifier("??0Rva000ED460@@QAE@XZ")() throw(...);
 enum KindOfType { KINDOF_INVALID=0 };
 class Overridable { public: const Overridable *getFinalOverride() const; void *vptr; Overridable *next; };
 class ThingTemplate : public Overridable { public: char pad08[0xc0]; unsigned kind[3]; bool isKindOf(KindOfType k) const { return (kind[(unsigned)k>>5] & (1<<((unsigned)k&31)))!=0; } };
@@ -30,7 +31,7 @@ class BfmeOwnerBR { public: void bfmeGo939B(int,Object *,DelayedLuaEventList *);
 // Retail 0x012F060C: use the existing data owner; retain the local pointee view.
 extern class LuaScriptEngine *TheLuaScriptEngine;
 struct BfmeDelayedLuaEventList { BfmeDelayedLuaEventList(); ~BfmeDelayedLuaEventList(); char bytes[0x4c]; };
-class BfmeDelayedLuaEvent { public: BfmeDelayedLuaEvent(); ~BfmeDelayedLuaEvent(); char pad00[0x10]; AsciiString text; int type; };
+class BfmeDelayedLuaEvent { public: __forceinline BfmeDelayedLuaEvent() { union { void (*raw)(); void (BfmeDelayedLuaEvent::*call)(); } u; u.raw = __identifier("??0Rva000ED460@@QAE@XZ"); (this->*u.call)(); } ~BfmeDelayedLuaEvent(); char pad00[0x10]; AsciiString text; int type; };
 // The exit branch calls the out-of-line DelayedLuaEventList ctor/dtor (0x000EDBB0/0x000EDC40);
 // the enter branch inlines them. Retail's inlined construction stores EH state 0 before the
 // DelayedLuaEventList vptr, so an empty base with the Snapshot-vptr destructor precedes the head.

@@ -7,7 +7,7 @@
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
-#pragma comment(linker, "/alternatename:?canFireWeaponAtObject@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@W4WeaponSlotType@@@Z=?j_0000378d@@YAXXZ")
+#pragma comment(linker, "/alternatename:?canFireWeaponAtObject@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@W4WeaponSlotType@@@Z=?bfmeTryAN@@YGDPAVBfmeThingAN@@PAX11@Z")
 #define Matrix4x4 Matrix4  // BFME renamed it
 // Retail calls ILT 0x00033523 -> 0x00478420, whose ledger name is this one.
 #define winSetStatus _bfme_winSetStatus

@@ -6,7 +6,7 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeFinish@Gen_001BA9E0@@QAEXXZ=?j_00023eca@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFinish@Gen_001BA9E0@@QAEXXZ=?bfmeClear@Gen_001B98B0@@QAEXXZ")
 
 // AIUpdateInterface complete destructor 0x0027EF60 also emits scalar
 // wrapper 0x0027FAC0. Constructor 0x0027F4B0 and vtable 0x00CBA8A8

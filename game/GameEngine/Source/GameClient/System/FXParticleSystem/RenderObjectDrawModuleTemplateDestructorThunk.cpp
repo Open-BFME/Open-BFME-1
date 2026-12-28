@@ -1,3 +1,4 @@
+extern "C" void __identifier("??1RenderObjectDrawModuleInfo@FXParticleSystem@@UAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 
 // Open-BFME5: RenderObjectDrawModuleTemplate destructor.
@@ -8,7 +9,7 @@ namespace FXParticleSystem
 class RenderObjectDrawModuleInfoDtorShim
 {
 public:
-	void destroy();
+	__forceinline void destroy() { union { void (*raw)(); void (RenderObjectDrawModuleInfoDtorShim::*call)(); } u; u.raw = __identifier("??1RenderObjectDrawModuleInfo@FXParticleSystem@@UAE@XZ"); (this->*u.call)(); }
 };
 
 extern "C" char __identifier("??_7?$CategoryModuleInfo@$05@FXParticleSystem@@6B@");

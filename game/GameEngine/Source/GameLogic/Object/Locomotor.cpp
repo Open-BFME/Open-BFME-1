@@ -65,6 +65,7 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Module/AIUpdate.h"
+extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -581,7 +582,7 @@ public:
 
 	BFMERetailAsciiString(const char *text);
 	~BFMERetailAsciiString() { releaseBuffer(); }
-	void set(const BFMERetailAsciiString &stringSrc);
+	__forceinline void set(const BFMERetailAsciiString & a0) { union { void (*raw)(); void (BFMERetailAsciiString::*call)(const BFMERetailAsciiString &); } u; u.raw = __identifier("?set@?$StringBase@D@@QAEXABV1@@Z"); (this->*u.call)(a0); }
 	void releaseBuffer();
 
 	// MEASURED LEVER, the last four bytes of this body: with `m_name.set(name)`

@@ -1,3 +1,4 @@
+extern "C" void __identifier("??0Rva00740940@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 //
 // Retail 0x00740AE0: constructor of the class whose destructor is 0x00740BC0.
@@ -8,7 +9,7 @@
 class Rva00740BC0Elem
 {
 public:
-	Rva00740BC0Elem();
+	__forceinline Rva00740BC0Elem() { union { void (*raw)(); void (Rva00740BC0Elem::*call)(); } u; u.raw = __identifier("??0Rva00740940@@QAE@XZ"); (this->*u.call)(); }
 	~Rva00740BC0Elem();
 
 private:

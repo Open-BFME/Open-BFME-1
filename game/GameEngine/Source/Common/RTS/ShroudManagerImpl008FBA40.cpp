@@ -8,6 +8,8 @@
 
 
 #include "../../../Include/Common/Enums/CellShroudStatus.h"
+extern "C" void __identifier("??0Rva008F92F0Table@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 
 
 
@@ -195,8 +197,8 @@ typedef void (__cdecl *ShroudManagerImpl008FBA40RefreshCallback)(
 class ShroudManagerImpl008FBA40Element
 {
 public:
-	ShroudManagerImpl008FBA40Element();
-	~ShroudManagerImpl008FBA40Element();
+	__forceinline ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("??0Rva008F92F0Table@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("?Rva008F9330Empty@@YAXXZ"); (this->*u.call)(); }
 	void adjustPlayerCounter008FC1F0(int playerIndex, int counterIndex,
 		int amount);
 	void updatePlayerCells008FC300(ShroudManagerImpl *manager,

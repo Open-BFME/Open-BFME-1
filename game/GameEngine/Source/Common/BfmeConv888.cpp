@@ -64,7 +64,8 @@ struct BfmeNodeEYF
 	BfmeNodeEYF *m_bfmeNext;
 };
 
-BfmeNodeEYF *__cdecl bfmeMakeEYF(void *a, void *b);
+extern "C" BfmeNodeEYF *__cdecl __identifier("?Rva00088B70ReadMapObject@@YAPAVRva0041230aMapObject@@AAVDataChunkInput@@PAUDataChunkInfo@@@Z")(void *a, void *b) throw(...);
+#define bfmeMakeEYF __identifier("?Rva00088B70ReadMapObject@@YAPAVRva0041230aMapObject@@AAVDataChunkInput@@PAUDataChunkInfo@@@Z")
 
 struct BfmeThingEYF
 {

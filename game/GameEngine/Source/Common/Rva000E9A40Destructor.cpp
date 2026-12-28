@@ -56,7 +56,7 @@ private:
 class BfmeArrTree000E9A40
 {
 public:
-	~BfmeArrTree000E9A40(void);				// retail 0x0001CDCD (thunk chain -> 0x0003D61D)
+	__forceinline ~BfmeArrTree000E9A40() { union { void (*raw)(); void (BfmeArrTree000E9A40::*call)(); } u; u.raw = __identifier("??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_000e9640_p4pod@@@_STL@@@2@@_STL@@QAE@XZ"); (this->*u.call)(); }				// retail 0x0001CDCD (thunk chain -> 0x0003D61D)
 
 private:
 	unsigned char m_pad[0xc];

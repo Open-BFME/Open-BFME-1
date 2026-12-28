@@ -15,6 +15,7 @@
 // instantiation is named after the body's address.
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
+extern "C" void __identifier("?invoke@Rva0013B8E0@@QAEXXZ")() throw(...);
 
 class Open2Elem138090
 {
@@ -75,7 +76,7 @@ class Open2Elem7716A0
 {
 public:
 	Open2Elem7716A0( const Open2Elem7716A0 &other );
-	~Open2Elem7716A0();
+	__forceinline ~Open2Elem7716A0() { union { void (*raw)(); void (Open2Elem7716A0::*call)(); } u; u.raw = __identifier("?invoke@Rva0013B8E0@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_storage[ 20 ];

@@ -229,7 +229,7 @@ extern void j_000211fc();
 extern void j_00021715();
 extern void j_000239ed();
 extern void j_0003251f();
-extern void j_0003ee55();
+extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
 extern void j_00042aff();
 
 void Drawable::drawIconUI( void )
@@ -262,7 +262,7 @@ void Drawable::drawIconUI( void )
 
 		(reinterpret_cast<DrawableIconSelfCall *>( this )->*healthPosition.memberFunction)(
 			locals.m_adjustedHealthBoxPosition );
-		DrawableIconPositionCall position = { j_0003ee55 };
+		DrawableIconPositionCall position = { __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ") };
 		const Coord3D *drawablePosition =
 			(reinterpret_cast<DrawableIconSelfCall *>( this )->*position.memberFunction)();
 		DrawableIconTacticalView *tacticalView = DRAWABLE_ICON_TACTICAL_VIEW;

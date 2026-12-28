@@ -1,3 +1,5 @@
+extern "C" void __identifier("??0?$CategoryModuleTemplate@$0A@@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??0DefaultColorModuleInfo@FXParticleSystem@@QAE@ABV01@@Z")() throw(...);
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
 // Open-BFME5: DefaultModuleTemplate (N=0) copy ctor
@@ -9,13 +11,13 @@ namespace FXParticleSystem
 class DefaultModuleTemplate0ABaseCopyShim
 {
 public:
-	void construct_from(const void *src);
+	__forceinline void construct_from(const void * a0) { union { void (*raw)(); void (DefaultModuleTemplate0ABaseCopyShim::*call)(const void *); } u; u.raw = __identifier("??0?$CategoryModuleTemplate@$0A@@FXParticleSystem@@QAE@ABV01@@Z"); (this->*u.call)(a0); }
 };
 
 class DefaultModuleTemplate0ASubCopyShim
 {
 public:
-	void construct_from(const void *src_sub_or_null);
+	__forceinline void construct_from(const void * a0) { union { void (*raw)(); void (DefaultModuleTemplate0ASubCopyShim::*call)(const void *); } u; u.raw = __identifier("??0DefaultColorModuleInfo@FXParticleSystem@@QAE@ABV01@@Z"); (this->*u.call)(a0); }
 	virtual void dummy();
 };
 

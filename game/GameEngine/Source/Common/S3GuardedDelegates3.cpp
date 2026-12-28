@@ -49,7 +49,8 @@ extern "C" void __identifier("?registerAptCallbacks00464080@@YAXXZ")(void);
 void bfmeStep1_00589680(void);					// ILT 0x0003643A
 void bfmeStep2_00589680(void);					// ILT 0x000216D9
 void bfmeStep1_009A75E0(void);					// retail 0x009B3A00
-void bfmeStep2_009A75E0(void);					// retail 0x009B3B40
+extern "C" void __identifier("?bfmeInstallSpreadTable@@YAXXZ")(void) throw(...);
+#define bfmeStep2_009A75E0 __identifier("?bfmeInstallSpreadTable@@YAXXZ")					// retail 0x009B3B40
 
 struct FourWords { unsigned short a,b,c,d; };
 

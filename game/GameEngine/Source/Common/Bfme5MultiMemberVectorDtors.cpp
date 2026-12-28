@@ -1,3 +1,4 @@
+extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 // Two destructors over several members, one of them a vector.
 //
 // Members go in reverse declaration order and the state word counts down as
@@ -53,7 +54,7 @@ private:
 class BfmeTailW
 {
 public:
-	~BfmeTailW(void);					// retail 0x00887940
+	__forceinline ~BfmeTailW() { union { void (*raw)(); void (BfmeTailW::*call)(); } u; u.raw = __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ"); (this->*u.call)(); }					// retail 0x00887940
 
 private:
 	int m_bfmeField;

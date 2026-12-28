@@ -294,12 +294,12 @@ extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PA
 extern void j_000084b8();
 
 extern void j_000351d9();
-extern void j_0003ee55();
+extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
 extern void j_000239ed();
 
 static __forceinline const Coord3D *constructPosition( Drawable *drawable )
 {
-	PositionValue call = { j_0003ee55 };
+	PositionValue call = { __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ") };
 	return (drawable->*call.memberFunction)();
 }
 

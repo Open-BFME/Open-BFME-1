@@ -51,7 +51,20 @@ BFME_BYTE_OUT_CALLEE( 004ADA00 )
 BFME_BYTE_OUT_CALLEE( 006922A0 )
 BFME_BYTE_OUT_CALLEE( 0069FC40 )
 BFME_BYTE_OUT_CALLEE( 006FA400 )
-BFME_BYTE_OUT_CALLEE( 007683D0 )
+
+// The same callee; the ledger defines the body under this name.
+extern "C" void __identifier("?m@Gen_007683d0@@QAEPAXH@Z")() throw(...);
+class Gen007683D0
+{
+public:
+	__forceinline void handle( char *out )
+	{
+		union { void (*symbol)(); void (Gen007683D0::*member)( char * ); } call;
+		call.symbol = &__identifier( "?m@Gen_007683d0@@QAEPAXH@Z" );
+		(this->*call.member)( out );
+	}
+};
+
 BFME_BYTE_OUT_CALLEE( 00768590 )
 
 class Gen_002011d0

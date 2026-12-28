@@ -66,7 +66,7 @@ extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$al
 // sizeof(INI) is 0x848: the two locals sit at [esp+0x20] and [esp+0x868].
 // The third load argument is the parse callback; the second is a flag the
 // pinned spelling carries as an int and retail pushes as zero.
-extern void j_0001bb4e();
+extern "C" void __identifier("?parseVideoDefinition@INI@@SAXPAV1@@Z")() throw(...);
 
 
 
@@ -153,9 +153,9 @@ void VideoPlayer::init(void)
 	{
 		INI ini;
 		ini.load(AsciiString("Data\\INI\\Default\\Video.ini"),
-			INI_LOAD_OVERWRITE, 0, (void (*)(INI *))j_0001bb4e);
+			INI_LOAD_OVERWRITE, 0, (void (*)(INI *))__identifier("?parseVideoDefinition@INI@@SAXPAV1@@Z"));
 		ini.load(AsciiString("Data\\INI\\Video.ini"),
-			INI_LOAD_OVERWRITE, 0, (void (*)(INI *))j_0001bb4e);
+			INI_LOAD_OVERWRITE, 0, (void (*)(INI *))__identifier("?parseVideoDefinition@INI@@SAXPAV1@@Z"));
 
 		for (unsigned int index = 0;
 			index < (unsigned int)(g_bfmeVideoTableEnd - g_bfmeVideoTableBegin);

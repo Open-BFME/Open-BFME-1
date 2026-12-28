@@ -20,6 +20,7 @@
 // g_Va01306E04, and ReleaseResources releases and clears exactly those two.
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes/Win32/HRESULT.h"
+extern "C" void __identifier("??0LightEnvironmentClass@@QAE@XZ")() throw(...);
 
 // The manager holds no pointer to these: retail addresses both buffers as
 // globals, ReAcquireResources filling them and ReleaseResources emptying them.
@@ -69,7 +70,7 @@ extern ShadowBuffer *g_Va01306E08;
 class ShadowLightEnvironment007AF5A0
 {
 public:
-	ShadowLightEnvironment007AF5A0();
+	__forceinline ShadowLightEnvironment007AF5A0() { union { void (*raw)(); void (ShadowLightEnvironment007AF5A0::*call)(); } u; u.raw = __identifier("??0LightEnvironmentClass@@QAE@XZ"); (this->*u.call)(); }
 	~ShadowLightEnvironment007AF5A0();
 
 private:

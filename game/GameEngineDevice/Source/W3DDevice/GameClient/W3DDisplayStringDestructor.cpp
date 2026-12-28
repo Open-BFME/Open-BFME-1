@@ -54,7 +54,7 @@
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
 
-// This unit's DisplayString view emits an inline getText that differs from
+// This unit's W3DDisplayStringBase view emits an inline getText that differs from
 // retail's 0x00410080; rename it so only retail-equal copies carry the
 // name in the link. The calls in this file are unchanged.
 #define getText getText_LocalView

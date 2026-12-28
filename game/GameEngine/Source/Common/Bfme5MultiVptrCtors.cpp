@@ -68,13 +68,13 @@ class BfmeRA { public: BFME_TABLE_BASE virtual void a0() = 0; };
 class BfmeRB_005F2D20 { public: BFME_TABLE_BASE BFME_TABLE_SLOT( b0, BfmeRB_005F2D20, "??_EButterflyDrawModuleInfo@FXParticleSystem@@UAEPAXI@Z" ) BFME_TABLE_SLOT( b1, BfmeRB_005F2D20, "?LoadPostProcess@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXXZ" ) BFME_TABLE_SLOT( b2, BfmeRB_005F2D20, "?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ" ) BFME_TABLE_SLOT( b3, BfmeRB_005F2D20, "?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" ) };
 class BfmeRB_005F6530 { public: BFME_TABLE_BASE BFME_TABLE_SLOT( b0, BfmeRB_005F6530, "??_EQuadDrawModuleInfo@FXParticleSystem@@UAEPAXI@Z" ) BFME_TABLE_SLOT( b1, BfmeRB_005F6530, "?LoadPostProcess@QuadDrawModuleInfo@FXParticleSystem@@UAEXXZ" ) BFME_TABLE_SLOT( b2, BfmeRB_005F6530, "?GetSnapshotName@QuadDrawModuleInfo@FXParticleSystem@@UAEPBDXZ" ) BFME_TABLE_SLOT( b3, BfmeRB_005F6530, "?DoXfer@QuadDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" ) };
 
-class BfmeRMiddle : public BfmeR0, public BfmeRA
+class ParticleModule005F2CA0 : public BfmeR0, public BfmeRA
 {
 public:
-	BfmeRMiddle(void *first, void *second);			// retail 0x00041CBD
+	ParticleModule005F2CA0(void *first, void *second);			// retail 0x00041CBD
 };
 
-class Gen_005F2D20 : public BfmeRMiddle, public BfmeRB_005F2D20
+class Gen_005F2D20 : public ParticleModule005F2CA0, public BfmeRB_005F2D20
 {
 public:
 	BFME_TABLE_SLOT( r0, BfmeR0, "??_GGen_dtor_005ebb00@@UAEPAXI@Z" )
@@ -92,7 +92,7 @@ public:
 	Gen_005F2D20(void *first, void *second);
 };
 
-class Gen_005F6530 : public BfmeRMiddle, public BfmeRB_005F6530
+class Gen_005F6530 : public ParticleModule005F2CA0, public BfmeRB_005F6530
 {
 public:
 	BFME_TABLE_SLOT( r0, BfmeR0, "??_GGen_dtor_005eba00@@UAEPAXI@Z" )
@@ -143,13 +143,13 @@ Gen_002D7770::Gen_002D7770(void *first, void *second)
 
 // ??0Gen_005F2D20@@QAE@PAX0@Z
 Gen_005F2D20::Gen_005F2D20(void *first, void *second)
-	: BfmeRMiddle(first, second)
+	: ParticleModule005F2CA0(first, second)
 {
 }
 
 // ??0Gen_005F6530@@QAE@PAX0@Z
 Gen_005F6530::Gen_005F6530(void *first, void *second)
-	: BfmeRMiddle(first, second)
+	: ParticleModule005F2CA0(first, second)
 {
 }
 

@@ -37,7 +37,7 @@ public:
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001f438@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched
 	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??0BfmeScopeCO@@QAE@PAXPAVBfmeTargetCN@@0@Z=?j_0001f438@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??0BfmeScopeCO@@QAE@PAXPAVBfmeTargetCN@@0@Z=??0Gen004502D0ParserRegistration@@QAE@PAXPAVDataChunkInput@@PAVAsciiString@@@Z")
 	~BfmeScopeCO()
 	{
 		m_bfmeVfCO = __identifier("??_7BfmeParserBindingBaseVE@@6B@");

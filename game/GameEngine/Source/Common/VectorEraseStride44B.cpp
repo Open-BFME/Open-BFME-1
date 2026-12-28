@@ -9,11 +9,12 @@
 // no vptr; pinned in targets/game/reverse/symbols.csv as ??1Gen_dtor_0002a8bab@@QAE@XZ.
 
 #include <vector>
+extern "C" void __identifier("??1S4Elem007746E0@@QAE@XZ")() throw(...);
 
 struct Gen_dtor_0002a8bab
 {
 	char m_bytes[ 0x2c ];
-	~Gen_dtor_0002a8bab();
+	__forceinline ~Gen_dtor_0002a8bab() { union { void (*raw)(); void (Gen_dtor_0002a8bab::*call)(); } u; u.raw = __identifier("??1S4Elem007746E0@@QAE@XZ"); (this->*u.call)(); }
 };
 
 template class _STL::vector<Gen_dtor_0002a8bab>;

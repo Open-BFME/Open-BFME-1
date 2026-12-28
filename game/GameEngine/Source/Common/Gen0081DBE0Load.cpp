@@ -11,7 +11,7 @@
 
 #include "Common/INI/INI.h"
 
-extern void j_0001bb4e();
+extern "C" void __identifier("?parseVideoDefinition@INI@@SAXPAV1@@Z")() throw(...);
 
 // INI::load at 0x00853CB0 (matched in INILoadBFMERetail.cpp) takes an Xfer*
 // and the block parser; INI.h still declares it as (AsciiString, int, int,
@@ -56,5 +56,5 @@ void Gen_0081DBE0::bfmeLoad_0081DD20(const char *filename)
 	bfmeAssign(m_bfmeNameA, filename);
 
 	INI ini;
-	(ini.*bfmeIniLoadPmf())(AsciiString(filename), 1, 0, (void *)j_0001bb4e);
+	(ini.*bfmeIniLoadPmf())(AsciiString(filename), 1, 0, (void *)__identifier("?parseVideoDefinition@INI@@SAXPAV1@@Z"));
 }

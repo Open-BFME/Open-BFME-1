@@ -1,3 +1,4 @@
+extern "C" void __identifier("?CreatePassThroughMessage@AptTranslator@@QAEXPAURva005A6470MouseEvent@@@Z")() throw(...);
 // cl: /O2 /Ob0
 // readable body of ??0LookAtTranslator@@: game/GameEngine/Source/GameClient/MessageStream/LookAtXlat.cpp
 
@@ -38,7 +39,7 @@ public:
 	virtual ~LookAtTranslator();
 	virtual void translate();
 	void fillFromMessage(const GameMessage *msg);
-	void emit(LookAtEvent *event);
+	__forceinline void emit(LookAtEvent * a0) { union { void (*raw)(); void (LookAtTranslator::*call)(LookAtEvent *); } u; u.raw = __identifier("?CreatePassThroughMessage@AptTranslator@@QAEXPAURva005A6470MouseEvent@@@Z"); (this->*u.call)(a0); }
 	void emitSelectedA();
 	void emitSelectedB();
 

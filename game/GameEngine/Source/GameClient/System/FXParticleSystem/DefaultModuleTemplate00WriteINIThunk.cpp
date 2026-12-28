@@ -78,8 +78,10 @@ __forceinline void writeStreamText(File &file, const StreamText &text)
 	reinterpret_cast<FileWriteShim *>(&file)->write(
 		text.m_start, (int)(text.m_finish - text.m_start));
 }
-StreamWriter *formatInteger(StreamWriter *stream, unsigned int value);
-StreamWriter *formatReal(StreamWriter *stream, double value);
+extern "C" StreamWriter *__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@K@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@K@Z")(StreamWriter *stream, unsigned int value) throw(...);
+#define formatInteger __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@K@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@K@Z")
+extern "C" StreamWriter *__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")(StreamWriter *stream, double value) throw(...);
+#define formatReal __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")
 extern const float g_rva01075350;
 
 namespace FXParticleSystem {

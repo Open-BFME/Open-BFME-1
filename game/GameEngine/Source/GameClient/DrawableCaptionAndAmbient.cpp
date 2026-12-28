@@ -263,7 +263,7 @@ class View;
 extern View *TheTacticalView;
 static inline TacticalView *tacticalView() { return (TacticalView *)TheTacticalView; }
 extern InGameUI *TheInGameUI;
-extern void j_0003ee55();
+extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Drawable.h
 class Drawable
@@ -365,7 +365,7 @@ void Drawable::drawCaption()
 
 	geometry->get( (Rva0087DC00Vec *)&center );
 	typedef const Coord3D *(__fastcall *PositionCall)( Drawable * );
-	const Coord3D *position = ((PositionCall)j_0003ee55)( this );
+	const Coord3D *position = ((PositionCall)__identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ"))( this );
 	center.x += position->x;
 	center.y += position->y;
 	center.z += position->z;

@@ -32,10 +32,10 @@ public:
 	virtual void slot1();
 };
 
-class BfmeRMiddle : public BfmeR0, public BfmeR1
+class ParticleModule005F2CA0 : public BfmeR0, public BfmeR1
 {
 public:
-	BfmeRMiddle(void *first, void *second);
+	ParticleModule005F2CA0(void *first, void *second);
 };
 
 namespace FXParticleSystem
@@ -86,7 +86,7 @@ public:
 	unsigned int m_value22;
 };
 class RenderObjectDrawModule
-	: public ::BfmeRMiddle, public RenderObjectDrawModuleInfo
+	: public ::ParticleModule005F2CA0, public RenderObjectDrawModuleInfo
 {
 public:
 	RenderObjectDrawModule(TrackingPtr<ParticleSystem> &system,
@@ -100,7 +100,7 @@ public:
 // ??0RenderObjectDrawModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBX@Z
 RenderObjectDrawModule::RenderObjectDrawModule(
 	TrackingPtr<ParticleSystem> &system, const void *source)
-	: ::BfmeRMiddle(&system, const_cast<void *>(source)),
+	: ::ParticleModule005F2CA0(&system, const_cast<void *>(source)),
 	  RenderObjectDrawModuleInfo()
 {
 	const unsigned char *bytes = static_cast<const unsigned char *>(source);

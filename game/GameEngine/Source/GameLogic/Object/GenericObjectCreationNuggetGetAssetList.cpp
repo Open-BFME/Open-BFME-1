@@ -1,3 +1,4 @@
+extern "C" void __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z")() throw(...);
 // Open-BFME: GenericObjectCreationNugget asset collection, retail 0x001D7F90.
 // The adjacent constructor fixes the vector, string, FX, and particle fields.
 
@@ -43,7 +44,7 @@ public:
 class Gen_002DDCC0Target
 {
 public:
-	void bfmeForward(void *first, void *second);
+	__forceinline void bfmeForward(void * a0, void * a1) { union { void (*raw)(); void (Gen_002DDCC0Target::*call)(void *, void *); } u; u.raw = __identifier("?bfmeSetSize@BfmeShadowPart@@QAEXMM@Z"); (this->*u.call)(a0, a1); }
 };
 
 // The thunk at 0x00017A12 reaches the matched ThingTemplate row 0x00144DC0.

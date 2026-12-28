@@ -45,7 +45,7 @@ public:
 // the linked name of the value this factory hands initFromINIMultiProc is the
 // address-identified thunk ?j_0001ab2c@@YAXXZ (matched row in
 // game/gen_small/gthunks_029.cpp). Name that exact row for the callback.
-void __cdecl j_0001ab2c();
+extern "C" void __identifier("?Rva007504A0@@YAXPAVGen00850920@@@Z")() throw(...);
 
 class W3DBuffDraw
 {
@@ -59,6 +59,6 @@ ModuleData *W3DBuffDraw::friend_newModuleData(INI *ini)
 	W3DBuffDrawModuleData *data = new W3DBuffDrawModuleData;
 	if (ini)
 		ini->initFromINIMultiProc(data,
-			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(&j_0001ab2c));
+			reinterpret_cast<void (__cdecl *)(MultiIniFieldParse &)>(&__identifier("?Rva007504A0@@YAXPAVGen00850920@@@Z")));
 	return (ModuleData *)data;
 }

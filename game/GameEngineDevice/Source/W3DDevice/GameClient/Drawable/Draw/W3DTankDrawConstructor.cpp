@@ -107,7 +107,7 @@ private:
 // already matched W3DTankDraw::createEmitters implementation at 0x0077EC40.
 // Dispatched through the thunk's own name so the emitted call targets retail's
 // ILT address directly.
-extern void j_0001b32e();
+extern "C" void __identifier("?createEmitters@W3DTankDraw@@IAEXXZ")() throw(...);
 class CreateEmitters001B32E {};
 
 // ??0W3DTankDraw@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -123,6 +123,6 @@ W3DTankDraw::W3DTankDraw(Thing *thing, const ModuleData *moduleData)
 	m_lastDirection.z = 0.0f;
 
 	typedef void (CreateEmitters001B32E::*Fn)();
-	union { void (*fn)(); Fn call; } u = { j_0001b32e };
+	union { void (*fn)(); Fn call; } u = { __identifier("?createEmitters@W3DTankDraw@@IAEXXZ") };
 	(((CreateEmitters001B32E *)this)->*u.call)();
 }

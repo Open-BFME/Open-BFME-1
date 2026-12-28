@@ -304,7 +304,7 @@ Bool Pathfinder::adjustDestination(Object *obj,const LocomotorSet &locomotorSet,
 
 #pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@RadiusContract003DEE30@@QAEPAV12@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?getRadiusAndCenter@Pathfinder@RadiusContract003DEE30@@IAEXPBVObject@2@AAHAA_N@Z=?getRadiusAndCenter@Pathfinder@@IAEXPBVObject@@AAHAA_N@Z")
-#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
+#pragma comment(linker, "/alternatename:?friend_getFinalOverride@BfmeOverridable@RadiusContract003DEE30@@QAEPAV12@XZ=?j_000022bb@@YAXXZ")
 #pragma comment(linker, "/alternatename:?call@Rva003F4F70@@QAE_NPBUICoord2D@@HPAU2@PAX@Z=?j_0000e28c@@YAXXZ")
 #pragma comment(linker, "/alternatename:?test@BfmeCellTesterRva003F5340@@QAE_NHH@Z=?j_00046e6b@@YAXXZ")
 #pragma comment(linker, "/alternatename:_bfmeRetailCritterDesyncLog=_bfmeRetailCritterDesyncLog")

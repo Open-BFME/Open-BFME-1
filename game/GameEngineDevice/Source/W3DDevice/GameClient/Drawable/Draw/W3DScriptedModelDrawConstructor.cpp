@@ -15,6 +15,8 @@
 #include <vector>
 #include <stddef.h>
 #include <string.h>
+extern "C" void __identifier("?invoke@Rva00769710ByteOutForwarder@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??1?$vector@UGen_t_00770500_p24cd@@V?$allocator@UGen_t_00770500_p24cd@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 
 
 typedef bool Bool;
@@ -94,7 +96,7 @@ class Gen_uwm_00034329
 {
 public:
 	Gen_uwm_00034329() : m_00(0), m_04(0), m_08(0) {}
-	~Gen_uwm_00034329();
+	__forceinline ~Gen_uwm_00034329() { union { void (*raw)(); void (Gen_uwm_00034329::*call)(); } u; u.raw = __identifier("??1?$vector@UGen_t_00770500_p24cd@@V?$allocator@UGen_t_00770500_p24cd@@@_STL@@@_STL@@QAE@XZ"); (this->*u.call)(); }
 
 	int m_00;
 	int m_04;
@@ -148,7 +150,7 @@ public:
 class WeaponRecoilInfoVectorRva00769710
 {
 public:
-	WeaponRecoilInfoVectorRva00769710();
+	__forceinline WeaponRecoilInfoVectorRva00769710() { union { void (*raw)(); void (WeaponRecoilInfoVectorRva00769710::*call)(); } u; u.raw = __identifier("?invoke@Rva00769710ByteOutForwarder@@QAEXXZ"); (this->*u.call)(); }
 	~WeaponRecoilInfoVectorRva00769710();
 
 	void *m_start;

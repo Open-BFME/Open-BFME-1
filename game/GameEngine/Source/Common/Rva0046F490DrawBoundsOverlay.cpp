@@ -32,7 +32,7 @@ struct Rva00579160Manager
 	Rva0046CA40Result computeThreshold(void *obj);	// retail ILT 0x0002E249 -> 0x0046CA40
 };
 // Nothing defines computeThreshold; bind the call to its pinned ILT.
-#pragma comment(linker, "/alternatename:?computeThreshold@Rva00579160Manager@@QAE?AURva0046CA40Result@@PAX@Z=?j_0002e249@@YAXXZ")
+#pragma comment(linker, "/alternatename:?computeThreshold@Rva00579160Manager@@QAE?AURva0046CA40Result@@PAX@Z=?lookupThreshold_0046CA40@Rva0046CA40Owner@@QAE?AURva0046CA40Result@@PBD@Z")
 // Retail's manager global at 0x012F19E8 is EA's WindowManager singleton (defined
 // in GameClient/GUI/WindowManager.cpp); the TU-local Rva00579160Manager view
 // above is reached by casting the canonical global.

@@ -1,3 +1,4 @@
+extern "C" void __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z")() throw(...);
 // Retail vtable 0x0107C7D0: BfmeParserBindingBaseVE's vftable, i.e.
 // ??_7BfmeParserBindingBaseVE@@6B@ (targets/game/reverse/dir32_addresses.csv).
 // The declaration carries no C++ name: __identifier spells the retail symbol
@@ -80,7 +81,7 @@ public:
 class Rva0035BFB0CallTarget
 {
 public:
-	bool invoke(void *first, void *second);
+	__forceinline bool invoke(void * a0, void * a1) { union { void (*raw)(); bool (Rva0035BFB0CallTarget::*call)(void *, void *); } u; u.raw = __identifier("?bfmeReadScripts_0035BFB0@Rva00352810ParserRegistration@@QAE_NAAVDataChunkInput@@ABVAsciiString@@@Z"); return (this->*u.call)(a0, a1); }
 };
 
 class BfmeOwnCP : public BfmeBaseVE
