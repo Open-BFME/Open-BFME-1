@@ -126,8 +126,7 @@ static BFMEW3DNewDataProc volatile s_keepFactoryDataProcs[] = {
 	&W3DPropDraw::friend_newModuleData,
 	&W3DDependencyModelDraw::friend_newModuleData,
 	&W3DProjectileStreamDraw::friend_newModuleData,
-	&W3DModelDraw::friend_newModuleData,
-	&W3DTruckDraw::friend_newModuleData
+	&W3DModelDraw::friend_newModuleData
 };
 
 typedef Module *(*BFMEW3DNewInstanceProc)(Thing *, const ModuleData *);

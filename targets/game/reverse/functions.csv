@@ -151503,7 +151503,7 @@ uw_00c00380,,0x00C00380,11,game/GameEngine/Source/GameLogic/Object/Upgrade/Geome
 uw_00c003a0,,0x00C003A0,11,game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgradeFactories.cpp,matched,gen-funclet;parent=?friend_newModuleData@GeometryUpgrade@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L351
 uw_00c003c0,,0x00C003C0,11,game/GameEngine/Source/GameLogic/Object/Upgrade/TooltipUpgradeFriendNewModuleInstanceThunk.cpp,matched,gen-funclet;parent=?friend_newModuleInstance@TooltipUpgrade@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z;object-symbol=$L308
 uw_00c003e0,,0x00C003E0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
-uw_00c00400,,0x00C00400,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DOverlordTankDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56257
+uw_00c00400,,0x00C00400,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DOverlordTankDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56904;eh-state-pin $L56257->$L56904: retail unwind map (?friend_newModuleData@W3DOverlordTankDraw@@SAPAVModuleData@@PAVINI@@@Z states [0]) binds this address to $L56904;repin-model=claude-opus-5-6
 uw_00c00420,,0x00C00420,11,game/GameEngine/Source/GameLogic/Object/Behavior/SpawnUnitBehaviorFactories.cpp,matched,gen-funclet;parent=?friend_newModuleInstance@SpawnUnitBehavior@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z;object-symbol=$L371
 uw_00c00440,,0x00C00440,11,game/GameEngine/Source/GameLogic/Object/Behavior/OathbreakersFadeAwayBehaviorFriendNewModuleInstanceThunk.cpp,matched,gen-funclet;parent=?friend_newModuleInstance@OathbreakersFadeAwayBehavior@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z;object-symbol=$L308
 uw_00c00480,,0x00C00480,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
@@ -151549,7 +151549,7 @@ uw_00c00960,,0x00C00960,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;obj
 uw_00c00980,,0x00C00980,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c009a0,,0x00C009A0,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DModelDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56118
 uw_00c009c0,,0x00C009C0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
-uw_00c009e0,,0x00C009E0,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DTruckDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56291
+uw_00c009e0,,0x00C009E0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDrawFriendNewModuleDataThunk.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DTruckDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56291
 uw_00c00a00,,0x00C00A00,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c00a20,,0x00C00A20,11,game/GameEngine/Source/GameLogic/Object/Body/PorcupineFormationBodyModuleFriendNewModuleInstanceThunk.cpp,matched,gen-funclet;parent=?friend_newModuleInstance@PorcupineFormationBodyModule@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z;object-symbol=$L308
 uw_00c00a40,,0x00C00A40,11,game/GameEngine/Source/GameLogic/Object/Body/PorcupineFormationBodyModuleFriendNewModuleDataThunk.cpp,matched,gen-funclet;parent=?friend_newModuleData@PorcupineFormationBodyModule@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L335;eh-state-pin $L330->$L335: retail unwind map (?friend_newModuleData@PorcupineFormationBodyModule@@SAPAVModuleData@@PAVINI@@@Z states [0]) binds this address to $L335;repin-model=gpt-6.1-sol
@@ -164925,7 +164925,7 @@ uw_00c49910,,0x00C49910,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;obj
 uw_00c49930,,0x00C49930,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c49950,,0x00C49950,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c49970,,0x00C49970,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
-uw_00c49990,,0x00C49990,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DTreeDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56589
+uw_00c49990,,0x00C49990,11,game/GameEngineDevice/Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp,matched,gen-funclet;parent=?friend_newModuleData@W3DTreeDraw@@SAPAVModuleData@@PAVINI@@@Z;object-symbol=$L56972;eh-state-pin $L56589->$L56972: retail unwind map (?friend_newModuleData@W3DTreeDraw@@SAPAVModuleData@@PAVINI@@@Z states [0]) binds this address to $L56972;repin-model=claude-opus-5-6
 uw_00c499b0,,0x00C499B0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c499d0,,0x00C499D0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
 uw_00c499f0,,0x00C499F0,11,game/gen_small/uw_gen_010.cpp,matched,gen-funclet;object-symbol=$L1243
