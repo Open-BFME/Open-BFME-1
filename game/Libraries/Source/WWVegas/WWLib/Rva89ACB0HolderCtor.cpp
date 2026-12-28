@@ -1,8 +1,8 @@
 // ??0Rva89ACB0Holder@@QAE@PAVBfmeHeld99CB0@@@Z
 // cl: /DNDEBUG /MD /EHsc
 
-// 0x0089CC70, this destructor, is the jump that the row j_0089cc70 owns.
-#pragma comment(linker, "/alternatename:??1Rva0089C860State@@QAE@XZ=??1Q3EhMember0089C900@@QAE@XZ")
+// 0x0089CC70, this destructor, is the jump that ~Q4Sub00C9CC70 owns.
+#pragma comment(linker, "/alternatename:??1Rva0089C860State@@QAE@XZ=??1Q4Sub00C9CC70@@QAE@XZ")
 // 0x0089C860 is the one body of this constructor; its row names it initialize().
 #pragma comment(linker, "/alternatename:??0Rva0089C860State@@QAE@H@Z=?initialize@Rva0089C860State@@QAEPAV1@H@Z")
 extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);

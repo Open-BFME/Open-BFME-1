@@ -54,10 +54,10 @@ public:
 	}
 };
 
-class Q3EhMember0089C900
+class Q4Sub00C9CC70
 {
 public:
-	~Q3EhMember0089C900();
+	~Q4Sub00C9CC70();
 };
 
 class Q4Base00D35D68
@@ -121,7 +121,7 @@ public:
 
 private:
 	char m_gap0[ 8 - 4 ];
-	Q3EhMember0089C900 m_sub;
+	Q4Sub00C9CC70 m_sub;
 	char m_gap1[ 0x18 - 9 ];
 	int m_flag;
 	char m_gap2[ 0x20 - 0x1C ];

@@ -47,14 +47,14 @@ private:
 };
 
 // The child teardown this base destructor reaches is an ILT thunk in retail:
-// the call at +0x6C of the 0x008BEDC0 body lands on ?j_0089cc70@@YAXXZ
+// the call at +0x6C of the 0x008BEDC0 body lands on ??1Q4Sub00C9CC70@@QAE@XZ
 // (0x0089CC70), whose matched five-byte body lives in
-// game/gen_small/thunks_037.cpp.  That decorated symbol is what the call must
+// GameClient/EvaSideSoundsArrayDtor.cpp.  That decorated symbol is what the call must
 // relocate against; VC7.1 reserves __thiscall in a free-function-pointer
 // typedef, so the pointer-to-member cast idiom (as BfmeConv1002.cpp uses for
 // the same ?j_0003f5da ILT) keeps the proven shape: ECX holds the child, the
 // dtor takes no stack argument and its callee pops none.
-extern "C" void __identifier("??1Q3EhMember0089C900@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1Q4Sub00C9CC70@@QAE@XZ")() throw(...);
 struct BfmeChildDtorThunk1285 { void Call(); };
 typedef void (BfmeChildDtorThunk1285::*BfmeChildDtorCall1285)();
 
@@ -81,7 +81,7 @@ public:
 		BfmeChildB *child = m_child;
 		if (child)
 		{
-			fnCast.asFunction = __identifier("??1Q3EhMember0089C900@@QAE@XZ");
+			fnCast.asFunction = __identifier("??1Q4Sub00C9CC70@@QAE@XZ");
 			(reinterpret_cast<BfmeChildDtorThunk1285 *>(child)->*fnCast.asMember)();
 			TheBfmeFree(child, 0x10);
 		}

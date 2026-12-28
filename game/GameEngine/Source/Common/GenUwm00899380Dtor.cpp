@@ -22,10 +22,10 @@ extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 
-class Q3EhMember0089C900
+class Q4Sub00C9CC70
 {
 public:
-	~Q3EhMember0089C900();
+	~Q4Sub00C9CC70();
 };
 
 extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
@@ -103,7 +103,7 @@ public:
 	~Gen_uwm_00899380();
 
 	char m_gap0[8 - 4];
-	Q3EhMember0089C900 m_sub;
+	Q4Sub00C9CC70 m_sub;
 	char m_gap1[0x18 - 9];
 	int m_flag;
 	BFME_TABLE_SLOT( tableSlot06, Q4Base00D35D68, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )

@@ -59,14 +59,14 @@ private:
 	BfmeStringData1286 *m_data;
 };
 
-extern "C" void __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )() throw( ... );
+extern "C" void __identifier( "??1Q4Sub00C9CC70@@QAE@XZ" )() throw( ... );
 class BfmeChildB
 {
 public:
 	__forceinline ~BfmeChildB()
 	{
 		union { void (*symbol)(); void (BfmeChildB::*member)(  ); } call;
-		call.symbol = &__identifier( "??1Q3EhMember0089C900@@QAE@XZ" );
+		call.symbol = &__identifier( "??1Q4Sub00C9CC70@@QAE@XZ" );
 		(this->*call.member)(  );
 	}
 

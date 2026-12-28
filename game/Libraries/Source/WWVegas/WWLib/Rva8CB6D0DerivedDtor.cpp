@@ -47,7 +47,6 @@ extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 
-#pragma comment(linker, "/alternatename:??1Q4Sub00C9CC70@@QAE@XZ=??1Q3EhMember0089C900@@QAE@XZ")
 class Q3EhMember0089C900
 {
 public:

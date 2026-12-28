@@ -121168,7 +121168,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_00894780@@YAXXZ,,0x00894780,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c94660
 ?j_00894790@@YAXXZ,,0x00894790,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c94160
 ?j_008976e0@@YAXXZ,,0x008976E0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=thunk_FUN_00c9c900
-?j_0089cc70@@YAXXZ,,0x0089CC70,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c9c900
 ?j_008bd7e0@@YAXXZ,,0x008BD7E0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00cac620
 ?j_008feb60@@YAXXZ,,0x008FEB60,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00deb810
 ?j_008fff30@@YAXXZ,,0x008FFF30,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00cffd60
@@ -173611,3 +173610,4 @@ _D3DXVec4Transform@12,,0x009FAA48,6,game/Libraries/Source/D3DX9/D3DXMathDispatch
 ?Set_Box_Display_Mask@BoxRenderObjClass@@SAXH@Z,,0x00956A70,10,game/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00956a70-box-display-mask.md;stores BoxRenderObjClass::DisplayMask 0x0134B20C;model=claude-opus-5-6;host=Chartreuse
 ?__insert_grouping@_STL@@YAHPAG0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@GGGH@Z,,0x00845BD0,5,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingWide.cpp,matched,STLport num_put.cpp; tail jump to __insert_grouping_aux<wchar_t>;model=claude-opus-5-6;host=Chartreuse
 ?Set_Collision_Box_Display_Mask@WW3D@@SAXH@Z,,0x008FD350,5,game/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,matched,tail jump to BoxRenderObjClass::Set_Box_Display_Mask; W3DDisplay::init calls it;model=claude-opus-5-6;host=Chartreuse
+??1Q4Sub00C9CC70@@QAE@XZ,,0x0089CC70,5,game/GameEngine/Source/GameClient/EvaSideSoundsArrayDtor.cpp,matched,tail jump to ??1Q3EhMember0089C900 0x0089C900; the Apt destructors and unwind funclets call it;model=claude-opus-5-6;host=Chartreuse

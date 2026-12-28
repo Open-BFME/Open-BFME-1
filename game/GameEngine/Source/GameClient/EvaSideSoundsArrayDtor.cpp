@@ -88,3 +88,16 @@ Q3EhMember0089C900::~Q3EhMember0089C900()
 		self->m_elements = 0;
 	}
 }
+
+// Retail 0x0089CC70 is a 5-byte jump to the destructor above. The polymorphic
+// Apt destructors and their unwind funclets release the member through it.
+class Q4Sub00C9CC70
+{
+public:
+	~Q4Sub00C9CC70();
+};
+
+Q4Sub00C9CC70::~Q4Sub00C9CC70()
+{
+	reinterpret_cast<Q3EhMember0089C900 *>(this)->~Q3EhMember0089C900();
+}
