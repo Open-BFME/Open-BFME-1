@@ -108,4 +108,38 @@ namespace D3DXShader
 	Rva00A92B55PSProgram::~Rva00A92B55PSProgram()
 	{
 	}
+
+	class CVSProgram : public CShaderProgram
+	{
+	public:
+		virtual ~CVSProgram() {}
+		virtual long IndexSemantic(CArgument *argument, int index);
+		virtual long GenerateCode(ID3DXBuffer **buffer, CProgram *program);
+
+	protected:
+		virtual long InitCaps();
+		virtual long Translate();
+		virtual long Constrain();
+		virtual int ViolatesPortConstraints(CInstruction *instruction, unsigned int *);
+		virtual long EmitInstructions();
+		virtual long PatternMatch();
+		virtual long ValidateOutput();
+		virtual int ViolatesWriteLim(CInstruction *instruction, unsigned int);
+		virtual long EmitVersion();
+		virtual long EmitDCL(CArgument *argument, unsigned long *);
+		virtual long EmitSize();
+		virtual long EmitSrc(unsigned long, unsigned long, unsigned long);
+		virtual long FindOutput(CArgument *argument, unsigned long &, unsigned long &, int *);
+		virtual long FindInput(CArgument *argument, unsigned long &, unsigned long &);
+	};
+
+	class Rva00A95F8EVSProgram : public CVSProgram
+	{
+	public:
+		virtual ~Rva00A95F8EVSProgram();
+	};
+
+	Rva00A95F8EVSProgram::~Rva00A95F8EVSProgram()
+	{
+	}
 }
