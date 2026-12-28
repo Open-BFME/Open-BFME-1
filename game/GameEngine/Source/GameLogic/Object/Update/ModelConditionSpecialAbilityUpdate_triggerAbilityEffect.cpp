@@ -99,6 +99,9 @@ struct Rva00298680ResultData
 	Int m_references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct Rva0025ED50WideResult
 {
 	Rva00298680ResultData *value;
@@ -108,7 +111,7 @@ struct Rva0025ED50WideResult
 	~Rva0025ED50WideResult()
 	{
 		if (--value->m_references == 0)
-			delete value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(value);
 	}
 
 	Object *next(Object *&object)
