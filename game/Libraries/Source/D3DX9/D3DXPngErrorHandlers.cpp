@@ -25,3 +25,9 @@ void __cdecl Rva00A29B5FPngWriteError(D3DX::png_struct_def *png_ptr, const char 
 {
 	longjmp(png_ptr->jmpbuf, 1);
 }
+
+// D3DX::png_default_error
+void __stdcall Rva00A62C09PngDefaultError(D3DX::png_struct_def *png_ptr, const char *)
+{
+	longjmp(png_ptr->jmpbuf, 1);
+}
