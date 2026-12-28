@@ -40,13 +40,13 @@ namespace _STL
 {
 class _Locale_impl;
 extern _Locale_impl *_Bfme_classic_locale;
-}
 void rva00C70CA0Release();
+}
 
 void bfmeRva00C6D850InitializeLocale()
 {
     bfmeAssignSlotsVA();
     _STL::_Bfme_classic_locale = (_STL::_Locale_impl *)bfmeTwoTB();
     ++g_bfmeCountWE;
-    atexit(rva00C70CA0Release);
+    atexit(_STL::rva00C70CA0Release);
 }

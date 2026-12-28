@@ -2,6 +2,7 @@ extern "C" unsigned char __identifier("??_7DynamicAudioEventRTS@@6B@")[];
 #define bfmeVftBTB __identifier("??_7DynamicAudioEventRTS@@6B@")
 
 extern "C" void __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
 struct BfmeSubBTB
 {
 	__forceinline void bfmeSetBTB(void *one, void *two)
@@ -10,7 +11,12 @@ struct BfmeSubBTB
 		call.symbol = &__identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z");
 		(this->*call.member)(one, two);
 	}
-	void bfmeCopyBTB(const BfmeSubBTB &that);
+	__forceinline void bfmeCopyBTB(const BfmeSubBTB &that)
+	{
+		union { void (*symbol)(); void (BfmeSubBTB::*member)(const BfmeSubBTB &); } call;
+		call.symbol = &__identifier("??0AudioEventRTS@@QAE@ABV0@@Z");
+		(this->*call.member)(that);
+	}
 	unsigned char m_bfmeHead[4];
 };
 

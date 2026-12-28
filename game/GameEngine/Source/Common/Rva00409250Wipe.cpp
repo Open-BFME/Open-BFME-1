@@ -9,11 +9,18 @@ struct BfmeNode925
 	int extra;
 };
 
+extern "C" void __identifier("??1SubsystemInterface@@UAE@XZ")() throw(...);
+
 class BfmeReg925
 {
 public:
 	void bfmeWipe925();
-	void bfmeFinish925();
+	__forceinline void bfmeFinish925()
+	{
+		union { void (*symbol)(); void (BfmeReg925::*member)(); } call;
+		call.symbol = &__identifier("??1SubsystemInterface@@UAE@XZ");
+		(this->*call.member)();
+	}
 	char *m_vft;
 	char m_pad[4];
 	BfmeNode925 *m_08;
