@@ -486,10 +486,15 @@ public:
 };
 class __declspec(novtable) ModuleInterface {
 public:
-	ModuleInterface(Thing *t, const ModuleData *d) { ((ObjectHelper *)this)->ObjectHelper::ObjectHelper(t, d); }
+	ModuleInterface(Thing *t, const ModuleData *d) { ((ObjectHelper *)(void *)this)->ObjectHelper::ObjectHelper(t, d); }
 	virtual ~ModuleInterface();
 	const ModuleData *m_data;
 	Object *m_object;
+};
+class __declspec(novtable) Rva0002514EMultiBase : public ModuleInterface, public BehaviorModuleInterface, public UpdateModuleInterface {
+public:
+	Rva0002514EMultiBase(Thing *t, const ModuleData *d) : ModuleInterface(t, d) {}
+	virtual ~Rva0002514EMultiBase();
 };
 class __declspec(novtable) DefectionHelperBase : public UpdateModule {
 public:
@@ -498,10 +503,10 @@ public:
 struct SMCPair {
 	unsigned a, b;
 };
-class ObjectSMCHelper : public ModuleInterface, public BehaviorModuleInterface, public UpdateModuleInterface {
+class ObjectSMCHelper : public Rva0002514EMultiBase {
 public:
 	__forceinline ObjectSMCHelper(Thing *t, const ModuleData *d) :
-		ModuleInterface(t, d) {}
+		Rva0002514EMultiBase(t, d) {}
 protected:
 	virtual ~ObjectSMCHelper();
 public:
