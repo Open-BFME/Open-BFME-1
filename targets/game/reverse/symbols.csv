@@ -14857,7 +14857,7 @@ name,address,notes
 ?_M_clear@?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@IAEXXZ,0x0076AAC0,Open-BFME7 retail REL32 target the operator= body at 0x0076ACD0 calls to release the old storage before reallocating; width-60 vector teardown (Q3VectorStorageRelease.cpp)
 ?_M_clear@?$vector@V?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@V?$allocator@V?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@@2@@_STL@@IAEXXZ,0x0002211F,ILT to 0x000BDCA0; the teardown the insert at 0x000BDF20 calls after moving the tail; 0x000BDCA0 walks the old buffer at the same 12-byte stride
 ?_M_clear@?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@IAEXXZ,0x00015DAC,additive: retail call target of the red row ??4?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
-?_M_clear@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@IAEXXZ,0x0001C9B8,Open-BFME5 ILT thunk to the retail AsciiString vector clear body at 0x007578F0
+?_M_clear@?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@IAEXXZ,0x0003588C,ILT to the AsciiString vector clear body 0x000630B0; ilt_oracle CONFIRMED; _M_insert_overflow 0x00063700 calls it
 ?_M_clear@?$vector@VOpen2Elem063700@@V?$allocator@VOpen2Elem063700@@@_STL@@@_STL@@IAEXXZ,0x0003588C,Open2 0x00063700 vector clear (ILT)
 ?_M_clear@?$vector@VOpen2Elem138090@@V?$allocator@VOpen2Elem138090@@@_STL@@@_STL@@IAEXXZ,0x00039707,Open2 0x138090 vector twin callee
 ?_M_clear@?$vector@VOpen2Elem247180@@V?$allocator@VOpen2Elem247180@@@_STL@@@_STL@@IAEXXZ,0x00022534,Open2 0x00247180 vector clear (ILT)
@@ -85986,7 +85986,6 @@ name,address,notes
 ?insertY@W3DRoadBuffer@@IAE_NVVector2@@HM@Z,0x00017977,ILT thunk -> body 0x7073D0; called by insertTee (decode_calls.py)
 ?insertY@W3DRoadBufferInsertYShim@@QAE_NVVector2@@HM@Z,0x007073D0,W3DRoadBuffer incremental-link thunk target through a TU-local forwarding shim
 ?insert_aux@BitVectorInsertAuxShim@_STL@@QAEXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@_N@Z,0x002CBF30,_STL bit vector _M_insert_aux incremental-link thunk target through a TU-local forwarding shim
-?insert_overflow@AsciiStringInsertOverflowShim@_STL@@QAEXPAVAsciiString@@ABV3@ABU__false_type@2@I_N@Z,0x00757C70,_STL vector _M_insert_overflow AsciiString incremental-link thunk target through a TU-local forwarding shim
 ?insert_overflow@CashHackSpecialPowerModuleDataUpgradesInsertOverflowShim@_STL@@QAEXPAUUpgrades@CashHackSpecialPowerModuleData@@ABU34@ABU__false_type@2@I_N@Z,0x00258BF0,_STL vector _M_insert_overflow CashHackSpecialPowerModuleData::Upgrades incremental-link thunk target through a TU-local forwarding shim
 ?insert_overflow@Coord2DCoord3DPairInsertOverflowShim@_STL@@QAEXPAU?$pair@UICoord2D@@UCoord3D@@@2@ABU32@ABU__false_type@2@I_N@Z,0x002EB770,_STL vector _M_insert_overflow pair ICoord2D Coord3D incremental-link thunk target through a TU-local forwarding shim
 ?insert_overflow@DeliverPayloadNuggetPayloadInsertOverflowShim@_STL@@QAEXPAUPayload@DeliverPayloadNugget@@ABU34@ABU__false_type@2@I_N@Z,0x007719C0,_STL vector _M_insert_overflow DeliverPayloadNugget::Payload incremental-link thunk target through a TU-local forwarding shim

@@ -26810,5 +26810,25 @@
   "after_sha256": "71ade2c229465d3d1e38f80381d69a481292f72ba168f05d8fa309132bf7d3dc",
   "evidence": "targets/game/reverse/identity_evidence/005cb9f0-stream-text.md",
   "reason": "ilt_oracle.py contradicts GameWindow::winGetText at 0x005CB9F0 and confirms it at 0x00479B80; the body at 0x005CB9F0 returns a string stream text and its class name is not proven."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WWLib/AsciiStringVectorInsertThunk000112C0.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WWLib/AsciiStringVectorInsertThunk000112C0.cpp",
+  "old_name": "AsciiString",
+  "new_name": "BFMEWaterTrackTextureHandle",
+  "before_sha256": "7344726a984b9d366024c9a155c8041052489a6fcc9e3e9c8e9552a8810c518a",
+  "after_sha256": "279b1e7284aa60a3c16ee0311fdd1d2577c2580cb4fec3a316eb09b58cdd1e75",
+  "evidence": "targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md",
+  "reason": "The jump at 0x000112C0 reaches 0x00757C70, the insert of W3DLaserDraw's texture vector. ilt_oracle.py contradicts the AsciiString name there and confirms it at 0x00063700; the element copy increments a TextureClass reference count."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "AsciiString",
+  "new_name": "BFMEWaterTrackTextureHandle",
+  "before_sha256": "e42926b75afb513959b38d6151948aeb0c7f309ba84b7b5f75628dd49fcb58f0",
+  "after_sha256": "eec57cd20d4a76ff0255d53b19242f4c3eab967d821828ed3dc7a16f24b71bdf",
+  "evidence": "targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md",
+  "reason": "The jump at 0x000112C0 reaches 0x00757C70, the insert of W3DLaserDraw's texture vector. ilt_oracle.py contradicts the AsciiString name there and confirms it at 0x00063700; the element copy increments a TextureClass reference count."
  }
 ]

@@ -3,7 +3,7 @@
 //
 // Two more instantiations of STLport's vector::_M_insert_overflow, landed as
 // relocation-blind twins of
-// game/GameEngine/Source/Common/AsciiStringVectorInsert.cpp (0x00757C70).
+// W3DLaserDrawBfmeConstructor.cpp (0x00757C70, vector of texture handles).
 // Each differs from the model in exactly two callees: the element's copy
 // constructor (reached four times, once per move in the grow) and the
 // routine that releases the old buffer.

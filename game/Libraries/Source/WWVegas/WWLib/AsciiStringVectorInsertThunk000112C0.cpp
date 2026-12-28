@@ -1,9 +1,9 @@
 // cl: /O2 /DNDEBUG /MD /D_STLP_USE_STATIC_LIB
 // stlport
 // The carved 5-byte ILT at 0x000112C0 forwards to the matched
-// vector<AsciiString>::_M_insert_overflow body at 0x00757C70.
+// vector<BFMEWaterTrackTextureHandle>::_M_insert_overflow body at 0x00757C70.
 
-class AsciiString;
+class BFMEWaterTrackTextureHandle;
 
 namespace _STL
 {
@@ -31,5 +31,5 @@ public:
 	}
 };
 
-template class vector<AsciiString, allocator<AsciiString> >;
+template class vector<BFMEWaterTrackTextureHandle, allocator<BFMEWaterTrackTextureHandle> >;
 }

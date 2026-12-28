@@ -46,17 +46,6 @@
 // Use the separately verified retail provider (AsciiStringListClear.cpp); suppress this competing copy.
 namespace _STL { template <> void _List_base<AsciiString, allocator<AsciiString> >::clear(); }
 
-__declspec(noinline) void reconstructAsciiString(AsciiString *dest, const AsciiString &src)
-{
-	if (dest == NULL)
-		return;
-
-	void *data = *reinterpret_cast<void * const *>(&src);
-	*reinterpret_cast<void **>(dest) = data;
-	if (data != NULL)
-		++*reinterpret_cast<unsigned short *>(reinterpret_cast<unsigned char *>(data) + 4);
-}
-
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)

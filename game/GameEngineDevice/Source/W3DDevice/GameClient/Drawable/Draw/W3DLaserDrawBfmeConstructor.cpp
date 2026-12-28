@@ -3,6 +3,8 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas /Igame/Libraries/Source/WWVegas/WWDebug
 // stlport
 
+// Retail compiles STLport without its try/catch wrappers.
+#define _STLP_NO_EXCEPTIONS 1
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector>
 
@@ -552,7 +554,7 @@ W3DLaserDraw::W3DLaserDraw( Thing *thing, const ModuleData* moduleData ) :
 			handle.getSurfaceLevel().Get_Description(surfaceDesc);
 			m_textureAspectRatio = (Real)surfaceDesc.Width/(Real)surfaceDesc.Height;
 		}
-		((std::vector<AsciiString> &)m_textureVector).push_back(*(AsciiString *)&handle);
+		m_textureVector.push_back(handle);
 	}
 
 	Real innerRed, innerGreen, innerBlue, innerAlpha, outerRed, outerGreen, outerBlue, outerAlpha;
