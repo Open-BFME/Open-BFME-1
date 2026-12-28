@@ -13,3 +13,7 @@ The banked source for `?drawBorder@Rva0078E570@@UAEXPAVGameWindow@@@Z` called
 So the retail call is not `winGetText`. The callee is modelled as the
 address-derived `Rva00479B80Window::rva00479B80` (same thiscall sret ABI) and
 pinned to ILT `0x00007E82`; its semantic name is not recovered.
+
+Correction (2026-12-28): the call is winGetText after all. The name sat on the
+wrong body; 0x00479B80 is GameWindow::winGetText and 0x005CB9F0 is a string-stream
+getter. See 005cb9f0-stream-text.md.

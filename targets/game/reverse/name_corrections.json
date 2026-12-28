@@ -26790,5 +26790,25 @@
   "after_sha256": "062bb3bba51a1eb9bc36c34fc3d5bb32ec324d50f7196c3576e2428a251bf989",
   "evidence": "targets/game/reverse/identity_evidence/001523d0-objectid-vector.md",
   "reason": "ilt_oracle.py contradicts the ObjectID vector and Squad names at 0x00033DAC, 0x0036B490, 0x0036B720 and 0x0036B770 and confirms them at 0x001523D0, 0x00152780 and 0x0018B9A0. The first group is the ModifierList store's vector and append method, whose class names are not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv754.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GameWindow.cpp",
+  "old_name": "WinInstanceData",
+  "new_name": "Rva00477E60",
+  "before_sha256": "c5dfdbfbc98891fc43897a1712bb4d01534941bb003b896d75a8b2b91e34a4ef",
+  "after_sha256": "77a90da8afe8e59ffdb206b191e85b0da1a86838696dad6a000ec47e86c01a0c",
+  "evidence": "targets/game/reverse/identity_evidence/005cb9f0-stream-text.md",
+  "reason": "Not a rename: BfmeConv754.cpp is gone because its one body is now GameWindow::winGetText in GameWindow.cpp. WinInstanceData keeps its name there; the tool pairs its old local declaration with an unrelated class."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "GameWindow",
+  "new_name": "Rva005CB9F0StreamText",
+  "before_sha256": "39d488a8cd4cbfcb99ccbb844c42474f9b7418d40b5af3c1450a524dd4bf328f",
+  "after_sha256": "71ade2c229465d3d1e38f80381d69a481292f72ba168f05d8fa309132bf7d3dc",
+  "evidence": "targets/game/reverse/identity_evidence/005cb9f0-stream-text.md",
+  "reason": "ilt_oracle.py contradicts GameWindow::winGetText at 0x005CB9F0 and confirms it at 0x00479B80; the body at 0x005CB9F0 returns a string stream text and its class name is not proven."
  }
 ]

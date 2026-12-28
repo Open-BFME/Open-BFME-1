@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 // stlport
 
@@ -119,10 +118,10 @@ class File
 {
 };
 
-class StreamTextAccessor
+class Rva005CB9F0StreamText
 {
 public:
-	__forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); }
+	StreamText getText();
 };
 
 class StreamWriter
@@ -190,7 +189,7 @@ void writeDefaultPhysicsHeader(const void *self, File *file,
 	reinterpret_cast<StreamWriter *>(&stream)->append(name);
 	reinterpret_cast<StreamWriter *>(&stream)->separate('\n');
 	writeStreamText(*file,
-		reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+		reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 	*flags += 2;
 }
 }

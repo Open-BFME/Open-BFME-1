@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // ?Rva005F0380WriteDefaultHeader@FXParticleSystem@@YAXPBXPAVFile@@PAI@Z
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
@@ -76,7 +75,7 @@ typedef _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> 
 	StreamText;
 typedef _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > OutputStream;
 
-class StreamTextAccessor { public: __forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); } };
+class Rva005CB9F0StreamText { public: StreamText getText(); };
 class StreamWriter {
 public:
 	void indent(int character);
@@ -126,7 +125,7 @@ void Rva005F0380WriteDefaultHeader(const void *self, File *file,
 	reinterpret_cast<StreamWriter *>(&stream)->append(name);
 	reinterpret_cast<StreamWriter *>(&stream)->separate('\n');
 	writeStreamText(*file,
-		reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+		reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 	*flags += 2;
 }
 

@@ -728,8 +728,9 @@ Int GameWindow::winSetText( UnicodeString newText )
 UnicodeString GameWindow::winGetText( void )
 {
 	// return the contents of our text field
-	// m_instData is at GameWindow+0x04 in BFME; this tree lands it at +0x2c.
-	struct BFMEGameWindow { char pad[0x04]; WinInstanceData m_instData; };
+	// Retail 0x00479B80. m_instData is at GameWindow+0x30 in BFME; this tree
+	// lands it at +0x2c.
+	struct BFMEGameWindow { char pad[0x30]; WinInstanceData m_instData; };
 	return ((BFMEGameWindow *)this)->m_instData.getText();
 
 }  // end WinGetText

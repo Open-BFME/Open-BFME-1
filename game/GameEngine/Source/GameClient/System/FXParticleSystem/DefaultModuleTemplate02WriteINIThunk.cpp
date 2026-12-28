@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
 class File {};
@@ -59,7 +58,7 @@ private: basic_stringbuf<C, T, A> buf_;
 typedef _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> > StreamText;
 typedef _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > OutputStream;
 
-class StreamTextAccessor { public: __forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); } };
+class Rva005CB9F0StreamText { public: StreamText getText(); };
 class FileWriteShim {
 public:
 	virtual ~FileWriteShim(); virtual void open(); virtual void close(); virtual void read();
@@ -121,7 +120,7 @@ void DefaultModuleTemplate<3>::writeINI(File &file, unsigned int flags) const
 		writePhysicsVector((INI *)&stream, (void *)flags, "DriftVelocity",
 			drift);
 
-	writeStreamText(file, reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+	writeStreamText(file, reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 	writeINI_part2(&file, &flags);
 }
 }

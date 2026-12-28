@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // Retail 0x005F8FC0. The four velocity-template writeINI methods call this
 // category-4 header writer before serializing their module-specific fields.
 // The category-0 twin at Rva005F0380WriteDefaultHeader.cpp matches the same
@@ -85,9 +84,9 @@ typedef _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> 
 	StreamText;
 typedef _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > OutputStream;
 
-class StreamTextAccessor {
+class Rva005CB9F0StreamText {
 public:
-	__forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); }
+	StreamText getText();
 };
 class StreamWriter {
 public:
@@ -141,7 +140,7 @@ void Rva005F8FC0WriteVelocityHeader(const void *self, File *file,
 	reinterpret_cast<StreamWriter *>(&stream)->append(name);
 	reinterpret_cast<StreamWriter *>(&stream)->separate('\n');
 	writeStreamText(*file,
-		reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+		reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 	*flags += 2;
 }
 

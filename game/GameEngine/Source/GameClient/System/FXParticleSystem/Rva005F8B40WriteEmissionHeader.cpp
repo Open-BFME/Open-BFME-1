@@ -187,5 +187,3 @@ void Rva005F8B40WriteEmissionHeader(const void *self, File *file, unsigned int *
 	*flags += 2;
 }
 
-// Retail 0x0001CA26 jumps to the matched text getter at 0x005CB9F0.
-#pragma comment(linker, "/alternatename:?getText@Rva005CB9F0StreamText@@QAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ=?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")

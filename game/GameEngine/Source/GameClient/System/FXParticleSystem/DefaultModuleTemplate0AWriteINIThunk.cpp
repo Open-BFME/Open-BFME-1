@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // ?writeINI@?$DefaultModuleTemplate@$0A@@FXParticleSystem@@UBEXAAVFile@@I@Z
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
@@ -64,7 +63,7 @@ private: basic_stringbuf<C, T, A> buf_;
 typedef _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> > StreamText;
 typedef _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator<char> > OutputStream;
 
-class StreamTextAccessor { public: __forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); } };
+class Rva005CB9F0StreamText { public: StreamText getText(); };
 class StreamWriter {
 public:
 	void indent(int character);
@@ -159,7 +158,7 @@ void DefaultModuleTemplate<0>::writeINI(File &file, unsigned int flags) const
 		formatReal(writer, maximum);
 		reinterpret_cast<StreamWriter *>(&stream)->separate('\n');
 	}
-	writeStreamText(file, reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+	writeStreamText(file, reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 	writeINI_part2(&file, &flags);
 }
 }

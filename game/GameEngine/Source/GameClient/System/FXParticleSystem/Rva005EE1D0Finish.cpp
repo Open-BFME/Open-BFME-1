@@ -1,4 +1,3 @@
-extern "C" void __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ")() throw(...);
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
@@ -106,9 +105,9 @@ typedef _STL::basic_ostringstream<char, _STL::char_traits<char>, _STL::allocator
 
 class File {};
 
-class StreamTextAccessor {
+class Rva005CB9F0StreamText {
 public:
-    __forceinline StreamText getText() { union { void (*raw)(); StreamText (StreamTextAccessor::*call)(); } u; u.raw = __identifier("?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ"); return (this->*u.call)(); }
+    StreamText getText();
 };
 
 class StreamWriter {
@@ -143,5 +142,5 @@ void Rva005EE1D0Finish(File *file, unsigned int *indent)
 
     reinterpret_cast<StreamWriter *>(&stream)->append("End\n");
     writeStreamText(*file,
-        reinterpret_cast<StreamTextAccessor *>(&stream)->getText());
+        reinterpret_cast<Rva005CB9F0StreamText *>(&stream)->getText());
 }

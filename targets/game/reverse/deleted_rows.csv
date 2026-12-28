@@ -40375,3 +40375,7 @@ Gen_f265_b7a8aa_0036b490,0x0036B490,"gen-shim scaffold placeholder superseded by
 ??0Rva0016A9F0FunctorValueWrapper@@QAE@PAX@Z,0x0016A9F0,renamed ??0PartitionFilterSamePlayer@@QAE@PBVPlayer@@@Z; identity_evidence/01083b5c-partitionfilter-tables.md
 ??_GGen_dtor_0016e510@@UAEPAXI@Z,0x0016E510,renamed ??_GPartitionFilterSamePlayer@@UAEPAXI@Z; identity_evidence/01083b5c-partitionfilter-tables.md
 ?m@Gen_0016aa10@@QAEXXZ,0x0016AA10,renamed ??1PartitionFilterSamePlayer@@UAE@XZ; identity_evidence/01083b5c-partitionfilter-tables.md
+?winGetText@GameWindow@@QAE?AVUnicodeString@@XZ,0x005CB9F0,the name belongs to 0x00479B80; this body is a string-stream getter; identity_evidence/005cb9f0-stream-text.md
+?bfmeGoDPG@BfmeThingDPG@@QAE?AVUnicodeString@@XZ,0x00479B80,renamed GameWindow::winGetText; identity_evidence/005cb9f0-stream-text.md
+?bfmeGetText1176@BfmeW1176@@QAEPAVBfmeS1176@@PAV2@@Z,0x005CAB10,renamed basic_stringbuf<char>::str; identity_evidence/005cb9f0-stream-text.md
+?j_0001ca26@@YAXXZ,0x0001CA26,renamed ?j_0001ca26_rva005CB9F0@@YAXXZ; identity_evidence/005cb9f0-stream-text.md

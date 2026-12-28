@@ -133,10 +133,7 @@ public:
 class Rva00478520 { public: int call(); };
 
 // The native UnicodeString return-value ABI is required here. Retail calls
-// ILT 0x00007E82 -> 0x00479B80, a 30-byte sret getter that reads the string
-// at receiver+0x30; GameWindow::winGetText (0x005CB9F0) reads +4 instead, so
-// this call is modelled by its own address-derived member on the window.
-class BfmeThingDPG { public: UnicodeString bfmeGoDPG(); };
+// ILT 0x00007E82 -> 0x00479B80, GameWindow::winGetText.
 class GameWindowManager;
 extern GameWindowManager *TheWindowManager;
 class Rva0078E570ManagerSlots {
@@ -245,7 +242,7 @@ void Rva0078E570::drawBorder(GameWindow *window)
                 if (((Rva00478520 *)window)->call()) {
                     Int textWidth = 0;
                     ((Rva0078E570ManagerSlots *)TheWindowManager)->getTextSize(
-                        window->winGetFont(), ((BfmeThingDPG *)window)->bfmeGoDPG(), &textWidth, 0, 0);
+                        window->winGetFont(), window->winGetText(), &textWidth, 0, 0);
                     width -= textWidth + 6;
                     x += textWidth + 6;
                 }
