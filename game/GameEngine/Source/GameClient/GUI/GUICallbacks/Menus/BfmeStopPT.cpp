@@ -13,8 +13,8 @@ struct Rva00367E30Logic
 class GameLogic;
 
 extern GameLogic *TheGameLogic;
-extern void j_000445da(void);
-extern void j_00002941(void);
+extern "C" void __identifier("?surrenderQuitMenu@@YAXXZ")() throw(...);
+extern "C" void __identifier("?restartMissionMenu@@YAXXZ")() throw(...);
 
 class BfmeOwnerPT
 {
@@ -44,10 +44,10 @@ int BfmeOwnerPT::bfmeStopPT(void)
 	if (mode == 2)
 		m_bfmeFlagPT = 1;
 
-	j_00002941();
+	__identifier("?restartMissionMenu@@YAXXZ")();
 	return 1;
 
 call_a:
-	j_000445da();
+	__identifier("?surrenderQuitMenu@@YAXXZ")();
 	return 1;
 }

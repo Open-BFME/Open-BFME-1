@@ -21,7 +21,7 @@ public:
 	bool rva005778E0();
 };
 void _bfme_leaveScoreScreen();
-extern void j_00010762(void);
+extern "C" void __identifier("?_bfme_showCampaignReview@@YA_NXZ")() throw(...);
 
 class Rva003BCB00
 {
@@ -110,5 +110,5 @@ void BfmeQ1076::bfmeG1076(int)
 	}
 
 	BFME_GLOBAL_AT(BfmeMessageStream *, &TheMessageStream)->appendMessage(0x1D);
-	j_00010762();
+	__identifier("?_bfme_showCampaignReview@@YA_NXZ")();
 }

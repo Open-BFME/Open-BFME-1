@@ -204,12 +204,12 @@ union Rva0037D840CallValue { void (*freeFunction)(); Rva0037D840Call memberFunct
 union Rva0037F220CallValue { void (*freeFunction)(); Rva0037F220Call memberFunction; };
 union Rva00420360CallValue { void (*freeFunction)(); Rva00420360Call memberFunction; };
 
-extern void j_0000edc7();
-extern void j_0000dfc1();
-extern void j_000012a8();
-extern void j_0000bc21();
+extern "C" void __identifier("?rva0037F190@ExperienceLevelSystem@@QAEXPAURva0037F190Result@@PAVObject@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeMpSkirmishFlagGate@@YG_NPAUBfmeFlagHolder@@PAVBfmeFlagCandidate@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEGAa@@YGPAXPAXPAUBfmeThingEGA@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoEGAb@@YGPAXPAXPAUBfmeThingEGB@@@Z")() throw(...);
 extern void j_00041295();
-extern void j_0001fc53();
+extern "C" void __identifier("?rva00420360@Drawable@@QAEX_NH@Z")() throw(...);
 
 // ?drawableSideFlag@@YA_NPBVThing@@@Z
 static Bool drawableSideFlag( const Thing *thing )
@@ -235,10 +235,10 @@ void Drawable::drawVeterancy()
 	if ( !obj->isKindOf( KINDOF_HORDE ) && !obj->isKindOf( KINDOF_MONSTER ) )
 		return;
 
-	Rva0037F190CallValue find = { j_0000edc7 };
-	Rva0037E810CallValue isValid = { j_0000dfc1 };
-	Rva0037D810CallValue getLevel = { j_000012a8 };
-	Rva0037D840CallValue getRank = { j_0000bc21 };
+	Rva0037F190CallValue find = { __identifier("?rva0037F190@ExperienceLevelSystem@@QAEXPAURva0037F190Result@@PAVObject@@@Z") };
+	Rva0037E810CallValue isValid = { __identifier("?bfmeMpSkirmishFlagGate@@YG_NPAUBfmeFlagHolder@@PAVBfmeFlagCandidate@@@Z") };
+	Rva0037D810CallValue getLevel = { __identifier("?bfmeGoEGAa@@YGPAXPAXPAUBfmeThingEGA@@@Z") };
+	Rva0037D840CallValue getRank = { __identifier("?bfmeGoEGAb@@YGPAXPAXPAUBfmeThingEGB@@@Z") };
 	Rva0037F220CallValue next = { j_00041295 };
 
 	Rva0037F220Iterator pos;
@@ -280,7 +280,7 @@ void Drawable::drawVeterancy()
 
 	if ( draw )
 	{
-		Rva00420360CallValue drawIcons = { j_0001fc53 };
+		Rva00420360CallValue drawIcons = { __identifier("?rva00420360@Drawable@@QAEX_NH@Z") };
 		(draw->*drawIcons.memberFunction)( flag, level );
 	}
 }

@@ -1115,7 +1115,7 @@ class GameSpyStagingRoom;
 
 // Retail reaches the game's name view through the 0x0002C7B4 incremental-link
 // thunk, so the call goes straight at the thunk instead of at a stand-in member.
-extern void j_0002c7b4();
+extern "C" void __identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ")() throw(...);
 
 // The member keeps the thiscall register convention and the hidden return
 // pointer the retail call site used. It has to stay a named direct call: a call
@@ -1130,7 +1130,7 @@ public:
 	UnicodeString rva00385F20()
 	{
 		typedef UnicodeString ( BfmeWolGameNameView::*Fn )();
-		union { void (*fn)(); Fn call; } u = { j_0002c7b4 };
+		union { void (*fn)(); Fn call; } u = { __identifier("?getGameName@GameSpyStagingRoom@@QBE?AVUnicodeString@@XZ") };
 		return (this->*u.call)();
 	}
 };

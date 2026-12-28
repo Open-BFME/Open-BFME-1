@@ -13,11 +13,11 @@ enum ObjectID
 	OBJECT_ID_UNUSED = 0
 };
 
-extern void j_0000876f();
-extern void j_0000bd7f();
-extern void j_000290d2();
-extern void j_0003950e();
-extern void j_0003e56d();
+extern "C" void __identifier("?bfmeInitVSG@BfmeCreditsVSG@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfme_hideBackground@WindowManager@@QAEX_N@Z")() throw(...);
+extern "C" void __identifier("?apply@Rva00465B80@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCommit@Gen_005A4470@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?flag@Rva003BCB00@@QAE_NXZ")() throw(...);
 
 // The timed-operation pump's firstCall binding, retail 0x00435D6E
 // (?fade005651F0@@YAIM_N@Z: unsigned int __cdecl (float, bool)), and the serial key it
@@ -74,7 +74,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0003e56d;
+		thunk.function = __identifier("?flag@Rva003BCB00@@QAE_NXZ");
 		return (this->*thunk.member)();
 	}
 };
@@ -90,7 +90,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0000876f;
+		thunk.function = __identifier("?bfmeInitVSG@BfmeCreditsVSG@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 };
@@ -106,7 +106,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_000290d2;
+		thunk.function = __identifier("?apply@Rva00465B80@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 
@@ -118,7 +118,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0000bd7f;
+		thunk.function = __identifier("?bfme_hideBackground@WindowManager@@QAEX_N@Z");
 		(this->*thunk.member)( hide );
 	}
 };
@@ -134,7 +134,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0003950e;
+		thunk.function = __identifier("?bfmeCommit@Gen_005A4470@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 };

@@ -88,7 +88,7 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 // the 0x0005EEA0 jmp body the out-of-line declaration would bind to.
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
-extern void j_00001a19();
+extern "C" void __identifier("?DestroyGameInfoWindow@@YAXXZ")() throw(...);
 
 Bool LANisShuttingDown = false;
 Bool LANbuttonPushed = false;
@@ -580,7 +580,7 @@ void LanLobbyMenuShutdown( WindowLayout *layout, void *userData )
 		prefs.write();
 	}
 
-	j_00001a19();
+	__identifier("?DestroyGameInfoWindow@@YAXXZ")();
 	// hide menu
 	//layout->hide( TRUE );
 

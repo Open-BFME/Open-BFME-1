@@ -41,7 +41,7 @@ public:
 // names a struct Rva00777E40Element; the copy the fast path makes at retail
 // RVA 0x00039879 is an ILT thunk, so the copy constructor body is reached
 // through that thunk instead of a mangled call of its own.
-extern void j_00039879();
+extern "C" void __identifier("??0?$pair@$$CBUGen_t_00770a90_k4@@UGen_t_00770a90_p12cd@@@_STL@@QAE@ABU01@@Z")() throw(...);
 
 struct Rva00777E40Element
 {
@@ -50,7 +50,7 @@ struct Rva00777E40Element
 	Rva00777E40Element(const Rva00777E40Element &other)
 	{
 		typedef void (Rva00777E40Element::*Fn)(const Rva00777E40Element &);
-		union { void (*fn)(); Fn call; } u = { j_00039879 };
+		union { void (*fn)(); Fn call; } u = { __identifier("??0?$pair@$$CBUGen_t_00770a90_k4@@UGen_t_00770a90_p12cd@@@_STL@@QAE@ABU01@@Z") };
 		(this->*u.call)(other);
 	}
 };

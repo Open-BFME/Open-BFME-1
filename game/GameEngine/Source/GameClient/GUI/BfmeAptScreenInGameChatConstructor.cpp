@@ -134,9 +134,9 @@ private:
 	void *m_ptr;
 };
 
-extern void j_0003df14();
-extern void j_000338ed();
-extern void j_0000acfe();
+extern "C" void __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
 typedef void (*InitRegistrar)(const AsciiString &, Rva00512B70FunctorHolder);
 
 // Already identified registrar routes: the cdecl InitGadgets entry 3DF14,
@@ -150,12 +150,12 @@ public:
  static __forceinline PlainRegistrar plainRegistrar()
  {
   union Bits { PlainRegistrar member; void (*code)(); } bits;
-  bits.code=j_000338ed; return bits.member;
+  bits.code=__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z"); return bits.member;
  }
  static __forceinline ArgRegistrar argRegistrar()
  {
   union Bits { ArgRegistrar member; void (*code)(); } bits;
-  bits.code=j_0000acfe; return bits.member;
+  bits.code=__identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z"); return bits.member;
  }
 };
 
@@ -238,7 +238,7 @@ AptInGameChat::AptInGameChat( void *context )
 			callback.words[0]=(unsigned int)j_00010280;
 			callback.words[1]=0;
 			AsciiString name( "AptInGameChat::InitGadgets" );
-			((InitRegistrar)j_0003df14)( name,
+			((InitRegistrar)__identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z"))( name,
 				Rva00512B70FunctorHolder( FunctorBinding( callback.member, (FunctorTarget *)this ) ) );
 		}
 

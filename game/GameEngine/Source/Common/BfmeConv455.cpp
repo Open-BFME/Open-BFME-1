@@ -1,4 +1,4 @@
-extern void j_000286a0();
+extern "C" void __identifier("?bfmeReset@Gen_0045C1D0@@QAEXXZ")() throw(...);
 
 class BfmeThingBFG
 {
@@ -13,5 +13,5 @@ void BfmeThingBFG::bfmeGoBFG()
 {
 	m_bfmeWidth = 0x280;
 	m_bfmeHeight = 0x1e0;
-	((void (__fastcall *)(BfmeThingBFG *))j_000286a0)(this);
+	((void (__fastcall *)(BfmeThingBFG *))__identifier("?bfmeReset@Gen_0045C1D0@@QAEXXZ"))(this);
 }

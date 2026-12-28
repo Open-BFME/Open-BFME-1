@@ -27,10 +27,10 @@ private:
 	char m_bfmePad[0x10];
 };
 
-class Gen_uwm_008be6d0
+class Gen_008BE660
 {
 public:
-	~Gen_uwm_008be6d0(void);
+	~Gen_008BE660(void);
 
 private:
 	char m_pad[8];
@@ -61,7 +61,7 @@ public:
 	~Gen_008AC620(void);
 
 private:
-	Gen_uwm_008be6d0 m_d;
+	Gen_008BE660 m_d;
 	int m_flag;
 public:
 	BFME_TABLE_SLOT( bfmeSlot0, Gen_008AC620Base, "?invoke@Rva008AC6B0@@QAEXXZ" )

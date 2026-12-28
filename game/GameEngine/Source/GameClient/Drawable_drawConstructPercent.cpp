@@ -291,11 +291,11 @@ union ConstructCenterValue
 
 extern "C" void __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z")() throw(...);
 extern "C" void __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z")() throw(...);
-extern void j_000084b8();
+extern "C" void __identifier("?getTemplate@Thing@@QBEPBVThingTemplate@@XZ")() throw(...);
 
-extern void j_000351d9();
+extern "C" void __identifier("?getCountermeasuresBehaviorInterface@Object@@QBEPBVCountermeasuresBehaviorInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
-extern void j_000239ed();
+extern "C" void __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z")() throw(...);
 
 static __forceinline const Coord3D *constructPosition( Drawable *drawable )
 {
@@ -305,7 +305,7 @@ static __forceinline const Coord3D *constructPosition( Drawable *drawable )
 
 static __forceinline void constructCenter( Drawable *drawable, Coord3D *center )
 {
-	ConstructCenterValue call = { j_000239ed };
+	ConstructCenterValue call = { __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z") };
 	(drawable->*call.memberFunction)( center );
 }
 
@@ -329,7 +329,7 @@ union CaptionFontNameValue
 	void (*freeFunction)();
 	CaptionFontNameCall memberFunction;
 };
-extern void j_0003b75f();
+extern "C" void __identifier("?copyStringAt7C4@Rva00415BF0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
 
 void Drawable::drawConstructPercent()
 {
@@ -350,7 +350,7 @@ void Drawable::drawConstructPercent()
 	{
 		m_constructDisplayString =
 			DRAWABLE_CONSTRUCT_GLOBAL( DisplayStringManager, TheDisplayStringManager )->newDisplayString();
-		CaptionFontNameValue fontNameCall = { j_0003b75f };
+		CaptionFontNameValue fontNameCall = { __identifier("?copyStringAt7C4@Rva00415BF0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ") };
 		GetFontValue getFontCall = { __identifier("?getFont@FontLibraryBFMERetail@@QAEPAVGameFont@@PAVAsciiString@@ME@Z") };
 		AdjustFontSizeValue adjustCall = { __identifier("?adjustFontSize@GlobalLanguageData@@QAEHH@Z") };
 		m_constructDisplayString->setFont(
@@ -363,8 +363,8 @@ void Drawable::drawConstructPercent()
 
 	if ( m_lastConstructDisplayed != obj->m_constructionPercent )
 	{
-		GetTemplateValue getTemplateCall = { j_000084b8 };
-		CountermeasuresValue countermeasuresCall = { j_000351d9 };
+		GetTemplateValue getTemplateCall = { __identifier("?getTemplate@Thing@@QBEPBVThingTemplate@@XZ") };
+		CountermeasuresValue countermeasuresCall = { __identifier("?getCountermeasuresBehaviorInterface@Object@@QBEPBVCountermeasuresBehaviorInterface@@XZ") };
 		UnicodeString buffer;
 		if ( reinterpret_cast<const StringBase<char> *>(
 				&(obj->*getTemplateCall.memberFunction)()->m_name )->endsWithNoCase( "moot" ) &&

@@ -227,7 +227,7 @@ private:
 
 // Retail callback is ILT VA00410B86 (E9 -> RVA005691A0).
 // Keep its address identity; the callback ABI is not invoked here.
-void j_00010b86();
+extern "C" void __identifier("?bfmeFormat@@YGXHPAD_N@Z")() throw(...);
 
 union QuitMenuMethodBits
 {
@@ -311,7 +311,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 		}
 
 		{
-			methodBits.m_words[ 0 ] = reinterpret_cast<unsigned int>( &j_00010b86 );
+			methodBits.m_words[ 0 ] = reinterpret_cast<unsigned int>( &__identifier("?bfmeFormat@@YGXHPAD_N@Z") );
 			methodBits.m_words[ 1 ] = 0;
 			callback = methodBits.m_method;
 			FunctorBinding binding( callback, (FunctorTarget *)this );

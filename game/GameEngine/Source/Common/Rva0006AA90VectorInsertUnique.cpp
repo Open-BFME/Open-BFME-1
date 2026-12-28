@@ -41,7 +41,7 @@ typedef void *(__cdecl *Rva0006AA90CurveFind)(void *, void *, void *,
 // Retail 0x00040566 is the ILT thunk the body reaches the vector insert
 // through; the thunk itself carries no signature, so call it through a
 // same-shaped member pointer (as the other recovered bodies do).
-extern void j_00040566();
+extern "C" void __identifier("?insert@?$vector@URva0006AA90Element@@V?$allocator@URva0006AA90Element@@@_STL@@@_STL@@QAEPAURva0006AA90Element@@PAU3@ABU3@@Z")() throw(...);
 
 class Rva0006AA90Vector
 {
@@ -71,7 +71,7 @@ Rva0006AA90InsertResult Rva0006AA90Vector::insertUnique(
 		typedef void *(Rva0006AA90Vector::*Rva0006AA90Insert)(
 			void *, const void *);
 		union { void (*fn)(); Rva0006AA90Insert call; }
-			insertThunk = { j_00040566 };
+			insertThunk = { __identifier("?insert@?$vector@URva0006AA90Element@@V?$allocator@URva0006AA90Element@@@_STL@@@_STL@@QAEPAURva0006AA90Element@@PAU3@ABU3@@Z") };
 		position = (Rva0006AA90Element *)(this->*insertThunk.call)(
 			position, &value);
 		duplicate = false;

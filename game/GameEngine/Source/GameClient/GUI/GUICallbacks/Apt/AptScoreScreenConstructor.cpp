@@ -185,9 +185,9 @@ public:
 private:
   Rva005717D0FunctorWrapper *m_ptr;
 };
-extern void j_000338ed();
-extern void j_0000acfe();
-extern void j_0003df14();
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")() throw(...);
 class Rva00464ED0RegistryView {
 public:
   typedef void (Rva00464ED0RegistryView::*Plain)(const AsciiString &,
@@ -199,7 +199,7 @@ public:
       void (*raw)();
       Plain p;
     } f;
-    f.raw = j_000338ed;
+    f.raw = __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
     return f.p;
   }
   static __forceinline Arg arg() {
@@ -207,7 +207,7 @@ public:
       void (*raw)();
       Arg p;
     } f;
-    f.raw = j_0000acfe;
+    f.raw = __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
     return f.p;
   }
 };
@@ -316,7 +316,7 @@ static __forceinline void registerArg(BfmeAptScreenScoreScreen *screen,
 static __forceinline void registerRef(BfmeAptScreenScoreScreen *screen,
                                       const char *label, InitMethod method) {
   AsciiString key(label);
-  ((RefCall)j_0003df14)(key, Rva00572D80FunctorHolder(
+  ((RefCall)__identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z"))(key, Rva00572D80FunctorHolder(
                                  InitBinding(method, (FunctorTarget *)screen)));
 }
 BfmeAptScreenScoreScreen::BfmeAptScreenScoreScreen(void *context)

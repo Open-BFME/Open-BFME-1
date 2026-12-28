@@ -114,7 +114,7 @@ public:
 // BFME's saveGame body consumes a fifth message-enable byte at [ebp+0x18]
 // even though its inherited ledger name stops at SnapshotType.  The call site
 // reaches the proven incremental-link thunk at 0x00020CD4.
-extern void j_00020cd4();
+extern "C" void __identifier("?saveGame@GameState@@QAE?AW4SaveCode@@VAsciiString@@VUnicodeString@@W4SaveFileType@@W4SnapshotType@@_N@Z")() throw(...);
 // A pointer-to-member cast preserves the retail thiscall (ECX) without
 // adding fastcall's otherwise-unused EDX setup.  The thunk's five stack
 // parameters are the two string objects, the two enums, and the BFME message
@@ -144,7 +144,7 @@ SaveCode GameState::missionSave()
 		void (*asFunction)();
 		SaveGameCall asMember;
 	} saveGameCast;
-	saveGameCast.asFunction = j_00020cd4;
+	saveGameCast.asFunction = __identifier("?saveGame@GameState@@QAE?AW4SaveCode@@VAsciiString@@VUnicodeString@@W4SaveFileType@@W4SnapshotType@@_N@Z");
 	return (reinterpret_cast<SaveGameCallTarget *>(TheGameState)->*saveGameCast.asMember)(
 		AsciiString(""), desc, SAVE_FILE_TYPE_MISSION, SNAPSHOT_SAVELOAD, true);
 }

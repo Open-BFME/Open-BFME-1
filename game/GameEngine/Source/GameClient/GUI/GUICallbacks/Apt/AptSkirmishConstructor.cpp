@@ -24,24 +24,24 @@ template <>
 int StringBase<unsigned short>::compare(
     const StringBase<unsigned short> &) const throw();
 extern void j_00010924();
-extern void j_00049bc0();
-extern void j_000338ed();
-extern void j_0000acfe();
-extern void j_0003df14();
-extern void j_0000f31c();
-extern void j_00014c4a();
-extern void j_0004711d();
-extern void j_00035e13();
-extern void j_000394f5();
-extern void j_0000a155();
-extern void j_00018e3a();
-extern void j_0000a655();
-extern void j_00021e4f();
-extern void j_0003ffda();
-extern void j_0001ebb9();
-extern void j_0002aced();
-extern void j_0000f074();
-extern void j_000095ac();
+extern "C" void __identifier("??0Rva00566EC0Profile@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeBindRva004650F0@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?apply@Rva00579150@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1033B@BfmeB1033@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?shutdownCurrent@Rva00579160Owner@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?_bfme_exit@BfmeAptScreenSkirmish@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?apply@Rva00579220@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?_bfme_profile@BfmeAptScreenSkirmish@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?_bfme_skirmishProfile@BfmeAptScreenSkirmish@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?_bfme_close@BfmeAptScreenSkirmish@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?personaAccept@BfmeAptScreenSkirmish@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?personaRemove@BfmeAptScreenSkirmish@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?_bfme_personaOk@BfmeAptScreenSkirmish@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?tooltipPlayerLevelIcon@BfmeAptScreenSkirmish@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?_bfme_onInitGadget@BfmeAptScreenSkirmish@@QAEXPBDPAXPAVGameWindow@@@Z")() throw(...);
 class __multiple_inheritance BfmeAptScreenSkirmish;
 class __multiple_inheritance FunctorTarget;
 // Storage-only PMF representation; callbacks are not invoked through this type.
@@ -130,7 +130,7 @@ public:
       void (*raw)();
       void (Rva00566EC0Profile::*member)();
     } f;
-    f.raw = j_00049bc0;
+    f.raw = __identifier("??0Rva00566EC0Profile@@QAE@XZ");
     (this->*f.member)();
   }
   virtual ~Rva00566EC0Profile();
@@ -249,7 +249,7 @@ public:
       void (*raw)();
       Plain p;
     } f;
-    f.raw = j_000338ed;
+    f.raw = __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
     return f.p;
   }
   static __forceinline Plain bind() {
@@ -257,7 +257,7 @@ public:
       void (*raw)();
       Plain p;
     } f;
-    f.raw = j_0000f31c;
+    f.raw = __identifier("?bfmeBindRva004650F0@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
     return f.p;
   }
   static __forceinline Arg arg() {
@@ -265,7 +265,7 @@ public:
       void (*raw)();
       Arg p;
     } f;
-    f.raw = j_0000acfe;
+    f.raw = __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
     return f.p;
   }
 };
@@ -297,7 +297,7 @@ static __forceinline void registerArg(BfmeAptScreenSkirmish *screen,
 static __forceinline void registerRef(BfmeAptScreenSkirmish *screen,
                                       const char *name, FunctorMethod method) {
   AsciiString key(name);
-  ((RefCall)j_0003df14)(key, Rva0057CA50FunctorHolder(FunctorBinding(
+  ((RefCall)__identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z"))(key, Rva0057CA50FunctorHolder(FunctorBinding(
                                  method, (FunctorTarget *)screen)));
 }
 BfmeAptScreenSkirmish::BfmeAptScreenSkirmish(void *context)
@@ -359,24 +359,24 @@ BfmeAptScreenSkirmish::BfmeAptScreenSkirmish(void *context)
     }
     RegistryView *registry = (RegistryView *)(Rva00465200GameWindow *)this;
     registerPlain(this, registry, "AptSkirmish::OnInitialized",
-                  rawMethod((unsigned)j_00014c4a));
-    registerPlain(this, registry, "AptSkirmish::OnClosed", rawMethod((unsigned)j_0004711d));
-    registerPlain(this, registry, "AptSkirmish::Exit", rawMethod((unsigned)j_00035e13));
-    registerPlain(this, registry, "AptSkirmish::Back", rawMethod((unsigned)j_000394f5));
+                  rawMethod((unsigned)__identifier("?apply@Rva00579150@@QAEXH@Z")));
+    registerPlain(this, registry, "AptSkirmish::OnClosed", rawMethod((unsigned)__identifier("?bfmeGo1033B@BfmeB1033@@QAEXH@Z")));
+    registerPlain(this, registry, "AptSkirmish::Exit", rawMethod((unsigned)__identifier("?shutdownCurrent@Rva00579160Owner@@QAEXH@Z")));
+    registerPlain(this, registry, "AptSkirmish::Back", rawMethod((unsigned)__identifier("?_bfme_exit@BfmeAptScreenSkirmish@@QAEXPAX@Z")));
     registerPlain(this, registry, "AptSkirmish::StartGame",
-                  rawMethod((unsigned)j_0000a155));
-    registerPlain(this, registry, "AptSkirmish::Profile", rawMethod((unsigned)j_00018e3a));
+                  rawMethod((unsigned)__identifier("?apply@Rva00579220@@QAEXH@Z")));
+    registerPlain(this, registry, "AptSkirmish::Profile", rawMethod((unsigned)__identifier("?_bfme_profile@BfmeAptScreenSkirmish@@QAEXPBD@Z")));
     registerPlain(this, registry, "AptSkirmish::SkirmishProfile",
-                  rawMethod((unsigned)j_0000a655));
+                  rawMethod((unsigned)__identifier("?_bfme_skirmishProfile@BfmeAptScreenSkirmish@@QAEXPBD@Z")));
     registerPlain(this, registry, "AptSkirmish::Skirmish::PersonaCancel",
-                  rawMethod((unsigned)j_00021e4f));
+                  rawMethod((unsigned)__identifier("?_bfme_close@BfmeAptScreenSkirmish@@QAEXH@Z")));
     registerPlain(this, registry, "AptSkirmish::Skirmish::PersonaAccept",
-                  rawMethod((unsigned)j_0003ffda));
+                  rawMethod((unsigned)__identifier("?personaAccept@BfmeAptScreenSkirmish@@QAEXH@Z")));
     registerPlain(this, registry, "AptSkirmish::Skirmish::PersonaRemove",
-                  rawMethod((unsigned)j_0001ebb9));
+                  rawMethod((unsigned)__identifier("?personaRemove@BfmeAptScreenSkirmish@@QAEXH@Z")));
     registerPlain(this, registry, "AptSkirmish::Skirmish::PersonaOk",
-                  rawMethod((unsigned)j_0002aced));
-    registerBind(this, "Skirmish/tooltipPlayerLevelIcon", rawMethod((unsigned)j_0000f074));
+                  rawMethod((unsigned)__identifier("?_bfme_personaOk@BfmeAptScreenSkirmish@@QAEXPBD@Z")));
+    registerBind(this, "Skirmish/tooltipPlayerLevelIcon", rawMethod((unsigned)__identifier("?tooltipPlayerLevelIcon@BfmeAptScreenSkirmish@@QAEXPAX@Z")));
     registerArg(this, registry, "LevelBarCurrent", (void *)0,
                 rawMethod((unsigned)j_00010924));
     registerArg(this, registry, "LevelBarA", (void *)1,
@@ -387,7 +387,7 @@ BfmeAptScreenSkirmish::BfmeAptScreenSkirmish(void *context)
                 rawMethod((unsigned)j_00010924));
     registerArg(this, registry, "LevelBarD", (void *)4,
                 rawMethod((unsigned)j_00010924));
-    registerRef(this, "AptSkirmish::InitGadgets", rawMethod((unsigned)j_000095ac));
+    registerRef(this, "AptSkirmish::InitGadgets", rawMethod((unsigned)__identifier("?_bfme_onInitGadget@BfmeAptScreenSkirmish@@QAEXPBDPAXPAVGameWindow@@@Z")));
     {
       AsciiString key("APT:OnlineOrNetwork");
       g_rva012F19E8WindowManager->bfme_setAptText(key,

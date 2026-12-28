@@ -157,8 +157,8 @@ private:
 	void *m_ptr;
 };
 
-extern void j_000338ed();
-extern void j_0003df14();
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")() throw(...);
 typedef void (*OptionsInitRegistrar)(const AsciiString &, Rva0055F1B0FunctorHolder);
 // Existing common registrar routes 338ED -> 464ED0 and 3DF14 -> 4628E0
 // consume these pointer-sized intrusive holders with the same retail ABI.
@@ -169,7 +169,7 @@ public:
  static __forceinline PlainRegistrar plainRegistrar()
  {
   union Bits { PlainRegistrar member; void (*code)(); } bits;
-  bits.code=j_000338ed; return bits.member;
+  bits.code=__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z"); return bits.member;
  }
 };
 
@@ -309,7 +309,7 @@ BfmeAptScreenOptions::BfmeAptScreenOptions( void *context )
 			callback.words[0]=(unsigned int)j_0002b33c;
 			callback.words[1]=0;
 			AsciiString name( "AptOptions::InitGadgets" );
-			((OptionsInitRegistrar)j_0003df14)( name,
+			((OptionsInitRegistrar)__identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z"))( name,
 				Rva0055F1B0FunctorHolder( FunctorBinding( callback.member, (FunctorTarget *)this ) ) );
 		}
 

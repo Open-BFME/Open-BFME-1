@@ -10,9 +10,9 @@
 #include "Common/UnicodeString.h"
 #include <vector>
 
-extern void j_00028560();
-extern void j_00047e38();
-extern void j_0002bf0d();
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage@@XZ")() throw(...);
+extern "C" void __identifier("?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z")() throw(...);
 
 template <class Method> __forceinline Method retailMethod(void (*raw)()) {
   union {
@@ -73,7 +73,7 @@ struct Rva005778E0Template {
   UnicodeString field0c;
   const Image *portrait() const {
     typedef const Image *(Rva005778E0Template::*Method)() const;
-    return (this->*retailMethod<Method>(j_00047e38))();
+    return (this->*retailMethod<Method>(__identifier("?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage@@XZ")))();
   }
 };
 struct ScoreRowSortValue {
@@ -145,7 +145,7 @@ bool BfmeAptScreenScoreScreen::rva005778E0() {
       typedef const Rva005778E0Template *(BfmeThingFactory::*FindMethod)(
           const AsciiString &);
       const Rva005778E0Template *object =
-          (TheThingFactory->*retailMethod<FindMethod>(j_00028560))(
+          (TheThingFactory->*retailMethod<FindMethod>(__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")))(
               records[j].getName());
       if (object) {
         ScoreRowSortValue row(&records[j], object);
@@ -185,7 +185,7 @@ bool BfmeAptScreenScoreScreen::rva005778E0() {
     // to the target's contract and emits no extra instruction.
     typedef Rva005778E0Region *(__fastcall *RegionAdapter)(
         LivingWorldRegionManager *, LivingWorldLogic *, const AsciiString &);
-    Rva005778E0Region *region = reinterpret_cast<RegionAdapter>(j_0002bf0d)(
+    Rva005778E0Region *region = reinterpret_cast<RegionAdapter>(__identifier("?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z"))(
         reinterpret_cast<Rva005778E0CampaignView *>(TheLivingWorldLogic)->field28,
         TheLivingWorldLogic, regionName);
     if (region)

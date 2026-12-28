@@ -82,7 +82,7 @@ UnsignedInt g_Va012F13D4 = 0;
 UnsignedInt g_Va012F13D8 = 0;
 
 extern Display *TheDisplay;
-extern void j_00048b26();
+extern "C" void __identifier("?bfmeColorLookup00411220@@YAXMPAH@Z")() throw(...);
 
 // The retail call is to the existing 5-byte ILT.  Keep its thunk symbol and
 // cast only the proven call ABI, so no new shared pin is needed.
@@ -96,7 +96,7 @@ void bfmeRegionRenderA( void *rawRegion, Int rawOffset, const Int rawValue )
 	Int regionLeft = region->left;
 	Color colors[4];
 	Real regionWidth = (Real)(region->right - regionLeft);
-	((Rva00411220ColorCall)j_00048b26)( rawValue, colors );
+	((Rva00411220ColorCall)__identifier("?bfmeColorLookup00411220@@YAXMPAH@Z"))( rawValue, colors );
 
 	UnsignedInt state = g_Va012F13B8;
 	if( (state & 1) == 0 )
@@ -162,7 +162,7 @@ struct Rva004129B0Offset
 	Int y;
 };
 
-extern void j_00017256();
+extern "C" void __identifier("?bfmeColorLookup00411270@@YAXMPAH@Z")() throw(...);
 typedef void (__cdecl *Rva00411270ColorCall)( Int value, Color *colors );
 
 // ?bfmeRegionRenderB@@YAXPAXHH@Z
@@ -173,7 +173,7 @@ void bfmeRegionRenderB( void *rawRegion, Int rawOffset, const Int rawValue )
 	Int regionLeft = region->left;
 	Color colors[4];
 	Real regionWidth = (Real)(region->right - regionLeft);
-	((Rva00411270ColorCall)j_00017256)( rawValue, colors );
+	((Rva00411270ColorCall)__identifier("?bfmeColorLookup00411270@@YAXMPAH@Z"))( rawValue, colors );
 
 	UnsignedInt state = g_Va012F13C8;
 	if( (state & 1) == 0 )
@@ -237,7 +237,7 @@ struct Rva00412C10Offset
 	Int y;
 };
 
-extern void j_0003b390();
+extern "C" void __identifier("?bfmeColorLookup00411400@@YAXMPAH@Z")() throw(...);
 typedef void (__cdecl *Rva00411400ColorCall)( Int value, Color *colors );
 
 // ?bfmeRegionRenderC@@YAXPAXHH@Z
@@ -248,7 +248,7 @@ void bfmeRegionRenderC( void *rawRegion, Int rawOffset, const Int rawValue )
 	const Int regionLeft = region->left;
 	Color colors[3];
 	Real regionWidth = (Real)(region->right - regionLeft);
-	((Rva00411400ColorCall)j_0003b390)( rawValue, colors );
+	((Rva00411400ColorCall)__identifier("?bfmeColorLookup00411400@@YAXMPAH@Z"))( rawValue, colors );
 
 	UnsignedInt state = g_Va012F13D8;
 	if( (state & 1) == 0 )

@@ -130,8 +130,8 @@ public:
 	void *m_ptr;
 };
 
-extern void j_000338ed();
-extern void j_0000acfe();
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
 
 // These routes are the already matched AptScreenShow.cpp methods at
 // 0x00464ED0 and 0x00464FE0, entered through ILTs 338ED/ACFE. The retail ABI
@@ -146,13 +146,13 @@ public:
 	static __forceinline PlainRegistrar plainRegistrar()
 	{
 		union Bits { PlainRegistrar member; void (*code)(); } bits;
-		bits.code = j_000338ed;
+		bits.code = __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
 		return bits.member;
 	}
 	static __forceinline ArgRegistrar argRegistrar()
 	{
 		union Bits { ArgRegistrar member; void (*code)(); } bits;
-		bits.code = j_0000acfe;
+		bits.code = __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
 		return bits.member;
 	}
 };

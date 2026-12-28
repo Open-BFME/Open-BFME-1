@@ -273,7 +273,7 @@ void UpdateLocalPlayerStats();
 void UpdateBestLadderRanks004DBBF0(PSPlayerStats*);
 void rva00545d00CopyBlocks(const unsigned int*,const unsigned int*,const unsigned int*,const unsigned int*);
 // Retail calls the ILT entry for PopulatePlayerInfoWindows (RVA 0x004DBE80).
-extern void j_000084c7();
+extern "C" void __identifier("?PopulatePlayerInfoWindows@@YAXVAsciiString@@@Z")() throw(...);
 typedef void (__cdecl *PopulatePlayerInfoWindowsFn)(AsciiString);
 typedef char CheckPS[sizeof(PSPlayerStats)==0x1c4?1:-1];
 typedef char CheckResponse[sizeof(PSResponse)==0x1f0?1:-1];
@@ -399,7 +399,7 @@ void d_004dd2b0( void )
 						UpdateLocalPlayerStats();
                         TheGameSpyInfo->setCachedLocalPlayerStats(resp.player);
 					}
-					reinterpret_cast<PopulatePlayerInfoWindowsFn>(j_000084c7)("PopupPlayerInfo.wnd");
+					reinterpret_cast<PopulatePlayerInfoWindowsFn>(__identifier("?PopulatePlayerInfoWindows@@YAXVAsciiString@@@Z"))("PopupPlayerInfo.wnd");
 					//GadgetListBoxAddEntryText(listboxInfo, UnicodeString(L"Got info!"), GameSpyColor[GSCOLOR_DEFAULT], -1);
 
 					// also update info for player list in lobby

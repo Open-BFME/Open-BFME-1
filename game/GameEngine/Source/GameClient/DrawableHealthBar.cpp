@@ -203,7 +203,7 @@ public:
 // ILT thunk is a plain (void)-shaped symbol, so the call is issued through a
 // typed free-function pointer rather than through an invented extern; this
 // keeps the call target literal and drops the linker alias entirely.
-extern void j_00003a49();
+extern "C" void __identifier("?rva002B21E0FindWallUpgradeUpdate@@YAPAVModule@@PBVObject@@@Z")() throw(...);
 
 typedef Module *(__cdecl *FindWallUpgradeUpdatePF)(const Object *object);
 
@@ -289,7 +289,7 @@ void Drawable::drawHealthBar()
 
 	if (objectIsKindOf(object, (KindOfType)0x95))
 	{
-		Module *module = ((FindWallUpgradeUpdatePF)(void *)j_00003a49)(object);
+		Module *module = ((FindWallUpgradeUpdatePF)(void *)__identifier("?rva002B21E0FindWallUpgradeUpdate@@YAPAVModule@@PBVObject@@@Z"))(object);
 		if (module != 0 && !module->m_interface.gate())
 			return;
 	}

@@ -70,7 +70,7 @@ UnicodeString shift;
 // callback is installed through the ILT as a GameWinInputFunc, so its machine
 // ABI is taken from GameWindow rather than guessed from the thunk's neutral
 // generated declaration.
-extern void j_00004f7a();
+extern "C" void __identifier("?populateCategoryBox@@YAXXZ")() throw(...);
 extern void j_000189c6();
 
 void fillCommandListBox( MappableKeyCategories cat );
@@ -148,7 +148,7 @@ void KeyboardOptionsMenuInit( WindowLayout *layout, void *userData )
 	buttonAssign = TheWindowManager->winGetWindowFromId( NULL, buttonAssignID );
 
 	textEntryAssignHotkey->winSetInputFunc( (GameWinInputFunc)j_000189c6 );
-	j_00004f7a();
+	__identifier("?populateCategoryBox@@YAXXZ")();
 	fillCommandListBox( CATEGORY_CONTROL );
 	textEntryAssignHotkey->winEnable( false );
 

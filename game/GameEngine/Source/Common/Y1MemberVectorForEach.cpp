@@ -481,7 +481,7 @@ public:
 	Gen000135B1 *m_end;
 };
 
-extern void j_0000f2ea();
+extern "C" void __identifier("?method@Rva003D0560@@QAEXPAVY1ForEachArg@@PAX0@Z")() throw(...);
 
 class Rva003D0720
 {
@@ -519,7 +519,7 @@ void Rva003D0720::run( Y1ForEachArg *first, Y1ForEachArg *second )
 		void (*raw)( void );
 		TailCall member;
 	} tail;
-	tail.raw = j_0000f2ea;
+	tail.raw = __identifier("?method@Rva003D0560@@QAEXPAVY1ForEachArg@@PAX0@Z");
 	( reinterpret_cast<Rva003D0560 *>( this )->*tail.member )(
 		first, (char *)this + 0x30, second );
 	( reinterpret_cast<Rva003D0560 *>( this )->*tail.member )(

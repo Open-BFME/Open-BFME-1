@@ -200,16 +200,16 @@ public:
 private:
  void *m_ptr;
 };
-extern void j_000338ed();
-extern void j_0003df14();
-extern void j_0001d9cb();
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")() throw(...);
+extern "C" void __identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ")() throw(...);
 typedef void (*LanInitRegistrar)(const AsciiString &,Rva00518B80FunctorHolder);
 class __single_inheritance LanRegistry
 {
 public:
  typedef void (LanRegistry::*Plain)(const AsciiString &,Rva00518B10FunctorHolder);
  static __forceinline Plain registrar()
- { union Bits { Plain member; void(*code)(); } bits; bits.code=j_000338ed;return bits.member; }
+ { union Bits { Plain member; void(*code)(); } bits; bits.code=__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");return bits.member; }
 };
 class BfmeAptScreenLanLobby :public _bfme_AptGameWindow, public BfmeAptScreenSecondary
 {
@@ -318,9 +318,9 @@ BfmeAptScreenLanLobby::BfmeAptScreenLanLobby(void *context)
   {
    LanMethodBits callback;callback.words[0]=(unsigned int)j_0001acee;callback.words[1]=0;
    AsciiString name("AptLanLobby::InitGadgets");
-   ((LanInitRegistrar)j_0003df14)(name,Rva00518B80FunctorHolder(FunctorBinding(callback.member,(FunctorTarget *)this)));
+   ((LanInitRegistrar)__identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z"))(name,Rva00518B80FunctorHolder(FunctorBinding(callback.member,(FunctorTarget *)this)));
   }
-  ((void(__fastcall *)(BfmeAptScreenLanLobby *))j_0001d9cb)(this);
+  ((void(__fastcall *)(BfmeAptScreenLanLobby *))__identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ"))(this);
   {
    AsciiString name("APT:OnlineOrNetwork");
    g_rva012F19E8WindowManager->bfme_setAptText(name,TheGameText->fetch("APT:Network"));
