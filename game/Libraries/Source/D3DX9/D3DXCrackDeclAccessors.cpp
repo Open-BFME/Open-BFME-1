@@ -20,3 +20,8 @@ const _D3DVERTEXELEMENT9 *CD3DXCrackDecl::rva00A58EAEGetElements()
 {
 	return m_elements;
 }
+
+unsigned long CD3DXCrackDecl::rva00A58EB1GetNumElements()
+{
+	return m_numElements;
+}
