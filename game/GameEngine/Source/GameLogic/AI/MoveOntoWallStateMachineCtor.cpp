@@ -61,10 +61,10 @@ public:
 	virtual void stateMachineSlot15() = 0;
 };
 
-class Rva0014F280StateBase
+class AIInternalMoveToState
 {
 public:
-	Rva0014F280StateBase( void *machine, AsciiString name );
+	AIInternalMoveToState( StateMachine *machine, AsciiString name );
 };
 
 class Rva000A19E0StateBase
@@ -80,7 +80,7 @@ extern "C" int bfmeVftableAV;
 extern "C" int __identifier("??_7AIMoveToState@@6B@");
 #define g_AIMoveToStateVTable __identifier("??_7AIMoveToState@@6B@")
 
-class AIEnterState : public Rva0014F280StateBase
+class AIEnterState : public AIInternalMoveToState
 {
 public:
 	AIEnterState( void *machine );
@@ -92,7 +92,7 @@ private:
 };
 
 AIEnterState::AIEnterState( void *machine )
-	: Rva0014F280StateBase( machine, AsciiString( "AIEnterState" ) )
+	: AIInternalMoveToState( (StateMachine *)machine, AsciiString( "AIEnterState" ) )
 {
 	m_vftable = &g_AIEnterStateVTable;
 	m_field50 = 0;
@@ -116,7 +116,7 @@ Rva01098188State::Rva01098188State( void *machine )
 	m_vftable = &g_Rva01098188StateVTable;
 }
 
-class AIMoveToState : public Rva0014F280StateBase
+class AIMoveToState : public AIInternalMoveToState
 {
 public:
 	AIMoveToState( void *machine );
@@ -128,7 +128,7 @@ private:
 };
 
 AIMoveToState::AIMoveToState( void *machine )
-	: Rva0014F280StateBase( machine, AsciiString( "AIMoveToState" ) )
+	: AIInternalMoveToState( (StateMachine *)machine, AsciiString( "AIMoveToState" ) )
 {
 	m_vftable = &g_AIMoveToStateVTable;
 	m_field50 = true;

@@ -77,10 +77,10 @@ public:
 	virtual void stateMachineSlot15() = 0;
 };
 
-class Rva0014F280StateBase
+class AIInternalMoveToState
 {
 public:
-	Rva0014F280StateBase( void *machine, AsciiString name );
+	AIInternalMoveToState( StateMachine *machine, AsciiString name );
 
 	virtual void stateBaseAnchor() = 0;
 public:
@@ -104,7 +104,7 @@ public:
 	virtual void rva0014F280StateBaseSlot17() = 0;
 };
 
-class AIChargeTargetState : public Rva0014F280StateBase
+class AIChargeTargetState : public AIInternalMoveToState
 {
 public:
 	AIChargeTargetState( void *machine );
@@ -117,28 +117,28 @@ private:
 	unsigned char m_field58;
 	unsigned char m_field59;
 public:
-	BFME_TABLE_SLOT( stateBaseAnchor, Rva0014F280StateBase, "??_GGen_dtor_001858d0@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot01, Rva0014F280StateBase, "?LoadPostProcess@State@@MAEXXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot02, Rva0014F280StateBase, "?name@Rva001805A0Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot03, Rva0014F280StateBase, "?bfmeSeed@Gen_0016E0C0@@QAEXPAVBfmeSeedTarget@@@Z" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot04, Rva0014F280StateBase, "?onEnter@AIChargeTargetState@@UAE?AW4StateReturnType@@XZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot05, Rva0014F280StateBase, "?onExit@Rva0017EE60State@@UAEXW4StateExitType@@@Z" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot06, Rva0014F280StateBase, "?update@AIChargeTargetState@@UAE?AW4StateReturnType@@XZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot07, Rva0014F280StateBase, "?isIdle@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot08, Rva0014F280StateBase, "?isAttack@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot09, Rva0014F280StateBase, "?isBusy@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot10, Rva0014F280StateBase, "?isEntering@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot11, Rva0014F280StateBase, "?isExiting@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot12, Rva0014F280StateBase, "?rva000A1AA0@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot13, Rva0014F280StateBase, "?rva000A1AB0@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot14, Rva0014F280StateBase, "?rva000A1AC0@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot15, Rva0014F280StateBase, "?rva000A1AD0@State@@UBE_NXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot16, Rva0014F280StateBase, "?rva000A1AE0@State@@UAEXXZ" )
-	BFME_TABLE_SLOT( rva0014F280StateBaseSlot17, Rva0014F280StateBase, "?computePath@AIInternalMoveToState@@MAE_NXZ" )
+	BFME_TABLE_SLOT( stateBaseAnchor, AIInternalMoveToState, "??_GGen_dtor_001858d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot01, AIInternalMoveToState, "?LoadPostProcess@State@@MAEXXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot02, AIInternalMoveToState, "?name@Rva001805A0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot03, AIInternalMoveToState, "?bfmeSeed@Gen_0016E0C0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot04, AIInternalMoveToState, "?onEnter@AIChargeTargetState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot05, AIInternalMoveToState, "?onExit@Rva0017EE60State@@UAEXW4StateExitType@@@Z" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot06, AIInternalMoveToState, "?update@AIChargeTargetState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot07, AIInternalMoveToState, "?isIdle@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot08, AIInternalMoveToState, "?isAttack@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot09, AIInternalMoveToState, "?isBusy@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot10, AIInternalMoveToState, "?isEntering@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot11, AIInternalMoveToState, "?isExiting@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot12, AIInternalMoveToState, "?rva000A1AA0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot13, AIInternalMoveToState, "?rva000A1AB0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot14, AIInternalMoveToState, "?rva000A1AC0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot15, AIInternalMoveToState, "?rva000A1AD0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot16, AIInternalMoveToState, "?rva000A1AE0@State@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva0014F280StateBaseSlot17, AIInternalMoveToState, "?computePath@AIInternalMoveToState@@MAE_NXZ" )
 };
 
 AIChargeTargetState::AIChargeTargetState( void *machine )
-	: Rva0014F280StateBase( machine, AsciiString( "AIChargeTargetState" ) ),
+	: AIInternalMoveToState( (StateMachine *)machine, AsciiString( "AIChargeTargetState" ) ),
 	  m_field50( 0 ),
 	  m_field54( 1 ),
 	  m_field58( 0 ),

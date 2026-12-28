@@ -66,10 +66,10 @@ public:
 
 #pragma comment(linker, "/alternatename:?setGoalObject@Rva00170460GoalHelper@@QAEXPBVObject@@@Z=?j_00027b42@@YAXXZ")
 
-class Rva0014F280StateBase
+class AIInternalMoveToState
 {
 public:
-	Rva0014F280StateBase( void *machine, AsciiString name );
+	AIInternalMoveToState( StateMachine *machine, AsciiString name );
 };
 
 class Rva000A19E0StateBase
@@ -81,7 +81,7 @@ public:
 extern int g_AIBackAwayStateVTable;
 extern int g_AICowerStateVTable;
 
-class AIBackAwayState : public Rva0014F280StateBase
+class AIBackAwayState : public AIInternalMoveToState
 {
 public:
 	AIBackAwayState( void *machine );
@@ -96,7 +96,7 @@ private:
 };
 
 AIBackAwayState::AIBackAwayState( void *machine )
-	: Rva0014F280StateBase( machine, AsciiString( "AIBackAwayState" ) )
+	: AIInternalMoveToState( (StateMachine *)machine, AsciiString( "AIBackAwayState" ) )
 {
 	m_field54 = 0;
 	m_field50 = 0;
