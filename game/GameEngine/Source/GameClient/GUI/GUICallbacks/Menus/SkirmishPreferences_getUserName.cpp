@@ -67,7 +67,7 @@ public:
 		return *this;
 	}
 
-	void trim() { StringBase<unsigned short>::trim(); }
+	using StringBase<unsigned short>::trim;
 	bool isEmpty() const { return StringBase<unsigned short>::isEmpty(); }
 };
 

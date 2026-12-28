@@ -34,7 +34,7 @@ public:
 		set( other );
 		return *this;
 	}
-	void trim() { StringBase<unsigned short>::trim(); }
+	using StringBase<unsigned short>::trim;
 };
 
 class Rva0009F090WideList
