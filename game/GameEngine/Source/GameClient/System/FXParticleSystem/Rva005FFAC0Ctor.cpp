@@ -1,5 +1,9 @@
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005eab10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?update@T4Host005FF710@@QAEXXZ")() throw(...);
+
 class V3HostRva005E76E0
 {
 public:
@@ -10,8 +14,9 @@ public:
 class Rva005FFAC0OwnerBase
 {
 public:
+	BFME_TABLE_BASE
 	Rva005FFAC0OwnerBase( void *owner ) : m_owner( owner ) {}
-	virtual void ownerSlot();
+	BFME_TABLE_SLOT( ownerSlot, Rva005FFAC0OwnerBase, "??_GGen_dtor_005eab10@@UAEPAXI@Z" )
 
 private:
 	void *m_owner;
@@ -20,7 +25,7 @@ private:
 class Rva005FFAC0InterfaceBase
 {
 public:
-	virtual void interfaceSlot();
+	virtual void interfaceSlot() = 0;
 };
 
 class Rva005FFAC0ValuesVtableBase
@@ -53,8 +58,9 @@ class Rva005FFAC0
 	  public Rva005FFAC0ValuesBase
 {
 public:
+	BFME_TABLE_BASE
 	Rva005FFAC0( void *owner, V3HostRva005E76E0 *source );
-	virtual void stateSlot();
+	BFME_TABLE_SLOT( stateSlot, Rva005FFAC0, "?update@T4Host005FF710@@QAEXXZ" )
 };
 
 Rva005FFAC0::Rva005FFAC0( void *owner, V3HostRva005E76E0 *source )

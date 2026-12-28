@@ -40,13 +40,17 @@
 // functions.csv: ??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z at 0x005DD290,
 // 109 bytes, vtable 0x00D1126C).  Declaration only: retail's `call` proves it is
 // defined in another translation unit.
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_G?$DefaultParticleModule@$04@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+
 class BfmeListCU;
 
 class BfmeHolderCU
 {
 public:
+	BFME_TABLE_BASE
 	BfmeHolderCU( BfmeListCU **list, void *b );
-	virtual void s0();
+	BFME_TABLE_SLOT( s0, BfmeHolderCU, "??_G?$DefaultParticleModule@$04@FXParticleSystem@@UAEPAXI@Z" )
 	int m_pad[ 4 ];
 };
 

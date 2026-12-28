@@ -13,6 +13,15 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GWindowLayout@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bringForward@WindowLayout@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?hide@WindowLayout@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?runInit@WindowLayout@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?runShutdown@WindowLayout@@UAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?runUpdate@WindowLayout@@QAEXPAX@Z")() throw(...);
+
+
 extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
 class BfmeQuickMatchSlot
@@ -58,14 +67,15 @@ public:
 class BfmeQuickMatchScreenBase
 {
 public:
+	BFME_TABLE_BASE
 	BfmeQuickMatchScreenBase(void *screen);
 
-	virtual void bfmeSlot0(void);
-	virtual void bfmeSlot1(void);
-	virtual void bfmeSlot2(void);
-	virtual void bfmeSlot3(void);
-	virtual void bfmeSlot4(void);
-	virtual void bfmeSlot5(void);
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeQuickMatchScreenBase, "?runInit@WindowLayout@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( bfmeSlot1, BfmeQuickMatchScreenBase, "??_GWindowLayout@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot2, BfmeQuickMatchScreenBase, "?runUpdate@WindowLayout@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( bfmeSlot3, BfmeQuickMatchScreenBase, "?runShutdown@WindowLayout@@UAEXPAX@Z" )
+	BFME_TABLE_SLOT( bfmeSlot4, BfmeQuickMatchScreenBase, "?hide@WindowLayout@@UAEXH@Z" )
+	BFME_TABLE_SLOT( bfmeSlot5, BfmeQuickMatchScreenBase, "?bringForward@WindowLayout@@QAEXXZ" )
 	virtual void bfmeAdd(void *payload);
 
 private:

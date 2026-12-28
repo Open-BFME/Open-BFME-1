@@ -3,6 +3,10 @@
 // DrawableModule base and a texture-vector member than the later reference
 // header, so keep this recovered layout local to the destructor TU.
 
+#include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?getLaserTemplateWidth@W3DLaserDraw@@UBEMXZ")() throw(...);
+extern "C" void __identifier("?reset@Rva00756CF0@@QAEXXZ")() throw(...);
+
 class W3DLaserDrawModuleData
 {
 public:
@@ -30,7 +34,8 @@ protected:
 class LaserDrawInterface
 {
 public:
-	virtual void bfmeLaserDrawInterfaceSlot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeLaserDrawInterfaceSlot, LaserDrawInterface, "?getLaserTemplateWidth@W3DLaserDraw@@UBEMXZ" )
 };
 
 class SegmentedLineClass
@@ -67,7 +72,8 @@ public:
 class W3DLaserDraw : public DrawModule, public LaserDrawInterface
 {
 public:
-	virtual void doDrawModule();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( doDrawModule, W3DLaserDraw, "?reset@Rva00756CF0@@QAEXXZ" )
 
 protected:
 	virtual ~W3DLaserDraw();

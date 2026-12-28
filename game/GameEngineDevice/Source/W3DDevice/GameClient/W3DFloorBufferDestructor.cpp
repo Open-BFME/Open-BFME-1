@@ -15,6 +15,11 @@
 // member teardown in reverse declaration order (list @ +0x20, texture ref
 // @ +0x1C, texture ref @ +0x10), then the base installs its own vtable.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@W3DFloorBuffer@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?get_006f9290@@YAPADXZ")() throw(...);
+extern "C" void __identifier("?run@Rva006F75F0@@QAEXXZ")() throw(...);
+
 extern "C" void __identifier("?releaseResources@W3DFloorBuffer@@QAEXXZ")() throw(...);
 extern void j_0003cc9f(void);
 
@@ -63,10 +68,11 @@ public:
 class W3DFloorBuffer : public Rva006F92D0Base
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~W3DFloorBuffer();
-	virtual void run();
-	virtual char *get();
-	virtual void render();
+	BFME_TABLE_SLOT( run, W3DFloorBuffer, "?run@Rva006F75F0@@QAEXXZ" )
+	BFME_TABLE_SLOT( get, W3DFloorBuffer, "?get_006f9290@@YAPADXZ" )
+	BFME_TABLE_SLOT( render, W3DFloorBuffer, "?DoXfer@W3DFloorBuffer@@MAEXAAVXfer@@@Z" )
 
 private:
 	void cleanup350(void)

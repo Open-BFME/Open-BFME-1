@@ -13,13 +13,13 @@ public:
 class V3Base14
 {
 public:
-	virtual void slot0();
+	virtual void slot0() = 0;
 };
 
 class V3Base18
 {
 public:
-	virtual void slot0();
+	virtual void slot0() = 0;
 };
 
 class Rva005EC230 : public V3HeadBase, public V3Base14, public V3Base18

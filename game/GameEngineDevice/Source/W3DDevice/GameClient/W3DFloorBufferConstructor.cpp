@@ -1,6 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 #include <memory>
+
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?DoXfer@W3DFloorBuffer@@MAEXAAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?get_006f9290@@YAPADXZ")() throw(...);
+extern "C" void __identifier("?run@Rva006F75F0@@QAEXXZ")() throw(...);
+
 // W3DFloorBuffer constructor, retail 0x006F92D0: installs vtable 0x01120360, whose name getter
 // returns "W3DFloorBuffer"; the terrain stores the result at +0x30A4.
 
@@ -55,11 +61,12 @@ public:
 class W3DFloorBuffer : public Rva006F92D0Base
 {
 public:
+    BFME_TABLE_BASE
     W3DFloorBuffer();
     virtual ~W3DFloorBuffer();
-    virtual void run();
-    virtual char *get();
-    virtual void render();
+    BFME_TABLE_SLOT( run, W3DFloorBuffer, "?run@Rva006F75F0@@QAEXXZ" )
+    BFME_TABLE_SLOT( get, W3DFloorBuffer, "?get_006f9290@@YAPADXZ" )
+    BFME_TABLE_SLOT( render, W3DFloorBuffer, "?DoXfer@W3DFloorBuffer@@MAEXAAVXfer@@@Z" )
     void init();
 
     void *m_04;

@@ -2,6 +2,10 @@
 
 #include "../../../Common/System/game_client_random_variable.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005e7ea0@@UAEPAXI@Z")() throw(...);
+
+
 class OwnerY005E6030
 {
 public:
@@ -12,13 +16,14 @@ public:
 class BaseY005E6030Primary
 {
 public:
-	virtual void primarySlot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( primarySlot, BaseY005E6030Primary, "??_GGen_dtor_005e7ea0@@UAEPAXI@Z" )
 };
 
 class BaseY005E6030Interface
 {
 public:
-	virtual void interfaceSlot();
+	virtual void interfaceSlot() = 0;
 	virtual ~BaseY005E6030Interface();
 };
 
@@ -40,7 +45,7 @@ class BaseY005E6030
 {
 public:
 	BaseY005E6030( OwnerY005E6030 *owner );
-	virtual void baseSlot();
+	virtual void baseSlot() = 0;
 };
 
 BaseY005E6030::BaseY005E6030( OwnerY005E6030 *owner )

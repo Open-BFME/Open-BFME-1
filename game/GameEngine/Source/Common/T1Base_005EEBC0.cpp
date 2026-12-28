@@ -31,14 +31,14 @@ private:
 class UnknownModuleSlot14
 {
 public:
-	virtual void unknownSlot();
+	virtual void unknownSlot() = 0;
 	virtual __declspec(nothrow) ~UnknownModuleSlot14() {}
 };
 
 class UnknownModuleSlot18
 {
 public:
-	virtual void unknownSlot();
+	virtual void unknownSlot() = 0;
 	virtual __declspec(nothrow) ~UnknownModuleSlot18() {}
 };
 

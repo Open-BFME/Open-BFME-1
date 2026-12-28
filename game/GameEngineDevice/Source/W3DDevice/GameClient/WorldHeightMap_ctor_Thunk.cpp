@@ -1,3 +1,6 @@
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Delete_This@RefCountClass@@UAEXXZ")() throw(...);
+
 extern "C" void __identifier("?invoke@Rva00749770@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??0Rva0074AC80@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
@@ -61,8 +64,9 @@ private:
 class Rva0074E990RefCountClass
 {
 public:
+	BFME_TABLE_BASE
 	Rva0074E990RefCountClass(void) : m_numRefs(1) {}
-	virtual void Delete_This(void);
+	BFME_TABLE_SLOT( Delete_This, Rva0074E990RefCountClass, "?Delete_This@RefCountClass@@UAEXXZ" )
 
 protected:
 	virtual ~Rva0074E990RefCountClass(void) {}

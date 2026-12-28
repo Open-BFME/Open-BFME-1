@@ -5,6 +5,9 @@
 // parses its INI table, and registers it with the shared definition sink.
 // The virtual base layout reproduces the vtable store at object offset zero.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GTextTypeTransition@@UAEPAXI@Z")() throw(...);
+
 struct FieldParse;
 
 class INI
@@ -21,7 +24,8 @@ struct Gen_00489270
 class Rva00489210
 {
 public:
-	virtual void slot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot, Rva00489210, "??_GTextTypeTransition@@UAEPAXI@Z" )
 	Rva00489210();
 	int m_04;
 	char m_08;

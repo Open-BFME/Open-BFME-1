@@ -159,6 +159,12 @@ public:
 // (which resolves to the NARROW StringBase<char> body at 0x00887C90).
 #include "string_base.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?clone@Rva004B2300@@UAE?AVRva004B2470Handle@@XZ")() throw(...);
+extern "C" void __identifier("?m@Gen_004b2180@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z")() throw(...);
+
+
 // Retail inlines ~AsciiString at every scope exit and calls
 // StringBase<char>::releaseBuffer (0x00887940) directly, never the
 // 0x0005EE90 jmp body the out-of-line declaration would bind to.
@@ -265,11 +271,12 @@ public:
 struct BfmeMsgDN : public Inner010EDAA0
 {
 public:
+	BFME_TABLE_BASE
 	BfmeMsgDN( Int a, Int b ) { m_field4 = a; m_field8 = b; }
 	virtual ~BfmeMsgDN() {}
-	virtual void bfmeSlot1( void );
-	virtual void bfmeSlot2( void );
-	virtual void bfmeSlot3( void );
+	BFME_TABLE_SLOT( bfmeSlot1, BfmeMsgDN, "?clone@Rva004B2300@@UAE?AVRva004B2470Handle@@XZ" )
+	BFME_TABLE_SLOT( bfmeSlot2, BfmeMsgDN, "?m@Gen_004b2180@@QAEHXZ" )
+	BFME_TABLE_SLOT( bfmeSlot3, BfmeMsgDN, "?method@Rva004B25D0@@QAEXAAVUnicodeString@@000@Z" )
 	Int m_field4;
 	Int m_field8;
 };

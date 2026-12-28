@@ -8,6 +8,11 @@
 // the exact shape3 source.
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva005E30B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E30C0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?update@Rva005FE480Owner@@QAEXXZ")() throw(...);
+
 extern float GetGameClientRandomValueReal(float low, float high,
 	char *file, int line);
 
@@ -44,9 +49,10 @@ public:
 class Rva005FEA50WindInfoBase
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~Rva005FEA50WindInfoBase();
-	virtual void noOp();
-	virtual const char *name() const;
+	BFME_TABLE_SLOT( noOp, Rva005FEA50WindInfoBase, "?Rva005E30B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( name, Rva005FEA50WindInfoBase, "?name@Rva005E30C0Named@@QBEPBDXZ" )
 	virtual void refresh(BfmeFlagTarget *target);
 };
 
@@ -66,9 +72,10 @@ class DefaultModuleTemplate7 { };
 class Rva005FEAD0DefaultModule7 : public Rva005FEA50Base
 {
 public:
+	BFME_TABLE_BASE
 	Rva005FEAD0DefaultModule7(TrackingPtr<ParticleSystem> &system,
 		const DefaultModuleTemplate7 *source);
-	virtual void update();
+	BFME_TABLE_SLOT( update, Rva005FEAD0DefaultModule7, "?update@Rva005FE480Owner@@QAEXXZ" )
 	virtual void refresh(BfmeFlagTarget *target);
 private:
 	unsigned int m_value20;

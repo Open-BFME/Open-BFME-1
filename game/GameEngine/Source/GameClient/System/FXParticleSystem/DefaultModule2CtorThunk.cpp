@@ -13,6 +13,9 @@
 #include <new>
 #include "../../../../Include/Common/bfme_table_slot.h"
 
+extern "C" void __identifier("?handle@Rva005E7600@@WBM@AEXXZ")() throw(...);
+
+
 extern "C" void __identifier("??_GGen_dtor_005ec9c0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec9f0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E75D0Noop@@YAXXZ")() throw(...);
@@ -41,11 +44,12 @@ struct RandomVariableImage
 class DefaultUpdateModuleInfo
 {
 public:
+	BFME_TABLE_BASE
 	DefaultUpdateModuleInfo();
 	virtual ~DefaultUpdateModuleInfo();
 	virtual const char *GetSnapshotName();
 	virtual void LoadPostProcess();
-	virtual void DoXfer(void *xfer);
+	BFME_TABLE_SLOT( DoXfer, DefaultUpdateModuleInfo, "?handle@Rva005E7600@@WBM@AEXXZ" )
 
 	RandomVariableImage var0;
 	RandomVariableImage var1;

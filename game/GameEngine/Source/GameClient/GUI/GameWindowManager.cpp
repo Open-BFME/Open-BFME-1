@@ -87,8 +87,8 @@
 // this TU.)
 #include "Common/STLTypedefs.h"
 #include "Common/NameKeyGenerator.h"
-extern "C" void __identifier("??0INI@@QAE@XZ")() throw(...);
 
+extern "C" void __identifier("??0INI@@QAE@XZ")() throw(...);
 // BFME winSendSystemMsg calls the real helper479210 through ILT3D07D.
 // It checks an optional delegate at this+1DC then uses virtual slot8. This
 // address-derived member view models that ABI locally; it is not a new named

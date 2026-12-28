@@ -181,6 +181,10 @@ private:
 #include "W3DDevice/GameClient/W3DView.h"
 #include "W3DDevice/GameClient/W3DWater.h"
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+
+
 // The placement delete is inline in the pool-glue macro.  This TU owns the
 // retail shared body, so keep its COMDAT emitted even though no constructor in
 // this source has an exception path that ODR-uses it.
@@ -222,8 +226,9 @@ private:
 class BFMERetailFontLibrary : public FontLibrary
 {
 public:
+	BFME_TABLE_BASE
 	BFMERetailFontLibrary();
-	virtual void anchor();
+	BFME_TABLE_SLOT( anchor, BFMERetailFontLibrary, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 
 private:
 	char m_data[ 24 ];

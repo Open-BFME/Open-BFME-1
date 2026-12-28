@@ -2,11 +2,17 @@
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva0044B3C0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?init@InGameUI@@UAEXXZ")() throw(...);
+
+
 class InGameUIPrimary
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~InGameUIPrimary();
-	virtual void primaryAnchor();
+	BFME_TABLE_SLOT( primaryAnchor, InGameUIPrimary, "?init@InGameUI@@UAEXXZ" )
 
 private:
 	unsigned char m_unmodelled_04[4];
@@ -15,8 +21,9 @@ private:
 class InGameUISecondary
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~InGameUISecondary();
-	virtual void secondaryAnchor();
+	BFME_TABLE_SLOT( secondaryAnchor, InGameUISecondary, "?Rva0044B3C0@@YAXXZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/InGameUI.h

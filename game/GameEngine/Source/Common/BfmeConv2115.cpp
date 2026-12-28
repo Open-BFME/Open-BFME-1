@@ -2,6 +2,10 @@
 // stlport
 #include <memory>
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
+
+
 struct BfmeNodeZY
 {
 	BfmeNodeZY *m_bfmeNextZY;
@@ -41,7 +45,8 @@ public:
 class BfmeIfaceAZY
 {
 public:
-	virtual void bfmeAnchorAZY();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeAnchorAZY, BfmeIfaceAZY, "?Rva00119EC0ReturnZero@@YAHXZ" )
 };
 
 class BfmeIfaceBZY

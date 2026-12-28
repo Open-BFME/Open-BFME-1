@@ -15,6 +15,13 @@
 
 #include "../../../Common/System/game_client_random_variable.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005e7f70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
+
+
 class BfmeHandleERU;
 
 // The helper's independently matched ABI uses this 0xA0-byte host view only
@@ -98,13 +105,14 @@ public:
 class BaseY005FFBB0Primary
 {
 public:
-	virtual void primarySlot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( primarySlot, BaseY005FFBB0Primary, "??_GGen_dtor_005e7f70@@UAEPAXI@Z" )
 };
 
 class BaseY005FFBB0Secondary
 {
 public:
-	virtual void secondarySlot();
+	virtual void secondarySlot() = 0;
 };
 
 class BaseY005FFBB0Composite
@@ -119,6 +127,7 @@ public:
 class BaseY005FFBB0Values
 {
 public:
+	BFME_TABLE_BASE
 	BaseY005FFBB0Values() throw()
 		: m_field0( 0 ), m_field1( 0 ), m_field2( 0 ), m_field3( 0 ),
 		  m_field4( 0 ), m_field5( 0 ), m_field6( 1 )
@@ -126,9 +135,9 @@ public:
 	}
 
 	virtual ~BaseY005FFBB0Values();
-	virtual void valueSlot0();
-	virtual void valueSlot1();
-	virtual void valueSlot2();
+	BFME_TABLE_SLOT( valueSlot0, BaseY005FFBB0Values, "?Rva005E76A0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( valueSlot1, BaseY005FFBB0Values, "?name@Rva005E76B0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( valueSlot2, BaseY005FFBB0Values, "?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z" )
 	virtual void valueSlot3();
 
 protected:

@@ -1,6 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: clean C++ conversion of the 0x0059AB00 parser body.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GButtonFlashTransition@@MAEPAXI@Z")() throw(...);
+
 struct FieldParse;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
@@ -13,8 +16,9 @@ public:
 class BfmeAttackNuggetBase
 {
 public:
+	BFME_TABLE_BASE
 	BfmeAttackNuggetBase();
-	virtual void handle();
+	BFME_TABLE_SLOT( handle, BfmeAttackNuggetBase, "??_GButtonFlashTransition@@MAEPAXI@Z" )
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0001b522@@YAXXZ
 // (game/gen_small/thunks_012.cpp, matched gen-thunk, target 0x00889210), so bind it there.

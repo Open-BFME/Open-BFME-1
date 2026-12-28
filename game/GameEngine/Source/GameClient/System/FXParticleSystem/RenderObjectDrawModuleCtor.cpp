@@ -6,6 +6,9 @@
 // the scalar defaults; keeping that source-level split reproduces its unwind
 // state transition while preserving the authentic field layout.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005ebc60@@UAEPAXI@Z")() throw(...);
+
 template <typename Character>
 class StringBase
 {
@@ -21,7 +24,8 @@ private:
 class BfmeR0
 {
 public:
-	virtual void slot0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot0, BfmeR0, "??_GGen_dtor_005ebc60@@UAEPAXI@Z" )
 	virtual ~BfmeR0();
 	int m_pad[4];
 };
@@ -29,7 +33,7 @@ public:
 class BfmeR1
 {
 public:
-	virtual void slot1();
+	virtual void slot1() = 0;
 };
 
 class ParticleModule005F2CA0 : public BfmeR0, public BfmeR1

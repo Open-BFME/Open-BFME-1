@@ -6,6 +6,11 @@
 // 0x004948B0 in Rva004948B0OwnedSubsystemDtor.cpp. The caller at 0x00596970
 // allocates 0x38 bytes and passes one function pointer, which lands at +0x30.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva004942B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+
 class SubsystemInterface
 {
 public:
@@ -24,11 +29,12 @@ class Rva004948B0Resource;
 class Rva004948B0OwnedSubsystem : public SubsystemInterface
 {
 public:
+	BFME_TABLE_BASE
 	Rva004948B0OwnedSubsystem( void *factory );
 	virtual ~Rva004948B0OwnedSubsystem();
-	virtual void init();
-	virtual void reset();
-	virtual void update();
+	BFME_TABLE_SLOT( init, Rva004948B0OwnedSubsystem, "?Rva004942B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( reset, Rva004948B0OwnedSubsystem, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( update, Rva004948B0OwnedSubsystem, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
 
 private:
 	Rva004948B0Resource *m_resource;

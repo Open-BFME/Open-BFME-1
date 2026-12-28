@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005e8040@@UAEPAXI@Z")() throw(...);
+
 extern float GetGameClientRandomValueReal( float low, float high,
 	char *file, int line );
 
@@ -8,13 +11,14 @@ class OwnerY005E6160;
 class BaseY005E6160Primary
 {
 public:
-	virtual void primarySlot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( primarySlot, BaseY005E6160Primary, "??_GGen_dtor_005e8040@@UAEPAXI@Z" )
 };
 
 class BaseY005E6160Interface
 {
 public:
-	virtual void interfaceSlot();
+	virtual void interfaceSlot() = 0;
 	virtual ~BaseY005E6160Interface();
 };
 
@@ -36,7 +40,7 @@ class BaseY005E6160
 {
 public:
 	BaseY005E6160( OwnerY005E6160 *owner );
-	virtual void baseSlot();
+	virtual void baseSlot() = 0;
 };
 
 BaseY005E6160::BaseY005E6160( OwnerY005E6160 * )

@@ -54,7 +54,7 @@ private:
 class Rva0075B850
 {
 public:
-	virtual void w3dModelDrawInterfaceAnchor();
+	virtual void w3dModelDrawInterfaceAnchor() = 0;
 };
 
 class __declspec(novtable) Va01123D38PrimaryBase : public DrawableModule

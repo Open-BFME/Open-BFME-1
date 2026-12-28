@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GRva00785140Handle@@UAEPAXI@Z")() throw(...);
+
 struct Rva00785140Target
 {
 	int m_first;
@@ -15,7 +18,8 @@ struct Rva00785140Plain
 class Rva00785140Handle
 {
 public:
-	virtual void dummy();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( dummy, Rva00785140Handle, "??_GRva00785140Handle@@UAEPAXI@Z" )
 	Rva00785140Handle(const Rva00785140Plain &other);
 
 	Rva00785140Target *m_target;

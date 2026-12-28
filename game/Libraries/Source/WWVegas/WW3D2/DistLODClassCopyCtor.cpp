@@ -12,10 +12,17 @@
 // callee is that class's copy constructor; it is pinned on the thunk this call
 // encodes rather than on the body, because that is what the call site names.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_G?$DefaultModule@$0A@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?create@HostY005E5D90@@QAEPAVGenY005E5D90@@XZ")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E6010@@WBM@AEXXZ")() throw(...);
+
 class CompositeRenderObjClassPrimary
 {
 public:
-	virtual void renderObjAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( renderObjAnchor, CompositeRenderObjClassPrimary, "??_G?$DefaultModule@$0A@@FXParticleSystem@@UAEPAXI@Z" )
 
 private:
 	unsigned char m_unmodelled_04[ 0x14 - 4 ];
@@ -25,21 +32,24 @@ private:
 class MultiListObjectClass
 {
 public:
-	virtual void multiListObjectAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( multiListObjectAnchor, MultiListObjectClass, "?create@HostY005E5D90@@QAEPAVGenY005E5D90@@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad/persist.h
 class PersistClass
 {
 public:
-	virtual void persistAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( persistAnchor, PersistClass, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib/refcount.h
 class RefCountClass
 {
 public:
-	virtual void refCountAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( refCountAnchor, RefCountClass, "?handle@Rva005E6010@@WBM@AEXXZ" )
 };
 
 class CompositeRenderObjClass : public CompositeRenderObjClassPrimary,

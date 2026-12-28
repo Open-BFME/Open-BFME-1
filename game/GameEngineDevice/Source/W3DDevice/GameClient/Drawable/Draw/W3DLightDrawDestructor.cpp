@@ -9,6 +9,24 @@
 
 #include "../../../../../../GameEngine/Include/Common/ScalarTypes.h"
 
+#include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00113B50Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva007500B0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00750170GetFloat@@YAMXZ")() throw(...);
+extern "C" void __identifier("?Rva007501B0Ret4@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?Rva007501C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00758550Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00758560Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva00758570Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeCondition4Callback@DrawModule@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?callTwo@Rva00750010@@QAEXPAX0@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00113b40@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_0074ffa0@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?noop@Rva0074FFD0Object@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?noop@Rva00750080Owner@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?rva007501D0@DrawModule@@QAEXII@Z")() throw(...);
+
+
 
 
 class ChunkLoadClass;
@@ -137,9 +155,10 @@ protected:
 	virtual void rva001139A0(Xfer *xfer);                             // 03 -> 0x001139A0
 
 public:
+	BFME_TABLE_BASE
 	virtual UnsignedInt getModuleNameKey() const = 0;                 // 04 -> purecall
-	virtual void rva00113B40();                                      // 05 -> 0x00113B40
-	virtual void rva00113B50();                                      // 06 -> 0x00113B50
+	BFME_TABLE_SLOT( rva00113B40, Module, "?m@Gen_00113b40@@QAEXXZ" )                                      // 05 -> 0x00113B40
+	BFME_TABLE_SLOT( rva00113B50, Module, "?Rva00113B50Noop@@YAXXZ" )                                      // 06 -> 0x00113B50
 	virtual void rva00113B60();                                      // 07 -> 0x00113B60
 	virtual void rva00113B70();                                      // 08 -> 0x00113B70
 
@@ -167,31 +186,32 @@ protected:
 	virtual ~DrawModule() {}
 
 public:
+	BFME_TABLE_BASE
 	virtual void doDrawModule(const Matrix3D *transform) = 0;          // 09 -> purecall
 	virtual void setShadowsEnabled(Bool enabled) = 0;                  // 10 -> purecall
 	virtual void releaseShadows() = 0;                                // 11 -> purecall
 	virtual void allocateShadows() = 0;                               // 12 -> purecall
 	virtual void rva0074FF80();                                       // 13 -> 0x0074FF80
 	virtual void setHidden(Bool hidden);                              // 14 -> 0x0074FF90
-	virtual Bool rva0074FFA0() const;                                 // 15 -> 0x0074FFA0
+	BFME_TABLE_SLOT( rva0074FFA0, DrawModule, "?m@Gen_0074ffa0@@QAE_NXZ" )                                 // 15 -> 0x0074FFA0
 	virtual void rva0074FFC0(UnsignedInt);                            // 16 -> 0x0074FFC0
 	virtual void rva0074FFB0(UnsignedInt);                            // 17 -> 0x0074FFB0
-	virtual void rva0074FFD0(UnsignedInt, UnsignedInt);               // 18 -> 0x0074FFD0
+	BFME_TABLE_SLOT( rva0074FFD0, DrawModule, "?noop@Rva0074FFD0Object@@QAEXHH@Z" )               // 18 -> 0x0074FFD0
 	virtual void setTerrainDecalOpacity(Real opacity);                 // 19 -> 0x0074FFE0
 	virtual void rva0074FFF0(UnsignedInt);                            // 20 -> 0x0074FFF0
 	virtual void rva00750000(UnsignedInt);                            // 21 -> 0x00750000
-	virtual void rva00750010(UnsignedInt, UnsignedInt);               // 22 -> 0x00750010
+	BFME_TABLE_SLOT( rva00750010, DrawModule, "?callTwo@Rva00750010@@QAEXPAX0@Z" )               // 22 -> 0x00750010
 	virtual void rva00750020(UnsignedInt);                            // 23 -> 0x00750020
 	virtual void rva00750030(UnsignedInt, UnsignedInt);               // 24 -> 0x00750030
 	virtual void rva00750040();                                       // 25 -> 0x00750040
 	virtual void rva00750050(UnsignedInt);                            // 26 -> 0x00750050
 	virtual void rva00750060(UnsignedInt);                            // 27 -> 0x00750060
 	virtual void rva00750070(UnsignedInt);                            // 28 -> 0x00750070
-	virtual void rva00750080(UnsignedInt);                            // 29 -> 0x00750080
+	BFME_TABLE_SLOT( rva00750080, DrawModule, "?noop@Rva00750080Owner@@QAEXPAX@Z" )                            // 29 -> 0x00750080
 	virtual void rva00750090(UnsignedInt, UnsignedInt, UnsignedInt);  // 30 -> 0x00750090
 	virtual void rva007500A0();                                       // 31 -> 0x007500A0
 	virtual void setFullyObscuredByShroud(Bool obscured) = 0;         // 32 -> purecall
-	virtual void rva007500B0();                                       // 33 -> 0x007500B0
+	BFME_TABLE_SLOT( rva007500B0, DrawModule, "?Rva007500B0@@YAXXZ" )                                       // 33 -> 0x007500B0
 	virtual Bool isVisible() const;                                   // 34 -> 0x007500C0
 	virtual void reactToTransformChange(const Matrix3D *oldTransform,
 		const Coord3D *oldPosition, Real oldAngle) = 0;                 // 35 -> purecall
@@ -206,18 +226,18 @@ public:
 	virtual LaserDrawInterface *getLaserDrawInterface(); // slot 45 -> 0x00750140
 	virtual const LaserDrawInterface *getLaserDrawInterface() const; // slot 44 -> 0x00750150
 	virtual void *rva00750160();                                      // 46 -> 0x00750160
-	virtual Real rva00750170() const;                                 // 47 -> 0x00750170
+	BFME_TABLE_SLOT( rva00750170, DrawModule, "?Rva00750170GetFloat@@YAMXZ" )                                 // 47 -> 0x00750170
 	virtual void rva00750180(UnsignedInt);                            // 48 -> 0x00750180
 	virtual void rva00750190(UnsignedInt, UnsignedInt);               // 49 -> 0x00750190
 	virtual Bool rva007501A0() const;                                 // 50 -> 0x007501A0
-	virtual void rva007501B0(UnsignedInt);                            // 51 -> 0x007501B0
-	virtual void rva007501C0();                                       // 52 -> 0x007501C0
-	virtual void rva007501D0(UnsignedInt, UnsignedInt);               // 53 -> 0x007501D0
+	BFME_TABLE_SLOT( rva007501B0, DrawModule, "?Rva007501B0Ret4@@YGXH@Z" )                            // 51 -> 0x007501B0
+	BFME_TABLE_SLOT( rva007501C0, DrawModule, "?Rva007501C0Noop@@YAXXZ" )                                       // 52 -> 0x007501C0
+	BFME_TABLE_SLOT( rva007501D0, DrawModule, "?rva007501D0@DrawModule@@QAEXII@Z" )               // 53 -> 0x007501D0
 	virtual void rva007501E0();                                       // 54 -> 0x007501E0
 	virtual void rva007501F0(UnsignedInt);                            // 55 -> 0x007501F0
 	virtual void rva00750200(UnsignedInt);                            // 56 -> 0x00750200
 	virtual Bool rva00750210() const;                                 // 57 -> 0x00750210
-	virtual void bfmeCondition4Callback();                            // 58 -> 0x00750220
+	BFME_TABLE_SLOT( bfmeCondition4Callback, DrawModule, "?bfmeCondition4Callback@DrawModule@@QAEXXZ" )                            // 58 -> 0x00750220
 };
 
 class W3DLightDraw : public DrawModule
@@ -232,17 +252,18 @@ protected:
 	virtual void rva001139A0(Xfer *xfer);                             // 03 -> 0x00758670
 
 public:
+	BFME_TABLE_BASE
 	virtual UnsignedInt getModuleNameKey() const;                     // 04 -> 0x007586F0
 	virtual void rva00113B60();                                      // 07 -> 0x00113B60
 	virtual void doDrawModule(const Matrix3D *transform);             // 09 -> 0x00758890
 	virtual void setShadowsEnabled(Bool enabled);                     // 10 -> 0x00758530
-	virtual void releaseShadows();                                    // 11 -> 0x00758560
-	virtual void allocateShadows();                                   // 12 -> 0x00758570
+	BFME_TABLE_SLOT( releaseShadows, W3DLightDraw, "?Rva00758560Noop@@YAXXZ" )                                    // 11 -> 0x00758560
+	BFME_TABLE_SLOT( allocateShadows, W3DLightDraw, "?Rva00758570Noop@@YAXXZ" )                                   // 12 -> 0x00758570
 	virtual void setHidden(Bool hidden);                              // 14 -> 0x00758630
 	virtual void setFullyObscuredByShroud(Bool obscured);             // 32 -> 0x00758540
 	virtual void reactToTransformChange(const Matrix3D *oldTransform,
 		const Coord3D *oldPosition, Real oldAngle);                     // 35 -> 0x00758AC0
-	virtual void reactToGeometryChange();                             // 36 -> 0x00758550
+	BFME_TABLE_SLOT( reactToGeometryChange, W3DLightDraw, "?Rva00758550Noop@@YAXXZ" )                             // 36 -> 0x00758550
 
 private:
 	W3DDynamicLight *m_light;                                         // +0x0C

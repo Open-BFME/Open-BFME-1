@@ -28,11 +28,16 @@
 // spending a `push ebx`.  Both bodies are byte-exact here (404 B and 147 B).
 #include "fx_particle_system.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005ec490@@UAEPAXI@Z")() throw(...);
+
+
 class T1A1_005DD290
 {
 public:
+    BFME_TABLE_BASE
     T1A1_005DD290(void *a, void *b);
-    virtual void s0();
+    BFME_TABLE_SLOT( s0, T1A1_005DD290, "??_GGen_dtor_005ec490@@UAEPAXI@Z" )
     int m_storage[4];
 };
 
@@ -41,7 +46,7 @@ public:
 class T1P1_005EFD60
 {
 public:
-    virtual void s0();
+    virtual void s0() = 0;
 };
 
 class T1P2_005EFD60
