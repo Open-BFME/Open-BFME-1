@@ -218,3 +218,20 @@ after the byte store (53 bytes); `/Oa` or `/Ow` gives the 45 retail bytes.
 | RVA | bytes | member | section | archive symbol |
 | --- | ---: | --- | ---: | --- |
 | 0x00AAAB40 | 45 | jcmarker.obj | 2 | `?emit_byte@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z` |
+
+## Transform and program destructors
+
+Source: `game/Libraries/Source/D3DX9/D3DXProgramDestructors.cpp`. Each store names its class table by relocation, and
+the three programs jump to `??1CShaderProgram@D3DXShader@@UAE@XZ` (0x00AB8350). The unit
+declares the full virtual order of the archive tables. A COFF comparison found its
+`??_7`, `??_G` and `??1` copies of the archive classes byte-identical, with equal
+relocation names. The archive marks the three program `??1` sections no-duplicates while
+this unit emits them pick-any; whether that affects a link was not tested.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A6C484 | 7 | cprogram.obj | 75 | `??1CTransform@D3DXShader@@UAE@XZ` |
+| 0x00A6C4C0 | 7 | cprogram.obj | 84 | `??1CTReorderInstructions@D3DXShader@@UAE@XZ` |
+| 0x00A92B55 | 11 | cpsprogram.obj | 14 | `??1CPSProgram@D3DXShader@@UAE@XZ` |
+| 0x00A95F8E | 11 | cvsprogram.obj | 22 | `??1CVSProgram@D3DXShader@@UAE@XZ` |
+| 0x00A98C9F | 11 | cfxlprogram.obj | 12 | `??1CFXLProgram@D3DXShader@@UAE@XZ` |
