@@ -93024,3 +93024,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?Allow@Rva0016AA20VptrZeroObject@@UBE_NABVObject@@@Z,0x0003D569,slot 1 of retail filter table 0x01097154 holds this ILT (route=0x001DCF50); the class name is a stand-in
 ?Allow@Rva00264A70VptrZeroObject@@UBE_NABVObject@@@Z,0x00005AFB,slot 1 of retail filter table 0x010B6B64 holds this ILT (route=0x00264B80); the class name is a stand-in
 ?bfmeDispatchAAX@@YGXPAUBfmeArgAAX@@H@Z,0x0003A91D,route=0x006140C0
+?notify0C@Rva003BAD00Owner@@QAEXHHH@Z,0x0000B316,route=0x003BAD30

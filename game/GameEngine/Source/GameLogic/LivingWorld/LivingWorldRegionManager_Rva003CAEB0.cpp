@@ -61,6 +61,7 @@ extern int __cdecl Rva003C92A0(int first, int second);
 
 extern "C" void __identifier("?notify04@Rva003BAD00Owner@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?notify08@Rva003BAD00Owner@@QAEXHH@Z")() throw(...);
+static __forceinline int rva003CAEB0StrRef(const AsciiString &s) { return (int)&s; }
 class Rva003BAD00Owner
 {
 public:
@@ -76,7 +77,7 @@ public:
 		call.symbol = &__identifier("?notify08@Rva003BAD00Owner@@QAEXHH@Z");
 		(this->*call.member)(key, value);
 	}
-	void notify0C(const AsciiString &key, const void *payload, int value);
+	void notify0C(int key, int payload, int value);
 };
 
 class LivingWorldRegionManager
@@ -119,13 +120,13 @@ void LivingWorldRegionManager::rva003CAEB0()
 		if (Rva003C92A0(previous->owner(), previous->owner()) == 1)
 		{
 			owner->notify08(AsciiString("MouseoutEffectFlareupOwned"), 1);
-			owner->notify0C(AsciiString("MouseoutEffectFlareupOwned"), m_hoverRegion->effectKey(), 1);
+			owner->notify0C(rva003CAEB0StrRef(AsciiString("MouseoutEffectFlareupOwned")), (int)m_hoverRegion->effectKey(), 1);
 			owner->notify04(AsciiString("MouseoutEffectFlareupOwned"), 1);
 		}
 		else
 		{
 			owner->notify08(AsciiString("MouseoutEffectFlareupContested"), 1);
-			owner->notify0C(AsciiString("MouseoutEffectFlareupContested"), m_hoverRegion->effectKey(), 1);
+			owner->notify0C(rva003CAEB0StrRef(AsciiString("MouseoutEffectFlareupContested")), (int)m_hoverRegion->effectKey(), 1);
 			owner->notify04(AsciiString("MouseoutEffectFlareupContested"), 1);
 		}
 	}
@@ -135,12 +136,12 @@ void LivingWorldRegionManager::rva003CAEB0()
 		int newOwner = region->owner();
 		if (Rva003C92A0(newOwner, newOwner) == 1)
 		{
-			owner->notify0C(AsciiString("MouseoverEffectFlareupOwned"), region->effectKey(), 1);
+			owner->notify0C(rva003CAEB0StrRef(AsciiString("MouseoverEffectFlareupOwned")), (int)region->effectKey(), 1);
 			owner->notify04(AsciiString("MouseoverEffectFlareupOwned"), 0);
 		}
 		else
 		{
-			owner->notify0C(AsciiString("MouseoverEffectFlareupContested"), region->effectKey(), 1);
+			owner->notify0C(rva003CAEB0StrRef(AsciiString("MouseoverEffectFlareupContested")), (int)region->effectKey(), 1);
 			owner->notify04(AsciiString("MouseoverEffectFlareupContested"), 0);
 		}
 	}
