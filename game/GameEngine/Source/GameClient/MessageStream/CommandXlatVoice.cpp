@@ -1177,7 +1177,8 @@ public:
 
 
 typedef _STL::map<Rva005A7CF0FourStringRecord,Rva005AA450Value,Rva005AA450Less> Rva005AA450NativeSounds;
-void b_005a9f90(); // Existing symbols.csv body binding for Gen_setmd_005a9f90.
+extern "C" void __identifier("??1?$_Rb_tree@UGen_t_005a9f90_m40cd@@U1@U?$_Identity@UGen_t_005a9f90_m40cd@@@_STL@@U?$less@UGen_t_005a9f90_m40cd@@@3@V?$allocator@UGen_t_005a9f90_m40cd@@@3@@_STL@@QAE@XZ")() throw(...);
+#define b_005a9f90 __identifier("??1?$_Rb_tree@UGen_t_005a9f90_m40cd@@U1@U?$_Identity@UGen_t_005a9f90_m40cd@@@_STL@@U?$less@UGen_t_005a9f90_m40cd@@@3@V?$allocator@UGen_t_005a9f90_m40cd@@@3@@_STL@@QAE@XZ") // Existing symbols.csv body binding for Gen_setmd_005a9f90.
 extern "C" void __identifier("??1Open2Dtor5A7D90@@QAE@XZ")() throw(...);
 
 struct Gen_t_005a8640_m40cd { int a[10];

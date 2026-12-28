@@ -149,7 +149,8 @@ extern bool g_bfmeDockingTraceActive;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 
-extern "C" int __cdecl fprintf(void *sink, const char *format, ...);
+extern "C" int __cdecl __identifier("bfmeRetailCritterDesyncLog")(void *sink, const char *format, ...);
+#define fprintf __identifier("bfmeRetailCritterDesyncLog")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object

@@ -115,7 +115,7 @@ class GameSpyStagingRoom;
 
 struct GameSortStruct
 {
-	bool operator()(GameSpyStagingRoom *left, GameSpyStagingRoom *right) const;
+	bool operator()(GameSpyStagingRoom *left, GameSpyStagingRoom *right);
 };
 
 namespace _STL

@@ -55,7 +55,8 @@ protected:
 // Two retail dispatch cells; the following zero dword is outside the array.
 extern void *g_010F5E78[2];
 void j_0003e54f();
-void j_0002314b();
+extern "C" void __identifier("?advance@Rva00454200Cursor@@QAEXXZ")() throw(...);
+#define j_0002314b __identifier("?advance@Rva00454200Cursor@@QAEXXZ")
 extern "C" void *__identifier("?g_010F5E78@@3PAPAXA")[2] =
 {
     (void *)j_0003e54f, (void *)j_0002314b

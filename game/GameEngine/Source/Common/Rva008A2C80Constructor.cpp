@@ -7,6 +7,7 @@
 // Names are address-derived ABI views, not asserted original game names.
 #include "../../Include/Common/bfme_table_slot.h"
 
+extern "C" void __identifier("??1Gen_008AC620@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?run@Rva008A06F0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
 
@@ -51,13 +52,13 @@ public:
     }
     Rva008A2BA0Payload *m_ptr;
 };
-class Gen_008AC620
+class __declspec(novtable) Gen_008AC620
 {
 public:
     Gen_008AC620();
     BFME_TABLE_BASE
     virtual void slot0() = 0;
-    virtual ~Gen_008AC620();
+    __forceinline virtual ~Gen_008AC620() { union { void (*raw)(); void (Gen_008AC620::*call)(); } u; u.raw = __identifier("??1Gen_008AC620@@QAE@XZ"); (this->*u.call)(); }
     virtual void slot2() = 0;
     unsigned char m_unmodelled04[8];
     void *m_value0c;

@@ -4,5 +4,8 @@
 // is the same 32-bit step), so bind the long spelling this unit emits to it.
 #pragma comment(linker, "/alternatename:?d_008790b0@@YAJJ@Z=?d_008790b0@@YAHH@Z")
 #define randnum d_008790b0
-#define abs_randwc bfmeRandomPositive
+extern "C" unsigned long __cdecl __identifier("?bfmeRandomPositive@@YAHH@Z")(unsigned long num) throw(...);
+#define abs_randwc __identifier("?bfmeRandomPositive@@YAHH@Z")
+extern "C" void __cdecl __identifier("?m@Gen_00879380@@QAEXXZ")(char *context, int errorcode) throw(...);
+#define ReportError __identifier("?m@Gen_00879380@@QAEXXZ")
 #include "nbench1.c"

@@ -3,6 +3,7 @@
 // readable bounds constructor, retail 0x008CB8C0 (304 bytes).
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008CB9F0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
@@ -22,11 +23,11 @@ extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 
-class Rva899F00Base
+class __declspec(novtable) Rva899F00Base
 {
 public:
 	Rva899F00Base(const char *id, int kind);
-	virtual ~Rva899F00Base();
+	__forceinline virtual ~Rva899F00Base() { union { void (*raw)(); void (Rva899F00Base::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_base[0x1c];

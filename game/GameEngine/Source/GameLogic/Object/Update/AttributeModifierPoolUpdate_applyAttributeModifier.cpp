@@ -54,8 +54,10 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 #define OBJECT_TU_MEMBERS void clearAndSetModelConditionFlags(const BitFlags<320>&,const BitFlags<320>&); void giveUpgrade(const UpgradeTemplate*);
 class UpgradeTemplate;
 #include "GameEngine/Source/GameLogic/Object/object.h"
-class PB_DeepBase {
-    public:virtual ~PB_DeepBase();
+class ObjectModule {
+    public:protected:
+virtual ~ObjectModule();
+public:
     void *m_f04;
     Object *m_object;
 };
@@ -65,7 +67,7 @@ class PB_BehaviorModuleInterface {
 class PB_UpdateModuleInterface {
     public:virtual unsigned update()=0;
 };
-class UpdateModule:public PB_DeepBase,public PB_BehaviorModuleInterface,public PB_UpdateModuleInterface {
+class UpdateModule:public ObjectModule,public PB_BehaviorModuleInterface,public PB_UpdateModuleInterface {
     public:Object *getObject()const {
         return m_object;
     }

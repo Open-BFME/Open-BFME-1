@@ -181,10 +181,12 @@ extern "C" void __cdecl __identifier("?setStatus@Object@@QAEXABV?$BitFlags@$0FG@
 extern "C" void __cdecl __identifier("?handle@Gen001C9AC0@@QAEXH@Z")() throw(...);
 extern "C" void __cdecl __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	virtual ~PB_DeepBase();
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	void *m_moduleData;
@@ -194,7 +196,7 @@ protected:
 class EnragedBehaviorIface1 { public: virtual void slot(); };
 class EnragedBehaviorIface2 { public: virtual void slot(); };
 
-class UpdateModule : public PB_DeepBase, public EnragedBehaviorIface1,
+class UpdateModule : public ObjectModule, public EnragedBehaviorIface1,
 	public EnragedBehaviorIface2
 {
 public:
@@ -242,7 +244,7 @@ void EnragedBehavior::rva001FAF60()
 		sink->slot127(0);
 
 	// A single-inheritance view of the receiver: UpdateModule itself inherits
-	// PB_DeepBase plus two interfaces, so a member pointer into it would carry
+	// ObjectModule plus two interfaces, so a member pointer into it would carry
 	// a this-adjustment the retail call does not have.
 	class WakeSetter { public: void setWakeFrame(Object *object, unsigned int whenToWakeUp); };
 	union { void (*entry)(); void (WakeSetter::*setWakeFrame)(Object *, unsigned int); } wake;

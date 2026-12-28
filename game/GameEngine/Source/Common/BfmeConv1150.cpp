@@ -1,7 +1,8 @@
 // cl: /Od
 // Open-BFME5 conversions.
 
-extern "C" void *__cdecl bfmeMalloc1150(unsigned int n);
+extern "C" void *__cdecl __identifier("??2@YAPAXI@Z")(unsigned int n) throw(...);
+#define bfmeMalloc1150 __identifier("??2@YAPAXI@Z")
 
 extern "C" { unsigned int g_bfmeHeapSize1150; }
 extern "C" { char *g_bfmeHeapEnd1150; }

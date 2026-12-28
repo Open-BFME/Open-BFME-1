@@ -28,11 +28,12 @@ struct SpyVisionModuleData
     int m_maximumDelay;
 };
 
-class PB_DeepBase
+extern "C" void __identifier("??1ObjectModule@@MAE@XZ")() throw(...);
+class __declspec(novtable) PB_DeepBase
 {
 public:
     PB_DeepBase(Thing *, const ModuleData *);
-    virtual ~PB_DeepBase();
+    __forceinline virtual ~PB_DeepBase() { union { void (*raw)(); void (PB_DeepBase::*call)(); } u; u.raw = __identifier("??1ObjectModule@@MAE@XZ"); (this->*u.call)(); }
 
 protected:
     const SpyVisionModuleData *m_moduleData;

@@ -27,10 +27,11 @@ typedef void (*WindowLayoutShutdownFunc)(WindowLayout *, void *);
 #include "ascii_string.h"
 
 // std::list<GameWindow *>; only its assignment is reached from here.
+extern "C" void __identifier("??4?$list@PAVGameWindow@@V?$allocator@PAVGameWindow@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 class GameWindowList
 {
 public:
-	GameWindowList &operator=(const GameWindowList &other);	///< ILT thunk at 0x00036C69
+	__forceinline GameWindowList &operator=(const GameWindowList &other) { union { void (*raw)(); GameWindowList &(GameWindowList::*call)(const GameWindowList &); } u; u.raw = __identifier("??4?$list@PAVGameWindow@@V?$allocator@PAVGameWindow@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"); return (this->*u.call)(other); }	///< ILT thunk at 0x00036C69
 
 private:
 	unsigned char m_unreconstructed_00[12];

@@ -21,6 +21,7 @@
 // costing the frame another four bytes.
 
 #include "../../Include/Common/ScalarTypes.h"
+extern "C" void __identifier("?getString@Rva00093F40StringAccessor@@UAE?AVAsciiString@@XZ")() throw(...);
 
 
 
@@ -79,7 +80,7 @@ private:
 class TerrainType
 {
 public:
-	AsciiString getName(void);			// ILT 0x00031985
+	__forceinline AsciiString getName() { union { void (*raw)(); AsciiString (TerrainType::*call)(); } u; u.raw = __identifier("?getString@Rva00093F40StringAccessor@@UAE?AVAsciiString@@XZ"); return (this->*u.call)(); }			// ILT 0x00031985
 
 	TerrainType *friendGetNextLocal(void) { return m_next; }
 

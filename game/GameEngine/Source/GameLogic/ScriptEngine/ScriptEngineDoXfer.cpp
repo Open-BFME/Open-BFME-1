@@ -18,7 +18,8 @@ struct XferException {
 	void *text;
 	int tag;
 };
-extern "C" XferException *__cdecl bfmeFormatText(XferException *, int, const char *, ...);
+extern "C" XferException *__cdecl __identifier("??0XferException@@QAA@HPBDZZ")(XferException *, int, const char *, ...) throw(...);
+#define bfmeFormatText __identifier("??0XferException@@QAA@HPBDZZ")
 void __declspec(noreturn) __stdcall _CxxThrowException(void *, void *);
 extern int g_guardTargetTypeThrowInfo;
 static __forceinline void invalid_data() {

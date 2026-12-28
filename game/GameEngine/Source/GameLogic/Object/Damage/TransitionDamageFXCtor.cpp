@@ -14,11 +14,13 @@ extern "C" char TransitionDamageFX_vtbl0;
 extern "C" char TransitionDamageFX_vtblC;
 extern "C" char TransitionDamageFX_vtbl10;
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	PB_DeepBase(Thing *, const ModuleData *);
-	virtual ~PB_DeepBase();
+	ObjectModule(Thing *, const ModuleData *);
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	void *m_f04;
@@ -40,7 +42,7 @@ public:
 	virtual void slot();
 };
 
-class __declspec(novtable) TransitionDamageFX : public PB_DeepBase,
+class __declspec(novtable) TransitionDamageFX : public ObjectModule,
 	public TransitionDamageFXIface1,
 	public TransitionDamageFXIface2
 {
@@ -59,7 +61,7 @@ public:
 
 // ??0TransitionDamageFX@@QAE@PAVThing@@PBVModuleData@@@Z
 TransitionDamageFX::TransitionDamageFX(Thing *thing, const ModuleData *moduleData)
-	: PB_DeepBase(thing, moduleData)
+	: ObjectModule(thing, moduleData)
 {
 	*(void *volatile *)this = &TransitionDamageFX_vtbl0;
 	*(void *volatile *)((char *)this + 0x0c) = &TransitionDamageFX_vtblC;

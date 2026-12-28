@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "../../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??1?$_Vector_base@UGen_p12cd@@V?$allocator@UGen_p12cd@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?Rva0075B8E0NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0075B8F0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?advanceRecord@Rva0076BE90Cursor@@QAEXXZ")() throw(...);
@@ -243,7 +244,7 @@ class WeaponRecoilInfoVectorRva00769710
 {
 public:
 	__forceinline WeaponRecoilInfoVectorRva00769710() { union { void (*raw)(); void (WeaponRecoilInfoVectorRva00769710::*call)(); } u; u.raw = __identifier("?invoke@Rva00769710ByteOutForwarder@@QAEXXZ"); (this->*u.call)(); }
-	~WeaponRecoilInfoVectorRva00769710();
+	__forceinline ~WeaponRecoilInfoVectorRva00769710() { union { void (*raw)(); void (WeaponRecoilInfoVectorRva00769710::*call)(); } u; u.raw = __identifier("??1?$_Vector_base@UGen_p12cd@@V?$allocator@UGen_p12cd@@@_STL@@@_STL@@QAE@XZ"); (this->*u.call)(); }
 
 	void *m_start;
 	void *m_finish;

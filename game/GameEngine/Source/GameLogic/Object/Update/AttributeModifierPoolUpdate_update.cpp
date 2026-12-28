@@ -73,8 +73,10 @@ class GameLogic {
     unsigned m_frame;
 };
 extern GameLogic *TheGameLogic;
-class PB_DeepBase {
-    public:virtual ~PB_DeepBase();
+class ObjectModule {
+    public:protected:
+virtual ~ObjectModule();
+public:
     void *m_f04;
     Object *m_object;
 };
@@ -87,7 +89,7 @@ class PB_BehaviorModuleInterface {
 class PB_UpdateModuleInterface {
     public:virtual UpdateSleepTime update()=0;
 };
-class UpdateModule:public PB_DeepBase,public PB_BehaviorModuleInterface,public PB_UpdateModuleInterface {
+class UpdateModule:public ObjectModule,public PB_BehaviorModuleInterface,public PB_UpdateModuleInterface {
     public: unsigned field14;
     int field18,field1c;
 };

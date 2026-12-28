@@ -15,11 +15,13 @@ class Thing;
 class ModuleData;
 class Object;
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-    PB_DeepBase(Thing *, const ModuleData *);
-    virtual ~PB_DeepBase();
+    ObjectModule(Thing *, const ModuleData *);
+protected:
+    virtual ~ObjectModule();
+public:
 
 protected:
     const ModuleData *m_moduleData;
@@ -42,13 +44,13 @@ public:
 };
 
 class CleanupHazardUpdateModule
-    : public PB_DeepBase,
+    : public ObjectModule,
       public CleanupHazardUpdateBehaviorInterface,
       public CleanupHazardUpdateUpdateInterface
 {
 public:
     CleanupHazardUpdateModule(Thing *thing, const ModuleData *moduleData)
-        : PB_DeepBase(thing, moduleData),
+        : ObjectModule(thing, moduleData),
           m_nextCallFrameAndPhase(0),
           m_indexInLogic(-1),
           m_reserved(-1)

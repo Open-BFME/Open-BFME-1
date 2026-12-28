@@ -211,14 +211,16 @@ struct AutoPickUpData00281F40 {
     Bool m_flag44;
 };
 class ModuleData;
-class PB_DeepBase {
+class ObjectModule {
 public:
-    virtual ~PB_DeepBase();
+protected:
+    virtual ~ObjectModule();
+public:
     const ModuleData *m_moduleData;
     Object *m_object;
 };
 class BehaviorModuleInterface { public: virtual void anchor(); };
-class BehaviorModule : public PB_DeepBase, public BehaviorModuleInterface {};
+class BehaviorModule : public ObjectModule, public BehaviorModuleInterface {};
 class UpdateModuleInterface { public: virtual UpdateSleepTime update()=0; virtual void disabled(); };
 class UpdateModule : public BehaviorModule, public UpdateModuleInterface {
     unsigned int m_storage[3];

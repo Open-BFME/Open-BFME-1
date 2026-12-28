@@ -26690,5 +26690,25 @@
   "after_sha256": "4ca4fa7c72f7341c24fc75930471739a45507feb72b284044241609d66f9d9f8",
   "evidence": "targets/game/reverse/identity_evidence/001d29a0-smc-helper-base.md",
   "reason": "Unwind state 15 of 0x001D29A0 destroys the SMC helper base through 0x0002514E, a destructor that stores three virtual tables at +0, +0xC and +0x10. ModuleInterface has one table and ends at +0xC, so it is not that base; it stays as the first subobject."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/random_value.cpp",
+  "new_path": "game/GameEngine/Source/Common/System/random_value.cpp",
+  "old_name": "fprintf",
+  "new_name": "bfmeRetailCritterDesyncLog",
+  "before_sha256": "dbec11822450c1b76d8661e9113c33a4cf32c91d7b9f4157714280943affb3a8",
+  "after_sha256": "2f028fe18e3ec11a631e79d63c1e7cdcd54ab2116919dbc8c9af432db5be07a8",
+  "evidence": "targets/game/reverse/identity_evidence/00065c80-critter-desync-log-name.md",
+  "reason": "The matched callers reach 0x00065C80, the matched CRCParameterCheck logger, not the CRT fprintf"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Object_getWorldspaceBestContactPoint.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Object_getWorldspaceBestContactPoint.cpp",
+  "old_name": "fprintf",
+  "new_name": "bfmeRetailCritterDesyncLog",
+  "before_sha256": "fd3dc757606b6e73ac7e59f02fc2da9d70e652bf1764f52e2f86791323e3a962",
+  "after_sha256": "2dd4d2faba5da0b2b0bf7d0550c355167db38207dfbc55a00ff475cb4afdc614",
+  "evidence": "targets/game/reverse/identity_evidence/00065c80-critter-desync-log-name.md",
+  "reason": "The matched callers reach 0x00065C80, the matched CRCParameterCheck logger, not the CRT fprintf"
  }
 ]

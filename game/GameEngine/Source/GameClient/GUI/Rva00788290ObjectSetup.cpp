@@ -29,7 +29,8 @@ public:
 
 // Retail reaches the constructor body 0x00787710 (ledger object-symbol
 // ??0Rva00788290Allocation@@QAE@PAVRva00788290Object@@@Z) through ILT 0x0003097C.
-extern void j_0003097c();
+extern "C" void __identifier("??0Rva00788290Allocation@@QAE@PAVRva00788290Object@@@Z")() throw(...);
+#define j_0003097c __identifier("??0Rva00788290Allocation@@QAE@PAVRva00788290Object@@@Z")
 
 
 // @?bfmeSetup00788290@@YAPAXPAVRva00788290Object@@@Z 0x00788290

@@ -38,10 +38,12 @@
 
 class Object;
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	virtual ~PB_DeepBase();
+protected:
+	virtual ~ObjectModule();
+public:
 	void *m_f04;
 	Object *m_object;
 };
@@ -58,7 +60,7 @@ public:
 	virtual void updateModuleInterfaceAnchor() = 0;
 };
 
-class UpdateModule : public PB_DeepBase,
+class UpdateModule : public ObjectModule,
 	public PB_BehaviorModuleInterface,
 	public PB_UpdateModuleInterface
 {

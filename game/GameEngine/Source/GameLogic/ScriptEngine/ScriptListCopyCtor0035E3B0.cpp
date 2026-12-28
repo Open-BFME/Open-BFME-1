@@ -9,6 +9,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
 #include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??3Rva008A9120HeaderedDelete@@SAXPAXI@Z")() throw(...);
 extern "C" void __identifier("?loadPostProcess@ScriptList@@MAEXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva0035BC10Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?xfer@ScriptList@@MAEXPAVXfer@@@Z")() throw(...);
@@ -31,7 +32,7 @@ class Rva003525E0Pair
 {
 public:
 	Rva003525E0Pair(const Rva003525E0Pair &other);
-	~Rva003525E0Pair();
+	__forceinline ~Rva003525E0Pair() { union { void (*raw)(); void (Rva003525E0Pair::*call)(); } u; u.raw = __identifier("??3Rva008A9120HeaderedDelete@@SAXPAXI@Z"); (this->*u.call)(); }
 
 private:
 	void *m_a;

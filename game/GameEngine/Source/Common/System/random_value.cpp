@@ -74,7 +74,8 @@ static UnsignedInt theGameAudioSeed[6] =
 // existing FILE view of the logger argument.
 extern "C" __declspec(dllimport) char * __cdecl strrchr(const char *string, int c);
 // Statically linked here, not imported: retail reaches it with a direct call.
-extern "C" int __cdecl fprintf(FILE *stream, const char *format, ...);
+extern "C" int __cdecl __identifier("bfmeRetailCritterDesyncLog")(FILE *stream, const char *format, ...);
+#define fprintf __identifier("bfmeRetailCritterDesyncLog")
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 

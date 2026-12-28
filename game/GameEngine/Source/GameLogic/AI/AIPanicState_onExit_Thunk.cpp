@@ -21,6 +21,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 #include "../../../Include/Common/Enums/StateExitType.h"
+extern "C" void __identifier("?rva001CD540@Object@@QAEXRBV?$BitFlags@$0FG@@@_N@Z")() throw(...);
 
 
 
@@ -81,7 +82,7 @@ public:
 
 	// Unidentified two-argument body at 0x000F20F0, reached via 0x00019C54.
 	__declspec(noinline) void unidentified_000F20F0(Int, Int);
-	__declspec(noinline) void unidentified_0002181E(const ModelConditionFlags &, Int);
+	__forceinline void unidentified_0002181E(const ModelConditionFlags & a0, Int a1) { union { void (*raw)(); void (Object::*call)(const ModelConditionFlags &, Int); } u; u.raw = __identifier("?rva001CD540@Object@@QAEXRBV?$BitFlags@$0FG@@@_N@Z"); return (this->*u.call)(a0, a1); }
 
 	unsigned char m_unreconstructed_00[0x98];
 	unsigned int m_statusBits;								///< retail this+0x98

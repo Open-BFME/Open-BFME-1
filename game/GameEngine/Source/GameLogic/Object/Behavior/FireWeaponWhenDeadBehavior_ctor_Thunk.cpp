@@ -71,11 +71,13 @@ public:
 	UnsignedInt m_field74;
 };
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	PB_DeepBase( Thing *thing, const ModuleData *moduleData );
-	virtual ~PB_DeepBase();
+	ObjectModule( Thing *thing, const ModuleData *moduleData );
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	const ModuleData *m_moduleData;
@@ -102,11 +104,11 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
+class UpdateModule : public ObjectModule, public PB_Iface1, public PB_Iface2
 {
 public:
 	UpdateModule( Thing *thing, const ModuleData *moduleData )
-		: PB_DeepBase( thing, moduleData ),
+		: ObjectModule( thing, moduleData ),
 		  m_nextCallFrameAndPhase( 0 ), m_indexInLogic( -1 ), m_updateState( -1 )
 	{
 	}
@@ -122,7 +124,7 @@ private:
 	Int m_updateState;
 public:
 	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
-	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 	BFME_UPDATE_MODULE_SLOT_01
 };
 
@@ -300,10 +302,10 @@ protected:
 	DamageInfo m_lastDamageInfo;
 	UnsignedInt m_deferCount88;
 public:
-	BFME_TABLE_SLOT( moduleSlot01, PB_DeepBase, "?bfmeReload@Gen_001fbc40@@QAEXXZ" )
-	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva001FBE60Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSendAR@BfmeHostAR@@QAEXPAVBfmeAgentAR@@@Z" )
-	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getClassMemoryPool@FireWeaponWhenDeadBehavior@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?bfmeReload@Gen_001fbc40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001FBE60Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSendAR@BfmeHostAR@@QAEXPAVBfmeAgentAR@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@FireWeaponWhenDeadBehavior@@CAPAVMemoryPool@@XZ" )
 };
 
 // ??0FireWeaponWhenDeadBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

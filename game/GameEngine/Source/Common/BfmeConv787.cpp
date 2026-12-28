@@ -1,3 +1,4 @@
+extern "C" void __identifier("?getString@Rva000AF380Owner@@QAE?AVAsciiString@@XZ")() throw(...);
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -82,7 +83,7 @@ public:
 class BfmeElementDVB
 {
 public:
-	BfmeStrAVTV getName() const;
+	__forceinline BfmeStrAVTV getName() const { union { void (*raw)(); BfmeStrAVTV (BfmeElementDVB::*call)() const; } u; u.raw = __identifier("?getString@Rva000AF380Owner@@QAE?AVAsciiString@@XZ"); return (this->*u.call)(); }
 
 	unsigned char m_bfmeBody[0x58];
 };

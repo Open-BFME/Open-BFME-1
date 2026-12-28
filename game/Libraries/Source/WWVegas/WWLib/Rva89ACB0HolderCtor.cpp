@@ -5,6 +5,7 @@
 #pragma comment(linker, "/alternatename:??1Rva0089C860State@@QAE@XZ=??1Q3EhMember0089C900@@QAE@XZ")
 // 0x0089C860 is the one body of this constructor; its row names it initialize().
 #pragma comment(linker, "/alternatename:??0Rva0089C860State@@QAE@H@Z=?initialize@Rva0089C860State@@QAEPAV1@H@Z")
+extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);
 class Rva0089C860State
 {
 public:
@@ -24,7 +25,7 @@ public:
 	virtual void addref();
 };
 
-class BfmeBase99CB0
+class __declspec(novtable) BfmeBase99CB0
 {
 public:
 	__forceinline BfmeBase99CB0()
@@ -35,7 +36,7 @@ public:
 		m_flags = flags;
 	}
 
-	virtual ~BfmeBase99CB0();
+	__forceinline virtual ~BfmeBase99CB0() { union { void (*raw)(); void (BfmeBase99CB0::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
 
 protected:
 	unsigned int m_flags;

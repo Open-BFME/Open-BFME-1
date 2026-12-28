@@ -322,10 +322,12 @@ public:
 	_STL::vector<AsciiString> m_civilianNames;			// +0x14
 };
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	virtual ~PB_DeepBase();
+protected:
+	virtual ~ObjectModule();
+public:
 	const ModuleData *getModuleData() const { return m_moduleData; }
 	Object *getObject() const { return m_object; }
 
@@ -340,7 +342,7 @@ public:
 	virtual void anchor();
 };
 
-class BehaviorModule : public PB_DeepBase, public BehaviorModuleInterface
+class BehaviorModule : public ObjectModule, public BehaviorModuleInterface
 {
 };
 

@@ -31,10 +31,12 @@ class Route00047CBC {};
 extern void j_0004b4fc();
 extern void j_00047cbc();
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	virtual ~PB_DeepBase();
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	void *m_moduleData;
@@ -54,7 +56,7 @@ public:
 	virtual void slot();
 };
 
-class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
+class UpdateModule : public ObjectModule, public PB_Iface1, public PB_Iface2
 {
 protected:
 	Object *getObject() const

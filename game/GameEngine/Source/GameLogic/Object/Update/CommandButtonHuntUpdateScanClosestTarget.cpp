@@ -313,10 +313,12 @@ extern PartitionManager *ThePartitionManager;
 extern ActionManager *TheActionManager;
 extern AI *TheAI;
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	virtual ~PB_DeepBase();
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	void *m_moduleData;
@@ -335,7 +337,7 @@ public:
 	virtual void slot();
 };
 
-class UpdateModule : public PB_DeepBase, public PB_Iface1, public PB_Iface2
+class UpdateModule : public ObjectModule, public PB_Iface1, public PB_Iface2
 {
 protected:
 	Object *getObject() const

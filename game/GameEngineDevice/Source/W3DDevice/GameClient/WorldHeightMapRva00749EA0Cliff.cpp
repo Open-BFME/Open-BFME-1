@@ -1,7 +1,8 @@
 // cl: /O2
 // Layout and ABI evidence: targets/game/reverse/identity_evidence/00749ea0-cliff-height-range.md
 
-extern void j_00027def();
+extern "C" void __identifier("?bfmeSetBitEUB@BfmeMaskEUB@@QAEXHHD@Z")() throw(...);
+#define j_00027def __identifier("?bfmeSetBitEUB@BfmeMaskEUB@@QAEXHHD@Z")
 
 class Rva00749EA0HeightGrid
 {

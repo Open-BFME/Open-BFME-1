@@ -31,7 +31,8 @@ typedef unsigned int AudioHandle;
 // sound at +0xD90) through the incremental-link thunks 0x00047b27 and
 // 0x00026f35, so the two calls are written against the thunks themselves.
 extern "C" void __identifier("??0AudioEventRTS@@QAE@ABV0@@Z")() throw(...);
-extern void j_00026f35();
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")() throw(...);
+#define j_00026f35 __identifier("??1AudioEventRTS@@UAE@XZ")
 
 // EA's AudioEventRTS is defined in
 // game/GameEngine/Source/Common/Audio/AudioEventRTSCopyAndLifetime.cpp and no

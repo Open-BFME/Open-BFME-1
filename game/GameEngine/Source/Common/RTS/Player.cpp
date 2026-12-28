@@ -145,6 +145,7 @@ template Int BitFlags<116>::size() const;
 // link, so the AsciiString keys below go through the const char* overload.
 
 #include "GameNetwork/GameInfo.h"
+extern "C" void __identifier("??1AudioEventRTS@@UAE@XZ")() throw(...);
 extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")() throw(...);
 extern "C" void __identifier("?onPlayerSciencePurchasePointsChanged@ControlBar@@QAEXPAVPlayer@@@Z")() throw(...);
 
@@ -2883,7 +2884,7 @@ class BfmePlayerAudioEvent
 public:
 	BfmePlayerAudioEvent( const AudioEventRTS &src )
 	{ ((AudioEventRTS *)this)->AudioEventRTS::AudioEventRTS( src ); }
-	~BfmePlayerAudioEvent();
+	__forceinline ~BfmePlayerAudioEvent() { union { void (*raw)(); void (BfmePlayerAudioEvent::*call)(); } u; u.raw = __identifier("??1AudioEventRTS@@UAE@XZ"); (this->*u.call)(); }
 
 	AudioEventRTS &event( void ) { return *(AudioEventRTS *)this; }
 

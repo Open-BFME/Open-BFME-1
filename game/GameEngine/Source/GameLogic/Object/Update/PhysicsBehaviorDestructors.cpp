@@ -30,10 +30,11 @@ public:
 
 class ModuleData;
 
-class PB_DeepBase
+extern "C" void __identifier("??1ObjectModule@@MAE@XZ")() throw(...);
+class __declspec(novtable) PB_DeepBase
 {
 public:
-	virtual ~PB_DeepBase();
+	__forceinline virtual ~PB_DeepBase() { union { void (*raw)(); void (PB_DeepBase::*call)(); } u; u.raw = __identifier("??1ObjectModule@@MAE@XZ"); (this->*u.call)(); }
 
 protected:
 	const ModuleData *m_moduleData;

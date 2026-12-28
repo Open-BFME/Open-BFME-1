@@ -23,11 +23,13 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-class PB_DeepBase
+class ObjectModule
 {
 public:
-	PB_DeepBase(Thing *, const ModuleData *);
-	virtual ~PB_DeepBase();
+	ObjectModule(Thing *, const ModuleData *);
+protected:
+	virtual ~ObjectModule();
+public:
 
 protected:
 	Object *m_object;
@@ -54,13 +56,13 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
-class UpdateModule : public PB_DeepBase,
+class UpdateModule : public ObjectModule,
 	public PartTheHeavensUpdateIface1,
 	public PartTheHeavensUpdateIface2
 {
 public:
 	UpdateModule(Thing *thing, const ModuleData *moduleData)
-		: PB_DeepBase(thing, moduleData), m_f14(0), m_f18(-1), m_f1c(-1) {}
+		: ObjectModule(thing, moduleData), m_f14(0), m_f18(-1), m_f1c(-1) {}
 
 protected:
 	Object *getObject() const { return m_object; }
@@ -71,7 +73,7 @@ private:
 	int m_f1c;
 public:
 	BFME_BEHAVIOR_AND_UPDATE_MODULE_SLOTS
-	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( PB_DeepBase )
+	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
 	BFME_UPDATE_MODULE_SLOT_01
 };
 
@@ -86,10 +88,10 @@ private:
 	unsigned int m_nextUpdateFrame;
 	void *m_pointee;
 public:
-	BFME_TABLE_SLOT( moduleSlot01, PB_DeepBase, "?invoke@Rva00299D80TailPairForwarder@@QAEXXZ" )
-	BFME_TABLE_SLOT( moduleSlot02, PB_DeepBase, "?name@Rva002998C0Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( moduleSlot03, PB_DeepBase, "?bfmeSeed@Gen_00299B60@@QAEXPAVBfmeSeedTarget@@@Z" )
-	BFME_TABLE_SLOT( moduleSlot04, PB_DeepBase, "?getModuleNameKey@PartTheHeavensUpdate@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot01, ObjectModule, "?invoke@Rva00299D80TailPairForwarder@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva002998C0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_00299B60@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@PartTheHeavensUpdate@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@PartTheHeavensUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 

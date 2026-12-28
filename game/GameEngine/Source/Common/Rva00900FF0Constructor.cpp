@@ -82,7 +82,8 @@ public:
 	char *m_endOfStorage;
 };
 
-extern void j_0000b109();
+extern "C" void __identifier("??1?$vector@UBfmeDtorMemberBElement@@V?$allocator@UBfmeDtorMemberBElement@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+#define j_0000b109 __identifier("??1?$vector@UBfmeDtorMemberBElement@@V?$allocator@UBfmeDtorMemberBElement@@@_STL@@@_STL@@QAE@XZ")
 class Rva00900FF0VecOfVec;
 static __forceinline void destroyVec009002C0(Rva00900FF0VecOfVec &value);
 class Rva00900FF0VecOfVec

@@ -107,7 +107,7 @@ extern "C" void __identifier("?handle@Rva005DD180@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@DefaultColorModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@DefaultColorModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@DefaultColorModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
-extern "C" void __identifier("?j_00008350@@YAXXZ")() throw(...);
+extern "C" void __identifier("??_EPartitionCell@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ")() throw(...);
 extern "C" void __identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$0A@@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z")() throw(...);
 extern "C" void __identifier("?writeINI@?$DefaultModuleTemplate@$0A@@FXParticleSystem@@UBEXAAVFile@@I@Z")() throw(...);
@@ -248,7 +248,7 @@ extern "C" void * DefaultModuleTemplate0Concrete_vtbl8[4] =
 // retail 0x01110F98: 4-slot table the module template constructors store at +0; every slot holds a matched function and the next dword ends it
 extern "C" void * DefaultModuleTemplate0Concrete_vtbl0[4] =
 {
-	(void *)__identifier("?j_00008350@@YAXXZ"),
+	(void *)__identifier("??_EPartitionCell@@QAEPAXI@Z"),
 	(void *)__identifier("?clone@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@UBEPAV?$DefaultModuleTemplate@$0A@@2@XZ"),
 	(void *)__identifier("?createModule@?$ConcreteModuleTemplate@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@QAEPAV?$DefaultModule@$0A@@2@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@Z"),
 	(void *)__identifier("?writeINI@?$DefaultModuleTemplate@$0A@@FXParticleSystem@@UBEXAAVFile@@I@Z")

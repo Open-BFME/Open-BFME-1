@@ -1,3 +1,4 @@
+extern "C" void __identifier("?copyPreset@Rva0051B5F0Owner@@QAEXPAX0_N@Z")() throw(...);
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 //
 // The constructor of the load screen GameLogic::getLoadScreen builds for the
@@ -250,7 +251,7 @@ public:
 	BFME_TABLE_SLOT( screen5, LoadScreen0051BF30, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 
 	void Rva0051B560(void *argument, void *params, bool flag);
-	void Rva004442AB(void *argument, void *params, bool flag);
+	__forceinline void Rva004442AB(void * a0, void * a1, bool a2) { union { void (*raw)(); void (LoadScreen0051BF30::*call)(void *, void *, bool); } u; u.raw = __identifier("?copyPreset@Rva0051B5F0Owner@@QAEXPAX0_N@Z"); (this->*u.call)(a0, a1, a2); }
 
 private:
 	WindowLayout *m_layout10;
