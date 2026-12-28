@@ -1,9 +1,15 @@
 // Open-BFME5 conversions.
 
+extern "C" void __identifier( "?apply@Rva00435270Layout@@QAEXXZ" )() throw( ... );
 class BfmeItemKA
 {
 public:
-	void bfmeDoKA();
+	__forceinline void bfmeDoKA(  )
+	{
+		union { void (*symbol)(); void (BfmeItemKA::*member)(  ); } call;
+		call.symbol = &__identifier( "?apply@Rva00435270Layout@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 extern "C" BfmeItemKA **__identifier("?TheBfmeObject_00C6FFC0@@3VGen_00C6FFC0Target@@A");

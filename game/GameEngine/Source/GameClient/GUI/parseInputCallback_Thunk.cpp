@@ -29,11 +29,17 @@ extern "C" unsigned int __cdecl strlen(const char *s);
 #include "PreRTS.h"
 #include "Common/FunctionLexicon.h"
 
+extern "C" void __identifier( "?findFunction@FunctionLexicon@@IAEPAXW4NameKeyType@@W4TableIndex@1@@Z" )() throw( ... );
 class WindowLookupShim
 {
 public:
 	/// address-derived name -- do not treat as an identity.
-	void *unidentified_00025CD4(Int key, Int flag);		///< ILT thunk at 0x00025CD4
+	__forceinline void * unidentified_00025CD4( Int key, Int flag )
+	{
+		union { void (*symbol)(); void * (WindowLookupShim::*member)( Int, Int ); } call;
+		call.symbol = &__identifier( "?findFunction@FunctionLexicon@@IAEPAXW4NameKeyType@@W4TableIndex@1@@Z" );
+		return (this->*call.member)( key, flag );
+	}		///< ILT thunk at 0x00025CD4
 };
 
 class WinInstanceData;

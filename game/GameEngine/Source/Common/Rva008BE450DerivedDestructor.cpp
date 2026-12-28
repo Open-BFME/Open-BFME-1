@@ -44,19 +44,31 @@ private:
 	BfmeStringData1286 *m_data;
 };
 
+extern "C" void __identifier( "?release@Rva008AD330@@QAEXXZ" )() throw( ... );
 class Gen_uwm_008ad330
 {
 public:
-	~Gen_uwm_008ad330();
+	__forceinline ~Gen_uwm_008ad330()
+	{
+		union { void (*symbol)(); void (Gen_uwm_008ad330::*member)(  ); } call;
+		call.symbol = &__identifier( "?release@Rva008AD330@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 
 private:
 	BfmeStringData1286 *m_data;
 };
 
+extern "C" void __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )() throw( ... );
 class BfmeChildB
 {
 public:
-	~BfmeChildB();
+	__forceinline ~BfmeChildB()
+	{
+		union { void (*symbol)(); void (BfmeChildB::*member)(  ); } call;
+		call.symbol = &__identifier( "??1Q3EhMember0089C900@@QAE@XZ" );
+		(this->*call.member)(  );
+	}
 
 	void operator delete(void *storage, unsigned int size)
 	{

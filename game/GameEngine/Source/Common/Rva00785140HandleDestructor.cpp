@@ -7,6 +7,7 @@ extern "C" void __identifier("?get@Rva00785180@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?parseNoLogOrCrash@@YAHQAPADH@Z")() throw(...);
 extern "C" void __identifier("?peek@AsciiStringData@AsciiString@@QAEPADXZ")() throw(...);
 
+extern "C" void __identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" )() throw( ... );
 // The handle-from-plain constructor at 0x00785140 installs VA 0x01126AB8
 // and increments its target's WORD count at +4. That vtable's slot 0 reaches
 // 0x007851A0 through ILT 0x00017DAA; it calls the destructor at 0x007851D0.
@@ -14,7 +15,12 @@ extern "C" void __identifier("?peek@AsciiStringData@AsciiString@@QAEPADXZ")() th
 // 0x009EB7A0 and restores base vtable VA 0x01126A80. Real BFME network refs
 // have no vptr and use the 12-byte destructor at 0x00676280.
 // The owning class remains address-named, consistent with its proven ctor.
-class CountedAsset { public: void Release_Ref(); };
+class CountedAsset { public: __forceinline void Release_Ref(  )
+	{
+		union { void (*symbol)(); void (CountedAsset::*member)(  ); } call;
+		call.symbol = &__identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" );
+		(this->*call.member)(  );
+	} };
 class Rva00782CB0
 {
 public:

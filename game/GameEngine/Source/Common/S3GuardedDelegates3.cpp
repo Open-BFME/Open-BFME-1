@@ -46,8 +46,20 @@ public:
 void bfmeStep1_004647E0(void);					// ILT 0x0002B314
 extern "C" void __identifier("?registerAptCallbacks00464080@@YAXXZ")(void);
 #define bfmeStep2_004647E0 __identifier("?registerAptCallbacks00464080@@YAXXZ")					// ILT 0x00039F1D
-void bfmeStep1_00589680(void);					// ILT 0x0003643A
-void bfmeStep2_00589680(void);					// ILT 0x000216D9
+extern "C" void __identifier( "?bfmeGo993B@@YAXXZ" )() throw( ... );
+__forceinline void bfmeStep1_00589680(  )
+{
+	union { void (*symbol)(); void (__cdecl *function)(  ); } call;
+	call.symbol = &__identifier( "?bfmeGo993B@@YAXXZ" );
+	call.function(  );
+}					// ILT 0x0003643A
+extern "C" void __identifier( "?go@Rva005648E0@@SAXXZ" )() throw( ... );
+__forceinline void bfmeStep2_00589680(  )
+{
+	union { void (*symbol)(); void (__cdecl *function)(  ); } call;
+	call.symbol = &__identifier( "?go@Rva005648E0@@SAXXZ" );
+	call.function(  );
+}					// ILT 0x000216D9
 void bfmeStep1_009A75E0(void);					// retail 0x009B3A00
 extern "C" void __identifier("?bfmeInstallSpreadTable@@YAXXZ")(void) throw(...);
 #define bfmeStep2_009A75E0 __identifier("?bfmeInstallSpreadTable@@YAXXZ")					// retail 0x009B3B40

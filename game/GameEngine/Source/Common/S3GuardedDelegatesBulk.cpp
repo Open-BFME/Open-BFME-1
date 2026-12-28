@@ -235,10 +235,16 @@ private:
 	char m_bfmeHead[0x8];
 	Gen_00681960Target *m_bfmeImpl;				// +0x8
 };
+extern "C" void __identifier( "?getNumPlayers@ConnectionManager@@QAEHXZ" )() throw( ... );
 class Gen_00681B60Target
 {
 public:
-	int bfmeForward(void);		// retail 0x0000355D
+	__forceinline int bfmeForward(  )
+	{
+		union { void (*symbol)(); int (Gen_00681B60Target::*member)(  ); } call;
+		call.symbol = &__identifier( "?getNumPlayers@ConnectionManager@@QAEHXZ" );
+		return (this->*call.member)(  );
+	}		// retail 0x0000355D
 };
 class Gen_00681B60
 {
@@ -249,10 +255,16 @@ private:
 	char m_bfmeHead[0x8];
 	Gen_00681B60Target *m_bfmeImpl;				// +0x8
 };
+extern "C" void __identifier( "?getLocalPlayerID@ConnectionManager@@QAEIXZ" )() throw( ... );
 class Gen_00681B80Target
 {
 public:
-	int bfmeForward(void);		// retail 0x0004A291
+	__forceinline int bfmeForward(  )
+	{
+		union { void (*symbol)(); int (Gen_00681B80Target::*member)(  ); } call;
+		call.symbol = &__identifier( "?getLocalPlayerID@ConnectionManager@@QAEIXZ" );
+		return (this->*call.member)(  );
+	}		// retail 0x0004A291
 };
 class Gen_00681B80
 {
@@ -263,10 +275,16 @@ private:
 	char m_bfmeHead[0x8];
 	Gen_00681B80Target *m_bfmeImpl;				// +0x8
 };
+extern "C" void __identifier( "?isPlayerSlotActive@BFMEConnectionManager@@QAEHH@Z" )() throw( ... );
 class Gen_00681DD0Target
 {
 public:
-	bool bfmeForward(void *a0);		// retail 0x000486B2
+	__forceinline bool bfmeForward( void * a0 )
+	{
+		union { void (*symbol)(); bool (Gen_00681DD0Target::*member)( void * ); } call;
+		call.symbol = &__identifier( "?isPlayerSlotActive@BFMEConnectionManager@@QAEHH@Z" );
+		return (this->*call.member)( a0 );
+	}		// retail 0x000486B2
 };
 class Gen_00681DD0
 {
@@ -291,10 +309,16 @@ private:
 	char m_bfmeHead[0x7C];
 	Gen_006BC890Target *m_bfmeImpl;				// +0x7C
 };
+extern "C" void __identifier( "?isClearLineOfSight@BaseHeightMapRenderObjClass@@QBE_NABUCoord3D@@0@Z" )() throw( ... );
 class Gen_006BE210Target
 {
 public:
-	bool bfmeForward(void *a0, void *a1);		// retail 0x00020923
+	__forceinline bool bfmeForward( void * a0, void * a1 )
+	{
+		union { void (*symbol)(); bool (Gen_006BE210Target::*member)( void *, void * ); } call;
+		call.symbol = &__identifier( "?isClearLineOfSight@BaseHeightMapRenderObjClass@@QBE_NABUCoord3D@@0@Z" );
+		return (this->*call.member)( a0, a1 );
+	}		// retail 0x00020923
 };
 // Retail 0x012F7FE0: use the existing data owner; retain the local pointee view.
 extern class BaseHeightMapRenderObjClass *TheTerrainRenderObject;			// 0x12f7fe0
@@ -471,10 +495,16 @@ private:
 	char m_bfmeHead[0x10];
 	Gen_00730F50Target *m_bfmeImpl;				// +0x10
 };
+extern "C" void __identifier( "?bfmeSetABK@BfmeColourABK@@QAEXH@Z" )() throw( ... );
 class Gen_0075BE40Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x0002B526
+	__forceinline void bfmeForward( void * a0 )
+	{
+		union { void (*symbol)(); void (Gen_0075BE40Target::*member)( void * ); } call;
+		call.symbol = &__identifier( "?bfmeSetABK@BfmeColourABK@@QAEXH@Z" );
+		(this->*call.member)( a0 );
+	}		// retail 0x0002B526
 };
 class Gen_0075BE40
 {

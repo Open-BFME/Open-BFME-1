@@ -115,10 +115,22 @@ public:
 	void getBridgeInfo(BridgeInfo *info) { *info = m_bridgeInfo; }
 	int m_0; Bridge *m_next; int m_8; BridgeInfo m_bridgeInfo;
 };
+extern "C" void __identifier( "?m@Gen_003d5c90@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva003D5C50FieldAddress@@QAEPADXZ" )() throw( ... );
 class Pathfinder {
 public:
-	Path *rva003D5C90(); // the debug path
-	const Coord3D *rva003D5C50(); // the debug path's target position
+	__forceinline Path * rva003D5C90(  )
+	{
+		union { void (*symbol)(); Path * (Pathfinder::*member)(  ); } call;
+		call.symbol = &__identifier( "?m@Gen_003d5c90@@QAEHXZ" );
+		return (this->*call.member)(  );
+	} // the debug path
+	__forceinline const Coord3D * rva003D5C50(  )
+	{
+		union { void (*symbol)(); const Coord3D * (Pathfinder::*member)(  ); } call;
+		call.symbol = &__identifier( "?get@Rva003D5C50FieldAddress@@QAEPADXZ" );
+		return (this->*call.member)(  );
+	} // the debug path's target position
 	Bridge *getFirstBridge() { return m_firstBridge; }
 	char m_pad0[0x858]; Bridge *m_firstBridge;
 };

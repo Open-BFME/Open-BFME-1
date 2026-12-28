@@ -457,10 +457,16 @@ public:
 
 class BfmeListHeader;
 
+extern "C" void __identifier( "?_M_erase@?$_Rb_tree@UGen_t_00234730_m4pod@@U1@U?$_Identity@UGen_t_00234730_m4pod@@@_STL@@U?$less@UGen_t_00234730_m4pod@@@3@V?$allocator@UGen_t_00234730_m4pod@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UGen_t_00234730_m4pod@@@2@@Z" )() throw( ... );
 class BfmeShroudList
 {
 public:
-	void bfmeErase(BfmeListHeader *node);
+	__forceinline void bfmeErase( BfmeListHeader * node )
+	{
+		union { void (*symbol)(); void (BfmeShroudList::*member)( BfmeListHeader * ); } call;
+		call.symbol = &__identifier( "?_M_erase@?$_Rb_tree@UGen_t_00234730_m4pod@@U1@U?$_Identity@UGen_t_00234730_m4pod@@@_STL@@U?$less@UGen_t_00234730_m4pod@@@3@V?$allocator@UGen_t_00234730_m4pod@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UGen_t_00234730_m4pod@@@2@@Z" );
+		(this->*call.member)( node );
+	}
 
 	BfmeListHeader *m_header;
 	int m_count;

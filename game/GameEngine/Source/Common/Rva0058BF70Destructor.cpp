@@ -1,7 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc
 
 void bfmeFreeBOG( void *block );
-void __cdecl rva0058BED0Register( int id, int value );
+extern "C" void __identifier( "?bfmeGo1067A@@YAXHPAUBfmeN1067@@@Z" )() throw( ... );
+__forceinline void rva0058BED0Register( int id, int value )
+{
+	union { void (*symbol)(); void (__cdecl *function)( int, int ); } call;
+	call.symbol = &__identifier( "?bfmeGo1067A@@YAXHPAUBfmeN1067@@@Z" );
+	call.function( id, value );
+}
 int g_rva0058BED0NextId;
 
 class Rva0058BF70Base

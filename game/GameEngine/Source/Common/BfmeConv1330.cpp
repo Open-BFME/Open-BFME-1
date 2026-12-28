@@ -5,10 +5,16 @@
 // the declaration (its body stays in Thing/GameLogicFindObjectByID.cpp).
 #include "Thing/GameLogicObjectLookup.h"
 
+extern "C" void __identifier( "?maxHeightAlongLine@HeightMapOwner006C6910@@QBEMPBUCoord3D@@0@Z" )() throw( ... );
 class BfmeSrcUDB
 {
 public:
-	float bfmeCallUDB(int a, int b);
+	__forceinline float bfmeCallUDB( int a, int b )
+	{
+		union { void (*symbol)(); float (BfmeSrcUDB::*member)( int, int ); } call;
+		call.symbol = &__identifier( "?maxHeightAlongLine@HeightMapOwner006C6910@@QBEMPBUCoord3D@@0@Z" );
+		return (this->*call.member)( a, b );
+	}
 };
 
 // Retail 0x012f7fe0: use the existing data owner; retain the local pointee view.

@@ -654,10 +654,16 @@ void Rva003D2EE0::run()
 // esi and once through the spilled `this` -- the compiler's tail duplication,
 // not two stores in the source.
 
+extern "C" void __identifier( "?bfmeRelease@Gen_003CFC90@@QAEXXZ" )() throw( ... );
 class Gen0004A5A7
 {
 public:
-	void pre();
+	__forceinline void pre(  )
+	{
+		union { void (*symbol)(); void (Gen0004A5A7::*member)(  ); } call;
+		call.symbol = &__identifier( "?bfmeRelease@Gen_003CFC90@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 class Rva003D0EE0

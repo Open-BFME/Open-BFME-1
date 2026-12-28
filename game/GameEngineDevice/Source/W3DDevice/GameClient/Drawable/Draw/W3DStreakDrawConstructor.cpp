@@ -374,15 +374,39 @@ public:
 	virtual void slot103();
 };
 
+extern "C" void __identifier( "?bfmeSetValue@Gen_00955B70@@QAEXM@Z" )() throw( ... );
+extern "C" void __identifier( "?setInstanceScale@Drawable@@QAEXM@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00955880@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?set@Rva00955BC0@@QAEXPBURva00955BC0Vec@@@Z" )() throw( ... );
 class BfmeStreakObject : public BfmeStreakVtableBase
 {
 public:
 	BfmeStreakObject();
-	void setTexture( TextureClass *const &texture );
+	__forceinline void setTexture( TextureClass *const & texture )
+	{
+		union { void (*symbol)(); void (BfmeStreakObject::*member)( TextureClass *const & ); } call;
+		call.symbol = &__identifier( "?invoke@Rva00955880@@QAEXXZ" );
+		(this->*call.member)( texture );
+	}
 	void setShader( ShaderClass value );
-	void setReal( Int value );
-	void setVector( const BfmeStreakVector *value );
-	void setInt( Int value );
+	__forceinline void setReal( Int value )
+	{
+		union { void (*symbol)(); void (BfmeStreakObject::*member)( Int ); } call;
+		call.symbol = &__identifier( "?bfmeSetValue@Gen_00955B70@@QAEXM@Z" );
+		(this->*call.member)( value );
+	}
+	__forceinline void setVector( const BfmeStreakVector * value )
+	{
+		union { void (*symbol)(); void (BfmeStreakObject::*member)( const BfmeStreakVector * ); } call;
+		call.symbol = &__identifier( "?set@Rva00955BC0@@QAEXPBURva00955BC0Vec@@@Z" );
+		(this->*call.member)( value );
+	}
+	__forceinline void setInt( Int value )
+	{
+		union { void (*symbol)(); void (BfmeStreakObject::*member)( Int ); } call;
+		call.symbol = &__identifier( "?setInstanceScale@Drawable@@QAEXM@Z" );
+		(this->*call.member)( value );
+	}
 	virtual void apply( Int value );
 
 private:

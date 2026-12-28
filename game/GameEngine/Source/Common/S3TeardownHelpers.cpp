@@ -38,15 +38,33 @@ private:
 	}					// ILT 0x0002E8CA
 };
 
+extern "C" void __identifier( "?bfmeGo1058E@BfmeE1058@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?tossEmitters@W3DTankDraw@@IAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?createEmitters@W3DTankDraw@@IAEXXZ" )() throw( ... );
 class Gen_0077F000
 {
 public:
 	void bfmeRun(void);
 
 private:
-	void bfmeStep1(void);					// ILT 0x00039428
-	void bfmeStep2(void);					// ILT 0x0002398E
-	void bfmeStep3(void);					// ILT 0x0001B32E
+	__forceinline void bfmeStep1(  )
+	{
+		union { void (*symbol)(); void (Gen_0077F000::*member)(  ); } call;
+		call.symbol = &__identifier( "?bfmeGo1058E@BfmeE1058@@QAEXXZ" );
+		(this->*call.member)(  );
+	}					// ILT 0x00039428
+	__forceinline void bfmeStep2(  )
+	{
+		union { void (*symbol)(); void (Gen_0077F000::*member)(  ); } call;
+		call.symbol = &__identifier( "?tossEmitters@W3DTankDraw@@IAEXXZ" );
+		(this->*call.member)(  );
+	}					// ILT 0x0002398E
+	__forceinline void bfmeStep3(  )
+	{
+		union { void (*symbol)(); void (Gen_0077F000::*member)(  ); } call;
+		call.symbol = &__identifier( "?createEmitters@W3DTankDraw@@IAEXXZ" );
+		(this->*call.member)(  );
+	}					// ILT 0x0001B32E
 };
 
 extern "C" void __identifier("?load@Rva00785930@@QAEXXZ")() throw(...);

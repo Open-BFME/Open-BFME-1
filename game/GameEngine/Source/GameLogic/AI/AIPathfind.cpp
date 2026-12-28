@@ -3461,6 +3461,9 @@ Bool Pathfinder::isPointOnWall(const Coord3D *pos)
 /** 
  * Adds a bridge & returns the layer. 
  */
+extern "C" void __identifier( "?isUsed@PathfindLayer@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?setDestroyed@PathfindLayer@@QAE_N_N@Z" )() throw( ... );
+extern "C" void __identifier( "?init@PathfindLayer@@QAE_NPAVBridge@@W4PathfindLayerEnum@@@Z" )() throw( ... );
 // BFME's PathfindLayer is 0x44 bytes and its array starts at Pathfinder+0x85c,
 // with the zone manager right after it at +0xc9c; the reference class is 0x38
 // and its array +0xf8. The layer's use test runs the other way round from the
@@ -3469,16 +3472,37 @@ Bool Pathfinder::isPointOnWall(const Coord3D *pos)
 // reference header inlines them. markZonesDirty also takes two arguments here.
 struct BFMEPathfindLayer
 {
-	Bool isUsed();							///< retail 0x003fbb90
-	Bool init( Bridge *theBridge, PathfindLayerEnum layer );	///< retail 0x003fb950
-	Bool setDestroyed( Bool destroyed );				///< retail 0x003fcec0
+	__forceinline Bool isUsed(  )
+	{
+		union { void (*symbol)(); Bool (BFMEPathfindLayer::*member)(  ); } call;
+		call.symbol = &__identifier( "?isUsed@PathfindLayer@@QAE_NXZ" );
+		return (this->*call.member)(  );
+	}							///< retail 0x003fbb90
+	__forceinline Bool init( Bridge * theBridge, PathfindLayerEnum layer )
+	{
+		union { void (*symbol)(); Bool (BFMEPathfindLayer::*member)( Bridge *, PathfindLayerEnum ); } call;
+		call.symbol = &__identifier( "?init@PathfindLayer@@QAE_NPAVBridge@@W4PathfindLayerEnum@@@Z" );
+		return (this->*call.member)( theBridge, layer );
+	}	///< retail 0x003fb950
+	__forceinline Bool setDestroyed( Bool destroyed )
+	{
+		union { void (*symbol)(); Bool (BFMEPathfindLayer::*member)( Bool ); } call;
+		call.symbol = &__identifier( "?setDestroyed@PathfindLayer@@QAE_N_N@Z" );
+		return (this->*call.member)( destroyed );
+	}				///< retail 0x003fcec0
 
 	char m_unreconstructed_00[0x44];
 };
 
+extern "C" void __identifier( "?markZonesDirty@PathfindZoneManager@@QAEX_N0@Z" )() throw( ... );
 struct BFMEZoneDirtyManager
 {
-	void markZonesDirty( Bool insert, Bool bfmeSecond );		///< retail 0x004030d0
+	__forceinline void markZonesDirty( Bool insert, Bool bfmeSecond )
+	{
+		union { void (*symbol)(); void (BFMEZoneDirtyManager::*member)( Bool, Bool ); } call;
+		call.symbol = &__identifier( "?markZonesDirty@PathfindZoneManager@@QAEX_N0@Z" );
+		(this->*call.member)( insert, bfmeSecond );
+	}		///< retail 0x004030d0
 };
 
 struct BFMEPathfinderLayers

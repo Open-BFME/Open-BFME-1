@@ -128,12 +128,18 @@ public:
 	void bfmeSendAC(BfmeOutAC *info);
 };
 
+extern "C" void __identifier( "?rva005C36C0@Rva005C36C0Owner@@QAE?AURva005C36C0Vec3@@PAX0@Z" )() throw( ... );
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ParticleSys.h
 class ParticleSystem
 {
 protected:
 	ParticleInfo *generateParticleInfo(Int particleNum, Int particleCount);
-	Coord3D computeParticlePosition(Int particleNum, Int particleCount);	///< 0x005C36C0
+	__forceinline Coord3D computeParticlePosition( Int particleNum, Int particleCount )
+	{
+		union { void (*symbol)(); Coord3D (ParticleSystem::*member)( Int, Int ); } call;
+		call.symbol = &__identifier( "?rva005C36C0@Rva005C36C0Owner@@QAE?AURva005C36C0Vec3@@PAX0@Z" );
+		return (this->*call.member)( particleNum, particleCount );
+	}	///< 0x005C36C0
 	Coord3D computeParticleVelocity(const Coord3D *pos);				///< 0x005C3630
 
 public:

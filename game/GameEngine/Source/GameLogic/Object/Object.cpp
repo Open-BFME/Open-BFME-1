@@ -2443,6 +2443,7 @@ void Object::friend_prepareForMapBoundaryAdjust(void)
 	
 }
 
+extern "C" void __identifier( "?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z" )() throw( ... );
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // BFME: m_privateStatus lives at +0x344. BFME's version drops the radar
@@ -2453,7 +2454,12 @@ void Object::friend_prepareForMapBoundaryAdjust(void)
 class BFMEPathfinderMapShim
 {
 public:
-	void addObjectToPathfindMap( Object *obj );
+	__forceinline void addObjectToPathfindMap( Object * obj )
+	{
+		union { void (*symbol)(); void (BFMEPathfinderMapShim::*member)( Object * ); } call;
+		call.symbol = &__identifier( "?addObjectToPathfindMap@Pathfinder@@QAEXPAVObject@@@Z" );
+		(this->*call.member)( obj );
+	}
 };
 
 void Object::friend_notifyOfNewMapBoundary(void)

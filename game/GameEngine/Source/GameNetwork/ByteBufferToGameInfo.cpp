@@ -85,6 +85,8 @@ public:
 	unsigned char m_gap3C[0x44 - 0x3C];
 };
 
+extern "C" void __identifier( "?m@Gen_0061e9c0@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?setOptimalExtrusionPadding@W3DVolumetricShadow@@IAEXM@Z" )() throw( ... );
 class GameInfo
 {
 public:
@@ -92,8 +94,18 @@ public:
 	void setMap( AsciiString mapName );
 	void setMapCRC( UnsignedInt mapCRC );
 	void setMapSize( UnsignedInt mapSize );
-	void rva0061E9C0( Int value );
-	void setSeed( UnsignedInt seed );
+	__forceinline void rva0061E9C0( Int value )
+	{
+		union { void (*symbol)(); void (GameInfo::*member)( Int ); } call;
+		call.symbol = &__identifier( "?m@Gen_0061e9c0@@QAEXH@Z" );
+		(this->*call.member)( value );
+	}
+	__forceinline void setSeed( UnsignedInt seed )
+	{
+		union { void (*symbol)(); void (GameInfo::*member)( UnsignedInt ); } call;
+		call.symbol = &__identifier( "?setOptimalExtrusionPadding@W3DVolumetricShadow@@IAEXM@Z" );
+		(this->*call.member)( seed );
+	}
 };
 
 class MultiplayerSettings

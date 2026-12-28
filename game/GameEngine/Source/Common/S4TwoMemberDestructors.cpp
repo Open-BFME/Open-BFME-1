@@ -70,9 +70,15 @@ typedef bool Bool;
 #define S4_MEMBER( ADDR ) struct S4Mem##ADDR { ~S4Mem##ADDR(); };
 #define S4_BASE( ADDR ) struct S4Base##ADDR { virtual ~S4Base##ADDR(); };
 
+extern "C" void __identifier( "??0Rva004948B0OwnedSubsystem@@QAE@PAX@Z" )() throw( ... );
 struct S4Mem004948B0
 {
-	S4Mem004948B0( void *owner );
+	__forceinline S4Mem004948B0( void * owner )
+	{
+		union { void (*symbol)(); void (S4Mem004948B0::*member)( void * ); } call;
+		call.symbol = &__identifier( "??0Rva004948B0OwnedSubsystem@@QAE@PAX@Z" );
+		(this->*call.member)( owner );
+	}
 	~S4Mem004948B0();
 };
 S4_MEMBER( 005864A0 )

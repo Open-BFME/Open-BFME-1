@@ -62,10 +62,16 @@ protected:
     bool m_flag_28;
 };
 
+extern "C" void __identifier( "?append@Gen006F2890@@QAEXUGen_t_006f2820_m4pod@@@Z" )() throw( ... );
 class Display
 {
 public:
-    void Rva006F2890RegisterVideoBuffer(VideoBuffer *buffer);
+    __forceinline void Rva006F2890RegisterVideoBuffer( VideoBuffer * buffer )
+	{
+		union { void (*symbol)(); void (Display::*member)( VideoBuffer * ); } call;
+		call.symbol = &__identifier( "?append@Gen006F2890@@QAEXUGen_t_006f2820_m4pod@@@Z" );
+		(this->*call.member)( buffer );
+	}
 };
 
 extern Display *TheDisplay;

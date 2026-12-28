@@ -1822,11 +1822,17 @@ static __forceinline Bool bfmeIsEmptyText( const UnicodeString &text )
 	return data == NULL || ((const unsigned short *)data)[ 2 ] == 0;
 }
 
+extern "C" void __identifier( "?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ" )() throw( ... );
 // Pinned name of GameEngine::_bfme_terminateChildProcesses, which is private.
 class BfmeT1061
 {
 public:
-	void bfmeTail1061( void );
+	__forceinline void bfmeTail1061(  )
+	{
+		union { void (*symbol)(); void (BfmeT1061::*member)(  ); } call;
+		call.symbol = &__identifier( "?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 // The LAN game's host test is a direct call to 0x0068D4A0 in this function.

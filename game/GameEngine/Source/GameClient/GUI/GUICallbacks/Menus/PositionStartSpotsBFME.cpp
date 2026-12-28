@@ -111,6 +111,7 @@ public:
 	void bfme_setAptText(const AsciiString &name, const UnicodeString &text);
 };
 
+extern "C" void __identifier( "?winSetEnabledImage@GameWindow@@QAEHHPBVImage@@@Z" )() throw( ... );
 class GameWindow
 {
 public:
@@ -125,7 +126,12 @@ public:
 	// the way the shared header does makes retail truth read the wrong home and
 	// charge this TU wrong_selected.
 	UnsignedInt _bfme_winSetStatus(UnsignedInt status);
-	void winSetEnabledImage(Int index, const Image *image);
+	__forceinline void winSetEnabledImage( Int index, const Image * image )
+	{
+		union { void (*symbol)(); void (GameWindow::*member)( Int, const Image * ); } call;
+		call.symbol = &__identifier( "?winSetEnabledImage@GameWindow@@QAEHHPBVImage@@@Z" );
+		(this->*call.member)( index, image );
+	}
 	Int winHide(Bool hide);
 };
 

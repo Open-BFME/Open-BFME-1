@@ -24,18 +24,30 @@ public:
 	Type *m_end;
 };
 }
+extern "C" void __identifier( "?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ" )() throw( ... );
 class GenKey
 {
 public:
-	int fetch( bool *found );
+	__forceinline int fetch( bool * found )
+	{
+		union { void (*symbol)(); int (GenKey::*member)( bool * ); } call;
+		call.symbol = &__identifier( "?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ" );
+		return (this->*call.member)( found );
+	}
 	int m_a;
 	int m_b;
 };
 
+extern "C" void __identifier( "?getReal@Dict@@QBEMW4NameKeyType@@PA_N@Z" )() throw( ... );
 class GenTable
 {
 public:
-	float lookup( int key );
+	__forceinline float lookup( int key )
+	{
+		union { void (*symbol)(); float (GenTable::*member)( int ); } call;
+		call.symbol = &__identifier( "?getReal@Dict@@QBEMW4NameKeyType@@PA_N@Z" );
+		return (this->*call.member)( key );
+	}
 };
 
 class R3FieldGlobals

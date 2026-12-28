@@ -32,10 +32,16 @@ void *bfmeGo929C(void)
 	return p;
 }
 
+extern "C" void __identifier( "?bfmeAt1238B@BfmeS1238@@QAEPAV1@H@Z" )() throw( ... );
 class BfmeNext929D
 {
 public:
-	int bfmeNext929D(int i);
+	__forceinline int bfmeNext929D( int i )
+	{
+		union { void (*symbol)(); int (BfmeNext929D::*member)( int ); } call;
+		call.symbol = &__identifier( "?bfmeAt1238B@BfmeS1238@@QAEPAV1@H@Z" );
+		return (this->*call.member)( i );
+	}
 };
 
 class BfmeThing929D

@@ -82,15 +82,33 @@ public: Render2DClass(); void Set_Coordinate_Range(const RectClass &);
 // through the 5-byte ILT 0x0002DE02 (?j_0002de02@@YAXXZ, matched), so the call
 // goes to the thunk rather than to a second, undefined spelling of the body.
 extern void j_0002de02();
+extern "C" void __identifier( "?bfmeGoBKA@BfmeThingBKA@@QAEXPAX@Z" )() throw( ... );
 class GameLODManager {
-public: bool setStaticLODLevel(StaticGameLODLevel); void rva0007C350(int);
+public: bool setStaticLODLevel(StaticGameLODLevel); __forceinline void rva0007C350( int a0 )
+	{
+		union { void (*symbol)(); void (GameLODManager::*member)( int ); } call;
+		call.symbol = &__identifier( "?bfmeGoBKA@BfmeThingBKA@@QAEXPAX@Z" );
+		(this->*call.member)( a0 );
+	}
 };
 extern GameLODManager *TheGameLODManager;
 class W3DShaderManager { public: static void init(); };
 class GameFont;
+extern "C" void __identifier( "?setAndNotify@Rva006E6CE0Source@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva006E6CC0@@QAEXXZ" )() throw( ... );
 class Rva006E6C10 {
     char data[0x30];
-public: Rva006E6C10(); void apply(); void setAndNotify(int);
+public: Rva006E6C10(); __forceinline void apply(  )
+	{
+		union { void (*symbol)(); void (Rva006E6C10::*member)(  ); } call;
+		call.symbol = &__identifier( "?apply@Rva006E6CC0@@QAEXXZ" );
+		(this->*call.member)(  );
+	} __forceinline void setAndNotify( int a0 )
+	{
+		union { void (*symbol)(); void (Rva006E6C10::*member)( int ); } call;
+		call.symbol = &__identifier( "?setAndNotify@Rva006E6CE0Source@@QAEXH@Z" );
+		(this->*call.member)( a0 );
+	}
 };
 
 // Retail 0x006ED5B0. BFME fields are accessed by witnessed offset because the

@@ -66,11 +66,17 @@ public:
 };
 ParticleSystem *emptyParticleSystem();
 
+extern "C" void __identifier( "?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ" )() throw( ... );
 // Callee 0x005C2240: unlinks the handle from its system.
 class ParticleSystemFieldClearShim
 {
 public:
-	void clear();
+	__forceinline void clear(  )
+	{
+		union { void (*symbol)(); void (ParticleSystemFieldClearShim::*member)(  ); } call;
+		call.symbol = &__identifier( "?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 class Rva0076B980ParticleHandle

@@ -10,10 +10,16 @@ extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva008AC6B0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "??_GGen_008AC620@@QAEPAXI@Z" )() throw( ... );
 
+extern "C" void __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )() throw( ... );
 class BfmeChildB
 {
 public:
-	~BfmeChildB(void);
+	__forceinline ~BfmeChildB()
+	{
+		union { void (*symbol)(); void (BfmeChildB::*member)(  ); } call;
+		call.symbol = &__identifier( "??1Q3EhMember0089C900@@QAE@XZ" );
+		(this->*call.member)(  );
+	}
 
 	void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
 

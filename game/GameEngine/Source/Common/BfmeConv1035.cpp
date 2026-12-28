@@ -1,11 +1,17 @@
 // Open-BFME5 conversions.
 
+extern "C" void __identifier( "?stopMoveDebris@W3DTankDraw@@IAEXXZ" )() throw( ... );
 class BfmeA1035
 {
 public:
 	void bfmeGo1035A(char f);
 	void bfmeStep1035(char f);
-	void bfmeMore1035(void);
+	__forceinline void bfmeMore1035(  )
+	{
+		union { void (*symbol)(); void (BfmeA1035::*member)(  ); } call;
+		call.symbol = &__identifier( "?stopMoveDebris@W3DTankDraw@@IAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 void BfmeA1035::bfmeGo1035A(char f)

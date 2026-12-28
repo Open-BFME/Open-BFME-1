@@ -10,10 +10,16 @@
 #include <new>
 #include <bitset>
 
+extern "C" void __identifier( "??0?$StringBase@G@@AAE@ABV0@@Z" )() throw( ... );
 // Typed ABI view of the wide StringBase copy constructor. Avoid a placement-new
 // expression's extra EH temporary when using the standalone UnicodeString header.
 class WideCopy00888400 {
-public: void rva00888400(const UnicodeString&);
+public: __forceinline void rva00888400( const UnicodeString& a0 )
+	{
+		union { void (*symbol)(); void (WideCopy00888400::*member)( const UnicodeString& ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@G@@AAE@ABV0@@Z" );
+		(this->*call.member)( a0 );
+	}
 };
 
 template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
@@ -81,15 +87,39 @@ struct Iterator004B25D0 {
     Iterator004B25D0() {}
     Iterator004B25D0(const Iterator004B25D0& p):a(p.a),b(p.b) {}
 };
+extern "C" void __identifier( "?bfmeGoEGAa@@YGPAXPAXPAUBfmeThingEGA@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeMpSkirmishFlagGate@@YG_NPAUBfmeFlagHolder@@PAVBfmeFlagCandidate@@@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0037F190@ExperienceLevelSystem@@QAEXPAURva0037F190Result@@PAVObject@@@Z" )() throw( ... );
 class ExperienceView004B25D0 {
 public:
-    void at0037F190(Iterator004B25D0*,Object*);
-    bool at0037E810(Iterator004B25D0);
+    __forceinline void at0037F190( Iterator004B25D0* a0, Object* a1 )
+	{
+		union { void (*symbol)(); void (ExperienceView004B25D0::*member)( Iterator004B25D0*, Object* ); } call;
+		call.symbol = &__identifier( "?rva0037F190@ExperienceLevelSystem@@QAEXPAURva0037F190Result@@PAVObject@@@Z" );
+		(this->*call.member)( a0, a1 );
+	}
+    __forceinline bool at0037E810( Iterator004B25D0 a0 )
+	{
+		union { void (*symbol)(); bool (ExperienceView004B25D0::*member)( Iterator004B25D0 ); } call;
+		call.symbol = &__identifier( "?bfmeMpSkirmishFlagGate@@YG_NPAUBfmeFlagHolder@@PAVBfmeFlagCandidate@@@Z" );
+		return (this->*call.member)( a0 );
+	}
     Iterator004B25D0 at0037F220(Iterator004B25D0);
-    int at0037D810(Iterator004B25D0);
+    __forceinline int at0037D810( Iterator004B25D0 a0 )
+	{
+		union { void (*symbol)(); int (ExperienceView004B25D0::*member)( Iterator004B25D0 ); } call;
+		call.symbol = &__identifier( "?bfmeGoEGAa@@YGPAXPAXPAUBfmeThingEGA@@@Z" );
+		return (this->*call.member)( a0 );
+	}
 };
 extern ExperienceView004B25D0 *Experience004B25D0;
-class RankLimit004B25D0 { public: bool at001B2030(int*); };
+extern "C" void __identifier( "?m@Gen_001b2030@@QAE_NH@Z" )() throw( ... );
+class RankLimit004B25D0 { public: __forceinline bool at001B2030( int* a0 )
+	{
+		union { void (*symbol)(); bool (RankLimit004B25D0::*member)( int* ); } call;
+		call.symbol = &__identifier( "?m@Gen_001b2030@@QAE_NH@Z" );
+		return (this->*call.member)( a0 );
+	} };
 inline void *template004B25D0(Object *object) {
     const Overridable *p=(const Overridable*)object->m_template;
     return !p ? 0 : (void*)p->getFinalOverride();

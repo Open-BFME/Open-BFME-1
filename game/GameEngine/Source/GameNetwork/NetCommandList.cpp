@@ -129,10 +129,16 @@ Int NetCommandList::length() {
  * This is really inefficient, but we can probably get away with it because
  * there shouldn't be too many messages for any given frame.
  */
+extern "C" void __identifier( "?isEqualCommandMsg@NetCommandList@@QAE_NPAVNetCommandMsg@@0@Z" )() throw( ... );
 class NetCommandListEqualShim
 {
 public:
-	Bool isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2);
+	__forceinline Bool isEqualCommandMsg( NetCommandMsg * msg1, NetCommandMsg * msg2 )
+	{
+		union { void (*symbol)(); Bool (NetCommandListEqualShim::*member)( NetCommandMsg *, NetCommandMsg * ); } call;
+		call.symbol = &__identifier( "?isEqualCommandMsg@NetCommandList@@QAE_NPAVNetCommandMsg@@0@Z" );
+		return (this->*call.member)( msg1, msg2 );
+	}
 };
 
 NetCommandRef * NetCommandList::findMessage(NetCommandMsg *msg) {

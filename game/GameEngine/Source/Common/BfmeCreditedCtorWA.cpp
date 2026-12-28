@@ -11,10 +11,16 @@ extern "C" void * __cdecl memset(void *block, int value, unsigned int bytes);
 
 extern int g_bfmeVtableWA[];					// retail 0x010F760C
 
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
 class BfmeStrWA
 {
 public:
-	BfmeStrWA(const char *text);
+	__forceinline BfmeStrWA( const char * text )
+	{
+		union { void (*symbol)(); void (BfmeStrWA::*member)( const char * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@PBD@Z" );
+		(this->*call.member)( text );
+	}
 	~BfmeStrWA(void);
 
 private:

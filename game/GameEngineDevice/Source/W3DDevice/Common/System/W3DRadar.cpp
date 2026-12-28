@@ -152,12 +152,18 @@ void W3DRadar::initializeTextureFormats( void )
 
 //-------------------------------------------------------------------------------------------------
 /** Delete resources used specifically in this W3D radar implemetation */
+extern "C" void __identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" )() throw( ... );
 //-------------------------------------------------------------------------------------------------
 // BFME owns additional texture references and icon images absent from the shared Zero Hour layout.
 class W3DRadarResetTextureRef
 {
 public:
-	void releaseRef();
+	__forceinline void releaseRef(  )
+	{
+		union { void (*symbol)(); void (W3DRadarResetTextureRef::*member)(  ); } call;
+		call.symbol = &__identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 class W3DRadarDeleteImage

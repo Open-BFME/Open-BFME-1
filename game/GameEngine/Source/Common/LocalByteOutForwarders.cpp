@@ -26,6 +26,18 @@
 		void handle( char *out );                                            \
 	};
 
+#define BFME_BYTE_OUT_CALLEE_TO( ADDR, BODY )                                \
+	class Gen##ADDR                                                          \
+	{                                                                        \
+	public:                                                                  \
+		__forceinline void handle( char *out )                               \
+		{                                                                    \
+			union { void (*symbol)(); void (Gen##ADDR::*member)( char * ); } call; \
+			call.symbol = &__identifier( BODY );                             \
+			(this->*call.member)( out );                                     \
+		}                                                                    \
+	};
+
 #define BFME_BYTE_OUT_FORWARDER( NAME, CALLEE )                              \
 	class NAME : public CALLEE                                               \
 	{                                                                        \
@@ -50,7 +62,8 @@ BFME_BYTE_OUT_CALLEE( 00387F90 )
 BFME_BYTE_OUT_CALLEE( 004ADA00 )
 BFME_BYTE_OUT_CALLEE( 006922A0 )
 BFME_BYTE_OUT_CALLEE( 0069FC40 )
-BFME_BYTE_OUT_CALLEE( 006FA400 )
+extern "C" void __identifier("?m@Gen_006fa400@@QAEPAXH@Z")() throw(...);
+BFME_BYTE_OUT_CALLEE_TO( 006FA400, "?m@Gen_006fa400@@QAEPAXH@Z" )
 
 // The same callee; the ledger defines the body under this name.
 extern "C" void __identifier("?m@Gen_007683d0@@QAEPAXH@Z")() throw(...);
@@ -65,7 +78,8 @@ public:
 	}
 };
 
-BFME_BYTE_OUT_CALLEE( 00768590 )
+extern "C" void __identifier("?m@Gen_00768590@@QAEPAXH@Z")() throw(...);
+BFME_BYTE_OUT_CALLEE_TO( 00768590, "?m@Gen_00768590@@QAEPAXH@Z" )
 
 class Gen_002011d0
 {

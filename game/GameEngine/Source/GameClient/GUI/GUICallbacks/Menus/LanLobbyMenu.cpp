@@ -159,11 +159,23 @@ Bool LANPreferences::usesSystemMapDir(void)
 
 // ?getPreferredMap@LANPreferences@@QAE?AVAsciiString@@XZ: retail body is in LANPreferences_getPreferredMap.cpp
 
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
 class BFMELANPreferenceKey
 {
 public:
-	BFMELANPreferenceKey( const char *text );
-	~BFMELANPreferenceKey();
+	__forceinline BFMELANPreferenceKey( const char * text )
+	{
+		union { void (*symbol)(); void (BFMELANPreferenceKey::*member)( const char * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@PBD@Z" );
+		(this->*call.member)( text );
+	}
+	__forceinline ~BFMELANPreferenceKey()
+	{
+		union { void (*symbol)(); void (BFMELANPreferenceKey::*member)(  ); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		(this->*call.member)(  );
+	}
 
 private:
 	void *m_data;

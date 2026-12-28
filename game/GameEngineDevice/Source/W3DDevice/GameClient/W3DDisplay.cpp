@@ -2310,12 +2310,18 @@ static void CreateBMPFile(LPTSTR pszFile, char *image, Int width, Int height)
 	LocalFree( (HLOCAL) pbmi);
 }
 
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
 // ?saveScreenShot@W3DDisplay@@IAEXPADII@Z
 class ScreenshotAsciiString
 {
 public:
 	const char *str() const { return m_text ? m_text + 8 : ""; }
-	~ScreenshotAsciiString();
+	__forceinline ~ScreenshotAsciiString()
+	{
+		union { void (*symbol)(); void (ScreenshotAsciiString::*member)(  ); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		(this->*call.member)(  );
+	}
 
 private:
 	char *m_text;

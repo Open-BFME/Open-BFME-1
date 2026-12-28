@@ -56,10 +56,16 @@ void __stdcall bfmeGoEMC(BfmeObjEMC *o, void *b, void *c)
 		g_bfmeXEMC, static_cast<char *>(b), c);
 }
 
+extern "C" void __identifier( "?IsEnabled@AssetManagerImpl@@QBEEH@Z" )() throw( ... );
 class BfmeObjEME
 {
 public:
-	bool bfmeAskEME(void *a);
+	__forceinline bool bfmeAskEME( void * a )
+	{
+		union { void (*symbol)(); bool (BfmeObjEME::*member)( void * ); } call;
+		call.symbol = &__identifier( "?IsEnabled@AssetManagerImpl@@QBEEH@Z" );
+		return (this->*call.member)( a );
+	}
 	void *bfmeGetEME(void *a);
 };
 

@@ -149,10 +149,16 @@ public:
 
 extern BfmeD1083 *g_bfmeD1083;
 
+extern "C" void __identifier( "?isGamePaused@BfmeGameLogicPause@@QAE_NXZ" )() throw( ... );
 class BfmeB1083
 {
 public:
-	char bfmeChk1083(void);
+	__forceinline char bfmeChk1083(  )
+	{
+		union { void (*symbol)(); char (BfmeB1083::*member)(  ); } call;
+		call.symbol = &__identifier( "?isGamePaused@BfmeGameLogicPause@@QAE_NXZ" );
+		return (this->*call.member)(  );
+	}
 };
 
 // retail global at 0x012F0898 is EA's `GameLogic *TheGameLogic`, defined once in

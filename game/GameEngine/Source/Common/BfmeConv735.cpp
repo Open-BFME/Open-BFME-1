@@ -1,9 +1,15 @@
 extern "C" unsigned char bfmeInfoDNC[];
 
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )() throw( ... );
 class BfmeOtherDNC
 {
 public:
-	void bfmeCallDNC(void *info);
+	__forceinline void bfmeCallDNC( void * info )
+	{
+		union { void (*symbol)(); void (BfmeOtherDNC::*member)( void * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" );
+		(this->*call.member)( info );
+	}
 };
 
 class BfmeThingDNC

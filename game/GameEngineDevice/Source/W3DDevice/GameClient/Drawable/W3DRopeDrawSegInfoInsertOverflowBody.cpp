@@ -72,9 +72,13 @@ W3DRopeDraw::SegInfo *__cdecl BfmeSegInfoUninitializedCopy(
 	const W3DRopeDraw::SegInfo *first, const W3DRopeDraw::SegInfo *last,
 	W3DRopeDraw::SegInfo *result, const __false_type &);
 
-W3DRopeDraw::SegInfo *__cdecl BfmeSegInfoUninitializedFillN(
-	W3DRopeDraw::SegInfo *result, unsigned int count,
-	const W3DRopeDraw::SegInfo &value, const __false_type &);
+extern "C" void __identifier( "??$__uninitialized_fill_n@PAUSegInfo@W3DRopeDraw@@IU12@@_STL@@YAPAUSegInfo@W3DRopeDraw@@PAU12@IABU12@ABU__false_type@0@@Z" )() throw( ... );
+__forceinline W3DRopeDraw::SegInfo * BfmeSegInfoUninitializedFillN( W3DRopeDraw::SegInfo * result, unsigned int count, const W3DRopeDraw::SegInfo & value, const __false_type & a3 )
+{
+	union { void (*symbol)(); W3DRopeDraw::SegInfo * (__cdecl *function)( W3DRopeDraw::SegInfo *, unsigned int, const W3DRopeDraw::SegInfo &, const __false_type & ); } call;
+	call.symbol = &__identifier( "??$__uninitialized_fill_n@PAUSegInfo@W3DRopeDraw@@IU12@@_STL@@YAPAUSegInfo@W3DRopeDraw@@PAU12@IABU12@ABU__false_type@0@@Z" );
+	return call.function( result, count, value, a3 );
+}
 
 template <class Type, class Allocator>
 class vector

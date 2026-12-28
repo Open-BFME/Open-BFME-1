@@ -112,6 +112,7 @@ static __forceinline Int compareWide(const WideChar *text, const WideChar *other
 	return 0;
 }
 
+extern "C" void __identifier( "??1?$_List_base@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
 class UnicodeString : private StringBase<WideChar>
 {
 public:
@@ -140,7 +141,12 @@ public:
 	}
 
 private:
-	void releaseBuffer();
+	__forceinline void releaseBuffer(  )
+	{
+		union { void (*symbol)(); void (UnicodeString::*member)(  ); } call;
+		call.symbol = &__identifier( "??1?$_List_base@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ" );
+		(this->*call.member)(  );
+	}
 };
 
 __forceinline Bool operator==(const UnicodeString &left, const UnicodeString &right)
