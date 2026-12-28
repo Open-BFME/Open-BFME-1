@@ -2365,3 +2365,6 @@ UnicodeString ConnectionManager::getPlayerName(int slot)
 		return m_connections[slot]->m_playerName;
 	return UnicodeString::TheEmptyString;
 }
+
+// retail 0x010EAD50
+extern "C" const unsigned int __identifier("?g_dword010EAD50@@3IA") = 6;
