@@ -355,3 +355,34 @@ protected:
 AIDockMachine::~AIDockMachine()
 {
 }
+
+// 0x009EE5F0 re-seats vftable 0x011457BC (recorded as ??_7Rva009EEA70CleanupDeleting@@6B@
+// in dir32_addresses.csv) and tail-jumps to 0x009EDD30 (?Remove_All@?$SList@VTagBlockIndex@@@@UAEXXZ).
+// Because a lone vftable store in a destructor can belong to ~V or any trivially-destructible
+// descendant, the class keeps an address-derived name with novtable.
+extern "C" void *__identifier("??_7Rva009EEA70CleanupDeleting@@6B@")[];
+extern "C" void __cdecl __identifier("?Remove_All@?$SList@VTagBlockIndex@@@@UAEXXZ")();
+
+class Rva009EE5F0CleanupTarget
+{
+public:
+	void run();
+};
+
+class __declspec(novtable) Rva009EE5F0TailDtor
+{
+public:
+	virtual ~Rva009EE5F0TailDtor();
+};
+
+Rva009EE5F0TailDtor::~Rva009EE5F0TailDtor()
+{
+	*(volatile void **)this = (void *)__identifier("??_7Rva009EEA70CleanupDeleting@@6B@");
+	union
+	{
+		void (__cdecl *symbol)();
+		void (Rva009EE5F0CleanupTarget::*member)();
+	} cleanup;
+	cleanup.symbol = &__identifier("?Remove_All@?$SList@VTagBlockIndex@@@@UAEXXZ");
+	(((Rva009EE5F0CleanupTarget *)this)->*cleanup.member)();
+}
