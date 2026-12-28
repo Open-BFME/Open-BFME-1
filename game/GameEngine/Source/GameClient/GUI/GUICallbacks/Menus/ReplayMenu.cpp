@@ -62,7 +62,8 @@
 // window ids -------------------------------------------------------------------------------------
 static NameKeyType parentReplayMenuID = NAMEKEY_INVALID;
 static NameKeyType buttonLoadID = NAMEKEY_INVALID;
-static NameKeyType buttonBackID = NAMEKEY_INVALID;
+extern NameKeyType g_Va012F40F8;	// filled by ReplayMenuInit.cpp
+#define buttonBackID g_Va012F40F8
 static NameKeyType listboxReplayFilesID = NAMEKEY_INVALID;
 static NameKeyType buttonDeleteID = NAMEKEY_INVALID;
 static NameKeyType buttonCopyID = NAMEKEY_INVALID;
@@ -72,8 +73,10 @@ static Bool isShuttingDown = false;
 // window pointers --------------------------------------------------------------------------------
 static GameWindow *parentReplayMenu = NULL;
 static GameWindow *buttonLoad = NULL;
-static GameWindow *buttonBack = NULL;
-static GameWindow *listboxReplayFiles = NULL;
+extern GameWindow *g_Va012F4114;	// filled by ReplayMenuInit.cpp
+#define buttonBack g_Va012F4114
+extern GameWindow *g_Va012F4118;	// filled by ReplayMenuInit.cpp
+#define listboxReplayFiles g_Va012F4118
 static GameWindow *buttonDelete = NULL;
 static GameWindow *buttonCopy = NULL;
 static Int	initialGadgetDelay = 2;

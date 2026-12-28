@@ -167,8 +167,8 @@ private:
 
 extern W3DShadowManager *TheW3DShadowManager;
 
-extern float g_Va012F8268[3];
-extern float g_Va012F825C[3];
+float g_Va012F8268[3] = { 0.0f };
+float g_Va012F825C[3] = { 0.0f };
 // One value per view, read from livingworld.txt: the floor and ceiling of the view fade
 // (0x006FDE50) and the facing limit and turn scale of the scroll step (0x006FE200).
 float livingWorldFadeFloors[2];
@@ -179,7 +179,7 @@ extern float g_006fd030;
 extern float g_bfmeDefaultRateCX;
 extern float g_Va012F8230;
 extern float g_Va012F8274;
-extern float g_Va012BAC4C;
+float g_Va012BAC4C = 1.0f;
 extern float g_Va012BAC50;
 extern float g_Va012BAC54;
 

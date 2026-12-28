@@ -519,8 +519,8 @@ int RoadShaderPixelShader::set007CCF50(int pass)
 
 extern int g_bfmeDefaultFE[];
 extern int g_bfmeAltFE[];
-extern int g_bfmeFlagsFE[4];
-extern int *g_bfmePointersFE[4];
+int g_bfmeFlagsFE[4] = { 0 };
+int *g_bfmePointersFE[4] = { 0 };
 
 enum { BFME_DC_GENERIC_PIXEL_SHADER_1_1 = 3 };
 

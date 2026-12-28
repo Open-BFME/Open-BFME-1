@@ -236,7 +236,7 @@ extern GameSpyConfigInterface *TheGameSpyConfig;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GlobalData *TheWritableGlobalData;
 extern Int GameSpyColor[];
-extern Image *g_Va012F713C[3];
+Image *g_Va012F713C[3] = { 0 };
 
 enum
 {

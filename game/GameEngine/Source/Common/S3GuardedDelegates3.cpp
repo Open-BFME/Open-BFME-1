@@ -69,8 +69,8 @@ struct FourWords { unsigned short a,b,c,d; };
 // Initializes the 16-bit codec spread table before the second-stage
 // installer.  These arrays are fixed retail data locations, represented as
 // externs so the normal relocation verifier can validate their operands.
-extern unsigned short Rva009B3A00Table[48];
-extern unsigned short Rva009B3A00Source[7];
+unsigned short Rva009B3A00Table[48] = { 0 };
+unsigned short Rva009B3A00Source[7] = { 0xfb15, 0xec83, 0xd4db, 0xb505, 0x8e3a, 0x61f8, 0x31f1 };
 
 void bfmeStep1_009A75E0(void)
 {

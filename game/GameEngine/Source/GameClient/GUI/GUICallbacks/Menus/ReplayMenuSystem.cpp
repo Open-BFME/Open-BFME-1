@@ -67,11 +67,11 @@ extern Shell *TheShell;
 // None has a recorded symbol, so each keeps its address.
 extern GameWindow *g_Va012F4118;	// listboxReplayFiles
 extern GameWindow *g_Va012F410C;	// parentReplayMenu
-extern Int g_Va012F40F4;	// buttonLoadID
-extern Int g_Va012F40F8;	// buttonBackID
-extern Int g_Va012F40FC;	// listboxReplayFilesID
-extern Int g_Va012F4100;	// buttonDeleteID
-extern Int g_Va012F4104;	// buttonCopyID
+extern enum NameKeyType g_Va012F40F4;	// buttonLoadID
+extern enum NameKeyType g_Va012F40F8;	// buttonBackID
+extern enum NameKeyType g_Va012F40FC;	// listboxReplayFilesID
+extern enum NameKeyType g_Va012F4100;	// buttonDeleteID
+extern enum NameKeyType g_Va012F4104;	// buttonCopyID
 
 #define listboxReplayFiles (g_Va012F4118)
 #define parentReplayMenu (g_Va012F410C)

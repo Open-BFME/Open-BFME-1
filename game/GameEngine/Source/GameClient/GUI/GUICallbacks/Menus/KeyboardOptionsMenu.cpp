@@ -26,7 +26,9 @@
 #include "GameClient/MetaEvent.h"
 #include "GameClient/WindowLayout.h"
 
-static NameKeyType buttonBackID = NAMEKEY_INVALID;
+// Shared with KeyboardOptionsMenuSystem.cpp, which reads the same retail globals.
+NameKeyType g_Va012F3AAC = NAMEKEY_INVALID;
+#define buttonBackID g_Va012F3AAC
 static GameWindow *buttonBack = NULL;
 
 static NameKeyType parentKeyboardOptionsMenuID = NAMEKEY_INVALID;
@@ -38,21 +40,26 @@ GameWindow *g_012F3AC0 = NULL;
 #define comboBoxCategoryList g_012F3AC0
 
 static NameKeyType listBoxCommandListID = NAMEKEY_INVALID;
-static GameWindow *listBoxCommandList = NULL;
+GameWindow *g_Va012F3AC8 = NULL;
+#define listBoxCommandList g_Va012F3AC8
 
 static NameKeyType staticTextDescriptionID = NAMEKEY_INVALID;
-static GameWindow *staticTextDescription = NULL;
+GameWindow *g_Va012F3AD0 = NULL;
+#define staticTextDescription g_Va012F3AD0
 
 static NameKeyType staticTextCurrentHotkeyID = NAMEKEY_INVALID;
-static GameWindow *staticTextCurrentHotkey = NULL;
+GameWindow *g_Va012F3AD8 = NULL;
+#define staticTextCurrentHotkey g_Va012F3AD8
 
 static NameKeyType buttonResetAllID = NAMEKEY_INVALID;
 static GameWindow *buttonResetAll = NULL;
 
 static NameKeyType textEntryAssignHotkeyID = NAMEKEY_INVALID;
-static GameWindow *textEntryAssignHotkey = NULL;
+GameWindow *g_Va012F3AE8 = NULL;
+#define textEntryAssignHotkey g_Va012F3AE8
 
-static NameKeyType buttonAssignID = NAMEKEY_INVALID;
+NameKeyType g_Va012F3AEC = NAMEKEY_INVALID;
+#define buttonAssignID g_Va012F3AEC
 static GameWindow *buttonAssign = NULL;
 
 UnicodeString alt;

@@ -25,7 +25,7 @@ class TerrainLogic;
 extern TerrainLogic *TheTerrainLogic;
 static float Rva012F9DD0;
 static float Rva012F9DD4;
-extern float Rva012F9DD8;
+float Rva012F9DD8 = 0.0f;
 extern Coord3D g_Va012F9DE4;
 
 class Rva0073D6D0ViewBase {

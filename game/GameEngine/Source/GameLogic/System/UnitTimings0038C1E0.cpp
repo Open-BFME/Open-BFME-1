@@ -499,7 +499,7 @@ inline bool hasText(const AsciiString &s)
 	return h && h->length;
 }
 
-extern Int g_Va012F0A94[3];
+Int g_Va012F0A94[3] = { 0 };
 Real g_rva012B44BCSavedZoom;
 
 class Rva0038C1E0UnitTimings

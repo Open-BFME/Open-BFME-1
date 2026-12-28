@@ -88,7 +88,8 @@ enum
 	FORMAT_MESSAGE_FROM_SYSTEM = 0x1000
 };
 
-static GameWindow *listboxReplayFiles = 0;
+extern GameWindow *g_Va012F4118;	// owned by ReplayMenuInit.cpp
+#define listboxReplayFiles g_Va012F4118
 static Bool callCopy = false;
 static Bool callDelete = false;
 

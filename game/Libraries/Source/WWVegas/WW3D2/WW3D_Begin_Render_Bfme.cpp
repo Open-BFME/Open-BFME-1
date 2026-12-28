@@ -87,8 +87,8 @@ private:
 	static bool RecordNextFrame;
 };
 
-extern int g_Va0133F414;
-extern int g_Va0133F41C;
+int g_Va0133F414 = 0;
+int g_Va0133F41C = 0;
 
 bool WW3D::Begin_Render(bool clear, bool clearz, const Vector3 &color,
 	float dest_alpha, void (*network_callback)(void))

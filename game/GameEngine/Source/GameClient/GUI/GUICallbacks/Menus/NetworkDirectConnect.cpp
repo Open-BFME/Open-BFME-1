@@ -284,7 +284,7 @@ static Bool isShuttingDown = false;
 // NameKeyType buttonHostID/buttonJoinID`, so neither is TU-local.
 Bool buttonPushed = false;
 
-static NameKeyType buttonBackID = NAMEKEY_INVALID;
+NameKeyType buttonBackID = NAMEKEY_INVALID;
 NameKeyType buttonHostID = NAMEKEY_INVALID;
 NameKeyType buttonJoinID = NAMEKEY_INVALID;
 static NameKeyType editPlayerNameID = NAMEKEY_INVALID;

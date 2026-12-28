@@ -146,7 +146,7 @@ private:
 static NameKeyType parentID = NAMEKEY_INVALID;
 static NameKeyType listboxInfoID = NAMEKEY_INVALID;
 NameKeyType buttonCloseID = NAMEKEY_INVALID;
-static NameKeyType buttonBuddiesID = NAMEKEY_INVALID;
+NameKeyType buttonBuddiesID = NAMEKEY_INVALID;
 //static NameKeyType buttonOptionsID = NAMEKEY_INVALID;
 NameKeyType buttonSetLocaleID = NAMEKEY_INVALID;
 NameKeyType buttonDeleteAccountID = NAMEKEY_INVALID;
@@ -161,8 +161,8 @@ static GameWindow *buttonBuddies = NULL;
 //static GameWindow *buttonbuttonOptions = NULL;
 static GameWindow *buttonSetLocale = NULL;
 static GameWindow *buttonDeleteAccount = NULL;
-static GameWindow *checkBoxAsianFont = NULL;
-static GameWindow *checkBoxNonAsianFont = NULL;
+GameWindow *checkBoxAsianFont = NULL;
+GameWindow *checkBoxNonAsianFont = NULL;
 
 static Bool isOverlayActive = false;
 static Bool raiseMessageBox = false;

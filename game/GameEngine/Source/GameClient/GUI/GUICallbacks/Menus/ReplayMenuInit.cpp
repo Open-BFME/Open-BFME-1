@@ -107,18 +107,26 @@ void GadgetListBoxReset( GameWindow *listbox );
 void PopulateReplayFileListbox( GameWindow *listbox );
 
 static NameKeyType parentReplayMenuID = NAMEKEY_INVALID;
-static NameKeyType buttonLoadID = NAMEKEY_INVALID;
-static NameKeyType buttonBackID = NAMEKEY_INVALID;
-static NameKeyType listboxReplayFilesID = NAMEKEY_INVALID;
-static NameKeyType buttonDeleteID = NAMEKEY_INVALID;
-static NameKeyType buttonCopyID = NAMEKEY_INVALID;
+// Shared with the other ReplayMenu units, which read the same retail globals.
+NameKeyType g_Va012F40F4 = NAMEKEY_INVALID;
+#define buttonLoadID g_Va012F40F4
+NameKeyType g_Va012F40F8 = NAMEKEY_INVALID;
+#define buttonBackID g_Va012F40F8
+NameKeyType g_Va012F40FC = NAMEKEY_INVALID;
+#define listboxReplayFilesID g_Va012F40FC
+NameKeyType g_Va012F4100 = NAMEKEY_INVALID;
+#define buttonDeleteID g_Va012F4100
+NameKeyType g_Va012F4104 = NAMEKEY_INVALID;
+#define buttonCopyID g_Va012F4104
 
 static Bool isShuttingDown = false;
 
 static GameWindow *parentReplayMenu = 0;
 static GameWindow *buttonLoad = 0;
-static GameWindow *buttonBack = 0;
-static GameWindow *listboxReplayFiles = 0;
+GameWindow *g_Va012F4114 = 0;
+#define buttonBack g_Va012F4114
+GameWindow *g_Va012F4118 = 0;
+#define listboxReplayFiles g_Va012F4118
 static GameWindow *buttonDelete = 0;
 static GameWindow *buttonCopy = 0;
 

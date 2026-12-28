@@ -575,7 +575,7 @@ public:
 
 class BfmeObjDC { public: void bfmeGoDC(); };
 extern "C" UnsignedInt __stdcall bfme_timeGetTime( void );
-extern Rva0040DE00MovieStream *g_Va012F1268;
+Rva0040DE00MovieStream *g_Va012F1268 = 0;
 extern Int g_Va012F12B8;
 extern __int64 Previous0040E9E0, Current0040E9E0, Elapsed0040E9E0;
 extern bool Trace0040E9E0;

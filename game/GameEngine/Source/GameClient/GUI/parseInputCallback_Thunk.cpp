@@ -48,7 +48,7 @@ extern AsciiString theInputString;				///< retail [0x012F2574]
 extern NameKeyGenerator *TheNameKeyGenerator;	///< retail [0x012ED600]
 class FunctionLexicon;
 extern FunctionLexicon *TheFunctionLexicon;			///< retail [0x012ED88C]
-extern void *TheParsedCallbackResult;					///< retail [0x012F255C]
+void *TheParsedCallbackResult = 0;					///< retail [0x012F255C]
 
 // ?parseInputCallback@@YA_NPADPAVWinInstanceData@@0PAX@Z
 Bool parseInputCallback(char *token, WinInstanceData *instData, char *line, void *userData)
@@ -71,7 +71,7 @@ Bool parseInputCallback(char *token, WinInstanceData *instData, char *line, void
 
 class Gen_00C700B0Target;
 extern Gen_00C700B0Target TheBfmeObject_00C700B0;
-extern void *g_Va012F2554;
+void *g_Va012F2554 = 0;
 void j_00015a28();
 class Rva00105480 {
 public:
@@ -101,7 +101,7 @@ Bool Rva004867A0(char *token, WinInstanceData *instData, char *buffer, void *dat
  return true;
 }
 
-extern void *g_Va012F2558;
+void *g_Va012F2558 = 0;
 // Open BFME 2: Code/GameEngine/Source/GameClient/GUI/GameWindowManagerScript_parseSystemCallback.cpp.
 Bool Rva00486850(char *token, WinInstanceData *instData, char *buffer, void *data)
 {

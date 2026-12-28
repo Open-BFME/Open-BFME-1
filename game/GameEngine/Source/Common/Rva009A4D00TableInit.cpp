@@ -14,7 +14,7 @@ extern void __cdecl initBlocksRva009B3E40(void *self);
 typedef int (__cdecl *Fn009A8430)();
 
 extern int g_bfmeSharedJX;
-extern int g_Va0134C6D8[];
+int g_Va0134C6D8[64] = { 0 };
 extern const unsigned short g_bfmeApplyTableC[64];
 
 static int *const g_013571E0 = &g_bfmeSharedJX;

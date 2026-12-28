@@ -21,7 +21,7 @@ extern GlobalData* TheWritableGlobalData;
 extern GameLogic* TheGameLogic;
 
 extern unsigned char g_006fc8d0;
-extern float g_Va012F8268[2],g_Va012F825C[2],g_Va012F8270,g_Va012F8264,g_Va012BAC4C,g_Va012F8274;
+extern float g_Va012F8268[3],g_Va012F825C[3],g_Va012BAC4C,g_Va012F8274;
 extern void j_00022c96(); extern void j_0000aadd(); extern void j_00014380();
 float Rva00063E70Bezier(float,float,float,float); extern void j_00035d69(); extern void j_000460a1();
 static bool paused(void* self) {
@@ -63,9 +63,9 @@ void Rva006FDE50SceneRender::render() {
   int index=0;
   if(TheWritableGlobalData && *(bool*)((char*)TheWritableGlobalData+0xdb6)) index=1;
   float a=g_Va012F8268[index];
-  fieldec=(g_Va012F8270-a)*field144+a;
+  fieldec=(g_Va012F8268[2]-a)*field144+a;
   float b=g_Va012F825C[index];
-  field88=(g_Va012F8264-b)*field144+b;
+  field88=(g_Va012F825C[2]-b)*field144+b;
   if(!paused(TheGameLogic)) fielde4+=fielde8;
   if(fielde4>g_Va012BAC4C && fielde8!=0.0f) {
    fielde4=g_Va012BAC4C; fielde8=0;

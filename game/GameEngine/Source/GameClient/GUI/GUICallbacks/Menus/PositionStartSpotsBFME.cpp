@@ -207,8 +207,8 @@ extern WindowManager *g_rva012F19E8WindowManager;
 // The two function-local statics of the Zero Hour source, one per branch: they
 // cache the "MissingMap" image of the map-not-found path and of the
 // preview-image-missing path.  Named for the retail addresses they hold.
-extern const Image *g_Rva012F15EC;
-extern const Image *g_Rva012F15E8;
+const Image *g_Rva012F15EC = 0;
+const Image *g_Rva012F15E8 = 0;
 
 Image *getMapPreviewImage(AsciiString mapName);
 void positionAdditionalImages(MapMetaData *mmd, GameWindow *mapWindow, Bool force);
