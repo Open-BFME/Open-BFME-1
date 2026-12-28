@@ -71,11 +71,13 @@ public:
 	char m_body[0x3c];
 };
 
+extern "C" void *__identifier("??_7BfmeThingJC@@6B@")[];
+
 Rva0044F4D0Texture::Rva0044F4D0Texture(int what)
 {
 	BfmeThingSJ *self = reinterpret_cast<BfmeThingSJ *>(this);
 	self->bfmeBaseSJ(what);
-	*reinterpret_cast<unsigned *>(this) = 0x010F5DD8;
+	*reinterpret_cast<unsigned *>(this) = reinterpret_cast<unsigned>(__identifier("??_7BfmeThingJC@@6B@"));
 	self->m_bfme30 = 1;
 	self->m_bfme38 = 1;
 }
