@@ -22,11 +22,33 @@ class Object;
 // vendored header's inline releaseBuffer() body must not be visible here.
 #include "ascii_string.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?noOp000A1290@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva000A12A0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?transfer@Rva000A1510Owner@@QAEXPAVXfer@@@Z" )() throw( ... );
+extern "C" void __identifier( "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeStopJR@BfmeThingJR@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoBNA@BfmeThingBNA@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?setState@StateMachine@@QAEPAXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_000a1250@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?getZero000A1260@Rva000A1260Zero@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?isInIdleState@StateMachine@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDVA@BfmeThingDVA@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?go@Rva000A0080@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?halt@StateMachine@@UAEXXZ" )() throw( ... );
+
 class StateMachineBase
 {
 public:
 	StateMachineBase() {}
 	virtual ~StateMachineBase() {}	// same COMDAT shape as StateMachineDestructorThunk.cpp
+public:
+	BFME_TABLE_BASE
+	virtual void stateMachineBaseSlot01() = 0;
+	virtual void stateMachineBaseSlot02() = 0;
+	virtual void stateMachineBaseSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
@@ -59,6 +81,22 @@ private:
 	char									m_locked;			// this+0x40
 	char									m_slot41;			// this+0x41
 	char									m_slot42;			// this+0x42
+public:
+	BFME_TABLE_SLOT( stateMachineBaseSlot01, StateMachineBase, "?noOp000A1290@@YAXXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot02, StateMachineBase, "?name@Rva000A12A0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot03, StateMachineBase, "?transfer@Rva000A1510Owner@@QAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot04, StateMachineBase, "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot05, StateMachineBase, "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot06, StateMachineBase, "?bfmeStopJR@BfmeThingJR@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot07, StateMachineBase, "?bfmeGoBNA@BfmeThingBNA@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot08, StateMachineBase, "?setState@StateMachine@@QAEPAXPAX@Z" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot09, StateMachineBase, "?m@Gen_000a1250@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot10, StateMachineBase, "?getZero000A1260@Rva000A1260Zero@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot11, StateMachineBase, "?isInIdleState@StateMachine@@QBE_NXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot12, StateMachineBase, "?bfmeGoDVA@BfmeThingDVA@@QAE_NXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot13, StateMachineBase, "?go@Rva000A0080@@QAEXXZ" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot14, StateMachineBase, "?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z" )
+	BFME_TABLE_SLOT( stateMachineBaseSlot15, StateMachineBase, "?halt@StateMachine@@UAEXXZ" )
 };
 
 // ??0StateMachine@@QAE@PAVObject@@VAsciiString@@_N@Z

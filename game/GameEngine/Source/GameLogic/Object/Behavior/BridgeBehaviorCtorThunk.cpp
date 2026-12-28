@@ -42,6 +42,17 @@ enum { BRIDGE_MAX_TOWERS = 4 };
 enum { BODY_PRISTINE = 0, BODYDAMAGETYPE_COUNT = 4 };
 enum { MAX_BRIDGE_BODY_FX = 3 };
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?onDamage@BridgeBehavior@@UAEXPAVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onHealing@BridgeBehavior@@UAEXPAVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z" )() throw( ... );
+extern "C" void __identifier( "?setTower@BridgeBehavior@@UAEXW4BridgeTowerType@@PAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getTowerID@BridgeBehavior@@UAE?AW4ObjectID@@W4BridgeTowerType@@@Z" )() throw( ... );
+extern "C" void __identifier( "?createScaffolding@BridgeBehavior@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?removeScaffolding@BridgeBehavior@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?isScaffoldInMotion@BridgeBehavior@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva001F3600ByteField@@QBEEXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameAudio.h
 class AudioEventRTS
 {
@@ -123,14 +134,25 @@ public:
 		*(volatile void **)this = (void *)__identifier("??_7Rva001F1F20@@6B@");
 	}
 
-	virtual void setTower();
+	virtual void setTower() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void bridgeBehaviorInterfaceSlot01() = 0;
+	virtual void bridgeBehaviorInterfaceSlot02() = 0;
+	virtual void bridgeBehaviorInterfaceSlot03() = 0;
+	virtual void bridgeBehaviorInterfaceSlot04() = 0;
+	virtual void bridgeBehaviorInterfaceSlot05() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DamageModule.h
 class DamageModuleInterface
 {
 public:
-	virtual void onDamage();
+	virtual void onDamage() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void damageModuleInterfaceSlot01() = 0;
+	virtual void damageModuleInterfaceSlot02() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DieModule.h
@@ -171,6 +193,17 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@BridgeBehavior@@MAEXPAVXfer@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@BridgeBehavior@@CAPAVMemoryPool@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot08, ObjectModule, "?bfmeClear@Gen_001F2AA0@@QAEXXZ" )
+public:
+	BFME_TABLE_SLOT( setTower, BridgeBehaviorInterface, "?setTower@BridgeBehavior@@UAEXW4BridgeTowerType@@PAVObject@@@Z" )
+	BFME_TABLE_SLOT( bridgeBehaviorInterfaceSlot01, BridgeBehaviorInterface, "?getTowerID@BridgeBehavior@@UAE?AW4ObjectID@@W4BridgeTowerType@@@Z" )
+	BFME_TABLE_SLOT( bridgeBehaviorInterfaceSlot02, BridgeBehaviorInterface, "?createScaffolding@BridgeBehavior@@UAEXXZ" )
+	BFME_TABLE_SLOT( bridgeBehaviorInterfaceSlot03, BridgeBehaviorInterface, "?removeScaffolding@BridgeBehavior@@UAEXXZ" )
+	BFME_TABLE_SLOT( bridgeBehaviorInterfaceSlot04, BridgeBehaviorInterface, "?isScaffoldInMotion@BridgeBehavior@@UAE_NXZ" )
+	BFME_TABLE_SLOT( bridgeBehaviorInterfaceSlot05, BridgeBehaviorInterface, "?get@Rva001F3600ByteField@@QBEEXZ" )
+public:
+	BFME_TABLE_SLOT( onDamage, DamageModuleInterface, "?onDamage@BridgeBehavior@@UAEXPAVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( damageModuleInterfaceSlot01, DamageModuleInterface, "?onHealing@BridgeBehavior@@UAEXPAVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( damageModuleInterfaceSlot02, DamageModuleInterface, "?onBodyDamageStateChange@BridgeBehavior@@UAEXPBVDamageInfo@@W4BodyDamageType@@1@Z" )
 };
 
 // ??0BridgeBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

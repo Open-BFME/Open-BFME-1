@@ -19,6 +19,12 @@ class Object;
 // cannot include without disturbing its matched layout.
 enum UpdateSleepTime;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?handle@Rva002063C0@@WBE@AEXXZ" )() throw( ... );
+extern "C" void __identifier( "?find@NearestPosition00206960@@QAE_NHPAUPosition00206960@@@Z" )() throw( ... );
+extern "C" void __identifier( "?claimNearest@Rva00206B40Owner@@QAEHH@Z" )() throw( ... );
+extern "C" void __identifier( "?query@Rva00206B40Owner@@QAE_NH@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
@@ -92,7 +98,12 @@ public:
 class SiegeDockingBehaviorSecondaryBase
 {
 public:
-	virtual void slot();
+	virtual void slot() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void siegeDockingBehaviorSecondaryBaseSlot01() = 0;
+	virtual void siegeDockingBehaviorSecondaryBaseSlot02() = 0;
+	virtual void siegeDockingBehaviorSecondaryBaseSlot03() = 0;
 };
 
 class SiegeDockingBehavior : public UpdateModule, public SiegeDockingBehaviorSecondaryBase
@@ -112,6 +123,11 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?xfer@SiegeDockingBehavior@@MAEXPAVXfer@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@SiegeDockingBehavior@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( updateModuleInterface, UpdateModuleInterface, "?update@SiegeDockingBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
+public:
+	BFME_TABLE_SLOT( slot, SiegeDockingBehaviorSecondaryBase, "?handle@Rva002063C0@@WBE@AEXXZ" )
+	BFME_TABLE_SLOT( siegeDockingBehaviorSecondaryBaseSlot01, SiegeDockingBehaviorSecondaryBase, "?find@NearestPosition00206960@@QAE_NHPAUPosition00206960@@@Z" )
+	BFME_TABLE_SLOT( siegeDockingBehaviorSecondaryBaseSlot02, SiegeDockingBehaviorSecondaryBase, "?claimNearest@Rva00206B40Owner@@QAEHH@Z" )
+	BFME_TABLE_SLOT( siegeDockingBehaviorSecondaryBaseSlot03, SiegeDockingBehaviorSecondaryBase, "?query@Rva00206B40Owner@@QAE_NH@Z" )
 };
 
 SiegeDockingBehavior::SiegeDockingBehavior(Thing *thing, const ModuleData *data) :

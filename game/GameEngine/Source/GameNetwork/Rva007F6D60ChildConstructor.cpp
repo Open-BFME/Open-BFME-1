@@ -23,6 +23,19 @@
 
 extern const char g_Rva0107301CEmptyString[];
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?writeValue@Rva007F5630PointerOutput@@QBEPAPAXPAPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?Peek_Shader@MaterialPassClass@@QBE?AVShaderClass@@XZ" )() throw( ... );
+extern "C" void __identifier( "?rva007F5620@Rva007F6D60Child@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva007F5650DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva007F5660DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?writeValue@Rva007F5670PointerOutput@@QBEPAPAXPAPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?body@Rva007F5680@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva007F5690@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva007F56B0@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva007F56A0@@QAEPAXXZ" )() throw( ... );
+extern "C" void __identifier( "?method@Rva007F6E60@@QAEPAXI@Z" )() throw( ... );
+
 class Gen_00800280
 {
 public:
@@ -94,6 +107,56 @@ class Rva007F6D60ChildBase
 {
 public:
 	virtual ~Rva007F6D60ChildBase();
+public:
+	BFME_TABLE_BASE
+	virtual void rva007F6D60ChildBaseSlot01() = 0;
+	virtual void rva007F6D60ChildBaseSlot02() = 0;
+	virtual void rva007F6D60ChildBaseSlot03() = 0;
+	virtual void rva007F6D60ChildBaseSlot04() = 0;
+	virtual void rva007F6D60ChildBaseSlot05() = 0;
+	virtual void rva007F6D60ChildBaseSlot06() = 0;
+	virtual void rva007F6D60ChildBaseSlot07() = 0;
+	virtual void rva007F6D60ChildBaseSlot08() = 0;
+	virtual void rva007F6D60ChildBaseSlot09() = 0;
+	virtual void rva007F6D60ChildBaseSlot10() = 0;
+	virtual void rva007F6D60ChildBaseSlot11() = 0;
+	virtual void rva007F6D60ChildBaseSlot12() = 0;
+	virtual void rva007F6D60ChildBaseSlot13() = 0;
+	virtual void rva007F6D60ChildBaseSlot14() = 0;
+	virtual void rva007F6D60ChildBaseSlot15() = 0;
+	virtual void rva007F6D60ChildBaseSlot16() = 0;
+	virtual void rva007F6D60ChildBaseSlot17() = 0;
+	virtual void rva007F6D60ChildBaseSlot18() = 0;
+	virtual void rva007F6D60ChildBaseSlot19() = 0;
+	virtual void rva007F6D60ChildBaseSlot20() = 0;
+	virtual void rva007F6D60ChildBaseSlot21() = 0;
+	virtual void rva007F6D60ChildBaseSlot22() = 0;
+	virtual void rva007F6D60ChildBaseSlot23() = 0;
+	virtual void rva007F6D60ChildBaseSlot24() = 0;
+	virtual void rva007F6D60ChildBaseSlot25() = 0;
+	virtual void rva007F6D60ChildBaseSlot26() = 0;
+	virtual void rva007F6D60ChildBaseSlot27() = 0;
+	virtual void rva007F6D60ChildBaseSlot28() = 0;
+	virtual void rva007F6D60ChildBaseSlot29() = 0;
+	virtual void rva007F6D60ChildBaseSlot30() = 0;
+	virtual void rva007F6D60ChildBaseSlot31() = 0;
+	virtual void rva007F6D60ChildBaseSlot32() = 0;
+	virtual void rva007F6D60ChildBaseSlot33() = 0;
+	virtual void rva007F6D60ChildBaseSlot34() = 0;
+	virtual void rva007F6D60ChildBaseSlot35() = 0;
+	virtual void rva007F6D60ChildBaseSlot36() = 0;
+	virtual void rva007F6D60ChildBaseSlot37() = 0;
+	virtual void rva007F6D60ChildBaseSlot38() = 0;
+	virtual void rva007F6D60ChildBaseSlot39() = 0;
+	virtual void rva007F6D60ChildBaseSlot40() = 0;
+	virtual void rva007F6D60ChildBaseSlot41() = 0;
+	virtual void rva007F6D60ChildBaseSlot42() = 0;
+	virtual void rva007F6D60ChildBaseSlot43() = 0;
+	virtual void rva007F6D60ChildBaseSlot44() = 0;
+	virtual void rva007F6D60ChildBaseSlot45() = 0;
+	virtual void rva007F6D60ChildBaseSlot46() = 0;
+	virtual void rva007F6D60ChildBaseSlot47() = 0;
+	virtual void rva007F6D60ChildBaseSlot48() = 0;
 };
 
 class Rva007F6D60Child : public Rva007F6D60ChildBase
@@ -116,6 +179,18 @@ public:
 	unsigned char m_pad64[0x08];
 	unsigned char m_6c;
 	unsigned char m_pad6D[0x27];
+public:
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot01, Rva007F6D60ChildBase, "?writeValue@Rva007F5630PointerOutput@@QBEPAPAXPAPAX@Z" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot02, Rva007F6D60ChildBase, "?Peek_Shader@MaterialPassClass@@QBE?AVShaderClass@@XZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot03, Rva007F6D60ChildBase, "?rva007F5620@Rva007F6D60Child@@QAEIXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot04, Rva007F6D60ChildBase, "?get@Rva007F5650DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot05, Rva007F6D60ChildBase, "?get@Rva007F5660DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot06, Rva007F6D60ChildBase, "?writeValue@Rva007F5670PointerOutput@@QBEPAPAXPAPAX@Z" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot07, Rva007F6D60ChildBase, "?body@Rva007F5680@@QAEHXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot08, Rva007F6D60ChildBase, "?body@Rva007F5690@@QAEHXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot09, Rva007F6D60ChildBase, "?body@Rva007F56B0@@QAEHXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot10, Rva007F6D60ChildBase, "?body@Rva007F56A0@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( rva007F6D60ChildBaseSlot11, Rva007F6D60ChildBase, "?method@Rva007F6E60@@QAEPAXI@Z" )
 };
 
 Rva007F6D60Child::Rva007F6D60Child()

@@ -9,6 +9,16 @@
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00546160Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?updateAptCurrentDateAndTime@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva_00545ca0_constant_one@@YGHIIII@Z" )() throw( ... );
+extern "C" void __identifier( "?updatePeerResponses00547160@BfmeAptScreenOnlineHome@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00546540FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00546580FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva005465C0FunctorInvoke@@QAEXXZ" )() throw( ... );
+
 struct HomeZeroVector
 {
 	int *begin;
@@ -33,6 +43,13 @@ private:
 	HomeZeroVector m_vector3;
 	int m_context;
 	int m_tail;
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeAptGameWindowSlot01() = 0;
+	virtual void bfmeAptGameWindowSlot02() = 0;
+	virtual void bfmeAptGameWindowSlot03() = 0;
+	virtual void bfmeAptGameWindowSlot04() = 0;
+	virtual void bfmeAptGameWindowSlot05() = 0;
 };
 
 class __single_inheritance FunctorTarget {};
@@ -54,6 +71,9 @@ public:
 	virtual ~HomeFunctorWrapperHead();
 
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void homeFunctorWrapperHeadSlot01() = 0;
 };
 
 class HomeFunctorWrapperBE0 : public HomeFunctorWrapperHead
@@ -63,6 +83,8 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( homeFunctorWrapperHeadSlot01, HomeFunctorWrapperHead, "?invoke@Rva00546540FunctorInvoke@@QAEXXZ" )
 };
 
 class HomeFunctorWrapperBEC : public HomeFunctorWrapperHead
@@ -72,6 +94,8 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( homeFunctorWrapperHeadSlot01, HomeFunctorWrapperHead, "?invoke@Rva00546580FunctorInvoke@@QAEXXZ" )
 };
 
 class HomeFunctorWrapperBF8 : public HomeFunctorWrapperHead
@@ -81,6 +105,8 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( homeFunctorWrapperHeadSlot01, HomeFunctorWrapperHead, "?invoke@Rva005465C0FunctorInvoke@@QAEXXZ" )
 };
 
 class Rva0050F8B0FunctorHolder
@@ -228,6 +254,12 @@ public:
 
 private:
 	int m_field3c;
+public:
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot01, BfmeAptGameWindow, "?Rva00546160Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot02, BfmeAptGameWindow, "?updateAptCurrentDateAndTime@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot03, BfmeAptGameWindow, "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot04, BfmeAptGameWindow, "?rva_00545ca0_constant_one@@YGHIIII@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot05, BfmeAptGameWindow, "?updatePeerResponses00547160@BfmeAptScreenOnlineHome@@UAEXXZ" )
 };
 
 BfmeAptScreenOnlineHome::BfmeAptScreenOnlineHome( int context )

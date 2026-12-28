@@ -15,6 +15,12 @@
 #include "ascii_string.h"
 #include "coord2d.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_0058d5c0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0058D260FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0058d600@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0058D2B0FunctorInvoke@@QAEXXZ" )() throw( ... );
+
 class SubsystemInterface
 {
 public:
@@ -57,9 +63,12 @@ class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
-	virtual void functorWrapperAnchor();
+	virtual void functorWrapperAnchor() = 0;
 
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorWrapperHeadSlot01() = 0;
 };
 
 // Wrapper with one bound argument, vtable 0x0110BD0C.
@@ -70,6 +79,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_0058d5c0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva0058D260FunctorInvoke@@QAEXXZ" )
 };
 
 // Wrapper without a bound argument, vtable 0x0110BD18.
@@ -80,6 +92,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_0058d600@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva0058D2B0FunctorInvoke@@QAEXXZ" )
 };
 
 class Rva0050F920FunctorHolder

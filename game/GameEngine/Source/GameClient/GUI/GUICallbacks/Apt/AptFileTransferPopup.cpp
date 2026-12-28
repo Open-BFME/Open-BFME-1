@@ -16,6 +16,10 @@ template <typename T> struct StringInlineData
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GBfmeAptScreenMapTransfer@@MAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva005102D0FunctorInvoke@@QAEXXZ" )() throw( ... );
+
 class UnicodeString : private StringBase<unsigned short>
 {
 public:
@@ -96,8 +100,11 @@ class FunctorSingleWrapperHead
 {
 public:
 	FunctorSingleWrapperHead() : m_refCount( 0 ) {}
-	virtual void functorSingleWrapperAnchor();
+	virtual void functorSingleWrapperAnchor() = 0;
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorSingleWrapperHeadSlot01() = 0;
 };
 
 class MapTransferColorFunctorWrapper : public FunctorSingleWrapperHead
@@ -107,6 +114,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBindingSingle m_binding;
+public:
+	BFME_TABLE_SLOT( functorSingleWrapperAnchor, FunctorSingleWrapperHead, "??_GBfmeAptScreenMapTransfer@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorSingleWrapperHeadSlot01, FunctorSingleWrapperHead, "?invoke@Rva005102D0FunctorInvoke@@QAEXXZ" )
 };
 
 class Rva0050F920FunctorHolder

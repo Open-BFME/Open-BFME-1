@@ -23,6 +23,10 @@
 class MeshClass;
 class DecalSystemClass;
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?apply@PathProximity000FE640@@QAE_NPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?AllowPlayer@PartitionFilter@@UBEIXZ" )() throw( ... );
+
 // The base as retail spells it: one word at +0x04, zero-initialised, ahead of
 // the derived class's own vptr.
 class DecalMeshBase
@@ -49,6 +53,10 @@ public:
 protected:
 	MeshClass *Parent;										///< +0x08
 	DecalSystemClass *DecalSystem;							///< +0x0C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( decalMeshClassSlot01, DecalMeshClass, "?apply@PathProximity000FE640@@QAE_NPAVObject@@@Z" )
+	BFME_TABLE_SLOT( decalMeshClassSlot02, DecalMeshClass, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
 };
 
 // ??0DecalMeshClass@@QAE@PAVMeshClass@@PAVDecalSystemClass@@@Z

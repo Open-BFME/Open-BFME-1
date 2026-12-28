@@ -6,10 +6,18 @@
 // (??_V@YAXPAX@Z, 0x00881EF0), not the scalar operator delete at
 // 0x00881EB0 -- a different 21-byte body.
 void __cdecl operator delete[](void *block);
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?dup_007af1f0@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?deleteInstance@Campaign@@QAEXXZ" )() throw( ... );
+
 class BfmeShadowBufferOwnerBase
 {
 public:
 	virtual ~BfmeShadowBufferOwnerBase() {}
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeShadowBufferOwnerBaseSlot01, BfmeShadowBufferOwnerBase, "?dup_007af1f0@@YAXXZ" )
+	virtual void bfmeShadowBufferOwnerBaseSlot02() = 0;
 };
 
 class BfmeShadowRefCount
@@ -47,6 +55,8 @@ class BfmeVolumetricShadowBufferOwner : public BfmeShadowBufferOwnerBase
 
 public:
 	virtual ~BfmeVolumetricShadowBufferOwner();
+public:
+	BFME_TABLE_SLOT( bfmeShadowBufferOwnerBaseSlot02, BfmeShadowBufferOwnerBase, "?deleteInstance@Campaign@@QAEXXZ" )
 };
 
 BfmeVolumetricShadowBufferOwner::~BfmeVolumetricShadowBufferOwner()

@@ -13,6 +13,8 @@ int __stdcall IgnoreTwoArgumentsReturnOneThunk(int, int)
     return 1;
 }
 
+#include "../../Include/Common/bfme_table_slot.h"
+
 struct VirtualSlot5CallThunk
 {
     virtual void slot0();
@@ -1967,6 +1969,9 @@ struct VirtualZeroDerivedThunk : ZeroValueBaseThunk
     virtual ~VirtualZeroDerivedThunk();
 
     VirtualZeroDerivedThunk();
+public:
+	BFME_TABLE_BASE
+	virtual void virtualZeroDerivedThunkSlot01() = 0;
 };
 
 // ?d_0045e520@@YAXXZ
@@ -1979,6 +1984,9 @@ struct VirtualZeroDerivedAlternateThunk : ZeroValueBaseThunk
     virtual ~VirtualZeroDerivedAlternateThunk();
 
     VirtualZeroDerivedAlternateThunk();
+public:
+	BFME_TABLE_BASE
+	virtual void virtualZeroDerivedAlternateThunkSlot01() = 0;
 };
 
 // ?d_0045e570@@YAXXZ
@@ -1991,6 +1999,9 @@ struct VirtualZeroDerivedThirdThunk : ZeroValueBaseThunk
     virtual ~VirtualZeroDerivedThirdThunk();
 
     VirtualZeroDerivedThirdThunk();
+public:
+	BFME_TABLE_BASE
+	virtual void virtualZeroDerivedThirdThunkSlot01() = 0;
 };
 
 // ?d_0045e5c0@@YAXXZ

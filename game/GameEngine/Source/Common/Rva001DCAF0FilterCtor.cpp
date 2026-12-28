@@ -3,6 +3,10 @@
 // module at +0x200, virtual slot +0x3C is called and the returned record's
 // +8 pointer is stored at this+8.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?eq@Rva001DCB90@@QBEHPBVObj001DCB90@@@Z" )() throw( ... );
+extern "C" void __identifier( "?AllowPlayer@PartitionFilter@@UBEIXZ" )() throw( ... );
+
 // __declspec(novtable) suppresses VptrZeroHead's vtable store; the derived
 // constructor installs Rva001DCAF0Filter's own vtable directly.
 class __declspec(novtable) VptrZeroHead
@@ -11,6 +15,10 @@ public:
 	VptrZeroHead() : m_unmodelled_04(0) {}
 	virtual ~VptrZeroHead();
 	unsigned int m_unmodelled_04;
+public:
+	BFME_TABLE_BASE
+	virtual void vptrZeroHeadSlot01() = 0;
+	virtual void vptrZeroHeadSlot02() = 0;
 };
 
 struct Rva001DCAF0Rec
@@ -45,6 +53,9 @@ public:
 	Rva001DCAF0Filter(Object *object);
 
 	void *m_value;
+public:
+	BFME_TABLE_SLOT( vptrZeroHeadSlot01, VptrZeroHead, "?eq@Rva001DCB90@@QBEHPBVObj001DCB90@@@Z" )
+	BFME_TABLE_SLOT( vptrZeroHeadSlot02, VptrZeroHead, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
 };
 
 Rva001DCAF0Filter::Rva001DCAF0Filter(Object *object)

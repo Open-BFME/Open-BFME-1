@@ -9,6 +9,8 @@ inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+
 class WindowManager
 {
 public:
@@ -39,6 +41,23 @@ class BfmeAptScreenSecondary
 {
 public:
 	virtual ~BfmeAptScreenSecondary() {}
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeAptScreenSecondarySlot01() = 0;
+	virtual void bfmeAptScreenSecondarySlot02() = 0;
+	virtual void bfmeAptScreenSecondarySlot03() = 0;
+	virtual void bfmeAptScreenSecondarySlot04() = 0;
+	virtual void bfmeAptScreenSecondarySlot05() = 0;
+	virtual void bfmeAptScreenSecondarySlot06() = 0;
+	virtual void bfmeAptScreenSecondarySlot07() = 0;
+	virtual void bfmeAptScreenSecondarySlot08() = 0;
+	virtual void bfmeAptScreenSecondarySlot09() = 0;
+	virtual void bfmeAptScreenSecondarySlot10() = 0;
+	virtual void bfmeAptScreenSecondarySlot11() = 0;
+	virtual void bfmeAptScreenSecondarySlot12() = 0;
+	virtual void bfmeAptScreenSecondarySlot13() = 0;
+	virtual void bfmeAptScreenSecondarySlot14() = 0;
+	virtual void bfmeAptScreenSecondarySlot15() = 0;
 };
 
 class Gen_uwm_0000b42e

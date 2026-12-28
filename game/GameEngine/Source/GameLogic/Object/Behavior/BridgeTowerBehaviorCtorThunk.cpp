@@ -24,6 +24,14 @@ class Thing;
 class ModuleData;
 class Object;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?onDamage@BridgeTowerBehavior@@UAEXPAVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onHealing@BridgeTowerBehavior@@UAEXPAVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?slot2@Rva001F5FE0@@QAEXIII@Z" )() throw( ... );
+extern "C" void __identifier( "?setBridge@BridgeTowerBehavior@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva001F5FC0@@QBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?setHandleToKill@AudioEventRTS@@QAEXI@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
@@ -47,7 +55,11 @@ typedef BridgeTowerBehaviorIface1 BehaviorModuleInterface;
 class BridgeTowerBehaviorIface2
 {
 public:
-	virtual void bridgeTowerIface2Anchor();
+	virtual void bridgeTowerIface2Anchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void bridgeTowerBehaviorIface2Slot01() = 0;
+	virtual void bridgeTowerBehaviorIface2Slot02() = 0;
 };
 
 class BridgeTowerBehaviorIface3
@@ -60,10 +72,14 @@ class BridgeTowerBehaviorIface4
 {
 public:
 	BridgeTowerBehaviorIface4() : m_1c(0), m_20(0) {}
-	virtual void bridgeTowerIface4Anchor();
+	virtual void bridgeTowerIface4Anchor() = 0;
 
 	unsigned int m_1c;							///< retail this+0x1C
 	unsigned int m_20;							///< retail this+0x20
+public:
+	BFME_TABLE_BASE
+	virtual void bridgeTowerBehaviorIface4Slot01() = 0;
+	virtual void bridgeTowerBehaviorIface4Slot02() = 0;
 };
 
 class BridgeTowerBehaviorBase : public BehaviorModule
@@ -107,6 +123,14 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva001F6080Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?bfmeSeed@Gen_001F61B0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getClassMemoryPool@BridgeTowerBehavior@@CAPAVMemoryPool@@XZ" )
+public:
+	BFME_TABLE_SLOT( bridgeTowerIface2Anchor, BridgeTowerBehaviorIface2, "?setBridge@BridgeTowerBehavior@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( bridgeTowerBehaviorIface2Slot01, BridgeTowerBehaviorIface2, "?get@Rva001F5FC0@@QBEIXZ" )
+	BFME_TABLE_SLOT( bridgeTowerBehaviorIface2Slot02, BridgeTowerBehaviorIface2, "?setHandleToKill@AudioEventRTS@@QAEXI@Z" )
+public:
+	BFME_TABLE_SLOT( bridgeTowerIface4Anchor, BridgeTowerBehaviorIface4, "?onDamage@BridgeTowerBehavior@@UAEXPAVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( bridgeTowerBehaviorIface4Slot01, BridgeTowerBehaviorIface4, "?onHealing@BridgeTowerBehavior@@UAEXPAVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( bridgeTowerBehaviorIface4Slot02, BridgeTowerBehaviorIface4, "?slot2@Rva001F5FE0@@QAEXIII@Z" )
 };
 
 // ??0BridgeTowerBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

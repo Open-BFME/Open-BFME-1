@@ -31,6 +31,8 @@
 
 #include <vector>
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 // vector elements: trivially destructible, so only their size reaches the bytes
 struct Gen_p8pod { int a[2]; };
 
@@ -81,6 +83,11 @@ public:
 
 private:
 	void *m_unreconstructed_04;
+public:
+	BFME_TABLE_BASE
+	virtual void critterEmitterUpdateModuleDataRootBaseSlot01() = 0;
+	virtual void critterEmitterUpdateModuleDataRootBaseSlot02() = 0;
+	virtual void critterEmitterUpdateModuleDataRootBaseSlot03() = 0;
 };
 
 // Intermediate base: destructor inline, so its member's cleanup is emitted here

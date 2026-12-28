@@ -14,6 +14,17 @@
 #include <vector>
 #include "ascii_string.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_002dabe0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?test@Rva002DF120@@QAEEPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?test@Rva002DF100@@QAEEPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva002DAB90@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva002DABA0@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva002DF360@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva002DABB0@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?value@Rva002DABC0@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?value@Rva002DABD0@@QBEHXZ" )() throw( ... );
+
 // One handle word; constructed at 0x003A0410 and destroyed at 0x0039D550.
 class AttributeHandleStandIn
 {
@@ -40,7 +51,7 @@ class Mem002DAB10
 {
 public:
 	Mem002DAB10();
-	virtual void anchor();
+	
 
 private:
 	Mem002DAB10Mask m_04;
@@ -50,6 +61,20 @@ private:
 	_STL::vector<AsciiString> m_44;
 	AttributeHandleStandIn m_50;
 	bool m_flag; // +0x54
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( anchor, Mem002DAB10, "??_GGen_dtor_002dabe0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( mem002DAB10Slot01, Mem002DAB10, "?test@Rva002DF120@@QAEEPAX0@Z" )
+	BFME_TABLE_SLOT( mem002DAB10Slot02, Mem002DAB10, "?test@Rva002DF100@@QAEEPAX0@Z" )
+	BFME_TABLE_SLOT( mem002DAB10Slot03, Mem002DAB10, "?invoke@Rva002DAB90@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( mem002DAB10Slot04, Mem002DAB10, "?invoke@Rva002DABA0@@QAEXHH@Z" )
+	virtual void mem002DAB10Slot05() = 0;
+	virtual void mem002DAB10Slot06() = 0;
+	virtual void mem002DAB10Slot07() = 0;
+	BFME_TABLE_SLOT( mem002DAB10Slot08, Mem002DAB10, "?clear@Rva002DF360@@QAEXXZ" )
+	BFME_TABLE_SLOT( mem002DAB10Slot09, Mem002DAB10, "?invoke@Rva002DABB0@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( mem002DAB10Slot10, Mem002DAB10, "?value@Rva002DABC0@@QBEHXZ" )
+	BFME_TABLE_SLOT( mem002DAB10Slot11, Mem002DAB10, "?value@Rva002DABD0@@QBEHXZ" )
 };
 
 Mem002DAB10::Mem002DAB10() :

@@ -5,6 +5,9 @@
 // destructor at 0x00292B50, factories, update method, and vtable 0x00CBED34
 // establish the class. The destructor ILT is 0x00030111.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw( ... );
+
 class FireWeaponUpdate
 {
 protected:
@@ -15,6 +18,9 @@ private:
 	// MSVC emit the scalar-deleting destructor. A friend declaration changes
 	// no code; ilt_repair.py moves the declaration to protected: itself.
 	friend void forceFireWeaponUpdateDeletingDestructor();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( fireWeaponUpdateSlot01, FireWeaponUpdate, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 void forceFireWeaponUpdateDeletingDestructor()

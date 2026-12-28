@@ -20,6 +20,9 @@
 
 #include "ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?fieldAt08@Rva000AF870@@QBEPAXXZ" )() throw( ... );
+
 struct Gen_t_000b0c00_p8cd
 {
 	int a[2];
@@ -45,6 +48,9 @@ class AudioEventInfoOpaqueBase
 
 	private:
 		int m_zero;
+public:
+	BFME_TABLE_BASE
+	virtual void audioEventInfoOpaqueBaseSlot01() = 0;
 };
 
 struct AudioEventInfo : public AudioEventInfoOpaqueBase
@@ -85,6 +91,8 @@ struct AudioEventInfo : public AudioEventInfoOpaqueBase
 		int m_word84;
 		int m_word88;
 		_STL::vector<Gen_t_000b0560_p8pod> m_vector8c;
+public:
+	BFME_TABLE_SLOT( audioEventInfoOpaqueBaseSlot01, AudioEventInfoOpaqueBase, "?fieldAt08@Rva000AF870@@QBEPAXXZ" )
 };
 
 AudioEventInfo::AudioEventInfo(const AudioEventInfo &other)

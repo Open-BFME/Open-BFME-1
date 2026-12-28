@@ -12,6 +12,10 @@
 
 extern void j_0004219f( void );
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_00566aa0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00566A90FunctorInvoke@@QAEXXZ" )() throw( ... );
+
 class __declspec(novtable) SkirmishPreferences
 {
 public:
@@ -42,9 +46,12 @@ class FunctorSingleWrapperHead
 {
 public:
 	FunctorSingleWrapperHead() : m_refCount( 0 ) {}
-	virtual void functorSingleWrapperAnchor();
+	virtual void functorSingleWrapperAnchor() = 0;
 
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorSingleWrapperHeadSlot01() = 0;
 };
 
 class Rva00566A60FunctorSingleWrapper : public FunctorSingleWrapperHead
@@ -55,6 +62,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBindingSingle m_binding;
+public:
+	BFME_TABLE_SLOT( functorSingleWrapperAnchor, FunctorSingleWrapperHead, "??_GGen_dtor_00566aa0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorSingleWrapperHeadSlot01, FunctorSingleWrapperHead, "?invoke@Rva00566A90FunctorInvoke@@QAEXXZ" )
 };
 
 class Rva0050F8B0FunctorHolder

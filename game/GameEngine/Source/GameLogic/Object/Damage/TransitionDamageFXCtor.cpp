@@ -14,6 +14,8 @@ extern "C" char TransitionDamageFX_vtbl0;
 extern "C" char TransitionDamageFX_vtblC;
 extern "C" char TransitionDamageFX_vtbl10;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class ObjectModule
 {
 public:
@@ -39,7 +41,11 @@ typedef TransitionDamageFXIface1 BehaviorModuleInterface;
 class TransitionDamageFXIface2
 {
 public:
-	virtual void slot();
+	virtual void slot() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void transitionDamageFXIface2Slot01() = 0;
+	virtual void transitionDamageFXIface2Slot02() = 0;
 };
 
 class __declspec(novtable) TransitionDamageFX : public ObjectModule,

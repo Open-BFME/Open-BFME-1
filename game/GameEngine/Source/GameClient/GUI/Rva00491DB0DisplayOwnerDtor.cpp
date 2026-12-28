@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00490770@@YGXH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeShowRoomAC@BfmeOwnAC@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1020H@BfmeH1020@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva00490780NoOp@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )() throw( ... );
+
 class Rva00491DB0Display
 {
 public:
@@ -39,6 +46,13 @@ public:
 	virtual ~Rva00490470();
 private:
 	unsigned char m_padding[0x10];
+public:
+	BFME_TABLE_BASE
+	virtual void rva00490470Slot01() = 0;
+	virtual void rva00490470Slot02() = 0;
+	virtual void rva00490470Slot03() = 0;
+	virtual void rva00490470Slot04() = 0;
+	virtual void rva00490470Slot05() = 0;
 };
 
 class Rva00491DB0DisplayOwner : public Rva00490470
@@ -50,6 +64,12 @@ private:
 	// which is ?releaseBuffer@?$StringBase@D@@AAEXXZ, matched in
 	// game/Libraries/Source/string/StringBase.cpp.
 	AsciiString m_name;
+public:
+	BFME_TABLE_SLOT( rva00490470Slot01, Rva00490470, "?Rva00490770@@YGXH@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot02, Rva00490470, "?bfmeShowRoomAC@BfmeOwnAC@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot03, Rva00490470, "?bfmeGo1020H@BfmeH1020@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00490470Slot04, Rva00490470, "?body@Rva00490780NoOp@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot05, Rva00490470, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 Rva00491DB0DisplayOwner::~Rva00491DB0DisplayOwner()

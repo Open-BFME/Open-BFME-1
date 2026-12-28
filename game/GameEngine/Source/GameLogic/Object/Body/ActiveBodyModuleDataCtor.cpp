@@ -34,6 +34,24 @@
 
 
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AD0@@YGXH@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva001139F0@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A00@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A10@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a20@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a30@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a40@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A50@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A60@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A70@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A80@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A90@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AA0@@YA_NXZ" )() throw( ... );
+
 // vector elements: trivially destructible, so only their size reaches the bytes
 struct Gen_p12pod { int a[3]; };
 
@@ -153,6 +171,24 @@ private:
 	const FXList *m_healingBuffFx;								///< +0x48
 	Real m_cheerRadius;											///< +0x4C
 	Gen_p12podVec m_bfmeVector;									///< +0x50
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot01, ActiveBodyModuleData, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot02, ActiveBodyModuleData, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot03, ActiveBodyModuleData, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot04, ActiveBodyModuleData, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot05, ActiveBodyModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot06, ActiveBodyModuleData, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot07, ActiveBodyModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot08, ActiveBodyModuleData, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot09, ActiveBodyModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot10, ActiveBodyModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot11, ActiveBodyModuleData, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot12, ActiveBodyModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot13, ActiveBodyModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot14, ActiveBodyModuleData, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot15, ActiveBodyModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( activeBodyModuleDataSlot16, ActiveBodyModuleData, "?Rva00113AA0@@YA_NXZ" )
 };
 
 // ??0ActiveBodyModuleData@@QAE@XZ

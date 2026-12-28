@@ -39,6 +39,24 @@
 #include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AD0@@YGXH@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva001139F0@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A00@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A10@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a20@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a30@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113a40@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A50@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A60@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A70@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A80@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113A90@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113AA0@@YA_NXZ" )() throw( ... );
+
 // The dword at +0x04 is a destructible BASE, not a member: retail stores EH
 // state 0 BEFORE the vftable store, and only a base subobject is constructed
 // that early. Spelled as a member it still produces state 0, but MSVC then
@@ -74,6 +92,24 @@ private:
 	unsigned int m_x18;
 	unsigned int m_x1c;
 	BBMD_Handle m_x20;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot01, BuildingBehaviorModuleData, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot02, BuildingBehaviorModuleData, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot03, BuildingBehaviorModuleData, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot04, BuildingBehaviorModuleData, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot05, BuildingBehaviorModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot06, BuildingBehaviorModuleData, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot07, BuildingBehaviorModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot08, BuildingBehaviorModuleData, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot09, BuildingBehaviorModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot10, BuildingBehaviorModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot11, BuildingBehaviorModuleData, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot12, BuildingBehaviorModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot13, BuildingBehaviorModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot14, BuildingBehaviorModuleData, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot15, BuildingBehaviorModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( buildingBehaviorModuleDataSlot16, BuildingBehaviorModuleData, "?Rva00113AA0@@YA_NXZ" )
 };
 
 // ??0BuildingBehaviorModuleData@@QAE@XZ

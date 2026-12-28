@@ -19,6 +19,17 @@ extern "C" void _ReadWriteBarrier( void );
 class __single_inheritance FunctorTarget;
 typedef void (FunctorTarget::*FunctorMethod)( void );
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_0054d8f0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0054D8A0FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0054d930@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0054D8E0FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00548D10Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?_bfme_syncLoginGadgets@BfmeAptScreenOnlineLogin@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeHandleAH@BfmeOwnAH@@QAEHPAXHEH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00552aa0@BfmeAptScreenOnlineLogin@@QAEHPAXI00@Z" )() throw( ... );
+extern "C" void __identifier( "?_bfme_update@BfmeAptScreenOnlineLogin@@UAEXXZ" )() throw( ... );
+
 struct FunctorBinding
 {
 	FunctorBinding( FunctorMethod method, FunctorTarget *target )
@@ -32,9 +43,12 @@ class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
-	virtual void functorWrapperAnchor();
+	virtual void functorWrapperAnchor() = 0;
 
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorWrapperHeadSlot01() = 0;
 };
 
 class OnlineLoginFunctorWrapper : public FunctorWrapperHead
@@ -44,6 +58,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_0054d8f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva0054D8A0FunctorInvoke@@QAEXXZ" )
 };
 
 class OnlineLoginInitGadgetsFunctorWrapper : public FunctorWrapperHead
@@ -53,6 +70,9 @@ public:
 		: m_binding( binding ) {}
 
 	FunctorBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_0054d930@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva0054D8E0FunctorInvoke@@QAEXXZ" )
 };
 
 class Rva0050F8B0FunctorHolder
@@ -112,6 +132,13 @@ private:
 	int m_z04, m_z08, m_z0C, m_z10, m_z14, m_z18;
 	int m_z1C, m_z20, m_z24, m_z28, m_z2C, m_z30;
 	BfmeAptWindowContext m_ctx;
+public:
+	BFME_TABLE_BASE
+	virtual void _bfme_AptGameWindowSlot01() = 0;
+	virtual void _bfme_AptGameWindowSlot02() = 0;
+	virtual void _bfme_AptGameWindowSlot03() = 0;
+	virtual void _bfme_AptGameWindowSlot04() = 0;
+	virtual void _bfme_AptGameWindowSlot05() = 0;
 };
 
 _bfme_AptGameWindow::_bfme_AptGameWindow( void *context )
@@ -176,6 +203,12 @@ private:
 	AsciiString m_name;
 	char m_zAC;
 	char m_tailAD[ 3 ];
+public:
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot01, _bfme_AptGameWindow, "?Rva00548D10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot02, _bfme_AptGameWindow, "?_bfme_syncLoginGadgets@BfmeAptScreenOnlineLogin@@QAEXXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot03, _bfme_AptGameWindow, "?bfmeHandleAH@BfmeOwnAH@@QAEHPAXHEH@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot04, _bfme_AptGameWindow, "?rva00552aa0@BfmeAptScreenOnlineLogin@@QAEHPAXI00@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot05, _bfme_AptGameWindow, "?_bfme_update@BfmeAptScreenOnlineLogin@@UAEXXZ" )
 };
 
 extern void __stdcall bfmeGoELB( int unused );

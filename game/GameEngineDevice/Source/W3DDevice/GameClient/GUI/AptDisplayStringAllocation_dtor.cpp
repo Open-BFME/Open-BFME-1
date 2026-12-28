@@ -9,6 +9,10 @@ inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeSetup@Rva00784560Viewport@@QAEXPBVRva00784560String@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getText@Rva00784900@@QAE?AVUnicodeString@@XZ" )() throw( ... );
+
 class AsciiString : private StringBase<char>
 {
     friend class Rva00788290Allocation;
@@ -66,6 +70,10 @@ class Rva00788290Base
 {
 public:
     virtual ~Rva00788290Base() {}
+public:
+	BFME_TABLE_BASE
+	virtual void rva00788290BaseSlot01() = 0;
+	virtual void rva00788290BaseSlot02() = 0;
 };
 
 class Rva00788290Allocation : public Rva00788290Base
@@ -78,6 +86,9 @@ private:
     AsciiString m_name;
     DisplayString *m_displayString;
     char m_tail[0x24];
+public:
+	BFME_TABLE_SLOT( rva00788290BaseSlot01, Rva00788290Base, "?bfmeSetup@Rva00784560Viewport@@QAEXPBVRva00784560String@@@Z" )
+	BFME_TABLE_SLOT( rva00788290BaseSlot02, Rva00788290Base, "?getText@Rva00784900@@QAE?AVUnicodeString@@XZ" )
 };
 
 Rva00788290Allocation::~Rva00788290Allocation()

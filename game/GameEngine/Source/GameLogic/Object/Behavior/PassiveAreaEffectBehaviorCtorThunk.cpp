@@ -15,6 +15,22 @@ class Object;
 
 
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?m@Gen_001ef410@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva00202210Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_00202740@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getModuleNameKey@PassiveAreaEffectBehavior@@UBE?AW4NameKeyType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113b40@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113B50Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00113B60@W3DLightDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?b_00113b70@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113D10@@YGXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0011a120@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?collectTargets00202490@PassiveAreaEffectBehavior@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo975A@BfmeA975@@QAEXPAUBfmeObj975A@@@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00201fd0@PassiveAreaEffectBehavior@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeFeedAY@BfmeOwnAY@@QAEXPAVBfmeSinkAY@@@Z" )() throw( ... );
+
 class PassiveAreaEffectBehaviorRoot
 {
 public:
@@ -24,6 +40,22 @@ public:
 protected:
 	const ModuleData *m_moduleData;
 	Object *m_object;
+public:
+	BFME_TABLE_BASE
+	virtual void passiveAreaEffectBehaviorRootSlot01() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot02() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot03() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot04() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot05() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot06() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot07() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot08() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot09() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot10() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot11() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot12() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot13() = 0;
+	virtual void passiveAreaEffectBehaviorRootSlot14() = 0;
 };
 
 class PassiveAreaEffectBehaviorInterface
@@ -79,6 +111,21 @@ private:
 	_STL::list<int> m_affectedObjects;
 public:
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@PassiveAreaEffectBehavior@@UAE?AW4UpdateSleepTime@@XZ" )
+public:
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot01, PassiveAreaEffectBehaviorRoot, "?m@Gen_001ef410@@QAEXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot02, PassiveAreaEffectBehaviorRoot, "?name@Rva00202210Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot03, PassiveAreaEffectBehaviorRoot, "?bfmeSeed@Gen_00202740@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot04, PassiveAreaEffectBehaviorRoot, "?getModuleNameKey@PassiveAreaEffectBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot05, PassiveAreaEffectBehaviorRoot, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot06, PassiveAreaEffectBehaviorRoot, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot07, PassiveAreaEffectBehaviorRoot, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot08, PassiveAreaEffectBehaviorRoot, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot09, PassiveAreaEffectBehaviorRoot, "?Rva00113D10@@YGXHH@Z" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot10, PassiveAreaEffectBehaviorRoot, "?m@Gen_0011a120@@QAEIXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot11, PassiveAreaEffectBehaviorRoot, "?collectTargets00202490@PassiveAreaEffectBehavior@@QAEXXZ" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot12, PassiveAreaEffectBehaviorRoot, "?bfmeGo975A@BfmeA975@@QAEXPAUBfmeObj975A@@@Z" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot13, PassiveAreaEffectBehaviorRoot, "?rva00201fd0@PassiveAreaEffectBehavior@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( passiveAreaEffectBehaviorRootSlot14, PassiveAreaEffectBehaviorRoot, "?bfmeFeedAY@BfmeOwnAY@@QAEXPAVBfmeSinkAY@@@Z" )
 };
 
 // ??0PassiveAreaEffectBehavior@@QAE@PAVThing@@PBVModuleData@@@Z

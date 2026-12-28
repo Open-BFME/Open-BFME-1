@@ -14,6 +14,13 @@
 
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?aptSlot1@BfmeOnlineProfileScreen@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?dup_00553e50@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva_00553e40_constant_one@@YGHIIII@Z" )() throw( ... );
+extern "C" void __identifier( "?aptSlot5@BfmeOnlineProfileScreen@@UAEXXZ" )() throw( ... );
+
 class BfmeAptGameWindow
 {
 public:
@@ -25,6 +32,13 @@ public:
 
 private:
 	unsigned char m_unmodelled[ 0x38 ];
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeAptGameWindowSlot01() = 0;
+	virtual void bfmeAptGameWindowSlot02() = 0;
+	virtual void bfmeAptGameWindowSlot03() = 0;
+	virtual void bfmeAptGameWindowSlot04() = 0;
+	virtual void bfmeAptGameWindowSlot05() = 0;
 };
 
 class WindowManager
@@ -52,6 +66,12 @@ class BfmeOnlineProfileScreen : public BfmeAptGameWindow
 {
 public:
 	virtual ~BfmeOnlineProfileScreen();
+public:
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot01, BfmeAptGameWindow, "?aptSlot1@BfmeOnlineProfileScreen@@UAEXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot02, BfmeAptGameWindow, "?dup_00553e50@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot03, BfmeAptGameWindow, "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot04, BfmeAptGameWindow, "?rva_00553e40_constant_one@@YGHIIII@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot05, BfmeAptGameWindow, "?aptSlot5@BfmeOnlineProfileScreen@@UAEXXZ" )
 };
 
 BfmeOnlineProfileScreen::~BfmeOnlineProfileScreen()

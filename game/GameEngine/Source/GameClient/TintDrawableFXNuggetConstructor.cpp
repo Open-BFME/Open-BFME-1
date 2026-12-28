@@ -4,6 +4,12 @@
 #include "../../Include/Common/ScalarTypes.h"
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?doFXPos@TintDrawableFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@TintDrawableFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00429DE0Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct RGBColor
 {
@@ -26,6 +32,12 @@ protected:
 
 private:
 	unsigned char m_bfmeBaseData[0xAC];
+public:
+	BFME_TABLE_BASE
+	virtual void fXNuggetSlot01() = 0;
+	virtual void fXNuggetSlot02() = 0;
+	virtual void fXNuggetSlot03() = 0;
+	virtual void fXNuggetSlot04() = 0;
 };
 
 class TintDrawableFXNugget : public FXNugget
@@ -41,6 +53,11 @@ private:
 	UnsignedInt m_sustainedColorTime;
 	Real m_frequency;
 	Real m_amplitude;
+public:
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@TintDrawableFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@TintDrawableFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?method@Rva00429DE0Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 TintDrawableFXNugget::TintDrawableFXNugget() :

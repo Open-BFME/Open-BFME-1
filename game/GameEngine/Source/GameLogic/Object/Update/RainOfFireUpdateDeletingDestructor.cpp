@@ -5,6 +5,9 @@
 // destructor at 0x002A0C90, and unique module factories establish the class.
 // The wrapper calls the destructor through ILT 0x0002F162.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Adjust_X_Translation@Matrix3D@@QAEXM@Z" )() throw( ... );
+
 class RainOfFireUpdate
 {
 protected:
@@ -14,6 +17,9 @@ private:
 	// contradicts @@UAE), so only a friend can instantiate the class to make MSVC
 	// emit the scalar-deleting destructor. A friend declaration changes no code.
 	friend void forceRainOfFireUpdateDeletingDestructor();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( rainOfFireUpdateSlot01, RainOfFireUpdate, "?Adjust_X_Translation@Matrix3D@@QAEXM@Z" )
 };
 
 void forceRainOfFireUpdateDeletingDestructor()

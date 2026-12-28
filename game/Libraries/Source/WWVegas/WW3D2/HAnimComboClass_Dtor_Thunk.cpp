@@ -1,5 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??8?$VectorClass@VShaderClass@@@@UBE_NABV0@@Z" )() throw( ... );
+extern "C" void __identifier( "?Resize@?$VectorClass@K@@UAE_NHPBK@Z" )() throw( ... );
+extern "C" void __identifier( "?Clear@?$VectorClass@E@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?ID@?$VectorClass@VShaderClass@@@@UAEHABVShaderClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z" )() throw( ... );
+
 // Slot 0 of the vtable at 0x0113EAE0, which ??0HAnimComboClass installs -- a
 // constructor writes the vptr of its own class, so the table is named by whoever
 // stores it and slot 0 of a table whose class has a virtual destructor is that
@@ -25,6 +32,13 @@ private:
 	int m_count;
 	bool m_pad;
 	bool m_owned;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( hAnimComboClassSlot01, HAnimComboClass, "??8?$VectorClass@VShaderClass@@@@UBE_NABV0@@Z" )
+	BFME_TABLE_SLOT( hAnimComboClassSlot02, HAnimComboClass, "?Resize@?$VectorClass@K@@UAE_NHPBK@Z" )
+	BFME_TABLE_SLOT( hAnimComboClassSlot03, HAnimComboClass, "?Clear@?$VectorClass@E@@UAEXXZ" )
+	BFME_TABLE_SLOT( hAnimComboClassSlot04, HAnimComboClass, "?ID@?$VectorClass@VShaderClass@@@@UAEHABVShaderClass@@@Z" )
+	BFME_TABLE_SLOT( hAnimComboClassSlot05, HAnimComboClass, "?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z" )
 };
 
 // ??_GHAnimComboClass@@UAEPAXI@Z

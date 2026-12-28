@@ -7,10 +7,16 @@
 // destructor at 0x0074DE60 install that same vtable; this wrapper calls the
 // complete body through ILT 0x0002CFA2 before operator delete.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GWorldHeightMap@@UAEPAXI@Z" )() throw( ... );
+
 class WorldHeightMap
 {
 public:
 	virtual ~WorldHeightMap();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( worldHeightMapSlot01, WorldHeightMap, "??_GWorldHeightMap@@UAEPAXI@Z" )
 };
 
 void forceWorldHeightMapDeletingDestructor()

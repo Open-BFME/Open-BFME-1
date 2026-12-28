@@ -16,6 +16,10 @@
 // at 0x00479270) has no counterpart in this declaration; nothing references it
 // from here, so the ctor's 17 bytes are unaffected.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?invokeFallback@Rva00479270Delegate@@QAEEXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeBase983@BfmeG983@@QAEHHPAXH@Z" )() throw( ... );
+
 class GenBase00479230
 {
 public:
@@ -26,6 +30,10 @@ public:
 private:
 	void *m_a;						// +0x04
 	void *m_b;						// +0x08
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( genBase00479230Slot01, GenBase00479230, "?invokeFallback@Rva00479270Delegate@@QAEEXZ" )
+	BFME_TABLE_SLOT( genBase00479230Slot02, GenBase00479230, "?bfmeBase983@BfmeG983@@QAEHHPAXH@Z" )
 };
 
 GenBase00479230::GenBase00479230()

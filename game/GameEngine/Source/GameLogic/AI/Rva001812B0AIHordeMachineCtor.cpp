@@ -20,6 +20,45 @@ class State;
 struct StateConditionInfo;
 class NotifyWeaponFiredInterface;
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?LoadPostProcess@State@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00171310@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Rva00171320Tiny@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?onEnter@AIAttackFireWeaponState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?onExit@AIAttackFireWeaponState@@UAEXW4StateExitType@@@Z" )() throw( ... );
+extern "C" void __identifier( "?update@AIAttackFireWeaponState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?isIdle@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isAttack@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isBusy@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isEntering@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isExiting@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AA0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AB0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AC0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckFX@BfmeOwnerFX@@QAEDXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AE0@State@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_001712a0@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Rva001712B0Tiny@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?onEnter@AIWaitUntilFinishedFiringState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?method@Rva0016CA00@@UAEXI@Z" )() throw( ... );
+extern "C" void __identifier( "?checkReady@Rva0016C990State@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00171290@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?noOp000A1290@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva0016ABB0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0016AB70CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeStopJR@BfmeThingJR@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoBNA@BfmeThingBNA@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?setState@StateMachine@@QAEPAXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_000a1250@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?getZero000A1260@Rva000A1260Zero@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?isInIdleState@StateMachine@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDVA@BfmeThingDVA@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?go@Rva000A0080@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?halt@StateMachine@@UAEXXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
 class StateMachine
 {
@@ -33,6 +72,23 @@ protected:
 	void defineState( unsigned int id, State *state,
 		unsigned int successID, unsigned int failureID,
 		const StateConditionInfo *conditions );
+public:
+	BFME_TABLE_BASE
+	virtual void stateMachineSlot01() = 0;
+	virtual void stateMachineSlot02() = 0;
+	virtual void stateMachineSlot03() = 0;
+	virtual void stateMachineSlot04() = 0;
+	virtual void stateMachineSlot05() = 0;
+	virtual void stateMachineSlot06() = 0;
+	virtual void stateMachineSlot07() = 0;
+	virtual void stateMachineSlot08() = 0;
+	virtual void stateMachineSlot09() = 0;
+	virtual void stateMachineSlot10() = 0;
+	virtual void stateMachineSlot11() = 0;
+	virtual void stateMachineSlot12() = 0;
+	virtual void stateMachineSlot13() = 0;
+	virtual void stateMachineSlot14() = 0;
+	virtual void stateMachineSlot15() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/StateMachine.h
@@ -44,6 +100,24 @@ public:
 
 private:
 	unsigned char m_head[ 0x20 ];
+public:
+	BFME_TABLE_BASE
+	virtual void stateSlot01() = 0;
+	virtual void stateSlot02() = 0;
+	virtual void stateSlot03() = 0;
+	virtual void stateSlot04() = 0;
+	virtual void stateSlot05() = 0;
+	virtual void stateSlot06() = 0;
+	virtual void stateSlot07() = 0;
+	virtual void stateSlot08() = 0;
+	virtual void stateSlot09() = 0;
+	virtual void stateSlot10() = 0;
+	virtual void stateSlot11() = 0;
+	virtual void stateSlot12() = 0;
+	virtual void stateSlot13() = 0;
+	virtual void stateSlot14() = 0;
+	virtual void stateSlot15() = 0;
+	virtual void stateSlot16() = 0;
 };
 
 class AIAttackMeleeSquishState
@@ -69,6 +143,23 @@ public:
 private:
 	NotifyWeaponFiredInterface *m_notify;
 	bool m_finished;
+public:
+	BFME_TABLE_SLOT( stateSlot01, State, "?LoadPostProcess@State@@MAEXXZ" )
+	BFME_TABLE_SLOT( stateSlot02, State, "?m@Gen_00171310@@QAEIXZ" )
+	BFME_TABLE_SLOT( stateSlot03, State, "?m@Rva00171320Tiny@@QAEXH@Z" )
+	BFME_TABLE_SLOT( stateSlot04, State, "?onEnter@AIAttackFireWeaponState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( stateSlot05, State, "?onExit@AIAttackFireWeaponState@@UAEXW4StateExitType@@@Z" )
+	BFME_TABLE_SLOT( stateSlot06, State, "?update@AIAttackFireWeaponState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( stateSlot07, State, "?isIdle@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot08, State, "?isAttack@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot09, State, "?isBusy@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot10, State, "?isEntering@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot11, State, "?isExiting@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot12, State, "?rva000A1AA0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot13, State, "?rva000A1AB0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot14, State, "?rva000A1AC0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot15, State, "?bfmeCheckFX@BfmeOwnerFX@@QAEDXZ" )
+	BFME_TABLE_SLOT( stateSlot16, State, "?rva000A1AE0@State@@UAEXXZ" )
 };
 
 inline AIAttackFireWeaponState::AIAttackFireWeaponState(
@@ -84,6 +175,23 @@ class AIWaitUntilFinishedFiringState : public State
 {
 public:
 	AIWaitUntilFinishedFiringState( StateMachine *machine );
+public:
+	BFME_TABLE_SLOT( stateSlot01, State, "?LoadPostProcess@State@@MAEXXZ" )
+	BFME_TABLE_SLOT( stateSlot02, State, "?m@Gen_001712a0@@QAEIXZ" )
+	BFME_TABLE_SLOT( stateSlot03, State, "?m@Rva001712B0Tiny@@QAEXH@Z" )
+	BFME_TABLE_SLOT( stateSlot04, State, "?onEnter@AIWaitUntilFinishedFiringState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( stateSlot05, State, "?method@Rva0016CA00@@UAEXI@Z" )
+	BFME_TABLE_SLOT( stateSlot06, State, "?checkReady@Rva0016C990State@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateSlot07, State, "?isIdle@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot08, State, "?isAttack@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot09, State, "?isBusy@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot10, State, "?isEntering@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot11, State, "?isExiting@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot12, State, "?rva000A1AA0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot13, State, "?rva000A1AB0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot14, State, "?rva000A1AC0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot15, State, "?m@Gen_00171290@@QAE_NXZ" )
+	BFME_TABLE_SLOT( stateSlot16, State, "?rva000A1AE0@State@@UAEXXZ" )
 };
 
 // ??0AIWaitUntilFinishedFiringState@@QAE@PAVStateMachine@@@Z absent-from-retail
@@ -202,6 +310,22 @@ public:
 protected:
 	// Defined in Common/VptrTailJumpDestructors.cpp (0x0016ABA0).
 	virtual ~AttackHordeStateMachine();
+public:
+	BFME_TABLE_SLOT( stateMachineSlot01, StateMachine, "?noOp000A1290@@YAXXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot02, StateMachine, "?name@Rva0016ABB0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot03, StateMachine, "?invoke@Rva0016AB70CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( stateMachineSlot04, StateMachine, "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( stateMachineSlot05, StateMachine, "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot06, StateMachine, "?bfmeStopJR@BfmeThingJR@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot07, StateMachine, "?bfmeGoBNA@BfmeThingBNA@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot08, StateMachine, "?setState@StateMachine@@QAEPAXPAX@Z" )
+	BFME_TABLE_SLOT( stateMachineSlot09, StateMachine, "?m@Gen_000a1250@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot10, StateMachine, "?getZero000A1260@Rva000A1260Zero@@QAEHXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot11, StateMachine, "?isInIdleState@StateMachine@@QBE_NXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot12, StateMachine, "?bfmeGoDVA@BfmeThingDVA@@QAE_NXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot13, StateMachine, "?go@Rva000A0080@@QAEXXZ" )
+	BFME_TABLE_SLOT( stateMachineSlot14, StateMachine, "?setGoalObject@Rva000A0800Machine@@QAEXPBVObject@@@Z" )
+	BFME_TABLE_SLOT( stateMachineSlot15, StateMachine, "?halt@StateMachine@@UAEXXZ" )
 };
 
 // ??0AttackHordeStateMachine@@QAE@PAVObject@@PAVAIAttackState@@VAsciiString@@@Z

@@ -1,6 +1,11 @@
 // ??0LivingWorldEyeTower@@QAE@XZ
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva0060CD60Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva0060CD70Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?DoXfer@LivingWorldEyeTower@@UAEXAAVXfer@@@Z" )() throw( ... );
+
 struct EyeTowerHead
 {
 	unsigned int first[8];
@@ -35,6 +40,11 @@ private:
 	EyeTowerHead head;
 	EyeTowerFirst first;
 	float fields[17];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( livingWorldEyeTowerSlot01, LivingWorldEyeTower, "?Rva0060CD60Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( livingWorldEyeTowerSlot02, LivingWorldEyeTower, "?name@Rva0060CD70Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( livingWorldEyeTowerSlot03, LivingWorldEyeTower, "?DoXfer@LivingWorldEyeTower@@UAEXAAVXfer@@@Z" )
 };
 
 LivingWorldEyeTower::LivingWorldEyeTower()

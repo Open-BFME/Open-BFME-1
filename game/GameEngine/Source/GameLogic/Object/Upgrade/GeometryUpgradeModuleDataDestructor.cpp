@@ -1,6 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: clean C++ lift of the ModuleData destructor.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class AttributeModifierAuraUpdateModuleDataMemberD
 {
 public:
@@ -29,6 +31,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void geometryUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void geometryUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void geometryUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 class __declspec(novtable) GeometryUpgradeModuleDataIntermediateBase

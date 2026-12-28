@@ -16,6 +16,13 @@ extern void j_00023015();
 extern void j_0002f5e0();
 extern void j_000178dc();
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?saveOptions@BfmeAptScreenOnlineQuickMatch@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?update@BfmeAptScreenOnlineQuickMatch@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeHandleAI@BfmeOwnAI@@QAEHPAXHEH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva_00558430_constant_one@@YGHIIII@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0055A240@Rva00559840QuickMatch@@QAEXXZ" )() throw( ... );
+
 class BFMERetailAsciiString
 {
 public:
@@ -103,6 +110,13 @@ private:
 	int m_z2C;
 	int m_z30;
 	BfmeAptWindowContext m_context;
+public:
+	BFME_TABLE_BASE
+	virtual void _bfme_AptGameWindowSlot01() = 0;
+	virtual void _bfme_AptGameWindowSlot02() = 0;
+	virtual void _bfme_AptGameWindowSlot03() = 0;
+	virtual void _bfme_AptGameWindowSlot04() = 0;
+	virtual void _bfme_AptGameWindowSlot05() = 0;
 };
 
 class Rva0002E802QuickMatchPreferences
@@ -195,6 +209,12 @@ private:
 	int m_selectedImage;
 	int m_unselectedImage;
 	int m_slot78;
+public:
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot01, _bfme_AptGameWindow, "?saveOptions@BfmeAptScreenOnlineQuickMatch@@QAEXXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot02, _bfme_AptGameWindow, "?update@BfmeAptScreenOnlineQuickMatch@@QAEXXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot03, _bfme_AptGameWindow, "?bfmeHandleAI@BfmeOwnAI@@QAEHPAXHEH@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot04, _bfme_AptGameWindow, "?rva_00558430_constant_one@@YGHIIII@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot05, _bfme_AptGameWindow, "?rva0055A240@Rva00559840QuickMatch@@QAEXXZ" )
 };
 
 #pragma comment(linker, "/alternatename:??0Gen_004b5a50@@QAE@H@Z=?j_0001fdcf@@YAXXZ")

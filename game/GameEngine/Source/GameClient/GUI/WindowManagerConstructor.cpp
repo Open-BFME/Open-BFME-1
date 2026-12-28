@@ -2,6 +2,18 @@
 // stlport
 #include <hash_map>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?init@WindowManager@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?postProcessLoad@SubsystemInterface@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00465B70Empty@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?update@WindowManager@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00067940@SubsystemInterface@@UAE_NH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo991A@BfmeA991@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?gen00466610@Gen00783F60_00466610@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z" )() throw( ... );
+
 // ??0WindowManager@@QAE@XZ
 // The eight members below are STLport hash_map<int, Gen_t_..._p12cd> tables.
 // Each pinned _M_initialize_buckets(100) callee below names one of the seven
@@ -121,6 +133,23 @@ public:
 
 private:
 	unsigned int m_name;
+public:
+	BFME_TABLE_BASE
+	virtual void subsystemInterfaceSlot01() = 0;
+	virtual void subsystemInterfaceSlot02() = 0;
+	virtual void subsystemInterfaceSlot03() = 0;
+	virtual void subsystemInterfaceSlot04() = 0;
+	virtual void subsystemInterfaceSlot05() = 0;
+	virtual void subsystemInterfaceSlot06() = 0;
+	virtual void subsystemInterfaceSlot07() = 0;
+	virtual void subsystemInterfaceSlot08() = 0;
+	virtual void subsystemInterfaceSlot09() = 0;
+	virtual void subsystemInterfaceSlot10() = 0;
+	virtual void subsystemInterfaceSlot11() = 0;
+	virtual void subsystemInterfaceSlot12() = 0;
+	virtual void subsystemInterfaceSlot13() = 0;
+	virtual void subsystemInterfaceSlot14() = 0;
+	virtual void subsystemInterfaceSlot15() = 0;
 };
 
 class BfmeSlotVNH
@@ -169,6 +198,17 @@ public:
 	unsigned int m_at1BC;
 	unsigned int m_at1C0;
 	unsigned char m_at1C4;
+public:
+	BFME_TABLE_SLOT( subsystemInterfaceSlot01, SubsystemInterface, "?init@WindowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot04, SubsystemInterface, "?Rva00465B70Empty@@YAXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot05, SubsystemInterface, "?update@WindowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot07, SubsystemInterface, "?bfmeGo991A@BfmeA991@@QAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot09, SubsystemInterface, "?gen00466610@Gen00783F60_00466610@@QAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot15, SubsystemInterface, "?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z" )
 };
 
 WindowManager::WindowManager()

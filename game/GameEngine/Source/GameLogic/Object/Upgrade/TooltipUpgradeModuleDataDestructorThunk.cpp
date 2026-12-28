@@ -1,6 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // Open-BFME5: clean C++ lift of the ModuleData destructor.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class UpgradeModuleDataSub
 {
 public:
@@ -19,6 +21,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void tooltipUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void tooltipUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void tooltipUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 class __declspec(novtable) TooltipUpgradeModuleDataIntermediateBase

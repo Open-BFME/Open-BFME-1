@@ -10,6 +10,10 @@ class Thing;
 class ModuleData;
 class Object;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw( ... );
+extern "C" void __identifier( "?update@DestroyEnvironmentUpdate@@UAE?AW4UpdateSleepTime@@XZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/GameLogic.h
 class GameLogic
 {
@@ -47,7 +51,10 @@ public:
 class ModuleInterface
 {
 public:
-    virtual void moduleInterfaceAnchor();
+    virtual void moduleInterfaceAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void moduleInterfaceSlot01() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
@@ -71,6 +78,8 @@ private:
     int m_f1c;
 public:
 	BFME_BEHAVIOR_AND_UPDATE_MODULE_PRIMARY_SLOTS( ObjectModule )
+public:
+	BFME_TABLE_SLOT( moduleInterfaceSlot01, ModuleInterface, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 class DestroyEnvironmentUpdate : public UpdateModule
@@ -87,6 +96,8 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva0028CDF0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeSeed@Gen_0028CE90@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@DestroyEnvironmentUpdate@@UBE?AW4NameKeyType@@XZ" )
+public:
+	BFME_TABLE_SLOT( moduleInterfaceAnchor, ModuleInterface, "?update@DestroyEnvironmentUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 // ??0DestroyEnvironmentUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

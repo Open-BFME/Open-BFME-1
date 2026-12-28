@@ -12,6 +12,59 @@ namespace _STL
 template <> vector<ICoord2D>::~vector();
 }
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?IsLoading@Xfer@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?value@Rva009D9BF0True@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?IsCRC@Xfer@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?IsLightCRC@Xfer@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?append@Rva009D9C70@@QAEHPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?closeTag@Gen009D9AD0@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva009D90C0Body@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z" )() throw( ... );
+extern "C" void __identifier( "?XferRawBytes@XferSaveAsText@@QAEPAV1@PBXI@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9360@@QAEPAV1@PBUBfmeByteValue@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D93A0@@QAEPAV1@PBI@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeAttachAlways@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9950@@QAEPAV1@PBUBfmeRGBAColorInt@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9900@@QAEPAV1@PBUBfmeRGBAColorReal@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D98B0@@QAEPAV1@PBUBfmeRGBColor@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9870@@QAEPAV1@PBUBfmeRealRange@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9830@@QAEPAV1@PBUBfmeIRegion2D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D97E0@@QAEPAV1@PBUBfmeRegion2D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D97A0@@QAEPAV1@PBUBfmeICoord2D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9760@@QAEPAV1@PBUBfmeCoord2D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9710@@QAEPAV1@PBUBfmeIRegion3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D96B0@@QAEPAV1@PBUBfmeRegion3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9670@@QAEPAV1@PBUBfmeICoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9620@@QAEPAV1@PBUBfmeCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9A80@@QAEPAV1@PAUBfmeUnicodeString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9A30@@QAEPAV1@PAUBfmeAsciiString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D95E0@@QAEPAV1@PBM@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D94E0@@QAEPAV1@PB_J@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9520@@QAEPAV1@PBI@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D94A0@@QAEPAV1@PBH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D95A0@@QAEPAV1@PBG@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9560@@QAEPAV1@PBF@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9420@@QAEPAV1@PBE@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D93E0@@QAEPAV1@PBC@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9460@@QAEPAV1@PBE@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeEmit@Gen009D9990@@QAEPAV1@PBDPBXI@Z" )() throw( ... );
+extern "C" void __identifier( "?body@Rva009D9100@@QAEXHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?do_date_order@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AW4dateorder@time_base@2@XZ" )() throw( ... );
+extern "C" void __identifier( "?do_get_time@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_date@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_weekday@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_monthname@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_year@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_put@?$time_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@AAVios_base@2@DPBUtm@@DD@Z" )() throw( ... );
+extern "C" void __identifier( "?do_date_order@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AW4dateorder@time_base@2@XZ" )() throw( ... );
+extern "C" void __identifier( "?do_get_time@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_date@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?do_get_year@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeMakeWB@BfmeOwnerWB@@QAEPAXPAX0000000@Z" )() throw( ... );
+
 // The retail byte-vector teardown evaluates the capacity delta before testing
 // the start pointer.  Keep that source-level order explicit; STLport's vector
 // base destructor tests the pointer first and therefore emits a different
@@ -90,6 +143,14 @@ public:
 
 private:
 	BfmeDtorMemberA m_bfmeMember;				// +0x0C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( gen_00837480Slot01, Gen_00837480, "?do_date_order@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AW4dateorder@time_base@2@XZ" )
+	BFME_TABLE_SLOT( gen_00837480Slot02, Gen_00837480, "?do_get_time@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837480Slot03, Gen_00837480, "?do_get_date@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837480Slot04, Gen_00837480, "?do_get_weekday@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837480Slot05, Gen_00837480, "?do_get_monthname@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837480Slot06, Gen_00837480, "?do_get_year@?$time_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
 };
 
 class Gen_008374F0 : public BfmeDtorBase<0>
@@ -99,6 +160,9 @@ public:
 
 private:
 	BfmeDtorMemberA m_bfmeMember;				// +0x0C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( gen_008374F0Slot01, Gen_008374F0, "?do_put@?$time_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MBE?AV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@2@V32@AAVios_base@2@DPBUtm@@DD@Z" )
 };
 
 class Gen_00837560 : public BfmeDtorBase<0>
@@ -108,6 +172,14 @@ public:
 
 private:
 	BfmeDtorMemberA m_bfmeMember;				// +0x0C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( gen_00837560Slot01, Gen_00837560, "?do_date_order@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AW4dateorder@time_base@2@XZ" )
+	BFME_TABLE_SLOT( gen_00837560Slot02, Gen_00837560, "?do_get_time@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837560Slot03, Gen_00837560, "?do_get_date@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837560Slot04, Gen_00837560, "?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837560Slot05, Gen_00837560, "?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
+	BFME_TABLE_SLOT( gen_00837560Slot06, Gen_00837560, "?do_get_year@?$time_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MBE?AV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z" )
 };
 
 class Gen_008375D0 : public BfmeDtorBase<0>
@@ -117,6 +189,9 @@ public:
 
 private:
 	BfmeDtorMemberA m_bfmeMember;				// +0x0C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( gen_008375D0Slot01, Gen_008375D0, "?bfmeMakeWB@BfmeOwnerWB@@QAEPAXPAX0000000@Z" )
 };
 
 class Gen_009D9C00 : public BfmeDtorBase<1>
@@ -128,6 +203,45 @@ public:
 private:
 	BfmeDtorMemberB m_bfmeMember;				// +0x0C
 	unsigned int m_bfmeExtendedState[2];			// +0x10
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( gen_009D9C00Slot01, Gen_009D9C00, "?IsLoading@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot02, Gen_009D9C00, "?value@Rva009D9BF0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot03, Gen_009D9C00, "?IsCRC@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot04, Gen_009D9C00, "?IsLightCRC@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot05, Gen_009D9C00, "?append@Rva009D9C70@@QAEHPBD@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot06, Gen_009D9C00, "?closeTag@Gen009D9AD0@@UAEXXZ" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot07, Gen_009D9C00, "?body@Rva009D90C0Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot08, Gen_009D9C00, "?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot09, Gen_009D9C00, "?XferRawBytes@XferSaveAsText@@QAEPAV1@PBXI@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot10, Gen_009D9C00, "?bfmeEmit@Gen009D9360@@QAEPAV1@PBUBfmeByteValue@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot11, Gen_009D9C00, "?bfmeEmit@Gen009D93A0@@QAEPAV1@PBI@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot12, Gen_009D9C00, "?bfmeAttachAlways@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot13, Gen_009D9C00, "?bfmeEmit@Gen009D9950@@QAEPAV1@PBUBfmeRGBAColorInt@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot14, Gen_009D9C00, "?bfmeEmit@Gen009D9900@@QAEPAV1@PBUBfmeRGBAColorReal@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot15, Gen_009D9C00, "?bfmeEmit@Gen009D98B0@@QAEPAV1@PBUBfmeRGBColor@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot16, Gen_009D9C00, "?bfmeEmit@Gen009D9870@@QAEPAV1@PBUBfmeRealRange@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot17, Gen_009D9C00, "?bfmeEmit@Gen009D9830@@QAEPAV1@PBUBfmeIRegion2D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot18, Gen_009D9C00, "?bfmeEmit@Gen009D97E0@@QAEPAV1@PBUBfmeRegion2D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot19, Gen_009D9C00, "?bfmeEmit@Gen009D97A0@@QAEPAV1@PBUBfmeICoord2D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot20, Gen_009D9C00, "?bfmeEmit@Gen009D9760@@QAEPAV1@PBUBfmeCoord2D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot21, Gen_009D9C00, "?bfmeEmit@Gen009D9710@@QAEPAV1@PBUBfmeIRegion3D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot22, Gen_009D9C00, "?bfmeEmit@Gen009D96B0@@QAEPAV1@PBUBfmeRegion3D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot23, Gen_009D9C00, "?bfmeEmit@Gen009D9670@@QAEPAV1@PBUBfmeICoord3D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot24, Gen_009D9C00, "?bfmeEmit@Gen009D9620@@QAEPAV1@PBUBfmeCoord3D@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot25, Gen_009D9C00, "?bfmeEmit@Gen009D9A80@@QAEPAV1@PAUBfmeUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot26, Gen_009D9C00, "?bfmeEmit@Gen009D9A30@@QAEPAV1@PAUBfmeAsciiString@@@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot27, Gen_009D9C00, "?bfmeEmit@Gen009D95E0@@QAEPAV1@PBM@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot28, Gen_009D9C00, "?bfmeEmit@Gen009D94E0@@QAEPAV1@PB_J@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot29, Gen_009D9C00, "?bfmeEmit@Gen009D9520@@QAEPAV1@PBI@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot30, Gen_009D9C00, "?bfmeEmit@Gen009D94A0@@QAEPAV1@PBH@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot31, Gen_009D9C00, "?bfmeEmit@Gen009D95A0@@QAEPAV1@PBG@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot32, Gen_009D9C00, "?bfmeEmit@Gen009D9560@@QAEPAV1@PBF@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot33, Gen_009D9C00, "?bfmeEmit@Gen009D9420@@QAEPAV1@PBE@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot34, Gen_009D9C00, "?bfmeEmit@Gen009D93E0@@QAEPAV1@PBC@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot35, Gen_009D9C00, "?bfmeEmit@Gen009D9460@@QAEPAV1@PBE@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot36, Gen_009D9C00, "?bfmeEmit@Gen009D9990@@QAEPAV1@PBDPBXI@Z" )
+	BFME_TABLE_SLOT( gen_009D9C00Slot37, Gen_009D9C00, "?body@Rva009D9100@@QAEXHHH@Z" )
 };
 
 BfmeDtorMemberA::~BfmeDtorMemberA(void)

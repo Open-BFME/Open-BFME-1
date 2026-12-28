@@ -19,6 +19,28 @@ extern "C" void __identifier("?xfer@DockUpdate@@MAEXPAVXfer@@@Z")() throw(...);
 class Thing;
 class ModuleData;
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?isClearToApproach@DockUpdate@@UBE_NPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?reserveApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )() throw( ... );
+extern "C" void __identifier( "?advanceApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )() throw( ... );
+extern "C" void __identifier( "?isClearToEnter@DockUpdate@@UBE_NPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?isClearToAdvance@DockUpdate@@UBE_NPBVObject@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?getEnterPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getDockPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getExitPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onApproachReached@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onEnterReached@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onDockReached@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onExitReached@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?action@SupplyCenterDockUpdate@@QAE_NPAVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?cancelDock@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_002cce80@@QAEDXZ" )() throw( ... );
+extern "C" void __identifier( "?setDockOpen@DockUpdate@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" )() throw( ... );
+extern "C" void __identifier( "?setDockCrippled@DockUpdate@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?isAllowPassthroughType@DockUpdate@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_002ccea0@@QAE_NXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
@@ -56,6 +78,27 @@ class SupplyCenterDockUpdateIface3
 {
 public:
 	virtual void supplyCenterDockUpdateIface3Anchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void supplyCenterDockUpdateIface3Slot01() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot02() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot03() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot04() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot05() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot06() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot07() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot08() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot09() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot10() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot11() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot12() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot13() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot14() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot15() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot16() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot17() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot18() = 0;
+	virtual void supplyCenterDockUpdateIface3Slot19() = 0;
 };
 
 // The base call leaves through ILT 0x00048EA5, whose jmp target is
@@ -96,6 +139,27 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva002CF1A0Caller@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getClassMemoryPool@SupplyCenterDockUpdate@@CAPAVMemoryPool@@XZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?apply@Rva002CF610@@QAEHXZ" )
+public:
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Anchor, SupplyCenterDockUpdateIface3, "?isClearToApproach@DockUpdate@@UBE_NPBVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot01, SupplyCenterDockUpdateIface3, "?reserveApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot02, SupplyCenterDockUpdateIface3, "?advanceApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot03, SupplyCenterDockUpdateIface3, "?isClearToEnter@DockUpdate@@UBE_NPBVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot04, SupplyCenterDockUpdateIface3, "?isClearToAdvance@DockUpdate@@UBE_NPBVObject@@H@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot05, SupplyCenterDockUpdateIface3, "?getEnterPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot06, SupplyCenterDockUpdateIface3, "?getDockPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot07, SupplyCenterDockUpdateIface3, "?getExitPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot08, SupplyCenterDockUpdateIface3, "?onApproachReached@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot09, SupplyCenterDockUpdateIface3, "?onEnterReached@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot10, SupplyCenterDockUpdateIface3, "?onDockReached@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot11, SupplyCenterDockUpdateIface3, "?onExitReached@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot12, SupplyCenterDockUpdateIface3, "?action@SupplyCenterDockUpdate@@QAE_NPAVObject@@0@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot13, SupplyCenterDockUpdateIface3, "?cancelDock@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot14, SupplyCenterDockUpdateIface3, "?m@Gen_002cce80@@QAEDXZ" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot15, SupplyCenterDockUpdateIface3, "?setDockOpen@DockUpdate@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot16, SupplyCenterDockUpdateIface3, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot17, SupplyCenterDockUpdateIface3, "?setDockCrippled@DockUpdate@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot18, SupplyCenterDockUpdateIface3, "?isAllowPassthroughType@DockUpdate@@UAE_NXZ" )
+	BFME_TABLE_SLOT( supplyCenterDockUpdateIface3Slot19, SupplyCenterDockUpdateIface3, "?m@Gen_002ccea0@@QAE_NXZ" )
 };
 
 // ??0SupplyCenterDockUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -12,15 +12,46 @@
 class Thing;
 class ModuleData;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?run@U4Proxy00606E20@@QBE_NPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?run@U4Proxy00607070@@QBEPBUU4MapVal@@ABUU4MapKey@@@Z" )() throw( ... );
+extern "C" void __identifier( "?run@U4Proxy00606E40@@QBE_NPAH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GModelConditionSoundSelectorClientBehavior@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva006069D0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva00124AE0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva006069A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getModuleNameKey@ModelConditionSoundSelectorClientBehavior@@UBE?AW4NameKeyType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113b40@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113B50Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00113B60@W3DLightDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?b_00113b70@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00121CD0Ret12@@YGXPAX00@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00121CE0Zero@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class Module
 {
 public:
-	virtual void unknownVirtual(void);
+	virtual void unknownVirtual() = 0;
 
 private:
 	int m_04;
 	int m_08;
+public:
+	BFME_TABLE_BASE
+	virtual void moduleSlot01() = 0;
+	virtual void moduleSlot02() = 0;
+	virtual void moduleSlot03() = 0;
+	virtual void moduleSlot04() = 0;
+	virtual void moduleSlot05() = 0;
+	virtual void moduleSlot06() = 0;
+	virtual void moduleSlot07() = 0;
+	virtual void moduleSlot08() = 0;
+	virtual void moduleSlot09() = 0;
+	virtual void moduleSlot10() = 0;
+	virtual void moduleSlot11() = 0;
+	virtual void moduleSlot12() = 0;
 };
 
 // The constructor actually called is ClientUpdateModule's, which is pinned at
@@ -37,7 +68,11 @@ public:
 class SoundSelectorInterface
 {
 public:
-	virtual void unknownInterfaceVirtual(void);
+	virtual void unknownInterfaceVirtual() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void soundSelectorInterfaceSlot01() = 0;
+	virtual void soundSelectorInterfaceSlot02() = 0;
 };
 
 class ModelConditionSoundSelectorClientBehavior : public ClientUpdateModule, public SoundSelectorInterface
@@ -47,6 +82,24 @@ public:
 		: ClientUpdateModule(thing, moduleData) {}
 
 	static Module *friend_newModuleInstance(Thing *thing, const ModuleData *moduleData);
+public:
+	BFME_TABLE_SLOT( unknownVirtual, Module, "??_GModelConditionSoundSelectorClientBehavior@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleSlot01, Module, "?Rva006069D0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, Module, "?name@Rva00124AE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( moduleSlot03, Module, "?invoke@Rva006069A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( moduleSlot04, Module, "?getModuleNameKey@ModelConditionSoundSelectorClientBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot05, Module, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot06, Module, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot07, Module, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleSlot08, Module, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleSlot09, Module, "?Rva00121CD0Ret12@@YGXPAX00@Z" )
+	BFME_TABLE_SLOT( moduleSlot10, Module, "?Rva00121CE0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleSlot11, Module, "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( moduleSlot12, Module, "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )
+public:
+	BFME_TABLE_SLOT( unknownInterfaceVirtual, SoundSelectorInterface, "?run@U4Proxy00606E20@@QBE_NPAX@Z" )
+	BFME_TABLE_SLOT( soundSelectorInterfaceSlot01, SoundSelectorInterface, "?run@U4Proxy00607070@@QBEPBUU4MapVal@@ABUU4MapKey@@@Z" )
+	BFME_TABLE_SLOT( soundSelectorInterfaceSlot02, SoundSelectorInterface, "?run@U4Proxy00606E40@@QBE_NPAH@Z" )
 };
 
 // ?friend_newModuleInstance@ModelConditionSoundSelectorClientBehavior@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z

@@ -5,10 +5,20 @@
 // whose slot zero routes through ILT 0x000123FF to this wrapper. The complete
 // destructor is reached through ILT 0x0002A19E.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TunnelTracker@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva000F8A30Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TunnelTracker@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 class TunnelTracker
 {
 public:
 	virtual ~TunnelTracker();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tunnelTrackerSlot01, TunnelTracker, "?loadPostProcess@TunnelTracker@@MAEXXZ" )
+	BFME_TABLE_SLOT( tunnelTrackerSlot02, TunnelTracker, "?name@Rva000F8A30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tunnelTrackerSlot03, TunnelTracker, "?xfer@TunnelTracker@@MAEXPAVXfer@@@Z" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

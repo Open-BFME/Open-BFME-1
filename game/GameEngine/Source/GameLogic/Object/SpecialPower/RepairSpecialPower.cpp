@@ -15,6 +15,33 @@ extern "C" void __identifier("?name@Rva00269060Named@@QBEPBDXZ")() throw(...);
 class Thing;
 class ModuleData;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?eq@Rva002687D0@@QBE_NH@Z" )() throw( ... );
+extern "C" void __identifier( "?isReady@Rva00269340Owner@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?getPercentReady@SpecialPowerModule@@UBEMXZ" )() throw( ... );
+extern "C" void __identifier( "?isPositive@Rva002582B@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?getReadyFrame@Rva00268E90Owner@@UBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?getPowerName@SpecialPowerModule@@UBE?AVAsciiString@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getSpecialPowerTemplate@SpecialPowerModule@@UBEPBVSpecialPowerTemplate@@XZ" )() throw( ... );
+extern "C" void __identifier( "?getRequiredScience@SpecialPowerModule@@UBE?AW4ScienceType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?pauseCountdown@SpecialPowerModule@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?doSpecialPower@RepairSpecialPower@@UAEXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doSpecialPowerAtObject@RepairSpecialPower@@UAEXPAVObject@@I@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00264860NoOp@@QAEXPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?doSpecialPowerAtMultipleLocations@SpecialPowerModule@@UAEXPBVCoord3D@@HI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0026A190@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?startPowerRecharge@SpecialPowerModule@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00268780BackOffset@@QBEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00268790BackOffset@@QBEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva002687A0BackOffset@@QBEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva002687B0BackOffset@@QBEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva002582E0ByteClear@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeAskLF@BfmeThingLF@@QAEEPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva00267FE0ByteClear@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva002582D0Dword@@QBEIXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
@@ -40,7 +67,33 @@ typedef SpecialPowerModuleInterface BehaviorModuleInterface;
 class ModuleInterface
 {
 public:
-	virtual void moduleInterfaceAnchor();
+	virtual void moduleInterfaceAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void moduleInterfaceSlot01() = 0;
+	virtual void moduleInterfaceSlot02() = 0;
+	virtual void moduleInterfaceSlot03() = 0;
+	virtual void moduleInterfaceSlot04() = 0;
+	virtual void moduleInterfaceSlot05() = 0;
+	virtual void moduleInterfaceSlot06() = 0;
+	virtual void moduleInterfaceSlot07() = 0;
+	virtual void moduleInterfaceSlot08() = 0;
+	virtual void moduleInterfaceSlot09() = 0;
+	virtual void moduleInterfaceSlot10() = 0;
+	virtual void moduleInterfaceSlot11() = 0;
+	virtual void moduleInterfaceSlot12() = 0;
+	virtual void moduleInterfaceSlot13() = 0;
+	virtual void moduleInterfaceSlot14() = 0;
+	virtual void moduleInterfaceSlot15() = 0;
+	virtual void moduleInterfaceSlot16() = 0;
+	virtual void moduleInterfaceSlot17() = 0;
+	virtual void moduleInterfaceSlot18() = 0;
+	virtual void moduleInterfaceSlot19() = 0;
+	virtual void moduleInterfaceSlot20() = 0;
+	virtual void moduleInterfaceSlot21() = 0;
+	virtual void moduleInterfaceSlot22() = 0;
+	virtual void moduleInterfaceSlot23() = 0;
+	virtual void moduleInterfaceSlot24() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialPowerModule.h
@@ -93,6 +146,32 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva00264830Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva00264950Caller@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getModuleNameKey@RepairSpecialPower@@UBE?AW4NameKeyType@@XZ" )
+public:
+	BFME_TABLE_SLOT( moduleInterfaceAnchor, ModuleInterface, "?eq@Rva002687D0@@QBE_NH@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot01, ModuleInterface, "?isReady@Rva00269340Owner@@UBE_NXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot02, ModuleInterface, "?getPercentReady@SpecialPowerModule@@UBEMXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot03, ModuleInterface, "?isPositive@Rva002582B@@QBE_NXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot04, ModuleInterface, "?getReadyFrame@Rva00268E90Owner@@UBEIXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot05, ModuleInterface, "?getPowerName@SpecialPowerModule@@UBE?AVAsciiString@@XZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot06, ModuleInterface, "?getSpecialPowerTemplate@SpecialPowerModule@@UBEPBVSpecialPowerTemplate@@XZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot07, ModuleInterface, "?getRequiredScience@SpecialPowerModule@@UBE?AW4ScienceType@@XZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot08, ModuleInterface, "?onSpecialPowerCreation@SpecialPowerModule@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot09, ModuleInterface, "?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot10, ModuleInterface, "?pauseCountdown@SpecialPowerModule@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot11, ModuleInterface, "?doSpecialPower@RepairSpecialPower@@UAEXI@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot12, ModuleInterface, "?doSpecialPowerAtObject@RepairSpecialPower@@UAEXPAVObject@@I@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot13, ModuleInterface, "?invoke@Rva00264860NoOp@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot14, ModuleInterface, "?doSpecialPowerAtMultipleLocations@SpecialPowerModule@@UAEXPBVCoord3D@@HI@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot15, ModuleInterface, "?invoke@Rva0026A190@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot16, ModuleInterface, "?startPowerRecharge@SpecialPowerModule@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot17, ModuleInterface, "?get@Rva00268780BackOffset@@QBEPADXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot18, ModuleInterface, "?get@Rva00268790BackOffset@@QBEPADXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot19, ModuleInterface, "?get@Rva002687A0BackOffset@@QBEPADXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot20, ModuleInterface, "?get@Rva002687B0BackOffset@@QBEPADXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot21, ModuleInterface, "?clear@Rva002582E0ByteClear@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot22, ModuleInterface, "?bfmeAskLF@BfmeThingLF@@QAEEPAX@Z" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot23, ModuleInterface, "?clear@Rva00267FE0ByteClear@@QAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot24, ModuleInterface, "?get@Rva002582D0Dword@@QBEIXZ" )
 };
 
 RepairSpecialPower::RepairSpecialPower( Thing *thing, const ModuleData *moduleData )

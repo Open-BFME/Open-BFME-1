@@ -4,6 +4,8 @@
 // runs the inlined base dtor (base vtable store) on the normal and unwind
 // paths. The derived class emits no vtable store of its own.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class PropagandaTowerBehaviorMember
 {
 public:
@@ -17,6 +19,11 @@ public:
 
 private:
     unsigned char m_pad[0x14];
+public:
+	BFME_TABLE_BASE
+	virtual void propagandaTowerBehaviorBaseSlot01() = 0;
+	virtual void propagandaTowerBehaviorBaseSlot02() = 0;
+	virtual void propagandaTowerBehaviorBaseSlot03() = 0;
 };
 
 class __declspec(novtable) PropagandaTowerBehavior : public PropagandaTowerBehaviorBase

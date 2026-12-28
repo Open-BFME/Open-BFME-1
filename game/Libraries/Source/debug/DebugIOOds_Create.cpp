@@ -9,6 +9,14 @@
 
 extern void *DebugAllocMemory(unsigned size);
 
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?value@Rva0088F920False@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Init@CComModule@@QAEJPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?Write@DebugIOOds@@UAEXW4StringType@DebugIOInterface@@PBD1@Z" )() throw( ... );
+extern "C" void __identifier( "?EmergencyFlush@DebugIOOds@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Execute@DebugIOOds@@UAEXAAVDebug@@PBD_NIPBQBD@Z" )() throw( ... );
+extern "C" void __identifier( "?Delete@DebugIOOds@@UAEXXZ" )() throw( ... );
+
 class DebugIOInterface
 {
 protected:
@@ -16,6 +24,14 @@ protected:
 
 public:
     DebugIOInterface(void) {}
+public:
+	BFME_TABLE_BASE
+	virtual void debugIOInterfaceSlot01() = 0;
+	BFME_TABLE_SLOT( debugIOInterfaceSlot02, DebugIOInterface, "?value@Rva0088F920False@@QBE_NXZ" )
+	virtual void debugIOInterfaceSlot03() = 0;
+	virtual void debugIOInterfaceSlot04() = 0;
+	virtual void debugIOInterfaceSlot05() = 0;
+	virtual void debugIOInterfaceSlot06() = 0;
 };
 
 class DebugIOOds : public DebugIOInterface
@@ -23,6 +39,12 @@ class DebugIOOds : public DebugIOInterface
 public:
     DebugIOOds(void) {}
     static DebugIOInterface *Create(void);
+public:
+	BFME_TABLE_SLOT( debugIOInterfaceSlot01, DebugIOInterface, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( debugIOInterfaceSlot03, DebugIOInterface, "?Write@DebugIOOds@@UAEXW4StringType@DebugIOInterface@@PBD1@Z" )
+	BFME_TABLE_SLOT( debugIOInterfaceSlot04, DebugIOInterface, "?EmergencyFlush@DebugIOOds@@UAEXXZ" )
+	BFME_TABLE_SLOT( debugIOInterfaceSlot05, DebugIOInterface, "?Execute@DebugIOOds@@UAEXAAVDebug@@PBD_NIPBQBD@Z" )
+	BFME_TABLE_SLOT( debugIOInterfaceSlot06, DebugIOInterface, "?Delete@DebugIOOds@@UAEXXZ" )
 };
 
 // ?Create@DebugIOOds@@SAPAVDebugIOInterface@@XZ

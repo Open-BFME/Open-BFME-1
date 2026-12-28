@@ -49,6 +49,11 @@ enum { MAX_UNIT_TYPES = 7 };
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 // StringBase<char>'s buffer header: refcount, length, capacity, data.
 struct BfmeAsciiHeader
 {
@@ -358,6 +363,11 @@ public:
 	Bool m_stopQueueing;						// +0x29
 	Bool m_reinforcement;						// +0x2A
 	Int m_reinforcementID;						// +0x2C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h

@@ -36,6 +36,13 @@ private:
 	StringInlineData<T> *m_data;
 };
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_00428700@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?body@Rva004286E0Body@@QAEXHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva004286F0Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeReportCG@BfmeOwnCG@@QAEXPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString : private StringBase<char>
 {
@@ -75,10 +82,16 @@ class FXNugget
 {
 public:
 	FXNugget();
-	virtual void v0();
+	virtual void v0() = 0;
 
 	int m_nuggetType;
 	char m_unreconstructed_08[0xb4 - 8];
+public:
+	BFME_TABLE_BASE
+	virtual void fXNuggetSlot01() = 0;
+	virtual void fXNuggetSlot02() = 0;
+	virtual void fXNuggetSlot03() = 0;
+	virtual void fXNuggetSlot04() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/FXList.h
@@ -113,6 +126,12 @@ private:
 	int m_fxTrigger;
 	unsigned char m_unreconstructed_c0[0xc];
 	char m_boneName[0x40];
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GGen_dtor_00428700@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?body@Rva004286E0Body@@QAEXHHHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?method@Rva004286F0Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?bfmeReportCG@BfmeOwnCG@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 // ?parse@ParticleSysBoneFXNugget@@SAXPAVINI@@PAX1PBX@Z

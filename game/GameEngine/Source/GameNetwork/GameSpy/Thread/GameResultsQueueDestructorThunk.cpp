@@ -6,11 +6,39 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?startThread@GameSpyBuddyMessageQueue@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?shutdown@Rva0063B750@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?isThreadRunning@GameSpyBuddyMessageQueue@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0063A850@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0063A870@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?addRequest@GameSpyBuddyMessageQueue@@UAEXABVBuddyRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getRequest@GameSpyBuddyMessageQueue@@UAE_NAAVBuddyRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?addResponse@GameSpyBuddyMessageQueue@@UAEXABVBuddyResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getResponse@GameSpyBuddyMessageQueue@@UAE_NAAVBuddyResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0063A8A0@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0063B040@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0063B060@@QBEPBDXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameSpy/BuddyThread.h
 class GameSpyBuddyMessageQueueInterface
 {
 public:
 	virtual ~GameSpyBuddyMessageQueueInterface() {}
+public:
+	BFME_TABLE_BASE
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot01() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot02() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot03() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot04() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot05() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot06() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot07() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot08() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot09() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot10() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot11() = 0;
+	virtual void gameSpyBuddyMessageQueueInterfaceSlot12() = 0;
 };
 
 class GameResultsMutex { public: ~GameResultsMutex(); private: void *m_data[2]; };
@@ -55,6 +83,19 @@ private:
 	GameResultsThread *m_worker;
 	GameResultsCounter m_counters;
 	GameResultsThreadAuxHolder m_aux;
+public:
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot01, GameSpyBuddyMessageQueueInterface, "?startThread@GameSpyBuddyMessageQueue@@UAEXXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot02, GameSpyBuddyMessageQueueInterface, "?shutdown@Rva0063B750@@QAEXXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot03, GameSpyBuddyMessageQueueInterface, "?isThreadRunning@GameSpyBuddyMessageQueue@@UAE_NXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot04, GameSpyBuddyMessageQueueInterface, "?get@Rva0063A850@@QAE_NXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot05, GameSpyBuddyMessageQueueInterface, "?get@Rva0063A870@@QAE_NXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot06, GameSpyBuddyMessageQueueInterface, "?addRequest@GameSpyBuddyMessageQueue@@UAEXABVBuddyRequest@@@Z" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot07, GameSpyBuddyMessageQueueInterface, "?getRequest@GameSpyBuddyMessageQueue@@UAE_NAAVBuddyRequest@@@Z" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot08, GameSpyBuddyMessageQueueInterface, "?addResponse@GameSpyBuddyMessageQueue@@UAEXABVBuddyResponse@@@Z" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot09, GameSpyBuddyMessageQueueInterface, "?getResponse@GameSpyBuddyMessageQueue@@UAE_NAAVBuddyResponse@@@Z" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot10, GameSpyBuddyMessageQueueInterface, "?get@Rva0063A8A0@@QAEHXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot11, GameSpyBuddyMessageQueueInterface, "?get@Rva0063B040@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( gameSpyBuddyMessageQueueInterfaceSlot12, GameSpyBuddyMessageQueueInterface, "?get@Rva0063B060@@QBEPBDXZ" )
 };
 
 GameSpyBuddyMessageQueue::~GameSpyBuddyMessageQueue()

@@ -5,6 +5,9 @@
 // complete destructor at 0x0028CFB0, factories, module name, and update method
 // establish the class. The destructor ILT is 0x00007257.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw( ... );
+
 class DestroyEnvironmentUpdate
 {
 protected:
@@ -15,6 +18,9 @@ private:
 	// MSVC emit the scalar-deleting destructor. A friend declaration changes
 	// no code; ilt_repair.py moves the declaration to protected: itself.
 	friend void forceDestroyEnvironmentUpdateDeletingDestructor();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( destroyEnvironmentUpdateSlot01, DestroyEnvironmentUpdate, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 void forceDestroyEnvironmentUpdateDeletingDestructor()

@@ -5,10 +5,20 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@ResourceGatheringManager@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva000E6130Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_000E6910@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+
 class ResourceGatheringManagerBase
 {
 public:
 	virtual ~ResourceGatheringManagerBase() {}
+public:
+	BFME_TABLE_BASE
+	virtual void resourceGatheringManagerBaseSlot01() = 0;
+	virtual void resourceGatheringManagerBaseSlot02() = 0;
+	virtual void resourceGatheringManagerBaseSlot03() = 0;
 };
 
 // Retail's table 0x00C84C40 holds this destructor's scalar wrapper and then
@@ -24,6 +34,10 @@ public:
 private:
 	_STL::list<int> m_supplyWarehouses;
 	_STL::list<int> m_supplyCenters;
+public:
+	BFME_TABLE_SLOT( resourceGatheringManagerBaseSlot01, ResourceGatheringManagerBase, "?loadPostProcess@ResourceGatheringManager@@MAEXXZ" )
+	BFME_TABLE_SLOT( resourceGatheringManagerBaseSlot02, ResourceGatheringManagerBase, "?name@Rva000E6130Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( resourceGatheringManagerBaseSlot03, ResourceGatheringManagerBase, "?bfmeSeed@Gen_000E6910@@QAEXPAVBfmeSeedTarget@@@Z" )
 };
 
 // ??1ResourceGatheringManager@@UAE@XZ

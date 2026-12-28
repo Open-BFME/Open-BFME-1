@@ -4,6 +4,34 @@
 // Pin: ?m@Gen_00800340@@QAEPAXXZ -> 0x00800340 (this-zero3), defined in
 // game/gen_small/fun_005.cpp; declared here without a body.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_00802020@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801220DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801230Owner@@QBE?AVGetterWord@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801240DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801250DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801260DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801270DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801280DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801290DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012A0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012B0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012C0ByteField@@QBEEXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012D0ByteField@@QBEEXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012E0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008012F0Owner@@QBE_JXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801300DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1028H@BfmeH1028@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00801330DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?lookup2A8@Rva00801340Owner@@QAEPAXPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeLookupZL@BfmeHostZL@@QAEPAXPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva00801830Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoTFC@BfmeThingTFC@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008013E0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?at@T2OwnerA@@QAEPAUT2ElemA@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?find@T2OwnerA@@QAEPAUT2ElemA@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?assertFailed@Rva008013F0Browser@@QAEXH@Z" )() throw( ... );
+
 struct V2ZeroInt
 {
 	__forceinline V2ZeroInt() : m_value(0) {}
@@ -24,7 +52,7 @@ class Rva00801FB0Elem
 {
 public:
 	__declspec(noinline) Rva00801FB0Elem();
-	virtual void slot() = 0; // slot not modelled; pure so the COMDAT vftable links
+	 // slot not modelled; pure so the COMDAT vftable links
 
 	int m_04;
 	V2ZeroInt m_08;
@@ -55,6 +83,34 @@ public:
 	int m_74;
 	int m_78;
 	int m_7C;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot, Rva00801FB0Elem, "??_GGen_dtor_00802020@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot01, Rva00801FB0Elem, "?get@Rva00801220DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot02, Rva00801FB0Elem, "?get@Rva00801230Owner@@QBE?AVGetterWord@@XZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot03, Rva00801FB0Elem, "?get@Rva00801240DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot04, Rva00801FB0Elem, "?get@Rva00801250DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot05, Rva00801FB0Elem, "?get@Rva00801260DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot06, Rva00801FB0Elem, "?get@Rva00801270DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot07, Rva00801FB0Elem, "?get@Rva00801280DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot08, Rva00801FB0Elem, "?get@Rva00801290DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot09, Rva00801FB0Elem, "?get@Rva008012A0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot10, Rva00801FB0Elem, "?get@Rva008012B0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot11, Rva00801FB0Elem, "?get@Rva008012C0ByteField@@QBEEXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot12, Rva00801FB0Elem, "?get@Rva008012D0ByteField@@QBEEXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot13, Rva00801FB0Elem, "?get@Rva008012E0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot14, Rva00801FB0Elem, "?get@Rva008012F0Owner@@QBE_JXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot15, Rva00801FB0Elem, "?get@Rva00801300DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot16, Rva00801FB0Elem, "?bfmeGo1028H@BfmeH1028@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot17, Rva00801FB0Elem, "?get@Rva00801330DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot18, Rva00801FB0Elem, "?lookup2A8@Rva00801340Owner@@QAEPAXPBD@Z" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot19, Rva00801FB0Elem, "?bfmeLookupZL@BfmeHostZL@@QAEPAXPBD@Z" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot20, Rva00801FB0Elem, "?clear@Rva00801830Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot21, Rva00801FB0Elem, "?bfmeGoTFC@BfmeThingTFC@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot22, Rva00801FB0Elem, "?get@Rva008013E0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot23, Rva00801FB0Elem, "?at@T2OwnerA@@QAEPAUT2ElemA@@H@Z" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot24, Rva00801FB0Elem, "?find@T2OwnerA@@QAEPAUT2ElemA@@H@Z" )
+	BFME_TABLE_SLOT( rva00801FB0ElemSlot25, Rva00801FB0Elem, "?assertFailed@Rva008013F0Browser@@QAEXH@Z" )
 };
 
 Rva00801FB0Elem::Rva00801FB0Elem()

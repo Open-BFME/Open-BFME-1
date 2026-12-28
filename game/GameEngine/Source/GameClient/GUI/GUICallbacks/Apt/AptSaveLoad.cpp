@@ -14,6 +14,21 @@
 #define TRUE true
 #define FALSE false
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeHandleAG@BfmeOwnAG@@QAEHHEH@Z" )() throw( ... );
+extern "C" void __identifier( "?checkMsg@Rva56E070StateOwner@@QAEHHPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva0056FD90@Rva56E070StateOwner@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477D80@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0056fd20@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?has@Rva004653C0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00465400@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00465410NoOp@@YAXXZ" )() throw( ... );
+
 // BFME SaveGameInfo (GameStateSaveGameInfoDtor.cpp): saveFileType at +0x28.
 class SaveGameInfo
 {
@@ -195,6 +210,21 @@ public:
 
 private:
 	BfmeAptScreenBaseLayout<> m_primaryStorage;
+public:
+	BFME_TABLE_BASE
+	virtual void _bfme_AptGameWindowSlot01() = 0;
+	virtual void _bfme_AptGameWindowSlot02() = 0;
+	virtual void _bfme_AptGameWindowSlot03() = 0;
+	virtual void _bfme_AptGameWindowSlot04() = 0;
+	virtual void _bfme_AptGameWindowSlot05() = 0;
+	virtual void _bfme_AptGameWindowSlot06() = 0;
+	virtual void _bfme_AptGameWindowSlot07() = 0;
+	virtual void _bfme_AptGameWindowSlot08() = 0;
+	virtual void _bfme_AptGameWindowSlot09() = 0;
+	virtual void _bfme_AptGameWindowSlot10() = 0;
+	virtual void _bfme_AptGameWindowSlot11() = 0;
+	virtual void _bfme_AptGameWindowSlot12() = 0;
+	virtual void _bfme_AptGameWindowSlot13() = 0;
 };
 
 class BfmeAptScreenSaveLoadSecondary
@@ -220,6 +250,20 @@ private:
 	char m_unmodelled279[ 0x280 - 0x279 ];
 	Bool m_flag280;
 	_STL::list<AvailableGameInfo> m_games284;
+public:
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot01, _bfme_AptGameWindow, "?bfmeHandleAG@BfmeOwnAG@@QAEHHEH@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot02, _bfme_AptGameWindow, "?checkMsg@Rva56E070StateOwner@@QAEHHPAX0@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot03, _bfme_AptGameWindow, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot04, _bfme_AptGameWindow, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot05, _bfme_AptGameWindow, "?rva0056FD90@Rva56E070StateOwner@@QAEHXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot06, _bfme_AptGameWindow, "?is@Rva00477D80@@QBE_NXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot07, _bfme_AptGameWindow, "?m@Gen_0056fd20@@QAEIXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot08, _bfme_AptGameWindow, "?is@Rva00477DD0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot09, _bfme_AptGameWindow, "?has@Rva004653C0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot10, _bfme_AptGameWindow, "?m@Gen_004653e0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot11, _bfme_AptGameWindow, "?Rva004653F0True@@YA_NXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot12, _bfme_AptGameWindow, "?Rva00465400@@YAXXZ" )
+	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot13, _bfme_AptGameWindow, "?Rva00465410NoOp@@YAXXZ" )
 };
 
 // ??1BfmeAptScreenSaveLoad@@UAE@XZ

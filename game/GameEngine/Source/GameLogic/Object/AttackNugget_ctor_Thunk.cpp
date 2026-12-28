@@ -23,6 +23,12 @@
 
 #include "../../../Include/Common/Enums/WeaponSlotType.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeGoCV@BfmeThingCV@@QAEXHHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva001D63B0@@QBEXPBVObject@@0I@Z" )() throw( ... );
+extern "C" void __identifier( "?create@AttackNugget@@UBEPAVObject@@PBV2@PBUCoord3D@@1M@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva001D6D40@@YGXPAX0@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/RadiusDecal.h
 class RadiusDecalTemplate
 {
@@ -60,6 +66,12 @@ private:
 	Real				m_deliveryDecalRadius;				///< +0x34
 	Int					m_numberOfShots;					///< +0x38
 	WeaponSlotType		m_weaponSlot;						///< +0x3C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( attackNuggetSlot01, AttackNugget, "?bfmeGoCV@BfmeThingCV@@QAEXHHHHH@Z" )
+	BFME_TABLE_SLOT( attackNuggetSlot02, AttackNugget, "?method@Rva001D63B0@@QBEXPBVObject@@0I@Z" )
+	BFME_TABLE_SLOT( attackNuggetSlot03, AttackNugget, "?create@AttackNugget@@UBEPAVObject@@PBV2@PBUCoord3D@@1M@Z" )
+	BFME_TABLE_SLOT( attackNuggetSlot04, AttackNugget, "?Rva001D6D40@@YGXPAX0@Z" )
 };
 
 // ??0AttackNugget@@QAE@XZ

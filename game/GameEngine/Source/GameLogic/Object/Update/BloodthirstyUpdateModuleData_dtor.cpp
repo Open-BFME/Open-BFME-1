@@ -9,6 +9,8 @@
 // (ILT 0x00026F35, see Audio/AudioEventRTSCopyAndLifetime.cpp) plus a small non-trivial
 // AttributeHandleStandIn (matched at 0x0039D550; ILT 0x0001A401 routes there).
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class BaseUpgradeModuleDataPrimaryBase
 {
 public:
@@ -16,6 +18,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 class AttributeHandleStandIn

@@ -1,3 +1,7 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GRva008BED90SizedDeleting@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
+
 class Gen_008BE660
 {
 public:
@@ -33,6 +37,10 @@ protected:
 	int m_bfme10;
 	unsigned char m_bfme14;
 	char m_padding15[3];
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeBase1283Slot01() = 0;
+	virtual void bfmeBase1283Slot02() = 0;
 };
 
 class BfmeDerived1283 : public BfmeBase1283
@@ -44,6 +52,9 @@ private:
 	int m_bfme18;
 	int m_bfme1c;
 	Gen_008BE660 m_owned;
+public:
+	BFME_TABLE_SLOT( bfmeBase1283Slot01, BfmeBase1283, "??_GRva008BED90SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBase1283Slot02, BfmeBase1283, "?go@Rva008A2C60@@QAEXXZ" )
 };
 
 BfmeDerived1283::BfmeDerived1283() : m_bfme18(0), m_bfme1c(0) {}

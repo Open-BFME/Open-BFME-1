@@ -11,11 +11,35 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?startThread@GameSpyPeerMessageQueue@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?shutdown@Rva00644950@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?isThreadRunning@GameSpyPeerMessageQueue@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00642C80@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00642CA0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?addRequest@GameSpyPeerMessageQueue@@UAEXABVPeerRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getRequest@GameSpyPeerMessageQueue@@UAE_NAAVPeerRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?addResponse@GameSpyPeerMessageQueue@@UAEXABVPeerResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getResponse@GameSpyPeerMessageQueue@@UAE_NAAVPeerResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getSerialAuthResult@GameSpyPeerMessageQueue@@UAE?AW4SerialAuthResult@@XZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameSpy/GameResultsThread.h
 class GameResultsInterfaceWide
 {
 public:
 	virtual ~GameResultsInterfaceWide() {}
+public:
+	BFME_TABLE_BASE
+	virtual void gameResultsInterfaceWideSlot01() = 0;
+	virtual void gameResultsInterfaceWideSlot02() = 0;
+	virtual void gameResultsInterfaceWideSlot03() = 0;
+	virtual void gameResultsInterfaceWideSlot04() = 0;
+	virtual void gameResultsInterfaceWideSlot05() = 0;
+	virtual void gameResultsInterfaceWideSlot06() = 0;
+	virtual void gameResultsInterfaceWideSlot07() = 0;
+	virtual void gameResultsInterfaceWideSlot08() = 0;
+	virtual void gameResultsInterfaceWideSlot09() = 0;
+	virtual void gameResultsInterfaceWideSlot10() = 0;
 };
 
 class GameResultsMutexWide { public: ~GameResultsMutexWide(); private: void *m_data[2]; };
@@ -66,6 +90,17 @@ private:
 	unsigned int m_unmodelled;
 	GameResultsCounterWide m_counters;
 	GameResultsThreadAuxHolderWide m_aux;
+public:
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot01, GameResultsInterfaceWide, "?startThread@GameSpyPeerMessageQueue@@UAEXXZ" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot02, GameResultsInterfaceWide, "?shutdown@Rva00644950@@QAEXXZ" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot03, GameResultsInterfaceWide, "?isThreadRunning@GameSpyPeerMessageQueue@@UAE_NXZ" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot04, GameResultsInterfaceWide, "?get@Rva00642C80@@QAE_NXZ" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot05, GameResultsInterfaceWide, "?get@Rva00642CA0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot06, GameResultsInterfaceWide, "?addRequest@GameSpyPeerMessageQueue@@UAEXABVPeerRequest@@@Z" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot07, GameResultsInterfaceWide, "?getRequest@GameSpyPeerMessageQueue@@UAE_NAAVPeerRequest@@@Z" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot08, GameResultsInterfaceWide, "?addResponse@GameSpyPeerMessageQueue@@UAEXABVPeerResponse@@@Z" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot09, GameResultsInterfaceWide, "?getResponse@GameSpyPeerMessageQueue@@UAE_NAAVPeerResponse@@@Z" )
+	BFME_TABLE_SLOT( gameResultsInterfaceWideSlot10, GameResultsInterfaceWide, "?getSerialAuthResult@GameSpyPeerMessageQueue@@UAE?AW4SerialAuthResult@@XZ" )
 };
 
 GameResultsQueueWide::~GameResultsQueueWide()

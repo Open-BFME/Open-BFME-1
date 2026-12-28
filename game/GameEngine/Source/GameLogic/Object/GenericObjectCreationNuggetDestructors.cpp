@@ -5,6 +5,13 @@
 
 #include "ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeGoCV@BfmeThingCV@@QAEXHHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva001D63B0@@QBEXPBVObject@@0I@Z" )() throw( ... );
+extern "C" void __identifier( "?buildVector@Rva001D8850Owner@@QAEXPAURva001D8850Subject@@PAXH@Z" )() throw( ... );
+extern "C" void __identifier( "?createAndMove@ObjectCreation001DA4B0@@QAEXPAVObject@@PBVCoord3D@@1H@Z" )() throw( ... );
+extern "C" void __identifier( "?GetAssetList@GenericObjectCreationNugget@@QBEXAAVAssetList@@PAX@Z" )() throw( ... );
+
 class GenericObjectCreationNuggetNames
 {
 private:
@@ -46,6 +53,12 @@ class ObjectCreationNugget
 {
 public:
 	virtual ~ObjectCreationNugget() {}
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( objectCreationNuggetSlot01, ObjectCreationNugget, "?bfmeGoCV@BfmeThingCV@@QAEXHHHHH@Z" )
+	BFME_TABLE_SLOT( objectCreationNuggetSlot02, ObjectCreationNugget, "?method@Rva001D63B0@@QBEXPBVObject@@0I@Z" )
+	virtual void objectCreationNuggetSlot03() = 0;
+	virtual void objectCreationNuggetSlot04() = 0;
 };
 
 class GenericObjectCreationNugget : public ObjectCreationNugget
@@ -63,6 +76,10 @@ private:
 
 public:
 	virtual ~GenericObjectCreationNugget();
+public:
+	BFME_TABLE_SLOT( objectCreationNuggetSlot02, ObjectCreationNugget, "?buildVector@Rva001D8850Owner@@QAEXPAURva001D8850Subject@@PAXH@Z" )
+	BFME_TABLE_SLOT( objectCreationNuggetSlot03, ObjectCreationNugget, "?createAndMove@ObjectCreation001DA4B0@@QAEXPAVObject@@PBVCoord3D@@1H@Z" )
+	BFME_TABLE_SLOT( objectCreationNuggetSlot04, ObjectCreationNugget, "?GetAssetList@GenericObjectCreationNugget@@QBEXAAVAssetList@@PAX@Z" )
 };
 
 // ??1GenericObjectCreationNugget@@UAE@XZ

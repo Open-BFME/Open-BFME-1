@@ -2,6 +2,11 @@
 
 extern void (*TheBfmeFree)(void *p, unsigned int bytes);
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
+
 class BfmeChildA
 {
 public:
@@ -20,11 +25,16 @@ public:
 
 	void *scalarDelete(unsigned int flags);
 
-	virtual void bfmeSlot0(void);
+	
 
 private:
 	char m_bfmeHead[0x10 - 4];
 	BfmeChildA *m_bfmeChild;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, Gen_008AB930, "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )
+	BFME_TABLE_SLOT( gen_008AB930Slot01, Gen_008AB930, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( gen_008AB930Slot02, Gen_008AB930, "?go@Rva008A2C60@@QAEXXZ" )
 };
 
 void *Gen_008AB930::scalarDelete(unsigned int flags)

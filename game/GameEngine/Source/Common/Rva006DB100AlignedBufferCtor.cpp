@@ -28,6 +28,10 @@
 void *__cdecl operator new[](unsigned int);
 void __cdecl operator delete[](void *);
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Delete_This@RefCountClass@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_006db1d0@@UAEPAXI@Z" )() throw( ... );
+
 class Rva006DB100Base
 {
 public:
@@ -45,12 +49,16 @@ class Rva006DB100Buffer : public Rva006DB100Base
 {
 public:
 	Rva006DB100Buffer(int count, int spare, unsigned int alignment);
-	virtual void s0();
+	
 
 	void *m_raw;
 	void *m_aligned;
 	int m_count;
 	unsigned int m_alignment;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( s0, Rva006DB100Buffer, "?Delete_This@RefCountClass@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva006DB100BufferSlot01, Rva006DB100Buffer, "??_GGen_dtor_006db1d0@@UAEPAXI@Z" )
 };
 
 // ??0Rva006DB100Buffer@@QAE@HHI@Z

@@ -4,6 +4,11 @@
 
 void __cdecl operator delete[](void *block);
 
+#include "../../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?dup_007af1f0@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?go@Rva007C0510@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?run@Rva007BAA90@@QAEXXZ" )() throw( ... );
+
 class BfmeShadowRefCount
 {
 public:
@@ -72,6 +77,10 @@ public:
 
 private:
 	char m_padding[0x54];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( rva007B12F0BaseSlot01, Rva007B12F0Base, "?dup_007af1f0@@YAXXZ" )
+	virtual void rva007B12F0BaseSlot02() = 0;
 };
 
 class W3DVolumetricShadow : public Rva007B12F0Base
@@ -108,6 +117,9 @@ private:
 		m_silhouetteIndex[meshIndex] = 0;
 		m_numSilhouetteIndices[meshIndex] = 0;
 	}
+public:
+	BFME_TABLE_SLOT( rva007B12F0BaseSlot01, Rva007B12F0Base, "?go@Rva007C0510@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva007B12F0BaseSlot02, Rva007B12F0Base, "?run@Rva007BAA90@@QAEXXZ" )
 };
 
 W3DVolumetricShadow::~W3DVolumetricShadow(void)

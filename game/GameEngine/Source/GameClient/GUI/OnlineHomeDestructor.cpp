@@ -8,6 +8,13 @@
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00546160Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?updateAptCurrentDateAndTime@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva_00545ca0_constant_one@@YGHIIII@Z" )() throw( ... );
+extern "C" void __identifier( "?updatePeerResponses00547160@BfmeAptScreenOnlineHome@@UAEXXZ" )() throw( ... );
+
 class BfmeAptGameWindow
 {
 public:
@@ -19,6 +26,13 @@ public:
 
 private:
 	unsigned char m_unmodelled[ 0x3C ];
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeAptGameWindowSlot01() = 0;
+	virtual void bfmeAptGameWindowSlot02() = 0;
+	virtual void bfmeAptGameWindowSlot03() = 0;
+	virtual void bfmeAptGameWindowSlot04() = 0;
+	virtual void bfmeAptGameWindowSlot05() = 0;
 };
 
 class WindowManager
@@ -39,6 +53,12 @@ class BfmeAptScreenOnlineHome : public BfmeAptGameWindow
 {
 public:
 	virtual ~BfmeAptScreenOnlineHome();
+public:
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot01, BfmeAptGameWindow, "?Rva00546160Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot02, BfmeAptGameWindow, "?updateAptCurrentDateAndTime@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot03, BfmeAptGameWindow, "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot04, BfmeAptGameWindow, "?rva_00545ca0_constant_one@@YGHIIII@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot05, BfmeAptGameWindow, "?updatePeerResponses00547160@BfmeAptScreenOnlineHome@@UAEXXZ" )
 };
 
 BfmeAptScreenOnlineHome::~BfmeAptScreenOnlineHome()

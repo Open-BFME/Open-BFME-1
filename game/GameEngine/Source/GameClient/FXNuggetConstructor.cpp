@@ -20,6 +20,10 @@
 #include "../../Include/Common/ScalarTypes.h"
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?doFXObj@FXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+
 // Existing BFME ICF-folded four-byte member constructor spelling.  The actual
 // body is shared by several unrelated member classes at ILT 0x0003747A.
 class AttributeHandleStandIn
@@ -54,6 +58,12 @@ private:
 	BitFlags<320> m_requiredSecondaryModelConditions;// +0x60
 	BitFlags<320> m_excludedSecondaryModelConditions;// +0x88
 	Bool m_stopIfNuggetPlayed;                        // +0xB0
+public:
+	BFME_TABLE_BASE
+	virtual void fXNuggetSlot01() = 0;
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@FXNugget@@UBEXPBVObject@@0@Z" )
+	virtual void fXNuggetSlot03() = 0;
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 // ??0FXNugget@@QAE@XZ

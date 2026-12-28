@@ -12,6 +12,13 @@
 // base destructor.  Its twelve-byte payload is represented here only to keep
 // the proven +0x10 derived offset; the base destructor owns its cleanup.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeGo1023B@BfmeB1023@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?init@MapTransferLoadScreen@@UAEXPAVGameInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeReset@Gen_00490F00@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva00490E00NoOp@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )() throw( ... );
+
 class Rva00490470
 {
 public:
@@ -19,6 +26,13 @@ public:
 
 private:
 	char m_basePayload[ 12 ];
+public:
+	BFME_TABLE_BASE
+	virtual void rva00490470Slot01() = 0;
+	virtual void rva00490470Slot02() = 0;
+	virtual void rva00490470Slot03() = 0;
+	virtual void rva00490470Slot04() = 0;
+	virtual void rva00490470Slot05() = 0;
 };
 
 class MapTransferLoadScreen : public Rva00490470
@@ -34,6 +48,12 @@ private:
 	int m_oldProgress[ 8 ];
 	void *m_fileNameText;
 	void *m_timeoutText;
+public:
+	BFME_TABLE_SLOT( rva00490470Slot01, Rva00490470, "?bfmeGo1023B@BfmeB1023@@QAEXH@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot02, Rva00490470, "?init@MapTransferLoadScreen@@UAEXPAVGameInfo@@@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot03, Rva00490470, "?bfmeReset@Gen_00490F00@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00490470Slot04, Rva00490470, "?body@Rva00490E00NoOp@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( rva00490470Slot05, Rva00490470, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 MapTransferLoadScreen::~MapTransferLoadScreen()

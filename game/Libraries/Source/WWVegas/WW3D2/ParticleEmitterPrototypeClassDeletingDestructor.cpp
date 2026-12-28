@@ -6,6 +6,10 @@
 // wrapper. The particle loader's concrete allocation corroborates identity;
 // the complete destructor is called through ILT 0x0001BBCB.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Allow@PartitionFilterRepulsor@@MBE_NABVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?AllowPlayer@PartitionFilter@@UBEIXZ" )() throw( ... );
+
 class ParticleEmitterPrototypeClass
 {
 public:
@@ -14,6 +18,10 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
 	#pragma comment(linker, "/alternatename:??1ParticleEmitterPrototypeClass@@UAE@XZ=?j_0001bbcb@@YAXXZ")
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( particleEmitterPrototypeClassSlot01, ParticleEmitterPrototypeClass, "?Allow@PartitionFilterRepulsor@@MBE_NABVObject@@@Z" )
+	BFME_TABLE_SLOT( particleEmitterPrototypeClassSlot02, ParticleEmitterPrototypeClass, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
 };
 
 void forceParticleEmitterPrototypeClassDeletingDestructor()

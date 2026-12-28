@@ -18,6 +18,19 @@ inline UnicodeString::~UnicodeString()
 	((StringBase<unsigned short> *)this)->releaseBuffer();
 }
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?setText@Rva004101B0TextWidget@@QAEXVUnicodeString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getText@DisplayString@@UAE?AVUnicodeString@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00410060@@QBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00410050NoOp@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?reset@DisplayString@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setAudioEventInfo@AudioEventRTS@@QBEXPBUAudioEventInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00410030@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva00410040Body@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?removeLastChar@DisplayString@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeAppendChar@Bfme5TextWidget@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeAppend@Bfme5TextWidget@@QAEXABUBfme5WideString@@@Z" )() throw( ... );
+
 class W3DDisplayStringBase
 {
 public:
@@ -26,6 +39,31 @@ public:
 private:
 	UnicodeString m_bfmeText;				// +0x04
 	int m_bfme08;						// +0x08
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot01, W3DDisplayStringBase, "?setText@Rva004101B0TextWidget@@QAEXVUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot02, W3DDisplayStringBase, "?getText@DisplayString@@UAE?AVUnicodeString@@XZ" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot03, W3DDisplayStringBase, "?get@Rva00410060@@QBEIXZ" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot04, W3DDisplayStringBase, "?Rva00410050NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot05, W3DDisplayStringBase, "?reset@DisplayString@@UAEXXZ" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot06, W3DDisplayStringBase, "?setAudioEventInfo@AudioEventRTS@@QBEXPBUAudioEventInfo@@@Z" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot07, W3DDisplayStringBase, "?m@Gen_00410030@@QAEHXZ" )
+	virtual void w3DDisplayStringBaseSlot08() = 0;
+	virtual void w3DDisplayStringBaseSlot09() = 0;
+	virtual void w3DDisplayStringBaseSlot10() = 0;
+	virtual void w3DDisplayStringBaseSlot11() = 0;
+	virtual void w3DDisplayStringBaseSlot12() = 0;
+	virtual void w3DDisplayStringBaseSlot13() = 0;
+	virtual void w3DDisplayStringBaseSlot14() = 0;
+	virtual void w3DDisplayStringBaseSlot15() = 0;
+	virtual void w3DDisplayStringBaseSlot16() = 0;
+	virtual void w3DDisplayStringBaseSlot17() = 0;
+	virtual void w3DDisplayStringBaseSlot18() = 0;
+	virtual void w3DDisplayStringBaseSlot19() = 0;
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot20, W3DDisplayStringBase, "?body@Rva00410040Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot21, W3DDisplayStringBase, "?removeLastChar@DisplayString@@UAEXXZ" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot22, W3DDisplayStringBase, "?bfmeAppendChar@Bfme5TextWidget@@QAEXH@Z" )
+	BFME_TABLE_SLOT( w3DDisplayStringBaseSlot23, W3DDisplayStringBase, "?bfmeAppend@Bfme5TextWidget@@QAEXABUBfme5WideString@@@Z" )
 };
 
 // ??1W3DDisplayStringBase@@UAE@XZ

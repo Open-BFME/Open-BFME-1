@@ -22,14 +22,25 @@
 
 typedef void (__cdecl *AptCallback)();
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_0045ee60@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDD@BfmeThingDD@@QAEXHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0045eea0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva0045EE00@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0045eee0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoCN@BfmeThingCN@@QAEXHHH@Z" )() throw( ... );
+
 class FunctorSlotWrapperHead
 {
 public:
 	FunctorSlotWrapperHead() : m_refCount( 0 ) {}
 
-	virtual void functorSlotWrapperAnchor();
+	virtual void functorSlotWrapperAnchor() = 0;
 
 	unsigned int m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorSlotWrapperHeadSlot01() = 0;
 };
 
 class Rva0045ED70FunctorSlotWrapper : public FunctorSlotWrapperHead
@@ -38,6 +49,9 @@ public:
 	Rva0045ED70FunctorSlotWrapper( AptCallback callback ) : m_callback( callback ) {}
 
 	AptCallback m_callback;
+public:
+	BFME_TABLE_SLOT( functorSlotWrapperAnchor, FunctorSlotWrapperHead, "??_GGen_dtor_0045ee60@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorSlotWrapperHeadSlot01, FunctorSlotWrapperHead, "?bfmeGoDD@BfmeThingDD@@QAEXHHHH@Z" )
 };
 
 class Rva0045EDD0FunctorSlotWrapper : public FunctorSlotWrapperHead
@@ -46,6 +60,9 @@ public:
 	Rva0045EDD0FunctorSlotWrapper( AptCallback callback ) : m_callback( callback ) {}
 
 	AptCallback m_callback;
+public:
+	BFME_TABLE_SLOT( functorSlotWrapperAnchor, FunctorSlotWrapperHead, "??_GGen_dtor_0045eea0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorSlotWrapperHeadSlot01, FunctorSlotWrapperHead, "?apply@Rva0045EE00@@QAEXPAX@Z" )
 };
 
 class Rva0045EE10FunctorSlotWrapper : public FunctorSlotWrapperHead
@@ -54,6 +71,9 @@ public:
 	Rva0045EE10FunctorSlotWrapper( AptCallback callback ) : m_callback( callback ) {}
 
 	AptCallback m_callback;
+public:
+	BFME_TABLE_SLOT( functorSlotWrapperAnchor, FunctorSlotWrapperHead, "??_GGen_dtor_0045eee0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorSlotWrapperHeadSlot01, FunctorSlotWrapperHead, "?bfmeGoCN@BfmeThingCN@@QAEXHHH@Z" )
 };
 
 class AptMapPreviewFunctorHolder

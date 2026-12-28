@@ -6,6 +6,11 @@
 // owns the +0x4 reference-counted member before chaining through the
 // BfmeBaseVUQ base.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@W3DRenderObjectSnapshot@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_006bce00@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 class W3DRenderObjectSnapshot
 {
 private:
@@ -15,6 +20,11 @@ private:
 	// and contradicts @@UAE. Only a friend can instantiate the class to make MSVC
 	// emit the scalar-deleting destructor; a friend declaration changes no code.
 	friend void forceRva006BCE40DeletingDestructor();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( w3DRenderObjectSnapshotSlot01, W3DRenderObjectSnapshot, "?loadPostProcess@W3DRenderObjectSnapshot@@MAEXXZ" )
+	BFME_TABLE_SLOT( w3DRenderObjectSnapshotSlot02, W3DRenderObjectSnapshot, "?m@Gen_006bce00@@QAEIXZ" )
+	BFME_TABLE_SLOT( w3DRenderObjectSnapshotSlot03, W3DRenderObjectSnapshot, "?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z" )
 };
 
 void forceRva006BCE40DeletingDestructor()

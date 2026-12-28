@@ -8,6 +8,24 @@
 
 #include "ascii_string.h"
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?LoadPostProcess@State@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva002BF7C0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_002BBAE0@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onEnter@GiantBirdAttackMoveToState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoTBB@BfmeThingTBB@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?update@GiantBirdAttackMoveToState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?isIdle@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isAttack@GiantBirdAttackMoveToState@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isBusy@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isEntering@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isExiting@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AA0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AB0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AC0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AD0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AE0@State@@UAEXXZ" )() throw( ... );
+
 class Rva000A19E0StateBase
 {
 public:
@@ -19,6 +37,24 @@ protected:
 	char m_baseGap04[ 0x18 ];
 	void *m_machine;
 	char m_baseTail20[ 4 ];
+public:
+	BFME_TABLE_BASE
+	virtual void rva000A19E0StateBaseSlot01() = 0;
+	virtual void rva000A19E0StateBaseSlot02() = 0;
+	virtual void rva000A19E0StateBaseSlot03() = 0;
+	virtual void rva000A19E0StateBaseSlot04() = 0;
+	virtual void rva000A19E0StateBaseSlot05() = 0;
+	virtual void rva000A19E0StateBaseSlot06() = 0;
+	virtual void rva000A19E0StateBaseSlot07() = 0;
+	virtual void rva000A19E0StateBaseSlot08() = 0;
+	virtual void rva000A19E0StateBaseSlot09() = 0;
+	virtual void rva000A19E0StateBaseSlot10() = 0;
+	virtual void rva000A19E0StateBaseSlot11() = 0;
+	virtual void rva000A19E0StateBaseSlot12() = 0;
+	virtual void rva000A19E0StateBaseSlot13() = 0;
+	virtual void rva000A19E0StateBaseSlot14() = 0;
+	virtual void rva000A19E0StateBaseSlot15() = 0;
+	virtual void rva000A19E0StateBaseSlot16() = 0;
 };
 
 class AIAttackSwoopThenIdleStateMachine
@@ -87,6 +123,23 @@ private:
 	volatile int m_goalHandle;
 	AIAttackSwoopThenIdleStateMachine *m_attackMachine;
 	volatile int m_retryCount;
+public:
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot01, Rva000A19E0StateBase, "?LoadPostProcess@State@@MAEXXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot02, Rva000A19E0StateBase, "?name@Rva002BF7C0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot03, Rva000A19E0StateBase, "?bfmeSeed@Gen_002BBAE0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot04, Rva000A19E0StateBase, "?onEnter@GiantBirdAttackMoveToState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot05, Rva000A19E0StateBase, "?bfmeGoTBB@BfmeThingTBB@@QAEXH@Z" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot06, Rva000A19E0StateBase, "?update@GiantBirdAttackMoveToState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot07, Rva000A19E0StateBase, "?isIdle@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot08, Rva000A19E0StateBase, "?isAttack@GiantBirdAttackMoveToState@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot09, Rva000A19E0StateBase, "?isBusy@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot10, Rva000A19E0StateBase, "?isEntering@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot11, Rva000A19E0StateBase, "?isExiting@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot12, Rva000A19E0StateBase, "?rva000A1AA0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot13, Rva000A19E0StateBase, "?rva000A1AB0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot14, Rva000A19E0StateBase, "?rva000A1AC0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot15, Rva000A19E0StateBase, "?rva000A1AD0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( rva000A19E0StateBaseSlot16, Rva000A19E0StateBase, "?rva000A1AE0@State@@UAEXXZ" )
 };
 
 GiantBirdAttackMoveToState::GiantBirdAttackMoveToState( void *machine )

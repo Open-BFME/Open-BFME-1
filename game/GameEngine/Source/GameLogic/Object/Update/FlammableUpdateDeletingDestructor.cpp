@@ -5,6 +5,10 @@
 // destructor at 0x00293440, factories, pool, module name, and landed update
 // methods establish the class. The destructor ILT is 0x0001BADB.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?run@Rva00293390Noop@@SGXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?run@Rva002933A0Noop@@SGXPAX00@Z" )() throw( ... );
+
 class FlammableUpdate
 {
 protected:
@@ -15,6 +19,10 @@ private:
 	// MSVC emit the scalar-deleting destructor. A friend declaration changes
 	// no code; ilt_repair.py moves the declaration to protected: itself.
 	friend void forceFlammableUpdateDeletingDestructor();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( flammableUpdateSlot01, FlammableUpdate, "?run@Rva00293390Noop@@SGXPAX@Z" )
+	BFME_TABLE_SLOT( flammableUpdateSlot02, FlammableUpdate, "?run@Rva002933A0Noop@@SGXPAX00@Z" )
 };
 
 void forceFlammableUpdateDeletingDestructor()

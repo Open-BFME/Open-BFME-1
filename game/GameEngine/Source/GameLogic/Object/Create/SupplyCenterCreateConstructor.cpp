@@ -13,6 +13,11 @@ extern "C" void __identifier("?name@Rva002502A0Named@@QBEPBDXZ")() throw(...);
 class Thing;
 class ModuleData;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva002502D0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?onBuildComplete@SupplyCenterCreate@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?shouldDoOnBuildComplete@CreateModule@@UBE_NXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
@@ -38,7 +43,11 @@ typedef CreateModuleInterface BehaviorModuleInterface;
 class ModuleInterface
 {
 public:
-	virtual void moduleInterfaceAnchor();
+	virtual void moduleInterfaceAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void moduleInterfaceSlot01() = 0;
+	virtual void moduleInterfaceSlot02() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CreateModule.h
@@ -84,6 +93,10 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?name@Rva002502A0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva00250420Caller@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getClassMemoryPool@SupplyCenterCreate@@CAPAVMemoryPool@@XZ" )
+public:
+	BFME_TABLE_SLOT( moduleInterfaceAnchor, ModuleInterface, "?Rva002502D0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot01, ModuleInterface, "?onBuildComplete@SupplyCenterCreate@@UAEXXZ" )
+	BFME_TABLE_SLOT( moduleInterfaceSlot02, ModuleInterface, "?shouldDoOnBuildComplete@CreateModule@@UBE_NXZ" )
 };
 
 SupplyCenterCreate::SupplyCenterCreate( Thing *thing, const ModuleData *moduleData )

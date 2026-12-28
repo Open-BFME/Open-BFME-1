@@ -30,6 +30,11 @@
 //
 // The body is named for its own address; no class name has been recovered.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GPartitionFilterWouldCollide@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Allow@PartitionFilterWouldCollide@@UBE_NABVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?AllowPlayer@PartitionFilter@@UBEIXZ" )() throw( ... );
+
 struct VptrZeroMixedBlock12
 {
 	unsigned int m_dword_00;
@@ -45,6 +50,10 @@ public:
 	virtual void vptrZeroMixedAnchor() = 0; // slot not modelled; pure so the COMDAT vftable links
 
 	unsigned int m_unmodelled_04;
+public:
+	BFME_TABLE_BASE
+	virtual void vptrZeroMixedHeadSlot01() = 0;
+	virtual void vptrZeroMixedHeadSlot02() = 0;
 };
 
 class Rva000FBCB0VptrZeroMixedObject : public VptrZeroMixedHead
@@ -59,6 +68,10 @@ public:
 	void          *m_first;
 	void          *m_second;
 	unsigned char  m_flag;
+public:
+	BFME_TABLE_SLOT( vptrZeroMixedAnchor, VptrZeroMixedHead, "??_GPartitionFilterWouldCollide@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( vptrZeroMixedHeadSlot01, VptrZeroMixedHead, "?Allow@PartitionFilterWouldCollide@@UBE_NABVObject@@@Z" )
+	BFME_TABLE_SLOT( vptrZeroMixedHeadSlot02, VptrZeroMixedHead, "?AllowPlayer@PartitionFilter@@UBEIXZ" )
 };
 
 Rva000FBCB0VptrZeroMixedObject::Rva000FBCB0VptrZeroMixedObject(

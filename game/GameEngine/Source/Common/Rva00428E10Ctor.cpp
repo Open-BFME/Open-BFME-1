@@ -1,5 +1,12 @@
 // cl: /O2 /Ob0
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GLightPulseFXNugget@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@LightPulseFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@LightPulseFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00428EC0Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+
 class GenBase000426E0
 {
 public:
@@ -7,6 +14,12 @@ public:
 	// Pure: nothing defines GenBase000426E0::handle, and retail's derived
 	// tables (pinned by DIR32) carry five type-specific slots instead.
 	virtual void handle() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void genBase000426E0Slot01() = 0;
+	virtual void genBase000426E0Slot02() = 0;
+	virtual void genBase000426E0Slot03() = 0;
+	virtual void genBase000426E0Slot04() = 0;
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_000426e0@@YAXXZ
 // (game/gen_small/thunks_032.cpp, matched gen-thunk, target 0x00828590), so bind it there.
@@ -26,6 +39,12 @@ class Rva00428E10 : public GenBase000426E0
 
 public:
 	Rva00428E10();
+public:
+	BFME_TABLE_SLOT( handle, GenBase000426E0, "??_GLightPulseFXNugget@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( genBase000426E0Slot01, GenBase000426E0, "?doFXPos@LightPulseFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( genBase000426E0Slot02, GenBase000426E0, "?doFXObj@LightPulseFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( genBase000426E0Slot03, GenBase000426E0, "?method@Rva00428EC0Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( genBase000426E0Slot04, GenBase000426E0, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 Rva00428E10::Rva00428E10()

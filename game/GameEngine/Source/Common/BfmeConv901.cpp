@@ -1,5 +1,23 @@
 // Open-BFME5 conversions.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?rva0044f410@Rva0044F4D0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva0090c570@Rva0090C570Outer@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo937B@BfmeThing937B@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva0044F360Body@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva0090C5F0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0090C600Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo911E@BfmeThing911E@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0044f3d0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?ready@Rva009EB940Receiver@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0044F320VirtualChain@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1024E@BfmeE1024@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0044f300@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?bytes@Rva0090C5C0TextureBytes@@QBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva0090C610@@QAEXI@Z" )() throw( ... );
+extern "C" void __identifier( "?value@Rva0044F310False@@QAE_NXZ" )() throw( ... );
+
 struct BfmeHeadJA
 {
 	char m_bfmePad[0x108];
@@ -174,6 +192,24 @@ public:
 	int m_bfme30;
 	char m_bfmePad2[4];
 	int m_bfme38;
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeBaseJCSlot01() = 0;
+	virtual void bfmeBaseJCSlot02() = 0;
+	virtual void bfmeBaseJCSlot03() = 0;
+	virtual void bfmeBaseJCSlot04() = 0;
+	virtual void bfmeBaseJCSlot05() = 0;
+	virtual void bfmeBaseJCSlot06() = 0;
+	virtual void bfmeBaseJCSlot07() = 0;
+	virtual void bfmeBaseJCSlot08() = 0;
+	virtual void bfmeBaseJCSlot09() = 0;
+	virtual void bfmeBaseJCSlot10() = 0;
+	virtual void bfmeBaseJCSlot11() = 0;
+	virtual void bfmeBaseJCSlot12() = 0;
+	virtual void bfmeBaseJCSlot13() = 0;
+	virtual void bfmeBaseJCSlot14() = 0;
+	virtual void bfmeBaseJCSlot15() = 0;
+	virtual void bfmeBaseJCSlot16() = 0;
 };
 
 class BfmeThingJC : public BfmeBaseJC
@@ -181,6 +217,23 @@ class BfmeThingJC : public BfmeBaseJC
 public:
 	BfmeThingJC(void *a);
 	virtual ~BfmeThingJC();
+public:
+	BFME_TABLE_SLOT( bfmeBaseJCSlot01, BfmeBaseJC, "?rva0044f410@Rva0044F4D0@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot02, BfmeBaseJC, "?rva0090c570@Rva0090C570Outer@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot03, BfmeBaseJC, "?bfmeGo937B@BfmeThing937B@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot04, BfmeBaseJC, "?body@Rva0044F360Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot05, BfmeBaseJC, "?Rva0090C5F0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot06, BfmeBaseJC, "?Rva0090C600Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot07, BfmeBaseJC, "?bfmeGo911E@BfmeThing911E@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot08, BfmeBaseJC, "?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot09, BfmeBaseJC, "??_GGen_dtor_0044f3d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot10, BfmeBaseJC, "?ready@Rva009EB940Receiver@@QAE_NXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot11, BfmeBaseJC, "?invoke@Rva0044F320VirtualChain@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot12, BfmeBaseJC, "?bfmeGo1024E@BfmeE1024@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot13, BfmeBaseJC, "?m@Gen_0044f300@@QAEIXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot14, BfmeBaseJC, "?bytes@Rva0090C5C0TextureBytes@@QBEIXZ" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot15, BfmeBaseJC, "?invoke@Rva0090C610@@QAEXI@Z" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot16, BfmeBaseJC, "?value@Rva0044F310False@@QAE_NXZ" )
 };
 
 BfmeThingJC::BfmeThingJC(void *a) : BfmeBaseJC(a)

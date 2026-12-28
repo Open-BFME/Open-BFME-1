@@ -8,6 +8,19 @@
 // base vtable is restored.  Member types are opaque address-derived shells
 // sized from the offsets with out-of-line destructors.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?startThreads@Pinger@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeClearVHX@BfmeThingVHX@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?areThreadsRunning@Pinger@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?addRequest@Pinger@@UAEXABVPingRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getRequest@Pinger@@UAE_NAAVPingRequest@@@Z" )() throw( ... );
+extern "C" void __identifier( "?addResponse@Pinger@@UAEXABVPingResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getResponse@Pinger@@UAE_NAAVPingResponse@@@Z" )() throw( ... );
+extern "C" void __identifier( "?arePingsInProgress@Pinger@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?getPing@Pinger@@UAEHVAsciiString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?clearPingMap@Pinger@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?getPingString@Pinger@@UAE?AVAsciiString@@H@Z" )() throw( ... );
+
 class GameResultsCounter
 {
 public:
@@ -85,6 +98,19 @@ class Rva006609D0Base
 {
 public:
 	virtual ~Rva006609D0Base() {}
+public:
+	BFME_TABLE_BASE
+	virtual void rva006609D0BaseSlot01() = 0;
+	virtual void rva006609D0BaseSlot02() = 0;
+	virtual void rva006609D0BaseSlot03() = 0;
+	virtual void rva006609D0BaseSlot04() = 0;
+	virtual void rva006609D0BaseSlot05() = 0;
+	virtual void rva006609D0BaseSlot06() = 0;
+	virtual void rva006609D0BaseSlot07() = 0;
+	virtual void rva006609D0BaseSlot08() = 0;
+	virtual void rva006609D0BaseSlot09() = 0;
+	virtual void rva006609D0BaseSlot10() = 0;
+	virtual void rva006609D0BaseSlot11() = 0;
 };
 
 class Rva006609D0 : public Rva006609D0Base
@@ -103,6 +129,18 @@ private:
 	char m_unreconstructed80[ 0xA8 - 0x80 ];
 	GameResultsCounter m_counterA8;
 	Rva006609D0LockHolder m_lockB0;
+public:
+	BFME_TABLE_SLOT( rva006609D0BaseSlot01, Rva006609D0Base, "?startThreads@Pinger@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot02, Rva006609D0Base, "?bfmeClearVHX@BfmeThingVHX@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot03, Rva006609D0Base, "?areThreadsRunning@Pinger@@UAE_NXZ" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot04, Rva006609D0Base, "?addRequest@Pinger@@UAEXABVPingRequest@@@Z" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot05, Rva006609D0Base, "?getRequest@Pinger@@UAE_NAAVPingRequest@@@Z" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot06, Rva006609D0Base, "?addResponse@Pinger@@UAEXABVPingResponse@@@Z" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot07, Rva006609D0Base, "?getResponse@Pinger@@UAE_NAAVPingResponse@@@Z" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot08, Rva006609D0Base, "?arePingsInProgress@Pinger@@UAE_NXZ" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot09, Rva006609D0Base, "?getPing@Pinger@@UAEHVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot10, Rva006609D0Base, "?clearPingMap@Pinger@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva006609D0BaseSlot11, Rva006609D0Base, "?getPingString@Pinger@@UAE?AVAsciiString@@H@Z" )
 };
 
 // ??1Rva006609D0@@UAE@XZ

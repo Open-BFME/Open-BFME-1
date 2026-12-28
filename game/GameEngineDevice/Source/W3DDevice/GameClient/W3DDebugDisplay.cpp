@@ -35,6 +35,20 @@
 class DisplayString;
 class GameFont;
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?setCursorPos@DebugDisplay@@UAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?getCursorXPos@DebugDisplay@@UAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?getCursorYPos@DebugDisplay@@UAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005bd0d0@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva005BD0E0Field@@QBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005bd0f0@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005bd100@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005bd110@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?reset@DebugDisplay@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?drawText@W3DDebugDisplay@@QAEXHHPAD@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/DisplayStringManager.h
 class DisplayStringManager
 {
@@ -62,6 +76,20 @@ class __declspec(novtable) DebugDisplayInterfaceView
 {
 public:
 	virtual ~DebugDisplayInterfaceView() { *(const void ***)this = __identifier("??_7DebugDisplayInterface@@6B@"); }
+public:
+	BFME_TABLE_BASE
+	virtual void debugDisplayInterfaceViewSlot01() = 0;
+	virtual void debugDisplayInterfaceViewSlot02() = 0;
+	virtual void debugDisplayInterfaceViewSlot03() = 0;
+	virtual void debugDisplayInterfaceViewSlot04() = 0;
+	virtual void debugDisplayInterfaceViewSlot05() = 0;
+	virtual void debugDisplayInterfaceViewSlot06() = 0;
+	virtual void debugDisplayInterfaceViewSlot07() = 0;
+	virtual void debugDisplayInterfaceViewSlot08() = 0;
+	virtual void debugDisplayInterfaceViewSlot09() = 0;
+	virtual void debugDisplayInterfaceViewSlot10() = 0;
+	virtual void debugDisplayInterfaceViewSlot11() = 0;
+	virtual void debugDisplayInterfaceViewSlot12() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/DebugDisplay.h
@@ -91,6 +119,19 @@ protected:
 	int m_fontWidth;					///< +0x24
 	int m_fontHeight;					///< +0x28
 	DisplayString *m_displayString;		///< +0x2C
+public:
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot01, DebugDisplayInterfaceView, "?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot02, DebugDisplayInterfaceView, "?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot03, DebugDisplayInterfaceView, "?setCursorPos@DebugDisplay@@UAEXHH@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot04, DebugDisplayInterfaceView, "?getCursorXPos@DebugDisplay@@UAEHXZ" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot05, DebugDisplayInterfaceView, "?getCursorYPos@DebugDisplay@@UAEHXZ" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot06, DebugDisplayInterfaceView, "?m@Gen_005bd0d0@@QAEHXZ" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot07, DebugDisplayInterfaceView, "?get@Rva005BD0E0Field@@QBEIXZ" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot08, DebugDisplayInterfaceView, "?m@Gen_005bd0f0@@QAEXH@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot09, DebugDisplayInterfaceView, "?m@Gen_005bd100@@QAEXH@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot10, DebugDisplayInterfaceView, "?m@Gen_005bd110@@QAEXH@Z" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot11, DebugDisplayInterfaceView, "?reset@DebugDisplay@@UAEXXZ" )
+	BFME_TABLE_SLOT( debugDisplayInterfaceViewSlot12, DebugDisplayInterfaceView, "?drawText@W3DDebugDisplay@@QAEXHHPAD@Z" )
 };
 
 //============================================================================

@@ -12,6 +12,11 @@
 // and tests the ThingTemplate kind flags at +0xC8; AIPlayer.h names it m_thing.
 class ThingTemplate;
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
 class WorkOrder
 {
@@ -40,6 +45,11 @@ public:
 	void *m_dlink1b;	// +0x08
 	void *m_dlink2a;	// +0x0c
 	void *m_dlink2b;	// +0x10
+public:
+	BFME_TABLE_BASE
+	virtual void teamInQueueBaseSlot01() = 0;
+	virtual void teamInQueueBaseSlot02() = 0;
+	virtual void teamInQueueBaseSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
@@ -52,6 +62,10 @@ public:
 	WorkOrder *m_workOrders;	// +0x14
 	unsigned char m_priorityBuild;	// +0x18
 	Team *m_team;	// +0x1c
+public:
+	BFME_TABLE_SLOT( teamInQueueBaseSlot01, TeamInQueueBase, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+	BFME_TABLE_SLOT( teamInQueueBaseSlot02, TeamInQueueBase, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueBaseSlot03, TeamInQueueBase, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
 // ??1TeamInQueue@@UAE@XZ

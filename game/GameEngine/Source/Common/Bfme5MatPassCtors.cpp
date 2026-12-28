@@ -1,5 +1,10 @@
 // Open-BFME5 conversions: two constructors over library base types.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_007cc390@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Install_Materials@Rva007CBB30@@UBEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoTDB@@YAXXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/matpass.h
 class MaterialPassClass
 {
@@ -8,6 +13,11 @@ public:
 	virtual ~MaterialPassClass();
 
 	char m_bfmePad[0x34];
+public:
+	BFME_TABLE_BASE
+	virtual void materialPassClassSlot01() = 0;
+	virtual void materialPassClassSlot02() = 0;
+	virtual void materialPassClassSlot03() = 0;
 };
 
 int g_bfme5MatPassCount;
@@ -22,6 +32,10 @@ public:
 	int m_bfme3c;
 	int m_bfme40;
 	int m_bfme44;
+public:
+	BFME_TABLE_SLOT( materialPassClassSlot01, MaterialPassClass, "??_GGen_dtor_007cc390@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( materialPassClassSlot02, MaterialPassClass, "?Install_Materials@Rva007CBB30@@UBEXXZ" )
+	BFME_TABLE_SLOT( materialPassClassSlot03, MaterialPassClass, "?bfmeGoTDB@@YAXXZ" )
 };
 
 Bfme5MaterialPass::Bfme5MaterialPass(int a, int b)

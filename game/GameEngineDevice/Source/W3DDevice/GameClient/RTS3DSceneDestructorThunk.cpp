@@ -5,6 +5,43 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva007134D0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?postProcessLoad@SubsystemInterface@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva007134F0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva007134E0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00067940@SubsystemInterface@@UAE_NH@Z" )() throw( ... );
+extern "C" void __identifier( "?draw@RTS3DScene@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GRTS3DScene@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Add_Render_Object@SimpleSceneClass@@UAEXPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Remove_Render_Object@SimpleSceneClass@@UAEXPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Create_Iterator@SimpleSceneClass@@UAEPAVSceneIterator@@XZ" )() throw( ... );
+extern "C" void __identifier( "?Destroy_Iterator@SimpleSceneClass@@UAEXPAVSceneIterator@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Set_Ambient_Light@SceneClass@@UAEXABVVector3@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Get_Ambient_Light@SceneClass@@UAEABVVector3@@XZ" )() throw( ... );
+extern "C" void __identifier( "?Set_Fog_Enable@SceneClass@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?Get_Fog_Enable@SceneClass@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Set_Fog_Color@SceneClass@@UAEXABVVector3@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Get_Fog_Color@SceneClass@@UAEABVVector3@@XZ" )() throw( ... );
+extern "C" void __identifier( "?Set_Fog_Range@SceneClass@@UAEXMM@Z" )() throw( ... );
+extern "C" void __identifier( "?Get_Fog_Range@SceneClass@@UAEXPAM0@Z" )() throw( ... );
+extern "C" void __identifier( "?Register@SimpleSceneClass@@UAEXPAVRenderObjClass@@W4RegType@SceneClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Unregister@SimpleSceneClass@@UAEXPAVRenderObjClass@@W4RegType@SceneClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Compute_Point_Visibility@SimpleSceneClass@@UAEMAAVRenderInfoClass@@ABVVector3@@@Z" )() throw( ... );
+extern "C" void __identifier( "?rva006FCBC0@SimpleSceneClass@@UAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?forwardBounds@SimpleSceneClass@@UAEXABURva00943FF0Bounds@@@Z" )() throw( ... );
+extern "C" void __identifier( "?rva009448D0@SimpleSceneClass@@UAEXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Save@SceneClass@@UAEXAAVChunkSaveClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Load@SceneClass@@UAEXAAVChunkLoadClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Render@RTS3DScene@@UAEXAAVRenderInfoClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Customized_Render@RTS3DScene@@UAEXAAVRenderInfoClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Pre_Render_Processing@SceneClass@@EAEXAAVRenderInfoClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Post_Render_Processing@SimpleSceneClass@@MAEXAAVRenderInfoClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?Remove_All_Render_Objects@SimpleSceneClass@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Visibility_Check@RTS3DScene@@UAEXPAVCameraClass@@@Z" )() throw( ... );
+
 struct SceneVectorElement
 {
 	int m_value;
@@ -33,6 +70,35 @@ public:
 
 private:
 	unsigned char m_pad[0x104];
+public:
+	BFME_TABLE_BASE
+	virtual void simpleSceneClassSlot01() = 0;
+	virtual void simpleSceneClassSlot02() = 0;
+	virtual void simpleSceneClassSlot03() = 0;
+	virtual void simpleSceneClassSlot04() = 0;
+	virtual void simpleSceneClassSlot05() = 0;
+	virtual void simpleSceneClassSlot06() = 0;
+	virtual void simpleSceneClassSlot07() = 0;
+	virtual void simpleSceneClassSlot08() = 0;
+	virtual void simpleSceneClassSlot09() = 0;
+	virtual void simpleSceneClassSlot10() = 0;
+	virtual void simpleSceneClassSlot11() = 0;
+	virtual void simpleSceneClassSlot12() = 0;
+	virtual void simpleSceneClassSlot13() = 0;
+	virtual void simpleSceneClassSlot14() = 0;
+	virtual void simpleSceneClassSlot15() = 0;
+	virtual void simpleSceneClassSlot16() = 0;
+	virtual void simpleSceneClassSlot17() = 0;
+	virtual void simpleSceneClassSlot18() = 0;
+	virtual void simpleSceneClassSlot19() = 0;
+	virtual void simpleSceneClassSlot20() = 0;
+	virtual void simpleSceneClassSlot21() = 0;
+	virtual void simpleSceneClassSlot22() = 0;
+	virtual void simpleSceneClassSlot23() = 0;
+	virtual void simpleSceneClassSlot24() = 0;
+	virtual void simpleSceneClassSlot25() = 0;
+	virtual void simpleSceneClassSlot26() = 0;
+	virtual void simpleSceneClassSlot27() = 0;
 };
 
 class SubsystemInterface
@@ -42,6 +108,16 @@ public:
 
 private:
 	unsigned char m_name[4];
+public:
+	BFME_TABLE_BASE
+	virtual void subsystemInterfaceSlot01() = 0;
+	virtual void subsystemInterfaceSlot02() = 0;
+	virtual void subsystemInterfaceSlot03() = 0;
+	virtual void subsystemInterfaceSlot04() = 0;
+	virtual void subsystemInterfaceSlot05() = 0;
+	virtual void subsystemInterfaceSlot06() = 0;
+	virtual void subsystemInterfaceSlot07() = 0;
+	virtual void subsystemInterfaceSlot08() = 0;
 };
 
 class BfmeRefSceneList
@@ -96,6 +172,43 @@ private:
 	int m_nonOccluderOrOccludeeCount;
 	_STL::vector<SceneVectorElement> m_sceneVector;
 	void *m_camera;
+public:
+	BFME_TABLE_SLOT( simpleSceneClassSlot01, SimpleSceneClass, "??_GRTS3DScene@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot02, SimpleSceneClass, "?Add_Render_Object@SimpleSceneClass@@UAEXPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot03, SimpleSceneClass, "?Remove_Render_Object@SimpleSceneClass@@UAEXPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot04, SimpleSceneClass, "?Create_Iterator@SimpleSceneClass@@UAEPAVSceneIterator@@XZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot05, SimpleSceneClass, "?Destroy_Iterator@SimpleSceneClass@@UAEXPAVSceneIterator@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot06, SimpleSceneClass, "?Set_Ambient_Light@SceneClass@@UAEXABVVector3@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot07, SimpleSceneClass, "?Get_Ambient_Light@SceneClass@@UAEABVVector3@@XZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot08, SimpleSceneClass, "?Set_Fog_Enable@SceneClass@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot09, SimpleSceneClass, "?Get_Fog_Enable@SceneClass@@UAE_NXZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot10, SimpleSceneClass, "?Set_Fog_Color@SceneClass@@UAEXABVVector3@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot11, SimpleSceneClass, "?Get_Fog_Color@SceneClass@@UAEABVVector3@@XZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot12, SimpleSceneClass, "?Set_Fog_Range@SceneClass@@UAEXMM@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot13, SimpleSceneClass, "?Get_Fog_Range@SceneClass@@UAEXPAM0@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot14, SimpleSceneClass, "?Register@SimpleSceneClass@@UAEXPAVRenderObjClass@@W4RegType@SceneClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot15, SimpleSceneClass, "?Unregister@SimpleSceneClass@@UAEXPAVRenderObjClass@@W4RegType@SceneClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot16, SimpleSceneClass, "?Compute_Point_Visibility@SimpleSceneClass@@UAEMAAVRenderInfoClass@@ABVVector3@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot17, SimpleSceneClass, "?rva006FCBC0@SimpleSceneClass@@UAEHXZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot18, SimpleSceneClass, "?forwardBounds@SimpleSceneClass@@UAEXABURva00943FF0Bounds@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot19, SimpleSceneClass, "?rva009448D0@SimpleSceneClass@@UAEXI@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot20, SimpleSceneClass, "?Save@SceneClass@@UAEXAAVChunkSaveClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot21, SimpleSceneClass, "?Load@SceneClass@@UAEXAAVChunkLoadClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot22, SimpleSceneClass, "?Render@RTS3DScene@@UAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot23, SimpleSceneClass, "?Customized_Render@RTS3DScene@@UAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot24, SimpleSceneClass, "?Pre_Render_Processing@SceneClass@@EAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot25, SimpleSceneClass, "?Post_Render_Processing@SimpleSceneClass@@MAEXAAVRenderInfoClass@@@Z" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot26, SimpleSceneClass, "?Remove_All_Render_Objects@SimpleSceneClass@@UAEXXZ" )
+	BFME_TABLE_SLOT( simpleSceneClassSlot27, SimpleSceneClass, "?Visibility_Check@RTS3DScene@@UAEXPAVCameraClass@@@Z" )
+public:
+	BFME_TABLE_SLOT( subsystemInterfaceSlot01, SubsystemInterface, "?Rva007134D0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot04, SubsystemInterface, "?Rva007134F0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot05, SubsystemInterface, "?Rva007134E0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot07, SubsystemInterface, "?draw@RTS3DScene@@UAEXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
 RTS3DScene::~RTS3DScene()

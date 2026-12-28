@@ -6,6 +6,10 @@
 #include "../../Common/Thing/GameLogicObjectLookup.h"
 #include "../../../Include/Common/Enums/RadarEventType.h"
 #include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva000EDC20NoOp@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_000edc30@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )() throw( ... );
+
 extern "C" void __identifier("??_GBfmeDelayedLuaEvent@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva000ED480NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -504,6 +508,11 @@ class BfmeDelayedLuaEventListBase
 {
 public:
 	virtual ~BfmeDelayedLuaEventListBase() {}
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeDelayedLuaEventListBaseSlot01() = 0;
+	virtual void bfmeDelayedLuaEventListBaseSlot02() = 0;
+	virtual void bfmeDelayedLuaEventListBaseSlot03() = 0;
 };
 
 class DelayedLuaEventList : public BfmeDelayedLuaEventListBase
@@ -511,6 +520,10 @@ class DelayedLuaEventList : public BfmeDelayedLuaEventListBase
 public:
 	__forceinline DelayedLuaEventList() {}
 	BfmeDelayedLuaEvent m_events[3];
+public:
+	BFME_TABLE_SLOT( bfmeDelayedLuaEventListBaseSlot01, BfmeDelayedLuaEventListBase, "?Rva000EDC20NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeDelayedLuaEventListBaseSlot02, BfmeDelayedLuaEventListBase, "?m@Gen_000edc30@@QAEIXZ" )
+	BFME_TABLE_SLOT( bfmeDelayedLuaEventListBaseSlot03, BfmeDelayedLuaEventListBase, "?bfmeTakeIP@BfmeThingIP@@QAEXPAVBfmeItemIP@@@Z" )
 };
 
 // Zero Hour GameLogic.h preserves this older BFME hash-map body in a comment;

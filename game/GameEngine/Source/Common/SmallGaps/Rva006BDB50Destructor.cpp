@@ -1,3 +1,12 @@
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@W3DGhostObjectManager@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva006BC8E0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?DoXfer@W3DGhostObjectManager@@MAEXAAVXfer@@@Z" )() throw( ... );
+extern "C" void __identifier( "?drain@Rva006BDB00@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?setLocalPlayerIndex@W3DGhostObjectManager@@UAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeWalkZX@BfmeOwnerZX@@QAEXPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?addGhostObject@W3DGhostObjectManager@@UAEPAVGhostObject@@PAVObject@@@Z" )() throw( ... );
+
 // ??1Rva006BDB50@@UAE@XZ
 // cl: /DNDEBUG /MD /EHsc
 struct Rva006BDB50Node { virtual ~Rva006BDB50Node(); char m_pad[0x10c]; Rva006BDB50Node* m_next; };
@@ -11,6 +20,15 @@ struct Rva006BDB50 : Rva006BDB50Base {
 	Rva006BDB50Node* m_head;
 	void reset();
 	virtual ~Rva006BDB50();
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( rva006BDB50Slot01, Rva006BDB50, "?loadPostProcess@W3DGhostObjectManager@@MAEXXZ" )
+	BFME_TABLE_SLOT( rva006BDB50Slot02, Rva006BDB50, "?name@Rva006BC8E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( rva006BDB50Slot03, Rva006BDB50, "?DoXfer@W3DGhostObjectManager@@MAEXAAVXfer@@@Z" )
+	BFME_TABLE_SLOT( rva006BDB50Slot04, Rva006BDB50, "?drain@Rva006BDB00@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva006BDB50Slot05, Rva006BDB50, "?setLocalPlayerIndex@W3DGhostObjectManager@@UAEXH@Z" )
+	BFME_TABLE_SLOT( rva006BDB50Slot06, Rva006BDB50, "?bfmeWalkZX@BfmeOwnerZX@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( rva006BDB50Slot07, Rva006BDB50, "?addGhostObject@W3DGhostObjectManager@@UAEPAVGhostObject@@PAVObject@@@Z" )
 };
 
 // The +0x2B call is a 5-byte ILT thunk: retail 0x000095D4 ->

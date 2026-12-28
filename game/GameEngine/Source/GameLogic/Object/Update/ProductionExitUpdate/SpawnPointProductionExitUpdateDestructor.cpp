@@ -23,6 +23,20 @@ extern "C" void __identifier("?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z")() t
 extern "C" void __identifier("?name@Rva002D1690Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?getValue@Rva002D16C0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?reserveDoorForExit@SpawnPointProductionExitUpdate@@UAE?AW4ExitDoorType@@PBVThingTemplate@@PAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?exitObjectViaDoor@SpawnPointProductionExitUpdate@@UAEXPAVObject@@W4ExitDoorType@@@Z" )() throw( ... );
+extern "C" void __identifier( "?slot@Rva002D16F0@@QAEXPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?slot@Rva002D1450@@QAEXPAX@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00220650Value@@YGXH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00220660@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?discard@Rva002D16D0@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?getValue@Rva002D16E0@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?getNaturalRallyPoint@ExitInterface@@UBE_NAAUCoord3D@@_N@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva002192F0ZeroRecords@@YG_NPAH0@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00219310Noop@@YAXXZ" )() throw( ... );
+
 class Gen_dtor_00113f20
 {
 public:
@@ -85,6 +99,19 @@ class FoundationAIUpdateIface3
 {
 public:
 	virtual void interface3Anchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void foundationAIUpdateIface3Slot01() = 0;
+	virtual void foundationAIUpdateIface3Slot02() = 0;
+	virtual void foundationAIUpdateIface3Slot03() = 0;
+	virtual void foundationAIUpdateIface3Slot04() = 0;
+	virtual void foundationAIUpdateIface3Slot05() = 0;
+	virtual void foundationAIUpdateIface3Slot06() = 0;
+	virtual void foundationAIUpdateIface3Slot07() = 0;
+	virtual void foundationAIUpdateIface3Slot08() = 0;
+	virtual void foundationAIUpdateIface3Slot09() = 0;
+	virtual void foundationAIUpdateIface3Slot10() = 0;
+	virtual void foundationAIUpdateIface3Slot11() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
@@ -119,6 +146,19 @@ public:
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getClassMemoryPool@SpawnPointProductionExitUpdate@@CAPAVMemoryPool@@XZ" )
 	BFME_TABLE_SLOT( updateModuleInterfaceAnchor, UpdateModuleInterface, "?update@SpawnPointProductionExitUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
+public:
+	BFME_TABLE_SLOT( interface3Anchor, FoundationAIUpdateIface3, "?getValue@Rva002D16C0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot01, FoundationAIUpdateIface3, "?reserveDoorForExit@SpawnPointProductionExitUpdate@@UAE?AW4ExitDoorType@@PBVThingTemplate@@PAVObject@@@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot02, FoundationAIUpdateIface3, "?exitObjectViaDoor@SpawnPointProductionExitUpdate@@UAEXPAVObject@@W4ExitDoorType@@@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot03, FoundationAIUpdateIface3, "?slot@Rva002D16F0@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot04, FoundationAIUpdateIface3, "?slot@Rva002D1450@@QAEXPAX@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot05, FoundationAIUpdateIface3, "?Rva00220650Value@@YGXH@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot06, FoundationAIUpdateIface3, "?m@Gen_00220660@@QAE_NXZ" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot07, FoundationAIUpdateIface3, "?discard@Rva002D16D0@@QAEXH@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot08, FoundationAIUpdateIface3, "?getValue@Rva002D16E0@@QBEHXZ" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot09, FoundationAIUpdateIface3, "?getNaturalRallyPoint@ExitInterface@@UBE_NAAUCoord3D@@_N@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot10, FoundationAIUpdateIface3, "?Rva002192F0ZeroRecords@@YG_NPAH0@Z" )
+	BFME_TABLE_SLOT( foundationAIUpdateIface3Slot11, FoundationAIUpdateIface3, "?Rva00219310Noop@@YAXXZ" )
 };
 
 // ??1SpawnPointProductionExitUpdate@@UAE@XZ

@@ -16,6 +16,11 @@ extern "C" void __identifier("?name@Rva0024F4A0Named@@QBEPBDXZ")() throw(...);
 class Thing;
 class ModuleData;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?b_0024f5b0@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva0024F810Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?shouldDoOnBuildComplete@CreateModule@@UBE_NXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModule
 {
@@ -40,7 +45,11 @@ typedef ExperienceLevelCreateIface1 BehaviorModuleInterface;
 class ExperienceLevelCreateIface2
 {
 public:
-	virtual void experienceLevelCreateIface2Anchor();
+	virtual void experienceLevelCreateIface2Anchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void experienceLevelCreateIface2Slot01() = 0;
+	virtual void experienceLevelCreateIface2Slot02() = 0;
 };
 
 // The base this constructor initialises is reached through ILT 0x00026CAB,
@@ -85,6 +94,10 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, BehaviorModule, "?m@Gen_0024f5a0@@QAEIXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, BehaviorModule, "?invoke@Rva0024F760Caller@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, BehaviorModule, "?getModuleNameKey@ExperienceLevelCreate@@UBE?AW4NameKeyType@@XZ" )
+public:
+	BFME_TABLE_SLOT( experienceLevelCreateIface2Anchor, ExperienceLevelCreateIface2, "?b_0024f5b0@@YAXXZ" )
+	BFME_TABLE_SLOT( experienceLevelCreateIface2Slot01, ExperienceLevelCreateIface2, "?apply@Rva0024F810Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( experienceLevelCreateIface2Slot02, ExperienceLevelCreateIface2, "?shouldDoOnBuildComplete@CreateModule@@UBE_NXZ" )
 };
 
 // ??0ExperienceLevelCreate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -32,6 +32,11 @@
 
 
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 // Coord3D is spelled with the class key here: retail's ILT slot for this body
 // names the third parameter PBVCoord3D@@, so the defining translation unit saw
 // a class-key Coord3D. The layout is the canonical 12-byte {Real x, y, z}; the
@@ -265,6 +270,11 @@ public:
 	Bool m_reinforcement;
 	unsigned char m_pad2b;
 	Int m_reinforcementID;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
 typedef char TeamInQueueSizeCheck[sizeof(TeamInQueue) == 0x30 ? 1 : -1];

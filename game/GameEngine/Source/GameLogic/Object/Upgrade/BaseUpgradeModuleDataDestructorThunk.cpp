@@ -3,6 +3,8 @@
 // immediates are masked so the same class shape reproduces it.
 // Open-BFME5: clean C++ lift of the ModuleData destructor.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class UpgradeModuleDataSub
 {
 public:
@@ -21,6 +23,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void baseUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 // TU-local name: this view keeps the primary base vtable the destructor

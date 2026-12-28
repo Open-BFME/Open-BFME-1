@@ -1,5 +1,21 @@
 // cl: /DNDEBUG /MD /EHsc
 #include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw( ... );
+extern "C" void __identifier( "?update@AutoFindHealingUpdate@@UAE?AW4UpdateSleepTime@@XZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_001ef410@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva001B3010Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113b40@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113B50Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00113B60@W3DLightDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?b_00113b70@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113D10@@YGXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0011a120@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva002814E0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_002815B0@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getClassMemoryPool@AutoFindHealingUpdate@@CAPAVMemoryPool@@XZ" )() throw( ... );
+extern "C" void __identifier( "?dup_00281400@@YAXXZ" )() throw( ... );
+
 extern "C" void __identifier("?Rva00119EE0@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva00119EF0ReturnZero@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva00119F40ReturnZero@@YAHXZ")() throw(...);
@@ -59,13 +75,28 @@ public:
 protected:
 	void *m_moduleData;
 	Object *m_object;
+public:
+	BFME_TABLE_BASE
+	virtual void objectModuleSlot01() = 0;
+	virtual void objectModuleSlot02() = 0;
+	virtual void objectModuleSlot03() = 0;
+	virtual void objectModuleSlot04() = 0;
+	virtual void objectModuleSlot05() = 0;
+	virtual void objectModuleSlot06() = 0;
+	virtual void objectModuleSlot07() = 0;
+	virtual void objectModuleSlot08() = 0;
+	virtual void objectModuleSlot09() = 0;
+	virtual void objectModuleSlot10() = 0;
 };
 
 // upstream layout: GameLogic/Module/UpdateModule.h
 class UpdateModuleInterface
 {
 public:
-	virtual void updateInterfaceAnchor();
+	virtual void updateInterfaceAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void updateModuleInterfaceSlot01() = 0;
 };
 
 // upstream layout: GameLogic/Module/BehaviorModule.h
@@ -196,6 +227,18 @@ public:
 	BFME_TABLE_SLOT( tableSlot38, BehaviorModuleInterface, "?Rva0011A100ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( tableSlot39, BehaviorModuleInterface, "?Rva001B2AE0Noop@@YGXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot40, BehaviorModuleInterface, "?Rva0011A110NoOp@@YGXH@Z" )
+public:
+	BFME_TABLE_SLOT( objectModuleSlot01, ObjectModule, "?m@Gen_001ef410@@QAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001B3010Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( objectModuleSlot05, ObjectModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot06, ObjectModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot07, ObjectModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot08, ObjectModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot09, ObjectModule, "?Rva00113D10@@YGXHH@Z" )
+	BFME_TABLE_SLOT( objectModuleSlot10, ObjectModule, "?m@Gen_0011a120@@QAEIXZ" )
+public:
+	BFME_TABLE_SLOT( updateModuleInterfaceSlot01, UpdateModuleInterface, "?getDisabledTypesToProcess@PropagandaTowerBehavior@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 // upstream layout: GameLogic/Module/AutoFindHealingUpdate.h
@@ -206,6 +249,13 @@ public:
 
 private:
 	int m_nextScanFrames;
+public:
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva002814E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?bfmeSeed@Gen_002815B0@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( objectModuleSlot04, ObjectModule, "?getClassMemoryPool@AutoFindHealingUpdate@@CAPAVMemoryPool@@XZ" )
+	BFME_TABLE_SLOT( objectModuleSlot05, ObjectModule, "?dup_00281400@@YAXXZ" )
+public:
+	BFME_TABLE_SLOT( updateInterfaceAnchor, UpdateModuleInterface, "?update@AutoFindHealingUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 };
 
 AutoFindHealingUpdate::AutoFindHealingUpdate(Thing *thing, const ModuleData *moduleData)

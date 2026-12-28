@@ -11,6 +11,14 @@ extern "C" void __identifier("?m@Gen_00219340@@QAEPADXZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@GiantBirdSlowDeathBehavior@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?name@Rva001FFC00Named@@QBEPBDXZ")() throw(...);
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?begin@DeathFlight001FFFC0@@QAEXPBVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCalcVND@BfmeThingVND@@QAEHPBUBfmeRectVND@@@Z" )() throw( ... );
+extern "C" void __identifier( "?isDieApplicable@Rva001F7080SlowDeathBehavior@@UBE_NPBVDamageInfo@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_001ffbf0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeTouchVT@BfmeOwnerVT@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?getDisabledTypesToProcess@OCLUpdate@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw( ... );
+
 class Gen_dtor_000b33c0
 {
 public:
@@ -43,10 +51,13 @@ typedef SlowDeathBehaviorSecondary BehaviorModuleInterface;
 class SlowDeathBehaviorTertiary
 {
 public:
-    virtual void slowDeathBehaviorTertiaryAnchor();
+    virtual void slowDeathBehaviorTertiaryAnchor() = 0;
 
 private:
     unsigned char m_data[0xc];
+public:
+	BFME_TABLE_BASE
+	virtual void slowDeathBehaviorTertiarySlot01() = 0;
 };
 
 class SlowDeathBehaviorDieInterface
@@ -59,7 +70,12 @@ public:
 class SlowDeathBehaviorInterface
 {
 public:
-    virtual void slowDeathBehaviorAnchor();
+    virtual void slowDeathBehaviorAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void slowDeathBehaviorInterfaceSlot01() = 0;
+	virtual void slowDeathBehaviorInterfaceSlot02() = 0;
+	virtual void slowDeathBehaviorInterfaceSlot03() = 0;
 };
 
 class Gen_dtor_00207da0 : public SlowDeathBehaviorPrimary,
@@ -97,6 +113,14 @@ public:
 	BFME_TABLE_SLOT( moduleSlot02, SlowDeathBehaviorPrimary, "?name@Rva001FFC00Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, SlowDeathBehaviorPrimary, "?bfmeSeed@Gen_001FFCA0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, SlowDeathBehaviorPrimary, "?getModuleNameKey@GiantBirdSlowDeathBehavior@@UBE?AW4NameKeyType@@XZ" )
+public:
+	BFME_TABLE_SLOT( slowDeathBehaviorTertiaryAnchor, SlowDeathBehaviorTertiary, "?bfmeTouchVT@BfmeOwnerVT@@QAEHXZ" )
+	BFME_TABLE_SLOT( slowDeathBehaviorTertiarySlot01, SlowDeathBehaviorTertiary, "?getDisabledTypesToProcess@OCLUpdate@@UBE?AV?$BitFlags@$0N@@@XZ" )
+public:
+	BFME_TABLE_SLOT( slowDeathBehaviorAnchor, SlowDeathBehaviorInterface, "?begin@DeathFlight001FFFC0@@QAEXPBVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( slowDeathBehaviorInterfaceSlot01, SlowDeathBehaviorInterface, "?bfmeCalcVND@BfmeThingVND@@QAEHPBUBfmeRectVND@@@Z" )
+	BFME_TABLE_SLOT( slowDeathBehaviorInterfaceSlot02, SlowDeathBehaviorInterface, "?isDieApplicable@Rva001F7080SlowDeathBehavior@@UBE_NPBVDamageInfo@@@Z" )
+	BFME_TABLE_SLOT( slowDeathBehaviorInterfaceSlot03, SlowDeathBehaviorInterface, "?m@Gen_001ffbf0@@QAE_NXZ" )
 };
 
 // ??1GiantBirdSlowDeathBehavior@@MAE@XZ

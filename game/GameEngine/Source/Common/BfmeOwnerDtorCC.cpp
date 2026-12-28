@@ -4,6 +4,21 @@
 // stores are compiler-generated, which is what puts the first one ahead of the
 // unwind state rather than after it.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GRva00739C40Deleting@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_0073a570@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?call@Rva00739F70@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?cleanup@Owner00739C90@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva00739F80@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?nestedMask@Rva0073A340@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?body@Rva0073A310@@QBEEXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0073A320@@QAEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva0073A330@@QAEPADXZ" )() throw( ... );
+extern "C" void __identifier( "?invokeAndSet@VirtualSlot3FlagThunk@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?flush@Rva00739DB0@@QAEXXZ" )() throw( ... );
+
 class BfmeElemCC
 {
 public:
@@ -38,6 +53,17 @@ public:
 	virtual ~BfmeBaseCC(void)
 	{
 	}
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeBaseCCSlot01, BfmeBaseCC, "??_GRva00739C40Deleting@@UAEPAXI@Z" )
+	virtual void bfmeBaseCCSlot02() = 0;
+	virtual void bfmeBaseCCSlot03() = 0;
+	virtual void bfmeBaseCCSlot04() = 0;
+	virtual void bfmeBaseCCSlot05() = 0;
+	virtual void bfmeBaseCCSlot06() = 0;
+	virtual void bfmeBaseCCSlot07() = 0;
+	virtual void bfmeBaseCCSlot08() = 0;
+	virtual void bfmeBaseCCSlot09() = 0;
 };
 
 class BfmeOwnerCC : public BfmeBaseCC
@@ -53,6 +79,19 @@ public:
 
 	char m_bfmePadCC[0x28];
 	BfmeElemCC m_bfmeElemsCC[1];
+public:
+	BFME_TABLE_SLOT( bfmeBaseCCSlot01, BfmeBaseCC, "??_GGen_dtor_0073a570@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot02, BfmeBaseCC, "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot03, BfmeBaseCC, "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot04, BfmeBaseCC, "?call@Rva00739F70@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot05, BfmeBaseCC, "?cleanup@Owner00739C90@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot06, BfmeBaseCC, "?body@Rva00739F80@@QBE_NXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot07, BfmeBaseCC, "?nestedMask@Rva0073A340@@QBEHXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot08, BfmeBaseCC, "?body@Rva0073A310@@QBEEXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot09, BfmeBaseCC, "?get@Rva0073A320@@QAEPADXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot10, BfmeBaseCC, "?get@Rva0073A330@@QAEPADXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot11, BfmeBaseCC, "?invokeAndSet@VirtualSlot3FlagThunk@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot12, BfmeBaseCC, "?flush@Rva00739DB0@@QAEXXZ" )
 };
 
 BfmeOwnerCC::~BfmeOwnerCC(void)

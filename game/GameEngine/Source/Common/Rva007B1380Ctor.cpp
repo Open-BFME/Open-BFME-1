@@ -1,5 +1,9 @@
 // cl: /O2 /Ob0
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_007b13a0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?dup_007af1f0@@YAXXZ" )() throw( ... );
+
 class Rva007B12F0Base
 {
 public:
@@ -8,6 +12,10 @@ public:
 
 private:
 	char m_pad[0x54];
+public:
+	BFME_TABLE_BASE
+	virtual void rva007B12F0BaseSlot01() = 0;
+	virtual void rva007B12F0BaseSlot02() = 0;
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0000af38@@YAXXZ
 // (game/gen_small/thunks_004.cpp, matched gen-thunk, target 0x00baf200), so bind it there.
@@ -20,6 +28,9 @@ class Rva007B1380 : public Rva007B12F0Base
 
 public:
 	Rva007B1380();
+public:
+	BFME_TABLE_SLOT( handle, Rva007B12F0Base, "??_GGen_dtor_007b13a0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( rva007B12F0BaseSlot01, Rva007B12F0Base, "?dup_007af1f0@@YAXXZ" )
 };
 
 Rva007B1380::Rva007B1380()

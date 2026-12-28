@@ -47,6 +47,38 @@
 // ??1Rva00802680Base@@UAE@XZ absent-from-retail
 // ??_GRva00802680Base@@UAEPAXI@Z absent-from-retail
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?get@Rva008022D0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008022E0Owner@@QBE?AVGetterWord@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008022F0Owner@@QBE_JXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802300DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802470Get@@QAEHPBD@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeAddFP@BfmeHostFP@@QAEHPBD0@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802310DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802320DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802E40DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802E50DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802E60Owner@@QBE?AVGetterWord@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802880DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802890DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?isSet@Rva008028A0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008028B0Owner@@QBE?AVGetterWord@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008028C0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008028D0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008028E0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva008028F0DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802900DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?clear@Rva00802BB0Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?forward@Rva00802910Owner@@QAEXHHHHHHHHPB_JIPAPBDIHH@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802970DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?at@T2OwnerC@@QAEPAUT2ElemC@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?find@T2OwnerC@@QAEPAUT2ElemC@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?assertFailed@Rva00802980Browser@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802210DwordField@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802220Owner@@QBE?AVGetterWord@@XZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00802230Owner@@QBE_JXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00802240@Rva00802380Owner@@QAEPAXPBD@Z" )() throw( ... );
+
 // ---------------------------------------------------------------- callees
 class Rva00800290Buffer
 {
@@ -108,6 +140,11 @@ public:
 
 	int m_field4;
 	int m_field8;
+public:
+	BFME_TABLE_BASE
+	virtual void rva00802EC0BaseSlot01() = 0;
+	virtual void rva00802EC0BaseSlot02() = 0;
+	virtual void rva00802EC0BaseSlot03() = 0;
 };
 
 class Rva00802EC0Owner : public Rva00802EC0Base
@@ -117,6 +154,10 @@ public:
 
 	Rva00800290Buffer m_a;      // +0x0C
 	Rva00800290Buffer m_b;      // +0x14
+public:
+	BFME_TABLE_SLOT( rva00802EC0BaseSlot01, Rva00802EC0Base, "?get@Rva00802E40DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802EC0BaseSlot02, Rva00802EC0Base, "?get@Rva00802E50DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802EC0BaseSlot03, Rva00802EC0Base, "?get@Rva00802E60Owner@@QBE?AVGetterWord@@XZ" )
 };
 
 Rva00802EC0Owner::~Rva00802EC0Owner()
@@ -135,6 +176,23 @@ public:
 
 	int m_field4;
 	int m_field8;
+public:
+	BFME_TABLE_BASE
+	virtual void rva00802CA0BaseSlot01() = 0;
+	virtual void rva00802CA0BaseSlot02() = 0;
+	virtual void rva00802CA0BaseSlot03() = 0;
+	virtual void rva00802CA0BaseSlot04() = 0;
+	virtual void rva00802CA0BaseSlot05() = 0;
+	virtual void rva00802CA0BaseSlot06() = 0;
+	virtual void rva00802CA0BaseSlot07() = 0;
+	virtual void rva00802CA0BaseSlot08() = 0;
+	virtual void rva00802CA0BaseSlot09() = 0;
+	virtual void rva00802CA0BaseSlot10() = 0;
+	virtual void rva00802CA0BaseSlot11() = 0;
+	virtual void rva00802CA0BaseSlot12() = 0;
+	virtual void rva00802CA0BaseSlot13() = 0;
+	virtual void rva00802CA0BaseSlot14() = 0;
+	virtual void rva00802CA0BaseSlot15() = 0;
 };
 
 class Rva00802CA0Owner : public Rva00802CA0Base
@@ -145,6 +203,22 @@ public:
 	Rva00800290Buffer m_a;          // +0x0C
 	Rva00800290Buffer m_b;          // +0x14
 	Rva00802A10       m_entries;    // +0x1C
+public:
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot01, Rva00802CA0Base, "?get@Rva00802880DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot02, Rva00802CA0Base, "?get@Rva00802890DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot03, Rva00802CA0Base, "?isSet@Rva008028A0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot04, Rva00802CA0Base, "?get@Rva008028B0Owner@@QBE?AVGetterWord@@XZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot05, Rva00802CA0Base, "?get@Rva008028C0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot06, Rva00802CA0Base, "?get@Rva008028D0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot07, Rva00802CA0Base, "?get@Rva008028E0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot08, Rva00802CA0Base, "?get@Rva008028F0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot09, Rva00802CA0Base, "?get@Rva00802900DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot10, Rva00802CA0Base, "?clear@Rva00802BB0Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot11, Rva00802CA0Base, "?forward@Rva00802910Owner@@QAEXHHHHHHHHPB_JIPAPBDIHH@Z" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot12, Rva00802CA0Base, "?get@Rva00802970DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot13, Rva00802CA0Base, "?at@T2OwnerC@@QAEPAUT2ElemC@@H@Z" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot14, Rva00802CA0Base, "?find@T2OwnerC@@QAEPAUT2ElemC@@H@Z" )
+	BFME_TABLE_SLOT( rva00802CA0BaseSlot15, Rva00802CA0Base, "?assertFailed@Rva00802980Browser@@QAEXH@Z" )
 };
 
 Rva00802CA0Owner::~Rva00802CA0Owner()
@@ -169,6 +243,12 @@ public:
 	virtual ~Rva00802380Base() {}
 
 	int m_field4;
+public:
+	BFME_TABLE_BASE
+	virtual void rva00802380BaseSlot01() = 0;
+	virtual void rva00802380BaseSlot02() = 0;
+	virtual void rva00802380BaseSlot03() = 0;
+	virtual void rva00802380BaseSlot04() = 0;
 };
 
 class Rva00802380Owner : public Rva00802380Base
@@ -183,6 +263,11 @@ public:
 	Rva00800630Owner  m_owner;      // +0x18
 	int               m_field24;
 	int               m_field28;
+public:
+	BFME_TABLE_SLOT( rva00802380BaseSlot01, Rva00802380Base, "?get@Rva00802210DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802380BaseSlot02, Rva00802380Base, "?get@Rva00802220Owner@@QBE?AVGetterWord@@XZ" )
+	BFME_TABLE_SLOT( rva00802380BaseSlot03, Rva00802380Base, "?get@Rva00802230Owner@@QBE_JXZ" )
+	BFME_TABLE_SLOT( rva00802380BaseSlot04, Rva00802380Base, "?rva00802240@Rva00802380Owner@@QAEPAXPBD@Z" )
 };
 
 Rva00802380Owner::Rva00802380Owner()
@@ -210,6 +295,16 @@ public:
 	int m_field4;
 	int m_field8;
 	int m_fieldC;
+public:
+	BFME_TABLE_BASE
+	virtual void rva00802680BaseSlot01() = 0;
+	virtual void rva00802680BaseSlot02() = 0;
+	virtual void rva00802680BaseSlot03() = 0;
+	virtual void rva00802680BaseSlot04() = 0;
+	virtual void rva00802680BaseSlot05() = 0;
+	virtual void rva00802680BaseSlot06() = 0;
+	virtual void rva00802680BaseSlot07() = 0;
+	virtual void rva00802680BaseSlot08() = 0;
 };
 
 class Rva00802680Owner : public Rva00802680Base
@@ -221,6 +316,15 @@ public:
 	Rva007F78E0Block  m_block;      // +0x20
 	Rva00800290Buffer m_b;          // +0x28
 	Rva00800290Buffer m_c;          // +0x30
+public:
+	BFME_TABLE_SLOT( rva00802680BaseSlot01, Rva00802680Base, "?get@Rva008022D0DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot02, Rva00802680Base, "?get@Rva008022E0Owner@@QBE?AVGetterWord@@XZ" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot03, Rva00802680Base, "?get@Rva008022F0Owner@@QBE_JXZ" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot04, Rva00802680Base, "?get@Rva00802300DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot05, Rva00802680Base, "?get@Rva00802470Get@@QAEHPBD@Z" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot06, Rva00802680Base, "?bfmeAddFP@BfmeHostFP@@QAEHPBD0@Z" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot07, Rva00802680Base, "?get@Rva00802310DwordField@@QBEHXZ" )
+	BFME_TABLE_SLOT( rva00802680BaseSlot08, Rva00802680Base, "?get@Rva00802320DwordField@@QBEHXZ" )
 };
 
 Rva00802680Owner::~Rva00802680Owner()

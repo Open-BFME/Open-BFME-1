@@ -1,6 +1,26 @@
 // cl: /DNDEBUG /MD /EHsc
 
 #include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@ObjectModule@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva00113D30Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00113D50Caller@@QAEXPAVRva00113D50Target@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00113b40@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113B50Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00113B60@W3DLightDraw@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?b_00113b70@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00113D10@@YGXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_001ef410@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva001B2AF0Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva001EF3D0Caller@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?name@Rva001B3010Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0011a120@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva001C0E60Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?name@Rva001C0F80Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_00256360@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getModuleNameKey@ObjectDefectionHelper@@UBE?AW4NameKeyType@@XZ" )() throw( ... );
+
 extern "C" void __identifier("?Rva00119EE0@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva00119EF0ReturnZero@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva00119F40ReturnZero@@YAHXZ")() throw(...);
@@ -51,6 +71,17 @@ public:
 
 private:
 	unsigned int m_storage[2];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( objectModuleSlot01, ObjectModule, "?loadPostProcess@ObjectModule@@MAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva00113D30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?invoke@Rva00113D50Caller@@QAEXPAVRva00113D50Target@@@Z" )
+	virtual void objectModuleSlot04() = 0;
+	BFME_TABLE_SLOT( objectModuleSlot05, ObjectModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot06, ObjectModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot07, ObjectModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot08, ObjectModule, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot09, ObjectModule, "?Rva00113D10@@YGXHH@Z" )
 };
 
 extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
@@ -151,6 +182,10 @@ public:
 	BFME_TABLE_SLOT( tableSlot38, BehaviorModuleInterface, "?Rva0011A100ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( tableSlot39, BehaviorModuleInterface, "?Rva001B2AE0Noop@@YGXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot40, BehaviorModuleInterface, "?Rva0011A110NoOp@@YGXH@Z" )
+public:
+	BFME_TABLE_SLOT( objectModuleSlot01, ObjectModule, "?m@Gen_001ef410@@QAEXXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001B2AF0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?invoke@Rva001EF3D0Caller@@QAEXPAVFlagPairTarget@@@Z" )
 };
 
 extern "C" void __identifier("?update@ObjectDefectionHelper@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
@@ -175,12 +210,19 @@ private:
 	unsigned int m_storage[3];
 public:
 	BFME_TABLE_SLOT( tableSlot08, BehaviorModuleInterface, "?getUpdate@UpdateModule@@UAEPAVUpdateModuleInterface@@XZ" )
+public:
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001B3010Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?handle@Gen002B2080@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( objectModuleSlot10, ObjectModule, "?m@Gen_0011a120@@QAEIXZ" )
 };
 
 class ObjectHelper : public UpdateModule
 {
 public:
 	virtual ~ObjectHelper();
+public:
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001C0E60Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ObjectDefectionHelper.h
@@ -190,6 +232,10 @@ public:
 	static void forceDestructorEmission();
 protected:
 	virtual ~ObjectDefectionHelper();
+public:
+	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001C0F80Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?bfmeSeed@Gen_00256360@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( objectModuleSlot04, ObjectModule, "?getModuleNameKey@ObjectDefectionHelper@@UBE?AW4NameKeyType@@XZ" )
 };
 
 ObjectDefectionHelper::~ObjectDefectionHelper()

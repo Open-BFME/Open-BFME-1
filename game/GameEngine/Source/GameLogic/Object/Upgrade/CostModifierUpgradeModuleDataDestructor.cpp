@@ -16,6 +16,8 @@ class Gen002D4C00Vector;
 namespace _STL
 {
 	template <bool threads, int instance>
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 	class __node_alloc
 	{
 		friend class ::Gen002D4C00Vector;
@@ -76,6 +78,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void costModifierUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void costModifierUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void costModifierUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 class __declspec(novtable) CostModifierUpgradeModuleDataIntermediateBase

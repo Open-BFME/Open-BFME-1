@@ -9,6 +9,12 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../Libraries/Include/Lib/Coord3D.h"
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeGoFHG@@YGXPAX000@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@ParticleSystemFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo923A@BfmeThing923A@@QAEXPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ClientRandomValue.h
 class GameClientRandomVariable
 {
@@ -39,6 +45,12 @@ protected:
 
 private:
 	unsigned char m_bfmeBaseData[0xAC];
+public:
+	BFME_TABLE_BASE
+	virtual void fXNuggetSlot01() = 0;
+	virtual void fXNuggetSlot02() = 0;
+	virtual void fXNuggetSlot03() = 0;
+	virtual void fXNuggetSlot04() = 0;
 };
 
 class ParticleSystemFXNugget : public FXNugget
@@ -76,6 +88,11 @@ private:
 	Bool m_onlyIfOnLand;
 	Bool m_onlyIfOnWater;
 	Coord3D m_targetOffset;
+public:
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?bfmeGoFHG@@YGXPAX000@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@ParticleSystemFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?bfmeGo923A@BfmeThing923A@@QAEXPAX0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 ParticleSystemFXNugget::ParticleSystemFXNugget()

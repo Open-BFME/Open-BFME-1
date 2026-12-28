@@ -3,6 +3,11 @@
 void *__cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void *block);
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Delete_This@RefCountClass@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GRefCountClass@@MAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "??_G?$ShareBufferClass@PAVTextureClass@@@@UAEPAXI@Z" )() throw( ... );
+
 class TextureBaseClass
 {
 public:
@@ -34,7 +39,10 @@ class __declspec(novtable) RefCountClass
 public:
 	enum NoInitClass { NoInit };
 	__forceinline RefCountClass( NoInitClass ) {}
-	virtual void Delete_This();
+	virtual void Delete_This() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void refCountClassSlot01() = 0;
 };
 
 class BfmeBaseVVE : public RefCountClass
@@ -43,6 +51,9 @@ public:
 	BfmeBaseVVE() : RefCountClass( NoInit ), m_bfmeRefs( 1 ) {}
 	~BfmeBaseVVE() { }
 	int m_bfmeRefs;
+public:
+	BFME_TABLE_SLOT( Delete_This, RefCountClass, "?Delete_This@RefCountClass@@UAEXXZ" )
+	BFME_TABLE_SLOT( refCountClassSlot01, RefCountClass, "??_GRefCountClass@@MAEPAXI@Z" )
 };
 
 class BfmeOwnVVE : public BfmeBaseVVE
@@ -54,6 +65,8 @@ public:
 	BfmeElemVVE *m_bfme0C;
 	int m_bfme10;
 	int m_bfme14;
+public:
+	BFME_TABLE_SLOT( refCountClassSlot01, RefCountClass, "??_G?$ShareBufferClass@PAVTextureClass@@@@UAEPAXI@Z" )
 };
 
 BfmeOwnVVE::BfmeOwnVVE( const BfmeOwnVVE & that )

@@ -19,6 +19,8 @@
 class Thing;
 class ModuleData;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class ObjectModule
 {
 public:
@@ -63,7 +65,11 @@ private:
 class Rva001EE620
 {
 public:
-	virtual void isAlreadyUpgraded();
+	virtual void isAlreadyUpgraded() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void rva001EE620Slot01() = 0;
+	virtual void rva001EE620Slot02() = 0;
 };
 
 // UpgradeModule's own four tables are installed by hand: 0x010A36E0 and

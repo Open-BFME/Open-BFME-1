@@ -56,6 +56,36 @@ extern const FieldParse AttachedModelFXNuggetFieldParse[];
 extern const FieldParse LaserFXNuggetFieldParse[];
 extern const FieldParse TerrainScorchFXNuggetFieldParse[];
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?method@Rva00429B30Wrapper@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00429A80Owner@@QAEXHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@AttachedModelFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGatherAssets@Rva0042C5A0Nugget@@QBEXPAURva001408C0AssetList@@PAX@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
+extern "C" void __identifier( "??_GCameraShakerVolumeFXNugget@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@CameraShakerVolumeFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@CameraShakerVolumeFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?noop@Rva004298E0Object@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_00429a00@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@ViewShakeFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@FXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva004299F0Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_00429c80@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@TerrainScorchFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00429C70Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GSoundFXNugget@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@SoundFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@SoundFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00428A50Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "??_GEvaEventFXNugget@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00428870Owner@@QAEXHHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@EvaEventFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva00428930Owner@@QAEXHH@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva004297A0Wrapper@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXPos@LaserFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )() throw( ... );
+extern "C" void __identifier( "?doFXObj@LaserFXNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00429490@@YGXPAX0@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 class MultiIniFieldParse
 {
@@ -88,10 +118,16 @@ class FXNugget
 {
 public:
 	FXNugget();
-	virtual void v0();
+	virtual void v0() = 0;
 
 	int m_field04;
 	char m_unreconstructed_08[ 0xb4 - 8 ];
+public:
+	BFME_TABLE_BASE
+	virtual void fXNuggetSlot01() = 0;
+	virtual void fXNuggetSlot02() = 0;
+	virtual void fXNuggetSlot03() = 0;
+	virtual void fXNuggetSlot04() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/FXList.h
@@ -117,6 +153,12 @@ public:
 
 private:
 	char *m_soundName;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GSoundFXNugget@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@SoundFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@SoundFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?method@Rva00428A50Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void SoundFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -142,6 +184,12 @@ public:
 
 private:
 	int m_shake;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GGen_dtor_00429a00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@ViewShakeFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@FXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?method@Rva004299F0Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void ViewShakeFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -166,6 +214,12 @@ public:
 	static void parse( INI *, void *, void *, const void * );
 
 	int m_evaEventOwner, m_evaEventAlly, m_evaEventEnemy;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GEvaEventFXNugget@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?method@Rva00428870Owner@@QAEXHHHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@EvaEventFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?method@Rva00428930Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void EvaEventFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -198,6 +252,12 @@ public:
 
 	int m_fieldB4, m_fieldB8, m_fieldBC;
 	int m_radius, m_durationSeconds, m_amplitudeDegrees;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GCameraShakerVolumeFXNugget@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@CameraShakerVolumeFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@CameraShakerVolumeFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?noop@Rva004298E0Object@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void CameraShakerVolumeFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -223,6 +283,12 @@ public:
 	int m_modelName;
 	char m_randomlyRotate;
 	int m_expireTimer;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "?method@Rva00429B30Wrapper@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?method@Rva00429A80Owner@@QAEXHHHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@AttachedModelFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?bfmeGatherAssets@Rva0042C5A0Nugget@@QBEXPAURva001408C0AssetList@@PAX@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void AttachedModelFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -248,6 +314,12 @@ public:
 	int m_laserName;
 	char m_laserBackwards;
 	char m_unreconstructed_b9[ 0xc8 - 0xbc + 3 ];
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "?method@Rva004297A0Wrapper@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@LaserFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@LaserFXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?Rva00429490@@YGXPAX0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void LaserFXNugget::parse( INI *ini, void *instance, void *, const void * )
@@ -274,6 +346,12 @@ public:
 private:
 	int m_scorch;
 	float m_radius;
+public:
+	BFME_TABLE_SLOT( v0, FXNugget, "??_GGen_dtor_00429c80@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot01, FXNugget, "?doFXPos@TerrainScorchFXNugget@@UBEXPBUCoord3D@@PBVMatrix3D@@M0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot02, FXNugget, "?doFXObj@FXNugget@@UBEXPBVObject@@0@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot03, FXNugget, "?method@Rva00429C70Owner@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( fXNuggetSlot04, FXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
 };
 
 void TerrainScorchFXNugget::parse( INI *ini, void *instance, void *, const void * )

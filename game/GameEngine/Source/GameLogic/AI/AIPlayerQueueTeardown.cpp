@@ -32,10 +32,43 @@
 // The build queue head at +0x04 is the same field AIPlayerDozer.cpp walks when
 // it asks whether a dozer has already been ordered.
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@AIPlayer@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00160e40@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeAccept@Gen_00168910@@AAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?computeSuperweaponTarget@AIPlayer@@UAE_NPBVSpecialPowerTemplate@@PAUCoord3D@@HM@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoCAA@BfmeThingCAA@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?newMap@AIPlayer@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?onUnitProduced@AIPlayer@@UAEXPAVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?onStructureProduced@AIPlayer@@UAEXPAVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?buildSpecificAITeam@AIPlayer@@UAEXPAVTeamPrototype@@_N@Z" )() throw( ... );
+extern "C" void __identifier( "?recruitSpecificAITeam@AIPlayer@@UAEXPAVTeamPrototype@@MPBVCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00160E00False@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva00160E10Zero@@YAHXZ" )() throw( ... );
+extern "C" void __identifier( "?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?repairStructure@AIPlayer@@UAEXW4ObjectID@@@Z" )() throw( ... );
+extern "C" void __identifier( "?selectSkillset@AIPlayer@@UAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?checkReadyTeams@AIPlayer@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?checkQueuedTeams@AIPlayer@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?update@BfmeThingDTK@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?doUpgradesAndSkills@AIPlayer@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?findDozer@AIPlayer@@MAEPAVObject@@PBUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?queueDozer@AIPlayer@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?selectTeamToBuild@AIPlayer@@MAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?selectTeamToReinforce@AIPlayer@@MAE_NH@Z" )() throw( ... );
+extern "C" void __identifier( "?startTraining@AIPlayer@@MAE_NPAVWorkOrder@@_NVAsciiString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?isAGoodIdeaToBuildTeam@AIPlayer@@MAE_NPAVTeamPrototype@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoDTK@BfmeThingDTK@@QAEXXZ" )() throw( ... );
+
 class PlayerController
 {
 protected:
 	virtual ~PlayerController() {}
+public:
+	BFME_TABLE_BASE
+	virtual void playerControllerSlot01() = 0;
+	virtual void playerControllerSlot02() = 0;
+	virtual void playerControllerSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
@@ -101,6 +134,33 @@ public:
 private:
 	TeamInQueue *m_buildQueueHead;				// +0x04
 	TeamInQueue *m_readyQueueHead;				// +0x08
+public:
+	BFME_TABLE_SLOT( playerControllerSlot01, PlayerController, "?loadPostProcess@AIPlayer@@MAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot02, PlayerController, "?m@Gen_00160e40@@QAEIXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot03, PlayerController, "?bfmeAccept@Gen_00168910@@AAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot04, PlayerController, "?computeSuperweaponTarget@AIPlayer@@UAE_NPBVSpecialPowerTemplate@@PAUCoord3D@@HM@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot05, PlayerController, "?bfmeGoCAA@BfmeThingCAA@@QAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot06, PlayerController, "?newMap@AIPlayer@@UAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot07, PlayerController, "?onUnitProduced@AIPlayer@@UAEXPAVObject@@0@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot08, PlayerController, "?onStructureProduced@AIPlayer@@UAEXPAVObject@@0@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot09, PlayerController, "?buildSpecificAITeam@AIPlayer@@UAEXPAVTeamPrototype@@_N@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot10, PlayerController, "?recruitSpecificAITeam@AIPlayer@@UAEXPAVTeamPrototype@@MPBVCoord3D@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot11, PlayerController, "?get@Rva00160E00False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot12, PlayerController, "?Rva00160E10Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot13, PlayerController, "?evaluate@AddressPredicate00160E20@@QAE_NPAX0@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot14, PlayerController, "?repairStructure@AIPlayer@@UAEXW4ObjectID@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot15, PlayerController, "?selectSkillset@AIPlayer@@UAEXH@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot16, PlayerController, "?checkReadyTeams@AIPlayer@@MAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot17, PlayerController, "?checkQueuedTeams@AIPlayer@@MAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot18, PlayerController, "?update@BfmeThingDTK@@QAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot19, PlayerController, "?doUpgradesAndSkills@AIPlayer@@MAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot20, PlayerController, "?findDozer@AIPlayer@@MAEPAVObject@@PBUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot21, PlayerController, "?queueDozer@AIPlayer@@MAEXXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot22, PlayerController, "?selectTeamToBuild@AIPlayer@@MAE_NXZ" )
+	BFME_TABLE_SLOT( playerControllerSlot23, PlayerController, "?selectTeamToReinforce@AIPlayer@@MAE_NH@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot24, PlayerController, "?startTraining@AIPlayer@@MAE_NPAVWorkOrder@@_NVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot25, PlayerController, "?isAGoodIdeaToBuildTeam@AIPlayer@@MAE_NPAVTeamPrototype@@@Z" )
+	BFME_TABLE_SLOT( playerControllerSlot26, PlayerController, "?bfmeGoDTK@BfmeThingDTK@@QAEXXZ" )
 };
 
 // ?removeAll_TeamBuildQueue@AIPlayer@@QAEXP6AXPAVTeamInQueue@@@Z@Z

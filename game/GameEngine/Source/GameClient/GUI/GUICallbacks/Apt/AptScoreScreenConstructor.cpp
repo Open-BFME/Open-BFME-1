@@ -5,6 +5,25 @@
 
 #include "ascii_string.h"
 #include <vector>
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_00571860@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva005717C0FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_005718a0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva00571810FunctorInvoke@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1076A@BfmeQ1076@@QAEHHDD@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00574500@BfmeAptScreenScoreScreen@@QAEHHII@Z" )() throw( ... );
+extern "C" void __identifier( "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1013B@BfmeB1013@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477D80@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00579030@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?has@Rva004653C0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?raise@Rva005701A0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva005701C0Noop@@YAXXZ" )() throw( ... );
+
 struct Gen00574BC0 {
   int field00;
   AsciiString field04;
@@ -50,6 +69,21 @@ class Rva00578160Primary {
 public:
   virtual ~Rva00578160Primary();
   char field04[0x214];
+public:
+	BFME_TABLE_BASE
+	virtual void rva00578160PrimarySlot01() = 0;
+	virtual void rva00578160PrimarySlot02() = 0;
+	virtual void rva00578160PrimarySlot03() = 0;
+	virtual void rva00578160PrimarySlot04() = 0;
+	virtual void rva00578160PrimarySlot05() = 0;
+	virtual void rva00578160PrimarySlot06() = 0;
+	virtual void rva00578160PrimarySlot07() = 0;
+	virtual void rva00578160PrimarySlot08() = 0;
+	virtual void rva00578160PrimarySlot09() = 0;
+	virtual void rva00578160PrimarySlot10() = 0;
+	virtual void rva00578160PrimarySlot11() = 0;
+	virtual void rva00578160PrimarySlot12() = 0;
+	virtual void rva00578160PrimarySlot13() = 0;
 };
 class __declspec(novtable) Rva00465200GameWindow {
 public:
@@ -79,8 +113,11 @@ struct Rva00578160Fields294 {
 class FunctorWrapperHead {
 public:
   FunctorWrapperHead() : m_refCount(0) {}
-  virtual void functorWrapperAnchor();
+  virtual void functorWrapperAnchor() = 0;
   unsigned m_refCount;
+public:
+	BFME_TABLE_BASE
+	virtual void functorWrapperHeadSlot01() = 0;
 };
 typedef void (BfmeAptScreenScoreScreen::*ProviderMethod)(int, char *, bool);
 typedef void (BfmeAptScreenScoreScreen::*InitMethod)(const char *, void *,
@@ -102,11 +139,17 @@ class Rva00571780FunctorWrapper : public FunctorWrapperHead {
 public:
   Rva00571780FunctorWrapper(const ProviderBinding &b) : m_binding(b) {}
   ProviderBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_00571860@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva005717C0FunctorInvoke@@QAEXXZ" )
 };
 class Rva005717D0FunctorWrapper : public FunctorWrapperHead {
 public:
   Rva005717D0FunctorWrapper(const InitBinding &b) : m_binding(b) {}
   InitBinding m_binding;
+public:
+	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_005718a0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva00571810FunctorInvoke@@QAEXXZ" )
 };
 class Rva00572D10FunctorHolder {
 public:
@@ -226,6 +269,20 @@ private:
   int m_slot328;
   int m_slot32c;
   AsciiString m_s330;
+public:
+	BFME_TABLE_SLOT( rva00578160PrimarySlot01, Rva00578160Primary, "?bfmeGo1076A@BfmeQ1076@@QAEHHDD@Z" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot02, Rva00578160Primary, "?rva00574500@BfmeAptScreenScoreScreen@@QAEHHII@Z" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot03, Rva00578160Primary, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot04, Rva00578160Primary, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot05, Rva00578160Primary, "?bfmeGo1013B@BfmeB1013@@QAEHXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot06, Rva00578160Primary, "?is@Rva00477D80@@QBE_NXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot07, Rva00578160Primary, "?m@Gen_00579030@@QAEIXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot08, Rva00578160Primary, "?is@Rva00477DD0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot09, Rva00578160Primary, "?has@Rva004653C0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot10, Rva00578160Primary, "?m@Gen_004653e0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot11, Rva00578160Primary, "?Rva004653F0True@@YA_NXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot12, Rva00578160Primary, "?raise@Rva005701A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00578160PrimarySlot13, Rva00578160Primary, "?Rva005701C0Noop@@YAXXZ" )
 };
 
 typedef char CheckAptBaseSize[sizeof(_bfme_AptGameWindow) == 0x258 ? 1 : -1];

@@ -5,6 +5,11 @@
 // constructor at 0x008AB8B0 (vtable 0x01136854); its vtable store is dead and
 // the compiler drops it, which is why fields +0x04..+0x14 precede the store.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GRva008BE450SizedDeleting@@UAEPAXI@Z" )() throw( ... );
+
 struct BfmeStringData3AF0
 {
 	unsigned short m_refCount;
@@ -43,6 +48,10 @@ protected:
 	void *m_bfme0c;
 	void *m_bfme10;
 	unsigned char m_bfme14;
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeBase1286Slot01, BfmeBase1286, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBase1286Slot02, BfmeBase1286, "?go@Rva008A2C60@@QAEXXZ" )
 };
 
 class Rva008BE450SizedDeleting : public BfmeBase1286
@@ -78,6 +87,8 @@ private:
 	unsigned int m_lowBits : 3;
 	unsigned int m_globalBit : 1;
 	unsigned int m_remainingBits : 28;
+public:
+	BFME_TABLE_SLOT( bfmeBase1286Slot01, BfmeBase1286, "??_GRva008BE450SizedDeleting@@UAEPAXI@Z" )
 };
 
 Rva008BE450SizedDeleting::Rva008BE450SizedDeleting()

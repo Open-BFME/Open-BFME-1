@@ -47,6 +47,11 @@
 enum { MAX_UNIT_TYPES = 7 };
 enum { TEAM_SINGLETON = 0x01 };
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 // BFME declares Coord3D as a class: retail's ILT order confirms this method's
 // PBVCoord3D decoration, as for AISkirmishPlayer's slot-10 override.
 // class-gate: allow Coord3D retail's ILT slot for this body spells the third parameter PBVCoord3D@@ (class key); the canonical header's struct spelling mangles PBUCoord3D@@, which tools/ilt_oracle.py contradicts.
@@ -291,6 +296,11 @@ public:
 	Bool m_stopQueueing;						// +0x29
 	Bool m_reinforcement;						// +0x2A
 	Int m_reinforcementID;						// +0x2C
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h

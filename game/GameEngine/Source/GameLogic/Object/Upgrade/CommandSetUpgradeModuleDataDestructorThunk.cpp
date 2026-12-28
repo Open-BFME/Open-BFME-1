@@ -5,6 +5,8 @@
 // +0x08, and an AsciiString at +0x70.  The derived vtable is suppressed by
 // novtable; the primary base's inline destructor restores the base vtable.
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+
 class CommandSetUpgradeModuleDataPrimaryBase
 {
 public:
@@ -12,6 +14,11 @@ public:
 
 private:
 	unsigned int m_04;
+public:
+	BFME_TABLE_BASE
+	virtual void commandSetUpgradeModuleDataPrimaryBaseSlot01() = 0;
+	virtual void commandSetUpgradeModuleDataPrimaryBaseSlot02() = 0;
+	virtual void commandSetUpgradeModuleDataPrimaryBaseSlot03() = 0;
 };
 
 class AttributeModifierAuraUpdateModuleDataMemberD

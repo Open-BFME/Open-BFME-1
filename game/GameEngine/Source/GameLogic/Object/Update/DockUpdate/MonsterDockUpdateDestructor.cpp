@@ -8,6 +8,28 @@ extern "C" void __identifier("?loadPostProcess@DockUpdate@@MAEXXZ")() throw(...)
 extern "C" void __identifier("?m@Gen_002cda90@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?update@DockUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
 
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?isClearToApproach@DockUpdate@@UBE_NPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?reserveApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )() throw( ... );
+extern "C" void __identifier( "?advanceApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )() throw( ... );
+extern "C" void __identifier( "?isClearToEnter@DockUpdate@@UBE_NPBVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?isClearToAdvance@DockUpdate@@UBE_NPBVObject@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?getEnterPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getDockPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?getExitPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onApproachReached@MonsterDockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGoTGB@BfmeThingTGB@@QAEXH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva002CDF00@Rva002CDF00Host@@QAEXPAVRva002CDF00Thing@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onExitReached@MonsterDockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?action@MonsterDockUpdate@@UAE_NPAVObject@@0@Z" )() throw( ... );
+extern "C" void __identifier( "?cancelDock@DockUpdate@@UAEXPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva002CDAC0@@QBEEXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_002cdad0@@QAEXD@Z" )() throw( ... );
+extern "C" void __identifier( "?check@Rva002CDBF0@@QAE_NPAVObject@@@Z" )() throw( ... );
+extern "C" void __identifier( "?setDockCrippled@DockUpdate@@UAEX_N@Z" )() throw( ... );
+extern "C" void __identifier( "?isAllowPassthroughType@DockUpdate@@UAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_002ccea0@@QAE_NXZ" )() throw( ... );
+
 class DockUpdate
 {
 protected:
@@ -41,7 +63,28 @@ public:
 class DockUpdateInterface
 {
 public:
-	virtual void dockAnchor();
+	virtual void dockAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void dockUpdateInterfaceSlot01() = 0;
+	virtual void dockUpdateInterfaceSlot02() = 0;
+	virtual void dockUpdateInterfaceSlot03() = 0;
+	virtual void dockUpdateInterfaceSlot04() = 0;
+	virtual void dockUpdateInterfaceSlot05() = 0;
+	virtual void dockUpdateInterfaceSlot06() = 0;
+	virtual void dockUpdateInterfaceSlot07() = 0;
+	virtual void dockUpdateInterfaceSlot08() = 0;
+	virtual void dockUpdateInterfaceSlot09() = 0;
+	virtual void dockUpdateInterfaceSlot10() = 0;
+	virtual void dockUpdateInterfaceSlot11() = 0;
+	virtual void dockUpdateInterfaceSlot12() = 0;
+	virtual void dockUpdateInterfaceSlot13() = 0;
+	virtual void dockUpdateInterfaceSlot14() = 0;
+	virtual void dockUpdateInterfaceSlot15() = 0;
+	virtual void dockUpdateInterfaceSlot16() = 0;
+	virtual void dockUpdateInterfaceSlot17() = 0;
+	virtual void dockUpdateInterfaceSlot18() = 0;
+	virtual void dockUpdateInterfaceSlot19() = 0;
 };
 
 class MonsterDockUpdate : public DockUpdate,
@@ -83,6 +126,27 @@ public:
 	BFME_TABLE_SLOT( moduleSlot10, DockUpdate, "?m@Gen_0011a120@@QAEIXZ" )
 	BFME_TABLE_SLOT( updateSlot00, UpdateModuleInterface, "?update@DockUpdate@@UAE?AW4UpdateSleepTime@@XZ" )
 	BFME_UPDATE_MODULE_SLOT_01
+public:
+	BFME_TABLE_SLOT( dockAnchor, DockUpdateInterface, "?isClearToApproach@DockUpdate@@UBE_NPBVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot01, DockUpdateInterface, "?reserveApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot02, DockUpdateInterface, "?advanceApproachPosition@DockUpdate@@UAE_NPAVObject@@PAUCoord3D@@PAH@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot03, DockUpdateInterface, "?isClearToEnter@DockUpdate@@UBE_NPBVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot04, DockUpdateInterface, "?isClearToAdvance@DockUpdate@@UBE_NPBVObject@@H@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot05, DockUpdateInterface, "?getEnterPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot06, DockUpdateInterface, "?getDockPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot07, DockUpdateInterface, "?getExitPosition@DockUpdate@@UAEXPAVObject@@PAUCoord3D@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot08, DockUpdateInterface, "?onApproachReached@MonsterDockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot09, DockUpdateInterface, "?bfmeGoTGB@BfmeThingTGB@@QAEXH@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot10, DockUpdateInterface, "?rva002CDF00@Rva002CDF00Host@@QAEXPAVRva002CDF00Thing@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot11, DockUpdateInterface, "?onExitReached@MonsterDockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot12, DockUpdateInterface, "?action@MonsterDockUpdate@@UAE_NPAVObject@@0@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot13, DockUpdateInterface, "?cancelDock@DockUpdate@@UAEXPAVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot14, DockUpdateInterface, "?method@Rva002CDAC0@@QBEEXZ" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot15, DockUpdateInterface, "?m@Gen_002cdad0@@QAEXD@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot16, DockUpdateInterface, "?check@Rva002CDBF0@@QAE_NPAVObject@@@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot17, DockUpdateInterface, "?setDockCrippled@DockUpdate@@UAEX_N@Z" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot18, DockUpdateInterface, "?isAllowPassthroughType@DockUpdate@@UAE_NXZ" )
+	BFME_TABLE_SLOT( dockUpdateInterfaceSlot19, DockUpdateInterface, "?m@Gen_002ccea0@@QAE_NXZ" )
 };
 
 MonsterDockUpdate::~MonsterDockUpdate()

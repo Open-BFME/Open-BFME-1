@@ -23,10 +23,20 @@ namespace _STL
 	template <> _List_base<Object*, allocator<Object*> >::~_List_base();
 }
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TunnelTracker@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?name@Rva000F8A30Named@@QBEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TunnelTracker@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 class BfmeBaseE
 {
 public:
 	virtual ~BfmeBaseE(void) {}
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeBaseESlot01() = 0;
+	virtual void bfmeBaseESlot02() = 0;
+	virtual void bfmeBaseESlot03() = 0;
 };
 
 class Gen_000F8A40 : public BfmeBaseE
@@ -38,6 +48,10 @@ private:
 	_STL::list<int> m_bfmeFirst;				// +0x04
 	_STL::list<Object*> m_bfmeSecond;				// +0x08
 	_STL::list<int> m_bfmeThird;				// +0x0C
+public:
+	BFME_TABLE_SLOT( bfmeBaseESlot01, BfmeBaseE, "?loadPostProcess@TunnelTracker@@MAEXXZ" )
+	BFME_TABLE_SLOT( bfmeBaseESlot02, BfmeBaseE, "?name@Rva000F8A30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( bfmeBaseESlot03, BfmeBaseE, "?xfer@TunnelTracker@@MAEXPAVXfer@@@Z" )
 };
 
 // ??1Gen_000F8A40@@UAE@XZ

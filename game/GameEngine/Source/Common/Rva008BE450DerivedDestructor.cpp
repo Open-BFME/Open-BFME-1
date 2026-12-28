@@ -1,6 +1,11 @@
 // ??1Rva008BE450SizedDeleting@@UAE@XZ
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??_GRva008BE450SizedDeleting@@UAEPAXI@Z" )() throw( ... );
+
 struct BfmeStringData1286
 {
 	unsigned short m_refCount;
@@ -82,6 +87,10 @@ protected:
 	BfmeNestedBlock1286 *m_nested;
 	BfmeChildB *m_child;
 	char m_padding14[0x18 - 0x14];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeBase1286Slot01, BfmeBase1286, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBase1286Slot02, BfmeBase1286, "?go@Rva008A2C60@@QAEXXZ" )
 };
 
 class Rva008BE450SizedDeleting : public BfmeBase1286
@@ -100,6 +109,8 @@ private:
 	Gen_uwm_008ad330 *volatile m_heapString68;
 	char m_padding6c[0x74 - 0x6c];
 	unsigned char m_flags74;
+public:
+	BFME_TABLE_SLOT( bfmeBase1286Slot01, BfmeBase1286, "??_GRva008BE450SizedDeleting@@UAEPAXI@Z" )
 };
 
 Rva008BE450SizedDeleting::~Rva008BE450SizedDeleting()

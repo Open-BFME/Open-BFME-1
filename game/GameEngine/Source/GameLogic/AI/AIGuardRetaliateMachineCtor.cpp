@@ -43,6 +43,26 @@ class State;
 
 typedef bool (*StateTransFuncPtr)( State *, void * );
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GAIGuardRetaliateReturnState@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?loadPostProcess@AIGuardRetaliateReturnState@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_0015ec90@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeSeed@Gen_0015E860@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
+extern "C" void __identifier( "?onEnter@AIGuardRetaliateReturnState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?onExit@AIInternalMoveToStateOnExitShim@@QAEXW4StateExitType@@@Z" )() throw( ... );
+extern "C" void __identifier( "?update@AIGuardRetaliateReturnState@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
+extern "C" void __identifier( "?isIdle@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isAttack@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isBusy@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isEntering@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?isExiting@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AA0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AB0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AC0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AD0@State@@UBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva000A1AE0@State@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?computePath@AIInternalMoveToState@@MAE_NXZ" )() throw( ... );
+
 struct StateConditionInfo
 {
 	StateConditionInfo( StateTransFuncPtr testFunction, unsigned int stateID, void *data )
@@ -83,7 +103,26 @@ class AIInternalMoveToState
 public:
 	AIInternalMoveToState( StateMachine *machine, AsciiString name );
 
-	virtual void stateBaseAnchor();
+	virtual void stateBaseAnchor() = 0;
+public:
+	BFME_TABLE_BASE
+	virtual void aIInternalMoveToStateSlot01() = 0;
+	virtual void aIInternalMoveToStateSlot02() = 0;
+	virtual void aIInternalMoveToStateSlot03() = 0;
+	virtual void aIInternalMoveToStateSlot04() = 0;
+	virtual void aIInternalMoveToStateSlot05() = 0;
+	virtual void aIInternalMoveToStateSlot06() = 0;
+	virtual void aIInternalMoveToStateSlot07() = 0;
+	virtual void aIInternalMoveToStateSlot08() = 0;
+	virtual void aIInternalMoveToStateSlot09() = 0;
+	virtual void aIInternalMoveToStateSlot10() = 0;
+	virtual void aIInternalMoveToStateSlot11() = 0;
+	virtual void aIInternalMoveToStateSlot12() = 0;
+	virtual void aIInternalMoveToStateSlot13() = 0;
+	virtual void aIInternalMoveToStateSlot14() = 0;
+	virtual void aIInternalMoveToStateSlot15() = 0;
+	virtual void aIInternalMoveToStateSlot16() = 0;
+	virtual void aIInternalMoveToStateSlot17() = 0;
 };
 
 // The out-of-line twin of this class's constructor is 0x0015EC40
@@ -102,6 +141,25 @@ public:
 private:
 	char m_gap04[ 0x4C ];
 	volatile unsigned int m_nextReturnScanTime;
+public:
+	BFME_TABLE_SLOT( stateBaseAnchor, AIInternalMoveToState, "??_GAIGuardRetaliateReturnState@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot01, AIInternalMoveToState, "?loadPostProcess@AIGuardRetaliateReturnState@@MAEXXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot02, AIInternalMoveToState, "?m@Gen_0015ec90@@QAEIXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot03, AIInternalMoveToState, "?bfmeSeed@Gen_0015E860@@QAEXPAVBfmeSeedTarget@@@Z" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot04, AIInternalMoveToState, "?onEnter@AIGuardRetaliateReturnState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot05, AIInternalMoveToState, "?onExit@AIInternalMoveToStateOnExitShim@@QAEXW4StateExitType@@@Z" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot06, AIInternalMoveToState, "?update@AIGuardRetaliateReturnState@@UAE?AW4StateReturnType@@XZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot07, AIInternalMoveToState, "?isIdle@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot08, AIInternalMoveToState, "?isAttack@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot09, AIInternalMoveToState, "?isBusy@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot10, AIInternalMoveToState, "?isEntering@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot11, AIInternalMoveToState, "?isExiting@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot12, AIInternalMoveToState, "?rva000A1AA0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot13, AIInternalMoveToState, "?rva000A1AB0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot14, AIInternalMoveToState, "?rva000A1AC0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot15, AIInternalMoveToState, "?rva000A1AD0@State@@UBE_NXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot16, AIInternalMoveToState, "?rva000A1AE0@State@@UAEXXZ" )
+	BFME_TABLE_SLOT( aIInternalMoveToStateSlot17, AIInternalMoveToState, "?computePath@AIInternalMoveToState@@MAE_NXZ" )
 };
 
 // The attack state: retail ctor 0x0015F070, matched in

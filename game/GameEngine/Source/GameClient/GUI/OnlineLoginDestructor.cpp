@@ -5,6 +5,13 @@
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?Rva00548D10Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?_bfme_syncLoginGadgets@BfmeAptScreenOnlineLogin@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeHandleAH@BfmeOwnAH@@QAEHPAXHEH@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00552aa0@BfmeAptScreenOnlineLogin@@QAEHPAXI00@Z" )() throw( ... );
+extern "C" void __identifier( "?_bfme_update@BfmeAptScreenOnlineLogin@@UAEXXZ" )() throw( ... );
+
 class BfmeAptGameWindow
 {
 public:
@@ -16,6 +23,13 @@ public:
 
 private:
 	unsigned char m_unmodelled[ 0x38 ];
+public:
+	BFME_TABLE_BASE
+	virtual void bfmeAptGameWindowSlot01() = 0;
+	virtual void bfmeAptGameWindowSlot02() = 0;
+	virtual void bfmeAptGameWindowSlot03() = 0;
+	virtual void bfmeAptGameWindowSlot04() = 0;
+	virtual void bfmeAptGameWindowSlot05() = 0;
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_00021fc1@@YAXXZ
 // (game/gen_small/thunks_016.cpp, matched gen-thunk, target 0x00864e20), so bind it there.
@@ -104,6 +118,12 @@ private:
 	unsigned char m_unmodelled74[ 0xA8 - 0x74 ];
 	AsciiString m_name;
 	unsigned int m_tail;
+public:
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot01, BfmeAptGameWindow, "?Rva00548D10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot02, BfmeAptGameWindow, "?_bfme_syncLoginGadgets@BfmeAptScreenOnlineLogin@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot03, BfmeAptGameWindow, "?bfmeHandleAH@BfmeOwnAH@@QAEHPAXHEH@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot04, BfmeAptGameWindow, "?rva00552aa0@BfmeAptScreenOnlineLogin@@QAEHPAXI00@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot05, BfmeAptGameWindow, "?_bfme_update@BfmeAptScreenOnlineLogin@@UAEXXZ" )
 };
 
 BfmeAptScreenOnlineLogin::~BfmeAptScreenOnlineLogin()
