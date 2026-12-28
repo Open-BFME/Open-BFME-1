@@ -10,6 +10,7 @@ extern "C" __declspec(dllimport) int __stdcall CreateErrorInfo(int);
 extern "C" __declspec(dllimport) int __stdcall CreateFileMappingA(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall CreateFileW(int, int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall DebugBreak(void);
+extern "C" __declspec(dllimport) int __stdcall DialogBoxIndirectParamA(int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall DosDateTimeToFileTime(int, int, int);
 extern "C" __declspec(dllimport) int __stdcall EnumSystemLocalesA(int, int);
 extern "C" __declspec(dllimport) int __stdcall ExitProcess(int);
@@ -58,6 +59,7 @@ extern "C" __declspec(dllimport) int __stdcall OutputDebugStringW(int);
 extern "C" __declspec(dllimport) int __stdcall ReadConsoleInputA(int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall ReadProcessMemory(int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall RegDeleteValueA(int, int);
+extern "C" __declspec(dllimport) int __stdcall SetTextColor(int, int);
 extern "C" __declspec(dllimport) int __stdcall RegEnumValueA(int, int, int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall RegSetValueExW(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall ResumeThread(int);
@@ -161,6 +163,8 @@ int __stdcall Rva00AFE534GetFullPathNameA(int a0, int a1, int a2, int a3) { retu
 int __stdcall Rva00AFE53AVirtualFree(int a0, int a1, int a2) { return VirtualFree(a0, a1, a2); }
 int __stdcall Rva00AFE540VirtualAlloc(int a0, int a1, int a2, int a3) { return VirtualAlloc(a0, a1, a2, a3); }
 int __stdcall Rva00AFE546OutputDebugStringW(int a0) { return OutputDebugStringW(a0); }
+int __stdcall Rva00AFE576DialogBoxIndirectParamA(int a0, int a1, int a2, int a3, int a4) { return DialogBoxIndirectParamA(a0, a1, a2, a3, a4); }
+int __stdcall Rva00AFE5B8SetTextColor(int a0, int a1) { return SetTextColor(a0, a1); }
 int __stdcall Rva00AFE618RegDeleteValueA(int a0, int a1) { return RegDeleteValueA(a0, a1); }
 int __stdcall Rva00AFE61ERegSetValueExW(int a0, int a1, int a2, int a3, int a4, int a5) { return RegSetValueExW(a0, a1, a2, a3, a4, a5); }
 int __stdcall Rva00AFE624RegEnumValueA(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { return RegEnumValueA(a0, a1, a2, a3, a4, a5, a6, a7); }

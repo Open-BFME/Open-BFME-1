@@ -9,6 +9,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(int);
 extern "C" __declspec(dllimport) int __stdcall CompareStringA(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall CompareStringW(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(int, int, int);
+extern "C" __declspec(dllimport) int __stdcall CreateCompatibleDC(int);
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(int, int);
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryW(int, int);
 extern "C" __declspec(dllimport) int __stdcall CreateEventA(int, int, int, int);
@@ -71,6 +72,7 @@ extern "C" __declspec(dllimport) int __stdcall InterlockedIncrement(int);
 extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(int, int);
 extern "C" __declspec(dllimport) int __stdcall IsIconic(int);
 extern "C" __declspec(dllimport) int __stdcall LeaveCriticalSection(int);
+extern "C" __declspec(dllimport) int __stdcall LoadCursorFromFileA(int);
 extern "C" __declspec(dllimport) int __stdcall LoadLibraryA(int);
 extern "C" __declspec(dllimport) int __stdcall LocalAlloc(int, int);
 extern "C" __declspec(dllimport) int __stdcall LocalFree(int);
@@ -85,6 +87,7 @@ extern "C" __declspec(dllimport) int __stdcall RaiseException(int, int, int, int
 extern "C" __declspec(dllimport) int __stdcall ReadFile(int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(int);
 extern "C" __declspec(dllimport) int __stdcall RemoveDirectoryA(int);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(int, int);
 extern "C" __declspec(dllimport) int __stdcall SetCommConfig(int, int, int);
 extern "C" __declspec(dllimport) int __stdcall SetCommMask(int, int);
 extern "C" __declspec(dllimport) int __stdcall SetCommState(int, int);
@@ -98,6 +101,7 @@ extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
 extern "C" __declspec(dllimport) int __stdcall Sleep(int);
 extern "C" __declspec(dllimport) int __stdcall SysAllocString(int);
 extern "C" __declspec(dllimport) int __stdcall SysFreeString(int);
+extern "C" __declspec(dllimport) int __stdcall TranslateMessage(int);
 extern "C" __declspec(dllimport) int __stdcall SysStringLen(int);
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(int, int);
 extern "C" __declspec(dllimport) int __stdcall TerminateThread(int, int);
@@ -215,6 +219,10 @@ int __stdcall Rva0081C0D8SetCommTimeouts(int a0, int a1) { return SetCommTimeout
 int __stdcall Rva0081C0DESetupComm(int a0, int a1, int a2) { return SetupComm(a0, a1, a2); }
 int __stdcall Rva0081C1B0ShowCursor(int a0) { return ShowCursor(a0); }
 int __stdcall Rva0081C1B6IsIconic(int a0) { return IsIconic(a0); }
+int __stdcall Rva0081C1C8TranslateMessage(int a0) { return TranslateMessage(a0); }
+int __stdcall Rva0081C1D4ScreenToClient(int a0, int a1) { return ScreenToClient(a0, a1); }
+int __stdcall Rva0081C204LoadCursorFromFileA(int a0) { return LoadCursorFromFileA(a0); }
+int __stdcall Rva0081C228CreateCompatibleDC(int a0) { return CreateCompatibleDC(a0); }
 int __stdcall Rva0081C2CASysFreeString(int a0) { return SysFreeString(a0); }
 int __stdcall Rva0081C2D0SysStringLen(int a0) { return SysStringLen(a0); }
 int __stdcall Rva0081C2D6SysAllocString(int a0) { return SysAllocString(a0); }
