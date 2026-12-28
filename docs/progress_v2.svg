@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="296" viewBox="0 0 880 296" role="img">
-  <title>BFME 1 rules=v2: 78.56% recovered source</title>
+  <title>BFME 1 rules=v2: 78.58% recovered source</title>
   <style>
     .card { fill: #0d1117; stroke: #30363d; } .track { fill: #21262d; }
     .strong { fill: #f0f6fc; } .muted { fill: #8b949e; }
@@ -11,9 +11,9 @@
   <rect class="card" x="0.5" y="0.5" width="879" height="295" rx="12"/>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
     <text x="28" y="30" class="muted" font-size="13" font-weight="600" letter-spacing="1.3">BFME 1 · RULES V2 · WHAT THE BARS ARE MADE OF</text>
-    <text x="28" y="64" class="strong" font-size="15" font-weight="600">Rebuilt from source, by kind</text><text x="852" y="64" class="strong" font-size="18" font-weight="700" text-anchor="end">99.65%</text><rect class="track" x="28" y="74" width="824" height="14"/><rect x="28.00" y="74" width="647.36" height="14" fill="#2ea043"/><rect x="675.36" y="74" width="98.19" height="14" fill="#7ee2a8"/><rect x="773.56" y="74" width="75.54" height="14" fill="#3d5a45"/><text x="28" y="108" class="muted" font-size="12.5">recovered source 78.56% + generator C++ 11.92% + prebuilt .lib 9.17%; dumps 0.23% not counted</text>
-    <text x="28" y="138" class="strong" font-size="15" font-weight="600">Authored C++, by name</text><text x="852" y="138" class="strong" font-size="18" font-weight="700" text-anchor="end">75.39%</text><rect class="track" x="28" y="148" width="824" height="14"/><rect x="28.00" y="148" width="38.97" height="14" fill="#1f6feb"/><rect x="66.97" y="148" width="408.79" height="14" fill="#388bfd"/><rect x="475.76" y="148" width="173.47" height="14" fill="#a5c8ff"/><text x="28" y="182" class="muted" font-size="12.5">EA name evidence 4.73%, readable name 49.61%, address-derived name 21.05% (of all code)</text>
+    <text x="28" y="64" class="strong" font-size="15" font-weight="600">Rebuilt from source, by kind</text><text x="852" y="64" class="strong" font-size="18" font-weight="700" text-anchor="end">99.66%</text><rect class="track" x="28" y="74" width="824" height="14"/><rect x="28.00" y="74" width="647.49" height="14" fill="#2ea043"/><rect x="675.49" y="74" width="98.12" height="14" fill="#7ee2a8"/><rect x="773.61" y="74" width="75.59" height="14" fill="#3d5a45"/><text x="28" y="108" class="muted" font-size="12.5">recovered source 78.58% + generator C++ 11.91% + prebuilt .lib 9.17%; dumps 0.22% not counted</text>
+    <text x="28" y="138" class="strong" font-size="15" font-weight="600">Authored C++, by name</text><text x="852" y="138" class="strong" font-size="18" font-weight="700" text-anchor="end">75.41%</text><rect class="track" x="28" y="148" width="824" height="14"/><rect x="28.00" y="148" width="38.97" height="14" fill="#1f6feb"/><rect x="66.97" y="148" width="408.92" height="14" fill="#388bfd"/><rect x="475.89" y="148" width="173.47" height="14" fill="#a5c8ff"/><text x="28" y="182" class="muted" font-size="12.5">EA name evidence 4.73%, readable name 49.63%, address-derived name 21.05% (of all code)</text>
     <text x="28" y="212" class="strong" font-size="15" font-weight="600">Real link, closed-strict</text><text x="852" y="212" class="strong" font-size="18" font-weight="700" text-anchor="end">pending</text><rect class="track" x="28" y="222" width="824" height="14"/><text x="28" y="256" class="muted" font-size="12.5">pending: no committed link-cycle receipt</text>
-    <text x="28" y="276" class="muted" font-size="12.5">counters: pins 89,743 (0.52/row), alias rows 47,088, /alternatename 517, __emit 274,678, asm db bytes 5,078,590, gate debt 64</text>
+    <text x="28" y="276" class="muted" font-size="12.5">counters: pins 89,743 (0.52/row), alias rows 47,046, /alternatename 517, __emit 274,678, asm db bytes 5,078,590, gate debt 63</text>
   </g>
 </svg>
