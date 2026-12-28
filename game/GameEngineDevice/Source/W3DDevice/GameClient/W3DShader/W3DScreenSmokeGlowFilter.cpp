@@ -17,9 +17,9 @@ struct Device {DeviceVtable *v;};
 struct Rect {long left,top,right,bottom;};
 
 extern unsigned HighlightVertexSupport,HighlightPixelSupport;
-// Retail 0x012F9CE0. ScreenHilightFilter::init stores a sibling at 0x012F9CDC
+// Retail 0x012F9CE0 (.data, zero-filled pointer). ScreenHilightFilter::init stores a sibling at 0x012F9CDC
 // under the same HighlightActive name.
-extern void *Rva007DCA80Active;
+void *Rva007DCA80Active = 0;
 int bfmeCheck986B();
 unsigned bfmeCurrentCU();
 void bfmeCopyCuSnap(void*,void*);

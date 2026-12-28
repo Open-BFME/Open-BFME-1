@@ -148,9 +148,10 @@ protected:
 };
 
 // Three further shader words the stencil paths select; nothing names them.
-extern ShaderClass Rva012BBE2CShader;
-extern ShaderClass Rva012BBE30Shader;
-extern ShaderClass Rva012BBE34Shader;
+// Retail 0x012BBE2C..0x012BBE34 (.data, 4 B each: 0x00150023, 0x00155813, 0x005598B3).
+ShaderClass Rva012BBE2CShader(0x00150023);
+ShaderClass Rva012BBE30Shader(0x00155813);
+ShaderClass Rva012BBE34Shader(0x005598B3);
 
 namespace Debug_Statistics { void Record_DX8_Polys_And_Vertices(int, int, const ShaderClass &); }
 

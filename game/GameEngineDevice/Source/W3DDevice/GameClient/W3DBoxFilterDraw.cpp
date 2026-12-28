@@ -15,7 +15,8 @@ class W3DShadowManager { public: unsigned char pad[8]; unsigned field8; };
 extern W3DShadowManager *TheW3DShadowManager; // 0x01306EEC
 
 
-extern ShaderClass TheScorchShader; // 0x012BAD70
+// Retail 0x012BAD70 (.data, 4 B: 0x00105817).
+ShaderClass TheScorchShader(0x00105817);
 
 
 extern "C" struct RenderStateStruct __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A");

@@ -801,6 +801,8 @@ address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/Position
 address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/Rva004EA5F0NotificationModeFive.cpp	g_Va012F423C	2
 address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/Rva004EA5F0NotificationModeFive.cpp	g_Va012F4248	2
 address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ShowQuitMenu.cpp	g_Va012F49B0	2
+address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenuInit.cpp	g_Va012F4808	2	allow=55286aa67795981ee64d04516b2c0234a2b559d0
+address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenuInit.cpp	g_Va012F4809	2	allow=55286aa67795981ee64d04516b2c0234a2b559d0
 address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/ResetInGameChat.cpp	g_Rva005127A0InGameChat	3
 address_global	game/GameEngine/Source/GameClient/GUI/GUICallbacks/Rva005127A0InGameChatForward.cpp	g_Rva005127A0InGameChat	3
 address_global	game/GameEngine/Source/GameClient/GUI/InGameChatDestructor.cpp	g_Rva005127A0InGameChat	3

@@ -24,7 +24,8 @@ struct CodecState
 	void *m_bfme298JX;
 };
 
-extern int g_bfmeSharedJX;
+// Retail 0x013571E0 (.data, zero-filled int).
+int g_bfmeSharedJX = 0;
 
 class BfmeThingJT;
 

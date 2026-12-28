@@ -637,11 +637,12 @@ extern InGameUI *TheInGameUI;
 
 // The init statics.  0x012F4800 and 0x012F4801 carry recorded names; the
 // other two (isInInit, raiseMessageBoxes in Zero Hour) are address-named.
-extern volatile bool isShuttingDown;
+// Retail 0x012F4800, 0x012F4808, 0x012F4809 (.data, zero-filled bools).
+volatile bool isShuttingDown = false;
 unsigned char g_012F4801;
 extern const char *g_Va012F4804;
-extern bool g_Va012F4808;
-extern bool g_Va012F4809;
+bool g_Va012F4808 = false;
+bool g_Va012F4809 = false;
 
 // Retail calls the matched 0x005091F0 body on the parent window it looks up.
 class BfmeAptScreenQuickMatchMenu {

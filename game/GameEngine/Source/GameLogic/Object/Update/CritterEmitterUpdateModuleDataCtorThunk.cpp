@@ -49,7 +49,8 @@ private:
 	wchar_t *m_data;
 };
 
-extern const UnicodeString TheEmptyUnicodeString;
+// Retail 0x01336E50 is defined as AsciiString::TheEmptyString in Rva00C6DC10StaticInit.cpp.
+extern "C" const UnicodeString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 
 struct CritterEmitterPair { unsigned int m_words[2]; };
 
@@ -97,7 +98,7 @@ CritterEmitterUpdateModuleData::CritterEmitterUpdateModuleData()
 	  m_distance(5.0f),
 	  m_valueDC(0)
 {
-	m_displayName.set(TheEmptyUnicodeString);
+	m_displayName.set(__identifier("?TheEmptyString@AsciiString@@2V1@A"));
 	m_name.releaseBuffer();
 	m_pairs.clear();
 	m_allKinds.clear();
@@ -110,5 +111,3 @@ CritterEmitterUpdateModuleData::CritterEmitterUpdateModuleData()
 
 // Retail 0x0000F0A6 jumps to the matched upgrade data constructor at 0x00129C10.
 #pragma comment(linker, "/alternatename:??0CritterEmitterUpdateModuleDataInner@@QAE@XZ=?j_0000f0a6@@YAXXZ")
-// Retail 0x01336E50 is AsciiString::TheEmptyString.
-#pragma comment(linker, "/alternatename:?TheEmptyUnicodeString@@3VUnicodeString@@B=?TheEmptyString@AsciiString@@2V1@B")
