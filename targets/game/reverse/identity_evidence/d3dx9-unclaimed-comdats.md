@@ -219,6 +219,17 @@ after the byte store (53 bytes); `/Oa` or `/Ow` gives the 45 retail bytes.
 | --- | ---: | --- | ---: | --- |
 | 0x00AAAB40 | 45 | jcmarker.obj | 2 | `?emit_byte@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z` |
 
+## F2IEnd
+
+Source: `game/Libraries/Source/D3DX9/D3DXFloatToIntEnd.cpp`. Three objects each keep a file-local copy. `fldcw` has no C++ spelling in
+MSVC 7.1, so the one-instruction body is inline asm.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A2D40D | 7 | cblt.obj | 79 | `?F2IEnd@@YGXI@Z` |
+| 0x00A30A37 | 7 | ccodec.obj | 37 | `?F2IEnd@@YGXI@Z` |
+| 0x00A66794 | 7 | dxtn.obj | 23 | `?F2IEnd@@YGXI@Z` |
+
 ## Transform and program destructors
 
 Source: `game/Libraries/Source/D3DX9/D3DXProgramDestructors.cpp`. Each store names its class table by relocation, and
