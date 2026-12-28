@@ -11,6 +11,7 @@ template <typename T> class StringBase
 {
 	friend class AsciiString;
 	friend class UnicodeString;
+	friend int unicodeGetLength(const UnicodeString &s);
 
 private:
 	struct Header
@@ -44,10 +45,7 @@ public:
 		: StringBase<WideChar>(other, start, length) {}
 	~UnicodeString() {}
 
-	int getLength() const
-	{
-		return m_data ? m_data->m_length : 0;
-	}
+	friend int unicodeGetLength(const UnicodeString &s);
 
 	const WideChar *str() const
 	{
@@ -60,6 +58,11 @@ public:
 	}
 };
 
+static __forceinline int unicodeGetLength(const UnicodeString &s)
+{
+	return s.m_data ? s.m_data->m_length : 0;
+}
+
 class MapMetaData
 {
 public:
@@ -71,7 +74,7 @@ UnicodeString MapMetaData::bfme_getDescriptionFirstLine()
 {
 	UnicodeString description = getDescription();
 	const WideChar *text = description.str();
-	const WideChar *end = text + description.getLength();
+	const WideChar *end = text + unicodeGetLength(description);
 	while (text != end)
 	{
 		if (*text == 10)

@@ -23,25 +23,25 @@ public:
 		char text[1];
 	};
 
-	Int compareNoCase(const char *other) const
-	{
-		Int otherLength = other ? strlen(other) : 0;
-		Int thisLength;
-		if (m_data)
-			thisLength = m_data->length;
-		else
-			thisLength = 0;
-		const char *thisText = m_data ? m_data->text : "";
-
-		Int count = thisLength < otherLength ? thisLength : otherLength;
-		Int comparison = _memicmp(thisText, other, count);
-		if (comparison != 0)
-			return comparison;
-		return thisLength - otherLength;
-	}
-
 	Data *m_data;
 };
+
+static __forceinline Int asciiCompareNoCase(const AsciiString &self, const char *other)
+{
+	Int otherLength = other ? strlen(other) : 0;
+	Int thisLength;
+	if (self.m_data)
+		thisLength = self.m_data->length;
+	else
+		thisLength = 0;
+	const char *thisText = self.m_data ? self.m_data->text : "";
+
+	Int count = thisLength < otherLength ? thisLength : otherLength;
+	Int comparison = _memicmp(thisText, other, count);
+	if (comparison != 0)
+		return comparison;
+	return thisLength - otherLength;
+}
 
 class BfmeAwakenLog
 {
@@ -116,7 +116,7 @@ Int GameLODManager::getAudioLODIndex(const AsciiString &name)
 {
 	for (Int i = 0; i < 2; ++i)
 	{
-		if (name.compareNoCase(bfmeTabEYC[i]) == 0)
+		if (asciiCompareNoCase(name, bfmeTabEYC[i]) == 0)
 			return i;
 	}
 
