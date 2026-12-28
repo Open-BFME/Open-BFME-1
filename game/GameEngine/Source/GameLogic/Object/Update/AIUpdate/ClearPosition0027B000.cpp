@@ -76,12 +76,15 @@ struct Rva009F39F0Payload
 	int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	Rva009F39F0Payload *value;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
-	~BfmeWideResult() { if(--value->references==0) delete value; }
+	~BfmeWideResult() { if(--value->references==0) ::delete reinterpret_cast<BfmeObjectIterator *>(value); }
  void first() { value->current=value->entries.begin(); }
  Object *next() {
   if(value->current==value->entries.end()) return 0;

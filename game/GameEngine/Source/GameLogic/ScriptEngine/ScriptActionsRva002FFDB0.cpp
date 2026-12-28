@@ -244,6 +244,9 @@ struct SimpleObjectIterator
 	Int m_refCount;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	SimpleObjectIterator *m_mpo;
@@ -252,7 +255,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--m_mpo->m_refCount == 0)
-			delete m_mpo;
+			::delete reinterpret_cast<BfmeObjectIterator *>(m_mpo);
 	}
 
 	Object *next() const

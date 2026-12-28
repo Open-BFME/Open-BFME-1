@@ -100,15 +100,15 @@ extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplat
 class ThingFactory
 {
 public:
-	__forceinline const ThingTemplate *findTemplate(const AsciiString &name)
-	{
-		union { void (*symbol)(); const ThingTemplate * (ThingFactory::*member)(const AsciiString &); } call;
-		call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
-		return (this->*call.member)(name);
-	}
 	Object *newObject(const ThingTemplate *tmplate, Team *team,
 		const BitFlags<86> &statusBits, UnsignedInt id);
 };
+static __forceinline const ThingTemplate *callFindTemplate(ThingFactory *factory, const AsciiString &name)
+{
+	union { void (*symbol)(); const ThingTemplate * (ThingFactory::*member)(const AsciiString &); } call;
+	call.symbol = &__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z");
+	return (factory->*call.member)(name);
+}
 extern ThingFactory *TheThingFactory;
 
 class AICommandInterface
@@ -271,6 +271,9 @@ struct CivilianSpawnHitList
 	Int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	CivilianSpawnHitList *value;
@@ -287,7 +290,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--value->references == 0)
-			delete value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(value);
 	}
 };
 
@@ -382,7 +385,7 @@ UpdateSleepTime CivilianSpawnUpdate::update()
 	const CivilianSpawnUpdateModuleData *data = getCivilianSpawnUpdateModuleData();
 	Object *obj = getObject();
 	Int index = GetGameLogicRandomValue(0, data->m_civilianNames.size() - 1, CIVILIAN_SPAWN_FILE, 0x55);
-	const ThingTemplate *unitTemplate = TheThingFactory->findTemplate(data->m_civilianNames[index]);
+	const ThingTemplate *unitTemplate = callFindTemplate(TheThingFactory, data->m_civilianNames[index]);
 	if (!unitTemplate)
 		return UPDATE_SLEEP_FOREVER;
 

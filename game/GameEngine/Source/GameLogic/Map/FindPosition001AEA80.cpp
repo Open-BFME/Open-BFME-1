@@ -213,6 +213,9 @@ struct BfmeWideResultData
 	Int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { std::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	BfmeWideResultData *value;
@@ -223,7 +226,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--value->references == 0)
-			delete value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(value);
 	}
 
 	Bool next(Object *&object)
