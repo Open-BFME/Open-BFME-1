@@ -26254,8 +26254,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?__get_fdigit@_STL@@YA_NAAGPBG@Z,,0x00844FE0,59,game/stlport/X4NumGetHelpers.cpp,matched,STLport 4.5.3 num_get wide digit helper
 ?__get_fdigit_or_sep@_STL@@YA_NAADDPBD@Z,,0x008446E0,35,game/stlport/NumFacetsInstantiations.cpp,matched,BFME STLport instantiation compiled byte-exact at this address inside the STLport library block
 ?__get_fdigit_or_sep@_STL@@YA_NAAGGPBG@Z,,0x00845020,78,game/stlport/X4NumGetHelpers.cpp,matched,STLport 4.5.3 num_get wide digit or separator helper
-?__insert_grouping@_STL@@YAHPAD0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@DDDH@Z,,0x00845A00,155,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingChar.cpp,matched,
-?__insert_grouping@_STL@@YAHPAG0ABVstring@1@GGGH@Z,,0x00845AA0,177,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingWide.cpp,matched,STLport 4.5.3 wide grouping helper; matching retail bytes and narrow sibling identify identity
 ?__insertion_sort@@YAXPAUQ3SortElem16@@0UQ3SortCompare@@@Z,,0x004761D0,92,game/GameEngine/Source/Common/Q3IntrosortLoop004775D0.cpp,matched,
 ?__introsort_loop@@YAXPAUQ3SortElem16@@00HUQ3SortCompare@@@Z,,0x004775D0,217,game/GameEngine/Source/Common/Q3IntrosortLoop004775D0.cpp,matched,identity from Rva00477960 caller and ILT j_0000aebb; body matches median partition recursion and partial-sort sequence
 ?__is_open@_Filebuf_base@_STL@@QBE_NXZ,,0x00841050,11,game/stlport/FilebufInstantiations.cpp,matched,BFME STLport instantiation compiled byte-exact at this address inside the STLport library block
@@ -121161,8 +121159,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_00801fa0@@YAXXZ,,0x00801FA0,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x00801600
 ?j_00802c90@@YAXXZ,,0x00802C90,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x00802A10
 ?j_0082ada0@@YAXXZ,,0x0082ADA0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c81f30
-?j_00845bc0@@YAXXZ,,0x00845BC0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c45a00
-?j_00845bd0@@YAXXZ,,0x00845BD0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c45aa0
 ?j_00853580@@YAXXZ,,0x00853580,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c53460
 ?j_008543a0@@YAXXZ,,0x008543A0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=WSACleanup
 ?j_00857ea0@@YAXXZ,,0x00857EA0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c667a0
@@ -121174,7 +121170,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_008976e0@@YAXXZ,,0x008976E0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=thunk_FUN_00c9c900
 ?j_0089cc70@@YAXXZ,,0x0089CC70,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c9c900
 ?j_008bd7e0@@YAXXZ,,0x008BD7E0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00cac620
-?j_008fd350@@YAXXZ,,0x008FD350,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00d56a70
 ?j_008feb60@@YAXXZ,,0x008FEB60,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00deb810
 ?j_008fff30@@YAXXZ,,0x008FFF30,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00cffd60
 ?j_00906380@@YAXXZ,,0x00906380,5,game/gen_small/gthunks_086.cpp,matched,gen-thunk;gap;target=0x000202E3
@@ -131752,7 +131747,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?store@Rva00892360@@SAXH@Z,,0x00892360,10,game/GameEngine/Source/Common/TinyGlobalStores.cpp,matched,10-byte __cdecl global setter (mov eax[esp+4] / mov ds:DIR32eax / ret); address-derived name
 ?store@Rva008FE150@@SAXH@Z,,0x008FE150,10,game/GameEngine/Source/Common/TinyGlobalStores.cpp,matched,10-byte __cdecl global setter (mov eax[esp+4] / mov ds:DIR32eax / ret); address-derived name
 ?store@Rva00937140@@SAXH@Z,,0x00937140,10,game/GameEngine/Source/Common/TinyGlobalStores.cpp,matched,10-byte __cdecl global setter (mov eax[esp+4] / mov ds:DIR32eax / ret); address-derived name
-?store@Rva00956A70@@SAXH@Z,,0x00956A70,10,game/GameEngine/Source/Common/TinyGlobalStores.cpp,matched,10-byte __cdecl global setter (mov eax[esp+4] / mov ds:DIR32eax / ret); address-derived name
 ?store@Rva009A58C0@@SAXH@Z,,0x009A58C0,10,game/GameEngine/Source/Common/TinyGlobalStores.cpp,matched,10-byte __cdecl global setter (mov eax[esp+4] / mov ds:DIR32eax / ret); address-derived name
 ?storeAndClear@Rva0026FA40StoreAndClear@@QAEXI@Z,,0x0026FA40,20,game/GameEngine/Source/Common/Bfme/Rva0026FA40StoreAndClear.cpp,matched,address-derived helper stores argument at +0x1FC and clears byte at +0x32A
 ?storeImage@Anim2DTemplate@@QAEXPBVImage@@@Z,,0x005BAF20,201,game/GameEngine/Source/GameClient/System/Anim2DTemplate.cpp,matched,clean C++; BFME message-carrying 8-byte INIException; 8-byte AsciiString data header
@@ -173611,3 +173605,9 @@ _D3DXVec4Transform@12,,0x009FAA48,6,game/Libraries/Source/D3DX9/D3DXMathDispatch
 ?isOnSquad@Squad@@QBE_NPBVObject@@@Z,,0x0018B520,38,game/GameEngine/Source/GameLogic/AI/Squad_isOnSquad.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001523d0-objectid-vector.md;ilt_oracle CONFIRMED p_false 4.57e-04;model=claude-opus-5-6;host=Chartreuse
 ?rva00897470@@YAX_N@Z,,0x00897470,5,game/Libraries/Source/Apt/AptGCShutdown.cpp,matched,tail jump to rva00897360; called by the Apt tick 0x00894660;model=claude-opus-5-6;host=Chartreuse
 ?rva008CC560@@YAXPAX0H0@Z,,0x008CC560,5,game/Libraries/Source/EA/Apt/Rva008CBDF0ParseStream.cpp,matched,tail jump to gen008CBDF0; called by the Apt fixups 0x008A2130 and 0x008D32B0;model=claude-opus-5-6;host=Chartreuse
+??$__insert_grouping_aux@D@_STL@@YAHPAD0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@DDDH@Z,,0x00845A00,155,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingChar.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00845a00-insert-grouping-aux.md;STLport num_put.cpp aux template; 0x00845BC0 forwards to it;model=claude-opus-5-6;host=Chartreuse
+??$__insert_grouping_aux@G@_STL@@YAHPAG0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@GGGH@Z,,0x00845AA0,177,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingWide.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00845a00-insert-grouping-aux.md;STLport num_put.cpp aux template; 0x00845BD0 forwards to it;model=claude-opus-5-6;host=Chartreuse
+?__insert_grouping@_STL@@YAHPAD0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@DDDH@Z,,0x00845BC0,5,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingChar.cpp,matched,STLport num_put.cpp; tail jump to __insert_grouping_aux<char>;model=claude-opus-5-6;host=Chartreuse
+?Set_Box_Display_Mask@BoxRenderObjClass@@SAXH@Z,,0x00956A70,10,game/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00956a70-box-display-mask.md;stores BoxRenderObjClass::DisplayMask 0x0134B20C;model=claude-opus-5-6;host=Chartreuse
+?__insert_grouping@_STL@@YAHPAG0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@GGGH@Z,,0x00845BD0,5,game/Libraries/Source/WWVegas/WWLib/NumPutInsertGroupingWide.cpp,matched,STLport num_put.cpp; tail jump to __insert_grouping_aux<wchar_t>;model=claude-opus-5-6;host=Chartreuse
+?Set_Collision_Box_Display_Mask@WW3D@@SAXH@Z,,0x008FD350,5,game/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,matched,tail jump to BoxRenderObjClass::Set_Box_Display_Mask; W3DDisplay::init calls it;model=claude-opus-5-6;host=Chartreuse

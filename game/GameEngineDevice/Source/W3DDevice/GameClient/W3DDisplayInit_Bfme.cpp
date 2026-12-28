@@ -52,7 +52,6 @@ extern GlobalLanguage *TheGlobalLanguageData;
 extern void *ApplicationHWnd;
 
 enum WW3DErrorType { RvaWW3DErrorZero, RvaWW3DErrorOne };
-class Rva00956A70 { public: static void store(int); };
 class Rva008FE150 { public: static void store(int); };
 class WW3D {
 public:
@@ -186,7 +185,7 @@ void W3DDisplay::init(void)
     if (rvaF<bool>(TheWritableGlobalData,0xbc5)) bfmeSetSize(1);
     if ((unsigned char)WW3D::Init(ApplicationHWnd) != 1) throw (unsigned)0xdead0007;
     WW3D::Set_Prelit_Mode(WW3D::PRELIT_MODE_LIGHTMAP_MULTI_PASS);
-    Rva00956A70::store(0);
+    WW3D::Set_Collision_Box_Display_Mask(0);
     WW3D::Enable_Static_Sort_Lists(true);
     WW3D::Set_Thumbnail_Enabled(false);
     WW3D::Set_Screen_UV_Bias(true);

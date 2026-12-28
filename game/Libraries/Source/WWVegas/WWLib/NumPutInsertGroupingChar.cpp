@@ -1,5 +1,6 @@
 // cl: /O2 /EHsc /MD
-// STLport 4.5.3 __insert_grouping(char*,...) at retail 0x00845A00 (155B).
+// STLport 4.5.3 num_put.cpp, narrow half: __insert_grouping_aux<char> at retail
+// 0x00845A00 (155B) and __insert_grouping(char*,...) at 0x00845BC0, which forwards to it.
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *, const void *, unsigned int);
 
@@ -32,8 +33,9 @@ private:
 
 typedef basic_string<char, char_traits<char>, allocator<char> > string;
 
-int __cdecl __insert_grouping(char *first, char *last,
-	const string &grouping, char separator, char Plus, char Minus,
+template <class Char>
+int __cdecl __insert_grouping_aux(Char *first, Char *last,
+	const string &grouping, Char separator, Char Plus, Char Minus,
 	int basechars)
 {
 	if (first == last)
@@ -48,7 +50,7 @@ int __cdecl __insert_grouping(char *first, char *last,
 
 	first += basechars;
 	string::size_type n = 0;
-	char *cur_group = last;
+	Char *cur_group = last;
 	int groupsize = 0;
 
 	while (true)
@@ -66,13 +68,21 @@ int __cdecl __insert_grouping(char *first, char *last,
 		int nbytes = last - cur_group;
 		if (nbytes > 0)
 		{
-			char *destination = last - nbytes + 1;
+			Char *destination = last - nbytes + 1;
 			memmove(destination, cur_group, (unsigned)nbytes);
 		}
 		*cur_group = separator;
 	}
 
 	return (last - first) + sign + basechars;
+}
+
+int __cdecl __insert_grouping(char *first, char *last,
+	const string &grouping, char separator, char Plus, char Minus,
+	int basechars)
+{
+	return __insert_grouping_aux(first, last, grouping, separator, Plus,
+		Minus, basechars);
 }
 
 } // namespace _STL

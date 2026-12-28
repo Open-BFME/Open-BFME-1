@@ -1263,7 +1263,7 @@ long WW3D::Get_Ext_Swap_Interval(void)
  * HISTORY:                                                                                    *
  *   3/17/99    GTH : Created.                                                                 *
  *=============================================================================================*/
-// ?Set_Collision_Box_Display_Mask@WW3D@@ present-unmatched
+// ?Set_Collision_Box_Display_Mask@WW3D@@SAXH@Z
 void WW3D::Set_Collision_Box_Display_Mask(int mask)
 {
 	BoxRenderObjClass::Set_Box_Display_Mask(mask);

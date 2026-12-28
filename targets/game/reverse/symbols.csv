@@ -4796,7 +4796,7 @@ name,address,notes
 ??1AudioEvent006059F0@@QAE@XZ,0x000B31F0,ILT 0x00026F35 reaches this body; opaque audio-record destructor releases five strings and counted reference; complete body and unwind decoded in identity_evidence/0x006059f0-x87-close.md
 ??1AudioEventInfoRef@@QAE@XZ,0x000877B0,destructor for the retained AudioEventInfoRef copied from AudioEventRTS+8; body releases the referenced AudioEventInfo
 ??1AudioEventRTS@@QAE@XZ,0x00026F35,Open-BFME5 ILT to the destructor body at 0x000B31F0; the radar sound locals in Player::disableRadar and Player::enableRadar are released through it
-??1AudioEventRTS@@UAE@XZ,0x0002671F
+??1AudioEventRTS@@UAE@XZ,0x00026F35,abi-view=??1AudioEventRTS@@QAE@XZ;virtual spelling that AudioEventRTSCopyAndLifetime.cpp defines and 14 units call; evidence=targets/game/reverse/identity_evidence/000b31f0-audioeventrts-destructor.md
 ??1AudioLoopUpgrade@@UAE@XZ,0x000120F8,vtable 0x00CCBE24 slots name AudioLoopUpgrade; protected complete destructor called by wrapper 0x002D33B0 ilt-verified=T1-access(efp=4.24e-03)
 ??1AudioSettings@@QAE@XZ,0x0069CF00,MilesAudioManager dtor 0x006ACF50+0x1EF ILT 0x4B3A8 destroys the +0x0C object the ctor built with new(0x138) plus ??0AudioSettings (0x000B4E00); releases strings at +0x74 +0x14 +0x10 +0x0C +0x08 that the AudioSettings ctor constructs; sole other caller is its deleting wrapper 0x0069F4A0
 ??1AutoAbilityBehaviorModuleData@@UAE@XZ,0x00003C51,public complete destructor ILT called by scalar wrapper 0x001ED860; exact constructor 0x001ED6A0 installs dedicated vtable 0x010A1A70
@@ -16418,7 +16418,6 @@ name,address,notes
 ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z,0x00018179,Open-BFME5 ILT to body 0x00065E30 encoded by the vector void pointer copy constructor at 0x0082EB30; ilt_oracle confirms this slot for the name
 ?__digit_val_table@_STL@@3QBEB,0x0112F3B0,STLport digit table referenced by __get_integer at 0x00834F50
 ?__format_float_scientific@_STL@@YAXPADPBDHH_NHH2@Z,0x00848E60,compiler ABI alias for the retail 8 slot call from bfmeFormatFloat; canonical 7 argument helper body at 0x00848E60; exact target and twin probes
-?__insert_grouping@_STL@@YAHPAG0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@GGGH@Z,0x00845AA0,retail 0x0083C210 reaches this wchar grouping body through ILT 0x00845BD0 and passes buffer range grouping separator widened signs and basechars zero;campaign=luna36h-20260907;lane=expand10;model=gpt-5.6-sol-ultra
 ?__introsort_loop@@YAXPAUQ3SortElem16@@00HUQ3SortCompare@@@Z,0x004775D0,address-derived introsort-layer callee; target read from the REL32 at its call site and followed through its ILT thunk
 ?__last@?$_STLP_mutex_spin@$0A@@_STL@@2IA,0x00F0B258,STLport mutex-spin last successful spin count; absolute operand is image VA 0x0130B258
 ?__linear_insert@@YAXPAUQ3SortElem16@@0U1@UQ3SortCompare@@@Z,0x004757B0,Typed STLport linear_insert; full191B ret47586E end47586F; insertion_sort4761D0 calls3E617 with first current owning16B value comparator4B; member comparisons assignment and StringBase cleanup agree

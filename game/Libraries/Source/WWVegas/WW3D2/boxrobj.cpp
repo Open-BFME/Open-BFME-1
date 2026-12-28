@@ -599,7 +599,7 @@ void BoxRenderObjClass::Shutdown(void)
  * HISTORY:                                                                                    *
  *   1/19/00    gth : Created.                                                                 *
  *=============================================================================================*/
-// ?Set_Box_Display_Mask@BoxRenderObjClass@@SAXH@Z present-unmatched
+// ?Set_Box_Display_Mask@BoxRenderObjClass@@SAXH@Z
 void BoxRenderObjClass::Set_Box_Display_Mask(int mask)
 {
 	DisplayMask = mask;

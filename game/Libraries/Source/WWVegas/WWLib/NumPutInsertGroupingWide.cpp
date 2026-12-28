@@ -1,5 +1,6 @@
 // cl: /O2 /EHsc /MD
-// STLport 4.5.3 __insert_grouping(wchar_t*,...) at retail 0x00845AA0 (177B).
+// STLport 4.5.3 num_put.cpp, wide half: __insert_grouping_aux<wchar_t> at retail
+// 0x00845AA0 (177B) and __insert_grouping(wchar_t*,...) at 0x00845BD0, which forwards to it.
 
 typedef int ptrdiff_t;
 
@@ -9,19 +10,32 @@ extern "C" __declspec(dllimport) void *__cdecl memmove(void *,
 namespace _STL
 {
 
-class string
+template <class CharT>
+class char_traits
+{
+};
+
+template <class CharT>
+class allocator
+{
+};
+
+template <class CharT, class Traits, class Alloc>
+class basic_string
 {
 public:
 	typedef unsigned size_type;
-	typedef const char &const_reference;
+	typedef const CharT &const_reference;
 
 	size_type size() const { return (size_type)(_M_finish - _M_start); }
 	const_reference operator[](unsigned n) const { return _M_start[n]; }
 
 private:
-	char *_M_start;
-	char *_M_finish;
+	CharT *_M_start;
+	CharT *_M_finish;
 };
+
+typedef basic_string<char, char_traits<char>, allocator<char> > string;
 
 struct __true_type
 {
@@ -57,9 +71,10 @@ inline OutputIter copy_backward(InputIter first, InputIter last,
 	return __copy_backward_aux(first, last, result, __true_type());
 }
 
-ptrdiff_t __cdecl __insert_grouping(unsigned short *first,
-	unsigned short *last, const string &grouping, unsigned short separator,
-	unsigned short Plus, unsigned short Minus, int basechars)
+template <class Char>
+ptrdiff_t __cdecl __insert_grouping_aux(Char *first, Char *last,
+	const string &grouping, Char separator, Char Plus, Char Minus,
+	int basechars)
 {
 	if (first == last)
 		return 0;
@@ -73,7 +88,7 @@ ptrdiff_t __cdecl __insert_grouping(unsigned short *first,
 
 	first += basechars;
 	string::size_type n = 0;
-	unsigned short *cur_group = last;
+	Char *cur_group = last;
 	int groupsize = 0;
 	while (true)
 	{
@@ -91,6 +106,14 @@ ptrdiff_t __cdecl __insert_grouping(unsigned short *first,
 	}
 
 	return (last - first) + sign + basechars;
+}
+
+ptrdiff_t __cdecl __insert_grouping(unsigned short *first,
+	unsigned short *last, const string &grouping, unsigned short separator,
+	unsigned short Plus, unsigned short Minus, int basechars)
+{
+	return __insert_grouping_aux(first, last, grouping, separator, Plus,
+		Minus, basechars);
 }
 
 } // namespace _STL
