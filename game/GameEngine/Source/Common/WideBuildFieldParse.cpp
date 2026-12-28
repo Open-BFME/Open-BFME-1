@@ -244,3 +244,36 @@ void W3DSupplyDrawModuleData::buildFieldParse(MultiIniFieldParse &p)
 	p.add(reinterpret_cast<const FieldParse *>(WideTbl0077DB40), 0);
 }
 WIDE_FIELD_PARSE( 0077E070, 00022584 )
+
+// retail 0x01122168, read from the retail image.
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern const WideFieldParse WideTbl00751690[5];
+extern "C" void * const __identifier("?WideTbl00751690@@3QBVWideFieldParse@@B")[20] =
+{
+	(void *)"StaticModelLODMode", (void *)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0xC,
+	(void *)"ForceToBack", (void *)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0xD,
+	(void *)"StartHidden", (void *)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0xE,
+	(void *)"FloorFadeRateOnObjectDeath", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x01123260, read from the retail image.
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")();
+extern const WideFieldParse WideTbl00759700[5];
+extern "C" void * const __identifier("?WideTbl00759700@@3QBVWideFieldParse@@B")[20] =
+{
+	(void *)"LeftFrontFootBone", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x15C,
+	(void *)"RightFrontFootBone", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x160,
+	(void *)"LeftRearFootBone", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x164,
+	(void *)"RightRearFootBone", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x168,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x011255D8, read from the retail image.
+extern const WideFieldParse WideTbl0077DB40[2];
+extern "C" void * const __identifier("?WideTbl0077DB40@@3QBVWideFieldParse@@B")[8] =
+{
+	(void *)"SupplyBonePrefix", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x15C,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
