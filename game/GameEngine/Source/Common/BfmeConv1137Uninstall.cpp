@@ -80,29 +80,29 @@ class DX8Wrapper
 public:
 	static void Get_DX8_Texture_Stage_State_Value_Name(StringClass &,
 		unsigned long, unsigned int);
+};
 
-	static __forceinline void Set_DX8_Texture_Stage_State(unsigned int stage,
-		unsigned long state, unsigned int value)
+static __forceinline void setDX8TextureStageState(unsigned int stage,
+	unsigned long state, unsigned int value)
+{
+	if (stage >= 8)
 	{
-		if (stage >= 8)
-		{
-			ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
-			++number_of_DX8_calls;
-			return;
-		}
-		if (ScreenTextureStageStates[stage][state] == value)
-			return;
-		if (ScreenSnapshot)
-		{
-			StringClass name(0, true);
-			Get_DX8_Texture_Stage_State_Value_Name(name, state, value);
-		}
-		ScreenTextureStageStates[stage][state] = value;
 		ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
 		++number_of_DX8_calls;
-		++ScreenTextureStageStateChanges;
+		return;
 	}
-};
+	if (ScreenTextureStageStates[stage][state] == value)
+		return;
+	if (ScreenSnapshot)
+	{
+		StringClass name(0, true);
+		DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(name, state, value);
+	}
+	ScreenTextureStageStates[stage][state] = value;
+	ScreenDevice->v->SetTextureStageState(ScreenDevice, stage, state, value);
+	++number_of_DX8_calls;
+	++ScreenTextureStageStateChanges;
+}
 
 class BfmeB1137
 {
@@ -135,8 +135,8 @@ void BfmeB1137::UnInstall_Materials(void) const
 		BoxSetTexture(1, texture);
 	}
 
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 0x0b, 0);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 0x18, 0);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(1, 0x0b, 0);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(1, 0x18, 0);
+	setDX8TextureStageState(0, 0x0b, 0);
+	setDX8TextureStageState(0, 0x18, 0);
+	setDX8TextureStageState(1, 0x0b, 0);
+	setDX8TextureStageState(1, 0x18, 0);
 }

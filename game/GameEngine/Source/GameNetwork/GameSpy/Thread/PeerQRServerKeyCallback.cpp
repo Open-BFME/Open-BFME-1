@@ -42,7 +42,8 @@
 // +0xAC/+0xB0 identity question those handoffs raised is untouched: this file still
 // reads the same retail offset, it just stops claiming to define the symbol.
 // PeerThreadQRCountCallback.cpp already avoids the COMDAT the same way.
-#define isHosting isHosting_LocalView
+// Avoid emitting an out-of-line PeerThreadClass::isHosting or
+// isHosting_LocalView COMDAT copy by reading +0xAC via a TU-local free helper.
 #include <string>
 #include <string.h>
 #include "../../../../Include/Common/ScalarTypes.h"
@@ -126,11 +127,6 @@ public:
 class PeerThreadClass
 {
 public:
-	Bool isHosting(void)
-	{
-		return *reinterpret_cast<const Bool *>(reinterpret_cast<const char *>(this) + 0xac);
-	}
-
 	unsigned int gameVersion() { return *reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(this) + 0x138); }
 unsigned int exeCRC() { return *reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(this) + 0x12c); }
 unsigned int iniCRC() { return *reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(this) + 0x130); }
@@ -171,6 +167,11 @@ enum
 #define ADDINT(x) { qr2_buffer_add_int(buffer, x); val.format("%d", x); }
 
 
+static __forceinline Bool isHostingLocalView(const PeerThreadClass *t)
+{
+	return *reinterpret_cast<const Bool *>(reinterpret_cast<const char *>(t) + 0xac);
+}
+
 static void QRServerKeyCallback
 (
 	PEER peer,
@@ -183,7 +184,7 @@ static void QRServerKeyCallback
 	if (!thread)
 		return;
 
-	if (!thread->isHosting())
+	if (!isHostingLocalView(thread))
 		thread->stopHostingAlready(peer);
 
 	AsciiString val = "";

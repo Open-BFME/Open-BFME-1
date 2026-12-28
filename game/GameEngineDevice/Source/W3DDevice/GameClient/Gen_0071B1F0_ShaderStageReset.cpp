@@ -75,24 +75,24 @@ class DX8Wrapper
 {
 public:
 	static void Get_DX8_Texture_Stage_State_Value_Name(StringClass&, unsigned long, unsigned int);
-
-	static __forceinline void Set_DX8_Texture_Stage_State(unsigned stage, unsigned long state, unsigned value)
-	{
-		if (stage>=MAX_TEXTURE_STAGES)
-		{
-			ScreenDevice->v->SetTextureStageState(ScreenDevice,stage,state,value);
-			++number_of_DX8_calls;
-			return;
-		}
-		if (ScreenTextureStageStates[stage][state]==value) return;
-		if (ScreenSnapshot) { StringClass s(0,true); Get_DX8_Texture_Stage_State_Value_Name(s,state,value); }
-		ScreenTextureStageStates[stage][state]=value;
-		ScreenDevice->v->SetTextureStageState(ScreenDevice,stage,state,value);
-		++number_of_DX8_calls; ++ScreenTextureStageStateChanges;
-	}
 };
 
-#define BFME_SET_TSS(stage_, state_, value_) DX8Wrapper::Set_DX8_Texture_Stage_State(stage_, state_, value_)
+static __forceinline void setDX8TextureStageState(unsigned stage, unsigned long state, unsigned value)
+{
+	if (stage>=MAX_TEXTURE_STAGES)
+	{
+		ScreenDevice->v->SetTextureStageState(ScreenDevice,stage,state,value);
+		++number_of_DX8_calls;
+		return;
+	}
+	if (ScreenTextureStageStates[stage][state]==value) return;
+	if (ScreenSnapshot) { StringClass s(0,true); DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(s,state,value); }
+	ScreenTextureStageStates[stage][state]=value;
+	ScreenDevice->v->SetTextureStageState(ScreenDevice,stage,state,value);
+	++number_of_DX8_calls; ++ScreenTextureStageStateChanges;
+}
+
+#define BFME_SET_TSS(stage_, state_, value_) setDX8TextureStageState(stage_, state_, value_)
 
 class Rva0071B1F0
 {

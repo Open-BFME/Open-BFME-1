@@ -20,7 +20,8 @@
 
 // These inline views are expanded in place here; keep their out-of-line copies
 // off the names whose retail bodies other sources own.
-#define isHosting isHosting_LocalView
+// Read +0xAC through a TU-local free helper so no out-of-line
+// PeerThreadClass::isHosting or isHosting_LocalView COMDAT is emitted.
 
 #include <string>
 
@@ -98,7 +99,6 @@ public:
 class PeerThreadClass
 {
 public:
-	Bool isHosting(void) { return m_isHosting; }
 	void stopHostingAlready(PEER peer);
 	std::string getPlayerName(int index);
 
@@ -137,7 +137,7 @@ static void QRPlayerKeyCallback
 		return;
 	}
 
-	if (!t->isHosting())
+	if (!(*reinterpret_cast<const Bool *>(reinterpret_cast<const char *>(t) + 0xAC)))
 		t->stopHostingAlready(peer);
 
 #define ADD(x) { qr2_buffer_addA(buffer, x); val = x; }
