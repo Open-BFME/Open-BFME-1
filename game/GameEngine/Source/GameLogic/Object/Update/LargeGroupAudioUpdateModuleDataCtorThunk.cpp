@@ -39,6 +39,8 @@ private:
 	void *m_wordsCapacity;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LargeGroupAudioUpdateModuleDataBase
 {
 public:
@@ -46,6 +48,11 @@ public:
 
 private:
 	unsigned int m_baseValue;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LargeGroupAudioUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( LargeGroupAudioUpdateModuleDataBase )
 };
 
 struct Rva00296ED0Target;

@@ -7,6 +7,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class TemporarilyDefectUpdateModuleData
 {
 public:
@@ -15,6 +17,11 @@ public:
 private:
 	unsigned int m_pad;
 	unsigned int m_field;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( TemporarilyDefectUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( TemporarilyDefectUpdateModuleData )
 };
 
 class MultiIniFieldParse;

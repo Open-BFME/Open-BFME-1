@@ -7,6 +7,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DeletionUpdate.h
 class DeletionUpdateModuleData
 {
@@ -17,6 +19,11 @@ private:
 	unsigned int m_pad;
 	unsigned int m_a;
 	unsigned int m_b;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeletionUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DeletionUpdateModuleData )
 };
 
 class MultiIniFieldParse;

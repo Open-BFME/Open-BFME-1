@@ -2,6 +2,8 @@
 
 // Open-BFME5: FireWeaponUpdateModuleData default ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponUpdate.h
 class FireWeaponUpdateModuleData
 {
@@ -15,6 +17,11 @@ private:
 	unsigned char m_heroModeTrigger;
 	unsigned char m_chargingModeTrigger;
 	unsigned char m_aliveOnly;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FireWeaponUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FireWeaponUpdateModuleData )
 };
 
 // ??0FireWeaponUpdateModuleData@@QAE@XZ

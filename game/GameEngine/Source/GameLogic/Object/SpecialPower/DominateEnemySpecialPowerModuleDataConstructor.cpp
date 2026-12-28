@@ -11,6 +11,8 @@
 // writes them before its own vftable pointer, which is the scheduler moving one
 // cleared register's three stores ahead of an independent immediate store.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialAbilityUpdate.h
 class SpecialAbilityUpdateModuleData
 {
@@ -21,6 +23,11 @@ public:
 
 private:
 	unsigned char m_unmodelled_04[ 0x254 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleData )
 };
 
 class DominateEnemySpecialPowerModuleData : public SpecialAbilityUpdateModuleData

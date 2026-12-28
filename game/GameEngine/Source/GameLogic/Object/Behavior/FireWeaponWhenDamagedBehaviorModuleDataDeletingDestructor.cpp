@@ -16,10 +16,17 @@
 // destructor name (UAE, deleting), which no row defines.
 #pragma comment(linker, "/alternatename:??1FireWeaponWhenDamagedBehaviorModuleData@@UAE@XZ=?j_00049a1c@@YAXXZ")
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FireWeaponWhenDamagedBehaviorModuleData
 {
 public:
 	virtual ~FireWeaponWhenDamagedBehaviorModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FireWeaponWhenDamagedBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FireWeaponWhenDamagedBehaviorModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

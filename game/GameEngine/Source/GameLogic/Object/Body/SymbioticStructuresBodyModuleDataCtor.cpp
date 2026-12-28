@@ -17,6 +17,8 @@
 // as 0x2F, which is exactly its 47 characters.
 #include "Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ActiveBody.h
 class ActiveBodyModuleData
 {
@@ -26,6 +28,11 @@ public:
 
 private:
 	unsigned char m_head[0x58];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ActiveBodyModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ActiveBodyModuleData )
 };
 
 class SymbioticStructuresBodyModuleData : public ActiveBodyModuleData

@@ -35,12 +35,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ParticleUplinkCannonUpdateModuleDataBase
 {
 public:
 	virtual ~ParticleUplinkCannonUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ParticleUplinkCannonUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ParticleUplinkCannonUpdateModuleDataBase )
 };
 
 class __declspec(novtable) ParticleUplinkCannonUpdateModuleData

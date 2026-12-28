@@ -7,6 +7,8 @@
 // Open-BFME5: FireSpreadUpdateModuleData default ctor.
 // Zero order: +0xc, +0x10, +0x8, +0x14.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireSpreadUpdate.h
 class FireSpreadUpdateModuleData
 {
@@ -20,6 +22,11 @@ private:
 	unsigned int m_minSpreadTryDelayData;
 	unsigned int m_maxSpreadTryDelayData;
 	unsigned int m_spreadTryRange;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FireSpreadUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FireSpreadUpdateModuleData )
 };
 
 // ??0FireSpreadUpdateModuleData@@QAE@XZ

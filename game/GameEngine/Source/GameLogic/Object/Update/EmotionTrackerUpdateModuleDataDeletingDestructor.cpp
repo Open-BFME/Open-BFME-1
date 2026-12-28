@@ -6,10 +6,17 @@
 // 0x0028F910, typed module-data factory, and recovered module-data layout
 // establish the class identity independently of the generated placeholder.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class EmotionTrackerUpdateModuleData
 {
 public:
 	virtual ~EmotionTrackerUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( EmotionTrackerUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( EmotionTrackerUpdateModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

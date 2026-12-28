@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The class was named GrantStealthBehaviorModuleData from the ZH header of that
 // name. BFME never shipped it: "GrantStealthBehavior" appears zero times in
 // lotrbfme.exe, while "LargeGroupBonusUpdate" appears twice and
@@ -17,6 +19,11 @@ public:
 
 protected:
 	unsigned int m_unused04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LargeGroupBonusUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( LargeGroupBonusUpdateModuleDataBase )
 };
 
 // Already-landed interned attribute handle: game/GameEngine/Source/GameLogic/Object/Update/Gen003A0410Constructor.cpp

@@ -88,6 +88,8 @@ public:
 	BFME_TABLE_SLOT( moduleSlot04, ObjectModule, "?getModuleNameKey@OCLUpdate@@UBE?AW4NameKeyType@@XZ" )
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/OCLUpdate.h
 class OCLUpdateModuleData
 {
@@ -101,6 +103,11 @@ private:
 	unsigned int m_minDelay;				// +0x0C
 	unsigned int m_maxDelay;				// +0x10
 	unsigned char m_isCreateAtEdge;				// +0x14
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( OCLUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( OCLUpdateModuleData )
 };
 
 // ??0OCLUpdate@@QAE@PAVThing@@PBVModuleData@@@Z

@@ -4,6 +4,8 @@
 // The matched constructor at 0x0025E7C0 installs vtable 0x010B5428;
 // slot zero reaches the wrapper at 0x0025E850 through ILT 0x00049FF8.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) SpecialAbilityUpdateModuleData
 {
 protected:
@@ -15,6 +17,11 @@ public:
 
 private:
 	unsigned char m_data[ 0x250 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleData )
 };
 
 class GloriousChargeUpdateModuleData : public SpecialAbilityUpdateModuleData

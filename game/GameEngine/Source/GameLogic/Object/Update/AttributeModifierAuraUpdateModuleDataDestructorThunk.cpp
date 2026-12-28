@@ -26,12 +26,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class AttributeModifierAuraUpdateModuleDataBase
 {
 public:
 	virtual ~AttributeModifierAuraUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AttributeModifierAuraUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( AttributeModifierAuraUpdateModuleDataBase )
 };
 
 class __declspec(novtable) AttributeModifierAuraUpdateModuleData

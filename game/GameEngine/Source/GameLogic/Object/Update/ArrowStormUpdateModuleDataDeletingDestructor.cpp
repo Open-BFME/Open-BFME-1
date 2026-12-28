@@ -4,10 +4,17 @@
 // deleting destructor in slot zero (ILT 0x00032FEC -> 0x00257620). Its call
 // target is the independently matched destructor body at 0x00257650.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) ArrowStormUpdateModuleDataBase
 {
 public:
 	virtual ~ArrowStormUpdateModuleDataBase();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ArrowStormUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ArrowStormUpdateModuleDataBase )
 };
 
 class ArrowStormUpdateModuleData : public ArrowStormUpdateModuleDataBase

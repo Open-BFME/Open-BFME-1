@@ -5,10 +5,17 @@
 // slot zero routes through ILT 0x000253EC to this 30-byte wrapper, whose
 // complete destructor is reached through ILT 0x00026F67.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class HeroDieModuleData
 {
 public:
 	virtual ~HeroDieModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HeroDieModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( HeroDieModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

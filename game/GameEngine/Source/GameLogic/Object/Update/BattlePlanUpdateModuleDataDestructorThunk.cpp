@@ -9,12 +9,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BattlePlanUpdateModuleDataBase
 {
 public:
 	virtual ~BattlePlanUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x18];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BattlePlanUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BattlePlanUpdateModuleDataBase )
 };
 
 class __declspec(novtable) BattlePlanUpdateModuleData : public BattlePlanUpdateModuleDataBase

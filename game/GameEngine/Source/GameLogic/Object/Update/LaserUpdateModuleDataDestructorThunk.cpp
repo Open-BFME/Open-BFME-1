@@ -17,12 +17,19 @@ private:
 	unsigned char m_pad[8];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LaserUpdateModuleDataBase
 {
 public:
 	virtual ~LaserUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LaserUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( LaserUpdateModuleDataBase )
 };
 
 class __declspec(novtable) LaserUpdateModuleData : public LaserUpdateModuleDataBase

@@ -2,6 +2,8 @@
 
 // Open-BFME5: FreezingRainSpecialPowerModuleData ctor (same base as Darkness).
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FreezingRainSpecialPowerModuleDataBase
 {
 public:
@@ -14,6 +16,11 @@ public:
 
 private:
 	unsigned char m_pad[0x20c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FreezingRainSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FreezingRainSpecialPowerModuleDataBase )
 };
 
 class FreezingRainSpecialPowerModuleData : public FreezingRainSpecialPowerModuleDataBase

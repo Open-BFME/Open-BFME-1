@@ -6,6 +6,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BoneFXDamageModuleData
 {
 public:
@@ -14,6 +16,11 @@ public:
 
 private:
 	int m_pad;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BoneFXDamageModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BoneFXDamageModuleData )
 };
 
 class MultiIniFieldParse;

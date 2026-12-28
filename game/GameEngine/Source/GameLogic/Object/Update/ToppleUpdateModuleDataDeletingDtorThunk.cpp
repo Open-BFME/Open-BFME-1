@@ -1,10 +1,17 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ToppleUpdate.h
 class ToppleUpdateModuleData
 {
 public:
     __declspec(noinline) virtual ~ToppleUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ToppleUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ToppleUpdateModuleData )
 };
 
 // The scalar destructor remains ledger-backed by its retail MASM dump; this

@@ -22,12 +22,20 @@ public:
 
 #include <vector>
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
 	virtual ~ModuleData() {}
 	unsigned int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DeployStyleAIUpdate.h
@@ -46,6 +54,9 @@ private:
 	AsciiString m_s44;	// +0x44
 	int m_f48, m_f4c, m_f50, m_f54;
 	std::vector<AsciiString> m_vec;	// +0x58
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot04, ModuleData, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
 };
 
 // ??1DeployStyleAIUpdateModuleData@@UAE@XZ

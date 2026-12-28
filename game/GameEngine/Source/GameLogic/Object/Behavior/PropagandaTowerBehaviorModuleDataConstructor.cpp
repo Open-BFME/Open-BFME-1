@@ -14,13 +14,21 @@
 // alone, which is what an implicit base constructor looks like. Everything from
 // +0x08 is zeroed, seven dwords and two flags, in one run off a zeroed register.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GPropagandaTowerBehaviorModuleData@@UAEPAXI@Z" )() throw( ... );
+
 class PropagandaTowerBehaviorModuleDataBase
 {
 public:
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( PropagandaTowerBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( PropagandaTowerBehaviorModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/PropagandaTowerBehavior.h
@@ -39,6 +47,9 @@ private:
 	int m_upgradedPulseFX;
 	bool m_unmodelled_24;
 	bool m_unmodelled_25;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, PropagandaTowerBehaviorModuleDataBase, "??_GPropagandaTowerBehaviorModuleData@@UAEPAXI@Z" )
 };
 
 PropagandaTowerBehaviorModuleData::PropagandaTowerBehaviorModuleData()

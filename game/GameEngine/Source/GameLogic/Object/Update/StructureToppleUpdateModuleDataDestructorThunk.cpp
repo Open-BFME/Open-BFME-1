@@ -45,6 +45,8 @@ private:
 	unsigned char m_unreconstructed_00[0x0c];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // Root base: vptr plus data out to 0x60, destructor inlined to the vptr restore.
 class StructureToppleUpdateModuleDataBase
 {
@@ -53,6 +55,11 @@ public:
 
 private:
 	unsigned char m_unreconstructed_04[0x5c];			///< out to sizeof() == 0x60
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( StructureToppleUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( StructureToppleUpdateModuleDataBase )
 };
 
 class __declspec(novtable) StructureToppleUpdateModuleData : public StructureToppleUpdateModuleDataBase

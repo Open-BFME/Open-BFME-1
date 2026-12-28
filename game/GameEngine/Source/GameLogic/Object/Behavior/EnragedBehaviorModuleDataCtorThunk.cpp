@@ -14,6 +14,8 @@
 
 #include "ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class EnragedBehaviorModuleDataBase
 {
 public:
@@ -21,6 +23,11 @@ public:
 
 private:
 	unsigned int m_unmodelled_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( EnragedBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( EnragedBehaviorModuleDataBase )
 };
 
 class EnragedBehaviorRange

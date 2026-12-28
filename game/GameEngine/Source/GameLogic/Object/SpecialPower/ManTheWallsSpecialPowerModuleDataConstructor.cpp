@@ -8,18 +8,29 @@
 // module-data constructor at all. It was one of seven names aliased onto those
 // bytes; that claim is retracted here.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GManTheWallsSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 class ManTheWallsSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase
 {
 public:
 	ManTheWallsSpecialPowerModuleData();
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GManTheWallsSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 ManTheWallsSpecialPowerModuleData::ManTheWallsSpecialPowerModuleData()

@@ -16,17 +16,25 @@ private:
 // of line -- the call resolves to the existing pin for ??0RS_Member@@QAE@XZ at
 // 0x0003747A. That member is what gives this constructor its EH frame.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GShareExperienceBehaviorModuleData@@UAEPAXI@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
-	virtual void Rva00113AB0Noop();
+	virtual void moduleDataSlot00() = 0;
 
 	// Declared so the base is destructible: without it MSVC emits no EH frame,
 	// because a throw from the member's constructor would have nothing to unwind.
 	~ModuleData() {}
 
 	int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class RS_Member
@@ -51,6 +59,9 @@ public:
 	float m_10;								///< 0x10
 
 	RS_Member m_member;						///< 0x14
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, ModuleData, "??_GShareExperienceBehaviorModuleData@@UAEPAXI@Z" )
 };
 
 // ??0ShareExperienceBehaviorModuleData@@QAE@XZ

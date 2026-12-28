@@ -9,15 +9,23 @@
 // - at 0x002A5AA0, which is SpecialAbilityUpdateModuleData - so the base is
 // pinned here under a stand-in name of this tree's rather than that one.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GScavengerSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 class ScavengerSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase
@@ -27,6 +35,9 @@ public:
 
 private:
 	int m_unmodelled_210;					// +0x210
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GScavengerSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 ScavengerSpecialPowerModuleData::ScavengerSpecialPowerModuleData()

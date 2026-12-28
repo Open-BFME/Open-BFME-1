@@ -16,6 +16,8 @@ private:
     unsigned int m_value;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class HRBMD_Base
 {
 public:
@@ -27,6 +29,11 @@ protected:
     unsigned int m_field0c;
     unsigned int m_field10;
     float m_field14;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HRBMD_Base )
+	BFME_MODULE_DATA_OWN_SLOTS( HRBMD_Base )
 };
 
 class HitReactionBehaviorModuleData : public HRBMD_Base

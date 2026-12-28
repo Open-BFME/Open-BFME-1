@@ -33,6 +33,8 @@ private:
 	volatile unsigned int m_word[6];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SlowDeathBehaviorModuleData
 {
 public:
@@ -41,6 +43,11 @@ public:
 
 private:
 	unsigned char m_body[0x1a4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SlowDeathBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SlowDeathBehaviorModuleData )
 };
 
 class GiantBirdSlowDeathBehaviorModuleData

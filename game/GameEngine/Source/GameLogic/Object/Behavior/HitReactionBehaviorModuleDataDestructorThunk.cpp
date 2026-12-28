@@ -12,12 +12,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class HitReactionBehaviorModuleDataBase
 {
 public:
 	virtual ~HitReactionBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x14];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HitReactionBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( HitReactionBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) HitReactionBehaviorModuleData : public HitReactionBehaviorModuleDataBase

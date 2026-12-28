@@ -14,12 +14,19 @@ private:
 
 #include "ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class TooltipUpgradeModuleDataPrimaryBase
 {
 public:
 	virtual ~TooltipUpgradeModuleDataPrimaryBase() {}
 private:
 	unsigned int m_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( TooltipUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( TooltipUpgradeModuleDataPrimaryBase )
 };
 
 class TooltipUpgradeModuleDataIntermediateBase

@@ -13,6 +13,8 @@ private:
     unsigned char m_pad[0x70];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CrushDieModuleDataBase
 {
 public:
@@ -20,6 +22,11 @@ public:
 
 private:
     unsigned char m_pad[0x30];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CrushDieModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( CrushDieModuleDataBase )
 };
 
 class __declspec(novtable) CrushDieModuleData : public CrushDieModuleDataBase

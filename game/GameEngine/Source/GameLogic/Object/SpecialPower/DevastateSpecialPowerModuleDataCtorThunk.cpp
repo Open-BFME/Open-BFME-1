@@ -8,6 +8,8 @@
 // already-matched body; nothing defines the name, so bind it to the stub row
 // the retail call uses rather than adding a second voice of that body.
 #pragma comment(linker, "/alternatename:??0DevastateSpecialPowerModuleDataBase@@QAE@XZ=?j_00015c44@@YAXXZ")
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class DevastateSpecialPowerModuleDataBase
 {
 public:
@@ -16,6 +18,11 @@ public:
 
 private:
 	unsigned char m_pad[0x20c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DevastateSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( DevastateSpecialPowerModuleDataBase )
 };
 
 class DevastateSpecialPowerModuleData : public DevastateSpecialPowerModuleDataBase

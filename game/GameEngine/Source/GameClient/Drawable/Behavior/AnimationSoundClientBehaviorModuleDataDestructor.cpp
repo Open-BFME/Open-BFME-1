@@ -7,12 +7,19 @@ public:
 	~AnimationSoundClientBehaviorModuleDataMember();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class AnimationSoundClientBehaviorModuleDataBase
 {
 public:
 	virtual ~AnimationSoundClientBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AnimationSoundClientBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( AnimationSoundClientBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) AnimationSoundClientBehaviorModuleData : public AnimationSoundClientBehaviorModuleDataBase

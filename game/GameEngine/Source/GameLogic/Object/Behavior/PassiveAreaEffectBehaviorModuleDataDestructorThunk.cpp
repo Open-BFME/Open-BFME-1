@@ -25,12 +25,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class PassiveAreaEffectBehaviorModuleDataBase
 {
 public:
 	virtual ~PassiveAreaEffectBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x10];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( PassiveAreaEffectBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( PassiveAreaEffectBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) PassiveAreaEffectBehaviorModuleData

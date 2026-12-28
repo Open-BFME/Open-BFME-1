@@ -4,6 +4,8 @@
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <set>
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LargeGroupAudioUpdateModuleDataBase
 {
 public:
@@ -11,6 +13,11 @@ public:
 
 private:
 	unsigned int m_baseValue;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LargeGroupAudioUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( LargeGroupAudioUpdateModuleDataBase )
 };
 
 class LargeGroupAudioKeyMap

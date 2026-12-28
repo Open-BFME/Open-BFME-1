@@ -11,6 +11,8 @@
 // then 0 in ECX, 0.66 in EDX and 5 in ECX again while 0.33 stays immediate:
 // each constant register lives from its first to its last store.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/PhysicsUpdate.h
 class PhysicsBehaviorModuleData
 {
@@ -46,6 +48,11 @@ private:
 	unsigned int m_groundBounceFX;
 	bool m_allowBouncing;
 	bool m_killWhenRestingOnGround;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( PhysicsBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( PhysicsBehaviorModuleData )
 };
 
 PhysicsBehaviorModuleData::PhysicsBehaviorModuleData()

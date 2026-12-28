@@ -3,6 +3,8 @@
 // Open-BFME5: SiegeDeploySpecialPowerModuleData ctor.
 // Base size 0x1d0; zeros; bools; floats 500.0f / 200.0f.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // Base ctor: ILT 0x00023FE7 -> 0x0026A820, the matched
 // ??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ (shared module-data base).
 class WeaponModeSpecialPowerUpdateModuleDataBase
@@ -13,6 +15,11 @@ public:
 
 private:
 	unsigned char m_pad[0x1cc];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( WeaponModeSpecialPowerUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( WeaponModeSpecialPowerUpdateModuleDataBase )
 };
 
 class SiegeDeploySpecialPowerModuleData : public WeaponModeSpecialPowerUpdateModuleDataBase

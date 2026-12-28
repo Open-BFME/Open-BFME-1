@@ -4,10 +4,17 @@
 // this scalar deleting destructor in slot zero (ILT 0x00039FF4 -> 0x0026D780).
 // Its call target is the independently matched destructor body at 0x0026D7B0.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) WeaponFireSpecialAbilityUpdateModuleDataBase
 {
 public:
 	virtual ~WeaponFireSpecialAbilityUpdateModuleDataBase();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( WeaponFireSpecialAbilityUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( WeaponFireSpecialAbilityUpdateModuleDataBase )
 };
 
 class WeaponFireSpecialAbilityUpdateModuleData

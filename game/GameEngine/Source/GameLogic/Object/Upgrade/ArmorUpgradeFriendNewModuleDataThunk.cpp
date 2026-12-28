@@ -17,6 +17,9 @@ private:
 	char opaque[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_0012ae90@@UAEPAXI@Z" )() throw( ... );
+
 class ArmorUpgradeModuleData
 {
 public:
@@ -26,7 +29,7 @@ public:
 		m_ignoreArmorUpgrade = 0;
 		m_74 = 3;
 	}
-	virtual void dummy();
+	BFME_TABLE_SLOT( moduleDataSlot00, ArmorUpgradeModuleData, "??_GGen_dtor_0012ae90@@UAEPAXI@Z" )
 
 private:
 	int m_pad;
@@ -36,6 +39,11 @@ private:
 	unsigned char m_pad72;
 	unsigned char m_pad73;
 	unsigned int m_74;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ArmorUpgradeModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ArmorUpgradeModuleData )
 };
 
 class MultiIniFieldParse;

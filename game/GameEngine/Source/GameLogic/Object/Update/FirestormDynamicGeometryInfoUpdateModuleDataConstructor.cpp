@@ -2,6 +2,9 @@
 
 // Open-BFME5: FirestormDynamicGeometryInfoUpdateModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )() throw( ... );
+
 class FirestormDynamicGeometryInfoUpdateModuleDataBase
 {
 public:
@@ -10,6 +13,11 @@ public:
 
 private:
 	unsigned char m_pad[0x60];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FirestormDynamicGeometryInfoUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FirestormDynamicGeometryInfoUpdateModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FirestormDynamicGeometryInfoUpdate.h
@@ -28,6 +36,9 @@ private:
 	float m_78;
 	float m_7c;
 	unsigned int m_80;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot04, FirestormDynamicGeometryInfoUpdateModuleDataBase, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
 };
 
 // ??0FirestormDynamicGeometryInfoUpdateModuleData@@QAE@XZ

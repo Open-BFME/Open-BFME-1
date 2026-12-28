@@ -52,6 +52,9 @@ private:
 	AsciiString *m_endOfStorage;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
+
 // The vptr-bearing base the body installs at +0x00.  Retail never touches
 // +0x04, and the base's own constructor is trivial, so the derived constructor
 // installs the derived vtable directly (the same elision
@@ -60,6 +63,11 @@ class Gen_dtor_00125260
 {
 public:
 	virtual ~Gen_dtor_00125260();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( Gen_dtor_00125260 )
+	BFME_MODULE_DATA_OWN_SLOTS( Gen_dtor_00125260 )
 };
 
 // Already-landed base module data constructor, byte-verified at retail
@@ -226,6 +234,9 @@ private:
 	bool m_flag156;                                     // +0x156
 	Rva002158StringVector m_sounds;                     // +0x158
 	unsigned int m_doorOpenTime;                       // +0x164
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot06, Gen_dtor_00125260, "?m@Gen_00115f10@@QAE_NXZ" )
 };
 
 // ??0OpenContainModuleData@@QAE@XZ

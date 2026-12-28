@@ -66,6 +66,10 @@ typedef _STL::_Rb_tree<int, int,
     _STL::_Identity<int>, _STL::less<int>,
     _STL::allocator<int> > Rva002472D0TreeK4;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00115F20Self@@QBEPAXXZ" )() throw( ... );
+
 // The constructor calls this shared ICF-folded base body through its named
 // ILT.  The Horse identity is established by the factory/vtable path; this
 // base spelling only selects the existing 0x3D055 constructor candidate.
@@ -76,6 +80,11 @@ public:
     virtual ~HordeGarrisonContainModuleDataBase();
 private:
     unsigned char m_004_to_223[0x220];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HordeGarrisonContainModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( HordeGarrisonContainModuleDataBase )
 };
 struct Rva002472D0Config
 {
@@ -183,6 +192,10 @@ private:
     std::vector<AsciiString> m_2b0;
     std::vector<AsciiString> m_2bc;
     Rva002472D0Tail m_tail;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot06, HordeGarrisonContainModuleDataBase, "?m@Gen_00115f10@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot13, HordeGarrisonContainModuleDataBase, "?get@Rva00115F20Self@@QBEPAXXZ" )
 };
 typedef char Rva002472D0SizeCheck[(sizeof(HorseHordeContainModuleData) == 0x2f4) ? 1 : -1];
 

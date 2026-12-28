@@ -47,6 +47,8 @@ struct FadeAndDieSettings
 	unsigned int m_zero30;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) FadeAndDieOrnamentUpdateModuleDataBase
 {
 public:
@@ -54,6 +56,11 @@ public:
 
 private:
 	unsigned int m_moduleData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FadeAndDieOrnamentUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FadeAndDieOrnamentUpdateModuleDataBase )
 };
 
 class FadeAndDieOrnamentUpdateModuleData

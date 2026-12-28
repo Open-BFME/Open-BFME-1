@@ -25,6 +25,8 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -47,6 +49,10 @@ private:
 	unsigned char m_head[0x40];
 	AsciiString m_first;
 	unsigned char m_tail[0x0c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( CrateCollideModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UnitCrateCollide.h

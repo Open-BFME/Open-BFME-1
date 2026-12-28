@@ -25,6 +25,8 @@ public:
 
 typedef BitFlags<192> KindOfMaskType;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class UpdateModuleData
 {
@@ -33,6 +35,11 @@ public:
 
 private:
 	unsigned int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( UpdateModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/StealthDetectorUpdate.h

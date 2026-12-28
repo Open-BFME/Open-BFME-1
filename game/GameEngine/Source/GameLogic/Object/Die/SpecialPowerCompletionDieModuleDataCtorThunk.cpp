@@ -8,14 +8,22 @@
 // ModuleData needs a declared destructor: without one MSVC emits no EH frame,
 // because a throw out of the member's constructor would have nothing to unwind.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_00125660@@UAEPAXI@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
-	virtual void Rva00113AB0Noop();
+	virtual void moduleDataSlot00() = 0;
 	~ModuleData();
 
 	int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class InstantDeathDieMuxData
@@ -46,6 +54,9 @@ public:
 
 
 	int m_34;								///< 0x34
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, ModuleData, "??_GGen_dtor_00125660@@UAEPAXI@Z" )
 };
 
 // ??0SpecialPowerCompletionDieModuleData@@QAE@XZ

@@ -2,6 +2,8 @@
 
 // Open-BFME5: CombineHordeSpecialPowerModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ModuleDataBase_CombineHordeSpecialPowerModuleData
 {
 public:
@@ -13,6 +15,11 @@ public:
 	virtual ~ModuleDataBase_CombineHordeSpecialPowerModuleData();
 private:
 	unsigned char m_base[524];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase_CombineHordeSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase_CombineHordeSpecialPowerModuleData )
 };
 
 class CombineHordeSpecialPowerModuleData : public ModuleDataBase_CombineHordeSpecialPowerModuleData

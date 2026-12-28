@@ -2,6 +2,8 @@
 
 // Open-BFME5: PorcupineFormationBodyModuleModuleData ctor - base then zero two dwords.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ModuleDataBase
 {
 public:
@@ -13,6 +15,11 @@ public:
 	virtual ~ModuleDataBase();
 private:
 	unsigned char m_base[0x58]; // fields at +0x5c after vptr+0x58? 
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase )
 };
 
 // Actually retail: after base, zeros +0x5c and +0x60, then sets vtable.

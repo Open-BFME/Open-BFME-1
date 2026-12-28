@@ -6,6 +6,8 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -37,6 +39,10 @@ public:
 
 private:
 	InstantDeathDieMuxData m_dieMuxData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( DieModuleData )
 };
 
 class CreateObjectDieOCLName

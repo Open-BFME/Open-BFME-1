@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )() throw( ... );
+
 // Retail @0x00123A40: AssaultTransportAIUpdateModuleData
 // scalar-deleting destructor.  The named complete destructor is matched at
 // 0x0027E4E0 (the shared ModuleData body); this declaration gives MSVC the
@@ -14,6 +17,23 @@ class AssaultTransportAIUpdateModuleData
 {
 public:
 	virtual ~AssaultTransportAIUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AssaultTransportAIUpdateModuleData )
+	BFME_TABLE_SLOT( moduleDataSlot04, AssaultTransportAIUpdateModuleData, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot05, AssaultTransportAIUpdateModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot06, AssaultTransportAIUpdateModuleData, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot07, AssaultTransportAIUpdateModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot08, AssaultTransportAIUpdateModuleData, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot09, AssaultTransportAIUpdateModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot10, AssaultTransportAIUpdateModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot11, AssaultTransportAIUpdateModuleData, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot12, AssaultTransportAIUpdateModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot13, AssaultTransportAIUpdateModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot14, AssaultTransportAIUpdateModuleData, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot15, AssaultTransportAIUpdateModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot16, AssaultTransportAIUpdateModuleData, "?Rva00113AA0@@YA_NXZ" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

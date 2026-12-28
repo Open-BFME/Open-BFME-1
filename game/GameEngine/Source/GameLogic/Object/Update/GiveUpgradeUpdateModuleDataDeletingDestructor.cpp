@@ -5,10 +5,17 @@
 // wrapper through ILT 0x00040309.  The real destructor body is separately
 // matched at 0x0025DE90.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) SpecialAbilityUpdateModuleData
 {
 public:
 	virtual ~SpecialAbilityUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleData )
 };
 
 class GiveUpgradeUpdateModuleData : public SpecialAbilityUpdateModuleData

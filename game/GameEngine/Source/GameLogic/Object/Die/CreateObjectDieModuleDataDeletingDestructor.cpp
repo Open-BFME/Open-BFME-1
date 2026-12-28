@@ -5,10 +5,17 @@
 // destructor at 0x002548A0, module-data factory, and field parser establish
 // the class. The wrapper calls the destructor through ILT 0x00016031.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CreateObjectDieModuleData
 {
 public:
 	virtual ~CreateObjectDieModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CreateObjectDieModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( CreateObjectDieModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

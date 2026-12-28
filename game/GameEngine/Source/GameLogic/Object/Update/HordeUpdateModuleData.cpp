@@ -2,6 +2,9 @@
 
 // Open-BFME5: HordeContainModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
+
 class ModuleDataBase_HordeContainModuleData
 {
 public:
@@ -9,6 +12,11 @@ public:
 	virtual ~ModuleDataBase_HordeContainModuleData();
 private:
 	unsigned char m_base[356];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase_HordeContainModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase_HordeContainModuleData )
 };
 
 class HordeContainModuleData : public ModuleDataBase_HordeContainModuleData
@@ -18,6 +26,9 @@ public:
 	virtual ~HordeContainModuleData();
 private:
 	unsigned int m_zero;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot06, ModuleDataBase_HordeContainModuleData, "?m@Gen_00115f10@@QAE_NXZ" )
 };
 
 // ??0HordeContainModuleData@@QAE@XZ

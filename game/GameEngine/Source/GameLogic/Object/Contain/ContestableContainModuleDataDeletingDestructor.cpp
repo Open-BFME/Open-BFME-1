@@ -10,10 +10,17 @@
 // already-matched body; nothing defines the name, so bind it to the stub row
 // the retail call uses rather than adding a second voice of that body.
 #pragma comment(linker, "/alternatename:??1ContestableContainModuleData@@UAE@XZ=?j_0001871e@@YAXXZ")
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ContestableContainModuleData
 {
 public:
 	virtual ~ContestableContainModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ContestableContainModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ContestableContainModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

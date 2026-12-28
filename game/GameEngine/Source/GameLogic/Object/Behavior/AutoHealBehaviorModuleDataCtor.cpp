@@ -24,6 +24,8 @@ private:
 	unsigned char m_raw[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AutoHealBehavior.h
 class AutoHealBehaviorModuleData
 {
@@ -47,6 +49,11 @@ private:
 	_STL::bitset<181> m_bits;			// this+0x88
 	bool m_xa0;							// this+0xA0
 	unsigned int m_xa4;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AutoHealBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AutoHealBehaviorModuleData )
 };
 
 // ??0AutoHealBehaviorModuleData@@QAE@XZ

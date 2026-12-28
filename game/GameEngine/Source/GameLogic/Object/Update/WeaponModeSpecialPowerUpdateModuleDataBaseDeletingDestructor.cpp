@@ -9,10 +9,17 @@
 // the named base-dtor pin at ILT 0x0001BBE4; its 112-byte target is the
 // ICF-shared four-slot destructor body at 0x0025A4A0.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class WeaponModeSpecialPowerUpdateModuleDataBase
 {
 public:
 	virtual ~WeaponModeSpecialPowerUpdateModuleDataBase();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( WeaponModeSpecialPowerUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( WeaponModeSpecialPowerUpdateModuleDataBase )
 };
 
 void Force_WeaponModeSpecialPowerUpdateModuleDataBase_Deleting_Destructor()

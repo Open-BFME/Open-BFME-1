@@ -57,6 +57,8 @@ private:
 	void *m_capacity;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) AutoPickUpUpdateModuleDataBase
 {
 public:
@@ -64,6 +66,11 @@ public:
 
 protected:
 	unsigned int m_moduleData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AutoPickUpUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( AutoPickUpUpdateModuleDataBase )
 };
 
 class AutoPickUpUpdateModuleData : public AutoPickUpUpdateModuleDataBase

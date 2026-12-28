@@ -416,10 +416,10 @@ public:
 	BFME_TABLE_SLOT( table2Slot63, DrawModule, "?bfmeGo1028B@@YGXH@Z" )
 };
 
-class W3DSupplyDrawModuleDataBase
+class W3DScriptedModelDrawModuleData
 {
 public:
-	W3DSupplyDrawModuleDataBase();
+	W3DScriptedModelDrawModuleData();
 
 	virtual void moduleDataAnchor() = 0;
 
@@ -446,7 +446,7 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/Module/W3DSupplyDraw.h
-class W3DSupplyDrawModuleData : public W3DSupplyDrawModuleDataBase
+class W3DSupplyDrawModuleData : public W3DScriptedModelDrawModuleData
 {
 public:
 	W3DSupplyDrawModuleData();
@@ -454,22 +454,22 @@ public:
 private:
 	int m_supplyBonePrefix;					// +0x15C
 public:
-	BFME_TABLE_SLOT( table3Slot01, W3DSupplyDrawModuleDataBase, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
-	BFME_TABLE_SLOT( table3Slot02, W3DSupplyDrawModuleDataBase, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
-	BFME_TABLE_SLOT( table3Slot03, W3DSupplyDrawModuleDataBase, "?Rva00113AD0@@YGXH@Z" )
-	BFME_TABLE_SLOT( table3Slot04, W3DSupplyDrawModuleDataBase, "?Rva001139F0@@YA_NXZ" )
-	BFME_TABLE_SLOT( table3Slot05, W3DSupplyDrawModuleDataBase, "?Rva00113A00@@YA_NXZ" )
-	BFME_TABLE_SLOT( table3Slot06, W3DSupplyDrawModuleDataBase, "?Rva00113A10@@YA_NXZ" )
-	BFME_TABLE_SLOT( table3Slot07, W3DSupplyDrawModuleDataBase, "?m@Gen_00113a20@@QAE_NXZ" )
-	BFME_TABLE_SLOT( table3Slot08, W3DSupplyDrawModuleDataBase, "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )
-	BFME_TABLE_SLOT( table3Slot09, W3DSupplyDrawModuleDataBase, "?m@Gen_00113a30@@QAEHXZ" )
-	BFME_TABLE_SLOT( table3Slot10, W3DSupplyDrawModuleDataBase, "?m@Gen_00113a40@@QAEHXZ" )
-	BFME_TABLE_SLOT( table3Slot11, W3DSupplyDrawModuleDataBase, "?get@Rva006BFE80Self@@QBEPAXXZ" )
-	BFME_TABLE_SLOT( table3Slot12, W3DSupplyDrawModuleDataBase, "?Rva00113A60@@YAHXZ" )
-	BFME_TABLE_SLOT( table3Slot13, W3DSupplyDrawModuleDataBase, "?Rva00113A70@@YAHXZ" )
-	BFME_TABLE_SLOT( table3Slot14, W3DSupplyDrawModuleDataBase, "?get@Rva006BFEA0Dword@@QBEIXZ" )
-	BFME_TABLE_SLOT( table3Slot15, W3DSupplyDrawModuleDataBase, "?Rva00113A90@@YAHXZ" )
-	BFME_TABLE_SLOT( table3Slot16, W3DSupplyDrawModuleDataBase, "?get@Rva006BFE90@@QBEEXZ" )
+	BFME_TABLE_SLOT( table3Slot01, W3DScriptedModelDrawModuleData, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( table3Slot02, W3DScriptedModelDrawModuleData, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( table3Slot03, W3DScriptedModelDrawModuleData, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( table3Slot04, W3DScriptedModelDrawModuleData, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( table3Slot05, W3DScriptedModelDrawModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( table3Slot06, W3DScriptedModelDrawModuleData, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( table3Slot07, W3DScriptedModelDrawModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( table3Slot08, W3DScriptedModelDrawModuleData, "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )
+	BFME_TABLE_SLOT( table3Slot09, W3DScriptedModelDrawModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( table3Slot10, W3DScriptedModelDrawModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( table3Slot11, W3DScriptedModelDrawModuleData, "?get@Rva006BFE80Self@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( table3Slot12, W3DScriptedModelDrawModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( table3Slot13, W3DScriptedModelDrawModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( table3Slot14, W3DScriptedModelDrawModuleData, "?get@Rva006BFEA0Dword@@QBEIXZ" )
+	BFME_TABLE_SLOT( table3Slot15, W3DScriptedModelDrawModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( table3Slot16, W3DScriptedModelDrawModuleData, "?get@Rva006BFE90@@QBEEXZ" )
 };
 
 // ??0W3DSupplyDraw@@QAE@PAVThing@@PBVModuleData@@@Z

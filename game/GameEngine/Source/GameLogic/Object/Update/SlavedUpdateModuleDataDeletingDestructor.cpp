@@ -6,11 +6,18 @@
 
 #include "ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class UpdateModuleData
 {
 public:
 	virtual ~UpdateModuleData() {}
 	unsigned int m_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( UpdateModuleData )
 };
 
 class SlavedUpdateModuleData : public UpdateModuleData

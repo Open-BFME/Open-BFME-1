@@ -10,12 +10,19 @@ public:
 	~AttributeModifierAuraUpdateModuleDataMemberD();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ModelConditionUpgradeModuleDataBase
 {
 public:
 	virtual ~ModelConditionUpgradeModuleDataBase() {}
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModelConditionUpgradeModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ModelConditionUpgradeModuleDataBase )
 };
 
 class __declspec(novtable) ModelConditionUpgradeModuleData : public ModelConditionUpgradeModuleDataBase

@@ -76,6 +76,8 @@ private:
 	unsigned int m_bfme44;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The upstream header, not this body, fixes the base: +0x00 is the vtable this
 // constructor installs and +0x04 is never written, so the base is one word past
 // it and the derived record starts at +0x08.
@@ -86,6 +88,11 @@ public:
 
 private:
 	unsigned char m_bfme04[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ProductionUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ProductionUpdateModuleDataBase )
 };
 
 class ProductionUpdateModuleData : public ProductionUpdateModuleDataBase

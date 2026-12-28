@@ -15,12 +15,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BroadcastStealthUpdateModuleDataBase
 {
 public:
 	virtual ~BroadcastStealthUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x24];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BroadcastStealthUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BroadcastStealthUpdateModuleDataBase )
 };
 
 class __declspec(novtable) BroadcastStealthUpdateModuleData : public BroadcastStealthUpdateModuleDataBase

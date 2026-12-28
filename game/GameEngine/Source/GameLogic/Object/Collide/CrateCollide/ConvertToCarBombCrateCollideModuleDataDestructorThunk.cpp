@@ -17,12 +17,19 @@ private:
 	void releaseBuffer();
 };
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+
 class ConvertToCarBombCrateCollideModuleDataBase
 {
 public:
 	virtual ~ConvertToCarBombCrateCollideModuleDataBase() {}
 private:
 	unsigned char m_pad[0x40];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ConvertToCarBombCrateCollideModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ConvertToCarBombCrateCollideModuleDataBase )
 };
 
 class __declspec(novtable) ConvertToCarBombCrateCollideModuleData : public ConvertToCarBombCrateCollideModuleDataBase

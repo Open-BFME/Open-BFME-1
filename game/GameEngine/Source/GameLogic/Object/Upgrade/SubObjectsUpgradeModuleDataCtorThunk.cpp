@@ -74,6 +74,8 @@ private:
 	void **m_capacity;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) SubObjectsUpgradeModuleDataBase
 {
 public:
@@ -86,6 +88,11 @@ public:
 private:
 	unsigned int m_moduleData;
 	UpgradeModuleDataSub m_upgradeData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SubObjectsUpgradeModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SubObjectsUpgradeModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SubObjectsUpgrade.h

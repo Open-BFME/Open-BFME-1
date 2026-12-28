@@ -6,10 +6,17 @@
 // which reaches this wrapper.  The wrapper's complete-destructor call is
 // ILT 0x00037759 to the 7-byte base-vptr teardown at 0x00125650.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FXListDieModuleData
 {
 public:
 	virtual ~FXListDieModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FXListDieModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FXListDieModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

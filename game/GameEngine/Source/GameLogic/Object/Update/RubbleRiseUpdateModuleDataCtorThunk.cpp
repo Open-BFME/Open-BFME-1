@@ -73,6 +73,8 @@ private:
 	unsigned char m_pad[0x0c];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The destructor at 0x00128BD0 stores 0x01073744 (??_7BfmeBase@@6B@) into
 // *this before returning, so the immediate base is polymorphic and 8 bytes
 // wide; its own ctor emits nothing and this one installs the vtable.
@@ -83,6 +85,11 @@ public:
 
 private:
 	unsigned char m_pad[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RubbleRiseUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( RubbleRiseUpdateModuleDataBase )
 };
 
 class RubbleRiseUpdateModuleData : public RubbleRiseUpdateModuleDataBase

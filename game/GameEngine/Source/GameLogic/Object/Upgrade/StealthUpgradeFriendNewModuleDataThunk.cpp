@@ -16,15 +16,23 @@ private:
 	char opaque[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_0012a8b0@@UAEPAXI@Z" )() throw( ... );
+
 class StealthUpgradeModuleData
 {
 public:
 	StealthUpgradeModuleData() {}
-	virtual void dummy();
+	BFME_TABLE_SLOT( moduleDataSlot00, StealthUpgradeModuleData, "??_GGen_dtor_0012a8b0@@UAEPAXI@Z" )
 
 private:
 	int m_pad;
 	UpgradeModuleDataSub m_sub;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( StealthUpgradeModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( StealthUpgradeModuleData )
 };
 
 class MultiIniFieldParse;

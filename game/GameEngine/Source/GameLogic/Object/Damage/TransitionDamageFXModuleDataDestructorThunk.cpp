@@ -57,6 +57,8 @@ private:
 	void *m_capacity;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // Root base: vptr plus two words, destructor inlined to the vptr restore.
 class TransitionDamageFXModuleDataBase
 {
@@ -65,6 +67,11 @@ public:
 
 private:
 	unsigned char m_unreconstructed_04[8];				///< out to sizeof() == 0x0C
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( TransitionDamageFXModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( TransitionDamageFXModuleDataBase )
 };
 
 class __declspec(novtable) TransitionDamageFXModuleData : public TransitionDamageFXModuleDataBase

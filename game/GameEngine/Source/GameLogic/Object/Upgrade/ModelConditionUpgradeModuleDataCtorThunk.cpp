@@ -35,6 +35,8 @@ private:
 	unsigned int m_words[ 10 ];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) ModelConditionUpgradeModuleDataPrimaryBase
 {
 public:
@@ -42,6 +44,11 @@ public:
 
 private:
 	unsigned int m_moduleData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModelConditionUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ModelConditionUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) ModelConditionUpgradeModuleDataIntermediateBase

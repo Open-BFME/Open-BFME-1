@@ -32,12 +32,19 @@ private:
 	BFMERetailAsciiString m_b;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class DynamicShroudClearingRangeUpdateModuleDataBase
 {
 public:
 	virtual ~DynamicShroudClearingRangeUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x24];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DynamicShroudClearingRangeUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( DynamicShroudClearingRangeUpdateModuleDataBase )
 };
 
 class __declspec(novtable) DynamicShroudClearingRangeUpdateModuleData

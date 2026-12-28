@@ -28,12 +28,19 @@ struct BoneParticleSystemInfo
 	unsigned char m_rest[0x20];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BoneFXUpdateModuleDataBase
 {
 public:
 	virtual ~BoneFXUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x8];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BoneFXUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BoneFXUpdateModuleDataBase )
 };
 
 class __declspec(novtable) BoneFXUpdateModuleData

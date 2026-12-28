@@ -55,6 +55,8 @@ private:
 	unsigned char m_unmodelled[ 0x68 ];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BroadcastStealthUpdateModuleDataBase
 {
 public:
@@ -62,6 +64,11 @@ public:
 
 private:
 	unsigned int m_unmodelled_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BroadcastStealthUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BroadcastStealthUpdateModuleDataBase )
 };
 
 class BroadcastStealthUpdateModuleData

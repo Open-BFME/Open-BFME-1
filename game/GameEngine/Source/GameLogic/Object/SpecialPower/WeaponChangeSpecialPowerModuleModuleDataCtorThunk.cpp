@@ -53,6 +53,8 @@ private:
 	volatile unsigned int m_value;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ElvenWoodSpecialPowerModuleDataBase
 {
 public:
@@ -61,6 +63,11 @@ public:
 
 private:
 	unsigned char m_pad[0x20c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
 };
 
 class WeaponChangeSpecialPowerModuleModuleData

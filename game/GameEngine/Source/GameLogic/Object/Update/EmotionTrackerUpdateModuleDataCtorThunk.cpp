@@ -53,12 +53,19 @@ private:
 // Unwind state 0 of 0x0028F910 calls ILT 0x000374D4, the 7-byte destructor
 // 0x00122D40 that only restores the base vtable pointer.
 #pragma comment(linker, "/alternatename:??1Gen_dtor_00125260@@UAE@XZ=?m@Gen_00122d40@@QAEXXZ")
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) Gen_dtor_00125260
 {
 public:
 	virtual ~Gen_dtor_00125260();
 private:
 	unsigned int m_value04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( Gen_dtor_00125260 )
+	BFME_MODULE_DATA_OWN_SLOTS( Gen_dtor_00125260 )
 };
 
 class EmotionTrackerUpdateModuleData : public Gen_dtor_00125260

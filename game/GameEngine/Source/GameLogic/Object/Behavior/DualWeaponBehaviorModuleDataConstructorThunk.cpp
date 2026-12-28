@@ -3,6 +3,8 @@
 // Open-BFME5: DualWeaponBehaviorModuleData default ctor.
 // Layout: vtable@0, gap@4 (uninit), dword@8, byte@c, dword@10, byte@14, byte@15.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class DualWeaponBehaviorModuleData
 {
 public:
@@ -19,6 +21,11 @@ private:
 	unsigned int m_minimumSwitchTime;
 	unsigned char m_useHordeRangeWeapon;
 	unsigned char m_useRealVictimRange;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DualWeaponBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DualWeaponBehaviorModuleData )
 };
 
 // ??0DualWeaponBehaviorModuleData@@QAE@XZ

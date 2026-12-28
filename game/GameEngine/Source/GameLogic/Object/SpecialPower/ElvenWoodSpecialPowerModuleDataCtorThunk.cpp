@@ -3,6 +3,8 @@
 // Open-BFME5: ElvenWoodSpecialPowerModuleData ctor
 // Base call, vtbl, zeros at +0x210..+0x220/+0x228/+0x22c, float +0x224=10.0f.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ElvenWoodSpecialPowerModuleDataBase
 {
 public:
@@ -11,6 +13,11 @@ public:
 
 private:
 	unsigned char m_pad[0x20C];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
 };
 
 // The two members the destructor 0x0025CC80 destroys: a vector and a string.

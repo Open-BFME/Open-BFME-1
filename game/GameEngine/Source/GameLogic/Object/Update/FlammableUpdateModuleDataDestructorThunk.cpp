@@ -17,12 +17,19 @@ private:
 	unsigned char m_pad[0x4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FlammableUpdateModuleDataBase
 {
 public:
 	virtual ~FlammableUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x14];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FlammableUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FlammableUpdateModuleDataBase )
 };
 
 class __declspec(novtable) FlammableUpdateModuleData : public FlammableUpdateModuleDataBase

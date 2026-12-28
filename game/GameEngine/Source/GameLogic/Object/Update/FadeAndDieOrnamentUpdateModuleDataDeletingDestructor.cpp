@@ -27,6 +27,8 @@ public:
 };
 
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FadeAndDieOrnamentUpdateModuleDataBase
 {
 public:
@@ -34,6 +36,11 @@ public:
 
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FadeAndDieOrnamentUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FadeAndDieOrnamentUpdateModuleDataBase )
 };
 
 class FadeAndDieOrnamentUpdateModuleData

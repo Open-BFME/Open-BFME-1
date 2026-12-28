@@ -6,10 +6,17 @@
 // constructors at 0x002971F0/0x002972B0 and typed module-data factory establish
 // the class identity independently of the generated placeholder.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LargeGroupAudioUpdateModuleData
 {
 public:
 	virtual ~LargeGroupAudioUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LargeGroupAudioUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( LargeGroupAudioUpdateModuleData )
 };
 
 void forceLargeGroupAudioUpdateModuleDataDeletingDestructor()

@@ -2,6 +2,8 @@
 
 // Open-BFME5: UpgradeSoundSelectorClientBehaviorModuleData default ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class UpgradeSoundSelectorClientBehaviorModuleData
 {
 public:
@@ -13,6 +15,11 @@ private:
 	unsigned int m_08;
 	unsigned int m_0c;
 	unsigned int m_10;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UpgradeSoundSelectorClientBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( UpgradeSoundSelectorClientBehaviorModuleData )
 };
 
 // ??0UpgradeSoundSelectorClientBehaviorModuleData@@QAE@XZ

@@ -20,6 +20,8 @@ private:
 
 extern AsciiString TheEmptyString;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) TooltipUpgradeModuleDataPrimaryBase
 {
 public:
@@ -27,6 +29,11 @@ public:
 
 private:
 	unsigned int m_moduleData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( TooltipUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( TooltipUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) TooltipUpgradeModuleDataIntermediateBase

@@ -152,6 +152,8 @@ public:
 
 }
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class TransitionDamageFXModuleDataBase
 {
 public:
@@ -160,6 +162,11 @@ public:
 protected:
 	unsigned char m_padding_04[4];
 	int volatile m_flags;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( TransitionDamageFXModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( TransitionDamageFXModuleDataBase )
 };
 
 class TransitionDamageFXModuleData : public TransitionDamageFXModuleDataBase

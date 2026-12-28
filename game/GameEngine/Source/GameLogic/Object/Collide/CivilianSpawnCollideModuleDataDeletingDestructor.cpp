@@ -5,10 +5,17 @@
 // 0x00217360, complete destructor at 0x002175C0, and the named
 // CivilianSpawnCollide module-data factory establish this class identity.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CivilianSpawnCollideModuleData
 {
 public:
 	__declspec(noinline) virtual ~CivilianSpawnCollideModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CivilianSpawnCollideModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( CivilianSpawnCollideModuleData )
 };
 
 // ~CivilianSpawnCollideModuleData is matched out of line (CivilianSpawnCollideModuleDataCtorThunk.cpp). The implicit copy constructor (no

@@ -17,6 +17,8 @@ private:
 	unsigned char m_raw[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ReplenishUnitsBehaviorModuleData
 {
 public:
@@ -33,6 +35,11 @@ private:
 	int m_x88;
 	bool m_x8c;
 	bool m_x8d;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ReplenishUnitsBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ReplenishUnitsBehaviorModuleData )
 };
 
 // ??0ReplenishUnitsBehaviorModuleData@@QAE@XZ

@@ -11,6 +11,8 @@
 // already-matched body; nothing defines the name, so bind it to the stub row
 // the retail call uses rather than adding a second voice of that body.
 #pragma comment(linker, "/alternatename:??1AutoAbilityBehaviorModuleData@@UAE@XZ=?j_00003c51@@YAXXZ")
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class AutoAbilityBehaviorModuleData
 {
 public:
@@ -20,6 +22,11 @@ public:
 private:
 	unsigned int m_gap4;
 	unsigned int m_08;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AutoAbilityBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AutoAbilityBehaviorModuleData )
 };
 
 // ??0AutoAbilityBehaviorModuleData@@QAE@XZ

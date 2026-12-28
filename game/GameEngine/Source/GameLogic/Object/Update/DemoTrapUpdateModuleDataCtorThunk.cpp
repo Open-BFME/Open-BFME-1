@@ -12,6 +12,8 @@
 
 #include <string.h>
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/DemoTrapUpdate.h
 class DemoTrapUpdateModuleData
 {
@@ -31,6 +33,11 @@ private:
 	bool m_defaultsToProximityMode;
 	bool m_friendlyDetonation;
 	bool m_detonateWhenKilled;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DemoTrapUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DemoTrapUpdateModuleData )
 };
 
 // ??0DemoTrapUpdateModuleData@@QAE@XZ

@@ -3,6 +3,8 @@
 // The 0x64-byte ModuleData base and the derived field offsets are established
 // by the constructor stores and the adjacent matched destructor at 0x00213750.
 
+#include "../../../../../../GameEngine/Include/Common/bfme_module_data_slots.h"
+
 class W3DModelDrawModuleDataBase
 {
 public:
@@ -11,6 +13,11 @@ public:
 
 private:
 	unsigned char m_pad[0x60];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( W3DModelDrawModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( W3DModelDrawModuleDataBase )
 };
 
 class W3DModelDrawModuleData : public W3DModelDrawModuleDataBase

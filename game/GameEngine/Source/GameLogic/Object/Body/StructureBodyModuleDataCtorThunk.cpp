@@ -48,6 +48,8 @@ public:
 extern GlobalData *TheWritableGlobalData;
 extern FXListStore *TheFXListStore;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ActiveBody.h
 class ActiveBodyModuleData
 {
@@ -58,6 +60,11 @@ public:
 
 private:
 	unsigned char m_head[0x44];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ActiveBodyModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ActiveBodyModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/StructureBody.h

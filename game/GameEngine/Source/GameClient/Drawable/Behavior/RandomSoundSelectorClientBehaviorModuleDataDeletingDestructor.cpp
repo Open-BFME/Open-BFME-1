@@ -6,6 +6,8 @@
 // 0x0012BDD0 establish the class. This wrapper calls the destructor through
 // ILT 0x0002D84E before operator delete.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RandomSoundSelectorClientBehaviorModuleData
 {
 public:
@@ -14,6 +16,11 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
 	#pragma comment(linker, "/alternatename:??1RandomSoundSelectorClientBehaviorModuleData@@UAE@XZ=?j_0002d84e@@YAXXZ")
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RandomSoundSelectorClientBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( RandomSoundSelectorClientBehaviorModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

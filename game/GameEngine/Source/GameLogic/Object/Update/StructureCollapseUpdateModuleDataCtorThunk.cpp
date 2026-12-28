@@ -4,6 +4,8 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -77,6 +79,10 @@ private:
 	volatile unsigned char m_dieDataFlag;	// +0xf0
 	unsigned char m_padF1[3];
 	volatile unsigned int m_dieDataTail;	// +0xf4
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( StructureCollapseUpdateModuleData )
 };
 
 // ??0StructureCollapseUpdateModuleData@@QAE@XZ

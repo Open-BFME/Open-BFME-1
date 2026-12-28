@@ -22,6 +22,8 @@ private:
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) GeometryUpgradeModuleDataPrimaryBase
 {
 public:
@@ -29,6 +31,11 @@ public:
 
 private:
 	unsigned int m_unmodelled_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( GeometryUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( GeometryUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) GeometryUpgradeModuleDataIntermediateBase

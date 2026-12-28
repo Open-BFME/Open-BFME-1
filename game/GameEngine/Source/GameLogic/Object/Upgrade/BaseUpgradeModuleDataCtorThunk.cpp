@@ -26,6 +26,8 @@ private:
 	char *m_data;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) BaseUpgradeModuleDataPrimaryBase
 {
 public:
@@ -33,6 +35,11 @@ public:
 
 private:
 	unsigned int m_unmodelled_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BaseUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BaseUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) BaseUpgradeModuleDataIntermediateBase

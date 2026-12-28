@@ -64,6 +64,8 @@ private:
 	unsigned char m_body[0xc];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ModuleData
 {
 public:
@@ -71,6 +73,11 @@ public:
 
 private:
 	unsigned int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class InstantDeathDieMuxData

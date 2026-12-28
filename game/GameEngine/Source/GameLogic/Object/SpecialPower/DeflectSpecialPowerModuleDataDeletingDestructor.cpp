@@ -10,10 +10,17 @@
 // ??1DeflectSpecialPowerModuleData@@UAE@XZ is pinned at 0x00033AF0, the ILT row ?j_00033af0@@YAXXZ; nothing defines the name, so bind
 // it to that row (the address retail calls) instead of adding a second voice.
 #pragma comment(linker, "/alternatename:??1DeflectSpecialPowerModuleData@@UAE@XZ=?j_00033af0@@YAXXZ")
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class DeflectSpecialPowerModuleData
 {
 public:
 	virtual ~DeflectSpecialPowerModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeflectSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DeflectSpecialPowerModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

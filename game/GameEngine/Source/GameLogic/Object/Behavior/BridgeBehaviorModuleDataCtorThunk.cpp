@@ -33,6 +33,8 @@ struct BridgeOCLInfo
 	TimeAndLocationInfo timeAndLocationInfo;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleData
 {
@@ -41,6 +43,11 @@ public:
 
 private:
 	int m_data;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BehaviorModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BridgeBehavior.h

@@ -8,6 +8,9 @@
 
 class FXList;
 
+#include "../../../../../../GameEngine/Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?body@Rva0077F450Body@@QAEPAV1@XZ" )() throw( ... );
+
 class W3DTreeDrawModuleDataBase
 {
 public:
@@ -15,6 +18,11 @@ public:
 
 private:
 	unsigned char m_pad[4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( W3DTreeDrawModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( W3DTreeDrawModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/Module/W3DTreeDraw.h
@@ -51,6 +59,9 @@ private:
 	unsigned int m_fadeRate;
 	unsigned int m_fadeTarget;
 	float m_fadeDistance;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot09, W3DTreeDrawModuleDataBase, "?body@Rva0077F450Body@@QAEPAV1@XZ" )
 };
 
 // ??0W3DTreeDrawModuleData@@QAE@XZ

@@ -2,6 +2,8 @@
 
 // Open-BFME5: AimWeaponBehaviorModuleData default ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class AimWeaponBehaviorModuleData
 {
 public:
@@ -14,6 +16,11 @@ private:
 	float m_0c;
 	unsigned int m_10;
 	unsigned int m_14;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AimWeaponBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AimWeaponBehaviorModuleData )
 };
 
 // ??0AimWeaponBehaviorModuleData@@QAE@XZ

@@ -6,6 +6,8 @@
 // destructor. State 1 is established at 0x002654C0 before the +280 filter constructor.
 // Original fragment types remain opaque.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // BFME base view: named SpecialAbilityUpdate factory 0x00114140 allocates
 // 0x254 bytes and calls ILT 0x0003F503 -> matched constructor 0x002A5AA0.
 // This derived constructor calls that same base. Keep its witnessed size:
@@ -19,6 +21,11 @@ public:
 
 private:
     unsigned char m_pad[0x250];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleData )
 };
 
 #include <vector>

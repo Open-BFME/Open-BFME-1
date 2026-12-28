@@ -62,6 +62,8 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -84,6 +86,10 @@ private:
 	ThingRef m_ref2;
 	BFMERetailAsciiString m_name0;
 	BFMERetailAsciiString m_name1;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( HordeUpdateModuleData )
 };
 
 // ??1HordeUpdateModuleData@@UAE@XZ

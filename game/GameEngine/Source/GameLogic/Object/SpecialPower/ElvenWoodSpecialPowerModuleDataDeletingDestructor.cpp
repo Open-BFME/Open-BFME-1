@@ -4,10 +4,17 @@
 // scalar deleting destructor in slot zero (ILT 0x00025F4F -> 0x0025CC50). Its
 // call target is the independently matched destructor body at 0x0025CC80.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) ElvenWoodSpecialPowerModuleDataBase
 {
 public:
 	virtual ~ElvenWoodSpecialPowerModuleDataBase();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ElvenWoodSpecialPowerModuleDataBase )
 };
 
 class ElvenWoodSpecialPowerModuleData : public ElvenWoodSpecialPowerModuleDataBase

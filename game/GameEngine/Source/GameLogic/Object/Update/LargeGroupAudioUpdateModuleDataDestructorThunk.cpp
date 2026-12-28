@@ -19,10 +19,17 @@ public:
     ~LGA_MemberObj();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LGA_Base
 {
 public:
     virtual ~LGA_Base() {}
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LGA_Base )
+	BFME_MODULE_DATA_OWN_SLOTS( LGA_Base )
 };
 
 class LargeGroupAudioUpdateModuleData : public LGA_Base

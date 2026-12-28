@@ -10,6 +10,8 @@ class ObjectCreationList;
 
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -23,6 +25,10 @@ class ModuleData : public Snapshot
 {
 private:
 	unsigned int m_moduleTag;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class Rva0028BB10ModuleData : public ModuleData

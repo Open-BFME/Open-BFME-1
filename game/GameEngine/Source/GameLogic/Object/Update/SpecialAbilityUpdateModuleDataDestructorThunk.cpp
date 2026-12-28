@@ -56,6 +56,8 @@ private:
 	unsigned char m_data[0x70];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpecialAbilityUpdateModuleDataBase
 {
 public:
@@ -63,6 +65,11 @@ public:
 
 private:
 	unsigned int m_word04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleDataBase )
 };
 
 class SpecialAbilityUpdateModuleData : public SpecialAbilityUpdateModuleDataBase

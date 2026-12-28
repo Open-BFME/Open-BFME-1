@@ -76,6 +76,8 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -95,6 +97,10 @@ private:
 	BfmeRetStringOneRingPenaltyUpdateModuleDataDestructorThunk m_name;
 	unsigned char m_gap1[0x14];
 	ThingRef m_ref;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( OneRingPenaltyUpdateModuleData )
 };
 
 // ??1OneRingPenaltyUpdateModuleData@@UAE@XZ

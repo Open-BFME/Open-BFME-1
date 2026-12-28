@@ -30,6 +30,8 @@ private:
 	void *m_data;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpecialAbilityUpdate.h
 class SpecialAbilityUpdateModuleData
 {
@@ -40,6 +42,11 @@ public:
 
 private:
 	unsigned char m_head[0x250];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialAbilityUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialAbilityUpdateModuleData )
 };
 
 class HeroModeSpecialAbilityUpdateModuleData : public SpecialAbilityUpdateModuleData

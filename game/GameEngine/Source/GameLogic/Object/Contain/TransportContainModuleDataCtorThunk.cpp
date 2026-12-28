@@ -28,6 +28,9 @@ struct Rva0039FF30Filter
     unsigned int handle;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
+
 class OpenContainModuleData
 {
 public:
@@ -37,6 +40,23 @@ protected:
     unsigned char m_beforeFilter[0x110];
     Rva0039FF30Filter m_filter;
     unsigned char m_beforeFlag168[0x50];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( OpenContainModuleData )
+	BFME_TABLE_SLOT( moduleDataSlot04, OpenContainModuleData, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot05, OpenContainModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot06, OpenContainModuleData, "?m@Gen_00115f10@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot07, OpenContainModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot08, OpenContainModuleData, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot09, OpenContainModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot10, OpenContainModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot11, OpenContainModuleData, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot12, OpenContainModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot13, OpenContainModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot14, OpenContainModuleData, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot15, OpenContainModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot16, OpenContainModuleData, "?Rva00113AA0@@YA_NXZ" )
 };
 
 class TransportContainModuleData : public OpenContainModuleData
@@ -53,6 +73,9 @@ private:
     unsigned char m_padding172[2];
     AsciiString m_initialPayloadName;
     int m_initialPayloadCount;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot06, OpenContainModuleData, "?m@Gen_00115f10@@QAE_NXZ" )
 };
 
 // ??0TransportContainModuleData@@QAE@XZ

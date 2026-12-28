@@ -5,12 +5,19 @@
 // zero routes through ILT 0x0002D79A to this 30-byte wrapper, whose complete
 // destructor route ILT 0x000114BE reaches cleanup body 0x001259F0.
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+
 class QueueProductionExitUpdateModuleData
 {
 public:
 	virtual ~QueueProductionExitUpdateModuleData();
 private:
 	friend void forceQueueProductionExitUpdateModuleDataDeletingDestructor(const QueueProductionExitUpdateModuleData &);
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( QueueProductionExitUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( QueueProductionExitUpdateModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

@@ -44,12 +44,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpecialPowerModuleDataBase
 {
 public:
 	virtual ~SpecialPowerModuleDataBase() {}
 private:
 	unsigned char m_pad[0xc];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerModuleDataBase )
 };
 
 class __declspec(novtable) SpecialPowerModuleData : public SpecialPowerModuleDataBase

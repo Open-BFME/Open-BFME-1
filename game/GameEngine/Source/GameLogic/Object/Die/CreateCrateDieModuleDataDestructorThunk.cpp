@@ -6,6 +6,8 @@
 
 #include "ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CreateCrateDieModuleDataBase
 {
 public:
@@ -13,6 +15,11 @@ public:
 
 private:
 	unsigned char m_pad[0x30];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CreateCrateDieModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( CreateCrateDieModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CreateCrateDie.h

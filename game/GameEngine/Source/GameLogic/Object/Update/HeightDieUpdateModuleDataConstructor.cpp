@@ -6,6 +6,8 @@
 
 // Open-BFME5: HeightDieUpdateModuleData default ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HeightDieUpdate.h
 class HeightDieUpdateModuleData
 {
@@ -26,6 +28,11 @@ private:
 	unsigned char m_pad16;
 	unsigned char m_pad17;
 	unsigned int m_initialDelay;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HeightDieUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( HeightDieUpdateModuleData )
 };
 
 // ??0HeightDieUpdateModuleData@@QAE@XZ

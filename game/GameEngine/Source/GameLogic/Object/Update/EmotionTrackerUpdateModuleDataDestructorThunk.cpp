@@ -21,6 +21,8 @@ public:
 
 extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpdateModule.h
 class __declspec(novtable) UpdateModuleDataView
 {
@@ -29,6 +31,11 @@ public:
 
 private:
 	unsigned char m_data[12];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UpdateModuleDataView )
+	BFME_MODULE_DATA_OWN_SLOTS( UpdateModuleDataView )
 };
 
 class EmotionTrackerUpdateModuleData : public UpdateModuleDataView

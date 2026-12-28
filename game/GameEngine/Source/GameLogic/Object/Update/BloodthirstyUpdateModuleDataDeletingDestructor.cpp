@@ -6,10 +6,17 @@
 // 0x00048982. The wrapper calls the complete destructor through ILT
 // 0x0003F59E; the named module-data factory allocates the exact 0xF0 bytes.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BloodthirstyUpdateModuleData
 {
 public:
 	virtual ~BloodthirstyUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BloodthirstyUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BloodthirstyUpdateModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

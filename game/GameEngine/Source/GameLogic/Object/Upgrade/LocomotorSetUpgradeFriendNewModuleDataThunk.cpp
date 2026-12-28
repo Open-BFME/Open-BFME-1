@@ -17,6 +17,9 @@ private:
 	char opaque[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_0012b3a0@@UAEPAXI@Z" )() throw( ... );
+
 class LocomotorSetUpgradeModuleData
 {
 public:
@@ -24,12 +27,17 @@ public:
 	{
 		m_flag = 0;
 	}
-	virtual void dummy();
+	BFME_TABLE_SLOT( moduleDataSlot00, LocomotorSetUpgradeModuleData, "??_GGen_dtor_0012b3a0@@UAEPAXI@Z" )
 
 private:
 	int m_pad;
 	char m_sub_space[0x68];
 	unsigned char m_flag;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LocomotorSetUpgradeModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( LocomotorSetUpgradeModuleData )
 };
 
 class MultiIniFieldParse;

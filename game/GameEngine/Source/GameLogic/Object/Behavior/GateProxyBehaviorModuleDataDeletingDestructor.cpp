@@ -9,10 +9,17 @@
 // matched constructor and complete-destructor aliases at the same addresses;
 // its identical vtable and scalar wrapper are folded here as well.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class GateProxyBehaviorModuleData
 {
 public:
 	virtual ~GateProxyBehaviorModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( GateProxyBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( GateProxyBehaviorModuleData )
 };
 
 void forceGateProxyBehaviorModuleDataDeletingDestructor()

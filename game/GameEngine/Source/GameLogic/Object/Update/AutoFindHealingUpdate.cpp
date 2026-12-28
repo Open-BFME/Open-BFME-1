@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/sweep
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AutoFindHealingUpdate.h
 // Slot zero of the dedicated table 0x00CBB210 is this class's scalar deleting
 // destructor (ILT 0x0001B9F0 -> 0x00281600): the module data's virtual
@@ -17,6 +19,11 @@ class AutoFindHealingUpdateModuleData
 public:
 	AutoFindHealingUpdateModuleData( void );
 	virtual ~AutoFindHealingUpdateModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AutoFindHealingUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AutoFindHealingUpdateModuleData )
 };
 
 AutoFindHealingUpdateModuleData::AutoFindHealingUpdateModuleData( void )

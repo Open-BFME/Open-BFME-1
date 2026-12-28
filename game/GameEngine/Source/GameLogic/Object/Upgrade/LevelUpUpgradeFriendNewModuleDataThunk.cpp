@@ -17,6 +17,9 @@ private:
 	char opaque[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_0012b290@@UAEPAXI@Z" )() throw( ... );
+
 class LevelUpUpgradeModuleData
 {
 public:
@@ -25,13 +28,18 @@ public:
 		m_extra0 = 0;
 		m_extra1 = 0;
 	}
-	virtual void dummy();
+	BFME_TABLE_SLOT( moduleDataSlot00, LevelUpUpgradeModuleData, "??_GGen_dtor_0012b290@@UAEPAXI@Z" )
 
 private:
 	int m_pad;
 	char m_sub_space[0x68];
 	unsigned int m_extra0;
 	unsigned int m_extra1;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LevelUpUpgradeModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( LevelUpUpgradeModuleData )
 };
 
 class MultiIniFieldParse;

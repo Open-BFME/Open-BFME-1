@@ -76,6 +76,8 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -99,6 +101,10 @@ private:
 	ThingRef m_ref3;
 	std::vector<BFMERetailAsciiString> m_vec0;
 	std::vector<BFMERetailAsciiString> m_vec1;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( GateOpenAndCloseBehaviorModuleData )
 };
 
 // ??1GateOpenAndCloseBehaviorModuleData@@UAE@XZ present-unmatched

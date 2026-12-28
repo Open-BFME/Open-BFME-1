@@ -2,10 +2,17 @@
 
 // Open-BFME5: DefectorSpecialPowerModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData(); // retail 0x00258730
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerModuleData )
 };
 
 class ModuleDataBase_DefectorSpecialPowerModuleData : public SpecialPowerModuleData

@@ -38,12 +38,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RiderChangeContainModuleDataBase
 {
 public:
 	virtual ~RiderChangeContainModuleDataBase() {}
 private:
 	unsigned char m_pad[0xc];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RiderChangeContainModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( RiderChangeContainModuleDataBase )
 };
 
 class __declspec(novtable) RiderChangeContainModuleData : public RiderChangeContainModuleDataBase

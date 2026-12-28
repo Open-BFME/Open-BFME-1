@@ -22,17 +22,24 @@
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
-class W3DHordeModelDrawModuleDataBase
+#include "../../../../../../GameEngine/Include/Common/bfme_module_data_slots.h"
+
+class W3DScriptedModelDrawModuleData
 {
 public:
-	W3DHordeModelDrawModuleDataBase();
-	virtual ~W3DHordeModelDrawModuleDataBase();
+	W3DScriptedModelDrawModuleData();
+	virtual ~W3DScriptedModelDrawModuleData();
 
 private:
 	unsigned char m_basePad[0x158];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( W3DScriptedModelDrawModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( W3DScriptedModelDrawModuleData )
 };
 
-class __declspec(novtable) W3DHordeModelDrawModuleData : public W3DHordeModelDrawModuleDataBase
+class __declspec(novtable) W3DHordeModelDrawModuleData : public W3DScriptedModelDrawModuleData
 {
 public:
 	W3DHordeModelDrawModuleData();

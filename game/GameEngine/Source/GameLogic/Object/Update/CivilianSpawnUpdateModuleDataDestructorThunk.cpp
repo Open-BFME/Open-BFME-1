@@ -25,12 +25,19 @@ private:
 	unsigned char m_pad[0x4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CivilianSpawnUpdateModuleDataBase
 {
 public:
 	virtual ~CivilianSpawnUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x8];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CivilianSpawnUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( CivilianSpawnUpdateModuleDataBase )
 };
 
 class __declspec(novtable) CivilianSpawnUpdateModuleData : public CivilianSpawnUpdateModuleDataBase

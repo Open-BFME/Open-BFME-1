@@ -26,12 +26,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class GrantStealthBehaviorModuleDataBase
 {
 protected:
 	virtual ~GrantStealthBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x8];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( GrantStealthBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( GrantStealthBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) GrantStealthBehaviorModuleData

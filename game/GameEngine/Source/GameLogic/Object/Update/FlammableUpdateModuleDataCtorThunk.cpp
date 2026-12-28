@@ -38,6 +38,8 @@ private:
 	void *m_capacity;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) FlammableUpdateModuleDataBase
 {
 public:
@@ -49,6 +51,11 @@ protected:
 	unsigned int m_aflameDuration;
 	unsigned int m_aflameDamageDelay;
 	int m_aflameDamageAmount;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FlammableUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( FlammableUpdateModuleDataBase )
 };
 
 class FlammableUpdateModuleData : public FlammableUpdateModuleDataBase

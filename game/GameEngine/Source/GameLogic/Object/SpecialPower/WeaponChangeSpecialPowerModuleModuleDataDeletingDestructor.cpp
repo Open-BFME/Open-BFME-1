@@ -6,10 +6,17 @@
 // module-data class identity; its friend_newModuleData factory supplies the
 // independent allocation/vtable ownership witness.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class WeaponChangeSpecialPowerModuleModuleData
 {
 public:
 	virtual ~WeaponChangeSpecialPowerModuleModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( WeaponChangeSpecialPowerModuleModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( WeaponChangeSpecialPowerModuleModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

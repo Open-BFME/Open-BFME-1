@@ -5,12 +5,19 @@
 // zero routes through ILT 0x000470EB to this 30-byte wrapper, whose complete
 // destructor route ILT 0x0001922C reaches cleanup body 0x00216D80.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SquishCollideModuleData
 {
 public:
 	virtual ~SquishCollideModuleData();
 private:
 	friend void forceSquishCollideModuleDataDeletingDestructor(const SquishCollideModuleData &that);
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SquishCollideModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SquishCollideModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

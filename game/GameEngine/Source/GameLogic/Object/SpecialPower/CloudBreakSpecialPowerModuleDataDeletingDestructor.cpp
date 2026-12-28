@@ -5,12 +5,19 @@
 // slot zero routes through ILT 0x0003D861 to this 30-byte wrapper, whose
 // complete destructor is reached through ILT 0x0001F76C.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The destructor (0x00259320) is implicit: it stores no table of its own, destroys
 // the one member that needs it, then the base.
 class SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerModuleData )
 };
 
 template <class T> class StringBase

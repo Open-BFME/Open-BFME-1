@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // Open-BFME5: BaseRegenerateUpdateModuleData constructor lifted from retail.
 //
 // Retail body 0x0028C2A0 (9 bytes): mov eax,ecx / mov [eax],0x010bd400 / ret --
@@ -20,6 +22,11 @@ public:
 	BaseRegenerateUpdateModuleData();
 
 	virtual ~BaseRegenerateUpdateModuleData() {}
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BaseRegenerateUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BaseRegenerateUpdateModuleData )
 };
 
 // ??0BaseRegenerateUpdateModuleData@@QAE@XZ

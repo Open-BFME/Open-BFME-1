@@ -6,14 +6,22 @@
 // occupies the first 0x210 bytes.  Retail then initializes the scalar healing
 // parameters and the six-word object filter at +0x218.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_00263c60@@UAEPAXI@Z" )() throw( ... );
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
 	BfmeSpecialPowerModuleDataBase();
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 struct PlayerHealObjectFilter
@@ -44,6 +52,9 @@ private:
 	PlayerHealObjectFilter m_filter;  // +0x218
 	unsigned int m_affectsAllies;     // +0x230
 	unsigned int m_affectsSelf;       // +0x234
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GGen_dtor_00263c60@@UAEPAXI@Z" )
 };
 
 // ??0PlayerHealSpecialPowerModuleData@@QAE@XZ

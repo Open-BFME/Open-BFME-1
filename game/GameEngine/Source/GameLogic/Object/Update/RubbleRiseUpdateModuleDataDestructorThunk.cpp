@@ -12,12 +12,19 @@ private:
 	unsigned char m_pad[0x0c];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RubbleRiseUpdateModuleDataBase
 {
 public:
 	virtual ~RubbleRiseUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x50];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RubbleRiseUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( RubbleRiseUpdateModuleDataBase )
 };
 
 class __declspec(novtable) RubbleRiseUpdateModuleData

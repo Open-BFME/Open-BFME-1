@@ -2,6 +2,8 @@
 
 // Open-BFME5: SiegeDeployHordeSpecialPowerModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData
 {
 public:
@@ -13,6 +15,11 @@ public:
 	virtual ~ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData();
 private:
 	unsigned char m_base[460];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData )
 };
 
 class SiegeDeployHordeSpecialPowerModuleData : public ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData

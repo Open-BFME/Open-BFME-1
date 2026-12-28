@@ -47,12 +47,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpyVisionUpdateModuleDataBase
 {
 public:
 	virtual ~SpyVisionUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x8];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpyVisionUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpyVisionUpdateModuleDataBase )
 };
 
 class __declspec(novtable) SpyVisionUpdateModuleData : public SpyVisionUpdateModuleDataBase

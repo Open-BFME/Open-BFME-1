@@ -7,12 +7,19 @@
 
 extern template _STL::vector<AsciiString>::~vector();
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class EnragedBehaviorModuleDataBase
 {
 public:
 	virtual ~EnragedBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( EnragedBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( EnragedBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) EnragedBehaviorModuleData : public EnragedBehaviorModuleDataBase

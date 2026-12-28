@@ -11,6 +11,8 @@
 
 #include "ascii_string.h"
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
@@ -19,6 +21,11 @@ public:
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 class ProductionSpeedBonusRange

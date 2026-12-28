@@ -4,12 +4,19 @@
 // (30 bytes).  Its dedicated vtable at 0x010A8268 is installed by the exact
 // named constructor at 0x002131B0; slot zero routes through ILT 0x00029609.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The destructor (0x00213220) is implicit: it stores no table of its own,
 // destroys the one member that needs it, then the base.
 class ActiveBodyModuleData
 {
 public:
 	virtual ~ActiveBodyModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ActiveBodyModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ActiveBodyModuleData )
 };
 
 class AttributeModifierAuraUpdateModuleDataMemberD

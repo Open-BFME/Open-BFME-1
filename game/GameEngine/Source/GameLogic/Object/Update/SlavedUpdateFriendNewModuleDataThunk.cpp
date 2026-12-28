@@ -15,6 +15,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SlavedUpdate.h
 class SlavedUpdateModuleData
 {
@@ -63,6 +65,11 @@ private:
 	unsigned int m_weldingSysName;
 	unsigned int m_weldingFXBone;
 	unsigned char m_stayOnSameLayerAsMaster;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SlavedUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SlavedUpdateModuleData )
 };
 
 class MultiIniFieldParse;

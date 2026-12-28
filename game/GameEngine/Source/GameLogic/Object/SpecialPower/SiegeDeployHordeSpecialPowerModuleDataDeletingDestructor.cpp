@@ -6,6 +6,8 @@
 // 0x00025AE5 to this 30-byte wrapper. The wrapper calls the complete
 // destructor through ILT 0x000175B7.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SiegeDeployHordeSpecialPowerModuleData
 {
 public:
@@ -14,6 +16,11 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
 	#pragma comment(linker, "/alternatename:??1SiegeDeployHordeSpecialPowerModuleData@@UAE@XZ=?j_000175b7@@YAXXZ")
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SiegeDeployHordeSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SiegeDeployHordeSpecialPowerModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

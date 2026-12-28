@@ -2,6 +2,8 @@
 
 // Open-BFME5: StopSpecialPowerModuleData ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpecialPowerModuleData
 {
 public:
@@ -9,6 +11,11 @@ public:
 	virtual ~SpecialPowerModuleData();						///< 0x00258730
 private:
 	unsigned char m_base[524];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerModuleData )
 };
 
 class ModuleDataBase_StopSpecialPowerModuleData : public SpecialPowerModuleData

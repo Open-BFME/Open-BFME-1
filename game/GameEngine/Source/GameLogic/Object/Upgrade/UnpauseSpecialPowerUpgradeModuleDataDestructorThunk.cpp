@@ -10,6 +10,8 @@ public:
     ~AttributeModifierAuraUpdateModuleDataMemberD();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class UnpauseSpecialPowerUpgradeModuleDataBase
 {
 public:
@@ -17,6 +19,11 @@ public:
 
 private:
     unsigned int m_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UnpauseSpecialPowerUpgradeModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( UnpauseSpecialPowerUpgradeModuleDataBase )
 };
 
 class __declspec(novtable) UnpauseSpecialPowerUpgradeModuleData : public UnpauseSpecialPowerUpgradeModuleDataBase

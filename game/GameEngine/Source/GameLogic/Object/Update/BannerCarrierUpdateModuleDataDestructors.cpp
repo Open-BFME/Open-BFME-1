@@ -45,6 +45,8 @@ public:
 	~BannerCarrierUpgrade();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BannerCarrierUpdateModuleDataBase
 {
 public:
@@ -55,6 +57,11 @@ protected:
 	int m_field0C;
 	int m_field10;
 	int m_field14;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BannerCarrierUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BannerCarrierUpdateModuleDataBase )
 };
 
 class BannerCarrierUpdateModuleData : public BannerCarrierUpdateModuleDataBase

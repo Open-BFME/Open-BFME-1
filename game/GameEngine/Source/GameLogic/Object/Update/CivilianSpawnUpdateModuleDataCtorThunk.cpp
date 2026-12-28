@@ -31,6 +31,8 @@ private:
 	unsigned int m_value;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class CivilianSpawnUpdateModuleDataBase
 {
 public:
@@ -39,6 +41,11 @@ public:
 protected:
 	unsigned int m_reserved04;
 	unsigned int m_maxSpawnCount;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CivilianSpawnUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( CivilianSpawnUpdateModuleDataBase )
 };
 
 class CivilianSpawnUpdateModuleData : public CivilianSpawnUpdateModuleDataBase

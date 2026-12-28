@@ -10,6 +10,8 @@
 
 extern "C" const void *__identifier("??_7Snapshot@@6B@")[];
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) ModuleDataView
 {
 public:
@@ -18,6 +20,11 @@ public:
 
 private:
 	unsigned int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataView )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataView )
 };
 
 class SlaveWatcherBehaviorModuleData : public ModuleDataView

@@ -34,6 +34,8 @@ void ObjectStatusMaskType::clear()
 	m_bits.reset();
 }
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponCollide.h
 class Rva00127C60ModuleData
 {
@@ -47,6 +49,11 @@ private:
 	ObjectStatusMaskType m_requiredStatus;
 	ObjectStatusMaskType m_forbiddenStatus;
 	unsigned char m_fireOnce;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( Rva00127C60ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( Rva00127C60ModuleData )
 };
 
 Rva00127C60ModuleData::Rva00127C60ModuleData()

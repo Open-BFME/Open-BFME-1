@@ -97,6 +97,10 @@ typedef _STL::_Rb_tree<int, int,
 	_STL::_Identity<int>, _STL::less<int>,
 	_STL::allocator<int> > Rva002469D0TreeK4;
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva00115F20Self@@QBEPAXXZ" )() throw( ... );
+
 class HordeSiegeEngineContainModuleDataBase
 {
 public:
@@ -104,6 +108,23 @@ public:
 
 private:
 	unsigned char m_004_to_223[0x220];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HordeSiegeEngineContainModuleDataBase )
+	BFME_TABLE_SLOT( moduleDataSlot04, HordeSiegeEngineContainModuleDataBase, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot05, HordeSiegeEngineContainModuleDataBase, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot06, HordeSiegeEngineContainModuleDataBase, "?m@Gen_00115f10@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot07, HordeSiegeEngineContainModuleDataBase, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot08, HordeSiegeEngineContainModuleDataBase, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot09, HordeSiegeEngineContainModuleDataBase, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot10, HordeSiegeEngineContainModuleDataBase, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot11, HordeSiegeEngineContainModuleDataBase, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot12, HordeSiegeEngineContainModuleDataBase, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot13, HordeSiegeEngineContainModuleDataBase, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot14, HordeSiegeEngineContainModuleDataBase, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot15, HordeSiegeEngineContainModuleDataBase, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot16, HordeSiegeEngineContainModuleDataBase, "?Rva00113AA0@@YA_NXZ" )
 };
 
 class HorseHordeContainModuleData
@@ -129,6 +150,10 @@ private:
 	unsigned char m_pad2c8[0xc];
 	AsciiString m_2d4;
 	unsigned char m_tail_2d8_to_2f3[0x1c];
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot06, HordeSiegeEngineContainModuleDataBase, "?m@Gen_00115f10@@QAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot13, HordeSiegeEngineContainModuleDataBase, "?get@Rva00115F20Self@@QBEPAXXZ" )
 };
 
 typedef char Rva002469D0SizeCheck[(sizeof(HorseHordeContainModuleData) == 0x2f4) ? 1 : -1];

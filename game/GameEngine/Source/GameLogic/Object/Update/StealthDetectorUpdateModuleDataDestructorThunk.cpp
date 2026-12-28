@@ -27,12 +27,19 @@ private:
 	unsigned char m_pad[4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class StealthDetectorUpdateModuleDataBase
 {
 public:
 	virtual ~StealthDetectorUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x10];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( StealthDetectorUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( StealthDetectorUpdateModuleDataBase )
 };
 
 class __declspec(novtable) StealthDetectorUpdateModuleData

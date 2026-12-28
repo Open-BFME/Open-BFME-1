@@ -83,6 +83,8 @@ struct BoneParticleSystemInfo : public BaseBoneListInfo
 	const ParticleSystemTemplate *particleSysTemplate;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) S4Base009A1A40
 {
 public:
@@ -90,6 +92,11 @@ public:
 	virtual ~S4Base009A1A40();
 private:
 	Int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( S4Base009A1A40 )
+	BFME_MODULE_DATA_OWN_SLOTS( S4Base009A1A40 )
 };
 
 class BoneFXUpdateModuleData : public S4Base009A1A40

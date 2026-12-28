@@ -72,6 +72,8 @@ private:
 	int *m_end;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) CostModifierUpgradeModuleDataPrimaryBase
 {
 public:
@@ -79,6 +81,11 @@ public:
 
 private:
 	unsigned int m_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CostModifierUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( CostModifierUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) CostModifierUpgradeModuleDataIntermediateBase

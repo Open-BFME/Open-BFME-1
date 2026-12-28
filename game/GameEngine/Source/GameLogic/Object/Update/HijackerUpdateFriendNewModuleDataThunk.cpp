@@ -10,6 +10,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HijackerUpdate.h
 class HijackerUpdateModuleData
 {
@@ -21,6 +23,11 @@ private:
 	int m_unused;
 	int m_attachToBone;
 	int m_parachuteName;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HijackerUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( HijackerUpdateModuleData )
 };
 
 class MultiIniFieldParse;

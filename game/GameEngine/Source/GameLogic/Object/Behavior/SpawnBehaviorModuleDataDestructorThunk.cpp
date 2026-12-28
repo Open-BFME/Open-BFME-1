@@ -20,12 +20,19 @@ private:
 	unsigned char m_pad[0x4];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpawnBehaviorModuleDataBase
 {
 public:
 	virtual ~SpawnBehaviorModuleDataBase() {}
 private:
 	unsigned char m_pad[0x1c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpawnBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpawnBehaviorModuleDataBase )
 };
 
 class __declspec(novtable) SpawnBehaviorModuleData : public SpawnBehaviorModuleDataBase

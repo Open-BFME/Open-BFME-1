@@ -11,6 +11,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AssistedTargetingUpdate.h
 class AssistedTargetingUpdateModuleData
 {
@@ -23,6 +25,11 @@ private:
 	unsigned int m_weaponSlot;
 	unsigned int m_laserFromAssistedName;
 	unsigned int m_laserToTargetName;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AssistedTargetingUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AssistedTargetingUpdateModuleData )
 };
 
 class MultiIniFieldParse;

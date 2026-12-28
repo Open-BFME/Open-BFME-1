@@ -5,12 +5,19 @@
 // zero routes through ILT 0x0003A125 to this 30-byte wrapper, whose complete
 // destructor route ILT 0x0004129A reaches cleanup body 0x002954B0.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class FloatUpdateModuleData
 {
 public:
 	virtual ~FloatUpdateModuleData();
 private:
 	friend void forceFloatUpdateModuleDataDeletingDestructor();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FloatUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FloatUpdateModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

@@ -33,15 +33,23 @@
 // themselves), so the whole construct only worked because novtable had removed
 // the compiler's own vptr store from the problem. Nothing contrived is needed.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GTaintSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 // The width and the zero initialiser are what the bytes show; the real type
@@ -64,6 +72,9 @@ private:
 	float m_unmodelled_214;						// +0x214
 	unsigned int m_unmodelled_218;				// +0x218
 	unsigned int m_unmodelled_21C;				// +0x21C
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GTaintSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 // ??0TaintSpecialPowerModuleData@@QAE@XZ

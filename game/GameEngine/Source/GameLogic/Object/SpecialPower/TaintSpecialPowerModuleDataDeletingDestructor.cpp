@@ -6,12 +6,19 @@
 // this 30-byte wrapper. The wrapper calls the complete destructor through
 // ILT 0x0000A187.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // The destructor (0x0026B8E0) is implicit: it stores no table of its own, destroys
 // the one member that needs it, then the base.
 class SpecialPowerModuleData
 {
 public:
 	virtual ~SpecialPowerModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerModuleData )
 };
 
 template <class T> class StringBase

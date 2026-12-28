@@ -24,6 +24,8 @@ private:
 	char m_padding54[0x14];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SubObjectsUpgradeModuleDataPrimaryBase
 {
 public:
@@ -31,6 +33,11 @@ public:
 
 private:
 	unsigned int m_moduleData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SubObjectsUpgradeModuleDataPrimaryBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SubObjectsUpgradeModuleDataPrimaryBase )
 };
 
 class __declspec(novtable) SubObjectsUpgradeModuleDataBase

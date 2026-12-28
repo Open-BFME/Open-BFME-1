@@ -86,6 +86,8 @@ private:
 	unsigned int m_value;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class __declspec(novtable) PassiveAreaEffectBehaviorModuleDataBase
 {
 public:
@@ -96,6 +98,11 @@ protected:
 	float m_radius;
 	unsigned int m_value0C;
 	unsigned int m_updateDelay;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( PassiveAreaEffectBehaviorModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( PassiveAreaEffectBehaviorModuleDataBase )
 };
 
 class PassiveAreaEffectBehaviorModuleData

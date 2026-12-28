@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+
 // Retail @0x00126F90: MoneyCrateCollideModuleData scalar-deleting
 // destructor.  The named complete destructor is matched at 0x00125E40;
 // this declaration gives MSVC the authentic class name while emitting the
@@ -13,6 +15,11 @@ class MoneyCrateCollideModuleData
 {
 public:
 	virtual ~MoneyCrateCollideModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( MoneyCrateCollideModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( MoneyCrateCollideModuleData )
 };
 
 void forceMoneyCrateCollideModuleDataDeletingDestructor()

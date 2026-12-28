@@ -5,12 +5,19 @@
 // zero routes through ILT 0x00044521 to this 30-byte wrapper, whose complete
 // destructor route ILT 0x000424FB reaches cleanup body 0x00216930.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class HordeMemberCollideModuleData
 {
 public:
 	virtual ~HordeMemberCollideModuleData();
 private:
 	friend void forceHordeMemberCollideModuleDataDeletingDestructor(const HordeMemberCollideModuleData &that);
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HordeMemberCollideModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( HordeMemberCollideModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

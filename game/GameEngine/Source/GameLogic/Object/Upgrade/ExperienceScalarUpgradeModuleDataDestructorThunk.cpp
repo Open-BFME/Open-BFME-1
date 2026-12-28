@@ -7,12 +7,19 @@ public:
 	~AttributeModifierAuraUpdateModuleDataMemberD();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ExperienceScalarUpgradeModuleDataBase
 {
 public:
 	virtual ~ExperienceScalarUpgradeModuleDataBase() {}
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ExperienceScalarUpgradeModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ExperienceScalarUpgradeModuleDataBase )
 };
 
 class __declspec(novtable) ExperienceScalarUpgradeModuleData : public ExperienceScalarUpgradeModuleDataBase

@@ -18,6 +18,8 @@ struct BezierProjectileSixWords
 	unsigned int m_words[ 6 ];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class BezierProjectileBehaviorModuleData
 {
 public:
@@ -63,6 +65,11 @@ private:
 	void *m_groundBounceWeapon;
 	int m_preLandingEmotion;
 	unsigned int m_preLandingEmotionRadius;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BezierProjectileBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BezierProjectileBehaviorModuleData )
 };
 
 // ??0BezierProjectileBehaviorModuleData@@QAE@XZ

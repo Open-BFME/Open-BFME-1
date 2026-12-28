@@ -5,12 +5,19 @@
 // zero routes through ILT 0x000220A7 to this 30-byte wrapper, whose complete
 // destructor route ILT 0x00031DEF reaches cleanup body 0x0024FE50.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class LockWeaponCreateModuleData
 {
 public:
 	virtual ~LockWeaponCreateModuleData();
 private:
 	friend void forceLockWeaponCreateModuleDataDeletingDestructor();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( LockWeaponCreateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( LockWeaponCreateModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

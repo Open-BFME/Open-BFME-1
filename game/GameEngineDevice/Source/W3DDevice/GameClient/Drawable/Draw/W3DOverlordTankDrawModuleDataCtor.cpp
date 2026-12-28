@@ -5,6 +5,8 @@
 
 class Xfer;
 
+#include "../../../../../../GameEngine/Include/Common/bfme_module_data_slots.h"
+
 class Snapshot
 {
 public:
@@ -58,6 +60,10 @@ private:
 	unsigned char m_gap11[3];
 	UpgradeModuleDataSub m_upgradeData;
 	Rva002551A0DieMuxData m_dieMuxData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_OWN_SLOTS( W3DOverlordTankDrawModuleData )
 };
 
 W3DOverlordTankDrawModuleData::W3DOverlordTankDrawModuleData()

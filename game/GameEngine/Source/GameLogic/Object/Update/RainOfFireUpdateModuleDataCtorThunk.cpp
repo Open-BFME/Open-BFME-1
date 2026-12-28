@@ -2,6 +2,8 @@
 
 // Open-BFME5: RainOfFireUpdateModuleData leaf ctor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RainOfFireUpdateModuleData
 {
 public:
@@ -20,6 +22,11 @@ private:
 	unsigned int m_dpsRampupTime;
 	unsigned int m_28;
 	unsigned int m_2c;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RainOfFireUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( RainOfFireUpdateModuleData )
 };
 
 // ??0RainOfFireUpdateModuleData@@QAE@XZ

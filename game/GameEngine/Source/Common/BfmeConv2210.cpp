@@ -78,11 +78,22 @@
 
 extern "C" void *__cdecl memset(void *d, int c, unsigned int n);
 
+#include "../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva006BFE80Self@@QBEPAXXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva006BFEA0Dword@@QBEIXZ" )() throw( ... );
+extern "C" void __identifier( "?get@Rva006BFE90@@QBEEXZ" )() throw( ... );
+
 class BfmeBase0077CDE0
 {
 public:
 	BfmeBase0077CDE0() {}
 	virtual ~BfmeBase0077CDE0() {}
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeBase0077CDE0 )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeBase0077CDE0 )
 };
 
 class RetailLayoutString
@@ -265,6 +276,12 @@ private:
 	unsigned char m_b40;                                  ///< +0x130
 	unsigned char m_b41, m_b42, m_b43;                    ///< +0x131
 	Rva0077CDE0ArrElem m_arr[2];                     ///< +0x134
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot08, BfmeBase0077CDE0, "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot11, BfmeBase0077CDE0, "?get@Rva006BFE80Self@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot14, BfmeBase0077CDE0, "?get@Rva006BFEA0Dword@@QBEIXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot16, BfmeBase0077CDE0, "?get@Rva006BFE90@@QBEEXZ" )
 };
 
 // ??0W3DScriptedModelDrawModuleData@@QAE@XZ

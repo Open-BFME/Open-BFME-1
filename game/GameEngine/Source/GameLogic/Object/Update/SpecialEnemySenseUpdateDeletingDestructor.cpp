@@ -11,6 +11,8 @@
 // releases its entry. The original C++ type and this member's role are unknown.
 
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class SpecialEnemySenseUpdateModuleDataBase
 {
 public:
@@ -18,6 +20,11 @@ public:
 
 private:
 	unsigned char m_pad[0x4];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialEnemySenseUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialEnemySenseUpdateModuleDataBase )
 };
 
 class SpecialEnemySenseUpdateModuleData

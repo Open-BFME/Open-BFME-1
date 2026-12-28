@@ -10,14 +10,22 @@
 // (targets/game/reverse/dir32_addresses.csv).
 extern const char g_Rva0107301CEmptyString[];
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GStructureToppleUpdateModuleData@@UAEPAXI@Z" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class __declspec(novtable) ModuleData
 {
 public:
-	virtual void Rva00113AB0Noop();
+	virtual void moduleDataSlot00() = 0;
 	~ModuleData();
 
 	unsigned int m_04;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class InstantDeathDieMuxData
@@ -203,6 +211,9 @@ private:
 	StructureToppleFXBoneVector fxbones;            // +0x9c
 	StructureToppleAngleVector angleFX;             // +0xa8
 	float m_bfmeUnknownB4;                          // +0xb4
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, ModuleData, "??_GStructureToppleUpdateModuleData@@UAEPAXI@Z" )
 };
 
 // ??0StructureToppleUpdateModuleData@@QAE@XZ

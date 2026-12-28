@@ -6,6 +6,8 @@
 // module-data constructors are ICF-shared, so the base is spelled with the
 // ledger's owning name and this TU's base class is only a layout view of it.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RiderChangeContainModuleData
 {
 public:
@@ -14,6 +16,11 @@ public:
 
 private:
 	unsigned char m_base[0x20c];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RiderChangeContainModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( RiderChangeContainModuleData )
 };
 
 class GrabPassengerSpecialPowerModuleData : public RiderChangeContainModuleData

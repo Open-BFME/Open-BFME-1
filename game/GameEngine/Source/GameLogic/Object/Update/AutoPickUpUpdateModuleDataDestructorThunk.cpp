@@ -48,12 +48,19 @@ private:
 	unsigned char m_pad[12];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class AutoPickUpUpdateModuleDataBase
 {
 public:
 	virtual ~AutoPickUpUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0x28];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AutoPickUpUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( AutoPickUpUpdateModuleDataBase )
 };
 
 class __declspec(novtable) AutoPickUpUpdateModuleData : public AutoPickUpUpdateModuleDataBase

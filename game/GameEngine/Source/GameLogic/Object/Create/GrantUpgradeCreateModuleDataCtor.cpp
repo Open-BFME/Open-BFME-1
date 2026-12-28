@@ -48,6 +48,8 @@ private:
 	char *m_data;
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CreateModule.h
 class CreateModuleData
 {
@@ -57,6 +59,11 @@ public:
 
 private:
 	int m_moduleDataBase_04;							// +0x04, untouched by this constructor
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CreateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( CreateModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/GrantUpgradeCreate.h

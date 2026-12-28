@@ -23,15 +23,23 @@
 // volatile-lvalue spelling. Volatile turned out not to pin the vptr store at
 // all; see the note on Taint's constructor.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GCloudBreakSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
+
 class BfmeSpecialPowerModuleDataBase
 {
 public:
 	BfmeSpecialPowerModuleDataBase();
 
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x210 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
 // Width and zero initialiser are what the bytes show; the real type name is not
@@ -54,6 +62,9 @@ private:
 	unsigned int m_cloudBreakFX;				// +0x214
 	BfmeZeroedWord m_unmodelled_218;			// +0x218
 	float m_objectSpacing;						// +0x21C
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GCloudBreakSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 // ??0CloudBreakSpecialPowerModuleData@@QAE@XZ

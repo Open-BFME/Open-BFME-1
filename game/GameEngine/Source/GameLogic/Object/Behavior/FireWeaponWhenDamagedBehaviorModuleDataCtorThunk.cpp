@@ -26,6 +26,8 @@ private:
 	unsigned char m_raw[0x68];
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
 class FireWeaponWhenDamagedBehaviorModuleData
 {
@@ -47,6 +49,11 @@ private:
 	unsigned int m_continuousWeaponDamaged;
 	unsigned int m_continuousWeaponReallyDamaged;
 	unsigned int m_continuousWeaponRubble;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FireWeaponWhenDamagedBehaviorModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( FireWeaponWhenDamagedBehaviorModuleData )
 };
 
 // ??0FireWeaponWhenDamagedBehaviorModuleData@@QAE@XZ

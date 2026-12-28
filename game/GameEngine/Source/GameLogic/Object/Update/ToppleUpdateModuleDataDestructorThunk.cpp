@@ -29,12 +29,19 @@ public:
 };
 
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class ToppleUpdateModuleDataBase
 {
 public:
 	virtual ~ToppleUpdateModuleDataBase() {}
 private:
 	unsigned char m_pad[0xc];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ToppleUpdateModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ToppleUpdateModuleDataBase )
 };
 
 class __declspec(novtable) ToppleUpdateModuleData : public ToppleUpdateModuleDataBase

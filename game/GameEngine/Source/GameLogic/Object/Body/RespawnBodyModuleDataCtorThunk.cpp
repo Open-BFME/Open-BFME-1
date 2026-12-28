@@ -1,5 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+
 class RespawnBodyModuleDataBase
 {
 public:
@@ -8,6 +10,11 @@ public:
 
 private:
     unsigned char m_data[0x58];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RespawnBodyModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( RespawnBodyModuleDataBase )
 };
 
 struct RespawnPolicy

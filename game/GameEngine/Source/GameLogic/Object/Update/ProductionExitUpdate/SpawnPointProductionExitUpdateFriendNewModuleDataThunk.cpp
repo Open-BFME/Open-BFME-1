@@ -15,6 +15,8 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+#include "../../../../../Include/Common/bfme_module_data_slots.h"
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SpawnPointProductionExitUpdate.h
 class SpawnPointProductionExitUpdateModuleData
 {
@@ -25,6 +27,11 @@ public:
 private:
 	int m_tag;
 	int m_spawnPointBoneNameData;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpawnPointProductionExitUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( SpawnPointProductionExitUpdateModuleData )
 };
 
 class MultiIniFieldParse;

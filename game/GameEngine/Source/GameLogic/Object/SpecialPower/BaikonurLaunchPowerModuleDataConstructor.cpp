@@ -12,15 +12,23 @@
 // vftable pointer, then the two flags off a register holding 1. That is the
 // scheduler, and declaring them in offset order reproduces it.
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??_GGen_dtor_00212c40@@UAEPAXI@Z" )() throw( ... );
+
 class BaikonurLaunchPowerModuleDataBase
 {
 public:
 	BaikonurLaunchPowerModuleDataBase();
 
-	virtual void moduleDataAnchor() = 0;
+	virtual void moduleDataSlot00() = 0;
 
 private:
 	unsigned char m_unmodelled_04[ 0x64 - 4 ];
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BaikonurLaunchPowerModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( BaikonurLaunchPowerModuleDataBase )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BaikonurLaunchPower.h
@@ -35,6 +43,9 @@ private:
 	int m_unmodelled_6C;					// +0x6C
 	bool m_unmodelled_70;					// +0x70
 	int m_unmodelled_74;					// +0x74
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot00, BaikonurLaunchPowerModuleDataBase, "??_GGen_dtor_00212c40@@UAEPAXI@Z" )
 };
 
 BaikonurLaunchPowerModuleData::BaikonurLaunchPowerModuleData()

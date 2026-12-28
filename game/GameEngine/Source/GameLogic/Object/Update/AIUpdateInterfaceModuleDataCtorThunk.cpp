@@ -91,12 +91,20 @@ public:
 	~ModuleDataTreeStandIn();
 };
 
+#include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )() throw( ... );
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
 class ModuleData
 {
 public:
 	virtual ~ModuleData() {}
 	unsigned int m_moduleTagNameKey;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
 };
 
 class AIUpdateInterfaceModuleData : public ModuleData
@@ -128,6 +136,9 @@ private:
 	bool m_fadeOnPortals;
 	unsigned char m_pad55[3];
 	std::vector<AsciiString> m_strings;
+
+public:
+	BFME_TABLE_SLOT( moduleDataSlot04, ModuleData, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
 };
 
 // ??0AIUpdateInterfaceModuleData@@QAE@XZ
