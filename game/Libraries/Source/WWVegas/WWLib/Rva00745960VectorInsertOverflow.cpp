@@ -10,12 +10,12 @@ struct Rva00746420Record
 
 // Retail reached the element copy through the ILT thunk at 0x000349FF; the
 // call sites therefore name that thunk directly.
-extern void j_000349ff();
+extern "C" void __identifier("?copy@Rva007416E0@@SAXPAURva007416E0Record@@PBU2@@Z")() throw(...);
 
 static __forceinline void elementConstruct( void *destination, const void *source )
 {
 	typedef void (__cdecl *Fn)( void *, const void * );
-	( ( Fn )( void * )j_000349ff )( destination, source );
+	( ( Fn )( void * )__identifier("?copy@Rva007416E0@@SAXPAURva007416E0Record@@PBU2@@Z") )( destination, source );
 }
 
 namespace _STL

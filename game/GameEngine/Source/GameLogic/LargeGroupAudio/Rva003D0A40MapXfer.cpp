@@ -53,7 +53,7 @@ public:
 	virtual Xfer &xferInt(int *value);
 };
 
-extern void j_00039117();
+extern "C" void __identifier("?rva003D47A0Load@LargeGroupAudioKeyMap@@QAEXPAVXfer@@@Z")() throw(...);
 
 extern "C" void __identifier("?m@Gen_003d3ba0@@QAEPAXXZ")() throw(...);
 class LargeGroupAudioKeyMap
@@ -78,7 +78,7 @@ public:
 			void (*raw)(void);
 			Load member;
 		} target;
-		target.raw = j_00039117;
+		target.raw = __identifier("?rva003D47A0Load@LargeGroupAudioKeyMap@@QAEXPAVXfer@@@Z");
 		(this->*target.member)(xfer);
 	}
 

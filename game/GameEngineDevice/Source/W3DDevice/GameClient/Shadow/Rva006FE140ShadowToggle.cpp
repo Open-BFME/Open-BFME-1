@@ -16,13 +16,13 @@
 typedef unsigned char Bool;
 #include "../../../../../GameEngine/Include/Common/ScalarTypes/Real.h"
 
-extern void j_00044968(void); // Gen_006091B0::bfmeSetEnabled(bool), ecx=this
-extern void j_000342a7(void); // BfmeLivingWorldManager::rva00617e30(void), ecx=TheLivingWorldManager
-extern void j_0001e312(void); // BfmeLivingWorldManager::rva00617c60(void), ecx=TheLivingWorldManager
-extern void j_0003e42d(void); // W3DShadowManager::setTimeOfDay(TimeOfDay), ecx=g_bfmeTheShadowManager
-extern void j_0002412c(void); // BfmeThingEMH::bfmeGoEMHb(void), ecx=this
-extern void j_0004248d(void); // BfmeThingEMH::bfmeGoEMHa(void), ecx=this
-extern void j_00031840(void); // W3DShadowManager::setLightPosition(int,float,float,float), ecx=g_bfmeTheShadowManager
+extern "C" void __identifier("?bfmeSetEnabled@Gen_006091B0@@QAEX_N@Z")() throw(...); // Gen_006091B0::bfmeSetEnabled(bool), ecx=this
+extern "C" void __identifier("?rva00617e30@BfmeLivingWorldManager@@QAEXXZ")() throw(...); // BfmeLivingWorldManager::rva00617e30(void), ecx=TheLivingWorldManager
+extern "C" void __identifier("?rva00617c60@BfmeLivingWorldManager@@QAEXXZ")() throw(...); // BfmeLivingWorldManager::rva00617c60(void), ecx=TheLivingWorldManager
+extern "C" void __identifier("?setTimeOfDay@W3DShadowManager@@QAEXW4TimeOfDay@@@Z")() throw(...); // W3DShadowManager::setTimeOfDay(TimeOfDay), ecx=g_bfmeTheShadowManager
+extern "C" void __identifier("?bfmeGoEMHb@BfmeThingEMH@@QAEXXZ")() throw(...); // BfmeThingEMH::bfmeGoEMHb(void), ecx=this
+extern "C" void __identifier("?bfmeGoEMHa@BfmeThingEMH@@QAEXXZ")() throw(...); // BfmeThingEMH::bfmeGoEMHa(void), ecx=this
+extern "C" void __identifier("?setLightPosition@W3DShadowManager@@QAEXHMMM@Z")() throw(...); // W3DShadowManager::setLightPosition(int,float,float,float), ecx=g_bfmeTheShadowManager
 
 // 0x012F706C is retail's `LivingWorldManager *TheLivingWorldManager`
 // (?TheLivingWorldManager@@3PAVLivingWorldManager@@A, defined in
@@ -91,12 +91,12 @@ void Rva006FE140Owner::rva006fe140(Bool enable)
 	if (m_enabled == enable)
 		return;
 
-	CallOn<void>(this, j_00044968, enable);
+	CallOn<void>(this, __identifier("?bfmeSetEnabled@Gen_006091B0@@QAEX_N@Z"), enable);
 
 	if (enable)
-		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(TheLivingWorldManager), j_000342a7);
+		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(TheLivingWorldManager), __identifier("?rva00617e30@BfmeLivingWorldManager@@QAEXXZ"));
 	else
-		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(TheLivingWorldManager), j_0001e312);
+		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(TheLivingWorldManager), __identifier("?rva00617c60@BfmeLivingWorldManager@@QAEXXZ"));
 
 	if (g_bfmeTheShadowManagerView() == 0)
 		return;
@@ -107,11 +107,11 @@ void Rva006FE140Owner::rva006fe140(Bool enable)
 	if (!enable) {
 		Int timeOfDay = *(Int *)(TheWritableGlobalData + 0x218);
 		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(g_bfmeTheShadowManagerView()),
-			j_0003e42d, timeOfDay);
-		CallOn<void>(this, j_0002412c);
+			__identifier("?setTimeOfDay@W3DShadowManager@@QAEXW4TimeOfDay@@@Z"), timeOfDay);
+		CallOn<void>(this, __identifier("?bfmeGoEMHb@BfmeThingEMH@@QAEXXZ"));
 	} else {
-		CallOn<void>(this, j_0004248d);
+		CallOn<void>(this, __identifier("?bfmeGoEMHa@BfmeThingEMH@@QAEXXZ"));
 		CallOn<void>(reinterpret_cast<Rva006FE140Owner *>(g_bfmeTheShadowManagerView()),
-			j_00031840, 0, m_lightX, m_lightY, m_lightZ);
+			__identifier("?setLightPosition@W3DShadowManager@@QAEXHMMM@Z"), 0, m_lightX, m_lightY, m_lightZ);
 	}
 }

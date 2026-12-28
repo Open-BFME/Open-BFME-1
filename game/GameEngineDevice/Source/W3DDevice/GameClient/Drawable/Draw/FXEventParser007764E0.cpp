@@ -43,17 +43,17 @@ public:
 };
 class FxClone0042CDF0 { public: FxHandle0042CDF0 clone(const char*); };
 // ILT 0x0004B26D (thunks_036.cpp) -> 0x00768AE0 (Open2Conv006.cpp) and 0x00016626 (thunks_010.cpp) -> 0x00768B60 (Open2Construct.cpp).
-extern void j_0004b26d();
-extern void j_00016626();
+extern "C" void __identifier("?Open2Construct68AE0@@YAXPAVOpen268AE0Record@@ABV1@@Z")() throw(...);
+extern "C" void __identifier("?Open2Construct768B60@@YAXPAVOpen2Rec768B60@@ABV1@@Z")() throw(...);
 namespace _STL {
 struct Rva007742A0Element: public Rva00761E10 { const FXList* fx; };
 struct Rva00774410Element: public Rva00761E10 { FxHandle0042CDF0 fx; };
 template<class T> void __cdecl _Construct(T*,const T&);
 inline void _Construct(Rva007742A0Element* destination,const Rva007742A0Element& value) {
- ((void (__cdecl*)(Rva007742A0Element*,const Rva007742A0Element&))j_0004b26d)(destination,value);
+ ((void (__cdecl*)(Rva007742A0Element*,const Rva007742A0Element&))__identifier("?Open2Construct68AE0@@YAXPAVOpen268AE0Record@@ABV1@@Z"))(destination,value);
 }
 inline void _Construct(Rva00774410Element* destination,const Rva00774410Element& value) {
- ((void (__cdecl*)(Rva00774410Element*,const Rva00774410Element&))j_00016626)(destination,value);
+ ((void (__cdecl*)(Rva00774410Element*,const Rva00774410Element&))__identifier("?Open2Construct768B60@@YAXPAVOpen2Rec768B60@@ABV1@@Z"))(destination,value);
 }
 }
 struct Rva0076CEE0Element {

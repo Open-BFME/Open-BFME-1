@@ -13,12 +13,12 @@
 #include "ascii_string.h"
 #include <new>
 
-void j_00009304();
-void j_0001325a();
+extern "C" void __identifier("?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ")() throw(...);
+extern "C" void __identifier("?bfmeGoBWF@BfmeThingBWF@@QAEPAVBfmeRetBWF@@XZ")() throw(...);
 
-void j_0003ce2a();
-void j_00043a1d();
-void j_0003a76a();
+extern "C" void __identifier("?getWaypointID@MapObject@@QAE?AW4WaypointID@@XZ")() throw(...);
+extern "C" void __identifier("?getBool@Dict@@QBE_NW4NameKeyType@@PA_N@Z")() throw(...);
+extern "C" void __identifier("?getInt@Dict@@QBEHW4NameKeyType@@PA_N@Z")() throw(...);
 
 struct Position001ABC90 { float x,y,z;
  // Copy the coordinate payload without changing floating-point bits.
@@ -32,7 +32,7 @@ class Key001ABC90 {
 public:
  int key() const {
   union {void (*raw)(); int (Key001ABC90::*typed)() const;} call;
-  call.raw=j_00009304; return (this->*call.typed)();
+  call.raw=__identifier("?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ"); return (this->*call.typed)();
  }
 };
 // The six name keys addWaypoint reads sit at 0x012A77B8..0x012A77E0, one 8-byte
@@ -57,7 +57,7 @@ public:
  AsciiString getWaypointName();
  const Position001ABC90 *location001ABC90() const {
   union {void (*raw)(); const Position001ABC90 *(MapObject::*typed)()const;} call;
-  call.raw=j_0001325a; return (this->*call.typed)();
+  call.raw=__identifier("?bfmeGoBWF@BfmeThingBWF@@QAEPAVBfmeRetBWF@@XZ"); return (this->*call.typed)();
  }
  Properties001ABC90 *properties001ABC90() { return (Properties001ABC90*)((char*)this+0x24); }
 
@@ -71,9 +71,9 @@ class TerrainLogic {public: void addWaypoint(MapObject*);};
 void TerrainLogic::addWaypoint(MapObject *object) {
  union {void (*raw)(); bool (Properties001ABC90::*typed)(int,bool*) const;} boolCall;
  union {void (*raw)(); int (Properties001ABC90::*typed)(int,bool*) const;} intCall;
- boolCall.raw=j_00043a1d; intCall.raw=j_0003a76a;
+ boolCall.raw=__identifier("?getBool@Dict@@QBE_NW4NameKeyType@@PA_N@Z"); intCall.raw=__identifier("?getInt@Dict@@QBEHW4NameKeyType@@PA_N@Z");
  union {void (*raw)(); int (MapObject::*typed)();} idCall;
- idCall.raw=j_0003ce2a;
+ idCall.raw=__identifier("?getWaypointID@MapObject@@QAE?AW4WaypointID@@XZ");
  Position001ABC90 loc=*object->location001ABC90();
  bool exists;
  AsciiString label1,label2,label3;

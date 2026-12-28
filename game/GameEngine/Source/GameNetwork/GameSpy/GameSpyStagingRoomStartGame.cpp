@@ -55,9 +55,9 @@ class GameSpyGameSlot:public GameSlot{public:
  void setLoginName(AsciiString s){login=s;}
 };
 struct PlayerInfoNode{char prefix[0x1c];AsciiString locale;char gap[8];int profileID;char gap2[4];int rankPoints;char gap3[12];int favoriteSide;};
-extern void j_00022930();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva004F1FD0Value@@URva004F1FD0KeyOfValue@@VBfmeStringLocaleLess@@V?$allocator@URva004F1FD0Value@@@_STL@@@_STL@@ABEPAU?$_Rb_tree_node@URva004F1FD0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class PlayerInfoTree{public:PlayerInfoNode*head;
- PlayerInfoNode*find(const AsciiString&name){typedef PlayerInfoNode*(PlayerInfoTree::*F)(const AsciiString&);union{void(*entry)();F method;}c;c.entry=j_00022930;return(this->*c.method)(name);}
+ PlayerInfoNode*find(const AsciiString&name){typedef PlayerInfoNode*(PlayerInfoTree::*F)(const AsciiString&);union{void(*entry)();F method;}c;c.entry=__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva004F1FD0Value@@URva004F1FD0KeyOfValue@@VBfmeStringLocaleLess@@V?$allocator@URva004F1FD0Value@@@_STL@@@_STL@@ABEPAU?$_Rb_tree_node@URva004F1FD0Value@@@1@ABVAsciiString@@@Z");return(this->*c.method)(name);}
 };
 class GameSpyInfoInterface{public:
  virtual void v0();

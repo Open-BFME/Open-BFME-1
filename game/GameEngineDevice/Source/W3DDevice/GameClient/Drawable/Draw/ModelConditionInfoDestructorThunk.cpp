@@ -126,7 +126,7 @@ struct Rva00774B60Tail
 	unsigned char byteEC, byteED, byteEE, byteEF;
 
 };
-extern void j_0003ab11();
+extern "C" void __identifier("?clear@ModelConditionInfo@@QAEXXZ")() throw(...);
 struct ModelConditionInfo
 {
 public:
@@ -173,7 +173,7 @@ ModelConditionInfo::ModelConditionInfo()
 		void (*raw)();
 		void (ModelConditionInfo::*member)();
 	} fn;
-	fn.raw = j_0003ab11;
+	fn.raw = __identifier("?clear@ModelConditionInfo@@QAEXXZ");
 	(this->*fn.member)();
 }
 

@@ -58,9 +58,9 @@ extern GameSpyStagingRoom *TheGameSpyGame;
 // ILT 00029CEE -> 00457090 takes four cdecl stack arguments. Its
 // final argument is a pointer to a caller-owned AsciiString temporary,
 // which the caller destroys after return (unlike the ZH by-value API).
-extern void j_00029cee();
+extern "C" void __identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z")() throw(...);
 inline void rva00457090PopulateMapList(GameWindow *w, bool system, bool multiplayer, const AsciiString &map) {
- ((void (__cdecl *)(GameWindow*,bool,bool,const AsciiString&))j_00029cee)(w,system,multiplayer,map);
+ ((void (__cdecl *)(GameWindow*,bool,bool,const AsciiString&))__identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z"))(w,system,multiplayer,map);
 }
 const int MAX_SLOTS = 8;
 static NameKeyType buttonBack = NAMEKEY_INVALID;

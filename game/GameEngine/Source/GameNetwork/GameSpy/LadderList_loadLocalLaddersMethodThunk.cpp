@@ -88,8 +88,8 @@ extern void __stdcall bfmeListAllEBC(const BfmeStrEBC &, const BfmeStrEBC &, voi
 extern FileSystem *TheFileSystem;
 
 // ?j_00028efc@@YAXXZ is the ILT thunk retail's checkLadder call goes through.
-extern void j_000106ea();
-extern void j_00028efc();
+extern "C" void __identifier("?getPath_UserData@GlobalData@@QBE?AVAsciiString@@XZ")() throw(...);
+extern "C" void __identifier("?checkLadder@LadderList@@AAEXVAsciiString@@H@Z")() throw(...);
 
 class LadderList
 {
@@ -110,7 +110,7 @@ private:
 void LadderList::loadLocalLadders()
 {
 	AsciiString dirname;
-	union { void (*fn)(); Rva006C9270GlobalData::GetPathUserDataFn call; } path = { j_000106ea };
+	union { void (*fn)(); Rva006C9270GlobalData::GetPathUserDataFn call; } path = { __identifier("?getPath_UserData@GlobalData@@QBE?AVAsciiString@@XZ") };
 	dirname.format(AsciiString("%sLoTRB4MEOnline\\Ladders\\"),
 		(((Rva006C9270GlobalData *)TheWritableGlobalData)->*path.call)().str());
 
@@ -121,7 +121,7 @@ void LadderList::loadLocalLadders()
 
 	int index = -1;
 	FilenameList::iterator it = filenameList.begin();
-	union { void (*fn)(); LadderList::CheckLadderFn call; } check = { j_00028efc };
+	union { void (*fn)(); LadderList::CheckLadderFn call; } check = { __identifier("?checkLadder@LadderList@@AAEXVAsciiString@@H@Z") };
 	while (it != filenameList.end())
 	{
 		AsciiString filename = *it;

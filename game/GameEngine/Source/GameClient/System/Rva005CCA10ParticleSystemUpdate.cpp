@@ -1,6 +1,6 @@
 // cl: /O2 /Ob0 /DNDEBUG /DWIN32 /D_WINDOWS /MD
 
-extern void j_00018f43();
+extern "C" void __identifier("?update@Rva005CC6C0Particle@@QAE_NXZ")() throw(...);
 
 class Rva005CCA10Particle
 {
@@ -21,7 +21,7 @@ bool Rva005CCA10ParticleSystem::update( void )
 {
 	Rva005CCA10Particle *particle = *(Rva005CCA10Particle **)( (unsigned char *)this + 0xa0 );
 	typedef bool (Rva005CCA10Particle::*Fn)( void );
-	union { void (*fn)(); Fn call; } u = { j_00018f43 };
+	union { void (*fn)(); Fn call; } u = { __identifier("?update@Rva005CC6C0Particle@@QAE_NXZ") };
 	if ( particle != 0 ) {
 		do {
 			Rva005CCA10Particle *next = particle->m_systemNext;

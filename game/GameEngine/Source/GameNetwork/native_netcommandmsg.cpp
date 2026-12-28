@@ -1,15 +1,15 @@
 // cl: /DNDEBUG /MD /GX
 
 void j_0001e6aa();
-void j_00006767();
-void j_0001cd87();
-void j_0002f676();
+extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribeZP@BfmeOrderZP@@QAE?AVAsciiString@@XZ")() throw(...);
 // Retail four-slot pointer table at VA0111A5A0; targets are exact ILT rows.
 extern "C" const void *g_Va0111A5A0[4] = {
     reinterpret_cast<const void *>(&j_0001e6aa),
-    reinterpret_cast<const void *>(&j_00006767),
-    reinterpret_cast<const void *>(&j_0001cd87),
-    reinterpret_cast<const void *>(&j_0002f676),
+    reinterpret_cast<const void *>(&__identifier("?get@Rva00662790Holder@@QAEIXZ")),
+    reinterpret_cast<const void *>(&__identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")),
+    reinterpret_cast<const void *>(&__identifier("?bfmeDescribeZP@BfmeOrderZP@@QAE?AVAsciiString@@XZ")),
 };
 extern "C" const void *bfmeVftNetCommandMsg[];
 #pragma comment(linker, "/alternatename:_bfmeVftNetCommandMsg=??_7NetCommandMsg@@6B@")

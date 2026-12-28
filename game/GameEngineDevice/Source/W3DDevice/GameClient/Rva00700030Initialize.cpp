@@ -9,9 +9,9 @@
 typedef char CameraSizeCheck[(sizeof(CameraClass) == 0x3c0) ? 1 : -1];
 typedef char LightSizeCheck[(sizeof(LightClass) == 0x124) ? 1 : -1];
 
-extern void j_00048b67();
-extern void j_000460a1();
-extern void j_0003d01e();
+extern "C" void __identifier("?releaseInterfaces@Rva006FCE40Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva006ff160@Rva00700030@@QAEXXZ")() throw(...);
 // Retail stores Rva006FCAD0's vftable (0x01120850) into this subobject's vptr
 // slot.  The defining mangled name is ??_7Rva006FCAD0@@6B@, which C++ cannot
 // spell, so name the retail symbol verbatim (the same __identifier spelling
@@ -24,7 +24,7 @@ static void callFirstInterfaceStep(void *self)
     struct Thunk { void call(); };
     typedef void (Thunk::*Function)();
     union { void (*raw)(); Function member; } function;
-    function.raw = j_00048b67;
+    function.raw = __identifier("?releaseInterfaces@Rva006FCE40Owner@@QAEXXZ");
     (reinterpret_cast<Thunk *>(self)->*function.member)();
 }
 
@@ -33,7 +33,7 @@ static void callLastStepA(void *self)
     struct Thunk { void call(); };
     typedef void (Thunk::*Function)();
     union { void (*raw)(); Function member; } function;
-    function.raw = j_000460a1;
+    function.raw = __identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ");
     (reinterpret_cast<Thunk *>(self)->*function.member)();
 }
 
@@ -42,7 +42,7 @@ static void callLastStepB(void *self)
     struct Thunk { void call(); };
     typedef void (Thunk::*Function)();
     union { void (*raw)(); Function member; } function;
-    function.raw = j_0003d01e;
+    function.raw = __identifier("?rva006ff160@Rva00700030@@QAEXXZ");
     (reinterpret_cast<Thunk *>(self)->*function.member)();
 }
 

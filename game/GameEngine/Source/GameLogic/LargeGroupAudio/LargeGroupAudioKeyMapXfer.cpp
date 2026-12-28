@@ -104,7 +104,7 @@ private:
 	void *m_wordsCapacity;
 };
 
-extern void j_0002d7a9();
+extern "C" void __identifier("?bfmeBuildKeyString@LargeGroupAudioKeyMap@@QAE?AVAsciiString@@XZ")() throw(...);
 
 // ?j_0002d7a9@@YAXXZ is the retail ILT thunk for the key-string builder, whose
 // own name is ?bfmeBuildKeyString@LargeGroupAudioKeyMap@@QAE?AVAsciiString@@XZ.
@@ -127,7 +127,7 @@ void LargeGroupAudioKeyMap::xfer(Xfer *xfer)
 		THROW_XFER_EXCEPTION((5, 0));
 	}
 
-	union { void (*fn)(); Fn call; } u = { j_0002d7a9 };
+	union { void (*fn)(); Fn call; } u = { __identifier("?bfmeBuildKeyString@LargeGroupAudioKeyMap@@QAE?AVAsciiString@@XZ") };
 	// `value` has to be declared after the thunk call: retail's /EHsc state
 	// store (mov dword ptr [esp+20h],0) opens the destructor scope of the
 	// AsciiString, and MSVC emits it just before the first call made while

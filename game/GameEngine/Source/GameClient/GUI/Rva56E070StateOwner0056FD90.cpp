@@ -54,11 +54,11 @@ public:
  virtual UnicodeString slot10(const char *,bool *);
 };
 class GameTextInterface; extern GameTextInterface *TheGameText;
-void j_00020d15(); // existing5-byte address identity; routes to dispatchState56A940
+extern "C" void __identifier("?dispatchState@Rva56A8StateOwner@@QAEXH@Z")() throw(...); // existing5-byte address identity; routes to dispatchState56A940
 static __forceinline FunctorBinding bind56FD90(Rva56E070StateOwner *owner) {
  FunctorBinding b; b.target=(FunctorTarget *)owner;
  union { FunctorMethod method; struct {unsigned code;int delta;} words; } bits;
- bits.words.code=(unsigned)&j_00020d15; bits.words.delta=0; b.method=bits.method;
+ bits.words.code=(unsigned)&__identifier("?dispatchState@Rva56A8StateOwner@@QAEXH@Z"); bits.words.delta=0; b.method=bits.method;
  return b; // refCount is deliberately unspecified, matching the native binding family.
 }
 int Rva56E070StateOwner::rva0056FD90() {

@@ -3,10 +3,10 @@
 // Five member objects destroyed in reverse order (SEH states 4..0), then the
 // out-of-line GameSlot base dtor (pinned).
 
-class GGS_Member
+class BFMEPlayerTemplateAsciiString
 {
 public:
-    ~GGS_Member();
+    ~BFMEPlayerTemplateAsciiString();
 
 private:
     unsigned int m_dummy;
@@ -28,12 +28,12 @@ public:
     ~GameSpyGameSlot();
 
 private:
-    GGS_Member m_a;
-    GGS_Member m_b;
-    GGS_Member m_c;
+    BFMEPlayerTemplateAsciiString m_a;
+    BFMEPlayerTemplateAsciiString m_b;
+    BFMEPlayerTemplateAsciiString m_c;
     unsigned char m_pad[0x1C];
-    GGS_Member m_d;
-    GGS_Member m_e;
+    BFMEPlayerTemplateAsciiString m_d;
+    BFMEPlayerTemplateAsciiString m_e;
 };
 
 // ??1GameSpyGameSlot@@QAE@XZ
