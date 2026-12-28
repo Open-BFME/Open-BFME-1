@@ -218,20 +218,7 @@ void LANAPI::OnSlotList( ReturnType ret, LANGameInfo *theGame )
 	lanUpdateSlotList();
 }
 */
-// ?OnPlayerJoin@LANAPI@@ present-unmatched
-void LANAPI::OnPlayerJoin( Int slot, UnicodeString playerName )
-{
-	if (m_currentGame && m_currentGame->getIP(0) == m_localIP)
-	{
-		// Someone New Joined.. lets reset the accepts
-		m_currentGame->resetAccepted();
-
-		// Send out the game options
-		RequestGameOptions(GenerateGameOptionsString(), true);
-	}
-
-	lanUpdateSlotList();
-}
+// The matched LANAPI::OnPlayerJoin lives in Common/BfmeConv2022.cpp.
 
 void LANAPI::OnGameJoin( ReturnType ret, LANGameInfo *theGame )
 {
@@ -264,16 +251,7 @@ void LANAPI::OnGameJoin( ReturnType ret, LANGameInfo *theGame )
 	}
 }
 
-// ?OnHostLeave@LANAPI@@ present-unmatched
-void LANAPI::OnHostLeave( void )
-{
-	DEBUG_ASSERTCRASH(!m_inLobby && m_currentGame, ("Game info is gone!"));
-	if (m_inLobby || !m_currentGame)
-		return;
-	LANbuttonPushed = true;
-	DEBUG_LOG(("Host left - popping to lobby\n"));
-	TheShell->pop();
-}
+// The matched LANAPI::OnHostLeave lives in Common/BfmeConv1006.cpp.
 
 // ?OnPlayerLeave@LANAPI@@ present-unmatched
 void LANAPI::OnPlayerLeave( UnicodeString player )
@@ -316,15 +294,7 @@ void LANAPI::OnPlayerLeave( UnicodeString player )
 	}
 }
 
-// ?OnGameList@LANAPI@@ present-unmatched
-void LANAPI::OnGameList( LANGameInfo *gameList )
-{
-		
-	if (m_inLobby)
-	{
-		LANDisplayGameList(listboxGames, gameList);
-	}
-}//void LANAPI::OnGameList( LANGameInfo *gameList ) 
+// The matched LANAPI::OnGameList lives in Common/BfmeConv816.cpp.
 
 // The matched LANAPI::OnGameCreate (0x00689910) lives in LANAPIOnGameCreate.cpp.
 
