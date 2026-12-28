@@ -260,7 +260,7 @@ public:
 class Drawable
 {
 public:
-	Object *getObject(void) { return m_object; }
+	__forceinline Object *getObjectView(void) { return m_object; }
 
 private:
 	char m_slice_pad[0xFC];					// retail this+0x00 .. +0xFB, untouched
@@ -643,7 +643,7 @@ void ControlBar::populateInvDataCallback(Object *obj, void *userData)
 // ?updateContextOCLTimer@ControlBar@@IAEXXZ
 void ControlBar::updateContextOCLTimer( void )
 {
-	Object *obj = m_currentSelectedDrawable->getObject();
+	Object *obj = m_currentSelectedDrawable->getObjectView();
 
 	if( obj )
 	{
@@ -692,7 +692,7 @@ void ControlBar::updateOCLTimerTextDisplay( UnsignedInt totalSeconds, Real perce
 // ?updateContextUnderConstruction@ControlBar@@IAEXXZ
 void ControlBar::updateContextUnderConstruction(void)
 {
-	Object *obj = m_currentSelectedDrawable->getObject();
+	Object *obj = m_currentSelectedDrawable->getObjectView();
 
 	if (!obj->testUnderConstruction())
 	{
@@ -713,7 +713,7 @@ void ControlBar::updateContextUnderConstruction(void)
 void ControlBar::updateContextStructureInventory(void)
 {
 	BfmeStructureInventoryObject *source =
-		reinterpret_cast<BfmeStructureInventoryObject *>(m_currentSelectedDrawable->getObject());
+		reinterpret_cast<BfmeStructureInventoryObject *>(m_currentSelectedDrawable->getObjectView());
 	Player *localPlayer = rva002EE330ThePlayers()->m_localPlayer;
 
 	if (!reinterpret_cast<BfmeTargetJB *>(source)->bfmeTailJB() &&
