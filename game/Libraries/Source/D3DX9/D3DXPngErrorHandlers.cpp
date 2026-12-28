@@ -31,3 +31,8 @@ void __stdcall Rva00A62C09PngDefaultError(D3DX::png_struct_def *png_ptr, const c
 {
 	longjmp(png_ptr->jmpbuf, 1);
 }
+
+// D3DX::png_default_warning
+void __stdcall Rva00A62C15PngDefaultWarning(D3DX::png_struct_def *, const char *)
+{
+}
