@@ -38,6 +38,17 @@ namespace D3DXShader
 	{
 	}
 
+	// CTReorderInstructions::~CTReorderInstructions
+	class Rva00A6C4C0ReorderInstructions : public CTransform
+	{
+	public:
+		virtual ~Rva00A6C4C0ReorderInstructions();
+	};
+
+	Rva00A6C4C0ReorderInstructions::~Rva00A6C4C0ReorderInstructions()
+	{
+	}
+
 	class CProgram
 	{
 	public:
