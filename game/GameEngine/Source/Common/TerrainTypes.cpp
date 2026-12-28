@@ -78,16 +78,68 @@ public:
 TerrainTypeCollection *TheTerrainTypes = NULL;
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
-const FieldParse TerrainType::m_terrainTypeFieldParseTable[] = 
-{
-
-	{ "Texture",		INI::parseAsciiString,			NULL,		offsetof( TerrainType, m_texture ) },
-	{ "BlendEdges", INI::parseBool,							NULL,		offsetof( TerrainType, m_blendEdgeTexture ) },
-	{ "Class",			INI::parseIndexList,				terrainTypeNames, offsetof( TerrainType, m_class ) },
-	{ "RestrictConstruction", INI::parseBool,		NULL,		offsetof( TerrainType, m_restrictConstruction ) },
-
-	{ NULL,					NULL,												NULL,		0 },
-
+extern "C" void __identifier("?Rva000BD9F0IndexVectorParse@@YAXPAVINI@@PAX1PBX@Z")();
+extern "C" void __identifier("?parseNameRealVectorEntry@Rva000A8820@@SAXPAVINI@@PAX1PBX@Z")();
+// 0x012A80A8
+const char *TheTerrainClassNames[] = {
+	"NONE",
+	"NEXT",
+	"Region",
+	"Minas_Tirith",
+	"Osgiliath",
+	"Dead_Marshes",
+	"Edoras",
+	"Helm's_Deep",
+	"Paths_of_Dead",
+	"Fangorn_Forest",
+	"Misty_Mountains",
+	"Rivendell",
+	"Moria",
+	"The_Shire",
+	"Isengard",
+	"Mordor",
+	"Misc_Village",
+	"Misc_Grassland",
+	"Misc_Town",
+	"Misc_Woodland",
+	"Misc_Water",
+	"Type",
+	"Grass",
+	"Rock",
+	"Dirt",
+	"Snow",
+	"Cliff",
+	"Misc",
+	"DESERT_1",
+	"DESERT_2",
+	"DESERT_3",
+	"EASTERN_EUROPE_1",
+	"EASTERN_EUROPE_2",
+	"EASTERN_EUROPE_3",
+	"SWISS_1",
+	"SWISS_2",
+	"SWISS_3",
+	"SNOW_1",
+	"SNOW_2",
+	"SNOW_3",
+	"ASPHALT",
+	"CONCRETE",
+	"TRANSITION",
+	"SAND",
+	"WOOD",
+	"BLEND_EDGE",
+	"LOTR_NEW",
+	NULL
+};
+// 0x01080BF8, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse TerrainType::m_terrainTypeFieldParseTable[] = {
+	{ "Texture", INI::parseAsciiString, NULL, 0x8 },
+	{ "BlendEdges", INI::parseBool, NULL, 0xc },
+	{ "Class", (INIFieldParseProc)&__identifier("?Rva000BD9F0IndexVectorParse@@YAXPAVINI@@PAX1PBX@Z"), TheTerrainClassNames, 0x10 },
+	{ "RestrictConstruction", INI::parseBool, NULL, 0x1c },
+	{ "TerrainObject", (INIFieldParseProc)&__identifier("?parseNameRealVectorEntry@Rva000A8820@@SAXPAVINI@@PAX1PBX@Z"), NULL, 0x0 },
+	{ NULL, NULL, NULL, 0 }
 };
 
 //-------------------------------------------------------------------------------------------------

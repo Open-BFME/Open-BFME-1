@@ -103,18 +103,14 @@ CampaignManager *TheCampaignManager = NULL;
 #endif
 
 
-const FieldParse CampaignManager::m_campaignFieldParseTable[] = 
-{
-
-	{ "Mission",						CampaignManager::parseMissionPart,	NULL, NULL },
-	{ "FirstMission",				INI::parseAsciiString,							NULL,	offsetof( Campaign, m_firstMission )  },
-	{ "CampaignNameLabel",	INI::parseAsciiString,							NULL, offsetof( Campaign, m_campaignNameLabel ) },
-	{ "FinalVictoryMovie",	INI::parseAsciiString,							NULL, offsetof( Campaign, m_finalMovieName ) },
-	{ "IsChallengeCampaign",			INI::parseBool,				NULL, offsetof( Campaign, m_isChallengeCampaign ) },
-	{ "PlayerFaction",		INI::parseAsciiString,					NULL, offsetof( Campaign, m_playerFactionName ) },
-
-	{ NULL,										NULL,													NULL, 0 }  // keep this last
-
+// 0x0110F590, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse CampaignManager::m_campaignFieldParseTable[] = {
+	{ "Mission", CampaignManager::parseMissionPart, NULL, 0x0 },
+	{ "FirstMission", INI::parseAsciiString, NULL, 0x8 },
+	{ "CampaignNameLabel", INI::parseAsciiString, NULL, 0xc },
+	{ "FinalVictoryMovie", INI::parseAsciiString, NULL, 0x14 },
+	{ NULL, NULL, NULL, 0 }
 };
 
 //-----------------------------------------------------------------------------

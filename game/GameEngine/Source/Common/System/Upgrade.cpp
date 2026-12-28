@@ -43,10 +43,11 @@
 #include "GameClient/Image.h"
 
 
-const char *TheUpgradeTypeNames[] = 
+const char *TheUpgradeTypeNames[] = // 0x012ABEA0
 {
 	"PLAYER",
 	"OBJECT",
+	"CASTLE",
 	NULL
 };
 
@@ -115,19 +116,23 @@ void Upgrade::loadPostProcess( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] = 
-{
-
-	{ "DisplayName",				INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_displayNameLabel ) },
-	{ "Type",								INI::parseIndexList,			TheUpgradeTypeNames, offsetof( UpgradeTemplate, m_type ) },
-	{ "BuildTime",					INI::parseReal,						NULL, offsetof( UpgradeTemplate, m_buildTime ) },
-	{ "BuildCost",					INI::parseInt,						NULL, offsetof( UpgradeTemplate, m_cost ) },
-	{ "ButtonImage",				INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_buttonImageName ) },
-	{ "ResearchSound",			INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_researchSound ) }, 
-	{ "UnitSpecificSound",	INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_unitSpecificSound ) }, 
-	{ "AcademyClassify",		INI::parseIndexList,			TheAcademyClassificationTypeNames, offsetof( UpgradeTemplate, m_academyClassificationType ) },
-	{ NULL,						NULL,												 NULL, 0 }  // keep this last
-
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")();
+// 0x01088B60, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] = {
+	{ "DisplayName", INI::parseAsciiString, NULL, 0x10 },
+	{ "Tooltip", INI::parseAsciiString, NULL, 0x14 },
+	{ "Type", INI::parseIndexList, TheUpgradeTypeNames, 0x4 },
+	{ "BuildTime", INI::parseReal, NULL, 0x18 },
+	{ "BuildCost", INI::parseInt, NULL, 0x1c },
+	{ "ButtonImage", INI::parseAsciiString, NULL, 0x110 },
+	{ "ResearchSound", INI::parseAudioEventRTS, NULL, 0x28 },
+	{ "UnitSpecificSound", INI::parseAudioEventRTS, NULL, 0x98 },
+	{ "UpgradeFX", INI::parseAsciiString, NULL, 0x24 },
+	{ "Cursor", INI::parseAsciiString, NULL, 0x118 },
+	{ "PersistsInCampaign", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x11c },
+	{ "NoUpgradeDiscount", (INIFieldParseProc)&__identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), NULL, 0x11d },
+	{ NULL, NULL, NULL, 0 }
 };
 
 //-------------------------------------------------------------------------------------------------

@@ -56,18 +56,21 @@ const FieldParse MultiplayerColorDefinition::m_colorFieldParseTable[] =
 
 };
 
-const FieldParse MultiplayerSettings::m_multiplayerSettingsFieldParseTable[] = 
-{
-
-	{ "StartCountdownTimer",			INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_startCountdownTimerSeconds ) },
-	{ "MaxBeaconsPerPlayer",			INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_maxBeaconsPerPlayer ) },
-	{ "UseShroud",								INI::parseBool,	NULL,	offsetof( MultiplayerSettings, m_isShroudInMultiplayer ) },
-	{ "ShowRandomPlayerTemplate",	INI::parseBool,	NULL,	offsetof( MultiplayerSettings, m_showRandomPlayerTemplate ) },
-	{ "ShowRandomStartPos",				INI::parseBool,	NULL,	offsetof( MultiplayerSettings, m_showRandomStartPos ) },
-	{ "ShowRandomColor",					INI::parseBool,	NULL,	offsetof( MultiplayerSettings, m_showRandomColor ) },
-
-	{ NULL,					NULL,						NULL,						0 }  // keep this last
-
+// 0x0107F718, retail's fields. The offsets are written out because the class here still has
+// Zero Hour's layout.
+const FieldParse MultiplayerSettings::m_multiplayerSettingsFieldParseTable[] = {
+	{ "InitialCreditsVeryLow", INI::parseInt, NULL, 0x1c },
+	{ "InitialCreditsLow", INI::parseInt, NULL, 0x20 },
+	{ "InitialCreditsMedium", INI::parseInt, NULL, 0x24 },
+	{ "InitialCreditsHigh", INI::parseInt, NULL, 0x28 },
+	{ "InitialCreditsVeryHigh", INI::parseInt, NULL, 0x2c },
+	{ "StartCountdownTimer", INI::parseInt, NULL, 0x10 },
+	{ "MaxBeaconsPerPlayer", INI::parseInt, NULL, 0x14 },
+	{ "UseShroud", INI::parseBool, NULL, 0x18 },
+	{ "ShowRandomPlayerTemplate", INI::parseBool, NULL, 0x19 },
+	{ "ShowRandomStartPos", INI::parseBool, NULL, 0x1a },
+	{ "ShowRandomColor", INI::parseBool, NULL, 0x1b },
+	{ NULL, NULL, NULL, 0 }
 };
 
 //-------------------------------------------------------------------------------------------------
