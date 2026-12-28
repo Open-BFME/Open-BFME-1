@@ -27,12 +27,34 @@ class Rva00845410OutIter
 {
 public:
 	Rva00845410OutIter(Rva00845410Buf *buf);
+	Rva00845410OutIter &operator*();
+	Rva00845410OutIter &operator++();
 	Rva00845410Buf *m_buf;
 	bool m_ok;
 };
 
 // ??0Rva00845410OutIter@@QAE@PAVRva00845410Buf@@@Z
 Rva00845410OutIter::Rva00845410OutIter(Rva00845410Buf *buf) : m_buf(buf), m_ok(buf != 0) {}
+// ??DRva00845410OutIter@@QAEAAV0@XZ
+Rva00845410OutIter &Rva00845410OutIter::operator*() { return *this; }
+// ??ERva00845410OutIter@@QAEAAV0@XZ
+Rva00845410OutIter &Rva00845410OutIter::operator++() { return *this; }
+
+// Twin ostreambuf_iterator operator*() and operator++() at 0x008452F0 / 0x00845300
+// immediately before operator++(int) at 0x00845310 (narrow/wide undecidable).
+class Rva008452F0OutIter
+{
+public:
+	Rva008452F0OutIter &operator*();
+	Rva008452F0OutIter &operator++();
+	Rva00845410Buf *m_buf;
+	bool m_ok;
+};
+
+// ??DRva008452F0OutIter@@QAEAAV0@XZ
+Rva008452F0OutIter &Rva008452F0OutIter::operator*() { return *this; }
+// ??ERva008452F0OutIter@@QAEAAV0@XZ
+Rva008452F0OutIter &Rva008452F0OutIter::operator++() { return *this; }
 
 class Rva00845870OutIter
 {
