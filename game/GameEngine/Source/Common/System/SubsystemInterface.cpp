@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/asciistringsetoutofline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/asciistringsetoutofline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -26,6 +26,32 @@
 
 // FILE: SubsystemInterface.cpp 
 // ----------------------------------------------------------------------------
+#include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
+// The registry class of Common/SubsystemInterface.h, which the shim does not carry.
+class SubsystemInterfaceList
+{
+public:
+	
+	SubsystemInterfaceList();
+	~SubsystemInterfaceList();
+
+	void initSubsystem(SubsystemInterface* sys, const char* path1, const char* path2, const char* dirpath, Xfer *pXfer, AsciiString name="");
+	void addSubsystem(SubsystemInterface* sys);
+	void removeSubsystem(SubsystemInterface* sys);
+	void postProcessLoadAll();
+	void resetAll();
+	void shutdownAll();
+
+private:
+
+	typedef std::vector<SubsystemInterface*> SubsystemList;
+	SubsystemList m_subsystems;
+	SubsystemList m_allSubsystems;
+
+};
+
+extern SubsystemInterfaceList* TheSubsystemList;
+
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/SubsystemInterface.h"

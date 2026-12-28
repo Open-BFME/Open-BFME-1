@@ -12,16 +12,23 @@
 #include <list>
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?initialize@Rva00489390Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeClear964@BfmeClear964@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?update@GameWindowTransitionsHandler@@QAEXXZ")() throw(...);
 
 class SubsystemInterface
 {
 public:
 	virtual ~SubsystemInterface( void );
 	virtual void init( void ) = 0;
-	virtual void postProcessLoad( void ) { }
+	virtual bool loadIniFilesFromLegend( void );
+	virtual void postProcessLoad( void );
 	virtual void reset( void ) = 0;
 	virtual void update( void ) = 0;
+	virtual bool rva00067940( int arg );
 	virtual void draw( void ) { }
+	virtual void unidentifiedSlot08( int arg );
 
 	char m_name[4];
 };
@@ -62,7 +69,11 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection( void *cri
 class GameWindowTransitionsHandler : public SubsystemInterface
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~GameWindowTransitionsHandler( void );
+	BFME_TABLE_SLOT( init, GameWindowTransitionsHandler, "?initialize@Rva00489390Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( reset, GameWindowTransitionsHandler, "?bfmeClear964@BfmeClear964@@QAEXXZ" )
+	BFME_TABLE_SLOT( update, GameWindowTransitionsHandler, "?update@GameWindowTransitionsHandler@@QAEXXZ" )
 
 private:
 	typedef std::list<TransitionGroup *> TransitionGroupList;
