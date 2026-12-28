@@ -59,7 +59,13 @@ private:
 	char m_tail[0xC];
 };
 
-class BfmeThingTC { public: void bfmeBaseTC(); };
+extern "C" void __identifier( "??0GenBase00479230@@QAE@XZ" )() throw( ... );
+class BfmeThingTC { public: __forceinline void bfmeBaseTC(  )
+	{
+		union { void (*symbol)(); void (BfmeThingTC::*member)(  ); } call;
+		call.symbol = &__identifier( "??0GenBase00479230@@QAE@XZ" );
+		(this->*call.member)(  );
+	} };
 // Retail table 0x011051EC is the vftable of Rva011051ECSkirmishField, the
 // defining name recorded for that address in dir32_addresses.csv.
 extern "C" const void *__identifier("??_7Rva011051ECSkirmishField@@6B@")[];

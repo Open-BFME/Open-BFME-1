@@ -311,10 +311,16 @@ public:
 	HRESULT OnProgressUpdate(Int bytesread, Int totalsize, Int timetaken, Int timeleft);
 };
 
+extern "C" void __identifier( "?set@?$StringBase@G@@QAEXABV1@@Z" )() throw( ... );
 class DownloadUnicodeStringSetView
 {
 public:
-	void set(const DownloadUnicodeStringSetView &other);
+	__forceinline void set( const DownloadUnicodeStringSetView & other )
+	{
+		union { void (*symbol)(); void (DownloadUnicodeStringSetView::*member)( const DownloadUnicodeStringSetView & ); } call;
+		call.symbol = &__identifier( "?set@?$StringBase@G@@QAEXABV1@@Z" );
+		(this->*call.member)( other );
+	}
 };
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/DownloadManagerMunkee_OnProgressUpdateMethodThunk.cpp

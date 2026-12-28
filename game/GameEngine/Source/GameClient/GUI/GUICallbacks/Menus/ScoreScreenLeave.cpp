@@ -36,10 +36,16 @@ private:
 	unsigned char m_unmodelled[ 0x6c ];
 };
 
+extern "C" void __identifier( "?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z" )() throw( ... );
 class LwsAudioEventRTS
 {
 public:
-	void setIsLogicalAudio( Bool logical );
+	__forceinline void setIsLogicalAudio( Bool logical )
+	{
+		union { void (*symbol)(); void (LwsAudioEventRTS::*member)( Bool ); } call;
+		call.symbol = &__identifier( "?setIsLogicalAudio@AudioEventRTS@@QAEX_N@Z" );
+		(this->*call.member)( logical );
+	}
 };
 
 class ClientSubsystem

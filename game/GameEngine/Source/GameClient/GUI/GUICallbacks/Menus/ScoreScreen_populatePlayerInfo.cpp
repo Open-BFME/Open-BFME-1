@@ -186,6 +186,9 @@ public:
     UnicodeString getUserName();
     char rva0004[0x18];
 };
+extern "C" void __identifier( "?Rva0009CF00@Gen000A9490Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0009CEA0@Gen000A9490Owner@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0009CF60@Gen000A9490Owner@@QAEXXZ" )() throw( ... );
 class SkirmishBattleHonors
 {
 public:
@@ -199,9 +202,24 @@ public:
     Int getBestWinStreak(AsciiString) const; void setBestWinStreak(AsciiString,Int);
     Int getLossStreak(AsciiString) const; void setLossStreak(AsciiString,Int);
     Int getWorstLossStreak(AsciiString) const; void setWorstLossStreak(AsciiString,Int);
-    Int getOverallWinStreak() const; void setOverallWinStreak(Int);
-    Int getOverallBestWinStreak() const; void setOverallBestWinStreak(Int);
-    Int getOverallLossStreak() const; void setOverallLossStreak(Int);
+    __forceinline Int getOverallWinStreak(  ) const
+	{
+		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)(  ) const; } call;
+		call.symbol = &__identifier( "?Rva0009CEA0@Gen000A9490Owner@@QAEXXZ" );
+		return (this->*call.member)(  );
+	} void setOverallWinStreak(Int);
+    __forceinline Int getOverallBestWinStreak(  ) const
+	{
+		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)(  ) const; } call;
+		call.symbol = &__identifier( "?Rva0009CF00@Gen000A9490Owner@@QAEXXZ" );
+		return (this->*call.member)(  );
+	} void setOverallBestWinStreak(Int);
+    __forceinline Int getOverallLossStreak(  ) const
+	{
+		union { void (*symbol)(); Int (SkirmishBattleHonors::*member)(  ) const; } call;
+		call.symbol = &__identifier( "?Rva0009CF60@Gen000A9490Owner@@QAEXXZ" );
+		return (this->*call.member)(  );
+	} void setOverallLossStreak(Int);
     Int getOverallWorstLossStreak() const; void setOverallWorstLossStreak(Int);
     Int getChallengeMedals() const; void setChallengeMedals(Int);
     AsciiString getLastGeneral() const; void setLastGeneral(AsciiString);

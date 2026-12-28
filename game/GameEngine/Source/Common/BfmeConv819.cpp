@@ -111,16 +111,28 @@ struct BfmeSubEMH
 	char m_bfmeFlag;
 };
 
+extern "C" void __identifier( "?Rva007B7880@@YAXXZ" )() throw( ... );
 class BfmeGlobEMHa
 {
 public:
-	void bfmeDoEMHa();
+	__forceinline void bfmeDoEMHa(  )
+	{
+		union { void (*symbol)(); void (BfmeGlobEMHa::*member)(  ); } call;
+		call.symbol = &__identifier( "?Rva007B7880@@YAXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
+extern "C" void __identifier( "?Rva007B78C0@@YAXXZ" )() throw( ... );
 class BfmeGlobEMHb
 {
 public:
-	void bfmeDoEMHb();
+	__forceinline void bfmeDoEMHb(  )
+	{
+		union { void (*symbol)(); void (BfmeGlobEMHb::*member)(  ); } call;
+		call.symbol = &__identifier( "?Rva007B78C0@@YAXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 

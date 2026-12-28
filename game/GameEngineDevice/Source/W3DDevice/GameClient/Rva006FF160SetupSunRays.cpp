@@ -92,10 +92,16 @@ extern "C" Rva006C9270GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlob
 #define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 bool Flag0133F42F;
 
+extern "C" void __identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" )() throw( ... );
 class Rva009EB7A0RefOwner
 {
 public:
-	void Release_Ref();
+	__forceinline void Release_Ref(  )
+	{
+		union { void (*symbol)(); void (Rva009EB7A0RefOwner::*member)(  ); } call;
+		call.symbol = &__identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 class Gen_0090E810

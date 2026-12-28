@@ -242,11 +242,17 @@ struct NATProbeAddress
 	UnsignedShort port;
 };
 
+extern "C" void __identifier( "?doSend@Transport@@QAE_NXZ" )() throw( ... );
 class NATProbeTransport
 {
 public:
 	void queueSend(const NATProbeAddress &address, const unsigned char *data, Int length);
-	void doSend();
+	__forceinline void doSend(  )
+	{
+		union { void (*symbol)(); void (NATProbeTransport::*member)(  ); } call;
+		call.symbol = &__identifier( "?doSend@Transport@@QAE_NXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 // ?sendAProbe@NAT@@IAEXIGH@Z

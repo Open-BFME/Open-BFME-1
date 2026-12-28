@@ -50,10 +50,16 @@ private:
 };
 
 
+extern "C" void __identifier( "?Free_String@StringClass@@AAEXXZ" )() throw( ... );
 class Open2Elem771DF0
 {
 public:
-	Open2Elem771DF0( const Open2Elem771DF0 &other );
+	__forceinline Open2Elem771DF0( const Open2Elem771DF0 & other )
+	{
+		union { void (*symbol)(); void (Open2Elem771DF0::*member)( const Open2Elem771DF0 & ); } call;
+		call.symbol = &__identifier( "?Free_String@StringClass@@AAEXXZ" );
+		(this->*call.member)( other );
+	}
 	~Open2Elem771DF0();
 
 private:

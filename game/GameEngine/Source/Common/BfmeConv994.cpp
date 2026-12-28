@@ -2,11 +2,17 @@
 
 extern char g_bfmeVft994C[];
 
+extern "C" void __identifier( "??0SnapshotDupReplica@@QAE@XZ" )() throw( ... );
 class BfmeC994
 {
 public:
 	BfmeC994(char *a, int b);
-	void bfmeBase994C();
+	__forceinline void bfmeBase994C(  )
+	{
+		union { void (*symbol)(); void (BfmeC994::*member)(  ); } call;
+		call.symbol = &__identifier( "??0SnapshotDupReplica@@QAE@XZ" );
+		(this->*call.member)(  );
+	}
 
 	char *volatile m_bfmeVft;
 	volatile int m_bfme04;

@@ -158,7 +158,13 @@ public:
 private:
  char m_extent[0x10];
 };
-class BfmeThingTC { public: void bfmeBaseTC(); };
+extern "C" void __identifier( "??0GenBase00479230@@QAE@XZ" )() throw( ... );
+class BfmeThingTC { public: __forceinline void bfmeBaseTC(  )
+	{
+		union { void (*symbol)(); void (BfmeThingTC::*member)(  ); } call;
+		call.symbol = &__identifier( "??0GenBase00479230@@QAE@XZ" );
+		(this->*call.member)(  );
+	} };
 // Direct reference to the retail table ??_7Rva005166B0@@6B@, spelled with
 // __identifier as the repo does elsewhere; defines no table. The array type
 // keeps the decay-to-pointer that retail's `mov dword ptr [eax], imm32` needs.

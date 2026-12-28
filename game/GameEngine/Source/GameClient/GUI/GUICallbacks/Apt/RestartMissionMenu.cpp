@@ -104,10 +104,16 @@ public:
 	virtual void setQuitting(Bool quitting);
 };
 
+extern "C" void __identifier( "?rva003C3760@LivingWorldLogic@@QAEXXZ" )() throw( ... );
 class Glo012F1028Type
 {
 public:
-	void rva0003b313();
+	__forceinline void rva0003b313(  )
+	{
+		union { void (*symbol)(); void (Glo012F1028Type::*member)(  ); } call;
+		call.symbol = &__identifier( "?rva003C3760@LivingWorldLogic@@QAEXXZ" );
+		(this->*call.member)(  );
+	}
 };
 
 class GameMessage

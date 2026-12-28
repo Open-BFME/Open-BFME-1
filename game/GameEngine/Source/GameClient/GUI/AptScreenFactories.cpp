@@ -287,6 +287,7 @@ public:
 	void setPlayerTimeoutTime( int slot, int percent );
 };
 
+extern "C" void __identifier( "?go@Rva0046B3B0@@QBEXXZ" )() throw( ... );
 class WindowManager
 {
 public:
@@ -294,7 +295,12 @@ public:
 	__declspec( noinline ) void bfme_showBackground( int kind );
 	void unidentified_000062DF();
 	void bfme_setAptText( const AsciiString &name, const UnicodeString &text );
-	void unidentified_0001A483();
+	__forceinline void unidentified_0001A483(  )
+	{
+		union { void (*symbol)(); void (WindowManager::*member)(  ); } call;
+		call.symbol = &__identifier( "?go@Rva0046B3B0@@QBEXXZ" );
+		(this->*call.member)(  );
+	}
 	void unidentified_00015235( int movie, const char *function, int argumentCount,
 		const void *argument1, const void *argument2, int unused1, int unused2, int unused3 );
 
