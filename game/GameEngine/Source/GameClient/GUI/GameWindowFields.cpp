@@ -197,9 +197,8 @@ Int GameWindow::winSetPosition( Int x, Int y )
 }
 
 // GameWindow::winBringToTop ====================================================
-// BFME uses addWindowToParentAtEnd here where ZH's commented-out line shows it
-// once used addWindowToParent (retail call is [vtable+0xcc], the manager's
-// addWindowToParentAtEnd slot -- see GameWindowManager.h).
+// The retail call is [vtable+0xcc], slot 51, which holds addWindowToParent in
+// retail's own table: the call ZH has in its commented-out line.
 // ?winBringToTop@GameWindow@@QAEHXZ
 Int GameWindow::winBringToTop( void )
 {
@@ -209,7 +208,7 @@ Int GameWindow::winBringToTop( void )
 	if( parent )
 	{
 		TheWindowManager->unlinkChildWindow( this );
-		TheWindowManager->addWindowToParentAtEnd( this, parent );
+		TheWindowManager->addWindowToParent( this, parent );
 	}
 	else
 	{

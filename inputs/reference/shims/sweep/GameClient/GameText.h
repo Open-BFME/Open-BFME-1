@@ -86,9 +86,11 @@ class GameTextInterface : public SubsystemInterface
 		// BFME: three stub virtuals occupy slots 6-8 (shared family stubs;
 		// see GameWindowManager.h). Names/signatures pending RE; the slots
 		// must exist here so fetch() lands at its retail vtable slots 9/10.
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// subsystem_nine_slots.h supplies them in the base
 		virtual Bool bfme_gt_6( void * ) { return FALSE; }
 		virtual void bfme_gt_7( void ) { }
 		virtual void bfme_gt_8( void * ) { }
+#endif
 
 		virtual UnicodeString fetch( const Char *label, Bool *exists = NULL ) = 0;		///< Returns the associated labeled unicode text
 		virtual UnicodeString fetch( AsciiString label, Bool *exists = NULL ) = 0;		///< Returns the associated labeled unicode text

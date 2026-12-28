@@ -6,8 +6,8 @@
 //    branch doesn't have them -- Display::getWidth stays at vtable+0x2c).
 //  * allocateNewWindow + the 22 *DrawFunc getters are NOT virtual in BFME (kept
 //    here as non-virtual inlines so callers still compile).
-//  * one BFME-only virtual sits between addWindowToParentAtEnd and
-//    winSendSystemMsg (retail slot 52; name/signature pending RE).
+//  * one BFME-only virtual sits between winSetLoneWindow and
+//    isEnabled (retail slot 48, a dword getter; name pending RE).
 //  * winGetTextSize / winTextLabelToText / winFindFont are non-virtual in BFME.
 // Result: winSendSystemMsg lands at vtable+0xd4 (slot 53) as retail call sites encode.
 /*
@@ -98,9 +98,11 @@ public:
 	// BFME: three stub virtuals occupy slots 6-8 in this family (retail stub
 	// bodies: xor al,al;ret 4 / ret / ret 4). Names/signatures pending RE; the
 	// slots must exist here so the rest of the vtable keeps its retail layout.
+#ifndef BFME_SUBSYSTEM_NINE_SLOTS	// subsystem_nine_slots.h supplies them in the base
 	virtual Bool bfme_gwm_6( void * ) { return FALSE; }
 	virtual void bfme_gwm_7( void ) { }
 	virtual void bfme_gwm_8( void * ) { }
+#endif
 
 	//-----------------------------------------------------------------------------------------------
 	virtual void init( void );		///< initialize function
@@ -151,14 +153,14 @@ public:
                         GameWinMsgBoxFunc yesCallback,
                         GameWinMsgBoxFunc noCallback,
                         GameWinMsgBoxFunc okCallback,
-                        GameWinMsgBoxFunc cancelCallback );
+                        GameWinMsgBoxFunc cancelCallback, Bool useLogo );
 
 	virtual GameWindow *gogoMessageBox(Int x, Int y, Int width, Int height, UnsignedShort buttonFlags,
                         UnicodeString titleString, UnicodeString bodyString,
                         GameWinMsgBoxFunc yesCallback,
                         GameWinMsgBoxFunc noCallback,
                         GameWinMsgBoxFunc okCallback,
-                        GameWinMsgBoxFunc cancelCallback, Bool useLogo );
+                        GameWinMsgBoxFunc cancelCallback );
 
 
 	//---------------------------------------------------------------------------
@@ -275,13 +277,13 @@ public:
 	virtual GameWindow *winGetGrabWindow( void );  ///< who is currently 'held' by mouse
 	virtual void winSetLoneWindow( GameWindow *window );  ///< set the open window
 
+	virtual GameWindow *bfme_gwm_48( void ) { return m_loneWindow; }  ///< BFME-only virtual (retail vtable slot 48, RVA 0x0047D080); name pending RE
 	virtual Bool isEnabled( GameWindow *win );  ///< is window or parents enabled
 	virtual Bool isHidden( GameWindow *win );  ///< is parent or parents hidden
 	virtual void addWindowToParent( GameWindow *window, GameWindow *parent );
 	virtual void addWindowToParentAtEnd( GameWindow *window, GameWindow *parent );
 
 	/// sends a system message to specified window
-	virtual void bfme_gwm_52( GameWindow *, GameWindow * ) { }  ///< BFME-only virtual (retail vtable slot 52); name/signature pending RE
 
 	virtual WindowMsgHandledType winSendSystemMsg( GameWindow *window, UnsignedInt msg,
 																 WindowMsgData mData1, WindowMsgData mData2 );

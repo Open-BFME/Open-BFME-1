@@ -16,6 +16,9 @@
 #ifndef __SUBSYSTEMINTERFACE_H_
 #define __SUBSYSTEMINTERFACE_H_
 
+// Tells GameText.h and GameWindowManager.h to drop their stand-ins for slots 6 to 8.
+#define BFME_SUBSYSTEM_NINE_SLOTS
+
 #include "Common/INI.h"
 #include "Common/STLTypedefs.h"
 
