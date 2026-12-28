@@ -12,6 +12,11 @@
 
 #include "unicode_string.h"
 
+namespace _STL {
+template <>
+void _Construct<UnicodeString, UnicodeString>(UnicodeString *, const UnicodeString &);
+}
+
 void BfmeUnicodeStringVectorAnchor(_STL::vector<UnicodeString> &v, const UnicodeString &value)
 {
 	v.insert(v.begin(), value);

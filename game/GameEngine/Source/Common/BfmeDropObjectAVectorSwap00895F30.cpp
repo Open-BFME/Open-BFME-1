@@ -30,6 +30,14 @@ static __forceinline unsigned int decrementOf(unsigned int *value)
 	return --*value;
 }
 
+// Match retail BfmeElemCU dtor from Rva00893030ManagerCopyOut.cpp (3e30e419f464).
+class Rva00894D90Accessor
+{
+public:
+	static unsigned int decrement(unsigned int *value);
+};
+void bfmeDropA(void *value);
+
 class Rva008947A0Elem;
 
 class BfmeElemCU
@@ -46,8 +54,8 @@ public:
 	}
 	~BfmeElemCU()
 	{
-		if (m_ptr && decrementOf((unsigned int *)m_ptr) == 0)
-			delete m_ptr;
+		if (m_ptr && Rva00894D90Accessor::decrement((unsigned int *)m_ptr) == 0)
+			bfmeDropA(m_ptr);
 	}
 	BfmeElemCU &operator=(const BfmeElemCU &other)
 	{

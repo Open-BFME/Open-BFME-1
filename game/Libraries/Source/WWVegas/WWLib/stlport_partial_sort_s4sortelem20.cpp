@@ -84,6 +84,7 @@ private:
 
 struct S4SortElem20
 {
+	~S4SortElem20();
 	AsciiString m_bfmeName;
 	char m_bfmeFlag;
 	BfmeSortElem20Tail m_bfmeTail;
