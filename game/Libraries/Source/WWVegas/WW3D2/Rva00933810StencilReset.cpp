@@ -14,7 +14,8 @@ int g_bfmeSecondEB;
 int g_bfmeThirdEB;
 int g_bfmeFourthEB;
 int g_bfmeFifthEB;
-float g_bfmeStencilDepthRef;
+extern "C" float __identifier("?rva01346DD8@@3IA");
+#define g_bfmeStencilDepthRef __identifier("?rva01346DD8@@3IA")
 
 void Rva00933810StencilStateA(void)
 {

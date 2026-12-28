@@ -304,8 +304,10 @@ unsigned char g_Va012D6D84 = 1;		// retail 0x012D6D84
 extern bool g_flag12D6DA8;
 // Retail 0x012ED611: use the existing data owner; retain the local pointee view.
 extern bool TheBfmeOverrideCopyInProgress;
-unsigned char g_Va0133F42B = 0;		// retail 0x0133F42B
-unsigned char g_Va0133F42D = 0;		// retail 0x0133F42D
+extern "C" unsigned char __identifier("?IsScreenUVBiased@WW3D@@0_NA");
+#define g_Va0133F42B __identifier("?IsScreenUVBiased@WW3D@@0_NA")		// retail 0x0133F42B
+extern "C" unsigned char __identifier("?AreStaticSortListsEnabled@WW3D@@0_NA");
+#define g_Va0133F42D __identifier("?AreStaticSortListsEnabled@WW3D@@0_NA")		// retail 0x0133F42D
 
 void Rva00060840StoreFlag( unsigned char value )
 {

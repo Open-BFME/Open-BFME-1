@@ -96,7 +96,8 @@ private:
 // The recorded global (?g_theAssetRegistry@@3PAVAssetRegistry@@A) keeps its
 // opaque pointee tag; callers cast it to the AssetManagerImpl it holds.
 class AssetRegistry;
-AssetRegistry *g_theAssetRegistry = 0;
+extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
+#define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")
 
 Rva009EBCE0AssetReference Rva009EBEC0( const AssetName &name )
 {

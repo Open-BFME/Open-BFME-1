@@ -1,6 +1,7 @@
 // cl: /O2 /Ob0
 
-char g_rva001178f0_data;
+extern "C" char __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_rva001178f0_data __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 extern "C" void __identifier("??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z")() throw(...);
 

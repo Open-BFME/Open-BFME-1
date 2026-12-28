@@ -15,8 +15,10 @@ void bfmeResetGlobals(void);
 Rva00785FD0Renderer *g_rva00785FD0Renderer = 0;
 unsigned rva01346DD8 = 0;		// retail 0x01346DD8
 extern unsigned g_open2SyncB, g_open2SyncA;
-unsigned rva0133F420 = 0;		// retail 0x0133F420
-unsigned rva0133F424 = 0;		// retail 0x0133F424
+extern "C" unsigned __identifier("?SyncTime@WW3D@@0IA");
+#define rva0133F420 __identifier("?SyncTime@WW3D@@0IA")		// retail 0x0133F420
+extern "C" unsigned __identifier("?PreviousSyncTime@WW3D@@0IA");
+#define rva0133F424 __identifier("?PreviousSyncTime@WW3D@@0IA")		// retail 0x0133F424
 unsigned rva01306968 = 0;		// retail 0x01306968
 extern unsigned g_open2Accumulated, g_open2Started;
 extern unsigned char g_open2Running;

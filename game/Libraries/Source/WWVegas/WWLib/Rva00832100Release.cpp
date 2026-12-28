@@ -1,6 +1,7 @@
 // cl: /O2 /Ob0 /DNDEBUG /MD
 
-extern int g_bfmeCountWE;
+extern "C" int __identifier("?_Bfme_classic_locale_refs@_STL@@3HA");
+#define g_bfmeCountWE __identifier("?_Bfme_classic_locale_refs@_STL@@3HA")
 
 namespace _STL
 {
@@ -17,10 +18,10 @@ extern _Locale_impl *_Bfme_classic_locale;
 
 void rva00832100Release(void)
 {
-	if (::g_bfmeCountWE)
+	if (g_bfmeCountWE)
 	{
 		_Bfme_classic_locale->_bfme_decr();
-		--::g_bfmeCountWE;
+		--g_bfmeCountWE;
 	}
 }
 

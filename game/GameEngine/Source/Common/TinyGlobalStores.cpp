@@ -26,34 +26,41 @@
 		s_value = value;                                                    \
 	}
 
-BFME_GLOBAL_STORE( Rva0085A850 )
+// The same store into a variable another unit defines.
+#define BFME_GLOBAL_STORE_TO( NAME, SYMBOL ) \
+	extern "C" int __identifier( SYMBOL ); \
+	class NAME \
+	{ \
+	public: \
+		static void store( int value ); \
+	}; \
+	void NAME::store( int value ) \
+	{ \
+		__identifier( SYMBOL ) = value; \
+	}
+
+BFME_GLOBAL_STORE_TO( Rva0085A850, "gsiSocketInterface" )
 BFME_GLOBAL_STORE( Rva00882F80 )
 BFME_GLOBAL_STORE( Rva00892340 )
 BFME_GLOBAL_STORE( Rva00892360 )
-BFME_GLOBAL_STORE( Rva008FE150 )
+BFME_GLOBAL_STORE_TO( Rva008FE150, "?TextureBitDepth@DX8Wrapper@@1HA" )
 BFME_GLOBAL_STORE( Rva00937140 )
 BFME_GLOBAL_STORE( Rva009A58C0 )
 BFME_GLOBAL_STORE( Rva001A1A30 )
-BFME_GLOBAL_STORE( Rva006C5730 )
+BFME_GLOBAL_STORE_TO( Rva006C5730, "?m_pCleanupHook@DX8Wrapper@@1PAVDX8_CleanupHook@@A" )
 BFME_GLOBAL_STORE( Rva006E1BD0 )
-BFME_GLOBAL_STORE( Rva006E7040 )
+BFME_GLOBAL_STORE_TO( Rva006E7040, "?PrelitMode@WW3D@@0W4PrelitModeEnum@1@A" )
 BFME_GLOBAL_STORE( Rva0075B2F0 )
-BFME_GLOBAL_STORE( Rva00782DF0 )
-BFME_GLOBAL_STORE( Rva00782E00 )
+BFME_GLOBAL_STORE_TO( Rva00782DF0, "?rva01346DD8@@3IA" )
+BFME_GLOBAL_STORE_TO( Rva00782E00, "?g_bfmeBlendSrc@@3HA" )
 BFME_GLOBAL_STORE( Rva00782E10 )
 
-int Rva0085A850::s_value;
 int Rva00882F80::s_value;
 int Rva00892340::s_value;
 int Rva00892360::s_value;
-int Rva008FE150::s_value;
 int Rva00937140::s_value;
 int Rva009A58C0::s_value;
-int Rva006C5730::s_value;
 int Rva006E1BD0::s_value = 2;
-int Rva006E7040::s_value;
-int Rva00782DF0::s_value;
-int Rva00782E00::s_value;
 int Rva00782E10::s_value;
 
 // 0x00891C40: the same shape over a global another unit defines (Apt.cpp's
@@ -97,7 +104,7 @@ public:
 
 void Rva008FD620::store( int value )
 {
-	Rva008FE150::s_value = value;
+	__identifier( "?TextureBitDepth@DX8Wrapper@@1HA" ) = value;
 }
 
 class Rva008FD630
@@ -108,7 +115,7 @@ public:
 
 int Rva008FD630::get( void )
 {
-	return Rva008FE150::s_value;
+	return __identifier( "?TextureBitDepth@DX8Wrapper@@1HA" );
 }
 
 class Rva008FE160
@@ -119,7 +126,7 @@ public:
 
 int Rva008FE160::get( void )
 {
-	return Rva008FE150::s_value;
+	return __identifier( "?TextureBitDepth@DX8Wrapper@@1HA" );
 }
 
 // 0x00937150 / 0x009A58D0 read the globals Rva00937140 (0x01346E4C) and

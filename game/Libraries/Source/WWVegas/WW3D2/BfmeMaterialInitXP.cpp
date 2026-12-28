@@ -25,7 +25,8 @@ private:
 
 VertexMaterialClass *_BoxMaterial = 0;			// retail 0x0134B210
 int g_bfmeTargetXP = 0x0010441B;					// retail 0x012D7300
-bool g_bfmeReadyXP;					// retail 0x0134B208
+extern "C" bool __identifier("?IsInitted@BoxRenderObjClass@@1_NA");
+#define g_bfmeReadyXP __identifier("?IsInitted@BoxRenderObjClass@@1_NA")					// retail 0x0134B208
 
 // ?bfmeInitMaterialXP@@YAXXZ
 void bfmeInitMaterialXP(void)

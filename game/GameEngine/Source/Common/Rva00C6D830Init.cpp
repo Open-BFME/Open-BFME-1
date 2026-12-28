@@ -34,7 +34,8 @@ void bfmeRva00C6D830Initialize()
 
 void bfmeAssignSlotsVA();
 void *bfmeTwoTB();
-extern int g_bfmeCountWE;
+extern "C" int __identifier("?_Bfme_classic_locale_refs@_STL@@3HA");
+#define g_bfmeCountWE __identifier("?_Bfme_classic_locale_refs@_STL@@3HA")
 namespace _STL
 {
 class _Locale_impl;

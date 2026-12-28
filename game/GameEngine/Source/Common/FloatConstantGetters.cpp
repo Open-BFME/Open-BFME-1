@@ -59,7 +59,8 @@ union Rva0112E8B0Value
 extern const Rva0112E8B0Value g_Va0112E8B0 = { 0x7F800000u };
 // Mutable retail .data cells; each corresponding getter loads one dword.
 float g_Va01307200 = 0.0f;
-float g_Va01340574 = 0.0f;
+extern "C" float __identifier("?ZBias@DX8Wrapper@@1HA");
+#define g_Va01340574 __identifier("?ZBias@DX8Wrapper@@1HA")
 
 float Rva000B4A70GetFloat( void )
 {

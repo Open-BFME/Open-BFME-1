@@ -7,8 +7,10 @@ public:
 	void set(const UnicodeString &);
 };
 
-UnicodeString g_rva0040b150_src;
-UnicodeString g_rva0040b150_dst;
+extern "C" UnicodeString __identifier("?TheBfmeObject_00C6FF30@@3VGen_00C6FF30Target@@A");
+#define g_rva0040b150_src __identifier("?TheBfmeObject_00C6FF30@@3VGen_00C6FF30Target@@A")
+extern "C" UnicodeString __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A");
+#define g_rva0040b150_dst __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A")
 
 // Slot 4 of vtable 0x010F0648.
 class Rva0040B200Subsystem

@@ -7,7 +7,8 @@ public:
 	void set(const UnicodeString &);
 };
 
-UnicodeString g_rva0040b130;
+extern "C" UnicodeString __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A");
+#define g_rva0040b130 __identifier("?TheBfmeObject_00C6FF20@@3VGen_00C6FF20Target@@A")
 
 // Slot 9 of vtable 0x010F0648.
 class Rva0040B200Subsystem

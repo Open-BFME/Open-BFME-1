@@ -46,8 +46,8 @@ extern unsigned int g_open2SyncA;
 extern unsigned int g_open2SyncB;
 extern "C" int __identifier("?rva01346DD8@@3IA");
 #define g_open2ResetA __identifier("?rva01346DD8@@3IA")
-extern "C" int __identifier("?s_value@Rva00782E00@@2HA");
-#define g_open2ResetB __identifier("?s_value@Rva00782E00@@2HA")
+extern "C" int __identifier("?g_bfmeBlendSrc@@3HA");
+#define g_open2ResetB __identifier("?g_bfmeBlendSrc@@3HA")
 
 class Open2Hub
 {

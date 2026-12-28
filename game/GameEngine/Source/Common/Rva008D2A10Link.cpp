@@ -9,7 +9,8 @@ public:
 	void apply();
 };
 
-Rva008D2A10 *g_rva008D2A10;
+extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+#define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 
 void Rva008D2A10::apply()
 {

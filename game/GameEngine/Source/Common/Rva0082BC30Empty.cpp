@@ -28,7 +28,8 @@ Rva0082BFD0Slot *Rva0082BFD0Slot::assignFrom(const int *src)
 	return this;
 }
 
-int g_rva0082B120;
+extern "C" int __identifier("?__oom_handler@?$__malloc_alloc@$0A@@_STL@@0P6AXXZA");
+#define g_rva0082B120 __identifier("?__oom_handler@?$__malloc_alloc@$0A@@_STL@@0P6AXXZA")
 
 int rva0082B120Set(int value)
 {

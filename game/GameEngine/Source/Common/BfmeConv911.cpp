@@ -34,7 +34,8 @@ public:
 
 class VertexMaterialClass;
 extern VertexMaterialClass *_BoxMaterial;
-extern bool g_bfmeReadyXP;
+extern "C" bool __identifier("?IsInitted@BoxRenderObjClass@@1_NA");
+#define g_bfmeReadyXP __identifier("?IsInitted@BoxRenderObjClass@@1_NA")
 
 void bfmeGo911C(void)
 {

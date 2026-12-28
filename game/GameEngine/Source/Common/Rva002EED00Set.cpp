@@ -14,7 +14,8 @@ union Rva002EED00SetTarget
 	Rva002EED00SetCall method;
 };
 
-Rva002EED00 *g_rva002eed00;
+extern "C" Rva002EED00 *__identifier("?TheAptPalantir@@3PAVAptPalantir@@A");
+#define g_rva002eed00 __identifier("?TheAptPalantir@@3PAVAptPalantir@@A")
 
 void rva002eed00()
 {

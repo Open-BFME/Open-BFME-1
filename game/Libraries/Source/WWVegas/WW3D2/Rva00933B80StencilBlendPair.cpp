@@ -17,7 +17,8 @@ extern int g_bfmeSecondEB;
 extern int g_bfmeThirdEB;
 extern int g_bfmeFourthEB;
 extern int g_bfmeFifthEB;
-int g_bfmeResetZ;
+extern "C" int __identifier("?rva01346DD8@@3IA");
+#define g_bfmeResetZ __identifier("?rva01346DD8@@3IA")
 int g_bfmeBlendSrc;
 int g_bfmeBlendDst = 0x100;
 
