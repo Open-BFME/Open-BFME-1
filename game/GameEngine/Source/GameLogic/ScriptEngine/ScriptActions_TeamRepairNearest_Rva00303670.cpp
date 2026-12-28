@@ -258,6 +258,7 @@ public:
 
 	
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public:
 
 private:
@@ -298,6 +299,9 @@ struct ResultData
 	int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { std::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	ResultData *m_value;
@@ -306,7 +310,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--m_value->references == 0)
-			delete m_value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(m_value);
 	}
 
 	Object *next()

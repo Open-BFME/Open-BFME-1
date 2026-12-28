@@ -169,6 +169,7 @@ public:
 		: m_player(player), m_match(match), m_affiliation(affiliation) {}
 	
 	protected: virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 	public:
 
 private:
@@ -192,11 +193,13 @@ struct SuppliesResult0032D300 {
  SuppliesEntry0032D300 *current;
  int references;
 };
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
 struct BfmeWideResult {
  SuppliesResult0032D300 *m_value;
  BfmeWideResult();
  BfmeWideResult(const BfmeWideResult &);
- ~BfmeWideResult() { if (--m_value->references == 0) delete m_value; }
+ ~BfmeWideResult() { if (--m_value->references == 0) ::delete reinterpret_cast<BfmeObjectIterator *>(m_value); }
  Object *next() {
   if(m_value->current == m_value->entries.end()) return 0;
   return (m_value->current++)->object;

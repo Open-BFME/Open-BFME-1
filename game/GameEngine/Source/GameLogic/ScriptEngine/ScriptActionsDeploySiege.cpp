@@ -208,7 +208,6 @@ class Object : public BfmeObjectVtbl, public BfmeObjectDlinkBase,
 {
 public:
 	ObjectID getID() const { return m_id; }
-	Bool testStatus(ObjectStatusTypes bit) const { return m_status.test(bit); }
 	Module *findModule(NameKeyType key) const;
 	SpecialPowerModuleInterface *findSpecialPowerModuleInterface(SpecialPowerType type) const;
 
@@ -218,6 +217,11 @@ public:
 	ObjectStatusMaskType m_status;				// Object+0x90
 	unsigned char m_tail[0x20];
 };
+
+static __forceinline Bool testObjectStatus(const Object *obj, ObjectStatusTypes bit)
+{
+	return obj->m_status.test(bit);
+}
 
 #define callMemberFunction(object,ptrToMember) ((object).*(ptrToMember))
 
@@ -355,6 +359,9 @@ struct Rva002FF0C0ResultData
 	Int references;
 };
 
+struct BfmeIterEntry { Object *m_obj; void *m_extra; };
+struct BfmeObjectIterator { std::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
+
 struct BfmeWideResult
 {
 	Rva002FF0C0ResultData *value;
@@ -371,7 +378,7 @@ struct BfmeWideResult
 	~BfmeWideResult()
 	{
 		if (--value->references == 0)
-			delete value;
+			::delete reinterpret_cast<BfmeObjectIterator *>(value);
 	}
 };
 
@@ -442,7 +449,7 @@ void ScriptActions::doDeploySiegeOnWaypoint(const Parameter &teamParm, const Par
 				continue;
 			if (!power->isReady())
 				continue;
-			if (member->testStatus(SiegeSkipStatus))
+			if (testObjectStatus(member, SiegeSkipStatus))
 				continue;
 			if (!dock->slot03(member->getID()))
 				break;
@@ -500,7 +507,7 @@ void ScriptActions::doDeploySiegeOnTeam(const Parameter &teamParm, const Paramet
 				continue;
 			if (!power->isReady())
 				continue;
-			if (member->testStatus(SiegeSkipStatus))
+			if (testObjectStatus(member, SiegeSkipStatus))
 				continue;
 			if (!dock->slot03(member->getID()))
 				break;

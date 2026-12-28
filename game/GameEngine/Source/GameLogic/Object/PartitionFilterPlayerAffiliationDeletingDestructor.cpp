@@ -5,10 +5,15 @@
 // through ILT 0x000275E8 to this 30-byte wrapper, whose complete destructor
 // route ILT 0x0003D659 reaches cleanup body 0x00160D10.
 
+class Object;
+
 class PartitionFilterPlayerAffiliation
 {
 public:
 	virtual ~PartitionFilterPlayerAffiliation();
+protected:
+	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 private:
 	friend void forcePartitionFilterPlayerAffiliationDeletingDestructor();
 };
