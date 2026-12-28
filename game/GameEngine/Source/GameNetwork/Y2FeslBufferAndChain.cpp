@@ -130,6 +130,7 @@ public:
 	void *append( int size );   // 0x00800590
 	void *first();              // 0x008005E0
 	void  popFront();           // 0x008005F0
+	void  rva00800660();        // 0x00800660
 
 	int              m_count;
 	Rva00800550Node *m_head;
@@ -149,6 +150,12 @@ void Rva00800550Chain::clear()
 	m_count = 0;
 	m_head = 0;
 	m_tail = 0;
+}
+
+// A 5-byte jump to clear(); the owner's destructor 0x007F9C50 calls it.
+void Rva00800550Chain::rva00800660()
+{
+	clear();
 }
 
 void *Rva00800550Chain::append( int size )

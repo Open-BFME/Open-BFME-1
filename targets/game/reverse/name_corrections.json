@@ -26830,5 +26830,15 @@
   "after_sha256": "eec57cd20d4a76ff0255d53b19242f4c3eab967d821828ed3dc7a16f24b71bdf",
   "evidence": "targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md",
   "reason": "The jump at 0x000112C0 reaches 0x00757C70, the insert of W3DLaserDraw's texture vector. ilt_oracle.py contradicts the AsciiString name there and confirms it at 0x00063700; the element copy increments a TextureClass reference count."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/Rva007F9C50Dtor.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/Rva007F9C50Dtor.cpp",
+  "old_name": "clear",
+  "new_name": "rva00800660",
+  "before_sha256": "c480c5d62177255707ac9aba699cb85b81d30a08cec111794e968f2562bc5c04",
+  "after_sha256": "de010d11d88bb09b02974663d9c5ca0b615cab3246dd14b886bf115d85a55c66",
+  "evidence": "targets/game/reverse/identity_evidence/00800660-chain-clear-forwarder.md",
+  "reason": "Not a rename of clear, which keeps its name at 0x00800550. Retail calls the 5-byte jump at 0x00800660 here, a separate function that tail-calls clear."
  }
 ]

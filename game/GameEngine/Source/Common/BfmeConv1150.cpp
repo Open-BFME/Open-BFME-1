@@ -1,8 +1,9 @@
 // cl: /Od
 // Open-BFME5 conversions.
 
-extern "C" void *__cdecl __identifier("??2@YAPAXI@Z")(unsigned int n) throw(...);
-#define bfmeMalloc1150 __identifier("??2@YAPAXI@Z")
+// Retail calls the jump at 0x0082ADA0, not operator new itself.
+extern "C" void *__cdecl bfmeMalloc1149(unsigned int n);
+#define bfmeMalloc1150 bfmeMalloc1149
 
 extern "C" { unsigned int g_bfmeHeapSize1150; }
 extern "C" { char *g_bfmeHeapEnd1150; }

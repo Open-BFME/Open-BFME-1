@@ -90173,7 +90173,6 @@ _bfmeMakeBZ,0x00040F3E
 _bfmeMakeF1239,0x008A4CD0,pin
 _bfmeMakeF1240,0x008A4CD0,pin
 _bfmeMalloc1149,0x0082ADA0,pin
-_bfmeMalloc1150,0x0082ADA0,pin
 _bfmeMove1242,0x009F6EC6,pin
 _bfmeMsgDZEa,0x00D09990,pin
 _bfmeMsgDZEb,0x00D09AAC,pin
@@ -90493,7 +90492,6 @@ _ciChannelLeft,0x00871A30,Open-BFME5 the channel bookkeeping _chatLeaveChannel a
 _ciChannelListUsers,0x00871B90,upstream chatMain.c local-user enumeration helper called by chatEnumUsersA
 _ciCheckCallbacksForID,0x00871630,gamespy-chat: second arm of the short-circuit or in ciCheckForID at 0x00860170
 _ciCheckFiltersForID,0x0086C340,gamespy-chat: first arm of the short-circuit or in ciCheckForID at 0x00860170
-_ciCleanup,0x008543A0,Open-BFME5 the library cleanup _chatDisconnect at 0x008603F0 tails into
 _ciCleanupCallbacks,0x008702F0,gamespy-chat: its paired teardown on the chatConnectDoit failure paths
 _ciCleanupChannels,0x00871820,gamespy-chat: its paired teardown on the chatConnectDoit failure paths
 _ciClearAllUsers,0x00872930,GameSpy Chat quiet-mode player-list reset

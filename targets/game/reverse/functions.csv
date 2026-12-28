@@ -121149,13 +121149,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_007f0120@@YAXXZ,,0x007F0120,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00bf00b0
 ?j_007f7940@@YAXXZ,,0x007F7940,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x007F6BA0
 ?j_007f7960@@YAXXZ,,0x007F7960,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x007F6C60
-?j_00800660@@YAXXZ,,0x00800660,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c00550
 ?j_00801c30@@YAXXZ,,0x00801C30,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x00801570
 ?j_00801fa0@@YAXXZ,,0x00801FA0,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x00801600
 ?j_00802c90@@YAXXZ,,0x00802C90,5,game/gen_small/gthunks_087.cpp,matched,gen-thunk;gap;target=0x00802A10
-?j_0082ada0@@YAXXZ,,0x0082ADA0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c81f30
 ?j_00853580@@YAXXZ,,0x00853580,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c53460
-?j_008543a0@@YAXXZ,,0x008543A0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=WSACleanup
 ?j_00857ea0@@YAXXZ,,0x00857EA0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c667a0
 ?j_0087ffb0@@YAXXZ,,0x0087FFB0,5,game/gen_small/gthunks_085.cpp,matched,gen-thunk;gap;target=0x0087FDC0
 ?j_00893c90@@YAXXZ,,0x00893C90,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00c93960
@@ -173611,3 +173608,6 @@ _D3DXVec4Transform@12,,0x009FAA48,6,game/Libraries/Source/D3DX9/D3DXMathDispatch
 ?push_back@?$vector@VBFMEWaterTrackTextureHandle@@V?$allocator@VBFMEWaterTrackTextureHandle@@@_STL@@@_STL@@QAEXABVBFMEWaterTrackTextureHandle@@@Z,,0x00757E20,62,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDrawBfmeConstructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md;vector<BFMEWaterTrackTextureHandle>::push_back;model=claude-opus-5-6;host=Chartreuse
 ??$__uninitialized_copy@PAVBFMEWaterTrackTextureHandle@@PAV1@@_STL@@YAPAVBFMEWaterTrackTextureHandle@@PAV1@00ABU__false_type@0@@Z,,0x00756DB0,45,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDrawBfmeConstructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md;vector<BFMEWaterTrackTextureHandle> element copy loop; calls 0x00756D90;model=claude-opus-5-6;host=Chartreuse
 ??$__uninitialized_fill_n@PAVBFMEWaterTrackTextureHandle@@IV1@@_STL@@YAPAVBFMEWaterTrackTextureHandle@@PAV1@IABV1@ABU__false_type@0@@Z,,0x00756DF0,41,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDrawBfmeConstructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00757c70-water-track-texture-handle-vector.md;vector<BFMEWaterTrackTextureHandle> element fill loop; calls 0x00756D90;model=claude-opus-5-6;host=Chartreuse
+_SocketShutDown,,0x008543A0,5,game/GameEngine/Source/GameNetwork/GameSpy/nonport.c,matched,GameSpy nonport.c SocketShutDown; tail jump to WSACleanup;model=claude-opus-5-6;host=Chartreuse
+_bfmeMalloc1149,,0x0082ADA0,5,game/Libraries/Source/WWVegas/WWLib/ChunkMallocForwarder0082ADA0.cpp,matched,tail jump to operator new; the two _S_chunk_alloc copies call it;model=claude-opus-5-6;host=Chartreuse
+?rva00800660@Rva00800550Chain@@QAEXXZ,,0x00800660,5,game/GameEngine/Source/GameNetwork/Y2FeslBufferAndChain.cpp,matched,tail jump to clear 0x00800550; address-derived name;model=claude-opus-5-6;host=Chartreuse

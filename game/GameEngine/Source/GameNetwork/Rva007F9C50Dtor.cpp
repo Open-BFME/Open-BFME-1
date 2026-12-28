@@ -18,7 +18,7 @@ void bfmeDeleteVMP(void *block, unsigned size);
 class Rva00800550Chain
 {
 public:
-	void clear();
+	void rva00800660();
 };
 
 class Rva007F9C50Base0
@@ -75,7 +75,7 @@ Rva007F9C50::~Rva007F9C50() throw()
 	if (p)
 		p->wipe(1);
 	m_6A8 = 0;
-	m_chain.clear();
+	m_chain.rva00800660();
 
 	char *edi = (char *)this + 0x3A8;
 	int n = 0x20;

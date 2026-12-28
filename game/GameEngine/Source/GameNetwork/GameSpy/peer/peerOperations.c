@@ -135,7 +135,7 @@ typedef enum
 void *ArrayNew(int elemSize, int initialCount, void (*elemFree)(void *elem));
 void ArrayClear(void *array);
 int __stdcall closesocket(unsigned int s);
-int __stdcall WSACleanup(void);
+void SocketShutDown(void);
 #define gsifree free
 
 static void piOperationFree(void *elem)
@@ -149,7 +149,7 @@ static void piOperationFree(void *elem)
 	if(operation->sockOpen)
 	{
 		closesocket(operation->sock);
-		WSACleanup();
+		SocketShutDown();
 	}
 
 	gsifree(operation);
