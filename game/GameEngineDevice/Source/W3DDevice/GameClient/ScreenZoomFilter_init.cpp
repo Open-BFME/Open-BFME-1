@@ -29,10 +29,10 @@ public:
 	void bind(const BFMEWaterTrackTextureHandle &h);
 };
 
-extern "C" int *__identifier("?HighlightVertexSupport@@3IA");
-#define g_bfmeA986B __identifier("?HighlightVertexSupport@@3IA")
-extern "C" int *__identifier("?HighlightPixelSupport@@3IA");
-#define g_bfmeB986B __identifier("?HighlightPixelSupport@@3IA")
+extern "C" int *__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+#define g_bfmeA986B __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
+extern "C" int *__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+#define g_bfmeB986B __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
 extern int ZoomCurrentFrame;
 extern char *g_bfmePtr986B;
 // Zoom-filter init reads the sibling target at VA 0x013071D4. The conversion

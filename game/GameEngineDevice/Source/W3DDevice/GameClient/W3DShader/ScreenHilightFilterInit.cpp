@@ -21,7 +21,9 @@ struct DeviceVtable {
 struct Device {DeviceVtable *v;};
 struct Rect {long left,top,right,bottom;};
 extern "C" long __stdcall D3DXLoadSurfaceFromMemory(Surface*,const void*,const Rect*,const void*,unsigned,unsigned,const void*,const Rect*,unsigned,unsigned);
-unsigned HighlightVertexSupport,HighlightPixelSupport;
+// 0x012F9D04 and 0x012F9D0C are W3DShaderManager's render target surfaces, tested here for non-null.
+extern "C" unsigned __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+extern "C" unsigned __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 // Retail 0x012F9CDC. Rva007DCA80::init stores a sibling pointer at 0x012F9CE0
 // under the same HighlightActive name.
 void *ScreenHilightFilterActive;
@@ -42,7 +44,7 @@ public:
 };
 int ScreenHilightFilter::init(){
  if(bfmeCheck986B()<3)return 0;
- if(!HighlightVertexSupport||!HighlightPixelSupport)return 0;
+ if(!__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")||!__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))return 0;
  if(BfmeVertexShaderLoader::LoadAndCreateD3DShader("shaders\\hilightfilter.vso",&vertexShader)<0){shutdown();return 0;}
  if(BfmeShaderLoader::LoadAndCreateD3DShader("shaders\\hilightfilter.pso",&pixelShader)<0){shutdown();return 0;}
  size=((Cu*)bfmeCurrentCU())->f[3];

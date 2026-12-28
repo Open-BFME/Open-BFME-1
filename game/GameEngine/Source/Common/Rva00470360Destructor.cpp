@@ -13,7 +13,7 @@
 // a member call so the compiler reloads ecx=esi itself, matching retail.
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_004705f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva00470360@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z")() throw(...);
@@ -89,7 +89,7 @@ private:
 	unsigned char m_pad[ 0x24 - 4 ];
 	Rva00470360Inner *m_ptr;
 public:
-	BFME_TABLE_SLOT( tableSlot01, Rva0001FF0ABase, "??_GGen_dtor_004705f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, Rva0001FF0ABase, "??_GRva00470360@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Rva0001FF0ABase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot03, Rva0001FF0ABase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot04, Rva0001FF0ABase, "?hide@WindowLayout@@QAEX_N@Z" )

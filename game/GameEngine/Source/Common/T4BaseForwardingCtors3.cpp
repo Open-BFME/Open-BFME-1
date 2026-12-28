@@ -68,16 +68,16 @@
 // retail's `call` proves it is defined in another translation unit.
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005ec290@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2E30@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ecbe0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec990@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec9c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005DEAE0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2E90@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
 
 #define T4Derived_005EEA10_SLOTS \
-	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec290@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GRva005E2E30@@UAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
@@ -89,19 +89,19 @@ extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
 	virtual void m3() = 0;
 
 #define T4Derived_005FEA00_SLOTS \
-	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GRva005DEAE0@@UAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
 
 #define T4Derived_005FFB60_SLOTS \
-	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec990@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GRva005E2E90@@UAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
 
 #define T4Derived_005FFD60_SLOTS \
-	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec9c0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GRva005E4E40@@UAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;

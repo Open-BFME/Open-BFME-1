@@ -210,11 +210,17 @@ protected:
 
 extern "C" void __identifier("?notify00419F00@Drawable@@QAEXXZ")() throw(...);
 
+extern "C" void __identifier( "?ensure@Rva00410F10Owner@@QAEPAVRva00410F10Allocation@@XZ" )() throw( ... );
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Drawable.h
 class Drawable
 {
 public:
-	DrawableIconInfo *getIconInfo();
+	__forceinline DrawableIconInfo * getIconInfo(  )
+	{
+		union { void (*symbol)(); DrawableIconInfo * (Drawable::*member)(  ); } call;
+		call.symbol = &__identifier( "?ensure@Rva00410F10Owner@@QAEPAVRva00410F10Allocation@@XZ" );
+		return (this->*call.member)(  );
+	}
 	UnsignedInt getID() const { return m_id; }
 	void mangleCustomAudioName(Rva00417330Holder audio) const;
 	void clearEmoticon() { if (m_iconInfo) killIcon(ICON_EMOTICON); }

@@ -57,11 +57,11 @@ extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(..
 extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005decb0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005dec80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec290@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2E30@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec520@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec790@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec990@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ecbe0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005DDB20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2E90@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005DEAE0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 
 #define Rva005EB7B0_SLOTS \
@@ -83,7 +83,7 @@ extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 	virtual void head3() = 0;
 
 #define Rva005EC230_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec290@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GRva005E2E30@@UAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
@@ -95,19 +95,19 @@ extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 	virtual void head3() = 0;
 
 #define Rva005EC730_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec790@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GRva005DDB20@@UAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
 
 #define Rva005EC930_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ec990@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GRva005E2E90@@UAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
 
 #define Rva005ECB80_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GRva005DEAE0@@UAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;

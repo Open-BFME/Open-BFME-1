@@ -45,10 +45,16 @@ private:
 	char m_bfmeHead[0x67C];
 	Gen_000C9B40Target *m_bfmeImpl;				// +0x67C
 };
+extern "C" void __identifier( "?bfmeGetNumConsecutiveShotsAtVictim@FiringTracker@@QBEHPBVObject@@PBVCoord3D@@@Z" )() throw( ... );
 class Gen_001BF950Target
 {
 public:
-	int bfmeForward(void *a0, void *a1);		// retail 0x000044C6
+	__forceinline int bfmeForward( void * a0, void * a1 )
+	{
+		union { void (*symbol)(); int (Gen_001BF950Target::*member)( void *, void * ); } call;
+		call.symbol = &__identifier( "?bfmeGetNumConsecutiveShotsAtVictim@FiringTracker@@QBEHPBVObject@@PBVCoord3D@@@Z" );
+		return (this->*call.member)( a0, a1 );
+	}		// retail 0x000044C6
 };
 class Gen_001BF950
 {

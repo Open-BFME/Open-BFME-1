@@ -14,7 +14,7 @@
 #include "ascii_string.h"
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005eb780@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2250@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E24F0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F30F0Caller@@QAEXPAVRva005F30F0Target@@@Z")() throw(...);
 extern "C" void __identifier("?method@Rva005F31A0@@QAEHAAVRenderInfoClass@@PBVAABoxClass@@PAH@Z")() throw(...);
@@ -100,7 +100,7 @@ class T1Base_005F3750
     : public ::ParticleModule005F2CA0,
       public FXParticleSystem::DefaultDrawModuleInfo {
 public:
-    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005eb780@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GRva005E2250@@UAEPAXI@Z" )
     BFME_TABLE_SLOT( module1, T1A1_005DD290, "?Rva005E24F0Noop@@YAXXZ" )
     virtual void module2() = 0;
     BFME_TABLE_SLOT( module3, T1A1_005DD290, "?invoke@Rva005F30F0Caller@@QAEXPAVRva005F30F0Target@@@Z" )

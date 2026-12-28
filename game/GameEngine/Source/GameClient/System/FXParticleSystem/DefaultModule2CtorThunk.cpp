@@ -16,7 +16,7 @@
 extern "C" void __identifier("?handle@Rva005E7600@@WBM@AEXXZ")() throw(...);
 
 
-extern "C" void __identifier("??_GGen_dtor_005ec9c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec9f0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E75D0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
@@ -109,7 +109,7 @@ class DefaultModule2Base
 	  public FXParticleSystem::DefaultModule2CategorySlice
 {
 public:
-	BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005ec9c0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GRva005E4E40@@UAEPAXI@Z" )
 	virtual void module1() = 0;
 	virtual void module2() = 0;
 	virtual void module3() = 0;

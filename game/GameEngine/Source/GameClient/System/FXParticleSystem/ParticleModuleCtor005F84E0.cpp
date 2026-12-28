@@ -23,7 +23,7 @@ extern "C" void __identifier("??_EStreakDrawModuleInfo@FXParticleSystem@@UAEPAXI
 extern "C" void __identifier("?LoadPostProcess@StreakDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@StreakDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@StreakDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb900@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E22B0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E2570Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z")() throw(...);
 extern "C" void __identifier("?render@Rva005F8010@@QAEHAAVRenderInfoClass@@PBUBounds005F8010@@PAH@Z")() throw(...);
@@ -82,7 +82,7 @@ class T1Base_005F84E0
 	  public T1P2_005F84E0
 {
 public:
-	BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005eb900@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GRva005E22B0@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( module1, T1A1_005DD290, "?Rva005E2570Noop@@YAXXZ" )
 	virtual void module2() = 0;
 	BFME_TABLE_SLOT( module3, T1A1_005DD290, "?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z" )

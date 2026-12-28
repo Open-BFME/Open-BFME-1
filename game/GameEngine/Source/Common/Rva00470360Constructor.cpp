@@ -17,7 +17,7 @@
 #include "Common/AsciiString.h"
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_004705f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva00470360@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GWindowLayout@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z")() throw(...);
@@ -107,7 +107,7 @@ public:
 
 	GameWindow *m_window;
 	bool m_registered;
-	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GGen_dtor_004705f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GRva00470360@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeQuickMatchScreenBase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot03, BfmeQuickMatchScreenBase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
 };

@@ -1,4 +1,4 @@
-extern "C" unsigned char bfmeVftCVE[];
+extern "C" unsigned char __identifier("??_7LANGameSlot@@6B@")[];
 
 struct BfmeThingCVE
 {
@@ -21,7 +21,7 @@ struct BfmeThingCVE
 BfmeThingCVE *BfmeThingCVE::bfmeInitCVE()
 {
 	bfmeBaseCVE();
-	m_bfmeVft = bfmeVftCVE;
+	m_bfmeVft = __identifier("??_7LANGameSlot@@6B@");
 	m_bfmeA = 0;
 	m_bfmeB = 0;
 	m_bfmeC = 0;

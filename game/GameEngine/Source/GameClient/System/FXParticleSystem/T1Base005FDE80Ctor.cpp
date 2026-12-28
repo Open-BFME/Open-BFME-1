@@ -9,7 +9,7 @@
 #include "FXParticleSystem/fx_particle_system.h"
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005ec7c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005DDB80@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec700@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?d_005E2FF0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -62,7 +62,7 @@ class T1Intermediate_005FDE80
       public T1Vt0111082C,
       public T1Vt0110F9E4 {
 public:
-    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005ec7c0@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GRva005DDB80@@UAEPAXI@Z" )
     virtual void module1() = 0;
     virtual void module2() = 0;
     virtual void module3() = 0;

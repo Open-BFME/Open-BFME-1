@@ -1,7 +1,7 @@
 // cl: /O2 /Ob0
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GGen_dtor_007b3ba0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "??_GRva007B0380Owner@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?dup_007af1f0@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?run@Rva007B3E60@@QAEXXZ" )() throw( ... );
 
@@ -30,7 +30,7 @@ class Rva007B3B80 : public Rva007B12F0Base
 public:
 	Rva007B3B80();
 public:
-	BFME_TABLE_SLOT( handle, Rva007B12F0Base, "??_GGen_dtor_007b3ba0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( handle, Rva007B12F0Base, "??_GRva007B0380Owner@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( rva007B12F0BaseSlot01, Rva007B12F0Base, "?dup_007af1f0@@YAXXZ" )
 	BFME_TABLE_SLOT( rva007B12F0BaseSlot02, Rva007B12F0Base, "?run@Rva007B3E60@@QAEXXZ" )
 };

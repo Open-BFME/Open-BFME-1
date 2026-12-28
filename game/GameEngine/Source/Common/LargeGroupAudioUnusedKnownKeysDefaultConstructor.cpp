@@ -7,7 +7,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00094910@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GOverridable@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z")() throw(...);
 
 class LargeGroupAudioKeyMap
@@ -32,7 +32,7 @@ public:
 	~LargeGroupAudioUnusedKnownKeysBase(void);
 
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GGen_dtor_00094910@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GOverridable@@MAEPAXI@Z" )
 
 private:
 	LargeGroupAudioUnusedKnownKeysBase *m_nextOverride;

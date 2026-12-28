@@ -66,7 +66,7 @@ class V3Slot1	{ public: __forceinline void *tableSelf() { return this; } virtual
 class V3Slot2	{ public: __forceinline void *tableSelf() { return this; } virtual void c0() = 0; virtual void c1() = 0; virtual void c2() = 0; virtual void c3() = 0; ~V3Slot2() {}  };
 
 // slots at 0, 0x14, 0x18; width 0x1C
-extern "C" void __identifier("??_GGen_dtor_005ec9c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec9f0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E75D0Noop@@YAXXZ")() throw(...);
@@ -105,7 +105,7 @@ extern "C" void __identifier("?handle@Rva005E3440@@WBM@AEXXZ")() throw(...);
 	}
 
 #define V3Mid01113190_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0, "??_GGen_dtor_005ec9c0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0, "??_GRva005E4E40@@UAEPAXI@Z" ) \
 	virtual void a1() = 0; \
 	virtual void a2() = 0; \
 	virtual void a3() = 0;

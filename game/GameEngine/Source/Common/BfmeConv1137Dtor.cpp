@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_006e1dd0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GBfmeB1137@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GMaterialPassClass@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Install_Materials@BfmeB1137@@UBEXXZ")() throw(...);
 extern "C" void __identifier("?Install_Materials@MaterialPassClass@@UBEXXZ")() throw(...);
@@ -51,7 +51,7 @@ private:
 	BfmeTexHold1137 m_tex2;
 	BfmeTexHold1137 m_tex3;
 public:
-	BFME_TABLE_SLOT( tableSlot01, MaterialPassClass, "??_GGen_dtor_006e1dd0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, MaterialPassClass, "??_GBfmeB1137@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, MaterialPassClass, "?Install_Materials@BfmeB1137@@UBEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, MaterialPassClass, "?UnInstall_Materials@BfmeB1137@@UBEXXZ" )
 };

@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
 #include "../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_005eab10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EAB40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host005FF710@@QAEXXZ")() throw(...);
 
 class V3HostRva005E76E0
@@ -16,7 +16,7 @@ class Rva005FFAC0OwnerBase
 public:
 	BFME_TABLE_BASE
 	Rva005FFAC0OwnerBase( void *owner ) : m_owner( owner ) {}
-	BFME_TABLE_SLOT( ownerSlot, Rva005FFAC0OwnerBase, "??_GGen_dtor_005eab10@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( ownerSlot, Rva005FFAC0OwnerBase, "??_GRva005EAB40@@UAEPAXI@Z" )
 
 private:
 	void *m_owner;

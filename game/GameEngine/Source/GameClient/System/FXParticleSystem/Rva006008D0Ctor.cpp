@@ -24,7 +24,7 @@
 #include "../../../../Include/Common/bfme_table_slot.h"
 
 extern "C" void __identifier("??_GGen_dtor_005eac50@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb250@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EB280@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host00600400@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E7B60FloatField@@QBEMXZ")() throw(...);
@@ -122,7 +122,7 @@ public:
 class Rva005EB1F0 : public Rva005EAB80, public Rva005EA0D0
 {
 public:
-	BFME_TABLE_SLOT( m0, V3Slot0N, "??_GGen_dtor_005eb250@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m0, V3Slot0N, "??_GRva005EB280@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( m1, V3Slot0N, "?update@T4Host00600400@@QAEXXZ" )
 	virtual void m2() = 0;
 	BFME_TABLE_SLOT( m3, V3Slot0N, "?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z" )

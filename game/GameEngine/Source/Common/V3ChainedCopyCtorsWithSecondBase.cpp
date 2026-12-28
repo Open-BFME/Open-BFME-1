@@ -49,10 +49,10 @@
 class V3Slot0N	{ public: __forceinline void *tableSelf() { return this; } virtual void a0() = 0; ~V3Slot0N() {} int m_a;  };
 class V3Slot1	{ public: __forceinline void *tableSelf() { return this; } virtual void b0() = 0; ~V3Slot1() {}  };
 
-extern "C" void __identifier("??_GGen_dtor_005ea8b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EA8E0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?method@Rva005FDC70Owner@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FDBC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eab10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EAB40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host005FF710@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FFA00@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E7770FloatField@@QBEMXZ")() throw(...);
@@ -62,10 +62,10 @@ extern "C" void __identifier("?get@Rva005E77A0FloatField@@QBEMXZ")() throw(...);
 extern "C" void __identifier("?get@Rva005E77B0FloatField@@QBEMXZ")() throw(...);
 extern "C" void __identifier("?Set_Y_Translation@Matrix3D@@QAEXM@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E77D0DwordField@@QBEIXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ead70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EADA0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?method@Rva005FED60Wind@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FE940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb250@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005EB280@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host00600400@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E7B60FloatField@@QBEMXZ")() throw(...);
@@ -89,13 +89,13 @@ extern "C" void __identifier("?get@Rva005E7BC0DwordField@@QBEIXZ")() throw(...);
 	}
 
 #define Rva005EA850_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GGen_dtor_005ea8b0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GRva005EA8E0@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0N, "?method@Rva005FDC70Owner@@QAEXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0N, "?bfmeSeed@Gen_005FDBC0@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005EAAB0_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GGen_dtor_005eab10@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GRva005EAB40@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0N, "?update@T4Host005FF710@@QAEXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0N, "?bfmeSeed@Gen_005FFA00@@QAEXPAVBfmeSeedTarget@@@Z" ) \
@@ -108,13 +108,13 @@ extern "C" void __identifier("?get@Rva005E7BC0DwordField@@QBEIXZ")() throw(...);
 	BFME_TABLE_SLOT( a10, V3Slot0N, "?get@Rva005E77D0DwordField@@QBEIXZ" )
 
 #define Rva005EAD10_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GGen_dtor_005ead70@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GRva005EADA0@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0N, "?method@Rva005FED60Wind@@QAEXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0N, "?bfmeSeed@Gen_005FE940@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005EB1F0_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GGen_dtor_005eb250@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0N, "??_GRva005EB280@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0N, "?update@T4Host00600400@@QAEXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0N, "?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z" ) \

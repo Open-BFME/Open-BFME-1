@@ -1196,10 +1196,16 @@ struct BfmeWeaponTemplateClip
 	Int m_clipSize;					///< retail this+0x4ac
 };
 
+extern "C" void __identifier( "?getRemainingAmmo@Weapon@@QBEI_N@Z" )() throw( ... );
 class BfmeAmmoPipWeapon
 {
 public:
-	UnsignedInt getRemainingAmmo( Bool countReloadingAsEmpty ) const;	///< retail ILT 0x00046f10
+	__forceinline UnsignedInt getRemainingAmmo( Bool countReloadingAsEmpty ) const
+	{
+		union { void (*symbol)(); UnsignedInt (BfmeAmmoPipWeapon::*member)( Bool ) const; } call;
+		call.symbol = &__identifier( "?getRemainingAmmo@Weapon@@QBEI_N@Z" );
+		return (this->*call.member)( countReloadingAsEmpty );
+	}	///< retail ILT 0x00046f10
 
 	unsigned char m_unreconstructed_00[4];		///< the vtable pointer
 	const BfmeWeaponTemplateClip *m_template;	///< retail this+0x04
@@ -1669,9 +1675,15 @@ struct BFMEDamageInfoInput
 	Bool m_kill;					///< +0x20
 };
 
+extern "C" void __identifier( "??0DamageInfo@@QAE@XZ" )() throw( ... );
 struct BFMEDamageInfo
 {
-	BFMEDamageInfo();				///< retail ILT 0x0002c9d5
+	__forceinline BFMEDamageInfo(  )
+	{
+		union { void (*symbol)(); void (BFMEDamageInfo::*member)(  ); } call;
+		call.symbol = &__identifier( "??0DamageInfo@@QAE@XZ" );
+		(this->*call.member)(  );
+	}				///< retail ILT 0x0002c9d5
 
 	BFMEDamageInfoInput in;
 	unsigned char m_unreconstructed_24[0x5c - 0x24];

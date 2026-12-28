@@ -16,7 +16,9 @@ struct DeviceVtable {
 struct Device {DeviceVtable *v;};
 struct Rect {long left,top,right,bottom;};
 
-extern unsigned HighlightVertexSupport,HighlightPixelSupport;
+// 0x012F9D04 and 0x012F9D0C are W3DShaderManager's render target surfaces, tested here for non-null.
+extern "C" unsigned __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+extern "C" unsigned __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 // Retail 0x012F9CE0 (.data, zero-filled pointer). ScreenHilightFilter::init stores a sibling at 0x012F9CDC
 // under the same HighlightActive name.
 void *Rva007DCA80Active = 0;
@@ -41,8 +43,8 @@ public:
 };
 int Rva007DCA80::init(){
  if(bfmeCheck986B()<3)return 0;
- if(!HighlightVertexSupport)return 0;
- if(!HighlightPixelSupport)return 0;
+ if(!__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))return 0;
+ if(!__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))return 0;
  vapor[0].bind(BFMEGetWaterTrackTexture("ExVapor01.tga",0,0));
  vapor[1].bind(BFMEGetWaterTrackTexture("ExVapor02.tga",0,0));
  vapor[0].getFilter()->u=0;vapor[0].getFilter()->v=0;vapor[1].getFilter()->u=0;vapor[1].getFilter()->v=0;

@@ -25,7 +25,10 @@ struct Resource { void **vt; };
 class VertexBufferClass;
 extern VertexBufferClass *ShaderQuadBuffer;
 extern int ShaderQuadIndex;
-extern Resource *rva012F9D04, *rva012F9D08, *rva012F9D0C, *rva012F9D10;
+extern "C" Resource *__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+extern "C" Resource *__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A");
+extern "C" Resource *__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+extern "C" Resource *__identifier("?m_oldDepthSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 typedef long (__stdcall *GetTarget)(Resource*,unsigned,Resource**);
 typedef long (__stdcall *GetDesc)(Resource*,SurfaceDesc*);
 typedef long (__stdcall *CreateTexture)(Resource*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,Resource**,void*);
@@ -38,16 +41,16 @@ void BfmeShaderShutdown::rva00716770() {
  if(ShaderQuadBuffer) { reinterpret_cast<BfmeDX8VertexBuffer *>(ShaderQuadBuffer)->Release_Ref(); ShaderQuadBuffer=0; }
  ShaderQuadBuffer=reinterpret_cast<VertexBufferClass *>(new BfmeDX8VertexBuffer(0x144,200,BfmeDX8VertexBuffer::USAGE_DYNAMIC,0));
  ShaderQuadIndex=0;
- if(rva012F9D04 || rva012F9D08 || rva012F9D0C || rva012F9D10) return;
- ((GetTarget)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[38])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),0,&rva012F9D04);
+ if(__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A") || __identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A") || __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A") || __identifier("?m_oldDepthSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")) return;
+ ((GetTarget)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[38])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),0,&__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"));
  SurfaceDesc desc;
- ((GetDesc)rva012F9D04->vt[12])(rva012F9D04,&desc);
- if(((CreateTexture)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[23])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),desc.width,desc.height,1,1,desc.format,0,&rva012F9D08,0)!=0) {
-  release(rva012F9D04); rva012F9D04=0; rva012F9D08=0;
- } else if(((GetLevel)rva012F9D08->vt[18])(rva012F9D08,0,&rva012F9D0C)!=0) {
-  release(rva012F9D08); rva012F9D0C=0; rva012F9D08=0;
- } else if(((GetDepth)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[40])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),&rva012F9D10)!=0) {
-  release(rva012F9D0C); release(rva012F9D08);
-  rva012F9D10=0; rva012F9D0C=0; rva012F9D08=0;
+ ((GetDesc)__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")->vt[12])(__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"),&desc);
+ if(((CreateTexture)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[23])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),desc.width,desc.height,1,1,desc.format,0,&__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A"),0)!=0) {
+  release(__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")); __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")=0; __identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A")=0;
+ } else if(((GetLevel)__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A")->vt[18])(__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A"),0,&__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))!=0) {
+  release(__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A")); __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")=0; __identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A")=0;
+ } else if(((GetDepth)reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8())->vt[40])(reinterpret_cast<Resource *>(DX8Wrapper::_Get_D3D_Device8()),&__identifier("?m_oldDepthSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))!=0) {
+  release(__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")); release(__identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A"));
+  __identifier("?m_oldDepthSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")=0; __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")=0; __identifier("?m_renderTexture@W3DShaderManager@@1PAUIDirect3DTexture8@@A")=0;
  }
 }

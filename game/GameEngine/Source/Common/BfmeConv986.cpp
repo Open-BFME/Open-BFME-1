@@ -1,9 +1,9 @@
 // Open-BFME5 conversions.
 
-extern "C" int *__identifier("?HighlightVertexSupport@@3IA");
-#define g_bfmeA986B __identifier("?HighlightVertexSupport@@3IA")
-extern "C" int *__identifier("?HighlightPixelSupport@@3IA");
-#define g_bfmeB986B __identifier("?HighlightPixelSupport@@3IA")
+extern "C" int *__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+#define g_bfmeA986B __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
+extern "C" int *__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+#define g_bfmeB986B __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
 extern int ZoomCurrentFrame;
 extern char *g_bfmePtr986B;
 extern "C" char __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")[];

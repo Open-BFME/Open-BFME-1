@@ -65,7 +65,7 @@ typedef bool Bool;
 #include "../../../Libraries/Source/WWVegas/WWLib/refcount.h"
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_006c05a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva006C0590TailDtor@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva001330C0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?rva001354D0@Rva001354D0Owner@@QAEXXZ")() throw(...);
@@ -74,7 +74,7 @@ extern "C" void __identifier("?Rva001330D0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeGoENI@@YG_NPAX@Z")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0078add0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva0078ABD0TailDtor@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva0078AC00TailPairForwarder@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Rva00465B70Empty@@YAXXZ")() throw(...);
@@ -107,7 +107,7 @@ extern "C" void __identifier("?bfmeCheckERM@@YGDPAX@Z")() throw(...);
 
 #define Rva006C0570_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva006C0570, "??_GGen_dtor_006c05a0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle, Rva006C0570, "??_GRva006C0590TailDtor@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( handle1, Rva006C0570, "?Rva001330C0Noop@@YAXXZ" ) \
 	BFME_TABLE_SLOT( handle2, Rva006C0570, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" ) \
 	BFME_TABLE_SLOT( handle3, Rva006C0570, "?rva001354D0@Rva001354D0Owner@@QAEXXZ" ) \
@@ -119,7 +119,7 @@ extern "C" void __identifier("?bfmeCheckERM@@YGDPAX@Z")() throw(...);
 
 #define Rva0078ABB0_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva0078ABB0, "??_GGen_dtor_0078add0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle, Rva0078ABB0, "??_GRva0078ABD0TailDtor@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( handle1, Rva0078ABB0, "?invoke@Rva0078AC00TailPairForwarder@@QAEXXZ" ) \
 	BFME_TABLE_SLOT( handle2, Rva0078ABB0, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" ) \
 	BFME_TABLE_SLOT( handle3, Rva0078ABB0, "?postProcessLoad@SubsystemInterface@@UAEXXZ" ) \

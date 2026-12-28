@@ -2608,6 +2608,7 @@ void PathfindLayer::doDebugIcons(void) {
 /**
  * Sets the bridge & layer number for a layer.
  */
+extern "C" void __identifier( "?classifyCells@PathfindLayer@@QAEXXZ" )() throw( ... );
 // The two pointers at +0x38 and +0x3c are what the layer's use test reads, and
 // both of them refuse an init. The layer enum sits at +0x28 and the destroyed
 // flag at +0x34. setDestroyed picks its notification by whether the bridge at
@@ -2615,7 +2616,12 @@ void PathfindLayer::doDebugIcons(void) {
 // the bridge notification is not declared by the reference header.
 struct BFMEPathfindLayerFields
 {
-	void bfmeNotifyBridge();				///< retail 0x0003b250
+	__forceinline void bfmeNotifyBridge(  )
+	{
+		union { void (*symbol)(); void (BFMEPathfindLayerFields::*member)(  ); } call;
+		call.symbol = &__identifier( "?classifyCells@PathfindLayer@@QAEXXZ" );
+		(this->*call.member)(  );
+	}				///< retail 0x0003b250
 
 	char m_unreconstructed_00[0x28];
 	PathfindLayerEnum m_layer;				///< retail this+0x28

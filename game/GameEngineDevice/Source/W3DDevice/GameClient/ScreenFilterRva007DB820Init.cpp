@@ -31,8 +31,9 @@ struct Device {
 	DeviceVtable *v;
 };
 
-extern unsigned HighlightVertexSupport;
-extern unsigned HighlightPixelSupport;
+// 0x012F9D04 and 0x012F9D0C are W3DShaderManager's render target surfaces, tested here for non-null.
+extern "C" unsigned __identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
+extern "C" unsigned __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 
 int bfmeCheck986B();
 void bfmeCopyCuSnap(void *, void *);
@@ -140,7 +141,7 @@ int Rva007DB820::init()
 	shader[0] = 0;
 	Rva007DB820FadeCurrentFrame = 0;
 
-	if (!HighlightVertexSupport || !HighlightPixelSupport)
+	if (!__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A") || !__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A"))
 		return 0;
 
 	int chip = bfmeCheck986B();

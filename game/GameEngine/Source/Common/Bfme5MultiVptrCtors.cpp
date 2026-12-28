@@ -17,7 +17,7 @@ extern "C" void __identifier("??_EButterflyDrawModuleInfo@FXParticleSystem@@UAEP
 extern "C" void __identifier("?LoadPostProcess@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@ButterflyDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ebb00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2370@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E2670Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F0CC0Caller@@QAEXPAVRva005F0CC0Target@@@Z")() throw(...);
 extern "C" void __identifier("?render@Rva005F1370Owner@@UAEHIABVAABoxClass@@PAH@Z")() throw(...);
@@ -31,7 +31,7 @@ extern "C" void __identifier("??_EQuadDrawModuleInfo@FXParticleSystem@@UAEPAXI@Z
 extern "C" void __identifier("?LoadPostProcess@QuadDrawModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@QuadDrawModuleInfo@FXParticleSystem@@UAEPBDXZ")() throw(...);
 extern "C" void __identifier("?DoXfer@QuadDrawModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eba00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva005E2310@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E25F0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F54B0Caller@@QAEXPAVRva005F54B0Target@@@Z")() throw(...);
 extern "C" void __identifier("?Rva005F5570Draw@QuadDrawModule@FXParticleSystem@@UAEHAAVRenderInfoClass@@ABVAABoxClass@@PAH@Z")() throw(...);
@@ -77,7 +77,7 @@ public:
 class Gen_005F2D20 : public ParticleModule005F2CA0, public BfmeRB_005F2D20
 {
 public:
-	BFME_TABLE_SLOT( r0, BfmeR0, "??_GGen_dtor_005ebb00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( r0, BfmeR0, "??_GRva005E2370@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( r1, BfmeR0, "?Rva005E2670Noop@@YAXXZ" )
 	virtual void r2() = 0;
 	BFME_TABLE_SLOT( r3, BfmeR0, "?invoke@Rva005F0CC0Caller@@QAEXPAVRva005F0CC0Target@@@Z" )
@@ -95,7 +95,7 @@ public:
 class Gen_005F6530 : public ParticleModule005F2CA0, public BfmeRB_005F6530
 {
 public:
-	BFME_TABLE_SLOT( r0, BfmeR0, "??_GGen_dtor_005eba00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( r0, BfmeR0, "??_GRva005E2310@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( r1, BfmeR0, "?Rva005E25F0Noop@@YAXXZ" )
 	virtual void r2() = 0;
 	BFME_TABLE_SLOT( r3, BfmeR0, "?invoke@Rva005F54B0Caller@@QAEXPAVRva005F54B0Target@@@Z" )

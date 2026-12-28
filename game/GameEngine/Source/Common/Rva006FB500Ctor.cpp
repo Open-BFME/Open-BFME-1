@@ -2,7 +2,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_006fbd70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva006FBAD0MultiTailDtor@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?init@W3DGameClient@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
@@ -116,7 +116,7 @@ class Rva006FB500 : public Rva00020004
 	int *m_08;
 
 public:
-	BFME_TABLE_SLOT( client0, Rva00020004, "??_GGen_dtor_006fbd70@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( client0, Rva00020004, "??_GRva006FBAD0MultiTailDtor@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( client1, Rva00020004, "?init@W3DGameClient@@UAEXXZ" )
 	BFME_TABLE_SLOT( client2, Rva00020004, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
 	BFME_TABLE_SLOT( client3, Rva00020004, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )

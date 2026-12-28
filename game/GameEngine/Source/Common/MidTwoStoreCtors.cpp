@@ -29,7 +29,7 @@
 // polymorphic: vptr at offset 0 written first, then one member
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_003bc060@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GRva003BD6D0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva003BBC00Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva003BBC10Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z")() throw(...);
@@ -48,7 +48,7 @@ extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
 
 #define Rva003BD6D0_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva003BD6D0, "??_GGen_dtor_003bc060@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( handle, Rva003BD6D0, "??_GRva003BD6D0@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( handle1, Rva003BD6D0, "?Rva003BBC00Noop@@YAXXZ" ) \
 	BFME_TABLE_SLOT( handle2, Rva003BD6D0, "?name@Rva003BBC10Named@@QBEPBDXZ" ) \
 	BFME_TABLE_SLOT( handle3, Rva003BD6D0, "?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z" ) \
