@@ -26760,5 +26760,35 @@
   "after_sha256": "4304d92aead2495819d5cc1c14517f3afbb9569e03c7a2c9032b17d3e9c9a157",
   "evidence": "targets/game/reverse/identity_evidence/0049d0a0-controlbar-hidepurchasescience.md",
   "reason": "Retail's ControlBar::hidePurchaseScience is the five-byte forwarder at 0x0049D0A0, where ilt_oracle.py confirms the name. The free function it jumps to, 0x00598F30, contradicts both the method's name and ?hidePurchaseScience@@YAXXZ, and has no proven name."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "Squad",
+  "new_name": "Rva00369860Registry",
+  "before_sha256": "69169ae482d821b8d2c09107fe16c7cee682878e445a2ca15d483e783c635245",
+  "after_sha256": "b44da0c7c9b5f7ab1130bfcb5f156cad2ea23e076920296a1213d56e183b1fe9",
+  "evidence": "targets/game/reverse/identity_evidence/001523d0-objectid-vector.md",
+  "reason": "ilt_oracle.py contradicts the ObjectID vector and Squad names at 0x00033DAC, 0x0036B490, 0x0036B720 and 0x0036B770 and confirms them at 0x001523D0, 0x00152780 and 0x0018B9A0. The first group is the ModifierList store's vector and append method, whose class names are not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "addObjectID",
+  "new_name": "rva0036B770",
+  "before_sha256": "69169ae482d821b8d2c09107fe16c7cee682878e445a2ca15d483e783c635245",
+  "after_sha256": "b44da0c7c9b5f7ab1130bfcb5f156cad2ea23e076920296a1213d56e183b1fe9",
+  "evidence": "targets/game/reverse/identity_evidence/001523d0-objectid-vector.md",
+  "reason": "ilt_oracle.py contradicts the ObjectID vector and Squad names at 0x00033DAC, 0x0036B490, 0x0036B720 and 0x0036B770 and confirms them at 0x001523D0, 0x00152780 and 0x0018B9A0. The first group is the ModifierList store's vector and append method, whose class names are not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "_M_insert_overflow",
+  "new_name": "j_00033dac",
+  "before_sha256": "f63819e8a7eb3da605f1fe61dd256dce64b80f220520031181481a99f5c51e6f",
+  "after_sha256": "062bb3bba51a1eb9bc36c34fc3d5bb32ec324d50f7196c3576e2428a251bf989",
+  "evidence": "targets/game/reverse/identity_evidence/001523d0-objectid-vector.md",
+  "reason": "ilt_oracle.py contradicts the ObjectID vector and Squad names at 0x00033DAC, 0x0036B490, 0x0036B720 and 0x0036B770 and confirms them at 0x001523D0, 0x00152780 and 0x0018B9A0. The first group is the ModifierList store's vector and append method, whose class names are not proven."
  }
 ]

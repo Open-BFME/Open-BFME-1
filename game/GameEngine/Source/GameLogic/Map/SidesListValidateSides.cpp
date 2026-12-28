@@ -219,7 +219,7 @@ Bool SidesList::validateSides()
 		Dict *pdict = getSideInfo(i)->getDict();
 		AsciiString pname = pdict->getAsciiString(TheKey_playerName.key());
 		AsciiString tname("team");
-		tname.concat(pname);
+		((StringBase<char> &)tname).concat((const StringBase<char> &)pname);
 		// look up the player's default team; its index is only needed here.
 		{
 			Int index;

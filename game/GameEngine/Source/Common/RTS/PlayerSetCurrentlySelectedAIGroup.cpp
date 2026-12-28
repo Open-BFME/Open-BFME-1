@@ -70,7 +70,7 @@ public:
 	void apply(Rva0018B8B0Arg *arg, bool clearFirst);
 };
 
-class Rva0018B9A0Holder
+class Squad
 {
 public:
 	void addObjectID(ObjectID id);
@@ -133,7 +133,7 @@ void Player::addAIGroupToCurrentSelection(AIGroup *group)
 	ObjectID *base = ids.begin();
 	for (int i = 0; i < count; ++i)
 	{
-		((Rva0018B9A0Holder *)m_currentSelection)->addObjectID(base[i]);
+		((Squad *)m_currentSelection)->addObjectID(base[i]);
 	}
 }
 

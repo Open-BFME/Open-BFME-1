@@ -80,27 +80,13 @@ static __forceinline Object *findSquadObject(ObjectID id)
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
-// addObject //////////////////////////////////////////////////////////////////////////////////////
-// ?addObject@Squad@@QAEXPAVObject@@@Z present-unmatched
-void Squad::addObject(Object *objectToAdd)
-{
-	if (objectToAdd) {
-		m_objectIDs.push_back(objectToAdd->getID());
-	}
-}
-
-// addObjectID ////////////////////////////////////////////////////////////////////////////////////
-void Squad::addObjectID(ObjectID objectID) {
-	m_objectIDs.push_back(objectID);
-}
+// addObject (0x0018B950) and addObjectID (0x0018B9A0) are in
+// Rva0018B9A0AddObjectID.cpp: BFME's ID vector is at Squad+0x04 and this unit's
+// Zero Hour header has it at +0x08.
 
 // removeObject ///////////////////////////////////////////////////////////////////////////////////
-// RE-HOMED. The row for 0x0018B620 is now ?dup_0018b620@@YAXXZ -- the existing
-// convention for a real body whose identity is unknown -- because that body
-// reads a container at this+0x04 and the two symbolic rows above prove retail's
-// Squad keeps m_objectIDs at +0x08. The BFMESquad view below is what made it
-// byte-verify under the wrong name; it is kept because those bytes are real and
-// this file is where they are emitted, not because the name was right.
+// Retail 0x0018B620; ilt_oracle.py confirms the name. The view gives the BFME
+// offset of the ID vector.
 void Squad::removeObject(Object *objectToRemove)
 {
 	if (objectToRemove) {
@@ -173,27 +159,8 @@ Int Squad::getSizeOfGroup(void) const
 	return m_objectIDs.size();
 }
 
-// isOnSquad //////////////////////////////////////////////////////////////////////////////////////
-// RESOLVED, and not in this body's favour. Retail's 0x0018B520 reads the
-// membership pair from this+0x04 and this+0x08; compiled here it reads +0x08 and
-// +0x0C, because Squad derives from both MemoryPoolObject and Snapshot.
-//
-// The liveness test settles it: does retail use OUR offset anywhere? It does, in
-// two rows of this file that name the member SYMBOLICALLY and carry no view --
-//   getSizeOfGroup 0x000ED420  mov eax,[ecx+0x0C]; sub eax,[ecx+0x08]; sar eax,2
-//   addObjectID    0x0036B770  mov eax,[ecx+0x0C]; mov edx,[ecx+0x10]; add ecx,8
-// which is start +0x08, finish +0x0C, end_of_storage +0x10 -- exactly this tree's
-// layout, byte-verified from `m_objectIDs.size()` and `m_objectIDs.push_back()`.
-// A symbolic matched row is evidence about the header. A view-based one is not:
-// its offsets are chosen to fit, so it can only ever prove the SHAPE of a body.
-//
-// So retail's Squad has the vector where we put it, and the +0x04 claims are the
-// error. That indicts removeObject below as well -- it is matched only through
-// its inline BFMESquad view making the same +0x04 claim, and 0x0018B620 sits one
-// body after 0x0018B520. Two adjacent bodies reading a container at +0x04 are
-// siblings of each other, not of Squad. Both logged mis-anchored?; neither is
-// re-homed, because a 38- and a 62-byte body are not ILT thunks and the
-// ?j_XXXXXXXX convention does not fit them.
+// Retail's body is 0x0018B520 (Squad_isOnSquad.cpp), which reads the ID vector at
+// Squad+0x04; see identity_evidence/001523d0-objectid-vector.md.
 // ?isOnSquad_LocalView@Squad@@QBE_NPBVObject@@@Z present-unmatched
 Bool Squad::isOnSquad(const Object *objToTest) const
 {

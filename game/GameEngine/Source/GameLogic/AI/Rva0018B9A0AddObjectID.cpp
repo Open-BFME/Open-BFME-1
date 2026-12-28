@@ -1,10 +1,10 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // Retail 0x0018B9A0 / 0x0018B950: vector<ObjectID> at +0x04.  addObjectID is
 // the inlined push_back; addObject extracts Object::m_id at +0x74 and then
-// does the same push.  Siblings of the +0x04 container at 0x0018B520 and
-// 0x0018B620, not of Squad (whose matched rows keep the vector at +0x08).
+// does the same push.  ilt_oracle.py confirms both as Squad's methods, like
+// their siblings 0x0018B520 (isOnSquad) and 0x0018B620 (removeObject).
 
 #include <vector>
 
@@ -23,7 +23,7 @@ public:
 	ObjectID m_id;
 };
 
-class Rva0018B9A0Holder
+class Squad
 {
 public:
 	void addObjectID( ObjectID id );
@@ -34,12 +34,12 @@ private:
 	_STL::vector<ObjectID> m_ids;
 };
 
-void Rva0018B9A0Holder::addObjectID( ObjectID id )
+void Squad::addObjectID( ObjectID id )
 {
 	m_ids.push_back( id );
 }
 
-void Rva0018B9A0Holder::addObject( Object *objectToAdd )
+void Squad::addObject( Object *objectToAdd )
 {
 	if ( objectToAdd )
 		m_ids.push_back( objectToAdd->getID() );

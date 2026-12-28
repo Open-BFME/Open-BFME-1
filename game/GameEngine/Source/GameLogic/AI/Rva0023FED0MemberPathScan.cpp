@@ -104,23 +104,23 @@ public:
 typedef _STL::vector<ObjectID> ObjectIDVector;
 typedef _STL::list<Object *> MemberList;
 
-// Retail's calls that are not expanded in place go to the push_back body at
-// 0x00152780, which is matched under this element type.
-struct Gen_t_00152780_p4pod
-{
-	int a[1];
-};
+// Retail expands push_back in place for the third list and calls 0x00152780 for
+// the other two.
+extern "C" void __identifier("?push_back@?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z")() throw(...);
 
-namespace _STL
+struct ObjectIDAppender
 {
-template<> void vector<Gen_t_00152780_p4pod>::push_back(
-	const Gen_t_00152780_p4pod &);
-}
+	void append(const ObjectID &id)
+	{
+		union { void (*symbol)(); void (ObjectIDAppender::*member)(const ObjectID &); } call;
+		call.symbol = &__identifier("?push_back@?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z");
+		(this->*call.member)(id);
+	}
+};
 
 static void append(ObjectIDVector *ids, const ObjectID &id)
 {
-	((_STL::vector<Gen_t_00152780_p4pod> *)ids)->push_back(
-		(const Gen_t_00152780_p4pod &)id);
+	((ObjectIDAppender *)ids)->append(id);
 }
 
 class Rva0023FED0MemberScanBase

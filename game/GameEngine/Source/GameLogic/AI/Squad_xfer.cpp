@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Source/Common/System
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System
 // stlport
 // Squad::xfer, retail 0x0018BF80 (274 bytes): slot 3 (BFME's Snapshot xfer
 // slot) of Squad's vftable 0x01083E78, the only table holding it. Zero Hour

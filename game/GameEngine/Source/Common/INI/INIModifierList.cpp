@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /GX /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
 // The INI `ModifierList` block parser -- what a Leadership/attribute-bonus mod
@@ -59,21 +59,20 @@ public:
 	char m_unreconstructed18[ 0x78 ];
 };
 
-class Rva00369860StatePointer
-{
-public:
-	Rva00369860StatePointer( Rva00369860State *state ) : m_state( state ) {}
-
-private:
-	Rva00369860State *m_state;
-};
-
 class Rva00369860Registry
 {
 public:
+	void rva0036B770( Rva00369860State *state );
+
 	char m_unreconstructed00[ 8 ];
-	std::vector<Rva00369860StatePointer> m_states;
+	std::vector<Rva00369860State *> m_states;
 };
+
+// Retail 0x0036B770: append a definition.
+void Rva00369860Registry::rva0036B770( Rva00369860State *state )
+{
+	m_states.push_back( state );
+}
 
 // Retail 0x012f07e4: use the existing data owner; retain the local pointee view.
 extern class AttributeModifierDefinitionStore *TheAttributeModifierDefinitionStore;
@@ -94,5 +93,5 @@ void parseModifierListDefinition( INI *ini )
 	}
 
 	ini->initFromINI( state, fields );
-	reinterpret_cast<Rva00369860Registry *>(TheAttributeModifierDefinitionStore)->m_states.push_back( state );
+	reinterpret_cast<Rva00369860Registry *>(TheAttributeModifierDefinitionStore)->rva0036B770( state );
 }

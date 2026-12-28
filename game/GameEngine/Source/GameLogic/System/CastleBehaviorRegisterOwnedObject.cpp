@@ -42,12 +42,12 @@ class NameKeyGenerator { public: NameKeyType nameToKey(const char*); };
 extern NameKeyGenerator* TheNameKeyGenerator;
 class GameLogic { public: void destroyObject(Object*); };
 extern GameLogic* TheGameLogic;
-extern "C" void __identifier("?push_back@?$vector@UGen_t_00152780_p4pod@@V?$allocator@UGen_t_00152780_p4pod@@@_STL@@@_STL@@QAEXABUGen_t_00152780_p4pod@@@Z")() throw(...);
+extern "C" void __identifier("?push_back@?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z")() throw(...);
 extern "C" void __identifier("?handle@Gen002BA240@@QAEXI@Z")() throw(...);
 extern "C" void __identifier("?accepts@Rva2225E0Filter@@QAE_NPAVObject@@PAVPlayer@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeCallFEA@BfmeGlobFEA@@QAEXPAXH@Z")() throw(...);
 struct ObjectIDs00373220 {
- void append(const int& id) { union { void* p; void (ObjectIDs00373220::*f)(const int&); } u; u.p=(void*)__identifier("?push_back@?$vector@UGen_t_00152780_p4pod@@V?$allocator@UGen_t_00152780_p4pod@@@_STL@@@_STL@@QAEXABUGen_t_00152780_p4pod@@@Z"); (this->*u.f)(id); }
+ void append(const int& id) { union { void* p; void (ObjectIDs00373220::*f)(const int&); } u; u.p=(void*)__identifier("?push_back@?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z"); (this->*u.f)(id); }
 };
 struct Filter00373220 {
  bool accepts(Object* object,Player* player) { union { void* p; bool (Filter00373220::*f)(Object*,Player*); } u; u.p=(void*)__identifier("?accepts@Rva2225E0Filter@@QAE_NPAVObject@@PAVPlayer@@@Z"); return (this->*u.f)(object,player); }

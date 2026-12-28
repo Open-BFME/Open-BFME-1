@@ -323,7 +323,7 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
         AsciiString commandName;
         commandName = msg->getCommandAsAsciiString();
         if (msg->getType() < 1000 || msg->getType() > 1999)
-            commandName.concat(" (NON-LOGIC-MESSAGE!!!)");
+            ((StringBase<char>*)&commandName)->concat(" (NON-LOGIC-MESSAGE!!!)");
         else if (msg->getType() == 1000)
             commandName = " (CRC message!)";
     }
