@@ -21,6 +21,23 @@ namespace D3DXShader
 	class CInstruction;
 	class CNodeVariable;
 
+	class CTransform
+	{
+	public:
+		virtual ~CTransform() {}
+		virtual long Apply();
+	};
+
+	class Rva00A6C484Transform : public CTransform
+	{
+	public:
+		virtual ~Rva00A6C484Transform();
+	};
+
+	Rva00A6C484Transform::~Rva00A6C484Transform()
+	{
+	}
+
 	class CProgram
 	{
 	public:
