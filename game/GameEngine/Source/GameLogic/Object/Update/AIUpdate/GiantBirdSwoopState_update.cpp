@@ -160,7 +160,8 @@ public:
 	void run(void *arg1, void *arg2, void *arg3, unsigned char arg4);
 };
 extern int g_012F02D4;
-extern int g_Rva012F02DC;
+// Retail 0x012F02DC (.data, zero-filled).
+int g_Rva012F02DC = 0;
 Int GetGameLogicRandomValue(Int lo, Int hi, char *file, Int line);
 
 extern void j_0001f253();

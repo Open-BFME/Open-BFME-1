@@ -66,9 +66,10 @@ public:
 	}
 };
 
-class BfmeShaderLoader16 {
+// Matched at 0x00718B70 in BfmeShaderLoader.cpp.
+class Rva00718B70ShaderLoader {
 public:
-	static int LoadAndCreateD3DShader(const char *, unsigned *);
+	static long LoadAndCreateD3DShader(const char *, unsigned long *);
 };
 
 struct GridGlobals {
@@ -112,7 +113,8 @@ struct Rva007DB820Snap {
 
 // Retail 0x0130733C. Same static Rva007DB820::set already names Rva007DB820FadeCurrentFrame.
 extern int Rva007DB820FadeCurrentFrame;
-extern void *RingFilterSlot;
+// Retail 0x012F9CE8 (.data, zero-filled): active ring-filter singleton slot.
+void *RingFilterSlot = 0;
 class Rva007DB820;
 extern Rva007DB820 RingFilterObject;
 
@@ -176,9 +178,9 @@ int Rva007DB820::init()
 		return 0;
 	}
 
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring.nvp", &shader[0]);
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring1.nvp", &shader[1]);
-	BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\ring2.nvp", &shader[2]);
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring.nvp", reinterpret_cast<unsigned long *>(&shader[0]));
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring1.nvp", reinterpret_cast<unsigned long *>(&shader[1]));
+	Rva00718B70ShaderLoader::LoadAndCreateD3DShader("shaders\\ring2.nvp", reinterpret_cast<unsigned long *>(&shader[2]));
 
 	RingFilterSlot = &RingFilterObject;
 

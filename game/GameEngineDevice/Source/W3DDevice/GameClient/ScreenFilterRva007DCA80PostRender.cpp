@@ -127,8 +127,10 @@ extern "C" GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 #define TheWritableGlobalData __identifier("?TheWritableGlobalData@@3PAVGlobalData@@A")
 
 extern Real BfmeCameraGlobal12BB214;
-extern Real g_Va013073B8;	// phase of the glow pulse, 0 to 13
-extern bool g_Va012BC2C3;	// additive blending instead of alpha blending
+// Retail 0x013073B8 (.data, zero-filled): phase of the glow pulse, 0 to 13.
+Real g_Va013073B8 = 0.0f;
+// Retail 0x012BC2C3 (.data, byte 0x01): additive blending instead of alpha blending.
+bool g_Va012BC2C3 = true;
 
 enum
 {

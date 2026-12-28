@@ -157,7 +157,8 @@ struct Rva012F8048State
 };
 Rva012F8048State *Rva012F8048StateInstance;
 
-extern unsigned char g_bfmeRva00EF9C32;		// retail 0x012F9C32
+// Retail 0x012F9C32 (.data, zero-filled).
+unsigned char g_bfmeRva00EF9C32 = 0;
 
 extern bool HighlightRendering;
 

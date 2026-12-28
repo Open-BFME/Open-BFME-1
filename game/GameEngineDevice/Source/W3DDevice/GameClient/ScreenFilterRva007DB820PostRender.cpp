@@ -103,7 +103,8 @@ typedef PositionRva007D9AA0 V4;
 static __forceinline GridGlobals *filterSettings() { return GridScaleRva007D95B0(); }
 static __forceinline V4 colorConstant(GridValueRva007D9AA0 c) { return V4(c.X,c.Y,c.Z,1.0f); }
 static __forceinline void setConstant(Device *d,int r,const void *p,int n) { d->v->SetPixelShaderConstantF(d,r,(const float *)p,n); }
-extern bool g_Va012BC294; // nonzero: draw the grid, zero: draw the plain quad
+// Retail 0x012BC294 (.data, byte 0x01): nonzero draws the grid, zero draws the plain quad.
+bool g_Va012BC294 = true;
 
 bool Rva007DB820::postRender(FilterModes mode,Coord2D &scrollDelta,bool &doExtraRender,Coord2D *displaySize)
 {
