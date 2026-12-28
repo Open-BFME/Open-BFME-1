@@ -530,7 +530,7 @@ extern GameLogic *TheGameLogic;
 // 0x00030AA3 (team death notification, Team in ECX and the dying Object on the
 // stack) and 0x000376CD (drawable broadcast) carry only dump names.
 extern void j_00030aa3();
-extern void d_000376cd();
+extern void j_000376cd();
 class Rva000EE7F0Team {};
 class Rva004141C0 {};
 
@@ -629,7 +629,7 @@ static __forceinline void notifyTeamOfObjectDeath(Team *team, Object *obj)
 static __forceinline void drawableBroadcast(Drawable *draw)
 {
 	typedef void (Rva004141C0::*Fn)();
-	union { void (*fn)(); Fn call; } u = { d_000376cd };
+	union { void (*fn)(); Fn call; } u = { j_000376cd };
 	(((Rva004141C0 *)draw)->*u.call)();
 }
 

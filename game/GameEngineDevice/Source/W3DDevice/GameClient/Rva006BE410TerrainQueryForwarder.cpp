@@ -12,7 +12,7 @@ class BfmeA1087
 {
 };
 
-extern void d_0002f6fd(void);
+extern void j_0002f6fd(void);
 
 class Rva006BE410TerrainQueryForwarder
 {
@@ -28,6 +28,6 @@ Bool Rva006BE410TerrainQueryForwarder::query( float first, float second )
 		void (*function)(void);
 		MemberThunk member;
 	} thunk;
-	thunk.function = d_0002f6fd;
+	thunk.function = j_0002f6fd;
 	return ((BfmeA1087 *)TheTerrainRenderObject->*thunk.member)( first, second );
 }
