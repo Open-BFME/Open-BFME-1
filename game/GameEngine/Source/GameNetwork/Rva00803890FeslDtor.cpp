@@ -37,6 +37,22 @@ public:
 
 __declspec(noinline) Rva00803890Base::~Rva00803890Base() {}
 
+// Retail 0x007FA660 (9B, 16-aligned between 0x007FA650 and 0x007FA670):
+// abstract base constructor seating vtable VA 0x0112BBD0 (slot 0 = 0x007FA8E0
+// deleting dtor, slots 1..5 = __purecall).
+extern void *g_Va0112BBD0[];
+
+class __declspec(novtable) Rva007FA660Base
+{
+public:
+	Rva007FA660Base();
+};
+
+Rva007FA660Base::Rva007FA660Base()
+{
+	*(void **)this = g_Va0112BBD0;
+}
+
 class Rva00803890Owner : public Rva00803890Base
 {
 public:
