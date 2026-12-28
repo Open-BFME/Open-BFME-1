@@ -11,7 +11,9 @@ struct BfmeRecVFA
 	int m_bfme0c;
 };
 
-int bfmeSendVFA(void *h, int a, int b, int c, int d);
+// Matched at 0x00807370 in game/Libraries/Source/DirtySock/Y2Rva00806580Module.cpp.
+extern "C" int __cdecl __identifier("?Rva00807370@@YAHPAURva00806580Record@@HHPADH@Z")(void *h, int a, int b, int c, int d);
+#define bfmeSendVFA __identifier("?Rva00807370@@YAHPAURva00806580Record@@HHPADH@Z")
 
 class BfmeThingVFA
 {
@@ -30,11 +32,14 @@ int BfmeThingVFA::bfmeGoVFA(BfmeRecVFA *r)
 	return bfmeSendVFA(m_bfmeHandle, r->m_bfme00, r->m_bfme04, r->m_bfme08, r->m_bfme0c);
 }
 
-class BfmeChunkVFC
+// Matched at 0x009E15C0 in game/Libraries/Source/WWVegas/WWLib/chunkio.cpp.
+class ChunkLoadClass
 {
 public:
-	unsigned bfmeReadVFC(void *p, unsigned n);
+	unsigned long Read(void *p, unsigned long n);
 };
+
+class BfmeChunkVFC;
 
 class BfmeThingVFC
 {
@@ -48,7 +53,7 @@ char BfmeThingVFC::bfmeGoVFC(BfmeChunkVFC *cload)
 {
 	memset(m_bfmeBuf, 0, 0x14);
 	char r = 0;
-	if (cload->bfmeReadVFC(m_bfmeBuf, 0x14) == 0x14)
+	if (reinterpret_cast<ChunkLoadClass *>(cload)->Read(m_bfmeBuf, 0x14) == 0x14)
 		r = 1;
 	return r;
 }

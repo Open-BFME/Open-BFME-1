@@ -20,8 +20,14 @@
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *dest, const void *src, unsigned int count);
 
 extern "C" void __identifier("??2@YAPAXI@Z")() throw(...);
+extern "C" void __cdecl __identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")(void *p, unsigned int bytes);
 namespace _STL
 {
+
+static __forceinline void __cdecl callNodeDeallocate(void *p, unsigned int bytes)
+{
+	__identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")(p, bytes);
+}
 
 static __forceinline void *__cdecl vectorLargeAllocate(unsigned int bytes)
 {
@@ -80,7 +86,7 @@ public:
 			if (bytes > 128)
 				vectorLargeDeallocate(p);
 			else
-				__node_alloc<true, 0>::deallocate(p, bytes);
+				callNodeDeallocate(p, bytes);
 		}
 	}
 };

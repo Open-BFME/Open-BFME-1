@@ -7,6 +7,9 @@ class TextureClass;
 class SurfaceClass;
 struct IDirect3DSurface8;
 
+// Matched at 0x0090DDC0 in game/Libraries/Source/WWVegas/WW3D2/W3DRadarGetSurfaceLevel.cpp.
+extern "C" void __identifier("?getSurfaceLevel@W3DRadarResetTexture@@QAE?AVW3DRadarResetSurface@@I@Z")() throw(...);
+
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -15,7 +18,6 @@ class RefCountPtr
 {
 public:
 	void Apply(unsigned int stage);
-	SurfaceClass Rva0090DDC0_Get_Surface_Level(unsigned int level) const;
 	unsigned int Get_Texture_Memory_Usage() const;
 
 private:
@@ -180,7 +182,10 @@ unsigned int RefCountPtr<TextureClass>::Get_Texture_Memory_Usage() const
 		return 0;
 	}
 
-	unsigned int size = Rva0090DDC0_Get_Surface_Level(0).Rva008FCA30_Surface_Byte_Size();
+	typedef SurfaceClass (RefCountPtr<TextureClass>::*GetSurfaceLevelFn)(unsigned int) const;
+	union { void (*raw)(); GetSurfaceLevelFn member; } call;
+	call.raw = &__identifier("?getSurfaceLevel@W3DRadarResetTexture@@QAE?AVW3DRadarResetSurface@@I@Z");
+	unsigned int size = (this->*call.member)(0).Rva008FCA30_Surface_Byte_Size();
 	if (texture->m_mipLevelCount != 1)
 		size = static_cast<unsigned int>(static_cast<float>(size) * 1.3f);
 	return size;

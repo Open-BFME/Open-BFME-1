@@ -6,10 +6,13 @@ public:
 	int toInteger() const;
 };
 
-class BfmeA1243
+struct Rva8CB8C0BoundsBlock;
+
+// Matched at 0x008B65E0 in game/Libraries/Source/Apt/Rva008B65E0SetDates.cpp.
+class Rva8CB8C0Bounds
 {
 public:
-	void bfmeApply1243(void *a, void *b, void *c);
+	void apply(Rva8CB8C0BoundsBlock *first, Rva8CB8C0BoundsBlock *second, int offset);
 };
 
 class Rva008B7040Object
@@ -34,7 +37,12 @@ struct Rva008AE770Stack { int field00; };
 extern Rva008AE770Stack Rva008AE770TheStack;
 extern AptValue *g_bfmeFallbackDB;
 
-extern "C" void *bfmeMake1243(int n);
+// Matched at 0x008A11E0 in game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp.
+class AptInteger
+{
+public:
+	static AptInteger *Create(int n);
+};
 
 void *rva008B7040Build(Rva008B7040Object *a, int n)
 {
@@ -47,8 +55,8 @@ void *rva008B7040Build(Rva008B7040Object *a, int n)
 	if (n > 2)
 		a->m_value50 = g_bfmeArr1243[Rva008AE770TheStack.field00 - 3]->toInteger();
 
-	((BfmeA1243 *)a)->bfmeApply1243(
-		&a->m_value40, &a->m_value20,
-		reinterpret_cast<void *>(-a->m_value60));
-	return bfmeMake1243(0);
+	((Rva8CB8C0Bounds *)a)->apply(
+		(Rva8CB8C0BoundsBlock *)&a->m_value40, (Rva8CB8C0BoundsBlock *)&a->m_value20,
+		-a->m_value60);
+	return AptInteger::Create(0);
 }

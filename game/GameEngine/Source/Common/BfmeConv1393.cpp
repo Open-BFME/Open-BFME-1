@@ -115,7 +115,9 @@ int BfmeThingVJR::bfmeGoVJR(int force)
 	return 0;
 }
 
-void __cdecl bfmeDelArrVJS(void *p);
+// Matched at 0x00881EF0 in game/Libraries/Source/WWVegas/WWLib/mem_ops.cpp (operator delete[]).
+extern "C" void __cdecl __identifier("??_V@YAXPAX@Z")(void *p);
+#define bfmeDelArrVJS __identifier("??_V@YAXPAX@Z")
 
 extern "C" int __identifier("??_7AABTreeClass@@6B@")[];
 #define g_bfmeVftAVJS __identifier("??_7AABTreeClass@@6B@")
