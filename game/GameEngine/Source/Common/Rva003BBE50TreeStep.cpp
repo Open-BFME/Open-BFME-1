@@ -25,7 +25,7 @@ public:
 };
 class Rva003BBE50Tree : public Rva00064880Tree {};
 typedef bool (Rva003BBE50Tree::*Rva003BBE50TreeLookup)(unsigned int, Rva003BBE50Value *);
-extern void j_00026887();
+extern "C" void __identifier("?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z")() throw(...);
 class Keyboard { public: bool isShift(); };
 extern Keyboard *TheKeyboard;
 class GlobalData { public: unsigned char m_pad[0x90]; unsigned char m_flag90; };
@@ -67,7 +67,7 @@ unsigned char Rva003BBE50Owner::step(unsigned char enabled)
             m_count += 9;
         Rva003BBE50Value value = {0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0};
         union { void (*raw)(); Rva003BBE50TreeLookup member; } treeCall;
-        treeCall.raw = j_00026887;
+        treeCall.raw = __identifier("?rva00064BF0@Rva00064BF0Tree@@QAE_NIPAVRva000643C0Value@@@Z");
         (m_tree.*treeCall.member)(m_count, &value);
         Rva000643F0Triple output;
         union { void (*raw)(); Rva003BBE50Invoke member; } stateCall;

@@ -72,25 +72,25 @@ public:
 	std::vector<ObjectTypes *> m_allObjectTypeLists;
 };
 
-extern void j_000014c4();
+extern "C" void __identifier("?removeObjectType@ObjectTypes@@QAEXABVAsciiString@@@Z")() throw(...);
 
 static __forceinline void bfmeRemoveObjectType(ObjectTypes *types,
 	const AsciiString &objectType)
 {
 	typedef void (ObjectTypes::*Function)(const AsciiString &);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_000014c4;
+	fn.raw = __identifier("?removeObjectType@ObjectTypes@@QAEXABVAsciiString@@@Z");
 	(types->*fn.member)(objectType);
 }
 
-extern void j_000143ad();
+extern "C" void __identifier("?removeObjectTypes@ScriptEngine@@IAEXPAVObjectTypes@@@Z")() throw(...);
 
 static __forceinline void bfmeRemoveObjectTypes(ScriptEngine *engine,
 	ObjectTypes *types)
 {
 	typedef void (ScriptEngine::*Function)(ObjectTypes *);
 	union { void (*raw)(void); Function member; } fn;
-	fn.raw = j_000143ad;
+	fn.raw = __identifier("?removeObjectTypes@ScriptEngine@@IAEXPAVObjectTypes@@@Z");
 	(engine->*fn.member)(types);
 }
 

@@ -136,8 +136,8 @@ public:
 		PathfindLayerEnum layer, Bool clip) const;
 };
 
-extern void j_00029f3c(void);
-extern void j_000280fb(void);
+extern "C" void __identifier("?getLayerHeight@Pathfinder@@QAEMW4PathfindLayerEnum@@PBUCoord3D@@PAU3@@Z")() throw(...);
+extern "C" void __identifier("?bfmeValue@Gen_003D5BF0@@QBEMH@Z")() throw(...);
 
 Real W3DTerrainLogic::getLayerHeight(Real x, Real y,
 	PathfindLayerEnum layer, Coord3D *normal, Bool clip) const
@@ -168,7 +168,7 @@ Real W3DTerrainLogic::getLayerHeight(Real x, Real y,
 				void (*function)(void);
 				LayerHeightThunk member;
 			} layerHeightThunk;
-			layerHeightThunk.function = j_00029f3c;
+			layerHeightThunk.function = __identifier("?getLayerHeight@Pathfinder@@QAEMW4PathfindLayerEnum@@PBUCoord3D@@PAU3@@Z");
 			return (pathfinder->*layerHeightThunk.member)(layer, &loc, normal);
 		}
 
@@ -190,7 +190,7 @@ Real W3DTerrainLogic::getLayerHeight(Real x, Real y,
 				void (*function)(void);
 				ValueThunk member;
 			} thunk;
-			thunk.function = j_000280fb;
+			thunk.function = __identifier("?bfmeValue@Gen_003D5BF0@@QBEMH@Z");
 			return (valueTable->*thunk.member)((int)layer);
 		}
 	}

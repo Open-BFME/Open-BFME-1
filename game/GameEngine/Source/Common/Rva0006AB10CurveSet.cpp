@@ -45,7 +45,7 @@ public:
 	unsigned char m_reserved[2];
 };
 
-extern void j_00030053();
+extern "C" void __identifier("?insertUnique@Rva0006AA90Vector@@QAE?AURva0006AA90InsertResult@@ABURva0006AA90Element@@@Z")() throw(...);
 
 class Rva0006AB10Curve
 {
@@ -74,7 +74,7 @@ void Rva0006AB10Curve::set(float time, float value, int inTangent,
 	Rva0006AB10SetLocals locals(time, value, inTangent, outTangent);
 	typedef Rva0006AA90InsertResult *(Rva0006AA90Vector::*Insert)(
 		volatile Rva0006AA90InsertResult *, const Rva0006AA90Element &);
-	union { void (*fn)(); Insert call; } insert = { j_00030053 };
+	union { void (*fn)(); Insert call; } insert = { __identifier("?insertUnique@Rva0006AA90Vector@@QAE?AURva0006AA90InsertResult@@ABURva0006AA90Element@@@Z") };
 	Rva0006AA90InsertResult *inserted = (m_points.*insert.call)(
 		&locals.m_result, locals.m_point);
 	inserted->m_second;

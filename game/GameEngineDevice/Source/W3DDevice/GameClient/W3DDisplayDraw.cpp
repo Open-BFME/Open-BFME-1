@@ -18,7 +18,7 @@ class W3DView { public: bool updateCameraMovements(); };
 class BfmeQ1087 { public: void bfmeGo1087A(); };
 class DebugDisplayInterface;
 typedef void DebugDisplayCallback006F3FC0(DebugDisplayInterface *,void *,FILE *);
-void j_0002f9f0(); void j_0003413f(); void j_0000d779();
+extern "C" void __identifier("?Rva006E8DC0@@YAXXZ")() throw(...); void j_0003413f(); void j_0000d779();
 struct StrideValue006F3FC0
 {
     unsigned value;
@@ -271,7 +271,7 @@ void W3DDisplay::draw()
     updateAverageFPS();
     reinterpret_cast<BfmeQ1087 *>(this)->bfmeGo1087A();
     // compute debug statistics for display later
-    if (callback2c==reinterpret_cast<DebugDisplayCallback006F3FC0 *>(j_0002f9f0)) gatherDebugStats();
+    if (callback2c==reinterpret_cast<DebugDisplayCallback006F3FC0 *>(__identifier("?Rva006E8DC0@@YAXXZ"))) gatherDebugStats();
     else if (callback2c==reinterpret_cast<DebugDisplayCallback006F3FC0 *>(j_0003413f)) rva006F2CC0();
     else if (callback2c==reinterpret_cast<DebugDisplayCallback006F3FC0 *>(j_0000d779)) rva006EE800();
     bool frozen = !Rva012F1464->fieldc4;

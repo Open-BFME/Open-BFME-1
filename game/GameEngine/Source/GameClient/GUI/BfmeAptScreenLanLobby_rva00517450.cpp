@@ -44,7 +44,7 @@ extern LANAPI *TheLAN;
 
 class GameEngine;
 extern GameEngine *TheGameEngine;
-extern void j_00010f8c();
+extern "C" void __identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 class BfmeX1070;
@@ -94,7 +94,7 @@ void Rva00517450LanLobby::rva00517450()
 	subStop->stop();
 	if ( TheLAN )
 		TheLAN->slot13();
-	((void (__fastcall *)( GameEngine * ))j_00010f8c)( TheGameEngine );
+	((void (__fastcall *)( GameEngine * ))__identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ"))( TheGameEngine );
 	self->m_state = 0;
 	BfmeX1070 *owner = self->m_actionOwner;
 	// Retail calls ILT 0x00015235 (-> 0x004675F0); member-pointer call keeps ECX.

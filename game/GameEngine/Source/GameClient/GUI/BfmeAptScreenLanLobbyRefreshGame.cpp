@@ -135,7 +135,7 @@ public:
  virtual GameInfo *GetMyGame();
 };
 extern LANAPI *TheLAN;
-extern void j_0003029c();
+extern "C" void __identifier("?rva00529BE0@SkirmishScreenState@@QAE_NXZ")() throw(...);
 class __single_inheritance SkirmishScreenState
 {
 public:
@@ -143,7 +143,7 @@ public:
  bool ready()
  {
   typedef bool(SkirmishScreenState::*Method)();union Bits {Method member;void(*code)();} b;
-  b.code=j_0003029c;return (this->*b.member)();
+  b.code=__identifier("?rva00529BE0@SkirmishScreenState@@QAE_NXZ");return (this->*b.member)();
  }
  char m_extent[0x134];
 };
@@ -168,7 +168,7 @@ public:
 // The existing tree finder at773E0 returns a node or the cache sentinel.
 // Node+3C/+40 correspond to the stored metadata size/CRC fields.
 struct MapNode {char m_header[0x3C];unsigned int m_size,m_crc;};
-extern void j_000263d7();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 class __single_inheritance MapCache
 {
 public:
@@ -176,7 +176,7 @@ public:
  MapNode *find(const AsciiString &name)
  {
   typedef MapNode *(MapCache::*Method)(const AsciiString &);union Bits{Method member;void(*code)();}b;
-  b.code=j_000263d7;return (this->*b.member)(name);
+  b.code=__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z");return (this->*b.member)(name);
  }
  MapNode *m_head;
 };

@@ -39,9 +39,9 @@ class Open2Counted;
 class Rva00710FF0 { public: void store(Open2Counted *,int); };
 class Rva00712F60 { char data[0x8a0]; public: Rva00712F60(); };
 extern Rva006F6330 *TheRva006F6330;
-extern void j_0002f9f0();
-extern void j_00048658();
-extern void j_0003413f();
+extern "C" void __identifier("?Rva006E8DC0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva005D4500Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva006E8DD0Noop@@YAXXZ")() throw(...);
 // Retail's global at 0x012ED5C8 is EA's GlobalData *TheWritableGlobalData, defined
 // once in Common/GlobalData.cpp. Only its address is used here (every field goes
 // through the witnessed-offset rvaF helper), so the real class is not redeclared.
@@ -81,7 +81,7 @@ public: Render2DClass(); void Set_Coordinate_Range(const RectClass &);
 // Retail reaches GameLODManager::findStaticLODLevel (0x0007E0F0, matched) only
 // through the 5-byte ILT 0x0002DE02 (?j_0002de02@@YAXXZ, matched), so the call
 // goes to the thunk rather than to a second, undefined spelling of the body.
-extern void j_0002de02();
+extern "C" void __identifier("?findStaticLODLevel@GameLODManager@@QAE?AW4StaticGameLODLevel@@XZ")() throw(...);
 extern "C" void __identifier( "?bfmeGoBKA@BfmeThingBKA@@QAEXPAX@Z" )() throw( ... );
 class GameLODManager {
 public: bool setStaticLODLevel(StaticGameLODLevel); __forceinline void rva0007C350( int a0 )
@@ -197,7 +197,7 @@ void W3DDisplay::init(void)
         if (rvaF<int>(TheGameLODManager,0x16c0)==-1) {
             typedef int (GameLODManager::*LoadCall)();
             union { void (*raw)(); LoadCall member; } load;
-            load.raw = &j_0002de02;
+            load.raw = &__identifier("?findStaticLODLevel@GameLODManager@@QAE?AW4StaticGameLODLevel@@XZ");
             TheGameLODManager->setStaticLODLevel((StaticGameLODLevel)(TheGameLODManager->*load.member)());
         }
         else {
@@ -246,7 +246,7 @@ void W3DDisplay::init(void)
         rvaF<int>(debug274,0x24)=9;
     }
     rvaF<unsigned char>(this,0x140)=1;
-    if (rvaF<bool>(TheWritableGlobalData,0xa92)) rvaF<unsigned>(this,0x2c)=(unsigned)j_0002f9f0;
-    else if (rvaF<bool>(TheWritableGlobalData,0xa93)) rvaF<unsigned>(this,0x2c)=(unsigned)j_00048658;
-    else rvaF<unsigned>(this,0x2c)=rvaF<bool>(TheWritableGlobalData,0xa97) ? (unsigned)j_0003413f : 0;
+    if (rvaF<bool>(TheWritableGlobalData,0xa92)) rvaF<unsigned>(this,0x2c)=(unsigned)__identifier("?Rva006E8DC0@@YAXXZ");
+    else if (rvaF<bool>(TheWritableGlobalData,0xa93)) rvaF<unsigned>(this,0x2c)=(unsigned)__identifier("?Rva005D4500Noop@@YAXXZ");
+    else rvaF<unsigned>(this,0x2c)=rvaF<bool>(TheWritableGlobalData,0xa97) ? (unsigned)__identifier("?Rva006E8DD0Noop@@YAXXZ") : 0;
 }

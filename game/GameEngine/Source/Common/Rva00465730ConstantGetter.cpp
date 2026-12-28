@@ -1,4 +1,4 @@
-extern void j_00038870();
+extern "C" void __identifier("?bfmeMake_0045DC70@@YGPAVBfmeMade_0045DC70@@PAX@Z")() throw(...);
 
 struct Rva00465730ConstantGetter
 {
@@ -7,5 +7,5 @@ struct Rva00465730ConstantGetter
 
 void *Rva00465730ConstantGetter::get()
 {
-	return (void *)j_00038870;
+	return (void *)__identifier("?bfmeMake_0045DC70@@YGPAVBfmeMade_0045DC70@@PAX@Z");
 }

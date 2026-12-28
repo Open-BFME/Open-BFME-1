@@ -293,8 +293,8 @@ public:
 	void updateNoise1 (D3DXMATRIX *destMatrix,D3DXMATRIX *curViewInverse, Bool doUpdate=true);	///<generate the uv coordinates for Noise1 (i.e clouds)
 	void updateNoise2 (D3DXMATRIX *destMatrix,D3DXMATRIX *curViewInverse, Bool doUpdate=true);	///<generate the uv coordinates for Noise2 (i.e lightmap)
 };
-void j_00019bff();
-void j_000051ff();
+extern "C" void __identifier("?updateNoise1@TerrainShader2Stage@@QAEXPAU_D3DXMATRIX@@0_N@Z")() throw(...);
+extern "C" void __identifier("?build@Rva007DCF00TextureMatrix@@QAEXPAURva007DCF00Matrix@@0_N@Z")() throw(...);
 void __cdecl setTerrainTextureFilters(unsigned stage);
 typedef HRESULT (__stdcall *TerrainTransformFn)(IDirect3DDevice8 *, DWORD, const Matrix4 *);
 __forceinline void terrainSetTransform(DWORD state, const Matrix4 &matrix)
@@ -380,9 +380,9 @@ Int TerrainShader2Stage::set(Int pass)
 		TerrainNoiseMatrixFn member;
 	};
 	TerrainNoiseMatrixCast updateNoise1Cast;
-	updateNoise1Cast.raw = j_00019bff;
+	updateNoise1Cast.raw = __identifier("?updateNoise1@TerrainShader2Stage@@QAEXPAU_D3DXMATRIX@@0_N@Z");
 	TerrainNoiseMatrixCast updateNoise2Cast;
-	updateNoise2Cast.raw = j_000051ff;
+	updateNoise2Cast.raw = __identifier("?build@Rva007DCF00TextureMatrix@@QAEXPAURva007DCF00Matrix@@0_N@Z");
 
 	DX8Wrapper::Apply_Render_State_Changes();
 	setTerrainTextureFilters(0);

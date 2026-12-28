@@ -196,7 +196,7 @@ extern "C" const UnicodeString __identifier("?TheEmptyString@UnicodeString@@2V1@
 // Retail calls ILT 0x000204B4 -> 0x00569D80 (dup_00569d80, object-symbol=bfmeGo947C in BfmeConv947.cpp);
 // j_000204b4 matches that ILT thunk (same pattern as j_000225ed below).
 extern void j_000204b4( void );
-extern void j_000225ed( void );
+extern "C" void __identifier("?processCommandTransitionUI@ControlBar@@IAE?AW4CBCommandStatus@@PAVGameWindow@@W4GadgetGameMessage@@@Z")() throw(...);
 
 WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
                                        WindowMsgData mData1, WindowMsgData mData2 )
@@ -221,7 +221,7 @@ WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
             // ControlBar::processCommandTransitionUI at 0x004A6520.
             typedef CBCommandStatus (ControlBar::*TransitionOperation)( GameWindow *, GadgetGameMessage );
             union { void (*asFunction)( void ); TransitionOperation asMember; } transition;
-            transition.asFunction = j_000225ed;
+            transition.asFunction = __identifier("?processCommandTransitionUI@ControlBar@@IAE?AW4CBCommandStatus@@PAVGameWindow@@W4GadgetGameMessage@@@Z");
             (TheControlBar->*transition.asMember)( control, (GadgetGameMessage)msg );
             break;
         }

@@ -118,8 +118,8 @@ extern BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 // against the thunk addresses directly.
 
 
-extern void j_0001494d();
-extern void j_00045c46();
+extern "C" void __identifier("?interpolateFogLevels@W3DShroud@@IAEXPAUtagRECT@@@Z")() throw(...);
+extern "C" void __identifier("?fillBorderShroudData@W3DShroud@@IAEXEPAVSurfaceClass@@@Z")() throw(...);
 
 class W3DShroud
 {
@@ -212,7 +212,7 @@ void W3DShroud::render(CameraClass *cam)
 		reinterpret_cast<W3DRadarResetTexture *>(&m_dstTexture)->getSurfaceLevel();
 
 	typedef void (W3DShroud::*InterpolateFogLevels)(RECT *rect);
-	union { void (*fn)(); InterpolateFogLevels call; } interpolate = {j_0001494d};
+	union { void (*fn)(); InterpolateFogLevels call; } interpolate = {__identifier("?interpolateFogLevels@W3DShroud@@IAEXPAUtagRECT@@@Z")};
 	RECT srcRect;
 	(this->*interpolate.call)(&srcRect);
 
@@ -220,7 +220,7 @@ void W3DShroud::render(CameraClass *cam)
 	{
 		typedef void (W3DShroud::*FillBorderShroudData)(
 			UnsignedByte level, SurfaceClass *surface);
-		union { void (*fn)(); FillBorderShroudData call; } fill = {j_00045c46};
+		union { void (*fn)(); FillBorderShroudData call; } fill = {__identifier("?fillBorderShroudData@W3DShroud@@IAEXEPAVSurfaceClass@@@Z")};
 		m_clearDstTexture = 0;
 		(this->*fill.call)(m_borderShroudLevel,
 			reinterpret_cast<SurfaceClass *>(&surface));

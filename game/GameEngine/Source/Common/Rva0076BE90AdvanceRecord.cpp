@@ -22,7 +22,7 @@ public:
 // of its own: it jumps with the thiscall `this` in ECX and the caller's arguments
 // already in place, so the call is spelled through a thiscall member pointer of
 // the same shape.
-extern void j_000418e9();
+extern "C" void __identifier("?select@Select0076B800@@QAE_NPAUState0076B800@@_NH@Z")() throw(...);
 
 typedef void (BfmeRecordHook6BE90::*bfmeSelect6BE90Thunk)(
 	BfmeRecord6BE90 *record, int activate, int reserved);
@@ -61,7 +61,7 @@ void Rva0076BE90Cursor::advanceRecord()
 					reinterpret_cast<char *>(this) - 12);
 				BfmeSelect6BE90ThunkCast cast;
 				cast.freeFunction = reinterpret_cast<void (__cdecl *)(BfmeRecord6BE90 *, int, int)>(
-					&::j_000418e9);
+					&::__identifier("?select@Select0076B800@@QAE_NPAUState0076B800@@_NH@Z"));
 				(hook->*cast.memberFunction)(record, 1, 0);
 			}
 			return;

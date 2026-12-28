@@ -178,7 +178,7 @@ static inline void copyCoord3D(Coord3D *dest, const Coord3D *src)
 class BfmeMgrGK;
 extern BfmeMgrGK *g_bfmeMgrGK;
 class Rva003A1A30Dispatch {};
-extern void j_000481fd();
+extern "C" void __identifier("?rva003A1A30@BfmeMgrGK@@QAE_NPAVBfmeObjGK@@_NPAM@Z")() throw(...);
 
 class GlobalData
 {
@@ -318,7 +318,7 @@ void W3DView::moveCameraOrLocatorAlongSplinePath(Int milliseconds, Bool locator)
 	{
 		typedef char (Rva003A1A30Dispatch::*Check)(CameraMovementState *, Bool, Real *);
 		union { void (*function)(); Check member; } check;
-		check.function = j_000481fd;
+		check.function = __identifier("?rva003A1A30@BfmeMgrGK@@QAE_NPAVBfmeObjGK@@_NPAM@Z");
 		(((Rva003A1A30Dispatch *)g_bfmeMgrGK)->*check.member)(info, !locator, 0);
 	}
 

@@ -215,7 +215,7 @@ extern UnsignedInt BFMEComputeCRC(const UnsignedByte *data,
 
 // The BFME callsite passes the GameInfo object, not an AsciiString map name,
 // and reaches the test through the retail ILT thunk at 0x000393FB.
-extern void j_000393fb();
+extern "C" void __identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z")() throw(...);
 
 typedef Bool (__cdecl *BfmeWouldMapTransfer)(GameInfo *);
 
@@ -335,7 +335,7 @@ void LANAPI::RequestHasMap(void)
 			mapDisplayName.format(L"%hs",
 				TheGameState->getMapLeafName(
 					reinterpret_cast<GameInfo *>(m_currentGame)->getMap()).str());
-			willTransfer = ((BfmeWouldMapTransfer)(void *)j_000393fb)(
+			willTransfer = ((BfmeWouldMapTransfer)(void *)__identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z"))(
 				reinterpret_cast<GameInfo *>(m_currentGame));
 		}
 		if (willTransfer)

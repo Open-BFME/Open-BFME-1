@@ -19,9 +19,9 @@ public:
 
 typedef void DebugDisplayCallback(DebugDisplayInterface *, void *, void *);
 
-extern void j_0002f9f0();
-extern void j_0003413f();
-extern void j_0000d779();
+extern "C" void __identifier("?Rva006E8DC0@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva006E8DD0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva006E8DE0Noop@@YAXXZ")() throw(...);
 
 class W3DDisplay
 {
@@ -45,21 +45,21 @@ private:
 void W3DDisplay::drawCurrentDebugDisplay()
 {
 	if (m_debugDisplayCallback ==
-		reinterpret_cast<DebugDisplayCallback *>(j_0002f9f0))
+		reinterpret_cast<DebugDisplayCallback *>(__identifier("?Rva006E8DC0@@YAXXZ")))
 	{
 		drawDisplayStrings();
 		return;
 	}
 
 	if (m_debugDisplayCallback ==
-		reinterpret_cast<DebugDisplayCallback *>(j_0003413f))
+		reinterpret_cast<DebugDisplayCallback *>(__identifier("?Rva006E8DD0Noop@@YAXXZ")))
 	{
 		drawDebugStats();
 		return;
 	}
 
 	if (m_debugDisplayCallback ==
-		reinterpret_cast<DebugDisplayCallback *>(j_0000d779))
+		reinterpret_cast<DebugDisplayCallback *>(__identifier("?Rva006E8DE0Noop@@YAXXZ")))
 	{
 		drawThirdDebugDisplay();
 		return;

@@ -4,8 +4,8 @@
 // call sites keep ECX as the receiver and push every real argument, so they are
 // spelled as thiscall member pointers taken from the thunk symbols: that keeps
 // the direct ILT relocation and the ECX-plus-stack-argument shape.
-extern void j_0003472f();
-extern void j_0003da46();
+extern "C" void __identifier("?update@Rva0075CAA0Owner@@QAEXHPAURva0075CAA0Ref@@EHHMHEH@Z")() throw(...);
+extern "C" void __identifier("?bfmeResetYB@BfmeHostYB@@QAEXH@Z")() throw(...);
 
 struct BfmeEntryESC
 {
@@ -33,12 +33,12 @@ void BfmeHostESC::bfmeSendESC(void *ctx, int index)
 	BfmeEntryESC *entry = (BfmeEntryESC *)((char *)this + index * 0x1c);
 
 	union { void (*raw)(); void (BfmeHostESC::*member)(void *, int, unsigned char, int, int, int, int, unsigned char, int); } callRoute;
-	callRoute.raw = j_0003472f;
+	callRoute.raw = __identifier("?update@Rva0075CAA0Owner@@QAEXHPAURva0075CAA0Ref@@EHHMHEH@Z");
 	(this->*callRoute.member)(ctx, entry->m_bfmeDCESC, entry->m_bfmeF5ESC, entry->m_bfmeECESC,
 		entry->m_bfmeE8ESC, *(int *)((char *)this + (index + 8) * 0x1c),
 		entry->m_bfmeE4ESC, entry->m_bfmeF4ESC, entry->m_bfmeF0ESC);
 
 	union { void (*raw)(); void (BfmeHostESC::*member)(int); } doneRoute;
-	doneRoute.raw = j_0003da46;
+	doneRoute.raw = __identifier("?bfmeResetYB@BfmeHostYB@@QAEXH@Z");
 	(this->*doneRoute.member)(index);
 }

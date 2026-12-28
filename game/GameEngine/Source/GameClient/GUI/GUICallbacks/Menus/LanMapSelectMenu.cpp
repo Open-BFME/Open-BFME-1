@@ -190,7 +190,7 @@ public:
 };
 
 void resetLanSession(int mode);
-void j_00029cee();
+extern "C" void __identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z")() throw(...);
 void j_000487d9();
 // Call the existing address-owned ILT through its witnessed member ABI.
 // ABI-only single-inheritance member pointer; no preference layout is asserted.
@@ -266,7 +266,7 @@ void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 	{
 		if (TheMapCache)
 			TheMapCache->updateCache();
-		((BfmePopulateRefFn)&j_00029cee)( mapList, usesSystemMapDir, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
+		((BfmePopulateRefFn)&__identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z"))( mapList, usesSystemMapDir, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
 	}
 }  // end LanMapSelectMenuInit
 
@@ -442,7 +442,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				((BfmePopulateRefFn)&j_00029cee)( mapList, TRUE, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
+				((BfmePopulateRefFn)&__identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z"))( mapList, TRUE, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
 				LANPreferences pref;
 				pref["UseSystemMapDir"] = "yes";
 				pref.write();
@@ -451,7 +451,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				((BfmePopulateRefFn)&j_00029cee)( mapList, FALSE, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
+				((BfmePopulateRefFn)&__identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z"))( mapList, FALSE, TRUE, ((BfmeLanMapAPI *)TheLAN)->GetMyGame()->getMap() );
 				LANPreferences pref;
 				pref["UseSystemMapDir"] = "no";
 				pref.write();

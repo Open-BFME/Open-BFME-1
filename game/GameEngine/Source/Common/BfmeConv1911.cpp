@@ -40,7 +40,7 @@ public:
 };
 
 extern "C" void __identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
-extern void j_00034815(void);
+extern "C" void __identifier("?BfmeParticleSystemXferMatrix@@YAXAAVXfer@@PAX@Z")() throw(...);
 typedef void (__cdecl *BfmeXferCall)(BfmeAgentBG *, void *);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -158,7 +158,7 @@ void BfmeHostBG::bfmeSaveBG(BfmeAgentBG *ag)
 	ag->bfmeMarkBG(m_bfmeSlotHBG);
 
 	((BfmeXferCall)__identifier("?Rva0010C3E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(ag, m_bfmeSlotABG);
-	((BfmeXferCall)j_00034815)(ag, m_bfmeSlotBBG);
+	((BfmeXferCall)__identifier("?BfmeParticleSystemXferMatrix@@YAXAAVXfer@@PAX@Z"))(ag, m_bfmeSlotBBG);
 
 	ag->bfmeByteBG(&m_bfmeSlotCBG);
 	ag->bfmeByteBG(&m_bfmeSlotDBG);

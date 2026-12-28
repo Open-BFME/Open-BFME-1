@@ -57,7 +57,7 @@ public:
 
 // The thunk onto Rva005BA910Anim2D::draw. Retail pushes the whole opacity
 // word, so the call is spelled with an int argument.
-extern void j_0001af96();
+extern "C" void __identifier("?draw@Rva005BA910Anim2D@@QAEXMME@Z")() throw(...);
 typedef void (Rva005BA910Anim2D::*Rva0044A6A0Draw)( Real x, Real y, UnsignedInt opacity );
 
 class BfmeGameLogicPause
@@ -165,7 +165,7 @@ void InGameUI::rva1f8f2()
 		entry->animation->setSize( extent );
 
 		union { void (*raw)(); Rva0044A6A0Draw member; } drawCall;
-		drawCall.raw = j_0001af96;
+		drawCall.raw = __identifier("?draw@Rva005BA910Anim2D@@QAEXMME@Z");
 		( entry->animation->*drawCall.member )( entry->x, entry->y, getGlobals()->opacity );
 		++it;
 	}

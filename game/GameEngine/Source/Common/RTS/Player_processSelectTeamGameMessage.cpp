@@ -57,7 +57,7 @@ public:
 };
 
 // ILT 0x0002411D (thunks_017.cpp) -> 0x0018B950 (Rva0018B9A0AddObjectID.cpp).
-extern void j_0002411d();
+extern "C" void __identifier("?addObject@Squad@@QAEXPAVObject@@@Z")() throw(...);
 class Rva0018B9A0Holder
 {
 public:
@@ -67,7 +67,7 @@ typedef void (Rva0018B9A0Holder::*AddObjectFn)(Object *);
 static __forceinline AddObjectFn rva0018B9A0AddObjectFn()
 {
 	union { void (*raw)(); AddObjectFn member; } u;
-	u.raw = j_0002411d;
+	u.raw = __identifier("?addObject@Squad@@QAEXPAVObject@@@Z");
 	return u.member;
 }
 

@@ -10,7 +10,7 @@
 
 
 
-extern void j_0000c3d3(void);
+extern "C" void __identifier("?addElement006F9A90@Rva006F9900Owner@@QAEPAVBaseHeightMapFloorElement@@HVAsciiString@@EE@Z")() throw(...);
 
 class Gen006CCC50EventTarget
 {
@@ -44,7 +44,7 @@ void BfmeDrawableEventManager::forwardDrawableEvent(DrawableID id,
 			void (*function)(void);
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0000c3d3;
+		thunk.function = __identifier("?addElement006F9A90@Rva006F9900Owner@@QAEPAVBaseHeightMapFloorElement@@HVAsciiString@@EE@Z");
 		(self->m_target->*thunk.member)(id,
 			*(const AsciiString *)text, secondSelector, firstSelector);
 	}

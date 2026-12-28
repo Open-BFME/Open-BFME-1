@@ -114,7 +114,7 @@ public:
     void method(Xfer *xfer);
 };
 extern "C" void __cdecl __identifier("?DoXfer@OpenContain@@MAEXAAVXfer@@@Z")();
-extern void j_00011cbb();
+extern "C" void __identifier("?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z")() throw(...);
 
 class Gen_000EC810
 {
@@ -1411,6 +1411,6 @@ void Gen_0077DCF0::bfmeSeed(BfmeSeedTarget *target)
     {
         void (*raw)();
         void (Gen_0077DCF0::*member)(BfmeSeedTarget *);
-    } handoff = { j_00011cbb };
+    } handoff = { __identifier("?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z") };
     (this->*handoff.member)(target);
 }

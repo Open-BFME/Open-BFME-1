@@ -54,7 +54,7 @@ public:
     virtual Rva00767B30Result *slot31(const char *text, int zero);
 };
 
-extern void j_0002e7b7();
+extern "C" void __identifier("?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z")() throw(...);
 
 struct Rva00767B30OutCall
 {
@@ -65,7 +65,7 @@ static int callOut(Rva00767B30Base *self, int slot5Result, void *outParam)
 {
     typedef int (Rva00767B30OutCall::*Function)(int, void *);
     union { void (*raw)(); Function member; } function;
-    function.raw = j_0002e7b7;
+    function.raw = __identifier("?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z");
     return (reinterpret_cast<Rva00767B30OutCall *>(self)->*function.member)(slot5Result, outParam);
 }
 
@@ -172,7 +172,7 @@ static int callOut33(Rva00767C70Base *self, int slot5Result, void *outParam)
 {
     typedef int (Rva00767C70OutCall::*Function)(int, void *);
     union { void (*raw)(); Function member; } function;
-    function.raw = j_0002e7b7;
+    function.raw = __identifier("?rva00763AC0@Rva00763AC0@@QAEPAVGen00375590EntryStorage@@PAVRenderObjClass@@PAM@Z");
     return (reinterpret_cast<Rva00767C70OutCall *>(self)->*function.member)(slot5Result, outParam);
 }
 class Rva00767C70

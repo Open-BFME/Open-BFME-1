@@ -15,7 +15,7 @@ extern "C" void *__cdecl memcpy(void *dest, const void *src, unsigned int count)
 
 enum { MAX_PACKET_SIZE = 0x1DC };
 
-extern void j_000173f0(void);
+extern "C" void __identifier("?isRoomForFrameMessage@NetPacket@@IAE_NPAVNetCommandRef@@@Z")() throw(...);
 
 class NetCommandMsg
 {
@@ -102,7 +102,7 @@ public:
 Bool NetPacket::addFrameCommand(NetCommandRef *msg)
 {
 	FrameRoomCall call;
-	call.free_function = &j_000173f0;
+	call.free_function = &__identifier("?isRoomForFrameMessage@NetPacket@@IAE_NPAVNetCommandRef@@@Z");
 	if ((((FrameRoomReceiver *)this)->*call.member_function)(msg))
 	{
 		NetFrameCommandMsg *cmdMsg = (NetFrameCommandMsg *)(msg->getCommand());

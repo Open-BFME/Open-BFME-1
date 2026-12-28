@@ -3059,7 +3059,7 @@ public:
 	static void detect();
 };
 
-extern void j_0000cf8b();
+extern "C" void __identifier("?rva00716770@BfmeShaderShutdown@@SAXXZ")() throw(...);
 
 // retired debt: ??m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A@@3PAUShaderComResource@@A replaced with ?m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A
 extern "C" ShaderComResource *__identifier("?m_resource012F9D24@W3DShaderManager@@1PAUShaderComResource@@A");
@@ -3124,7 +3124,7 @@ typedef BfmeMasterFilterEntry BfmeMasterFilterList[100];
 void W3DShaderManager::init(void)
 {
 	BfmeChipsetDetector::detect();
-	j_0000cf8b();
+	__identifier("?rva00716770@BfmeShaderShutdown@@SAXXZ")();
 
 	W3DShaderInterface **shaders;
 	for (Int i = 0; BFME_MASTER_SHADER_LIST[i] != 0; ++i) {

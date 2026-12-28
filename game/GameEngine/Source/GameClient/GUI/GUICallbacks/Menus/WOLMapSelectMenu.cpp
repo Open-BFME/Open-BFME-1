@@ -185,9 +185,9 @@ public:
 // argument is a pointer to a caller-owned AsciiString temporary, which the
 // caller destroys after return (unlike the ZH by-value API). Same pattern as
 // the matched WOLMapSelectInitialize00503FA0 sibling.
-extern void j_00029cee();
+extern "C" void __identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z")() throw(...);
 inline void populateMapListboxByRef(GameWindow *w, bool system, bool multiplayer, const AsciiString &map) {
- ((void (__cdecl *)(GameWindow*,bool,bool,const AsciiString&))j_00029cee)(w,system,multiplayer,map);
+ ((void (__cdecl *)(GameWindow*,bool,bool,const AsciiString&))__identifier("?bfmePopulateMapListFlags@@YAXPAXDD0@Z"))(w,system,multiplayer,map);
 }
 
 #ifdef _INTERNAL

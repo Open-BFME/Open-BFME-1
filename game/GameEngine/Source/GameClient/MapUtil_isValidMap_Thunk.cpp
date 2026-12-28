@@ -27,7 +27,7 @@ extern MapCache *TheMapCache;
 
 // Retail calls MapCache::find through ILT 0x000263D7 (jumps to the map's
 // _Rb_tree find body 0x000773E0); nothing defines a MapCache::find symbol.
-extern void j_000263d7();
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z")() throw(...);
 
 bool isValidMap(AsciiString mapName, bool isMultiplayer)
 {
@@ -38,7 +38,7 @@ bool isValidMap(AsciiString mapName, bool isMultiplayer)
 	mapName.StringBase<char>::toLower();
 	MapCache *cache = TheMapCache;
 	typedef MapCacheNode *(MapCache::*FindFn)(const AsciiString &);
-	union { void (*fn)(); FindFn call; } find = { j_000263d7 };
+	union { void (*fn)(); FindFn call; } find = { __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva000773E0Value@@URva000773E0KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva000773E0Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva000773E0Value@@@1@ABVAsciiString@@@Z") };
 	MapCacheNode *it = (cache->*find.call)(mapName);
 	if (it != cache->m_end && isMultiplayer == it->m_isMultiplayer)
 		return true;

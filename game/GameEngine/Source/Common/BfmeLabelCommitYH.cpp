@@ -45,8 +45,8 @@ public:
 // matched bodies already use.
 class Rva004D1080Receiver {};
 
-extern void j_0003dcee();
-extern void j_0000bd7f();
+extern "C" void __identifier("?reverseAnimatewindow@Shell@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfme_hideBackground@WindowManager@@QAEX_N@Z")() throw(...);
 
 typedef void (Rva004D1080Receiver::*Rva0003DCEE)();
 typedef void (Rva004D1080Receiver::*Rva0000BD7F)(int);
@@ -95,8 +95,8 @@ void __cdecl bfmeCommitYH(AsciiString label)
 
 	((StringBase<char> *)slot)->set(*src);
 
-	CALLYH(Rva0003DCEE, TheShell, j_0003dcee)();
+	CALLYH(Rva0003DCEE, TheShell, __identifier("?reverseAnimatewindow@Shell@@QAEXXZ"))();
 
 	if (g_rva012F19E8WindowManager != 0)
-		CALLYH(Rva0000BD7F, g_rva012F19E8WindowManager, j_0000bd7f)(0);
+		CALLYH(Rva0000BD7F, g_rva012F19E8WindowManager, __identifier("?bfme_hideBackground@WindowManager@@QAEX_N@Z"))(0);
 }

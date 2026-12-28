@@ -258,8 +258,8 @@ typedef char BfmeLANPreferencesSizeCheck[sizeof(LANPreferences) == 0x14 ? 1 : -1
 // j_0001de8a is the LANGameSlot default constructor, and j_000241bd writes the
 // LANPlayer host string at this+0x4c.  Both are called through the signature
 // the callsite proves, so no linker alias is needed.
-extern void j_0001de8a(void);
-extern void j_000241bd(void);
+extern "C" void __identifier("?bfmeInitCVE@BfmeThingCVE@@QAEPAU1@XZ")() throw(...);
+extern "C" void __identifier("?setHost@LANGameSlot@@QAEXVAsciiString@@@Z")() throw(...);
 
 // Storage for a local LANGameSlot whose construction goes through the retail
 // ILT thunk: the holder keeps the compiler's unwind state machine (and the
@@ -273,7 +273,7 @@ public:
 	__forceinline LANSlotStorage(void)
 	{
 		typedef void (LANGameSlot::*LANGameSlotCtorFn)(void);
-		union { void (*fn)(void); LANGameSlotCtorFn call; } ctorFn = { j_0001de8a };
+		union { void (*fn)(void); LANGameSlotCtorFn call; } ctorFn = { __identifier("?bfmeInitCVE@BfmeThingCVE@@QAEPAU1@XZ") };
 		(reinterpret_cast<LANGameSlot *>(m_words)->*ctorFn.call)();
 	}
 
@@ -430,7 +430,7 @@ void LANAPI::RequestGameCreate(UnicodeString gameName, Bool isDirectConnect)
 	newSlot.setLastHeard(0);
 	newSlot.setLogin(m_userName);
 	typedef void (LANGameSlot::*LANGameSlotSetHostFn)(AsciiString name);
-	union { void (*fn)(void); LANGameSlotSetHostFn call; } setHostFn = { j_000241bd };
+	union { void (*fn)(void); LANGameSlotSetHostFn call; } setHostFn = { __identifier("?setHost@LANGameSlot@@QAEXVAsciiString@@@Z") };
 	(newSlot.*setHostFn.call)(m_hostName);
 
 	myGame->setSlot(0, newSlot);

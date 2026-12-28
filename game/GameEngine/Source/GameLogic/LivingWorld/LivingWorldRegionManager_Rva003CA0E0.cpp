@@ -63,7 +63,7 @@ struct LivingWorldRegionArmy
 	char m_unmodelled00[0x24];
 };
 
-extern void j_00002e46();
+extern "C" void __identifier("?rva0061B500@Rva0061A0F0Owner@@QAEXABVAsciiString@@@Z")() throw(...);
 
 class LivingWorldRegion
 {
@@ -225,9 +225,9 @@ void LivingWorldRegionManager::rva003CA0E0(Xfer *xfer)
 				found = ((Rva003C0110Owner *)Glo012F1028)->findByName(&key);
 			}
 			if (found != 0)
-				regionAsciiCall(m_selectedRegion, j_00002e46, found->m_name);
+				regionAsciiCall(m_selectedRegion, __identifier("?rva0061B500@Rva0061A0F0Owner@@QAEXABVAsciiString@@@Z"), found->m_name);
 			else
-				regionAsciiCall(m_selectedRegion, j_00002e46, AsciiString::TheEmptyString);
+				regionAsciiCall(m_selectedRegion, __identifier("?rva0061B500@Rva0061A0F0Owner@@QAEXABVAsciiString@@@Z"), AsciiString::TheEmptyString);
 
 			if (__identifier("?g_Va012F7090@@3PAXA") != 0)
 			{

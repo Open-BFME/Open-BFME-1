@@ -21,7 +21,7 @@ typedef std::vector<Rva00746420Record> Rva00746420Records;
 
 // The retail push_back ILT has an existing address-derived provider. Its
 // payload is opaque here; avoid emitting another incompatible specialization.
-extern void j_00044495();
+extern "C" void __identifier("?push_back@?$vector@URva00746420Record@@V?$allocator@URva00746420Record@@@_STL@@@_STL@@QAEXABURva00746420Record@@@Z")() throw(...);
 
 class Bridge;
 
@@ -176,7 +176,7 @@ Bool W3DView::screenToTerrain(const ICoord2D *screen, Coord3D *world,
             void (*raw)();
             void (Rva00746420Records::*push)(const Rva00746420Record &);
         } target;
-        target.raw = j_00044495;
+        target.raw = __identifier("?push_back@?$vector@URva00746420Record@@V?$allocator@URva00746420Record@@@_STL@@@_STL@@QAEXABURva00746420Record@@@Z");
         (m_locationRequests.*target.push)(request);
 	}
 

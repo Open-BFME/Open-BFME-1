@@ -27,7 +27,7 @@ private:
 }
 
 // Retail calls the existing resize ILT at 0x0002BB34.
-extern void j_0002bb34();
+extern "C" void __identifier("?resize@?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 
 struct Rva00759A40String
 {
@@ -178,7 +178,7 @@ bool Rva00759A40ObjectDraw::rva00759A40(
         void (*raw)();
         void (_STL::vector<Coord3D, _STL::allocator<Coord3D> >::*resize)(unsigned int);
     } target;
-    target.raw = j_0002bb34;
+    target.raw = __identifier("?resize@?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@QAEXI@Z");
     (positions->*target.resize)(4);
 	bool valid[4];
 	for (int i = 0; i < 4; ++i)

@@ -200,8 +200,8 @@ private:
 
 // Thunked bodies whose ledger names are address-derived placeholders.
 extern "C" void __identifier("?bfmeCalc919G@BfmeCalc919G@@QAEHXZ")() throw(...);
-extern void j_00044ebd();
-extern void j_00002153();
+extern "C" void __identifier("?resetAll@Y3Reset_005CC190@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Rva005CCA10ParticleSystem@@QAE_NXZ")() throw(...);
 
 class Rva005D1140Call
 {
@@ -231,7 +231,7 @@ private:
 	{
 		typedef Bool ( Rva005D1140Call::*Function )();
 		union { void ( *raw )(); Function member; } fn;
-		fn.raw = j_00002153;
+		fn.raw = __identifier("?update@Rva005CCA10ParticleSystem@@QAE_NXZ");
 		return ( reinterpret_cast<Rva005D1140Call *>( this )->*fn.member )();
 	}
 
@@ -240,7 +240,7 @@ private:
 	{
 		typedef void ( Rva005D1140Call::*Function )();
 		union { void ( *raw )(); Function member; } fn;
-		fn.raw = j_00044ebd;
+		fn.raw = __identifier("?resetAll@Y3Reset_005CC190@@QAEXXZ");
 		( reinterpret_cast<Rva005D1140Call *>( &m_member1B0 )->*fn.member )();
 	}
 

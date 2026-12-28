@@ -103,7 +103,7 @@ void BfmeA993::bfmeGo993A(int unused)
 // one-argument __fastcall and the pointer still lands in ECX. The second also
 // pushes eight arguments, so its object goes through a pointer-to-member taken
 // out of a union, the pattern the other matched bodies in the tree already use.
-extern void j_00008ed1();
+extern "C" void __identifier("?bfmeReady@Gen_005896B0@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 
 // Both calls take their object through ECX only, so both go through a
@@ -154,7 +154,7 @@ extern const char g_rva01080FC0[2];
 
 void bfmeGo993B(void)
 {
-	char asked = CALL993(Rva00008ED1, TheAptPalantir, j_00008ed1)();
+	char asked = CALL993(Rva00008ED1, TheAptPalantir, __identifier("?bfmeReady@Gen_005896B0@@QBEHXZ"))();
 
 	char *s = asked ? "0" : const_cast<char *>(g_rva01080FC0);
 

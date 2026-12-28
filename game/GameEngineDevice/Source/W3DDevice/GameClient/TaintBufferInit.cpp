@@ -93,7 +93,7 @@ void W3DRadarResetLock(void);
 char bfmeUnlock1179(void);
 
 // retail routes this call through the ILT thunk at 0x0002CFE3
-extern void j_0002cfe3();
+extern "C" void __identifier("?fill@TaintBuffer@@QAEXE@Z")() throw(...);
 
 class TaintBufferFillThunk
 {
@@ -102,7 +102,7 @@ public:
 };
 
 // retail routes this call through the ILT thunk at 0x000357D3
-extern void j_000357d3();
+extern "C" void __identifier("?ReAcquireResources@TaintBuffer@@QAEEXZ")() throw(...);
 
 class TaintBufferReAcquireThunk
 {
@@ -152,9 +152,9 @@ void TaintBuffer::init(WorldHeightMap *map, Real worldCellSizeX,
 	// Retail calls the taint fill through the ILT thunk at 0x0002CFE3, so the
 	// call target is named directly instead of through a stand-in member.
 	union { void (*fn)(); void (TaintBufferFillThunk::*call)(unsigned char); }
-		fillThunk = { j_0002cfe3 };
+		fillThunk = { __identifier("?fill@TaintBuffer@@QAEXE@Z") };
 	union { void (*fn)(); void (TaintBufferReAcquireThunk::*call)(void); }
-		reacquireThunk = { j_000357d3 };
+		reacquireThunk = { __identifier("?ReAcquireResources@TaintBuffer@@QAEEXZ") };
 	m_cellWidth = worldCellSizeX;
 	m_cellHeight = worldCellSizeY;
 

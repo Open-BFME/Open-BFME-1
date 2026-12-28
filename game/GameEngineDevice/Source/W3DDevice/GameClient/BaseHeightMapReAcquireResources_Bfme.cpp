@@ -23,17 +23,17 @@ class Receiver
 		(reinterpret_cast<Receiver *>(OBJECT)->*thunk.member)();                  \
 	} while (0)
 
-extern void j_000337df(void);
-extern void j_000424ab(void);
-extern void j_000423d4(void);
-extern void j_000357d3(void);
-extern void j_0000566e(void);
-extern void j_00024d66(void);
-extern void j_000129ef(void);
-extern void j_0000acd1(void);
-extern void j_00020ff9(void);
-extern void j_0000bc71(void);
-extern void j_00043acc(void);
+extern "C" void __identifier("?ReAcquireResources@TerrainTracksRenderObjClassSystem@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@W3DShadowManager@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@W3DShroud@@QAEEXZ")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@TaintBuffer@@QAEEXZ")() throw(...);
+extern "C" void __identifier("?allocateRoadBuffers@Rva006DED60RoadBuffer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?allocateBibBuffers@W3DBibBuffer@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?init@W3DFloorBuffer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?ReAcquireResources@W3DSnowManager@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?allocateRoadBuffers@W3DRoadBuffer@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?loadRoads@W3DRoadBuffer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeInstallHandlersVB@@YAXXZ")() throw(...);
 
 class VDispatch
 {
@@ -164,29 +164,29 @@ void BaseHeightMapRenderObjClass::ReAcquireResources(void)
 	complete->v131();
 
 	if (TheTerrainTracks != 0)
-		CALL_TARGET(j_000337df, TheTerrainTracks);
+		CALL_TARGET(__identifier("?ReAcquireResources@TerrainTracksRenderObjClassSystem@@QAEXXZ"), TheTerrainTracks);
 	if (TheShadow != 0)
-		CALL_TARGET(j_000424ab, TheShadow);
+		CALL_TARGET(__identifier("?ReAcquireResources@W3DShadowManager@@QAE_NXZ"), TheShadow);
 	if (m_shroud != 0)
-		CALL_TARGET(j_000423d4, m_shroud);
+		CALL_TARGET(__identifier("?ReAcquireResources@W3DShroud@@QAEEXZ"), m_shroud);
 	if (m_shroudSecondary != 0)
-		CALL_TARGET(j_000357d3, m_shroudSecondary);
+		CALL_TARGET(__identifier("?ReAcquireResources@TaintBuffer@@QAEEXZ"), m_shroudSecondary);
 	if (m_map != 0)
 		complete->v132(m_map->m_width, m_map->m_height, m_map, 0);
 	if (m_roadBuffer != 0)
-		CALL_TARGET(j_0000566e, m_roadBuffer);
+		CALL_TARGET(__identifier("?allocateRoadBuffers@Rva006DED60RoadBuffer@@QAEXXZ"), m_roadBuffer);
 	if (m_treeBuffer != 0)
-		CALL_TARGET(j_00024d66, m_treeBuffer);
+		CALL_TARGET(__identifier("?allocateBibBuffers@W3DBibBuffer@@IAEXXZ"), m_treeBuffer);
 	if (m_bibBuffer != 0)
-		CALL_TARGET(j_000129ef, m_bibBuffer);
+		CALL_TARGET(__identifier("?init@W3DFloorBuffer@@QAEXXZ"), m_bibBuffer);
 	if (TheSmudgeManager != 0)
 		reinterpret_cast<GlobalVirtualResource *>(TheSmudgeManager)->reacquire();
 	if (TheSnow != 0)
-		CALL_TARGET(j_0000acd1, TheSnow);
+		CALL_TARGET(__identifier("?ReAcquireResources@W3DSnowManager@@QAE_NXZ"), TheSnow);
 	if (m_bridgeBuffer != 0)
 	{
-		CALL_TARGET(j_00020ff9, m_bridgeBuffer);
-		CALL_TARGET(j_0000bc71, m_bridgeBuffer);
+		CALL_TARGET(__identifier("?allocateRoadBuffers@W3DRoadBuffer@@IAEXXZ"), m_bridgeBuffer);
+		CALL_TARGET(__identifier("?loadRoads@W3DRoadBuffer@@QAEXXZ"), m_bridgeBuffer);
 	}
 	if (m_map != 0)
 		complete->v138(1);
@@ -195,7 +195,7 @@ void BaseHeightMapRenderObjClass::ReAcquireResources(void)
 		((TacticalView *)TheTacticalView)->forceRedraw();
 		((TacticalView *)TheTacticalView)->forceRedraw();
 	}
-	j_00043acc();
+	__identifier("?bfmeInstallHandlersVB@@YAXXZ")();
 	if (TheDisplay != 0)
 		TheDisplay->update();
 }

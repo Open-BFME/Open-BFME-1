@@ -5,7 +5,7 @@
 // `void j_000190ab(void)` (game/gen_small/thunks_011.cpp); the thunk ignores
 // its arguments, so the stdcall signature the helper is given here only
 // describes the pushes retail makes before the jump.
-extern void j_000190ab();
+extern "C" void __identifier("?frame@Rva007E4820FrameClock@@QAEHH@Z")() throw(...);
 
 class Rva007E4AA0Threshold
 {
@@ -19,5 +19,5 @@ private:
 
 bool Rva007E4AA0Threshold::isBelowTransformed(int value) const
 {
-	return m_threshold < ((int(__stdcall *)(int))j_000190ab)(value);
+	return m_threshold < ((int(__stdcall *)(int))__identifier("?frame@Rva007E4820FrameClock@@QAEHH@Z"))(value);
 }

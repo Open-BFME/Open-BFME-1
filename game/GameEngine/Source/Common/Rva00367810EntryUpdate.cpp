@@ -87,8 +87,8 @@ extern LivingWorldLogic *TheLivingWorldLogic;
 static inline Rva00367810Campaign *Rva00367810TheCampaignView() { return (Rva00367810Campaign *)TheLivingWorldLogic; }
 
 extern void j_00026fc1();
-extern void j_0003fe09();
-extern void j_0001d1c9();
+extern "C" void __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z")() throw(...);
+extern "C" void __identifier("?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ")() throw(...);
 
 
 static __forceinline void rva00367810Notify(
@@ -131,7 +131,7 @@ static __forceinline void rva00367810Finish(
 		void (*raw)( void );
 		Function member;
 	} function;
-	function.raw = j_0003fe09;
+	function.raw = __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z");
 	(entry->*function.member)( value, enabled );
 }
 
@@ -195,7 +195,7 @@ void Rva00367810Entries::update()
 		return;
 	typedef bool ( Rva00367810GameLogic::*LivingWorldPredicate )();
 	union { void ( *raw )(); LivingWorldPredicate member; } livingWorld;
-	livingWorld.raw = j_0001d1c9;
+	livingWorld.raw = __identifier("?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ");
 	if( !( rva00367810TheGameLogicView()->*livingWorld.member )() )
 		return;
 

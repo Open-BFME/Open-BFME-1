@@ -118,7 +118,7 @@ public:
 	BFMERetailAsciiString m_name;
 };
 
-extern void j_000175d0(void);
+extern "C" void __identifier("?xfer@Rva003D0A40Map@@QAEXPAVXfer@@PAX@Z")() throw(...);
 
 // 0x003D0A40 is __thiscall (Xfer *, void *context) with ret 8, reached through its thunk.
 static void transferRecord(Rva003D0A40Record *record, Xfer *xfer,
@@ -130,7 +130,7 @@ static void transferRecord(Rva003D0A40Record *record, Xfer *xfer,
 		void (*raw)(void);
 		RecordTransfer member;
 	} call;
-	call.raw = j_000175d0;
+	call.raw = __identifier("?xfer@Rva003D0A40Map@@QAEXPAVXfer@@PAX@Z");
 	(record->*call.member)(xfer, version);
 }
 

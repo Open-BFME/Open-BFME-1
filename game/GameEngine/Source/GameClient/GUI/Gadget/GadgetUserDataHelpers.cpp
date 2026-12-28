@@ -108,7 +108,7 @@ public:
 void __cdecl operator delete[](void *memory);
 extern void *__cdecl operator new[](unsigned int size);
 
-void j_000272fa(void);
+extern "C" void __identifier("?Rva004B8230UpdateColumnWidths@@YAXPAVGameWindow@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeNamedAudio0046F1A0@@YAXPBD@Z")() throw(...);
 void j_00011f54(void);
 typedef void (__cdecl *Rva004BC7E0StringCall)(void *stringData);
@@ -158,7 +158,7 @@ void GadgetListBoxSetColumnWidths(GameWindow *listbox, int count, int *widths)
 		}
 	}
 
-	((void (__cdecl *)(GameWindow *))j_000272fa)(listbox);
+	((void (__cdecl *)(GameWindow *))__identifier("?Rva004B8230UpdateColumnWidths@@YAXPAVGameWindow@@@Z"))(listbox);
 }
 
 // ?Rva004B7A10SetScrollButtonsHidden@@YAXPAVGameWindow@@_N@Z

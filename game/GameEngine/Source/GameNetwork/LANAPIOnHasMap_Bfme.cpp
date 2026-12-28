@@ -178,7 +178,7 @@ extern GameTextInterface *TheGameText;
 class BfmeAptScreenLanLobby;
 extern BfmeAptScreenLanLobby *g_rva012F4998LanLobby;
 // Retail calls the GameInfo overload through ILT 0x000393FB.
-extern void j_000393fb();
+extern "C" void __identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z")() throw(...);
 typedef Bool (__cdecl *BfmeWouldMapTransfer)(GameInfo *);
 extern void __cdecl lanUpdateSlotList004CAF70(void);
 
@@ -221,7 +221,7 @@ void LANAPI::OnHasMap(const IPAddr &sender, Bool status)
 	{
 		UnicodeString mapDisplayName;
 		const MapMetaData *mapData = TheMapCache->findMap(m_currentGame->getMap());
-		Bool willTransfer = ((BfmeWouldMapTransfer)(void *)j_000393fb)(m_currentGame);
+		Bool willTransfer = ((BfmeWouldMapTransfer)(void *)__identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z"))(m_currentGame);
 		if (mapData != 0)
 		{
 			mapDisplayName.format(UnicodeString(L"%ls"),

@@ -104,7 +104,7 @@ public:
 	bool m_bfmeFlag;
 };
 
-void j_000312a0();
+extern "C" void __identifier("?setCameraTransform@W3DView@@AAEXXZ")() throw(...);
 
 void BfmeThingARA::bfmeGoARA()
 {
@@ -113,6 +113,6 @@ void BfmeThingARA::bfmeGoARA()
 	m_bfmeOne = 0x3f5f66f3;
 	// One-argument fastcall places this in ECX, like a no-argument thiscall.
 	typedef void (__fastcall *BfmeStepARA)(BfmeThingARA *);
-	reinterpret_cast<BfmeStepARA>(&j_000312a0)(this);
+	reinterpret_cast<BfmeStepARA>(&__identifier("?setCameraTransform@W3DView@@AAEXXZ"))(this);
 	bfmeTailARA();
 }

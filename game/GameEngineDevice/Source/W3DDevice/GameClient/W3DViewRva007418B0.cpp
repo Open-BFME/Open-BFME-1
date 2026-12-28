@@ -42,8 +42,8 @@ public:
 
 // 0x00740F60 and 0x0073CB10 are still gen dumps; the calls name their ILT rows.
 class W3DView;
-void j_00033fa5();
-void j_000321fa();
+extern "C" void __identifier("?setupWaypointPath@W3DView@@AAEXH_NMM@Z")() throw(...);
+extern "C" void __identifier("?moveAlongWaypointPath@W3DView@@AAEXH@Z")() throw(...);
 typedef void (W3DView::*Rva007418B0Setup)(int a3, int a4, int a5, int a6);
 typedef void (W3DView::*Rva007418B0Advance)(int value);
 
@@ -286,7 +286,7 @@ void W3DView::rva007418B0(const Coord3D *pos, Rva007418B0Path *path, int a3, int
 	m_work2E8 = m_point16D4;
 
 	m_int22F0 = 2;
-	union { void (*raw)(); Rva007418B0Setup member; } setup = { &j_00033fa5 };
+	union { void (*raw)(); Rva007418B0Setup member; } setup = { &__identifier("?setupWaypointPath@W3DView@@AAEXH_NMM@Z") };
 	(this->*setup.member)(a3, a4, a5, a6);
 	if (path)
 	{
@@ -296,7 +296,7 @@ void W3DView::rva007418B0(const Coord3D *pos, Rva007418B0Path *path, int a3, int
 	}
 	if (m_int284 == 1)
 	{
-		union { void (*raw)(); Rva007418B0Advance member; } advance = { &j_000321fa };
+		union { void (*raw)(); Rva007418B0Advance member; } advance = { &__identifier("?moveAlongWaypointPath@W3DView@@AAEXH@Z") };
 		(this->*advance.member)(1);
 		m_int2354 = 1;
 		m_int138 = 0;

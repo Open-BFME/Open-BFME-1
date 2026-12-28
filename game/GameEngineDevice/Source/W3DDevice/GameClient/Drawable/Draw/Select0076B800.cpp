@@ -270,7 +270,7 @@ class Rva0075BA30Owner { friend class Select0076B800; float getCurrentAnimFracti
 // 0x76b800 299 prints.  Nothing defines the pinned
 // ?apply@Rva00766A70W3DScriptedModelDraw@@AAEXPAXHHHH@Z, so the call names the
 // thunk through a raw pointer bridge that keeps the thiscall shape.
-void j_00001ca8();
+extern "C" void __identifier("?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z")() throw(...);
 class Rva00766A70W3DScriptedModelDraw {};
 class Cleanup0076B550 { public: void stopParticles(bool); };
 extern unsigned int g_rva0075b2e0_value;
@@ -298,7 +298,7 @@ bool Select0076B800::select(State0076B800* state,bool force,int flags) {
  fraction.f=((Rva0075BA30Owner*)this)->getCurrentAnimFraction();
  m_curState=state;
  union { void (*raw)(void); void (Rva00766A70W3DScriptedModelDraw::*typed)(void*,int,int,int,int); } apply;
- apply.raw = &j_00001ca8;
+ apply.raw = &__identifier("?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z");
  (((Rva00766A70W3DScriptedModelDraw*)this)->*apply.typed)(old,fraction.i,0,0,flags);
  if(m_curState==state) {
   if(state && state->p44) {

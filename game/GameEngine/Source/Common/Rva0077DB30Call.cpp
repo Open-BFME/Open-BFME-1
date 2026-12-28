@@ -1,8 +1,8 @@
 // cl: /O2 /Ob0
 
-void j_00046cae();
+extern "C" void __identifier("?streakBody0077D6B0@W3DStreakDraw@@QAEXXZ")() throw(...);
 
 void __stdcall rva0077db30(int)
 {
-	j_00046cae();
+	__identifier("?streakBody0077D6B0@W3DStreakDraw@@QAEXXZ")();
 }

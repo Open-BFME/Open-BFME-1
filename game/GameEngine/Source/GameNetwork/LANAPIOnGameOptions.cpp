@@ -100,7 +100,7 @@ public:
 extern MultiplayerSettings *TheMultiplayerSettings;
 extern PlayerTemplateStore *ThePlayerTemplateStore;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern void __cdecl j_0001c21a(void);
+extern "C" void __identifier("?bfmeGo935C@@YAXXZ")() throw(...);
 
 class LANAPI
 {
@@ -322,7 +322,7 @@ void LANAPI::OnGameOptions(const IPAddr &sender, Int playerSlot,
 				noAddress.m_ip = 0;
 				noAddress.m_port = 0;
 				_bfme_requestSerializedGameInfo(true, &noAddress);
-				j_0001c21a();
+				__identifier("?bfmeGo935C@@YAXXZ")();
 			}
 		}
 	}

@@ -83,7 +83,7 @@ struct LocalGlobalDataView
 };
 
 extern GlobalData *TheWritableGlobalData;
-extern void j_0002c458(void);
+extern "C" void __identifier("?bfmeGoBFG@BfmeThingBFG@@QAEXXZ")() throw(...);
 
 
 
@@ -130,7 +130,7 @@ public:
 
 void W3DView::init()
 {
-	j_0002c458();
+	__identifier("?bfmeGoBFG@BfmeThingBFG@@QAEXXZ")();
 	setName("W3DView");
 
 	Coord3D pos;

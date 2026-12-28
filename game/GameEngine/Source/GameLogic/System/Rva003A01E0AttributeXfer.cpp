@@ -73,12 +73,12 @@ public:
 };
 
 // Retail reaches the 0x000D6CF0 body through ILT 0x0003573D.
-extern void j_0003573d();
+extern "C" void __identifier("?xfer@Rva000D6CF0BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
 class Route0003573D {};
 static __forceinline void callRva000D6CF0(void *self, BfmeSeedTarget *target)
 {
 	typedef void (Route0003573D::*Fn)(BfmeSeedTarget *);
-	union { void (*fn)(); Fn call; } route = { j_0003573d };
+	union { void (*fn)(); Fn call; } route = { __identifier("?xfer@Rva000D6CF0BitFlags@@QAEXPAVXfer@@@Z") };
 	(((Route0003573D *)self)->*route.call)(target);
 }
 
@@ -148,12 +148,12 @@ class Rva0039E8D0Xfer;
 namespace _STL { template <class T> class allocator; template <class T, class A> class vector; }
 typedef _STL::vector<AsciiString, _STL::allocator<AsciiString> > Rva0039E8D0StringVector;
 
-extern void j_0001082f();
+extern "C" void __identifier("?Rva0039E8D0StringVectorXfer@@YGXPAVRva0039E8D0Xfer@@PAV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@Z")() throw(...);
 class Route0001082F {};
 static __forceinline void callRva0039E8D0StringVectorXfer(void *self, Xfer *xfer, void *vector)
 {
 	typedef void (Route0001082F::*Fn)(Xfer *, void *);
-	union { void (*fn)(); Fn call; } route = { j_0001082f };
+	union { void (*fn)(); Fn call; } route = { __identifier("?Rva0039E8D0StringVectorXfer@@YGXPAVRva0039E8D0Xfer@@PAV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@Z") };
 	(((Route0001082F *)self)->*route.call)(xfer, vector);
 }
 

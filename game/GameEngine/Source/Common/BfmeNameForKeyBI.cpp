@@ -42,13 +42,13 @@ public:
 };
 
 // Retail calls the five-byte ILT entry for 0x765b70 with this signature.
-void j_00005024();
+extern "C" void __identifier("?rva00765B70@W3DModelDrawModuleData@@QBEPBURva00765B70State@@ABV?$BitFlags@$0HF@@@@Z")() throw(...);
 typedef BfmeThingBI * (__stdcall *BfmeLookupBICall)(int key);
 
 // ?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z
 AsciiStringBI __stdcall bfmeNameForBI(int key)
 {
-	BfmeThingBI *thing = reinterpret_cast<BfmeLookupBICall>(j_00005024)(key);
+	BfmeThingBI *thing = reinterpret_cast<BfmeLookupBICall>(__identifier("?rva00765B70@W3DModelDrawModuleData@@QBEPBURva00765B70State@@ABV?$BitFlags@$0HF@@@@Z"))(key);
 
 	if (thing != 0)
 		return thing->bfmeNameBI();

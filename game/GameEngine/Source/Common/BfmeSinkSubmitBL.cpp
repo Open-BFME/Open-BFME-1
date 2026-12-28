@@ -58,8 +58,8 @@ private:
 // Retail reaches both record bodies through incremental-link thunks at ILT
 // 0x0002825e and 0x00043603, so the object references those addresses
 // directly instead of locally declared out-of-line members.
-extern void j_0002825e();
-extern void j_00043603();
+extern "C" void __identifier("?copy@Rva004488B0FourBlockRecord@@QAEXABURva004488B0Block@@000@Z")() throw(...);
+extern "C" void __identifier("?rva004498d0@Rva004488B0FourBlockRecord@@QAEXVAsciiString@@I@Z")() throw(...);
 
 void BfmeSinkBL::bfmeSubmitBL(AsciiStringBL name, int count,
 	BfmeBlobBL *first, BfmeBlobBL *second,
@@ -68,9 +68,9 @@ void BfmeSinkBL::bfmeSubmitBL(AsciiStringBL name, int count,
 	typedef void (Rva004488B0FourBlockRecord::*Copy)(
 		const Rva004488B0Block &, const Rva004488B0Block &,
 		const Rva004488B0Block &, const Rva004488B0Block &);
-	union { void (*fn)(); Copy call; } copy = { j_0002825e };
+	union { void (*fn)(); Copy call; } copy = { __identifier("?copy@Rva004488B0FourBlockRecord@@QAEXABURva004488B0Block@@000@Z") };
 	typedef void (Rva004488B0FourBlockRecord::*Submit)(AsciiStringBL, int);
-	union { void (*fn)(); Submit call; } submit = { j_00043603 };
+	union { void (*fn)(); Submit call; } submit = { __identifier("?rva004498d0@Rva004488B0FourBlockRecord@@QAEXVAsciiString@@I@Z") };
 
 	(m_bfmeRecord.*copy.call)(
 		*(const Rva004488B0Block *)first,

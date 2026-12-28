@@ -74,7 +74,7 @@ extern void __fastcall normAngle(Real &angle);
 // moveAlongWaypointPath(Int) is not retail's body there, so the call names the
 // thunk the ledger owns through a raw pointer bridge that keeps the
 // one-argument thiscall shape.
-void j_000321fa();
+extern "C" void __identifier("?moveAlongWaypointPath@W3DView@@AAEXH@Z")() throw(...);
 
 #define BFME_W3D_SLOT(n) virtual void slot##n() = 0;
 
@@ -159,7 +159,7 @@ void W3DView::cameraModLookToward(Coord3D *pLoc)
 				void (*raw)(void);
 				void (W3DView::*typed)(Int frames);
 			} moveAlongWaypointPath;
-			moveAlongWaypointPath.raw = &j_000321fa;
+			moveAlongWaypointPath.raw = &__identifier("?moveAlongWaypointPath@W3DView@@AAEXH@Z");
 			(this->*moveAlongWaypointPath.typed)(1);
 			cameraMovementMode = 1;
 			m_field138 = false;

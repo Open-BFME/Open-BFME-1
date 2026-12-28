@@ -8,7 +8,7 @@
 
 
 extern Int TheW3DFrameLengthInMsec;
-extern void j_00025f0e();
+extern "C" void __identifier("?pitchCameraOneFrame@W3DView@@AAEXXZ")() throw(...);
 #define TheAnimationMsPerStep (TheW3DFrameLengthInMsec)
 #define BfmeKTHE (57.295776f)
 
@@ -210,7 +210,7 @@ void W3DView::pitchCamera(Real finalPitch, Int milliseconds, Real easeIn, Real e
 	if (duration == 1) {
 		typedef void (Gen0073C890Owner::*UpdateOneFrame)();
 		union { void *asVoid; UpdateOneFrame asMember; } updateCast;
-		updateCast.asVoid = (void *)j_00025f0e;
+		updateCast.asVoid = (void *)__identifier("?pitchCameraOneFrame@W3DView@@AAEXXZ");
 		((Gen0073C890Owner *)view->*updateCast.asMember)();
 	}
 }

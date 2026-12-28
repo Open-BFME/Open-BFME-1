@@ -96,23 +96,23 @@ extern class GameTextInterface *TheGameText;
 struct LANMessage;
 struct IPAddr;
 class LANGameInfo;
-void j_00011aa9();
-void j_0004233e();
-void j_00046001();
-void j_00028ba5();
-void j_00006a87();
-void j_00032be1();
-void j_0003fdcd();
-void j_0003eb44();
-void j_0004b529();
-void j_0001cc7e();
-void j_0004b22c();
-void j_0003b2e1();
-void j_0001529e();
-void j_0001b03b();
-void j_0001786e();
-void j_00045593();
-void j_00046817();
+extern "C" void __identifier("?handleRequestLocations@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleGameAnnounce@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleLobbyAnnounce@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleRequestGameInfo@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?handleRequestJoinRva0068C400@LANAPI@@QAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleJoinAcceptRva0068CF00@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleJoinDeny@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?handleRequestLobbyLeave@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleSetAccept@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleHasMap@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?handleChat@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?_bfme_handleHasMap_0068ACF0@LANAPI@@IAEXPAULANMessage@@PBUTransportAddress@@@Z")() throw(...);
+extern "C" void __identifier("?handleGameStart@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@@Z")() throw(...);
+extern "C" void __identifier("?deliver@Rva0068AD80@@QAEXPAVOpen268AD80Source@@PBVOpen268AD80Key@@@Z")() throw(...);
+extern "C" void __identifier("?handleGameOptions@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?handleInActive@LANAPI@@IAEXPAULANMessage@@I@Z")() throw(...);
+extern "C" void __identifier("?_bfme_handleSerializedGameInfo_0068ADE0@LANAPI@@IAEXPAULANMessage@@PBUTransportAddress@@@Z")() throw(...);
 class LANAPI
 {
 protected:
@@ -195,103 +195,103 @@ public:
  // ?call0068AEF0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068AEF0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00011aa9 };
+   route = { __identifier("?handleRequestLocations@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068C110@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068C110(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0004233e };
+   route = { __identifier("?handleGameAnnounce@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B1E0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B1E0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00046001 };
+   route = { __identifier("?handleLobbyAnnounce@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B380@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B380(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00028ba5 };
+   route = { __identifier("?handleRequestGameInfo@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068C400@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068C400(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00006a87 };
+   route = { __identifier("?handleRequestJoinRva0068C400@LANAPI@@QAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068CF00@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068CF00(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00032be1 };
+   route = { __identifier("?handleJoinAcceptRva0068CF00@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B4C0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B4C0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0003fdcd };
+   route = { __identifier("?handleJoinDeny@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068AC20@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068AC20(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0003eb44 };
+   route = { __identifier("?handleRequestLobbyLeave@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068AC80@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068AC80(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0004b529 };
+   route = { __identifier("?handleSetAccept@LANAPI@@IAEXPAULANMessage@@PAUBfmeNetAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B540@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B540(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0001cc7e };
+   route = { __identifier("?handleHasMap@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B6A0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B6A0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0004b22c };
+   route = { __identifier("?handleChat@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068ACF0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068ACF0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0003b2e1 };
+   route = { __identifier("?_bfme_handleHasMap_0068ACF0@LANAPI@@IAEXPAULANMessage@@PBUTransportAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068BFA0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068BFA0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0001529e };
+   route = { __identifier("?handleGameStart@LANAPI@@IAEXPAULANMessage@@ABUIPAddr@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068AD80@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068AD80(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0001b03b };
+   route = { __identifier("?deliver@Rva0068AD80@@QAEXPAVOpen268AD80Source@@PBVOpen268AD80Key@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B890@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B890(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_0001786e };
+   route = { __identifier("?handleGameOptions@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068B920@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068B920(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00045593 };
+   route = { __identifier("?handleInActive@LANAPI@@IAEXPAULANMessage@@I@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068ADE0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@@Z absent-from-retail
  void call0068ADE0(RvaLANPacket *msg, const RvaLANAddress *sender) {
   union { void (*raw)(); void (LANAPI::*member)(RvaLANPacket *, const RvaLANAddress *); }
-   route = { j_00046817 };
+   route = { __identifier("?_bfme_handleSerializedGameInfo_0068ADE0@LANAPI@@IAEXPAULANMessage@@PBUTransportAddress@@@Z") };
   (this->*route.member)(msg, sender);
  }
  // ?call0068BAC0@LANAPI@@QAEXPAURvaLANPacket@@PBURvaLANAddress@@_N@Z absent-from-retail

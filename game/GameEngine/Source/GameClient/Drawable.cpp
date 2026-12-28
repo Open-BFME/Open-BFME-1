@@ -1175,8 +1175,8 @@ void Drawable::flashAsSelected( const RGBColor *color ) ///< drawable takes care
 class DrawablePhysicsScriptEngineCall
 {
 };
-extern void j_00003783(void);
-extern void j_00027318(void);
+extern "C" void __identifier("?_bfme_isClientFrameFrozen@ScriptEngine@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00336EF0ByteField@@QBEEXZ")() throw(...);
 typedef Bool (DrawablePhysicsScriptEngineCall::*DrawablePhysicsScriptBoolCall)(void);
 static __forceinline Bool drawablePhysicsClientFrozen(DrawablePhysicsScriptEngineCall *script)
 {
@@ -1185,7 +1185,7 @@ static __forceinline Bool drawablePhysicsClientFrozen(DrawablePhysicsScriptEngin
 		void (*asFunction)(void);
 		DrawablePhysicsScriptBoolCall asMember;
 	} thunk;
-	thunk.asFunction = j_00003783;
+	thunk.asFunction = __identifier("?_bfme_isClientFrameFrozen@ScriptEngine@@QAE_NXZ");
 	return (script->*thunk.asMember)();
 }
 static __forceinline Bool drawablePhysicsScriptFrozen(DrawablePhysicsScriptEngineCall *script)
@@ -1195,7 +1195,7 @@ static __forceinline Bool drawablePhysicsScriptFrozen(DrawablePhysicsScriptEngin
 		void (*asFunction)(void);
 		DrawablePhysicsScriptBoolCall asMember;
 	} thunk;
-	thunk.asFunction = j_00027318;
+	thunk.asFunction = __identifier("?get@Rva00336EF0ByteField@@QBEEXZ");
 	return (script->*thunk.asMember)();
 }
 

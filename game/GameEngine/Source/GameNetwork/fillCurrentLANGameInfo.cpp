@@ -78,7 +78,7 @@ extern LANAPI *TheLAN;
 // 0x68e630 112 prints.  The serializer is
 // ?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z; the call here names the thunk
 // through a function pointer cast that keeps the three-argument cdecl shape.
-void j_00041579();
+extern "C" void __identifier("?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z")() throw(...);
 typedef void (*WriteLANGameInfoFn)(const LANGameInfo *game, char *buffer, unsigned int size);
 
 void fillCurrentLANGameInfo(char *buffer, unsigned int size)
@@ -86,7 +86,7 @@ void fillCurrentLANGameInfo(char *buffer, unsigned int size)
 	if (TheLAN->GetMyGame() != 0) {
 		LANGameInfo *game = TheLAN->GetMyGame();
 		if (game->m_hasLocalPlayer && game->m_slots[0].isLocalPlayer()) {
-			((WriteLANGameInfoFn)&j_00041579)(TheLAN->GetMyGame(), buffer, size);
+			((WriteLANGameInfoFn)&__identifier("?GameInfoToByteBuffer@@YAXPBVGameInfo@@PAEI@Z"))(TheLAN->GetMyGame(), buffer, size);
 			return;
 		}
 	}

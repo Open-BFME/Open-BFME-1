@@ -6,7 +6,7 @@ extern int TheW3DFrameLengthInMsec;
 // ParabolicEaseSetEaseTimesBFME.cpp).  The argument types are this TU's:
 // two ints and a float pushed raw, which is why the call goes through the
 // thunk's own address rather than that name.
-extern void j_0002a1b2();
+extern "C" void __identifier("?setEaseTimes@ParabolicEase@@QAEXMMM@Z")() throw(...);
 
 class BfmeSubGT
 {
@@ -65,7 +65,7 @@ void BfmeSetupGT::bfmeInitGT(int p1, int p2, int p3, int p4, int p5, int p6)
 	m_bfme1b8GT = m_bfme23c4GT;
 
 	union { void (*raw)(); void (BfmeSubGT::*member)(int, int, float); } start;
-	start.raw = ::j_0002a1b2;
+	start.raw = ::__identifier("?setEaseTimes@ParabolicEase@@QAEXMMM@Z");
 	(m_bfmeSubGT.*start.member)(p4, p5, (float)p2);
 
 	m_bfme1d8GT = p6;

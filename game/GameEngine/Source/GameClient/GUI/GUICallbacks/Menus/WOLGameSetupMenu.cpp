@@ -1142,7 +1142,7 @@ void bfmeClearStateVJ( void );
 // BFME's map-transfer predicate receives the game object and answers in al.
 // Retail calls it through the 0x000393FB incremental-link thunk, so the three
 // call sites below bind that thunk through a local function pointer.
-extern void j_000393fb();
+extern "C" void __identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z")() throw(...);
 typedef Bool ( __cdecl *BfmeWolWouldMapTransferFn )( GameInfo *game );
 
 class BfmeVirtualGameSpyInfo
@@ -1393,7 +1393,7 @@ struct BfmeStartGlobalDataView
 
 
 void WOLDisplaySlotList( void );
-extern void j_00006942();
+extern "C" void __identifier("?WOLDisplaySlotList@@YAXXZ")() throw(...);
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -1955,7 +1955,7 @@ static void handlePlayerTemplateSelection(int index)
 			// send around a new slotlist
 			((BfmeTemplateSelectionGameInfo *)myGame)->resetAccepted();
 			((BfmeVirtualGameSpyInfo *)TheGameSpyInfo)->setGameOptions();
-			j_00006942();
+			__identifier("?WOLDisplaySlotList@@YAXXZ")();
 		}
 		else
 		{
@@ -2063,7 +2063,7 @@ static void handleTeamSelection(int index)
 			// send around a new slotlist
 			((BfmeTemplateSelectionGameInfo *)myGame)->resetAccepted();
 			((BfmeVirtualGameSpyInfo *)TheGameSpyInfo)->setGameOptions();
-			j_00006942();
+			__identifier("?WOLDisplaySlotList@@YAXXZ")();
 		}
 		else
 		{
@@ -2157,7 +2157,7 @@ static void StartPressed(void)
 	else
 	{
 		mapDisplayName.format(UnicodeString(L"%hs"), BfmeStartAsciiString(myGame->getMap()));
-		willTransfer = ((BfmeWolWouldMapTransferFn)(void *)j_000393fb)(myGame);
+		willTransfer = ((BfmeWolWouldMapTransferFn)(void *)__identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z"))(myGame);
 	}
 	for( int i = 0; i < MAX_SLOTS; i++ )
 	{
@@ -3631,7 +3631,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 										else
 										{
 											mapDisplayName.format(UnicodeString(L"%hs"), TheGameState->getMapLeafName(game->getMap()).str());
-											willTransfer = ((BfmeWolWouldMapTransferFn)(void *)j_000393fb)(game);
+											willTransfer = ((BfmeWolWouldMapTransferFn)(void *)__identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z"))(game);
 										}
 										if (willTransfer)
 											text.format(TheGameText->fetch("GUI:LocalPlayerNoMapWillTransfer"), BfmeWolWideText::str(mapDisplayName));
@@ -3786,7 +3786,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 									else
 									{
 										mapDisplayName.format(UnicodeString(L"%hs"), game->getMap().str());
-										willTransfer = ((BfmeWolWouldMapTransferFn)(void *)j_000393fb)(game);
+										willTransfer = ((BfmeWolWouldMapTransferFn)(void *)__identifier("?WouldMapTransfer@@YA_NPAVGameInfo@@@Z"))(game);
 									}
 									UnicodeString text;
 									if (willTransfer)

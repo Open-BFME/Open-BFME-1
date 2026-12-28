@@ -26,12 +26,12 @@ struct Rva00771B10Element {
 };
 }
 #include <vector>
-extern void j_000334ec();
-extern void j_0002a801();
+extern "C" void __identifier("?Open2Construct768D20@@YAXPAVOpen2Rec768D20@@ABV1@@Z")() throw(...);
+extern "C" void __identifier("?_M_insert_overflow@?$vector@URva00771B10Element@_STL@@V?$allocator@URva00771B10Element@_STL@@@2@@_STL@@IAEXPAURva00771B10Element@2@ABU32@ABU__false_type@2@I_N@Z")() throw(...);
 struct Rva00771B10Vec : _STL::vector<_STL::Rva00771B10Element,_STL::allocator<_STL::Rva00771B10Element> > {
  void append(const _STL::Rva00771B10Element& r) {
-  if(_M_finish!=_M_end_of_storage._M_data) { typedef void (__cdecl *F)(_STL::Rva00771B10Element*,const _STL::Rva00771B10Element&); ((F)j_000334ec)(_M_finish,r); ++_M_finish; }
-  else { typedef void (Rva00771B10Vec::*M)(_STL::Rva00771B10Element*,const _STL::Rva00771B10Element&,const _STL::__false_type&,unsigned int,bool); union { void (*raw)(); M m; } u; u.raw = j_0002a801; _STL::__false_type tag; (this->*u.m)(_M_finish,r,tag,1,true); }
+  if(_M_finish!=_M_end_of_storage._M_data) { typedef void (__cdecl *F)(_STL::Rva00771B10Element*,const _STL::Rva00771B10Element&); ((F)__identifier("?Open2Construct768D20@@YAXPAVOpen2Rec768D20@@ABV1@@Z"))(_M_finish,r); ++_M_finish; }
+  else { typedef void (Rva00771B10Vec::*M)(_STL::Rva00771B10Element*,const _STL::Rva00771B10Element&,const _STL::__false_type&,unsigned int,bool); union { void (*raw)(); M m; } u; u.raw = __identifier("?_M_insert_overflow@?$vector@URva00771B10Element@_STL@@V?$allocator@URva00771B10Element@_STL@@@2@@_STL@@IAEXPAURva00771B10Element@2@ABU32@ABU__false_type@2@I_N@Z"); _STL::__false_type tag; (this->*u.m)(_M_finish,r,tag,1,true); }
  }
 };
 class SubObjectVisibility00775C70 {

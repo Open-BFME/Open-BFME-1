@@ -104,7 +104,7 @@ private:
 
 
 extern void j_000241e5(void);
-extern void j_00026940(void);
+extern "C" void __identifier("?addWaypoint@TerrainLogic@@QAEXPAVMapObject@@@Z")() throw(...);
 extern void j_0000299b(void);
 
 class TerrainVisual
@@ -168,7 +168,7 @@ Bool TerrainLogic::loadMapAbi(AsciiString filename, ChunkInputStream *stream,
 					void (*generic)(void);
 					AddWaypointCall typed;
 				} addWaypoint;
-				addWaypoint.generic = j_00026940;
+				addWaypoint.generic = __identifier("?addWaypoint@TerrainLogic@@QAEXPAVMapObject@@@Z");
 				(this->*addWaypoint.typed)(object);
 			}
 			object = object->getNext();

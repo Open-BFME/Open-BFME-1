@@ -30,7 +30,7 @@ struct Rva00741250Point
 // 0x741250 215 prints.  Nothing defines the pinned
 // ?finalize@Rva002BC260Goal@@QAEXXZ, so the calls name the thunk through a raw
 // pointer bridge that keeps the thiscall shape.
-void j_00049ae9();
+extern "C" void __identifier("?finalize@Rva002BC260Goal@@QAEXXZ")() throw(...);
 class Rva002BC260Goal
 {
 public:
@@ -103,7 +103,7 @@ void W3DView::rva00741250(Rva00741250Source *source, int a2, int a3, int a4,
 		void (*raw)(void);
 		void (Rva002BC260Goal::*typed)();
 	} finalize;
-	finalize.raw = &j_00049ae9;
+	finalize.raw = &__identifier("?finalize@Rva002BC260Goal@@QAEXXZ");
 	if (alternate) {
 		m_bool23B8 = true;
 		(path->*finalize.typed)();

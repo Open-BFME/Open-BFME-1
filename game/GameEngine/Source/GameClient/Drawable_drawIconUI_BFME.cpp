@@ -223,14 +223,14 @@ extern float g_bfmeDefaultBU;
 #define DRAWABLE_ICON_FOUR 4.0f
 
 extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...);
-extern void j_0001ff91();
-extern void j_00020824();
-extern void j_000211fc();
-extern void j_00021715();
-extern void j_000239ed();
-extern void j_0003251f();
+extern "C" void __identifier("?isLocallyControlled@Object@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?getControllingPlayer@Object@@QBEPAVPlayer@@XZ")() throw(...);
+extern "C" void __identifier("?getSquadNumberForObject@Player@@QBEHPBVObject@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1047A@BfmeA1047@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z")() throw(...);
 extern "C" void __identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ")() throw(...);
-extern void j_00042aff();
+extern "C" void __identifier("?getHealthBoxDimensions@Object@@QBE_NAAM0@Z")() throw(...);
 
 void Drawable::drawIconUI( void )
 {
@@ -244,11 +244,11 @@ void Drawable::drawIconUI( void )
 		return;
 
 	DrawableIconLocals locals;
-	DrawableIconHealthPositionCall healthPosition = { j_000239ed };
+	DrawableIconHealthPositionCall healthPosition = { __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z") };
 	(reinterpret_cast<DrawableIconSelfCall *>( this )->*healthPosition.memberFunction)(
 		locals.m_healthBoxPosition );
 
-	DrawableIconDimensionsCall dimensions = { j_00042aff };
+	DrawableIconDimensionsCall dimensions = { __identifier("?getHealthBoxDimensions@Object@@QBE_NAAM0@Z") };
 	if ( !(reinterpret_cast<DrawableIconObjectCall *>( object )->*dimensions.memberFunction)(
 		locals.m_height, locals.m_width ) )
 		return;
@@ -289,23 +289,23 @@ void Drawable::drawIconUI( void )
 	region->m_right = (Int)(locals.m_left + locals.m_width);
 	region->m_bottom = (Int)(locals.m_top + DRAWABLE_ICON_FOUR);
 
-	DrawableIconQueueCall queue = { j_00021715 };
+	DrawableIconQueueCall queue = { __identifier("?bfmeGo1047A@BfmeA1047@@QAEXHH@Z") };
 	(DRAWABLE_ICON_CLIENT->*queue.memberFunction)( 0, this );
 	if ( ((unsigned char *)object)[ 0x344 ] & 1 )
 		return;
-	DrawableIconKindCall kind = { j_0003251f };
+	DrawableIconKindCall kind = { __identifier("?isKindOf@Thing@@QBE_NW4KindOfType@@@Z") };
 	if ( (reinterpret_cast<DrawableIconObjectCall *>( object )->*kind.memberFunction)( 0x2f ) )
 		return;
 	(DRAWABLE_ICON_CLIENT->*queue.memberFunction)( 1, this );
 	(DRAWABLE_ICON_CLIENT->*queue.memberFunction)( 2, this );
 	if ( ((unsigned char *)this)[ 0x3ac ] == 0 )
 		return;
-	DrawableIconObjectPredicateCall local = { j_0001ff91 };
+	DrawableIconObjectPredicateCall local = { __identifier("?isLocallyControlled@Object@@QBE_NXZ") };
 	if ( !(reinterpret_cast<DrawableIconObjectCall *>( object )->*local.memberFunction)() )
 		return;
-	DrawableIconOwnerCall owner = { j_00020824 };
+	DrawableIconOwnerCall owner = { __identifier("?getControllingPlayer@Object@@QBEPAVPlayer@@XZ") };
 	Player *player = (reinterpret_cast<DrawableIconObjectCall *>( object )->*owner.memberFunction)();
-	DrawableIconPlayerCallValue squadNumber = { j_000211fc };
+	DrawableIconPlayerCallValue squadNumber = { __identifier("?getSquadNumberForObject@Player@@QBEHPBVObject@@@Z") };
 	Int squad = (reinterpret_cast<DrawableIconPlayerCall *>( player )->*squadNumber.memberFunction)( object );
 	if ( squad <= -1 || squad >= 10 )
 		return;

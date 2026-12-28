@@ -91,8 +91,8 @@ char g_rva004CAF70_e[0x20] = { 0 };
 // once, and the next object starts at 0x012F3CE4, so it is 32 bytes like them.
 char g_rva004CAF70_f[0x20] = { 0 };
 
-extern void j_000056c8(void);
-extern void j_0001e4bb(void);
+extern "C" void __identifier("?AreSlotListUpdatesEnabled@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?UpdateSlotList@@YAXPAVGameInfo@@QAPAVGameWindow@@1111PAV2@1@Z")() throw(...);
 extern "C" void __identifier("?updateMapStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@_N@Z")() throw(...);
 
 typedef char (*Rva004CAF70Gate)(void);
@@ -104,7 +104,7 @@ typedef void (__cdecl *Rva004CAF70UpdateMapStartSpots)(LANGameInfo *game,
 
 void lanUpdateSlotList004CAF70(void)
 {
-	if (((Rva004CAF70Gate)j_000056c8)() == 0)
+	if (((Rva004CAF70Gate)__identifier("?AreSlotListUpdatesEnabled@@YA_NXZ"))() == 0)
 		return;
 	if (g_rva004CAF70_gate != 0)
 		return;
@@ -115,7 +115,7 @@ void lanUpdateSlotList004CAF70(void)
 		return;
 	}
 
-	((Rva004CAF70UpdateSlotList)j_0001e4bb)(TheLAN->GetMyGame(), comboBoxPlayer,
+	((Rva004CAF70UpdateSlotList)__identifier("?UpdateSlotList@@YAXPAVGameInfo@@QAPAVGameWindow@@1111PAV2@1@Z"))(TheLAN->GetMyGame(), comboBoxPlayer,
 		g_rva004CAF70_b, g_rva004CAF70_c, g_rva004CAF70_d, g_rva004CAF70_e,
 		buttonStart, g_rva004CAF70_f);
 	((Rva004CAF70UpdateMapStartSpots)__identifier("?updateMapStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@_N@Z"))(TheLAN->GetMyGame(),

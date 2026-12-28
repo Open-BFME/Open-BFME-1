@@ -26,9 +26,9 @@ class Rva0045A000
 };
 
 extern Real getHeightAroundPos(Real x, Real y);
-extern void j_0000a8df(void);
-extern void j_00046fa1(void);
-extern void j_000312a0(void);
+extern "C" void __identifier("?buildCameraTransform@W3DView@@AAEXPAVMatrix3D@@@Z")() throw(...);
+extern "C" void __identifier("?sample@Rva0045A000@@QAEMMM@Z")() throw(...);
+extern "C" void __identifier("?setCameraTransform@W3DView@@AAEXXZ")() throw(...);
 
 class ParabolicEase
 {
@@ -134,7 +134,7 @@ void W3DView::resetCamera(const Coord3D *location, Int milliseconds,
 		void (*function)(void);
 		BuildTransform member;
 	} buildTransform;
-	buildTransform.function = j_0000a8df;
+	buildTransform.function = __identifier("?buildCameraTransform@W3DView@@AAEXPAVMatrix3D@@@Z");
 
 	if (location == 0)
 		location = &m_pos;
@@ -165,7 +165,7 @@ void W3DView::resetCamera(const Coord3D *location, Int milliseconds,
 			void (*function)(void);
 			Sample member;
 		} thunk;
-		thunk.function = j_00046fa1;
+		thunk.function = __identifier("?sample@Rva0045A000@@QAEMMM@Z");
 		terrainHeight = (m_heightField.*thunk.member)(m_pos.x, m_pos.y);
 	}
 
@@ -205,7 +205,7 @@ void W3DView::resetCamera(const Coord3D *location, Int milliseconds,
 			void (*function)(void);
 			void (W3DView::*member)(void);
 		} thunk;
-		thunk.function = j_000312a0;
+		thunk.function = __identifier("?setCameraTransform@W3DView@@AAEXXZ");
 		(this->*thunk.member)();
 	}
 }

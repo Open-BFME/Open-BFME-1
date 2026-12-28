@@ -154,11 +154,11 @@ union BfmeGlobalCall
 // Retail 0x012F4998: use the existing data owner; retain the local pointee view.
 extern class BfmeAptScreenLanLobby *g_rva012F4998LanLobby;
 
-extern void j_000329b1(void);
-extern void j_0002a72a(void);
-extern void j_00039202(void);
+extern "C" void __identifier("?bfmeGo935B@BfmeThing935B@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?bfmeEquals@Gen_000970a0@@QBEHPBV1@@Z")() throw(...);
+extern "C" void __identifier("?lanUpdateSlotList004CAF70@@YAXXZ")() throw(...);
 extern void j_0001c9d6(void);
-extern void j_000467bd(void);
+extern "C" void __identifier("?apply@Rva00516B50@@QAEXXZ")() throw(...);
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/LANAPI.h
 class LANAPI
@@ -253,7 +253,7 @@ Bool LANAPI::_bfme_onSerializedGameInfo_00689170(
 		return false;
 
 	BfmeGuardCheckCall guardCheck;
-	guardCheck.asVoid = reinterpret_cast<void *>(j_000329b1);
+	guardCheck.asVoid = reinterpret_cast<void *>(__identifier("?bfmeGo935B@BfmeThing935B@@QAEDXZ"));
 	if ((reinterpret_cast<BfmeSerializedInfoGuard *>(m_currentGame)
 		->*guardCheck.asMember)())
 		return false;
@@ -271,7 +271,7 @@ Bool LANAPI::_bfme_onSerializedGameInfo_00689170(
 			const char *slot = (const char *)
 				((UnsignedInt)m_currentGame + (UnsignedInt)offset + 0x88);
 			BfmeEqualsCall equalsCall;
-			equalsCall.asVoid = reinterpret_cast<void *>(j_0002a72a);
+			equalsCall.asVoid = reinterpret_cast<void *>(__identifier("?bfmeEquals@Gen_000970a0@@QBEHPBV1@@Z"));
 			if ((UnsignedByte)(((Gen_000970a0 *)slot)
 				->*equalsCall.asMember)(
 				(const Gen_000970a0 *)_bfme_localAddress()))
@@ -292,7 +292,7 @@ accepted:
 	if (reinterpret_cast<BfmeObj935C *>(g_rva012F4998LanLobby))
 		reinterpret_cast<BfmeObj935C *>(g_rva012F4998LanLobby)->m_bfmeFlag = 1;
 	else
-		j_00039202();
+		__identifier("?lanUpdateSlotList004CAF70@@YAXXZ")();
 
 	BfmeObj935C *global = reinterpret_cast<BfmeObj935C *>(g_rva012F4998LanLobby);
 	if (!global)
@@ -300,7 +300,7 @@ accepted:
 	else
 	{
 		BfmeGlobalCall globalCall;
-		globalCall.asVoid = reinterpret_cast<void *>(j_000467bd);
+		globalCall.asVoid = reinterpret_cast<void *>(__identifier("?apply@Rva00516B50@@QAEXXZ"));
 		(global->*globalCall.asMember)();
 	}
 	g_Va012F7734 = 0;

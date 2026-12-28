@@ -28,8 +28,8 @@ struct BfmeA1087ShroudView
 // Retail reaches both radar helpers through incremental-link thunks:
 // ILT 0x26099 -> Radar::worldToRadar (0x106D20), ILT 0x827E -> the aspect
 // helper (0x106F20). The calls are routed through the thunks directly.
-extern void j_00026099();
-extern void j_0000827e();
+extern "C" void __identifier("?worldToRadar@Radar@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("?computeAspect@Rva00106F20Radar@@QAEXPAM0@Z")() throw(...);
 
 class Route012F7FE0 {};
 
@@ -119,14 +119,14 @@ struct Rva006C23B0RadarPoint
 static __forceinline void bfmeJ00026099(void *self, const Coord3D *world, ICoord2D *out)
 {
 	typedef bool (Route012F7FE0::*WorldToRadar)(const Coord3D *, ICoord2D *);
-	union { void (*fn)(); WorldToRadar call; } toRadar = { j_00026099 };
+	union { void (*fn)(); WorldToRadar call; } toRadar = { __identifier("?worldToRadar@Radar@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z") };
 	(((Route012F7FE0 *)self)->*toRadar.call)(world, out);
 }
 
 static __forceinline void bfmeJ0000827e(void *self, float *xRatio, float *yRatio)
 {
 	typedef int (Rva00106F20Radar::*ComputeAspect)(float *, float *) const;
-	union { void (*fn)(); ComputeAspect call; } aspect = { j_0000827e };
+	union { void (*fn)(); ComputeAspect call; } aspect = { __identifier("?computeAspect@Rva00106F20Radar@@QAEXPAM0@Z") };
 	(((Rva00106F20Radar *)self)->*aspect.call)(xRatio, yRatio);
 }
 

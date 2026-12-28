@@ -20,12 +20,12 @@ struct Rva007656B0Record {
 };
 // Stored callback is the address-preserved ILT 000236D7 -> 0075B710.
 // Its existing matched set(Rva0075B710Obj*, int) writes receiver+0xC8.
-void __cdecl j_000236d7();
+extern "C" void __identifier("?set@@YAXPAURva0075B710Obj@@H@Z")() throw(...);
 void __cdecl extractNugget007656B0(const FxNugget007764E0 *nugget,Rva0076CEE0Element *out)
 {
  Rva007656B0Record record=*(const Rva007656B0Record*)((const char*)nugget+0xb4);
  out->at14=(int)nugget;
- out->at18=(int)&j_000236d7;
+ out->at18=(int)&__identifier("?set@@YAXPAURva0075B710Obj@@H@Z");
  out->at00=record.at00;
  out->at04=record.at04;
  out->at08=record.at08;

@@ -15,7 +15,7 @@ class __node_alloc
 	static void __cdecl _M_deallocate(void *block, unsigned int bytes);
 };
 }
-extern void j_000042a5();
+extern "C" void __identifier("?drawIconUI@Drawable@@QAEXH@Z")() throw(...);
 
 class Display
 {
@@ -91,7 +91,7 @@ void GameClient::drawIconUIGroup(int stage)
 	IconNode *node = m_iconLists[stage]->m_next;
 	while (node != m_iconLists[stage])
 	{
-		DrawIconUIValue drawIconUI = { j_000042a5 };
+		DrawIconUIValue drawIconUI = { __identifier("?drawIconUI@Drawable@@QAEXH@Z") };
 		(node->m_drawable->*drawIconUI.member)(stage);
 		node = node->m_next;
 	}

@@ -23,7 +23,7 @@ public:
 };
 
 float getHeightAroundPos(float x, float y);	// matched 0x0073A9B0; formerly reached as d_0073a9b0
-extern void j_00046fa1( void );
+extern "C" void __identifier("?sample@Rva0045A000@@QAEMMM@Z")() throw(...);
 
 class W3DView
 {
@@ -87,7 +87,7 @@ void W3DView::setZoomToDefault()
 			void ( *function )( void );
 			Sample member;
 		} thunk;
-		thunk.function = j_00046fa1;
+		thunk.function = __identifier("?sample@Rva0045A000@@QAEMMM@Z");
 		terrainHeight = ( m_heightField.*thunk.member )( m_pos.x, m_pos.y );
 	}
 

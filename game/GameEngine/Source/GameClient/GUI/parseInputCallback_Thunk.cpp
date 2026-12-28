@@ -72,7 +72,7 @@ Bool parseInputCallback(char *token, WinInstanceData *instData, char *line, void
 class Gen_00C700B0Target;
 extern Gen_00C700B0Target TheBfmeObject_00C700B0;
 void *g_Va012F2554 = 0;
-void j_00015a28();
+extern "C" void __identifier("?rva00105480@FunctionLexicon@@QAEPAXW4NameKeyType@@W4TableIndex@1@@Z")() throw(...);
 class Rva00105480 {
 public:
  void *call(NameKeyType key, int index);
@@ -84,7 +84,7 @@ static __forceinline void *callRva00105480(FunctionLexicon *self, NameKeyType ke
   void (__cdecl *raw)();
   void *(Rva00105480::*member)(NameKeyType, int);
  } entry;
- entry.raw = j_00015a28;
+ entry.raw = __identifier("?rva00105480@FunctionLexicon@@QAEPAXW4NameKeyType@@W4TableIndex@1@@Z");
  return (((Rva00105480 *)self)->*entry.member)(key, index);
 }
 // Open BFME 2: Code/GameEngine/Source/GameClient/GUI/GameWindowManagerScript_parseWinClass.cpp.

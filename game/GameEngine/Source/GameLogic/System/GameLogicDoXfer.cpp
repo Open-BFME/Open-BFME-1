@@ -111,24 +111,24 @@ struct Rva00391C40ErrorStorage
     int tagValue;
 };
 extern "C" void __identifier("?getFinalOverride@Overridable@@QBEPBV1@XZ")() throw(...);
-extern void j_00008170();
-extern void j_0000c9b4();
+extern "C" void __identifier("??A?$hash_map@VAsciiString@@W4Rva0038EE10Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva0038EE10Mapped@@@_STL@@@6@@_STL@@QAEAAW4Rva0038EE10Mapped@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?Rva0010C3C0@@YAAAVXfer@@PAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
 extern void j_00010898();
-extern void j_00015d7a();
-extern void j_00017a12();
-extern void j_0001e0c9();
-extern void j_0001e759();
+extern "C" void __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z")() throw(...);
+extern "C" void __identifier("?Rva0010BFC0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
+extern "C" void __identifier("?xferObjectTOC@GameLogic@@AAEXAAVXfer@@@Z")() throw(...);
 extern void j_000226ec();
-extern void j_00028560();
-extern void j_0002e523();
-extern void j_0002fb80();
-extern void j_00030bb1();
-extern void j_00033a96();
-extern void j_0003b59d();
+extern "C" void __identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoBRA@BfmeThingBRA@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("??0BfmeList950B@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?findTOCEntryByName@GameLogic@@AAEPAUObjectTOCEntry@1@VAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("??A?$hash_map@VAsciiString@@W4BuildableStatus@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@W4BuildableStatus@@@_STL@@@_STL@@@_STL@@QAEAAW4BuildableStatus@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")() throw(...);
 extern "C" void __identifier("?Rva0010BDE0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")() throw(...);
-extern void j_000424b0();
-extern void j_0004494a();
-extern void j_00045935();
+extern "C" void __identifier("?prepareLogicForObjectLoad@GameLogic@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z")() throw(...);
+extern "C" void __identifier("?Rva0009FBB0@Gen0009FBB0Owner@@QAEXVUnicodeString@@@Z")() throw(...);
 extern void j_00046b82();
 extern void j_00047767();
 extern void Rva009EBAC0(int);
@@ -147,7 +147,7 @@ class SkirmishPreferences
         {
             void (*raw)();
             P member;
-        } r = {j_0002e523};
+        } r = {__identifier("?bfmeGoBRA@BfmeThingBRA@@QAE_NXZ")};
         (this->*r.member)();
     }
 };
@@ -166,13 +166,13 @@ class Rva00391C40BlockView
 inline void transferId(Xfer *xfer, unsigned *p)
 {
     typedef void(__cdecl * P)(Xfer *, unsigned *);
-    ((P)j_0000c9b4)(xfer, p);
+    ((P)__identifier("?Rva0010C3C0@@YAAAVXfer@@PAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, p);
 }
 #include "Common/Enums/BuildableStatus.h"
 inline void transferBuildable(Xfer *xfer, BuildableStatus *p)
 {
     typedef void(__cdecl * P)(Xfer *, BuildableStatus *);
-    ((P)j_0001e0c9)(xfer, p);
+    ((P)__identifier("?Rva0010BFC0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z"))(xfer, p);
 }
 inline void transferDifficulty(Xfer *xfer, int *p)
 {
@@ -265,7 +265,7 @@ struct Rva00391C40Extra
         {
             void (*raw)();
             P member;
-        } r = {j_0002fb80};
+        } r = {__identifier("??0BfmeList950B@@QAE@XZ")};
         (this->*r.member)();
     }
     ~Rva00391C40Extra()
@@ -275,7 +275,7 @@ struct Rva00391C40Extra
         {
             void (*raw)();
             P member;
-        } r = {j_00015d7a};
+        } r = {__identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ")};
         (this->*r.member)();
     }
 };
@@ -293,7 +293,7 @@ class Rva00391C40Thing
         {
             void (*raw)();
             P member;
-        } r = {j_00017a12};
+        } r = {__identifier("?rva00144DC0@ThingTemplate@@QAEXAAVAssetList@@PAX@Z")};
         (this->*r.member)(extra, flag);
     }
 };
@@ -341,7 +341,7 @@ struct Rva00391C40Factory
         {
             void (*raw)();
             P member;
-        } r = {j_00028560};
+        } r = {__identifier("?findTemplate@BfmeThingFactory@@QAEPBVThingTemplate@@ABVAsciiString@@@Z")};
         return (this->*r.member)(name);
     }
     Rva00391C40Object *create(Rva00391C40Thing *t, Rva00391C40Team *team, const Rva00391C40StatusBits &status,
@@ -353,7 +353,7 @@ struct Rva00391C40Factory
         {
             void (*raw)();
             P member;
-        } r = {j_0004494a};
+        } r = {__identifier("?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z")};
         return (this->*r.member)(t, team, status, id);
     }
 };
@@ -366,7 +366,7 @@ struct Rva00391C40Control
         {
             void (*raw)();
             P member;
-        } r = {j_0003b59d};
+        } r = {__identifier("?findCommandButton@ControlBar@@QAEPBVCommandButton@@ABVAsciiString@@@Z")};
         return (this->*r.member)(name);
     }
 };
@@ -416,7 +416,7 @@ struct Rva00391C40Complete
         {
             void (*raw)();
             P member;
-        } r = {j_0001e759};
+        } r = {__identifier("?xferObjectTOC@GameLogic@@AAEXAAVXfer@@@Z")};
         (this->*r.member)(xfer);
     }
     void prepare()
@@ -426,7 +426,7 @@ struct Rva00391C40Complete
         {
             void (*raw)();
             P member;
-        } r = {j_000424b0};
+        } r = {__identifier("?prepareLogicForObjectLoad@GameLogic@@AAEXXZ")};
         (this->*r.member)();
     }
 };
@@ -489,7 +489,7 @@ void GameLogic::DoXfer(Xfer &xfer)
             {
                 void (*raw)();
                 P member;
-            } r = {j_00045935};
+            } r = {__identifier("?Rva0009FBB0@Gen0009FBB0Owner@@QAEXVUnicodeString@@@Z")};
             (prefs.*r.member)(name);
             prefs.writeRoute();
         }
@@ -522,7 +522,7 @@ void GameLogic::DoXfer(Xfer &xfer)
             {
                 void (*raw)();
                 P member;
-            } r = {j_00030bb1};
+            } r = {__identifier("?findTOCEntryByName@GameLogic@@AAEPAUObjectTOCEntry@1@VAsciiString@@@Z")};
             Rva00391C40Entry *entry = (owner->*r.member)(obj->get()->at020);
             if (!entry)
                 {
@@ -611,7 +611,7 @@ void GameLogic::DoXfer(Xfer &xfer)
                 break;
             BuildableStatus value;
             transferBuildable(&xfer, &value);
-            at00c.index(name, j_00033a96) = value;
+            at00c.index(name, __identifier("??A?$hash_map@VAsciiString@@W4BuildableStatus@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@W4BuildableStatus@@@_STL@@@_STL@@@_STL@@QAEAAW4BuildableStatus@@ABVAsciiString@@@Z")) = value;
         }
     }
     xfer == at091;
@@ -653,7 +653,7 @@ void GameLogic::DoXfer(Xfer &xfer)
             CommandButton *button = 0;
             if (!value.isEmpty())
                 button = ((Rva00391C40Control *)TheControlBar)->find(value);
-            at020.index(name, j_00008170) = button;
+            at020.index(name, __identifier("??A?$hash_map@VAsciiString@@W4Rva0038EE10Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva0038EE10Mapped@@@_STL@@@6@@_STL@@QAEAAW4Rva0038EE10Mapped@@ABVAsciiString@@@Z")) = button;
         }
     }
     xfer == at08c;

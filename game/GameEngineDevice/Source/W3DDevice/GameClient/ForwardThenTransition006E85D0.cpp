@@ -5,8 +5,8 @@
 // W3DDisplay transition-state sub-object). Neither callee carries a proven
 // name, so this lands under an address-derived name per the exact-match rule.
 
-void j_0004adb3();
-extern void j_0002f7fc();
+extern "C" void __identifier("?update@Display@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?update@Rva006E8310TransitionState@@QAEXXZ")() throw(...);
 
 class MemberUnknown006E85D0
 {
@@ -33,6 +33,6 @@ private:
 
 void Chain006E85D0::forwardThenTransition(void)
 {
-	j_0004adb3();
-	call0<void>(j_0002f7fc, &m_transition);
+	__identifier("?update@Display@@UAEXXZ")();
+	call0<void>(__identifier("?update@Rva006E8310TransitionState@@QAEXXZ"), &m_transition);
 }

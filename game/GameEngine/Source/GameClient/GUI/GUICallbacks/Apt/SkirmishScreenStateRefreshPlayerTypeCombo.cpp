@@ -64,7 +64,7 @@ void GadgetComboBoxSetText(GameWindow *comboBox, UnicodeString text);
 // (it scans the global skirmish state's eight player-type combos at
 // +0x68..+0x88 for the hovered list box). Its body is still a dump, so the
 // pushed address is claimed by its thunk placeholder.
-void j_0002d727(void);
+extern "C" void __identifier("?Rva00524B40Tooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z")() throw(...);
 
 // The combo box user data; +0x28 is the drop-down list box, the window the
 // tooltip callback above compares against.
@@ -210,7 +210,7 @@ void SkirmishScreenState::refreshPlayerTypeCombo00527220(int index)
 	Rva00527220ComboData *data =
 		(Rva00527220ComboData *)m_playerTypeCombos[index]->winGetUserData();
 	GameWindow *listBox = (data && data->m_listBox) ? data->m_listBox : 0;
-	listBox->winSetTooltipFunc((GameWinTooltipFunc)j_0002d727);
+	listBox->winSetTooltipFunc((GameWinTooltipFunc)__identifier("?Rva00524B40Tooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z"));
 
 	Bool allowAI = true;
 	if (m_game && !m_owner->contains(m_game))

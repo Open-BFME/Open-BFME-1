@@ -13,7 +13,7 @@ class PlayerList;
 extern PlayerList *ThePlayerList;
 static inline BfmeGlobDSV *thePlayersView() { return (BfmeGlobDSV *)ThePlayerList; }
 
-extern void j_000313a9();
+extern "C" void __identifier("?processPathfindQueue@Pathfinder@@QAEXXZ")() throw(...);
 
 class BfmeSubDSV
 {
@@ -28,6 +28,6 @@ struct BfmeThingDSV
 
 void BfmeThingDSV::bfmeGoDSV()
 {
-	((void (__fastcall *)(BfmeSubDSV *))j_000313a9)(m_bfmeSub);
+	((void (__fastcall *)(BfmeSubDSV *))__identifier("?processPathfindQueue@Pathfinder@@QAEXXZ"))(m_bfmeSub);
 	thePlayersView()->bfmeRunDSV();
 }

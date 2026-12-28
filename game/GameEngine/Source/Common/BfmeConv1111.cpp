@@ -7,8 +7,8 @@
 // symbol, so each is invoked through a typed member-function pointer (the
 // convention MapMetaData_assign.cpp already uses) which keeps the retail
 // ECX/stack ABI and the call target address unchanged.
-extern void j_000097be(void);
-extern void j_00014fe7(void);
+extern "C" void __identifier("??1?$vector@UGen004766B0@@V?$allocator@UGen004766B0@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?unlinkFont@FontLibrary@@IAEXPAVGameFont@@@Z")() throw(...);
 
 // The list node's key object; retail never names its type here.
 class BfmeK1111
@@ -84,7 +84,7 @@ void BfmeW1111::bfmeGo1111A(void)
 				EndFunction member;
 			} fnEnd;
 
-			fnEnd.raw = j_000097be;
+			fnEnd.raw = __identifier("??1?$vector@UGen004766B0@@V?$allocator@UGen004766B0@@@_STL@@@_STL@@QAE@XZ");
 			(k->*fnEnd.member)();
 			::operator delete(k);
 		}
@@ -100,7 +100,7 @@ void BfmeW1111::bfmeGo1111A(void)
 			UnlinkFunction member;
 		} fnUnlink;
 
-		fnUnlink.raw = j_00014fe7;
+		fnUnlink.raw = __identifier("?unlinkFont@FontLibrary@@IAEXPAVGameFont@@@Z");
 		(this->*fnUnlink.member)(e);
 		m_bfmeVt->m_bfme28(e);
 		if (e)

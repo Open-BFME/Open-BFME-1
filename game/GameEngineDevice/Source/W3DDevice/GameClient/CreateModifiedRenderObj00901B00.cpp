@@ -45,13 +45,13 @@ private:
 };
 // Address-only call bridge: the ledger still gives the target an unrelated
 // AnimSet instantiation name. Do not add a conflicting second body identity.
-extern void j_00008f17();
+extern "C" void __identifier("?push_back@?$vector@UAnimSet@GenericObjectCreationNugget@@V?$allocator@UAnimSet@GenericObjectCreationNugget@@@_STL@@@_STL@@QAEXABUAnimSet@GenericObjectCreationNugget@@@Z")() throw(...);
 extern void j_0000b109();
 static __forceinline void appendString00901B00(_STL::vector<_STL::string> &out, const _STL::string &value)
 {
  typedef void (_STL::vector<_STL::string>::*Operation)(const _STL::string &);
  union { void *address; Operation method; } call;
- call.address = reinterpret_cast<void *>(j_00008f17);
+ call.address = reinterpret_cast<void *>(__identifier("?push_back@?$vector@UAnimSet@GenericObjectCreationNugget@@V?$allocator@UAnimSet@GenericObjectCreationNugget@@@_STL@@@_STL@@QAEXABUAnimSet@GenericObjectCreationNugget@@@Z"));
  (out.*call.method)(value);
 }
 class Rva00900FF0VecOfVec;

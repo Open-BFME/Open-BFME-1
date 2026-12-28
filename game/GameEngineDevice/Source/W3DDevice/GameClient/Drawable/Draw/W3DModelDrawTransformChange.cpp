@@ -79,14 +79,14 @@ class BFMERopeDrawableGetPositionShim { public: const Coord3D *get() const; };
 class BfmeCalc919G { public: int bfmeCalc919G(); };
 // The existing address-named ILT is used because the canonical WorldHeightMap
 // header does not yet declare its independently recovered BFME member.
-void j_0001b572();
+extern "C" void __identifier("?rva0074B480@WorldHeightMap@@QAEXPBUCoord3D@@M_N@Z")() throw(...);
 class Rva00763620Map {
 public:
     void update(const Coord3D *position, float radius, bool value) {
         typedef void (Rva00763620Map::*Method)(const Coord3D *, float, bool);
-        typedef char CheckedMemberPointerWidth[sizeof(Method) == sizeof(&j_0001b572) ? 1 : -1];
+        typedef char CheckedMemberPointerWidth[sizeof(Method) == sizeof(&__identifier("?rva0074B480@WorldHeightMap@@QAEXPBUCoord3D@@M_N@Z")) ? 1 : -1];
         union { void (*entry)(); Method method; } call;
-        call.entry = &j_0001b572;
+        call.entry = &__identifier("?rva0074B480@WorldHeightMap@@QAEXPBUCoord3D@@M_N@Z");
         (this->*call.method)(position, radius, value);
     }
 };

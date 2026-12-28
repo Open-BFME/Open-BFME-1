@@ -14,7 +14,7 @@
 // ahead of the spill instead of anchoring the spill to the statement.
 
 // Retail calls the flag value through incremental-link thunk 0x0002CA61.
-extern void j_0002ca61();
+extern "C" void __identifier("?rva001CABE0@BfmeSubBIC@@QAEHXZ")() throw(...);
 
 class ObjectAttemptDamageFlagHook
 {
@@ -23,7 +23,7 @@ public:
 	{
 		typedef int (ObjectAttemptDamageFlagHook::*Fn)();
 		union { void (*raw)(); Fn member; } fn;
-		fn.raw = j_0002ca61;
+		fn.raw = __identifier("?rva001CABE0@BfmeSubBIC@@QAEHXZ");
 		return (this->*fn.member)();
 	}
 

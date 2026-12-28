@@ -80,12 +80,12 @@ public:
 };
 
 // Retail reaches the 0x000D6CF0 body through ILT 0x0003573D.
-extern void j_0003573d();
+extern "C" void __identifier("?xfer@Rva000D6CF0BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
 class Route0003573D {};
 static __forceinline void callRva000D6CF0(void *self, BfmeSeedTarget *target)
 {
 	typedef void (Route0003573D::*Fn)(BfmeSeedTarget *);
-	union { void (*fn)(); Fn call; } route = { j_0003573d };
+	union { void (*fn)(); Fn call; } route = { __identifier("?xfer@Rva000D6CF0BitFlags@@QAEXPAVXfer@@@Z") };
 	(((Route0003573D *)self)->*route.call)(target);
 }
 

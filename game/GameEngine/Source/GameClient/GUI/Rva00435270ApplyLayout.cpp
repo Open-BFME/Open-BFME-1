@@ -98,8 +98,8 @@ public:
 extern void *g_Rva00F36E5C; // VA 01336E5C debug manager cell (data_rows.csv owner)
 #define TheBfmeAwakenDebug (static_cast<BfmeAwakenDebug *>(g_Rva00F36E5C))
 extern void _bfme_debugRecordCallsite( Int kind );
-extern void j_0001ce9f();
-extern void j_00007356();
+extern "C" void __identifier("?refresh@Rva00435270Layout@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?setRect@Rva00435270Layout@@AAEXMMMMHH@Z")() throw(...);
 
 class Rva00435270Layout
 {
@@ -144,10 +144,10 @@ void Rva00435270Layout::apply( void )
 	if( !isReady() )
 		return;
 	union { void (*entry)(); void (Rva00435270Layout::*member)(); } refreshCall;
-	refreshCall.entry = j_0001ce9f;
+	refreshCall.entry = __identifier("?refresh@Rva00435270Layout@@AAEXXZ");
 	(this->*refreshCall.member)();
 	union { void (*entry)(); void (Rva00435270Layout::*member)(Real, Real, Real, Real, Int, Int); } setRectCall;
-	setRectCall.entry = j_00007356;
+	setRectCall.entry = __identifier("?setRect@Rva00435270Layout@@AAEXMMMMHH@Z");
 	(this->*setRectCall.member)(m_left4C, m_top50, m_right54, m_bottom58, m_owner2C, 1);
 	setRange( 0, (Int)m_top50, (Int)m_split60 );
 	setRange( 1, (Int)m_split60, (Int)m_split68 );

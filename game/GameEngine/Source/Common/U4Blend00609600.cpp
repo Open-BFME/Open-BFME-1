@@ -5,7 +5,7 @@
 // lo + (hi - lo) * t into a Coord3D out-parameter.
 
 // ILT 0x00038EBF routes to the curve evaluator at 0x0006A520; retail calls through it.
-extern void j_00038ebf();
+extern "C" void __identifier("?evaluate@U4Curve006095D0@@QBEMH@Z")() throw(...);
 
 class U4Curve006095D0
 {
@@ -16,7 +16,7 @@ public:
 	float evaluate(float t) const
 	{
 		typedef float (U4Curve006095D0::*Evaluate)(float) const;
-		union { void (*fn)(); Evaluate call; } route = { j_00038ebf };
+		union { void (*fn)(); Evaluate call; } route = { __identifier("?evaluate@U4Curve006095D0@@QBEMH@Z") };
 		return (this->*route.call)(t);
 	}
 };

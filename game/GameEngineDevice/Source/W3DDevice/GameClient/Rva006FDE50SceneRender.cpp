@@ -22,11 +22,11 @@ extern GameLogic* TheGameLogic;
 
 extern unsigned char g_006fc8d0;
 extern float g_Va012F8268[3],g_Va012F825C[3],g_Va012BAC4C,g_Va012F8274;
-extern void j_00022c96(); extern void j_0000aadd(); extern void j_00014380();
+extern "C" void __identifier("?isGamePaused@BfmeGameLogicPause@@QAE_NXZ")() throw(...); extern void j_0000aadd(); extern void j_00014380();
 float Rva00063E70Bezier(float,float,float,float); extern void j_00035d69(); extern void j_000460a1();
 static bool paused(void* self) {
  struct Thunk { bool call(); }; typedef bool (Thunk::*F)();
- union { void (*raw)(); F member; } f; f.raw=j_00022c96;
+ union { void (*raw)(); F member; } f; f.raw=__identifier("?isGamePaused@BfmeGameLogicPause@@QAE_NXZ");
  return (reinterpret_cast<Thunk*>(self)->*f.member)();
 }
 static void disable(void* self) {

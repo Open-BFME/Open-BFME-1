@@ -1698,7 +1698,7 @@ public:
 	bool m_cameraConstraintValid;
 };
 
-extern void j_00046fa1(void);
+extern "C" void __identifier("?sample@Rva0045A000@@QAEMMM@Z")() throw(...);
 
 class BfmeSubETH
 {
@@ -1785,7 +1785,7 @@ void W3DView::lookAt( const Coord3D *o )
 			void (*function)(void);
 			Sample member;
 		} thunk;
-		thunk.function = j_00046fa1;
+		thunk.function = __identifier("?sample@Rva0045A000@@QAEMMM@Z");
 		groundHeight = (((Rva0045A000 *)((char *)this + 0x2448))->*thunk.member)(viewPos->x, ((BfmeW3DViewCameraFields *)this)->m_pos.y);
 	}
 	Real oldGroundLevel = groundState->m_groundLevel;

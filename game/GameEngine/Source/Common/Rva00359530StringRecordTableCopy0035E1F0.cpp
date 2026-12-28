@@ -58,7 +58,7 @@ class BfmeSecondY;
 void bfmeUnregisterY(BfmeSecondY *table);
 
 // ILT 0x0002DE52 (thunks_021.cpp): _Construct body at 0x003550F0 (Open2Construct.cpp).
-extern void j_0002de52();
+extern "C" void __identifier("?Open2Construct3550F0@@YAXPAVOpen2Rec3550F0@@ABV1@@Z")() throw(...);
 namespace _STL
 {
 template<class Type> void _Construct(Type *dest, const Type &src);
@@ -79,7 +79,7 @@ struct Rva0035B130Element
 };
 template<> inline void _Construct<Rva0035B130Element>(Rva0035B130Element *dest, const Rva0035B130Element &src)
 {
-    ((void (__cdecl *)(Rva0035B130Element *, const Rva0035B130Element &))::j_0002de52)(dest, src);
+    ((void (__cdecl *)(Rva0035B130Element *, const Rva0035B130Element &))::__identifier("?Open2Construct3550F0@@YAXPAVOpen2Rec3550F0@@ABV1@@Z"))(dest, src);
 }
 template<> void vector<Rva0035B130Element>::_M_clear();
 // ??$__uninitialized_copy@URva0035B130Element@_STL@@@_STL@@YAPAURva0035B130Element@0@PAU10@00@Z absent-from-retail

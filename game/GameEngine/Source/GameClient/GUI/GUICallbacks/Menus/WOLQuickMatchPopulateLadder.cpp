@@ -109,21 +109,21 @@ extern GameSpyInfoInterface *TheGameSpyInfo;
 extern int GameSpyColor[];
 static bool isPopulatingLadderBox = false;
 // Retail validity call: ECX is LadderInfo, no stack arguments, bool in AL.
-extern void j_0001ccba();
+extern "C" void __identifier("?method@Rva0062A7D0Owner@@QAE_NXZ")() throw(...);
 // Retail side-population call: menu receiver plus side and ladder pointer.
-extern void j_00035701();
+extern "C" void __identifier("?rva005082D0@BfmeAptScreenQuickMatchMenu@@QAEXHTRva005082D0ListArg@@@Z")() throw(...);
 class Rva0062A7D0Owner { public: bool method(); };
 inline bool rva0062A7D0Valid(const LadderInfo *p) {
  typedef bool (Rva0062A7D0Owner::*Method)();
  union { void (*raw)(); Method member; } f;
- f.raw=j_0001ccba;
+ f.raw=__identifier("?method@Rva0062A7D0Owner@@QAE_NXZ");
  return (((Rva0062A7D0Owner*)p)->*f.member)();
 }
 class Rva005082D0Owner {};
 typedef void (Rva005082D0Owner::*Rva005082D0Method)(int,const LadderInfo*);
 inline Rva005082D0Method rva005082D0Method() {
  union { void (*raw)(); Rva005082D0Method member; } f;
- f.raw=j_00035701;
+ f.raw=__identifier("?rva005082D0@BfmeAptScreenQuickMatchMenu@@QAEXHTRva005082D0ListArg@@@Z");
  return f.member;
 }
 void BfmeQuickMatchLadderPanel::populateLadderList()
