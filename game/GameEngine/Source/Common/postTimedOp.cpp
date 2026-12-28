@@ -52,7 +52,7 @@ extern "C" void __identifier("?bfmeAppend@Gen_0007b5a0@@QAEXPAX@Z")() throw(...)
 class TimedOperationList
 {
 public:
-	__forceinline void append(void *value)
+	__declspec(dllimport) __forceinline void append(void *value)
 	{
 		union { void (*symbol)(); void (TimedOperationList::*member)(void *); } call;
 		call.symbol = &__identifier("?bfmeAppend@Gen_0007b5a0@@QAEXPAX@Z");
