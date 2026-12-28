@@ -5,7 +5,7 @@ extern "C" int *__identifier("?m_oldRenderSurface@W3DShaderManager@@1PAUIDirect3
 extern "C" int *__identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A");
 #define g_bfmeB986B __identifier("?m_newRenderSurface@W3DShaderManager@@1PAUIDirect3DSurface8@@A")
 extern int ZoomCurrentFrame;
-extern char *g_bfmePtr986B;
+char *g_bfmePtr986B;
 extern "C" char __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")[];
 #define g_bfmeTarget986B __identifier("?g_rva013071E4Object@@3VRva007D3580@@A")
 

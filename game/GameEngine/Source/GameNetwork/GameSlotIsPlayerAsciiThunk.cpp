@@ -34,5 +34,5 @@ bool GameSlot::isPlayer(AsciiString userName) const
 {
 	UnicodeString uName;
 	uName.translate(userName);
-	return (m_state == SLOT_PLAYER && !m_name.compareNoCase(uName));
+	return (m_state == SLOT_PLAYER && !reinterpret_cast<const StringBase<unsigned short> *>(&m_name)->compareNoCase(*reinterpret_cast<const StringBase<unsigned short> *>(&uName)));
 }
