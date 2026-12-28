@@ -9,3 +9,8 @@ void __stdcall Rva00A2D40DF2IEnd(unsigned int controlWord)
 {
 	__asm fldcw word ptr controlWord
 }
+
+void __stdcall Rva00A30A37F2IEnd(unsigned int controlWord)
+{
+	__asm fldcw word ptr controlWord
+}
