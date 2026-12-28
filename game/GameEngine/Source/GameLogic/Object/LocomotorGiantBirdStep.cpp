@@ -106,11 +106,21 @@ public:
 	Coord3D m_goal;
 };
 
+class BfmeVec3GK;
+// Retail 0x00148800 is matched as bfmeTryGK in BfmeConv2065.cpp (ignores ECX).
+extern bool __stdcall bfmeTryGK( BfmeObjGK *path, Real distance, BfmeVec3GK *result );
 class AerialPathfinder
 {
 public:
 	Bool rva00148800( BfmeObjGK *path, Real distance, Coord3D *result );
 };
+typedef Bool (AerialPathfinder::*AerialRangeFn)( BfmeObjGK *, Real, Coord3D * );
+static __forceinline AerialRangeFn aerialRangeFn()
+{
+	union { bool (__stdcall *raw)( BfmeObjGK *, Real, BfmeVec3GK * ); AerialRangeFn member; } u;
+	u.raw = bfmeTryGK;
+	return u.member;
+}
 
 extern AerialPathfinder *TheAerialPathfinder;
 
@@ -204,7 +214,8 @@ public:
 			notifyModelConditionChanged();
 		}
 	}
-	const GeometryInfo &getGeometryInfo() const { return m_geometryInfo; }
+	// Renamed locally to avoid COMDAT conflict with Object::getGeometryInfo.
+	const GeometryInfo &getGeometryInfo_LocalView() const { return m_geometryInfo; }
 	AIUpdateInterface *getAI() const { return m_ai; }
 
 	char m_pad048[ 0xac - 0x48 ];
@@ -344,7 +355,7 @@ unsigned char Rva002C12E0Locomotor::locoQuery( void *object, float goalSpeed, vo
 		return false;
 	Real *pathDistance = (Real *)distance;
 	BfmeObjGK *path = (BfmeObjGK *)curve;
-	Real lookAhead = obj->getGeometryInfo().m_boundingSphereRadius * 0.5f;
+	Real lookAhead = obj->getGeometryInfo_LocalView().m_boundingSphereRadius * 0.5f;
 	if( getTemplate()->m_lookAheadMult > 1.0f )
 		lookAhead *= getTemplate()->m_lookAheadMult;
 	AIUpdateInterface *ai = obj->getAI();
@@ -358,7 +369,7 @@ unsigned char Rva002C12E0Locomotor::locoQuery( void *object, float goalSpeed, vo
 	*pathDistance += speed;
 	Coord3D next;
 	Coord3D pos;
-	if( TheAerialPathfinder->rva00148800( path, *pathDistance, &pos ) )
+	if( (TheAerialPathfinder->*aerialRangeFn())( path, *pathDistance, &pos ) )
 	{
 		( (Rva001B49E0Owner *)this )->setPosition( &pos );
 		Bool isFar = bird->isFar();
@@ -378,14 +389,14 @@ unsigned char Rva002C12E0Locomotor::locoQuery( void *object, float goalSpeed, vo
 		if( getTemplate()->m_nonDirtyTransform )
 			obj->setTransformMatrix( &m_transform );
 		Coord3D behind;
-		if( TheAerialPathfinder->rva00148800( path, *pathDistance - lookAhead, &behind ) )
+		if( (TheAerialPathfinder->*aerialRangeFn())( path, *pathDistance - lookAhead, &behind ) )
 		{
 			pitch = Rva001B46B0( (const Rva001B46B0Vec3 *)&behind, (const Rva001B46B0Vec3 *)&pos );
 			angle = normalizeAngle( obj->bfmeRelativeAngleTo( &behind ) + 3.1415927f );
 			count = 1.0f;
 		}
 		Coord3D ahead;
-		if( TheAerialPathfinder->rva00148800( path, *pathDistance + lookAhead, &ahead ) )
+		if( (TheAerialPathfinder->*aerialRangeFn())( path, *pathDistance + lookAhead, &ahead ) )
 		{
 			pitch += Rva001B46B0( (const Rva001B46B0Vec3 *)&pos, (const Rva001B46B0Vec3 *)&ahead );
 			angle += obj->bfmeRelativeAngleTo( &ahead );
@@ -437,7 +448,7 @@ done:
 		Vector3 position = m_transform.Get_Translation();
 		Real height = TheTerrainLogic->getGroundHeight( position.X, position.Y, 0 );
 		{
-			GeometryInfo geom( obj->getGeometryInfo() );
+			GeometryInfo geom( obj->getGeometryInfo_LocalView() );
 			Real minZ = geom.m_boundingSphereRadius * 0.25f + height;
 			position.Z = maxOf( position.Z, minZ );
 			m_transform.Set_Translation( position );
@@ -452,7 +463,7 @@ done:
 			}
 			obj->rva00132200( &m_transform );
 			next = *obj->getPosition();
-			if( TheAerialPathfinder->rva00148800( path, *pathDistance + bird->getSpeed(), &next ) )
+			if( (TheAerialPathfinder->*aerialRangeFn())( path, *pathDistance + bird->getSpeed(), &next ) )
 				( (Rva001B3F60Target *)obj )->copy( (Rva001B3F60Payload *)&next );
 		}
 		return false;
