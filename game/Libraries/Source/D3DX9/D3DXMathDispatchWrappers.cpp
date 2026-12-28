@@ -251,3 +251,87 @@ D3DXVECTOR3 *__stdcall Rva009FA64FVec3UnprojectArray(D3DXVECTOR3 *output,
 	return g_D3DXFastTable.vec3UnprojectArray(output, outStride, input,
 		inStride, viewport, projection, view, world, count);
 }
+
+D3DXVECTOR4 *__stdcall Rva009FA662Vec4Cross(D3DXVECTOR4 *output,
+	const D3DXVECTOR4 *v1, const D3DXVECTOR4 *v2, const D3DXVECTOR4 *v3)
+{
+	return g_D3DXFastTable.vec4Cross(output, v1, v2, v3);
+}
+
+D3DXVECTOR4 *__stdcall Rva009FA765Vec4Normalize(D3DXVECTOR4 *output,
+	const D3DXVECTOR4 *input)
+{
+	return g_D3DXFastTable.vec4Normalize(output, input);
+}
+
+D3DXVECTOR4 *__stdcall Rva009FA795Vec4Hermite(D3DXVECTOR4 *output,
+	const D3DXVECTOR4 *v1, const D3DXVECTOR4 *t1, const D3DXVECTOR4 *v2,
+	const D3DXVECTOR4 *t2, float s)
+{
+	return g_D3DXFastTable.vec4Hermite(output, v1, t1, v2, t2, s);
+}
+
+D3DXVECTOR4 *__stdcall Rva009FA896Vec4CatmullRom(D3DXVECTOR4 *output,
+	const D3DXVECTOR4 *v0, const D3DXVECTOR4 *v1, const D3DXVECTOR4 *v2,
+	const D3DXVECTOR4 *v3, float s)
+{
+	return g_D3DXFastTable.vec4CatmullRom(output, v0, v1, v2, v3, s);
+}
+
+D3DXMATRIX *__stdcall Rva009FB093MatrixMultiplyTranspose(D3DXMATRIX *output,
+	const D3DXMATRIX *first, const D3DXMATRIX *second)
+{
+	return g_D3DXFastTable.matrixMultiplyTranspose(output, first, second);
+}
+
+D3DXMATRIX *__stdcall Rva009FBCDBMatrixRotationYawPitchRoll(D3DXMATRIX *output,
+	float yaw, float pitch, float roll)
+{
+	return g_D3DXFastTable.matrixRotationYawPitchRoll(output, yaw, pitch, roll);
+}
+
+D3DXMATRIX *__stdcall Rva009FBCF2MatrixTransformation(D3DXMATRIX *output,
+	const D3DXVECTOR3 *scalingCenter, const D3DXQUATERNION *scalingRotation,
+	const D3DXVECTOR3 *scaling, const D3DXVECTOR3 *rotationCenter,
+	const D3DXQUATERNION *rotation, const D3DXVECTOR3 *translation)
+{
+	return g_D3DXFastTable.matrixTransformation(output, scalingCenter,
+		scalingRotation, scaling, rotationCenter, rotation, translation);
+}
+
+D3DXMATRIX *__stdcall Rva009FBD92MatrixTransformation2D(D3DXMATRIX *output,
+	const D3DXVECTOR2 *scalingCenter, float scalingRotation,
+	const D3DXVECTOR2 *scaling, const D3DXVECTOR2 *rotationCenter,
+	float rotation, const D3DXVECTOR2 *translation)
+{
+	return g_D3DXFastTable.matrixTransformation2D(output, scalingCenter,
+		scalingRotation, scaling, rotationCenter, rotation, translation);
+}
+
+D3DXMATRIX *__stdcall Rva009FBE6CMatrixAffineTransformation(D3DXMATRIX *output,
+	float scaling, const D3DXVECTOR3 *rotationCenter,
+	const D3DXQUATERNION *rotation, const D3DXVECTOR3 *translation)
+{
+	return g_D3DXFastTable.matrixAffineTransformation(output, scaling,
+		rotationCenter, rotation, translation);
+}
+
+D3DXMATRIX *__stdcall Rva009FC012MatrixAffineTransformation2D(D3DXMATRIX *output,
+	float scaling, const D3DXVECTOR2 *rotationCenter, float rotation,
+	const D3DXVECTOR2 *translation)
+{
+	return g_D3DXFastTable.matrixAffineTransformation2D(output, scaling,
+		rotationCenter, rotation, translation);
+}
+
+D3DXMATRIX *__stdcall Rva009FC8F6MatrixShadow(D3DXMATRIX *output,
+	const D3DXVECTOR4 *light, const D3DXPLANE *plane)
+{
+	return g_D3DXFastTable.matrixShadow(output, light, plane);
+}
+
+D3DXMATRIX *__stdcall Rva009FC909MatrixReflect(D3DXMATRIX *output,
+	const D3DXPLANE *plane)
+{
+	return g_D3DXFastTable.matrixReflect(output, plane);
+}

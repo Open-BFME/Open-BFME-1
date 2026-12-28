@@ -86,6 +86,18 @@ Source: `game/Libraries/Source/D3DX9/D3DXMathDispatchWrappers.cpp`.
 | 0x009FA5F4 | 173 | `_D3DXVec3ProjectArray@36` | +0x108 |
 | 0x009FA60B | 179 | `_D3DXVec3Unproject@24` | +0x3C |
 | 0x009FA64F | 185 | `_D3DXVec3UnprojectArray@36` | +0x10C |
+| 0x009FA662 | 189 | `_D3DXVec4Cross@16` | +0x40 |
+| 0x009FA765 | 195 | `_D3DXVec4Normalize@8` | +0x20 |
+| 0x009FA795 | 199 | `_D3DXVec4Hermite@24` | +0xD0 |
+| 0x009FA896 | 205 | `_D3DXVec4CatmullRom@24` | +0xD4 |
+| 0x009FB093 | 261 | `_D3DXMatrixMultiplyTranspose@12` | +0x10 |
+| 0x009FBCDB | 329 | `_D3DXMatrixRotationYawPitchRoll@16` | +0xA0 |
+| 0x009FBCF2 | 333 | `_D3DXMatrixTransformation@28` | +0x9C |
+| 0x009FBD92 | 341 | `_D3DXMatrixTransformation2D@28` | +0x11C |
+| 0x009FBE6C | 351 | `_D3DXMatrixAffineTransformation@20` | +0xA4 |
+| 0x009FC012 | 365 | `_D3DXMatrixAffineTransformation2D@20` | +0x120 |
+| 0x009FC8F6 | 395 | `_D3DXMatrixShadow@12` | +0x6C |
+| 0x009FC909 | 399 | `_D3DXMatrixReflect@8` | +0x70 |
 
 ## d3dxmath.obj scalar and four-float helpers
 
