@@ -93026,3 +93026,5 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?bfmeDispatchAAX@@YGXPAUBfmeArgAAX@@H@Z,0x0003A91D,route=0x006140C0
 ?notify0C@Rva003BAD00Owner@@QAEXHHH@Z,0x0000B316,route=0x003BAD30
 ??0AIInternalMoveToState@@QAE@PAVStateMachine@@VAsciiString@@@Z,0x00032182,route=0x0014F280; ILT thunk to matched AIInternalMoveToState ctor
+?PopulateQMLadderListBox@BfmeAptScreenQuickMatchMenu@@QAEXPAVGameWindow@@@Z,0x0003CAD3,route=0x00508660; ILT thunk to matched PopulateQMLadderListBox
+?bfmeGo921E@@YGXPAX@Z,0x00015046,route=0x001B0CE0; ILT thunk to matched bfmeGo921E

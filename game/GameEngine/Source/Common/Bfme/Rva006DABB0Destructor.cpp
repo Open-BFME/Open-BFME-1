@@ -18,10 +18,10 @@ extern int g_012F801C;
 
 class TBuff;
 
+void __stdcall bfmeGo921E(void *);
+
 class Manager012EF4F0
 {
-public:
-	void unregister(TBuff *obj);
 };
 
 extern Manager012EF4F0 *g_012EF4F0;
@@ -100,7 +100,11 @@ TBuff::TBuff(Drawable *src, int extra)
 TBuff::~TBuff()
 {
 	if (g_012EF4F0)
-		g_012EF4F0->unregister(this);
+	{
+		union { void (__stdcall *fn)(void *); void (Manager012EF4F0::*mem)(TBuff *); } u;
+		u.fn = &bfmeGo921E;
+		(g_012EF4F0->*u.mem)(this);
+	}
 	--g_012F801C;
 }
 

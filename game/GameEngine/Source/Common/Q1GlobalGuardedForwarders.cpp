@@ -59,13 +59,14 @@ class AssetRegistry;
 extern "C" AssetRegistry *__identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A");
 #define g_theAssetRegistry __identifier("?g_q1Receiver0134FAAC@@3PAVQ1Receiver0134FAAC@@A")
 
-class Q1Receiver012F4820
+class GameWindow;
+class BfmeAptScreenQuickMatchMenu
 {
 public:
-	void m0003CAD3( int value );
+	void PopulateQMLadderListBox( GameWindow *win );
 };
 
-extern "C" Q1Receiver012F4820 *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");
+extern "C" BfmeAptScreenQuickMatchMenu *__identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A");
 #define g_q1Receiver012F4820 __identifier("?TheQuickMatchLadderPanel@@3PAVBfmeQuickMatchLadderPanel@@A")
 
 #define Q1_GLOBAL_GUARDED_FORWARD( NAME, GLOBAL, METHOD )                 \
@@ -100,4 +101,11 @@ void Rva009EBBA0( void *value )
 	if (value && g_theAssetRegistry)
 		((Q1Receiver0134FAAC *)g_theAssetRegistry)->m009EC960(value);
 }
-Q1_GLOBAL_GUARDED_FORWARD( Rva005091B0, g_q1Receiver012F4820, m0003CAD3 )
+void Rva005091B0( int value );
+void Rva005091B0( int value )
+{
+	if ( g_q1Receiver012F4820 )
+	{
+		g_q1Receiver012F4820->PopulateQMLadderListBox( (GameWindow *)value );
+	}
+}
