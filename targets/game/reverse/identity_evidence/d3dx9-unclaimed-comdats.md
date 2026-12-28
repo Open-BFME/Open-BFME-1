@@ -251,6 +251,19 @@ claim only the body through its `ret`.
 | 0x00ACDECB | 1 | trees.obj | 4 | `_tr_static_init@0` |
 | 0x00ACF648 | 6 | zutil.obj | 12 | `_d3dx_zlibVersion@0` |
 
+## crc32.obj table and accessor
+
+Source: `game/Libraries/Source/D3DX9/D3DXCrcTable.cpp`. `crc32.obj` section 2
+holds the 1024-byte IEEE 802.3 CRC-32 table (`_crc_table`, retail VA
+`0x01158EE8`, exact across all 1024 bytes) and section 3 holds
+`_d3dx_get_crc_table@0` (6 bytes at `0x00AABF82`, immediately preceding the
+attached `_d3dx_crc32@12` row at `0x00AABF88`), returning `&_crc_table[0]`.
+
+| RVA / VA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00AABF82 (RVA) | 6 | crc32.obj | 3 | `_d3dx_get_crc_table@0` |
+| 0x01158EE8 (VA) | 1024 | crc32.obj | 2 | `_crc_table` |
+
 ## CCodec_UYVY deleting destructor
 
 Source: `game/Libraries/Source/D3DX9/D3DXCodecUyvyDeletingDtor.cpp`. 0x00A3BA78 (28 bytes) is `ccodec.obj` section 549,
