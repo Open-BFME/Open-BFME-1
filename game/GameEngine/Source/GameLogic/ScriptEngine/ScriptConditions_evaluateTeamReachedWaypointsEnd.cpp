@@ -49,6 +49,10 @@ private:
 	AsciiString m_string;
 };
 
+// ILT 0x00028925 (thunks_019.cpp) -> 0x001A6F90 and 0x0002D14B (thunks_021.cpp) -> 0x001A6FC0
+// are the matched bodies of Waypoint::getPathLabel2 and getPathLabel3.
+extern void j_00028925();
+extern void j_0002d14b();
 class Waypoint
 {
 public:
@@ -56,6 +60,19 @@ public:
 	AsciiString getPathLabel2() const;
 	AsciiString getPathLabel3() const;
 };
+typedef AsciiString (Waypoint::*WaypointLabelFn)() const;
+static __forceinline WaypointLabelFn waypointLabel2Fn()
+{
+	union { void (*raw)(); WaypointLabelFn member; } u;
+	u.raw = j_00028925;
+	return u.member;
+}
+static __forceinline WaypointLabelFn waypointLabel3Fn()
+{
+	union { void (*raw)(); WaypointLabelFn member; } u;
+	u.raw = j_0002d14b;
+	return u.member;
+}
 
 class AIUpdateInterface
 {
@@ -212,9 +229,9 @@ Bool ScriptConditions::evaluateTeamReachedWaypointsEnd(
 		Bool found = false;
 		if (targetWay->getPathLabel1() == pathName)
 			found = true;
-		if (targetWay->getPathLabel2() == pathName)
+		if ((targetWay->*waypointLabel2Fn())() == pathName)
 			found = true;
-		if (targetWay->getPathLabel3() == pathName)
+		if ((targetWay->*waypointLabel3Fn())() == pathName)
 			found = true;
 		if (found)
 			anyAtEnd = true;
