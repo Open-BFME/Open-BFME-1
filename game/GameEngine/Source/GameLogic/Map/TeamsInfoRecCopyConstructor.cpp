@@ -28,9 +28,9 @@ template <> struct less<Rva0019BC70Key>
 	bool operator()( const Rva0019BC70Key &left,
 		const Rva0019BC70Key &right ) const
 	{
-		return left.first.compare( right.first ) < 0
-			|| ( !( right.first.compare( left.first ) < 0 )
-				&& left.second.compare( right.second ) < 0 );
+		return ((const StringBase<char> &)left.first).compare( (const StringBase<char> &)right.first ) < 0
+			|| ( !( ((const StringBase<char> &)right.first).compare( (const StringBase<char> &)left.first ) < 0 )
+				&& ((const StringBase<char> &)left.second).compare( (const StringBase<char> &)right.second ) < 0 );
 	}
 };
 }

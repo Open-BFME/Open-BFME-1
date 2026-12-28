@@ -66,13 +66,23 @@ protected:
 	UnsignedInt m_bfmeLayoutPad;
 };
 
+struct LANGameSlotSerial
+{
+	StringBase<char> m_value;
+	__declspec(dllimport) __forceinline LANGameSlotSerial &operator=( const LANGameSlotSerial &other )
+	{
+		m_value.set( other.m_value );
+		return *this;
+	}
+};
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/LANGameInfo.h
 class LANGameSlot : public GameSlot
 {
 public:
 private:
 	LANPlayer m_user;
-	AsciiString m_serial;
+	LANGameSlotSerial m_serial;
 	UnsignedInt m_lastHeard;
 };
 
