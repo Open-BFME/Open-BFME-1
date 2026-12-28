@@ -54,10 +54,8 @@ class Rva009120F0FlagBit {
 public:
     void setFlag(unsigned char value);
 };
-class Rva00917E10 {
-public:
-    void rva00917E10(RenderInfoClass &info, unsigned int depth, int argument);
-};
+extern "C" void __identifier("?RenderVolumeParticle@PointGroupClass@@QAEXAAVRenderInfoClass@@IH@Z")() throw(...);
+class Rva00917E10 {};
 class Particle {
 public:
     bool isInvisible();
@@ -165,8 +163,11 @@ int Rva005F31A0::method(RenderInfoClass &info, const AABoxClass *box, int *outpu
             TheBfmeSecondManager->Set_Point_Mode(PointGroupClass::QUADS);
             TheBfmeSecondManager->Set_Arrays(g_vector3Buffer, g_vector4Buffer, 0, g_floatBuffer, g_byteBuffer, 0, count);
             reinterpret_cast<Rva009120F0FlagBit *>(TheBfmeSecondManager)->setFlag(!m_field0004->m_field0080);
-            if ((m_field0004->m_field000C == 4 ? 6u : 0u) > 1)
-                reinterpret_cast<Rva00917E10 *>(TheBfmeSecondManager)->rva00917E10(info, m_field0004->m_field000C == 4 ? 6u : 0u, reinterpret_cast<int>(&m_field0004->m_field0084));
+            if ((m_field0004->m_field000C == 4 ? 6u : 0u) > 1) {
+                union { void (*symbol)(); void (Rva00917E10::*member)(RenderInfoClass &, unsigned int, int); } fn;
+                fn.symbol = &__identifier("?RenderVolumeParticle@PointGroupClass@@QAEXAAVRenderInfoClass@@IH@Z");
+                (reinterpret_cast<Rva00917E10 *>(TheBfmeSecondManager)->*fn.member)(info, m_field0004->m_field000C == 4 ? 6u : 0u, reinterpret_cast<int>(&m_field0004->m_field0084));
+            }
             else
                 TheBfmeSecondManager->Render(info, reinterpret_cast<int>(&m_field0004->m_field0084));
         }
@@ -185,6 +186,3 @@ extern "C" unsigned int __identifier("?g_Va012D6E30@@3VShaderClass@@A") = 0x1940
 extern "C" unsigned int __identifier("?g_Va012D6E48@@3VShaderClass@@A") = 0x15401B;
 // retail 0x011135A8: float 255/(2 pi)
 extern "C" unsigned int __identifier("?g_Va011135A8@@3MB") = 0x4222568A;
-
-// pointgr.h lacks the BFME argument, so the call above is named by its address; the body is rowed at 0x00917E10.
-#pragma comment(linker, "/alternatename:?rva00917E10@Rva00917E10@@QAEXAAVRenderInfoClass@@IH@Z=?RenderVolumeParticle@PointGroupClass@@QAEXAAVRenderInfoClass@@IH@Z")
