@@ -146,7 +146,7 @@ void GameLogic::bfme_reportDesync(BfmeByteStream *stream, unsigned int frame, in
 	const AsciiString &mapName = TheWritableGlobalData->m_mapName;
 	const char *map;
 	const char *begin = mapName.str();
-	const char *p = begin + mapName.getLength();
+	const char *p = begin + ((const StringBase<char> &)mapName).getLength();
 	for (;;)
 	{
 		if (p == begin)
@@ -201,26 +201,26 @@ void GameLogic::bfme_reportDesync(BfmeByteStream *stream, unsigned int frame, in
 			text.format("*** Frame #%d -- THIS IS A FORCED DESYNC TRIGGERED ON FRAME %d USING COMMANDLINE -forceDesyncOnFrame %d! IGNORE!!!!\n\n", frame, currentFrame);
 		else
 			text.format("Frame #%d\n\n", frame);
-		output->write(text.str(), text.getLength());
+		output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	}
 	text = desyncInfo;
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	for (unsigned int i = 0; i < getDetailCount(); ++i)
 	{
 		text = getCRCDetail(i);
-		output->write(text.str(), text.getLength());
+		output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	}
 	text = detailTail;
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	text = detailEnd;
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	text.format("\n");
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	text.format("\n--------------------------------------------------------\nREPLAY FILE\n---------------------------------------------------------\n");
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	TheRecorder->dumpCommandHistory0009A580((CommandDumpFile0009A580 *)output, frame);
 	text.format("---------------------------------------------------------\n\n");
-	output->write(text.str(), text.getLength());
+	output->write(text.str(), ((const StringBase<char> &)text).getLength());
 	((DumpXferStream)__identifier("?_bfme_dumpXferStream@@YA_NPAVFile@@0@Z"))(input, output);
 	input->close();
 	output->close();

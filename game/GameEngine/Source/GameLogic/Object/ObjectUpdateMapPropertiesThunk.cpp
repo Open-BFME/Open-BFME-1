@@ -580,7 +580,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 		}
 		else 
 		{
-			valStr.clear();
+			((StringBase<char> &)valStr).clear();
 		}
 
 		++upgradeNum;

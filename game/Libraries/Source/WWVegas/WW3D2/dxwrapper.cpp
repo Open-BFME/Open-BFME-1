@@ -198,7 +198,7 @@ Matrix4x4						DX8Wrapper::DX8Transforms[D3DTS_WORLD+1];
 DX8Caps*							DX8Wrapper::CurrentCaps = 0;
 
 // Hack test... this disables rendering of batches of too few polygons.
-unsigned							DX8Wrapper::DrawPolygonLowBoundLimit=0;
+// DX8Wrapper::DrawPolygonLowBoundLimit is defined in DX8Wrapper_DrawPrimitives.cpp.
 
 D3DADAPTER_IDENTIFIER8		DX8Wrapper::CurrentAdapterIdentifier;
 
