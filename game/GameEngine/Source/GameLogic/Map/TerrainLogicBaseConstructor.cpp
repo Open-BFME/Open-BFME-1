@@ -1,6 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /D_STLP_USE_STATIC_LIB
 // stlport
 #include <memory>
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
 // Open-BFME5: TerrainLogicBase::TerrainLogicBase, retail 0x001ADB80.
 // The layout and member initialization are corroborated by TerrainLogic::reset
 // and the matched derived TerrainLogic constructor at 0x006BE070.
@@ -58,7 +59,7 @@ public:
 		node->m_previous = node;
 		m_head = node;
 	}
-	~TerrainList();
+	__forceinline ~TerrainList() { union { void (*raw)(); void (TerrainList::*call)(); } u; u.raw = __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ"); (this->*u.call)(); }
 
 private:
 	TerrainListNode *m_head;

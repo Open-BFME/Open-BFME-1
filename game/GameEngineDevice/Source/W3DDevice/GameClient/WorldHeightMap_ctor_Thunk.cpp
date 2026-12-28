@@ -1,3 +1,5 @@
+extern "C" void __identifier("?invoke@Rva00749770@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??0Rva0074AC80@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // Open-BFME: real BFME WorldHeightMap constructor at retail 0x0074E990.
 // Its BFME layout and texture/vector member identities are cross-checked
@@ -49,8 +51,8 @@ public:
 class Rva0074E990TextureSlot
 {
 public:
-	Rva0074E990TextureSlot(void);
-	~Rva0074E990TextureSlot(void);
+	__forceinline Rva0074E990TextureSlot() { union { void (*raw)(); void (Rva0074E990TextureSlot::*call)(); } u; u.raw = __identifier("??0Rva0074AC80@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~Rva0074E990TextureSlot() { union { void (*raw)(); void (Rva0074E990TextureSlot::*call)(); } u; u.raw = __identifier("?invoke@Rva00749770@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_body[0x28];

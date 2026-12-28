@@ -1,12 +1,14 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib
 
 #include "refcount.h"
+extern "C" void __identifier("??0BfmeHandleCX@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1BfmeHandleCX@@QAE@XZ")() throw(...);
 
 class TextureClassPtr
 {
 public:
-	TextureClassPtr();
-	~TextureClassPtr();
+	__forceinline TextureClassPtr() { union { void (*raw)(); void (TextureClassPtr::*call)(); } u; u.raw = __identifier("??0BfmeHandleCX@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~TextureClassPtr() { union { void (*raw)(); void (TextureClassPtr::*call)(); } u; u.raw = __identifier("??1BfmeHandleCX@@QAE@XZ"); (this->*u.call)(); }
 
 private:
 	unsigned int m_value;

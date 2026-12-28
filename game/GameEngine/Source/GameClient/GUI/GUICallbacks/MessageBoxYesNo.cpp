@@ -102,7 +102,8 @@ public:
 };
 
 extern void j_0002e0b9();
-extern void Rva008C5480();
+extern "C" void __identifier("?Rva004C5480Empty@@YAXXZ")() throw(...);
+#define dispatch008C5480 __identifier("?Rva004C5480Empty@@YAXXZ")
 
 #pragma warning(disable : 4716)
 
@@ -114,9 +115,9 @@ GameWindow *MessageBoxYesNo(UnicodeString title, UnicodeString body,
 	GameWinMsgBoxFunc yesCallback, GameWinMsgBoxFunc noCallback)
 {
 	if(yesCallback == 0)
-		yesCallback = Rva008C5480;
+		yesCallback = dispatch008C5480;
 	if(noCallback == 0)
-		noCallback = Rva008C5480;
+		noCallback = dispatch008C5480;
 	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C6370))j_0002e0b9)(
 		2, title, body, Rva004C5C30(FunctorSlot(yesCallback), FunctorSlot(noCallback)));
 }

@@ -20,6 +20,7 @@
 #include "ascii_string.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")() throw(...);
 
 
 
@@ -57,7 +58,7 @@ class BfmeObjectVtbl { public: virtual void bfmeObjectSlot0(); };
 class BfmeObjectDlinkBase
 {
 public:
-	BfmeObjectDlinkObject *dlink_next_TeamMemberList() const;
+	__forceinline BfmeObjectDlinkObject * dlink_next_TeamMemberList() const { union { void (*raw)(); BfmeObjectDlinkObject * (BfmeObjectDlinkBase::*call)() const; } u; u.raw = __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ"); return (this->*u.call)(); }
 };
 
 class BfmeObjectDlinkPad

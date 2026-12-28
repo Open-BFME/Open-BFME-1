@@ -62,15 +62,6 @@ extern WeaponStore *TheWeaponStore;
 
 // --- the module base chain, as modelled by the module constructor/destructor units ---
 
-class Gen_dtor_00113d40
-{
-public:
-	virtual ~Gen_dtor_00113d40();
-
-protected:
-	const void *m_moduleData;							///< retail this+0x04
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
@@ -86,10 +77,15 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ObjectModule : public Gen_dtor_00113d40
+class ObjectModule
 {
 public:
 	ObjectModule(Thing *thing, const ModuleData *moduleData);
+protected:
+	virtual ~ObjectModule();
+
+protected:
+	const void *m_moduleData;							///< retail this+0x04
 
 protected:
 	Object *m_object;									///< retail this+0x08

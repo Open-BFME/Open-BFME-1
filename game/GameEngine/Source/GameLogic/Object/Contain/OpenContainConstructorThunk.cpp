@@ -60,15 +60,6 @@ class ModuleData;
 
 // --- the module base chain, as modelled by the Update destructor thunks -------
 
-class Gen_dtor_00113d40
-{
-public:
-	virtual ~Gen_dtor_00113d40();
-
-protected:
-	const void *m_moduleData;
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
@@ -84,10 +75,15 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ObjectModule : public Gen_dtor_00113d40
+class ObjectModule
 {
 public:
 	ObjectModule(Thing *thing, const ModuleData *moduleData);
+protected:
+	virtual ~ObjectModule();
+
+protected:
+	const void *m_moduleData;
 
 private:
 	void *m_object;

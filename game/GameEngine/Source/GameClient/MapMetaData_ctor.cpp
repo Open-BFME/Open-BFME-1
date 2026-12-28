@@ -9,6 +9,7 @@
 #include "../../Include/Common/ScalarTypes/UnsignedInt.h"
 typedef unsigned char Bool;
 #include "../../Include/Common/ScalarTypes/UnsignedShort.h"
+extern "C" void __identifier("?m@Gen_005dcaf0@@QAEXXZ")() throw(...);
 
 template <typename T>
 class StringBase
@@ -48,7 +49,7 @@ class MapDisplayNameTail : private StringBase<UnsignedShort>
 public:
 	MapDisplayNameTail() : StringBase<UnsignedShort>() {}
 	MapDisplayNameTail(const MapDisplayNameTail &other) : StringBase<UnsignedShort>(other) {}
-	~MapDisplayNameTail();
+	__forceinline ~MapDisplayNameTail() { union { void (*raw)(); void (MapDisplayNameTail::*call)(); } u; u.raw = __identifier("?m@Gen_005dcaf0@@QAEXXZ"); (this->*u.call)(); }
 };
 
 class MapDescriptionTail : private StringBase<UnsignedShort>

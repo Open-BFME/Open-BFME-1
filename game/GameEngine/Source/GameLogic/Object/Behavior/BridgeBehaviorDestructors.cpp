@@ -21,15 +21,6 @@ class Object;
 
 typedef _STL::hash_map<ObjectID, Object *, _STL::hash<ObjectID>, _STL::equal_to<ObjectID> > ObjectPtrHash;
 
-class Gen_dtor_00113d40
-{
-public:
-	virtual ~Gen_dtor_00113d40();
-
-private:
-	const void *m_moduleData;
-};
-
 class BehaviorModuleInterface
 {
 public:
@@ -42,8 +33,13 @@ public:
 	virtual void updateModuleInterface() = 0;
 };
 
-class ObjectModule : public Gen_dtor_00113d40
+class ObjectModule
 {
+protected:
+	virtual ~ObjectModule();
+
+private:
+	const void *m_moduleData;
 private:
 	void *m_object;
 };

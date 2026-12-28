@@ -180,8 +180,9 @@ namespace FXParticleSystem
 extern const char *const WindMotionNames[5];
 
 // The generic float writer, reached through ILT 0x0001FC8A.
-void writePhysicsScalar(INI *stream, void *flags, const void *name,
-	const float *value);
+extern "C" void __identifier("?u4Next005F5120@@YAXPAVINI@@PAX1PBX@Z")(INI *stream, void *flags, const void *name,
+	const float *value) throw(...);
+#define writePhysicsScalar __identifier("?u4Next005F5120@@YAXPAVINI@@PAX1PBX@Z")
 
 template <int Category> class DefaultModuleTemplate
 {

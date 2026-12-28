@@ -1,10 +1,11 @@
+extern "C" void __identifier("??1BuffEntry@@UAE@XZ")() throw(...);
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 class BuffEntry
 {
 public:
 	BuffEntry();
-	~BuffEntry();
+	__forceinline ~BuffEntry() { union { void (*raw)(); void (BuffEntry::*call)(); } u; u.raw = __identifier("??1BuffEntry@@UAE@XZ"); (this->*u.call)(); }
 
 private:
 	char m_retailLayout[0x44];

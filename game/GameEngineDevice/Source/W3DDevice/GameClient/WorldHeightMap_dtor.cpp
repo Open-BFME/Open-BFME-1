@@ -1,3 +1,4 @@
+extern "C" void __identifier("?invoke@Rva00749770@@QAEXXZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // Open-BFME5: BFME WorldHeightMap destructor at retail 0x0074DE60.
 // The member offsets are the witnessed BFME layout, not the older ZH class
@@ -107,7 +108,7 @@ public:
 class Rva0074E990TextureSlot
 {
 public:
-	~Rva0074E990TextureSlot(void);
+	__forceinline ~Rva0074E990TextureSlot() { union { void (*raw)(); void (Rva0074E990TextureSlot::*call)(); } u; u.raw = __identifier("?invoke@Rva00749770@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_body[0x28];

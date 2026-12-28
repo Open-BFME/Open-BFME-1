@@ -94,12 +94,13 @@ public:
 };
 
 extern "C" void __identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z")();
-extern void Rva008C5480();
+extern "C" void __identifier("?Rva004C5480Empty@@YAXXZ")() throw(...);
+#define dispatch008C5480 __identifier("?Rva004C5480Empty@@YAXXZ")
 
 void Rva004C6730(UnicodeString title, UnicodeString body, GameWinMsgBoxFunc callback)
 {
 	if(!callback)
-		callback = Rva008C5480;
+		callback = dispatch008C5480;
 	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C6430))__identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z"))(
 		0, title, body, Bfme5RefPtr(Open2Handle(FunctorSlot(callback))));
 }

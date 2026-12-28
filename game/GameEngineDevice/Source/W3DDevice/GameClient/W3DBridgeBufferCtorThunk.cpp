@@ -1,3 +1,4 @@
+extern "C" void __identifier("??1BfmeHandleCX@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: lift the W3DBridgeBuffer constructor MASM dump to clean C++.
 //
@@ -26,7 +27,7 @@ class W3DBridgeBufferPrefix
 {
 public:
 	W3DBridgeBufferPrefix() : m_bridgeTexture(0) {}
-	~W3DBridgeBufferPrefix();
+	__forceinline ~W3DBridgeBufferPrefix() { union { void (*raw)(); void (W3DBridgeBufferPrefix::*call)(); } u; u.raw = __identifier("??1BfmeHandleCX@@QAE@XZ"); (this->*u.call)(); }
 
 	unsigned int m_vertexBridge;
 	unsigned int m_indexBridge;

@@ -3,6 +3,8 @@
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
+extern "C" void __identifier("??0Rva004029F0@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1Rva004029F0@@QAE@XZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct IRegion2D
@@ -21,8 +23,8 @@ void operator delete[](void *block);
 class PathfindZoneBlock
 {
 public:
-	PathfindZoneBlock();
-	~PathfindZoneBlock();
+	__forceinline PathfindZoneBlock() { union { void (*raw)(); void (PathfindZoneBlock::*call)(); } u; u.raw = __identifier("??0Rva004029F0@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~PathfindZoneBlock() { union { void (*raw)(); void (PathfindZoneBlock::*call)(); } u; u.raw = __identifier("??1Rva004029F0@@QAE@XZ"); (this->*u.call)(); }
 
 private:
 	char m_retailLayout[0x228];

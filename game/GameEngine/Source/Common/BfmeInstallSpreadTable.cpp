@@ -65,15 +65,22 @@ extern void __cdecl rva009C7CC0(const void *, const void *, void *);
 
 // Slot fillers with neither a real identity nor a ghidra-boundary row yet;
 // address-derived names, pinned in targets/game/reverse/symbols.csv.
-extern void __cdecl Rva009C6900(void);
-extern void __cdecl Rva009A8110(void);
-extern void __cdecl Rva009A74D0(void);
+extern "C" void __identifier("?rva009C6900BinkMmx@@YAXPBE0PAXHHH@Z")() throw(...);
+#define dispatch009C6900 __identifier("?rva009C6900BinkMmx@@YAXPBE0PAXHHH@Z")
+extern "C" void __identifier("?Rva009A8110Filter@@YAXPBE0PAEHHH@Z")() throw(...);
+#define dispatch009A8110 __identifier("?Rva009A8110Filter@@YAXPBE0PAEHHH@Z")
+extern "C" void __identifier("?Rva009A74D0Copy8x8@@YAXPBEPAEH@Z")() throw(...);
+#define dispatch009A74D0 __identifier("?Rva009A74D0Copy8x8@@YAXPBEPAEH@Z")
 extern void __cdecl Rva009C6D20(void);
-extern void __cdecl Rva009A7030(void);
-extern void __cdecl Rva009A7040(void);
+extern "C" void __identifier("?Rva009A7030Empty@@YAXXZ")() throw(...);
+#define dispatch009A7030 __identifier("?Rva009A7030Empty@@YAXXZ")
+extern "C" void __identifier("?Rva009A7040Average8x8@@YAXPBE0PAGH@Z")() throw(...);
+#define dispatch009A7040 __identifier("?Rva009A7040Average8x8@@YAXPBE0PAGH@Z")
 extern void __cdecl Rva009C6A30(void);
-extern void __cdecl Rva009A7B00(void);
-extern void __cdecl Rva009A7300(void);
+extern "C" void __identifier("?Rva009A7B00Vp6Filter@@YAXPBE0PAGIHHH@Z")() throw(...);
+#define dispatch009A7B00 __identifier("?Rva009A7B00Vp6Filter@@YAXPBE0PAGIHHH@Z")
+extern "C" void __identifier("?Rva009A7300Subtract8x8@@YAXPBEPAGH@Z")() throw(...);
+#define dispatch009A7300 __identifier("?Rva009A7300Subtract8x8@@YAXPBEPAGH@Z")
 extern void __cdecl Rva009C4E90(short *work, unsigned char *output,
 	const unsigned char *source, const short *residual, int stride);
 extern void __cdecl Rva009C5080(short *work, unsigned char *output,
@@ -84,7 +91,8 @@ extern void __cdecl Rva009C5360(short *work, short *addend,
 extern void __cdecl Rva009C4DF0(short *work, unsigned char *dst,
 	const short *samples, int dstStride);
 extern void __cdecl Rva009C80C0(void);
-extern void __cdecl Rva009C77C0(void);
+extern "C" void __identifier("?rva009C77C0@@YAXPBX0PAX@Z")() throw(...);
+#define dispatch009C77C0 __identifier("?rva009C77C0@@YAXPBX0PAX@Z")
 extern void __cdecl Rva009C3630(void);
 extern void __cdecl Rva009C2CE0(void);
 extern void __cdecl Rva009C3CF0(void);
@@ -107,7 +115,7 @@ void __cdecl bfmeInstallSpreadTable(void)
 	{
 		BfmeSpreadFn low = (BfmeSpreadFn)&Rva009C80C0;
 		BfmeSpreadFn mid = (BfmeSpreadFn)&rva009C7CC0;
-		BfmeSpreadFn tail = (BfmeSpreadFn)&Rva009C77C0;
+		BfmeSpreadFn tail = (BfmeSpreadFn)&dispatch009C77C0;
 
 		for (i = 0; i <= 0x100; i += 4) {
 			if (i <= 4)
@@ -181,7 +189,7 @@ void __cdecl bfmeInstallSpreadTable(void)
 		g_bfmeSlotD88 = (void *)&bfmeAddPack8Mmx;
 		g_bfmeSlotB5C = (void *)&bfmeSub8to16Mmx;
 		g_bfmeSlotB44 = (void *)&d_009c6d30;
-		g_bfmeSlotABC = (void *)&Rva009C6900;
+		g_bfmeSlotABC = (void *)&dispatch009C6900;
 		g_bfmeSlotB54 = (void *)&Rva009C6A30;
 		g_bfmeSlotB40 = (void *)&copyTwelveVec3;
 		return;
@@ -215,17 +223,17 @@ void __cdecl bfmeInstallSpreadTable(void)
 				*cell = tail;
 		}
 
-		g_bfmeSlotB48 = (void *)&Rva009A7030;
+		g_bfmeSlotB48 = (void *)&dispatch009A7030;
 		g_bfmeSlotD8C = (void *)&Rva009C4DF0;
 		g_bfmeSlotD84 = (void *)&Rva009C4E90;
 		g_bfmeSlotB58 = (void *)&Rva009C5080;
-		g_bfmeSlotB4C = (void *)&Rva009A7040;
+		g_bfmeSlotB4C = (void *)&dispatch009A7040;
 		g_bfmeSlotB50 = (void *)&widen8x8;
 		g_bfmeSlotD88 = (void *)&Rva009C5360;
-		g_bfmeSlotB5C = (void *)&Rva009A7300;
-		g_bfmeSlotB44 = (void *)&Rva009A74D0;
-		g_bfmeSlotABC = (void *)&Rva009A8110;
-		g_bfmeSlotB54 = (void *)&Rva009A7B00;
+		g_bfmeSlotB5C = (void *)&dispatch009A7300;
+		g_bfmeSlotB44 = (void *)&dispatch009A74D0;
+		g_bfmeSlotABC = (void *)&dispatch009A8110;
+		g_bfmeSlotB54 = (void *)&dispatch009A7B00;
 		g_bfmeSlotB40 = (void *)&copyTwelveVec3;
 	}
 }

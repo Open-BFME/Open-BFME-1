@@ -78,11 +78,16 @@ struct Rva009B6D40Context;
 extern int * __cdecl Rva009B6D40(Rva009B6D40Context *, int);
 extern void __cdecl Rva009B6D80(void);
 extern void __cdecl Rva009BD570(void *, int, int, int, int);
-extern void __cdecl Rva009B18D0(void);
-extern void __cdecl Rva009B10E0(void);
-extern void __cdecl Rva009ACF90(void);
-extern void __cdecl Rva009ADD80(void);
-extern void __cdecl Rva009AE6A0(void);
+extern "C" void __identifier("DeringBlockWeak_C")() throw(...);
+#define dispatch009B18D0 __identifier("DeringBlockWeak_C")
+extern "C" void __identifier("DeringBlockStrong_C")() throw(...);
+#define dispatch009B10E0 __identifier("DeringBlockStrong_C")
+extern "C" void __identifier("?filterBand009ACF90@@YAXPAURva009ACF90Context@@PAE1IIIPBI@Z")() throw(...);
+#define dispatch009ACF90 __identifier("?filterBand009ACF90@@YAXPAURva009ACF90Context@@PAE1IIIPBI@Z")
+extern "C" void __identifier("?filterBand009ADD80@@YAXPAURva009ADD80Context@@PAE1IIIPBI@Z")() throw(...);
+#define dispatch009ADD80 __identifier("?filterBand009ADD80@@YAXPAURva009ADD80Context@@PAE1IIIPBI@Z")
+extern "C" void __identifier("?filterBand009AE6A0@@YAXPAURva009AE6A0State@@PAE1IIIPBI@Z")() throw(...);
+#define dispatch009AE6A0 __identifier("?filterBand009AE6A0@@YAXPAURva009AE6A0State@@PAE1IIIPBI@Z")
 extern void __cdecl Rva009A9920(unsigned char *, int, unsigned int);
 extern void __cdecl Rva009A9960(void *, int, unsigned int);
 extern void __cdecl Rva009A9550(const void *, int, void *);
@@ -256,11 +261,11 @@ void __cdecl bfmeInstallCpuDispatchTable(void)
 	g_bfmeCodecDispatch.slot[23] = (BfmeDispatchFn)&Rva009AF6A0FilterHoriz;
 	g_bfmeCodecDispatch.slot[2] = (BfmeDispatchFn)&Rva009AF490SetupBounding;
 	g_rva01356E64 = &Rva009ACBA0SetupBounding;
-	g_bfmeCodecDispatch.slot[16] = (BfmeDispatchFn)&Rva009B18D0;
-	g_bfmeCodecDispatch.slot[24] = (BfmeDispatchFn)&Rva009B10E0;
-	g_bfmeCodecDispatch.slot[10] = (BfmeDispatchFn)&Rva009ACF90;
-	g_bfmeCodecDispatch.slot[13] = (BfmeDispatchFn)&Rva009ADD80;
-	g_bfmeCodecDispatch.slot[21] = (BfmeDispatchFn)&Rva009AE6A0;
+	g_bfmeCodecDispatch.slot[16] = (BfmeDispatchFn)&dispatch009B18D0;
+	g_bfmeCodecDispatch.slot[24] = (BfmeDispatchFn)&dispatch009B10E0;
+	g_bfmeCodecDispatch.slot[10] = (BfmeDispatchFn)&dispatch009ACF90;
+	g_bfmeCodecDispatch.slot[13] = (BfmeDispatchFn)&dispatch009ADD80;
+	g_bfmeCodecDispatch.slot[21] = (BfmeDispatchFn)&dispatch009AE6A0;
 	g_bfmeCodecDispatch.slot[9] = (BfmeDispatchFn)&Rva009B3650FilterVert;
 	g_bfmeCodecDispatch.slot[25] = (BfmeDispatchFn)&Rva009B3710FilterHoriz;
 	g_bfmeCodecDispatch.slot[8] = (BfmeDispatchFn)&Rva009A98E0;

@@ -68,6 +68,7 @@
 #undef getName
 
 #include "Common/GameState.h"
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")() throw(...);
 #pragma push_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
 extern "C" void free(void *);
@@ -242,7 +243,7 @@ public:
 class BfmeObjectDlinkBase
 {
 public:
-	BfmeObjectDlinkObject *dlink_next_TeamMemberList() const;
+	__forceinline BfmeObjectDlinkObject * dlink_next_TeamMemberList() const { union { void (*raw)(); BfmeObjectDlinkObject * (BfmeObjectDlinkBase::*call)() const; } u; u.raw = __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ"); return (this->*u.call)(); }
 };
 
 class BfmeObjectDlinkPad

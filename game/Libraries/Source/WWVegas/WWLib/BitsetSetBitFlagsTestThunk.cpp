@@ -1,3 +1,4 @@
+extern "C" void __identifier("?testSetAndClear@?$BitFlags@$0LF@@@QBE_NABV1@0@Z")() throw(...);
 namespace _STL
 {
 template <int Bits>
@@ -33,7 +34,7 @@ public:
 class BitFlags116TestSetAndClearShim
 {
 public:
-	bool testSetAndClear(const BitFlags<116> &a, const BitFlags<116> &b) const;
+	__forceinline bool testSetAndClear(const BitFlags<116> & a0, const BitFlags<116> & a1) const { union { void (*raw)(); bool (BitFlags116TestSetAndClearShim::*call)(const BitFlags<116> &, const BitFlags<116> &) const; } u; u.raw = __identifier("?testSetAndClear@?$BitFlags@$0LF@@@QBE_NABV1@0@Z"); return (this->*u.call)(a0, a1); }
 };
 
 template <int Bits>

@@ -81,9 +81,12 @@ struct RandomVariableWriteView {
 };
 
 void writeDefaultPhysicsHeader(const void *self, File *file, unsigned int *flags);
-void writePhysicsScalar(INI *stream, void *flags, const void *name, const float *value);
-void writePhysicsPair(void *stream, void *flags, const void *name, RandomVariableWriteView *value);
-void writePhysicsVector(INI *stream, void *flags, const void *name, const float *value);
+extern "C" void __identifier("?u4Next005F5120@@YAXPAVINI@@PAX1PBX@Z")(INI *stream, void *flags, const void *name, const float *value) throw(...);
+#define writePhysicsScalar __identifier("?u4Next005F5120@@YAXPAVINI@@PAX1PBX@Z")
+extern "C" void __identifier("?u1Do_005C9030@@YAXPAX00PAVU1Pair@@@Z")(void *stream, void *flags, const void *name, RandomVariableWriteView *value) throw(...);
+#define writePhysicsPair __identifier("?u1Do_005C9030@@YAXPAX00PAVU1Pair@@@Z")
+extern "C" void __identifier("?u4Next005F8AE0@@YAXPAVINI@@PAX1PBX@Z")(INI *stream, void *flags, const void *name, const float *value) throw(...);
+#define writePhysicsVector __identifier("?u4Next005F8AE0@@YAXPAVINI@@PAX1PBX@Z")
 void writeINI_part2(File *file, unsigned int *flags);
 
 template <int Category> class DefaultModuleTemplate {};

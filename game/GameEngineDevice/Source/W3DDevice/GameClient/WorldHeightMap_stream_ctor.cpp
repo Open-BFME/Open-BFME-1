@@ -19,6 +19,8 @@
 // the state numbers 0x0B/0x0C/0x11/0x12 retail writes.
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
+extern "C" void __identifier("?invoke@Rva00749770@@QAEXXZ")() throw(...);
+extern "C" void __identifier("??0Rva0074AC80@@QAE@XZ")() throw(...);
 
 
 class ChunkInputStream;
@@ -146,8 +148,8 @@ public:
 class Rva0074E990TextureSlot
 {
 public:
-	Rva0074E990TextureSlot(void);
-	~Rva0074E990TextureSlot(void);
+	__forceinline Rva0074E990TextureSlot() { union { void (*raw)(); void (Rva0074E990TextureSlot::*call)(); } u; u.raw = __identifier("??0Rva0074AC80@@QAE@XZ"); (this->*u.call)(); }
+	__forceinline ~Rva0074E990TextureSlot() { union { void (*raw)(); void (Rva0074E990TextureSlot::*call)(); } u; u.raw = __identifier("?invoke@Rva00749770@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char m_body[0x28];

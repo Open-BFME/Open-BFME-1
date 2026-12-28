@@ -43,16 +43,6 @@ class Thing;
 class ModuleData;
 class Object;
 
-class Gen_dtor_00113d40
-{
-public:
-	virtual ~Gen_dtor_00113d40();
-
-private:
-	protected:
-	const ModuleData *m_moduleData;
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BehaviorModule.h
 class BehaviorModuleInterface
 {
@@ -68,10 +58,16 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ObjectModule : public Gen_dtor_00113d40
+class ObjectModule
 {
 public:
 	ObjectModule(Thing *thing, const ModuleData *data);
+protected:
+	virtual ~ObjectModule();
+
+private:
+	protected:
+	const ModuleData *m_moduleData;
 
 protected:
 	Object *m_object;

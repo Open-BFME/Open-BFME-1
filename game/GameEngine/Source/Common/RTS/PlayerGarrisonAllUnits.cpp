@@ -68,6 +68,7 @@
 #include "GameLogic/VictoryConditions.h"
 
 #include "GameNetwork/GameInfo.h"
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")() throw(...);
 
 // KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
 extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
@@ -113,7 +114,7 @@ public:
 class BfmePlayerObjectDlinkBase
 {
 public:
-	BfmePlayerObjectDlinkObject *dlink_next_TeamMemberList() const;
+	__forceinline BfmePlayerObjectDlinkObject * dlink_next_TeamMemberList() const { union { void (*raw)(); BfmePlayerObjectDlinkObject * (BfmePlayerObjectDlinkBase::*call)() const; } u; u.raw = __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ"); return (this->*u.call)(); }
 };
 
 class BfmePlayerObjectDlinkPad

@@ -1,3 +1,5 @@
+extern "C" void __identifier("?invoke@Rva006FA490ByteOutForwarder@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeDestroy@Gen_006FA4E0@@QAEXXZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 
 // W3DParticleSystemManager constructor/destructor, retail 0x006FA630 and
@@ -61,8 +63,8 @@ private:
 class W3DDisplayElem
 {
 public:
-	W3DDisplayElem();
-	~W3DDisplayElem();
+	__forceinline W3DDisplayElem() { union { void (*raw)(); void (W3DDisplayElem::*call)(); } u; u.raw = __identifier("?invoke@Rva006FA490ByteOutForwarder@@QAEXXZ"); (this->*u.call)(); }
+	__forceinline ~W3DDisplayElem() { union { void (*raw)(); void (W3DDisplayElem::*call)(); } u; u.raw = __identifier("?bfmeDestroy@Gen_006FA4E0@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	int m_a;

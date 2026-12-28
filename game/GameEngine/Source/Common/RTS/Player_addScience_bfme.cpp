@@ -5,6 +5,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include "PreRTS.h"
 #include "Common/Player.h"
+extern "C" void __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ")() throw(...);
 
 
 
@@ -59,7 +60,7 @@ public:
 class BfmePlayerObjectDlinkBase
 {
 public:
-	BfmePlayerObjectDlinkObject *dlink_next_TeamMemberList() const;
+	__forceinline BfmePlayerObjectDlinkObject * dlink_next_TeamMemberList() const { union { void (*raw)(); BfmePlayerObjectDlinkObject * (BfmePlayerObjectDlinkBase::*call)() const; } u; u.raw = __identifier("?dlink_next_TeamMemberList@BfmeObjectDlinkBase@@QBEPAVObject@@XZ"); return (this->*u.call)(); }
 };
 
 class BfmePlayerObjectDlinkPad

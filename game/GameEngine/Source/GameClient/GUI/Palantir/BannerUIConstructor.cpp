@@ -18,10 +18,11 @@ typedef bool Bool;
 #include <hash_map>
 #include <vector>
 #include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?m@Gen_003367a0@@QAEXXZ")() throw(...);
 
 extern "C" void __identifier("?set@Rva005824A0@@QAEXI@Z")() throw(...);
 
-struct Gen_p12cd { int a[3]; Gen_p12cd(); Gen_p12cd(const Gen_p12cd&); ~Gen_p12cd(); };
+struct Gen_p12cd { int a[3]; Gen_p12cd(); Gen_p12cd(const Gen_p12cd&); __forceinline ~Gen_p12cd() { union { void (*raw)(); void (Gen_p12cd::*call)(); } u; u.raw = __identifier("?m@Gen_003367a0@@QAEXXZ"); (this->*u.call)(); } };
 class Gen003A0410 { public: Gen003A0410(); ~Gen003A0410(); unsigned value; };
 struct Rva005849A0Entry12 { unsigned words[3]; ~Rva005849A0Entry12(); };
 struct Gen_p28pod { unsigned words[7]; };
