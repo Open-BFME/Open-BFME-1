@@ -23,14 +23,21 @@ struct ShadowPool
 extern ShadowPool ShadowPoolB;
 #define ShadowPoolBLimit ShadowPoolB.limit
 
+// Retail 0x007BBB60 is matched in W3DShadowGeometryMeshBuildPolygonNormal.cpp
+// under ?buildPolygonNormal@Rva007BBB60W3DShadowGeometryMesh@@IBEPAVVector3@@JPAV2@@Z.
+class W3DShadowGeometryMesh;
+class Rva007BBB60W3DShadowGeometryMesh
+{
+protected:
+	Vector3 *buildPolygonNormal( long polygonIndex, Vector3 *normal ) const throw();
+	friend class W3DShadowGeometryMesh;
+};
+
 class W3DShadowGeometryMesh
 {
 public:
 	virtual ~W3DShadowGeometryMesh();
 	void buildPolygonNormals();
-
-protected:
-	Vector3 *buildPolygonNormal( long polygonIndex, Vector3 *normal ) const throw();
 
 private:
 	char m_beforeNormals[0x0c];
@@ -61,7 +68,7 @@ void W3DShadowGeometryMesh::buildPolygonNormals()
 		}
 
 		for (int i = 0; i < m_numPolygons; ++i)
-			buildPolygonNormal( i, &tempVec[i] );
+			reinterpret_cast<const Rva007BBB60W3DShadowGeometryMesh *>(this)->buildPolygonNormal( i, &tempVec[i] );
 		m_polygonNormals = tempVec;
 	}
 }
