@@ -141,10 +141,10 @@ struct SimpleObjectIterator
 	Int m_refCount;
 };
 
-// The owning result of a range query: a pointer to the counted iterator.
 struct BfmeIterEntry { Object *m_obj; void *m_extra; };
 struct BfmeObjectIterator { _STL::vector<BfmeIterEntry> m_entries; BfmeIterEntry *m_cur; int m_refCount; };
 
+// The owning result of a range query: a pointer to the counted iterator.
 struct SimpleObjectIteratorHandle
 {
 	SimpleObjectIterator *m_mpo;
