@@ -9,7 +9,7 @@
 // Only the bodies whose WorldBuilder rows this file claims are instantiated: the
 // verifier requires the compile's authored PROC set to equal the claimed set
 // exactly, so each instantiation is added with its row.
-#include "../../../../game/Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "string_base.h"
 
 #define _DLL
 #include <stdlib.h>
@@ -84,6 +84,56 @@ bool operator<(const StringBase<char> &left, const StringBase<char> &right)
     return left.compare(right) < 0;
 }
 
+// str() and getLength() are the header's; the members below pass both straight on.
+// The editor evaluates the length first and reaches the text through peek().
+template <typename T>
+bool StringBase<T>::isEmpty() const
+{
+    return m_data == 0 || m_data->length == 0;
+}
+
+template <typename T>
+bool StringBase<T>::isNotEmpty() const
+{
+    return !isEmpty();
+}
+
+template <typename T>
+int StringBase<T>::compare(const StringBase<T> &str) const
+{
+    return compare(str.str(), str.getLength());
+}
+
+template <typename T>
+int StringBase<T>::compareNoCase(const StringBase<T> &str) const
+{
+    return compareNoCase(str.str(), str.getLength());
+}
+
+template <typename T>
+void StringBase<T>::concat(const StringBase<T> &str)
+{
+    concat(str.str(), str.getLength());
+}
+
+template <typename T>
+bool operator==(const StringBase<T> &left, const T *right)
+{
+    return left.compare(right) == 0;
+}
+
+template <typename T>
+bool operator==(const T *left, const StringBase<T> &right)
+{
+    return right.compare(left) == 0;
+}
+
+template <typename T>
+bool operator!=(const StringBase<T> &left, const T *right)
+{
+    return left.compare(right) != 0;
+}
+
 template void StringBase<char>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::debugIgnoreLeaks();
 template void StringBase<wchar_t>::clear();
@@ -95,3 +145,15 @@ template bool StringBase<char>::isNotNone() const;
 template bool StringBase<wchar_t>::isNotNone() const;
 template void StringBase<char>::swap(StringBase<char> &);
 template void StringBase<wchar_t>::swap(StringBase<wchar_t> &);
+template int StringBase<char>::getLength() const;
+template int StringBase<wchar_t>::getLength() const;
+template const char *StringBase<char>::str() const;
+template const wchar_t *StringBase<wchar_t>::str() const;
+template bool StringBase<char>::isEmpty() const;
+template bool StringBase<wchar_t>::isEmpty() const;
+template bool StringBase<char>::isNotEmpty() const;
+template int StringBase<char>::compare(const StringBase<char> &) const;
+template int StringBase<wchar_t>::compare(const StringBase<wchar_t> &) const;
+template int StringBase<char>::compareNoCase(const StringBase<char> &) const;
+template int StringBase<wchar_t>::compareNoCase(const StringBase<wchar_t> &) const;
+template void StringBase<char>::concat(const StringBase<char> &);
