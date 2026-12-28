@@ -219,6 +219,17 @@ after the byte store (53 bytes); `/Oa` or `/Ow` gives the 45 retail bytes.
 | --- | ---: | --- | ---: | --- |
 | 0x00AAAB40 | 45 | jcmarker.obj | 2 | `?emit_byte@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z` |
 
+## CD3DXCrackDecl accessors
+
+Source: `game/Libraries/Source/D3DX9/D3DXCrackDeclAccessors.cpp`. Several archive objects hold sections with these
+bytes. `loadx.obj` 94, 96 and 98 are `GetTexCoordSizes`, `GetElements` and
+`GetNumElements`, and retail has the same three bodies back to back from 0x00A58E6D.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A58EAE | 3 | loadx.obj | 96 | `?GetElements@CD3DXCrackDecl@@QAEPBU_D3DVERTEXELEMENT9@@XZ` |
+| 0x00A58EB1 | 4 | loadx.obj | 98 | `?GetNumElements@CD3DXCrackDecl@@QAEKXZ` |
+
 ## F2IEnd
 
 Source: `game/Libraries/Source/D3DX9/D3DXFloatToIntEnd.cpp`. Three objects each keep a file-local copy. `fldcw` has no C++ spelling in
