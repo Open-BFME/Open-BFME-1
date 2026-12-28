@@ -157,9 +157,8 @@ class ArchiveFileSystem
 	virtual ~ArchiveFileSystem();
 
 	virtual void init( void ) = 0;
-	virtual void update( void ) = 0;
-	virtual void reset( void ) = 0;
-	virtual void postProcessLoad( void ) = 0;
+	// No update, reset or postProcessLoad: retail's table (RVA 0x00D43A08, Win32BIGFileSystem's
+	// at 0x00D43B40) goes from init straight to openArchiveFile and ends after 11 slots.
 
 	// ArchiveFile operations
 	virtual ArchiveFile*	openArchiveFile( const Char *filename ) = 0;		///< Create new or return existing Archive file from file name

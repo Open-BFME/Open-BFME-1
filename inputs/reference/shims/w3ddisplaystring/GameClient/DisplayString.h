@@ -52,10 +52,19 @@ public:
 	virtual GameFont *getFont( void );				///< return font in string
 	virtual void setWordWrap( Int wordWrap ) = 0;	///< Set the width that we want to start wrapping text
 	virtual void setWordWrapCentered( Bool isCentered ) = 0; ///< If this is set to true, the text on a new line is centered
-	virtual void draw( Int x, Int y, Color color, Color dropColor ) = 0;  ///< render text
-	virtual void draw( Int x, Int y, Color color, Color dropColor, Int xDrop, Int yDrop ) = 0;  ///< render text with the drop shadow being at the offsets passed in
+	// BFME sets the colours on their own and draws without them. Slots 10 to 18 are read
+	// from W3DDisplayString's retail table (RVA 0x00D1FEA8); those named by number have
+	// no proven name. The entries without parameters are jumps to the matched bodies, which
+	// take their own arguments; nothing calls them through this declaration.
+	virtual void setColors( void ) = 0;
+	virtual void setTextColor( void ) = 0;
+	virtual void setDropColor( void ) = 0;
+	virtual void draw( Int x, Int y ) = 0;
+	virtual void drawText( void ) = 0;
 	virtual void getSize( Int *width, Int *height ) = 0;  ///< get render size
 	virtual Int getWidth( Int charPos = -1 ) = 0; ///< get text with up to charPos characters, 1- = all characters
+	virtual void bfmeDisplayStringSlot17( void ) = 0;
+	virtual void bfmeDisplayStringSlot18( void ) = 0;
 
 	virtual void setUseHotkey( Bool useHotkey, Color hotKeyColor ) = 0;
 
@@ -63,6 +72,7 @@ public:
 
 	virtual void removeLastChar( void );			///< remove the last character
 	virtual void appendChar( WideChar c );		///< append character to end
+	virtual void bfmeDisplayStringSlot23( void ) = 0;	///< appends a string (retail RVA 0x00410160)
 
 	DisplayString *next( void );							///< return next string
 

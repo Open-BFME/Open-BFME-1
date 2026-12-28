@@ -57,6 +57,15 @@
 #include "GameClient/DisplayString.h"
 #include "WW3D2/Render2DSentence.h"
 
+#include "../../../../../../game/GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?setColors006F4690@W3DDisplayString@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?setTextColor@W3DDisplayString@@QAEXPAH@Z")() throw(...);
+extern "C" void __identifier("?setDropColor@W3DDisplayString@@QAEXPAH@Z")() throw(...);
+extern "C" void __identifier("?drawText006F5170@W3DDisplayString@@IAEXHHHH@Z")() throw(...);
+extern "C" void __identifier("?bfmeSetPoint@Bfme5TrackA@@QAEXMM@Z")() throw(...);
+extern "C" void __identifier("?bfmeSetPoint@Bfme5TrackB@@QAEXMM@Z")() throw(...);
+extern "C" void __identifier("?bfmeAppend@Bfme5TextWidget@@QAEXABUBfme5WideString@@@Z")() throw(...);
+
 // FORWARD REFERENCES /////////////////////////////////////////////////////////
 class W3DDisplayStringManager;
 
@@ -83,6 +92,15 @@ public:
 	void draw( Int x, Int y, Color color, Color dropColor, Int xDrop, Int yDrop );  ///< render text with the drop shadow being at the offsets passed in
 	void getSize( Int *width, Int *height );		///< get render size
 	Int	getWidth( Int charPos = -1);
+	virtual void draw( Int x, Int y );
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( setColors, W3DDisplayString, "?setColors006F4690@W3DDisplayString@@QAEXHH@Z" )
+	BFME_TABLE_SLOT( setTextColor, W3DDisplayString, "?setTextColor@W3DDisplayString@@QAEXPAH@Z" )
+	BFME_TABLE_SLOT( setDropColor, W3DDisplayString, "?setDropColor@W3DDisplayString@@QAEXPAH@Z" )
+	BFME_TABLE_SLOT( drawText, W3DDisplayString, "?drawText006F5170@W3DDisplayString@@IAEXHHHH@Z" )
+	BFME_TABLE_SLOT( bfmeDisplayStringSlot17, W3DDisplayString, "?bfmeSetPoint@Bfme5TrackA@@QAEXMM@Z" )
+	BFME_TABLE_SLOT( bfmeDisplayStringSlot18, W3DDisplayString, "?bfmeSetPoint@Bfme5TrackB@@QAEXMM@Z" )
+	BFME_TABLE_SLOT( bfmeDisplayStringSlot23, W3DDisplayString, "?bfmeAppend@Bfme5TextWidget@@QAEXABUBfme5WideString@@@Z" )
 	void setWordWrap( Int wordWrap );						///< set the word wrap width
 	void setWordWrapCentered( Bool isCentered ); ///< If this is set to true, the text on a new line is centered
 	void setFont( GameFont *font );							///< set a font for display
