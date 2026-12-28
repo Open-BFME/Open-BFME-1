@@ -38,7 +38,7 @@ class UnicodeString : public StringBase<unsigned short>
 {
 public:
 	UnicodeString( const UnicodeString &other ) : StringBase<unsigned short>( other ) {}
-	~UnicodeString() {}
+	~UnicodeString();
 };
 
 class LANGameInfo

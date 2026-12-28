@@ -154,10 +154,13 @@ struct Rva008D0F10Context {
 };
 extern "C" Rva8CD130Value *__identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A");
 #define g_bfmeFallbackDB __identifier("?g_bfmeFallbackDB@@3PAVAptValue@@A")
+// Retail 0x013379C0 is defined in Rva0089ABC0RegisterBuiltins.cpp (data_rows.csv)
+// as ?g_Va013379C0@@3PAVRva89ACB0Holder@@A.
 class Rva89ACB0Holder;
 extern Rva89ACB0Holder *g_Va013379C0;
-int bfmeCompareVSC(const char *, const char *);
-__forceinline bool Rva8CD130String::is(const char *other) const { return bfmeCompareVSC(text(), other) == 0; }
+// Retail 0x009F6FA0 (imports_000.cpp) is _strcmpi.
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+__forceinline bool Rva8CD130String::is(const char *other) const { return _strcmpi(text(), other) == 0; }
 
 void rva008D0F10InvokeNamedMember(Rva008AE770Stack *state, Rva008D0F10Context *context)
 {
