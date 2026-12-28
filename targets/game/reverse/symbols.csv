@@ -90790,6 +90790,7 @@ _jpeg_free_small@12,0x00AC7FB0,vendored=jpeg-6b
 _jpeg_mem_term@4,0x00AC8180,vendored=jpeg-6b
 _listen@8,0x0081BE68,additive pin for _gpiStartConnect call resolution
 _localtime,0x009F700C,Y4 lane: localtime import thunk (gen-import ?ji_009f700c@@YAXXZ names the same address)
+_longjmp,0x009F7E4C,route=MSVCR71.dll!longjmp;import stub FF 25 [0x01359448]; cimage.obj and pngerror.obj REL32 sites 0x00A29B58 0x00A29B65 0x00A62C0F name _longjmp; evidence=targets/game/reverse/identity_evidence/d3dx9-unclaimed-comdats.md
 _luaG_symbexec,0x00996790,decode_calls pin for _getobjname callee
 _luaH_new,0x00999610,additive pin for _luaV_pack call resolution
 _luaH_set,0x00999790,vendored=lua-4.0.1

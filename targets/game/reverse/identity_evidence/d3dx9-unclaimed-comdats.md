@@ -235,3 +235,16 @@ this unit emits them pick-any; whether that affects a link was not tested.
 | 0x00A92B55 | 11 | cpsprogram.obj | 14 | `??1CPSProgram@D3DXShader@@UAE@XZ` |
 | 0x00A95F8E | 11 | cvsprogram.obj | 22 | `??1CVSProgram@D3DXShader@@UAE@XZ` |
 | 0x00A98C9F | 11 | cfxlprogram.obj | 12 | `??1CFXLProgram@D3DXShader@@UAE@XZ` |
+
+## png error callbacks
+
+Source: `game/Libraries/Source/D3DX9/D3DXPngErrorHandlers.cpp`. `longjmp` is `noreturn`, so the compiler ends each caller with `int3`; the
+archive section includes it and so do the 12-byte rows. Retail calls the import stub at
+0x009F7E4C (`FF 25 [0x01359448]`, MSVCR71 `longjmp`), pinned as `_longjmp` with a route.
+
+| RVA | bytes | member | section | archive symbol |
+| --- | ---: | --- | ---: | --- |
+| 0x00A29B52 | 12 | cimage.obj | 63 | `?d3dx_png_read_error_fn@D3DXTex@@YAXPAUpng_struct_def@D3DX@@PBD@Z` |
+| 0x00A29B5F | 12 | cimage.obj | 67 | `?d3dx_png_write_error_fn@D3DXTex@@YAXPAUpng_struct_def@D3DX@@PBD@Z` |
+| 0x00A62C09 | 12 | pngerror.obj | 5 | `?png_default_error@D3DX@@YGXPAUpng_struct_def@1@PBD@Z` |
+| 0x00A62C15 | 3 | pngerror.obj | 7 | `?png_default_warning@D3DX@@YGXPAUpng_struct_def@1@PBD@Z` |
