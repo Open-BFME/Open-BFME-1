@@ -28,10 +28,8 @@
 
 // The state caches and counters updated in line below are protected statics of
 // DX8Wrapper. Confined to this include so no later member is re-mangled.
-// Get_String and Free_String are private; only this header is opened up.
-#define private public
+// Get_String and Free_String stay private; the anonymous-namespace helpers call their pins directly.
 #include "wwstring.h"
-#undef private
 #include "dx8wrapper.h"
 // The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
 struct DX8WrapperState : public DX8Wrapper
@@ -47,30 +45,77 @@ extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 #define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "Lib/BaseType.h"
 #include "W3DDevice/GameClient/W3DShaderManager.h"
+#define W3DShroud W3DShroud_ZH
 #include "W3DDevice/GameClient/W3DShroud.h"
 #include "W3DDevice/GameClient/HeightMap.h"
+#undef W3DShroud
 #include "common/GlobalData.h"
 
 // A BFME texture is released through an out-of-line body, not RefCountClass's inline one.
-class BFMETextureRelease { public: void Release_Ref(); };
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Free_String@StringClass@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?Get_String@StringClass@@AAEXH_N@Z")() throw(...);
+// ?getShroudTexture@W3DShroud@@QAE?AVTextureHandle@@XZ is declared in W3DShroud.h as TextureClass*.
+// Match W3DShaderManager_setShroudTex.cpp's TextureHandle cleanup (COMDAT hash c8486981f4f1).
+
+static __forceinline void releaseTextureRef(void *tex)
+{
+	union { void (*symbol)(); void (TextureBaseClass::*member)(); } call;
+	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+	(((TextureBaseClass *)tex)->*call.member)();
+}
+
+static __forceinline void callStringClassGetString(void *self, int initial_len, bool hint_temporary)
+{
+	union { void (*symbol)(); void (StringClass::*member)(int, bool); } call;
+	call.symbol = &__identifier("?Get_String@StringClass@@AAEXH_N@Z");
+	(((StringClass *)self)->*call.member)(initial_len, hint_temporary);
+}
+
+static __forceinline void callStringClassFreeString(void *self)
+{
+	union { void (*symbol)(); void (StringClass::*member)(); } call;
+	call.symbol = &__identifier("?Free_String@StringClass@@AAEXXZ");
+	(((StringClass *)self)->*call.member)();
+}
+
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
 // The counted one-pointer handle the texture getters return by value.
 class BfmeHandleCX
 {
-	BFMETextureRelease *m_bfmeThing;
+	void *m_bfmeThing;
 
 public:
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			releaseTextureRef(m_bfmeThing);
 	}
 	operator TextureBaseClass *&()
 	{
 		return *(TextureBaseClass **)&m_bfmeThing;
 	}
+};
+
+class TextureHandle
+{
+	void *m_texture;
+public:
+	~TextureHandle()
+	{
+		if (m_texture)
+			releaseTextureRef(m_texture);
+	}
+	operator TextureBaseClass *&() { return *(TextureBaseClass **)&m_texture; }
+	operator TextureBaseClass &() { return *(TextureBaseClass *)&m_texture; }
+};
+
+class W3DShroud
+{
+public:
+	TextureHandle getShroudTexture();
 };
 
 BfmeHandleCX __cdecl bfmeGet(int index);
@@ -266,13 +311,13 @@ public:
 	__forceinline FlatTerrainValueName(int initial_len, bool hint_temporary)
 		: m_Buffer(StringClassEmptyString)
 	{
-		((StringClass *)this)->Get_String(initial_len, hint_temporary);
+		callStringClassGetString(this, initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
 	}
 
 	~FlatTerrainValueName()
 	{
-		((StringClass *)this)->Free_String();
+		callStringClassFreeString(this);
 	}
 };
 
@@ -414,8 +459,8 @@ __forceinline void flatMultiplyCopy(D3DXMATRIX *out, const D3DXMATRIX &left, con
 	FLAT_SET_SAMP(stage_, BFME_SAMP_ADDRESSV, D3DTADDRESS_CLAMP); \
 	FLAT_SET_SAMP(stage_, BFME_SAMP_MINFILTER, D3DTEXF_LINEAR); \
 	FLAT_SET_SAMP(stage_, BFME_SAMP_MAGFILTER, D3DTEXF_LINEAR); \
-	if ((TextureBaseClass *&)((Rva006D2630Shroud *)(shroud_))->Rva006D2630() != NULL) \
-		FLAT_SET_TEXTURE(stage_, ((TextureBaseClass &)((Rva006D2630Shroud *)(shroud_))->Rva006D2630()).Peek_D3D_Base_Texture())
+	if ((TextureBaseClass *&)shroud_->getShroudTexture() != NULL) \
+		FLAT_SET_TEXTURE(stage_, ((TextureBaseClass &)shroud_->getShroudTexture()).Peek_D3D_Base_Texture())
 
 // The first stage in use selects its texture, every later one multiplies.
 #define FLAT_BLEND_STAGE(stage_) \

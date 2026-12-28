@@ -3,10 +3,8 @@
 // Evidence: targets/game/reverse/identity_evidence/007c3fd0-shroud-set.md
 
 #define Matrix4x4 Matrix4
-// Get_String and Free_String stay private; the string view below is a friend.
-#define private friend class BFMEValueName; friend class BFMEValueNameLate; private
+// Get_String and Free_String stay private; the anonymous-namespace helpers call their pins directly.
 #include "wwstring.h"
-#undef private
 #include "dx8wrapper.h"
 // The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
 struct DX8WrapperState : public DX8Wrapper
@@ -26,28 +24,57 @@ struct ShaderClassState : public ShaderClass
 extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 #define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
 #include "d3dx8math.h"
-class BFMETextureRelease { public: void Release_Ref(); };
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Free_String@StringClass@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?Get_String@StringClass@@AAEXH_N@Z")() throw(...);
+
+static __forceinline void releaseTextureRef(void *tex)
+{
+	union { void (*symbol)(); void (TextureBaseClass::*member)(); } call;
+	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+	(((TextureBaseClass *)tex)->*call.member)();
+}
+
+static __forceinline void callStringClassGetString(void *self, int initial_len, bool hint_temporary)
+{
+	union { void (*symbol)(); void (StringClass::*member)(int, bool); } call;
+	call.symbol = &__identifier("?Get_String@StringClass@@AAEXH_N@Z");
+	(((StringClass *)self)->*call.member)(initial_len, hint_temporary);
+}
+
+static __forceinline void callStringClassFreeString(void *self)
+{
+	union { void (*symbol)(); void (StringClass::*member)(); } call;
+	call.symbol = &__identifier("?Free_String@StringClass@@AAEXXZ");
+	(((StringClass *)self)->*call.member)();
+}
+
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
 class BfmeHandleCX
 {
-	BFMETextureRelease *m_bfmeThing;
+	void *m_bfmeThing;
 
 public:
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			releaseTextureRef(m_bfmeThing);
 	}
 	operator TextureBaseClass *&()
 	{
 		return *(TextureBaseClass **)&m_bfmeThing;
 	}
+	operator TextureBaseClass &()
+	{
+		return *(TextureBaseClass *)&m_bfmeThing;
+	}
 };
 
 BfmeHandleCX __cdecl bfmeGet(int index);
 
+namespace {
 class BFMEValueName
 {
 	TCHAR *m_Buffer;
@@ -56,7 +83,7 @@ public:
 	BFMEValueName(int initial_len, bool hint_temporary)
 		: m_Buffer(StringClassEmptyString)
 	{
-		((StringClass *)this)->Get_String(initial_len, hint_temporary);
+		callStringClassGetString(this, initial_len, hint_temporary);
 		TCHAR null_char = g_bfmeCh1035;
 		TCHAR *buffer = m_Buffer;
 		*buffer = null_char;
@@ -64,7 +91,7 @@ public:
 
 	~BFMEValueName()
 	{
-		((StringClass *)this)->Free_String();
+		callStringClassFreeString(this);
 	}
 };
 
@@ -76,15 +103,17 @@ public:
 	BFMEValueNameLate(int initial_len, bool hint_temporary)
 		: m_Buffer(StringClassEmptyString)
 	{
-		((StringClass *)this)->Get_String(initial_len, hint_temporary);
+		callStringClassGetString(this, initial_len, hint_temporary);
 		m_Buffer[0] = *(volatile TCHAR *)&g_bfmeCh1035;
 	}
 
 	~BFMEValueNameLate()
 	{
-		((StringClass *)this)->Free_String();
+		callStringClassFreeString(this);
 	}
 };
+typedef BFMEValueName StringClassView;
+}
 
 typedef HRESULT (__stdcall *BFMESetTextureFn)(IDirect3DDevice8 *, DWORD, IDirect3DBaseTexture8 *);
 typedef HRESULT (__stdcall *BFMESetTSSFn)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);
@@ -141,8 +170,8 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 #define BFME_SET_RS(state_, value_)                                                          \
 	if (DX8WrapperState::RenderStates[state_] != (unsigned)(value_)) {                            \
 		if (WW3D::Is_Snapshot_Activated()) {                                                 \
-			StringClass value_name(0, true);                                                 \
-			DX8Wrapper::Get_DX8_Render_State_Value_Name(value_name,                          \
+			StringClassView value_name(0, true);                                                 \
+			DX8Wrapper::Get_DX8_Render_State_Value_Name(*(StringClass *)&value_name,          \
 				(D3DRENDERSTATETYPE)(state_), (value_));                                     \
 		}                                                                                    \
 		DX8WrapperState::RenderStates[state_] = (value_);                                         \
@@ -154,9 +183,9 @@ void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 
 class TextureHandle
 {
-    BFMETextureRelease *m_texture;
+    void *m_texture;
 public:
-    ~TextureHandle() { if (m_texture) m_texture->Release_Ref(); }
+    ~TextureHandle() { if (m_texture) releaseTextureRef(m_texture); }
     operator TextureBaseClass *&() { return *(TextureBaseClass **)&m_texture; }
     operator TextureBaseClass &() { return *(TextureBaseClass *)&m_texture; }
 };

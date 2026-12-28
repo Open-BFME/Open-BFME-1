@@ -8,10 +8,8 @@
 #define Matrix4x4 Matrix4
 #include "../../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 #include "winbase_shim.h"
-// Get_String and Free_String are private; only this header is opened up.
-#define private public
+// Get_String and Free_String stay private; the local helper calls their pins directly.
 #include "wwstring.h"
-#undef private
 #include "dx8wrapper.h"
 // The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
 struct DX8WrapperState : public DX8Wrapper
@@ -28,6 +26,24 @@ struct ShaderClassState : public ShaderClass
 };
 extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 #define StringClassEmptyString __identifier("?m_EmptyString@StringClass@@0PADA")
+extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
+#define g_StringClassNullChar __identifier("?m_NullChar@StringClass@@0DA")
+extern "C" void __identifier("?Free_String@StringClass@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?Get_String@StringClass@@AAEXH_N@Z")() throw(...);
+
+static __forceinline void callStringClassGetString(void *self, int initial_len, bool hint_temporary)
+{
+	union { void (*symbol)(); void (StringClass::*member)(int, bool); } call;
+	call.symbol = &__identifier("?Get_String@StringClass@@AAEXH_N@Z");
+	(((StringClass *)self)->*call.member)(initial_len, hint_temporary);
+}
+
+static __forceinline void callStringClassFreeString(void *self)
+{
+	union { void (*symbol)(); void (StringClass::*member)(); } call;
+	call.symbol = &__identifier("?Free_String@StringClass@@AAEXXZ");
+	(((StringClass *)self)->*call.member)();
+}
 #include "d3dx8math.h"
 
 class ShroudFilter;
@@ -41,10 +57,10 @@ namespace Rva0071A730Detail {
 struct StringClass {
  TCHAR *m_Buffer;
  StringClass(int n, bool temporary, volatile TCHAR &terminator) : m_Buffer(::StringClassEmptyString) {
-  ((::StringClass*)this)->Get_String(n,temporary);
+  callStringClassGetString(this,n,temporary);
   m_Buffer[0]=terminator;
  }
- ~StringClass() { ((::StringClass*)this)->~StringClass(); }
+ ~StringClass() { callStringClassFreeString(this); }
  operator ::StringClass&() { return *(::StringClass*)this; }
 };
 }
@@ -169,7 +185,7 @@ __forceinline void setMatrix(unsigned n,const D3DXMATRIX &m) {
 }
 #define SETTSS(stage,state,value) \
  if(DX8WrapperState::TextureStageStates[stage][state]!=value) { \
-  if(WW3D::Is_Snapshot_Activated()) { Rva0071A730Detail::StringClass name(0,true,StringClass::m_NullChar); DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(name,(D3DTEXTURESTAGESTATETYPE)state,value); } \
+  if(WW3D::Is_Snapshot_Activated()) { Rva0071A730Detail::StringClass name(0,true,g_StringClassNullChar); DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(name,(D3DTEXTURESTAGESTATETYPE)state,value); } \
   DX8WrapperState::TextureStageStates[stage][state]=value; \
   IDirect3DDevice8 *d=DX8Wrapper::_Get_D3D_Device8(); (*(SetTSS**)d)[67](d,stage,state,value); \
   number_of_DX8_calls++; DX8WrapperState::texture_stage_state_changes++; \
@@ -202,7 +218,7 @@ void Rva0071A730::method() {
  ShaderClass shader=ShaderClass::_PresetMultiplicativeShader; *(unsigned*)&shader=(*(unsigned*)&shader&0xfe9fffff)|0x800000;
  // The local StringClass view preserves the volatile terminator read.
  if(ShaderClassState::ShaderDirty || *(unsigned*)&shader!=*(unsigned*)&DX8WrapperState::render_state.shader) {
-  DX8WrapperState::render_state.shader=shader; DX8WrapperState::render_state_changed|=0x8000; Rva0071A730Detail::StringClass str(0,false,StringClass::m_NullChar);
+  DX8WrapperState::render_state.shader=shader; DX8WrapperState::render_state_changed|=0x8000; Rva0071A730Detail::StringClass str(0,false,g_StringClassNullChar);
  }
  DX8Wrapper::Apply_Render_State_Changes();
  D3DXMATRIX current, inverse, scale, translate, center;

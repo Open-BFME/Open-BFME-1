@@ -59,6 +59,7 @@ extern "C" bool __identifier("?SnapshotActivated@WW3D@@0_NA");
 class DX8Wrapper
 {
 	friend class Rva006DED60RoadBuffer;
+	friend void setStageState(unsigned stage, unsigned long state, unsigned value);
 
 protected:
 	static IDirect3DDevice8 *D3DDevice;
@@ -83,19 +84,7 @@ public:
 		++number_of_DX8_calls;
 		++ScreenRenderStateChanges;
 	}
-	static __forceinline void Set_DX8_Texture_Stage_State(unsigned stage, unsigned long state, unsigned value)
-	{
-		if (TextureStageStates[stage][state] == value)
-			return;
-		if (Rva0133F451Snapshot) {
-			StringClass name(0, true);
-			Get_DX8_Texture_Stage_State_Value_Name(name, state, value);
-		}
-		TextureStageStates[stage][state] = value;
-		D3DDevice->v->SetTextureStageState(D3DDevice, stage, state, value);
-		++number_of_DX8_calls;
-		++BaseHeightMapScorchStageChanges;
-	}
+	static void Set_DX8_Texture_Stage_State(unsigned stage, unsigned long state, unsigned value);
 	static __forceinline void Set_DX8_Sampler_State(unsigned stage, unsigned long state, unsigned value)
 	{
 		D3DDevice->v->SetSamplerState(D3DDevice, stage, state, value);
@@ -121,6 +110,22 @@ public:
 };
 void BoxSetTexture(unsigned, TextureBaseClass *&);
 
+// Keep the inline stage-state setter out of DX8Wrapper so it does not collide with
+// the pinned out-of-line thunk symbol.
+static __forceinline void setStageState(unsigned stage, unsigned long state, unsigned value)
+{
+	if (DX8Wrapper::TextureStageStates[stage][state] == value)
+		return;
+	if (Rva0133F451Snapshot) {
+		StringClass name(0, true);
+		DX8Wrapper::Get_DX8_Texture_Stage_State_Value_Name(name, state, value);
+	}
+	DX8Wrapper::TextureStageStates[stage][state] = value;
+	DX8Wrapper::D3DDevice->v->SetTextureStageState(DX8Wrapper::D3DDevice, stage, state, value);
+	++number_of_DX8_calls;
+	++BaseHeightMapScorchStageChanges;
+}
+
 class ShaderClass
 {
 public:
@@ -131,18 +136,14 @@ protected:
 	static bool ShaderDirty;
 };
 
-class BFMETextureRelease
-{
-public:
-	void Release_Ref();
-};
+class TextureBaseClass { public: void Release_Ref(); };
 class BfmeHandleCX
 {
 public:
 	BfmeHandleCX(const BfmeHandleCX &);
 	~BfmeHandleCX() { if (m_texture) m_texture->Release_Ref(); }
-	BFMETextureRelease *Peek() const { return m_texture; }
-	BFMETextureRelease *m_texture;
+	TextureBaseClass *Peek() const { return m_texture; }
+	TextureBaseClass *m_texture;
 };
 class Gen_0092F0A0
 {
@@ -255,7 +256,7 @@ public:
 				if (model) {
 					ShaderClass shader = model->Get_Shader(0, 0);
 					if (shader.Get_Post_Detail_Color_Func() == 0x1600000)
-						DX8Wrapper::Set_DX8_Texture_Stage_State(1, 1, 5);
+						setStageState(1, 1, 5);
 					model->Release_Ref();
 				}
 			}
@@ -286,12 +287,12 @@ void Rva006DED60RoadBuffer::rva006DC970(void *info, void *flagArg)
 	DX8Wrapper::Set_Vertex_Shader(0x142);
 	DX8Wrapper::Set_DX8_Render_State(0x89, 0);
 	DX8Wrapper::Set_DX8_Render_State(0x16, 1);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 2, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 3, 0);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(0, 4, 1);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(1, 2, 2);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(1, 3, 1);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(1, 4, 1);
+	setStageState(0, 2, 2);
+	setStageState(0, 3, 0);
+	setStageState(0, 4, 1);
+	setStageState(1, 2, 2);
+	setStageState(1, 3, 1);
+	setStageState(1, 4, 1);
 	DX8Wrapper::Set_DX8_Render_State(0x0e, 0);
 	DX8Wrapper::Set_DX8_Render_State(7, 0);
 	const int savedBias = DX8Wrapper::ZBias;
@@ -334,7 +335,7 @@ void Rva006DED60RoadBuffer::rva006DC970(void *info, void *flagArg)
 									BfmeHandleCX tex0 = ((const Gen_0092F0A0 *)material)->bfmeGet(0);
 									if (tex0.Peek()) {
 										BoxSetTexture(0, *(TextureBaseClass **)&tex0);
-										DX8Wrapper::Set_DX8_Texture_Stage_State(0, 1, 4);
+										setStageState(0, 1, 4);
 										if (((ShroudTexture *)&tex0)->getFilter()->m_uAddressMode == 0) {
 											DX8Wrapper::Set_DX8_Sampler_State(0, 1, 1);
 											DX8Wrapper::Set_DX8_Sampler_State(0, 2, 1);
@@ -347,20 +348,20 @@ void Rva006DED60RoadBuffer::rva006DC970(void *info, void *flagArg)
 											mapper->Apply(0);
 										} else {
 											DX8Wrapper::Set_Transform(16, Matrix4(true));
-											DX8Wrapper::Set_DX8_Texture_Stage_State(0, 11, 0);
-											DX8Wrapper::Set_DX8_Texture_Stage_State(0, 24, 2);
+											setStageState(0, 11, 0);
+											setStageState(0, 24, 2);
 										}
 									} else {
-										DX8Wrapper::Set_DX8_Texture_Stage_State(0, 1, 1);
+										setStageState(0, 1, 1);
 									}
 								} else {
-									DX8Wrapper::Set_DX8_Texture_Stage_State(0, 1, 1);
+									setStageState(0, 1, 1);
 								}
 								if (textureCount > 1) {
 									BfmeHandleCX tex1 = ((const Gen_0092F0A0 *)material)->bfmeGet(1);
 									if (tex1.Peek()) {
 										BoxSetTexture(1, *(TextureBaseClass **)&tex1);
-										DX8Wrapper::Set_DX8_Texture_Stage_State(1, 1, 4);
+										setStageState(1, 1, 4);
 										if (((ShroudTexture *)&tex1)->getFilter()->m_uAddressMode == 0) {
 											DX8Wrapper::Set_DX8_Sampler_State(1, 1, 1);
 											DX8Wrapper::Set_DX8_Sampler_State(1, 2, 1);
@@ -373,14 +374,14 @@ void Rva006DED60RoadBuffer::rva006DC970(void *info, void *flagArg)
 											mapper->Apply(0);
 										} else {
 											DX8Wrapper::Set_Transform(17, Matrix4(true));
-											DX8Wrapper::Set_DX8_Texture_Stage_State(1, 11, 0);
-											DX8Wrapper::Set_DX8_Texture_Stage_State(1, 24, 2);
+											setStageState(1, 11, 0);
+											setStageState(1, 24, 2);
 										}
 									} else {
-										DX8Wrapper::Set_DX8_Texture_Stage_State(1, 1, 1);
+										setStageState(1, 1, 1);
 									}
 								} else {
-									DX8Wrapper::Set_DX8_Texture_Stage_State(1, 1, 1);
+									setStageState(1, 1, 1);
 								}
 							}
 							drawBuffs(sub, rinfo, i, buffs->begin(), textureCount);

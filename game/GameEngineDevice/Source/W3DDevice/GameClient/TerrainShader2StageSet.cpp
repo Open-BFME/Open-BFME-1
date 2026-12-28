@@ -68,10 +68,8 @@
 // Confined to this include: leaving it on re-mangles every protected member
 // declared later in this file (?...@@IAE... becomes ?...@@QAE...), which breaks
 // the ledger rows that name them.
-// Get_String and Free_String stay private; the string view below is a friend.
-#define private friend class BFMEValueName; private
+// Get_String and Free_String stay private; the anonymous-namespace helpers call their pins directly.
 #include "wwstring.h"
-#undef private
 #include "dx8wrapper.h"
 // The names below are protected in DX8Wrapper. A derived view reads them and keeps their link names.
 struct DX8WrapperState : public DX8Wrapper
@@ -122,7 +120,31 @@ extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 // TextureClass does not derive RefCountClass at all and releases through an
 // out-of-line body that can auto-delete via the vtable. The shim's
 // TextureBaseClass only spells the inline one, so name the real entry point.
-class BFMETextureRelease { public: void Release_Ref(); };
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Free_String@StringClass@@AAEXXZ")() throw(...);
+extern "C" void __identifier("?Get_String@StringClass@@AAEXH_N@Z")() throw(...);
+
+static __forceinline void releaseTextureRef(void *tex)
+{
+	union { void (*symbol)(); void (TextureBaseClass::*member)(); } call;
+	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+	(((TextureBaseClass *)tex)->*call.member)();
+}
+
+static __forceinline void callStringClassGetString(void *self, int initial_len, bool hint_temporary)
+{
+	union { void (*symbol)(); void (StringClass::*member)(int, bool); } call;
+	call.symbol = &__identifier("?Get_String@StringClass@@AAEXH_N@Z");
+	(((StringClass *)self)->*call.member)(initial_len, hint_temporary);
+}
+
+static __forceinline void callStringClassFreeString(void *self)
+{
+	union { void (*symbol)(); void (StringClass::*member)(); } call;
+	call.symbol = &__identifier("?Free_String@StringClass@@AAEXXZ");
+	(((StringClass *)self)->*call.member)();
+}
+
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
@@ -131,14 +153,14 @@ extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 // keep the wrapper local so MSVC emits the retail unwind state and tail.
 class BfmeHandleCX
 {
-	BFMETextureRelease *m_bfmeThing;
+	void *m_bfmeThing;
 
 public:
 	__forceinline IDirect3DBaseTexture8 *Peek_D3D_Base_Texture() const { return ((const TextureBaseClass *)this)->Peek_D3D_Base_Texture(); }
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			releaseTextureRef(m_bfmeThing);
 	}
 	operator TextureBaseClass *&()
 	{
@@ -148,6 +170,7 @@ public:
 
 BfmeHandleCX __cdecl bfmeGet(int index);
 
+namespace {
 class BFMEValueName
 {
 	TCHAR *m_Buffer;
@@ -156,7 +179,7 @@ public:
 	__forceinline BFMEValueName(int initial_len, bool hint_temporary)
 		: m_Buffer(StringClassEmptyString)
 	{
-		((StringClass *)this)->Get_String(initial_len, hint_temporary);
+		callStringClassGetString(this, initial_len, hint_temporary);
 		TCHAR null_char = g_bfmeCh1035;
 		TCHAR *buffer = m_Buffer;
 		*buffer = null_char;
@@ -164,9 +187,10 @@ public:
 
 	~BFMEValueName()
 	{
-		((StringClass *)this)->Free_String();
+		callStringClassFreeString(this);
 	}
 };
+}
 
 namespace {
     typedef HRESULT (__stdcall *BFMESetTSSFn)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);
@@ -271,7 +295,7 @@ public:
 };
 void j_00019bff();
 void j_000051ff();
-void Rva006D4690Apply(void *);
+void __cdecl setTerrainTextureFilters(unsigned stage);
 typedef HRESULT (__stdcall *TerrainTransformFn)(IDirect3DDevice8 *, DWORD, const Matrix4 *);
 __forceinline void terrainSetTransform(DWORD state, const Matrix4 &matrix)
 {
@@ -361,8 +385,8 @@ Int TerrainShader2Stage::set(Int pass)
 	updateNoise2Cast.raw = j_000051ff;
 
 	DX8Wrapper::Apply_Render_State_Changes();
-	Rva006D4690Apply((void *)0);
-	Rva006D4690Apply((void *)1);
+	setTerrainTextureFilters(0);
+	setTerrainTextureFilters(1);
 
 	switch (pass)
 	{
