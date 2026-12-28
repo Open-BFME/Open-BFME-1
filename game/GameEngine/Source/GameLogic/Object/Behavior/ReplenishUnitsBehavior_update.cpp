@@ -124,6 +124,7 @@ public:
 	explicit Rva0016A9F0FunctorValueWrapper(void *player) : m_player(player) {}
 	virtual ~Rva0016A9F0FunctorValueWrapper() {}
 	virtual bool Allow(const Object &) const;
+	virtual unsigned int AllowPlayer() const;
 
 	void *m_player;
 };

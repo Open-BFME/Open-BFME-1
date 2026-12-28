@@ -2,7 +2,7 @@
 
 `PartitionManager`'s range queries return `BfmeWideResult`, one pointer to a
 counted payload. Several units had local names for that payload; fourteen called it
-`SimpleObjectIterator`. Three of them are corrected with this file, eleven still use
+`SimpleObjectIterator`. Four of them are corrected with this file, ten still use
 that name. Retail's own bytes separate the two types.
 
 | RVA | what retail does |
@@ -14,8 +14,9 @@ that name. Retail's own bytes separate the two types.
 
 So the payload is a vector at +0x00, a cursor, and a count at +0x10. A class with
 a vtable at +0x00 cannot be it. The units below inline the same release (count at
-+0x10, then the vector at +0x00): 0x000FF290, 0x002B82D0, 0x00205AC0, 0x0028A5A0,
-0x002FFDB0, 0x00303670, 0x0032CFC0 and 0x0032D300.
++0x10, then the vector at +0x00): 0x000FF290, 0x002B82D0, 0x00205AC0, 0x0025ED50,
+0x0028A5A0, 0x00297930, 0x002BB170, 0x002FFDB0, 0x00303670, 0x0032CFC0 and
+0x0032D300.
 
 `BfmeObjectIterator` and `BfmeWideResult` are stand-ins: retail does not give
 EA's names. They are used because the bodies 0x000C4CF0 and 0x000C5FC0 are

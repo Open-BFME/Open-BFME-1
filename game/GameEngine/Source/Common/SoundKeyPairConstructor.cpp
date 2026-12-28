@@ -12,7 +12,8 @@ extern "C" void __identifier("?m@Gen_003d3ba0@@QAEPAXXZ")() throw(...);
 class LargeGroupAudioKeyMap
 {
 public:
-	__forceinline LargeGroupAudioKeyMap()
+	// Import-qualified so the inlined wrapper leaves no out-of-line COMDAT behind.
+	__declspec(dllimport) __forceinline LargeGroupAudioKeyMap()
 	{
 		union { void (*symbol)(); void (LargeGroupAudioKeyMap::*member)(); } call;
 		call.symbol = &__identifier("?m@Gen_003d3ba0@@QAEPAXXZ");

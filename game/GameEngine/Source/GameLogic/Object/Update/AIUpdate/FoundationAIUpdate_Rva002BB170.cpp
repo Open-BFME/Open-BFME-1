@@ -236,7 +236,7 @@ struct SimpleObjectIteratorClump
 	Int m_distanceBits;
 };
 
-struct SimpleObjectIterator
+struct BfmeObjectIterator
 {
 	_STL::vector<SimpleObjectIteratorClump> m_entries;
 	SimpleObjectIteratorClump *m_cursor;
@@ -245,7 +245,7 @@ struct SimpleObjectIterator
 
 struct BfmeWideResult
 {
-	SimpleObjectIterator *m_mpo;
+	BfmeObjectIterator *m_mpo;
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &that);
 	~BfmeWideResult()

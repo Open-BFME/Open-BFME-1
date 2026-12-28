@@ -29,21 +29,14 @@ struct Rva0021FC80Mask
 };
 
 
-extern "C" void __identifier("??0Gen003A0410@@QAE@XZ")() throw(...);
 class AttributeHandleStandIn
 {
 public:
-	// The unit did not link on this TU-local stand-in's constructor: the row
-	// calls it out of line at +0x38 through `lea ecx,[esp+0x10]`, and nothing
-	// defined it. Retail's own body is the row's call target 0x0003747A, the
-	// rowed thunk ?j_0003747a onto 0x003A0410, so the declaration stays and the
-	// name is aliased below -- no body is invented here.
-	__forceinline AttributeHandleStandIn()
-	{
-		union { void (*symbol)(); void (AttributeHandleStandIn::*member)(); } call;
-		call.symbol = &__identifier("??0Gen003A0410@@QAE@XZ");
-		(this->*call.member)();
-	}
+	// Declared only: retail's call at +0x38 goes through ILT 0x0003747A to the
+	// matched constructor ??0Gen003A0410@@QAE@XZ (0x003A0410). The link binds this
+	// name there through the /alternatename in OpenContainModuleDataCtorThunk.cpp;
+	// a second body here would be the copy every other user of the name gets.
+	AttributeHandleStandIn();
 	~AttributeHandleStandIn();
 private:
 	UnsignedInt m_handle;

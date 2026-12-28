@@ -28,9 +28,15 @@ struct DamageInfoInput
 
 struct BFMEDamageInfo
 {
-	BFMEDamageInfo();
 	DamageInfoInput in;
 	unsigned char m_unreconstructed_24[0x5c - 0x24];
+};
+
+// The local is built by DamageInfo's matched constructor (0x000ED430); the rowed
+// parameter spelling BFMEDamageInfo is the same record.
+struct DamageInfo : public BFMEDamageInfo
+{
+	DamageInfo();
 };
 
 class Object
@@ -95,7 +101,7 @@ void ReflectDamage::onDamage(BFMEDamageInfo *damageInfo)
 	if (Object *source = TheGameLogic->findObjectByID(
 		damageInfo->in.m_sourceObject))
 	{
-		BFMEDamageInfo reflected;
+		DamageInfo reflected;
 		Real amount =
 			moduleData->m_reflectDamagePercentage * damageInfo->in.m_amount;
 		reflected.in.m_unreconstructed_14 = 2;

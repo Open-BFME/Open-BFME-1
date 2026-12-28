@@ -3,7 +3,8 @@
 extern "C" void __identifier("??0BfmeOwnVUM@@QAE@ABV0@@Z")() throw(...);
 struct Rva00364980HeapElement
 {
-	__forceinline Rva00364980HeapElement(const Rva00364980HeapElement &other)
+	// Import-qualified so the inlined wrapper leaves no out-of-line COMDAT behind.
+	__declspec(dllimport) __forceinline Rva00364980HeapElement(const Rva00364980HeapElement &other)
 	{
 		union { void (*symbol)(); void (Rva00364980HeapElement::*member)(const Rva00364980HeapElement &); } call;
 		call.symbol = &__identifier("??0BfmeOwnVUM@@QAE@ABV0@@Z");

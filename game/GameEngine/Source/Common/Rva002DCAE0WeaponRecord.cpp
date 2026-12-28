@@ -26,9 +26,9 @@ struct BFMEDamageInfoInput
     unsigned char m_unreconstructed0e[0x24 - 0x0e];
 };
 
-struct BFMEDamageInfo
+struct DamageInfo
 {
-    BFMEDamageInfo();
+    DamageInfo();
 
     BFMEDamageInfoInput in;
     float m_distance24;
@@ -72,7 +72,7 @@ public:
     virtual void slot10() = 0;
     virtual void slot11() = 0;
     virtual void slot12() = 0;
-    virtual void attemptDamage(BFMEDamageInfo *damageInfo) = 0;
+    virtual void attemptDamage(DamageInfo *damageInfo) = 0;
 
     bool isKindOf(KindOfType kind) const;
 
@@ -226,7 +226,7 @@ void Rva002DCBA0::rva002DC8B0Apply(Object *found, Thing *thing)
     register Object *source = found;
     register Thing *victim = thing;
     Coord3D delta;
-    BFMEDamageInfo damageInfo;
+    DamageInfo damageInfo;
 
     delta.x = victim->m_cachedPos.x;
     delta.y = victim->m_cachedPos.y;

@@ -62,7 +62,7 @@ public:
 		m_desired = desired;
 	}
 
-	// defined once, in AerialPathfinder_separationPush.cpp (retail vftable 0x010860A0)
+	// retail 0x001DD2E0, in Rva001DD2E0GeometryCheck.cpp
 	virtual bool Allow(const Object &) const;
 
 private:
@@ -80,9 +80,7 @@ public:
 	Rva001F6FC0VptrZeroObject(Object *obj, unsigned char crusherLevel)
 		: m_obj(obj), m_crusherLevel(crusherLevel) { }
 
-	virtual bool Allow(const Object &) const {
-		return false;
-	}
+	virtual bool Allow(const Object &) const;
 
 private:
 	Object *m_obj;

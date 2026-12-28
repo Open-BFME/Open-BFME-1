@@ -26710,5 +26710,25 @@
   "after_sha256": "2dd4d2faba5da0b2b0bf7d0550c355167db38207dfbc55a00ff475cb4afdc614",
   "evidence": "targets/game/reverse/identity_evidence/00065c80-critter-desync-log-name.md",
   "reason": "The matched callers reach 0x00065C80, the matched CRCParameterCheck logger, not the CRT fprintf"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate_Rva002BB170.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate_Rva002BB170.cpp",
+  "old_name": "SimpleObjectIterator",
+  "new_name": "BfmeObjectIterator",
+  "before_sha256": "08c91b750acf90150506ee2c93f0006bab4df0cd0fad4ccdf3870c0b6ebfd5aa",
+  "after_sha256": "d838a5f44fab5204bee50772f50c8db93d04f4db3a335ba9697e3098276d2ec5",
+  "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
+  "reason": "Retail's SimpleObjectIterator (constructor 0x001DDF90, destructor 0x001DDFD0) starts with vtable 0x0109FB9C. This payload has no vtable: a vector at +0x00 and a count at +0x10, destroyed by 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate_update.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate_update.cpp",
+  "old_name": "WidePayload",
+  "new_name": "BfmeObjectIterator",
+  "before_sha256": "d95e1e32618ae70b2a2a02fabbae4b2aa41a8ba30b9f413d7126df41fd98d00d",
+  "after_sha256": "7c081419ec502bc884bb4ec3078bd3467f9aff37bb8a94b098a00ab7d0471b43",
+  "evidence": "targets/game/reverse/identity_evidence/000c4cf0-range-query-payload.md",
+  "reason": "WidePayload was a local label for the range query's payload: a vector at +0x00 and a count at +0x10, released inline at 0x00297B9A. The body that destroys this type is 0x000C4CF0, whose pinned stand-in name is BfmeObjectIterator."
  }
 ]

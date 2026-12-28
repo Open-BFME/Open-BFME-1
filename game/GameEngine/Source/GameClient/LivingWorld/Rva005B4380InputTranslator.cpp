@@ -407,3 +407,6 @@ done:
 	--TheGameLogic->m_fpGuard;
 	return result;
 }
+
+// The body at 0x006140C0 is rowed as __stdcall, but this caller loads ecx; bind the pinned thunk.
+#pragma comment(linker, "/alternatename:?method@Rva006140C0@@QAEXPAURva00615D50Object@@H@Z=?j_0003a91d@@YAXXZ")

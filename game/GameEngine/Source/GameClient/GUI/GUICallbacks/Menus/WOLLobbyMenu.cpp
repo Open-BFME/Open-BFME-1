@@ -96,6 +96,17 @@ struct LobbyIndexAlloc_LocalView : public std::allocator<T>
 };
 typedef std::set<Int, LobbyIndexLess_LocalView, LobbyIndexAlloc_LocalView<Int> > LobbyIndexSet_LocalView;
 
+// Declared only (pinned at ILT 0x0003BB51, emitted by GameSpyThreadDequeBodies.cpp): inlined
+// here it emitted Zero Hour's PeerResponse copy constructor, a wrong copy of retail 0x004FB2E0.
+namespace _STL
+{
+	template <> void _Construct<PeerResponse, PeerResponse>(PeerResponse *p, const PeerResponse &val);
+	// Declared only too (0x004FD970, WOLLobbyMenuUpdate.cpp): its node here has the size of
+	// Zero Hour's PeerResponse (0x1C0), too small for BFME's copy constructor (0x330).
+	// The PeerResponse local of WOLLobbyMenuUpdate below still has Zero Hour's size.
+	template <> void list<PeerResponse>::push_back(const PeerResponse &val);
+}
+
 #undef PlayerInfo
 #undef GameSpyGroupRoom
 

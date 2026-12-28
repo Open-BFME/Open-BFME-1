@@ -352,3 +352,6 @@ void MapObject::ambientAudio00088480()
 			reinterpret_cast<Gen00087C30_00088480 *>(this)->gen00087C30();
 	}
 }
+
+// The release body at 0x000877B0 is rowed as a free function; bind the pinned thunk.
+#pragma comment(linker, "/alternatename:?Rva000877B0@Rva000877B0Ref@@QAEXXZ=?j_000362ff@@YAXXZ")

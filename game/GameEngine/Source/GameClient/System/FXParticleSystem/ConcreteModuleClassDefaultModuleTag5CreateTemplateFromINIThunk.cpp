@@ -5,7 +5,6 @@ class INI;
 namespace FXParticleSystem
 {
 
-void __cdecl operator delete(void *);
 template<int Category> class DefaultModuleTag {};
 
 template<int Category>
@@ -61,7 +60,7 @@ DefaultModuleTemplate<6> *ConcreteModuleClass<Tag>::createTemplate(INI *ini) con
 	struct ParseScope
 	{
 		ParseScope(DefaultModuleTemplate<6> *value) : value_(value) {}
-		~ParseScope() { if (value_) operator delete(value_); }
+		~ParseScope() { if (value_) ::operator delete(value_); }
 		DefaultModuleTemplate<6> *value_;
 	} scope(result);
 	result->parse(ini);

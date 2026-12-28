@@ -185,3 +185,6 @@ extern "C" unsigned int __identifier("?g_Va012D6E30@@3VShaderClass@@A") = 0x1940
 extern "C" unsigned int __identifier("?g_Va012D6E48@@3VShaderClass@@A") = 0x15401B;
 // retail 0x011135A8: float 255/(2 pi)
 extern "C" unsigned int __identifier("?g_Va011135A8@@3MB") = 0x4222568A;
+
+// pointgr.h lacks the BFME argument, so the call above is named by its address; the body is rowed at 0x00917E10.
+#pragma comment(linker, "/alternatename:?rva00917E10@Rva00917E10@@QAEXAAVRenderInfoClass@@IH@Z=?RenderVolumeParticle@PointGroupClass@@QAEXAAVRenderInfoClass@@IH@Z")

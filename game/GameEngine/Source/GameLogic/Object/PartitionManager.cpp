@@ -58,8 +58,10 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // Declare the five-argument GeometryInfo constructor only: retail's body is in
-// GeometryInfoConstructor.cpp, the Zero Hour inline differs.
-#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); GeometryInfo(a, b, c, d, e); void zeroHourSetup_LocalView(a, b, c, d, e)
+// GeometryInfoConstructor.cpp, the Zero Hour inline differs. The destructor is
+// declared only as well: the implicit one lacks BFME's two vector members. The
+// GeometryInfo locals of the present-unmatched bodies below still have Zero Hour's size.
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); virtual ~GeometryInfo(); GeometryInfo(a, b, c, d, e); void zeroHourSetup_LocalView(a, b, c, d, e)
 #include "Common/Geometry.h"
 #undef GeometryInfo
 #include "Common/ActionManager.h"
@@ -84,7 +86,10 @@
 #include "GameLogic/Module/CollideModule.h"
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/StealthUpdate.h"
+// Declare the destructor as well, so that no Zero Hour copy of it is emitted here.
+#define PartitionFilterWouldCollide(a, b, c, d) virtual ~PartitionFilterWouldCollide(); PartitionFilterWouldCollide(a, b, c, d)
 #include "GameLogic/PartitionManager.h"
+#undef PartitionFilterWouldCollide
 #include "GameLogic/PolygonTrigger.h"
 #include "GameLogic/Squad.h"
 #include "GameLogic/GhostObject.h"
@@ -4992,18 +4997,9 @@ Bool PartitionFilterIsFlying::Allow(const Object &that) const
 //-----------------------------------------------------------------------------
 
 //-----------------------------------------------------------------------------
-// ??0PartitionFilterWouldCollide@@QAE@ABUCoord3D@@ABVGeometryInfo@@M_N@Z present-unmatched
-PartitionFilterWouldCollide::PartitionFilterWouldCollide(const Coord3D& pos, const GeometryInfo& geom, Real angle, Bool desired) :
-  m_position(pos),
-	m_geom(geom),
-  m_angle(angle),
-  m_desiredCollisionResult(desired)
-{
-}
-
-//-----------------------------------------------------------------------------
-
-// PartitionFilterWouldCollide::Allow: the retail body lives in its own unit.
+// PartitionFilterWouldCollide: Allow lives in its own unit. Constructor and
+// destructor are inline in the units that build the filter; Zero Hour's keep a
+// GeometryInfo by value where retail keeps a pointer.
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------

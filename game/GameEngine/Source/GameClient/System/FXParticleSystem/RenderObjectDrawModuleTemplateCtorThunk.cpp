@@ -57,6 +57,8 @@ class RenderObjectDrawModuleTemplate : public CategoryModuleTemplate<6>,
 {
 public:
     RenderObjectDrawModuleTemplate();
+    // Defined out of line (RenderObjectDrawModuleTemplateDestructorThunk.cpp).
+    virtual ~RenderObjectDrawModuleTemplate();
 };
 
 // ??0RenderObjectDrawModuleTemplate@FXParticleSystem@@QAE@XZ

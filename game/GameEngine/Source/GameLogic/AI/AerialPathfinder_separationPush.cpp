@@ -355,9 +355,7 @@ public:
 		m_desired = desired;
 	}
 
-	virtual bool Allow(const Object &) const {
-		return false;
-	}
+	virtual bool Allow(const Object &) const;
 
 	operator Int()
 	{

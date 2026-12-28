@@ -42,7 +42,7 @@ class LwmOwned { public: virtual ~LwmOwned(); };
 class Rva0060B6B0 { public: ~Rva0060B6B0(); };
 class BfmeHostAAY { public: void bfmeShutdownAAY(); };
 
-class Rva0060EBB0 { public: ~Rva0060EBB0(); char m_00[0x188]; };
+class BfmeCloudSetEQ { public: ~BfmeCloudSetEQ(); char m_00[0x188]; };
 extern "C" void __identifier("??1?$hashtable@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00614820_p12cd@@@_STL@@@2@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?destroy@Rva006152A0Vector@@QAEXXZ")() throw(...);
 
@@ -118,7 +118,7 @@ public:
 	virtual void LoadPostProcess();
 	virtual void DoXfer(Xfer &xfer);
 
-	Rva0060EBB0 m_00C;
+	BfmeCloudSetEQ m_00C;
 	Lwm194Map m_194;
 	int m_1A8;
 	Rva00614820 m_1AC[5];
@@ -165,3 +165,6 @@ LivingWorldManager::~LivingWorldManager()
 		delete jt->second.m_p;
 	m_27C.clear();
 }
+
+// The destructor at 0x006129E0 is rowed as a hashtable instantiation; bind the pinned thunk.
+#pragma comment(linker, "/alternatename:??1Rva006129E0@@QAE@XZ=?j_000397e8@@YAXXZ")

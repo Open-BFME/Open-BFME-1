@@ -261,7 +261,7 @@ struct WidePair
 	UnsignedInt unknown04;
 };
 
-struct WidePayload
+struct BfmeObjectIterator
 {
 	std::vector<WidePair> entries;
 	WidePair *current;
@@ -270,7 +270,7 @@ struct WidePayload
 
 struct BfmeWideResult
 {
-	WidePayload *value;
+	BfmeObjectIterator *value;
 
 	BfmeWideResult();
 	BfmeWideResult( const BfmeWideResult & );

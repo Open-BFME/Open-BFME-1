@@ -19,9 +19,9 @@ struct BFMEDamageInfoInput
 	Bool m_kill;
 };
 
-struct BFMEDamageInfo
+struct DamageInfo
 {
-	BFMEDamageInfo();
+	DamageInfo();
 
 	BFMEDamageInfoInput in;
 	unsigned char m_unreconstructed24[0x5c - 0x24];
@@ -44,7 +44,7 @@ public:
 	virtual void slot28() = 0;
 	virtual void slot2C() = 0;
 	virtual void slot30() = 0;
-	virtual void attemptDamage(BFMEDamageInfo *) = 0;
+	virtual void attemptDamage(DamageInfo *) = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
@@ -97,7 +97,7 @@ void ScriptActions::doNamedDamage(const AsciiString &unitName, int damageAmount)
 		return;
 	}
 
-	BFMEDamageInfo damageInfo;
+	DamageInfo damageInfo;
 	damageInfo.in.m_damageType = 8;
 	damageInfo.in.m_deathType = 0;
 	damageInfo.in.m_sourceID = 0;

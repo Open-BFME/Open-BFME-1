@@ -182,7 +182,7 @@ private:
 	GuardKindMaskType m_mustBeSet;
 };
 
-__declspec(noinline) PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
+inline __declspec(noinline) PartitionFilterAcceptByKindOf::PartitionFilterAcceptByKindOf(
 	const GuardKindMaskType &mustBeClear,
 	const GuardKindMaskType &mustBeSet) throw()
 	: PartitionFilter(0x01083B70), m_mustBeClear(mustBeClear),

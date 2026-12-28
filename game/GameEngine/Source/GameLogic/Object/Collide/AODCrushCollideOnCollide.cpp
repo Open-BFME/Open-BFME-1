@@ -60,14 +60,14 @@ struct Rva00215E50DamageOutput
     float m_actualDamageClipped;
     bool m_noEffect;
 };
-struct BFMEDamageInfo
+struct DamageInfo
 {
-    BFMEDamageInfo();
+    DamageInfo();
     void *m_vptr;
     Rva00215E50DamageInput in;
     Rva00215E50DamageOutput out;
 };
-typedef char DamageInfo_size[sizeof(BFMEDamageInfo) == 0x5c ? 1 : -1];
+typedef char DamageInfo_size[sizeof(DamageInfo) == 0x5c ? 1 : -1];
 typedef char DamageInput_size[sizeof(Rva00215E50DamageInput) == 0x48 ? 1 : -1];
 
 class Rva2225E0Filter { public: bool accepts(Object *, Player *); int m_index; };
@@ -95,7 +95,7 @@ struct Rva00215E50DamageDispatch
     virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0c();
     virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1c();
     virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2c();
-    virtual void slot30(); virtual void attemptDamage(BFMEDamageInfo *);
+    virtual void slot30(); virtual void attemptDamage(DamageInfo *);
 };
 struct Rva00215E50HordeDispatch
 {
@@ -208,7 +208,7 @@ void AODCrushCollide::onCollide(Object *other, const Coord3D *loc, const Coord3D
         state->m_expirationFrame = TheBfmeGameLogic->m_frame + 10;
     }
     state->m_expirationFrame = TheBfmeGameLogic->m_frame + 10;
-    BFMEDamageInfo damage;
+    DamageInfo damage;
     const Rva00215E50Data *data = *(const Rva00215E50Data **)((char *)this - 0x1c);
     bool special = const_cast<Rva2225E0Filter &>(data->m_filter2c).accepts(other, object->getControllingPlayer());
     // The amount is copied as raw bits, as retail does.
@@ -239,7 +239,7 @@ void AODCrushCollide::onCollide(Object *other, const Coord3D *loc, const Coord3D
     state->m_lastObjectID = other->m_id;
     if (special)
     {
-        BFMEDamageInfo reflected;
+        DamageInfo reflected;
         reflected.in.m_damageType = data->m_type3c;
         reflected.in.m_deathType = data->m_death40;
         reflected.in.m_amount = data->m_amount44;

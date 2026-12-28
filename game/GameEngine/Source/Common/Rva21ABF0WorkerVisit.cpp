@@ -187,9 +187,9 @@ struct BFMEDamageInfoInput
 	int m_kill;
 };
 
-struct BFMEDamageInfo
+struct DamageInfo
 {
-	BFMEDamageInfo();
+	DamageInfo();
 	BFMEDamageInfoInput in;
 	unsigned char m_unknown24[0x5c - 0x24];
 };
@@ -255,7 +255,7 @@ public:
 	virtual Drawable *getDrawable(void) const;
 	virtual void slot11(void);
 	virtual void slot12(void);
-	virtual void attemptDamage(BFMEDamageInfo *info);
+	virtual void attemptDamage(DamageInfo *info);
 
 	void kill(DamageType damageType, DeathType deathType);
 	Rva21ABF0BodyModule *getBodyModule(void) const
@@ -392,7 +392,7 @@ void Rva21ABF0Worker::visit(void *value)
 	moduleData = m_moduleData;
 	damage = object->getBodyModule()->getMaxHealth() *
 		moduleData->m_damagePercentageToUnits;
-	BFMEDamageInfo info;
+	DamageInfo info;
 	info.in.m_damageType = DAMAGE_UNRESISTABLE;
 	info.in.m_deathType = DEATH_BURNED;
 	info.in.m_sourceID = m_owner->m_id;

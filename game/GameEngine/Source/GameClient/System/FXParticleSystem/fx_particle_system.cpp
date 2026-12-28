@@ -216,6 +216,10 @@ template<> CategoryModuleTemplateBase<6>::~CategoryModuleTemplateBase();
 template<> CategoryModuleTemplate<8>::~CategoryModuleTemplate();
 // The verified CategoryModuleTemplate<8> constructor is owned by CategoryModuleTemplate8CtorThunk.cpp.
 template<> CategoryModuleTemplate<8>::CategoryModuleTemplate();
+// The verified CategoryModuleTemplate<7> constructor is owned by CategoryModuleTemplate06CtorThunk.cpp.
+template<> CategoryModuleTemplate<7>::CategoryModuleTemplate();
+// The verified CategoryModuleTemplate<7> destructor is owned by ModuleTemplateDestructors.cpp.
+template<> CategoryModuleTemplate<7>::~CategoryModuleTemplate();
 
 // The verified CategoryModuleTemplateBase<6> destructor (retail 0x005BFCB0) is owned by
 // CategoryModuleTemplateBase05DestructorThunk.cpp.

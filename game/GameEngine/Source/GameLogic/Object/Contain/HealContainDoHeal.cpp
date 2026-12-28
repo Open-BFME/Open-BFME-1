@@ -49,6 +49,11 @@ struct BFMEDamageInfoInput
 	Bool m_kill;
 };
 
+// This view stands in for DamageInfo, whose name the included header already takes,
+// so its constructor has a name of its own. Retail calls ??0DamageInfo@@QAE@XZ
+// (0x000ED430; both names are pinned at its ILT 0x0002C9D5). Bind it, also for
+// GarrisonContainHealSingleObject.cpp and Object.cpp, which declare the same view.
+#pragma comment(linker, "/alternatename:??0BFMEDamageInfo@@QAE@XZ=??0DamageInfo@@QAE@XZ")
 struct BFMEDamageInfo
 {
 	BFMEDamageInfo();

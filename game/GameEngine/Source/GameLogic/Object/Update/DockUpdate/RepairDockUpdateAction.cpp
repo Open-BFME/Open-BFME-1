@@ -30,9 +30,9 @@ struct BFMEDamageInfoInput
 	Bool m_kill;
 };
 
-struct BFMEDamageInfo
+struct DamageInfo
 {
-	BFMEDamageInfo();
+	DamageInfo();
 	BFMEDamageInfoInput in;
 	char m_gap24[ 0x5c - 0x24 ];
 };
@@ -41,7 +41,7 @@ class BodyModuleInterface
 {
 public:
 	virtual void slot00() = 0;
-	virtual void attemptHealing( BFMEDamageInfo *damageInfo ) = 0;
+	virtual void attemptHealing( DamageInfo *damageInfo ) = 0;
 	virtual void slot08() = 0;
 	virtual void slot0c() = 0;
 	virtual Real getHealth() const = 0;
@@ -110,7 +110,7 @@ Bool RepairDockUpdate::action( Object *docker, Object *drone )
 		return false;
 	}
 
-	BFMEDamageInfo healingInfo;
+	DamageInfo healingInfo;
 	healingInfo.in.m_amount = m_healthToAddPerFrame;
 	healingInfo.in.m_sourceID = getObject()->getID();
 	healingInfo.in.m_damageType = DAMAGE_HEALING;

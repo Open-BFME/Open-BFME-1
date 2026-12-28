@@ -32,15 +32,9 @@ struct BFMEDamageInfoInput
 	Bool m_kill;
 };
 
-extern "C" void __identifier("??0DamageInfo@@QAE@XZ")() throw(...);
-struct BFMEDamageInfo
+struct DamageInfo
 {
-	__forceinline BFMEDamageInfo()
-	{
-		union { void (*symbol)(); void (BFMEDamageInfo::*member)(); } call;
-		call.symbol = &__identifier("??0DamageInfo@@QAE@XZ");
-		(this->*call.member)();
-	}
+	DamageInfo();
 
 	BFMEDamageInfoInput in;
 	unsigned char m_unreconstructed_24[0x5c - 0x24];
@@ -64,7 +58,7 @@ struct BFMEObjectAttemptDamageShim
 	virtual void bfmeSlot28() = 0;
 	virtual void bfmeSlot2C() = 0;
 	virtual void bfmeSlot30() = 0;
-	virtual void attemptDamage(BFMEDamageInfo *damageInfo) = 0;
+	virtual void attemptDamage(DamageInfo *damageInfo) = 0;
 };
 
 // Object's two status reads are retained as byte-offset views.  The names are
@@ -193,7 +187,7 @@ Bool Team::damageTeamMembers(Real amount)
 		}
 		else
 		{
-			BFMEDamageInfo damageInfo;
+			DamageInfo damageInfo;
 			damageInfo.in.m_damageType = DAMAGE_UNRESISTABLE;
 			damageInfo.in.m_deathType = DEATH_NORMAL;
 			damageInfo.in.m_sourceID = 0;
