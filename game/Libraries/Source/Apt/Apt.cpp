@@ -296,7 +296,7 @@ private:
 	Rva00892640Item *m_items;
 	Rva00892640Item m_storage[2];
 };
-Gen_uw_00893e70 *g_rva013377F0 = 0;		// 0x013377F0
+extern Gen_uw_00893e70 *g_rva013377F0;		// 0x013377F0, defined in Rva00896470RefHolderSubmit.cpp
 
 struct BfmeThingUEWConfig;
 struct BfmeThingUEW

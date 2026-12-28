@@ -95,7 +95,8 @@ private:
 };
 
 // Retail VA 0x012F4C84, zero-filled .data; this constructor is its one non-null writer.
-BfmeOwnVVD *g_bfmeSingletonVVD = 0;
+// Defined in BfmeConv1663.cpp, which holds its data row.
+extern BfmeOwnVVD *g_bfmeSingletonVVD;
 
 // ??0BfmeOwnVVD@@QAE@XZ
 BfmeOwnVVD::BfmeOwnVVD()

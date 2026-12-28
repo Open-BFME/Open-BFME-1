@@ -8,8 +8,18 @@
 #pragma comment(linker, "/alternatename:?bfmeInitSubEFA@@YAXPAX0@Z=?j_0000129e@@YAXXZ")
 
 class BfmeSubEFB;
-// 0x002566B0 by its ledger row, called as the bool getter this site proves.
-void dup_002566b0();
+// The getter at 0x002566B0: is the pointer at +0x20 set? 0x001BD960 holds the same
+// bytes and is OpenContain::hasObjectsWantingToEnterOrExit, so that name is taken;
+// the class of this second copy is not recovered.
+class Rva002566B0Owner
+{
+public:
+	__declspec(noinline) bool isSet20() const;
+
+private:
+	unsigned char m_unmodelled00[0x20];
+	void *m_20;
+};
 
 struct BfmeThingEFB
 {
@@ -22,9 +32,7 @@ bool BfmeThingEFB::bfmeCheckReady()
 {
 	if (!m_sub)
 		return false;
-	typedef bool (BfmeThingEFB::*IsReady)();
-	union { void (*body)(); IsReady call; } ready = { dup_002566b0 };
-	return (reinterpret_cast<BfmeThingEFB *>(m_sub)->*ready.call)();
+	return reinterpret_cast<Rva002566B0Owner *>(m_sub)->isSet20();
 }
 
 float __stdcall bfmeCalcEFC(int val);
@@ -142,4 +150,9 @@ char BfmeThingEFF::bfmeCheckEFF(BfmeArgEFF *arg)
 	if (arg)
 		return arg->m_byte1F5;
 	return 0;
+}
+
+bool Rva002566B0Owner::isSet20() const
+{
+	return m_20 != 0;
 }
