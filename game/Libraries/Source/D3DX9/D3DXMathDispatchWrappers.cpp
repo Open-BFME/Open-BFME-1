@@ -335,3 +335,83 @@ D3DXMATRIX *__stdcall Rva009FC909MatrixReflect(D3DXMATRIX *output,
 {
 	return g_D3DXFastTable.matrixReflect(output, plane);
 }
+
+void __stdcall Rva009FC91CQuaternionToAxisAngle(const D3DXQUATERNION *input,
+	D3DXVECTOR3 *axis, float *angle)
+{
+	g_D3DXFastTable.quaternionToAxisAngle(input, axis, angle);
+}
+
+D3DXQUATERNION *__stdcall Rva009FC964QuaternionRotationMatrix(
+	D3DXQUATERNION *output, const D3DXMATRIX *matrix)
+{
+	return g_D3DXFastTable.quaternionRotationMatrix(output, matrix);
+}
+
+D3DXQUATERNION *__stdcall Rva009FCABEQuaternionRotationAxis(
+	D3DXQUATERNION *output, const D3DXVECTOR3 *axis, float angle)
+{
+	return g_D3DXFastTable.quaternionRotationAxis(output, axis, angle);
+}
+
+D3DXQUATERNION *__stdcall Rva009FCCE3QuaternionNormalize(D3DXQUATERNION *output,
+	const D3DXQUATERNION *input)
+{
+	return g_D3DXFastTable.quaternionNormalize(output, input);
+}
+
+D3DXQUATERNION *__stdcall Rva009FD0D3QuaternionSquad(D3DXQUATERNION *output,
+	const D3DXQUATERNION *q1, const D3DXQUATERNION *a,
+	const D3DXQUATERNION *b, const D3DXQUATERNION *c, float t)
+{
+	return g_D3DXFastTable.quaternionSquad(output, q1, a, b, c, t);
+}
+
+void __stdcall Rva009FD141QuaternionSquadSetup(D3DXQUATERNION *aOut,
+	D3DXQUATERNION *bOut, D3DXQUATERNION *cOut, const D3DXQUATERNION *q0,
+	const D3DXQUATERNION *q1, const D3DXQUATERNION *q2,
+	const D3DXQUATERNION *q3)
+{
+	g_D3DXFastTable.quaternionSquadSetup(aOut, bOut, cOut, q0, q1, q2, q3);
+}
+
+D3DXQUATERNION *__stdcall Rva009FD176QuaternionBaryCentric(
+	D3DXQUATERNION *output, const D3DXQUATERNION *q1,
+	const D3DXQUATERNION *q2, const D3DXQUATERNION *q3, float f, float g)
+{
+	return g_D3DXFastTable.quaternionBaryCentric(output, q1, q2, q3, f, g);
+}
+
+D3DXVECTOR3 *__stdcall Rva009FD2C5PlaneIntersectLine(D3DXVECTOR3 *output,
+	const D3DXPLANE *plane, const D3DXVECTOR3 *v1, const D3DXVECTOR3 *v2)
+{
+	return g_D3DXFastTable.planeIntersectLine(output, plane, v1, v2);
+}
+
+D3DXPLANE *__stdcall Rva009FD3C5PlaneFromPoints(D3DXPLANE *output,
+	const D3DXVECTOR3 *v1, const D3DXVECTOR3 *v2, const D3DXVECTOR3 *v3)
+{
+	return g_D3DXFastTable.planeFromPoints(output, v1, v2, v3);
+}
+
+D3DXPLANE *__stdcall Rva009FD47APlaneTransform(D3DXPLANE *output,
+	const D3DXPLANE *plane, const D3DXMATRIX *matrix)
+{
+	return g_D3DXFastTable.planeTransform(output, plane, matrix);
+}
+
+D3DXPLANE *__stdcall Rva009FD530PlaneTransformArray(D3DXPLANE *output,
+	unsigned int outStride, const D3DXPLANE *input, unsigned int inStride,
+	const D3DXMATRIX *matrix, unsigned int count)
+{
+	return g_D3DXFastTable.planeTransformArray(output, outStride, input,
+		inStride, matrix, count);
+}
+
+void __stdcall Rva009FD9BBPsgpTessellateNPatch(D3DXVECTOR3 *dest,
+	D3DXVECTOR2 *uv, unsigned long count, float *b0, float *b1, float *b2,
+	float *b3, unsigned long stride)
+{
+	g_D3DXFastTable.psgpTessellateNPatch(dest, uv, count, b0, b1, b2, b3,
+		stride);
+}
