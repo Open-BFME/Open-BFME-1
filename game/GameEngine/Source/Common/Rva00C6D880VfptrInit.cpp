@@ -9,13 +9,16 @@ public:
 };
 
 // retired debt: ?g_bfmeRva0130BCACStatic@@3VRva00848AB0@@A -> ?TheBfmeObject_00C70C80@@3VGen_00C70C80Target@@A
-extern "C" Rva00848AB0 __identifier("?TheBfmeObject_00C70C80@@3VGen_00C70C80Target@@A");
-#define g_bfmeRva0130BCACStatic __identifier("?TheBfmeObject_00C70C80@@3VGen_00C70C80Target@@A")
+class Gen_00C70C80Target
+{
+    unsigned char m_storage[4];
+};
+Gen_00C70C80Target TheBfmeObject_00C70C80;
 void bfmeForward_00C70C80();
 extern "C" int __cdecl atexit(void (__cdecl *callback)());
 
 void bfmeRva00C6D880InitializeVfptr()
 {
-    new (&g_bfmeRva0130BCACStatic) Rva00848AB0;
+    new (&TheBfmeObject_00C70C80) Rva00848AB0;
     atexit(bfmeForward_00C70C80);
 }

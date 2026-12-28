@@ -14,13 +14,16 @@ public:
 // external-only until someone carries the singleton at 0x0130C0D4.
 // Retire ?TheBfmeObject_00C70E50@@3VBfmeThingTB@@A:
 // Reference the recorded ?TheBfmeObject_00C70E50@@3VGen_00C70E50Target@@A symbol directly.
-extern "C" BfmeThingTB __identifier("?TheBfmeObject_00C70E50@@3VGen_00C70E50Target@@A");
+class Gen_00C70E50Target : public BfmeThingTB
+{
+};
+Gen_00C70E50Target TheBfmeObject_00C70E50;
 
 void bfmeForward_00C70E50();
 extern "C" int __cdecl atexit(void (__cdecl *callback)());
 
 void bfmeRva00C6DB60Initialize()
 {
-    __identifier("?TheBfmeObject_00C70E50@@3VGen_00C70E50Target@@A").bfmeGoTB();
+    TheBfmeObject_00C70E50.bfmeGoTB();
     atexit(bfmeForward_00C70E50);
 }
