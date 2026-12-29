@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 // Open-BFME: anonymous asset walker at retail 0x00769490, 429 bytes.
@@ -87,9 +87,9 @@ public:
 // Prototype lookup at 0x009EC0B0.
 void *bfmeGoEMEb(void *a);
 
-struct Rva0013FA60Target;
+struct Rva001408C0Target;
 
-typedef Rva0013FA60Target *Rva00769490Key;
+typedef Rva001408C0Target *Rva00769490Key;
 typedef _STL::set<Rva00769490Key, _STL::less<Rva00769490Key>,
 	_STL::allocator<Rva00769490Key> > Rva00769490Set;
 

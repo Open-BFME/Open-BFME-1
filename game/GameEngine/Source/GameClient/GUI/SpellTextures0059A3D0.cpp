@@ -4,7 +4,7 @@
 // Asset-list layout and native pointer-set ABI follow AssetListOperatorInsert.cpp.
 // The increment is inside the scope: retail advances it before both RAII cleanups.
 // stlport
-// cl: /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_NO_EXCEPTIONS
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <set>
 #include "ascii_string.h"

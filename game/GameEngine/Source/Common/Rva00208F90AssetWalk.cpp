@@ -1,7 +1,7 @@
 // Address-derived asset walker at retail RVA 0x00208F90.
 // The owner identity is unresolved; its offsets and helper ABIs are decoded.
 
-// cl: /O2 /Ob2 /G6 /D_STLP_USE_STATIC_LIB
+// cl: /O2 /Ob2 /G6 /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT

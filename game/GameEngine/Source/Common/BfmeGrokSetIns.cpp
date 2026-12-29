@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
@@ -6,9 +6,9 @@
 
 #include "ascii_string.h"
 
-struct Rva0013FA60Target;
+struct Rva001408C0Target;
 
-typedef Rva0013FA60Target *Rva00751A70Key;
+typedef Rva001408C0Target *Rva00751A70Key;
 typedef _STL::set<Rva00751A70Key, _STL::less<Rva00751A70Key>,
 	_STL::allocator<Rva00751A70Key> > Rva00751A70Set;
 

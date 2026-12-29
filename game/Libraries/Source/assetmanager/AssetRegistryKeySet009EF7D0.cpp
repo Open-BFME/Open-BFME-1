@@ -1,5 +1,5 @@
 // ?Collect_Keys_009EF7D0@AssetManagerImpl@@QAE?AURva009F2140AssetSetGroup@@XZ
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // A member of the registry g_theAssetRegistry (0x0134FAAC) points at. The

@@ -254,9 +254,9 @@ PointerIdentityTree00076190::iterator BfmeRbTreeInsertAnchor00076190( PointerIde
 	return BfmeRbTreeInsertAnchorHelper::run( tree, x, y, value, w );
 }
 
-struct Rva0013FA60Target;
+struct Rva001408C0Target;
 
-typedef Rva0013FA60Target *PointerKey0013FA60;
+typedef Rva001408C0Target *PointerKey0013FA60;
 
 typedef _STL::_Rb_tree<PointerKey0013FA60, PointerKey0013FA60, _STL::_Identity<PointerKey0013FA60>,
 	_STL::less<PointerKey0013FA60>, _STL::allocator<PointerKey0013FA60> > PointerIdentityTree0013FA60;

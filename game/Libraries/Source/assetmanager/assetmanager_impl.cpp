@@ -9,7 +9,7 @@
 // The copy constructor is 0x009EE8E0; the tree destructor is called through
 // ILT 0x00015D7A -> 0x00140950. Existing Gen_t names describe those ABI types.
 
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT

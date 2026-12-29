@@ -64,9 +64,9 @@ PointerIdentityTree00076190::iterator PointerIdentityTree00076190::_M_insert(
 template _STL::pair<PointerIdentityTree00076190::iterator, bool>
 PointerIdentityTree00076190::insert_unique( const Rva00076190Key & );
 
-struct Rva0013FA60Target;
+struct Rva001408C0Target;
 
-typedef Rva0013FA60Target *Rva0013FA60Key;
+typedef Rva001408C0Target *Rva0013FA60Key;
 
 typedef _STL::_Rb_tree<Rva0013FA60Key,
 	Rva0013FA60Key,

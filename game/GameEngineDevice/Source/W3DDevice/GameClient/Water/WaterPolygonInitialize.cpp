@@ -131,8 +131,8 @@ struct Rva007A4D40Source
 extern void *bfmeGoEMEb(void *name);
 extern void Rva009EBAC0(Int assets);
 
-struct Rva0013FA60Target;
-typedef Rva0013FA60Target *Rva0013FA60Key;
+struct Rva001408C0Target;
+typedef Rva001408C0Target *Rva0013FA60Key;
 
 typedef _STL::_Rb_tree<Rva0013FA60Key,
 	Rva0013FA60Key,

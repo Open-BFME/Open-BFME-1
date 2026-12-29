@@ -1,4 +1,4 @@
-// cl: /O2 /Ob2 /G6 /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /Ob2 /G6 /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Address-derived asset-gather helper at retail RVA 0x0042C5A0.
 

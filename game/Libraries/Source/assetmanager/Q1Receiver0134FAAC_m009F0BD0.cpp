@@ -1,5 +1,5 @@
 // ?m009F0BD0@Q1Receiver0134FAAC@@QAEXH@Z
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // Retail RVA 0x009F0BD0, 238 bytes; identity is address-derived.
