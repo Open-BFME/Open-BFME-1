@@ -26870,5 +26870,75 @@
   "after_sha256": "a49f612747ad2ef46935a8e14a03bce706e875ce808bdacb9f796cc96b452435",
   "evidence": "targets/game/reverse/identity_evidence/ilt-thunks-cpp.md",
   "reason": "Retail's thunk at 0x0000DAFD jumps to GameSpyBuddyMessageQueue's constructor 0x0063E080, not GameResultsQueue's (0x00642300), so the lift's class name was wrong. It becomes ?j_0000dafd@@YAXXZ; j_00010f1e is an unrelated thunk already in that file that the checker paired with it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "HandleCanceledDownload",
+  "new_name": "Rva0062EA60StartOnline",
+  "before_sha256": "371f7c7eec4e030e1836af9720bbe2541e86cfc1d05df24362066c05ed335ff0",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. A HandleCanceledDownload call in the removed copy is paired with the call to the recovered online start next to it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "startOnline",
+  "new_name": "Rva0062EA60StartOnline",
+  "before_sha256": "371f7c7eec4e030e1836af9720bbe2541e86cfc1d05df24362066c05ed335ff0",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. The unmatched Zero Hour copy is replaced by the recovered body, which keeps its ledger name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "startOnline",
+  "new_name": "_bfme_showOnlineShell",
+  "before_sha256": "371f7c7eec4e030e1836af9720bbe2541e86cfc1d05df24362066c05ed335ff0",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. A call in the removed copy is paired with the new call to 0x0055C180."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/Rva0062EA60StartOnline.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "GameWindow",
+  "new_name": "BfmeAptScreenMainMenu",
+  "before_sha256": "8347b4fad3c03dc5aee12ed75b7b4dcfd0c3b63b21eacfea7a1a37988b71f96e",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. The unit now takes GameWindow from its headers; both units already declared BfmeAptScreenMainMenu."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/Rva0062EA60StartOnline.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "slot08",
+  "new_name": "Rva0062EA60StartOnline",
+  "before_sha256": "8347b4fad3c03dc5aee12ed75b7b4dcfd0c3b63b21eacfea7a1a37988b71f96e",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. A numbered table slot of a private view in the removed unit is paired with the declaration of the online start."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/Rva0062EA60StartOnline.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "slot10",
+  "new_name": "Rva0062EA60StartOnline",
+  "before_sha256": "8347b4fad3c03dc5aee12ed75b7b4dcfd0c3b63b21eacfea7a1a37988b71f96e",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. A numbered table slot of a private view in the removed unit is paired with the declaration of the online start."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/Rva0062EA60StartOnline.cpp",
+  "new_path": "game/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp",
+  "old_name": "slot14",
+  "new_name": "Rva0062EA60StartOnline",
+  "before_sha256": "8347b4fad3c03dc5aee12ed75b7b4dcfd0c3b63b21eacfea7a1a37988b71f96e",
+  "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
+  "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
+  "reason": "Not a rename. A numbered table slot of a private view in the removed unit is paired with the declaration of the online start."
  }
 ]

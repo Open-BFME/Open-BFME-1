@@ -12,7 +12,7 @@ extern int checksLeftBeforeOnline;
 extern char *MOTDBuffer;
 volatile unsigned char g_rva012F7178PatchCheckLayoutActive = 0;
 void Rva004C5490();
-// Defined by the matched retail body at 0x0062EA60 (Rva0062EA60StartOnline.cpp).
+// Defined by the matched retail body at 0x0062EA60 (MainMenuUtils.cpp).
 extern void Rva0062EA60StartOnline();
 
 GHTTPBool rva0062EE00MainMenuOnlineCallback(GHTTPRequest request, GHTTPResult result,

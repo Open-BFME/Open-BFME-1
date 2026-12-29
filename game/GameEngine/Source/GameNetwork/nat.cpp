@@ -202,16 +202,33 @@ Transport * NAT::getTransport() {
 // init the m_connectionStates for all players.
 // ?doThisConnectionRound@NAT@@IAEXXZ: retail body is in NAT_doThisConnectionRound_BFME.cpp
 
+// This unit's AsciiString shim lacks BFME's by-value format; the bodies are
+// StringBase<char>'s and AsciiString's.
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+class NATProbeString;
+extern "C" void __cdecl __identifier( "?format@AsciiString@@QAAXV1@ZZ" )( NATProbeString *self, NATProbeString format, ... ) throw( ... );
+
 template<class CharT>
 class NATProbeStringBase
 {
 public:
 	NATProbeStringBase() : m_data(NULL) {}
-	NATProbeStringBase(const CharT *text);
+	__forceinline NATProbeStringBase(const CharT *text)
+	{
+		union { void (*symbol)(); void (NATProbeStringBase::*member)( const CharT * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@PBD@Z" );
+		(this->*call.member)( text );
+	}
 	~NATProbeStringBase() { releaseBuffer(); }
 
 protected:
-	void releaseBuffer();
+	__forceinline void releaseBuffer()
+	{
+		union { void (*symbol)(); void (NATProbeStringBase::*member)(  ); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		(this->*call.member)(  );
+	}
 	CharT *m_data;
 };
 
@@ -220,8 +237,6 @@ class NATProbeString : public NATProbeStringBase<char>
 public:
 	NATProbeString() {}
 	NATProbeString(const char *text) : NATProbeStringBase<char>(text) {}
-
-	void __cdecl format(NATProbeString format, ...);
 
 	const unsigned char *str() const
 	{
@@ -259,7 +274,7 @@ public:
 void NAT::sendAProbe(UnsignedInt ip, UnsignedShort port, Int fromNode)
 {
 	NATProbeString str;
-	str.format("PROBE%d", fromNode);
+	__identifier( "?format@AsciiString@@QAAXV1@ZZ" )( &str, "PROBE%d", fromNode );
 
 	(*reinterpret_cast<NATProbeTransport **>(reinterpret_cast<unsigned char *>(this) + 4))->queueSend(
 		NATProbeAddress(ip, port), str.str(), str.getLength() + 1);

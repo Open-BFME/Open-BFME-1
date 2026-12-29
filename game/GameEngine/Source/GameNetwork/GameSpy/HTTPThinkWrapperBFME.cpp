@@ -9,7 +9,7 @@ extern bool isHttpOk;
 
 extern int asyncGethostbyname(char *name);
 extern void bfmeReallyStartPatchCheck();
-// Defined by the matched retail body at 0x0062EA60 (Rva0062EA60StartOnline.cpp).
+// Defined by the matched retail body at 0x0062EA60 (MainMenuUtils.cpp).
 extern void Rva0062EA60StartOnline();
 // Retail tail JMP at RVA00630488 reaches the C export at RVA0087AC30.
 extern "C" void ghttpThink(void);

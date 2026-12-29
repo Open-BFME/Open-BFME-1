@@ -84,7 +84,7 @@ inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->r
 class BfmeVirtualHideLayout
 {
 public:
-	virtual void slot0() = 0;
+	virtual void runInit( void *userData = NULL ) = 0;
 	virtual void slot4() = 0;
 	virtual void slot8() = 0;
 	virtual void slotC() = 0;
@@ -430,8 +430,8 @@ WindowMsgHandledType WOLBuddyOverlayInput( GameWindow *window, UnsignedInt msg,
 //-------------------------------------------------------------------------------------------------
 /** WOL Buddy Overlay window system callback */
 //-------------------------------------------------------------------------------------------------
-// ?WOLBuddyOverlaySystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z: retail body 0x004EFAF0 lives in
-// WOLBuddyOverlaySystem.cpp; the Zero Hour body here was a second strong definition.
+// ?WOLBuddyOverlaySystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z: retail body 0x004EFAF0 is at
+// the end of this file; the Zero Hour body here was a second strong definition.
 
 WindowMsgHandledType PopupBuddyNotificationSystem( GameWindow *window, UnsignedInt msg, 
 														 WindowMsgData mData1, WindowMsgData mData2 )
@@ -710,8 +710,8 @@ public:
 	virtual void slot18() = 0;
 	virtual void slot19() = 0;
 	virtual void slot20() = 0;
-	virtual void slot21() = 0;
-	virtual void slot22() = 0;
+	virtual BuddyInfoMap *getBuddyMap( void ) = 0;
+	virtual BuddyInfoMap *getBuddyRequestMap( void ) = 0;
 	virtual void slot23() = 0;
 	virtual void slot24() = 0;
 	virtual void slot25() = 0;
@@ -831,7 +831,7 @@ class Rva004EC6E0WindowManager
 	virtual void slot60() = 0;
 	virtual void slot64() = 0;
 	virtual void slot68() = 0;
-	virtual void slot6C() = 0;
+	virtual WindowLayout *winCreateLayout(AsciiString filename) = 0;
 	virtual void slot70() = 0;
 	virtual void slot74() = 0;
 	virtual void slot78() = 0;
@@ -851,7 +851,7 @@ class Rva004EC6E0WindowManager
 	virtual int winSetFocus(GameWindow *) = 0;
 	virtual void slotB4() = 0;
 	virtual void slotB8() = 0;
-	virtual void slotBC() = 0;
+	virtual void winSetLoneWindow(GameWindow *window) = 0;
 	virtual void slotC0() = 0;
 	virtual void slotC4() = 0;
 	virtual void slotC8() = 0;
@@ -901,3 +901,130 @@ void WOLBuddyOverlayInit(WindowLayout *layout, void *userData)
 	isOverlayActive = true;
 	updateBuddyInfo();
 } // WOLBuddyOverlayInit
+
+// BFME renumbers the list box messages; the header has the Zero Hour values.
+namespace RetailMessages
+{
+enum
+{
+	GLM_DOUBLE_CLICKED = 0x4015,
+	GLM_RIGHT_CLICKED = 0x4016
+};
+}
+
+// ?WOLBuddyOverlaySystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z
+WindowMsgHandledType WOLBuddyOverlaySystem(GameWindow *window, UnsignedInt msg,
+	WindowMsgData mData1, WindowMsgData mData2)
+{
+	UnicodeString txtInput;
+	if (BuddyControlSystem(window, msg, mData1, mData2) == MSG_HANDLED)
+	{
+		return MSG_HANDLED;
+	}
+	switch (msg)
+	{
+	case GWM_CREATE:
+	{
+		break;
+	}
+
+	case GWM_DESTROY:
+	{
+		break;
+	}
+
+	case GWM_INPUT_FOCUS:
+	{
+		if (mData1 == 1)
+			*(Bool *)mData2 = true;
+
+		return MSG_HANDLED;
+	}
+	case RetailMessages::GLM_RIGHT_CLICKED:
+	{
+		GameWindow *control = (GameWindow *)mData1;
+		Int controlID = control->winGetWindowId();
+
+		if (controlID == listboxIgnoreID)
+		{
+			RightClickStruct *rc = (RightClickStruct *)mData2;
+			WindowLayout *rcLayout;
+			if (rc->pos < 0)
+				break;
+
+			Bool isBuddy = false, isRequest = false;
+			GPProfile profileID = (GPProfile)GadgetListBoxGetItemData(control, rc->pos);
+			UnicodeString nick = GadgetListBoxGetText(control, rc->pos);
+			BuddyInfoMap *buddies = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->getBuddyMap();
+			BuddyInfoMap::iterator bIt;
+			bIt = buddies->find(profileID);
+			if (bIt != buddies->end())
+			{
+				isBuddy = true;
+			}
+			else
+			{
+				buddies = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->getBuddyRequestMap();
+				bIt = buddies->find(profileID);
+				if (bIt != buddies->end())
+				{
+					isRequest = true;
+				}
+			}
+
+			GadgetListBoxSetSelected(control, rc->pos);
+			if (isBuddy)
+				rcLayout = localWindowManager()->winCreateLayout(AsciiString("Menus/RCBuddiesMenu.wnd"));
+			else if (isRequest)
+				rcLayout = localWindowManager()->winCreateLayout(AsciiString("Menus/RCBuddyRequestMenu.wnd"));
+			else
+				rcLayout = localWindowManager()->winCreateLayout(AsciiString("Menus/RCNonBuddiesMenu.wnd"));
+			rcMenu = rcLayout->getFirstWindow();
+			((BfmeVirtualHideLayout *)rcMenu->winGetLayout())->runInit();
+			rcMenu->winBringToTop();
+			rcMenu->winHide(false);
+
+			rcMenu->winSetPosition(rc->mouseX, rc->mouseY);
+			GameSpyRCMenuData *rcData = new GameSpyRCMenuData;
+			rcData->m_id = profileID;
+			rcData->m_nick.translate(nick);
+			rcData->m_itemType = (isBuddy) ? ITEM_BUDDY : ((isRequest) ? ITEM_REQUEST : ITEM_NONBUDDY);
+			setUnignoreText(rcLayout, rcData->m_nick, rcData->m_id);
+			rcMenu->winSetUserData((void *)rcData);
+			localWindowManager()->winSetLoneWindow(rcMenu);
+		}
+		break;
+	}
+	case GBM_SELECTED:
+	{
+		GameWindow *control = (GameWindow *)mData1;
+		Int controlID = control->winGetWindowId();
+
+		if (controlID == buttonHideID)
+		{
+			GameSpyCloseOverlay(GSOVERLAY_BUDDY);
+		}
+		else if (controlID == radioButtonBuddiesID)
+		{
+			parentBuddies->winHide(false);
+			parentIgnore->winHide(true);
+		}
+		else if (controlID == radioButtonIgnoreID)
+		{
+			parentBuddies->winHide(true);
+			parentIgnore->winHide(false);
+			refreshIgnoreList();
+		}
+		break;
+	}
+	case RetailMessages::GLM_DOUBLE_CLICKED:
+	{
+		break;
+	}
+
+	default:
+		return MSG_IGNORED;
+	}
+
+	return MSG_HANDLED;
+}

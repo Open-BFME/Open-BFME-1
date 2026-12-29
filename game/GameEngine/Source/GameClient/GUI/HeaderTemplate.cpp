@@ -70,46 +70,17 @@
 // loader is one of the BFME TUs that still carries the compact INI ABI, so its
 // two automatic strings and INI are declared locally.  These are declarations
 // only: the retail StringBase/INI bodies remain the shared engine bodies.
-template <typename T> class HeaderTemplateStringBase
-{
-friend class HeaderTemplateString;
-private:
-	HeaderTemplateStringBase( void );
-	HeaderTemplateStringBase( const HeaderTemplateStringBase<T> &that );
-	HeaderTemplateStringBase( const T *text );
-	void releaseBuffer( void );
-	void set( const HeaderTemplateStringBase<T> &that );
-};
-
-class HeaderTemplateString
+class HeaderTemplateString : public AsciiString
 {
 public:
-	HeaderTemplateString( void ) : m_text( 0 ) {}
-	HeaderTemplateString( const HeaderTemplateString &that )
-	{
-		((HeaderTemplateStringBase<char> *)this)->HeaderTemplateStringBase<char>::HeaderTemplateStringBase(
-			*(const HeaderTemplateStringBase<char> *)&that);
-	}
-	HeaderTemplateString( const char *text )
-	{
-		((HeaderTemplateStringBase<char> *)this)->HeaderTemplateStringBase<char>::HeaderTemplateStringBase( text );
-	}
-	~HeaderTemplateString( void );
-
-	void format( HeaderTemplateString fmt, ... );
+	HeaderTemplateString( void ) {}
+	HeaderTemplateString( const HeaderTemplateString &that ) : AsciiString( that ) {}
+	HeaderTemplateString( const char *text ) : AsciiString( text ) {}
 	const char *str( void ) const
 	{
-		return m_text ? m_text + 8 : "";
+		const char *text = *(const char *const *)this;
+		return text ? text + 8 : "";
 	}
-	HeaderTemplateString &operator=( const HeaderTemplateString &that )
-	{
-		((HeaderTemplateStringBase<char> *)this)->set(
-			*(const HeaderTemplateStringBase<char> *)&that);
-		return *this;
-	}
-
-private:
-	char *m_text;
 };
 
 // Return type is deliberately TU-local: the ABI is the same two-word value
@@ -127,12 +98,18 @@ enum HeaderTemplateINILoadType
 	HEADER_TEMPLATE_INI_LOAD_OVERWRITE = 1
 };
 
+extern "C" void __identifier("??0INI@@QAE@XZ")() throw(...);
 extern "C" void __identifier("??1INI@@QAE@XZ")() throw(...);
 
 class HeaderTemplateINI
 {
 public:
-	HeaderTemplateINI( void );
+	__forceinline HeaderTemplateINI( void )
+	{
+		union { void (*symbol)(); void (HeaderTemplateINI::*member)(); } call;
+		call.symbol = &__identifier("??0INI@@QAE@XZ");
+		(this->*call.member)();
+	}
 	__forceinline ~HeaderTemplateINI(void)
 	{
 		union { void (*symbol)(); void (HeaderTemplateINI::*member)(); } call;

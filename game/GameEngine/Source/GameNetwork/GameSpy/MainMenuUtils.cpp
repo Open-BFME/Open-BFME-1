@@ -85,6 +85,7 @@ std::list<QueuedDownload> queuedDownloads;
 char *MOTDBuffer = NULL;
 static char *configBuffer = NULL;
 GameWindow *onlineCancelWindow = NULL;
+unsigned char showOnlineShellFlag = FALSE;
 
 static Bool s_asyncDNSThreadDone = TRUE;
 static Bool s_asyncDNSThreadSucceeded = FALSE;
@@ -249,7 +250,10 @@ enum {
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-static void startOnline( void );
+void Rva0062EA60StartOnline( void );
+extern volatile unsigned char g_rva012F7178PatchCheckLayoutActive;
+void Rva004C5490( void );
+void _bfme_showOnlineShell( void );
 static void reallyStartPatchCheck( void );
 
 ///////////////////////////////////////////////////////////////////////////////////////
@@ -297,26 +301,39 @@ void StartDownloadingPatches( void )
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-// user agrees to patch before going online
-static void patchBeforeOnlineCallback( void )
+// Retail 0x0062E6B0, the "yes" callback of both patch message boxes. BFME does
+// not download the patch here as Zero Hour does: it asks the engine to quit
+// (GameEngine slot 0x34, as the download menu's successQuitCallback does) and
+// leaves through exit().
+struct BfmeStartOnlineEngineView
 {
-	StartDownloadingPatches();
+	virtual void slot00(); virtual void slot04(); virtual void slot08();
+	virtual void slot0c(); virtual void slot10(); virtual void slot14();
+	virtual void slot18(); virtual void slot1c(); virtual void slot20();
+	virtual void slot24(); virtual void slot28(); virtual void slot2c();
+	virtual void slot30();
+	virtual void setQuitting( int quitting );
+};
+class GameEngine;
+extern GameEngine *TheGameEngine;
+
+void patchBeforeOnlineCallback( void )
+{
+	reinterpret_cast<BfmeStartOnlineEngineView *>(TheGameEngine)->setQuitting(1);
+	exit(123456789);
 }
 
-// user doesn't want to patch before going online
-static void noPatchBeforeOnlineCallback( void )
+class Gen00627270Owner { public: void cleanup(); };
+
+// user doesn't want to patch before going online (retail 0x0062E8B0)
+void noPatchBeforeOnlineCallback( void )
 {
-	queuedDownloads.clear();
-	if (mustDownloadPatch || cantConnectBeforeOnline)
-	{
-		// go back to normal
-		HandleCanceledDownload();
-	}
-	else
-	{
-		// clear out unneeded downloads and go on
-		startOnline();
-	}
+	reinterpret_cast<Gen00627270Owner *>(&queuedDownloads)->cleanup();
+	if (!mustDownloadPatch && !cantConnectBeforeOnline)
+		return Rva0062EA60StartOnline();
+	Rva012F49B4Thing *state = reinterpret_cast<Rva012F49B4Thing * &>(g_rva012F49B4MainMenu);
+	if (state)
+		state->m_flagAt259 = FALSE;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////
@@ -352,76 +369,122 @@ static Bool hasWriteAccess()
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-static void startOnline( void )
+// BFME's Apt window manager (0x012F19E8), not the game's TheWindowManager (0x012F1B40).
+class WindowManager { public: void bfme_hideBackground( bool hide ); };
+extern WindowManager *g_rva012F19E8WindowManager;
+class Rva0051D690 { public: void apply(); };
+
+// BFME slot 0x28 of the text interface, slot 0xA0 of the script engine.
+class StartOnlineGameText
 {
+public:
+	virtual void slot00(); virtual void slot04(); virtual void slot08();
+	virtual void slot0c(); virtual void slot10(); virtual void slot14();
+	virtual void slot18(); virtual void slot1c(); virtual void slot20();
+	virtual void slot24();
+	virtual UnicodeString fetch( const char *label, bool *exists = 0 );
+};
+class StartOnlineScriptEngine
+{
+public:
+	virtual void slot00();
+	virtual void slot04();
+	virtual void slot08();
+	virtual void slot0c();
+	virtual void slot10();
+	virtual void slot14();
+	virtual void slot18();
+	virtual void slot1c();
+	virtual void slot20();
+	virtual void slot24();
+	virtual void slot28();
+	virtual void slot2c();
+	virtual void slot30();
+	virtual void slot34();
+	virtual void slot38();
+	virtual void slot3c();
+	virtual void slot40();
+	virtual void slot44();
+	virtual void slot48();
+	virtual void slot4c();
+	virtual void slot50();
+	virtual void slot54();
+	virtual void slot58();
+	virtual void slot5c();
+	virtual void slot60();
+	virtual void slot64();
+	virtual void slot68();
+	virtual void slot6c();
+	virtual void slot70();
+	virtual void slot74();
+	virtual void slot78();
+	virtual void slot7c();
+	virtual void slot80();
+	virtual void slot84();
+	virtual void slot88();
+	virtual void slot8c();
+	virtual void slot90();
+	virtual void slot94();
+	virtual void slot98();
+	virtual void slot9c();
+	virtual void signalUIInteract( const AsciiString &name );
+};
+#define BFME_FETCH(label) ((StartOnlineGameText *)TheGameText)->fetch(label)
+
+// retail 0x0062EA60
+void Rva0062EA60StartOnline( void )
+{
+	unsigned char hadCancel = g_rva012F7178PatchCheckLayoutActive;
 	checkingForPatchBeforeGameSpy = FALSE;
-
-	DEBUG_ASSERTCRASH(checksLeftBeforeOnline==0, ("starting online with pending callbacks"));
-	if (onlineCancelWindow)
+	if (hadCancel)
 	{
-		TheWindowManager->winDestroy(onlineCancelWindow);
-		onlineCancelWindow = NULL;
+		Rva004C5490();
+		g_rva012F7178PatchCheckLayoutActive = 0;
 	}
 
-	if (cantConnectBeforeOnline)
+	if (cantConnectBeforeOnline || queuedDownloads.size())
 	{
-		MessageBoxOk(TheGameText->fetch("GUI:CannotConnectToServservTitle"),
-			TheGameText->fetch("GUI:CannotConnectToServserv"),
-			noPatchBeforeOnlineCallback);
-		return;
+		if (g_rva012F19E8WindowManager)
+			g_rva012F19E8WindowManager->bfme_hideBackground(false);
+		if (reinterpret_cast<Rva0051D690 * &>(g_rva012F49B4MainMenu))
+			reinterpret_cast<Rva0051D690 * &>(g_rva012F49B4MainMenu)->apply();
+		if (cantConnectBeforeOnline)
+		{
+			MessageBoxOk(BFME_FETCH("GUI:CannotConnectToServservTitle"),
+				BFME_FETCH("GUI:CannotConnectToServserv"), noPatchBeforeOnlineCallback);
+			return;
+		}
 	}
+
 	if (queuedDownloads.size())
 	{
 		if (!hasWriteAccess())
-		{
-			MessageBoxOk(TheGameText->fetch("GUI:Error"),
-				TheGameText->fetch("GUI:MustHaveAdminRights"),
-				noPatchBeforeOnlineCallback);
-		}
+			MessageBoxOk(BFME_FETCH("GUI:Error"),
+				BFME_FETCH("GUI:MustHaveAdminRights"), noPatchBeforeOnlineCallback);
 		else if (mustDownloadPatch)
-		{
-			MessageBoxOkCancel(TheGameText->fetch("GUI:PatchAvailable"),
-				TheGameText->fetch("GUI:MustPatchForOnline"),
-				patchBeforeOnlineCallback, noPatchBeforeOnlineCallback);
-		}
+			MessageBoxOkCancel(BFME_FETCH("GUI:PatchAvailable"),
+				BFME_FETCH("GUI:MustPatchForOnline"), patchBeforeOnlineCallback,
+				noPatchBeforeOnlineCallback);
 		else
-		{
-			MessageBoxYesNo(TheGameText->fetch("GUI:PatchAvailable"),
-				TheGameText->fetch("GUI:CanPatchForOnline"),
-				patchBeforeOnlineCallback, noPatchBeforeOnlineCallback);
-		}
+			MessageBoxYesNo(BFME_FETCH("GUI:PatchAvailable"),
+				BFME_FETCH("GUI:CanPatchForOnline"), patchBeforeOnlineCallback,
+				noPatchBeforeOnlineCallback);
 		return;
 	}
 
-	TheScriptEngine->signalUIInteract(TheShellHookNames[SHELL_SCRIPT_HOOK_MAIN_MENU_ONLINE_SELECTED]);
-
-	DEBUG_ASSERTCRASH( !TheGameSpyBuddyMessageQueue, ("TheGameSpyBuddyMessageQueue exists!") );
-	DEBUG_ASSERTCRASH( !TheGameSpyPeerMessageQueue, ("TheGameSpyPeerMessageQueue exists!") );
-	DEBUG_ASSERTCRASH( !TheGameSpyInfo, ("TheGameSpyInfo exists!") );
+	{
+		AsciiString hook(TheShellHookNames[SHELL_SCRIPT_HOOK_MAIN_MENU_ONLINE_SELECTED]);
+		((StartOnlineScriptEngine *)TheScriptEngine)->signalUIInteract(hook);
+	}
 	SetUpGameSpy(MOTDBuffer, configBuffer);
-	if (MOTDBuffer)
-	{
-		delete[] MOTDBuffer;
-		MOTDBuffer = NULL;
-	}
-	if (configBuffer)
-	{
-		delete[] configBuffer;
-		configBuffer = NULL;
-	}
-
-#ifdef ALLOW_NON_PROFILED_LOGIN
-	UserPreferences pref;
-	pref.load("GameSpyLogin.ini");
-	UserPreferences::const_iterator it = pref.find("useProfiles");
-	if (it != pref.end() && it->second.compareNoCase("yes") == 0)
-#endif ALLOW_NON_PROFILED_LOGIN
-		TheShell->push( AsciiString("Menus/GameSpyLoginProfile.wnd") );
-#ifdef ALLOW_NON_PROFILED_LOGIN
+	if (MOTDBuffer) { delete[] MOTDBuffer; MOTDBuffer = 0; }
+	if (configBuffer) { delete[] configBuffer; configBuffer = 0; }
+	if (showOnlineShellFlag)
+		_bfme_showOnlineShell();
 	else
-		TheShell->push( AsciiString("Menus/GameSpyLoginQuick.wnd") );
-#endif ALLOW_NON_PROFILED_LOGIN
+		TheShell->push(AsciiString("Menus/GameSpyLoginProfile.wnd"), false);
 }
+#undef BFME_FETCH
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
@@ -522,7 +585,7 @@ static GHTTPBool motdCallback( GHTTPRequest request, GHTTPResult result,
 	DEBUG_LOG(("--------------------------------------------\n"));
 
 	if (!checksLeftBeforeOnline)
-		startOnline();
+		Rva0062EA60StartOnline();
 
 	return GHTTPTrue;
 }
@@ -558,7 +621,7 @@ static GHTTPBool configCallback( GHTTPRequest request, GHTTPResult result,
 		cantConnectBeforeOnline = TRUE;
 		if (!checksLeftBeforeOnline)
 		{
-			startOnline();
+			Rva0062EA60StartOnline();
 		}
 		return GHTTPTrue;
 	}
@@ -587,7 +650,7 @@ static GHTTPBool configCallback( GHTTPRequest request, GHTTPResult result,
 	DEBUG_LOG(("Got Config before going online\n"));
 
 	if (!checksLeftBeforeOnline)
-		startOnline();
+		Rva0062EA60StartOnline();
 
 	return GHTTPTrue;
 }
@@ -662,7 +725,7 @@ static GHTTPBool configHeadCallback( GHTTPRequest request, GHTTPResult result,
 						DEBUG_LOG(("Got Config before going online\n"));
 
 						if (!checksLeftBeforeOnline)
-							startOnline();
+							Rva0062EA60StartOnline();
 
 						return GHTTPTrue;
 					}
@@ -702,7 +765,7 @@ static GHTTPBool gamePatchCheckCallback( GHTTPRequest request, GHTTPResult resul
 		cantConnectBeforeOnline = TRUE;
 		if (!checksLeftBeforeOnline)
 		{
-			startOnline();
+			Rva0062EA60StartOnline();
 		}
 		return GHTTPTrue;
 	}
@@ -732,7 +795,7 @@ static GHTTPBool gamePatchCheckCallback( GHTTPRequest request, GHTTPResult resul
 
 	if (!checksLeftBeforeOnline)
 	{
-		startOnline();
+		Rva0062EA60StartOnline();
 	}
 
 	return GHTTPTrue;
@@ -907,7 +970,7 @@ void StartPatchCheck( void )
 	{
 	case LOOKUP_FAILED:
 		cantConnectBeforeOnline = TRUE;
-		startOnline();
+		Rva0062EA60StartOnline();
 		break;
 	case LOOKUP_SUCCEEDED:
 		reallyStartPatchCheck();
