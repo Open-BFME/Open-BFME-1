@@ -70,9 +70,16 @@ inline Bool operator<(const AsciiString &left, const AsciiString &right)
 	return strcmp(left.str(), right.str()) < 0;
 }
 
+// MapMetaData_dtor.cpp proves this layout: 0xFC bytes, so a map node is 0x110
+// bytes, the size retail allocates at 0x00078F03.  Nodes over 128 bytes go
+// through operator delete, which is what the erase bodies here must call.
 class MapMetaData
 {
-	char m_opaque[4];
+public:
+	~MapMetaData();
+
+private:
+	char m_opaque[0xFC];
 };
 
 class MapCache : public std::map<AsciiString, MapMetaData>
@@ -99,4 +106,14 @@ Bool MapCache::clearUnseenMaps(AsciiString dirName)
 		++it;
 	}
 	return erasedSomething;
+}
+
+// MapCache's destructor and cache reload reach the tree destructor (0x00078DF0)
+// and clear (0x00078D20) of this map; keep both emitted beside the erase bodies.
+typedef std::map<AsciiString, MapMetaData> MapCacheTreeMap;
+// ?forceMapCacheTreeBodies@@YAXPAV?$map@VAsciiString@@VMapMetaData@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@4@@_STL@@@Z absent-from-retail
+void forceMapCacheTreeBodies(MapCacheTreeMap *maps)
+{
+	maps->clear();
+	maps->~MapCacheTreeMap();
 }
