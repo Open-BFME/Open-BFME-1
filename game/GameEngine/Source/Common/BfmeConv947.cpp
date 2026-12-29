@@ -6,11 +6,11 @@ struct BfmeSrc947
 	int m_bfmeVal;
 };
 
-extern char g_bfme947A1[];
-extern char g_bfme947A2[];
-extern char g_bfme947A3[];
-extern char g_bfme947A4[];
-extern char g_bfme947A5[];
+extern "C" char __identifier( "??_7?$CategoryModuleInfo@$02@FXParticleSystem@@6B@" )[];
+extern "C" char __identifier( "??_7Rva005E9800@@6B@" )[];
+extern "C" char __identifier( "??_7Rva005EA850@@6BV3Slot0N@@@" )[];
+extern "C" char __identifier( "??_7Rva005EA850@@6BV3Slot1@@@" )[];
+extern "C" char __identifier( "??_7Rva005EA850@@6B@" )[];
 
 class BfmeThing947A
 {
@@ -26,20 +26,20 @@ public:
 BfmeThing947A::BfmeThing947A(void *a, BfmeSrc947 *b)
 {
 	m_bfme04 = a;
-	m_bfme08 = g_bfme947A1;
-	m_bfme0c = g_bfme947A2;
+	m_bfme08 = __identifier( "??_7?$CategoryModuleInfo@$02@FXParticleSystem@@6B@" );
+	m_bfme0c = __identifier( "??_7Rva005E9800@@6B@" );
 	m_bfme10 = 0;
-	m_bfme00 = g_bfme947A3;
-	m_bfme08 = g_bfme947A4;
-	m_bfme0c = g_bfme947A5;
+	m_bfme00 = __identifier( "??_7Rva005EA850@@6BV3Slot0N@@@" );
+	m_bfme08 = __identifier( "??_7Rva005EA850@@6BV3Slot1@@@" );
+	m_bfme0c = __identifier( "??_7Rva005EA850@@6B@" );
 	m_bfme10 = b->m_bfmeVal;
 }
 
-extern char g_bfme947B1[];
-extern char g_bfme947B2[];
-extern char g_bfme947B3[];
-extern char g_bfme947B4[];
-extern char g_bfme947B5[];
+extern "C" char __identifier( "??_7?$CategoryModuleInfo@$06@FXParticleSystem@@6B@" )[];
+extern "C" char __identifier( "??_7Rva005E9C70@@6B@" )[];
+extern "C" char __identifier( "??_7Rva005EAD10@@6BV3Slot0N@@@" )[];
+extern "C" char __identifier( "??_7Rva005EAD10@@6BV3Slot1@@@" )[];
+extern "C" char __identifier( "??_7Rva005EAD10@@6B@" )[];
 
 class BfmeThing947B
 {
@@ -55,12 +55,12 @@ public:
 BfmeThing947B::BfmeThing947B(void *a, BfmeSrc947 *b)
 {
 	m_bfme04 = a;
-	m_bfme08 = g_bfme947B1;
-	m_bfme0c = g_bfme947B2;
+	m_bfme08 = __identifier( "??_7?$CategoryModuleInfo@$06@FXParticleSystem@@6B@" );
+	m_bfme0c = __identifier( "??_7Rva005E9C70@@6B@" );
 	m_bfme10 = 0;
-	m_bfme00 = g_bfme947B3;
-	m_bfme08 = g_bfme947B4;
-	m_bfme0c = g_bfme947B5;
+	m_bfme00 = __identifier( "??_7Rva005EAD10@@6BV3Slot0N@@@" );
+	m_bfme08 = __identifier( "??_7Rva005EAD10@@6BV3Slot1@@@" );
+	m_bfme0c = __identifier( "??_7Rva005EAD10@@6B@" );
 	m_bfme10 = b->m_bfmeVal;
 }
 

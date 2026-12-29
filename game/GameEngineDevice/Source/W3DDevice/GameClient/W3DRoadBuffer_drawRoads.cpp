@@ -133,10 +133,10 @@ public:
 	}
 };
 
+extern "C" bool __identifier( "?ShaderDirty@ShaderClass@@1_NA" );
 class ShaderClass
 {
 public:
-	static bool ShaderDirty;
 	unsigned ShaderBits;
 };
 
@@ -156,7 +156,7 @@ public:
 	// BFME builds with MESH_RENDER_SNAPSHOT_ENABLED: the snapshot string survives.
 	static void Set_Shader(const ShaderClass &shader)
 	{
-		if (!ShaderClass::ShaderDirty && ((unsigned &)shader == (unsigned &)render_state.shader)) {
+		if (!__identifier( "?ShaderDirty@ShaderClass@@1_NA" ) && ((unsigned &)shader == (unsigned &)render_state.shader)) {
 			return;
 		}
 		render_state.shader = shader;

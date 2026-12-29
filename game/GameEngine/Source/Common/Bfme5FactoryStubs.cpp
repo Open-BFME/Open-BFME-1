@@ -21,8 +21,8 @@ public:
 extern void *g_bfmeRva0112B3ACVt;
 extern void * const g_bfmeVft969D1[3];
 extern void *g_bfmeRva0112B3FCVt;
-extern void *g_bfmeRva01118E58Vt;
-extern void *g_bfmeRva01129744Vt;
+extern "C" void *__identifier( "??_7Rva0063A8D0@@6B@" );
+extern "C" void *__identifier( "??_7Rva007E9020Item@@6B@" );
 extern void *g_bfmeRva0112B2B8Vt;
 extern void *g_bfme5VtD;
 extern void *g_bfme5VtE;
@@ -73,9 +73,9 @@ Bfme5Obj70 * __cdecl bfme5MakeObj70(int arg)
 
 	if (q) {
 		p = (Bfme5Obj70 *)q;
-		*(void *volatile *)&p->m_bfmeV4 = &g_bfmeRva01129744Vt;
+		*(void *volatile *)&p->m_bfmeV4 = &__identifier( "??_7Rva007E9020Item@@6B@" );
 		*(volatile int *)&p->m_bfme08 = arg;
-		*(void *volatile *)&p->m_bfmeVc = &g_bfmeRva01118E58Vt;
+		*(void *volatile *)&p->m_bfmeVc = &__identifier( "??_7Rva0063A8D0@@6B@" );
 		*(void *volatile *)&p->m_bfmeV0 = &g_bfmeRva0112B2B8Vt;
 		*(void *volatile *)&p->m_bfmeV4 = &g_bfme5VtD;
 		*(void *volatile *)&p->m_bfmeVc = &g_bfme5VtE;

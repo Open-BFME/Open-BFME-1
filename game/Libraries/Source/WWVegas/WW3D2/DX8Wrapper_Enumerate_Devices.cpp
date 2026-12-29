@@ -399,8 +399,8 @@ protected:
 };
 
 extern DynamicVectorClass<StringClass> _RenderDeviceNameTable;
-extern DynamicVectorClass<StringClass> _RenderDeviceShortNameTable;
-extern DynamicVectorClass<RenderDeviceDescClass> _RenderDeviceDescriptionTable;
+extern "C" { extern DynamicVectorClass<StringClass> __identifier( "?TheBfmeObject_00C71010@@3VGen_00C71010Target@@A" ); }
+extern "C" { extern DynamicVectorClass<RenderDeviceDescClass> __identifier( "?TheBfmeObject_00C71030@@3VGen_00C71030Target@@A" ); }
 
 // ?Enumerate_Devices@DX8Wrapper@@KAXXZ
 void DX8Wrapper::Enumerate_Devices()
@@ -484,9 +484,9 @@ void DX8Wrapper::Enumerate_Devices()
 
 				StringClass device_name(id.Description,true);
 				_RenderDeviceNameTable.Add(device_name);
-				_RenderDeviceShortNameTable.Add(device_name);
+				__identifier( "?TheBfmeObject_00C71010@@3VGen_00C71010Target@@A" ).Add(device_name);
 
-				_RenderDeviceDescriptionTable.Add(desc);
+				__identifier( "?TheBfmeObject_00C71030@@3VGen_00C71030Target@@A" ).Add(desc);
 			}
 		}
 	}

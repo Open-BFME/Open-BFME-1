@@ -126,6 +126,16 @@ public:
 	void destroy();
 };
 
+class MutexClass
+{
+public:
+	MutexClass(const char *name);
+	~MutexClass();
+
+	void *m_handle;
+	int m_refCount;
+};
+// The same object under the name the matched signatures use.
 class BFMENetworkLock
 {
 public:
@@ -189,6 +199,9 @@ private:
 	char m_data[0x1c4];
 };
 
+class BFMENetworkQueueBodyView {};
+extern "C" void __identifier( "??1?$deque@UGen_t_00658560_p12cd@@V?$allocator@UGen_t_00658560_p12cd@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
+extern "C" void __identifier( "?_M_initialize_map@?$_Deque_base@UGen_t_00653850_p12cd@@V?$allocator@UGen_t_00653850_p12cd@@@_STL@@@_STL@@IAEXI@Z" )() throw( ... );
 class BFMENetworkQueue
 {
 public:
@@ -206,7 +219,12 @@ public:
 		m_24 = 0;
 		finishConstruct(0);
 	}
-	~BFMENetworkQueue();
+	__declspec( noinline ) ~BFMENetworkQueue()
+	{
+		union { void ( *symbol )(); void ( BFMENetworkQueueBodyView::*member )(  ); } call;
+		call.symbol = &__identifier( "??1?$deque@UGen_t_00658560_p12cd@@V?$allocator@UGen_t_00658560_p12cd@@@_STL@@@_STL@@QAE@XZ" );
+		( ( ( BFMENetworkQueueBodyView * )( void * )this )->*call.member )(  );
+	}
 
 	Bool empty() const { return m_end == m_begin; }
 	__forceinline void pushBack(const BFMENetworkQueueItem &item)
@@ -220,7 +238,12 @@ public:
 		}
 	}
 	void popFront();
-	void finishConstruct(void *unused);
+	__declspec( noinline ) void finishConstruct(void *unused)
+	{
+		union { void ( *symbol )(); void ( BFMENetworkQueueBodyView::*member )( void * ); } call;
+		call.symbol = &__identifier( "?_M_initialize_map@?$_Deque_base@UGen_t_00653850_p12cd@@V?$allocator@UGen_t_00653850_p12cd@@@_STL@@@_STL@@IAEXI@Z" );
+		( ( ( BFMENetworkQueueBodyView * )( void * )this )->*call.member )( unused );
+	}
 
 	void *volatile m_begin;
 	void *volatile m_04;
@@ -234,6 +257,9 @@ public:
 	void *m_24;
 };
 
+class BFMENetworkQueue1BodyView {};
+extern "C" void __identifier( "??1?$deque@UGen_t_006586b0_p12cd@@V?$allocator@UGen_t_006586b0_p12cd@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
+extern "C" void __identifier( "?_M_initialize_map@?$_Deque_base@UGen_t_006538b0_p12cd@@V?$allocator@UGen_t_006538b0_p12cd@@@_STL@@@_STL@@IAEXI@Z" )() throw( ... );
 class BFMENetworkQueue1
 {
 public:
@@ -251,7 +277,12 @@ public:
 		m_24 = 0;
 		finishConstruct(0);
 	}
-	~BFMENetworkQueue1();
+	__declspec( noinline ) ~BFMENetworkQueue1()
+	{
+		union { void ( *symbol )(); void ( BFMENetworkQueue1BodyView::*member )(  ); } call;
+		call.symbol = &__identifier( "??1?$deque@UGen_t_006586b0_p12cd@@V?$allocator@UGen_t_006586b0_p12cd@@@_STL@@@_STL@@QAE@XZ" );
+		( ( ( BFMENetworkQueue1BodyView * )( void * )this )->*call.member )(  );
+	}
 
 	Bool empty() const { return m_end == m_begin; }
 	__forceinline void pushBack(const BFMENetworkQueueItem1 &item)
@@ -265,7 +296,12 @@ public:
 		}
 	}
 	void popFront();
-	void finishConstruct(void *unused);
+	__declspec( noinline ) void finishConstruct(void *unused)
+	{
+		union { void ( *symbol )(); void ( BFMENetworkQueue1BodyView::*member )( void * ); } call;
+		call.symbol = &__identifier( "?_M_initialize_map@?$_Deque_base@UGen_t_006538b0_p12cd@@V?$allocator@UGen_t_006538b0_p12cd@@@_STL@@@_STL@@IAEXI@Z" );
+		( ( ( BFMENetworkQueue1BodyView * )( void * )this )->*call.member )( unused );
+	}
 
 	void *volatile m_begin;
 	void *volatile m_04;
@@ -301,6 +337,8 @@ private:
 	char *m_capacity;
 };
 
+class BFMENetworkPayloadListBodyView {};
+extern "C" void __identifier( "??1?$_Rb_tree@IU?$pair@$$CBIPAVState@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVState@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVState@@@_STL@@@2@@_STL@@QAE@XZ" )() throw( ... );
 struct BFMENetworkPayloadList
 {
 	BFMENetworkPayloadList() : head(0)
@@ -312,7 +350,12 @@ struct BFMENetworkPayloadList
 		head->next = head;
 		head->previous = head;
 	}
-	~BFMENetworkPayloadList();
+	__declspec( noinline ) ~BFMENetworkPayloadList()
+	{
+		union { void ( *symbol )(); void ( BFMENetworkPayloadListBodyView::*member )(  ); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@IU?$pair@$$CBIPAVState@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVState@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVState@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( BFMENetworkPayloadListBodyView * )( void * )this )->*call.member )(  );
+	}
 
 	BFMENetworkListNode *head;
 	int size;
@@ -390,8 +433,8 @@ public:
 	BFMENetworkString copyState84();
 
 private:
-	BFMENetworkLock m_lock0;
-	BFMENetworkLock m_lock1;
+	MutexClass m_lock0;
+	MutexClass m_lock1;
 	BFMENetworkQueue m_queue0;
 	BFMENetworkQueue1 m_queue1;
 	BFMENetworkBackend *m_backend;
@@ -400,7 +443,7 @@ private:
 	BFMENetworkState m_state78;
 	BFMENetworkState m_state84;
 	BFMENetworkPayloadList m_list90;
-	BFMENetworkLock m_lock9c;
+	MutexClass m_lock9c;
 	BFMENetworkLockRefOwner m_backendLockRef;
 };
 
@@ -512,19 +555,19 @@ void BFMENetwork::init()
 		return;
 	}
 
-	BFMEAutoLockRef *lockRef = new BFMEAutoLockRef(&m_lock9c, -1);
+	BFMEAutoLockRef *lockRef = new BFMEAutoLockRef((BFMENetworkLock *)&m_lock9c, -1);
 	if (lockRef != m_backendLockRef.m_ref) {
 		delete m_backendLockRef.m_ref;
 		m_backendLockRef.m_ref = lockRef;
 	}
 
-	m_backend = new BFMENetworkBackend(&m_lock9c);
+	m_backend = new BFMENetworkBackend((BFMENetworkLock *)&m_lock9c);
 	m_backend->Execute();
 }
 
 void BFMENetwork::pushQueue0(BFMENetworkQueueItem *item)
 {
-	BFMEAutoLockRef lock(&m_lock0, -1);
+	BFMEAutoLockRef lock((BFMENetworkLock *)&m_lock0, -1);
 
 	if (!lock.failed()) {
 		m_queue0.pushBack(*item);
@@ -533,7 +576,7 @@ void BFMENetwork::pushQueue0(BFMENetworkQueueItem *item)
 
 Bool BFMENetwork::popQueue0(BFMENetworkQueueItem *item)
 {
-	BFMEAutoLockRef lock(&m_lock0, 2);
+	BFMEAutoLockRef lock((BFMENetworkLock *)&m_lock0, 2);
 
 	if (lock.failed()) {
 		return false;
@@ -552,7 +595,7 @@ Bool BFMENetwork::popQueue0(BFMENetworkQueueItem *item)
 
 void BFMENetwork::pushQueue1(BFMENetworkQueueItem1 *item)
 {
-	BFMEAutoLockRef lock(&m_lock1, -1);
+	BFMEAutoLockRef lock((BFMENetworkLock *)&m_lock1, -1);
 
 	if (!lock.failed()) {
 		m_queue1.pushBack(*item);
@@ -561,7 +604,7 @@ void BFMENetwork::pushQueue1(BFMENetworkQueueItem1 *item)
 
 Bool BFMENetwork::popQueue1(BFMENetworkQueueItem1 *item)
 {
-	BFMEAutoLockRef lock(&m_lock1, 0);
+	BFMEAutoLockRef lock((BFMENetworkLock *)&m_lock1, 0);
 
 	if (lock.failed()) {
 		return false;

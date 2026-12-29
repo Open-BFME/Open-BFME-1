@@ -267,15 +267,17 @@ public:
 		Free_String();
 	}
 	char *m_Buffer;
+
+private:
 	static char m_NullChar;
 	static char *m_EmptyString;
 };
 
+extern "C" bool __identifier( "?ShaderDirty@ShaderClass@@1_NA" );
 class ShaderClass
 {
 public:
 	unsigned int ShaderBits;
-	static bool ShaderDirty;
 	static ShaderClass _PresetAlphaShader;
 };
 
@@ -340,19 +342,21 @@ struct RenderStateStruct
 
 extern unsigned number_of_DX8_calls;
 
+extern "C" bool __identifier( "?SnapshotActivated@WW3D@@0_NA" );
 class DX8Wrapper
 {
 protected:
 	static RenderStateStruct render_state;
 	static unsigned render_state_changed;
-private:
+protected:
 	static IDirect3DBaseTexture8 *Textures[8];
 protected:
 	static IDirect3DDevice8 *D3DDevice;
-private:
+protected:
 	static unsigned texture_changes;
 	static unsigned texture_stage_state_changes;
 	static unsigned TextureStageStates[8][32];
+private:
 	static Matrix4 render_state_world;
 
 public:
@@ -405,7 +409,7 @@ public:
 
 	static __forceinline void Set_Shader(const ShaderClass &shader)
 	{
-		if (!ShaderClass::ShaderDirty &&
+		if (!__identifier( "?ShaderDirty@ShaderClass@@1_NA" ) &&
 			shader.ShaderBits == render_state.shader.ShaderBits)
 			return;
 
@@ -452,8 +456,7 @@ public:
 		++texture_stage_state_changes;
 	}
 
-	static bool SnapshotActivated;
-	static bool Is_Snapshot_Activated(void) { return SnapshotActivated; }
+	static bool Is_Snapshot_Activated(void) { return __identifier( "?SnapshotActivated@WW3D@@0_NA" ); }
 };
 
 class SortingRendererClass

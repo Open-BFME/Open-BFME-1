@@ -2,26 +2,26 @@ extern "C" void *bfmeVft0ZL[];
 extern "C" void *bfmeVft1ZL[];
 extern "C" void *bfmeVft2ZL[];
 
-class BfmeBase0ZL
+class Rva005EA400
 {
 public:
-	BfmeBase0ZL(BfmeBase0ZL *other);
+	Rva005EA400(const Rva005EA400 &other);
 
 	void *m_bfmeVft0ZL;
 	unsigned char m_bfmePad0ZL[4];
 	void *m_bfmeVft1ZL;
 };
 
-class BfmeMidZL
+class Rva005E9390
 {
 public:
-	BfmeMidZL(BfmeMidZL *other);
+	Rva005E9390(const Rva005E9390 &other);
 
 	void *m_bfmeVft2ZL;
 	unsigned char m_bfmePad1ZL[0x40];
 };
 
-class BfmeDerivedZL : public BfmeBase0ZL, public BfmeMidZL
+class BfmeDerivedZL : public Rva005EA400, public Rva005E9390
 {
 public:
 	BfmeDerivedZL(BfmeDerivedZL *other);
@@ -32,7 +32,7 @@ public:
 };
 
 BfmeDerivedZL::BfmeDerivedZL(BfmeDerivedZL *other)
-	: BfmeBase0ZL(other), BfmeMidZL(other)
+	: Rva005EA400(*static_cast<Rva005EA400 *>(other)), Rva005E9390(*static_cast<Rva005E9390 *>(other))
 {
 	m_bfmeVft0ZL = bfmeVft0ZL;
 	m_bfmeVft1ZL = bfmeVft1ZL;

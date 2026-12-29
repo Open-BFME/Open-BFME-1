@@ -62,13 +62,20 @@ public:
 	virtual ~BfmeBaseZY() {}
 };
 
+class BfmeOwnerZYBodyView {};
+extern "C" void __identifier( "?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z" )() throw( ... );
 class BfmeOwnerZY : public BfmeBaseZY
 {
 public:
 	BfmeOwnerZY(void *a, void *b);
 	virtual ~BfmeOwnerZY() {}
 
-	void bfmeInitZY(void *what, int limit);
+	__declspec( noinline ) void bfmeInitZY(void *what, int limit)
+	{
+		union { void ( *symbol )(); void ( BfmeOwnerZYBodyView::*member )( void *, int ); } call;
+		call.symbol = &__identifier( "?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z" );
+		( ( ( BfmeOwnerZYBodyView * )( void * )this )->*call.member )( what, limit );
+	}
 
 	unsigned int m_bfme14ZY;
 	unsigned int m_bfme18ZY;

@@ -3,8 +3,8 @@
 class W3DShadowManager;
 extern W3DShadowManager *TheW3DShadowManager;
 
-extern char g_bfmeVftAQB[];
-extern char g_bfmeVftBQB[];
+extern "C" char __identifier( "??_7W3DHordeModelDraw@@6BDrawModule@@@" )[];
+extern "C" char __identifier( "??_7W3DHordeModelDraw@@6BW3DModelDrawInterface@@@" )[];
 extern int TheW3DHordeModelDrawCount;
 
 struct BfmeSubQB
@@ -32,8 +32,8 @@ public:
 
 void BfmeThingQB::bfmeGoQB()
 {
-	m_bfmeVfA = g_bfmeVftAQB;
-	m_bfmeVfB = g_bfmeVftBQB;
+	m_bfmeVfA = __identifier( "??_7W3DHordeModelDraw@@6BDrawModule@@@" );
+	m_bfmeVfB = __identifier( "??_7W3DHordeModelDraw@@6BW3DModelDrawInterface@@@" );
 	--TheW3DHordeModelDrawCount;
 	BfmeSubQB *s = m_bfmeSub;
 	if (s)
