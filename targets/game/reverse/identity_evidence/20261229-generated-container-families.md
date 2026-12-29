@@ -166,3 +166,40 @@ Identity corrections (old name contradicted by the thunk table, new name confirm
 | `0x00343F60` | 21 | 0.018 | `?find@?$map@U?$pair@VAsciiString@@V1@@_STL@@W4ObjectID@@U?$less@U?$pair@VAsciiString@@V1@@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@VAsciiString@@V1@@_STL@@W4ObjectID@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@VAsciiString@@V1@@_STL@@W4ObjectID@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@VAsciiString@@V1@@_STL@@W4ObjectID@@@_STL@@@2@@2@ABU?$pair@VAsciiString@@V1@@2@@Z` |
 | `0x00344240` | 81 | 0.005 | `?_M_clear@?$vector@UNamedReveal@@V?$allocator@UNamedReveal@@@_STL@@@_STL@@IAEXXZ` |
 | `0x0034C960` | 59 | 0.002 | `?erase@?$vector@UNamedReveal@@V?$allocator@UNamedReveal@@@_STL@@@_STL@@QAEPAUNamedReveal@@PAU3@@Z` |
+
+## Player maps, special power timers and multiplayer colours
+
+`map<NameKeyType, VeterancyLevel>` is Player's: `Player::init` (`0x000DA610`) and `~Player` (`0x000DD440`) call its `_M_erase`. `list<SpecialPowerReadyTimerType>` sits in `Player.cpp`'s range. `map<int, Player *>` is the score screen's: `grabMultiPlayerInfo` (`0x004E8050`) calls its `_M_erase`. `map<int, MultiplayerColorDefinition>` lies in `0x0008DE90..0x0008EF00`, the range of `INIMultiplayer.cpp`, where three neighbours already carried this map's names.
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x0008DE90` | 20 | 0.213 | `??E?$_Rb_tree_iterator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x0008E000` | 20 | 0.142 | `??F?$_Rb_tree_iterator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x0008E1E0` | 47 | 0.004 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@I@Z` |
+| `0x0008E230` | 46 | 0.004 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@IPBX@Z` |
+| `0x0008E450` | 18 | 0.002 | `??1?$_Rb_tree_base@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@V?$allocator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x0008E5E0` | 56 | 0.001 | `??0?$_Rb_tree@HU?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@U?$_Select1st@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@1@@Z` |
+| `0x0008EF00` | 54 | 0.001 | `??0?$map@HVMultiplayerColorDefinition@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVMultiplayerColorDefinition@@@_STL@@@3@@_STL@@QAE@XZ` |
+| `0x000CA570` | 47 | 0.039 | `?deallocate@?$allocator@U?$_List_node@USpecialPowerReadyTimerType@@@_STL@@@_STL@@QAEXPAU?$_List_node@USpecialPowerReadyTimerType@@@2@I@Z` |
+| `0x000CA9F0` | 50 | 0.050 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@2@I@Z` |
+| `0x000CAC10` | 46 | 0.027 | `?allocate@?$allocator@U?$_List_node@USpecialPowerReadyTimerType@@@_STL@@@_STL@@QAEPAU?$_List_node@USpecialPowerReadyTimerType@@@2@IPBX@Z` |
+| `0x000CAD30` | 49 | 0.018 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@2@IPBX@Z` |
+| `0x000CCF50` | 53 | 0.023 | `?_M_erase@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@2@@Z` |
+| `0x000CD060` | 49 | 0.009 | `?clear@?$_List_base@USpecialPowerReadyTimerType@@V?$allocator@USpecialPowerReadyTimerType@@@_STL@@@_STL@@QAEXXZ` |
+| `0x000CEF20` | 51 | 0.037 | `?clear@?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@@_STL@@QAEXXZ` |
+| `0x000CEF60` | 18 | 0.012 | `??1?$_Rb_tree_base@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x000CF380` | 66 | 0.001 | `??1?$_List_base@USpecialPowerReadyTimerType@@V?$allocator@USpecialPowerReadyTimerType@@@_STL@@@_STL@@QAE@XZ` |
+| `0x000D03F0` | 51 | 0.173 | `?clear@?$map@W4NameKeyType@@W4VeterancyLevel@@U?$less@W4NameKeyType@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@4@@_STL@@QAEXXZ` |
+| `0x000D0970` | 56 | 0.062 | `??0?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@3@@_STL@@QAE@ABU?$less@W4NameKeyType@@@1@ABV?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@1@@Z` |
+| `0x000D30B0` | 54 | 0.006 | `??0?$map@W4NameKeyType@@W4VeterancyLevel@@U?$less@W4NameKeyType@@@_STL@@V?$allocator@U?$pair@$$CBW4NameKeyType@@W4VeterancyLevel@@@_STL@@@4@@_STL@@QAE@XZ` |
+| `0x004E29E0` | 20 | 0.379 | `??F?$_Rb_tree_iterator@U?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x004E2B70` | 20 | 0.142 | `??E?$_Rb_tree_iterator@U?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x004E2F10` | 20 | 0.142 | `??E?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@@_STL@@QAEAAV01@XZ` |
+| `0x004E2FC0` | 50 | 0.013 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHPAVPlayer@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@I@Z` |
+| `0x004E3010` | 49 | 0.036 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHPAVPlayer@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@IPBX@Z` |
+| `0x004E3060` | 53 | 0.031 | `?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@Z` |
+| `0x004E45F0` | 51 | 0.136 | `?clear@?$_Rb_tree@HU?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAEXXZ` |
+| `0x004E4630` | 18 | 0.018 | `??1?$_Rb_tree_base@U?$pair@$$CBHPAVPlayer@@@_STL@@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x004E4C90` | 51 | 0.086 | `?clear@?$map@HPAVPlayer@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@3@@_STL@@QAEXXZ` |
+| `0x004E4D90` | 56 | 0.011 | `??0?$_Rb_tree@HU?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@1@@Z` |
+| `0x004E50A0` | 54 | 0.061 | `??0?$map@HPAVPlayer@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@3@@_STL@@QAE@XZ` |
