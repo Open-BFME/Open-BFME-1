@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
-// BuddyThreadClass::Thread_Function, retail 0x0063EB00, 3533 bytes of code; its
+// BuddyThreadClass::Thread_Function, retail 0x0063EB00, 3584 bytes: 3533 of code; its
 // catch(...) funclet is 0x0063F8CD and its 11-case jump table 0x0063F8D4.
 // Identity: ctor 0x0063C4F0 installs vtable 0x01118E60 whose slot 2 is ILT
 // 0x0003CAD8 -> 0x0063EB00 (ThreadClass::Thread_Function override); the request
