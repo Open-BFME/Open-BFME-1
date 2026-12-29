@@ -122123,15 +122123,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_002cdad0@@QAEXD@Z,,0x002CDAD0,10,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=setter8-d8;ghidra=FUN_006cdad0
 ?m@Gen_002cf6f0@@QAEPADXZ,,0x002CF6F0,14,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_006cf6f0
 ?m@Gen_002d2240@@QAE_NXZ,,0x002D2240,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_006d2240
-?m@Gen_002d3e80@@QAEIXZ,,0x002D3E80,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d3e80
-?m@Gen_002d5830@@QAEIXZ,,0x002D5830,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d5830
-?m@Gen_002d5f60@@QAEIXZ,,0x002D5F60,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d5f60
-?m@Gen_002d61b0@@QAEIXZ,,0x002D61B0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d61b0
-?m@Gen_002d6bd0@@QAEIXZ,,0x002D6BD0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d6bd0
 ?m@Gen_002d6bf0@@QAEPADXZ,,0x002D6BF0,14,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_006d6bf0
-?m@Gen_002d7e20@@QAEIXZ,,0x002D7E20,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d7e20
-?m@Gen_002d8050@@QAEIXZ,,0x002D8050,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d8050
-?m@Gen_002d8400@@QAEIXZ,,0x002D8400,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006d8400
 ?m@Gen_002d8570@@QAEPAXHH@Z,,0x002D8570,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_006d8570
 ?m@Gen_002d9ab0@@QAEDXZ,,0x002D9AB0,4,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter8-d8;ghidra=FUN_006d9ab0
 ?m@Gen_002d9b20@@QAEXXZ,,0x002D9B20,1,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-void;ghidra=FUN_006d9b20
@@ -173656,3 +173648,11 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?doPartialUpdate@FlatHeightMapRenderObjClass@@UAEXABUIRegion2D@@PAVWorldHeightMap@@PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z,,0x006D1D80,416,game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRenderObjClass_doPartialUpdate.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md;ILT oracle confirms the class;model=claude-opus-5-6;host=mac-arm64
 ??_EFlatHeightMapRenderObjClass@@WMM@AEPAXI@Z,,0x006D25D0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMap.cpp,matched,compiler-generated adjustor thunk for the Snapshot base at +0xCC;model=claude-opus-5-6;host=mac-arm64
 ??_EFlatHeightMapRenderObjClass@@W7AEPAXI@Z,,0x006D25C0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMap.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md;compiler-generated adjustor thunk for the MultiListObjectClass base at +8;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@CastleUpgrade@@MAEPBDXZ,,0x002D3E80,6,game/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CC2C4 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@GeometryUpgrade@@MAEPBDXZ,,0x002D5830,6,game/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CCD5C returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@LevelUpUpgrade@@MAEPBDXZ,,0x002D5F60,6,game/GameEngine/Source/GameLogic/Object/Upgrade/LevelUpUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CCF64 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@LocomotorSetUpgrade@@MAEPBDXZ,,0x002D61B0,6,game/GameEngine/Source/GameLogic/Object/Upgrade/LocomotorSetUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CD0BC returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@ObjectCreationUpgrade@@MAEPBDXZ,,0x002D6BD0,6,game/GameEngine/Source/GameLogic/Object/Upgrade/ObjectCreationUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CD518 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@StatusBitsUpgrade@@MAEPBDXZ,,0x002D7E20,6,game/GameEngine/Source/GameLogic/Object/Upgrade/StatusBitsUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CDD14 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@StealthUpgrade@@MAEPBDXZ,,0x002D8050,6,game/GameEngine/Source/GameLogic/Object/Upgrade/StealthUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CDE6C returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@SubObjectsUpgrade@@MAEPBDXZ,,0x002D8400,6,game/GameEngine/Source/GameLogic/Object/Upgrade/SubObjectsUpgradeGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CDFC4 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
