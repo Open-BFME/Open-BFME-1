@@ -23,3 +23,20 @@ with the target function's real symbol during linking and `abi_view.py` /
 
 `0x0002FF6D` keeps its existing name `Rva0002FF6DStringPresenceThunk::forward`, because
 the matched `TerrainLogic::addWaypoint` calls the thunk by it.
+
+## `0x0000DAFD` and the buddy queue factory
+
+The thunk at `0x0000DAFD` (`e9 7e 05 63 00`) jumps to `0x0063E080`, the matched
+`??0GameSpyBuddyMessageQueue@@QAE@XZ`, which installs vtable `0x01118E70`. Its only
+matched caller is the 86-byte factory at `0x0063E240`: it allocates 0x74 bytes and
+constructs through the thunk. `SetUpGameSpy` (`0x006377D0`) is that factory's sole
+caller and stores the result in `TheGameSpyBuddyMessageQueue`.
+
+So `0x0063E240` is `GameSpyBuddyMessageQueueInterface::createNewMessageQueue`. EA's body
+in `BuddyThread.cpp` compiles to it exactly. It had been matched from
+`GameResultsInterface::createNewGameResultsInterface` through an `object-symbol=` alias,
+and that made the thunk look like `GameResultsQueue`'s constructor.
+
+The real results factory is `0x006426E0`: it allocates 0x80 bytes and constructs through
+`0x0002A572` -> `0x00642300`, which installs vtable `0x01119380`. The cleanup funclet
+`0x00C419C0` belongs to `0x0063E240` and moved with it.

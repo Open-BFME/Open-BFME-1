@@ -94,8 +94,6 @@ private:
 	Int m_bfme_rva0063e080_word70;
 };
 
-// byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp
-// ?createNewMessageQueue@GameSpyBuddyMessageQueueInterface@@SAPAV1@XZ present-unmatched
 GameSpyBuddyMessageQueueInterface* GameSpyBuddyMessageQueueInterface::createNewMessageQueue( void )
 {
 	return NEW GameSpyBuddyMessageQueue;
