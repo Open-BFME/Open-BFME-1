@@ -98,9 +98,9 @@ public:
 	char m_head[0xB84];
 	AsciiString m_pendingFile;
 	char m_gapB88[0x11EC - 0xB88];
-	unsigned char m_byte11EC;
+	unsigned char m_savedReplayFlag;
 	char m_gap11ED[3];
-	Int m_dword11F0;
+	Int m_savedReplayValue;
 };
 
 class SubsystemInterface
@@ -145,6 +145,7 @@ public:
 	typedef BfmeOwnVUL ReplayHeader;
 
 	Bool playbackFile(AsciiString filename);
+	void restoreGlobalDataFields();
 
 protected:
 	void readNextFrame();
@@ -200,10 +201,10 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 	if (!success)
 		return false;
 
-	g_recorderSavedGlobalFlag = TheWritableGlobalData->m_byte11EC;
-	g_recorderSavedGlobalValue = TheWritableGlobalData->m_dword11F0;
-	TheWritableGlobalData->m_byte11EC = header.desyncGame;
-	TheWritableGlobalData->m_dword11F0 = header.headerTail;
+	g_recorderSavedGlobalFlag = TheWritableGlobalData->m_savedReplayFlag;
+	g_recorderSavedGlobalValue = TheWritableGlobalData->m_savedReplayValue;
+	TheWritableGlobalData->m_savedReplayFlag = header.desyncGame;
+	TheWritableGlobalData->m_savedReplayValue = header.headerTail;
 	TheWritableGlobalData->m_pendingFile = m_gameInfo.getMap();
 
 	m_crcInfo = new CRCInfo;
@@ -232,4 +233,11 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 
 	m_currentReplayFilename = filename;
 	return true;
+}
+
+// Puts back the pair playbackFile saved; it reads the same file statics.
+void RecorderClass::restoreGlobalDataFields()
+{
+	TheWritableGlobalData->m_savedReplayFlag = g_recorderSavedGlobalFlag;
+	TheWritableGlobalData->m_savedReplayValue = g_recorderSavedGlobalValue;
 }
