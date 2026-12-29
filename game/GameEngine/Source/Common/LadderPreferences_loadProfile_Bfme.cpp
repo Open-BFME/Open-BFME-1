@@ -131,21 +131,7 @@ template <> LadderPrefTree_LocalView::iterator LadderPrefTree_LocalView::_M_inse
 	_Rb_tree_node_base *, _Rb_tree_node_base *, const LadderPrefPair_LocalView &, _Rb_tree_node_base *);
 }
 
-#include "../../Include/Common/NameKeyType.h"
-
-
-
-
-typedef std::map<NameKeyType, float> UserPreferenceClearMap;
-
-class UserPreferenceMap : public std::map<AsciiString, AsciiString>
-{
-public:
-    void clear(void)
-    {
-        ((UserPreferenceClearMap *)this)->clear();
-    }
-};
+typedef std::map<AsciiString, AsciiString> UserPreferenceMap;
 
 class UserPreferences : public UserPreferenceMap
 {

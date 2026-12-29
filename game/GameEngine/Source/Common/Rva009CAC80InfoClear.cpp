@@ -6,8 +6,8 @@
 // (ArchiveFile.cpp, 0x009D1040): an AsciiString name at +0 followed by two
 // std::maps at +4 and +0x10, cleared in order. The maps here are keyed by int
 // (12-byte payload, _M_erase at 0x009CAAD0 already pinned under the
-// Gen_t_009cac00_p12cd tag) and by NameKeyType with a float payload (_M_erase
-// through the ILT at 0x00049E13, pinned as map<NameKeyType, float>).
+// Gen_t_009cac00_p12cd tag) and by string with a string payload (_M_erase at
+// 0x0007D250 through the ILT at 0x00049E13).
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
 #include "Common/GameMemory.h"
@@ -41,7 +41,7 @@ class Rva009CAC80Info
 public:
 	BFMERetailAsciiString m_name;
 	std::map<Int, Gen_t_009cac00_p12cd> m_byIndex;
-	std::map<NameKeyType, Real> m_byKey;
+	std::map<AsciiString, AsciiString> m_byKey;
 
 	void clear();
 };

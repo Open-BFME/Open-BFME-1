@@ -4,12 +4,12 @@
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 #include <map>
 
-enum NameKeyType;
-extern template class _STL::_Rb_tree<NameKeyType,
-	_STL::pair<const NameKeyType, float>,
-	_STL::_Select1st<_STL::pair<const NameKeyType, float> >,
-	_STL::less<NameKeyType>,
-	_STL::allocator<_STL::pair<const NameKeyType, float> > >;
+class AsciiString;
+extern template class _STL::_Rb_tree<AsciiString,
+	_STL::pair<const AsciiString, AsciiString>,
+	_STL::_Select1st<_STL::pair<const AsciiString, AsciiString> >,
+	_STL::less<AsciiString>,
+	_STL::allocator<_STL::pair<const AsciiString, AsciiString> > >;
 
 class Rva005672C0Map
 {
@@ -47,16 +47,16 @@ public:
 
 Rva0057D0C0 &Rva0057D0C0::operator=(const Rva0057D0C0 *other)
 {
-	*reinterpret_cast<_STL::_Rb_tree<NameKeyType,
-		_STL::pair<const NameKeyType, float>,
-		_STL::_Select1st<_STL::pair<const NameKeyType, float> >,
-		_STL::less<NameKeyType>,
-		_STL::allocator<_STL::pair<const NameKeyType, float> > > *>(&m_04) =
-		*reinterpret_cast<const _STL::_Rb_tree<NameKeyType,
-			_STL::pair<const NameKeyType, float>,
-			_STL::_Select1st<_STL::pair<const NameKeyType, float> >,
-			_STL::less<NameKeyType>,
-			_STL::allocator<_STL::pair<const NameKeyType, float> > > *>(
+	*reinterpret_cast<_STL::_Rb_tree<AsciiString,
+		_STL::pair<const AsciiString, AsciiString>,
+		_STL::_Select1st<_STL::pair<const AsciiString, AsciiString> >,
+		_STL::less<AsciiString>,
+		_STL::allocator<_STL::pair<const AsciiString, AsciiString> > > *>(&m_04) =
+		*reinterpret_cast<const _STL::_Rb_tree<AsciiString,
+			_STL::pair<const AsciiString, AsciiString>,
+			_STL::_Select1st<_STL::pair<const AsciiString, AsciiString> >,
+			_STL::less<AsciiString>,
+			_STL::allocator<_STL::pair<const AsciiString, AsciiString> > > *>(
 				other ? &other->m_04 : 0);
 	reinterpret_cast<StringBase<unsigned short> *>(&m_10)->set(
 		*reinterpret_cast<const StringBase<unsigned short> *>((char *)other + 0x10));

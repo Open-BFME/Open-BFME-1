@@ -94,21 +94,7 @@ struct LadderPref
 
 typedef std::map<long, LadderPref> LadderPrefMap;
 
-#include "../../Include/Common/NameKeyType.h"
-
-
-
-
-typedef std::map<NameKeyType, float> UserPreferenceClearMap;
-
-class UserPreferenceMap : public std::map<AsciiString, AsciiString>
-{
-public:
-    void clear(void)
-    {
-        ((UserPreferenceClearMap *)this)->clear();
-    }
-};
+typedef std::map<AsciiString, AsciiString> UserPreferenceMap;
 
 class UserPreferences : public UserPreferenceMap
 {

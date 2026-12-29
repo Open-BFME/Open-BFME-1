@@ -10,6 +10,8 @@ They are the tree bodies of `MapCache`, which derives from `map<AsciiString, Map
 | `0x00078D20` | `clear` |
 | `0x00078DF0` | tree destructor |
 | `0x00072A40` | tree base destructor |
+| `0x00455DC0` | erase at an iterator |
+| `0x00078A00` | deleting destructor of the pair |
 | `0x00456570` | range erase |
 | `0x00456690` | erase by key |
 
@@ -25,7 +27,7 @@ They are the tree bodies of `MapCache`, which derives from `map<AsciiString, Map
 - `ilt_oracle.py` confirms the `MapMetaData` names (p_false below `8e-04`) and contradicts
   the `ObjectCreationList` and `AsciiString` names at the bodies they had.
 
-`MapCacheClearUnseenMaps.cpp` emits all seven with no byte different from retail.
+`MapCacheClearUnseenMaps.cpp` emits all nine with no byte different from retail.
 
 `0x00072A40` and `0x00078D20` also carried twelve names of other templates whose code is the
 same: seven vector members and `ObjectCreationList::~ObjectCreationList` at the first,

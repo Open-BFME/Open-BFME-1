@@ -3,22 +3,22 @@
 
 #include <map>
 #include <list>
+#include "ascii_string.h"
 #include "unicode_string.h"
 
-#include "../../Include/Common/NameKeyType.h"
 
-typedef _STL::pair<const NameKeyType, float> NameKeyFloatPair;
-typedef _STL::_Rb_tree<NameKeyType, NameKeyFloatPair,
-	_STL::_Select1st<NameKeyFloatPair>, _STL::less<NameKeyType>,
-	_STL::allocator<NameKeyFloatPair> > Rva005672C0Map;
+typedef _STL::pair<const AsciiString, AsciiString> PreferencePair;
+typedef _STL::_Rb_tree<AsciiString, PreferencePair,
+	_STL::_Select1st<PreferencePair>, _STL::less<AsciiString>,
+	_STL::allocator<PreferencePair> > Rva005672C0Map;
 typedef _STL::list<UnicodeString> Rva005673A0Vec;
 
 // ILTs 0x00013403 and 0x0002099B reach the existing container assignments
 // at 0x005672C0 and 0x005673A0. Reference their owners without instantiating
 // another set of container methods in this TU.
-extern template class _STL::_Rb_tree<NameKeyType, NameKeyFloatPair,
-	_STL::_Select1st<NameKeyFloatPair>, _STL::less<NameKeyType>,
-	_STL::allocator<NameKeyFloatPair> >;
+extern template class _STL::_Rb_tree<AsciiString, PreferencePair,
+	_STL::_Select1st<PreferencePair>, _STL::less<AsciiString>,
+	_STL::allocator<PreferencePair> >;
 extern template class _STL::list<UnicodeString>;
 
 class Rva005674A0
