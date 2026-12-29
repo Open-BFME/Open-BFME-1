@@ -1,5 +1,5 @@
 // cl: /O2 /GR- /DNDEBUG /DWIN32 /MD /EHsc /Igame/Libraries/Include
-// Retail 0x001BA1C0 (1615 B, ret 8): the BFME form of Zero Hour's
+// Retail 0x001BA1C0 (1652 B with its switch table, ret 8): the BFME form of Zero Hour's
 // Locomotor::handleBehaviorZ (GameLogic/Object/Locomotor.cpp). The switch on
 // the template's behavior-Z field at +0x6C keeps ZH's cases: sea level
 // (isUnderwater/getLayerHeight), fixed surface-relative height
