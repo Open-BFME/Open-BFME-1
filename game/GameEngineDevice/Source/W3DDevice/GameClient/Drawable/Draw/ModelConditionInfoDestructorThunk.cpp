@@ -60,7 +60,8 @@ struct Gen00776240Field60
 	Rva00776330Pointer m_end;
 };
 
-void Gen0082E5F0(void *node, unsigned int size);
+extern "C" void __identifier( "?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z" )(void *node, unsigned int size) throw( ... );
+#define Gen0082E5F0 __identifier( "?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z" )
 // Existing address-derived binding: retail directly calls RVA 0x0082E540.
 // The vendored __new_alloc::allocate instead inlines global operator new.
 void *Rva0082E540NodeAllocate(unsigned int size);

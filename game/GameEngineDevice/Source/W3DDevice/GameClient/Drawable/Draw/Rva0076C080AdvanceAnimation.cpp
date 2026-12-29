@@ -281,7 +281,8 @@ class Rva00766A70W3DScriptedModelDraw {
     friend class Rva0076C080;
     void apply(void *model, int value, int from, int to, int flags);
 };
-void b_00762900();
+extern "C" void __identifier( "?method@Rva00762900@@QAEXXZ" )() throw( ... );
+#define b_00762900 __identifier( "?method@Rva00762900@@QAEXXZ" )
 typedef void (__fastcall *Finish0076C080)(Rva0076C080*);
 struct State00765FB0;
 class Rva0076C080 {

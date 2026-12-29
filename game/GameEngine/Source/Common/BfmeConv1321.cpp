@@ -51,7 +51,8 @@ public:
 };
 
 void *bfmeGo929C(void);
-void bfmeFreeTQD(void *p, int n);
+extern "C" void __identifier( "??3Gen007F0170@@SAXPAX@Z" )(void *p, int n) throw( ... );
+#define bfmeFreeTQD __identifier( "??3Gen007F0170@@SAXPAX@Z" )
 
 class BfmeThingTQD
 {

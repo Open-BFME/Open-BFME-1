@@ -5183,7 +5183,8 @@ void setFPMode();
 class BfmeMade_009CB5F0;
 BfmeMade_009CB5F0* bfmeMake_009CB5F0(void*);
 inline BfmeByteStream* rva009CB5F0(const char* text) { return (BfmeByteStream*)bfmeMake_009CB5F0((void*)text); }
-void b_00102240();
+extern "C" void __identifier( "?validate@CopyProtect@@SA_NXZ" )() throw( ... );
+#define b_00102240 __identifier( "?validate@CopyProtect@@SA_NXZ" )
 inline bool rva00102240() { return ((bool(*)())&b_00102240)(); }
 
 typedef char Rva0038DA10VectorSize[(sizeof(Rva0038DA10Vector)==12)?1:-1];
