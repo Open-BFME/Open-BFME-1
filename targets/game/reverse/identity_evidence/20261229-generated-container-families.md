@@ -203,3 +203,36 @@ Identity corrections (old name contradicted by the thunk table, new name confirm
 | `0x004E4C90` | 51 | 0.086 | `?clear@?$map@HPAVPlayer@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@3@@_STL@@QAEXXZ` |
 | `0x004E4D90` | 56 | 0.011 | `??0?$_Rb_tree@HU?$pair@$$CBHPAVPlayer@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@1@@Z` |
 | `0x004E50A0` | 54 | 0.061 | `??0?$map@HPAVPlayer@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVPlayer@@@_STL@@@3@@_STL@@QAE@XZ` |
+
+## The ladder containers: `map<long, LadderPref>`, `set<const LadderInfo *>` and `list<LadderInfo *>`
+
+`map<long, LadderPref>` lies in `0x000A89A0..0x000ABC16`, beside LadderPreferences' own bodies; `LadderPreferences::loadProfile` (`0x000AE0A0`) and the matched tree destructor (`0x000AB020`) call its `_M_erase` at `0x000AA760`. The set of ladder pointers lies in `0x004D41B0..0x004D4E66` with the custom ladder combo box, and the list in `0x0062A230..0x0062A4FA` with the ladder definitions.
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x000A89A0` | 20 | 0.284 | `??E?$_Rb_tree_iterator@U?$pair@$$CBJVLadderPref@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x000A8C80` | 20 | 0.403 | `??F?$_Rb_tree_iterator@U?$pair@$$CBJVLadderPref@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x000A8E40` | 50 | 0.016 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVLadderPref@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVLadderPref@@@_STL@@@2@I@Z` |
+| `0x000A8F30` | 49 | 0.030 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVLadderPref@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBJVLadderPref@@@_STL@@@2@IPBX@Z` |
+| `0x000A9D00` | 18 | 0.002 | `??1?$_Rb_tree_base@U?$pair@$$CBJVLadderPref@@@_STL@@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x000A9F30` | 29 | 0.030 | `??0?$pair@$$CBJVLadderPref@@@_STL@@QAE@ABU01@@Z` |
+| `0x000AA110` | 56 | 0.004 | `??0?$_Rb_tree@JU?$pair@$$CBJVLadderPref@@@_STL@@U?$_Select1st@U?$pair@$$CBJVLadderPref@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@1@@Z` |
+| `0x000AA6C0` | 68 | 0.001 | `?erase@?$_Rb_tree@JU?$pair@$$CBJVLadderPref@@@_STL@@U?$_Select1st@U?$pair@$$CBJVLadderPref@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVLadderPref@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@2@@Z` |
+| `0x000AA760` | 61 | 0.001 | `?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVLadderPref@@@_STL@@U?$_Select1st@U?$pair@$$CBJVLadderPref@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@Z` |
+| `0x000AAB60` | 68 | 0.002 | `?erase@?$map@JVLadderPref@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVLadderPref@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJVLadderPref@@@_STL@@@2@@2@@Z` |
+| `0x000AAFE0` | 51 | 0.049 | `?clear@?$map@JVLadderPref@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@3@@_STL@@QAEXXZ` |
+| `0x000ABBE0` | 54 | 0.003 | `??0?$map@JVLadderPref@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJVLadderPref@@@_STL@@@3@@_STL@@QAE@XZ` |
+| `0x004D41B0` | 20 | 0.047 | `??F?$_Rb_tree_iterator@PBVLadderInfo@@U?$_Nonconst_traits@PBVLadderInfo@@@_STL@@@_STL@@QAEAAU01@XZ` |
+| `0x004D4510` | 50 | 0.064 | `?deallocate@?$allocator@U?$_Rb_tree_node@PBVLadderInfo@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@PBVLadderInfo@@@2@I@Z` |
+| `0x004D4560` | 49 | 0.062 | `?allocate@?$allocator@U?$_Rb_tree_node@PBVLadderInfo@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@PBVLadderInfo@@@2@IPBX@Z` |
+| `0x004D4990` | 18 | 0.007 | `??1?$_Rb_tree_base@PBVLadderInfo@@V?$allocator@PBVLadderInfo@@@_STL@@@_STL@@QAE@XZ` |
+| `0x004D4C70` | 56 | 0.005 | `??0?$_Rb_tree@PBVLadderInfo@@PBV1@U?$_Identity@PBVLadderInfo@@@_STL@@U?$less@PBVLadderInfo@@@3@V?$allocator@PBVLadderInfo@@@3@@_STL@@QAE@ABU?$less@PBVLadderInfo@@@1@ABV?$allocator@PBVLadderInfo@@@1@@Z` |
+| `0x004D4D80` | 22 | 0.022 | `??$find@PBVLadderInfo@@@?$set@PBVLadderInfo@@U?$less@PBVLadderInfo@@@_STL@@V?$allocator@PBVLadderInfo@@@3@@_STL@@QBE?AU?$_Rb_tree_iterator@PBVLadderInfo@@U?$_Const_traits@PBVLadderInfo@@@_STL@@@1@ABQBVLadderInfo@@@Z` |
+| `0x004D4E30` | 54 | 0.016 | `??0?$set@PBVLadderInfo@@U?$less@PBVLadderInfo@@@_STL@@V?$allocator@PBVLadderInfo@@@3@@_STL@@QAE@XZ` |
+| `0x0062A230` | 49 | 0.237 | `?allocate@?$allocator@U?$_List_node@PAVLadderInfo@@@_STL@@@_STL@@QAEPAU?$_List_node@PAVLadderInfo@@@2@IPBX@Z` |
+| `0x0062A270` | 50 | 0.034 | `?deallocate@?$allocator@U?$_List_node@PAVLadderInfo@@@_STL@@@_STL@@QAEXPAU?$_List_node@PAVLadderInfo@@@2@I@Z` |
+| `0x0062A2B0` | 49 | 0.039 | `?clear@?$_List_base@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAEXXZ` |
+| `0x0062A330` | 36 | 0.008 | `?erase@?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVLadderInfo@@U?$_Nonconst_traits@PAVLadderInfo@@@_STL@@@2@U32@@Z` |
+| `0x0062A400` | 28 | 0.029 | `?_M_create_node@?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@IAEPAU?$_List_node@PAVLadderInfo@@@2@ABQAVLadderInfo@@@Z` |
+| `0x0062A4B0` | 32 | 0.015 | `??0?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVLadderInfo@@@1@@Z` |
+| `0x0062A4E0` | 26 | 0.004 | `?pop_front@?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAEXXZ` |
