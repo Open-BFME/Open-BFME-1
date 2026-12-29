@@ -279,3 +279,54 @@ Identity corrections (old name contradicted by the thunk table, new name confirm
 | `0x00632D60` | 54 | 0.022 | `??0?$map@HPAVGameSpyStagingRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@3@@_STL@@QAE@XZ` |
 | `0x006336F0` | 51 | 0.074 | `?clear@?$_Rb_tree@HU?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAEXXZ` |
 | `0x006353E0` | 54 | 0.002 | `??0?$map@HVGameSpyGroupRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@3@@_STL@@QAE@XZ` |
+
+## Object id, relationship, waypoint and language filter containers
+
+`hash_map<int, Relationship>` and `hash_map<unsigned, Relationship>` are Player's and Team's: `Player::removeTeamRelationship` (`0x000D4200`), `Player::initFromDict` (`0x000DB020`), `Team::removeOverrideTeamRelationship` (`0x000F2530`) and `Team::removeOverridePlayerRelationship` (`0x000F25D0`) call their `clear`. `TunnelTracker::onTunnelDestroyed` (`0x000F8C20`) calls `list<ObjectID>::remove`. The vectors of object id pairs sit with the partition solver, the waypoint maps with the pathfinder and the word map with the language filter.
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x00095170` | 46 | 0.047 | `?allocate@?$allocator@U?$pair@W4ObjectID@@I@_STL@@@_STL@@QAEPAU?$pair@W4ObjectID@@I@2@IPBX@Z` |
+| `0x000951B0` | 47 | 0.070 | `?deallocate@?$allocator@U?$pair@W4ObjectID@@I@_STL@@@_STL@@QAEXPAU?$pair@W4ObjectID@@I@2@I@Z` |
+| `0x000951F0` | 46 | 0.011 | `?allocate@?$allocator@U?$pair@W4ObjectID@@W41@@_STL@@@_STL@@QAEPAU?$pair@W4ObjectID@@W41@@2@IPBX@Z` |
+| `0x00095670` | 45 | 0.123 | `??1?$_Vector_base@U?$pair@W4ObjectID@@I@_STL@@V?$allocator@U?$pair@W4ObjectID@@I@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x000956E0` | 45 | 0.112 | `??1?$_Vector_base@U?$pair@W4ObjectID@@W41@@_STL@@V?$allocator@U?$pair@W4ObjectID@@W41@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x00095B00` | 45 | 0.078 | `?_M_clear@?$vector@U?$pair@W4ObjectID@@I@_STL@@V?$allocator@U?$pair@W4ObjectID@@I@_STL@@@2@@_STL@@IAEXXZ` |
+| `0x00095C20` | 45 | 0.134 | `??1?$vector@U?$pair@W4ObjectID@@I@_STL@@V?$allocator@U?$pair@W4ObjectID@@I@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x00095C60` | 45 | 0.457 | `??1?$vector@U?$pair@W4ObjectID@@W41@@_STL@@V?$allocator@U?$pair@W4ObjectID@@W41@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x00095CF0` | 45 | 0.033 | `?_M_clear@?$vector@U?$pair@W4ObjectID@@W41@@_STL@@V?$allocator@U?$pair@W4ObjectID@@W41@@_STL@@@2@@_STL@@IAEXXZ` |
+| `0x000CA7F0` | 46 | 0.110 | `?allocate@?$allocator@W4ObjectID@@@_STL@@QAEPAW4ObjectID@@IPBX@Z` |
+| `0x000CA830` | 47 | 0.343 | `?deallocate@?$allocator@W4ObjectID@@@_STL@@QAEXPAW4ObjectID@@I@Z` |
+| `0x000CB3E0` | 49 | 0.183 | `?allocate@?$allocator@U?$_Hashtable_node@U?$pair@$$CBIW4Relationship@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CBIW4Relationship@@@_STL@@@2@IPBX@Z` |
+| `0x000CB420` | 50 | 0.113 | `?deallocate@?$allocator@U?$_Hashtable_node@U?$pair@$$CBIW4Relationship@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Hashtable_node@U?$pair@$$CBIW4Relationship@@@_STL@@@2@I@Z` |
+| `0x000CB4F0` | 49 | 0.086 | `?allocate@?$allocator@U?$_Hashtable_node@U?$pair@$$CBHW4Relationship@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CBHW4Relationship@@@_STL@@@2@IPBX@Z` |
+| `0x000CB530` | 50 | 0.056 | `?deallocate@?$allocator@U?$_Hashtable_node@U?$pair@$$CBHW4Relationship@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Hashtable_node@U?$pair@$$CBHW4Relationship@@@_STL@@@2@I@Z` |
+| `0x000CC7F0` | 45 | 0.056 | `??1?$_Vector_base@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAE@XZ` |
+| `0x000CD210` | 22 | 0.011 | `?_M_delete_node@?$hashtable@U?$pair@$$CBIW4Relationship@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIW4Relationship@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@_STL@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@Z` |
+| `0x000CD230` | 22 | 0.030 | `?_M_delete_node@?$hashtable@U?$pair@$$CBHW4Relationship@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHW4Relationship@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHW4Relationship@@@_STL@@@2@@_STL@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBHW4Relationship@@@_STL@@@2@@Z` |
+| `0x000CF4A0` | 86 | 0.020 | `?clear@?$hashtable@U?$pair@$$CBIW4Relationship@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIW4Relationship@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@_STL@@QAEXXZ` |
+| `0x000CF510` | 86 | 0.006 | `?clear@?$hashtable@U?$pair@$$CBHW4Relationship@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHW4Relationship@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHW4Relationship@@@_STL@@@2@@_STL@@QAEXXZ` |
+| `0x000D0AE0` | 124 | 0.007 | `?erase@?$hashtable@U?$pair@$$CBIW4Relationship@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIW4Relationship@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIW4Relationship@@@_STL@@U?$_Const_traits@U?$pair@$$CBIW4Relationship@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIW4Relationship@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@2@@Z` |
+| `0x000E5C60` | 50 | 0.023 | `?deallocate@?$allocator@U?$_List_node@W4ObjectID@@@_STL@@@_STL@@QAEXPAU?$_List_node@W4ObjectID@@@2@I@Z` |
+| `0x000E5CD0` | 49 | 0.097 | `?allocate@?$allocator@U?$_List_node@W4ObjectID@@@_STL@@@_STL@@QAEPAU?$_List_node@W4ObjectID@@@2@IPBX@Z` |
+| `0x000E5DB0` | 36 | 0.008 | `?erase@?$list@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAE?AU?$_List_iterator@W4ObjectID@@U?$_Nonconst_traits@W4ObjectID@@@_STL@@@2@U32@@Z` |
+| `0x000E5ED0` | 28 | 0.021 | `?_M_create_node@?$list@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@IAEPAU?$_List_node@W4ObjectID@@@2@ABW4ObjectID@@@Z` |
+| `0x000E5FE0` | 32 | 0.021 | `??0?$list@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAE@ABV?$allocator@W4ObjectID@@@1@@Z` |
+| `0x000F1AB0` | 17 | 0.015 | `?begin@?$hash_map@IW4Relationship@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@3@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBIW4Relationship@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIW4Relationship@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIW4Relationship@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIW4Relationship@@@_STL@@@2@@2@XZ` |
+| `0x000F8910` | 56 | 0.004 | `?remove@?$list@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@_STL@@QAEXABW4ObjectID@@@Z` |
+| `0x0021A8A0` | 46 | 0.018 | `?allocate@?$allocator@U?$_List_node@U?$pair@W4ObjectID@@W41@@_STL@@@_STL@@@_STL@@QAEPAU?$_List_node@U?$pair@W4ObjectID@@W41@@_STL@@@2@IPBX@Z` |
+| `0x00221FD0` | 49 | 0.030 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4ObjectID@@H@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4ObjectID@@H@_STL@@@2@IPBX@Z` |
+| `0x003D6A60` | 50 | 0.044 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHPAVWaypoint@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@I@Z` |
+| `0x003DB260` | 18 | 0.012 | `??1?$_Rb_tree_base@U?$pair@$$CBHPAVWaypoint@@@_STL@@V?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x003DBC10` | 56 | 0.025 | `??0?$_Rb_tree@HU?$pair@$$CBHPAVWaypoint@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@1@@Z` |
+| `0x003DBC60` | 56 | 0.025 | `??0?$_Rb_tree@PAVWaypoint@@U?$pair@QAVWaypoint@@H@_STL@@U?$_Select1st@U?$pair@QAVWaypoint@@H@_STL@@@3@U?$less@PAVWaypoint@@@3@V?$allocator@U?$pair@QAVWaypoint@@H@_STL@@@3@@_STL@@QAE@ABU?$less@PAVWaypoint@@@1@ABV?$allocator@U?$pair@QAVWaypoint@@H@_STL@@@1@@Z` |
+| `0x003DDE60` | 54 | 0.035 | `??0?$multimap@HPAVWaypoint@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVWaypoint@@@_STL@@@3@@_STL@@QAE@XZ` |
+| `0x003DDEB0` | 54 | 0.067 | `??0?$map@PAVWaypoint@@HU?$less@PAVWaypoint@@@_STL@@V?$allocator@U?$pair@QAVWaypoint@@H@_STL@@@3@@_STL@@QAE@XZ` |
+| `0x0041B950` | 50 | 0.034 | `?push_back@?$vector@PAVWaypoint@@V?$allocator@PAVWaypoint@@@_STL@@@_STL@@QAEXABQAVWaypoint@@@Z` |
+| `0x0044D320` | 56 | 0.017 | `??0?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@QAE@ABUUnicodeStringLessThan@@ABV?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@1@@Z` |
+| `0x0044D6D0` | 21 | 0.089 | `?lower_bound@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVUnicodeString@@_N@_STL@@@2@@2@ABVUnicodeString@@@Z` |
+| `0x0044D740` | 21 | 0.268 | `??$find@VUnicodeString@@@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVUnicodeString@@_N@_STL@@@2@@1@ABVUnicodeString@@@Z` |
+| `0x0044D7B0` | 21 | 0.107 | `?lower_bound@?$map@VUnicodeString@@_NUUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@_STL@@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVUnicodeString@@_N@_STL@@@2@@2@ABVUnicodeString@@@Z` |
+| `0x0044D7D0` | 51 | 0.074 | `?clear@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@QAEXXZ` |
+| `0x0044DD90` | 51 | 0.111 | `?clear@?$map@VUnicodeString@@_NUUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@_STL@@@_STL@@QAEXXZ` |
+| `0x0044E4C0` | 54 | 0.029 | `??0?$map@VUnicodeString@@_NUUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@_STL@@@_STL@@QAE@XZ` |
