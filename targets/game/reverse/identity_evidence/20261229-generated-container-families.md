@@ -236,3 +236,46 @@ Identity corrections (old name contradicted by the thunk table, new name confirm
 | `0x0062A400` | 28 | 0.029 | `?_M_create_node@?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@IAEPAU?$_List_node@PAVLadderInfo@@@2@ABQAVLadderInfo@@@Z` |
 | `0x0062A4B0` | 32 | 0.015 | `??0?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVLadderInfo@@@1@@Z` |
 | `0x0062A4E0` | 26 | 0.004 | `?pop_front@?$list@PAVLadderInfo@@V?$allocator@PAVLadderInfo@@@_STL@@@_STL@@QAEXXZ` |
+
+## The lobby's room and buddy containers
+
+`map<int, BuddyInfo>` sits with the buddy overlay (`0x004E9D80..0x004EBC83`), `set<GameSpyStagingRoom *>` with the custom match screen and the lobby utilities, and `map<int, GameSpyGroupRoom>` and `map<int, GameSpyStagingRoom *>` with `PeerDefs.cpp` (`0x00630BF0..0x00635416`).
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x004E9D80` | 20 | 0.047 | `??E?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x004E9E50` | 28 | 0.005 | `??E?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@QAE?AU01@H@Z` |
+| `0x004E9F00` | 41 | 0.031 | `??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@0@0ABUinput_iterator_tag@0@@Z` |
+| `0x004EA1F0` | 30 | 0.012 | `??0?$pair@$$CBHVBuddyInfo@@@_STL@@QAE@ABHABVBuddyInfo@@@Z` |
+| `0x004EA300` | 50 | 0.008 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVBuddyInfo@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@I@Z` |
+| `0x004EA340` | 41 | 0.024 | `??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@0@0@Z` |
+| `0x004EA3E0` | 49 | 0.002 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVBuddyInfo@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@IPBX@Z` |
+| `0x004EA420` | 29 | 0.011 | `??0?$pair@$$CBHVBuddyInfo@@@_STL@@QAE@ABU01@@Z` |
+| `0x004EBB60` | 22 | 0.029 | `?find@?$map@HVGameSpyGroupRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@2@ABH@Z` |
+| `0x004EBC50` | 51 | 0.099 | `?clear@?$_Rb_tree@HU?$pair@$$CBHVBuddyInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@QAEXXZ` |
+| `0x00537E10` | 20 | 0.213 | `??E?$_Rb_tree_iterator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x00537E40` | 20 | 0.213 | `??E?$_Rb_tree_iterator@PAVGameSpyStagingRoom@@U?$_Const_traits@PAVGameSpyStagingRoom@@@_STL@@@_STL@@QAEAAU01@XZ` |
+| `0x005389A0` | 50 | 0.023 | `?deallocate@?$allocator@U?$_Rb_tree_node@PAVGameSpyStagingRoom@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@PAVGameSpyStagingRoom@@@2@I@Z` |
+| `0x005389F0` | 49 | 0.028 | `?allocate@?$allocator@U?$_Rb_tree_node@PAVGameSpyStagingRoom@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@PAVGameSpyStagingRoom@@@2@IPBX@Z` |
+| `0x00539450` | 18 | 0.010 | `??1?$_Rb_tree_base@PAVGameSpyStagingRoom@@V?$allocator@PAVGameSpyStagingRoom@@@_STL@@@_STL@@QAE@XZ` |
+| `0x0062C700` | 20 | 0.142 | `??F?$_Rb_tree_iterator@PAVGameSpyStagingRoom@@U?$_Nonconst_traits@PAVGameSpyStagingRoom@@@_STL@@@_STL@@QAEAAU01@XZ` |
+| `0x0062CB10` | 56 | 0.019 | `??0?$_Rb_tree@PAVGameSpyStagingRoom@@PAV1@U?$_Identity@PAVGameSpyStagingRoom@@@_STL@@U?$less@PAVGameSpyStagingRoom@@@3@V?$allocator@PAVGameSpyStagingRoom@@@3@@_STL@@QAE@ABU?$less@PAVGameSpyStagingRoom@@@1@ABV?$allocator@PAVGameSpyStagingRoom@@@1@@Z` |
+| `0x0062CC50` | 54 | 0.012 | `??0?$set@PAVGameSpyStagingRoom@@U?$less@PAVGameSpyStagingRoom@@@_STL@@V?$allocator@PAVGameSpyStagingRoom@@@3@@_STL@@QAE@XZ` |
+| `0x00630BF0` | 20 | 0.071 | `??F?$_Rb_tree_iterator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x00630C30` | 20 | 0.047 | `??F?$_Rb_tree_iterator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAEAAU01@XZ` |
+| `0x00630F10` | 47 | 0.008 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@I@Z` |
+| `0x00630F70` | 50 | 0.013 | `?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@_STL@@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@I@Z` |
+| `0x00631040` | 46 | 0.005 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@IPBX@Z` |
+| `0x00631090` | 49 | 0.055 | `?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@IPBX@Z` |
+| `0x00631980` | 18 | 0.001 | `??1?$_Rb_tree_base@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x006319A0` | 52 | 0.007 | `?erase@?$_Rb_tree@HU?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@2@@Z` |
+| `0x00631A30` | 18 | 0.051 | `??1?$_Rb_tree_base@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x00631A50` | 18 | 0.003 | `??1?$_Rb_tree_base@U?$pair@$$CBHVBuddyInfo@@@_STL@@V?$allocator@U?$pair@$$CBHVBuddyInfo@@@_STL@@@2@@_STL@@QAE@XZ` |
+| `0x00631AF0` | 30 | 0.011 | `??0?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@QAE@ABHABVGameSpyGroupRoom@@@Z` |
+| `0x00631F20` | 29 | 0.068 | `??0?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@QAE@ABU01@@Z` |
+| `0x00632020` | 52 | 0.008 | `?erase@?$map@HPAVGameSpyStagingRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@2@@Z` |
+| `0x006321D0` | 56 | 0.001 | `??0?$_Rb_tree@HU?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@1@@Z` |
+| `0x00632220` | 56 | 0.017 | `??0?$_Rb_tree@HU?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@1@@Z` |
+| `0x00632D60` | 54 | 0.022 | `??0?$map@HPAVGameSpyStagingRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVGameSpyStagingRoom@@@_STL@@@3@@_STL@@QAE@XZ` |
+| `0x006336F0` | 51 | 0.074 | `?clear@?$_Rb_tree@HU?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAEXXZ` |
+| `0x006353E0` | 54 | 0.002 | `??0?$map@HVGameSpyGroupRoom@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@3@@_STL@@QAE@XZ` |
