@@ -82,7 +82,7 @@ public:
     float getVisionRange() const;
     void doCommandButtonAtObject(const CommandButton *, Object *, CommandSourceType, bool);
     void doCommandButtonAtPosition(const CommandButton *, const Coord3D *, CommandSourceType, bool);
-    void doCommandButton(const CommandButton *, int, int);
+    void doCommandButton(const CommandButton *, CommandSourceType, bool);
     __forceinline BfmePartitionThingTemplate *getTemplate001EDCA0() const {
         BfmePartitionThingTemplate *p = m_04;
         if (!p) return 0;

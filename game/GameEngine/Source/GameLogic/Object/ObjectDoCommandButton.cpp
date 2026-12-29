@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
-// BFME Object::doCommandButton (0x001D1020, 2501 bytes, ret 0xC). The third argument
+// BFME Object::doCommandButton (0x001D1020, 2650 bytes with its switch tables, ret 0xC). The third argument
 // asks for a voice response; the switch follows the BFME 2 version of the same method
 // with BFME 1's command numbers. The class views below model only what the body reads.
 

@@ -19,6 +19,7 @@ bool operator==(const StringBase<char> &left, const StringBase<char> &right) thr
 #include "ascii_string.h"
 
 #include "../../../../Include/Common/ScalarTypes.h"
+#include "../../command_source_type.h"
 
 
 enum UpdateSleepTime
@@ -79,7 +80,7 @@ class Object
 public:
 	Player *getControllingPlayer() const;
 	ProductionUpdateInterface *getProductionUpdateInterface();
-	void doCommandButton(const CommandButton *button, int source, int extra);
+	void doCommandButton(const CommandButton *button, CommandSourceType source, bool voice);
 };
 
 class GameLogicFrameSlice
@@ -216,10 +217,7 @@ UpdateSleepTime SpawnUnitBehavior::update()
 	if (data->m_spawnOnce && m_24 == 0)
 		return UPDATE_SLEEP_5;
 	if (button != 0)
-		object->doCommandButton(button, 2, 0);
+		object->doCommandButton(button, CMD_FROM_AI, false);
 	m_24 = 0;
 	return UPDATE_SLEEP_5;
 }
-
-// 0x000063CF (ILT, body 0x001D1020): the row spells the last two arguments as an enum and a bool.
-#pragma comment(linker, "/alternatename:?doCommandButton@Object@@QAEXPBVCommandButton@@HH@Z=?doCommandButton@Object@@QAEXPBVCommandButton@@W4CommandSourceType@@_N@Z")
