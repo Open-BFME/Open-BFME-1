@@ -72,7 +72,18 @@ WIDE_FIELD_PARSE_BASE( 0002AF8B )
 WIDE_FIELD_PARSE_BASE( 00031A20 )
 WIDE_FIELD_PARSE_BASE( 000334F6 )
 WIDE_FIELD_PARSE_BASE( 0003572E )
-WIDE_FIELD_PARSE_BASE( 0003B7F0 )
+extern "C" void __identifier( "?Rva007594E0@@YAXPAVGen00850920@@@Z" )() throw( ... );
+class Gen0003B7F0
+{
+public:
+	static __declspec( noinline ) void buildFieldParse( WideMulti &p )
+	{
+		// The matched body this call reaches, still filed under its address.
+		union { void ( *symbol )(); void ( *function )( WideMulti & ); } call;
+		call.symbol = &__identifier( "?Rva007594E0@@YAXPAVGen00850920@@@Z" );
+		call.function( p );
+	}
+};
 WIDE_FIELD_PARSE_BASE( 0003BD86 )
 WIDE_FIELD_PARSE_BASE( 0004B650 )
 

@@ -1223,13 +1223,22 @@ extern "C" void __cdecl __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@
 #define campaignReviewSetAptScreenRef __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")
 
 // CampaignReview.apt, retail 0x00105040, object 0x258 bytes.
+class AptCampaignReviewBodyView {};
+extern "C" void __identifier( "?_bfme_playerSideType@AptCampaignReview@@QAEXPBDPAX_N@Z" )() throw( ... );
+
 class __declspec(novtable) __multiple_inheritance AptCampaignReview
 	: public _bfme_AptGameWindow, public BfmeAptFunctorMarker
 {
 public:
 	AptCampaignReview( void *context );
 	void DisplayVictoryLevel();
-	void _bfme_playerSideType();
+	__declspec( noinline ) void _bfme_playerSideType()
+	{
+		// The matched body takes the functor's three arguments; a jump leaves them in place.
+		union { void ( *symbol )(); void ( AptCampaignReviewBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?_bfme_playerSideType@AptCampaignReview@@QAEXPBDPAX_N@Z" );
+		( ( ( AptCampaignReviewBodyView * )( void * )this )->*call.member )();
+	}
 
 };
 

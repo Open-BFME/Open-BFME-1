@@ -268,11 +268,20 @@ public:
 	virtual void w3DTankDrawSecondaryBaseSlot41() = 0;
 };
 
-class Gen_dtor_0077bf80 : public W3DTankDrawPrimaryBase,
+class Gen_dtor_0077bf80BodyView {};
+extern "C" void __identifier( "??1W3DModelDraw@@MAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) Gen_dtor_0077bf80 : public W3DTankDrawPrimaryBase,
 	public W3DTankDrawSecondaryBase
 {
 public:
-	virtual ~Gen_dtor_0077bf80();
+	virtual __declspec( noinline ) ~Gen_dtor_0077bf80()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen_dtor_0077bf80BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1W3DModelDraw@@MAE@XZ" );
+		( ( ( Gen_dtor_0077bf80BodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	unsigned char m_pad[0x27c - 0x10];

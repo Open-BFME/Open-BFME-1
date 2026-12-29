@@ -35,10 +35,19 @@ struct Gen00252DA0
 	Rva00776330Pointer m_end;
 };
 
+class Gen_uwm_000134adBodyView {};
+extern "C" void __identifier( "??1?$vector@UGen0013C200@@V?$allocator@UGen0013C200@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
+
 struct Gen_uwm_000134ad
 {
 	Gen_uwm_000134ad() : m_start(0), m_finish(0), m_end(0) {}
-	~Gen_uwm_000134ad();
+	__declspec( noinline ) ~Gen_uwm_000134ad()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen_uwm_000134adBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$vector@UGen0013C200@@V?$allocator@UGen0013C200@@@_STL@@@_STL@@QAE@XZ" );
+		( ( ( Gen_uwm_000134adBodyView * )( void * )this )->*call.member )();
+	}
 	void rva00774B60Clear()
 	{
 		union { void (*raw)(); void *(Gen_uwm_000134ad::*member)(void *, void *); } fn;

@@ -67,7 +67,7 @@ extern int R2Data01083CFC;
 class __declspec(novtable) Rva000CBA50 : public BfmeBaseVUQ {
 public:
     Rva000CBA50() { *(int **)this = &R2Data01083CFC; m_04 = 0; m_08 = 0; m_0c = 0; }
-    virtual ~Rva000CBA50();
+    virtual __declspec( noinline ) ~Rva000CBA50() {}
     int m_04,m_08,m_0c;
 };
 class Rva000C8480OwnerBodyView {};

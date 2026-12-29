@@ -72,4 +72,23 @@ S4_NEW_MODULE_DATA( 00116640, 107 )
 S4_NEW_MODULE_DATA( 00116D80, 107 )
 S4_NEW_MODULE_DATA( 00116E90, 9 )
 S4_NEW_MODULE_DATA( 0012A070, 91 )
-S4_NEW_MODULE_DATA( 006BF930, 3 )
+extern "C" void __identifier( "?Rva007594E0@@YAXPAVGen00850920@@@Z" )() throw( ... );
+struct S4ModuleData006BF930
+{
+	int m_storage[ 3 ];
+	S4ModuleData006BF930();
+	static __declspec( noinline ) void buildFieldParse( MultiIniFieldParse &p )
+	{
+		// The matched body this call reaches, still filed under its address.
+		union { void ( *symbol )(); void ( *function )( MultiIniFieldParse & ); } call;
+		call.symbol = &__identifier( "?Rva007594E0@@YAXPAVGen00850920@@@Z" );
+		call.function( p );
+	}
+};
+S4ModuleData006BF930 *s4newModuleData006BF930( INI *ini )
+{
+	S4ModuleData006BF930 *data = new S4ModuleData006BF930;
+	if ( ini )
+		ini->initFromINIMultiProc( data, S4ModuleData006BF930::buildFieldParse );
+	return data;
+}

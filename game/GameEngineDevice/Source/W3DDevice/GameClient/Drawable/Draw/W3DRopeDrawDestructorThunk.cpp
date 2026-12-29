@@ -184,13 +184,21 @@ private:
 	unsigned char m_pad[8];
 };
 
+class W3DRopeDrawDrawModuleBodyView {};
+
 class W3DRopeDrawDrawModule : public W3DRopeDrawRootBase
 {
 public:
 	virtual ~W3DRopeDrawDrawModule() {}
 
 protected:
-	virtual void xfer(Xfer *xfer);
+	virtual __declspec( noinline ) void xfer( Xfer * xfer )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( W3DRopeDrawDrawModuleBodyView::*member )( Xfer * ); } call;
+		call.symbol = &__identifier( "?invoke@Rva001139A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" );
+		( ( ( W3DRopeDrawDrawModuleBodyView * )( void * )this )->*call.member )( xfer );
+	}
 };
 
 class W3DRopeDrawInterface

@@ -20,7 +20,7 @@ extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
 // GC-root pool, whose addPooled clears the pooled bit when it is full.
 // The failure path living inside the pool method is what places the
 // success block after the failure block.
-struct Rva00899560Value { virtual ~Rva00899560Value(); unsigned int m_flags; Rva00899560Value(int type); Rva00899560Value(int type, int unused);
+struct Rva00899560Value { virtual __declspec( noinline ) ~Rva00899560Value() {} unsigned int m_flags; Rva00899560Value(int type); Rva00899560Value(int type, int unused);
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot01, Rva00899560Value, "?release@Rva00899560Value@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?invoke@Rva00891810Object@@QAEXXZ" )
