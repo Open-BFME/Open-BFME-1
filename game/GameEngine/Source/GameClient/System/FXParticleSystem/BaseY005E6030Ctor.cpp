@@ -17,6 +17,7 @@ public:
 	GameClientRandomVariable m_value;
 };
 
+extern "C" void __identifier("??_GGen_dtor_005e9820@@UAEPAXI@Z")() throw(...);
 class BaseY005E6030Primary
 {
 public:
@@ -35,7 +36,7 @@ class BaseY005E6030Value
 {
 public:
 	BaseY005E6030Value() : m_sample( 0.0f ) {}
-	virtual void valueSlot();
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Value, "??_GGen_dtor_005e9820@@UAEPAXI@Z" )
 	virtual ~BaseY005E6030Value();
 
 protected:
@@ -54,6 +55,7 @@ class BaseY005E6030
 public:
 	BaseY005E6030( OwnerY005E6030 *owner );
 	virtual void baseSlot() = 0;
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Primary, "??_GGen_dtor_005e7ea0@@UAEPAXI@Z" )
 };
 
 BaseY005E6030::BaseY005E6030( OwnerY005E6030 *owner )

@@ -4,6 +4,9 @@
 // The first three subobjects are the BFME holder and two unnamed polymorphic
 // slices; the fourth is FXParticleSystem::DefaultAlphaModuleInfo.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005ec2c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec2f0@@UAEPAXI@Z")() throw(...);
 class BfmeListCU;
 class BfmeLinkCU;
 
@@ -19,7 +22,8 @@ class BfmeHolderCU
 {
 public:
 	BfmeHolderCU(BfmeListCU **list, void *user);
-	virtual void unknownSlot();
+	BFME_TABLE_BASE
+	virtual void holderSlot();
 
 private:
 	BfmeListCU *m_bfmeListCU;
@@ -80,6 +84,7 @@ class T1BaseForward_005EEBC0
 	  public UnknownModuleSlot18
 {
 public:
+	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "??_GGen_dtor_005ec2c0@@UAEPAXI@Z" )
 	T1BaseForward_005EEBC0(void *first, const void *second)
 		: BfmeHolderCU((BfmeListCU **)first, (void *)second)
 	{
@@ -91,6 +96,7 @@ class T1Base_005EEBC0
 	  public FXParticleSystem::DefaultAlphaModuleInfo
 {
 public:
+	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "??_GGen_dtor_005ec2f0@@UAEPAXI@Z" )
 	T1Base_005EEBC0(void *first, void *second);
 };
 

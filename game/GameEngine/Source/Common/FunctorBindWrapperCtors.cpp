@@ -76,6 +76,48 @@
 // 16 bytes of arguments instead of four and why its copy has no pointer to
 // dereference.  Nothing else about them differs.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_0050e0e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050e120@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050e160@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050f570@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050f5b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050f5f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00511a90@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00511ad0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00511b10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00517a70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00517ab0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051e570@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051e5b0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051e5f0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051e630@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0051e670@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052b7d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052b810@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052b850@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00538c20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00538c60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0055c690@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0055c6d0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0055eea0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0055eee0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0055ef20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00569cd0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00569d10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0056cae0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0056cb20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0056cb60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0056cba0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00571820@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00571860@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005718a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0057a110@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0057a150@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0057a190@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d5c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d600@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00599680@@UAEPAXI@Z")() throw(...);
 class __multiple_inheritance FunctorTarget;
 
 typedef void (FunctorTarget::*FunctorMethod)(void);
@@ -103,62 +145,64 @@ class FunctorWrapperHead
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
 
+	BFME_TABLE_BASE
 	virtual void functorWrapperAnchor();
 
 	unsigned int m_refCount;
 };
 
-#define BFME_FUNCTOR_WRAPPER_CTOR( NAME )                                     \
+#define BFME_FUNCTOR_WRAPPER_CTOR( NAME, DTOR )                                     \
 	class NAME : public FunctorWrapperHead                                    \
 	{                                                                         \
 	public:                                                                   \
 		NAME( const FunctorBinding &binding );                                \
                                                                               \
+		BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, DTOR ) \
 		FunctorBinding m_binding;                                             \
 	};                                                                        \
 	NAME::NAME( const FunctorBinding &binding ) : m_binding( binding ) {}
 
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DAE0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DB30FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DB80FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E8B0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E900FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E950FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva005119A0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva005119F0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00511A40FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva005179D0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00517A20FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E3E0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E430FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E480FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E4D0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E520FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B6E0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B730FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B780FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00538B80FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00538BD0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0055C5F0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0055C640FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EDB0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EE00FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EE50FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00569C30FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00569C80FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0056C9A0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0056C9F0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0056CA40FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0056CA90FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00571730FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00571780FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva005717D0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A020FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A070FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A0C0FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0058D220FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva0058D270FunctorWrapper )
-BFME_FUNCTOR_WRAPPER_CTOR( Rva00599630FunctorWrapper )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DAE0FunctorWrapper, "??_GGen_dtor_0050e0e0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DB30FunctorWrapper, "??_GGen_dtor_0050e120@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050DB80FunctorWrapper, "??_GGen_dtor_0050e160@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E8B0FunctorWrapper, "??_GGen_dtor_0050f570@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E900FunctorWrapper, "??_GGen_dtor_0050f5b0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0050E950FunctorWrapper, "??_GGen_dtor_0050f5f0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva005119A0FunctorWrapper, "??_GGen_dtor_00511a90@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva005119F0FunctorWrapper, "??_GGen_dtor_00511ad0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00511A40FunctorWrapper, "??_GGen_dtor_00511b10@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva005179D0FunctorWrapper, "??_GGen_dtor_00517a70@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00517A20FunctorWrapper, "??_GGen_dtor_00517ab0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E3E0FunctorWrapper, "??_GGen_dtor_0051e570@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E430FunctorWrapper, "??_GGen_dtor_0051e5b0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E480FunctorWrapper, "??_GGen_dtor_0051e5f0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E4D0FunctorWrapper, "??_GGen_dtor_0051e630@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0051E520FunctorWrapper, "??_GGen_dtor_0051e670@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B6E0FunctorWrapper, "??_GGen_dtor_0052b7d0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B730FunctorWrapper, "??_GGen_dtor_0052b810@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0052B780FunctorWrapper, "??_GGen_dtor_0052b850@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00538B80FunctorWrapper, "??_GGen_dtor_00538c20@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00538BD0FunctorWrapper, "??_GGen_dtor_00538c60@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0055C5F0FunctorWrapper, "??_GGen_dtor_0055c690@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0055C640FunctorWrapper, "??_GGen_dtor_0055c6d0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EDB0FunctorWrapper, "??_GGen_dtor_0055eea0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EE00FunctorWrapper, "??_GGen_dtor_0055eee0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0055EE50FunctorWrapper, "??_GGen_dtor_0055ef20@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00569C30FunctorWrapper, "??_GGen_dtor_00569cd0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00569C80FunctorWrapper, "??_GGen_dtor_00569d10@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0056C9A0FunctorWrapper, "??_GGen_dtor_0056cae0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0056C9F0FunctorWrapper, "??_GGen_dtor_0056cb20@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0056CA40FunctorWrapper, "??_GGen_dtor_0056cb60@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0056CA90FunctorWrapper, "??_GGen_dtor_0056cba0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00571730FunctorWrapper, "??_GGen_dtor_00571820@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00571780FunctorWrapper, "??_GGen_dtor_00571860@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva005717D0FunctorWrapper, "??_GGen_dtor_005718a0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A020FunctorWrapper, "??_GGen_dtor_0057a110@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A070FunctorWrapper, "??_GGen_dtor_0057a150@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0057A0C0FunctorWrapper, "??_GGen_dtor_0057a190@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0058D220FunctorWrapper, "??_GGen_dtor_0058d5c0@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva0058D270FunctorWrapper, "??_GGen_dtor_0058d600@@UAEPAXI@Z" )
+BFME_FUNCTOR_WRAPPER_CTOR( Rva00599630FunctorWrapper, "??_GGen_dtor_00599680@@UAEPAXI@Z" )
 
 #define BFME_FUNCTOR_HOLDER_FROM_REFERENCE( NAME, WRAPPER )                       \
 	class NAME                                                                \

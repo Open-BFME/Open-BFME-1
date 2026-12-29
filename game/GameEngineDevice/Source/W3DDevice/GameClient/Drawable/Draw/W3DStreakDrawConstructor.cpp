@@ -73,18 +73,19 @@ extern "C" void __identifier("?setHidden@DrawModule@@UAEX_N@Z")() throw(...);
 class Thing;
 class ModuleData;
 
+extern "C" void __identifier("?m@Gen_001139d0@@QAEXXZ")() throw(...);
 class DrawModule
 {
 public:
 	DrawModule( Thing *, const ModuleData * );
 	virtual ~DrawModule();
-	virtual void drawModuleAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( drawModuleAnchor, DrawModule, "?m@Gen_001139d0@@QAEXXZ" )
 
 protected:
 	const ModuleData * volatile m_moduleData;
 	void *m_drawable;
 public:
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot02, DrawModule, "?name@Rva0074FF70Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( tableSlot03, DrawModule, "?invoke@Rva001139A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
 	virtual void tableSlot04() = 0;

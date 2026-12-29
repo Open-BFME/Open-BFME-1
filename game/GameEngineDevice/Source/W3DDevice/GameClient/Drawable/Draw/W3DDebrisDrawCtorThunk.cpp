@@ -39,9 +39,12 @@ extern "C" W3DDebrisDrawInterfaceTable __identifier("??_7W3DDebrisDraw@@6BDebris
 #define W3DDebrisDraw_DebrisDrawInterface_vftable __identifier("??_7W3DDebrisDraw@@6BDebrisDrawInterface@@@")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DrawModule.h
+extern "C" void __identifier("??_GW3DDebrisDraw@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?setModelName@W3DDebrisDraw@@UAEXVAsciiString@@HW4ShadowType@@@Z")() throw(...);
 class DrawModule
 {
 public:
+	BFME_TABLE_BASE
 	virtual void drawModuleAnchor();
 	DrawModule(Thing *, const ModuleData *);
 
@@ -56,7 +59,7 @@ protected:
 class DebrisDrawInterface
 {
 public:
-	virtual void debrisDrawInterfaceAnchor();
+	virtual void debrisDrawInterfaceAnchor() = 0;
 	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;
 };
@@ -65,6 +68,8 @@ class __declspec(novtable) W3DDebrisDraw : public DrawModule, public DebrisDrawI
 {
 public:
 	W3DDebrisDraw(Thing *thing, const ModuleData *moduleData);
+	BFME_TABLE_SLOT( drawModuleAnchor, DrawModule, "??_GW3DDebrisDraw@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( debrisDrawInterfaceAnchor, DebrisDrawInterface, "?setModelName@W3DDebrisDraw@@UAEXVAsciiString@@HW4ShadowType@@@Z" )
 
 private:
 	void *volatile m_modelName;					///< retail this+0x10

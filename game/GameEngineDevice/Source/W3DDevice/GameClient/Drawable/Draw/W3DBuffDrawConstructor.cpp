@@ -73,6 +73,7 @@ class Thing;
 class ModuleData;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DrawModule.h
+extern "C" void __identifier("??_GW3DBuffDraw@@MAEPAXI@Z")() throw(...);
 class DrawModule
 {
 public:
@@ -147,6 +148,7 @@ public:
 class W3DBuffDraw : public DrawModule
 {
 public:
+	BFME_TABLE_SLOT( drawModuleAnchor, DrawModule, "??_GW3DBuffDraw@@MAEPAXI@Z" )
 	W3DBuffDraw( Thing *thing, const ModuleData *moduleData );
 
 private:

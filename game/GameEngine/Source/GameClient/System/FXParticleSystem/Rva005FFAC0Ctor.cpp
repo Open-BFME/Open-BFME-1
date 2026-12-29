@@ -4,6 +4,8 @@
 extern "C" void __identifier("??_GRva005EAB40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host005FF710@@QAEXXZ")() throw(...);
 
+extern "C" void __identifier("??_GGen_dtor_005e9a70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005eab10@@UAEPAXI@Z")() throw(...);
 class V3HostRva005E76E0
 {
 public:
@@ -31,12 +33,14 @@ public:
 class Rva005FFAC0ValuesVtableBase
 {
 public:
-	virtual void valuesSlot();
+	virtual void valuesSlot() = 0;
 };
 
 class Rva005FFAC0ValuesBase : public Rva005FFAC0ValuesVtableBase
 {
 public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( valuesSlot, Rva005FFAC0ValuesBase, "??_GGen_dtor_005e9a70@@UAEPAXI@Z" )
 	Rva005FFAC0ValuesBase()
 		: m_trailingValue( 1 )
 	{
@@ -61,6 +65,7 @@ public:
 	BFME_TABLE_BASE
 	Rva005FFAC0( void *owner, V3HostRva005E76E0 *source );
 	BFME_TABLE_SLOT( stateSlot, Rva005FFAC0, "?update@T4Host005FF710@@QAEXXZ" )
+	BFME_TABLE_SLOT( valuesSlot, Rva005FFAC0, "??_GGen_dtor_005eab10@@UAEPAXI@Z" )
 };
 
 Rva005FFAC0::Rva005FFAC0( void *owner, V3HostRva005E76E0 *source )

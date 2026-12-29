@@ -63,6 +63,16 @@
 // 4 bytes of arguments instead of four and why its copy has no pointer to
 // dereference.  Nothing else about them differs.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GLoadGameFadeWrapper@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0045ee60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0045eea0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0045eee0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0046fb70@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_004c56a0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d4c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d500@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0058d540@@UAEPAXI@Z")() throw(...);
 struct FunctorSlot
 {
 	void *m_slot;
@@ -73,30 +83,32 @@ class FunctorSlotWrapperHead
 public:
 	FunctorSlotWrapperHead() : m_refCount( 0 ) {}
 
+	BFME_TABLE_BASE
 	virtual void functorSlotWrapperAnchor();
 
 	unsigned int m_refCount;
 };
 
-#define BFME_FUNCTOR_SLOT_WRAPPER_CTOR( NAME )                                \
+#define BFME_FUNCTOR_SLOT_WRAPPER_CTOR( NAME, DTOR )                                \
 	class NAME : public FunctorSlotWrapperHead                                \
 	{                                                                         \
 	public:                                                                   \
 		NAME( const FunctorSlot &slot );                                      \
                                                                               \
+		BFME_TABLE_SLOT( functorSlotWrapperAnchor, FunctorSlotWrapperHead, DTOR ) \
 		FunctorSlot m_slot;                                                   \
 	};                                                                        \
 	NAME::NAME( const FunctorSlot &slot ) : m_slot( slot ) {}
 
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva003BE8F0FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045ED70FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045EDD0FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045EE10FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0046F150FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva004C5660FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D120FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D160FunctorSlotWrapper )
-BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D1A0FunctorSlotWrapper )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva003BE8F0FunctorSlotWrapper, "??_GLoadGameFadeWrapper@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045ED70FunctorSlotWrapper, "??_GGen_dtor_0045ee60@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045EDD0FunctorSlotWrapper, "??_GGen_dtor_0045eea0@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0045EE10FunctorSlotWrapper, "??_GGen_dtor_0045eee0@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0046F150FunctorSlotWrapper, "??_GGen_dtor_0046fb70@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva004C5660FunctorSlotWrapper, "??_GGen_dtor_004c56a0@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D120FunctorSlotWrapper, "??_GGen_dtor_0058d4c0@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D160FunctorSlotWrapper, "??_GGen_dtor_0058d500@@UAEPAXI@Z" )
+BFME_FUNCTOR_SLOT_WRAPPER_CTOR( Rva0058D1A0FunctorSlotWrapper, "??_GGen_dtor_0058d540@@UAEPAXI@Z" )
 
 #define BFME_FUNCTOR_SLOT_HOLDER_FROM_REFERENCE( NAME, WRAPPER )                       \
 	class NAME                                                                \

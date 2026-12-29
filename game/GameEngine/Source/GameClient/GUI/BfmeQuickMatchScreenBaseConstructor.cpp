@@ -64,6 +64,7 @@ public:
 	BfmeQuickMatchList m_bfmeItems;
 };
 
+extern "C" void __identifier("?addWindow@WindowLayout@@UAEXPAVGameWindow@@@Z")() throw(...);
 class BfmeQuickMatchScreenBase
 {
 public:
@@ -76,7 +77,13 @@ public:
 	BFME_TABLE_SLOT( bfmeSlot3, BfmeQuickMatchScreenBase, "?runShutdown@WindowLayout@@UAEXPAX@Z" )
 	BFME_TABLE_SLOT( bfmeSlot4, BfmeQuickMatchScreenBase, "?hide@WindowLayout@@UAEXH@Z" )
 	BFME_TABLE_SLOT( bfmeSlot5, BfmeQuickMatchScreenBase, "?bringForward@WindowLayout@@QAEXXZ" )
-	virtual void bfmeAdd(void *payload);
+	virtual void bfmeAdd(void *payload)
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); void (Body::*member)(void *); } call;
+		call.symbol = &__identifier("?addWindow@WindowLayout@@UAEXPAVGameWindow@@@Z");
+		(reinterpret_cast<Body *>(this)->*call.member)(payload);
+	}
 
 private:
 	void bfmeAttach(void *screen);				// ILT 0x0000C0A4

@@ -254,13 +254,15 @@ private:
 	char m_body[12];
 };
 
+extern "C" void __identifier("??_GGiantBirdNestedBase@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGiantBirdNested@@UAEPAXI@Z")() throw(...);
 class Rva00740AE0Base
 {
 public:
-	virtual void dummy();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "??_GGiantBirdNestedBase@@UAEPAXI@Z" )
 	~Rva00740AE0Base() {}
 	char m_body[0x28];
-	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;
 	virtual void tableSlot02() = 0;
 };
@@ -269,6 +271,7 @@ class Rva007461B0Path : public Rva00740AE0Base
 {
 public:
 	~Rva007461B0Path() {}
+	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "??_GGiantBirdNested@@UAEPAXI@Z" )
 private:
 	GiantBirdNestedTail m_records;
 	char m_tail[0x64 - 0x2c - 12];

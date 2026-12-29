@@ -180,6 +180,7 @@ class Thing;
 class ModuleData;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DrawModule.h
+extern "C" void __identifier("??_GW3DSupplyDraw@@MAEPAXI@Z")() throw(...);
 class DrawModule
 {
 public:
@@ -312,6 +313,7 @@ private:
 class W3DSupplyDraw : public W3DScriptedModelDraw
 {
 public:
+	BFME_TABLE_SLOT( drawModuleAnchor, DrawModule, "??_GW3DSupplyDraw@@MAEPAXI@Z" )
 	W3DSupplyDraw( Thing *thing, const ModuleData *moduleData );
 
 private:

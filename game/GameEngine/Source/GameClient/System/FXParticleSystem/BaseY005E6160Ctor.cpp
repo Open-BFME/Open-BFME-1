@@ -12,6 +12,7 @@ extern float GetGameClientRandomValueReal( float low, float high,
 
 class OwnerY005E6160;
 
+extern "C" void __identifier("??_GGen_dtor_005e9c90@@UAEPAXI@Z")() throw(...);
 class BaseY005E6160Primary
 {
 public:
@@ -30,7 +31,7 @@ class BaseY005E6160Value
 {
 public:
 	BaseY005E6160Value() : m_sample( 0.0f ) {}
-	virtual void valueSlot();
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6160Value, "??_GGen_dtor_005e9c90@@UAEPAXI@Z" )
 	virtual ~BaseY005E6160Value();
 
 protected:
@@ -49,6 +50,7 @@ class BaseY005E6160
 public:
 	BaseY005E6160( OwnerY005E6160 *owner );
 	virtual void baseSlot() = 0;
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6160Primary, "??_GGen_dtor_005e8040@@UAEPAXI@Z" )
 };
 
 BaseY005E6160::BaseY005E6160( OwnerY005E6160 * )

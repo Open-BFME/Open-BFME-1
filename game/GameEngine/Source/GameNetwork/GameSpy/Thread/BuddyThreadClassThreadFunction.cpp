@@ -89,7 +89,14 @@ public:
 };
 extern GameSpyBuddyMessageQueueInterface *TheGameSpyBuddyMessageQueue;
 
-class Rva0063B080 { public: virtual void slot0(); };
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeOnEventGA@@YGXHPAXPBH@Z")() throw(...);
+class Rva0063B080
+{
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot0, Rva0063B080, "?bfmeOnEventGA@@YGXHPAXPBH@Z" )
+};
 class Gen_007e86c0 { public: void m(); };
 // Direct retail predicate at 0x007E88A0; receiver identity is opaque.
 // See identity_evidence/0x007e88a0-predicate-owner-correction.md.

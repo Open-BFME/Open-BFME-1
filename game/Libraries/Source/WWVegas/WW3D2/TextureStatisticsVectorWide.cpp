@@ -271,6 +271,26 @@ DynamicVectorClassWide<T>::DynamicVectorClassWide(unsigned size, T const *array)
 	ActiveCount = 0;
 }
 
+
+// The table address decides the target; the ledger names these shared bodies
+// after another element type.
+extern "C" void __identifier("?ID@?$VectorClass@USentenceDataStruct@Render2DSentenceClass@@@@UAEHPBUSentenceDataStruct@Render2DSentenceClass@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@VRenderDeviceDescClass@@@@UAEHABVRenderDeviceDescClass@@@Z")() throw(...);
+template<> inline int DynamicVectorClassWide<TextureStatisticsStructWide>::ID(TextureStatisticsStructWide const *object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(TextureStatisticsStructWide const *object); } call;
+	call.symbol = &__identifier("?ID@?$VectorClass@USentenceDataStruct@Render2DSentenceClass@@@@UAEHPBUSentenceDataStruct@Render2DSentenceClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+template<> inline int DynamicVectorClassWide<TextureStatisticsStructWide>::ID(TextureStatisticsStructWide const &object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(TextureStatisticsStructWide const &object); } call;
+	call.symbol = &__identifier("?ID@?$DynamicVectorClass@VRenderDeviceDescClass@@@@UAEHABVRenderDeviceDescClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+
 template DynamicVectorClassWide<TextureStatisticsStructWide>::DynamicVectorClassWide(
 	unsigned, TextureStatisticsStructWide const *);
 template VectorClassWide<TextureStatisticsStructWide>::VectorClassWide(

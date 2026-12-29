@@ -36,10 +36,13 @@ private:
 	unsigned char m_body[8];
 };
 
+extern "C" void __identifier("??_GGiantBirdNestedBase@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_00740c50@@UAEPAXI@Z")() throw(...);
 class Rva00740AE0Base
 {
 public:
-	virtual void dummy();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "??_GGiantBirdNestedBase@@UAEPAXI@Z" )
 	Rva00740AE0Base();
 	~Rva00740AE0Base() {}
 
@@ -52,7 +55,6 @@ public:
 	int m_20;
 	char m_24;
 	int m_28;
-	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;
 	virtual void tableSlot02() = 0;
 };
@@ -75,6 +77,7 @@ class Rva00740AE0 : public Rva00740AE0Base
 {
 public:
 	Rva00740AE0();
+	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "??_GGen_dtor_00740c50@@UAEPAXI@Z" )
 
 private:
 	Rva00740BC0Elem m_arr255[255];

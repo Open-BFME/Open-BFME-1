@@ -110,11 +110,14 @@ public:
   _bfme_AptGameWindow(void *);
   virtual ~_bfme_AptGameWindow();
 };
+#include "../../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Get_Name@SphereRenderObjClass@@UBEPBDXZ")() throw(...);
 class Gen00529110Owner {
 public:
   Gen00529110Owner() {}
   virtual ~Gen00529110Owner();
-  virtual void slot00();
+  BFME_TABLE_BASE
+  virtual void slot00() = 0;
 };
 class SkirmishScreenState {
 public:
@@ -203,6 +206,7 @@ extern const char *g_skirmishLevelIconImages[4];
 class BfmeAptScreenSkirmish : public _bfme_AptGameWindow,
                               public Gen00529110Owner {
 public:
+  BFME_TABLE_SLOT( slot00, Gen00529110Owner, "?Get_Name@SphereRenderObjClass@@UBEPBDXZ" )
   BfmeAptScreenSkirmish(void *);
   virtual ~BfmeAptScreenSkirmish();
   SkirmishScreenState field25c;

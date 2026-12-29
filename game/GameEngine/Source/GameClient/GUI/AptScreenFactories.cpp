@@ -433,6 +433,8 @@ private:
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GGen_dtor_00505b00@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?rva0050AA30@BfmeQuickMatchScreen@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052b810@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0052b850@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_0050f5f0@@UAEPAXI@Z")() throw(...);
 class FunctorWrapperHead
 {
@@ -865,6 +867,7 @@ void * __stdcall createAptScreenQuitMenu( void *context )
 class Rva0052B730FunctorWrapper : public FunctorWrapperHead
 {
 public:
+	BFME_TABLE_SLOT( invoke, FunctorWrapperHead, "??_GGen_dtor_0052b810@@UAEPAXI@Z" )
 	Rva0052B730FunctorWrapper( const BfmeObjectivesFunctorBinding &binding )
 		: m_binding( binding ) {}
 
@@ -874,6 +877,7 @@ public:
 class Rva0052B780FunctorWrapper : public FunctorWrapperHead
 {
 public:
+	BFME_TABLE_SLOT( invoke, FunctorWrapperHead, "??_GGen_dtor_0052b850@@UAEPAXI@Z" )
 	Rva0052B780FunctorWrapper( const BfmeObjectivesFunctorBinding &binding )
 		: m_binding( binding ) {}
 
