@@ -49,10 +49,15 @@ public:
 	virtual void bfmeVB1991();
 	virtual void bfmeTick991();
 
-	void bfmeSet991(int a);
-
 	char m_bfmePad[0x1c];
 	int m_bfmeSlot;
+};
+
+class RenderInfoClass;
+class W3DSmudgeManager
+{
+public:
+	void render(RenderInfoClass &rinfo);
 };
 
 // Retail 0x012F9D88: use the existing data owner; retain the local pointee view.
@@ -64,7 +69,7 @@ void bfmeGo991B(int a)
 	if (!reinterpret_cast<BfmeB991 *>(TheSmudgeManager))
 		return;
 
-	reinterpret_cast<BfmeB991 *>(TheSmudgeManager)->bfmeSet991(a);
+	reinterpret_cast<W3DSmudgeManager *>(TheSmudgeManager)->render(*(RenderInfoClass *)a);
 	reinterpret_cast<BfmeB991 *>(TheSmudgeManager)->bfmeTick991();
 	reinterpret_cast<BfmeB991 *>(TheSmudgeManager)->m_bfmeSlot = g_bfmeVal991;
 }
@@ -80,11 +85,17 @@ public:
 	virtual void bfmeReset991(int a, int b);
 };
 
+extern "C" void __identifier("?readUntil@Rva007E32A0State@@QAE_NHH@Z")() throw(...);
 class BfmeC991
 {
 public:
 	char bfmeGo991C(int a, int b);
-	char bfmeSend991(int a, int b);
+	__forceinline char bfmeSend991(int a, int b)
+	{
+		union { void (*symbol)(); char (BfmeC991::*member)(int a, int b); } call;
+		call.symbol = &__identifier("?readUntil@Rva007E32A0State@@QAE_NHH@Z");
+		return (this->*call.member)(a, b);
+	}
 
 	char m_bfmePad[4];
 	BfmeDev991 *m_bfmeDev;

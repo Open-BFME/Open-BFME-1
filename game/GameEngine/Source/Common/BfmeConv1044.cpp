@@ -4,7 +4,7 @@ class BfmeB1044
 {
 public:
 	void bfmeGo1044B(void);
-	void bfmeTailA1044(void);
+	void bfmeTailA1044004B0850(void);
 	void bfmeTailB1044(void);
 
 	char m_bfmePad[0x18];
@@ -38,21 +38,33 @@ void BfmeB1044::bfmeGo1044B(void)
 	m_bfme40 = z;
 
 	if (v != 0)
-		bfmeTailA1044();
+		bfmeTailA1044004B0850();
 	else
 		bfmeTailB1044();
 }
 
+extern "C" void __identifier("?setOrientation@Thing@@QAEXM@Z")() throw(...);
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 class BfmeD1044
 {
 public:
-	void bfmeStep1044(int a);
+	__forceinline void bfmeStep1044(int a)
+	{
+		union { void (*symbol)(); void (BfmeD1044::*member)(int); } call;
+		call.symbol = &__identifier("?setOrientation@Thing@@QAEXM@Z");
+		(this->*call.member)(a);
+	}
 };
 
 class BfmeE1044
 {
 public:
-	void bfmeAdd1044(BfmeD1044 *p, int n);
+	__forceinline void bfmeAdd1044(BfmeD1044 *p, int n)
+	{
+		union { void (*symbol)(); void (BfmeE1044::*member)(BfmeD1044 *, int); } call;
+		call.symbol = &__identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
+		(this->*call.member)(p, n);
+	}
 };
 
 class BfmeC1044
@@ -75,14 +87,13 @@ void BfmeC1044::bfmeGo1044C(int a)
 	}
 }
 
-class BfmeSrc1044
+class DcPool
 {
 public:
-	void *bfmeGet1044(void);
+	void *acquire(void);
 };
 
-extern "C" BfmeSrc1044 __identifier("?TheDcPool@@3VDcPool@@A");
-#define g_bfmeSrc1044 __identifier("?TheDcPool@@3VDcPool@@A")
+extern DcPool TheDcPool;
 extern "C" __declspec(dllimport) void * __stdcall SelectObject(void *h, int k);
 
 class BfmeF1044
@@ -103,7 +114,7 @@ void *BfmeF1044::bfmeGo1044F(void)
 	m_bfmeN++;
 
 	if (m_bfmeH == 0) {
-		m_bfmeH = g_bfmeSrc1044.bfmeGet1044();
+		m_bfmeH = TheDcPool.acquire();
 		m_bfmeM = SelectObject(m_bfmeH, m_bfmeKey);
 	}
 

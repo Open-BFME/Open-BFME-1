@@ -20,79 +20,116 @@ public:
 };
 struct Rva008B73B0Slot { virtual void slot00(); };
 extern Rva00899FC0 *g_Va013383A4;
-extern char Va00CB6B20[];
+extern "C" void __identifier("?aptIntField30At008B6B20@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6B20 __identifier("?aptIntField30At008B6B20@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383A8;
-extern char Va00CB6B40[];
+extern "C" void __identifier("?aptWeekday30At008B6B40@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6B40 __identifier("?aptWeekday30At008B6B40@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383AC;
-extern char Va00CB6B60[];
+extern "C" void __identifier("?aptThirdLo@@YAPAVAptValue@@PAURva008B6B40Self@@H@Z")() throw(...);
+#define Va00CB6B60 __identifier("?aptThirdLo@@YAPAVAptValue@@PAURva008B6B40Self@@H@Z")
 extern Rva00899FC0 *g_Va013383B0;
-extern char Va00CB6B80[];
+extern "C" void __identifier("?aptIntField28At008B6B80@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6B80 __identifier("?aptIntField28At008B6B80@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383B4;
-extern char Va00CB6BA0[];
+extern "C" void __identifier("?aptIntField3CAt008B6BA0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6BA0 __identifier("?aptIntField3CAt008B6BA0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383B8;
-extern char Va00CB6BC0[];
+extern "C" void __identifier("?aptIntField24At008B6BC0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6BC0 __identifier("?aptIntField24At008B6BC0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383BC;
-extern char Va00CB6BE0[];
+extern "C" void __identifier("?aptIntField34At008B6BE0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6BE0 __identifier("?aptIntField34At008B6BE0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383C0;
-extern char Va00CB6C00[];
+extern "C" void __identifier("?aptIntField20At008B6C00@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6C00 __identifier("?aptIntField20At008B6C00@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383C4;
-extern char Va00CB6C20[];
+extern "C" void __identifier("?Rva008B6C20Create@@YAPAVAptInteger@@XZ")() throw(...);
+#define Va00CB6C20 __identifier("?Rva008B6C20Create@@YAPAVAptInteger@@XZ")
 extern Rva00899FC0 *g_Va013383C8;
-extern char Va00CB6C30[];
+extern "C" void __identifier("?aptScaledMagnitudeAt008B6C30@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6C30 __identifier("?aptScaledMagnitudeAt008B6C30@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383CC;
-extern char Va00CB6C50[];
+extern "C" void __identifier("?aptIntField50At008B6C50@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6C50 __identifier("?aptIntField50At008B6C50@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383D0;
-extern char Va00CB6C70[];
+extern "C" void __identifier("?aptWeekday50At008B6C70@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6C70 __identifier("?aptWeekday50At008B6C70@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383D4;
-extern char Va00CB6C90[];
+extern "C" void __identifier("?aptThirdHi@@YAPAVAptValue@@PAURva008B6C70Self@@H@Z")() throw(...);
+#define Va00CB6C90 __identifier("?aptThirdHi@@YAPAVAptValue@@PAURva008B6C70Self@@H@Z")
 extern Rva00899FC0 *g_Va013383D8;
-extern char Va00CB6CB0[];
+extern "C" void __identifier("?aptIntField48At008B6CB0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6CB0 __identifier("?aptIntField48At008B6CB0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383DC;
-extern char Va00CB6CD0[];
+extern "C" void __identifier("?aptIntField5CAt008B6CD0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6CD0 __identifier("?aptIntField5CAt008B6CD0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383E0;
-extern char Va00CB6CF0[];
+extern "C" void __identifier("?aptIntField44At008B6CF0@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6CF0 __identifier("?aptIntField44At008B6CF0@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383E4;
-extern char Va00CB6D10[];
+extern "C" void __identifier("?aptIntField54At008B6D10@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6D10 __identifier("?aptIntField54At008B6D10@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383E8;
-extern char Va00CB6D30[];
+extern "C" void __identifier("?aptIntField40At008B6D30@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6D30 __identifier("?aptIntField40At008B6D30@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383EC;
-extern char Va00CB6D50[];
+extern "C" void __identifier("?aptAdjustedIntField38At008B6D50@@YAPAVAptInteger@@PAXH@Z")() throw(...);
+#define Va00CB6D50 __identifier("?aptAdjustedIntField38At008B6D50@@YAPAVAptInteger@@PAXH@Z")
 extern Rva00899FC0 *g_Va013383F0;
-extern char Va00CB6D70[];
+extern "C" void __identifier("?aptSetField008B6D70@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6D70 __identifier("?aptSetField008B6D70@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va013383F4;
-extern char Va00CB6DC0[];
+extern "C" void __identifier("?bfmeBuild1243@@YAPAXPAVBfmeA1243@@H@Z")() throw(...);
+#define Va00CB6DC0 __identifier("?bfmeBuild1243@@YAPAXPAVBfmeA1243@@H@Z")
 extern Rva00899FC0 *g_Va013383F8;
-extern char Va00CB6E50[];
+extern "C" void __identifier("?aptSetField008B6E50@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6E50 __identifier("?aptSetField008B6E50@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va013383FC;
-extern char Va00CB6EA0[];
+extern "C" void __identifier("?aptSetField008B6EA0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6EA0 __identifier("?aptSetField008B6EA0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338400;
-extern char Va00CB6EF0[];
+extern "C" void __identifier("?aptSetField008B6EF0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6EF0 __identifier("?aptSetField008B6EF0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338404;
-extern char Va00CB6F40[];
+extern "C" void __identifier("?aptSetField008B6F40@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6F40 __identifier("?aptSetField008B6F40@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338408;
-extern char Va00CB6F90[];
+extern "C" void __identifier("?aptSetRectField008B6F90@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6F90 __identifier("?aptSetRectField008B6F90@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va0133840C;
-extern char Va00CB6FE0[];
+extern "C" void __identifier("?Rva008B6FE0Create@@YAPAVAptInteger@@XZ")() throw(...);
+#define Va00CB6FE0 __identifier("?Rva008B6FE0Create@@YAPAVAptInteger@@XZ")
 extern Rva00899FC0 *g_Va01338410;
-extern char Va00CB6FF0[];
+extern "C" void __identifier("?aptSetFieldNeg008B6FF0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB6FF0 __identifier("?aptSetFieldNeg008B6FF0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338414;
-extern char Va00CB7040[];
+extern "C" void __identifier("?rva008B7040Build@@YAPAXPAVRva008B7040Object@@H@Z")() throw(...);
+#define Va00CB7040 __identifier("?rva008B7040Build@@YAPAXPAVRva008B7040Object@@H@Z")
 extern Rva00899FC0 *g_Va01338418;
-extern char Va00CB70D0[];
+extern "C" void __identifier("?aptSetFieldNeg008B70D0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB70D0 __identifier("?aptSetFieldNeg008B70D0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va0133841C;
-extern char Va00CB7120[];
+extern "C" void __identifier("?aptSetFieldNeg008B7120@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB7120 __identifier("?aptSetFieldNeg008B7120@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338420;
-extern char Va00CB7170[];
+extern "C" void __identifier("?aptSetFieldNeg008B7170@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB7170 __identifier("?aptSetFieldNeg008B7170@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338424;
-extern char Va00CB71C0[];
+extern "C" void __identifier("?aptSetFieldNeg008B71C0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB71C0 __identifier("?aptSetFieldNeg008B71C0@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338428;
-extern char Va00CB7210[];
+extern "C" void __identifier("?aptSetFieldNeg008B7210@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB7210 __identifier("?aptSetFieldNeg008B7210@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va0133842C;
-extern char Va00CB7260[];
+extern "C" void __identifier("?aptSetField008B7260@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
+#define Va00CB7260 __identifier("?aptSetField008B7260@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338430;
-extern char Va00CB72B0[];
+extern "C" void __identifier("?formatStringValue008B72B0@@YAPAVRva008A9B00@@PAVRva008B6880@@@Z")() throw(...);
+#define Va00CB72B0 __identifier("?formatStringValue008B72B0@@YAPAVRva008A9B00@@PAVRva008B6880@@@Z")
 extern Rva00899FC0 *g_Va01338434;
-extern char Va00CB6B10[];
+extern "C" void __identifier("?Rva008B6B10Get@@YAPAVAptValue@@XZ")() throw(...);
+#define Va00CB6B10 __identifier("?Rva008B6B10Get@@YAPAVAptValue@@XZ")
 Rva00899FC0 *__stdcall rva008B73B0(void *owner, const Rva008B73B0String *key)
 {
     if (owner) {

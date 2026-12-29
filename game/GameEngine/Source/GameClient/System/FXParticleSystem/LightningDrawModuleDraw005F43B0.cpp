@@ -7,8 +7,8 @@
 // The dead int[4] allocator perturbation keeps the fourth pick (+32B) in place.
 // The seven-entry shader switch passes a 4-byte preset shader word by value
 // through a TU-local ShaderClass replica (recorded preset statics plus
-// g_Va012D6E30/48/60/24/28); the callee is the landed same-int setter at
-// 00918DA0, reached under the caller-side spelling pinned in symbols.csv.
+// g_Va012D6E30/48/24/28); the callee is the landed same-int setter
+// Rva00918DA0::set, called through a member pointer typed to take ShaderClass.
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System /Iinputs/reference/shims/sweep
 #include <stddef.h>
 #include "vector3.h"
@@ -24,9 +24,9 @@
 // Retail 005F43B0: LightningDrawModule primary vtable 01112FD0 slot +10,
 // installed by the verified ctor 005F4E90. The method spelling is unproven.
 // Layout below is offset-derived from this body and that constructor.
-// Renderer callees use their landed symbols except 00918DA0, whose landed
-// spelling takes int while this caller passes a 4-byte preset shader word by
-// value under the caller-side spelling pinned in symbols.csv.
+// Renderer callees use their landed symbols; 00918DA0 is landed taking int, so
+// this caller casts the member pointer to pass the 4-byte preset shader word by
+// value.
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 class Rva005C30A0Owner { public: float Rva005C30A0() const; float Rva005C3120() const; };
@@ -55,21 +55,23 @@ public:
     ShaderClass(const ShaderClass& v) : value(v.value) {}
     static ShaderClass _PresetAdditiveSpriteShader;
     static ShaderClass _PresetAlphaSpriteShader;
+    static ShaderClass _PresetMultiplicativeSpriteShader;
 };
-extern ShaderClass g_Va012D6E30,g_Va012D6E48,g_Va012D6E60,g_Va012D6E24,g_Va012D6E28;
+extern ShaderClass g_Va012D6E30,g_Va012D6E48,g_Va012D6E24,g_Va012D6E28;
 class StreakLineClass { public: void Set_Texture(TextureClass *texture); }; // 009182C0
 struct BfmeThingDUC { void bfmeGoDUC(); }; // 00918290
 class Rva00918DA0 { public: void set(int a); }; // 00918DA0
 class BfmeStreakUGB { public: void bfmeSetUGB(unsigned n,void *locs,void *widths,void *colors,int stamp); }; // 0091A480
 class BfmeThingCBA { public: void bfmeGoCBA(void *what); }; // 009182F0
 typedef void (BfmeThingCBA::*TileSetter005F43B0)(float);
+typedef void (Rva00918DA0::*ShaderSetter005F43B0)(ShaderClass);
+#define SHADER_SETTER reinterpret_cast<ShaderSetter005F43B0>(&Rva00918DA0::set)
 class StreakCalls005F43B0 {
 public:
     // ?texture@StreakCalls005F43B0@@QAEXABVBFMEWaterTrackTextureHandle@@@Z absent-from-retail
     void texture(const BFMEWaterTrackTextureHandle &h) { ((StreakLineClass*)this)->Set_Texture((TextureClass*)&h); }
     // ?reset@StreakCalls005F43B0@@QAEXXZ absent-from-retail
     void reset() { ((BfmeThingDUC*)this)->bfmeGoDUC(); }
-    void shader(ShaderClass w); // 00918DA0: landed same-int setter; 4-byte word passed by value
     // ?points@StreakCalls005F43B0@@QAEXIPAX000@Z absent-from-retail
     void points(unsigned n,void *locs,void *widths,void *colors,void *stamps) { ((BfmeStreakUGB*)this)->bfmeSetUGB(n,locs,widths,colors,(int)stamps); }
     // ?tile@StreakCalls005F43B0@@QAEXM@Z absent-from-retail
@@ -209,13 +211,13 @@ int LightningDraw005F43B0::draw(void *renderInfo,void *unused,int *count)
         ((StreakCalls005F43B0*)g_rva005F4340Resource)->texture(texture);
         ((StreakCalls005F43B0*)g_rva005F4340Resource)->reset();
         switch(system()->field08) {
-        case 1: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(ShaderClass::_PresetAdditiveSpriteShader); break;
-        case 2: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(g_Va012D6E30); break;
-        case 3: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(ShaderClass::_PresetAlphaSpriteShader); break;
-        case 4: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(g_Va012D6E48); break;
-        case 5: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(g_Va012D6E60); break;
-        case 6: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(g_Va012D6E24); break;
-        case 7: ((StreakCalls005F43B0*)g_rva005F4340Resource)->shader(g_Va012D6E28); break;
+        case 1: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(ShaderClass::_PresetAdditiveSpriteShader); break;
+        case 2: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(g_Va012D6E30); break;
+        case 3: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(ShaderClass::_PresetAlphaSpriteShader); break;
+        case 4: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(g_Va012D6E48); break;
+        case 5: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(ShaderClass::_PresetMultiplicativeSpriteShader); break;
+        case 6: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(g_Va012D6E24); break;
+        case 7: (((Rva00918DA0*)g_rva005F4340Resource)->*SHADER_SETTER)(g_Va012D6E28); break;
         }
         for(int j=0;j<field8b8;++j) {
             ((StreakCalls005F43B0*)g_rva005F4340Resource)->points(n,field48[j],g_floatBuffer->Get_Array(),g_vector4Buffer->Get_Array(),stamps);

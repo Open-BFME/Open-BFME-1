@@ -2,10 +2,19 @@
 
 class BfmeX1064;
 
+// "%d", defined in BfmeConv799.cpp.
+extern "C" const char bfmeFmtStrDZF[];
+
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeR1064
 {
 public:
-	void bfmeRun1064(BfmeX1064 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
+	__forceinline void bfmeRun1064(BfmeX1064 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h)
+	{
+		union { void (*symbol)(); void (BfmeR1064::*member)(BfmeX1064 *, char *, int, char *, char *, char *, char *, char *); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, b, c, d, e, f, g, h);
+	}
 };
 
 // Retail global 0x012F19E8; canonical definition in GameClient/GUI/WindowManager.cpp.
@@ -13,12 +22,18 @@ class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
 
 
+extern "C" void __identifier("?refreshLanGameRva00519CB0@BfmeAptScreenLanLobby@@QAE_NXZ")() throw(...);
 class AptLanLobby
 {
 public:
 	void OnGameCreate(void);
 	void bfmeSet1064B(char a);
-	char bfmeChk1064(void);
+	__forceinline bool bfmeChk1064()
+	{
+		union { void (*symbol)(); bool (AptLanLobby::*member)(); } call;
+		call.symbol = &__identifier("?refreshLanGameRva00519CB0@BfmeAptScreenLanLobby@@QAE_NXZ");
+		return (this->*call.member)();
+	}
 	char m_bfmePad[0x250];
 	BfmeX1064 *m_bfme250;
 	char m_bfmePad2[0x40];
@@ -54,9 +69,13 @@ extern "C" __declspec(dllimport) int __cdecl _snprintf(char *b, unsigned int n, 
 extern "C" BfmeX1064 *__identifier("?g_aptLivingWorldWindowIndex@@3PAXA");
 #define g_bfmeV1064 __identifier("?g_aptLivingWorldWindowIndex@@3PAXA")
 extern char *g_bfmeTbl1064[];
-extern char g_bfmeFmtD1064[];
+#define g_bfmeFmtD1064 ((char *)bfmeFmtStrDZF)
 
-BfmeX1064 *bfmeMk1064(BfmeX1064 *a, BfmeX1064 *b);
+int Rva0009B4B0(int a, int b);
+static __forceinline BfmeX1064 *bfmeMk1064(BfmeX1064 *a, BfmeX1064 *b)
+{
+	return (BfmeX1064 *)Rva0009B4B0((int)a, (int)b);
+}
 
 void bfmeGo1064C(int a, int b)
 {

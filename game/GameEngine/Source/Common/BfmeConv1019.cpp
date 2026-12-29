@@ -67,12 +67,12 @@ public:
 
 struct Rva007F00B0Allocator;
 extern Rva007F00B0Allocator *g_Rva0130A5B0;
-void bfmeInit1019(char *n);
+extern "C" int __cdecl printf(const char *format, ...);
 
 void bfmeGo1019C(int a)
 {
 	if (g_Rva0130A5B0 == 0)
-		bfmeInit1019("no FESL allocator defined\n");
+		printf("no FESL allocator defined\n");
 
 	((BfmeS1019 *)g_Rva0130A5B0)->bfmeDoC1019(a, 0);
 }
@@ -108,7 +108,7 @@ public:
 class LivingWorldCampaignManager;
 
 extern LivingWorldCampaignManager *TheLivingWorldCampaignManager;
-void bfmeFirst1019(void);
+extern "C" void __identifier("?doVictory@ScriptActions@@IAEXXZ")() throw(...);
 
 // Retail's ScriptEngine global at 0x012F076C, spelled canonically so this TU
 // links against game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp's
@@ -123,7 +123,8 @@ static inline BfmeU1019 *bfmeViewU1019(void)
 
 void bfmeGo1019F(void)
 {
-	bfmeFirst1019();
+	// Retail leaves the caller's ecx in place, so this is a call on the same object.
+	__identifier("?doVictory@ScriptActions@@IAEXXZ")();
 	((BfmeT1019 *)TheLivingWorldCampaignManager)->m_bfmeFlag = 1;
 	bfmeViewU1019()->bfmeTick1019();
 }

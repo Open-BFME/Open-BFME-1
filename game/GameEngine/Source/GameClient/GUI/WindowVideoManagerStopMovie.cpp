@@ -41,18 +41,6 @@ namespace BfmeStopMovie
 		virtual int useBuffer();			// slot 15, vtable+0x3c
 	};
 
-	class WinInstanceData
-	{
-	public:
-		void setVideoBuffer( int bufferHandle );		// ILT 0x0002E073
-	};
-
-	class GameWindow
-	{
-	public:
-		WinInstanceData *winGetInstanceData( void );		// ILT 0x00034991
-	};
-
 	// TU-local view of the real BFME WindowVideo layout -- only the fields
 	// setWindowState touches, cast in from the header's (ZH-shaped) WindowVideo*.
 	class WindowVideo
@@ -66,7 +54,7 @@ namespace BfmeStopMovie
 				m_win->winGetInstanceData()->setVideoBuffer( 0 );
 
 			if ( ( m_state == WINDOW_VIDEO_STATE_PLAY || m_state == WINDOW_VIDEO_STATE_PAUSE ) && m_win )
-				m_win->winGetInstanceData()->setVideoBuffer( m_videoBuffer->useBuffer() );
+				m_win->winGetInstanceData()->setVideoBuffer( (::VideoBuffer *)m_videoBuffer->useBuffer() );
 		}
 
 	private:

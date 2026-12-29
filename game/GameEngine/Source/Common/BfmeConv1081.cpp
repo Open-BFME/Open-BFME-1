@@ -58,13 +58,16 @@ static inline BfmeP1081 *bfmeViewP1081(void)
 	return (BfmeP1081 *)TheScriptEngine;
 }
 
-class BfmeF1081;
+class AsciiString;
+class ExperienceLevel;
+class BfmeInfoBW;
+class BfmeAgentBW;
 
 class ExperienceLevelSystem
 {
 public:
-	BfmeF1081 *bfmeFind1081(int a);
-	void bfmeAdd1081(BfmeF1081 *a, BfmeE1081 *b, int c, int d);
+	ExperienceLevel *findLevel(const AsciiString &name);
+	void bfmeAwardBW(BfmeInfoBW *info, BfmeAgentBW *agent, void *c, char d);
 };
 
 // Retail 0x012f0888: use the existing data owner; retain the local pointee view.
@@ -73,14 +76,14 @@ extern class ExperienceLevelSystem *TheExperienceLevelSystem;
 void __stdcall bfmeGo1081A(int a, int b)
 {
 	BfmeE1081 *e = bfmeViewP1081()->bfmeSlot1081_26(a);
-	BfmeF1081 *f;
+	ExperienceLevel *f;
 
 	if (!e)
 		return;
-	f = TheExperienceLevelSystem->bfmeFind1081(b);
+	f = TheExperienceLevelSystem->findLevel(*(const AsciiString *)b);
 	if (!f)
 		return;
-	TheExperienceLevelSystem->bfmeAdd1081(f, e, 0, 1);
+	TheExperienceLevelSystem->bfmeAwardBW((BfmeInfoBW *)f, (BfmeAgentBW *)e, 0, 1);
 	e->m_experienceTracker->m_bfme24 = 0;
 }
 

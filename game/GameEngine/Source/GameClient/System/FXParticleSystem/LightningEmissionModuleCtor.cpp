@@ -21,15 +21,24 @@ extern "C" void __identifier("?getVelocity@LightningEmissionModule@FXParticleSys
 extern "C" void __identifier("?handle@Rva005EE030@@WBM@AEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3280@@WBM@AEXXZ")() throw(...);
 
-class T1A1_005DD290
+// The 0x005DD290 constructor under its matched name. T1A1_005DD290 only forwards
+// to it and keeps the name the primary vftable is recorded under.
+class BfmeListCU;
+class BfmeHolderCU
 {
 public:
-	T1A1_005DD290( void *system, void *module_template );
+	BfmeHolderCU( BfmeListCU **list, void *b );
 	BFME_TABLE_BASE
 	virtual void module0() = 0;
 
 private:
 	unsigned int m_storage[ 4 ];
+};
+
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *b ) : BfmeHolderCU( list, b ) {}
 };
 
 namespace FXParticleSystem
@@ -73,7 +82,7 @@ public:
 	virtual void category0() = 0;
 	virtual void snapshot0() = 0;
 	DefaultParticleModule( void *system, void *module_template )
-		: T1A1_005DD290( system, module_template )
+		: T1A1_005DD290( (BfmeListCU **)system, module_template )
 	{
 	}
 };

@@ -2,11 +2,17 @@
 
 extern "C" void *bfmeVft1029A[];
 
+extern "C" void __identifier("??0Rva00899F00Base@@QAE@IH@Z")() throw(...);
 class BfmeA1029
 {
 public:
 	BfmeA1029 *bfmeGo1029A(int a);
-	void bfmeBase1029(int n, int m);
+	__forceinline void constructBase00899F00(int n, int m)
+	{
+		union { void (*symbol)(); void (BfmeA1029::*member)(int n, int m); } call;
+		call.symbol = &__identifier("??0Rva00899F00Base@@QAE@IH@Z");
+		(this->*call.member)(n, m);
+	}
 
 	void *m_bfmeVfptr;
 	char m_bfmePad[0x1c];
@@ -15,16 +21,22 @@ public:
 
 BfmeA1029 *BfmeA1029::bfmeGo1029A(int a)
 {
-	bfmeBase1029(9, 8);
+	constructBase00899F00(9, 8);
 	m_bfmeVal = a;
 	m_bfmeVfptr = bfmeVft1029A;
 	return this;
 }
 
+extern "C" void __identifier("??0Rva007F01B0@@QAE@XZ")() throw(...);
 class BfmeSub1029
 {
 public:
-	void bfmeInit1029(void);
+	__forceinline void construct007F01B0(void)
+	{
+		union { void (*symbol)(); void (BfmeSub1029::*member)(void); } call;
+		call.symbol = &__identifier("??0Rva007F01B0@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 class BfmeB1029
@@ -43,13 +55,13 @@ public:
 BfmeB1029 *BfmeB1029::bfmeGo1029B(void)
 {
 	m_bfmeFlag = 0;
-	m_bfmeSub.bfmeInit1029();
+	m_bfmeSub.construct007F01B0();
 	m_bfmeX = 0;
 	m_bfmeY = 0;
 	return this;
 }
 
-int bfmeCount1029(int a, int b, char *f, int n);
+int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 class BfmeC1029
 {
@@ -63,10 +75,10 @@ public:
 
 int BfmeC1029::bfmeGo1029C(void)
 {
-	return bfmeCount1029(0, m_bfmeA, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\LargeGroupAudioUpdate.cpp", 0x54) + m_bfmeB + 1;
+	return GetGameLogicRandomValue(0, m_bfmeA, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Update\\LargeGroupAudioUpdate.cpp", 0x54) + m_bfmeB + 1;
 }
 
-void bfmeNote1029(int i, char v);
+void bfmeGo1071A(int a, char b);
 
 class BfmeD1029
 {
@@ -79,7 +91,7 @@ public:
 
 void BfmeD1029::bfmeGo1029D(int i, char v)
 {
-	bfmeNote1029(i, v);
+	bfmeGo1071A(i, v);
 	m_bfmeBuf[i] = v;
 }
 

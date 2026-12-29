@@ -50,7 +50,11 @@
 #include "Common/Upgrade.h"
 #include "Common/PlayerTemplate.h"
 
+// BFME returns whether a response was played (body 0x005AA450); the ZH header says void.
+#define pickAndPlayUnitVoiceResponse pickAndPlayUnitVoiceResponse_ZHView
 #include "GameClient/CommandXlat.h"
+#undef pickAndPlayUnitVoiceResponse
+extern Bool pickAndPlayUnitVoiceResponse( const DrawableList *list, GameMessage::Type msgType, PickAndPlayInfo *info = NULL );
 // Retail's CommandButton::getButtonImage is the lazy out-of-line body in
 // CommandButton_cacheButtonImage.cpp; the ZH header's one-line inline would emit
 // a non-retail COMDAT. Keep only a declaration for the real member and rename the

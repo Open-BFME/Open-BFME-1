@@ -17,7 +17,25 @@
     template void _STL::_List_base<Z1Elem##TAG,                          \
         _STL::allocator<Z1Elem##TAG> >::clear();
 
-BFME_LIST_CLEAR(00129220, 0x1C)
+// The same for an element whose destructor body is matched under BODY::invoke.
+#define BFME_LIST_CLEAR_BODY(TAG, WIDTH, BODY)                           \
+    class BODY                                                           \
+    {                                                                    \
+    public:                                                              \
+        void invoke();                                                   \
+    };                                                                   \
+    struct Z1Elem##TAG                                                   \
+    {                                                                    \
+        char m_pad[WIDTH];                                               \
+    };                                                                   \
+    template <> inline void _STL::_Destroy(Z1Elem##TAG *element)         \
+    {                                                                    \
+        ((BODY *)element)->invoke();                                     \
+    }                                                                    \
+    template void _STL::_List_base<Z1Elem##TAG,                          \
+        _STL::allocator<Z1Elem##TAG> >::clear();
+
+BFME_LIST_CLEAR_BODY(00129220, 0x1C, Rva001266B0)
 BFME_LIST_CLEAR(0013BF00, 0x24)
 
 // The 0x0056D960 element is AvailableGameInfo: its 0x3C payload fills the
@@ -31,7 +49,7 @@ struct AvailableGameInfo
 };
 template void _STL::_List_base<AvailableGameInfo,
     _STL::allocator<AvailableGameInfo> >::clear();
-BFME_LIST_CLEAR(0076AE50, 0x14)
+BFME_LIST_CLEAR_BODY(0076AE50, 0x14, Rva00762EC0)
 
 // The destructor at 0x0056E160 calls the 0x0056D960 clear() above and then
 // hands the head node back to the node allocator at the 0x44 width that

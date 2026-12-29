@@ -5,16 +5,20 @@
 class GameLogic;
 extern GameLogic *TheGameLogic;
 
-class BfmeTargetF5F
+class Object;
+
+// ILT 0x000160D1 -> 0x001D6810
+class ObjectCreationList
 {
 public:
-	void call(void *obj);
+	void createInternal(const Object *primary, const Object *secondary, unsigned int lifetimeFrames) const;
 };
 
-class BfmeTargetF63
+// ILT 0x00002A59 -> 0x001D67C0
+class BfmeThingFB
 {
 public:
-	void call2(void *obj);
+	void bfmeTellFB(void *a, void *b, void *c, void *d);
 };
 
 class BfmeMgrF5F
@@ -22,8 +26,12 @@ class BfmeMgrF5F
 public:
 	unsigned char pad[0x3c];
 	unsigned int m_frame3C;
-	void* find(int id, void *b, int zero);
-	void* find2(int id, void *b1, void *b2, int zero);
+};
+
+class GameLogic
+{
+public:
+	Object *findObjectByID(int id);
 };
 
 static inline BfmeMgrF5F *bfmeMgrF5F(void)
@@ -40,32 +48,30 @@ struct BfmeArgF5F
 struct BfmeThingF5F
 {
 	unsigned char pad[0x58];
-	BfmeTargetF5F *m_sub58;
+	ObjectCreationList *m_sub58;
 	void doDispatch(BfmeArgF5F *a, void *b);
 };
 
 void BfmeThingF5F::doDispatch(BfmeArgF5F *a, void *b)
 {
-	BfmeTargetF5F *target = m_sub58;
+	ObjectCreationList *target = m_sub58;
 	if (target) {
-		void *obj = bfmeMgrF5F()->find(a->m_id, b, 0);
-		target->call(obj);
+		target->createInternal(TheGameLogic->findObjectByID(a->m_id), (const Object *)b, 0);
 	}
 }
 
 struct BfmeThingF63
 {
 	unsigned char pad[0x58];
-	BfmeTargetF63 *m_sub58;
+	BfmeThingFB *m_sub58;
 	void doDispatch2(BfmeArgF5F *a, void *b);
 };
 
 void BfmeThingF63::doDispatch2(BfmeArgF5F *a, void *b)
 {
-	BfmeTargetF63 *target = m_sub58;
+	BfmeThingFB *target = m_sub58;
 	if (target) {
-		void *obj = bfmeMgrF5F()->find2(a->m_id, b, b, 0);
-		target->call2(obj);
+		target->bfmeTellFB(TheGameLogic->findObjectByID(a->m_id), b, b, 0);
 	}
 }
 

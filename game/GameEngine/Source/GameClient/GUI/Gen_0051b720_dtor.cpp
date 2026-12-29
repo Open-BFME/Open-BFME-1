@@ -50,10 +50,16 @@ extern AudioManager *TheAudio;
 extern Shell *TheShell;
 extern const void *g_01105FCC[];
 
+extern "C" void __identifier("??1Rva00490470@@UAE@XZ")() throw(...);
 class Gen_0051b720Base
 {
 public:
-	~Gen_0051b720Base();
+	__forceinline ~Gen_0051b720Base()
+	{
+		union { void (*symbol)(); void (Gen_0051b720Base::*member)(); } call;
+		call.symbol = &__identifier("??1Rva00490470@@UAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 class Gen_0051b720 : public Gen_0051b720Base

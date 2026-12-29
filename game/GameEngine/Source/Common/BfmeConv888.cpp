@@ -33,9 +33,15 @@ const char *__stdcall bfmeGoEYC(int i)
 	return (i == -1) ? (const char *)bfmeStrAEYC : (const char *)bfmeStrBEYC;
 }
 
+extern "C" void __identifier("?ambientAudio00088480@MapObject@@QAEXXZ")() throw(...);
 struct BfmeNodeEYE
 {
-	void bfmeRunEYE();
+	__forceinline void bfmeRunEYE()
+	{
+		union { void (*symbol)(); void (BfmeNodeEYE::*member)(); } call;
+		call.symbol = &__identifier("?ambientAudio00088480@MapObject@@QAEXXZ");
+		(this->*call.member)();
+	}
 	unsigned char m_bfmeHead[4];
 	BfmeNodeEYE *m_bfmeNext;
 };
@@ -92,7 +98,8 @@ struct BfmeNodeEYG
 	void *m_bfmeVal;
 };
 
-void __cdecl bfmeFreeEYG(void *p, unsigned int n);
+extern "C" void __cdecl __identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")(void *p, unsigned int n) throw(...);
+#define bfmeFreeEYG __identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")
 
 struct BfmeThingEYG
 {

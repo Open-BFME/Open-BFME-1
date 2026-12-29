@@ -6,6 +6,8 @@
 // plain words either side.
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GBuildListInfo@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??1Snapshot@@UAE@XZ")() throw(...);
 extern "C" void __identifier("?DoXfer@BuildListInfo@@MAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?GetSnapshotName@BuildListInfo@@MAEPBDXZ")() throw(...);
 extern "C" void __identifier("?LoadPostProcess@BuildListInfo@@MAEXXZ")() throw(...);
@@ -34,19 +36,26 @@ struct BfmeBlockWW
 
 // Retail moves the unwind state to 0 before the first string is built, which
 // needs a destructible sub-object already in place: an empty base with a
-// declared destructor supplies it without changing the layout.
-class BfmeGuardWW
+// declared destructor supplies it without changing the layout.  Retail's state 0
+// cleanup (0x00C06E80) is Snapshot's destructor.
+class BfmeSnapshotGuardWW
 {
 public:
-	~BfmeGuardWW(void);
+	__forceinline ~BfmeSnapshotGuardWW(void)
+	{
+		union { void (*symbol)(); void (BfmeSnapshotGuardWW::*member)(); } call;
+		call.symbol = &__identifier("??1Snapshot@@UAE@XZ");
+		(this->*call.member)();
+	}
 };
 
-class Gen_00193D50 : public BfmeGuardWW
+class Gen_00193D50 : public BfmeSnapshotGuardWW
 {
 public:
 	Gen_00193D50(const Gen_00193D50 &other);
 
-	virtual ~Gen_00193D50(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot00, Gen_00193D50, "??_GBuildListInfo@@UAEPAXI@Z" )
 
 	BfmeStrWW m_bfme04;					// +0x04
 	BfmeStrWW m_bfme08;					// +0x08
@@ -76,7 +85,6 @@ public:
 	int m_bfme80;						// +0x80
 	int m_bfme84;						// +0x84
 	bool m_bfme88;						// +0x88
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot01, Gen_00193D50, "?LoadPostProcess@BuildListInfo@@MAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, Gen_00193D50, "?GetSnapshotName@BuildListInfo@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Gen_00193D50, "?DoXfer@BuildListInfo@@MAEXAAVXfer@@@Z" )

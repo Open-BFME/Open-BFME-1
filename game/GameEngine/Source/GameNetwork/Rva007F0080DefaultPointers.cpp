@@ -1,5 +1,12 @@
-extern unsigned char g_Va00BEFFE0;
-extern unsigned char g_Va00BEFFF0;
+// The defaults are the shared pooled operator new/delete bodies 0x007EFFE0 and
+// 0x007EFFF0, the same pair Rva007F00B0AllocatorInit.cpp installs.
+class DynamicAudioEventRTS
+{
+public:
+    enum DynamicAudioEventRTSMagicEnum { DYNAMIC_AUDIO_EVENT_RTS_GLUE_NOT_IMPLEMENTED = 0 };
+    void *operator new(unsigned int size, DynamicAudioEventRTSMagicEnum magic);
+    void operator delete(void *p, DynamicAudioEventRTSMagicEnum magic);
+};
 
 extern void *g_0112A5C4[];
 
@@ -17,6 +24,6 @@ private:
 Rva007F0080Owner::Rva007F0080Owner(void *first, void *second)
 {
     m_vtable = g_0112A5C4;
-    m_first = first ? first : reinterpret_cast<void *>(&g_Va00BEFFE0);
-    m_second = second ? second : reinterpret_cast<void *>(&g_Va00BEFFF0);
+    m_first = first ? first : (void *)&DynamicAudioEventRTS::operator new;
+    m_second = second ? second : (void *)&DynamicAudioEventRTS::operator delete;
 }

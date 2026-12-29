@@ -108,6 +108,7 @@ public:
 	FunctorWrapperHead *m_ptr;
 };
 
+extern "C" void __identifier("?invoke@Rva0046DD00@@QAEXXZ")() throw(...);
 class WindowManager
 {
 public:
@@ -118,7 +119,12 @@ public:
 	virtual void slot38(int);
 
 	void bindShownWithArg(const AsciiString &name, void *argument, Rva0050F920FunctorHolder callback);
-	void rva0046DD00(const AsciiString &name);
+	__forceinline void rva0046DD00(const AsciiString &name)
+	{
+		union { void (*symbol)(); void (WindowManager::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("?invoke@Rva0046DD00@@QAEXXZ");
+		(this->*call.member)(name);
+	}
 	void _bfme_removeNamedAptGadget(const AsciiString &name);
 	void bfme_hideBackground(bool hide);
 	void bfme_setAptText(const AsciiString &name, const UnicodeString &text);
@@ -199,13 +205,23 @@ public:
 	BfmeLinkedSingleton *m_bfmeNext;
 };
 
-class Gen_00490420 : public BfmeLinkedSingleton
+extern "C" void __identifier("??1Rva00490470@@UAE@XZ")() throw(...);
+
+// The destructor at 0x00490470 also unlinks the BfmeLinkedSingleton base, so
+// this view holds the link directly instead of deriving from that class.
+class __declspec(novtable) Gen_00490420
 {
 public:
 	Gen_00490420(void);
-	virtual ~Gen_00490420();
+	virtual __forceinline ~Gen_00490420()
+	{
+		union { void (*symbol)(); void (Gen_00490420::*member)(); } call;
+		call.symbol = &__identifier("??1Rva00490470@@UAE@XZ");
+		(this->*call.member)();
+	}
 
 protected:
+	BfmeLinkedSingleton *m_bfmeNext;
 	BfmeH1065 *m_bfme0008;
 	bool m_bfme000C;
 };

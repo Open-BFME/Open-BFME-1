@@ -40,14 +40,13 @@
 // 0x00605100 -> 0x006054C0.  Its argument is therefore spelled as a reference
 // to its own class, as the callee's is.
 //
-// THE OTHER TWO BASES ARE OUTSIDE THIS SLICE and are pinned by address.
-// 0x0061BF00 takes one dword; 0x00113DA0 takes two, and retail's own name for
-// it is ambiguous -- the ledger already carries that one address under two
-// ICF-folded names -- so it is spelled here by address and its parameters by
-// width only.  Spelling the arguments `unsigned int` / `void *` rather than a
-// declared pointer type is deliberate: their width is all the bytes fix.
+// THE OTHER TWO BASES ARE OUTSIDE THIS SLICE and are declared under their
+// matched ledger names: 0x0061BF00 is LivingWorldSound( const AsciiString & )
+// (INILivingWorldSound.cpp) and 0x00113DA0 is DrawableModule( Thing *,
+// const ModuleData * ) (DrawableModuleConstructor.cpp).
 //
-// IDENTITY IS NOT RECOVERED.  Every name is derived from an address, and each
+// THE IDENTITY OF THE DERIVED CLASSES IS NOT RECOVERED.  Their names are
+// derived from an address, and each
 // vftable dword is a DIR32 operand copied from retail: three distinct
 // addresses, so three distinct classes, and nothing more.
 
@@ -93,11 +92,12 @@ public:
 	void *m_field08;
 };
 
-// 0x0061BF00, pinned in targets/game/reverse/symbols.csv
-class U4Base0061BF00
+// 0x0061BF00, matched in INILivingWorldSound.cpp
+class AsciiString;
+class LivingWorldSound
 {
 public:
-	U4Base0061BF00( unsigned int a );
+	LivingWorldSound( const AsciiString &name );
 	BFME_TABLE_BASE
 	virtual void u0() = 0;
 	virtual void u1() = 0;
@@ -105,11 +105,13 @@ public:
 	virtual void u3() = 0;
 };
 
-// 0x00113DA0, pinned in targets/game/reverse/symbols.csv
-class U4Base00113DA0
+// 0x00113DA0, matched in DrawableModuleConstructor.cpp
+class Thing;
+class ModuleData;
+class DrawableModule
 {
 public:
-	U4Base00113DA0( void *a, const void *b );
+	DrawableModule( Thing *thing, const ModuleData *moduleData );
 	BFME_TABLE_BASE
 	virtual void t0() = 0;
 	virtual void t1() = 0;
@@ -142,36 +144,36 @@ U4Ctor006054C0::U4Ctor006054C0( const U4Ctor006054C0 &other )
 {
 }
 
-class U4Ctor0060D640 : public U4Base0061BF00
+class U4Ctor0060D640 : public LivingWorldSound
 {
 public:
-	BFME_TABLE_SLOT( u0, U4Base0061BF00, "??_GGen_dtor_0060f5e0@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( u1, U4Base0061BF00, "?bfmeGo938H@@YIXPAVBfmeThing938H@@@Z" )
-	BFME_TABLE_SLOT( u2, U4Base0061BF00, "?name@Rva0061BA30Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( u3, U4Base0061BF00, "?bfmeSaveBI@BfmeHostBI@@QAEXPAVBfmeAgentBI@@@Z" )
+	BFME_TABLE_SLOT( u0, LivingWorldSound, "??_GGen_dtor_0060f5e0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( u1, LivingWorldSound, "?bfmeGo938H@@YIXPAVBfmeThing938H@@@Z" )
+	BFME_TABLE_SLOT( u2, LivingWorldSound, "?name@Rva0061BA30Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( u3, LivingWorldSound, "?bfmeSaveBI@BfmeHostBI@@QAEXPAVBfmeAgentBI@@@Z" )
 	U4Ctor0060D640( unsigned int a );
 };
 
 U4Ctor0060D640::U4Ctor0060D640( unsigned int a )
-	: U4Base0061BF00( a )
+	: LivingWorldSound( *(const AsciiString *)a )
 {
 }
 
-class U4Ctor00602E80 : public U4Base00113DA0
+class U4Ctor00602E80 : public DrawableModule
 {
 public:
-	BFME_TABLE_SLOT( t0, U4Base00113DA0, "??_GGen_dtor_00602f30@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( t1, U4Base00113DA0, "?Rva00113990Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( t2, U4Base00113DA0, "?name@Rva00113E50Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( t3, U4Base00113DA0, "?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z" )
+	BFME_TABLE_SLOT( t0, DrawableModule, "??_GGen_dtor_00602f30@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( t1, DrawableModule, "?Rva00113990Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( t2, DrawableModule, "?name@Rva00113E50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( t3, DrawableModule, "?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z" )
 	virtual void t4() = 0;
-	BFME_TABLE_SLOT( t5, U4Base00113DA0, "?m@Gen_00113b40@@QAEXXZ" )
-	BFME_TABLE_SLOT( t6, U4Base00113DA0, "?Rva00113B50Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( t7, U4Base00113DA0, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( t5, DrawableModule, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( t6, DrawableModule, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( t7, DrawableModule, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
 	U4Ctor00602E80( void *a, const void *b );
 };
 
 U4Ctor00602E80::U4Ctor00602E80( void *a, const void *b )
-	: U4Base00113DA0( a, b )
+	: DrawableModule( (Thing *)a, (const ModuleData *)b )
 {
 }

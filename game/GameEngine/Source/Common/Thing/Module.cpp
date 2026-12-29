@@ -178,20 +178,8 @@ void ObjectModule::loadPostProcess( void )
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// ??0DrawableModule@@ present-unmatched
-DrawableModule::DrawableModule( Thing *thing, const ModuleData* moduleData ) : Module(moduleData)
-{ 
-	if (!moduleData)
-	{
-		DEBUG_CRASH(("module data may not be null\n"));
-		throw INI_INVALID_DATA;
-	}
-
-	DEBUG_ASSERTCRASH( thing, ("Thing passed to DrawableModule is NULL!\n") );
-	m_drawable = AsDrawable(thing);
-	DEBUG_ASSERTCRASH( m_drawable, ("Thing passed to DrawableModule is not a Drawable!\n") );
-
-}  // end ~DrawableModule
+// ??0DrawableModule@@QAE@PAVThing@@PBVModuleData@@@Z: retail body 0x00113DA0 lives in DrawableModuleConstructor.cpp;
+// the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

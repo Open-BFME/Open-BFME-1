@@ -2,10 +2,16 @@
 
 class BfmeX1068;
 
+extern "C" void __identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z")() throw(...);
 class BfmeR1068
 {
 public:
-	void bfmeRun1068(BfmeX1068 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h);
+	__forceinline void bfmeRun1068(BfmeX1068 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h)
+	{
+		union { void (*symbol)(); void (BfmeR1068::*member)(BfmeX1068 *a, char *b, int c, char *d, char *e, char *f, char *g, char *h); } call;
+		call.symbol = &__identifier("?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z");
+		(this->*call.member)(a, b, c, d, e, f, g, h);
+	}
 };
 
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as
@@ -22,7 +28,7 @@ extern WindowManager *g_rva012F19E8WindowManager;
 // TU only pushes its address as the run() interface argument, so the int is
 // cast at the use and the pushed bytes stay identical.
 extern int g_aptPalantirWindow;
-extern char g_bfmeFmtD1068[];
+#define g_bfmeFmtD1068 "%d"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(char *b, char *f, int a);
 

@@ -31,7 +31,8 @@ bool BfmeThingHC::bfmeGoHC(void *a, void *b, void *c)
 	return false;
 }
 
-extern char g_bfmeDefHD[];
+extern "C" char __identifier("?TheEmptyString@AsciiString@@2V1@A")[];
+#define g_bfmeDefHD __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class BfmeThingHD
 {
@@ -51,18 +52,18 @@ char *BfmeThingHD::bfmeGoHD(int k)
 	return g_bfmeDefHD;
 }
 
-void *bfmeMakeHE(void);
+extern "C" unsigned long __stdcall bfme_timeGetTime(void);
 
 class BfmeThingHE
 {
 public:
 	void bfmeGoHE(int i);
 	char m_bfmePad[0x128];
-	void *m_bfmeArr[8];
+	unsigned long m_bfmeArr[8];
 };
 
 void BfmeThingHE::bfmeGoHE(int i)
 {
 	if (i >= 0 && i < 8)
-		m_bfmeArr[i] = bfmeMakeHE();
+		m_bfmeArr[i] = bfme_timeGetTime();
 }

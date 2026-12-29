@@ -80,18 +80,18 @@ public:
 };
 
 struct Rva0025AEE0IterEntry { Object *object; UnsignedInt word04; };
-struct Rva0025AEE0IterData
+struct BfmeObjectIterator
 {
 	std::vector<Rva0025AEE0IterEntry> entries;
 	Rva0025AEE0IterEntry *current;
 	Int references;
 };
-struct Rva0025AEE0OwningIterator
+struct BfmeWideResult
 {
-	Rva0025AEE0IterData *value;
-	Rva0025AEE0OwningIterator();
-	Rva0025AEE0OwningIterator(const Rva0025AEE0OwningIterator &);
-	~Rva0025AEE0OwningIterator()
+	BfmeObjectIterator *value;
+	BfmeWideResult();
+	BfmeWideResult(const BfmeWideResult &);
+	~BfmeWideResult()
 	{
 		if (--value->references == 0)
 			delete value;
@@ -105,12 +105,14 @@ struct Rva0025AEE0OwningIterator
 	}
 };
 
-class PartitionManager
+extern "C" void __identifier("?triggerAbilityEffect@SpecialAbilityUpdate@@MAEXXZ")() throw(...);
+class BfmeWideForwardC
 {
 public:
-	Rva0025AEE0OwningIterator iterateAt0025AEE0(
-		const Coord3D *, Real, IterOrderType, PartitionFilter *, Bool);
+	// The matched 0x009F2960 row spells the pointer, range, order, filter and flag as ints.
+	BfmeWideResult bfmeForwardWideC(int position, int range, int order, int filter, int flag);
 };
+class PartitionManager;
 extern PartitionManager *ThePartitionManager;
 
 class BfmeControlBarOverridable
@@ -247,7 +249,12 @@ public:
 	virtual void rvaSlot12(); virtual void rvaSlot13();
 	virtual void rvaSlot14();
 	virtual void actionAt0025AEE0();
-	void prepareAt002A9850();
+	__forceinline void runTriggerAbilityEffect()
+	{
+		union { void (*symbol)(); void (DominateEnemySpecialPower::*member)(); } call;
+		call.symbol = &__identifier("?triggerAbilityEffect@SpecialAbilityUpdate@@MAEXXZ");
+		(this->*call.member)();
+	}
 
 	Rva0025AEE0Data *m_data;
 	Object *m_object;
@@ -271,16 +278,16 @@ static __forceinline ThingTemplate *Rva0025AEE0FinalTemplate(Object *object)
 
 void DominateEnemySpecialPower::actionAt0025AEE0()
 {
-	prepareAt002A9850();
+	runTriggerAbilityEffect();
 	Object *owner = m_object;
 	static NameKeyType temporarilyDefectKey =
 		TheNameKeyGenerator->nameToKey("TemporarilyDefectUpdate");
 	Rva0025AEE0Data *data = m_data;
 
-	Rva0025AEE0OwningIterator iterator =
-		ThePartitionManager->iterateAt0025AEE0(
-			&m_queryPosition, data->m_radius, ITER_FASTEST,
-			PartitionFilterRelationship(owner, 1, false)
+	BfmeWideResult iterator =
+		((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
+			(int)&m_queryPosition, *(int *)&data->m_radius, ITER_FASTEST,
+			(int)PartitionFilterRelationship(owner, 1, false)
 				.link(&Rva0025ED50RootFilter())
 				->link(&Rva0025ED50ObjectFilter(owner))
 				->link(&PartitionFilterRejectByObjectStatus(

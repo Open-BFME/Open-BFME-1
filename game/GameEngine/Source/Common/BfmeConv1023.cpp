@@ -30,10 +30,16 @@ public:
 class AudioManager;
 extern AudioManager *TheAudio;
 
+extern "C" void __identifier("?isCurrentlyPlaying@AudioEventRTS@@QBE_NXZ")() throw(...);
 class BfmeSub1023
 {
 public:
-	char bfmeAsk1023(void);
+	__forceinline bool bfmeAsk1023()
+	{
+		union { void (*symbol)(); bool (BfmeSub1023::*member)(); } call;
+		call.symbol = &__identifier("?isCurrentlyPlaying@AudioEventRTS@@QBE_NXZ");
+		return (this->*call.member)();
+	}
 };
 
 class TurretAI
@@ -72,11 +78,17 @@ public:
 // Retail 0x012f7714: use the existing data owner; retain the local pointee view.
 extern class NetworkInterface *TheNetwork;
 
+extern "C" void __identifier("?update@LoadScreen@@UAEXH@Z")() throw(...);
 class BfmeB1023
 {
 public:
 	void bfmeGo1023B(int a);
-	void bfmeApply1023(int a);
+	__forceinline void bfmeApply1023(int a)
+	{
+		union { void (*symbol)(); void (BfmeB1023::*member)(int); } call;
+		call.symbol = &__identifier("?update@LoadScreen@@UAEXH@Z");
+		(this->*call.member)(a);
+	}
 };
 
 void BfmeB1023::bfmeGo1023B(int a)
@@ -149,29 +161,42 @@ class GameWindow;
 extern GameWindow *windowMap;
 extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
 #define g_bfmeBuf1023 __identifier("?g_rva004CAF70_f@@3PADA")
-void bfmeEmit1023(void *a, char *b, void *c, int d);
+class GameInfo;
+void positionStartSpots(GameInfo *game, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow, bool d);
 
 void bfmeGo1023F(void)
 {
 	if (windowMap != 0)
-		bfmeEmit1023(TheLAN->bfmeName1023(), g_bfmeBuf1023, windowMap, 0);
+		positionStartSpots((GameInfo *)TheLAN->bfmeName1023(), (GameWindow **)g_bfmeBuf1023, windowMap, false);
 }
 
 class BfmeH1023;
 
+extern "C" void __identifier("?run@Rva003D0FE0@@QAEXPAVY1ForEachArg@@@Z")() throw(...);
 class BfmeJ1023
 {
 public:
-	void bfmeNote1023(BfmeH1023 *o);
+	__forceinline void bfmeNote1023(BfmeH1023 *o)
+	{
+		union { void (*symbol)(); void (BfmeJ1023::*member)(BfmeH1023 *); } call;
+		call.symbol = &__identifier("?run@Rva003D0FE0@@QAEXPAVY1ForEachArg@@@Z");
+		(this->*call.member)(o);
+	}
 };
 
 // Retail 0x012f1044: use the existing data owner; retain the local pointee view.
 extern class LargeGroupAudio *TheLargeGroupAudio;
 
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 class BfmeH1023
 {
 public:
-	void bfmeAdd1023(int a, int b);
+	__forceinline void bfmeAdd1023(int a, int b)
+	{
+		union { void (*symbol)(); void (BfmeH1023::*member)(int, int); } call;
+		call.symbol = &__identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z");
+		(this->*call.member)(a, b);
+	}
 
 	char m_bfmePad[8];
 	int m_bfmeVal;

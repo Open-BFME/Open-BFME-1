@@ -14,15 +14,17 @@ class XferException { public: XferException(int,const char*,...); XferException(
 struct TransferVersion0020C190 : Xfer::Version { TransferVersion0020C190(unsigned char a,unsigned char b) { data[0]=a;data[1]=b; } };
 class Serialize0020C190;
 class BfmeSeedTarget;
-class Gen_001F61B0 { friend class Serialize0020C190; void bfmeAccept(BfmeSeedTarget*); };
-class Gen_001ED0C0 { friend class Serialize0020C190; void bfmeAccept(BfmeSeedTarget*); };
+class FlagPairTarget;
+class Rva001EF3D0Caller { public: void invoke(FlagPairTarget*); };
+class Gen002B2080 { public: void handle(FlagPairTarget*); };
 class BfmeSubAccept_00029DAC { public: void bfmeAccept(BfmeSeedTarget*); };
-class BfmeFind975D { public: void* bfmeFind975D(int); };
+class ThingTemplate;
+class BfmeThingFactory { public: const ThingTemplate* findTemplate(const AsciiString&); };
 class ThingFactory;
 extern ThingFactory* TheThingFactory;
 #define Rva01336E50EmptyString AsciiString::TheEmptyString
 Xfer* xferListInt(Xfer*,_STL::list<int>*);
-void bfmeHandOver_0000FFE2(BfmeSeedTarget*,void*);
+BfmeSeedTarget* bfmeHandOver_0000FFE2(BfmeSeedTarget*,void*);
 struct Template0020C190 { char pad00[0x20]; AsciiString name20; };
 class Serialize0020C190 { public:
  char pad00[0x34]; Template0020C190* field34; int field38,field3C,field40;
@@ -41,10 +43,10 @@ struct XferErrorStorage { char *text; int tag; };
 	((XferException *)&xferErrorStorage)->XferException::XferException args; \
 	_CxxThrowException(&xferErrorStorage, &g_guardTargetTypeThrowInfo); } while (0)
 void Serialize0020C190::xfer(Xfer* xfer) {
- ((Gen_001F61B0*)this)->bfmeAccept((BfmeSeedTarget*)xfer);
+ ((Rva001EF3D0Caller*)this)->invoke((FlagPairTarget*)xfer);
  TransferVersion0020C190 version(1,3);
  *xfer==version;
- if(version.data[1]>=3) ((Gen_001ED0C0*)this)->bfmeAccept((BfmeSeedTarget*)xfer);
+ if(version.data[1]>=3) ((Gen002B2080*)this)->handle((FlagPairTarget*)xfer);
  if(!xfer->IsLightCRC()) {
  *xfer==flag4E;
  if(version.data[1]>=2) {
@@ -57,7 +59,7 @@ void Serialize0020C190::xfer(Xfer* xfer) {
  if(xfer->IsLoading()) {
   field34=0;
   if(!name.isEmpty()) {
-   field34=(Template0020C190*)((BfmeFind975D*)TheThingFactory)->bfmeFind975D((int)&name);
+   field34=(Template0020C190*)((BfmeThingFactory*)TheThingFactory)->findTemplate(name);
    if(!field34) THROW_XFER_EXCEPTION((5,0));
   }
  }

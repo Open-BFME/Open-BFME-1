@@ -29,10 +29,16 @@ public:
 class LANAPI;
 extern LANAPI *TheLAN;
 
+extern "C" void __identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ")() throw(...);
 class BfmeT1061
 {
 public:
-	void bfmeTail1061(void);
+	__forceinline void bfmeTail1061(void)
+	{
+		union { void (*symbol)(); void (BfmeT1061::*member)(void); } call;
+		call.symbol = &__identifier("?_bfme_terminateChildProcesses@GameEngine@@AAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class GameEngine;
@@ -55,22 +61,26 @@ void BfmeA1061::bfmeGo1061A(void)
 	(*reinterpret_cast<BfmeT1061 **>(&TheGameEngine))->bfmeTail1061();
 }
 
-class BfmeS1061
+class ObjectCreationList;
+class ObjectCreationListStore
 {
 public:
-	int bfmeAdd1061(char *s);
+	const ObjectCreationList *findObjectCreationList(const char *name) const;
 };
-
-class ObjectCreationListStore;
 extern ObjectCreationListStore *TheObjectCreationListStore;
 extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define g_bfmeLit1061 __identifier("?g_bfmeEmptyAscii@@3QBDB")
+
+class Rva002DF360
+{
+public:
+	void clear();
+};
 
 class BfmeB1061
 {
 public:
 	void bfmeGo1061B(void);
-	void bfmeInit1061(void);
 	char m_bfmePad[0x58];
 	int m_bfme58;
 	char *m_bfme5c;
@@ -78,13 +88,13 @@ public:
 
 void BfmeB1061::bfmeGo1061B(void)
 {
-	bfmeInit1061();
+	((Rva002DF360 *)this)->clear();
 	char *s;
 
 	if (m_bfme5c)
 		s = m_bfme5c + 8;
 	else
 		s = g_bfmeLit1061;
-	m_bfme58 = ((BfmeS1061 *)TheObjectCreationListStore)->bfmeAdd1061(s);
+	m_bfme58 = (int)TheObjectCreationListStore->findObjectCreationList(s);
 }
 

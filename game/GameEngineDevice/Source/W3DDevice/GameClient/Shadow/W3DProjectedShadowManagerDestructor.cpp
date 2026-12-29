@@ -44,10 +44,10 @@ public:
 	HashTableClass *m_missingTextureTable;
 };
 
-class W3DShadowContainerShim
+class W3DShadowTextureManager
 {
 public:
-	void release(void);
+	void invalidateCachedLightPositions(void);
 };
 
 class BfmeThing928F
@@ -94,8 +94,11 @@ public:
 	virtual void __stdcall release();
 };
 
-extern ShadowBuffer *g_Va01306E04;
-extern ShadowBuffer *g_Va01306E08;
+// Owned by W3DProjectedShadow.cpp; only the Release slot is used here.
+struct IDirect3DVertexBuffer8;
+struct IDirect3DIndexBuffer8;
+extern IDirect3DVertexBuffer8 *shadowDecalVertexBufferD3D;	// 0x01306E04
+extern IDirect3DIndexBuffer8 *shadowDecalIndexBufferD3D;	// 0x01306E08
 
 class ProjectedShadowManager
 {
@@ -140,13 +143,13 @@ W3DProjectedShadowManager::~W3DProjectedShadowManager()
 	((BfmeThing928F *)this)->bfmeOne928F();
 	((BfmeThing928F *)this)->bfmeTwo928F();
 
-	((W3DShadowContainerShim *)m_textureManager)->release();
-	if (g_Va01306E08)
-		g_Va01306E08->release();
-	if (g_Va01306E04)
-		g_Va01306E04->release();
-	g_Va01306E08 = 0;
-	g_Va01306E04 = 0;
+	((W3DShadowTextureManager *)m_textureManager)->invalidateCachedLightPositions();
+	if (shadowDecalIndexBufferD3D)
+		((ShadowBuffer *)shadowDecalIndexBufferD3D)->release();
+	if (shadowDecalVertexBufferD3D)
+		((ShadowBuffer *)shadowDecalVertexBufferD3D)->release();
+	shadowDecalIndexBufferD3D = 0;
+	shadowDecalVertexBufferD3D = 0;
 
 	if (m_renderTarget)
 	{

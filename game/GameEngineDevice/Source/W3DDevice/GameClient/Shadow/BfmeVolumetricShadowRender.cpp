@@ -40,12 +40,24 @@ public:
 extern GlobalData *TheWritableGlobalData;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h
+extern "C" void __identifier("?bfmeIntersectsVisibleBounds@W3DVolumetricShadow@@QBEHABUAABoxClass@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeIntersectsVisibleBounds@W3DVolumetricShadow@@QBE_NABUAABoxClass@@@Z")() throw(...);
 class W3DVolumetricShadow
 {
 public:
-	bool intersectsVisibleBounds(const AABoxClass &box) const;
+	__forceinline bool intersectsVisibleBounds(const AABoxClass &box) const
+	{
+		union { void (*symbol)(); bool (W3DVolumetricShadow::*member)(const AABoxClass &) const; } call;
+		call.symbol = &__identifier("?bfmeIntersectsVisibleBounds@W3DVolumetricShadow@@QBEHABUAABoxClass@@@Z");
+		return (this->*call.member)(box);
+	}
 	void updateShadowState();
-	bool bfmeIntersectsVisibleBounds(const AABoxClass &box) const;
+	__forceinline bool bfmeIntersectsVisibleBounds(const AABoxClass &box) const
+	{
+		union { void (*symbol)(); bool (W3DVolumetricShadow::*member)(const AABoxClass &) const; } call;
+		call.symbol = &__identifier("?bfmeIntersectsVisibleBounds@W3DVolumetricShadow@@QBE_NABUAABoxClass@@@Z");
+		return (this->*call.member)(box);
+	}
 
 	void *m_vtable;
 	unsigned char m_isEnabled;
@@ -72,10 +84,16 @@ extern "C" class DX8Caps *__identifier("?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A"
 extern Vector3 ShadowCameraPosition;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h
+extern "C" void __identifier("?setVolumetricShadowStencil@@YGXH@Z")() throw(...);
 class W3DVolumetricShadowManager
 {
 public:
-	void setShadowStencil(Bool frontFace);
+	__forceinline void setShadowStencil(Bool frontFace)
+	{
+		union { void (*symbol)(); void (W3DVolumetricShadowManager::*member)(Bool); } call;
+		call.symbol = &__identifier("?setVolumetricShadowStencil@@YGXH@Z");
+		(this->*call.member)(frontFace);
+	}
 	void renderShadows(void);
 
 private:
