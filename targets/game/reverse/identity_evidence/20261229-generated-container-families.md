@@ -330,3 +330,67 @@ Identity corrections (old name contradicted by the thunk table, new name confirm
 | `0x0044D7D0` | 51 | 0.074 | `?clear@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@_N@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@UUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@3@@_STL@@QAEXXZ` |
 | `0x0044DD90` | 51 | 0.111 | `?clear@?$map@VUnicodeString@@_NUUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@_STL@@@_STL@@QAEXXZ` |
 | `0x0044E4C0` | 54 | 0.029 | `??0?$map@VUnicodeString@@_NUUnicodeStringLessThan@@V?$allocator@U?$pair@$$CBVUnicodeString@@_N@_STL@@@_STL@@@_STL@@QAE@XZ` |
+
+## Vectors of eight element types
+
+Each group sits with its owner: `vector<TerrainClass>` with the terrain types (`0x000A7420`), `vector<GenericObjectCreationNugget::AnimSet>` with the object creation lists (`0x001D69D0`), `vector<SlowDeathBehaviorInterface *>` with SlowDeathBehavior (`0x00207E80`), the two `Upgrades` vectors with CashHackSpecialPower (`0x00258640`) and OCLSpecialPower (`0x00262C70`), and the `RenderObjClass *` list with the scene visibility check (`0x00711D20`). `vector<UpgradeTemplate *>`, `vector<WeaponTemplate *>` and `vector<AngleFXInfo>` follow the same pattern.
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x000A7420` | 46 | 0.099 | `?allocate@?$allocator@W4TerrainClass@@@_STL@@QAEPAW4TerrainClass@@IPBX@Z` |
+| `0x000A7460` | 47 | 0.089 | `?deallocate@?$allocator@W4TerrainClass@@@_STL@@QAEXPAW4TerrainClass@@I@Z` |
+| `0x000A7740` | 45 | 0.356 | `??1?$_Vector_base@W4TerrainClass@@V?$allocator@W4TerrainClass@@@_STL@@@_STL@@QAE@XZ` |
+| `0x000A7C30` | 45 | 0.112 | `??1?$vector@W4TerrainClass@@V?$allocator@W4TerrainClass@@@_STL@@@_STL@@QAE@XZ` |
+| `0x000A7C70` | 45 | 0.131 | `?_M_clear@?$vector@W4TerrainClass@@V?$allocator@W4TerrainClass@@@_STL@@@_STL@@IAEXXZ` |
+| `0x000A8040` | 50 | 0.029 | `?push_back@?$vector@W4TerrainClass@@V?$allocator@W4TerrainClass@@@_STL@@@_STL@@QAEXABW4TerrainClass@@@Z` |
+| `0x000BA330` | 46 | 0.099 | `?allocate@?$allocator@PAVUpgradeTemplate@@@_STL@@QAEPAPAVUpgradeTemplate@@IPBX@Z` |
+| `0x000BA4B0` | 47 | 0.051 | `?deallocate@?$allocator@PAVUpgradeTemplate@@@_STL@@QAEXPAPAVUpgradeTemplate@@I@Z` |
+| `0x000BB7D0` | 45 | 0.168 | `?_M_clear@?$vector@PAVUpgradeTemplate@@V?$allocator@PAVUpgradeTemplate@@@_STL@@@_STL@@IAEXXZ` |
+| `0x000BC840` | 50 | 0.063 | `?push_back@?$vector@PAVUpgradeTemplate@@V?$allocator@PAVUpgradeTemplate@@@_STL@@@_STL@@QAEXABQAVUpgradeTemplate@@@Z` |
+| `0x000E4600` | 47 | 0.127 | `?deallocate@?$allocator@PBVUpgradeTemplate@@@_STL@@QAEXPAPBVUpgradeTemplate@@I@Z` |
+| `0x000E4AA0` | 45 | 0.131 | `??1?$_Vector_base@PBVUpgradeTemplate@@V?$allocator@PBVUpgradeTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x000E5130` | 45 | 0.112 | `??1?$vector@PBVUpgradeTemplate@@V?$allocator@PBVUpgradeTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x001227C0` | 47 | 0.012 | `?deallocate@?$allocator@UAngleFXInfo@@@_STL@@QAEXPAUAngleFXInfo@@I@Z` |
+| `0x001421F0` | 50 | 0.006 | `?push_back@?$vector@PBVUpgradeTemplate@@V?$allocator@PBVUpgradeTemplate@@@_STL@@@_STL@@QAEXABQBVUpgradeTemplate@@@Z` |
+| `0x001D69D0` | 49 | 0.065 | `?allocate@?$allocator@UAnimSet@GenericObjectCreationNugget@@@_STL@@QAEPAUAnimSet@GenericObjectCreationNugget@@IPBX@Z` |
+| `0x001D6A10` | 50 | 0.068 | `?deallocate@?$allocator@UAnimSet@GenericObjectCreationNugget@@@_STL@@QAEXPAUAnimSet@GenericObjectCreationNugget@@I@Z` |
+| `0x001D6EE0` | 64 | 0.077 | `??1?$_Vector_base@UAnimSet@GenericObjectCreationNugget@@V?$allocator@UAnimSet@GenericObjectCreationNugget@@@_STL@@@_STL@@QAE@XZ` |
+| `0x001D7410` | 33 | 0.038 | `??$__destroy_aux@PAUAnimSet@GenericObjectCreationNugget@@@_STL@@YAXPAUAnimSet@GenericObjectCreationNugget@@0ABU__false_type@0@@Z` |
+| `0x001D76F0` | 33 | 0.113 | `??$__destroy@PAUAnimSet@GenericObjectCreationNugget@@U12@@_STL@@YAXPAUAnimSet@GenericObjectCreationNugget@@00@Z` |
+| `0x001D78E0` | 33 | 0.042 | `??$_Destroy@PAUAnimSet@GenericObjectCreationNugget@@@_STL@@YAXPAUAnimSet@GenericObjectCreationNugget@@0@Z` |
+| `0x001E2170` | 47 | 0.204 | `?deallocate@?$allocator@PAVWeaponTemplate@@@_STL@@QAEXPAPAVWeaponTemplate@@I@Z` |
+| `0x001E3AD0` | 45 | 0.318 | `??1?$_Vector_base@PAVWeaponTemplate@@V?$allocator@PAVWeaponTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x001E5120` | 45 | 0.206 | `??1?$vector@PAVWeaponTemplate@@V?$allocator@PAVWeaponTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x001E51B0` | 45 | 0.112 | `?_M_clear@?$vector@PAVWeaponTemplate@@V?$allocator@PAVWeaponTemplate@@@_STL@@@_STL@@IAEXXZ` |
+| `0x00200D40` | 46 | 0.110 | `?allocate@?$allocator@PBVWeaponTemplate@@@_STL@@QAEPAPBVWeaponTemplate@@IPBX@Z` |
+| `0x00200D80` | 47 | 0.051 | `?deallocate@?$allocator@PBVWeaponTemplate@@@_STL@@QAEXPAPBVWeaponTemplate@@I@Z` |
+| `0x002010B0` | 45 | 0.094 | `??1?$_Vector_base@PBVWeaponTemplate@@V?$allocator@PBVWeaponTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00201190` | 45 | 0.094 | `??1?$vector@PBVWeaponTemplate@@V?$allocator@PBVWeaponTemplate@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00201230` | 45 | 0.056 | `?_M_clear@?$vector@PBVWeaponTemplate@@V?$allocator@PBVWeaponTemplate@@@_STL@@@_STL@@IAEXXZ` |
+| `0x00201550` | 50 | 0.011 | `?push_back@?$vector@PBVWeaponTemplate@@V?$allocator@PBVWeaponTemplate@@@_STL@@@_STL@@QAEXABQBVWeaponTemplate@@@Z` |
+| `0x00207E80` | 46 | 0.088 | `?allocate@?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@QAEPAPAVSlowDeathBehaviorInterface@@IPBX@Z` |
+| `0x00207EC0` | 47 | 0.051 | `?deallocate@?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@QAEXPAPAVSlowDeathBehaviorInterface@@I@Z` |
+| `0x00208430` | 45 | 0.037 | `??1?$_Vector_base@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00208560` | 45 | 0.150 | `??1?$vector@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@QAE@XZ` |
+| `0x002085A0` | 45 | 0.112 | `?_M_clear@?$vector@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@IAEXXZ` |
+| `0x00209200` | 50 | 0.069 | `?push_back@?$vector@PAVSlowDeathBehaviorInterface@@V?$allocator@PAVSlowDeathBehaviorInterface@@@_STL@@@_STL@@QAEXABQAVSlowDeathBehaviorInterface@@@Z` |
+| `0x00258640` | 46 | 0.033 | `?allocate@?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@QAEPAUUpgrades@CashHackSpecialPowerModuleData@@IPBX@Z` |
+| `0x00258680` | 47 | 0.065 | `?deallocate@?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@QAEXPAUUpgrades@CashHackSpecialPowerModuleData@@I@Z` |
+| `0x00258A60` | 45 | 0.067 | `??1?$_Vector_base@UUpgrades@CashHackSpecialPowerModuleData@@V?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00258AE0` | 45 | 0.190 | `??1?$vector@UUpgrades@CashHackSpecialPowerModuleData@@V?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00258B70` | 45 | 0.078 | `?_M_clear@?$vector@UUpgrades@CashHackSpecialPowerModuleData@@V?$allocator@UUpgrades@CashHackSpecialPowerModuleData@@@_STL@@@_STL@@IAEXXZ` |
+| `0x00262C70` | 46 | 0.022 | `?allocate@?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@QAEPAUUpgrades@OCLSpecialPowerModuleData@@IPBX@Z` |
+| `0x00262CB0` | 47 | 0.076 | `?deallocate@?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@QAEXPAUUpgrades@OCLSpecialPowerModuleData@@I@Z` |
+| `0x00262E50` | 45 | 0.190 | `??1?$_Vector_base@UUpgrades@OCLSpecialPowerModuleData@@V?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00262ED0` | 45 | 0.112 | `??1?$vector@UUpgrades@OCLSpecialPowerModuleData@@V?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00262F60` | 45 | 0.178 | `?_M_clear@?$vector@UUpgrades@OCLSpecialPowerModuleData@@V?$allocator@UUpgrades@OCLSpecialPowerModuleData@@@_STL@@@_STL@@IAEXXZ` |
+| `0x002AF680` | 46 | 0.011 | `?allocate@?$allocator@UAngleFXInfo@@@_STL@@QAEPAUAngleFXInfo@@IPBX@Z` |
+| `0x002B0210` | 45 | 0.045 | `?_M_clear@?$vector@UAngleFXInfo@@V?$allocator@UAngleFXInfo@@@_STL@@@_STL@@IAEXXZ` |
+| `0x002B0940` | 58 | 0.005 | `?push_back@?$vector@UAngleFXInfo@@V?$allocator@UAngleFXInfo@@@_STL@@@_STL@@QAEXABUAngleFXInfo@@@Z` |
+| `0x00711D20` | 46 | 0.033 | `?allocate@?$allocator@PAVRenderObjClass@@@_STL@@QAEPAPAVRenderObjClass@@IPBX@Z` |
+| `0x00711D60` | 47 | 0.165 | `?deallocate@?$allocator@PAVRenderObjClass@@@_STL@@QAEXPAPAVRenderObjClass@@I@Z` |
+| `0x00711E70` | 47 | 0.053 | `?deallocate@?$allocator@U?$_Slist_node@PAVRenderObjClass@@@_STL@@@_STL@@QAEXPAU?$_Slist_node@PAVRenderObjClass@@@2@I@Z` |
+| `0x00712300` | 46 | 0.000 | `?_M_erase_after@?$_Slist_base@PAVRenderObjClass@@V?$allocator@PAVRenderObjClass@@@_STL@@@_STL@@IAEPAU_Slist_node_base@2@PAU32@0@Z` |
+| `0x00712700` | 44 | 0.001 | `??1?$_Slist_base@PAVRenderObjClass@@V?$allocator@PAVRenderObjClass@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00712E90` | 44 | 0.001 | `??1?$slist@PAVRenderObjClass@@V?$allocator@PAVRenderObjClass@@@_STL@@@_STL@@QAE@XZ` |
+| `0x00712F20` | 45 | 0.131 | `?_M_clear@?$vector@PAVRenderObjClass@@V?$allocator@PAVRenderObjClass@@@_STL@@@_STL@@IAEXXZ` |
