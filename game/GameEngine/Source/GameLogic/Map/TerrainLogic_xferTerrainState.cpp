@@ -185,6 +185,7 @@ struct Rva001AD370Triple
 	int z;
 };
 
+extern "C" void __identifier("?xfer@Rva001A78B0Record@@QAEXPAVXfer@@@Z")() throw(...);
 struct Gen_t_001ac070_p48cd
 {
 	Gen_t_001ac070_p48cd()
@@ -195,7 +196,12 @@ struct Gen_t_001ac070_p48cd
 		m_b = 0;
 		m_f = 0;
 	}
-	void Rva001A78B0(Xfer *xfer);	///< ILT 0x00033FFA -> body 0x001A78B0
+	__forceinline void Rva001A78B0( Xfer *xfer )
+	{
+		union { void (*symbol)(); void (Gen_t_001ac070_p48cd::*member)( Xfer * ); } call;
+		call.symbol = &__identifier("?xfer@Rva001A78B0Record@@QAEXPAVXfer@@@Z");
+		(this->*call.member)( xfer );
+	}	///< ILT 0x00033FFA -> body 0x001A78B0
 
 	Real m_a;
 	Real m_b;

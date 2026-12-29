@@ -53,8 +53,9 @@ extern GameWindow *windowMap;
 extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
 #define g_lanEndpointBuffer __identifier("?g_rva004CAF70_f@@3PADA")
 
-void publishLanEndpoint( LANGameInfo *game, char *buffer,
-	void *connection, int flags );
+extern "C" void __cdecl __identifier("?positionStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@PAV2@_N@Z")( LANGameInfo *game, char *buffer,
+	void *connection, int flags ) throw(...);
+#define publishLanEndpoint __identifier("?positionStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@PAV2@_N@Z")
 void resetLanGameState();
 void processInactiveLanMessages();
 

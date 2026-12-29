@@ -43,11 +43,17 @@ extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*,const char*);
 extern "C" unsigned __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 class Rva000B56F0Object {public:void *selectStorage();};
+extern "C" void __identifier("?xferNoName@DynamicAudioEventInfo@@QAEXPAVXfer@@@Z")() throw(...);
 class Rva0041D290AudioInfo {
 public:
  virtual ~Rva0041D290AudioInfo(); void addRef(){InterlockedIncrement(&refs);} long releaseRef(){long n=InterlockedDecrement(&refs);if(n<=0)delete this;return n;} long refs; char rest[0x9c];
  Rva0041D290AudioInfo(int); Rva0041D290AudioInfo(const Rva0041D290AudioInfo&,int);
- void rva000b5710(Xfer*); const AsciiString& rva000b56f0(){return *(AsciiString*)((Rva000B56F0Object*)this)->selectStorage();}
+ __forceinline void rva000b5710( Xfer*a1 )
+ {
+ 	union { void (*symbol)(); void (Rva0041D290AudioInfo::*member)( Xfer* ); } call;
+ 	call.symbol = &__identifier("?xferNoName@DynamicAudioEventInfo@@QAEXPAVXfer@@@Z");
+ 	(this->*call.member)( a1 );
+ } const AsciiString& rva000b56f0(){return *(AsciiString*)((Rva000B56F0Object*)this)->selectStorage();}
 };
 template<class T> class Rva0041D290Ref {
 public:
@@ -117,16 +123,28 @@ class BfmeCalc919G { public: int bfmeCalc919G(); };
 public: void rva00132200(const Matrix3D*);
 #include "../Common/Thing/thing.h"
 #undef THING_TU_MEMBERS
+extern "C" void __identifier("?updateHiddenStatus@Drawable@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
 class Rva0041D290FullDrawable {public:
  char pad_a8[0xa8];Rva0041D290Decal m_a8;char pad_ac[0xa4];Rva0041D290DrawModule **m_150;
  Rva0041D290DrawModule **getDrawModules()const{return m_150;}
  void setDecal(Rva0041D290Decal type){Rva0041D290Decal &v=m_a8;if(v==type)return;v=type;Rva0041D290DrawModule **dm=getDrawModules();if(*dm)(*dm)->v11(type);}
  void rva00411600(unsigned); RvaMatrix* rva0041cec0(){return (RvaMatrix*)((BfmeCalc919G*)this)->bfmeCalc919G();} void rva00132200(const RvaMatrix* m){((Thing*)this)->rva00132200(m);}
- void rva00417e20(Xfer*); DrawableIconInfo* rva00410f10(){return (DrawableIconInfo*)((Rva00410F10Owner*)this)->ensure();} void rva00411cd0();
+ void rva00417e20(Xfer*); DrawableIconInfo* rva00410f10(){return (DrawableIconInfo*)((Rva00410F10Owner*)this)->ensure();} __forceinline void rva00411cd0()
+ {
+ 	union { void (*symbol)(); void (Rva0041D290FullDrawable::*member)(); } call;
+ 	call.symbol = &__identifier("?updateHiddenStatus@Drawable@@IAEXXZ");
+ 	(this->*call.member)();
+ }
  void rva0041abe0(); void rva00417330(Rva0041D290Ref<Rva0041D290AudioInfo>);
  void rva0041ccd0(void*,bool,bool);
 };
-class Rva0041D290Condition {public:void rva001cb270(Xfer*);};
+class Rva0041D290Condition {public:__forceinline void rva001cb270( Xfer*a1 )
+{
+	union { void (*symbol)(); void (Rva0041D290Condition::*member)( Xfer* ); } call;
+	call.symbol = &__identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z");
+	(this->*call.member)( a1 );
+}};
 class Overridable {public:const Overridable *getFinalOverride()const;};
 class Rva0041D290Override {public:Rva0041D290Override *rva00087a80(){return (Rva0041D290Override*)((Overridable*)this)->getFinalOverride();}};
 static __declspec(noinline) Rva0041D290Ref<Rva0041D290AudioInfo> rva00415c20() { static Rva0041D290Ref<Rva0041D290AudioInfo> marker; if(!marker.p) marker=new Rva0041D290AudioInfo(0);return marker; }

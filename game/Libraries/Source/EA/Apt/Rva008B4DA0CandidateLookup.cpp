@@ -13,11 +13,17 @@ extern "C" int __cdecl _strcmpi(const char *a,const char *b);
 extern "C" void *bfmeVft1029A[];
 
 
+extern "C" void __identifier("??0Rva00899F00Base@@QAE@IH@Z")() throw(...);
 class BfmeA1029
 {
 public:
 	BfmeA1029 *bfmeGo1029A(int a);
-	void bfmeBase1029(int n, int m);
+	__forceinline void bfmeBase1029( int n, int m )
+	{
+		union { void (*symbol)(); void (BfmeA1029::*member)( int, int ); } call;
+		call.symbol = &__identifier("??0Rva00899F00Base@@QAE@IH@Z");
+		(this->*call.member)( n, m );
+	}
 
 	void	*m_bfmeVfptr;
 	char	m_bfmePad[0x1c];

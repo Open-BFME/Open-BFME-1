@@ -37,7 +37,7 @@ class Rva00711B00 { char data[0x108]; public: Rva00711B00(); };
 class RTS2DScene { char data[0x118]; public: RTS2DScene(); };
 class Open2Counted;
 class Rva00710FF0 { public: void store(Open2Counted *,int); };
-class Rva00712F60 { char data[0x8a0]; public: Rva00712F60(); };
+class RTS3DScene { char data[0x8a0]; public: RTS3DScene(); };
 extern Rva006F6330 *TheRva006F6330;
 extern "C" void __identifier("?Rva006E8DC0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva005D4500Noop@@YAXXZ")() throw(...);
@@ -171,7 +171,7 @@ void W3DDisplay::init(void)
     reinterpret_cast<Rva006ED5B0Scene *>(m_3DInterfaceScene)->Set_Ambient_Light(Vector3(1,1,1));
     m_2DScene = new RTS2DScene;
     reinterpret_cast<Rva006ED5B0Scene *>(m_2DScene)->Set_Ambient_Light(Vector3(1,1,1));
-    m_3DScene = reinterpret_cast<RTS3DScene *>(new Rva00712F60);
+    m_3DScene = reinterpret_cast<RTS3DScene *>(new RTS3DScene);
     int i;
     for (i=0; i<rvaF<int>(TheWritableGlobalData,0xa58); ++i) {
         rvaF<LightClass *>(this,0x144 + 4*i) = new LightClass(LightClass::DIRECTIONAL);

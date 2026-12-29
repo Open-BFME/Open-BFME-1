@@ -12,11 +12,17 @@ struct BfmeSubQB
 	int m_bfmeFirst;
 };
 
+extern "C" void __identifier("??1W3DModelDraw@@MAE@XZ")() throw(...);
 class BfmeThingQB
 {
 public:
 	void bfmeGoQB();
-	void bfmeTailQB();
+	__forceinline void bfmeTailQB()
+	{
+		union { void (*symbol)(); void (BfmeThingQB::*member)(); } call;
+		call.symbol = &__identifier("??1W3DModelDraw@@MAE@XZ");
+		(this->*call.member)();
+	}
 	char *m_bfmeVfA;
 	char m_bfmePad[8];
 	char *m_bfmeVfB;

@@ -27,11 +27,23 @@ struct StrideValue006F3FC0
     // ??BStrideValue006F3FC0@@QBEIXZ absent-from-retail
     operator unsigned() const { return value; }
 };
+extern "C" void __identifier("?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ")() throw(...);
+extern "C" void __identifier("?gatherNetworkStats@W3DDisplay@@IAEXXZ")() throw(...);
 class W3DDisplay {
 public:
  virtual void draw();
  char pad04[0x28]; DebugDisplayCallback006F3FC0 *callback2c; char pad30[0xe1]; unsigned char field111;
- void rva006F2CC0(); void rva006EE800(); bool rva006EB500(unsigned);
+ __forceinline void rva006F2CC0()
+ {
+ 	union { void (*symbol)(); void (W3DDisplay::*member)(); } call;
+ 	call.symbol = &__identifier("?gatherAnimationDebuggingInfo@W3DDisplay@@IAEXXZ");
+ 	(this->*call.member)();
+ } __forceinline void rva006EE800()
+ {
+ 	union { void (*symbol)(); void (W3DDisplay::*member)(); } call;
+ 	call.symbol = &__identifier("?gatherNetworkStats@W3DDisplay@@IAEXXZ");
+ 	(this->*call.member)();
+ } bool rva006EB500(unsigned);
 protected:
  // Retail 0x006F0300 through ILT 0x00022BEC; ilt_oracle confirms this protected decoration.
  void gatherDebugStats();

@@ -15,10 +15,10 @@ extern "C" void __identifier( "?m@Gen_005bd110@@QAEXH@Z" )() throw( ... );
 extern "C" void __identifier( "?reset@DebugDisplay@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?drawText@W3DDebugDisplay@@QAEXHHPAD@Z" )() throw( ... );
 
-class Rva006E6C10Base
+class DebugDisplay
 {
 public:
-	Rva006E6C10Base();
+	DebugDisplay();
 	virtual void handle() = 0;
 
 private:
@@ -39,7 +39,7 @@ public:
 	virtual void rva006E6C10BaseSlot12() = 0;
 };
 
-class Rva006E6C10 : public Rva006E6C10Base
+class Rva006E6C10 : public DebugDisplay
 {
 	int m_20;
 	int m_24;
@@ -49,19 +49,19 @@ class Rva006E6C10 : public Rva006E6C10Base
 public:
 	Rva006E6C10();
 public:
-	BFME_TABLE_SLOT( handle, Rva006E6C10Base, "??_GW3DDebugDisplay@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot01, Rva006E6C10Base, "?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot02, Rva006E6C10Base, "?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot03, Rva006E6C10Base, "?setCursorPos@DebugDisplay@@UAEXHH@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot04, Rva006E6C10Base, "?getCursorXPos@DebugDisplay@@UAEHXZ" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot05, Rva006E6C10Base, "?getCursorYPos@DebugDisplay@@UAEHXZ" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot06, Rva006E6C10Base, "?m@Gen_005bd0d0@@QAEHXZ" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot07, Rva006E6C10Base, "?get@Rva005BD0E0Field@@QBEIXZ" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot08, Rva006E6C10Base, "?m@Gen_005bd0f0@@QAEXH@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot09, Rva006E6C10Base, "?m@Gen_005bd100@@QAEXH@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot10, Rva006E6C10Base, "?m@Gen_005bd110@@QAEXH@Z" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot11, Rva006E6C10Base, "?reset@DebugDisplay@@UAEXXZ" )
-	BFME_TABLE_SLOT( rva006E6C10BaseSlot12, Rva006E6C10Base, "?drawText@W3DDebugDisplay@@QAEXHHPAD@Z" )
+	BFME_TABLE_SLOT( handle, DebugDisplay, "??_GW3DDebugDisplay@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot01, DebugDisplay, "?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot02, DebugDisplay, "?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot03, DebugDisplay, "?setCursorPos@DebugDisplay@@UAEXHH@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot04, DebugDisplay, "?getCursorXPos@DebugDisplay@@UAEHXZ" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot05, DebugDisplay, "?getCursorYPos@DebugDisplay@@UAEHXZ" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot06, DebugDisplay, "?m@Gen_005bd0d0@@QAEHXZ" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot07, DebugDisplay, "?get@Rva005BD0E0Field@@QBEIXZ" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot08, DebugDisplay, "?m@Gen_005bd0f0@@QAEXH@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot09, DebugDisplay, "?m@Gen_005bd100@@QAEXH@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot10, DebugDisplay, "?m@Gen_005bd110@@QAEXH@Z" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot11, DebugDisplay, "?reset@DebugDisplay@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva006E6C10BaseSlot12, DebugDisplay, "?drawText@W3DDebugDisplay@@QAEXHHPAD@Z" )
 };
 
 Rva006E6C10::Rva006E6C10()

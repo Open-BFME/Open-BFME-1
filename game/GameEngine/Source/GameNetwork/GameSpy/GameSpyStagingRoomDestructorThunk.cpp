@@ -30,10 +30,10 @@ class UnicodeString : public StringBase<unsigned short>
 {
 };
 
-class GameSpyStagingRoomSlot
+class GameSpyGameSlot
 {
 public:
-	~GameSpyStagingRoomSlot();
+	~GameSpyGameSlot();
 
 private:
 	unsigned char m_body[0x78];
@@ -49,7 +49,7 @@ private:
 	unsigned char m_gap0[0x3C];
 	BFMERetailAsciiString m_name;
 	unsigned char m_gap1[0x18];
-	GameSpyStagingRoomSlot m_slots[8];
+	GameSpyGameSlot m_slots[8];
 	UnicodeString m_wide;
 	unsigned char m_gap2[0x08];
 	BFMERetailAsciiString m_424;

@@ -1192,7 +1192,6 @@ public:
 	void DisplayVictoryLevel();
 	void _bfme_totalCampaignScore();
 	void _bfme_playerSideType();
-	void unidentified_0003A085();
 
 };
 
@@ -1263,7 +1262,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
-		unidentified_0003A085();
+		DisplayVictoryLevel();
 		g_rva012F19E8WindowManager->unidentified_0001A483();
 	}
 }

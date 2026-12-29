@@ -68,11 +68,17 @@ private:
 	unsigned char m_unreconstructed[8];
 };
 
+extern "C" void __identifier("?Rva0009FC90@Gen0009FC90Owner@@QAEXXZ")() throw(...);
 class BfmeThingBRA
 {
 public:
 	virtual void layoutAnchor(void);
-	void bfmeOneBRA(void);
+	__forceinline void bfmeOneBRA()
+	{
+		union { void (*symbol)(); void (BfmeThingBRA::*member)(); } call;
+		call.symbol = &__identifier("?Rva0009FC90@Gen0009FC90Owner@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 class Gen0009FDF0Owner : public BfmeThingBRA, public PreferenceMap

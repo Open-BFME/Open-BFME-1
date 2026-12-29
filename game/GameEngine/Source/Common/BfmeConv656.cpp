@@ -1,8 +1,14 @@
 extern "C" unsigned char __identifier("??_7LANGameSlot@@6B@")[];
 
+extern "C" void __identifier("??0BfmeOwnVSW@@QAE@XZ")() throw(...);
 struct BfmeThingCVE
 {
-	void bfmeBaseCVE();
+	__forceinline void bfmeBaseCVE()
+	{
+		union { void (*symbol)(); void (BfmeThingCVE::*member)(); } call;
+		call.symbol = &__identifier("??0BfmeOwnVSW@@QAE@XZ");
+		(this->*call.member)();
+	}
 	BfmeThingCVE *bfmeInitCVE();
 	void *volatile m_bfmeVft;
 	unsigned char m_bfmeGap[0x40];

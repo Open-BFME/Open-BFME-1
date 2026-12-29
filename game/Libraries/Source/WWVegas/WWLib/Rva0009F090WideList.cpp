@@ -93,6 +93,7 @@ private:
 	void *m_data;
 };
 
+extern "C" void __identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z")() throw(...);
 struct Rva0009F090WideNode
 {
 	Rva0009F090WideNode *next;
@@ -100,7 +101,11 @@ struct Rva0009F090WideNode
 	UnicodeString value;
 };
 
-void __cdecl Rva0009F3E0Deallocate(void *memory, unsigned int bytes);
+static __forceinline void Rva0009F3E0Deallocate( void *memory, unsigned int bytes )
+{
+	typedef void (__cdecl *Function)( void *, unsigned int );
+	reinterpret_cast<Function>( &__identifier("?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z") )( memory, bytes );
+}
 
 class Rva0009F090WideIterator
 {

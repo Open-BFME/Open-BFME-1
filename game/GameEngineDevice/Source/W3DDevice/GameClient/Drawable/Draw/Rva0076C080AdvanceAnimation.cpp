@@ -249,8 +249,14 @@ struct BfmeRecord6BE90;
 class BfmeRecordHook6BE90 { public: void bfmeSelect6BE90(BfmeRecord6BE90*,int,int); };
 struct State0076C080;
 template<int N> class BitFlags;
+extern "C" void __identifier("?rva00765DC0@W3DModelDrawModuleData@@QBEPBUModelConditionInfo@@ABV?$BitFlags@$0HF@@@@Z")() throw(...);
 struct RvaModelConditionInfo;
-class RvaModuleData { public: const RvaModelConditionInfo* findByCondition(const BitFlags<117>&) const; };
+class RvaModuleData { public: __forceinline const RvaModelConditionInfo*findByCondition( const BitFlags<117>&a1 ) const
+ {
+ 	union { void (*symbol)(); const RvaModelConditionInfo* (RvaModuleData::*member)( const BitFlags<117>& ) const; } call;
+ 	call.symbol = &__identifier("?rva00765DC0@W3DModelDrawModuleData@@QBEPBUModelConditionInfo@@ABV?$BitFlags@$0HF@@@@Z");
+ 	return (this->*call.member)( a1 );
+ } };
 struct Data0076C080 {
     unsigned char pad00[0x6a]; bool b6a;
     unsigned char pad6b[0x118-0x6b];

@@ -66,9 +66,10 @@ static inline void *vectorSmallAllocate(unsigned int bytes) { return __node_allo
 template <class Type>
 void __cdecl BfmeElementConstruct(Type *destination, const Type &value);
 
-Rva001999C0Element *__cdecl BfmeRva001999C0Copy(
+extern "C" Rva001999C0Element * __cdecl __identifier("?Rva00195280@@YAPAUElem0000008C@@PAU1@00@Z")(
 	Rva001999C0Element *first, Rva001999C0Element *last,
-	Rva001999C0Element *result, const __false_type &);
+	Rva001999C0Element *result, const __false_type &) throw(...);
+#define BfmeRva001999C0Copy __identifier("?Rva00195280@@YAPAUElem0000008C@@PAU1@00@Z")
 
 template <class Type>
 __forceinline Type *uninitialized_copy(Type *first, Type *last, Type *result)

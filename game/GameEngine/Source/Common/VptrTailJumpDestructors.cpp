@@ -58,10 +58,10 @@ public:
 	virtual ~Rva00021FC1TailBase();
 };
 
-class Rva00026175TailBase
+class WindowManager
 {
 public:
-	virtual ~Rva00026175TailBase();
+	virtual ~WindowManager();
 };
 
 class Rva00028763TailBase
@@ -110,10 +110,10 @@ public:
 	virtual ~Rva0004584ATailBase();
 };
 
-class Rva000491E3TailBase
+class ThingFactory
 {
 public:
-	virtual ~Rva000491E3TailBase();
+	virtual ~ThingFactory();
 };
 
 class Rva0004B227TailBase
@@ -323,7 +323,7 @@ BFME_VPTR_TAIL_JUMP_DTOR( Rva00602F10TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00603120TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00604550TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0063FC80TailDtor, SubsystemInterface )
-BFME_VPTR_TAIL_JUMP_DTOR( Rva006C0590TailDtor, Rva000491E3TailBase )
+BFME_VPTR_TAIL_JUMP_DTOR( Rva006C0590TailDtor, ThingFactory )
 BFME_VPTR_TAIL_JUMP_DTOR( W3DFunctionLexicon, Rva00028763TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva006E1730TailDtor, Rva00009E35TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00711B20TailDtor, Rva00943E70TailBase )
@@ -332,7 +332,7 @@ BFME_VPTR_TAIL_JUMP_DTOR( Rva007502D0TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00751700TailDtor, Rva0004584ATailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00759350TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0077F250TailDtor, Rva0002B8C8TailBase )
-BFME_VPTR_TAIL_JUMP_DTOR( Rva0078ABD0TailDtor, Rva00026175TailBase )
+BFME_VPTR_TAIL_JUMP_DTOR( Rva0078ABD0TailDtor, WindowManager )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0081C520TailDtor, SubsystemInterface )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva008B3980TailDtor, Rva008B2DF0TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva008D5FD0TailDtor, Rva008D5F70TailBase )

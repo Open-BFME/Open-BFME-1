@@ -1,7 +1,12 @@
+extern "C" void __identifier("?EnableSlotListUpdates@@YAX_N@Z")() throw(...);
 extern "C" void __identifier("??0Bfme5TripleSubsystem@@QAE@HHH@Z")() throw(...);
 // Open-BFME5 conversions.
 
-void bfmeReset1050(int n);
+static __forceinline void bfmeReset1050( int n )
+{
+	typedef void (__cdecl *Function)( int );
+	reinterpret_cast<Function>( &__identifier("?EnableSlotListUpdates@@YAX_N@Z") )( n );
+}
 
 class BfmeA1050
 {

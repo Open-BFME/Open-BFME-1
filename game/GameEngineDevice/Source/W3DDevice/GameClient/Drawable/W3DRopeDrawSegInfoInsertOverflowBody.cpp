@@ -68,9 +68,10 @@ class allocator
 // Both reach retail's shared 16-byte-element helpers through their link thunks;
 // naming them apart from the _STL spellings keeps those names on their real
 // bodies at 0x00759FB0 and 0x0075A000.
-W3DRopeDraw::SegInfo *__cdecl BfmeSegInfoUninitializedCopy(
+extern "C" W3DRopeDraw::SegInfo * __cdecl __identifier("??$__uninitialized_copy@PBV?$BitFlags@$0HF@@@PAV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABU__false_type@0@@Z")(
 	const W3DRopeDraw::SegInfo *first, const W3DRopeDraw::SegInfo *last,
-	W3DRopeDraw::SegInfo *result, const __false_type &);
+	W3DRopeDraw::SegInfo *result, const __false_type &) throw(...);
+#define BfmeSegInfoUninitializedCopy __identifier("??$__uninitialized_copy@PBV?$BitFlags@$0HF@@@PAV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PBV1@0PAV1@ABU__false_type@0@@Z")
 
 extern "C" void __identifier( "??$__uninitialized_fill_n@PAUSegInfo@W3DRopeDraw@@IU12@@_STL@@YAPAUSegInfo@W3DRopeDraw@@PAU12@IABU12@ABU__false_type@0@@Z" )() throw( ... );
 __forceinline W3DRopeDraw::SegInfo * BfmeSegInfoUninitializedFillN( W3DRopeDraw::SegInfo * result, unsigned int count, const W3DRopeDraw::SegInfo & value, const __false_type & a3 )

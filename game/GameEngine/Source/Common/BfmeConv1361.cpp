@@ -73,11 +73,23 @@ BfmeParseVHG g_bfmeParseVHG[] =
 	{ 0, 0, 0, 0 }
 };
 
+extern "C" void __identifier("?getNextToken@INI@@QAEPBDPBD@Z")() throw(...);
+extern "C" void __identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z")() throw(...);
 class BfmeIniVHG
 {
 public:
-	const char *bfmeNextTokenVHG(const char *sep);
-	void bfmeInitFromVHG(void *o, const BfmeParseVHG *p);
+	__forceinline const char*bfmeNextTokenVHG( const char *sep )
+	{
+		union { void (*symbol)(); const char* (BfmeIniVHG::*member)( const char * ); } call;
+		call.symbol = &__identifier("?getNextToken@INI@@QAEPBDPBD@Z");
+		return (this->*call.member)( sep );
+	}
+	__forceinline void bfmeInitFromVHG( void *o, const BfmeParseVHG *p )
+	{
+		union { void (*symbol)(); void (BfmeIniVHG::*member)( void *, const BfmeParseVHG * ); } call;
+		call.symbol = &__identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z");
+		(this->*call.member)( o, p );
+	}
 };
 
 void __cdecl bfmeGoVHG(BfmeIniVHG *ini, BfmeThingVHG *obj)

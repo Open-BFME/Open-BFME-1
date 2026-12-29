@@ -73,12 +73,18 @@ BfmeHelperYS::BfmeHelperYS(void) :
 	m_rva00754F70Count24 = 0;
 }
 
+extern "C" void __identifier("?onDrawableBoundToObject@W3DScriptedModelDraw@@UAEXXZ")() throw(...);
 class Gen_00755E70
 {
 public:
 	void bfmeBeginYS(void);
 
-	void bfmeFinishYS(void);
+	__forceinline void bfmeFinishYS()
+	{
+		union { void (*symbol)(); void (Gen_00755E70::*member)(); } call;
+		call.symbol = &__identifier("?onDrawableBoundToObject@W3DScriptedModelDraw@@UAEXXZ");
+		(this->*call.member)();
+	}
 
 	char m_rva00754970Head[4];
 	void *m_rva00754970Source;			// +0x04

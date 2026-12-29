@@ -187,6 +187,8 @@ class Player
 public:
 	Upgrade *addUpgrade(const UpgradeTemplate *upgradeTemplate, UpgradeStatusType status);
 };
+extern "C" void __identifier("?rva000da250@@YGXPAVXfer@@PAV?$hash_map@VAsciiString@@W4Rva000D6C60Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva000D6C60Mapped@@@_STL@@@6@@_STL@@@Z")() throw(...);
+extern "C" void __identifier("?rva000da060@@YGXPAVXfer@@PAV?$hash_map@VAsciiString@@MU?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@M@_STL@@@5@@_STL@@@Z")() throw(...);
 class Rva000DC270Player
 {
 public:
@@ -194,8 +196,18 @@ public:
 	virtual void s1();
 	virtual void s2();
 	virtual void xfer(Xfer *xfer);
-	void xferFloatMap_000DA060(Xfer *xfer, void *map);
-	void xferMappedMap_000DA250(Xfer *xfer, void *map);
+	__forceinline void xferFloatMap_000DA060( Xfer *xfer, void *map )
+	{
+		union { void (*symbol)(); void (Rva000DC270Player::*member)( Xfer *, void * ); } call;
+		call.symbol = &__identifier("?rva000da060@@YGXPAVXfer@@PAV?$hash_map@VAsciiString@@MU?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@M@_STL@@@5@@_STL@@@Z");
+		(this->*call.member)( xfer, map );
+	}
+	__forceinline void xferMappedMap_000DA250( Xfer *xfer, void *map )
+	{
+		union { void (*symbol)(); void (Rva000DC270Player::*member)( Xfer *, void * ); } call;
+		call.symbol = &__identifier("?rva000da250@@YGXPAVXfer@@PAV?$hash_map@VAsciiString@@W4Rva000D6C60Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva000D6C60Mapped@@@_STL@@@6@@_STL@@@Z");
+		(this->*call.member)( xfer, map );
+	}
 	char m_04[0x30 - 4];
 	Snapshot m_30;
 	char m_34[0x48 - 0x34];

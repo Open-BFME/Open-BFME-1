@@ -163,12 +163,18 @@ class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 #define g_bfmeStateDF ( *(Gen_00609320 **)&g_rva012F7048LivingWorld )
 
+extern "C" void __identifier("?rva00610d60@BfmeLivingWorldManager@@QAEXXZ")() throw(...);
 class BfmeLivingWorldManager
 {
 public:
 	void rva00617c60();
 	void rva00617e30();
-	void j_0003b1e2();
+	__forceinline void j_0003b1e2()
+	{
+		union { void (*symbol)(); void (BfmeLivingWorldManager::*member)(); } call;
+		call.symbol = &__identifier("?rva00610d60@BfmeLivingWorldManager@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void rva00610090();
 
 private:
