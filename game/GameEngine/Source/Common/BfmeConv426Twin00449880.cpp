@@ -8,11 +8,11 @@ struct BfmeHeadAVA
 	BfmeHeadAVA *m_bfmeThree;
 };
 
-// Retail calls ILT 0x16176 -> 0x00443DF0, the matched _Rb_tree::_M_erase
-// specialization over Gen_t_00443df0_k4/p4pod (callees.py).
+// Retail calls ILT 0x16176 -> 0x00443DF0, _M_erase of InGameUI's named timer map
+// (map<AsciiString, NamedTimerInfo *>), which InGameUI holds at +0x77C.
 class BfmeThingAVA00449880;
-struct Gen_t_00443df0_k4;
-struct Gen_t_00443df0_p4pod;
+class AsciiString;
+class NamedTimerInfo;
 
 namespace _STL
 {
@@ -30,9 +30,9 @@ class _Rb_tree
 };
 }
 
-typedef _STL::pair<const Gen_t_00443df0_k4, Gen_t_00443df0_p4pod> BfmeValueAVA;
-typedef _STL::_Rb_tree<Gen_t_00443df0_k4, BfmeValueAVA, _STL::_Select1st<BfmeValueAVA>,
-	_STL::less<Gen_t_00443df0_k4>, _STL::allocator<BfmeValueAVA> > BfmeTreeAVA;
+typedef _STL::pair<const AsciiString, NamedTimerInfo *> BfmeValueAVA;
+typedef _STL::_Rb_tree<AsciiString, BfmeValueAVA, _STL::_Select1st<BfmeValueAVA>,
+	_STL::less<AsciiString>, _STL::allocator<BfmeValueAVA> > BfmeTreeAVA;
 
 class BfmeListAVA00443DF0
 {
