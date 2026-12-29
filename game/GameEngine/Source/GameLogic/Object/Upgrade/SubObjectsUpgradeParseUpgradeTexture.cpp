@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Oi
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Oi /D_STLP_USE_STATIC_LIB
 // stlport
 // SubObjectsUpgradeModuleData::parseUpgradeTexture (BFME-only; not in ZH).
 // Identity: SubObjectsUpgrade::friend_newModuleData (0x0012B7F0) hands the

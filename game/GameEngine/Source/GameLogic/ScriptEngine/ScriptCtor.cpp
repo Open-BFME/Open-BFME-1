@@ -18,15 +18,11 @@ class Script
 public:
 	Script();
 protected:
-public:
 	virtual ~Script();
-protected:
 	virtual void loadPostProcess();
 public:
 	virtual const char *getSnapshotName() const;
-protected:
 	virtual void xfer( Xfer *xfer );
-public:
 
 private:
 	AsciiString m_scriptName;

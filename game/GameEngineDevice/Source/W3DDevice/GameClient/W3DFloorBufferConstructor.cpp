@@ -17,6 +17,9 @@ struct Rva006F92D0ListNode
     unsigned char m_pad[4];
 };
 
+// The list cleanup at ILT 0x0003CC9F, spelled as in W3DFloorBufferDestructor.cpp.
+extern void j_0003cc9f(void);
+
 class Rva006F92D0List
 {
 public:
@@ -29,15 +32,19 @@ public:
         m_head = node;
     }
 
-    ~Rva006F92D0List();
+    ~Rva006F92D0List()
+    {
+        typedef void (Rva006F92D0List::*MemberThunk)(void);
+        union {
+            void (*function)(void);
+            MemberThunk member;
+        } thunk;
+        thunk.function = j_0003cc9f;
+        (this->*thunk.member)();
+    }
 
     Rva006F92D0ListNode *m_head;
 };
-
-__declspec(noinline) Rva006F92D0List::~Rva006F92D0List()
-{
-    m_head = 0;
-}
 
 struct Rva006F92D0RefPtr
 {

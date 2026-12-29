@@ -9,6 +9,11 @@ class AsciiString;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+#include "../../../Include/Common/bfme_table_slot.h"
+// Retail table 0x0109C990: deleting destructor, 0x001B2090, 0x001B2370, xfer 0x001B2130.
+extern "C" void __identifier("?bfmeForward@Gen_001B2090@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001b2370@@QAEIXZ")() throw(...);
+
 class BfmeThingEFE
 {
 public:
@@ -20,9 +25,10 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot() {}
-	virtual void crc(Xfer *xfer) = 0;
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
 	virtual void xfer(Xfer *xfer) = 0;
-	virtual void loadPostProcess() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ExperienceTracker.h
@@ -30,9 +36,9 @@ class ExperienceTracker : public Snapshot
 {
 public:
 	virtual ~ExperienceTracker();
-	virtual void crc(Xfer *xfer);
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?bfmeForward@Gen_001B2090@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?m@Gen_001b2370@@QAEIXZ" )
 	virtual void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
 
 private:
 	Object *m_parent;

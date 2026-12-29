@@ -9,4 +9,8 @@ extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void *, int);
 #define HIGH_PRIORITY_CLASS 0x00000080
 #define THREAD_PRIORITY_HIGHEST 2
 
+// nbench0.h defines mem_array; the table itself lives in AllocateMemory.cpp
+// (sysspec.c), so turn the header's definition into a declaration here.
+#define mem_array mem_array_owner(); extern ulong mem_array
+
 #include "nbench0.c"

@@ -71,7 +71,25 @@
 	};                                                                    \
 	NAME::~NAME() {}
 
-BFME_INNER_VPTR( 01073744 )
+// This one's table has four slots (0x01073744); the last three are pure.
+class Inner01073744
+{
+public:
+	virtual ~Inner01073744() {}
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+};
+
+// The member's own class; its table is never stored here.
+class __declspec(novtable) Inner01073744Member : public Inner01073744
+{
+public:
+	virtual ~Inner01073744Member() {}
+	virtual void tableSlot01();
+	virtual void tableSlot02();
+	virtual void tableSlot03();
+};
 BFME_INNER_VPTR( 010EAD58 )
 BFME_INNER_VPTR( 010EDAA0 )
 BFME_INNER_VPTR( 010F6F58 )
@@ -176,21 +194,21 @@ struct Mem0027E9C0Element
 // that vector also makes the already-matched 0x0027EED0 owner call it directly.
 typedef _STL::vector<Mem0027E9C0Element> Mem0027E9C0;
 
-BFME_TWO_MEMBER_DTOR( Rva00126FC0, Inner01073744, Rva00887940Member, 64 )
-BFME_TWO_MEMBER_DTOR( Rva00127190, Inner01073744, Rva00887940Member, 64 )
-BFME_TWO_MEMBER_DTOR( Rva00127220, Inner01073744, Rva00887940Member, 64 )
-BFME_TWO_MEMBER_DTOR( Rva00129CF0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012ACD0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012AEC0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012B1A0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012B2C0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012B3D0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012B4D0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva0012B5F0, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR( Rva00204F90, Inner01073744, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
-BFME_TWO_MEMBER_DTOR_TIGHT( Rva0027EED0, Inner01073744, Mem0027E9C0 )
+BFME_TWO_MEMBER_DTOR( Rva00126FC0, Inner01073744Member, Rva00887940Member, 64 )
+BFME_TWO_MEMBER_DTOR( Rva00127190, Inner01073744Member, Rva00887940Member, 64 )
+BFME_TWO_MEMBER_DTOR( Rva00127220, Inner01073744Member, Rva00887940Member, 64 )
+BFME_TWO_MEMBER_DTOR( Rva00129CF0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012ACD0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012AEC0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012B1A0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012B2C0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012B3D0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012B4D0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva0012B5F0, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR( Rva00204F90, Inner01073744Member, AttributeModifierAuraUpdateModuleDataMemberD, 4 )
+BFME_TWO_MEMBER_DTOR_TIGHT( Rva0027EED0, Inner01073744Member, Mem0027E9C0 )
 BFME_TWO_MEMBER_DTOR( Rva00388770, Inner010EAD58, Rva00887940Member, 4 )
-BFME_TWO_MEMBER_DTOR( Rva003BC490, Inner01073744, Rva003AB460Member, 8 )
+BFME_TWO_MEMBER_DTOR( Rva003BC490, Inner01073744Member, Rva003AB460Member, 8 )
 BFME_TWO_MEMBER_DTOR_TIGHT( Rva003BD770, Inner010EDAA0, Rva008881D0Member )
 BFME_TWO_MEMBER_DTOR( Rva004C60A0, Inner010EAD58, Mem004C5700, 4 )
 BFME_TWO_MEMBER_DTOR( Rva004C6130, Inner010EAD58, Mem004CRefPtr<4>, 4 )

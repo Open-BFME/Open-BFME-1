@@ -8,7 +8,17 @@
 extern GameLogic *TheGameLogic;
 
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
-class TerrainLogic { public: PathfindLayerEnum getLayerForDestination(Object *, const Coord3D *); };
+// The owner spells the second parameter `const struct Coord3D *`; coord3d.h has a class.
+extern "C" void __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z")() throw(...);
+class TerrainLogic {
+public:
+ __forceinline PathfindLayerEnum layerForDestination(Object *object, const Coord3D *position)
+ {
+  union { void (*symbol)(); PathfindLayerEnum (TerrainLogic::*member)(Object *, const Coord3D *); } call;
+  call.symbol = &__identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z");
+  return (this->*call.member)(object, position);
+ }
+};
 extern TerrainLogic *TheTerrainLogic;
 class Team;
 #include "../../../Include/Common/ScalarTypes/Source/TeamID.h"
@@ -178,7 +188,7 @@ int Rva001709E0::method()
  switch(ai->slot109()) {
  case 0:
   *(Rva001709E0Words *)((char *)guard+0x50)=*(const Rva001709E0Words *)ai->slot104();
-  if(TheTerrainLogic->getLayerForDestination(obj,ai->slot104())!=1)
+  if(TheTerrainLogic->layerForDestination(obj,ai->slot104())!=1)
    *((char *)ai+0x33b)=1;
   break;
  case 1: {

@@ -5,6 +5,10 @@
 // Snapshot supplies the vtable pointer; all three bodies use the same parent at +0x04.
 
 #include "../../../Include/Common/ScalarTypes.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+// Retail table 0x0109C990: deleting destructor, 0x001B2090, 0x001B2370, xfer 0x001B2130.
+extern "C" void __identifier("?bfmeForward@Gen_001B2090@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_001b2370@@QAEIXZ")() throw(...);
 
 
 
@@ -99,10 +103,11 @@ private:
 class Snapshot
 {
 public:
-	virtual ~Snapshot();
-	virtual void crc(Xfer *xfer) = 0;
+	virtual ~Snapshot() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
 	virtual void xfer(Xfer *xfer) = 0;
-	virtual void loadPostProcess() = 0;
 };
 
 // Reference interface: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ExperienceTracker.h; BFME field widths and offsets follow retail constructor stores.
@@ -111,9 +116,9 @@ class ExperienceTracker : public Snapshot
 public:
 	ExperienceTracker(Object *parent);
 	virtual ~ExperienceTracker();
-	virtual void crc(Xfer *xfer);
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?bfmeForward@Gen_001B2090@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?m@Gen_001b2370@@QAEIXZ" )
 	virtual void xfer(Xfer *xfer);
-	virtual void loadPostProcess();
 
 	Bool isTrainable() const;
 	Bool gainExpForLevel(

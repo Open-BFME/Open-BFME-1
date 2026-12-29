@@ -3849,12 +3849,7 @@ StateReturnType AIPanicState::onEnter()
 
 
 //----------------------------------------------------------------------------------------------------------
-void AIPanicState::onExit( StateExitType status )
-{
-	Object *obj = getMachineOwner();
-	obj->clearModelConditionState(MODELCONDITION_PANICKING);
-	AIInternalMoveToState::onExit( status );
-}
+// AIPanicState::onExit (retail 0x0017F1E0) is matched in AIPanicState_onExit_Thunk.cpp.
 
 //----------------------------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------------------------

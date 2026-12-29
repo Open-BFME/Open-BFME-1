@@ -54,7 +54,7 @@ struct Rva0025C220Entry
 	UnsignedInt unknown04;
 };
 
-struct Rva0025C220ResultData
+struct BfmeObjectIterator
 {
 	std::vector<Rva0025C220Entry> entries;
 	Rva0025C220Entry *current;
@@ -63,7 +63,7 @@ struct Rva0025C220ResultData
 
 struct BfmeWideResult
 {
-	Rva0025C220ResultData *value;
+	BfmeObjectIterator *value;
 
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &);
@@ -137,7 +137,7 @@ extern TaintManager *TheTaintManager;
 class FXList
 {
 public:
-	Bool bfmeIsBlocked() const;
+	Bool bfmeIsBlocked();
 	void doFXPos(const Coord3D *primary, const Matrix3D *primaryMtx, Real primarySpeed, const Coord3D *secondary) const;
 };
 

@@ -204,6 +204,7 @@ struct Rva0069A6F0Playing
 // The playing-handle lookup at retail 0x00699E50, address-named
 // BfmeThingYX::bfmePickYX: a reading chosen by the sort of playing handle.
 // setReverb keeps ECX live across the call, so the body sits in this TU.
+// This inline copy stays off the owner's name (Rva0069A6F0SetReverb.cpp).
 struct BfmeSlotYX
 {
 	int m_bfmeFirst;			// 0x00
@@ -223,7 +224,7 @@ struct BfmeBoxYX
 	BfmeItemYX *m_bfmeItem;			// 0x0
 };
 
-class BfmeThingYX
+class BfmeThingYX_LocalView
 {
 public:
 	int bfmePickYX(BfmeBoxYX *box) const;
@@ -233,7 +234,8 @@ private:
 	BfmeSlotYX *m_bfmeTable;		// 0xb44
 };
 
-inline int BfmeThingYX::bfmePickYX(BfmeBoxYX *box) const
+// ?bfmePickYX@BfmeThingYX_LocalView@@QBEHPAUBfmeBoxYX@@@Z absent-from-retail
+inline int BfmeThingYX_LocalView::bfmePickYX(BfmeBoxYX *box) const
 {
 	BfmeItemYX *item = box->m_bfmeItem;
 
@@ -287,7 +289,7 @@ inline __declspec(noinline) void Rva0069A6F0Owner::setReverb(Rva0069A6F0Playing 
 	case 1:
 	case 2:
 	{
-		int handle = reinterpret_cast<const BfmeThingYX *>(this)->bfmePickYX((BfmeBoxYX *)pp);
+		int handle = reinterpret_cast<const BfmeThingYX_LocalView *>(this)->bfmePickYX((BfmeBoxYX *)pp);
 		if (handle)
 		{
 			float level;

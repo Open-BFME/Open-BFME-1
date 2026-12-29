@@ -66,7 +66,6 @@ enum PickType
 class Drawable
 {
 public:
-	const Coord3D *getPosition() const;
 	Drawable *getNextDrawable() const
 	{
 		return m_nextDrawable;
@@ -76,6 +75,15 @@ private:
 	unsigned char m_padding[0x104];
 	Drawable *m_nextDrawable;
 };
+
+// The matched body of Drawable::getPosition, retail 0x0041D090, carries this name.
+extern "C" void __identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ")() throw(...);
+static __forceinline const Coord3D *drawablePosition(const Drawable *draw)
+{
+	union { void (*symbol)(); const Coord3D *(Drawable::*member)() const; } call;
+	call.symbol = &__identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ");
+	return (draw->*call.member)();
+}
 
 class ClientRoot4120
 {
@@ -198,7 +206,7 @@ Int W3DView::iterateDrawablesInRegion(IRegion2D *screenRegion,
 			}
 			else
 			{
-				pos = *(Vector3 *)draw->getPosition();
+				pos = *(Vector3 *)drawablePosition(draw);
 				world.X = pos.X;
 				world.Y = pos.Y;
 				world.Z = pos.Z;
@@ -234,4 +242,3 @@ Int W3DView::iterateDrawablesInRegion(IRegion2D *screenRegion,
 // Retail reaches Drawable::getPosition (pinned 0x0041D090) here through its
 // ILT thunk at 0x0004B12D (+0x175); the ledger body at 0x0041D090 is
 // BFMERopeDrawableInterpolatedPosition.cpp's object symbol.
-#pragma comment(linker, "/alternatename:?getPosition@Drawable@@QBEPBVCoord3D@@XZ=?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ")

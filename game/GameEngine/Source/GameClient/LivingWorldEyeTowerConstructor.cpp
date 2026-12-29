@@ -42,9 +42,9 @@ private:
 	float fields[17];
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( livingWorldEyeTowerSlot01, LivingWorldEyeTower, "?Rva0060CD60Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( livingWorldEyeTowerSlot02, LivingWorldEyeTower, "?name@Rva0060CD70Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( livingWorldEyeTowerSlot03, LivingWorldEyeTower, "?DoXfer@LivingWorldEyeTower@@UAEXAAVXfer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot01, LivingWorldEyeTower, "?Rva0060CD60Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, LivingWorldEyeTower, "?name@Rva0060CD70Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, LivingWorldEyeTower, "?DoXfer@LivingWorldEyeTower@@UAEXAAVXfer@@@Z" )
 };
 
 LivingWorldEyeTower::LivingWorldEyeTower()

@@ -4,6 +4,7 @@ extern "C" void __identifier("?bfmeReset@Gen_00490C50@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?init@GameSpyLoadScreen@@UAEXPAVGameInfo@@@Z")() throw(...);
 extern "C" void __identifier("?processProgress@GameSpyLoadScreen@@UAEXHH@Z")() throw(...);
 extern "C" void __identifier("?returnTrue@Rva00490460VirtualBool@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?update@GameSpyLoadScreen@@UAEXH@Z")() throw(...);
 
 // Open-BFME7: ~Rva00490A30 at 0x00490AC0 (316 B), the table owner of the
 // Rva00490350 linked-object family (constructor landed in
@@ -64,9 +65,11 @@ private:
 	int m_table9[8];
 	int m_table10[8];
 public:
+	BFME_TABLE_SLOT( slot1, Rva00490350Base, "?update@GameSpyLoadScreen@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Rva00490350Base, "?init@GameSpyLoadScreen@@UAEXPAVGameInfo@@@Z" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00490350Base, "?bfmeReset@Gen_00490C50@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00490350Base, "?processProgress@GameSpyLoadScreen@@UAEXHH@Z" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00490350Base, "?returnTrue@Rva00490460VirtualBool@@UAE_NXZ" )
 };
 
 Rva00490A30::~Rva00490A30()

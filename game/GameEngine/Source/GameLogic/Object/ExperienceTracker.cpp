@@ -49,21 +49,10 @@
 #endif
 
 //-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/ExperienceTrackerProgression.cpp
-// ??0ExperienceTracker@@ present-unmatched
-ExperienceTracker::ExperienceTracker(Object *parent) :
-	m_parent(parent),
-	m_currentLevel(LEVEL_REGULAR),
-	m_experienceSink(INVALID_ID),
-	m_experienceScalar( 1.0f ),
-	m_currentExperience(0) // Added By Sadullah Nader
-{
-}
+// ??0ExperienceTracker@@QAE@PAVObject@@@Z: retail body 0x001B2570 lives in game/GameEngine/Source/GameLogic/Object/ExperienceTrackerProgression.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
-ExperienceTracker::~ExperienceTracker()
-{
-}
+// ??1ExperienceTracker@@UAE@XZ: retail body 0x001B22F0 lives in game/GameEngine/Source/GameLogic/Object/ExperienceTrackerBFMEDtor.cpp.
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/ExperienceTrackerProgression.cpp

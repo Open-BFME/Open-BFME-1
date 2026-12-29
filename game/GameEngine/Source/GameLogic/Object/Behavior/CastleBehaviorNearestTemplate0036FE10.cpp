@@ -10,12 +10,11 @@
 #include "ascii_string.h"
 #include "coord3d.h"
 #include <math.h>
-static const float length_estimate_factor = 0.25f;
 static __forceinline float estimateLength2D(float a, float b)
 {
     if (a > b)
-        return a + length_estimate_factor * b;
-    return b + length_estimate_factor * a;
+        return a + 0.25f * b;
+    return b + 0.25f * a;
 }
 
 static __forceinline float estimateLength3D(const Coord3D &coord)
@@ -25,8 +24,8 @@ static __forceinline float estimateLength3D(const Coord3D &coord)
     float xy = estimateLength2D(ax, ay);
     float az = fabs(coord.z);
     if (xy > az)
-        return estimateLength2D(ax, ay) + length_estimate_factor * az;
-    return az + length_estimate_factor * estimateLength2D(ax, ay);
+        return estimateLength2D(ax, ay) + 0.25f * az;
+    return az + 0.25f * estimateLength2D(ax, ay);
 }
 
 inline __declspec(noinline) float Coord3D::GetLengthEstimate() const

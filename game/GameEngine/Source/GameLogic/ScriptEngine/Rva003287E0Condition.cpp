@@ -39,6 +39,22 @@ class BfmeScriptEngine_getPlayerMaskFromAsciiString {
 public: unsigned short getPlayerMaskFromAsciiString(const AsciiString &, bool *);
 };
 template<> BitFlags<192>::BitFlags(BitFlags<192>::BogusInitType, Int);
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. The inline member below calls that thunk.
+extern "C" void __identifier("?j_00008d0f@@YAXXZ")() throw(...);
+class Rva003287E0KindOfMask
+{
+public:
+	Rva003287E0KindOfMask() {}
+	__forceinline const BitFlags<192> &construct(BitFlags<192>::BogusInitType tag, int bit)
+	{
+		union { void (*symbol)(); const BitFlags<192> &(Rva003287E0KindOfMask::*member)(BitFlags<192>::BogusInitType, int); } call;
+		call.symbol = &__identifier("?j_00008d0f@@YAXXZ");
+		return (this->*call.member)(tag, bit);
+	}
+	unsigned int m_bits[6];
+};
 class Object;
 class PartitionFilter { public:
  PartitionFilter():m_next(0){} virtual ~PartitionFilter(){}
@@ -99,7 +115,7 @@ bool Rva003287E0Condition::evaluate(Parameter *teamParam, Parameter *targetParam
   team->getEstimateTeamPosition_000EDCD0(&teamPosition);
   PartitionFilterPlayer playerFilter(0, true);
   target = ThePartitionManager->getClosestObject(&teamPosition, 1000000.0f, 0,
-      PartitionFilterAcceptByKindOf(BitFlags<192>(BitFlags<192>::kInit, 119),
+      PartitionFilterAcceptByKindOf(Rva003287E0KindOfMask().construct(BitFlags<192>::kInit, 119),
                                     KINDOFMASK_NONE).link(&playerFilter));
  }
  if (!target) return false;

@@ -5,6 +5,10 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /O2 /Ob2
 
 extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?d_0034c650@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva0034C660Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@AttackPriorityInfo@@MAEXPAVXfer@@@Z")() throw(...);
 class BfmeStringYK
 {
 public:
@@ -15,10 +19,10 @@ public:
 
 	~BfmeStringYK()
 	{
-		bfmeClearYK();
+		clearString();
 	}
 
-	__forceinline void bfmeClearYK()
+	__forceinline void clearString()
 	{
 		union { void (*symbol)(); void (BfmeStringYK::*member)(); } call;
 		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
@@ -35,14 +39,22 @@ public:
 	{
 	}
 
-	~BfmeBaseYK();
-	virtual void slot00();
+	virtual ~BfmeBaseYK() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 };
 
 class Rva0034C5E0 : public BfmeBaseYK
 {
 public:
 	Rva0034C5E0();
+	virtual ~Rva0034C5E0();
+	// Same table as Rva0034E2E0Destructor.cpp, which defines the destructor.
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseYK, "?d_0034c650@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, BfmeBaseYK, "?name@Rva0034C660Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, BfmeBaseYK, "?xfer@AttackPriorityInfo@@MAEXPAVXfer@@@Z" )
 
 	BfmeStringYK m_bfmeStrYK;
 	int m_bfmeAYK;
@@ -54,5 +66,5 @@ Rva0034C5E0::Rva0034C5E0()
 {
 	m_bfmeAYK = 1;
 	m_bfmeBYK = 0;
-	m_bfmeStrYK.bfmeClearYK();
+	m_bfmeStrYK.clearString();
 }

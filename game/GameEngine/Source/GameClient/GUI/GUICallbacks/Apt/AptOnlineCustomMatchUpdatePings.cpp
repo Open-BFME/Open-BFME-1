@@ -45,10 +45,14 @@ private:
 	int m_ping;
 };
 
-class GameSpyStagingRoom
+class GameInfo
 {
 public:
 	GameSlot *getSlot( int index );
+};
+
+class GameSpyStagingRoom : public GameInfo
+{
 };
 
 #define GAMESPY_SLOT( n ) virtual void gamespySlot##n() = 0

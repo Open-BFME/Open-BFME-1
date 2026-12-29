@@ -36,6 +36,22 @@ typedef BitFlags<320> ModelConditionFlags;
 typedef BitFlags<192> KindOfMaskType;
 extern const KindOfMaskType KINDOFMASK_NONE;
 
+// Retail builds this mask through ILT 0x00008D0F, the alternate thunk to the
+// one-index BitFlags<192> constructor copy 0x000C4B00, not the canonical
+// 0x001C5450. The inline member below calls that thunk.
+extern "C" void __identifier("?j_00008d0f@@YAXXZ")() throw(...);
+class Rva001BA1C0KindOfMask : public BitFlags<192>
+{
+public:
+	Rva001BA1C0KindOfMask() {}
+	__forceinline const BitFlags<192> &construct(BogusInitType tag, int bit)
+	{
+		union { void (*symbol)(); const BitFlags<192> &(Rva001BA1C0KindOfMask::*member)(BogusInitType, int); } call;
+		call.symbol = &__identifier("?j_00008d0f@@YAXXZ");
+		return (this->*call.member)(tag, bit);
+	}
+};
+
 class BfmeI1166 : public BitFlags<320>
 {
 public:
@@ -104,10 +120,17 @@ public:
 	void setPosition(const Coord3D *position);
 };
 
+// The owner spells the second parameter `const class Coord3D *`; Lib/Coord3D.h has a struct.
+extern "C" void __identifier("?update@Rva001B95B0HeightState@@QAEMPAVObject@@PBVCoord3D@@M@Z")() throw(...);
 class Rva001B95B0HeightState
 {
 public:
-	Real update(Object *obj, const Coord3D *goalPos, Real surfaceHt);
+	__forceinline Real updateHeight(Object *obj, const Coord3D *goalPos, Real surfaceHt)
+	{
+		union { void (*symbol)(); Real (Rva001B95B0HeightState::*member)(Object *, const Coord3D *, Real); } call;
+		call.symbol = &__identifier("?update@Rva001B95B0HeightState@@QAEMPAVObject@@PBVCoord3D@@M@Z");
+		return (this->*call.member)(obj, goalPos, surfaceHt);
+	}
 };
 
 Bool rva1b4020(int layer);
@@ -379,7 +402,7 @@ Bool Rva001BA1C0Handler::behavior(void *object, const Coord3D *goalPos)
 				Real tallestHeight = 0.0f;
 				BfmeWideResult iter = ((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(
 					(int)&pos, 0x3f800000, 1,
-					(int)&PartitionFilterAcceptByKindOf(KindOfMaskType(KindOfMaskType::kInit, 7), KINDOFMASK_NONE), 0);
+					(int)&PartitionFilterAcceptByKindOf(Rva001BA1C0KindOfMask().construct(KindOfMaskType::kInit, 7), KINDOFMASK_NONE), 0);
 				Object *them;
 				while ((them = iter.next()) != 0)
 				{
@@ -422,7 +445,7 @@ Bool Rva001BA1C0Handler::behavior(void *object, const Coord3D *goalPos)
 			if (m_preferredHeight != 0.0f || getFlag(3))
 			{
 				Real surfaceHt = (m_template->m_behaviorZ == 2) ? ((Locomotor *)this)->getSurfaceHtAtPt(pos.x, pos.y) : 0.0f;
-				Real preferredHeight = ((Rva001B95B0HeightState *)this)->update(obj, goalPos, surfaceHt) + surfaceHt;
+				Real preferredHeight = ((Rva001B95B0HeightState *)this)->updateHeight(obj, goalPos, surfaceHt) + surfaceHt;
 				if (getFlag(3))
 					preferredHeight = goalPos->z;
 				Real liftToUse;

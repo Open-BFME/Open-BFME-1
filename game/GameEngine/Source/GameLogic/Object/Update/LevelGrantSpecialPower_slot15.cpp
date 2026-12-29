@@ -130,7 +130,7 @@ struct Rva00260180IterEntry
 	UnsignedInt word04;
 };
 
-struct Rva00260180IterData
+struct BfmeObjectIterator
 {
 	std::vector<Rva00260180IterEntry> entries;
 	Rva00260180IterEntry *current;
@@ -139,7 +139,7 @@ struct Rva00260180IterData
 
 struct BfmeWideResult
 {
-	Rva00260180IterData *value;
+	BfmeObjectIterator *value;
 
 	BfmeWideResult();
 	BfmeWideResult(const BfmeWideResult &);
@@ -189,11 +189,18 @@ struct LevelGrantData
 	Bool m_useKindOf;
 };
 
+extern "C" void __identifier("?triggerAbilityEffect@SpecialAbilityUpdate@@MAEXXZ")() throw(...);
+
 class LevelGrantSpecialPower
 {
 public:
 	virtual void actionAt00260180();
-	void prepareAt002A9850();
+	__forceinline void triggerAbilityEffect()
+	{
+		union { void (*symbol)(); void (LevelGrantSpecialPower::*member)(); } call;
+		call.symbol = &__identifier("?triggerAbilityEffect@SpecialAbilityUpdate@@MAEXXZ");
+		(this->*call.member)();
+	}
 
 	LevelGrantData *m_data;
 	Object *m_object;
@@ -203,7 +210,7 @@ public:
 
 void LevelGrantSpecialPower::actionAt00260180()
 {
-	prepareAt002A9850();
+	triggerAbilityEffect();
 	Object *object = m_object;
 	LevelGrantData *data = m_data;
 

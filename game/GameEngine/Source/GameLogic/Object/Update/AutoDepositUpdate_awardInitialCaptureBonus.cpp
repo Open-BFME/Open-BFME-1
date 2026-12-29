@@ -42,10 +42,11 @@ public:
 	}
 };
 
-class Rva00083240Thunk
+// Retail ILT 0x9E12 reaches this accessor at 0x83240 (S3BoundedFloatAccessors.cpp).
+class Gen_00083240
 {
 public:
-	float unidentified_00009e12(Int index) const;
+	float bfmeGet0(Int index) const;
 };
 
 class Rva000C97C0PlayerThunk
@@ -126,7 +127,7 @@ public:
 		return (Rva0003A45EScoreKeeper *)((char *)this + 0x348);
 	}
 
-	Color getPlayerColor() const
+	Color getPlayerColor_LocalView() const
 	{
 		return *(const Color *)((const char *)this + 0x1c4);
 	}
@@ -192,7 +193,7 @@ void AutoDepositUpdate::awardInitialCaptureBonus(Player *player)
 	if (((GameLogicShim *)TheGameLogic)->unidentified_0001e0ab())
 	{
 		const Int playerIndex = ((Rva002EE330PlayerListThunk *)ThePlayerList)->unidentified_000389f6(false);
-		const float factor = ((Rva00083240Thunk *)((char *)TheWritableGlobalData + 0xee0))->unidentified_00009e12(playerIndex);
+		const float factor = ((Gen_00083240 *)((char *)TheWritableGlobalData + 0xee0))->bfmeGet0(playerIndex);
 		money = (Int)(money * factor);
 	}
 
@@ -207,7 +208,7 @@ void AutoDepositUpdate::awardInitialCaptureBonus(Player *player)
 		Coord3D pos;
 		pos.set(getObject()->getPosition());
 		pos.z += 10.0f;
-		Color color = recipient->getPlayerColor() | GameMakeColor(0, 0, 0, 230);
+		Color color = recipient->getPlayerColor_LocalView() | GameMakeColor(0, 0, 0, 230);
 		TheInGameUI->addFloatingText(moneyString, &pos, color);
 	}
 

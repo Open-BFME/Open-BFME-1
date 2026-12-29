@@ -246,7 +246,7 @@ struct BfmeGarrisonResultEntry
 	UnsignedInt m_word04;
 };
 
-struct BfmeGarrisonResultData
+struct BfmeResultData
 {
 	std::vector<BfmeGarrisonResultEntry> m_entries;
 	BfmeGarrisonResultEntry *m_current;
@@ -255,7 +255,7 @@ struct BfmeGarrisonResultData
 
 struct BfmeResultA
 {
-	BfmeGarrisonResultData *m_value;
+	BfmeResultData *m_value;
 
 	BfmeResultA();
 	BfmeResultA(const BfmeResultA &that);

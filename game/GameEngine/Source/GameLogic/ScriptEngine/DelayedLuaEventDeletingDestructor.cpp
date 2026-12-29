@@ -24,13 +24,26 @@ class Inner01073744
 {
 public:
 	virtual ~Inner01073744() {}
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+};
+
+// The member's own class; its table is never stored here.
+class __declspec(novtable) Inner01073744Member : public Inner01073744
+{
+public:
+	virtual ~Inner01073744Member() {}
+	virtual void tableSlot01();
+	virtual void tableSlot02();
+	virtual void tableSlot03();
 };
 
 class BfmeDelayedLuaEvent
 {
 public:
 	~BfmeDelayedLuaEvent();
-	Inner01073744 m_head;
+	Inner01073744Member m_head;
 	char m_pad[12];
 	BfmeDelayedLuaEventString m_name;
 };

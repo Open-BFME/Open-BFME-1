@@ -59,7 +59,7 @@ struct BfmeElemBE
 	BfmeGroup10BE m_10;
 };
 
-__declspec(noinline) BfmeElemBE *bfmeFillBE(BfmeElemBE *first, unsigned count,
+inline __declspec(noinline) BfmeElemBE *bfmeFillBE(BfmeElemBE *first, unsigned count,
 	const BfmeElemBE &value, const BfmeFalseBE &)
 {
 	BfmeElemBE *cur = first;

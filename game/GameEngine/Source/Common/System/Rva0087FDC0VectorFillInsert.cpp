@@ -55,10 +55,10 @@ struct BfmeElemBE
 	char padding[3];
 };
 
-// A TU-local stand-in for the fill helper this TU calls. The byte-verified
-// body is matched at 0x0087F020 in Rva0087F020FillBE.cpp; this copy exists
-// only so _M_fill_insert's own relocation resolves at scoped-build time.
-__declspec(noinline) BfmeElemBE *bfmeFillBE(BfmeElemBE *first, unsigned count,
+// A local copy of the fill helper matched at 0x0087F020 in Rva0087F020FillBE.cpp.
+// _M_fill_insert only matches with a body in view (a declaration changes its
+// bytes); it is inline so the link can keep the matched copy.
+inline __declspec(noinline) BfmeElemBE *bfmeFillBE(BfmeElemBE *first, unsigned count,
 	const BfmeElemBE &value, const BfmeFalseBE &)
 {
 	for (; count > 0; --count, ++first)

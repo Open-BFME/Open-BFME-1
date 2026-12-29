@@ -55,28 +55,53 @@ public:
 	int m_appearance;
 };
 
+extern "C" void __identifier("?Gen_001b9a90@@YGXPAVObject@@@Z")() throw(...);
+// The branch bodies are __stdcall (S3ModelConditionFlagClears.cpp); retail loads ECX too.
 class Rva001B9A90Branch
 {
 public:
-	void maintain(Object *obj);
+	__forceinline void maintainCall(Object *obj)
+	{
+		union { void (*symbol)(); void (Rva001B9A90Branch::*member)(Object *); } call;
+		call.symbol = &__identifier("?Gen_001b9a90@@YGXPAVObject@@@Z");
+		(this->*call.member)(obj);
+	}
 };
 
+extern "C" void __identifier("?Gen_001b9ac0@@YGXPAVObject@@@Z")() throw(...);
 class Rva001B9AC0Branch
 {
 public:
-	void maintain(Object *obj);
+	__forceinline void maintainCall(Object *obj)
+	{
+		union { void (*symbol)(); void (Rva001B9AC0Branch::*member)(Object *); } call;
+		call.symbol = &__identifier("?Gen_001b9ac0@@YGXPAVObject@@@Z");
+		(this->*call.member)(obj);
+	}
 };
 
+extern "C" void __identifier("?Gen_001b9af0@@YGXPAVObject@@@Z")() throw(...);
 class Rva001B9AF0Branch
 {
 public:
-	void maintain(Object *obj);
+	__forceinline void maintainCall(Object *obj)
+	{
+		union { void (*symbol)(); void (Rva001B9AF0Branch::*member)(Object *); } call;
+		call.symbol = &__identifier("?Gen_001b9af0@@YGXPAVObject@@@Z");
+		(this->*call.member)(obj);
+	}
 };
 
+extern "C" void __identifier("?Gen_001b9b20@@YGXPAVObject@@@Z")() throw(...);
 class Rva001B9B20Branch
 {
 public:
-	void maintain(Object *obj);
+	__forceinline void maintainCall(Object *obj)
+	{
+		union { void (*symbol)(); void (Rva001B9B20Branch::*member)(Object *); } call;
+		call.symbol = &__identifier("?Gen_001b9b20@@YGXPAVObject@@@Z");
+		(this->*call.member)(obj);
+	}
 };
 
 class Rva001BA1C0Handler
@@ -175,21 +200,21 @@ Bool Locomotor::locoUpdate_maintainCurrentPosition(Object *obj)
 		case 4:
 		case 7:
 			state->m_donutTimer = 0;
-			((Rva001B9A90Branch *)this)->maintain(obj);
+			((Rva001B9A90Branch *)this)->maintainCall(obj);
 			requiresConstantCalling = false;
 			break;
 		case 1:
 			state->m_donutTimer = 0;
-			((Rva001B9AC0Branch *)this)->maintain(obj);
+			((Rva001B9AC0Branch *)this)->maintainCall(obj);
 			requiresConstantCalling = false;
 			break;
 		case 6:
 			state->m_donutTimer = 0;
-			((Rva001B9AF0Branch *)this)->maintain(obj);
+			((Rva001B9AF0Branch *)this)->maintainCall(obj);
 			requiresConstantCalling = false;
 			break;
 		case 8:
-			((Rva001B9B20Branch *)this)->maintain(obj);
+			((Rva001B9B20Branch *)this)->maintainCall(obj);
 			requiresConstantCalling = false;
 			break;
 		case 2:

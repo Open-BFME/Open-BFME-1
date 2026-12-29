@@ -9,7 +9,8 @@ friend class AsciiString;
 
 private:
 	StringBase(const T *text);
-	StringBase() {}
+	enum Uninitialized { UNINITIALIZED };
+	StringBase(Uninitialized) {}
 	StringBase(const StringBase<T> &that);
 private:
 	void releaseBuffer(void);
@@ -19,7 +20,7 @@ class AsciiString : private StringBase<char>
 {
 public:
 	AsciiString(const char *text) : StringBase<char>(text) {}
-	AsciiString(const AsciiString &that)
+	AsciiString(const AsciiString &that) : StringBase<char>(UNINITIALIZED)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(
 			*(const StringBase<char> *)&that);
@@ -65,14 +66,12 @@ public:
 class ThingFactory;
 extern ThingFactory *TheThingFactory;
 
-class Rva003392B0TemplateStore
-{
-public:
-	void *findTemplate(const AsciiString &name);
-};
+class ParticleSystemTemplate;
 
 class ParticleSystemManager
 {
+public:
+	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -134,7 +133,7 @@ void GenericObjectCreationNugget::GetAssetList(AssetList &assets, void *context)
 	if (m_particleSysName.m_data != 0 &&
 		*(const unsigned short *)(m_particleSysName.m_data + 4) != 0)
 	{
-		((Rva003392B0TemplateStore *)TheParticleSystemManager)->findTemplate(m_particleSysName);
+		TheParticleSystemManager->findTemplate(m_particleSysName);
 	}
 
 	for (GenericObjectCreationNuggetAnimSet *animSet = m_animSets.m_begin;

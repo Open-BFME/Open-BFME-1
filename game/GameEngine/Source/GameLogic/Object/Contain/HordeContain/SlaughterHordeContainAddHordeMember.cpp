@@ -115,6 +115,8 @@ static __forceinline float randomReal(float lo, float hi, char *file, int line)
 }
 #define GameClientRandomValueReal(lo, hi, line) randomReal(lo, hi, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Contain\\HordeContain\\SlaughterHordeContain.cpp", line)
 
+// Same for the tracker query: its retail body is in ExperienceTrackerBFMEXfer.cpp.
+#define isAcceptingExperiencePoints isAcceptingExperiencePoints_LocalView
 class ExperienceTracker
 {
 public:
