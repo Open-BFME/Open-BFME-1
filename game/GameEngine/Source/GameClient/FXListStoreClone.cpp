@@ -32,8 +32,10 @@ public:
 	int count;
 };
 
-extern "C" unsigned char bfmeVftASAb[];
-extern "C" unsigned char bfmeVftASAc[];
+extern "C" unsigned char __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseA@@@")[];
+#define bfmeVftASAb __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseA@@@")
+extern "C" unsigned char __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseB@@@")[];
+#define bfmeVftASAc __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseB@@@")
 
 class __declspec(novtable) FxCopy0042CDF0 : public FXList, public Inner010EAD58
 {

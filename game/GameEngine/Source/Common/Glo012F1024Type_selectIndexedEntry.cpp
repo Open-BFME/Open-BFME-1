@@ -21,7 +21,8 @@ public:
 	BfmeRoomYC bfmeRoomYC();
 };
 
-extern BfmeRoomYC g_bfmeDefaultYC;
+extern "C" BfmeRoomYC __identifier("?TheEmptyString@AsciiString@@2V1@A");
+#define g_bfmeDefaultYC __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
 class GlobalData
 {

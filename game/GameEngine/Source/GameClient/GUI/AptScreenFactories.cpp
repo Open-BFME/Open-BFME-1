@@ -1134,8 +1134,10 @@ void * __stdcall createAptScreenScoreScreen( void *context )
 	return new BfmeAptScreenScoreScreen( context );
 }
 
-extern const void *BfmeAptScreenCampaignReviewVftable[];
-extern const void *BfmeAptScreenCampaignReviewSecondaryVftable[];
+extern "C" const void *__identifier("??_7AptCampaignReview@@6B_bfme_AptGameWindow@@@")[];
+#define BfmeAptScreenCampaignReviewVftable __identifier("??_7AptCampaignReview@@6B_bfme_AptGameWindow@@@")
+extern "C" const void *__identifier("??_7AptCampaignReview@@6BBfmeAptFunctorMarker@@@")[];
+#define BfmeAptScreenCampaignReviewSecondaryVftable __identifier("??_7AptCampaignReview@@6BBfmeAptFunctorMarker@@@")
 void *g_obj12F495C = 0;
 
 // These are the three template specializations used by CampaignReview's
@@ -1328,8 +1330,10 @@ void * __stdcall createAptScreenInGameChat( void *context )
 }
 
 // SpellStore.apt, retail 0x00105140, object 0x2D4 bytes.
-extern const void *BfmeAptScreenSpellStoreVftable[];
-extern const void *BfmeAptScreenSpellStoreSecondaryVftable[];
+extern "C" const void *__identifier("??_7BfmeAptScreenSpellStore@@6B_bfme_AptGameWindow@@@")[];
+#define BfmeAptScreenSpellStoreVftable __identifier("??_7BfmeAptScreenSpellStore@@6B_bfme_AptGameWindow@@@")
+extern "C" const void *__identifier("??_7BfmeAptScreenSpellStore@@6BBfmeAptFunctorMarker@@@")[];
+#define BfmeAptScreenSpellStoreSecondaryVftable __identifier("??_7BfmeAptScreenSpellStore@@6BBfmeAptFunctorMarker@@@")
 class BfmeAptScreenSpellStore;
 extern BfmeAptScreenSpellStore *g_purchaseScienceWindow;
 

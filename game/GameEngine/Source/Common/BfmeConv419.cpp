@@ -4,8 +4,10 @@
 #include "ascii_string.h"
 
 extern "C" unsigned char bfmeVftASAa[];
-extern "C" unsigned char bfmeVftASAb[];
-extern "C" unsigned char bfmeVftASAc[];
+extern "C" unsigned char __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseA@@@")[];
+#define bfmeVftASAb __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseA@@@")
+extern "C" unsigned char __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseB@@@")[];
+#define bfmeVftASAc __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseB@@@")
 extern "C" unsigned char bfmeVftFXList[];
 #pragma comment(linker, "/alternatename:_bfmeVftFXList=??_7FXList@@6B@")
 

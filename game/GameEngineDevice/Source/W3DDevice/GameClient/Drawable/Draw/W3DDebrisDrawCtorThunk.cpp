@@ -31,8 +31,12 @@ class Drawable;
 
 // The two vftables W3DDebrisDraw installs. Only the relocation site matters
 // here -- the linker-resolved address is supplied by retail.
-extern int W3DDebrisDraw_vftable;
-extern int W3DDebrisDraw_DebrisDrawInterface_vftable;
+extern "C" int __identifier("??_7W3DDebrisDraw@@6BDrawableModuleLayoutBase@@@");
+#define W3DDebrisDraw_vftable __identifier("??_7W3DDebrisDraw@@6BDrawableModuleLayoutBase@@@")
+// The type the compiler gives this table, which it also knows from the class below.
+typedef void (__cdecl *const W3DDebrisDrawInterfaceTable[2])(void);
+extern "C" W3DDebrisDrawInterfaceTable __identifier("??_7W3DDebrisDraw@@6BDebrisDrawInterface@@@");
+#define W3DDebrisDraw_DebrisDrawInterface_vftable __identifier("??_7W3DDebrisDraw@@6BDebrisDrawInterface@@@")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/DrawModule.h
 class DrawModule
@@ -82,7 +86,7 @@ W3DDebrisDraw::W3DDebrisDraw(Thing *thing, const ModuleData *moduleData)
 	: DrawModule(thing, moduleData)
 {
 	*(void *volatile *)this = &W3DDebrisDraw_vftable;
-	*(void *volatile *)((char *)this + 12) = &W3DDebrisDraw_DebrisDrawInterface_vftable;
+	*(void *volatile *)((char *)this + 12) = (void *)&W3DDebrisDraw_DebrisDrawInterface_vftable;
 	m_modelName = 0;
 	m_modelColor = -1;
 	m_animInitial = 0;
