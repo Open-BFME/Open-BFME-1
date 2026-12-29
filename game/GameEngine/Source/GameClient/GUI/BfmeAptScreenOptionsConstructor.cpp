@@ -54,24 +54,39 @@ struct FunctorBinding
 	FunctorMethod m_method;
 };
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?bfmeGo1072B@BfmeQ1072@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?has@Rva004653C0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477D80@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0055DBE0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeGo1075A@BfmeQ1075@@QAEHHED@Z" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005638b0@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva0055DBF0@@YAXXZ" )() throw( ... );
+
 // Primary APT/GameWindow view: 14 slots including the deleting destructor.
 // Placeholder slot names preserve observed stack widths and return carriers;
 // they are not proposed original method names.
 class BfmeAptScreenBase
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~BfmeAptScreenBase();
-	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
+	virtual void aptSlot1();
 	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot3(unsigned int);
-	virtual int aptSlot4(unsigned int, unsigned int);
-	virtual int aptSlot5();
-	virtual int aptSlot6();
-	virtual void *aptSlot7();
-	virtual int aptSlot8();
-	virtual int aptSlot9();
-	virtual bool aptSlot10();
-	virtual bool aptSlot11();
+	virtual void aptSlot3();
+	virtual void aptSlot4();
+	virtual void aptSlot5();
+	virtual void aptSlot6();
+	virtual void aptSlot7();
+	virtual void aptSlot8();
+	virtual void aptSlot9();
+	virtual void aptSlot10();
+	virtual void aptSlot11();
 	virtual void aptSlot12();
 	virtual void aptSlot13();
 private:
@@ -180,19 +195,19 @@ class __multiple_inheritance BfmeAptScreenOptions
 public:
 	BfmeAptScreenOptions( void *context );
 	virtual ~BfmeAptScreenOptions();
-	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
+	BFME_TABLE_SLOT( aptSlot1, BfmeAptScreenBase, "?bfmeGo1075A@BfmeQ1075@@QAEHHED@Z" )
 	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot3(unsigned int);
-	virtual int aptSlot4(unsigned int, unsigned int);
-	virtual int aptSlot5();
-	virtual int aptSlot6();
-	virtual void *aptSlot7();
-	virtual int aptSlot8();
-	virtual int aptSlot9();
-	virtual bool aptSlot10();
-	virtual bool aptSlot11();
-	virtual void aptSlot12();
-	virtual void aptSlot13();
+	BFME_TABLE_SLOT( aptSlot3, BfmeAptScreenBase, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( aptSlot4, BfmeAptScreenBase, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
+	BFME_TABLE_SLOT( aptSlot5, BfmeAptScreenBase, "?bfmeGo1072B@BfmeQ1072@@QAEHXZ" )
+	BFME_TABLE_SLOT( aptSlot6, BfmeAptScreenBase, "?is@Rva00477D80@@QBE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot7, BfmeAptScreenBase, "?m@Gen_005638b0@@QAEIXZ" )
+	BFME_TABLE_SLOT( aptSlot8, BfmeAptScreenBase, "?is@Rva00477DD0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot9, BfmeAptScreenBase, "?has@Rva004653C0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot10, BfmeAptScreenBase, "?m@Gen_004653e0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot11, BfmeAptScreenBase, "?Rva004653F0True@@YA_NXZ" )
+	BFME_TABLE_SLOT( aptSlot12, BfmeAptScreenBase, "?Rva0055DBE0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( aptSlot13, BfmeAptScreenBase, "?Rva0055DBF0@@YAXXZ" )
 private:
 	int m_field258;
 	int m_field25C;

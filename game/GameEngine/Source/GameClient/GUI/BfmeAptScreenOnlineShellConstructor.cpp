@@ -60,17 +60,31 @@ struct FunctorBinding
 	FunctorMethod m_method;
 };
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?m@Gen_0055dae0@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeNotifyZS@BfmeOwnerZS@@QAEHPAX00@Z" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva0055BD60@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?has@Rva004653C0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeClear@Gen_0055CCE0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
+extern "C" void __identifier( "?is@Rva00477D80@@QBE_NXZ" )() throw( ... );
+
 // Primary APT/GameWindow view: 14 slots including the deleting destructor.
 // Placeholder slot names preserve observed stack widths and return carriers;
 // they are not proposed original method names.
 class BfmeAptScreenBase
 {
 public:
+	BFME_TABLE_BASE
 	virtual ~BfmeAptScreenBase();
 	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot3(unsigned int);
-	virtual int aptSlot4(unsigned int, unsigned int);
+	virtual void aptSlot2();
+	virtual void aptSlot3();
+	virtual void aptSlot4();
 	// Retail primary vtable 0x01108F48 entry +0x14 (slot 5) holds the ILT
 	// thunk 0x00009219, which routes to the body at 0x0055D680 that
 	// OnlineShellShutdown.cpp already defines under its real name. C++
@@ -79,12 +93,12 @@ public:
 	// +0x14 instead of being appended as a fifteenth entry. The base's own
 	// vftable is not emitted in this TU, so no symbol is claimed for it.
 	virtual int shutdown();
-	virtual int aptSlot6();
-	virtual void *aptSlot7();
-	virtual int aptSlot8();
-	virtual int aptSlot9();
-	virtual bool aptSlot10();
-	virtual bool aptSlot11();
+	virtual void aptSlot6();
+	virtual void aptSlot7();
+	virtual void aptSlot8();
+	virtual void aptSlot9();
+	virtual void aptSlot10();
+	virtual void aptSlot11();
 	virtual void aptSlot12();
 	virtual void aptSlot13();
 private:
@@ -177,9 +191,9 @@ public:
 	BfmeAptScreenOnlineShell( void *context );
 	virtual ~BfmeAptScreenOnlineShell();
 	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
-	virtual int aptSlot3(unsigned int);
-	virtual int aptSlot4(unsigned int, unsigned int);
+	BFME_TABLE_SLOT( aptSlot2, BfmeAptScreenBase, "?bfmeNotifyZS@BfmeOwnerZS@@QAEHPAX00@Z" )
+	BFME_TABLE_SLOT( aptSlot3, BfmeAptScreenBase, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
+	BFME_TABLE_SLOT( aptSlot4, BfmeAptScreenBase, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
 	// Retail primary vtable 0x01108F48 entry +0x14 (slot 5) holds the ILT
 	// thunk 0x00009219, which routes to the body at 0x0055D680 that
 	// OnlineShellShutdown.cpp already defines under its real name. Spelling
@@ -188,14 +202,14 @@ public:
 	// overriding the base's same-named slot keeps the table at fourteen
 	// entries.
 	virtual int shutdown();
-	virtual int aptSlot6();
-	virtual void *aptSlot7();
-	virtual int aptSlot8();
-	virtual int aptSlot9();
-	virtual bool aptSlot10();
-	virtual bool aptSlot11();
-	virtual void aptSlot12();
-	virtual void aptSlot13();
+	BFME_TABLE_SLOT( aptSlot6, BfmeAptScreenBase, "?is@Rva00477D80@@QBE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot7, BfmeAptScreenBase, "?m@Gen_0055dae0@@QAEIXZ" )
+	BFME_TABLE_SLOT( aptSlot8, BfmeAptScreenBase, "?is@Rva00477DD0@@QBE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot9, BfmeAptScreenBase, "?has@Rva004653C0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot10, BfmeAptScreenBase, "?m@Gen_004653e0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( aptSlot11, BfmeAptScreenBase, "?Rva004653F0True@@YA_NXZ" )
+	BFME_TABLE_SLOT( aptSlot12, BfmeAptScreenBase, "?apply@Rva0055BD60@@QAEXXZ" )
+	BFME_TABLE_SLOT( aptSlot13, BfmeAptScreenBase, "?bfmeClear@Gen_0055CCE0@@QAEXXZ" )
 
 private:
 	bool m_active;

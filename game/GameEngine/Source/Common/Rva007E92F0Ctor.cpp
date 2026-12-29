@@ -1,3 +1,7 @@
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen007E9B10@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?get@Rva007E9040DwordField@@QBEHXZ" )() throw( ... );
+
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Retail 0x007E92F0: two base vptrs and a payload at +8.
 //
@@ -11,12 +15,14 @@
 class Q3MakeBaseA
 {
 public:
+    BFME_TABLE_BASE
     virtual void primary();
 };
 
 class Q3MakeBaseB
 {
 public:
+    BFME_TABLE_BASE
     virtual void secondary();
     void *m_payload;
     Q3MakeBaseB(void *payload) : m_payload(payload) {}
@@ -26,8 +32,8 @@ class Rva007E9B40Object : public Q3MakeBaseA, public Q3MakeBaseB
 {
 public:
     Rva007E9B40Object(void *payload);
-    virtual void primary();
-    virtual void secondary();
+    BFME_TABLE_SLOT( primary, Q3MakeBaseA, "??_GGen007E9B10@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( secondary, Q3MakeBaseB, "?get@Rva007E9040DwordField@@QBEHXZ" )
 };
 
 Rva007E9B40Object::Rva007E9B40Object(void *payload) : Q3MakeBaseB(payload) {}
