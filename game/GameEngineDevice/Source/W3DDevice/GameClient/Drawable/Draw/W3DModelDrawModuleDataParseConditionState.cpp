@@ -145,7 +145,85 @@ public:
 	Int m_defaultState;
 };
 
-extern const FieldParse Rva00D24718ModelConditionInfoFieldParse[];	// VA 0x01124718: Model Skeleton WeaponFireFXBone ...
+// Retail 0x01124718: every field of a model condition state.
+struct FieldParse
+{
+	const char *m_token;
+	void (*m_parse)(INI *, void *, void *, const void *);
+	const void *m_userData;
+	int m_offset;
+};
+
+// Retail 0x012BB584: this unit's own copy of the shadow names, as shadow.h gives every unit that asks for it.
+const char *Rva012BB584ShadowNames[] =
+{
+	"SHADOW_DECAL",
+	"SHADOW_VOLUME",
+	"SHADOW_VOLUME_NEW",
+	"SHADOW_DYNAMIC_PROJECTION",
+	"SHADOW_DIRECTIONAL_PROJECTION",
+	"SHADOW_ALPHA_DECAL",
+	"SHADOW_ADDITIVE_DECAL",
+	"SHADOW_VOLUME_NON_SELF_1",
+	"SHADOW_VOLUME_NON_SELF_2",
+	"SHADOW_VOLUME_NON_SELF_3",
+	"SHADOW_ALPHA_DECAL_DYNAMIC",
+	"SHADOW_ADDITIVE_DECAL_DYNAMIC",
+	"SHADOW_MERGE_DECAL",
+	0
+};
+
+extern "C" void __identifier("?parseModel@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?Open2ParseLowerAsciiString@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?bfmeGoEMA@@YAXPAXPAUBfmeThingEMA@@@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?bfmeGoCHG@@YAXPAXPAUBfmeThingCHG@@00@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBitString16@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseBoneNameKey@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseAngleReal@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern const FieldParse Rva00D24718ModelConditionInfoFieldParse[] =
+{
+	{ "Model", __identifier("?parseModel@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ "Skeleton", __identifier("?Open2ParseLowerAsciiString@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x34 },
+	{ "WeaponFireFXBone", __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x4c },
+	{ "WeaponLaunchBone", __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x7c },
+	{ "WeaponHideShowBone", __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x8c },
+	{ "WeaponRecoilBone", __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x5c },
+	{ "WeaponMuzzleFlash", __identifier("?parseWeaponBoneName@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x6c },
+	{ "ParticleSysBone", __identifier("?bfmeGoEMA@@YAXPAXPAUBfmeThingEMA@@@Z"), 0, 0x0 },
+	{ "OverrideTooltip", __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3c },
+	{ "FXEvent", __identifier("?bfmeGoCHG@@YAXPAXPAUBfmeThingCHG@@00@Z"), 0, 0x0 },
+	{ "RetainSubObjects", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x38 },
+	{ "Shadow", __identifier("?parseBitString16@INI@@SAXPAV1@PAX1PBX@Z"), Rva012BB584ShadowNames, 0xb8 },
+	{ "ShadowSizeX", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xc0 },
+	{ "ShadowSizeY", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xc4 },
+	{ "ShadowOffsetX", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xc8 },
+	{ "ShadowOffsetY", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xcc },
+	{ "ShadowSunAngle", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xe4 },
+	{ "ShadowTexture", __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xbc },
+	{ "ShadowOpacityStart", __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xd0 },
+	{ "ShadowOpacityFadeInTime", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xd4 },
+	{ "ShadowOpacityPeak", __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xd8 },
+	{ "ShadowOpacityFadeOutTime", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xdc },
+	{ "ShadowOpacityEnd", __identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xe0 },
+	{ "ShadowMaxHeight", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xe8 },
+	{ "ShadowOverrideLODVisibility", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xec },
+	{ "ShadowUseHouseColor", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xed },
+	{ "ShadowIsRotatingWithObject", __identifier("?parseBool@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xee },
+	{ "Turret", __identifier("?parseBoneNameKey@@YAXPAVINI@@PAX1PBX@Z"), 0, 0xf0 },
+	{ "TurretArtAngle", __identifier("?parseAngleReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xf8 },
+	{ "TurretPitch", __identifier("?parseBoneNameKey@@YAXPAVINI@@PAX1PBX@Z"), 0, 0xf4 },
+	{ "TurretArtPitch", __identifier("?parseAngleReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0xfc },
+	{ "AltTurret", __identifier("?parseBoneNameKey@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x108 },
+	{ "AltTurretArtAngle", __identifier("?parseAngleReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x110 },
+	{ "AltTurretPitch", __identifier("?parseBoneNameKey@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x10c },
+	{ "AltTurretArtPitch", __identifier("?parseAngleReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x114 },
+	{ 0, 0, 0, 0 }
+};
 
 static Bool doesStateExist( const ModelConditionVector &v, const ModelConditionFlags &f )
 {

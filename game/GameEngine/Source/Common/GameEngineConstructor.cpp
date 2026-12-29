@@ -169,7 +169,7 @@ public:
 };
 extern "C" unsigned int __identifier("?g_Va012A7244@@3PAHA");
 #define g_Va012A7244 __identifier("?g_Va012A7244@@3PAHA")
-extern unsigned int g_Va012A7248;
+unsigned int g_Va012A7248 = 0x73872468;
 
 class SubsystemInterface
 {

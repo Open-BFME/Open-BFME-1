@@ -12,7 +12,8 @@
 
 #include "ascii_string.h"
 
-extern char g_bfmeBufferAN[];
+// Retail 0x012F19F0. The size is not proven; the next known object starts 307 bytes on.
+char g_bfmeBufferAN[304];
 
 extern "C" void __identifier("?rva00893410InvokeStrings@@YAXPBDPAD0HZZ")() throw(...);
 static __forceinline void bfmeAssembleAN(int a, char *buffer, const char *text, int p3, int p4, int p5, int p6, int p7, int p8)

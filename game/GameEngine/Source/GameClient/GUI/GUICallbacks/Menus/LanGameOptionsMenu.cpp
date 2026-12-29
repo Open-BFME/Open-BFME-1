@@ -1621,7 +1621,7 @@ public:
 };
 
 void StartPressed( Bool );
-extern UnsignedInt g_Va012F3D44;
+UnsignedInt g_Va012F3D44 = 0;
 
 void LanGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 {

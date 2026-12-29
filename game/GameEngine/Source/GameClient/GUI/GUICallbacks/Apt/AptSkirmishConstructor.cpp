@@ -193,10 +193,10 @@ public:
 extern GameTextInterface *TheGameText;
 class BfmeAptScreenSkirmish;
 BfmeAptScreenSkirmish *Rva012F4B54Skirmish = 0;
-extern const char *Rva012B8044Image;
-extern const char *Rva012B8048Image;
-extern const char *Rva012B804CImage;
-extern const char *Rva012B8050Image;
+const char *Rva012B8044Image = "imgContainer/ImageA";
+const char *Rva012B8048Image = "imgContainer/ImageB";
+const char *Rva012B804CImage = "imgContainer/ImageC";
+const char *Rva012B8050Image = "imgContainer/ImageD";
 extern const char *Rva012B8054Image;
 extern const char *g_skirmishLevelIconImages[4];
 

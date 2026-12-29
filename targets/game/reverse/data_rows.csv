@@ -3125,3 +3125,12 @@ _rva00618600Names,0x012AA020,va,24,.data,game/GameEngine/Source/Common/Rva006186
 ?_PresetMultiplicativeShader@ShaderClass@@2V1@A,0x012D6E18,va,4,.data,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,retail value read at this address,claude-opus-5-6
 ?_PresetOpaqueSolidShader@ShaderClass@@2V1@A,0x012D6E38,va,4,.data,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,retail value read at this address,claude-opus-5-6
 ?detailAlphaShader@@3VShaderClass@@A,0x012BA78C,va,4,.data,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DBibBuffer.cpp,matched,retail value read at this address,claude-opus-5-6
+?g_bfmeParseVHG@@3PAUBfmeParseVHG@@A,0x01083270,va,96,.rdata,game/GameEngine/Source/Common/BfmeConv1361.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?g_Va012A7248@@3IA,0x012A7248,va,4,.data,game/GameEngine/Source/Common/GameEngineConstructor.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?Rva012B8044Image@@3PBDB,0x012B8044,va,4,.data,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSkirmishConstructor.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?Rva012B8048Image@@3PBDB,0x012B8048,va,4,.data,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSkirmishConstructor.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?Rva012B804CImage@@3PBDB,0x012B804C,va,4,.data,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSkirmishConstructor.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?Rva012B8050Image@@3PBDB,0x012B8050,va,4,.data,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSkirmishConstructor.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?g_Va0108066C@@3QBDB,0x0108066C,va,18,.rdata,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishPreferencesUserNameRemove.cpp,matched,value or table read from retail at this address,claude-opus-5-6
+?Rva012BB584ShadowNames@@3PAPBDA,0x012BB584,va,56,.data,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataParseConditionState.cpp,matched,table read from retail at this address,claude-opus-5-6
+?Rva00D24718ModelConditionInfoFieldParse@@3QBUFieldParse@@B,0x01124718,va,576,.rdata,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDrawModuleDataParseConditionState.cpp,matched,table read from retail at this address,claude-opus-5-6

@@ -49,7 +49,29 @@ public:
 	BfmeFieldVHG m_bfmeArr[64];
 };
 
-extern BfmeParseVHG g_bfmeParseVHG[];
+// Retail 0x01083270: the fields of one player slot.
+struct BfmeParseVHG
+{
+	const char *m_token;
+	void (*m_parse)(class INI *, void *, void *, const void *);
+	const void *m_userData;
+	int m_offset;
+};
+
+extern "C" void __identifier("?parseHuman@@YAXPAVINI@@PAX1PBX@Z")(class INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseComputer@@YAXPAVINI@@PAX1PBX@Z")(class INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseLoadAIScripts@@YAXPAVINI@@PAX1PBX@Z")(class INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseForcePlayerTeam@@YAXPAVINI@@PAX1PBX@Z")(class INI *, void *, void *, const void *);
+extern "C" void __identifier("?Rva000C15A0ParseAsciiSet@@YAXPAVINI@@PAX1PBX@Z")(class INI *, void *, void *, const void *);
+BfmeParseVHG g_bfmeParseVHG[] =
+{
+	{ "Human", __identifier("?parseHuman@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ "Computer", __identifier("?parseComputer@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ "LoadAIScripts", __identifier("?parseLoadAIScripts@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ "ForcePlayerTeam", __identifier("?parseForcePlayerTeam@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ "AllowedFactions", __identifier("?Rva000C15A0ParseAsciiSet@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
+	{ 0, 0, 0, 0 }
+};
 
 class BfmeIniVHG
 {

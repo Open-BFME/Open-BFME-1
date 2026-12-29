@@ -44,7 +44,7 @@ public:
 };
 
 // ?parseModel@@YAXPAVINI@@PAX1PBX@Z
-static __declspec(noinline) void parseModel( INI *ini, void *instance, void *, const void * )
+__declspec(noinline) void parseModel( INI *ini, void *instance, void *, const void * )
 {
 	ModelConditionInfo *self = (ModelConditionInfo *)instance;
 	if( !self )

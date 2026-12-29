@@ -12,7 +12,7 @@
 // "SkirmishStats.ini" appended to the translated profile name, retail
 // 0x0108066C.  No dir32 record names this address, so it keeps an
 // address-derived name.
-extern const char g_Va0108066C[];
+extern const char g_Va0108066C[] = "SkirmishStats.ini";
 
 class UnicodeString;
 class AsciiString;
