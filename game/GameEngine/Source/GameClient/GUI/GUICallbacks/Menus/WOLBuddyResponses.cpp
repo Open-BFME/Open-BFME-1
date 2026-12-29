@@ -43,6 +43,9 @@ inline UnicodeString &UnicodeString::operator=(const UnicodeString &s)
 #define GP_OFFLINE 0
 #define GP_ONLINE 1
 #define GP_RECV_GAME_INVITE 4
+class BuddyInfoBodyView {};
+extern "C" void __identifier( "??4Rva004E9B70@@QAEAAV0@ABV0@@Z" )() throw( ... );
+
 class BuddyInfo
 {
   public:
@@ -50,7 +53,13 @@ class BuddyInfo
 	AsciiString m_name, m_email, m_countryCode;
 	int m_status;
 	UnicodeString m_statusString, m_locationString;
-	BuddyInfo &operator=(const BuddyInfo &);
+	__declspec( noinline ) BuddyInfo &operator=( const BuddyInfo & a0 )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); BuddyInfo & ( BuddyInfoBodyView::*member )( const BuddyInfo & ); } call;
+		call.symbol = &__identifier( "??4Rva004E9B70@@QAEAAV0@ABV0@@Z" );
+		return ( ( ( BuddyInfoBodyView * )( void * )this )->*call.member )( a0 );
+	}
 	~BuddyInfo();
 };
 typedef std::map<int, BuddyInfo> BuddyInfoMap;

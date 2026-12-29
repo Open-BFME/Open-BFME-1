@@ -150,10 +150,19 @@ public:
 	~AudioEventRTS();
 };
 
-class Rva00027D81MultiBase
+class Rva00027D81MultiBaseBodyView {};
+extern "C" void __identifier( "??1GameClient@@UAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) Rva00027D81MultiBase
 {
 public:
-	virtual ~Rva00027D81MultiBase();
+	virtual __declspec( noinline ) ~Rva00027D81MultiBase()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Rva00027D81MultiBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1GameClient@@UAE@XZ" );
+		( ( ( Rva00027D81MultiBaseBodyView * )( void * )this )->*call.member )();
+	}
 
 	unsigned int m_pad[ 1 ];
 };

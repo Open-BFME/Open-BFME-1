@@ -46,10 +46,19 @@ extern "C" void __identifier("?m@Gen_00113a20@@QAE_NXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00113a30@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00113a40@@QAEHXZ")() throw(...);
 
-class W3DTankDrawModuleDataBase
+class W3DTankDrawModuleDataBaseBodyView {};
+extern "C" void __identifier( "??1S4Base0077C1F0@@UAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) W3DTankDrawModuleDataBase
 {
 public:
-	virtual ~W3DTankDrawModuleDataBase();
+	virtual __declspec( noinline ) ~W3DTankDrawModuleDataBase()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( W3DTankDrawModuleDataBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1S4Base0077C1F0@@UAE@XZ" );
+		( ( ( W3DTankDrawModuleDataBaseBodyView * )( void * )this )->*call.member )();
+	}
 	char m_baseFields[0x158];
 	W3DTankDrawModuleDataBase();
 	BFME_TABLE_BASE

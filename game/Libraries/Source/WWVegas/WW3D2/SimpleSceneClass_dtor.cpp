@@ -37,7 +37,7 @@ class BfmeSceneVectorElement
 {
 public:
     ~BfmeSceneVectorElement();
-    static void operator delete[](void *ptr);
+    static __forceinline void operator delete[](void *ptr) { ::operator delete[](ptr); }
     unsigned char pad[0x1c];
 };
 

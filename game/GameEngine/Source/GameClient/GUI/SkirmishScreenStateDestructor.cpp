@@ -29,10 +29,19 @@ private:
 	unsigned char m_data[0x40];
 };
 
+class Gen00529110ElementBodyView {};
+extern "C" void __identifier( "?m@Gen_004b5a70@@QAEXXZ" )() throw( ... );
+
 class Gen00529110Element
 {
 public:
-	~Gen00529110Element();
+	__declspec( noinline ) ~Gen00529110Element()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen00529110ElementBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?m@Gen_004b5a70@@QAEXXZ" );
+		( ( ( Gen00529110ElementBodyView * )( void * )this )->*call.member )();
+	}
 private:
 	int m_data;
 };

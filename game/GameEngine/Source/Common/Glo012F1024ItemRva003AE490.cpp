@@ -17,7 +17,6 @@ struct Glo012F1024Item32
 	AsciiString rva003AD3B0() const;
 	AsciiString rva003AD3E0() const;
 	AsciiString rva003AD410() const;
-	ICoord2D rva003ACA10() const;
 	Bool getFlag10() const { return m_flag10; }
 	Real getValue1C() const { return m_value1C; }
 
@@ -27,6 +26,16 @@ private:
 	char m_pad14[8];
 	Real m_value1C;
 };
+
+extern "C" void __identifier( "?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ" )() throw( ... );
+// The matched body behind this call, still filed under another name.
+typedef ICoord2D ( Glo012F1024Item32::*rva003ACA10BodyFn )() const;
+static __forceinline rva003ACA10BodyFn rva003ACA10Body()
+{
+	union { void ( *symbol )(); rva003ACA10BodyFn member; } call;
+	call.symbol = &__identifier( "?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ" );
+	return call.member;
+}
 
 class Glo012F1028Type
 {
@@ -46,7 +55,7 @@ private:
 	static __forceinline void show(const Glo012F1024Item32 &entry, const AsciiString &third,
 		const AsciiString &second, const AsciiString &first)
 	{
-		Glo012F1028->rva003C0250(third, entry.rva003ACA10(), entry.getFlag10(), second, first,
+		Glo012F1028->rva003C0250(third, (entry.*rva003ACA10Body())(), entry.getFlag10(), second, first,
 			entry.getValue1C());
 	}
 

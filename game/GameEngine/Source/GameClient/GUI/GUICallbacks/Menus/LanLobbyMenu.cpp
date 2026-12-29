@@ -181,10 +181,19 @@ private:
 	void *m_data;
 };
 
+class BFMELANPreferenceMapBodyView {};
+extern "C" void __identifier( "??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z" )() throw( ... );
+
 class BFMELANPreferenceMap
 {
 public:
-	__declspec(nothrow) void *find( const BFMELANPreferenceKey &key );
+	__declspec( noinline ) __declspec( nothrow ) void *find( const BFMELANPreferenceKey & key )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void * ( BFMELANPreferenceMapBodyView::*member )( const BFMELANPreferenceKey & ); } call;
+		call.symbol = &__identifier( "??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080600Value@@URva00080600KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080600Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080600Value@@@1@ABVAsciiString@@@Z" );
+		return ( ( ( BFMELANPreferenceMapBodyView * )( void * )this )->*call.member )( key );
+	}
 };
 
 Int LANPreferences::getNumRemoteIPs(void)

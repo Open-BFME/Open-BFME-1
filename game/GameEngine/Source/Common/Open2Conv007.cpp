@@ -49,10 +49,19 @@ extern "C" int __identifier("?rva01346DD8@@3IA");
 extern "C" int __identifier("?g_bfmeBlendSrc@@3HA");
 #define g_open2ResetB __identifier("?g_bfmeBlendSrc@@3HA")
 
+class Open2HubBodyView {};
+extern "C" void __identifier( "?Rva0078C440@Rva00785FD0Renderer@@QAEXXZ" )() throw( ... );
+
 class Open2Hub
 {
 public:
-	void finish( void );
+	__declspec( noinline ) void finish()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Open2HubBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?Rva0078C440@Rva00785FD0Renderer@@QAEXXZ" );
+		( ( ( Open2HubBodyView * )( void * )this )->*call.member )();
+	}
 };
 
 void bfmeResetGlobals( void );				// retail 0x009336B0

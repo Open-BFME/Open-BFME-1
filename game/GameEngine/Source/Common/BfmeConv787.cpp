@@ -71,11 +71,20 @@ public:
 	unsigned char m_bfmeBody[0x58];
 };
 
+class BfmeStrAVTVBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+
 class BfmeStrAVTV
 {
 public:
 	BfmeStrAVTV(const BfmeStrAVTV &other);
-	~BfmeStrAVTV();
+	__declspec( noinline ) ~BfmeStrAVTV()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( BfmeStrAVTVBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		( ( ( BfmeStrAVTVBodyView * )( void * )this )->*call.member )();
+	}
 
 	char *m_bfme00;
 };

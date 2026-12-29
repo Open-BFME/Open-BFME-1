@@ -152,11 +152,20 @@ public:
 	virtual void subsystemInterfaceSlot15() = 0;
 };
 
+class BfmeSlotVNHBodyView {};
+extern "C" void __identifier( "??1?$pair@$$CBUGen_t_004672a0_k4@@UGen_t_004672a0_p12cd@@@_STL@@QAE@XZ" )() throw( ... );
+
 class BfmeSlotVNH
 {
 public:
 	BfmeSlotVNH();                                             ///< pinned 0x0004A5DE
-	~BfmeSlotVNH();                                            ///< pinned 0x00018246
+	__declspec( noinline ) ~BfmeSlotVNH()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( BfmeSlotVNHBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$pair@$$CBUGen_t_004672a0_k4@@UGen_t_004672a0_p12cd@@@_STL@@QAE@XZ" );
+		( ( ( BfmeSlotVNHBodyView * )( void * )this )->*call.member )();
+	}                                            ///< pinned 0x00018246
 
 private:
 	unsigned int m_words[5];

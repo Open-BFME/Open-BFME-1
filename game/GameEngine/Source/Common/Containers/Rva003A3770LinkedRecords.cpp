@@ -50,6 +50,9 @@ static __forceinline void zeroPoint(Coord3D &point)
     point.z = 0.0f;
 }
 
+class Rva003A35A0ElementBodyView {};
+extern "C" void __identifier( "??0Rva003A1120@@QAE@ABV0@@Z" )() throw( ... );
+
 struct Rva003A35A0Element
 {
     int m_key;
@@ -62,7 +65,13 @@ struct Rva003A35A0Element
     Rva003A35A0Element();
     Rva003A35A0Element(const Rva003A35A0Element &);
     ~Rva003A35A0Element();
-    Rva003A35A0Element &operator=(const Rva003A35A0Element &);
+    __declspec( noinline ) Rva003A35A0Element &operator=( const Rva003A35A0Element & a0 )
+    {
+        // The matched body this call reaches, still filed under another name.
+        union { void ( *symbol )(); Rva003A35A0Element & ( Rva003A35A0ElementBodyView::*member )( const Rva003A35A0Element & ); } call;
+        call.symbol = &__identifier( "??0Rva003A1120@@QAE@ABV0@@Z" );
+        return ( ( ( Rva003A35A0ElementBodyView * )( void * )this )->*call.member )( a0 );
+    }
     Rva003A35A0Element *rva003A25A0(const Waypoint *);
     // ?clear@Rva003A35A0Element@@QAEXXZ absent-from-retail
     __forceinline void clear()

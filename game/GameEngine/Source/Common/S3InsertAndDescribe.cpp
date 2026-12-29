@@ -34,19 +34,46 @@ struct BfmeInsertCompareA
 	bool operator()(void *pending, void *element);		// ILT 0x00024B81
 };
 
+class BfmeInsertCompareBBodyView {};
+extern "C" void __identifier( "??RQ4Sort004566F0@@QBE_NHH@Z" )() throw( ... );
+
 struct BfmeInsertCompareB
 {
-	bool operator()(void *pending, void *element);		// ILT 0x00024055
+	__declspec( noinline ) bool operator()( void * pending, void * element )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); bool ( BfmeInsertCompareBBodyView::*member )( void *, void * ); } call;
+		call.symbol = &__identifier( "??RQ4Sort004566F0@@QBE_NHH@Z" );
+		return ( ( ( BfmeInsertCompareBBodyView * )( void * )this )->*call.member )( pending, element );
+	}		// ILT 0x00024055
 };
+
+class BfmeInsertCompareCBodyView {};
+extern "C" void __identifier( "??RS4Cmp00452A50@@QBE_NHH@Z" )() throw( ... );
 
 struct BfmeInsertCompareC
 {
-	bool operator()(void *pending, void *element);		// ILT 0x00039CB1
+	__declspec( noinline ) bool operator()( void * pending, void * element )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); bool ( BfmeInsertCompareCBodyView::*member )( void *, void * ); } call;
+		call.symbol = &__identifier( "??RS4Cmp00452A50@@QBE_NHH@Z" );
+		return ( ( ( BfmeInsertCompareCBodyView * )( void * )this )->*call.member )( pending, element );
+	}		// ILT 0x00039CB1
 };
+
+class BfmeInsertCompareDBodyView {};
+extern "C" void __identifier( "??RQ4Sort00755050@@QBE_NHH@Z" )() throw( ... );
 
 struct BfmeInsertCompareD
 {
-	bool operator()(void *pending, void *element);		// ILT 0x0002952D
+	__declspec( noinline ) bool operator()( void * pending, void * element )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); bool ( BfmeInsertCompareDBodyView::*member )( void *, void * ); } call;
+		call.symbol = &__identifier( "??RQ4Sort00755050@@QBE_NHH@Z" );
+		return ( ( ( BfmeInsertCompareDBodyView * )( void * )this )->*call.member )( pending, element );
+	}		// ILT 0x0002952D
 };
 
 // ?bfmeLinearInsert_00340860@@YAXPAPAXPAXUBfmeInsertCompareA@@@Z

@@ -29,6 +29,9 @@
 #pragma intrinsic(strcpy)
 
 class ProductionPrerequisite;
+class S4Elem007746E0BodyView {};
+extern "C" void __identifier( "??4BfmeRecESD@@QAEAAV0@ABV0@@Z" )() throw( ... );
+
 namespace _STL {
 template <> ProductionPrerequisite *vector<ProductionPrerequisite>::erase(ProductionPrerequisite *first, ProductionPrerequisite *last);
 }
@@ -364,7 +367,13 @@ public:
 	S4Elem007746E0();
 	S4Elem007746E0(const S4Elem007746E0 &that);
 	~S4Elem007746E0();
-	S4Elem007746E0 &operator=(const S4Elem007746E0 &that);
+	__declspec( noinline ) S4Elem007746E0 &operator=( const S4Elem007746E0 & that )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); S4Elem007746E0 & ( S4Elem007746E0BodyView::*member )( const S4Elem007746E0 & ); } call;
+		call.symbol = &__identifier( "??4BfmeRecESD@@QAEAAV0@ABV0@@Z" );
+		return ( ( ( S4Elem007746E0BodyView * )( void * )this )->*call.member )( that );
+	}
 	_STL::string m_name;
 	_STL::string m_subName;
 	int m_18[3];

@@ -63,6 +63,9 @@ private:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
+class UnicodeStringBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@G@@AAEXXZ" )() throw( ... );
+
 class UnicodeString
 {
 public:
@@ -87,7 +90,13 @@ public:
 			*(const StringBase<WideChar> *)&other);
 	}
 
-	void destroyNodeValue();
+	__declspec( noinline ) void destroyNodeValue()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( UnicodeStringBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@G@@AAEXXZ" );
+		( ( ( UnicodeStringBodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	void *m_data;

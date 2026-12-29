@@ -19,6 +19,14 @@ extern template std::basic_string<char, std::char_traits<char>, std::allocator<c
 // differ in every one, so no two share a masked byte pattern.
 
 void bfmeForward_0005C450(void);
+class Gen_00C6FC90TargetBodyView {};
+extern "C" void __identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" )() throw( ... );
+
+class Gen_00C6FCA0TargetBodyView {};
+
+class Gen_00C6FCB0TargetBodyView {};
+extern "C" void __identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" )() throw( ... );
+
 namespace ATL
 {
 class CImage
@@ -62,7 +70,13 @@ class Gen_00C6FC90Target
 {
 public:
 	unsigned int m_storage[4];
-	void bfmeForward(void);					// retail 0x0003F76A
+	__declspec( noinline ) void bfmeForward()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen_00C6FC90TargetBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( Gen_00C6FC90TargetBodyView * )( void * )this )->*call.member )();
+	}					// retail 0x0003F76A
 };
 
 extern Gen_00C6FC90Target TheBfmeObject_00C6FC90;		// 0x12ed55c
@@ -70,7 +84,13 @@ class Gen_00C6FCA0Target
 {
 public:
 	unsigned int m_storage[4];
-	void bfmeForward(void);					// retail 0x0003F76A
+	__declspec( noinline ) void bfmeForward()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen_00C6FCA0TargetBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00075f60_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( Gen_00C6FCA0TargetBodyView * )( void * )this )->*call.member )();
+	}					// retail 0x0003F76A
 };
 
 extern Gen_00C6FCA0Target TheBfmeObject_00C6FCA0;		// 0x12ed548
@@ -78,7 +98,13 @@ class Gen_00C6FCB0Target
 {
 public:
 	unsigned int m_storage[4];
-	void bfmeForward(void);					// retail 0x0003FC29
+	__declspec( noinline ) void bfmeForward()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Gen_00C6FCB0TargetBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00075ea0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( Gen_00C6FCB0TargetBodyView * )( void * )this )->*call.member )();
+	}					// retail 0x0003FC29
 };
 
 extern Gen_00C6FCB0Target TheBfmeObject_00C6FCB0;		// 0x12ed534

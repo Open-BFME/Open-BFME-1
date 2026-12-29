@@ -22,6 +22,9 @@ public:
 	};
 };
 
+class Rva003A35A0ElementBodyView {};
+extern "C" void __identifier( "??0Rva003A1120@@QAE@ABV0@@Z" )() throw( ... );
+
 struct Rva003A35A0Element : public FlightDeckBehavior::RunwayInfo
 {
 	int prefix[41];
@@ -30,7 +33,13 @@ struct Rva003A35A0Element : public FlightDeckBehavior::RunwayInfo
 
 	Rva003A35A0Element();
 	Rva003A35A0Element(const Rva003A35A0Element &);
-	Rva003A35A0Element &operator=(const Rva003A35A0Element &other);
+	__declspec( noinline ) Rva003A35A0Element &operator=( const Rva003A35A0Element & other )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); Rva003A35A0Element & ( Rva003A35A0ElementBodyView::*member )( const Rva003A35A0Element & ); } call;
+		call.symbol = &__identifier( "??0Rva003A1120@@QAE@ABV0@@Z" );
+		return ( ( ( Rva003A35A0ElementBodyView * )( void * )this )->*call.member )( other );
+	}
 };
 
 

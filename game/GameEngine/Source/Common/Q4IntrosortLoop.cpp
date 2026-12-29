@@ -68,7 +68,19 @@
 Q4_SORT_COMPARATOR( 0034BFC0 )
 Q4_SORT_COMPARATOR( 003D15A0 )
 Q4_SORT_COMPARATOR( 004566F0 )
-Q4_SORT_COMPARATOR( 004567A0 )
+class Q4Sort004567A0BodyView {};
+extern "C" void __identifier( "??RS4Cmp00452A50@@QBE_NHH@Z" )() throw( ... );
+struct Q4Sort004567A0
+{
+	void *m_state;
+	__declspec( noinline ) bool operator()( int a, int b ) const
+	{
+		// The matched comparator at this address, filed under another name.
+		union { void ( *symbol )(); bool ( Q4Sort004567A0BodyView::*member )( int, int ) const; } call;
+		call.symbol = &__identifier( "??RS4Cmp00452A50@@QBE_NHH@Z" );
+		return ( ( ( const Q4Sort004567A0BodyView * )( const void * )this )->*call.member )( a, b );
+	}
+};
 Q4_SORT_COMPARATOR( 00483F70 )
 Q4_SORT_COMPARATOR( 005156D0 )
 Q4_SORT_COMPARATOR( 00533470 )
