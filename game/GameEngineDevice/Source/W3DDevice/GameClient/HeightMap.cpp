@@ -944,7 +944,7 @@ Int HeightMapRenderObjClass::updateVBForLightOptimized(DX8VertexBufferClass	*pVB
 The coordinates in partialRange are map cell coordinates, relative to the entire map.
 The vertex coordinates and texture coordinates, as well as static lighting are updated.
 */
-// ?doPartialUpdate@HeightMapRenderObjClass@@UAEXABUIRegion2D@@PAVWorldHeightMap@@PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z: retail body is in HeightMapRenderObjClass_doPartialUpdate.cpp
+// ?doPartialUpdate@HeightMapRenderObjClass@@UAEXABUIRegion2D@@PAVWorldHeightMap@@PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z: the body once cited here, HeightMapRenderObjClass_doPartialUpdate.cpp, is FlatHeightMapRenderObjClass's 0x006D1D80
 
 //=============================================================================
 // HeightMapRenderObjClass::updateBlock
