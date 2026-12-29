@@ -26,3 +26,9 @@ had one such view pin, and neither is needed:
   needs its `/alternatename`.
 
 With the views gone, calls use the canonical names. The check itself is unchanged.
+
+## One byte short: `0x006B8A60`
+
+`MilesAudioManager::rva006B8A60` had 1,779 bytes and ended inside its table: the five
+addresses start at `0x006B9140` and the last one ends at `0x006B9153`, so the body has
+1,780 bytes. Int3 padding starts at `0x006B9154`.
