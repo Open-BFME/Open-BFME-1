@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <vector>
 
-#include "../../Include/Common/Enums/ScienceType.h"
-
 struct Gen_t_004353c0_p8cd
 {
 	int m_data[2];
@@ -79,13 +77,12 @@ Gen0000D33C::~Gen0000D33C()
 
 	BfmeItemKA **begin = g_bfmeBegKA;
 	BfmeItemKA **end = g_bfmeEndKA;
-	ScienceType value = (ScienceType)(unsigned int)this;
-	const ScienceType *found = std::find(
-		(const ScienceType *)begin, (const ScienceType *)end, value);
-	if (found != (const ScienceType *)end)
+	BfmeItemKA *value = (BfmeItemKA *)this;
+	BfmeItemKA **found = std::find(begin, end, value);
+	if (found != end)
 	{
-		const ScienceType *next = found + 1;
-		if (next != (const ScienceType *)end)
+		BfmeItemKA **next = found + 1;
+		if (next != end)
 		{
 			memmove(
 				(void *)found, next, (unsigned int)((char *)end - (char *)next));
