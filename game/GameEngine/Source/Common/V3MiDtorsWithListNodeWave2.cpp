@@ -34,6 +34,11 @@
 // target.
 
 
+#include "../../Include/Common/bfme_table_slot.h"
+// Retail leaves these slots pure: they hold __purecall (0x0088C500).
+extern "C" int __cdecl _purecall(void);
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
+
 struct GenOwner_006fa270;
 
 struct GenNode_006fa270
@@ -62,7 +67,8 @@ public:
 class V3Vt1073744
 {
 public:
-	virtual void slot0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot0, V3Vt1073744, "?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z" )
 	virtual ~V3Vt1073744() {}
 };
 
@@ -70,7 +76,7 @@ public:
 class V3Vt107375C
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt107375C() {}
 };
 
@@ -78,7 +84,7 @@ public:
 class V3Vt1073760
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt1073760() {}
 };
 
@@ -86,7 +92,7 @@ public:
 class V3Vt110F978
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F978() {}
 };
 
@@ -94,7 +100,7 @@ public:
 class V3Vt110F9E4
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F9E4() {}
 };
 
@@ -102,7 +108,7 @@ public:
 class V3Vt110F9E8
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F9E8() {}
 };
 
@@ -110,7 +116,7 @@ public:
 class V3Vt110FA14
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110FA14() {}
 };
 
@@ -118,7 +124,7 @@ public:
 class V3Vt110F97C
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F97C() {}
 };
 
@@ -126,7 +132,7 @@ public:
 class V3Vt110F9AC
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F9AC() {}
 	int m_unreconstructed_04;
 };
@@ -135,7 +141,7 @@ public:
 class V3Vt110F9CC
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt110F9CC() {}
 };
 
@@ -143,7 +149,7 @@ public:
 class V3Vt111081C
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt111081C() {}
 };
 
@@ -151,7 +157,7 @@ public:
 class V3Vt111082C
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt111082C() {}
 };
 
@@ -159,7 +165,7 @@ public:
 class V3Vt1110830
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt1110830() {}
 };
 
@@ -167,7 +173,7 @@ public:
 class V3Vt1110834
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt1110834() {}
 };
 
@@ -175,7 +181,7 @@ public:
 class V3Vt1110898
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt1110898() {}
 };
 
@@ -183,7 +189,7 @@ public:
 class V3Vt111089C
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt111089C() {}
 };
 

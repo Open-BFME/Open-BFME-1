@@ -49,6 +49,11 @@
 // The three-base implicit destructor inlines the head's, which needs the node's
 // inline destructor; this TU emits it out of line and no ledger row claims it here.
 
+#include "../../Include/Common/bfme_table_slot.h"
+// Retail leaves these slots pure: they hold __purecall (0x0088C500).
+extern "C" int __cdecl _purecall(void);
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
+
 struct GenOwner_006fa270;
 
 struct GenNode_006fa270
@@ -77,7 +82,8 @@ public:
 class V3Vt01073744
 {
 public:
-	virtual void slot0();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot0, V3Vt01073744, "?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z" )
 	virtual ~V3Vt01073744() {}
 };
 
@@ -85,7 +91,7 @@ public:
 class V3Vt0110F9CC
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt0110F9CC() {}
 };
 
@@ -93,7 +99,7 @@ public:
 class V3Vt0110F9AC
 {
 public:
-	virtual void slot0();
+	virtual void slot0() { _purecall(); }
 	virtual ~V3Vt0110F9AC() {}
 	int m_unreconstructed_04;
 };

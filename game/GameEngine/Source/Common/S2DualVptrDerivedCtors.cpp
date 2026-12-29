@@ -32,11 +32,14 @@
 // keep their retail offsets.
 #include "Lib/BaseType.h"
 #include "subsystem_interface.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 
 class GenBase01073744
 {
 public:
-	virtual void keepSecond();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( keepSecond, GenBase01073744, "?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z" )
 };
 
 // The first base under the name the DIR32 record gives this class's first table.

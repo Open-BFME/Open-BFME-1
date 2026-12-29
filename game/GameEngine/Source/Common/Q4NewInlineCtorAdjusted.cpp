@@ -3,6 +3,8 @@
 extern "C" void __identifier("?Rva005E5E20Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_00007289@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva005E5E30Named@@QBEPBDXZ")() throw(...);
+// Retail leaves these slots pure: they hold __purecall (0x0088C500).
+extern "C" int __cdecl _purecall(void);
 
 //
 // Seven 102-byte __thiscall members identical in shape to
@@ -322,7 +324,7 @@ public:
 class PolymorphicVptrBase01073760
 {
 public:
-	virtual void unusedVirtual(void);
+	virtual void unusedVirtual(void) { _purecall(); }
 	virtual ~PolymorphicVptrBase01073760(void) { }
 };
 

@@ -46,12 +46,17 @@ inline Drawable *AsDrawable(Thing *thing)
 	return thing ? thing->asDrawableMeth() : 0;
 }
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva00113990Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00113E50Named@@QBEPBDXZ")() throw(...);
+
 class Module
 {
 public:
 	Module(const ModuleData *moduleData) : m_moduleData(moduleData) {}
 	virtual ~Module();
-	virtual void moduleAnchor();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( moduleAnchor, Module, "?Rva00113990Noop@@YAXXZ" )
 
 private:
 	const ModuleData *m_moduleData;
@@ -61,7 +66,7 @@ class DrawableModule : public Module
 {
 public:
 	DrawableModule(Thing *thing, const ModuleData *moduleData);
-	virtual void drawableModuleAnchor();
+	BFME_TABLE_SLOT( drawableModuleAnchor, DrawableModule, "?name@Rva00113E50Named@@QBEPBDXZ" )
 
 private:
 	Drawable *m_drawable;

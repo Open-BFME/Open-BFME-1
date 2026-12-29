@@ -74,6 +74,10 @@ extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( slot, Rva0047CF90, "??_GRva0047CFA0Deleting@@UAEPAXI@Z" )
 
+// Retail leaves these two slots pure.
+#define Rva00756C70_SLOTS virtual void slot() = 0;
+#define Rva0075B850_SLOTS virtual void slot() = 0;
+
 #define BFME_VFPTR_CTOR( NAME )                                           \
 	class NAME                                                             \
 	{                                                                      \
@@ -217,9 +221,9 @@ BFME_VFPTR_CTOR( Rva006C5DA0 )
 BFME_VFPTR_CTOR( Rva006F6080 )
 BFME_VFPTR_CTOR( Rva006F6270 )
 BFME_VFPTR_CTOR( Rva00750540 )
-BFME_VFPTR_CTOR( Rva00756C70 )
+BFME_VFPTR_TABLE_CTOR( Rva00756C70 )
 BFME_VFPTR_CTOR( Rva00759E90 )
-BFME_VFPTR_CTOR( Rva0075B850 )
+BFME_VFPTR_TABLE_CTOR( Rva0075B850 )
 BFME_VFPTR_CTOR( Rva00782CB0 )
 BFME_VFPTR_CTOR( Rva00782D50 )
 BFME_VFPTR_CTOR( Rva00783780 )

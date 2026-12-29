@@ -10,13 +10,18 @@ __forceinline void rva0058BED0Register( int id, int value )
 }
 int g_rva0058BED0NextId;
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeSet@Gen_005891E0@@QAEXMM@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoBOG@BfmeThingBOG@@QAEXXZ")() throw(...);
+
 class Rva0058BF70Base
 {
 public:
 	Rva0058BF70Base() : m_value( 0 ) {}
 	virtual ~Rva0058BF70Base() {}
-	virtual void slot1();
-	virtual void slot2();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot1, Rva0058BF70Base, "?bfmeSet@Gen_005891E0@@QAEXMM@Z" )
+	BFME_TABLE_SLOT( slot2, Rva0058BF70Base, "?bfmeGoBOG@BfmeThingBOG@@QAEXXZ" )
 
 protected:
 	int m_value;
