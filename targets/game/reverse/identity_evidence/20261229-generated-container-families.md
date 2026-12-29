@@ -59,3 +59,68 @@ The tree `clear` at `0x004489A0` calls `_M_erase` at `0x00443DF0`. The bodies in
 | `0x00449A50` | 54 | 0.016 | `??0?$map@VAsciiString@@PAVNamedTimerInfo@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@4@@_STL@@QAE@XZ` |
 | `0x00449AA0` | 21 | 0.250 | `?find@?$map@VAsciiString@@PAVNamedTimerInfo@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@4@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@2@@2@ABVAsciiString@@@Z` |
 | `0x00449B70` | 21 | 0.214 | `?lower_bound@?$map@VAsciiString@@PAVNamedTimerInfo@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@4@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@2@@2@ABVAsciiString@@@Z` |
+
+## The GameSpy message queues: `deque` and `allocator` of eight request and response types
+
+`PingRequest`, `PingResponse`, `PSRequest`, `PSResponse`, `PeerRequest`, `PeerResponse`, `GameResultsResponse` and `BuddyRequest`. Each group sits with its own queue class: the buddy queue at `0x0063B370`, game results at `0x00640370`, peer at `0x00644240`, persistent storage at `0x00652570` and pinger at `0x0065EB70`. The queue destructors at `0x00658AF0` (persistent storage) and `0x006609D0` (pinger) call the matching `_M_destroy_nodes`.
+
+`0x00644510`, `0x00644590`, `0x00652750` and `0x006527D0` had been labelled duplicates of `_Deque_base<SightingInfo *>::_M_destroy_nodes`. The thunk table contradicts that name at all four and confirms the names below.
+
+| body | size | by chance | name |
+|---|---|---|---|
+| `0x0063B370` | 46 | 0.088 | `?allocate@?$allocator@PAVBuddyRequest@@@_STL@@QAEPAPAVBuddyRequest@@IPBX@Z` |
+| `0x0063C190` | 78 | 0.020 | `??$__destroy@U?$_Deque_iterator@VBuddyRequest@@U?$_Nonconst_traits@VBuddyRequest@@@_STL@@@_STL@@VBuddyRequest@@@_STL@@YAXU?$_Deque_iterator@VBuddyRequest@@U?$_Nonconst_traits@VBuddyRequest@@@_STL@@@0@0PAVBuddyRequest@@@Z` |
+| `0x0063C330` | 46 | 0.022 | `??0?$deque@VBuddyRequest@@V?$allocator@VBuddyRequest@@@_STL@@@_STL@@QAE@ABV?$allocator@VBuddyRequest@@@1@@Z` |
+| `0x0063C3B0` | 78 | 0.061 | `??$_Destroy@U?$_Deque_iterator@VBuddyRequest@@U?$_Nonconst_traits@VBuddyRequest@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VBuddyRequest@@U?$_Nonconst_traits@VBuddyRequest@@@_STL@@@0@0@Z` |
+| `0x0063C490` | 38 | 0.013 | `?_M_reserve_map_at_back@?$deque@VBuddyRequest@@V?$allocator@VBuddyRequest@@@_STL@@@_STL@@IAEXI@Z` |
+| `0x00640370` | 46 | 0.031 | `?allocate@?$allocator@VGameResultsResponse@@@_STL@@QAEPAVGameResultsResponse@@IPBX@Z` |
+| `0x006403B0` | 47 | 0.013 | `?deallocate@?$allocator@VGameResultsResponse@@@_STL@@QAEXPAVGameResultsResponse@@I@Z` |
+| `0x006403F0` | 46 | 0.033 | `?allocate@?$allocator@PAVGameResultsResponse@@@_STL@@QAEPAPAVGameResultsResponse@@IPBX@Z` |
+| `0x00640430` | 47 | 0.114 | `?deallocate@?$allocator@PAVGameResultsResponse@@@_STL@@QAEXPAPAVGameResultsResponse@@I@Z` |
+| `0x00640530` | 48 | 0.015 | `?_M_destroy_nodes@?$_Deque_base@VGameResultsResponse@@V?$allocator@VGameResultsResponse@@@_STL@@@_STL@@IAEXPAPAVGameResultsResponse@@0@Z` |
+| `0x006415C0` | 78 | 0.010 | `??$__destroy@U?$_Deque_iterator@VGameResultsResponse@@U?$_Nonconst_traits@VGameResultsResponse@@@_STL@@@_STL@@VGameResultsResponse@@@_STL@@YAXU?$_Deque_iterator@VGameResultsResponse@@U?$_Nonconst_traits@VGameResultsResponse@@@_STL@@@0@0PAVGameResultsResponse@@@Z` |
+| `0x00641770` | 78 | 0.010 | `??$_Destroy@U?$_Deque_iterator@VGameResultsResponse@@U?$_Nonconst_traits@VGameResultsResponse@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VGameResultsResponse@@U?$_Nonconst_traits@VGameResultsResponse@@@_STL@@@0@0@Z` |
+| `0x00644240` | 46 | 0.154 | `?allocate@?$allocator@PAVPeerRequest@@@_STL@@QAEPAPAVPeerRequest@@IPBX@Z` |
+| `0x00644280` | 47 | 0.064 | `?deallocate@?$allocator@PAVPeerRequest@@@_STL@@QAEXPAPAVPeerRequest@@I@Z` |
+| `0x00644340` | 46 | 0.276 | `?allocate@?$allocator@PAVPeerResponse@@@_STL@@QAEPAPAVPeerResponse@@IPBX@Z` |
+| `0x00644380` | 47 | 0.216 | `?deallocate@?$allocator@PAVPeerResponse@@@_STL@@QAEXPAPAVPeerResponse@@I@Z` |
+| `0x00644510` | 43 | 0.005 | `?_M_destroy_nodes@?$_Deque_base@VPeerRequest@@V?$allocator@VPeerRequest@@@_STL@@@_STL@@IAEXPAPAVPeerRequest@@0@Z` |
+| `0x00644590` | 43 | 0.002 | `?_M_destroy_nodes@?$_Deque_base@VPeerResponse@@V?$allocator@VPeerResponse@@@_STL@@@_STL@@IAEXPAPAVPeerResponse@@0@Z` |
+| `0x00646560` | 46 | 0.020 | `??0?$deque@VPeerRequest@@V?$allocator@VPeerRequest@@@_STL@@@_STL@@QAE@ABV?$allocator@VPeerRequest@@@1@@Z` |
+| `0x006465A0` | 46 | 0.007 | `??0?$deque@VPeerResponse@@V?$allocator@VPeerResponse@@@_STL@@@_STL@@QAE@ABV?$allocator@VPeerResponse@@@1@@Z` |
+| `0x00646A10` | 38 | 0.008 | `?_M_reserve_map_at_back@?$deque@VPeerRequest@@V?$allocator@VPeerRequest@@@_STL@@@_STL@@IAEXI@Z` |
+| `0x00646A40` | 38 | 0.013 | `?_M_reserve_map_at_back@?$deque@VPeerResponse@@V?$allocator@VPeerResponse@@@_STL@@@_STL@@IAEXI@Z` |
+| `0x00647B80` | 78 | 0.027 | `??$__destroy@U?$_Deque_iterator@VPeerRequest@@U?$_Nonconst_traits@VPeerRequest@@@_STL@@@_STL@@VPeerRequest@@@_STL@@YAXU?$_Deque_iterator@VPeerRequest@@U?$_Nonconst_traits@VPeerRequest@@@_STL@@@0@0PAVPeerRequest@@@Z` |
+| `0x00647BF0` | 78 | 0.031 | `??$__destroy@U?$_Deque_iterator@VPeerResponse@@U?$_Nonconst_traits@VPeerResponse@@@_STL@@@_STL@@VPeerResponse@@@_STL@@YAXU?$_Deque_iterator@VPeerResponse@@U?$_Nonconst_traits@VPeerResponse@@@_STL@@@0@0PAVPeerResponse@@@Z` |
+| `0x00648A30` | 78 | 0.041 | `??$_Destroy@U?$_Deque_iterator@VPeerRequest@@U?$_Nonconst_traits@VPeerRequest@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VPeerRequest@@U?$_Nonconst_traits@VPeerRequest@@@_STL@@@0@0@Z` |
+| `0x00648AA0` | 78 | 0.051 | `??$_Destroy@U?$_Deque_iterator@VPeerResponse@@U?$_Nonconst_traits@VPeerResponse@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VPeerResponse@@U?$_Nonconst_traits@VPeerResponse@@@_STL@@@0@0@Z` |
+| `0x00652570` | 46 | 0.110 | `?allocate@?$allocator@PAVPSRequest@@@_STL@@QAEPAPAVPSRequest@@IPBX@Z` |
+| `0x006525B0` | 47 | 0.038 | `?deallocate@?$allocator@PAVPSRequest@@@_STL@@QAEXPAPAVPSRequest@@I@Z` |
+| `0x00652670` | 46 | 0.033 | `?allocate@?$allocator@PAVPSResponse@@@_STL@@QAEPAPAVPSResponse@@IPBX@Z` |
+| `0x006526B0` | 47 | 0.038 | `?deallocate@?$allocator@PAVPSResponse@@@_STL@@QAEXPAPAVPSResponse@@I@Z` |
+| `0x00652750` | 43 | 0.003 | `?_M_destroy_nodes@?$_Deque_base@VPSRequest@@V?$allocator@VPSRequest@@@_STL@@@_STL@@IAEXPAPAVPSRequest@@0@Z` |
+| `0x006527D0` | 43 | 0.002 | `?_M_destroy_nodes@?$_Deque_base@VPSResponse@@V?$allocator@VPSResponse@@@_STL@@@_STL@@IAEXPAPAVPSResponse@@0@Z` |
+| `0x00655280` | 78 | 0.017 | `??$__destroy@U?$_Deque_iterator@VPSRequest@@U?$_Nonconst_traits@VPSRequest@@@_STL@@@_STL@@VPSRequest@@@_STL@@YAXU?$_Deque_iterator@VPSRequest@@U?$_Nonconst_traits@VPSRequest@@@_STL@@@0@0PAVPSRequest@@@Z` |
+| `0x006552F0` | 78 | 0.010 | `??$__destroy@U?$_Deque_iterator@VPSResponse@@U?$_Nonconst_traits@VPSResponse@@@_STL@@@_STL@@VPSResponse@@@_STL@@YAXU?$_Deque_iterator@VPSResponse@@U?$_Nonconst_traits@VPSResponse@@@_STL@@@0@0PAVPSResponse@@@Z` |
+| `0x00656C80` | 78 | 0.024 | `??$_Destroy@U?$_Deque_iterator@VPSRequest@@U?$_Nonconst_traits@VPSRequest@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VPSRequest@@U?$_Nonconst_traits@VPSRequest@@@_STL@@@0@0@Z` |
+| `0x00656CF0` | 78 | 0.034 | `??$_Destroy@U?$_Deque_iterator@VPSResponse@@U?$_Nonconst_traits@VPSResponse@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VPSResponse@@U?$_Nonconst_traits@VPSResponse@@@_STL@@@0@0@Z` |
+| `0x0065EB70` | 49 | 0.011 | `?allocate@?$allocator@VPingRequest@@@_STL@@QAEPAVPingRequest@@IPBX@Z` |
+| `0x0065EBB0` | 50 | 0.017 | `?deallocate@?$allocator@VPingRequest@@@_STL@@QAEXPAVPingRequest@@I@Z` |
+| `0x0065EBF0` | 46 | 0.143 | `?allocate@?$allocator@PAVPingRequest@@@_STL@@QAEPAPAVPingRequest@@IPBX@Z` |
+| `0x0065EC30` | 47 | 0.102 | `?deallocate@?$allocator@PAVPingRequest@@@_STL@@QAEXPAPAVPingRequest@@I@Z` |
+| `0x0065EC70` | 49 | 0.108 | `?allocate@?$allocator@VPingResponse@@@_STL@@QAEPAVPingResponse@@IPBX@Z` |
+| `0x0065ECB0` | 50 | 0.087 | `?deallocate@?$allocator@VPingResponse@@@_STL@@QAEXPAVPingResponse@@I@Z` |
+| `0x0065ECF0` | 46 | 0.176 | `?allocate@?$allocator@PAVPingResponse@@@_STL@@QAEPAPAVPingResponse@@IPBX@Z` |
+| `0x0065ED30` | 47 | 0.153 | `?deallocate@?$allocator@PAVPingResponse@@@_STL@@QAEXPAPAVPingResponse@@I@Z` |
+| `0x0065EDB0` | 45 | 0.003 | `?_M_destroy_nodes@?$_Deque_base@VPingRequest@@V?$allocator@VPingRequest@@@_STL@@@_STL@@IAEXPAPAVPingRequest@@0@Z` |
+| `0x0065EE30` | 45 | 0.001 | `?_M_destroy_nodes@?$_Deque_base@VPingResponse@@V?$allocator@VPingResponse@@@_STL@@@_STL@@IAEXPAPAVPingResponse@@0@Z` |
+| `0x0065FD40` | 38 | 0.015 | `?_M_reserve_map_at_back@?$deque@VPingResponse@@V?$allocator@VPingResponse@@@_STL@@@_STL@@IAEXI@Z` |
+| `0x006600B0` | 78 | 0.010 | `??$__destroy@U?$_Deque_iterator@VPingRequest@@U?$_Nonconst_traits@VPingRequest@@@_STL@@@_STL@@VPingRequest@@@_STL@@YAXU?$_Deque_iterator@VPingRequest@@U?$_Nonconst_traits@VPingRequest@@@_STL@@@0@0PAVPingRequest@@@Z` |
+| `0x00660250` | 78 | 0.010 | `??$_Destroy@U?$_Deque_iterator@VPingRequest@@U?$_Nonconst_traits@VPingRequest@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@VPingRequest@@U?$_Nonconst_traits@VPingRequest@@@_STL@@@0@0@Z` |
+
+Identity corrections (old name contradicted by the thunk table, new name confirmed):
+
+- `0x00644510`: `dup_644510` -> `?_M_destroy_nodes@?$_Deque_base@VPeerRequest@@V?$allocator@VPeerRequest@@@_STL@@@_STL@@IAEXPAPAVPeerRequest@@0@Z`
+- `0x00644590`: `dup_644590` -> `?_M_destroy_nodes@?$_Deque_base@VPeerResponse@@V?$allocator@VPeerResponse@@@_STL@@@_STL@@IAEXPAPAVPeerResponse@@0@Z`
+- `0x00652750`: `dup_652750` -> `?_M_destroy_nodes@?$_Deque_base@VPSRequest@@V?$allocator@VPSRequest@@@_STL@@@_STL@@IAEXPAPAVPSRequest@@0@Z`
+- `0x006527D0`: `dup_6527d0` -> `?_M_destroy_nodes@?$_Deque_base@VPSResponse@@V?$allocator@VPSResponse@@@_STL@@@_STL@@IAEXPAPAVPSResponse@@0@Z`
