@@ -121999,7 +121999,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_0026f940@@QAEHXZ,,0x0026F940,7,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=getter-d32;ghidra=FUN_0066f940
 ?m@Gen_0026fb20@@QAEXXZ,,0x0026FB20,7,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_0066fb20
 ?m@Gen_00270010@@QAEPAXPAX@Z,,0x00270010,13,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=this-copy-arg1;ghidra=FUN_00670010
-?m@Gen_0027eec0@@QAEIXZ,,0x0027EEC0,6,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_0067eec0
 ?m@Gen_0027f1f0@@QAEPADXZ,,0x0027F1F0,14,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_0067f1f0
 ?m@Gen_0027f290@@QAEHXZ,,0x0027F290,3,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_0067f290
 ?m@Gen_0027f2c0@@QAEHXZ,,0x0027F2C0,3,game/gen_small/fun_001.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_0067f2c0
@@ -122023,23 +122022,17 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_002a4300@@QAEPADXZ,,0x002A4300,14,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_006a4300
 ?m@Gen_002b0fb0@@QAE_NXZ,,0x002B0FB0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_006b0fb0
 ?m@Gen_002b6620@@QAEPAXXZ,,0x002B6620,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-this;ghidra=FUN_006b6620
-?m@Gen_002b7440@@QAEIXZ,,0x002B7440,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006b7440
 ?m@Gen_002b9e10@@QAEPADXZ,,0x002B9E10,14,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_006b9e10
 ?m@Gen_002b9e40@@QAE_NXZ,,0x002B9E40,11,game/gen_small/accessors_000.cpp,matched,gen-shim;accessor-batch;skeleton=access-pred-ne;source=Code/gen_asm/d_00299d30.asm
 ?m@Gen_002bb860@@QAEXXZ,,0x002BB860,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_006bb860
-?m@Gen_002bbad0@@QAEIXZ,,0x002BBAD0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006bbad0
 ?m@Gen_002bec50@@QAEIXZ,,0x002BEC50,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006bec50
-?m@Gen_002c04c0@@QAEIXZ,,0x002C04C0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006c04c0
 ?m@Gen_002c26f0@@QAEPAXXZ,,0x002C26F0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-this;ghidra=FUN_006c26f0
 ?m@Gen_002c2710@@QAE_NXZ,,0x002C2710,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_006c2710
-?m@Gen_002c41d0@@QAEIXZ,,0x002C41D0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006c41d0
-?m@Gen_002c5640@@QAEIXZ,,0x002C5640,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006c5640
 ?m@Gen_002c56d0@@QAEDXZ,,0x002C56D0,4,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter8-d8;ghidra=FUN_006c56d0
 ?m@Gen_002c57d0@@QAE_NXZ,,0x002C57D0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-true;ghidra=FUN_006c57d0
 ?m@Gen_002c5ab0@@QAEHXZ,,0x002C5AB0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_006c5ab0
 ?m@Gen_002c5b10@@QAEHXZ,,0x002C5B10,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_006c5b10
 ?m@Gen_002c60c0@@QAEHXZ,,0x002C60C0,13,game/gen_small/accessors_000.cpp,matched,gen-shim;accessor-batch;skeleton=access-nested-d32;source=Code/gen_asm/d_002bbb80.asm
-?m@Gen_002c6240@@QAEIXZ,,0x002C6240,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006c6240
 ?m@Gen_002c6380@@QAEHXZ,,0x002C6380,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_006c6380
 ?m@Gen_002c7510@@QAEXXZ,,0x002C7510,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_006c7510
 ?m@Gen_002c7dd0@@QAEHXZ,,0x002C7DD0,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter-d32;ghidra=FUN_006c7dd0
@@ -122047,10 +122040,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_002c82a0@@QAEHXZ,,0x002C82A0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_006c82a0
 ?m@Gen_002c91c0@@QAEHXZ,,0x002C91C0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_006c91c0
 ?m@Gen_002cb020@@QAEXXZ,,0x002CB020,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_006cb020
-?m@Gen_002cce70@@QAEIXZ,,0x002CCE70,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006cce70
 ?m@Gen_002cce80@@QAEDXZ,,0x002CCE80,4,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter8-d8;ghidra=FUN_006cce80
 ?m@Gen_002ccea0@@QAE_NXZ,,0x002CCEA0,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_006ccea0
-?m@Gen_002cda90@@QAEIXZ,,0x002CDA90,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_006cda90
 ?m@Gen_002cdad0@@QAEXD@Z,,0x002CDAD0,10,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=setter8-d8;ghidra=FUN_006cdad0
 ?m@Gen_002cf6f0@@QAEPADXZ,,0x002CF6F0,14,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=adjustor;ghidra=FUN_006cf6f0
 ?m@Gen_002d2240@@QAE_NXZ,,0x002D2240,3,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-false;ghidra=FUN_006d2240
@@ -122088,7 +122079,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_00351d00@@QAEPAXHH@Z,,0x00351D00,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_00751d00
 ?m@Gen_00351d60@@QAEPAXHH@Z,,0x00351D60,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_00751d60
 ?m@Gen_00351d70@@QAEPAXHH@Z,,0x00351D70,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_00751d70
-?m@Gen_00352940@@QAEIXZ,,0x00352940,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_00752940
 ?m@Gen_0035ef40@@QAEHXZ,,0x0035EF40,4,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter-d8;ghidra=FUN_0075ef40
 ?m@Gen_0035ef50@@QAEHXZ,,0x0035EF50,4,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=getter-d8;ghidra=FUN_0075ef50
 ?m@Gen_0035ff20@@QAEXXZ,,0x0035FF20,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_0075ff20
@@ -122111,7 +122101,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_0039d130@@QAEHH@Z,,0x0039D130,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_0079d130
 ?m@Gen_0039d5b0@@QAEPAXH@Z,,0x0039D5B0,15,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-zero3-4;ghidra=FUN_0079d5b0
 ?m@Gen_003a3e80@@QAEXD@Z,,0x003A3E80,10,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=setter8-d8;ghidra=FUN_007a3e80
-?m@Gen_003a54e0@@QAEIXZ,,0x003A54E0,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_007a54e0
 ?m@Gen_003a6190@@QAEPAXHH@Z,,0x003A6190,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_007a6190
 ?m@Gen_003a61b0@@QAEPAXHH@Z,,0x003A61B0,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_007a61b0
 ?m@Gen_003a61d0@@QAEPAXHH@Z,,0x003A61D0,11,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_007a61d0
@@ -122142,7 +122131,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_003a6770@@QAEHH@Z,,0x003A6770,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_007a6770
 ?m@Gen_003a6780@@QAEHH@Z,,0x003A6780,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_007a6780
 ?m@Gen_003b3210@@QAEHH@Z,,0x003B3210,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-arg1;ghidra=FUN_007b3210
-?m@Gen_003b5150@@QAEIXZ,,0x003B5150,6,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=ret-imm;ghidra=FUN_007b5150
 ?m@Gen_003b7180@@QAEXXZ,,0x003B7180,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_007b7180
 ?m@Gen_003b7640@@QAEXXZ,,0x003B7640,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_007b7640
 ?m@Gen_003bbb60@@QAEXXZ,,0x003BBB60,7,game/gen_small/fun_002.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_007bbb60
@@ -173656,3 +173644,15 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?GetSnapshotName@ToggleMountedSpecialAbilityUpdate@@MAEPBDXZ,,0x0026C590,6,game/GameEngine/Source/GameLogic/Object/Update/ToggleMountedSpecialAbilityUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010B88E8 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
 ?GetSnapshotName@WallUpgradeUpdate@@MAEPBDXZ,,0x002B2350,6,game/GameEngine/Source/GameLogic/Object/Update/WallUpgradeUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C529C returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
 ?GetSnapshotName@WoundArrowUpdate@@MAEPBDXZ,,0x0026E000,6,game/GameEngine/Source/GameLogic/Object/Update/WoundArrowUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010B9158 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@LivingWorldArmy@@UAEPBDXZ,,0x003A54E0,6,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldArmyGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010EC738 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@LivingWorldCampaignManager@@UAEPBDXZ,,0x003B5150,6,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldCampaignManagerGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010ECB64 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@AIAttackSwoopThenIdleStateMachine@@MAEPBDXZ,,0x002BBAD0,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AIAttackSwoopThenIdleStateMachineGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C7460 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@DockingState@@MAEPBDXZ,,0x002C6240,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DockingStateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C93F8 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@DozerActionDoActionState@@MAEPBDXZ,,0x002B7440,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerActionDoActionStateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C6E20 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@GiantBirdGuardIdleState@@MAEPBDXZ,,0x002C04C0,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdGuardIdleStateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C7BB8 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@HordeAIUpdate@@MAEPBDXZ,,0x002C41D0,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C8398 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@SupplyTruckAIUpdate@@MAEPBDXZ,,0x002C5640,6,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010C8FE8 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@DockUpdate@@MAEPBDXZ,,0x002CCE70,6,game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CA934 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@MonsterDockUpdate@@MAEPBDXZ,,0x002CDA90,6,game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/MonsterDockUpdateGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010CAB24 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@LuaSpyData@@UAEPBDXZ,,0x0027EEC0,6,game/GameEngine/Source/GameLogic/ScriptEngine/LuaSpyDataGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010BA790 returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
+?GetSnapshotName@ScriptGroup@@MAEPBDXZ,,0x00352940,6,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptGroupGetSnapshotName.cpp,matched,slot 2 of Snapshot table 0x010E855C returns the class-name literal; ilt_oracle confirms name and access;model=claude-opus-5-6;host=mac-arm64
