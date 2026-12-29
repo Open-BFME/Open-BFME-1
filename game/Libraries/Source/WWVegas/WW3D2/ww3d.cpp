@@ -248,7 +248,8 @@ StaticSortListClass *								WW3D::CurrentStaticSortLists = NULL;
 
 
 VertexMaterialClass *								WW3D::DefaultDebugMaterial  = NULL;
-ShaderClass												WW3D::DefaultDebugShader(DEFAULT_DEBUG_SHADER_BITS);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass												WW3D::DefaultDebugShader(0x0010581b);
 ShaderClass												WW3D::LightmapDebugShader(LIGHTMAP_DEBUG_SHADER_BITS);
 
 WW3D::PrelitModeEnum									WW3D::PrelitMode = PRELIT_MODE_LIGHTMAP_MULTI_PASS;

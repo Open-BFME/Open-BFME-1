@@ -126,7 +126,8 @@ ShaderClass ShaderClass::_PresetOpaqueShader(0x0011581b);
 	DSTBLEND_ONE, FOG_DISABLE, GRADIENT_MODULATE, SECONDARY_GRADIENT_DISABLE, TEXTURING_ENABLE, \
 	ALPHATEST_DISABLE, CULL_MODE_ENABLE, \
 	DETAILCOLOR_DISABLE, DETAILALPHA_DISABLE) )
-ShaderClass ShaderClass::_PresetAdditiveShader(SC_ADDITIVE);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass ShaderClass::_PresetAdditiveShader(0x00115833);
 
 // Texturing, zbuffer, disabled zbuffer write, primary gradient, additive blending, bumpenvmap
 #define SC_BUMPENVMAP ( SHADE_CNST(PASS_LEQUAL, DEPTH_WRITE_DISABLE, COLOR_WRITE_ENABLE, SRCBLEND_ONE, \
@@ -140,14 +141,16 @@ ShaderClass ShaderClass::_PresetBumpenvmapShader(SC_BUMPENVMAP);
 	DSTBLEND_ONE_MINUS_SRC_ALPHA, FOG_DISABLE, GRADIENT_MODULATE, SECONDARY_GRADIENT_DISABLE, TEXTURING_ENABLE, \
 	ALPHATEST_DISABLE, CULL_MODE_ENABLE, \
 	DETAILCOLOR_DISABLE, DETAILALPHA_DISABLE) )
-ShaderClass ShaderClass::_PresetAlphaShader(SC_ALPHA);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass ShaderClass::_PresetAlphaShader(0x001198b3);
 
 // Texturing, zbuffer, disabled zbuffer write, primary gradient, multiplicative blending
 #define SC_MULTIPLICATIVE ( SHADE_CNST(PASS_LEQUAL, DEPTH_WRITE_DISABLE, COLOR_WRITE_ENABLE, SRCBLEND_ZERO, \
 	DSTBLEND_SRC_COLOR, FOG_DISABLE, GRADIENT_MODULATE, SECONDARY_GRADIENT_DISABLE, TEXTURING_ENABLE, \
 	ALPHATEST_DISABLE, CULL_MODE_ENABLE, \
 	DETAILCOLOR_DISABLE, DETAILALPHA_DISABLE) )
-ShaderClass ShaderClass::_PresetMultiplicativeShader(SC_MULTIPLICATIVE);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass ShaderClass::_PresetMultiplicativeShader(0x00111853);
 
 // Texturing, no zbuffer reading/writing, no gradients, no blending, no
 // fogging - mostly for opaque 2D objects.
@@ -206,7 +209,8 @@ ShaderClass ShaderClass::_PresetAlphaSpriteShader(SC_ALPHA_SPRITE);
 	SRCBLEND_ONE, DSTBLEND_ZERO, FOG_DISABLE, GRADIENT_MODULATE, SECONDARY_GRADIENT_DISABLE, \
 	TEXTURING_DISABLE, ALPHATEST_DISABLE, CULL_MODE_ENABLE, \
 	DETAILCOLOR_DISABLE, DETAILALPHA_DISABLE) )
-ShaderClass ShaderClass::_PresetOpaqueSolidShader(SC_OPAQUE_SOLID);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass ShaderClass::_PresetOpaqueSolidShader(0x0010581b);
 
 // No texturing, default zbuffer reading, no zbuffer writing, primary
 // gradient, additive blending, no fogging - mostly for use in solid-colored

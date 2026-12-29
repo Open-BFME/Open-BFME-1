@@ -38,7 +38,8 @@ public:
 	static const Real value;
 };
 
-const Real BfmeCachedThresholdScaleHolder::value = 0.5f;
+// Retail 0x01090DDC holds -9.0; Thing::isSignificantlyAboveTerrain reads the same value.
+const Real BfmeCachedThresholdScaleHolder::value = -9.0f;
 
 class Gen_00131b70
 {

@@ -80,7 +80,8 @@
 	ShaderClass::ALPHATEST_DISABLE, ShaderClass::CULL_MODE_DISABLE, \
 	ShaderClass::DETAILCOLOR_DISABLE, ShaderClass::DETAILALPHA_DISABLE) )
 
-ShaderClass detailAlphaShader(SC_ALPHA_DETAIL);
+// Retail stores this preset with the BFME primary-gradient bits.
+ShaderClass detailAlphaShader(0x000198b7);
 
 
 //-----------------------------------------------------------------------------
