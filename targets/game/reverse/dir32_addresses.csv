@@ -7465,14 +7465,6 @@ name,va
 ?TurretAIFileName@@3PADA,0x0109BB84
 ?VALUE@?$DefaultModuleName@$07@FXParticleSystem@@2QBDB,0x0107388B
 ?VIAProcessor@CPUDetectClass@@0W4VIAProcessorType@1@A,0x0134ED5C
-?Va00CA5250@@3PADA,0x00CA5250
-?Va00CA52E0@@3PADA,0x00CA52E0
-?Va00CA52F0@@3PADA,0x00CA52F0
-?Va00CA5330@@3PADA,0x00CA5330
-?Va00CA5360@@3PADA,0x00CA5360
-?Va00CA5380@@3PADA,0x00CA5380
-?Va00CA53D0@@3PADA,0x00CA53D0
-?Va00CA6CB0@@3PADA,0x00CA6CB0
 ?Va01337A7C@@3PAVRva00899FC0@@A,0x01337A7C
 ?Va01337A80@@3PAVRva00899FC0@@A,0x01337A80
 ?Va01337A84@@3PAVRva00899FC0@@A,0x01337A84
@@ -7745,7 +7737,6 @@ name,va
 ?_bfme_levelSelect@BfmeAptScreenMainMenu@@QAEXXZ,0x00436516
 ?_bfme_loadCampaign@BfmeAptScreenMainMenu@@QAEXXZ,0x00405150
 ?_bfme_loadGame@BfmeAptScreenMainMenu@@QAEXXZ,0x00419D21
-?_bfme_loadMenu@BfmeAptScreenQuitMenu@@QAEXXZ,0x0041CCEC
 ?_bfme_loadReplay@BfmeAptScreenMainMenu@@QAEXXZ,0x0043B21E
 ?_bfme_login@BfmeAptScreenOnlineLogin@@QAEXPBD@Z,0x0040649C
 ?_bfme_multiplayerButtonPressed@BfmeAptScreenMainMenu@@QAEXXZ,0x0041C27E
@@ -11965,8 +11956,6 @@ _Vp6FilterEdgeTagTable,0x012D8158
 _W3AtlParseLocaleAcp@0,0x0041B770
 _W3AtlThreadAcp@0,0x00402C34
 _W3DHordeModelDrawModuleData_vtbl,0x01122348
-_W3DTankDrawFieldParse,0x0041DAE3
-_W3DTruckDrawFieldParse,0x0042DF33
 _WanderAIUpdateFieldParse,0x004027DE
 _WatchCacheCompare,0x00C65550
 _WatchCacheFree,0x00C65590
@@ -13285,8 +13274,6 @@ _bfmeFmtStrDZE,0x0107C7B4
 _bfmeFmtStrDZF,0x0107C7B4
 _bfmeFmtStrEAA,0x0107C7B4
 _bfmeFmtStrEAC,0x0107C7B4
-_bfmeFnA1033,0x004487C0
-_bfmeFnB1033,0x0041E0B0
 _bfmeGlobalTable12A6918,0x012A6918
 _bfmeHandler1233,0x00CB91F0
 _bfmeHook1052,0x0043695D

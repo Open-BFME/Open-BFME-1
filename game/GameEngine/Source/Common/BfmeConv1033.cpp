@@ -1,8 +1,10 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5 conversions.
 
-extern "C" void bfmeFnA1033(void);
-extern "C" void bfmeFnB1033(void);
+extern "C" void __identifier("?Rva00579810ReallyDoStart@@YAXXZ")() throw(...);
+#define reallyDoStart00579810 __identifier("?Rva00579810ReallyDoStart@@YAXXZ")
+extern "C" void __identifier("?Rva00579140Noop@@YAXXZ")() throw(...);
+#define noop00579140 __identifier("?Rva00579140Noop@@YAXXZ")
 int g_012F3930;
 int g_012F3934;
 
@@ -75,7 +77,7 @@ public:
 void BfmeB1033::bfmeGo1033B(int unused)
 {
 	if (m_bfmeKind == 0xb)
-		bfmeReg1033(bfmeFnA1033, bfmeFnB1033);
+		bfmeReg1033(reallyDoStart00579810, noop00579140);
 }
 
 extern "C" void *bfmeVft1033D[];

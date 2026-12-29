@@ -40,7 +40,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl W3DTruckDrawFieldParse(MultiIniFieldParse &parse);
+extern "C" void __cdecl __identifier("?buildFieldParse@W3DTruckDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z")(MultiIniFieldParse &parse);
+#define truckDrawBuildFieldParse __identifier("?buildFieldParse@W3DTruckDrawModuleData@@SAXAAVMultiIniFieldParse@@@Z")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/Module/W3DTruckDraw.h
 class W3DTruckDraw
@@ -54,6 +55,6 @@ ModuleData *W3DTruckDraw::friend_newModuleData(INI *ini)
 {
 	W3DTruckDrawModuleData *data = new W3DTruckDrawModuleData;
 	if (ini)
-		ini->initFromINIMultiProc(data, &W3DTruckDrawFieldParse);
+		ini->initFromINIMultiProc(data, &truckDrawBuildFieldParse);
 	return (ModuleData *)data;
 }

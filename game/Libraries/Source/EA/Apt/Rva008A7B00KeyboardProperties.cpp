@@ -132,21 +132,29 @@ struct Rva008A7B00Slot {
     virtual void slot00();
 };
 Rva00899FC0 *Va01337A7C = 0;
-extern char Va00CA5250[];
+extern "C" void __identifier("?rva008A5250@@YAPAVAptValue@@PAXH@Z")();
+#define isDownCallback __identifier("?rva008A5250@@YAPAVAptValue@@PAXH@Z")
 Rva00899FC0 *Va01337A80 = 0;
-extern char Va00CA52E0[];
+extern "C" void __identifier("?Rva008A52E0Create@@YAPAVAptBoolean@@XZ")();
+#define isToggledCallback __identifier("?Rva008A52E0Create@@YAPAVAptBoolean@@XZ")
 Rva00899FC0 *Va01337A84 = 0;
-extern char Va00CA52F0[];
+extern "C" void __identifier("?aptKeyValue@@YAPAVAptValue@@XZ")();
+#define getCodeCallback __identifier("?aptKeyValue@@YAPAVAptValue@@XZ")
 Rva00899FC0 *Va01337A8C = 0;
-extern char Va00CA5360[];
+extern "C" void __identifier("?aptPackedKeyFieldAt008A5360@@YAPAVAptInteger@@XZ")();
+#define getControllerCallback __identifier("?aptPackedKeyFieldAt008A5360@@YAPAVAptInteger@@XZ")
 Rva00899FC0 *Va01337A90 = 0;
-extern char Va00CA5380[];
+extern "C" void __identifier("?aptRegisterFlagged008A5380@@YAPAVAptValue@@PAXH@Z")();
+#define addListenerCallback __identifier("?aptRegisterFlagged008A5380@@YAPAVAptValue@@PAXH@Z")
 Rva00899FC0 *Va01337A94 = 0;
-extern char Va00CA53D0[];
+extern "C" void __identifier("?aptUnregisterFlagged008A53D0@@YAPAVAptValue@@PAXH@Z")();
+#define removeListenerCallback __identifier("?aptUnregisterFlagged008A53D0@@YAPAVAptValue@@PAXH@Z")
 Rva00899FC0 *Va01337A98 = 0;
-extern char Va00CA6CB0[];
+extern "C" void __identifier("?axisEvent008A6CB0@@YAPAVRva00899F00Base@@XZ")();
+#define getAnalogStickInfoCallback __identifier("?axisEvent008A6CB0@@YAPAVRva00899F00Base@@XZ")
 Rva00899FC0 *Va01337A88 = 0;
-extern char Va00CA5330[];
+extern "C" void __identifier("?aptKeyCode@@YAPAVAptValue@@XZ")();
+#define getAsciiCallback __identifier("?aptKeyCode@@YAPAVAptValue@@XZ")
 Rva00899560Value *__stdcall rva008A7B00(Rva008A7B00Owner *owner, const Rva008A7B00String *key) {
     if (owner) {
         unsigned flags = owner->flags;
@@ -192,56 +200,56 @@ Rva00899560Value *__stdcall rva008A7B00(Rva008A7B00Owner *owner, const Rva008A7B
                     return pooledInteger(38);
                 case 100:
                     if (!Va01337A7C) {
-                        Va01337A7C = new Rva00899FC0((int)Va00CA5250);
+                        Va01337A7C = new Rva00899FC0((int)isDownCallback);
                         Va01337A7C->flags = (Va01337A7C->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A7C)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A7C;
                 case 0x65:
                     if (!Va01337A80) {
-                        Va01337A80 = new Rva00899FC0((int)Va00CA52E0);
+                        Va01337A80 = new Rva00899FC0((int)isToggledCallback);
                         Va01337A80->flags = (Va01337A80->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A80)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A80;
                 case 0x66:
                     if (!Va01337A84) {
-                        Va01337A84 = new Rva00899FC0((int)Va00CA52F0);
+                        Va01337A84 = new Rva00899FC0((int)getCodeCallback);
                         Va01337A84->flags = (Va01337A84->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A84)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A84;
                 case 0x67:
                     if (!Va01337A8C) {
-                        Va01337A8C = new Rva00899FC0((int)Va00CA5360);
+                        Va01337A8C = new Rva00899FC0((int)getControllerCallback);
                         Va01337A8C->flags = (Va01337A8C->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A8C)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A8C;
                 case 0x68:
                     if (!Va01337A90) {
-                        Va01337A90 = new Rva00899FC0((int)Va00CA5380);
+                        Va01337A90 = new Rva00899FC0((int)addListenerCallback);
                         Va01337A90->flags = (Va01337A90->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A90)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A90;
                 case 0x69:
                     if (!Va01337A94) {
-                        Va01337A94 = new Rva00899FC0((int)Va00CA53D0);
+                        Va01337A94 = new Rva00899FC0((int)removeListenerCallback);
                         Va01337A94->flags = (Va01337A94->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A94)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A94;
                 case 0x6a:
                     if (!Va01337A98) {
-                        Va01337A98 = new Rva00899FC0((int)Va00CA6CB0);
+                        Va01337A98 = new Rva00899FC0((int)getAnalogStickInfoCallback);
                         Va01337A98->flags = (Va01337A98->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A98)->slot00();
                     }
                     return (Rva00899560Value *)Va01337A98;
                 case 0x6b:
                     if (!Va01337A88) {
-                        Va01337A88 = new Rva00899FC0((int)Va00CA5330);
+                        Va01337A88 = new Rva00899FC0((int)getAsciiCallback);
                         Va01337A88->flags = (Va01337A88->flags & 0xffffc07f) | 0x40;
                         ((Rva008A7B00Slot *)Va01337A88)->slot00();
                     }

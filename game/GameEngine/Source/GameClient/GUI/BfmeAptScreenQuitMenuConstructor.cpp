@@ -215,7 +215,7 @@ public:
 	void _bfme_optionsScreen();
 	void _bfme_returnToGame();
 	void _bfme_saveMenu();
-	void _bfme_loadMenu();
+	void _bfme_loadMenu005694E0(const char *);
 	void _bfme_hasFocus();
 
 private:
@@ -304,7 +304,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_loadMenu;
+				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_loadMenu005694E0;
 			AsciiString name( "AptQuitMenu::LoadMenu" );
 			registry->showAptScreen( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );

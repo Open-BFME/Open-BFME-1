@@ -40,7 +40,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl W3DTankDrawFieldParse(MultiIniFieldParse &parse);
+extern "C" void __cdecl __identifier("?buildFieldParse@Rva0077E070@@SAXAAVWideMulti@@@Z")(MultiIniFieldParse &parse);
+#define tankDrawBuildFieldParse __identifier("?buildFieldParse@Rva0077E070@@SAXAAVWideMulti@@@Z")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/Module/W3DTankDraw.h
 class W3DTankDraw
@@ -54,6 +55,6 @@ ModuleData *W3DTankDraw::friend_newModuleData(INI *ini)
 {
 	W3DTankDrawModuleData *data = new W3DTankDrawModuleData;
 	if (ini)
-		ini->initFromINIMultiProc(data, &W3DTankDrawFieldParse);
+		ini->initFromINIMultiProc(data, &tankDrawBuildFieldParse);
 	return (ModuleData *)data;
 }
