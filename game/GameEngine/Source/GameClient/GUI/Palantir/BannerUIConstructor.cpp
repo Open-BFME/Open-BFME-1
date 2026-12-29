@@ -23,7 +23,7 @@ extern "C" void __identifier("?m@Gen_003367a0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?set@Rva005824A0@@QAEXI@Z")() throw(...);
 
 struct Gen_p12cd { int a[3]; Gen_p12cd(); Gen_p12cd(const Gen_p12cd&); __forceinline ~Gen_p12cd() { union { void (*raw)(); void (Gen_p12cd::*call)(); } u; u.raw = __identifier("?m@Gen_003367a0@@QAEXXZ"); (this->*u.call)(); } };
-class Gen003A0410 { public: Gen003A0410(); ~Gen003A0410(); unsigned value; };
+class AttributeHandleStandIn { public: AttributeHandleStandIn(); ~AttributeHandleStandIn(); unsigned value; };
 struct Rva005849A0Entry12 { unsigned words[3]; ~Rva005849A0Entry12(); };
 struct Gen_p28pod { unsigned words[7]; };
 class BannerUI;
@@ -48,7 +48,7 @@ extern WindowManager *g_rva012F19E8WindowManager;
 #define g_theWindowManager g_rva012F19E8WindowManager
 class BannerUI:public SubsystemInterface {
  std::hash_map<int,Gen_p12cd> at08;
- Gen003A0410 at1c;
+ AttributeHandleStandIn at1c;
  std::vector<Rva005849A0Entry12> at20;
  int at2c;
  std::vector<Gen_p28pod> at30;

@@ -528,6 +528,7 @@ public:
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;
 };
+extern "C" void __identifier("?apply@Gen00256E20@@QAEIXZ")() throw(...);
 class ObjectRepulsorHelper : public ObjectHelper, public BehaviorModuleInterface, public UpdateModuleInterface {
 public:
 	ObjectRepulsorHelper(Thing *t, const ModuleData *d) :
@@ -535,7 +536,13 @@ public:
 protected:
 	virtual ~ObjectRepulsorHelper();
 public:
-	virtual UpdateSleepTime update();
+	virtual UpdateSleepTime update()
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); UpdateSleepTime (Body::*member)(); } call;
+		call.symbol = &__identifier("?apply@Gen00256E20@@QAEIXZ");
+		return (reinterpret_cast<Body *>(static_cast<UpdateModuleInterface *>(this))->*call.member)();
+	}
 	unsigned m_nextCallFrameAndPhase;
 	int m_indexInLogic, m_pad;
 };

@@ -9,6 +9,7 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2
 
 #include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
 extern "C" void __identifier("?Rva005E30B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E30C0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@Rva005FE480Owner@@QAEXXZ")() throw(...);
@@ -29,7 +30,7 @@ public:
 	virtual ~Rva005FEA50PrimaryBase();
 	virtual void update();
 	virtual void unknown() = 0;
-	virtual void refresh(BfmeFlagTarget *target);
+	virtual void refresh();
 private:
 	unsigned int m_padding[4];
 };
@@ -53,7 +54,7 @@ public:
 	virtual ~Rva005FEA50WindInfoBase();
 	BFME_TABLE_SLOT( noOp, Rva005FEA50WindInfoBase, "?Rva005E30B0Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( name, Rva005FEA50WindInfoBase, "?name@Rva005E30C0Named@@QBEPBDXZ" )
-	virtual void refresh(BfmeFlagTarget *target);
+	virtual void refresh();
 };
 
 class Rva005FEA50Base
@@ -76,7 +77,7 @@ public:
 	Rva005FEAD0DefaultModule7(TrackingPtr<ParticleSystem> &system,
 		const DefaultModuleTemplate7 *source);
 	BFME_TABLE_SLOT( update, Rva005FEAD0DefaultModule7, "?update@Rva005FE480Owner@@QAEXXZ" )
-	virtual void refresh(BfmeFlagTarget *target);
+	BFME_TABLE_SLOT( refresh, Rva005FEAD0DefaultModule7, "?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z" )
 private:
 	unsigned int m_value20;
 	unsigned int m_value24;

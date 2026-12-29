@@ -52,10 +52,19 @@ class Rva0061A0F0Owner
 {
 public:
 	void rva0061A0F0();
-	void rva00619C40(Rva00619C40Entry *entry, int index, const AsciiString &name);
 	char m_opaque00[0x9C];
 	Rva0061A0F0Vector m_entries;
 };
+
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?rva00619C40@@YGXPAURva00619C40Entry@@HABVAsciiString@@@Z")() throw(...);
+typedef void (Rva0061A0F0Owner::*Rva00619C40Fn)(Rva00619C40Entry *, int, const AsciiString &);
+static __forceinline Rva00619C40Fn rva00619C40Body()
+{
+	union { void (*symbol)(); Rva00619C40Fn member; } body;
+	body.symbol = &__identifier("?rva00619C40@@YGXPAURva00619C40Entry@@HABVAsciiString@@@Z");
+	return body.member;
+}
 
 void Rva0061A0F0Owner::rva0061A0F0()
 {
@@ -68,7 +77,7 @@ void Rva0061A0F0Owner::rva0061A0F0()
 	{
 		if (m_entries.begin()[i].m_byte18 == 0)
 		{
-			rva00619C40(&m_entries.begin()[i], 1, m_entries.begin()[i].rva006196F0());
+			(this->*rva00619C40Body())(&m_entries.begin()[i], 1, m_entries.begin()[i].rva006196F0());
 			found = true;
 		}
 	}

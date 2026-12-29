@@ -430,10 +430,15 @@ private:
 	void *m_ptr;
 };
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_00505b00@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?rva0050AA30@BfmeQuickMatchScreen@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_0050f5f0@@UAEPAXI@Z")() throw(...);
 class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
+	BFME_TABLE_BASE
 	virtual void invoke();
 
 	unsigned int m_refCount;
@@ -444,7 +449,7 @@ class Rva0050F920FunctorWrapper : public FunctorWrapperHead
 public:
 	Rva0050F920FunctorWrapper( const FunctorBinding &binding )
 		: m_binding( binding ) {}
-	virtual void invoke();
+	BFME_TABLE_SLOT( invoke, FunctorWrapperHead, "??_GGen_dtor_0050f5f0@@UAEPAXI@Z" )
 
 	FunctorBinding m_binding;
 };
@@ -1537,6 +1542,7 @@ class BfmeAptScreenBase
 public:
 	BfmeAptScreenBase( void *context );
 	~BfmeAptScreenBase();
+	BFME_TABLE_BASE
 	virtual void slot0();
 
 private:
@@ -1548,7 +1554,7 @@ class BfmeAptScreenQuickMatchMenu : public BfmeAptScreenBase
 {
 public:
 	BfmeAptScreenQuickMatchMenu( void *context );
-	virtual void slot0();
+	BFME_TABLE_SLOT( slot0, BfmeAptScreenBase, "??_GGen_dtor_00505b00@@UAEPAXI@Z" )
 	void _bfme_initGadgets();
 
 private:
@@ -1652,6 +1658,7 @@ class BfmeQuickMatchScreenBase
 {
 public:
 	BfmeQuickMatchScreenBase( void *context );
+	BFME_TABLE_BASE
 	virtual void slot0();
 
 private:
@@ -1662,7 +1669,7 @@ class BfmeQuickMatchScreen : public BfmeQuickMatchScreenBase
 {
 public:
 	BfmeQuickMatchScreen( void *context );
-	virtual void slot0();
+	BFME_TABLE_SLOT( slot0, BfmeQuickMatchScreenBase, "?rva0050AA30@BfmeQuickMatchScreen@@QAEXPAX@Z" )
 
 private:
 	int m_fieldAt24;

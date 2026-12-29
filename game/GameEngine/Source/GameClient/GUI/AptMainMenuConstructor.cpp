@@ -148,11 +148,14 @@ private:
 	void *m_ptr;
 };
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_0051e6b0@@UAEPAXI@Z")() throw(...);
 // primary base, retail size through the +0x218 boundary
 class _bfme_AptGameWindow
 {
 public:
 	_bfme_AptGameWindow( void *context );
+	BFME_TABLE_BASE
 	virtual void _bfme_noop();
 	void _bfme_showAptScreen( const AsciiString &name,
 		Rva0051EDB0FunctorHolder callback );
@@ -247,6 +250,7 @@ public:
 extern GameTextInterface *TheGameText;
 
 // a tracked 4-byte member: empty store ctor, real dtor
+#define RvaPtr27c BfmeTailV
 class RvaPtr27c
 {
 public:
@@ -330,6 +334,7 @@ class __multiple_inheritance BfmeAptScreenMainMenu
 public:
 	BfmeAptScreenMainMenu( void *context );
 	virtual ~BfmeAptScreenMainMenu();
+	BFME_TABLE_SLOT( _bfme_noop, _bfme_AptGameWindow, "??_GGen_dtor_0051e6b0@@UAEPAXI@Z" )
 
 	void _bfme_onInitialized();
 	void _bfme_credits();

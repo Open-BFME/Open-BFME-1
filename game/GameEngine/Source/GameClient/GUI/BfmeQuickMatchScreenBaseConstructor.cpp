@@ -24,14 +24,14 @@ extern "C" void __identifier("?runUpdate@WindowLayout@@QAEXPAX@Z")() throw(...);
 
 extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
-class BfmeQuickMatchSlot
+class BfmeTailV
 {
 public:
-	BfmeQuickMatchSlot() { m_bfmePointer = 0; }
-	~BfmeQuickMatchSlot();
-	__forceinline void set(const BfmeQuickMatchSlot &other)
+	BfmeTailV() { m_bfmePointer = 0; }
+	~BfmeTailV();
+	__forceinline void set(const BfmeTailV &other)
 	{
-		union { void (*symbol)(); void (BfmeQuickMatchSlot::*member)(const BfmeQuickMatchSlot &); } call;
+		union { void (*symbol)(); void (BfmeTailV::*member)(const BfmeTailV &); } call;
 		call.symbol = &__identifier("?set@?$StringBase@D@@QAEXABV1@@Z");
 		(this->*call.member)(other);
 	}
@@ -60,7 +60,7 @@ public:
 	Int m_bfme08;
 	Int m_bfme0C;
 	char m_bfmePad[0x24 - 0x10];
-	BfmeQuickMatchSlot m_bfmeString;
+	BfmeTailV m_bfmeString;
 	BfmeQuickMatchList m_bfmeItems;
 };
 
@@ -81,7 +81,7 @@ public:
 private:
 	void bfmeAttach(void *screen);				// ILT 0x0000C0A4
 
-	BfmeQuickMatchSlot m_bfmeSlot;				// +0x04
+	BfmeTailV m_bfmeSlot;				// +0x04
 	Int m_bfme08;						// +0x08
 	Int m_bfme0C;						// +0x0C
 	Int m_bfme10;						// +0x10
@@ -106,7 +106,7 @@ void BfmeQuickMatchScreenBase::bfmeAttach(void *screen)
 		node = node->m_next;
 	}
 
-	m_bfmeSlot.set(*(BfmeQuickMatchSlot *)((char *)screen + 0x24));
+	m_bfmeSlot.set(*(BfmeTailV *)((char *)screen + 0x24));
 }
 
 // ??0BfmeQuickMatchScreenBase@@QAE@PAX@Z

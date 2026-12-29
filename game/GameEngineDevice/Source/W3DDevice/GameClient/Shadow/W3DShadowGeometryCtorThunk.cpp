@@ -40,13 +40,20 @@ private:
 	int m_opaque[13];
 };
 
+extern "C" void __identifier("?str@Rva007BBDB0Str@@QAEPBDXZ")() throw(...);
 class W3DShadowGeometry : public RefCountClass, public HashableClass
 {
 public:
 	W3DShadowGeometry(void);
 	~W3DShadowGeometry(void) {}
 
-	virtual const char *Get_Key(void);
+	virtual const char *Get_Key(void)
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); const char *(Body::*member)(); } call;
+		call.symbol = &__identifier("?str@Rva007BBDB0Str@@QAEPBDXZ");
+		return (reinterpret_cast<Body *>(static_cast<HashableClass *>(this))->*call.member)();
+	}
 
 private:
 	AsciiString m_namebuf;

@@ -13,6 +13,12 @@
 // and the Display registration method were not recovered, so their names stay
 // address-derived while retaining their proven data and calling ABIs.
 
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_0073a570@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?allocate@W3DVideoBuffer@@UAE_NII_N@Z")() throw(...);
+extern "C" void __identifier("?bfmeCloseFM@BfmeRadarFM@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?call@Rva00739F70@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?cleanup@Owner00739C90@@QAEXXZ")() throw(...);
 class TextureClass;
 
 class W3DVideoSurfaceHandle
@@ -41,13 +47,14 @@ private:
 class VideoBuffer
 {
 public:
+    BFME_TABLE_BASE
     VideoBuffer(int format);
     virtual ~VideoBuffer();
-    virtual bool allocate(unsigned int width, unsigned int height) = 0;
+    virtual void allocate() = 0;
     virtual void free() = 0;
-    virtual void *lock() = 0;
+    virtual void lock() = 0;
     virtual void unlock() = 0;
-    virtual bool valid() = 0;
+    virtual void valid() = 0;
 
 protected:
     unsigned int m_x_pos;
@@ -81,11 +88,11 @@ class W3DVideoBuffer : public VideoBuffer
 public:
     W3DVideoBuffer(int format);
     virtual ~W3DVideoBuffer();
-    virtual bool allocate(unsigned int width, unsigned int height);
-    virtual void free();
-    virtual void *lock();
-    virtual void unlock();
-    virtual bool valid();
+    BFME_TABLE_SLOT( allocate, VideoBuffer, "??_GGen_dtor_0073a570@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( free, VideoBuffer, "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )
+    BFME_TABLE_SLOT( lock, VideoBuffer, "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )
+    BFME_TABLE_SLOT( unlock, VideoBuffer, "?call@Rva00739F70@@QAEXXZ" )
+    BFME_TABLE_SLOT( valid, VideoBuffer, "?cleanup@Owner00739C90@@QAEXXZ" )
 
 private:
     Rva00739C70State m_states[1];

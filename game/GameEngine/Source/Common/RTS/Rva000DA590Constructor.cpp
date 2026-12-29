@@ -17,26 +17,26 @@ class Xfer;
 extern "C" void __identifier("?Rva000D4010Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?xfer@Rva000D74B0Map@@MAEXPAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva000D4020Named@@QBEPBDXZ")() throw(...);
-class Rva000DA590PoolObject
+class Snapshot
 {
 public:
-	Rva000DA590PoolObject() {}
-	virtual ~Rva000DA590PoolObject();
+	Snapshot() {}
+	virtual ~Snapshot();
 	virtual void crc(Xfer *xfer)
 	{
-		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(Xfer *); } call;
+		union { void (*symbol)(); void (Snapshot::*member)(Xfer *); } call;
 		call.symbol = &__identifier("?Rva000D4010Noop@@YAXXZ");
 		(this->*call.member)(xfer);
 	}
 	virtual void xfer(Xfer *xfer)
 	{
-		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(Xfer *); } call;
+		union { void (*symbol)(); void (Snapshot::*member)(Xfer *); } call;
 		call.symbol = &__identifier("?name@Rva000D4020Named@@QBEPBDXZ");
 		(this->*call.member)(xfer);
 	}
 	virtual void loadPostProcess()
 	{
-		union { void (*symbol)(); void (Rva000DA590PoolObject::*member)(); } call;
+		union { void (*symbol)(); void (Snapshot::*member)(); } call;
 		call.symbol = &__identifier("?xfer@Rva000D74B0Map@@MAEXPAVXfer@@@Z");
 		(this->*call.member)();
 	}
@@ -60,7 +60,7 @@ private:
 	unsigned int m_size;
 };
 
-class Rva000DA590Map : public Rva000DA590PoolObject
+class Rva000DA590Map : public Snapshot
 {
 public:
 	Rva000DA590Map();

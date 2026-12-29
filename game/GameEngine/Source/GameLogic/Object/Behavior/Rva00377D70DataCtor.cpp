@@ -31,8 +31,8 @@ public:
 template<int N> class BitFlags;
 extern const BitFlags<192> KINDOFMASK_NONE;
 #define Rva00377D70None (*(const Rva0021FC80Mask*)&KINDOFMASK_NONE)
-struct Gen003A0410 {
-    Gen003A0410(); ~Gen003A0410();
+struct AttributeHandleStandIn {
+    AttributeHandleStandIn(); ~AttributeHandleStandIn();
 
     unsigned int value;
 };
@@ -46,7 +46,7 @@ struct Rva00377D70Data : Rva00377D70Base {
     bool field18,field19;
     AsciiString field1c,field20;
     float field24,field28,field2c,field30,field34,field38;
-    Gen003A0410 field3c,field40;
+    AttributeHandleStandIn field3c,field40;
     int field44,field48,field4c,field50;
     std::vector<DeliverPayloadNugget::Payload> field54;
     std::vector<Gen_t_00374b60_p12cd> field60;

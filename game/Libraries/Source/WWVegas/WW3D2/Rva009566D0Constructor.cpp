@@ -43,6 +43,8 @@ private:
 	}
 
 extern "C" void __identifier("?Clone@Bitmap2DObjClass@@UBEPAVRenderObjClass@@XZ")() throw(...);
+extern "C" void __identifier("?Class_ID@SegmentedLineClass@@UBEHXZ")() throw(...);
+extern "C" void __identifier("?Get_Cost@SegmentedLineClass@@UBEMXZ")() throw(...);
 extern "C" void __identifier("?get@Rva00955C30@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?Render@Bitmap2DObjClass@@UAEXAAVRenderInfoClass@@@Z")() throw(...);
 extern "C" void __identifier("?Get_Obj_Space_Bounding_Sphere@Rva00956670@@UBEXAAVSphereClass@@@Z")() throw(...);
@@ -63,7 +65,7 @@ public:
     // Target primary slots 1, 2, 3, 10, 12, 59, 66, 67, 71, 73-80.
     // Signatures are taken directly from the reconciled RenderObjClass header.
     STREAK_SLOT( RenderObjClass *, Clone, (void), const, (), "?Clone@Bitmap2DObjClass@@UBEPAVRenderObjClass@@XZ" )
-    virtual int Class_ID(void) const;
+    STREAK_SLOT( int, Class_ID, (void), const, (), "?Class_ID@SegmentedLineClass@@UBEHXZ" )
     STREAK_SLOT( int, Get_Num_Polys, (void), const, (), "?get@Rva00955C30@@QBEHXZ" )
     STREAK_SLOT( void, Render, (RenderInfoClass &rinfo), , ( rinfo ), "?Render@Bitmap2DObjClass@@UAEXAAVRenderInfoClass@@@Z" )
     virtual bool Cast_Ray(RayCollisionTestClass &raytest);
@@ -72,7 +74,7 @@ public:
     STREAK_SLOT( void, Prepare_LOD, (CameraClass &camera), , ( camera ), "?body@Rva00955890Body@@QAEXH@Z" )
     STREAK_SLOT( void, Increment_LOD, (void), , (), "?Rva009558A0Noop@@YAXXZ" )
     STREAK_SLOT( void, Decrement_LOD, (void), , (), "?Rva009558B0Noop@@YAXXZ" )
-    virtual float Get_Cost(void) const;
+    STREAK_SLOT( float, Get_Cost, (void), const, (), "?Get_Cost@SegmentedLineClass@@UBEMXZ" )
     STREAK_SLOT( float, Get_Value, (void), const, (), "?rva009558D0@BfmeStreakObject@@QBEMXZ" )
     STREAK_SLOT( float, Get_Post_Increment_Value, (void), const, (), "?Rva009558E0GetFloat@@YAMXZ" )
     STREAK_SLOT( void, Set_LOD_Level, (int lod), , ( lod ), "?body@Rva009558F0Body@@QAEXH@Z" )

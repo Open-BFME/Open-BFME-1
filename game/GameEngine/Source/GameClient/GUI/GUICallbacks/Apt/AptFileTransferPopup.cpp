@@ -156,10 +156,10 @@ public:
 	unsigned int m_unmodelled[ 12 ];
 };
 
-class BfmeAptScreenMapTransferBase
+class S4Owner
 {
 public:
-	virtual ~BfmeAptScreenMapTransferBase();
+	virtual ~S4Owner();
 
 	struct AptVector
 	{
@@ -187,7 +187,7 @@ public:
 	AptVectorOne m_vec3b;
 };
 
-class BfmeAptScreenMapTransfer : public BfmeAptScreenMapTransferBase
+class BfmeAptScreenMapTransfer : public S4Owner
 {
 public:
 	virtual ~BfmeAptScreenMapTransfer();

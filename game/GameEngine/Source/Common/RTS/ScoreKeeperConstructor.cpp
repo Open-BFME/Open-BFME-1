@@ -11,11 +11,11 @@
 class ThingTemplate;
 typedef _STL::map<const ThingTemplate *, Int> ObjectCountMap;
 
-class BfmeStringTail
+class BfmeDtorMemberG000E9A40
 {
 public:
-	BfmeStringTail(void) : m_data(0), m_length(0), m_capacity(3) { }
-	~BfmeStringTail(void);
+	BfmeDtorMemberG000E9A40(void) : m_data(0), m_length(0), m_capacity(3) { }
+	~BfmeDtorMemberG000E9A40(void);
 
 private:
 	void *m_data;
@@ -49,7 +49,7 @@ private:
 	ObjectCountMap m_objectsDestroyed[32];
 	ObjectCountMap m_objectsLost;
 	ObjectCountMap m_objectsCaptured;
-	BfmeStringTail m_tail;
+	BfmeDtorMemberG000E9A40 m_tail;
 };
 
 typedef char VerifyScoreKeeperSize[sizeof(ScoreKeeper) == 0x2F4 ? 1 : -1];

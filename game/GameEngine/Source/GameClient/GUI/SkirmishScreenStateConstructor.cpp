@@ -2,6 +2,7 @@
 // This source is intentionally kept separate from the existing destructor
 // translation while the owner interface is being identified.
 
+extern "C" void __identifier("?friend_getNext@UpgradeTemplate@@QBEPAV1@XZ")() throw(...);
 class Gen00529110Owner
 {
 public:
@@ -84,7 +85,7 @@ public:
     BFME_TABLE_BASE
     BFME_TABLE_SLOT( slot00, SkirmishScreenState, "??_GSkirmishScreenState@@QAEPAXI@Z" )
     BFME_TABLE_SLOT( slot01, SkirmishScreenState, "?bfmeGo1050A@BfmeA1050@@QAEXXZ" )
-    virtual void slot02();
+    BFME_TABLE_SLOT( slot02, SkirmishScreenState, "?friend_getNext@UpgradeTemplate@@QBEPAV1@XZ" )
 
     SkirmishScreenState(Gen00529110Owner *owner, int value);
 

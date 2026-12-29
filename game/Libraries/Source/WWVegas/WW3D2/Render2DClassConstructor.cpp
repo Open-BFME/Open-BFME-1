@@ -65,6 +65,50 @@ protected:
 	int GrowthStep;
 };
 
+
+// The table address decides the target; the ledger names these shared bodies
+// after another element type.
+extern "C" void __identifier("??8?$VectorClass@USentenceDataStruct@Render2DSentenceClass@@@@UBE_NABV0@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$DynamicVectorClass@VProxyClass@@@@UAE_NHPBVProxyClass@@@Z")() throw(...);
+extern "C" void __identifier("??1Gen_00936DA0@@QAE@XZ")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@VRenderDeviceDescClass@@@@UAEHABVRenderDeviceDescClass@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@VProxyClass@@@@UAEHPBVProxyClass@@@Z")() throw(...);
+template<> inline bool VectorClass<Rva0113C8ACElem>::operator==(VectorClass<Rva0113C8ACElem> const &other) const
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); bool (Body::*member)(VectorClass<Rva0113C8ACElem> const &other) const; } call;
+	call.symbol = &__identifier("??8?$VectorClass@USentenceDataStruct@Render2DSentenceClass@@@@UBE_NABV0@@Z");
+	return (reinterpret_cast<const Body *>(this)->*call.member)(other);
+}
+template<> inline bool DynamicVectorClass<Rva0113C8ACElem>::Resize(int size, Rva0113C8ACElem const *array)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); bool (Body::*member)(int size, Rva0113C8ACElem const *array); } call;
+	call.symbol = &__identifier("?Resize@?$DynamicVectorClass@VProxyClass@@@@UAE_NHPBVProxyClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(size, array);
+}
+template<> inline void DynamicVectorClass<Rva0113C8ACElem>::Clear()
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); void (Body::*member)(); } call;
+	call.symbol = &__identifier("??1Gen_00936DA0@@QAE@XZ");
+	return (reinterpret_cast<Body *>(this)->*call.member)();
+}
+template<> inline int DynamicVectorClass<Rva0113C8ACElem>::ID(Rva0113C8ACElem const &object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(Rva0113C8ACElem const &object); } call;
+	call.symbol = &__identifier("?ID@?$DynamicVectorClass@VRenderDeviceDescClass@@@@UAEHABVRenderDeviceDescClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+template<> inline int DynamicVectorClass<Rva0113C8ACElem>::ID(Rva0113C8ACElem const *object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(Rva0113C8ACElem const *object); } call;
+	call.symbol = &__identifier("?ID@?$DynamicVectorClass@VProxyClass@@@@UAEHPBVProxyClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+
 template<class T>
 DynamicVectorClass<T>::DynamicVectorClass(int size, T const *array) :
 	VectorClass<T>(size, array)

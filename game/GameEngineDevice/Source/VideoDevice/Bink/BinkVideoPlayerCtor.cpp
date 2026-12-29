@@ -11,11 +11,11 @@ private:
 	unsigned int m_value;
 };
 
-class BfmeBinkOwnedPointers
+class Rva00691200Holder
 {
 public:
-	BfmeBinkOwnedPointers() : m_surface(0) { }
-	~BfmeBinkOwnedPointers();
+	Rva00691200Holder() : m_surface(0) { }
+	~Rva00691200Holder();
 
 private:
 	void *m_surface;
@@ -29,7 +29,7 @@ public:
 
 private:
 	void *m_player;
-	BfmeBinkOwnedPointers m_ownedPointers;
+	Rva00691200Holder m_ownedPointers;
 	unsigned int m_state;
 	BfmeBinkPlayerMember m_member;
 	bool m_flag10;

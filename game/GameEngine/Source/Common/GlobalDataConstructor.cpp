@@ -304,11 +304,11 @@ public:
 // already-pinned ??1UnicodeString@@QAE@XZ body at 0x008881D0. A locally
 // named class avoids redefining the real UnicodeString from
 // game/GameEngine/Source/Common/System/UnicodeString.cpp in this TU.
-class BfmeGdUnicodeString
+class BfmeDtorMemberG000E9A40
 {
 public:
-	BfmeGdUnicodeString() : m_data(0) { }
-	~BfmeGdUnicodeString();
+	BfmeDtorMemberG000E9A40() : m_data(0) { }
+	~BfmeDtorMemberG000E9A40();
 
 private:
 	void *m_data;
@@ -853,7 +853,7 @@ public:
 	UnsignedByte m_1278;				///< +0x1278
 	UnsignedByte m_gap1279[0x3];
 	AsciiString m_str_127c;				///< +0x127c
-	BfmeGdUnicodeString m_ustr_1280;				///< +0x1280
+	BfmeDtorMemberG000E9A40 m_ustr_1280;				///< +0x1280
 	AsciiString m_str_1284;				///< +0x1284
 	AsciiString m_userDataLeafName;				///< +0x1288
 

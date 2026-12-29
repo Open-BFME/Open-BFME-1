@@ -30,6 +30,7 @@ extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(..
 // destructor. Retail builds them with an in-place zero store and clears two of
 // them at the end with direct calls to StringBase<unsigned short>::releaseBuffer
 // (0x008881D0), the body every UnicodeString destructor spelling pins to.
+#define ThingTemplateUnicodeString BfmeDtorMemberG000E9A40
 class ThingTemplateUnicodeString
 {
 public:

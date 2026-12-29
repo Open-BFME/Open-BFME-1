@@ -179,11 +179,14 @@ extern Transition *createReverseSoundTransition( void );
 extern Transition *createSoundFadeTransition( void );
 extern Transition *createFreezePostLoadSoundsTransition( void );
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoBPE@BfmeThingBPE@@QAEXXZ")() throw(...);
 class TransitionGroup;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameWindowTransitions.h
 class GameWindowTransitionsHandler : public SubsystemInterface
 {
 public:
+	BFME_TABLE_BASE
 	GameWindowTransitionsHandler( void );
 	~GameWindowTransitionsHandler( void );
 
@@ -191,7 +194,7 @@ public:
 	void load( void );
 	void reset( void );
 	void update( void );
-	void draw( void );
+	BFME_TABLE_SLOT( draw, GameWindowTransitionsHandler, "?bfmeGoBPE@BfmeThingBPE@@QAEXXZ" )
 
 private:
 	typedef std::list<TransitionGroup *> TransitionGroupList;

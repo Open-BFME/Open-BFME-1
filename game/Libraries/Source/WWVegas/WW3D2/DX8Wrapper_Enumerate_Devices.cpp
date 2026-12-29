@@ -258,6 +258,73 @@ protected:
 	int GrowthStep;
 };
 
+// The table address decides the target; the ledger names these shared bodies
+// after another element type.
+extern "C" void __identifier("??8?$VectorClass@PAUW3dAggregateSubobjectStruct@@@@UBE_NABV0@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$VectorClass@PAVRenderObjClass@@@@UAE_NHPBQAVRenderObjClass@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@PAUW3dAggregateSubobjectStruct@@@@UAEHABQAUW3dAggregateSubobjectStruct@@@Z")() throw(...);
+extern "C" void __identifier("?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z")() throw(...);
+extern "C" void __identifier("?Resize@?$DynamicVectorClass@PAVRenderObjClass@@@@UAE_NHPBQAVRenderObjClass@@@Z")() throw(...);
+extern "C" void __identifier("?Clear@?$DynamicVectorClass@PAVPrototypeLoaderClass@@@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?ID@?$DynamicVectorClass@H@@UAEHABH@Z")() throw(...);
+template<> inline bool VectorClass<D3DFORMAT>::operator==(VectorClass<D3DFORMAT> const &other) const
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); bool (Body::*member)(VectorClass<D3DFORMAT> const &other) const; } call;
+	call.symbol = &__identifier("??8?$VectorClass@PAUW3dAggregateSubobjectStruct@@@@UBE_NABV0@@Z");
+	return (reinterpret_cast<const Body *>(this)->*call.member)(other);
+}
+template<> inline bool VectorClass<D3DFORMAT>::Resize(int size, D3DFORMAT const *array)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); bool (Body::*member)(int size, D3DFORMAT const *array); } call;
+	call.symbol = &__identifier("?Resize@?$VectorClass@PAVRenderObjClass@@@@UAE_NHPBQAVRenderObjClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(size, array);
+}
+template<> inline int VectorClass<D3DFORMAT>::ID(D3DFORMAT const &object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(D3DFORMAT const &object); } call;
+	call.symbol = &__identifier("?ID@?$VectorClass@PAUW3dAggregateSubobjectStruct@@@@UAEHABQAUW3dAggregateSubobjectStruct@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+template<> inline int VectorClass<D3DFORMAT>::ID(D3DFORMAT const *object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(D3DFORMAT const *object); } call;
+	call.symbol = &__identifier("?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+template<> inline bool DynamicVectorClass<D3DFORMAT>::Resize(int size, D3DFORMAT const *array)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); bool (Body::*member)(int size, D3DFORMAT const *array); } call;
+	call.symbol = &__identifier("?Resize@?$DynamicVectorClass@PAVRenderObjClass@@@@UAE_NHPBQAVRenderObjClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(size, array);
+}
+template<> inline void DynamicVectorClass<D3DFORMAT>::Clear()
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); void (Body::*member)(); } call;
+	call.symbol = &__identifier("?Clear@?$DynamicVectorClass@PAVPrototypeLoaderClass@@@@UAEXXZ");
+	return (reinterpret_cast<Body *>(this)->*call.member)();
+}
+template<> inline int DynamicVectorClass<D3DFORMAT>::ID(D3DFORMAT const &object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(D3DFORMAT const &object); } call;
+	call.symbol = &__identifier("?ID@?$DynamicVectorClass@H@@UAEHABH@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+template<> inline int DynamicVectorClass<D3DFORMAT>::ID(D3DFORMAT const *object)
+{
+	struct __single_inheritance Body {};
+	union { void (*symbol)(); int (Body::*member)(D3DFORMAT const *object); } call;
+	call.symbol = &__identifier("?ID@?$VectorClass@PAVRender2DClass@@@@UAEHPBQAVRender2DClass@@@Z");
+	return (reinterpret_cast<Body *>(this)->*call.member)(object);
+}
+
+
 // upstream: WW3D2 rddesc.h
 class ResolutionDescClass
 {

@@ -131,10 +131,19 @@ class Rva0061A0F0Owner
 public:
 	void rva0061A0F0();
 	void rva0061B500(const AsciiString &name);
-	void rva00619C40(Rva00619C40Entry *entry, int index, const AsciiString &name);
 	char m_opaque00[0x9C];
 	Rva0061A0F0Vector m_entries;
 };
+
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?rva00619C40@@YGXPAURva00619C40Entry@@HABVAsciiString@@@Z")() throw(...);
+typedef void (Rva0061A0F0Owner::*Rva00619C40Fn)(Rva00619C40Entry *, int, const AsciiString &);
+static __forceinline Rva00619C40Fn rva00619C40Body()
+{
+	union { void (*symbol)(); Rva00619C40Fn member; } body;
+	body.symbol = &__identifier("?rva00619C40@@YGXPAURva00619C40Entry@@HABVAsciiString@@@Z");
+	return body.member;
+}
 
 void Rva0061A0F0Owner::rva0061B500(const AsciiString &name)
 {
@@ -155,14 +164,14 @@ void Rva0061A0F0Owner::rva0061B500(const AsciiString &name)
 		if (m_entries[obfValue(i)].m_byte18)
 		{
 			if (name.isEmpty())
-				rva00619C40(&m_entries[obfValue(i)], 0, m_entries[obfValue(i)].rva006196F0());
+				(this->*rva00619C40Body())(&m_entries[obfValue(i)], 0, m_entries[obfValue(i)].rva006196F0());
 			else
-				rva00619C40(m_entries.at(obfValue(i)), 0, name);
+				(this->*rva00619C40Body())(m_entries.at(obfValue(i)), 0, name);
 			foundOwn = true;
 		}
 		else if (((Rva003B9100 *)&m_entries[obfValue(i)])->contains(((Glo012F1024Type *)TheLivingWorldCampaignManager)->Rva003B3950Room()))
 		{
-			rva00619C40(&m_entries[obfValue(i)], index, m_entries[obfValue(i)].rva006196F0());
+			(this->*rva00619C40Body())(&m_entries[obfValue(i)], index, m_entries[obfValue(i)].rva006196F0());
 			++index;
 			foundOther = true;
 		}
