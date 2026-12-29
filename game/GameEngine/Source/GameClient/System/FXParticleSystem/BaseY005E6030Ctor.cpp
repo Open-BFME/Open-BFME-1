@@ -7,7 +7,9 @@
 extern "C" void __identifier("?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva005E60C0Named@@QBEPBDXZ")() throw(...);
 
-extern "C" void __identifier("??_GGen_dtor_005e7ea0@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E7EA0Deleting, "??1Rva005E7ED0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7EA0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 
 class OwnerY005E6030
@@ -17,12 +19,13 @@ public:
 	GameClientRandomVariable m_value;
 };
 
-extern "C" void __identifier("??_GGen_dtor_005e9820@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E9820Deleting, "?m@Gen_005e9850@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005E9820Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 class BaseY005E6030Primary
 {
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( primarySlot, BaseY005E6030Primary, "??_GGen_dtor_005e7ea0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( primarySlot, BaseY005E6030Primary, "?destroy@?$Rva005E7EA0Deleting@$0A@@@QAEPAXI@Z" )
 };
 
 class BaseY005E6030Interface
@@ -36,7 +39,7 @@ class BaseY005E6030Value
 {
 public:
 	BaseY005E6030Value() : m_sample( 0.0f ) {}
-	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Value, "??_GGen_dtor_005e9820@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Value, "?destroy@?$Rva005E9820Deleting@$0A@@@QAEPAXI@Z" )
 	virtual ~BaseY005E6030Value();
 
 protected:
@@ -55,7 +58,7 @@ class BaseY005E6030
 public:
 	BaseY005E6030( OwnerY005E6030 *owner );
 	virtual void baseSlot() = 0;
-	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Primary, "??_GGen_dtor_005e7ea0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( valueSlot, BaseY005E6030Primary, "?destroy@?$Rva005E7EA0Deleting@$0A@@@QAEPAXI@Z" )
 };
 
 BaseY005E6030::BaseY005E6030( OwnerY005E6030 *owner )

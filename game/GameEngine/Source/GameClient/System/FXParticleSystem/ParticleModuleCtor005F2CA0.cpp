@@ -2,7 +2,9 @@
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005ebc90@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EBC90Deleting, "?bfmeGoCUB@@YIXPAUBfmeThingCUB@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EBC90Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 class T1A1_005DD290
 {
@@ -36,7 +38,7 @@ class ParticleModule005F2CA0
 	  public ParticleModuleInterface005F2CA0
 {
 public:
-	BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005ebc90@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module0, T1A1_005DD290, "?destroy@?$Rva005EBC90Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void module1() = 0;
 	virtual void module2() = 0;
 	virtual void module3() = 0;

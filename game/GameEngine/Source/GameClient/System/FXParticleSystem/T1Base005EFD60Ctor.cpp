@@ -29,7 +29,9 @@
 #include "fx_particle_system.h"
 
 #include "../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_005ec490@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EC490Deleting, "?bfmeGoDJB@@YIXPAUBfmeThingDJB@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EC490Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 
 class T1A1_005DD290
@@ -37,7 +39,7 @@ class T1A1_005DD290
 public:
     BFME_TABLE_BASE
     T1A1_005DD290(void *a, void *b);
-    BFME_TABLE_SLOT( s0, T1A1_005DD290, "??_GGen_dtor_005ec490@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( s0, T1A1_005DD290, "?destroy@?$Rva005EC490Deleting@$0A@@@QAEPAXI@Z" )
     int m_storage[4];
 };
 

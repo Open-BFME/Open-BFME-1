@@ -10,7 +10,9 @@
 #include "../../../../Include/Common/bfme_table_slot.h"
 
 extern "C" void __identifier("??_GRva005DDB80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec700@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EC700Deleting, "?bfmeGoDJC@@YIXPAUBfmeThingDJC@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EC700Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?d_005E2FF0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E3000FloatField@@QBEMXZ")() throw(...);
@@ -87,7 +89,7 @@ class T1Base_005FDE80
     : public T1Intermediate_005FDE80,
       public FXParticleSystem::DefaultPhysicsModuleInfo {
 public:
-    BFME_TABLE_SLOT( module0, T1A1_005DD290, "??_GGen_dtor_005ec700@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( module0, T1A1_005DD290, "?destroy@?$Rva005EC700Deleting@$0A@@@QAEPAXI@Z" )
     BFME_TABLE_SLOT( module1, T1A1_005DD290, "?d_005E2FF0@@YAXXZ" )
     virtual void module2() = 0;
     BFME_TABLE_SLOT( module3, T1A1_005DD290, "?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z" )

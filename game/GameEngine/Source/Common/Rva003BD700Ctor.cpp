@@ -10,7 +10,9 @@
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_003beac0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva003BEAC0Deleting, "??1Rva003BD770@@QAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva003BEAC0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }
 inline UnicodeString::UnicodeString() { m_text = 0; }
@@ -26,7 +28,7 @@ class __declspec(novtable) Rva003BD700Base
 {
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( slot00, Rva003BD700Base, "??_GGen_dtor_003beac0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( slot00, Rva003BD700Base, "?destroy@?$Rva003BEAC0Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void slot04()
 	{
 		union { void (*symbol)(); void (Rva003BD700Base::*member)(); } call;

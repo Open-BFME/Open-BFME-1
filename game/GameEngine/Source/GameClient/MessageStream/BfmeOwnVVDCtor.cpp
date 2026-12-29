@@ -31,7 +31,9 @@ extern "C" void __identifier("??0Rva00396AD0@@QAE@XZ")() throw(...);
 
 extern "C" void __identifier("??_GRva0042E2D0Deleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005b5560@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005B5560Deleting, "??1BfmeOwnVVD@@QAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005B5560Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSlot@Gen_005B53B0@@QAEPAXXZ")() throw(...);
 
 class BfmeElemVVD
@@ -57,7 +59,7 @@ class BfmeOwnVVD : public BfmeBaseVVD
 public:
 	BFME_TABLE_SLOT( translator2, BfmeBaseVVD, "?bfmeSlot@Gen_005B53B0@@QAEPAXXZ" )
 	BFME_TABLE_SLOT( translator0, BfmeBaseVVD, "?translate@Rva005B5E50@@UAEHPBVRva005B5E50Message@@@Z" )
-	BFME_TABLE_SLOT( translator1, BfmeBaseVVD, "??_GGen_dtor_005b5560@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( translator1, BfmeBaseVVD, "?destroy@?$Rva005B5560Deleting@$0A@@@QAEPAXI@Z" )
 	BfmeOwnVVD();
 	~BfmeOwnVVD();
 

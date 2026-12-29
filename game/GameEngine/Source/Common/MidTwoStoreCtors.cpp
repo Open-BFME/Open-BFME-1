@@ -43,8 +43,11 @@ extern "C" void __identifier("?xfer@Rva003BB930@@QAEXPAVGenXferInterface@@@Z")()
 extern "C" void __identifier("?rva003BC1E0@DelayedWorldTextEventModule@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?rva_114780_constant_two@@YAIXZ")() throw(...);
 extern "C" void __identifier("?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042ec80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0042EC80Deleting, "?m@Gen_0042e360@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042EC80Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042ECD0Deleting, "?m@Gen_0042ed00@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042ECD0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 extern "C" void __identifier("??_GRva00087370Deleting@@UAEPAXI@Z")() throw(...);
 
@@ -75,12 +78,12 @@ extern "C" void __identifier("??_GRva00087370Deleting@@UAEPAXI@Z")() throw(...);
 #define Rva0042EC60_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( handle, Rva0042EC60, "?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z" ) \
-	BFME_TABLE_SLOT( handle1, Rva0042EC60, "??_GGen_dtor_0042ec80@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( handle1, Rva0042EC60, "?destroy@?$Rva0042EC80Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva0042ECB0_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( handle, Rva0042ECB0, "?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@Z" ) \
-	BFME_TABLE_SLOT( handle1, Rva0042ECB0, "??_GGen_dtor_0042ecd0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( handle1, Rva0042ECB0, "?destroy@?$Rva0042ECD0Deleting@$0A@@@QAEPAXI@Z" )
 
 #define BFME_VPTR_MEMBER_CTOR( NAME, TYPE, VALUE )                        \
 	class NAME                                                            \

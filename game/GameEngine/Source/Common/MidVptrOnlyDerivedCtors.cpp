@@ -105,14 +105,17 @@ extern "C" void __identifier("?evaluateSkirmishCommandButtonIsReady@ScriptCondit
 extern "C" void __identifier("?evaluateTeamIsContained@ScriptConditions@@MAE_NPAVParameter@@_N@Z")() throw(...);
 extern "C" void __identifier("?bfmeCheckERM@@YGDPAX@Z")() throw(...);
 
-extern "C" void __identifier("??_GGen_dtor_005166e0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005166E0Deleting, "?bfmeDetach@Gen_00479A30@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005166E0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GEstablishConnectionsMenu@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_00670ed0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva00670ED0Deleting, "?m@Gen_004b2ca0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva00670ED0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?name@Rva009728A0Named@@QBEPBDXZ")() throw(...);
 
 #define Rva005166B0_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva005166B0, "??_GGen_dtor_005166e0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( handle, Rva005166B0, "?destroy@?$Rva005166E0Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva006709F0_SLOTS \
 	BFME_TABLE_BASE \
@@ -120,7 +123,7 @@ extern "C" void __identifier("?name@Rva009728A0Named@@QBEPBDXZ")() throw(...);
 
 #define Rva00670A10_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva00670A10, "??_GGen_dtor_00670ed0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( handle, Rva00670A10, "?destroy@?$Rva00670ED0Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva00972880_SLOTS \
 	BFME_TABLE_BASE \

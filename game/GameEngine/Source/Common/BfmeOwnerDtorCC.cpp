@@ -6,7 +6,9 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "??_GRva00739C40Deleting@@UAEPAXI@Z" )() throw( ... );
-extern "C" void __identifier( "??_GGen_dtor_0073a570@@UAEPAXI@Z" )() throw( ... );
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0073A570Deleting, "??1BfmeOwnerCC@@UAE@XZ" )
+extern "C" void __identifier( "?destroy@?$Rva0073A570Deleting@$0A@@@QAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )() throw( ... );
 extern "C" void __identifier( "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?call@Rva00739F70@@QAEXXZ" )() throw( ... );
@@ -80,7 +82,7 @@ public:
 	char m_bfmePadCC[0x28];
 	BfmeElemCC m_bfmeElemsCC[1];
 public:
-	BFME_TABLE_SLOT( bfmeBaseCCSlot01, BfmeBaseCC, "??_GGen_dtor_0073a570@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBaseCCSlot01, BfmeBaseCC, "?destroy@?$Rva0073A570Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( bfmeBaseCCSlot02, BfmeBaseCC, "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )
 	BFME_TABLE_SLOT( bfmeBaseCCSlot03, BfmeBaseCC, "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )
 	BFME_TABLE_SLOT( bfmeBaseCCSlot04, BfmeBaseCC, "?call@Rva00739F70@@QAEXXZ" )

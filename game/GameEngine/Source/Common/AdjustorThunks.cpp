@@ -72,7 +72,9 @@ extern "C" void __identifier("??_GRva005E6AD0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E6610@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005F9E40@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb670@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EB670Deleting, "?bfmeGoDJF@@YIXPAUBfmeThingDJF@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EB670Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E69D0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FA160@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E68E0@@UAEPAXI@Z")() throw(...);
@@ -84,7 +86,8 @@ extern "C" void __identifier("??_GRva005E67F0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E6700@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F0CC0Caller@@QAEXPAVRva005F0CC0Target@@@Z")() throw(...);
 extern "C" void __identifier("??_GButterflyDrawModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7A00Deleting, "??1Rva005E7A30@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7A00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GStreakDrawModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F7F50Caller@@QAEXPAVRva005F7F50Target@@@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva005F54B0Caller@@QAEXPAVRva005F54B0Target@@@Z")() throw(...);
@@ -98,7 +101,8 @@ extern "C" void __identifier("??_GRva005E2310@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$07$E?TERRAIN_COLLISION_MODULE_KEY@FXParticleSystem@@3QBDB$E?TERRAIN_COLLISION_MODULE_NAME@2@3QBDBVTerrainCollisionModule@2@VTerrainCollisionModuleTemplate@2@VParticleTerrainCollisionModule@2@VParticleTerrainCollisionModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GSphereEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7A70Deleting, "??1Rva005E7AA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GSphericalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GCylindricalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
@@ -115,7 +119,8 @@ extern "C" void __identifier("??_E?$ConcreteModuleTemplate@V?$ModuleTag@$05$E?RE
 
 extern "C" void __identifier("?invoke@Rva005F30F0Caller@@QAEXPAVRva005F30F0Target@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e4ea0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E4EA0Deleting, "?bfmeGoDJA@@YIXPAUBfmeThingDJA@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005E4EA0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
 extern "C" void __identifier("??_GLineEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005F9890@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -124,23 +129,29 @@ extern "C" void __identifier("?bfmeSeed@Gen_005F8670@@QAEXPAVBfmeSeedTarget@@@Z"
 extern "C" void __identifier("??_GCylinderEmissionVolumeModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005F9380@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultModule@$05@FXParticleSystem@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7e30@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7E30Deleting, "??1Rva005E7E60@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultModule@$02@FXParticleSystem@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7fd0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7FD0Deleting, "??1Rva005E8000@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7FD0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultModule@$06@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E6BD0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E6CD0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E6ED0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005ee5a0@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7c90@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7C90Deleting, "??1Rva005E7CC0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7C90Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005EE7B0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E7540@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7f00@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7F00Deleting, "??1Rva005E7F30@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7F00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E7860@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FFA00@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7f70@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e8040@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7F70Deleting, "??1Rva005E7FA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E8040Deleting, "??1Rva005E8070@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E8040Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FDBC0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E8260@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FE940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -249,7 +260,8 @@ extern "C" void __identifier("??_GRva005E2250@@UAEPAXI@Z")() throw(...);
 	{                                                                     \
 	}
 
-extern "C" void __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva006BAF60Deleting, "??1ModuleFactory@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva006BAF60Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GW3DParticleSystemManager@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GW3DInGameUI@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GW3DTerrainVisual@@UAEPAXI@Z")() throw(...);
@@ -379,7 +391,7 @@ BFME_ADJUSTOR_THUNK( Rva005E2F80, 28 )
 BFME_ADJUSTOR_THUNK( Rva005E2F90, 28 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E3040, 28, __identifier("?bfmeSeed@Gen_005FDAC0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3050, 28 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E30D0, 28, __identifier("??_GGen_dtor_005e4ea0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E30D0, 28, __identifier("?destroy@?$Rva005E4EA0Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E30E0, 28, __identifier("?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E3160, 32 )
 BFME_ADJUSTOR_THUNK( Rva005E3170, 32 )
@@ -436,9 +448,9 @@ BFME_ADJUSTOR_THUNK( Rva005E5E40, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E5F20, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E5F30, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E6010, 28 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E60D0, 8, __identifier("??_GGen_dtor_005e7e30@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E60D0, 8, __identifier("?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E6140, 28, __identifier("??_G?$DefaultModule@$02@FXParticleSystem@@UAEPAXI@Z") )
-BFME_ADJUSTOR_THUNK_TO( Rva005E6200, 8, __identifier("??_GGen_dtor_005e7fd0@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E6200, 8, __identifier("?destroy@?$Rva005E7FD0Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E6270, 28, __identifier("??_G?$DefaultModule@$06@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E6330, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E6400, 16 )
@@ -458,25 +470,25 @@ BFME_ADJUSTOR_THUNK_TO( Rva005E6E80, 28, __identifier("??_GRva005E6ED0@@UAEPAXI@
 BFME_ADJUSTOR_THUNK( Rva005E6F80, 28 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7340, 28, __identifier("?bfmeRefresh@Gen_005ee5a0@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7350, 28 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E7400, 8, __identifier("??_GGen_dtor_005e7c90@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7400, 8, __identifier("?destroy@?$Rva005E7C90Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E74E0, 12, __identifier("?bfmeSeed@Gen_005EE7B0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E74F0, 12, __identifier("??_GRva005E7540@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7600, 28, __identifier("?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7610, 28 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E76C0, 8, __identifier("??_GGen_dtor_005e7f00@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E76C0, 8, __identifier("?destroy@?$Rva005E7F00Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7800, 12, __identifier("??_GRva005E7860@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7810, 12, __identifier("?bfmeSeed@Gen_005FFA00@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7920, 28, __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7930, 28 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E79E0, 8, __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z") )
-BFME_ADJUSTOR_THUNK_TO( Rva005E7A60, 8, __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E79E0, 8, __identifier("?destroy@?$Rva005E7A00Deleting@$0A@@@QAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7A60, 8, __identifier("?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TAKING( Rva005E7BF0, 12, BfmeSeedTarget )
 BFME_ADJUSTOR_THUNK_TO( Rva005E7C00, 12, __identifier("??_GRva005E7C50@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E7CF0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E7DC0, 8 )
 BFME_ADJUSTOR_THUNK( Rva005E7E90, 8 )
-BFME_ADJUSTOR_THUNK_TO( Rva005E7F60, 8, __identifier("??_GGen_dtor_005e7f70@@UAEPAXI@Z") )
-BFME_ADJUSTOR_THUNK_TO( Rva005E8030, 8, __identifier("??_GGen_dtor_005e8040@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E7F60, 8, __identifier("?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005E8030, 8, __identifier("?destroy@?$Rva005E8040Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E8110, 12 )
 BFME_ADJUSTOR_THUNK_TO( Rva005E8200, 12, __identifier("?bfmeSeed@Gen_005FDBC0@@QAEXPAVBfmeSeedTarget@@@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E8210, 12, __identifier("??_GRva005E8260@@UAEPAXI@Z") )
@@ -492,7 +504,7 @@ BFME_ADJUSTOR_THUNK( Rva005EB240, 12 )
 BFME_ADJUSTOR_THUNK( Rva005EB380, 16 )
 BFME_ADJUSTOR_THUNK_TO( Rva005EB4F0, 28, __identifier("??_G?$DefaultModule@$00@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005EB560, 28, __identifier("??_G?$DefaultModule@$01@FXParticleSystem@@UAEPAXI@Z") )
-BFME_ADJUSTOR_THUNK_TO( Rva005EB5D0, 28, __identifier("??_GGen_dtor_005eb670@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva005EB5D0, 28, __identifier("?destroy@?$Rva005EB670Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005EB770, 24, __identifier("??_GRva005E2250@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005EB8F0, 24, __identifier("??_GRva005E22B0@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005EB9F0, 24, __identifier("??_GRva005E2310@@UAEPAXI@Z") )
@@ -516,7 +528,7 @@ BFME_ADJUSTOR_THUNK( Rva00619830, 88 )
 BFME_ADJUSTOR_THUNK( Rva00699070, 112 )
 BFME_ADJUSTOR_THUNK( Rva00699080, 8 )
 BFME_ADJUSTOR_THUNK( Rva006BAE90, 8 )
-BFME_ADJUSTOR_THUNK_TO( Rva006BAF50, 8, __identifier("??_GGen_dtor_006baf60@@UAEPAXI@Z") )
+BFME_ADJUSTOR_THUNK_TO( Rva006BAF50, 8, __identifier("?destroy@?$Rva006BAF60Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006BC5C0 )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006BE530 )
 BFME_ADJUSTOR_THUNK_HEAD( Rva006C1C00 )

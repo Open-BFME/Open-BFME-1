@@ -17,7 +17,9 @@ extern "C" void __identifier("?handle@Rva005E7600@@WBM@AEXXZ")() throw(...);
 
 
 extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec9f0@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EC9F0Deleting, "?bfmeGoDJE@@YIXPAUBfmeThingDJE@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EC9F0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E75D0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
 
@@ -127,7 +129,7 @@ class Rva005FFDB0DefaultModule2
 	  public FXParticleSystem::DefaultUpdateModuleInfo
 {
 	public:
-	BFME_TABLE_SLOT( module0, BfmeHolderCU, "??_GGen_dtor_005ec9f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( module0, BfmeHolderCU, "?destroy@?$Rva005EC9F0Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( module1, BfmeHolderCU, "?Rva005E75D0Noop@@YAXXZ" )
 	virtual void module2() = 0;
 	BFME_TABLE_SLOT( module3, BfmeHolderCU, "?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z" )

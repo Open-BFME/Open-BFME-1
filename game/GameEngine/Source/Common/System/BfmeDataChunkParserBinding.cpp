@@ -8,7 +8,9 @@
 
 #include "../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00192270@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00192270Deleting, "?invoke@Rva001915E0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva00192270Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 typedef void (__cdecl *BfmeChunkParserVE)(void);
 
@@ -72,7 +74,7 @@ public:
 	BfmeParserBindingVE(SidesList *owner, BfmeSidesListChunkCallback callback,
 		DataChunkInput *input, const AsciiString &label, const AsciiString &parentLabel);
 
-	BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "??_GGen_dtor_00192270@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "?destroy@?$Rva00192270Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void bfmeSlot1()
 	{
 		struct __single_inheritance Body {};

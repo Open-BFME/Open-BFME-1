@@ -68,13 +68,17 @@ class V3Slot2	{ public: __forceinline void *tableSelf() { return this; } virtual
 // slots at 0, 0x14, 0x18; width 0x1C
 extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec9f0@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EC9F0Deleting, "?bfmeGoDJE@@YIXPAUBfmeThingDJE@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EC9F0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E75D0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ed020@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005ED020Deleting, "?bfmeGoDJF@@YIXPAUBfmeThingDJF@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005ED020Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E78F0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ecc10@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005ECC10Deleting, "?bfmeGoDJA@@YIXPAUBfmeThingDJA@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005ECC10Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva005ECB50@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??_GOrthoEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E39C0Noop@@YAXXZ")() throw(...);
@@ -118,19 +122,19 @@ extern "C" void __identifier("?handle@Rva005E3440@@WBM@AEXXZ")() throw(...);
 	virtual void a4() = 0;
 
 #define Rva005EC8B0_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0, "??_GGen_dtor_005ec9f0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0, "?destroy@?$Rva005EC9F0Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0, "?Rva005E75D0Noop@@YAXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0, "?bfmeRefresh@Gen_005ff8d0@@QAEXPAVBfmeFlagTarget@@@Z" )
 
 #define Rva005ECFA0_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0, "??_GGen_dtor_005ed020@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0, "?destroy@?$Rva005ED020Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, V3Slot0, "?Rva005E78F0Noop@@YAXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0, "?bfmeRefresh@Gen_00600710@@QAEXPAVBfmeFlagTarget@@@Z" )
 
 #define Rva005ECAF0_SLOTS \
-	BFME_TABLE_SLOT( a0, V3Slot0, "??_GGen_dtor_005ecc10@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, V3Slot0, "?destroy@?$Rva005ECC10Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void a1() = 0; \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, V3Slot0, "?invoke@Rva005ECB50@@QAEXXZ" )

@@ -73,7 +73,9 @@ extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005DEAE0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E2E90@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EB800Deleting, "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EB800Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
 
 #define T4Derived_005EEA10_SLOTS \
@@ -107,7 +109,7 @@ extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
 	virtual void m3() = 0;
 
 #define T4Derived_005F2C60_SLOTS \
-	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005eb800@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "?destroy@?$Rva005EB800Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;

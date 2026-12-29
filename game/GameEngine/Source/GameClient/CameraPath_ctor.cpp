@@ -37,7 +37,9 @@ private:
 };
 
 extern "C" void __identifier("??_GGiantBirdNestedBase@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_00740c50@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00740C50Deleting, "??1Rva00740BC0@@QAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva00740C50Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 class Rva00740AE0Base
 {
 public:
@@ -77,7 +79,7 @@ class Rva00740AE0 : public Rva00740AE0Base
 {
 public:
 	Rva00740AE0();
-	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "??_GGen_dtor_00740c50@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( dummy, Rva00740AE0Base, "?destroy@?$Rva00740C50Deleting@$0A@@@QAEPAXI@Z" )
 
 private:
 	Rva00740BC0Elem m_arr255[255];

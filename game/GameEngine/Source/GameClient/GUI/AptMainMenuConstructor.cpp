@@ -149,7 +149,9 @@ private:
 };
 
 #include "../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_0051e6b0@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0051E6B0Deleting, "??1BfmeThingBHG@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva0051E6B0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 // primary base, retail size through the +0x218 boundary
 class _bfme_AptGameWindow
 {
@@ -334,7 +336,7 @@ class __multiple_inheritance BfmeAptScreenMainMenu
 public:
 	BfmeAptScreenMainMenu( void *context );
 	virtual ~BfmeAptScreenMainMenu();
-	BFME_TABLE_SLOT( _bfme_noop, _bfme_AptGameWindow, "??_GGen_dtor_0051e6b0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( _bfme_noop, _bfme_AptGameWindow, "?destroy@?$Rva0051E6B0Deleting@$0A@@@QAEPAXI@Z" )
 
 	void _bfme_onInitialized();
 	void _bfme_credits();

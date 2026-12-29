@@ -38,13 +38,17 @@
 
 // The three-base tables hold one slot each; retail fills it as named below.
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_005e7c90@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E7C90Deleting, "??1Rva005E7CC0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7C90Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7400@@W7AEXXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7d60@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7D60Deleting, "??1Rva005E7D90@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7D60Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E5E40@@W7AEXXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7e30@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7E30Deleting, "??1Rva005E7E60@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
 
@@ -83,15 +87,15 @@ T1_BASE_2( 005E9430 )
 T1_BASE_2( 005E9670 )
 
 T1_BASE_3( 005E9340,
-	"??_GGen_dtor_005e7c90@@UAEPAXI@Z",
+	"?destroy@?$Rva005E7C90Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E7400@@W7AEXXZ" )
 T1_BASE_3( 005E9570,
-	"??_GGen_dtor_005e7d60@@UAEPAXI@Z",
+	"?destroy@?$Rva005E7D60Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E5E40@@W7AEXXZ" )
 T1_BASE_3( 005E97B0,
-	"??_GGen_dtor_005e7e30@@UAEPAXI@Z",
+	"?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E60D0@@W7AEXXZ" )
 

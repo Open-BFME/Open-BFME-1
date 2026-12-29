@@ -5,7 +5,9 @@
 // destructor at +0xC, destroyed in reverse declaration order.
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GGen_dtor_003850f0@@UAEPAXI@Z" )() throw( ... );
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva003850F0Deleting, "?m@Gen_00383f60@@QAEXXZ" )
+extern "C" void __identifier( "?destroy@?$Rva003850F0Deleting@$0A@@@QAEPAXI@Z" )() throw( ... );
 
 class Inner010EAD58
 {
@@ -13,7 +15,7 @@ public:
 	virtual ~Inner010EAD58() {}
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( inner010EAD58Slot01, Inner010EAD58, "??_GGen_dtor_003850f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( inner010EAD58Slot01, Inner010EAD58, "?destroy@?$Rva003850F0Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void inner010EAD58Slot02() = 0;
 };
 

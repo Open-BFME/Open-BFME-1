@@ -9,7 +9,9 @@ extern "C" void __identifier( "?Rva0090C5F0Noop@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva0090C600Noop@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo911E@BfmeThing911E@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ" )() throw( ... );
-extern "C" void __identifier( "??_GGen_dtor_0044f3d0@@UAEPAXI@Z" )() throw( ... );
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0044F3D0Deleting, "??1Rva0090D090@@UAE@XZ" )
+extern "C" void __identifier( "?destroy@?$Rva0044F3D0Deleting@$0A@@@QAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?ready@Rva009EB940Receiver@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0044F320VirtualChain@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo1024E@BfmeE1024@@QAEXXZ" )() throw( ... );
@@ -226,7 +228,7 @@ public:
 	BFME_TABLE_SLOT( bfmeBaseJCSlot06, BfmeBaseJC, "?Rva0090C600Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( bfmeBaseJCSlot07, BfmeBaseJC, "?bfmeGo911E@BfmeThing911E@@QAEXXZ" )
 	BFME_TABLE_SLOT( bfmeBaseJCSlot08, BfmeBaseJC, "?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ" )
-	BFME_TABLE_SLOT( bfmeBaseJCSlot09, BfmeBaseJC, "??_GGen_dtor_0044f3d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeBaseJCSlot09, BfmeBaseJC, "?destroy@?$Rva0044F3D0Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( bfmeBaseJCSlot10, BfmeBaseJC, "?ready@Rva009EB940Receiver@@QAE_NXZ" )
 	BFME_TABLE_SLOT( bfmeBaseJCSlot11, BfmeBaseJC, "?invoke@Rva0044F320VirtualChain@@QAEXXZ" )
 	BFME_TABLE_SLOT( bfmeBaseJCSlot12, BfmeBaseJC, "?bfmeGo1024E@BfmeE1024@@QAEXXZ" )

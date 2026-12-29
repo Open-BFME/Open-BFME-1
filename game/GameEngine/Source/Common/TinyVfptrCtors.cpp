@@ -22,7 +22,9 @@
 
 extern "C" void __identifier("??_GRva0035FF30Deleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeDelTXB@BfmeThingTXB@@QAEPAXE@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_003bc2e0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva003BC2E0Deleting, "?m@Gen_003bc310@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva003BC2E0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?d_003bbe30@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva003BBE40Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?xfer@Rva003BB9A0@@QAEXPAVGenXferInterface@@@Z")() throw(...);
@@ -30,11 +32,14 @@ extern "C" void __identifier("?emit@Rva003BB970Input@@QAEEXZ")() throw(...);
 extern "C" void __identifier("?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z")() throw(...);
 extern "C" void __identifier("?rva_1141d0_constant_four@@YAIXZ")() throw(...);
 extern "C" void __identifier("?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042e440@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042E440Deleting, "?m@Gen_0042e470@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E440Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?dispatch@MessageDispatch005B22B0@@QAEHPBUMessage005B22B0@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042e490@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042E490Deleting, "?m@Gen_0042e4c0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E490Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeKindCheck@@YGHPAVBfmeThingGQ@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042e4e0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042E4E0Deleting, "?m@Gen_0042e510@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E4E0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
 
 #define Rva0035FF10_SLOTS \
@@ -47,7 +52,7 @@ extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
 
 #define Rva003BD6F0_SLOTS \
 	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( slot, Rva003BD6F0, "??_GGen_dtor_003bc2e0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( slot, Rva003BD6F0, "?destroy@?$Rva003BC2E0Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( slot1, Rva003BD6F0, "?d_003bbe30@@YAXXZ" ) \
 	BFME_TABLE_SLOT( slot2, Rva003BD6F0, "?name@Rva003BBE40Named@@QBEPBDXZ" ) \
 	BFME_TABLE_SLOT( slot3, Rva003BD6F0, "?xfer@Rva003BB9A0@@QAEXPAVGenXferInterface@@@Z" ) \
@@ -58,17 +63,17 @@ extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
 #define Rva0042E430_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( slot, Rva0042E430, "?translateGameMessage@HotKeyTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z" ) \
-	BFME_TABLE_SLOT( slot1, Rva0042E430, "??_GGen_dtor_0042e440@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( slot1, Rva0042E430, "?destroy@?$Rva0042E440Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva0042E480_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( slot, Rva0042E480, "?dispatch@MessageDispatch005B22B0@@QAEHPBUMessage005B22B0@@@Z" ) \
-	BFME_TABLE_SLOT( slot1, Rva0042E480, "??_GGen_dtor_0042e490@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( slot1, Rva0042E480, "?destroy@?$Rva0042E490Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva0042E4D0_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( slot, Rva0042E4D0, "?bfmeKindCheck@@YGHPAVBfmeThingGQ@@@Z" ) \
-	BFME_TABLE_SLOT( slot1, Rva0042E4D0, "??_GGen_dtor_0042e4e0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( slot1, Rva0042E4D0, "?destroy@?$Rva0042E4E0Deleting@$0A@@@QAEPAXI@Z" )
 
 #define Rva0047CF90_SLOTS \
 	BFME_TABLE_BASE \

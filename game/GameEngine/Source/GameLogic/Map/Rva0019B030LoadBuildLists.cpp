@@ -23,7 +23,9 @@
 #include "AsciiString.h"
 #include "../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00192270@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00192270Deleting, "?invoke@Rva001915E0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva00192270Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00192120FunctorInvoker@@QAEXXZ")() throw(...);
 
 
@@ -172,7 +174,7 @@ public:
     owner_ = owner;
     callback_ = callback;
   }
-  BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "??_GGen_dtor_00192270@@UAEPAXI@Z" )
+  BFME_TABLE_SLOT( bfmeSlot0, BfmeParserBindingBaseVE, "?destroy@?$Rva00192270Deleting@$0A@@@QAEPAXI@Z" )
   BFME_TABLE_SLOT( bfmeSlot1, BfmeParserBindingBaseVE, "?invoke@Rva00192120FunctorInvoker@@QAEXXZ" )
 };
 

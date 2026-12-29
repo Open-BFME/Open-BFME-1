@@ -23,7 +23,9 @@
 // upstream layout: game/GameEngine/Source/Common/V3ChainedCopyCtorsWithSecondBase.cpp
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005eac50@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EAC50Deleting, "?setup@Rva005EAC80@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005EAC50Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005EB280@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@T4Host00600400@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7BF0@@UAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -75,7 +77,7 @@ public:
 class Rva005EAB80 : public Rva005EABB0
 {
 public:
-	BFME_TABLE_SLOT( m0, V3Slot0N, "??_GGen_dtor_005eac50@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m0, V3Slot0N, "?destroy@?$Rva005EAC50Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void m1() = 0;
 	virtual void m2() = 0;
 	virtual void m3() = 0;

@@ -7,7 +7,9 @@
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00361b00@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00361B00Deleting, "??1BfmeOwnVUM@@QAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva00361B00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GLivingWorldPlayerArmy@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva00360A10Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00362bd0@@QAEIXZ")() throw(...);
@@ -44,7 +46,7 @@ class BfmeOwnVUM
 {
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( army0, BfmeOwnVUM, "??_GGen_dtor_00361b00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( army0, BfmeOwnVUM, "?destroy@?$Rva00361B00Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( army1, BfmeOwnVUM, "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( army2, BfmeOwnVUM, "?Rva00360A10Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( army3, BfmeOwnVUM, "?m@Gen_00362bd0@@QAEIXZ" )

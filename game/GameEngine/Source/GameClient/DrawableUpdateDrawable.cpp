@@ -57,7 +57,9 @@ struct Coord3D
 #include "../../../Libraries/Source/WWVegas/WWMath/color.h"
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00412ff0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00412FF0Deleting, "?m@Gen_00413020@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva00412FF0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva004121A0Return@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva004121B0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_00412390@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
@@ -109,7 +111,7 @@ public:
 	}
 
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( snapshot0, TintEnvelope, "??_GGen_dtor_00412ff0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( snapshot0, TintEnvelope, "?destroy@?$Rva00412FF0Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( snapshot1, TintEnvelope, "?Rva004121A0Return@@YAXXZ" )
 	BFME_TABLE_SLOT( snapshot2, TintEnvelope, "?name@Rva004121B0Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( snapshot3, TintEnvelope, "?bfmeSeed@Gen_00412390@@QAEXPAVBfmeSeedTarget@@@Z" )

@@ -33,7 +33,9 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005e7f00@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E7F00Deleting, "??1Rva005E7F30@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7F00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@Rva005E9970@@QBEPAV1@XZ")() throw(...);
 extern "C" void __identifier("?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
@@ -41,7 +43,8 @@ extern "C" void __identifier("?handle@Rva005E76C0@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7fd0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7FD0Deleting, "??1Rva005E8000@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7FD0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@Rva005E9BC0@@QBEPAV1@XZ")() throw(...);
 extern "C" void __identifier("?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
@@ -53,7 +56,8 @@ extern "C" void __identifier("??_GGen_dtor_005e80a0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@Rva005E9DE0@@QBEPAV1@XZ")() throw(...);
 extern "C" void __identifier("?createModule@Rva005E6350Template@@QAEPAXPAX@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7a00@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7A00Deleting, "??1Rva005E7A30@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7A00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?clone@Rva005EA020@@QBEPAV1@XZ")() throw(...);
 extern "C" void __identifier("?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z")() throw(...);
 extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
@@ -71,7 +75,7 @@ extern "C" void __identifier("?m@Gen_005e4ca0@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 
 #define Rva005E99A0_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7f00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7F00Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( m1, T4P0_Rva005E9AE0, "?clone@Rva005E9970@@QBEPAV1@XZ" ) \
 	BFME_TABLE_SLOT( m2, T4P0_Rva005E9AE0, "?create@V3HostRva005E76E0@@QAEPAVRva005E76E0Object@@PAX@Z" ) \
 	BFME_TABLE_SLOT( s0, T4A2_0110F9E8, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$01@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
@@ -81,7 +85,7 @@ extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z"
 	BFME_TABLE_SLOT( t3, Gen_005e9a20, "?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005E9BF0_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e7fd0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "?destroy@?$Rva005E7FD0Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( m1, T4P0_Rva005E9D00, "?clone@Rva005E9BC0@@QBEPAV1@XZ" ) \
 	BFME_TABLE_SLOT( m2, T4P0_Rva005E9D00, "?create@V3HostRva005E82A0@@QAEPAVRva005E82A0Object@@PAX@Z" ) \
 	BFME_TABLE_SLOT( s0, T4A2_0110FA14, "?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$06@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \
@@ -97,7 +101,7 @@ extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z"
 	BFME_TABLE_SLOT( s0, T4A2_0107375C, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$07$E?LIFE_EVENT_MODULE_KEY@FXParticleSystem@@3QBDB$E?LIFE_EVENT_MODULE_NAME@2@3QBDBVLifeEventModule@2@VLifeEventModuleTemplate@2@VParticleLifeEventModule@2@VParticleLifeEventModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" )
 
 #define Rva005EA050_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7a00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7A00Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( m1, T4P0_Rva005E9AE0, "?clone@Rva005EA020@@QBEPAV1@XZ" ) \
 	BFME_TABLE_SLOT( m2, T4P0_Rva005E9AE0, "?create@V3HostRva005E7AD0@@QAEPAVRva005E7AD0Object@@PAX@Z" ) \
 	BFME_TABLE_SLOT( s0, T4A2_0110F9E8, "?getInstance@?$ConcreteModuleClass@V?$ModuleTag@$01$E?RENDEROBJECT_UPDATE_MODULE_KEY@FXParticleSystem@@3QBDB$E?RENDEROBJECT_UPDATE_MODULE_NAME@2@3QBDBVRenderObjectUpdateModule@2@VRenderObjectUpdateModuleTemplate@2@VRenderObjectParticleUpdateModule@2@VRenderObjectParticleUpdateModuleTemplate@2@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ" ) \

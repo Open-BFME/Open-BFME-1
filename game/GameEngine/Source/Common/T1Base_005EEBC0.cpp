@@ -5,8 +5,11 @@
 // slices; the fourth is FXParticleSystem::DefaultAlphaModuleInfo.
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_005ec2c0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ec2f0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EC2C0Deleting, "??1Rva005E4D80@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005EC2C0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005EC2F0Deleting, "?bfmeGoDJD@@YIXPAUBfmeThingDJD@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EC2F0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 class BfmeListCU;
 class BfmeLinkCU;
 
@@ -84,7 +87,7 @@ class T1BaseForward_005EEBC0
 	  public UnknownModuleSlot18
 {
 public:
-	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "??_GGen_dtor_005ec2c0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "?destroy@?$Rva005EC2C0Deleting@$0A@@@QAEPAXI@Z" )
 	T1BaseForward_005EEBC0(void *first, const void *second)
 		: BfmeHolderCU((BfmeListCU **)first, (void *)second)
 	{
@@ -96,7 +99,7 @@ class T1Base_005EEBC0
 	  public FXParticleSystem::DefaultAlphaModuleInfo
 {
 public:
-	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "??_GGen_dtor_005ec2f0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( holderSlot, BfmeHolderCU, "?destroy@?$Rva005EC2F0Deleting@$0A@@@QAEPAXI@Z" )
 	T1Base_005EEBC0(void *first, void *second);
 };
 

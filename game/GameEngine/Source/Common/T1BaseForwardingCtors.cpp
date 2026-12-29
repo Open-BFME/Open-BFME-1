@@ -205,7 +205,9 @@ extern "C" void __identifier("?handle@Rva005E3050@@WBM@AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E3020Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_005e3030@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3040@@WBM@AEXXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e4ea0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E4EA0Deleting, "?bfmeGoDJA@@YIXPAUBfmeThingDJA@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005E4EA0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?update@Rva005FE480Owner@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
 extern "C" void __identifier("?create@HostY005E6160@@QAEPAVGenY005E6160@@XZ")() throw(...);
@@ -325,8 +327,10 @@ extern "C" void __identifier("?handle@Rva005E7930@@WBM@AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E7900Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E7910Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7920@@WBM@AEXXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005dec80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005decb0@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005DEC80Deleting, "?bfmeGoCUC@@YIXPAUBfmeThingCUC@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005DEC80Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005DECB0Deleting, "?bfmeGoCUE@@YIXPAUBfmeThingCUE@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005DECB0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 
 // A table slot is a plain jump to the body the retail table holds.  The body is
@@ -571,7 +575,7 @@ extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@
 	BFME_TABLE_SLOT( d3, T1P3_005FDE80, "?handle@Rva005E3040@@WBM@AEXXZ" )
 
 #define T1Derived_005E3060_SLOTS \
-	BFME_TABLE_SLOT( a0, T1P0_005FEAD0, "??_GGen_dtor_005e4ea0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, T1P0_005FEAD0, "?destroy@?$Rva005E4EA0Deleting@$0A@@@QAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( a1, T1P0_005FEAD0, "?update@Rva005FE480Owner@@QAEXXZ" ) \
 	virtual void a2() = 0; \
 	BFME_TABLE_SLOT( a3, T1P0_005FEAD0, "?bfmeRefresh@Gen_005fe880@@QAEXPAVBfmeFlagTarget@@@Z" ) \
@@ -796,13 +800,13 @@ extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@
 	BFME_TABLE_SLOT( d3, T1P3_00600BE0, "?handle@Rva005E7920@@WBM@AEXXZ" )
 
 #define T1Derived_005DEC00_SLOTS \
-	BFME_TABLE_SLOT( a0, T1A1_005DD290, "??_GGen_dtor_005dec80@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, T1A1_005DD290, "?destroy@?$Rva005DEC80Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void a1() = 0; \
 	virtual void a2() = 0; \
 	virtual void a3() = 0;
 
 #define T1Derived_005DEC40_SLOTS \
-	BFME_TABLE_SLOT( a0, T1A1_005DD290, "??_GGen_dtor_005decb0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( a0, T1A1_005DD290, "?destroy@?$Rva005DECB0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void a1() = 0; \
 	virtual void a2() = 0; \
 	virtual void a3() = 0;

@@ -15,7 +15,9 @@
 // work (landed with ??1W3DDebugDisplay@@UAE@XZ in 61a3a324f).
 
 #include "../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_00351010@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00351010Deleting, "?invoke@Rva0034FA40@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva00351010Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
 
 enum { MAX_PARMS = 12 };
@@ -39,7 +41,7 @@ protected:
 	int							m_bfmeActionTail;		// +0x44
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, ScriptAction, "??_GGen_dtor_00351010@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, ScriptAction, "?destroy@?$Rva00351010Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, ScriptAction, "?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
 };
 

@@ -65,8 +65,11 @@
 #include "../../Include/Common/bfme_table_slot.h"
 
 extern "C" void __identifier("??_GGen_dtor_005e98b0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e9b00@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e9d20@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E9B00Deleting, "?setup@Rva005E9B30@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005E9B00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E9D20Deleting, "?setup@Rva005E9D50@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005E9D20Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005e9f60@@UAEPAXI@Z")() throw(...);
 
 #define Rva005E9890_SLOTS \
@@ -75,12 +78,12 @@ extern "C" void __identifier("??_GGen_dtor_005e9f60@@UAEPAXI@Z")() throw(...);
 	virtual void m2() = 0;
 
 #define Rva005E9AE0_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b00@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E9B00Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0;
 
 #define Rva005E9D00_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e9d20@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "?destroy@?$Rva005E9D20Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0;
 

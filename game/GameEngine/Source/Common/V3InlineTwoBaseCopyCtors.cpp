@@ -55,9 +55,13 @@
 extern "C" void __identifier("??_GT1Del_005E56E0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ea470@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ea730@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005ea9f0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eabf0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eaeb0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EA9F0Deleting, "?setup@Rva005EAA20@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005EA9F0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005EABF0Deleting, "?setup@Rva005EAC20@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005EABF0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005EAEB0Deleting, "?setup@Rva005EAEE0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005EAEB0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eb0d0@@UAEPAXI@Z")() throw(...);
 
 #define Rva005EA430_SLOTS \
@@ -73,19 +77,19 @@ extern "C" void __identifier("??_GGen_dtor_005eb0d0@@UAEPAXI@Z")() throw(...);
 	virtual void m3() = 0;
 
 #define Rva005EA9B0_SLOTS \
-	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005ea9f0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "?destroy@?$Rva005EA9F0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
 
 #define Rva005EABB0_SLOTS \
-	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eabf0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "?destroy@?$Rva005EABF0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
 
 #define Rva005EAE70_SLOTS \
-	BFME_TABLE_SLOT( m0, V3Vt01111D90, "??_GGen_dtor_005eaeb0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, V3Vt01111D90, "?destroy@?$Rva005EAEB0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;

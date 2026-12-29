@@ -54,9 +54,13 @@
 #include "../../Include/Common/bfme_table_slot.h"
 
 extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005eb800@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005decb0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005dec80@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005EB800Deleting, "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005EB800Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005DECB0Deleting, "?bfmeGoCUE@@YIXPAUBfmeThingCUE@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005DECB0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005DEC80Deleting, "?bfmeGoCUC@@YIXPAUBfmeThingCUC@@@Z" )
+extern "C" void __identifier("?destroy@?$Rva005DEC80Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005E2E30@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ec520@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva005DDB20@@UAEPAXI@Z")() throw(...);
@@ -65,19 +69,19 @@ extern "C" void __identifier("??_GRva005DEAE0@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 
 #define Rva005EB7B0_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005eb800@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "?destroy@?$Rva005EB800Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
 
 #define Rva005ED310_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005decb0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "?destroy@?$Rva005DECB0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
 
 #define Rva005ED8B0_SLOTS \
-	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GGen_dtor_005dec80@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( head0, V3NodeHead, "?destroy@?$Rva005DEC80Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void head1() = 0; \
 	virtual void head2() = 0; \
 	virtual void head3() = 0;

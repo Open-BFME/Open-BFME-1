@@ -22,9 +22,13 @@ extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_006007A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
 
-extern "C" void __identifier("??_GGen_dtor_005e9b00@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e9b60@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E9B00Deleting, "?setup@Rva005E9B30@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005E9B00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E9B60Deleting, "?setup@Rva005E9B90@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva005E9B60Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7A70Deleting, "??1Rva005E7AA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 
 class BfmeHandleERU;
@@ -132,7 +136,7 @@ public:
 class Rva005E9AE0 : public T4P0_Rva005E9AE0, public T4A2_0110F9E8
 {
 public:
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E9B00Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void m1() = 0;
 	virtual void m2() = 0;
 	virtual void s0() = 0;
@@ -143,7 +147,7 @@ public:
 class Rva005E9AB0 : public Rva005E9AE0
 {
 public:
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e9b60@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E9B60Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void m1() = 0;
 	virtual void m2() = 0;
 	virtual void s0() = 0;
@@ -178,7 +182,7 @@ public:
 class Rva005EA080 : public Rva005E9AB0, public T4B005EA0D0
 {
 public:
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7a70@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z" )
 	virtual void m1() = 0;
 	virtual void m2() = 0;
 	virtual void s0() = 0;

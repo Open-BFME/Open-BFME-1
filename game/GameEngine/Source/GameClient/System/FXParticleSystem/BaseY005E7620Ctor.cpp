@@ -16,7 +16,9 @@
 #include "../../../Common/System/game_client_random_variable.h"
 
 #include "../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_005e7f70@@UAEPAXI@Z")() throw(...);
+#include "../../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E7F70Deleting, "??1Rva005E7FA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
@@ -106,7 +108,7 @@ class BaseY005FFBB0Primary
 {
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( primarySlot, BaseY005FFBB0Primary, "??_GGen_dtor_005e7f70@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( primarySlot, BaseY005FFBB0Primary, "?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z" )
 };
 
 class BaseY005FFBB0Secondary

@@ -431,7 +431,9 @@ private:
 };
 
 #include "../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_00505b00@@UAEPAXI@Z")() throw(...);
+#include "../../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva00505B00Deleting, "??1GameWindow@@MAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva00505B00Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?rva0050AA30@BfmeQuickMatchScreen@@QAEXPAX@Z")() throw(...);
 class FunctorWrapperHead
 {
@@ -1552,7 +1554,7 @@ class BfmeAptScreenQuickMatchMenu : public BfmeAptScreenBase
 {
 public:
 	BfmeAptScreenQuickMatchMenu( void *context );
-	BFME_TABLE_SLOT( slot0, BfmeAptScreenBase, "??_GGen_dtor_00505b00@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( slot0, BfmeAptScreenBase, "?destroy@?$Rva00505B00Deleting@$0A@@@QAEPAXI@Z" )
 	void _bfme_initGadgets();
 
 private:

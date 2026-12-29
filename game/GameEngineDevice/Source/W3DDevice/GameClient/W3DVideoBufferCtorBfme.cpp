@@ -14,7 +14,9 @@
 // address-derived while retaining their proven data and calling ABIs.
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_0073a570@@UAEPAXI@Z")() throw(...);
+#include "../../../../GameEngine/Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0073A570Deleting, "??1BfmeOwnerCC@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva0073A570Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?allocate@W3DVideoBuffer@@UAE_NII_N@Z")() throw(...);
 extern "C" void __identifier("?bfmeCloseFM@BfmeRadarFM@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?call@Rva00739F70@@QAEXXZ")() throw(...);
@@ -88,7 +90,7 @@ class W3DVideoBuffer : public VideoBuffer
 public:
     W3DVideoBuffer(int format);
     virtual ~W3DVideoBuffer();
-    BFME_TABLE_SLOT( allocate, VideoBuffer, "??_GGen_dtor_0073a570@@UAEPAXI@Z" )
+    BFME_TABLE_SLOT( allocate, VideoBuffer, "?destroy@?$Rva0073A570Deleting@$0A@@@QAEPAXI@Z" )
     BFME_TABLE_SLOT( free, VideoBuffer, "?allocate@W3DVideoBuffer@@UAE_NII_N@Z" )
     BFME_TABLE_SLOT( lock, VideoBuffer, "?bfmeCloseFM@BfmeRadarFM@@QAEXXZ" )
     BFME_TABLE_SLOT( unlock, VideoBuffer, "?call@Rva00739F70@@QAEXXZ" )

@@ -7,7 +7,9 @@
 // node list, inline BfmeElemBX array and strings.
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_001906d0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva001906D0Deleting, "?invoke@Rva0018F0E0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva001906D0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?guard@Rva00190700Guard@@QAE_NPAX0@Z")() throw(...);
 
 class BfmeOwnVVB
@@ -15,7 +17,7 @@ class BfmeOwnVVB
 public:
 	virtual ~BfmeOwnVVB();
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, BfmeOwnVVB, "??_GGen_dtor_001906d0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, BfmeOwnVVB, "?destroy@?$Rva001906D0Deleting@$0A@@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeOwnVVB, "?guard@Rva00190700Guard@@QAE_NPAX0@Z" )
 };
 

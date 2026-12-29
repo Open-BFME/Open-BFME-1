@@ -3,11 +3,17 @@
 #include "Common/INI/INI.h"
 
 #include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_0042e440@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042e490@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042e4e0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042ec80@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva0042E440Deleting, "?m@Gen_0042e470@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E440Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042E490Deleting, "?m@Gen_0042e4c0@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E490Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042E4E0Deleting, "?m@Gen_0042e510@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042E4E0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042EC80Deleting, "?m@Gen_0042e360@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042EC80Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva0042ECD0Deleting, "?m@Gen_0042ed00@@QAEXXZ" )
+extern "C" void __identifier("?destroy@?$Rva0042ECD0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 template <> inline bool StringBase<char>::isEmpty() const
 {
@@ -153,7 +159,7 @@ public:
     virtual void handle();
     int m_value;
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( table2Slot01, Rva0042ECB0, "??_GGen_dtor_0042ecd0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( table2Slot01, Rva0042ECB0, "?destroy@?$Rva0042ECD0Deleting@$0A@@@QAEPAXI@Z" )
 };
 class Rva0042EC60
 {
@@ -162,19 +168,19 @@ public:
     virtual void handle();
     int m_value;
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, Rva0042EC60, "??_GGen_dtor_0042ec80@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot01, Rva0042EC60, "?destroy@?$Rva0042EC80Deleting@$0A@@@QAEPAXI@Z" )
 };
 class Rva0042E430 { public: virtual void slot();
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( table3Slot01, Rva0042E430, "??_GGen_dtor_0042e440@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( table3Slot01, Rva0042E430, "?destroy@?$Rva0042E440Deleting@$0A@@@QAEPAXI@Z" )
 };
 class Rva0042E480 { public: virtual void slot();
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( table4Slot01, Rva0042E480, "??_GGen_dtor_0042e490@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( table4Slot01, Rva0042E480, "?destroy@?$Rva0042E490Deleting@$0A@@@QAEPAXI@Z" )
 };
 class Rva0042E4D0 { public: virtual void slot();
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( table5Slot01, Rva0042E4D0, "??_GGen_dtor_0042e4e0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( table5Slot01, Rva0042E4D0, "?destroy@?$Rva0042E4E0Deleting@$0A@@@QAEPAXI@Z" )
 };
 
 #define TRANSLATOR(T, N) class T { public: T(); unsigned char m_bytes[N]; };

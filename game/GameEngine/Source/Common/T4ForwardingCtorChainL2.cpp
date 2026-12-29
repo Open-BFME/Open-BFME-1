@@ -54,22 +54,27 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_005e7ea0@@UAEPAXI@Z")() throw(...);
+#include "../../Include/Common/bfme_deleting_body.h"
+BFME_DELETING_BODY( Rva005E7EA0Deleting, "??1Rva005E7ED0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7EA0Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7E90@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?b_005e60b0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E60C0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7f70@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7F70Deleting, "??1Rva005E7FA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7F60@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E76A0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E76B0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e8040@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E8040Deleting, "??1Rva005E8070@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E8040Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005E8030@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E61E0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E61F0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_005e7a70@@UAEPAXI@Z")() throw(...);
+BFME_DELETING_BODY( Rva005E7A70Deleting, "??1Rva005E7AA0@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7A60@@W7AEXXZ")() throw(...);
 extern "C" void __identifier("?Rva005E79C0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_005e79d0@@QAEIXZ")() throw(...);
@@ -82,7 +87,7 @@ extern "C" void __identifier("?bfmeSeed@Gen_005FD140@@QAEXPAVBfmeSeedTarget@@@Z"
 extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 
 #define Rva005E97B0_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9890, "??_GGen_dtor_005e7ea0@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9890, "?destroy@?$Rva005E7EA0Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
@@ -92,7 +97,7 @@ extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 	BFME_TABLE_SLOT( t3, T4B005E9800, "?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z" )
 
 #define Rva005E99D0_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7f70@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
@@ -102,7 +107,7 @@ extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 	BFME_TABLE_SLOT( t3, Gen_005e9a20, "?bfmeSeed@Gen_005FF940@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005E9C20_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "??_GGen_dtor_005e8040@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9D00, "?destroy@?$Rva005E8040Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
@@ -112,7 +117,7 @@ extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 	BFME_TABLE_SLOT( t3, T4B005E9C70, "?bfmeSeed@Gen_005FE8E0@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 #define Rva005EA080_SLOTS \
-	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "??_GGen_dtor_005e7a70@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7A70Deleting@$0A@@@QAEPAXI@Z" ) \
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
