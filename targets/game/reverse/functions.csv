@@ -16536,7 +16536,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Init@AABoxClass@@QAEXPAVVector3@@H@Z,,0x006C9EF0,869,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,
 ?Init@ActiveCategoryStackClass@@QAEXH@Z,,0x00AFF160,29,game/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,matched,
 ?Init@BTCollisionStruct@@QAEXABVAABoxClass@@ABVVector3@@ABVTriClass@@1@Z,,0x008DF290,353,game/Libraries/Source/WWVegas/WWMath/colmathaabtri.cpp,matched,
-?Init@CBuffer@D3DXCore@@UAEJK@Z,,0x00A56E98,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ?Init@CBufferA16@D3DXCore@@UAEJK@Z,,0x00A56F8C,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ?Init@CComCriticalSection@ATL@@QAEJXZ,,0x007E5860,122,game/GameEngine/Source/Common/CComCriticalSectionInit.cpp,matched,ATL 7.1 CComCriticalSection Init; CAtlWinModule callers and InitializeCriticalSection import prove identity; structured exception handler matches retail
 ?Init@CD3DXSkinInfo@@QAEJK@Z,,0x00A0B4E0,141,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173656,3 +173655,4 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ??1CBuffer@D3DXCore@@UAE@XZ,,0x00A56E88,16,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
 ??1CBufferA16@D3DXCore@@UAE@XZ,,0x00A56F55,27,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
 ?Grow@CBuffer@D3DXCore@@QAEJK@Z,,0x00A56F00,85,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
+?Init@CBuffer@D3DXCore@@UAEJK@Z,,0x00A56E98,39,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
