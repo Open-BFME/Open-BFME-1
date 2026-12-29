@@ -18,12 +18,17 @@
 
 #include <vector>
 
-struct Gen00762250
+// The matched body behind this destructor.
+struct Gen_00762250
+{
+	~Gen_00762250();
+};
+
+struct Gen00762250 : public Gen_00762250
 {
 	char m_payload[ 56 ];
 	Gen00762250();
 	Gen00762250( const Gen00762250 & );
-	~Gen00762250();
 	Gen00762250 &operator=( const Gen00762250 & );
 };
 

@@ -12,7 +12,17 @@
 #include <vector>
 
 struct Rva003A39C0Words { int word00, word04, word08; };
-struct Rva003A35A0Element
+// The matched body behind this destructor.
+class FlightDeckBehavior
+{
+public:
+	struct RunwayInfo
+	{
+		~RunwayInfo();
+	};
+};
+
+struct Rva003A35A0Element : public FlightDeckBehavior::RunwayInfo
 {
 	int prefix[41];
 	Rva003A39C0Words position;
@@ -20,7 +30,6 @@ struct Rva003A35A0Element
 
 	Rva003A35A0Element();
 	Rva003A35A0Element(const Rva003A35A0Element &);
-	~Rva003A35A0Element();
 	Rva003A35A0Element &operator=(const Rva003A35A0Element &other);
 };
 

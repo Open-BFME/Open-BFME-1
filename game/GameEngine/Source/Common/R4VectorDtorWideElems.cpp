@@ -53,7 +53,19 @@ R4_WIDE_ELEM( Gen00425060, 0x1C )
 R4_WIDE_ELEM( Gen00606F70, 0x1F0 )
 R4_WIDE_ELEM( Gen00695630, 0x78 )
 R4_WIDE_ELEM( Gen006EDEA0, 0x38 )
-R4_WIDE_ELEM( Gen00762250, 0x38 )
+// The matched body behind this destructor.
+struct Gen_00762250
+{
+	~Gen_00762250();
+};
+struct Gen00762250 : public Gen_00762250
+{
+	char m_body[ 0x38 ];
+	Gen00762250();
+	Gen00762250( const Gen00762250 & );
+	Gen00762250 &operator=( const Gen00762250 & );
+};
+template class _STL::vector<Gen00762250 >;
 // The 0x128-byte element's destructor is the matched ModelConditionInfo body
 // at 0x0013C3F0; unique ILT 0x0002306F independently anchors that identity.
 R4_WIDE_ELEM( ModelConditionInfo, 0x128 )

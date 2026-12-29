@@ -8,11 +8,20 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 
-struct Rva003A35A0Element
+// The matched body behind this destructor.
+class FlightDeckBehavior
+{
+public:
+	struct RunwayInfo
+	{
+		~RunwayInfo();
+	};
+};
+
+struct Rva003A35A0Element : public FlightDeckBehavior::RunwayInfo
 {
 	Rva003A35A0Element();
 	Rva003A35A0Element(const Rva003A35A0Element &);
-	~Rva003A35A0Element();
 	Rva003A35A0Element &operator=(const Rva003A35A0Element &);
 
 	unsigned int m_words[46];

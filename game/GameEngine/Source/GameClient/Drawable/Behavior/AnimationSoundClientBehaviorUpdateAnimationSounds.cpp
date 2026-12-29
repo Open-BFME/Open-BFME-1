@@ -117,15 +117,21 @@ public:
 	Gen0003C2E5 m_250;
 };
 
-// Opaque storage for the decoded 0x70-byte audio record.
-class AudioEvent006059F0
+// Opaque storage for the decoded 0x70-byte audio record, vtable pointer included.
+// The matched body behind this destructor.
+class AudioEventRTS
+{
+public:
+	virtual ~AudioEventRTS();
+};
+
+class AudioEvent006059F0 : public AudioEventRTS
 {
 public:
 	AudioEvent006059F0(const EventNameRef006059F0 &eventName, DrawableID drawableID);
-	~AudioEvent006059F0();
 
 private:
-	unsigned int m_storage[28];
+	unsigned int m_storage[27];
 };
 
 template <class T> inline const T &bfmeMax(const T &a, const T &b) { return a > b ? a : b; }

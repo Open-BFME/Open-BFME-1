@@ -177,11 +177,17 @@ public:
 	NameKeyType nameToKey(const char *name);
 };
 
-class LocomotorSet
+// The matched body behind this destructor.
+class Gen_001BA9E0
+{
+public:
+	virtual ~Gen_001BA9E0();
+};
+
+class LocomotorSet : public Gen_001BA9E0
 {
 public:
 	LocomotorSet();
-	virtual ~LocomotorSet();
 	void addLocomotor(const LocomotorTemplate *lt);
 
 	// 0x001B7450 zero-fills through +0x20 behind the vtable pointer.
