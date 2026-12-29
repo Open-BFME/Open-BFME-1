@@ -68,6 +68,7 @@ extern "C" void __identifier( "?bfmeNotifyZS@BfmeOwnerZS@@QAEHPAX00@Z" )() throw
 extern "C" void __identifier( "?apply@Rva0055BD60@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?has@Rva004653C0@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?handleLogoffKey@BfmeAptScreenOnlineShell@@QAEHHHH@Z" )() throw( ... );
 extern "C" void __identifier( "?bfmeClear@Gen_0055CCE0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
@@ -81,7 +82,7 @@ class BfmeAptScreenBase
 public:
 	BFME_TABLE_BASE
 	virtual ~BfmeAptScreenBase();
-	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
+	virtual void aptSlot1();
 	virtual void aptSlot2();
 	virtual void aptSlot3();
 	virtual void aptSlot4();
@@ -190,7 +191,7 @@ class __multiple_inheritance BfmeAptScreenOnlineShell
 public:
 	BfmeAptScreenOnlineShell( void *context );
 	virtual ~BfmeAptScreenOnlineShell();
-	virtual int aptSlot1(unsigned int, unsigned int, unsigned int);
+	BFME_TABLE_SLOT( aptSlot1, BfmeAptScreenBase, "?handleLogoffKey@BfmeAptScreenOnlineShell@@QAEHHHH@Z" )
 	BFME_TABLE_SLOT( aptSlot2, BfmeAptScreenBase, "?bfmeNotifyZS@BfmeOwnerZS@@QAEHPAX00@Z" )
 	BFME_TABLE_SLOT( aptSlot3, BfmeAptScreenBase, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
 	BFME_TABLE_SLOT( aptSlot4, BfmeAptScreenBase, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )

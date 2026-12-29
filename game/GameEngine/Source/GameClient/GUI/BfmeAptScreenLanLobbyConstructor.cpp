@@ -88,6 +88,17 @@ extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo1078B@BfmeQ1078@@QAEHHDD@Z" )() throw( ... );
 extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00519150@BfmeAptScreenLanLobby@@QAEHXZ" )() throw( ... );
+extern "C" void __identifier( "?showError@BfmeAptScreenLanLobby@@QAEXABVUnicodeString@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?apply@Rva00518BF0LobbyView@@QAE_NPAVGameSlot@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?applySlotPlayerTemplate@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?applySlotTeam@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00517B60@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@W4SlotState@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?applySlotStartPos@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?bfmeMapChanged@BfmeAptScreenLanLobby@@QAE_NPBVAsciiString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?wrap@Rva005169E0@@QAEEH@Z" )() throw( ... );
+extern "C" void __identifier( "?copyLanNameRva005171A0@BfmeAptScreenLanLobby@@QAEXAAVUnicodeString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?rva00517220@BfmeAptScreenLanLobby@@QAEX_N@Z" )() throw( ... );
 extern "C" void __identifier( "?method@Rva00516A30@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?apply@Rva0051A5A0Host@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() throw( ... );
@@ -109,7 +120,7 @@ public:
 	virtual void aptSlot2();
 	virtual void aptSlot3();
 	virtual void aptSlot4();
-	virtual int aptSlot5();
+	virtual void aptSlot5();
 	virtual void aptSlot6();
 	virtual void aptSlot7();
 	virtual void aptSlot8();
@@ -147,19 +158,19 @@ public:
 	BFME_TABLE_BASE
  virtual ~BfmeAptScreenSecondary() {}
  virtual void ownerSlot1()=0;
- virtual void ownerSlot2(const UnicodeString &,int)=0;
- virtual bool ownerSlot3(void *,int)=0;
- virtual bool ownerSlot4(void *,int)=0;
- virtual bool ownerSlot5(void *,int)=0;
- virtual bool ownerSlot6(void *,int,int)=0;
- virtual bool ownerSlot7(void *,int)=0;
- virtual bool ownerSlot8(const AsciiString *)=0;
- virtual unsigned char ownerSlot9(int)=0;
- virtual void ownerSlot10(UnicodeString &)=0;
+ virtual void ownerSlot2()=0;
+ virtual void ownerSlot3()=0;
+ virtual void ownerSlot4()=0;
+ virtual void ownerSlot5()=0;
+ virtual void ownerSlot6()=0;
+ virtual void ownerSlot7()=0;
+ virtual void ownerSlot8()=0;
+ virtual void ownerSlot9()=0;
+ virtual void ownerSlot10()=0;
  virtual void ownerSlot11()=0;
  virtual void ownerSlot12()=0;
  virtual void ownerSlot13()=0;
- virtual void ownerSlot14(bool)=0;
+ virtual void ownerSlot14()=0;
  virtual void ownerSlot15()=0;
 };
 class Gen00529110Owner;
@@ -247,7 +258,7 @@ public:
 	BFME_TABLE_SLOT( aptSlot2, BfmeAptScreenBase, "?rva00518610@BfmeAptScreenLanLobby@@UAEHIII@Z" )
 	BFME_TABLE_SLOT( aptSlot3, BfmeAptScreenBase, "?update256@AlphaEdgeTextureClass@@IAEHPAVWorldHeightMap@@@Z" )
 	BFME_TABLE_SLOT( aptSlot4, BfmeAptScreenBase, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
-	virtual int aptSlot5();
+	BFME_TABLE_SLOT( aptSlot5, BfmeAptScreenBase, "?rva00519150@BfmeAptScreenLanLobby@@QAEHXZ" )
 	BFME_TABLE_SLOT( aptSlot6, BfmeAptScreenBase, "?is@Rva00477D80@@QBE_NXZ" )
 	BFME_TABLE_SLOT( aptSlot7, BfmeAptScreenBase, "?m@Gen_0051a6b0@@QAEIXZ" )
 	BFME_TABLE_SLOT( aptSlot8, BfmeAptScreenBase, "?is@Rva00477DD0@@QBE_NXZ" )
@@ -257,19 +268,19 @@ public:
 	BFME_TABLE_SLOT( aptSlot12, BfmeAptScreenBase, "?method@Rva00516A30@@UAEXXZ" )
 	BFME_TABLE_SLOT( aptSlot13, BfmeAptScreenBase, "?apply@Rva0051A5A0Host@@QAEXXZ" )
  BFME_TABLE_SLOT( ownerSlot1, BfmeAptScreenSecondary, "?get@Rva00519B60FieldAddress@@QAEPADXZ" )
- virtual void ownerSlot2(const UnicodeString &,int);
- virtual bool ownerSlot3(void *,int);
- virtual bool ownerSlot4(void *,int);
- virtual bool ownerSlot5(void *,int);
- virtual bool ownerSlot6(void *,int,int);
- virtual bool ownerSlot7(void *,int);
- virtual bool ownerSlot8(const AsciiString *);
- virtual unsigned char ownerSlot9(int);
- virtual void ownerSlot10(UnicodeString &);
+ BFME_TABLE_SLOT( ownerSlot2, BfmeAptScreenSecondary, "?showError@BfmeAptScreenLanLobby@@QAEXABVUnicodeString@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot3, BfmeAptScreenSecondary, "?apply@Rva00518BF0LobbyView@@QAE_NPAVGameSlot@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot4, BfmeAptScreenSecondary, "?applySlotPlayerTemplate@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot5, BfmeAptScreenSecondary, "?applySlotTeam@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot6, BfmeAptScreenSecondary, "?rva00517B60@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@W4SlotState@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot7, BfmeAptScreenSecondary, "?applySlotStartPos@BfmeAptScreenLanLobby@@QAE_NPAVGameSlot@@H@Z" )
+ BFME_TABLE_SLOT( ownerSlot8, BfmeAptScreenSecondary, "?bfmeMapChanged@BfmeAptScreenLanLobby@@QAE_NPBVAsciiString@@@Z" )
+ BFME_TABLE_SLOT( ownerSlot9, BfmeAptScreenSecondary, "?wrap@Rva005169E0@@QAEEH@Z" )
+ BFME_TABLE_SLOT( ownerSlot10, BfmeAptScreenSecondary, "?copyLanNameRva005171A0@BfmeAptScreenLanLobby@@QAEXAAVUnicodeString@@@Z" )
  BFME_TABLE_SLOT( ownerSlot11, BfmeAptScreenSecondary, "?Rva005169A0Ret4@@YGXPAX@Z" )
  BFME_TABLE_SLOT( ownerSlot12, BfmeAptScreenSecondary, "?bfmeGoECI@@YA_NXZ" )
  BFME_TABLE_SLOT( ownerSlot13, BfmeAptScreenSecondary, "?wrap@Rva005169B0@@QAEXHH@Z" )
- virtual void ownerSlot14(bool);
+ BFME_TABLE_SLOT( ownerSlot14, BfmeAptScreenSecondary, "?rva00517220@BfmeAptScreenLanLobby@@QAEX_N@Z" )
  BFME_TABLE_SLOT( ownerSlot15, BfmeAptScreenSecondary, "?bfmeGoLE@@YAXXZ" )
 
 private:

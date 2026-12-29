@@ -28,6 +28,7 @@ extern "C" void __identifier( "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )() t
 extern "C" void __identifier( "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )() throw( ... );
 extern "C" void __identifier( "?Rva00511220Noop@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00514A40@AptInGameChat@@QAEHHPAX0@Z" )() throw( ... );
 extern "C" void __identifier( "?update@AptInGameChat@@UAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?handle@Rva00511830Owner@@QAEHIII@Z" )() throw( ... );
 extern "C" void __identifier( "?is@Rva00477DD0@@QBE_NXZ" )() throw( ... );
@@ -43,7 +44,7 @@ public:
 	BFME_TABLE_BASE
 	virtual ~BfmeAptScreenBase();
 	virtual void aptSlot1();
-	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
+	virtual void aptSlot2();
 	virtual void aptSlot3();
 	virtual void aptSlot4();
 	virtual void aptSlot5();
@@ -188,7 +189,7 @@ public:
 	AptInGameChat( void *context );
 	virtual ~AptInGameChat();
 	BFME_TABLE_SLOT( aptSlot1, BfmeAptScreenBase, "?handle@Rva00511830Owner@@QAEHIII@Z" )
-	virtual int aptSlot2(unsigned int, unsigned int, unsigned int);
+	BFME_TABLE_SLOT( aptSlot2, BfmeAptScreenBase, "?rva00514A40@AptInGameChat@@QAEHHPAX0@Z" )
 	BFME_TABLE_SLOT( aptSlot3, BfmeAptScreenBase, "?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z" )
 	BFME_TABLE_SLOT( aptSlot4, BfmeAptScreenBase, "?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z" )
 	BFME_TABLE_SLOT( aptSlot5, BfmeAptScreenBase, "?update@AptInGameChat@@UAEHXZ" )
