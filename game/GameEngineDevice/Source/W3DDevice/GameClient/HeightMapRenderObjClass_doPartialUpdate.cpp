@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include
-// Retail RVA 0x006D1D80, 416 bytes. HeightMapRenderObjClass vtable
+// Retail RVA 0x006D1D80, 416 bytes. FlatHeightMapRenderObjClass vtable
 // 0x0111DC88 slot 137 routes through 0x0002E087; the landed constructor
 // at 0x006D1C80 installs that table. Preserves the banked method identity.
 // This BFME body differs from the ZH vertex update: it visits 0xC4-byte tiles.
@@ -51,7 +51,7 @@ class RenderObjClass;				///< opaque; only used for the template ABI name below
 
 template <class T> class RefMultiListIterator;	///< opaque; only used for typed pointer ABI
 
-class HeightMapRenderObjClass
+class FlatHeightMapRenderObjClass
 {
 public:
 	virtual void doPartialUpdate(const IRegion2D &partialRange,
@@ -73,7 +73,7 @@ private:
 	Bool m_bfme3174;					///< retail this+0x3174
 };
 
-void HeightMapRenderObjClass::doPartialUpdate(const IRegion2D &partialRange,
+void FlatHeightMapRenderObjClass::doPartialUpdate(const IRegion2D &partialRange,
 	WorldHeightMap *pMap, RefMultiListIterator<RenderObjClass> *pDirtyRenderObjectClasses)
 {
 	if (pMap)
