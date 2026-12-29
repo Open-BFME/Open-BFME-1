@@ -57058,7 +57058,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?handle@Rva006BE530@@W3AEXXZ,,0x006BE530,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
 ?handle@Rva006C1C00@@W3AEXXZ,,0x006C1C00,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
 ?handle@Rva006CFA50@@W7AEXXZ,,0x006CFA50,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
-?handle@Rva006D25C0@@W7AEXXZ,,0x006D25C0,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
 ?handle@Rva006F5C40@@W7AEXXZ,,0x006F5C40,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
 ?handle@Rva006FA6E0@@W7AEXXZ,,0x006FA6E0,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
 ?handle@Rva006FBD60@@W7AEXXZ,,0x006FBD60,8,game/GameEngine/Source/Common/AdjustorThunks.cpp,matched,compiler-generated adjustor thunk (sub ecx OFFSET then jmp REL32) for a secondary-base vtable slot; address-derived name
@@ -120942,7 +120941,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_006bb510@@YAXXZ,,0x006BB510,5,game/gen_small/gthunks_085.cpp,matched,gen-thunk;gap;target=0x0002290D
 ?j_006bb520@@YAXXZ,,0x006BB520,5,game/gen_small/gthunks_085.cpp,matched,gen-thunk;gap;target=0x0001CE45
 ?j_006c0660@@YAXXZ,,0x006C0660,5,game/gen_small/gthunks_085.cpp,matched,gen-thunk;gap;target=0x0004205F
-?j_006d25d6@@YAXXZ,,0x006D25D6,5,game/gen_small/gthunks_085.cpp,matched,gen-thunk;gap;target=0x0004822F
 ?j_006d51a0@@YAXXZ,,0x006D51A0,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00d0d090
 ?j_006d5380@@YAXXZ,,0x006D5380,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00d0d090
 ?j_006d6610@@YAXXZ,,0x006D6610,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00d0d090
@@ -173656,3 +173654,5 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?Calculate_Texture_Matrix@StepLinearOffsetTextureMapperClass@@UAEXAAVMatrix4@@@Z,,0x009651E0,359,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,Zero Hour text moved from the reference unit; body unchanged;model=claude-opus-5-6;host=nobara-pc
 ?Calculate_Texture_Matrix@ZigZagLinearOffsetTextureMapperClass@@UAEXAAVMatrix4@@@Z,,0x00965570,243,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,Zero Hour text moved from the reference unit; body unchanged;model=claude-opus-5-6;host=nobara-pc
 ?doPartialUpdate@FlatHeightMapRenderObjClass@@UAEXABUIRegion2D@@PAVWorldHeightMap@@PAV?$RefMultiListIterator@VRenderObjClass@@@@@Z,,0x006D1D80,416,game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRenderObjClass_doPartialUpdate.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md;ILT oracle confirms the class;model=claude-opus-5-6;host=mac-arm64
+??_EFlatHeightMapRenderObjClass@@WMM@AEPAXI@Z,,0x006D25D0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMap.cpp,matched,compiler-generated adjustor thunk for the Snapshot base at +0xCC;model=claude-opus-5-6;host=mac-arm64
+??_EFlatHeightMapRenderObjClass@@W7AEPAXI@Z,,0x006D25C0,8,game/GameEngineDevice/Source/W3DDevice/GameClient/FlatHeightMap.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md;compiler-generated adjustor thunk for the MultiListObjectClass base at +8;model=claude-opus-5-6;host=mac-arm64

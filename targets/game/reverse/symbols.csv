@@ -85729,7 +85729,6 @@ name,address,notes
 ?handle@Rva006BE530@@UAEXXZ,0x006BE540,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?handle@Rva006C1C00@@UAEXXZ,0x006C1EF0,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?handle@Rva006CFA50@@UAEXXZ,0x006CFAB0,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
-?handle@Rva006D25C0@@UAEXXZ,0x006D3450,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?handle@Rva006F5C40@@UAEXXZ,0x006F5D30,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?handle@Rva006FA6E0@@UAEXXZ,0x006FA930,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
 ?handle@Rva006FBD60@@UAEXXZ,0x006FBD70,address-derived override reached by the adjustor thunk at the same address-derived name; target read from the REL32 in the thunk
@@ -93015,3 +93014,4 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@@2@@Z,0x0001D999,the ILT its own recursion clear and the range erase encode
 ??1?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@QAE@XZ,0x0002517B,the ILT _M_erase and the range erase encode
 ??$_Construct@U?$pair@$$CBVAsciiString@@V1@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBVAsciiString@@V1@@0@ABU10@@Z,0x0002487A,the ILT _M_copy 0x005671E0 encodes twice
+??_EFlatHeightMapRenderObjClass@@UAEPAXI@Z,0x006D3450,weak alias of the scalar deleting dtor at this address; target of the adjustor thunks at 0x006D25C0 and 0x006D25D0 through ILT 0x0004822F; ilt_oracle CONFIRMED; evidence targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md
