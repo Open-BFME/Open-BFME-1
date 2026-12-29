@@ -7,6 +7,15 @@
 #include "wwstring.h"
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGo1035G@BfmeG1035@@QAEPADXZ")() throw(...);
+extern "C" void __identifier("?bfmeMakeGR@BfmeHostGR@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?rva0090c570@Rva0090C570Outer@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo937B@BfmeThing937B@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?body@Rva0044F360Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?Rva0090C5F0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva0090C600Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGo911E@BfmeThing911E@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?bfmeGo1024E@BfmeE1024@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bytes@Rva0090C5C0TextureBytes@@QBEIXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva0090C610@@QAEXI@Z")() throw(...);
@@ -58,6 +67,15 @@ private:
 	Rva0090D090Owned *m_owned;
 	StringClass m_str;
 public:
+	BFME_TABLE_SLOT( slot00, Rva009EB810TailBase, "?bfmeGo1035G@BfmeG1035@@QAEPADXZ" )
+	BFME_TABLE_SLOT( slot04, Rva009EB810TailBase, "?bfmeMakeGR@BfmeHostGR@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot08, Rva009EB810TailBase, "?rva0090c570@Rva0090C570Outer@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot0C, Rva009EB810TailBase, "?bfmeGo937B@BfmeThing937B@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot10, Rva009EB810TailBase, "?body@Rva0044F360Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( slot14, Rva009EB810TailBase, "?Rva0090C5F0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( slot18, Rva009EB810TailBase, "?Rva0090C600Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( slot1C, Rva009EB810TailBase, "?bfmeGo911E@BfmeThing911E@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot20, Rva009EB810TailBase, "?bfmeAdvanceStages@BfmeFlagStageSequence@@QAEIXZ" )
 	BFME_TABLE_SLOT( tableSlot10, Rva009EB810TailBase, "?ready@Rva009EB940Receiver@@QAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot11, Rva009EB810TailBase, "?method@Rva009EB8A0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot12, Rva009EB810TailBase, "?bfmeGo1024E@BfmeE1024@@QAEXXZ" )
