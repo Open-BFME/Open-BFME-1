@@ -73,6 +73,13 @@ S4_NEW_MODULE_DATA( 00116D80, 107 )
 S4_NEW_MODULE_DATA( 00116E90, 9 )
 S4_NEW_MODULE_DATA( 0012A070, 91 )
 extern "C" void __identifier( "?Rva007594E0@@YAXPAVGen00850920@@@Z" )() throw( ... );
+// The matched constructor files this object under another class name.
+class W3DFloorDrawModuleDataBase
+{
+	int m_storage[ 3 ];
+public:
+	W3DFloorDrawModuleDataBase();
+};
 struct S4ModuleData006BF930
 {
 	int m_storage[ 3 ];
@@ -87,7 +94,7 @@ struct S4ModuleData006BF930
 };
 S4ModuleData006BF930 *s4newModuleData006BF930( INI *ini )
 {
-	S4ModuleData006BF930 *data = new S4ModuleData006BF930;
+	S4ModuleData006BF930 *data = (S4ModuleData006BF930 *)(void *)new W3DFloorDrawModuleDataBase;
 	if ( ini )
 		ini->initFromINIMultiProc( data, S4ModuleData006BF930::buildFieldParse );
 	return data;

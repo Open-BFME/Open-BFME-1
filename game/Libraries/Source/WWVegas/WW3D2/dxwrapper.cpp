@@ -349,7 +349,7 @@ extern "C" unsigned long __stdcall GetCurrentThreadId();
 typedef void *(__stdcall *D3DCreate)(unsigned);
 extern void __cdecl W3DRadarResetLock();
 extern char __cdecl bfmeUnlock1179();
-extern void __cdecl d_009064f0();
+extern "C" void __cdecl __identifier( "?DX8ErrorTranslator@@YA_NAAVDebug@@JPAX@Z" )( void ) throw( ... );
 extern volatile int g_bfmeOwnerVHM;
 extern volatile int g_bfmeDepthVHM;
 extern unsigned char g_Va0133F4A8[0x40];
@@ -407,7 +407,7 @@ static __forceinline char Rva0090AB60UnlockInline()
 
 bool DX8Wrapper::Init(void *hwnd, bool lite)
 {
-	((BfmeDebug *)TheBfmeAwakenDebug)->slot78(100, d_009064f0, 0);
+	((BfmeDebug *)TheBfmeAwakenDebug)->slot78(100, __identifier( "?DX8ErrorTranslator@@YA_NAAVDebug@@JPAX@Z" ), 0);
 
 	memset(Textures, 0, sizeof(Textures));
 
@@ -666,7 +666,7 @@ void DX8Wrapper::Invalidate_Cached_Render_States(void)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-void Rva0090F260Nop(void);
+extern "C" void __cdecl __identifier( "?m@Gen_0090f260@@QAEXXZ" )( void ) throw( ... );
 void Rva00912CF0(void);
 void bfmeGo911C(void);
 // Defined below: reads the TheDX8MeshRenderer pointer slot (0x0134B0E8).
@@ -723,7 +723,7 @@ void DX8Wrapper::Do_Onetime_Device_Dependent_Shutdowns(void)
 	DynamicVBAccessClass::_Deinit();
 	DynamicIBAccessClass::_Deinit();
 	Rva00912CF0();
-	Rva0090F260Nop();
+	__identifier( "?m@Gen_0090f260@@QAEXXZ" )();
 	VertexMaterialClass::Shutdown();
 	bfmeGo911C();
 	dx8_mesh_renderer<DX8MeshRendererClass>()->Shutdown();

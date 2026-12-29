@@ -22,6 +22,8 @@ class W3DDisplay { public:
     LightClass *lights144[4]; LightClass *lights154[4]; Render2DClass *render164;
     char pad168[0x10c]; Rva006E6C10 *debug274;
 };
+// The matched constructor files this object under another class name.
+class W3DFileSystem { unsigned char data[4]; public: W3DFileSystem(); };
 class Rva006F6330 { unsigned char data[4]; public: Rva006F6330(); };
 class LightClass {
     unsigned char data[0x124];
@@ -165,7 +167,7 @@ static __forceinline bool rvaStringNotEmpty(const AsciiString &s) { const unsign
 void W3DDisplay::init(void)
 {
     if (rvaF<unsigned char>(this,0x140)) return;
-    TheRva006F6330 = new Rva006F6330;
+    TheRva006F6330 = (Rva006F6330 *)(void *)new W3DFileSystem;
     WWMath::Init();
     m_3DInterfaceScene = reinterpret_cast<RTS3DInterfaceScene *>(new Rva00711B00);
     reinterpret_cast<Rva006ED5B0Scene *>(m_3DInterfaceScene)->Set_Ambient_Light(Vector3(1,1,1));

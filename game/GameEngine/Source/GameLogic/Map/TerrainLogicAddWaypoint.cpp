@@ -62,9 +62,10 @@ public:
  Properties001ABC90 *properties001ABC90() { return (Properties001ABC90*)((char*)this+0x24); }
 
 };
-class Rva001A2D50Node {
+struct Coord3D;
+class Waypoint {
 public:
- Rva001A2D50Node(int,AsciiString,const Rva001AB600Arg&,AsciiString,AsciiString,AsciiString,bool,int,AsciiString);
+ Waypoint(int,AsciiString,const Coord3D*,AsciiString,AsciiString,AsciiString,bool,int,AsciiString);
  char storage[0xb0];
 };
 class TerrainLogic {public: void addWaypoint(MapObject*);};
@@ -81,8 +82,8 @@ void TerrainLogic::addWaypoint(MapObject *object) {
  label2=object->properties001ABC90()->forward(g_Va012A77C0.key(),&exists);
  label3=object->properties001ABC90()->forward(g_Va012A77C8.key(),&exists);
  bool bidirectional=(object->properties001ABC90()->*boolCall.typed)(g_Va012A77D0.key(),&exists);
- new Rva001A2D50Node((object->*idCall.typed)(),object->getWaypointName(),
-  *(const Rva001AB600Arg*)&loc,label1,label2,label3,bidirectional,
+ new Waypoint((object->*idCall.typed)(),object->getWaypointName(),
+  (const Coord3D*)&loc,label1,label2,label3,bidirectional,
   (object->properties001ABC90()->*intCall.typed)(g_Va012A77D8.key(),&exists),
   object->properties001ABC90()->forward(g_Va012A77E0.key(),&exists));
 }

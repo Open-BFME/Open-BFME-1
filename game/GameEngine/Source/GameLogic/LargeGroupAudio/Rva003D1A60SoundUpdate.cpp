@@ -135,9 +135,9 @@ public:
 // heaviest first, and cells of equal weight by the number of missing neighbours.
 struct Q3SortElem4;
 struct Q3SortCompare {};
-void Gen003D15A0( Q3SortElem4 *first, Q3SortElem4 *last, Q3SortElem4 *type, int depth, Q3SortCompare compare );
+extern "C" void __cdecl __identifier( "??$__introsort_loop@PAHHHUQ4Sort003D15A0@@@_STL@@YAXPAH00HUQ4Sort003D15A0@@@Z" )( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw( ... );
 void Gen003CEC30( Q3SortElem4 *first, Q3SortElem4 *last, Q3SortCompare compare );
-void Gen003CDC60( Q3SortElem4 *first, Q3SortElem4 *last, Q3SortElem4 *type, Q3SortCompare compare );
+extern "C" void __cdecl __identifier( "?Gen003CDC60@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z" )( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw( ... );
 
 // STLport's __final_insertion_sort and sort over cell pointers.
 template <class Iter, class Compare>
@@ -146,7 +146,7 @@ void finalSort( Iter first, Iter last, Compare compare )
 	if( last - first > 16 )
 	{
 		Gen003CEC30( (Q3SortElem4 *)first, (Q3SortElem4 *)(first + 16), compare );
-		Gen003CDC60( (Q3SortElem4 *)(first + 16), (Q3SortElem4 *)last, 0, compare );
+		__identifier( "?Gen003CDC60@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z" )( (Q3SortElem4 *)(first + 16), (Q3SortElem4 *)last, 0, compare );
 	}
 	else
 		Gen003CEC30( (Q3SortElem4 *)first, (Q3SortElem4 *)last, compare );
@@ -157,7 +157,7 @@ void sortCells( Iter first, Iter last, Compare compare )
 {
 	if( first != last )
 	{
-		Gen003D15A0( (Q3SortElem4 *)first, (Q3SortElem4 *)last, 0, _STL::__lg( last - first ) * 2, compare );
+		__identifier( "??$__introsort_loop@PAHHHUQ4Sort003D15A0@@@_STL@@YAXPAH00HUQ4Sort003D15A0@@@Z" )( (Q3SortElem4 *)first, (Q3SortElem4 *)last, 0, _STL::__lg( last - first ) * 2, compare );
 		finalSort( first, last, compare );
 	}
 }

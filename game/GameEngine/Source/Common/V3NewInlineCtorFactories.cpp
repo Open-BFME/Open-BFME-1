@@ -250,18 +250,19 @@ extern "C" void __identifier("?handle@Rva005E30E0@@WBM@AEXXZ")() throw(...);
 	BFME_TABLE_SLOT( d2, V3Slot3, "?name@Rva005E30C0Named@@QBEPBDXZ" ) \
 	BFME_TABLE_SLOT( d3, V3Slot3, "?handle@Rva005E30E0@@WBM@AEXXZ" )
 
-#define V3_NEW_TWO_ARG_FACTORY( NAME, BASE, SIZE )                         \
+#define V3_NEW_TWO_ARG_FACTORY( NAME, BASE, SIZE ) V3_NEW_TWO_ARG_FACTORY_OF( NAME, BASE, class V3Host##NAME, SIZE )
+#define V3_NEW_TWO_ARG_FACTORY_OF( NAME, BASE, OWNER, SIZE )                         \
 	class V3Host##NAME;                                                    \
 	class BASE : public V3Slot0N, public V3Slot1, public V3Slot2           \
 	{                                                                      \
 	public:                                                                \
-		BASE( void *arg, V3Host##NAME *owner );                            \
+		BASE( void *arg, OWNER *owner );                                   \
 	};                                                                     \
 	class NAME##Object : public BASE                                       \
 	{                                                                      \
 	public:                                                                \
 		NAME##Object( void *arg, V3Host##NAME *owner )                     \
-			: BASE( arg, owner ) {}                                        \
+			: BASE( arg, ( OWNER * )( void * )owner ) {}                   \
 		NAME##Object_SLOTS                                                 \
 		char m_storage[ SIZE - 0x10 ];                                     \
 	};                                                                     \
@@ -278,8 +279,8 @@ extern "C" void __identifier("?handle@Rva005E30E0@@WBM@AEXXZ")() throw(...);
 V3_NEW_TWO_ARG_FACTORY( Rva005E7420, Rva005EE8A0, 0x5c )
 V3_NEW_TWO_ARG_FACTORY( Rva005E76E0, Rva005FFAC0, 0x2c )
 V3_NEW_TWO_ARG_FACTORY( Rva005E7AD0, Rva005EB1F0, 0x44 )
-V3_NEW_TWO_ARG_FACTORY( Rva005E8150, Rva005FE010, 0x14 )
-V3_NEW_TWO_ARG_FACTORY( Rva005E82A0, Rva005FED10, 0x14 )
+V3_NEW_TWO_ARG_FACTORY_OF( Rva005E8150, BfmeThing947A, struct BfmeSrc947, 0x14 )
+V3_NEW_TWO_ARG_FACTORY_OF( Rva005E82A0, BfmeThing947B, struct BfmeSrc947, 0x14 )
 
 // ---- the clone form: one argument, and it is the receiver ------------------
 

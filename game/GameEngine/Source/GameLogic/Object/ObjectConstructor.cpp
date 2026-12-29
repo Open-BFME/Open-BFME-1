@@ -569,6 +569,13 @@ public:
 	unsigned m_20;
 	std::list<void *> m_24;
 };
+// The matched constructor files this object under another class name.
+class BfmeOwnerZY : public UpdateModule {
+public:
+	BfmeOwnerZY(void *, void *);
+	unsigned m_20;
+	std::list<void *> m_24;
+};
 class ObjectWeaponStatusHelper : public ObjectHelper, public BehaviorModuleInterface, public UpdateModuleInterface {
 public:
 	__forceinline ObjectWeaponStatusHelper(Thing *t, const ModuleData *d) :
@@ -851,7 +858,7 @@ Object::Object(const ThingTemplate *tt, const BitFlags<86, ObjectStatusType> &st
 	static const NameKeyType guardingKey = TheNameKeyGenerator->nameToKey("ModuleTag_GuardingHelper");
 	static ObjectGuardingHelperModuleData guardingData;
 	guardingData.setModuleTagNameKey(guardingKey);
-	m_1e8 = new ObjectGuardingHelper(this, &guardingData);
+	m_1e8 = (ObjectGuardingHelper *)(void *)new BfmeOwnerZY((Thing *)this, (ModuleData *)&guardingData);
 	*curB++ = m_1e8;
 	if (tt->canPossiblyHaveAnyWeapon()) {
 		static const NameKeyType wsKey = TheNameKeyGenerator->nameToKey("ModuleTag_WeaponStatusHelper");

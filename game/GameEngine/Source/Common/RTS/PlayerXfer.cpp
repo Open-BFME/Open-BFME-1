@@ -153,6 +153,13 @@ public:
 	void bfmeOneCGF(void *xfer);
 	UnsignedInt m_handle;
 };
+// The matched constructor files this object under another class name.
+class Rva0039CED0SingleStore
+{
+public:
+	Rva0039CED0SingleStore(void *handle);
+	void *m_handle;
+};
 class BfmeThingCGF
 {
 public:
@@ -487,7 +494,7 @@ void Rva000DC270Player::xfer(Xfer *xfer)
 				throwXferError();
 			for (UnsignedInt i = 0; i < changeCount; ++i)
 			{
-				BfmeOwnerCGF *owner = new BfmeOwnerCGF(1);
+				BfmeOwnerCGF *owner = (BfmeOwnerCGF *)(void *)new Rva0039CED0SingleStore((void *)1);
 				BfmeThingCGF *change = new BfmeThingCGF(owner);
 				change->m_owner->bfmeOneCGF(xfer);
 				change->bfmeTwoCGF(xfer);

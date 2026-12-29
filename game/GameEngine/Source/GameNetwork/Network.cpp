@@ -185,9 +185,18 @@ protected:
 	UnsignedByte m_bfmeUnidentifiedB[0xA8 - 0x36];		// +0x36, not yet named
 };
 
+// The matched constructor files this object under another class name.
+class BFMENetwork
+{
+public:
+	BFMENetwork();
+private:
+	unsigned char m_storage[ sizeof( Network ) ];
+};
+
 NetworkInterface *NetworkInterface::createNetwork()
 {
-	return NEW Network;
+	return (Network *)(void *)NEW BFMENetwork;
 }
 
 Bool Network::isPacketRouter(void)

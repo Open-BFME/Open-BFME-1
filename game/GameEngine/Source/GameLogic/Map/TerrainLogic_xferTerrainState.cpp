@@ -145,10 +145,14 @@ public:
 };
 
 // Existing matched Waypoint transfer body at RVA001A7020.
+struct Coord3D;
 class Waypoint
 {
 public:
+	Waypoint( int cell, AsciiString a, const Coord3D *b, AsciiString c,
+		AsciiString d, AsciiString e, bool f, int g, AsciiString h );
 	void xfer(Xfer *xfer);
+	char m_storage[0xb0];
 };
 
 class Rva001A2D50Node
@@ -303,8 +307,8 @@ void TerrainLogic::xferTerrainState(Xfer *xfer)
 			do
 			{
 				Rva001AB600Arg arg;
-				Rva001A2D50Node *node = new Rva001A2D50Node(0x7fffffff, AsciiString::TheEmptyString,
-					arg, AsciiString::TheEmptyString, AsciiString::TheEmptyString,
+				Rva001A2D50Node *node = (Rva001A2D50Node *)(void *)new Waypoint(0x7fffffff, AsciiString::TheEmptyString,
+					(const Coord3D *)&arg, AsciiString::TheEmptyString, AsciiString::TheEmptyString,
 					AsciiString::TheEmptyString, false, 0, AsciiString::TheEmptyString);
 				reinterpret_cast<Waypoint *>(node)->xfer(xfer);
 				xfer->xferBool(&more);

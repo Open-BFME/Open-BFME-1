@@ -61,11 +61,7 @@ public:
 	static void _Reset(bool);
 };
 
-class Gen_00944c50
-{
-public:
-	void __cdecl m(void);
-};
+extern "C" void __cdecl __identifier( "?m@Gen_00944c50@@QAEXXZ" )( int ) throw( ... );
 
 namespace Debug_Statistics
 {
@@ -123,7 +119,7 @@ bool WW3D::Begin_Render(bool clear, bool clearz, const Vector3 &color,
 	Rva00AFE940();
 	DynamicVBAccessClass::_Reset(true);
 	DynamicIBAccessClass::_Reset(true);
-	((Gen_00944c50 *)1)->m();
+	__identifier( "?m@Gen_00944c50@@QAEXXZ" )( 1 );
 	Debug_Statistics::Begin_Statistics();
 
 	if (IsCapturing && (!PauseRecord || RecordNextFrame))
