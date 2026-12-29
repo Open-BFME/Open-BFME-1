@@ -3,9 +3,7 @@
 #include "ascii_string.h"
 #include "../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00520b30@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00520AE0FunctorInvoke@@QAEXXZ")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_00520b70@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00520B20FunctorInvoke@@QAEXXZ")() throw(...);
 
 
@@ -31,7 +29,7 @@ class FunctorSingleWrapperHead
 public:
     FunctorSingleWrapperHead() : m_refCount( 0 ) {}
     BFME_TABLE_BASE
-    virtual void functor0() = 0;
+    virtual ~FunctorSingleWrapperHead() {}
     virtual void functor1() = 0;
 
     unsigned int m_refCount;
@@ -40,7 +38,6 @@ public:
 class Rva00520AB0FunctorSingleWrapper : public FunctorSingleWrapperHead
 {
 public:
-    BFME_TABLE_SLOT( functor0, FunctorSingleWrapperHead, "??_GGen_dtor_00520b30@@UAEPAXI@Z" )
     BFME_TABLE_SLOT( functor1, FunctorSingleWrapperHead, "?invoke@Rva00520AE0FunctorInvoke@@QAEXXZ" )
     Rva00520AB0FunctorSingleWrapper( const FunctorBindingSingle &binding )
         : m_binding( binding ) {}
@@ -70,7 +67,6 @@ private:
 class AptMapPreviewFunctorWrapper : public FunctorSingleWrapperHead
 {
 public:
-    BFME_TABLE_SLOT( functor0, FunctorSingleWrapperHead, "??_GGen_dtor_00520b70@@UAEPAXI@Z" )
     BFME_TABLE_SLOT( functor1, FunctorSingleWrapperHead, "?invoke@Rva00520B20FunctorInvoke@@QAEXXZ" )
     AptMapPreviewFunctorWrapper( const FunctorBindingSingle &binding )
         : m_binding( binding ) {}

@@ -49,17 +49,11 @@ struct FunctorSlot
 	void *m_slot;
 };
 
-#include "../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GGen_dtor_0058d480@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0058d4c0@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0058d500@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GGen_dtor_0058d540@@UAEPAXI@Z")() throw(...);
 class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
-	BFME_TABLE_BASE
-	virtual void functorWrapperAnchor();
+	virtual ~FunctorWrapperHead() {}
 
 	unsigned int m_refCount;
 };
@@ -71,23 +65,21 @@ public:
 	Rva0058D0E0FunctorSingleWrapper( const FunctorBindingSingle &binding )
 		: m_binding( binding ) {}
 
-	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_0058d480@@UAEPAXI@Z" )
 	FunctorBindingSingle m_binding;
 };
 
 // Retail tables 0x0110BCDC, 0x0110BCE8 and 0x0110BCF4: one-pointer slot, 12-byte allocation.
-#define RESOURCE_SLOT_WRAPPER( NAME, DTOR )                                         \
+#define RESOURCE_SLOT_WRAPPER( NAME )                                         \
 	class NAME : public FunctorWrapperHead                                    \
 	{                                                                         \
 	public:                                                                   \
 		NAME( const FunctorSlot &slot ) : m_slot( slot ) {}                   \
-		BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, DTOR ) \
 		FunctorSlot m_slot;                                                   \
 	};
 
-RESOURCE_SLOT_WRAPPER( Rva0058D120FunctorSlotWrapper, "??_GGen_dtor_0058d4c0@@UAEPAXI@Z" )
-RESOURCE_SLOT_WRAPPER( Rva0058D160FunctorSlotWrapper, "??_GGen_dtor_0058d500@@UAEPAXI@Z" )
-RESOURCE_SLOT_WRAPPER( Rva0058D1A0FunctorSlotWrapper, "??_GGen_dtor_0058d540@@UAEPAXI@Z" )
+RESOURCE_SLOT_WRAPPER( Rva0058D120FunctorSlotWrapper )
+RESOURCE_SLOT_WRAPPER( Rva0058D160FunctorSlotWrapper )
+RESOURCE_SLOT_WRAPPER( Rva0058D1A0FunctorSlotWrapper )
 
 class PalantirCallbackHolder
 {

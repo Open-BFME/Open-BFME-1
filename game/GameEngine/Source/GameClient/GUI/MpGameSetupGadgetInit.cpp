@@ -4,7 +4,6 @@
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #include "../../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("??_GGen_dtor_00525a70@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00525A60FunctorInvoke@@QAEXXZ")() throw(...);
 
 
@@ -29,7 +28,7 @@ class FunctorSingleWrapperHead
 public:
     FunctorSingleWrapperHead() : m_refCount(0) {}
     BFME_TABLE_BASE
-    virtual void functor0() = 0;
+    virtual ~FunctorSingleWrapperHead() {}
     virtual void functor1() = 0;
 
     unsigned int m_refCount;
@@ -38,7 +37,6 @@ public:
 class Rva00525A30FunctorSingleWrapper : public FunctorSingleWrapperHead
 {
 public:
-    BFME_TABLE_SLOT( functor0, FunctorSingleWrapperHead, "??_GGen_dtor_00525a70@@UAEPAXI@Z" )
     BFME_TABLE_SLOT( functor1, FunctorSingleWrapperHead, "?invoke@Rva00525A60FunctorInvoke@@QAEXXZ" )
     Rva00525A30FunctorSingleWrapper(const FunctorBindingSingle &binding)
         : m_binding(binding) {}

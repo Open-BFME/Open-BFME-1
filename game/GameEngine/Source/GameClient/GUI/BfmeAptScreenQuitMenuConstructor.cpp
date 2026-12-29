@@ -8,7 +8,6 @@ inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->r
 
 
 #include "../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GGen_dtor_00569d10@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva00569CC0FunctorInvoke@@QAEXXZ" )() throw( ... );
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
@@ -90,7 +89,7 @@ class FunctorWrapperHead
 {
 public:
 	FunctorWrapperHead() : m_refCount( 0 ) {}
-	virtual void invoke() = 0;
+	virtual ~FunctorWrapperHead() {}
 
 	unsigned int m_refCount;
 public:
@@ -106,7 +105,6 @@ public:
 
 	FunctorBinding m_binding;
 public:
-	BFME_TABLE_SLOT( invoke, FunctorWrapperHead, "??_GGen_dtor_00569d10@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva00569CC0FunctorInvoke@@QAEXXZ" )
 };
 

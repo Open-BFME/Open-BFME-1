@@ -10,9 +10,7 @@
 #include "../../../../inputs/reference/shims/stringinline/StringInline.h"
 
 #include "../../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GGen_dtor_0046fb70@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?bfmeGoFV@BfmeThingFV@@QAEXHHH@Z" )() throw( ... );
-extern "C" void __identifier( "??_GGen_dtor_0045ee60@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?bfmeGoDD@BfmeThingDD@@QAEXHHHH@Z" )() throw( ... );
 
 class BFMERetailAsciiString
@@ -48,7 +46,7 @@ class PalantirFunctorWrapperHead
 {
 public:
 	PalantirFunctorWrapperHead() : m_refCount( 0 ) {}
-	virtual void anchor() = 0;
+	virtual ~PalantirFunctorWrapperHead() {}
 
 	unsigned int m_refCount;
 public:
@@ -64,7 +62,6 @@ public:
 
 	PalantirFunctorSlot m_slot;
 public:
-	BFME_TABLE_SLOT( anchor, PalantirFunctorWrapperHead, "??_GGen_dtor_0045ee60@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( palantirFunctorWrapperHeadSlot01, PalantirFunctorWrapperHead, "?bfmeGoDD@BfmeThingDD@@QAEXHHHH@Z" )
 };
 
@@ -89,7 +86,6 @@ public:
 
 	PalantirFunctorSlot m_slot;
 public:
-	BFME_TABLE_SLOT( anchor, PalantirFunctorWrapperHead, "??_GGen_dtor_0046fb70@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( palantirFunctorWrapperHeadSlot01, PalantirFunctorWrapperHead, "?bfmeGoFV@BfmeThingFV@@QAEXHHH@Z" )
 };
 

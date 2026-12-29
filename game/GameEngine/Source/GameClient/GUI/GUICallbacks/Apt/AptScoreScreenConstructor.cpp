@@ -6,9 +6,7 @@
 #include "ascii_string.h"
 #include <vector>
 #include "../../../../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GGen_dtor_00571860@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva005717C0FunctorInvoke@@QAEXXZ" )() throw( ... );
-extern "C" void __identifier( "??_GGen_dtor_005718a0@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva00571810FunctorInvoke@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo1076A@BfmeQ1076@@QAEHHDD@Z" )() throw( ... );
 extern "C" void __identifier( "?rva00574500@BfmeAptScreenScoreScreen@@QAEHHII@Z" )() throw( ... );
@@ -113,7 +111,7 @@ struct Rva00578160Fields294 {
 class FunctorWrapperHead {
 public:
   FunctorWrapperHead() : m_refCount(0) {}
-  virtual void functorWrapperAnchor() = 0;
+  virtual ~FunctorWrapperHead() {}
   unsigned m_refCount;
 public:
 	BFME_TABLE_BASE
@@ -140,7 +138,6 @@ public:
   Rva00571780FunctorWrapper(const ProviderBinding &b) : m_binding(b) {}
   ProviderBinding m_binding;
 public:
-	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_00571860@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva005717C0FunctorInvoke@@QAEXXZ" )
 };
 class Rva005717D0FunctorWrapper : public FunctorWrapperHead {
@@ -148,7 +145,6 @@ public:
   Rva005717D0FunctorWrapper(const InitBinding &b) : m_binding(b) {}
   InitBinding m_binding;
 public:
-	BFME_TABLE_SLOT( functorWrapperAnchor, FunctorWrapperHead, "??_GGen_dtor_005718a0@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( functorWrapperHeadSlot01, FunctorWrapperHead, "?invoke@Rva00571810FunctorInvoke@@QAEXXZ" )
 };
 class Rva00572D10FunctorHolder {
