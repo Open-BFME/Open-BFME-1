@@ -1,4 +1,4 @@
-// cl: /D_STLP_USE_STATIC_LIB /DNDEBUG /MD /EHsc
+// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /MD /EHsc
 // stlport
 // Retail 0x00940790 (31 B): a second, directly linked copy of
 // map<unsigned short, unsigned char>::insert(iterator, const value_type &).

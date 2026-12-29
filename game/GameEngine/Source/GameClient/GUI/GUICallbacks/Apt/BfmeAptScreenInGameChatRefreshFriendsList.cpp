@@ -1,6 +1,6 @@
 // ?Rva00515810@AptInGameChat@@QAEXXZ
 // matched 1166/1166 bytes (exact modulo relocations) 2026-10-13
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/stringinline
 // stlport
 //
 // AptInGameChat::Rva00515810, retail 0x00515810, 1166 bytes.
