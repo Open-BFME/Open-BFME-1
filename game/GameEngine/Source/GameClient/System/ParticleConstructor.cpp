@@ -353,6 +353,21 @@ public:
 	UnsignedInt m_a8, m_ac, m_b0;
 };
 
+// Puts a matched body into a table slot whose signature comes from a header.
+// The table address decides the target; SYMBOL is the name the ledger gives it.
+#define PARTICLE_SLOT( RET, METHOD, PARAMS, QUAL, ARGS, SYMBOL ) \
+	virtual RET METHOD PARAMS QUAL \
+	{ \
+		struct __single_inheritance Body {}; \
+		union { void (*symbol)(); RET (Body::*member) PARAMS; } call; \
+		call.symbol = &__identifier( SYMBOL ); \
+		return ((Body *)this->*call.member) ARGS; \
+	}
+
+extern "C" void __identifier("?name@Rva005CEAA0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?loadPostProcess@Particle@@MAEXXZ")() throw(...);
+extern "C" void __identifier("?seed@Rva005CC860Particle@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+
 class Particle : public Rva005CF330ParticleBase
 {
 public:
@@ -360,9 +375,9 @@ public:
 protected:
 	virtual ~Particle();
 public:
-	virtual const char *GetSnapshotName();
-	virtual void LoadPostProcess();
-	virtual void DoXfer(Xfer &);
+	PARTICLE_SLOT( const char *, GetSnapshotName, (), , (), "?name@Rva005CEAA0Named@@QBEPBDXZ" )
+	PARTICLE_SLOT( void, LoadPostProcess, (), , (), "?loadPostProcess@Particle@@MAEXXZ" )
+	PARTICLE_SLOT( void, DoXfer, (Xfer &xfer), , ( xfer ), "?seed@Rva005CC860Particle@@QAEXPAVBfmeSeedTarget@@@Z" )
 
 	Particle *m_systemNext;                 // +0x3c
 	Particle *m_systemPrev;                 // +0x40

@@ -31,6 +31,30 @@ private:
     char m_storage[0x20];
 };
 
+// Puts a matched body into a table slot whose signature comes from a header.
+// The table address decides the target; SYMBOL is the name the ledger gives it.
+#define STREAK_SLOT( RET, METHOD, PARAMS, QUAL, ARGS, SYMBOL ) \
+	virtual RET METHOD PARAMS QUAL \
+	{ \
+		struct __single_inheritance Body {}; \
+		union { void (*symbol)(); RET (Body::*member) PARAMS; } call; \
+		call.symbol = &__identifier( SYMBOL ); \
+		return ((Body *)this->*call.member) ARGS; \
+	}
+
+extern "C" void __identifier("?Clone@Bitmap2DObjClass@@UBEPAVRenderObjClass@@XZ")() throw(...);
+extern "C" void __identifier("?get@Rva00955C30@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?Render@Bitmap2DObjClass@@UAEXAAVRenderInfoClass@@@Z")() throw(...);
+extern "C" void __identifier("?Get_Obj_Space_Bounding_Sphere@Rva00956670@@UBEXAAVSphereClass@@@Z")() throw(...);
+extern "C" void __identifier("?body@Rva00955890Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?Rva009558A0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva009558B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva009558D0@BfmeStreakObject@@QBEMXZ")() throw(...);
+extern "C" void __identifier("?Rva009558E0GetFloat@@YAMXZ")() throw(...);
+extern "C" void __identifier("?body@Rva009558F0Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?value@Rva00955900Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?value@Rva00955910Zero@@QBEHXZ")() throw(...);
+
 class BfmeStreakObject : public RenderObjClass
 {
 public:
@@ -38,22 +62,22 @@ public:
 
     // Target primary slots 1, 2, 3, 10, 12, 59, 66, 67, 71, 73-80.
     // Signatures are taken directly from the reconciled RenderObjClass header.
-    virtual RenderObjClass *Clone(void) const;
+    STREAK_SLOT( RenderObjClass *, Clone, (void), const, (), "?Clone@Bitmap2DObjClass@@UBEPAVRenderObjClass@@XZ" )
     virtual int Class_ID(void) const;
-    virtual int Get_Num_Polys(void) const;
-    virtual void Render(RenderInfoClass &rinfo);
+    STREAK_SLOT( int, Get_Num_Polys, (void), const, (), "?get@Rva00955C30@@QBEHXZ" )
+    STREAK_SLOT( void, Render, (RenderInfoClass &rinfo), , ( rinfo ), "?Render@Bitmap2DObjClass@@UAEXAAVRenderInfoClass@@@Z" )
     virtual bool Cast_Ray(RayCollisionTestClass &raytest);
-    virtual void Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const;
+    STREAK_SLOT( void, Get_Obj_Space_Bounding_Sphere, (SphereClass &sphere), const, ( sphere ), "?Get_Obj_Space_Bounding_Sphere@Rva00956670@@UBEXAAVSphereClass@@@Z" )
     virtual void Get_Obj_Space_Bounding_Box(AABoxClass &box) const;
-    virtual void Prepare_LOD(CameraClass &camera);
-    virtual void Increment_LOD(void);
-    virtual void Decrement_LOD(void);
+    STREAK_SLOT( void, Prepare_LOD, (CameraClass &camera), , ( camera ), "?body@Rva00955890Body@@QAEXH@Z" )
+    STREAK_SLOT( void, Increment_LOD, (void), , (), "?Rva009558A0Noop@@YAXXZ" )
+    STREAK_SLOT( void, Decrement_LOD, (void), , (), "?Rva009558B0Noop@@YAXXZ" )
     virtual float Get_Cost(void) const;
-    virtual float Get_Value(void) const;
-    virtual float Get_Post_Increment_Value(void) const;
-    virtual void Set_LOD_Level(int lod);
-    virtual int Get_LOD_Level(void) const;
-    virtual int Get_LOD_Count(void) const;
+    STREAK_SLOT( float, Get_Value, (void), const, (), "?rva009558D0@BfmeStreakObject@@QBEMXZ" )
+    STREAK_SLOT( float, Get_Post_Increment_Value, (void), const, (), "?Rva009558E0GetFloat@@YAMXZ" )
+    STREAK_SLOT( void, Set_LOD_Level, (int lod), , ( lod ), "?body@Rva009558F0Body@@QAEXH@Z" )
+    STREAK_SLOT( int, Get_LOD_Level, (void), const, (), "?value@Rva00955900Zero@@QBEHXZ" )
+    STREAK_SLOT( int, Get_LOD_Count, (void), const, (), "?value@Rva00955910Zero@@QBEHXZ" )
 
 private:
     SimpleDynVecClass<Vector3> m_points;

@@ -74,11 +74,16 @@ public:
 extern "C" void * __cdecl memset(void *destination, int value, unsigned int count);
 #pragma intrinsic(memset)
 
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GSkirmishScreenState@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?bfmeGo1050A@BfmeA1050@@QAEXXZ")() throw(...);
+
 class SkirmishScreenState
 {
 public:
-    virtual void slot00();
-    virtual void slot01();
+    BFME_TABLE_BASE
+    BFME_TABLE_SLOT( slot00, SkirmishScreenState, "??_GSkirmishScreenState@@QAEPAXI@Z" )
+    BFME_TABLE_SLOT( slot01, SkirmishScreenState, "?bfmeGo1050A@BfmeA1050@@QAEXXZ" )
     virtual void slot02();
 
     SkirmishScreenState(Gen00529110Owner *owner, int value);
