@@ -47,15 +47,38 @@ def test_truth_change_without_object_change(monkeypatch):
     assert not linked, (sel, unk)
 
 
-def test_command_moves_includes_asm(monkeypatch):
-    """Round 6 F1: an .asm source whose ml command changed since the census moves."""
+@pytest.mark.parametrize("changed", [False, True])
+def test_command_moves_includes_asm(monkeypatch, changed):
+    """Round 6 F1: an .asm source moves exactly when its ml command changes."""
+    import os
     import subprocess
     import build
     asm = next(p for p in (WT / "game").rglob("*.asm") if p.is_file())
     text = (WT / "tools/build.py").read_text()
-    census_text = text.replace('"-Cx",', '"-Cp",')
-    assert census_text != text
+    modified = text.replace('"-Cx",', '"-Cp",')
+    assert modified != text
+    census_text = modified if changed else text
     real = subprocess.run
+
+    # Fingerprinting generates commands but does not run the compiler. Supply
+    # deterministic Wine path translation so this unit test also runs on Linux
+    # hosts without Wine. The current and dynamically loaded census modules
+    # share these stdlib calls, so neither fingerprint uses the host runner.
+    if os.name != "nt":
+        real_which = build.shutil.which
+
+        def fake_which(name, *a, **k):
+            if name in ("wine", "winepath"):
+                return "/fixture/" + name
+            return real_which(name, *a, **k)
+
+        def fake_check_output(cmd, *a, **k):
+            assert cmd[:2] == ["/fixture/winepath", "-w"]
+            return "Z:" + cmd[2].replace("/", "\\") + "\n"
+
+        monkeypatch.setattr(build.shutil, "which", fake_which)
+        monkeypatch.setattr(build.subprocess, "check_output", fake_check_output)
+        monkeypatch.setattr(build, "_WINE_PATH_CACHE", {})
 
     def fake(cmd, *a, **k):
         if cmd[:2] == ["git", "show"]:
@@ -63,7 +86,7 @@ def test_command_moves_includes_asm(monkeypatch):
         return real(cmd, *a, **k)
     monkeypatch.setattr(C.subprocess, "run", fake)
     obj = build.obj_path(asm)
-    assert C.command_moves("deadbeef", {obj: asm}) == {obj.name}
+    assert C.command_moves("deadbeef", {obj: asm}) == ({obj.name} if changed else set())
 
 
 def test_truth_changes_reads_rows_pins_and_object_symbols(monkeypatch, tmp_path):
