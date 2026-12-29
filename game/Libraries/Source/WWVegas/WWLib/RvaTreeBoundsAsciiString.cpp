@@ -104,7 +104,7 @@ typedef _STL::_Rb_tree<AsciiString, Rva0007D780Value, Rva0007D780KeyOfValue,
 // so reaching them through the public pair is what emits them.
 Bool BfmeTreeBoundsAnchor0007D780( const Rva0007D780Tree &tree, const AsciiString &key )
 {
-	return tree.lower_bound( key ) != tree.upper_bound( key );
+	return tree.upper_bound( key ) != tree.end();
 }
 
 struct Rva00080410Value
