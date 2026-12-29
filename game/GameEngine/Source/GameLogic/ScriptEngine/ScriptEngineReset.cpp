@@ -40,14 +40,16 @@ struct NamedReveal
 // through the ledger's names for their tree erase.
 struct Gen_t_0033d150_p12cd { void *m_payload[3]; };
 struct Gen_t_0033d1a0_p8cd { void *m_payload[2]; };
-struct Gen_t_0033d1f0_p8cd { void *m_payload[2]; };
 struct Gen_t_0033d240_p8cd { void *m_payload[2]; };
 // Object type name to count.
 struct Gen_t_0033d290_k4 { AsciiString m_name; };
 struct Gen_t_0033d290_p4pod { Int m_count; };
 typedef std::map<int, Gen_t_0033d150_p12cd> CounterMap;
 typedef std::map<int, Gen_t_0033d1a0_p8cd> FlagMap;
-typedef std::map<int, Gen_t_0033d1f0_p8cd> UnitReferenceMap;
+// A pair of names to the unit it refers to.
+enum ObjectID;
+typedef std::pair<AsciiString, AsciiString> UnitReferenceKey;
+typedef std::map<UnitReferenceKey, ObjectID> UnitReferenceMap;
 typedef std::map<int, Gen_t_0033d240_p8cd> TeamReferenceMap;
 typedef std::map<Gen_t_0033d290_k4, Gen_t_0033d290_p4pod> ObjectTypeCount;
 
@@ -59,7 +61,7 @@ namespace _STL {
 		allocator<pair<const KEY, VALUE> > >::_M_erase(_Rb_tree_node<pair<const KEY, VALUE> > *);
 DECLARE_TREE_ERASE(int, Gen_t_0033d150_p12cd)
 DECLARE_TREE_ERASE(int, Gen_t_0033d1a0_p8cd)
-DECLARE_TREE_ERASE(int, Gen_t_0033d1f0_p8cd)
+DECLARE_TREE_ERASE(UnitReferenceKey, ObjectID)
 DECLARE_TREE_ERASE(int, Gen_t_0033d240_p8cd)
 }
 
