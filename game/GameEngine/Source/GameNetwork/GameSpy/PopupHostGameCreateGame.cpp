@@ -150,6 +150,15 @@ public:
 private:
 	char m_map[0x10];
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?write@UserPreferences@@UAE_NXZ")() throw(...);
+typedef bool (CustomMatchPreferences::*WriteBodyFn)();
+static __forceinline WriteBodyFn writeBody()
+{
+	union { void (*symbol)(); WriteBodyFn member; } body;
+	body.symbol = &__identifier("?write@UserPreferences@@UAE_NXZ");
+	return body.member;
+}
 
 typedef char CustomPrefSizeCheck[sizeof(CustomMatchPreferences) == 0x14 ? 1 : -1];
 
@@ -323,7 +332,7 @@ void createGame( void )
 	CustomMatchPreferences customPref;
 	bool aO = GadgetCheckBoxIsChecked( checkBoxAllowObservers );
 	customPref.setAllowsObserver( aO );
-	customPref.write();
+	(customPref.*writeBody())();
 	req.allowObservers = (unsigned char)aO;
 	TheGameSpyGame->setAllowObservers( (unsigned char)aO );
 

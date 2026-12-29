@@ -249,6 +249,15 @@ public:
 	char m_pad31[3];
 	int m_type;                                         // +0x34
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?bfmeSetABK@BfmeColourABK@@QAEXH@Z")() throw(...);
+typedef void (Shadow::*SetColorBodyFn)(int);
+static __forceinline SetColorBodyFn setColorBody()
+{
+	union { void (*symbol)(); SetColorBodyFn member; } body;
+	body.symbol = &__identifier("?bfmeSetABK@BfmeColourABK@@QAEXH@Z");
+	return body.member;
+}
 
 class W3DShadowManager
 {
@@ -805,7 +814,7 @@ bool W3DModelDraw::rva00778590(const ModelConditionInfo *newState, bool force, c
 					m_shadow->enableShadowRender(m_2E && !m_2F);
 					m_shadow->setFlag30(newState->m_shadowFlagEE);
 					if (newState->m_shadowHasColor != false)
-						m_shadow->setColor(m_hexColor);
+						(m_shadow->*setColorBody())(m_hexColor);
 					if ((unsigned char)((const Rva0075AF00 *)m_shadow)->isEither())
 					{
 						m_shadow->setOpacity(newState->m_shadowOpacity);
@@ -841,7 +850,7 @@ bool W3DModelDraw::rva00778590(const ModelConditionInfo *newState, bool force, c
 					m_shadow->enableShadowRender(m_2E && !m_2F);
 					m_shadow->setFlag30(thingTmpl->m_shadowFlag48F);
 					if (thingTmpl->shadowHasColor())
-						m_shadow->setColor(m_hexColor);
+						(m_shadow->*setColorBody())(m_hexColor);
 					int opacity, d8, e0;
 					int fadeIn, fadeOut;
 					((const Gen_0013CE90 *)thingTmpl)->bfmeFetch(&opacity, &fadeIn, &d8, &fadeOut, &e0);

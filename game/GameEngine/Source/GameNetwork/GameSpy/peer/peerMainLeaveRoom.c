@@ -30,13 +30,13 @@ void piAddListGroupRoomsCallback(PEER peer, int success, int groupID,
 	int numPlaying, int numRooms, void *callback, void *param, int opID);
 void msleep(unsigned int milliseconds);
 void piThink(int opID);
-int piIsOperationFinished(PEER peer, int opID);
+int PeerOperationsComplete(PEER peer, int opID);
 int piIsCallbackFinished(PEER peer, int opID);
 void peerShutdown(PEER peer);
 
 static int piCheckBlockingID(PEER peer, int opID)
 {
-	return piIsOperationFinished(peer, opID) &&
+	return PeerOperationsComplete(peer, opID) &&
 		piIsCallbackFinished(peer, opID);
 }
 

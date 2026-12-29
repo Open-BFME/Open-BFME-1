@@ -354,6 +354,36 @@ void WindowManager::bfme_showBackground( int kind )
 class __multiple_inheritance FunctorTarget;
 typedef void (FunctorTarget::*FunctorMethod)( void );
 
+// The registered addresses are retail's incremental-link thunks.
+#define onRollOutBttnSpellThunk j_000074af
+void onRollOutBttnSpellThunk();
+#define onBttnSpellThunk j_00010401
+void onBttnSpellThunk();
+#define onRollOverBttnSpellThunk j_0001692d
+void onRollOverBttnSpellThunk();
+#define totalCampaignScoreThunk j_0001cd37
+void totalCampaignScoreThunk();
+#define continueThunk j_0004785c
+void continueThunk();
+
+union BfmeObjectivesMethodBits
+{
+	FunctorMethod method;
+	struct
+	{
+		void (*code)();
+		int delta;
+	} raw;
+};
+
+__forceinline FunctorMethod bfmeObjectivesMethodFromThunk( void (*code)() )
+{
+	BfmeObjectivesMethodBits bits;
+	bits.raw.code = code;
+	bits.raw.delta = 0;
+	return bits.method;
+}
+
 struct FunctorBinding
 {
 	FunctorBinding( FunctorMethod method, FunctorTarget *target )
@@ -882,24 +912,6 @@ void j_00001df2();
 void j_0000d314();
 void j_000303f5();
 
-union BfmeObjectivesMethodBits
-{
-	FunctorMethod method;
-	struct
-	{
-		void (*code)();
-		int delta;
-	} raw;
-};
-
-__forceinline FunctorMethod bfmeObjectivesMethodFromThunk( void (*code)() )
-{
-	BfmeObjectivesMethodBits bits;
-	bits.raw.code = code;
-	bits.raw.delta = 0;
-	return bits.method;
-}
-
 class BfmeAptScreenObjectivesVtableBase : public BfmeAptFunctorMarker
 {
 public:
@@ -1208,9 +1220,7 @@ class __declspec(novtable) __multiple_inheritance AptCampaignReview
 {
 public:
 	AptCampaignReview( void *context );
-	void _bfme_continue();
 	void DisplayVictoryLevel();
-	void _bfme_totalCampaignScore();
 	void _bfme_playerSideType();
 
 };
@@ -1252,7 +1262,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&AptCampaignReview::_bfme_continue;
+				bfmeObjectivesMethodFromThunk( continueThunk );
 			AsciiString name( "AptCampaignReview::Continue" );
 			(campaignRegistry->*CampaignReviewRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -1268,7 +1278,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&AptCampaignReview::_bfme_totalCampaignScore;
+				bfmeObjectivesMethodFromThunk( totalCampaignScoreThunk );
 			AsciiString name( "TotalCampaignScore" );
 			(campaignRegistry->*showAptScreenWithArgBody())( name, (void *)0,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -1385,9 +1395,6 @@ class __declspec(novtable) __multiple_inheritance BfmeAptScreenSpellStore
 public:
 	BfmeAptScreenSpellStore( void *context );
 	virtual ~BfmeAptScreenSpellStore();
-	void _bfme_onRollOutBttnSpell();
-	void _bfme_onRollOverBttnSpell();
-	void _bfme_onBttnSpell();
 	void _bfme_onBttnClose();
 	void _bfme_onClosed();
 	void _bfme_onInitialized();
@@ -1465,7 +1472,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onBttnSpell;
+				bfmeObjectivesMethodFromThunk( onBttnSpellThunk );
 			AsciiString name( "AptSpellStore::OnBttnSpell" );
 			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -1473,7 +1480,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onRollOverBttnSpell;
+				bfmeObjectivesMethodFromThunk( onRollOverBttnSpellThunk );
 			AsciiString name( "AptSpellStore::OnRollOverBttnSpell" );
 			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -1481,7 +1488,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onRollOutBttnSpell;
+				bfmeObjectivesMethodFromThunk( onRollOutBttnSpellThunk );
 			AsciiString name( "AptSpellStore::OnRollOutBttnSpell" );
 			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );

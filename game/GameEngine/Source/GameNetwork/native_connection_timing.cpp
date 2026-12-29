@@ -651,6 +651,15 @@ private:
 	int m_playerMask;
 };
 // The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getText@NetChatCommandMsg@@QAE?AV?$StringBase@G@@XZ")() throw(...);
+typedef UnicodeString (NetChatCommandMsg::*GetTextBodyFn)();
+static __forceinline GetTextBodyFn getTextBody()
+{
+	union { void (*symbol)(); GetTextBodyFn member; } body;
+	body.symbol = &__identifier("?getText@NetChatCommandMsg@@QAE?AV?$StringBase@G@@XZ");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
 extern "C" void __identifier("?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z")() throw(...);
 typedef void (NetChatCommandMsg::*NetChatCommandMsg_setTextFn)(UnicodeString);
 static __forceinline NetChatCommandMsg_setTextFn NetChatCommandMsg_setText()
@@ -2034,7 +2043,7 @@ void ConnectionManager::processChat(NetChatCommandMsg *msg)
 {
 	UnicodeString unitext;
 	unitext.format(UnicodeString(L"[%ls] %ls"), getPlayerName(msg->getPlayerID()).str(),
-		msg->getText().str());
+		(msg->*getTextBody())().str());
 
 	if (msg->getPlayerID() >= 8)
 		return;

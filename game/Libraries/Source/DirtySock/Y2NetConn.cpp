@@ -12,7 +12,7 @@ int g_Rva0130A590State = 0;		// retail 0x0130A590, 'open'
 int g_Rva0130A594Conn = 0;		// retail 0x0130A594, 'conn'
 int g_Rva0130A598Online = 0;		// retail 0x0130A598, 'onln'
 
-int  Rva007FE780Printf( const char *format, ... );    // 0x007FE780
+extern "C" int Rva007FE780( const char *format, ... );    // 0x007FE780
 extern "C" int Rva007FDEE0(void);                             // 0x007FDEE0
 unsigned int Rva007EB520NetConnMAC( void *adapter );   // 0x007EB520
 void Rva007FD080( int priority );                     // 0x007FD080
@@ -83,7 +83,7 @@ int Rva007EB410NetConnStatus( int selector, void *buffer, int bufferSize )
 
 	if( g_Rva0130A590State != 1 )
 	{
-		Rva007FE780Printf( "netconn: warning - calling NetConnStatus() "
+		Rva007FE780( "netconn: warning - calling NetConnStatus() "
 				"while module is not initialized\n" );
 		return -1;
 	}
@@ -174,7 +174,7 @@ unsigned int Rva007EB520NetConnMAC( void *adapter )
 		if( result != 0 )
 		{
 			if( result != 0x23 )
-				Rva007FE780Printf(
+				Rva007FE780(
 						"NetConnMAC: The NCBRESET return code is: 0x%x \n",
 						ncb.ncb_retcode );
 		}
@@ -199,7 +199,7 @@ unsigned int Rva007EB520NetConnMAC( void *adapter )
 	}
 	else
 	{
-		Rva007FE780Printf(
+		Rva007FE780(
 				"NetConnMAC: Could not find any valid network addapters!\n" );
 	}
 
@@ -289,7 +289,7 @@ void Rva007F8D30( void )
 	{
 		if( g_Rva0130A7B0Idle[ i ].m_function != 0 )
 		{
-			Rva007FE780Printf(
+			Rva007FE780(
 					"netconn: removing idle handler at shutdown\n" );
 			g_Rva0130A7B0Idle[ i ].m_function = 0;
 			g_Rva0130A7B0Idle[ i ].m_ref = 0;
@@ -318,7 +318,7 @@ int Rva007F8B60( void *function, void *ref )
 		if( g_Rva0130A7B0Idle[ i ].m_function == function
 				&& g_Rva0130A7B0Idle[ i ].m_ref == ref )
 		{
-			Rva007FE780Printf(
+			Rva007FE780(
 					"netconn: ignoring add of an idle handler that is "
 					"already registered\n" );
 			return -1;
@@ -332,7 +332,7 @@ int Rva007F8B60( void *function, void *ref )
 		}
 	}
 
-	Rva007FE780Printf(
+	Rva007FE780(
 			"netconn: unable to add new idle handler as table is full\n" );
 	return -2;
 }
@@ -356,7 +356,7 @@ int Rva007F8C00( void *function, void *ref )
 		}
 	}
 
-	Rva007FE780Printf(
+	Rva007FE780(
 			"netconn: ignoring delete of an idle handler that is not "
 			"registered\n" );
 	return -1;

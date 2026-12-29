@@ -1,8 +1,9 @@
 typedef unsigned (__cdecl *FadeCallback)(float, bool);
-unsigned fade00565170(float, bool);
 unsigned fade0060F010(float, bool);
 unsigned fade005651F0(float, bool);
 void j_000304bd();
+#define fadeStepThunk j_00037498
+void fadeStepThunk();
 extern unsigned fadeQueueKey;
 // cl: /DNDEBUG
 //
@@ -109,7 +110,7 @@ extern LivingWorldLogic *TheLivingWorldLogic;
 void rva00612160Post()
 {
 	postTimedOp(
-		LoadGameFadeSlot(&fade00565170),
+		LoadGameFadeSlot(reinterpret_cast<FadeCallback>(&fadeStepThunk)),
 		&fadeQueueKey);
 	postTimedOp(
 		LoadGameFadeSlot(&fade0060F010),
@@ -129,7 +130,7 @@ void rva00612160Post()
 void rva00612070Post()
 {
 	postTimedOp(
-		LoadGameFadeSlot(&fade00565170),
+		LoadGameFadeSlot(reinterpret_cast<FadeCallback>(&fadeStepThunk)),
 		&fadeQueueKey);
 	postTimedOp(
 		LoadGameFadeSlot(reinterpret_cast<FadeCallback>(&j_000304bd)),

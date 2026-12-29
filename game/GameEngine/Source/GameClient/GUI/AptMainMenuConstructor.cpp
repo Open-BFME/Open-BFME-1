@@ -56,6 +56,58 @@ class __multiple_inheritance FunctorTarget;
 class __multiple_inheritance BfmeAptScreenMainMenu;
 typedef void (BfmeAptScreenMainMenu::*FunctorMethod)( void );
 
+// The registered addresses are retail's incremental-link thunks.
+#define tutorialExitThunk j_00004985
+void tutorialExitThunk();
+#define loadCampaignThunk j_00005150
+void loadCampaignThunk();
+#define optionsThunk j_00014f7e
+void optionsThunk();
+#define loadGameThunk j_00019d21
+void loadGameThunk();
+#define multiplayerButtonPressedThunk j_0001c27e
+void multiplayerButtonPressedThunk();
+#define goodCampaignThunk j_00022b33
+void goodCampaignThunk();
+#define skirmishThunk j_00022f2f
+void skirmishThunk();
+#define evilCampaignThunk j_00029f4b
+void evilCampaignThunk();
+#define levelSelectThunk j_00036516
+void levelSelectThunk();
+#define acceptFireWallButtonThunk j_00038b0e
+void acceptFireWallButtonThunk();
+#define renderCreditsThunk j_0003ce1b
+void renderCreditsThunk();
+#define tutorialThunk j_0003d98d
+void tutorialThunk();
+#define battleSchoolThunk j_0003eecd
+void battleSchoolThunk();
+#define lanThunk j_0003f0cb
+void lanThunk();
+#define cancelFireWallButtonThunk j_00043554
+void cancelFireWallButtonThunk();
+#define continueCampaignThunk j_00043c9d
+void continueCampaignThunk();
+
+union BfmeObjectivesMethodBits
+{
+	FunctorMethod method;
+	struct
+	{
+		void (*code)();
+		int delta;
+	} raw;
+};
+
+__forceinline FunctorMethod bfmeObjectivesMethodFromThunk( void (*code)() )
+{
+	BfmeObjectivesMethodBits bits;
+	bits.raw.code = code;
+	bits.raw.delta = 0;
+	return bits.method;
+}
+
 // 16-byte bound-method payload: target, refcount slot, {code, delta}.
 struct FunctorBinding
 {
@@ -280,29 +332,13 @@ public:
 	virtual ~BfmeAptScreenMainMenu();
 
 	void _bfme_onInitialized();
-	void _bfme_goodCampaign();
-	void _bfme_evilCampaign();
-	void _bfme_continueCampaign();
-	void _bfme_loadCampaign();
-	void _bfme_skirmish();
-	void _bfme_options();
 	void _bfme_credits();
 	void _bfme_creditsExit();
 	void _bfme_exitGame();
-	void _bfme_tutorial();
-	void _bfme_loadGame();
 	void _bfme_loadReplay();
-	void _bfme_levelSelect();
-	void _bfme_lan();
 	void _bfme_onlineButtonPressed();
-	void _bfme_multiplayerButtonPressed();
-	void _bfme_acceptFireWallButton();
-	void _bfme_cancelFireWallButton();
-	void _bfme_battleSchool();
-	void _bfme_tutorialExit();
 	void _bfme_stopGameMovie();
 	void bfmeProvide( const char *name, void *argument, bool setting );
-	void _bfme_renderCredits();
 	void rva0051EFE0();
 
 private:
@@ -349,42 +385,42 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_goodCampaign;
+				bfmeObjectivesMethodFromThunk( goodCampaignThunk );
 			AsciiString name( "AptMainMenu::GoodCampaign" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_evilCampaign;
+				bfmeObjectivesMethodFromThunk( evilCampaignThunk );
 			AsciiString name( "AptMainMenu::EvilCampaign" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_continueCampaign;
+				bfmeObjectivesMethodFromThunk( continueCampaignThunk );
 			AsciiString name( "AptMainMenu::ContinueCampaign" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_loadCampaign;
+				bfmeObjectivesMethodFromThunk( loadCampaignThunk );
 			AsciiString name( "AptMainMenu::LoadCampaign" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_skirmish;
+				bfmeObjectivesMethodFromThunk( skirmishThunk );
 			AsciiString name( "AptMainMenu::Skirmish" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_options;
+				bfmeObjectivesMethodFromThunk( optionsThunk );
 			AsciiString name( "AptMainMenu::Options" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -412,14 +448,14 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_tutorial;
+				bfmeObjectivesMethodFromThunk( tutorialThunk );
 			AsciiString name( "AptMainMenu::Tutorial" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_loadGame;
+				bfmeObjectivesMethodFromThunk( loadGameThunk );
 			AsciiString name( "AptMainMenu::LoadGame" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -433,14 +469,14 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_levelSelect;
+				bfmeObjectivesMethodFromThunk( levelSelectThunk );
 			AsciiString name( "AptMainMenu::LevelSelect" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_lan;
+				bfmeObjectivesMethodFromThunk( lanThunk );
 			AsciiString name( "AptMainMenu::LAN" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -454,35 +490,35 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_multiplayerButtonPressed;
+				bfmeObjectivesMethodFromThunk( multiplayerButtonPressedThunk );
 			AsciiString name( "AptMainMenu::MultiplayerButtonPressed" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_acceptFireWallButton;
+				bfmeObjectivesMethodFromThunk( acceptFireWallButtonThunk );
 			AsciiString name( "AptMainMenu::AcceptFireWallButton" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_cancelFireWallButton;
+				bfmeObjectivesMethodFromThunk( cancelFireWallButtonThunk );
 			AsciiString name( "AptMainMenu::CancelFireWallButton" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_battleSchool;
+				bfmeObjectivesMethodFromThunk( battleSchoolThunk );
 			AsciiString name( "AptMainMenu::BattleSchool" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_tutorialExit;
+				bfmeObjectivesMethodFromThunk( tutorialExitThunk );
 			AsciiString name( "AptMainMenu::TutorialExit" );
 			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -517,7 +553,7 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 		}
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_renderCredits;
+				bfmeObjectivesMethodFromThunk( renderCreditsThunk );
 			AsciiString name( "AptMainMenu::RenderCredits" );
 			(this->*showPalantirScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );

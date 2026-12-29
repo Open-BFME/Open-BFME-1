@@ -23,8 +23,17 @@ public:
 	void bfmeCallZC( const BfmeRoomZC &name, void *extra );
 	void bfmeRunZC( BfmeRoomZC name, void *extra );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?lookupNamedItemB@BFMEScriptEngineFlagLookup@@QAEPAVBfmeNamedItem0033c340@@VAsciiString@@PAV3@@Z")() throw(...);
+typedef void (BfmeOwnZC::*BfmeRunZCBodyFn)(BfmeRoomZC, void *);
+static __forceinline BfmeRunZCBodyFn bfmeRunZCBody()
+{
+	union { void (*symbol)(); BfmeRunZCBodyFn member; } body;
+	body.symbol = &__identifier("?lookupNamedItemB@BFMEScriptEngineFlagLookup@@QAEPAVBfmeNamedItem0033c340@@VAsciiString@@PAV3@@Z");
+	return body.member;
+}
 
 void BfmeOwnZC::bfmeCallZC( const BfmeRoomZC &name, void *extra )
 {
-	bfmeRunZC( name, extra );
+	(this->*bfmeRunZCBody())( name, extra );
 }

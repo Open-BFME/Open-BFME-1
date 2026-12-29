@@ -46,6 +46,36 @@ extern WindowManager *g_rva012F19E8WindowManager;
 class __multiple_inheritance FunctorTarget;
 typedef void (FunctorTarget::*FunctorMethod)( void );
 
+// The registered addresses are retail's incremental-link thunks.
+#define optionsScreenThunk j_00007be9
+void optionsScreenThunk();
+#define restartMissionThunk j_0000a010
+void restartMissionThunk();
+#define returnToGameThunk j_0000dbf2
+void returnToGameThunk();
+#define saveMenuThunk j_000198c1
+void saveMenuThunk();
+#define exitMissionThunk j_0003754c
+void exitMissionThunk();
+
+union BfmeObjectivesMethodBits
+{
+	FunctorMethod method;
+	struct
+	{
+		void (*code)();
+		int delta;
+	} raw;
+};
+
+__forceinline FunctorMethod bfmeObjectivesMethodFromThunk( void (*code)() )
+{
+	BfmeObjectivesMethodBits bits;
+	bits.raw.code = code;
+	bits.raw.delta = 0;
+	return bits.method;
+}
+
 struct FunctorBinding
 {
 	FunctorBinding( FunctorMethod method, FunctorTarget *target )
@@ -228,11 +258,6 @@ public:
 	BfmeAptScreenQuitMenu( void *context );
 
 	void _bfme_onInitialized( const char *name );
-	void _bfme_restartMission();
-	void _bfme_exitMission();
-	void _bfme_optionsScreen();
-	void _bfme_returnToGame();
-	void _bfme_saveMenu();
 	void _bfme_loadMenu005694E0(const char *);
 	void _bfme_hasFocus();
 
@@ -282,7 +307,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_restartMission;
+				bfmeObjectivesMethodFromThunk( restartMissionThunk );
 			AsciiString name( "AptQuitMenu::RestartMission" );
 			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -290,7 +315,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_exitMission;
+				bfmeObjectivesMethodFromThunk( exitMissionThunk );
 			AsciiString name( "AptQuitMenu::ExitMission" );
 			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -298,7 +323,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_optionsScreen;
+				bfmeObjectivesMethodFromThunk( optionsScreenThunk );
 			AsciiString name( "AptQuitMenu::OptionsScreen" );
 			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -306,7 +331,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_returnToGame;
+				bfmeObjectivesMethodFromThunk( returnToGameThunk );
 			AsciiString name( "AptQuitMenu::ReturnToGame" );
 			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
@@ -314,7 +339,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 
 		{
 			FunctorMethod callback =
-				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_saveMenu;
+				bfmeObjectivesMethodFromThunk( saveMenuThunk );
 			AsciiString name( "AptQuitMenu::SaveMenu" );
 			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
