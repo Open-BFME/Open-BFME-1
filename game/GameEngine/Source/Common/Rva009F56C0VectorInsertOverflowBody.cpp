@@ -58,12 +58,13 @@ class allocator
 
 // Both helpers are called directly rather than through a link thunk -- this
 // body sits above 0x009F0000, past the incremental-link thunk table's reach.
-Rva009F56C0Element *__cdecl BfmeRva009F56C0Copy(
-	Rva009F56C0Element *first, Rva009F56C0Element *last, Rva009F56C0Element *result, const __false_type &);
+template <class InputIterator, class ForwardIterator>
+ForwardIterator __cdecl __uninitialized_copy(
+	InputIterator first, InputIterator last, ForwardIterator result, const __false_type &);
 
-Rva009F56C0Element *__cdecl BfmeRva009F56C0FillN(
-	Rva009F56C0Element *result, unsigned int count,
-	const Rva009F56C0Element &value, const __false_type &);
+template <class ForwardIterator, class Size, class Type>
+ForwardIterator __cdecl __uninitialized_fill_n(
+	ForwardIterator result, Size count, const Type &value, const __false_type &);
 
 template <class Type, class Allocator>
 class vector
@@ -100,7 +101,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 		newStart = 0;
 	}
 
-	Type *newFinish = BfmeRva009F56C0Copy(_M_start, position, newStart,
+	Type *newFinish = __uninitialized_copy(_M_start, position, newStart,
 		reinterpret_cast<const __false_type &>(atEnd));
 
 	if (fillLength == 1)
@@ -110,12 +111,12 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	}
 	else
 	{
-		newFinish = BfmeRva009F56C0FillN(newFinish, fillLength, value,
+		newFinish = __uninitialized_fill_n(newFinish, fillLength, value,
 			reinterpret_cast<const __false_type &>(atEnd));
 	}
 
 	if (!atEnd)
-		newFinish = BfmeRva009F56C0Copy(position, _M_finish, newFinish,
+		newFinish = __uninitialized_copy(position, _M_finish, newFinish,
 			reinterpret_cast<const __false_type &>(atEnd));
 
 	if (_M_start)

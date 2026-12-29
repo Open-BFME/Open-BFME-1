@@ -13098,8 +13098,6 @@ name,address,notes
 ?BfmeRva0076B160Copy@_STL@@YAPAURva0076B160Element@@PAU2@00ABU__false_type@1@@Z,0x00021247,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_copy at 0x007615E0
 ?BfmeRva0076B160FillN@_STL@@YAPAURva0076B160Element@@PAU2@IABU2@ABU__false_type@1@@Z,0x00044094,Open-BFME5 ILT for the 12-byte-element _STL::__uninitialized_fill_n at 0x0075E8B0
 ?BfmeRva0077CC10Copy@_STL@@YAPAURva0077CC10Element@@PAU2@00ABU__false_type@1@@Z,0x0003755B,Open-BFME5 ILT for the trailing uninitialized copy at 0x0077C6C0
-?BfmeRva009F56C0Copy@_STL@@YAPAURva009F56C0Element@@PAU2@00ABU__false_type@1@@Z,0x009F4580,Open-BFME5 the 24-byte-element _STL::__uninitialized_copy this body calls directly
-?BfmeRva009F56C0FillN@_STL@@YAPAURva009F56C0Element@@PAU2@IABU2@ABU__false_type@1@@Z,0x009F45D0,Open-BFME5 the 24-byte-element _STL::__uninitialized_fill_n this body calls directly
 ?BfmeSavedClientFrame@@3HA,0x012ED508,saved GameClient frame used by GameEngine::_bfme_updateClientSubsystems and the execute pacing gate
 ?BfmeScoreEntryIntrosortSelf00575450@@YAXPAUBfmeScoreEntry@@00HUBfmeScoreEntryLess@@@Z,0x000152C1,Gen00575450 recursive self call ILT
 ?BfmeScoreEntryPartialSort00574410@@YAXPAUBfmeScoreEntry@@00HUBfmeScoreEntryLess@@@Z,0x00037B5F,Gen00575450 depth fallback helper ILT
