@@ -6,8 +6,12 @@
 // stlport
 #define __PLACEMENT_VEC_NEW_INLINE
 #define Matrix4x4 Matrix4
-// Get_String and Free_String are private; only this header is opened up.
-#define private public
+// Get_String and Free_String are private; the value-name views below are friends,
+// so the calls keep the private spelling of the defined bodies.
+class BFMEValueName;
+class BFMEValueNameLate;
+namespace { class FlatTerrainValueNameRva007C5690; }
+#define private friend class BFMEValueName; friend class BFMEValueNameLate; friend class FlatTerrainValueNameRva007C5690; private
 #include "wwstring.h"
 #undef private
 #include "dx8wrapper.h"

@@ -68,7 +68,13 @@ extern "C" __declspec(dllimport) int __stdcall HeapFree(void *, unsigned long, v
 // Get_String and Free_String are private in StringClass, so wwstring.h alone is
 // opened up. It comes before cpudetect.h, which includes it and must keep its
 // own private statics' names.
-#define private public
+// The value-name views are friends, so the calls keep the private spelling.
+class BFMEValueName;
+class BFMEValueNameLate;
+class Rva007E2180InlineString;
+class Rva007E2180OrderedString;
+namespace { class FlatTerrainValueNameRva007C5690; }
+#define private friend class BFMEValueName; friend class BFMEValueNameLate; friend class Rva007E2180InlineString; friend class Rva007E2180OrderedString; friend class FlatTerrainValueNameRva007C5690; private
 #include "wwstring.h"
 #undef private
 #include "cpudetect.h"

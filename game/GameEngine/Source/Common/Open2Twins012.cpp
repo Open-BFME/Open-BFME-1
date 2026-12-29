@@ -15,6 +15,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 
+extern "C" void __identifier("??1RunwayInfo@FlightDeckBehavior@@QAE@XZ")() throw(...);
 class Open2Elem39EB70
 {
 public:
@@ -27,7 +28,12 @@ private:
 class Open2Elem3A3280
 {
 public:
-	~Open2Elem3A3280();
+	__forceinline ~Open2Elem3A3280()
+	{
+		union { void (*symbol)(); void (Open2Elem3A3280::*member)(); } call;
+		call.symbol = &__identifier("??1RunwayInfo@FlightDeckBehavior@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_storage[ 0xb8 ];

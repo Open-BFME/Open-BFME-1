@@ -132,16 +132,18 @@ public:
 // BFME routes these two interface factories to different concrete
 // implementations than the Zero Hour headers.  Declaration-only views keep
 // this caller on the retail ILTs without misnaming either concrete class.
+extern "C" GameSpyPSMessageQueueInterface *__cdecl __identifier("?createNetwork@NetworkInterface@@SAPAV1@XZ")() throw(...);
+extern "C" PingerInterface *__cdecl __identifier("?make00661490@@YAPAVGen00660FD0@@XZ")() throw(...);
 class BfmeSetUpPSFactory
 {
 public:
-	static GameSpyPSMessageQueueInterface *createNewMessageQueue();
+	static __forceinline GameSpyPSMessageQueueInterface *createNewMessageQueue() { return __identifier("?createNetwork@NetworkInterface@@SAPAV1@XZ")(); }
 };
 
 class BfmeSetUpPingerFactory
 {
 public:
-	static PingerInterface *createNewPingerInterface();
+	static __forceinline PingerInterface *createNewPingerInterface() { return __identifier("?make00661490@@YAPAVGen00660FD0@@XZ")(); }
 };
 
 // BFME's RankPoints object is 0x30 bytes; the Zero Hour definition is 0x3c.

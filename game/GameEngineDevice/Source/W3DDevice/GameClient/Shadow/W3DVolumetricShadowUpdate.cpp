@@ -154,10 +154,16 @@ protected:
 
 // 0x007BF3C0 (still a dump): the per-light volume rebuild taking the
 // extrusion length; reached through ILT 0x00039B35 with this in ECX.
+extern "C" void __identifier("?updateVolumes@W3DVolumetricShadow@@IAEXM@Z")() throw(...);
 class Rva007BF3C0Volumes
 {
 public:
-	void rva007BF3C0(Real zoffset);
+	__forceinline void rva007BF3C0( Real zoffset )
+	{
+		union { void (*symbol)(); void (Rva007BF3C0Volumes::*member)( Real ); } call;
+		call.symbol = &__identifier("?updateVolumes@W3DVolumetricShadow@@IAEXM@Z");
+		(this->*call.member)( zoffset );
+	}
 };
 
 struct IDirect3DVertexBuffer8;

@@ -51,6 +51,7 @@ private:
 
 
 extern "C" void __identifier( "?Free_String@StringClass@@AAEXXZ" )() throw( ... );
+extern "C" void __identifier("??1Rva002E9E10@@QAE@XZ")() throw(...);
 class Open2Elem771DF0
 {
 public:
@@ -71,7 +72,12 @@ class Open2Elem2EB190
 {
 public:
 	Open2Elem2EB190( const Open2Elem2EB190 &other );
-	~Open2Elem2EB190();
+	__forceinline ~Open2Elem2EB190()
+	{
+		union { void (*symbol)(); void (Open2Elem2EB190::*member)(); } call;
+		call.symbol = &__identifier("??1Rva002E9E10@@QAE@XZ");
+		(this->*call.member)();
+	}
 
 private:
 	char m_storage[ 20 ];

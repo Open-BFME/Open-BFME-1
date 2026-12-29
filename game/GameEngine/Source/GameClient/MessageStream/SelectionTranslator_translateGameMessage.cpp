@@ -118,6 +118,17 @@ static __forceinline Object *bfmeContainedBy(const Object *obj) { return *(Objec
 static __forceinline ObjectID bfmeObjectField78(const Object *obj) { return *(const ObjectID *)((const char *)obj+0x78); }
 static __forceinline Team *bfmeObjectTeam(const Object *obj) { return *(Team *const *)((const char *)obj+0x23C); }
 static __forceinline Bool bfmeObjectDead(const Object *obj) { return (*(const unsigned int *)((const char *)obj+0x344)&1)!=0; }
+extern "C" void __identifier("?appendDrawableIDArgument@GameMessage@@QAEXI@Z")() throw(...);
+class Rva005B8520DrawableMessage
+{
+public:
+	__forceinline void appendDrawableIDArgument(DrawableID id)
+	{
+		union { void (*symbol)(); void (Rva005B8520DrawableMessage::*member)(DrawableID); } call;
+		call.symbol = &__identifier("?appendDrawableIDArgument@GameMessage@@QAEXI@Z");
+		(this->*call.member)(id);
+	}
+};
 static __forceinline DrawableID bfmeDrawableID(const Drawable *draw) { return draw->getID(); }
 static __forceinline Bool bfmeDrawableSelected(const Drawable *draw) { return *(const Bool *)((const char *)draw+0x3AC); }
 static __forceinline Drawable *bfmeNextDrawable(const Drawable *draw) { return *(Drawable *const *)((const char *)draw+0x104); }
@@ -534,7 +545,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 if ((!bfmeObjectDead(objUnderCursor) || ((Rva000C4A70 *)objUnderCursor)->field() || objUnderCursor->isKindOf((KindOfType)57)))
                 {
                     GameMessage *mouseoverMessage=((Rva005B8520Stream *)TheMessageStream)->appendMessage((GameMessage::Type)148);
-                    mouseoverMessage->appendDrawableIDArgument(bfmeDrawableID(underCursor));
+                    ((Rva005B8520DrawableMessage *)mouseoverMessage)->appendDrawableIDArgument(bfmeDrawableID(underCursor));
                     break;
                 }
             }

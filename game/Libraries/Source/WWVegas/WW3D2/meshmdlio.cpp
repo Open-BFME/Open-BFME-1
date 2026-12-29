@@ -1045,6 +1045,19 @@ WW3DErrorType MeshModelClass::read_textures(ChunkLoadClass & cload,MeshLoadConte
 }
 
 
+// The defined read_dcg returns bool; this loader keeps the enum it assigns.
+extern "C" void __identifier("?read_dcg@MeshModelClass@@IAE_NAAVChunkLoadClass@@PAVMeshLoadContextClass@@@Z")() throw(...);
+class MeshModelDcgReader
+{
+public:
+	__forceinline WW3DErrorType read_dcg(ChunkLoadClass &cload, MeshLoadContextClass *context)
+	{
+		union { void (*symbol)(); WW3DErrorType (MeshModelDcgReader::*member)(ChunkLoadClass &, MeshLoadContextClass *); } call;
+		call.symbol = &__identifier("?read_dcg@MeshModelClass@@IAE_NAAVChunkLoadClass@@PAVMeshLoadContextClass@@@Z");
+		return (this->*call.member)(cload, context);
+	}
+};
+
 /***********************************************************************************************
  * MeshModelClass::read_material_pass -- read a material pass chunk                            *
  *                                                                                             *
@@ -1075,7 +1088,7 @@ WW3DErrorType MeshModelClass::read_material_pass(ChunkLoadClass & cload,MeshLoad
 				break;
 
 			case W3D_CHUNK_DCG:
-				error = read_dcg(cload,context);
+				error = ((MeshModelDcgReader *)this)->read_dcg(cload,context);
 				break;
 
 			case W3D_CHUNK_DIG:

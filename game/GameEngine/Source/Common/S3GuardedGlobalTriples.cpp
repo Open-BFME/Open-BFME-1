@@ -38,6 +38,8 @@ extern W3DVolumetricShadowManager *TheW3DVolumetricShadowManager;
 	}
 extern "C" void __identifier("?m@Gen_007c10f0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeGo928F@BfmeThing928F@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeClearNE@BfmeThingNE@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?removeAllShadows@W3DProjectedShadowManager@@QAEXXZ")() throw(...);
 
 struct GenAlphaNode
 {
@@ -73,7 +75,7 @@ public:
 	void *m_04;
 	GenBetaNode *m_head;
 };
-class GenGamma { public: S3_H_TO( GenGamma, 0004AB42, "?bfmeGo928F@BfmeThing928F@@QAEXXZ" ) S3_H(000131E2) S3_H(0001FE8D) S3_H(00048C70) S3_H(0000C919) };
+class GenGamma { public: S3_H_TO( GenGamma, 0004AB42, "?bfmeGo928F@BfmeThing928F@@QAEXXZ" ) S3_H(000131E2) S3_H(0001FE8D) S3_H_TO( GenGamma, 00048C70, "?bfmeClearNE@BfmeThingNE@@QAEXXZ" ) S3_H_TO( GenGamma, 0000C919, "?removeAllShadows@W3DProjectedShadowManager@@QAEXXZ" ) };
 
 
 class W3DProjectedShadowManager;

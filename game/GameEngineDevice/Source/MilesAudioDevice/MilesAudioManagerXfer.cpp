@@ -269,10 +269,16 @@ struct RequestHash006A6B40
 		return p->hash08;
 	}
 };
+extern "C" void __identifier("?make@Rva006A1650Maker@@QAEPAUSelfPair006A1650@@PAU2@PAX@Z")() throw(...);
 class RequestTable006A6B40 : public _STL::hash_set<AudioRequest006A6B40 *, RequestHash006A6B40>
 {
 public:
-	iterator findHandle( UnsignedInt handle );
+	__forceinline iterator findHandle( UnsignedInt handle )
+	{
+		union { void (*symbol)(); iterator (RequestTable006A6B40::*member)( UnsignedInt ); } call;
+		call.symbol = &__identifier("?make@Rva006A1650Maker@@QAEPAUSelfPair006A1650@@PAU2@PAX@Z");
+		return (this->*call.member)( handle );
+	}
 };
 typedef _STL::list<AudioRequest006A6B40 *> RequestList006A6B40;
 

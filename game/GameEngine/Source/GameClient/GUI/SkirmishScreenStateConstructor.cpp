@@ -2,6 +2,7 @@
 // This source is intentionally kept separate from the existing destructor
 // translation while the owner interface is being identified.
 
+extern "C" void __identifier("??0AptMapPreview@@QAE@XZ")() throw(...);
 class Gen00529110Owner
 {
 public:
@@ -26,7 +27,12 @@ public:
 class Gen00529110Member28
 {
 public:
-    Gen00529110Member28();
+    __forceinline Gen00529110Member28()
+    {
+    	union { void (*symbol)(); void (Gen00529110Member28::*member)(); } call;
+    	call.symbol = &__identifier("??0AptMapPreview@@QAE@XZ");
+    	(this->*call.member)();
+    }
     ~Gen00529110Member28();
 
 private:

@@ -18,6 +18,7 @@
 #include "StringInline.h"
 #include <vector>
 
+extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(...);
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -26,7 +27,12 @@ struct Gen_t_00434fa0_p8cd
 	Int a[2];
 	Gen_t_00434fa0_p8cd();
 	Gen_t_00434fa0_p8cd(const Gen_t_00434fa0_p8cd &);
-	~Gen_t_00434fa0_p8cd();
+	__forceinline ~Gen_t_00434fa0_p8cd()
+	{
+		union { void (*symbol)(); void (Gen_t_00434fa0_p8cd::*member)(); } call;
+		call.symbol = &__identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ");
+		(this->*call.member)();
+	}
 	Gen_t_00434fa0_p8cd &operator=(const Gen_t_00434fa0_p8cd &);
 };
 

@@ -85,7 +85,11 @@ BFME_TAIL_PAIR_CALLEES( 0060BC50, 0061D140 )
 BFME_TAIL_PAIR_CALLEES( 0060BD30, 0061D150 )
 BFME_TAIL_PAIR_CALLEES( 0060BF50, 0061D140 )
 BFME_TAIL_PAIR_CALLEES( 0060C030, 0061D150 )
-BFME_TAIL_PAIR_CALLEES( 0075C940, 0077FD80 )
+extern "C" void __identifier("?bfmeGo1058E@BfmeE1058@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?tossEmitters@W3DTankTruckDraw@@IAEXXZ")() throw(...);
+BFME_TAIL_PAIR_BODIES( 0075C940, 0077FD80,
+	"?bfmeGo1058E@BfmeE1058@@QAEXXZ",
+	"?tossEmitters@W3DTankTruckDraw@@IAEXXZ" )
 // The ledger defines the first body under this name.
 extern "C" void __identifier("?bfmeShutYP@@YAXXZ")() throw(...);
 class Gen00783F60_00466610

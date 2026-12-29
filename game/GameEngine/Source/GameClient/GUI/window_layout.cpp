@@ -7,6 +7,19 @@
 // the literal into the two-arg set call.
 #include "../window_layout.h"
 
+// GameWindow::winHide takes a bool; hide() passes its int on unchanged.
+extern "C" void __identifier("?winHide@GameWindow@@QAEH_N@Z")() throw(...);
+class WindowLayoutHideTarget
+{
+public:
+	__forceinline int winHide(int hide)
+	{
+		union { void (*symbol)(); int (WindowLayoutHideTarget::*member)(int); } call;
+		call.symbol = &__identifier("?winHide@GameWindow@@QAEH_N@Z");
+		return (this->*call.member)(hide);
+	}
+};
+
 WindowLayout::WindowLayout( void )
 {
 	m_filenameString.set("EmptyLayout", 11);
@@ -27,7 +40,7 @@ void WindowLayout::hide( int hide )
 	for( window = m_windowList; window; window = window->winGetNextInLayout() )
 	{
 
-		window->winHide( hide );
+		((WindowLayoutHideTarget *)window)->winHide( hide );
 
 	}  // end for window
 

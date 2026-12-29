@@ -534,8 +534,13 @@ void Rva00642FB0Callback(void*,int,SBServer,void*);
 void Rva00646E10Callback(PEER,PEERBool,int,SBServer,const char*,int,int,int,int,void*);
 void disconnectedCallback(PEER peer, const char * reason, void * param);
 void roomMessageCallback(PEER peer, RoomType roomType, const char * nick, const char * message, MessageType messageType, void * param);
+extern "C" void __identifier("?bfmeQuitEAV@@YAXPAXHPAD@Z")() throw(...);
 void playerMessageCallback(PEER peer, const char * nick, const char * message, MessageType messageType, void * param);
-void gameStartedCallback(PEER peer, UnsignedInt IP, const char *message, void *param);
+static __forceinline void gameStartedCallback( PEER peer, UnsignedInt IP, const char *message, void *param )
+{
+	typedef void (__cdecl *Function)( PEER, UnsignedInt, const char *, void * );
+	reinterpret_cast<Function>( &__identifier("?bfmeQuitEAV@@YAXPAXHPAD@Z") )( peer, IP, message, param );
+}
 void playerJoinedCallback(PEER peer, RoomType roomType, const char * nick, void * param);
 void playerLeftCallback(PEER peer, RoomType roomType, const char * nick, const char * reason, void * param);
 void playerChangedNickCallback(PEER peer, RoomType roomType, const char * oldNick, const char * newNick, void * param);
@@ -595,17 +600,17 @@ void QRNatNegotiateCallback
 	int cookie,
 	void * param
 );
+extern "C" void __identifier("?Rva00642E20Empty@@YAXXZ")() throw(...);
 static __forceinline void KickedCallback( PEER peer, RoomType roomType, const char *nick, const char *reason, void *param )
 {
 	typedef void (__cdecl *Function)( PEER, RoomType, const char *, const char *, void * );
 	reinterpret_cast<Function>( &__identifier("?Rva00642E10Empty@@YAXXZ") )( peer, roomType, nick, reason, param );
 }
-void NewPlayerListCallback
-(
-	PEER peer,
-	RoomType roomType,
-	void * param
-);
+static __forceinline void NewPlayerListCallback( PEER peer, RoomType roomType, void *param )
+{
+	typedef void (__cdecl *Function)( PEER, RoomType, void * );
+	reinterpret_cast<Function>( &__identifier("?Rva00642E20Empty@@YAXXZ") )( peer, roomType, param );
+}
 void nickErrorCallbackWrapper( PEER peer, Int type, const char *nick, void *param );
 void connectCallbackWrapper( PEER peer, PEERBool success, void *param );
 void joinRoomCallback(PEER peer, PEERBool success, PEERJoinResult result, RoomType roomType, void *param);

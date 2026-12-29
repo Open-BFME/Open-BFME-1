@@ -4,12 +4,18 @@
 class AsciiString;
 class Glo012F1024Item;
 class BfmeSubYC;
+extern "C" void __identifier("??0?$StringBase@D@@AAE@ABV0@@Z")() throw(...);
 class BfmeElemYC;
 
 class BfmeRoomYC
 {
 public:
-	BfmeRoomYC(const BfmeRoomYC &other);
+	__forceinline BfmeRoomYC( const BfmeRoomYC &other )
+	{
+		union { void (*symbol)(); void (BfmeRoomYC::*member)(const BfmeRoomYC &); } call;
+		call.symbol = &__identifier("??0?$StringBase@D@@AAE@ABV0@@Z");
+		(this->*call.member)( other );
+	}
 	~BfmeRoomYC();
 
 	unsigned char m_bfmeBytesYC[0x20];
