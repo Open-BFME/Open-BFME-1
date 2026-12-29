@@ -4039,6 +4039,15 @@ class Rva004588D0DecalTemplate
 public:
 	void create(Rva0075BE60Position pos, unsigned selected, int color, RadiusDecal &decal, float scale);
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?createRadiusDecal@RadiusDecalTemplate@@QAEXMMMIHAAVRadiusDecal@@M@Z")() throw(...);
+typedef void (Rva004588D0DecalTemplate::*CreateBodyFn)(Rva0075BE60Position, unsigned selected, int, RadiusDecal &, float);
+static __forceinline CreateBodyFn createBody()
+{
+	union { void (*symbol)(); CreateBodyFn member; } body;
+	body.symbol = &__identifier("?createRadiusDecal@RadiusDecalTemplate@@QAEXMMMIHAAVRadiusDecal@@M@Z");
+	return body.member;
+}
 
 struct Rva0075BE60Drawable { char prefix[0xFC]; Object *object; };
 
@@ -4069,7 +4078,7 @@ void Rva0075BE60::rva0075BE60(unsigned selected, int color)
 			return;
 	}
 	float scale = m_holder ? m_holder->scale : 0.0f;
-	m_template.create(reinterpret_cast<Rva001C86B0Object *>(object)->bfmeGetPosition421AE(0), selected, color,
+	(m_template.*createBody())(reinterpret_cast<Rva001C86B0Object *>(object)->bfmeGetPosition421AE(0), selected, color,
 		*reinterpret_cast<RadiusDecal *>(m_decal), scale);
 }
 

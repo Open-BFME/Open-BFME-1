@@ -287,6 +287,15 @@ public:
 	AsciiString portableMapPathToRealMapPath(const AsciiString &path) const;
 	AsciiString realMapPathToPortableMapPath(const AsciiString &path) const;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?realMapPathToPortableMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z")() throw(...);
+typedef AsciiString (GameState::*RealMapPathToPortableMapPathBodyFn)(const AsciiString &) const;
+static __forceinline RealMapPathToPortableMapPathBodyFn realMapPathToPortableMapPathBody()
+{
+	union { void (*symbol)(); RealMapPathToPortableMapPathBodyFn member; } body;
+	body.symbol = &__identifier("?realMapPathToPortableMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z");
+	return body.member;
+}
 
 extern GameState *TheGameState;
 
@@ -329,7 +338,7 @@ AsciiString NetFileCommandMsg::getRealFilename()
 
 void NetFileCommandMsg::setRealFilename(AsciiString filename)
 {
-	m_portableFilename = TheGameState->realMapPathToPortableMapPath(filename);
+	m_portableFilename = (TheGameState->*realMapPathToPortableMapPathBody())(filename);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
@@ -368,5 +377,5 @@ AsciiString NetFileAnnounceCommandMsg::getRealFilename()
 
 void NetFileAnnounceCommandMsg::setRealFilename(AsciiString filename)
 {
-	m_portableFilename = TheGameState->realMapPathToPortableMapPath(filename);
+	m_portableFilename = (TheGameState->*realMapPathToPortableMapPathBody())(filename);
 }

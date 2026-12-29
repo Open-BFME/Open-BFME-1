@@ -32,6 +32,15 @@ public:
 	char m_padding[0x28];
 	Int m_visibleState;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("??_GGeometry@@QAEPAXI@Z")() throw(...);
+typedef void (Geometry::*ScalarDeletingDestructorBodyFn)(unsigned int);
+static __forceinline ScalarDeletingDestructorBodyFn scalarDeletingDestructorBody()
+{
+	union { void (*symbol)(); ScalarDeletingDestructorBodyFn member; } body;
+	body.symbol = &__identifier("??_GGeometry@@QAEPAXI@Z");
+	return body.member;
+}
 
 class Rva007B12F0Base
 {
@@ -98,7 +107,7 @@ Bool W3DVolumetricShadow::allocateShadowVolume(Int volumeIndex, Int meshIndex, I
 	{
 		if (!shadowVolume->Create(numVertices, numPolygons))
 		{
-			shadowVolume->scalarDeletingDestructor(1);
+			(shadowVolume->*scalarDeletingDestructorBody())(1);
 			return 0;
 		}
 	}

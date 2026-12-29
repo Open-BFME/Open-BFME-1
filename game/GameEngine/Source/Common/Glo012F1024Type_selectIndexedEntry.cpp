@@ -65,6 +65,15 @@ public:
 
 	unsigned char m_bfmePadYC[0x20];
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getCurrentMission@Rva003A7460Owner@@QBEPAURva003A7460Mission@@XZ")() throw(...);
+typedef BfmeSubYC * (BfmeElemYC::*BfmeSubYCBodyFn)();
+static __forceinline BfmeSubYCBodyFn bfmeSubYCBody()
+{
+	union { void (*symbol)(); BfmeSubYCBodyFn member; } body;
+	body.symbol = &__identifier("?getCurrentMission@Rva003A7460Owner@@QBEPAURva003A7460Mission@@XZ");
+	return body.member;
+}
 
 class BfmeVecYC
 {
@@ -132,7 +141,7 @@ BfmeRoomYC Glo012F1024Type::Rva003B3950Room(void)
 		&& (unsigned int)m_bfmeIndexYC < (unsigned int)m_bfmeVecYC.bfmeSizeYC())
 	{
 		BfmeElemYC *begin = m_bfmeVecYC.m_bfmeBeginYC;
-		BfmeSubYC *sub = begin[m_bfmeIndexYC].bfmeSubYC();
+		BfmeSubYC *sub = (begin[m_bfmeIndexYC].*bfmeSubYCBody())();
 		return sub->bfmeRoomYC();
 	}
 

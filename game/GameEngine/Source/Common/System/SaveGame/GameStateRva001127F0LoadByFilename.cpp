@@ -46,6 +46,15 @@ class BfmePopupSaveGameState
 public:
 	SaveCode loadGame( AvailableGameInfo gameInfo );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z")() throw(...);
+typedef SaveCode (BfmePopupSaveGameState::*LoadGameBodyFn)(AvailableGameInfo);
+static __forceinline LoadGameBodyFn loadGameBody()
+{
+	union { void (*symbol)(); LoadGameBodyFn member; } body;
+	body.symbol = &__identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z");
+	return body.member;
+}
 
 class GameState
 {
@@ -65,5 +74,5 @@ SaveCode GameState::rva001127F0( const AsciiString &filename )
 	if( getSaveGameInfoFromFile( filepath, &info.saveGameInfo ) == false )
 		return SC_NO_FILE_AVAILABLE;
 
-	return ( (BfmePopupSaveGameState *)this )->loadGame( info );
+	return (( (BfmePopupSaveGameState *)this )->*loadGameBody())( info );
 }

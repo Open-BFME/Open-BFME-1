@@ -110,6 +110,24 @@ public:
 private:
 	BfmeAptScreenBaseLayout<> m_primaryStorage;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+typedef void (_bfme_AptGameWindow::*Bfme_showAptScreenBodyFn)(const AsciiString &, Rva0051EDB0FunctorHolder);
+static __forceinline Bfme_showAptScreenBodyFn bfme_showAptScreenBody()
+{
+	union { void (*symbol)(); Bfme_showAptScreenBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
+typedef void (_bfme_AptGameWindow::*Bfme_showAptScreenWithArgBodyFn)(const AsciiString &, void *, Rva0051EE20FunctorHolder);
+static __forceinline Bfme_showAptScreenWithArgBodyFn bfme_showAptScreenWithArgBody()
+{
+	union { void (*symbol)(); Bfme_showAptScreenWithArgBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
+	return body.member;
+}
 
 // the +0x218 registry subobject: a tracked 0x40-byte secondary base; novtable
 // suppresses its own vftable store so only the derived's lands
@@ -124,6 +142,15 @@ public:
 private:
 	char m_unmodelled[ 0x3C ];
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?showPalantirScreen@Rva00465200GameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+typedef void (Rva00465200GameWindow::*ShowPalantirScreenBodyFn)(const AsciiString &, Rva0051EE90FunctorHolder);
+static __forceinline ShowPalantirScreenBodyFn showPalantirScreenBody()
+{
+	union { void (*symbol)(); ShowPalantirScreenBodyFn member; } body;
+	body.symbol = &__identifier("?showPalantirScreen@Rva00465200GameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
 
 class BfmeA1024
 {
@@ -317,182 +344,182 @@ BfmeAptScreenMainMenu::BfmeAptScreenMainMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_onInitialized;
 			AsciiString name( "AptMainMenu::OnInitialized" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_goodCampaign;
 			AsciiString name( "AptMainMenu::GoodCampaign" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_evilCampaign;
 			AsciiString name( "AptMainMenu::EvilCampaign" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_continueCampaign;
 			AsciiString name( "AptMainMenu::ContinueCampaign" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_loadCampaign;
 			AsciiString name( "AptMainMenu::LoadCampaign" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_skirmish;
 			AsciiString name( "AptMainMenu::Skirmish" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_options;
 			AsciiString name( "AptMainMenu::Options" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_credits;
 			AsciiString name( "AptMainMenu::Credits" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_creditsExit;
 			AsciiString name( "AptMainMenu::CreditsExit" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_exitGame;
 			AsciiString name( "AptMainMenu::ExitGame" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_tutorial;
 			AsciiString name( "AptMainMenu::Tutorial" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_loadGame;
 			AsciiString name( "AptMainMenu::LoadGame" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_loadReplay;
 			AsciiString name( "AptMainMenu::LoadReplay" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_levelSelect;
 			AsciiString name( "AptMainMenu::LevelSelect" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_lan;
 			AsciiString name( "AptMainMenu::LAN" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_onlineButtonPressed;
 			AsciiString name( "AptMainMenu::OnlineButtonPressed" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_multiplayerButtonPressed;
 			AsciiString name( "AptMainMenu::MultiplayerButtonPressed" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_acceptFireWallButton;
 			AsciiString name( "AptMainMenu::AcceptFireWallButton" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_cancelFireWallButton;
 			AsciiString name( "AptMainMenu::CancelFireWallButton" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_battleSchool;
 			AsciiString name( "AptMainMenu::BattleSchool" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_tutorialExit;
 			AsciiString name( "AptMainMenu::TutorialExit" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_stopGameMovie;
 			AsciiString name( "AptMainMenu::StopGameMovie" );
-			registry->_bfme_showAptScreen( name,
+			(registry->*bfme_showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::bfmeProvide;
 			AsciiString name( "MainMenuLevel" );
-			registry->_bfme_showAptScreenWithArg( name, (void *)0,
+			(registry->*bfme_showAptScreenWithArgBody())( name, (void *)0,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::bfmeProvide;
 			AsciiString name( "MainMenuContinueCampaign" );
-			registry->_bfme_showAptScreenWithArg( name, (void *)1,
+			(registry->*bfme_showAptScreenWithArgBody())( name, (void *)1,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::bfmeProvide;
 			AsciiString name( "BlinkBattleSchoolOff" );
-			registry->_bfme_showAptScreenWithArg( name, (void *)3,
+			(registry->*bfme_showAptScreenWithArgBody())( name, (void *)3,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 		{
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenMainMenu::_bfme_renderCredits;
 			AsciiString name( "AptMainMenu::RenderCredits" );
-			showPalantirScreen( name,
+			(this->*showPalantirScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 

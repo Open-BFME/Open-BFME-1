@@ -1179,6 +1179,24 @@ public:
 	void showAptScreenWithArg( const AsciiString &name, void *argument,
 		CampaignReviewArgHolder callback );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+typedef void (CampaignReviewRegistry::*CampaignReviewRegistry_showAptScreenFn)(const AsciiString &, CampaignReviewShowHolder);
+static __forceinline CampaignReviewRegistry_showAptScreenFn CampaignReviewRegistry_showAptScreen()
+{
+	union { void (*symbol)(); CampaignReviewRegistry_showAptScreenFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
+typedef void (CampaignReviewRegistry::*ShowAptScreenWithArgBodyFn)(const AsciiString &, void *, CampaignReviewArgHolder);
+static __forceinline ShowAptScreenWithArgBodyFn showAptScreenWithArgBody()
+{
+	union { void (*symbol)(); ShowAptScreenWithArgBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
+	return body.member;
+}
 
 extern "C" void __cdecl __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")( const AsciiString &name,
 	CampaignReviewRefHolder callback ) throw(...);
@@ -1236,7 +1254,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&AptCampaignReview::_bfme_continue;
 			AsciiString name( "AptCampaignReview::Continue" );
-			campaignRegistry->showAptScreen( name,
+			(campaignRegistry->*CampaignReviewRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1252,7 +1270,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&AptCampaignReview::_bfme_totalCampaignScore;
 			AsciiString name( "TotalCampaignScore" );
-			campaignRegistry->showAptScreenWithArg( name, (void *)0,
+			(campaignRegistry->*showAptScreenWithArgBody())( name, (void *)0,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1260,7 +1278,7 @@ AptCampaignReview::AptCampaignReview( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&AptCampaignReview::_bfme_playerSideType;
 			AsciiString name( "playerSideType" );
-			campaignRegistry->showAptScreenWithArg( name, (void *)1,
+			(campaignRegistry->*showAptScreenWithArgBody())( name, (void *)1,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1352,6 +1370,14 @@ class SpellStoreRegistry
 public:
 	void showAptScreen( const AsciiString &name, SpellStoreHolder callback );
 };
+// The defined body has another name; only its address is taken here.
+typedef void (SpellStoreRegistry::*SpellStoreRegistry_showAptScreenFn)(const AsciiString &, SpellStoreHolder);
+static __forceinline SpellStoreRegistry_showAptScreenFn SpellStoreRegistry_showAptScreen()
+{
+	union { void (*symbol)(); SpellStoreRegistry_showAptScreenFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
 
 class __declspec(novtable) __multiple_inheritance BfmeAptScreenSpellStore
 	: public _bfme_AptGameWindow, public BfmeAptFunctorMarker
@@ -1417,7 +1443,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onInitialized;
 			AsciiString name( "AptSpellStore::OnInitialized" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1425,7 +1451,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onClosed;
 			AsciiString name( "AptSpellStore::OnClosed" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1433,7 +1459,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onBttnClose;
 			AsciiString name( "AptSpellStore::OnBttnClose" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1441,7 +1467,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onBttnSpell;
 			AsciiString name( "AptSpellStore::OnBttnSpell" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1449,7 +1475,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onRollOverBttnSpell;
 			AsciiString name( "AptSpellStore::OnRollOverBttnSpell" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -1457,7 +1483,7 @@ BfmeAptScreenSpellStore::BfmeAptScreenSpellStore( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenSpellStore::_bfme_onRollOutBttnSpell;
 			AsciiString name( "AptSpellStore::OnRollOutBttnSpell" );
-			registry->showAptScreen( name,
+			(registry->*SpellStoreRegistry_showAptScreen())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 

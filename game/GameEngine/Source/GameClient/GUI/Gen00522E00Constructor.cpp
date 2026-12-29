@@ -124,6 +124,15 @@ private:
 	bool m_48;
 	bool m_49;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+typedef void (Gen00522E00::*ShowAptScreenBodyFn)(const AsciiString &, Rva00522E00FunctorHolder);
+static __forceinline ShowAptScreenBodyFn showAptScreenBody()
+{
+	union { void (*symbol)(); ShowAptScreenBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
 
 // ??0Gen00522E00@@QAE@XZ
 Gen00522E00::Gen00522E00() : m_34(0), m_38(4)
@@ -137,35 +146,35 @@ Gen00522E00::Gen00522E00() : m_34(0), m_38(4)
 
 		{
 			AsciiString name( "AptGuiFX::MessageBoxOk" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply0 ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply0 ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxCancel" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply1 ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply1 ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxYes" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply2 ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply2 ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxNo" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply3 ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::apply3 ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxShowing" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxShowing ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxShowing ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxShown" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxShown ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxShown ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxHiding" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxHiding ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxHiding ) );
 		}
 		{
 			AsciiString name( "AptGuiFX::MessageBoxHidden" );
-			showAptScreen( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxHidden ) );
+			(this->*showAptScreenBody())( name, Rva00522E00FunctorBinding( this, &Gen00522E00::messageBoxHidden ) );
 		}
 	}
 }

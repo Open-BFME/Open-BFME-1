@@ -34,6 +34,15 @@ protected:
 
 	char *m_bfmeNarrowAA;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?format@AsciiString@@QAAXV1@ZZ")() throw(...);
+typedef void (__cdecl StringBaseNarrowAA::*FormatBodyFn)(class AsciiStringAA, ...);
+static __forceinline FormatBodyFn formatBody()
+{
+	union { void (*symbol)(); FormatBodyFn member; } body;
+	body.symbol = &__identifier("?format@AsciiString@@QAAXV1@ZZ");
+	return body.member;
+}
 
 class AsciiStringAA : public StringBaseNarrowAA
 {
@@ -150,7 +159,7 @@ void BfmeOwnerAA::bfmeMakeNameAA(AsciiStringAA &out, int index)
 		node = (BfmeNodeAA *)((const Overridable *)node->m_bfmeNextAA)
 			->getFinalOverride();
 
-	out.format(AsciiStringAA("Dynamic_%s_of_id_%d_at_index_%d"),
+	(out.*formatBody())(AsciiStringAA("Dynamic_%s_of_id_%d_at_index_%d"),
 			node->m_bfmeNameAA.bfmeTextAA(), id, index);
 }
 

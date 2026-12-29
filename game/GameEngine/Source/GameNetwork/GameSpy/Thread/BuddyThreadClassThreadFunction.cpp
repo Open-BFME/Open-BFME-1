@@ -155,7 +155,25 @@ struct Rva007E9D70Cached
 };
 class Rva007E9D70 { public: Rva007E9D70Cached *get(); };
 class Rva007EB6F0Object { public: void invoke(Rva0063B080 *,int); };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?invoke@Rva007EB6F0Object@@QAEXXZ")() throw(...);
+typedef void (Rva007EB6F0Object::*Rva007EB6F0Object_invokeFn)(Rva0063B080 *, int);
+static __forceinline Rva007EB6F0Object_invokeFn Rva007EB6F0Object_invoke()
+{
+	union { void (*symbol)(); Rva007EB6F0Object_invokeFn member; } body;
+	body.symbol = &__identifier("?invoke@Rva007EB6F0Object@@QAEXXZ");
+	return body.member;
+}
 class Rva007EB700Object { public: void invoke(Rva0063B080 *); };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?invoke@Rva007EB700Object@@QAEXXZ")() throw(...);
+typedef void (Rva007EB700Object::*Rva007EB700Object_invokeFn)(Rva0063B080 *);
+static __forceinline Rva007EB700Object_invokeFn Rva007EB700Object_invoke()
+{
+	union { void (*symbol)(); Rva007EB700Object_invokeFn member; } body;
+	body.symbol = &__identifier("?invoke@Rva007EB700Object@@QAEXXZ");
+	return body.member;
+}
 class BfmeThingUVA { public: void bfmeGoUVA(const char *,const char *,const char *); };
 class Rva007EAD00 { public: void m(int); };
 class Gen_007ea640 { public: void m(); };
@@ -196,7 +214,7 @@ void BuddyThreadClass::Thread_Function()
     {
         createServiceHubImpl((void*)"bfme",(void*)"14744",(void*)"en_US",(void*)"1.0",0,0);
         g_Rva012F71BC = (Rva007E9D70*)Rva007EB260Get();
-        ((Rva007EB6F0Object*)g_Rva012F71BC->get())->invoke(callback.get(),0);
+        (((Rva007EB6F0Object*)g_Rva012F71BC->get())->*Rva007EB6F0Object_invoke())(callback.get(),0);
         ((BfmeThingUVA*)g_Rva012F71BC)->bfmeGoUVA("bfme.fesl.ea.com","","");
     }
     try
@@ -406,7 +424,7 @@ void BuddyThreadClass::Thread_Function()
     catch (...) {}
     if (g_Rva012F71BC)
     {
-        ((Rva007EB700Object*)g_Rva012F71BC->get())->invoke(callback.get());
+        (((Rva007EB700Object*)g_Rva012F71BC->get())->*Rva007EB700Object_invoke())(callback.get());
         ((Gen_007ea2f0*)g_Rva012F71BC)->m();
         Rva007EB650Shutdown(0);
         Rva007EB270Shutdown();

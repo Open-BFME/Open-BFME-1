@@ -269,6 +269,15 @@ public:
 		(this->*call.member)(  );
 	}
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?queueSend@Transport@@QAE_NPAUNetPacketAddress@@PBEH@Z")() throw(...);
+typedef void (NATProbeTransport::*QueueSendBodyFn)(const NATProbeAddress &, const unsigned char *, Int);
+static __forceinline QueueSendBodyFn queueSendBody()
+{
+	union { void (*symbol)(); QueueSendBodyFn member; } body;
+	body.symbol = &__identifier("?queueSend@Transport@@QAE_NPAUNetPacketAddress@@PBEH@Z");
+	return body.member;
+}
 
 // ?sendAProbe@NAT@@IAEXIGH@Z
 void NAT::sendAProbe(UnsignedInt ip, UnsignedShort port, Int fromNode)
@@ -276,7 +285,7 @@ void NAT::sendAProbe(UnsignedInt ip, UnsignedShort port, Int fromNode)
 	NATProbeString str;
 	__identifier( "?format@AsciiString@@QAAXV1@ZZ" )( &str, "PROBE%d", fromNode );
 
-	(*reinterpret_cast<NATProbeTransport **>(reinterpret_cast<unsigned char *>(this) + 4))->queueSend(
+	((*reinterpret_cast<NATProbeTransport **>(reinterpret_cast<unsigned char *>(this) + 4))->*queueSendBody())(
 		NATProbeAddress(ip, port), str.str(), str.getLength() + 1);
 	(*reinterpret_cast<NATProbeTransport **>(reinterpret_cast<unsigned char *>(this) + 4))->doSend();
 }

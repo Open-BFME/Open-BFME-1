@@ -65,6 +65,15 @@ class BfmePopupSaveGameState
 public:
 	SaveCode loadGame( AvailableGameInfo gameInfo );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z")() throw(...);
+typedef SaveCode (BfmePopupSaveGameState::*LoadGameBodyFn)(AvailableGameInfo);
+static __forceinline LoadGameBodyFn loadGameBody()
+{
+	union { void (*symbol)(); LoadGameBodyFn member; } body;
+	body.symbol = &__identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z");
+	return body.member;
+}
 
 class GameState;
 extern GameState *TheGameState;
@@ -311,7 +320,7 @@ BfmeAptScreenSaveLoad::~BfmeAptScreenSaveLoad()
 
 			if( m_selectedGame25C->saveGameInfo.saveFileType != 3 )
 			{
-				switch( ((BfmePopupSaveGameState *)TheGameState)->loadGame( *m_selectedGame25C ) )
+				switch( (((BfmePopupSaveGameState *)TheGameState)->*loadGameBody())( *m_selectedGame25C ) )
 				{
 				case SC_FILE_NOT_FOUND:
 					TheGameLogic->clearGameData( FALSE, TRUE );

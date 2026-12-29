@@ -213,6 +213,15 @@ class BfmePopupSaveGameState
 public:
 	SaveCode loadGame( AvailableGameInfo gameInfo );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z")() throw(...);
+typedef SaveCode (BfmePopupSaveGameState::*LoadGameBodyFn)(AvailableGameInfo);
+static __forceinline LoadGameBodyFn loadGameBody()
+{
+	union { void (*symbol)(); LoadGameBodyFn member; } body;
+	body.symbol = &__identifier("?loadGame@GameState@@QAE?AW4SaveCode@@UAvailableGameInfo@@@Z");
+	return body.member;
+}
 
 // The 0x012F1028 global's class; its name is the retail-defining spelling
 // ?Glo012F1028@@3PAVGlo012F1028Type@@A.
@@ -611,7 +620,7 @@ static void doLoadGame( void )
 	// loose these allocated user data pointers attached as listbox item data when the
 	// engine resets
 	//
-	if (((BfmePopupSaveGameState *)TheGameState)->loadGame( *selectedGameInfo ) != SC_OK)
+	if ((((BfmePopupSaveGameState *)TheGameState)->*loadGameBody())( *selectedGameInfo ) != SC_OK)
 	{
 		((U4Sink0060D3B0 *)TheGameLogic)->push( FALSE, TRUE );
 		((BfmeGameEngineReset *)TheGameEngine)->reset();

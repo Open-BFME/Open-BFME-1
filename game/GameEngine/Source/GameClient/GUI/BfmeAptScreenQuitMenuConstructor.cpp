@@ -111,6 +111,24 @@ public:
 	void showAptScreenWithArg( const AsciiString &name, void *argument,
 		Rva0056A280FunctorHolder callback );
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")() throw(...);
+typedef void (QuitMenuRegistry::*ShowAptScreenBodyFn)(const AsciiString &, QuitMenuHolder);
+static __forceinline ShowAptScreenBodyFn showAptScreenBody()
+{
+	union { void (*symbol)(); ShowAptScreenBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreen@_bfme_AptGameWindow@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")() throw(...);
+typedef void (QuitMenuRegistry::*ShowAptScreenWithArgBodyFn)(const AsciiString &, void *, Rva0056A280FunctorHolder);
+static __forceinline ShowAptScreenWithArgBodyFn showAptScreenWithArgBody()
+{
+	union { void (*symbol)(); ShowAptScreenWithArgBodyFn member; } body;
+	body.symbol = &__identifier("?_bfme_showAptScreenWithArg@_bfme_AptGameWindow@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z");
+	return body.member;
+}
 
 class _bfme_AptGameWindow
 {
@@ -258,7 +276,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_onInitialized;
 			AsciiString name( "AptQuitMenu::OnInitialized" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -266,7 +284,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_restartMission;
 			AsciiString name( "AptQuitMenu::RestartMission" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -274,7 +292,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_exitMission;
 			AsciiString name( "AptQuitMenu::ExitMission" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -282,7 +300,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_optionsScreen;
 			AsciiString name( "AptQuitMenu::OptionsScreen" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -290,7 +308,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_returnToGame;
 			AsciiString name( "AptQuitMenu::ReturnToGame" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -298,7 +316,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_saveMenu;
 			AsciiString name( "AptQuitMenu::SaveMenu" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -306,7 +324,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorMethod callback =
 				(FunctorMethod)&BfmeAptScreenQuitMenu::_bfme_loadMenu005694E0;
 			AsciiString name( "AptQuitMenu::LoadMenu" );
-			registry->showAptScreen( name,
+			(registry->*showAptScreenBody())( name,
 				FunctorBinding( callback, (FunctorTarget *)this ) );
 		}
 
@@ -317,7 +335,7 @@ BfmeAptScreenQuitMenu::BfmeAptScreenQuitMenu( void *context )
 			FunctorBinding binding( callback, (FunctorTarget *)this );
 			const char *hasFocus = *(const char *volatile *)&g_012B7E30;
 			AsciiString name( hasFocus );
-			registry->showAptScreenWithArg( name, (void *)0,
+			(registry->*showAptScreenWithArgBody())( name, (void *)0,
 				Rva0056A280FunctorHolder( binding ) );
 		}
 

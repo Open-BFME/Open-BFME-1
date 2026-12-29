@@ -165,6 +165,24 @@ public:
 	AsciiString getPathLabel2() const;
 	AsciiString getPathLabel3() const;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
+typedef AsciiString (Waypoint::*GetPathLabel2BodyFn)() const;
+static __forceinline GetPathLabel2BodyFn getPathLabel2Body()
+{
+	union { void (*symbol)(); GetPathLabel2BodyFn member; } body;
+	body.symbol = &__identifier("?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
+typedef AsciiString (Waypoint::*GetPathLabel3BodyFn)() const;
+static __forceinline GetPathLabel3BodyFn getPathLabel3Body()
+{
+	union { void (*symbol)(); GetPathLabel3BodyFn member; } body;
+	body.symbol = &__identifier("?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ");
+	return body.member;
+}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
@@ -336,9 +354,9 @@ Bool ScriptConditions::evaluateNamedReachedWaypointsEnd(Parameter *pUnitParm, Pa
 	AsciiString pathName = pWaypointPathParm->getString();
 	if (targetWay->getPathLabel1() == pathName)
 		return true;
-	if (targetWay->getPathLabel2() == pathName)
+	if ((targetWay->*getPathLabel2Body())() == pathName)
 		return true;
-	if (targetWay->getPathLabel3() == pathName)
+	if ((targetWay->*getPathLabel3Body())() == pathName)
 		return true;
 
 	return false;

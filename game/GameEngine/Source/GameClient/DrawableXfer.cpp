@@ -70,6 +70,15 @@ public:
 class AudioEventRTS {
 public: char bytes[0x70]; AudioEventRTS(const AsciiString&,int); void rva000b2ba0(Xfer*);
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?bfmeAccept@BfmeSubAccept_0002C41C@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
+typedef void (AudioEventRTS::*Rva000b2ba0BodyFn)(Xfer*);
+static __forceinline Rva000b2ba0BodyFn rva000b2ba0Body()
+{
+	union { void (*symbol)(); Rva000b2ba0BodyFn member; } body;
+	body.symbol = &__identifier("?bfmeAccept@BfmeSubAccept_0002C41C@@QAEXPAVBfmeSeedTarget@@@Z");
+	return body.member;
+}
 extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 class Rva0041D290Ambient { public: virtual ~Rva0041D290Ambient(); AudioEventRTS event; Rva0041D290Ambient():event(__identifier("?TheEmptyString@AsciiString@@2V1@A"),0){} };
 class Rva0041D290Audio {
@@ -145,6 +154,15 @@ class Rva0041D290FullDrawable {public:
  } void rva00417330(Rva0041D290Ref<Rva0041D290AudioInfo>);
  void rva0041ccd0(void*,bool,bool);
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?mangleCustomAudioName@Drawable@@QBEXVRva00417330Holder@@@Z")() throw(...);
+typedef void (Rva0041D290FullDrawable::*Rva00417330BodyFn)(Rva0041D290Ref<Rva0041D290AudioInfo>);
+static __forceinline Rva00417330BodyFn rva00417330Body()
+{
+	union { void (*symbol)(); Rva00417330BodyFn member; } body;
+	body.symbol = &__identifier("?mangleCustomAudioName@Drawable@@QBEXVRva00417330Holder@@@Z");
+	return body.member;
+}
 class Rva0041D290Condition {public:__forceinline void rva001cb270( Xfer*a1 )
 {
 	union { void (*symbol)(); void (Rva0041D290Condition::*member)( Xfer* ); } call;
@@ -346,7 +364,7 @@ void Drawable::xfer(Xfer *x)
    if(silence)full->rva0041abe0();
    else{AsciiString name;*x==name;Rva0041D290Ref<Rva0041D290AudioInfo> base=reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v46(name);Rva0041D290Ref<Rva0041D290AudioInfo> info;bool success=true;
     if(!base.p){info=new Rva0041D290AudioInfo(0);success=false;}else info=new Rva0041D290AudioInfo(*base.p,0);
-    full->rva00417330(info);info.p->rva000b5710(x);
+    (full->*rva00417330Body())(info);info.p->rva000b5710(x);
     if(success){reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v45(info.p);
      if(field<Rva0041D290Ambient*>(full,0x144)){unsigned handle=field<unsigned>(field<Rva0041D290Ambient*>(full,0x144),0x10);reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v13(handle);}
      if(field<Rva0041D290Ambient*>(full,0x148)){unsigned handle=field<unsigned>(field<Rva0041D290Ambient*>(full,0x148),0x10);reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v13(handle);}
@@ -355,9 +373,9 @@ void Drawable::xfer(Xfer *x)
    }
   }else if(!silence){AsciiString name=m_ac.p->rva000b56f0();*x==name;m_ac.p->rva000b5710(x);}
  }
- bool absent=m_e4==0;*x==absent;if(!absent){if(!m_e4)m_e4=new Rva0041D290Ambient;m_e4->event.rva000b2ba0(x);}
- absent=m_e8==0;*x==absent;if(!absent){if(!m_e8)m_e8=new Rva0041D290Ambient;m_e8->event.rva000b2ba0(x);}
- absent=m_ec==0;*x==absent;if(!absent){if(!m_ec)m_ec=new Rva0041D290Ambient;m_ec->event.rva000b2ba0(x);}
+ bool absent=m_e4==0;*x==absent;if(!absent){if(!m_e4)m_e4=new Rva0041D290Ambient;(m_e4->event.*rva000b2ba0Body())(x);}
+ absent=m_e8==0;*x==absent;if(!absent){if(!m_e8)m_e8=new Rva0041D290Ambient;(m_e8->event.*rva000b2ba0Body())(x);}
+ absent=m_ec==0;*x==absent;if(!absent){if(!m_ec)m_ec=new Rva0041D290Ambient;(m_ec->event.*rva000b2ba0Body())(x);}
  *x==m_290; *x==m_294; *x==m_2a8; *x==m_2ac;
 
  if(x->IsLoading()){unsigned count;*x==count;while(count--){unsigned value;Rva0010BE80((MidVirtualSlot90Receiver*)x,&value);void *v=((Rva0041D290Client *)TheTerrainLogic)->v20(value);m_298.push_back((Rva00418C50Elem*)v);}}

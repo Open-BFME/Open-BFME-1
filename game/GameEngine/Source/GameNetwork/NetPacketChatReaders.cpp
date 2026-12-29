@@ -65,6 +65,15 @@ public:
 	UnicodeString m_text;
 	Int m_playerMask;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z")() throw(...);
+typedef void (NetChatCommandMsg::*NetChatCommandMsg_setTextFn)(UnicodeString);
+static __forceinline NetChatCommandMsg_setTextFn NetChatCommandMsg_setText()
+{
+	union { void (*symbol)(); NetChatCommandMsg_setTextFn member; } body;
+	body.symbol = &__identifier("?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z");
+	return body.member;
+}
 
 class NetDisconnectChatCommandMsg : public NetCommandMsg
 {
@@ -76,6 +85,15 @@ public:
 	UnsignedInt m_base[6];
 	UnicodeString m_text;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z")() throw(...);
+typedef void (NetDisconnectChatCommandMsg::*NetDisconnectChatCommandMsg_setTextFn)(UnicodeString);
+static __forceinline NetDisconnectChatCommandMsg_setTextFn NetDisconnectChatCommandMsg_setText()
+{
+	union { void (*symbol)(); NetDisconnectChatCommandMsg_setTextFn member; } body;
+	body.symbol = &__identifier("?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z");
+	return body.member;
+}
 
 class NetPacket
 {
@@ -102,7 +120,7 @@ NetCommandMsg *NetPacket::readChatMessage(UnsignedByte *packetData, Int &readOff
 	UnicodeString messageText;
 	messageText.set(textBuffer);
 
-	msg->setText(messageText);
+	(msg->*NetChatCommandMsg_setText())(messageText);
 	msg->setPlayerMask(playerMask);
 	return msg;
 }
@@ -122,6 +140,6 @@ NetCommandMsg *NetPacket::readDisconnectChatMessage(UnsignedByte *packetData, In
 	UnicodeString messageText;
 	messageText.set(textBuffer);
 
-	msg->setText(messageText);
+	(msg->*NetDisconnectChatCommandMsg_setText())(messageText);
 	return msg;
 }

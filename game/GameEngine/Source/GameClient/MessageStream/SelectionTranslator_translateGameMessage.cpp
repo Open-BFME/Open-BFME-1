@@ -403,9 +403,18 @@ public:
     typedef Bool (*IterateFn)(Drawable *, void *);
     __forceinline Int iterate(IterateFn a0, void * a1) { union { void (*raw)(); Int (Rva005B8520UILasso::*call)(IterateFn, void *); } u; u.raw = __identifier("?rva00442fd0@InGameUI@@QAEHP6A_NPAVDrawable@@PAX@Z1@Z"); return (this->*u.call)(a0, a1); }
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?appendPointRva00442DE0@Rva00442DE0Owner@@QAEXURva00442DE0Point@@@Z")() throw(...);
+typedef void (Rva005B8520UILasso::*AppendPointBodyFn)(Rva005B8520Point);
+static __forceinline AppendPointBodyFn appendPointBody()
+{
+	union { void (*symbol)(); AppendPointBodyFn member; } body;
+	body.symbol = &__identifier("?appendPointRva00442DE0@Rva00442DE0Owner@@QAEXURva00442DE0Point@@@Z");
+	return body.member;
+}
 class BfmeOwnerVNY { public: void bfmeResetVNY(); };
 static __forceinline void resetLasso() { ((BfmeOwnerVNY *)TheInGameUI)->bfmeResetVNY(); }
-static __forceinline void appendLassoPoint(ICoord2D point) { ((Rva005B8520UILasso *)TheInGameUI)->appendPoint(point); }
+static __forceinline void appendLassoPoint(ICoord2D point) { (((Rva005B8520UILasso *)TheInGameUI)->*appendPointBody())(point); }
 namespace Rva005B8520Layout {
 class PickDrawableStruct : public ::PickDrawableStruct {
 public:
@@ -508,7 +517,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
                 {
                     if (bfmeUIByte(0x1318))
                     {
-                        ((Rva005B8520UILasso *)TheInGameUI)->appendPoint(pixel);
+                        (((Rva005B8520UILasso *)TheInGameUI)->*appendPointBody())(pixel);
                         ((Rva005B8520UI *)TheInGameUI)->slot64(FALSE);
                     }
                     else
@@ -722,7 +731,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
         if (TheKeyboard->isCtrl())
         {
             bfmeUIByte(0x1318)=TRUE;
-            ((Rva005B8520UILasso *)TheInGameUI)->appendPoint(msg->getArgument(0)->pixel);
+            (((Rva005B8520UILasso *)TheInGameUI)->*appendPointBody())(msg->getArgument(0)->pixel);
         }
         else
         {
@@ -741,7 +750,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
             {
                 ((Rva005B8520View *)TheTacticalView)->setMouseLock(FALSE);
                 ((Rva005B8520UI *)TheInGameUI)->setSelecting(FALSE);
-                ((Rva005B8520UILasso *)TheInGameUI)->appendPoint(msg->getArgument(0)->pixel);
+                (((Rva005B8520UILasso *)TheInGameUI)->*appendPointBody())(msg->getArgument(0)->pixel);
                 ((Rva005B8520UI *)TheInGameUI)->endAreaSelectHint(NULL);
             }
             else

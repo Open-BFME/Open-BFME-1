@@ -148,6 +148,24 @@ private:
 	unsigned char m_unreconstructed_20[0x40 - 0x20];
 	Waypoint *m_linkSource;		// +0x40, set by addWaypointLink
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
+typedef AsciiString (Waypoint::*GetPathLabel2BodyFn)() const;
+static __forceinline GetPathLabel2BodyFn getPathLabel2Body()
+{
+	union { void (*symbol)(); GetPathLabel2BodyFn member; } body;
+	body.symbol = &__identifier("?copyStringAt54@Rva001A6F90Host@@QAE?AV?$BFMERetailStringBase@D@@XZ");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ")() throw(...);
+typedef AsciiString (Waypoint::*GetPathLabel3BodyFn)() const;
+static __forceinline GetPathLabel3BodyFn getPathLabel3Body()
+{
+	union { void (*symbol)(); GetPathLabel3BodyFn member; } body;
+	body.symbol = &__identifier("?copyStringAt58@Rva001A6FC0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ");
+	return body.member;
+}
 
 class PolygonTrigger;
 
@@ -367,9 +385,9 @@ Waypoint *TerrainLogic::getClosestWaypointOnPath(const Coord3D *pos,
 		match = false;
 		if (label.compareNoCase(way->getPathLabel1()) == 0)
 			match = true;
-		if (label.compareNoCase(way->getPathLabel2()) == 0)
+		if (label.compareNoCase((way->*getPathLabel2Body())()) == 0)
 			match = true;
-		if (label.compareNoCase(way->getPathLabel3()) == 0)
+		if (label.compareNoCase((way->*getPathLabel3Body())()) == 0)
 			match = true;
 
 		if (match) {
@@ -397,8 +415,8 @@ Waypoint *TerrainLogic::getWaypointByPath(AsciiString label)
 
 	for (Waypoint *way = g_waypointListHead; way; way = way->getNext()) {
 		Bool match = compareWaypointPathLabel(way->getPathLabel1(), label) == 0 ||
-			label.compareNoCase(way->getPathLabel2()) == 0 ||
-			label.compareNoCase(way->getPathLabel3()) == 0;
+			label.compareNoCase((way->*getPathLabel2Body())()) == 0 ||
+			label.compareNoCase((way->*getPathLabel3Body())()) == 0;
 		if (match) {
 			while (way->getLinkSource())
 				way = way->getLinkSource();
@@ -420,9 +438,9 @@ Bool TerrainLogic::isPurposeOfPath(Waypoint *pWay, AsciiString label)
 	Bool match = false;
 	if (label.compare(pWay->getPathLabel1()) == 0)
 		match = true;
-	if (label.compare(pWay->getPathLabel2()) == 0)
+	if (label.compare((pWay->*getPathLabel2Body())()) == 0)
 		match = true;
-	if (label.compare(pWay->getPathLabel3()) == 0)
+	if (label.compare((pWay->*getPathLabel3Body())()) == 0)
 		match = true;
 
 	return match;

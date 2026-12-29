@@ -633,6 +633,15 @@ public:
 	void applyDisconnectVote( Int slot, UnsignedInt frame, Int fromSlot,
 			ConnectionManager *conMgr );				///< retail ILT 0x000215ad
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?applyDisconnectVote@DisconnectManager@@IAEXHIHPAVConnectionManager@@@Z")() throw(...);
+typedef void (BfmeDisconnectVoteSender::*ApplyDisconnectVoteBodyFn)(Int, UnsignedInt, Int, ConnectionManager *);
+static __forceinline ApplyDisconnectVoteBodyFn applyDisconnectVoteBody()
+{
+	union { void (*symbol)(); ApplyDisconnectVoteBodyFn member; } body;
+	body.symbol = &__identifier("?applyDisconnectVote@DisconnectManager@@IAEXHIHPAVConnectionManager@@@Z");
+	return body.member;
+}
 
 // BFME's vote count takes the connection manager as a second argument where the
 // reference declares a one-argument form, and BFME null-checks TheDisconnectMenu
@@ -685,7 +694,7 @@ void DisconnectManager::processDisconnectVote(NetCommandMsg *msg, ConnectionMana
 		return;
 	}
 
-	((BfmeDisconnectVoteSender *)this)->applyDisconnectVote(cmdMsg->getSlot(), cmdMsg->getVoteFrame(), cmdMsg->getPlayerID(), conMgr);
+	(((BfmeDisconnectVoteSender *)this)->*applyDisconnectVoteBody())(cmdMsg->getSlot(), cmdMsg->getVoteFrame(), cmdMsg->getPlayerID(), conMgr);
 }
 
 void DisconnectManager::processDisconnectFrame(NetCommandMsg *msg, ConnectionManager *conMgr) {
@@ -995,7 +1004,7 @@ void DisconnectManager::voteForPlayerDisconnect(Int slot, ConnectionManager *con
 		((BfmeDisconnectVoteSender *)this)->sendVoteCommand(slot, conMgr);
 
 		// we use the game logic frame cause we might not have sent out our own disconnect frame yet.
-		((BfmeDisconnectVoteSender *)this)->applyDisconnectVote(slot, TheGameLogic->getFrame(),
+		(((BfmeDisconnectVoteSender *)this)->*applyDisconnectVoteBody())(slot, TheGameLogic->getFrame(),
 			conMgr->getLocalPlayerID(), conMgr);
 	}
 }

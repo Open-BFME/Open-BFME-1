@@ -30,6 +30,15 @@ class Rva006ED3D0TextAccess
 public:
 	UnicodeString getText(int index) const;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getText@SubtitleManager@@QBE?AVAsciiString@@H@Z")() throw(...);
+typedef UnicodeString (Rva006ED3D0TextAccess::*GetTextBodyFn)(int) const;
+static __forceinline GetTextBodyFn getTextBody()
+{
+	union { void (*symbol)(); GetTextBodyFn member; } body;
+	body.symbol = &__identifier("?getText@SubtitleManager@@QBE?AVAsciiString@@H@Z");
+	return body.member;
+}
 
 class SubtitleManager : public Rva006ED3D0TextAccess
 {
@@ -79,7 +88,7 @@ void Rva006EE520::update(int frame)
 		if (self->m_manager->hasBeenDisplayed(i) || frame < startFrame)
 			continue;
 
-		self->m_sink->publish(self->m_manager->getText(i),
+		self->m_sink->publish((self->m_manager->*getTextBody())(i),
 			self->m_manager->getColor(i));
 		self->m_manager->setDisplayedStats(i);
 	}

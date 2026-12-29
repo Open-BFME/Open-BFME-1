@@ -2332,6 +2332,15 @@ class ScreenshotGlobalData
 public:
 	ScreenshotAsciiString getPath_UserData() const;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getPath00083DD0@ScreenshotGlobalData@@QBE?AVScreenshotAsciiString@@XZ")() throw(...);
+typedef ScreenshotAsciiString (ScreenshotGlobalData::*GetPath_UserDataBodyFn)() const;
+static __forceinline GetPath_UserDataBodyFn getPath_UserDataBody()
+{
+	union { void (*symbol)(); GetPath_UserDataBodyFn member; } body;
+	body.symbol = &__identifier("?getPath00083DD0@ScreenshotGlobalData@@QBE?AVScreenshotAsciiString@@XZ");
+	return body.member;
+}
 
 void W3DDisplay::saveScreenShot(char *image, UnsignedInt width, UnsignedInt height)
 {
@@ -2342,7 +2351,7 @@ void W3DDisplay::saveScreenShot(char *image, UnsignedInt width, UnsignedInt heig
 
 	do {
 		sprintf(leafname, "%s%.4d.bmp", "sshot", frame_number++);
-		strcpy(pathname, ((const ScreenshotGlobalData *)TheGlobalData)->getPath_UserData().str());
+		strcpy(pathname, (((const ScreenshotGlobalData *)TheGlobalData)->*getPath_UserDataBody())().str());
 		strcat(pathname, leafname);
 	} while (_access(pathname, 0) != -1);
 

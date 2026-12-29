@@ -556,6 +556,15 @@ public:
 private:
 	UnicodeString m_text;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z")() throw(...);
+typedef void (NetDisconnectChatCommandMsg::*NetDisconnectChatCommandMsg_setTextFn)(UnicodeString);
+static __forceinline NetDisconnectChatCommandMsg_setTextFn NetDisconnectChatCommandMsg_setText()
+{
+	union { void (*symbol)(); NetDisconnectChatCommandMsg_setTextFn member; } body;
+	body.symbol = &__identifier("?setText@NetDisconnectChatCommandMsg@@QAEXV?$StringBase@G@@@Z");
+	return body.member;
+}
 // These BFME-only request/reply messages carry narrow strings at +0x1C/+0x20.
 class BFMENetRequestGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
 {
@@ -641,6 +650,15 @@ private:
 	UnicodeString m_text;
 	int m_playerMask;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z")() throw(...);
+typedef void (NetChatCommandMsg::*NetChatCommandMsg_setTextFn)(UnicodeString);
+static __forceinline NetChatCommandMsg_setTextFn NetChatCommandMsg_setText()
+{
+	union { void (*symbol)(); NetChatCommandMsg_setTextFn member; } body;
+	body.symbol = &__identifier("?setText@NetChatCommandMsg@@QAEXV?$StringBase@G@@@Z");
+	return body.member;
+}
 
 class NetDisconnectFrameCommandMsg : public NetCommandMsg
 {
@@ -759,6 +777,15 @@ private:
 	unsigned short m_fileID;
 	unsigned char m_playerMask;
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setRealFilename@NetFileAnnounceCommandMsg@@QAEXV?$StringBase@D@@@Z")() throw(...);
+typedef void (NetFileAnnounceCommandMsg::*SetRealFilenameBodyFn)(AsciiString);
+static __forceinline SetRealFilenameBodyFn setRealFilenameBody()
+{
+	union { void (*symbol)(); SetRealFilenameBodyFn member; } body;
+	body.symbol = &__identifier("?setRealFilename@NetFileAnnounceCommandMsg@@QAEXV?$StringBase@D@@@Z");
+	return body.member;
+}
 class NetFileProgressCommandMsg : public NetCommandMsg
 {
 public:
@@ -2086,7 +2113,7 @@ unsigned short ConnectionManager::sendFileAnnounce(AsciiString path, unsigned ch
 	msg->setPlayerID(m_localSlot);
 	if ((unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType()) == true)
 		msg->setID(GenerateNextCommandID());
-	msg->setRealFilename(path);
+	(msg->*setRealFilenameBody())(path);
 	msg->setPlayerMask(playerMask);
 	unsigned short fileID = GenerateNextCommandID();
 	msg->setFileID(fileID);
@@ -2275,7 +2302,7 @@ void ConnectionManager::sendDisconnectChat(UnicodeString text)
 	msg->setPlayerID(m_localSlot);
 	if ((unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType()))
 		msg->setID(GenerateNextCommandID());
-	msg->setText(text);
+	(msg->*NetDisconnectChatCommandMsg_setText())(text);
 	sendLocalCommandDirect(msg, (unsigned char)~(unsigned char)(1 << m_localSlot));
 	processDisconnectChat(msg);
 	msg->detach();
@@ -2286,7 +2313,7 @@ void ConnectionManager::sendDisconnectChat(UnicodeString text)
 void BFMEConnectionManager::sendChat(UnicodeString text, int playerMask)
 {
 	NetChatCommandMsg *msg = new NetChatCommandMsg;
-	msg->setText(text);
+	(msg->*NetChatCommandMsg_setText())(text);
 	msg->setPlayerMask(playerMask);
 	msg->setPlayerID(m_localSlot);
 	if ((unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType()))
