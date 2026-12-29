@@ -13006,8 +13006,6 @@ name,address,notes
 ?BfmeAptScreenSpellStoreVftable@@3PAPBXA,0x0110C3EC,SpellStore primary vftable written by its constructor
 ?BfmeArmorTemplateSetUninitializedCopy@_STL@@YAPAVArmorTemplateSet@@PAV2@00ABU__false_type@1@@Z,0x0003047C,Open-BFME5 ILT for _STL::__uninitialized_copy on ArmorTemplateSet at 0x0013DA80
 ?BfmeArmorTemplateSetUninitializedFillN@_STL@@YAPAVArmorTemplateSet@@PAV2@IABV2@ABU__false_type@1@@Z,0x0004236B,Open-BFME5 ILT for _STL::__uninitialized_fill_n on ArmorTemplateSet at 0x0013DAD0
-?BfmeBitFlags117UninitializedCopy@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@00ABU__false_type@1@@Z,0x00018FED,Open-BFME5 ILT for _STL::__uninitialized_copy on BitFlags<117> at 0x0074AA10
-?BfmeBitFlags117UninitializedFillN@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@IABV2@ABU__false_type@1@@Z,0x0002E32F,Open-BFME5 ILT for _STL::__uninitialized_fill_n on BitFlags<117> at 0x00749450
 ?BfmeBoundaryZero3D@@3MB,0x00C75350,retail floating zero used by 3D boundary distance clamp
 ?BfmeCameraGlobal12BB214@@3MA,0x00EBB214,data RVA; float at VA 0x012BB214 read by W3DView 0x00741D30+0xB1 and independently loaded with x87 by 0x007D4AF3/0x007D95B3; semantic name unknown
 ?BfmeCameraGlobal12F9DBC@@3MA,0x00EF9DBC,data RVA; float at VA 0x012F9DBC read by W3DView 0x00741D30+0x170; x87 load/reset/add consumer at 0x00744083 proves float type; semantic name unknown

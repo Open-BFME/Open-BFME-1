@@ -1,26 +1,19 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 
-// Open-BFME5: STLport vector<BitFlags<117> > reallocating insert, retail
-// 0x0074DB50, 271 bytes. The body carried only a machine byte-dump row and the
-// name was one of four sharing the 5-byte incremental-link thunk at 0x0000AE93,
-// which jumps to 0x0075A330 -- the vector<W3DRopeDraw::SegInfo> body.
+// Open-BFME5: STLport vector reallocating insert for the 16-byte element that
+// WorldHeightMap::parseBlendTileData resizes, retail 0x0074DB50, 271 bytes. Its
+// only retail caller is that vector's _M_fill_insert at 0x0074E320, through the
+// ILT at 0x000192F4, so the element takes the name that row already carries. An
+// earlier reading named it BitFlags<117>, which is also four dwords.
 //
-// Both bulk phases name it outright: __uninitialized_copy at 0x0074AA10 through
-// the ILT at 0x00018FED and __uninitialized_fill_n at 0x00749450 through the ILT
-// at 0x0002E32F both carry the BitFlags<117> spelling in the ledger.
-//
-// 117 bits is four dwords, so the element is 16 bytes and trivially copied: the
-// size arithmetic shifts the byte distance by four and the single-element insert
-// opens into four dword moves. Retail hands the helpers' empty dispatch tag the
-// address of its own trailing bool argument rather than spending a frame slot
-// on it.
+// The element is 16 bytes and trivially copied: the size arithmetic shifts the
+// byte distance by four and the single-element insert opens into four dword
+// moves. Retail hands the helpers' empty dispatch tag the address of its own
+// trailing bool argument rather than spending a frame slot on it.
 
-template <int Count>
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/BitFlags.h
-class BitFlags
+struct Gen_t_0074e320_p16pod
 {
-private:
-	unsigned int m_bits[( Count + 31 ) / 32];
+	int a[4];
 };
 
 inline void *__cdecl operator new(unsigned int, void *where)
@@ -58,17 +51,11 @@ class allocator
 {
 };
 
-// Both reach the helpers the ledger names for this element through their link
-// thunks; naming them apart from the _STL spellings keeps those names on their
-// real bodies at 0x0074AA10 and 0x00749450. This instantiation takes its input
-// iterators non-const.
-BitFlags<117> *__cdecl BfmeBitFlags117UninitializedCopy(
-	BitFlags<117> *first, BitFlags<117> *last,
-	BitFlags<117> *result, const __false_type &);
-
-BitFlags<117> *__cdecl BfmeBitFlags117UninitializedFillN(
-	BitFlags<117> *result, unsigned int count,
-	const BitFlags<117> &value, const __false_type &);
+// Declared only: their bodies come from the units that instantiate them.
+template <class Input, class Output>
+Output __uninitialized_copy(Input first, Input last, Output result, const __false_type &);
+template <class Output, class Size, class Type>
+Output __uninitialized_fill_n(Output result, Size count, const Type &value, const __false_type &);
 
 template <class Type, class Allocator>
 class vector
@@ -105,7 +92,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 		newStart = 0;
 	}
 
-	Type *newFinish = BfmeBitFlags117UninitializedCopy(_M_start, position, newStart,
+	Type *newFinish = __uninitialized_copy(_M_start, position, newStart,
 		reinterpret_cast<const __false_type &>(atEnd));
 
 	if (fillLength == 1)
@@ -115,12 +102,12 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	}
 	else
 	{
-		newFinish = BfmeBitFlags117UninitializedFillN(newFinish, fillLength, value,
+		newFinish = __uninitialized_fill_n(newFinish, fillLength, value,
 			reinterpret_cast<const __false_type &>(atEnd));
 	}
 
 	if (!atEnd)
-		newFinish = BfmeBitFlags117UninitializedCopy(position, _M_finish, newFinish,
+		newFinish = __uninitialized_copy(position, _M_finish, newFinish,
 			reinterpret_cast<const __false_type &>(atEnd));
 
 	if (_M_start)
@@ -137,9 +124,5 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	_M_end_of_storage = newStart + length;
 }
 
-template class vector<BitFlags<117>, allocator<BitFlags<117> > >;
+template class vector<Gen_t_0074e320_p16pod, allocator<Gen_t_0074e320_p16pod> >;
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?BfmeBitFlags117UninitializedFillN@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@IABV2@ABU__false_type@1@@Z=??$__uninitialized_fill_n@PAV?$BitFlags@$0HF@@@IV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PAV1@IABV1@ABU__false_type@0@@Z")
-#pragma comment(linker, "/alternatename:?BfmeBitFlags117UninitializedCopy@_STL@@YAPAV?$BitFlags@$0HF@@@PAV2@00ABU__false_type@1@@Z=??$__uninitialized_copy@PAV?$BitFlags@$0HF@@@PAV1@@_STL@@YAPAV?$BitFlags@$0HF@@@PAV1@00ABU__false_type@0@@Z")
