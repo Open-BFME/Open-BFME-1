@@ -559,3 +559,536 @@ GridWSEnvironmentMapperClass::GridWSEnvironmentMapperClass(const GridWSEnvMapper
 	GridWSEnvMapperClass(src)
 {
 }
+
+inline unsigned int F2DW( float f ) { return *((unsigned int*)&f); }
+
+// Zero Hour's sixteen-float Matrix4x4::Init, which this tree's Matrix4 lacks.
+static __forceinline void Init_Elements(Matrix4x4 &m,
+	float m11,float m12,float m13,float m14, float m21,float m22,float m23,float m24,
+	float m31,float m32,float m33,float m34, float m41,float m42,float m43,float m44)
+{
+	m[0].Set(m11,m12,m13,m14);
+	m[1].Set(m21,m22,m23,m24);
+	m[2].Set(m31,m32,m33,m34);
+	m[3].Set(m41,m42,m43,m44);
+}
+
+// Texture matrix and stage state updates, Zero Hour text.
+
+void ScaleTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	tex_matrix.Make_Identity();
+	tex_matrix[0].X = Scale.U;
+	tex_matrix[1].Y = Scale.V;
+}
+
+void LinearOffsetTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int delta = WW3D::Get_Sync_Time() - LastUsedSyncTime;
+	float del = (float)delta;
+	float offset_u = CurrentUVOffset.X + UVOffsetDeltaPerMS.X * del;
+	float offset_v = CurrentUVOffset.Y + UVOffsetDeltaPerMS.Y * del;
+
+	// We need to clamp these texture coordinates to a reasonable range so the hardware doesn't
+	// choke on them. We do this in one of two ways:
+	// If ClampFix is not TRUE we use the fractional part of the offset, restricting it between
+	// 0 and 1 with wraparound. This works well for tiled textures.
+	// If ClampFix is TRUE we clamp the offsets between -Scale and +Scale with no wraparound.
+	// This works well for clamped textures.
+	if (!ClampFix) {
+		offset_u = offset_u - WWMath::Floor(offset_u);
+		offset_v = offset_v - WWMath::Floor(offset_v);	
+	} else {
+		offset_u = WWMath::Clamp(offset_u, -Scale.X, Scale.X);
+		offset_v = WWMath::Clamp(offset_v, -Scale.Y, Scale.Y);
+	}
+
+	// Set up the offset matrix
+	tex_matrix.Make_Identity();
+	
+	// According to the docs this should work since its 2D
+	// otherwise change to translate
+	tex_matrix[0].Z=offset_u;
+	tex_matrix[0].X=Scale.X;
+	tex_matrix[1].Z=offset_v;
+	tex_matrix[1].Y=Scale.Y;
+
+	// Update state
+	CurrentUVOffset.X = offset_u;
+	CurrentUVOffset.Y = offset_v;
+	LastUsedSyncTime = WW3D::Get_Sync_Time();
+}
+
+void GridTextureMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage), m);
+
+	// Disable Texgen
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_PASSTHRU | uv_array_index);	
+
+	// Tell rasterizer to expect 2D texture coordinates
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
+}
+
+void GridTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	update_temporal_state();
+
+	float u_offset, v_offset;
+	calculate_uv_offset(&u_offset, &v_offset);
+
+	// Set up the offset matrix
+	tex_matrix.Make_Identity();
+	
+	// According to the docs this should work since its 2D
+	// otherwise change to translate
+	tex_matrix[0].Z = u_offset;
+	tex_matrix[1].Z = v_offset;
+}
+
+void RotateTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta =  now - LastUsedSyncTime;
+	LastUsedSyncTime=now;
+
+	CurrentAngle+=RadiansPerMilliSec * delta;
+	CurrentAngle=fmodf(CurrentAngle,2*WWMATH_PI);
+	if (CurrentAngle<0.0f) CurrentAngle+=2*WWMATH_PI;	
+
+	// Set up the rotation matrix	
+	float c,s;
+	c=WWMath::Cos(CurrentAngle);
+	s=WWMath::Sin(CurrentAngle);
+	tex_matrix.Make_Identity();
+
+	// subtract center
+	// rotate
+	// add center
+	// then scale
+	tex_matrix[0].Set(Scale.X * c, -Scale.X * s, -Scale.X * (c * Center.U - s * Center.V - Center.U), 0.0f);
+	tex_matrix[1].Set(Scale.Y * s, Scale.Y * c, -Scale.Y * (s * Center.U + c * Center.V - Center.V), 0.0f);	
+}
+
+void SineLinearOffsetTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta =  now - LastUsedSyncTime;
+	LastUsedSyncTime=now;
+
+	const float ms_to_radians=2*WWMATH_PI/1000.0f;
+
+	CurrentAngle+=delta*ms_to_radians;
+
+	float offset_u=UAFP.X*sin(UAFP.Y*CurrentAngle+UAFP.Z*WWMATH_PI);
+	float offset_v=VAFP.X*sin(VAFP.Y*CurrentAngle+VAFP.Z*WWMATH_PI);
+
+	// Set up the offset matrix
+	tex_matrix.Make_Identity();
+	
+	// According to the docs this should work since its 2D
+	// otherwise change to translate
+	tex_matrix[0].Z = offset_u;
+	tex_matrix[0].X = Scale.X;
+	tex_matrix[1].Z = offset_v;
+	tex_matrix[1].Y = Scale.Y;
+}
+
+void StepLinearOffsetTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta =  now - LastUsedSyncTime;
+	LastUsedSyncTime=now;
+
+	Remainder+=delta;
+	int num_steps=(int) (StepsPerMilliSec*Remainder);	
+
+	if (num_steps!=0)
+	{
+		CurrentStep+=Step*num_steps;
+		Remainder-=num_steps/(float)StepsPerMilliSec;
+	}
+	
+	// We need to clamp these texture coordinates to a reasonable range so the hardware doesn't
+	// choke on them. We do this in one of two ways:
+	// If ClampFix is not TRUE we use the fractional part of the offset, restricting it between
+	// 0 and 1 with wraparound. This works well for tiled textures.
+	// If ClampFix is TRUE we clamp the offsets between -Scale and +Scale with no wraparound.
+	// This works well for clamped textures.
+	if (!ClampFix) {
+		CurrentStep.U -= WWMath::Floor(CurrentStep.U);
+	  	CurrentStep.V -= WWMath::Floor(CurrentStep.V);	
+	} else {
+		CurrentStep.U = WWMath::Clamp(CurrentStep.U, -Scale.X, Scale.X);
+		CurrentStep.V = WWMath::Clamp(CurrentStep.V, -Scale.Y, Scale.Y);
+	}
+
+	// Set up the offset matrix
+	tex_matrix.Make_Identity();
+	
+	// According to the docs this should work since its 2D
+	// otherwise change to translate
+	tex_matrix[0].Z = CurrentStep.U;
+	tex_matrix[0].X = Scale.X;
+	tex_matrix[1].Z = CurrentStep.V;
+	tex_matrix[1].Y = Scale.Y;
+}
+
+void ZigZagLinearOffsetTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta =  now - LastUsedSyncTime;
+	LastUsedSyncTime=now;
+	Remainder+=delta;
+
+	float offset_u=0.0f;
+	float offset_v=0.0f;
+
+	if (Period>0.0f)
+	{
+		// figure out the fractional number of periods
+		int num_periods=(int) (Remainder/Period);		
+		Remainder-=num_periods*Period;
+
+		float time=0.0f;		
+		if (Remainder>Half_Period) {
+			time=Period-Remainder;
+		} else {
+			time=Remainder;
+		}
+		offset_u=Speed.U * time;
+		offset_v=Speed.V * time;
+	}	
+
+	// Set up the offset matrix
+	tex_matrix.Make_Identity();
+	
+	// According to the docs this should work since its 2D
+	// otherwise change to translate
+	tex_matrix[0].Z = offset_u;
+	tex_matrix[0].X = Scale.X;
+	tex_matrix[1].Z = offset_v;
+	tex_matrix[1].Y = Scale.Y;
+}
+
+void ClassicEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera normals
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+	
+}
+
+void ClassicEnvironmentMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	// The canonical environment map
+	// scale the normal by (.5,.5) and add (.5,.5) to move it to (0,1) range
+	// and ignore the Z component
+	Init_Elements(tex_matrix, 0.5f, 0.0f, 0.0f, 0.5f,
+							0.0f, 0.5f, 0.0f, 0.5f,
+							0.0f, 0.0f, 1.0f, 0.0f,
+							0.0f, 0.0f, 0.0f, 1.0f);
+}
+
+void EnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera reflection vector
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+	
+}
+
+void EnvironmentMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	// The canonical environment map
+	// scale the normal by (.5,.5) and add (.5,.5) to move it to (0,1) range	
+	Init_Elements(tex_matrix, 0.5f, 0.0f, 0.0f, 0.5f,
+							0.0f, 0.5f, 0.0f, 0.5f,
+							0.0f, 0.0f, 1.0f, 0.0f,
+							0.0f, 0.0f, 0.0f, 1.0f );
+}
+
+void EdgeMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera reflection vector
+	if (UseReflect)
+		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
+	else
+		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+	
+}
+
+void EdgeMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now=WW3D::Get_Sync_Time();
+
+	float delta=(now-LastUsedSyncTime)*0.001f;
+	LastUsedSyncTime=now;
+
+	VOffset+=delta*VSpeed;
+	VOffset-=WWMath::Floor(VOffset);
+
+	// takes the Z component and
+	// uses it to index the texture
+	Init_Elements(tex_matrix, 0.0f, 0.0f, 0.5f, 0.5f,
+							0.0f, 0.0f, 0.0f, VOffset,
+							0.0f, 0.0f, 1.0f, 0.0f,
+							0.0f, 0.0f, 0.0f, 1.0f );	
+}
+
+void WSClassicEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera normals
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+	
+}
+
+void WSEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);	
+
+	// Get camera reflection
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+	
+}
+
+void GridClassicEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera normals
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+}
+
+void GridClassicEnvironmentMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	update_temporal_state();
+
+	float u_offset, v_offset;
+	calculate_uv_offset(&u_offset, &v_offset);
+
+	float del = 0.5f * OOGridWidth;	
+	// Set up the offset matrix		
+	Init_Elements(tex_matrix, del,	0.0f,	0.0f,	u_offset + del,
+							0.0f,	del,	0.0f,	v_offset + del,
+							0.0f,	0.0f,	1.0f,	0.0f,
+							0.0f, 0.0f, 0.0f, 1.0f );		
+}
+
+void GridEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera space reflection
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+}
+
+void GridEnvironmentMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	update_temporal_state();
+
+	float u_offset, v_offset;
+	calculate_uv_offset(&u_offset, &v_offset);
+
+	float del=0.5f * OOGridWidth;	
+	// Set up the offset matrix		
+	Init_Elements(tex_matrix, del,	0.0f,	0.0f,	u_offset + del,
+							0.0f,	del,	0.0f,	v_offset + del,
+							0.0f,	0.0f,	1.0f,	0.0f,
+							0.0f, 0.0f, 0.0f, 1.0f );		
+}
+
+void ScreenMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);	
+
+	// Get camera space position
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEPOSITION);
+
+	// Tell rasterizer what to expect
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_PROJECTED | D3DTTFF_COUNT3);
+}
+
+void ScreenMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int delta = WW3D::Get_Sync_Time() - LastUsedSyncTime;
+	float del = (float)delta;
+	float offset_u = CurrentUVOffset.X + UVOffsetDeltaPerMS.X * del;
+	float offset_v = CurrentUVOffset.Y + UVOffsetDeltaPerMS.Y * del;
+
+	// We need to clamp these texture coordinates to a reasonable range so the hardware doesn't
+	// choke on them. We do this in one of two ways:
+	// If ClampFix is not TRUE we use the fractional part of the offset, restricting it between
+	// 0 and 1 with wraparound. This works well for tiled textures.
+	// If ClampFix is TRUE we clamp the offsets between -Scale and +Scale with no wraparound.
+	// This works well for clamped textures.
+	if (!ClampFix) {
+		offset_u = offset_u - WWMath::Floor(offset_u);
+		offset_v = offset_v - WWMath::Floor(offset_v);	
+	} else {
+		offset_u = WWMath::Clamp(offset_u, -Scale.X, Scale.X);
+		offset_v = WWMath::Clamp(offset_v, -Scale.Y, Scale.Y);
+	}
+
+	// multiply by projection matrix	
+	// followed by scale and translation
+	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, tex_matrix);	
+	tex_matrix[0] *= Scale.X; // entire row since we're pre-multiplying
+	tex_matrix[1] *= Scale.Y;
+	Vector4 last(tex_matrix[3]); // this gets the w
+	last *= offset_u; // multiply by w because the projected flag will divide by w
+	tex_matrix[0] += last;
+	last = tex_matrix[3];
+	last *= offset_v;
+	tex_matrix[1] += last;
+
+	// Update state
+	CurrentUVOffset.X = offset_u;
+	CurrentUVOffset.Y = offset_v;
+	LastUsedSyncTime = WW3D::Get_Sync_Time();
+}
+
+void RandomTextureMapperClass::Calculate_Texture_Matrix(Matrix4x4 &tex_matrix)
+{
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta=now-LastUsedSyncTime;
+	LastUsedSyncTime=now;
+	Remainder+=delta;
+	
+	if (FPMS!=0.0f) {
+
+		int num_frames=(int) (Remainder*FPMS);
+
+		if (num_frames!=0) {
+			randomize();
+			Remainder-=num_frames/FPMS;
+		}		
+	}	
+
+	// Set up the random matrix - start with a rotation matrix of 'CurrentAngle' about the Z-axis.
+	// We apply the scale matrix to the right of the unscaled rotate/offset matrix, because we
+	// don't want the scaling to affect the offset. So we get:
+	// [  c -s  uoff ]     [ Sx  0   0 ]     [ cSx -sSy uoff ]
+	// [  s  c  voff ]  *  [ 0   Sy  0 ]  =  [ sSx  cSy voff ]
+	// [  0  0   1   ]     [ 0   0   1 ]     [  0    0    1  ]
+	float c = cosf(CurrentAngle);
+	float s = sinf(CurrentAngle);
+	tex_matrix.Make_Identity();
+	tex_matrix[0][0] = c * Scale.X;
+	tex_matrix[0][1] = -s * Scale.Y;
+	tex_matrix[1][0] = s * Scale.X;
+	tex_matrix[1][1] = c * Scale.Y;
+
+	// Offset matrix
+	float uoff = Center.U + Remainder * Speed.U;
+	float voff = Center.V + Remainder * Speed.V;
+	uoff = fmodf(uoff, 1.0f);
+	voff = fmodf(voff, 1.0f);
+	tex_matrix[0].Z = uoff;
+	tex_matrix[1].Z = voff;
+}
+
+void BumpEnvTextureMapperClass::Apply(int uv_array_index)
+{
+	LinearOffsetTextureMapperClass::Apply(uv_array_index);
+
+	unsigned int now = WW3D::Get_Sync_Time();
+	unsigned int delta =  now - LastUsedSyncTime;
+	LastUsedSyncTime=now;
+
+	CurrentAngle+=RadiansPerSecond * delta * 0.001f;
+	CurrentAngle=fmodf(CurrentAngle,2*WWMATH_PI);
+
+	// Compute the sine and cosine for the bump matrix
+	float c,s;
+	c=ScaleFactor * WWMath::Fast_Cos(CurrentAngle);
+	s=ScaleFactor * WWMath::Fast_Sin(CurrentAngle);
+
+	// Set the Bump Environment Matrix
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_BUMPENVMAT00, F2DW(c));
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_BUMPENVMAT01, F2DW(-s));
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_BUMPENVMAT10, F2DW(s));
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_BUMPENVMAT11, F2DW(c));
+}
+
+void GridWSClassicEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera normals
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+}
+
+void GridWSEnvironmentMapperClass::Apply(int uv_array_index)
+{
+	// Set up the texture matrix
+	Matrix4x4 m;
+	Calculate_Texture_Matrix(m);
+	DX8Wrapper::Set_Transform((D3DTRANSFORMSTATETYPE) (D3DTS_TEXTURE0+Stage),m);
+
+	// Get camera space reflection
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
+
+	// Tell rasterizer to expect 2D matrices
+	DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+}
