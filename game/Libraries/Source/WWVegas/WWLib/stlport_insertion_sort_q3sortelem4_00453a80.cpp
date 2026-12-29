@@ -55,7 +55,8 @@ __forceinline int *bfmeCopyBackward(int *first, int *last, int *result)
 	return (int *)((char *)result - bytes);
 }
 
-void bfmeUnguardedInsertAP(int *last, int value, BfmeCompAP comp);
+extern "C" void __cdecl __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")(int *last, int value, BfmeCompAP comp) throw(...);
+#define bfmeUnguardedInsertAP __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")
 
 __forceinline void bfmeLinearInsertAP(int *first, int *last, int value,
 	BfmeCompAP comp)

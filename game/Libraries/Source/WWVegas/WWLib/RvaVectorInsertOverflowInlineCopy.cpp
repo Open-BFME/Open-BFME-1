@@ -71,6 +71,8 @@ struct Gen_t_00533100_p12cd
 	char m_body[ 12 ];
 };
 
+extern "C" void __identifier("?bfmeDestroy@Gen_003639E0@@QAEXXZ")() throw(...);
+
 namespace _STL
 {
 struct __false_type
@@ -187,6 +189,15 @@ void vector<Type, Allocator>::_M_insert_overflow(
 
 // ?_M_insert_overflow@?$vector@URva000FB210Element@@V?$allocator@URva000FB210Element@@@_STL@@@_STL@@IAEXPAURva000FB210Element@@ABU3@ABU__false_type@2@I_N@Z
 template class vector<Rva000FB210Element, allocator<Rva000FB210Element> >;
+
+// This element's clear is the matched body at the same address.
+template <>
+__forceinline void vector<Rva00366890Element, allocator<Rva00366890Element> >::_M_clear()
+{
+	union { void (*symbol)(); void (vector<Rva00366890Element, allocator<Rva00366890Element> >::*member)(); } call;
+	call.symbol = &__identifier("?bfmeDestroy@Gen_003639E0@@QAEXXZ");
+	(this->*call.member)();
+}
 
 // ?_M_insert_overflow@?$vector@URva00366890Element@@V?$allocator@URva00366890Element@@@_STL@@@_STL@@IAEXPAURva00366890Element@@ABU3@ABU__false_type@2@I_N@Z
 template class vector<Rva00366890Element, allocator<Rva00366890Element> >;

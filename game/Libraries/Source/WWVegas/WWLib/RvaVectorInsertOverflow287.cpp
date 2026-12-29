@@ -19,6 +19,8 @@
 // trivially copied, since all three phases call _Construct rather than moving
 // bytes inline.  Each element is named for the address of its body.
 
+extern "C" void __identifier("?_M_clear@?$vector@UGen_t_007707b0_p24cd@@V?$allocator@UGen_t_007707b0_p24cd@@@_STL@@@_STL@@IAEXXZ")() throw(...);
+
 namespace _STL
 {
 template <class Type>
@@ -233,6 +235,15 @@ struct Rva00771B10Element
 {
 	char m_body[ 24 ];
 };
+
+// This element's clear is the matched body at the same address.
+template <>
+__forceinline void vector<Rva00771B10Element, allocator<Rva00771B10Element> >::_M_clear()
+{
+	union { void (*symbol)(); void (vector<Rva00771B10Element, allocator<Rva00771B10Element> >::*member)(); } call;
+	call.symbol = &__identifier("?_M_clear@?$vector@UGen_t_007707b0_p24cd@@V?$allocator@UGen_t_007707b0_p24cd@@@_STL@@@_STL@@IAEXXZ");
+	(this->*call.member)();
+}
 
 // retail 0x00771B10
 template class vector<Rva00771B10Element, allocator<Rva00771B10Element> >;

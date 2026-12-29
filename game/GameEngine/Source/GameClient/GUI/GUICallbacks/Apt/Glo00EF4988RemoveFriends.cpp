@@ -122,6 +122,12 @@ private:
 	unsigned char m_tail[0xc];
 };
 
+class Rva00513740Owner
+{
+public:
+	Int _bfme_getInternetPlayerStatus( const UnicodeString &name );
+};
+
 class __multiple_inheritance AptInGameChat
 	: public _bfme_AptGameWindow
 {
@@ -184,7 +190,7 @@ inline __declspec(noinline) Int AptInGameChat::rva00513BF0( GameWindow *list, vo
 	{
 		Player *localPlayer = rva002EE330ThePlayers()->m_local;
 		if ( localPlayer != 0 )
-			localStatus = _bfme_getInternetPlayerStatus( localPlayer->getPlayerDisplayName() );
+			localStatus = reinterpret_cast<Rva00513740Owner *>(this)->_bfme_getInternetPlayerStatus( localPlayer->getPlayerDisplayName() );
 	}
 	if ( entries != 0 )
 	{
@@ -200,7 +206,7 @@ inline __declspec(noinline) Int AptInGameChat::rva00513BF0( GameWindow *list, vo
 			if ( localStatus != 0 )
 			{
 				UnicodeString rowName = GadgetListBoxGetText( m_friendsList, selectedRows[ index ], Rva01106F04 );
-				Int rowStatus = _bfme_getInternetPlayerStatus( rowName );
+				Int rowStatus = reinterpret_cast<Rva00513740Owner *>(this)->_bfme_getInternetPlayerStatus( rowName );
 				if ( ( rowStatus == 2 ) ^ ( localStatus == 2 ) )
 					keep = false;
 			}

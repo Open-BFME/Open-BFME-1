@@ -621,6 +621,7 @@ struct BfmeDisconnectVoteTable
 // retail emits calls. Declaring them on a view -- declared, never defined --
 // keeps the calls, and the aliases name the same ILTs the real spellings carry.
 extern "C" void __identifier("?sendVoteCommand@DisconnectManager@@IAEXHPAVConnectionManager@@@Z")() throw(...);
+extern "C" void __identifier("?countVotesForPlayer@DisconnectManager@@IAEHHPAVConnectionManager@@@Z")() throw(...);
 class BfmeDisconnectVoteSender
 {
 public:
@@ -649,7 +650,12 @@ static __forceinline ApplyDisconnectVoteBodyFn applyDisconnectVoteBody()
 class BfmeVoteCounter
 {
 public:
-	Int countVotesForPlayer( Int slot, ConnectionManager *conMgr );	///< retail ILT 0x00003751
+	__forceinline Int countVotesForPlayer(Int arg0, ConnectionManager * arg1)
+	{
+		union { void (*symbol)(); Int (BfmeVoteCounter::*member)(Int, ConnectionManager *); } call;
+		call.symbol = &__identifier("?countVotesForPlayer@DisconnectManager@@IAEHHPAVConnectionManager@@@Z");
+		return (this->*call.member)(arg0, arg1);
+	}	///< retail ILT 0x00003751
 };
 
 // The slot and vote-frame accessors are reached through a view: retail calls

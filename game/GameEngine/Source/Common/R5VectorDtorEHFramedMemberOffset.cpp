@@ -31,9 +31,15 @@
 
 #include <vector>
 
+extern "C" void __identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 struct Mem00026AB2
 {
-	~Mem00026AB2();
+	__forceinline ~Mem00026AB2()
+	{
+		union { void (*symbol)(); void (Mem00026AB2::*member)(); } call;
+		call.symbol = &__identifier("??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 struct Mem00887940

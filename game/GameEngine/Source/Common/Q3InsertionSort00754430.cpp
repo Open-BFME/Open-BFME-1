@@ -22,7 +22,8 @@ struct Q3SortCompare
 	void *m_state;
 };
 
-extern void bfmeUnguardedInsertAR(int *last, int value, BfmeCompAR comp);
+extern "C" void __cdecl __identifier("?bfmeLinearInsert_00753460@@YAXPAPAXPAXUBfmeInsertCompareD@@@Z")(int *last, int value, BfmeCompAR comp) throw(...);
+#define bfmeUnguardedInsertAR __identifier("?bfmeLinearInsert_00753460@@YAXPAPAXPAXUBfmeInsertCompareD@@@Z")
 
 extern "C" __declspec(dllimport) void * __cdecl memmove(
 	void *destination, const void *source, unsigned int bytes);

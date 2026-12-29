@@ -181,6 +181,13 @@ inline Q3SortElem4 *Q3CopyBackward003CEC30(Q3SortElem4 *first,
 	bfmeSortZV( (int *)(first + 16), (int *)last, (int *)0,                    \
 		*(char (__cdecl **)(int, int))&comp );
 
+extern "C" void __cdecl __identifier("?s4uis00453180@@YAXPAHUS4Range00453180@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00453180 __identifier("?s4uis00453180@@YAXPAHUS4Range00453180@@@Z")
+extern "C" void __cdecl __identifier("?s4uis00453090@@YAXPAHUS4Range00453090@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00453090 __identifier("?s4uis00453090@@YAXPAHUS4Range00453090@@@Z")
+extern "C" void __cdecl __identifier("?s4uis007537C0@@YAXPAHUS4Range007537C0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen007537C0 __identifier("?s4uis007537C0@@YAXPAHUS4Range007537C0@@@Z")
+
 BFME_FINAL_INSERTION( Rva00453EF0, Gen004539D0, BFME_DECL_QUARTET( Gen00453090 ), BFME_CALL_QUARTET( Gen00453090 ) )
 BFME_FINAL_INSERTION( Rva00453F50, Gen00453A80, BFME_DECL_QUARTET( Gen00453180 ), BFME_CALL_QUARTET( Gen00453180 ) )
 BFME_FINAL_INSERTION( Rva00754740, Gen00754430, BFME_DECL_QUARTET( Gen007537C0 ), BFME_CALL_QUARTET( Gen007537C0 ) )

@@ -88,7 +88,8 @@ public:
 	int m_bfmeState;					// +0x00
 };
 
-void __cdecl bfmeUnguardedInsertAP(int *last, int value, BfmeCompAP comp);
+extern "C" void __cdecl __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")(int *last, int value, BfmeCompAP comp) throw(...);
+#define bfmeUnguardedInsertAP __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")
 								// retail thunk 0x000389B5 -> 0x004389B5
 
 // ?bfmeLinearInsertAP@@YAXPAH0HVBfmeCompAP@@@Z
@@ -140,7 +141,8 @@ public:
 	int m_bfmeState;					// +0x00
 };
 
-void __cdecl bfmeUnguardedInsertAR(int *last, int value, BfmeCompAR comp);
+extern "C" void __cdecl __identifier("?bfmeLinearInsert_00753460@@YAXPAPAXPAXUBfmeInsertCompareD@@@Z")(int *last, int value, BfmeCompAR comp) throw(...);
+#define bfmeUnguardedInsertAR __identifier("?bfmeLinearInsert_00753460@@YAXPAPAXPAXUBfmeInsertCompareD@@@Z")
 								// retail thunk 0x0003EDB0 -> 0x0043EDB0
 
 // ?bfmeLinearInsertAR@@YAXPAH0HVBfmeCompAR@@@Z

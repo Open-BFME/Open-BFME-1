@@ -33,6 +33,8 @@ struct Rva0081D280Element
 	char m_body[28];
 };
 
+extern "C" void __identifier("??1?$vector@US4Poly00197190@@V?$allocator@US4Poly00197190@@@_STL@@@_STL@@QAE@XZ")() throw(...);
+
 namespace _STL
 
 
@@ -154,6 +156,15 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	_M_finish = newFinish;
 	_M_start = newStart;
 	_M_end_of_storage = newStart + length;
+}
+
+// This element's clear is the matched body at the same address.
+template <>
+__forceinline void vector<Rva001999C0Element, allocator<Rva001999C0Element> >::_M_clear()
+{
+	union { void (*symbol)(); void (vector<Rva001999C0Element, allocator<Rva001999C0Element> >::*member)(); } call;
+	call.symbol = &__identifier("??1?$vector@US4Poly00197190@@V?$allocator@US4Poly00197190@@@_STL@@@_STL@@QAE@XZ");
+	(this->*call.member)();
 }
 
 template <>
