@@ -1697,10 +1697,16 @@ struct BfmeShroudSubObject
 	Bool m_obscured;					///< retail this+0x05
 };
 
+extern "C" void __identifier("?updateSubObjectsFromShroud@W3DModelDraw@@AAEXXZ")() throw(...);
 class BfmeW3DModelDrawShroud
 {
 public:
-	void updateSubObjectsFromShroud( void );		///< retail 0x00762500
+	__forceinline void updateSubObjectsFromShroud()
+	{
+		union { void (*symbol)(); void (BfmeW3DModelDrawShroud::*member)(); } call;
+		call.symbol = &__identifier("?updateSubObjectsFromShroud@W3DModelDraw@@AAEXXZ");
+		(this->*call.member)();
+	}		///< retail 0x00762500
 
 	unsigned char m_unreconstructed_000[ 0x2d ];
 	Bool m_fullyObscuredByShroud;				///< retail this+0x2D

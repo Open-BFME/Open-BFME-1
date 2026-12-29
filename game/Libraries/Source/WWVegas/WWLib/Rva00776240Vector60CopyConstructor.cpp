@@ -26,9 +26,10 @@ template <typename T, typename Alloc> struct _Vector_base
 	T *m_storage;
 };
 
-void __cdecl BfmeElementConstruct(
+extern "C" void __cdecl __identifier("?Open2Construct768B60@@YAXPAVOpen2Rec768B60@@ABV1@@Z")(
 	Rva00776240Vector60Element *destination,
-	const Rva00776240Vector60Element &value);
+	const Rva00776240Vector60Element &value) throw(...);
+#define BfmeElementConstruct __identifier("?Open2Construct768B60@@YAXPAVOpen2Rec768B60@@ABV1@@Z")
 }
 
 struct Rva00776240Vector60

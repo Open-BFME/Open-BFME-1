@@ -2473,10 +2473,16 @@ public:
 	virtual void xferVersion( BfmeXferVersionPair *versionData ) = 0;	///< vtable +0x28
 };
 
+extern "C" void __identifier("?xferTerrainState@TerrainLogic@@IAEXPAVXfer@@@Z")() throw(...);
 class BfmeTerrainStateXfer
 {
 public:
-	void xferTerrainState( Xfer *xfer );				///< retail ILT 0x00043ed7
+	__forceinline void xferTerrainState( Xfer *xfer )
+	{
+		union { void (*symbol)(); void (BfmeTerrainStateXfer::*member)( Xfer * ); } call;
+		call.symbol = &__identifier("?xferTerrainState@TerrainLogic@@IAEXPAVXfer@@@Z");
+		(this->*call.member)( xfer );
+	}				///< retail ILT 0x00043ed7
 };
 
 // ?xfer@TerrainLogic@@MAEXPAVXfer@@@Z

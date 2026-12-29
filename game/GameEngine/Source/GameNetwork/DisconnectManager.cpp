@@ -620,10 +620,16 @@ struct BfmeDisconnectVoteTable
 // Both callees are DEFINED earlier in this TU, so MSVC inlines them here where
 // retail emits calls. Declaring them on a view -- declared, never defined --
 // keeps the calls, and the aliases name the same ILTs the real spellings carry.
+extern "C" void __identifier("?sendVoteCommand@DisconnectManager@@IAEXHPAVConnectionManager@@@Z")() throw(...);
 class BfmeDisconnectVoteSender
 {
 public:
-	void sendVoteCommand( Int slot, ConnectionManager *conMgr );	///< retail ILT 0x0002ee79
+	__forceinline void sendVoteCommand( Int slot, ConnectionManager *conMgr )
+	{
+		union { void (*symbol)(); void (BfmeDisconnectVoteSender::*member)( Int, ConnectionManager * ); } call;
+		call.symbol = &__identifier("?sendVoteCommand@DisconnectManager@@IAEXHPAVConnectionManager@@@Z");
+		(this->*call.member)( slot, conMgr );
+	}	///< retail ILT 0x0002ee79
 	void applyDisconnectVote( Int slot, UnsignedInt frame, Int fromSlot,
 			ConnectionManager *conMgr );				///< retail ILT 0x000215ad
 };

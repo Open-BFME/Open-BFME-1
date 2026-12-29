@@ -775,6 +775,7 @@ public:
 	unsigned short getWrappedCommandID();
 };
 
+extern "C" void __identifier("?bfmeShutdownFY@BfmeOwnerFY@@QAEXXZ")() throw(...);
 class ConnectionManager
 {
 public:
@@ -782,7 +783,12 @@ public:
 	void sendLocalCommand(NetCommandMsg *msg, unsigned char relay);
 	void sendLocalCommandDirect(NetCommandMsg *msg, unsigned char relay);
 	int getNumPlayers();
-	void flushConnections();
+	__forceinline void flushConnections()
+	{
+		union { void (*symbol)(); void (ConnectionManager::*member)(); } call;
+		call.symbol = &__identifier("?bfmeShutdownFY@BfmeOwnerFY@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void processChat(NetChatCommandMsg *msg);
 	void sendDisconnectChat(UnicodeString text);
 	UnicodeString getPlayerName(int slot);

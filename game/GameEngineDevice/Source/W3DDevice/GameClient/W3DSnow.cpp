@@ -169,10 +169,16 @@ public:
 	int m_dwDiscard;
 };
 
+extern "C" void __identifier("?bfmeReleaseResources@BfmeA1137Release@@QAEXXZ")() throw(...);
 class Gen0045A970_00723FB0
 {
 public:
-	void releaseResources(void);
+	__forceinline void releaseResources()
+	{
+		union { void (*symbol)(); void (Gen0045A970_00723FB0::*member)(); } call;
+		call.symbol = &__identifier("?bfmeReleaseResources@BfmeA1137Release@@QAEXXZ");
+		(this->*call.member)();
+	}
 };
 
 // ??0W3DSnowManager@@ present-unmatched

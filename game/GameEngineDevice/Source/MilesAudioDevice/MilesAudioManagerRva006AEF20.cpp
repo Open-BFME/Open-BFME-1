@@ -61,12 +61,18 @@ struct Rva006B4D30Info
 	Int m_84;
 };
 
+extern "C" void __identifier("?bfmeGoAXB@BfmeThingAXB@@QAEXPAVBfmeSrcAXB@@@Z")() throw(...);
 class AudioEventRTS
 {
 public:
 	AudioEventRTS( const AsciiString &eventName, int objectID );
 	virtual ~AudioEventRTS();
-	void rva000B2B50( Xfer *xfer );
+	__forceinline void rva000B2B50( Xfer *xfer )
+	{
+		union { void (*symbol)(); void (AudioEventRTS::*member)( Xfer * ); } call;
+		call.symbol = &__identifier("?bfmeGoAXB@BfmeThingAXB@@QAEXPAVBfmeSrcAXB@@@Z");
+		(this->*call.member)( xfer );
+	}
 	void setPlayingHandle( UnsignedInt handle );
 	void generatePlayInfo( void );
 	void bfmeGenerateFilename( void );

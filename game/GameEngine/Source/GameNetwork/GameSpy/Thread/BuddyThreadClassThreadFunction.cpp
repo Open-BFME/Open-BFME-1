@@ -16,8 +16,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 typedef void *GPConnection;
+extern "C" void __identifier("?callbackWrapper@@YAXPAVGPConnection@@PAX1@Z")() throw(...);
 typedef void (*Rva00438CD0Callback)(GPConnection *,void *,void *);
-void callbackWrapper(GPConnection *,void *,void *);
+static __forceinline void callbackWrapper( GPConnection *a1, void *a2, void *a3 )
+{
+	typedef void (__cdecl *Function)( GPConnection *, void *, void * );
+	reinterpret_cast<Function>( &__identifier("?callbackWrapper@@YAXPAVGPConnection@@PAX1@Z") )( a1, a2, a3 );
+}
 extern "C" {
 int GSIStartAvailableCheckA(const char *);
 int GSIAvailableCheckThink();
@@ -158,7 +163,8 @@ class Gen_007ea2f0 { public: void m(); };
 struct Rva007E9B70Obj { virtual void slot0(); virtual void slot1(int); };
 Rva007E9B70Obj *Rva007E9B70Get();
 int Rva007EB260Get();
-int Rva007EB650Shutdown(int);
+extern "C" int __cdecl __identifier("?Rva007EB650Shutdown@@YAHXZ")(int) throw(...);
+#define Rva007EB650Shutdown __identifier("?Rva007EB650Shutdown@@YAHXZ")
 void Rva007EB270Shutdown();
 class ServiceHubImpl;
 ServiceHubImpl *createServiceHubImpl(void *,void *,void *,void *,void *,void *);

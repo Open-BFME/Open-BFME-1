@@ -13,7 +13,7 @@ int g_Rva0130A594Conn = 0;		// retail 0x0130A594, 'conn'
 int g_Rva0130A598Online = 0;		// retail 0x0130A598, 'onln'
 
 int  Rva007FE780Printf( const char *format, ... );    // 0x007FE780
-int  Rva007FDEE0( void );                             // 0x007FDEE0
+extern "C" int Rva007FDEE0(void);                             // 0x007FDEE0
 unsigned int Rva007EB520NetConnMAC( void *adapter );   // 0x007EB520
 void Rva007FD080( int priority );                     // 0x007FD080
 void Rva007FD270( void );                             // 0x007FD270
@@ -37,7 +37,7 @@ extern IdleHandlerSlot g_Rva0130A7B0Idle[ 16 ];
 // The tick the pump at 0x007F8C90 will next run at.
 unsigned int g_Rva0130A850Next = 0;		// retail 0x0130A850
 
-unsigned int Rva007FEA00Tick( void );                 // 0x007FEA00
+extern "C" unsigned int Rva007FEA00(void);                 // 0x007FEA00
 
 // The MAC 0x007F89F0 asks for and the text it caches beside it: 0x0130A830 is
 // the 0x10-byte buffer handed to the 'macx' selector, 0x0130A840 the fourteen
@@ -380,17 +380,17 @@ void Rva007F8C90( void )
 
 	if( Rva007EB410NetConnStatus( 'open', 0, 0 ) != 0 )
 	{
-		if( Rva007FEA00Tick() < g_Rva0130A850Next )
+		if( Rva007FEA00() < g_Rva0130A850Next )
 			return;
 
-		g_Rva0130A850Next = Rva007FEA00Tick() + 5;
+		g_Rva0130A850Next = Rva007FEA00() + 5;
 	}
 
 	for( i = 0; i < 0x10; i++ )
 	{
 		if( g_Rva0130A7B0Idle[ i ].m_function != 0 )
 			( (IdleHandlerProc)g_Rva0130A7B0Idle[ i ].m_function )(
-					g_Rva0130A7B0Idle[ i ].m_ref, Rva007FEA00Tick() );
+					g_Rva0130A7B0Idle[ i ].m_ref, Rva007FEA00() );
 	}
 }
 

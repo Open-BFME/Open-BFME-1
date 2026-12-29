@@ -125,6 +125,7 @@ public: void rva00132200(const Matrix3D*);
 #undef THING_TU_MEMBERS
 extern "C" void __identifier("?updateHiddenStatus@Drawable@@IAEXXZ")() throw(...);
 extern "C" void __identifier("?xfer@Rva001CB270BitFlags@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?rva0041abe0@Rva0041ABE0Owner@@QAEXXZ")() throw(...);
 class Rva0041D290FullDrawable {public:
  char pad_a8[0xa8];Rva0041D290Decal m_a8;char pad_ac[0xa4];Rva0041D290DrawModule **m_150;
  Rva0041D290DrawModule **getDrawModules()const{return m_150;}
@@ -136,7 +137,12 @@ class Rva0041D290FullDrawable {public:
  	call.symbol = &__identifier("?updateHiddenStatus@Drawable@@IAEXXZ");
  	(this->*call.member)();
  }
- void rva0041abe0(); void rva00417330(Rva0041D290Ref<Rva0041D290AudioInfo>);
+ __forceinline void rva0041abe0()
+ {
+ 	union { void (*symbol)(); void (Rva0041D290FullDrawable::*member)(); } call;
+ 	call.symbol = &__identifier("?rva0041abe0@Rva0041ABE0Owner@@QAEXXZ");
+ 	(this->*call.member)();
+ } void rva00417330(Rva0041D290Ref<Rva0041D290AudioInfo>);
  void rva0041ccd0(void*,bool,bool);
 };
 class Rva0041D290Condition {public:__forceinline void rva001cb270( Xfer*a1 )

@@ -3329,9 +3329,15 @@ void W3DVolumetricShadowManager::renderStencilShadows( void )
 }  // end renderStencilShadows
 
 extern void BoxSetTexture(unsigned, TextureBaseClass*&);
+extern "C" void __identifier("?Update@W3DVolumetricShadow@@IAEX_N@Z")() throw(...);
 class Rva007C2CD0Receiver { public: void invoke(); };
 
-class Gen0003D172 { public: void handle(int); };
+class Gen0003D172 { public: __forceinline void handle( int a1 )
+ {
+ 	union { void (*symbol)(); void (Gen0003D172::*member)( int ); } call;
+ 	call.symbol = &__identifier("?Update@W3DVolumetricShadow@@IAEX_N@Z");
+ 	(this->*call.member)( a1 );
+ } };
 
 struct Rva007BFB90TextureRef {
     TextureClass* texture;

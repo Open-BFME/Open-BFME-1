@@ -229,8 +229,14 @@ class Interface0076C080 { public:
     virtual void pause(bool);
 };
 
+extern "C" void __identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ")() throw(...);
 class Coord3D;
-class BFMERopeDrawableGetPositionShim { public: const Coord3D* get() const; };
+class BFMERopeDrawableGetPositionShim { public: __forceinline const Coord3D*get() const
+ {
+ 	union { void (*symbol)(); const Coord3D* (BFMERopeDrawableGetPositionShim::*member)() const; } call;
+ 	call.symbol = &__identifier("?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ");
+ 	return (this->*call.member)();
+ } };
 class BfmeThing923B { public: void bfmeGo923B(char); };
 class Gen_004181B0 { public: bool bfmeAllows(bool) const; };
 class BfmeHostESC { public: void bfmeSendESC(void*,int); };
@@ -245,8 +251,14 @@ inline __declspec(noinline) unsigned char Gen_00208330::bfmeAny() const
 	}
 	return 0;
 }
+extern "C" void __identifier("?select@Select0076B800@@QAE_NPAUState0076B800@@_NH@Z")() throw(...);
 struct BfmeRecord6BE90;
-class BfmeRecordHook6BE90 { public: void bfmeSelect6BE90(BfmeRecord6BE90*,int,int); };
+class BfmeRecordHook6BE90 { public: __forceinline void bfmeSelect6BE90( BfmeRecord6BE90*a1, int a2, int a3 )
+ {
+ 	union { void (*symbol)(); void (BfmeRecordHook6BE90::*member)( BfmeRecord6BE90*, int, int ); } call;
+ 	call.symbol = &__identifier("?select@Select0076B800@@QAE_NPAUState0076B800@@_NH@Z");
+ 	(this->*call.member)( a1, a2, a3 );
+ } };
 struct State0076C080;
 template<int N> class BitFlags;
 extern "C" void __identifier("?rva00765DC0@W3DModelDrawModuleData@@QBEPBUModelConditionInfo@@ABV?$BitFlags@$0HF@@@@Z")() throw(...);
@@ -283,9 +295,15 @@ extern unsigned int g_rva0075b2e0_value;
 float minf(float,float);
 float maxf(float,float);
 class Rva0076C080;
+extern "C" void __identifier("?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z")() throw(...);
 class Rva00766A70W3DScriptedModelDraw {
     friend class Rva0076C080;
-    void apply(void *model, int value, int from, int to, int flags);
+    __forceinline void apply( void *model, int value, int from, int to, int flags )
+    {
+    	union { void (*symbol)(); void (Rva00766A70W3DScriptedModelDraw::*member)( void *, int, int, int, int ); } call;
+    	call.symbol = &__identifier("?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z");
+    	(this->*call.member)( model, value, from, to, flags );
+    }
 };
 extern "C" void __identifier( "?method@Rva00762900@@QAEXXZ" )() throw( ... );
 #define b_00762900 __identifier( "?method@Rva00762900@@QAEXXZ" )

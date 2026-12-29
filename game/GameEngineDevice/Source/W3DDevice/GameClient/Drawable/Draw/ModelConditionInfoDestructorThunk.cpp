@@ -64,7 +64,8 @@ extern "C" void __identifier( "?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPA
 #define Gen0082E5F0 __identifier( "?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z" )
 // Existing address-derived binding: retail directly calls RVA 0x0082E540.
 // The vendored __new_alloc::allocate instead inlines global operator new.
-void *Rva0082E540NodeAllocate(unsigned int size);
+extern "C" void * __cdecl __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")(unsigned int size) throw(...);
+#define Rva0082E540NodeAllocate __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
 
 // RVA 0x00776330 allocates 44 bytes and self-links the first two pointers.
 struct Rva00776330Node
@@ -83,7 +84,12 @@ struct BfmeTreeAt9C
 		node->prev = node;
 		m_header = node;
 	}
-	void clear();
+	__forceinline void clear()
+	{
+		union { void (*symbol)(); void (BfmeTreeAt9C::*member)(); } call;
+		call.symbol = &__identifier("?clear@?$_List_base@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEXXZ");
+		(this->*call.member)();
+	}
 	void rva00774B60Clear()
 	{
 		union { void (*raw)(); void (BfmeTreeAt9C::*member)(); } fn;

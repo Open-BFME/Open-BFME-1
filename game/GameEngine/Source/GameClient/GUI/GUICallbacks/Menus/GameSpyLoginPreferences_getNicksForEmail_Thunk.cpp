@@ -44,11 +44,17 @@ class BfmeSlotRT : public AsciiStringList
 {
 };
 
+extern "C" void __identifier("??A?$map@VAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEAAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@1@ABVAsciiString@@@Z")() throw(...);
 class BfmeMapRT
 {
 public:
 	void *bfmeFindRT(void *key);
-	BfmeSlotRT *bfmeAtRT(void *key);
+	__forceinline BfmeSlotRT*bfmeAtRT( void *key )
+	{
+		union { void (*symbol)(); BfmeSlotRT* (BfmeMapRT::*member)( void * ); } call;
+		call.symbol = &__identifier("??A?$map@VAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEAAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@1@ABVAsciiString@@@Z");
+		return (this->*call.member)( key );
+	}
 	void *end(void) const { return m_bfmeEnd; }
 
 	void *m_bfmeEnd;

@@ -167,11 +167,17 @@ struct AptElement
 	unsigned char m_tail[3];
 };
 
+extern "C" void __identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z")() throw(...);
 class WindowManager : public SubsystemInterface
 {
 public:
 	virtual ~WindowManager();
-	bool hideAptWindowInternal(int);
+	__forceinline bool hideAptWindowInternal( int a1 )
+	{
+		union { void (*symbol)(); bool (WindowManager::*member)( int ); } call;
+		call.symbol = &__identifier("?bfmeClearESP@BfmeHostESP@@QAEDI@Z");
+		return (this->*call.member)( a1 );
+	}
 
 private:
 	MapD1E0 m_mapD1E0;

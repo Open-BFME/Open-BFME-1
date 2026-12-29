@@ -17,7 +17,8 @@ void *bfmeAllocNode(unsigned int bytes);			// retail 0x0082E540
 
 void __cdecl bfmeConstructA(void *destination, void *source);	// retail 0x0003FDA5
 void __cdecl bfmeConstructB(void *destination, void *source);	// retail 0x00030DAA
-void __cdecl bfmeConstructC(void *destination, void *source);	// retail 0x00007554
+extern "C" void __cdecl __identifier("??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z")(void *destination, void *source) throw(...);
+#define bfmeConstructC __identifier("??$_Construct@UModelConditionInfo@@U1@@_STL@@YAXPAUModelConditionInfo@@ABU1@@Z")	// retail 0x00007554
 void __cdecl bfmeConstructD(void *destination, void *source);	// retail 0x00030EF4
 void __cdecl bfmeConstructE(void *destination, void *source);	// retail 0x00040AE3
 

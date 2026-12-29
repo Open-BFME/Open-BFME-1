@@ -604,7 +604,8 @@ public:
 };
 
 // BFME keeps GadgetTextEntrySetText out of line (0x0047E5B0, ILT 0x0000C874).
-void GadgetTextEntrySetText( GameWindow *window, ScoreScreenRvaUnicodeString text );
+extern "C" void __cdecl __identifier("?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")( GameWindow *window, ScoreScreenRvaUnicodeString text ) throw(...);
+#define GadgetTextEntrySetText __identifier("?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")
 
 class ScoreScreenRvaGameSpyInfoView
 {

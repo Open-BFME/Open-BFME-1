@@ -143,7 +143,8 @@ public:
 	Int m_firewallBehavior;
 };
 
-extern void j_0003aae9();
+extern "C" void __cdecl __identifier("?TearDownGameSpy@@YAXXZ")() throw(...);
+#define j_0003aae9 __identifier("?TearDownGameSpy@@YAXXZ")
 
 // The BFME GameSpyInfo vtable inserts methods in the interface used by this
 // callback: setCurrentGroupRoom is slot 0x28 and

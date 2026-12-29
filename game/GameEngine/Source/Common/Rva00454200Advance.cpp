@@ -21,9 +21,15 @@ struct DataChunkInfo
 	unsigned short m_version;
 };
 
+extern "C" void __identifier("?refresh@Rva00454200Element@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
 struct Rva00454200Element
 {
-	void refresh();
+	__forceinline void refresh()
+	{
+		union { void (*symbol)(); void (Rva00454200Element::*member)(); } call;
+		call.symbol = &__identifier("?refresh@Rva00454200Element@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z");
+		(this->*call.member)();
+	}
 	bool refresh(DataChunkInput &file, DataChunkInfo *info);
 
 private:

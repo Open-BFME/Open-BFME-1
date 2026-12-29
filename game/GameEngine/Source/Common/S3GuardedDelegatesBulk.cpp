@@ -227,10 +227,16 @@ private:
 	char m_bfmeHead[0x28C];
 	Gen_0060D600Target *m_bfmeImpl;				// +0x28C
 };
+extern "C" void __identifier("?attachPlayersFromGameInfo@BFMEConnectionManager@@QAEXPAX@Z")() throw(...);
 class Gen_00681960Target
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x0001D1BA
+	__forceinline void bfmeForward( void *a0 )
+	{
+		union { void (*symbol)(); void (Gen_00681960Target::*member)( void * ); } call;
+		call.symbol = &__identifier("?attachPlayersFromGameInfo@BFMEConnectionManager@@QAEXPAX@Z");
+		(this->*call.member)( a0 );
+	}		// retail 0x0001D1BA
 };
 class Gen_00681960
 {

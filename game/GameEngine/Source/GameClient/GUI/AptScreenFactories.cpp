@@ -199,7 +199,8 @@ extern "C" void * __cdecl memset( void *destination, int value, unsigned int cou
 extern "C" __declspec(dllimport) int __cdecl sprintf(
 	char *destination, const char *format, ... );
 
-int untranslatedSlotPosition( int slot, int localSlot );
+extern "C" int __cdecl __identifier("?rva0066b3e0@@YAHHH@Z")( int slot, int localSlot ) throw(...);
+#define untranslatedSlotPosition __identifier("?rva0066b3e0@@YAHHH@Z")
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/GameWindow.h
 class GameWindow
@@ -1179,8 +1180,9 @@ public:
 		CampaignReviewArgHolder callback );
 };
 
-void campaignReviewSetAptScreenRef( const AsciiString &name,
-	CampaignReviewRefHolder callback );
+extern "C" void __cdecl __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")( const AsciiString &name,
+	CampaignReviewRefHolder callback ) throw(...);
+#define campaignReviewSetAptScreenRef __identifier("?_bfme_setAptScreenRef@@YAXABVAsciiString@@VRva0050F840FunctorHolder@@@Z")
 
 // CampaignReview.apt, retail 0x00105040, object 0x258 bytes.
 class __declspec(novtable) __multiple_inheritance AptCampaignReview

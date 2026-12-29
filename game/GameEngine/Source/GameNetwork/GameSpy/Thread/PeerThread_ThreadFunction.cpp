@@ -588,20 +588,18 @@ void QRAddErrorCallback
 	char * errorString,
 	void * param
 );
+extern "C" void __identifier("?Rva00642E10Empty@@YAXXZ")() throw(...);
 void QRNatNegotiateCallback
 (
 	PEER peer,
 	int cookie,
 	void * param
 );
-void KickedCallback
-(
-	PEER peer,
-	RoomType roomType,
-	const char * nick,
-	const char * reason,
-	void * param
-);
+static __forceinline void KickedCallback( PEER peer, RoomType roomType, const char *nick, const char *reason, void *param )
+{
+	typedef void (__cdecl *Function)( PEER, RoomType, const char *, const char *, void * );
+	reinterpret_cast<Function>( &__identifier("?Rva00642E10Empty@@YAXXZ") )( peer, roomType, nick, reason, param );
+}
 void NewPlayerListCallback
 (
 	PEER peer,
