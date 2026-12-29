@@ -28,12 +28,21 @@ private:
 	void *m_bfmeData;
 };
 
-class LargeGroupAudioUnusedKnownKeysBase
+class LargeGroupAudioUnusedKnownKeysBaseBodyView {};
+extern "C" void __identifier( "??1Overridable@@MAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) LargeGroupAudioUnusedKnownKeysBase
 {
 public:
 	LargeGroupAudioUnusedKnownKeysBase(
 			const LargeGroupAudioUnusedKnownKeysBase &other); // ILT 0x0001DE26
-	~LargeGroupAudioUnusedKnownKeysBase();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~LargeGroupAudioUnusedKnownKeysBase()
+	{
+		union { void ( *symbol )(); void ( LargeGroupAudioUnusedKnownKeysBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1Overridable@@MAE@XZ" );
+		( ( ( LargeGroupAudioUnusedKnownKeysBaseBodyView * )( void * )this )->*call.member )();
+	}
 
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GOverridable@@MAEPAXI@Z" )

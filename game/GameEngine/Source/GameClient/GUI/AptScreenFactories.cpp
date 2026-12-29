@@ -1537,11 +1537,20 @@ public:
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 
-class BfmeAptScreenBase
+class BfmeAptScreenBaseBodyView {};
+extern "C" void __identifier( "??1GameWindow@@MAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) BfmeAptScreenBase
 {
 public:
 	BfmeAptScreenBase( void *context );
-	~BfmeAptScreenBase();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeAptScreenBase()
+	{
+		union { void ( *symbol )(); void ( BfmeAptScreenBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1GameWindow@@MAE@XZ" );
+		( ( ( BfmeAptScreenBaseBodyView * )( void * )this )->*call.member )();
+	}
 	BFME_TABLE_BASE
 	virtual void slot0();
 

@@ -95,6 +95,9 @@ extern const KindOfBlock KINDOFMASK_NONE;
 class Rva00146BA0AudioItem;
 
 // 0x6D per-event slots, zeroed with one rep stosd; destroyed by the matched destructor.
+class ThingTemplateAudioSlotsBodyView {};
+extern "C" void __identifier( "?bfmeGoEZG@BfmeThingEZG@@QAEXXZ" )() throw( ... );
+
 class ThingTemplateAudioSlots
 {
 public:
@@ -103,7 +106,13 @@ public:
 		for (int i = 0; i < 0x6D; ++i)
 			m_items[i] = 0;
 	}
-	~ThingTemplateAudioSlots();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~ThingTemplateAudioSlots()
+	{
+		union { void ( *symbol )(); void ( ThingTemplateAudioSlotsBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeGoEZG@BfmeThingEZG@@QAEXXZ" );
+		( ( ( ThingTemplateAudioSlotsBodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	Rva00146BA0AudioItem *m_items[0x6D];

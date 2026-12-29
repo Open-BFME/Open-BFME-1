@@ -39,10 +39,19 @@ struct Raw10
 	unsigned int words[ 10 ];
 };
 
+class Rva00776240Vector2CBodyView {};
+extern "C" void __identifier( "??1?$vector@URva00770270Elem@@V?$allocator@URva00770270Elem@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
+
 struct Rva00776240Vector2C
 {
 	Rva00776240Vector2C( const Rva00776240Vector2C &other );
-	~Rva00776240Vector2C();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~Rva00776240Vector2C()
+	{
+		union { void ( *symbol )(); void ( Rva00776240Vector2CBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$vector@URva00770270Elem@@V?$allocator@URva00770270Elem@@@_STL@@@_STL@@QAE@XZ" );
+		( ( ( Rva00776240Vector2CBodyView * )( void * )this )->*call.member )();
+	}
 	char m_body[ 0x0C ];
 };
 
@@ -118,6 +127,9 @@ struct Rva00776240ByteAC
 	unsigned char m_value;
 };
 
+class Rva00776240FieldB0BodyView {};
+extern "C" void __identifier( "??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
+
 struct Rva00776240FieldB0
 {
 	Rva00776240FieldB0()
@@ -126,7 +138,13 @@ struct Rva00776240FieldB0
 		m_words[ 1 ] = 0;
 		m_words[ 2 ] = 0;
 	}
-	~Rva00776240FieldB0();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~Rva00776240FieldB0()
+	{
+		union { void ( *symbol )(); void ( Rva00776240FieldB0BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ" );
+		( ( ( Rva00776240FieldB0BodyView * )( void * )this )->*call.member )();
+	}
 
 	unsigned int m_words[ 3 ];
 };

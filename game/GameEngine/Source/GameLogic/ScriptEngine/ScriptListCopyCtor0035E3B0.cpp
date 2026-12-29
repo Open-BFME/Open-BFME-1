@@ -44,11 +44,20 @@ static Rva003525E0Pair &rva0035E3B0Link(const void *other)
 	return *(Rva003525E0Pair *)(other ? (const char *)other + 4 : 0);
 }
 
+class Rva0035E030BodyView {};
+extern "C" void __identifier( "??1Gen_0035B8A0@@QAE@XZ" )() throw( ... );
+
 class Rva0035E030
 {
 public:
 	Rva0035E030(const Rva0035E030 &other);
-	~Rva0035E030();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~Rva0035E030()
+	{
+		union { void ( *symbol )(); void ( Rva0035E030BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1Gen_0035B8A0@@QAE@XZ" );
+		( ( ( Rva0035E030BodyView * )( void * )this )->*call.member )();
+	}
 private:
 	unsigned char m_data[0x20];
 };

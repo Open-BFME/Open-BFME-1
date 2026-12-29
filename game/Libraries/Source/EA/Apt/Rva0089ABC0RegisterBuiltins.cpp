@@ -105,6 +105,9 @@ public:
 // The state of a value as its links: the prototype and what it inherits from.
 typedef Rva0089C860State AptValueLinks;
 
+class AptTaggedValueBodyView {};
+extern "C" void __identifier( "?m@Gen_00891800@@QAEXXZ" )() throw( ... );
+
 class __declspec(novtable) AptTaggedValue
 {
 public:
@@ -119,7 +122,13 @@ public:
 	virtual void release();
 	virtual void slot2();
 	virtual void slot3();
-	virtual ~AptTaggedValue();
+	// The matched body this destructor reaches, still filed under another name.
+	virtual __forceinline ~AptTaggedValue()
+	{
+		union { void ( *symbol )(); void ( AptTaggedValueBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?m@Gen_00891800@@QAEXXZ" );
+		( ( ( AptTaggedValueBodyView * )( void * )this )->*call.member )();
+	}
 	virtual bool isTagged();
 	virtual AptValueLinks *links();
 	__forceinline void mark() { m_flags = (m_flags & 0xffffc07f) | 0x40; }
@@ -259,8 +268,8 @@ extern "C" void __identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ")() throw(...
 class Rva8CD130IdleHook { public:
  __forceinline void run()
  {
- 	union { void (*symbol)(); void (Rva8CD130IdleHook::*member)(); } call;
- 	call.symbol = &__identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ");
+     union { void (*symbol)(); void (Rva8CD130IdleHook::*member)(); } call;
+     call.symbol = &__identifier("?rva008A30C0@Rva00899560Pool@@QAEXXZ");
  	(this->*call.member)();
  } };
 struct Rva00899560Pool;

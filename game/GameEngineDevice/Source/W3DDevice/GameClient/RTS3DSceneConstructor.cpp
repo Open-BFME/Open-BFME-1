@@ -88,6 +88,9 @@ struct BfmeSceneListNode
 
 extern const void *g_Va01120A4C[];
 
+class BfmeRefSceneListBodyView {};
+extern "C" void __identifier( "??1?$RefMultiListClass@VRenderObjClass@@@@UAE@XZ" )() throw( ... );
+
 class BfmeRefSceneList
 {
 public:
@@ -105,7 +108,13 @@ public:
 		m_head.m_nextList = 0;
 		m_vtable = (unsigned int)g_Va01120A4C;
 	}
-	~BfmeRefSceneList();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeRefSceneList()
+	{
+		union { void ( *symbol )(); void ( BfmeRefSceneListBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$RefMultiListClass@VRenderObjClass@@@@UAE@XZ" );
+		( ( ( BfmeRefSceneListBodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	unsigned int m_vtable;

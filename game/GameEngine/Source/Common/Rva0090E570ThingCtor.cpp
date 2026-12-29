@@ -5,11 +5,20 @@
 // Byte-twin of Rva0090E470ThingCtor.cpp (tools/twin_scan.py); only the vftable differs. The base body is the already matched BfmeThingSJ constructor at 0x0090E3D0.
 // This derived type's RTTI name is not recovered; its vftable is pinned by the
 // retail address written by the constructor.
-class GenBase009EB7D0
+class GenBase009EB7D0BodyView {};
+extern "C" void __identifier( "?bfmeResetUB@BfmeThingUB@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) GenBase009EB7D0
 {
 public:
 	GenBase009EB7D0();
-	virtual ~GenBase009EB7D0();
+	// The matched body this destructor reaches, still filed under another name.
+	virtual __forceinline ~GenBase009EB7D0()
+	{
+		union { void ( *symbol )(); void ( GenBase009EB7D0BodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeResetUB@BfmeThingUB@@QAEXXZ" );
+		( ( ( GenBase009EB7D0BodyView * )( void * )this )->*call.member )();
+	}
 	virtual void handle();
 
 	unsigned int m_flags;

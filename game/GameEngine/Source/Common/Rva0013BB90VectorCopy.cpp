@@ -18,6 +18,9 @@ struct Gen_t_0013a700_p12cd
 	char body[292];
 };
 
+class _Vector_baseBodyView {};
+extern "C" void __identifier( "?release@Rva0013B1A0@@QAEXXZ" )() throw( ... );
+
 namespace _STL
 {
 	template <typename T> class allocator
@@ -35,7 +38,13 @@ namespace _STL
 	template <typename T, typename Alloc> struct _Vector_base
 	{
 		_Vector_base(unsigned count, const Alloc &alloc);
-		~_Vector_base();
+		// The matched body this destructor reaches, still filed under another name.
+		__forceinline ~_Vector_base()
+		{
+			union { void ( *symbol )(); void ( _Vector_baseBodyView::*member )(); } call;
+			call.symbol = &__identifier( "?release@Rva0013B1A0@@QAEXXZ" );
+			( ( ( _Vector_baseBodyView * )( void * )this )->*call.member )();
+		}
 		T *m_start;
 		T *m_finish;
 		T *m_storage;

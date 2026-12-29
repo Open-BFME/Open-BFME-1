@@ -6,7 +6,10 @@
 BFME_DELETING_BODY( Rva005EBC90Deleting, "?bfmeGoCUB@@YIXPAUBfmeThingCUB@@@Z" )
 extern "C" void __identifier("?destroy@?$Rva005EBC90Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
-class T1A1_005DD290
+class T1A1_005DD290BodyView {};
+extern "C" void __identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )() throw( ... );
+
+class __declspec( novtable ) T1A1_005DD290
 {
 public:
 	T1A1_005DD290( void *first, void *second );
@@ -18,7 +21,13 @@ public:
 	virtual void module4() = 0;
 	virtual void module5() = 0;
 	virtual void module6() = 0;
-	virtual ~T1A1_005DD290();
+	// The matched body this destructor reaches, still filed under another name.
+	virtual __forceinline ~T1A1_005DD290()
+	{
+		union { void ( *symbol )(); void ( T1A1_005DD290BodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" );
+		( ( ( T1A1_005DD290BodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	unsigned int m_storage[ 4 ];

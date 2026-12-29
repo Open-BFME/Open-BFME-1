@@ -112,10 +112,13 @@ public:
 };
 #include "../../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?Get_Name@SphereRenderObjClass@@UBEPBDXZ")() throw(...);
-class Gen00529110Owner {
+// The matched destructor body; the implicit destructor below is one jump to it.
+// The int constructor only keeps this view from emitting the real default one.
+class __declspec( novtable ) BfmeAptScreenSecondary { public: explicit BfmeAptScreenSecondary( int ) {} public: virtual ~BfmeAptScreenSecondary(); };
+
+class Gen00529110Owner : public ::BfmeAptScreenSecondary {
 public:
-  Gen00529110Owner() {}
-  virtual ~Gen00529110Owner();
+  Gen00529110Owner() : ::BfmeAptScreenSecondary( 0 ) {}
   BFME_TABLE_BASE
   virtual void slot00() = 0;
 };

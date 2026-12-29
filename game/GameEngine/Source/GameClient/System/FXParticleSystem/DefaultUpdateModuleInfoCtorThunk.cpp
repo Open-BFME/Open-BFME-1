@@ -1,5 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
+// The matched destructor body; the implicit destructor below is one jump to it.
+// The int constructor only keeps this view from emitting the real default one.
+class __declspec( novtable ) Snapshot { public: explicit Snapshot( int ) {} public: virtual ~Snapshot(); };
+
 namespace FXParticleSystem {
 
 extern "C" void __identifier("?setRange@GameClientRandomVariable@@QAEXMMW4DistributionType@1@@Z")() throw(...);
@@ -30,10 +34,10 @@ public:
     float m_maximum;
 };
 
-class SnapshotInfo
+class SnapshotInfo : public ::Snapshot
 {
 public:
-    virtual ~SnapshotInfo();
+    SnapshotInfo() : ::Snapshot( 0 ) {}
     virtual const char *GetSnapshotName();
     virtual void LoadPostProcess();
     virtual void DoXfer(void *);

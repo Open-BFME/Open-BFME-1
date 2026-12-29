@@ -243,11 +243,20 @@ public:
 	virtual void tableSlot41() = 0;
 };
 
-class W3DScriptedModelDraw : public DrawModule, public W3DModelDrawInterface
+class W3DScriptedModelDrawBodyView {};
+extern "C" void __identifier( "??1W3DModelDraw@@MAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) W3DScriptedModelDraw : public DrawModule, public W3DModelDrawInterface
 {
 public:
 	W3DScriptedModelDraw( Thing *, const ModuleData * );
-	~W3DScriptedModelDraw() throw();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~W3DScriptedModelDraw() throw()
+	{
+		union { void ( *symbol )(); void ( W3DScriptedModelDrawBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1W3DModelDraw@@MAE@XZ" );
+		( ( ( W3DScriptedModelDrawBodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	Char m_unmodelled_10[ 0x27C - 0x10 ];

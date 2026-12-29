@@ -55,10 +55,14 @@ extern "C" void __identifier("?releaseBuffer@?$StringBase@G@@AAEXXZ")() throw(..
 // The layout and member initialization are corroborated by TerrainLogic::reset
 // and the matched derived TerrainLogic constructor at 0x006BE070.
 
-class TerrainLogicBaseFirst
+// The matched destructor body; the implicit destructor below is one jump to it.
+// The int constructor only keeps this view from emitting the real default one.
+class __declspec( novtable ) Snapshot { public: explicit Snapshot( int ) {} public: virtual ~Snapshot(); };
+
+class TerrainLogicBaseFirst : public ::Snapshot
 {
 public:
-	virtual ~TerrainLogicBaseFirst();
+	TerrainLogicBaseFirst() : ::Snapshot( 0 ) {}
 	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;
 	virtual void tableSlot02() = 0;

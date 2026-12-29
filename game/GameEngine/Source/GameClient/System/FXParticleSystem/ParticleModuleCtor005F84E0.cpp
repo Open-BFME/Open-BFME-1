@@ -34,7 +34,10 @@ extern "C" void __identifier("?Rva005F7ED0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva005E2580Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E2590@@WBI@AEXXZ")() throw(...);
 
-class T1A1_005DD290
+class T1A1_005DD290BodyView {};
+extern "C" void __identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )() throw( ... );
+
+class __declspec( novtable ) T1A1_005DD290
 {
 public:
 	T1A1_005DD290( void *first, void *second );
@@ -46,7 +49,13 @@ public:
 	virtual void module4() = 0;
 	virtual void module5() = 0;
 	virtual void module6() = 0;
-	virtual ~T1A1_005DD290();
+	// The matched body this destructor reaches, still filed under another name.
+	virtual __forceinline ~T1A1_005DD290()
+	{
+		union { void ( *symbol )(); void ( T1A1_005DD290BodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" );
+		( ( ( T1A1_005DD290BodyView * )( void * )this )->*call.member )();
+	}
 
 private:
 	unsigned int m_storage[ 4 ];

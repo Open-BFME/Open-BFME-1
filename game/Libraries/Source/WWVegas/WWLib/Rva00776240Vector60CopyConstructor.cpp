@@ -10,6 +10,9 @@ struct Rva00776240Vector60Element
 	Rva00776240Vector60Element(const Rva00776240Vector60Element &);
 };
 
+class _Vector_baseBodyView {};
+extern "C" void __identifier( "?clear@Rva0013B0B0@@QAEXXZ" )() throw( ... );
+
 namespace _STL
 {
 template <typename T> class allocator
@@ -20,7 +23,13 @@ template <typename T> class allocator
 template <typename T, typename Alloc> struct _Vector_base
 {
 	_Vector_base(unsigned count, const Alloc &alloc);
-	~_Vector_base();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~_Vector_base()
+	{
+		union { void ( *symbol )(); void ( _Vector_baseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?clear@Rva0013B0B0@@QAEXXZ" );
+		( ( ( _Vector_baseBodyView * )( void * )this )->*call.member )();
+	}
 	T *m_start;
 	T *m_finish;
 	T *m_storage;

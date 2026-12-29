@@ -288,11 +288,20 @@ public:
 
 extern GlobalData *TheWritableGlobalData;
 
+class BfmeThingTTDBodyView {};
+extern "C" void __identifier( "??1?$HashTemplateClass@IPAVMeshClass@@@@QAE@XZ" )() throw( ... );
+
 class BfmeThingTTD
 {
 public:
 	BfmeThingTTD();
-	~BfmeThingTTD();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeThingTTD()
+	{
+		union { void ( *symbol )(); void ( BfmeThingTTDBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$HashTemplateClass@IPAVMeshClass@@@@QAE@XZ" );
+		( ( ( BfmeThingTTDBodyView * )( void * )this )->*call.member )();
+	}
 	void initialize( const unsigned short *text, const unsigned short *path );
 
 private:

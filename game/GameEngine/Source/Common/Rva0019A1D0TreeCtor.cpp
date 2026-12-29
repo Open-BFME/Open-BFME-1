@@ -1,5 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 
+class _Rb_treeBodyView {};
+extern "C" void __identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@@2@@_STL@@QAE@XZ" )() throw( ... );
+
 namespace _STL
 {
 
@@ -43,7 +46,13 @@ public:
 		_M_header->_M_left = _M_header;
 		_M_header->_M_right = _M_header;
 	}
-	~_Rb_tree();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~_Rb_tree()
+	{
+		union { void ( *symbol )(); void ( _Rb_treeBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00197bc0_p8cd@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( _Rb_treeBodyView * )( void * )this )->*call.member )();
+	}
 
 	_Rb_tree_node_base *_M_header;
 	unsigned int _M_node_count;

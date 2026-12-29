@@ -272,20 +272,38 @@ public:
 extern MessageStream *TheMessageStream;
 
 // Camera path member at +0x280 (CameraPath_ctor.cpp).
+class Rva00740AE0BodyView {};
+extern "C" void __identifier( "??1Rva00740BC0@@QAE@XZ" )() throw( ... );
+
 class Rva00740AE0
 {
 public:
 	Rva00740AE0();
-	~Rva00740AE0();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~Rva00740AE0()
+	{
+		union { void ( *symbol )(); void ( Rva00740AE0BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1Rva00740BC0@@QAE@XZ" );
+		( ( ( Rva00740AE0BodyView * )( void * )this )->*call.member )();
+	}
 private:
 	void *m_body[(0x22f4 - 0x280) / 4];
 };
+
+class BfmeThingICBodyView {};
+extern "C" void __identifier( "??1GiantBirdNested@@UAE@XZ" )() throw( ... );
 
 class BfmeThingIC
 {
 public:
 	BfmeThingIC();
-	~BfmeThingIC();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeThingIC()
+	{
+		union { void ( *symbol )(); void ( BfmeThingICBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1GiantBirdNested@@UAE@XZ" );
+		( ( ( BfmeThingICBodyView * )( void * )this )->*call.member )();
+	}
 private:
 	char m_body[0x60];
 };

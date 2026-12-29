@@ -70,10 +70,19 @@ public:
     virtual ~Rva000CBA50();
     int m_04,m_08,m_0c;
 };
-class Rva000C8480Owner {
+class Rva000C8480OwnerBodyView {};
+extern "C" void __identifier( "?m@Gen_000c85c0@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) Rva000C8480Owner {
 public:
     Rva000C8480Owner();
-    virtual ~Rva000C8480Owner();
+    // The matched body this destructor reaches, still filed under another name.
+    virtual __forceinline ~Rva000C8480Owner()
+    {
+        union { void ( *symbol )(); void ( Rva000C8480OwnerBodyView::*member )(); } call;
+        call.symbol = &__identifier( "?m@Gen_000c85c0@@QAEXXZ" );
+        ( ( ( Rva000C8480OwnerBodyView * )( void * )this )->*call.member )();
+    }
     int m_a[32],m_aCount,m_b[32],m_bCount;
 };
 #include "../../../Include/Common/NameKeyType.h"

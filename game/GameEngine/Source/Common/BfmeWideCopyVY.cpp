@@ -25,10 +25,19 @@ private:
 
 // An empty base with a destructor: it adds no bytes but gives the body the
 // unwind frame and state 0 retail carries.
+class BfmeGuardVYBodyView {};
+extern "C" void __identifier( "?m@Gen_003bc950@@QAEXXZ" )() throw( ... );
+
 class BfmeGuardVY
 {
 public:
-	~BfmeGuardVY(void);
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeGuardVY()
+	{
+		union { void ( *symbol )(); void ( BfmeGuardVYBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?m@Gen_003bc950@@QAEXXZ" );
+		( ( ( BfmeGuardVYBodyView * )( void * )this )->*call.member )();
+	}
 };
 
 class Gen_0049A070;

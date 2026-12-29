@@ -44,11 +44,20 @@ private:
     char m_unreconstructed[0x4c];
 };
 
+class OwnedPointerBodyView {};
+extern "C" void __identifier( "?m@Gen_0049d520@@QAEXXZ" )() throw( ... );
+
 template <class T> class OwnedPointer
 {
 public:
     OwnedPointer(void) : m_pointer(0) {}
-    ~OwnedPointer(void);
+    // The matched body this destructor reaches, still filed under another name.
+    __forceinline ~OwnedPointer()
+    {
+        union { void ( *symbol )(); void ( OwnedPointerBodyView::*member )(); } call;
+        call.symbol = &__identifier( "?m@Gen_0049d520@@QAEXXZ" );
+        ( ( ( OwnedPointerBodyView * )( void * )this )->*call.member )();
+    }
     OwnedPointer &operator=(T *pointer) { m_pointer = pointer; return *this; }
     T *operator->(void) const { return m_pointer; }
 private:

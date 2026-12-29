@@ -45,6 +45,9 @@ typedef _STL::map<int, BfmeSplitValue> Gen_00587D40SecondMap;
 // vtable at 0x01141640 unchanged. Use the real header, not a stand-in base.
 #include "Common/SubsystemInterface.h"
 
+class BfmeBuffer1134BodyView {};
+extern "C" void __identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" )() throw( ... );
+
 struct BfmeBuffer1134
 {
 	BfmeBuffer1134(unsigned int bytes)
@@ -57,7 +60,13 @@ struct BfmeBuffer1134
 		*(char **)(m_bfmeData + 8) = m_bfmeData;
 		*(char **)(m_bfmeData + 12) = m_bfmeData;
 	}
-	~BfmeBuffer1134(void);
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeBuffer1134()
+	{
+		union { void ( *symbol )(); void ( BfmeBuffer1134BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1?$_Rb_tree@HU?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_005864a0_p4pod@@@_STL@@@2@@_STL@@QAE@XZ" );
+		( ( ( BfmeBuffer1134BodyView * )( void * )this )->*call.member )();
+	}
 
 	char *m_bfmeData;
 	int m_bfmeLength;

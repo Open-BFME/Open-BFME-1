@@ -17,6 +17,9 @@ public:
 	int m_data;
 };
 
+class Rva008947A0HeadBodyView {};
+extern "C" void __identifier( "?bfmeClearVOH@BfmeListVOH@@QAEXXZ" )() throw( ... );
+
 class Rva008947A0Head
 {
 public:
@@ -24,7 +27,13 @@ public:
 	{
 		m_a = 0;
 	}
-	~Rva008947A0Head();
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~Rva008947A0Head()
+	{
+		union { void ( *symbol )(); void ( Rva008947A0HeadBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeClearVOH@BfmeListVOH@@QAEXXZ" );
+		( ( ( Rva008947A0HeadBodyView * )( void * )this )->*call.member )();
+	}
 
 	int m_a;
 };

@@ -18,11 +18,20 @@ public:
 	Gen0078D1C0();
 };
 
-class BfmeAptScreenBase
+class BfmeAptScreenBaseBodyView {};
+extern "C" void __identifier( "??1GameWindow@@MAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) BfmeAptScreenBase
 {
 public:
 	BfmeAptScreenBase( void *context );
-	virtual ~BfmeAptScreenBase();
+	// The matched body this destructor reaches, still filed under another name.
+	virtual __forceinline ~BfmeAptScreenBase()
+	{
+		union { void ( *symbol )(); void ( BfmeAptScreenBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1GameWindow@@MAE@XZ" );
+		( ( ( BfmeAptScreenBaseBodyView * )( void * )this )->*call.member )();
+	}
 
 protected:
 	Gen0078D1C0 *m_memberPointer;

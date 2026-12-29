@@ -27,10 +27,19 @@ private:
 	char *m_bfmeData;
 };
 
+class BfmeGuardWABodyView {};
+extern "C" void __identifier( "?m@Gen_00470830@@QAEXXZ" )() throw( ... );
+
 class BfmeGuardWA
 {
 public:
-	~BfmeGuardWA(void);
+	// The matched body this destructor reaches, still filed under another name.
+	__forceinline ~BfmeGuardWA()
+	{
+		union { void ( *symbol )(); void ( BfmeGuardWABodyView::*member )(); } call;
+		call.symbol = &__identifier( "?m@Gen_00470830@@QAEXXZ" );
+		( ( ( BfmeGuardWABodyView * )( void * )this )->*call.member )();
+	}
 };
 
 struct BfmeTripleWA

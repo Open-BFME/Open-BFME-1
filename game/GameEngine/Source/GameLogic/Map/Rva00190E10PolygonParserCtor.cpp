@@ -6,11 +6,20 @@
 // cl: /DNDEBUG /MD /EHsc
 class DataChunkInput;
 class AsciiString;
+class Rva00190610ParserRegistrationBodyView {};
+extern "C" void __identifier( "?invoke@Rva0018F0E0@@QAEXXZ" )() throw( ... );
+
 class Rva00190610ParserRegistration
 {
 public:
     Rva00190610ParserRegistration(void *, DataChunkInput *, AsciiString *);
-    ~Rva00190610ParserRegistration();
+    // The matched body this destructor reaches, still filed under another name.
+    __forceinline ~Rva00190610ParserRegistration()
+    {
+        union { void ( *symbol )(); void ( Rva00190610ParserRegistrationBodyView::*member )(); } call;
+        call.symbol = &__identifier( "?invoke@Rva0018F0E0@@QAEXXZ" );
+        ( ( ( Rva00190610ParserRegistrationBodyView * )( void * )this )->*call.member )();
+    }
 protected:
     void *m_vptr;
     void *m_table;
