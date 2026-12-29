@@ -85,7 +85,8 @@ BFME_POINTER_TAIL_CALLEE( 00478C70 )
 BFME_POINTER_TAIL_CALLEE( 0055C1C0 )
 extern "C" void __identifier("?areAllQueuesEmpty@ConnectionManager@@QAE_NXZ")() throw(...);
 BFME_POINTER_TAIL_CALLEE_TO( 00662DF0, "?areAllQueuesEmpty@ConnectionManager@@QAE_NXZ" )
-BFME_POINTER_TAIL_CALLEE( 00665D10 )
+extern "C" void __identifier("?sendFrameInfo@BFMEConnectionManager@@QAEXXZ")() throw(...);
+BFME_POINTER_TAIL_CALLEE_TO( 00665D10, "?sendFrameInfo@BFMEConnectionManager@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE_TO( 0074ECD0, "?ParseHeightMapData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
 BFME_POINTER_TAIL_CALLEE_TO( 0074EF50, "?ParseSizeOnly@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )
 BFME_POINTER_TAIL_CALLEE_TO( 0074F1F0, "?parseBlendTileData@WorldHeightMap@@IAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z" )

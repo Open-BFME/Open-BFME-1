@@ -182,7 +182,17 @@ static __forceinline Rva007EB700Object_invokeFn Rva007EB700Object_invoke()
 	return body.member;
 }
 class BfmeThingUVA { public: void bfmeGoUVA(const char *,const char *,const char *); };
-class Rva007EAD00 { public: void m(int); };
+extern "C" void __identifier("?m@Gen_007ead00@@QAEXXZ")() throw(...);
+class Rva007EAD00
+{
+public:
+	__forceinline void m(int code)
+	{
+		union { void (*symbol)(); void (Rva007EAD00::*member)(int); } call;
+		call.symbol = &__identifier("?m@Gen_007ead00@@QAEXXZ");
+		(this->*call.member)(code);
+	}
+};
 class Gen_007ea640 { public: void m(); };
 class Gen_007ea2f0 { public: void m(); };
 struct Rva007E9B70Obj { virtual void slot0(); virtual void slot1(int); };

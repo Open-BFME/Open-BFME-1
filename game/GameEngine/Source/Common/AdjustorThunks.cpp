@@ -444,10 +444,13 @@ BFME_ADJUSTOR_THUNK_TO( Rva005E5940, 24, __identifier("??_GQuadDrawModule@FXPart
 BFME_ADJUSTOR_THUNK_TO( Rva005E59A0, 24, __identifier("??_GButterflyDrawModule@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E5A00, 24 )
 BFME_ADJUSTOR_THUNK( Rva005E5A60, 24 )
-BFME_ADJUSTOR_THUNK( Rva005E5E40, 8 )
+BFME_DELETING_BODY( Rva005E7D60Deleting, "??1Rva005E7D90@@UAE@XZ" )
+extern "C" void __identifier("?destroy@?$Rva005E7D60Deleting@$0A@@@QAEPAXI@Z")() throw(...);
+BFME_ADJUSTOR_THUNK_TO( Rva005E5E40, 8, __identifier("?destroy@?$Rva005E7D60Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva005E5F20, 12 )
 BFME_ADJUSTOR_THUNK( Rva005E5F30, 12 )
-BFME_ADJUSTOR_THUNK( Rva005E6010, 28 )
+extern "C" void __identifier("??_G?$DefaultModule@$0A@@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+BFME_ADJUSTOR_THUNK_TO( Rva005E6010, 28, __identifier("??_G?$DefaultModule@$0A@@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E60D0, 8, __identifier("?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E6140, 28, __identifier("??_G?$DefaultModule@$02@FXParticleSystem@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK_TO( Rva005E6200, 8, __identifier("?destroy@?$Rva005E7FD0Deleting@$0A@@@QAEPAXI@Z") )
@@ -540,7 +543,8 @@ BFME_ADJUSTOR_THUNK_TO( Rva006FC3B0, 8, __identifier("??_GW3DInGameUI@@UAEPAXI@Z
 BFME_ADJUSTOR_THUNK( Rva00725FC0, 8 )
 BFME_ADJUSTOR_THUNK_HEAD_TO( Rva00731040, __identifier("??_GW3DTerrainVisual@@UAEPAXI@Z") )
 BFME_ADJUSTOR_THUNK( Rva00746160, 180 )
-BFME_ADJUSTOR_THUNK( Rva007461A0, 252 )
+extern "C" void __identifier("?init@W3DView@@UAEXXZ")() throw(...);
+BFME_ADJUSTOR_THUNK_TO( Rva007461A0, 252, __identifier("?init@W3DView@@UAEXXZ") )
 BFME_ADJUSTOR_THUNK( Rva0079D350, 8 )
 BFME_ADJUSTOR_THUNK_HEAD( Rva007A4AD0 )
 BFME_ADJUSTOR_THUNK( Rva007A4AE0, 12 )

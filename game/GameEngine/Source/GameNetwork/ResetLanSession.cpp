@@ -56,7 +56,8 @@ extern "C" char __identifier("?g_rva004CAF70_f@@3PADA")[];
 extern "C" void __cdecl __identifier("?positionStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@PAV2@_N@Z")( LANGameInfo *game, char *buffer,
 	void *connection, int flags ) throw(...);
 #define publishLanEndpoint __identifier("?positionStartSpots@@YAXPAVGameInfo@@QAPAVGameWindow@@PAV2@_N@Z")
-void resetLanGameState();
+extern "C" void __cdecl __identifier("?d_004cc660@@YAXXZ")() throw(...);
+#define resetLanGameState __identifier("?d_004cc660@@YAXXZ")
 void processInactiveLanMessages();
 
 // ?resetLanSession@@YAXH@Z

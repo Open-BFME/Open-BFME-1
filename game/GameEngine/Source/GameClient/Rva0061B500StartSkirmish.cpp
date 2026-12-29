@@ -93,7 +93,8 @@ public:
 	Obf00526C80(int *a, int *b);
 	unsigned int m_bits[8];
 };
-int __cdecl Gen00525450(int a, int b);
+extern "C" int __cdecl __identifier("?d_00525450@@YAXXZ")(int a, int b) throw(...);
+#define Gen00525450 __identifier("?d_00525450@@YAXXZ")
 
 struct ObfPair { void *a; void *b; };
 __forceinline int obfCompare(int a, int b)

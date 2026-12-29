@@ -67,7 +67,7 @@
 	class PolymorphicVptrBase##ADDR                                       \
 	{                                                                     \
 	public:                                                               \
-		virtual void slot0();                                             \
+		virtual void slot0() = 0;                                         \
 		virtual ~PolymorphicVptrBase##ADDR() {}                           \
 	};
 
@@ -75,19 +75,13 @@
 	class PolymorphicVptrDwordBase##ADDR                                  \
 	{                                                                     \
 	public:                                                               \
-		virtual void slot0();                                             \
+		virtual void slot0() = 0;                                         \
 		virtual ~PolymorphicVptrDwordBase##ADDR() {}                      \
 		int m_unreconstructed_04;                                         \
 	};
 
-// Every retail table over this base holds __purecall in slot 0.
-class PolymorphicVptrBase0110F978
-{
-public:
-	virtual void slot0() = 0;
-	virtual ~PolymorphicVptrBase0110F978() {}
-};
-
+// Every retail table over these bases holds __purecall in slot 0.
+Q2_VTABLE_BASE( 0110F978 )
 Q2_VTABLE_BASE( 0110F9E4 )
 Q2_VTABLE_BASE( 0110F9E8 )
 Q2_VTABLE_BASE( 0110FA14 )

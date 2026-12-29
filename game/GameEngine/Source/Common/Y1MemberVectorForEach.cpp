@@ -327,11 +327,16 @@ Y1_FOREACH_PTR_GUARDED_ARG( Rva003D0FA0, Gen00041FE7 )
 Y1_FOREACH_PTR_GUARDED_ARG( Rva003D0FE0, Gen0000C4F0 )
 
 // ---------------------------------------------------------------- shape B ---
-#define Y1_FOREACH_PTR_RELOAD( NAME, ELEM )                                   \
+#define Y1_FOREACH_PTR_RELOAD( NAME, ELEM, BODY )                             \
 	class ELEM                                                                \
 	{                                                                         \
 	public:                                                                   \
-		void call();                                                          \
+		__forceinline void call()                                             \
+		{                                                                     \
+			union { void (*symbol)(); void (ELEM::*member)(); } body;         \
+			body.symbol = &__identifier( BODY );                              \
+			(this->*body.member)();                                           \
+		}                                                                     \
 	};                                                                        \
 	class NAME                                                                \
 	{                                                                         \
@@ -347,8 +352,10 @@ Y1_FOREACH_PTR_GUARDED_ARG( Rva003D0FE0, Gen0000C4F0 )
 			( *it )->call();                                                  \
 	}
 
-Y1_FOREACH_PTR_RELOAD( Rva003CFC60, Gen0000D84B )
-Y1_FOREACH_PTR_RELOAD( Rva003D2410, Gen00025603 )
+extern "C" void __identifier("?bfmeClear@Gen_003CFBA0@@QAEXXZ")() throw(...);
+Y1_FOREACH_PTR_RELOAD( Rva003CFC60, Gen0000D84B, "?bfmeClear@Gen_003CFBA0@@QAEXXZ" )
+extern "C" void __identifier("?processRva003D1A60@Rva003D2E00ElementCall@@QAEXXZ")() throw(...);
+Y1_FOREACH_PTR_RELOAD( Rva003D2410, Gen00025603, "?processRva003D1A60@Rva003D2E00ElementCall@@QAEXXZ" )
 
 // ---------------------------------------------------------------- shape C ---
 class Gen000135B1

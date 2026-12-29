@@ -33,7 +33,8 @@ struct Rva000BF470FalseType
 
 extern "C" void * __cdecl __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")( unsigned int bytes ) throw(...);
 #define Rva0082E540NodeAllocate __identifier("?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z")
-void __cdecl Rva000B73B0CopyConstruct( Coord3D *where, const Coord3D &value );
+extern "C" void __cdecl __identifier("??$_Construct@UGen_t_00156bf0_p12cd@@U1@@_STL@@YAXPAUGen_t_00156bf0_p12cd@@ABU1@@Z")( Coord3D *where, const Coord3D &value ) throw(...);
+#define Rva000B73B0CopyConstruct __identifier("??$_Construct@UGen_t_00156bf0_p12cd@@U1@@_STL@@YAXPAUGen_t_00156bf0_p12cd@@ABU1@@Z")
 void __cdecl Rva001E21F0CopyConstruct( Coord2D *where, const Coord2D &value );
 
 struct Rva000BF470ListNode

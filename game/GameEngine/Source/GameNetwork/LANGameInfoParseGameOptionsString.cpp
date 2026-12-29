@@ -222,7 +222,8 @@ extern Bool ParseAsciiStringToGameInfo(GameInfo *, AsciiString, Bool);
 // Zero Hour source only has the AsciiString overload.
 extern Bool ByteBufferToGameInfo(GameInfo *game, const unsigned char *data, UnsignedInt size);
 extern void processInactiveLanMessages();
-extern void resetLanGameState();
+extern "C" void __cdecl __identifier("?d_004cc660@@YAXXZ")() throw(...);
+#define resetLanGameState __identifier("?d_004cc660@@YAXXZ")
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // Restores. The by-value parameter and the named destination pointer are both
