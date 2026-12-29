@@ -41,10 +41,9 @@ class BfmeSubB1078
 {
 public:
 	void bfmeReset1078(int a);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0000c4e6@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeReset1078@BfmeSubB1078@@QAEXH@Z=?j_0000c4e6@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000c4e6@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeReset1078@BfmeSubB1078@@QAEXH@Z=?bfmeAttach@Gen_00479A60@@QAEXPAVBfmeOwnerEJ@@@Z")
 	char m_bfmePad[12];
 };
 
@@ -68,10 +67,9 @@ class BfmeQ1078
 public:
 	void bfmeGo1078A(void);
 	void bfmeInit1078(void);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d9cb@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeInit1078@BfmeQ1078@@QAEXXZ=?j_0001d9cb@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001d9cb@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeInit1078@BfmeQ1078@@QAEXXZ=?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ")
 	char m_bfmePad[0x250];
 	BfmeX1078 *m_bfme250;
 	char m_bfmePad1[0x13c];

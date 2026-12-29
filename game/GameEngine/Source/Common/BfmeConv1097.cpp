@@ -4,7 +4,7 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeClr1097@BfmeR1097@@QAEXXZ=?j_00044f5d@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCmp1097@BfmeSub1097@@QAEHPAV1@@Z=?j_000220c5@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCmp1097@BfmeSub1097@@QAEHPAV1@@Z=?compare@?$StringBase@D@@QBEHABV1@@Z")
 #pragma comment(linker, "/alternatename:?bfmeFirst1097@BfmeP1097@@QAEHHH@Z=?j_0004b290@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeGet1097@BfmeD1097@@QAEPAVBfmeR1097@@H@Z=?j_0001dde5@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOff1097@BfmeR1097@@QAEXPAVBfmeU1097@@@Z=?j_0003d90b@@YAXXZ")

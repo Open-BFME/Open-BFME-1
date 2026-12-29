@@ -69,9 +69,7 @@ private:
 void EnableSlotListUpdates(bool enabled);
 void _bfme_setAptScreenRef(const AsciiString &name,
     Rva0050F840FunctorHolder callback);
-
-
-extern void j_0004529b();
+extern "C" void __identifier("?_bfme_onInitGadget@MpGameSetup@@QAEXPBDPAXPAVGameWindow@@@Z")() throw(...);
 
 class AptMapPreview
 {
@@ -98,7 +96,7 @@ void MpGameSetup::GadgetInit()
         void (*raw)(void);
         FunctorMethodSingle member;
     } callback;
-    callback.raw = j_0004529b;
+    callback.raw = __identifier("?_bfme_onInitGadget@MpGameSetup@@QAEXPBDPAXPAVGameWindow@@@Z");
     MpGameSetup *self = this;
     EnableSlotListUpdates(false);
     {

@@ -6,7 +6,7 @@
 // cl: /DNDEBUG /MD /EHsc- /Igame/GameEngine/Source /Igame/Libraries/Source/WWVegas/WWLib
 #include "ascii_string.h"
 #include "GameLogic/Object/object.h"
-extern void j_0001f253(); extern void j_00031a7f();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...); extern void j_00031a7f();
 extern void j_0003251f(); extern void j_00007bcb();
 extern void j_0000a5dd(); extern void j_0001bcc5();
 class Route00251530 {};
@@ -69,7 +69,7 @@ class WeaponEvacuate00251530 {public: void run(Damage00251530 *damage);};
 void WeaponEvacuate00251530::run(Damage00251530 *damage) {
  Data00251530 *data=*(Data00251530**)((char*)this-12);
  typedef Object *(Route00251530::*Find)(int);
- union {void (*fn)(); Find call;} find={j_0001f253};
+ union {void (*fn)(); Find call;} find={__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")};
  Object *source=(reinterpret_cast<Route00251530*>(TheGameLogic)->*find.call)(damage->at008);
  if(!source) return;
  typedef Route00251530 *(Route00251530::*Weapon)(void*);

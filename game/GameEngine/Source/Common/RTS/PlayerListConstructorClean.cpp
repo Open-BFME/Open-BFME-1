@@ -59,7 +59,7 @@ extern "C" void __identifier("?init@PlayerList@@UAEXXZ")();
 // only spelling MSVC expands into retail's allocation shape (the frame temp at
 // [esp+0x10], the null path's `jmp +2; xor eax,eax`), and a hand-written
 // ::operator new plus member-pointer ctor call moves every register in the loop.
-#pragma comment(linker, "/alternatename:??0Rva000DFBD0PlayerStorage@@QAE@H@Z=?j_00041943@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Rva000DFBD0PlayerStorage@@QAE@H@Z=??0Player@@QAE@H@Z")
 
 // A no-base carrier for the init() call below: a member pointer to a class
 // without bases is the bare code address, so the union's call folds back into

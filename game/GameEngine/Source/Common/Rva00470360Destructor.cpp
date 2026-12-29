@@ -26,10 +26,9 @@ class BfmeMgr19E
 {
 public:
 	void bfmeOneMD( int h );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00033857@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeOneMD@BfmeMgr19E@@QAEXH@Z=?j_00033857@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00033857@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeOneMD@BfmeMgr19E@@QAEXH@Z=?bfmeClose1183@BfmeW1183@@QAE_NI@Z")
 };
 
 // Retail 0x012F19E8 is the game-wide manager pointer EA defines as
@@ -45,9 +44,8 @@ class Rva0001FF0ABase
 {
 public:
 	virtual ~Rva0001FF0ABase();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff0a@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff0a@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=??1WindowLayout@@UAE@XZ")
 	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;
@@ -74,10 +72,9 @@ class Gen0003A4AE
 {
 public:
 	void cleanupRva0003A4AE();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a4ae@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?cleanupRva0003A4AE@Gen0003A4AE@@QAEXXZ=?j_0003a4ae@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003a4ae@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?cleanupRva0003A4AE@Gen0003A4AE@@QAEXXZ=?destroyWindows@WindowLayout@@UAEXXZ")
 };
 
 class Rva00470360 : public Rva0001FF0ABase

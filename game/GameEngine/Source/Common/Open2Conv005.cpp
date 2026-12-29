@@ -91,20 +91,18 @@ class Open27110F0Sink
 {
 public:
 	void submit( int which, int x, int y, int z );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00031840@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?submit@Open27110F0Sink@@QAEXHHHH@Z=?j_00031840@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031840@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?submit@Open27110F0Sink@@QAEXHHHH@Z=?setLightPosition@W3DShadowManager@@QAEXHMMM@Z")
 };
 
 class Open27110F0Flusher
 {
 public:
 	void flush( void );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0003139a@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?flush@Open27110F0Flusher@@QAEXXZ=?j_0003139a@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0003139a@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?flush@Open27110F0Flusher@@QAEXXZ=?afterRelease@GenAlpha@@QAEXXZ")
 };
 
 

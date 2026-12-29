@@ -3,8 +3,7 @@
 // Its ILT calls the matched 0x006CB500 bit-plane body.
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-
-extern void j_0003cc04(void);
+extern "C" void __identifier("?test@Gen006CB500BitPlane@@QBE_NHH@Z")() throw(...);
 
 class Gen006CB500BitPlane
 {
@@ -51,6 +50,6 @@ Bool Gen_006CC000Terrain::query(float first, float second)
 		void (*function)(void);
 		MemberThunk member;
 	} thunk;
-	thunk.function = j_0003cc04;
+	thunk.function = __identifier("?test@Gen006CB500BitPlane@@QBE_NHH@Z");
 	return (m_map->*thunk.member)(x, y);
 }

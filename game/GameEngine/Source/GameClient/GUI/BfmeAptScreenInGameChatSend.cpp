@@ -191,7 +191,7 @@ extern GameInfo *TheGameInfo;
 
 // 84DB routes to the mode-3 handler at 0x00513E70, which takes the gadget name
 // and cleans its own argument.
-extern void j_000084db();
+extern "C" void __identifier("?rva00513E70@AptInGameChat@@QAEXPBD@Z")() throw(...);
 
 class AptInGameChat
 {
@@ -223,7 +223,7 @@ void AptInGameChat::_bfme_send( const char *name )
 
 	if( m_chatMode == 3 )
 	{
-		( (void( __stdcall * )( const char * ))j_000084db )( name );
+		( (void( __stdcall * )( const char * ))__identifier("?rva00513E70@AptInGameChat@@QAEXPBD@Z") )( name );
 		return;
 	}
 

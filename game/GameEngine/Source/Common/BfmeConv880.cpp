@@ -8,7 +8,7 @@
 #pragma comment(linker, "/alternatename:?bfmeCallENC@BfmeSubENC@@QAEXPAX@Z=?j_00016414@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallENG@BfmeGlobENG@@QAEXXZ=?j_0000e0b6@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallENJ@@YAXPAX0@Z=?j_00004c37@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCmpENF@BfmeSubENF@@QAEHPBD@Z=?j_000405e8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCmpENF@BfmeSubENF@@QAEHPBD@Z=?compareNoCase@?$StringBase@D@@QBEHPBD@Z")
 #pragma comment(linker, "/alternatename:?bfmeJoinENLa@@YAPAXPAX0@Z=?j_00023254@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeJoinENLb@@YAPAXPAX0@Z=?j_0003f7ce@@YAXXZ")
 struct BfmeThingENA

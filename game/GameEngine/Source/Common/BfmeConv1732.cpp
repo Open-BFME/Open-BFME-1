@@ -4,10 +4,9 @@ class BfmeRoomZE
 {
 public:
 	BfmeRoomZE(const BfmeRoomZE &other);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000416af@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??0BfmeRoomZE@@QAE@ABV0@@Z=?j_000416af@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000416af@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:??0BfmeRoomZE@@QAE@ABV0@@Z=??0AsciiString@@QAE@ABV0@@Z")
 	~BfmeRoomZE();
 
 	int m_bfmeHandleZE;
@@ -40,10 +39,9 @@ class BfmeA1087
 {
 public:
 	void bfmeSendZE(BfmeBZE *target, BfmeRoomZE room, float range);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c2ba@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeSendZE@BfmeA1087@@QAEXPAVBfmeBZE@@VBfmeRoomZE@@M@Z=?j_0001c2ba@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c2ba@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeSendZE@BfmeA1087@@QAEXPAVBfmeBZE@@VBfmeRoomZE@@M@Z=?bfmeSendCS@BfmeHostCS@@QAEXPAXVBFMERetailAsciiString@@0@Z")
 };
 
 // 0x012F7FE0 is retail's terrain render object singleton, defined by

@@ -5,7 +5,7 @@
 // Object::getControllingPlayer, GameLogic::findObjectByID,
 // PlayerList::getEachPlayerFromMask, and ScriptEngine::unidentified_0034DB40.
 extern void j_00020824(void);
-extern void j_0001f253(void);
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_0002ee60(void);
 extern void j_000230b5(void);
 
@@ -111,7 +111,7 @@ char __stdcall bfmeGo1094A(int a, int b)
 	typedef BfmeR1094 *(BfmeK1094::*ControllingPlayer)(void) const;
 	typedef BfmeR1094 *(BfmeD1094::*EachPlayer)(short *);
 	typedef int (BfmeP1094::*PlayerMask)(int);
-	union { void (*raw)(void); FindObject member; } findObject = { j_0001f253 };
+	union { void (*raw)(void); FindObject member; } findObject = { __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z") };
 	union { void (*raw)(void); ControllingPlayer member; } controllingPlayer = { j_00020824 };
 	union { void (*raw)(void); EachPlayer member; } eachPlayer = { j_0002ee60 };
 	union { void (*raw)(void); PlayerMask member; } playerMask = { j_000230b5 };

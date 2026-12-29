@@ -75,7 +75,7 @@ public:
 	void Rva00006F4BUpdateButtons();
 	int rva00512890( int profileID, UnicodeString &result );
 	// The call target is ILT 0x0003DAF5 (buddy lookup, body 0x00512890).
-	#pragma comment(linker, "/alternatename:?rva00512890@AptInGameChat@@QAEHHAAVUnicodeString@@@Z=?j_0003daf5@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?rva00512890@AptInGameChat@@QAEHHAAVUnicodeString@@@Z=?Rva00512890@@YGHHAAVUnicodeString@@@Z")
 	void _bfme_send( const char *text );
 
 private:

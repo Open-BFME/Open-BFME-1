@@ -3,12 +3,12 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeActME@BfmeThingME@@QAEXXZ=?j_0000c4eb@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeActME@BfmeThingME@@QAEXXZ=?finishState15@Rva56E070StateOwner@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?bfmeDoMB@BfmeGlobMB@@QAEXHPAX@Z=?j_0003bccd@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeDoMG@BfmeObjMG@@QAEXXZ=?j_000290d2@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeOneMD@BfmeObjMD@@QAEXH@Z=?j_00033857@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTailMF@BfmeSubMF@@QAEXH@Z=?j_0004a1fb@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTestME@BfmeThingME@@QAEHXZ=?j_00003ea4@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDoMG@BfmeObjMG@@QAEXXZ=?apply@Rva00465B80@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneMD@BfmeObjMD@@QAEXH@Z=?bfmeClose1183@BfmeW1183@@QAE_NI@Z")
+#pragma comment(linker, "/alternatename:?bfmeTailMF@BfmeSubMF@@QAEXH@Z=?winEnable@GameWindow@@QAEH_N@Z")
+#pragma comment(linker, "/alternatename:?bfmeTestME@BfmeThingME@@QAEHXZ=?getSelectedItemData@Rva0056AB50Owner@@QAEPAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTwoMD@BfmeObjMD@@QAEXXZ=?j_0001a483@@YAXXZ")
 // Open-BFME5 conversions.
 

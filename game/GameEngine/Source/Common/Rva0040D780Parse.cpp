@@ -15,7 +15,7 @@ public:
 	void bfmeGoD540(AsciiString s);
 // Nothing defines this name; its pin is the five-byte ILT ?j_00033302@@YAXXZ
 // (game/gen_small/thunks_024.cpp, matched gen-thunk, target 0x0080d540), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeGoD540@BfmeObjD540@@QAEXVAsciiString@@@Z=?j_00033302@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeGoD540@BfmeObjD540@@QAEXVAsciiString@@@Z=?addText@CreditsManager@@QAEXVAsciiString@@@Z")
 
 };
 

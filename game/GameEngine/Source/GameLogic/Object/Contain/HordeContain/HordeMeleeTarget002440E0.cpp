@@ -21,8 +21,7 @@
 #include <vector>
 #include "../../../../../../Libraries/Include/Lib/Coord3D.h"
 #include "../../../command_source_type.h"
-
-extern void j_0000e4a8();	// 0x001CBDC0: Object receiver, one flag, ret 4
+extern "C" void __identifier("?rva001CBDC0@Object@@QAEX_N@Z")() throw(...);	// 0x001CBDC0: Object receiver, one flag, ret 4
 
 enum KindOfType { KINDOF_RVA002440E0_7 = 7, KINDOF_RVA002440E0_92 = 0x5c };
 enum WeaponSlotType { PRIMARY_WEAPON = 0 };
@@ -90,7 +89,7 @@ public:
 	void releaseMelee(int flag)
 	{
 		union { void (*entry)(); void (Object::*member)(int); } call;
-		call.entry = j_0000e4a8;
+		call.entry = __identifier("?rva001CBDC0@Object@@QAEX_N@Z");
 		(this->*call.member)(flag);
 	}
 	AIUpdateInterface *getAI() const { return m_ai; }

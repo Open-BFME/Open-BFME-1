@@ -181,7 +181,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BfmeCs1040 
 void __stdcall bfmeFree1040E(void *p);
 
 // Pinned to thunks 0x00046538 (-> 0x00478C70) and 0x00008945 (-> 0x004B77E0).
-#pragma comment(linker, "/alternatename:?bfmeQuery1040@@YAXHPAH@Z=?j_00008945@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeQuery1040@@YAXHPAH@Z=?GadgetListBoxGetSelected@@YAXPAVGameWindow@@PAH@Z")
 
 class BfmeK1040
 {

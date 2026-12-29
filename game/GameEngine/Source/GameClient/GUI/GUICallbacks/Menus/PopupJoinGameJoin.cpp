@@ -73,10 +73,9 @@ class StlStr
 {
 public:
 	StlStr &assign( const char *first, const char *last );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b297@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?assign@StlStr@@QAEAAV1@PBD0@Z=?j_0002b297@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b297@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?assign@StlStr@@QAEAAV1@PBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")
 	StlStr &operator=( const char *text )
 	{
 		return assign( text, text + strlen( text ) );
@@ -93,7 +92,7 @@ class StlWStr
 public:
 	StlWStr &assign( const WideChar *first, const WideChar *last );
 	// Nothing defines this name either; its pin is the five-byte ILT ?j_00004a75@@YAXXZ.
-	#pragma comment(linker, "/alternatename:?assign@StlWStr@@QAEAAV1@PBG0@Z=?j_00004a75@@YAXXZ")
+	#pragma comment(linker, "/alternatename:?assign@StlWStr@@QAEAAV1@PBG0@Z=?assign@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@PBG0@Z")
 	StlWStr &operator=( const WideChar *text )
 	{
 		int length = 0;

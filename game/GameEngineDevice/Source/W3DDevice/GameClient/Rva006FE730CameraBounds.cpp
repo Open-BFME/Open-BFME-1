@@ -19,7 +19,7 @@
 class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
 extern "C" void __identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ")() throw(...);
-extern void j_00042843();
+extern "C" void __identifier("?build@Rva006FD990CameraCorners@@QAEXPAVVector3@@@Z")() throw(...);
 struct Rva006FE730Config {
  char pad000[4]; float field04,field08,field0c,field10;
  char pad014[0x130]; float field144,field148;
@@ -40,7 +40,7 @@ static __forceinline void projection006FE730(void* self) {
 }
 static __forceinline void corners006FE730(void* self,Vector3* points) {
  struct Thunk { void call(Vector3*); }; typedef void (Thunk::*Function)(Vector3*);
- union {void (*raw)(); Function member;} f; f.raw=j_00042843;
+ union {void (*raw)(); Function member;} f; f.raw=__identifier("?build@Rva006FD990CameraCorners@@QAEXPAVVector3@@@Z");
  (reinterpret_cast<Thunk*>(self)->*f.member)(points);
 }
 static __forceinline float tan006FE730(float angle) { return tan(angle); }

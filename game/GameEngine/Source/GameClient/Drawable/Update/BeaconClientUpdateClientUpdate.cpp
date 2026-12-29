@@ -21,7 +21,7 @@
 // Retail calls ILT 0x0000EBE7 (body 0x005C3A30) here.
 #pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 // Retail calls ILT 0x0002A216 (body 0x005C3B30) here.
-#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?j_0002a216@@YAXXZ")
+#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z")
 // These inline views are expanded in place here; keep their out-of-line copies
 // off the names whose retail bodies other sources own.
 #define getObject getObject_LocalView

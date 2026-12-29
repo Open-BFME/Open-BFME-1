@@ -143,10 +143,9 @@ class AsciiStringCompareShim
 {
 public:
 	Int compare(const AsciiString &other) const;
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000220c5@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?compare@AsciiStringCompareShim@@QBEHABVAsciiString@@@Z=?j_000220c5@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000220c5@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?compare@AsciiStringCompareShim@@QBEHABVAsciiString@@@Z=?compare@?$StringBase@D@@QBEHABV1@@Z")
 };
 
 class ControlBar

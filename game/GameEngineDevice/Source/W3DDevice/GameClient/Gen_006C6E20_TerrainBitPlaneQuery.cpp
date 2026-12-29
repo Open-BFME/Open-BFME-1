@@ -2,8 +2,7 @@
 // Retail 0x006C6E20: convert two terrain coordinates and query the map plane.
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-
-extern void j_000480d1(void);
+extern "C" void __identifier("?bfmeBitA@Gen_0074BA50@@QBE_NHH@Z")() throw(...);
 
 #define BFME_AT(type, address) (*reinterpret_cast<type *>(address))
 
@@ -56,6 +55,6 @@ Bool Gen006C6E20Terrain::query(float first, float second)
 		void (*function)(void);
 		MemberThunk member;
 	} thunk;
-	thunk.function = j_000480d1;
+	thunk.function = __identifier("?bfmeBitA@Gen_0074BA50@@QBE_NHH@Z");
 	return (m_map->*thunk.member)(firstCoordinate, secondCoordinate);
 }

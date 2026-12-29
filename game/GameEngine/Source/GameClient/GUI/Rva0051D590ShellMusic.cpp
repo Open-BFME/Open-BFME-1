@@ -10,8 +10,7 @@
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
-
-extern void j_0004393c();
+extern "C" void __identifier("?giveBack@Rva0057F100@@QAEXXZ")() throw(...);
 
 // TU-local view of the retail shell singleton, whose one identity is
 // ?TheShell@@3PAVShell@@A at 0x012F4B58.
@@ -26,7 +25,7 @@ public:
 			void (*function)();
 			MemberThunk member;
 		} thunk;
-		thunk.function = j_0004393c;
+		thunk.function = __identifier("?giveBack@Rva0057F100@@QAEXXZ");
 		(this->*thunk.member)();
 	}
 };

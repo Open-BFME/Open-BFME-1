@@ -106,7 +106,7 @@ SimpleSceneClass::~SimpleSceneClass()
 // written into the SEH record's state slot (`mov byte ptr [esp+0x18], N`) plus
 // the `push ebx` frame the state tracking needs.  A hand-written call to the
 // thunk loses both, so this alias cannot be replaced by a member-pointer call.
-#pragma comment(linker, "/alternatename:??1BfmeRefSceneList@@UAE@XZ=?j_000319df@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1BfmeRefSceneList@@UAE@XZ=??1?$RefMultiListClass@VLookupTableClass@@@@UAE@XZ")
 // Same for the element destructor address that `delete[]` passes to the MSVC
 // CRT array-destruction helper ??_M@YGXPAXIHP6EX0@Z@Z: the compiler always
 // pushes that class's own ??1 name, never a plain member function such as

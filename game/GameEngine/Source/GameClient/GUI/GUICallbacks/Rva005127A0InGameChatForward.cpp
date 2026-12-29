@@ -11,7 +11,7 @@ public:
 	bool handle(UnicodeString text, int channel);
 // Nothing defines this name; its pin is the five-byte ILT ?j_00010c6c@@YAXXZ
 // (game/gen_small/thunks_007.cpp, matched gen-thunk, target 0x00912170), so bind it there.
-#pragma comment(linker, "/alternatename:?handle@Rva005127A0InGameChat@@QAE_NVUnicodeString@@H@Z=?j_00010c6c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?handle@Rva005127A0InGameChat@@QAE_NVUnicodeString@@H@Z=?addEntry@AptInGameChat@@QAE_NVUnicodeString@@H@Z")
 
 };
 

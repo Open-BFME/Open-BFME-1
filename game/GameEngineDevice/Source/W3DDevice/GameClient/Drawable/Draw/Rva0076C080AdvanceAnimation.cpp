@@ -549,9 +549,9 @@ public:
 	void play00760660(HAnimClass *motion, unsigned char flag, int mode, float blend, float start, float end,
 	                  int channel, float rate);
 };
-#pragma comment(linker, "/alternatename:?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z=?j_000494f9@@YAXXZ")
+#pragma comment(linker, "/alternatename:?randomFrame0075CE50@Draw00765FB0@@QAEHH@Z=?bfmeGo1028B@@YGXH@Z")
 #pragma comment(                                                                                             \
-    linker, "/alternatename:?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z=?j_00017364@@YAXXZ")
+    linker, "/alternatename:?play00760660@Draw00765FB0@@QAEXPAVHAnimClass@@EHMMMHM@Z=?update@Rva00760660Owner@@QAEXPAVRva00760660Ref@@HHMMHHM@Z")
 float GetGameClientRandomValueReal(float, float, char *, int);
 extern char g_bfmeTag1028[];
 class DrawVirtuals00765FB0

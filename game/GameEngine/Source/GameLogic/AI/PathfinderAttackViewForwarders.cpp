@@ -28,10 +28,9 @@ class Object
 {
 public:
 	bool isSignificantlyAboveTerrain(void) const;
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00019ff1@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?isSignificantlyAboveTerrain@Object@@QBE_NXZ=?j_00019ff1@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00019ff1@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?isSignificantlyAboveTerrain@Object@@QBE_NXZ=?isSignificantlyAboveTerrain@Thing@@QBE_NXZ")
 };
 
 extern "C" void __identifier("?rva003E49F0@Pathfinder@@QAEHPAVObject@@PAVCoord3D@@PAX@Z")() throw(...);
@@ -54,9 +53,8 @@ public:
 	// against, so bind it there.
 
 	bool isAttackViewBlockedByObstacle(const Object *source, const Coord3D *targetPosition);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00023042@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00023042@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@PBUCoord3D@@01@Z=?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z")
 	bool isAttackViewBlockedByObstacle(const Object *source, const Object *target);
 	bool isAttackViewBlockedByObstacle(const Object *source, const Coord3D *sourcePosition, const Object *target, const Coord3D *targetPosition);

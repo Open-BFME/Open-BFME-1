@@ -139,14 +139,14 @@ private:
 
 // Retail calls these three through incremental-link thunks; reference the
 // thunk symbols directly instead of aliasing stand-in member names to them.
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_0002c9d5();
 extern void j_00043ced();
 
 void SlavedUpdate::doRepairLogic()
 {
     typedef Object *(GameLogic::*FnByID)(Int);
-    union { void (*fn)(); FnByID call; } byId = { j_0001f253 };
+    union { void (*fn)(); FnByID call; } byId = { __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z") };
     Object *me = getObject();
     Object *master = (TheGameLogic->*byId.call)(m_slaver);
     const SlavedUpdateModuleData *data = getSlavedUpdateModuleData();

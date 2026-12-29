@@ -11,8 +11,8 @@ class GameWindow;
 // Incremental linker thunks to the matched OptionPreferences getters
 // 0x00090EA0 (getTerrainLighting) and 0x00090FB0 (getShowProps). Retail calls
 // these two through the second thunk pair, so the calls name it.
-extern void j_0002a14e(void);
-extern void j_0000bf78(void);
+extern "C" void __identifier("?getTerrainLighting@OptionPreferences@@QAEEXZ")() throw(...);
+extern "C" void __identifier("?getShowProps@OptionPreferences@@QAEEXZ")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UserPreferences.h
 class OptionPreferences
@@ -220,7 +220,7 @@ void BfmeAptScreenOptions::_bfme_cancel( const char * )
 		{
 			typedef unsigned char (OptionPreferences::*GetterOperation)( void );
 			union { void (*asFunction)( void ); GetterOperation asMember; } getter;
-			getter.asFunction = j_0002a14e;
+			getter.asFunction = __identifier("?getTerrainLighting@OptionPreferences@@QAEEXZ");
 			unsigned char value = (m_options.*getter.asMember)();
 			bfmeSetCheckBoxChecked( m_checkTerrainLighting, value );
 		}
@@ -239,7 +239,7 @@ void BfmeAptScreenOptions::_bfme_cancel( const char * )
 		{
 			typedef unsigned char (OptionPreferences::*GetterOperation)( void );
 			union { void (*asFunction)( void ); GetterOperation asMember; } getter;
-			getter.asFunction = j_0000bf78;
+			getter.asFunction = __identifier("?getShowProps@OptionPreferences@@QAEEXZ");
 			unsigned char value = (m_options.*getter.asMember)();
 			bfmeSetCheckBoxChecked( m_checkShowProps, value );
 		}
@@ -301,4 +301,4 @@ void BfmeAptScreenOptions::_bfme_cancel( const char * )
 }
 
 // Retail 0x0002E875 jumps to the matched GadgetCheckBoxSetChecked at 0x004B31D0.
-#pragma comment(linker, "/alternatename:?bfmeSetCheckBoxChecked@@YAXPAVGameWindow@@E@Z=?j_0002e875@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSetCheckBoxChecked@@YAXPAVGameWindow@@E@Z=?GadgetCheckBoxSetChecked@@YAXPAVGameWindow@@_N@Z")

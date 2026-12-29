@@ -467,14 +467,14 @@ class UpdateModule
 // The call is a thiscall through the retail ILT thunk ?j_000157da@@YAXXZ
 // (which takes no prototype of its own), so the member pointer carries the
 // observed signature.
-extern void j_000157da();
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 void Rva002308A0WakeState::clearAndWake( void )
 {
 	Object *object = *(Object **)((char *)this - 0xdc);
 	*(unsigned char *)((char *)this + 0x11a) = 0;
 	typedef void (UpdateModule::*Call)( Object *, UpdateSleepTime );
-	union { void (*address)(); Call call; } route = { j_000157da };
+	union { void (*address)(); Call call; } route = { __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z") };
 	(((UpdateModule *)((char *)this - 0xe4))->*route.call)( object, UPDATE_SLEEP_NONE );
 }
 

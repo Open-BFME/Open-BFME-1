@@ -21,7 +21,7 @@ private:
 #pragma comment(linker, "/alternatename:??0LargeGroupAudioKeyMap@@QAE@XZ=?j_0001e84e@@YAXXZ")
 // Nothing defines this name either; its pin is the five-byte ILT ?j_000181c9@@YAXXZ
 // (game/gen_small/thunks_011.cpp, matched gen-thunk, target 0x007d4490).
-#pragma comment(linker, "/alternatename:??1LargeGroupAudioKeyMap@@QAE@XZ=?j_000181c9@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1LargeGroupAudioKeyMap@@QAE@XZ=??1LGA_MemberObj@@QAE@XZ")
 
 class LargeGroupAudioUpdateModuleData
 {

@@ -4,11 +4,11 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeFindNC@@YGHPAX@Z=?j_0003954a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeOneNA@BfmeThingNA@@QAEXXZ=?j_00002c2a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeOneNF@BfmeSubNF@@QAEXPAX@Z=?j_0003ab3e@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneNA@BfmeThingNA@@QAEXXZ=?Rva0061C060@LivingWorldSound@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneNF@BfmeSubNF@@QAEXPAX@Z=?voteForPlayerDisconnect@BFMEConnectionManager@@QAEXH@Z")
 #pragma comment(linker, "/alternatename:?bfmeTailNC@BfmeGlobNC@@QAEXH@Z=?j_000206a8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTwoNA@BfmeThingNA@@QAEXXZ=?j_0003afe4@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTwoNF@BfmeGlobNF@@QAEXPAXH@Z=?j_00006442@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTwoNA@BfmeThingNA@@QAEXXZ=?bfmeGoJZ@BfmeThingJZ@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTwoNF@BfmeGlobNF@@QAEXPAXH@Z=?setPlayerLeaveStatus@GameLogic@@QAEXHH@Z")
 // Open-BFME5 conversions.
 
 class BfmeThingNA

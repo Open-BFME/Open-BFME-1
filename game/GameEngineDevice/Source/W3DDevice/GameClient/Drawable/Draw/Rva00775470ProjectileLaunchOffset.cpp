@@ -96,7 +96,7 @@ struct ModelConditionInfo
 		const ModelConditionInfo *barrels, const Rva00774AA0DrawableBones &bones) const;
 // Nothing defines this name; its pin is the five-byte ILT ?j_00006e92@@YAXXZ
 // (game/gen_small/thunks_002.cpp, matched gen-thunk, target 0x00b74aa0), so bind it there.
-#pragma comment(linker, "/alternatename:?validateStuff@ModelConditionInfo@@QBEXPAVRenderObjClass@@MABV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@PBU1@ABURva00774AA0DrawableBones@@@Z=?j_00006e92@@YAXXZ")
+#pragma comment(linker, "/alternatename:?validateStuff@ModelConditionInfo@@QBEXPAVRenderObjClass@@MABV?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@PBU1@ABURva00774AA0DrawableBones@@@Z=?method@Rva00774AA0Owner@@QAEXMHPAURva00774AA0Bones@@PAURva00774AA0Record@@H@Z")
 
 
 	char m_unmodelled000[0x7c];

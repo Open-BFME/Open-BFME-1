@@ -4,8 +4,7 @@
 // stack arguments in addition to ECX and returns with ret 0x0c.  The helper
 // at 0x001D88C0 is a separate body and consumes six stack arguments with
 // ret 0x18; this TU calls its existing ILT through a typed member pointer.
-
-extern void j_00019ff1();
+extern "C" void __identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ")() throw(...);
 extern void j_0001b57c();
 extern void j_00007edc();
 
@@ -48,7 +47,7 @@ void Rva001D8850Owner::buildVector(
 			void (__cdecl *freeAboveTerrain)();
 			AboveTerrain memberAboveTerrain;
 		} aboveTerrain;
-		aboveTerrain.freeAboveTerrain = ::j_00019ff1;
+		aboveTerrain.freeAboveTerrain = ::__identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ");
 		if ((subject->*aboveTerrain.memberAboveTerrain)())
 			return;
 	}

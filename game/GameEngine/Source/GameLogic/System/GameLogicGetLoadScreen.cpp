@@ -13,7 +13,7 @@ void* __cdecl operator new(unsigned);
 void __cdecl operator delete(void*) throw();
 class LoadScreen {};
 // Retail calls ILT 0x0003C849, which jumps to 0x0051B690.
-#pragma comment(linker, "/alternatename:??0Gen_0051b690@@QAE@XZ=?j_0003c849@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0Gen_0051b690@@QAE@XZ=?ctorTail@Gen_0051b690@@QAEPAXXZ")
 struct Gen_0051b690 { char storage[0x10]; Gen_0051b690(); };
 class AsciiStringVX;
 class Gen_00491580 {char storage[0x18];public:Gen_00491580(const AsciiStringVX&,const AsciiStringVX&);};

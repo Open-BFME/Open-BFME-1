@@ -14,10 +14,9 @@ public:
 	}
 	// Pinned to the scripted-UI dispatcher ILT ?j_00015235@@YAXXZ (body 0x004675F0).
 	void hideQuitMenu();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000290d2@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?hideQuitMenu@WindowManager@@QAEXXZ=?j_000290d2@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000290d2@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?hideQuitMenu@WindowManager@@QAEXXZ=?apply@Rva00465B80@@QAEXXZ")
 };
 
 extern WindowManager *g_rva012F19E8WindowManager;	// retail 0x012F19E8

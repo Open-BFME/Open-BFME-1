@@ -20,7 +20,7 @@ public:
 	Rva005672C0Map &operator=( const Rva005672C0Map &other );
 };
 // ILT 0x00013403 -> 0x005672C0.
-#pragma comment(linker, "/alternatename:??4Rva005672C0Map@@QAEAAV0@ABV0@@Z=?j_00013403@@YAXXZ")
+#pragma comment(linker, "/alternatename:??4Rva005672C0Map@@QAEAAV0@ABV0@@Z=??4?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z")
 
 struct SkirmishBattleHonorsValues
 {

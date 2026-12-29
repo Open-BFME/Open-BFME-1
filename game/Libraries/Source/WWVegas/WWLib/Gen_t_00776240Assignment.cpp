@@ -40,12 +40,11 @@ union BfmeCopyCall
 	_call.freeFunction = (thunk); \
 	(((BfmeCopyReceiver *)(target))->*_call.memberFunction)((source)); \
 } while (0)
-
-extern void j_00030d5a();
-extern void j_0000583f();
-extern void j_0002c719();
-extern void j_00010feb();
-extern void j_000063d4();
+extern "C" void __identifier("??4?$vector@UGen00762250@@V?$allocator@UGen00762250@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??4?$list@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??4?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??4?$vector@VOpen2Elem771DF0@@V?$allocator@VOpen2Elem771DF0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??4?$vector@URva0013B8F0Element@@V?$allocator@URva0013B8F0Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 extern "C" void __identifier("??4?$vector@UWeaponBarrelInfo@@V?$allocator@UWeaponBarrelInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 
 struct Gen_t_00776240_p128pod : public AsciiString
@@ -77,17 +76,17 @@ Gen_t_00776240_p128pod &Gen_t_00776240_p128pod::operator=(
 	{
 		AsciiString::operator=(other);
 		raw = other.raw;
-		BFME_COPY_THUNK(j_00030d5a, &vector2c, &other.vector2c);
+		BFME_COPY_THUNK(__identifier("??4?$vector@UGen00762250@@V?$allocator@UGen00762250@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &vector2c, &other.vector2c);
 		dword38 = other.dword38;
 		byte40 = other.byte40;
 		dword44 = other.dword44;
 		dword3c = other.dword3c;
 		string48 = other.string48;
-		BFME_COPY_THUNK(j_0000583f, &vector50, &other.vector50);
+		BFME_COPY_THUNK(__identifier("??4?$list@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &vector50, &other.vector50);
 		dword4c = other.dword4c;
-		BFME_COPY_THUNK(j_0002c719, &vector70, &other.vector70);
-		BFME_COPY_THUNK(j_00010feb, &vector54, &other.vector54);
-		BFME_COPY_THUNK(j_000063d4, &vector60, &other.vector60);
+		BFME_COPY_THUNK(__identifier("??4?$_Rb_tree@W4NameKeyType@@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@U?$less@W4NameKeyType@@@3@V?$allocator@U?$pair@$$CBW4NameKeyType@@UPristineBoneInfo@@@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z"), &vector70, &other.vector70);
+		BFME_COPY_THUNK(__identifier("??4?$vector@VOpen2Elem771DF0@@V?$allocator@VOpen2Elem771DF0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &vector54, &other.vector54);
+		BFME_COPY_THUNK(__identifier("??4?$vector@URva0013B8F0Element@@V?$allocator@URva0013B8F0Element@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"), &vector60, &other.vector60);
 		byteac = other.byteac;
 		byte6c = other.byte6c;
 		for (int i = 0; i < 4; ++i)

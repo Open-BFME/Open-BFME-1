@@ -3,7 +3,7 @@
 // arguments of its own: it jumps with the thiscall `this` in ECX and the
 // caller's arguments already in place, so the call is spelled through a
 // thiscall member pointer of the same shape.
-extern void j_000157da();
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 class BfmeWakeBJ
 {
@@ -41,7 +41,7 @@ void BfmeOwnBJ::bfmeSleepBJ(int first, int second, int third, int fourth, int fi
 
 	BfmeSetWakeBJThunkCast cast;
 	cast.freeFunction = reinterpret_cast<void (__cdecl *)(void *, int)>(
-		&::j_000157da);
+		&::__identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z"));
 	(reinterpret_cast<BfmeWakeBJ *>((char *)this - 0x20)->*cast.memberFunction)(
 		object, 1);
 }

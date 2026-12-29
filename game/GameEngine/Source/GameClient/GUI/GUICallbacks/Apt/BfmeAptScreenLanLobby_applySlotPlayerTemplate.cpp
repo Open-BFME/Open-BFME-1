@@ -68,7 +68,7 @@ public:
 	GameSlot *getSlot( int index );
 // Nothing defines this name; its pin is the five-byte ILT ?j_0001ec18@@YAXXZ
 // (game/gen_small/thunks_014.cpp, matched gen-thunk, target 0x00a1e8b0), so bind it there.
-#pragma comment(linker, "/alternatename:?getSlot@LANGameInfo@@QAEPAVGameSlot@@H@Z=?j_0001ec18@@YAXXZ")
+#pragma comment(linker, "/alternatename:?getSlot@LANGameInfo@@QAEPAVGameSlot@@H@Z=?getSlot@GameInfo@@QAEPAVGameSlot@@H@Z")
 
 };
 

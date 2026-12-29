@@ -63,10 +63,9 @@ public:
 	// against, so bind it there.
 	#pragma comment(linker, "/alternatename:?bfmeStepE0930@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@1@Z=?j_00024299@@YAXXZ")
 	bool bfmeStepE05B0( Object *object, ICoord2D *currentCell );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a980@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeStepE05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z=?j_0004a980@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004a980@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeStepE05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z=?bfmeStepE05B0_003E05B0@Pathfinder@@QAE_NPAVObject@@PAUICoord2D@@@Z")
 	bool bfmeStepD4F90( void *state, PathfindCell *cell );
 };
 

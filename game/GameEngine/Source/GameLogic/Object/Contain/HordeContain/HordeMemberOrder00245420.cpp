@@ -42,7 +42,7 @@ extern void j_00044774(); extern void j_00043ced(); extern void j_0001336d();
 extern "C" void __identifier("?testStatus@BFMEActionObject@@QBE_NH@Z")() throw(...); extern void j_00012486(); extern void j_0002191d();
 extern void j_0003251f(); extern void j_0003a1a7(); 
 extern void j_0001a9dd(); extern void j_0003a391(); extern void j_000294e2();
-extern void j_000047c8(); extern void j_00030d5f(); extern void j_00006dcf();
+extern "C" void __identifier("?bfmeGetNonnegativePreferredLocomotorHeight@Object@@QBEMXZ")() throw(...); extern void j_00030d5f(); extern void j_00006dcf();
 extern void j_0002a4f5(); extern void j_00004a11(); extern void j_000392ca();
 extern void j_0001fb9a();
 class MemberAI00245420 {
@@ -255,7 +255,7 @@ void HordeMemberOrder00245420::apply(MemberObject00245420 *obj,const Coord3D *po
             }
             if (obj->m_ai && obj->m_ai->m_curLocomotor) {
                 void *locomotor=obj->m_ai->m_curLocomotor;
-                CALL(Height,locomotor,j_00030d5f)(CALL(Float0,owner,j_000047c8)(),obj);
+                CALL(Height,locomotor,j_00030d5f)(CALL(Float0,owner,__identifier("?bfmeGetNonnegativePreferredLocomotorHeight@Object@@QBEMXZ"))(),obj);
             }
         }
         return;

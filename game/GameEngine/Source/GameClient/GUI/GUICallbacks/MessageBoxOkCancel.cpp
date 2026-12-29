@@ -105,8 +105,7 @@ public:
 	~Rva004C64E0();
 	void *m_bfmeNode;
 };
-
-extern void j_0002e0b9();
+extern "C" void __identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z")() throw(...);
 extern "C" void __identifier("?Rva004C5480Empty@@YAXXZ")() throw(...);
 #define dispatch008C5480 __identifier("?Rva004C5480Empty@@YAXXZ")
 
@@ -120,6 +119,6 @@ GameWindow *MessageBoxOkCancel(UnicodeString title, UnicodeString body,
 		okCallback = dispatch008C5480;
 	if(cancelCallback == 0)
 		cancelCallback = dispatch008C5480;
-	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C64E0))j_0002e0b9)(
+	((void (__cdecl *)(int, const UnicodeString &, const UnicodeString &, Rva004C64E0))__identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z"))(
 		1, title, body, Rva004C5D20(FunctorSlot(okCallback), FunctorSlot(cancelCallback)));
 }

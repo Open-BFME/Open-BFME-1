@@ -366,7 +366,7 @@ extern "C" GameLogic *__identifier("?TheGameLogic@@3PAVGameLogic@@A");
 extern ThingFactory *TheThingFactory;
 extern NameKeyGenerator *TheNameKeyGenerator;
 Int GetGameLogicRandomValue(Int, Int, char *, Int);
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 
 // The recorded name of this call takes an ObjectID; call its thunk as a member.
 static __forceinline Object *findObject(GameLogic *logic, Int id)
@@ -377,7 +377,7 @@ static __forceinline Object *findObject(GameLogic *logic, Int id)
 		void (*raw)();
 		Call member;
 	} call;
-	call.raw = j_0001f253;
+	call.raw = __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 	return (logic->*call.member)(id);
 }
 

@@ -50,7 +50,7 @@ public:
     void destroy();
 // Nothing defines this name; its pin is the five-byte ILT ?j_00753450@@YAXXZ
 // (game/gen_small/thunks_034.cpp, matched gen-thunk, target 0x00be78d0), so bind it there.
-#pragma comment(linker, "/alternatename:?destroy@ProductionPrerequisiteDestructorShim@@QAEXXZ=?j_00753450@@YAXXZ")
+#pragma comment(linker, "/alternatename:?destroy@ProductionPrerequisiteDestructorShim@@QAEXXZ=??1?$_Rb_tree@IU?$pair@$$CBI_N@_STL@@U?$_Select1st@U?$pair@$$CBI_N@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAE@XZ")
 
 };
 

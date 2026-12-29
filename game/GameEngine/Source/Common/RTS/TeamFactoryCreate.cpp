@@ -38,7 +38,7 @@
 // would move one of the two calls.
 
 // Retail calls ILT 0x0000D15C (body 0x000F7AB0) here.
-#pragma comment(linker, "/alternatename:?bfmeCreateInactiveTeam@TeamFactory@@AAEPAVTeam@@ABVAsciiString@@0@Z=?j_0000d15c@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCreateInactiveTeam@TeamFactory@@AAEPAVTeam@@ABVAsciiString@@0@Z=?createInactiveTeam@TeamFactory@@QAEPAVTeam@@ABVAsciiString@@0@Z")
 // These inline views are expanded in place here; keep their out-of-line copies
 // off the names whose retail bodies other sources own.
 #define getFirstItemIn_TeamInstanceList getFirstItemIn_TeamInstanceList_LocalView

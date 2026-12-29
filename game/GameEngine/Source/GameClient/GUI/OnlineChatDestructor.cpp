@@ -48,7 +48,7 @@ private:
 };
 // Nothing defines this name; its pin is the five-byte ILT ?j_0004598f@@YAXXZ
 // (game/gen_small/thunks_033.cpp, matched gen-thunk, target 0x00879A30), so bind it there.
-#pragma comment(linker, "/alternatename:??1InGameChatSlot@@QAE@XZ=?j_0004598f@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1InGameChatSlot@@QAE@XZ=?bfmeDetach@Gen_00479A30@@QAEXXZ")
 
 void _bfme_closeAptScreen( const AsciiString &name );
 

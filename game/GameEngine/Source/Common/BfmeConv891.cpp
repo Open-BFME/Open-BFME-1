@@ -5,7 +5,7 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCallFBB@BfmeGlobFBB@@QAEDPAX00@Z=?j_0000f844@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallFBC@BfmeObjFBC@@QAEDPAX0H0@Z=?j_00005c4a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeFindFBD@BfmeGlobFBD@@QAEPAUBfmeObjFBD@@PAX@Z=?j_0001f253@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFindFBD@BfmeGlobFBD@@QAEPAUBfmeObjFBD@@PAX@Z=?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")
 #pragma comment(linker, "/alternatename:?bfmeRunFBG@BfmeItemFBG@@QAEXH@Z=?j_00031228@@YAXXZ")
 #define _STLP_NO_EXCEPTIONS 1
 #define _STLP_USE_STATIC_LIB 1

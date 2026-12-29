@@ -1,6 +1,6 @@
 // 0x00762900 touches W3DModelDraw's witnessed m_curState at +0x14, but has
 // ?bfmeApplyGI@BfmePrimaryGI@@QAEXM@Z is pinned at 0x0003F215 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_030.cpp already defines as ?j_0003f215@@YAXXZ (matched gen-thunk, route 0x0075BAF0 = 139 B ?setCurAnimDurationInMsec@W3DModelDraw@@IAE_NM@Z); nothing defines the name. Bind the call there.
-#pragma comment(linker, "/alternatename:?bfmeApplyGI@BfmePrimaryGI@@QAEXM@Z=?j_0003f215@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeApplyGI@BfmePrimaryGI@@QAEXM@Z=?setCurAnimDurationInMsec@W3DModelDraw@@IAE_NM@Z")
 
 // no named caller or vtable entry. Keep the method address-derived.
 

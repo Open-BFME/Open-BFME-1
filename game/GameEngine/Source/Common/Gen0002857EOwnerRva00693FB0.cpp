@@ -195,7 +195,7 @@ private:
 
 // Retail calls the finishRemoval body through the incremental-link thunk at
 // 0x00046D8A, so the object must name the thunk itself.
-extern void j_00046d8a();
+extern "C" void __identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z")() throw(...);
 
 void Gen0002857EOwner::Rva00693FB0()
 {
@@ -241,7 +241,7 @@ void Gen0002857EOwner::Rva00693FB0()
 			}
 
 			typedef void (Gen0002857EOwner::*FinishRemoval)(Gen0002857E *value);
-			union { void (*fn)(); FinishRemoval call; } finish = { j_00046d8a };
+			union { void (*fn)(); FinishRemoval call; } finish = { __identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z") };
 			(this->*finish.call)(reinterpret_cast<Gen0002857E *>(record));
 			record->~BfmeRecordBQ();
 			::operator delete(record);

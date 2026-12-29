@@ -1,6 +1,6 @@
-extern void j_00041141();
+extern "C" void __identifier("?createAptScreenInGameChat@@YGPAXPAX@Z")() throw(...);
 
 unsigned int Rva005165C0Constant()
 {
-	return (unsigned int)j_00041141;
+	return (unsigned int)__identifier("?createAptScreenInGameChat@@YGPAXPAX@Z");
 }

@@ -63,7 +63,7 @@ public:
 	Bool m_95;
 };
 
-#pragma comment(linker, "/alternatename:??0BaseHeightMapFloorElement@@QAE@XZ=?j_000253f6@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0BaseHeightMapFloorElement@@QAE@XZ=??0BfmeHostBG@@QAE@XZ")
 
 // 0x006F87D0: the element's own transfer (ledger row keeps the opaque name).
 class BfmeAgentBG;

@@ -93,7 +93,7 @@ public:
 
 // Nothing defines this name; its pin is the five-byte ILT ?j_0000e4a8@@YAXXZ
 // (game/gen_small/thunks_006.cpp, matched gen-thunk, target 0x005CBDC0), so bind it there.
-#pragma comment(linker, "/alternatename:?bfmeDeleteSelf@BfmeOwnedD@@QAEPAXI@Z=?j_0000e4a8@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDeleteSelf@BfmeOwnedD@@QAEPAXI@Z=?rva001CBDC0@Object@@QAEX_N@Z")
 
 inline BfmeOwnedD **bfmeCopyOwned(BfmeOwnedD **destination, BfmeOwnedD **first, BfmeOwnedD **last)
 {

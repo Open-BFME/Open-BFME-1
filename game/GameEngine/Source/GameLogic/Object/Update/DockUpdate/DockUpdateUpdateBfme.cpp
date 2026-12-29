@@ -169,7 +169,7 @@ public:
 extern void j_0000156e();
 
 extern void j_0000b95b();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_00026f62();
 extern void j_0003251f();
 extern void j_0003d424();
@@ -273,7 +273,7 @@ UpdateSleepTime DockUpdate::update()
 		if (thingTemplate->isKindOf(KINDOF_SUPPLY_SOURCE))
 		{
 			FindObjectByIDCall findObjectByID;
-			findObjectByID.freeFunction = j_0001f253;
+			findObjectByID.freeFunction = __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 			Object *docker = (((Rva00367E30Logic *)TheGameLogic)->*findObjectByID.memberFunction)(
 				positionIndex);
 			IsKindOfCall isKindOf;

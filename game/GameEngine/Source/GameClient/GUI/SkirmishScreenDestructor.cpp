@@ -120,10 +120,9 @@ class Gen_uwm_0004598f
 {
 public:
 	~Gen_uwm_0004598f();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0004598f@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1Gen_uwm_0004598f@@QAE@XZ=?j_0004598f@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0004598f@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:??1Gen_uwm_0004598f@@QAE@XZ=?bfmeDetach@Gen_00479A30@@QAEXXZ")
 
 private:
 	void *m_vftable;

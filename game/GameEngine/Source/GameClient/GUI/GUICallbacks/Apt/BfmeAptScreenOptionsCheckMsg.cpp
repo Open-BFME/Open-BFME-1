@@ -308,7 +308,7 @@ public:
 
 extern void *g_Va012F4AE4;
 extern unsigned char g_optByte12F4AD0;
-void j_00048a4a();
+extern "C" void __identifier("?bfmeToggleAK@BfmeOwnAK@@QAEXH@Z")() throw(...);
 extern unsigned char g_optFlag12F4AD8;
 extern unsigned char g_optFlag12F4AD9;
 extern unsigned char g_optFlag12F4ADA;
@@ -412,7 +412,7 @@ int BfmeAptScreenOptions::_bfme_checkMsg(int msg, void *control, void *data)
                 {
                     if (currentPosition-selected > 0 && current != 3 && selected < m_defaultResolution)
                     {
-                        void (*data)() = j_00048a4a;
+                        void (*data)() = __identifier("?bfmeToggleAK@BfmeOwnAK@@QAEXH@Z");
                         union MethodBits { unsigned int words[2]; FunctorMethod member; } method;
                         method.words[0] = (unsigned int)data; method.words[1] = 0;
                         bfmeSendZB((void *)1, &TheGameText->fetch("APT:Warning"), &TheGameText->fetch("APT:DetailTooHigh"), BfmeTagZB(FunctorBinding(method.member, (FunctorTarget *)this)));

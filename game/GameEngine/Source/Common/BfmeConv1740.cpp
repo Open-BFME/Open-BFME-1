@@ -21,7 +21,7 @@ class GameLogic
 // a matched caller to GameLogic::findObjectByID.  Reference that name through
 // the project-wide thunk convention and apply the callee's __thiscall
 // "BfmeObjAN *(int)" shape at the call.
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 
 typedef BfmeObjAN *(GameLogic::*BfmeFindANCall)(int);
 
@@ -47,7 +47,7 @@ bool __cdecl bfmeCheckAN(void)
 		BfmeFindANCall asFind;
 	} callee;
 
-	callee.asThunk = j_0001f253;
+	callee.asThunk = __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 
 	BfmeObjAN *object = (TheGameLogic->*callee.asFind)(((ClientRoot4120 *)TheGameClient)->m_bfmeIdAN);
 

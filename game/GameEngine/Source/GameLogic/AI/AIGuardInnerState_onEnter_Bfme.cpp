@@ -216,7 +216,7 @@ typedef Real (PolygonTrigger::*GetAreaValueCall)() const;
 
 
 extern void j_00007ad6();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_000241fe();
 extern "C" void __identifier("?findTeamByID@TeamFactory@@QAEPAVTeam@@I@Z")() throw(...);
 extern void j_00045a02();
@@ -233,7 +233,7 @@ inline Object *findBfmeObject(GameLogic *logic, Int id)
 		void *asVoid;
 		FindObjectByIDCall asMember;
 	} findObjectCast;
-	findObjectCast.asVoid = (void *)j_0001f253;
+	findObjectCast.asVoid = (void *)__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 	return (logic->*findObjectCast.asMember)(id);
 }
 
@@ -260,7 +260,7 @@ StateReturnType AIGuardInnerState::onEnter()
 			void *asVoid;
 			FindObjectByIDCall asMember;
 		} findObjectCast;
-		findObjectCast.asVoid = (void *)j_0001f253;
+		findObjectCast.asVoid = (void *)__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 		Object *targetObject = (TheGameLogic->*findObjectCast.asMember)(
 			machine->m_targetToGuard);
 		union

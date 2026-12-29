@@ -95,12 +95,12 @@ class BfmeThingVMZ
 public:
 	void bfmeGo1VMZ(int image, int index, float a, float b, float c, float d);
 };
-extern void j_00015451();
+extern "C" void __identifier("?bfmeGo1VMZ@BfmeThingVMZ@@QAEXHHHHHH@Z")() throw(...);
 typedef void (BfmeThingVMZ::*BfmeGo1VMZCall)(int image, int index, float a, float b, float c, float d);
 static __forceinline BfmeGo1VMZCall bfmeGo1VMZThroughIlt()
 {
 	union { void (*raw)(); BfmeGo1VMZCall member; } call;
-	call.raw = j_00015451;
+	call.raw = __identifier("?bfmeGo1VMZ@BfmeThingVMZ@@QAEXHHHHHH@Z");
 	return call.member;
 }
 

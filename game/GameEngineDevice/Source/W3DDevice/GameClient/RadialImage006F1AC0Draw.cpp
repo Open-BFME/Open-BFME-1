@@ -124,7 +124,7 @@ struct Render006F1AC0 {
  // symbols.csv already pins this name at that body; bind it to the rowed
  // thunk so the reference is defined (alias_guard follows the thunk to the
  // pin's body, and the call-site codegen is unchanged).
- #pragma comment(linker, "/alternatename:?setTexture006EB000@Render006F1AC0@@QAEXABVBFMEWaterTrackTextureHandle@@@Z=?j_00032f51@@YAXXZ")
+ #pragma comment(linker, "/alternatename:?setTexture006EB000@Render006F1AC0@@QAEXABVBFMEWaterTrackTextureHandle@@@Z=?method@Rva006EB000@@QAEXABVRva006EB000TextureRef@@@Z")
  void tri006EB070(const Pair006F1AC0 &a,const Pair006F1AC0 &b,const Pair006F1AC0 &c,const Pair006F1AC0 &u,const Pair006F1AC0 &v,const Pair006F1AC0 &w,unsigned long color) { ((Render2DClass *)this)->Add_Tri((const Vector2 &)a,(const Vector2 &)b,(const Vector2 &)c,(const Vector2 &)u,(const Vector2 &)v,(const Vector2 &)w,color); }
 };
 struct RadialImage006F1AC0 {

@@ -106,7 +106,7 @@ extern GlobalData *TheWritableGlobalData;
 
 Bool DoesCommandRequireACommandID(NetCommandType type);
 // The call target is ILT 0x00015B72 (body 0x00682D20, NetworkUtil.cpp).
-#pragma comment(linker, "/alternatename:?DoesCommandRequireACommandID@@YA_NW4NetCommandType@@@Z=?j_00015b72@@YAXXZ")
+#pragma comment(linker, "/alternatename:?DoesCommandRequireACommandID@@YA_NW4NetCommandType@@@Z=?DoesCommandRequireACommandID@@YAHW4NetCommandType@@@Z")
 UnsignedShort GenerateNextCommandID();
 void PopulateInGameDiplomacyPopup();
 

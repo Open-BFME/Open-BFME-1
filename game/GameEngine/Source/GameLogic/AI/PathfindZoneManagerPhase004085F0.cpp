@@ -29,7 +29,7 @@ public:
 };
 
 // ILT to the cell-pair merge 0x00406EC0. Its matched unit spells PathfindCell as a struct.
-extern void j_0001ea06();
+extern "C" void __identifier("?merge@PairMerge00406EC0@@QAEXPBUPathfindCell@@0@Z")() throw(...);
 
 class PathfindZoneManager
 {
@@ -38,7 +38,7 @@ class PathfindZoneManager
 	{
 		typedef void (PathfindZoneManager::*Merge)( const PathfindCell *, const PathfindCell * );
 		union { void (*raw)(); Merge member; } call;
-		call.raw = j_0001ea06;
+		call.raw = __identifier("?merge@PairMerge00406EC0@@QAEXPBUPathfindCell@@0@Z");
 		(this->*call.member)( a, b );
 	}
 

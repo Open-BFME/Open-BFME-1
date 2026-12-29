@@ -6,7 +6,7 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeAdd1024@BfmeTab1024@@QAEXHH@Z=?add@Rva8D0D80Table@@QAEXPAVRva8D0D80String@@PAVRva8D0D80Value@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeFind1024@BfmeM1024@@QAEPAVBfmeV1024@@H@Z=?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z")
-#pragma comment(linker, "/alternatename:?bfmeSlot1024@BfmeSlots1024@@QAEPAPAVBfmeV1024@@H@Z=?j_000100a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeSlot1024@BfmeSlots1024@@QAEPAPAVBfmeV1024@@H@Z=??A?$hash_map@VAsciiString@@W4Rva00469FC0Mapped@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva00469FC0Mapped@@@_STL@@@6@@_STL@@QAEAAW4Rva00469FC0Mapped@@ABVAsciiString@@@Z")
 // stlport
 #include <deque>
 #include <windows.h>

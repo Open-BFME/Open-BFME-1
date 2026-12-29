@@ -140,7 +140,7 @@ extern void j_0001dbba();
 extern void j_00020824();
 extern void j_0001da34();
 extern void j_00037a56();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 class Rva00239AF0
 {
 public:
@@ -200,7 +200,7 @@ void Rva00239AF0::rva00239AF0(const AsciiString &name,
 		}
 
 		typedef Object *(GameLogic::*FnFind)(Int);
-		union { void (*fn)(); FnFind call; } uFind = { j_0001f253 };
+		union { void (*fn)(); FnFind call; } uFind = { __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z") };
 		BfmeMemberIndexNode *memberIndex =
 			*(BfmeMemberIndexNode **)((char *)this + 0x30);
 		BfmeMemberIndexNode *entry = memberIndex->m_next;

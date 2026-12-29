@@ -73,7 +73,7 @@ public:
 
 // Retail calls these two UpdateModule members through incremental-link thunks.
 extern void j_000202a7();
-extern void j_000157da();
+extern "C" void __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")() throw(...);
 
 __forceinline UnsignedInt *minimum(UnsignedInt *a, UnsignedInt *b)
 {
@@ -154,6 +154,6 @@ void PoisonedBehavior::startPoisonedEffects(const DamageInfo *damageInfo)
 		drawable->setTintStatus();
 
 	typedef void (UpdateModule::*Fn)(Object *, UpdateSleepTime);
-	union { void (*fn)(); Fn call; } u = { j_000157da };
+	union { void (*fn)(); Fn call; } u = { __identifier("?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z") };
 	(this->*u.call)(getObject(), calcSleepTimeInline(this));
 }

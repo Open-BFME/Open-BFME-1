@@ -521,7 +521,7 @@ struct Gen_uw_0002e866
 	Gen_00943CF0_Node *head;
 	~Gen_uw_0002e866();
 	// The call target is ILT 0x0002E866 (body 0x00712E90, _Slist_base destructor).
-	#pragma comment(linker, "/alternatename:??1Gen_uw_0002e866@@QAE@XZ=?j_0002e866@@YAXXZ")
+	#pragma comment(linker, "/alternatename:??1Gen_uw_0002e866@@QAE@XZ=??1?$slist@PAVRenderObjClass@@V?$allocator@PAVRenderObjClass@@@_STL@@@_STL@@QAE@XZ")
 };
 
 // The six copied floats and the scale field are witnessed by retail

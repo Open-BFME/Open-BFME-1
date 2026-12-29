@@ -4,8 +4,8 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeBase1028@BfmeA1028@@QAEXH@Z=??0ThreadClass@@QAE@PBD@Z")
-#pragma comment(linker, "/alternatename:?bfmeFill1028@BfmeSub1028@@QAEXPAH0@Z=?j_00021562@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeReport1028@@YAXHHPADH@Z=?j_00027aac@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeFill1028@BfmeSub1028@@QAEXPAH0@Z=?insert_unique@?$_Rb_tree@W4Rva00768A00Key@@W41@U?$_Identity@W4Rva00768A00Key@@@_STL@@U?$less@W4Rva00768A00Key@@@3@V?$allocator@W4Rva00768A00Key@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4Rva00768A00Key@@U?$_Nonconst_traits@W4Rva00768A00Key@@@_STL@@@_STL@@_N@2@ABW4Rva00768A00Key@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeReport1028@@YAXHHPADH@Z=?GetGameClientRandomValue@@YAHHHPADH@Z")
 #pragma comment(linker, "/alternatename:?bfmeSet1028@BfmeSet1028@@QAEXH@Z=?Set_Font@Render2DSentenceClass@@QAEXPAVFontCharsClass@@@Z")
 // Open-BFME5 conversions.
 

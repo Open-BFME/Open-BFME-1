@@ -90,10 +90,9 @@ class EvaMessageVector
 {
 public:
 	void assign( const EvaMessageVector &that );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00031dbd@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?assign@EvaMessageVector@@QAEXABV1@@Z=?j_00031dbd@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00031dbd@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?assign@EvaMessageVector@@QAEXABV1@@Z=??4?$vector@UEvaMessageInfo@@V?$allocator@UEvaMessageInfo@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")
 	Int size( void ) const { return m_end - m_begin; }
 
 private:
@@ -115,10 +114,9 @@ public:
 			// against, so bind it there.
 			#pragma comment(linker, "/alternatename:?destroy@EvaSideSoundVector@@QAEXXZ=?j_00037bf0@@YAXXZ")
 			assign( that );
-			// Nothing defines this name; its pin is the five-byte ILT ?j_00033e1a@@YAXXZ, a matched
-			// gen-thunk that pin_consistency routes to the body the call was byte-matched
-			// against, so bind it there.
-			#pragma comment(linker, "/alternatename:?assign@EvaSideSoundVector@@QAEXABV1@@Z=?j_00033e1a@@YAXXZ")
+			// Nothing defines this name; its pin is the five-byte ILT ?j_00033e1a@@YAXXZ. The
+			// stub jumps to a matched body under another name, so bind that body.
+			#pragma comment(linker, "/alternatename:?assign@EvaSideSoundVector@@QAEXABV1@@Z=?_M_copy_from@?$hashtable@URva00424380Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00424380ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00424380Value@@@7@@_STL@@QAEXABV12@@Z")
 		}
 		return *this;
 	}
@@ -154,10 +152,9 @@ class EvaCheckVector
 {
 public:
 	void resize( Int count, EvaCheck value );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000247da@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?resize@EvaCheckVector@@QAEXHUEvaCheck@@@Z=?j_000247da@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000247da@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?resize@EvaCheckVector@@QAEXHUEvaCheck@@@Z=?resize@EvaCheckVecBase@@QAEXHUEvaCheck@@@Z")
 
 private:
 	char m_unported[0x0c];

@@ -6,7 +6,7 @@
 #include "basetype.h"
 
 extern "C" void __identifier("bfmeRetailCritterDesyncLog")() throw(...);
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_00031a7f();
 extern void j_0003a4e5();
 extern void j_000296b8();
@@ -122,7 +122,7 @@ bool Rva00170680ApproachPath::computePath()
     if (!forceRepath && TheGameLogic->m_frame - frame50 < 5)
         return true;
     frame50 = TheGameLogic->m_frame;
-    Rva00170680Object *victim = CALL(Rva0009A510,TheGameLogic,j_0001f253)(objectID68);
+    Rva00170680Object *victim = CALL(Rva0009A510,TheGameLogic,__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z"))(objectID68);
     if (victim)
     {
         Rva00170680Object *source = machine->m_owner;

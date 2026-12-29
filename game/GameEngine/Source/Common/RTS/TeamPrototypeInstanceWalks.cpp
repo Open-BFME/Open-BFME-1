@@ -188,7 +188,7 @@ public:
 // Nothing defines this name; retail reaches 0x004f2770 through the five-byte
 // ILT ?j_00047172@@YAXXZ (game/gen_small/thunks_034.cpp, matched), so bind it
 // there instead of inventing a body.
-#pragma comment(linker, "/alternatename:?countObjects@Rva00047172TeamCall@@QAEHV?$BitFlags@$0MA@@@0@Z=?j_00047172@@YAXXZ")
+#pragma comment(linker, "/alternatename:?countObjects@Rva00047172TeamCall@@QAEHV?$BitFlags@$0MA@@@0@Z=?countObjects@Team@@QAEHV?$BitFlags@$0HE@@@0@Z")
 
 class TeamTemplateInfo
 {

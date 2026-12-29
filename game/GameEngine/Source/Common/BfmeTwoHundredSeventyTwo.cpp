@@ -8,7 +8,7 @@ int bfmeMakeOX(void *one);
 // (game/gen_small/thunks_002.cpp, matched gen-thunk, target 0x004a30d0), so bind it there.
 #pragma comment(linker, "/alternatename:?bfmeMakeOX@@YAHPAX@Z=?j_00006b9a@@YAXXZ")
 // ?bfmeAssignPL@BfmeThingPL@@QAEXPAD0@Z is pinned at 0x0002B297 (symbols.csv), the 5-byte ILT that game/gen_small/thunks_020.cpp already defines as ?j_0002b297@@YAXXZ (matched gen-thunk, route 0x000A5810 = 152 B ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z); nothing defines the name. Bind the call there.
-#pragma comment(linker, "/alternatename:?bfmeAssignPL@BfmeThingPL@@QAEXPAD0@Z=?j_0002b297@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeAssignPL@BfmeThingPL@@QAEXPAD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z")
 
 class BfmeThingPL
 {

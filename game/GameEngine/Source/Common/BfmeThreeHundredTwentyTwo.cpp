@@ -12,10 +12,9 @@ class BfmeMapRT
 {
 public:
 	void *bfmeFindRT(void *key);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0000c7fc@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeFindRT@BfmeMapRT@@QAEPAXPAX@Z=?j_0000c7fc@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000c7fc@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeFindRT@BfmeMapRT@@QAEPAXPAX@Z=??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@URva00080700Value@@URva00080700KeyOfValue@@U?$less@VAsciiString@@@_STL@@V?$allocator@URva00080700Value@@@5@@_STL@@ABEPAU?$_Rb_tree_node@URva00080700Value@@@1@ABVAsciiString@@@Z")
 	BfmeSlotRT *bfmeAtRT(void *key, void *what);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0002d74a@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched

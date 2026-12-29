@@ -64,10 +64,9 @@ class BfmeSub928C
 {
 public:
 	void bfmeTail928C(void *p);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b526@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeTail928C@BfmeSub928C@@QAEXPAX@Z=?j_0002b526@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0002b526@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeTail928C@BfmeSub928C@@QAEXPAX@Z=?bfmeSetABK@BfmeColourABK@@QAEXH@Z")
 };
 
 class BfmeThing928C
@@ -132,9 +131,8 @@ class BfmeSub928F
 {
 public:
 	void bfmeTail928F();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00007ea5@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00007ea5@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:?bfmeTail928F@BfmeSub928F@@QAEXXZ=?freeAllTextures@W3DShadowTextureManager@@QAEXXZ")
 };
 
@@ -161,9 +159,8 @@ public:
 	void bfmeGo928F();
 	void bfmeOne928F();
 	void bfmeTwo928F();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c9a9@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c9a9@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:?bfmeTwo928F@BfmeThing928F@@QAEXXZ=?releaseLists@Rva007AEB10Owner@@QAEXXZ")
 
 	void *m_pad00;

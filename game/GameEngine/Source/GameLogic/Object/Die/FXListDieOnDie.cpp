@@ -65,7 +65,7 @@ extern GameLogic *TheGameLogic;
 extern void j_00011f77();
 extern void j_00022bba();
 extern void j_0001bb21();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 
 
 class FXListDie
@@ -105,7 +105,7 @@ void FXListDie::onDie(const DamageInfo *damageInfo)
 	{
 		typedef Object *(GameLogic::*FindCall)(ObjectID);
 		union { void *asVoid; FindCall asMember; } findCast;
-		findCast.asVoid = (void *)j_0001f253;
+		findCast.asVoid = (void *)__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 		Object *damageDealer = (TheGameLogic->*findCast.asMember)(
 			info->m_sourceID);
 		FXList *fxList = (FXList *)moduleData->m_defaultDeathFX;

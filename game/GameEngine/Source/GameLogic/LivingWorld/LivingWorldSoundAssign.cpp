@@ -3,9 +3,8 @@
 #include "Common/AsciiString.h"
 
 class Xfer;
-
-extern void j_00002c2a(void);
-extern void j_0003afe4(void);
+extern "C" void __identifier("?Rva0061C060@LivingWorldSound@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeGoJZ@BfmeThingJZ@@QAEXXZ")() throw(...);
 
 class LivingWorldSoundThunkCall
 {
@@ -85,7 +84,7 @@ LivingWorldSound &LivingWorldSound::operator=( const LivingWorldSound &that )
 	if ( this != &that )
 	{
 		typedef void (LivingWorldSoundThunkCall::*BfmeTwoNA)(void);
-		LIVING_WORLD_SOUND_THUNK_CALL(this, BfmeTwoNA, j_0003afe4)();
+		LIVING_WORLD_SOUND_THUNK_CALL(this, BfmeTwoNA, __identifier("?bfmeGoJZ@BfmeThingJZ@@QAEXXZ"))();
 
 		m_name = that.m_name;
 
@@ -103,7 +102,7 @@ LivingWorldSound &LivingWorldSound::operator=( const LivingWorldSound &that )
 		if ( static_cast<unsigned int>( that.m_playState ) >= 5 && m_sound.m_ptr != 0 )
 		{
 			typedef void (LivingWorldSoundThunkCall::*BfmeOneNA)(void);
-			LIVING_WORLD_SOUND_THUNK_CALL(this, BfmeOneNA, j_00002c2a)();
+			LIVING_WORLD_SOUND_THUNK_CALL(this, BfmeOneNA, __identifier("?Rva0061C060@LivingWorldSound@@QAEXXZ"))();
 		}
 	}
 

@@ -35,10 +35,9 @@ class BfmeThingBI
 {
 public:
 	AsciiStringBI bfmeNameBI(void) throw();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00012a7b@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeNameBI@BfmeThingBI@@QAE?AVAsciiStringBI@@XZ=?j_00012a7b@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00012a7b@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeNameBI@BfmeThingBI@@QAE?AVAsciiStringBI@@XZ=?method@Gen_007622C0@@QBE?AVAsciiString@@XZ")
 };
 
 // Retail calls the five-byte ILT entry for 0x765b70 with this signature.

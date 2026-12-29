@@ -4,7 +4,7 @@
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeAppendAAV@BfmeMsgAAV@@QAEXH@Z=?j_00001370@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeClearAAV@@YAXH@Z=?j_0002cfa7@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeClearAAV@@YAXH@Z=?InitRandom@@YAXI@Z")
 #pragma comment(linker, "/alternatename:?bfmeGoAAV@Shell40D9@@QAEX_N@Z=?j_000428ed@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeShowAAV@Shell40D9@@QAEXXZ=?j_00006aaa@@YAXXZ")
 extern "C" void __identifier("?push@U4Sink0060D3B0@@QAEX_N0@Z")() throw(...);

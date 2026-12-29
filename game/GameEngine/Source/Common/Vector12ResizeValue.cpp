@@ -45,9 +45,8 @@ void Rva007705D0Vector::resizeValue(
 	else
 	{
 		fillInsert(m_end, newSize - oldSize, value);
-		// Nothing defines this name; its pin is the five-byte ILT ?j_0001ceef@@YAXXZ, a matched
-		// gen-thunk that pin_consistency routes to the body the call was byte-matched
-		// against, so bind it there.
-		#pragma comment(linker, "/alternatename:?fillInsert@Rva007705D0Vector@@QAEXPAURva007705D0Element@@IABU2@@Z=?j_0001ceef@@YAXXZ")
+		// Nothing defines this name; its pin is the five-byte ILT ?j_0001ceef@@YAXXZ. The
+		// stub jumps to a matched body under another name, so bind that body.
+		#pragma comment(linker, "/alternatename:?fillInsert@Rva007705D0Vector@@QAEXPAURva007705D0Element@@IABU2@@Z=?_M_fill_insert@?$vector@URva0076D560Record@@V?$allocator@URva0076D560Record@@@_STL@@@_STL@@QAEXPAURva0076D560Record@@IABU3@@Z")
 	}
 }

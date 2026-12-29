@@ -9,7 +9,7 @@ extern void j_00001ece();
 extern void j_0000a7db();
 extern void j_0000d6ed();
 extern void j_00010343();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 struct Rva006A1C60Coord {
 	float x,y,z;
 };
@@ -49,7 +49,7 @@ struct Rva006A1C60Logic {
 		typedef Rva006A1C60Object *(Rva006A1C60Logic::*Fn)(unsigned);
 		union {void (*p)();
 			Fn f;} u;
-		u.p=j_0001f253;
+		u.p=__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 		return (this->*u.f)(id);
 	}
 };

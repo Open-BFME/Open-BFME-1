@@ -11,10 +11,9 @@ class BfmeListEAY
 {
 public:
 	void bfmeEraseEAY(BfmeNodeEAY *node);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00035f12@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeEraseEAY@BfmeListEAY@@QAEXPAVBfmeNodeEAY@@@Z=?j_00035f12@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00035f12@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeEraseEAY@BfmeListEAY@@QAEXPAVBfmeNodeEAY@@@Z=?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VPlayerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VPlayerInfo@@@_STL@@@3@UAsciiComparator@@V?$allocator@U?$pair@$$CBVAsciiString@@VPlayerInfo@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VPlayerInfo@@@_STL@@@2@@Z")
 
 	BfmeNodeEAY *m_bfmeHeadEAY;
 	int m_bfmeCountEAY;
@@ -24,15 +23,13 @@ class BfmeMsgEAY
 {
 public:
 	BfmeMsgEAY();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000171fc@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??0BfmeMsgEAY@@QAE@XZ=?j_000171fc@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000171fc@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:??0BfmeMsgEAY@@QAE@XZ=??0PeerRequest@@QAE@XZ")
 	~BfmeMsgEAY();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00016bd5@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:??1BfmeMsgEAY@@QAE@XZ=?j_00016bd5@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00016bd5@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:??1BfmeMsgEAY@@QAE@XZ=??1PeerRequest@@QAE@XZ")
 
 	int m_bfmeKindEAY;
 	unsigned char m_bfmeBodyEAY[0x190];

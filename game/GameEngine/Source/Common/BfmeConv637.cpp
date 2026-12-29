@@ -20,10 +20,9 @@ class BfmeXCQE
 {
 public:
 	char bfmeKindCQE();
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00012e3b@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeKindCQE@BfmeXCQE@@QAEDXZ=?j_00012e3b@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_00012e3b@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeKindCQE@BfmeXCQE@@QAEDXZ=?isDrawableEffectivelyHidden@Drawable@@QBE_NXZ")
 	void bfmeRunCQE(int value);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_00008337@@YAXXZ, a matched
 	// gen-thunk that pin_consistency routes to the body the call was byte-matched

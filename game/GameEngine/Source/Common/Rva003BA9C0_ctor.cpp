@@ -49,7 +49,7 @@ public:
 	void *m_end;
 };
 
-#pragma comment(linker, "/alternatename:??0BfmeLegendStringVec@@QAE@ABU0@@Z=?j_00015474@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0BfmeLegendStringVec@@QAE@ABU0@@Z=??0?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@ABV01@@Z")
 
 class Rva003BA9C0Range
 {

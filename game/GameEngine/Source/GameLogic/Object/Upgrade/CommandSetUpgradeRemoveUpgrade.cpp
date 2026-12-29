@@ -13,8 +13,7 @@
 #include "../../../../Include/Common/ScalarTypes.h"
 
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-
-extern void j_000220c5();
+extern "C" void __identifier("?compare@?$StringBase@D@@QBEHABV1@@Z")() throw(...);
 
 class Object
 {
@@ -105,7 +104,7 @@ void CommandSetUpgrade::removeUpgrade()
 	{
 		void (*function)();
 		CompareThunk call;
-	} compare = { j_000220c5 };
+	} compare = { __identifier("?compare@?$StringBase@D@@QBEHABV1@@Z") };
 	if ((object->m_commandSetStringOverride.*compare.call)(
 			*(const AsciiString *)((const char *)m_moduleData + 0x70)) == 0)
 		((Rva0022A620Obj *)object)->set("");

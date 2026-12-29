@@ -21,7 +21,7 @@ VeterancyCrateCollide::~VeterancyCrateCollide()
 // carry the real signature so the call sites keep their exact code shape.
 extern void j_0001fde3();
 extern void j_0002a239();
-extern void j_00019ff1();
+extern "C" void __identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ")() throw(...);
 extern void j_00020824();
 extern void j_0000a001();
 extern void j_00025ef5();
@@ -79,7 +79,7 @@ Bool VeterancyCrateCollide::isValidToExecute(const Object *other) const
 		return false;
 
 	typedef Bool (BfmeObjectCall::*AboveTerrainCall)() const;
-	union { void (*fn)(); AboveTerrainCall call; } uAbove = { j_00019ff1 };
+	union { void (*fn)(); AboveTerrainCall call; } uAbove = { __identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ") };
 	if ((reinterpret_cast<const BfmeObjectCall *>(other)->*uAbove.call)())
 		return false;
 

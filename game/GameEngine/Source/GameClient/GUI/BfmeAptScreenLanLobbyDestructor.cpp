@@ -201,7 +201,7 @@ extern GameEngine *TheGameEngine;
 extern GameWindowManager *TheWindowManager;
 
 extern void j_00010f8c();
-extern void j_0001d9cb();
+extern "C" void __identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ")() throw(...);
 
 
 
@@ -251,7 +251,7 @@ BfmeAptScreenLanLobby::~BfmeAptScreenLanLobby()
 			BfmeRetString name("AptLanLobby::InitGadgets");
 			_bfme_closeAptScreen(reinterpret_cast<const AsciiString &>(name));
 		}
-		((void (__fastcall *)(BfmeAptScreenLanLobby *))j_0001d9cb)(this);
+		((void (__fastcall *)(BfmeAptScreenLanLobby *))__identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ"))(this);
 		m_prefs.slot03();
 		if (TheWindowManager)
 			TheWindowManager->slot40();
@@ -264,7 +264,7 @@ BfmeAptScreenLanLobby::~BfmeAptScreenLanLobby()
 #pragma comment(linker, "/alternatename:??1BfmeE976@@QAE@XZ=?j_0000b42e@@YAXXZ")
 // Nothing defines ??1LanLobbyTail@@QAE@XZ; its pin 0x0004598F is thunks_033.cpp,
 // so bind the declaration there instead of giving it a second body.
-#pragma comment(linker, "/alternatename:??1LanLobbyTail@@QAE@XZ=?j_0004598f@@YAXXZ")
+#pragma comment(linker, "/alternatename:??1LanLobbyTail@@QAE@XZ=?bfmeDetach@Gen_00479A30@@QAEXXZ")
 // Nothing defines ??1LanLobbyUserNamePrefs@@QAE@XZ; its pin 0x00040DB3 is thunks_029.cpp,
 // so bind the declaration there instead of giving it a second body.
 #pragma comment(linker, "/alternatename:??1LanLobbyUserNamePrefs@@QAE@XZ=?j_00040db3@@YAXXZ")

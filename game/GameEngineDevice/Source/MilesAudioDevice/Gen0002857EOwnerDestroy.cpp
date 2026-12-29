@@ -65,9 +65,9 @@ public:
 // Retail reaches the owner helpers and the object's destructor through the
 // ILT thunks ?j_0001902e, ?j_00046d8a and ?j_0003dad2; the calls are routed
 // through compile-time constant member pointers so they stay direct calls.
-extern void j_0001902e();
-extern void j_00046d8a();
-extern void j_0003dad2();
+extern "C" void __identifier("?Rva00693B00@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z")() throw(...);
+extern "C" void __identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("??1BfmeRecordBQ@@QAE@XZ")() throw(...);
 
 class Gen0002857EOwner
 {
@@ -90,7 +90,7 @@ void Gen0002857EOwner::destroy(Gen0002857E *value, int deferred)
 
 	if (!deferred)
 	{
-		union { void (*fn)(); OwnerCall call; } u = { j_0001902e };
+		union { void (*fn)(); OwnerCall call; } u = { __identifier("?Rva00693B00@Gen0002857EOwner@@QAEXPAVGen0002857E@@@Z") };
 		(this->*u.call)(value);
 	}
 
@@ -114,11 +114,11 @@ void Gen0002857EOwner::destroy(Gen0002857E *value, int deferred)
 	}
 
 	{
-		union { void (*fn)(); OwnerCall call; } u = { j_00046d8a };
+		union { void (*fn)(); OwnerCall call; } u = { __identifier("?erase@?$hashtable@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVRva00692D50Mapped@@@_STL@@@2@@_STL@@QAEIABVAsciiString@@@Z") };
 		(this->*u.call)(value);
 	}
 	{
-		union { void (*fn)(); ValueCall call; } u = { j_0003dad2 };
+		union { void (*fn)(); ValueCall call; } u = { __identifier("??1BfmeRecordBQ@@QAE@XZ") };
 		(value->*u.call)();
 	}
 	::operator delete(value);

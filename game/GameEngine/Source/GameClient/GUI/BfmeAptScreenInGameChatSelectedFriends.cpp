@@ -277,7 +277,7 @@ extern Rva005127A0InGameChat *g_Rva005127A0InGameChat;
 extern void j_00040584();
 extern void j_00028e25();
 extern void j_0002b878();
-extern void j_0002e0b9();
+extern "C" void __identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z")() throw(...);
 
 struct FunctorSlot
 {
@@ -404,7 +404,7 @@ void AptInGameChat::OnBttnAddFriend( const char *name )
 		}
 
 		( (void( __cdecl * )( int, const UnicodeString &, const UnicodeString &,
-			Rva004C6370 ))j_0002e0b9 )(
+			Rva004C6370 ))__identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z") )(
 			2, title, message, Rva004C5C30(
 				FunctorSlot( j_00028e25 ),
 				FunctorSlot( j_00040584 ) ) );
@@ -444,7 +444,7 @@ void AptInGameChat::OnBttnRemoveFriend( const char *name )
 		}
 
 		( (void( __cdecl * )( int, const UnicodeString &, const UnicodeString &,
-			Rva004C6370 ))j_0002e0b9 )(
+			Rva004C6370 ))__identifier("?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z") )(
 			2, title, message, Rva004C5C30(
 				FunctorSlot( j_0002b878 ),
 				FunctorSlot( j_00040584 ) ) );

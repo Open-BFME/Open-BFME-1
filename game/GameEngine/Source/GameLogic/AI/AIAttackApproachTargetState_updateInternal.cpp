@@ -188,7 +188,7 @@ extern void j_00028f74();
 extern void j_00003b1b();
 extern void j_0000b8ac();
 extern "C" void __identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z")() throw(...);
-extern void j_00019ff1();
+extern "C" void __identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ")() throw(...);
 extern void j_0003a391();
 extern void j_0001bb3f();
 extern void j_00032b46();
@@ -273,7 +273,7 @@ StateReturnType AIAttackApproachTargetState::updateInternal()
   bool viewBlocked=CALL(ViewBlockedQuery,TheAI->rva0c,__identifier("?isAttackViewBlockedByObstacle@Pathfinder@@QAE_NPBVObject@@ABUCoord3D@@01@Z"))(source,source->getPosition(),victim,victim->getPosition());
   if(weapon && CALL(BoolQuery,weapon->rva04,j_0000b8ac)() && inRange) return STATE_SUCCESS;
   if(m_stopIfInRange && weapon && inRange) {
-   if(ai->isDoingGroundMovement() && !CALL(BoolQuery,victim,j_00019ff1)() && !viewBlocked) return STATE_SUCCESS;
+   if(ai->isDoingGroundMovement() && !CALL(BoolQuery,victim,__identifier("?isSignificantlyAboveTerrain@Thing@@QBE_NXZ"))() && !viewBlocked) return STATE_SUCCESS;
   }
   if(rva75) { if(TheGameLogic->m_frame>rva6c) return STATE_FAILURE; return STATE_CONTINUE; }
   if(ai->rva04->rva28 && CALL(IntQuery,source,j_0003a391)()>=17 && !inRange && !CALL(QuickPathQuery,ai,j_00018eb2)(victim->getPosition())) {

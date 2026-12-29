@@ -3,8 +3,7 @@
 // coordinates and query the map plane, different member-thunk callee.
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-
-extern void j_00007851(void);
+extern "C" void __identifier("?bfmeBitA@Gen_0074BAC0@@QBE_NHH@Z")() throw(...);
 
 #define BFME_AT(type, address) (*reinterpret_cast<type *>(address))
 
@@ -57,6 +56,6 @@ Bool Gen006C6EC0Terrain::query(float first, float second)
 		void (*function)(void);
 		MemberThunk member;
 	} thunk;
-	thunk.function = j_00007851;
+	thunk.function = __identifier("?bfmeBitA@Gen_0074BAC0@@QBE_NHH@Z");
 	return (m_map->*thunk.member)(firstCoordinate, secondCoordinate);
 }

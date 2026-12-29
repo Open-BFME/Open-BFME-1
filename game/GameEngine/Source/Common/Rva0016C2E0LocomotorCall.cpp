@@ -6,8 +6,7 @@ extern "C" void _ReadWriteBarrier(void);
 class AIUpdateInterface
 {
 };
-
-extern void j_0003daa5();
+extern "C" void __identifier("?getCurLocomotorSpeed@AIUpdateInterface@@QAEMXZ")() throw(...);
 
 class Rva0016C2E0Controller
 {
@@ -45,7 +44,7 @@ void Rva0016C2E0::run()
 		void (*raw)();
 		SpeedCall member;
 	} call;
-	call.raw = j_0003daa5;
+	call.raw = __identifier("?getCurLocomotorSpeed@AIUpdateInterface@@QAEMXZ");
 	(m_inner->m_controller->m_aiUpdate->*call.member)();
 	_ReadWriteBarrier();
 }

@@ -336,6 +336,6 @@ void Rva00407030::process(PathfindCell **pmap, const IRegion2D &bounds, const IR
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?merge@PairMerge00406EC0@@QAEXPBVPathfindCell@@0@Z=?j_0001ea06@@YAXXZ")
+#pragma comment(linker, "/alternatename:?merge@PairMerge00406EC0@@QAEXPBVPathfindCell@@0@Z=?merge@PairMerge00406EC0@@QAEXPBUPathfindCell@@0@Z")
 
 // Same byte, defined under its row name in PathfindProfileZones00404B10.cpp.

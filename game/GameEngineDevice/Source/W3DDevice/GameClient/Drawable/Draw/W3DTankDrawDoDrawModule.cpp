@@ -486,9 +486,9 @@ void W3DTankDraw::doDrawModule(const Matrix3D* transformMtx)
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?get@BfmeScriptEngineFreezeExtra@@QBEEXZ=?j_00027318@@YAXXZ")
-#pragma comment(linker, "/alternatename:?isTimeFrozenDebugIlt@BfmeScriptEngineDebugFreezeIlt@@QAE_NXZ=?j_0003f23d@@YAXXZ")
-#pragma comment(linker, "/alternatename:?isTimeFrozenScriptIlt@BfmeScriptEngineScriptFreezeIlt@@QAE_NXZ=?j_00003783@@YAXXZ")
-#pragma comment(linker, "/alternatename:?get@Rva000047C8ObjectHeightIlt@@QBEMXZ=?j_000047c8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?get@Rva00012E3BDrawableHiddenIlt@@QBE_NXZ=?j_00012e3b@@YAXXZ")
-#pragma comment(linker, "/alternatename:?get@Rva0003DAA5LocoSpeedIlt@@QAEMXZ=?j_0003daa5@@YAXXZ")
+#pragma comment(linker, "/alternatename:?get@BfmeScriptEngineFreezeExtra@@QBEEXZ=?get@Rva00336EF0ByteField@@QBEEXZ")
+#pragma comment(linker, "/alternatename:?isTimeFrozenDebugIlt@BfmeScriptEngineDebugFreezeIlt@@QAE_NXZ=?isTimeFrozenDebug@ScriptEngine@@QAE_NXZ")
+#pragma comment(linker, "/alternatename:?isTimeFrozenScriptIlt@BfmeScriptEngineScriptFreezeIlt@@QAE_NXZ=?_bfme_isClientFrameFrozen@ScriptEngine@@QAE_NXZ")
+#pragma comment(linker, "/alternatename:?get@Rva000047C8ObjectHeightIlt@@QBEMXZ=?bfmeGetNonnegativePreferredLocomotorHeight@Object@@QBEMXZ")
+#pragma comment(linker, "/alternatename:?get@Rva00012E3BDrawableHiddenIlt@@QBE_NXZ=?isDrawableEffectivelyHidden@Drawable@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:?get@Rva0003DAA5LocoSpeedIlt@@QAEMXZ=?getCurLocomotorSpeed@AIUpdateInterface@@QAEMXZ")

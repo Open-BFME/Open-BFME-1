@@ -123,7 +123,7 @@ struct WaterOpacityView
 
 void bfmeDrawFilterUV(int color, int flags, Coord2D *uvScale);
 // Retail ILT 0x000196A0 -> 0x00716AD0, the matched viewport quad renderer.
-#pragma comment(linker, "/alternatename:?bfmeDrawFilterUV@@YAXHHPAUCoord2D@@@Z=?j_000196a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeDrawFilterUV@@YAXHHPAUCoord2D@@@Z=?ShaderViewportRva00716AD0@@YAXH_NPBUCoord2D@@@Z")
 
 #include "../../../../GameEngine/Include/Common/Enums/FilterTypes.h"
 

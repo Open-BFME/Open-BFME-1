@@ -72,10 +72,9 @@ class UpdateModule:public ObjectModule,public PB_BehaviorModuleInterface,public 
         return m_object;
     }
     void setWakeFrame(Object*,unsigned);
-    // Nothing defines this name; its pin is the five-byte ILT ?j_000157da@@YAXXZ, a matched
-    // gen-thunk that pin_consistency routes to the body the call was byte-matched
-    // against, so bind it there.
-    #pragma comment(linker, "/alternatename:?setWakeFrame@UpdateModule@@QAEXPAVObject@@I@Z=?j_000157da@@YAXXZ")
+    // Nothing defines this name; its pin is the five-byte ILT ?j_000157da@@YAXXZ. The
+    // stub jumps to a matched body under another name, so bind that body.
+    #pragma comment(linker, "/alternatename:?setWakeFrame@UpdateModule@@QAEXPAVObject@@I@Z=?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z")
     unsigned field14;
     int field18,field1c;
 };

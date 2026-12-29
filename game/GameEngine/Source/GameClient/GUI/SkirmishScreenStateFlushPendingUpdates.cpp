@@ -2,8 +2,8 @@
 
 // Retail reaches these two refreshes through ILT thunks 0x00013025 and
 // 0x000176B6, defined by the ledger as j_00013025 / j_000176b6.
-extern void j_00013025(void);
-extern void j_000176b6(void);
+extern "C" void __identifier("?bfmeFlush15@SkirmishScreenState@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?bfmeRefresh@Gen00038951@@QAEXXZ")() throw(...);
 
 class SkirmishScreenOwner
 {
@@ -81,7 +81,7 @@ bool SkirmishScreenState::flushPendingUpdates(void)
 			void (*raw)(void);
 			void (SkirmishScreenState::*member)(void);
 		} flush15;
-		flush15.raw = j_00013025;
+		flush15.raw = __identifier("?bfmeFlush15@SkirmishScreenState@@QAEXXZ");
 		(this->*flush15.member)();
 		changed = true;
 	}
@@ -99,7 +99,7 @@ bool SkirmishScreenState::flushPendingUpdates(void)
 			void (*raw)(void);
 			void (SkirmishScreenState::*member)(void);
 		} flush12;
-		flush12.raw = j_000176b6;
+		flush12.raw = __identifier("?bfmeRefresh@Gen00038951@@QAEXXZ");
 		(this->*flush12.member)();
 		changed = true;
 	}

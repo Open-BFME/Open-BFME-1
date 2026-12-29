@@ -3,7 +3,7 @@
 // five-byte incremental-link thunk 0x0002EBD1 that its note calls "NAT retail
 // setConnectionState import thunk"; that address is the rowed ?j_0002ebd1
 // gen_small thunk, so the call takes the pinned thunk rather than a new body.
-#pragma comment(linker, "/alternatename:?setConnectionStateRetail@NAT@@IAEXHH@Z=?j_0002ebd1@@YAXXZ")
+#pragma comment(linker, "/alternatename:?setConnectionStateRetail@NAT@@IAEXHH@Z=?setConnectionState@NAT@@IAEXHW4NATConnectionState@@@Z")
 // readable body of ?gotMangledPort@NAT@@IAEXHG@Z: game/GameEngine/Source/GameNetwork/nat.cpp
 // Open-BFME5: recovered BFME NAT mangled-port state machine.
 

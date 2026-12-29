@@ -139,7 +139,7 @@ public:
 };
 
 extern void j_0000978c();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_0002191d();
 extern void j_00023e0c();
 extern void j_00031a7f();
@@ -169,7 +169,7 @@ StateReturnType AIGiantBirdAttackState::update()
 		void *asVoid;
 		FindObjectByIDCall asMember;
 	} findObjectCast;
-	findObjectCast.asVoid = (void *)j_0001f253;
+	findObjectCast.asVoid = (void *)__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 	Object *target = (TheBfmeGameLogic->*findObjectCast.asMember)(ai->m_targetID);
 	if (target == 0 || (target->m_privateStatus & 1) != 0)
 		goto stateSuccess;

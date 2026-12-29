@@ -27,7 +27,7 @@ int bfmeCallCCH(void *value, void *what, int spare);
 
 // Both callees are pinned to thunks: 0x00046538 (-> 0x00478C70) and
 // 0x00009084 (-> 0x004B84F0).
-#pragma comment(linker, "/alternatename:?bfmeCallCCH@@YAHPAX0H@Z=?j_00009084@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallCCH@@YAHPAX0H@Z=?GadgetListBoxGetItemData@@YAPAXPAVGameWindow@@HH@Z")
 
 // Select-any COMDAT: a strong definition would collide in the link with the
 // inline copy in GadgetImageComboBox.cpp.

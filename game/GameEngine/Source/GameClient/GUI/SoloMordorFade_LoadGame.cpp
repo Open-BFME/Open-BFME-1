@@ -118,10 +118,9 @@ class GameWindowTransitionsHandler
 {
 public:
 	void setGroup(AsciiString name);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0001422c@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@@Z=?j_0001422c@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0001422c@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?setGroup@GameWindowTransitionsHandler@@QAEXVAsciiString@@@Z=?reverse@GameWindowTransitionsHandler@@QAEXVAsciiString@@@Z")
 };
 extern GameWindowTransitionsHandler *TheTransitionHandler;
 

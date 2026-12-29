@@ -359,7 +359,7 @@ __declspec(dllimport) void __stdcall AIL_set_stream_reverb_levels(void *, float,
 __declspec(dllimport) void __stdcall AIL_set_stream_ms_position(void *, int);
 __declspec(dllimport) void __stdcall AIL_pause_stream(void *, int);
 }
-extern void j_0003429d();
+extern void Gen_006a37b0(void);
 extern void j_000071b7();
 int GetGameClientRandomValue(int, int, char *, int);
 class Rva006A8210Owner { public: void dispatch(int, int); };
@@ -498,7 +498,7 @@ public:
 			m_tableb30.insert(entry);
 		}
 		AIL_set_stream_loop_count(stream, streamLoopCount006990E0((Rva006990E0Request *)(AudioEventRTS *)event));
-		AIL_register_stream_callback(stream, (void (__stdcall *)(void *))j_0003429d);
+		AIL_register_stream_callback(stream, (void (__stdcall *)(void *))Gen_006a37b0);
 		if (m_633) AIL_set_stream_reverb_levels(ref->m_milesHandle, ref->m_event->m_08->m_80, ref->m_event->m_08->m_7c);
 		else AIL_set_stream_reverb_levels(ref->m_milesHandle, 1.0f, 0.0f);
 		int position;

@@ -87,7 +87,7 @@ public:
 };
 extern ParticleSystemManager *TheParticleSystemManager;
 // Retail 0x005C3B30, reached through the ILT entry 0x0002A216.
-#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?j_0002a216@@YAXXZ")
+#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z")
 
 struct FxNugget007764E0
 {

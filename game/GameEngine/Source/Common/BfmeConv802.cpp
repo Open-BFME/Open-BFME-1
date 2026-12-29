@@ -5,10 +5,10 @@
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 #pragma comment(linker, "/alternatename:?bfmeCalcEBH@BfmeThingEBH@@QAEMM@Z=?j_0001feec@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeCallEBC@BfmeOwnerEBC@@QAEXXZ=?j_0003c740@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeCallEBD@BfmeSubEBD@@QAEXXZ=?j_000349c8@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeOneEBF@BfmeThingEBF@@QAEXXZ=?j_000286a0@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeCallEBD@BfmeSubEBD@@QAEXXZ=?clear@?$_Rb_tree@HU?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@U?$_Select1st@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVGameSpyGroupRoom@@@_STL@@@2@@_STL@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?bfmeOneEBF@BfmeThingEBF@@QAEXXZ=?bfmeReset@Gen_0045C1D0@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?bfmeOneEBG@BfmeThingEBG@@QAEXXZ=?j_00026684@@YAXXZ")
-#pragma comment(linker, "/alternatename:?bfmeTwoEBF@@YAXXZ=?j_00012d9b@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeTwoEBF@@YAXXZ=?clearMarkers0045C8A0@View@@QAEXXZ")
 class BfmeOwnerEBC
 {
 public:

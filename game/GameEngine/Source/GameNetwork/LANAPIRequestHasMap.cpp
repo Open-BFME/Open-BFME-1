@@ -174,7 +174,7 @@ public:
 	void update(void);
 };
 
-#pragma comment(linker, "/alternatename:?update@Transport@@QAEXXZ=?j_00001ec4@@YAXXZ")
+#pragma comment(linker, "/alternatename:?update@Transport@@QAEXXZ=?update@Transport@@QAE_NXZ")
 
 struct BfmeNetAddress
 {

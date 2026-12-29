@@ -79,7 +79,7 @@ public:
 
 // symbols.csv pins the predicate to 0x000279CB, the rowed five-byte
 // incremental-link thunk ?j_000279cb (target 0x0061E580).
-#pragma comment(linker, "/alternatename:?bfmeChk1079@BfmeM1079@@QAEDXZ=?j_000279cb@@YAXXZ")
+#pragma comment(linker, "/alternatename:?bfmeChk1079@BfmeM1079@@QAEDXZ=?isHuman@GameSlot@@QBE_NXZ")
 
 class LANPlayer
 {

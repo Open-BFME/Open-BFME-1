@@ -65,10 +65,9 @@ class BfmeB1100
 {
 public:
 	char bfmeChk1100(int a);
-	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b63b@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?bfmeChk1100@BfmeB1100@@QAEDH@Z=?j_0000b63b@@YAXXZ")
+	// Nothing defines this name; its pin is the five-byte ILT ?j_0000b63b@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
+	#pragma comment(linker, "/alternatename:?bfmeChk1100@BfmeB1100@@QAEDH@Z=?anyMatching@Rva003BDEC0@@QAE_NH@Z")
 };
 
 extern "C" void __identifier("?_bfme_setEngineVisibility@Mouse@@QAEX_N@Z")() throw(...);

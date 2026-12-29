@@ -163,11 +163,10 @@ extern int g_012F02D4;
 // Retail 0x012F02DC (.data, zero-filled).
 int g_Rva012F02DC = 0;
 Int GetGameLogicRandomValue(Int lo, Int hi, char *file, Int line);
-
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_00018e8a();
 extern void j_00017607();
-extern void j_0003daa5();
+extern "C" void __identifier("?getCurLocomotorSpeed@AIUpdateInterface@@QAEMXZ")() throw(...);
 extern void j_0003ab20();
 extern void j_00029e88();
 extern void j_00008a26();
@@ -319,7 +318,7 @@ StateReturnType GiantBirdSwoopState::update()
 		return STATE_FAILURE;
 	typedef Object *(GiantBirdSwoopStateCall::*FindObjectByIDCall)(UnsignedInt);
 	UnsignedInt objectID = ai->m_goalObjectID3f8;
-	Object *target = ((GiantBirdSwoopStateCall *)TheGameLogic->*giantBirdSwoopMember<FindObjectByIDCall>(j_0001f253))(objectID);
+	Object *target = ((GiantBirdSwoopStateCall *)TheGameLogic->*giantBirdSwoopMember<FindObjectByIDCall>(__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")))(objectID);
 	if (target && !(target->m_status94 & 0x08000000))
 	{
 		if (target->m_privateStatus & 1)
@@ -339,7 +338,7 @@ StateReturnType GiantBirdSwoopState::update()
 			typedef bool (GiantBirdSwoopStateCall::*IsMobileCall)() const;
 			typedef Real (GiantBirdSwoopStateCall::*GetSpeedCall)();
 			bool still = !((const GiantBirdSwoopStateCall *)target->*giantBirdSwoopMember<IsMobileCall>(j_00017607))()
-				|| (target->m_ai && ((GiantBirdSwoopStateCall *)target->m_ai->*giantBirdSwoopMember<GetSpeedCall>(j_0003daa5))() <= 0.0f);
+				|| (target->m_ai && ((GiantBirdSwoopStateCall *)target->m_ai->*giantBirdSwoopMember<GetSpeedCall>(__identifier("?getCurLocomotorSpeed@AIUpdateInterface@@QAEMXZ")))() <= 0.0f);
 			typedef bool (GiantBirdSwoopStateCall::*TestStatusCall)(Int) const;
 			if (!((const GiantBirdSwoopStateCall *)owner->*giantBirdSwoopMember<TestStatusCall>(j_0003ab20))(0x91) || !still)
 			{

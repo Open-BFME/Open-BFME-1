@@ -165,7 +165,7 @@ extern MessageStream *TheMessageStream;
 extern InGameUI *TheInGameUI;
 
 extern void j_00020824();
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern "C" void __identifier("?appendObjectIDArgument@GameMessage@@QAEXI@Z")() throw(...);
 
 // Retail calls Object::getControllingPlayer through ILT 0x00020824.
@@ -180,7 +180,7 @@ static __forceinline Player *callGetControllingPlayer(Object *object)
 static __forceinline Object *callFindObjectByID(GameLogic *logic, int id)
 {
 	typedef Object *(GameLogic::*Fn)(int);
-	union { void (*fn)(); Fn call; } u = { j_0001f253 };
+	union { void (*fn)(); Fn call; } u = { __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z") };
 	return (logic->*u.call)(id);
 }
 

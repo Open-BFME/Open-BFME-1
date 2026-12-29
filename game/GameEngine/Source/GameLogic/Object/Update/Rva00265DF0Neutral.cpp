@@ -69,8 +69,7 @@ private:
 	Coord3D m_targetPosition;
 	int m_retryCount;
 };
-
-extern void j_0001f253();
+extern "C" void __identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z")() throw(...);
 extern void j_00024d70();
 extern void j_0003436a();
 extern void j_00041074();
@@ -89,7 +88,7 @@ int Rva00265DF0Owner::run()
 		void *asVoid;
 		FindObjectByIDCall asMember;
 	} findObjectCast;
-	findObjectCast.asVoid = (void *)j_0001f253;
+	findObjectCast.asVoid = (void *)__identifier("?findObjectByID@GameLogic@@QAEPAVObject@@H@Z");
 	Object *target = (TheGameLogic->*findObjectCast.asMember)(m_targetObjectID);
 
 	Object *ownerObject = *reinterpret_cast<Object **>(reinterpret_cast<unsigned char *>(this) - 8);

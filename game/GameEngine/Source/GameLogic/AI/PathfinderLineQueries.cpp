@@ -115,7 +115,7 @@ public:
 	unsigned char m_body[0x58];
 };
 // Declared, never defined: the body is pinned at ILT 0x000393D3 -> 0x003E5640.
-#pragma comment(linker, "/alternatename:??0BfmeCheckMovementInfo@@QAE@PAVPathfinder@@PAVObject@@HHHHH@Z=?j_000393d3@@YAXXZ")
+#pragma comment(linker, "/alternatename:??0BfmeCheckMovementInfo@@QAE@PAVPathfinder@@PAVObject@@HHHHH@Z=??0Rva003E5640Info@@QAE@PAVPathfinder@@PAVObject@@H_N222@Z")
 
 // ------------------------------------------------------------- lineBlocked
 // Declared, never defined: the body is pinned at ILT 0x00042262 -> 0x003DB640.

@@ -138,7 +138,7 @@ public:
 	AsciiString m_text;
 };
 
-#pragma comment(linker, "/alternatename:?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z=?j_0002bf0d@@YAXXZ")
+#pragma comment(linker, "/alternatename:?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z=?rva003C8A50@LivingWorldRegionManager@@QAEPAVLivingWorldRegion@@ABVAsciiString@@@Z")
 
 class Rva003C2280Item
 {
@@ -208,9 +208,8 @@ class BfmeCallJ378F8
 {
 public:
 	void invoke( Gen003BDC50CallPair pair, int third );
-	// Nothing defines this name; its pin is the five-byte ILT ?j_000378f8@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
+	// Nothing defines this name; its pin is the five-byte ILT ?j_000378f8@@YAXXZ. The
+	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:?invoke@BfmeCallJ378F8@@QAEXUGen003BDC50CallPair@@H@Z=?bfmeGoHI@BfmeThingHI@@QAEXHHH@Z")
 };
 

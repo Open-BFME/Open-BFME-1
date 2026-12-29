@@ -308,8 +308,7 @@ private:
 	TeamInQueue *m_buildQueueHead;
 	TeamInQueue *m_readyQueueHead;
 };
-
-extern void j_0000d15c();
+extern "C" void __identifier("?createInactiveTeam@TeamFactory@@QAEPAVTeam@@ABVAsciiString@@0@Z")() throw(...);
 extern void j_0001478b();
 extern void j_0001a2b2();
 
@@ -340,7 +339,7 @@ static Team *bfmeCreateInactiveTeam(const AsciiString &owner,
 	typedef Team *(TeamFactory::*Call)(const AsciiString &,
 		const AsciiString &);
 	union { void (*raw)(void); Call member; } target;
-	target.raw = j_0000d15c;
+	target.raw = __identifier("?createInactiveTeam@TeamFactory@@QAEPAVTeam@@ABVAsciiString@@0@Z");
 	return (TheTeamFactory->*target.member)(owner, name);
 }
 

@@ -155,5 +155,5 @@ void forceVptrZeroBlock24Objects( const VptrZeroBlock24 &block )
 // Slot 1 of the retail tables 0x010B243C, 0x010F11B4 and 0x010A40B4 holds these
 // ILTs; see the pins.
 #pragma comment(linker, "/alternatename:?Allow@Rva00251980VptrZeroBlockObject@@UBE_NABVObject@@@Z=?j_00016f7c@@YAXXZ")
-#pragma comment(linker, "/alternatename:?Allow@Rva00410750VptrZeroBlockObject@@UBE_NABVObject@@@Z=?j_00031caa@@YAXXZ")
+#pragma comment(linker, "/alternatename:?Allow@Rva00410750VptrZeroBlockObject@@UBE_NABVObject@@@Z=?isNotAnyKindOf@Rva001DCD30@@QBEHABVThing@@@Z")
 #pragma comment(linker, "/alternatename:?Allow@Rva001FC280VptrZeroBlockObject@@UBE_NABVObject@@@Z=?j_0000cdfb@@YAXXZ")
