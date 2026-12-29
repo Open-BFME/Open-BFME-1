@@ -23,6 +23,7 @@ enum NameKeyType;
 
 #include "ascii_string.h"
 #include "Common/LatchRestore.h"
+extern "C" void __identifier("?clear@?$_List_base@UGen_t_0033d0b0_p8cd@@V?$allocator@UGen_t_0033d0b0_p8cd@@@_STL@@@_STL@@QAEXXZ")() throw(...);
 
 extern AsciiString KEYNAME(NameKeyType key);
 
@@ -78,10 +79,10 @@ struct BfmeTree
 	void *m_compare;
 };
 
-extern void j_00042294(void);
-extern void j_0002e361(void);
-extern void j_00027a75(void);
-extern void j_000366ab(void);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@@Z")() throw(...);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@@Z")() throw(...);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@@Z")() throw(...);
+extern "C" void __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@@Z")() throw(...);
 
 typedef void (BfmeTree::*BfmeTreeErase)(BfmeTreeNode *);
 
@@ -151,14 +152,14 @@ public:
 	BfmeListHeader *m_header;
 	void clear(void)
 	{
-		extern void j_000191af(void);
+
 		typedef void (PairStringList::*Call)(void);
 		union
 		{
 			void (*raw)(void);
 			Call typed;
 		} call;
-		call.raw = j_000191af;
+		call.raw = __identifier("?clear@?$_List_base@UGen_t_0033d0b0_p8cd@@V?$allocator@UGen_t_0033d0b0_p8cd@@@_STL@@@_STL@@QAEXXZ");
 		(this->*call.typed)();
 	}
 };
@@ -309,10 +310,10 @@ private:
 
 void ScriptEngine::newMap(void)
 {
-	clearTree(&m_counterTree, j_00042294);
-	clearTree(&m_flagTree, j_0002e361);
-	clearTree(&m_unitReferenceTree, j_00027a75);
-	clearTree(&m_teamReferenceTree, j_000366ab);
+	clearTree(&m_counterTree, __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d150_p12cd@@@_STL@@@2@@Z"));
+	clearTree(&m_flagTree, __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d1a0_p8cd@@@_STL@@@2@@Z"));
+	clearTree(&m_unitReferenceTree, __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d1f0_p8cd@@@_STL@@@2@@Z"));
+	clearTree(&m_teamReferenceTree, __identifier("?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUGen_t_0033d240_p8cd@@@_STL@@@2@@Z"));
 
 	m_numFrames = 0;
 	m_endGameTimer = -1;

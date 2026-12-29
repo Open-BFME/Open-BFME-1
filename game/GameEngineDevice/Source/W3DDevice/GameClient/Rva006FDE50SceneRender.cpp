@@ -22,8 +22,8 @@ extern GameLogic* TheGameLogic;
 
 extern unsigned char g_006fc8d0;
 extern float g_Va012F8268[3],g_Va012F825C[3],g_Va012BAC4C,g_Va012F8274;
-extern "C" void __identifier("?isGamePaused@BfmeGameLogicPause@@QAE_NXZ")() throw(...); extern void j_0000aadd(); extern void j_00014380();
-float Rva00063E70Bezier(float,float,float,float); extern void j_00035d69(); extern void j_000460a1();
+extern "C" void __identifier("?isGamePaused@BfmeGameLogicPause@@QAE_NXZ")() throw(...); extern "C" void __identifier("?apply@Rva0060D3E0CursorDisable@@QAEXXZ")() throw(...); extern "C" void __identifier("?bfmeGo1100B@BfmeQ1100@@QAEXXZ")() throw(...);
+float Rva00063E70Bezier(float,float,float,float); extern "C" void __identifier("?Rva006FCBD0ClampForward@@YGXPAXM@Z")() throw(...); extern "C" void __identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ")() throw(...);
 static bool paused(void* self) {
  struct Thunk { bool call(); }; typedef bool (Thunk::*F)();
  union { void (*raw)(); F member; } f; f.raw=__identifier("?isGamePaused@BfmeGameLogicPause@@QAE_NXZ");
@@ -31,17 +31,17 @@ static bool paused(void* self) {
 }
 static void disable(void* self) {
  struct Thunk { void call(); }; typedef void (Thunk::*F)();
- union { void (*raw)(); F member; } f; f.raw=j_0000aadd;
+ union { void (*raw)(); F member; } f; f.raw=__identifier("?apply@Rva0060D3E0CursorDisable@@QAEXXZ");
  (reinterpret_cast<Thunk*>(self)->*f.member)();
 }
 static void enable(void* self) {
  struct Thunk { void call(); }; typedef void (Thunk::*F)();
- union { void (*raw)(); F member; } f; f.raw=j_00014380;
+ union { void (*raw)(); F member; } f; f.raw=__identifier("?bfmeGo1100B@BfmeQ1100@@QAEXXZ");
  (reinterpret_cast<Thunk*>(self)->*f.member)();
 }
 static void projection(void* self) {
  struct Thunk { void call(); }; typedef void (Thunk::*F)();
- union { void (*raw)(); F member; } f; f.raw=j_000460a1;
+ union { void (*raw)(); F member; } f; f.raw=__identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ");
  (reinterpret_cast<Thunk*>(self)->*f.member)();
 }
 class Rva006FDE50SceneRender {
@@ -55,7 +55,7 @@ public:
 };
 void Rva006FDE50SceneRender::render() {
  struct ClampThunk { void call(void*,float); }; typedef void (ClampThunk::*ClampFunction)(void*,float);
- union { void (*raw)(); ClampFunction member; } clampFunction; clampFunction.raw=j_00035d69;
+ union { void (*raw)(); ClampFunction member; } clampFunction; clampFunction.raw=__identifier("?Rva006FCBD0ClampForward@@YGXPAXM@Z");
 
  if(scene74 && camera70 && field08) {
   g_006fc8d0=1;

@@ -1,8 +1,8 @@
 // cl: /O2 /Ob0
 
-void j_00011464();
+extern "C" void __identifier("?_bfme_leaveScoreScreen@@YAXXZ")() throw(...);
 
 void __stdcall rva005731d0(int)
 {
-	j_00011464();
+	__identifier("?_bfme_leaveScoreScreen@@YAXXZ")();
 }

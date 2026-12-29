@@ -42,7 +42,7 @@
 #include "GameClient/CommandXlat.h"
 
 // Retail calls ILT 0x000196C8; the BFME dispatcher returns bool (AL).
-extern "C" bool __cdecl __identifier("?j_000196c8@@YAXXZ")(
+extern "C" bool __cdecl __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(
     const DrawableList *, GameMessage::Type, PickAndPlayInfo *);
 
 // BFME interface slices: these offsets differ from the available ZH headers.
@@ -377,7 +377,7 @@ WindowMsgHandledType LeftHUDInput( GameWindow *window, UnsignedInt msg,
 
 					Rva004BFFE0VoiceInfo info;
                     info.m_position = world;
-                    __identifier("?j_000196c8@@YAXXZ")(((Rva004BFFE0UISlots *)TheInGameUI)->getAllSelectedDrawables(), (GameMessage::Type)0x42F, &info);
+                    __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(((Rva004BFFE0UISlots *)TheInGameUI)->getAllSelectedDrawables(), (GameMessage::Type)0x42F, &info);
                     TheInGameUI->setGUICommand(NULL);
 				}
 				else
@@ -388,7 +388,7 @@ WindowMsgHandledType LeftHUDInput( GameWindow *window, UnsignedInt msg,
 					newMsg->appendLocationArgument(world);
 					Rva004BFFE0VoiceInfo info;
                     info.m_position = world;
-                    __identifier("?j_000196c8@@YAXXZ")(drawableList, (GameMessage::Type)0x42E, &info);
+                    __identifier("?pickAndPlayUnitVoiceResponse@@YA_NPBV?$list@PAVDrawable@@V?$allocator@PAVDrawable@@@_STL@@@_STL@@W4Type@GameMessage@@PAVPickAndPlayInfo@@@Z")(drawableList, (GameMessage::Type)0x42E, &info);
 				
 				}  // end else
 

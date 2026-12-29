@@ -124,7 +124,7 @@ union Rva0041FCE0CallValue
 	void (*freeFunction)();
 	Rva0041FCE0Call memberFunction;
 };
-extern void j_000239ed();
+extern "C" void __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z")() throw(...);
 
 void Drawable::rva00420360( Bool evil, Int level )
 {
@@ -142,7 +142,7 @@ void Drawable::rva00420360( Bool evil, Int level )
 	Real gapX = scaleX * 2.0f;
 
 	Coord3D pos;
-	Rva0041FCE0CallValue healthPosition = { j_000239ed };
+	Rva0041FCE0CallValue healthPosition = { __identifier("?getHealthBoxPosition@Drawable@@QBEXAAVCoord3D@@@Z") };
 	(this->*healthPosition.memberFunction)( pos );
 	ICoord2D screen;
 	if ( TheTacticalView->worldToScreenTriReturn( &pos, &screen ) != 0 )

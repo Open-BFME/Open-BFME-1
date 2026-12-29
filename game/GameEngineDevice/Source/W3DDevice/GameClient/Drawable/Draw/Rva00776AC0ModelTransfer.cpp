@@ -50,7 +50,7 @@ extern "C" void __identifier("?Open2Construct768D20@@YAXPAVOpen2Rec768D20@@ABV1@
 extern "C" void __identifier("?_M_insert_overflow@?$vector@URva00771B10Element@_STL@@V?$allocator@URva00771B10Element@_STL@@@2@@_STL@@IAEXPAURva00771B10Element@2@ABU32@ABU__false_type@2@I_N@Z")() throw(...);
 extern "C" void __identifier("?_M_insert_overflow@?$vector@UGen_t_00776080_p32cd@@V?$allocator@UGen_t_00776080_p32cd@@@_STL@@@_STL@@IAEXPAUGen_t_00776080_p32cd@@ABU3@ABU__false_type@2@I_N@Z")() throw(...);
 extern "C" void __identifier("?erase@?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@_STL@@QAEPAVProductionPrerequisite@@PAV3@0@Z")() throw(...);
-extern void j_00036539();
+extern "C" void __identifier("?reserve@?$vector@UGen_t_007709c0_p24cd@@V?$allocator@UGen_t_007709c0_p24cd@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 struct Rva00776AC0Vec24;
 struct Rva00776AC0Vec32;
 static __forceinline void Open2Construct768D20(Rva00776AC0Record24* p,const Rva00776AC0Record24& v) { typedef void (__cdecl *F)(Rva00776AC0Record24*,const Rva00776AC0Record24&); ((F)__identifier("?Open2Construct768D20@@YAXPAVOpen2Rec768D20@@ABV1@@Z"))(p,v); }
@@ -326,7 +326,7 @@ static __forceinline void rva00776AC0IdSet(Xfer* x,void* p) { typedef void (__cd
 static __forceinline void rva00776AC0HandOver(Xfer* x,void* p) { typedef void (__cdecl *F)(Xfer*,void*); ((F)__identifier("?bfmeHandOver_00001A50@@YAXPAVBfmeSeedTarget@@PAX@Z"))(x,p); }
 static __forceinline void rva00776AC0Apply(Rva00776AC0Owner* o,void* p,float v,bool b0,bool b1,bool b2) { typedef void (Rva00776AC0Owner::*M)(void*,float,bool,bool,bool); union { void (*raw)(); M m; } u; u.raw = __identifier("?rva00765FB0@Rva0076C080@@QAEXPAUState00765FB0@@M_N11@Z"); (o->*u.m)(p,v,b0,b1,b2); }
 static __forceinline void rva00776AC0Erase(Rva00776AC0Vec24& v) { typedef Rva00776AC0Record24* (Rva00776AC0Vec24::*M)(Rva00776AC0Record24*,Rva00776AC0Record24*); union { void (*raw)(); M m; } u; u.raw = __identifier("?erase@?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@_STL@@QAEPAVProductionPrerequisite@@PAV3@0@Z"); (v.*u.m)(v.begin(),v.end()); }
-static __forceinline void rva00776AC0Reserve(Rva00776AC0Vec24& v,unsigned int n) { typedef void (Rva00776AC0Vec24::*M)(unsigned int); union { void (*raw)(); M m; } u; u.raw = j_00036539; (v.*u.m)(n); }
+static __forceinline void rva00776AC0Reserve(Rva00776AC0Vec24& v,unsigned int n) { typedef void (Rva00776AC0Vec24::*M)(unsigned int); union { void (*raw)(); M m; } u; u.raw = __identifier("?reserve@?$vector@UGen_t_007709c0_p24cd@@V?$allocator@UGen_t_007709c0_p24cd@@@_STL@@@_STL@@QAEXI@Z"); (v.*u.m)(n); }
 static void setString(AsciiString& s,const char* p) { s.StringBase<char>::set(p,p?(int)strlen(p):0); }
 static void transfer24(Xfer* x,Rva00776AC0Record24& r) {
  *x==r.at00; *x==r.at04; *x==r.at08; *x==r.at0c; *x==r.at10; *x==r.at14;

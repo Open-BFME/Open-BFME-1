@@ -98,7 +98,7 @@ private:
 
 // vector::erase's element copy goes through ILT 0x000485EF to the four-byte
 // __copy body at 0x000653C0, whose identity the ledger holds only by address.
-extern void j_000485ef();
+extern "C" void __identifier("??$__copy@PAUGen_t_000653c0_p4cd@@PAU1@H@_STL@@YAPAUGen_t_000653c0_p4cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z")() throw(...);
 
 static __forceinline void bfmeCopyObjectTypes(
 	AsciiString *first, AsciiString *last, AsciiString *result,
@@ -107,7 +107,7 @@ static __forceinline void bfmeCopyObjectTypes(
 	typedef AsciiString *(*Function)(AsciiString *, AsciiString *,
 		AsciiString *, const _STL::random_access_iterator_tag &, int *);
 	union { void (*raw)(void); Function call; } fn;
-	fn.raw = j_000485ef;
+	fn.raw = __identifier("??$__copy@PAUGen_t_000653c0_p4cd@@PAU1@H@_STL@@YAPAUGen_t_000653c0_p4cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z");
 	fn.call(first, last, result, tag, 0);
 }
 

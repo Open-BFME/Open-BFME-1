@@ -18,7 +18,7 @@
 // +0x0c configuration view, so the canonical spelling is enough.
 class LivingWorldManager;
 extern LivingWorldManager *TheLivingWorldManager;
-extern void j_000460a1();
+extern "C" void __identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ")() throw(...);
 extern void j_00042843();
 struct Rva006FE730Config {
  char pad000[4]; float field04,field08,field0c,field10;
@@ -35,7 +35,7 @@ public:
 };
 static __forceinline void projection006FE730(void* self) {
  struct Thunk { void call(); }; typedef void (Thunk::*Function)();
- union {void (*raw)(); Function member;} f; f.raw=j_000460a1;
+ union {void (*raw)(); Function member;} f; f.raw=__identifier("?update@Rva006FDCB0CameraProjection@@QAEXXZ");
  (reinterpret_cast<Thunk*>(self)->*f.member)();
 }
 static __forceinline void corners006FE730(void* self,Vector3* points) {

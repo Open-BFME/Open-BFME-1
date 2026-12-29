@@ -124,13 +124,13 @@ public:
 // (parseAsciiString 0x00851EE0, parseCoord3D 0x00853380); Model holds the
 // incremental-link thunk 0x000445A3, which jumps to 0x007752E0, so the thunk
 // row's name is the relocation target.
-extern "C" void __identifier("?j_000445a3@@YAXXZ")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?Rva007752E0ParseProbability@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 
 const FieldParse g_01124420[] =
 {
 	{ "Bone", INI::parseAsciiString, 0, 0x0 },
 	{ "Offset", INI::parseCoord3D, 0, 0x4 },
-	{ "Model", __identifier("?j_000445a3@@YAXXZ"), 0, 0x0 },
+	{ "Model", __identifier("?Rva007752E0ParseProbability@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x0 },
 	{ 0, 0, 0, 0 }
 };
 

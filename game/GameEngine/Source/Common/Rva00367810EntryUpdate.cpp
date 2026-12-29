@@ -86,7 +86,7 @@ class LivingWorldLogic;
 extern LivingWorldLogic *TheLivingWorldLogic;
 static inline Rva00367810Campaign *Rva00367810TheCampaignView() { return (Rva00367810Campaign *)TheLivingWorldLogic; }
 
-extern void j_00026fc1();
+extern "C" void __identifier("?m@Gen_003bcb30@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?finish@Rva003677B0Entry@@QAEXPBVBfmePointNC@@_N@Z")() throw(...);
 extern "C" void __identifier("?_bfme_isInLivingWorldCampaign@GameLogic@@QAE_NXZ")() throw(...);
 
@@ -100,7 +100,7 @@ static __forceinline void rva00367810Notify(
 		void (*raw)( void );
 		Function member;
 	} function;
-	function.raw = j_00026fc1;
+	function.raw = __identifier("?m@Gen_003bcb30@@QAEXH@Z");
 	(campaign->*function.member)( message );
 }
 

@@ -15,9 +15,9 @@ struct Rva00776330Pointer
 	Rva00776330Pointer(void *value) : p(value) {}
 	void *p;
 };
-extern void j_00024c17();
-extern void j_000125b7();
-extern void j_000279d0();
+extern "C" void __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")() throw(...);
+extern "C" void __identifier("?erase@?$vector@VOpen2Elem7716A0@@V?$allocator@VOpen2Elem7716A0@@@_STL@@@_STL@@QAEPAVOpen2Elem7716A0@@PAV3@0@Z")() throw(...);
+extern "C" void __identifier("?clear@?$_List_base@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEXXZ")() throw(...);
 
 struct Gen00026AB2
 {
@@ -26,7 +26,7 @@ struct Gen00026AB2
 	void rva00774B60Clear()
 	{
 		union { void (*raw)(); void *(Gen00026AB2::*member)(void *, void *); } fn;
-		fn.raw = j_00024c17;
+		fn.raw = __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z");
 		(this->*fn.member)(m_start, m_finish);
 	}
 
@@ -42,7 +42,7 @@ struct Gen_uwm_000134ad
 	void rva00774B60Clear()
 	{
 		union { void (*raw)(); void *(Gen_uwm_000134ad::*member)(void *, void *); } fn;
-		fn.raw = j_000125b7;
+		fn.raw = __identifier("?erase@?$vector@VOpen2Elem7716A0@@V?$allocator@VOpen2Elem7716A0@@@_STL@@@_STL@@QAEPAVOpen2Elem7716A0@@PAV3@0@Z");
 		(this->*fn.member)(m_start, m_finish);
 	}
 
@@ -86,7 +86,7 @@ struct BfmeTreeAt9C
 	void rva00774B60Clear()
 	{
 		union { void (*raw)(); void (BfmeTreeAt9C::*member)(); } fn;
-		fn.raw = j_000279d0;
+		fn.raw = __identifier("?clear@?$_List_base@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEXXZ");
 		(this->*fn.member)();
 	}
 	__forceinline ~BfmeTreeAt9C()

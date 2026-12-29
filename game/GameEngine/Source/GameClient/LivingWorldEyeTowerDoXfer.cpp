@@ -35,7 +35,7 @@ public:
 	float y;
 };
 
-extern void j_00046af1( void );
+extern "C" void __identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z")() throw(...);
 typedef void (__cdecl *ConstructCoord2D)( Coord2D *destination, const Coord2D &value );
 
 static __forceinline Coord2D *constructCopies( Coord2D *first, Coord2D *last, Coord2D *result )
@@ -44,7 +44,7 @@ static __forceinline Coord2D *constructCopies( Coord2D *first, Coord2D *last, Co
 	{
 		do
 		{
-			((ConstructCoord2D)j_00046af1)(result, *first);
+			((ConstructCoord2D)__identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z"))(result, *first);
 			++first;
 			++result;
 		}
@@ -57,7 +57,7 @@ static __forceinline Coord2D *constructFill( Coord2D *result, unsigned int count
 {
 	for (; count > 0; --count)
 	{
-		((ConstructCoord2D)j_00046af1)(result, value);
+		((ConstructCoord2D)__identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z"))(result, value);
 		++result;
 	}
 	return result;
@@ -85,7 +85,7 @@ template <> inline __declspec(noinline) void vector<Coord2D, allocator<Coord2D> 
 
 	if (fillLength == 1)
 	{
-		((ConstructCoord2D)j_00046af1)(newFinish, value);
+		((ConstructCoord2D)__identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z"))(newFinish, value);
 		++newFinish;
 	}
 	else
@@ -101,7 +101,7 @@ template <> inline __declspec(noinline) void vector<Coord2D, allocator<Coord2D> 
 			Coord2D *cur = position;
 			do
 			{
-				((ConstructCoord2D)j_00046af1)(newFinish, *cur);
+				((ConstructCoord2D)__identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z"))(newFinish, *cur);
 				++cur;
 				++newFinish;
 			}

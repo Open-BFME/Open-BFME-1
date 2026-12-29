@@ -57,7 +57,7 @@ public:
 // The existing incremental-link ILT 0x0002874A reaches the exact 45-byte
 // four-byte STL vector-base destructor at 0x003CE830.
 
-extern void j_000486cb(void);
+extern "C" void __identifier("?reserve@?$vector@UGen_t_003cf790_p4pod@@V?$allocator@UGen_t_003cf790_p4pod@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 
 struct Rva003CF790Call
 {
@@ -72,7 +72,7 @@ static __forceinline void callRva003CF790(void *receiver, unsigned int count)
 		void (*raw)(void);
 		Action member;
 	} fn;
-	fn.raw = j_000486cb;
+	fn.raw = __identifier("?reserve@?$vector@UGen_t_003cf790_p4pod@@V?$allocator@UGen_t_003cf790_p4pod@@@_STL@@@_STL@@QAEXI@Z");
 	(reinterpret_cast<Rva003CF790Call *>(receiver)->*fn.member)(count);
 }
 

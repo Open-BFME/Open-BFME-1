@@ -9,7 +9,7 @@ struct Rva0006AA90Element;
 // Retail's copy _Construct for this record is defined in another translation
 // unit: every vector helper instantiated below reaches it through its
 // incremental-link thunk at 0x0001F285, which is what each rel32 encodes.
-extern "C" void __identifier("?j_0001f285@@YAXXZ")();
+extern "C" void __identifier("??$_Construct@U?$pair@$$CBW4NameKeyType@@VModuleTemplate@ModuleFactory@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBW4NameKeyType@@VModuleTemplate@ModuleFactory@@@0@ABU10@@Z")();
 
 typedef void (__cdecl *CurveRecordConstruct)(
 	Rva0006AA90Element *destination,
@@ -55,7 +55,7 @@ static __forceinline void curveRecordConstruct(
 	Rva0006AA90Element *destination,
 	const Rva0006AA90Element &source)
 {
-	((CurveRecordConstruct)(void *)__identifier("?j_0001f285@@YAXXZ"))(
+	((CurveRecordConstruct)(void *)__identifier("??$_Construct@U?$pair@$$CBW4NameKeyType@@VModuleTemplate@ModuleFactory@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBW4NameKeyType@@VModuleTemplate@ModuleFactory@@@0@ABU10@@Z"))(
 		destination, source);
 }
 

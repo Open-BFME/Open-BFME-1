@@ -33,7 +33,7 @@ struct Rva0006AA90InsertResult
 // body keeps the returned iterator in eax.
 // Retail calls it through ILT 0x00049896, which the ledger defines as the
 // thunk j_00049896.
-extern void j_00049896();
+extern "C" void __identifier("?Rva00069E60LowerBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z")() throw(...);
 
 typedef void *(__cdecl *Rva0006AA90CurveFind)(void *, void *, void *,
 	unsigned int, int);
@@ -64,7 +64,7 @@ Rva0006AA90InsertResult Rva0006AA90Vector::insertUnique(
 	Rva0006AA90Element *start = m_start;
 	Rva0006AA90Element *finish = m_finish;
 	Rva0006AA90Element *position = (Rva0006AA90Element *)((
-		Rva0006AA90CurveFind)(void *)j_00049896)(
+		Rva0006AA90CurveFind)(void *)__identifier("?Rva00069E60LowerBound@@YAPAURva00069DF0Element@@PAU1@0ABU1@@Z"))(
 			start, finish, (void *)&value, code, 0);
 	if (position == finish || value.m_key < position->m_key)
 	{

@@ -3,7 +3,7 @@
 // stlport
 
 
-extern void j_000417f9();
+extern "C" void __identifier("?_M_fill_insert@?$vector@UGen_t_003c1800_p2pod@@V?$allocator@UGen_t_003c1800_p2pod@@@_STL@@@_STL@@QAEXPAUGen_t_003c1800_p2pod@@IABU3@@Z")() throw(...);
 
 namespace Gen003C2EE0Stl
 {
@@ -65,7 +65,7 @@ void vector<Type, Allocator>::resize(unsigned int newSize, Type value)
 		typedef void (vector<Type, Allocator>::*Call)(
 			Type *, unsigned int, const Type &);
 		union { void (*raw)(); Call member; } call;
-		call.raw = ::j_000417f9;
+		call.raw = __identifier("?_M_fill_insert@?$vector@UGen_t_003c1800_p2pod@@V?$allocator@UGen_t_003c1800_p2pod@@@_STL@@@_STL@@QAEXPAUGen_t_003c1800_p2pod@@IABU3@@Z");
 		(this->*call.member)(oldFinish,
 			newSize - (unsigned int)(oldFinish - _M_start), value);
 	}

@@ -51,7 +51,7 @@ public:
 // no __thiscall function-pointer type, so the object goes through a
 // pointer-to-member taken out of a union, the pattern the tree's other
 // matched thunk callers already use (BfmeConv993.cpp).
-extern void j_0003d811();
+extern "C" void __identifier("?_bfme_cancel@BfmeAptScreenOptions@@QAEXPBD@Z")() throw(...);
 class Rva0055E120Receiver {};
 typedef void (Rva0055E120Receiver::*Rva0003D811Cancel)(const char *);
 
@@ -102,15 +102,15 @@ int BfmeQ1075::bfmeGo1075A(int code, unsigned char kind, char flags)
 			else
 				((BfmeLevelAN *)g_rva012F19E8WindowManager)->bfmeBuildAN((unsigned int)m_bfmeSinkAJ,
 					(int)"assignClose", 1, (int)"normal", 0, 0, 0, 0);
-			CALL1075(Rva0003D811Cancel, this, j_0003d811)(0);
+			CALL1075(Rva0003D811Cancel, this, __identifier("?_bfme_cancel@BfmeAptScreenOptions@@QAEXPBD@Z"))(0);
 			break;
 
 		case 2:
-			CALL1075(Rva0003D811Cancel, this, j_0003d811)(0);
+			CALL1075(Rva0003D811Cancel, this, __identifier("?_bfme_cancel@BfmeAptScreenOptions@@QAEXPBD@Z"))(0);
 			break;
 
 		case 3:
-			CALL1075(Rva0003D811Cancel, this, j_0003d811)(0);
+			CALL1075(Rva0003D811Cancel, this, __identifier("?_bfme_cancel@BfmeAptScreenOptions@@QAEXPBD@Z"))(0);
 			break;
 	}
 

@@ -10,7 +10,7 @@
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-extern void j_0004219f( void );
+extern "C" void __identifier("?method@Rva00566B10@@QAEXPAX@Z")() throw(...);
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "??_GGen_dtor_00566aa0@@UAEPAXI@Z" )() throw( ... );
@@ -140,7 +140,7 @@ Rva00566EC0Profile::Rva00566EC0Profile( void )
 		// "Skirmish/tooltipPlayerLevelIconGondor" (also used by the destructor).
 		AsciiString name( "Skirmish/tooltipPlayerLevelIconGondor" );
 		FunctorBindingSingle binding(
-			rawFunctorMethod( (unsigned int)j_0004219f ),
+			rawFunctorMethod( (unsigned int)__identifier("?method@Rva00566B10@@QAEXPAX@Z") ),
 			(FunctorTargetSingle *)this );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( name,
 			Rva0050F8B0FunctorHolder( binding ) );
@@ -149,7 +149,7 @@ Rva00566EC0Profile::Rva00566EC0Profile( void )
 		// "Skirmish/tooltipPlayerLevelIconRohan".
 		AsciiString name( "Skirmish/tooltipPlayerLevelIconRohan" );
 		FunctorBindingSingle binding(
-			rawFunctorMethod( (unsigned int)j_0004219f ),
+			rawFunctorMethod( (unsigned int)__identifier("?method@Rva00566B10@@QAEXPAX@Z") ),
 			(FunctorTargetSingle *)this );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( name,
 			Rva0050F8B0FunctorHolder( binding ) );
@@ -158,7 +158,7 @@ Rva00566EC0Profile::Rva00566EC0Profile( void )
 		// "Skirmish/tooltipPlayerLevelIconIsengard".
 		AsciiString name( "Skirmish/tooltipPlayerLevelIconIsengard" );
 		FunctorBindingSingle binding(
-			rawFunctorMethod( (unsigned int)j_0004219f ),
+			rawFunctorMethod( (unsigned int)__identifier("?method@Rva00566B10@@QAEXPAX@Z") ),
 			(FunctorTargetSingle *)this );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( name,
 			Rva0050F8B0FunctorHolder( binding ) );
@@ -167,7 +167,7 @@ Rva00566EC0Profile::Rva00566EC0Profile( void )
 		// "Skirmish/tooltipPlayerLevelIconMordor".
 		AsciiString name( "Skirmish/tooltipPlayerLevelIconMordor" );
 		FunctorBindingSingle binding(
-			rawFunctorMethod( (unsigned int)j_0004219f ),
+			rawFunctorMethod( (unsigned int)__identifier("?method@Rva00566B10@@QAEXPAX@Z") ),
 			(FunctorTargetSingle *)this );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( name,
 			Rva0050F8B0FunctorHolder( binding ) );

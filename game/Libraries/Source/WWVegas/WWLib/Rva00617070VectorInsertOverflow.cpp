@@ -13,8 +13,8 @@ struct Rva00617D60Element
 
 // Incremental-link thunks: the retail element construct (0x0004A296) and
 // vector::_M_clear (0x0001FD2F) are reached through their ILT stubs.
-extern void j_0004a296();
-extern void j_0001fd2f();
+extern "C" void __identifier("?Rva00610930Construct@@YAXPAVBfmeNodeAS@@PBUBfmeSpecAS@@@Z")() throw(...);
+extern "C" void __identifier("?_M_clear@?$vector@UGen_t_00615570_p16cd@@V?$allocator@UGen_t_00615570_p16cd@@@_STL@@@_STL@@IAEXXZ")() throw(...);
 
 // Address-only class shape for the _M_clear ILT thunk; no members.
 class ClearTarget00617070
@@ -54,7 +54,7 @@ static __forceinline void elementConstruct00617070(Type *destination,
 	const Type &value)
 {
 	typedef void (__cdecl *Ctor)(Type *, const Type &);
-	((Ctor)(void *)j_0004a296)(destination, value);
+	((Ctor)(void *)__identifier("?Rva00610930Construct@@YAXPAVBfmeNodeAS@@PBUBfmeSpecAS@@@Z"))(destination, value);
 }
 
 template <class Type>
@@ -153,7 +153,7 @@ void vector<Type, Allocator>::_M_insert_overflow(
 	}
 
 	typedef void (ClearTarget00617070::*ClearThunk)();
-	union { void (*fn)(); ClearThunk call; } clear = { j_0001fd2f };
+	union { void (*fn)(); ClearThunk call; } clear = { __identifier("?_M_clear@?$vector@UGen_t_00615570_p16cd@@V?$allocator@UGen_t_00615570_p16cd@@@_STL@@@_STL@@IAEXXZ") };
 	(((ClearTarget00617070 *)this)->*clear.call)();
 
 	_M_finish = newFinish;

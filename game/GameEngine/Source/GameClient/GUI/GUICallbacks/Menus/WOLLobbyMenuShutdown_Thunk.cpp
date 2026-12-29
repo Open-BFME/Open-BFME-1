@@ -111,7 +111,7 @@ extern GameSpyInfoInterface *TheGameSpyInfo;
 extern Shell *TheShell;
 extern GameWindowTransitionsHandler *TheTransitionHandler;
 
-extern void j_00044a3a(void); // ILT 0x00044A3A -> the tracked 0x0062C5D0 return-zero body
+extern "C" void __identifier("?m@Gen_0062c5d0@@QAEHXZ")() throw(...); // ILT 0x00044A3A -> the tracked 0x0062C5D0 return-zero body
 typedef GameWindow *(*GetGameInfoListBoxCall)(void);
 void ReleaseWindowInfo(void);
 void RaiseGSMessageBox(void);
@@ -151,7 +151,7 @@ static void shutdownCompleteWOLLobbyMenu(WindowLayout *layout)
 void WOLLobbyMenuShutdown(WindowLayout *layout, void *userData)
 {
 	CustomMatchPreferences pref;
-	if (((GetGameInfoListBoxCall)j_00044a3a)())
+	if (((GetGameInfoListBoxCall)__identifier("?m@Gen_0062c5d0@@QAEHXZ"))())
 	{
 		pref.setUsesLongGameList(FALSE);
 	}

@@ -446,8 +446,8 @@ union Rva003D0560LookupThunk
 	Rva003D0560Lookup member;
 };
 
-extern void j_0000c121();
-extern void j_000486cb();
+extern "C" void __identifier("?lookup@Rva003D2B80Child@@QAEPAURva003D1380Elem@@URva003D2B80Coord@@@Z")() throw(...);
+extern "C" void __identifier("?reserve@?$vector@UGen_t_003cf790_p4pod@@V?$allocator@UGen_t_003cf790_p4pod@@@_STL@@@_STL@@QAEXI@Z")() throw(...);
 
 static __forceinline void rva003D0560Reserve(void *receiver, unsigned int count)
 {
@@ -457,7 +457,7 @@ static __forceinline void rva003D0560Reserve(void *receiver, unsigned int count)
 		void (*raw)(void);
 		Reserve member;
 	} target;
-	target.raw = j_000486cb;
+	target.raw = __identifier("?reserve@?$vector@UGen_t_003cf790_p4pod@@V?$allocator@UGen_t_003cf790_p4pod@@@_STL@@@_STL@@QAEXI@Z");
 	(reinterpret_cast<Rva003D0560Vector *>(receiver)->*target.member)(count);
 }
 
@@ -532,7 +532,7 @@ void Rva003D0560::method(
 	Y1ForEachArg *)
 {
 	Rva003D0560LookupThunk lookup;
-	lookup.raw = j_0000c121;
+	lookup.raw = __identifier("?lookup@Rva003D2B80Child@@QAEPAURva003D1380Elem@@URva003D2B80Coord@@@Z");
 	Rva003D0560Vector *items = (Rva003D0560Vector *)vector;
 	int count = items->size();
 	xfer->bfmeTakeAt78(&count);

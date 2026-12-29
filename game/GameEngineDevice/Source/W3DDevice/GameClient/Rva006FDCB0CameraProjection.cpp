@@ -4,7 +4,7 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Igame/Libraries/Source/WWVegas/WW3D2 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Include
 #include "camera.h"
 #include <math.h>
-extern void j_0000b0af();
+extern "C" void __identifier("?build@Rva006FD700CameraTransform@@QAEXPAVMatrix3D@@MM@Z")() throw(...);
 class Rva006FDCB0CameraProjection {
 public:
  void update();
@@ -16,7 +16,7 @@ static void transform(void* self,Matrix3D* matrix,float a,float b) {
  struct Thunk { void call(Matrix3D*,float,float); };
  typedef void (Thunk::*Function)(Matrix3D*,float,float);
  union { void (*raw)(); Function member; } f;
- f.raw=j_0000b0af;
+ f.raw=__identifier("?build@Rva006FD700CameraTransform@@QAEXPAVMatrix3D@@MM@Z");
  (reinterpret_cast<Thunk*>(self)->*f.member)(matrix,a,b);
 }
 void Rva006FDCB0CameraProjection::update() {

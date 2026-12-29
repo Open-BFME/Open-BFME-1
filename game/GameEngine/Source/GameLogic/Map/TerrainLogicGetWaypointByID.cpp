@@ -27,7 +27,7 @@ struct Rva001ACE10Tree
 };
 
 extern void j_000124ef();
-extern void j_0002dca9();
+extern "C" void __identifier("??A?$map@PBVThingTemplate@@HUGen_lt_001ac9d0@@V?$allocator@U?$pair@QBVThingTemplate@@H@_STL@@@_STL@@@_STL@@QAEAAHABQBVThingTemplate@@@Z")() throw(...);
 
 // Head of the process-global waypoint chain at 0x012EF4D0.
 extern Waypoint *g_waypointListHead;
@@ -85,7 +85,7 @@ Waypoint *TerrainLogic::getWaypointByID(UnsignedInt id)
 			void *asVoid;
 			ValueCall asMember;
 		} valueCast;
-		valueCast.asVoid = reinterpret_cast<void *>(j_0002dca9);
+		valueCast.asVoid = reinterpret_cast<void *>(__identifier("??A?$map@PBVThingTemplate@@HUGen_lt_001ac9d0@@V?$allocator@U?$pair@QBVThingTemplate@@H@_STL@@@_STL@@@_STL@@QAEAAHABQBVThingTemplate@@@Z"));
 		Waypoint **slot = (tree->*valueCast.asMember)(&id);
 		*slot = waypoint;
 		return waypoint;
@@ -99,7 +99,7 @@ Waypoint *TerrainLogic::getWaypointByID(UnsignedInt id)
 			void *asVoid;
 			ValueCall asMember;
 		} valueCast;
-		valueCast.asVoid = reinterpret_cast<void *>(j_0002dca9);
+		valueCast.asVoid = reinterpret_cast<void *>(__identifier("??A?$map@PBVThingTemplate@@HUGen_lt_001ac9d0@@V?$allocator@U?$pair@QBVThingTemplate@@H@_STL@@@_STL@@@_STL@@QAEAAHABQBVThingTemplate@@@Z"));
 		Waypoint **slot = (tree->*valueCast.asMember)(&id);
 		*slot = 0;
 	}

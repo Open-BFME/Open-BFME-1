@@ -105,7 +105,7 @@ private:
 
 extern void j_000241e5(void);
 extern "C" void __identifier("?addWaypoint@TerrainLogic@@QAEXPAVMapObject@@@Z")() throw(...);
-extern void j_0000299b(void);
+extern "C" void __identifier("?m@Gen_001026d0@@QAEDXZ")() throw(...);
 
 class TerrainVisual
 {
@@ -184,7 +184,7 @@ Bool TerrainLogic::loadMapAbi(AsciiString filename, ChunkInputStream *stream,
 			void (*generic)(void);
 			IsValidFileTypeCall typed;
 		} isValidFileType;
-		isValidFileType.generic = j_0000299b;
+		isValidFileType.generic = __identifier("?m@Gen_001026d0@@QAEDXZ");
 		if ((file.*isValidFileType.typed)()) {
 			{
 				AsciiString label("WaypointsList");

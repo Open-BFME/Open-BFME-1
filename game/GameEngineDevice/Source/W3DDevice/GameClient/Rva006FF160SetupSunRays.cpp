@@ -189,7 +189,7 @@ float g_Va012BAC4C = 1.0f;
 extern float g_Va012BAC50;
 extern float g_Va012BAC54;
 
-extern void j_0001f744();
+extern "C" void __identifier("?update@Rva006FE730CameraBounds@@QAEXXZ")() throw(...);
 
 #define HALF_PI (WWMATH_PI * 0.5f)
 
@@ -225,7 +225,7 @@ static void callRva006FE730(Rva00700030 *self)
 	struct Thunk { void call(); };
 	typedef void (Thunk::*Function)();
 	union { void (*raw)(); Function member; } function;
-	function.raw = j_0001f744;
+	function.raw = __identifier("?update@Rva006FE730CameraBounds@@QAEXXZ");
 	(reinterpret_cast<Thunk *>(self)->*function.member)();
 }
 

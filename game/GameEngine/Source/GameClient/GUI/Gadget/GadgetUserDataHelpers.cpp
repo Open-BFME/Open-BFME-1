@@ -110,7 +110,7 @@ extern void *__cdecl operator new[](unsigned int size);
 
 extern "C" void __identifier("?Rva004B8230UpdateColumnWidths@@YAXPAVGameWindow@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeNamedAudio0046F1A0@@YAXPBD@Z")() throw(...);
-void j_00011f54(void);
+extern "C" void __identifier("?GadgetPushButtonInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z")() throw(...);
 typedef void (__cdecl *Rva004BC7E0StringCall)(void *stringData);
 typedef void (__cdecl *Rva004BC7E0ForwardCall)(void *self, void *event,
 	void *arg2, void *arg3);
@@ -246,7 +246,7 @@ void gen004BC7E0(void *self, void *event, void *arg2, void *arg3)
 	}
 
 forward:
-	((Rva004BC7E0ForwardCall)j_00011f54)(self, event, arg2, arg3);
+	((Rva004BC7E0ForwardCall)__identifier("?GadgetPushButtonInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z"))(self, event, arg2, arg3);
 }
 
 // ?set@Rva004B5B30@@QAEXH@Z
