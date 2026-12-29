@@ -1306,13 +1306,17 @@ def _hash_file(path):
         cached = _HASH_MEMO.get(path)
         if cached and cached[0] == stamp:
             return cached[1]
+        # Two same-size writes can share a filesystem tick. Only memoize
+        # stamps already older than a coarse (two-second) tick before reading.
+        cutoff = time.time_ns() - 2_000_000_000
         digest = hashlib.md5(Path(path).read_bytes()).hexdigest()
         after = os.stat(path)
         if stamp != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns):
             return None  # A concurrent writer cannot produce a reusable receipt.
     except (OSError, ValueError):
         return None
-    _HASH_MEMO[path] = (stamp, digest)
+    if max(stat.st_mtime_ns, stat.st_ctime_ns) < cutoff:
+        _HASH_MEMO[path] = (stamp, digest)
     return digest
 
 
