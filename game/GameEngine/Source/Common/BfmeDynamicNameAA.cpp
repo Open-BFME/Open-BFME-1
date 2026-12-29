@@ -10,24 +10,24 @@
 
 extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
 
-class StringBaseNarrowAA
+class StringBaseZA
 {
 public:
 	void __cdecl format(class AsciiStringAA text, ...);
 
 protected:
-	StringBaseNarrowAA(void)
+	StringBaseZA(void)
 	{
 		m_bfmeNarrowAA = 0;
 	}
 
-	StringBaseNarrowAA(const char *text);
+	StringBaseZA(const char *text);
 
-	StringBaseNarrowAA(const StringBaseNarrowAA &other);
+	StringBaseZA(const StringBaseZA &other);
 
-	__forceinline ~StringBaseNarrowAA(void)
+	__forceinline ~StringBaseZA(void)
 	{
-		union { void (*symbol)(); void (StringBaseNarrowAA::*member)(); } call;
+		union { void (*symbol)(); void (StringBaseZA::*member)(); } call;
 		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
 		(this->*call.member)();
 	}
@@ -36,7 +36,7 @@ protected:
 };
 // The defined body has another name; only its address is taken here.
 extern "C" void __identifier("?format@AsciiString@@QAAXV1@ZZ")() throw(...);
-typedef void (__cdecl StringBaseNarrowAA::*FormatBodyFn)(class AsciiStringAA, ...);
+typedef void (__cdecl StringBaseZA::*FormatBodyFn)(class AsciiStringAA, ...);
 static __forceinline FormatBodyFn formatBody()
 {
 	union { void (*symbol)(); FormatBodyFn member; } body;
@@ -44,18 +44,18 @@ static __forceinline FormatBodyFn formatBody()
 	return body.member;
 }
 
-class AsciiStringAA : public StringBaseNarrowAA
+class AsciiStringAA : public StringBaseZA
 {
 public:
 	AsciiStringAA(void)
 	{
 	}
 
-	AsciiStringAA(const char *text) : StringBaseNarrowAA(text)
+	AsciiStringAA(const char *text) : StringBaseZA(text)
 	{
 	}
 
-	AsciiStringAA(const AsciiStringAA &other) : StringBaseNarrowAA(other)
+	AsciiStringAA(const AsciiStringAA &other) : StringBaseZA(other)
 	{
 	}
 

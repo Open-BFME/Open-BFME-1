@@ -21,10 +21,10 @@ public:
 	virtual void bfmeRestore(void) = 0;
 };
 
-class Gen00529110Member28
+class AptMapPreview
 {
 public:
-	~Gen00529110Member28();
+	~AptMapPreview();
 private:
 	unsigned char m_data[0x40];
 };
@@ -37,10 +37,10 @@ private:
 	int m_data;
 };
 
-class Gen00529110Member10C
+class Gen00252DA0
 {
 public:
-	~Gen00529110Member10C();
+	~Gen00252DA0();
 	int m_data[6];
 	bool m_flag;
 	unsigned char m_padding[3];
@@ -71,14 +71,14 @@ private:
 	int m_value1C;
 	int m_value20;
 	int m_value24;
-	Gen00529110Member28 m_member28;
+	AptMapPreview m_member28;
 	void *m_first[8];
 	Gen00529110Element m_elements[8];
 	void *m_second[8];
 	void *m_third[8];
 	void *m_fourth[8];
 	void *m_required;
-	Gen00529110Member10C m_member10C;
+	Gen00252DA0 m_member10C;
 	void *m_field128;
 };
 

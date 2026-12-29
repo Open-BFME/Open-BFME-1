@@ -19,13 +19,13 @@ extern "C" void __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator
 extern "C" void __identifier("?erase@?$vector@VOpen2Elem7716A0@@V?$allocator@VOpen2Elem7716A0@@@_STL@@@_STL@@QAEPAVOpen2Elem7716A0@@PAV3@0@Z")() throw(...);
 extern "C" void __identifier("?clear@?$_List_base@UZ1Elem0013BF00@@V?$allocator@UZ1Elem0013BF00@@@_STL@@@_STL@@QAEXXZ")() throw(...);
 
-struct Gen00026AB2
+struct Gen00252DA0
 {
-	Gen00026AB2() : m_start(0), m_finish(0), m_end(0) {}
-	~Gen00026AB2();
+	Gen00252DA0() : m_start(0), m_finish(0), m_end(0) {}
+	~Gen00252DA0();
 	void rva00774B60Clear()
 	{
-		union { void (*raw)(); void *(Gen00026AB2::*member)(void *, void *); } fn;
+		union { void (*raw)(); void *(Gen00252DA0::*member)(void *, void *); } fn;
 		fn.raw = __identifier("?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z");
 		(this->*fn.member)(m_start, m_finish);
 	}
@@ -144,12 +144,12 @@ public:
 
 private:
 	Rva00776330Words m_at00;
-	Gen00026AB2 m_at28;
+	Gen00252DA0 m_at28;
 	AsciiString m_at34;
 	unsigned char m_byte38;
 	char m_pad39[3];
 	AsciiString m_at3C;
-	Gen00026AB2 m_at40;
+	Gen00252DA0 m_at40;
 	AsciiString m_names4C[4];
 	AsciiString m_names5C[4];
 	AsciiString m_names6C[4];

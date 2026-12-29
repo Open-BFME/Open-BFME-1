@@ -1156,6 +1156,7 @@ void *g_obj12F495C = 0;
 // These are the three template specializations used by CampaignReview's
 // callbacks.  Their constructors are incremental-link thunks in retail; the
 // distinct types preserve the three wrapper vtables at 0x1104C24/30/3C.
+#define CampaignReviewShowHolder Rva0050E1D0FunctorHolder
 class CampaignReviewShowHolder
 {
 public:
@@ -1165,6 +1166,7 @@ private:
 	void *m_ptr;
 };
 
+#define CampaignReviewRefHolder Rva0050E240FunctorHolder
 class CampaignReviewRefHolder
 {
 public:
@@ -1174,6 +1176,7 @@ private:
 	void *m_ptr;
 };
 
+#define CampaignReviewArgHolder Rva0050E2B0FunctorHolder
 class CampaignReviewArgHolder
 {
 public:
@@ -1366,6 +1369,7 @@ extern "C" const void *__identifier("??_7BfmeAptScreenSpellStore@@6BBfmeAptFunct
 class BfmeAptScreenSpellStore;
 extern BfmeAptScreenSpellStore *g_purchaseScienceWindow;
 
+#define SpellStoreHolder Rva00599F70FunctorHolder
 class SpellStoreHolder
 {
 public:

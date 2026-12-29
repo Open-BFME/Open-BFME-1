@@ -2,7 +2,6 @@
 // This source is intentionally kept separate from the existing destructor
 // translation while the owner interface is being identified.
 
-extern "C" void __identifier("??0AptMapPreview@@QAE@XZ")() throw(...);
 class Gen00529110Owner
 {
 public:
@@ -24,16 +23,11 @@ public:
     virtual void bfmeRestore();
 };
 
-class Gen00529110Member28
+class AptMapPreview
 {
 public:
-    __forceinline Gen00529110Member28()
-    {
-    	union { void (*symbol)(); void (Gen00529110Member28::*member)(); } call;
-    	call.symbol = &__identifier("??0AptMapPreview@@QAE@XZ");
-    	(this->*call.member)();
-    }
-    ~Gen00529110Member28();
+    AptMapPreview();
+    ~AptMapPreview();
 
 private:
     unsigned char m_data[0x40];
@@ -111,7 +105,7 @@ private:
     int m_value1c;
     int m_value20;
     int m_value24;
-    Gen00529110Member28 m_member28;
+    AptMapPreview m_member28;
     void *m_first[8];
     Gen00529110Element m_elements[8];
     void *m_second[8];

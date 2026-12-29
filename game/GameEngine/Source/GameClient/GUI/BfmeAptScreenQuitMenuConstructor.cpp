@@ -125,6 +125,7 @@ public:
 	Rva00569C80FunctorWrapper *m_ptr;
 };
 
+#define QuitMenuHolder Rva0056A210FunctorHolder
 class QuitMenuHolder
 {
 public:

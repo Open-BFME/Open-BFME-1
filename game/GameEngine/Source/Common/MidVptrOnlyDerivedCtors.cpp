@@ -35,7 +35,7 @@
 
 // THE FOUR THAT INHERIT THEIR VFTABLE SLOT 0.  A class whose vftable slot 0 is
 // not its own has an inherited virtual there, and a stand-in member cannot spell
-// it.  The four members below whose base is GenBase00944940 (retail:
+// it.  The four members below whose base is SimpleSceneClass (retail:
 // SimpleSceneClass, ctor 0x00944940) are those: the vftables their ctors
 // install -- 0x01120850, 0x01120B08, 0x01126C28, 0x011279A0 -- all hold the ILT
 // thunk 0x00005D5D at slot 0, and that thunk jumps to 0x005F38C0, the body the
@@ -306,10 +306,10 @@ BFME_VPTR_BASE( GenBase009CA9E0 )
 // (0x011135AC) starts with the same RefCountClass::Delete_This thunk, so it adds
 // no virtual of its own either; the ctor name stays the pinned stand-in because
 // the ctor really is retail's 0x00944940 body.
-class GenBase00944940 : public RefCountClass
+class SimpleSceneClass : public RefCountClass
 {
 public:
-	GenBase00944940();
+	SimpleSceneClass();
 };
 
 BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( Rva0006B0D0 )
@@ -326,11 +326,11 @@ BFME_VPTR_DERIVED_SUBSYSTEM( Rva0063FCF0 )
 BFME_VPTR_DERIVED_TABLE( Rva006709F0, GenBase004B2C80 )
 BFME_VPTR_DERIVED_TABLE( Rva00670A10, GenBase004B2C80 )
 BFME_VPTR_DERIVED_TABLE( Rva006C0570, ThingFactory )
-BFME_VPTR_DERIVED_INHERITED( Rva006FCAD0, GenBase00944940 )
-BFME_VPTR_DERIVED_INHERITED( Rva00711B00, GenBase00944940 )
-BFME_VPTR_DERIVED_INHERITED( Rva00789650, GenBase00944940 )
+BFME_VPTR_DERIVED_INHERITED( Rva006FCAD0, SimpleSceneClass )
+BFME_VPTR_DERIVED_INHERITED( Rva00711B00, SimpleSceneClass )
+BFME_VPTR_DERIVED_INHERITED( Rva00789650, SimpleSceneClass )
 BFME_VPTR_DERIVED_TABLE( Rva0078ABB0, WindowManager )
-BFME_VPTR_DERIVED_INHERITED( Rva0079D030, GenBase00944940 )
+BFME_VPTR_DERIVED_INHERITED( Rva0079D030, SimpleSceneClass )
 BFME_VPTR_DERIVED_SUBSYSTEM( Rva0081C500 )
 BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )

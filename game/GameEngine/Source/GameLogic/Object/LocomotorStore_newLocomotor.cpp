@@ -20,7 +20,9 @@ class LocomotorTemplate;
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h
 class Locomotor
 {
-public:
+	friend class LocomotorStore;
+
+protected:
 	Locomotor(const LocomotorTemplate *tmpl);	// ILT 0x00040AA7
 
 private:
