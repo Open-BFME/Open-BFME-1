@@ -425,6 +425,8 @@ class Rva00646290Owner { public: void *lookup00646290(int id); };
 class BfmeSessionAJ { public: void bfmeStartAJ(void *peer); };
 class BfmeOwnerFP { public: void bfmeStopFP(void *peer); };
 
+extern "C" void __identifier("?dispatchSix@DualIndexedDispatchThunk@@QAEXPAX@Z")() throw(...);
+extern "C" void __identifier("?dispatch@DualIndexedDispatchThunk@@QAEXPAX@Z")() throw(...);
 class PeerThreadClass : public ThreadClass {
 public:
  virtual void Thread_Function();
@@ -436,10 +438,10 @@ private:
  _SBServer* Rva00646290(Int id) { return (_SBServer *)reinterpret_cast<Rva00646290Owner *>(this)->lookup00646290(id); }
  // ?Rva00649E90@PeerThreadClass@@AAEXPAX@Z absent-from-retail: inline forwarding view.
  void Rva00649E90(PEER peer) { reinterpret_cast<BfmeOwnerFP *>(this)->bfmeStopFP(peer); }
- void Rva00643BC0(PEER);
+ __forceinline void Rva00643BC0(PEER peer) { union { void (*raw)(); void (PeerThreadClass::*call)(PEER); } u = { __identifier("?dispatchSix@DualIndexedDispatchThunk@@QAEXPAX@Z") }; (this->*u.call)(peer); }
  // ?Rva00649DB0@PeerThreadClass@@AAEXPAX@Z absent-from-retail: inline forwarding view.
  void Rva00649DB0(PEER peer) { reinterpret_cast<BfmeSessionAJ *>(this)->bfmeStartAJ(peer); }
- void Rva00643C10(PEER);
+ __forceinline void Rva00643C10(PEER peer) { union { void (*raw)(); void (PeerThreadClass::*call)(PEER); } u = { __identifier("?dispatch@DualIndexedDispatchThunk@@QAEXPAX@Z") }; (this->*u.call)(peer); }
  static char s_valueBuffers[8][20];
  static const char* s_keys[6];
  static const char* s_values[6];

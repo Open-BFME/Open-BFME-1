@@ -163,20 +163,20 @@ __declspec(noinline) static void getPlayerInfo(PeerThreadClass *thread,
 // Retail reaches PeerResponse's default ctor and dtor through the ILT thunks
 // at 0x42069 / 0x44733 (both called with ecx = &resp).  Route them explicitly
 // instead of through the implicit ??0/??1 symbols.
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 __forceinline void constructPeerResponse(PeerResponse *response)
 {
 	typedef PeerResponse *(PeerResponse::*Ctor)();
-	union { void (*fn)(); Ctor call; } u = { j_00042069 };
+	union { void (*fn)(); Ctor call; } u = { __identifier("??0PeerResponse@@QAE@XZ") };
 	(response->*u.call)();
 }
 
 __forceinline void destroyPeerResponse(PeerResponse *response)
 {
 	typedef void (PeerResponse::*Dtor)();
-	union { void (*fn)(); Dtor call; } u = { j_00044733 };
+	union { void (*fn)(); Dtor call; } u = { __identifier("??1PeerResponse@@QAE@XZ") };
 	(response->*u.call)();
 }
 

@@ -226,8 +226,8 @@ typedef char PeerThreadStatsOffsetCheck[
 // thunks at 0x00042069 and 0x00044733 (both bodies walk the std::string
 // members), so the local objects are raw storage and the ctor/dtor calls are
 // issued against those two addresses directly.
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 struct __declspec(align(4)) PeerResponseSlot
 {
@@ -237,7 +237,7 @@ struct __declspec(align(4)) PeerResponseSlot
 		{
 			void (*fn)();
 			void (PeerResponse::*ctor)();
-		} u = { j_00042069 };
+		} u = { __identifier("??0PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<PeerResponse *>(this)->*u.ctor)();
 	}
 
@@ -247,7 +247,7 @@ struct __declspec(align(4)) PeerResponseSlot
 		{
 			void (*fn)();
 			void (PeerResponse::*dtor)();
-		} u = { j_00044733 };
+		} u = { __identifier("??1PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<PeerResponse *>(this)->*u.dtor)();
 	}
 

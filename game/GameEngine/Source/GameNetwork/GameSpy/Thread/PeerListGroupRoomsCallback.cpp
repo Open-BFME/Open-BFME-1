@@ -58,8 +58,8 @@ extern "C" int SBServerGetIntValueA(void *, const char *, int);
 // Retail constructs and destroys the local PeerResponse through the ILT
 // thunks at 0x00042069 and 0x00044733, not through a locally emitted
 // constructor; the calls below name those thunks directly.
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 // Retail's local is a non-trivially destructible object of exactly 0x330
 // bytes, so the frame carries its SEH scope and its destructor slot; only the
@@ -72,13 +72,13 @@ public:
     __forceinline PeerResponseSlot()
     {
         typedef void (PeerResponse::*Fn)();
-        union { void (*fn)(); Fn call; } u = { j_00042069 };
+        union { void (*fn)(); Fn call; } u = { __identifier("??0PeerResponse@@QAE@XZ") };
         (((PeerResponse *)at000)->*u.call)();
     }
     __forceinline ~PeerResponseSlot()
     {
         typedef void (PeerResponse::*Fn)();
-        union { void (*fn)(); Fn call; } u = { j_00044733 };
+        union { void (*fn)(); Fn call; } u = { __identifier("??1PeerResponse@@QAE@XZ") };
         (((PeerResponse *)at000)->*u.call)();
     }
 };

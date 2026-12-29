@@ -62,17 +62,17 @@ void __stdcall bfmeApplyIntAsFloat4B0(void *key, int intArg)
 	}
 }
 
-void __cdecl bfmeStep1_250(void *arg);
-void __cdecl bfmeStep2_250(void *arg);
-void __cdecl bfmeStep3_250(void *arg);
-void __cdecl bfmeStep4_250(void *arg);
+extern "C" void __cdecl piRoomsCleanup(void *peer);
+extern "C" void __cdecl piPlayersCleanup(void *peer);
+extern "C" void __cdecl piPingCleanup(void *peer);
+extern "C" void __cdecl piStopAutoMatch(void *peer);
 
 void __cdecl bfmeCallAll250(void *arg)
 {
-	bfmeStep1_250(arg);
-	bfmeStep2_250(arg);
-	bfmeStep3_250(arg);
-	bfmeStep4_250(arg);
+	piRoomsCleanup(arg);
+	piPlayersCleanup(arg);
+	piPingCleanup(arg);
+	piStopAutoMatch(arg);
 }
 
 typedef void (__stdcall *ProcessValFn)(int val);

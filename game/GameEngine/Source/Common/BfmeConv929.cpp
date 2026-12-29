@@ -83,12 +83,12 @@ struct BfmeArg929F
 	void *m_bfmeP;
 };
 
-extern char g_bfme929Tab[];
-void bfmeCall929F(void *p, char *tab, BfmeArg929F *a);
+extern "C" void ciClearAllUsersChannelMap(void *elem, void *clientData);
+extern "C" void TableMap(void *table, void (*fn)(void *, void *), void *clientData);
 
 void bfmeGo929F(BfmeArg929F *a)
 {
-	bfmeCall929F(a->m_bfmeP, g_bfme929Tab, a);
+	TableMap(a->m_bfmeP, ciClearAllUsersChannelMap, a);
 }
 
 struct BfmeSub929G

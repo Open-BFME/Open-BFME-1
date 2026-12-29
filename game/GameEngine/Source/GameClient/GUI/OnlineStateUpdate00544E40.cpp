@@ -8,8 +8,8 @@ extern void j_000186ba();
 extern void j_00031327();
 extern void j_0001e957();
 extern void j_00017481();
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 extern void j_0003f3af();
 extern void j_00006ce4();
 extern void j_000080ad();
@@ -29,8 +29,8 @@ template<class R,class A> inline R invoke1_00544E40(void *obj,void (*entry)(),A 
 }
 struct Response00544E40 {
  int type00; char pad04[0xf4-4]; int reasonF4; char tailF8[0x330-0xf8];
- Response00544E40() { invoke0_00544E40<void>(this,j_00042069); }
- ~Response00544E40() { invoke0_00544E40<void>(this,j_00044733); }
+ Response00544E40() { invoke0_00544E40<void>(this,__identifier("??0PeerResponse@@QAE@XZ")); }
+ ~Response00544E40() { invoke0_00544E40<void>(this,__identifier("??1PeerResponse@@QAE@XZ")); }
 };
  class GameSpyStagingRoom; class GameSpyPeerMessageQueueInterface; class GameTextInterface; class NAT; class WindowManager;
 class GameSpyInfoInterface;

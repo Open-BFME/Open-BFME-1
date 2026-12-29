@@ -14,8 +14,8 @@
 // below is therefore never instantiated: RespThunkedPeerResponse owns the
 // 0x330 bytes, routes both calls itself, and the fields are read back through
 // a layout reference.
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 typedef void *PEER;
 #include "../../../../Include/Common/ScalarTypes/Source/PEERBool.h"
@@ -71,8 +71,8 @@ public:
 typedef char PeerResponseSizeCheck[sizeof(PeerResponse) == 0x330 ? 1 : -1];
 
 // Empty class only used as the thiscall route type for the two thunks above:
-// the union lets the compiler keep this in ecx and still call j_00042069 /
-// j_00044733 by name, which is what retail's two call sites do.
+// the union lets the compiler keep this in ecx and still call
+// PeerResponse's constructor and destructor by name, as retail does.
 class RespThunkRoute {};
 
 class RespThunkedPeerResponse
@@ -81,13 +81,13 @@ public:
 	inline RespThunkedPeerResponse()
 	{
 		typedef void (RespThunkRoute::*Route)();
-		union { void (*fn)(); Route call; } u = { j_00042069 };
+		union { void (*fn)(); Route call; } u = { __identifier("??0PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
 	}
 	inline ~RespThunkedPeerResponse()
 	{
 		typedef void (RespThunkRoute::*Route)();
-		union { void (*fn)(); Route call; } u = { j_00044733 };
+		union { void (*fn)(); Route call; } u = { __identifier("??1PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
 	}
 	char raw[sizeof(PeerResponse)];

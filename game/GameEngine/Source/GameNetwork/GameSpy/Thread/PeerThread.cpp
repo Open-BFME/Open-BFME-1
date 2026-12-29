@@ -483,6 +483,8 @@ static enum CallbackType
 	CALLBACK_MAX
 };
 
+extern "C" void __identifier("?connectCallback@PeerThreadClass@@QAEXPAXW4PEERBool@@@Z")() throw(...);
+
 void connectCallbackWrapper( PEER peer, PEERBool success, void *param )
 {
 #ifdef SERVER_DEBUGGING
@@ -491,7 +493,8 @@ void connectCallbackWrapper( PEER peer, PEERBool success, void *param )
 #endif // SERVER_DEBUGGING
 	if (param != NULL)
 	{
-		((PeerThreadClass *)param)->connectCallback( peer, success );
+		union { void (*raw)(); void (PeerThreadClass::*call)( PEER, PEERBool ); } u = { __identifier("?connectCallback@PeerThreadClass@@QAEXPAXW4PEERBool@@@Z") };
+		(((PeerThreadClass *)param)->*u.call)( peer, success );
 	}
 }
 

@@ -82,8 +82,8 @@ public:
 
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 extern "C" void peerRetryWithNickA(PEER peer, const char *nick);
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 // Retail keeps PeerResponse's constructor and destructor out of line: every
 // call site reaches them through the incremental-link thunks 0x00042069 and
@@ -101,7 +101,7 @@ public:
 		{
 			void (*fn)();
 			void (Gen00649AE0Resp::*call)();
-		} u = {j_00042069};
+		} u = {__identifier("??0PeerResponse@@QAE@XZ")};
 		(this->*u.call)();
 	}
 
@@ -111,7 +111,7 @@ public:
 		{
 			void (*fn)();
 			void (Gen00649AE0Resp::*call)();
-		} u = {j_00044733};
+		} u = {__identifier("??1PeerResponse@@QAE@XZ")};
 		(this->*u.call)();
 	}
 

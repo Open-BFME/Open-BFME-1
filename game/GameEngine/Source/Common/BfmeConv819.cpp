@@ -19,7 +19,7 @@ void bfmeGoEMA(void *a, BfmeThingEMA *b)
 	bfmeCallEMA(a, b, &b->m_bfmeSub);
 }
 
-extern "C" void bfmeCbEMB();
+extern "C" int Rva00863440(void *elem, void *clientData);
 
 struct BfmeThingEMB
 {
@@ -27,14 +27,14 @@ struct BfmeThingEMB
 	void *m_bfmeP;
 };
 
-void __cdecl bfmeCallEMB(void *p, void (*cb)(), void **out);
+extern "C" void *TableMap2(void *table, int (*fn)(void *, void *), void *clientData);
 
 // GameSpy 2004 peer piFindPlayerByIP(peer, IP) (pin _piFindPlayerByIP,
 // vendored=gamespy-2004): maps the connection player table with the IP;
 // the table call leaves the found player in eax.
 extern "C" void piFindPlayerByIP(BfmeThingEMB *a, void *b)
 {
-	bfmeCallEMB(a->m_bfmeP, bfmeCbEMB, &b);
+	TableMap2(a->m_bfmeP, Rva00863440, &b);
 }
 
 class BfmeObjEMC;

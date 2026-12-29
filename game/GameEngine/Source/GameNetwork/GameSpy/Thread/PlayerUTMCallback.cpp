@@ -78,8 +78,8 @@ public:
 
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 class RespThunkRoute {};
 
@@ -89,13 +89,13 @@ public:
 	inline RespThunkedPeerResponse()
 	{
 		typedef void (RespThunkRoute::*Route)();
-		union { void (*fn)(); Route call; } u = { j_00042069 };
+		union { void (*fn)(); Route call; } u = { __identifier("??0PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
 	}
 	inline ~RespThunkedPeerResponse()
 	{
 		typedef void (RespThunkRoute::*Route)();
-		union { void (*fn)(); Route call; } u = { j_00044733 };
+		union { void (*fn)(); Route call; } u = { __identifier("??1PeerResponse@@QAE@XZ") };
 		(reinterpret_cast<RespThunkRoute *>(this)->*u.call)();
 	}
 	char raw[sizeof(PeerResponse)];

@@ -127,8 +127,8 @@ public:
 // Retail reaches PeerResponse's ctor and dtor through ILT thunks at
 // 0x00042069 and 0x00044733; the bodies are referenced through the thunks
 // directly, so the stand-in names are never emitted.
-extern void j_00042069();
-extern void j_00044733();
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 // Raw storage for the local response: retail constructs and destroys it
 // through the thunks below, so no PeerResponse object is ever declared here.
@@ -139,13 +139,13 @@ struct PeerResponseRaw
 	PeerResponseRaw()
 	{
 		typedef void (PeerResponse::*PeerResponseThunk)();
-		union { void (*fn)(); PeerResponseThunk call; } ctor = { j_00042069 };
+		union { void (*fn)(); PeerResponseThunk call; } ctor = { __identifier("??0PeerResponse@@QAE@XZ") };
 		((*(PeerResponse *)bytes).*ctor.call)();
 	}
 	~PeerResponseRaw()
 	{
 		typedef void (PeerResponse::*PeerResponseThunk)();
-		union { void (*fn)(); PeerResponseThunk call; } dtor = { j_00044733 };
+		union { void (*fn)(); PeerResponseThunk call; } dtor = { __identifier("??1PeerResponse@@QAE@XZ") };
 		((*(PeerResponse *)bytes).*dtor.call)();
 	}
 

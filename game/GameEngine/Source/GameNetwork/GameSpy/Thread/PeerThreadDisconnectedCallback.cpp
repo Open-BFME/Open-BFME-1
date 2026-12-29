@@ -42,8 +42,8 @@ typedef void *PEER;
 
 // Retail ILT thunks the PeerResponse constructor/destructor are reached
 // through.
-extern void j_00042069(void);
-extern void j_00044733(void);
+extern "C" void __identifier("??0PeerResponse@@QAE@XZ")() throw(...);
+extern "C" void __identifier("??1PeerResponse@@QAE@XZ")() throw(...);
 
 class PeerResponse
 {
@@ -113,7 +113,7 @@ public:
 	__forceinline PeerResponseStorage(void)
 	{
 		typedef void (PeerResponseStorage::*Fn)(void);
-		union { void (*fn)(void); Fn call; } u = { j_00042069 };
+		union { void (*fn)(void); Fn call; } u = { __identifier("??0PeerResponse@@QAE@XZ") };
 		PeerResponseStorage *p = this;
 		(p->*u.call)();
 	}
@@ -121,7 +121,7 @@ public:
 	__forceinline ~PeerResponseStorage(void)
 	{
 		typedef void (PeerResponseStorage::*Fn)(void);
-		union { void (*fn)(void); Fn call; } u = { j_00044733 };
+		union { void (*fn)(void); Fn call; } u = { __identifier("??1PeerResponse@@QAE@XZ") };
 		PeerResponseStorage *p = this;
 		(p->*u.call)();
 	}

@@ -423,8 +423,8 @@ extern "C" {
 std::wstring MultiByteToWideCharSingleLine(const char *);
 // Aligned call at 64B790 takes vector/string storage and the closedplaying literal.
 bool Rva0063B2A0(const std::string &,const char *);
-extern int Rva012B96D8;
-extern unsigned Rva012F76EC;
+int Rva012B96D8 = -1;
+unsigned Rva012F76EC = 0;
 class Rva012F1464View {
 public:
  virtual void slot00()=0;

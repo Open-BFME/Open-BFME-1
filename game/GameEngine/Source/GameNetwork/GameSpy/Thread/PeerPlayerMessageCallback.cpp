@@ -128,7 +128,7 @@ public:
 };
 
 // PeerThread.cpp's static matchbotProfileID, at retail VA 0x012F750C.
-extern Int g_012F750C;
+Int g_012F750C = 0;
 #define BFME_MATCHBOT_PROFILE_ID g_012F750C
 
 #pragma optimize("y", on)

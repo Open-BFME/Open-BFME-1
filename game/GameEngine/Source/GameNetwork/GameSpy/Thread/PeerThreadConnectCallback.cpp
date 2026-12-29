@@ -147,7 +147,7 @@ private:
 
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 extern GameSpyPSMessageQueueInterface *TheGameSpyPSMessageQueue;
-extern UnsignedInt localIP;
+UnsignedInt localIP = 0;
 extern char g_Va012F71D0[256];
 extern char g_Va012F72D0[256];
 
