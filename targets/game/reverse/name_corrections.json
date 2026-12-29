@@ -26860,5 +26860,15 @@
   "after_sha256": "413f97e95fb6b3617ddff97fc86398f518d30a38152269af2af02e9e6e466440",
   "evidence": "targets/game/reverse/identity_evidence/004d2700-window-callback-units.md",
   "reason": "Not a rename. WOLBuddyOverlayInit moved to the unit of its private variables, which takes UnicodeString from its headers; both units already declared BfmeVirtualHideLayout."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsQueueCtorThunk.cpp",
+  "new_path": "game/GameEngine/Source/Common/RvaIltThunks.cpp",
+  "old_name": "GameResultsQueue",
+  "new_name": "j_00010f1e",
+  "before_sha256": "513f982fc24a340cf479b79f6c560959c905ef01651cf0a1ff74256fe51ce067",
+  "after_sha256": "a49f612747ad2ef46935a8e14a03bce706e875ce808bdacb9f796cc96b452435",
+  "evidence": "targets/game/reverse/identity_evidence/ilt-thunks-cpp.md",
+  "reason": "Retail's thunk at 0x0000DAFD jumps to GameSpyBuddyMessageQueue's constructor 0x0063E080, not GameResultsQueue's (0x00642300), so the lift's class name was wrong. It becomes ?j_0000dafd@@YAXXZ; j_00010f1e is an unrelated thunk already in that file that the checker paired with it."
  }
 ]

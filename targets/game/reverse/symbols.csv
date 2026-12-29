@@ -2949,7 +2949,6 @@ name,address,notes
 ??0GameLogic@@QAE@XZ,0x003928E0,Win32GameEngine::createGameLogic calls this body before installing W3DGameLogic primary and Snapshot vtables; body begins with SubsystemInterface construction and initializes the GameLogic layout established by its matched destructor
 ??0GameMessage@@QAE@W4Type@0@@Z,0x000359E5,GameMessage::GameMessage(Type) thunk
 ??0GameMessageParser@@QAE@XZ,0x00013FCA,GameMessageParser::GameMessageParser() thunk
-??0GameResultsQueue@@QAE@XZ,0x0000DAFD
 ??0GameResultsRequest@@QAE@ABV0@@Z,0x0004355E
 ??0GameSlot@@QAE@ABV0@@Z,0x0006E600,the base-class copy constructor LANGameSlot's own copy constructor (0x00686D50) calls on (this src) at offset 0 before storing LANGameSlot's vtable; the base is GameSlot in the layout LANGameSlot_operator.cpp and LANGameSlot_dtor.cpp both pin
 ??0GameSlot@@QAE@XZ,0x00013E58,GameSpyGameSlot constructor at retail 0x00638150 calls the GameSlot base through this ILT before storing vtable 0x01102FD0; the explicit GameSlot temporary uses the same call
