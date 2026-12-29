@@ -73,6 +73,8 @@ class BFMEValueName;
 class BFMEValueNameLate;
 class Rva007E2180InlineString;
 class Rva007E2180OrderedString;
+extern "C" void __identifier( "?getChipset@W3DShaderManager@@SA?AW4ChipsetType@@XZ" )() throw( ... );
+
 namespace { class FlatTerrainValueNameRva007C5690; }
 #define private friend class BFMEValueName; friend class BFMEValueNameLate; friend class Rva007E2180InlineString; friend class Rva007E2180OrderedString; friend class FlatTerrainValueNameRva007C5690; private
 #include "wwstring.h"
@@ -601,7 +603,13 @@ struct W3DShaderManagerState : public W3DShaderManager
 class BfmeChipsetQuery
 {
 public:
-	static ChipsetType getChipset( void );
+	static __declspec( noinline ) ChipsetType getChipset()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); ChipsetType ( *function )(); } call;
+		call.symbol = &__identifier( "?getChipset@W3DShaderManager@@SA?AW4ChipsetType@@XZ" );
+		return call.function();
+	}
 };
 
 Int ScreenBWFilter::init(void)

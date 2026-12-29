@@ -7,12 +7,21 @@
 
 #include <vector>
 
+class Rva00365070ElementBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@G@@AAEXXZ" )() throw( ... );
+
 struct Rva00365070Element
 {
 	char m_body[0xB4];
 	Rva00365070Element();
 	Rva00365070Element(const Rva00365070Element &other);
-	~Rva00365070Element();
+	__declspec( noinline ) ~Rva00365070Element()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Rva00365070ElementBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@G@@AAEXXZ" );
+		( ( ( Rva00365070ElementBodyView * )( void * )this )->*call.member )();
+	}
 	Rva00365070Element &operator=(const Rva00365070Element &other);
 };
 

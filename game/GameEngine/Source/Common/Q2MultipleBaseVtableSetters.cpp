@@ -119,17 +119,35 @@ Q2_TWO_BASE_CONSTRUCTOR( Rva005FFAA0, PolymorphicVptrBase0110F9E8 )
 
 // ------------------------------------------------------------------- shape B
 
+class PolymorphicVptrBase01111D20BodyView {};
+extern "C" void __identifier( "??_GT1Del_005E5520@@UAEPAXI@Z" )() throw( ... );
+
 class PolymorphicVptrBase01111D20
 {
 public:
-	virtual void slot0();
+	virtual __declspec( noinline ) void slot0()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( PolymorphicVptrBase01111D20BodyView::*member )(); } call;
+		call.symbol = &__identifier( "??_GT1Del_005E5520@@UAEPAXI@Z" );
+		( ( ( PolymorphicVptrBase01111D20BodyView * )( void * )this )->*call.member )();
+	}
 	virtual ~PolymorphicVptrBase01111D20() {}
 };
+
+class PolymorphicVptrBase01073744BodyView {};
+extern "C" void __identifier( "?handle@Rva005E7A60@@W7AEXXZ" )() throw( ... );
 
 class PolymorphicVptrBase01073744
 {
 public:
-	virtual void slot0();
+	virtual __declspec( noinline ) void slot0()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( PolymorphicVptrBase01073744BodyView::*member )(); } call;
+		call.symbol = &__identifier( "?handle@Rva005E7A60@@W7AEXXZ" );
+		( ( ( PolymorphicVptrBase01073744BodyView * )( void * )this )->*call.member )();
+	}
 	virtual ~PolymorphicVptrBase01073744() {}
 };
 

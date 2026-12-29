@@ -24,6 +24,9 @@ extern "C" void __identifier("?body@Rva00499E70Zero@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?rva0049A540@BannerThingCounter@@UAEXPAVUnicodeString@@000@Z")() throw(...);
 extern "C" void __identifier("?matches@BfmeUnicodeTextTag@@QBE_NPBV1@@Z")() throw(...);
 extern "C" void __identifier("?bfmeGoCWB@@YAHXZ")() throw(...);
+class Rva003BD700BaseBodyView {};
+extern "C" void __identifier( "?m@Gen_003bc950@@QAEXXZ" )() throw( ... );
+
 class __declspec(novtable) Rva003BD700Base
 {
 public:
@@ -59,7 +62,13 @@ public:
 		call.symbol = &__identifier("?bfmeGoCWB@@YAHXZ");
 		(this->*call.member)();
 	}
-	~Rva003BD700Base();
+	__declspec( noinline ) ~Rva003BD700Base()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Rva003BD700BaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?m@Gen_003bc950@@QAEXXZ" );
+		( ( ( Rva003BD700BaseBodyView * )( void * )this )->*call.member )();
+	}
 };
 
 class Rva003BD700 : public Rva003BD700Base

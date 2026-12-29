@@ -80,10 +80,19 @@ public:
 };
 
 
+class Rva0041230aNameBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+
 class Rva0041230aName
 {
 public:
-	~Rva0041230aName();
+	__declspec( noinline ) ~Rva0041230aName()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Rva0041230aNameBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		( ( ( Rva0041230aNameBodyView * )( void * )this )->*call.member )();
+	}
 	void *m_data;
 };
 class Rva0041230aFileView

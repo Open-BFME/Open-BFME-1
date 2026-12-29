@@ -12,6 +12,9 @@
 // The state word is byte-wide for the inner transitions and dword-wide for the
 // outer ones, which is the usual "only the low byte changes" saving.
 
+class BfmeSubFBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+
 namespace _STL
 {
 // retail 0x0082E5F0 is STLport's private node-pool entry; reach it under its real name.
@@ -30,7 +33,13 @@ static inline void bfmeDeallocate(void *block, unsigned int bytes) { _STL::nodeP
 class BfmeSubF
 {
 public:
-	~BfmeSubF(void);					// retail 0x00887940
+	__declspec( noinline ) ~BfmeSubF()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( BfmeSubFBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		( ( ( BfmeSubFBodyView * )( void * )this )->*call.member )();
+	}					// retail 0x00887940
 
 private:
 	int m_bfmeValue;

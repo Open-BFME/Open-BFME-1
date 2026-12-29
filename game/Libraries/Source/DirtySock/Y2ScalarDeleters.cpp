@@ -51,11 +51,19 @@ void force_BfmeDirtyBase_scalar()
 	BfmeDirtyBase value;
 }
 
+extern "C" void __identifier( "??3Gen007F0170@@SAXPAX@Z" )() throw( ... );
+
 struct Gen007E9B10 : BfmeDirtyBase
 {
 	Gen007E9B10();
 	virtual ~Gen007E9B10() {}
-	void operator delete( void *p, unsigned int n );
+	static __declspec( noinline ) void operator delete( void * p, unsigned int n )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( *function )( void *, unsigned int ); } call;
+		call.symbol = &__identifier( "??3Gen007F0170@@SAXPAX@Z" );
+		call.function( p, n );
+	}
 
 	char m_bfmePad[ 0xC - 4 ];
 };

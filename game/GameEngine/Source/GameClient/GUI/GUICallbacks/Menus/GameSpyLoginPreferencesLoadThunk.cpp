@@ -80,6 +80,9 @@ public:
     bool operator()(const AsciiString &lhs, const AsciiString &rhs) const;
 };
 
+class NickMapBodyView {};
+extern "C" void __identifier( "??A?$map@VAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEAAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@1@ABVAsciiString@@@Z" )() throw( ... );
+
 namespace _STL
 {
     template <>
@@ -105,7 +108,13 @@ typedef PassMap DateMap;
 class NickMap
 {
 public:
-    AsciiStringList &operator[](const AsciiString &key);
+    __declspec( noinline ) AsciiStringList & operator[]( const AsciiString & key )
+    {
+        // The matched body this call reaches, still filed under another name.
+        union { void ( *symbol )(); AsciiStringList & ( NickMapBodyView::*member )( const AsciiString & ); } call;
+        call.symbol = &__identifier( "??A?$map@VAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEAAV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@1@ABVAsciiString@@@Z" );
+        return ( ( ( NickMapBodyView * )( void * )this )->*call.member )( key );
+    }
 
 private:
     unsigned char m_state[0x0c];

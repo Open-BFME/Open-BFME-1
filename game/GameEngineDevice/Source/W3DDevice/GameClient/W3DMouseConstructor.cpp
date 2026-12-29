@@ -33,12 +33,21 @@ public:
 	virtual unsigned long __stdcall Release() = 0;
 };
 
+class W3DMouseSurfaceRefBodyView {};
+extern "C" void __identifier( "??1W3DRadarResetSurface@@QAE@XZ" )() throw( ... );
+
 class W3DMouseSurfaceRef
 {
 public:
 	W3DMouseSurfaceRef();
 	W3DMouseSurfaceRef(D3DSurfaceInterface *surface) : m_surface(surface) {}
-	~W3DMouseSurfaceRef();
+	__declspec( noinline ) ~W3DMouseSurfaceRef()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( W3DMouseSurfaceRefBodyView::*member )(); } call;
+		call.symbol = &__identifier( "??1W3DRadarResetSurface@@QAE@XZ" );
+		( ( ( W3DMouseSurfaceRefBodyView * )( void * )this )->*call.member )();
+	}
 	W3DMouseSurfaceRef &operator=(const W3DMouseSurfaceRef &that)
 	{
 		D3DSurfaceInterface *oldSurface = m_surface;

@@ -103,6 +103,9 @@ struct BfmeStringData
 	char m_chars[1];
 };
 
+class BFMERetailStringBaseBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+
 template <class Character>
 class BFMERetailStringBase
 {
@@ -113,7 +116,13 @@ public:
 	const char *str() const { return m_data ? m_data->m_chars : ""; }
 
 private:
-	void releaseBuffer();
+	__declspec( noinline ) void releaseBuffer()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( BFMERetailStringBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		( ( ( BFMERetailStringBaseBodyView * )( void * )this )->*call.member )();
+	}
 
 	BfmeStringData *m_data;
 };

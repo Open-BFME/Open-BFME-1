@@ -127,6 +127,9 @@ public:
 // RTTI names, and returns; the messages destructors at 0x00848A30/0x00848B20
 // and the facet destructors in stlport_locale_facet_destructors.cpp reach it as
 // 1facet@locale@_STL@@MAE@XZ (decorated, leading ?? dropped).
+class Rva009EB810TailBaseBodyView {};
+extern "C" void __identifier( "?bfmeResetUB@BfmeThingUB@@QAEXXZ" )() throw( ... );
+
 namespace _STL
 {
 class locale
@@ -187,10 +190,16 @@ public:
 	virtual ~LocalFile();
 };
 
-class Rva009EB810TailBase
+class __declspec( novtable ) Rva009EB810TailBase
 {
 public:
-	virtual ~Rva009EB810TailBase();
+	virtual __declspec( noinline ) ~Rva009EB810TailBase()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( Rva009EB810TailBaseBodyView::*member )(); } call;
+		call.symbol = &__identifier( "?bfmeResetUB@BfmeThingUB@@QAEXXZ" );
+		( ( ( Rva009EB810TailBaseBodyView * )( void * )this )->*call.member )();
+	}
 };
 
 #define BFME_VPTR_TAIL_JUMP_DTOR( NAME, BASE )                                \

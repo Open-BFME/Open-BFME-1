@@ -32,10 +32,19 @@
 //
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.
 
+class TailMixinABodyView {};
+extern "C" void __identifier( "?Rva00119EC0ReturnZero@@YAHXZ" )() throw( ... );
+
 class TailMixinA
 {
 public:
-	virtual void tailMixinA();
+	virtual __declspec( noinline ) void tailMixinA()
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( TailMixinABodyView::*member )(); } call;
+		call.symbol = &__identifier( "?Rva00119EC0ReturnZero@@YAHXZ" );
+		( ( ( TailMixinABodyView * )( void * )this )->*call.member )();
+	}
 };
 
 class TailMixinB
