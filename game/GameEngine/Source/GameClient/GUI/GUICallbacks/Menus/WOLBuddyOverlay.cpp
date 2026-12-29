@@ -347,7 +347,7 @@ void forceBuddyMessageInsertChat(const BuddyMessage &source)
 //-------------------------------------------------------------------------------------------------
 /** Initialize the WOL Buddy Overlay */
 //-------------------------------------------------------------------------------------------------
-// Native body: WOLBuddyOverlayInit.cpp.
+// Native body at the end of this file.
 void WOLBuddyOverlayInit(WindowLayout *, void *);
 
 
@@ -675,7 +675,7 @@ WindowMsgHandledType WOLBuddyOverlayRCMenuSystem( GameWindow *window, UnsignedIn
 // Retail setUnignoreText (0x004EB100) is provided by setUnignoreText_Thunk.cpp.
 
 // ?refreshIgnoreList@@YAXXZ: retail body 0x004EF6D0 lives in
-// WOLBuddyOverlayRefreshIgnoreList.cpp; the Zero Hour body here was a second strong definition.
+// the end of this file; the Zero Hour body here was a second strong definition.
 
 // Emits the set<AsciiString> assignment and tree walk rowed in this file; only the
 // removed body used them.
@@ -684,3 +684,220 @@ void forceIgnoreListAssign( IgnoreList &target, const IgnoreList &source )
 {
 	target = source;
 }
+
+// BFME places the two ignore-list getters at vtable slots 0x130 and 0x138.
+class GameSpyInfo
+{
+public:
+	virtual void slot0() = 0;
+	virtual void slot1() = 0;
+	virtual void slot2() = 0;
+	virtual void slot3() = 0;
+	virtual void slot4() = 0;
+	virtual void slot5() = 0;
+	virtual void slot6() = 0;
+	virtual void slot7() = 0;
+	virtual void slot8() = 0;
+	virtual void slot9() = 0;
+	virtual void slot10() = 0;
+	virtual void slot11() = 0;
+	virtual void slot12() = 0;
+	virtual void slot13() = 0;
+	virtual void slot14() = 0;
+	virtual void slot15() = 0;
+	virtual void slot16() = 0;
+	virtual void slot17() = 0;
+	virtual void slot18() = 0;
+	virtual void slot19() = 0;
+	virtual void slot20() = 0;
+	virtual void slot21() = 0;
+	virtual void slot22() = 0;
+	virtual void slot23() = 0;
+	virtual void slot24() = 0;
+	virtual void slot25() = 0;
+	virtual void slot26() = 0;
+	virtual void slot27() = 0;
+	virtual void slot28() = 0;
+	virtual void slot29() = 0;
+	virtual void slot30() = 0;
+	virtual void slot31() = 0;
+	virtual void slot32() = 0;
+	virtual void slot33() = 0;
+	virtual void slot34() = 0;
+	virtual void slot35() = 0;
+	virtual void slot36() = 0;
+	virtual void slot37() = 0;
+	virtual void slot38() = 0;
+	virtual void slot39() = 0;
+	virtual void slot40() = 0;
+	virtual void slot41() = 0;
+	virtual void slot42() = 0;
+	virtual void slot43() = 0;
+	virtual void slot44() = 0;
+	virtual void slot45() = 0;
+	virtual void slot46() = 0;
+	virtual void slot47() = 0;
+	virtual void slot48() = 0;
+	virtual void slot49() = 0;
+	virtual void slot50() = 0;
+	virtual void slot51() = 0;
+	virtual void slot52() = 0;
+	virtual void slot53() = 0;
+	virtual void slot54() = 0;
+	virtual void slot55() = 0;
+	virtual void slot56() = 0;
+	virtual void slot57() = 0;
+	virtual void slot58() = 0;
+	virtual void slot59() = 0;
+	virtual void slot60() = 0;
+	virtual void slot61() = 0;
+	virtual void slot62() = 0;
+	virtual void slot63() = 0;
+	virtual void slot64() = 0;
+	virtual void slot65() = 0;
+	virtual void slot66() = 0;
+	virtual void slot67() = 0;
+	virtual void slot68() = 0;
+	virtual void slot69() = 0;
+	virtual void slot70() = 0;
+	virtual void slot71() = 0;
+	virtual void slot72() = 0;
+	virtual void slot73() = 0;
+	virtual void slot74() = 0;
+	virtual void slot75() = 0;
+	virtual SavedIgnoreMap &returnSavedIgnoreList() = 0;
+	virtual void loadSavedIgnoreList() = 0;
+	virtual IgnoreList returnIgnoreList() = 0;
+};
+
+// ?refreshIgnoreList@@YAXXZ
+void refreshIgnoreList( void )
+{
+	SavedIgnoreMap tempMap;
+	tempMap = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->returnSavedIgnoreList();
+	SavedIgnoreMap::iterator it = tempMap.begin();
+	GadgetListBoxReset(listboxIgnore);
+	while(it != tempMap.end())
+	{
+		UnicodeString name;
+		name.translate(it->second);
+		Int pos = GadgetListBoxAddEntryText(listboxIgnore, name, GameMakeColor(255,100,100,255),-1);
+		GadgetListBoxSetItemData(listboxIgnore, (void *)it->first,pos );
+		++it;
+	}
+	IgnoreList tempList;
+	tempList = reinterpret_cast<GameSpyInfo *>(TheGameSpyInfo)->returnIgnoreList();
+	IgnoreList::iterator iListIt = tempList.begin();
+	while( iListIt != tempList.end())
+	{
+		AsciiString aName = *iListIt;
+		UnicodeString name;
+		name.translate(aName);
+		Int pos = GadgetListBoxAddEntryText(listboxIgnore, name, GameMakeColor(255,100,100,255),-1);
+		GadgetListBoxSetItemData(listboxIgnore, 0,pos );
+		++iListIt;
+	}
+}
+
+void PopulateOldBuddyMessages();
+void updateBuddyInfo();
+class Rva004EC6E0WindowManager
+{
+  public:
+	virtual void slot00() = 0;
+	virtual void slot04() = 0;
+	virtual void slot08() = 0;
+	virtual void slot0C() = 0;
+	virtual void slot10() = 0;
+	virtual void slot14() = 0;
+	virtual void slot18() = 0;
+	virtual void slot1C() = 0;
+	virtual void slot20() = 0;
+	virtual void slot24() = 0;
+	virtual void slot28() = 0;
+	virtual void slot2C() = 0;
+	virtual void slot30() = 0;
+	virtual void slot34() = 0;
+	virtual void slot38() = 0;
+	virtual void slot3C() = 0;
+	virtual void slot40() = 0;
+	virtual void slot44() = 0;
+	virtual void slot48() = 0;
+	virtual void slot4C() = 0;
+	virtual void slot50() = 0;
+	virtual void slot54() = 0;
+	virtual void slot58() = 0;
+	virtual void slot5C() = 0;
+	virtual void slot60() = 0;
+	virtual void slot64() = 0;
+	virtual void slot68() = 0;
+	virtual void slot6C() = 0;
+	virtual void slot70() = 0;
+	virtual void slot74() = 0;
+	virtual void slot78() = 0;
+	virtual void slot7C() = 0;
+	virtual void slot80() = 0;
+	virtual void slot84() = 0;
+	virtual void slot88() = 0;
+	virtual void slot8C() = 0;
+	virtual void slot90() = 0;
+	virtual void slot94() = 0;
+	virtual void slot98() = 0;
+	virtual void slot9C() = 0;
+	virtual void slotA0() = 0;
+	virtual void slotA4() = 0;
+	virtual void slotA8() = 0;
+	virtual void slotAC() = 0;
+	virtual int winSetFocus(GameWindow *) = 0;
+	virtual void slotB4() = 0;
+	virtual void slotB8() = 0;
+	virtual void slotBC() = 0;
+	virtual void slotC0() = 0;
+	virtual void slotC4() = 0;
+	virtual void slotC8() = 0;
+	virtual void slotCC() = 0;
+	virtual void slotD0() = 0;
+	virtual void slotD4() = 0;
+	virtual void slotD8() = 0;
+	virtual GameWindow *winGetWindowFromId(GameWindow *, int) = 0;
+};
+static inline Rva004EC6E0WindowManager *localWindowManager()
+{
+	return (Rva004EC6E0WindowManager *)TheWindowManager;
+}
+void WOLBuddyOverlayInit(WindowLayout *layout, void *userData)
+{
+	parentID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:BuddyMenuParent"));
+	buttonHideID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ButtonHide"));
+	buttonAddBuddyID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ButtonAdd"));
+	buttonDeleteBuddyID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ButtonDelete"));
+	buttonAcceptBuddyID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ButtonYes"));
+	buttonDenyBuddyID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ButtonNo"));
+	radioButtonBuddiesID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:RadioButtonBuddies"));
+	radioButtonIgnoreID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:RadioButtonIgnore"));
+	parentBuddiesID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:BuddiesParent"));
+	parentIgnoreID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:IgnoreParent"));
+	listboxIgnoreID = TheNameKeyGenerator->nameToKey(AsciiString("WOLBuddyOverlay.wnd:ListboxIgnore"));
+
+	parent = localWindowManager()->winGetWindowFromId(NULL, parentID);
+	buttonHide = localWindowManager()->winGetWindowFromId(parent, buttonHideID);
+	buttonAddBuddy = localWindowManager()->winGetWindowFromId(parent, buttonAddBuddyID);
+	buttonDeleteBuddy = localWindowManager()->winGetWindowFromId(parent, buttonDeleteBuddyID);
+	buttonAcceptBuddy = localWindowManager()->winGetWindowFromId(parent, buttonAcceptBuddyID);
+	buttonDenyBuddy = localWindowManager()->winGetWindowFromId(parent, buttonDenyBuddyID);
+	radioButtonBuddies = localWindowManager()->winGetWindowFromId(parent, radioButtonBuddiesID);
+	radioButtonIgnore = localWindowManager()->winGetWindowFromId(parent, radioButtonIgnoreID);
+	parentBuddies = localWindowManager()->winGetWindowFromId(parent, parentBuddiesID);
+	parentIgnore = localWindowManager()->winGetWindowFromId(parent, parentIgnoreID);
+	listboxIgnore = localWindowManager()->winGetWindowFromId(parent, listboxIgnoreID);
+
+	InitBuddyControls(BUDDY_WINDOW_BUDDIES);
+	GadgetRadioSetSelection(radioButtonBuddies, FALSE);
+	parentBuddies->winHide(FALSE);
+	parentIgnore->winHide(TRUE);
+	PopulateOldBuddyMessages();
+	((BfmeVirtualHideLayout *)layout)->hide(FALSE);
+	localWindowManager()->winSetFocus(parent);
+	isOverlayActive = true;
+	updateBuddyInfo();
+} // WOLBuddyOverlayInit

@@ -26840,5 +26840,25 @@
   "after_sha256": "de010d11d88bb09b02974663d9c5ca0b615cab3246dd14b886bf115d85a55c66",
   "evidence": "targets/game/reverse/identity_evidence/00800660-chain-clear-forwarder.md",
   "reason": "Not a rename of clear, which keeps its name at 0x00800550. Retail calls the 5-byte jump at 0x00800660 here, a separate function that tail-calls clear."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnectUpdateRemoteIPList.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp",
+  "old_name": "ASCIISTRING_H",
+  "new_name": "BFME_ASCIISTRING_CSTR_CTOR_NOINLINE",
+  "before_sha256": "2e3a1b6e706f355d07e7864e2c321814aaadd123f8395a630ad75c6f369c7c13",
+  "after_sha256": "01e28d1ffa2dc691acbc89fad3b272797833178d499add615129d1500d9cac8d",
+  "evidence": "targets/game/reverse/identity_evidence/004d2700-window-callback-units.md",
+  "reason": "Not a rename. UpdateRemoteIPList moved to the unit of its private variables; the old include guard override is not needed there, and the AsciiString.h switch was already defined in that unit."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLBuddyOverlayInit.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLBuddyOverlay.cpp",
+  "old_name": "UnicodeString",
+  "new_name": "BfmeVirtualHideLayout",
+  "before_sha256": "9aea788ef347d9e9c4c6968ea717ad6d73acdd963d192983a4e08b741339545f",
+  "after_sha256": "413f97e95fb6b3617ddff97fc86398f518d30a38152269af2af02e9e6e466440",
+  "evidence": "targets/game/reverse/identity_evidence/004d2700-window-callback-units.md",
+  "reason": "Not a rename. WOLBuddyOverlayInit moved to the unit of its private variables, which takes UnicodeString from its headers; both units already declared BfmeVirtualHideLayout."
  }
 ]

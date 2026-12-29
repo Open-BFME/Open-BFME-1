@@ -82,6 +82,7 @@ private:
 #ifndef _LANAPI_H_
 #define _LANAPI_H_
 static const Int g_lanPlayerNameLength = 12;
+struct BfmeNetAddress;
 class LANAPI
 {
 public:
@@ -98,7 +99,7 @@ public:
 	virtual void slot9();
 	virtual void slot10();
 	virtual void slot11();
-	virtual void slot12();
+	virtual void RequestGameJoinDirectConnect(const BfmeNetAddress &address);
 	virtual void slot13();
 	virtual void slot14();
 	virtual void slot15();
@@ -142,7 +143,6 @@ public:
 	virtual void slot53();
 	virtual void slot54();
 	virtual UnsignedInt GetLocalIP();
-	void RequestGameJoinDirectConnect(UnsignedInt ip);
 private:
 	unsigned char m_storage[0x64];
 };
@@ -212,14 +212,30 @@ public:
 };
 
 
-// NetworkDirectConnectHost.cpp defines its own version before including this file.
-#ifndef BFME_HOST_DIRECT_CONNECT
 inline unsigned int bfmeUnicodeStringLength( const UnicodeString &value )
 {
 	const unsigned short *data = *(const unsigned short *const *)&value;
 	return data ? data[2] : 0;
 }
-#endif
+
+// Retail reads the string buffer directly here: a 16-bit length at +4 and the
+// text at +8.
+inline unsigned short bfmeNameLength(const UnicodeString &value)
+{
+	const unsigned short *data = *(const unsigned short *const *)&value;
+	return data ? data[2] : 0;
+}
+
+inline const WideChar *bfmeNameText(const UnicodeString &value)
+{
+	const WideChar *data = *(const WideChar *const *)&value;
+	return data ? data + 4 : L"";
+}
+
+inline void bfmeRemoveLastChar(UnicodeString &value)
+{
+	((StringBase<WideChar> *)&value)->removeLastChar();
+}
 
 inline NameKeyType bfmeNameToKey( const AsciiString &value )
 {
@@ -255,13 +271,10 @@ inline UnicodeString::UnicodeString( const UnicodeString &stringSrc )
 		*(const StringBase<WideChar> *)&stringSrc );
 }
 
-// NetworkDirectConnectHost.cpp defines its own version before including this file.
-#ifndef BFME_HOST_DIRECT_CONNECT
 inline UnicodeString::UnicodeString( const WideChar *stringSrc )
 {
 	((StringBase<WideChar> *)this)->StringBase<WideChar>::StringBase( stringSrc );
 }
-#endif
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -280,8 +293,7 @@ extern Bool LANisShuttingDown;
 
 static Bool isShuttingDown = false;
 // Retail 0x012F3E9D / 0x012F3EA4 / 0x012F3EA8 are external cells of this TU:
-// NetworkDirectConnectSystem.cpp reads the two window ids through `extern
-// NameKeyType buttonHostID/buttonJoinID`, so neither is TU-local.
+// other units read them, so none is TU-local.
 Bool buttonPushed = false;
 
 NameKeyType buttonBackID = NAMEKEY_INVALID;
@@ -323,10 +335,6 @@ void PopulateRemoteIPComboBox()
 	userprefs.write();
 }
 
-// The remote IP list, join handler and system callback are implemented in
-// NetworkDirectConnectUpdateRemoteIPList.cpp, NetworkDirectConnectJoin.cpp
-// and NetworkDirectConnectSystem.cpp.
-
 void HostDirectConnectGame()
 {
 	// Init LAN API Singleton
@@ -336,17 +344,9 @@ void HostDirectConnectGame()
 		TheLAN = NEW LANAPI();
 	}
 
-	#ifdef BFME_HOST_DIRECT_CONNECT
-	UnsignedInt localIP = *TheLAN->GetLocalIP();
-	#else
-	UnsignedInt localIP = TheLAN->GetLocalIP();
-	#endif
+	UnsignedInt localIP = *((BfmeLanCallView *)TheLAN)->getRva00685630Address();
 	UnicodeString localIPString;
-	#ifdef BFME_HOST_DIRECT_CONNECT
 	localIPString.format(UnicodeString(L"%d.%d.%d.%d"), localIP >> 24, (localIP & 0xff0000) >> 16, (localIP & 0xff00) >> 8, localIP & 0xff);
-	#else
-	localIPString.format(L"%d.%d.%d.%d", localIP >> 24, (localIP & 0xff0000) >> 16, (localIP & 0xff00) >> 8, localIP & 0xff);
-	#endif
 
 	UnicodeString name;
 	name = GadgetTextEntryGetText(editPlayerName);
@@ -355,11 +355,7 @@ void HostDirectConnectGame()
 	prefs["UserName"] = UnicodeStringToQuotedPrintable(name);
 	prefs.write();
 
-	#ifdef BFME_HOST_DIRECT_CONNECT
-	while (bfmeUnicodeStringLength(name) > g_lanPlayerNameLength)
-	#else
-	while (name.getLength() > g_lanPlayerNameLength)
-	#endif
+	while (bfmeNameLength(name) > g_lanPlayerNameLength)
 		name.removeLastChar();
 	TheLAN->RequestSetName(name);
 	TheLAN->RequestGameCreate(localIPString, TRUE);
@@ -458,11 +454,7 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 		TheLAN->SetLocalIP(IP);
 	}
 
-	#ifdef BFME_HOST_DIRECT_CONNECT
 	UnsignedInt ip = *((BfmeLanCallView *)TheLAN)->getRva00685630Address();
-	#else
-	UnsignedInt ip = *((BfmeLanCallView *)TheLAN)->getRva00685630Address();
-	#endif
 	ipstr.format(UnicodeString(L"%d.%d.%d.%d"), ip >> 24, (ip & 0xff0000) >> 16, (ip & 0xff00) >> 8, ip & 0xff);
 	GadgetStaticTextSetText(staticLocalIP, ipstr);
 
@@ -597,3 +589,211 @@ WindowMsgHandledType NetworkDirectConnectInput( GameWindow *window, UnsignedInt 
 
 	return MSG_IGNORED;
 }// NetworkDirectConnectInput
+
+#include <stdio.h>
+#include <string.h>
+
+// Identity: ZH NetworkDirectConnect.cpp UpdateRemoteIPList; RemoteIP0 and
+// NumRemoteIPs writes and matched JoinDirectConnectGame's call to this body.
+void UpdateRemoteIPList()
+{
+	Int n1[4], n2[4];
+	LANPreferences prefs;
+	Int numEntries = GadgetComboBoxGetLength(comboboxRemoteIP);
+	Int currentSelection = -1;
+	GadgetComboBoxGetSelectedPos(comboboxRemoteIP, &currentSelection);
+	UnicodeString unisel = GadgetComboBoxGetText(comboboxRemoteIP);
+	AsciiString sel;
+	sel.translate(unisel);
+
+//	UnicodeString newEntry = prefs.getRemoteIPEntry(0);
+	UnicodeString newEntry = unisel;
+	UnicodeString newIP;
+	((StringBase<unsigned short> *)&newEntry)->nextToken((StringBase<unsigned short> *)&newIP, (const unsigned short *)bfmeNameText(UnicodeString(L":")));
+	Int numFields = swscanf(bfmeNameText(newIP), L"%d.%d.%d.%d", &(n1[0]), &(n1[1]), &(n1[2]), &(n1[3]));
+
+	if (numFields != 4) {
+		// this is not a properly formatted IP, don't change a thing.
+		return;
+	}
+
+	prefs["RemoteIP0"] = sel;
+
+	Int currentINIEntry = 1;
+
+	for (Int i = 0; i < numEntries; ++i)
+	{
+		if (i != currentSelection)
+		{
+			GadgetComboBoxSetSelectedPos(comboboxRemoteIP, i, FALSE);
+			UnicodeString uni;
+			uni = GadgetComboBoxGetText(comboboxRemoteIP);
+			AsciiString ascii;
+			ascii.translate(uni);
+
+			// prevent more than one copy of an IP address from being put in the list.
+			if (currentSelection == -1)
+			{
+				UnicodeString oldEntry = uni;
+				UnicodeString oldIP;
+				((StringBase<unsigned short> *)&oldEntry)->nextToken((StringBase<unsigned short> *)&oldIP, (const unsigned short *)bfmeNameText(UnicodeString(L":")));
+
+				swscanf(bfmeNameText(oldIP), L"%d.%d.%d.%d", &(n2[0]), &(n2[1]), &(n2[2]), &(n2[3]));
+
+				Bool isEqual = TRUE;
+				for (Int i = 0; (i < 4) && (isEqual == TRUE); ++i) {
+					if (n1[i] != n2[i]) {
+						isEqual = FALSE;
+					}
+				}
+				// check to see if this is a duplicate or if this is not a properly formatted IP address.
+				if (isEqual == TRUE)
+				{
+					--numEntries;
+					continue;
+				}
+			}
+			AsciiString temp;
+			temp.format("RemoteIP%d", currentINIEntry);
+			++currentINIEntry;
+			prefs[temp.str()] = ascii;
+		}
+	}
+
+	if (currentSelection == -1)
+	{
+		++numEntries;
+	}
+
+	AsciiString numRemoteIPs;
+	numRemoteIPs.format("%d", numEntries);
+
+	prefs["NumRemoteIPs"] = numRemoteIPs;
+
+	prefs.write();
+}
+
+// Retail's direct-connect body passes the BFME address pair to vtable slot 12
+// as a temporary; a named local keeps its own frame slot and makes the frame
+// four bytes too big.
+// The caller ILT at 0x000208E7 names this body JoinDirectConnectGame; the
+// class owner is otherwise left unclaimed here.
+struct BfmeNetAddress
+{
+	BfmeNetAddress(UnsignedInt ip, UnsignedShort port) : m_ip(ip), m_port(port) {}
+	UnsignedInt m_ip;
+	UnsignedShort m_port;
+};
+
+void JoinDirectConnectGame()
+{
+	if (!TheLAN)
+	{
+		TheLAN = NEW LANAPI();
+	}
+
+	UnicodeString ipunistring = GadgetComboBoxGetText(comboboxRemoteIP);
+	AsciiString asciientry;
+	asciientry.translate(ipunistring);
+
+	AsciiString ipstring;
+	asciientry.nextToken(&ipstring, "(");
+
+	char ipstr[16];
+	strcpy(ipstr, ipstring.str());
+
+	Int ip1, ip2, ip3, ip4;
+	sscanf(ipstr, "%d.%d.%d.%d", &ip1, &ip2, &ip3, &ip4);
+
+	DEBUG_LOG(("JoinDirectConnectGame - joining at %d.%d.%d.%d\n", ip1, ip2, ip3, ip4));
+	UnsignedInt ipaddress = (ip1 << 24) + (ip2 << 16) + (ip3 << 8) + ip4;
+
+	UnicodeString name;
+	name = GadgetTextEntryGetText(editPlayerName);
+
+	LANPreferences prefs;
+	prefs["UserName"] = UnicodeStringToQuotedPrintable(name);
+	prefs.write();
+
+	UpdateRemoteIPList();
+	PopulateRemoteIPComboBox();
+
+	while (bfmeNameLength(name) > g_lanPlayerNameLength)
+		bfmeRemoveLastChar(name);
+	TheLAN->RequestSetName(name);
+
+	TheLAN->RequestGameJoinDirectConnect(BfmeNetAddress(ipaddress, 0x1f98));
+}
+
+// ?NetworkDirectConnectSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z
+WindowMsgHandledType NetworkDirectConnectSystem(GameWindow *window,
+	UnsignedInt msg, UnsignedInt mData1, UnsignedInt mData2)
+{
+	UnicodeString txtInput;
+
+	switch (msg)
+	{
+		case GWM_CREATE:
+		{
+			break;
+		}
+
+		case GWM_DESTROY:
+		{
+			break;
+		}
+
+		case GWM_INPUT_FOCUS:
+		{
+			if (mData1 == 1)
+				*(Bool *)mData2 = true;
+
+			return MSG_HANDLED;
+		}
+
+		case GBM_SELECTED:
+		{
+			if (buttonPushed)
+				break;
+
+			GameWindow *control = (GameWindow *)mData1;
+			Int controlID = control->winGetWindowId();
+
+			if (controlID == buttonBackID)
+			{
+				UnicodeString name;
+				name = GadgetTextEntryGetText(editPlayerName);
+
+				LANPreferences prefs;
+				prefs["UserName"] = UnicodeStringToQuotedPrintable(name);
+				prefs.write();
+
+				while (bfmeNameLength(name) > 12)
+					bfmeRemoveLastChar(name);
+				TheLAN->RequestSetName(name);
+
+				buttonPushed = true;
+				LANbuttonPushed = true;
+				TheShell->pop();
+			}
+			else if (controlID == buttonHostID)
+			{
+				HostDirectConnectGame();
+			}
+			else if (controlID == buttonJoinID)
+			{
+				JoinDirectConnectGame();
+			}
+			break;
+		}
+
+		case GEM_EDIT_DONE:
+		{
+			break;
+		}
+		default:
+			return MSG_IGNORED;
+	}
+
+	return MSG_HANDLED;
+}

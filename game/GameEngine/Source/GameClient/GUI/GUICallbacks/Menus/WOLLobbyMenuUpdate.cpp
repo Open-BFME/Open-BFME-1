@@ -1149,3 +1149,113 @@ void playerTooltip(GameWindow *window, WinInstanceData *instData,
 
   TheMouse->setCursorTooltip(tooltip, -1, NULL, 1.5f);
 }
+
+// GameSpyInfo::unregisterTextWindow sits at vtable slot 0xE8.
+class GameSpyInfo {
+public:
+  virtual void slot00() = 0;
+  virtual void slot01() = 0;
+  virtual void slot02() = 0;
+  virtual void slot03() = 0;
+  virtual void slot04() = 0;
+  virtual void slot05() = 0;
+  virtual void slot06() = 0;
+  virtual void slot07() = 0;
+  virtual void slot08() = 0;
+  virtual void slot09() = 0;
+  virtual void slot0A() = 0;
+  virtual void slot0B() = 0;
+  virtual void slot0C() = 0;
+  virtual void slot0D() = 0;
+  virtual void slot0E() = 0;
+  virtual void slot0F() = 0;
+  virtual void slot10() = 0;
+  virtual void slot11() = 0;
+  virtual void slot12() = 0;
+  virtual void slot13() = 0;
+  virtual void slot14() = 0;
+  virtual void slot15() = 0;
+  virtual void slot16() = 0;
+  virtual void slot17() = 0;
+  virtual void slot18() = 0;
+  virtual void slot19() = 0;
+  virtual void slot1A() = 0;
+  virtual void slot1B() = 0;
+  virtual void slot1C() = 0;
+  virtual void slot1D() = 0;
+  virtual void slot1E() = 0;
+  virtual void slot1F() = 0;
+  virtual void slot20() = 0;
+  virtual void slot21() = 0;
+  virtual void slot22() = 0;
+  virtual void slot23() = 0;
+  virtual void slot24() = 0;
+  virtual void slot25() = 0;
+  virtual void slot26() = 0;
+  virtual void slot27() = 0;
+  virtual void slot28() = 0;
+  virtual void slot29() = 0;
+  virtual void slot2A() = 0;
+  virtual void slot2B() = 0;
+  virtual void slot2C() = 0;
+  virtual void slot2D() = 0;
+  virtual void slot2E() = 0;
+  virtual void slot2F() = 0;
+  virtual void slot30() = 0;
+  virtual void slot31() = 0;
+  virtual void slot32() = 0;
+  virtual void slot33() = 0;
+  virtual void slot34() = 0;
+  virtual void slot35() = 0;
+  virtual void slot36() = 0;
+  virtual void slot37() = 0;
+  virtual void slot38() = 0;
+  virtual void slot39() = 0;
+  virtual void unregisterTextWindow(GameWindow *window) = 0;
+};
+
+extern "C" void __identifier("?m@Gen_0062c5d0@@QAEHXZ")() throw(...); // the tracked 0x0062C5D0 return-zero body
+typedef GameWindow *(*GetGameInfoListBoxCall)(void);
+void ReleaseWindowInfo();
+
+// ?WOLLobbyMenuShutdown@@YAXPAVWindowLayout@@PAX@Z
+// Retail boundary: 0x004FAF70..0x004FB09B (299 bytes). The callback is named
+// independently by the FunctionLexicon registration and by its exact caller.
+void WOLLobbyMenuShutdown(WindowLayout *layout, void *userData)
+{
+	CustomMatchPreferences pref;
+	if (((GetGameInfoListBoxCall)__identifier("?m@Gen_0062c5d0@@QAEHXZ"))())
+	{
+		pref.setUsesLongGameList(FALSE);
+	}
+	else
+	{
+		pref.setUsesLongGameList(TRUE);
+	}
+	pref.write();
+
+	ReleaseWindowInfo();
+
+	((GameSpyInfo *)TheGameSpyInfo)->unregisterTextWindow(listboxLobbyChat);
+
+	PeerRequest req;
+	// BFME inserts one request kind before STOPGAMELIST; retail stores 8 here.
+	req.peerRequestType = 8;
+	TheGameSpyPeerMessageQueue->addRequest(req);
+
+	listboxLobbyChat = NULL;
+	listboxLobbyPlayers = NULL;
+	isShuttingDown = TRUE;
+
+	Bool popImmediate = *(Bool *)userData;
+	if (popImmediate)
+	{
+		shutdownCompleteWOLLobbyMenu(layout);
+		return;
+	}
+
+	TheShell->reverseAnimatewindow();
+	DontShowMainMenu = FALSE;
+	RaiseGSMessageBox();
+	TheTransitionHandler->reverse("WOLCustomLobbyFade");
+}

@@ -26,7 +26,6 @@
 #include "GameClient/MetaEvent.h"
 #include "GameClient/WindowLayout.h"
 
-// Shared with KeyboardOptionsMenuSystem.cpp, which reads the same retail globals.
 NameKeyType g_Va012F3AAC = NAMEKEY_INVALID;
 #define buttonBackID g_Va012F3AAC
 static GameWindow *buttonBack = NULL;
@@ -652,4 +651,170 @@ WindowMsgHandledType KeyboardTextEntryInput( GameWindow *window, UnsignedInt msg
 
 }  // end GadgetTextEntryInput
 
+#include "GameClient/GadgetStaticText.h"
+#include "GameClient/Shell.h"
 
+struct BfmeKeyboardSystemLookupListRec
+{
+	const char *name;
+	Int value;
+};
+
+struct BfmeKeyboardSystemMetaMapRec
+{
+	BfmeKeyboardSystemMetaMapRec *m_next;
+	UnsignedInt m_meta;
+	UnsignedInt m_key;
+	UnsignedInt m_transition;
+	UnsignedInt m_modState;
+	UnsignedInt m_usableIn;
+	MappableKeyCategories m_category;
+	UnicodeString m_description;
+	UnicodeString m_displayName;
+};
+
+struct BfmeKeyboardSystemMetaMap
+{
+	unsigned char m_base[8];
+	BfmeKeyboardSystemMetaMapRec *m_metaMaps;
+};
+
+// Defined in KeyboardOptionsMenuSystem.cpp.
+extern const BfmeKeyboardSystemLookupListRec g_010FE7E0[];
+extern const BfmeKeyboardSystemLookupListRec g_010FE828[];
+
+void populateCategoryBox();
+void setKeyDown(UnicodeString mod, Bool down);
+
+// ?KeyboardOptionsMenuSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z
+WindowMsgHandledType KeyboardOptionsMenuSystem(GameWindow *window,
+	UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2)
+{
+	switch (msg)
+	{
+	case GWM_CREATE:
+		break;
+
+	case GWM_DESTROY:
+		break;
+
+	case GWM_INPUT_FOCUS:
+		if (mData1 == TRUE)
+			*(Bool *)mData2 = TRUE;
+		return MSG_HANDLED;
+
+	case 0x4008: // BFME GBM_SELECTED
+	{
+		GameWindow *control = (GameWindow *)mData1;
+		Int controlID = control->winGetWindowId();
+
+		if (controlID == buttonBackID)
+		{
+			TheShell->pop();
+		}
+		else if (controlID == buttonAssignID)
+		{
+		}
+		else if (controlID == buttonResetAllID)
+		{
+			populateCategoryBox();
+			fillCommandListBox((MappableKeyCategories)0);
+			GadgetStaticTextSetText(staticTextCurrentHotkey,
+				TheGameText->fetch("GUI:NULL"));
+
+			BfmeKeyboardEntryData *e =
+				(BfmeKeyboardEntryData *)textEntryAssignHotkey->winGetUserData();
+				e->text->setText(UnicodeString::TheEmptyString);
+			e->charPos = e->text->getTextLength();
+			setKeyDown(alt, false);
+			setKeyDown(ctrl, false);
+			setKeyDown(shift, false);
+			textEntryAssignHotkey->winEnable(false);
+		}
+		break;
+	}
+
+	case 0x4025: // BFME GCM_SELECTED
+	{
+		GameWindow *control = (GameWindow *)mData1;
+		Int controlID = control->winGetWindowId();
+
+		if (controlID == comboBoxCategoryListID)
+		{
+			Int selected;
+			GadgetComboBoxGetSelectedPos(comboBoxCategoryList, &selected);
+			BfmeKeyboardSystemLookupListRec rec = g_010FE7E0[selected];
+			MappableKeyCategories cat = (MappableKeyCategories)rec.value;
+			fillCommandListBox(cat);
+			GadgetStaticTextSetText(staticTextDescription,
+				TheGameText->fetch("GUI:NULL"));
+			GadgetStaticTextSetText(staticTextCurrentHotkey,
+				TheGameText->fetch("GUI:NULL"));
+
+			BfmeKeyboardEntryData *e =
+				(BfmeKeyboardEntryData *)textEntryAssignHotkey->winGetUserData();
+				e->text->setText(UnicodeString::TheEmptyString);
+				UnsignedShort charPos = e->text->getTextLength();
+				GameWindow *assignHotkey = textEntryAssignHotkey;
+				e->charPos = charPos;
+				assignHotkey->winEnable(false);
+		}
+		break;
+	}
+
+	case 0x4014: // BFME GLM_SELECTED
+	{
+		GameWindow *control = (GameWindow *)mData1;
+		Int controlID = control->winGetWindowId();
+
+		if (controlID == listBoxCommandListID)
+		{
+			Int selected;
+			GadgetListBoxGetSelected(listBoxCommandList, &selected);
+			UnicodeString str;
+			str = GadgetListBoxGetText(listBoxCommandList, selected);
+
+			for (const BfmeKeyboardSystemMetaMapRec *rec =
+				((BfmeKeyboardSystemMetaMap *)TheMetaMap)->m_metaMaps;
+				rec; rec = rec->m_next)
+			{
+				if (((const StringBase<unsigned short> *)&rec->m_displayName)->compare(
+					*(const StringBase<unsigned short> *)&str) == 0)
+				{
+					GadgetStaticTextSetText(staticTextDescription,
+						rec->m_description);
+					UnsignedInt type = rec->m_key;
+					textEntryAssignHotkey->winEnable(true);
+
+					const BfmeKeyboardSystemLookupListRec *keyName = g_010FE828;
+					if (g_010FE828->name)
+					{
+						do
+						{
+							if ((UnsignedInt)keyName->value == type)
+							{
+								const char *cptr = keyName->name;
+								AsciiString aStr;
+								aStr.format(cptr);
+								UnicodeString uStr;
+								uStr.translate(aStr);
+								GadgetStaticTextSetText(staticTextCurrentHotkey,
+									uStr);
+								break;
+							}
+							++keyName;
+						} while (keyName->name);
+					}
+					break;
+				}
+			}
+		}
+		break;
+	}
+
+	default:
+		return MSG_IGNORED;
+	}
+
+	return MSG_HANDLED;
+}
