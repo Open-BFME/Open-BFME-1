@@ -13194,7 +13194,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AttributeSort@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI00K@Z,,0x00A09C86,1183,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?AuthenticateCDKeyCallback@@YAXPAXHPBD0@Z,,0x00642E30,27,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp,matched,
 ?Axis_To_Quat@@YA?AVQuaternion@@ABVVector3@@M@Z,,0x008DC3C0,245,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
-?BDiffuse@CD3DXCrackDecl1@@QAEHXZ,,0x00A58EB5,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?BElementPresent@?$CIndexQueue@G$0PPPP@@@QAE_NG@Z,,0x00A093DE,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BElementPresent@?$CIndexQueue@I$0?0@@QAE_NI@Z,,0x00A09473,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BEndOfList@?$CFaceListIter@G$00$0PPPP@@@QAE_NXZ,,0x00A080B7,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -13207,9 +13206,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?BIdenticalDecls@@YGHPBU_D3DVERTEXELEMENT9@@0@Z,,0x00A05E67,113,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BInArray@@YG_NQAGIG@Z,,0x00A0A568,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BInArray@@YG_NQAIII@Z,,0x00A0A443,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BIndexedWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C3B,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BNormal@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C47,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BPosition@CD3DXCrackDecl1@@QAEHXZ,,0x00A05B14,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
 ?BProcessed@?$CMeshStatus@G$00$0PPPP@@@QBEEG@Z,,0x00A092B3,23,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BProcessed@?$CMeshStatus@I$0A@$0?0@@QBEEI@Z,,0x00A09304,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BTREE_adjcount@@YAXPAE0PAF@Z,,0x00820E10,365,game/Libraries/Source/Compression/EAC/btreeencode.cpp,matched,
@@ -13221,13 +13217,11 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?BTREE_joinnodes@@YAXPAUBTreeEncodeContext@@PAE11I@Z,,0x00820FF0,154,game/Libraries/Source/Compression/EAC/btreeencode.cpp,matched,
 ?BTREE_treepack@@YAXPAUBTreeEncodeContext@@PAUBTREEMemStruct@@IIIH@Z,,0x00821200,2593,game/Libraries/Source/Compression/EAC/btreeencode.cpp,matched,real C++ already in tree; row pointed at the MASM dump (true size 2593B)
 ?BTREE_writebits@@YAXPAUBTreeEncodeContext@@PAUBTREEMemStruct@@II@Z,,0x00820D80,137,game/Libraries/Source/Compression/EAC/btreeencode.cpp,matched,
-?BTexCoord@CD3DXCrackDecl1@@QAEHI@Z,,0x00A58EC1,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?BValid@?$GXTri3Mesh@G$00$0PPPP@@@EAE_NPAV?$GXTri3Face@G@@@Z,,0x00A0CAE6,563,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BValid@?$GXTri3Mesh@I$0A@$0?0@@EAE_NPAV?$GXTri3Face@I@@@Z,,0x00A0D6AE,513,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BValidEdgeCollapse@?$GXSimplifyMesh@G$00$0PPPP@@@AAE_NAAU?$SEdgeCollapseContext@G@@PAE@Z,,0x00A25BEE,2015,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BValidEdgeCollapse@?$GXSimplifyMesh@I$0A@$0?0@@AAE_NAAU?$SEdgeCollapseContext@I@@PAE@Z,,0x00A242C7,1773,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BValidMeshDecl@@YGHQBU_D3DVERTEXELEMENT9@@PAD@Z,,0x00A06B89,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05B20,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Base64_Decode@@YAHPBXHPAXH@Z,,0x009EB670,304,game/Libraries/Source/WWVegas/WWLib/base64.cpp,matched,
 ?Base64_Encode@@YAHPBXHPAXH@Z,,0x009EB560,264,game/Libraries/Source/WWVegas/WWLib/base64.cpp,matched,
 ?BaseHeightMapScorchSetZBias@@YAXH@Z,,0x00905AB0,15,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,
@@ -13311,7 +13305,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?CRC_Stringi@@YAKPBDK@Z,,0x009E1A40,76,game/Libraries/Source/WWVegas/WWLib/realcrc.cpp,matched,
 ?CUnprocessedNeighbors@?$CMeshStatus@G$00$0PPPP@@@QBEGG@Z,,0x00A0B1E2,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CUnprocessedNeighbors@?$CMeshStatus@I$0A@$0?0@@QBEII@Z,,0x00A0B1FC,21,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?CWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C53,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CachedCallbackLookup008A6440@@YGPAVRva008A4630Item@@PAXPBUString008A6440@@@Z,,0x008A6440,2156,game/Libraries/Source/EA/Apt/CachedCallbackLookup008A6440.cpp,matched,18 cached callback dispatches; RET8 and unused ECX; existing allocator constructor and sized delete; 18 EH states; address-derived identity;model=gpt-6-astra
 ?Cached_Slerp@@YA?AVQuaternion@@ABV1@0MPAUSlerpInfoStruct@@@Z,,0x008DB8A0,224,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
 ?Cached_Slerp@@YAXABVQuaternion@@0MPAUSlerpInfoStruct@@PAV1@@Z,,0x008DB980,190,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
@@ -14413,7 +14406,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?F2IBegin@@YGXPAI@Z$obj\i386\cfont,,0x00A2D3DC,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfont.obj;object-symbol=?F2IBegin@@YGXPAI@Z
 ?F2IBegin@@YGXPAI@Z$obj\i386\dxtn,,0x00A30A06,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\dxtn.obj;object-symbol=?F2IBegin@@YGXPAI@Z
 ?F32vec1ToInt@@YGHABVF32vec1@@@Z,,0x00A9E084,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
-?FGetWeight@CD3DXCrackDecl1@@QAEMPAEI@Z,,0x00A05CFA,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?FVF_Info@DynamicVBAccessClass@@QBEABVFVFInfoClass@@XZ,,0x0010BDB0,3,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
 ?FXLACos@D3DXShader@@YGXKPAPANPAN@Z,,0x00A3BC73,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\fxlvm.obj
 ?FXLASin@D3DXShader@@YGXKPAPANPAN@Z,,0x00A3BC4A,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\fxlvm.obj
@@ -15537,7 +15529,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetAdjacency@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGJPAK@Z,,0x00A14613,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetAllObjects@PartitionManagerImpl@@QAE?AUBfmeResultA@@H@Z,,0x009F6600,239,game/Libraries/Source/partitionmanager/BfmeResultSourceA.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?GetArgument@CBaseProgram@D3DXShader@@QAEPAVCArgument@2@I@Z,,0x00A45227,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?GetArrayElem@CD3DXCrackDecl1@@QAEPAEPAEI@Z,,0x00A05D14,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetArtPreviewFromMap@@YA?AVAsciiString@@V1@@Z,,0x0066D820,300,game/GameEngine/Source/GameNetwork/FileTransfer_GetArtPreviewFromMap.cpp,matched,Authentic BFME FileTransfer art-preview path builder recovered from exact sibling control flow plus format literal and AsciiString helper ABI; exact C++ 300/300 bytes.
 ?GetAsciiNetCommandType@@YA?AVAsciiString@@W4NetCommandType@@@Z,,0x00682FF0,515,game/GameEngine/Source/GameNetwork/NetworkUtil_GetAsciiNetCommandType.cpp,matched,clean C++; corrected false raw-packet-decoder identity; retail returns AsciiString command-type names; 27 enum arms plus UNKNOWN match retail literals and ZH NetworkUtil reference
 ?GetAssetList@GenericObjectCreationNugget@@QBEXAAVAssetList@@PAX@Z,,0x001D7F90,482,game/GameEngine/Source/GameLogic/Object/GenericObjectCreationNuggetGetAssetList.cpp,matched,adjacent GenericObjectCreationNugget constructor fixes fields; asset collection calls and animation prefix identify the owner
@@ -17428,7 +17419,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?PatternMatch@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A920E2,2638,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?PatternMatch@CPSProgram@D3DXShader@@MAEJXZ,,0x00A92C38,425,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?PatternMatch@CVSProgram@D3DXShader@@MAEJXZ,,0x00A982A6,742,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
-?PdwGetIndices@CD3DXCrackDecl1@@QAEPAKPAE@Z,,0x00A05C97,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PeekFrameReady@Network@@UAEHXZ,,0x00682160,214,game/GameEngine/Source/GameNetwork/Network_update.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;EA Network::PeekFrameReady; vtable 0x0111A968 slot 16 via ILT 0x0004241A;model=claude-opus-5-5;host=ymo-workstation
 ?PeekHashMapValue008FF850@@YAPAXH@Z,,0x008FF850,41,game/Libraries/Source/WWVegas/WW3D2/HashMapPeekValue.cpp,matched,unsigned-key tree find wrapper returning mapped pointer or null
 ?Peek_Additional_Pass@RenderInfoClass@@QAEPAVMaterialPassClass@@H@Z,,0x00923720,11,game/Libraries/Source/WWVegas/WW3D2/rinfo.cpp,matched,
@@ -17485,7 +17475,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?PerformEdgeCollapse@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJAAU?$SEdgeCollapseContext@G@@PAE@Z,,0x00A263CD,965,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PerformEdgeCollapse@?$GXSimplifyMesh@I$0A@$0?0@@AAEJAAU?$SEdgeCollapseContext@I@@PAE@Z,,0x00A249B4,832,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Perp_Dot_Product@Vector2@@SAMABV1@0@Z,,0x001A0E70,21,game/Libraries/Source/WWVegas/WW3D2/aabtree.cpp,matched,
-?PfGetWeights@CD3DXCrackDecl1@@QAEPAMPAE@Z,,0x00A05C86,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PixelScreenToW3DLogicalScreen@@YAXHHPAM0HH@Z,,0x006BEEE0,47,game/GameEngineDevice/Source/W3DDevice/Common/W3DConvert.cpp,matched,
 ?PlaceInstruction@CShaderProgram@D3DXShader@@IAEJPAVCInstruction@2@PAPAV32@I@Z,,0x00AB44FF,467,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?Plain_Block_Size@PKey@@QBEHXZ,,0x009EA720,17,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
@@ -17613,9 +17602,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Put_UUBlock@INIClass@@QAE_NPBD0PBXH@Z,,0x009E54E0,221,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?Put_UUBlock@INIClass@@QAE_NPBDPBXH@Z,,0x009E4F20,330,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?Put_Wide_String@INIClass@@QAE_NPBD0PBG@Z,,0x009E53B0,300,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,model=claude-opus-5-5;host=GreatFaram
-?PuvGetTex1@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR2@@PAE@Z,,0x00A58ED4,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
-?PvGetNormal@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR3@@PAE@Z,,0x00A05C75,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?PvGetPosition@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR3@@PAE@Z,,0x00A05C64,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
 ?PwGetNeighbors@?$CMeshStatus@G$00$0PPPP@@@QAEPAGG@Z,,0x00A092F3,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PwGetNeighbors@?$CMeshStatus@I$0A@$0?0@@QAEPAII@Z,,0x00A09336,16,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?QRAddErrorCallback@@YAXPAXW4qr2_error_t@@PAD0@Z,,0x00646D80,108,game/GameEngine/Source/GameNetwork/GameSpy/Thread/QRAddErrorCallback.cpp,matched,
@@ -22602,7 +22588,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva009C0A30Vp6AddNoise@@YAXPAEIIHH@Z,,0x009C0A30,524,game/GameEngine/Source/Common/Rva009C0A30Vp6AddNoise.cpp,matched,VP6 plane denoise pass ported from the Open BFME 2 donor VP6/PlaneAddNoiseWmt.cpp; builds a gaussian char distribution from the noise level seeds the 2048-byte noise table with rand() then adds it per row through the SSE clamp sequence; 16-byte aligned clamp vectors force the entry alloca alignment retail shows; all three callees are matched rows;model=codex-cli;host=chalco.vps
 ?Rva009C3630@@YAXXZ,,0x009C3630,1724,game/masm_dumps/Rva009C3630SpreadWmt.asm,matched,converted from the 0x009C3630 gen-dump row at this address to a MASM dump: the retail entry saves edx/ecx/ebx (two slots later code never reads) which VC7.1 C++ cannot reproduce; the measured bank lands 6 non-reloc bytes away at the prologue (attempts/0x009c3630.cpp; blocker=toolchain/mmx-ebx-prologue-order); one symbolic dd relocation to ?Rva009B3A00Table@@3PAGA (0x01356640); identity address-derived;evidence 009c3630-masm-codegen-blocker.md;model=openai-codex;host=chalco.vps
 ?Rva009C3CF0@@YAXPBF0PAF@Z,,0x009C3CF0,88,game/GameEngine/Source/Common/Rva009C3CF0.cpp,matched,gap carve 0x009C2CDD region; start proved by bfmeInstallSpreadTable DIR32 stores at 0x009B3C6B/0x009B3C70 (pinned ?Rva009C3CF0@@YAXXZ low-range filler) after int3 run; end ret 0x009C3D47 + int3 to 0x009C3D50; cdecl 3 ptr args witnessed [esp+4]/[esp+8]/[esp+0xC]; DC splat (q0*c0+15)>>5 or 128B clear; t=10min model=opus
-?Rva009C3D50@@YAXPBF0PAF@Z,,0x009C3D50,1777,game/masm_dumps/Rva009C3D50QuantMulWmt.asm,matched,converted from the 0x009C3D50 gen-dump row at this address to a MASM dump: the body is a naked hand-scheduled MMX block (a lift not a conversion) so it lands in game/masm_dumps under the codegen-blocker lane beside its codec sibling Rva009C80C0Idct1Wmt.asm; 1773 concrete bytes plus one symbolic dd relocation to ?Rva009B3A00Table@@3PAGA (0x01356640); identity address-derived;evidence 009c3d50-wmt-mmx-schedule.md;model=openai-codex;host=chalco.vps
+?Rva009C3D50@@YAXPBF0PAF@Z,,0x009C3D50,1777,game/masm_dumps/Rva009C3D50QuantMulWmt.asm,matched,converted from the 0x009C3D50 gen-dump row at this address to a MASM dump: the body is a naked hand-scheduled MMX block (a lift not a conversion) so it lands in game/masm_dumps under the codegen-blocker lane beside its codec sibling Rva009C80C0Idct1Wmt.asm; 1773 concrete bytes plus one symbolic dd relocation to ?Rva009B3A00Table@@3PAGA (0x01356640); identity address-derived;evidence 009c3d50-wmt-mmx-schedule.md;model=openai-codex;host=chalco.vps
 ?Rva009C4450@@YAXXZ,,0x009C4450,1034,game/masm_dumps/Rva009C4450Spread.asm,matched,converted from the 0x009C4450 gen-dump row at this address; body byte-identical to retail outside its relocation slots; identity address-derived; MMX spread-table filler with a proven codegen blocker -- retail saves edx/ecx/ebx with no frame and VC7.1 owns its own EBX save ahead of inline __asm so the banked C++ differs only in six callee-save bytes and the intrinsic form measures 1421B with 952 diffs; complete leaf RET at +0x409 then INT3; the one DIR32 slot resolves to the pinned ?Rva009B3A00Table@@3PAGA at 0x01356640; evidence targets/game/reverse/identity_evidence/009c4450-masm-codegen-blocker.md;model=openai-codex;host=chalco.vps
 ?Rva009C4860@@YAXPBFPAF@Z,,0x009C4860,777,game/masm_dumps/Rva009C4860MmxTransform.asm,matched,converted from the 0x009C4860 gen-dump row to a MASM dump: hand-scheduled MMX spread-table block transform; 777 bytes exact with one symbolic dd to ?Rva009B3A00Table@@3PAGA (site 0x009C487E -> 0x01356640); VC7.1 cannot reproduce the schedule from C++ or intrinsics (sibling 009C4450 intrinsic form 1421B/952 diffs; 009C80C0 108 vs 98); identity address-derived with the two-argument cdecl shape witnessed by decode; evidence 009c4860-vp6-mmx-schedule.md;model=openai-codex;host=chalco.vps
 ?Rva009C4DF0@@YAXPAFPAEPBFH@Z,,0x009C4DF0,153,game/GameEngine/Source/Common/Rva009C4DF0.cpp,matched,8x8 signed sample offset from retail stores; calls verified BfmeClampBlock ABI;model=GPT-6
@@ -24251,7 +24237,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetMinVect@Coord2D@@QAEAAV1@XZ,0x000481B7,0x007E5C50,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y to minimum float bit pattern
 ?SetMinVect@Coord3D@@QAEAAV1@XZ,0x0003053A,0x007E6010,16,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z to minimum float bit pattern
 ?SetName@CProgram@D3DXShader@@QAEJPBD@Z,,0x00A6C2F1,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?SetNormal@CD3DXCrackDecl1@@QAEXPAEPAUD3DXVECTOR3@@@Z,,0x00A05D26,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetNumFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJK@Z,,0x00A19CEB,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetNumFaces@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGJK@Z,,0x00A1B048,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetNumVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJK@Z,,0x00A1A5E3,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173656,3 +173641,18 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?IsTernary@CInstruction@D3DXShader@@QAEHXZ,,0x00A6C3EB,18,game/Libraries/Source/D3DX9/CInstructionAccessors.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
 ?Instance@CInstruction@D3DXShader@@QAEJPAV12@@Z,,0x00A6AF84,26,game/Libraries/Source/D3DX9/CInstructionAccessors.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
 ?IsPerComponent@CInstruction@D3DXShader@@QAEHXZ,,0x00A6C3FD,28,game/Libraries/Source/D3DX9/CInstructionAccessors.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BPosition@CD3DXCrackDecl1@@QAEHXZ,,0x00A05B14,12,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05B20,12,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BIndexedWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C3B,12,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BNormal@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C47,12,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BDiffuse@CD3DXCrackDecl1@@QAEHXZ,,0x00A58EB5,12,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?CWeights@CD3DXCrackDecl1@@QAEHXZ,,0x00A05C53,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?PvGetPosition@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR3@@PAE@Z,,0x00A05C64,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?PvGetNormal@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR3@@PAE@Z,,0x00A05C75,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?PfGetWeights@CD3DXCrackDecl1@@QAEPAMPAE@Z,,0x00A05C86,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?PdwGetIndices@CD3DXCrackDecl1@@QAEPAKPAE@Z,,0x00A05C97,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?PuvGetTex1@CD3DXCrackDecl1@@QAEPAUD3DXVECTOR2@@PAE@Z,,0x00A58ED4,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?GetArrayElem@CD3DXCrackDecl1@@QAEPAEPAEI@Z,,0x00A05D14,18,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?BTexCoord@CD3DXCrackDecl1@@QAEHI@Z,,0x00A58EC1,19,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
+?FGetWeight@CD3DXCrackDecl1@@QAEMPAEI@Z,,0x00A05CFA,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
+?SetNormal@CD3DXCrackDecl1@@QAEXPAEPAUD3DXVECTOR3@@@Z,,0x00A05D26,32,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-neon;host=REMOTEUSE
