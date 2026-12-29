@@ -36,6 +36,18 @@
 //
 // IDENTITY IS NOT RECOVERED.  Every name is address-derived.
 
+// The three-base tables hold one slot each; retail fills it as named below.
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_005e7c90@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E7400@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7d60@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E5E40@@W7AEXXZ")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005e7e30@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ")() throw(...);
+extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
+
 #define T1_BASE_2( BASE )                                                     \
 	class T1P0_##BASE { public: virtual void s0(); };                         \
 	class T1P1_##BASE { public: virtual void s0(); };                         \
@@ -45,10 +57,10 @@
 		T1Base_##BASE( void *a );                                             \
 	};
 
-#define T1_BASE_3( BASE )                                                     \
-	class T1P0_##BASE { public: virtual void s0(); };                         \
-	class T1P1_##BASE { public: virtual void s0(); };                         \
-	class T1P2_##BASE { public: virtual void s0(); };                         \
+#define T1_BASE_3( BASE, SLOT0, SLOT1, SLOT2 )                                                     \
+	class T1P0_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P0_##BASE, SLOT0 ) }; \
+	class T1P1_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P1_##BASE, SLOT1 ) }; \
+	class T1P2_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P2_##BASE, SLOT2 ) }; \
 	class T1Base_##BASE                                                       \
 		: public T1P0_##BASE, public T1P1_##BASE, public T1P2_##BASE          \
 	{                                                                         \
@@ -70,9 +82,18 @@
 T1_BASE_2( 005E9430 )
 T1_BASE_2( 005E9670 )
 
-T1_BASE_3( 005E9340 )
-T1_BASE_3( 005E9570 )
-T1_BASE_3( 005E97B0 )
+T1_BASE_3( 005E9340,
+	"??_GGen_dtor_005e7c90@@UAEPAXI@Z",
+	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
+	"?handle@Rva005E7400@@W7AEXXZ" )
+T1_BASE_3( 005E9570,
+	"??_GGen_dtor_005e7d60@@UAEPAXI@Z",
+	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
+	"?handle@Rva005E5E40@@W7AEXXZ" )
+T1_BASE_3( 005E97B0,
+	"??_GGen_dtor_005e7e30@@UAEPAXI@Z",
+	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
+	"?handle@Rva005E60D0@@W7AEXXZ" )
 
 T1_CHAINED_CTOR( 005E9400, 005E9430 )
 T1_CHAINED_CTOR( 005E9640, 005E9670 )

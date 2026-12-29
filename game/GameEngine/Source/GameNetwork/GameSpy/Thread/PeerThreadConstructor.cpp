@@ -43,13 +43,18 @@ struct Gen_t_00644050_p4pod
 };
 typedef std::map<Int, Gen_t_00644050_p4pod> StagingServerMap;
 
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Execute@ThreadClass@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Thread_Function@PeerThreadClass@@UAEXXZ")() throw(...);
+
 class BFMEPeerThreadView : public ThreadClass
 {
 public:
 	BFMEPeerThreadView(BFMENetworkLock *lock);
 	virtual ~BFMEPeerThreadView();
-	virtual void Execute();
-	virtual void Thread_Function();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( Execute, BFMEPeerThreadView, "?Execute@ThreadClass@@UAEXXZ" )
+	BFME_TABLE_SLOT( Thread_Function, BFMEPeerThreadView, "?Thread_Function@PeerThreadClass@@UAEXXZ" )
 
 private:
 	Bool m_isConnecting;

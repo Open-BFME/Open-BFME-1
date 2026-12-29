@@ -46,6 +46,12 @@ extern "C" void __identifier("?translate@Rva005B9C70Owner@@QAEHPBVGameMessage@@@
 extern "C" void __identifier("??_GGen_dtor_0042ec80@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
 
+extern "C" void __identifier("??_GRva00087370Deleting@@UAEPAXI@Z")() throw(...);
+
+#define Rva00087320_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( handle, Rva00087320, "??_GRva00087370Deleting@@UAEPAXI@Z" )
+
 #define Rva003BD6D0_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( handle, Rva003BD6D0, "??_GRva003BD6D0@@UAEPAXI@Z" ) \
@@ -181,7 +187,7 @@ extern "C" void __identifier("??_GGen_dtor_0042ecd0@@UAEPAXI@Z")() throw(...);
 BFME_VPTR_GAP_MEMBER_CTOR( Rva001FABC0, float, 4, 99999.0f )
 BFME_LEADING_FIRST_GAP_CTOR( Rva00233C80, int, 0, int, 8, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva004B2C80, int, 0 )
-BFME_VPTR_MEMBER_CTOR( Rva00087320, int, 0 )
+BFME_VPTR_MEMBER_TABLE_CTOR( Rva00087320, int, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva000AF7C0, int, 0 )
 BFME_LEADING_FIRST_CTOR( Rva000AF850, int, -1, float, 1.0f )
 BFME_VPTR_MEMBER_CTOR( Rva000C3B70, int, 0 )
