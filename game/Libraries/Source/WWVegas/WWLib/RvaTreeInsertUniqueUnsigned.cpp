@@ -307,29 +307,6 @@ Rva00586710Tree::iterator Rva00586710Tree::_M_insert(
 template _STL::pair<Rva00586710Tree::iterator, bool>
 Rva00586710Tree::insert_unique( const Rva00586710Pair & );
 
-struct Rva005D2B10Value
-{
-	char m_body[ 4 ];
-};
-
-typedef _STL::pair<const unsigned int, Rva005D2B10Value> Rva005D2B10Pair;
-
-typedef _STL::_Rb_tree<unsigned int,
-	Rva005D2B10Pair,
-	_STL::_Select1st<Rva005D2B10Pair>,
-	_STL::less<unsigned int>,
-	_STL::allocator<Rva005D2B10Pair> > Rva005D2B10Tree;
-
-// The verified node insertion is owned by RvaTreeMInsertPair.cpp
-// (RvaTreeMInsertInlineCopy.cpp for 002A1E90).
-template <>
-Rva005D2B10Tree::iterator Rva005D2B10Tree::_M_insert(
-	_STL::_Rb_tree_node_base *, _STL::_Rb_tree_node_base *,
-	const Rva005D2B10Pair &, _STL::_Rb_tree_node_base *);
-
-template _STL::pair<Rva005D2B10Tree::iterator, bool>
-Rva005D2B10Tree::insert_unique( const Rva005D2B10Pair & );
-
 struct Rva006A4630Value
 {
 	char m_body[ 4 ];
@@ -430,5 +407,4 @@ template void _STL::_Construct<Rva003FF8D0Pair, Rva003FF8D0Pair>(Rva003FF8D0Pair
 template void _STL::_Construct<Rva00405DB0Pair, Rva00405DB0Pair>(Rva00405DB0Pair *, const Rva00405DB0Pair &);
 template void _STL::_Construct<Rva0040AAD0Pair, Rva0040AAD0Pair>(Rva0040AAD0Pair *, const Rva0040AAD0Pair &);
 template void _STL::_Construct<Rva00586710Pair, Rva00586710Pair>(Rva00586710Pair *, const Rva00586710Pair &);
-template void _STL::_Construct<Rva005D2B10Pair, Rva005D2B10Pair>(Rva005D2B10Pair *, const Rva005D2B10Pair &);
 template void _STL::_Construct<Rva006A4630Pair, Rva006A4630Pair>(Rva006A4630Pair *, const Rva006A4630Pair &);

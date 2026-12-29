@@ -991,24 +991,6 @@ Rva00593160Tree::iterator BfmeRbTreeInsertAnchor00593160( Rva00593160Tree *tree,
 	return BfmeRbTreeInsertAnchorHelper::run( tree, x, y, v, w );
 }
 
-struct Rva005D2B10Value
-{
-	char m_body[ 4 ];
-};
-
-typedef _STL::pair<const unsigned int, Rva005D2B10Value> Rva005D2B10Pair;
-
-typedef _STL::_Rb_tree<unsigned int, Rva005D2B10Pair, _STL::_Select1st<Rva005D2B10Pair>,
-	_STL::less<unsigned int>, _STL::allocator<Rva005D2B10Pair> > Rva005D2B10Tree;
-
-// retail 0x005D2A30, called by the insert_unique at 0x005D2B10
-Rva005D2B10Tree::iterator BfmeRbTreeInsertAnchor005D2B10( Rva005D2B10Tree *tree,
-	_STL::_Rb_tree_node_base *x, _STL::_Rb_tree_node_base *y,
-	const Rva005D2B10Pair &v, _STL::_Rb_tree_node_base *w )
-{
-	return BfmeRbTreeInsertAnchorHelper::run( tree, x, y, v, w );
-}
-
 struct Rva00611F60Value
 {
 	char m_body[ 4 ];
