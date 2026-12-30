@@ -2750,7 +2750,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeVariable@D3DXShader@@QAE@XZ,,0x00A68DCD,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0COrbitVertexIter@@QAE@PBKPAXI@Z,,0x00A5D408,45,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
-??0CPMSharedData@@QAE@XZ,,0x00A04CB3,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0CPPBlock@D3DXShader@@QAE@K@Z,,0x00A3CD48,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPConditional@D3DXShader@@QAE@HH@Z,,0x00A3CA0A,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPDefine@D3DXShader@@QAE@PBDPAVCNode@1@1@Z,,0x00A3C9E9,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
@@ -7017,7 +7016,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1CFragmentInfo@D3DXShader@@QAE@XZ,,0x00A43814,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??1CFragmentRegisterAllocator@D3DXShader@@QAE@XZ,,0x00A436B3,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??1CImage@D3DXTex@@QAE@XZ,,0x00A27BA2,89,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
-??1CPMSharedData@@QAE@XZ,,0x00A0B475,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??1CPPInclude@D3DXShader@@QAE@XZ,,0x00A3CA8B,85,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??1CPPPragmaDef@D3DXShader@@QAE@XZ,,0x00A3CD99,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??1CPSLegacyProgram@D3DXShader@@UAE@XZ,,0x00A90C35,197,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -12999,7 +12997,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AddPool@CBaseProgram@D3DXShader@@QAEIPAVCPool@2@@Z,,0x00A6B7E5,184,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbaseprogram.obj
 ?AddPool@CBaseProgram@D3DXShader@@QAEIPBDKII@Z,,0x00A6BAB5,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbaseprogram.obj
 ?AddRef@CConstantTable@D3DXShader@@UAGKXZ,,0x00A5627E,13,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj;link census: lib member and CConstantTableRva00A562AA.cpp both strong-defined AddRef with retail-equal bytes; TU copy removed;model=claude-opus-5-5;host=GreatFaram
-?AddRef@CPMSharedData@@UAGKXZ,,0x00A04CCB,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?AddRegister@CFragmentConstants@D3DXShader@@QAEJPAVCCommentBlock@2@PAU_D3DXSHADER_CONSTANTINFO@@PBDIK@Z,,0x00A6A1FB,835,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9fragment.obj
 ?AddRequiredAssets@AssetManagerImpl@@QAEX_NABV?$set@PAURva001408C0Target@@U?$less@PAURva001408C0Target@@@_STL@@V?$allocator@PAURva001408C0Target@@@3@@_STL@@@Z,,0x009EFBF0,329,game/Libraries/Source/assetmanager/AssetRegistryQueueKeys009EFBF0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?AddResourceInstance@CAtlBaseModule@ATL@@QAE_NPAX@Z,,0x009F6B86,59,game/GameEngine/Source/Common/CAtlBaseModuleAddResourceInstance.cpp,matched,ATL 7.1 AddResourceInstance from atlmfc source; Ghidra label and adjacent landed ATL methods identify the body; exact retail Add and lock cleanup calls
@@ -173656,3 +173653,6 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ??0CD3DXBitField256@@QAE@XZ,,0x00A04CEC,16,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Set@CD3DXBitField256@@QAEXK@Z,,0x00A04CFC,27,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsSet@CD3DXBitField256@@QAEHK@Z,,0x00A04D17,27,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?AddRef@CPMSharedData@@UAGKXZ,,0x00A04CCB,17,game/Libraries/Source/D3DX9/CPMSharedDataLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CPMSharedData@@QAE@XZ,,0x00A04CB3,24,game/Libraries/Source/D3DX9/CPMSharedDataLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1CPMSharedData@@QAE@XZ,,0x00A0B475,29,game/Libraries/Source/D3DX9/CPMSharedDataLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
