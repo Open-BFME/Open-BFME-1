@@ -45,12 +45,12 @@ private:
 // Zero Hour order: objectEnabled, objectIndestructible, objectPowered,
 // objectRecruitableAI, objectTargetable).
 extern const StaticNameKey TheKey_objectInitialHealth;
-extern const StaticNameKey g_Va012A7810;
-extern const StaticNameKey g_Va012A7818;
+extern const StaticNameKey TheKey_objectEnabled;
+extern const StaticNameKey TheKey_objectIndestructible;
 extern const StaticNameKey TheKey_objectUnsellable;
-extern const StaticNameKey g_Va012A7840;
-extern const StaticNameKey g_Va012A7870;
-extern const StaticNameKey g_Va012A7828;
+extern const StaticNameKey TheKey_objectPowered;
+extern const StaticNameKey TheKey_objectRecruitableAI;
+extern const StaticNameKey TheKey_objectTargetable;
 
 class Dict
 {
@@ -143,12 +143,12 @@ MapObject::MapObject(Coord3D loc, const AsciiString &name, Real angle, Int flags
 	else
 	{
 		m_properties.setInt(TheKey_objectInitialHealth, 100);
-		m_properties.setBool(g_Va012A7810, true);
-		m_properties.setBool(g_Va012A7818, false);
+		m_properties.setBool(TheKey_objectEnabled, true);
+		m_properties.setBool(TheKey_objectIndestructible, false);
 		m_properties.setBool(TheKey_objectUnsellable, false);
-		m_properties.setBool(g_Va012A7840, true);
-		m_properties.setBool(g_Va012A7870, true);
-		m_properties.setBool(g_Va012A7828, false);
+		m_properties.setBool(TheKey_objectPowered, true);
+		m_properties.setBool(TheKey_objectRecruitableAI, true);
+		m_properties.setBool(TheKey_objectTargetable, false);
 	}
 	m_renderObj = 0;
 	m_shadowObj = 0;
@@ -156,4 +156,13 @@ MapObject::MapObject(Coord3D loc, const AsciiString &name, Real angle, Int flags
 	for (Int i = 0; i < BRIDGE_MAX_TOWERS; ++i)
 		m_bridgeTowers[i] = 0;
 	m_runtimeFlags = 0;
+}
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0MapObject@@QAE@UCoord3D@@ABVAsciiString@@MHPBVDict@@PBVThingTemplate@@@Z" )();
+// ??0Rva0041230aMapObject@@QAE@VVector3@@ABVAsciiString@@MHPBVDict@@PBVThingTemplate@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Rva0041230aMapObject@@QAE@VVector3@@ABVAsciiString@@MHPBVDict@@PBVThingTemplate@@@Z" )()
+{
+	__identifier( "??0MapObject@@QAE@UCoord3D@@ABVAsciiString@@MHPBVDict@@PBVThingTemplate@@@Z" )();
 }

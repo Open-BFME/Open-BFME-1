@@ -276,3 +276,12 @@ template class vector<Rva007719C0Element, allocator<Rva007719C0Element> >;
 #pragma comment(linker, "/alternatename:?_M_clear@?$vector@URva003B0060Element@_STL@@V?$allocator@URva003B0060Element@_STL@@@2@@_STL@@IAEXXZ=?clear@ModelConditionInfoHideShowSubObjInfoInsertOverflowShim@_STL@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?_M_clear@?$vector@URva005751D0Element@_STL@@V?$allocator@URva005751D0Element@_STL@@@2@@_STL@@IAEXXZ=?_M_clear@?$vector@UGen_t_00574d80_p8cd@@V?$allocator@UGen_t_00574d80_p8cd@@@_STL@@@_STL@@IAEXXZ")
 #pragma comment(linker, "/alternatename:?_M_clear@?$vector@URva007719C0Element@_STL@@V?$allocator@URva007719C0Element@_STL@@@2@@_STL@@IAEXXZ=?_M_clear@?$vector@UGen_t_00770740_p8cd@@V?$allocator@UGen_t_00770740_p8cd@@@_STL@@@_STL@@IAEXXZ")
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?_M_insert_overflow@?$vector@URva0019A900Element@_STL@@V?$allocator@URva0019A900Element@_STL@@@2@@_STL@@IAEXPAURva0019A900Element@2@ABU32@ABU__false_type@2@I_N@Z" )();
+// ?_M_insert_overflow@?$vector@U?$pair@VAsciiString@@PAVSidesList@@@_STL@@V?$allocator@U?$pair@VAsciiString@@PAVSidesList@@@_STL@@@2@@_STL@@IAEXPAU?$pair@VAsciiString@@PAVSidesList@@@2@ABU32@ABU__false_type@2@I_N@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_M_insert_overflow@?$vector@U?$pair@VAsciiString@@PAVSidesList@@@_STL@@V?$allocator@U?$pair@VAsciiString@@PAVSidesList@@@_STL@@@2@@_STL@@IAEXPAU?$pair@VAsciiString@@PAVSidesList@@@2@ABU32@ABU__false_type@2@I_N@Z" )()
+{
+	__identifier( "?_M_insert_overflow@?$vector@URva0019A900Element@_STL@@V?$allocator@URva0019A900Element@_STL@@@2@@_STL@@IAEXPAURva0019A900Element@2@ABU32@ABU__false_type@2@I_N@Z" )();
+}

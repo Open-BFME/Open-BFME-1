@@ -186,3 +186,18 @@ void InGameUI::updateFloatingText( void )
 {
 	((Rva0043F110InGameUI *)this)->updateFloatingText();
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0?$map@VAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAE@XZ" )();
+// ??0Map0044B780@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Map0044B780@@QAE@XZ" )()
+{
+	__identifier( "??0?$map@VAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_0043aad0@@QAEPAXXZ" )();
+// ??0MoveHint0043AAD0@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0MoveHint0043AAD0@@QAE@XZ" )()
+{
+	__identifier( "?m@Gen_0043aad0@@QAEPAXXZ" )();
+}

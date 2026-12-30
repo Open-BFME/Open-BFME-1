@@ -57,3 +57,12 @@ BfmeSharedString Rva00361960::copyString() { return m_string; }
 BfmeSharedString Rva00489B30::copyString() { return m_string; }
 BfmeSharedString Rva006E2280::copyString() { return m_string; }
 BfmeSharedString Rva000AF1F0::copyString() { return m_string; }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?copyString@Rva006E2280@@QAE?AVBfmeSharedString@@XZ" )();
+// ?copyString@Rva006E2280@@QAE?AVAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?copyString@Rva006E2280@@QAE?AVAsciiString@@XZ" )()
+{
+	__identifier( "?copyString@Rva006E2280@@QAE?AVBfmeSharedString@@XZ" )();
+}

@@ -497,3 +497,12 @@ BfmeRetailNarrowString Rva00759500Host::copyStringAt8( int )
 #pragma comment(linker, "/alternatename:??0?$StringBase@G@@QAE@ABV0@@Z=??0?$StringBase@G@@AAE@ABV0@@Z")
 // 0x00832150
 #pragma comment(linker, "/alternatename:??0Rva00537630String@@QAE@ABV0@@Z=??0locale@_STL@@QAE@ABV01@@Z")
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?copyStringAt74@Rva006380C0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ" )();
+// ?value@Rva006380C0StringOwner@@QAE?AVAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?value@Rva006380C0StringOwner@@QAE?AVAsciiString@@XZ" )()
+{
+	__identifier( "?copyStringAt74@Rva006380C0Host@@QAE?AV?$BFMERetailStringBase@D@@XZ" )();
+}

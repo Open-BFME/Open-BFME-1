@@ -177,3 +177,12 @@ BfmeJ1166::BfmeJ1166(int tag, unsigned int bitIndex1, unsigned int bitIndex2)
 	m_bitWords[bitIndex1 >> 5] |= 1u << (bitIndex1 & 0x1f);
 	m_bitWords[bitIndex2 >> 5] |= 1u << (bitIndex2 & 0x1f);
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0BfmeJ1166@@QAE@HII@Z" )();
+// ??0KindOfMask@@QAE@HHH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0KindOfMask@@QAE@HHH@Z" )()
+{
+	__identifier( "??0BfmeJ1166@@QAE@HII@Z" )();
+}

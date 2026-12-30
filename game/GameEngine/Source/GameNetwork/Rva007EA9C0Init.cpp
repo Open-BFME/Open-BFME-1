@@ -117,3 +117,18 @@ void ServiceHubImpl::init()
 	call.symbol = &__identifier( "?init@Rva007EA9C0Owner@@QAEXXZ" );
 	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl Rva007FD080();
+// ?Rva007FD080@@YAXH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva007FD080@@YAXH@Z" )()
+{
+	Rva007FD080();
+}
+extern "C" void __cdecl Rva007EEC30();
+// ?bfmeFormatUPB@@YAXPAXPAD0PBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeFormatUPB@@YAXPAXPAD0PBD@Z" )()
+{
+	Rva007EEC30();
+}

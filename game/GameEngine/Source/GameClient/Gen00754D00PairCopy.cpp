@@ -60,3 +60,12 @@ Gen00770A90Pair *copy_gen_pair(Gen00770A90Pair *result,
 {
 	return new (result) Gen00770A90Pair(other);
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0?$pair@$$CBUGen_t_00770a90_k4@@UGen_t_00770a90_p12cd@@@_STL@@QAE@ABU01@@Z" )();
+// ??0S4Elem007746E0@@QAE@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0S4Elem007746E0@@QAE@ABV0@@Z" )()
+{
+	__identifier( "??0?$pair@$$CBUGen_t_00770a90_k4@@UGen_t_00770a90_p12cd@@@_STL@@QAE@ABU01@@Z" )();
+}

@@ -191,3 +191,18 @@ AsciiString GameState::portableMapPathToRealMapPath(const AsciiString &in) const
     prefix.toLower();
     return prefix;
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?m@Gen_009d8d00@@QAEXXZ" )();
+// ??1Gen009D8CA0@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen009D8CA0@@QAE@XZ" )()
+{
+	__identifier( "?m@Gen_009d8d00@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?portableMapPathToRealMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z" )();
+// ?portableMapPathToRealMapPath@GameState@@QBE?AV?$StringBase@D@@ABV2@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?portableMapPathToRealMapPath@GameState@@QBE?AV?$StringBase@D@@ABV2@@Z" )()
+{
+	__identifier( "?portableMapPathToRealMapPath@GameState@@QBE?AVAsciiString@@ABV2@@Z" )();
+}

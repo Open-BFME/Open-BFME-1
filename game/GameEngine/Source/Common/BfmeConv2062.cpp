@@ -57,3 +57,12 @@ BfmeHolderCU::BfmeHolderCU(BfmeListCU **pl, void *user)
 
 	m_bfmeUserCU = user;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" )();
+// ??0V3Slot0@@QAE@PAPAVBfmeListCU@@PAX@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0V3Slot0@@QAE@PAPAVBfmeListCU@@PAX@Z" )()
+{
+	__identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" )();
+}

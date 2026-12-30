@@ -1,6 +1,7 @@
 // Open-BFME5 conversions.
 
-extern char g_bfmeEmptyUPA[];
+extern "C" char __identifier( "?TheEmptyString@AsciiString@@2V1@A" )[];
+#define g_bfmeEmptyUPA __identifier( "?TheEmptyString@AsciiString@@2V1@A" )
 
 class BfmeStrUPA
 {
@@ -55,3 +56,19 @@ char BfmeThingUPB::bfmeGoUPB(void *a, char *out, void *c)
 }
 
 // bfmeGoUPC (0x00990780) is Lua's sized lua_newtable: game/Libraries/Source/Lua/lapi.c.
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeGoUPA@BfmeThingUPA@@QAEPAVBfmeStrUPA@@PAV2@@Z" )();
+// ?getCurrentReplayFilename@RecorderClass@@QAE?AVAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getCurrentReplayFilename@RecorderClass@@QAE?AVAsciiString@@XZ" )()
+{
+	__identifier( "?bfmeGoUPA@BfmeThingUPA@@QAEPAVBfmeStrUPA@@PAV2@@Z" )();
+}
+
+extern "C" void __cdecl __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
+// ?bfmeSetUPA@BfmeStrUPA@@QAEXPBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeSetUPA@BfmeStrUPA@@QAEXPBD@Z" )()
+{
+	__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
+}

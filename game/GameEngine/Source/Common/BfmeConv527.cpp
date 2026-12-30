@@ -43,3 +43,12 @@ BfmeThingBTB *BfmeThingBTB::bfmeCopyBTB(const BfmeThingBTB &that)
 	m_bfmeSub.bfmeCopyBTB(that.m_bfmeSub);
 	return this;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeInitBTB@BfmeThingBTB@@QAEPAV1@PAX0@Z" )();
+// ??0DynamicAudioEventRTS000B9A70@@QAE@ABVAsciiString@@H@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0DynamicAudioEventRTS000B9A70@@QAE@ABVAsciiString@@H@Z" )()
+{
+	__identifier( "?bfmeInitBTB@BfmeThingBTB@@QAEPAV1@PAX0@Z" )();
+}

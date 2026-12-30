@@ -379,3 +379,18 @@ void NetFileAnnounceCommandMsg::setRealFilename(AsciiString filename)
 {
 	m_portableFilename = (TheGameState->*realMapPathToPortableMapPathBody())(filename);
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?getText@NetDisconnectChatCommandMsg@@QAE?AV?$StringBase@G@@XZ" )();
+// ?getText@NetDisconnectChatCommandMsg@@QAE?AVUnicodeString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getText@NetDisconnectChatCommandMsg@@QAE?AVUnicodeString@@XZ" )()
+{
+	__identifier( "?getText@NetDisconnectChatCommandMsg@@QAE?AV?$StringBase@G@@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?getText@NetChatCommandMsg@@QAE?AV?$StringBase@G@@XZ" )();
+// ?getText@NetChatCommandMsg@@QAE?AVUnicodeString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getText@NetChatCommandMsg@@QAE?AVUnicodeString@@XZ" )()
+{
+	__identifier( "?getText@NetChatCommandMsg@@QAE?AV?$StringBase@G@@XZ" )();
+}

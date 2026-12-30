@@ -75,3 +75,12 @@ BfmeAptScreenBase::BfmeAptScreenBase( void *context )
 	m_layout.m_layout = 0;
 	m_layout.m_editData = 0;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0BfmeAptScreenBase@@QAE@PAX@Z" )();
+// ??0S4Base00479CD0@@QAE@PAX@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0S4Base00479CD0@@QAE@PAX@Z" )()
+{
+	__identifier( "??0BfmeAptScreenBase@@QAE@PAX@Z" )();
+}

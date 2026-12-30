@@ -221,3 +221,19 @@ Bridge::Bridge(Object *bridgeObj) : m_next(0), m_layer(LAYER_GROUND), m_extra(0)
 	}
 
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Bridge@@QAE@PAVObject@@@Z" )();
+// ??0BfmeBridgeNode@@QAE@PAVObject@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BfmeBridgeNode@@QAE@PAVObject@@@Z" )()
+{
+	__identifier( "??0Bridge@@QAE@PAVObject@@@Z" )();
+}
+
+extern "C" void __cdecl __identifier( "?set@?$StringBase@D@@QAEXABV1@@Z" )();
+// ?set@Rva00887C90String@@QAEXABVAsciiString@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?set@Rva00887C90String@@QAEXABVAsciiString@@@Z" )()
+{
+	__identifier( "?set@?$StringBase@D@@QAEXABV1@@Z" )();
+}

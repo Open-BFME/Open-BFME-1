@@ -53,3 +53,12 @@ int BFMENetRequestPlayerLeaveCommandMsg::getRequestedPlayerID()
 {
 	return *reinterpret_cast<int *>(reinterpret_cast<char *>(this) + 0x1c);
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?construct@BFMENetRequestPlayerLeaveCommandMsg@@QAEPAXXZ" )();
+// ??0BFMENetRequestPlayerLeaveCommandMsg@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BFMENetRequestPlayerLeaveCommandMsg@@QAE@XZ" )()
+{
+	__identifier( "?construct@BFMENetRequestPlayerLeaveCommandMsg@@QAEPAXXZ" )();
+}

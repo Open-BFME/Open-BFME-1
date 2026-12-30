@@ -71,3 +71,12 @@ template class _STL::vector<Gen00762250 >;
 R4_WIDE_ELEM( ModelConditionInfo, 0x128 )
 R4_WIDE_ELEM( Gen00774D40, 0xBC )
 // Recovered Video lifecycle owns its distinct variants in GameClient/VideoVectorDestruction.cpp.
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??1?$vector@UGen00762250@@V?$allocator@UGen00762250@@@_STL@@@_STL@@QAE@XZ" )();
+// ?_M_clear@?$vector@URva00774090Element@@V?$allocator@URva00774090Element@@@_STL@@@_STL@@IAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_M_clear@?$vector@URva00774090Element@@V?$allocator@URva00774090Element@@@_STL@@@_STL@@IAEXXZ" )()
+{
+	__identifier( "??1?$vector@UGen00762250@@V?$allocator@UGen00762250@@@_STL@@@_STL@@QAE@XZ" )();
+}

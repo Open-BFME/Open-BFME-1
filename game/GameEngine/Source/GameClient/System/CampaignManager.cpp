@@ -53,6 +53,7 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -280,7 +281,7 @@ Campaign *CampaignManager::newCampaign(AsciiString name)
 		if(campaign->m_name.compare(name) == 0)
 		{
 			m_campaignList.erase( it );
-			campaign->deleteInstance();
+			deleteUnpooled( campaign );
 			break;
 		}
 		else
@@ -324,3 +325,18 @@ void CampaignManager::loadPostProcess( void )
 
 
 //-----------------------------------------------------------------------------
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?getCurrentMap@CampaignManager@@QAE?AVAsciiString@@XZ" )();
+// ?getCurrentMap@ScoreScreenRvaCampaignManagerView@@QAE?AVBFMERetailAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getCurrentMap@ScoreScreenRvaCampaignManagerView@@QAE?AVBFMERetailAsciiString@@XZ" )()
+{
+	__identifier( "?getCurrentMap@CampaignManager@@QAE?AVAsciiString@@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?setCampaign@CampaignManager@@QAEXVAsciiString@@@Z" )();
+// ?setCampaign@ScoreScreenRvaCampaignManagerView@@QAEXVBFMERetailAsciiString@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?setCampaign@ScoreScreenRvaCampaignManagerView@@QAEXVBFMERetailAsciiString@@@Z" )()
+{
+	__identifier( "?setCampaign@CampaignManager@@QAEXVAsciiString@@@Z" )();
+}

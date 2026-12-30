@@ -72,3 +72,12 @@ void GameSpyGameSlot::setLocale(AsciiString name)
 {
 	m_gameSpyLocale = name;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?getLoginName@GameSpyGameSlot@@QBE?AV?$StringBase@D@@XZ" )();
+// ?value@Rva00638030StringOwner@@QAE?AVAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?value@Rva00638030StringOwner@@QAE?AVAsciiString@@XZ" )()
+{
+	__identifier( "?getLoginName@GameSpyGameSlot@@QBE?AV?$StringBase@D@@XZ" )();
+}

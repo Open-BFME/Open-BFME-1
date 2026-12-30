@@ -148,3 +148,12 @@ BFME_FUNCTOR_SLOT_HOLDER_FROM_VALUE( Rva00590F90FunctorSlotHolder, Rva0058D120Fu
 BFME_FUNCTOR_SLOT_HOLDER_FROM_VALUE( Rva00590FE0FunctorSlotHolder, Rva0058D160FunctorSlotWrapper )
 BFME_FUNCTOR_SLOT_HOLDER_FROM_VALUE( Rva00591030FunctorSlotHolder, Rva0058D1A0FunctorSlotWrapper )
 
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Rva003C00B0FunctorSlotHolder@@QAE@UFunctorSlot@@@Z" )();
+// ??0LoadGameFadeHolder@@QAE@PAX@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0LoadGameFadeHolder@@QAE@PAX@Z" )()
+{
+	__identifier( "??0Rva003C00B0FunctorSlotHolder@@QAE@UFunctorSlot@@@Z" )();
+}

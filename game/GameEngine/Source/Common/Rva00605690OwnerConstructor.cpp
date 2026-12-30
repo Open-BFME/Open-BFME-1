@@ -50,3 +50,12 @@ Rva00605690Owner::Rva00605690Owner(
 
 typedef char Rva00605690OwnerSizeCheck[
 	( sizeof( Rva00605690Owner ) == 0x60 ) ? 1 : -1 ];
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Rva00605690Owner@@QAE@ABVRva00605690CharPart@@H@Z" )();
+// ??0Rva00605800Value@@QAE@ABVAsciiString@@M@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Rva00605800Value@@QAE@ABVAsciiString@@M@Z" )()
+{
+	__identifier( "??0Rva00605690Owner@@QAE@ABVRva00605690CharPart@@H@Z" )();
+}

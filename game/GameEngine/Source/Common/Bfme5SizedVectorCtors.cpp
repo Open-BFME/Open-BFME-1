@@ -255,3 +255,18 @@ Gen_000F9F70::Gen_000F9F70(unsigned int count, void *allocator)
 	m_bfmeFinish = block;
 	m_bfmeStorage.m_bfmeEnd = block + count;
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?m@Gen_00760ba0@@QAEHH@Z" )();
+// ?get_allocator@Rva00776240Vector60@@QBE?AV?$allocator@URva00776240Vector60Element@@@_STL@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?get_allocator@Rva00776240Vector60@@QBE?AV?$allocator@URva00776240Vector60Element@@@_STL@@XZ" )()
+{
+	__identifier( "?m@Gen_00760ba0@@QAEHH@Z" )();
+}
+extern "C" void __cdecl __identifier( "??0Gen_00760BE0@@QAE@IPAX@Z" )();
+// ??0?$_Vector_base@URva00776240Vector60Element@@V?$allocator@URva00776240Vector60Element@@@_STL@@@_STL@@QAE@IABV?$allocator@URva00776240Vector60Element@@@1@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0?$_Vector_base@URva00776240Vector60Element@@V?$allocator@URva00776240Vector60Element@@@_STL@@@_STL@@QAE@IABV?$allocator@URva00776240Vector60Element@@@1@@Z" )()
+{
+	__identifier( "??0Gen_00760BE0@@QAE@IPAX@Z" )();
+}

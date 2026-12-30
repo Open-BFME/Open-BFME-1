@@ -115,3 +115,19 @@ BFME_BYTE_OUT_FORWARDER( Rva006A1760ByteOutForwarder, Gen0069FC40 )
 BFME_BYTE_OUT_FORWARDER( Rva006FA490ByteOutForwarder, Gen006FA400 )
 BFME_BYTE_OUT_FORWARDER( Rva00769480ByteOutForwarder, Gen007683D0 )
 BFME_BYTE_OUT_FORWARDER( Rva00769710ByteOutForwarder, Gen00768590 )
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?invoke@Rva00442C90ByteOutForwarder@@QAEXXZ" )();
+// ??0List00442C90@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0List00442C90@@QAE@XZ" )()
+{
+	__identifier( "?invoke@Rva00442C90ByteOutForwarder@@QAEXXZ" )();
+}
+
+extern "C" void __cdecl __identifier( "??0?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVObject@@@1@@Z" )();
+// ?handle@Gen000CFFB0@@QAEXPAD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?handle@Gen000CFFB0@@QAEXPAD@Z" )()
+{
+	__identifier( "??0?$list@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVObject@@@1@@Z" )();
+}

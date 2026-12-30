@@ -44,3 +44,12 @@ template _STL::vector<Rva00197480InnerVector,
 
 typedef char PointSizeCheck[(sizeof(Rva00197480Point) == 12) ? 1 : -1];
 typedef char InnerVectorSizeCheck[(sizeof(Rva00197480InnerVector) == 12) ? 1 : -1];
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0?$vector@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@V?$allocator@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z" )();
+// ??0?$vector@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@V?$allocator@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0?$vector@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@V?$allocator@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z" )()
+{
+	__identifier( "??0?$vector@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@V?$allocator@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z" )();
+}

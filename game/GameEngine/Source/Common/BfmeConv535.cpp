@@ -36,3 +36,12 @@ BfmeThingBUF *BfmeThingBUF::bfmeInitBUF(void *what)
 	m_bfmeC = 0;
 	return this;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeInitBUF@BfmeThingBUF@@QAEPAV1@PAX@Z" )();
+// ??0Gen002E9E10@@QAE@ABVAsciiString@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Gen002E9E10@@QAE@ABVAsciiString@@@Z" )()
+{
+	__identifier( "?bfmeInitBUF@BfmeThingBUF@@QAEPAV1@PAX@Z" )();
+}

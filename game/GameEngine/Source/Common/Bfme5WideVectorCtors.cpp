@@ -288,3 +288,30 @@ Gen_00760CA0::Gen_00760CA0(unsigned int count, void *allocator)
 	m_bfmeFinish = block;
 	m_bfmeStorage.m_bfmeEnd = block + count;
 }
+
+// Callers name these bodies from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Gen_0013B200@@QAE@IPAX@Z" )();
+// ??0?$_Vector_base@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@QAE@IABV?$allocator@URva0077CC10Element@@@1@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0?$_Vector_base@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@QAE@IABV?$allocator@URva0077CC10Element@@@1@@Z" )()
+{
+	__identifier( "??0Gen_0013B200@@QAE@IPAX@Z" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_0013a9e0@@QAEHH@Z" )();
+// ?get_allocator@?$vector@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@QBE?AV?$allocator@URva0077CC10Element@@@2@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?get_allocator@?$vector@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@QBE?AV?$allocator@URva0077CC10Element@@@2@XZ" )()
+{
+	__identifier( "?m@Gen_0013a9e0@@QAEHH@Z" )();
+}
+extern "C" void __cdecl __identifier( "??0Gen_0013B110@@QAE@IPAX@Z" )();
+// ??0?$_Vector_base@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@V?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@@_STL@@QAE@IABV?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@1@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0?$_Vector_base@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@V?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@@_STL@@QAE@IABV?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@1@@Z" )()
+{
+	__identifier( "??0Gen_0013B110@@QAE@IPAX@Z" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_0013a9d0@@QAEHH@Z" )();
+// ?get_allocator@?$vector@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@V?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@@_STL@@QBE?AV?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?get_allocator@?$vector@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@V?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@@_STL@@QBE?AV?$allocator@U?$pair@$$CBUGen_t_0013a700_k4@@UGen_t_0013a700_p12cd@@@_STL@@@2@XZ" )()
+{
+	__identifier( "?m@Gen_0013a9d0@@QAEHH@Z" )();
+}

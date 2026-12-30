@@ -480,3 +480,12 @@ void AnimateWindowManager::resetToRestPosition( void )
 
 
 
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?setAnimData@AnimateWindow@@QAEXUICoord2D@@000UCoord2D@@II@Z" )();
+// ?setAnimData@BFMEAnimateWindowLayout@@QAEXUICoord2D@@000UBFMECoord2D@@II@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?setAnimData@BFMEAnimateWindowLayout@@QAEXUICoord2D@@000UBFMECoord2D@@II@Z" )()
+{
+	__identifier( "?setAnimData@AnimateWindow@@QAEXUICoord2D@@000UCoord2D@@II@Z" )();
+}

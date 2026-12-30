@@ -54,3 +54,12 @@ void Rva005FB4D0Owner::link(Rva005FB4D0Node *node)
 	node->m_prev = 0;
 	node->m_next = 0;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?link@Rva005FB4D0Owner@@QAEXPAVRva005FB4D0Node@@@Z" )();
+// ?makeHandle@Rva005FB4D0Owner@@QAE?AVBfmeHandleERU@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?makeHandle@Rva005FB4D0Owner@@QAE?AVBfmeHandleERU@@XZ" )()
+{
+	__identifier( "?link@Rva005FB4D0Owner@@QAEXPAVRva005FB4D0Node@@@Z" )();
+}

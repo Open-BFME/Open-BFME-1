@@ -84,3 +84,12 @@ RefCountedHandle Rva0095C7D0Owner::getHandle() const
 	volatile int guard = 0;
 	return RefCountedHandle( m_target );
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?getHandle@Rva00960080Owner@@QBE?AVRefCountedHandle@@XZ" )();
+// ?getTexture@LineRendererShim@ParticleBufferClass@@QBE?AVTextureHandleClass@2@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getTexture@LineRendererShim@ParticleBufferClass@@QBE?AVTextureHandleClass@2@XZ" )()
+{
+	__identifier( "?getHandle@Rva00960080Owner@@QBE?AVRefCountedHandle@@XZ" )();
+}

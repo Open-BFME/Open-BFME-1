@@ -121,3 +121,12 @@ const Coord3D *Object::bfmeGetPosition421AE(Coord3D *position, Coord3D *normal)
 	position->z = 0.0f;
 	return position;
 }
+
+// Callers name this body from outside this file differently. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeGetPosition421AE@Object@@QAEPBUCoord3D@@PAU2@0@Z" )();
+// ?bfmeGetPosition421AE@Rva001C86B0Object@@QAE?AURva0075BE60Position@@PAUCoord3D@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeGetPosition421AE@Rva001C86B0Object@@QAE?AURva0075BE60Position@@PAUCoord3D@@@Z" )()
+{
+	__identifier( "?bfmeGetPosition421AE@Object@@QAEPBUCoord3D@@PAU2@0@Z" )();
+}
