@@ -5703,3 +5703,14 @@ real body, down to the leaves. An indirect call or an undefined callee anywhere 
 the chain should defeat it (inferred, not tested).
 
 Source: `game/GameEngine/Source/GameLogic/Object/Update/AIUpdateInterfaceIsMoving.cpp`.
+
+### JPEG forward DCT - stack slot order across the two passes
+
+On VC7.1 /O2 /MD, D3DXJpegIntegerDct.cpp (00AD4210) matches the
+855-byte jfdctint.obj body with one set of function-scope butterfly
+temporaries declared before the loop counter and shared by both passes.
+With locals inside each pass the length matched but 49 bytes differed,
+including the first loop-count store at [esp+14h] instead of [esp+20h].
+A force-inlined stride template also reproduced the mismatch.
+Check the lifetime and order of the temporaries before changing the
+fixed-point arithmetic. This observation concerns these specific builds.
