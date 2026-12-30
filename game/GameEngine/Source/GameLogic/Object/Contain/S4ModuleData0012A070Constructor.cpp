@@ -94,7 +94,6 @@ class S4ModuleData0012A070 : public OpenContainModuleData
 {
 public:
 	S4ModuleData0012A070();
-	virtual ~S4ModuleData0012A070();
 
 	float m_fraction;
 public:

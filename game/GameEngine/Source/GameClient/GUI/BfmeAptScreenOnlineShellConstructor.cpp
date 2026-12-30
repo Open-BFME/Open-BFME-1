@@ -1,5 +1,5 @@
 #include "../../../Include/GameClient/BfmeAptScreenBaseLayout.h"
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
 // OnlineShell constructor, RVA 0x0055D150, full 1060 bytes through ret4 at
 // 0x0055D571. Factory createAptScreenOnlineShell (0x00104C40) names the
 // constructor. The matched destructor at 0x0055CB50 establishes the +0x218
