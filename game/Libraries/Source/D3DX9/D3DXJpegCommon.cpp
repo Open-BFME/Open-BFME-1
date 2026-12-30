@@ -77,4 +77,12 @@ JQUANT_TBL* __stdcall jpeg_alloc_quant_table(jpeg_common_struct* cinfo)
     return table;
 }
 
+JHUFF_TBL* __stdcall jpeg_alloc_huff_table(jpeg_common_struct* cinfo)
+{
+    JHUFF_TBL* table = static_cast<JHUFF_TBL*>(
+        cinfo->mem->alloc_small(cinfo, JPOOL_PERMANENT, sizeof(JHUFF_TBL)));
+    table->sent_table = 0;
+    return table;
+}
+
 } // namespace D3DX
