@@ -5725,3 +5725,12 @@ Adding /Oa in this isolated TU removed 580 of 584 differing bytes.
 Loading work[0] and work[4] into z3 and z2, respectively, then recovered
 the four LEA index/base encodings. The two intrinsic memcpy field reads
 in D3DXJpegInverseIntegerDct.cpp retain the no-relocation result.
+
+### D3DX JPEG row-group checks at 00AC8190
+
+In D3DXJpegCompressMain.cpp (VC 7.1 /O2 /MD /Oa), testing the
+row count for equality only inside the preprocessing branch
+matched 161 of 162 bytes. The forward JAE at +27h jumped to +4Ah.
+Moving the equality check just after the branch reproduces +48h
+and matches the full member. This also handles a count above the
+eight-row limit in the same way as the original code.
