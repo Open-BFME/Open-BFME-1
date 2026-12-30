@@ -173,7 +173,7 @@ extern Bool LANbuttonPushed;
 extern void bfmeGo935C(void);
 extern AsciiString AsciiStringToQuotedPrintable(AsciiString original);
 
-class Rva0068A900LANAPI
+class LANAPI
 {
 public:
 	virtual void bfmeSlot00(void) = 0;
@@ -256,7 +256,7 @@ protected:
 };
 
 // ?OnPlayerLeave@LANAPI@@UAEXVUnicodeString@@@Z
-void Rva0068A900LANAPI::OnPlayerLeave(UnicodeString player)
+void LANAPI::OnPlayerLeave(UnicodeString player)
 {
 	if (m_inLobby)
 		return;

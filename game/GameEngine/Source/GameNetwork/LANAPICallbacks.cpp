@@ -253,46 +253,7 @@ void LANAPI::OnGameJoin( ReturnType ret, LANGameInfo *theGame )
 
 // The matched LANAPI::OnHostLeave lives in Common/BfmeConv1006.cpp.
 
-// ?OnPlayerLeave@LANAPI@@ present-unmatched
-void LANAPI::OnPlayerLeave( UnicodeString player )
-{
-	DEBUG_ASSERTCRASH(!m_inLobby && m_currentGame, ("Game info is gone!"));
-	if (m_inLobby || !m_currentGame || m_currentGame->isGameInProgress())
-		return;
-
-	if (m_name.compare(player) == 0)
-	{
-		// We're leaving.  Save options and Pop the shell up a screen.
-		//DEBUG_ASSERTCRASH(false, ("Slot is %d\n", m_currentGame->getLocalSlotNum()));
-		if (m_currentGame && m_currentGame->isInGame() && m_currentGame->getLocalSlotNum() >= 0)
-		{
-			LANPreferences pref;
-			AsciiString option;
-			option.format("%d", m_currentGame->getLANSlot( m_currentGame->getLocalSlotNum() )->getPlayerTemplate());
-			pref["PlayerTemplate"] = option;
-			option.format("%d", m_currentGame->getLANSlot( m_currentGame->getLocalSlotNum() )->getColor());
-			pref["Color"] = option;
-			if (m_currentGame->amIHost())
-				pref["Map"] = AsciiStringToQuotedPrintable(m_currentGame->getMap());
-			pref.write();
-		}
-		LANbuttonPushed = true;
-		DEBUG_LOG(("OnPlayerLeave says we're leaving!  pop away!\n"));
-		TheShell->pop();
-	}
-	else
-	{
-		if (m_currentGame && m_currentGame->getIP(0) == m_localIP)
-		{
-			// Force a new slotlist send
-			m_lastResendTime = 0;
-			
-			lanUpdateSlotList();
-			RequestGameOptions( GenerateGameOptionsString(), true );
-
-		}
-	}
-}
+// The matched LANAPI::OnPlayerLeave (0x0068A900) lives in LANAPI_OnPlayerLeave.cpp.
 
 // The matched LANAPI::OnGameList lives in Common/BfmeConv816.cpp.
 
