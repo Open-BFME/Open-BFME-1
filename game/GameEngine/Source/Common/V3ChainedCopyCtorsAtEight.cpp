@@ -45,23 +45,28 @@
 // the 62 bytes concrete.
 
 #include "../../Include/Common/ScalarTypes.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_005e7d00@@UAEPAXI@Z" )() throw( ... );
 
 struct V3Block16 { Int m_v[ 16 ]; };
 struct V3Block32 { Int m_v[ 32 ]; };
 
 // ---- the first bases, landed in T1ChainedVtableCtors.cpp; declared only -----
 
-#define V3_FIRST_BASE_AT_EIGHT( NAME )                                    \
-	class NAME##P0 { public: virtual void s0(); };                        \
-	class NAME##P1 { public: virtual void s0(); };                        \
+// SLOT0 and SLOT1 are the members: retail's own table entry where it is known.
+#define V3_FIRST_BASE_AT_EIGHT( NAME, SLOT0, SLOT1 )                      \
+	class NAME##P0 { public: BFME_TABLE_BASE SLOT0 };                     \
+	class NAME##P1 { public: SLOT1 };                                     \
 	class NAME : public NAME##P0, public NAME##P1                         \
 	{                                                                     \
 	public:                                                               \
 		NAME( void *a );                                                  \
 	};
 
-V3_FIRST_BASE_AT_EIGHT( T1Derived_005E9400 )
-V3_FIRST_BASE_AT_EIGHT( T1Derived_005E9640 )
+V3_FIRST_BASE_AT_EIGHT( T1Derived_005E9400,
+	BFME_TABLE_SLOT( s0, T1Derived_005E9400P0, "??_GGen_dtor_005e7d00@@UAEPAXI@Z" ),
+	virtual void s0() = 0; )
+V3_FIRST_BASE_AT_EIGHT( T1Derived_005E9640, virtual void s0();, virtual void s0(); )
 
 // ---- the second bases, landed in V3PolyCopyCtors.cpp; declared only --------
 

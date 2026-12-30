@@ -35,11 +35,15 @@
 // IDENTITY IS NOT RECOVERED.  Derived names come from the body address, base
 // names from the vftable address the bytes store.
 
-#define T1_SECOND_BASE( VT )                                                  \
-	class T1Vt##VT { public: virtual void s0(); };
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GGen_dtor_005e9450@@UAEPAXI@Z" )() throw( ... );
 
-#define T1_ARG_TAKING_CTOR( ROW, SECOND )                                     \
-	class T1Primary_##ROW { public: virtual void s0(); };                     \
+// SLOT is the member of each class: retail's own table entry where it is known.
+#define T1_SECOND_BASE( VT, SLOT )                                            \
+	class T1Vt##VT { public: SLOT };
+
+#define T1_ARG_TAKING_CTOR( ROW, SECOND, SLOT )                               \
+	class T1Primary_##ROW { public: BFME_TABLE_BASE SLOT };                   \
 	class T1Ctor_##ROW : public T1Primary_##ROW, public SECOND                \
 	{                                                                         \
 	public:                                                                   \
@@ -49,8 +53,9 @@
 	{                                                                         \
 	}
 
-T1_SECOND_BASE( 0110F978 )
-T1_SECOND_BASE( 01073760 )
+T1_SECOND_BASE( 0110F978, virtual void s0() = 0; )
+T1_SECOND_BASE( 01073760, virtual void s0(); )
 
-T1_ARG_TAKING_CTOR( 005E9430, T1Vt0110F978 )
-T1_ARG_TAKING_CTOR( 005E9670, T1Vt01073760 )
+T1_ARG_TAKING_CTOR( 005E9430, T1Vt0110F978,
+	BFME_TABLE_SLOT( s0, T1Primary_005E9430, "??_GGen_dtor_005e9450@@UAEPAXI@Z" ) )
+T1_ARG_TAKING_CTOR( 005E9670, T1Vt01073760, virtual void s0(); )

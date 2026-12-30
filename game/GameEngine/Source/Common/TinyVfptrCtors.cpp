@@ -19,6 +19,8 @@
 // is all the vftable emission needs.
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?set007CE290@RoadShader2Stage@@EAEHH@Z" )() throw( ... );
+extern "C" void __identifier( "?set007CCF50@RoadShaderPixelShader@@EAEHH@Z" )() throw( ... );
 
 extern "C" void __identifier("??_GRva0035FF30Deleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?bfmeDelTXB@BfmeThingTXB@@QAEPAXE@Z")() throw(...);
@@ -79,9 +81,19 @@ extern "C" void __identifier("??_GRva0047CFA0Deleting@@UAEPAXI@Z")() throw(...);
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( slot, Rva0047CF90, "??_GRva0047CFA0Deleting@@UAEPAXI@Z" )
 
-// Retail leaves these two slots pure.
+// Retail leaves these three slots pure.
+#define Rva0063A8D0_SLOTS virtual void slot() = 0;
 #define Rva00756C70_SLOTS virtual void slot() = 0;
 #define Rva0075B850_SLOTS virtual void slot() = 0;
+
+// The shader stages take an int here; the slot only jumps, so the stack is theirs.
+#define Rva007CCC30_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva007CCC30, "?set007CE290@RoadShader2Stage@@EAEHH@Z" )
+
+#define Rva007CCE60_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( slot, Rva007CCE60, "?set007CCF50@RoadShaderPixelShader@@EAEHH@Z" )
 
 #define BFME_VFPTR_CTOR( NAME )                                           \
 	class NAME                                                             \
@@ -218,7 +230,7 @@ BFME_VFPTR_CTOR( Rva006268E0 )
 BFME_VFPTR_CTOR( Rva006282E0 )
 BFME_VFPTR_CTOR( Rva00630620 )
 BFME_VFPTR_CTOR( Rva0063A820 )
-BFME_VFPTR_CTOR( Rva0063A8D0 )
+BFME_VFPTR_TABLE_CTOR( Rva0063A8D0 )
 BFME_VFPTR_CTOR( Rva0063B080 )
 BFME_VFPTR_CTOR( Rva00651770 )
 BFME_VFPTR_CTOR( Rva0065E500 )
@@ -241,8 +253,8 @@ BFME_VFPTR_CTOR( Rva007C3FC0 )
 BFME_VFPTR_CTOR( Rva007C5680 )
 BFME_VFPTR_CTOR( Rva007C7FC0 )
 BFME_VFPTR_CTOR( Rva007CC420 )
-BFME_VFPTR_CTOR( Rva007CCC30 )
-BFME_VFPTR_CTOR( Rva007CCE60 )
+BFME_VFPTR_TABLE_CTOR( Rva007CCC30 )
+BFME_VFPTR_TABLE_CTOR( Rva007CCE60 )
 BFME_VFPTR_CTOR( Rva007D0AA0 )
 BFME_VFPTR_CTOR( Rva007D3740 )
 BFME_VFPTR_CTOR( Rva007D4780 )

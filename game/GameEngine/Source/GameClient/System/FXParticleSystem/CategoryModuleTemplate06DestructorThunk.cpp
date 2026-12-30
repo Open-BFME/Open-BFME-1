@@ -30,3 +30,22 @@ CategoryModuleTemplate<6>::~CategoryModuleTemplate()
 }
 
 }
+
+// BaseY005E7620Ctor.cpp unwinds its composite base at 0x005E9B90, which
+// WideSlotSetup.cpp matches under another name.
+class MatchedBodyView {};
+extern "C" void __identifier( "?setup@Rva005E9B90@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) BaseY005FFBB0Composite
+{
+public:
+	virtual ~BaseY005FFBB0Composite();
+};
+
+// ??1BaseY005FFBB0Composite@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+BaseY005FFBB0Composite::~BaseY005FFBB0Composite()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?setup@Rva005E9B90@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

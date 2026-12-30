@@ -177,3 +177,53 @@ void Gen_00479A30::bfmeDetach(void)
 		m_bfmeOwner = 0;
 	}
 }
+
+// The skirmish screen constructor unwinds its field with the body above.
+class MatchedBodyView {};
+
+class __declspec( novtable ) Rva011051ECSkirmishField
+{
+public:
+	virtual ~Rva011051ECSkirmishField();
+};
+
+// ??1Rva011051ECSkirmishField@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva011051ECSkirmishField::~Rva011051ECSkirmishField()
+{
+	union { void ( Gen_00479A30::*body )(); void ( MatchedBodyView::*member )(); } call;
+	call.body = &Gen_00479A30::bfmeDetach;
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+// The main menu screen releases its two functor holders with the bodies that
+// Gen00522E00Constructor.cpp matches.
+extern "C" void __identifier( "??1Rva00522E00RefPtr3C@@QAE@XZ" )() throw( ... );
+extern "C" void __identifier( "??1Rva00522E00RefPtr40@@QAE@XZ" )() throw( ... );
+
+class Rva0051EF00FunctorHolder
+{
+public:
+	~Rva0051EF00FunctorHolder();
+};
+
+// ??1Rva0051EF00FunctorHolder@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva0051EF00FunctorHolder::~Rva0051EF00FunctorHolder()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "??1Rva00522E00RefPtr3C@@QAE@XZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class Rva0051EF70FunctorHolder
+{
+public:
+	~Rva0051EF70FunctorHolder();
+};
+
+// ??1Rva0051EF70FunctorHolder@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva0051EF70FunctorHolder::~Rva0051EF70FunctorHolder()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "??1Rva00522E00RefPtr40@@QAE@XZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

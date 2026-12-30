@@ -137,3 +137,101 @@ WIDE_SLOT_SETUP( 005EAE40, WideLead8 )
 WIDE_SLOT_SETUP( 005EAEE0, WideLead8 )
 WIDE_SLOT_SETUP( 005EB100, WideLead8 )
 WIDE_SLOT_SETUP( 005EB160, WideLead8 )
+
+// ---- complete destructors of the particle system bases -----------------------
+//
+// Constructors in FXParticleSystem/ and T1Base005FDE80Ctor.cpp unwind their
+// bases through these names. The unwind funclets retail holds at the same states
+// jump to bodies matched under other names; each definition jumps there too.
+
+class MatchedBodyView {};
+extern "C" void __identifier( "?m@Gen_005e9850@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005e9cc0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005e9aa0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_005ea180@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "??1?$CategoryModuleTemplate@$05@FXParticleSystem@@UAE@XZ" )() throw( ... );
+extern "C" void __identifier( "??1Rva005DDB80@@UAE@XZ" )() throw( ... );
+
+class __declspec( novtable ) BaseY005E6030Value
+{
+public:
+	virtual ~BaseY005E6030Value();
+};
+
+// ??1BaseY005E6030Value@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+BaseY005E6030Value::~BaseY005E6030Value()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_005e9850@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class __declspec( novtable ) BaseY005E6160Value
+{
+public:
+	virtual ~BaseY005E6160Value();
+};
+
+// ??1BaseY005E6160Value@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+BaseY005E6160Value::~BaseY005E6160Value()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_005e9cc0@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class __declspec( novtable ) BaseY005FFBB0Values
+{
+public:
+	virtual ~BaseY005FFBB0Values();
+};
+
+// ??1BaseY005FFBB0Values@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+BaseY005FFBB0Values::~BaseY005FFBB0Values()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_005e9aa0@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class __declspec( novtable ) T4B005EA0D0
+{
+public:
+	virtual ~T4B005EA0D0();
+};
+
+// ??1T4B005EA0D0@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+T4B005EA0D0::~T4B005EA0D0()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_005ea180@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class __declspec( novtable ) RenderObjectDrawCategoryBase
+{
+public:
+	virtual ~RenderObjectDrawCategoryBase();
+};
+
+// ??1RenderObjectDrawCategoryBase@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+RenderObjectDrawCategoryBase::~RenderObjectDrawCategoryBase()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "??1?$CategoryModuleTemplate@$05@FXParticleSystem@@UAE@XZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+class __declspec( novtable ) T1Intermediate_005FDE80
+{
+public:
+	virtual ~T1Intermediate_005FDE80();
+};
+
+// ??1T1Intermediate_005FDE80@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+T1Intermediate_005FDE80::~T1Intermediate_005FDE80()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "??1Rva005DDB80@@UAE@XZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

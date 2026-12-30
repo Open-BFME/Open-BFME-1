@@ -60,3 +60,16 @@ void GameInfo::reset()
 	}
 	m_preorderMask = 0;
 }
+
+// Retail's GameSpyStagingRoom table holds GameInfo::reset in this slot.
+class __declspec(novtable) GameSpyStagingRoom : public GameInfo
+{
+public:
+	virtual void reset();
+};
+
+// ?reset@GameSpyStagingRoom@@UAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+void GameSpyStagingRoom::reset()
+{
+	GameInfo::reset();
+}

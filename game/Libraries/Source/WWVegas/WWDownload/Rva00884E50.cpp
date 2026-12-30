@@ -52,3 +52,18 @@ int Rva00884E50Class::d_00884e50(void)
 	m_flag484 = 0;
 	return 0;
 }
+
+// CDownload's table holds the body above in the slot of Abort.
+class __declspec( novtable ) CDownload
+{
+public:
+	virtual long Abort();
+};
+
+// ?Abort@CDownload@@UAEJXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+long CDownload::Abort()
+{
+	union { int ( Rva00884E50Class::*body )(); long ( CDownload::*member )(); } call;
+	call.body = &Rva00884E50Class::d_00884e50;
+	return ( this->*call.member )();
+}

@@ -7,6 +7,9 @@ extern "C" void __identifier("?handle@Rva005ECB60@@WBM@AEXXZ")() throw(...);
 // Matched base constructors at 0x005DD290 and 0x005FE6C0.
 extern "C" void __identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" )() throw( ... );
 extern "C" void __identifier( "??0WindModuleInfo@FXParticleSystem@@QAE@XZ" )() throw( ... );
+// Retail's two tables hold different deleting destructors in the first slot.
+extern "C" void __identifier( "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "??_GGen_dtor_005ecc10@@UAEPAXI@Z" )() throw( ... );
 
 class Thing;
 class ModuleData;
@@ -20,7 +23,8 @@ public:
 		call.symbol = &__identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" );
 		( this->*call.member )( thing, data );
 	}
-	virtual void primarySlot();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( primarySlot, TransitionDamageFXShapePrimary005FEA50, "??_GGen_dtor_005ecbe0@@UAEPAXI@Z" )
 
 private:
 	unsigned int m_storage[ 4 ];
@@ -80,6 +84,7 @@ class TransitionDamageFXShape005FEA50
 {
 public:
 	TransitionDamageFXShape005FEA50( Thing *, const ModuleData * );
+	BFME_TABLE_SLOT( primarySlot, TransitionDamageFXShapePrimary005FEA50, "??_GGen_dtor_005ecc10@@UAEPAXI@Z" )
 	virtual void shapeSlot() = 0;
 };
 

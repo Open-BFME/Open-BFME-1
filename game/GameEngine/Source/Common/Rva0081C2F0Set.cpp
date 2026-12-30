@@ -35,3 +35,21 @@ Rva0081C2F0 &Rva0081C2F0::set(int n)
 		m_24 = 0;
 	return *this;
 }
+
+// The matching base destructor; W3DVideoBuffer unwinds through it.
+class MatchedBodyView {};
+extern "C" void __identifier( "?m@Gen_00739c30@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) VideoBuffer
+{
+public:
+	virtual ~VideoBuffer();
+};
+
+// ??1VideoBuffer@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+VideoBuffer::~VideoBuffer()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_00739c30@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

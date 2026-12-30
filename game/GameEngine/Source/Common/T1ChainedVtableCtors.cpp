@@ -112,10 +112,12 @@ extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
 	{                                                                         \
 	}
 
-// The two-base class whose constructor is matched as T1Ctor_<rva>.
-#define T1_BASE_2_NAMED( BASE )                                               \
-	class T1P0_##BASE { public: virtual void s0(); };                         \
-	class T1P1_##BASE { public: virtual void s0(); };                         \
+// The two-base class whose constructor is matched as T1Ctor_<rva>. Retail's
+// derived table has a deleting destructor in slot 0 and leaves the second pure.
+extern "C" void __identifier( "??_GGen_dtor_005e94b0@@UAEPAXI@Z" )() throw( ... );
+#define T1_BASE_2_NAMED( BASE, SLOT0 )                                        \
+	class T1P0_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P0_##BASE, SLOT0 ) }; \
+	class T1P1_##BASE { public: virtual void s0() = 0; };                     \
 	class T1Ctor_##BASE : public T1P0_##BASE, public T1P1_##BASE              \
 	{                                                                         \
 	public:                                                                   \
@@ -127,7 +129,7 @@ extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
 		T1Base_##BASE( T1Ctor_##BASE *a ) : T1Ctor_##BASE( (void *)a ) {}     \
 	};
 
-T1_BASE_2_NAMED( 005E9430 )
+T1_BASE_2_NAMED( 005E9430, "??_GGen_dtor_005e94b0@@UAEPAXI@Z" )
 T1_BASE_2( 005E9670 )
 
 T1_BASE_3_NAMED( 005E9340, class Rva005E9340 &,
