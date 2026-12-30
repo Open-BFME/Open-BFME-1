@@ -27,7 +27,20 @@ public:
 
 // Second base: the cleanup funclet 0x00BFDF78 destroys this+8 through
 // ??1Snapshot@@UAE@XZ (ILT 0x00001C80, named by the PE export table).
-#include "System/snapshot.h"
+// Retail ??_7BfmeOwnCE@@6BSnapshot@@@ (VA 0x01089630, 4 slots):
+// 0x00112A30, 0x00112A10, 0x00112A20, 0x00113280.
+extern "C" void __identifier("?Rva00112A10Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@GameStateMap@@UAEPBDXZ")() throw(...);
+extern "C" void __identifier("?DoXfer@GameStateMap@@UAEXAAVXfer@@@Z")() throw(...);
+class Snapshot
+{
+public:
+	virtual ~Snapshot(void) {}
+	BFME_TABLE_BASE
+	virtual void snapSlot01() = 0;
+	virtual void snapSlot02() = 0;
+	virtual void snapSlot03() = 0;
+};
 
 class BfmeOwnCE : public SubsystemInterface, public Snapshot
 {
@@ -38,6 +51,9 @@ public:
 	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@GameStateMap@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@GameStateMap@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@GameStateMap@@UAEXXZ" )
+	BFME_TABLE_SLOT( snapSlot01, Snapshot, "?Rva00112A10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( snapSlot02, Snapshot, "?GetSnapshotName@GameStateMap@@UAEPBDXZ" )
+	BFME_TABLE_SLOT( snapSlot03, Snapshot, "?DoXfer@GameStateMap@@UAEXAAVXfer@@@Z" )
 };
 
 BfmeOwnCE::~BfmeOwnCE(void)

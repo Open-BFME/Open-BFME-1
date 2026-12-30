@@ -13,6 +13,14 @@
 extern "C" void __identifier("?d_003b2da0@@YAXXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_003b5150@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?method@Rva003B46A0@@QAEXPAVXfer@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoCAC@BfmeThingCAC@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?d_003b2d40@@YAXXZ")() throw(...);
+extern "C" void __identifier("?d_003b2d50@@YAXXZ")() throw(...);
+extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
 
 // The ILTs name the vector destructor instantiations already defined in
 // Q4VectorDtorPolymorphic.cpp and R5VectorDtorEHFramedPolymorphic.cpp.
@@ -28,8 +36,25 @@ namespace _STL
 // The primary base is the real SubsystemInterface, not a TU-local stand-in:
 // retail's 0x009A1A40 body is its destructor, and the header's `AsciiString
 // m_name` at +0x04 is the same four bytes the old `int m_name04` stood for.
-typedef bool Bool;
-#include "System/subsystem_interface.h"
+// Local declaration matching retail SubsystemInterface (dtor 0x009A1A40, 8 bytes)
+// and retail ??_7BfmeThingAVB@@6BS4Base009A1A40@@@ (VA 0x010ECB78, 9 slots).
+class SubsystemInterface
+{
+public:
+	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void subSlot01() = 0;
+	BFME_TABLE_SLOT( subSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
+	BFME_TABLE_SLOT( subSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
+	virtual void subSlot04() = 0;
+	virtual void subSlot05() = 0;
+	BFME_TABLE_SLOT( subSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
+	BFME_TABLE_SLOT( subSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
+	BFME_TABLE_SLOT( subSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
+
+private:
+	void *m_name;
+};
 
 struct BfmeThingAVBSecondary
 {
@@ -66,6 +91,9 @@ private:
 	char m_pad1F;
 	_STL::vector<Gen00363750> m_vec20;
 public:
+	BFME_TABLE_SLOT( subSlot01, SubsystemInterface, "?bfmeGoCAC@BfmeThingCAC@@QAEXXZ" )
+	BFME_TABLE_SLOT( subSlot04, SubsystemInterface, "?d_003b2d40@@YAXXZ" )
+	BFME_TABLE_SLOT( subSlot05, SubsystemInterface, "?d_003b2d50@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot01, BfmeThingAVBSecondary, "?d_003b2da0@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeThingAVBSecondary, "?m@Gen_003b5150@@QAEIXZ" )
 	BFME_TABLE_SLOT( tableSlot03, BfmeThingAVBSecondary, "?method@Rva003B46A0@@QAEXPAVXfer@@@Z" )
