@@ -5714,3 +5714,14 @@ including the first loop-count store at [esp+14h] instead of [esp+20h].
 A force-inlined stride template also reproduced the mismatch.
 Check the lifetime and order of the temporaries before changing the
 fixed-point arithmetic. This observation concerns these specific builds.
+
+### D3DX jpeg_idct_islow - four rows at a time
+
+The scalar row loop gave 1335 bytes for the 3302-byte body at 00AD1AA0.
+With VC7.1 /O2 /MD the original row layout needs four expansions per
+iteration, reusing the same even and odd temporaries. For this decoder
+the output is disjoint from the coefficient, multiplier and range tables.
+Adding /Oa in this isolated TU removed 580 of 584 differing bytes.
+Loading work[0] and work[4] into z3 and z2, respectively, then recovered
+the four LEA index/base encodings. The two intrinsic memcpy field reads
+in D3DXJpegInverseIntegerDct.cpp retain the no-relocation result.
