@@ -25,14 +25,21 @@ public:
 class Rva003A35A0ElementBodyView {};
 extern "C" void __identifier( "??0Rva003A1120@@QAE@ABV0@@Z" )() throw( ... );
 
-struct Rva003A35A0Element : public FlightDeckBehavior::RunwayInfo
+// The matched copy constructor of this record is filed under this name.
+struct Rva003A2360Element : public FlightDeckBehavior::RunwayInfo
 {
+	Rva003A2360Element() {}
+	Rva003A2360Element(const Rva003A2360Element &);
 	int prefix[41];
 	Rva003A39C0Words position;
 	int tail[2];
+};
+
+struct Rva003A35A0Element : public Rva003A2360Element
+{
 
 	Rva003A35A0Element();
-	Rva003A35A0Element(const Rva003A35A0Element &);
+	Rva003A35A0Element(const Rva003A35A0Element &other) : Rva003A2360Element(other) {}
 	__declspec( noinline ) Rva003A35A0Element &operator=( const Rva003A35A0Element & other )
 	{
 		// The matched body this call reaches, still filed under another name.

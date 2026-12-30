@@ -1152,3 +1152,14 @@ void W3DTerrainVisual::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 // ?loadPostProcess@W3DTerrainVisual@@MAEXXZ: retail body 0x00731010 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisual_loadPostProcess.cpp; the Zero Hour body here was a second strong definition.
 
+// TerrainVisual::reset at 0x00602C30 is matched under another name. The view class
+// keeps the member pointer a plain address. The callee takes the SubsystemInterface
+// subobject at +4, as the caller passes it, so that is the pointer handed on.
+class TerrainVisualBodyView {};
+extern "C" void __identifier( "?invoke@Rva00602C30@@QAEXXZ" )() throw( ... );
+__declspec( noinline ) void TerrainVisual::reset( void )
+{
+	union { void ( *symbol )(); void ( TerrainVisualBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?invoke@Rva00602C30@@QAEXXZ" );
+	( ( TerrainVisualBodyView * )( ( char * )this + 4 )->*call.member )();
+}

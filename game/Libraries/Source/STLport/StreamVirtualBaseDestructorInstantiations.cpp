@@ -13,6 +13,15 @@
 #include <istream>
 #include <ostream>
 
+// locale::_M_get_facet at 0x008321B0 is matched under another name.
+extern "C" void __identifier( "?bfmeLookup@Gen_008321B0@@QBEPAHPBI@Z" )() throw( ... );
+__declspec( noinline ) _STL::locale::facet *_STL::locale::_M_get_facet( const _STL::locale::id &n ) const
+{
+	union { void ( *symbol )(); facet *( locale::*member )( const id & ) const; } call;
+	call.symbol = &__identifier( "?bfmeLookup@Gen_008321B0@@QBEPAHPBI@Z" );
+	return ( this->*call.member )( n );
+}
+
 template <>
 _STL::locale
 _STL::basic_streambuf<wchar_t, _STL::char_traits<wchar_t> >::pubimbue(const _STL::locale &);

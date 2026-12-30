@@ -2,11 +2,25 @@
 // 0x00789220 -- copy the leading string-like base and initialize two
 // 100-bucket hash containers.
 
+// The matched bodies these members reach, still filed under other names.
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )() throw( ... );
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+
 class Rva00789220Base
 {
 public:
-	Rva00789220Base(void *source);
-	~Rva00789220Base();
+	__forceinline Rva00789220Base(void *source)
+	{
+		union { void ( *symbol )(); void ( Rva00789220Base::*member )( void * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" );
+		( this->*call.member )( source );
+	}
+	__declspec( noinline ) ~Rva00789220Base()
+	{
+		union { void ( *symbol )(); void ( Rva00789220Base::*member )(); } call;
+		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+		( this->*call.member )();
+	}
 	void *m_table;
 };
 

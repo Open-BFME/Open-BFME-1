@@ -115,7 +115,7 @@ class Gen_007892D0
 class Rva00789220Holder
 {
 public:
-	Rva00789220Holder(const AsciiString &source);
+	Rva00789220Holder(void *source);
 
 	void *m_name;
 	void *m_data;
@@ -127,7 +127,7 @@ extern int g_Va0130694C;
 
 void Rva007892F0LoadAnimation(const char *name, Rva00893030Ref value) throw()
 {
-	Rva00789220Holder *owner = new Rva00789220Holder(name);
+	Rva00789220Holder *owner = new Rva00789220Holder((void *)&(const AsciiString &)name);
 	Gen_007892D0 *steps = reinterpret_cast<Gen_007892D0 *>(owner);
 	steps->bfmeStep1();
 	steps->bfmeStep2();

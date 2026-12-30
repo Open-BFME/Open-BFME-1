@@ -402,6 +402,19 @@ template class vector<Rva00777E40Element, allocator<Rva00777E40Element> >;
 // retail 0x0077BFB0, a 108-byte element
 template class vector<Rva0077BFB0Element, allocator<Rva0077BFB0Element> >;
 
+// The overflow body at 0x0077C000 is matched as vector<ModelConditionInfo>'s.
+extern "C" void __identifier( "?_M_insert_overflow@?$vector@UModelConditionInfo@@V?$allocator@UModelConditionInfo@@@_STL@@@_STL@@IAEXPAUModelConditionInfo@@ABU3@ABU__false_type@2@I_N@Z" )() throw( ... );
+template <>
+__declspec( noinline ) void vector<Rva0077C670Element, allocator<Rva0077C670Element> >::_M_insert_overflow(
+	Rva0077C670Element *position, const Rva0077C670Element &value,
+	const __false_type &tag, unsigned int fillLength, bool atEnd )
+{
+	union { void ( *symbol )(); void ( vector::*member )( Rva0077C670Element *,
+		const Rva0077C670Element &, const __false_type &, unsigned int, bool ); } call;
+	call.symbol = &__identifier( "?_M_insert_overflow@?$vector@UModelConditionInfo@@V?$allocator@UModelConditionInfo@@@_STL@@@_STL@@IAEXPAUModelConditionInfo@@ABU3@ABU__false_type@2@I_N@Z" );
+	( this->*call.member )( position, value, tag, fillLength, atEnd );
+}
+
 // retail 0x0077C670, a 296-byte element
 template class vector<Rva0077C670Element, allocator<Rva0077C670Element> >;
 

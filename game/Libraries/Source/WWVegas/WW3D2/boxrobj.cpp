@@ -1620,3 +1620,12 @@ RenderObjClass * BoxPrototypeClass::Create(void)
 ** Global instance of the box loader
 */
 BoxLoaderClass _BoxLoader;
+
+// Matrix3::Set( const Matrix3D & ) at 0x008D9000; BFME's class is not called Matrix3x3.
+extern "C" void __identifier( "?Set@Matrix3@@QAEXABVMatrix3D@@@Z" )() throw( ... );
+__declspec( noinline ) void Matrix3x3::Set( const Matrix3D &m )
+{
+	union { void ( *symbol )(); void ( Matrix3x3::*member )( const Matrix3D & ); } call;
+	call.symbol = &__identifier( "?Set@Matrix3@@QAEXABVMatrix3D@@@Z" );
+	( this->*call.member )( m );
+}

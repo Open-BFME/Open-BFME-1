@@ -12,12 +12,19 @@
 
 #include <vector>
 
-struct Rva003A35A0Element
+// The matched copy constructor of this record is filed under this name.
+struct Rva003A2360Element
 {
 	int words[46];
 
+	Rva003A2360Element() {}
+	Rva003A2360Element(const Rva003A2360Element &);
+};
+
+struct Rva003A35A0Element : public Rva003A2360Element
+{
 	Rva003A35A0Element();
-	Rva003A35A0Element(const Rva003A35A0Element &);
+	Rva003A35A0Element(const Rva003A35A0Element &other) : Rva003A2360Element(other) {}
 	~Rva003A35A0Element();
 	Rva003A35A0Element &operator=(const Rva003A35A0Element &other);
 };

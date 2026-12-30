@@ -18,24 +18,24 @@ public:
     virtual ~ROUMT_VtblBaseB();
 };
 
-class ROUMT_CopyBase : public ROUMT_VtblBaseA, public ROUMT_VtblBaseB
-{
-public:
-    ROUMT_CopyBase(const ROUMT_CopyBase &);
-    virtual ~ROUMT_CopyBase();
-};
-
-class ROUMT_OffsetBase
-{
-public:
-    ROUMT_OffsetBase(const ROUMT_OffsetBase &);
-    virtual ~ROUMT_OffsetBase();
-};
-
 namespace FXParticleSystem
 {
 
-class RenderObjectUpdateModuleTemplate : public ROUMT_CopyBase, public ROUMT_OffsetBase
+template <int Category> class CategoryModuleTemplate : public ROUMT_VtblBaseA, public ROUMT_VtblBaseB
+{
+public:
+    CategoryModuleTemplate(const CategoryModuleTemplate &);
+    virtual ~CategoryModuleTemplate();
+};
+
+class RenderObjectUpdateModuleInfo
+{
+public:
+    RenderObjectUpdateModuleInfo(const RenderObjectUpdateModuleInfo &);
+    virtual ~RenderObjectUpdateModuleInfo();
+};
+
+class RenderObjectUpdateModuleTemplate : public CategoryModuleTemplate<2>, public RenderObjectUpdateModuleInfo
 {
 public:
     RenderObjectUpdateModuleTemplate(const RenderObjectUpdateModuleTemplate &);
@@ -43,7 +43,7 @@ public:
 
 // ??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z
 RenderObjectUpdateModuleTemplate::RenderObjectUpdateModuleTemplate(const RenderObjectUpdateModuleTemplate &that)
-    : ROUMT_CopyBase(that), ROUMT_OffsetBase(that)
+    : CategoryModuleTemplate<2>(that), RenderObjectUpdateModuleInfo(that)
 {
 }
 

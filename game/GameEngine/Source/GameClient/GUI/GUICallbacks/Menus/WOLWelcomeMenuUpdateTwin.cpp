@@ -70,6 +70,7 @@
 
 #include "GameNetwork/GameSpy/BuddyDefs.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
+#define GameSpyGroupRoom BfmeHeaderGameSpyGroupRoom	// BFME's own layout follows the includes
 #include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpy/PeerThread.h"
 #include "GameNetwork/GameSpy/PersistentStorageDefs.h"
@@ -85,6 +86,27 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 // Retail inlines ~UnicodeString: temporaries are released by a direct call to
 // StringBase<unsigned short>::releaseBuffer (0x008881D0), not the ??1UnicodeString stub.
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+#undef GameSpyGroupRoom
+// BFME's GameSpyGroupRoom carries one dword of tail storage beyond the
+// reference declaration.  The larger type is part of the by-value ABI for
+// GameSpyInfo::addGroupRoom.
+class GameSpyGroupRoom
+{
+	public:
+	GameSpyGroupRoom();
+	GameSpyGroupRoom( const GameSpyGroupRoom &that );
+	~GameSpyGroupRoom();
+
+	AsciiString m_name;
+	UnicodeString m_translatedName;
+	Int m_groupID;
+	Int m_numWaiting;
+	Int m_maxWaiting;
+	Int m_numGames;
+	Int m_numPlaying;
+	char m_bfmeTail[4];
+};
+
 namespace Rva0050CA80Twin {
 
 //-------------------------------------------------------------------------------------------------
@@ -115,26 +137,6 @@ class BfmeWOLPeerResponse : public PeerResponse
 	char m_bfmeTail[0x170];
 };
 
-// BFME's GameSpyGroupRoom carries one dword of tail storage beyond the
-// reference declaration.  The larger type is part of the by-value ABI for
-// GameSpyInfo::addGroupRoom.
-class BfmeWOLGameSpyGroupRoom
-{
-	public:
-	BfmeWOLGameSpyGroupRoom();
-	BfmeWOLGameSpyGroupRoom( const BfmeWOLGameSpyGroupRoom &that );
-	~BfmeWOLGameSpyGroupRoom();
-
-	AsciiString m_name;
-	UnicodeString m_translatedName;
-	Int m_groupID;
-	Int m_numWaiting;
-	Int m_maxWaiting;
-	Int m_numGames;
-	Int m_numPlaying;
-	char m_bfmeTail[4];
-};
-
 class BfmeWOLGlobalData
 {
 	char m_bfmeBody[0xb14];
@@ -157,7 +159,7 @@ public:
 	BFME_WOL_GSI_SLOT(01);
 	BFME_WOL_GSI_SLOT(02);
 	BFME_WOL_GSI_SLOT(03);
-	virtual void addGroupRoom( BfmeWOLGameSpyGroupRoom room ) = 0;
+	virtual void addGroupRoom( GameSpyGroupRoom room ) = 0;
 	BFME_WOL_GSI_SLOT(05);
 	BFME_WOL_GSI_SLOT(06);
 	BFME_WOL_GSI_SLOT(07);
@@ -825,7 +827,7 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 			{
 			case PeerResponse::PEERRESPONSE_GROUPROOM:
 				{
-					BfmeWOLGameSpyGroupRoom room;
+					GameSpyGroupRoom room;
 					room.m_groupID = resp.groupRoom.id;
 					room.m_maxWaiting = resp.groupRoom.maxWaiting;
 					((StringBase<char> *)&room.m_name)->set( resp.groupRoomName.c_str(), resp.groupRoomName.c_str() ? (Int)strlen( resp.groupRoomName.c_str() ) : 0 );

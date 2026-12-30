@@ -76,6 +76,17 @@ private:
 	}
 };
 
+// The matched body at 0x004FA770, still filed under another name.
+extern "C" void __identifier( "?bfmeAssign@Gen_004FA770@@QAEXPBF0PAX@Z" )() throw( ... );
+template <class CharT, class Traits, class Alloc>
+__declspec( noinline ) void basic_string<CharT, Traits, Alloc>::_M_range_initialize(
+	const CharT *f, const CharT *l, const forward_iterator_tag &tag)
+{
+	union { void ( *symbol )(); void ( basic_string::*member )( const CharT *, const CharT *, const forward_iterator_tag & ); } call;
+	call.symbol = &__identifier( "?bfmeAssign@Gen_004FA770@@QAEXPBF0PAX@Z" );
+	( this->*call.member )( f, l, tag );
+}
+
 // ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@ABV01@@Z
 template <class CharT, class Traits, class Alloc>
 basic_string<CharT, Traits, Alloc>::basic_string(const basic_string<CharT, Traits, Alloc> &s)

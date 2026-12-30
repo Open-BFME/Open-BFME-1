@@ -79,28 +79,6 @@ public:
 	const ThingTemplate *findTemplate(const AsciiString &name);
 };
 
-
-class Rva0041230aNameBodyView {};
-extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
-
-class Rva0041230aName
-{
-public:
-	__declspec( noinline ) ~Rva0041230aName()
-	{
-		// The matched body this call reaches, still filed under another name.
-		union { void ( *symbol )(); void ( Rva0041230aNameBodyView::*member )(); } call;
-		call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
-		( ( ( Rva0041230aNameBodyView * )( void * )this )->*call.member )();
-	}
-	void *m_data;
-};
-class Rva0041230aFileView
-{
-public:
-	Rva0041230aName bfmeReadAsciiString();
-};
-
 // Vector3 has a component-copy constructor. Passing it by value retains the
 // retail saved-ESP record; the POD Coord3D spelling loses four bytes.
 typedef Vector3 MapObjectPosition;
@@ -137,7 +115,7 @@ Rva0041230aMapObject *Rva00088B70ReadMapObject(DataChunkInput &file, DataChunkIn
 
 	Real angle = file.readReal();
 	Int flags = file.readInt();
-	Rva0041230aName name = reinterpret_cast<Rva0041230aFileView &>(file).bfmeReadAsciiString();
+	AsciiString name = file.readAsciiString();
 	Dict d(0);
 	if (info->version >= K_OBJECTS_VERSION_2)
 	{
@@ -148,7 +126,7 @@ Rva0041230aMapObject *Rva00088B70ReadMapObject(DataChunkInput &file, DataChunkIn
 		return 0;
 	}
 
-	const AsciiString &nameRef = *reinterpret_cast<const AsciiString *>(&name);
+	const AsciiString &nameRef = name;
 	const ThingTemplate *thingTemplate = NULL;
 	if (reinterpret_cast<Rva0088B70ThingRegistry *>(TheThingFactory)->acceptsThingTemplateName(nameRef))
 		thingTemplate = reinterpret_cast<Rva0088B70ThingRegistry *>(TheThingFactory)->findTemplate(nameRef);

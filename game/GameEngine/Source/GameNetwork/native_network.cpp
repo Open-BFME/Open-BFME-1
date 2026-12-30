@@ -315,10 +315,16 @@ public:
 	void *volatile m_24;
 };
 
+extern "C" void __identifier( "??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ" )() throw( ... );
 class BFMENetworkState
 {
 public:
-	BFMENetworkState();
+	__forceinline BFMENetworkState()
+	{
+		union { void ( *symbol )(); void ( BFMENetworkState::*member )(); } call;
+		call.symbol = &__identifier( "??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ" );
+		( this->*call.member )();
+	}
 	__forceinline ~BFMENetworkState()
 	{
 		char *start = m_start;

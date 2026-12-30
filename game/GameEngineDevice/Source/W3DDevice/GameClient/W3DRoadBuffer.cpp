@@ -3577,12 +3577,11 @@ void W3DRoadBuffer::drawRoads(CameraClass * camera, TextureClass *cloudTexture, 
 // BFME-2 donor2a0f7acb06 W3DRoadSegmentUpdateLighting.cpp.
 // BFME-1 24-byte vertex stride and map+2FF4 border+10 are retail facts.
 // Read border independently for each coordinate, preserving ftol query lifetime.
-class BfmeA1087 {public: int getStaticDiffuse(int,int);};
 // Retail 0x012F7FE0: use the existing data owner; retain the local pointee view.
 extern class BaseHeightMapRenderObjClass *TheTerrainRenderObject;
 static const char *rva007040D0Map()
 {
-    return *(const char **)((const char *)reinterpret_cast<BfmeA1087 *>(TheTerrainRenderObject) + 0x2ff4);
+    return *(const char **)((const char *)TheTerrainRenderObject + 0x2ff4);
 }
 void RoadSegment::updateSegLighting(void)
 {
@@ -3591,6 +3590,15 @@ void RoadSegment::updateSegLighting(void)
         float vy=m_vb[i].y;
         int x=(int)(vx/MAP_XY_FACTOR+0.5)+*(const int*)(rva007040D0Map()+0x10);
         int y=(int)(vy/MAP_XY_FACTOR+0.5)+*(const int*)(rva007040D0Map()+0x10);
-        m_vb[i].diffuse=(255<<24)|reinterpret_cast<BfmeA1087 *>(TheTerrainRenderObject)->getStaticDiffuse(x,y);
+        m_vb[i].diffuse=(255<<24)|TheTerrainRenderObject->getStaticDiffuse(x,y);
     }
+}
+
+// The matched string release at 0x00887940.
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+__declspec( noinline ) void BfmeRoadPath::releaseBuffer( void )
+{
+	union { void ( *symbol )(); void ( BfmeRoadPath::*member )(); } call;
+	call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+	( this->*call.member )();
 }
