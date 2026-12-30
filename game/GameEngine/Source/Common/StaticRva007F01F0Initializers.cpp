@@ -201,3 +201,111 @@ extern "C" Rva007F01F0 g_bfmeNameAZC(bfmeRva012C3A14Value, (int)"Ping");
 extern "C" Rva007F01F0 g_bfmeNameBZC(bfmeRva012C3A14Value, (int)"Goodbye");
 // Retail 0x00C6CFE0: MSVC emits _$E123 for this global.
 Rva007F01F0 bfmeRva0130A794Slot(bfmeRva012C3A14Value, (int)"Suicide");
+
+// The protocol tag of each FESL service, read by the initializers above, and the
+// zero-terminated message table the lookups in Rva007E9A50Lookups.cpp walk.
+struct Rva007E9A50Entry;
+int bfmeRva012C37F0Value = (int)"acct";	// retail 0x012C37F0
+extern Rva007E9A50Entry *g_Rva012C37F8[];
+Rva007E9A50Entry *g_Rva012C37F8[] =	// retail 0x012C37F8
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A508Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4F0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4D8Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A514Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A520Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4FCSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A574Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A490Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4B4Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A544Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A52CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A49CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A55CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4C0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A538Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4A8Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4CCSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A568Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A4E4Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A550Slot,
+	0
+};
+int bfmeRva012C3954Value = (int)"blob";	// retail 0x012C3954
+extern Rva007E9A50Entry *g_Rva012C3958[];
+Rva007E9A50Entry *g_Rva012C3958[] =	// retail 0x012C3958
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A5CCSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5E4Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5F0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A608Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5C0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5FCSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A620Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5D8Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A614Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A5B4Slot,
+	0
+};
+int bfmeRva012C3984Value = (int)"fdbk";	// retail 0x012C3984
+extern Rva007E9A50Entry *g_Rva012C3988[];
+Rva007E9A50Entry *g_Rva012C3988[] =	// retail 0x012C3988
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A638Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A62CSlot,
+	0
+};
+int bfmeRva012C3994Value = (int)"rank";	// retail 0x012C3994
+extern Rva007E9A50Entry *g_Rva012C3998[];
+Rva007E9A50Entry *g_Rva012C3998[] =	// retail 0x012C3998
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A6B0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A644Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A650Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A65CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A68CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A668Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6BCSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A680Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6A4Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A674Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A698Slot,
+	0
+};
+int bfmeRva012C39C8Value = (int)"recp";	// retail 0x012C39C8
+extern Rva007E9A50Entry *g_Rva012C39CC[];
+Rva007E9A50Entry *g_Rva012C39CC[] =	// retail 0x012C39CC
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A6C8Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6D4Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6E0Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6ECSlot,
+	0
+};
+int bfmeRva012C39E0Value = (int)"club";	// retail 0x012C39E0
+extern Rva007E9A50Entry *g_Rva012C39E4[];
+Rva007E9A50Entry *g_Rva012C39E4[] =	// retail 0x012C39E4
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A704Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A710Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A728Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A71CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A758Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A764Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A770Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A74CSlot,
+	(Rva007E9A50Entry *)&bfmeRva0130A740Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A734Slot,
+	(Rva007E9A50Entry *)&bfmeRva0130A6F8Slot,
+	0
+};
+int bfmeRva012C3A14Value = (int)"fsys";	// retail 0x012C3A14
+extern Rva007E9A50Entry *g_Rva012C3A1C[];
+Rva007E9A50Entry *g_Rva012C3A1C[] =	// retail 0x012C3A1C
+{
+	(Rva007E9A50Entry *)&bfmeRva0130A788Slot,
+	(Rva007E9A50Entry *)&g_bfmeNameAZC,
+	(Rva007E9A50Entry *)&g_bfmeNameBZC,
+	(Rva007E9A50Entry *)&bfmeRva0130A794Slot,
+	0
+};

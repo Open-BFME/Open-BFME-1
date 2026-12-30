@@ -305,3 +305,10 @@ void Open2Construct68AE0( Open268AE0Record *place, const Open268AE0Record &value
 {
 	new ( place ) Open268AE0Record( value );
 }
+
+extern "C" void __cdecl __identifier( "??0Rva00762170@@QAE@ABV0@@Z" )();
+// ??0Gen00762250@@QAE@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Gen00762250@@QAE@ABU0@@Z" )()
+{
+	__identifier( "??0Rva00762170@@QAE@ABV0@@Z" )();
+}

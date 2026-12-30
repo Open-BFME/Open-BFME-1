@@ -673,3 +673,16 @@ SList<T>::Node::~Node()
 	( (Gen00887940 *)( (char *)this + 8 ) )->handle();
 }
 template class SList<TagBlockIndex>;
+
+extern "C" void __cdecl __identifier( "?invoke@Rva00425060@@QAEXXZ" )();
+// ??1EvaMessageInfo@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1EvaMessageInfo@@QAE@XZ" )()
+{
+	__identifier( "?invoke@Rva00425060@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?invoke@Rva0013B8E0@@QAEXXZ" )();
+// ??1Open2Elem771DF0@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Open2Elem771DF0@@QAE@XZ" )()
+{
+	__identifier( "?invoke@Rva0013B8E0@@QAEXXZ" )();
+}

@@ -92,3 +92,10 @@ extern "C" Rva00366060 *__cdecl Rva003662C0CopyRange(
 }
 
 // @_Rva003662C0CopyRange 0x003662C0
+
+extern "C" void __cdecl __identifier( "??4Rva00366060@@QAEAAV0@ABV0@@Z" )();
+// ??4LivingWorldPlayerArmy@@QAEAAV0@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??4LivingWorldPlayerArmy@@QAEAAV0@ABV0@@Z" )()
+{
+	__identifier( "??4Rva00366060@@QAEAAV0@ABV0@@Z" )();
+}

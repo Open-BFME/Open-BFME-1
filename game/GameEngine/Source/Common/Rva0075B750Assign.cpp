@@ -54,3 +54,10 @@ Rva0075B750 &Rva0075B750::operator=(const Rva0075B750 &other)
 	m_34 = other.m_34;
 	return *this;
 }
+
+extern "C" void __cdecl __identifier( "??4Rva0075B750@@QAEAAV0@ABV0@@Z" )();
+// ??4Gen00762250@@QAEAAU0@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??4Gen00762250@@QAEAAU0@ABU0@@Z" )()
+{
+	__identifier( "??4Rva0075B750@@QAEAAV0@ABV0@@Z" )();
+}

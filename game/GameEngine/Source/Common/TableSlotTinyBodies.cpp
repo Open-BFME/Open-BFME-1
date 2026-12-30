@@ -89,3 +89,22 @@ extern "C" void __cdecl __identifier( "??1CountUpBuffer@@QAE@XZ" )()
 {
 	__identifier( "?releaseBuffer@?$StringBase@G@@AAEXXZ" )();
 }
+
+extern "C" void __cdecl __identifier( "??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z" )();
+// ??4Rva00426C00Tree@@QAEAAV0@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??4Rva00426C00Tree@@QAEAAV0@ABV0@@Z" )()
+{
+	__identifier( "??4?$_Rb_tree@HU?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@U?$_Select1st@U?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUGen_t_00424ac0_p12cd@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z" )();
+}
+extern "C" void __cdecl __identifier( "??1?$pair@$$CBUGen_t_00134590_k4@@UGen_t_00134590_p12cd@@@_STL@@QAE@XZ" )();
+// ??1Open2Elem138090@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Open2Elem138090@@QAE@XZ" )()
+{
+	__identifier( "??1?$pair@$$CBUGen_t_00134590_k4@@UGen_t_00134590_p12cd@@@_STL@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
+// ??0Rva003631D0String@@QAE@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Rva003631D0String@@QAE@ABV0@@Z" )()
+{
+	__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
+}

@@ -317,3 +317,10 @@ extern "C" void __cdecl __identifier( "??0BfmeErasedValue_00627200@@QAE@ABV0@@Z"
 {
 	__identifier( "??0Open2Rec6270C0@@QAE@ABV0@@Z" )();
 }
+
+extern "C" void __cdecl __identifier( "??0Open2Rec134500@@QAE@ABV0@@Z" )();
+// ??0Open2Elem138090@@QAE@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Open2Elem138090@@QAE@ABV0@@Z" )()
+{
+	__identifier( "??0Open2Rec134500@@QAE@ABV0@@Z" )();
+}

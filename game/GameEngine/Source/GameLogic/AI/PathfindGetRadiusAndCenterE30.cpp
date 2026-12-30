@@ -24,7 +24,7 @@ __forceinline long fast_float2long_round( float value )
 
 #define REAL_TO_INT_FLOOR(x) (fast_float2long_round((Real)floor((double)(x))))
 
-extern const float g_bfmeDirectionWeight1285;
+extern "C" const float __identifier("?g_bfmeDirectionWeight1285@@3MB");
 // ?g_Rva010977E0@@3MB: retail readonly VA 0x010977E0 is 20.0f.
 // Retail readonly VA 0x01075350 is 0.0f (existing matched data row).
 extern "C" float __identifier("?g_Rva01095F98@@3MA");
@@ -136,7 +136,7 @@ inline __declspec(noinline) void Pathfinder::getRadiusAndCenter( const Object *o
 	}
 
 	diameter = object->m_boundingCircleRadius * 2.0f;
-	if (diameter > g_bfmeDirectionWeight1285 && diameter < 20.0f) {
+	if (diameter > __identifier("?g_bfmeDirectionWeight1285@@3MB") && diameter < 20.0f) {
 		diameter = 20.0f;
 	}
 

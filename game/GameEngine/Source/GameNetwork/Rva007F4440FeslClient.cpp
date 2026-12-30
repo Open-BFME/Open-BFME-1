@@ -94,10 +94,11 @@ public:
 
 char *g_Rva012C3A18 = "1.4";	// retail 0x012C3A18
 
-// The second send() argument, the FESL message-type global at 0x00BF4520. No
-// name is recorded for it yet, so the address-derived g_Va00BF4520 stands in;
-// declaring it keeps the argument relocatable in a linked build.
-extern char g_Va00BF4520[];
+// The second send() argument is the reply callback at 0x007F4520, matched in
+// Rva007F4520FeslMessageCallbacks.cpp.
+class Rva007E8810Message;
+class Rva007F45E0Aries;
+void Rva007F4520Callback( Rva007E8810Message *message, Rva007F45E0Aries *owner );
 
 void Rva007F4440Runner::run( int mode, int, int )
 {
@@ -118,6 +119,6 @@ void Rva007F4440Runner::run( int mode, int, int )
 		g_Rva012C3A18,
 		( (Gen_007ea670 *)owner )->bfmePlatform(),
 		clientType );
-	primary->getService()->send( &message, (void *)g_Va00BF4520, primary, 10000 );
+	primary->getService()->send( &message, (void *)&Rva007F4520Callback, primary, 10000 );
 	reinterpret_cast< Gen_007e86c0 * >( &message )->m();
 }

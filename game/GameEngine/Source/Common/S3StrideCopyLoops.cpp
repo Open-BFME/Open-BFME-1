@@ -262,3 +262,10 @@ BfmeCopyElementF *bfmeCopy_0075EAA0(BfmeCopyElementF *first, BfmeCopyElementF *l
 
 	return dest;
 }
+
+extern "C" void __cdecl __identifier( "?bfmeAssign@BfmeCopyElementA@@QAEPAU1@PAU1@@Z" )();
+// ??4S4Poly00136170@@QAEAAU0@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??4S4Poly00136170@@QAEAAU0@ABU0@@Z" )()
+{
+	__identifier( "?bfmeAssign@BfmeCopyElementA@@QAEPAU1@PAU1@@Z" )();
+}

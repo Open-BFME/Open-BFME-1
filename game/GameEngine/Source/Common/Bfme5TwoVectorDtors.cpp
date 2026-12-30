@@ -132,3 +132,10 @@ Gen_0039C060::~Gen_0039C060(void)
 #pragma comment(linker, "/alternatename:??1BfmeBaseZ@@QAE@XZ=??1?$vector@UGen000E5300@@V?$allocator@UGen000E5300@@@_STL@@@_STL@@QAE@XZ")
 #pragma comment(linker, "/alternatename:??1BfmeTailQ@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:??1BfmeTailP@@QAE@XZ=?releaseBuffer@?$StringBase@G@@AAEXXZ")
+
+extern "C" void __cdecl __identifier( "??1Gen_000E54B0@@QAE@XZ" )();
+// ??1Rva001439F0Element@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva001439F0Element@@QAE@XZ" )()
+{
+	__identifier( "??1Gen_000E54B0@@QAE@XZ" )();
+}

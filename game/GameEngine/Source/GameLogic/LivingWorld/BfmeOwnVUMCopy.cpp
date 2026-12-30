@@ -82,3 +82,10 @@ BfmeOwnVUM::BfmeOwnVUM( const BfmeOwnVUM &other )
 {
 	( (LivingWorldArmy *)this )->copyFrom( (const LivingWorldArmy &)other );
 }
+
+extern "C" void __cdecl __identifier( "??0BfmeOwnVUM@@QAE@ABV0@@Z" )();
+// ??0Rva00365070Element@@QAE@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Rva00365070Element@@QAE@ABU0@@Z" )()
+{
+	__identifier( "??0BfmeOwnVUM@@QAE@ABV0@@Z" )();
+}

@@ -95,3 +95,10 @@ void LivingWorldArmy::copyFrom( const LivingWorldArmy &other )
 	m_94 = other.m_94;
 	m_4c.set( other.m_4c );
 }
+
+extern "C" void __cdecl __identifier( "?copyFrom@LivingWorldArmy@@QAEXABV1@@Z" )();
+// ??4Rva00365070Element@@QAEAAU0@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??4Rva00365070Element@@QAEAAU0@ABU0@@Z" )()
+{
+	__identifier( "?copyFrom@LivingWorldArmy@@QAEXABV1@@Z" )();
+}

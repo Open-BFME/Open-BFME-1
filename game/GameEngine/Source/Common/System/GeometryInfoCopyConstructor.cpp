@@ -112,3 +112,10 @@ GeometryInfo copyGeometryInfo(const GeometryInfo &other)
 {
 	return other;
 }
+
+extern "C" void __cdecl __identifier( "??0GeometryInfo@@QAE@ABV0@@Z" )();
+// ??0S4Poly00136170@@QAE@ABU0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0S4Poly00136170@@QAE@ABU0@@Z" )()
+{
+	__identifier( "??0GeometryInfo@@QAE@ABV0@@Z" )();
+}
