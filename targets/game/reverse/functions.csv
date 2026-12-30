@@ -2699,7 +2699,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CD3DXBitField256@@QAE@XZ,,0x00A04CEC,16,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0CD3DXCrackDecl1@@QAE@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A11902,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
 ??0CD3DXCrackDecl1@@QAE@XZ,,0x00A05D46,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-??0CD3DXCrackDecl@@QAE@XZ,,0x00A572CE,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crackdecl.obj
 ??0CD3DXSkinInfo@@QAE@XZ,,0x00A116D3,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0CDDrive@@QAE@XZ,,0x00101E20,113,game/GameEngine/Source/Common/System/CDManager.cpp,matched,incremental thunk @0x2E997 to CDDrive constructor body @0x101E20; exact clean C++
 ??0CDManager@@QAE@XZ,,0x00101D50,74,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
@@ -15517,7 +15516,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetDisconnectFrameCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676CC0,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
 ?GetDisconnectPlayerCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676C40,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
 ?GetElement@CFragmentRegisterAllocator@D3DXShader@@QAEPAVCRegisterEntryNode@2@PBD@Z,,0x00A41B3F,50,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
-?GetElementPointer@CD3DXCrackDecl@@QAEPAEPBU_D3DVERTEXELEMENT9@@I@Z,,0x00A57322,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\btri.obj
 ?GetElements@CFragmentRegisterAllocator@D3DXShader@@QAEXPAPAVCRegisterEntryNode@2@@Z,,0x00A41B71,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z,,0x0005F680,409,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,model=claude-sonnet-5-5;host=GreatFaram
 ?GetErrorBuffer@CTErrors@D3DXShader@@QAEJPAPAUID3DXBuffer@@@Z,,0x00A405E7,105,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
@@ -15660,7 +15658,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetValue@?$DefaultModuleName@$0A@@FXParticleSystem@@CAPBDXZ,0x0002460E,0x005DFEE0,193,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_module_names.cpp,matched,DefaultModuleName<0> = Default+GetName(0); exact key-side twin
 ?GetValue@Rva003AC410Owner@@QBEHXZ,,0x003AC410,4,game/GameEngine/Source/Common/Rva003AC410GetValue.cpp,matched,address-derived this-relative getter; carved evidence proves this+0x4 load and ret boundary
 ?GetValue@Rva00472B60Owner@@QBEHXZ,,0x00472B60,4,game/GameEngine/Source/Common/Rva00472B60GetValue.cpp,matched,address-derived this-relative getter; carved evidence proves this+0x4 load and ret boundary
-?GetVertex@CD3DXCrackDecl@@QAEPAEII@Z,,0x00A05B00,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetVertex@W3DShadowGeometryMesh@@IBEABVVector3@@H@Z,,0x007B8140,16,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
 ?GetVertices@RoadSegment@@QAEHPAUVertexFormatXYZDUV1@@H@Z,,0x00704020,58,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?GetWidth@Image@Gdiplus@@QAEIXZ,,0x0005BC50,40,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,gdiplusheaders.h inline member emitted by the ATL CImage TU; calls GdipGetImageWidth import stub;model=claude-opus-5-5;host=GreatFaram
@@ -24126,7 +24123,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetCompBit@@YAXPAEKD@Z,,0x008753A0,50,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1.c static compiled byte-exact at this gap inside the nbench block; no rel32 caller in the image
 ?SetCursorProperties@CLoggableDevice@D3DXEffects@@UAGJIIPAUIDirect3DSurface9@@@Z,,0x00AB767C,8,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ceffect.obj
 ?SetDeclaration@CD3DXCrackDecl1@@QAEJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A0B739,252,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
-?SetDeclaration@CD3DXCrackDecl@@QAEJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A572DF,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crackdecl.obj
 ?SetDeclaration@CD3DXSkinInfo@@UAGJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A0B5D0,77,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetDefaults@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@@Z,,0x00A5696D,311,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetDifficultyRadioButton@@YAXXZ,,0x004C6E70,189,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp,matched,
@@ -173656,3 +173652,7 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?png_set_gAMA@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@N@Z,,0x00A63926,29,game/Libraries/Source/D3DX9/D3DXJpegPngLeaves2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_set_sRGB@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@H@Z,,0x00A63A0A,29,game/Libraries/Source/D3DX9/D3DXJpegPngLeaves2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_read_update_info@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z,,0x00A63DD8,31,game/Libraries/Source/D3DX9/D3DXJpegPngLeaves2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CD3DXCrackDecl@@QAE@XZ,,0x00A572CE,17,game/Libraries/Source/D3DX9/CD3DXCrackDecl2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetVertex@CD3DXCrackDecl@@QAEPAEII@Z,,0x00A05B00,20,game/Libraries/Source/D3DX9/CD3DXCrackDecl2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SetDeclaration@CD3DXCrackDecl@@QAEJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A572DF,24,game/Libraries/Source/D3DX9/CD3DXCrackDecl2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetElementPointer@CD3DXCrackDecl@@QAEPAEPBU_D3DVERTEXELEMENT9@@I@Z,,0x00A57322,31,game/Libraries/Source/D3DX9/CD3DXCrackDecl2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
