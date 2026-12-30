@@ -5734,3 +5734,11 @@ matched 161 of 162 bytes. The forward JAE at +27h jumped to +4Ah.
 Moving the equality check just after the branch reproduces +48h
 and matches the full member. This also handles a count above the
 eight-row limit in the same way as the original code.
+
+### D3DX JPEG counters across callbacks at 00AC4A00
+
+VC 7.1 /O2 /MD /Ow in D3DXJpegPostController.cpp retains reads
+of the output row counter around the two callbacks. The /Oa
+setting used by the main compression controller does not reproduce
+this 122-byte function. Compare the counter loads after upsampling
+and quantization before changing the row arithmetic.
