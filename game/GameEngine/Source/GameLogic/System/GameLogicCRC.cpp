@@ -8,6 +8,7 @@
 // CRC transfer class spelling is reconstructed: constructor 0x0006B190 calls
 // base 0x009D8630, installs vtable 0x01075B08, and owns flag +0x40/CRC +0x44.
 // Base spelling follows the existing recovered block writer at 0x009D88F0.
+#include "../../../Include/Common/bfme_table_slot.h"
 class Snapshot { public: virtual ~Snapshot(); };
 class BfmeByteStream;
 extern "C" void __identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ")() throw(...);
@@ -56,273 +57,78 @@ class Gen_009D83D0 {
 public:
 	Gen_009D83D0();
 	virtual ~Gen_009D83D0();
-	virtual void slot1()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?IsLoading@Xfer@@UBE_NXZ");
-		(this->*call.member)();
-	}
-	virtual void slot2()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?get@Rva0006B390True@@QBE_NXZ");
-		(this->*call.member)();
-	}
-	virtual void slot3()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?IsCRC@Xfer@@UBE_NXZ");
-		(this->*call.member)();
-	}
-	virtual void slot4()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?IsLightCRC@Xfer@@UBE_NXZ");
-		(this->*call.member)();
-	}
-	virtual int beginBlock(const char *name);
-	virtual void slot6()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?endBlock@XferSave@@UAEXXZ");
-		(this->*call.member)();
-	}
-	virtual void slot7()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?method@Rva009D6E00@@UAEXI@Z");
-		(this->*call.member)();
-	}
-	virtual void slot8()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z");
-		(this->*call.member)();
-	}
-	virtual void slot9()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z");
-		(this->*call.member)();
-	}
-	virtual void slot10()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVVersion@0@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot11()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z");
-		(this->*call.member)();
-	}
-	virtual void xferSnapshot(Snapshot *snapshot)
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(Snapshot *); } call;
-		call.symbol = &__identifier("?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z");
-		(this->*call.member)(snapshot);
-	}
-	virtual void slot13()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot14()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot15()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURGBColor@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot16()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURealRange@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot17()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot18()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURegion2D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot19()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUICoord2D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot20()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVCoord2D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot21()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot22()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAURegion3D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot23()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUICoord3D@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot24()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot25()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot26()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAVAsciiString@@@Z");
-		(this->*call.member)();
-	}
-	virtual void slot27()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAM@Z");
-		(this->*call.member)();
-	}
-	virtual void slot28()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AA_J@Z");
-		(this->*call.member)();
-	}
-	virtual void xferUnsignedInt(unsigned int *value)
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(unsigned int *); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAI@Z");
-		(this->*call.member)(value);
-	}
-	virtual void slot30()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAH@Z");
-		(this->*call.member)();
-	}
-	virtual void slot31()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAG@Z");
-		(this->*call.member)();
-	}
-	virtual void slot32()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAF@Z");
-		(this->*call.member)();
-	}
-	virtual void slot33()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAE@Z");
-		(this->*call.member)();
-	}
-	virtual void slot34()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AAD@Z");
-		(this->*call.member)();
-	}
-	virtual void slot35()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("??8Xfer@@UAEAAV0@AA_N@Z");
-		(this->*call.member)();
-	}
-	virtual void slot36()
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-		call.symbol = &__identifier("?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z");
-		(this->*call.member)();
-	}
-	virtual void xferEnum(void *context, const void *bytes, unsigned int count)
-	{
-		union { void (*symbol)(); void (Gen_009D83D0::*member)(void *, const void *, unsigned int); } call;
-		call.symbol = &__identifier("?XferEnum@XferSave@@UAEXPAXPBXI@Z");
-		(this->*call.member)(context, bytes, count);
-	}
 	__forceinline bool open(BfmeByteStream*a1)
 	{
 		union { void (*symbol)(); bool (Gen_009D83D0::*member)(BfmeByteStream*); } call;
 		call.symbol = &__identifier("?bfmeActivate@Gen009D6300@@QAE_NPAX@Z");
 		return (this->*call.member)(a1);
 	}
- __forceinline void close()
- {
-     union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
-     call.symbol = &__identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ");
-     (this->*call.member)();
- }
+	__forceinline void close()
+	{
+		union { void (*symbol)(); void (Gen_009D83D0::*member)(); } call;
+		call.symbol = &__identifier("?bfmeClose@Gen009D6DD0@@QAEXXZ");
+		(this->*call.member)();
+	}
 private: char data[0x3c];
+public:
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, Gen_009D83D0, "?IsLoading@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Gen_009D83D0, "?get@Rva0006B390True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Gen_009D83D0, "?IsCRC@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Gen_009D83D0, "?IsLightCRC@Xfer@@UBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Gen_009D83D0, "?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z" )
+	BFME_TABLE_SLOT( tableSlot06, Gen_009D83D0, "?endBlock@XferSave@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot07, Gen_009D83D0, "?method@Rva009D6E00@@UAEXI@Z" )
+	BFME_TABLE_SLOT( tableSlot08, Gen_009D83D0, "?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Gen_009D83D0, "?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot10, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAVVersion@0@@Z" )
+	BFME_TABLE_SLOT( tableSlot11, Gen_009D83D0, "?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z" )
+	BFME_TABLE_SLOT( tableSlot12, Gen_009D83D0, "?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z" )
+	BFME_TABLE_SLOT( tableSlot14, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z" )
+	BFME_TABLE_SLOT( tableSlot15, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURGBColor@@@Z" )
+	BFME_TABLE_SLOT( tableSlot16, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURealRange@@@Z" )
+	BFME_TABLE_SLOT( tableSlot17, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot18, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURegion2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot19, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAUICoord2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot20, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAVCoord2D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot21, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot22, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAURegion3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot23, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAUICoord3D@@@Z" )
+	BFME_TABLE_SLOT( tableSlot24, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z" )
+	BFME_TABLE_SLOT( tableSlot25, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot26, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAVAsciiString@@@Z" )
+	BFME_TABLE_SLOT( tableSlot27, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAM@Z" )
+	BFME_TABLE_SLOT( tableSlot28, Gen_009D83D0, "??8Xfer@@UAEAAV0@AA_J@Z" )
+	BFME_TABLE_SLOT( tableSlot29, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAI@Z" )
+	BFME_TABLE_SLOT( tableSlot30, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAH@Z" )
+	BFME_TABLE_SLOT( tableSlot31, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAG@Z" )
+	BFME_TABLE_SLOT( tableSlot32, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAF@Z" )
+	BFME_TABLE_SLOT( tableSlot33, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAE@Z" )
+	BFME_TABLE_SLOT( tableSlot34, Gen_009D83D0, "??8Xfer@@UAEAAV0@AAD@Z" )
+	BFME_TABLE_SLOT( tableSlot35, Gen_009D83D0, "??8Xfer@@UAEAAV0@AA_N@Z" )
+	BFME_TABLE_SLOT( tableSlot36, Gen_009D83D0, "?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot37, Gen_009D83D0, "?XferEnum@XferSave@@UAEXPAXPBXI@Z" )
+};
+struct Gen009D83D0CallView {
+	virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0;
+	virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0;
+	virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
+	virtual void xferSnapshot(Snapshot *snapshot) = 0;
+	virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0; virtual void v16() = 0;
+	virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0; virtual void v20() = 0;
+	virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0; virtual void v24() = 0;
+	virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0; virtual void v28() = 0;
+	virtual void xferUnsignedInt(unsigned int *value) = 0;
 };
 class BFMECRCWriter: public Gen_009D83D0 {
 public:
 	BFMECRCWriter(bool full): full(full), crc(0) {}
-	// These slots differ from the base writer in retail vtable 0x01075B08.
-	virtual void slot3()
-	{
-		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
-		call.symbol = &__identifier("?m@Gen_0006b3a0@@QAE_NXZ");
-		(this->*call.member)();
-	}
-	virtual void slot4()
-	{
-		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
-		call.symbol = &__identifier("?getShouldFade@AudioEventRTS@@QBE_NXZ");
-		(this->*call.member)();
-	}
-	virtual int beginBlock(const char *name)
-	{
-		union { void (*symbol)(); int (BFMECRCWriter::*member)(const char *); } call;
-		call.symbol = &__identifier("?beginBlock@Rva009D8630BlockWriter@@UAEHPBD@Z");
-		return (this->*call.member)(name);
-	}
-	virtual void slot11()
-	{
-		union { void (*symbol)(); void (BFMECRCWriter::*member)(); } call;
-		call.symbol = &__identifier("?rva009D7DE0@XferSave@@UAEAAV1@AAUXferReservedTag@@@Z");
-		(this->*call.member)();
-	}
-	// Final slot +0x94 is the recovered rotate/add accumulator at 0x009D6330.
-	virtual void xferEnum(void *context, const void *bytes, unsigned int count)
-	{
-		union { void (*symbol)(); void (BFMECRCWriter::*member)(void *, const void *, unsigned int); } call;
-		call.symbol = &__identifier("?XferImpl@XferMD5CRC@@QAEXPAXPBXI@Z");
-		(this->*call.member)(context, bytes, count);
-	}
 	bool full; unsigned int crc;
+	// These slots differ from the base writer in retail vtable 0x01075B08.
+	BFME_TABLE_SLOT( tableSlot03, Gen_009D83D0, "?m@Gen_0006b3a0@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Gen_009D83D0, "?getShouldFade@AudioEventRTS@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot37, Gen_009D83D0, "?XferImpl@XferMD5CRC@@QAEXPAXPBXI@Z" )
 };
 // The exact parameter-check transfer is currently ledgered with this older
 // address-derived class spelling in BfmeConv1705.cpp. Keep its proven callee.
@@ -360,7 +166,7 @@ void setFPMode(); unsigned int GetGameLogicRandomSeedCRC();
 unsigned int GameLogic::getCRC(BfmeByteStream* stream) {
 	setFPMode();
 	BFMECRCWriter writer(g_liteCRC);
-	Gen_009D83D0 *xfer = &writer;
+	Gen009D83D0CallView *xfer = reinterpret_cast<Gen009D83D0CallView *>(&writer);
 	if (stream)
 		writer.open(stream);
 	if (TheCRCParameterCheck)
