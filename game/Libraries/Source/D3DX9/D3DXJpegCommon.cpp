@@ -69,4 +69,12 @@ void __stdcall jpeg_destroy(jpeg_common_struct* cinfo)
     cinfo->global_state = 0;
 }
 
+JQUANT_TBL* __stdcall jpeg_alloc_quant_table(jpeg_common_struct* cinfo)
+{
+    JQUANT_TBL* table = static_cast<JQUANT_TBL*>(
+        cinfo->mem->alloc_small(cinfo, JPOOL_PERMANENT, sizeof(JQUANT_TBL)));
+    table->sent_table = 0;
+    return table;
+}
+
 } // namespace D3DX
