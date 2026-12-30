@@ -77,6 +77,7 @@ extern "C" void __identifier("??_GRva005E4E40@@UAEPAXI@Z")() throw(...);
 BFME_DELETING_BODY( Rva005EB800Deleting, "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )
 extern "C" void __identifier("?destroy@?$Rva005EB800Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec550@@UAEPAXI@Z")() throw(...);
 
 #define T4Derived_005EEA10_SLOTS \
 	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GRva005E2E30@@UAEPAXI@Z" ) \
@@ -119,6 +120,13 @@ extern "C" void __identifier("??_GGen_dtor_005eceb0@@UAEPAXI@Z")() throw(...);
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void m3() = 0;
+
+#define T4Derived_005EFD10_SLOTS \
+	BFME_TABLE_SLOT( m0, BfmeHolderCU, "??_GGen_dtor_005ec550@@UAEPAXI@Z" ) \
+	virtual void m1() = 0; \
+	virtual void m2() = 0; \
+	virtual void m3() = 0; \
+	virtual void m4() = 0;
 
 class BfmeListCU;
 
@@ -272,28 +280,8 @@ T4Derived_005EFCC0::T4Derived_005EFCC0( void *a, void *b )
 	*(volatile void **)((char *)this + 0x14) = (void *)__identifier("??_7T4Derived_005EFCC0@@6BT4A2_0111081C@@@");
 	*(volatile void **)((char *)this + 0x18) = (void *)__identifier("??_7T4Derived_005EFCC0@@6BT4A2_01073760@@@");
 }
-// 0x011130AC is the vftable the dir32 record owns as
-// ??_7T4Derived_005EFD10@@6BT1A1_005DD290@@@; this class's own
-// primary vftable was the unrecorded name the dir32 gate debt at 0x011130AC
-// retires.  novtable suppresses it; the 60-byte body is unchanged, the
-// explicit store of the recorded vtable being the primary vptr stamp.
-// retired debt: ??_7T4Derived_005EFD10@@6BBfmeHolderCU@@@ replaced with ??_7T4Derived_005EFD10@@6BT1A1_005DD290@@@
-extern "C" void *__identifier("??_7T4Derived_005EFD10@@6BT1A1_005DD290@@@")[];
-
-class __declspec(novtable) T4Derived_005EFD10
-	: public BfmeHolderCU, public T4A2_0111081C, public T4A2_01073760
-{
-public:
-	T4Derived_005EFD10( void *a, void *b );
-};
-
-T4Derived_005EFD10::T4Derived_005EFD10( void *a, void *b )
-	: BfmeHolderCU( reinterpret_cast<BfmeListCU **>( a ), b )
-{
-	*(volatile void **)this = (void *)__identifier("??_7T4Derived_005EFD10@@6BT1A1_005DD290@@@");
-	*(volatile void **)((char *)this + 0x14) = (void *)__identifier("??_7T4Derived_005EFD10@@6BT4A2_0111081C@@@");
-	*(volatile void **)((char *)this + 0x18) = (void *)__identifier("??_7T4Derived_005EFD10@@6BT4A2_01073760@@@");
-}
+// retail 0x011130AC (5 slots: slot 0 -> 0x005EC550 ??_GGen_dtor_005ec550@@UAEPAXI@Z, slots 1..4 -> __purecall)
+T4_FORWARDING_CTOR_3( 005EFD10, 0111081C, 01073760 )
 T4_FORWARDING_CTOR_3( 005FC870, 01110830, 0107375C )
 // 0x01113144 is the vftable the dir32 record owns as
 // ??_7Rva005EC730@@6BV3NodeHead@@@ (+1 more); this class's own
