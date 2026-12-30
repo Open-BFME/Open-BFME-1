@@ -8,3 +8,8 @@ extern "C" void* __stdcall d3dx_zcalloc(void* /*opaque*/, unsigned int items, un
 {
     return HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, items * size);
 }
+
+extern "C" void __stdcall d3dx_zcfree(void* /*opaque*/, void* block)
+{
+    HeapFree(GetProcessHeap(), 0, block);
+}
