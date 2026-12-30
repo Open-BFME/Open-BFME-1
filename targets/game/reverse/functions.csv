@@ -2826,16 +2826,16 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0ControlBarSchemeAnimation@@QAE@XZ,,0x004ACD80,86,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp,matched,
 ??0ControlBarSchemeImage@@QAE@XZ,,0x004ACD00,80,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp,matched,
 ??0ControlBarSchemeManager@@QAE@XZ,,0x004ADC80,131,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp,matched,
-??0Coord2D@@QAE@ABUCoord2DBase@@@Z,0x00007824,0x007E59E0,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord2DBase
-??0Coord2D@@QAE@ABUCoord3DBase@@@Z,0x0001D034,0x003BB840,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord3DBase
-??0Coord2D@@QAE@ABV0@@Z,0x00011455,0x0005BD70,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord2D
-??0Coord2D@@QAE@HH@Z,0x0003D8B6,0x0018F180,18,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,converts ints to floats
-??0Coord2D@@QAE@MM@Z,0x0003D988,0x0016A160,18,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y from floats
+??0Coord2D@@QAE@ABUCoord2DBase@@@Z,0x00007824,0x007E59E0,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord2DBase
+??0Coord2D@@QAE@ABUCoord3DBase@@@Z,0x0001D034,0x003BB840,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord3DBase
+??0Coord2D@@QAE@ABV0@@Z,0x00011455,0x0005BD70,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord2D
+??0Coord2D@@QAE@HH@Z,0x0003D8B6,0x0018F180,18,game/Libraries/Source/math/MathCoord2D.cpp,matched,converts ints to floats
+??0Coord2D@@QAE@MM@Z,0x0003D988,0x0016A160,18,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets x/y from floats
 ??0Coord2D@@QAE@XZ,0x00021710,0x00083350,3,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,empty constructor returns self; existing inline provider in bridge death caller; removes coord2d.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
-??0Coord3D@@QAE@ABUCoord3DBase@@@Z,0x00049837,0x0008A410,25,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y/z from Coord3DBase
+??0Coord3D@@QAE@ABUCoord3DBase@@@Z,0x00049837,0x0008A410,25,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y/z from Coord3DBase
 ??0Coord3D@@QAE@ABV0@@Z,0x00036B6A,0x0005BC20,25,game/GameEngine/Source/Common/RTS/ActionManagerCanDoSpecialPower.cpp,matched,copies x/y/z from Coord3D; export218 names 5BC20; existing inline canDoSpecialPower provider; removes coord3d.cpp strong duplicate;model=claude-opus-5-5
-??0Coord3D@@QAE@ABVCoord2D@@@Z,0x00049567,0x000B2180,26,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y and clears z
-??0Coord3D@@QAE@HHH@Z,0x0003AE04,0x00064310,25,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,converts ints to floats
+??0Coord3D@@QAE@ABVCoord2D@@@Z,0x00049567,0x000B2180,26,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y and clears z
+??0Coord3D@@QAE@HHH@Z,0x0003AE04,0x00064310,25,game/Libraries/Source/math/MathCoord3D.cpp,matched,converts ints to floats
 ??0Coord3D@@QAE@MMM@Z,0x000156C7,0x000642F0,25,game/GameEngine/Source/GameClient/System/ParticleSystemComputeParticleVelocity.cpp,matched,sets x/y/z from floats; raw export221 ILT156C7 routes to642F0; unchanged natural inline provider exact25B zero relocations; three unsupported identities retired per identity_evidence/000642f0-coord3d-constructor.md;model=gpt-6-astra;host=GreatFaram
 ??0Coord3D@@QAE@XZ,0x00016C93,0x00083330,3,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,empty constructor returns self; existing inline bridge-death provider; removes coord3d.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ??0CostModifierUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002D4570,71,game/GameEngine/Source/GameLogic/Object/Upgrade/CostModifierUpgrade.cpp,matched,Luna Open-BFME5.0 clean C++ UpgradeModule constructor
@@ -3428,10 +3428,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0HotKey@@QAE@XZ,,0x005B2770,75,game/GameEngine/Source/GameClient/MessageStream/HotKeyMapOperator.cpp,matched,base-Generals reference body; exact placement over a byte dump
 ??0HotKeyManager@@QAE@XZ,,0x005B39E0,146,game/GameEngine/Source/GameClient/MessageStream/HotKeyManagerCtorThunk.cpp,matched,clean C++ with two STLport maps and an empty body
 ??0HuffStat@@QAE@XZ,,0x00825D40,35,game/Libraries/Source/Compression/LZHCompress/CompLibSource/Huff.cpp,matched,vendored=lzhl-1.0
-??0ICoord2D@@QAE@ABUICoord2DBase@@@Z,0x00001EB0,0x0008AA60,19,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,copies x/y from ICoord2DBase
-??0ICoord2D@@QAE@HH@Z,0x000160D6,0x00106690,18,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,sets x/y from ints
-??0ICoord3D@@QAE@HHH@Z,0x0001E85D,0x0015B8E0,25,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,sets x/y/z from ints
-??0ICoord3D@@QAE@XZ,0x0000DEAE,0x00148770,3,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,empty constructor returns self
+??0ICoord2D@@QAE@ABUICoord2DBase@@@Z,0x00001EB0,0x0008AA60,19,game/Libraries/Source/math/icoord.cpp,matched,copies x/y from ICoord2DBase
+??0ICoord2D@@QAE@HH@Z,0x000160D6,0x00106690,18,game/Libraries/Source/math/icoord.cpp,matched,sets x/y from ints
+??0ICoord3D@@QAE@HHH@Z,0x0001E85D,0x0015B8E0,25,game/Libraries/Source/math/icoord.cpp,matched,sets x/y/z from ints
+??0ICoord3D@@QAE@XZ,0x0000DEAE,0x00148770,3,game/Libraries/Source/math/icoord.cpp,matched,empty constructor returns self
 ??0IMEManager@@QAE@XZ,,0x0048D200,164,game/GameEngine/Source/GameClient/GUI/IMEManagerConstructor.cpp,matched,IMEManager identity from vtable 0x010F9978 and factory caller and matching destructor and SubsystemInterface base call
 ??0INI@@QAE@XZ,,0x00851230,162,game/Libraries/Source/ini/INI.cpp,matched,EA order and calls; callees pinned;model=claude-opus-5-6;host=ubuntu24
 ??0INIClass@@QAE@AAVFileClass@@@Z,,0x009E5DB0,39,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
@@ -3442,7 +3442,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0INIException@@QAE@ABV0@@Z,,0x00061BB0,25,game/GameEngine/Source/Common/INI/INIExceptionCtor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00061bd0-iniexception-dtor-copyctor.md;INIException copy ctor: catchable type copy ctor of retail ThrowInfo 0xDDFC30 via ILT 0x48621;model=claude-sonnet-5-5;host=GreatFaram
 ??0INISection@@QAE@PAD@Z,,0x009E35D0,65,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?dup_0039b050@@YAXXZ,,0x0039B050,13,game/GameEngine/Source/GameNetwork/IPEnumeration.cpp,matched,gen-alias;object-symbol=??0IPEnumeration@@QAE@XZ;C++ alias
-??0IRegion3D@@QAE@XZ,0x0002F270,0x007E6F30,3,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,empty constructor returns self
+??0IRegion3D@@QAE@XZ,0x0002F270,0x007E6F30,3,game/Libraries/Source/math/region.cpp,matched,empty constructor returns self
 ??0IgnorePreferences@@QAE@XZ,,0x000ABA30,192,game/GameEngine/Source/Common/UserPreferencesConstructors.cpp,matched,IgnorePreferences constructor moved to the node-allocator translation unit
 ??0Image@@QAE@XZ,,0x005D2260,125,game/GameEngine/Source/GameClient/System/ImageCtorThunk.cpp,matched,
 ??0ImmortalBody@@QAE@PAVThing@@PBVModuleData@@@Z,,0x00213990,46,game/GameEngine/Source/GameLogic/Object/Body/ImmortalBodyConstructor.cpp,matched,Open-BFME5 module base plus three vftable stores at +0x00 +0x0C +0x10
@@ -3606,12 +3606,12 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0Matrix4@@QAE@ABVVector4@@000@Z,,0x005F0D80,112,game/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,matched,
 ??0Matrix4@@QAE@XZ,,0x0045DD50,3,game/Libraries/Source/WWVegas/WW3D2/decalsys.cpp,matched,icf-closed
 ??0Matrix4@@QAE@_N@Z,,0x006DB770,67,game/Libraries/Source/WWVegas/WW3D2/projector.cpp,matched,
-??0Matrix4D@@QAE@ABV0@@Z,0x00014FB0,0x007E7B70,107,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies values
-??0Matrix4D@@QAE@ABVCoord3D@@@Z,0x000230ba,0x007e7c00,80,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
-??0Matrix4D@@QAE@ABVCoord3D@@M@Z,0x000204aa,0x007e7a30,247,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
-??0Matrix4D@@QAE@MMMMMMMMMMMMMMMM@Z,0x00017D28,0x007E7C70,116,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,sets values from 16 floats
-??0Matrix4D@@QAE@XZ,0x000218D7,0x007E6050,3,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,empty constructor returns self
-??0Matrix4D@@QAE@_N@Z,0x0000F5F1,0x007E79D0,67,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,optionally initializes identity
+??0Matrix4D@@QAE@ABV0@@Z,0x00014FB0,0x007E7B70,107,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies values
+??0Matrix4D@@QAE@ABVCoord3D@@@Z,0x000230ba,0x007e7c00,80,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
+??0Matrix4D@@QAE@ABVCoord3D@@M@Z,0x000204aa,0x007e7a30,247,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
+??0Matrix4D@@QAE@MMMMMMMMMMMMMMMM@Z,0x00017D28,0x007E7C70,116,game/Libraries/Source/math/MathMatrix4D.cpp,matched,sets values from 16 floats
+??0Matrix4D@@QAE@XZ,0x000218D7,0x007E6050,3,game/Libraries/Source/math/MathMatrix4D.cpp,matched,empty constructor returns self
+??0Matrix4D@@QAE@_N@Z,0x0000F5F1,0x007E79D0,67,game/Libraries/Source/math/MathMatrix4D.cpp,matched,optionally initializes identity
 ??0MaxHealthUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002D63A0,53,game/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgradeModule.cpp,matched,thunk-dump converted to clean C++ constructor body at destination 0x2D63A0
 ??0MaxHealthUpgradeModuleData@@QAE@XZ,,0x002D6590,29,game/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgradeModule.cpp,matched,Open-BFME5 clean C++ ctor sub-before-vtbl zero +0x70/+0x74
 ??0MemLogClass@@QAE@XZ,,0x00AFF830,42,game/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,matched,
@@ -3961,9 +3961,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0ReflectDamageModuleData@@QAE@XZ,,0x002516D0,20,game/GameEngine/Source/GameLogic/Object/Damage/ReflectDamageModuleDataConstructor.cpp,matched,Open-BFME5 implicit base; three zeroed dwords from +0x08
 ??0RefundDie@@QAE@PAVThing@@PBVModuleData@@@Z,,0x00255A80,60,game/GameEngine/Source/GameLogic/Object/Die/RefundDie.cpp,matched,Luna Open-BFME5.0 clean C++ inline DieModule constructor
 ??0RefundDieModuleData@@QAE@XZ,,0x00123200,105,game/GameEngine/Source/GameLogic/Object/Die/RefundDieModuleDataCtorThunk.cpp,matched,Open-BFME5 exact C++ raw module-data constructor
-??0Region2D@@QAE@ABU0@@Z,0x000173CD,0x0005C320,31,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copies bounds
-??0Region2D@@QAE@ABVCoord2D@@0@Z,0x000277EB,0x0061BA60,34,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copies lower and upper coordinates
-??0Region2D@@QAE@XZ,0x0001DFB1,0x00160B10,3,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,empty constructor returns self
+??0Region2D@@QAE@ABU0@@Z,0x000173CD,0x0005C320,31,game/Libraries/Source/math/region.cpp,matched,copies bounds
+??0Region2D@@QAE@ABVCoord2D@@0@Z,0x000277EB,0x0061BA60,34,game/Libraries/Source/math/region.cpp,matched,copies lower and upper coordinates
+??0Region2D@@QAE@XZ,0x0001DFB1,0x00160B10,3,game/Libraries/Source/math/region.cpp,matched,empty constructor returns self
 ??0Region3D@@QAE@ABU0@@Z,0x00032E02,0x000BEC90,43,game/Libraries/Source/taintmanager/taintmanager_impl.cpp,matched,copies bounds; existing inline COMDAT in taint grid configuration; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ??0Region3D@@QAE@XZ,0x00024573,0x000BEC80,3,game/Libraries/Source/taintmanager/taintmanager_impl.cpp,matched,empty constructor returns self; existing inline COMDAT in taint grid configuration; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ??0RegistryClass@@QAE@PBD_N@Z,,0x009DC200,123,game/Libraries/Source/WWVegas/WWLib/registry.cpp,matched,
@@ -7697,7 +7697,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1ReflectDamage@@MAE@XZ,,0x00251690,25,game/GameEngine/Source/GameLogic/Object/Damage/ReflectDamageDestructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00251690-reflectdamage-dtor.md;protected complete dtor; inlines DamageModule teardown (DamageModule vftable at +0x10 then BehaviorModule stores) and tail-jumps to ObjectModule dtor ILT 0x00047C53; deleting wrapper 0x00251800 reaches it via ILT 0x00007C57; ilt_oracle confirms MAE;model=claude-opus-5.5;host=GreatFaram
 ??1RefundDie@@MAE@XZ,,0x00255A40,25,game/GameEngine/Source/GameLogic/Object/Die/RefundDieDestructor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00255a40-refunddie-dtor.md;empty protected destructor (inlined DieModule vtable stores) tail-jumps to ObjectModule dtor ILT 0x00047C53; deleting wrapper 0x00255B70 reaches it via ILT 0x00001B4F; ilt_oracle confirms MAE;model=claude-opus-5.5;host=GreatFaram
 ??1RefundDieModuleData@@UAE@XZ,,0x00125530,67,game/GameEngine/Source/GameLogic/Object/Die/RefundDieModuleDataCtorThunk.cpp,matched,Open-BFME5 clean C++ member-then-base SEH ModuleData dtor
-??1Region2D@@QAE@XZ,0x000071DF,0x0005C310,1,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,empty destructor emits ret
+??1Region2D@@QAE@XZ,0x000071DF,0x0005C310,1,game/Libraries/Source/math/region.cpp,matched,empty destructor emits ret
 ??1Region3D@@QAE@XZ,0x00045746,0x0006B0C0,1,game/Libraries/Source/taintmanager/taintmanager_impl.cpp,matched,empty destructor emits ret; existing inline COMDAT in taint grid configuration; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ??1RegistryClass@@QAE@XZ,,0x009DC280,25,game/Libraries/Source/WWVegas/WWLib/registry.cpp,matched,
 ??1RegroupingState@@UAE@XZ,,0x002C6A50,5,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckStateDestructors.cpp,matched,complete dtor: tail jump to ~State via ILT 0x16725; ??_G calls it via ILT 0x42C80 (ilt_oracle CONFIRMED);model=claude-opus-5-5;host=app
@@ -9246,14 +9246,14 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??4CloudEffect@@QAEAAU0@ABU0@@Z,,0x0040B430,295,game/GameEngine/Source/GameClient/CloudEffect.cpp,matched,Open-BFME5 the compiler-generated assignment; reconstructing the struct from this body reproduces it byte for byte which is what proves the layout
 ??4CommandSet@@QAEAAV0@ABV0@@Z,,0x0049CDA0,64,game/GameEngine/Source/GameClient/GUI/ControlBar/CommandSetAssign.cpp,matched,
 ??4CompositeRenderObjClass@@QAEAAV0@ABV0@@Z,,0x00982DE0,47,game/Libraries/Source/WWVegas/WW3D2/composite.cpp,matched,
-??4Coord2D@@QAEAAV0@ABUCoord2DBase@@@Z,0x00038AC3,0x007E5A20,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord2DBase
-??4Coord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x00017706,0x007E5A60,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord3DBase
-??4Coord2D@@QAEAAV0@ABV0@@Z,0x0004592B,0x007E5A00,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord2D
-??4Coord2DBase@@QAEAAU0@ABU0@@Z,0x00029929,0x007E59C0,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,copies x/y from Coord2DBase
-??4Coord3D@@QAEAAV0@ABUCoord2DBase@@@Z,0x0002B4F4,0x007E5C90,26,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y and clears z
-??4Coord3D@@QAEAAV0@ABUCoord3DBase@@@Z,0x000199BB,0x00396880,25,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y/z from Coord3DBase
+??4Coord2D@@QAEAAV0@ABUCoord2DBase@@@Z,0x00038AC3,0x007E5A20,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord2DBase
+??4Coord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x00017706,0x007E5A60,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord3DBase
+??4Coord2D@@QAEAAV0@ABV0@@Z,0x0004592B,0x007E5A00,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord2D
+??4Coord2DBase@@QAEAAU0@ABU0@@Z,0x00029929,0x007E59C0,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,copies x/y from Coord2DBase
+??4Coord3D@@QAEAAV0@ABUCoord2DBase@@@Z,0x0002B4F4,0x007E5C90,26,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y and clears z
+??4Coord3D@@QAEAAV0@ABUCoord3DBase@@@Z,0x000199BB,0x00396880,25,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y/z from Coord3DBase
 ??4Coord3D@@QAEAAV0@ABV0@@Z,0x000040CA,0x007E5990,29,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,copies x/y/z from Coord3D; existing inline bridge-death provider; removes coord3d.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
-??4Coord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000412EA,0x003A3EF0,26,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y and clears z
+??4Coord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000412EA,0x003A3EF0,26,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y and clears z
 ??4Coord3DBase@@QAEAAU0@ABU0@@Z,0x00010FD2,0x007E5960,29,game/GameEngine/Source/Common/System/BuildAssistant_buildTiledLocations.cpp,matched,copies x/y/z from Coord3DBase; inline header member emitted as pick-any COMDAT (9 TUs); exclusive copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
 ??4CrateTemplate@@QAEAAV0@ABV0@@Z,,0x0037A1A0,109,game/GameEngine/Source/GameLogic/System/CrateTemplateAssign.cpp,matched,
 ??4CylinderEmissionVolumeInfo@FXParticleSystem@@QAEAAV01@ABV01@@Z,0x0003721D,0x5d6480,51,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
@@ -9299,12 +9299,12 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??4Gen_t_00776240_p128pod@@QAEAAU0@ABU0@@Z,,0x00772FA0,193,game/Libraries/Source/WWVegas/WWLib/Gen_t_00776240Assignment.cpp,matched,clean C++ assignment operator for the 0x00776240 vector element
 ??4HLodClass@@QAEAAV0@ABV0@@Z,,0x0097D3B0,935,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,symbol-pin Open-BFME4+Grok
 ??4HemisphericalEmissionVelocityModuleTemplate@FXParticleSystem@@QAEAAV01@ABV01@@Z,0x0003AB66,0x5d7590,44,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
-??4ICoord2D@@QAEAAU0@ABU0@@Z,0x00009011,0x007E6D70,19,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,copies x/y from ICoord2D
-??4ICoord2D@@QAEAAU0@ABUICoord2DBase@@@Z,0x00001C21,0x00477BA0,19,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,copies x/y from ICoord2DBase
-??4ICoord2DBase@@QAEAAU0@ABU0@@Z,0x00017071,0x007E6D50,19,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,copies x/y from ICoord2DBase
-??4ICoord3D@@QAEAAU0@ABU0@@Z,0x000495FD,0x007E6E00,29,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,copies x/y/z from ICoord3D
+??4ICoord2D@@QAEAAU0@ABU0@@Z,0x00009011,0x007E6D70,19,game/Libraries/Source/math/icoord.cpp,matched,copies x/y from ICoord2D
+??4ICoord2D@@QAEAAU0@ABUICoord2DBase@@@Z,0x00001C21,0x00477BA0,19,game/Libraries/Source/math/icoord.cpp,matched,copies x/y from ICoord2DBase
+??4ICoord2DBase@@QAEAAU0@ABU0@@Z,0x00017071,0x007E6D50,19,game/Libraries/Source/math/icoord.cpp,matched,copies x/y from ICoord2DBase
+??4ICoord3D@@QAEAAU0@ABU0@@Z,0x000495FD,0x007E6E00,29,game/Libraries/Source/math/icoord.cpp,matched,copies x/y/z from ICoord3D
 ??4IRegion2D@@QAEAAU0@ABU0@@Z,0x00022C28,0x007E6D90,35,game/GameEngine/Source/GameLogic/AI/PathfindZoneManagerCalculateZonesIncremental.cpp,matched,copies bounds; existing inline COMDAT used by calculateZonesIncremental cached bounds update; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
-??4IRegion3D@@QAEAAU0@ABU0@@Z,0x000327FE,0x007E6F40,47,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copy assignment
+??4IRegion3D@@QAEAAU0@ABU0@@Z,0x000327FE,0x007E6F40,47,game/Libraries/Source/math/region.cpp,matched,copy assignment
 ??4InputLightStruct@LightEnvironmentClass@@QAEAAU01@ABU01@@Z,,0x0092C740,139,game/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,matched,
 ??4KeyClass@?$PrimitiveAnimationChannelClass@UAlphaVectorStruct@@@@QAEAAV01@ABV01@@Z,,0x0092C7D0,43,game/Libraries/Source/WWVegas/WW3D2/sphereobj.cpp,matched,
 ??4KeyClass@?$PrimitiveAnimationChannelClass@VVector2@@@@QAEAAV01@ABV01@@Z,,0x0005BC20,25,game/Libraries/Source/WWVegas/WW3D2/ringobj.cpp,matched,
@@ -9335,7 +9335,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??4Matrix3D@@QAEAAV0@ABV0@@Z,,0x00131E50,79,game/GameEngine/Source/GameClient/Drawable.cpp,matched,
 ??4Matrix3x3@@QAEAAV0@ABV0@@Z,,0x0060C370,61,game/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,matched,
 ??4Matrix4@@QAEAAV0@ABV0@@Z,,0x005F0B30,103,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,
-??4Matrix4D@@QAEAAV0@ABV0@@Z,0x0001EA0B,0x007E64D0,107,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies values
+??4Matrix4D@@QAEAAV0@ABV0@@Z,0x0001EA0B,0x007E64D0,107,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies values
 ??4MeshClass@@QAEAAV0@ABV0@@Z,,0x0092CDE0,211,game/Libraries/Source/WWVegas/WW3D2/MeshClassConstructor.cpp,matched,model=muse-spark-1.3-contributor
 ??4MeshGeometryClass@@QAEAAV0@ABV0@@Z,,0x00924930,760,game/Libraries/Source/WWVegas/WW3D2/MeshGeometryClassAssignment.cpp,matched,MeshGeometryClass assignment; callers copy ctor 0x009267E0 and MeshModelClass op= 0x0094DA40; loop over four 2-element pointer arrays at +0x30/+0x38/+0x40/+0x48 shares only non-null source buffers; PlaneEq+0x50 from get_planes literal
 ??4MeshMatDescClass@@QAEAAV0@ABV0@@Z,,0x0092BB00,740,game/Libraries/Source/WWVegas/WW3D2/MeshMatDescAssignment.cpp,matched,Exact C++ assignment; named by matched copy constructor; BFME owning texture handles and typed buffer copies
@@ -9376,15 +9376,15 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??4QuadDrawModuleTemplate@FXParticleSystem@@QAEAAV01@ABV01@@Z,0x00018F34,0x005D8A90,5,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,empty assignment returns this
 ??4Quaternion@@QAEAAV0@ABV0@@Z,,0x00931710,31,game/Libraries/Source/WWVegas/WW3D2/hcanim.cpp,matched,
 ??4QueuedDownload@@QAEAAV0@ABV0@@Z,,0x006269F0,87,game/GameEngine/Source/GameNetwork/DownloadManager.cpp,matched,byte-scan placement; unique
-??4RGBAColorInt@@QAEAAU0@ABU0@@Z,0x0004868A,0x007E70A0,35,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,copies RGBA channels
-??4RGBAColorReal@@QAEAAU0@ABU0@@Z,0x0000CD83,0x007E7070,35,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,copies RGBA channels
-??4RGBColor@@QAEAAU0@ABU0@@Z,0x00020770,0x007E6F80,29,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,copies RGB channels
-??4RGBColorKeyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00020770,0x0005C720,35,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,copy assignment
+??4RGBAColorInt@@QAEAAU0@ABU0@@Z,0x0004868A,0x007E70A0,35,game/Libraries/Source/math/MathColor.cpp,matched,copies RGBA channels
+??4RGBAColorReal@@QAEAAU0@ABU0@@Z,0x0000CD83,0x007E7070,35,game/Libraries/Source/math/MathColor.cpp,matched,copies RGBA channels
+??4RGBColor@@QAEAAU0@ABU0@@Z,0x00020770,0x007E6F80,29,game/Libraries/Source/math/MathColor.cpp,matched,copies RGB channels
+??4RGBColorKeyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00020770,0x0005C720,35,game/Libraries/Source/math/MathColor.cpp,matched,copy assignment
 ??4RandomAlphaKeyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00024901,0x5c790,35,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
-??4RealRange@@QAEAAU0@ABU0@@Z,0x00015537,0x007E6D00,19,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copies min and max
+??4RealRange@@QAEAAU0@ABU0@@Z,0x00015537,0x007E6D00,19,game/Libraries/Source/math/region.cpp,matched,copies min and max
 ??4RectClass@@QAEAAV0@ABV0@@Z,,0x006F7120,31,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp,matched,
-??4Region2D@@QAEAAU0@ABU0@@Z,0x000068C5,0x007E6D20,35,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copies bounds
-??4Region3D@@QAEAAU0@ABU0@@Z,0x00023A5B,0x007E6EC0,47,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,copies bounds
+??4Region2D@@QAEAAU0@ABU0@@Z,0x000068C5,0x007E6D20,35,game/Libraries/Source/math/region.cpp,matched,copies bounds
+??4Region3D@@QAEAAU0@ABU0@@Z,0x00023A5B,0x007E6EC0,47,game/Libraries/Source/math/region.cpp,matched,copies bounds
 ??4RenderDeviceDescClass@@QAEAAV0@ABV0@@Z,,0x009078A0,188,game/Libraries/Source/WWVegas/WW3D2/RenderDeviceDescClass_assign_Thunk.cpp,matched,clean C++ conversion; ZH rddesc.h body unchanged; nine StringClass slots then D3DCAPS8 at +0x24 and D3DADAPTER_IDENTIFIER8 at +0x154 and the resolution vector at +0x5A0
 ??4RenderObjClass@@QAEAAV0@ABV0@@Z,,0x0091F790,157,game/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,matched,landed in the real rendobj.cpp; ZH body plus a BFME accessor pair at vtable +0x5C/+0x60 for the float at this+0x98
 ??4RenderObjectDrawModuleInfo@FXParticleSystem@@QAEAAV01@ABV01@@Z,0x00007E14,0x5d8e00,123,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
@@ -9523,19 +9523,19 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??4_D3DXMATRIXA16@@QAEAAU0@ABUD3DXMATRIX@@@Z,,0x00A58544,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cmatrixstack.obj
 ??4locale@_STL@@QAEABV01@ABV01@@Z,,0x00832180,39,game/Libraries/Source/STLport/LocaleAssignment.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00832180-locale-assignment.md;native STLport 4.5.3 locale::operator=; pubimbue/imbue/_M_copy_state callee;model=claude-opus-5.5;host=GreatFaram
 ??6?$Int@$0EA@@@QBE?AV0@H@Z,,0x009EA900,70,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
-??6@YAAAVDebug@@AAV0@ABUICoord2DBase@@@Z,0x0000C82E,0x007E7190,72,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,Debug output for ICoord2DBase
-??6@YAAAVDebug@@AAV0@ABUICoord3D@@@Z,0x0003B732,0x007E7370,95,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,Debug output for ICoord3D
-??6@YAAAVDebug@@AAV0@ABUIRegion2D@@@Z,0x000361BF,0x007E72B0,142,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,Authentic WWMath IRegion2D debug formatter; exact C++; 142/142 bytes and 12 body string references verified.
-??6@YAAAVDebug@@AAV0@ABUIRegion3D@@@Z,0x000235EC,0x007E7430,50,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,Debug output for IRegion3D
-??6@YAAAVDebug@@AAV0@ABURGBAColorInt@@@Z,0x00040D8B,0x007E7590,118,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,Debug output for RGBAColorInt
-??6@YAAAVDebug@@AAV0@ABURGBAColorReal@@@Z,0x00039D6F,0x007E74F0,118,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,Debug output for RGBAColorReal
-??6@YAAAVDebug@@AAV0@ABURGBColor@@@Z,0x0001DC9B,0x007E7470,95,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,stream RGBColor to Debug
-??6@YAAAVDebug@@AAV0@ABURealRange@@@Z,0x0000D2AB,0x007E70D0,72,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,Authentic WWMath debug formatter; exact C++; emits bracketed min/max through Debug virtual stream operators; five literal anchors verified
-??6@YAAAVDebug@@AAV0@ABURegion2D@@@Z,0x0004AC2D,0x007E71F0,142,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,Authentic WWMath Region2D debug formatter; exact C++; 142/142 bytes and 12 string references verified.
-??6@YAAAVDebug@@AAV0@ABURegion3D@@@Z,0x00041CAE,0x007E73F0,50,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,Debug output for Region3D
+??6@YAAAVDebug@@AAV0@ABUICoord2DBase@@@Z,0x0000C82E,0x007E7190,72,game/Libraries/Source/math/icoord.cpp,matched,Debug output for ICoord2DBase
+??6@YAAAVDebug@@AAV0@ABUICoord3D@@@Z,0x0003B732,0x007E7370,95,game/Libraries/Source/math/icoord.cpp,matched,Debug output for ICoord3D
+??6@YAAAVDebug@@AAV0@ABUIRegion2D@@@Z,0x000361BF,0x007E72B0,142,game/Libraries/Source/math/region.cpp,matched,Authentic WWMath IRegion2D debug formatter; exact C++; 142/142 bytes and 12 body string references verified.
+??6@YAAAVDebug@@AAV0@ABUIRegion3D@@@Z,0x000235EC,0x007E7430,50,game/Libraries/Source/math/region.cpp,matched,Debug output for IRegion3D
+??6@YAAAVDebug@@AAV0@ABURGBAColorInt@@@Z,0x00040D8B,0x007E7590,118,game/Libraries/Source/math/MathColor.cpp,matched,Debug output for RGBAColorInt
+??6@YAAAVDebug@@AAV0@ABURGBAColorReal@@@Z,0x00039D6F,0x007E74F0,118,game/Libraries/Source/math/MathColor.cpp,matched,Debug output for RGBAColorReal
+??6@YAAAVDebug@@AAV0@ABURGBColor@@@Z,0x0001DC9B,0x007E7470,95,game/Libraries/Source/math/MathColor.cpp,matched,stream RGBColor to Debug
+??6@YAAAVDebug@@AAV0@ABURealRange@@@Z,0x0000D2AB,0x007E70D0,72,game/Libraries/Source/math/region.cpp,matched,Authentic WWMath debug formatter; exact C++; emits bracketed min/max through Debug virtual stream operators; five literal anchors verified
+??6@YAAAVDebug@@AAV0@ABURegion2D@@@Z,0x0004AC2D,0x007E71F0,142,game/Libraries/Source/math/region.cpp,matched,Authentic WWMath Region2D debug formatter; exact C++; 142/142 bytes and 12 string references verified.
+??6@YAAAVDebug@@AAV0@ABURegion3D@@@Z,0x00041CAE,0x007E73F0,50,game/Libraries/Source/math/region.cpp,matched,Debug output for Region3D
 ??6@YAAAVDebug@@AAV0@ABV?$StringBase@D@@@Z,0x00016F86,0x0005F590,52,game/Libraries/Source/string/StringBase.cpp,matched,Debug output for StringBase<char>
-??6@YAAAVDebug@@AAV0@ABVCoord2D@@@Z,0x000158FC,0x007E7130,72,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,Debug output for Coord2D
-??6@YAAAVDebug@@AAV0@ABVCoord3D@@@Z,0x00005420,0x003D5280,95,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,Debug output for Coord3D
+??6@YAAAVDebug@@AAV0@ABVCoord2D@@@Z,0x000158FC,0x007E7130,72,game/Libraries/Source/math/MathCoord2D.cpp,matched,Debug output for Coord2D
+??6@YAAAVDebug@@AAV0@ABVCoord3D@@@Z,0x00005420,0x003D5280,95,game/Libraries/Source/math/MathCoord3D.cpp,matched,Debug output for Coord3D
 ??6@YAAAVDebug@@AAV0@ABVSignature@DebugStackwalk@@@Z,,0x0088CC40,369,game/Libraries/Source/debug/debug_stack.cpp,matched,identity=retail caller 0x0088E5F0 invokes operator on Signature;boundary=ret 0x0088CDB0;body prints file line module and symbol offsets;model=gpt-6-luna;host=Gabriels-Mac-mini.local
 ??6@YAAAVDebug@@AAV0@PBVObject@@@Z,,0x001C45E0,112,game/GameEngine/Source/GameLogic/Object/ObjectDebugInsertion.cpp,matched,Open-BFME5 exact clean C++ Object formatter stream insertion
 ??6AssetList@@QAEAAV0@ABV0@@Z,,0x00141CD0,31,game/GameEngine/Source/GameClient/AssetListOperatorInsert.cpp,matched,Open-BFME5 exact clean C++ AssetList set merge
@@ -9591,7 +9591,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??8?$VectorClass@VVector3@@@@UBE_NABV0@@Z,,0x007BB950,112,game/Libraries/Source/WWVegas/WW3D2/pointgr.cpp,matched,
 ??8?$VectorClass@VVector4@@@@UBE_NABV0@@Z,,0x00913160,127,game/Libraries/Source/WWVegas/WW3D2/pointgr.cpp,matched,
 ??8@YAHABVMatrix4x4@@0@Z,,0x00B01950,248,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,object-symbol=??8@YAHABVMatrix4@@0@Z;the TU renames Matrix4x4 to Matrix4
-??8@YA_NABURGBColor@@0@Z,0x000136D8,0x007E6FB0,60,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,compares RGB channels
+??8@YA_NABURGBColor@@0@Z,0x000136D8,0x007E6FB0,60,game/Libraries/Source/math/MathColor.cpp,matched,compares RGB channels
 ??8@YA_NABUTempIndexStruct@@0@Z,,0x00938AF0,32,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,
 ??8@YA_NABV?$StringBase@D@@0@Z,0x000259B9,0x0007FFF0,20,game/Libraries/Source/string/StringBase.cpp,matched,StringBase<char> equals StringBase<char>
 ??8@YA_NABV?$StringBase@D@@PBD@Z,0x0002A71B,0x000AA230,20,game/Libraries/Source/string/StringBase.cpp,matched,StringBase<char> equals C string
@@ -9603,14 +9603,14 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??8BfmeAttributePlainBlock@@QBE_NABU0@@Z,,0x0039D2D0,44,game/GameEngine/Source/GameLogic/Object/Update/BfmeAttributeEntryAssignment.cpp,matched,retail 6-word equality helper; ILT 0x00010604 and BfmeAttributeEntryAssignment callers
 ??8BfmeRecordAA4A0@@QBEHABV0@@Z,,0x000AA4A0,51,game/GameEngine/Source/Common/Gen_000AA4A0_recordEqual.cpp,matched,two-part record equality with AsciiString comparator
 ??8Coord3D@@QAE_NABU0@@Z,,0x00131C40,60,game/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp,matched,
-??8Coord3D@@QBE_NABV0@@Z,0x00008FF8,0x00131C40,60,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,compares x/y/z
+??8Coord3D@@QBE_NABV0@@Z,0x00008FF8,0x00131C40,60,game/Libraries/Source/math/MathCoord3D.cpp,matched,compares x/y/z
 ??8D3DXCOLOR@@QBEHABU0@@Z,,0x00A309C6,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??8D3DXVECTOR2@@QBEHABU0@@Z,,0x00A998A6,38,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??8D3DXVECTOR3@@QBEHABU0@@Z,,0x00A998F2,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??8Edge@Strip@@QBE_NABU01@@Z,,0x003D5220,31,game/Libraries/Source/WWVegas/WW3D2/stripoptimizer.cpp,matched,
 ??8Gen_t_0039e9d0_p128pod@@QBEEABU0@@Z,,0x0039D9B0,214,game/GameEngine/Source/GameLogic/Object/Update/BfmeAttributeEntryAssignment.cpp,matched,136-byte attribute entry equality
-??8ICoord2D@@QBE_NABUICoord2DBase@@@Z,0x00010AA5,0x003D5220,31,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,compares x/y
-??8IRegion2D@@QBE_NABU0@@Z,0x00007338,0x00403AC0,47,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,compares bounds
+??8ICoord2D@@QBE_NABUICoord2DBase@@@Z,0x00010AA5,0x003D5220,31,game/Libraries/Source/math/icoord.cpp,matched,compares x/y
+??8IRegion2D@@QBE_NABU0@@Z,0x00007338,0x00403AC0,47,game/Libraries/Source/math/region.cpp,matched,compares bounds
 ??8NodeElement@?$IndexClass@HPAUINIEntry@@@@QBE_NABU01@@Z,,0x006E6F60,16,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ??8NodeElement@?$IndexClass@HPAUINISection@@@@QBE_NABU01@@Z,,0x00894E30,16,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ??8RadiusDecalTemplate@@QBE_NABV0@@Z,,0x00458E60,178,game/GameEngine/Source/GameClient/RadiusDecalTemplateEquals.cpp,matched,
@@ -9647,7 +9647,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??8_List_iterator_base@_STL@@QBE_NABU01@@Z,,0x0007F8E0,16,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,
 ??8_Rb_tree_base_iterator@_STL@@QBE_NABU01@@Z,,0x00061B60,16,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,matched,
 ??9@YAHABVMatrix4@@0@Z,,0x00B01A50,24,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,zh-sweep exact-unique placement in unclaimed .text;model=claude-opus-5-5;host=GreatFaram
-??9@YA_NABURGBColor@@0@Z,0x00049ED1,0x007E7000,78,game/Libraries/Source/WWVegas/WWMath/color.cpp,matched,compares RGB channels
+??9@YA_NABURGBColor@@0@Z,0x00049ED1,0x007E7000,78,game/Libraries/Source/math/MathColor.cpp,matched,compares RGB channels
 ??9@YA_NABV?$StringBase@D@@PBD@Z,0x000153A7,0x000D0D30,21,game/Libraries/Source/string/StringBase.cpp,matched,StringBase<char> not-equal C string
 ??9@YA_NABVGameClientRandomVariable@@0@Z,0x00016775,0x007E77A0,71,game/GameEngine/Source/Common/System/game_client_random_variable.cpp,matched,compares distribution/minimum/maximum
 ??9@YA_NABVMatrix3D@@0@Z,,0x006F6E00,83,game/Libraries/Source/WWVegas/WWMath/matrix3d_equal.cpp,matched,
@@ -9656,8 +9656,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??9D3DXCOLOR@@QBEHABU0@@Z,,0x00A99E25,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??9D3DXVECTOR2@@QBEHABU0@@Z,,0x00A998CC,38,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??9D3DXVECTOR3@@QBEHABU0@@Z,,0x00A99925,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
-??9ICoord2D@@QBE_NABUICoord2DBase@@@Z,0x0000FEDE,0x003D5250,31,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,compares x/y
-??9IRegion2D@@QBE_NABU0@@Z,0x0003E9BE,0x00403B00,65,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,compares bounds
+??9ICoord2D@@QBE_NABUICoord2DBase@@@Z,0x0000FEDE,0x003D5250,31,game/Libraries/Source/math/icoord.cpp,matched,compares x/y
+??9IRegion2D@@QBE_NABU0@@Z,0x0003E9BE,0x00403B00,65,game/Libraries/Source/math/region.cpp,matched,compares bounds
 ??9ModelConditionFlags@@QBE_NABV0@@Z,,0x001C2870,62,game/GameEngine/Source/Common/ModelConditionFlagsOperatorNotEqual.cpp,matched,
 ??9Rva00077710Value@@QBE_NABV0@@Z,,0x00077710,35,game/GameEngine/Source/Common/ObfuscatedValueOperators.cpp,matched,
 ??9Rva000781A0Value@@QBE_NABV0@@Z,,0x00078170,35,game/GameEngine/Source/Common/ObfuscatedValueOperators.cpp,matched,
@@ -9919,10 +9919,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??D@YG?AU__m128@@AAU0@0@Z,,0x00AA7AA7,30,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\x3d_vec3.obj
 ??D@YG?AVF32vec1@@ABV0@0@Z,,0x00A9CE10,34,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmathsse.obj
 ??D@YG?AVF32vec4@@ABV0@0@Z,,0x00A9D1F4,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
-??DCoord2D@@QBEMABUCoord3DBase@@@Z,0x0000DAF8,0x007E5AC0,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,dot product with Coord3DBase x/y
-??DCoord2D@@QBEMABV0@@Z,0x0004A4BC,0x007E5A40,19,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,dot product with Coord2D
+??DCoord2D@@QBEMABUCoord3DBase@@@Z,0x0000DAF8,0x007E5AC0,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,dot product with Coord3DBase x/y
+??DCoord2D@@QBEMABV0@@Z,0x0004A4BC,0x007E5A40,19,game/Libraries/Source/math/MathCoord2D.cpp,matched,dot product with Coord2D
 ??DCoord3D@@QBEMABUCoord3DBase@@@Z,0x00011F09,0x0018F1C0,27,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-??DCoord3D@@QBEMABVCoord2D@@@Z,0x00044FE4,0x007E5CF0,19,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,dot product with Coord2D
+??DCoord3D@@QBEMABVCoord2D@@@Z,0x00044FE4,0x007E5CF0,19,game/Libraries/Source/math/MathCoord3D.cpp,matched,dot product with Coord2D
 ??DD3DXQUATERNION@@QBE?AU0@ABU0@@Z,,0x009FE730,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??DD3DXQUATERNION@@QBE?AU0@M@Z,,0x00A2CE5C,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??DD3DXVECTOR3@@QBE?AU0@M@Z,,0x00A26C46,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\shmath.obj
@@ -10066,10 +10066,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??Rvalue_compare@?$map@HVBuddyInfo@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVBuddyInfo@@@_STL@@@3@@_STL@@QBE_NABU?$pair@$$CBHVBuddyInfo@@@2@0@Z,,0x009F46C0,24,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLBuddyOverlayInsertUnique.cpp,matched,byte-scan placement; unique
 ??S?$bitset@$0BDA@@_STL@@QBE?AV01@XZ,,0x001C4B30,150,game/GameEngine/Source/Common/Bitset304Complement.cpp,matched,
 ??S?$bitset@$0FG@@_STL@@QBE?AV01@XZ,,0x001C4BF0,43,game/GameEngine/Source/GameLogic/Object/ObjectStatusBits.cpp,matched,gen-alias;object-symbol=??S?$bitset@$0FG@@_STL@@QBE?AV01@XZ;C++ alias
-??XCoord2D@@QAEAAV0@M@Z,0x00019C31,0x0014FF90,23,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,scales x/y in place
-??XCoord3D@@QAEAAV0@M@Z,0x00002A13,0x0016A290,33,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,scales x/y/z in place
+??XCoord2D@@QAEAAV0@M@Z,0x00019C31,0x0014FF90,23,game/Libraries/Source/math/MathCoord2D.cpp,matched,scales x/y in place
+??XCoord3D@@QAEAAV0@M@Z,0x00002A13,0x0016A290,33,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales x/y/z in place
 ??XD3DXVECTOR3@@QAEAAU0@M@Z,,0x00A05039,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crendertoenvmap.obj
-??XMatrix4D@@QAEAAV0@M@Z,0x0002C7EB,0x007E66E0,163,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,scales matrix values in place
+??XMatrix4D@@QAEAAV0@M@Z,0x0002C7EB,0x007E66E0,163,game/Libraries/Source/math/MathMatrix4D.cpp,matched,scales matrix values in place
 ??XRectClass@@QAEAAV0@M@Z,,0x007D1E90,43,game/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,matched,
 ??XVector2@@QAEAAV0@M@Z,,0x0060D2F0,23,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ??XVector3@@QAEAAV0@M@Z,,0x002205E0,33,game/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdateGetNaturalRallyPoint.cpp,matched,emitter-rehome;evidence=targets/game/reverse/identity_evidence/002d08d0-vector3-emission-and-d3dx-overlap.md run=sol1843-queue-rally;model=gpt-6.1-sol;host=wings02
@@ -10118,13 +10118,13 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??YAsciiString@@QAEAAV0@ABVUnicodeString@@@Z,0x00889140,0x00889140,73,game/Libraries/Source/WWVegas/WWLib/ascii_string.cpp,matched,clean C++ replacing naked __emit lift;model=opencode/space-bunny-free
 ??YAsciiString@@QAEAAV0@D@Z,0x00013B83,0x00192A60,31,game/Libraries/Source/WWVegas/WWLib/AsciiStringNative.cpp,matched,native method separated from Unicode naked lifts;model=openai-codex/gpt-6-sol
 ??YAsciiString@@QAEAAV0@PBD@Z,0x000326D2,0x000CBBD0,59,game/Libraries/Source/WWVegas/WWLib/AsciiStringNative.cpp,matched,native method separated from Unicode naked lifts;model=openai-codex/gpt-6-sol
-??YCoord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x0003521A,0x007E5A80,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,adds Coord3DBase x/y
-??YCoord2D@@QAEAAV0@ABV0@@Z,0x0001945C,0x002320C0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,adds Coord2D
-??YCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000267FB,0x007E5CB0,24,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds Coord2D x/y
+??YCoord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x0003521A,0x007E5A80,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord3DBase x/y
+??YCoord2D@@QAEAAV0@ABV0@@Z,0x0001945C,0x002320C0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord2D
+??YCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000267FB,0x007E5CB0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord2D x/y
 ??YD3DXQUATERNION@@QAEAAU0@ABU0@@Z,,0x00A30970,42,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
 ??YD3DXVECTOR3@@QAEAAU0@ABU0@@Z,,0x00A04FF7,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
 ??YF32vec4@@QAEAAV0@AAV0@@Z,,0x00A9E04C,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
-??YMatrix4D@@QAEAAV0@ABV0@@Z,0x00008742,0x007E6560,150,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,adds matrix values in place
+??YMatrix4D@@QAEAAV0@ABV0@@Z,0x00008742,0x007E6560,150,game/Libraries/Source/math/MathMatrix4D.cpp,matched,adds matrix values in place
 ??YRectClass@@QAEAAV0@ABV0@@Z,,0x0093C800,106,game/Libraries/Source/WWVegas/WW3D2/render2d.cpp,matched,
 ??YRectClass@@QAEAAV0@ABVVector2@@@Z,,0x0093C720,41,game/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,matched,
 ??YRva000781A0Value@@QAEAAV0@ABV0@@Z,,0x000781C0,32,game/GameEngine/Source/Common/ObfuscatedValueOperators.cpp,matched,
@@ -10139,21 +10139,21 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??YVector4@@QAEAAV0@ABV0@@Z,,0x005F0A00,42,game/Libraries/Source/WWVegas/WWMath/matrix4x4.cpp,matched,vendored=cnc-zh
 ??YWSYS_String@@QAEABV0@ABV0@@Z,,0x0010A2E0,144,game/GameEngine/Source/Common/System/String.cpp,matched,
 ??YWSYS_String@@QAEABV0@PBD@Z,,0x0010A3A0,167,game/GameEngine/Source/Common/System/String.cpp,matched,
-??ZCoord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x0003F7BF,0x007E5AA0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,subtracts Coord3DBase x/y
-??ZCoord2D@@QAEAAV0@ABV0@@Z,0x00045002,0x002320E0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,subtracts Coord2D
+??ZCoord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x0003F7BF,0x007E5AA0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,subtracts Coord3DBase x/y
+??ZCoord2D@@QAEAAV0@ABV0@@Z,0x00045002,0x002320E0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,subtracts Coord2D
 ??ZCoord3D@@QAEAAV0@ABUCoord3DBase@@@Z,0x000126B6,0x0016A240,33,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-??ZCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000296FE,0x007E5CD0,24,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord2D x/y
+??ZCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000296FE,0x007E5CD0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts Coord2D x/y
 ??ZD3DXVECTOR3@@QAEAAU0@ABU0@@Z,,0x00A05018,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
-??ZMatrix4D@@QAEAAV0@ABV0@@Z,0x000480B8,0x007E6620,150,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,subtracts matrix values in place
+??ZMatrix4D@@QAEAAV0@ABV0@@Z,0x000480B8,0x007E6620,150,game/Libraries/Source/math/MathMatrix4D.cpp,matched,subtracts matrix values in place
 ??ZVector2@@QAEAAV0@ABV0@@Z,,0x00703D00,24,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ??ZVector3@@QAEAAV0@ABV0@@Z,,0x006C5470,33,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,
 ??ZVector4@@QAEAAV0@ABV0@@Z,,0x008D6370,42,game/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,matched,
-??_0Coord2D@@QAEAAV0@M@Z,0x0001067C,0x0043A5C0,27,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,divides x/y by scalar
-??_0Coord3D@@QAEAAV0@M@Z,0x0002EB1D,0x000EC6C0,35,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,divides x/y/z by scalar
+??_0Coord2D@@QAEAAV0@M@Z,0x0001067C,0x0043A5C0,27,game/Libraries/Source/math/MathCoord2D.cpp,matched,divides x/y by scalar
+??_0Coord3D@@QAEAAV0@M@Z,0x0002EB1D,0x000EC6C0,35,game/Libraries/Source/math/MathCoord3D.cpp,matched,divides x/y/z by scalar
 ??_0D3DXQUATERNION@@QAEAAU0@M@Z,,0x009FAF09,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??_0D3DXVECTOR2@@QAEAAU0@M@Z,,0x009FA237,23,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??_0D3DXVECTOR3@@QAEAAU0@M@Z,,0x009FA454,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
-??_0Matrix4D@@QAEAAV0@M@Z,0x00025BC6,0x007E67B0,139,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,divides matrix values by scalar
+??_0Matrix4D@@QAEAAV0@M@Z,0x00025BC6,0x007E67B0,139,game/Libraries/Source/math/MathMatrix4D.cpp,matched,divides matrix values by scalar
 ??_0Vector3@@QAEAAV0@M@Z,,0x006D75B0,35,game/Libraries/Source/WWVegas/WWMath/colmathline.cpp,matched,
 ??_0Vector4@@QAEAAV0@M@Z,,0x008D63A0,43,game/Libraries/Source/WWVegas/WWMath/Rva008D76A0.cpp,matched,anonymous dump converted; Rva008D76A0.cpp already emits this body byte-exact (global object-to-dump scan; unique both ways);model=claude-opus-5-5
 ??_4?$bitset@$0BB@@_STL@@QAEAAV01@ABV01@@Z,,0x0013D870,13,game/GameEngine/Source/Common/Thing/ThingTemplate.cpp,matched,
@@ -12880,8 +12880,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AccessVertex@?$CSimVertexCache@I$0?0@@QAEXIAA_N@Z,,0x00A0F827,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Acos@WWMath@@SAMM@Z,,0x00873940,10,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,icf-owner=?ACos@@YAMM@Z
 ?Add16Bits@@YAXPAG0GG@Z,,0x00879590,34,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark static compiled byte-exact at this gap inside the benchmark block
-?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x000263B4,0x007E5DE0,28,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds two Coord3DBase x/y values
-?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00002734,0x007E5DC0,24,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds Coord3DBase x/y
+?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x000263B4,0x007E5DE0,28,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds two Coord3DBase x/y values
+?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00002734,0x007E5DC0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord3DBase x/y
 ?Add@?$CSimpleArray@PAXV?$CSimpleArrayEqualHelper@PAX@ATL@@@ATL@@QAEHABQAX@Z,,0x009F6A90,75,game/GameEngine/Source/Common/AtlSimpleArrayHInstanceAdd.cpp,matched,Open-BFME5 clean C++ ATL 7.1 CSimpleArray HINSTANCE Add; Ghidra Add; VS2003 atlsimpcoll growth and indexed pointer assignment
 ?Add@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A16E24,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Add@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A16D6E,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -12930,13 +12930,13 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Add@?$SimpleDynVecClass@VVector3@@@@QAE_NABVVector3@@H@Z,,0x00701FB0,103,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Add@?$SimpleDynVecClass@VVector4@@@@QAE_NABVVector4@@H@Z,,0x00919D50,108,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Add@CCommentBlock@D3DXShader@@QAEJPBXIKPAK@Z,,0x00A69CEC,311,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccommentblock.obj
-?Add@Coord2D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00016EEB,0x007E5AE0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,adds Coord3DBase x/y
-?Add@Coord2D@@QAEAAV1@ABV1@@Z,0x0000FA2E,0x0022F7C0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,adds Coord2D
-?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x00021DC3,0x007E5D10,37,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds two Coord3DBase values
+?Add@Coord2D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00016EEB,0x007E5AE0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord3DBase x/y
+?Add@Coord2D@@QAEAAV1@ABV1@@Z,0x0000FA2E,0x0022F7C0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord2D
+?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x00021DC3,0x007E5D10,37,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds two Coord3DBase values
 ?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x0002F66C,0x000EC6F0,33,game/GameEngine/Source/GameLogic/AI/AIFearState_onEnter.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@ABVCoord2D@@@Z,0x0001AE3D,0x007E5F20,34,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds Coord3DBase and Coord2D
-?Add@Coord3D@@QAEAAV1@ABVCoord2D@@@Z,0x00023452,0x007E5EB0,24,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds Coord2D x/y
-?Add@Coord3D@@QAEAAV1@ABVCoord2D@@ABUCoord3DBase@@@Z,0x0001F802,0x007E5EF0,34,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,adds Coord2D and Coord3DBase
+?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@ABVCoord2D@@@Z,0x0001AE3D,0x007E5F20,34,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord3DBase and Coord2D
+?Add@Coord3D@@QAEAAV1@ABVCoord2D@@@Z,0x00023452,0x007E5EB0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord2D x/y
+?Add@Coord3D@@QAEAAV1@ABVCoord2D@@ABUCoord3DBase@@@Z,0x0001F802,0x007E5EF0,34,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord2D and Coord3DBase
 ?Add@Gen_0093E730@@QAE_NABUGen_0093E730_Elem@@@Z,,0x0093E730,114,game/Libraries/Source/WWVegas/WW3D2/Gen_0093E730.cpp,matched,DVC Add of 8-byte record with COM AddRef/Release on the second word
 ?Add@HashTableClass@@QAEXPAVHashableClass@@@Z,,0x009E00A0,51,game/Libraries/Source/WWVegas/WWLib/hash.cpp,matched,
 ?Add@NamedPivotMapClass@@QAEXPBDM@Z,,0x00973F40,76,game/Libraries/Source/WWVegas/WW3D2/hanim.cpp,matched,
@@ -13783,7 +13783,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?CreditsMenuShutdown@@YAXPAVWindowLayout@@PAX@Z,,0x004C6AF0,97,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/CreditsMenu.cpp,matched,Open-BFME5 three interface drifts: CreditsManager::reset one slot later WindowLayout::hide virtual and a three-argument audio call at slot 0x6c
 ?CreditsMenuSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C6C10,53,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/CreditsMenu.cpp,matched,
 ?CreditsMenuUpdate@@YAXPAVWindowLayout@@PAX@Z,,0x004C6B70,66,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/CreditsMenu.cpp,matched,Open-BFME5 real body at 0x004C6B70 (queue RVA misanchored); BFME calls TheCredits->draw() not update() (6-slot base vtable: draw at +0x14)
-?CrossProduct@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x00022557,0x00232100,61,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,
+?CrossProduct@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x00022557,0x00232100,61,game/Libraries/Source/math/MathCoord3D.cpp,matched,
 ?Cross_Product@Vector3@@SAXABV1@0PAV1@@Z,,0x001A1CA0,59,game/Libraries/Source/WWVegas/WW3D2/streakRender.cpp,matched,
 ?Cross_Product_Z@Vector3@@SAMABV1@0@Z,,0x003FD630,21,game/Libraries/Source/WWVegas/WWMath/vector3.cpp,matched,
 ?Crypt_Block_Size@PKey@@QBEHXZ,,0x009EA740,18,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
@@ -14019,7 +14019,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DestRegister@CShaderProgram@D3DXShader@@MAEJPAVCArgument@2@PAK1PAH@Z,,0x00AB7534,328,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?DestroyEffectInstance@@YGXPAU_D3DXEFFECTINSTANCE@@@Z,,0x00A5865D,73,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ?Detach@RawFileClass@@UAEXXZ,,0x009E6700,26,game/Libraries/Source/WWVegas/WWLib/rawfile.cpp,matched,
-?Determinant@Matrix4D@@QBEMXZ,0x0002912c,0x007e63e0,188,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
+?Determinant@Matrix4D@@QBEMXZ,0x0002912c,0x007e63e0,188,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
 ?Determine_Tail_Diffuse@ParticleBufferClass@@IAE?AW4TailDiffuseTypeEnum@1@XZ,,0x0098B750,170,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,"decoded: BFME Get_Texture@0x988F60 + Get_Shader@0x988FD0 take out-params (lea local; push; call), Release_Ref out-of-line @0x9EB7A0; blend logic: dst==2->1; b14-15==1&&dst==1->0; dst==3->0; b14-15==2&&dst==5->3; else (b18-19==1)?2:3"
 ?Device_To_View_Space@CameraClass@@QAEXABVVector2@@PAVVector3@@@Z,,0x009321D0,174,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,RenderObjClass +0x34 (camera shim)
 ?Device_To_World_Space@CameraClass@@QAEXABVVector2@@PAVVector3@@@Z,,0x00932280,156,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,
@@ -15522,15 +15522,15 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetInputBuffer@UDP@@QAEHXZ,,0x00684820,55,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
 ?GetInputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6AF9E,58,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?GetKey@FXParticleSystem@@YAPBDW4ModuleCategory@1@@Z,0x0000971E,0x005D4520,12,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,lookup category key string
-?GetLength2D@Coord3D@@QBEMXZ,0x00036D95,0x001A5D70,22,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,returns x/y vector length
-?GetLength@Coord2D@@QBEMXZ,0x00022FA2,0x0016E3A0,22,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,returns vector length
+?GetLength2D@Coord3D@@QBEMXZ,0x00036D95,0x001A5D70,22,game/Libraries/Source/math/MathCoord3D.cpp,matched,returns x/y vector length
+?GetLength@Coord2D@@QBEMXZ,0x00022FA2,0x0016E3A0,22,game/Libraries/Source/math/MathCoord2D.cpp,matched,returns vector length
 ?GetLength@Coord3D@@QBEMXZ,0x0002EF14,0x000FE9B0,33,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-?GetLengthEstimate2D@Coord3D@@QBEMXZ,0x00043464,0x000C3D10,31,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,returns approximate x/y length
-?GetLengthEstimate@Coord2D@@QBEMXZ,0x0002DC72,0x0043A590,31,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,returns approximate length
-?GetLengthEstimate@Coord3D@@QBEMXZ,0x00036AA2,0x0015B830,121,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,returns approximate 3D length
+?GetLengthEstimate2D@Coord3D@@QBEMXZ,0x00043464,0x000C3D10,31,game/Libraries/Source/math/MathCoord3D.cpp,matched,returns approximate x/y length
+?GetLengthEstimate@Coord2D@@QBEMXZ,0x0002DC72,0x0043A590,31,game/Libraries/Source/math/MathCoord2D.cpp,matched,returns approximate length
+?GetLengthEstimate@Coord3D@@QBEMXZ,0x00036AA2,0x0015B830,121,game/Libraries/Source/math/MathCoord3D.cpp,matched,returns approximate 3D length
 ?GetLengthSqrd2D@Coord3D@@QBEMXZ,0x000185D9,0x001DD2C0,20,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-?GetLengthSqrd@Coord2D@@QBEMXZ,0x00013976,0x00233D00,20,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,returns squared x/y length
-?GetLengthSqrd@Coord3D@@QBEMXZ,0x0002E339,0x0015BEF0,31,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,returns squared x/y/z length
+?GetLengthSqrd@Coord2D@@QBEMXZ,0x00013976,0x00233D00,20,game/Libraries/Source/math/MathCoord2D.cpp,matched,returns squared x/y length
+?GetLengthSqrd@Coord3D@@QBEMXZ,0x0002E339,0x0015BEF0,31,game/Libraries/Source/math/MathCoord3D.cpp,matched,returns squared x/y/z length
 ?GetLocalChatConnectionAddress@@YA_NVAsciiString@@GAAI@Z,,0x00639E50,1100,game/GameEngine/Source/GameNetwork/GameSpy/GetLocalChatConnectionAddress.cpp,matched,BFME GetLocalChatConnectionAddress (ZH GameSpyGameInfo.cpp): inetmib1.dll and snmpapi.dll LoadLibrary plus SnmpExtensionInit/Query and SnmpUtilMemAlloc/Free GetProcAddress literals and the tcpConnTable walk into a vector<tConnInfoStruct> (push_back 0x00639DF0); 1078 B code + 2 B pad + 5-entry switch table at +0x438; standalone TU for the 8-byte BFME AsciiString header; vector dtor via ILT 0x00007BDF to 0x00638F30 also the EH state-1 unwind target at 0x00C416A8
 ?GetMaxFaceInfluences16@CD3DXSkinInfo@@UAGJPAXKPAK@Z,,0x00A059F0,272,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetMaxFaceInfluences32@CD3DXSkinInfo@@UAGJPAXKPAK@Z,,0x00A05B2C,271,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -15608,7 +15608,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetToken@CCompiler@D3DXShader@@IAEPAUD3DXTOKEN@2@PAVCNode@2@@Z,,0x00A4686B,109,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?GetToken@CPreProcessor@D3DXShader@@QAEJPAUD3DXTOKEN@2@@Z,,0x00A3FFBB,915,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?GetToken@CTokenize@D3DXShader@@QAEJKPAUD3DXTOKEN@2@@Z,,0x00A415F6,447,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-?GetTranslationVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00017210,0x007E6CE0,24,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies translation vector
+?GetTranslationVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00017210,0x007E6CE0,24,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies translation vector
 ?GetTypeFlags@CCompiler@D3DXShader@@IAEIPAVCNode@2@PAK@Z,,0x00A46A21,366,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?GetTypeSize@CConstantTable@D3DXShader@@QAEIPAU_D3DXSHADER_CONSTANTINFO@@PAU_D3DXSHADER_TYPEINFO@@@Z,,0x00A55259,159,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?GetUnsignedIntFromRegistry@@YA_NV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0AAI@Z,,0x008840B0,589,game/Libraries/Source/WWVegas/WWDownload/RegistryGetUnsignedIntPublic.cpp,matched,object-symbol=?GetUnsignedIntFromRegistry@@YA_NV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0AAI@Z;BFME WWDownload public registry wrapper;lower=getUnsignedIntFromRegistry
@@ -15631,9 +15631,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetVertex@W3DShadowGeometryMesh@@IBEABVVector3@@H@Z,,0x007B8140,16,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
 ?GetVertices@RoadSegment@@QAEHPAUVertexFormatXYZDUV1@@H@Z,,0x00704020,58,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?GetWidth@Image@Gdiplus@@QAEIXZ,,0x0005BC50,40,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,gdiplusheaders.h inline member emitted by the ATL CImage TU; calls GdipGetImageWidth import stub;model=claude-opus-5-5;host=GreatFaram
-?GetXVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00042F00,0x007E6C80,23,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies x basis vector
-?GetYVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00024280,0x007E6CA0,24,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies y basis vector
-?GetZVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x0003021F,0x007E6CC0,24,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,copies z basis vector
+?GetXVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00042F00,0x007E6C80,23,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies x basis vector
+?GetYVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x00024280,0x007E6CA0,24,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies y basis vector
+?GetZVector@Matrix4D@@QBEAAVCoord3D@@AAV2@@Z,0x0003021F,0x007E6CC0,24,game/Libraries/Source/math/MathMatrix4D.cpp,matched,copies z basis vector
 ?Get_3DLabs_Device@DX8Caps@@CA?AW4DeviceType3DLabs@1@I@Z,,0x0091AEB0,192,game/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp,matched,
 ?Get_3Dfx_Device@DX8Caps@@CA?AW4DeviceType3Dfx@1@I@Z,,0x0091B370,78,game/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp,matched,
 ?Get_ATI_Device@DX8Caps@@CA?AW4DeviceTypeATI@1@I@Z,,0x0091AB80,801,game/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp,matched,
@@ -16651,7 +16651,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Invalidate_Cached_Render_States@DX8Wrapper@@SAXXZ,,0x00903C50,417,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,Full417B through903DF0; matched DX8MeshRendererClass Flush949DD0 calls949E81; BFME SetTexture slot65 and conditional reference clears; no new pins
 ?Invalidate_FVF_Category_Container_List@@YAXAAV?$MultiListClass@VDX8FVFCategoryContainer@@@@@Z,,0x00945FA0,31,game/Libraries/Source/WWVegas/WW3D2/DX8MeshRendererClass_Invalidate_Thunk.cpp,matched,model=claude-opus-5-5;host=GreatFaram
 ?Inverse@?$Int@$0EA@@@QBE?AV1@ABV1@@Z,,0x009EAC20,79,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
-?Inverse@Matrix4D@@QAEMXZ,0x00023f47,0x007e7d10,1060,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
+?Inverse@Matrix4D@@QAEMXZ,0x00023f47,0x007e7d10,1060,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
 ?Inverse_Rotate_Vector@Matrix3D@@QBE?AVVector3@@ABV2@@Z,,0x008D6910,81,game/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,matched,
 ?Inverse_Rotate_Vector@Matrix3D@@SAXABV1@ABVVector3@@PAV2@@Z,,0x005FAF20,115,game/Libraries/Source/WWVegas/WWMath/colmathsphere.cpp,matched,
 ?Inverse_Transform_Vector@Matrix3D@@SAXABV1@ABVVector3@@PAV2@@Z,,0x005FB3E0,184,game/Libraries/Source/WWVegas/WWMath/colmathsphere.cpp,matched,
@@ -16687,10 +16687,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsEqual@CNodeUsage@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68B15,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeValue@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A6929A,75,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeVariable@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68E66,181,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-?IsExactlyEqualTo@Coord2D@@QBE_NABV1@@Z,0x0003012A,0x003BC910,45,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,compares exact x/y
-?IsExactlyEqualTo@Coord3D@@QBE_NABV1@@Z,0x0001DD72,0x001B2C20,60,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,compares exact x/y/z
-?IsExactlyEqualTo@Matrix4D@@QAE_NABV1@@Z,0x000080F8,0x007E6BF0,104,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,compares 16 float values bit-for-bit
-?IsExactlyEqualTo@Region2D@@QBE_NABU1@@Z,0x00007C66,0x0061BAF0,75,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,compares exact float bounds
+?IsExactlyEqualTo@Coord2D@@QBE_NABV1@@Z,0x0003012A,0x003BC910,45,game/Libraries/Source/math/MathCoord2D.cpp,matched,compares exact x/y
+?IsExactlyEqualTo@Coord3D@@QBE_NABV1@@Z,0x0001DD72,0x001B2C20,60,game/Libraries/Source/math/MathCoord3D.cpp,matched,compares exact x/y/z
+?IsExactlyEqualTo@Matrix4D@@QAE_NABV1@@Z,0x000080F8,0x007E6BF0,104,game/Libraries/Source/math/MathMatrix4D.cpp,matched,compares 16 float values bit-for-bit
+?IsExactlyEqualTo@Region2D@@QBE_NABU1@@Z,0x00007C66,0x0061BAF0,75,game/Libraries/Source/math/region.cpp,matched,compares exact float bounds
 ?IsFlowControl@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B0E2,359,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?IsFrameReady@Network@@UAEHXZ,,0x00681F70,395,game/GameEngine/Source/GameNetwork/Network_update.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;EA Network::IsFrameReady; vtable 0x0111A968 slot 15 via ILT 0x000168AB;model=claude-opus-5-5;host=ymo-workstation
 ?IsFullyLiteral@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7CAC0,278,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -17069,7 +17069,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Multiply@Matrix4@@SAXABV1@0PAV1@@Z,,0x00B01A70,532,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,
 ?Multiply@Matrix4@@SAXABV1@ABVMatrix3D@@PAV1@@Z,,0x00B01E40,416,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,
 ?Multiply@Matrix4@@SAXABVMatrix3D@@ABV1@PAV1@@Z,,0x00B01C90,425,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,
-?Multiply@Matrix4D@@QAEAAV1@ABV1@0@Z,0x00019bfa,0x007e6950,534,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
+?Multiply@Matrix4D@@QAEAAV1@ABV1@0@Z,0x00019bfa,0x007e6950,534,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
 ?MultiplyInternalFPF@@YAXPAUInternalFPF@@00@Z,,0x00879C80,725,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark MultiplyInternalFPF; named DoEmFloatIteration caller and full switch-carved725B extent; BFME-2 donor3f2d993a9762 NaN receiver and ordered extra-bit OR close4byte bank residue;24relocs; native existing helper identities retained;model=gpt-6.1-sol;host=ymo-workstation
 ?Munge_Render_Obj_Name@@YAXPADPBDMHPAUStrView008FED30@@2H@Z,,0x008FED30,90,game/Libraries/Source/WWVegas/WW3D2/MungeRenderObjName.cpp,matched,clean render object key formatting with retail sentinels
 ?MutuallyExclusive@CProgram@D3DXShader@@AAEHIHIH@Z,,0x00A6E8BB,179,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -17078,8 +17078,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?NAMEKEY@@YA?AW4NameKeyType@@PBD@Z,,0x000B9810,17,game/GameEngine/Source/Common/RTS/Player.cpp,matched,clean C++ replaces the naked dump
 ?Needs_Normals@EnvironmentMapperClass@@UAE_NXZ,,0x009214C0,3,game/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,matched,ZH mapper.h twin and retail constructor921460 store92146D tableVA0113BFD8; independently aligned slots1/2/3/5/6 select Needs_Normals slot7; Ghidra/baseline 3B MOV AL 1 RET plus INT3; identity_evidence/009214c0-needs-normals.md;model=gpt-6-astra;host=steamdeck
 ?Needs_Vertex_Normals@MeshModelClass@@QAE_NXZ,,0x0094E0B0,22,game/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,matched,
-?Negate@Coord2D@@QAEAAV1@XZ,0x0000848B,0x007E5B20,17,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,negates x/y
-?Negate@Coord3D@@QAEAAV1@XZ,0x0002C3CC,0x007E5DA0,25,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,negates x/y/z
+?Negate@Coord2D@@QAEAAV1@XZ,0x0000848B,0x007E5B20,17,game/Libraries/Source/math/MathCoord2D.cpp,matched,negates x/y
+?Negate@Coord3D@@QAEAAV1@XZ,0x0002C3CC,0x007E5DA0,25,game/Libraries/Source/math/MathCoord3D.cpp,matched,negates x/y/z
 ?NeighborIDSubobjectNameDataAppend@TransitionDamageFXModuleData@@SAXPAVINI@@PAX1PBX@Z,,0x00253680,695,game/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFXModuleDataParseRubbleNeighbor.cpp,matched,FieldParse RubbleNeighbor row and parser diagnostic string prove TransitionDamageFXModuleData ownership
 ?NetworkDirectConnectInit@@YAXPAVWindowLayout@@PAX@Z,,0x004D2700,1330,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,FunctionLexicon callback via ILT 00009E1C; native LANAPI and EnumeratedIP layouts; checked EH unwind;model=gpt-6-sol
 ?NetworkDirectConnectInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004D24D0,78,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,matched,FunctionLexicon table row pairs the string NetworkDirectConnectInput with its ILT thunk into this body
@@ -17101,9 +17101,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?NonNull@CAssembler@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A41CDC,53,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?NonNull@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7BC77,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?NonNull@CPreProcessor@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A3E03A,54,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?Normalize2D@Coord3D@@QAEMXZ,0x0001C661,0x007E7990,42,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,normalizes x/y and returns 2D length
+?Normalize2D@Coord3D@@QAEMXZ,0x0001C661,0x007E7990,42,game/Libraries/Source/math/MathCoord3D.cpp,matched,normalizes x/y and returns 2D length
 ?Normalize@@YAMMMM@Z,,0x0045B2E0,19,game/GameEngine/Source/Common/System/statistics.cpp,matched,
-?Normalize@Coord2D@@QAEMXZ,0x0002C548,0x003A4140,42,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,normalizes vector and returns length; clean C++; x87 load order retained by scalar locals;model=inclusionai/ling-3.1-flash-free;host=archlinux
+?Normalize@Coord2D@@QAEMXZ,0x0002C548,0x003A4140,42,game/Libraries/Source/math/MathCoord2D.cpp,matched,normalizes vector and returns length; clean C++; x87 load order retained by scalar locals;model=inclusionai/ling-3.1-flash-free;host=archlinux
 ?Normalize@Coord3D@@QAEMXZ,0x0001E0BA,0x000FE9E0,61,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
 ?Normalize@Quaternion@@QAEXXZ,,0x008DB660,109,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
 ?Normalize@Vector2@@QAEXXZ,,0x0043CD60,71,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
@@ -17995,13 +17995,13 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Return_File@SimpleFileFactoryClass@@UAEXPAVFileClass@@@Z,,0x009DD620,23,game/Libraries/Source/WWVegas/WWLib/ffactory.cpp,matched,
 ?Return_File@W3DFileSystem@@UAEXPAVFileClass@@@Z,,0x00470A80,23,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFileSystem.cpp,matched,
 ?ReverseInsts@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF11B,72,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctransform.obj
-?Rotate@Coord2D@@QAEAAV1@AAV1@MM@Z,0x00023772,0x007E5BD0,44,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,rotates source by sine/cosine into this
-?Rotate@Coord2D@@QAEAAV1@ABV1@M@Z,0x0002F1E9,0x007E5B80,61,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,rotates source by angle
-?Rotate@Coord2D@@QAEAAV1@M@Z,0x0001ac94,0x004afaa0,76,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,
-?Rotate@Coord2D@@QAEAAV1@MM@Z,0x0001251C,0x007E5B40,40,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,rotates vector in place by sine/cosine
+?Rotate@Coord2D@@QAEAAV1@AAV1@MM@Z,0x00023772,0x007E5BD0,44,game/Libraries/Source/math/MathCoord2D.cpp,matched,rotates source by sine/cosine into this
+?Rotate@Coord2D@@QAEAAV1@ABV1@M@Z,0x0002F1E9,0x007E5B80,61,game/Libraries/Source/math/MathCoord2D.cpp,matched,rotates source by angle
+?Rotate@Coord2D@@QAEAAV1@M@Z,0x0001ac94,0x004afaa0,76,game/Libraries/Source/math/MathCoord2D.cpp,matched,
+?Rotate@Coord2D@@QAEAAV1@MM@Z,0x0001251C,0x007E5B40,40,game/Libraries/Source/math/MathCoord2D.cpp,matched,rotates vector in place by sine/cosine
 ?Rotate@Vector2@@QAEXM@Z,,0x00704AA0,61,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?Rotate@Vector2@@QAEXMM@Z,,0x00703EC0,38,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
-?RotateCoord@Matrix4D@@QAEAAVCoord3D@@ABV2@AAV2@@Z,0x0001C887,0x007E68E0,83,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,rotates coordinate without translation
+?RotateCoord@Matrix4D@@QAEAAVCoord3D@@ABV2@AAV2@@Z,0x0001C887,0x007E68E0,83,game/Libraries/Source/math/MathMatrix4D.cpp,matched,rotates coordinate without translation
 ?Rotate_AABox_Extent@Matrix3@@QAEXABVVector3@@PAV2@@Z,,0x0092C800,114,game/Libraries/Source/WWVegas/WW3D2/mesh.cpp,matched,
 ?Rotate_AABox_Extent@Matrix3x3@@QAEXABVVector3@@PAV2@@Z,,0x0092C800,114,game/Libraries/Source/WWVegas/wwshade/shdmesh.cpp,matched,
 ?Rotate_To_View_Space@CameraClass@@QBEXAAVVector3@@ABV2@@Z,,0x00933010,152,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,RenderObjClass +0x34 (camera shim)
@@ -23976,11 +23976,11 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Save_W3D@SubObjectArrayClass@HLodDefClass@@QAE_NAAVChunkSaveClass@@@Z,,0x00978B90,289,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,
 ?ScalarExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7E35F,125,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?ScalarExpr@CParse@D3DXShader@@IAEPAVCNode@2@W4_D3DXCOMPONENT_TYPE@2@INPAUD3DXTOKEN@2@@Z,,0x00A7E229,310,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?Scale2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@M@Z,0x0000D4C7,0x007E5E80,27,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,scales Coord3DBase x/y
-?Scale2D@Coord3D@@QAEAAV1@M@Z,0x00035918,0x007E5E60,23,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,scales x/y in place
+?Scale2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@M@Z,0x0000D4C7,0x007E5E80,27,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales Coord3DBase x/y
+?Scale2D@Coord3D@@QAEAAV1@M@Z,0x00035918,0x007E5E60,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales x/y in place
 ?Scale@AABTreeClass@@QAEXM@Z,,0x0096AA80,100,game/Libraries/Source/WWVegas/WW3D2/aabtree.cpp,matched,
-?Scale@Coord2D@@QAEAAV1@M@Z,0x000444EF,0x0014FFB0,23,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,scales x/y in place
-?Scale@Coord3D@@QAEAAV1@ABUCoord3DBase@@M@Z,0x00034C98,0x007E5D70,37,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,scales Coord3DBase
+?Scale@Coord2D@@QAEAAV1@M@Z,0x000444EF,0x0014FFB0,23,game/Libraries/Source/math/MathCoord2D.cpp,matched,scales x/y in place
+?Scale@Coord3D@@QAEAAV1@ABUCoord3DBase@@M@Z,0x00034C98,0x007E5D70,37,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales Coord3DBase
 ?Scale@Coord3D@@QAEAAV1@M@Z,0x0000E1C4,0x0014FFD0,33,game/GameEngine/Source/GameLogic/AI/AIFearState_onEnter.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
 ?Scale@HLodClass@@UAEXM@Z,,0x0097A790,233,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,BFME RenderObjClass Scale slot +0x16c; TU-local vtable view
 ?Scale@HLodClass@@UAEXMMM@Z,,0x006CF660,3,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,icf-owner=?Scale@RenderObjClass@@UAEXMMM@Z
@@ -24032,10 +24032,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SeparatePhases@CProgram@D3DXShader@@IAEJXZ,,0x00A7B16C,558,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?SeparatePhases_MoveTex@CProgram@D3DXShader@@AAEHI@Z,,0x00A6D6BE,358,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?SeparatePhases_Phases@CProgram@D3DXShader@@AAEIXZ,,0x00A6D626,152,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?Set2D@Coord3D@@QAEAAV1@MM@Z,0x0003D00A,0x007E5FB0,18,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y from floats
+?Set2D@Coord3D@@QAEAAV1@MM@Z,0x0003D00A,0x007E5FB0,18,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y from floats
 ?Set@AAPlaneClass@@QAEXW4AxisEnum@1@M@Z,,0x007F0370,16,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
-?Set@Coord2D@@QAEAAV1@MM@Z,0x00037DA8,0x000FBA00,18,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y from floats
-?Set@Coord3D@@QAEAAV1@MMM@Z,0x00041C77,0x000C8D50,25,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z from floats
+?Set@Coord2D@@QAEAAV1@MM@Z,0x00037DA8,0x000FBA00,18,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets x/y from floats
+?Set@Coord3D@@QAEAAV1@MMM@Z,0x00041C77,0x000C8D50,25,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y/z from floats
 ?Set@LineSegClass@@QAEXABV1@ABVMatrix3D@@@Z,,0x008D8800,392,game/Libraries/Source/WWVegas/WWMath/lineseg.cpp,matched,
 ?Set@LineSegClass@@QAEXABVVector3@@0@Z,,0x003FEB40,49,game/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,matched,
 ?Set@Matrix3@@QAEXABVMatrix3D@@@Z,,0x008D9000,59,game/Libraries/Source/WWVegas/WWMath/matrix3.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/008D8F80.md;identity-correction=reverse/identity_evidence/008D8F80.md;BFME has no Matrix3x3 class (matrix3.h typedef);matched callers camera.cpp and boxrobj.cpp pass a Matrix3D;native object symbol replaces the Matrix4-overload alias;model=claude-opus-5-5;host=app
@@ -24048,9 +24048,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Set@Matrix3D@@QAEXABVVector3@@M@Z,,0x006DFB30,237,game/GameEngine/Source/GameLogic/Object/Locomotor.cpp,matched,
 ?Set@Matrix3D@@QAEXABVVector3@@MM@Z,,0x006DF970,223,game/GameEngine/Source/GameLogic/Object/Locomotor.cpp,matched,
 ?Set@Matrix3D@@QAEXMMMMMMMMMMMM@Z,,0x00131EC0,86,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,
-?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@@Z,0x0003670F,0x007E6150,80,game/Libraries/Source/WWVegas/WWMath/Matrix4DSetNative.cpp,matched,native Coord3D setter inlines SetIdentity in same TU;model=openai-codex/gpt-6-sol
-?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@M@Z,0x0000BE51,0x007E61C0,247,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,export ordinal 1311; Rodrigues C++; proven 58B x87 compiler exception; identity_evidence/Matrix4D_Set_007E61C0.md; unchanged ctor is not new conversion credit;model=gpt-6.1-sol;host=GreatFaram
-?Set@Matrix4D@@QAEAAV1@MMMMMMMMMMMMMMMM@Z,0x0000D7CE,0x007E60B0,116,game/Libraries/Source/WWVegas/WWMath/Matrix4DSetNative.cpp,matched,native float setter isolated from mixed naked matrix overload;model=openai-codex/gpt-6-sol
+?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@@Z,0x0003670F,0x007E6150,80,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,native Coord3D setter inlines SetIdentity in same TU;model=openai-codex/gpt-6-sol
+?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@M@Z,0x0000BE51,0x007E61C0,247,game/Libraries/Source/math/MathMatrix4D.cpp,matched,export ordinal 1311; Rodrigues C++; proven 58B x87 compiler exception; identity_evidence/Matrix4D_Set_007E61C0.md; unchanged ctor is not new conversion credit;model=gpt-6.1-sol;host=GreatFaram
+?Set@Matrix4D@@QAEAAV1@MMMMMMMMMMMMMMMM@Z,0x0000D7CE,0x007E60B0,116,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,native float setter isolated from mixed naked matrix overload;model=openai-codex/gpt-6-sol
 ?Set@PlaneClass@@QAEXABVVector3@@00@Z,,0x001A5DC0,305,game/Libraries/Source/WWVegas/WWMath/frustum.cpp,matched,
 ?Set@PlaneClass@@QAEXABVVector3@@0@Z,,0x008DA3F0,50,game/Libraries/Source/WWVegas/WWMath/colmathline.cpp,matched,
 ?Set@PlaneClass@@QAEXMMMM@Z,,0x009523D0,30,game/Libraries/Source/WWVegas/WW3D2/shattersystem.cpp,matched,
@@ -24087,7 +24087,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetFloat@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@PBDM@Z,,0x00A56BB8,55,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetFloatArray@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@PBDPBMI@Z,,0x00A56BEF,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetGeometry@W3DVolumetricShadow@@IAEXPAVW3DShadowGeometry@@@Z,,0x007BAB00,207,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
-?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00018345,0x007E6060,57,game/Libraries/Source/WWVegas/WWMath/Matrix4DSetNative.cpp,matched,same-TU identity source retained for inline Coord3D setter;model=openai-codex/gpt-6-sol
+?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00018345,0x007E6060,57,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,same-TU identity source retained for inline Coord3D setter;model=openai-codex/gpt-6-sol
 ?SetImage@Targa@@QAEPADPAD@Z,,0x009E03F0,74,game/Libraries/Source/WWVegas/WWLib/TARGA.CPP,matched,model=claude-opus-5-5;host=GreatFaram
 ?SetIndexBuffer@RoadSegment@@QAEXPAGH@Z,,0x00703FA0,102,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?SetInputBuffer@UDP@@QAEHI@Z,,0x006847A0,42,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
@@ -24106,13 +24106,13 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetMatrixTranspose@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@PBDPBUD3DXMATRIX@@@Z,,0x00A56D52,56,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetMatrixTransposeArray@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@PBDPBUD3DXMATRIX@@I@Z,,0x00A56D8A,55,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetMatrixTransposePointerArray@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@PBDPAPBUD3DXMATRIX@@I@Z,,0x00A56DC1,55,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
-?SetMaxVect@Coord2D@@QAEAAV1@XZ,0x00047442,0x007E5C70,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y to maximum float bit pattern
-?SetMaxVect@Coord3D@@QAEAAV1@XZ,0x000437E8,0x007E6030,16,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z to maximum float bit pattern
+?SetMaxVect@Coord2D@@QAEAAV1@XZ,0x00047442,0x007E5C70,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets x/y to maximum float bit pattern
+?SetMaxVect@Coord3D@@QAEAAV1@XZ,0x000437E8,0x007E6030,16,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y/z to maximum float bit pattern
 ?SetMemberPayload0036F1B0@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z,,0x0036F1B0,228,game/GameEngine/Source/GameLogic/Object/Behavior/SetMemberPayload0036F1B0.cpp,matched,Address-derived vector payload updater; retail CastleMemberBehavior literal and hash lookup; cdecl ret; static key EH;model=gpt-6-astra
 ?SetMesh@@YGJAAPAUSLoadedFace@@KAAPAUSLoadVertex@@KPAUSCorner@@KPAUSFVFData@@PAUSDeclData@@HPAKKQAU_D3DVERTEXELEMENT9@@PAUIDirect3DDevice9@@PAPAUID3DXMesh@@PAPAUID3DXBuffer@@@Z,,0x00A9A60C,2285,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?SetMinBoneInfluence@CD3DXSkinInfo@@UAGJM@Z,,0x00A05216,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?SetMinVect@Coord2D@@QAEAAV1@XZ,0x000481B7,0x007E5C50,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y to minimum float bit pattern
-?SetMinVect@Coord3D@@QAEAAV1@XZ,0x0003053A,0x007E6010,16,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z to minimum float bit pattern
+?SetMinVect@Coord2D@@QAEAAV1@XZ,0x000481B7,0x007E5C50,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets x/y to minimum float bit pattern
+?SetMinVect@Coord3D@@QAEAAV1@XZ,0x0003053A,0x007E6010,16,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y/z to minimum float bit pattern
 ?SetName@CProgram@D3DXShader@@QAEJPBD@Z,,0x00A6C2F1,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?SetNumFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJK@Z,,0x00A19CEB,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetNumFaces@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGJK@Z,,0x00A1B048,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -24142,13 +24142,13 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetVictorious@CampaignManager@@QAEX_N@Z,,0x006DAB10,10,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,
 ?SetWarningLevel@CTErrors@D3DXShader@@QAEJI@Z,,0x00A403F7,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?SetWarningSpecifier@CTErrors@D3DXShader@@QAEJII@Z,,0x00A40B17,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-?SetXAxis@Coord2D@@QAEAAV1@XZ,0x00038933,0x007E5C10,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets unit x axis
-?SetXAxis@Coord3D@@QAEAAV1@XZ,0x00025770,0x007E5FD0,17,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets unit x axis
-?SetYAxis@Coord2D@@QAEAAV1@XZ,0x00048B62,0x007E5C30,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets unit y axis
-?SetYAxis@Coord3D@@QAEAAV1@XZ,0x00048856,0x007E5FF0,23,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets unit y axis
-?SetZAxis@Coord3D@@QAEAAV1@XZ,0x0001C06C,0x001BD760,23,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets unit z axis
-?SetZero@Coord2D@@QAEAAV1@XZ,0x00022D0E,0x003FD390,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,sets x/y to zero and returns self
-?SetZero@Coord3D@@QAEAAV1@XZ,0x000495CB,0x00148760,13,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z to zero and returns self
+?SetXAxis@Coord2D@@QAEAAV1@XZ,0x00038933,0x007E5C10,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets unit x axis
+?SetXAxis@Coord3D@@QAEAAV1@XZ,0x00025770,0x007E5FD0,17,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets unit x axis
+?SetYAxis@Coord2D@@QAEAAV1@XZ,0x00048B62,0x007E5C30,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets unit y axis
+?SetYAxis@Coord3D@@QAEAAV1@XZ,0x00048856,0x007E5FF0,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets unit y axis
+?SetZAxis@Coord3D@@QAEAAV1@XZ,0x0001C06C,0x001BD760,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets unit z axis
+?SetZero@Coord2D@@QAEAAV1@XZ,0x00022D0E,0x003FD390,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets x/y to zero and returns self
+?SetZero@Coord3D@@QAEAAV1@XZ,0x000495CB,0x00148760,13,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y/z to zero and returns self
 ?Set_Acceleration@ParticleEmitterDefClass@@UAEXABVVector3@@@Z,,0x0098D350,33,game/Libraries/Source/WWVegas/WW3D2/part_ldr.cpp,matched,
 ?Set_Additive@RenderObjClass@@UAEXH@Z,,0x006CF810,33,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,relocated: vtable slot 110 target (was coincidence-match at 0x9807D0 with pre-fix mask)
 ?Set_Alpha@RenderObjClass@@UAEXH@Z,,0x006CF7D0,33,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
@@ -24645,15 +24645,15 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Strip_Comments@INIClass@@SAXPAD@Z,,0x009E2120,39,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?StructDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82FAE,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Sub16Bits@@YAXPAG0GG@Z,,0x008795C0,34,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark static compiled byte-exact at this gap inside the benchmark block
-?Sub2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x0000F1A5,0x007E5E30,28,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts two Coord3DBase x/y values
+?Sub2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x0000F1A5,0x007E5E30,28,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts two Coord3DBase x/y values
 ?Sub2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x0004651A,0x007E5E10,24,game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp,matched,subtracts Coord3DBase x/y;header inline: retail pick-any COMDAT;model=claude-opus-5-5
-?Sub@Coord2D@@QAEAAV1@ABUCoord3DBase@@@Z,0x0002DEB6,0x007E5B00,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,subtracts Coord3DBase x/y
-?Sub@Coord2D@@QAEAAV1@ABV1@@Z,0x0001777E,0x0018F1A0,24,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,subtracts Coord2D
+?Sub@Coord2D@@QAEAAV1@ABUCoord3DBase@@@Z,0x0002DEB6,0x007E5B00,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,subtracts Coord3DBase x/y
+?Sub@Coord2D@@QAEAAV1@ABV1@@Z,0x0001777E,0x0018F1A0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,subtracts Coord2D
 ?Sub@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x000375D8,0x007E5D40,37,game/GameEngine/Source/GameLogic/AI/AIFearState_onEnter.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
 ?Sub@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x000179EF,0x000C3D40,33,game/GameEngine/Source/GameLogic/Object/LocomotorHeightStateRva001B95B0.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
-?Sub@Coord3D@@QAEAAV1@ABUCoord3DBase@@ABVCoord2D@@@Z,0x00031D36,0x007E5F80,34,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord2D from Coord3DBase
-?Sub@Coord3D@@QAEAAV1@ABVCoord2D@@@Z,0x00036881,0x007E5ED0,24,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord2D x/y
-?Sub@Coord3D@@QAEAAV1@ABVCoord2D@@ABUCoord3DBase@@@Z,0x0003595E,0x007E5F50,36,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord3DBase from Coord2D
+?Sub@Coord3D@@QAEAAV1@ABUCoord3DBase@@ABVCoord2D@@@Z,0x00031D36,0x007E5F80,34,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts Coord2D from Coord3DBase
+?Sub@Coord3D@@QAEAAV1@ABVCoord2D@@@Z,0x00036881,0x007E5ED0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts Coord2D x/y
+?Sub@Coord3D@@QAEAAV1@ABVCoord2D@@ABUCoord3DBase@@@Z,0x0003595E,0x007E5F50,36,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts Coord3DBase from Coord2D
 ?Subtract@Vector3@@SAXABV1@0PAV1@@Z,,0x004106E0,37,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ?Succ@?$DLNodeClass@USmudge@@@@QAEPAUSmudge@@XZ,,0x0010BDB0,3,game/GameEngine/Source/GameClient/System/Smudge.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
 ?Succ@?$DLNodeClass@USmudgeSet@@@@QAEPAUSmudgeSet@@XZ,,0x005D3A60,13,game/GameEngine/Source/GameClient/System/Smudge.cpp,matched,
@@ -24712,7 +24712,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Transform@SphereClass@@QAEXABVMatrix3D@@@Z,,0x00979110,88,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,
 ?Transform@VectorProcessorClass@@SAXPAVVector3@@PBV2@ABVMatrix3D@@H@Z,,0x00B001D0,130,game/Libraries/Source/WWVegas/WWMath/vp.cpp,matched,
 ?Transform@VectorProcessorClass@@SAXPAVVector4@@PBVVector3@@ABVMatrix4@@H@Z,,0x00B002E0,772,game/Libraries/Source/WWVegas/WWMath/vp.cpp,matched,
-?TransformCoord@Matrix4D@@QAEAAVCoord3D@@ABV2@AAV2@@Z,0x000085A8,0x007E6860,92,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,transforms coordinate with translation
+?TransformCoord@Matrix4D@@QAEAAVCoord3D@@ABV2@AAV2@@Z,0x000085A8,0x007E6860,92,game/Libraries/Source/math/MathMatrix4D.cpp,matched,transforms coordinate with translation
 ?Transform_Center_Extent_AABox@Matrix3D@@QBEXABVVector3@@0PAV2@1@Z,,0x008D71C0,202,game/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,matched,
 ?Transform_Min_Max_AABox@Matrix3D@@QBEXABVVector3@@0PAV2@1@Z,,0x008D70D0,240,game/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,matched,
 ?Transform_To_View_Space@CameraClass@@QBEXAAVVector3@@ABV2@@Z,,0x00932F60,170,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,RenderObjClass +0x34 (camera shim)
@@ -24729,7 +24729,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Translate_Z@Matrix3D@@QAEXM@Z,,0x0075B040,42,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp,matched,
 ?Transpose@Matrix3@@QBE?AV1@XZ,,0x008DA430,85,game/Libraries/Source/WWVegas/WWMath/CollisionMathCollideLineSegObb.cpp,matched,zh-sweep exact-unique placement in unclaimed .text; moved off the ZH reference colmathline.cpp to the line-vs-OBBox TU; game matrix3.h declares class Matrix3 with typedef Matrix3 Matrix3x3 so the same inline mangles @Matrix3@@ (same bytes)
 ?Transpose@Matrix4@@QBE?AV1@XZ,,0x005F0E10,181,game/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,matched,
-?Transpose@Matrix4D@@QAEAAV1@XZ,0x00008396,0x007e6300,169,game/Libraries/Source/WWVegas/WWMath/matrix4d.cpp,matched,
+?Transpose@Matrix4D@@QAEAAV1@XZ,0x00008396,0x007e6300,169,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
 ?Transpose_Rotate_Vector@Matrix3@@SAXABV1@ABVVector3@@PAV2@@Z,,0x008E1AF0,115,game/Libraries/Source/WWVegas/WWMath/colmathplane.cpp,matched,
 ?TrapezoidIntegrate@@YANNNHNH@Z,,0x00877100,259,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) trapezoid integration
 ?Trim@?$GXHalfEdgePMesh@G$00$0PPPP@@@EAGJKKKKKPAU_D3DXATTRIBUTERANGE@@PAK1@Z,,0x00A1A6E1,1142,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -34544,7 +34544,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?collect_objects_in_leaf@GridCullSystemClass@@IAEXABVVector3@@PAVCullableClass@@@Z,,0x008DDCC0,145,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ?collide_obb_obb@@YA_NAAUObbCollisionStruct@@PAUCastResultStruct@@@Z,,0x008E4D00,3296,game/Libraries/Source/WWVegas/WWMath/colmathobbobb.cpp,matched,
 ?colorFlash@Drawable@@QAEXPBURGBColor@@III@Z,,0x00416440,124,game/GameEngine/Source/GameClient/DrawableColorFlash.cpp,matched,retail color flash allocation/play/status-clear body; isolated no-EH TU preserves BFME offsets
-?combine@RealRange@@QAEXAAU1@@Z,0x0003A332,0x007E8240,54,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,updates min/max to include another range
+?combine@RealRange@@QAEXAAU1@@Z,0x0003A332,0x007E8240,54,game/Libraries/Source/math/region.cpp,matched,updates min/max to include another range
 ?combinedSpanCount@Rva003BDF70Owner@@QAEHXZ,,0x003BDF70,48,game/GameEngine/Source/Common/Rva003BDF70CombinedSpanCount.cpp,matched,address-derived guarded lookup then combined sizes of two pointer spans
 ?combinedValue@Rva000C8C80@@QBEHXZ,,0x000C8C80,12,game/GameEngine/Source/Common/Bfme/Rva000C8C80CombinedValue.cpp,matched,
 ?commandButtonTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z,,0x0049CA90,19,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarRva004C1B60.cpp,matched,Named caller proves tooltip identity and ILT target routes to matched ControlBar method;model=openai-codex/gpt-6-sol
@@ -35154,7 +35154,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?create_text_block@@YAXPADKG@Z,,0x00875340,84,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) text block generator
 ?create_text_line@@YAXPADJ@Z,,0x008752A0,158,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) text line generator
 ?crossProduct@Coord3D@@SAXPBU1@0PAU1@@Z,,0x00131BF0,59,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/RailroadGuideAIUpdate.cpp,matched,
-?crossProduct@Coord3D@@SAXPBV1@0PAV1@@Z,0x00007536,0x00131BF0,59,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,writes cross product to result pointer
+?crossProduct@Coord3D@@SAXPBV1@0PAV1@@Z,0x00007536,0x00131BF0,59,game/Libraries/Source/math/MathCoord3D.cpp,matched,writes cross product to result pointer
 ?crushLocationCheck@@YA?AW4CrushEnum@@PAVObject@@0@Z,,0x002549A0,387,game/GameEngine/Source/GameLogic/Object/Die/crushLocationCheck_Thunk.cpp,matched,cached-obj needle Open-BFME4+Grok
 ?crushPolicy@Object@@QBE_NPAV1@W4CrushSquishTestType@@@Z,,0x001CC790,113,game/GameEngine/Source/GameLogic/Object/Object_rva001CC790_crushPolicy.cpp,matched,Object crush policy wrapper
 ?ctorTail@Gen_0051b690@@QAEPAXXZ,,0x0051B690,18,game/GameEngine/Source/Common/Gen_0051b690.cpp,matched,gen-shim;address-derived name;identity not asserted
@@ -37093,8 +37093,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?deliver@Rva0068AD80@@QAEXPAVOpen268AD80Source@@PBVOpen268AD80Key@@@Z,,0x0068AD80,69,game/GameEngine/Source/Common/Open2Conv010.cpp,matched,Open2 conversion of a byte-true dump
 ?denormalize@@YAXPAUInternalFPF@@H@Z,,0x008797D0,51,game/Libraries/Source/Benchmark/emfloat.cpp,matched,anonymous dump converted; nbench emfloat.c static denormalize without the zero-significand printf (retail has no such string); private ABI (ECX ptr and ESI minimum_exponent) out-of-line copy just before RoundInternalFPF which inlines it again as upstream;model=claude-opus-5-5
 ?deposit@Money@@QAEXI_N@Z,,0x000C8730,202,game/GameEngine/Source/Common/RTS/Money_deposit.cpp,matched,
-?depth@IRegion3D@@QBEHXZ,0x00040E53,0x007E6F20,7,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,returns integer depth
-?depth@Region3D@@QBEMXZ,0x0001DB24,0x007E6E30,7,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,returns float depth
+?depth@IRegion3D@@QBEHXZ,0x00040E53,0x007E6F20,7,game/Libraries/Source/math/region.cpp,matched,returns integer depth
+?depth@Region3D@@QBEMXZ,0x0001DB24,0x007E6E30,7,game/Libraries/Source/math/region.cpp,matched,returns float depth
 ?derivedSlot3@Rva0090E570Thing@@UAEXXZ,,0x0090D860,685,game/Libraries/Source/WWVegas/WW3D2/Rva0090E570ThingSlot3.cpp,matched,slot 3 of pinned vtable 0x0113A6B0 (Rva0090E570Thing); reloads texture then tints level 0 by m_field (+0x40) for A4R4G4B4/A8R8G8B8 and D3DXFilterTexture; model Rva0090C2F0InnerLoad.cpp;model=opus-5.5
 ?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z,,0x0076EBE0,357,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/AnimationInfo0076EBE0.cpp,matched,Secondary interface animation formatter; inline stamp helper and named mode index reproduce retail;model=gpt-6-astra
 ?deselectAllDrawables@InGameUI@@UAEXXZ,,0x0043E0F0,114,game/GameEngine/Source/GameClient/InGameUIDeselectAllDrawables.cpp,matched,BFME no-message selection reset clean C++ Zero Hour twin adapted
@@ -39436,7 +39436,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_001d6e00@@YAXXZ,,0x001D6E00,11,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,gen-alias;object-symbol=?end@?$list@PAUAudioRequest@@V?$allocator@PAUAudioRequest@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAUAudioRequest@@U?$_Nonconst_traits@PAUAudioRequest@@@_STL@@@2@XZ;C++ alias
 ?dup_001d6e80@@YAXXZ,,0x001D6E80,11,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,gen-alias;object-symbol=?end@?$list@PAUAudioRequest@@V?$allocator@PAUAudioRequest@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAUAudioRequest@@U?$_Nonconst_traits@PAUAudioRequest@@@_STL@@@2@XZ;C++ alias
 ?dup_001d71d0@@YAXXZ,,0x001D71D0,13,game/GameEngine/Source/Common/NameKeyGeneratorNameToLowercaseKey.cpp,matched,gen-alias;object-symbol=??0Bucket@Rva009EDD70NameKeyGenerator@@QAE@XZ;C++ alias
-?dup_001db0f0@@YAXXZ,,0x001DB0F0,16,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,gen-alias;object-symbol=?SetZero@Coord2D@@QAEAAV1@XZ;C++ alias
+?dup_001db0f0@@YAXXZ,,0x001DB0F0,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,gen-alias;object-symbol=?SetZero@Coord2D@@QAEAAV1@XZ;C++ alias
 ?dup_001db160@@YAXXZ,,0x001DB160,12,game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,matched,gen-alias;object-symbol=??A?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QAEAAPAVObject@@I@Z;C++ alias
 ?dup_001db5c0@@YAXXZ,,0x001DB5C0,9,game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,matched,gen-alias;object-symbol=?size@?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@QBEIXZ;C++ alias
 ?dup_001db5d0@@YAXXZ,,0x001DB5D0,23,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,gen-alias;object-symbol=?Set@Vector3@@QAEXMMM@Z;C++ alias
@@ -46377,7 +46377,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_0076f640@@YAXXZ,,0x0076F640,111,game/GameEngine/Source/GameClient/InGameUI.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/pin-candidates-op1-batch3-oracle.md;object-symbol=??0?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@QAE@ABV01@@Z;C++ alias: ilt_oracle contradicts this name at this body;model=claude-opus-5.5;host=GreatFaram
 ?dup_0077e000@@YAXXZ,,0x0077E000,7,game/GameEngine/Source/Common/RTS/AcademyStats.cpp,matched,gen-alias;object-symbol=?getVehiclesSniped@AcademyStats@@QBEIXZ;C++ alias
 ?dup_00782c20@@YAXXZ,,0x00782C20,18,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,gen-alias;object-symbol=??0?$_Hashtable_iterator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@@_STL@@QAE@PAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@1@PAV?$hashtable@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@PAUAudioEventInfo@@@_STL@@@2@@1@@Z;C++ alias
-?dup_00782c40@@YAXXZ,,0x00782C40,31,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,gen-alias;object-symbol=??9ICoord2D@@QBE_NABUICoord2DBase@@@Z;C++ alias
+?dup_00782c40@@YAXXZ,,0x00782C40,31,game/Libraries/Source/math/icoord.cpp,matched,gen-alias;object-symbol=??9ICoord2D@@QBE_NABUICoord2DBase@@@Z;C++ alias
 ?dup_00782d00@@YAXXZ,,0x00782D00,31,game/GameEngine/Source/GameClient/EvaCheckInfoDtor.cpp,matched,gen-alias;object-symbol=??_GMemoryPoolObject@@MAEPAXI@Z;C++ alias
 ?dup_00782d30@@YAXXZ,,0x00782D30,9,game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,matched,gen-alias;object-symbol=??0AsciiString@@QAE@XZ;C++ alias
 ?dup_00782d40@@YAXXZ,,0x00782D40,7,game/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsQueueDestructorThunk.cpp,matched,gen-alias;object-symbol=?clear@GameResultsThreadAuxHolder@@QAEXXZ;C++ alias
@@ -49537,10 +49537,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?exp_00716520@@YAMM@Z,,0x00716520,27,game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_00716520_Exp.cpp,matched,converted from gen-dump d_006e7d70
 ?exp_00716550@@YAMM@Z,,0x00716550,27,game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_00716550_Exp.cpp,matched,converted from gen-dump d_006e7d70
 ?exp_b_mod_c@?$Int@$0EA@@@QBE?AV1@ABV1@0@Z,,0x009EABC0,92,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
-?expandBy@IRegion2D@@QAEXABUICoord2D@@@Z,0x000466E6,0x007E82F0,47,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,expands integer x/y bounds to include point
-?expandBy@IRegion3D@@QAEXABUICoord3D@@@Z,0x00001091,0x007E83C0,68,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,expands integer x/y/z bounds to include point
-?expandBy@Region2D@@QAEXABVCoord2D@@@Z,0x00034207,0x007E8290,76,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,expands float x/y bounds to include point
-?expandBy@Region3D@@QAEXABVCoord3D@@@Z,0x00022F75,0x007E8330,111,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,expands float x/y/z bounds to include point
+?expandBy@IRegion2D@@QAEXABUICoord2D@@@Z,0x000466E6,0x007E82F0,47,game/Libraries/Source/math/region.cpp,matched,expands integer x/y bounds to include point
+?expandBy@IRegion3D@@QAEXABUICoord3D@@@Z,0x00001091,0x007E83C0,68,game/Libraries/Source/math/region.cpp,matched,expands integer x/y/z bounds to include point
+?expandBy@Region2D@@QAEXABVCoord2D@@@Z,0x00034207,0x007E8290,76,game/Libraries/Source/math/region.cpp,matched,expands float x/y bounds to include point
+?expandBy@Region3D@@QAEXABVCoord3D@@@Z,0x00022F75,0x007E8330,111,game/Libraries/Source/math/region.cpp,matched,expands float x/y/z bounds to include point
 ?expandFootprint@GeometryInfo@@QAEXM@Z,,0x0087F2B0,53,game/GameEngine/Source/Common/System/Geometry.cpp,matched,BFME shape vector expansion at +0x2C
 ?expandPrototypeValues@Rva8CCD60State@@QAEXPAX0@Z,,0x008CCD60,363,game/Libraries/Source/EA/Apt/Rva8CCD60ExpandPrototypeValues.cpp,matched,Apt prototype-chain expansion; skips __proto__ and prototype keys
 ?expand_bottom_edge@D3DX@@YGXPAPAEIHH@Z,,0x00ACB810,42,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcprepct.obj
@@ -57018,7 +57018,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?healObjects@TunnelTracker@@QAEXM@Z,,0x000F8D10,47,game/GameEngine/Source/Common/RTS/TunnelTracker.cpp,matched,healObject pinned through its ILT thunk
 ?healSingleObject@GarrisonContain@@IAEXPAVObject@@M@Z,,0x0021E8B0,145,game/GameEngine/Source/GameLogic/Object/Contain/GarrisonContainHealSingleObject.cpp,matched,canonical GarrisonContain healSingleObject; BFME body offsets +0x200 +0x21c; getMaxHealth vslot +0x18; attemptHealing vslot +0x04; ILT 0x0001e303 caller proof; campaign=luna36h-20260907;lane=expand37;model=gpt-5.6-luna-max run=20260908T024808Z-3259c25f72a7
 ?height@IRegion2D@@QBEHXZ,0x00011B49,0x001A19B0,7,game/GameEngine/Source/GameLogic/Map/TerrainLogicCountTrees.cpp,matched,returns integer height; existing inline COMDAT used by retail TerrainLogic countTrees; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
-?height@IRegion3D@@QBEHXZ,0x00005B5A,0x007E6F10,7,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,returns integer height
+?height@IRegion3D@@QBEHXZ,0x00005B5A,0x007E6F10,7,game/Libraries/Source/math/region.cpp,matched,returns integer height
 ?height@Region2D@@QBEMXZ,0x00035053,0x00160B30,7,game/GameEngine/Source/GameLogic/AI/AISkirmishPlayerAcquireEnemy.cpp,matched,retail export ordinal1642 ILT35053; existing inline provider; evidence=identity_evidence/00160b20-region2d-dimensions.md;model=gpt-6-astra;host=GreatFaram
 ?height@Region3D@@QBEMXZ,0x00039225,0x001066C0,7,game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp,matched,returns float height; existing inline COMDAT used by setWaterHeight; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ?height@VideoStream@@UAEHXZ,,0x006CF680,3,game/GameEngine/Source/GameClient/VideoPlayer.cpp,matched,icf-owner=?Get_Sort_Level@RenderObjClass@@UBEHXZ
@@ -58769,7 +58769,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?isInList@Rva001608A0List@@QBEHPBVRva001608A0Node@@@Z,,0x001608A0,36,game/GameEngine/Source/GameLogic/AI/Rva001606D0ListMembership.cpp,matched,intrusive list membership test; head +8; node links +0xC/+0x10;model=claude-opus-5-5
 ?isInMultiplayerOrSkirmishGame@GameLogicPortraitShim@@QAE_NXZ,,0x00382C20,73,game/GameEngine/Source/GameClient/GUI/ControlBar/GetSelectedPortraitImage_Thunk.cpp,matched,
 ?isInRegionNoZ@Region3D@@QBE_NPBUCoord3D@@@Z,,0x000FBA20,66,game/GameEngine/Source/Common/System/BuildAssistant.cpp,matched,
-?isInRegionWithZ@Region3D@@QBE_NPBVCoord3D@@@Z,0x000427D0,0x007E6E40,92,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,checks point inside x/y/z bounds
+?isInRegionWithZ@Region3D@@QBE_NPBVCoord3D@@@Z,0x000427D0,0x007E6E40,92,game/Libraries/Source/math/region.cpp,matched,checks point inside x/y/z bounds
 ?isInSaveDirectory@GameState@@QBE_NABVAsciiString@@@Z,,0x0010F1E0,118,game/GameEngine/Source/Common/System/SaveGame/GameState_isInSaveDirectory.cpp,matched,clean C++ StringBase inline prefix check
 ?isInSection@SectionChecker@@QAE_NXZ,,0x006287C0,41,game/GameEngine/Source/GameNetwork/GameSpy/GSConfig.cpp,matched,
 ?isInSet@ObjectTypes@@QBE_NABVAsciiString@@@Z,,0x001DC2D0,40,game/GameEngine/Source/GameLogic/Object/ObjectTypes.cpp,matched,Open-BFME5 m_objectTypes at ObjectTypes+0x8
@@ -58777,7 +58777,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?isInSinglePlayerGame@GameLogic@@QAE_NXZ,,0x00382B00,64,game/GameEngine/Source/GameLogic/System/GameLogic.cpp,matched,
 ?isInfinite@@YAHN@Z,,0x00848D00,40,game/GameEngine/Source/Common/SmallGaps/isInfinite.cpp,matched,EXACT _fpclass infinity test via dllimport
 ?isInside@Object@@QBE_NPBVPolygonTrigger@@@Z,,0x001BEA90,65,game/GameEngine/Source/GameLogic/Object/Object.cpp,matched,MASM dump converted to clean C++; BFME relocates m_disabledMask to +0x1A4 and the trigger fields into the appended block
-?isInside@Region2D@@QBE_NABVCoord2D@@@Z,0x000457A5,0x0061BA90,66,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,checks point inside region
+?isInside@Region2D@@QBE_NABVCoord2D@@@Z,0x000457A5,0x0061BA90,66,game/Libraries/Source/math/region.cpp,matched,checks point inside region
 ?isIntelProcessor@@YGHXZ,,0x00A5E62C,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ssefasttable.obj
 ?isIntersectedByLineSegment@GeometryInfo@@QBE_NABUCoord3D@@00@Z,,0x0087DFC0,59,game/GameEngine/Source/Common/System/Geometry.cpp,matched,
 ?isInvisible@Particle@@QAE_NXZ,,0x005C31A0,107,game/GameEngine/Source/GameClient/System/ParticleIsInvisible.cpp,matched,target_size corrected from 91 to 107: compiled symbol 107 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
@@ -121168,7 +121168,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?length@?$__char_traits_base@GG@_STL@@SAIPBG@Z,,0x004D43C0,25,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupHostGame.cpp,matched,
 ?length@Coord2D@@QBEMXZ,0x0003CA3D,0x000FB9E0,22,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,returns vector length; existing inline provider in bridge death caller; removes coord2d.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ?length@Coord3D@@QBEMXZ,0x0002FE0F,0x000B6CA0,33,game/GameEngine/Source/GameLogic/Object/Contain/Rva0023C5E0.cpp,matched,returns vector length; export1668 names B6CA0; existing basetype.h inline provider; removes coord3d.cpp strong duplicate;model=claude-opus-5-5
-?length@ICoord3D@@QBEHXZ,0x0002E83E,0x007E6DC0,47,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,returns integer vector length
+?length@ICoord3D@@QBEHXZ,0x0002E83E,0x007E6DC0,47,game/Libraries/Source/math/icoord.cpp,matched,returns integer vector length
 ?length@Rva006E1CA0Vector@@SAMPBV1@@Z,,0x006E1CA0,37,game/GameEngine/Source/Common/Rva006E1CA0VectorLength.cpp,matched,
 ?length@Rva00701ED0SimpleVec@@QBEHXZ,,0x00701ED0,4,game/Libraries/Source/WWVegas/WWLib/Rva00701ED0SimpleVecLength.cpp,matched,Address-derived SimpleVec length accessor. Retail reads the field at this+0x8 and returns it; the adjacent Grow and Shrink bodies belong to the same vector family.
 ?length@Rva00891B30@@QBEHXZ,,0x00891B30,7,game/GameEngine/Source/Common/UnclaimedSmallLeaves04.cpp,matched,word at +2 of the block at +0; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus
@@ -121176,7 +121176,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?length@T2NoconvCodecvt@@QAEHPAHPBD1I@Z,,0x00843F50,33,game/stlport/CodecvtNoconvHelpers.cpp,matched,T2 lane: no-conversion facet length; address-selected minimum of the available range and the limit; moved from retired generated tree to readable STLport source
 ?length@T2NoconvCodecvtWide@@QAEHPAHPBD1I@Z,,0x00843F80,33,game/stlport/CodecvtNoconvHelpers.cpp,matched,T2 lane: second no-conversion facet length; moved from retired generated tree to readable STLport source
 ?length@WSYS_String@@QBEHXZ,,0x0010A180,15,game/GameEngine/Source/Common/System/String.cpp,matched,
-?lengthEstimate@Coord3D@@QBEMXZ,0x00015C5D,0x0016A050,121,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,returns approximate 3D length
+?lengthEstimate@Coord3D@@QBEMXZ,0x00015C5D,0x0016A050,121,game/Libraries/Source/math/MathCoord3D.cpp,matched,returns approximate 3D length
 ?lengthSqr@Coord3D@@QBEMXZ,0x00020662,0x0014FF10,31,game/GameEngine/Source/GameLogic/Map/TerrainLogicRva001A8170BeaconPathPoint.cpp,matched,returns squared x/y/z length; unchanged inline provider; export1671 ILT20662 routes to14FF10; existing COFF31B zero relocations;model=gpt-6-astra;host=GreatFaram
 ?lerpCameraOneFrame@W3DView@@AAEXXZ,,0x00740600,140,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DViewLerpCameraOneFrame.cpp,matched,W3DView one-frame camera Matrix3D lerp
 ?lerpColor00411110@@YAHABURGBAColorInt@@0M@Z,,0x00411110,215,game/GameEngine/Source/GameClient/DrawableRegionBandColors.cpp,matched,TU-static band lerp helper caller-cleaned EDI/ESI convention old d_ name had no proven arity
@@ -123574,7 +123574,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?noop_upsample@D3DX@@YGXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAPAEPAPAPAE@Z,,0x00AC4C80,13,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdsample.obj
 ?normAngle@@YIXAAM@Z,,0x0073A900,134,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,matched,Full 134B ECX-reference normalizer; explicit global fastcall preserves the complete prior static body and eight float relocations while exposing one external provider; plain RET and unchanged EDX proven from retail; model=unknown (runtime model identifier unavailable)
 ?normalize@@YAXPAUInternalFPF@@@Z,,0x008797A0,43,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark 2.1 (pre-Dierks) emfloat helper
-?normalize@Coord2D@@QAEXXZ,0x0000650F,0x0014FF40,60,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,normalizes vector in place with zero check
+?normalize@Coord2D@@QAEXXZ,0x0000650F,0x0014FF40,60,game/Libraries/Source/math/MathCoord2D.cpp,matched,normalizes vector in place with zero check
 ?normalize@Coord3D@@QAEXXZ,0x0002BD82,0x000FB930,79,game/GameEngine/Source/Common/System/BuildAssistant_buildTiledLocations.cpp,matched,inline header member emitted as pick-any COMDAT; exclusive out-of-line copy in coord3d.cpp removed;model=claude-opus-5-5;host=GreatFaram
 ?normalizeAngle@@YAMM@Z,,0x001056F0,69,game/GameEngine/Source/Common/System/GameCommon.cpp,matched,exact
 ?notBit0@Rva009A2F10@@QBEIXZ,,0x009A2F10,9,game/GameEngine/Source/Common/UnclaimedSmallLeaves02.cpp,matched,inverted bit 0 of +0xC; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus
@@ -129452,9 +129452,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?set@BFMEZBiasSetter@@SAXM@Z,,0x00905990,286,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperBFMEZBiasSetter.cpp,matched,Parentfullret905AAD; namedScorchSetZBias905AB0 anddefaultstates9081D0 callers; floatcachedZbias andprojectionformula; uniqueTU andoriginalbuildtools; no sharedheader change
 ?set@BfmePair1073@@QAEXMM@Z,,0x004AFA10,75,game/GameEngine/Source/Common/BfmePair1073Set.cpp,matched,float pair setter; bfmeGo1073B on change then cache x y at +0xC +0x10
 ?set@CloudTextureShader007C34E0@@EAEHH@Z,,0x007C34E0,2117,game/GameEngineDevice/Source/W3DDevice/GameClient/CloudTextureShaderSet.cpp,matched,Cloud shader slot eleven; exact C++ with ordered snapshot initialization; evidence=targets/game/reverse/identity_evidence/007c34e0-ordered-initialization.md; identity=address-derived owner; descriptive cloud shader role retained;model=gpt-6.1-sol;host=conversion-worker
-?set@Coord3D@@QAEXMMM@Z,0x00005F0B,0x000FB9C0,23,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,sets x/y/z from floats
+?set@Coord3D@@QAEXMMM@Z,0x00005F0B,0x000FB9C0,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets x/y/z from floats
 ?set@Coord3D@@QAEXPBU1@@Z,,0x00410690,23,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp,matched,
-?set@Coord3D@@QAEXPBUCoord3DBase@@@Z,0x000491F2,0x000FB9A0,23,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,copies x/y/z from pointer
+?set@Coord3D@@QAEXPBUCoord3DBase@@@Z,0x000491F2,0x000FB9A0,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,copies x/y/z from pointer
 ?set@FlatShroudTextureShader@@EAEHH@Z,,0x007C4970,1805,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,
 ?set@FlatTerrainShader2Stage@@UAEHH@Z,,0x007C5690,7909,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,Vtable VA 0x011287A0 slot0 via ILT 0x0003517F; reset/init slots prove FlatTerrainShader2Stage; native DX9 state and matrix/handle lifetimes;model=gpt-6-astra
 ?set@Gen0083E8F0@@QAEXI@Z,,0x00538950,30,game/GameEngine/Source/Common/Rva00538950Set.cpp,matched,
@@ -131248,7 +131248,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?strtrim@Rva0005D5B0Twin@@YAPADPAD@Z,,0x0005D5B0,88,game/Main/WinMain.cpp,matched,ZH WinMain.cpp static strtrim twin beside matched nextParam 0x0005D620; WWLib trim.cpp owns the plain name so twin namespace; buffer in EAX (private static convention); absent-from-retail caller;model=claude-opus-5-5;host=app
 ?structureCollapseBuildNonDupRandomIndexList@@YAXHHQAH@Z,,0x002AE160,70,game/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,matched,StructureCollapse deterministic nonduplicate phase index builder
 ?sub@Coord3D@@QAEXPBU1@@Z,,0x000C3CE0,31,game/GameEngine/Source/Common/Audio/GameSounds.cpp,matched,
-?sub@Coord3D@@QAEXPBUCoord3DBase@@@Z,0x00045084,0x000C3CE0,31,game/Libraries/Source/WWVegas/WWMath/coord3d.cpp,matched,subtracts Coord3DBase pointer
+?sub@Coord3D@@QAEXPBUCoord3DBase@@@Z,0x00045084,0x000C3CE0,31,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts Coord3DBase pointer
 ?sub@Rva001A1AE0@@QAEXI@Z,,0x001A1AE0,15,game/GameEngine/Source/Common/Rva001A1AE0Sub.cpp,matched,Open-BFME5 exact C++ thiscall subtract-from-field at +0x28
 ?subCounter@ScriptEngine@@IAEXPAVScriptAction@@@Z,,0x00345D00,71,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineFlagsAndCounters.cpp,matched,BFME named counter decrement
 ?subdivision_util@SegLineRendererClass@@AAEXIPBVVector3@@PBMPAIPAV2@PAMPAVVector4@@5@Z,,0x009602A0,1768,game/Libraries/Source/WWVegas/WW3D2/seglinerenderer.cpp,matched,
@@ -131432,7 +131432,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?tightenPath@Pathfinder@@IAEXPAVObject@@ABVLocomotorSet@@PAUCoord3D@@PBU4@@Z,,0x003F5FD0,143,game/GameEngine/Source/GameLogic/AI/pathfind_tightenPath.cpp,matched,clean C++; BFME 0x34 TightenPathStruct + 2-arg getLayer + 4-arg iterate; sealed RVA 0x3F5FD0 size 143
 ?tintAllColors@DefaultColorModuleInfo@FXParticleSystem@@QAEXH@Z,0x0002C228,0x5ef6c0,283,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ?titleScreenIntroStep@@YAHH_N@Z,,0x0042EDC0,139,game/GameEngine/Source/GameClient/GUI/TitleScreenIntroStep.cpp,matched,title-screen intro timed-op; GameEngine serviceWindowsOS + Display isMoviePlaying + Shell showShellMap/showShell; PlayIntro at +0xBB6
-?toAngle@Coord2D@@QBEMXZ,0x00046E52,0x001A5CB0,148,game/Libraries/Source/WWVegas/WWMath/coord2d.cpp,matched,Zero Hour BaseType.h toAngle inline twin body identical; 8 named BFME1 callers incl byte-matched rotatedOffset@Rva00233F30 calling Coord2D::toAngle; clamps use pinned globals 0x01075350 0x0109BF3C 0x01075334 dir32-verified; naked emit lift replaced by real C++;model=space-bunny-free
+?toAngle@Coord2D@@QBEMXZ,0x00046E52,0x001A5CB0,148,game/Libraries/Source/math/MathCoord2D.cpp,matched,Zero Hour BaseType.h toAngle inline twin body identical; 8 named BFME1 callers incl byte-matched rotatedOffset@Rva00233F30 calling Coord2D::toAngle; clamps use pinned globals 0x01075350 0x0109BF3C 0x01075334 dir32-verified; naked emit lift replaced by real C++;model=space-bunny-free
 ?toInt@BfmeThing174@@QAEHH@Z,,0x001E1740,14,game/GameEngine/Source/Common/BfmeConv815.cpp,matched,
 ?toInteger@AptValue@@QBEHXZ,,0x00898300,198,game/Libraries/Source/EA/Apt/AptValueToInteger.cpp,matched,Full extent: 136 code +20 jump table +42 tag map; retail tag42 shares string arm; model=unknown runtime-model-identifier-unavailable
 ?toLower@?$StringBase@D@@QAEXXZ,0x00887DA0,0x00887DA0,229,game/Libraries/Source/string/StringBase.cpp,matched,merged into the one StringBase.cpp WorldBuilder names;model=claude-opus-5-6;host=ubuntu24
@@ -132628,7 +132628,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?widenRange@T2NarrowCtype@@QBEPBDPBD0PAD@Z,,0x00840840,39,game/GameEngine/Source/Common/T2CtypeTableFacets.cpp,matched,T2 lane: block copy of a byte range through an import slot; returns the end pointer
 ?widenRange@T2WideCtype@@QBEPBDPBD0PAG@Z,,0x00840A50,36,game/GameEngine/Source/Common/T2CtypeTableFacets.cpp,matched,T2 lane: sign-extends a byte range into a wide buffer
 ?width@IRegion2D@@QBEHXZ,0x00029299,0x001A19A0,6,game/GameEngine/Source/GameLogic/Map/TerrainLogicCountTrees.cpp,matched,returns integer width; existing inline COMDAT used by retail TerrainLogic countTrees; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
-?width@IRegion3D@@QBEHXZ,0x0000D37D,0x007E6F00,6,game/Libraries/Source/WWVegas/WWMath/region.cpp,matched,returns integer width
+?width@IRegion3D@@QBEHXZ,0x0000D37D,0x007E6F00,6,game/Libraries/Source/math/region.cpp,matched,returns integer width
 ?width@Region2D@@QBEMXZ,0x00011CB1,0x00160B20,6,game/GameEngine/Source/GameLogic/AI/AISkirmishPlayerAcquireEnemy.cpp,matched,retail export ordinal1792 ILT11CB1; existing inline provider; evidence=identity_evidence/00160b20-region2d-dimensions.md;model=gpt-6-astra;host=GreatFaram
 ?width@Region3D@@QBEMXZ,0x00012EA4,0x001066B0,6,game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp,matched,returns float width; existing inline COMDAT used by setWaterHeight; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ?width@VideoStream@@UAEHXZ,,0x006CF680,3,game/GameEngine/Source/GameClient/VideoPlayer.cpp,matched,icf-owner=?Get_Sort_Level@RenderObjClass@@UBEHXZ
@@ -133080,7 +133080,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ycck_cmyk_convert@D3DX@@YGXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z,,0x00AC6070,358,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdcolor.obj
 ?ycck_rgb_convert@D3DX@@YGXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z,,0x00AC7020,552,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdcolor.obj
 ?zero@Coord3D@@QAEXXZ,0x00029226,0x00083340,11,game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp,matched,sets x/y/z to zero; unchanged inline provider; export1818 ILT29226 routes to83340; existing COFF11B zero relocations;model=gpt-6-astra;host=GreatFaram
-?zero@ICoord3D@@QAEXXZ,0x000268C3,0x0045B890,11,game/Libraries/Source/WWVegas/WWMath/icoord.cpp,matched,sets x/y/z to zero
+?zero@ICoord3D@@QAEXXZ,0x000268C3,0x0045B890,11,game/Libraries/Source/math/icoord.cpp,matched,sets x/y/z to zero
 ?zero@Region3D@@QAEXXZ,0x0003652F,0x000BEC60,20,game/GameEngine/Source/GameLogic/Map/TerrainLogicSetWaterHeight.cpp,matched,sets bounds to zero; existing inline COMDAT used by setWaterHeight; removes region.cpp strong duplicate;model=gpt-6-astra;host=GreatFaram
 ?zero@Rva000A3500@@QBEEXZ,,0x000A3500,3,game/GameEngine/Source/Common/Rva000A33E0To000B51D0CarvedAccessors.cpp,matched,carved complete body opaque address-derived owner decoded ABI and caller thunk
 ?zero@Rva000A3510@@QBEEXZ,,0x000A3510,3,game/GameEngine/Source/Common/Rva000A33E0To000B51D0CarvedAccessors.cpp,matched,carved complete body opaque address-derived owner decoded ABI and caller thunk

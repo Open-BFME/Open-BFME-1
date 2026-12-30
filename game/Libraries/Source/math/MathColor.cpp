@@ -1,5 +1,5 @@
 // cl: /Igame/GameEngine/Source/Common
-#include "color.h"
+#include "../WWVegas/WWMath/color.h"
 
 #include "debug.h"
 

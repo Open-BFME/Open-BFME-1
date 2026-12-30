@@ -1,4 +1,4 @@
-#include "matrix4d.h"
+#include "../WWVegas/WWMath/matrix4d.h"
 
 #include <math.h>
 #include <string.h>

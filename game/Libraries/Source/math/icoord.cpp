@@ -1,5 +1,5 @@
 // cl: /Igame/GameEngine/Source/Common
-#include "icoord.h"
+#include "../WWVegas/WWMath/icoord.h"
 
 #include "debug.h"
 #include <math.h>

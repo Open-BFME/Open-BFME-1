@@ -1,6 +1,6 @@
 // Native matrix setters share this TU so Set(Coord3D) can inline SetIdentity.
-// The unrelated naked Set(Coord3D,float) remains in matrix4d.cpp.
-#include "matrix4d.h"
+// The axis-angle overload uses x87 instructions in MathMatrix4D.cpp.
+#include "../WWVegas/WWMath/matrix4d.h"
 
 Matrix4D &Matrix4D::Set(
     float m00, float m01, float m02, float m03,
