@@ -1,6 +1,12 @@
 // cl: /DNDEBUG /MD /EHsc
 
-void bfmeFreeBOG( void *block );
+// ILT thunk 0x000126FC (game/gen_small/thunks_008.cpp) jumps to ?bfmeGoDZFa@@YAXH@Z
+// (0x00564B50, game/GameEngine/Source/Common/BfmeConv799.cpp).
+extern void j_000126fc( void );
+static __forceinline void bfmeFreeBOG_Call( void *block )
+{
+	((void (__cdecl *)( void * ))j_000126fc)( block );
+}
 extern "C" void __identifier( "?bfmeGo1067A@@YAXHPAUBfmeN1067@@@Z" )() throw( ... );
 __forceinline void rva0058BED0Register( int id, int value )
 {
@@ -58,7 +64,7 @@ Rva0058BF70Owner::~Rva0058BF70Owner()
 {
 	if( !m_released )
 	{
-		bfmeFreeBOG( m_block );
+		bfmeFreeBOG_Call( m_block );
 		m_released = true;
 	}
 }

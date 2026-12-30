@@ -93,16 +93,15 @@ extern "C" Rva006C9270GlobalData *__identifier("?TheWritableGlobalData@@3PAVGlob
 bool Flag0133F42F;
 
 extern "C" void __identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" )() throw( ... );
-class Rva009EB7A0RefOwner
+// Call TextureBaseClass::Release_Ref directly instead of defining a wrapper
+// member ?Release_Ref@Rva009EB7A0RefOwner@@QAEXXZ (which emits a wrong COMDAT).
+static __forceinline void releaseRef009EB7A0( void *target )
 {
-public:
-	__forceinline void Release_Ref(  )
-	{
-		union { void (*symbol)(); void (Rva009EB7A0RefOwner::*member)(  ); } call;
-		call.symbol = &__identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" );
-		(this->*call.member)(  );
-	}
-};
+	typedef void (__fastcall *ReleaseFn)( void * );
+	((ReleaseFn)__identifier( "?Release_Ref@TextureBaseClass@@QAEXXZ" ))( target );
+}
+
+class Rva009EB7A0RefOwner;
 
 class Gen_0090E810
 {
@@ -115,7 +114,7 @@ protected:
 class BfmeHandleCX : public Gen_0090E810
 {
 public:
-	~BfmeHandleCX() { if (m_bfmeTarget) m_bfmeTarget->Release_Ref(); }
+	~BfmeHandleCX() { if (m_bfmeTarget) releaseRef009EB7A0(m_bfmeTarget); }
 };
 
 class Rva006FD440

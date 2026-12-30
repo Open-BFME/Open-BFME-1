@@ -72,7 +72,8 @@ public:
 		: StringBase<WideChar>(other) {}
 	~UnicodeString() {}
 
-	int getLength(void) const
+	// Inline length read directly (avoids emitting a losing COMDAT for UnicodeString::getLength).
+	__forceinline int getLength_Local(void) const
 	{
 		StringInlineData<WideChar> *data =
 			m_data;
@@ -148,7 +149,7 @@ void Gen0009FC90Owner::Rva0009FC90(void)
 
 	while (it != m_userNames.m_end)
 	{
-		names.concat(it->m_value.str(), it->m_value.getLength());
+		names.concat(it->m_value.str(), it->m_value.getLength_Local());
 
 		const WideChar *comma = g_Va010806D8;
 		names.concat(comma, wcslen(comma));

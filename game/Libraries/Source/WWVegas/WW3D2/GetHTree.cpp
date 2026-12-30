@@ -54,16 +54,18 @@ public:
 };
 
 extern "C" void __identifier("??0Gen00971730@@QAE@PAX@Z")() throw(...);
-class Rva00971730HierarchyReference
+// Local class name avoids emitting a losing COMDAT copy of
+// ??0Rva00971730HierarchyReference@@QAE@ABVRva009EBCE0AssetReference@@@Z.
+class Rva00971730HierarchyRef_Local
 {
 public:
-	__forceinline Rva00971730HierarchyReference(const Rva009EBCE0AssetReference &source)
+	__forceinline Rva00971730HierarchyRef_Local(const Rva009EBCE0AssetReference &source)
 	{
-		union { void (*symbol)(); void (Rva00971730HierarchyReference::*member)(const Rva009EBCE0AssetReference &); } call;
+		union { void (*symbol)(); void (Rva00971730HierarchyRef_Local::*member)(const Rva009EBCE0AssetReference &); } call;
 		call.symbol = &__identifier("??0Gen00971730@@QAE@PAX@Z");
 		(this->*call.member)(source);
 	}
-	~Rva00971730HierarchyReference()
+	~Rva00971730HierarchyRef_Local()
 	{
 		if (m_ptr != 0)
 			((TextureBaseClass *)m_ptr)->Release_Ref();
@@ -92,7 +94,7 @@ HTreeClass *Get_HTree(const char *name)
 	strcpy(lookup + 2, name);
 	_strlwr(lookup);
 
-	Rva00971730HierarchyReference owner(Rva009EBCE0_GetPrototype(lookup));
+	Rva00971730HierarchyRef_Local owner(Rva009EBCE0_GetPrototype(lookup));
 	if (owner.m_ptr == 0)
 		return 0;
 
