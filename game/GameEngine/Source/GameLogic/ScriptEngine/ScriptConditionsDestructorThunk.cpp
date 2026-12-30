@@ -8,7 +8,7 @@ extern "C" void __identifier( "?rva00067940@SubsystemInterface@@UAE_NH@Z" )() th
 extern "C" void __identifier( "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )() throw( ... );
 extern "C" void __identifier( "?UPDATE@SubsystemInterface@@QAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?Shutdown@ShdRendererClass@@SAXXZ" )() throw( ... );
+extern "C" void __identifier( "?reset@ScriptConditions@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva003220F0NoOp@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z" )() throw( ... );
 extern "C" void __identifier( "?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z" )() throw( ... );
@@ -64,7 +64,7 @@ public:
 	virtual ~ScriptConditions();
 public:
 	BFME_TABLE_SLOT( subsystemInterfaceSlot01, SubsystemInterface, "?UPDATE@SubsystemInterface@@QAEXXZ" )
-	BFME_TABLE_SLOT( subsystemInterfaceSlot04, SubsystemInterface, "?Shutdown@ShdRendererClass@@SAXXZ" )
+	BFME_TABLE_SLOT( subsystemInterfaceSlot04, SubsystemInterface, "?reset@ScriptConditions@@UAEXXZ" )
 	BFME_TABLE_SLOT( subsystemInterfaceSlot05, SubsystemInterface, "?Rva003220F0NoOp@@YAXXZ" )
 	BFME_TABLE_SLOT( subsystemInterfaceSlot09, SubsystemInterface, "?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z" )
 	BFME_TABLE_SLOT( subsystemInterfaceSlot10, SubsystemInterface, "?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z" )

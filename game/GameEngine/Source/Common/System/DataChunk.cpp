@@ -479,8 +479,12 @@ void (*bfme_user_parser_placement_delete)(void *, UserParser::UserParserMagicEnu
 // ?parse@DataChunkInput@@QAE_NPAX@Z
 // Body in DataChunk_parse.asm (exact 1006B retail).
 
+// Retail's deleteInstance is a plain delete through table slot 0; no retail body
+// is witnessed for Zero Hour's pool return (MemoryPool::freeBlock).
+struct RetailPoolObject { virtual ~RetailPoolObject(); };
+
 // clear the stack
-// ?clearChunkStack@DataChunkInput@@IAEXXZ present-unmatched
+// ?clearChunkStack@DataChunkInput@@IAEXXZ
 void DataChunkInput::clearChunkStack( void )
 {
 	InputChunk *c, *next;
@@ -488,7 +492,7 @@ void DataChunkInput::clearChunkStack( void )
 	for( c=m_chunkStack; c; c=next )
 	{
 		next = c->next;
-		c->deleteInstance();
+		delete reinterpret_cast<RetailPoolObject *>(c);
 	}
 
 	m_chunkStack = NULL;

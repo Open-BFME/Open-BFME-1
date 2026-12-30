@@ -40,7 +40,6 @@
 	}
 
 BFME_GLOBAL_STORE_TO( Rva0085A850, "gsiSocketInterface" )
-BFME_GLOBAL_STORE( Rva00882F80 )
 BFME_GLOBAL_STORE( Rva00892340 )
 BFME_GLOBAL_STORE( Rva00892360 )
 BFME_GLOBAL_STORE_TO( Rva008FE150, "?TextureBitDepth@DX8Wrapper@@1HA" )
@@ -55,7 +54,6 @@ BFME_GLOBAL_STORE_TO( Rva00782DF0, "?rva01346DD8@@3IA" )
 BFME_GLOBAL_STORE_TO( Rva00782E00, "?g_bfmeBlendSrc@@3HA" )
 BFME_GLOBAL_STORE( Rva00782E10 )
 
-int Rva00882F80::s_value;
 int Rva00892340::s_value;
 int Rva00892360::s_value;
 int Rva00937140::s_value;
@@ -152,22 +150,6 @@ public:
 int Rva009A58D0::get( void )
 {
 	return Rva009A58C0::s_value;
-}
-
-// 0x00882F70: `mov al,[0x0130E9F9] / ret`, directly before Rva00882F80, reads
-// the byte the memory-pool allocator owns (data_rows.csv ?g_rva0130E9F9@@3EA).
-// Unreferenced in retail.
-extern unsigned char g_rva0130E9F9;
-
-class Rva00882F70
-{
-public:
-	static unsigned char get( void );
-};
-
-unsigned char Rva00882F70::get( void )
-{
-	return g_rva0130E9F9;
 }
 
 // 0x00892350: `mov byte ptr [0x0133780C],1 / ret`, between the Rva00892340 and

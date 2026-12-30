@@ -69,6 +69,10 @@ private: \
 	virtual MemoryPool *getObjectMemoryPool() { return ARGCLASS::getClassMemoryPool(); } \
 public:
 
+// Retail's deleteInstance is a plain delete through table slot 0; no retail body
+// is witnessed for Zero Hour's pool return (MemoryPool::freeBlock).
+struct RetailPoolObject { virtual ~RetailPoolObject(); };
+
 #include "Common/GameEngine.h"
 #include "Common/MapObject.h"
 #include "Common/PlayerList.h"
@@ -128,7 +132,7 @@ public:
 	~ScriptConditionsObjectTypesTemp()
 	{
 		if (m_types)
-			m_types->deleteInstance();
+			delete reinterpret_cast<RetailPoolObject *>(m_types);
 	}
 };
 
@@ -169,7 +173,7 @@ public:
 TransportStatus::~TransportStatus() 
 { 
 	if (m_nextStatus) 
-		m_nextStatus->deleteInstance(); 
+		delete reinterpret_cast<RetailPoolObject *>(m_nextStatus); 
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -322,13 +326,7 @@ ScriptConditions::ScriptConditions()
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-// Matched via game/masm_dumps/ScriptConditions_dtor.asm @ 0x003244B0 (106B).
-// C++ kept for TU completeness; retail body is scalar-delete of s_transportStatuses
-// (not MemoryPool deleteInstance) then SubsystemInterface dtor — not emittable as ZH.
-ScriptConditions::~ScriptConditions()
-{
-	reset(); // just in case.
-}  // end ~ScriptConditions
+// ??1ScriptConditions@@UAE@XZ: retail body 0x003244B0 lives in ScriptConditionsDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 /** Init */
@@ -344,11 +342,11 @@ void ScriptConditions::init( void )
 //-------------------------------------------------------------------------------------------------
 /** Reset */
 //-------------------------------------------------------------------------------------------------
-// ?reset@ScriptConditions@@UAEXXZ present-unmatched
+// ?reset@ScriptConditions@@UAEXXZ
 void ScriptConditions::reset( void )
 {
 
-	s_transportStatuses->deleteInstance();
+	delete reinterpret_cast<RetailPoolObject *>(s_transportStatuses);
 	s_transportStatuses = NULL;
 	// Empty for now.  jba.
 }  // end reset

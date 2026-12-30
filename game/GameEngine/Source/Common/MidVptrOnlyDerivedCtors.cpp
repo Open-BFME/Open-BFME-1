@@ -98,7 +98,7 @@ extern "C" void __identifier("?init@ActionManager@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?reset@ActionManager@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?update@ActionManager@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?UPDATE@SubsystemInterface@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?Shutdown@ShdRendererClass@@SAXXZ")() throw(...);
+extern "C" void __identifier("?reset@ScriptConditions@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Rva003220F0NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z")() throw(...);
 extern "C" void __identifier("?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z")() throw(...);
@@ -181,7 +181,7 @@ extern "C" void __identifier("?name@Rva009728A0Named@@QBEPBDXZ")() throw(...);
 #define Rva00324490_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( init, Rva00324490, "?UPDATE@SubsystemInterface@@QAEXXZ" ) \
-	BFME_TABLE_SLOT( reset, Rva00324490, "?Shutdown@ShdRendererClass@@SAXXZ" ) \
+	BFME_TABLE_SLOT( reset, Rva00324490, "?reset@ScriptConditions@@UAEXXZ" ) \
 	BFME_TABLE_SLOT( update, Rva00324490, "?Rva003220F0NoOp@@YAXXZ" ) \
 	BFME_TABLE_SLOT( handle, Rva00324490, "?evaluate@Rva0032D720@@QAE_NPAVCondition@@@Z" ) \
 	BFME_TABLE_SLOT( handle1, Rva00324490, "?evaluateSkirmishCommandButtonIsReady@ScriptConditions@@MAE_NPAVParameter@@00_N@Z" ) \

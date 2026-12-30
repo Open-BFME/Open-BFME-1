@@ -234,21 +234,7 @@ SpecialPowerStore::SpecialPowerStore( void )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/SpecialPowerStoreDestructorThunk.cpp
-// ??1SpecialPowerStore@@ present-unmatched
-SpecialPowerStore::~SpecialPowerStore( void )
-{
-
-	// delete all templates
-	for( Int i = 0; i < m_specialPowerTemplates.size(); ++i )
-		m_specialPowerTemplates[ i ]->deleteInstance();
-
-	// erase the list
-	m_specialPowerTemplates.clear();
-
-	// set our count to zero
-	m_nextSpecialPowerID = 0;
-
-}  // end ~SpecialPowerStore
+// ??1SpecialPowerStore@@UAE@XZ: retail body 0x000EBD30 lives in SpecialPowerStoreDestructorThunk.cpp; the Zero Hour body here was a second strong definition.
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

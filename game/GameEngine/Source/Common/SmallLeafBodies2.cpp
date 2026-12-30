@@ -134,8 +134,6 @@ extern unsigned char g_aptPalantirClosed;
 extern bool g_bfmeDirtyCU;
 extern unsigned char g_aptLivingWorldVisible;
 extern unsigned char g_aptLivingWorldInitialized;
-extern unsigned char g_Va0130E9F8;
-extern unsigned char g_Va01336E7C;
 class WW3D
 {
 public:
@@ -193,16 +191,6 @@ unsigned char Rva0078AE10GetFlag( void )
 unsigned char Rva007D6BE0GetFlag( void )
 {
 	return (*reinterpret_cast<unsigned char *>(&g_bfmeDirtyCU));
-}
-
-unsigned char Rva00882F40GetFlag( void )
-{
-	return g_Va0130E9F8;
-}
-
-unsigned char Rva0088CDF0GetFlag( void )
-{
-	return g_Va01336E7C;
 }
 
 // mov dword ptr [<address>],<immediate> / ret -- a fixed dword written to

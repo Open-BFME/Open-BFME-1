@@ -280,3 +280,56 @@ void *MemoryPool::_Allocate(unsigned int size, MemoryPool::AllocType type)
     return block + 1;
 }
 #pragma optimize("", on)
+
+// Retail 0x00882F20..0x00882F8A: the allocator's switches, one block after the
+// entry points (BFME 2 keeps their counterparts in the same unit). The names
+// stay address-derived. The guard-word count is file-static above, so its only
+// setter, 0x00882F80, has to live here.
+extern unsigned char g_Va0130E9F8;
+
+void Rva00882F20SetFlag( void )
+{
+	g_Va0130E9F8 = 0x01;
+}
+
+void Rva00882F30SetFlag( void )
+{
+	g_Va0130E9F8 = 0x00;
+}
+
+unsigned char Rva00882F40GetFlag( void )
+{
+	return g_Va0130E9F8;
+}
+
+void Rva00882F50SetFlag( void )
+{
+	g_rva0130E9F9 = 0x01;
+}
+
+void Rva00882F60SetFlag( void )
+{
+	g_rva0130E9F9 = 0x00;
+}
+
+class Rva00882F70
+{
+public:
+	static unsigned char get( void );
+};
+
+unsigned char Rva00882F70::get( void )
+{
+	return g_rva0130E9F9;
+}
+
+class Rva00882F80
+{
+public:
+	static void store( int value );
+};
+
+void Rva00882F80::store( int value )
+{
+	Rva0130EA00GuardWords = value;
+}
