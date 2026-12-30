@@ -26940,5 +26940,15 @@
   "after_sha256": "89953624d6505b1bec39d2da301edcf49837077977c3f8599ef38ff8d69cb2f2",
   "evidence": "targets/game/reverse/identity_evidence/0062ea60-online-start-moved.md",
   "reason": "Not a rename. A numbered table slot of a private view in the removed unit is paired with the declaration of the online start."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Rva004C0560.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/GUICallbacks/Rva004C0560.cpp",
+  "old_name": "__identifier",
+  "new_name": "j_000225ed",
+  "before_sha256": "6e45f1ca6f30c14dfb617c75baf5243659bf1d56f9223a52e180f7a6dd7e1b67",
+  "after_sha256": "a6e6f2fa07d2e2354b6c8bd2465f656a3d1830bced6676a6b08da1c93d8c52f8",
+  "evidence": "targets/game/reverse/identity_evidence/004c0560-command-transition.md",
+  "reason": "The checker pairs the __identifier keyword with the existing linker thunk. The BFME 1 call goes to 000225ED. The named ControlBar member at 004A6520 is still the final callee."
  }
 ]
