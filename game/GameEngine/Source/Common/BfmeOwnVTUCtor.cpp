@@ -17,9 +17,15 @@
 // inlines (matching the zero-store shape) but whose destructor stays
 // out-of-line (declared, not defined here) to force that unwind path.
 
-void bfmeInit1182(void);
-
 class File;
+
+// The class's real name; its proven members are in Libraries/Source/file/TextFile.cpp.
+class TextFile
+{
+public:
+	static void rva009CB970();
+	bool ParseFile(File *file);
+};
 
 // Three words with a real destructor -- forces the SEH unwind frame retail
 // shows, and the "this" stash to [esp+4] lands right after this subobject
@@ -65,7 +71,6 @@ public:
 	BfmeOwnVTU(int state);
 	virtual ~BfmeOwnVTU();
 
-	bool bfmeApplyVTU(File *file);
 
 private:
 	BfmeOwnVTUHead m_head;	// +0x4 .. +0xc
@@ -74,6 +79,6 @@ private:
 
 BfmeOwnVTU::BfmeOwnVTU(int state)
 {
-	bfmeInit1182();
-	bfmeApplyVTU((File *)state);
+	TextFile::rva009CB970();
+	((TextFile *)this)->ParseFile((File *)state);
 }

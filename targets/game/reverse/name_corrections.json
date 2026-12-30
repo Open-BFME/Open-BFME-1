@@ -27070,5 +27070,75 @@
   "after_sha256": "d124c86e855a3366f6c5d4d164af95d99aaa9598633ad1371f7c91bb1fa5f1f2",
   "evidence": "targets/game/reverse/identity_evidence/file-library-helpers.md",
   "reason": "The old name claimed ArchivedFileInfo's tree. That tree's _S_minimum is 0x009CE7A0, inside the file library; 0x000BEE30 lies among another map's functions, whose element type is not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/INI/INIPrepFile.cpp",
+  "new_path": "game/Libraries/Source/ini/INI.cpp",
+  "old_name": "hashMacroName",
+  "new_name": "Rva00850790Hash",
+  "before_sha256": "ad1e379a77ca0f2c6d888c693155ee00f133a5f5f4860332c10ed2d0b489b0a2",
+  "after_sha256": "7b98e17947021124b04790de2a29a2154f2b6d686ae2e57b09613b973c577043",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "One body, two names. The ledger row at 0x00850790 is Rva00850790Hash; hashMacroName was the private name of its copy inside the prepFile view. INI.cpp now has the one function under the row's name, which only the naming lane may change."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva009CBCC0BaseCtor.cpp",
+  "new_path": "game/Libraries/Source/file/TextFile.cpp",
+  "old_name": "m_storage",
+  "new_name": "rva009CB970",
+  "before_sha256": "86e714178fd9315ba394ae89629c1e8a553e2999d1f9b9da61f1f286abfe9d5a",
+  "after_sha256": "882ca1e29f34dd7f469d0fd5fbead7110055bafbc49b6c798388f3628ac7cdca",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-textfile.md",
+  "reason": "Not a rename. The member of the removed vector view is paired with TextFile's own function at 0x009CB970, which kept its name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp",
+  "old_name": "invoke",
+  "new_name": "bfmeForward",
+  "before_sha256": "285cf32d70a2bd0775c08c22a48cf5c507d46f413d811879f676d49defa8326f",
+  "after_sha256": "a7dbe7a29a3c7b57e1eea6567826988dfa736133c75a140fb7e70da55afca169",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "Not a rename. The class Rva00851340 and its invoke left with the forwarder at 0x00852290, now _Destroy of the macro table's element; the checker pairs them with the next class in the file."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "Rva00850730Next",
+  "before_sha256": "0b7a626a8dad7c6ea0e6f48c7fb94fc98f820e12d1290aef90e33b27c3319773",
+  "after_sha256": "cb96321f56dc6451bd4c3844cf18958191a0641b707b515421dcb92dc0834d37",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "The old name said only that the body reads a dword; get stood on an address-named class. It is an accessor of BlockParse, next to its list head, and the new name says which field while it keeps the address. No original name is known."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "getSepsPercent",
+  "new_name": "dup_000c7eb0",
+  "before_sha256": "541ec7b778b18cb2405a12ebd5d6df18af89b37f18428d6a317d75f7b1ffac02",
+  "after_sha256": "583f79ff2ea73f99759118d08b758133808fadd9c7b7e4d7b3db2336c11be69f",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "INI::getSepsPercent is 0x00850760, in INI.cpp's block directly before isEOF as in Zero Hour's INI.h. ilt_oracle contradicts the name at 0x000C7EB0 (3.3e-04), an equal body whose class is not known."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "Rva00850740Token",
+  "before_sha256": "5926377574ba3d9f11b74fa2ff52beb854062ed977709c290515d2766fc0f0f0",
+  "after_sha256": "7ded290f74b42fe9034cfbb2c190a4425b59156ea7eacaeb3474f36c8753e8ef",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "The old name said only that the body reads a dword; get stood on an address-named class. It is an accessor of BlockParse, next to its list head, and the new name says which field while it keeps the address. No original name is known."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "Rva00850750Parse",
+  "before_sha256": "ddc4c9a015660e75f215c5a7ece21b92b78118fb1027dccb500587d9180963ce",
+  "after_sha256": "a77d5752e53777c609035363a9b3770ca072e836016594817cda3053ea4544c6",
+  "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
+  "reason": "The old name said only that the body reads a dword; get stood on an address-named class. It is an accessor of BlockParse, next to its list head, and the new name says which field while it keeps the address. No original name is known."
  }
 ]

@@ -31,9 +31,6 @@ void Rva0081D460Noop() {}
 void Rva0081D510Noop() {}
 void Rva0081D5F0Noop() {}
 void Rva00831F80Noop() {}
-void Rva00850CC0Noop() {}
-void Rva00850CD0Noop() {}
-void Rva00851190Noop() {}
 void Rva0085C620Noop() {}
 void Rva0085C670Noop() {}
 void Rva0085CE20Noop() {}
@@ -170,12 +167,6 @@ void Rva009AC540Noop() {}
 void Rva009C8580Noop() {}
 void Rva009C8590Noop() {}
 void Rva009C85A0Noop() {}
-void Rva009CB9F0Noop() {}
-void Rva009CBA30Noop() {}
-void Rva009CBB60Noop() {}
-void Rva009CBC50Noop() {}
-void Rva009CBCF0Noop() {}
-void Rva009CBD10Noop() {}
 void Rva009D6F30Noop() {}
 void Rva009D6F40Noop() {}
 void Rva009D6F70Noop() {}

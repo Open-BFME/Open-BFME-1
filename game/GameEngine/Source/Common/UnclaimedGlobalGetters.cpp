@@ -59,7 +59,6 @@ int Rva008FD5F0Global() { return __identifier("?ResolutionWidth@DX8Wrapper@@1HA"
 int Rva008FD600Global() { return __identifier("?ResolutionHeight@DX8Wrapper@@1HA"); }
 void *Rva008A4B00Global() { return g_bfmeFallbackDB; }
 void *Rva008A4B10Global() { return g_bfmeFallbackDB; }
-void *Rva00850720Global() { return theBlockParseList; }
 bool Rva0090C7F0Global() { return __identifier("?IsInitted@DX8Wrapper@@1_NA"); }
 
 // 0x0134050D is DX8Wrapper::IsWindowed, a protected static (data_rows.csv

@@ -72,25 +72,6 @@ public:
 	BfmePairDE *m_bfmeFinish;				// +0x04
 };
 
-class Gen_009CBC90
-{
-public:
-	int bfmeAt(int index) const;
-
-private:
-	int m_bfmeHead[2];					// +0x00
-	BfmeVecDE m_bfmeVector;					// +0x08
-};
-
-// ?bfmeAt@Gen_009CBC90@@QBEHH@Z
-int Gen_009CBC90::bfmeAt(int index) const
-{
-	if (index < m_bfmeVector.bfmeSize())
-		return m_bfmeVector.bfmeAt(index).m_bfmeSecond;
-
-	return 0;
-}
-
 // The copy is the compiler's own memcpy, not hand-written assembly: only the
 // intrinsic puts the register saves between the argument loads.
 extern "C" void * __cdecl memcpy(void *destination, const void *source, unsigned int bytes);

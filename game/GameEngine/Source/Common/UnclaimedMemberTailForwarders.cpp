@@ -31,7 +31,6 @@ class LanTheaterEmulator { public: void notifyAddress( Rva00809500Entry *entry )
 class Gen_007e86c0 { public: void m(); };
 class Rva00826840Owner { public: void resetTables(); };
 class Gen_0094BFB0 { public: void bfmeForward(); };
-class Rva00851340 { public: void invoke(); };
 class BfmeThingCFB { public: void bfmeGoCFB(); };
 
 // mov ecx,[ecx+<disp>] / jmp
@@ -72,7 +71,6 @@ void Rva007F93D0Forward::forward() { m_member.m(); }
 // mov ecx,[esp+4] / jmp
 void Rva008231B0Forward( Rva00826840Owner *target ) { target->resetTables(); }
 void Rva0094C640Forward( Gen_0094BFB0 *target ) { target->bfmeForward(); }
-void Rva00852290Forward( Rva00851340 *target ) { target->invoke(); }
 void Rva008FF900Forward( BfmeThingCFB *target ) { target->bfmeGoCFB(); }
 
 // Two more embedded-member forwarders, both `add ecx,0x1C / jmp`, unreferenced

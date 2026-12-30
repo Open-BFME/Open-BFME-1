@@ -1,41 +1,17 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The vtable at 0x010E75C0 belongs to the twelve-byte FX particle-system
 // service created by the retail factory.  Its slot 8 body loads the FX
 // particle-system definitions through the three-string INI entry point.
 
-template <typename T>
-class StringBase
-{
-private:
-	friend class BFMERetailAsciiString;
-	StringBase(const T *text);
-	StringBase(const StringBase<T> &other);
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	// A template, so the emitted forwarder does not take the plain constructor's
-	// name; retail calls the StringBase<char> body 0x00888BC0 directly.
-	template <typename Text>
-	BFMERetailAsciiString(Text text) : StringBase<char>(text) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: StringBase<char>(other) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class INI
 {
 public:
 	INI();
 	~INI();
-	void load(BFMERetailAsciiString file, BFMERetailAsciiString block,
-		BFMERetailAsciiString name, int loadType, int reload);
+	bool load(AsciiString file, AsciiString block,
+		AsciiString name, int loadType, int reload);
 
 private:
 	char m_unported[0x848];
@@ -60,10 +36,7 @@ void Rva010E75C0FXParticleSystemManager::Rva00339330LoadFXParticleSystem(
 {
 	reset();
 	INI ini;
-	ini.load(BFMERetailAsciiString("Data\\INI\\FXParticleSystem.ini"),
-		BFMERetailAsciiString("FXParticleSystem"),
-		BFMERetailAsciiString(name), 1, 0);
+	ini.load(AsciiString("Data\\INI\\FXParticleSystem.ini"),
+		AsciiString("FXParticleSystem"),
+		AsciiString(name), 1, 0);
 }
-
-// 0x00853B30: the matched loader returns a flag this caller ignores.
-#pragma comment(linker, "/alternatename:?load@INI@@QAEXVBFMERetailAsciiString@@00HH@Z=?load@INI@@QAE_NVBFMERetailAsciiString@@00HH@Z")

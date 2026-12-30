@@ -31,7 +31,6 @@ struct Rva009264E0Element { char m_bytes[ 32 ]; };
 struct Rva00943980Element { char m_bytes[ 8 ]; };
 struct Rva009A1930Element { char m_bytes[ 8 ]; };
 struct Rva009A1960Element { char m_bytes[ 8 ]; };
-struct Rva009CBBD0Element { char m_bytes[ 8 ]; };
 struct Rva009ECF30Element { char m_bytes[ 4 ]; };
 struct Rva009ECF90Element { char m_bytes[ 4 ]; };
 struct Rva009ECFC0Element { char m_bytes[ 4 ]; };
@@ -52,7 +51,6 @@ template Rva009264E0Element *_STL::allocator<Rva009264E0Element>::allocate( size
 template Rva00943980Element *_STL::allocator<Rva00943980Element>::allocate( size_t, const void * );
 template Rva009A1930Element *_STL::allocator<Rva009A1930Element>::allocate( size_t, const void * );
 template void _STL::allocator<Rva009A1960Element>::deallocate( Rva009A1960Element *, size_t );
-template Rva009CBBD0Element *_STL::allocator<Rva009CBBD0Element>::allocate( size_t, const void * );
 template Rva009ECF30Element *_STL::allocator<Rva009ECF30Element>::allocate( size_t, const void * );
 template Rva009ECF90Element *_STL::allocator<Rva009ECF90Element>::allocate( size_t, const void * );
 template void _STL::allocator<Rva009ECFC0Element>::deallocate( Rva009ECFC0Element *, size_t );

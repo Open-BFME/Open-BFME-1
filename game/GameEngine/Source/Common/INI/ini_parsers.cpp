@@ -45,385 +45,34 @@
 #include "PreRTS.h"
 #include "Common/INI.h"
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseIndexList( INI* ini, void * /*instance*/, void *store, const void* userData )
-{
-	ConstCharPtrArray nameList = (ConstCharPtrArray)userData;
-	*(Int *)store = scanIndexList(ini->getNextToken(), nameList);
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseByteSizedIndexList( INI* ini, void * /*instance*/, void *store, const void* userData )
-{
-	ConstCharPtrArray nameList = (ConstCharPtrArray)userData;
-	Int value = scanIndexList(ini->getNextToken(), nameList);
-	if (value < 0 || value > 255)
-	{
-		DEBUG_CRASH(("Bad index list INI::parseByteSizedIndexList"));
-		// retail throws a plain int 1 here, not ERROR_BUG: the ThrowInfo these sites
-		// push (0x012454C0) describes ".H" (int), and ERROR_BUG really is 0xdead0001
-		// in BFME -- ini.cpp's matched parseScience carries that immediate.
-		throw 1;
-	}
-	*(Byte *)store = (Byte)value;
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseLookupList( INI* ini, void * /*instance*/, void *store, const void* userData )
-{
-	ConstLookupListRecArray lookupList = (ConstLookupListRecArray)userData;
-	*(Int *)store = scanLookupList(ini->getNextToken(), lookupList);
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseByte( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Int value = scanInt(token);
-	if (value < -128 || value > 127)
-	{
-		DEBUG_CRASH(("Bad value INI::parseByte"));
-		// retail throws a plain int 1 here, not ERROR_BUG: the ThrowInfo these sites
-		// push (0x012454C0) describes ".H" (int), and ERROR_BUG really is 0xdead0001
-		// in BFME -- ini.cpp's matched parseScience carries that immediate.
-		throw 1;
-	}
-	*(Byte *)store = (Byte)value;
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseUnsignedByte( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Int value = scanInt(token);
-	if (value < 0 || value > 255)
-	{
-		DEBUG_CRASH(("Bad value INI::parseUnsignedByte"));
-		// retail throws a plain int 1 here, not ERROR_BUG: the ThrowInfo these sites
-		// push (0x012454C0) describes ".H" (int), and ERROR_BUG really is 0xdead0001
-		// in BFME -- ini.cpp's matched parseScience carries that immediate.
-		throw 1;
-	}
-	*(Byte *)store = (Byte)value;
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseShort( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Int value = scanInt(token);
-	if (value < -32768 || value > 32767)
-	{
-		DEBUG_CRASH(("Bad value INI::parseShort"));
-		// retail throws a plain int 1 here, not ERROR_BUG: the ThrowInfo these sites
-		// push (0x012454C0) describes ".H" (int), and ERROR_BUG really is 0xdead0001
-		// in BFME -- ini.cpp's matched parseScience carries that immediate.
-		throw 1;
-	}
-	*(Short *)store = (Short)value;
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseUnsignedShort( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Int value = scanInt(token);
-	if (value < 0 || value > 65535)
-	{
-		DEBUG_CRASH(("Bad value INI::parseUnsignedShort"));
-		// retail throws a plain int 1 here, not ERROR_BUG: the ThrowInfo these sites
-		// push (0x012454C0) describes ".H" (int), and ERROR_BUG really is 0xdead0001
-		// in BFME -- ini.cpp's matched parseScience carries that immediate.
-		throw 1;
-	}
-	*(UnsignedShort *)store = (UnsignedShort)value;
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseUnsignedInt( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	*(UnsignedInt *)store = scanUnsignedInt(token);
 
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseReal( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	*(Real *)store = scanReal(token);
 
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseAngleReal( INI *ini, void * /*instance*/, 
-																			void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
 
-	const Real RADS_PER_DEGREE = PI / 180.0f;
-	*(Real *)store = scanReal( token ) * RADS_PER_DEGREE;
 
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseBool( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	*(Bool*)store = INI::scanBool(ini->getNextToken());
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::parseBitInInt32( INI *ini, void *instance, void *store, const void* userData )
-{
-	UnsignedInt* s = (UnsignedInt*)store;
-	UnsignedInt mask = (UnsignedInt)userData;
-
-	if (INI::scanBool(ini->getNextToken()))
-		*s |= mask;
-	else
-		*s &= ~mask;
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::parsePercentToReal( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken(ini->getSepsPercent());
-	Real *theReal = (Real *)store;
-	*theReal = scanPercentToReal(token);
-
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::parsePositiveNonZeroReal( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	*(Real *)store = scanReal(token);
-	if (*(Real *)store <= 0.0f)
-		throw INIException(3, "invalid Real value %1.7f -- expected > 0", *(Real *)store);
-
-}
-
-//-------------------------------------------------------------------------------------------------
-const char* INI::getNextSubToken(const char* expected)
-{
-	const char* token = getNextToken(getSepsColon());
-	if (stricmp(token, expected) != 0)
-		throw INIException(3, "Expected '%s' but found '%s'", expected, token);
-	return getNextToken(getSepsColon());
-}
 
 //-------------------------------------------------------------------------------------------------
 // INI::parseBitString32: the retail body lives in INI_parseBitString32_Thunk.cpp.
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseRGBColor( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char* names[3] = { "R", "G", "B" };
-	Int colors[3];
-	for( Int i = 0; i < 3; i++ )
-	{
-		colors[i] = scanInt(ini->getNextSubToken(names[i]));
-		if( colors[ i ] < 0 || colors[ i ] > 255 )
-			throw INIException(3, "color value %s=%i out of range (0..255)", names[i], colors[i]);
-	}
 
-	// Retail multiplies by the 1/255 constant at 0x0107C64C rather than dividing.
-	RGBColor *theColor = (RGBColor *)store;
-	theColor->red		= (Real)colors[ 0 ] * (1.0f / 255.0f);
-	theColor->green = (Real)colors[ 1 ] * (1.0f / 255.0f);
-	theColor->blue	= (Real)colors[ 2 ] * (1.0f / 255.0f);
 
-}
 
-//-------------------------------------------------------------------------------------------------
-void INI::parseRGBAColorInt( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char* names[4] = { "R", "G", "B", "A" };
-	Int colors[4];
-	for( Int i = 0; i < 4; i++ )
-	{
-		const char* token = ini->getNextTokenOrNull(ini->getSepsColon());
-		if (token == NULL)
-		{
-			if (i < 3)
-				throw INIException(3, "can't omit value for color %s", names[i]);
-			else
-			{
-				// it's ok for A to be omitted.
-				colors[i] = 255;
-			}
-		}
-		else
-		{
-			// if present, the token must match.
-			if (stricmp(token, names[i]) != 0)
-				throw INIException(3, "expected '%s'", names[i]);
-			colors[i] = scanInt(ini->getNextToken(ini->getSepsColon()));
-		}
-		if( colors[ i ] < 0 || colors[ i ] > 255 )
-			throw INIException(3, "color value %s=%i out of range (0..255)", names[i], colors[i]);
-	}
 
-	//
-	// assign the color components to the "RGBColorInt" pointer at 'store', keep
-	// the numbers as between 0 and 255
-	//
-	RGBAColorInt *theColor = (RGBAColorInt *)store;
-	theColor->red		= colors[ 0 ];
-	theColor->green = colors[ 1 ];
-	theColor->blue	= colors[ 2 ];
-	theColor->alpha = colors[ 3 ];
 
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::parseColorInt( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char* names[4] = { "R", "G", "B", "A" };
-	Int colors[4];
-	for( Int i = 0; i < 4; i++ )
-	{
-		const char* token = ini->getNextTokenOrNull(ini->getSepsColon());
-		if (token == NULL)
-		{
-			if (i < 3)
-				throw INIException(3, "can't omit value for color %s", names[i]);
-			else
-			{
-				// it's ok for A to be omitted.
-				colors[i] = 255;
-			}
-		}
-		else
-		{
-			// if present, the token must match.
-			if (stricmp(token, names[i]) != 0)
-				throw INIException(3, "expected '%s'", names[i]);
-			colors[i] = scanInt(ini->getNextToken(ini->getSepsColon()));
-		}
-		if( colors[ i ] < 0 || colors[ i ] > 255 )
-			throw INIException(3, "color value %s=%i out of range (0..255)", names[i], colors[i]);
-	}
-
-	//
-	// assign the color components to the "Color" pointer at 'store', keep
-	// the numbers as between 0 and 255
-	//
-	Color *theColor = (Color *)store;
-	*theColor = GameMakeColor(colors[0], colors[1], colors[2], colors[3]);
-
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// BFME-2 donor2a0f7acb06 INI_getNextQuotedAsciiString.cpp supplies bufferzero.
-// BFME-1 StringBase<char> setters receive explicit source lengths.
-// Native named callers and RET4 at8516CE ending8516D0 establish401B.
-AsciiString INI::getNextQuotedAsciiString()
-{
-	AsciiString result;
-	char buff[INI_MAX_CHARS_PER_LINE];
-	buff[0]=0;
-
-	const char *token = getNextTokenOrNull();	// if null, just leave an empty string
-	if (token != NULL)
-	{
-		if (token[0] != '\"') 
-		{	
-			// if token is simply "
-			((StringBase<char> *)&result)->set(token,strlen(token));	// Start following the "
-		}
-		else
-		{	int strLen=0;
-			Bool done=FALSE;
-			if ((strLen=strlen(token)) > 1)
-			{
-				strcpy(buff, &token[1]);	//skip the starting quote
-				//Check for end of quoted string.  Checking here fixes cases where quoted string on same line with other data.
-				if (buff[strLen-2]=='"')	//skip ending quote if present
-				{	buff[strLen-2]='\0';
-					done=TRUE;
-				}
-			}
-
-			if (!done)
-			{
-				token = getNextToken(getSepsQuote());
-				
-				if (strlen(token) > 1 && token[1] != '\t')
-				{
-					strcat(buff, " ");
-					strcat(buff, token);
-				}
-				else
-				{	Int buflen=strlen(buff);
-					if (buff[buflen-1]=='\"')
-						buff[buflen-1]='\0';
-				}
-			}
-			((StringBase<char> *)&result)->set(buff,strlen(buff));
-		}
-	}
-	return result;
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::initFromINI( void *what, const FieldParse* parseTable )
-{
-	MultiIniFieldParse p;
-	p.add(parseTable);
-	initFromINIMulti(what, p);
-}
-
-//-------------------------------------------------------------------------------------------------
-void INI::initFromINIMultiProc( void *what, BuildMultiIniFieldProc proc )
-{
-	MultiIniFieldParse p;
-	(*proc)(p);
-	initFromINIMulti(what, p);
-}
 
 //-------------------------------------------------------------------------------------------------
 // INI::parseBitString8: the retail body lives in INI_parseBitString32_Thunk.cpp.
 
-//-------------------------------------------------------------------------------------------------
-/*static*/ Int INI::scanIndexList(const char* token, ConstCharPtrArray nameList)
-{
-	if( nameList == NULL || nameList[ 0 ] == NULL )
-		throw INIException(2, "INTERNAL ERROR! scanIndexList: No name list provided!");
 
-	// search for matching name
-	Int count = 0;
-	for(ConstCharPtrArray name = nameList; *name; name++, count++ )
-	{
-		if( stricmp( *name, token ) == 0 )
-		{
-			return count;
-		}
-	}
-
-	throw INIException(3, "Token '%s' is not a valid member of the index list", token);
-}
-
-//-------------------------------------------------------------------------------------------------
-// BFME reports both failures as INIException with a formatted message rather
-// than ZH's bare error codes; the two message strings below are transcribed
-// from retail (0x011303E0 and 0x01130418), and the leading count is the
-// argument count the varargs ctor takes.
-/*static*/ Int INI::scanLookupList(const char* token, ConstLookupListRecArray lookupList)
-{
-	if( lookupList == NULL || lookupList[ 0 ].name == NULL )
-		throw INIException(2, "INTERNAL ERROR! scanLookupList: No name list provided!");
-
-	// search for matching name
-	for( const LookupListRec* lookup = &lookupList[0]; lookup->name; lookup++ )
-	{
-		if( stricmp( lookup->name, token ) == 0 )
-			return lookup->value;
-	}
-
-	throw INIException(3, "Token '%s' is not a valid member of the lookup list", token);
-}
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -455,15 +104,6 @@ void bfme_force_multi_ini_field_parse_add_emission(MultiIniFieldParse &p, const 
 //-------------------------------------------------------------------------------------------------
 // Retail INI::~INI (0x008512E0) is provided by INIDestructorThunk.cpp.
 
-//-------------------------------------------------------------------------------------------------
-// Was a naked byte dump in ini.cpp. Retail inlines getNextToken here
-// (the body carries m_seps at +0x414 and getNextToken's own "Expected additional
-// data after '%s'" throw) but calls scanInt out of line at 0x00852620, which is
-// exactly what this TU's header gives.
-void INI::parseInt( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	*(Int *)store = scanInt(ini->getNextToken());
-}
 
 //-------------------------------------------------------------------------------------------------
 // Every integer INI field lands here. BFME first runs the token through the
@@ -473,39 +113,8 @@ void INI::parseInt( INI* ini, void * /*instance*/, void *store, const void* /*us
 Int bfme_force_ini_scan_int_emission(const char *token) { return INI::scanInt(token); }
 #pragma auto_inline(on)
 
-//-------------------------------------------------------------------------------------------------
-/*static*/ Real INI::scanReal(const char* token)
-{
-	Real value;
-	const char *text = preprocessMacro(token);
-	if (sscanf(text, "%f", &value) != 1)
-		throw INIException(3, "Expected floating point value or predefined macro, but found '%s'", text);
-	return value;
-}
 
-//-------------------------------------------------------------------------------------------------
-/*static*/ UnsignedInt INI::scanUnsignedInt(const char* token)
-{
-	UnsignedInt value;
-	const char *text = preprocessMacro(token);
-	if (sscanf(text, "%u", &value) != 1)
-		throw INIException(3, "Expected unsigned integer value or predefined macro, but found '%s'", text);
-	return value;
-}
 
-//-------------------------------------------------------------------------------------------------
-// Note the error reports the ORIGINAL token, not the macro-substituted text --
-// retail pushes the incoming argument here where scanInt/scanReal push the
-// substituted string.
-/*static*/ Bool INI::scanBool(const char* token)
-{
-	const char *text = preprocessMacro(token);
-	if (stricmp(text, "yes") == 0)
-		return TRUE;
-	if (stricmp(text, "no") == 0)
-		return FALSE;
-	throw INIException(3, "invalid boolean token %s -- expected Yes or No", token);
-}
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -552,3 +161,16 @@ void *forceIniParsersGetNthFieldParse() { const FieldParse *(MultiIniFieldParse:
 void *forceIniParsersGetNthExtraOffset() { UnsignedInt (MultiIniFieldParse::*f)(Int) const = &MultiIniFieldParse::getNthExtraOffset; return *(void **)&f; }
 // ?forceIniParsersGetSeps@@YAPAXXZ absent-from-retail
 void *forceIniParsersGetSeps() { const char *(INI::*f)(void) const = &INI::getSeps; return *(void **)&f; }
+
+// These rows are inline members the parsers used here before they moved to
+// Libraries/Source/ini/INI.cpp; each needs one out-of-line use to be emitted.
+// ?forceIniParsersGetSepsColon@@YAPAXXZ absent-from-retail
+void *forceIniParsersGetSepsColon() { const char *(INI::*f)(void) const = &INI::getSepsColon; return *(void **)&f; }
+// ?forceIniParsersGetSepsPercent@@YAPAXXZ absent-from-retail
+void *forceIniParsersGetSepsPercent() { const char *(INI::*f)(void) const = &INI::getSepsPercent; return *(void **)&f; }
+// ?forceIniParsersGameMakeColor@@YAPAXXZ absent-from-retail
+void *forceIniParsersGameMakeColor() { return (void *)&GameMakeColor; }
+#pragma inline_depth(0)
+// ?forceIniParsersMultiCtor@@YAHXZ absent-from-retail
+Int forceIniParsersMultiCtor() { MultiIniFieldParse p; return p.getCount(); }
+#pragma inline_depth()

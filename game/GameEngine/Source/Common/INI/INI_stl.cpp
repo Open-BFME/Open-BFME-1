@@ -167,30 +167,6 @@ static const BlockParse theTypeTable[] =
 };
 
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-// PRIVATE FUNCTIONS //////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////////////
-Bool INI::isValidINIFilename( const char *filename )
-{
-	if( filename == NULL )
-		return FALSE;
-
-	Int len = strlen( filename );
-	if( len < 3 )
-		return FALSE;
-
-	if( filename[ len - 1 ] != 'I' && filename[ len - 1 ] != 'i' )
-		return FALSE;
-
-	if( filename[ len - 2 ] != 'N' && filename[ len - 2 ] != 'n' )
-		return FALSE;
-
-	if( filename[ len - 3 ] != 'I' && filename[ len - 3 ] != 'i' )
-		return FALSE;
-
-	return TRUE;
-
-} 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
@@ -204,92 +180,7 @@ Bool INI::isValidINIFilename( const char *filename )
 //-------------------------------------------------------------------------------------------------
 // Retail INI::~INI (0x008512E0) is provided by INIDestructorThunk.cpp.
 
-//-------------------------------------------------------------------------------------------------
-/** Load all INI files in the specified directory (and subdirectories if indicated).
-	* If we are to load subdirectories, we will load them *after* we load all the
-	* files in the current directory */
-//-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INILoadDirectoryThunk.cpp
-// ?loadDirectory@INI@@ present-unmatched
-void INI::loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType, Xfer *pXfer )
-{
-	// sanity
-	if( dirName.isEmpty() )
-		throw INI_INVALID_DIRECTORY;
 
-	try
-	{
-		FilenameList filenameList;
-		dirName.concat('\\');
-		TheFileSystem->getFileListInDirectory(dirName, "*.ini", filenameList, TRUE);
-		// Load the INI files in the dir now, in a sorted order.  This keeps things the same between machines
-		// in a network game.
-		FilenameList::const_iterator it = filenameList.begin();
-		while (it != filenameList.end())
-		{
-			AsciiString tempname;
-			tempname = (*it).str() + dirName.getLength();
-
-			if ((tempname.find('\\') == NULL) && (tempname.find('/') == NULL)) {
-				// this file doesn't reside in a subdirectory, load it first.
-				load( *it, loadType, pXfer );
-			}
-			++it;
-		}
-
-		it = filenameList.begin();
-		while (it != filenameList.end())
-		{
-			AsciiString tempname;
-			tempname = (*it).str() + dirName.getLength();
-
-			if ((tempname.find('\\') != NULL) || (tempname.find('/') != NULL)) {
-				load( *it, loadType, pXfer );
-			}
-			++it;
-		}
-	} 
-	catch (...) 
-	{
-		// propagate the exception
-		throw;
-	}
-
-}  // end loadDirectory
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFile.cpp
-// ?prepFile@INI@@ present-unmatched
-void INI::prepFile( AsciiString filename, INILoadType loadType )
-{
-	// if we have a file open already -- we can't do another one
-	if( m_file != NULL )
-	{
-
-		DEBUG_CRASH(( "INI::load, cannot open file '%s', file already open\n", filename.str() ));
-		throw INI_FILE_ALREADY_OPEN;
-
-	}  // end if
-
-	// open the file
-	m_file = TheFileSystem->openFile(filename.str(), File::READ);
-	if( m_file == NULL )
-	{
-
-		DEBUG_CRASH(( "INI::load, cannot open file '%s'\n", filename.str() ));
-		throw INI_CANT_OPEN_FILE;
-
-	}  // end if
-
-	m_file = m_file->convertToRAMFile();
-
-	// save our filename
-	m_filename = filename;
-
-	// save our load time
-	m_loadType = loadType;
-}
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -310,30 +201,6 @@ static INIBlockParse findBlockParse(const char* token)
 	return NULL;
 }
 
-//-------------------------------------------------------------------------------------------------
-static INIFieldParseProc findFieldParse(const FieldParse* parseTable, const char* token, int& offset, const void*& userData)
-{
-	for (const FieldParse* parse = parseTable; parse->token; ++parse)
-	{
-		if (strcmp( parse->token, token ) == 0)
-		{
-			offset = parse->offset;
-			userData = parse->userData;
-			return parse->parse;
-		}
-	}
-
-	if (!parse->token && parse->parse) 
-	{
-		offset = parse->offset;
-		userData = token;
-		return parse->parse;
-	}
-	else
-	{
-		return NULL;
-	}
-}
 
 //-------------------------------------------------------------------------------------------------
 /** Load and parse an INI file */
@@ -742,18 +609,6 @@ maintain existing code.
 // The removed body was the only user of these two rows; keep them emitted.
 // ?forceIniStlMultiFieldParseGetCount@@YAPAXXZ absent-from-retail
 void *forceIniStlMultiFieldParseGetCount() { Int (MultiIniFieldParse::*f)(void) const = &MultiIniFieldParse::getCount; return *(void **)&f; }
-// findFieldParse is file static, so the compiler picks its register convention from real calls.
-// ?forceIniStlFindFieldParse@@YAP6AXPAVINI@@PAX1PBX@ZABVMultiIniFieldParse@@PBDAAHAAPBX@Z absent-from-retail
-INIFieldParseProc forceIniStlFindFieldParse(const MultiIniFieldParse &parseTableList, const char *field, int &offset, const void *&userData)
-{
-	for (int ptIdx = 0; ptIdx < parseTableList.getCount(); ++ptIdx)
-	{
-		INIFieldParseProc parse = findFieldParse(parseTableList.getNthFieldParse(ptIdx), field, offset, userData);
-		if (parse)
-			return parse;
-	}
-	return NULL;
-}
 
 //-------------------------------------------------------------------------------------------------
 // INI::getNextToken: retail body matched in ini.cpp (0x00850970).
@@ -777,14 +632,6 @@ INIFieldParseProc forceIniStlFindFieldParse(const MultiIniFieldParse &parseTable
 // Retail definition owned by ini_parsers.cpp.
 
 
-//-------------------------------------------------------------------------------------------------
-/*static*/ Real INI::scanPercentToReal(const char* token)
-{
-	Real value;
-	if (sscanf( token, "%f", &value ) != 1)
-		throw INI_INVALID_DATA;
-	return value / 100.0f;
-}
 
 //-------------------------------------------------------------------------------------------------
 // Retail definition owned by ini_parsers.cpp.
@@ -872,48 +719,3 @@ void *forceIniStlClearDeathTypeFlag() { DeathTypeFlags (*f)(DeathTypeFlags, Deat
 // INI::isDeclarationOfType(AsciiString, AsciiString, char*)
 // Body in Rva00851BF0LineFilter.cpp (exact 510B retail).
 
-//-------------------------------------------------------------------------------------------------
-// parse the line and return whether the given line is a Block declaration of the form
-// [whitespace] end [EOL]
-Bool INI::isEndOfBlock( char *bufferToCheck )
-{
-	Bool retVal = true;
-	if (!bufferToCheck) {
-		return false;
-	}
-
-	// DO NOT RETURN EARLY FROM THIS FUNCTION (beyond this point)
-	// we have to restore the bufferToCheck to its previous state before returning, so 
-	// it is important to get through all the checks.
-	
-	static const char* endString = "End";
-	int endStringLength = strlen(endString);
-	char restoreChar;
-	char *tempBuff = bufferToCheck;
-	
-
-	while (isspace(*tempBuff)) {
-		++tempBuff;
-	}
-	
-	if (strlen(tempBuff) > endStringLength) {
-		restoreChar = tempBuff[endStringLength];
-		tempBuff[endStringLength] = 0;
-		
-		if (stricmp(endString, tempBuff) != 0) {
-			retVal = false;
-		}
-
-		tempBuff[endStringLength] = restoreChar;
-		tempBuff = tempBuff + endStringLength;
-	} else {
-		retVal = false;
-	}
-
-	while (strlen(tempBuff)) {
-		retVal = retVal && isspace(tempBuff[0]);
-		++tempBuff;
-	}
-
-	return retVal;
-}

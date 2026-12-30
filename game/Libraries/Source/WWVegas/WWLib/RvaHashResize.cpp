@@ -408,26 +408,6 @@ void BfmeHashResizeAnchor00786A10( Rva00786A10Table &table, UnsignedInt count )
 	table.resize( count );
 }
 
-struct Rva00852340Value
-{
-	UnsignedInt m_key;
-};
-
-struct Rva00852340ExtractKey
-{
-	const UnsignedInt &operator()( const Rva00852340Value &x ) const { return x.m_key; }
-};
-
-typedef _STL::hashtable<Rva00852340Value, UnsignedInt, _STL::hash<UnsignedInt>,
-	Rva00852340ExtractKey, _STL::equal_to<UnsignedInt>,
-	_STL::allocator<Rva00852340Value> > Rva00852340Table;
-
-// retail 0x00852340
-void BfmeHashResizeAnchor00852340( Rva00852340Table &table, UnsignedInt count )
-{
-	table.resize( count );
-}
-
 struct BfmeCharRange009D7BC0
 {
 	const char *begin;

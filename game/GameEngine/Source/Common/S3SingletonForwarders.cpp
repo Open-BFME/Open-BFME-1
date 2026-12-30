@@ -675,13 +675,6 @@ public:
 };
 
 extern Gen_00C70E50Target TheBfmeObject_00C70E50;		// 0x130c0d4
-class Gen_00C70E60Target
-{
-public:
-	void bfmeForward(void);					// retail 0x00853580
-};
-
-extern Gen_00C70E60Target TheBfmeObject_00C70E60;		// 0x130ce58
 class Gen_00C70E80Target
 {
 public:
@@ -1339,11 +1332,6 @@ void bfmeForward_00C70E40(void)
 void bfmeForward_00C70E50(void)
 {
 	TheBfmeObject_00C70E50.bfmeForward();
-}
-// ?bfmeForward_00C70E60@@YAXXZ
-void bfmeForward_00C70E60(void)
-{
-	TheBfmeObject_00C70E60.bfmeForward();
 }
 // ?bfmeForward_00C70E80@@YAXXZ
 void bfmeForward_00C70E80(void)

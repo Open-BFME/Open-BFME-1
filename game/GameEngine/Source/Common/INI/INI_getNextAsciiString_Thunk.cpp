@@ -30,50 +30,5 @@
 #include "PreRTS.h"
 #include "Common/INI.h"
 
-// ?getNextAsciiString@INI@@QAE?AVAsciiString@@XZ
-AsciiString INI::getNextAsciiString()
-{
-	AsciiString result;
-
-	const char *token = getNextTokenOrNull();	// if null, just leave an empty string
-	if (token != NULL)
-	{
-		if (token[0] != '"')
-		{
-			// Retail keeps this arm's length calculation in the caller and calls
-			// StringBase::set(const char *, int) directly at 0x00887D20.
-			StringBase<char> *base = (StringBase<char> *)&result;
-			base->set( token, strlen(token) );
-		}
-		else
-		{
-			static char buff[INI_MAX_CHARS_PER_LINE];
-			buff[0] = 0;
-			if (strlen(token) > 1)
-			{
-				strcpy(buff, &token[1]);
-			}
-
-			token = getNextTokenOrNull(getSepsQuote());
-			if (token)
-			{
-				if (strlen(token) > 1 && token[1] != '\t')
-				{
-					strcat(buff, " ");
-				}
-				strcat(buff, token);
-				((StringBase<char> *)&result)->set(buff);
-			}
-			else
-			{
-				Int len = strlen(buff);
-				if (len && buff[len-1] == '"')
-				{
-					buff[len-1] = 0;
-				}
-				((StringBase<char> *)&result)->set(buff);
-			}
-		}
-	}
-	return result;
-}
+// ?forceIniGetSepsQuote@@YAPAXXZ absent-from-retail
+void *forceIniGetSepsQuote() { const char *(INI::*f)(void) = &INI::getSepsQuote; return *(void **)&f; }

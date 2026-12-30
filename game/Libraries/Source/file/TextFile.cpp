@@ -1,11 +1,17 @@
-// cl: /DNDEBUG /DWIN32 /MD /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
-// RVA 0x009CC020: BfmeOwnVTU's text-file tokenizer, called once from the
-// 0x009CC220 constructor (BfmeOwnVTUCtor.cpp).
-#define _STLP_NO_EXCEPTIONS 1
-#include <vector>
+// TextFile, retail block 0x009CB970..0x009CC27A, one-slot vtable VA 0x01143B3C. It reads
+// a whole File, splits it into lines and drops comments; INI holds one.
 
-extern "C" int g_Va0134CC58[0x100];
+#include "TextFile.h"
+
+extern "C" void *__cdecl memset( void *, int, unsigned int );
+extern "C" __declspec(dllimport) int __cdecl isspace( int c );
+
+extern "C" {
+int g_Va0134CC58[0x100] = { 0 };	// each character's class
+char g_Va0134D058 = 0;			// set once the table is filled
+}
 
 class File
 {
@@ -24,24 +30,70 @@ public:
 	virtual int size(void);
 };
 
-struct Rva009CBFA0Elem
+void TextFile::rva009CB970() throw()
 {
-	int m_words[2];
-};
+	int i;
+	int (__cdecl *fn)( int c );
 
-class BfmeOwnVTU
+	if( g_Va0134D058 )
+		return;
+	memset( g_Va0134CC58, 0, 0x100 );
+	fn = isspace;
+	g_Va0134D058 = 1;
+	for( i = 0; i < 0x100; i++ )
+		if( fn( i ) )
+			g_Va0134CC58[i] = 2;
+	g_Va0134CC58['\n'] = 1;
+	g_Va0134CC58['\r'] = 1;
+	g_Va0134CC58[';'] = 3;
+}
+
+int TextFile::classifyChar( int c )
 {
-public:
-	virtual ~BfmeOwnVTU();
+	return g_Va0134CC58[c];
+}
 
-	bool bfmeApplyVTU(File *file);
+const char *TextFile::getText( int index )
+{
+	if( index < (int)m_lines.size() )
+		return m_lines[index].m_text;
+	return 0;
+}
 
-private:
-	char *m_buffer;
-	_STL::vector<Rva009CBFA0Elem> m_tokens;
-};
+int TextFile::rva009CBC90( int index ) const
+{
+	if( index < (int)m_lines.size() )
+		return m_lines[index].m_lineNum;
+	return 0;
+}
 
-bool BfmeOwnVTU::bfmeApplyVTU(File *file)
+// Retail 0x009CBDC0. Its row, 0x009CBFE0's and 0x009CC220's stay under their old names until
+// the table's address can be recorded; see identity_evidence/file-library-textfile.md.
+// ??0TextFile@@ present-unmatched
+TextFile::TextFile()
+	: m_buffer( 0 )
+{
+	rva009CB970();
+}
+
+void TextFile::clear()
+{
+	m_lines.clear();
+	if( m_buffer != 0 )
+	{
+		delete [] m_buffer;
+		m_buffer = 0;
+	}
+}
+
+// Retail 0x009CBFE0.
+// ??1TextFile@@ present-unmatched
+TextFile::~TextFile()
+{
+	clear();
+}
+
+bool TextFile::ParseFile(File *file)
 {
 	int lineStart = 1;
 	int size = file->size();
@@ -73,9 +125,9 @@ bool BfmeOwnVTU::bfmeApplyVTU(File *file)
 			}
 			if (meaningful) {
 				Rva009CBFA0Elem elem;
-				elem.m_words[0] = (int)token;
-				elem.m_words[1] = line;
-				m_tokens.push_back(elem);
+				elem.m_text = token;
+				elem.m_lineNum = line;
+				m_lines.push_back(elem);
 			} else {
 				token = 0;
 			}
@@ -101,4 +153,13 @@ bool BfmeOwnVTU::bfmeApplyVTU(File *file)
 		}
 	}
 	return true;
+}
+
+// Retail 0x009CC220.
+// ??0TextFile@@QAE@PAVFile@@@Z present-unmatched
+TextFile::TextFile( File *file )
+	: m_buffer( 0 )
+{
+	rva009CB970();
+	ParseFile( file );
 }

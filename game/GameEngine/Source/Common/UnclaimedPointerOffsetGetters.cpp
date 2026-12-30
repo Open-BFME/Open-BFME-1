@@ -31,7 +31,6 @@
 		return m_pointer + DELTA; \
 	}
 
-BFME_POINTER_OFFSET( Rva00850CA0PointerOffset, 0x4 )
 BFME_POINTER_OFFSET( Rva00891AC0PointerOffset, 0x8 )
 BFME_POINTER_OFFSET( Rva00891B20PointerOffset, 0x8 )
 BFME_POINTER_OFFSET( Rva00894D60PointerOffset, 0x8 )

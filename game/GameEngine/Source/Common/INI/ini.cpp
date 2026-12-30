@@ -14,6 +14,7 @@
 // readable body of ?parseMappedImage@INI@@: game/GameEngine/Source/Common/INI/INI_stl.cpp
 // readable body of ?parseQuotedAsciiString@INI@@: game/GameEngine/Source/Common/INI/INI_stl.cpp
 // These copies are not the retail bodies; keep them off the retail names.
+#define INILineBuffer TextFile	// the header's old name for it
 #define parseScienceVector parseScienceVector_LocalView
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -213,7 +214,7 @@ struct BlockParse
 // prologue (the compiler can see every writer), and retail loads it after all
 // four pushes. That is also what the list is for -- registrations outside this
 // TU have to reach the same head.
-BlockParse *theBlockParseList = NULL;
+extern BlockParse *theBlockParseList;	// Libraries/Source/ini/INI.cpp
 
 // ??0BlockParse@@QAE@PBDP6AXPAVINI@@@Z@Z
 BlockParse::BlockParse( const char *token, INIBlockParse parse ) :
@@ -292,30 +293,6 @@ REGISTER_BLOCK( ScriptAction, "ScriptAction", ScriptEngine::parseScriptAction );
 REGISTER_BLOCK( ScriptCondition, "ScriptCondition", ScriptEngine::parseScriptCondition );
 
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-// PRIVATE FUNCTIONS //////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////////////
-Bool INI::isValidINIFilename( const char *filename )
-{
-	if( filename == NULL )
-		return FALSE;
-
-	Int len = strlen( filename );
-	if( len < 3 )
-		return FALSE;
-
-	if( filename[ len - 1 ] != 'I' && filename[ len - 1 ] != 'i' )
-		return FALSE;
-
-	if( filename[ len - 2 ] != 'N' && filename[ len - 2 ] != 'n' )
-		return FALSE;
-
-	if( filename[ len - 3 ] != 'I' && filename[ len - 3 ] != 'i' )
-		return FALSE;
-
-	return TRUE;
-
-} 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
@@ -339,226 +316,15 @@ Bool INI::isValidINIFilename( const char *filename )
 // byte-exact reconstruction: game/GameEngine/Source/Common/INI/INIPrepFile.cpp
 // ?prepFile@INI@@IAEXVAsciiString@@W4INILoadType@@@Z present-unmatched
 #if 0 // non-retail Zero Hour copy; retail 0x00853610 is INIPrepFile.cpp
-void INI::prepFile( AsciiString filename, INILoadType loadType )
-{
-	// if we have a file open already -- we can't do another one
-	if( m_file != NULL )
-	{
-
-		DEBUG_CRASH(( "INI::load, cannot open file '%s', file already open\n", filename.str() ));
-		throw INI_FILE_ALREADY_OPEN;
-
-	}  // end if
-
-	// open the file
-	m_file = TheFileSystem->openFile(filename.str(), File::READ);
-	if( m_file == NULL )
-	{
-
-		DEBUG_CRASH(( "INI::load, cannot open file '%s'\n", filename.str() ));
-		throw INI_CANT_OPEN_FILE;
-
-	}  // end if
-
-	m_file = m_file->convertToRAMFile();
-
-	// save our filename
-	m_filename = filename;
-
-	// save our load time
-	m_loadType = loadType;
-}
 #endif
 
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// ?unPrepFile@INI@@IAEXXZ
-// BFME does not close a file here, because by this point there is not one open:
-// load reads the whole thing into m_lines up front (see readLine), so tearing
-// down means handing that array's storage back rather than closing a handle.
-// Zero Hour's m_file->close() / m_file = NULL and its m_readBuffer bookkeeping
-// are both absent from the 50 bytes at 0x00850E30.
-inline void INI::unPrepFile()
-{
-	m_lines.clear();
-	m_filename = "None";
-	m_loadType = INI_LOAD_INVALID;
-	m_lineNum = 0;
-	m_endOfFile = FALSE;
-	s_xfer = NULL;
-}
 
-//-------------------------------------------------------------------------------------------------
-// ?findBlockParse@@YAP6AXPAVINI@@@ZPBD@Z
-// Walks the registration list rather than Zero Hour's array, so the terminator
-// is a null next pointer instead of a null token.
-static INIBlockParse findBlockParse(const char* token)
-{
-	for (const BlockParse* parse = theBlockParseList; parse; parse = parse->next)
-	{
-		if (strcmp( parse->token, token ) == 0)
-		{
-			return parse->parse;
-		}
-	}
-	return NULL;
-}
 
 // findFieldParse lives in ini_parsers.cpp (used by initFromINIMulti)
 
 
-//-------------------------------------------------------------------------------------------------
-/** Load and parse an INI file */
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// 0x00851350, 362 bytes. BFME factors this out of load; Zero Hour writes it
-// inline there. The name is ours -- there is nothing to take it from, since the
-// function does not exist upstream.
-//
-// The error handling is BFME's own and is worth reading if you write INI: Zero
-// Hour sprintfs into a 1KB stack buffer and throws a message-only exception,
-// while BFME throws the variadic INIException at three distinct sites, each
-// with its own text. Those texts are the ones a mod actually sees:
-//
-//   unknown keyword   "Unknown block '%s'.\n\nError parsing INI block '%s' in file '%s'."
-//   parser threw      "%s\n\nError parsing INI block '%s' in file '%s'."
-//   anything else     "Unknown error parsing INI block '%s' in file '%s'."
-//
-// The absence of that 1KB buffer is what the byte count turned on -- retail
-// reserves 0x2c bytes of locals where the Zero Hour shape reserves 0x418.
-//
-// It also keeps findBlockParse alive: that function is file-static, so with the
-// dispatch moved out of load and nothing else calling it, the compiler drops it
-// and its matched row loses its definition.
-void INI::parseLine( AsciiString filename )
-{
-	// the first word is the type of data we're processing
-	const char *token = strtok( m_buffer, m_seps );
-	if( token )
-	{
-		INIBlockParse parse = findBlockParse(token);
-		if (parse)
-		{
-			strcpy(m_curBlockStart, m_buffer);
-			try
-			{
-				(*parse)( this );
-			}
-			catch( INIException& e )
-			{
-				// The block parser already said what went wrong; this only adds
-				// where. Note it reads m_filename rather than the filename
-				// argument -- retail loads this+4 at all three throw sites, even
-				// though it takes the name by value and destroys it on the way
-				// out.
-				throw INIException( e.m_argCount,
-					"%s\n\nError parsing INI block '%s' in file '%s'.",
-					e.mFailureMessage, token, m_filename.str() );
-			}
-			catch (...)
-			{
-				throw INIException( 8,
-					"Unknown error parsing INI block '%s' in file '%s'.",
-					token, m_filename.str() );
-			}
-			strcpy(m_curBlockStart, "NO_BLOCK");
-		}
-		else
-		{
-			throw INIException( 5,
-				"Unknown block '%s'.\n\nError parsing INI block '%s' in file '%s'.",
-				token, token, m_filename.str() );
-		}
-	}
-}
 
-// ?load@INI@@QAEXVAsciiString@@W4INILoadType@@PAVXfer@@@Z
-// BFME's load is 0x00853A20, not the 0x00853610 the ledger used to point at --
-// that one is prepFile. The shape is also different from Zero Hour's: the
-// per-line work (strtok, findBlockParse, invoke) is factored out into the
-// 362-byte function at 0x00851350 rather than written inline here, and the
-// filename is passed down to it for the error message.
-//
-// Two things about this one resisted for a while, and both turned out to be the
-// same fact rather than two MSVC register-allocation coin flips:
-//
-// Retail reserves eight more bytes of locals than a straight port does, and it
-// materialises zero into ebx to serve the EH state store and the m_endOfFile
-// compare where a straight port uses immediates and a byte test. The eight
-// bytes are the INIException that the second catch below builds. Once that
-// catch exists, the tail becomes cheap enough for MSVC to inline unPrepFile
-// into it -- and the inlined tail stores zero five more times, which is what
-// makes keeping zero in a register worth a register.
-//
-// So unPrepFile is marked inline. It still gets its own out-of-line body at
-// 0x00850E30, because the catch(...) funclet below calls it rather than
-// inlining it, which is exactly the pair retail has.
-void INI::load( AsciiString filename, INILoadType loadType, Xfer *pXfer )
-{
-	setFPMode(); // so we have consistent Real values for GameLogic -MDC
 
-	s_xfer = pXfer;
-	prepFile(filename, loadType);
-
-	try
-	{
-		while( m_endOfFile == FALSE )
-		{
-			readLine();
-			parseLine( filename );
-		}
-	}
-	catch( INIException& e )
-	{
-		// Rebuilt rather than rethrown, and notably without unPrepFile: parseLine
-		// has already wrapped whatever the block parser threw into an INIException
-		// carrying the file and line, so this hop only has to keep it alive across
-		// the frame.
-		throw INIException( e.m_argCount, e.mFailureMessage );
-	}
-	catch (...)
-	{
-		unPrepFile();
-
-		// propagate the exception.
-		throw;
-	}
-
-	unPrepFile();
-
-}  // end load
-
-//-------------------------------------------------------------------------------------------------
-/** Read a line from the already open file.  Any comments will be remved and
-	* therefore ignored from any given line */
-//-------------------------------------------------------------------------------------------------
-// ?readLine@INI@@IAEXXZ
-// BFME does not stream the file. INI::load reads it in and splits it into
-// m_lines, so this just copies the next entry into m_buffer -- there is no
-// per-character loop, no comment stripping and no tab check here, because that
-// work happened when the file was split.
-//
-// Both paths fall through to the xfer: every line the parser sees is hashed,
-// including the empty one produced at end of file.
-void INI::readLine( void )
-{
-	if( m_lineNum < (UnsignedInt)(m_lines.m_end - m_lines.m_begin) )
-	{
-		const char *line = m_lines.getText( m_lineNum++ );
-		strncpy( m_buffer, line, INI_MAX_CHARS_PER_LINE - 1 );
-		m_buffer[ INI_MAX_CHARS_PER_LINE - 1 ] = 0;
-	}
-	else
-	{
-		m_endOfFile = TRUE;
-		m_buffer[0] = 0;
-	}
-
-	if (s_xfer)
-	{
-		s_xfer->xferUser( m_buffer, sizeof( char ) * strlen( m_buffer ) );
-	}
-}
 
 //-------------------------------------------------------------------------------------------------
 /** Parse UnsignedByte from buffer and assign at location 'store' */
@@ -631,26 +397,12 @@ void INI::parseAngularVelocityReal( INI *ini, void * /*instance*/,
 // INI::scanBool lives in ini_parsers.cpp (retail's other INI TU)
 
 
-//-------------------------------------------------------------------------------------------------
-/** Parse an *ASCII* string from buffer and assign at location 'store' */
-//-------------------------------------------------------------------------------------------------
-void INI::parseAsciiString( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	AsciiString* asciiString = (AsciiString *)store;
-	*asciiString = ini->getNextAsciiString();
-}
 
 //-------------------------------------------------------------------------------------------------
 /** Parse an *ASCII* string from buffer and assign at location 'store'. Has better support for quoted strings.
 We don't really need this function, but parseString() is broken and we want to leave it broken to
 maintain existing code.
  */
-//-------------------------------------------------------------------------------------------------
-void INI::parseQuotedAsciiString( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	AsciiString* asciiString = (AsciiString *)store;
-	*asciiString = ini->getNextQuotedAsciiString();
-}
 
 // INI::parseAsciiStringVector lives in ini_parsers.cpp (retail's other INI TU)
 
@@ -795,45 +547,8 @@ void INI::parseMappedImage( INI *ini, void * /*instance*/, void *store, const vo
 // INI::parseColorInt lives in ini_parsers.cpp (retail's other INI TU)
   // end parseColorInt
 
-//-------------------------------------------------------------------------------------------------
-/** Parse a 3D coordinate of reals in the form of:
-	* FIELD_NAME = X:400 Y:-214.3 Z:8.6 */
-//-------------------------------------------------------------------------------------------------
-void INI::parseCoord3D( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	Coord3D *theCoord = (Coord3D *)store;
 
-	theCoord->x = scanReal(ini->getNextSubToken("X"));
-	theCoord->y = scanReal(ini->getNextSubToken("Y"));
-	theCoord->z = scanReal(ini->getNextSubToken("Z"));
 
-}  // end parseCoord3D
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a 2D coordinate of reals in the form of:
-	* FIELD_NAME = X:400 Y:-214.3 */
-//-------------------------------------------------------------------------------------------------
-void INI::parseCoord2D( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	Coord2D *theCoord = (Coord2D *)store;
-
-	theCoord->x = scanReal(ini->getNextSubToken("X"));
-	theCoord->y = scanReal(ini->getNextSubToken("Y"));
-
-}  // end parseCoord2D
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a 2D coordinate of Ints in the form of:
-	* FIELD_NAME = X:400 Y:-214 */
-//-------------------------------------------------------------------------------------------------
-void INI::parseICoord2D( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	ICoord2D *theCoord = (ICoord2D *)store;
-
-	theCoord->x = scanInt(ini->getNextSubToken("X"));
-	theCoord->y = scanInt(ini->getNextSubToken("Y"));
-
-}  // end parseICoord2D
 
 //-------------------------------------------------------------------------------------------------
 /** Parse an audio event and assign to the 'AudioEventRTS*' at store */
@@ -1100,32 +815,7 @@ void INI::parseScience(INI *ini, void *, void *store, const void *)
 // INI::initFromINIMulti lives in ini_parsers.cpp (retail's other INI TU)
 
 
-//-------------------------------------------------------------------------------------------------
-// ?getNextToken@INI@@QAEPBDPBD@Z
-// Not static: retail reads m_seps out of this at +0x414, which is what makes the
-// separator set per-INI rather than global.
-// Inline (COMDAT, never expanded) like the ini_inline header copies other TUs
-// emit with the same bytes, so it folds with them instead of colliding.
-inline __declspec(noinline) const char* INI::getNextToken(const char* seps)
-{
-	if (!seps) seps = m_seps;
-	const char *token = ::strtok(NULL, seps);
-	if (!token)
-		throw INIException( 3, "Expected additional data after '%s'", seps );
-	return token;
-}
 
-//-------------------------------------------------------------------------------------------------
-// ?getNextTokenOrNull@INI@@QAEPBDPBD@Z
-// Select-any, not strong: the INI thunk units and ini_parsers.cpp emit the same
-// retail body as an inline COMDAT, and a strong definition here collided with
-// them (LNK2005). noinline keeps this unit's callers calling it.
-__declspec(noinline) inline const char* INI::getNextTokenOrNull(const char* seps)
-{
-	if (!seps) seps = m_seps;
-	const char *token = ::strtok(NULL, seps);
-	return token;
-}
 
 //-------------------------------------------------------------------------------------------------
 /*static*/ ScienceType INI::scanScience(const char* token)
@@ -1142,11 +832,6 @@ __declspec(noinline) inline const char* INI::getNextTokenOrNull(const char* seps
 // INI::scanReal lives in ini_parsers.cpp (retail's other INI TU)
 
 
-//-------------------------------------------------------------------------------------------------
-/*static*/ Real INI::scanPercentToReal(const char* token)
-{
-	return scanReal(token) * 0.01f;
-}
 
 // INI::scanIndexList lives in ini_parsers.cpp (retail's other INI TU)
 
@@ -1321,108 +1006,5 @@ void INI::parseDeathTypeFlags(INI *ini, void *, void *store, const void *)
 // both blockType and blockName are case insensitive
 // ?isDeclarationOfType@INI@@SA_NVAsciiString@@0PAD@Z present-unmatched
 #if 0 // non-retail Zero Hour copy; retail 0x00851BF0 is Rva00851BF0LineFilter.cpp
-Bool INI::isDeclarationOfType( AsciiString blockType, AsciiString blockName, char *bufferToCheck )
-{
-	Bool retVal = true;
-	if (!bufferToCheck || blockType.isEmpty() || blockName.isEmpty()) {
-		return false;
-	}
-	// DO NOT RETURN EARLY FROM THIS FUNCTION. (beyond this point)
-	// we have to restore the bufferToCheck to its previous state before returning, so 
-	// it is important to get through all the checks.
-	
-	char restoreChar;
-	char *tempBuff = bufferToCheck;
-	int blockTypeLength = blockType.getLength();
-	int blockNameLength = blockName.getLength();
-
-	while (isspace(*tempBuff)) {
-		++tempBuff;
-	}
-	
-	if (strlen(tempBuff) > blockTypeLength) {
-		restoreChar = tempBuff[blockTypeLength];
-		tempBuff[blockTypeLength] = 0;
-		
-		if (stricmp(blockType.str(), tempBuff) != 0) {
-			retVal = false;
-		}
-
-		tempBuff[blockTypeLength] = restoreChar;
-		tempBuff = tempBuff + blockTypeLength;
-	} else {
-		retVal = false;
-	}
-
-	while (isspace(*tempBuff)) {
-		++tempBuff;
-	}
-
-	if (strlen(tempBuff) > blockNameLength) {
-		restoreChar = tempBuff[blockNameLength];
-		tempBuff[blockNameLength] = 0;
-		
-		if (stricmp(blockName.str(), tempBuff) != 0) {
-			retVal = false;
-		}
-
-		tempBuff[blockNameLength] = restoreChar;
-		tempBuff = tempBuff + blockNameLength;
-	} else {
-		retVal = false;
-	}
-
-	while (strlen(tempBuff)) {
-		retVal = retVal && isspace(tempBuff[0]);
-		++tempBuff;
-	}
-
-	return retVal;
-}
 #endif
 
-//-------------------------------------------------------------------------------------------------
-// parse the line and return whether the given line is a Block declaration of the form
-// [whitespace] end [EOL]
-Bool INI::isEndOfBlock( char *bufferToCheck )
-{
-	Bool retVal = true;
-	if (!bufferToCheck) {
-		return false;
-	}
-
-	// DO NOT RETURN EARLY FROM THIS FUNCTION (beyond this point)
-	// we have to restore the bufferToCheck to its previous state before returning, so 
-	// it is important to get through all the checks.
-	
-	static const char* endString = "End";
-	int endStringLength = strlen(endString);
-	char restoreChar;
-	char *tempBuff = bufferToCheck;
-	
-
-	while (isspace(*tempBuff)) {
-		++tempBuff;
-	}
-	
-	if (strlen(tempBuff) > endStringLength) {
-		restoreChar = tempBuff[endStringLength];
-		tempBuff[endStringLength] = 0;
-		
-		if (stricmp(endString, tempBuff) != 0) {
-			retVal = false;
-		}
-
-		tempBuff[endStringLength] = restoreChar;
-		tempBuff = tempBuff + endStringLength;
-	} else {
-		retVal = false;
-	}
-
-	while (strlen(tempBuff)) {
-		retVal = retVal && isspace(tempBuff[0]);
-		++tempBuff;
-	}
-
-	return retVal;
-}

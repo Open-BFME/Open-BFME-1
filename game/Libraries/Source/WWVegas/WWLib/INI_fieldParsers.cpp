@@ -98,31 +98,7 @@ public:
 // wrong: Zero Hour's parseNonNegativeReal rejects values below zero and the
 // BFME-only parseNonPositiveReal rejects values above zero.
 
-// ?parseNonNegativeReal@INI@@SAXPAV1@PAX1PBX@Z
-void INI::parseNonNegativeReal( INI *ini, void *, void *store, const void * )
-{
-	const char *seps = ini->m_seps;
-	const char *token = strtok( 0, seps );
-	if( !token )
-		throw INIException( 3, "Expected additional data after '%s'", seps );
-	Real value = INI::scanReal( token );
-	*(Real *)store = value;
-	if( value < g_rva01075350 )
-		throw INIException( 3, "invalid Real value %1.7f -- expected >= 0", value );
-}
 
-// ?parseNonPositiveReal@INI@@SAXPAV1@PAX1PBX@Z
-void INI::parseNonPositiveReal( INI *ini, void *, void *store, const void * )
-{
-	const char *seps = ini->m_seps;
-	const char *token = strtok( 0, seps );
-	if( !token )
-		throw INIException( 3, "Expected additional data after '%s'", seps );
-	Real value = INI::scanReal( token );
-	*(Real *)store = value;
-	if( value > g_rva01075350 )
-		throw INIException( 3, "invalid Real value %1.7f -- expected <= 0", value );
-}
 
 // Open-BFME7: INI::parseStaticGameLODLevel (retail 0x0007BCF0 105 B; a gap
 // claimed through its exception literal).  Zero Hour's body: the token is

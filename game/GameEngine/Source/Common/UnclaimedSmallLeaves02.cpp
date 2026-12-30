@@ -276,22 +276,6 @@ char Rva0084DC90( const char *record )
 	return record[ 0x30 ];
 }
 
-// 0x00850E20 (10 bytes): element count of an 8-byte range at +8/+0xC
-class Rva00850E20
-{
-public:
-	int size() const;
-
-	char m_lead[ 0x8 ];
-	__int64 *m_begin;
-	__int64 *m_end;
-};
-
-int Rva00850E20::size() const
-{
-	return m_end - m_begin;
-}
-
 // 0x00858140 (11 bytes): cdecl dword at +0x18D4 of its argument
 struct Rva00858140Record
 {

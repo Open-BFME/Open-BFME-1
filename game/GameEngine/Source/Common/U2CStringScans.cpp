@@ -1,4 +1,4 @@
-// Two relocation-free scans over a NUL-terminated buffer.
+// A relocation-free scan over a NUL-terminated buffer.
 //
 // 0x0084E030 walks the buffer in place: a digit is replaced by its VALUE
 // (`sub al,'0'`) and the cursor advances, a ';' is DELETED by shifting the rest
@@ -10,15 +10,7 @@
 // arrives in ecx and is used directly as the char pointer, so the buffer is the
 // object.
 //
-// 0x00850790 is a string hash with a rolling five-bit rotation:
-//
-//     rot = ((unsigned char)*s + rot) & 31;  h ^= 1 << rot;
-//
-// The character is zero-extended (`xor edx,edx / mov dl,[esi]`), so it is read
-// as unsigned; the shift count lives in cl and the accumulator in eax, and both
-// start at zero.  It is a free function taking one argument, not a member.
-//
-// Identity is not recovered; both names are derived from an address.
+// Identity is not recovered; the name is derived from an address.
 
 class Rva0084E030Buffer
 {
@@ -52,17 +44,4 @@ void Rva0084E030Buffer::squash()
 			++p;
 		}
 	}
-}
-
-unsigned int Rva00850790Hash(const char *s)
-{
-	unsigned int h = 0;
-	unsigned int rot = 0;
-	while (*s)
-	{
-		rot = ((unsigned char)*s + rot) & 31;
-		h ^= (1 << rot);
-		++s;
-	}
-	return h;
 }

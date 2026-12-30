@@ -41,20 +41,20 @@ struct BfmeIniMemberEntry
 	int m_bfmeB;
 };
 
-// TU-local view of the INILineBuffer base. Retail's destructor calls
-// INILineBuffer::clear() -- 0x009CBF50, owned by INILineBuffer.cpp -- on
+// TU-local view of the TextFile base. Retail's destructor calls
+// TextFile::clear() -- 0x009CBF50, owned by Libraries/Source/file/TextFile.cpp -- on
 // `this` itself before it releases the line vector, and the vtable it stores
 // (0x01143B3C) opens with a deleting destructor, so that base sub-object is the
 // polymorphic one and it sits at offset 0. Its single slot is declared pure
 // here: this TU only writes the destructor, never instantiates the class, and
 // the compiler's own pure-virtual handler -- a CRT symbol every object already
 // links -- stands in for a body nothing defines.
-class INILineBuffer
+class TextFile
 {
 public:
 	virtual void bfmeSlot0(void) = 0;
 
-	void clear(void);					// retail 0x009CBF50, defined by INILineBuffer.cpp
+	void clear(void);					// retail 0x009CBF50, defined by TextFile.cpp
 
 protected:
 	char *m_bfmeBuffer;					// +0x04
@@ -65,7 +65,7 @@ protected:
 
 // The destructor is QAE, not UAE, so it is not virtual -- yet it stores a
 // vtable pointer. That vptr is the base's, above.
-class INIMemberA : public INILineBuffer
+class INIMemberA : public TextFile
 {
 public:
 	__declspec(noinline) ~INIMemberA(void);
@@ -74,7 +74,7 @@ public:
 // ??1INIMemberA@@QAE@XZ
 INIMemberA::~INIMemberA(void)
 {
-	INILineBuffer::clear();
+	TextFile::clear();
 
 	if (m_bfmeStart != 0)
 	{

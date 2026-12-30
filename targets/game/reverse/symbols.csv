@@ -77156,7 +77156,6 @@ name,address,notes
 ?bfmeBaseTGE@BfmeThingTGE@@QAEXXZ,0x00039C2F,pin
 ?bfmeBaseTH@BfmeThingTH@@QAEXPAX@Z,0x00016013,pin
 ?bfmeBaseTJ@BfmeThingTJ@@QAEXPAX0@Z,0x00002874,pin
-?bfmeBaseTK@BfmeThingTK@@QAEXXZ,0x009CB970,pin
 ?bfmeBaseTL@BfmeThingTL@@QAEPAV1@PAXH@Z,0x0083FB60,BfmeThreeHundredFiftyOne identity candidate; retail returns this
 ?bfmeBaseTL@BfmeThingTL@@QAEXPAXH@Z,0x0083FB60,pin
 ?bfmeBaseUBA@BfmeThingUBA@@QAEXXZ,0x00010D07,pin
@@ -77477,7 +77476,6 @@ name,address,notes
 ?bfmeCleanBU@BfmeHostBU@@QAEXXZ,0x0002AE5F
 ?bfmeCleanYJ@BfmeChildYJ@@QAEXXZ,0x0002756B
 ?bfmeCleanup@BfmeObj4310@@QAEXH@Z,0x008C3F10,thiscall cleanup with a mode argument used by 0x008C4310
-?bfmeCleanup@INIMemberA@@AAEXXZ,0x009CBF50,Open-BFME5 the call INIMemberA's destructor at 0x009CBFE0 makes on this before releasing its vector member
 ?bfmeCleanupCC@BfmeOwnerCC@@QAEXXZ,0x00047FB4,Open-BFME5 the cleanup the destructor at 0x0073A4E0 runs first
 ?bfmeCleanupVMU@BfmeNodeVMU@@QAEXXZ,0x00893990,pin
 ?bfmeCleanupVOH@BfmeNodeVOH@@QAEXXZ,0x00893990,pin
@@ -78891,7 +78889,6 @@ name,address,notes
 ?bfmeInitVLY@BfmeRegVLY@@QAEXXZ,0x0082DA10,pin
 ?bfmeInitVLZ@BfmeRegVLZ@@QAEXXZ,0x0082DA10,pin
 ?bfmeInitVSW@BfmeOwnVSW@@QAEXXZ,0x00017D7D,pin
-?bfmeInitVTU@BfmeOwnVTU@@QAEXXZ,0x009CB970,pin
 ?bfmeInitVal1047@@YAXPAUBfmeValS1047@@H@Z,0x00007554,pin
 ?bfmeInitWB@BfmeSubWB@@QAEXPAUBfmeItemWB@@@Z,0x00887C90,pin
 ?bfmeInitZY@BfmeOwnerZY@@QAEXPAXH@Z,0x000157DA,Open-BFME5 initialiser the 0x00256710 constructor calls with the limit
@@ -81038,7 +81035,6 @@ name,address,notes
 ?clear@Dict@@QAEXXZ,0x00033F46
 ?clear@GameWindowHashtableClearShim@_STL@@QAEXXZ,0x004984F0,_STL hashtable clear GameWindowVideo dual incremental-link thunk target through a TU-local forwarding shim
 ?clear@GenBase003BB1E0@@QAEXXZ,0x003B9450,niladic member called from the BODY of the base destructor at 0x003BB260; address-derived name
-?clear@INILineBuffer@@QAEXXZ,0x009CBF50,empties INI::m_lines and operator-deletes its storage; called by unPrepFile
 ?clear@LocomotorSet@@QAEXXZ,0x00023ECA,LocomotorSet clear thunk used by chooseLocomotorSetExplicit
 ?clear@ModelConditionInfoHideShowSubObjInfoInsertOverflowShim@_STL@@QAEXXZ,0x003AFA40,_STL vector _M_clear ModelConditionInfo::HideShowSubObjInfo incremental-link thunk target through a TU-local forwarding shim
 ?clear@NuggetInsertOverflowShim@_STL@@QAEXXZ,0x00771D00,_STL vector _M_clear ModuleInfo::Nugget incremental-link thunk target through a TU-local forwarding shim
@@ -84697,7 +84693,6 @@ name,address,notes
 ?getTerrainTexture@WorldHeightMap@@QAEXPAVTerrainTextureRef@@@Z,0x00040953,WorldHeightMap::getTerrainTexture ILT, sret spelling of the same thunk
 ?getTerrainTile@W3DTerrainVisual@@UAEPAVTerrainType@@MM@Z,0x00731760,vtable-slot ??_7W3DTerrainVisual@@6BSnapshot@@@ slot 8 anchors=16
 ?getText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAE?AVAsciiString@@XZ,0x006759F0,abi-view=?getText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAE?AV?$StringBase@D@@XZ;AsciiString forwarding ABI view of matched StringBase<char> getter; sendGameSpyStatsAuthKey 0x00665A70 calls ILT 0x000204D2 then duplicates returned narrow text for GenerateAuthA challenge; wrapper owns same one-pointer narrow string
-?getText@INILineBuffer@@QBEPBDH@Z,0x009CBC60,the INI line array accessor readLine copies from
 ?getText@NetChatCommandMsg@@QAE?AVUnicodeString@@XZ,0x00025338,ILT thunk; the by-value UnicodeString getter NetPacket::isRoomForChatMessage calls, beside the ledgered NetDisconnectChatCommandMsg twin
 ?getText@NetDisconnectChatCommandMsg@@QAE?AVUnicodeString@@XZ,0x00015901,ILT thunk; the by-value UnicodeString getter ConnectionManager::processDisconnectChat calls on its message
 ?getText@Rva005CB9F0StreamText@@QAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ,0x0001CA26,FX particle system stream text accessor through the retail thunk to 0x009CB9F0
@@ -86558,7 +86553,6 @@ name,address,notes
 ?load@INI@@QAEXVAsciiString@@HHPAX@Z,0x00853CB0,retail INI::load(file loadType reload xfer); called by the subsystem loader at 0x000BB310
 ?load@INI@@QAEXVAsciiString@@HPAVXfer@@P6AXPAV1@@Z@Z,0x00853CB0,Retail853CE3 stores thirdarg toINI s_xfer130CE54;853D5F calls fourtharg cdecl with INI pointer. Corrects old reload/xfer labels
 ?load@INI@@QAEXVBFMERetailAsciiString@@00HH@Z,0x00853B30,retail five-argument INI entry point called by the FX particle-system loader
-?load@INI@@QAE_NVBFMERetailAsciiString@@00HH@Z,0x00853B30,retail FX particle-system caller and exact five-argument body return shape prove this bool entry point
 ?load@MapCacheLoadStandardMapsShim@@QAEXXZ,0x004507A0,MapCache loadStandardMaps incremental-link thunk target through a TU-local forwarding shim
 ?load@UserPreferences@@UAE_NVAsciiString@@@Z,0x00014308,QuickMatchPreferences retail constructor call ILT reaches UserPreferences::load at 0x000A9230
 ?loadAmmoNow@BfmeWeapon@@QAEXPBVObject@@@Z,0x0000FED4,ILT to Weapon::loadAmmoNow body 0x001E9D60; WeaponSet::updateWeaponSet
@@ -93009,3 +93003,9 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@1@ABVAsciiString@@@Z,0x009CFA70,getArchivedFileInfo's file-map lookup; ArchivedFileInfo is a class; evidence=targets/game/reverse/identity_evidence/file-library-archive-classes.md
 ??1?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@QAE@XZ,0x00062270,evidence=targets/game/reverse/identity_evidence/file-library-helpers.md
 ??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x009CF1E0,evidence=targets/game/reverse/identity_evidence/file-library-helpers.md
+??$make_pair@IVAsciiString@@@_STL@@YA?AU?$pair@IVAsciiString@@@0@ABIABVAsciiString@@@Z,0x008521D0,evidence=targets/game/reverse/identity_evidence/ini-library-ini.md
+??$_Construct@U?$pair@$$CBIVAsciiString@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBIVAsciiString@@@0@ABU10@@Z,0x00852240,evidence=targets/game/reverse/identity_evidence/ini-library-ini.md
+?resize@?$hashtable@U?$pair@$$CBIVAsciiString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVAsciiString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVAsciiString@@@_STL@@@2@@_STL@@QAEXI@Z,0x00852340,evidence=targets/game/reverse/identity_evidence/ini-library-ini.md
+?insert_unique_noresize@?$hashtable@U?$pair@$$CBIVAsciiString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVAsciiString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVAsciiString@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIVAsciiString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVAsciiString@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVAsciiString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVAsciiString@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIVAsciiString@@@2@@Z,0x00852760,evidence=targets/game/reverse/identity_evidence/ini-library-ini.md
+??0TextFile@@QAE@XZ,0x009CBDC0,evidence=targets/game/reverse/identity_evidence/file-library-textfile.md
+??1TextFile@@UAE@XZ,0x009CBFE0,evidence=targets/game/reverse/identity_evidence/file-library-textfile.md
