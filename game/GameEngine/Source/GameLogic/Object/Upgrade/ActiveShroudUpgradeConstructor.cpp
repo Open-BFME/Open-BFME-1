@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-// readable body of ??0ActiveShroudUpgrade@@: game/GameEngine/Source/GameLogic/Object/Upgrade/ActiveShroudUpgrade.cpp
+// Other ActiveShroudUpgrade methods: game/GameEngine/Source/GameLogic/Object/Upgrade/ActiveShroudUpgrade.cpp
 
 #include "../../../../Include/Common/bfme_behavior_module_ranges.h"
 extern "C" void __identifier("??_GGen_dtor_001f8a70@@UAEPAXI@Z")() throw(...);

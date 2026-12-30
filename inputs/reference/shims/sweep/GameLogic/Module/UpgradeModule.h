@@ -186,7 +186,11 @@ public:
 	static Int getInterfaceMask() { return MODULEINTERFACE_UPGRADE; }
 
 	// BehaviorModule
+#ifdef BFME_UPGRADE_GETTER_OUT_OF_LINE
+	virtual UpgradeModuleInterface* getUpgrade();
+#else
 	virtual UpgradeModuleInterface* getUpgrade() { return this; }
+#endif
 
 	bool isTriggeredBy(const std::string & upgrade) const { return getUpgradeModuleData()->m_upgradeMuxData.isTriggeredBy(upgrade); }
 
