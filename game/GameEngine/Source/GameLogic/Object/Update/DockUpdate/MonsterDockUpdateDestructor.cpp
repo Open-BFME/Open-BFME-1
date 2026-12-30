@@ -5,7 +5,7 @@ extern "C" void __identifier("?bfmeSeed@Gen_002CDC70@@QAEXPAVBfmeSeedTarget@@@Z"
 extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInterface@@XZ")() throw(...);
 extern "C" void __identifier("?getModuleNameKey@MonsterDockUpdate@@UBE?AW4NameKeyType@@XZ")() throw(...);
 extern "C" void __identifier("?loadPostProcess@DockUpdate@@MAEXXZ")() throw(...);
-extern "C" void __identifier("?m@Gen_002cda90@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@MonsterDockUpdate@@MAEPBDXZ")() throw(...);
 extern "C" void __identifier("?update@DockUpdate@@UAE?AW4UpdateSleepTime@@XZ")() throw(...);
 
 #include "../../../../../Include/Common/bfme_table_slot.h"
@@ -115,7 +115,7 @@ public:
 	BFME_TABLE_SLOT( behaviorSlot23, BehaviorModuleInterface, "?Rva0011A010ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( behaviorSlot24, BehaviorModuleInterface, "?Rva0011A020ReturnZero@@YAHXZ" )
 	BFME_TABLE_SLOT( moduleSlot01, DockUpdate, "?loadPostProcess@DockUpdate@@MAEXXZ" )
-	BFME_TABLE_SLOT( moduleSlot02, DockUpdate, "?m@Gen_002cda90@@QAEIXZ" )
+	BFME_TABLE_SLOT( moduleSlot02, DockUpdate, "?GetSnapshotName@MonsterDockUpdate@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, DockUpdate, "?bfmeSeed@Gen_002CDC70@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BFME_TABLE_SLOT( moduleSlot04, DockUpdate, "?getModuleNameKey@MonsterDockUpdate@@UBE?AW4NameKeyType@@XZ" )
 	BFME_TABLE_SLOT( moduleSlot05, DockUpdate, "?m@Gen_00113b40@@QAEXXZ" )

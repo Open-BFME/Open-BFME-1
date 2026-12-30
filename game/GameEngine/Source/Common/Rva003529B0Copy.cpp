@@ -2,7 +2,7 @@
 
 extern "C" void __identifier("??_GScriptGroup@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?loadPostProcess@ScriptGroup@@MAEXXZ")() throw(...);
-extern "C" void __identifier("?m@Gen_00352940@@QAEIXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@ScriptGroup@@MAEPBDXZ")() throw(...);
 extern "C" void __identifier("?xfer@ScriptGroup@@MAEXPAVXfer@@@Z")() throw(...);
 
 // Retail VA010E855C: four existing ILT entries (vtable_lookup.py), the vftable installed by
@@ -10,7 +10,7 @@ extern "C" void __identifier("?xfer@ScriptGroup@@MAEXPAVXfer@@@Z")() throw(...);
 void *g_ScriptNodeVftable[4] = {
 	reinterpret_cast<void *>(&__identifier("??_GScriptGroup@@MAEPAXI@Z")),
 	reinterpret_cast<void *>(&__identifier("?loadPostProcess@ScriptGroup@@MAEXXZ")),
-	reinterpret_cast<void *>(&__identifier("?m@Gen_00352940@@QAEIXZ")),
+	reinterpret_cast<void *>(&__identifier("?GetSnapshotName@ScriptGroup@@MAEPBDXZ")),
 	reinterpret_cast<void *>(&__identifier("?xfer@ScriptGroup@@MAEXPAVXfer@@@Z")),
 };
 

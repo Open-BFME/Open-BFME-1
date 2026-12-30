@@ -17,7 +17,7 @@
 
 #include "../../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?noOp000A1290@@YAXXZ" )() throw( ... );
-extern "C" void __identifier( "?m@Gen_002bbad0@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?GetSnapshotName@AIAttackSwoopThenIdleStateMachine@@MAEPBDXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva002BBA90CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
 extern "C" void __identifier( "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )() throw( ... );
@@ -44,7 +44,7 @@ private:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot01, AIAttackSwoopThenIdleStateMachine, "?noOp000A1290@@YAXXZ" )
-	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot02, AIAttackSwoopThenIdleStateMachine, "?m@Gen_002bbad0@@QAEIXZ" )
+	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot02, AIAttackSwoopThenIdleStateMachine, "?GetSnapshotName@AIAttackSwoopThenIdleStateMachine@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot03, AIAttackSwoopThenIdleStateMachine, "?invoke@Rva002BBA90CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
 	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot04, AIAttackSwoopThenIdleStateMachine, "?updateStateMachine@StateMachine@@UAE?AW4StateReturnType@@XZ" )
 	BFME_TABLE_SLOT( aIAttackSwoopThenIdleStateMachineSlot05, AIAttackSwoopThenIdleStateMachine, "?bfmeClearEO@BfmeThingEO@@QAEXXZ" )
