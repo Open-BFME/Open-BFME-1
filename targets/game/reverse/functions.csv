@@ -138044,7 +138044,6 @@ _recfields,,0x0099BF90,201,game/Libraries/Source/Lua/lparser.c,matched,
 _rehash,,0x009996D0,183,game/Libraries/Source/Lua/ltable.c,matched,vendored=lua-4.0.1
 _removelocalvars,,0x0099AE70,52,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _repeatstat,,0x0099CD90,265,game/Libraries/Source/Lua/lparser.c,matched,
-_report_failure,,0x009F74C3,49,inputs/toolchains/vs2003/Program Files/Microsoft Visual Studio .NET 2003/Vc7/lib/msvcrt.lib,matched,vendored=msvc71-crt;member=build\intel\dll_obj\secchk.obj;static /GS failure reporter - 49-byte .text equals retail outside its relocations; was the tail of the 654-byte __CIacos lift;model=claude-opus-5.5;host=JonathanPC
 _restore_stack_limit,,0x00995860,35,game/Libraries/Source/Lua/ldo.c,matched,vendored=lua-4.0.1
 _retstat,,0x0099BBD0,187,game/Libraries/Source/Lua/lparser.c,matched,
 _rva0045DD90UpdateCoordinatePairs,,0x0045DD90,161,game/GameEngine/Source/GameClient/GUI/Rva0045DD90CoordinatePairs.cpp,matched,Three-argument cdecl coordinate-pair updater with physical GameWindow position and size ILT calls; owner remains address-qualified; see reverse/identity_evidence/0x0045dd90-coordinate-pairs.md
@@ -173656,3 +173655,4 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?rva00569D80@@YAXXZ,,0x00569D80,68,game/GameEngine/Source/Common/BfmeConv947.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/143-small-bodies-own-names.md;own C++ body; caller name already pinned here;model=claude-opus-5-6;host=nobara-pc
 ?getActiveBattlePlan@Rva002855E0PlanUpdate@@QBE?AW4BattlePlanStatus@@XZ,,0x002855E0,13,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandAvailabilityRva004A4240.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/143-small-bodies-own-names.md;own C++ body; caller name already pinned here;model=claude-opus-5-6;host=nobara-pc
 ??_GObjectHelper@@MAEPAXI@Z,,0x001C0E70,30,game/GameEngine/Source/GameLogic/Object/Helper/ObjectHelperCtor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/143-small-bodies-own-names.md;own C++ body; caller name already pinned here;model=claude-opus-5-6;host=nobara-pc
+_report_failure,,0x009F74C3,49,game/Libraries/Source/CRT/VS2003/security_cookie_report.cpp,matched,MSVC 7.1 secchk.obj failure handler. Local archive member replaced by an externally linkable C++ provider. BFME1 retail confirms the 49B SEH extent through the ExitProcess import. BFME2 donor e2e99959.;model=GPT-6;host=stormheim56
