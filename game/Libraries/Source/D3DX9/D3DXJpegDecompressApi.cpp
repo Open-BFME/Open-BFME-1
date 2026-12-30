@@ -194,4 +194,41 @@ int __stdcall jpeg_finish_output(jpeg_decompress_struct* cinfo)
     return 1;
 }
 
+int __stdcall jpeg_start_decompress(jpeg_decompress_struct* cinfo)
+{
+    DecompressState* state = reinterpret_cast<DecompressState*>(cinfo);
+    jpeg_common_struct* common = reinterpret_cast<jpeg_common_struct*>(cinfo);
+    if (state->global_state == DSTATE_READY) {
+        jinit_master_decompress(cinfo);
+        if (state->buffered_image) {
+            state->global_state = DSTATE_BUFIMAGE;
+            return 1;
+        }
+        state->global_state = DSTATE_PRELOAD;
+    }
+    if (state->global_state == DSTATE_PRELOAD) {
+        if (state->inputctl->has_multiple_scans) {
+            for (;;) {
+                if (state->progress)
+                    state->progress->progress_monitor(common);
+                int status = state->inputctl->consume_input(cinfo);
+                if (status == JPEG_SUSPENDED)
+                    return 0;
+                if (status == JPEG_REACHED_EOI)
+                    break;
+                if (state->progress && (status == JPEG_ROW_COMPLETED || status == JPEG_REACHED_SOS)) {
+                    if (++state->progress->pass_counter >= state->progress->pass_limit)
+                        state->progress->pass_limit += state->total_iMCU_rows;
+                }
+            }
+        }
+        state->output_scan_number = state->input_scan_number;
+    } else if (state->global_state != DSTATE_PRESCAN) {
+        state->err->msg_code = JERR_BAD_STATE;
+        state->err->msg_parm[0] = state->global_state;
+        state->err->error_exit(common);
+    }
+    return output_pass_setup(cinfo);
+}
+
 } // namespace D3DX
