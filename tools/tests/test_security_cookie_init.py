@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import pytest
 
@@ -18,9 +19,19 @@ DEFAULT_COOKIE = bytes.fromhex("4ee640bb")
 
 
 @pytest.fixture
-def cookie_objects(tmp_path):
+def cookie_dir():
     if sys.platform != "win32" and not shutil.which("wine"):
         pytest.skip("requires committed MSVC/Wine toolchain")
+    # compiler_command requires both input and output paths under the checkout.
+    work = build.ROOT / "build"
+    work.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=work, prefix="cookie-") as path:
+        yield Path(path)
+
+
+@pytest.fixture
+def cookie_objects(cookie_dir):
+    tmp_path = cookie_dir
     root = build.vc71_root()
     env = build.compiler_environment(root)
 
@@ -55,13 +66,14 @@ def cookie_objects(tmp_path):
     libraries = link_cycle.runtime_libraries() + [root / "Vc7/PlatformSDK/Lib/Kernel32.Lib"]
     original = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in libraries}
 
-    def link(label, objects, base=0x400000, runtime=True):
+    def link(label, objects, base=0x400000, runtime=True, sources=()):
+        extra = [compile_source(src, tmp_path / (src.stem + ".obj")) for src in sources]
         output = tmp_path / (label + ".dll")
         command = [str(root / "Vc7/bin/link.exe"), "/NOLOGO", "/DLL", "/NOENTRY",
                    "/NODEFAULTLIB", "/MACHINE:X86", "/OPT:NOREF", "/OPT:NOICF",
                    f"/BASE:{base}", "/OUT:" + build.wine_path(output),
                    "/MAP:" + build.wine_path(output.with_suffix(".map"))]
-        command += [build.wine_path(p) for p in objects]
+        command += [build.wine_path(p) for p in [*objects, *extra]]
         command += [build.wine_path(p) for p in libraries] if runtime else []
         if sys.platform != "win32":
             command.insert(0, "wine")
@@ -89,10 +101,10 @@ def test_security_cookie_source_owns_data_and_native_crt_consumer(cookie_objects
     assert "provider.obj" in cookie and "provider.obj" in initializer
     assert "secchk.obj" in check
     address = int(cookie.split()[2], 16)
-    pe = pefile.PE(str(output))
-    assert pe.get_data(address - base, 4) == DEFAULT_COOKIE
-    assert pe.OPTIONAL_HEADER.ImageBase == base
-    assert pe.OPTIONAL_HEADER.AddressOfEntryPoint == 0
+    with pefile.PE(str(output)) as pe:
+        assert pe.get_data(address - base, 4) == DEFAULT_COOKIE
+        assert pe.OPTIONAL_HEADER.ImageBase == base
+        assert pe.OPTIONAL_HEADER.AddressOfEntryPoint == 0
 
 
 def test_security_cookie_requires_an_explicit_provider(cookie_objects):
@@ -101,6 +113,34 @@ def test_security_cookie_requires_an_explicit_provider(cookie_objects):
     assert result.returncode != 0
     assert "__security_cookie" in result.stdout + result.stderr
     assert "__security_init_cookie" in result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("base", [0x400000, 0x10000000])
+def test_source_cookie_check_uses_source_reporter(cookie_objects, base):
+    import pefile
+    provider, driver, _, link = cookie_objects
+    sources = [SOURCE.with_name("security_cookie_check.cpp"),
+               SOURCE.with_name("security_cookie_report.cpp")]
+    result, output = link("source-check", [provider, driver], base, sources=sources)
+    assert result.returncode == 0, result.stdout + result.stderr
+    rows = output.with_suffix(".map").read_text(errors="replace").splitlines()
+
+    def address(name, owner):
+        row, = [line.split() for line in rows if name in line.split()]
+        assert owner in row
+        return int(row[2], 16)
+
+    cookie = address("___security_cookie", "provider.obj")
+    check = address("@__security_check_cookie@4", "security_cookie_check.obj")
+    report = address("_report_failure", "security_cookie_report.obj")
+    with pefile.PE(str(output)) as image:
+        assert image.OPTIONAL_HEADER.ImageBase == base
+        code = image.get_data(check - base, 14)
+    # Check both actual link targets, including the relative tail jump.
+    assert code[:2] == b"\x3b\x0d"
+    assert int.from_bytes(code[2:6], "little") == cookie
+    assert code[6:10] == b"\x75\x01\xc3\xe9"
+    assert check + len(code) + int.from_bytes(code[10:], "little", signed=True) == report
 
 
 def test_published_native_crt_already_provides_the_symbols(cookie_objects):
