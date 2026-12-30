@@ -39,4 +39,14 @@ CAlloc::CAlloc(unsigned reserveSize, unsigned commitSize)
         reserveSize = 1024 * 1024;
     m_reserveSize = alignUp(reserveSize, m_commitSize);
 }
+
+CAlloc::~CAlloc()
+{
+    while (m_block)
+    {
+        Block *block = m_block;
+        m_block = block->previous;
+        VirtualFree(block, 0, MEM_RELEASE);
+    }
+}
 } // namespace D3DXCore
