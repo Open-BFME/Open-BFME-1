@@ -248,11 +248,6 @@ void Rva00323080VCall( void )
 	g_Va012F079C->v14();
 }
 
-void Rva008894F0VCall( void )
-{
-	g_Va01336E5C->v39();
-}
-
 BFME_VCALL_SELF( Rva0040DA70VCall, v31 )
 BFME_VCALL_SELF( Rva0043B420VCall, v57 )
 BFME_VCALL_SELF( Rva00695AA0VCall, v88 )

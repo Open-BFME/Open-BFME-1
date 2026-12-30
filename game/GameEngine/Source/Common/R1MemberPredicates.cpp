@@ -132,7 +132,6 @@ BFME_MEMBER_NONZERO( Rva00610D50, 0x220 )
 BFME_MEMBER_NONZERO( Rva006E1C50, 0xb0 )
 BFME_MEMBER_BYTE_NONZERO( Rva001BD680, 0x3ac )
 BFME_MEMBER_BYTE_NONZERO( Rva001BE120, 0x291 )
-BFME_MEMBER_BYTE_NONZERO( Rva00890F70, 0x04 )
 
 // ------------------------------------------------------------------ shape (3)
 

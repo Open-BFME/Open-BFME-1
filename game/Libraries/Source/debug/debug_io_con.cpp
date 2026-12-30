@@ -163,15 +163,6 @@ int DebugIOCon::Read(char *buf, int maxchar)
   return 0;
 }
 
-// ?Write@DebugIOCon@@UAEXW4StringType@DebugIOInterface@@PBD1@Z present-unmatched
-void DebugIOCon::Write(StringType type, const char *src, const char *str)
-{
-  if (type==StringType::StructuredCmdReply||!str)
-    return;
-
-  DWORD dwDummy;
-  WriteFile(GetStdHandle(STD_OUTPUT_HANDLE),str,strlen(str),&dwDummy,NULL);
-}
 
 void DebugIOCon::Execute(class Debug& dbg, const char *cmd, bool structuredCmd,
                          unsigned argn, const char * const * argv)

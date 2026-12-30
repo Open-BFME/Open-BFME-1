@@ -24,8 +24,12 @@ const char *DebugGetDefaultCommands(void);
 
 // Zero Hour DebugStackwalk::IsOldDbghelp / GetDbghelpHandle at these call
 // positions; the ledger keeps address-derived names.
-unsigned char Rva0088CDF0GetFlag(void);
-int Rva0088CDE0Get(void);
+class DebugStackwalk
+{
+public:
+	static void *GetDbghelpHandle(void);
+	static bool IsOldDbghelp(void);
+};
 
 // Debug::StartOutput / Debug::FlushOutput under their ledger names.
 struct BfmeThingQO
@@ -188,7 +192,7 @@ void Debug::PostStaticInit(void)
 	}
 
 	// check: are we using an old dbghelp.dll?
-	if (Rva0088CDF0GetFlag())
+	if (DebugStackwalk::IsOldDbghelp())
 	{
 		// give a serious hint
 		bfmeLogQO((BfmeThingQO *)Instance,6,"");
@@ -198,7 +202,7 @@ void Debug::PostStaticInit(void)
 			"get reliable stack and symbol information.\n\n";
 
 		char buf[256];
-		GetModuleFileName((HMODULE)Rva0088CDE0Get(),buf,sizeof(buf));
+		GetModuleFileName((HMODULE)DebugStackwalk::GetDbghelpHandle(),buf,sizeof(buf));
 		*Instance <<
 			"Hint: The DLL got loaded as:\n" << buf << "\n" << RepeatChar('=',79) << "\n\n";
 

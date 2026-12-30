@@ -22013,9 +22013,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00887920LessNoCase@@YG_NABV?$StringBase@G@@0@Z,,0x00887920,26,game/Libraries/Source/string/StringBaseLessNoCase.cpp,matched,wide less-than via compareNoCase; opaque name; callee ILT j_0001609f to 0x0009EFE0;model=muse-spark-1.3-contributor
 ?Rva00889300DebugForward3@@YAXHHH@Z,,0x00889300,30,game/Libraries/Source/debug/Rva00889300DebugForwarders.cpp,matched,cdecl forwarder of three args to TheBfmeAwakenDebug vftable slot 0x80; refs=0 so address name;model=claude-opus-5-5
 ?Rva00889320DebugForward2@@YAXHH@Z,,0x00889320,25,game/Libraries/Source/debug/Rva00889300DebugForwarders.cpp,matched,second body carved from the 0x00889300 dump: forwards two args to TheBfmeAwakenDebug vftable slot 0x84;model=claude-opus-5-5
-?Rva008894F0VCall@@YAXXZ,,0x008894F0,14,game/GameEngine/Source/Common/VirtualCallForwarders.cpp,matched,virtual re-dispatch through the global at 0x01336E5C slot 0x9C; address-derived placeholder name
-?Rva0088CDE0Get@@YAHXZ,,0x0088CDE0,6,game/GameEngine/Source/Common/GlobalDwordGetters.cpp,matched,global dword getter reading 0x01336E80; address-derived placeholder name
-?Rva0088CDF0GetFlag@@YAEXZ,,0x0088CDF0,6,game/GameEngine/Source/Common/SmallLeafBodies2.cpp,matched,global byte getter at 0x01336E7C; address-derived placeholder name
+?Rva008894F0VCall@@YAXXZ,,0x008894F0,14,game/Libraries/Source/debug/Rva008894F0VCall.cpp,matched,virtual re-dispatch through the global at 0x01336E5C slot 0x9C; address-derived placeholder name; rehomed beside its debug-library callers;model=claude-opus-5-6;host=ubuntu24
+?GetDbghelpHandle@DebugStackwalk@@SAPAXXZ,,0x0088CDE0,6,game/Libraries/Source/debug/debug_stack.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0088cdc0-debugstackwalk-members.md;Zero Hour debug_stack.cpp accessor;model=claude-opus-5-6;host=ubuntu24
+?IsOldDbghelp@DebugStackwalk@@SA_NXZ,,0x0088CDF0,6,game/Libraries/Source/debug/debug_stack.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0088cdc0-debugstackwalk-members.md;Zero Hour debug_stack.cpp accessor;model=claude-opus-5-6;host=ubuntu24
 ?Rva0088E000DialogProc@@YGHPAXIIJ@Z,,0x0088E000,143,game/Libraries/Source/WWVegas/WWDebug/Rva0088E000DialogProc.cpp,matched,identity=registered DialogBoxIndirectParamA callback at88E1A0;abi=stdcall4args ret10;root=143bytes all8relocations resolved;data=actualCunderscorepins and runtimepointerwrites;eh=none;campaign=36h-20260908-1018;lane=lane07;model=gpt-5.6-luna-max
 ?Rva0088FF50Noop@@YAXXZ,,0x0088FF50,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ?Rva00891310Noop@@YAXXZ,,0x00891310,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D35CAC; address-derived name;model=claude-opus
@@ -30881,7 +30881,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeInvoke_0052F050@@YGXPAVGen_0052F050Owner@@PAX@Z,,0x0052F050,17,game/GameEngine/Source/Common/S3GuardedDelegates2.cpp,matched,
 ?bfmeInvoke_00574F40@@YGXPAVGen_00574F40Owner@@PAX@Z,,0x00574F40,17,game/GameEngine/Source/Common/S3GuardedDelegates2.cpp,matched,
 ?bfmeIsAlone@Gen_0015E750@@QBE_NXZ,,0x0015E750,20,game/GameEngine/Source/Common/Bfme5SmallTests.cpp,matched,
-?bfmeIsBasic@@YGHH@Z,,0x00890EE0,35,game/GameEngine/Source/Common/Bfme5FiftyOne.cpp,matched,
+?bfmeIsBasic@@YGHH@Z,,0x00890EE0,35,game/Libraries/Source/debug/Rva00890EE0.cpp,matched,console control handler passed by the DebugIOCon constructor; rehomed beside its caller;model=claude-opus-5-6;host=ubuntu24
 ?bfmeIsBlocked@FXList@@QAE_NXZ,,0x0042DAA0,188,game/GameEngine/Source/GameClient/FXList_bfmeIsBlocked.cpp,matched,FXList::doFXObj caller at 0x00065DE0 and ILT 0x00011F77 identify the BFME culling predicate
 ?bfmeIsClear@Gen_001C5BE0@@QBEEXZ,,0x001C5BE0,14,game/GameEngine/Source/Common/Bfme5TinySix.cpp,matched,
 ?bfmeIsClear@Gen_004891C0@@QBEHXZ,,0x004891C0,23,game/GameEngine/Source/Common/Bfme5TinyTen.cpp,matched,
@@ -47010,7 +47010,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_0088c0b0@@YAXXZ,,0x0088C0B0,79,game/Libraries/Source/WWVegas/WWDebug/debug_operator_long.cpp,matched,gen-alias;object-symbol=??6Debug@@QAEAAV0@J@Z;C++ alias
 ?dup_0088d950@@YAXXZ,,0x0088D950,11,game/GameEngine/Source/Common/System/SubsystemLegend.cpp,matched,gen-alias;object-symbol=??0?$_List_iterator@USubsystemLegendEntry@@U?$_Const_traits@USubsystemLegendEntry@@@_STL@@@_STL@@QAE@PAU?$_List_node@USubsystemLegendEntry@@@1@@Z;C++ alias
 ?dup_0088d980@@YAXXZ,,0x0088D980,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp,matched,gen-alias;object-symbol=??0?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@QAE@D@Z;C++ alias
-?dup_0088f9e0@@YAXXZ,,0x0088F9E0,5,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?Init@CComModule@@QAEJPAX0@Z;C++ alias
+?Read@DebugIOOds@@UAEHPADH@Z,,0x0088F9E0,5,game/Libraries/Source/debug/debug_io_ods.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0088cdc0-debugstackwalk-members.md;DebugIOOds vtable slot 1;model=claude-opus-5-6;host=ubuntu24
 ?dup_00890410@@YAXXZ,,0x00890410,5,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?Init@CComModule@@QAEJPAX0@Z;C++ alias
 ?dup_008916e0@@YAXXZ,,0x008916E0,10,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?setFramesPerSecondLimit@GameEngine@@UAEXH@Z;C++ alias
 ?dup_00891720@@YAXXZ,,0x00891720,10,game/GameEngine/Source/Common/ConditionalPointerStoreThunk.cpp,matched,gen-alias;object-symbol=?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z;C++ alias
@@ -50450,7 +50450,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?forward@Rva008482A0Owner@@QAEPAXPAX00000000@Z,,0x008482A0,57,game/GameEngine/Source/Common/Rva00848170Forwarders.cpp,matched,model=muse-spark-1.3-contributor
 ?forward@Rva008482E0Owner@@QAEPAXPAX00000N@Z,,0x008482E0,52,game/GameEngine/Source/Common/Rva00848170Forwarders.cpp,matched,model=muse-spark-1.3-contributor
 ?forward@Rva00880E40Forward@@QBEHXZ,,0x00880E40,8,game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp,matched,[this+0xC]->Rva008811C0DwordField::get tail jump; 16-aligned start after int3 pad; jmp then int3 pad; no refs; address-derived name;model=claude-opus;host=steamdeck
-?forward@DebugStackwalk@@QAEPAV1@XZ,,0x0088CDC0,12,game/GameEngine/Source/Common/ThisReturningForwarders.cpp,matched,masked-REL32 family; axis is the call target
+??0DebugStackwalk@@AAE@XZ,,0x0088CDC0,12,game/Libraries/Source/debug/debug_stack.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0088cdc0-debugstackwalk-members.md;Zero Hour debug_stack.cpp constructor;model=claude-opus-5-6;host=ubuntu24
 ?forward@Rva008F7340Forward@@QAEXXZ,,0x008F7340,8,game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp,matched,[this+0xC]->ShroudManagerImpl008FBA40::reset tail jump; 16-aligned start after int3 pad; jmp then int3 pad; slot 1 of the table at 0x00D38D18 (slot 0 ??_GOpen2Store8F75D0; the SubsystemInterface init position) via data ref 0x00D38D1C; address-derived name;model=claude-opus
 ?forward@Rva009A2580Forward@@QAEXXZ,,0x009A2580,8,game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp,matched,[this+0xC]->Rva009A2960::markState3 tail jump; 16-aligned start after int3 pad; jmp then int3 pad; no refs; address-derived name;model=claude-opus;host=steamdeck
 ?forward@Rva009EBA00Forward@@QAEXXZ,,0x009EBA00,8,game/GameEngine/Source/Common/UnclaimedMemberTailForwarders.cpp,matched,[this+8]->Gen009F1510::handle tail jump; 16-aligned start after int3 pad; jmp then int3 pad; table slot via data ref 0x00D457A4 (beside ?invoke@Rva009EBA30 at 0x00D45794); address-derived name;model=claude-opus
@@ -57000,7 +57000,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?has@Rva00685200@@QAE_NPAURva00685200Node@@@Z,,0x00685200,40,game/GameEngine/Source/Common/Rva00685200Has.cpp,matched,cpp-reconstruction;byte-exact thiscall walk list at +0x398 for pointer match
 ?has@Rva006E1C50@@QBE_NXZ,,0x006E1C50,12,game/GameEngine/Source/Common/R1MemberPredicates.cpp,matched,leaf predicate: member tested non-zero; absence of a zero-extend proves the branchy spelling; identity not recovered
 ?has@Rva00728160@@QAE_NXZ,,0x00728160,14,game/GameEngine/Source/Common/Q1PointerPresenceTests.cpp,matched,address-derived; returns whether one field is non-zero; all 14 bytes concrete; identity not recovered
-?has@Rva00890F70@@QBE_NXZ,,0x00890F70,9,game/GameEngine/Source/Common/R1MemberPredicates.cpp,matched,leaf predicate: member tested non-zero; absence of a zero-extend proves the branchy spelling; identity not recovered
+?has@Rva00890F70@@QBE_NXZ,,0x00890F70,9,game/Libraries/Source/debug/Rva00890F70.cpp,matched,leaf predicate: member tested non-zero; DebugIOCon table slot 2; identity not recovered; rehomed beside its caller;model=claude-opus-5-6;host=ubuntu24
 ?has@Rva008A4BD0@@QAEEH@Z,,0x008A4BD0,39,game/GameEngine/Source/Common/Rva008A4BD0Find.cpp,matched,cpp-reconstruction;byte-exact thiscall find in 64 ints at +4
 ?has@Rva008AD000@@QAEEH@Z,,0x008AD000,41,game/GameEngine/Source/Common/Rva008AD000Find.cpp,matched,cpp-reconstruction;byte-exact thiscall find in 512 ints at +4
 ?has@Rva00945630@@QBEHXZ,,0x00945630,14,game/GameEngine/Source/Common/UnclaimedSmallLeaves02.cpp,matched,+0xBC non-null; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus

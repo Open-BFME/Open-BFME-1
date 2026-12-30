@@ -112,7 +112,6 @@ public:
 extern struct Rva007EB810Diag *g_Va0130A5A0;
 extern "C" int g_bfmeHeadEQB;
 #define g_Va0130B198 g_bfmeHeadEQB
-extern int g_Va01336E80;
 class Rva00892360
 {
 public:
@@ -325,11 +324,6 @@ Rva007EB810Diag *Rva007EB810Get( void )
 int Rva0081C390Get( void )
 {
 	return g_Va0130B198;
-}
-
-int Rva0088CDE0Get( void )
-{
-	return g_Va01336E80;
 }
 
 unsigned int AptGetSwfVersion( void )

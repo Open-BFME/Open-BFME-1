@@ -341,7 +341,6 @@ Debug& operator<<(Debug &dbg, const DebugStackwalk::Signature &sig)
 
 //////////////////////////////////////////////////////////////////////////////
 
-// ??0DebugStackwalk@@AAE@XZ present-unmatched
 DebugStackwalk::DebugStackwalk(void)
 {
   // it doesn't harm to do this here
@@ -353,13 +352,11 @@ DebugStackwalk::~DebugStackwalk()
 {
 }
 
-// ?GetDbghelpHandle@DebugStackwalk@@SAPAXXZ present-unmatched
 void *DebugStackwalk::GetDbghelpHandle(void)
 {
   return g_dbghelp;
 }
 
-// ?IsOldDbghelp@DebugStackwalk@@SA_NXZ present-unmatched
 bool DebugStackwalk::IsOldDbghelp(void)
 {
   return g_oldDbghelp;

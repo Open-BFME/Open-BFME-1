@@ -3,7 +3,7 @@
 
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?value@Rva0088F920False@@QBE_NXZ" )() throw( ... );
-extern "C" void __identifier( "?Init@CComModule@@QAEJPAX0@Z" )() throw( ... );
+extern "C" void __identifier( "?Read@DebugIOOds@@UAEHPADH@Z" )() throw( ... );
 extern "C" void __identifier( "?Write@DebugIOOds@@UAEXW4StringType@DebugIOInterface@@PBD1@Z" )() throw( ... );
 extern "C" void __identifier( "?EmergencyFlush@DebugIOOds@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Execute@DebugIOOds@@UAEXAAVDebug@@PBD_NIPBQBD@Z" )() throw( ... );
@@ -33,7 +33,7 @@ class DebugIOOds : public DebugIOInterface
 public:
 	explicit DebugIOOds(void);
 public:
-	BFME_TABLE_SLOT( debugIOInterfaceSlot01, DebugIOInterface, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( debugIOInterfaceSlot01, DebugIOInterface, "?Read@DebugIOOds@@UAEHPADH@Z" )
 	BFME_TABLE_SLOT( debugIOInterfaceSlot03, DebugIOInterface, "?Write@DebugIOOds@@UAEXW4StringType@DebugIOInterface@@PBD1@Z" )
 	BFME_TABLE_SLOT( debugIOInterfaceSlot04, DebugIOInterface, "?EmergencyFlush@DebugIOOds@@UAEXXZ" )
 	BFME_TABLE_SLOT( debugIOInterfaceSlot05, DebugIOInterface, "?Execute@DebugIOOds@@UAEXAAVDebug@@PBD_NIPBQBD@Z" )

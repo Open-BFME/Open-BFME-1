@@ -19,21 +19,18 @@ public:
 	static long __stdcall ExceptionFilter(void *);
 };
 
-void d_0088e970(void);
+bool installDebugImportHook0088E970(void);
 
 class DebugStackwalk
 {
-public:
-	DebugStackwalk *forward();
+	friend class DebugMember;
+	DebugStackwalk();
 };
 
 class DebugMember : public DebugStackwalk
 {
 public:
-	DebugMember()
-	{
-		forward();
-	}
+	DebugMember() {}
 	~DebugMember();
 };
 
@@ -92,10 +89,6 @@ private:
 	char field9F58;
 };
 
-extern unsigned g_0113304C;
-extern unsigned g_01133050;
-extern unsigned g_01133054;
-
 Debug::Debug()
 	: stackWalk()
 {
@@ -129,7 +122,7 @@ Debug::Debug()
 	field9F58 = 0;
 	mutex = CreateMutexA(0, 0, 0);
 	SetUnhandledExceptionFilter(DebugExceptionhandler::ExceptionFilter);
-	d_0088e970();
+	installDebugImportHook0088E970();
 
 	char path[512];
 	GetModuleFileNameA(0, path, 0x200);
@@ -137,9 +130,7 @@ Debug::Debug()
 	const char *deletePath;
 	if (slash)
 	{
-		*(unsigned *)slash = g_0113304C;
-		*(unsigned *)(slash + 4) = g_01133050;
-		*(unsigned *)(slash + 8) = g_01133054;
+		strcpy(slash, "\\errors.txt");
 		deletePath = path;
 	}
 	else

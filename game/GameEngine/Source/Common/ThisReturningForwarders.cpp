@@ -124,7 +124,6 @@ class Gen_002df780 { public: void *m(); };
 class Template { public: __declspec(nothrow) Template(); };
 class Gen003A0410 { public: __declspec(nothrow) Gen003A0410(); };
 class Rva00761E10 { public: __declspec(nothrow) Rva00761E10(); };
-void __cdecl InitDbghelp();
 void __cdecl W3DRadarResetLock();
 
 using namespace FXParticleSystem;
@@ -182,4 +181,3 @@ BFME_THIS_FORWARD( Rva005F6580Forwarder, (ConcreteModuleClass<QuadDrawTag>::getI
 BFME_THIS_FORWARD( Rva005F7970Forwarder, (ConcreteModuleClass<RenderObjectDrawTag>::getInstance()) )
 BFME_THIS_FORWARD( Rva005F8530Forwarder, (ConcreteModuleClass<StreakDrawTag>::getInstance()) )
 BFME_THIS_FORWARD( Rva00765AF0Forwarder, (new (this) Rva00761E10) )
-BFME_THIS_FORWARD( DebugStackwalk, (InitDbghelp()) )

@@ -58,19 +58,6 @@ inline __declspec(noinline) BfmeHandleCX Gen_007A0340::bfmeGet(int index) const
 	return m_bfmeSlots[index];
 }
 
-#pragma optimize("y", off)
-
-// ?bfmeIsBasic@@YGHH@Z
-int __stdcall bfmeIsBasic(int kind)
-{
-	if (kind == 0 || kind == 1 || kind == 2)
-		return 1;
-
-	return 0;
-}
-
-#pragma optimize("y", on)
-
 class BfmeTripleDU
 {
 public:

@@ -29,7 +29,10 @@
 //
 // Debug class implementation
 //////////////////////////////////////////////////////////////////////////////
+#define wvsprintfA wvsprintfA_cdecl_unused
 #include "../WWVegas/WWDebug/_pch.h"
+#undef wvsprintfA
+extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char *out, const char *fmt, void *args);
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -735,7 +738,7 @@ void Debug::StartOutput(DebugIOInterface::StringType type, const char *fmt, ...)
   // potentially dangerous (fixed string buffer...)
   va_list va;
   va_start(va,fmt);
-  wvsprintf(curSource,fmt,va);
+  wvsprintfA(curSource,fmt,va);
   va_end(va);
   __ASSERT(curSource[sizeof(curSource)-1]==0);
 }
