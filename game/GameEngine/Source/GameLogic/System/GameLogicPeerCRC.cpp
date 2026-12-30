@@ -13,7 +13,7 @@
 #include <list>
 extern "C" __declspec(dllimport) void __cdecl free(void*);
 class BfmeByteStream;
-class BfmeThingEC { public: int bfmeTakeEC(int *size); };
+class MemoryWriteFile { public: char *Rva009CB1F0TakeData(int *size); };
 
 void j_0001debc(); // push_back, 0x00387F20
 void j_0002b571(); // size, 0x00387F00
@@ -132,7 +132,7 @@ void GameLogic::bfme_processLogicCRC(unsigned crc,int player,unsigned frame,Game
 				if (oldStream)
 				{
 					int byteCount;
-					free((void *)((BfmeThingEC *)oldStream)->bfmeTakeEC(&byteCount));
+					free((void *)((MemoryWriteFile *)oldStream)->Rva009CB1F0TakeData(&byteCount));
 				}
 				typedef void (BFMECRCStreamList::*PopFront)();
 				union { void (*entry)(); PopFront call; } pop = { __identifier("?pop_front@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXXZ") };

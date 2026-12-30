@@ -50,9 +50,9 @@ public:
     virtual void v40();
     virtual void getPoint(Coord3D *point);
 };
-class BfmeMade_009CB5F0;
-BfmeMade_009CB5F0 *bfmeMake_009CB5F0(void *name);
-class BfmeThingEC { public: int bfmeTakeEC(int *size); };
+class File;
+File *Rva009CB5F0CreateMemoryWriteFile(const char *name);
+class MemoryWriteFile { public: char *Rva009CB1F0TakeData(int *size); };
 class Transfer003C3D90 { public: void transfer(Xfer *xfer); };
 class BfmeItemEN;
 class BfmeThingEN { public: void bfmeGoEN(BfmeItemEN *item); };
@@ -82,7 +82,7 @@ void Glo012F1028Type::StateSnapshotSave() {
     free(m_D4);
     m_D4 = 0;
     m_D8 = 0;
-    BfmeMade_009CB5F0 *stream = bfmeMake_009CB5F0("LivingWorldLogic::StateSnapshotSave");
+    File *stream = Rva009CB5F0CreateMemoryWriteFile("LivingWorldLogic::StateSnapshotSave");
     if (stream == 0)
         return;
     Gen_009D83D0 writer;
@@ -113,7 +113,7 @@ void Glo012F1028Type::StateSnapshotSave() {
     xfer->xferPoint(&point);
     float value = ((StateView003C3F40 *)g_rva012F7048LivingWorld)->getValue();
     xfer->xferReal(&value);
-    m_D4 = (void *)((BfmeThingEC *)stream)->bfmeTakeEC(&m_D8);
+    m_D4 = (void *)((MemoryWriteFile *)stream)->Rva009CB1F0TakeData(&m_D8);
     ((Gen009D6DD0 *)&writer)->bfmeClose();
 }
 void Glo012F1028Type::rva003C4740() {

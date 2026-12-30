@@ -47,25 +47,3 @@ void BfmeThing912C::bfmeGo912C()
 	}
 }
 
-void *__cdecl operator new[](unsigned int n);
-
-class RAMFile
-{
-public:
-	virtual void bfmeSlot912F0();
-	virtual void bfmeSlot912F1();
-	virtual void bfmeDone912F();
-	void *readEntireAndClose();
-	char m_bfmePad[0x10];
-	void *m_data;
-};
-
-void *RAMFile::readEntireAndClose()
-{
-	void *s = m_data;
-	if (!s)
-		return operator new[](1);
-	m_data = 0;
-	bfmeDone912F();
-	return s;
-}

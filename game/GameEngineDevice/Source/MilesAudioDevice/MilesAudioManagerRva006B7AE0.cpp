@@ -199,18 +199,18 @@ private:
 	char m_payload[0x3c];
 };
 
-class BfmeMade_009CB5F0;
-BfmeMade_009CB5F0 *bfmeMake_009CB5F0(void *owner);
+class File;
+File *Rva009CB5F0CreateMemoryWriteFile(const char *name);
 
-class BfmeThingEC
+class MemoryWriteFile
 {
 public:
-	int bfmeTakeEC(int *size);
+	char *Rva009CB1F0TakeData(int *size);
 };
 
-static inline char *rva006B7AE0TakeECData(BfmeThingEC *data, int *size)
+static inline char *rva006B7AE0TakeECData(MemoryWriteFile *data, int *size)
 {
-	return reinterpret_cast<char *>(data->bfmeTakeEC(size));
+	return reinterpret_cast<char *>(data->Rva009CB1F0TakeData(size));
 }
 
 class File
@@ -305,8 +305,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 void MilesAudioManager::rva006B7AE0(void)
 {
 	LatchRestore<bool> latch(*reinterpret_cast<bool *>(reinterpret_cast<char *>(this) + 0xb70), true);
-	BfmeMade_009CB5F0 *factoryData = bfmeMake_009CB5F0(0);
-	BfmeMade_009CB5F0 * volatile saveData = factoryData;
+	File *factoryData = Rva009CB5F0CreateMemoryWriteFile(0);
+	File * volatile saveData = factoryData;
 	if (factoryData == 0)
 		return;
 
@@ -380,7 +380,7 @@ void MilesAudioManager::rva006B7AE0(void)
 	int dataSize;
 	dataSize = 0;
 	char *data = rva006B7AE0TakeECData(
-		reinterpret_cast<BfmeThingEC *>(saveData), &dataSize);
+		reinterpret_cast<MemoryWriteFile *>(saveData), &dataSize);
 	File *file = createMemoryReadFile(data, dataSize);
 	try
 	{

@@ -258,48 +258,6 @@ typedef _STL::_Rb_tree<AsciiString, Rva005C7490Pair, _STL::_Select1st<Rva005C749
 template _STL::pair<Rva005C7490Tree::iterator, bool>
 Rva005C7490Tree::insert_unique( const Rva005C7490Pair & );
 
-struct Rva009C98A0Value
-{
-	char m_body[ 28 ];
-};
-
-typedef _STL::pair<const AsciiString, Rva009C98A0Value> Rva009C98A0Pair;
-
-typedef _STL::_Rb_tree<AsciiString, Rva009C98A0Pair, _STL::_Select1st<Rva009C98A0Pair>,
-	_STL::less<AsciiString>, _STL::allocator<Rva009C98A0Pair> > Rva009C98A0Tree;
-
-// retail 0x009C9960, inserting through the _M_insert at 0x009C98A0
-template _STL::pair<Rva009C98A0Tree::iterator, bool>
-Rva009C98A0Tree::insert_unique( const Rva009C98A0Pair & );
-
-struct Rva009CF5A0Value
-{
-	char m_body[ 28 ];
-};
-
-typedef _STL::pair<const AsciiString, Rva009CF5A0Value> Rva009CF5A0Pair;
-
-typedef _STL::_Rb_tree<AsciiString, Rva009CF5A0Pair, _STL::_Select1st<Rva009CF5A0Pair>,
-	_STL::less<AsciiString>, _STL::allocator<Rva009CF5A0Pair> > Rva009CF5A0Tree;
-
-// retail 0x009CF660, inserting through the _M_insert at 0x009CF5A0
-template _STL::pair<Rva009CF5A0Tree::iterator, bool>
-Rva009CF5A0Tree::insert_unique( const Rva009CF5A0Pair & );
-
-struct Rva009CF7A0Value
-{
-	char m_body[ 16 ];
-};
-
-typedef _STL::pair<const AsciiString, Rva009CF7A0Value> Rva009CF7A0Pair;
-
-typedef _STL::_Rb_tree<AsciiString, Rva009CF7A0Pair, _STL::_Select1st<Rva009CF7A0Pair>,
-	_STL::less<AsciiString>, _STL::allocator<Rva009CF7A0Pair> > Rva009CF7A0Tree;
-
-// retail 0x009CF860, inserting through the _M_insert at 0x009CF7A0
-template _STL::pair<Rva009CF7A0Tree::iterator, bool>
-Rva009CF7A0Tree::insert_unique( const Rva009CF7A0Pair & );
-
 // Eight bytes, the width the _M_insert at 0x005B2EF0 allocates for it.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/HotKey.h
 class HotKey

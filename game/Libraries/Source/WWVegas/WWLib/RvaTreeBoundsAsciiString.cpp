@@ -27,7 +27,6 @@
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 
-
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)
 
@@ -367,124 +366,6 @@ Bool BfmeTreeBoundsAnchor006A7740( const Rva006A7740Tree &tree, const AsciiStrin
 	return tree.lower_bound( key ) != tree.upper_bound( key );
 }
 
-struct Rva009C9CE0Value
-{
-	AsciiString m_key;
-};
-
-struct Rva009C9CE0KeyOfValue
-{
-	const AsciiString &operator()( const Rva009C9CE0Value &x ) const { return x.m_key; }
-};
-
-typedef _STL::_Rb_tree<AsciiString, Rva009C9CE0Value, Rva009C9CE0KeyOfValue,
-	_STL::less<AsciiString>, _STL::allocator<Rva009C9CE0Value> > Rva009C9CE0Tree;
-
-// lower_bound and upper_bound are public; the _M_ helpers they call are not,
-// so reaching them through the public pair is what emits them.
-Bool BfmeTreeBoundsAnchor009C9CE0( const Rva009C9CE0Tree &tree, const AsciiString &key )
-{
-	return tree.lower_bound( key ) != tree.upper_bound( key );
-}
-
-// retail 0x009CA130: unreferenced out-of-line lower_bound copy over this tree.
-struct Rva009CA130Owner : Rva009C9CE0Tree
-{
-	const_iterator get( const AsciiString &key ) const;
-};
-
-Rva009CA130Owner::const_iterator
-Rva009CA130Owner::get( const AsciiString &key ) const
-{
-	return Rva009C9CE0Tree::lower_bound( key );
-}
-
-struct Rva009CFBE0Value
-{
-	AsciiString m_key;
-};
-
-struct Rva009CFBE0KeyOfValue
-{
-	const AsciiString &operator()( const Rva009CFBE0Value &x ) const { return x.m_key; }
-};
-
-typedef _STL::_Rb_tree<AsciiString, Rva009CFBE0Value, Rva009CFBE0KeyOfValue,
-	_STL::less<AsciiString>, _STL::allocator<Rva009CFBE0Value> > Rva009CFBE0Tree;
-
-// lower_bound and upper_bound are public; the _M_ helpers they call are not,
-// so reaching them through the public pair is what emits them.
-Bool BfmeTreeBoundsAnchor009CFBE0( const Rva009CFBE0Tree &tree, const AsciiString &key )
-{
-	return tree.lower_bound( key ) != tree.upper_bound( key );
-}
-
-// retail 0x009D0640: unreferenced out-of-line lower_bound copy over this tree.
-struct Rva009D0640Owner : Rva009CFBE0Tree
-{
-	const_iterator get( const AsciiString &key ) const;
-};
-
-Rva009D0640Owner::const_iterator
-Rva009D0640Owner::get( const AsciiString &key ) const
-{
-	return Rva009CFBE0Tree::lower_bound( key );
-}
-
-struct Rva009D0AA0Owner : Rva009CFBE0Tree
-{
-	const_iterator get( const AsciiString &key ) const;
-};
-
-Rva009D0AA0Owner::const_iterator
-Rva009D0AA0Owner::get( const AsciiString &key ) const
-{
-	return Rva009CFBE0Tree::lower_bound( key );
-}
-
-struct Rva009CFC80Value
-{
-	AsciiString m_key;
-};
-
-struct Rva009CFC80KeyOfValue
-{
-	const AsciiString &operator()( const Rva009CFC80Value &x ) const { return x.m_key; }
-};
-
-typedef _STL::_Rb_tree<AsciiString, Rva009CFC80Value, Rva009CFC80KeyOfValue,
-	_STL::less<AsciiString>, _STL::allocator<Rva009CFC80Value> > Rva009CFC80Tree;
-
-// lower_bound and upper_bound are public; the _M_ helpers they call are not,
-// so reaching them through the public pair is what emits them.
-Bool BfmeTreeBoundsAnchor009CFC80( const Rva009CFC80Tree &tree, const AsciiString &key )
-{
-	return tree.lower_bound( key ) != tree.upper_bound( key );
-}
-
-struct Rva009D0660Owner : Rva009CFC80Tree
-{
-	const_iterator get( const AsciiString &key ) const;
-};
-
-// retail 0x009D0660
-Rva009D0660Owner::const_iterator
-Rva009D0660Owner::get( const AsciiString &key ) const
-{
-	return Rva009CFC80Tree::lower_bound( key );
-}
-
-struct Rva009D0AC0Owner : Rva009CFC80Tree
-{
-	const_iterator get( const AsciiString &key ) const;
-};
-
-Rva009D0AC0Owner::const_iterator
-Rva009D0AC0Owner::get( const AsciiString &key ) const
-{
-	return Rva009CFC80Tree::lower_bound( key );
-}
-
 struct Rva006339C0Value
 {
 	AsciiString m_key;
@@ -504,4 +385,3 @@ Bool BfmeTreeBoundsAnchor006339C0( const Rva006339C0Tree &tree, const AsciiStrin
 {
 	return tree.lower_bound( key ) != tree.upper_bound( key );
 }
-

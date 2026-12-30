@@ -37,52 +37,6 @@ private:
 	int m_bfmeValue;
 };
 
-namespace _STL
-{
-// retail 0x0082E5F0 is STLport's private node-pool entry; reach it under its real name.
-template <bool __threads, int __inst> class __node_alloc;
-static void nodePoolDeallocate(void *block, unsigned int bytes);
-template <bool __threads, int __inst>
-class __node_alloc
-{
-	friend void nodePoolDeallocate(void *, unsigned int);
-	static void __cdecl _M_deallocate(void *__p, unsigned int __n);
-};
-static inline void nodePoolDeallocate(void *block, unsigned int bytes) { __node_alloc<true, 0>::_M_deallocate(block, bytes); }
-}
-static inline void bfmeDeallocate(void *block, unsigned int bytes) { _STL::nodePoolDeallocate(block, bytes); }
-
-class BfmeDtorMemberJBase
-{
-protected:
-	~BfmeDtorMemberJBase(void)
-	{
-		if (m_header != 0)
-			bfmeDeallocate(m_header, 0x30);
-	}
-
-	void *m_header;
-	int m_bfmeTreeState[2];
-};
-
-class BfmeDtorMemberJ : public BfmeDtorMemberJBase
-{
-public:
-	~BfmeDtorMemberJ(void);					// retail 0x009CF1E0
-
-private:
-	void clear(void);
-};
-
-class BfmeDtorMemberK
-{
-public:
-	~BfmeDtorMemberK(void);					// retail 0x009CFB40
-
-private:
-	int m_bfmeValue;
-};
-
 class BfmeDtorBaseL
 {
 public:
@@ -131,16 +85,6 @@ private:
 	BfmeDtorMemberD m_bfmeSecond;				// +0x08
 };
 
-class Gen_009D0730 : public BfmeDtorMemberC
-{
-public:
-	~Gen_009D0730(void);
-
-private:
-	BfmeDtorMemberJ m_bfmeFirst;				// +0x04
-	BfmeDtorMemberK m_bfmeSecond;				// +0x10
-};
-
 // ??1Gen_00093CC0@@QAE@XZ
 Gen_00093CC0::~Gen_00093CC0(void)
 {
@@ -156,13 +100,3 @@ Gen_00581F30::~Gen_00581F30(void)
 {
 }
 
-// ??1BfmeDtorMemberJ@@QAE@XZ
-BfmeDtorMemberJ::~BfmeDtorMemberJ(void)
-{
-	clear();
-}
-
-// ??1Gen_009D0730@@QAE@XZ
-Gen_009D0730::~Gen_009D0730(void)
-{
-}

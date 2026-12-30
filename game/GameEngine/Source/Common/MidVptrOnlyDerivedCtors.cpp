@@ -188,7 +188,6 @@ extern "C" void __identifier("?name@Rva009728A0Named@@QBEPBDXZ")() throw(...);
 	BFME_TABLE_SLOT( handle2, Rva00324490, "?evaluateTeamIsContained@ScriptConditions@@MAE_NPAVParameter@@_N@Z" ) \
 	BFME_TABLE_SLOT( handle3, Rva00324490, "?bfmeCheckERM@@YGDPAX@Z" )
 
-
 #define BFME_VPTR_BASE( NAME )                                            \
 	class NAME                                                            \
 	{                                                                     \
@@ -338,7 +337,6 @@ BFME_VPTR_DERIVED_SUBSYSTEM( Rva0081C500 )
 BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )
 BFME_VPTR_DERIVED_TABLE( Rva00972880, GenBase009EB7D0 )
-BFME_VPTR_DERIVED( Rva009CC350, GenBase009CA9E0 )
 
 // The complete EstablishConnectionsMenu destructor at 0x004B2CA0 is matched
 // under another name; its deleting destructor calls it by this one.

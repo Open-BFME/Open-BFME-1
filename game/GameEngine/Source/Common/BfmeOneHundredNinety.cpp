@@ -68,41 +68,6 @@ void BfmeThingEA::bfmeDropEA(int which)
 	}
 }
 
-
-class BfmeThingEC
-{
-public:
-	virtual void bfmeSpare000EC(void) = 0;
-	virtual void bfmeSpare001EC(void) = 0;
-	virtual void bfmeDoEC(void) = 0;
-
-	int bfmeTakeEC(int *out);
-
-private:
-	unsigned char m_bfmeHead[0x10];		// 0x04
-	int m_bfmeFirst;			// 0x14
-	int m_bfmeCount;			// 0x18
-	int m_bfmeThird;			// 0x1c
-	int m_bfmeFourth;			// 0x20
-};
-
-int BfmeThingEC::bfmeTakeEC(int *out)
-{
-	*out = m_bfmeCount;
-
-	int keep = m_bfmeFirst;
-
-	m_bfmeFourth = 0;
-	m_bfmeThird = 0;
-	m_bfmeCount = 0;
-	m_bfmeFirst = 0;
-
-	bfmeDoEC();
-
-	return keep;
-}
-
-
 class BfmeMakerEE
 {
 public:

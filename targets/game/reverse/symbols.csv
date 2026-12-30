@@ -731,7 +731,6 @@ name,address,notes
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAUNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAUNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAUNamedTimerInfo@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@PAUNamedTimerInfo@@@_STL@@@1@ABVAsciiString@@@Z,0x00013ED5,Open-BFME5 ILT to the named-timer map lookup ?removeNamedTimer@InGameUI@@QAEXABVAsciiString@@@Z at 0x0044A1B0 makes
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@@1@ABVAsciiString@@@Z,0x009C9B70,the m_archiveFileMap.find in ArchiveFileSystem::getFileInfo at 0x009CA831; REL32 so a wrong address fails rather than masks
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@@1@ABVAsciiString@@@Z,0x00013ED5,Open-BFME5 same ILT as the PAU spelling above; InGameUI.cpp declares NamedTimerInfo a class so the map instantiates with V. ILT jumps to 0x00448EE0 the ledger's STLport _M_find over an AsciiString key
-??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UArchivedFileInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UArchivedFileInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UArchivedFileInfo@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@UArchivedFileInfo@@@_STL@@@1@ABVAsciiString@@@Z,0x009CFA70,ArchiveFile getArchivedFileInfo file-map _M_find type from returned ArchivedFileInfo
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@UCoord3D@@@_STL@@@1@ABVAsciiString@@@Z,0x00010AAF
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@1@ABVAsciiString@@@Z,0x0000AEAC,getDateForEmail map find thunk (ILT->0x80600)
 ??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V?$list@PAVSuperweaponInfo@@V?$allocator@PAVSuperweaponInfo@@@_STL@@@_STL@@@_STL@@@1@ABVAsciiString@@@Z,0x0000DCFB,same ILT as ?find@SuperweaponMap@@QAEPAUSuperweaponMapNode@@ABVAsciiString@@@Z above; InGameUI.cpp instantiates the real map so the lookup mangles as _M_find. ILT jumps to 0x00448FE0 the ledger's STLport _M_find over an AsciiString key
@@ -1254,7 +1253,6 @@ name,address,notes
 ??$__linear_insert@PAUS4SortElem12_00532740@@U1@US4Cmp00532740@@@_STL@@YAXPAUS4SortElem12_00532740@@0U1@US4Cmp00532740@@@Z,0x0002C3D1,Open-BFME5 ILT the second S4SortElem12 insertion sort at 0x00532080 calls
 ??$__linear_insert@PAUS4SortElem20@@U1@US4Cmp002EB8E0@@@_STL@@YAXPAUS4SortElem20@@0U1@US4Cmp002EB8E0@@@Z,0x0002D34E,Open-BFME5 ILT the S4SortElem20 insertion sort at 0x002EB270 calls
 ??$__linear_insert@PAUS4SortElem8@@U1@US4Cmp00575AA0@@@_STL@@YAXPAUS4SortElem8@@0U1@US4Cmp00575AA0@@@Z,0x000117F2,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x005759E0 calls; autopin
-??$__linear_insert@PAVAsciiString@@V1@U?$less@VAsciiString@@@_STL@@@_STL@@YAXPAVAsciiString@@0V1@U?$less@VAsciiString@@@0@@Z,0x009CD0D0
 ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z,0x00015659,ILT the same resize calls at 0x007868EE to pick the next prime
 ??$__make_heap@PAHU?$less@H@_STL@@HH@_STL@@YAXPAH0U?$less@H@0@00@Z,0x000354A4,ILT thunk to body 0x005125C0
 ??$__make_heap@PAHUQ4Sort0034BFC0@@HH@_STL@@YAXPAH0UQ4Sort0034BFC0@@00@Z,0x0000F74F,ILT jmp to 0x00344A60; retail __partial_sort<int* int Q4Sort0034BFC0> at 0x0034B8D0 calls it with (first middle comp 0 0); that body calls __adjust_heap ILT 0x0000A20E whose body calls the Q4Sort0034BFC0 comparator ILT 0x00024B81
@@ -1898,7 +1896,6 @@ name,address,notes
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@1@@Z,0x0094C1B0,zhstl per-site callee copy (body proven byte-equal)
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@1@@Z,0x009CECF0,zhstl per-site callee copy (body proven byte-equal)
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@1@@Z,0x006310D0,zhstl per-site callee copy (body proven byte-equal)
-??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@1@@Z,0x009C9300,zhstl per-site callee copy (body proven byte-equal)
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@1@@Z,0x009CECA0,zhstl per-site callee copy (body proven byte-equal)
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@1@@Z,0x000EE310,zhstl per-site callee copy (body proven byte-equal)
 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@_STL@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VHotKey@@@_STL@@@1@@Z,0x0021A920,zhstl per-site callee copy (body proven byte-equal)
@@ -2429,7 +2426,6 @@ name,address,notes
 ??0AptCampaignReview@@QAE@PAX@Z,0x0003D09B,ILT thunk to the CampaignReview.apt screen constructor
 ??0AptInGameChat@@QAE@PAX@Z,0x0004A750,ILT thunk to the InGameChat.apt screen constructor
 ??0ArchiveFile@@QAE@XZ,0x009D10B0
-??0ArchiveFileSystem@@QAE@XZ,0x009CC350,pin archive fs ctor for BfmeConv2018
 ??0ArchivedDirectoryInfo@@QAE@ABV0@@Z,0x009CA8F0,pinharvest x1 (body)
 ??0ArchivedDirectoryInfo@@QAE@XZ,0x009CA460,the only non-allocator call in ArchiveFileSystem::ArchiveFileSystem at 0x009CAA34; m_rootDirectory is the only member needing a constructor
 ??0ArchivedFileInfo@@QAE@XZ,0x009CC650,archive directory entry ctor
@@ -2921,7 +2917,6 @@ name,address,notes
 ??0FXListAtBonePosFXNugget@@QAE@XZ,0x00429E30,constructor run on the 0xBC-byte allocation in FXListAtBonePosFXNugget::parse at 0x0042C860; the INI keyword table at 0x00CF2130 names that parse callback FXListAtBonePos
 ??0FXNugget@@QAE@XZ,0x00428590,BFME's 225-byte FXNugget constructor; the false 0x00061D90 zero-store claim was retired in fcf825b4f7
 ??0FastAllocatorGeneral@@QAE@XZ,0x00B027B0
-??0FileSystem@@QAE@XZ,0x00022CA5
 ??0FireOCLAfterWeaponCooldownUpdate@@QAE@PAVThing@@PBVModuleData@@@Z,0x00048B9E,ModuleFactory ILT thunk to 0x001EE950; the byte-verified retail caller encodes it
 ??0FireOCLAfterWeaponCooldownUpdateModuleData@@QAE@XZ,0x0000B997,pinharvest x1 (thunk)
 ??0FireSpreadUpdateModuleData@@QAE@XZ,0x000104B5,module-glue cascade callee (from retail call site)
@@ -3313,7 +3308,6 @@ name,address,notes
 ??0LivingWorldPlayerArmy@@QAE@XZ,0x00010582,derived from the REL32 displacement at 0x00366410
 ??0LoadGameFadeHolder@@QAE@PAX@Z,0x003C00B0,ABI view of the LoadGameFadeHolder constructor calling the verified Rva003C00B0FunctorSlotHolder body through ILT j_0000b375
 ??0LoadScreen0051BF30@@QAE@I@Z,0x0051BF30, address-derived constructor: base ctor 00490420 then vtable 01106070 and argument at +14; returns this with RET4; caller 00386190 allocates A4 bytes
-??0LocalFileSystem@@QAE@XZ,0x009CDE10,pin local fs ctor for BfmeConv2018
 ??0LockClass@CriticalSectionClass@@QAE@AAV1@@Z,0x009DB4B0
 ??0LockWeaponCreateModuleData@@QAE@XZ,0x000283F3,module-glue cascade callee (from retail call site)
 ??0Locomotor@@IAE@PBVLocomotorTemplate@@@Z,0x0002EDF7,zh-landmulti per-site callee copy (body proven byte-equal)
@@ -14223,7 +14217,6 @@ name,address,notes
 ?ScienceVectorInsertOverflow@@YAXXZ,0x000BC600,shim callee pinned to the verified ScienceType vector overflow body used by ILT 0x00023588
 ?ScoreScreenInit@@YAXPAVWindowLayout@@PAX@Z,0x004E8DC0,FunctionLexicon triple at 0x00EA9AD8 {name 0x01086A20 ScoreScreenInit callback 0x004274F8 = ILT 0x000274F8 -> this body}; ZH ScoreScreenInit: g_playMusic(0x012F45D4)=1 buttonIsFinishCampaign(0x012F4183)=0 then nameToKey of ParentScoreScreen ButtonOk TextEntryChat ButtonEmote ListboxChatWindowScoreScreen ChatBoxBorder ButtonBuddy ButtonContinue ButtonSaveReplay into 0x012F4138..0x012F4158 and winGetWindowFromId into 0x012F415C..0x012F417C (listbox also stored to [0x012F7730]+0x5c) StaticTextGameSaveComplete -> 0x012F4178; LastReplayFileName = TheRecorder->getLastReplayFileName; TheShell->getPopupReplayLayout()->hide; canSaveReplay(0x012F4181) from getMode()==RECORD; then dispatch on TheGameLogic+0x10c: 3 REPLAY -> isMultiplayer ? initReplayMultiPlayer 0x004E929A : initReplaySinglePlayer 0x004E92C5 (overide=1); 5 INTERNET -> 0x004E92D1; 1 LAN -> 0x004E92DD; 2 SKIRMISH -> initSkirmish 0x004E92E9; else overide=1 initSinglePlayer 0x004E92F7 without the ScoreScreenShow transition; layout->hide(FALSE) winSetFocus(parent) ReplayWasPressed(0x012F4188)=0 s_blankLayout(0x012F4184) hide(FALSE)+bringForward
 ?ScriptDebugMessagesDisabled@@3_NA,0x00EED4D8,global command-line flag guarding ScriptEngine debug output
-?SearchStringMatches@@YA_NVBFMERetailAsciiString@@0@Z,0x009CEDB0,ArchiveFile.cpp donor names the wildcard matcher; recursive matched caller and retail tolower/wildcard control flow confirm the callee identity
 ?Search_For_Node@?$IndexClass@HPAUINIEntry@@@@ABEPBUNodeElement@1@ABH@Z,0x009E2E60
 ?Search_For_Node@?$IndexClass@HPAUINISection@@@@ABEPBUNodeElement@1@ABH@Z,0x009E2FD0
 ?SeedNextCommandIDFromPlayerCount@@YAXG@Z,0x00682CF0,ushort caller ABI witnessed by 0x00666610 xor ecx and mov cx ax before ILT 0x00031EE4; body computes ID modulo 16 bits; existing int spelling is ABI-compatible
@@ -16606,7 +16599,6 @@ name,address,notes
 ?addFactionBib@W3DTerrainVisual@@UAEXPAVObject@@_NM@Z,0x00732130,vtable-slot ??_7W3DTerrainVisual@@6BSnapshot@@@ slot 23 anchors=16
 ?addFactionBibDrawable@W3DTerrainVisual@@UAEXPAVDrawable@@_NM@Z,0x00731d60,vtable-slot ??_7W3DTerrainVisual@@6BSnapshot@@@ slot 25 anchors=16
 ?addFactionBuildList@TAiData@@QAEXPAVAISideBuildList@@@Z,0x0003E1D0,AI::newOverride retail ILT-derived insertion callee
-?addFile@ArchiveFile@@QAEXABVAsciiString@@PBUArchivedFileInfo@@@Z,0x009D1110,called once per BIG directory entry
 ?addFileAnnounceCommand@NetPacket@@IAE_NPAVNetCommandRef@@@Z,0x0003233F,the address addCommand's arm encodes; the body's own incremental-link thunk is a further hop
 ?addFileCommand@NetPacket@@IAE_NPAVNetCommandRef@@@Z,0x000092EB,the address addCommand's arm encodes; the body's own incremental-link thunk is a further hop
 ?addFileProgressCommand@NetPacket@@IAE_NPAVNetCommandRef@@@Z,0x00002A31,the address addCommand's arm encodes; the body's own incremental-link thunk is a further hop
@@ -84223,7 +84215,6 @@ name,address,notes
 ?getAdjustsDestination@AIInternalMoveToState@@IBE_NXZ,0x00010109,ILT to the assigned 0x001724B0 body called by AIInternalMoveToState computePath at 0x001725B0
 ?getAmmoPipShowingInfo@Object@@QBE_NAAH0@Z,0x0001858E,Open-BFME5 canonical Object ammo-pip query ILT thunk to body 0x001BE2C0; surviving Object.cpp implementation and retail Object WeaponSet offset 0x264
 ?getArchiveFilenameForFile@ArchiveFileSystem@@QBE?AVAsciiString@@ABV2@@Z,0x009CA2A0,called by ArchiveFileSystem::openFile at 0x009CA62B; ZH openFile calls exactly this before assigning and length-checking the result
-?getArchivedFileInfo@ArchiveFile@@IBEPBUArchivedFileInfo@@ABVAsciiString@@@Z,0x009D0900,archive entry lookup used by getFileInfo and openFile
 ?getArgumentDataType@GameMessage@@QAEHH@Z,0x0001A3D4,GameMessage::getArgumentDataType via ILT thunk
 ?getAsInt@RGBColor@@QBEIXZ,0x0002D989,ILT thunk to the RGBColor packer
 ?getAsciiString@BfmeStringPresenceDict@@QBE?AVBfmeStringPresenceValue@@HPA_N@Z,0x0002FF6D,address-derived Dict-compatible string lookup
@@ -87244,7 +87235,6 @@ name,address,notes
 ?q3AdjustHeap009F3400@@YAXPAUS4SortElem8_009F3400@@HHHHH@Z,0x009F3110,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x009F3B00 calls; autopin
 ?q3AdjustHeap@@YAXPAUQ3SortElem8@@HHHHH@Z,0x009F3190,callee of Gen009F3B80
 ?q3MakeHeap009F3400@@YAXPAUS4SortElem8_009F3400@@0H0PAH@Z,0x009F3400,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x009F3B00 calls; autopin
-?q3MakeHeap@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@0PAH@Z,0x009CD5E0,body 0x009CD5E0 (matched bfmeMakeHeapVOU); direct call at 0x009CD998 from Gen009CD980; 5 cdecl args (add esp 0x14) callee plain ret reads first/last/comp only; STLport __make_heap 5-arg view
 ?q3MakeHeap@@YAXPAUQ3SortElem8@@0H0PAH@Z,0x009F34B0,callee of Gen009F3B80
 ?q3SortHeap009F3400@@YAXPAUS4SortElem8_009F3400@@0H@Z,0x009F3930,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x009F3B00 calls; autopin
 ?q3SortHeap@@YAXPAUQ3SortElem8@@0H@Z,0x009F3990,callee of Gen009F3B80
@@ -93016,3 +93006,6 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ??1?$pair@$$CBVAsciiString@@VMapMetaData@@@_STL@@QAE@XZ,0x0002517B,the ILT _M_erase and the range erase encode
 ??$_Construct@U?$pair@$$CBVAsciiString@@V1@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBVAsciiString@@V1@@0@ABU10@@Z,0x0002487A,the ILT _M_copy 0x005671E0 encodes twice
 ??_EFlatHeightMapRenderObjClass@@UAEPAXI@Z,0x006D3450,weak alias of the scalar deleting dtor at this address; target of the adjustor thunks at 0x006D25C0 and 0x006D25D0 through ILT 0x0004822F; ilt_oracle CONFIRMED; evidence targets/game/reverse/identity_evidence/0111dc88-flat-heightmap-class.md
+??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@1@ABVAsciiString@@@Z,0x009CFA70,getArchivedFileInfo's file-map lookup; ArchivedFileInfo is a class; evidence=targets/game/reverse/identity_evidence/file-library-archive-classes.md
+??1?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@QAE@XZ,0x00062270,evidence=targets/game/reverse/identity_evidence/file-library-helpers.md
+??1?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@@_STL@@QAE@XZ,0x009CF1E0,evidence=targets/game/reverse/identity_evidence/file-library-helpers.md

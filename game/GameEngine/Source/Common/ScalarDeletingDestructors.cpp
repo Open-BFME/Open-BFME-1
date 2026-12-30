@@ -105,9 +105,4 @@ Rva007FD040Deleting::Rva007FD040Deleting()
 {
 }
 BFME_SCALAR_DELETING_DTOR( Rva00938BF0Deleting )
-BFME_SCALAR_DELETING_DTOR( Rva009CDDF0Deleting )
-// Its constructor at 0x009CDD60 only stores this class's vftable.
-Rva009CDDF0Deleting::Rva009CDDF0Deleting()
-{
-}
 BFME_SCALAR_DELETING_DTOR( Rva009DB610Deleting )

@@ -7,7 +7,7 @@ extern "C" void __identifier("?createBuffLogic@W3DGameLogic@@MAEPAVBuffLogic@@XZ
 extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?createTerrainLogic@GameLogic@@EAEPAVTerrainLogic@@XZ")() throw(...);
-extern "C" void __identifier("?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ")() throw(...);
+extern "C" void __identifier("?createGhostObjectManager@W3DGameLogic@@MAEPAVGhostObjectManager@@XZ")() throw(...);
 extern "C" void __identifier("?reset@GameLogic@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
@@ -71,7 +71,7 @@ class W3DGameLogic : public GameLogic
 {
 protected:
 	BFME_TABLE_SLOT( createTerrainLogic, SubsystemInterface, "?createTerrainLogic@GameLogic@@EAEPAVTerrainLogic@@XZ" )
-	BFME_TABLE_SLOT( createGhostObjectManager, SubsystemInterface, "?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ" )
+	BFME_TABLE_SLOT( createGhostObjectManager, SubsystemInterface, "?createGhostObjectManager@W3DGameLogic@@MAEPAVGhostObjectManager@@XZ" )
 public:
 	BFME_TABLE_SLOT( tableSlot03, Snapshot, "?DoXfer@GameLogic@@MAEXAAVXfer@@@Z" )
 	BFME_TABLE_SLOT( table2Slot04, SubsystemInterface, "?reset@GameLogic@@UAEXXZ" )

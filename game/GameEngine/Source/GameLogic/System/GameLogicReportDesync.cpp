@@ -36,11 +36,11 @@ public:
 class FileSystem { public: File *openFile(const char *name, int access); };
 extern FileSystem *TheFileSystem;
 File *createMemoryReadFile(char *buffer, int size);
-class BfmeThingEC { public: int bfmeTakeEC(int *size); };
+class MemoryWriteFile { public: char *Rva009CB1F0TakeData(int *size); };
 class BfmeByteStream
 {
 public:
-	char *takeBuffer(int *size) { return (char *)((BfmeThingEC *)this)->bfmeTakeEC(size); }
+	char *takeBuffer(int *size) { return (char *)((MemoryWriteFile *)this)->Rva009CB1F0TakeData(size); }
 	void *m_vtable;
 	AsciiString m_name;						// +0x04
 };

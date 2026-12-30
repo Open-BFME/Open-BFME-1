@@ -928,10 +928,7 @@ MessageStream *GameEngine::createMessageStream( void )
 }
 
 //-------------------------------------------------------------------------------------------------
-FileSystem *GameEngine::createFileSystem( void )
-{
-	return MSGNEW("GameEngineSubsystem") FileSystem;
-}
+// GameEngine::createFileSystem is in GameEngineCreateFileSystem.cpp.
 
 //-------------------------------------------------------------------------------------------------
 // ?isMultiplayerSession@GameEngine@@UAE_NXZ present-unmatched

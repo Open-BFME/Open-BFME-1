@@ -299,19 +299,3 @@ void __stdcall Rva0095C500Noop( int, int, int, int, int ) {}
 // 0x008B8490: `mov eax,[esp+4] / and eax,-2 / ret`, the argument without its
 // lowest bit; its neighbour 0x008B84A0 returns that bit
 unsigned int Rva008B8490ClearLowBit( unsigned int value ) { return value & ~1u; }
-
-// 0x009CAAC0: `mov ecx,[esp+4] / jmp 0x009CA8A0`, destroys the key and directory
-// record pair its argument points at
-extern "C" void __cdecl __identifier("??1?$pair@$$CBUGen_t_009ca8a0_k4@@UGen_t_009ca8a0_p12cd@@@_STL@@QAE@XZ")();
-
-struct Rva009CAAC0Pair
-{
-	void destroy()
-	{
-		union { void (__cdecl *symbol)(); void (Rva009CAAC0Pair::*member)(); } c;
-		c.symbol = &__identifier("??1?$pair@$$CBUGen_t_009ca8a0_k4@@UGen_t_009ca8a0_p12cd@@@_STL@@QAE@XZ");
-		(this->*c.member)();
-	}
-};
-
-void Rva009CAAC0Destroy( Rva009CAAC0Pair *pair ) { pair->destroy(); }

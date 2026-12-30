@@ -349,7 +349,6 @@ BFME_VPTR_TAIL_JUMP_DTOR( Rva008D5FF0TailDtor, Rva008D5F70TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0092BAC0TailDtor, Rva0092B6A0TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva009471E0TailDtor, DX8FVFCategoryContainer )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00972950TailDtor, Rva009EB810TailBase )
-BFME_VPTR_TAIL_JUMP_DTOR( Rva009D1950TailDtor, LocalFile )
 
 // 0x0014E640 re-seats AIDockMachine's vftable (the vtable its matched
 // constructor 0x0014F7C0 installs) and is reached from the matched

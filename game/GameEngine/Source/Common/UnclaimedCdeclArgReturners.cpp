@@ -24,8 +24,4 @@ int Rva0093CA30Pass( int value ) { return value; }
 int Rva0094BDE0Pass( int value ) { return value; }
 int Rva0094BDF0Pass( int value ) { return value; }
 int Rva009A2DD0Pass( int value ) { return value; }
-int Rva009C8FB0Pass( int value ) { return value; }
-int Rva009C8FC0Pass( int value ) { return value; }
-int Rva009CE720Pass( int value ) { return value; }
-int Rva009CE730Pass( int value ) { return value; }
 int Rva009ECD10Pass( int value ) { return value; }

@@ -70,20 +70,11 @@ public:
 
 extern GlobalData *TheWritableGlobalData;
 
-// Same story for the file list: retail calls the shared free __stdcall body
-// ?bfmeListAllEBC@@YGXABVBfmeStrEBC@@0PAXH@Z (see
-// game/GameEngine/Source/Common/BfmeConv2019.cpp) from this site, so the
-// thiscall member pointer is initialised with that routine's address.
 class FileSystem
 {
 public:
-	typedef void (FileSystem::*ListFilesFn)(const AsciiString &, const AsciiString &, FilenameList &, bool);
+	void getFileListInDirectory(const AsciiString &, const AsciiString &, FilenameList &, bool) const;
 };
-
-// Only forward declared: this TU never builds one, it only passes references.
-class BfmeStrEBC;
-
-extern void __stdcall bfmeListAllEBC(const BfmeStrEBC &, const BfmeStrEBC &, void *, int);
 
 extern FileSystem *TheFileSystem;
 
@@ -115,9 +106,7 @@ void LadderList::loadLocalLadders()
 		(((Rva006C9270GlobalData *)TheWritableGlobalData)->*path.call)().str());
 
 	FilenameList filenameList;
-	union { void (__stdcall *fn)(const BfmeStrEBC &, const BfmeStrEBC &, void *, int);
-		FileSystem::ListFilesFn call; } list = { bfmeListAllEBC };
-	(TheFileSystem->*list.call)(dirname, AsciiString("*.ini"), filenameList, true);
+	TheFileSystem->getFileListInDirectory(dirname, AsciiString("*.ini"), filenameList, true);
 
 	int index = -1;
 	FilenameList::iterator it = filenameList.begin();

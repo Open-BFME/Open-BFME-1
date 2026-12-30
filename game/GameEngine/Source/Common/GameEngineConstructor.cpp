@@ -21,7 +21,7 @@ extern "C" void __identifier("?Enable_Per_Texture_Time_Stamp@ThumbnailManagerCla
 extern "C" void __identifier("?Gen_0006c170@@YAXXZ")() throw(...);
 extern "C" void __identifier("?_bfme_updateClientSubsystems@GameEngine@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?_bfme_updateNetworkAndLogic@GameEngine@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ")() throw(...);
+extern "C" void __identifier("?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ")() throw(...);
 extern "C" void __identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ")() throw(...);
 extern "C" void __identifier("?execute@GameEngine@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?getFramesPerSecondLimit@GameEngine@@UAEHXZ")() throw(...);
@@ -225,7 +225,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot17, SubsystemInterface, "?m@Gen_0006b6b0@@QAEDXZ" )
 	BFME_TABLE_SLOT( tableSlot18, SubsystemInterface, "?setGameInProgress@GameInfo@@QAEX_N@Z" )
 	BFME_TABLE_SLOT( tableSlot19, SubsystemInterface, "?rva0007B420@Rva01075C14Owner@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot20, SubsystemInterface, "?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ" )
+	BFME_TABLE_SLOT( tableSlot20, SubsystemInterface, "?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ" )
 	virtual void tableSlot21() = 0;
 	virtual void tableSlot22() = 0;
 	BFME_TABLE_SLOT( tableSlot23, SubsystemInterface, "?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ" )

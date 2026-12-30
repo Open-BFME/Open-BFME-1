@@ -36,7 +36,7 @@ extern "C" void __identifier("?serviceWindowsOS@Win32GameEngine@@UAEXXZ")() thro
 extern "C" void __identifier("?m@Gen_0006b6b0@@QAEDXZ")() throw(...);
 extern "C" void __identifier("?setGameInProgress@GameInfo@@QAEX_N@Z")() throw(...);
 extern "C" void __cdecl __identifier("?j_0000eb7e@@YAXXZ")();
-extern "C" void __identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ")() throw(...);
+extern "C" void __identifier("?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ")() throw(...);
 extern "C" void __identifier("?createGameLogic@Win32GameEngine@@MAEPAVGameLogic@@XZ")() throw(...);
 extern "C" void __identifier("?make006BA850@@YAPAVGen006FB500@@XZ")() throw(...);
 extern "C" void __identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ")() throw(...);
@@ -75,7 +75,7 @@ extern "C" void *__identifier("?g_bfme928Vft@@3PADA")[] =
 	(void *)&__identifier("?m@Gen_0006b6b0@@QAEDXZ"),
 	(void *)&__identifier("?setGameInProgress@GameInfo@@QAEX_N@Z"),
 	(void *)&__identifier("?j_0000eb7e@@YAXXZ"),
-	(void *)&__identifier("?bfmeCreateVTD@@YAPAVBfmeThingVTD@@XZ"),
+	(void *)&__identifier("?createFileSystem@GameEngine@@MAEPAVFileSystem@@XZ"),
 	(void *)&__identifier("?createGameLogic@Win32GameEngine@@MAEPAVGameLogic@@XZ"),
 	(void *)&__identifier("?make006BA850@@YAPAVGen006FB500@@XZ"),
 	(void *)&__identifier("?createMessageStream@GameEngine@@MAEPAVMessageStream@@XZ"),

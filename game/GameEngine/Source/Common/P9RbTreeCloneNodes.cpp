@@ -170,38 +170,6 @@ struct BfmeNode00769060
 	BfmeValue00769060 m_bfmeValue;
 };
 
-struct BfmeValue009C94C0
-{
-	char m_body[ 0x30 - 0x10 ];
-};
-
-void __cdecl BfmeCopy009C94C0( BfmeValue009C94C0 *destination, const BfmeValue009C94C0 *source );	// ILT 0x009C9120
-
-struct BfmeNode009C94C0
-{
-	unsigned char m_bfmeColour;
-	BfmeNode009C94C0 *m_bfmeParent;
-	BfmeNode009C94C0 *m_bfmeLeft;
-	BfmeNode009C94C0 *m_bfmeRight;
-	BfmeValue009C94C0 m_bfmeValue;
-};
-
-struct BfmeValue009D02C0
-{
-	char m_body[ 0x24 - 0x10 ];
-};
-
-void __cdecl BfmeCopy009D02C0( BfmeValue009D02C0 *destination, const BfmeValue009D02C0 *source );	// ILT 0x009CF3C0
-
-struct BfmeNode009D02C0
-{
-	unsigned char m_bfmeColour;
-	BfmeNode009D02C0 *m_bfmeParent;
-	BfmeNode009D02C0 *m_bfmeLeft;
-	BfmeNode009D02C0 *m_bfmeRight;
-	BfmeValue009D02C0 m_bfmeValue;
-};
-
 // ?bfmeCloneNode00064970@@YGPAUBfmeNode00064970@@PBU1@@Z		50B
 BfmeNode00064970 *__stdcall bfmeCloneNode00064970( const BfmeNode00064970 *source )
 {
@@ -306,34 +274,6 @@ BfmeNode00769060 *__stdcall bfmeCloneNode00769060( const BfmeNode00769060 *sourc
 	BfmeNode00769060 *node = (BfmeNode00769060 *)NodePool::allocate( sizeof( BfmeNode00769060 ) );
 
 	BfmeCopy00769060( &node->m_bfmeValue, &source->m_bfmeValue );
-
-	node->m_bfmeColour = source->m_bfmeColour;
-	node->m_bfmeLeft = 0;
-	node->m_bfmeRight = 0;
-
-	return node;
-}
-
-// ?bfmeCloneNode009C94C0@@YGPAUBfmeNode009C94C0@@PBU1@@Z		50B
-BfmeNode009C94C0 *__stdcall bfmeCloneNode009C94C0( const BfmeNode009C94C0 *source )
-{
-	BfmeNode009C94C0 *node = (BfmeNode009C94C0 *)NodePool::allocate( sizeof( BfmeNode009C94C0 ) );
-
-	BfmeCopy009C94C0( &node->m_bfmeValue, &source->m_bfmeValue );
-
-	node->m_bfmeColour = source->m_bfmeColour;
-	node->m_bfmeLeft = 0;
-	node->m_bfmeRight = 0;
-
-	return node;
-}
-
-// ?bfmeCloneNode009D02C0@@YGPAUBfmeNode009D02C0@@PBU1@@Z		50B
-BfmeNode009D02C0 *__stdcall bfmeCloneNode009D02C0( const BfmeNode009D02C0 *source )
-{
-	BfmeNode009D02C0 *node = (BfmeNode009D02C0 *)NodePool::allocate( sizeof( BfmeNode009D02C0 ) );
-
-	BfmeCopy009D02C0( &node->m_bfmeValue, &source->m_bfmeValue );
 
 	node->m_bfmeColour = source->m_bfmeColour;
 	node->m_bfmeLeft = 0;

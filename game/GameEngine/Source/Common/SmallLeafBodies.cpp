@@ -61,11 +61,7 @@ unsigned char g_Va012F4125 = 0;		// retail 0x012F4125
 unsigned char g_Va012F4126 = 0;		// retail 0x012F4126
 extern unsigned char g_guiFxLoaded;
 extern volatile bool reOpenPlayerInfoFlag;
-extern unsigned char g_Va0130E9F8;
-// 0x0130E9F9, the memory pool's neighbouring flag byte (memorypool_allocator.cpp).
-extern unsigned char g_rva0130E9F9;
 extern char g_rva00061DE0;
-unsigned char g_Va0134CB4D = 0;		// retail 0x0134CB4D
 
 void Rva00061BE0SetFlag( void )
 {
@@ -115,32 +111,6 @@ void Rva006C5410SetFlag( void )
 void Rva007D6BD0SetFlag( void )
 {
 	(*reinterpret_cast<unsigned char *>(&g_bfmeDirtyCU)) = 0x00;
-}
-
-void Rva00882F20SetFlag( void )
-{
-	g_Va0130E9F8 = 0x01;
-}
-
-void Rva00882F30SetFlag( void )
-{
-	g_Va0130E9F8 = 0x00;
-}
-
-// 0x00882F50 / 0x00882F60: the same set/clear pair for the next flag byte.
-void Rva00882F50SetFlag( void )
-{
-	g_rva0130E9F9 = 0x01;
-}
-
-void Rva00882F60SetFlag( void )
-{
-	g_rva0130E9F9 = 0x00;
-}
-
-void Rva009C8730SetFlag( void )
-{
-	g_Va0134CB4D = 0x01;
 }
 
 // mov eax,[esp+4] / mov edx,[ecx] / imul eax,eax,<STRIDE> / add eax,edx /

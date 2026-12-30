@@ -26950,5 +26950,125 @@
   "after_sha256": "a6e6f2fa07d2e2354b6c8bd2465f656a3d1830bced6676a6b08da1c93d8c52f8",
   "evidence": "targets/game/reverse/identity_evidence/004c0560-command-transition.md",
   "reason": "The checker pairs the __identifier keyword with the existing linker thunk. The BFME 1 call goes to 000225ED. The named ControlBar member at 004A6520 is still the final callee."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Q3UnguardedLinearInsert009CCE50.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "Header",
+  "new_name": "Rva009CC2C0Entry",
+  "before_sha256": "13545dc976a07ebaffbb9a783d4427d29bf964ae693e52ab84fb3adc5c03fe53",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Not a rename. Header was the private string buffer struct of the removed sort view; it is paired with the archive table entry, another type. StringBase's Header stays in string_base.h."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Q3UnguardedLinearInsert009CCE50.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "Q3SortElem4",
+  "new_name": "Rva009CCAC0Order",
+  "before_sha256": "13545dc976a07ebaffbb9a783d4427d29bf964ae693e52ab84fb3adc5c03fe53",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Q3SortElem4 and Q3SortCompare were stand-ins for the sort's element and comparison. The bodies are std::sort of AsciiString in openArchiveFile's directory scan; the element is AsciiString and the comparison is the function at 0x009CCAC0, which has no name of its own."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Q3UnguardedPartition009CCC50.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "Q3SortCompare",
+  "new_name": "Rva009CCAC0Order",
+  "before_sha256": "c500cc22439589c92a57646c2def080fc3df2c8054dafc218f7faee293c1b965",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Q3SortElem4 and Q3SortCompare were stand-ins for the sort's element and comparison. The bodies are std::sort of AsciiString in openArchiveFile's directory scan; the element is AsciiString and the comparison is the function at 0x009CCAC0, which has no name of its own."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Small03hWordSwap.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "swap",
+  "new_name": "Rva009CC280Noop",
+  "before_sha256": "829521416f3b9b8a90550a3c9d7857b0714dfc2f6fd6467b2f0fd95a6fceea6b",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Not a rename. The checker pairs a removed swap member with the empty function placed before it. Both swaps keep the word: swap009CC2C0 and swap009CC2F0."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/File.cpp",
+  "new_path": "game/Libraries/Source/file/file_memoryfile.cpp",
+  "old_name": "File",
+  "new_name": "Rva009CB1F0TakeData",
+  "before_sha256": "bdf64724d2b7304a1daf6616c72ec2ed5b6139990734487049955475236f8a45",
+  "after_sha256": "8d6b157ac53aef519266855676d87cf7bbecb8664d7a76d1e99e8ab528e42642",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-helpers.md",
+  "reason": "Not a rename. Class File is unchanged; its name in the old file is paired with MemoryWriteFile's member at 0x009CB1F0."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/RAMFileDestructorThunk.cpp",
+  "new_path": "game/Libraries/Source/file/RAMFile.cpp",
+  "old_name": "close",
+  "new_name": "bfmeRefPackDecode",
+  "before_sha256": "12e71604259c52be606cebf10b1928479de61acf00298b3d597666b7120b9969",
+  "after_sha256": "f3b5657f596a90b07448364969b69a195603ea85b749efac6e51b6af919f4a83",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-ramfile-localfile.md",
+  "reason": "Not a rename. RAMFile::close is unchanged; a call to it in the removed destructor view is paired with the decoder call in openFromArchive."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/Win32Device/Common/Win32BIGFileSystem_loadBigFilesFromDirectory.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "Q3SortCompare",
+  "new_name": "Rva009CCAC0Order",
+  "before_sha256": "a39d949694a464e4aa6539a69abc8560e6d843d8733d3e5db9c82b7f95b81299",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Q3SortElem4 and Q3SortCompare were stand-ins for the sort's element and comparison. The bodies are std::sort of AsciiString in openArchiveFile's directory scan; the element is AsciiString and the comparison is the function at 0x009CCAC0, which has no name of its own."
+ },
+ {
+  "old_path": "game/Libraries/Source/WWVegas/WWLib/vector_Q3SortElem4_resize.cpp",
+  "new_path": "game/Libraries/Source/file/Win32BIGFileSystem.cpp",
+  "old_name": "Q3SortElem4",
+  "new_name": "Rva009CCAC0Order",
+  "before_sha256": "6df21a50d69366cc0fa3e1b63e08a1d957d4a1bd894baa534243a4ca90a13c57",
+  "after_sha256": "b885515eb58e1620cd90d93d5f9f8b88c040fa57d15b2503613cacbb061d98ee",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Q3SortElem4 and Q3SortCompare were stand-ins for the sort's element and comparison. The bodies are std::sort of AsciiString in openArchiveFile's directory scan; the element is AsciiString and the comparison is the function at 0x009CCAC0, which has no name of its own."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "dup_9cf0f0",
+  "new_name": "dup_009cf0f0",
+  "before_sha256": "03b59588188bf17a2e364102fe7c196c863129d3dd09230c080dd494f4f01ad6",
+  "after_sha256": "99dce8aabc381473a623599ac95c1e1b6a9c8606690a1f59eee7faa4138b9679",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-helpers.md",
+  "reason": "Both names are neutral. The row leaves frozen zhstl_003.cpp, which keeps defining dup_9cf0f0, so it takes the ledger's own dup form with the full address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "dup_9cf0c0",
+  "new_name": "dup_009cf0c0",
+  "before_sha256": "2592605f64b72e1bba655e9abd0381e938266e45773b30f69e835720dc2fe752",
+  "after_sha256": "dd5f9fe2e9a3b0d71035ef0f842827509890bc2d41cc2d4cb112686ebd066b7c",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-helpers.md",
+  "reason": "Both names are neutral. The row leaves frozen zhstl_003.cpp, which keeps defining dup_9cf0c0, so it takes the ledger's own dup form with the full address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "Q3SortCompare",
+  "new_name": "Rva009CCAC0Order",
+  "before_sha256": "326c075a75073304759c8ce7ac0666a8aa91ba32258a14789487835b265ed8e3",
+  "after_sha256": "c3395e0d0f6099f73f043d35a1e3c6747844f365fa11c1508c2fbab846dff6b7",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-win32bigfilesystem.md",
+  "reason": "Q3SortElem4 and Q3SortCompare were stand-ins for the sort's element and comparison. The bodies are std::sort of AsciiString in openArchiveFile's directory scan; the element is AsciiString and the comparison is the function at 0x009CCAC0, which has no name of its own."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "_S_minimum",
+  "new_name": "dup_000bee30",
+  "before_sha256": "e6f0c6d40923128df9917df009c3ae7fd7c14f64069407143fc0886d6740de65",
+  "after_sha256": "d124c86e855a3366f6c5d4d164af95d99aaa9598633ad1371f7c91bb1fa5f1f2",
+  "evidence": "targets/game/reverse/identity_evidence/file-library-helpers.md",
+  "reason": "The old name claimed ArchivedFileInfo's tree. That tree's _S_minimum is 0x009CE7A0, inside the file library; 0x000BEE30 lies among another map's functions, whose element type is not proven."
  }
 ]

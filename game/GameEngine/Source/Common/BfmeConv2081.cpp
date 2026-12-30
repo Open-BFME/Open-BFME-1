@@ -19,10 +19,10 @@ static inline void nodePoolDeallocate(void *block, unsigned int bytes) { __node_
 
 extern "C" __declspec(dllimport) void __cdecl free(void *p);
 
-class BfmeThingEC
+class MemoryWriteFile
 {
 public:
-	int bfmeTakeEC(int *n);
+	char *Rva009CB1F0TakeData(int *n);
 };
 
 class BfmeNodeXY
@@ -30,7 +30,7 @@ class BfmeNodeXY
 public:
 	BfmeNodeXY *m_next;
 	BfmeNodeXY *m_prev;
-	BfmeThingEC *m_bfmeValXY;
+	MemoryWriteFile *m_bfmeValXY;
 };
 
 class BfmeChainXY
@@ -68,7 +68,7 @@ void BfmeHostXY::bfmeClearXY()
 	while (m_bfmeCurXY != m_bfmeListXY)
 	{
 		if (m_bfmeCurXY->m_bfmeValXY)
-			free((void *)m_bfmeCurXY->m_bfmeValXY->bfmeTakeEC(&n));
+			free((void *)m_bfmeCurXY->m_bfmeValXY->Rva009CB1F0TakeData(&n));
 
 		m_bfmeCurXY = m_bfmeCurXY->m_next;
 	}

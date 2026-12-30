@@ -96,37 +96,6 @@ void BfmeThingDS::bfmeTellDS(void *what)
 }
 
 
-class BfmeTargetDO
-{
-public:
-	virtual void bfmeSpare000DO(void) = 0;
-	virtual void bfmeSpare001DO(void) = 0;
-	virtual void bfmeSpare002DO(void) = 0;
-	virtual void bfmeSpare003DO(void) = 0;
-	virtual int bfmeDoDO(int from, int to) = 0;
-};
-
-class BfmeThingDO
-{
-public:
-	unsigned char bfmeAskDO(BfmeTargetDO *target);
-
-private:
-	unsigned char m_bfmeHead[0x14];		// 0x00
-	int m_bfmeAt;				// 0x14
-	unsigned char m_bfmeGap[4];		// 0x18
-	int m_bfmeEnd;				// 0x1c
-};
-
-unsigned char BfmeThingDO::bfmeAskDO(BfmeTargetDO *target)
-{
-	if (target == 0)
-		return 0;
-
-	return target->bfmeDoDO(m_bfmeAt, m_bfmeEnd) == m_bfmeEnd;
-}
-
-
 class BfmeMadeDP
 {
 public:

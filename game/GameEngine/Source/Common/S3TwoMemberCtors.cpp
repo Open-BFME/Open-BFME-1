@@ -22,7 +22,6 @@ private:
 	void *m_bfmeItem;
 };
 
-
 class BfmeMemberB_000809D0
 {
 public:
@@ -143,46 +142,6 @@ private:
 	BfmeMemberB_00632360 m_bfmeSecond;				// +0x04
 };
 
-class BfmeMemberB_009CAA70
-{
-public:
-	BfmeMemberB_009CAA70(const BfmeMemberB_009CAA70 &other);		// retail 0x009CA8F0
-	~BfmeMemberB_009CAA70(void);
-
-private:
-	void *m_bfmeItem;
-};
-
-class Gen_009CAA70
-{
-public:
-	Gen_009CAA70(const BfmeMemberA &first, const BfmeMemberB_009CAA70 &second);
-
-private:
-	BfmeMemberA m_bfmeFirst;				// +0x00
-	BfmeMemberB_009CAA70 m_bfmeSecond;				// +0x04
-};
-
-class BfmeMemberB_009CF070
-{
-public:
-	BfmeMemberB_009CF070(const BfmeMemberB_009CF070 &other);		// retail 0x009CEBF0
-	~BfmeMemberB_009CF070(void);
-
-private:
-	void *m_bfmeItem;
-};
-
-class Gen_009CF070
-{
-public:
-	Gen_009CF070(const BfmeMemberA &first, const BfmeMemberB_009CF070 &second);
-
-private:
-	BfmeMemberA m_bfmeFirst;				// +0x00
-	BfmeMemberB_009CF070 m_bfmeSecond;				// +0x04
-};
-
 // ??0Gen_000809D0@@QAE@ABVBfmeMemberA@@ABVBfmeMemberB_000809D0@@@Z
 Gen_000809D0::Gen_000809D0(const BfmeMemberA &first, const BfmeMemberB_000809D0 &second)
 	: m_bfmeFirst(first)
@@ -220,20 +179,6 @@ Gen_005825E0::Gen_005825E0(const BfmeMemberA &first, const BfmeMemberB_005825E0 
 
 // ??0Gen_00632360@@QAE@ABVBfmeMemberA@@ABVBfmeMemberB_00632360@@@Z
 Gen_00632360::Gen_00632360(const BfmeMemberA &first, const BfmeMemberB_00632360 &second)
-	: m_bfmeFirst(first)
-	, m_bfmeSecond(second)
-{
-}
-
-// ??0Gen_009CAA70@@QAE@ABVBfmeMemberA@@ABVBfmeMemberB_009CAA70@@@Z
-Gen_009CAA70::Gen_009CAA70(const BfmeMemberA &first, const BfmeMemberB_009CAA70 &second)
-	: m_bfmeFirst(first)
-	, m_bfmeSecond(second)
-{
-}
-
-// ??0Gen_009CF070@@QAE@ABVBfmeMemberA@@ABVBfmeMemberB_009CF070@@@Z
-Gen_009CF070::Gen_009CF070(const BfmeMemberA &first, const BfmeMemberB_009CF070 &second)
 	: m_bfmeFirst(first)
 	, m_bfmeSecond(second)
 {

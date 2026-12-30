@@ -104,7 +104,7 @@ struct Q3SortElem4
 	Q3SortItem003CDC60 *m_item;
 };
 
-struct Q3SortElem8;
+struct Q3SortElem8  { int m_a; float m_b; };
 
 struct Q3SortCompare
 {
@@ -121,15 +121,12 @@ struct Q3SortCompare
 		char b_tie = b.m_item->m_tie;
 		return b_tie < a_tie;
 	}
-	bool operator()( const Q3SortElem8 &left, const Q3SortElem8 &right ) const;
+	bool operator()( const Q3SortElem8 &left, const Q3SortElem8 &right ) const
+	{
+		return left.m_b < right.m_b;
+	}
 };
-struct Q3SortElem8  { int m_a; float m_b; };
 struct Q3SortElem16 { int m_a, m_b, m_c, m_d; };
-
-bool Q3SortCompare::operator()( const Q3SortElem8 &left, const Q3SortElem8 &right ) const
-{
-	return left.m_b < right.m_b;
-}
 
 inline Q3SortElem4 *Q3CopyBackward003CEC30(Q3SortElem4 *first,
 	Q3SortElem4 *last, Q3SortElem4 *result)
@@ -191,7 +188,6 @@ extern "C" void __cdecl __identifier("?s4uis007537C0@@YAXPAHUS4Range007537C0@@@Z
 BFME_FINAL_INSERTION( Rva00453EF0, Gen004539D0, BFME_DECL_QUARTET( Gen00453090 ), BFME_CALL_QUARTET( Gen00453090 ) )
 BFME_FINAL_INSERTION( Rva00453F50, Gen00453A80, BFME_DECL_QUARTET( Gen00453180 ), BFME_CALL_QUARTET( Gen00453180 ) )
 BFME_FINAL_INSERTION( Rva00754740, Gen00754430, BFME_DECL_QUARTET( Gen007537C0 ), BFME_CALL_QUARTET( Gen007537C0 ) )
-BFME_FINAL_INSERTION( Rva009CD6F0, Gen009CD4F0, BFME_DECL_QUARTET( Gen009CD1A0 ), BFME_CALL_QUARTET( Gen009CD1A0 ) )
 BFME_FINAL_INSERTION( Rva00347CD0, Gen00344970, BFME_DECL_QUARTET( Gen00342CE0 ), BFME_CALL_QUARTET( Gen00342CE0 ) )
 BFME_FINAL_INSERTION( Rva003CFA00, Gen003CEC30, BFME_DECL_QUARTET( Gen003CDC60 ), BFME_CALL_QUARTET( Gen003CDC60 ) )
 BFME_FINAL_INSERTION( Rva00483DA0, Gen00483B90, BFME_DECL_SORT_ZV, BFME_CALL_SORT_ZV )
@@ -272,7 +268,6 @@ extern "C" void __cdecl __identifier("?Rva00453F50@@YAXPAUQ3SortElem4@@0UQ3SortC
 #define Gen00453F50 __identifier("?Rva00453F50@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
 extern "C" void __cdecl __identifier("?Rva00754740@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
 #define Gen00754740 __identifier("?Rva00754740@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
-BFME_SORT_FINAL_DECL( Gen009CD6F0, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen00347CD0, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen003CFA00, Q3SortElem4 )
 BFME_SORT_FINAL_DECL( Gen00483DA0, Q3SortElem4 )
@@ -303,7 +298,6 @@ BFME_SORT_DRIVER( Rva00456860, Q3SortElem4,  Gen004566F0, Gen00453EF0 )
 BFME_SORT_DRIVER( Rva004568C0, Q3SortElem4,  Gen004567A0, Gen00453F50 )
 BFME_SORT_DRIVER( Rva00477960, Q3SortElem16, __introsort_loop, Gen00476880 )
 BFME_SORT_DRIVER( Rva00755820, Q3SortElem4,  Gen00755050, Gen00754740 )
-BFME_SORT_DRIVER( Rva009CDB40, Q3SortElem4,  Gen009CDAA0, Gen009CD6F0 )
 BFME_SORT_DRIVER( Rva009F3F80, Q3SortElem8,  Gen009F3DC0, Gen009F3CE0 )
 BFME_SORT_DRIVER( Rva009F3FD0, Q3SortElem8,  Gen009F3EA0, Gen009F3D30 )
 BFME_SORT_DRIVER( Rva00261C30, Q3SortElem8,  Gen00261AE0, Gen00261A20 )

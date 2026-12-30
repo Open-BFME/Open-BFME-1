@@ -5180,9 +5180,9 @@ class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern class StatsCollector *TheStatsCollector;
 void setFPMode();
-class BfmeMade_009CB5F0;
-BfmeMade_009CB5F0* bfmeMake_009CB5F0(void*);
-inline BfmeByteStream* rva009CB5F0(const char* text) { return (BfmeByteStream*)bfmeMake_009CB5F0((void*)text); }
+class File;
+File *Rva009CB5F0CreateMemoryWriteFile(const char *name);
+inline BfmeByteStream* rva009CB5F0(const char* text) { return (BfmeByteStream*)Rva009CB5F0CreateMemoryWriteFile(text); }
 extern "C" void __identifier( "?validate@CopyProtect@@SA_NXZ" )() throw( ... );
 #define b_00102240 __identifier( "?validate@CopyProtect@@SA_NXZ" )
 inline bool rva00102240() { return ((bool(*)())&b_00102240)(); }
