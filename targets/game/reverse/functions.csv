@@ -136726,7 +136726,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,inputs/vendor/d3dx9/d3dx9.lib,matched,v
 _d3dx__tr_init@4,,0x00ACEF28,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _d3dx__tr_stored_block@16,,0x00ACF23C,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _d3dx__tr_tally@12,,0x00ACE92A,150,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx_crc32@12,,0x00AABF88,245,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crc32.obj
 _d3dx_deflate@8,,0x00AAD683,555,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _d3dx_deflateCopy@8,,0x00AAD93A,401,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _d3dx_deflateEnd@4,,0x00AAD8AE,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
@@ -173656,3 +173655,4 @@ _d3dx_zcfree@8,,0x00ACF67D,22,game/Libraries/Source/D3DX9/D3DXDefaultAllocator.c
 ??1CAlloc@D3DXCore@@QAE@XZ,,0x00A68499,32,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 32B. Release the linked reservations with VirtualFree at +0x15.;model=GPT-6;host=stormheim56
 ?Alloc@CAlloc@D3DXCore@@QAEPAEII@Z,,0x00A684B9,197,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 197B. 197-byte allocation method. VirtualAlloc at +4A +6E +B9. Checked real CNode caller at two link bases.;model=GPT-6;host=stormheim56
 _d3dx_adler32@12,,0x00ACDDB0,283,game/Libraries/Source/D3DX9/D3DXAdler32.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;adler32.obj 283B. Adapted the local zlib 1.1.4 Adler-32 loop to D3DX stdcall. No relocations through RET 12.;model=GPT-6;host=stormheim56
+_d3dx_crc32@12,,0x00AABF88,245,game/Libraries/Source/D3DX9/D3DXCrc32.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;crc32.obj 245B. Eight bulk and one tail table references to VA 01158EE8. Verified linked PNG provider at two bases.;model=GPT-6;host=stormheim56
