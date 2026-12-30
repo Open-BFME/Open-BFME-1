@@ -85,4 +85,35 @@ void __stdcall jpeg_start_compress(jpeg_compress_struct* cinfo, int write_all_ta
     state->global_state = state->raw_data_in ? CSTATE_RAW_OK : CSTATE_SCANNING;
 }
 
+unsigned __stdcall jpeg_write_scanlines(jpeg_compress_struct* cinfo, unsigned char** scanlines,
+                                        unsigned num_lines)
+{
+    CompressState* state = reinterpret_cast<CompressState*>(cinfo);
+    jpeg_common_struct* common = reinterpret_cast<jpeg_common_struct*>(cinfo);
+    if (state->global_state != CSTATE_SCANNING) {
+        state->err->msg_code = JERR_BAD_STATE;
+        state->err->msg_parm[0] = state->global_state;
+        state->err->error_exit(common);
+    }
+    if (state->next_scanline >= state->image_height) {
+        state->err->msg_code = JWRN_TOO_MUCH_DATA;
+        state->err->emit_message(common, -1);
+    }
+    if (state->progress) {
+        state->progress->pass_counter = state->next_scanline;
+        state->progress->pass_limit = state->image_height;
+        state->progress->progress_monitor(common);
+    }
+    if (state->master->call_pass_startup)
+        state->master->pass_startup(cinfo);
+
+    unsigned remaining = state->image_height - state->next_scanline;
+    if (num_lines > remaining)
+        num_lines = remaining;
+    unsigned written = 0;
+    state->main->process_data(cinfo, scanlines, &written, num_lines);
+    state->next_scanline += written;
+    return written;
+}
+
 } // namespace D3DX
