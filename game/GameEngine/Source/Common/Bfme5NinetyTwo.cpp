@@ -1,4 +1,4 @@
-// Point comparison, positive random remainder, and indexed global-list lookup.
+// Point comparison and positive random remainder.
 
 class BfmeVec2JE
 {
@@ -38,22 +38,4 @@ int bfmeRandomPositive(int range)
 	if (value < 0)
 		value = -value;
 	return value;
-}
-
-class BfmeRecJD
-{
-public:
-	int m_bfmeWords[7];
-};
-
-#include "../../Include/GameClient/Video.h"
-extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[];
-#define g_bfmeVideoTableBegin (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[0])
-#define g_bfmeVideoTableEnd (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[1])
-
-BfmeRecJD * __stdcall bfmeSlotAt(int index)
-{
-	if (index >= 0 && index < (int)(g_bfmeVideoTableEnd - g_bfmeVideoTableBegin))
-		return (BfmeRecJD *)(g_bfmeVideoTableBegin + index);
-	return 0;
 }

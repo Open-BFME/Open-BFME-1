@@ -28,11 +28,6 @@ struct Rva00774090Element
 	char m_body[56];
 };
 
-struct Rva0081D280Element
-{
-	char m_body[28];
-};
-
 extern "C" void __identifier("??1?$vector@US4Poly00197190@@V?$allocator@US4Poly00197190@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 
 namespace _STL
@@ -230,26 +225,4 @@ template class vector<Rva006AACB0Element, allocator<Rva006AACB0Element> >;
 
 // ?_M_insert_overflow@?$vector@URva00774090Element@@V?$allocator@URva00774090Element@@@_STL@@@_STL@@IAEXPAURva00774090Element@@ABU3@ABU__false_type@2@I_N@Z
 template class vector<Rva00774090Element, allocator<Rva00774090Element> >;
-
-// ?_M_insert_overflow@?$vector@URva0081D280Element@@V?$allocator@URva0081D280Element@@@_STL@@@_STL@@IAEXPAURva0081D280Element@@ABU3@ABU__false_type@2@I_N@Z
-template class vector<Rva0081D280Element, allocator<Rva0081D280Element> >;
 }
-
-Rva0081D280Element *Rva0081C940(
-	Rva0081D280Element *first, Rva0081D280Element *last,
-	Rva0081D280Element *result)
-{
-	return _STL::uninitialized_copy(first, last, result);
-}
-
-Rva0081D280Element *Rva0081C970(
-	Rva0081D280Element *result, unsigned int count,
-	const Rva0081D280Element &value)
-{
-	return _STL::uninitialized_fill_n(result, count, value);
-}
-
-
-
-
-

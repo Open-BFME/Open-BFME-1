@@ -1,11 +1,5 @@
-// Two more clears: one hands every element to a singleton through a vftable
-// slot, the other releases two strings after emptying.
-//
-// The singleton is re-read on every pass because the call can replace it, and
-// the span is recomputed too, so both are source-level reads rather than
-// hoisted locals. The second keeps its bound in a local reassigned from the
-// member inside the loop, and reaches the two strings through the folded body
-// AsciiString::releaseBuffer already sits on.
+// Hand off each element through the singleton. The call can change both
+// the singleton and the span, so read them again on each pass.
 
 extern "C" __declspec(dllimport) void * __cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
@@ -93,89 +87,4 @@ void Gen_00613CC0::bfmeClear(void)
 		TheAudio->bfmeHandOff(m_bfmeVector.bfmeAt(index));
 
 	m_bfmeVector.bfmeClear();
-}
-
-class Gen_0081DBE0;
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
-{
-protected:
-	void releaseBuffer(void);				// retail 0x00887940
-
-private:
-	void *m_bfmeData;					// +0x00
-
-	friend class Gen_0081DBE0;
-};
-
-class BfmeOwnedZ
-{
-public:
-	virtual ~BfmeOwnedZ(void);				// slot +0x00
-};
-
-inline BfmeOwnedZ **bfmeCopyOwned(BfmeOwnedZ **destination, BfmeOwnedZ **first, BfmeOwnedZ **last)
-{
-	if (first == last)
-		return destination;
-
-	int bytes = (char *)last - (char *)first;
-
-	return (BfmeOwnedZ **)((char *)memmove(destination, first, bytes) + bytes);
-}
-
-class BfmeVecZ
-{
-public:
-	void bfmeErase(BfmeOwnedZ **first, BfmeOwnedZ **last)
-	{
-		m_bfmeFinish = bfmeCopyOwned(first, last, m_bfmeFinish);
-	}
-
-	void bfmeClear(void)
-	{
-		bfmeErase(m_bfmeStart, m_bfmeFinish);
-	}
-
-	BfmeOwnedZ **m_bfmeStart;				// +0x00
-	BfmeOwnedZ **m_bfmeFinish;				// +0x04
-	BfmeOwnedZ **m_bfmeEnd;					// +0x08
-};
-
-class Gen_0081DBE0
-{
-public:
-	void bfmeClear(void);
-
-private:
-	int m_bfmeHead[2];					// +0x00
-	AsciiString m_bfmeNameA;				// +0x08
-	AsciiString m_bfmeNameB;				// +0x0C
-	int m_bfmeCount;					// +0x10
-	BfmeVecZ m_bfmeVector;					// +0x14
-};
-
-// ?bfmeClear@Gen_0081DBE0@@QAEXXZ
-void Gen_0081DBE0::bfmeClear(void)
-{
-	BfmeOwnedZ **it = m_bfmeVector.m_bfmeStart;
-	BfmeOwnedZ **last = m_bfmeVector.m_bfmeFinish;
-
-	while (it != last)
-	{
-		delete *it;
-
-		last = m_bfmeVector.m_bfmeFinish;
-
-		++it;
-	}
-
-	m_bfmeVector.bfmeClear();
-
-	m_bfmeNameA.releaseBuffer();
-
-	m_bfmeNameB.releaseBuffer();
-
-	m_bfmeCount = 0;
 }

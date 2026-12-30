@@ -5779,3 +5779,48 @@ of the output row counter around the two callbacks. The /Oa
 setting used by the main compression controller does not reproduce
 this 122-byte function. Compare the counter loads after upsampling
 and quantization before changing the row arithmetic.
+
+### Reuse one string header load in VideoPlayer::init
+
+MSVC 7.1, /DNDEBUG /MD /EHsc with STLport, retail RVA 0x0081CB30.
+Calling getLength() and str() on the AsciiString member emitted a second
+`mov eax,[edi+4]` at +0x10E and produced 577 bytes. Storing the length
+in a local alone gave the same result. Binding the member to
+`const StringBase<char> &name` and reading both accessors through name
+kept eax live for the second null check and matched all 574 bytes.
+Measured in game/Libraries/Source/VideoPlayer/VideoPlayer.cpp.
+
+### Two deleting destructors and one folded base destructor
+
+In game/GameEngine/Source/GameClient/VideoPlayerDestructorThunk.cpp,
+MSVC 7.1 /DNDEBUG /MD /GX- /O2 /Ob2 originally inlined the complete
+destructors into the deleting wrappers, producing 36 and 62 bytes
+instead of 30 each. Marking both complete destructors noinline also
+shortened VideoPlayer::~VideoPlayer from 35 to 29 bytes. Keep noinline
+on the player only. Setting inline_depth(0) before the interface
+constructor and restoring inline_depth(8) before the player destructor
+gave both 30-byte wrappers while preserving the base table store and
+tail jump in the 35-byte player destructor. Moving the first pragma
+down to the interface destructor left the 36-byte wrapper.
+
+### Subtitle entry iteration and file assignment
+
+MSVC 7.1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB,
+game/Libraries/Source/VideoPlayer/SubTitle.cpp. The indexed deletion
+loop at 0x0081DBE0 produced 110 bytes. Walking begin() to end() with
+a SubtitleEntry ** produced the retail 99 bytes. At 0x0081DD20 a void
+inline filename setter gave the right length but 35 differing bytes.
+Returning the destination by reference, even though the caller ignores
+the result, placed its address calculation before strlen and matched
+all 171 bytes.
+
+### Video vector growth with STLport exception handling disabled
+
+In game/Libraries/Source/VideoPlayer/VideoPlayer.cpp, MSVC 7.1 with
+/DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB and the 28-byte Video header
+produced a 346-byte _M_insert_overflow at 0x0081D160. Adding only
+/D_STLP_NO_EXCEPTIONS gave the retail 286 bytes and retained copy
+construction with unwind state at 0x0081C6B0 and 0x0081C8D0. The eleven
+vector rows and all ten player methods verified together. The same
+45-byte uninitialized copy and 41-byte fill wrappers can be checked at
+0x0081C940 and 0x0081C970.

@@ -1,9 +1,9 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib
 //
-// Four destructors over a vector member and its neighbours.
+// Three destructors over a vector member and its neighbours.
 
 //
-// All four run their members in reverse declaration order with the state word
+// All three run their members in reverse declaration order with the state word
 // counting down, and the vector's destructor is inline everywhere -- the
 // size-dispatch release rather than a call -- so its position in the sequence
 // says where it sits in the layout.
@@ -11,8 +11,7 @@
 // The bases differ. One has two, a primary at zero and a secondary at +0x08,
 // with the secondary folding in and the primary called out of line. Two have a
 // single base whose destructor folds in, which is the second vftable store at
-// the exit. The last has no base at all and no vftable anywhere, and its body
-// is a call on this.
+// the exit.
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??8Xfer@@UAEAAV0@AAD@Z")() throw(...);
@@ -166,27 +165,6 @@ public:
 private:
 	int m_bfmeField;
 };
-
-class Gen_0081DC90
-{
-public:
-	~Gen_0081DC90(void);
-
-	void bfmeFinish(void);					// retail 0x0081DBE0
-
-private:
-	int m_bfmePadA[2];					// +0x00
-	BfmeTailV m_bfmeA;					// +0x08
-	BfmeTailV m_bfmeB;					// +0x0C
-	int m_bfmePadB;						// +0x10
-	BfmeVecMemberV m_bfmeVector;				// +0x14
-};
-
-// ??1Gen_0081DC90@@QAE@XZ
-Gen_0081DC90::~Gen_0081DC90(void)
-{
-	bfmeFinish();
-}
 
 extern "C" void __identifier("?erase@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@QAEPAVLivingWorldPlayerArmy@@PAV3@0@Z")() throw(...);
 class Gen00046B00

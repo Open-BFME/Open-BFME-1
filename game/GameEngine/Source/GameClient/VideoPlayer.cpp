@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 // Retained upstream ZH source; its reference header has a 12-byte Video view.
-// This TU owns only unrelated RectClass/VideoStream claims. BFME's witnessed
+// This TU owns RectClass and VideoStream claims. BFME's
 // 28-byte Video is defined in game/GameEngine/Include/GameClient/Video.h;
 // its parser, lifecycle and query owners use that canonical layout.
 /*
@@ -164,126 +164,15 @@ void	VideoBuffer::free( void )
 // VideoPlayer::VideoPlayer
 //============================================================================
 
-// ??0VideoPlayer@@QAE@XZ present-unmatched
-VideoPlayer::VideoPlayer()
-: m_firstStream(NULL)
-{
-
-}
+// The upstream default constructor emitted two 23-slot tables. The BFME
+// constructor at 0x0081C550 takes three arguments. VideoPlayerDestructorThunk.cpp
+// emits both retail 24-slot tables.
 
 //============================================================================
 // VideoPlayer::~VideoPlayer
 //============================================================================
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/VideoPlayerDestructorThunk.cpp
-
-//============================================================================
-// VideoPlayer::init
-//============================================================================
-
-// byte-exact reconstruction: game/GameEngine/Source/Common/VideoPlayer_initMethodThunk.cpp
-
-//============================================================================
-// VideoPlayer::deinit
-//============================================================================
-
-// ?deinit@VideoPlayer@@UAEXXZ present-unmatched
-void VideoPlayer::deinit( void )
-{
-}
-
-//============================================================================
-// VideoPlayer::reset
-//============================================================================
-
-// ?reset@VideoPlayer@@UAEXXZ present-unmatched
-void	VideoPlayer::reset( void )
-{
-	closeAllStreams();
-}
-
-//============================================================================
-// VideoPlayer::update
-//============================================================================
-
-// ?update@VideoPlayer@@UAEXXZ present-unmatched
-void	VideoPlayer::update( void )
-{
-
-	VideoStreamInterface *stream = firstStream();
-
-	while ( stream )
-	{
-		stream->update();
-		stream = stream->next();
-	}
-
-}
-
-//============================================================================
-// VideoPlayer::loseFocus
-//============================================================================
-
-// ?loseFocus@VideoPlayer@@UAEXXZ present-unmatched
-void	VideoPlayer::loseFocus( void )
-{
-
-}
-
-//============================================================================
-// VideoPlayer::regainFocus
-//============================================================================
-
-// ?regainFocus@VideoPlayer@@UAEXXZ present-unmatched
-void	VideoPlayer::regainFocus( void )
-{
-
-}
-
-//============================================================================
-// VideoPlayer::open
-//============================================================================
-
-// ?open@VideoPlayer@@UAEPAVVideoStreamInterface@@VAsciiString@@@Z present-unmatched
-VideoStreamInterface*	VideoPlayer::open( AsciiString movieTitle )
-{
-	return NULL;
-}
-
-//============================================================================
-// VideoPlayer::load
-//============================================================================
-
-// ?load@VideoPlayer@@UAEPAVVideoStreamInterface@@VAsciiString@@@Z present-unmatched
-VideoStreamInterface*	VideoPlayer::load( AsciiString movieTitle )
-{
-	return NULL;
-}
-
-//============================================================================
-// VideoPlayer::firstStream
-//============================================================================
-
-// ?firstStream@VideoPlayer@@UAEPAVVideoStreamInterface@@XZ present-unmatched
-VideoStreamInterface* VideoPlayer::firstStream( void )
-{
-	return m_firstStream;
-}
-
-//============================================================================
-// VideoPlayer::closeAllStreams
-//============================================================================
-
-// ?closeAllStreams@VideoPlayer@@UAEXXZ present-unmatched
-void	VideoPlayer::closeAllStreams( void )
-{
-	VideoStreamInterface *stream ;
-
-	while ( (stream = firstStream()) != 0 )
-	{
-		stream->close();
-	}
-}
 
 //============================================================================
 // VideoPlayer::remove
@@ -315,43 +204,8 @@ void VideoPlayer::remove( VideoStream *stream_to_remove )
 }
 
 //============================================================================
-// VideoPlayer::addVideo
-//============================================================================
-
-//============================================================================
-// VideoPlayer::removeVideo
-//============================================================================
-// ?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z: retail body 0x0081CF40 lives in game/GameEngine/Source/GameClient/VideoPlayerRemoveVideo.cpp; the Zero Hour body here was a second strong definition.
-// The removed body was the only emitter of the STLport row __copy_ptrs<Video *>; keep it emitted.
-// ?forceVideoPlayerVecVideoErase@@YAXAAV?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@PAUVideo@@@Z absent-from-retail
-void forceVideoPlayerVecVideoErase( VecVideo &videos, VecVideoIt it ) { videos.erase(it); }
-
-//============================================================================
-// VideoPlayer::getNumVideos
-//============================================================================
-// ?getNumVideos@VideoPlayer@@UAEHXZ present-unmatched
-Int VideoPlayer::getNumVideos( void )
-{
-	return mVideosAvailableForPlay.size();
-}
-
-//============================================================================
-// VideoPlayer::removeVideo
-//============================================================================
-// The retail name query is owned by VideoPlayerQueries.cpp.
-
-//============================================================================
-// VideoPlayer::getVideo
-//============================================================================
-// ?getVideo@VideoPlayer@@ present-unmatched
-const Video* VideoPlayer::getVideo( Int index )
-{
-	if (index < 0 || index >= mVideosAvailableForPlay.size()) {
-		return NULL;
-	}
-
-	return &mVideosAvailableForPlay[index];
-}
+// Video record operations, including the STLport helpers they instantiate,
+// are verified against the 28-byte BFME layout in the VideoPlayer library.
 
 //============================================================================
 // VideoStream::VideoStream
@@ -503,4 +357,3 @@ const FieldParse VideoPlayer::m_videoFieldParseTable[] =
 	{ "Comment",								INI::parseAsciiString,							NULL, offsetof( Video, m_commentForWB) },
 	{ NULL,											NULL,																NULL, 0 },
 };
-

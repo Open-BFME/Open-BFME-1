@@ -2,7 +2,7 @@
 // stlport
 #include "Common/MapObject.h"
 
-// Sixteen 16-byte __thiscall members that make two no-argument member calls on
+// Fifteen 16-byte __thiscall members that make two no-argument member calls on
 // the same object, the second of them a tail call.
 //
 //     push esi / mov esi,ecx / call <REL32> / mov ecx,esi / pop esi / jmp <REL32>
@@ -22,7 +22,7 @@
 // declaring both members.  That asserts only what the bytes assert: the two
 // callees are members of one class reached through the same `this`.
 //
-// THE ONLY AXIS IS THE PAIR OF REL32 TARGETS: sixteen members over 16
+// THE ONLY AXIS IS THE PAIR OF REL32 TARGETS: fifteen members over 15
 // distinct pairs.
 //
 // Caller identities remain address-derived. The RVA00089A20 pair uses
@@ -101,7 +101,6 @@ public:
 BFME_TAIL_PAIR_BODIES( 00789440, 0046C5F0,
 	"?bfmeInstallHandlersVB@@YAXXZ",
 	"?init@WindowManager@@UAEXXZ" )
-BFME_TAIL_PAIR_CALLEES( 009A4D60, 0081C330 )
 
 BFME_TAIL_PAIR_FORWARDER( Rva00088980TailPairForwarder, Gen00087C30_00088480, 00087C30, 00088480 )
 // Retail's two ILTs route to MapObject::verifyValidTeam (RVA889A0) and
@@ -131,4 +130,3 @@ BFME_TAIL_PAIR_FORWARDER( Rva00725600TailPairForwarder, Gen0045A970_00723FB0, 00
 BFME_TAIL_PAIR_FORWARDER( Rva007814D0TailPairForwarder, Gen0075C940_0077FD80, 0075C940, 0077FD80 )
 BFME_TAIL_PAIR_FORWARDER( Rva0078ABE0TailPairForwarder, Gen00783F60_00466610, 00783F60, 00466610 )
 BFME_TAIL_PAIR_FORWARDER( Rva0078AC00TailPairForwarder, Gen00789440_0046C5F0, 00789440, 0046C5F0 )
-BFME_TAIL_PAIR_FORWARDER( Rva007E3AD0TailPairForwarder, Gen009A4D60_0081C330, 009A4D60, 0081C330 )

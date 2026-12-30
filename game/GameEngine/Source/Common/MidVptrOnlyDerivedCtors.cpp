@@ -1,6 +1,6 @@
 // was ??_7Rva00789650@?A0xf8b512bf@@6B@
 // cl: /DNDEBUG -Igame/GameEngine/Source/Common -Igame/Libraries/Source/WWVegas/WWLib
-// 26 identical 18-byte __thiscall constructors:
+// Grouped 18-byte __thiscall constructors:
 //
 //     push esi / mov esi,ecx / call <REL32> / mov dword ptr [esi],<DIR32>
 //     mov eax,esi / pop esi / ret
@@ -14,25 +14,21 @@
 // none does.
 //
 // TWO AXES, both read directly: the REL32 base constructor and the DIR32
-// vftable.  Thirteen distinct base constructors are shared across the 26
+// vftable.  Thirteen distinct base constructors are shared across the
 // members, so each base class below is declared once and the pin is reused.
 // The vftable operand is compiler-generated per class and needs no pin.
 //
-// Eight of the twenty-six call their base through a low-RVA incremental-link
+// Some call their base through a low-RVA incremental-link
 // thunk; the pins name the BODY, which is what build_call_thunks() expands.
 //
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.
 //
-// FOUR ARE STILL MISNAMED AND CANNOT BE FIXED HERE.  In the vftables the ctors of
-// Rva00324490, Rva006709F0, Rva0081C500 and Rva009CC350 install (0x010E1F44,
-// 0x0111A394, 0x0112CC60, 0x01143B40) slot 0 holds a SCALAR DELETING DESTRUCTOR
-// of the class itself -- 0x00324570, 0x00670E90, 0x0081C530, 0x009CC440 -- so
-// `handle` stands in for their own virtual destructor.  Spelling that slot means
-// naming the class after its real destructor, which renames this file's
-// constructors and breaks the ledger rows that key on ??0Rva00324490@@QAE@XZ and
-// its three siblings.  That is a ledger change, not a source one, so `handle`
-// stands in until then.
-
+// VideoPlayerInterface now has its own 24-slot table and complete destructor
+// in VideoPlayerDestructorThunk.cpp. The remaining unresolved slot-zero
+// cases include Rva00324490, Rva006709F0 and Rva009CC350, whose tables
+// at 0x010E1F44, 0x0111A394 and 0x01143B40 start with 0x00324570,
+// 0x00670E90 and 0x009CC440 respectively.
+//
 // THE FOUR THAT INHERIT THEIR VFTABLE SLOT 0.  A class whose vftable slot 0 is
 // not its own has an inherited virtual there, and a stand-in member cannot spell
 // it.  The four members below whose base is SimpleSceneClass (retail:
@@ -49,7 +45,7 @@
 // retail's 0x00944940 body and the pin spells it that way.
 // GenBase009A1A30's body is retail's 0x009A1A30, which the ledger carries as
 // ??0SubsystemInterface@@QAE@XZ (game/GameEngine/Source/Common/System/
-// SubsystemInterface.cpp), so the eight classes that derive from it derive from
+// SubsystemInterface.cpp), so the classes that derive from it derive from
 // the real header instead of a TU-local stand-in.  Its subobject is the same
 // eight bytes -- vptr plus the four-byte AsciiString m_name -- and the derived
 // classes add no members, so every constructor keeps its retail offsets and its
@@ -333,7 +329,6 @@ BFME_VPTR_DERIVED_INHERITED( Rva00711B00, SimpleSceneClass )
 BFME_VPTR_DERIVED_INHERITED( Rva00789650, SimpleSceneClass )
 BFME_VPTR_DERIVED_TABLE( Rva0078ABB0, WindowManager )
 BFME_VPTR_DERIVED_INHERITED( Rva0079D030, SimpleSceneClass )
-BFME_VPTR_DERIVED_SUBSYSTEM( Rva0081C500 )
 BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )
 BFME_VPTR_DERIVED_TABLE( Rva00972880, GenBase009EB7D0 )

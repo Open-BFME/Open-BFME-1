@@ -110,8 +110,6 @@ public:
 };
 // Retail 0x0130A5A0: use the existing data owner; retain the local pointee view.
 extern struct Rva007EB810Diag *g_Va0130A5A0;
-extern "C" int g_bfmeHeadEQB;
-#define g_Va0130B198 g_bfmeHeadEQB
 class Rva00892360
 {
 public:
@@ -319,11 +317,6 @@ struct Rva007EB810Diag;
 Rva007EB810Diag *Rva007EB810Get( void )
 {
 	return reinterpret_cast<Rva007EB810Diag *>( g_Va0130A5A0 );
-}
-
-int Rva0081C390Get( void )
-{
-	return g_Va0130B198;
 }
 
 unsigned int AptGetSwfVersion( void )

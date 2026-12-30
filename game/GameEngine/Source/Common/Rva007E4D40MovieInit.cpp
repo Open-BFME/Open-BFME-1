@@ -6,10 +6,11 @@
 #include <string.h>
 
 class SubtitleEntry;
+class UnicodeString;
 typedef SubtitleEntry *(__cdecl *CreateSubtitleEntry)(AsciiString *, int,
-    const AsciiString &, unsigned int, int, int, int, int, int);
+    const UnicodeString &, unsigned int, int, int, int, int, int);
 
-// The witnessed prefix is shared with VideoPlayerInit.cpp.
+// The witnessed prefix is shared with Libraries/Source/VideoPlayer/VideoPlayer.cpp.
 // The base constructor writes +8, +12 and +16 without a receiver adjustment.
 class VideoPlayer
 {
@@ -20,7 +21,7 @@ public:
 private:
     char m_pad04[4];
     void *m_makeNameCallback;
-    int m_second;
+    bool (__cdecl *m_fetchLabel)(const char *, UnicodeString *);
     CreateSubtitleEntry m_createSubtitleEntry;
 };
 class GlobalData;

@@ -1,5 +1,5 @@
 extern "C" void __identifier("?EnableSlotListUpdates@@YAX_N@Z")() throw(...);
-extern "C" void __identifier("??0Bfme5TripleSubsystem@@QAE@HHH@Z")() throw(...);
+extern "C" void __identifier("??0VideoPlayer@@QAE@P6A?AVAsciiString@@XZP6A_NPBDPAVUnicodeString@@@ZP6APAVSubtitleEntry@@PAV1@HABV2@IHHHHH@Z@Z")() throw(...);
 // Open-BFME5 conversions.
 
 static __forceinline void bfmeReset1050( int n )
@@ -124,14 +124,19 @@ class BfmeF1050
 {
 public:
 	BfmeF1050 *bfmeGo1050F(int a, int b, int c);
-	__forceinline void bfmeBaseF1050(int a0, int a1, int a2) { union { void (*raw)(); void (BfmeF1050::*call)(int, int, int); } u; u.raw = __identifier("??0Bfme5TripleSubsystem@@QAE@HHH@Z"); (this->*u.call)(a0, a1, a2); }
 
 	void *m_bfmeVfptr;
 };
 
 BfmeF1050 *BfmeF1050::bfmeGo1050F(int a, int b, int c)
 {
-	bfmeBaseF1050(a, b, c);
+	// Derived constructor 007E3A80 forwards all three callbacks to 0081C550.
+	union {
+		void (*raw)();
+		void (BfmeF1050::*call)(int, int, int);
+	} base;
+	base.raw = __identifier("??0VideoPlayer@@QAE@P6A?AVAsciiString@@XZP6A_NPBDPAVUnicodeString@@@ZP6APAVSubtitleEntry@@PAV1@HABV2@IHHHHH@Z@Z");
+	(this->*base.call)(a, b, c);
 	m_bfmeVfptr = bfmeVft1050F;
 	return this;
 }
@@ -147,20 +152,20 @@ extern "C" void __identifier("?j_00041385@@YAXXZ")() throw(...);
 extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("?invoke@Rva007E3AD0TailPairForwarder@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?deinit@Rva007E4A00@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?j_00031999@@YAXXZ")() throw(...);
 extern "C" void __identifier("?j_0002a752@@YAXXZ")() throw(...);
 extern "C" void __identifier("?open@Rva007E5080Vp6Player@@QAEPAVRva007E5080Vp6Stream@@VAsciiString@@H@Z")() throw(...);
-extern "C" void __identifier("?Rva0081C390Get@@YAHXZ")() throw(...);
-extern "C" void __identifier("?bfmeDrainGM@BfmeThingGM@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?firstStream@VideoPlayer@@UAEPAVVideoStreamInterface@@XZ")() throw(...);
+extern "C" void __identifier("?closeAllStreams@VideoPlayer@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?addVideo@VideoPlayer@@UAEXPAUVideo@@@Z")() throw(...);
 extern "C" void __identifier("?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z")() throw(...);
-extern "C" void __identifier("?Rva0081C5C0Count@@YAHXZ")() throw(...);
-extern "C" void __identifier("?bfmeSlotAt@@YGPAVBfmeRecJD@@H@Z")() throw(...);
+extern "C" void __identifier("?getNumVideos@VideoPlayer@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?getVideo@VideoPlayer@@UAEPBUVideo@@H@Z")() throw(...);
 extern "C" void __identifier("?getVideo@VideoPlayer@@UAEPBUVideo@@VAsciiString@@@Z")() throw(...);
-extern "C" void __identifier("?Rva007E3AB0FixedAddress@@YAPAXXZ")() throw(...);
+extern "C" void __identifier("?getFieldParse@VideoPlayer@@UBEPBUFieldParse@@XZ")() throw(...);
 extern "C" void __identifier("?Rva007E3B30Noop@@YGXPAX@Z")() throw(...);
-extern "C" void __identifier("?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubtitleManager@@ABVAsciiString@@@Z")() throw(...);
+extern "C" void __identifier("?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubTitleManager@@ABVAsciiString@@@Z")() throw(...);
 extern "C" void __identifier("?j_0002af59@@YAXXZ")() throw(...);
 // retail 0x01128D30: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
 extern "C" void * bfmeVft1050F[24] =
@@ -174,19 +179,19 @@ extern "C" void * bfmeVft1050F[24] =
 	(void *)__identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z"),
 	(void *)__identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ"),
 	(void *)__identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z"),
-	(void *)__identifier("?invoke@Rva007E3AD0TailPairForwarder@@QAEXXZ"),
+	(void *)__identifier("?deinit@Rva007E4A00@@UAEXXZ"),
 	(void *)__identifier("?j_00031999@@YAXXZ"),
 	(void *)__identifier("?j_0002a752@@YAXXZ"),
 	(void *)__identifier("?open@Rva007E5080Vp6Player@@QAEPAVRva007E5080Vp6Stream@@VAsciiString@@H@Z"),
-	(void *)__identifier("?Rva0081C390Get@@YAHXZ"),
-	(void *)__identifier("?bfmeDrainGM@BfmeThingGM@@QAEXXZ"),
+	(void *)__identifier("?firstStream@VideoPlayer@@UAEPAVVideoStreamInterface@@XZ"),
+	(void *)__identifier("?closeAllStreams@VideoPlayer@@UAEXXZ"),
 	(void *)__identifier("?addVideo@VideoPlayer@@UAEXPAUVideo@@@Z"),
 	(void *)__identifier("?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z"),
-	(void *)__identifier("?Rva0081C5C0Count@@YAHXZ"),
-	(void *)__identifier("?bfmeSlotAt@@YGPAVBfmeRecJD@@H@Z"),
+	(void *)__identifier("?getNumVideos@VideoPlayer@@UAEHXZ"),
+	(void *)__identifier("?getVideo@VideoPlayer@@UAEPBUVideo@@H@Z"),
 	(void *)__identifier("?getVideo@VideoPlayer@@UAEPBUVideo@@VAsciiString@@@Z"),
-	(void *)__identifier("?Rva007E3AB0FixedAddress@@YAPAXXZ"),
+	(void *)__identifier("?getFieldParse@VideoPlayer@@UBEPBUFieldParse@@XZ"),
 	(void *)__identifier("?Rva007E3B30Noop@@YGXPAX@Z"),
-	(void *)__identifier("?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubtitleManager@@ABVAsciiString@@@Z"),
+	(void *)__identifier("?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubTitleManager@@ABVAsciiString@@@Z"),
 	(void *)__identifier("?j_0002af59@@YAXXZ")
 };

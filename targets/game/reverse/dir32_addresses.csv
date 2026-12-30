@@ -1107,7 +1107,6 @@ name,va
 ??_7Bfme5ColorRecord@@6B@,0x010EC784
 ??_7Bfme5CtorA0@@6B@,0x010E7660
 ??_7Bfme5MaterialPass@@6B@,0x01128880
-??_7Bfme5TripleSubsystem@@6B@,0x0112CCC0
 ??_7BfmeA1134@@6B@,0x010F0AE0
 ??_7BfmeA1137Term@@6B@,0x01120FD4
 ??_7BfmeAptGameWindow@@6B@,0x01106F08
@@ -4501,8 +4500,6 @@ name,va
 ??_7Rva00803890Base@@6B@,0x0112B3B8
 ??_7Rva00803890Owner@@6B@,0x0112C738
 ??_7Rva00808CB0LanGameEntry@@6B@,0x011296B0
-??_7Rva0081C500@@6B@,0x0112CC60
-??_7Rva0081C520TailDtor@@6B@,0x0112CC60
 ??_7Rva0083F840@@6B@,0x0112EBCC
 ??_7Rva00848AB0@@6B@,0x0112FBA0
 ??_7Rva0084B3A0@@6B@,0x0112FC28
@@ -5519,7 +5516,6 @@ name,va
 ??_7VictorySystem@@6BSnapshot@@@,0x0109FD78
 ??_7VictorySystem@@6BSubsystemInterface@@@,0x0109FD8C
 ??_7VideoPlayer@@6B@,0x0112CCC0
-??_7VideoPlayerBase@@6B@,0x0112CC60
 ??_7ViewShakeFXNugget@@6B@,0x010F3468
 ??_7VirtualMinusOneConstructorThunk@@6B@,0x010F6F58
 ??_7VirtualZeroDerivedAlternateThunk@@6B@,0x010F6F68

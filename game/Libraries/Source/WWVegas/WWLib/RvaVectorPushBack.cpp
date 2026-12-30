@@ -182,11 +182,6 @@ struct Rva0077CC10Element
 	char m_body[ 188 ];
 };
 
-struct Rva0081D280Element
-{
-	char m_body[ 28 ];
-};
-
 extern int R2Data010EC760;
 
 struct Gen_t_003b4b60_p16cd
@@ -420,8 +415,5 @@ template class vector<Rva0077C670Element, allocator<Rva0077C670Element> >;
 
 // retail 0x0077CC10, a 188-byte element
 template class vector<Rva0077CC10Element, allocator<Rva0077CC10Element> >;
-
-// retail 0x0081D280, a 28-byte element
-template class vector<Rva0081D280Element, allocator<Rva0081D280Element> >;
 
 }

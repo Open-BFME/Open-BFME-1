@@ -295,26 +295,20 @@ struct Rva006F2C70Element
 	Rva006F2C70Element(const Rva006F2C70Element &other);
 };
 
-// The ledger rows this record's copy constructor (0x006EE740) as SubtitleEntry
-// and pins its range copy (ILT 0x0001DC23) as Gen006EDEA0. These two forwards
-// keep the calls on the recorded names.
-class SubtitleEntry
+// ILTs 0x00011040 and 0x0001DC23 reach the copy constructor and range
+// copy for the 56-byte animation history record used by vector erase.
+struct Gen006EDEA0
 {
-public:
-	SubtitleEntry(const SubtitleEntry &other);
-
-private:
-	unsigned char m_unmodelled00[sizeof(Rva006F2C70Element)];
+    Gen006EDEA0(const Gen006EDEA0 &other);
+    unsigned char m_unmodelled00[sizeof(Rva006F2C70Element)];
 };
-
-struct Gen006EDEA0;
 
 namespace _STL
 {
 template <>
 inline void _Construct(Rva006F2C70Element *place, const Rva006F2C70Element &value)
 {
-	new (place) SubtitleEntry((const SubtitleEntry &)value);
+	new (place) Gen006EDEA0((const Gen006EDEA0 &)value);
 }
 
 template <>

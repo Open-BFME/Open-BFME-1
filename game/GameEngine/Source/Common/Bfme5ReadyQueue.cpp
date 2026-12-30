@@ -4,31 +4,6 @@
 
 // Open-BFME5 conversions: bodies whose callees are already named.
 
-#include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?Rva007E3AB0FixedAddress@@YAPAXXZ")() throw(...);
-extern "C" void __identifier("?Rva0081C390Get@@YAHXZ")() throw(...);
-extern "C" void __identifier("?Rva0081C5C0Count@@YAHXZ")() throw(...);
-extern "C" void __identifier("?addVideo@VideoPlayer@@UAEXPAUVideo@@@Z")() throw(...);
-extern "C" void __identifier("?bfmeDrainGM@BfmeThingGM@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?bfmeSlotAt@@YGPAVBfmeRecJD@@H@Z")() throw(...);
-extern "C" void __identifier("?body@Rva0081C580Body@@QAEXH@Z")() throw(...);
-extern "C" void __identifier("?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubtitleManager@@ABVAsciiString@@@Z")() throw(...);
-extern "C" void __identifier("?getVideo@VideoPlayer@@UAEPBUVideo@@VAsciiString@@@Z")() throw(...);
-extern "C" void __identifier("?init@VideoPlayer@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?m@Gen_0081c330@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?method@Rva0081C360@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?method@Rva0081C370@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?method@Rva0081C380@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?method@Rva0081C7B0@@QAEPAVVideoStreamInterface@@VAsciiString@@H@Z")() throw(...);
-extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?recomputeGroupSpeed@AIGroup@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z")() throw(...);
-extern "C" void __identifier("?resetIfNeeded@Rva0081C340Object@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
-extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/texture.h
 class TextureClass
 {
@@ -97,61 +72,6 @@ Bfme5IntNode * __stdcall bfme5MakeIntNode(const int *v)
 		*p = *v;
 
 	return n;
-}
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
-class SubsystemInterface
-{
-public:
-	SubsystemInterface(void);
-	virtual ~SubsystemInterface();
-
-	int m_name;
-	BFME_TABLE_BASE
-	virtual void tableSlot01() = 0;
-	BFME_TABLE_SLOT( tableSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
-	virtual void tableSlot04() = 0;
-	virtual void tableSlot05() = 0;
-	BFME_TABLE_SLOT( tableSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
-	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
-};
-
-class Bfme5TripleSubsystem : public SubsystemInterface
-{
-public:
-	Bfme5TripleSubsystem(int a, int b, int c);
-	virtual ~Bfme5TripleSubsystem();
-
-	int m_bfme08;
-	int m_bfme0c;
-	int m_bfme10;
-	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@VideoPlayer@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?resetIfNeeded@Rva0081C340Object@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?method@Rva0081C360@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot09, SubsystemInterface, "?m@Gen_0081c330@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot10, SubsystemInterface, "?method@Rva0081C370@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot11, SubsystemInterface, "?method@Rva0081C380@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot12, SubsystemInterface, "?method@Rva0081C7B0@@QAEPAVVideoStreamInterface@@VAsciiString@@H@Z" )
-	BFME_TABLE_SLOT( tableSlot13, SubsystemInterface, "?Rva0081C390Get@@YAHXZ" )
-	BFME_TABLE_SLOT( tableSlot14, SubsystemInterface, "?bfmeDrainGM@BfmeThingGM@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot15, SubsystemInterface, "?addVideo@VideoPlayer@@UAEXPAUVideo@@@Z" )
-	BFME_TABLE_SLOT( tableSlot16, SubsystemInterface, "?removeVideo@VideoPlayer@@UAEXPAUVideo@@@Z" )
-	BFME_TABLE_SLOT( tableSlot17, SubsystemInterface, "?Rva0081C5C0Count@@YAHXZ" )
-	BFME_TABLE_SLOT( tableSlot18, SubsystemInterface, "?bfmeSlotAt@@YGPAVBfmeRecJD@@H@Z" )
-	BFME_TABLE_SLOT( tableSlot19, SubsystemInterface, "?getVideo@VideoPlayer@@UAEPBUVideo@@VAsciiString@@@Z" )
-	BFME_TABLE_SLOT( tableSlot20, SubsystemInterface, "?Rva007E3AB0FixedAddress@@YAPAXXZ" )
-	BFME_TABLE_SLOT( tableSlot21, SubsystemInterface, "?body@Rva0081C580Body@@QAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot22, SubsystemInterface, "?getSubTitleMgrForVideo@VideoPlayer@@UAEPAVSubtitleManager@@ABVAsciiString@@@Z" )
-	BFME_TABLE_SLOT( tableSlot23, SubsystemInterface, "?recomputeGroupSpeed@AIGroup@@QAEXXZ" )
-};
-
-Bfme5TripleSubsystem::Bfme5TripleSubsystem(int a, int b, int c)
-{
-	m_bfme08 = a;
-	m_bfme0c = b;
-	m_bfme10 = c;
 }
 
 struct Coord3D;

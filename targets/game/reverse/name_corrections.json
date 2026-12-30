@@ -27220,5 +27220,75 @@
   "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
   "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
   "reason": "Not a rename. towupper is still called, by its own helper in StringBase.cpp. The checker pairs the removed direct call with the neighbouring iswspace helper Rva00886FE0, whose ledger name is unchanged."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/SubtitleManagerAccessors.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva006EE740.cpp",
+  "old_name": "SubtitleEntry",
+  "new_name": "Gen006EDEA0",
+  "before_sha256": "a6cd9d9e1d47ec25ba32c0900dceda854f7a5c6e0b6b54d53414c906ec57a740",
+  "after_sha256": "8a5df0e4e0ed5c9816ebdd890b009b0dbaed6dc9639a721a4f83fab9abd7fd9d",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "The 56-byte element used by vector erase at 0x006F2A10 has two narrow strings and twelve payload words. SubtitleEntry at 0x0081D760 has a vptr and one wide string. Gen006EDEA0 is the matched vector element name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/SubtitleManagerAccessors.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva006EE740.cpp",
+  "old_name": "SubtitleEntryBulk",
+  "new_name": "Rva006EE740Bulk",
+  "before_sha256": "a6cd9d9e1d47ec25ba32c0900dceda854f7a5c6e0b6b54d53414c906ec57a740",
+  "after_sha256": "8a5df0e4e0ed5c9816ebdd890b009b0dbaed6dc9639a721a4f83fab9abd7fd9d",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "The 56-byte element used by vector erase at 0x006F2A10 has two narrow strings and twelve payload words. SubtitleEntry at 0x0081D760 has a vptr and one wide string. Gen006EDEA0 is the matched vector element name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/SubtitleManagerAccessors.cpp",
+  "new_path": "game/Libraries/Source/VideoPlayer/SubTitle.cpp",
+  "old_name": "AsciiString",
+  "new_name": "Rva0081D520Owner",
+  "before_sha256": "a6cd9d9e1d47ec25ba32c0900dceda854f7a5c6e0b6b54d53414c906ec57a740",
+  "after_sha256": "6acac72bab20e01f63658d783dde08ecb401ce273b33e48b348e185d26202755",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "False pairing. AsciiString now comes from its canonical header. Rva0081D520Owner is the unchanged receiver of the render dispatch at 0x0081D520."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/VideoPlayer.cpp",
+  "new_path": "game/Libraries/Source/VideoPlayer/VideoPlayer.cpp",
+  "old_name": "mVideosAvailableForPlay",
+  "new_name": "Rva0130B19CVideoTable",
+  "before_sha256": "d539df8ebbcfa6504d3082864078951c7fca0efc6f9b1620a322ca50da73e47a",
+  "after_sha256": "c5fb590725763a22f980afea788796a599d8b76e919bcb797d7f54856e14c790",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-player.md",
+  "reason": "The GeneralsMD player owns a member vector of 12-byte records. Both BFME 1 and WorldBuilder address a global vector of 28-byte Video records. The verified BFME 1 owner at VA 0x0130B19C already uses this symbol."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/VideoPlayerAddVideo.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/Rva006EE740.cpp",
+  "old_name": "Video",
+  "new_name": "Gen006EDEA0",
+  "before_sha256": "129e0fc5ec883b720020a2fec8320efac9ef26b6aa54ab96789dea033de5d832",
+  "after_sha256": "8a5df0e4e0ed5c9816ebdd890b009b0dbaed6dc9639a721a4f83fab9abd7fd9d",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "False pairing. Video is the 28-byte canonical type in Video.h. Gen006EDEA0 is the distinct 56-byte animation record copied by the vector erase at 0x006F2A10."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "SubtitleEntry",
+  "new_name": "Gen006EDEA0",
+  "before_sha256": "ab47c6e9dcaea0e6fce21ab0eed47e15deb0db5b473386e4fcea614bac0c3183",
+  "after_sha256": "cb7a6eeec0a7d91268be97ad7233c38debce2cfa283ffde374825a6fc1019b0c",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "The 56-byte element used by vector erase at 0x006F2A10 has two narrow strings and twelve payload words. SubtitleEntry at 0x0081D760 has a vptr and one wide string. Gen006EDEA0 is the matched vector element name."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherAnimationDebuggingInfo.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayGatherAnimationDebuggingInfo.cpp",
+  "old_name": "SubtitleEntry",
+  "new_name": "Gen006EDEA0",
+  "before_sha256": "fab5927441c691294cbae944617cb1805a875dbec5a4e9cfc51f2ecd134cf173",
+  "after_sha256": "f8668a4ce69f1fcb2e8f93845228ea29238fc7d4fba0b52c1261e34287075a4e",
+  "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
+  "reason": "W3DDisplay calls the 56-byte history copy constructor through ILT 0x00011040. Its vector erase uses Gen006EDEA0. The independent 36-byte SubtitleEntry has a vptr and one wide string."
  }
 ]

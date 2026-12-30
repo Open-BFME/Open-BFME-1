@@ -133,13 +133,12 @@ public:
 
 extern FileSystem *TheFileSystem;
 
-struct BfmeNodeEQB
+class VideoStreamInterface;
+class VideoPlayer
 {
-	void *m_bfmeSlotEQB;
-	BfmeNodeEQB *m_bfmeNextEQB;
+public:
+    VideoStreamInterface *rva0081C420(VideoStreamInterface *pNewStream);
 };
-
-BfmeNodeEQB *__stdcall bfmeLinkEQB(BfmeNodeEQB *node);
 
 typedef Video Rva007E5080Vp6Video;
 
@@ -254,14 +253,7 @@ Rva007E5080Vp6Stream *Rva007E5080Vp6Player::open(AsciiString movieTitle, int fla
         bool initializationFlag = (flags | 0x40) != 0;
         if (stream->invoke(lookup, (int)video, initializationFlag))
         {
-            // Retail supplies the player in ECX; the pinned helper consumes only the stack argument.
-            typedef BfmeNodeEQB *(Rva007E5080Vp6Player::*LinkMethod)(BfmeNodeEQB *);
-            union {
-                LinkMethod method;
-                BfmeNodeEQB *(__stdcall *function)(BfmeNodeEQB *);
-            } link;
-            link.function = bfmeLinkEQB;
-            (this->*link.method)((BfmeNodeEQB *)stream);
+            ((VideoPlayer *)this)->rva0081C420((VideoStreamInterface *)stream);
         }
         else
         {

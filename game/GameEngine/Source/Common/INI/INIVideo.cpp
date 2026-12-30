@@ -12,12 +12,7 @@ public:
 	static void parseVideoDefinition(INI *ini);
 };
 
-// Video::operator= sets three AsciiStrings; retail calls the StringBase body
-// (0x00887C90) for each, not an AsciiString::set forwarder.
-#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-#define set StringBase<char>::set
 #include "../../../Include/GameClient/Video.h"
-#undef set
 
 // VideoVectorDestructor.cpp and this unit both compile a copy of this body with
 // the same reloc-masked COMDAT digest; a strong definition beside it is a

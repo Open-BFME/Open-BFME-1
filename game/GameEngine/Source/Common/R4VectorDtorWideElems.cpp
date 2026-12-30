@@ -70,7 +70,6 @@ template class _STL::vector<Gen00762250 >;
 // at 0x0013C3F0; unique ILT 0x0002306F independently anchors that identity.
 R4_WIDE_ELEM( ModelConditionInfo, 0x128 )
 R4_WIDE_ELEM( Gen00774D40, 0xBC )
-// Recovered Video lifecycle owns its distinct variants in GameClient/VideoVectorDestruction.cpp.
 
 // Callers name this body from outside this file differently. A member wrapper would
 // call the body and return, so the jump is written on the symbol itself.

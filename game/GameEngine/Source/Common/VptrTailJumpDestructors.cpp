@@ -1,4 +1,4 @@
-// 85 eleven-byte __thiscall members with one shape:
+// Eleven-byte __thiscall members with one shape:
 //
 //     mov dword ptr [ecx],<offset vftable> / jmp <rel32>
 //
@@ -342,7 +342,6 @@ BFME_VPTR_TAIL_JUMP_DTOR( Rva00751700TailDtor, Rva0004584ATailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva00759350TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0077F250TailDtor, Rva0002B8C8TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0078ABD0TailDtor, WindowManager )
-BFME_VPTR_TAIL_JUMP_DTOR( Rva0081C520TailDtor, SubsystemInterface )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva008B3980TailDtor, Rva008B2DF0TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva008D5FD0TailDtor, Rva008D5F70TailBase )
 BFME_VPTR_TAIL_JUMP_DTOR( Rva008D5FF0TailDtor, Rva008D5F70TailBase )

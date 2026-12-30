@@ -1,6 +1,5 @@
 // Errands (StopSpecialPower::doSpecialPower moved to its own TU): one charge swapped for another, a part asking its whole first
-// and then telling it, a maker set going, a count let go of, and a queue
-// drained one at a time.
+// and then telling it, a maker set going, and a count let go of.
 
 class BfmeItemGH
 {
@@ -89,52 +88,3 @@ void BfmeThingGL::bfmeReleaseGL(void)
 
 	m_bfmeHeld = 0;
 }
-
-class BfmeItemGM;
-
-class BfmeItemGM
-{
-public:
-	virtual void bfmeSpare000GM(void) = 0;
-	virtual void bfmeSpare001GM(void) = 0;
-	virtual void bfmeSpare002GM(void) = 0;
-	virtual void bfmeSpare003GM(void) = 0;
-	virtual void bfmeSpare004GM(void) = 0;
-	virtual void bfmeSpare005GM(void) = 0;
-	virtual void bfmeSpare006GM(void) = 0;
-	virtual void bfmeDoGM(void) = 0;
-};
-
-class BfmeThingGM
-{
-public:
-	virtual void bfmeSpare000GN(void) = 0;
-	virtual void bfmeSpare001GN(void) = 0;
-	virtual void bfmeSpare002GN(void) = 0;
-	virtual void bfmeSpare003GN(void) = 0;
-	virtual void bfmeSpare004GN(void) = 0;
-	virtual void bfmeSpare005GN(void) = 0;
-	virtual void bfmeSpare006GN(void) = 0;
-	virtual void bfmeSpare007GN(void) = 0;
-	virtual void bfmeSpare008GN(void) = 0;
-	virtual void bfmeSpare009GN(void) = 0;
-	virtual void bfmeSpare010GN(void) = 0;
-	virtual void bfmeSpare011GN(void) = 0;
-	virtual void bfmeSpare012GN(void) = 0;
-	virtual BfmeItemGM *bfmeTakeGM(void) = 0;
-
-	void bfmeDrainGM(void);
-};
-
-void BfmeThingGM::bfmeDrainGM(void)
-{
-	BfmeItemGM *item = bfmeTakeGM();
-
-	while (item != 0)
-	{
-		item->bfmeDoGM();
-
-		item = bfmeTakeGM();
-	}
-}
-

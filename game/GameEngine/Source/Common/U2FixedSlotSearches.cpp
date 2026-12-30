@@ -1,13 +1,4 @@
-// Five bodies that walk a small array held by their owner.  Four of them are
-// leaves that call nothing, and only the first carries a relocation, so the
-// shapes are what the bytes prove.
-//
-// 0x0081C5C0 -- the only one that is not a member: two file-scope pointers are
-// loaded from adjacent addresses, subtracted, and the difference divided by 28
-// through the signed magic 0x92492493 / sar 4 / sign fixup.  Signed division is
-// what says the expression is a POINTER DIFFERENCE (ptrdiff_t) and not a
-// container's size(), which would be unsigned; the divisor gives the element
-// width exactly, 0x1C.  The two globals are DIR32 the patcher fills.
+// Searches over small arrays held by their owners.
 //
 // 0x00806400 -- an eight-slot array of pointer pairs at +8..+0x48 walked with a
 // pointer, comparing the first word of each pair against the argument and
@@ -24,16 +15,6 @@
 // different owners, so they are written as two classes.
 //
 // Identity is not recovered; every name is derived from an address.
-
-#include "../../Include/GameClient/Video.h"
-extern "C" Video *__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[];
-#define g_bfmeVideoTableBegin (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[0])
-#define g_bfmeVideoTableEnd (__identifier("?Rva0130B19CVideoTable@@3V?$vector@UVideo@@V?$allocator@UVideo@@@_STL@@@_STL@@A")[1])
-
-int Rva0081C5C0Count()
-{
-	return g_bfmeVideoTableEnd - g_bfmeVideoTableBegin;
-}
 
 // 0x00806370 -- the second member of the same class, and what says the first
 // word of each pair is an OBJECT: it walks the identical +8..+0x48 range and
