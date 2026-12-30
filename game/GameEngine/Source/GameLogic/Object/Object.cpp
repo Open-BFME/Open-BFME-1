@@ -109,6 +109,7 @@ template Int BitFlags<116>::getSingleBitFromName(const char *);
 #include "Common/Radar.h"
 #include "Common/SpecialPower.h"
 #include "Common/Team.h"
+#include "../../../Include/Common/retail_team_name.h"
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
 #include "Common/Upgrade.h"
@@ -805,7 +806,7 @@ void Object::setTeam( Team *team )
 		team = ThePlayerList->getNeutralPlayer()->getDefaultTeam();
 
 	setTemporaryTeam(team);
-	m_originalTeamName = m_team ? m_team->getName() : AsciiString::TheEmptyString;
+	m_originalTeamName = m_team ? retailTeamName( m_team ) : AsciiString::TheEmptyString;
 }
 
 //=============================================================================

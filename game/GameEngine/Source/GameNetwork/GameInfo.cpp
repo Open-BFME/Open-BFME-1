@@ -82,11 +82,7 @@ GameInfo *TheGameInfo = NULL;
 // GameSlot ----------------------------------------
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/LANGameSlot_copy.cpp
-// ??0GameSlot@@ present-unmatched
-GameSlot::GameSlot()
-{
-	reset();
-}
+// GameSlot::GameSlot: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 
 void GameSlot::saveOffOriginalInfo( void )

@@ -71,6 +71,7 @@
 // reaches it transitively, and its own #define would otherwise land after
 // ours and silently restore ZH's ::operator delete routing.
 #include "Common/GameMemory.h"
+#include "../../Include/Common/bfme_unpooled_delete.h"
 #pragma push_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #undef MEMORY_POOL_GLUE_WITHOUT_GCMP
 extern "C" void free(void *);
@@ -147,6 +148,9 @@ template Int BitFlags<10>::getSingleBitFromName(const char *);
 #include "GameLogic/Weapon.h"
 
 #include "GameClient/Anim2D.h"
+// BFME does not pool Anim2D: it is allocated with the plain operator new and
+// deleted through its virtual destructor.
+#define BFME_NEW_ANIM2D ::new ( ::operator new( sizeof( Anim2D ) ) ) Anim2D
 #include "GameClient/Display.h"
 #include "GameClient/DisplayStringManager.h"
 #include "GameClient/Drawable.h"
@@ -243,7 +247,7 @@ void DrawableIconInfo::killIcon(DrawableIconType t)
 {
 	if (m_icon[t])
 	{
-		m_icon[t]->deleteInstance();
+		deleteUnpooled( (MemoryPoolObject *)(void *)m_icon[t] );	// BFME: Anim2D has no MemoryPoolObject base, its destructor is slot 0 as well
 		m_icon[t] = NULL;
 		m_keepTillFrame[t] = 0;
 	}
@@ -576,7 +580,7 @@ Drawable::~Drawable()
 	{
 		for (Module** m = m_modules[i]; m && *m; ++m)
 		{
-			(*m)->deleteInstance();
+			deleteUnpooled( *m );
 			*m = NULL;	// in case other modules call findModule from their dtor!
 		}
 		delete [] m_modules[i]; 
@@ -586,7 +590,7 @@ Drawable::~Drawable()
 	stopAmbientSound();
 	if (m_ambientSound)
 	{
-		m_ambientSound->deleteInstance();
+		deleteUnpooled( m_ambientSound );
 		m_ambientSound = NULL;
 	}
 
@@ -601,17 +605,17 @@ Drawable::~Drawable()
 
 	// delete any icons present
 	if (m_iconInfo)
-		m_iconInfo->deleteInstance();
+		deleteUnpooled( m_iconInfo );
 
 	if (m_selectionFlashEnvelope)
-		m_selectionFlashEnvelope->deleteInstance();
+		deleteUnpooled( m_selectionFlashEnvelope );
 
 	if (m_colorTintEnvelope)
-		m_colorTintEnvelope->deleteInstance();
+		deleteUnpooled( m_colorTintEnvelope );
 
 	if (m_locoInfo)
 	{
-		m_locoInfo->deleteInstance();
+		deleteUnpooled( m_locoInfo );
 		m_locoInfo = NULL;
 	}
 }
@@ -2225,19 +2229,12 @@ Bool Drawable::drawsAnyUIText( void )
 void Rva007EFFF0Emit(void)
 {
 	DrawableIconInfo *p = newInstance(DrawableIconInfo);
-	p->deleteInstance();
+	deleteUnpooled( p );
 }
 #pragma inline_depth()
 
 //------------------------------------------------------------------------------------------------
-// ?clearEmoticon@Drawable@@QAEXXZ present-unmatched
-void Drawable::clearEmoticon()
-{
-	if (!hasIconInfo())
-		return;
-
-	killIcon(ICON_EMOTICON);
-}
+// Drawable::clearEmoticon is defined in DrawableVisualState.cpp.
 
 //------------------------------------------------------------------------------------------------
 // Drawable::setEmoticon(const AsciiString &, Int)
@@ -2330,7 +2327,7 @@ void Drawable::drawBattlePlans( const IRegion2D *healthBarRegion )
 		{
 			if( !getIconInfo()->m_icon[ ICON_BATTLEPLAN_BOMBARD ] )
 			{
-				getIconInfo()->m_icon[ ICON_BATTLEPLAN_BOMBARD ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BATTLEPLAN_BOMBARD ], TheAnim2DCollection );
+				getIconInfo()->m_icon[ ICON_BATTLEPLAN_BOMBARD ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BATTLEPLAN_BOMBARD ], TheAnim2DCollection );
 			}
 			//Int barHeight = healthBarRegion.hi.y - healthBarRegion.lo.y;
 			Int frameWidth = getIconInfo()->m_icon[ ICON_BATTLEPLAN_BOMBARD ]->getCurrentFrameWidth();
@@ -2358,7 +2355,7 @@ void Drawable::drawBattlePlans( const IRegion2D *healthBarRegion )
 		{
 			if( !getIconInfo()->m_icon[ ICON_BATTLEPLAN_HOLDTHELINE ] )
 			{
-				getIconInfo()->m_icon[ ICON_BATTLEPLAN_HOLDTHELINE ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BATTLEPLAN_HOLDTHELINE ], TheAnim2DCollection );
+				getIconInfo()->m_icon[ ICON_BATTLEPLAN_HOLDTHELINE ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BATTLEPLAN_HOLDTHELINE ], TheAnim2DCollection );
 			}
 			// draw the icon
 			Int frameWidth = getIconInfo()->m_icon[ ICON_BATTLEPLAN_HOLDTHELINE ]->getCurrentFrameWidth();
@@ -2386,7 +2383,7 @@ void Drawable::drawBattlePlans( const IRegion2D *healthBarRegion )
 		{
 			if( !getIconInfo()->m_icon[ ICON_BATTLEPLAN_SEARCHANDDESTROY ] )
 			{
-				getIconInfo()->m_icon[ ICON_BATTLEPLAN_SEARCHANDDESTROY ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BATTLEPLAN_SEARCHANDDESTROY ], TheAnim2DCollection );
+				getIconInfo()->m_icon[ ICON_BATTLEPLAN_SEARCHANDDESTROY ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BATTLEPLAN_SEARCHANDDESTROY ], TheAnim2DCollection );
 			}
 			// draw the icon
 			Int frameWidth = getIconInfo()->m_icon[ ICON_BATTLEPLAN_SEARCHANDDESTROY ]->getCurrentFrameWidth();
@@ -2476,7 +2473,7 @@ void Drawable::drawHealing(const IRegion2D* healthBarRegion)
 		{
 
 			if( getIconInfo()->m_icon[ typeIndex ] == NULL )
-				getIconInfo()->m_icon[ typeIndex ] = newInstance(Anim2D)( s_animationTemplates[ typeIndex ], TheAnim2DCollection );
+				getIconInfo()->m_icon[ typeIndex ] = BFME_NEW_ANIM2D( s_animationTemplates[ typeIndex ], TheAnim2DCollection );
 
 			// draw the animation if present
 			if( getIconInfo()->m_icon[ typeIndex ] != NULL)
@@ -2545,7 +2542,7 @@ void Drawable::drawDemoralized(const IRegion2D* healthBarRegion)
 		{
 			// create icon if necessary
 			if( getIconInfo()->m_icon[ ICON_DEMORALIZED ] == NULL )
-				getIconInfo()->m_icon[ ICON_DEMORALIZED ] = newInstance(Anim2D)( s_animationTemplates[ ICON_DEMORALIZED ], TheAnim2DCollection );
+				getIconInfo()->m_icon[ ICON_DEMORALIZED ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_DEMORALIZED ], TheAnim2DCollection );
 			
 			if (getIconInfo()->m_icon[ ICON_DEMORALIZED ])
 			{
@@ -2595,7 +2592,7 @@ void Drawable::drawBombed(const IRegion2D* healthBarRegion)
 				obj->getControllingPlayer() == ThePlayerList->getLocalPlayer())
 	{
 		if( !getIconInfo()->m_icon[ ICON_CARBOMB ] )
-			getIconInfo()->m_icon[ ICON_CARBOMB ] = newInstance(Anim2D)( s_animationTemplates[ ICON_CARBOMB ], TheAnim2DCollection );
+			getIconInfo()->m_icon[ ICON_CARBOMB ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_CARBOMB ], TheAnim2DCollection );
 
 		if( getIconInfo()->m_icon[ ICON_CARBOMB ] )
 		{
@@ -2648,8 +2645,8 @@ void Drawable::drawBombed(const IRegion2D* healthBarRegion)
 				//Timed bomb
 				if( !getIconInfo()->m_icon[ ICON_BOMB_TIMED ] )
 				{
-					getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BOMB_REMOTE ], TheAnim2DCollection );
-					getIconInfo()->m_icon[ ICON_BOMB_TIMED ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BOMB_TIMED ], TheAnim2DCollection );
+					getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BOMB_REMOTE ], TheAnim2DCollection );
+					getIconInfo()->m_icon[ ICON_BOMB_TIMED ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BOMB_TIMED ], TheAnim2DCollection );
 
 					//Because this is a counter icon that ranges from 0-60 seconds, we need to calculate which frame to 
 					//start the animation from. Because timers are second based -- 1000 ms equal 1 frame. So we simply
@@ -2711,7 +2708,7 @@ void Drawable::drawBombed(const IRegion2D* healthBarRegion)
 				//Timed bomb
 				if( !getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] )
 				{
-					getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] = newInstance(Anim2D)( s_animationTemplates[ ICON_BOMB_REMOTE ], TheAnim2DCollection );
+					getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] = BFME_NEW_ANIM2D( s_animationTemplates[ ICON_BOMB_REMOTE ], TheAnim2DCollection );
 				}
 				if( getIconInfo()->m_icon[ ICON_BOMB_REMOTE ] )
 				{
@@ -2782,7 +2779,7 @@ void Drawable::drawDisabled(const IRegion2D* healthBarRegion)
 		// create icon if necessary
 		if( getIconInfo()->m_icon[ ICON_DISABLED ] == NULL )
 		{
-			getIconInfo()->m_icon[ ICON_DISABLED ] = newInstance(Anim2D)
+			getIconInfo()->m_icon[ ICON_DISABLED ] = BFME_NEW_ANIM2D
 			( s_animationTemplates[ ICON_DISABLED ], TheAnim2DCollection );
 		}
 
@@ -3760,7 +3757,7 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPe
 		else
 		{
 			DEBUG_CRASH( ("Ambient sound %s missing! Skipping...", m_ambientSound->m_event.getEventName().str() ) );
-			m_ambientSound->deleteInstance();
+			deleteUnpooled( m_ambientSound );
 			m_ambientSound = NULL;
 		}
 	}
@@ -4150,17 +4147,7 @@ DrawableIconType forceDrawableIconNameHelpers(DrawableIconType icon) { return dr
 
 //=================================================================================================
 //=================================================================================================
-// ??0TintEnvelope@@QAE@XZ present-unmatched
-TintEnvelope::TintEnvelope(void)
-{
-	m_attackRate.Set(0,0,0);
-	m_decayRate.Set(0,0,0);
-	m_peakColor.Set(0,0,0);
-	m_currentColor.Set(0,0,0);
-	m_envState = ENVELOPE_STATE_REST;
-	m_sustainCounter = 0;
-	m_affect = FALSE;
-}
+// TintEnvelope::TintEnvelope: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 //-------------------------------------------------------------------------------------------------
 const Real FADE_RATE_EPSILON = (0.001f);

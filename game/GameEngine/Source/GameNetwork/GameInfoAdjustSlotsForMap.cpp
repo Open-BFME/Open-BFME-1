@@ -66,7 +66,9 @@ extern GameTextInterface *TheGameText;
 // retail's mangled names.
 class GameSlot {
 public:
-  GameSlot();
+  // Retail inlines the constructor here. The int keeps this copy off the name of
+  // the shared out-of-line body, retail 0x0061F0C0.
+  explicit GameSlot(int);
   GameSlot(const GameSlot &);
   // Implicit destruction releases both native string members without re-seating
   // the vptr.
@@ -132,7 +134,7 @@ public:
 };
 typedef char GameSlotSizeCheck[sizeof(GameSlot) == 0x44 ? 1 : -1];
 
-inline GameSlot::GameSlot() { resetLocal(); }
+inline GameSlot::GameSlot(int) { resetLocal(); }
 // ?resetLocal@GameSlot@@UAEXXZ present-unmatched
 inline void GameSlot::resetLocal() {
   m_state = SLOT_CLOSED;
@@ -200,7 +202,7 @@ void GameInfo::adjustSlotsForMap() {
       GameSlot *slot = getSlotLocal(i);
       if (numPlayers > numPlayerSlots) {
         if (!(slot->isOccupiedLocal())) {
-          GameSlot newSlot;
+          GameSlot newSlot(0);
           GameSlotConnectInfo connectInfo;
           connectInfo.m_port = 0;
           newSlot.setStateLocal(SLOT_OPEN, UnicodeString::TheEmptyString, &connectInfo);
@@ -209,7 +211,7 @@ void GameInfo::adjustSlotsForMap() {
         }
       } else {
         if (!(slot->isOccupiedLocal())) {
-          GameSlot newSlot;
+          GameSlot newSlot(0);
           GameSlotConnectInfo connectInfo;
           connectInfo.m_port = 0;
           newSlot.setStateLocal(SLOT_CLOSED, UnicodeString::TheEmptyString, &connectInfo);

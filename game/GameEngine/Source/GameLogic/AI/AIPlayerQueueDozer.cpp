@@ -164,7 +164,8 @@ private:
 class Team
 {
 public:
-	const AsciiString &getName(void) const
+	// Reads the prototype string at +0x14; Team::getName (0x000EC5E0) reads +0x10.
+	__forceinline const AsciiString &getRva14Name(void) const
 	{
 		if (!m_proto)
 			return AsciiString::TheEmptyString;
@@ -324,7 +325,7 @@ void AIPlayer::queueDozer( void )
 				bfmeConcat(teamName, factory->getTemplate()->getName());
 				TheScriptEngine->AppendDebugMessage(teamName, false);
 				m_teamDelay = 0;
-				startTraining( order, team->m_priorityBuild, team->m_team->getName());
+				startTraining( order, team->m_priorityBuild, team->m_team->getRva14Name());
 				break;
 			}
 		}

@@ -184,7 +184,9 @@ extern "C" const char __identifier("??_7GameSlot@@6B@")[];
 class GameSlot
 {
 public:
-	GameSlot();
+	// Retail inlines the constructor here. The int keeps this copy off the name of
+	// the shared out-of-line body, retail 0x0061F0C0.
+	explicit GameSlot(int);
 	GameSlot(const GameSlot &other);
 	void reset();
 
@@ -270,7 +272,7 @@ private:
 	Bool m_disconnected;
 };
 
-GameSlot::GameSlot()
+inline GameSlot::GameSlot(int)
 	: m_vtable((void *)__identifier("??_7GameSlot@@6B@")),
 	  m_name(),
 	  m_slotNameKeyText()
@@ -337,7 +339,7 @@ void GameInfo::closeOpenSlots()
 	{
 		if (!(getSlot(i)->isOccupiedLocal()))
 		{
-			GameSlot newSlot;
+			GameSlot newSlot(0);
 			GameSlotConnectInfo connectInfo;
 			connectInfo.m_port = 0;
 			newSlot.setStateLocal(SLOT_CLOSED, UnicodeString::TheEmptyString,

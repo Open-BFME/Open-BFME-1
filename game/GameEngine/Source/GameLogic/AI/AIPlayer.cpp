@@ -63,6 +63,7 @@
 #include "Common/Player.h"
 #include "Common/SpecialPower.h"
 #include "Common/Team.h" 
+#include "../../../Include/Common/retail_team_name.h"
 #include "Common/ThingFactory.h"
 #include "Common/PlayerList.h"
 #include "Common/BuildAssistant.h"
@@ -1109,7 +1110,7 @@ Bool AIPlayer::selectTeamToReinforce( Int minPriority )
 				ai->aiIdle(CMD_FROM_AI);
 			}
 		} else {
-			startTraining( order, teamQ->m_priorityBuild, teamQ->m_team->getName());
+			startTraining( order, teamQ->m_priorityBuild, retailTeamRva14Name( teamQ->m_team ));
 		}
 		m_teamDelay = 0;
 		return true;
@@ -2064,7 +2065,7 @@ void AIPlayer::queueDozer( void )
 				teamName.concat(factory->getTemplate()->getName());
 				TheScriptEngine->AppendDebugMessage(teamName, false);
 				m_teamDelay = 0;
-				startTraining( order, team->m_priorityBuild, team->m_team->getName());
+				startTraining( order, team->m_priorityBuild, retailTeamRva14Name( team->m_team ));
 				break;
 			}
 		}

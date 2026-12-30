@@ -111,7 +111,8 @@ public:
 	Player *getControllingPlayer() const;
 	void getTeamAsAIGroup(AIGroup *group);
 
-	const AsciiString &getName() const
+	// Reads the prototype string at +0x14; Team::getName (0x000EC5E0) reads +0x10.
+	__forceinline const AsciiString &getRva14Name() const
 	{
 		if (!m_proto)
 			return Rva01336E50EmptyString;
@@ -447,7 +448,7 @@ void ScriptEngine::evaluateAndProgressAllSequentialScripts(void)
 				static_cast<StringBase<char> *>(&msg)->concat("' on ", 5);
 				AsciiString name;
 				if (team)
-					name = team->getName();
+					name = team->getRva14Name();
 				if (obj)
 					name = obj->getName();
 				msg.concat(name);

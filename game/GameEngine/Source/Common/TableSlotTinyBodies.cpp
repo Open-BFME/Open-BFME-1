@@ -528,3 +528,23 @@ extern "C" void __cdecl __identifier( "??0RunwayInfo@FlightDeckBehavior@@QAE@ABU
 {
 	__identifier( "??0BfmeAttrERT@@QAE@ABV0@@Z" )();
 }
+
+// Package 158: these names had a different body than the address retail calls.
+extern "C" void __cdecl __identifier( "??0Rva00412140@@QAE@XZ" )();
+// ??0TintEnvelope@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0TintEnvelope@@QAE@XZ" )()
+{
+	__identifier( "??0Rva00412140@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?getAbleToUseWeaponAgainstTarget@WeaponSet@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@1PBUCoord3D@@W4CommandSourceType@@@Z" )();
+// ?getAbleToAttackSpecificObject@WeaponSet@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@1W4CommandSourceType@@W4WeaponSlotType@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getAbleToAttackSpecificObject@WeaponSet@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@1W4CommandSourceType@@W4WeaponSlotType@@@Z" )()
+{
+	__identifier( "?getAbleToUseWeaponAgainstTarget@WeaponSet@@QBE?AW4CanAttackResult@@W4AbleToAttackType@@PBVObject@@1PBUCoord3D@@W4CommandSourceType@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "??0BfmeOwnVSW@@QAE@XZ" )();
+// ??0GameSlot@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0GameSlot@@QAE@XZ" )()
+{
+	__identifier( "??0BfmeOwnVSW@@QAE@XZ" )();
+}

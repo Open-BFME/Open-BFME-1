@@ -105,6 +105,7 @@ private: \
 	} \
 public:
 #include "Common/Team.h"
+#include "../../../Include/Common/retail_team_name.h"
 #pragma pop_macro("MEMORY_POOL_GLUE_WITHOUT_GCMP")
 #include "Common/ThingFactory.h"
 #include "Common/PerfTimer.h"
@@ -855,7 +856,7 @@ fprintf( fp, "Prototype '%s' for player index '%d'\n", prototype->getName().str(
 	for( DLINK_ITERATOR<Team> teamIt = prototype->iterate_TeamInstanceList(); !teamIt.done(); teamIt.advance() ) 
 	{
 		team = teamIt.cur();
-fprintf( fp, "  Team Instance '%s', id is '%d'\n", team->getName().str(), team->getID() );
+fprintf( fp, "  Team Instance '%s', id is '%d'\n", retailTeamName( team ).str(), team->getID() );
 		for( DLINK_ITERATOR<Object> objIt = team->iterate_TeamMemberList(); !objIt.done(); objIt.advance() )
 		{
 			obj = objIt.cur();
@@ -920,7 +921,7 @@ fprintf( fp, "Prototype '%s' for player index '%d'\n", prototype->getName().str(
 	for( DLINK_ITERATOR<Team> teamIt = prototype->iterate_TeamInstanceList(); !teamIt.done(); teamIt.advance() ) 
 	{
 		team = teamIt.cur();
-fprintf( fp, "  Team Instance '%s', id is '%d'\n", team->getName().str(), team->getID() );
+fprintf( fp, "  Team Instance '%s', id is '%d'\n", retailTeamName( team ).str(), team->getID() );
 		team->reverse_TeamMemberList();
 		for( DLINK_ITERATOR<Object> objIt = team->iterate_TeamMemberList(); !objIt.done(); objIt.advance() )
 		{
@@ -2287,7 +2288,7 @@ void Team::updateGenericScripts(void)
 					AsciiString msg = "Generic script '";
 					msg.concat(script->getName());
 					msg.concat("' run on team ");
-					msg.concat(getName());
+					msg.concat(retailTeamName( this ));
 					TheScriptEngine->AppendDebugMessage(msg, false);
 				}
 			} else { 
