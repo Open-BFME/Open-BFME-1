@@ -13179,7 +13179,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Axis_To_Quat@@YA?AVQuaternion@@ABVVector3@@M@Z,,0x008DC3C0,245,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
 ?BElementPresent@?$CIndexQueue@G$0PPPP@@@QAE_NG@Z,,0x00A093DE,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BElementPresent@?$CIndexQueue@I$0?0@@QAE_NI@Z,,0x00A09473,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BEndOfList@?$CFaceListIter@G$00$0PPPP@@@QAE_NXZ,,0x00A080B7,12,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BEqualVertices@@YGHVCD3DXCrackDecl1@@KQAMQAPBU_D3DVERTEXELEMENT9@@KK@Z,,0x00A0696F,312,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BEqualWedges@@YG_NAAUSLoadVertex@@0@Z,,0x00A99FE5,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?BFMEComputeCRC@@YAIPBEII@Z,,0x00065250,42,game/GameEngine/Source/Common/native_packet_crc.cpp,matched,
@@ -16474,8 +16473,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ,,0x00A092CA,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z,,0x00A11503,248,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z,,0x00A115FB,216,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?IGetPointIndex@?$CFaceListIter@G$00$0PPPP@@@QBEGXZ,,0x00A080C3,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ,,0x00A08103,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IGetPointIndex@COrbitVertexIter@@QBEKXZ,,0x00A5D48A,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?IMECandidateMainDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4AB0,224,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateMainDraw_Thunk.cpp,matched,
 ?IMECandidateTextAreaDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4BD0,838,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateTextAreaDraw.cpp,matched,Identity: FunctionLexicon literal 0x01087930 with ILT 0x00428C9A; ZH body plus BFME frame and inset black fill and setTextColor; ABI slice on BFME SubsystemInterface and W3D DisplayString slots;model=opus-5.5
@@ -173656,3 +173653,6 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?SetHeapIndex@?$CEdgeInfo@G@@QAEXI@Z,,0x00A0938C,10,game/Libraries/Source/D3DX9/CEdgeInfoLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0?$CEdgeInfo@I@@QAE@IIMAAUD3DXVECTOR3@@@Z,,0x00A09349,25,game/Libraries/Source/D3DX9/CEdgeInfoLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0?$CEdgeInfo@G@@QAE@GGMAAUD3DXVECTOR3@@@Z,,0x00A0936F,29,game/Libraries/Source/D3DX9/CEdgeInfoLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?BEndOfList@?$CFaceListIter@G$00$0PPPP@@@QAE_NXZ,,0x00A080B7,12,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IGetPointIndex@?$CFaceListIter@G$00$0PPPP@@@QBEGXZ,,0x00A080C3,20,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ,,0x00A08103,20,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
