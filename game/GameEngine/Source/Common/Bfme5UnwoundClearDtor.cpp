@@ -16,35 +16,7 @@
 
 #include "PreRTS.h"
 
-#include "../../Include/Common/bfme_table_slot.h"
-extern "C" void dup_39c7f0() throw(...);
-extern "C" void __identifier("?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?clearEntries@BfmeOwnedReferenceList@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?Rva0039C190Noop@@YAXXZ")() throw(...);
-extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
-extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
-
-// Local declaration matching retail SubsystemInterface (dtor 0x009A1A40, 8 bytes)
-// and retail Gen_0039C6D0 table 0x010EBDD4 (9 slots).
-class SubsystemInterface
-{
-public:
-	virtual ~SubsystemInterface(void);
-	BFME_TABLE_BASE
-	virtual void subSlot01() = 0;
-	BFME_TABLE_SLOT( subSlot02, SubsystemInterface, "?loadIniFilesFromLegend@SubsystemInterface@@UAE_NXZ" )
-	BFME_TABLE_SLOT( subSlot03, SubsystemInterface, "?postProcessLoad@SubsystemInterface@@UAEXXZ" )
-	virtual void subSlot04() = 0;
-	virtual void subSlot05() = 0;
-	BFME_TABLE_SLOT( subSlot06, SubsystemInterface, "?rva00067940@SubsystemInterface@@UAE_NH@Z" )
-	BFME_TABLE_SLOT( subSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
-	BFME_TABLE_SLOT( subSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
-
-private:
-	void *m_name;
-};
+#include "subsystem_interface.h"
 #include <stl/_alloc.h>
 
 extern "C" __declspec(dllimport) void * __cdecl memmove(void *destination, const void *source, unsigned int bytes);
@@ -100,9 +72,6 @@ class Gen_0039C6D0 : public SubsystemInterface
 {
 public:
 	virtual ~Gen_0039C6D0(void);
-	BFME_TABLE_SLOT( subSlot01, SubsystemInterface, "dup_39c7f0" )
-	BFME_TABLE_SLOT( subSlot04, SubsystemInterface, "?clearEntries@BfmeOwnedReferenceList@@QAEXXZ" )
-	BFME_TABLE_SLOT( subSlot05, SubsystemInterface, "?Rva0039C190Noop@@YAXXZ" )
 
 private:
 	BfmeVecAA m_bfmeVector;					// +0x08
