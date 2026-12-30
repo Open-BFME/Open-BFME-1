@@ -173,4 +173,25 @@ unsigned __stdcall jpeg_read_raw_data(jpeg_decompress_struct* cinfo, unsigned ch
     return lines;
 }
 
+int __stdcall jpeg_finish_output(jpeg_decompress_struct* cinfo)
+{
+    DecompressState* state = reinterpret_cast<DecompressState*>(cinfo);
+    jpeg_common_struct* common = reinterpret_cast<jpeg_common_struct*>(cinfo);
+    if ((state->global_state == DSTATE_SCANNING || state->global_state == DSTATE_RAW_OK)
+        && state->buffered_image) {
+        state->master->finish_output_pass(cinfo);
+        state->global_state = DSTATE_BUFPOST;
+    } else if (state->global_state != DSTATE_BUFPOST) {
+        state->err->msg_code = JERR_BAD_STATE;
+        state->err->msg_parm[0] = state->global_state;
+        state->err->error_exit(common);
+    }
+    while (state->input_scan_number <= state->output_scan_number && !state->inputctl->eoi_reached) {
+        if (state->inputctl->consume_input(cinfo) == JPEG_SUSPENDED)
+            return 0;
+    }
+    state->global_state = DSTATE_BUFIMAGE;
+    return 1;
+}
+
 } // namespace D3DX
