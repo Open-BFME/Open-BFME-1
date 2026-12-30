@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="366" viewBox="0 0 880 366" role="img" aria-labelledby="title desc">
-  <title id="title">BFME 1: 99.66% rebuilt from source, 86.24% game code in C++, 49.38% linking</title>
-  <desc id="desc">9,669,585 of 9,702,173 code bytes rebuild to the original's exact bytes; 7,346,400 of the game's own 8,518,397 bytes are C++.</desc>
+  <title id="title">BFME 1: 99.66% rebuilt from source, 86.33% game code in C++, 49.38% linking</title>
+  <desc id="desc">9,669,599 of 9,702,173 code bytes rebuild to the original's exact bytes; 7,364,747 of the game's own 8,530,785 bytes are C++.</desc>
   <style>
     .card { fill: #0d1117; stroke: #30363d; } .track { fill: #21262d; }
     .strong { fill: #f0f6fc; } .muted { fill: #8b949e; } .up { fill: #3fb950; } .down { fill: #f85149; }
@@ -16,21 +16,21 @@
     <text x="852" y="64" class="strong" font-size="20" font-weight="700" text-anchor="end">99.66%</text>
     <rect class="track" x="28" y="74" width="824" height="14" rx="7"/>
     <rect x="28" y="74" width="821.23" height="14" rx="7" fill="#2ea043"/>
-    <text x="28" y="108" class="muted" font-size="12.5">9,669,585 / 9,702,173 bytes rebuilt without copying the original game exe (v1.03)</text>
-    <text x="28" y="138" class="strong" font-size="15" font-weight="600">Game code in C++<tspan class="up" dx="10" font-size="13" font-weight="600">▲ 0.21</tspan></text>
-    <text x="852" y="138" class="strong" font-size="20" font-weight="700" text-anchor="end">86.24%</text>
+    <text x="28" y="108" class="muted" font-size="12.5">9,669,599 / 9,702,173 bytes rebuilt without copying the original game exe (v1.03)</text>
+    <text x="28" y="138" class="strong" font-size="15" font-weight="600">Game code in C++<tspan class="up" dx="10" font-size="13" font-weight="600">▲ 0.09</tspan></text>
+    <text x="852" y="138" class="strong" font-size="20" font-weight="700" text-anchor="end">86.33%</text>
     <rect class="track" x="28" y="148" width="824" height="14" rx="7"/>
-    <rect x="28" y="148" width="710.63" height="14" rx="7" fill="#388bfd"/>
-    <text x="28" y="182" class="muted" font-size="12.5">7,346,400 / 8,518,397 bytes of the game's own code, now C++ (libraries not counted)</text>
-    <text x="28" y="212" class="strong" font-size="15" font-weight="600">Linking<tspan class="down" dx="10" font-size="13" font-weight="600">▼ 4.28</tspan></text>
+    <rect x="28" y="148" width="711.37" height="14" rx="7" fill="#388bfd"/>
+    <text x="28" y="182" class="muted" font-size="12.5">7,364,747 / 8,530,785 bytes of the game's own code, now C++ (libraries not counted)</text>
+    <text x="28" y="212" class="strong" font-size="15" font-weight="600">Linking</text>
     <text x="852" y="212" class="strong" font-size="20" font-weight="700" text-anchor="end">49.38%</text>
     <rect class="track" x="28" y="222" width="824" height="14" rx="7"/>
     <rect x="28" y="222" width="406.90" height="14" rx="7" fill="#d29922"/>
     <text x="28" y="256" class="muted" font-size="12.5">4,206,094 / 8,517,688 bytes of the game's own code linked (measured 2026-12-29)</text>
-    <text x="28" y="286" class="strong" font-size="15" font-weight="600">Readable names<tspan class="up" dx="10" font-size="13" font-weight="600">▲ 0.03</tspan></text>
-    <text x="852" y="286" class="strong" font-size="20" font-weight="700" text-anchor="end">70.96%</text>
+    <text x="28" y="286" class="strong" font-size="15" font-weight="600">Readable names<tspan class="up" dx="10" font-size="13" font-weight="600">▲ 0.05</tspan></text>
+    <text x="852" y="286" class="strong" font-size="20" font-weight="700" text-anchor="end">71.01%</text>
     <rect class="track" x="28" y="296" width="824" height="14" rx="7"/>
-    <rect x="28" y="296" width="584.69" height="14" rx="7" fill="#a371f7"/>
-    <text x="28" y="330" class="muted" font-size="12.5">380,181 / 535,787 declared names (files, types, functions, members, globals, parameters, locals) that are not placeholders</text>
+    <rect x="28" y="296" width="585.12" height="14" rx="7" fill="#a371f7"/>
+    <text x="28" y="330" class="muted" font-size="12.5">380,291 / 535,552 declared names (files, types, functions, members, globals, parameters, locals) that are not placeholders</text>
   </g>
 </svg>
