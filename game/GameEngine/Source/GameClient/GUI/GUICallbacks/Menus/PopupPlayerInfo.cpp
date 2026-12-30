@@ -675,26 +675,7 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 	}
 }
 
-Int GetFavoriteSide( const PSPlayerStats& stats )
-{
-	PerGeneralMap::const_iterator it;
-	Int numGames = 0;
-	Int favorite = 0;
-	for(it =stats.games.begin(); it != stats.games.end(); ++it)
-	{
-		if(it->second >= numGames)
-		{
-			numGames = it->second;
-			favorite = it->first;
-		}
-	}
-	if(numGames == 0)
-		return -1;
-	else if( stats.gamesAsRandom >= numGames )
-		return 0;
-
-	return favorite;
-}
+// GetFavoriteSide: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 static Int CalculateRankFromPopupPlayerInfo( const PSPlayerStats& stats )
 {

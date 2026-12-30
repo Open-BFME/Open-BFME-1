@@ -478,3 +478,53 @@ extern "C" void __cdecl __identifier( "?bfmeDeleteVMP@@YAXPAXI@Z" )()
 {
 	__identifier( "??3Gen007F0170@@SAXPAX@Z" )();
 }
+
+// Package 157: these names had a different body than the address retail calls.
+extern "C" void __cdecl __identifier( "?loadSetting@Rva007A2830WaterRenderObjClass@@IAEXPAUSetting@1@W4Rva007A2830TimeOfDay@@@Z" )();
+// ?loadSetting@WaterRenderObjClass@@IAEXPAUSetting@1@W4TimeOfDay@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?loadSetting@WaterRenderObjClass@@IAEXPAUSetting@1@W4TimeOfDay@@@Z" )()
+{
+	__identifier( "?loadSetting@Rva007A2830WaterRenderObjClass@@IAEXPAUSetting@1@W4Rva007A2830TimeOfDay@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ" )();
+// ?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ" )()
+{
+	__identifier( "?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?bfmeGo1110A@@YAHPAUBfmeW1110@@@Z" )();
+// ?GetFavoriteSide@@YAHABVPSPlayerStats@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?GetFavoriteSide@@YAHABVPSPlayerStats@@@Z" )()
+{
+	__identifier( "?bfmeGo1110A@@YAHPAUBfmeW1110@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?getPreferredColor@CustomMatchPreferences@@QAEHXZ" )();
+// ?getPreferredColor@LANPreferences@@QAEHXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getPreferredColor@LANPreferences@@QAEHXZ" )()
+{
+	__identifier( "?getPreferredColor@CustomMatchPreferences@@QAEHXZ" )();
+}
+extern "C" void __cdecl __identifier( "?getPreferredFaction@CustomMatchPreferences@@QAEHXZ" )();
+// ?getPreferredFaction@LANPreferences@@QAEHXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getPreferredFaction@LANPreferences@@QAEHXZ" )()
+{
+	__identifier( "?getPreferredFaction@CustomMatchPreferences@@QAEHXZ" )();
+}
+extern "C" void __cdecl __identifier( "?getLastLadderAddr@CustomMatchPreferences@@QAE?AVAsciiString@@XZ" )();
+// ?getLastLadderAddr@QuickMatchPreferences@@QAE?AVAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getLastLadderAddr@QuickMatchPreferences@@QAE?AVAsciiString@@XZ" )()
+{
+	__identifier( "?getLastLadderAddr@CustomMatchPreferences@@QAE?AVAsciiString@@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?getEmails@Rva00080B60GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ" )();
+// ?getEmails@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?getEmails@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ" )()
+{
+	__identifier( "?getEmails@Rva00080B60GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??0BfmeAttrERT@@QAE@ABV0@@Z" )();
+// ??0RunwayInfo@FlightDeckBehavior@@QAE@ABU01@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0RunwayInfo@FlightDeckBehavior@@QAE@ABU01@@Z" )()
+{
+	__identifier( "??0BfmeAttrERT@@QAE@ABV0@@Z" )();
+}

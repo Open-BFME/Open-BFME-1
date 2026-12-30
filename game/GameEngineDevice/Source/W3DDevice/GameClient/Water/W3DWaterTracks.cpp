@@ -791,51 +791,7 @@ WaterTracksRenderSystem::~WaterTracksRenderSystem( void )
 //=============================================================================
 /** (Re)allocates all W3D assets after a reset.. */
 //=============================================================================
-// ?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ present-unmatched
-void WaterTracksRenderSystem::ReAcquireResources(void)
-{
-	Int i,j,k;
-//	const Int numModules=16;	///@todo: Get a value out of gdf
-
-	// just for paranoia's sake.
-	REF_PTR_RELEASE(m_indexBuffer);
-	REF_PTR_RELEASE(m_vertexBuffer);
-
-	//Will need m_y-1 strips, each of length m_x*2.
-	//Will also need 2 extra indices to connect each strip to next one (except last strip)
-	//Total index buffer size = (m_y-1)*(m_x*2+2) - 2 (drop the extra 2 indices from last strip)
-
-	Int idxCount=(m_stripSizeY-1)*(m_stripSizeX*2+2) - 2;
-
-	m_indexBuffer=NEW_REF(DX8IndexBufferClass,((unsigned)idxCount, DX8IndexBufferClass::USAGE_DEFAULT));
-
-	// Fill up the IB
-	{
-		DX8IndexBufferClass::WriteLockClass lockIdxBuffer(m_indexBuffer);
-		UnsignedShort *ib=lockIdxBuffer.Get_Index_Array();
-
-		for (i=0,j=0,k=0; i<idxCount; j++)
-		{
-			for (;k<(m_stripSizeX*(j+1)); k++,i+=2)
-			{
-				ib[i]=(UnsignedShort) k+m_stripSizeX;
-				ib[i+1]=(UnsignedShort) k;
-			}
-			//Generate 4 degenerate triangle to connect current strip to next strip/row of map
-			//To do this, we just repeat the last index of first strip and first index of new strip.
-			//Any triangles with repeated vertices will be skipped during rendering.
-			if (i<idxCount) //check if there is at least 1 more strip to go
-			{
-				ib[i]=k-1;
-				ib[i+1]=k+m_stripSizeX;
-				i+=2;
-			}
-		}
-	}
-
-	m_vertexBuffer=NEW_REF(DX8VertexBufferClass,(DX8_FVF_XYZDUV1,m_stripSizeX*m_stripSizeY*WATER_VB_PAGES,DX8VertexBufferClass::USAGE_DYNAMIC));
-	m_batchStart=0;
-}
+// WaterTracksRenderSystem::ReAcquireResources: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 //=============================================================================
 // WaterTracksRenderSystem::ReleaseResources

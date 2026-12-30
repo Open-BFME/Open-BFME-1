@@ -102,48 +102,9 @@ static Bool justEntered = FALSE;
 // ??0LANPreferences@@ is implemented by the exact retail thunk in
 // LANPreferencesCtorThunk.cpp.
 
-// ?getPreferredColor@LANPreferences@@ present-unmatched
-Int LANPreferences::getPreferredColor(void)
-{
-	Int ret;
-	LANPreferences::const_iterator it = find("Color");
-	if (it == end())
-	{
-		return -1;
-	}
+// LANPreferences::getPreferredColor: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
-	ret = atoi(it->second.str());
-	if (ret < -1 || ret >= TheMultiplayerSettings->getNumColors())
-		ret = -1;
-
-	return ret;
-}
-
-// ?getPreferredFaction@LANPreferences@@ present-unmatched
-Int LANPreferences::getPreferredFaction(void)
-{
-	Int ret;
-	LANPreferences::const_iterator it = find("PlayerTemplate");
-	if (it == end())
-	{
-		return PLAYERTEMPLATE_RANDOM;
-	}
-
-	ret = atoi(it->second.str());
-	if (ret == PLAYERTEMPLATE_OBSERVER || ret < PLAYERTEMPLATE_MIN || ret >= ThePlayerTemplateStore->getPlayerTemplateCount())
-		ret = PLAYERTEMPLATE_RANDOM;
-
-	if (ret >= 0)
-	{
-		const PlayerTemplate *fac = ThePlayerTemplateStore->getNthPlayerTemplate(ret);
-		if (!fac)
-			ret = PLAYERTEMPLATE_RANDOM;
-		else if (fac->getStartingBuilding().isEmpty())
-			ret = PLAYERTEMPLATE_RANDOM;
-	}
-
-	return ret;
-}
+// LANPreferences::getPreferredFaction: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 // ?usesSystemMapDir@LANPreferences@@ present-unmatched
 Bool LANPreferences::usesSystemMapDir(void)

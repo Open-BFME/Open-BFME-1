@@ -64,7 +64,7 @@
 // separately owned BFME body instead of emitting a second implicit destructor.
 // FlightDeckInfo is private; name it for the vector declaration below.
 #define m_spaces m_spaces; public: typedef FlightDeckInfo FlightDeckInfoAccess; private:
-#define m_inUseByForLanding m_inUseByForLanding; ~RunwayInfo(void); ObjectID m_bfmeRunwayTail
+#define m_inUseByForLanding m_inUseByForLanding; ~RunwayInfo(void); RunwayInfo(void) {} RunwayInfo(const RunwayInfo &); ObjectID m_bfmeRunwayTail
 #include "GameLogic/Module/FlightDeckBehavior.h"
 #undef m_inUseByForLanding
 #undef m_spaces

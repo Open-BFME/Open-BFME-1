@@ -973,63 +973,7 @@ void WaterRenderObjClass::setTimeOfDay(TimeOfDay tod)
 /**Copies GDF settings dealing with a particular time of day into our own
 	* structures.  Also allocates any required W3D assets (textures). */
 //-------------------------------------------------------------------------------------------------
-// ?loadSetting@WaterRenderObjClass@@IAEXPAUSetting@1@W4TimeOfDay@@@Z present-unmatched
-void WaterRenderObjClass::loadSetting( Setting *setting, TimeOfDay timeOfDay )
-{
-	SurfaceClass::SurfaceDescription surfaceDesc;
-
-	// sanity
-	DEBUG_ASSERTCRASH( setting, ("WaterRenderObjClass::loadSetting, NULL setting\n") );
-	
-	// textures
-	setting->skyTexture = WW3DAssetManager::Get_Instance()->Get_Texture( WaterSettings[ timeOfDay ].m_skyTextureFile.str() );
-	setting->waterTexture = WW3DAssetManager::Get_Instance()->Get_Texture( WaterSettings[ timeOfDay ].m_waterTextureFile.str() );
-
-	// texelss per unit
-	setting->skyTexelsPerUnit = WaterSettings[ timeOfDay ].m_skyTexelsPerUnit;
-	setting->waterTexture->Get_Level_Description( surfaceDesc, 0 );
-	setting->skyTexelsPerUnit /= (Real)surfaceDesc.Width;
-
-	// water repeat
-	setting->waterRepeatCount = WaterSettings[ timeOfDay ].m_waterRepeatCount;
-
-	// U and V scroll per ms
-	setting->uScrollPerMs = WaterSettings[ timeOfDay ].m_uScrollPerMs;
-	setting->vScrollPerMs = WaterSettings[ timeOfDay ].m_vScrollPerMs;
-
-	//
-	// vertex colors
-	//
-	// bottom left
-	setting->vertex00Diffuse = (WaterSettings[ timeOfDay ].m_vertex00Diffuse.red << 16) |
-														 (WaterSettings[ timeOfDay ].m_vertex00Diffuse.green << 8) |
-														  WaterSettings[ timeOfDay ].m_vertex00Diffuse.blue;
-	// top left
-	setting->vertex01Diffuse = (WaterSettings[ timeOfDay ].m_vertex01Diffuse.red << 16) |
-														 (WaterSettings[ timeOfDay ].m_vertex01Diffuse.green << 8) |
-														  WaterSettings[ timeOfDay ].m_vertex01Diffuse.blue;
-	// bottom right
-	setting->vertex10Diffuse = (WaterSettings[ timeOfDay ].m_vertex10Diffuse.red << 16) |
-														 (WaterSettings[ timeOfDay ].m_vertex10Diffuse.green << 8) |
-														  WaterSettings[ timeOfDay ].m_vertex10Diffuse.blue;
-	// top right
-	setting->vertex11Diffuse = (WaterSettings[ timeOfDay ].m_vertex11Diffuse.red << 16) |
-														 (WaterSettings[ timeOfDay ].m_vertex11Diffuse.green << 8) |
-														  WaterSettings[ timeOfDay ].m_vertex11Diffuse.blue;
-
-	// diffuse water color
-	setting->waterDiffuse = (WaterSettings[ timeOfDay ].m_waterDiffuseColor.alpha << 24) |
-												  (WaterSettings[ timeOfDay ].m_waterDiffuseColor.red		<< 16) |
-													(WaterSettings[ timeOfDay ].m_waterDiffuseColor.green << 8) |
-												   WaterSettings[ timeOfDay ].m_waterDiffuseColor.blue;
-
-	// transparent water color
-	setting->transparentWaterDiffuse = (WaterSettings[ timeOfDay ].m_transparentWaterDiffuse.alpha << 24) |
-																		 (WaterSettings[ timeOfDay ].m_transparentWaterDiffuse.red	 << 16) |
-																		 (WaterSettings[ timeOfDay ].m_transparentWaterDiffuse.green << 8) |
-																		  WaterSettings[ timeOfDay ].m_transparentWaterDiffuse.blue;
-
-}
+// WaterRenderObjClass::loadSetting: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 //-------------------------------------------------------------------------------------------------
 /** Our water may use effects that require run-time rendered textures.  These

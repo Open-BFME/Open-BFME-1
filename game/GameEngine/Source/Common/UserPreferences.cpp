@@ -279,16 +279,7 @@ void QuickMatchPreferences::setLastLadder(const AsciiString& addr, UnsignedShort
 	(*this)["LastLadderPort"] = strVal;
 }
 
-// ?getLastLadderAddr@QuickMatchPreferences@@QAE?AVAsciiString@@XZ present-unmatched
-AsciiString QuickMatchPreferences::getLastLadderAddr( void )
-{
-	QuickMatchPreferences::const_iterator it = find("LastLadderAddr");
-	if (it == end())
-	{
-		return AsciiString::TheEmptyString;
-	}
-	return it->second;
-}
+// QuickMatchPreferences::getLastLadderAddr: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 // ?getLastLadderPort@QuickMatchPreferences@@QAEGXZ
 UnsignedShort QuickMatchPreferences::getLastLadderPort( void )

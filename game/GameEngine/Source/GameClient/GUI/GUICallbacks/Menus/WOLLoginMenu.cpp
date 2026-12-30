@@ -281,18 +281,7 @@ void GameSpyLoginPreferences::forgetLogin( AsciiString email )
 #pragma inline_depth()
 
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/GameSpyLoginPreferencesGetEmailsThunk.cpp
-// ?getEmails@GameSpyLoginPreferences@@QAE?AV?$list@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@XZ present-unmatched
-AsciiStringList GameSpyLoginPreferences::getEmails( void )
-{
-	AsciiStringList theList;
-	NickMap::iterator it = m_emailNickMap.begin();
-	while (it != m_emailNickMap.end())
-	{
-		theList.push_back(it->first);
-		++it;
-	}
-	return theList;
-}
+// GameSpyLoginPreferences::getEmails: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 static const char *PREF_FILENAME = "GameSpyLogin.ini";
 static GameSpyLoginPreferences *loginPref = NULL;
