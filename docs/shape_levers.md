@@ -1,5 +1,22 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Keep the current element across token reads with out-of-line constructors (2026-12-30)
+
+In `game/GameEngine/Source/Common/System/GeometryParseOther.cpp` at 0x00880780,
+the sphere constructor creates one shape and the parsing loop never resizes
+its vector. VC7.1 with `/O2 /Ob2 /EHs-c-` kept the INI pointer in EBP and
+spilled a reference to that shape when both constructors were declared
+out of line. The loop with a plain pointer local at its tail gave 487 bytes.
+
+Bind the shape reference once inside the first-token guard. At the loop tail,
+read the INI parameter once with `INI *const next = static_cast<INI *volatile &>(ini);`
+and use that local for both the separator and token calls. In this unit VC7.1
+then kept the shape pointer in EBP and reloaded the INI pointer into ECX.
+The 0x5c frame, 468 bytes and 26 relocations matched while the constructors
+remained external. Reloading the receiver alone and still reading the
+separator through the original parameter produced two loads and 472 bytes.
+This depends on the element remaining valid across calls.
+
 ## Route small typed writes through the one block writer: `writeBlock(cursor, &value, sizeof(value), limit)` (2026-12-23)
 
 `GameInfoToByteBuffer` (0x0068E090, 1037 B) inlines 18 bounded writes. With a separate body per width

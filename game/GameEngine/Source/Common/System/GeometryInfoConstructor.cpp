@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // Open-BFME: GeometryInfo five-argument constructor, retail 0x00100580.
 //
@@ -40,15 +40,18 @@ struct GeometryRecord
 	int m_second;
 	int m_third;
 	AsciiString m_name;
-	~GeometryRecord();
 };
+
+// GeometryRecordVector.cpp owns the range erase used below.
+extern template GeometryRecord *_STL::vector<GeometryRecord>::erase(
+	GeometryRecord *, GeometryRecord *);
 
 class Xfer;
 
 class Snapshot
 {
 public:
-	virtual ~Snapshot();
+	virtual ~Snapshot() {}
 	virtual void LoadPostProcess() = 0;
 	virtual const char *GetSnapshotName() = 0;
 	virtual void DoXfer(Xfer &xfer) = 0;

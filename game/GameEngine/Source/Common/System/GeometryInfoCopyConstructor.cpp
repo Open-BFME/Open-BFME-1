@@ -50,15 +50,14 @@ struct GeometryRecord
 	int m_second;
 	int m_third;
 	StringBase<char> m_name;
-	~GeometryRecord();
 };
 
-// The record vector copy has its own retail-proven emitter.  Keep this
-// partial record layout from instantiating its placement-copy helpers.
+// GeometryShapeVectorCopyConstructor.cpp and GeometryRecordVectorCopyConstructor.cpp
+// own the vector copies. These partial element layouts are for cleanup only.
 namespace _STL
 {
-template <>
-vector<GeometryRecord>::vector(const vector<GeometryRecord> &);
+extern template vector<GeometryShape>::vector(const vector<GeometryShape> &);
+extern template vector<GeometryRecord>::vector(const vector<GeometryRecord> &);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
@@ -67,7 +66,7 @@ class Xfer;
 class Snapshot
 {
 public:
-	virtual ~Snapshot();
+	virtual ~Snapshot() {}
 	virtual void LoadPostProcess() = 0;
 	virtual const char *GetSnapshotName() = 0;
 	virtual void DoXfer(Xfer &xfer) = 0;

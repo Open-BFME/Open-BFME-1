@@ -37,7 +37,6 @@ struct GeometryShape
 	Bool m_enabled;
 	char m_unmodelled21[0x03];
 
-	GeometryShape();
 	GeometryShape(const GeometryShape &other)
 		: m_type(other.m_type),
 		  m_height(other.m_height),
@@ -51,4 +50,9 @@ struct GeometryShape
 	}
 };
 
-template class _STL::vector<GeometryShape>;
+// A full class instantiation would also require the default constructor
+// and emit another copy of the assignment operator.
+namespace _STL
+{
+template vector<GeometryShape>::vector(const vector<GeometryShape> &);
+}

@@ -1,5 +1,6 @@
-// The four byte-identical 20-byte sentinel returners at 0x0083FF10, 0x0083FF30,
-// 0x00840010 and 0x00840030 -- four bodies 0x20 bytes apart in one drawer.
+// Two 20-byte sentinel returners at 0x0083FF10 and 0x0083FF30.
+// The identical bodies at 0x00840010 and 0x00840030 have narrow streambuf
+// vtable slots and are defined in game/Libraries/Source/STLport/NarrowStreambuf.cpp.
 // Retail:
 //
 //     mov eax,[esp+4] / mov dword ptr [eax],0xFFFFFFFF
@@ -23,20 +24,11 @@
 // `mov [eax+4],0`.  So the source returns a freshly built value, not a local it
 // filled in and then copied.
 //
-// A pair whose first word is -1 and whose second is zero, handed back from a
-// function that reads none of its arguments, is a sentinel: the "no such thing"
-// value of some two-field handle.  What the two fields MEAN is not evidenced.
-//
-// THE ARGUMENTS ARE NOT EVIDENCED EITHER, beyond totalling twelve bytes -- no
-// instruction touches them, so three dwords, a twelve-byte value, and a `this`
-// plus eight bytes are indistinguishable here.  Three unnamed dwords are
-// written below because that is the least the bytes allow anyone to assume.
-//
-// SEPARATE FUNCTIONS, NOT ALIASES.  Four addresses; four instantiations that
-// coincide because a sentinel is a sentinel.
-//
-// IDENTITY IS NOT RECOVERED.  Nothing in the image names any of the four, so
-// the names are address-derived and disclaim identity.
+// The wide basic_streambuf vtable at RVA 0x00D2EC10 identifies the two
+// remaining entries as seekoff (+8, 0x0083FF10) and seekpos (+0x0C,
+// 0x0083FF30). Both return the invalid stream position pos_type(-1).
+// The address-based shims below model the stack footprint only. Replacing
+// them with the wide member signatures is a separate identity change.
 
 #define BFME_SENTINEL_PAIR_RETURNER( NAME )                                   \
 	struct NAME##Pair                                                         \
@@ -54,5 +46,3 @@
 
 BFME_SENTINEL_PAIR_RETURNER( Rva0083FF10 )
 BFME_SENTINEL_PAIR_RETURNER( Rva0083FF30 )
-BFME_SENTINEL_PAIR_RETURNER( Rva00840010 )
-BFME_SENTINEL_PAIR_RETURNER( Rva00840030 )

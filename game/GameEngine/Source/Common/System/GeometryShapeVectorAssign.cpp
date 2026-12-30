@@ -11,19 +11,41 @@
 
 #include "ascii_string.h"
 
+struct GeometryShapeOffset
+{
+	float x, y, z;
+};
+
 struct GeometryShape
 {
 	// GeometryShapeCopyConstructor.cpp owns the 0x24-byte copy at 0x000FCED0.
-	GeometryShape();
 	GeometryShape(const GeometryShape &other);
 
 	int m_type;
 	float m_height;
 	float m_majorRadius;
-	char m_unmodelled[0x0C];
-	float m_offsetZ;
+	float m_minorRadius;
+	GeometryShapeOffset m_offset;
 	AsciiString m_name;
 	bool m_enabled;
+
+	GeometryShape &operator=(const GeometryShape &other)
+	{
+		m_type = other.m_type;
+		m_height = other.m_height;
+		m_majorRadius = other.m_majorRadius;
+		m_minorRadius = other.m_minorRadius;
+		m_offset = other.m_offset;
+		m_name.StringBase<char>::set(other.m_name);
+		m_enabled = other.m_enabled;
+		return *this;
+	}
 };
 
-template class _STL::vector<GeometryShape>;
+// Instantiate only the two matched members. The vector copy constructor
+// and the backward range copy have their own providers.
+namespace _STL
+{
+template vector<GeometryShape> &vector<GeometryShape>::operator=(const vector<GeometryShape> &);
+template void vector<GeometryShape>::_M_set(GeometryShape *, GeometryShape *, GeometryShape *);
+}

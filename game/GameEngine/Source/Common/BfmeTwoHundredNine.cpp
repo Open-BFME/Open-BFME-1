@@ -231,50 +231,6 @@ int BfmeThingHT::bfmeGetHT(void)
 	return bfmeNextHT();
 }
 
-struct BfmeBufHU
-{
-	const unsigned char *m_bfmeAt;		// 0x0
-	int m_bfmeLeft;				// 0x4
-};
-
-
-class BfmeThingHU
-{
-public:
-	virtual void bfmeSpare000HU(void) = 0;
-	virtual void bfmeSpare001HU(void) = 0;
-	virtual void bfmeSpare002HU(void) = 0;
-	virtual void bfmeSpare003HU(void) = 0;
-	virtual void bfmeSpare004HU(void) = 0;
-	virtual void bfmeSpare005HU(void) = 0;
-	virtual void bfmeSpare006HU(void) = 0;
-	virtual int bfmePeekHU(void) = 0;
-
-	int bfmeGetHU(void);
-
-private:
-	BfmeBufHU *m_bfmeBuf;			// 0x4
-};
-
-int BfmeThingHU::bfmeGetHU(void)
-{
-	int one = bfmePeekHU();
-
-	if (one == -1)
-		return one;
-
-	BfmeBufHU *buf = m_bfmeBuf;
-
-	--buf->m_bfmeLeft;
-
-	const unsigned char *at = buf->m_bfmeAt;
-
-	buf->m_bfmeAt = at + 1;
-
-	return *at;
-}
-
-
 class BfmeThingHX
 {
 public:
