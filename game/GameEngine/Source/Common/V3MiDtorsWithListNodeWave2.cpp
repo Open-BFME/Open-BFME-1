@@ -38,6 +38,7 @@
 // Retail leaves these slots pure: they hold __purecall (0x0088C500).
 extern "C" int __cdecl _purecall(void);
 extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
+extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
 
 struct GenOwner_006fa270;
 
@@ -54,11 +55,17 @@ struct GenNode_006fa270
 	~GenNode_006fa270(void) throw();
 };
 
-// first base -- vftable 0x0111126C, 0x14 bytes wide
+// first base -- vftable 0x0111126C, 0x14 bytes wide.  Retail's table has two
+// slots: the 5-byte thunk at 0x00003E3B to the 30-byte scalar deleting wrapper
+// at 0x005DD340, then __purecall (0x0088C500).  This is the same view of the
+// class as V3HeadNodeCopyCtors.cpp, so both units emit one table.
 class V3NodeHead
 {
 public:
-	virtual ~V3NodeHead() {}
+	BFME_TABLE_BASE
+	~V3NodeHead() {}
+	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
+	virtual void head1() = 0;
 	GenNode_006fa270 m_node;		// +4
 	int m_unreconstructed_10;		// +0x10
 };
@@ -193,7 +200,18 @@ public:
 	virtual ~V3Vt111089C() {}
 };
 
-#define V3_MI_NODE_DTOR( NAME, SECOND, THIRD )                            	class NAME : public V3NodeHead, public SECOND, public THIRD           	{                                                                     	public:                                                               		int m_v;                                                          	};                                                                    	void use##NAME()                                                      	{                                                                     		NAME t;                                                           		t.m_v = 1;                                                        	}
+// The first base is abstract, so no object of NAME can be declared.  The
+// qualified destructor call is what makes the compiler emit the implicit one.
+#define V3_MI_NODE_DTOR( NAME, SECOND, THIRD )                            \
+	class NAME : public V3NodeHead, public SECOND, public THIRD           \
+	{                                                                     \
+	public:                                                               \
+		int m_v;                                                          \
+	};                                                                    \
+	void use##NAME( NAME *t )                                             \
+	{                                                                     \
+		t->NAME::~NAME();                                                 \
+	}
 
 V3_MI_NODE_DTOR( Rva005DD400, V3Vt111081C, V3Vt1073760 )
 V3_MI_NODE_DTOR( Rva005DD460, V3Vt111081C, V3Vt1073760 )
