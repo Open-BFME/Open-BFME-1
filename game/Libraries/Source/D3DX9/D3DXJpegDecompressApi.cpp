@@ -142,4 +142,35 @@ unsigned __stdcall jpeg_read_scanlines(jpeg_decompress_struct* cinfo, unsigned c
     return read;
 }
 
+unsigned __stdcall jpeg_read_raw_data(jpeg_decompress_struct* cinfo, unsigned char*** data,
+                                      unsigned max_lines)
+{
+    DecompressState* state = reinterpret_cast<DecompressState*>(cinfo);
+    jpeg_common_struct* common = reinterpret_cast<jpeg_common_struct*>(cinfo);
+    if (state->global_state != DSTATE_RAW_OK) {
+        state->err->msg_code = JERR_BAD_STATE;
+        state->err->msg_parm[0] = state->global_state;
+        state->err->error_exit(common);
+    }
+    if (state->output_scanline >= state->output_height) {
+        state->err->msg_code = JWRN_TOO_MUCH_DATA;
+        state->err->emit_message(common, -1);
+        return 0;
+    }
+    if (state->progress) {
+        state->progress->pass_counter = state->output_scanline;
+        state->progress->pass_limit = state->output_height;
+        state->progress->progress_monitor(common);
+    }
+    unsigned lines = state->max_v_samp_factor * state->min_DCT_scaled_size;
+    if (max_lines < lines) {
+        state->err->msg_code = JERR_BUFFER_SIZE;
+        state->err->error_exit(common);
+    }
+    if (!state->coef->decompress_data(cinfo, data))
+        return 0;
+    state->output_scanline += lines;
+    return lines;
+}
+
 } // namespace D3DX
