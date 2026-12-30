@@ -10,7 +10,7 @@
 // setPlayingHandle(TheAudio->addAudioEvent(&m_event)), all behind
 // `!onlyIfPermanent || info->isPermanentSound()`. BFME drops the time of day
 // and keeps TWO ambient slots (+0x144, +0x148), each fed from its own
-// Rva00417710InfoRef getter. The callers close the chain:
+// AudioEventInfoRef getter. The callers close the chain:
 //   - enableAmbientSound's twin at 0x00417CB0 tail-jumps (ILT 0x000294B5,
 //     pinned ?startAmbientSound@Drawable@@AAEX_N@Z) to 0x00417A70, which is
 //     ZH startAmbientSound(Bool): both enabled flags, stopAmbientSound()
@@ -80,11 +80,11 @@ class Rva000B3FA0Thing;
 // owns initialization of all 0x70 bytes; this view adds no lifetime operations.
 class Rva000B3FA0Owner { public: void bfmeSet(Rva000B3FA0Thing **); unsigned char prefix[0x18]; };
 
-class Rva00417710InfoRef
+class AudioEventInfoRef
 {
 public:
-	Rva00417710InfoRef(BfmeHostQR *owner, BodyDamageType dt) { owner->Rva00417430AudioSelector(this, dt); }
-	~Rva00417710InfoRef()
+	AudioEventInfoRef(BfmeHostQR *owner, BodyDamageType dt) { owner->Rva00417430AudioSelector(this, dt); }
+	~AudioEventInfoRef()
 	{
 		if (m_info)
 			m_info->releaseRef();
@@ -160,7 +160,7 @@ public:
 	// 0x004175F0 writes its owning pointer through the first stack argument,
 	// increments pointee+4, returns that argument in EAX, and ends RET8.
 	// The caller destroys the returned holder. Its original type is unproven.
-	Rva00417710InfoRef rva004175F0AmbientInfo(BodyDamageType dt); // ILT 0x000089FE
+	AudioEventInfoRef rva004175F0AmbientInfo(BodyDamageType dt); // ILT 0x000089FE
 
 private:
 	unsigned char m_pad000[0x100];
@@ -175,8 +175,8 @@ void Drawable::startAmbientSound(BodyDamageType dt, Bool onlyIfPermanent)
 {
 	stopAmbientSound();
 
-	Rva00417710InfoRef info((BfmeHostQR *)this, dt);
-	Rva00417710InfoRef alternateInfo = rva004175F0AmbientInfo(dt);
+	AudioEventInfoRef info((BfmeHostQR *)this, dt);
+	AudioEventInfoRef alternateInfo = rva004175F0AmbientInfo(dt);
 
 	if (info.m_info)
 	{

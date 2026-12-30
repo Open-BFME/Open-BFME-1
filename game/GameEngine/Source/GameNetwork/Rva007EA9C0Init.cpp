@@ -100,3 +100,20 @@ void Rva007EA9C0Owner::init()
 		svc = 0;
 	((Rva007EAServiceList *)this)->add((Rva00803080 *)svc);
 }
+
+class MatchedBodyView {};
+extern "C" void __identifier( "?init@Rva007EA9C0Owner@@QAEXXZ" )() throw( ... );
+
+class ServiceHubImpl
+{
+public:
+	void init();
+};
+
+// ?init@ServiceHubImpl@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+void ServiceHubImpl::init()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?init@Rva007EA9C0Owner@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

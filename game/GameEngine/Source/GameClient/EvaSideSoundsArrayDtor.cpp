@@ -101,3 +101,20 @@ Q4Sub00C9CC70::~Q4Sub00C9CC70()
 {
 	reinterpret_cast<Q3EhMember0089C900 *>(this)->~Q3EhMember0089C900();
 }
+
+class MatchedBodyView {};
+extern "C" void __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )() throw( ... );
+
+class BfmeChildA
+{
+public:
+	~BfmeChildA();
+};
+
+// ??1BfmeChildA@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+BfmeChildA::~BfmeChildA()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "??1Q3EhMember0089C900@@QAE@XZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

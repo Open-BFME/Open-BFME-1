@@ -55,16 +55,20 @@ public:
 	virtual void bfmeAnchorBZY();
 };
 
-class BfmeBaseZY : public BfmeMultiBaseZY, public BfmeIfaceAZY, public BfmeIfaceBZY
+class Thing;
+class ModuleData;
+
+class ObjectHelper : public BfmeMultiBaseZY, public BfmeIfaceAZY, public BfmeIfaceBZY
 {
 public:
-	BfmeBaseZY(void *a, void *b);
-	virtual ~BfmeBaseZY() {}
+	ObjectHelper(Thing *thing, const ModuleData *moduleData);
+protected:
+	virtual ~ObjectHelper() {}
 };
 
 class BfmeOwnerZYBodyView {};
 extern "C" void __identifier( "?setWakeFrame@UpdateModule@@IAEXPAVObject@@W4UpdateSleepTime@@@Z" )() throw( ... );
-class BfmeOwnerZY : public BfmeBaseZY
+class BfmeOwnerZY : public ObjectHelper
 {
 public:
 	BfmeOwnerZY(void *a, void *b);
@@ -85,7 +89,7 @@ public:
 };
 
 BfmeOwnerZY::BfmeOwnerZY(void *a, void *b)
-	: BfmeBaseZY(a, b)
+	: ObjectHelper((Thing *)a, (const ModuleData *)b)
 {
 	m_bfme20ZY = 0;
 	bfmeInitZY((void *)m_bfme08ZY, 0x3fffffff);

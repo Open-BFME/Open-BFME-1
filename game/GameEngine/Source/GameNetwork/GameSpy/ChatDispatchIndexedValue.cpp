@@ -48,3 +48,12 @@ void dispatchIndexedValue(void *object, int index, void *user, int num, int *key
 	chatSetChannelKeysA(state->m_bfmeChat, state->m_bfmeChannelName[index],
 		user, num, keys, values);
 }
+
+class Rva00866770Owner;
+void Rva008667A0( Rva00866770Owner *peer );
+
+// _peerStateChanged absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void peerStateChanged( Rva00866770Owner *peer )
+{
+	Rva008667A0( peer );
+}

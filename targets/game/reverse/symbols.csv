@@ -10051,6 +10051,7 @@ name,address,notes
 ??1W3DTankDraw@@UAE@XZ,0x00025EA5,route=0x0077EDD0; scalar deleting destructor call target established by retail wrapper;ilt-verified=T1-access(efp=5.87e-04)
 ??1W3DTankDrawModuleData@@UAE@XZ,0x0002E7DA,route=0x0077EB20; scalar deleting destructor call target established by retail wrapper
 ??1W3DTankDrawModuleDataBase@@UAE@XZ,0x0002C71E,additive: retail call target of the red row ??1W3DTankDrawModuleData@@UAE@XZ
+??1W3DScriptedModelDrawModuleData@@UAE@XZ,0x0002C71E,retail call target of ??1W3DTankDrawModuleData@@UAE@XZ; the constructor of the same class calls ??0W3DScriptedModelDrawModuleData@@QAE@XZ first
 ??1W3DTankTruckDraw@@MAE@XZ,0x00025A40,route=0x00781520; scalar deleting destructor call target established by retail wrapper
 ??1W3DTerrainBackground@@QAE@XZ,0x0002B9A4,FlatHeightMap 0xC4-element m_tiles vector destructor ILT
 ??1W3DTerrainVisual@@UAE@XZ,0x0000D38C,route=0x00731050; scalar deleting destructor retail call targets the matched W3DTerrainVisual destructor through this ILT

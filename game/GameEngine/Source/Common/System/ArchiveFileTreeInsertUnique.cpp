@@ -31,3 +31,21 @@ typedef _STL::_Rb_tree<AsciiString, Rva00063230ArchivePair,
 // retail 0x00063230, inserting through the _M_insert at 0x00063140
 template _STL::pair<Rva00063230ArchiveTree::iterator, bool>
 Rva00063230ArchiveTree::insert_unique( const Rva00063230ArchivePair & );
+
+// ArchiveFileSystem.cpp clears its file map through a view of the tree.
+class MatchedBodyView {};
+extern "C" void __identifier( "?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@@Z" )() throw( ... );
+
+struct Rva00049E13FileMap
+{
+private:
+	void _M_erase( void *root );
+};
+
+// ?_M_erase@Rva00049E13FileMap@@AAEXPAX@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void Rva00049E13FileMap::_M_erase( void *root )
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )( void * ); } call;
+	call.symbol = &__identifier( "?_M_erase@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@V1@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@V1@@_STL@@@2@@Z" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )( root );
+}

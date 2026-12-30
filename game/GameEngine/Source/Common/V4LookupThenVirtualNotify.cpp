@@ -71,6 +71,7 @@ public:
 	void notify04( int key, int a );
 	void notify08( int key, int a );
 	void notify0C( int key, int a, int b );
+	void notify0C( const AsciiString &key, int a, int b );
 	Gen003B9DC0Node * m_at00;
 };
 
@@ -105,4 +106,16 @@ void Rva003BAD00Owner::notify08( int key, int a )
 	if( t == 0 )
 		return;
 	t->slot08( a );
+}
+
+// Gen003C8A50Drop.cpp passes the key as the string it is.
+class MatchedBodyView {};
+extern "C" void __identifier( "?notify0C@Rva003BAD00Owner@@QAEXHHH@Z" )() throw( ... );
+
+// ?notify0C@Rva003BAD00Owner@@QAEXABVAsciiString@@HH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void Rva003BAD00Owner::notify0C( const AsciiString &key, int a, int b )
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )( const AsciiString &, int, int ); } call;
+	call.symbol = &__identifier( "?notify0C@Rva003BAD00Owner@@QAEXHHH@Z" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )( key, a, b );
 }

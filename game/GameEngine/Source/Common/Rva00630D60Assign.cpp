@@ -48,3 +48,20 @@ Rva00630D60 &Rva00630D60::operator=(const Rva00630D60 &other)
 	m_30 = other.m_30;
 	return *this;
 }
+
+class MatchedBodyView {};
+extern "C" void __identifier( "??4Rva00630D60@@QAEAAV0@ABV0@@Z" )() throw( ... );
+
+class PlayerInfo
+{
+public:
+	PlayerInfo &operator=( const PlayerInfo &other );
+};
+
+// ??4PlayerInfo@@QAEAAV0@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+PlayerInfo &PlayerInfo::operator=( const PlayerInfo &other )
+{
+	union { void ( *symbol )(); PlayerInfo &( MatchedBodyView::*member )( const PlayerInfo & ); } call;
+	call.symbol = &__identifier( "??4Rva00630D60@@QAEAAV0@ABV0@@Z" );
+	return ( ( ( MatchedBodyView * )( void * )this )->*call.member )( other );
+}

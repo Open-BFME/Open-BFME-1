@@ -26,3 +26,39 @@ void Rva008667A0(Rva00866770Owner *peer)
 	if (record)
 		qr2_send_statechanged(record);
 }
+
+void dispatchIndexedValue( void *object, int index, void *user, int num, int *keys, int *values );
+
+// _peerSetRoomKeysA absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void peerSetRoomKeysA( void *peer, int roomType, void *nick, int num, int *keys, int *values )
+{
+	dispatchIndexedValue( peer, roomType, nick, num, keys, values );
+}
+
+typedef void *PEER;
+extern "C" void peerGetPlayerProfileIDA( PEER peer, const char *nick, void *callback, void *param, int blocking );
+
+// ?peerGetPlayerProfileID@@YAXPAXPBDP6AX0H1H0@Z0H@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void peerGetPlayerProfileID( PEER peer, const char *nick,
+	void ( *callback )( PEER, int, const char *, int, void * ), void *param, int blocking )
+{
+	peerGetPlayerProfileIDA( peer, nick, ( void * )callback, param, blocking );
+}
+
+// The linker folded these two one-line getters with the gadget colour getters; the
+// shared bodies are matched under the gadget names.
+class GameWindow;
+int GadgetButtonGetEnabledColor( GameWindow *window );
+int GadgetButtonGetEnabledSelectedColor( GameWindow *window );
+
+// _peerIsConnected absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" int peerIsConnected( PEER peer )
+{
+	return GadgetButtonGetEnabledColor( ( GameWindow * )peer );
+}
+
+// _peerGetLocalIP absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" unsigned int peerGetLocalIP( PEER peer )
+{
+	return GadgetButtonGetEnabledSelectedColor( ( GameWindow * )peer );
+}
