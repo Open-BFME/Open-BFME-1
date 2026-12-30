@@ -75,6 +75,12 @@ extern "C" void __identifier("?handle@Rva005E3D50@@WBI@AEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3D40@@WBI@AEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3AD0@@WBI@AEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3AC0@@WBI@AEXXZ")() throw(...);
+extern "C" void __identifier("??_G?$DefaultParticleModule@$03@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec7c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GCylindricalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GOutwardEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GSphericalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_005ec700@@UAEPAXI@Z")() throw(...);
 
 #define V3Third01110B78_SLOTS \
 	BFME_TABLE_SLOT( t0, V3Third01110B78, "??_ECylindricalEmissionVelocityInfo@FXParticleSystem@@UAEPAXI@Z" ) \
@@ -89,18 +95,21 @@ extern "C" void __identifier("?handle@Rva005E3AC0@@WBI@AEXXZ")() throw(...);
 	BFME_TABLE_SLOT( t3, V3Third01110BB8, "?DoXfer@EmissionVelocityInfo@FXParticleSystem@@UAEXAAVXfer@@@Z" )
 
 #define Rva005ED590_SLOTS \
+	BFME_TABLE_SLOT( head0, V3Head14, "??_GCylindricalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( t0, V3Third01110B78, "?handle@Rva005E3C50@@WBI@AEXXZ" ) \
 	BFME_TABLE_SLOT( t1, V3Third01110B78, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
 	BFME_TABLE_SLOT( t2, V3Third01110B78, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
 	BFME_TABLE_SLOT( t3, V3Third01110B78, "?handle@Rva005E3C40@@WBI@AEXXZ" )
 
 #define Rva005ED6B0_SLOTS \
+	BFME_TABLE_SLOT( head0, V3Head14, "??_GOutwardEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( t0, V3Third01110BB8, "?handle@Rva005E3D50@@WBI@AEXXZ" ) \
 	BFME_TABLE_SLOT( t1, V3Third01110BB8, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
 	BFME_TABLE_SLOT( t2, V3Third01110BB8, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
 	BFME_TABLE_SLOT( t3, V3Third01110BB8, "?handle@Rva005E3D40@@WBI@AEXXZ" )
 
 #define Rva005ED3E0_SLOTS \
+	BFME_TABLE_SLOT( head0, V3Head14, "??_GSphericalEmissionVelocityModule@FXParticleSystem@@UAEPAXI@Z" ) \
 	BFME_TABLE_SLOT( t0, V3Third01110B0C, "?handle@Rva005E3AD0@@WBI@AEXXZ" ) \
 	BFME_TABLE_SLOT( t1, V3Third01110B0C, "?LoadPostProcess@EmissionVelocityInfo@FXParticleSystem@@UAEXXZ" ) \
 	BFME_TABLE_SLOT( t2, V3Third01110B0C, "?GetSnapshotName@EmissionVelocityInfo@FXParticleSystem@@UAEPBDXZ" ) \
@@ -112,7 +121,8 @@ extern "C" void __identifier("?handle@Rva005E3AC0@@WBI@AEXXZ")() throw(...);
 class V3Head14
 {
 public:
-	virtual ~V3Head14();
+	BFME_TABLE_BASE
+	virtual void head0() = 0;
 	Int m_unreconstructed_04, m_unreconstructed_08;
 	Int m_unreconstructed_0C, m_unreconstructed_10;
 };
@@ -134,6 +144,8 @@ public:
 
 class V3Mid01111994 : public Rva005ED310
 {
+public:
+	BFME_TABLE_SLOT( head0, V3Head14, "??_G?$DefaultParticleModule@$03@FXParticleSystem@@UAEPAXI@Z" )
 };
 
 // ---- the third bases, at 0x18, copy constructor implicit and inlined --------
@@ -212,6 +224,8 @@ public:
 
 class V3Mid01113120 : public Rva005EC730
 {
+public:
+	BFME_TABLE_SLOT( head0, V3Head14, "??_GGen_dtor_005ec7c0@@UAEPAXI@Z" )
 };
 
 // -------------------------------------------------------------- the rows ----
@@ -232,6 +246,7 @@ V3_THIRD_BASE_COPY_CTOR( Rva005ED3E0, V3Third01110B0C )
 class Rva005EC640 : public V3Mid01113120, public V3Third01110BF8
 {
 public:
+	BFME_TABLE_SLOT( head0, V3Head14, "??_GGen_dtor_005ec700@@UAEPAXI@Z" )
 	Rva005EC640( const Rva005EC640 & );
 };
 

@@ -1,4 +1,5 @@
-extern "C" unsigned char bfmeVftUC[];
+extern "C" int __identifier("?g_bfmeVtableCZ@@3PAHA")[];
+#define bfmeVftUC __identifier("?g_bfmeVtableCZ@@3PAHA")
 
 class BfmeThingUC;
 class BfmeNodeUC;

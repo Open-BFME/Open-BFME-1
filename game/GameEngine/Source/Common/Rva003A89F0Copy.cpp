@@ -1,4 +1,6 @@
 // cl: /O2 /Ob0
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_003a8a20@@UAEPAXI@Z")() throw(...);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 // Retail's AsciiString adds no members of its own to StringBase<char> and this
@@ -20,7 +22,8 @@ typedef StringBase<char> AsciiString;
 
 class Rva003A89F0
 {
-	virtual void handle();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( handle, Rva003A89F0, "??_GGen_dtor_003a8a20@@UAEPAXI@Z" )
 	AsciiString m_04;
 	char m_08;
 
