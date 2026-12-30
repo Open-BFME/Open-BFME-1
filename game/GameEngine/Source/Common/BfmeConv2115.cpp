@@ -4,6 +4,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?Rva00119EC0ReturnZero@@YAHXZ")() throw(...);
+extern "C" void __identifier( "?getDisabledTypesToProcess@UpdateModule@@UBE?AV?$BitFlags@$0N@@@XZ" )() throw(...);
 
 
 struct BfmeNodeZY
@@ -49,10 +50,13 @@ public:
 	BFME_TABLE_SLOT( bfmeAnchorAZY, BfmeIfaceAZY, "?Rva00119EC0ReturnZero@@YAHXZ" )
 };
 
+// Retail table 0x0109E38C: a pure slot, then the UpdateModule body.
 class BfmeIfaceBZY
 {
 public:
-	virtual void bfmeAnchorBZY();
+	BFME_TABLE_BASE
+	virtual void bfmeAnchorBZY() = 0;
+	BFME_TABLE_SLOT( bfmeDisabledTypesBZY, BfmeIfaceBZY, "?getDisabledTypesToProcess@UpdateModule@@UBE?AV?$BitFlags@$0N@@@XZ" )
 };
 
 class Thing;

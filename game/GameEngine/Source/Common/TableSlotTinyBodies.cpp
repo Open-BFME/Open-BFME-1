@@ -384,3 +384,97 @@ extern "C" void __cdecl __identifier( "??1BfmeEvaSideSoundsArray@@QAE@XZ" )()
 {
 	__identifier( "??1Q4Sub00C9CC70@@QAE@XZ" )();
 }
+
+// Package 156: open names whose thunk or call leads to a matched body.
+extern "C" void __cdecl __identifier( "?m@Gen_001139d0@@QAEXXZ" )();
+// ?crc@DrawModule@@MAEXPAVXfer@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?crc@DrawModule@@MAEXPAVXfer@@@Z" )()
+{
+	__identifier( "?m@Gen_001139d0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )();
+// ??1BfmeHelperYS@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1BfmeHelperYS@@QAE@XZ" )()
+{
+	__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??0?$hash_map@HUGen_t_005b84c0_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_005b84c0_p12cd@@@_STL@@@3@@_STL@@QAE@XZ" )();
+// ??0?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ" )()
+{
+	__identifier( "??0?$hash_map@HUGen_t_005b84c0_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_005b84c0_p12cd@@@_STL@@@3@@_STL@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
+// ??1Rva0001AA9BMultiBase@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0001AA9BMultiBase@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
+// ?bfmeTailSF@BfmeThingSF@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeTailSF@BfmeThingSF@@QAEXXZ" )()
+{
+	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
+// ?bfmeTailSG@BfmeThingSG@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeTailSG@BfmeThingSG@@QAEXXZ" )()
+{
+	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
+// ?bfmeTailSE@BfmeThingSE@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeTailSE@BfmeThingSE@@QAEXXZ" )()
+{
+	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?set@CloudTextureShader007C34E0@@EAEHH@Z" )();
+// ?set@CloudTextureShader@@EAEHH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?set@CloudTextureShader@@EAEHH@Z" )()
+{
+	__identifier( "?set@CloudTextureShader007C34E0@@EAEHH@Z" )();
+}
+
+// Package 156: these names had a different body than the address retail calls.
+extern "C" void __cdecl __identifier( "??0BfmeThingSI@@QAE@XZ" )();
+// ??0Win32Mouse@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0Win32Mouse@@QAE@XZ" )()
+{
+	__identifier( "??0BfmeThingSI@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??0Rva004B2C80@@QAE@XZ" )();
+// ??0EstablishConnectionsMenu@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0EstablishConnectionsMenu@@QAE@XZ" )()
+{
+	__identifier( "??0Rva004B2C80@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??0BfmeOwnVUM@@QAE@ABV0@@Z" )();
+// ??0LivingWorldArmy@@QAE@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0LivingWorldArmy@@QAE@ABV0@@Z" )()
+{
+	__identifier( "??0BfmeOwnVUM@@QAE@ABV0@@Z" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva007F9C50@@QAE@XZ" )();
+// ??1Gen007FA290@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen007FA290@@UAE@XZ" )()
+{
+	__identifier( "??1Rva007F9C50@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+// ??3Gen007FA290@@SAXPAXI@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??3Gen007FA290@@SAXPAXI@Z" )()
+{
+	__identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+}
+extern "C" void __cdecl __identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+// ?bfmeFreeSizedVF@@YAXPAXI@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeFreeSizedVF@@YAXPAXI@Z" )()
+{
+	__identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+}
+extern "C" void __cdecl __identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+// ?bfmeDeleteVMP@@YAXPAXI@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?bfmeDeleteVMP@@YAXPAXI@Z" )()
+{
+	__identifier( "??3Gen007F0170@@SAXPAX@Z" )();
+}

@@ -33,12 +33,12 @@ public:
 
 Rva004C84C0Obj *g_Va012F39BC = 0;
 extern GameSpyStagingRoom *TheGameSpyGame;
-extern void *g_rva004C84C0_12b6a34;
-extern void *g_rva004C84C0_12b6a38;
+void *g_rva004C84C0_12b6a34 = (void *)"GameSpyGameOptionsMenu.wnd";		// retail 0x012B6A34
+void *g_rva004C84C0_12b6a38 = (void *)"GameSpyGameOptionsMenuParent";		// retail 0x012B6A38
 char g_rva004C84C0_12b6a3c = (char)0x94;		// retail 0x012B6A3C
 char g_rva004C84C0_12b6a68 = (char)0xbc;		// retail 0x012B6A68
-extern void *g_rva004C84C0_12b6a84;
-extern void *g_rva004C84C0_12b6a88;
+void *g_rva004C84C0_12b6a84 = (void *)"WOLQuickMatchMenu.wnd";		// retail 0x012B6A84
+void *g_rva004C84C0_12b6a88 = (void *)"WOLQuickMatchMenuParent";		// retail 0x012B6A88
 char g_rva004C84C0_12b6a8c = 0;		// retail 0x012B6A8C
 char g_rva004C84C0_12f3a38 = 0;		// retail 0x012F3A38
 

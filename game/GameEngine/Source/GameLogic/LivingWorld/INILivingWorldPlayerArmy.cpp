@@ -40,6 +40,7 @@ class LivingWorldPlayerArmy;
 class LivingWorldArmy
 {
 public:
+	LivingWorldArmy( const LivingWorldArmy &other );
 	virtual ~LivingWorldArmy();
 	void replenish( LivingWorldPlayerArmy *playerArmy );
 	AsciiString getName() const { return *reinterpret_cast<const AsciiString *>( reinterpret_cast<const char *>( this ) + 4 ); }

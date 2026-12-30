@@ -8,6 +8,8 @@
 class EstablishConnectionsMenu
 {
 protected:
+	// Not the retail constructor: it only makes the compiler emit the wrapper.
+	explicit EstablishConnectionsMenu( int ) {}
 	virtual ~EstablishConnectionsMenu();
 private:
 	friend void forceEstablishConnectionsMenuDeletingDestructor();
@@ -15,5 +17,5 @@ private:
 
 void forceEstablishConnectionsMenuDeletingDestructor()
 {
-	EstablishConnectionsMenu value;
+	EstablishConnectionsMenu value( 0 );
 }

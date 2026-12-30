@@ -9,10 +9,12 @@
 class Win32Mouse
 {
 public:
+	// Not the retail constructor: it only makes the compiler emit the wrapper.
+	explicit Win32Mouse( int ) {}
 	virtual ~Win32Mouse();
 };
 
 void forceWin32MouseDeletingDestructor()
 {
-	Win32Mouse value;
+	Win32Mouse value( 0 );
 }

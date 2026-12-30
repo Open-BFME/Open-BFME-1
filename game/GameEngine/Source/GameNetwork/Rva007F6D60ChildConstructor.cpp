@@ -24,6 +24,7 @@
 extern const char g_Rva0107301CEmptyString[];
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GRva00808CB0LanGameEntry@@UAEPAXI@Z" )() throw(...);
 extern "C" void __identifier( "?writeValue@Rva007F5630PointerOutput@@QBEPAPAXPAPAX@Z" )() throw( ... );
 extern "C" void __identifier( "?Peek_Shader@MaterialPassClass@@QBE?AVShaderClass@@XZ" )() throw( ... );
 extern "C" void __identifier( "?rva007F5620@Rva007F6D60Child@@QAEIXZ" )() throw( ... );
@@ -79,7 +80,8 @@ public:
 		m_0c = 0;
 		m_04 = 0;
 	}
-	virtual void handle();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( handle, Rva007F6D60Member2C, "??_GRva00808CB0LanGameEntry@@UAEPAXI@Z" )
 
 	int m_04;
 	int m_08;

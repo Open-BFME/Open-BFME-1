@@ -8,6 +8,9 @@
 // The final +48 field receives the fourth argument, independently distinct
 // from the key count spilled into the dead context argument during the loop.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "??_GRva00808CB0LanGameEntry@@UAEPAXI@Z" )() throw(...);
+
 struct Rva00802A90Query
 {
 	int m_lid;
@@ -127,7 +130,8 @@ public:
 class Rva007F6D60Member2C : public SnapshotDupReplica {
 public:
     Rva007F6D60Member2C() { field08 = 0; field0C = 0; field04 = 0; }
-    virtual void handle();
+    BFME_TABLE_BASE
+    BFME_TABLE_SLOT( handle, Rva007F6D60Member2C, "??_GRva00808CB0LanGameEntry@@UAEPAXI@Z" )
     int field04, field08, field0C;
 };
 class Rva007E8760Addr { public: void parse(const char *, int); };

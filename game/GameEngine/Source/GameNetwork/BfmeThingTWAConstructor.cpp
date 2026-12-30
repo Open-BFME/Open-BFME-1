@@ -21,7 +21,7 @@ public:
 class Rva00803080 {
 public:
  Rva00803080() {}
- virtual void slot0(unsigned int);
+ virtual void slot0(unsigned int) = 0; // pure in retail table 0x0112B89C
 };
 class Rva007EAServiceList {
 public: void add(Rva00803080*);

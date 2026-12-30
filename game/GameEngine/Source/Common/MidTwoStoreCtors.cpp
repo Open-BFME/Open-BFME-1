@@ -51,6 +51,22 @@ extern "C" void __identifier("?destroy@?$Rva0042ECD0Deleting@$0A@@@QAEPAXI@Z")()
 
 extern "C" void __identifier("??_GRva00087370Deleting@@UAEPAXI@Z")() throw(...);
 
+// Retail table 0x010FD79C.
+extern "C" void __identifier( "??_GRva004B2CE0Deleting@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?ShowEstablishConnectionsWindow@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?rva004C84C0Teardown@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?Rva004B2CD0@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?setPlayerName@EstablishConnectionsMenu@@QAEXHVUnicodeString@@@Z" )() throw( ... );
+extern "C" void __identifier( "?setPlayerStatus@EstablishConnectionsMenu@@QAEXHW4NATConnectionState@@@Z" )() throw( ... );
+#define Rva004B2C80_SLOTS \
+	BFME_TABLE_BASE \
+	BFME_TABLE_SLOT( rva004B2C80Slot00, Rva004B2C80, "??_GRva004B2CE0Deleting@@UAEPAXI@Z" ) \
+	BFME_TABLE_SLOT( rva004B2C80Slot01, Rva004B2C80, "?ShowEstablishConnectionsWindow@@YAXXZ" ) \
+	BFME_TABLE_SLOT( rva004B2C80Slot02, Rva004B2C80, "?rva004C84C0Teardown@@YAXXZ" ) \
+	BFME_TABLE_SLOT( rva004B2C80Slot03, Rva004B2C80, "?Rva004B2CD0@@YAXXZ" ) \
+	BFME_TABLE_SLOT( rva004B2C80Slot04, Rva004B2C80, "?setPlayerName@EstablishConnectionsMenu@@QAEXHVUnicodeString@@@Z" ) \
+	BFME_TABLE_SLOT( rva004B2C80Slot05, Rva004B2C80, "?setPlayerStatus@EstablishConnectionsMenu@@QAEXHW4NATConnectionState@@@Z" )
+
 #define Rva00087320_SLOTS \
 	BFME_TABLE_BASE \
 	BFME_TABLE_SLOT( handle, Rva00087320, "??_GRva00087370Deleting@@UAEPAXI@Z" )
@@ -189,7 +205,7 @@ extern "C" void __identifier("??_GRva00087370Deleting@@UAEPAXI@Z")() throw(...);
 
 BFME_VPTR_GAP_MEMBER_CTOR( Rva001FABC0, float, 4, 99999.0f )
 BFME_LEADING_FIRST_GAP_CTOR( Rva00233C80, int, 0, int, 8, 0 )
-BFME_VPTR_MEMBER_CTOR( Rva004B2C80, int, 0 )
+BFME_VPTR_MEMBER_TABLE_CTOR( Rva004B2C80, int, 0 )
 BFME_VPTR_MEMBER_TABLE_CTOR( Rva00087320, int, 0 )
 BFME_VPTR_MEMBER_CTOR( Rva000AF7C0, int, 0 )
 BFME_LEADING_FIRST_CTOR( Rva000AF850, int, -1, float, 1.0f )

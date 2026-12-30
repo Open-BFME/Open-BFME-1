@@ -21,11 +21,12 @@ class GhostSecondary { public: virtual ~GhostSecondary(); };
 class GhostVirtualBase
 {
 public:
-    virtual void *rva001B3A60() const;
-    virtual void *rva001B3A70() const;
-    virtual float rva001B3A80() const;
-    virtual void rva001B3E30(int value);
-    virtual int rva001B3E50() const;
+    // Retail table 0x0109CDD8 holds five pure slots.
+    virtual void *rva001B3A60() const = 0;
+    virtual void *rva001B3A70() const = 0;
+    virtual float rva001B3A80() const = 0;
+    virtual void rva001B3E30(int value) = 0;
+    virtual int rva001B3E50() const = 0;
 };
 
 class GhostObject : public GhostPrimary, public GhostSecondary, public virtual GhostVirtualBase

@@ -76,9 +76,7 @@ char *EstablishConnectionsMenu::m_playerStatusControlNames[] = {
 /**
  Constructor
  */
-// ??0EstablishConnectionsMenu@@ present-unmatched
-EstablishConnectionsMenu::EstablishConnectionsMenu() {
-}
+// EstablishConnectionsMenu::EstablishConnectionsMenu: the retail body is matched under another name; TableSlotTinyBodies.cpp jumps to it.
 
 /**
  Destructor
