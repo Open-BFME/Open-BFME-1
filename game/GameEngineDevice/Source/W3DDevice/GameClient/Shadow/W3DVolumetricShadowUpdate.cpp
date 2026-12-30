@@ -171,12 +171,12 @@ struct IDirect3DIndexBuffer8;
 extern IDirect3DVertexBuffer8 *shadowVertexBufferD3D;
 extern IDirect3DIndexBuffer8 *shadowIndexBufferD3D;
 
-extern Real g_Va01306F14;	// bcX
-extern Real g_Va01306F10;	// bcY
-extern Real g_Va01306F0C;	// bcZ
-extern Real g_Va01306F08;	// beX
-extern Real g_Va01306F04;	// beY
-extern Real g_Va01306F00;	// beZ
+Real g_Va01306F14;	// bcX
+Real g_Va01306F10;	// bcY
+Real g_Va01306F0C;	// bcZ
+Real g_Va01306F08;	// beX
+Real g_Va01306F04;	// beY
+Real g_Va01306F00;	// beZ
 #define bcX g_Va01306F14
 #define bcY g_Va01306F10
 #define bcZ g_Va01306F0C

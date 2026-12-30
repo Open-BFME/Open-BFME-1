@@ -349,3 +349,10 @@ RTS3DScene::RTS3DScene()
 		m_occludedMaterialPass[i] = 0;
 	m_camera = 0;
 }
+
+// retail 0x01120A4C, read from the retail image.
+extern "C" void __identifier("??_G?$RefMultiListClass@VLookupTableClass@@@@UAEPAXI@Z")();
+extern "C" void * const __identifier("?g_Va01120A4C@@3PAPBXA")[1] =
+{
+	(void *)&__identifier("??_G?$RefMultiListClass@VLookupTableClass@@@@UAEPAXI@Z"),
+};

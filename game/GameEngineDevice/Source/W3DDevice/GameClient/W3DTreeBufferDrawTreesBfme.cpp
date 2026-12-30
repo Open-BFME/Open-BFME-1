@@ -207,7 +207,8 @@ extern "C" unsigned __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@
 #define Rva01340EC0Shader __identifier("?render_state@DX8Wrapper@@1URenderStateStruct@@A")
 extern "C" unsigned __identifier("?render_state_changed@DX8Wrapper@@1IA");
 #define Rva0133F49CChanged __identifier("?render_state_changed@DX8Wrapper@@1IA")
-extern ShaderClass Rva012BB14CShader, Rva012BB150Shader;
+ShaderClass Rva012BB14CShader = { 0x0015581B };
+ShaderClass Rva012BB150Shader = { 0x001598BB };
 extern "C" bool __identifier("?ShaderDirty@ShaderClass@@1_NA");
 #define g_rva007A2330Flag __identifier("?ShaderDirty@ShaderClass@@1_NA")
 class DX8Wrapper {

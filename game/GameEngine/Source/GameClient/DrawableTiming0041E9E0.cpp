@@ -69,7 +69,7 @@ class PartitionFilterSamePlayer : public PartitionFilter
 // table is one address with one recorded identity. novtable suppresses the
 // private table and the ctor stores the recorded address.
 // retired debt: ??_7RootFilter0041E9E0@@6B@ replaced with ?g_target_002C74F0@@3HA
-extern "C" int __identifier("?g_target_002C74F0@@3HA");
+extern "C" void * const __identifier("?g_target_002C74F0@@3HA")[3];
 class __declspec(novtable) RootFilter0041E9E0 : public PartitionFilter
 {
   public:
@@ -179,3 +179,14 @@ void DrawableTiming0041E9E0::update()
         }
     }
 }
+
+// retail 0x010C995C, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_002c7660@@UAEPAXI@Z")();
+extern "C" void __identifier("?bfmeCheckYE@@YGDPAVDrawable@@@Z")();
+extern "C" void __identifier("?AllowPlayer@PartitionFilter@@UBEIXZ")();
+extern "C" void * const __identifier("?g_target_002C74F0@@3HA")[3] =
+{
+	(void *)&__identifier("??_GGen_dtor_002c7660@@UAEPAXI@Z"),
+	(void *)&__identifier("?bfmeCheckYE@@YGDPAVDrawable@@@Z"),
+	(void *)&__identifier("?AllowPlayer@PartitionFilter@@UBEIXZ"),
+};

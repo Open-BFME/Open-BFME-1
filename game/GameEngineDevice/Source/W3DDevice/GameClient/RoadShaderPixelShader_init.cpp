@@ -574,3 +574,15 @@ int RoadShaderPixelShader::init(void)
 
 	return 0;
 }
+
+// Two shader objects: the vtable pointer and four zero words each.
+extern "C" void * const __identifier("??_7Rva007CCE60@@6B@")[];
+extern "C" void * const __identifier("??_7Rva007CCC30@@6B@")[];
+extern "C" void *__identifier("?g_bfmeAltFE@@3PAHA")[5] =	// retail 0x012BC0B4
+{
+	(void *)&__identifier("??_7Rva007CCE60@@6B@"), 0, 0, 0, 0,
+};
+extern "C" void *__identifier("?g_bfmeDefaultFE@@3PAHA")[5] =	// retail 0x012BC0C8
+{
+	(void *)&__identifier("??_7Rva007CCC30@@6B@"), 0, 0, 0, 0,
+};

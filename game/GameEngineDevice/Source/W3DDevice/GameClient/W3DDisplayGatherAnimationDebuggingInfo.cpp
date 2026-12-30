@@ -245,8 +245,15 @@ static inline Rva006F2CC0GameLogic *gameLogic()
 	return (Rva006F2CC0GameLogic *)TheGameLogic;
 }
 
-extern const char *g_Va012BAA1C[];	// animation debug mode names
-extern const char *g_Va012AD574[];	// weapon status names
+const char *g_Va012BAA1C[4] =	// animation debug mode names
+{
+	"ANIMATION_FILE", "MODEL_CONDITION_STATES", "MODEL_ANIM_STATE", 0,
+};
+const char *g_Va012AD574[8] =	// weapon status names
+{
+	"READY_TO_FIRE", "OUT_OF_AMMO", "BETWEEN_FIRING_SHOTS", "RELOADING_CLIP",
+	"PRE_ATTACK", "FIRING", "IN_FOLLOW_THRU", 0,
+};
 extern const char *const TheWeaponSlotTypeNames[];
 
 class Rva006EFF30

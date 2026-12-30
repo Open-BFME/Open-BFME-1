@@ -288,3 +288,49 @@ BFME_ZERO_SPLIT( Rva005CDA80 )
 BFME_MINUS1_THEN_ADDRESS( Rva008BD2D0, Gen01136DDC )
 BFME_MINUS1_THEN_ADDRESS( Rva008BD2F0, Gen01136DE8 )
 BFME_MINUS1_THEN_ADDRESS( Rva008BD310, Gen01136DF4 )
+
+// retail 0x01085DE8, read from the retail image.
+extern "C" void __identifier("??_GBfmeDelayedLuaEvent@@QAEPAXI@Z")();
+extern "C" void __identifier("?Rva000ED480NoOp@@YAXXZ")();
+extern "C" void __identifier("?name@Rva000ED490Named@@QBEPBDXZ")();
+extern "C" void __identifier("?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z")();
+extern "C" void * const __identifier("?Gen01085DE8@@3HA")[4] =
+{
+	(void *)&__identifier("??_GBfmeDelayedLuaEvent@@QAEPAXI@Z"),
+	(void *)&__identifier("?Rva000ED480NoOp@@YAXXZ"),
+	(void *)&__identifier("?name@Rva000ED490Named@@QBEPBDXZ"),
+	(void *)&__identifier("?bfmeSeed@Gen_002DFE90@@QAEXPAVBfmeSeedTarget@@@Z"),
+};
+
+// retail 0x01136DDC, read from the retail image.
+extern "C" void __identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ")();
+extern "C" void __identifier("??_GRva008BD7F0SizedDeleting@@UAEPAXI@Z")();
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")();
+extern "C" void * const __identifier("?Gen01136DDC@@3HA")[3] =
+{
+	(void *)&__identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ"),
+	(void *)&__identifier("??_GRva008BD7F0SizedDeleting@@UAEPAXI@Z"),
+	(void *)&__identifier("?go@Rva008A2C60@@QAEXXZ"),
+};
+
+// retail 0x01136DE8, read from the retail image.
+extern "C" void __identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ")();
+extern "C" void __identifier("??_GRva008BD850SizedDeleting@@UAEPAXI@Z")();
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")();
+extern "C" void * const __identifier("?Gen01136DE8@@3HA")[3] =
+{
+	(void *)&__identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ"),
+	(void *)&__identifier("??_GRva008BD850SizedDeleting@@UAEPAXI@Z"),
+	(void *)&__identifier("?go@Rva008A2C60@@QAEXXZ"),
+};
+
+// retail 0x01136DF4, read from the retail image.
+extern "C" void __identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ")();
+extern "C" void __identifier("??_GRva008BD8B0SizedDeleting@@UAEPAXI@Z")();
+extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")();
+extern "C" void * const __identifier("?Gen01136DF4@@3HA")[3] =
+{
+	(void *)&__identifier("?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ"),
+	(void *)&__identifier("??_GRva008BD8B0SizedDeleting@@UAEPAXI@Z"),
+	(void *)&__identifier("?go@Rva008A2C60@@QAEXXZ"),
+};

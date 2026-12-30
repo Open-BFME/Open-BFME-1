@@ -148,8 +148,8 @@ private:
 extern GameSpyPeerMessageQueueInterface *TheGameSpyPeerMessageQueue;
 extern GameSpyPSMessageQueueInterface *TheGameSpyPSMessageQueue;
 UnsignedInt localIP = 0;
-extern char g_Va012F71D0[256];
-extern char g_Va012F72D0[256];
+char g_Va012F71D0[256];
+char g_Va012F72D0[256];
 
 Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverPort, UnsignedInt &address);
 void listGroupRoomsCallback(PEER peer, Int success, Int groupID, void *server, const char *name,

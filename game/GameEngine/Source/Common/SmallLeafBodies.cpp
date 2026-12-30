@@ -339,7 +339,12 @@ void Rva006E7050StoreFlag( unsigned char value )
 extern "C" int bfmeTabEAC[];
 #define g_Va011098B0 bfmeTabEAC
 extern int g_Va012B49FC[];
-extern int g_Va012BBD98[];
+int g_Va012BBD98[ 18 ] =
+{
+	0x002, 0x042, 0x102, 0x142, 0x202, 0x242,
+	0x012, 0x052, 0x112, 0x152, 0x212, 0x252,
+	0x004, 0x044, 0x104, 0x144, 0x204, 0x244,
+};
 extern "C" int __identifier("?W3DShadersPassCount@@3PAHA")[17];
 #define g_Va012F9C40 __identifier("?W3DShadersPassCount@@3PAHA")
 extern "C" int __identifier("?RenderStates@DX8Wrapper@@1PAIA")[];

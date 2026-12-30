@@ -222,3 +222,10 @@ extern "C" void * const __identifier("?g_table_0077D4F0@@3HA")[24] =
 	(void *)"NumSegments", (void *)&__identifier("?parseUnsignedInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x1C,
 	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
 };
+
+// retail 0x011231DC, read from the retail image.
+extern "C" void * const __identifier("?g_table_007594E0@@3HA")[8] =
+{
+	(void *)"ModelName", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x8,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

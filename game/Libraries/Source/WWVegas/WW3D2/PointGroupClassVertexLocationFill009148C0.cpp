@@ -430,3 +430,14 @@ void PointGroupClass::rva009148C0(Vector3 *point_loc, float *point_size, unsigne
 			break;
 	}
 }
+
+// retail 0x012D6EE8; plain floats, since Vector3 has a constructor.
+extern "C" float __identifier("?g_Va012D6EE8@@3PAY02VVector3@@A")[18] =
+{
+	0.5f, 0.0f, -1.0f,
+	1.0f, 1.0f, -1.0f,
+	0.0f, 1.0f, -1.0f,
+	1.0f, -0.5f, -1.0f,
+	2.7f, 2.0f, -1.0f,
+	-0.7f, 2.0f, -1.0f,
+};

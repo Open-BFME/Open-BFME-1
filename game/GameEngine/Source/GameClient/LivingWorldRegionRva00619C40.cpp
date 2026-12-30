@@ -17,7 +17,9 @@ struct Rva00619C40Entry {
 class Rva000E15A0 { public: bool method(NameKeyType,unsigned int *); };
 class PlayerTemplateStore;
 extern PlayerTemplateStore *ThePlayerTemplateStore;
-extern GameInfo *Rva012F7090;
+// GameLogicLoadAllObjects0038F7B0.cpp owns this pointer under its address name.
+extern "C" GameInfo *__identifier("?g_Va012F7090@@3PAXA");
+#define Rva012F7090 __identifier("?g_Va012F7090@@3PAXA")
 void __stdcall rva00619C40(Rva00619C40Entry *entry,int index,const AsciiString &name) {
     GameSlot slot;
     slot.reset();

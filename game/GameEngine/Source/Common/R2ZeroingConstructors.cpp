@@ -663,3 +663,31 @@ Rva00787380::Rva00787380()
 	m_at0C = 0;
 	m_at10 = 0;
 }
+
+// retail 0x01083CFC, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_000cd500@@UAEPAXI@Z")();
+extern "C" void __identifier("?Rva000CBA70Noop@@YAXXZ")();
+extern "C" void __identifier("?name@Rva000CBA80Named@@QBEPBDXZ")();
+extern "C" void __identifier("?xfer@BfmeHostBR@@QAEXPAVXfer@@@Z")();
+extern "C" void * const __identifier("?R2Data01083CFC@@3HA")[4] =
+{
+	(void *)&__identifier("??_GGen_dtor_000cd500@@UAEPAXI@Z"),
+	(void *)&__identifier("?Rva000CBA70Noop@@YAXXZ"),
+	(void *)&__identifier("?name@Rva000CBA80Named@@QBEPBDXZ"),
+	(void *)&__identifier("?xfer@BfmeHostBR@@QAEXPAVXfer@@@Z"),
+};
+
+// retail 0x01126B2C, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_007883a0@@UAEPAXI@Z")();
+extern "C" void __identifier("?m@Gen_007876f0@@QAEIXZ")();
+extern "C" void __identifier("?body@Rva00782D70Body@@QBEHXZ")();
+extern "C" void __identifier("?body@Rva00782D80Body@@QBEHXZ")();
+extern "C" void __identifier("?m@Gen_00787700@@QAEPAXXZ")();
+extern "C" void * const __identifier("?R2Data01126B2C@@3HA")[5] =
+{
+	(void *)&__identifier("??_GGen_dtor_007883a0@@UAEPAXI@Z"),
+	(void *)&__identifier("?m@Gen_007876f0@@QAEIXZ"),
+	(void *)&__identifier("?body@Rva00782D70Body@@QBEHXZ"),
+	(void *)&__identifier("?body@Rva00782D80Body@@QBEHXZ"),
+	(void *)&__identifier("?m@Gen_00787700@@QAEPAXXZ"),
+};

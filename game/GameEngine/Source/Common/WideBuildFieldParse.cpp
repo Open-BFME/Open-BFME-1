@@ -288,3 +288,17 @@ extern "C" void * const __identifier("?WideTbl0077DB40@@3QBVWideFieldParse@@B")[
 	(void *)"SupplyBonePrefix", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x15C,
 	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
 };
+
+// retail 0x011258D8, read from the retail image.
+extern "C" void __identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseVelocityReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?WideTbl0077E070@@3QBVWideFieldParse@@B")[24] =
+{
+	(void *)"TreadDebrisLeft", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x15C,
+	(void *)"TreadDebrisRight", (void *)&__identifier("?parseAsciiString@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x160,
+	(void *)"TreadAnimationRate", (void *)&__identifier("?parseVelocityReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x164,
+	(void *)"TreadPivotSpeedFraction", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x168,
+	(void *)"TreadDriveSpeedFraction", (void *)&__identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x16C,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

@@ -32,7 +32,7 @@ struct IdleHandlerSlot
 	void *m_ref;        // +0x04
 };
 
-extern IdleHandlerSlot g_Rva0130A7B0Idle[ 16 ];
+IdleHandlerSlot g_Rva0130A7B0Idle[ 16 ];
 
 // The tick the pump at 0x007F8C90 will next run at.
 unsigned int g_Rva0130A850Next = 0;		// retail 0x0130A850
@@ -43,13 +43,17 @@ extern "C" unsigned int Rva007FEA00(void);                 // 0x007FEA00
 // the 0x10-byte buffer handed to the 'macx' selector, 0x0130A840 the fourteen
 // bytes of text written over it.  They are 0x10 apart, so the buffer is exactly
 // the size the call declares.
-extern unsigned char g_Rva0130A830Mac[ 0x10 ];
-extern char g_Rva0130A840Text[ 0x10 ];
+unsigned char g_Rva0130A830Mac[ 0x10 ];
+char g_Rva0130A840Text[ 0x10 ];
 
 // "0123456789abcdef" at 0x0112B918, sixteen bytes with NO terminator -- the
-// next literal in .rdata starts immediately after it.  An extern is the only
-// honest spelling; a string literal here would be seventeen bytes.
-extern const char g_Rva0112B918HexDigits[];
+// next literal in .rdata starts immediately after it, so it is spelled per
+// character; a string literal here would be seventeen bytes.
+extern const char g_Rva0112B918HexDigits[ 16 ] =
+{
+	'0', '1', '2', '3', '4', '5', '6', '7',
+	'8', '9', 'a', 'b', 'c', 'd', 'e', 'f',
+};
 
 // The default parameter string 0x007EB380 substitutes for a null one.
 extern char g_Rva0130A59CDefault[];

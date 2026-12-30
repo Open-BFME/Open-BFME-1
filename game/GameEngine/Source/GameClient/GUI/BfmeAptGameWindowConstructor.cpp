@@ -21,7 +21,7 @@ extern "C" void _ReadWriteBarrier( void );
 
 extern "C" void *__identifier("??_7S4Owner@@6B@")[];
 extern "C" void *__identifier("??_7_bfme_AptGameWindow@@6BGameWindow@@@")[];
-extern "C" void *__identifier("??_7_bfme_AptGameWindow@@6BGen_dtor_004654c0Base@@@")[];
+extern "C" void * const __identifier("??_7_bfme_AptGameWindow@@6BGen_dtor_004654c0Base@@@")[1];
 
 class _bfme_AptGameWindow
 {
@@ -60,3 +60,10 @@ _bfme_AptGameWindow::_bfme_AptGameWindow( void *context )
 	*(unsigned char *)( (char *)this + 0x254 ) = 0;
 	*(unsigned int *)( (char *)this + 0x250 ) = 0xFFFFFFFF;
 }
+
+// retail 0x010F7118, read from the retail image.
+extern "C" void __identifier("?handle@Rva00465420@@WCBI@AEXXZ")();
+extern "C" void * const __identifier("??_7_bfme_AptGameWindow@@6BGen_dtor_004654c0Base@@@")[1] =
+{
+	(void *)&__identifier("?handle@Rva00465420@@WCBI@AEXXZ"),
+};

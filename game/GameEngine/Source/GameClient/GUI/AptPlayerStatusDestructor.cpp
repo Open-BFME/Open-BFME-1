@@ -206,3 +206,10 @@ AptPlayerStatus::~AptPlayerStatus()
 		_bfme_closeAptScreen(callback);
 	}
 }
+
+// retail 0x01106DE8, read from the retail image.
+extern "C" void __identifier("?handle@Rva0052C040@@WCBI@AEXXZ")();
+extern "C" void * const __identifier("?BfmeAptScreenObjectivesSecondaryVftable@@3PAPBXA")[1] =
+{
+	(void *)&__identifier("?handle@Rva0052C040@@WCBI@AEXXZ"),
+};

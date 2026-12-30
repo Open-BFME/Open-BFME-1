@@ -248,7 +248,7 @@ extern "C" const void *__identifier("??_7BfmeAptScreenQuitMenu@@6BBfmeAptScreenQ
 #define BfmeAptScreenQuitMenuSecondaryVftable __identifier("??_7BfmeAptScreenQuitMenu@@6BBfmeAptScreenQuitMenuSecondary@@@")
 class BfmeAptScreenQuitMenu;
 BfmeAptScreenQuitMenu *g_obj12F4B40 = 0;
-extern const char *g_012B7E30;
+const char *g_012B7E30 = "HasFocus";
 
 class __declspec(novtable) __multiple_inheritance BfmeAptScreenQuitMenu
 	: public _bfme_AptGameWindow, public BfmeAptFunctorMarker

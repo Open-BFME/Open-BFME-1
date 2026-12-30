@@ -357,3 +357,6 @@ void Glo00EF4988::h005143D0()
         }
     }
 }
+
+// retail 0x01106F04. Named apart from the extern above, so the reads stay reads.
+extern "C" const int __identifier("?Rva01106F04@@3HB") = 2;

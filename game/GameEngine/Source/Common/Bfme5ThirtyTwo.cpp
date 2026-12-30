@@ -147,3 +147,31 @@ int *Gen_008321B0::bfmeLookup(const unsigned int *key) const
 
 	return 0;
 }
+
+// retail 0x0112D210, read from the retail image.
+extern "C" void __identifier("?bfmeDelVIH@BfmeThingVIH@@QAEPAXI@Z")();
+extern "C" void __identifier("?get@Rva0081E4D0DwordField@@QBEHXZ")();
+extern "C" int __cdecl _purecall(void);
+extern "C" void __identifier("?bfmeGoCT@BfmeThingCT@@QAEXXZ")();
+extern "C" void * const __identifier("?g_bfmeVtableCZ@@3PAHA")[19] =
+{
+	(void *)&__identifier("?bfmeDelVIH@BfmeThingVIH@@QAEPAXI@Z"),
+	(void *)&__identifier("?get@Rva0081E4D0DwordField@@QBEHXZ"),
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&__identifier("?bfmeGoCT@BfmeThingCT@@QAEXXZ"),
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+};
