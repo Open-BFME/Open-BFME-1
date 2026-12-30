@@ -120935,7 +120935,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_00a8e853@@YAXXZ,,0x00A8E853,5,game/gen_small/gthunks_086.cpp,matched,gen-thunk;gap;target=0x00A89B69
 ?j_00aa7f7c@@YAXXZ,,0x00AA7F7C,5,game/gen_small/thunks_037.cpp,matched,gen-thunk;target=FUN_00ea7d2a
 ?jcopy_block_row@D3DX@@YGXPAY0EA@F0I@Z,,0x00AAAAF0,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jutils.obj
-?jcopy_sample_rows@D3DX@@YGXPAPAEH0HHI@Z,,0x00AAAAA0,72,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jutils.obj
 ?ji_0007b670@@YAXXZ,,0x0007B670,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x01359218;target=~exception
 ?ji_00336760@@YAXXZ,,0x00336760,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x01359218;target=~exception
 ?ji_00339090@@YAXXZ,,0x00339090,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x01359218;target=~exception
@@ -173656,3 +173655,4 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ??_GObjectHelper@@MAEPAXI@Z,,0x001C0E70,30,game/GameEngine/Source/GameLogic/Object/Helper/ObjectHelperCtor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/143-small-bodies-own-names.md;own C++ body; caller name already pinned here;model=claude-opus-5-6;host=nobara-pc
 _report_failure,,0x009F74C3,49,game/Libraries/Source/CRT/VS2003/security_cookie_report.cpp,matched,MSVC 7.1 secchk.obj failure handler. Local archive member replaced by an externally linkable C++ provider. BFME1 retail confirms the 49B SEH extent through the ExitProcess import. BFME2 donor e2e99959.;model=GPT-6;host=stormheim56
 @__security_check_cookie@4,,0x009F74F4,14,game/Libraries/Source/CRT/VS2003/security_cookie_check.cpp,matched,MSVC 7.1 secchk.obj /GS helper. ECX checked against cookie VA 012DBDB0. JNE over RET to tail jump to _report_failure at 009F74C3. ends at 009F7502. BFME2 e2e99959 confirms fastcall ABI. VC7.1 requires an explicit fast return to preserve branch order.;model=GPT-6;host=stormheim56
+?jcopy_sample_rows@D3DX@@YGXPAPAEH0HHI@Z,,0x00AAAAA0,72,game/Libraries/Source/D3DX9/D3DXJpegUtils.cpp,matched,Summer 2003 d3dx9.lib jutils.obj. Same stdcall symbol and 72B through retail RET before alignment. Copy sample rows using separate source and destination row offsets. Advance the two row pointers after each copy. No matching implementation in BFME 2 e2e99959 Code or d4b755ce src/Code or Zero Hour GeneralsMD.;model=GPT-6;host=stormheim56
