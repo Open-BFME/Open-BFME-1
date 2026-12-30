@@ -61,4 +61,12 @@ void __stdcall jpeg_abort(jpeg_common_struct* cinfo)
     }
 }
 
+void __stdcall jpeg_destroy(jpeg_common_struct* cinfo)
+{
+    if (cinfo->mem)
+        cinfo->mem->self_destruct(cinfo);
+    cinfo->mem = 0;
+    cinfo->global_state = 0;
+}
+
 } // namespace D3DX
