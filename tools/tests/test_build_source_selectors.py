@@ -34,12 +34,16 @@ def check_complete_path_and_partial_selectors(tmp_path):
             assert selected("missing.cpp") == []
             with patch.object(build, "ensure_case_shims"), \
                  patch.object(build, "verify_source_claims"), \
-                 patch.object(build, "verify_functions"), \
+                 patch.object(build, "verify_functions") as functions, \
                  patch.object(build, "load_function_rows", return_value=rows), \
+                 patch("data_rows.load", return_value=[]), \
+                 patch("body_guard.verify") as guard, \
                  patch.object(build, "verify_string_refs") as strings, \
                  patch.object(build, "verify_constant_refs") as constants, \
                  patch.object(build, "verify_dir32_addresses") as addresses:
                 build.main([source])
+                functions.assert_called_once_with([source], selected_rows=[rows[0]])
+                guard.assert_called_once_with([rows[0]])
                 strings.assert_called_once_with([rows[0]])
                 constants.assert_called_once_with([rows[0]])
                 addresses.assert_called_once_with([rows[0]])
@@ -69,12 +73,15 @@ class BuildSourceSelectorTests(unittest.TestCase):
              patch.object(build, "verify_source_claims") as source_claims, \
              patch.object(build, "verify_functions") as functions, \
              patch.object(build, "load_function_rows", return_value=rows), \
+             patch("data_rows.load", return_value=[]), \
+             patch("body_guard.verify") as guard, \
              patch.object(build, "verify_string_refs") as strings, \
              patch.object(build, "verify_constant_refs") as constants, \
              patch.object(build, "verify_dir32_addresses") as addresses:
             build.main(["source:" + source, selector])
             source_claims.assert_called_once_with(["source:" + source, selector])
             functions.assert_called_once_with([selector], selected_rows=[rows[0]])
+            guard.assert_called_once_with([rows[0]])
             strings.assert_called_once_with([rows[0]])
             constants.assert_called_once_with([rows[0]])
             addresses.assert_called_once_with([rows[0]])
