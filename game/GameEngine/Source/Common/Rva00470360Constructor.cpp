@@ -17,6 +17,7 @@
 #include "Common/AsciiString.h"
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?fitWindow004703F0@Rva00470360@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("??_GRva00470360@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GWindowLayout@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
@@ -73,20 +74,20 @@ class BfmeQuickMatchScreenBase
 {
 public:
 	BfmeQuickMatchScreenBase( void *screen );
+	virtual void tableSlot00() = 0;
 	virtual ~BfmeQuickMatchScreenBase();
 
 	unsigned char m_pad04[ 4 ];
 	int m_bfme08;
 	unsigned char m_pad0C[ 0x24 - 0xC ];
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GWindowLayout@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( tableSlot02, BfmeQuickMatchScreenBase, "?runUpdate@WindowLayout@@QAEXPAX@Z" )
-	BFME_TABLE_SLOT( tableSlot03, BfmeQuickMatchScreenBase, "?runShutdown@WindowLayout@@UAEXPAX@Z" )
-	BFME_TABLE_SLOT( tableSlot04, BfmeQuickMatchScreenBase, "?hide@WindowLayout@@QAEX_N@Z" )
-	BFME_TABLE_SLOT( tableSlot05, BfmeQuickMatchScreenBase, "?bringForward@WindowLayout@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot06, BfmeQuickMatchScreenBase, "?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z" )
-	BFME_TABLE_SLOT( tableSlot07, BfmeQuickMatchScreenBase, "?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z" )
-	BFME_TABLE_SLOT( tableSlot08, BfmeQuickMatchScreenBase, "?destroyWindows@WindowLayout@@UAEXXZ" )
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
+	virtual void tableSlot04() = 0;
+	virtual void tableSlot05() = 0;
+	virtual void tableSlot06() = 0;
+	virtual void tableSlot07() = 0;
+	virtual void tableSlot08() = 0;
 };
 
 // Retail's unwind funclet destroys the base subobject through ILT 0x0001FF0A,
@@ -107,9 +108,15 @@ public:
 
 	GameWindow *m_window;
 	bool m_registered;
-	BFME_TABLE_SLOT( tableSlot01, BfmeQuickMatchScreenBase, "??_GRva00470360@@UAEPAXI@Z" )
+	// Retail 0x010F74E8: slot 0 -> 0x004703F0 (?fitWindow004703F0@Rva00470360@@UAEXH@Z), slot 1 -> 0x004705F0 (??_GRva00470360@@UAEPAXI@Z)
+	BFME_TABLE_SLOT( tableSlot00, BfmeQuickMatchScreenBase, "?fitWindow004703F0@Rva00470360@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeQuickMatchScreenBase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot03, BfmeQuickMatchScreenBase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, BfmeQuickMatchScreenBase, "?hide@WindowLayout@@QAEX_N@Z" )
+	BFME_TABLE_SLOT( tableSlot05, BfmeQuickMatchScreenBase, "?bringForward@WindowLayout@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot06, BfmeQuickMatchScreenBase, "?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot07, BfmeQuickMatchScreenBase, "?removeWindow@WindowLayout@@UAEXPAVGameWindow@@@Z" )
+	BFME_TABLE_SLOT( tableSlot08, BfmeQuickMatchScreenBase, "?destroyWindows@WindowLayout@@UAEXXZ" )
 };
 
 Rva00470360::Rva00470360( void *screen ) : Rva0001FF0ABase( screen )

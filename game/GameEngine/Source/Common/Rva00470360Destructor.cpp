@@ -13,6 +13,7 @@
 // a member call so the compiler reloads ecx=esi itself, matching retail.
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?fitWindow004703F0@Rva00470360@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("??_GRva00470360@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?addWindow@WindowLayout@@QAEXPAVGameWindow@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z")() throw(...);
@@ -43,12 +44,12 @@ extern WindowManager *g_rva012F19E8WindowManager;
 class Rva0001FF0ABase
 {
 public:
+	virtual void tableSlot00() = 0;
 	virtual ~Rva0001FF0ABase();
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001ff0a@@YAXXZ. The
 	// stub jumps to a matched body under another name, so bind that body.
 	#pragma comment(linker, "/alternatename:??1Rva0001FF0ABase@@UAE@XZ=??1WindowLayout@@UAE@XZ")
 	BFME_TABLE_BASE
-	virtual void tableSlot01() = 0;
 	virtual void tableSlot02() = 0;
 	virtual void tableSlot03() = 0;
 	virtual void tableSlot04() = 0;
@@ -86,7 +87,8 @@ private:
 	unsigned char m_pad[ 0x24 - 4 ];
 	Rva00470360Inner *m_ptr;
 public:
-	BFME_TABLE_SLOT( tableSlot01, Rva0001FF0ABase, "??_GRva00470360@@UAEPAXI@Z" )
+	// Retail 0x010F74E8: slot 0 -> 0x004703F0 (?fitWindow004703F0@Rva00470360@@UAEXH@Z), slot 1 -> 0x004705F0 (??_GRva00470360@@UAEPAXI@Z)
+	BFME_TABLE_SLOT( tableSlot00, Rva0001FF0ABase, "?fitWindow004703F0@Rva00470360@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Rva0001FF0ABase, "?bfmeCloseZE@BfmeOwnerZE@@QAEXPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot03, Rva0001FF0ABase, "?bfmeCloseAllXP@BfmeHostXP@@QAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot04, Rva0001FF0ABase, "?hide@WindowLayout@@QAEX_N@Z" )

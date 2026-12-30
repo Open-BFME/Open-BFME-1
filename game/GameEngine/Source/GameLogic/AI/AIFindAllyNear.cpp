@@ -13,6 +13,8 @@
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?bfmeTestHN@BfmeCheckHN@@QAE_NPAVBfmeVec3HN@@@Z")() throw(...);
+extern "C" void __identifier("?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeDiffers@Gen_001DD250@@QBEEH@Z")() throw(...);
 
 class Object
 {
@@ -59,7 +61,14 @@ public:
 class Rva00260180SelfFilter : public PartitionFilter
 {
 public:
-	virtual bool Allow(const Object &) const;
+	// Retail 0x01095724 slot 1: 0x001DD250 (?bfmeDiffers@Gen_001DD250@@QBEEH@Z)
+	virtual bool Allow(const Object &object) const
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); bool (Body::*member)(const Object &) const; } call;
+		call.symbol = &__identifier("?bfmeDiffers@Gen_001DD250@@QBEEH@Z");
+		return (reinterpret_cast<const Body *>(this)->*call.member)(object);
+	}
 	Rva00260180SelfFilter(Object *object)
 	{
 		m_object = object;
@@ -85,7 +94,14 @@ public:
 class BfmeObjEQT : public PartitionFilter
 {
 public:
-	virtual bool Allow(const Object &) const;
+	// Retail 0x010956B0 slot 1: 0x001DD8F0 (?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z)
+	virtual bool Allow(const Object &object) const
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); bool (Body::*member)(const Object &) const; } call;
+		call.symbol = &__identifier("?Allow@PartitionFilterLineOfSight@@UBE_NABVObject@@@Z");
+		return (reinterpret_cast<const Body *>(this)->*call.member)(object);
+	}
 	BfmeObjEQT(Object *object)
 	{
 		m_object = object;
