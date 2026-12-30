@@ -16,6 +16,7 @@ extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() thro
 extern "C" void __identifier("?dup_0048cd30@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0048CD40NoOp@@YAXXZ")() throw(...);
 extern "C" void __identifier("?setWindow@Rva0048D2D0Input@@QAEXPAVGameWindow@@@Z")() throw(...);
+extern "C" void __identifier("?deactivate@Rva0048CD50Input@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?decrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?incrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?test@Rva0048CDD0CounterNotify@@QBEHXZ")() throw(...);
@@ -136,7 +137,7 @@ public:
 	BFME_TABLE_SLOT( getCandidatePageStart, SubsystemInterface, "?m@Gen_0048d1a0@@QAEHXZ" )
 	BFME_TABLE_SLOT( serviceIMEMessage, SubsystemInterface, "?serviceIMEMessage@IMEManager@@UAE_NPAXIHH@Z" )
 	BFME_TABLE_SLOT( result, SubsystemInterface, "?get@Rva0048CDC0DwordField@@QBEHXZ" )
-	virtual void detatch();
+	BFME_TABLE_SLOT( detatch, SubsystemInterface, "?deactivate@Rva0048CD50Input@@QAEXXZ" )
 
 private:
 	int m_result;                                      // +0x08

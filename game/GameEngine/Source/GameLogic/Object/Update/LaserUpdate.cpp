@@ -81,6 +81,7 @@ LaserUpdateModuleData::LaserUpdateModuleData()
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/LaserUpdateCtorThunk.cpp
 // ??0LaserUpdate@@ present-unmatched
+#if 0 // unmatched ZH copy emits non-retail 2-vtable ??0ClientUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z
 LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientUpdateModule( thing, moduleData )
 {
 	//Added By Sadullah Nader
@@ -101,7 +102,8 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 	m_parentID = INVALID_DRAWABLE_ID;
 	m_targetID = INVALID_DRAWABLE_ID;
 	m_parentBoneName.clear();
-} 
+}
+#endif
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

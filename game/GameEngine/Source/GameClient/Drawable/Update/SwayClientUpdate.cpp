@@ -34,6 +34,11 @@
 // retail's 0x003BC600 (+0xD4) and emits that COMDAT copy; rename it so only
 // retail-equal copies carry the name. Inlined calls are unchanged.
 #define getInstanceMatrix getInstanceMatrix_LocalView
+// This unit's inline ClientUpdateModule ctor emits a non-retail 32-byte
+// ??0ClientUpdateModule@@QAE@PAVThing@@PBVModuleData@@@Z COMDAT ahead of
+// DrawableModule::DrawableModule (0x00113DA0 via ILT 0x00002874); rename it
+// locally so only the retail target carries the name.
+#define ClientUpdateModule ClientUpdateModule_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "GameClient/Drawable.h"
