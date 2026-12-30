@@ -136751,7 +136751,6 @@ _d3dx_inflate_codes@12,,0x00AD45A3,1367,inputs/vendor/d3dx9/d3dx9.lib,matched,ve
 _d3dx_inflate_codes_free@8,,0x00AD4AFA,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infcodes.obj
 _d3dx_inflate_codes_new@20,,0x00AD4570,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infcodes.obj
 _d3dx_inflate_fast@24,,0x00AD513F,706,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inffast.obj
-_d3dx_inflate_flush@12,,0x00AD502E,273,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infutil.obj
 _d3dx_inflate_set_dictionary@12,,0x00ACFEF6,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
 _d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
@@ -173656,3 +173655,4 @@ _d3dx_zcfree@8,,0x00ACF67D,22,game/Libraries/Source/D3DX9/D3DXDefaultAllocator.c
 ?Alloc@CAlloc@D3DXCore@@QAEPAEII@Z,,0x00A684B9,197,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 197B. 197-byte allocation method. VirtualAlloc at +4A +6E +B9. Checked real CNode caller at two link bases.;model=GPT-6;host=stormheim56
 _d3dx_adler32@12,,0x00ACDDB0,283,game/Libraries/Source/D3DX9/D3DXAdler32.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;adler32.obj 283B. Adapted the local zlib 1.1.4 Adler-32 loop to D3DX stdcall. No relocations through RET 12.;model=GPT-6;host=stormheim56
 _d3dx_crc32@12,,0x00AABF88,245,game/Libraries/Source/D3DX9/D3DXCrc32.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;crc32.obj 245B. Eight bulk and one tail table references to VA 01158EE8. Verified linked PNG provider at two bases.;model=GPT-6;host=stormheim56
+_d3dx_inflate_flush@12,,0x00AD502E,273,game/Libraries/Source/D3DX9/D3DXInflateFlush.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infutil.obj 273B. Two window segments. Callback at +38. Inlined copies. Table at VA 012E5FC8.;model=GPT-6;host=stormheim56
