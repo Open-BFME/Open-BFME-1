@@ -15,10 +15,12 @@
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 extern "C" void __identifier( "??_GGen_dtor_00212c40@@UAEPAXI@Z" )() throw( ... );
 
-class BaikonurLaunchPowerModuleDataBase
+// 0x002149D0 (via ILT 0x0003C556) is ??0RespawnBodyModuleData@@QAE@XZ
+// (RespawnBodyModuleDataCtorThunk.cpp).
+class RespawnBodyModuleData
 {
 public:
-	BaikonurLaunchPowerModuleDataBase();
+	RespawnBodyModuleData();
 
 	virtual void moduleDataSlot00() = 0;
 
@@ -27,12 +29,12 @@ private:
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BaikonurLaunchPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( BaikonurLaunchPowerModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RespawnBodyModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( RespawnBodyModuleData )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/BaikonurLaunchPower.h
-class BaikonurLaunchPowerModuleData : public BaikonurLaunchPowerModuleDataBase
+class BaikonurLaunchPowerModuleData : public RespawnBodyModuleData
 {
 public:
 	BaikonurLaunchPowerModuleData();
@@ -45,7 +47,7 @@ private:
 	int m_unmodelled_74;					// +0x74
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, BaikonurLaunchPowerModuleDataBase, "??_GGen_dtor_00212c40@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot00, RespawnBodyModuleData, "??_GGen_dtor_00212c40@@UAEPAXI@Z" )
 };
 
 BaikonurLaunchPowerModuleData::BaikonurLaunchPowerModuleData()

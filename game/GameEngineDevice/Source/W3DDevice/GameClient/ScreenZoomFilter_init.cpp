@@ -43,11 +43,12 @@ extern char Rva00F071D4Target986B[];
 
 int bfmeCheck986B(void);
 
-class BfmeShaderLoader16
+// Matched body at 0x00718B70 (game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeShaderLoader.cpp).
+extern "C" void __identifier("?LoadAndCreateD3DShader@Rva00718B70ShaderLoader@@SAJPBDPAK@Z")() throw(...);
+static __forceinline int loadAndCreateD3DShader_Call(const char *filename, unsigned int *shader)
 {
-public:
-	static int LoadAndCreateD3DShader(const char *filename, unsigned int *shader);
-};
+	return ((int (__cdecl *)(const char *, unsigned int *))__identifier("?LoadAndCreateD3DShader@Rva00718B70ShaderLoader@@SAJPBDPAK@Z"))(filename, shader);
+}
 
 class ScreenZoomFilter
 {
@@ -73,7 +74,7 @@ int ScreenZoomFilter::init()
 		{
 			if (res >= 3)
 			{
-				hr = BfmeShaderLoader16::LoadAndCreateD3DShader("shaders\\monochromezoom.nvp", &m_shader);
+				hr = loadAndCreateD3DShader_Call("shaders\\monochromezoom.nvp", &m_shader);
 				if (hr < 0)
 					return 0;
 				g_bfmePtr986B = Rva00F071D4Target986B;

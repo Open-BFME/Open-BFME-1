@@ -37,6 +37,16 @@ struct Rva0061B4B0Element
 	}
 };
 
+// Matched bodies under their ledgered names:
+// - 0x0061ABC0 (via ILT 0x00022395, game/gen_small/thunks_016.cpp) ->
+//   ??$_Construct@U?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@0@ABU10@@Z
+//   (game/gen_small/tgrid_119.cpp)
+// - 0x0061AE10 (direct) ->
+//   ?_M_insert_overflow@?$vector@URva0061AE10Element@_STL@@V?$allocator@URva0061AE10Element@_STL@@@2@@_STL@@IAEXPAURva0061AE10Element@2@ABU32@ABU__false_type@2@I_N@Z
+//   (game/Libraries/Source/WWVegas/WWLib/RvaVectorInsertOverflow287.cpp)
+extern void j_00022395(void);
+extern "C" void __identifier("?_M_insert_overflow@?$vector@URva0061AE10Element@_STL@@V?$allocator@URva0061AE10Element@_STL@@@2@@_STL@@IAEXPAURva0061AE10Element@2@ABU32@ABU__false_type@2@I_N@Z")() throw(...);
+
 namespace _STL
 {
 template <class Type>
@@ -49,7 +59,10 @@ struct __false_type
 };
 
 template <class Type>
-void __cdecl BfmeElementConstruct( Type *destination, const Type &value );
+static __forceinline void BfmeElementConstruct( Type *destination, const Type &value )
+{
+	((void (__cdecl *)( Type *, const Type & ))j_00022395)( destination, value );
+}
 
 template <class Type, class Allocator>
 class vector
@@ -69,13 +82,20 @@ public:
 		else
 		{
 			__false_type tag;
-			_M_insert_overflow( _M_finish, value, tag, 1, true );
+			_M_insert_overflow_Call( _M_finish, value, tag, 1, true );
 		}
 	}
 
 protected:
-	void _M_insert_overflow( Type *position, const Type &value,
-		const __false_type &, unsigned int fillLength, bool atEnd );
+	__forceinline void _M_insert_overflow_Call( Type *position, const Type &value,
+		const __false_type &tag, unsigned int fillLength, bool atEnd )
+	{
+		typedef void (vector::*InsertFn)( Type *, const Type &,
+			const __false_type &, unsigned int, bool );
+		union { void (*raw)(); InsertFn fn; } u;
+		u.raw = __identifier("?_M_insert_overflow@?$vector@URva0061AE10Element@_STL@@V?$allocator@URva0061AE10Element@_STL@@@2@@_STL@@IAEXPAURva0061AE10Element@2@ABU32@ABU__false_type@2@I_N@Z");
+		(this->*u.fn)( position, value, tag, fillLength, atEnd );
+	}
 
 	Type *_M_start;
 	Type *_M_finish;
@@ -108,7 +128,3 @@ void Rva003BAA70Owner::append( Rva003BAA70Record *record )
 
 	m_records.push_back( *value );
 }
-
-// Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@URva0061B4B0Element@@V?$allocator@URva0061B4B0Element@@@_STL@@@_STL@@IAEXPAURva0061B4B0Element@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@URva0061AE10Element@_STL@@V?$allocator@URva0061AE10Element@_STL@@@2@@_STL@@IAEXPAURva0061AE10Element@2@ABU32@ABU__false_type@2@I_N@Z")
-#pragma comment(linker, "/alternatename:??$BfmeElementConstruct@URva0061B4B0Element@@@_STL@@YAXPAURva0061B4B0Element@@ABU1@@Z=??$_Construct@U?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBUGen_t_0061abc0_k4@@UGen_t_0061abc0_p12cd@@@0@ABU10@@Z")

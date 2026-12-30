@@ -6,6 +6,9 @@
 // path is the allocator returning nothing, with the null propagated into the
 // store.
 
+// Retail 0x008BD020 is the CRT import wrapper ?ji_008bd020@@YAXXZ
+// (game/gen_small/imports_000.cpp).
+extern void ji_008bd020(void);
 extern void * (*Rva008C5D70Alloc)(unsigned int bytes);
 
 class BfmeThingBE
@@ -16,7 +19,10 @@ public:
 		return Rva008C5D70Alloc(bytes);
 	}
 
-	void operator delete(void *block);
+	__forceinline void operator delete(void *block)
+	{
+		((void (__cdecl *)(void *))ji_008bd020)(block);
+	}
 
 	BfmeThingBE(void);					// retail 0x008BE3B0
 

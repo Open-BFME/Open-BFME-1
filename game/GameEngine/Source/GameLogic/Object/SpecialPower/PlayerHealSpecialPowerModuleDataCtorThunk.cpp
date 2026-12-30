@@ -9,10 +9,12 @@
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 extern "C" void __identifier( "??_GGen_dtor_00263c60@@UAEPAXI@Z" )() throw( ... );
 
-class BfmeSpecialPowerModuleDataBase
+// 0x00268120 (via ILT 0x00015C44) is ??0RiderChangeContainModuleData@@QAE@XZ
+// (RiderChangeContainModuleData_ctor_Thunk.cpp).
+class RiderChangeContainModuleData
 {
 public:
-	BfmeSpecialPowerModuleDataBase();
+	RiderChangeContainModuleData();
 	virtual void moduleDataSlot00() = 0;
 
 private:
@@ -20,8 +22,8 @@ private:
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RiderChangeContainModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( RiderChangeContainModuleData )
 };
 
 struct PlayerHealObjectFilter
@@ -41,7 +43,7 @@ struct PlayerHealObjectFilter
 	}
 };
 
-class PlayerHealSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase
+class PlayerHealSpecialPowerModuleData : public RiderChangeContainModuleData
 {
 public:
 	PlayerHealSpecialPowerModuleData();
@@ -54,7 +56,7 @@ private:
 	unsigned int m_affectsSelf;       // +0x234
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GGen_dtor_00263c60@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot00, RiderChangeContainModuleData, "??_GGen_dtor_00263c60@@UAEPAXI@Z" )
 };
 
 // ??0PlayerHealSpecialPowerModuleData@@QAE@XZ

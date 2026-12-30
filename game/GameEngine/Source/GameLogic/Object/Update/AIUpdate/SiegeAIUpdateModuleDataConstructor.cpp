@@ -12,27 +12,29 @@
 extern "C" void __identifier( "??_GGen_dtor_002c5460@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )() throw( ... );
 
-class SiegeAIUpdateModuleDataBase
+// 0x0027EAE0 (via ILT 0x00048A3B) is ??0AIUpdateInterfaceModuleData@@QAE@XZ
+// (and 10 identical module-data ctors).
+class AIUpdateInterfaceModuleData
 {
 public:
-	SiegeAIUpdateModuleDataBase();
+	AIUpdateInterfaceModuleData();
 
 	virtual void moduleDataSlot00() = 0;
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SiegeAIUpdateModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( SiegeAIUpdateModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( AIUpdateInterfaceModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( AIUpdateInterfaceModuleData )
 };
 
-class SiegeAIUpdateModuleData : public SiegeAIUpdateModuleDataBase
+class SiegeAIUpdateModuleData : public AIUpdateInterfaceModuleData
 {
 public:
 	SiegeAIUpdateModuleData();
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, SiegeAIUpdateModuleDataBase, "??_GGen_dtor_002c5460@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( moduleDataSlot04, SiegeAIUpdateModuleDataBase, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
+	BFME_TABLE_SLOT( moduleDataSlot00, AIUpdateInterfaceModuleData, "??_GGen_dtor_002c5460@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot04, AIUpdateInterfaceModuleData, "?Rva00116950Slot4@AnimalAIUpdateModuleData@@UAE_NXZ" )
 };
 
 SiegeAIUpdateModuleData::SiegeAIUpdateModuleData()

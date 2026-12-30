@@ -40,10 +40,12 @@ public:
 class AnimationSoundModuleManager;
 extern AnimationSoundModuleManager *TheAnimationSoundModuleManager;
 
-class ASCB_RootBase
+// Retail 0x00113E60 (via ILT 0x0002B8C8) is ??1Rva0002B8C8TailBase@@UAE@XZ
+// (game/GameEngine/Source/GameClient/Drawable/Behavior/Rva0002B8C8TailBaseDestructor.cpp).
+class Rva0002B8C8TailBase
 {
 public:
-    virtual ~ASCB_RootBase();
+    virtual ~Rva0002B8C8TailBase();
 
 private:
     unsigned char m_pad[8];
@@ -72,22 +74,22 @@ public:
 	virtual void aSCB_IfaceSlot01() = 0;
 };
 
-class ASCB_MiddleBase : public ASCB_RootBase
+class ASCB_MiddleBase : public Rva0002B8C8TailBase
 {
 public:
     virtual ~ASCB_MiddleBase() {}
 public:
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot01, ASCB_RootBase, "?Rva00113990Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot02, ASCB_RootBase, "?name@Rva00113E50Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot03, ASCB_RootBase, "?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot05, ASCB_RootBase, "?m@Gen_00113b40@@QAEXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot06, ASCB_RootBase, "?Rva00113B50Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot07, ASCB_RootBase, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot08, ASCB_RootBase, "?b_00113b70@@YAXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot09, ASCB_RootBase, "?Rva00121CD0Ret12@@YGXPAX00@Z" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot10, ASCB_RootBase, "?Rva00121CE0Zero@@YAHXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot11, ASCB_RootBase, "?Rva00121D00Zero@@YAHXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot12, ASCB_RootBase, "?Rva00121CF0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot01, Rva0002B8C8TailBase, "?Rva00113990Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot02, Rva0002B8C8TailBase, "?name@Rva00113E50Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot03, Rva0002B8C8TailBase, "?invoke@Rva00113E70Caller@@QAEXPAVRva00113E70Target@@@Z" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot05, Rva0002B8C8TailBase, "?m@Gen_00113b40@@QAEXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot06, Rva0002B8C8TailBase, "?Rva00113B50Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot07, Rva0002B8C8TailBase, "?rva00113B60@W3DLightDraw@@UAEXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot08, Rva0002B8C8TailBase, "?b_00113b70@@YAXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot09, Rva0002B8C8TailBase, "?Rva00121CD0Ret12@@YGXPAX00@Z" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot10, Rva0002B8C8TailBase, "?Rva00121CE0Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot11, Rva0002B8C8TailBase, "?Rva00121D00Zero@@YAHXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot12, Rva0002B8C8TailBase, "?Rva00121CF0Zero@@YAHXZ" )
 };
 
 class AnimationSoundClientBehavior : public ASCB_MiddleBase, public ASCB_Iface
@@ -98,13 +100,13 @@ public:
 	BFME_TABLE_SLOT( ascbIfaceVslot, ASCB_Iface, "?n@Gen_00604be0@@QAEXXZ" )
 	BFME_TABLE_SLOT( aSCB_IfaceSlot01, ASCB_Iface, "?detach@U4Inner00604C00@@QAEXXZ" )
 public:
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot01, ASCB_RootBase, "?Rva00604F70Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot02, ASCB_RootBase, "?m@Gen_00604bc0@@QAEIXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot03, ASCB_RootBase, "?invoke@Rva00604F40CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot04, ASCB_RootBase, "?getModuleNameKey@AnimationSoundClientBehavior@@UBE?AW4NameKeyType@@XZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot05, ASCB_RootBase, "?Rva00604ED0@@YAXXZ" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot09, ASCB_RootBase, "?reactToTransformChange@Rva00604EE0Module@@QAEXPAXPBVCoord3D@@M@Z" )
-	BFME_TABLE_SLOT( aSCB_RootBaseSlot10, ASCB_RootBase, "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot01, Rva0002B8C8TailBase, "?Rva00604F70Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot02, Rva0002B8C8TailBase, "?m@Gen_00604bc0@@QAEIXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot03, Rva0002B8C8TailBase, "?invoke@Rva00604F40CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot04, Rva0002B8C8TailBase, "?getModuleNameKey@AnimationSoundClientBehavior@@UBE?AW4NameKeyType@@XZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot05, Rva0002B8C8TailBase, "?Rva00604ED0@@YAXXZ" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot09, Rva0002B8C8TailBase, "?reactToTransformChange@Rva00604EE0Module@@QAEXPAXPBVCoord3D@@M@Z" )
+	BFME_TABLE_SLOT( aSCB_RootBaseSlot10, Rva0002B8C8TailBase, "?getRopeDrawInterface@W3DRopeDraw@@UAEPAVRopeDrawInterface@@XZ" )
 };
 
 // ??1AnimationSoundClientBehavior@@MAE@XZ
