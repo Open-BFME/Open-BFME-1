@@ -20,22 +20,56 @@ the continuation label and left only 14 float checks. Binding the same
 expression to a local const bool before the branch kept the original
 continuation label and all 24 float checks with the unchanged ledger.
 
-## Keep the current element across token reads with out-of-line constructors (2026-12-30)
+## A loop keeps the wrong pointer in a register when a callee's inline body is hidden (2026-12-30)
 
-In `game/GameEngine/Source/Common/System/GeometryParseOther.cpp` at 0x00880780,
-the sphere constructor creates one shape and the parsing loop never resizes
-its vector. VC7.1 with `/O2 /Ob2 /EHs-c-` kept the INI pointer in EBP and
-spilled a reference to that shape when both constructors were declared
-out of line. The loop with a plain pointer local at its tail gave 487 bytes.
+`GeometryInfo::parseGeometryOther` (0x00880780, `game/Libraries/Source/geometry/Geometry.cpp`,
+VC7.1 `/O2 /EHs-c-`) builds a local GeometryInfo, takes a reference to its first
+shape and reads tokens in a loop. With the GeometryInfo constructors only
+declared, the plain loop was 487 bytes: the INI pointer sat in EBP and the shape
+reference was spilled. Retail keeps the shape in EBP and reloads the INI pointer.
 
-Bind the shape reference once inside the first-token guard. At the loop tail,
-read the INI parameter once with `INI *const next = static_cast<INI *volatile &>(ini);`
-and use that local for both the separator and token calls. In this unit VC7.1
-then kept the shape pointer in EBP and reloaded the INI pointer into ECX.
-The 0x5c frame, 468 bytes and 26 relocations matched while the constructors
-remained external. Reloading the receiver alone and still reading the
-separator through the original parameter produced two loads and 472 bytes.
-This depends on the element remaining valid across calls.
+Measured fix: define the two constructors inline in the header, as retail has
+them (their selected copies live in another unit's address range), and leave the
+copy constructor to the compiler. The same plain source then gives retail's 468
+bytes and 26 relocations. Nothing in the loop changes; the calls stay out of
+line. An earlier match forced the same code with a `volatile` reload of the INI
+parameter and `extern template` on the vector destructors; neither is needed.
+
+Hypothesis, not tested further: the compiler uses what it can see of a callee's
+body when it weighs the locals around the call. Before forcing register choice
+in a caller, check whether retail's callee was an inline function whose body
+this unit cannot see.
+
+## Put a unit's functions in retail address order before adding `noinline` (2026-12-30)
+
+`game/Libraries/Source/geometry/Geometry.cpp` carried `__declspec(noinline)` on two
+GeometryShape members (0x0087ED00, 0x0087ED70) so that
+`GeometryInfo::calcBoundingStuff` (0x0087EE60) called them as retail does. After
+the file's definitions were sorted into retail address order, all 91 rows still
+matched and both markers could be removed with no byte changing. Measured only
+on this unit; which earlier ordering made the compiler inline them was not
+isolated.
+
+## An empty STLport tag temporary sits in the wrong incoming-argument slot (2026-12-30)
+
+`GeometryInfo::parseAdditionalGeometry` (0x00880020, same unit) was 167 of 168
+bytes: `lea edx,[esp+0x40]` against retail's `[esp+0x38]` for the
+`__false_type` object `vector::push_back` passes to `_M_insert_overflow`. The
+temporary is never written, and the compiler parks it in an incoming-argument
+slot.
+
+Measured on this body (stack depth worked out by hand): the tag took the slot of
+the argument that had been copied into a local (`store`, through
+`GeometryInfo *geom`) and never the slot of an argument read once straight from
+the stack (`ini`), whatever the statement order, parameter naming, constructor
+form or later uses; about 45 variants. Copying the once-read argument into any
+named local (`INI *parser = ini;`, a reference works too) frees its slot and the
+tag moves to the first argument, as in retail. An inlined helper taking the
+pointer as a parameter does not have this effect; a named local in the function
+itself does.
+
+This is the mirror of the saved-esp row in the table below: there an argument is
+kept referenced to hold its slot, here it is copied to release it.
 
 ## Route small typed writes through the one block writer: `writeBlock(cursor, &value, sizeof(value), limit)` (2026-12-23)
 

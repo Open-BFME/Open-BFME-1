@@ -122,7 +122,7 @@ char BfmeOwnerRC::Rva0041EFD0(void *first, void *second)
 	return 0;
 }
 
-class BfmeGeometryInfo
+class GeometryInfo
 {
 public:
 	float boxMajorRadius() const;
@@ -190,7 +190,7 @@ char BfmeOwnerRC::bfmeSendRC(BfmeUnitRC *unit, BfmeHolderRC *holder,
 
 	if (locomotor->getTemplate()->m_fieldE9)
 	{
-		const BfmeGeometryInfo *geom = (const BfmeGeometryInfo *)obj->m_geometryInfo;
+		const GeometryInfo *geom = (const GeometryInfo *)obj->m_geometryInfo;
 		float major = geom->boxMajorRadius();
 		float minor = geom->boxMinorRadius();
 

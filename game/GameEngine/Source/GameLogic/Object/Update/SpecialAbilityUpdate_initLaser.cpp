@@ -52,17 +52,11 @@ public:
 	ClientUpdateModule *findClientUpdateModule(NameKeyType key);
 };
 
-struct Rva0087DC00Vec
-{
-	int x;
-	int y;
-	int z;
-};
-
-class Rva0087DC00
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DC00).
+class GeometryInfo
 {
 public:
-	void get(Rva0087DC00Vec *out);
+	void get(Coord3D *center);
 };
 
 class Matrix3D;
@@ -89,9 +83,9 @@ public:
 			reinterpret_cast<const unsigned char *>(this) + 0x38);
 	}
 
-	Rva0087DC00 &getGeometryInfo()
+	GeometryInfo &getGeometryInfo()
 	{
-		return *reinterpret_cast<Rva0087DC00 *>(
+		return *reinterpret_cast<GeometryInfo *>(
 			reinterpret_cast<unsigned char *>(this) + 0xac);
 	}
 
@@ -161,8 +155,7 @@ Bool SpecialAbilityUpdate::initLaser(Object *specialObject, Object *target)
 	Coord3D endPos;
 	if (target)
 	{
-		target->getGeometryInfo().get(
-			(Rva0087DC00Vec *)&endPos);
+		target->getGeometryInfo().get(&endPos);
 		endPos.x += target->getPosition()->x;
 		endPos.y += target->getPosition()->y;
 		endPos.z += target->getPosition()->z;

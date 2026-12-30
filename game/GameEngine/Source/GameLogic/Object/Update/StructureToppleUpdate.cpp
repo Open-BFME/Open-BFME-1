@@ -30,7 +30,13 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// Zero Hour's Geometry.h lacks the BFME members matched in
+// game/Libraries/Source/geometry/Geometry.cpp (0x0087DC20, 0x0087DC30, 0x0087E8D0);
+// declare them in the class through its five-argument constructor.
+#define GeometryInfo(a, b, c, d, e) float boxMajorRadius() const; float boxMinorRadius() const; bool usePluralShadowName() const; GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Common/Geometry.h"
+#undef GeometryInfo
 
 #include "Common/Thing.h"
 #include "Common/ThingTemplate.h"
@@ -187,13 +193,6 @@ const FieldParse g_structureToppleFieldParse[] =
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-class BfmeGeometryInfo
-{
-public:
-	Real boxMajorRadius() const;
-	Real boxMinorRadius() const;
-};
-
 struct BfmeStructureToppleUpdateView
 {
 	unsigned char m_padding00[4];
@@ -266,7 +265,7 @@ struct BfmeStructureToppleObjectView
 	Coord3D position;
 	Real orientation;
 	unsigned char m_padding48[0x64];
-	BfmeGeometryInfo geometry;
+	GeometryInfo geometry;
 };
 
 class BfmeStructureToppleScriptEngineView
@@ -526,7 +525,7 @@ void StructureToppleUpdate::applyCrushingDamage(Real theta)
 	Real angle;
 	Real minorComponent;
 	Real majorComponent;
-	BfmeGeometryInfo *geometry;
+	GeometryInfo *geometry;
 	Real cosine;
 	Real sine;
 	Coord3D temp3D;
@@ -548,7 +547,7 @@ void StructureToppleUpdate::applyCrushingDamage(Real theta)
 	// Do this because the amount of ground that is affected will be different if the building falls
 	// in different orientations.
 	angle = orientationAngle - toppleAngle;
-	geometry = reinterpret_cast<BfmeGeometryInfo *>(reinterpret_cast<char *>(building) + 0xac);
+	geometry = reinterpret_cast<GeometryInfo *>(reinterpret_cast<char *>(building) + 0xac);
 	cosine = Cos(angle);
 	minorComponent = cosine * geometry->boxMinorRadius();
 	sine = Sin(angle);

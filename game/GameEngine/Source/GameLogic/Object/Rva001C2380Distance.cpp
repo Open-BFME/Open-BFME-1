@@ -25,6 +25,13 @@ struct Direction2
 	Real y;
 };
 
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DB10).
+class GeometryShape
+{
+public:
+	void rva0087DB10(Coord3D *pos, float angle) const;
+};
+
 struct BfmeGeometryPiece
 {
 	Int m_type;
@@ -36,13 +43,21 @@ struct BfmeGeometryPiece
 	bool m_active;
 	unsigned char m_pad021[3];
 
-	void transformCenter(Coord3D *position, Real angle) const;
+	void transformCenter(Coord3D *position, Real angle) const
+	{
+		((const GeometryShape *)this)->rva0087DB10(position, angle);
+	}
 };
 
-class BfmeGeometryInfo
+class GeometryShape;
+class GeometryInfo
 {
 public:
-	const BfmeGeometryPiece *pieceAt(Int index) const;
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+	const BfmeGeometryPiece *pieceAt(Int index) const
+	{
+		return (const BfmeGeometryPiece *)const_cast<GeometryInfo *>(this)->rva0087E150(index);
+	}
 
 private:
 	unsigned char m_pad000[0x10];
@@ -66,13 +81,13 @@ private:
 	Coord3D m_position;
 	Real m_orientation;
 	unsigned char m_pad048[0xac - 0x48];
-	BfmeGeometryInfo m_geometry;
+	GeometryInfo m_geometry;
 };
 
 Real Object::rva001c2380Distance(const Coord3D *position,
 	const Object *other, const Coord3D *otherPosition) const
 {
-	const BfmeGeometryInfo *geometry = &m_geometry;
+	const GeometryInfo *geometry = &m_geometry;
 	Real closestDistance = 9999999.0f;
 	bool found = false;
 
@@ -162,5 +177,3 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?pieceAt@BfmeGeometryInfo@@QBEPBUBfmeGeometryPiece@@H@Z=?bfmeAtE15@BfmeObjE15@@QAEPAUBfmeShapeE15@@H@Z")
-#pragma comment(linker, "/alternatename:?transformCenter@BfmeGeometryPiece@@QBEXPAUCoord3D@@M@Z=?bfmeApplyVNB@BfmeXformVNB@@QAEXPAUBfmeVecVNB@@M@Z")

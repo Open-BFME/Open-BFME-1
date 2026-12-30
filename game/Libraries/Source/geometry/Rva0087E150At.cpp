@@ -1,5 +1,8 @@
 // cl: /O2 /Ob0 /G6
 
+// GeometryInfo::rva0087E150 is matched in Geometry.cpp.  Only its out-of-range
+// shape is left here: the data row names this file and this placeholder type, and
+// data rows are moved by their own tool, which cannot yet re-home one.
 struct BfmeShapeE15
 {
 	char m[0x24];
@@ -19,22 +22,3 @@ BfmeShapeE15 g_bfmeBadE15 = {{
 	0, 0, 0, 0,
 	1, 0, 0, 0
 }};
-
-class BfmeObjE15
-{
-public:
-	BfmeShapeE15 *bfmeAtE15(int i);
-	char m_00[0x2C];
-	BfmeShapeE15 *volatile m_start;
-	BfmeShapeE15 *m_finish;
-};
-
-BfmeShapeE15 *BfmeObjE15::bfmeAtE15(int i)
-{
-	if (i >= 0)
-	{
-		if ((unsigned)i < (unsigned)(m_finish - m_start))
-			return m_start + i;
-	}
-	return &g_bfmeBadE15;
-}

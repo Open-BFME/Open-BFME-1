@@ -81,8 +81,18 @@ public:
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GeometryInfo.h
-struct Region2D;
-#include "geometry.h"
+// Only the bounding circle radius (+0x10) is read here.  The class itself is in
+// geometry.h, which needs the coordinate headers this unit does not use.
+class GeometryInfo
+{
+public:
+	Real getBoundingCircleRadius() const { return m_boundingCircleRadius; }
+
+private:
+	unsigned char m_pad00[0x10];
+	Real m_boundingCircleRadius;				// +0x10
+	unsigned char m_pad14[0x5C - 0x14];
+};
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h
 class ThingTemplate : public Overridable
@@ -269,7 +279,7 @@ protected:
 void BuildAssistant::addBibs(const Coord3D *worldPos, const ThingTemplate *build)
 {
 	Real range = build->friend_calcVisionRange_LocalView();
-	range += 3 * build->getTemplateGeometryInfo().getMajorRadius();
+	range += 3 * build->getTemplateGeometryInfo().getBoundingCircleRadius();
 
 	const BfmeWideResult &found =
 		((BfmeWideForwardC *)ThePartitionManager)->bfmeForwardWideC(

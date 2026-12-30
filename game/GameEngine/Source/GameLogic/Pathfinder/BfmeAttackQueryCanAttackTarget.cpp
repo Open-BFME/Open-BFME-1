@@ -156,10 +156,21 @@ struct BfmeShapeE15
 
 // Object+0xac: the shape container whose indexed accessor is 0x0087E150
 // (shapes of 0x24 bytes between +0x2c and +0x30).
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+};
+
 class BfmeObjE15
 {
 public:
-	BfmeShapeE15 *bfmeAtE15( Int index );
+	BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
 	Real getReal10() const { return m_real10; }
 
 private:

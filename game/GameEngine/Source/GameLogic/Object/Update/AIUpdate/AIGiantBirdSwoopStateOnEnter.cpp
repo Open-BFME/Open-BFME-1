@@ -76,6 +76,7 @@ class GeometryInfo
 public:
 	GeometryInfo(const GeometryInfo &other);
 	__forceinline ~GeometryInfo() {}
+	Real getZDeltaToCenterPosition(void) const;	// 0x0087DBF0
 
 private:
 	Snapshot m_snapshot;
@@ -85,13 +86,6 @@ private:
 	_STL::vector<Gen000FF700> m_shapes;
 	_STL::vector<Gen000FF7D0> m_records;
 	int m_cached[6];
-};
-
-// The matched 0x0087DBF0 body reads the geometry's vertical center offset.
-class BfmeBoundaryGeometry3D
-{
-public:
-	Real bfmeZDeltaToCenter(void) const;
 };
 
 class Weapon;
@@ -329,7 +323,7 @@ StateReturnType AIGiantBirdSwoopState::onEnter()
 		ai->m_targetID3f8 = 0;
 		{
 			GeometryInfo geometry(owner->m_geometryInfo);
-			m_rva002C3020_28.z += ((const BfmeBoundaryGeometry3D *)&geometry)->bfmeZDeltaToCenter();
+			m_rva002C3020_28.z += geometry.getZDeltaToCenterPosition();
 		}
 	}
 	else

@@ -14,13 +14,13 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern "C" void __identifier("??4?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
+extern "C" void __identifier("??4?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z")() throw(...);
 struct BfmeCopySubA
 {
 	__forceinline void bfmeAssign(BfmeCopySubA *source)
 	{
 		union { void (*symbol)(); void (BfmeCopySubA::*member)(BfmeCopySubA *); } call;
-		call.symbol = &__identifier("??4?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
+		call.symbol = &__identifier("??4?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z");
 		(this->*call.member)(source);
 	} // retail 0x000FF8F0
 

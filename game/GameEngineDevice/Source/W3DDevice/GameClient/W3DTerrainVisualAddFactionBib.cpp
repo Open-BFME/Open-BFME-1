@@ -34,6 +34,8 @@ public:
 class GeometryInfo : public Snapshot
 {
 public:
+	float boxMajorRadius() const;	// Geometry.cpp
+	float boxMinorRadius() const;	// Geometry.cpp
 	GeometryInfo(const GeometryInfo &other);
 	virtual ~GeometryInfo();
 
@@ -59,12 +61,6 @@ private:
 };
 
 // BFME's accessors are on this overlay, not on the old ZH GeometryInfo.
-class BfmeGeometryInfo
-{
-public:
-	Real boxMajorRadius() const;
-	Real boxMinorRadius() const;
-};
 
 class Overridable
 {
@@ -183,7 +179,7 @@ void W3DTerrainVisual::addFactionBib(Object *factionBuilding,
 		Real exitWidth = factionBuilding->getTemplate()->getFactoryExitWidth();
 		Real extraWidth = factionBuilding->getTemplate()->getFactoryExtraBibWidth() + extra;
 		const GeometryInfo info = factionBuilding->getGeometryInfo();
-		const BfmeGeometryInfo &bfmeInfo = (const BfmeGeometryInfo &)info;
+		const GeometryInfo &bfmeInfo = (const GeometryInfo &)info;
 		Real sizeX = bfmeInfo.boxMajorRadius();
 		Real sizeY = bfmeInfo.boxMinorRadius();
 

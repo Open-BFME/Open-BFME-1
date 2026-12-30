@@ -109,7 +109,7 @@ public:
 	GeometryInfo &operator=(const GeometryInfo &that);		///< 0x00100300
 
 	// 0x0087E8D0: true when the shape list holds exactly one GEOMETRY_BOX.
-	Bool rva0087E8D0() const;
+	Bool usePluralShadowName() const;
 
 	Real getRadiusAt10() const { return m_radius10; }
 	Real getBoundingSphereRadius() const { return m_boundingSphereRadius; }
@@ -437,7 +437,7 @@ Bool BuildAssistant::moveObjectsForConstruction(const ThingTemplate *whatToBuild
 	GeometryInfo gi(GEOMETRY_BOX, false, 10,
 		whatToBuild->getTemplateGeometryInfo().getRadiusAt10(),
 		whatToBuild->getTemplateGeometryInfo().getRadiusAt10());
-	if (whatToBuild->getTemplateGeometryInfo().rva0087E8D0())
+	if (whatToBuild->getTemplateGeometryInfo().usePluralShadowName())
 		gi = whatToBuild->getTemplateGeometryInfo();
 
 	Real radius = gi.getRadiusAt10() * 1.4f;	// Fudge the distance,

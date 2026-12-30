@@ -19,10 +19,10 @@ struct Rva0087DC00Vec
 	float z;
 };
 
-class Rva0087DC00
+class GeometryInfo
 {
 public:
-	void get( Rva0087DC00Vec *out );
+	void get( Coord3D *center );	// Geometry.cpp, 0x0087DC00
 	unsigned int m_rva001C0010_00;
 	bool m_rva001C0010_04;
 	char m_rva001C0010_05[0x18-5];
@@ -54,11 +54,11 @@ private:
 	float m_transform[ 12 ];
 	Coord3D m_position;
 	char m_unmodelled44[ 0xac - 0x44 ];
-	Rva0087DC00 m_geometryInfo;
+	GeometryInfo m_geometryInfo;
 
 };
 
-static __forceinline void geometryPosition001C0010(Rva0087DC00 *source, const Coord3D *position, const float *transform, Coord3D *out)
+static __forceinline void geometryPosition001C0010(GeometryInfo *source, const Coord3D *position, const float *transform, Coord3D *out)
 {
 	if ( source->useCached001C0010() )
 	{
@@ -67,7 +67,7 @@ static __forceinline void geometryPosition001C0010(Rva0087DC00 *source, const Co
 	}
 
 	Rva0087DC00Vec vec;
-	source->get( &vec );
+	source->get( (Coord3D *)&vec );
 
 	Vector3 result;
 	result.X = transform[2]*vec.z + transform[1]*vec.y + transform[0]*vec.x + transform[3];

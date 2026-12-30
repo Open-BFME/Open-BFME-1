@@ -11,14 +11,14 @@ struct BfmeBoundaryPoint3D
 	float z;
 };
 
-class BfmeBoundaryGeometry3D
+class GeometryInfo
 {
 public:
-	float bfmeZDeltaToCenter(void) const;
+	float getZDeltaToCenterPosition(void) const;
 
 private:
 	char m_prefix[0x14];
-	float m_radius;
+	float m_boundingSphereRadius;
 
 	friend class BfmeBoundaryObject3D;
 };
@@ -35,7 +35,7 @@ private:
 	char m_prefix[0x38];
 	BfmeBoundaryPoint3D m_point;
 	char m_mid[0x68];
-	BfmeBoundaryGeometry3D m_geometry;
+	GeometryInfo m_geometry;
 };
 
 // ?bfmeBoundaryDistanceSquared3D@BfmeBoundaryObject3D@@QBEMPBUBfmeBoundaryPoint3D@@0@Z
@@ -43,8 +43,8 @@ float BfmeBoundaryObject3D::bfmeBoundaryDistanceSquared3D(
 	const BfmeBoundaryPoint3D *first,
 	const BfmeBoundaryPoint3D *second) const
 {
-	float radius = m_geometry.m_radius;
-	float zOffset = m_geometry.bfmeZDeltaToCenter();
+	float radius = m_geometry.m_boundingSphereRadius;
+	float zOffset = m_geometry.getZDeltaToCenterPosition();
 	float dx = first->x - second->x;
 	float dy = first->y - second->y;
 	float dz = first->z + zOffset - second->z;

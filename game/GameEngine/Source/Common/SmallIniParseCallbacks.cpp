@@ -5,10 +5,8 @@
 // four argument slots, `ret` with no operand -- and every callee they reach is
 // already a ledger row, so this file mints no pin.
 //
-//   0x0087DAE0  GeometryRotationAnchorOffset  table 0x00C91550
-//       mov ecx,[esp+0xC] ; add ecx,8 ; mov [esp+0xC],ecx ; jmp parseCoord2D
-//     A tail call that patches its own `store` argument in place: the field is
-//     eight bytes into whatever `store` names, and parseCoord2D does the rest.
+//   (0x0087DAE0, GeometryRotationAnchorOffset, has moved to
+//   game/Libraries/Source/geometry/Geometry.cpp as a GeometryInfo member.)
 //
 //   0x0037A960  OnlyIfEnemyThreatAbove        table 0x00CEA728
 //   0x0037A920  OnlyIfEnemyThreatBelow        table 0x00CEA738
@@ -91,11 +89,6 @@ public:
 	static void parseCoord2D( INI *, void *, void *, const void * );
 	static void parseUnsignedInt( INI *, void *, void *, const void * );
 };
-
-void parseGeometryRotationAnchorOffset( INI *ini, void *instance, void *store, const void *userData )
-{
-	INI::parseCoord2D( ini, instance, (char *)store + 8, userData );
-}
 
 struct ThreatCondition
 {

@@ -28,11 +28,11 @@ struct BfmePt951
 
 class BfmeSubYR { public: char bfmeDoYR(void *,void *,void *,void *,int); };
 
-// Ledger row ?bfmeIntersects@GeometryInfo (0x0087F2F0); retail passes the angles as raw bits.
+// Ledger row ?CollidesWith@GeometryInfo (0x0087F2F0); retail passes the angles as raw bits.
 class GeometryInfo
 {
 public:
-	bool bfmeIntersects(const Coord3D &, Real, const GeometryInfo &, const Coord3D &, Real) const;
+	bool CollidesWith(const Coord3D &, Real, const GeometryInfo &, const Coord3D &, Real) const;
 };
 
 class Gen_000ED3B0
@@ -51,7 +51,7 @@ public:
 		otherAngle.angle = other->m_orientation;
 		union { bool (GeometryInfo::*real)(const Coord3D &, Real, const GeometryInfo &, const Coord3D &, Real) const;
 			char (BfmeSubYR::*bits)(void *,void *,void *,void *,int); } call;
-		call.real = &GeometryInfo::bfmeIntersects;
+		call.real = &GeometryInfo::CollidesWith;
 		return (((BfmeSubYR*)&m_geometryInfo)->*call.bits)((void*)&m_position,0,
 			(void*)&other->m_geometryInfo,(void*)&other->m_position,otherAngle.bits);
 	}

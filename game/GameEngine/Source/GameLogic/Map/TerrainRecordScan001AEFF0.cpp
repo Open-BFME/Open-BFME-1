@@ -10,8 +10,7 @@
 // both existing vector destructors and restores Snapshot's vtable.
 struct Point001AEFF0 {float x,y,z; float length2()const {return x*x+y*y+z*z;} };
 struct Bounds001AEFF0 {Point001AEFF0 lo,hi;};
-struct Rva0087DC00Vec {int x,y,z;};
-class Rva0087DC00 {public: void get(Rva0087DC00Vec*);};
+struct Coord3D;
 extern "C" void __identifier("??1?$vector@UGen000FF7D0@@V?$allocator@UGen000FF7D0@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("??1?$vector@UGen000FF700@@V?$allocator@UGen000FF700@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 struct ShapeVector001AEFF0 {
@@ -30,12 +29,13 @@ class GeometryInfo:public Snapshot {
  char unmodelled44[0x18];
 public:
  GeometryInfo(GeometryType,bool,float,float,float);
+ void get(Coord3D*);	// Geometry.cpp, 0x0087DC00
  virtual const char *GetSnapshotName();
  virtual void LoadPostProcess();
  virtual void DoXfer(Xfer&);
 };
 // Both names are the body at 0x0087F2F0.
-#pragma comment(linker, "/alternatename:?bfmeDoYR@BfmeSubYR@@QAEDPAX000H@Z=?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z")
+#pragma comment(linker, "/alternatename:?bfmeDoYR@BfmeSubYR@@QAEDPAX000H@Z=?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z")
 class BfmeSubYR {public:
  char bfmeDoYR(void*,void*,void*,void*,int);
  // Adapt the existing opaque pin to its five-slot thiscall contract. The
@@ -75,7 +75,7 @@ void TerrainRecordScan001AEFF0::apply(const Point001AEFF0 *position,int angle,
  GeometryInfo *geometry,BfmeT1035 *action,bool skipFlag18,int mode) {
  float radius=*(float*)((char*)geometry+0x10);
  Point001AEFF0 center;
- ((Rva0087DC00*)geometry)->get((Rva0087DC00Vec*)&center);
+ geometry->get((Coord3D*)&center);
  center.x+=position->x;center.y+=position->y;center.z+=position->z;
  int count=end-begin;
  if(count==0)return;

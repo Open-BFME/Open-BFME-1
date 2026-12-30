@@ -40,8 +40,9 @@ private:
 	void *m_data;
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	Real m_height;
 	Real m_major_radius;
@@ -52,13 +53,13 @@ struct GeometryShape
 	char m_unmodelled_21[0x03];
 };
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
 	int m_third;
 	StringBase<char> m_name;
-	~GeometryRecord();
+	~ContactPoint();
 };
 
 #include "../../../../GameEngine/Source/Common/System/snapshot.h"
@@ -88,7 +89,7 @@ public:
 	GeometryInfo(GeometryType type, Bool is_small, Real height,
 		Real major_radius, Real minor_radius);
 
-	Bool bfmeIntersects(const Coord3D &this_pos, Real this_angle,
+	Bool CollidesWith(const Coord3D &this_pos, Real this_angle,
 		const GeometryInfo &that, const Coord3D &that_pos,
 		Real that_angle) const;
 
@@ -147,7 +148,7 @@ void W3DShrubBuffer::removeTreesForConstruction(const Coord3D *pos,
 		Coord3D treePos;
 		treePos.setInline(m_trees[i].m_location.x,
 			m_trees[i].m_location.y, m_trees[i].m_location.z);
-		if (geom.bfmeIntersects(*pos, angle, info, treePos, 0.0f))
+		if (geom.CollidesWith(*pos, angle, info, treePos, 0.0f))
 		{
 			m_trees[i].m_treeType = -2;
 			m_anythingChanged = true;

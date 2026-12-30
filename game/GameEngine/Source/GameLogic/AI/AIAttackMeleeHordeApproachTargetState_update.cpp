@@ -58,10 +58,21 @@ public:
 	unsigned char m_pad00c[0x24 - 0x0c];
 };
 
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+};
+
 class BfmeObjE15
 {
 public:
-	BfmeShapeE15 *bfmeAtE15(Int index);
+	BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
 	unsigned char m_pad000[0x2c];
 	BfmeShapeE15 *m_start;
 	BfmeShapeE15 *m_finish;

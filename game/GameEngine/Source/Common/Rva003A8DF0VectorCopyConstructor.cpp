@@ -2,7 +2,7 @@
 // stlport
 // Open-BFME7: STLport vector<16-byte record>::vector(const vector &), retail
 // 0x003A8DF0, 70 bytes -- the copy constructor shape of
-// GeometryInfoCopyConstructor.cpp's vector<GeometryRecord> once
+// GeometryInfoCopyConstructor.cpp's vector<ContactPoint> once
 // _STLP_NO_EXCEPTIONS removes the try/catch around the element copy.  The
 // element is only known to be sixteen trivially copyable bytes.
 

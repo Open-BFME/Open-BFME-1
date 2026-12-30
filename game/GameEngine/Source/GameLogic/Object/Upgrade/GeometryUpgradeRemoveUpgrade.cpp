@@ -110,10 +110,21 @@ public:
 	BfmeAsciiDataF9 *m_data;
 };
 
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	void setFlag(const AsciiString &name, bool active);	// Geometry.cpp, 0x0087F9C0
+};
+
 class BfmeObjF9
 {
 public:
-	void setFlag(const BfmeStrF9 &name, char flag);
+	void setFlag(const BfmeStrF9 &name, char flag) { ((GeometryInfo *)this)->setFlag(*(const AsciiString *)&name, *(const bool *)&flag); }
 };
 
 class BfmeOwnerVtbl

@@ -16,20 +16,20 @@ Xfer &Xfer::operator==(AsciiString &as)
         int length = as.m_data ? as.m_data->length : 0;
         if (length >= 255) {
             unsigned char marker = 255;
-            XferEnum(tag, &marker, 1);
-            XferEnum(0, &length, 4);
+            xferSlot37(tag, &marker, 1);
+            xferSlot37(0, &length, 4);
         } else {
-            XferEnum(tag, &length, 1);
+            xferSlot37(tag, &length, 1);
         }
-        XferEnum(0, (void *)(as.m_data ? as.peek() : &EMPTY_TEXT), length);
+        xferSlot37(0, (void *)(as.m_data ? as.peek() : &EMPTY_TEXT), length);
     } else {
         int length = 0;
-        XferEnum(tag, &length, 1);
+        xferSlot37(tag, &length, 1);
         if (length == 255) {
-            XferEnum(0, &length, 4);
+            xferSlot37(0, &length, 4);
         }
         if (length != 0) {
-            XferEnum(0, as.getBufferForRead(length), length);
+            xferSlot37(0, as.getBufferForRead(length), length);
             as.getBufferForRead(length)[length] = 0;
         } else {
             as.releaseBuffer();

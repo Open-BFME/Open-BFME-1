@@ -28,18 +28,18 @@ extern bool _bfme_debugReportingEnabled();
 extern void _bfme_debugRecordCallsite(int);
 #define NAMED_DEBUG reinterpret_cast<CountDebug008FA4B0 &>(reinterpret_cast<Debug &>(g_BFMEIndexBufferDebug->stream(0,0).text("Geometry for ")) << object->name())
 #define REPORT(msg) (_bfme_debugReportingEnabled() && (_bfme_debugRecordCallsite(1), g_BFMEIndexBufferDebug->begin(), (NAMED_DEBUG msg).finish(2), true))
-class Rva000FC640 {
+class GeometryShape {
 public:
  int m_type;
  float m_height, m_majorRadius, m_minorRadius;
  float m_offsetX, m_offsetY, m_offsetZ;
  AsciiString m_name;
  bool m_enabled;
- Rva000FC640() : m_type(0), m_height(1), m_majorRadius(1), m_minorRadius(1), m_offsetX(0), m_offsetY(0), m_offsetZ(0), m_enabled(true) {}
+ GeometryShape() : m_type(0), m_height(1), m_majorRadius(1), m_minorRadius(1), m_offsetX(0), m_offsetY(0), m_offsetZ(0), m_enabled(true) {}
 };
 class GeometryInfo {
 public:
- void rva0087E190(Rva000FC640 &) const;
+ void rva0087E190(GeometryShape &) const;
  void *m_00; bool m_04;
 };
 class CountVirtualBase008FA4B0 {
@@ -62,7 +62,7 @@ int BfmeOwnerCDE::getCDECount(void *what)
 {
  CountProvider008FA4B0 *object = (CountProvider008FA4B0 *)what;
  const GeometryInfo &geometry = object->geometry();
- Rva000FC640 shape;
+ GeometryShape shape;
  geometry.rva0087E190(shape);
  if (geometry.m_04) {
    unsigned count = ((BfmeHostEU *)this)->bfmeStepsEU((const BfmeShapeEU *)&shape);

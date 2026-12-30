@@ -9,7 +9,7 @@
 //
 // BFME replaced Zero Hour's scud wobble with a terrain-following body: the
 // four footprint corners come from a draw-module interface (slot 41, +0xA4)
-// or, failing that, from GeometryInfo::get2DBounds (ledger Rva0087E370::method)
+// or, failing that, from GeometryInfo::get2DBounds (retail 0x0087E370)
 // rotated by the cached angle; four getLayerHeight samples give a pitch spring
 // (atan2 of rear-front height over the midpoint distance) and an overlap-Z
 // spring. Offsets: Drawable+0x44 cached angle, +0xFC object, +0x138 locoInfo,
@@ -211,11 +211,11 @@ public:
 	virtual ObjectDrawInterface *getObjectDrawInterface();	// slot 39, +0x9c
 };
 
-// ?method@Rva0087E370@@QBEXABUCoord3D@@MAAURegion2D@@@Z
-class Rva0087E370
+// ?get2DBounds@GeometryInfo@@QBEXABUCoord3D@@MAAURegion2D@@@Z
+class GeometryInfo
 {
 public:
-	void method(const Coord3D &geomCenter, Real angle, Region2D &bounds) const;
+	void get2DBounds(const Coord3D &geomCenter, Real angle, Region2D &bounds) const;
 };
 
 // ?bfmeScale@Gen_001BEC20@@QBEHXZ
@@ -230,7 +230,7 @@ class PhysicsBehavior;
 class Object
 {
 public:
-	const Rva0087E370 &getGeometryInfo() const { return *(const Rva0087E370 *)&m_geometryInfo; }
+	const GeometryInfo &getGeometryInfo() const { return *(const GeometryInfo *)&m_geometryInfo; }
 	PhysicsBehavior *getPhysics() const { return m_physics; }
 	PathfindLayerEnum getLayer() const { return (PathfindLayerEnum)((const Gen_001BEC20 *)this)->bfmeScale(); }
 
@@ -316,8 +316,8 @@ void Drawable::calcPhysicsXformThrustRva00420B60( const Locomotor *locomotor, Ph
 		center.x = 0.0f;
 		center.y = 0.0f;
 		center.z = 0.0f;
-		const Rva0087E370 &geom = obj->getGeometryInfo();
-		geom.method(center, 0.0f, bounds);
+		const GeometryInfo &geom = obj->getGeometryInfo();
+		geom.get2DBounds(center, 0.0f, bounds);
 		corners.resize(4);
 
 		Real s = sinf(angle);

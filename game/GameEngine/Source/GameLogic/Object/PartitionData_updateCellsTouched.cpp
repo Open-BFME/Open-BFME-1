@@ -14,7 +14,7 @@
 //
 // Types are TU-local shims:
 //  - The local shape is the 0x24-byte GeometryInfo shape element whose ledger
-//    class name is Rva000FC640 (GeometryInfoRva0087E190.cpp fills it); retail
+//    class name is GeometryShape (GeometryInfoRva0087E190.cpp fills it); retail
 //    builds it inline (type 0, three 1.0f radii, zero offset, empty name,
 //    enabled) and destroys its AsciiString name through ~StringBase<char>.
 //  - m_object and m_ghostObject share one type with a virtual base (vfptr +0,
@@ -75,10 +75,11 @@ struct Rva000FC640Offset
 	Real x, y, z;
 };
 
-class Rva000FC640
+class GeometryShape
 {
 public:
-	Rva000FC640() : m_type(0), m_height(1.0f), m_majorRadius(1.0f), m_minorRadius(1.0f),
+public:
+	GeometryShape() : m_type(0), m_height(1.0f), m_majorRadius(1.0f), m_minorRadius(1.0f),
 		m_enabled(true)
 	{
 	}
@@ -95,7 +96,7 @@ public:
 class GeometryInfo
 {
 public:
-	void rva0087E190(Rva000FC640 &out) const;
+	void rva0087E190(GeometryShape &out) const;
 
 	void *m_vtbl;
 	Bool m_isSmall;
@@ -227,7 +228,7 @@ void PartitionData::updateCellsTouched()
 	const Coord3D *pos = thing->slot04Position();
 	reinterpret_cast<Rva008F7EC0 *>(this)->method();
 
-	Rva000FC640 shape;
+	GeometryShape shape;
 	geom->rva0087E190(shape);
 	if (!geom->m_isSmall)
 	{

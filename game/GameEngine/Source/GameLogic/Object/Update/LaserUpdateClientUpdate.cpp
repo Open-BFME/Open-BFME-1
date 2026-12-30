@@ -20,7 +20,15 @@
 #include "coord.h"
 #include "matrix3d.h"
 
-#include "geometry.h"
+#include "ascii_string.h"
+// Only getMaxHeightAbovePosition (game/Libraries/Source/geometry/Geometry.cpp,
+// 0x0087E000) is called here.  The class itself is in geometry.h, whose <vector>
+// include collides with this unit's own placement new.
+class GeometryInfo
+{
+public:
+	Real getMaxHeightAbovePosition() const;
+};
 class Rva00603BB0ObjectView {
 public:
     char m_unmodelled_000[0xac];

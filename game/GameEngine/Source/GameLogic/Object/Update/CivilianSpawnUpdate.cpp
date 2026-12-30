@@ -135,7 +135,7 @@ public:
 	AICommandInterface m_commandInterface;				// +0x20
 };
 
-class BfmeGeometryInfo
+class GeometryInfo
 {
 public:
 	Real boxMajorRadius() const;
@@ -177,7 +177,7 @@ private:
 	char m_pad44[0x74 - 0x44];
 	ObjectID m_id;										// +0x74
 	char m_pad78[0xAC - 0x78];
-	BfmeGeometryInfo m_geometryInfo;					// +0xAC
+	GeometryInfo m_geometryInfo;					// +0xAC
 	char m_padAD[0x110 - 0xAD];
 	UnsignedInt m_modelConditionFlags[3];				// +0x110
 	char m_pad11C[0x204 - 0x11C];

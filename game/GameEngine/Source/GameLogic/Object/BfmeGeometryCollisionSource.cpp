@@ -12,7 +12,7 @@
 class GeometryInfo
 {
 public:
-	bool bfmeIntersects(const Coord3D &thisPosition, Real thisAngle,
+	bool CollidesWith(const Coord3D &thisPosition, Real thisAngle,
 		const GeometryInfo &otherGeometry, const Coord3D &otherPosition,
 		Real otherAngle) const;
 };
@@ -44,6 +44,6 @@ unsigned char BfmeGeometryCollisionSource::bfmeIntersectsObject(const Object *ot
 		*reinterpret_cast<GeometryInfo *const *>(self + 0x98);
 	const Coord3D &position =
 		*reinterpret_cast<const Coord3D *>(self - 0x38);
-	return geometry->bfmeIntersects(position, thisAngle,
+	return geometry->CollidesWith(position, thisAngle,
 		other->m_geometryInfo, other->m_position, otherAngle) != 0;
 }

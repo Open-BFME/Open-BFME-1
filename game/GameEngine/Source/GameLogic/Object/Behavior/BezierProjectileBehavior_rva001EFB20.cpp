@@ -26,7 +26,7 @@
 class GeometryInfo
 {
 public:
-	Bool bfmeIntersects(const Coord3D &thisPosition, Real thisAngle,
+	Bool CollidesWith(const Coord3D &thisPosition, Real thisAngle,
 		const GeometryInfo &otherGeometry, const Coord3D &otherPosition,
 		Real otherAngle) const;
 };
@@ -99,7 +99,7 @@ void BezierProjectileBehavior::rva001EFB20(Object *victim)
 		pos.x += delta.x;
 		pos.y += delta.y;
 		pos.z += delta.z;
-	} while (geom.bfmeIntersects(pos, angle, victim->getGeometryInfoView(),
+	} while (geom.CollidesWith(pos, angle, victim->getGeometryInfoView(),
 			*victim->getPosition(), victim->getOrientation()));
 
 	pos.x -= delta.x;

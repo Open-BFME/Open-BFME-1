@@ -25,8 +25,9 @@
 
 #include "string_base.h"
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	Real m_height;
 	Real m_majorRadius;
@@ -37,7 +38,7 @@ struct GeometryShape
 	char m_unmodelled21[0x03];
 };
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
@@ -85,7 +86,7 @@ private:
 	int m_scalar24;
 	int m_scalar28;
 	std::vector<GeometryShape> m_shapes;
-	std::vector<GeometryRecord> m_records;
+	std::vector<ContactPoint> m_records;
 	int m_cached44;
 	int m_cached48;
 	int m_cached4c;

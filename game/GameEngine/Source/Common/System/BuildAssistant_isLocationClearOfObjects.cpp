@@ -68,28 +68,24 @@ enum GeometryType
 	GEOMETRY_BOX
 };
 
-class BfmeGeometryInfo
-{
-public:
-	Real boxMajorRadius() const;							///< 0x0087DC20
-	Real boxMinorRadius() const;							///< 0x0087DC30
-};
 
 // BFME's 0x5C-byte GeometryInfo (see GeometryInfoConstructor.cpp).
 class GeometryInfo
 {
 public:
+	float boxMajorRadius() const;	// Geometry.cpp
+	float boxMinorRadius() const;	// Geometry.cpp
 	GeometryInfo(const GeometryInfo &that);					///< 0x000FFD10
 	virtual ~GeometryInfo();								///< 0x000FFCA0
 
 	void set(GeometryType type, Bool isSmall, Real height,
 		Real majorRadius, Real minorRadius);				///< 0x008804E0
-	Bool rva0087E8D0() const;								///< one GEOMETRY_BOX shape
+	Bool usePluralShadowName() const;								///< one GEOMETRY_BOX shape
 	Real getMajorRadius() const;							///< boxMajorRadius in the ledger
 	Real getMinorRadius() const;							///< boxMinorRadius in the ledger
 	void setMajorRadius(Real value);							///< shape 0 major
 	void setMinorRadius(Real value);							///< shape 0 minor
-	Bool bfmeIntersects(const Coord3D &pos, Real angle, const GeometryInfo &other,
+	Bool CollidesWith(const Coord3D &pos, Real angle, const GeometryInfo &other,
 		const Coord3D &otherPos, Real otherAngle) const;	///< 0x0087F2F0
 
 	Real getRadiusAt10() const { return m_radius10; }
@@ -410,15 +406,15 @@ scan: ;	// The unused label is needed: it gives build and worldPos retail's regi
 	Bool checkMyExit = false;
 	Coord3D myExitPos;
 	GeometryInfo myBounds = build->getTemplateGeometryInfo();
-	myBounds.setMajorRadius(((const BfmeGeometryInfo &)myBounds).boxMajorRadius() + myExtraWidth);
-	if (!myBounds.rva0087E8D0())
-		myBounds.set(GEOMETRY_BOX, false, 40, ((const BfmeGeometryInfo &)myBounds).boxMajorRadius(), ((const BfmeGeometryInfo &)myBounds).boxMajorRadius());
+	myBounds.setMajorRadius(((const GeometryInfo &)myBounds).boxMajorRadius() + myExtraWidth);
+	if (!myBounds.usePluralShadowName())
+		myBounds.set(GEOMETRY_BOX, false, 40, ((const GeometryInfo &)myBounds).boxMajorRadius(), ((const GeometryInfo &)myBounds).boxMajorRadius());
 	else
-		myBounds.setMinorRadius(((const BfmeGeometryInfo &)myBounds).boxMinorRadius() / 2.0f + myExtraWidth);
+		myBounds.setMinorRadius(((const GeometryInfo &)myBounds).boxMinorRadius() / 2.0f + myExtraWidth);
 
 	GeometryInfo myGeom = build->getTemplateGeometryInfo();
-	if (!myGeom.rva0087E8D0())
-		myGeom.setMinorRadius(((const BfmeGeometryInfo &)myGeom).boxMinorRadius() / 2.0f);
+	if (!myGeom.usePluralShadowName())
+		myGeom.setMinorRadius(((const GeometryInfo &)myGeom).boxMinorRadius() / 2.0f);
 	myGeom.setMajorRadius(myFactoryExitWidth / 2.0f);
 	if (myFactoryExitWidth > 0)
 	{
@@ -426,7 +422,7 @@ scan: ;	// The unused label is needed: it gives build and worldPos retail's regi
 		checkMyExit = true;
 		Real c = (Real)cos(angle);
 		Real s = (Real)sin(angle);
-		Real offset = ((const BfmeGeometryInfo &)build->getTemplateGeometryInfo()).boxMajorRadius() + myFactoryExitWidth / 2.0f;
+		Real offset = ((const GeometryInfo &)build->getTemplateGeometryInfo()).boxMajorRadius() + myFactoryExitWidth / 2.0f;
 		myExitPos.x += c * offset;
 		myExitPos.y += s * offset;
 	}
@@ -450,28 +446,28 @@ scan: ;	// The unused label is needed: it gives build and worldPos retail's regi
 		Bool checkHisExit = false;
 		Coord3D hisExitPos;
 		GeometryInfo hisBounds = them->getGeometryInfo();
-		hisBounds.setMajorRadius(((const BfmeGeometryInfo &)hisBounds).boxMajorRadius() + hisExtraWidth);
-		if (!hisBounds.rva0087E8D0())
-			hisBounds.set(GEOMETRY_BOX, false, 40, ((const BfmeGeometryInfo &)hisBounds).boxMajorRadius(), ((const BfmeGeometryInfo &)hisBounds).boxMajorRadius());
+		hisBounds.setMajorRadius(((const GeometryInfo &)hisBounds).boxMajorRadius() + hisExtraWidth);
+		if (!hisBounds.usePluralShadowName())
+			hisBounds.set(GEOMETRY_BOX, false, 40, ((const GeometryInfo &)hisBounds).boxMajorRadius(), ((const GeometryInfo &)hisBounds).boxMajorRadius());
 		else
-			hisBounds.setMinorRadius(((const BfmeGeometryInfo &)hisBounds).boxMinorRadius() / 2.0f + myExtraWidth);
+			hisBounds.setMinorRadius(((const GeometryInfo &)hisBounds).boxMinorRadius() / 2.0f + myExtraWidth);
 
 		GeometryInfo hisGeom = them->getGeometryInfo();
 		hisGeom.setMajorRadius(themFactoryExitWidth / 2.0f);
-		if (!hisGeom.rva0087E8D0())
-			hisGeom.setMinorRadius(((const BfmeGeometryInfo &)them->getGeometryInfo()).boxMajorRadius());
+		if (!hisGeom.usePluralShadowName())
+			hisGeom.setMinorRadius(((const GeometryInfo &)them->getGeometryInfo()).boxMajorRadius());
 		if (themFactoryExitWidth > 0)
 		{
 			hisExitPos = *them->getPosition();
 			checkHisExit = true;
 			Real c = (Real)cos(them->getOrientation());
 			Real s = (Real)sin(them->getOrientation());
-			Real offset = ((const BfmeGeometryInfo &)them->getGeometryInfo()).boxMajorRadius() + themFactoryExitWidth / 2.0f;
+			Real offset = ((const GeometryInfo &)them->getGeometryInfo()).boxMajorRadius() + themFactoryExitWidth / 2.0f;
 			hisExitPos.x += c * offset;
 			hisExitPos.y += s * offset;
 		}
 
-		if (hisBounds.bfmeIntersects(*them->getPosition(), them->getOrientation(),
+		if (hisBounds.CollidesWith(*them->getPosition(), them->getOrientation(),
 			myBounds, *worldPos, angle))
 		{
 			TheTerrainVisual->addFactionBib(them, true);
@@ -485,21 +481,21 @@ scan: ;	// The unused label is needed: it gives build and worldPos retail's regi
 		if (them->isKindOf(KINDOF_IMMOBILE))
 		{
 			// Check for overlap of my exit rectangle to his geom info.
-			if (checkMyExit && hisBounds.bfmeIntersects(*them->getPosition(),
+			if (checkMyExit && hisBounds.CollidesWith(*them->getPosition(),
 				them->getOrientation(), myGeom, myExitPos, angle))
 			{
 				TheTerrainVisual->addFactionBib(them, true);
 				return false;
 			}
 			// Check for overlap of his exit rectangle with my geom info
-			if (checkHisExit && hisGeom.bfmeIntersects(hisExitPos,
+			if (checkHisExit && hisGeom.CollidesWith(hisExitPos,
 				them->getOrientation(), myBounds, *worldPos, angle))
 			{
 				TheTerrainVisual->addFactionBib(them, true);
 				return false;
 			}
 			// Check both exit rectangles together.
-			if (checkMyExit && checkHisExit && hisGeom.bfmeIntersects(hisExitPos,
+			if (checkMyExit && checkHisExit && hisGeom.CollidesWith(hisExitPos,
 				them->getOrientation(), myGeom, myExitPos, angle))
 			{
 				TheTerrainVisual->addFactionBib(them, true);

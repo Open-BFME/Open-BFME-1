@@ -1,0 +1,46 @@
+// Bodies for game/Libraries/Source/geometry/Geometry.cpp on the canonical geometry.h.
+// Each was EXACT (modulo relocation slots) under tools/probe.py on 2026-12-30.
+// See 0087e150-geometry-members-with-placeholder-callers.md.
+//
+// 0x0087E8D0 (47)   Bool GeometryInfo::rva0087E8D0() const
+// 0x0087F9C0 (143)  void GeometryInfo::rva0087F9C0(const AsciiString&, char)
+// 0x0087E150 (60)   GeometryShape *GeometryInfo::getGeometryShape(Int)
+// 0x0087DC00 (26)   void GeometryInfo::rva0087DC00(Coord3D *)
+// 0x0087DC20 (4)    Real GeometryInfo::rva0087DC20() const   (m_extent24)
+// 0x0087DC30 (4)    Real GeometryInfo::rva0087DC30() const   (m_extent28; not probed, same shape)
+
+Bool GeometryInfo::rva0087E8D0() const
+{
+	if (m_shapes.size() != 1)
+		return false;
+	return m_shapes[0].m_type == GEOMETRY_BOX;
+}
+
+void GeometryInfo::rva0087F9C0(const AsciiString& name, char flag)
+{
+	for (std::vector<GeometryShape>::iterator it = m_shapes.begin(); it != m_shapes.end(); ++it)
+	{
+		if (it->m_name.compare(name) == 0)
+			it->m_enabled = (Bool &)flag;
+	}
+	calcBoundingStuff();
+}
+
+static GeometryShape s_defaultShape;
+
+GeometryShape *GeometryInfo::getGeometryShape(Int index)
+{
+	if (index >= 0 && index < m_shapes.size())
+		return &m_shapes[index];
+
+	return &s_defaultShape;
+}
+
+void GeometryInfo::rva0087DC00(Coord3D *center)
+{
+	*center = m_center;
+}
+
+Real GeometryInfo::rva0087DC20() const { return m_extent24; }
+
+Real GeometryInfo::rva0087DC30() const { return m_extent28; }

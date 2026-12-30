@@ -68,10 +68,10 @@ class DrawableLocoInfo { public: void *vtable;
 
 	DrawableLocoInfo() throw();
 };
-class BfmeGeometryInfo { public: float boxMajorRadius() const; float boxMinorRadius() const; };
+class GeometryInfo { public: float boxMajorRadius() const; float boxMinorRadius() const; };
 class AIUpdateInterface { public: float getCurLocomotorSpeed(); };
 class Object { public: char pad[0x204]; AIUpdateInterface *m_ai; void *dword_208; int getLayer() const; float bfmeGetNonnegativePreferredLocomotorHeight() const;
- BfmeGeometryInfo &getGeometryInfo() { return *(BfmeGeometryInfo*)((char*)this+0xac); }
+ GeometryInfo &getGeometryInfo() { return *(GeometryInfo*)((char*)this+0xac); }
 };
 class TerrainLogic { public: virtual void s0();virtual void s4();virtual void s8();virtual void sc();virtual void s10();virtual void s14();virtual void s18(); virtual float getLayerHeight(float,float,int,Coord3D*,bool); };
 extern TerrainLogic *TheTerrainLogic;

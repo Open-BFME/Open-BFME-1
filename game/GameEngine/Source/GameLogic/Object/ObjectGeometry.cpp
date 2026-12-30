@@ -71,7 +71,8 @@ public:
 	GeometryInfo();
 	Real getMaxHeightAbovePosition() const;
 	Real getMaxHeightBelowPosition() const;
-	Bool bfmeIntersects(const Coord3D &thisPosition, Real thisAngle,
+	void setMaxHeightAbovePosition(Real z);	// 0x0087F270
+	Bool CollidesWith(const Coord3D &thisPosition, Real thisAngle,
 		const GeometryInfo &otherGeometry, const Coord3D &otherPosition,
 		Real otherAngle) const;
 
@@ -110,15 +111,6 @@ class Rva009F2BA0
 {
 public:
 	void init();
-};
-
-// The same 0x5C bytes again, under the spelling the multi-shape height setter
-// (0x0087F270, Zero Hour's GeometryInfo::setMaxHeightAbovePosition position) is
-// matched as: ?bfmeOneCNG@BfmeSubCNG@@QAEXPAX@Z. It takes the height's bits.
-class BfmeSubCNG
-{
-public:
-	void bfmeOneCNG(void *value);
 };
 
 // The object at +0x80, which ObjectModelConditions.cpp names m_drawable.
@@ -211,7 +203,7 @@ Bool Object::bfmeGeometryIntersects(const Object *other) const
 	// These temporaries preserve retail's VC7.1 x87 spill and push order.
 	Real otherAngle = other->m_orientation;
 	Real thisAngle = m_orientation;
-	return m_geometryInfo.bfmeIntersects(m_position, thisAngle,
+	return m_geometryInfo.CollidesWith(m_position, thisAngle,
 		other->m_geometryInfo, other->m_position, otherAngle);
 }
 
@@ -256,8 +248,7 @@ void Object::setGeometryInfo(const GeometryInfo &geom)
 // does. ActiveBody::setCorrectDamageState (0x00210BF0) calls it with a float.
 void Object::setGeometryInfoZ(Real newZ)
 {
-	reinterpret_cast<BfmeSubCNG *>(&m_geometryInfo)->bfmeOneCNG(
-		*reinterpret_cast<void **>(&newZ));
+	m_geometryInfo.setMaxHeightAbovePosition(newZ);
 
 	if (m_helper3b8)
 		m_helper3b8->init();

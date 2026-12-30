@@ -32,8 +32,9 @@ private:
 	void *m_data;
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	float m_height;
 	float m_majorRadius;
@@ -44,7 +45,7 @@ struct GeometryShape
 	char m_unmodelled21[0x03];
 };
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
@@ -57,7 +58,7 @@ struct GeometryRecord
 namespace _STL
 {
 extern template vector<GeometryShape>::vector(const vector<GeometryShape> &);
-extern template vector<GeometryRecord>::vector(const vector<GeometryRecord> &);
+extern template vector<ContactPoint>::vector(const vector<ContactPoint> &);
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
@@ -98,7 +99,7 @@ private:
 	int m_scalar24;
 	int m_scalar28;
 	std::vector<GeometryShape> m_shapes;
-	std::vector<GeometryRecord> m_records;
+	std::vector<ContactPoint> m_records;
 	int m_cached44;
 	int m_cached48;
 	int m_cached4c;

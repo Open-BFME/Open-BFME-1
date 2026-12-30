@@ -66,7 +66,7 @@ public:
 
 	Real getMajorRadius() const { return m_majorRadius; }
 	void expandFootprint( Real radius );
-	Bool bfmeIntersects( const Coord3D &thisPos, Real thisAngle, const GeometryInfo &that,
+	Bool CollidesWith( const Coord3D &thisPos, Real thisAngle, const GeometryInfo &that,
 		const Coord3D &thatPos, Real thatAngle ) const;
 
 private:
@@ -313,7 +313,7 @@ LegalBuildCode BuildAssistant::isLocationLegalToBuild( const Coord3D *worldPos,
 			// see if it would collide with an expanded version
 			GeometryInfo tooCloseGeom = tooClose->getGeometryInfo();
 			tooCloseGeom.expandFootprint( TheWritableGlobalData->m_SupplyBuildBorder );
-			if (build->getTemplateGeometryInfo().bfmeIntersects( *worldPos, angle, tooCloseGeom,
+			if (build->getTemplateGeometryInfo().CollidesWith( *worldPos, angle, tooCloseGeom,
 				*tooClose->getPosition(), tooClose->getOrientation() ))
 			{
 				TheTerrainVisual->addFactionBib( tooClose, true, TheWritableGlobalData->m_SupplyBuildBorder );

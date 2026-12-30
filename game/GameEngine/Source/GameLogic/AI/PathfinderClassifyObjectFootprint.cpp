@@ -109,24 +109,31 @@ struct BfmeShapeE15
 	Bool m_enabled;
 };
 
+
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DB10).
+class GeometryShape
+{
+public:
+	void rva0087DB10(Coord3D *point, float angle) const;
+};
+
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+	void get2DBounds(const Coord3D &position, float angle, Region2D &bounds) const;
+};
+
 class BfmeObjE15
 {
 public:
-	BfmeShapeE15 *bfmeAtE15(Int index);
+	BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
 };
 
-struct BfmeVecVNB;
-class BfmeXformVNB
-{
-public:
-	void bfmeApplyVNB(BfmeVecVNB *point, float angle);
-};
-
-class Rva0087E370
-{
-public:
-	void method(const Coord3D &position, float angle, Region2D &bounds) const;
-};
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
 
 struct FootprintGeometry
 {
@@ -408,7 +415,7 @@ void Pathfinder::ClassifyObjectFootprint(Object *obj, Bool insert, Bool keepGate
 		pos.y = objPos->y;
 		pos.z = objPos->z;
 		Real c = cosf(angle), s = sinf(angle);
-		((BfmeXformVNB *)shape)->bfmeApplyVNB((BfmeVecVNB *)&pos, angle);
+		((GeometryShape *)shape)->rva0087DB10((Coord3D *)&pos, angle);
 		switch (shape->m_type)
 		{
 		case 2:
@@ -539,7 +546,7 @@ void Pathfinder::ClassifyObjectFootprint(Object *obj, Bool insert, Bool keepGate
 		}
 	}
 	Region2D world;
-	((Rva0087E370 *)&obj->m_geometry)->method(*objPos, obj->m_orientation, world);
+	((GeometryInfo *)&obj->m_geometry)->get2DBounds(*objPos, obj->m_orientation, world);
 	IRegion2D b;
 	b.loX = RealToIntFloor(world.lo.x / PATHFIND_CELL_SIZE_F) - 1;
 	b.loY = RealToIntFloor(world.lo.y / PATHFIND_CELL_SIZE_F) - 1;

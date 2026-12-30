@@ -103,9 +103,6 @@ public:
 class Rva009221F0Named { public: void setName( const char *name ); char m_lead[ 0x1C ]; StringClass m_name; };
 void Rva009221F0Named::setName( const char *name ) { m_name = name; }
 
-class Rva0087EF90Named { public: ~Rva0087EF90Named(); char m_lead[ 0x1C ]; BfmeRetString m_name; };
-Rva0087EF90Named::~Rva0087EF90Named() {}
-
 // Nine 11-byte forwarders the ledger had split into six unowned bytes and a
 // gap "thunk" over the trailing jmp: each is one body, `mov ecx,[ecx+disp32]`
 // (or `add ecx,disp32`) and the tail jump, between int3 pads and with no

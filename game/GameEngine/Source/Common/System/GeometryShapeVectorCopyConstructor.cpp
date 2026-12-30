@@ -26,8 +26,9 @@ struct Coord3D
 	Coord3D(const Coord3D &other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	float m_height;
 	float m_majorRadius;

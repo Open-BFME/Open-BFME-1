@@ -12,19 +12,19 @@ extern const float g_rva01075350;
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 
-class BfmeBoundaryGeometry3D
+class GeometryInfo
 {
 public:
-	float bfmeZDeltaToCenter(void) const;
+	float getZDeltaToCenterPosition(void) const;
 
 	char m_prefix[0x14];
-	float m_radius;
+	float m_boundingSphereRadius;
 };
 
 class Object
 {
 public:
-	virtual BfmeBoundaryGeometry3D *getGeometry(void) const = 0;
+	virtual GeometryInfo *getGeometry(void) const = 0;
 	virtual Coord3D *getPosition(void) const = 0;
 };
 
@@ -43,14 +43,14 @@ float distCalcProc_BoundaryAndBoundary_3D(
 	delta.y -= position->y;
 	delta.z -= position->z;
 
-	BfmeBoundaryGeometry3D *geometry = candidate->getGeometry();
-	delta.z += geometry->bfmeZDeltaToCenter();
+	GeometryInfo *geometry = candidate->getGeometry();
+	delta.z += geometry->getZDeltaToCenterPosition();
 
-	BfmeBoundaryGeometry3D *geometry2 = candidate->getGeometry();
+	GeometryInfo *geometry2 = candidate->getGeometry();
 	float distanceSquared = delta.y * delta.y + delta.x * delta.x;
 	distanceSquared += delta.z * delta.z;
 	float distance = static_cast<float>(sqrt(distanceSquared));
-	distance -= geometry2->m_radius;
+	distance -= geometry2->m_boundingSphereRadius;
 	if (distance < g_rva01075350)
 		return -distance * distance;
 	return distance * distance;

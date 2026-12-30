@@ -39,10 +39,10 @@ inline Coord3D::Coord3D(const Coord3D &other)
 extern "C" void __identifier("?getSingleLogicalBonePosition@Object@@QBE_NPBDPAUCoord3D@@PAVMatrix3D@@@Z")();
 extern "C" void __identifier("?getWorldspaceBestContactPoint@Object@@QBE_NPAUCoord3D@@PBU2@PBDHH_N@Z")();
 
-class BfmeBoundaryGeometry3D
+class GeometryInfo
 {
 public:
-	float bfmeZDeltaToCenter() const;
+	float getZDeltaToCenterPosition() const;
 };
 
 class GlobalData
@@ -117,8 +117,8 @@ Coord3D WeaponTemplate::adjustTargetPositionOnVictim(
 	else
 	{
 		memcpy(&pos.x, &victim->m_cachedPos.x, 3 * sizeof(float));
-		float zDelta = ((const BfmeBoundaryGeometry3D *)
-			victim->m_geometryInfo)->bfmeZDeltaToCenter();
+		float zDelta = ((const GeometryInfo *)
+			victim->m_geometryInfo)->getZDeltaToCenterPosition();
 
 		if (victim->isKindOf(KINDOF_STRUCTURE) &&
 			!source->isKindOf(KINDOF_MACHINE) &&

@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 
 // The caller identity remains unknown, so the class keeps the retail address.
-// GeometryInfo::bfmeIntersects is the pinned retail callee at 0x0087F2F0.
+// GeometryInfo::CollidesWith is the pinned retail callee at 0x0087F2F0.
 // This TU uses its minimal non-polymorphic declaration because geometry.h
 // describes the later polymorphic GeometryInfo layout.
 
@@ -13,7 +13,7 @@
 class GeometryInfo
 {
 public:
-	bool bfmeIntersects(const Coord3D &thisPosition, Real thisAngle,
+	bool CollidesWith(const Coord3D &thisPosition, Real thisAngle,
 		const GeometryInfo &otherGeometry, const Coord3D &otherPosition,
 		Real otherAngle) const;
 };
@@ -48,7 +48,7 @@ bool PartitionFilterWouldCollide::Allow(const Object &object) const
 	int value = *reinterpret_cast<const int *>(&item->m_angle);
 	volatile int keep = value;
 
-	return m_geometry->bfmeIntersects(m_position, m_angle, item->m_geometry,
+	return m_geometry->CollidesWith(m_position, m_angle, item->m_geometry,
 		item->m_position, item->m_angle) == m_kind;
 }
 

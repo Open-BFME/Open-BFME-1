@@ -16,8 +16,9 @@ struct GeometryShapeOffset
 	float x, y, z;
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	// GeometryShapeCopyConstructor.cpp owns the 0x24-byte copy at 0x000FCED0.
 	GeometryShape(const GeometryShape &other);
 

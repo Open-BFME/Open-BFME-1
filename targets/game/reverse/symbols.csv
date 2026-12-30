@@ -612,7 +612,7 @@ name,address,notes
 ??$_Destroy@PAUGen_t_003b55d0_p32cd@@@_STL@@YAXPAUGen_t_003b55d0_p32cd@@0@Z,0x003A8EE0,gen-tgrid payload member
 ??$_Destroy@PAUGen_t_003b56f0_p12cd@@@_STL@@YAXPAUGen_t_003b56f0_p12cd@@0@Z,0x003A8F10,gen-tgrid payload member
 ??$_Destroy@PAUGen_t_003b5c60_p12cd@@@_STL@@YAXPAUGen_t_003b5c60_p12cd@@0@Z,0x003AA720,gen-tgrid payload member
-??$_Destroy@PAUGeometryShape@@@_STL@@YAXPAUGeometryShape@@0@Z,0x00037AF1,GeometryShape vector assign callee
+??$_Destroy@PAVGeometryShape@@@_STL@@YAXPAVGeometryShape@@0@Z,0x00037AF1,GeometryShape vector assign callee
 ??$_Destroy@PAUHideShowSubObjInfo@ModelConditionInfo@@@_STL@@YAXPAUHideShowSubObjInfo@ModelConditionInfo@@0@Z,0x000413AD,ILT thunk used by call site
 ??$_Destroy@PAUNugget@ModuleInfo@@@_STL@@YAXPAUNugget@ModuleInfo@@0@Z,0x0004883D,resweep callee back-solved
 ??$_Destroy@PAUParticleSysBoneInfo@@@_STL@@YAXPAUParticleSysBoneInfo@@0@Z,0x0001C19D,pinharvest x1 (thunk)
@@ -690,7 +690,7 @@ name,address,notes
 ??$_M_allocate_and_copy@PBUGen_t_003b56f0_p12cd@@@?$vector@UGen_t_003b56f0_p12cd@@V?$allocator@UGen_t_003b56f0_p12cd@@@_STL@@@_STL@@IAEPAUGen_t_003b56f0_p12cd@@IPBU2@0@Z,0x003B4E80,gen-tgrid payload member
 ??$_M_allocate_and_copy@PBUGen_t_003b5c60_p12cd@@@?$vector@UGen_t_003b5c60_p12cd@@V?$allocator@UGen_t_003b5c60_p12cd@@@_STL@@@_STL@@IAEPAUGen_t_003b5c60_p12cd@@IPBU2@0@Z,0x003B5080,gen-tgrid payload member
 ??$_M_allocate_and_copy@PBUGen_t_006bea40_p8pod@@@?$vector@UGen_t_006bea40_p8pod@@V?$allocator@UGen_t_006bea40_p8pod@@@_STL@@@_STL@@IAEPAUGen_t_006bea40_p8pod@@IPBU2@0@Z,0x006BE9C0,gen-tgrid payload member
-??$_M_allocate_and_copy@PBUGeometryShape@@@?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@IAEPAUGeometryShape@@IPBU2@0@Z,0x00048464,GeometryShape vector assign callee
+??$_M_allocate_and_copy@PBVGeometryShape@@@?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@IAEPAVGeometryShape@@IPBV2@0@Z,0x00048464,GeometryShape vector assign callee
 ??$_M_allocate_and_copy@PBUHideShowSubObjInfo@ModelConditionInfo@@@?$vector@UHideShowSubObjInfo@ModelConditionInfo@@V?$allocator@UHideShowSubObjInfo@ModelConditionInfo@@@_STL@@@_STL@@IAEPAUHideShowSubObjInfo@ModelConditionInfo@@IPBU23@0@Z,0x00030D69,ILT thunk used by call site
 ??$_M_allocate_and_copy@PBUICoord2D@@@?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@IAEPAUICoord2D@@IPBU2@0@Z,0x009F5370,decoded from vector assign call site
 ??$_M_allocate_and_copy@PBUNugget@ModuleInfo@@@?$vector@UNugget@ModuleInfo@@V?$allocator@UNugget@ModuleInfo@@@_STL@@@_STL@@IAEPAUNugget@ModuleInfo@@IPBU23@0@Z,0x000313AE,resweep callee back-solved
@@ -848,7 +848,6 @@ name,address,notes
 ??$__bfme_find_impl@U?$_List_iterator@VAsciiString@@U?$_Nonconst_traits@VAsciiString@@@_STL@@@_STL@@VAsciiString@@@_STL@@YA?AU?$_List_iterator@VAsciiString@@U?$_Nonconst_traits@VAsciiString@@@_STL@@@0@U10@0ABVAsciiString@@ABUinput_iterator_tag@0@@Z,0x004C4530,Open-BFME5 AsciiString list find implementation target
 ??$__copy@PAUAttributeModifierEntry@@PAU1@H@_STL@@YAPAUAttributeModifierEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00002955,ICF twin through the retail ILT to body 0x001C2CF0 (not route=: the ledger names that body for another instantiation); AttributeModifierPoolUpdate::update 0x0036A140 +0x1B3 vector erase copies the 16-byte entries through ILT 0x00002955 to this 81-byte __copy body
 ??$__copy@PAUBannerMovieEntry@@PAU1@H@_STL@@YAPAUBannerMovieEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00581DB0,BannerUI movie-entry vector clear; 28-byte POD copy helper shared with the retail template body
-??$__copy@PAUBfmeElem60@@PAU1@H@_STL@@YAPAUBfmeElem60@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0087EA20,STLport range copy callee for BfmeVec60 erase at 0x0087FB90
 ??$__copy@PAUBfmeElemKN@@PAU1@H@_STL@@YAPAUBfmeElemKN@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0000B492,LuaScriptEngine::reset vector copy route to the retail BFME element-width helper
 ??$__copy@PAUBfmeElemVKN@@PAU1@H@_STL@@YAPAUBfmeElemVKN@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0013DEF0,BfmeElemVKN copy body
 ??$__copy@PAUBfmeSplitResultValue@@PAU1@H@_STL@@YAPAUBfmeSplitResultValue@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00014D7B,Open-BFME5 retail ILT for HordeContain split-result vector clear
@@ -921,8 +920,8 @@ name,address,notes
 ??$__copy@PAUGen_t_00777e90_p32cd@@PAU1@H@_STL@@YAPAUGen_t_00777e90_p32cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x007748D0,gen-tgrid payload member
 ??$__copy@PAUGen_t_00777f40_p32cd@@PAU1@H@_STL@@YAPAUGen_t_00777f40_p32cd@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x007748D0,gen-tgrid payload member
 ??$__copy@PAUGen_uw_0003fcec@@PAU1@H@_STL@@YAPAUGen_uw_0003fcec@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00044396,address-derived __copy<Gen_uw_0003fcec*> shift helper for vector::erase at 0x006A3F30
-??$__copy@PAUGeometryRecord@@PAU1@H@_STL@@YAPAUGeometryRecord@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0000679E,route=0x000FCD80; GeometryInfo record-vector erase calls this TU copy through the retail ILT
-??$__copy@PAUGeometryRecord@@PAU1@H@_STL@@YAPAUGeometryRecord@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000FCD80,GeometryInfo record-vector erase copy helper; canonical 16-byte GeometryRecord TU copy
+??$__copy@PAUContactPoint@@PAU1@H@_STL@@YAPAUContactPoint@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0000679E,vector<ContactPoint>::erase 0x000FF890 calls this thunk under this name; its target 0x000FCD80 keeps its earlier row spelling for now (see identity_evidence/geometryshape-class-contactpoint-struct-ilt.md)
+??$__copy@PAUContactPoint@@PAU1@H@_STL@@YAPAUContactPoint@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000FCD80,GeometryInfo record-vector erase copy helper; canonical 16-byte GeometryRecord TU copy
 ??$__copy@PAUHideShowSubObjInfo@ModelConditionInfo@@PAU12@H@_STL@@YAPAUHideShowSubObjInfo@ModelConditionInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00018674,rel32 pin for exact-ambiguous landing
 ??$__copy@PAUHorzLine@@PAU1@H@_STL@@YAPAUHorzLine@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0001B91E
 ??$__copy@PAUNamedReveal@@PAU1@H@_STL@@YAPAUNamedReveal@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0004A1E7,Open-BFME5 ILT; the tail shift of ?removeNamedMapReveal@ScriptEngine@@QAEXABVAsciiString@@@Z at 0x0034D440
@@ -974,7 +973,7 @@ name,address,notes
 ??$__copy@PBUGen_t_003b55d0_p32cd@@PAU1@H@_STL@@YAPAUGen_t_003b55d0_p32cd@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z,0x003B33C0,gen-tgrid payload member
 ??$__copy@PBUGen_t_003b56f0_p12cd@@PAU1@H@_STL@@YAPAUGen_t_003b56f0_p12cd@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z,0x003B3460,gen-tgrid payload member
 ??$__copy@PBUGen_t_003b5c60_p12cd@@PAU1@H@_STL@@YAPAUGen_t_003b5c60_p12cd@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z,0x003B3880,gen-tgrid payload member
-??$__copy@PBUGeometryShape@@PAU1@H@_STL@@YAPAUGeometryShape@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z,0x000381E0,GeometryShape vector assign callee
+??$__copy@PBVGeometryShape@@PAV1@H@_STL@@YAPAVGeometryShape@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z,0x000381E0,GeometryShape vector assign callee
 ??$__copy@PBUHideShowSubObjInfo@ModelConditionInfo@@PAU12@H@_STL@@YAPAUHideShowSubObjInfo@ModelConditionInfo@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z,0x0003DB1D,ILT thunk used by call site
 ??$__copy@PBUNugget@ModuleInfo@@PAU12@H@_STL@@YAPAUNugget@ModuleInfo@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z,0x0003B688,resweep callee back-solved
 ??$__copy@PBUParticleSysBoneInfo@@PAU1@H@_STL@@YAPAUParticleSysBoneInfo@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z,0x0003DB1D,"ILT the __copy_ptrs forwarder encodes"
@@ -1127,13 +1126,11 @@ name,address,notes
 ??$__copy_backward@PAUGen_t_00776240_p128pod@@PAU1@H@_STL@@YAPAUGen_t_00776240_p128pod@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00774860,gen-tgrid payload member
 ??$__copy_backward@PAUGen_t_00776270_p128pod@@PAU1@H@_STL@@YAPAUGen_t_00776270_p128pod@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x007748D0,gen-tgrid payload member
 ??$__copy_backward@PAUGen_t_007762a0_p128pod@@PAU1@H@_STL@@YAPAUGen_t_007762a0_p128pod@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00774970,gen-tgrid payload member
-??$__copy_backward@PAUGeometryShape@@PAU1@H@_STL@@YAPAUGeometryShape@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000FCF70,GeometryInfo shape-vector insertion path at retail 0x004FF8F0; 0x24-byte element and StringBase assignment identify the instantiation
 ??$__copy_backward@PAURva0006AA90Element@@PAU1@H@_STL@@YAPAURva0006AA90Element@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000141C3,aligned STLport copy-backward over the caller-proven 16-byte curve record through 0x00069660
 ??$__copy_backward@PAURva00244A80Element@@PAU1@H@_STL@@YAPAURva00244A80Element@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00047758,Open-BFME5 0x002403E0 backward copy ILT
 ??$__copy_backward@PAURva003A35A0Element@@PAU1@H@_STL@@YAPAURva003A35A0Element@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0003CE52,near-twin pin: 0x003A35F0 vector<Rva003A35A0Element>::insert __copy_backward call target
 ??$__copy_backward@PAURva00426C00Element@@PAU1@H@_STL@@YAPAURva00426C00Element@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00023475,retail 28-byte vector fill-insert backward-copy ILT at 0x00426AB6
 ??$__copy_backward@PAURva0076D560Record@@PAU1@H@_STL@@YAPAURva0076D560Record@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x00044274,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0076D560 calls; autopin
-??$__copy_backward@PAURva0087FDC0Element@@PAU1@H@_STL@@YAPAURva0087FDC0Element@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0087EAA0,Rva0087FDC0 call +0x9A; 0x24 copy backward body; cdecl prefix ABI
 ??$__copy_backward@PAUS4SortElem12_00532740@@PAU1@H@_STL@@YAPAUS4SortElem12_00532740@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z,0x0003EF95,retail __linear_insert at 0x00531860 calls the STLport copy_backward ILT; target follows to the 12-byte helper at 0x0092D740
 ??$__copy_backward@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000BCCE0,BE090 call +B5 via ILT2EC49; decoded body takes first last result counts the gap in 12-byte records and assigns each through the 0x00018A70 science-vector operator=
 ??$__copy_backward@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z,0x000BCCE0,BE090 call +C5 via ILT2EC49; decoded body takes first last result counts the gap in 12-byte records and assigns each through the 0x00018A70 science-vector operator=
@@ -1350,7 +1347,6 @@ name,address,notes
 ??$__uninitialized_copy@PAURva00244A80Element@@PAU1@@_STL@@YAPAURva00244A80Element@@PAU1@00ABU__false_type@0@@Z,0x0002D11E,Open-BFME5 0x002403E0 range copy ILT
 ??$__uninitialized_copy@PAURva00426C00Element@@PAU1@@_STL@@YAPAURva00426C00Element@@PAU1@00ABU__false_type@0@@Z,0x0002EBB3,retail 28-byte vector fill-insert construction-copy ILT at 0x00426A9B
 ??$__uninitialized_copy@PAURva0076D560Record@@PAU1@@_STL@@YAPAURva0076D560Record@@PAU1@00ABU__false_type@0@@Z,0x00021247,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0076D560 calls; autopin
-??$__uninitialized_copy@PAURva0087FDC0Element@@PAU1@@_STL@@YAPAURva0087FDC0Element@@PAU1@00ABU__false_type@0@@Z,0x0087EFA0,Rva0087FDC0 calls +0x7F and +0xF6; 0x24 copy body; cdecl prefix ABI
 ??$__uninitialized_copy@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z,0x000BC3C0,BE090 calls +9A and +F9 via ILT160E0; decoded body constructs each 12-byte record through ILT0E705 to the copy ctor at 0x000BB890
 ??$__uninitialized_copy@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@0@PAV10@00ABU__false_type@0@@Z,0x000BC3C0,BE090 calls +9A and +F9 via ILT160E0; decoded body constructs each 12-byte record through ILT0E705 to the copy ctor at 0x000BB890
 ??$__uninitialized_copy@PAVAsciiString@@PAV1@@_STL@@YAPAVAsciiString@@PAV1@00ABU__false_type@0@@Z,0x00031241,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x009CD390 calls; autopin
@@ -1393,7 +1389,7 @@ name,address,notes
 ??$__uninitialized_copy@PBUGen_t_006bea40_p8pod@@PAU1@@_STL@@YAPAUGen_t_006bea40_p8pod@@PBU1@0PAU1@ABU__false_type@0@@Z,0x006BE5F0,gen-tgrid payload member
 ??$__uninitialized_copy@PBUGen_t_006ed210_m12cd@@PAU1@@_STL@@YAPAUGen_t_006ed210_m12cd@@PBU1@0PAU1@ABU__false_type@0@@Z,0x006EAF00,family-emit payload member
 ??$__uninitialized_copy@PBUGen_t_0074aa90_m12cd@@PAU1@@_STL@@YAPAUGen_t_0074aa90_m12cd@@PBU1@0PAU1@ABU__false_type@0@@Z,0x00749450,family-emit payload member
-??$__uninitialized_copy@PBUGeometryShape@@PAU1@@_STL@@YAPAUGeometryShape@@PBU1@0PAU1@ABU__false_type@0@@Z,0x0002CC69,GeometryShape vector assign callee
+??$__uninitialized_copy@PBVGeometryShape@@PAV1@@_STL@@YAPAVGeometryShape@@PBV1@0PAV1@ABU__false_type@0@@Z,0x0002CC69,GeometryShape vector assign callee
 ??$__uninitialized_copy@PBUHideShowSubObjInfo@ModelConditionInfo@@PAU12@@_STL@@YAPAUHideShowSubObjInfo@ModelConditionInfo@@PBU12@0PAU12@ABU__false_type@0@@Z,0x000032A6,ILT thunk used by call site
 ??$__uninitialized_copy@PBUICoord2D@@PAU1@@_STL@@YAPAUICoord2D@@PBU1@0PAU1@ABU__false_type@0@@Z,0x009F4B80,ICoord2D vector assignment helper at 0x009F5810; same 8-byte POD copy body as the existing ICF alias
 ??$__uninitialized_copy@PBUNugget@ModuleInfo@@PAU12@@_STL@@YAPAUNugget@ModuleInfo@@PBU12@0PAU12@ABU__false_type@0@@Z,0x0001819C,resweep callee back-solved
@@ -1445,7 +1441,6 @@ name,address,notes
 ??$fill@PAURva00244A80Element@@U1@@_STL@@YAXPAURva00244A80Element@@0ABU1@@Z,0x00030F58,Open-BFME5 0x002403E0 fill ILT
 ??$fill@PAURva00426C00Element@@U1@@_STL@@YAXPAURva00426C00Element@@0ABU1@@Z,0x0000163B,retail 28-byte vector fill-insert assignment-fill ILT at 0x00426AC4
 ??$fill@PAURva0076D560Record@@U1@@_STL@@YAXPAURva0076D560Record@@0ABU1@@Z,0x0004433C,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0076D560 calls; autopin
-??$fill@PAURva0087FDC0Element@@U1@@_STL@@YAXPAURva0087FDC0Element@@0ABU1@@Z,0x0087E9B0,Rva0087FDC0 calls +0xA8 and +0x110; 0x24 fill body; cdecl three args
 ??$fill@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@0@0ABV10@@Z,0x000BCC50,BE090 calls +C3 and +113 via ILT371A; decoded body assigns each 12-byte record through the 0x00018A70 science-vector operator=
 ??$fill@PAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@W4ScienceType@@V?$allocator@W4ScienceType@@@_STL@@@_STL@@0@0ABV10@@Z,0x000BCC50,BE090 calls +C3 and +113 via ILT371A; decoded body assigns each 12-byte record through the 0x00018A70 science-vector operator=
 ??$fill@PAW4ObjectID@@W41@@_STL@@YAXPAW4ObjectID@@0ABW41@@Z,0x002CA830,vector<ObjectID>::_M_fill_insert fill instantiation reached through gen-thunk j_00007ba8
@@ -2202,7 +2197,7 @@ name,address,notes
 ??0?$_STLP_alloc_proxy@PAUGen_t_00785bb0_m4pod@@U1@V?$allocator@UGen_t_00785bb0_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_00785bb0_m4pod@@@1@PAUGen_t_00785bb0_m4pod@@@Z,0x00784C70,family-emit payload member
 ??0?$_STLP_alloc_proxy@PAUGen_t_007d69c0_m4pod@@U1@V?$allocator@UGen_t_007d69c0_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_007d69c0_m4pod@@@1@PAUGen_t_007d69c0_m4pod@@@Z,0x007D65D0,family-emit payload member
 ??0?$_STLP_alloc_proxy@PAUGen_t_008ff3e0_p12cd@@U1@V?$allocator@UGen_t_008ff3e0_p12cd@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_008ff3e0_p12cd@@@1@PAUGen_t_008ff3e0_p12cd@@@Z,0x00753140,gen-tgrid payload member
-??0?$_STLP_alloc_proxy@PAUGeometryShape@@U1@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@ABV?$allocator@UGeometryShape@@@1@PAUGeometryShape@@@Z,0x00026B9D,route=0x000FCCD0; exact GeometryShape vector base constructor calls this allocator proxy through the retail ILT
+??0?$_STLP_alloc_proxy@PAVGeometryShape@@V1@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAE@ABV?$allocator@VGeometryShape@@@1@PAVGeometryShape@@@Z,0x00026B9D,route=0x000FCCD0; exact GeometryShape vector base constructor calls this allocator proxy through the retail ILT
 ??0?$_STLP_alloc_proxy@PAURva00197480Point@@U1@V?$allocator@URva00197480Point@@@_STL@@@_STL@@QAE@ABV?$allocator@URva00197480Point@@@1@PAURva00197480Point@@@Z,0x00024186,canonical point-vector allocator proxy constructor called by00193930+1E; allocator ref and initial pointer arguments; body001932F0 independently raw-matches11 bytes
 ??0?$_STLP_alloc_proxy@PAV?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@V12@V?$allocator@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@V?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@_STL@@@1@PAV?$vector@URva00197480Point@@V?$allocator@URva00197480Point@@@_STL@@@1@@Z,0x000468AD,canonical nested-vector allocator proxy constructor called by001939B0+1E; allocator ref and initial pointer arguments; body00193410 independently raw-matches11 bytes
 ??0?$_STLP_alloc_proxy@PAVAsciiString@@V1@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@ABV?$allocator@VAsciiString@@@1@PAVAsciiString@@@Z,0x00065430,zhstl per-site callee copy (body proven byte-equal)
@@ -2237,8 +2232,8 @@ name,address,notes
 ??0?$_Vector_base@UGen_003AB860Elem@@V?$allocator@UGen_003AB860Elem@@@_STL@@@_STL@@QAE@IABV?$allocator@UGen_003AB860Elem@@@1@@Z,0x000430EF,vector base constructor call target from retail 0x003AB860 (twin of 0x003AB280)
 ??0?$_Vector_base@UGen_t_000b0c00_p8cd@@V?$allocator@UGen_t_000b0c00_p8cd@@@_STL@@@_STL@@QAE@IABV?$allocator@UGen_t_000b0c00_p8cd@@@1@@Z,0x000133DB,AudioEventInfo vector copy at 0x000B5A30 calls the vector base constructor ILT and the thunk body is at 0x000B52C0
 ??0?$_Vector_base@UGen_t_003aafe0@@V?$allocator@UGen_t_003aafe0@@@_STL@@@_STL@@QAE@IABV?$allocator@UGen_t_003aafe0@@@1@@Z,0x003A8080,vector base constructor call target from retail 0x003AAFE0 (body converges with 0x003A7870 sibling; thunk ILT 0x00030305)
-??0?$_Vector_base@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAE@IABV?$allocator@UGeometryRecord@@@1@@Z,0x00017D05,exact GeometryRecord vector copy constructor calls this base constructor through the retail ILT to 0x000FD2B0
-??0?$_Vector_base@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@IABV?$allocator@UGeometryShape@@@1@@Z,0x00007B08,route=0x000FD230; exact GeometryShape vector copy constructor calls this base constructor through the retail ILT
+??0?$_Vector_base@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QAE@IABV?$allocator@UContactPoint@@@1@@Z,0x00017D05,exact GeometryRecord vector copy constructor calls this base constructor through the retail ILT to 0x000FD2B0
+??0?$_Vector_base@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAE@IABV?$allocator@VGeometryShape@@@1@@Z,0x00007B08,route=0x000FD230; exact GeometryShape vector copy constructor calls this base constructor through the retail ILT
 ??0?$_Vector_base@UOpen2Elem7716A0@@V?$allocator@UOpen2Elem7716A0@@@_STL@@@_STL@@QAE@IABV?$allocator@UOpen2Elem7716A0@@@1@@Z,0x00760B20,retail vector copy base constructor call at 0x0076CF20
 ??0?$_Vector_base@UP6Elem003B1A80@@V?$allocator@UP6Elem003B1A80@@@_STL@@@_STL@@QAE@IABV?$allocator@UP6Elem003B1A80@@@1@@Z,0x00003490,vector base constructor call target from retail 0x003AA270
 ??0?$_Vector_base@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@QAE@IABV?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@1@@Z,0x0000CA77,retail vector copy constructor base call target through the 0x0000CA77 ILT
@@ -2367,8 +2362,8 @@ name,address,notes
 ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z,0x0002039C,ILT the same resize calls at 0x00786930 to build the new bucket vector
 ??0?$vector@UGen_t_000b0560_p8pod@@V?$allocator@UGen_t_000b0560_p8pod@@@_STL@@@_STL@@QAE@ABV01@@Z,0x0001911E,copy constructor call from AudioEventInfo copy constructor at 0x000B5B10; retail ILT target for the 0x000B0560 element vector
 ??0?$vector@UGen_t_000b0c00_p8cd@@V?$allocator@UGen_t_000b0c00_p8cd@@@_STL@@@_STL@@QAE@ABV01@@Z,0x00028D58,copy constructor call from AudioEventInfo copy constructor at 0x000B5B10; retail ILT target for the 0x000B0C00 element vector
-??0?$vector@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAE@ABV01@@Z,0x000149DE,GeometryInfo copy constructor vector<GeometryRecord> member at retail 0x000FFD10
-??0?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@ABV01@@Z,0x00027570,route=0x000FDE60; GeometryInfo copy constructor vector<GeometryShape> member at retail 0x000FFD10
+??0?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QAE@ABV01@@Z,0x000149DE,GeometryInfo copy constructor vector<GeometryRecord> member at retail 0x000FFD10
+??0?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAE@ABV01@@Z,0x00027570,route=0x000FDE60; GeometryInfo copy constructor vector<GeometryShape> member at retail 0x000FFD10
 ??0?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@ABV?$allocator@UICoord2D@@@1@@Z,0x00048667,repointed from the 0x00008DCD pinharvest guess: MapUtil.cpp _$E30 encodes 0x00048667 which jumps to the 15-byte zero-three-slots body at 0x0039D5B0 byte-equal to the ledgered vector<ICoord2D> ctor at 0x001A93A0; 0x00008DCD jumps to the 32-byte list sentinel allocation at 0x004C4500
 ??0?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@QAE@ABV01@@Z,0x00021855,ProductionPrerequisite copy constructor first vector call
 ??0?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@QAE@ABV01@@Z,0x001953B0,0019E880 aligned call +0x5B; callee source confirms int-map nested-vector ABI and stride; address-labelled element type
@@ -3357,7 +3352,6 @@ name,address,notes
 ??0ModuleDataBase_HordeContainModuleData@@QAE@XZ,0x00044030,Open-BFME5 HordeContainModuleData base pin
 ??0ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData@@QAE@XZ,0x00023FE7,Open-BFME5 SiegeDeployHordeSpecialPowerModuleData base pin
 ??0ModuleDataBase_StopSpecialPowerModuleData@@QAE@XZ,0x00015C44,Open-BFME5 StopSpecialPowerModuleData base pin
-??0Money@@QAE@ABV0@@Z,0x00013476,Open-BFME5 retail Money copy constructor pin
 ??0MoneyCrateCollide@@QAE@PAVThing@@PBVModuleData@@@Z,0x0003E48C,module ctor (friend_newModuleInstance retail call target)
 ??0MonsterDockDataMember@@QAE@XZ,0x0003747A,Open-BFME5 MonsterDock member constructor pin
 ??0Mouse@@QAE@XZ,0x0004A8BD
@@ -4610,8 +4604,8 @@ name,address,notes
 ??1?$vector@UEvaCheckInfoRecord@@V?$allocator@UEvaCheckInfoRecord@@@_STL@@@_STL@@QAE@XZ,0x00002D15,ILT thunk to the retail vector<EvaCheckInfoRecord> destructor at 0x00426220; the same body EvaCheckInfoVec's own dtor inlines into
 ??1?$vector@UGen002E9E10@@V?$allocator@UGen002E9E10@@@_STL@@@_STL@@QAE@XZ,0x0002A914,route=0x002EB1F0; retail 0x002EBAA0 vector family directly reaches this exact matched identity
 ??1?$vector@UGen20@@V?$allocator@UGen20@@@_STL@@@_STL@@QAE@XZ,0x00017EF4,LuaScriptEngine m_eventBuffer vector destructor call target
-??1?$vector@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAE@XZ,0x000FF7D0,BFME GeometryInfo record-vector destructor
-??1?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QAE@XZ,0x000FF700,BFME GeometryInfo shape-vector destructor
+??1?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QAE@XZ,0x000FF7D0,BFME GeometryInfo record-vector destructor
+??1?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QAE@XZ,0x000FF700,BFME GeometryInfo shape-vector destructor
 ??1?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ,0x0001642D,resweep callee back-solved
 ??1?$vector@UMem003BB060Element@@V?$allocator@UMem003BB060Element@@@_STL@@@_STL@@QAE@XZ,0x003BB060,Mem003BB060 uses the exact STLport vector destructor body; element stride 0x14 and call targets are proven by the target range
 ??1?$vector@URva00141A00Element@@V?$allocator@URva00141A00Element@@@_STL@@@_STL@@QAE@XZ,0x00035125,ThingTemplate destructor +0x22A destroys vector at +0x0BC; ILT routes to matched 0x00141A00 vector dtor with 0x5C stride and virtual element destructor
@@ -8909,7 +8903,7 @@ name,address,notes
 ??1GenericObjectCreationNuggetAnimSets@@QAE@XZ,0x00006375,GenericObjectCreationNugget destructor anim-sets member call target
 ??1GenericObjectCreationNuggetNames@@QAE@XZ,0x00026AB2,GenericObjectCreationNugget destructor names-member call target
 ??1GeometryInfo@@UAE@XZ,0x000FFCA0,full80B owning GeometryInfo destructor paired with matched194B copyFFD10 in295B25D3F0 via309F4; destroys record vector38 through187D2->FF7D0 and shape vector2C throughAC2C->FF700 then restores Snapshot table1073744; GeometryInfo copy TU proves virtual Snapshot base and5C size
-??1GeometryRecord@@QAE@XZ,0x0001B207,route=0x000FD020; vector erase calls the canonical +0x0C AsciiString member destructor through this retail ILT
+??1ContactPoint@@QAE@XZ,0x0001B207,route=0x000FD020; vector erase calls the canonical +0x0C AsciiString member destructor through this retail ILT
 ??1GeometryUpgrade@@UAE@XZ,0x0001C1D4,authentic scalar-deleting wrapper callee ILT; routes to matched complete destructor body 0x002D5900
 ??1GeometryUpgradeModuleData@@UAE@XZ,0x00007EAF,destructor ILT used by the GeometryUpgradeModuleData scalar-deleting destructor
 ??1GeometryUpgradeModuleDataMemberA@@QAE@XZ,0x0001B97D,Open-BFME5 pin
@@ -14774,7 +14768,7 @@ name,address,notes
 ?_M_clear@?$vector@UGen_t_00745890_p24cd@@V?$allocator@UGen_t_00745890_p24cd@@@_STL@@@_STL@@IAEXXZ,0x00745830,gen-tgrid payload member
 ?_M_clear@?$vector@UGen_t_007709c0_p24cd@@V?$allocator@UGen_t_007709c0_p24cd@@@_STL@@@_STL@@IAEXXZ,0x007707B0,gen-tgrid payload member
 ?_M_clear@?$vector@UGen_t_00776080_p32cd@@V?$allocator@UGen_t_00776080_p32cd@@@_STL@@@_STL@@IAEXXZ,0x00771D80,ICF-folded vector clear body reached through ILT 0x00035DBE from 0x00774580; 32-byte stride and complete clear body verified
-?_M_clear@?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@IAEXXZ,0x00014A06,GeometryShape vector assign callee
+?_M_clear@?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@IAEXXZ,0x00014A06,GeometryShape vector assign callee
 ?_M_clear@?$vector@UHideShowSubObjInfo@ModelConditionInfo@@V?$allocator@UHideShowSubObjInfo@ModelConditionInfo@@@_STL@@@_STL@@IAEXXZ,0x00015168,ILT thunk used by call site
 ?_M_clear@?$vector@UNugget@ModuleInfo@@V?$allocator@UNugget@ModuleInfo@@@_STL@@@_STL@@IAEXXZ,0x000481E9,Legacy candidate spelling for the unknown20B inputs/reference/string record; actual callers771F60 and774410 use this ILT to771D00. The unrelated77AEA0 string/vector record instead calls4B74 to779E60; not proof of ModuleInfo identity
 ?_M_clear@?$vector@UP5Elem000BD360@@V?$allocator@UP5Elem000BD360@@@_STL@@@_STL@@IAEXXZ,0x0002DFF1,ILT thunk reached by the 0x000BCA50 vector overflow body
@@ -16030,7 +16024,6 @@ name,address,notes
 ?_M_insert_overflow@?$vector@URva0077C670Element@@V?$allocator@URva0077C670Element@@@_STL@@@_STL@@IAEXPAURva0077C670Element@@ABU3@ABU__false_type@2@I_N@Z,0x00015F41,Open-BFME5 a callee of a vector push_back
 ?_M_insert_overflow@?$vector@URva0077CC10Element@@V?$allocator@URva0077CC10Element@@@_STL@@@_STL@@IAEXPAURva0077CC10Element@@ABU3@ABU__false_type@2@I_N@Z,0x00043270,Open-BFME5 a callee of a vector push_back
 ?_M_insert_overflow@?$vector@URva0081D280Element@@V?$allocator@URva0081D280Element@@@_STL@@@_STL@@IAEXPAURva0081D280Element@@ABU3@ABU__false_type@2@I_N@Z,0x0081D160,Open-BFME5 a callee of a vector push_back
-?_M_insert_overflow@?$vector@URva0087FDC0Element@@V?$allocator@URva0087FDC0Element@@@_STL@@@_STL@@IAEXPAURva0087FDC0Element@@ABU3@ABU__false_type@2@I_N@Z,0x0087FBE0,Rva0087FDC0 call +0x13F; vector thiscall five args ret 0x14
 ?_M_insert_overflow@?$vector@URva009CBFA0Elem@@V?$allocator@URva009CBFA0Elem@@@_STL@@@_STL@@IAEXPAURva009CBFA0Elem@@ABU3@ABU__false_type@2@I_N@Z,0x009CBE10,address-derived vector overflow alias; caller 0x009CBFA0 passes five arguments and retail 0x009CBE10 handles eight-byte elements with ret20
 ?_M_insert_overflow@?$vector@URva009F5B10Elem@@V?$allocator@URva009F5B10Elem@@@_STL@@@_STL@@IAEXPAURva009F5B10Elem@@ABU3@ABU__false_type@2@I_N@Z,0x009F56C0,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x009F5B10 calls; autopin
 ?_M_insert_overflow@?$vector@UScoreRowSortValue@@V?$allocator@UScoreRowSortValue@@@_STL@@@_STL@@IAEXPAUScoreRowSortValue@@ABU3@ABU__false_type@2@I_N@Z,0x005740A0,305B native eight-byte row vector overflow independently probed; five stack arguments ret14; typed caller005778E0; evidence=identity_evidence/005778e0-edx-binding.md
@@ -16056,7 +16049,6 @@ name,address,notes
 ?_M_insert_overflow@?$vector@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@IAEXPAVGen_00193D50@@ABV3@ABU__false_type@2@I_N@Z,0x00197D30,0019DE10 aligned call +0x8A; independent callee sources prove int-tree and vector140 ABI; copy type Gen_00193D50
 ?_M_insert_overflow@?$vector@VLivingWorldArmy@@V?$allocator@VLivingWorldArmy@@@_STL@@@_STL@@IAEXPAVLivingWorldArmy@@ABV3@ABU__false_type@2@I_N@Z,0x0002C331,replenish retail call at 0x003655D3 invokes the vector<LivingWorldArmy> overflow-insert ILT thunk
 ?_M_insert_overflow@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@IAEXPAVLivingWorldPlayerArmy@@ABV3@ABU__false_type@2@I_N@Z,0x000345B8,Open-BFME5 REL32 pin from addPlayerArmy; ILT thunk to 0x003665C0
-?_M_insert_overflow@?$vector@VMoney@@V?$allocator@VMoney@@@_STL@@@_STL@@IAEXPAVMoney@@ABV3@ABU__false_type@2@I_N@Z,0x0087FBE0,Open-BFME5 retail Money vector overflow pin
 ?_M_insert_overflow@?$vector@VOpen2Rec5822D0@@V?$allocator@VOpen2Rec5822D0@@@_STL@@@_STL@@IAEXPAVOpen2Rec5822D0@@ABV3@ABU__false_type@2@I_N@Z,0x00584650,vector growth for the same 12-byte record; this body calls _Construct at 0x00582750 which calls the Open2Rec5822D0 copy constructor at 0x005822D0; the parser at 0x00584C30 reaches it through ILT 0x0000F277
 ?_M_insert_overflow@?$vector@VPlayerTemplate@@V?$allocator@VPlayerTemplate@@@_STL@@@_STL@@IAEXPAVPlayerTemplate@@ABV3@ABU__false_type@2@I_N@Z,0x0003059E
 ?_M_insert_overflow@?$vector@VProductionPrerequisite@@V?$allocator@VProductionPrerequisite@@@_STL@@@_STL@@IAEXPAVProductionPrerequisite@@ABV3@ABU__false_type@2@I_N@Z,0x0001AEB0,parsePrerequisiteScience TU-local weak vector helper
@@ -76985,7 +76977,6 @@ name,address,notes
 ?bfmeApplyYP@BfmeThingYP@@QAEXPAX0@Z,0x00022BBA
 ?bfmeApplyYV@BfmeOwnerYV@@QAEXPAX@Z,0x00024A9B
 ?bfmeApplyZA@ControlBar@@QAEXPAVBfmeBZA@@H@Z,0x0001DF4D,apply
-?bfmeApplyZH@@YAXPAVBfmeObjZH@@@Z,0x0087EBB0,apply
 ?bfmeAptLevel00465CE0@@YAHPAVBfmeH1065@@@Z,0x00010901,"Lead traced85B465CE0: returns -1,null;12,no ancestor;otherwise ancestor+250 APT level"
 ?bfmeAreaBody@ScriptConditions@@IAE_NPAVParameter@@00@Z,0x0000C586,Open-BFME5 ILT to 0x0032C090 body for bfmeAreaGate at 0x0032C400
 ?bfmeArenaReady@@YAXXZ,0x00897050,Open-BFME5 the routine the arena initialiser at 0x00897120 tail-calls
@@ -77627,9 +77618,7 @@ name,address,notes
 ?bfmeConvertUVB@@YAHPADPAPAX@Z,0x00807AB0,pin
 ?bfmeCopy1029@@YAXPADH0@Z,0x007E8640,pin
 ?bfmeCopy1279@BfmeQ1279@@QAEXPAD0H@Z,0x007E8A80,pin
-?bfmeCopy2E@@YAPAUBfmeElem2E@@PBU1@0PAU1@ABUBfmeFalse2E@@@Z,0x0087FFC0,Open-BFME5 remainder copy of 0x008802E0
 ?bfmeCopyAudioEvent@Rva00694D10Fields@@QAEXPBX@Z,0x00047B27,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00694D10 calls; autopin
-?bfmeCopyBE@@YAPAUBfmeElemBE@@PBU1@0PAU1@ABUBfmeFalseBE@@@Z,0x0087EFA0,Open-BFME5 uninit-copy of 0x0087FBE0
 ?bfmeCopyBTB@BfmeSubBTB@@QAEXABU1@@Z,0x00047B27,"the ILT the BTB copy body at 0x00133BB0 encodes for its +4 member; same TU-local BTB spelling as ?bfmeSetBTB@BfmeSubBTB@@QAEXPAX0@Z"
 ?bfmeCopyBZD@@YAXPADPBDI@Z,0x009F70BA,pin
 ?bfmeCopyBaseCND@BfmeBaseCND@@QAEXPAU1@@Z,0x000171CA,pin
@@ -78034,7 +78023,6 @@ name,address,notes
 ?bfmeFill@BfmeCellAF0@@QAEXXZ,0x000038D7,Open-BFME5 ILT from 0x006A6AF0 cell fill
 ?bfmeFill@BfmeEffectState8030@@QAEXPAXHPAUBfmeEffectRecord8030@@H@Z,0x00002243,Open-BFME5 masked-effect record fill called by 0x00288030
 ?bfmeFillBC@@YAXPAUBfmeVecBC@@HH@Z,0x0002A31A,Open-BFME5 thunk to 0x0040BB60 fill for 0x0040BC50
-?bfmeFillBE@@YAPAUBfmeElemBE@@PAU1@IABU1@ABUBfmeFalseBE@@@Z,0x0087F020,Open-BFME5 fill-n of 0x0087FBE0
 ?bfmeFillCD@@YAPAUBfmeElemCD@@PAU1@IABU1@ABUBfmeFalseCD@@@Z,0x0087F520,Open-BFME5 fill-n of 0x0087FCD0
 ?bfmeFillEAW@BfmeHostEAW@@QAEXPAVBfmeStrEAW@@@Z,0x008985C0,pin fill for BfmeConv2012
 ?bfmeFillInsV38@BfmeStrV38@@QAEPAV1@PAD0ID@Z,0x00830030,Open-BFME5 assign-n-char pin for 0x00830B10
@@ -78920,7 +78908,7 @@ name,address,notes
 ?bfmeInsertV56@BfmeStrV56@@QAEXPAD0000@Z,0x008312E0,Open-BFME5 insert-range callee of 0x00831A80
 ?bfmeIntern996@BfmeMap996@@QAEHPAD@Z,0x0003ADD7,pin
 ?bfmeInternAttributeEntry@@YAIPAVGen00043699@@@Z,0x00037FD8,"Attribute intern cdecl entry pointer; pool 0x12F1000, stride 136, compare loop, bare ret at 0x39EEE7"
-?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z,0x0087F2F0,Open-BFME5 oriented GeometryInfo intersection predicate called by Object wrapper 0x001BE980; direct body pin; descriptive spelling
+?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z,0x0087F2F0,Open-BFME5 oriented GeometryInfo intersection predicate called by Object wrapper 0x001BE980; direct body pin; descriptive spelling
 ?bfmeIntersectsVisibleBounds@W3DVolumetricShadow@@QBE_NABVAABoxClass@@@Z,0x000066AE,render helper ILT
 ?bfmeInvoke@Gen_0064C6A0Target@@QAEXPAX0@Z,0x0001F785,Open-BFME5 the member the guarded dispatcher at 0x0064C6A0 calls
 ?bfmeInvoke@Gen_006CDF70Target@@QAEXPAX0@Z,0x0000560A,Open-BFME5 the member the guarded dispatcher at 0x006CDF70 calls
@@ -79298,7 +79286,6 @@ name,address,notes
 ?bfmeOneCHF@BfmeOneCHF@@QAEXXZ,0x00020C84,pin
 ?bfmeOneCKE@BfmeSubCKE@@QAEPAVBfmeOneCKE@@XZ,0x0000E570,pin
 ?bfmeOneCKF@BfmeSubCKF@@QAEPAVBfmeOneCKF@@XZ,0x0000E570,pin
-?bfmeOneCNG@BfmeSubCNG@@QAEXPAX@Z,0x0087F270,pin
 ?bfmeOneCPB@BfmeInnerCPB@@QAEXHH@Z,0x0001336D,pin
 ?bfmeOneCRB@BfmeThingCRB@@QAEXPAX0@Z,0x0000F975,pin
 ?bfmeOneCRC@BfmeACRC@@QAEXPAX0@Z,0x00022D86,pin
@@ -80064,7 +80051,6 @@ name,address,notes
 ?bfmeSetWaypoint@ZoneBlock@@QAEX_NPAVWaypoint@@@Z,0x0002B21A,Open-BFME5 ILT thunk to body 0x00402A80; BFME zone-block waypoint list insertion/removal helper
 ?bfmeSetWidthsUGB@BfmeStreakUGB@@QAEXIPAX@Z,0x0091A380,pin
 ?bfmeSetYD@BfmeThingYD@@QAEXH@Z,0x0002BECC,pin
-?bfmeSetZH@BfmeObjZH@@QAEXPBUBfmeVecZH@@PBVBFMERetailAsciiString@@@Z,0x008800D0,set vec
 ?bfmeSetupXB@BfmeThingXB@@QAEXPAX000@Z,0x00023F1F,pin
 ?bfmeShowAAV@Shell40D9@@QAEXXZ,0x00006AAA,Open-BFME5 ILT shell show the 0x004D1B00 shutdown calls
 ?bfmeShowDN@ControlBar@@QAEXPAUBfmeMsgDN@@@Z,0x00043702
@@ -80662,7 +80648,7 @@ name,address,notes
 ?bfmeXfer246FC@@YAXPAVXfer@@PAH@Z,0x00012576,additive: retail call target of the red row ?xfer@Pathfinder@@UAEXPAVXfer@@@Z
 ?bfmeXferFW@BfmeThingFW@@QAEXPAVBfmeXferFW@@@Z,0x0003DA69,route=0x00065D90; retail getCRC 0x003831B7 passes CRC writer to TheCRCParameterCheck; target exact body writes literal CRCParameterCheck then its AsciiString vector
 ?bfmeXferSiegeType@@YAXPAVXfer@@PAX@Z,0x00012508,retail SiegeDockingBehavior::xfer calls the 0x0010C440 enum forwarder through ILT 0x00012508
-?bfmeZDeltaToCenter@BfmeBoundaryGeometry3D@@QBEMXZ,0x0087DBF0,GeometryInfo-compatible vertical center offset
+?bfmeZDeltaToCenter@BfmeBoundaryGeometry3D@@QBEMXZ,0x0087DBF0,Address-only compatibility for game/gen_asm/d_001dc690.asm which still spells the callee this way; the body is ?getZDeltaToCenterPosition@GeometryInfo@@QBEMXZ (game/Libraries/Source/geometry/Geometry.cpp)
 ?bfmeZeroKX@@YGXPAUBfmeVec3KX@@@Z,0x0002990B,pin
 ?bfmeZonePhase004042C0@PathfindZoneManager@@AAEXPAPAVPathfindCell@@ABUIRegion2D@@@Z,0x004042C0,address-derived private zone phase; class and ABI proven by calculateZones state caller
 ?bfme_appendGameOverDetails@GameLogic@@QAEXXZ,0x00387A50,once-only (+0x68 flag): formats Game Over Details and per slot Victory/Defeat frame Quit frame (graceful|voted out|n/a) from the PlayerLeaveStatus[8] records at +0x1b0 copying status into Player+0x484 and appending to the last AsciiString of the vector at +0x54..+0x58; ecx = this = GameLogic at the call 0x00397789; the ledger name ?endMenu@EstablishConnectionsMenu@@ for this 657 B body is wrong; reached via ILT 0x0004A10B
@@ -80750,7 +80736,6 @@ name,address,notes
 ?buttonSaveKey@PopupReplayState@@3W4NameKeyType@@A,0x012F4050,PopupReplay single shared state; retail Init4DE270 save4DE8E0 really4DE460 absolute accesses; one definition in PopupReplay.cpp
 ?cache1B4980@BfmeSub1CC_EC3@@QAEXMI@Z,0x00013016,Reviewed26B1B4980 stores float58 and deadline current GameLogic3C plus frames in5C
 ?cachePlayerPtrs@VictoryConditions@@UAEXXZ,0x0035F4E0,vtable 0x010E8D90 slot 12 (+0x30) via ILT 0x000143B7 = ZH cachePlayerPtrs line for line: TheRecorder->isMultiplayer 0x00097800; NAMEKEY(FactionCivilian 0x010E8DFC) template; 32x ThePlayerList->getNthPlayer skipping neutral (+0x14) civilian template and isPlayerObserver; m_players[count]=player at 0x0035F566; isLocalPlayer -> m_localSlotNum@+0x94; rep stosd NULL fill; no local -> +0xBC=1 TheRadar->forceOn (+0x0D) +0xBE=1; the ledger name ?findSkirmishSideInfo@SidesList@@ is wrong
-?calcBoundingStuff@BfmeSubCNG@@QAEXXZ,0x0087EE60,Open-BFME5 recovered geometry-update callee alias
 ?calcBoundingStuff@GeometryInfo@@AAEXXZ,0x0087EE60,Open-BFME5 tail-call target of parseGeometryIsSmall at 0x0087F160
 ?calcCameraConstraints@W3DView@@AAEXXZ,0x00740CF0,BFME W3DView helper body 0x00740CF0 via ILT 0x00014934
 ?calcCostToBuild@ThingTemplate@@QBEHPBVPlayer@@H@Z,0x0000DA8A,Player::canAffordBuild at 0x000C99D0 calls the retail ThingTemplate cost body with this Player and build index -1
@@ -81026,9 +81011,6 @@ name,address,notes
 ?clear@BfmeSceneVector@@AAEXPAUGen_uw_0002e866@@@Z,0x00943F70,scene-vector level rebuild clears the old cell lists
 ?clear@BfmeThing152@@QAEXXZ,0x00039595,pin
 ?clear@BfmeTreeAt9C@@QAEXXZ,0x000279D0,ModelConditionInfo destructor calls this ILT on its map-like member at +0x9C; target body 0x0013BF00 destroys 0x2C-byte nodes and resets the sentinel
-?clear@BfmeVec2E@@QAEXXZ,0x00008A7B,Open-BFME5 vector clear of 0x008802E0
-?clear@BfmeVecBE@@QAEXXZ,0x00014A06,Open-BFME5 vector clear of 0x0087FBE0
-?clear@BfmeVecCD@@QAEXXZ,0x0000F4A2,Open-BFME5 vector clear of 0x0087FCD0
 ?clear@CrateTemplateCrateList@@QAEXXZ,0x000331AE,Open-BFME5 incremental-link thunk to the node-list clear body at 0x00379940 that CrateTemplate::~CrateTemplate calls twice
 ?clear@DamageFX@@QAEXXZ,0x00044297
 ?clear@DetailedArchivedDirectoryInfo@@QAEXXZ,0x009D1040,retail clear body called by ArchiveFile constructor at 0x009D10B0; direct target and map/string cleanup semantics
@@ -81313,10 +81295,7 @@ name,address,notes
 ?copy@W3DAnimationInfoCopyShim@_STL@@SAPAVW3DAnimationInfo@@PAV3@00ABUrandom_access_iterator_tag@2@PAH@Z,0x00610AF0,_STL __copy W3DAnimationInfo incremental-link thunk target through a TU-local forwarding shim
 ?copy@W3DAnimationInfoUninitializedCopyShim@_STL@@SAPAXPAX00ABU__false_type@2@@Z,0x003AA640,_STL __uninitialized_copy const W3DAnimationInfo incremental-link thunk target through a TU-local forwarding shim
 ?copyClearMask@AttributeModifierDefinitionStore@@QBE?AV?$BitFlags@$0BEA@@@H@Z,0x00018E3F,5-byte ILT stub to 0x0036B330 the 169-byte twin of the pinned 0x0036B250 model-condition getter; thiscall hidden return ret 8; AttributeModifierPoolUpdate::applyAttributeModifier 0x0036A570 +0xEB calls it with the definition store in ECX and hands the result to the Object clearAndSetModelConditionFlags ILT 0x000095ED
-?copyFrom@BfmeElem2E@@QAEXPBU1@@Z,0x0002B355,Open-BFME5 elem copy ctor of 0x008802E0
-?copyFrom@BfmeElem440@@QAEXPBU1@@Z,0x0002B355,Open-BFME5 copy-ctor callee of 0x00880440
 ?copyFrom@BfmeElemBE@@QAEXABU1@@Z,0x00013476,Open-BFME5 elem copy ctor of 0x0087FBE0
-?copyFrom@BfmeElemFC@@QAEXPAU1@@Z,0x0002B355,Open-BFME5 copy-ctor callee of 0x0087FFC0
 ?copyFrom@BfmeShellSchemeString@@AAEXABV1@@Z,0x00887B60,ShellMenuScheme parser by-value string copy uses the BFME StringBase copy constructor
 ?copyFrom@BfmeTail50@@QAEXPBU1@@Z,0x00887B60,Open-BFME5 tail copy callee of 0x0087FF50
 ?copyFrom@BfmeTailA2@@QAEXPBU1@@Z,0x00887C90,Open-BFME5 tail copy callee of 0x0087EA20
@@ -81488,7 +81467,7 @@ name,address,notes
 ?d_008522a0@@YAXXZ,0x008522A0,existing address-derived provider; retail BeginScript FieldParse callback; evidence=identity_evidence/00ebb650-fieldparse-storage.md
 ?d_00861ed0@@YAXXZ,0x00861ED0,legacy address-only alias of _chatConnectDoit; Rva008622C0Forward and Rva00862320Forward cast this symbol to their explicit 21-argument cdecl type; preserve callers after dump conversion
 ?d_008790b0@@YAJJ@Z,0x008790B0,nbench randnum remap; same body as ?d_008790b0@@YAHH@Z (int32 is long)
-?d_0087f2f0@@YAXXZ,0x0087F2F0,Address-only compatibility for withdrawn dump; native ?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z body (game/masm_dumps/Rva0087F2F0GeometryIntersects.asm); game/gen_asm d_00096570 d_000fb610 d_0020eb40 d_001e7c30 still call this name
+?d_0087f2f0@@YAXXZ,0x0087F2F0,Address-only compatibility for withdrawn dump; native ?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z body (game/masm_dumps/Rva0087F2F0GeometryIntersects.asm); game/gen_asm d_00096570 d_000fb610 d_0020eb40 d_001e7c30 still call this name
 ?d_00880af0@@YAXXZ,0x00880AF0,legacy address-only compatibility pin for retired generated name; referenced by game/gen_asm/d_0087af30.asm
 ?d_00881770@@YAXHHHUSomeStruct@@@Z,0x00881770,pin
 ?d_008859d0@Rva00886A20Class@@QAEXPBDPAD@Z,0x008859D0,pin
@@ -81992,8 +81971,8 @@ name,address,notes
 ?erase@?$vector@UGen003AA1A0@@V?$allocator@UGen003AA1A0@@@_STL@@@_STL@@QAEPAUGen003AA1A0@@PAU3@0@Z,0x0003578D,ILT to 0x003AF980 vector erase callee of Rva003B6680 converting ctor m90
 ?erase@?$vector@UGen003AA300@@V?$allocator@UGen003AA300@@@_STL@@@_STL@@QAEPAUGen003AA300@@PAU3@0@Z,0x0002DFC4,ILT to 0x003AF9E0 vector erase callee of Rva003B6680 converting ctor m9c
 ?erase@?$vector@UGen_t_003ab360_p12cd@@V?$allocator@UGen_t_003ab360_p12cd@@@_STL@@@_STL@@QAEPAUGen_t_003ab360_p12cd@@PAU3@0@Z,0x00011E28,ILT to 0x003B0E30 vector erase callee of Rva003B6680 converting ctor mcc
-?erase@?$vector@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAEPAUGeometryRecord@@PAU3@0@Z,0x0001BD38,route=0x000FF890; GeometryInfo five-argument constructor calls this vector erase through the retail ILT
-?erase@?$vector@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QAEPAUGeometryRecord@@PAU3@0@Z,0x000FF890,canonical 16-byte GeometryRecord erase body identified by the exact GeometryInfo constructor
+?erase@?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QAEPAUContactPoint@@PAU3@0@Z,0x0001BD38,route=0x000FF890; GeometryInfo five-argument constructor calls this vector erase through the retail ILT
+?erase@?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QAEPAUContactPoint@@PAU3@0@Z,0x000FF890,canonical 16-byte GeometryRecord erase body identified by the exact GeometryInfo constructor
 ?erase@?$vector@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAEPAUICoord2D@@PAU3@0@Z,0x0000890E,ILT thunk fronting the vector<ICoord2D> erase body; route=0x00451E10
 ?erase@?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@QAEPAUPrereqUnitRec@ProductionPrerequisite@@PAU34@0@Z,0x0001E632
 ?erase@?$vector@UQ3SortElem4@@V?$allocator@UQ3SortElem4@@@_STL@@@_STL@@QAEPAUQ3SortElem4@@PAU3@0@Z,0x00024C17
@@ -82007,7 +81986,6 @@ name,address,notes
 ?erase@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@U32@0@Z,0x00029631,BaseHeightMap reset packed-bool vector erase ILT thunk
 ?erase@BfmeLegendStringVec@@QAEXPAX0@Z,0x00065960,SubsystemLegend.cpp vector<AsciiString> stand-in erase(first,last)
 ?erase@BfmeMapEZC@@QAEXPAPAX@Z,0x0001A5BE,D9FC0 map0 erase ILT
-?erase@BfmeVec60@@QAEXPAUBfmeElem60@@0@Z,0x0087FB90,Open-BFME5 shrink erase of 0x00880260
 ?erase@Rva00065960Names@@QAEXPAVAsciiString@@0@Z,0x00024C17,abi-view=?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z;bfmeDoHC 0x003C5C40 +0x5F clears its output vector<AsciiString> through this ILT to the 76-byte erase(first last) copy 0x00065960
 ?erase@CRCParameterList@@QAEXPAVAsciiString@@0@Z,0x00024C17,CRCParameterCheck clear at 0x00065A40 passes its begin/end pointers to this exact ILT target; body 0x00065960 destroys each AsciiString and moves finish to begin
 ?erase@EnragedBehaviorRange@@QAEXPAX0@Z,0x00024C17,EnragedBehavior vector<AsciiString> clear passes its begin and end through this proven ILT to 0x00065960
@@ -84785,8 +84763,8 @@ name,address,notes
 ?get_allocator@?$vector@UGen_t_000b0c00_p8cd@@V?$allocator@UGen_t_000b0c00_p8cd@@@_STL@@@_STL@@QBE?AV?$allocator@UGen_t_000b0c00_p8cd@@@2@XZ,0x0002234A,AudioEventInfo vector copy at 0x000B5A30 calls the get_allocator ILT and the thunk body is Gen_000b51f0 at 0x000B51F0
 ?get_allocator@?$vector@UGen_t_003a75c0_p8cd@@V?$allocator@UGen_t_003a75c0_p8cd@@@_STL@@@_STL@@QBE?AV?$allocator@UGen_t_003a75c0_p8cd@@@2@XZ,0x00013FC5,route=0x003A66A0; Retail vector copy 0x003AA980 passes this source vector and result slot to the ILT. The routed body returns the result slot.
 ?get_allocator@?$vector@UGen_t_003aafe0@@V?$allocator@UGen_t_003aafe0@@@_STL@@@_STL@@QBE?AV?$allocator@UGen_t_003aafe0@@@2@XZ,0x003A6760,allocator accessor call target from retail 0x003AAFE0 (5-byte mov-eax body like 0x003A66D0 sibling; thunk ILT 0x00006EA6)
-?get_allocator@?$vector@UGeometryRecord@@V?$allocator@UGeometryRecord@@@_STL@@@_STL@@QBE?AV?$allocator@UGeometryRecord@@@2@XZ,0x00013336,exact GeometryRecord vector copy constructor calls this allocator accessor through the retail ILT to 0x000FCB10
-?get_allocator@?$vector@UGeometryShape@@V?$allocator@UGeometryShape@@@_STL@@@_STL@@QBE?AV?$allocator@UGeometryShape@@@2@XZ,0x000353FF,route=0x000FCB00; exact GeometryShape vector copy constructor calls this allocator accessor through the retail ILT
+?get_allocator@?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@QBE?AV?$allocator@UContactPoint@@@2@XZ,0x00013336,exact GeometryRecord vector copy constructor calls this allocator accessor through the retail ILT to 0x000FCB10
+?get_allocator@?$vector@VGeometryShape@@V?$allocator@VGeometryShape@@@_STL@@@_STL@@QBE?AV?$allocator@VGeometryShape@@@2@XZ,0x000353FF,route=0x000FCB00; exact GeometryShape vector copy constructor calls this allocator accessor through the retail ILT
 ?get_allocator@?$vector@UOpen2Elem7716A0@@V?$allocator@UOpen2Elem7716A0@@@_STL@@@_STL@@QBE?AV?$allocator@UOpen2Elem7716A0@@@2@XZ,0x00760AE0,retail vector copy allocator result call at 0x0076CF20
 ?get_allocator@?$vector@UP6Elem003B1A80@@V?$allocator@UP6Elem003B1A80@@@_STL@@@_STL@@QBE?AV?$allocator@UP6Elem003B1A80@@@2@XZ,0x0003013E,allocator accessor call target from retail 0x003AA270
 ?get_allocator@?$vector@UPrereqUnitRec@ProductionPrerequisite@@V?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@_STL@@@_STL@@QBE?AV?$allocator@UPrereqUnitRec@ProductionPrerequisite@@@2@XZ,0x00014CB8,retail vector copy constructor allocator call target through the 0x00014CB8 ILT
@@ -85935,7 +85913,6 @@ name,address,notes
 ?insert@?$vector@UGen_t_001b6e60_p40pod@@V?$allocator@UGen_t_001b6e60_p40pod@@@_STL@@@_STL@@QAEPAUGen_t_001b6e60_p40pod@@PAU3@ABU3@@Z,0x001C7720,gen-tgrid payload member
 ?insert@BfmeMapEZC@@QAEPAHPAX@Z,0x0000B271,D9F50 map insert and map0 assign ILT
 ?insert@BfmeSubMap3B3@@QAEPAPAXPAX@Z,0x00038B22,pin
-?insert@BfmeVec60@@QAEXPAUBfmeElem60@@IABU2@@Z,0x0087FDC0,Open-BFME5 grow fill-insert of 0x00880260
 ?insert@PlayTimeList@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@U23@ABI@Z,0x00004FC5,FXList::bfmeIsBlocked list insertion callee at retail ILT 0x00004FC5
 ?insert@RelationshipHashtableInsertShim@_STL@@QAEAAU?$pair@$$CBHW4Relationship@@@2@ABU32@@Z,0x00787140,incremental-link thunk target through a TU-local forwarding shim
 ?insert@Rva0006AA90Vector@@QAEPAXPAXPBX@Z,0x00040566,typed vector insert alias for the proven j_00040566 thunk
@@ -86929,8 +86906,6 @@ name,address,notes
 ?operator_delete_sized@@YAXPAX@Z,0x00881EF0,ShareBuffer dtor free/delete helper
 ?optimize@Path@@QAEXPBVObject@@H_N@Z,0x000254D7,ILT to Path::optimize as called by Pathfinder::buildActualPath at 0x003E10F0
 ?outOfWeaponRangeObject@@YA_NPAVState@@PAX@Z,0x0001745E,pinharvest x1 (thunk)
-?overflow@BfmeVec440@@QAEXPAUBfmeElem440@@ABU2@ABUBfmeFalse440@@I_N@Z,0x008802E0,Open-BFME5 insert-overflow callee of 0x00880440
-?overflow@BfmeVec50@@QAEXPAUBfmeElem50@@ABU2@ABUBfmeFalse50@@I_N@Z,0x0087FCD0,Open-BFME5 insert-overflow callee of 0x0087FF50
 ?overflow@Rva0060C120@@QAEXXZ,0x000377E0,Open2 0x0060C120 tail callee (ILT -> 0x0060C030)
 ?packShroudPixel@@YAIE@Z,0x00006C2B,ILT jmp to 0x0071A410 shroud-level pixel packer used by fillShroudSurface
 ?packStatKey@PeerThreadClass@@AAE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD0@Z,0x00006190,ILT thunk called by lookupStatForPlayer 0x00647DD0 (ZH PeerThread.cpp packStatKey)
@@ -88218,7 +88193,6 @@ name,address,notes
 ?rva0087E8D0@GeometryInfo@@QBE_NXZ,0x0087E8D0,address-derived GeometryInfo predicate: full36B body returns shape vector +0x2C/+0x30 (0x24-byte elements) size==1 and shape[0].type==2 (BOX); moveObjectsForConstruction 0x001012B0 calls it on ThingTemplate+0x60 m_geometryInfo where ZH tests getGeomType()==GEOMETRY_BOX
 ?rva0087ED00@GeometryShape@@QBEMXZ,0x0087ED00,body 0x0087ED00; direct call at calcBoundingStuff 0x0087EE60+0x2C with ecx=GeometryShape element (0x24 stride) of vector at GeometryInfo+0x2C; callee plain ret no args returns st0 and never writes edx; method name unproven so address token kept
 ?rva0087ED70@GeometryShape@@QBEMXZ,0x0087ED70,body 0x0087ED70; direct call at calcBoundingStuff 0x0087EE60+0x4E with ecx=same GeometryShape element; callee push/pop ecx plain ret no args returns st0 and never writes edx; method name unproven so address token kept
-?rva00880AF0@BfmeBoxF0@@QBE_NPBV1@@Z,0x00880AF0,Complete 296-byte BFME1 leaf reads two 32-byte boxes; thiscall RET4 AL result; evidence=targets/game/reverse/identity_evidence/0x00880c30-donor-port.md
 ?rva00880E20@BfmeTaintManager@@QAEXPBURegion3D@@M@Z,0x00880E20,GameLogic::init +0x200 calls it on TheTaintManager with the same Region3D and GlobalData+0x1BC; 8-byte body forwards this+0xC to 0x00881B10 which ends ret 8
 ?rva008836F0@Rva008838F0Owner@@QAEXPAXPADI@Z,0x008836F0,caller0x882580 via direct call; independently decoded tracker lookup by block pointer then diagnostic output and unsigned capacity; thiscall three stack args ret12 at+0x28; address-derived owner shared with matched constructor
 ?rva00896AF0@Rva00896AF0Tracker@@QAEXPAVRva8CD130String@@V2@@Z,0x00896AF0,neutral Apt tracker member; direct retail call008AE70E; pointer and by-value4Bstring ret8; boundary1272B
@@ -92540,7 +92514,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?getThingTemplate@CommandButton@@QBEPBVThingTemplate@@XZ,0x000205CC,thunk order confirms the name; callee of 0x004C1C30
 ?isPathAvailable@AIUpdateInterface@@QBE_NPBVCoord3D@@@Z,0x0026F200,abi-view=?isPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z;Coord3D class-tag ABI view of the matched row; called by BuildAssistant::isLocationLegalToBuild 0x000FFE30
 ?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBVCoord3D@@@Z,0x0026F240,abi-view=?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z;Coord3D class-tag ABI view of the matched row; called by BuildAssistant::isLocationLegalToBuild 0x000FFE30
-?bfmeIntersects@GeometryInfo@@QBE_NABVCoord3D@@MABV1@0M@Z,0x0087F2F0,abi-view=?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z;Coord3D class-tag ABI view of the matched row; called by BuildAssistant::isLocationLegalToBuild 0x000FFE30
+?CollidesWith@GeometryInfo@@QBE_NABVCoord3D@@MABV1@0M@Z,0x0087F2F0,abi-view=?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z;Coord3D class-tag ABI view of the matched row; called by BuildAssistant::isLocationLegalToBuild 0x000FFE30
 ??0AudioMap@LargeGroupAudio@@QAE@VAsciiString@@@Z,0x003CED50,LargeGroupAudio::AudioMap named constructor; the ILT oracle confirms the decoration; called by parseLargeGroupAudioMapDefinition 0x003D2490
 ?_M_insert_overflow@?$vector@PAVAudioMap@LargeGroupAudio@@V?$allocator@PAVAudioMap@LargeGroupAudio@@@_STL@@@_STL@@IAEXPAPAVAudioMap@LargeGroupAudio@@ABQAV34@ABU__true_type@2@I_N@Z,0x003CF220,audio-map pointer vector overflow; the ILT oracle confirms the decoration; called by parseLargeGroupAudioMapDefinition 0x003D2490
 ?erase@?$map@HURva00587A60Value@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHURva00587A60Value@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHURva00587A60Value@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHURva00587A60Value@@@_STL@@@2@@2@@Z,0x00028B50,record-map erase in the catch block 0x0058801D; ILT to the matched tree removal 0x00587750
@@ -93008,3 +92982,6 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?insert_unique_noresize@?$hashtable@U?$pair@$$CBIVAsciiString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVAsciiString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVAsciiString@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIVAsciiString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVAsciiString@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVAsciiString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVAsciiString@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIVAsciiString@@@2@@Z,0x00852760,evidence=targets/game/reverse/identity_evidence/ini-library-ini.md
 ??0TextFile@@QAE@XZ,0x009CBDC0,evidence=targets/game/reverse/identity_evidence/file-library-textfile.md
 ??1TextFile@@UAE@XZ,0x009CBFE0,evidence=targets/game/reverse/identity_evidence/file-library-textfile.md
+?_M_clear@?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@IAEXXZ,0x0000F4A2,GeometryRecord vector growth callee: 0x0087FCD0 calls this thunk and its target 0x000FEB70 clears 16-byte elements; that body row is still a generated placeholder
+?_M_clear@?$vector@VGeometryInfo@@V?$allocator@VGeometryInfo@@@_STL@@@_STL@@IAEXXZ,0x00008A7B,GeometryInfo vector growth callee: 0x008802E0 calls this thunk and its target 0x00136170 clears 0x5C-byte elements; that body row still carries a placeholder element name
+??0GeometryShape@@QAE@ABV0@@Z,0x00013476,GeometryShape copy constructor thunk: vector<GeometryShape> growth 0x0087FBE0 and push_back 0x0087FF10 call it; the retail thunk table confirms the class spelling here and contradicts the Money pin it replaces

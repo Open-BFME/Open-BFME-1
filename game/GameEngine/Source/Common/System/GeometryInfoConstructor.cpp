@@ -22,8 +22,9 @@
 
 #include "ascii_string.h"
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	Real m_height;
 	Real m_majorRadius;
@@ -34,7 +35,7 @@ struct GeometryShape
 	char m_unmodelled21[0x03];
 };
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
@@ -43,8 +44,8 @@ struct GeometryRecord
 };
 
 // GeometryRecordVector.cpp owns the range erase used below.
-extern template GeometryRecord *_STL::vector<GeometryRecord>::erase(
-	GeometryRecord *, GeometryRecord *);
+extern template ContactPoint *_STL::vector<ContactPoint>::erase(
+	ContactPoint *, ContactPoint *);
 
 class Xfer;
 
@@ -89,7 +90,7 @@ private:
 	int m_scalar24;
 	int m_scalar28;
 	std::vector<GeometryShape> m_shapes;
-	std::vector<GeometryRecord> m_records;
+	std::vector<ContactPoint> m_records;
 	int m_cached44;
 	int m_cached48;
 	Real m_cached4c;
@@ -103,7 +104,7 @@ GeometryInfo::GeometryInfo(GeometryType type, Bool isSmall, Real height,
 {
 	m_scalar08 = 0;
 	m_scalar0c = 0;
-	std::vector<GeometryRecord> *records = &m_records;
+	std::vector<ContactPoint> *records = &m_records;
 	set(type, isSmall, height, majorRadius, minorRadius);
 	Real scaledHeight = *(volatile Real *)&height * g_rva0107533C;
 	m_cached44 = 0;

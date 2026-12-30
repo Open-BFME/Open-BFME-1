@@ -60,8 +60,9 @@ private:
 	void *m_data;
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	Real m_height;
 	Real m_major_radius;
@@ -72,13 +73,13 @@ struct GeometryShape
 	char m_unmodelled_21[0x03];
 };
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
 	int m_third;
 	StringBase<char> m_name;
-	~GeometryRecord();
+	~ContactPoint();
 };
 
 #include "../../../../GameEngine/Source/Common/System/snapshot.h"
@@ -108,7 +109,7 @@ public:
 	GeometryInfo(GeometryType type, Bool is_small, Real height,
 		Real major_radius, Real minor_radius);
 
-	Bool bfmeIntersects(const Coord3D &this_pos, Real this_angle,
+	Bool CollidesWith(const Coord3D &this_pos, Real this_angle,
 		const GeometryInfo &that, const Coord3D &that_pos, Real that_angle) const;
 
 private:
@@ -184,7 +185,7 @@ void W3DPropBuffer::removePropsForConstruction(const Coord3D *pos,
 		GeometryInfo info(GEOMETRY_CYLINDER, false,
 			5 * radius, 2 * radius, 2 * radius);
 
-		if (geom.bfmeIntersects(*pos, angle, info,
+		if (geom.CollidesWith(*pos, angle, info,
 			m_props[i].location, 0.0f))
 		{
 			m_props[i].location.setInline(0, 0, 0);

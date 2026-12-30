@@ -49,27 +49,29 @@ struct BfmeShapeE15
 	char m_pad20[3];
 };
 
+
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087FA50).
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+	void rva0087FA50(const AsciiString &name, bool active);
+};
+
 class BfmeObjE15
 {
 public:
-	BfmeShapeE15 *bfmeAtE15(int i);
+	BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
 
 	unsigned char m_pad[0x2C];
 	BfmeShapeE15 *m_start;
 	BfmeShapeE15 *m_finish;
 };
 
-class BfmeStrF9
-{
-public:
-	void *m_data;
-};
-
-class BfmeObjF9
-{
-public:
-	void rva0087FA50(const BfmeStrF9 &name, char flag);
-};
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
 
 void j_000358d2();
 
@@ -100,7 +102,7 @@ void Rva00210730Owner::rva00210730(void)
 	if (m_thing->m_flags98 & 0x40000)
 	{
 		BfmeObjE15 *vec = (BfmeObjE15 *)((char *)m_thing + 0xAC);
-		BfmeObjF9 *objF9 = (BfmeObjF9 *)((char *)m_thing + 0xAC);
+		GeometryInfo *objF9 = (GeometryInfo *)((char *)m_thing + 0xAC);
 
 		int count = vec->m_finish - vec->m_start;
 		for (int i = 0; i < count; ++i)
@@ -121,7 +123,7 @@ void Rva00210730Owner::rva00210730(void)
 			{
 				{
 					AsciiString bookend("Bookend");
-					objF9->rva0087FA50(*(BfmeStrF9 *)&bookend, 0);
+					objF9->rva0087FA50(bookend, 0);
 				}
 
 				m_state30 = 0;

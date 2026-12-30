@@ -79,17 +79,17 @@ static __forceinline float pointGap001E6930(const Object *self,const Coord3D *go
 // Existing emitter symbol at 0087E8D0 is used solely as a callable address.
 // Its body actually tests a +2C/+30 vector of 36-byte records: one record
 // and first dword 2. This caller passes Object+AC, not ThingTemplate+60.
-class BfmeThingTemplateShadowSelector { public: bool usePluralShadowName() const; };
+class GeometryInfo { public: bool usePluralShadowName() const; };
 class Rva0087E8D0Geometry
 {
 public:
     __forceinline bool singleBox001E6930() const
     {
         union {
-            bool (BfmeThingTemplateShadowSelector::*emitter)() const;
+            bool (GeometryInfo::*emitter)() const;
             bool (Rva0087E8D0Geometry::*predicate)() const;
         } call;
-        call.emitter=&BfmeThingTemplateShadowSelector::usePluralShadowName;
+        call.emitter=&GeometryInfo::usePluralShadowName;
         return (this->*call.predicate)();
     }
 };

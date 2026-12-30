@@ -42,20 +42,14 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement( long volat
 
 #include "../../../Libraries/Include/Lib/ICoord2D.h"
 
-struct Rva0087DC00Vec
-{
-	Real x;
-	Real y;
-	Real z;
-};
-
-class Rva0087DC00
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DC00).
+class GeometryInfo
 {
 	UnsignedByte m_pad[ 0x18 ];
-	Rva0087DC00Vec m_center;
+	Coord3D m_center;
 
 public:
-	void get( Rva0087DC00Vec *out );
+	void get( Coord3D *center );
 };
 
 // The template's override accessor is retail's ?getFinalOverride@Overridable@@
@@ -68,7 +62,7 @@ public:
 	void *m_vtable;
 	Overridable *m_nextOverride;
 	UnsignedByte m_pad008[ 0x58 ];
-	Rva0087DC00 m_geometry;						// +0x60
+	GeometryInfo m_geometry;						// +0x60
 
 	const Overridable *getFinalOverride() const;
 };
@@ -126,7 +120,7 @@ class Object
 {
 public:
 	UnsignedByte m_pad000[ 0x108 ];
-	Rva0087DC00 *m_geometry;					// +0x108
+	GeometryInfo *m_geometry;					// +0x108
 	UnsignedByte m_pad10c[ 0x200 - 0x10c ];
 	ObjectDrawInterface *m_drawInterface;				// +0x200
 };
@@ -349,7 +343,7 @@ void Drawable::drawCaption()
 	ICoord2D screen;
 	Coord3D center;
 	register Object *object = m_object;
-	Rva0087DC00 *geometry;
+	GeometryInfo *geometry;
 	if ( object != 0 )
 	{
 		geometry = object->m_geometry;
@@ -363,7 +357,7 @@ void Drawable::drawCaption()
 		geometry = &drawableTemplate->m_geometry;
 	}
 
-	geometry->get( (Rva0087DC00Vec *)&center );
+	geometry->get( (Coord3D *)&center );
 	typedef const Coord3D *(__fastcall *PositionCall)( Drawable * );
 	const Coord3D *position = ((PositionCall)__identifier("?getPositionLinear@BFMERopeDrawableGetPositionShim@@QBEPBUBfmeLinearCoord3D@@XZ"))( this );
 	center.x += position->x;

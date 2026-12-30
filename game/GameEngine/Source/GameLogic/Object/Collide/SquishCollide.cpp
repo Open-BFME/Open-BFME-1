@@ -259,12 +259,12 @@ static __forceinline void rva000FD070(GeometryInfo *g, Real value)
 	(((Rva00216D90Call *)g)->*c.fn)(value);
 }
 // Direct call (no ILT) to the struct-keyed GeometryInfo intersection test.
-extern "C" void __identifier("?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z")();
+extern "C" void __identifier("?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z")();
 static __forceinline Bool rva0087F2F0(const GeometryInfo *g, const Coord3D &pos, Real angle,
 	const GeometryInfo &other, const Coord3D &otherPos, Real otherAngle)
 {
 	union { void (*raw)(); Bool (Rva00216D90Call::*fn)(const Coord3D &, Real, const GeometryInfo &, const Coord3D &, Real) const; } c;
-	c.raw = __identifier("?bfmeIntersects@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z");
+	c.raw = __identifier("?CollidesWith@GeometryInfo@@QBE_NABUCoord3D@@MABV1@0M@Z");
 	return (((const Rva00216D90Call *)g)->*c.fn)(pos, angle, other, otherPos, otherAngle);
 }
 

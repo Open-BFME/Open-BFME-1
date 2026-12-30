@@ -109,21 +109,6 @@ int Rva00849950::get() const
 	return m_inner->m_value;
 }
 
-// 0x0087DCB0 (7 bytes): pointer at +0x4 minus 36
-class Rva0087DCB0
-{
-public:
-	char *adjusted() const;
-
-	char m_lead[ 0x4 ];
-	char *m_4;
-};
-
-char *Rva0087DCB0::adjusted() const
-{
-	return m_4 - 36;
-}
-
 // 0x008918D0 (7 bytes): mask 0x3F of +0x4
 class Rva008918D0
 {
@@ -1003,4 +988,25 @@ double Rva008DB4E0Asin( float x )
 {
 	double result = asin( x );
 	return result;
+}
+
+// 0x00068A20 (23 bytes): three stack arguments stored at +0, +4 and +8.  It was
+// labelled vector<GeometryShape>::_M_set by byte identity; retail's thunk table
+// contradicts that name here
+// (targets/game/reverse/identity_evidence/geometryshape-class-contactpoint-struct-ilt.md).
+class Rva00068A20
+{
+public:
+	void set( int a, int b, int c );
+
+	int m_0;
+	int m_4;
+	int m_8;
+};
+
+void Rva00068A20::set( int a, int b, int c )
+{
+	m_0 = a;
+	m_4 = b;
+	m_8 = c;
 }

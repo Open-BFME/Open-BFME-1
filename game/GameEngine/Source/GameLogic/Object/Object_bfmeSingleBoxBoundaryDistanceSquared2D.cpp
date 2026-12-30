@@ -29,18 +29,13 @@ struct Coord3D
 };
 
 struct BfmeShapeE15;
-struct BfmeVecVNB;
 
-class BfmeObjE15
+
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DB10).
+class GeometryShape
 {
 public:
-    BfmeShapeE15 *bfmeAtE15(int index);
-};
-
-class BfmeXformVNB
-{
-public:
-    void bfmeApplyVNB(BfmeVecVNB *position, float angle);
+	void rva0087DB10(Coord3D *position, float angle) const;
 };
 
 struct BfmeGeometryPiece
@@ -57,9 +52,12 @@ struct BfmeGeometryPiece
 
 };
 
-class BfmeGeometryInfo
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
 {
 public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
 
 	Real boxMajorRadius() const;
 	Real boxMinorRadius() const;
@@ -74,8 +72,17 @@ private:
 	friend class Object;
 };
 
+class BfmeObjE15
+{
+public:
+    BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
+};
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
+
 #define BfmeGeometryPieceAt(geometry, index) ((const BfmeGeometryPiece *)((BfmeObjE15 *)&(geometry))->bfmeAtE15(index))
-#define BfmeTransformCenter(piece, position, angle) (((BfmeXformVNB *)(piece))->bfmeApplyVNB((BfmeVecVNB *)(position), angle))
+#define BfmeTransformCenter(piece, position, angle) (((GeometryShape *)(piece))->rva0087DB10((Coord3D *)(position), angle))
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
 class Object
@@ -92,7 +99,7 @@ private:
 	Coord3D m_position;
 	Real m_orientation;
 	unsigned char m_pad048[0xac - 0x48];
-	BfmeGeometryInfo m_geometry;
+	GeometryInfo m_geometry;
 };
 
 Real Object::bfmeSingleBoxBoundaryDistanceSquared2D(

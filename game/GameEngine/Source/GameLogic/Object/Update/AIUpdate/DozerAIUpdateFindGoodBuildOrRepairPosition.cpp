@@ -23,8 +23,19 @@ public:
 		const Coord3D *workingPosition, bool skipCollideTest);
 };
 
-struct Region2D;
-#include "../../../../Common/System/geometry.h"
+// Only the bounding circle radius (+0x10) is read here.  The class itself is in
+// Common/System/geometry.h, whose <vector> include collides with this unit's
+// own placement new.
+class GeometryInfo
+{
+public:
+	Real getBoundingCircleRadius() const { return m_boundingCircleRadius; }
+
+private:
+	unsigned char m_pad00[0x10];
+	Real m_boundingCircleRadius;				// +0x10
+	unsigned char m_pad14[0x5C - 0x14];
+};
 #define BFME_HAVE_COORD3D
 #define THING_TU_MEMBERS const Coord3D *getPosition() const { return &m_cachedPos; }
 #define OBJECT_TU_MEMBERS bool isUsingAirborneLocomotor() const;
@@ -71,7 +82,7 @@ bool DozerAIUpdate::findGoodBuildOrRepairPosition(const Object *me,
 		ourPosition.z - theirPosition.z);
 	offset.Normalize();
 	// This scaler makes FindPositionAround bias towards our side
-	offset = offset * (reinterpret_cast<const GeometryInfo *>(&target->m_geometryInfo)->getMajorRadius() / 2);
+	offset = offset * (reinterpret_cast<const GeometryInfo *>(&target->m_geometryInfo)->getBoundingCircleRadius() / 2);
 
 	workingPosition.x += offset.X;
 	workingPosition.y += offset.Y;

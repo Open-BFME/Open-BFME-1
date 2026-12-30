@@ -48,17 +48,11 @@ public:
 	Bool isAnyKindOf(const Rva00132A20ThingMask &anyKindOf) const { return m_kindof.rva00132a20(anyKindOf); }
 };
 
-struct Rva0087DC00Vec
-{
-	Real x;
-	Real y;
-	Real z;
-};
-
-class Rva0087DC00
+// Matched in game/Libraries/Source/geometry/Geometry.cpp (0x0087DC00).
+class GeometryInfo
 {
 public:
-	void get(Rva0087DC00Vec *out);
+	void get(Coord3D *center);
 };
 
 class BfmeThingJA
@@ -90,7 +84,7 @@ public:
 			tmpl = tmpl->m_nextOverride->getFinalOverride();
 		return (const ThingTemplate *)tmpl;
 	}
-	Rva0087DC00 *getGeometryInfo() { return (Rva0087DC00 *)((BfmeThingJA *)this)->bfmeGoJA(); }
+	GeometryInfo *getGeometryInfo() { return (GeometryInfo *)((BfmeThingJA *)this)->bfmeGoJA(); }
 	const BfmeLinearCoord3D *getPosition() const { return ((const BFMERopeDrawableGetPositionShim *)this)->getPositionLinear(); }
 	Drawable *getNextDrawable() const { return m_nextDrawable; }
 
@@ -237,7 +231,7 @@ Int InGameUI::rva00442fd0(Bool (*callback)(Drawable *draw, void *userData), void
 			inside = FALSE;
 			if (!draw->getTemplate()->isAnyKindOf(*(const Rva00132A20ThingMask *)&((PickDrawableStruct *)userData)->m_reservedMask))
 			{
-				draw->getGeometryInfo()->get((Rva0087DC00Vec *)&pos);
+				draw->getGeometryInfo()->get((Coord3D *)&pos);
 				const BfmeLinearCoord3D *drawPos = draw->getPosition();
 				pos.x += drawPos->x;
 				pos.y += drawPos->y;

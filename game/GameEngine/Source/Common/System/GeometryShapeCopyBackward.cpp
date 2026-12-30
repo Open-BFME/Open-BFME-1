@@ -1,11 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
-// Open-BFME: STLport GeometryShape copy-backward helper, retail 0x000FCF70.
-// The vector insertion path at retail 0x004FF8F0 passes its 0x24-byte shape
-// range through the ILT at 0x004381E0.  The range arithmetic and the inline
-// assignment below identify this as the out-of-line __copy_backward body for
-// vector<GeometryShape>.
+// Open-BFME: STLport forward range copy of GeometryShape, retail 0x000FCF70.
+// vector<GeometryShape>::operator= (retail 0x000FF8F0) passes its 0x24-byte
+// shape range through the ILT at 0x000381E0.  The body walks first and result
+// UPWARD and assigns, so it is __copy, not __copy_backward; the source range of
+// an assignment is const, which makes it the const-pointer instantiation.  The
+// non-const one is a separate body at 0x0087EA20 (Geometry.cpp), and the real
+// __copy_backward is 0x0087EAA0.
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 
@@ -18,8 +20,9 @@ struct GeometryShapeMiddle
 	int m_third;
 };
 
-struct GeometryShape
+class GeometryShape
 {
+public:
 	int m_type;
 	float m_height;
 	float m_majorRadius;
@@ -49,7 +52,7 @@ struct random_access_iterator_tag
 };
 
 template <class InputIterator, class OutputIterator, class Distance>
-OutputIterator __copy_backward(InputIterator first, InputIterator last,
+OutputIterator __copy(InputIterator first, InputIterator last,
 	OutputIterator result, const random_access_iterator_tag &, Distance *)
 {
 	for (Distance count = last - first; count > 0; --count, ++first, ++result)
@@ -57,8 +60,8 @@ OutputIterator __copy_backward(InputIterator first, InputIterator last,
 	return result;
 }
 
-// ??$__copy_backward@PAUGeometryShape@@PAU1@H@_STL@@YAPAUGeometryShape@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
-template GeometryShape *__copy_backward<GeometryShape *, GeometryShape *, int>(
-	GeometryShape *, GeometryShape *, GeometryShape *,
+// ??$__copy@PBVGeometryShape@@PAV1@H@_STL@@YAPAVGeometryShape@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+template GeometryShape *__copy<const GeometryShape *, GeometryShape *, int>(
+	const GeometryShape *, const GeometryShape *, GeometryShape *,
 	const random_access_iterator_tag &, int *);
 }

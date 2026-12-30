@@ -48,7 +48,7 @@ class AICommandInterface { public:
     void aiBfmeCommand9FollowPath(const std::vector<Coord3D> *,Object *,CommandSourceType);
     void aiHunt(CommandSourceType);
 };
-class BfmeGeometryInfo {public: float boxMajorRadius() const;};
+class GeometryInfo {public: float boxMajorRadius() const;};
 class Thing { public:
     void setPosition(const Coord3D *);
     void setOrientation(float);
@@ -71,7 +71,7 @@ class Object : public Thing { public:
     const Coord3D *position() const {return (const Coord3D *)((char *)this+0x38);}
     float orientation() const {return *(const float *)((char *)this+0x44);}
     AIUpdateInterface *ai() const {return *(AIUpdateInterface **)((char *)this+0x204);}
-    const BfmeGeometryInfo &geometry() const {return *(BfmeGeometryInfo *)((char *)this+0xAC);}
+    const GeometryInfo &geometry() const {return *(GeometryInfo *)((char *)this+0xAC);}
 };
 class Pathfinder { public:
     void addObjectToPathfindMap(Object *);

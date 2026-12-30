@@ -71,6 +71,9 @@ public:
 class GeometryInfo
 {
 public:
+	float boxMajorRadius() const;	// Geometry.cpp
+	float boxMinorRadius() const;	// Geometry.cpp
+	bool usePluralShadowName() const;	// Geometry.cpp
 	GeometryInfo(const GeometryInfo &that);				///< 0x000FFD10
 	virtual ~GeometryInfo();								///< 0x000FFCA0
 
@@ -85,20 +88,9 @@ private:
 	unsigned char m_unmodelled18[0x44];
 };
 
-class BfmeThingTemplateShadowSelector
-{
-public:
-	Bool usePluralShadowName() const;
-};
 
 // The single-box radii accessors (BfmeGeometryInfo_boxRadii.cpp), reached
 // through the same view the matched bib-drawable and bridge callers use.
-class BfmeGeometryInfo
-{
-public:
-	Real boxMajorRadius() const;							///< 0x0087DC20
-	Real boxMinorRadius() const;							///< 0x0087DC30
-};
 
 bool Point_In_Triangle_2D(const Vector3 &tri_point0, const Vector3 &tri_point1,
 	const Vector3 &tri_point2, const Vector3 &test_point, int axis_1, int axis_2,
@@ -130,9 +122,9 @@ FootprintIterator001A1460::FootprintIterator001A1460(const GeometryInfo &geom,
 	Real angle, const Coord3D *pos)
 	: m_geom(geom), m_angle(angle), m_pos(*pos)
 {
-	if (((const BfmeThingTemplateShadowSelector &)geom).usePluralShadowName())
+	if (((const GeometryInfo &)geom).usePluralShadowName())
 	{
-		const BfmeGeometryInfo &box = (const BfmeGeometryInfo &)geom;
+		const GeometryInfo &box = (const GeometryInfo &)geom;
 		Real halfsizeX = box.boxMajorRadius();
 		Real halfsizeY = box.boxMinorRadius();
 
@@ -200,7 +192,7 @@ Bool FootprintIterator001A1460::next(Coord2D *out)
 		pt.X = (Real)m_curX * 10.0f;
 		pt.Y = (Real)m_curY * 10.0f;
 
-		if (((BfmeThingTemplateShadowSelector &)m_geom).usePluralShadowName())
+		if (((GeometryInfo &)m_geom).usePluralShadowName())
 		{
 			if (Point_In_Triangle_2D(m_topLeft, m_topRight, m_bottomLeft,
 				pt, 0, 1, edge) ||

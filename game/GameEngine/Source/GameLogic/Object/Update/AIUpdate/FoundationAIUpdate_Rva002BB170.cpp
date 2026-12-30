@@ -92,6 +92,8 @@ extern Real GetGameLogicRandomValueReal(Real lo, Real hi, char *file, int line);
 class GeometryInfo
 {
 public:
+	float boxMajorRadius() const;	// Geometry.cpp
+	float boxMinorRadius() const;	// Geometry.cpp
 	GeometryInfo(GeometryType type, Bool isSmall, Real height,
 		Real majorRadius, Real minorRadius);
 	virtual ~GeometryInfo();								///< 0x000FFCA0
@@ -109,12 +111,6 @@ private:
 };
 
 // The box radii of a template's geometry (BfmeGeometryInfo_boxRadii.cpp).
-class BfmeGeometryInfo
-{
-public:
-	Real boxMajorRadius() const;							///< 0x0087DC20
-	Real boxMinorRadius() const;							///< 0x0087DC30
-};
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Overridable.h
 class Overridable
@@ -130,9 +126,9 @@ public:
 class ThingTemplate : public Overridable
 {
 public:
-	const BfmeGeometryInfo &getBoxGeometry() const
+	const GeometryInfo &getBoxGeometry() const
 	{
-		return *(const BfmeGeometryInfo *)m_geometryInfo;
+		return *(const GeometryInfo *)m_geometryInfo;
 	}
 	Bool isKindOf(KindOfType t) const;					///< 0x000A2CB0
 	Bool testKindOf(KindOfType t) const
@@ -318,7 +314,7 @@ inline Bool FoundationAIUpdate::isRemovableForConstruction(Object *obj)
 Bool FoundationAIUpdate::rva002BB170(const ThingTemplate *whatToBuild,
 	const Coord3D *pos, Real angle, Player *playerToBuild)
 {
-	const BfmeGeometryInfo &box = whatToBuild->getBoxGeometry();
+	const GeometryInfo &box = whatToBuild->getBoxGeometry();
 	GeometryInfo gi(GEOMETRY_BOX, false, 50.0f,
 		box.boxMajorRadius() * 1.5f, box.boxMinorRadius() * 1.5f);
 

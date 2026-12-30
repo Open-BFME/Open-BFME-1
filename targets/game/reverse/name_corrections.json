@@ -27290,5 +27290,165 @@
   "after_sha256": "f8668a4ce69f1fcb2e8f93845228ea29238fc7d4fba0b52c1261e34287075a4e",
   "evidence": "targets/game/reverse/identity_evidence/video-library-subtitles.md",
   "reason": "W3DDisplay calls the 56-byte history copy constructor through ILT 0x00011040. Its vector erase uses Gen006EDEA0. The independent 36-byte SubtitleEntry has a vptr and one wide string."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva0087DC00Get.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "get",
+  "new_name": "Rva0087F0F0PlacedShape",
+  "before_sha256": "fd31600afc3649546f36fe73593838a369da53d7769f357a28c1a0b27b1e6d17",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: Rva0087DC00::get is GeometryInfo::get with its name kept; Rva0087F0F0PlacedShape is the placed-shape record of 0x0087F0F0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva0087DC40VirtualRawDispatch.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "slot50",
+  "new_name": "bfmeMax",
+  "before_sha256": "ea3348d493c20b1414055a0bbcd88c171093713f4d47ab6be47ab10a9ad4631e",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: slot50 was a private label for the Xfer virtual at +0x90, now called as Xfer::XferEnum; bfmeMax is an unrelated helper template already in Geometry.cpp"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008802E0Overflow.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "overflow",
+  "new_name": "rva0087EBB0",
+  "before_sha256": "e5bce11710cbebfbb12423fd2d7ae19c9564c17b9b57f9c8166c192f15b142eb",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: BfmeVec2E::overflow at 0x008802E0 is vector<GeometryInfo>::_M_insert_overflow; rva0087EBB0 is a different body"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/SmallGaps/Rva0087DBA0BaseValue.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "getValue",
+  "new_name": "rva00880C30",
+  "before_sha256": "6dfb47a55b2896522db1acd14db82dfb3fea7e0ee2d78e7cf9e14b334d852056",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: getValue at 0x0087DBA0 is GeometryShape::getMaxHeightAbovePosition; rva00880C30 is a different body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryInfo_getMaxHeightAbovePosition.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "getMaxHeightBelowPosition",
+  "new_name": "rva00880AF0",
+  "before_sha256": "177d39c053a90b4a4f307ae9a4403512ce73b9a631678c92b9d2d0ea8ab7fef9",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: GeometryInfo::getMaxHeightBelowPosition keeps its name; rva00880AF0 is a different body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryParseAdditional.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "GeometryShapeOffset",
+  "new_name": "Rva008809E0Box2D",
+  "before_sha256": "d86acb61cc4f1c18b885f10e22177ba145d6929edfb997a52c6e11652150ce6a",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: GeometryShapeOffset was a private view of the shape offset member; Rva008809E0Box2D is the turned rectangle of 0x008809E0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryParseAdditional.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "scanIndexList",
+  "new_name": "bfmeMin",
+  "before_sha256": "d86acb61cc4f1c18b885f10e22177ba145d6929edfb997a52c6e11652150ce6a",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: INI::scanIndexList is still called by name; bfmeMin is an unrelated helper template already in Geometry.cpp"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryParseHeightAndMajorRadius.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "GeometryShape",
+  "new_name": "Rva008809E0Box2D",
+  "before_sha256": "263f9d18da9cab6330eb50a1c9d97fb30e55ba32eca32545fce2dabb6f43b9d9",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: GeometryShape remains the shape element name in geometry.h; Rva008809E0Box2D is the turned rectangle of 0x008809E0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryParseMinorRadius.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "GeometryShape",
+  "new_name": "Rva008809E0Box2D",
+  "before_sha256": "7b5cfba0186e34ec0c593e18fb877139898a38ee0a454630f314a1aaa3eb8bc0",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: GeometryShape remains the shape element name in geometry.h; Rva008809E0Box2D is the turned rectangle of 0x008809E0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/GeometryParseOther.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "GeometryShape",
+  "new_name": "Rva008809E0Box2D",
+  "before_sha256": "bba024024cc59ef794d2a710f9016de15169616ff815ded60b9b3c97f7540571",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: GeometryShape remains the shape element name in geometry.h; Rva008809E0Box2D is the turned rectangle of 0x008809E0"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva0087FDC0VectorFillInsert.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "_M_fill_insert",
+  "new_name": "Rva008809E0Box2D",
+  "before_sha256": "2d2efc07ee95be8198492cc16f6541d06d13ef945a881588a09519dc6241b167",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: vector<GeometryShape>::_M_fill_insert at 0x0087FDC0 keeps its name and is emitted from the template; Rva008809E0Box2D is an unrelated class"
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/BfmeGeometryInfo_boxRadii.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "boxMinorRadius",
+  "new_name": "rva00880AF0",
+  "before_sha256": "b80c84c8dbecfb2a8b3acdceeffdd22068ad92436bbbce064b4b8f3f20ffddb1",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: boxMinorRadius at 0x0087DC30 keeps its name on GeometryInfo; rva00880AF0 is a different body that already had this name"
+ },
+ {
+  "old_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "getCenterPosition",
+  "new_name": "rva0087E190",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: the removed Zero Hour out-of-line getCenterPosition has no BFME body in the unit; rva0087E190 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "isPointInFootprint",
+  "new_name": "rva0087ED70",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: the removed Zero Hour isPointInFootprint has no BFME body in the unit; rva0087ED70 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "loadPostProcess",
+  "new_name": "rva008800D0",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: the removed Zero Hour loadPostProcess is not BFME code (BFME has inline LoadPostProcess at 0x000FFE10); rva008800D0 is the contact-point adder"
+ },
+ {
+  "old_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "makeRandomOffsetOnPerimeter",
+  "new_name": "rva0087FA50",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing: the removed Zero Hour makeRandomOffsetOnPerimeter has no BFME body in the unit; rva0087FA50 is a different retail body that already had this name"
  }
 ]

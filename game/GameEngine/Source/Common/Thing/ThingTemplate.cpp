@@ -34,7 +34,13 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+// Zero Hour's Geometry.h lacks the BFME members matched in
+// game/Libraries/Source/geometry/Geometry.cpp (0x0087DC20, 0x0087DC30, 0x0087E8D0);
+// declare them in the class through its five-argument constructor.
+#define GeometryInfo(a, b, c, d, e) float boxMajorRadius() const; float boxMinorRadius() const; bool usePluralShadowName() const; GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Common/Geometry.h"
+#undef GeometryInfo
 
 #define DEFINE_POWER_NAMES								// for PowerNames[]
 #define DEFINE_SHADOW_NAMES								// for TheShadowNames[]
@@ -257,8 +263,8 @@ typedef std::map<AsciiString, BfmePerUnitSoundAudioEvent> BfmePerUnitSoundMap;
 // BFME entries, offsets and callback routes are verified in identity_evidence/010910a0-ThingTemplateFieldParse.md.
 extern "C" void __identifier("?Rva000BDAF0IndexVectorParse@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?bfmeMakeCF@@YAXPAX0@Z")(INI *, void *, void *, const void *);
-extern "C" void __identifier("?bfmeParseYW@@YAXPAX0PAUBfmeVecYW@@@Z")(INI *, void *, void *, const void *);
-extern "C" void __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseGeometryName@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?rva00880180@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseGeometryOther@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parse@EvaParseMessageFromIniShim@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
@@ -283,7 +289,7 @@ extern "C" void __identifier("?parseGeometryIsSmall@GeometryInfo@@SAXPAVINI@@PAX
 extern "C" void __identifier("?parseGeometryMajorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseGeometryMinorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseGeometryOffset@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
-extern "C" void __identifier("?parseGeometryRotationAnchorOffset@@YAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
+extern "C" void __identifier("?parseGeometryRotationAnchorOffset@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseGeometryType@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseInheritableModule@ThingTemplate@@KAXPAVINI@@PAX1PBX@Z")(INI *, void *, void *, const void *);
 extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")(INI *, void *, void *, const void *);
@@ -410,18 +416,18 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "AdditionalGeometry", __identifier("?parseAdditionalGeometry@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryMajorRadius", __identifier("?parseGeometryMajorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryMinorRadius", __identifier("?parseGeometryMinorRadius@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "GeometryRotationAnchorOffset", __identifier("?parseGeometryRotationAnchorOffset@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
+	{ "GeometryRotationAnchorOffset", __identifier("?parseGeometryRotationAnchorOffset@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "HealthBoxScale", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x410 },
 	{ "HealthBoxHeightOffset", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x414 },
 	{ "GeometryOffset", __identifier("?parseGeometryOffset@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryIsSmall", __identifier("?parseGeometryIsSmall@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryOther", __identifier("?parseGeometryOther@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0xBC },
 	{ "GeometryHeight", __identifier("?parseGeometryHeight@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "GeometryContactPoint", __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "GeometryName", __identifier("?bfmeParseYW@@YAXPAX0PAUBfmeVecYW@@@Z"), 0, 0x60 },
+	{ "GeometryContactPoint", __identifier("?rva00880180@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
+	{ "GeometryName", __identifier("?parseGeometryName@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "GeometryActive", __identifier("?parseGeometryActive@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "AttackContactPoint", __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
-	{ "SwoopContactPoint", __identifier("?bfmeParseZH@@YAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
+	{ "AttackContactPoint", __identifier("?rva00880180@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
+	{ "SwoopContactPoint", __identifier("?rva00880180@GeometryInfo@@SAXPAVINI@@PAX1PBX@Z"), 0, 0x60 },
 	{ "Shadow", __identifier("?parseBitString16@INI@@SAXPAV1@PAX1PBX@Z"), __identifier("?TheShadowNames@@3PAPBDA"), 0x482 },
 	{ "ShadowSizeX", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3C8 },
 	{ "ShadowSizeY", __identifier("?parseReal@INI@@SAXPAV1@PAX1PBX@Z"), 0, 0x3CC },
@@ -1088,12 +1094,6 @@ Int Rva0013FC80ThingTemplateView::rva0013FC80GetModuleValue(void)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ?validateAudio@ThingTemplate@@IAEXXZ
-class BfmeThingTemplateShadowSelector
-{
-public:
-	Bool usePluralShadowName() const;
-};
-
 struct BfmeThingTemplateStringData
 {
 	Int m_refs;
@@ -1115,7 +1115,7 @@ struct BfmeThingTemplateShadowLayout
 	char m_prefix[ 0x4c ];
 	BfmeThingTemplateString m_shadowTextureName;
 	char m_between[ 0x10 ];
-	BfmeThingTemplateShadowSelector m_selector;
+	GeometryInfo m_selector;
 };
 
 void ThingTemplate::validateAudio()

@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // stlport
 
-// Open-BFME: STLport GeometryRecord placement-copy helper, retail 0x000FD650.
+// Open-BFME: STLport ContactPoint placement-copy helper, retail 0x000FD650.
 //
 // GeometryInfo's record vector proves the 0x10-byte element shape: three
 // scalar words followed by AsciiString at +0x0c.  Retail performs a guarded
@@ -18,7 +18,7 @@
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 
-struct GeometryRecord
+struct ContactPoint
 {
 	int m_first;
 	int m_second;
@@ -26,5 +26,5 @@ struct GeometryRecord
 	AsciiString m_name;
 };
 
-// ??$_Construct@UGeometryRecord@@U1@@_STL@@YAXPAUGeometryRecord@@ABU1@@Z
-template void _STL::_Construct(GeometryRecord *, const GeometryRecord &);
+// ??$_Construct@UContactPoint@@U1@@_STL@@YAXPAUContactPoint@@ABU1@@Z
+template void _STL::_Construct(ContactPoint *, const ContactPoint &);

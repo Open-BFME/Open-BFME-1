@@ -125,7 +125,7 @@ public:
 
 class Module;
 class Player { public: char m_pad[0x2c]; int m_playerType; };
-class BfmeGeometryInfo { public: float boxMajorRadius() const; };
+class GeometryInfo { public: float boxMajorRadius() const; };
 #include "../../../../Include/Common/NameKeyType.h"
 class NameKeyGenerator { public: NameKeyType nameToKey(const char *name); };
 extern NameKeyGenerator *TheNameKeyGenerator;
@@ -329,7 +329,7 @@ void SiegeEngineContain::exitObjectViaDoor(Object *exitObj, ExitDoorType exitDoo
 				direction.x = heading->x;
 				direction.y = heading->y;
 				direction.z = heading->z;
-				double radius = ((BfmeGeometryInfo *)((char *)me + 0xac))->boxMajorRadius();
+				double radius = ((GeometryInfo *)((char *)me + 0xac))->boxMajorRadius();
 				pos.x += direction.x * radius;
 				pos.y += direction.y * radius;
 				pos.z = TheAI->pathfinder()->getLayerHeight((PathfindLayerEnum)17, &pos, 0);

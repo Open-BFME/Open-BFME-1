@@ -60,10 +60,14 @@ public:
 	const T *m_overridable;
 };
 
+class GeometryShape;
+class AsciiString;
 class GeometryInfo
 {
 public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
 	Real getMaxHeightAbovePosition() const;
+	void rva0087FA50(const AsciiString &name, bool active);		// Geometry.cpp, 0x0087FA50
 	char m_bytes[0x5c];
 };
 
@@ -99,15 +103,16 @@ struct BfmeShapeE15 { char m_bytes000[0x1c]; AsciiString m_name; char m_bytes020
 class BfmeObjE15
 {
 public:
-	BfmeShapeE15 *bfmeAtE15(int i);
+	BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); }
 	char m_bytes000[0x2c];
 	BfmeShapeE15 *m_start;
 	BfmeShapeE15 *m_finish;
 	char m_bytes034[0x28];
 	int getNumShapes() const { return m_finish - m_start; }
 };
-class BfmeStrF9;
-class BfmeObjF9 { public: void rva0087FA50(const BfmeStrF9 &name, char flag); };
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
 class BfmeHostCL { public: void bfmeResetCL(char flag); };
 class BfmeThingAFB { public: void bfmeGoAFB(); };
 class BfmeC1058 { public: void bfmeGo1058C(); };
@@ -245,7 +250,7 @@ void ActiveBody::setCorrectDamageState(Bool arg)
 				BfmeShapeE15 *shape = geom.bfmeAtE15(i);
 				if (shape->m_name.compare("Bookend") == 0)
 				{
-					((BfmeObjF9 &)geom).rva0087FA50((const BfmeStrF9 &)AsciiString("Bookend"), 0);
+					((GeometryInfo &)geom).rva0087FA50(AsciiString("Bookend"), 0);
 					m_curDamageState = 0;
 					((BfmeHostCL *)getObject())->bfmeResetCL(1);
 					m_curDamageState = 3;
@@ -267,7 +272,7 @@ void ActiveBody::setCorrectDamageState(Bool arg)
 			getObject()->clearStatus((ObjectStatusTypes)0x52);
 			TheAI->pathfinder()->removeObjectFromPathfindMap(getObject());
 			BfmeObjE15 &geom = getObject()->m_geometryInfo;
-			((BfmeObjF9 &)geom).rva0087FA50((const BfmeStrF9 &)AsciiString("Bookend"), 1);
+			((GeometryInfo &)geom).rva0087FA50(AsciiString("Bookend"), 1);
 			((BfmeHostCL *)getObject())->bfmeResetCL(1);
 			getObject()->clearStatus((ObjectStatusTypes)4);
 		}
@@ -284,7 +289,7 @@ void ActiveBody::setCorrectDamageState(Bool arg)
 				BfmeShapeE15 *shape = geom.bfmeAtE15(i);
 				if (shape->m_name.compare("Bookend") == 0)
 				{
-					((BfmeObjF9 &)geom).rva0087FA50((const BfmeStrF9 &)AsciiString("Bookend"), 0);
+					((GeometryInfo &)geom).rva0087FA50(AsciiString("Bookend"), 0);
 					m_curDamageState = 0;
 					((BfmeHostCL *)getObject())->bfmeResetCL(1);
 					m_curDamageState = 3;

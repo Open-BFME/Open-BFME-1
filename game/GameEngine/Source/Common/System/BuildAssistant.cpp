@@ -98,7 +98,9 @@ public:
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
 // Declare the copy constructor: retail's body is 0x000FFD10 (GeometryInfoCopyConstructor.cpp).
-#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); GeometryInfo(a, b, c, d, e)
+// ... and the three BFME members matched in game/Libraries/Source/geometry/Geometry.cpp
+// (0x0087DC20, 0x0087DC30, 0x0087E8D0), which Zero Hour's header does not have.
+#define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); float boxMajorRadius() const; float boxMinorRadius() const; bool usePluralShadowName() const; GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "../../../Include/Common/bfme_unpooled_holder.h"
 #include "Common/Geometry.h"
@@ -566,19 +568,17 @@ static void checkSampleBuildLocation( const Coord3D *samplePoint, void *userData
 //-------------------------------------------------------------------------------------------------
 // Retail GeometryInfo stores a vector of shapes; the imported predicate at
 // 0x0087E8D0 tests whether that vector contains precisely one box.
-class BfmeThingTemplateShadowSelector { public: bool usePluralShadowName() const; };
 class Rva0087E8D0Geometry
 {
 public:
 	__forceinline bool hasSingleBox() const
 	{
-		union { bool (BfmeThingTemplateShadowSelector::*emitter)() const;
+		union { bool (GeometryInfo::*emitter)() const;
 				bool (Rva0087E8D0Geometry::*predicate)() const; } call;
-		call.emitter = &BfmeThingTemplateShadowSelector::usePluralShadowName;
+		call.emitter = &GeometryInfo::usePluralShadowName;
 		return (this->*call.predicate)();
 	}
 };
-class BfmeGeometryInfo { public: Real boxMinorRadius() const; Real boxMajorRadius() const; };
 
 // BFME's terrain ground-height virtual occupies slot +0x18 (not ZH's +0x14).
 class Rva000FC780TerrainLogic
@@ -619,7 +619,7 @@ void BuildAssistant::iterateFootprint( const ThingTemplate *build,
 			 halfFootprintWidth;
 	const GeometryInfo &geometry = *reinterpret_cast<const GeometryInfo *>(reinterpret_cast<const char *>(build) + 0x60);
 	const Rva0087E8D0Geometry *geometrySelector = reinterpret_cast<const Rva0087E8D0Geometry *>(&geometry);
-	const BfmeGeometryInfo *geometryRadius = reinterpret_cast<const BfmeGeometryInfo *>(&geometry);
+	const GeometryInfo *geometryRadius = reinterpret_cast<const GeometryInfo *>(&geometry);
 	if (geometrySelector->hasSingleBox())
 	{
 		halfFootprintHeight = geometryRadius->boxMinorRadius();

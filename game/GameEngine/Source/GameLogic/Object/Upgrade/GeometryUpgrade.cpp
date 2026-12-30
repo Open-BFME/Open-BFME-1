@@ -49,9 +49,22 @@ public:
 };
 class BfmeBBP { public: BfmeItemBP **bfmeListBP(); };
 struct BfmeShapeE15 { char pad[0x1c]; AsciiString name; bool flag; char align[3]; };
-class BfmeObjE15 { public: BfmeShapeE15 *bfmeAtE15(int); };
 class BfmeStrF9;
-class BfmeObjF9 { public: void setFlag(const BfmeStrF9&,char); };
+
+// The views below forward to the GeometryInfo members matched in
+// game/Libraries/Source/geometry/Geometry.cpp.
+class GeometryShape;
+class AsciiString;
+class GeometryInfo
+{
+public:
+	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
+	void setFlag(const AsciiString &name, bool active);	// Geometry.cpp, 0x0087F9C0
+};
+
+class BfmeObjF9 { public: void setFlag(const BfmeStrF9 &name, char flag) { ((GeometryInfo *)this)->setFlag(*(const AsciiString *)&name, *(const bool *)&flag); } };
+
+class BfmeObjE15 { public: BfmeShapeE15 *bfmeAtE15(int index) { return (BfmeShapeE15 *)((GeometryInfo *)this)->rva0087E150(index); } };
 class Module;
 class Object;
 Module *rva002B21E0FindWallUpgradeUpdate(const Object *);

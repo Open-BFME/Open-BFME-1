@@ -72,8 +72,15 @@ public:
     virtual Xfer &operator==(XferReservedTag &r);                   // slot 11 (reserved overload)
     virtual Xfer &operator==(Version &v);                           // slot 10
 
-    virtual void ReservedVirtual4();                                // slot 36
-    virtual Xfer &XferEnum(const char *name, void *data, unsigned int size); // slot 37
+    // Slot 36 (+0x90) is the one callers reach with (name, data, size):
+    // GeometryInfo::DoXfer (0x00880600) passes "GeometryType", a shape's type and 4
+    // through `call [edx+0x90]`, and the body at 0x003C3480 passes
+    // "DelayedEventType" the same way.
+    virtual Xfer &XferEnum(const char *name, void *data, unsigned int size); // slot 36
+    // Slot 37 (+0x94) is the primitive every operator== forwards to, with a
+    // four-character type tag in place of a name.  It carried the XferEnum label
+    // before; its own name is not established.
+    virtual Xfer &xferSlot37(const char *tag, void *data, unsigned int size); // slot 37
 
 public:
     // Stubs so Xfer-using .cpp files compile; the xfer() methods that call these

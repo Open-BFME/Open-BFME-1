@@ -35,7 +35,7 @@ public:
     void *m_vptr;
     Overridable *m_nextOverride;
 };
-class BfmeGeometryInfo {
+class GeometryInfo {
 public:
     float boxMajorRadius() const;
     float boxMinorRadius() const;
@@ -60,7 +60,7 @@ public:
     char m_48[0x2c];
     ObjectID m_id;
     char m_78[0x34];
-    BfmeGeometryInfo m_ac;
+    GeometryInfo m_ac;
     const ThingTemplate *getTemplate() const {
         const ThingTemplate *t = m_template;
         if (!t) return 0;
@@ -68,7 +68,7 @@ public:
     }
     const BridgePoint *getPosition() const { return &m_cachedPos; }
     float getOrientation() const { return m_orientation; }
-    const BfmeGeometryInfo &getGeometryInfo() const { return m_ac; }
+    const GeometryInfo &getGeometryInfo() const { return m_ac; }
     ObjectID getID() const { return m_id; }
 };
 // ILT 0x00035D82 -> 0x001A87C0 copy-constructs an AsciiString in the
