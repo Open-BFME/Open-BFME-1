@@ -33,9 +33,13 @@ inline GameClientRandomVariable &GameClientRandomVariable::operator=(
     return *this;
 }
 
-class T1A1_005DD290 {
+class BfmeListCU;
+
+// The matched constructor is ??0BfmeHolderCU; the empty layer keeps the name the
+// derived tables are recorded under, as in BoxEmissionVolumeModuleCtor.cpp.
+class BfmeHolderCU {
 public:
-    T1A1_005DD290(void *first, void *second);
+    BfmeHolderCU(BfmeListCU **list, void *second);
     BFME_TABLE_BASE
     virtual void module0() = 0;
     virtual void module1() = 0;
@@ -43,9 +47,14 @@ public:
     virtual void module3() = 0;
     virtual void module4() = 0;
     virtual void module5() = 0;
-    virtual ~T1A1_005DD290();
 private:
     unsigned int m_storage[4];
+};
+
+class T1A1_005DD290 : public BfmeHolderCU {
+public:
+    T1A1_005DD290(BfmeListCU **list, void *second) : BfmeHolderCU(list, second) {}
+    virtual ~T1A1_005DD290();
 };
 
 class T1Vt0111082C {
@@ -71,7 +80,7 @@ public:
     virtual void module4() = 0;
     virtual void module5() = 0;
     T1Intermediate_005FDE80(void *first, void *second)
-        : T1A1_005DD290(first, second) {}
+        : T1A1_005DD290(reinterpret_cast<BfmeListCU **>(first), second) {}
     virtual ~T1Intermediate_005FDE80();
 };
 

@@ -145,10 +145,19 @@ public:
 	void hide(bool immediate);
 };
 
+extern "C" void __identifier( "?bfme_hideBackground@WindowManager@@QAEX_N@Z" )() throw( ... );
+class BfmeOtherYHBodyView {};
+
 class BfmeOtherYH
 {
 public:
-	void bfmeRefreshYH(int value);
+	// The matched body this call reaches, still filed under another name.
+	__declspec( noinline ) void bfmeRefreshYH(int value)
+	{
+		union { void ( *symbol )(); void ( BfmeOtherYHBodyView::*member )( int ); } call;
+		call.symbol = &__identifier( "?bfme_hideBackground@WindowManager@@QAEX_N@Z" );
+		( ( ( BfmeOtherYHBodyView * )( void * )this )->*call.member )( value );
+	}
 };
 
 void _bfme_closeAptScreen(const AsciiString &name);

@@ -150,7 +150,13 @@ struct Gen007F47E0 : BfmeDirtyBase
 {
 	Gen007F47E0();
 	virtual ~Gen007F47E0() {}
-	void operator delete( void *p, unsigned int n );
+	static __declspec( noinline ) void operator delete( void * p, unsigned int n )
+	{
+		// The matched body this call reaches, still filed under another name.
+		union { void ( *symbol )(); void ( *function )( void *, unsigned int ); } call;
+		call.symbol = &__identifier( "??3Gen007F0170@@SAXPAX@Z" );
+		call.function( p, n );
+	}
 
 	char m_bfmePad[ 0x70 - 4 ];
 };

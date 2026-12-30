@@ -34,13 +34,23 @@ BFME_DELETING_BODY( Rva005EC490Deleting, "?bfmeGoDJB@@YIXPAUBfmeThingDJB@@@Z" )
 extern "C" void __identifier("?destroy@?$Rva005EC490Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 
 
-class T1A1_005DD290
+class BfmeListCU;
+
+// The matched constructor is ??0BfmeHolderCU; the empty layer keeps the name the
+// derived tables are recorded under, as in BoxEmissionVolumeModuleCtor.cpp.
+class BfmeHolderCU
 {
 public:
     BFME_TABLE_BASE
-    T1A1_005DD290(void *a, void *b);
-    BFME_TABLE_SLOT( s0, T1A1_005DD290, "?destroy@?$Rva005EC490Deleting@$0A@@@QAEPAXI@Z" )
+    BfmeHolderCU(BfmeListCU **list, void *b);
+    BFME_TABLE_SLOT( s0, BfmeHolderCU, "?destroy@?$Rva005EC490Deleting@$0A@@@QAEPAXI@Z" )
     int m_storage[4];
+};
+
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+    T1A1_005DD290(BfmeListCU **list, void *b) : BfmeHolderCU(list, b) {}
 };
 
 // The two bare-vptr bases at +0x14 and +0x18.  Only their width and the fact
@@ -78,7 +88,7 @@ DefaultColorModuleInfo::DefaultColorModuleInfo()
 }  // namespace FXParticleSystem
 
 T1Base_005EFD60::T1Base_005EFD60(void *a, void *b)
-    : T1A1_005DD290(a, b),
+    : T1A1_005DD290(reinterpret_cast<BfmeListCU **>(a), b),
       DefaultColorModuleInfo()
 {
     const FXParticleSystem::DefaultColorModuleInfo *info =

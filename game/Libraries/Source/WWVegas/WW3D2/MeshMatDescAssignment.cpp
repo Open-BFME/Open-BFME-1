@@ -56,10 +56,29 @@ protected:
     int Count;
     int Alignment;
 };
+// The matched copy constructor for texture handles, under its own name.
+class BfmeOwnVVE : public RefCountClass
+{
+public:
+    BfmeOwnVVE(const BfmeOwnVVE &);
+protected:
+    virtual ~BfmeOwnVVE();
+    RefCountPtr<TextureClass> *RawBuffer;
+    RefCountPtr<TextureClass> *Array;
+    int Count;
+    int Alignment;
+};
+template<> class __declspec(novtable) ShareBufferClass<RefCountPtr<TextureClass> > : public BfmeOwnVVE
+{
+public:
+    ShareBufferClass(const BfmeOwnVVE &that) : BfmeOwnVVE(that) {}
+protected:
+    virtual ~ShareBufferClass();
+};
 class TexBufferClass : public ShareBufferClass<RefCountPtr<TextureClass> >
 {
 public:
-    TexBufferClass(const TexBufferClass &that) : ShareBufferClass<RefCountPtr<TextureClass> >(that) {}
+    TexBufferClass(const TexBufferClass &that) : ShareBufferClass<RefCountPtr<TextureClass> >((const BfmeOwnVVE &)that) {}
     virtual ~TexBufferClass();
 };
 class MatBufferClass : public ShareBufferClass<VertexMaterialClass *>

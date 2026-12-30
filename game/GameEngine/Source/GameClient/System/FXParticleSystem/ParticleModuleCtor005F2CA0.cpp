@@ -9,10 +9,14 @@ extern "C" void __identifier("?destroy@?$Rva005EBC90Deleting@$0A@@@QAEPAXI@Z")()
 class T1A1_005DD290BodyView {};
 extern "C" void __identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" )() throw( ... );
 
-class __declspec( novtable ) T1A1_005DD290
+class BfmeListCU;
+
+// The matched constructor is ??0BfmeHolderCU; the empty layer keeps the name the
+// derived tables are recorded under, as in BoxEmissionVolumeModuleCtor.cpp.
+class BfmeHolderCU
 {
 public:
-	T1A1_005DD290( void *first, void *second );
+	BfmeHolderCU( BfmeListCU **list, void *second );
 	BFME_TABLE_BASE
 	virtual void module0() = 0;
 	virtual void module1() = 0;
@@ -21,6 +25,18 @@ public:
 	virtual void module4() = 0;
 	virtual void module5() = 0;
 	virtual void module6() = 0;
+
+private:
+	unsigned int m_storage[ 4 ];
+};
+
+class __declspec( novtable ) T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *second )
+		: BfmeHolderCU( list, second )
+	{
+	}
 	// The matched body this destructor reaches, still filed under another name.
 	virtual __forceinline ~T1A1_005DD290()
 	{
@@ -28,9 +44,6 @@ public:
 		call.symbol = &__identifier( "?bfmeGoCUA@@YIXPAUBfmeThingCUA@@@Z" );
 		( ( ( T1A1_005DD290BodyView * )( void * )this )->*call.member )();
 	}
-
-private:
-	unsigned int m_storage[ 4 ];
 };
 
 class ParticleModuleInterface005F2CA0
@@ -58,7 +71,7 @@ public:
 };
 
 ParticleModule005F2CA0::ParticleModule005F2CA0( void *first, void *second )
-	: T1A1_005DD290( first, second )
+	: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( first ), second )
 {
 	s4Second();
 }

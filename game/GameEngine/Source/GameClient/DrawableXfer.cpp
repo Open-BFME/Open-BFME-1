@@ -44,6 +44,8 @@ extern "C" unsigned __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 class Rva000B56F0Object {public:void *selectStorage();};
 extern "C" void __identifier("?xferNoName@DynamicAudioEventInfo@@QAEXPAVXfer@@@Z")() throw(...);
+// The matched constructor 0x000B5450 for the 0xA4-byte audio info.
+class Rva000B5450Thing { public: Rva000B5450Thing(void *); char m_body[0xa4]; };
 class Rva0041D290AudioInfo {
 public:
  virtual ~Rva0041D290AudioInfo(); void addRef(){InterlockedIncrement(&refs);} long releaseRef(){long n=InterlockedDecrement(&refs);if(n<=0)delete this;return n;} long refs; char rest[0x9c];
@@ -171,7 +173,7 @@ class Rva0041D290Condition {public:__forceinline void rva001cb270( Xfer*a1 )
 }};
 class Overridable {public:const Overridable *getFinalOverride()const;};
 class Rva0041D290Override {public:Rva0041D290Override *rva00087a80(){return (Rva0041D290Override*)((Overridable*)this)->getFinalOverride();}};
-static __declspec(noinline) Rva0041D290Ref<Rva0041D290AudioInfo> rva00415c20() { static Rva0041D290Ref<Rva0041D290AudioInfo> marker; if(!marker.p) marker=new Rva0041D290AudioInfo(0);return marker; }
+static __declspec(noinline) Rva0041D290Ref<Rva0041D290AudioInfo> rva00415c20() { static Rva0041D290Ref<Rva0041D290AudioInfo> marker; if(!marker.p) marker=(Rva0041D290AudioInfo *)(void *)new Rva000B5450Thing(0);return marker; }
 extern void BfmeParticleSystemXferHandle(Xfer&,void*);
 extern void BfmeParticleSystemXferMatrix(Xfer&,void*);
 class Xfer; class MidVirtualSlot90Receiver;
@@ -363,7 +365,7 @@ void Drawable::xfer(Xfer *x)
   if(x->IsLoading()){
    if(silence)full->rva0041abe0();
    else{AsciiString name;*x==name;Rva0041D290Ref<Rva0041D290AudioInfo> base=reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v46(name);Rva0041D290Ref<Rva0041D290AudioInfo> info;bool success=true;
-    if(!base.p){info=new Rva0041D290AudioInfo(0);success=false;}else info=new Rva0041D290AudioInfo(*base.p,0);
+    if(!base.p){info=(Rva0041D290AudioInfo *)(void *)new Rva000B5450Thing(0);success=false;}else info=new Rva0041D290AudioInfo(*base.p,0);
     (full->*rva00417330Body())(info);info.p->rva000b5710(x);
     if(success){reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v45(info.p);
      if(field<Rva0041D290Ambient*>(full,0x144)){unsigned handle=field<unsigned>(field<Rva0041D290Ambient*>(full,0x144),0x10);reinterpret_cast<Rva0041D290Audio *>(TheAudio)->v13(handle);}

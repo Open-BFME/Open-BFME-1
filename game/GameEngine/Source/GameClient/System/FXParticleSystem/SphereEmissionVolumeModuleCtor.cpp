@@ -21,15 +21,28 @@ extern "C" void __identifier("?getVelocity@SphereEmissionVolumeModule@FXParticle
 extern "C" void __identifier("?handle@Rva005E3770@@WBM@AEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E3780@@WBM@AEXXZ")() throw(...);
 
-class T1A1_005DD290
+class BfmeListCU;
+
+// The matched constructor is ??0BfmeHolderCU; the empty layer keeps the name the
+// derived tables are recorded under, as in BoxEmissionVolumeModuleCtor.cpp.
+class BfmeHolderCU
 {
 public:
-	T1A1_005DD290( void *system, void *module_template );
+	BfmeHolderCU( BfmeListCU **list, void *module_template );
 	BFME_TABLE_BASE
 	virtual void module0() = 0;
 
 private:
 	unsigned int m_storage[ 4 ];
+};
+
+class T1A1_005DD290 : public BfmeHolderCU
+{
+public:
+	T1A1_005DD290( BfmeListCU **list, void *module_template )
+		: BfmeHolderCU( list, module_template )
+	{
+	}
 };
 
 namespace FXParticleSystem
@@ -73,7 +86,7 @@ public:
 	virtual void category0() = 0;
 	virtual void snapshot0() = 0;
 	DefaultParticleModule( void *system, void *module_template )
-		: T1A1_005DD290( system, module_template )
+		: T1A1_005DD290( reinterpret_cast<BfmeListCU **>( system ), module_template )
 	{
 	}
 };

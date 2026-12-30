@@ -57,14 +57,34 @@ public:
 	virtual void refresh();
 };
 
-class Rva005FEA50Base
-	: public Rva005FEA50PrimaryBase,
-	  public Rva005FEA50SecondBase,
-	  public Rva005FEA50ThirdBase,
-	  public Rva005FEA50WindInfoBase
+}
+
+class Thing;
+class ModuleData;
+
+// The matched constructor 0x005FEA50, under its own name; the empty layer below
+// only forwards to it.
+class TransitionDamageFXShape005FEA50
+	: public FXParticleSystem::Rva005FEA50PrimaryBase,
+	  public FXParticleSystem::Rva005FEA50SecondBase,
+	  public FXParticleSystem::Rva005FEA50ThirdBase,
+	  public FXParticleSystem::Rva005FEA50WindInfoBase
 {
 public:
-	Rva005FEA50Base(TrackingPtr<ParticleSystem> &system, const void *source);
+	TransitionDamageFXShape005FEA50(Thing *system, const ModuleData *source);
+	virtual ~TransitionDamageFXShape005FEA50();
+};
+
+namespace FXParticleSystem
+{
+
+class __declspec(novtable) Rva005FEA50Base : public TransitionDamageFXShape005FEA50
+{
+public:
+	Rva005FEA50Base(Thing *system, const ModuleData *source)
+		: TransitionDamageFXShape005FEA50(system, source)
+	{
+	}
 	virtual ~Rva005FEA50Base();
 };
 
@@ -102,7 +122,7 @@ private:
 Rva005FEAD0DefaultModule7::Rva005FEAD0DefaultModule7(
 	TrackingPtr<ParticleSystem> &system,
 	const DefaultModuleTemplate7 *source)
-	: Rva005FEA50Base(system, source)
+	: Rva005FEA50Base((Thing *)&system, (const ModuleData *)source)
 {
 	const unsigned char *sourceBytes = (const unsigned char *)source;
 	const char *file =

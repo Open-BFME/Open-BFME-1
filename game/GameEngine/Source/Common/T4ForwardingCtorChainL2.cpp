@@ -91,10 +91,10 @@ extern "C" void __identifier("??_GGen_dtor_005e8120@@UAEPAXI@Z")() throw(...);
 	virtual void m1() = 0; \
 	virtual void m2() = 0; \
 	virtual void s0() = 0; \
-	BFME_TABLE_SLOT( t0, T4B005E9800, "?handle@Rva005E7E90@@W7AEXXZ" ) \
-	BFME_TABLE_SLOT( t1, T4B005E9800, "?b_005e60b0@@YAXXZ" ) \
-	BFME_TABLE_SLOT( t2, T4B005E9800, "?name@Rva005E60C0Named@@QBEPBDXZ" ) \
-	BFME_TABLE_SLOT( t3, T4B005E9800, "?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z" )
+	BFME_TABLE_SLOT( t0, Rva005E9800, "?handle@Rva005E7E90@@W7AEXXZ" ) \
+	BFME_TABLE_SLOT( t1, Rva005E9800, "?b_005e60b0@@YAXXZ" ) \
+	BFME_TABLE_SLOT( t2, Rva005E9800, "?name@Rva005E60C0Named@@QBEPBDXZ" ) \
+	BFME_TABLE_SLOT( t3, Rva005E9800, "?invoke@Rva005FDB60Caller@@QAEXPAVRva005FDB60Target@@@Z" )
 
 #define Rva005E99D0_SLOTS \
 	BFME_TABLE_SLOT( m0, T4P0_Rva005E9AE0, "?destroy@?$Rva005E7F70Deleting@$0A@@@QAEPAXI@Z" ) \
@@ -197,7 +197,18 @@ public:
 		void *m_field04;                                                      \
 	};
 
-T4_SECOND_BASE_1DWORD( 005E9800 )
+// Matched under its address name.
+class Rva005E9800
+{
+public:
+	Rva005E9800( const Rva005E9800 &other );
+	BFME_TABLE_BASE
+	virtual void t0() = 0;
+	virtual void t1() = 0;
+	virtual void t2() = 0;
+	virtual void t3() = 0;
+	void *m_field04;
+};
 // Matched under its address name.
 class Rva005E9C70
 {
@@ -286,7 +297,7 @@ protected:
 	{                                                                         \
 	}
 
-T4_TWO_BASE_FORWARD( 005E97B0, Rva005E9860, T4B005E9800 )
+T4_TWO_BASE_FORWARD( 005E97B0, Rva005E9860, Rva005E9800 )
 T4_TWO_BASE_FORWARD( 005E99D0, Rva005E9AB0, Gen_005e9a20 )
 T4_TWO_BASE_FORWARD( 005E9C20, Rva005E9CD0, Rva005E9C70 )
 T4_TWO_BASE_FORWARD( 005EA080, Rva005E9AB0, Rva005EA0D0 )

@@ -38,24 +38,9 @@ template <class T> struct BFMEW3DFactorySize { enum { VALUE = sizeof(T) }; };
 
 class W3DDebrisDraw;
 class W3DRopeDraw;
-class W3DTreeDrawModuleData;
 template <> struct BFMEW3DFactorySize<W3DDebrisDraw> { enum { VALUE = 0x48 }; };
 template <> struct BFMEW3DFactorySize<W3DRopeDraw> { enum { VALUE = 0x54 }; };
-template <> struct BFMEW3DFactorySize<W3DTreeDrawModuleData> { enum { VALUE = 0x64 }; };
 
-template <class T, unsigned int SIZE> class BFMEW3DFactoryModuleData : public ModuleData
-{
-public:
-	BFMEW3DFactoryModuleData();
-private:
-	char m_storage[SIZE - sizeof(ModuleData)];
-};
-
-template <class T> struct BFMEW3DFactoryDataChoice { typedef T Type; };
-template <> struct BFMEW3DFactoryDataChoice<W3DTreeDrawModuleData>
-{
-	typedef BFMEW3DFactoryModuleData<W3DTreeDrawModuleData, 0x64> Type;
-};
 
 #undef MP_GLUE_ALLOCATE
 #define MP_GLUE_ALLOCATE(ARGCLASS) ::operator new(BFMEW3DFactorySize<ARGCLASS>::VALUE)
@@ -80,8 +65,7 @@ private: \
 public: \
 	static ModuleData* friend_newModuleData(INI* ini) \
 	{ \
-		typedef BFMEW3DFactoryDataChoice<clsmd>::Type RetailModuleDataType; \
-		RetailModuleDataType* data = ::new RetailModuleDataType; \
+		clsmd* data = ::new clsmd; \
 		if (ini) ini->initFromINIMultiProc(data, clsmd::buildFieldParse); \
 		return (ModuleData*)data; \
 	}
@@ -108,7 +92,11 @@ typedef char W3DTruckDrawModuleDataSize[sizeof(W3DTruckDrawModuleData) == 0x1C4 
 #include "W3DDevice/GameClient/Module/W3DTankDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTankTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTracerDraw.h"
+// BFME's W3DTreeDrawModuleData is 0x64 bytes; Zero Hour's is 0x4C.
+#define m_doShadow m_doShadow; char m_bfmeTail[0x64 - 0x49]
 #include "W3DDevice/GameClient/Module/W3DTreeDraw.h"
+#undef m_doShadow
+typedef char W3DTreeDrawModuleDataSize[sizeof(W3DTreeDrawModuleData) == 0x64 ? 1 : -1];
 #include "W3DDevice/GameClient/Module/W3DPropDraw.h"
 
 //-------------------------------------------------------------------------------------------------

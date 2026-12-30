@@ -72,6 +72,24 @@ extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
 		T1Base_##BASE( void *a );                                             \
 	};
 
+// The same three-base class where the constructor is matched under its own name;
+// the empty layer forwards to it.
+#define T1_BASE_3_NAMED( BASE, PARAM, SLOT0, SLOT1, SLOT2 )                    \
+	class T1P0_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P0_##BASE, SLOT0 ) }; \
+	class T1P1_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P1_##BASE, SLOT1 ) }; \
+	class T1P2_##BASE { public: BFME_TABLE_BASE BFME_TABLE_SLOT( s0, T1P2_##BASE, SLOT2 ) }; \
+	class Rva##BASE                                                           \
+		: public T1P0_##BASE, public T1P1_##BASE, public T1P2_##BASE          \
+	{                                                                         \
+	public:                                                                   \
+		Rva##BASE( PARAM );                                                   \
+	};                                                                        \
+	class T1Base_##BASE : public Rva##BASE                                    \
+	{                                                                         \
+	public:                                                                   \
+		T1Base_##BASE( PARAM a ) : Rva##BASE( a ) {}                          \
+	};
+
 #define T1_CHAINED_CTOR( ROW, BASE )                                          \
 	class T1Derived_##ROW : public T1Base_##BASE                              \
 	{                                                                         \
@@ -83,10 +101,36 @@ extern "C" void __identifier("?handle@Rva005E60D0@@W7AEXXZ")() throw(...);
 	{                                                                         \
 	}
 
-T1_BASE_2( 005E9430 )
+#define T1_CHAINED_CTOR_CAST( ROW, BASE, VALUE )                              \
+	class T1Derived_##ROW : public T1Base_##BASE                              \
+	{                                                                         \
+	public:                                                                   \
+		T1Derived_##ROW( void *a );                                           \
+	};                                                                        \
+	T1Derived_##ROW::T1Derived_##ROW( void *a )                               \
+		: T1Base_##BASE( VALUE )                                              \
+	{                                                                         \
+	}
+
+// The two-base class whose constructor is matched as T1Ctor_<rva>.
+#define T1_BASE_2_NAMED( BASE )                                               \
+	class T1P0_##BASE { public: virtual void s0(); };                         \
+	class T1P1_##BASE { public: virtual void s0(); };                         \
+	class T1Ctor_##BASE : public T1P0_##BASE, public T1P1_##BASE              \
+	{                                                                         \
+	public:                                                                   \
+		T1Ctor_##BASE( void *a );                                             \
+	};                                                                        \
+	class T1Base_##BASE : public T1Ctor_##BASE                                \
+	{                                                                         \
+	public:                                                                   \
+		T1Base_##BASE( T1Ctor_##BASE *a ) : T1Ctor_##BASE( (void *)a ) {}     \
+	};
+
+T1_BASE_2_NAMED( 005E9430 )
 T1_BASE_2( 005E9670 )
 
-T1_BASE_3( 005E9340,
+T1_BASE_3_NAMED( 005E9340, class Rva005E9340 &,
 	"?destroy@?$Rva005E7C90Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$00@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E7400@@W7AEXXZ" )
@@ -94,13 +138,13 @@ T1_BASE_3( 005E9570,
 	"?destroy@?$Rva005E7D60Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$0A@@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E5E40@@W7AEXXZ" )
-T1_BASE_3( 005E97B0,
+T1_BASE_3_NAMED( 005E97B0, unsigned int,
 	"?destroy@?$Rva005E7E30Deleting@$0A@@@QAEPAXI@Z",
 	"?getInstance@?$ConcreteModuleClass@V?$DefaultModuleTag@$02@FXParticleSystem@@@FXParticleSystem@@SAABV12@XZ",
 	"?handle@Rva005E60D0@@W7AEXXZ" )
 
-T1_CHAINED_CTOR( 005E9400, 005E9430 )
+T1_CHAINED_CTOR_CAST( 005E9400, 005E9430, static_cast<T1Ctor_005E9430 *>( a ) )
 T1_CHAINED_CTOR( 005E9640, 005E9670 )
-T1_CHAINED_CTOR( 005E9310, 005E9340 )
+T1_CHAINED_CTOR_CAST( 005E9310, 005E9340, *reinterpret_cast<Rva005E9340 *>( a ) )
 T1_CHAINED_CTOR( 005E9540, 005E9570 )
-T1_CHAINED_CTOR( 005E9780, 005E97B0 )
+T1_CHAINED_CTOR_CAST( 005E9780, 005E97B0, reinterpret_cast<unsigned int>( a ) )

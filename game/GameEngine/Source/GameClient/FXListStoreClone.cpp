@@ -15,13 +15,21 @@
 
 class FXNugget;
 
-class FXList
+// The matched constructor; FXList only forwards its name to it.
+class __declspec(novtable) BfmeThingASA
 {
 public:
-	FXList(const AsciiString &name);
-	virtual ~FXList();
+	BfmeThingASA(void *name);
+	virtual ~BfmeThingASA();
 	_STL::list<FXNugget *> m_nuggets;
 	char m_rest08[0x24 - 0x08];
+};
+
+class __declspec(novtable) FXList : public BfmeThingASA
+{
+public:
+	FXList(void *name) : BfmeThingASA(name) {}
+	virtual ~FXList();
 };
 
 class Inner010EAD58
@@ -40,7 +48,7 @@ extern "C" unsigned char __identifier("??_7Gen_0042B9F0@@6BBfmeDBaseB@@@")[];
 class __declspec(novtable) FxCopy0042CDF0 : public FXList, public Inner010EAD58
 {
 public:
-	FxCopy0042CDF0(const AsciiString &name) : FXList(name)
+	FxCopy0042CDF0(const AsciiString &name) : FXList((void *)&name)
 	{
 		*(void **)static_cast<FXList *>(this) = bfmeVftASAb;
 		*(void **)static_cast<Inner010EAD58 *>(this) = bfmeVftASAc;

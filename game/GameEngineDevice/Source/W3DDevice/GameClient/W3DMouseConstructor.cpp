@@ -173,7 +173,6 @@ class MouseThreadRunGuard
 {
 public:
 	MouseThreadRunGuard(void *lock, bool acquire);
-	MouseThreadRunGuard(void *lock, int acquire);
 	~MouseThreadRunGuard();
 	bool isRunning() const { return m_running; }
 
@@ -181,6 +180,9 @@ private:
 	void *m_lock;
 	bool m_running;
 };
+
+// The guard is MutexClass::LockClass; the allocation calls its matched constructor.
+typedef char MouseThreadRunGuardSize[sizeof(MouseThreadRunGuard) == sizeof(MutexClass::LockClass) ? 1 : -1];
 
 class MouseThreadGuardOwner
 {
@@ -442,7 +444,8 @@ void W3DMouse::setRedrawMode(Mouse::RedrawMode mode)
 			g_w3dMouseCursorImages[cursor] = 0;
 		if (!g_rva012F9808Object.Is_Running())
 		{
-			MouseThreadRunGuard *guard = new MouseThreadRunGuard(&g_w3dMouseThreadRunLock, -1);
+			MouseThreadRunGuard *guard = (MouseThreadRunGuard *)new MutexClass::LockClass(
+				g_w3dMouseThreadRunLock, -1);
 			reinterpret_cast<MouseThreadGuardOwner *>(&g_rva012F9808Object.m_handle)->assign(guard);
 			g_rva012F9808Object.Execute();
 		}
