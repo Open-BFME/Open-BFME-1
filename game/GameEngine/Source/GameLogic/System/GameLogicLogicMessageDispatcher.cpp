@@ -46,6 +46,10 @@
 // (0x00887940) in place, where the out-of-line destructor would call 0x0005EE90.
 inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 
+// The five message cleanups call the wide buffer release at 0x008881D0
+// directly. The out-of-line UnicodeString destructor is at 0x0005EEA0.
+inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
+
 #include "Common/CRCDebug.h"
 #include "Common/GameAudio.h"
 #include "Common/GameEngine.h"
