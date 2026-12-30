@@ -107,18 +107,34 @@ public:
 #pragma comment(linker, "/alternatename:??0Rva003A9860@@QAE@ABV0@@Z=?j_00039fcc@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Rva003A9860@@QAE@XZ=?j_00037a4c@@YAXXZ")
 
-// Slot 0 of the retail vtable at VA 0x010EC788 holds the ILT entry 0x0003E04F.
-#pragma comment(linker, "/alternatename:?bfmeSlot0@BfmeLivingWorldCampaignBase@@UAEXXZ=?j_0003e04f@@YAXXZ")
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003ab430@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?noop@Rva003AA7D0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003AA7E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_003A6540@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 
+// Retail Snapshot table 0x01073744: slot 0 -> 0x0005C550 (?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z),
+// slots 1..3 -> __purecall.
 class BfmeLivingWorldCampaignBase
 {
 public:
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeLivingWorldCampaignBase, "?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z" )
+	virtual void bfmeSlot1(void) = 0;
+	virtual void bfmeSlot2(void) = 0;
+	virtual void bfmeSlot3(void) = 0;
 	~BfmeLivingWorldCampaignBase() {}
 };
 
+// Retail LivingWorldCampaign table 0x010EC788: 0x003AB430, 0x003AA7D0, 0x003AA7E0, 0x003A6540.
 class LivingWorldCampaign : public BfmeLivingWorldCampaignBase
 {
+public:
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeLivingWorldCampaignBase, "??_GGen_dtor_003ab430@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot1, BfmeLivingWorldCampaignBase, "?noop@Rva003AA7D0Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeSlot2, BfmeLivingWorldCampaignBase, "?name@Rva003AA7E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( bfmeSlot3, BfmeLivingWorldCampaignBase, "?bfmeSeed@Gen_003A6540@@QAEXPAVBfmeSeedTarget@@@Z" )
 public:
 	LivingWorldCampaign(const AsciiString &name);
 	LivingWorldCampaign(const LivingWorldCampaign &other);

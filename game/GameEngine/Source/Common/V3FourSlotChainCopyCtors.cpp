@@ -59,7 +59,7 @@
 #include "../../Include/Common/ScalarTypes.h"
 #include "../../Include/Common/bfme_table_slot.h"
 
-extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GBfmeHolderCU@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_G?$DefaultParticleModule@$04@FXParticleSystem@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?get@Rva005E3350Bool@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("??_EEmissionVolumeInfo@FXParticleSystem@@UAEPAXI@Z")() throw(...);
@@ -202,7 +202,7 @@ class V3NodeHead
 public:
 	BFME_TABLE_BASE
 	~V3NodeHead() {}
-	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GBfmeHolderCU@@MAEPAXI@Z" )
 	virtual void head1() = 0;
 	GenNode_006fa270 m_node;		// +4
 	Int m_unreconstructed_10;		// +0x10

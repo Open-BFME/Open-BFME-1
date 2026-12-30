@@ -13,6 +13,9 @@
 #include <new>
 #include "../../../../Include/Common/bfme_table_slot.h"
 
+extern "C" void __identifier("?handle@Rva005EC920@@WBM@AEXXZ")() throw(...);
+extern "C" void __identifier("?Rva005E75E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva005E75F0Named@@QBEPBDXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005E7600@@WBM@AEXXZ")() throw(...);
 
 
@@ -48,10 +51,12 @@ class DefaultUpdateModuleInfo
 public:
 	BFME_TABLE_BASE
 	DefaultUpdateModuleInfo();
-	virtual ~DefaultUpdateModuleInfo();
-	virtual const char *GetSnapshotName();
-	virtual void LoadPostProcess();
-	BFME_TABLE_SLOT( DoXfer, DefaultUpdateModuleInfo, "?handle@Rva005E7600@@WBM@AEXXZ" )
+	~DefaultUpdateModuleInfo();
+	// Retail 0x01113174: 0x005EC920, 0x005E75E0, 0x005E75F0, 0x005E7600.
+	BFME_TABLE_SLOT( infoSlot00, DefaultUpdateModuleInfo, "?handle@Rva005EC920@@WBM@AEXXZ" )
+	BFME_TABLE_SLOT( infoSlot01, DefaultUpdateModuleInfo, "?Rva005E75E0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( infoSlot02, DefaultUpdateModuleInfo, "?name@Rva005E75F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( infoSlot03, DefaultUpdateModuleInfo, "?handle@Rva005E7600@@WBM@AEXXZ" )
 
 	RandomVariableImage var0;
 	RandomVariableImage var1;
