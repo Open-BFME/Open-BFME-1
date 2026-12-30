@@ -7028,7 +7028,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1CPPPragmaDef@D3DXShader@@QAE@XZ,,0x00A3CD99,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??1CPSLegacyProgram@D3DXShader@@UAE@XZ,,0x00A90C35,197,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ??1CPreProcessor@D3DXShader@@QAE@XZ,,0x00A3EAEC,180,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-??1CProgram@D3DXShader@@UAE@XZ,,0x00A6C2CC,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ??1CRegisterEntryNode@D3DXShader@@QAE@XZ,,0x00A44116,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??1CResource@D3DXCore@@QAE@XZ,,0x00A3C88D,14,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cresource.obj
 ??1CShaderProgram@D3DXShader@@UAE@XZ,,0x00AB8350,86,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
@@ -16498,7 +16497,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IMECandidateWindowInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C4A30,6,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateWindowInput.cpp,matched,FunctionLexicon table 0x012A96E4 row 0x012A9948 pairs the string IMECandidateWindowInput with ILT thunk 0x0040A4B1 into this body
 ?IMECandidateWindowSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C4A40,81,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidate.cpp,matched,
 ?IS_IMPASSABLE@@YA_NW4CellType@PathfindCell@@@Z,,0x003D5D80,20,game/GameEngine/Source/GameLogic/AI/AIPathfind.cpp,matched,ZH AIPathfind.cpp static inline IS_IMPASSABLE twin; EA source file pathfinder.cpp (retail-run brief); tests cell types 5/4/6 with the type in EAX (private static convention); BFME checks bridge-impassable first;model=claude-opus-5-5;host=app
-?IdentityRemap@CProgram@D3DXShader@@IAEJXZ,,0x00A6F708,25,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?IdleWorkerSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x0043BAE0,179,game/GameEngine/Source/GameClient/InGameUI.cpp,matched,
 ?IfStmt@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@00@Z,,0x00A81C4D,303,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?InGamePopupMessageInit@@YAXPAVWindowLayout@@PAX@Z,,0x004C50F0,730,game/GameEngine/Source/GameClient/GUI/GUICallbacks/InGamePopupMessage.cpp,matched,Open-BFME5 named by the FunctionLexicon table; four BFME drifts - DisplayStringManager and DisplayString slots the shims already carry InGameUI m_popupMessageData at +0x12A8 and DisplayString::getSize at slot 0x3C
@@ -16564,7 +16562,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?InitCaps@CFXLProgram@D3DXShader@@MAEJXZ,,0x00A98CAA,77,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfxlprogram.obj
 ?InitCaps@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A87201,176,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?InitCaps@CPSProgram@D3DXShader@@MAEJXZ,,0x00A92B80,184,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
-?InitCaps@CProgram@D3DXShader@@MAEJXZ,,0x00A6C351,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?InitCaps@CVSProgram@D3DXShader@@MAEJXZ,,0x00A95F99,313,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?InitCorners@@YGJAAPAUSCorner@@K@Z,,0x00A9A55A,178,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?InitDbghelp@@YAXXZ,,0x0088C550,329,game/Libraries/Source/debug/debug_stack.cpp,matched,resweep exact post-GWM-fix (exact-ambiguous)
@@ -17097,7 +17094,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?MergeEffectBuffers@@YGJPAUID3DXBuffer@@K0KPAPAU1@@Z,,0x00A99D52,211,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?MergeMaterialBuffers@@YGJPAUID3DXBuffer@@K0KPAPAU1@@Z,,0x00A99A53,211,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?MergePredicates@CProgram@D3DXShader@@AAEJPAIPAHIH@Z,,0x00A6C660,256,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?MergePredicates@CProgram@D3DXShader@@AAEJPAVCArgument@2@0@Z,,0x00A72962,30,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?MessageBoxOk@@YAPAVGameWindow@@VUnicodeString@@0P6AXXZ@Z,,0x0004A340,5,game/GameEngine/Source/GameClient/GUI/GUICallbacks/MessageBoxOk.cpp,matched,5-byte incremental-link thunk converted from MASM dump to focused C++ source
 ?MessageBoxOkCancel@@YAPAVGameWindow@@VUnicodeString@@0P6AXXZ1@Z,,0x004C6880,313,game/GameEngine/Source/GameClient/GUI/GUICallbacks/MessageBoxOkCancel.cpp,matched,ILT 0x000159FB pinned from byte-true caller GSMessageBoxOkCancel 0x00627D80; MessageBoxYesNo sibling with mode 1 and the E pair-holder instantiation; clean C++ exact
 ?MessageBoxSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C5860,680,game/GameEngine/Source/GameClient/GUI/GUICallbacks/MessageBox.cpp,matched,Parent full680 ret4C5B07 end4C5B08CC cdecl4args; rawlexicon RVA EA94BC namestringC87778 MessageBoxSystem callbackILT18138 routes4C5860; real4buttonstrings and emptyliteral; callbackdata0/4/8/C and manager vslot30; campaign=luna36-20260909-1800; lane=10; model=gpt-5.6-luna-max
@@ -17282,7 +17278,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?OptimizeInternal@?$GXTri3Mesh@I$0A@$0?0@@AAEJKPBKPAK1PAPAUID3DXBuffer@@PAUIDirect3DVertexBuffer9@@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A1EA7C,1859,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?OptimizeRGB@D3DXTex@@YGXPAUD3DXCOLOR@@0PBU2@I@Z,,0x00A66BAD,1399,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\dxtn.obj
 ?Or@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DA0,82,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Origin@CProgram@D3DXShader@@IAEII@Z,,0x00A6C456,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?OutputError@@YAXPAVCStringStack@D3DXCore@@PADZZ,,0x00A5D636,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?Overlap_Test@CollisionMath@@SA?AW4OverlapType@1@ABVAABoxClass@@0@Z,,0x008DD740,274,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ?Overlap_Test@CollisionMath@@SA?AW4OverlapType@1@ABVAABoxClass@@ABVLineSegClass@@@Z,,0x008D9B30,909,game/Libraries/Source/WWVegas/WWMath/colmathaabox.cpp,matched,
@@ -17711,7 +17706,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Release_Render_State@DX8Wrapper@@SAXXZ,,0x00903520,192,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperReleaseRenderState.cpp,matched,Zero Hour dx8wrapper.h inline emitted out of line; BFME REF_PTR_RELEASE nulls inside the test; same body SortingRendererClass::Flush inlines;model=claude-opus-5-5
 ?Release_Resources@WideStringClass@@SAXXZ,,0x009E7120,1,game/Libraries/Source/WWVegas/WWLib/widestring.cpp,matched,icf-scan
 ?Remap@CD3DXSkinInfo@@UAGJKPAK@Z,,0x00A0B835,756,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Remap@CProgram@D3DXShader@@IAEII@Z,,0x00A6C43C,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?RemapConstants@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8CDF1,1244,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?RemapFace@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIPAI0@Z,,0x00A0A728,109,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173656,3 +173650,9 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?Init@CBufferA16@D3DXCore@@UAEJK@Z,,0x00A56F8C,49,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
 ?QueryInterface@CBuffer@D3DXCore@@UAGJABU_GUID@@PAPAX@Z,,0x00A5710A,71,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;identity-correction=targets/game/reverse/identity_evidence/00a5710a-cbuffer-queryinterface.md;model=claude-opus-5-6;host=mac-arm64
 ?Release@CBuffer@D3DXCore@@UAGKXZ,,0x00A56ECC,32,game/Libraries/Source/D3DX9/CBuffer.cpp,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj;reconstructed in C++;model=claude-opus-5-6;host=mac-arm64
+?IdentityRemap@CProgram@D3DXShader@@IAEJXZ,,0x00A6F708,25,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Remap@CProgram@D3DXShader@@IAEII@Z,,0x00A6C43C,26,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Origin@CProgram@D3DXShader@@IAEII@Z,,0x00A6C456,28,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1CProgram@D3DXShader@@UAE@XZ,,0x00A6C2CC,29,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?MergePredicates@CProgram@D3DXShader@@AAEJPAVCArgument@2@0@Z,,0x00A72962,30,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InitCaps@CProgram@D3DXShader@@MAEJXZ,,0x00A6C351,31,game/Libraries/Source/D3DX9/CProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
