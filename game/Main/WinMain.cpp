@@ -46,8 +46,8 @@ void bfmeBootBZ(void*,void*);
 // Command-line copy that WinMain splits. Retail leaves 0x268 zero bytes before
 // the next referenced object, 0x012ED4D8.
 char g_Va012ED270[0x268];
-extern bool g_Va012ED23C;
-extern void *g_Va012ED24C;
+bool g_Va012ED23C = false;
+void *g_Va012ED24C = 0;
 typedef bool WindowedFlag;
 inline UnicodeString::~UnicodeString() { reinterpret_cast<StringBase<unsigned short> *>(this)->~StringBase(); }
 // ?nextParam@@YAPADPAD0@Z
@@ -165,8 +165,12 @@ extern void *g_Rva00F36E5C;
 UnicodeString getBfmeDisplayName();
 
 void *ApplicationHInstance = 0;
-extern void *ApplicationHWnd;
+void *ApplicationHWnd = 0;
+class Win32Mouse;
+Win32Mouse *TheWin32Mouse = 0;
+DWORD TheMessageTime = 0;
 Bool g_Va012ED248Initializing = false;
+unsigned char g_bfmeLevelEUH = 0;
 Bool g_Va012A6514 = true;
 
 // ?applicationInstance@@YAAAPAXXZ absent-from-retail

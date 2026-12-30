@@ -22,7 +22,7 @@ class BfmeThingEUH;
 
 // 0x012ED249, the byte the body loads into cl (retail .data holds 0; defined
 // here under its pinned name, identity unproven).
-unsigned char g_bfmeLevelEUH;
+extern unsigned char g_bfmeLevelEUH;
 
 BfmeThingEUH *bfmeMakeEUH()
 {

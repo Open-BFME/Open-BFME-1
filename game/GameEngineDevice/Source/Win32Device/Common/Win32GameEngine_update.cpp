@@ -85,7 +85,7 @@ extern LANAPI *TheLAN;
 class GameLogic;
 extern GameLogic *TheGameLogic;
 extern void *ApplicationHWnd;
-DWORD TheMessageTime = 0;
+extern DWORD TheMessageTime;
 
 // Retail 0x006BAB50: ZH extend-base reset, a lone tail jump to GameEngine::reset.
 // This TU's Win32GameEngine view does not derive from its GameEngine view.

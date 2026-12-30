@@ -5,7 +5,7 @@
 
 #include "Common/Debug.h"
 
-HWND ApplicationHWnd = NULL;
+extern HWND ApplicationHWnd;
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 

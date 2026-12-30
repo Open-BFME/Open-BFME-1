@@ -225,8 +225,8 @@ extern Bool g_Va012ED248Initializing;
 extern Bool g_Va012A6514;
 extern unsigned char g_bfmeLevelEUH;
 #define isWinMainActive ( *(Bool *)&g_bfmeLevelEUH )
-Bool g_Va012ED23C = false;
-void *g_Va012ED24C = NULL;
+extern Bool g_Va012ED23C;
+extern void *g_Va012ED24C;
 
 extern void Reset_D3D_Device(bool active);
 extern void _bfme_debugRecordCallsite(int value);

@@ -63,28 +63,6 @@ UnsignedInt Version::getVersionNumber( void )
 
 // ?getUnicodeVersion@Version@@ is defined by its retail-proven row, game/GameEngine/Source/Common/VersionGetUnicodeVersion.cpp (0xAEE00, 331 B).
 
-// ?getFullUnicodeVersion@Version@@ present-unmatched
-UnicodeString Version::getFullUnicodeVersion( void )
-{
-	UnicodeString version;
-
-	if (!m_localBuildNum)
-		version.format(TheGameText->fetch("Version:Format3").str(), m_major, m_minor, m_buildNum);
-	else
-		version.format(TheGameText->fetch("Version:Format4").str(), m_major, m_minor, m_buildNum, m_localBuildNum,
-			m_buildUser.getCharAt(0), m_buildUser.getCharAt(1));
-
-#ifdef _DEBUG
-	version.concat(UnicodeString(L" Debug"));
-#endif
-
-#ifdef _INTERNAL
-	version.concat(UnicodeString(L" Internal"));
-#endif
-
-	return version;
-}
-
 // byte-exact reconstruction: game/GameEngine/Source/Common/VersionGetAsciiBuildTime.cpp
 
 // ?getAsciiBuildLocation@Version@@ present-unmatched
