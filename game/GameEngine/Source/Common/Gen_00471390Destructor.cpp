@@ -1,4 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?initialize@ElvenTextAssets00471900@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?draw@Rva00470C90@@QAEXPAVText00470C90@@PBUICoord2D@@I@Z")() throw(...);
+extern "C" void __identifier("?getField74@Rva00471460@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva00471470Owner@@QBEHXZ")() throw(...);
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
@@ -72,6 +77,7 @@ public:
 __declspec(novtable) class BfmeGuardWB {
 public:
   __forceinline virtual ~BfmeGuardWB() {}
+  BFME_TABLE_BASE
   virtual void method1() = 0;
   virtual void method2() = 0;
   virtual void method3() = 0;
@@ -84,6 +90,10 @@ public:
 class Gen_00471390 : public BfmeGuardWB {
 public:
   virtual ~Gen_00471390();
+  BFME_TABLE_SLOT( method1, BfmeGuardWB, "?initialize@ElvenTextAssets00471900@@QAEXXZ" )
+  BFME_TABLE_SLOT( method2, BfmeGuardWB, "?draw@Rva00470C90@@QAEXPAVText00470C90@@PBUICoord2D@@I@Z" )
+  BFME_TABLE_SLOT( method3, BfmeGuardWB, "?getField74@Rva00471460@@QBEHXZ" )
+  BFME_TABLE_SLOT( method4, BfmeGuardWB, "?get@Rva00471470Owner@@QBEHXZ" )
 
 private:
   BfmePointerVectorWB m_first;

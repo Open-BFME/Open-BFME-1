@@ -10,7 +10,28 @@
 // The base subobject is still eight bytes here -- a vptr plus the four-byte
 // AsciiString m_name -- so the derived members keep their retail offsets.
 #include "Lib/BaseType.h"
-#include "subsystem_interface.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?init@SnowManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?reset@SnowManager@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?updateIniSettings@SnowManager@@UAEXXZ")() throw(...);
+
+class SubsystemInterface
+{
+public:
+	SubsystemInterface();
+	virtual ~SubsystemInterface();
+	BFME_TABLE_BASE
+	virtual void init() = 0;
+	virtual bool loadIniFilesFromLegend();
+	virtual void postProcessLoad();
+	virtual void reset() = 0;
+	virtual void update() = 0;
+	virtual bool rva00067940(int);
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08(int);
+protected:
+	void *m_name;
+};
 
 class Rva0045A8F0 : public SubsystemInterface
 {
@@ -42,6 +63,9 @@ class Rva0045A8F0 : public SubsystemInterface
 
 public:
 	Rva0045A8F0();
+	BFME_TABLE_SLOT( init, SubsystemInterface, "?init@SnowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( reset, SubsystemInterface, "?reset@SnowManager@@UAEXXZ" )
+	BFME_TABLE_SLOT( updateIniSettings, SubsystemInterface, "?updateIniSettings@SnowManager@@UAEXXZ" )
 };
 
 Rva0045A8F0::Rva0045A8F0()

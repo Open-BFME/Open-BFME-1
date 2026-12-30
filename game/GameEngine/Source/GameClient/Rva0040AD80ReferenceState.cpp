@@ -1,4 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?sync@Rva004095F0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva00409540Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_004095A0@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 // The runtime label is "GlowMaterial"; the original C++ class spelling is unknown.
 // Preserve retail's second referent reload after registry erasure.
 
@@ -71,17 +75,21 @@ class Snapshot
 {
 public:
     virtual ~Snapshot() {}
+	BFME_TABLE_BASE
 
 protected:
-	virtual void crc(Xfer *xfer) = 0;
-	virtual void xfer(Xfer *xfer) = 0;
-	virtual void loadPostProcess(void) = 0;
+	virtual void crc() = 0;
+	virtual void xfer() = 0;
+	virtual void loadPostProcess() = 0;
 };
 
 class Rva0040AD80ReferenceState : public Snapshot
 {
 public:
 	virtual ~Rva0040AD80ReferenceState();
+	BFME_TABLE_SLOT( crc, Snapshot, "?sync@Rva004095F0@@QAEXXZ" )
+	BFME_TABLE_SLOT( xfer, Snapshot, "?name@Rva00409540Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( loadPostProcess, Snapshot, "?bfmeSeed@Gen_004095A0@@QAEXPAVBfmeSeedTarget@@@Z" )
 	__declspec(noinline) void releaseReferences(void);
 
 private:

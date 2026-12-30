@@ -7,6 +7,8 @@
 // flag does not move their bytes.
 
 #include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva003BBB50Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva003BC440Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?bfmeGoFGF@BfmeThingFGF@@QAEXPAUBfmeSinkFGF@@@Z")() throw(...);
 extern "C" void __identifier("?m@Gen_003bc430@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_003bc450@@QAEIXZ")() throw(...);
@@ -36,16 +38,13 @@ static inline void *nodePoolAllocate(unsigned int bytes) { return __node_alloc<t
 class BfmeBaseVNI
 {
 public:
+	BFME_TABLE_BASE
 	BfmeBaseVNI(unsigned w, char f);
 	virtual ~BfmeBaseVNI();
-	// Retail's vtable for this class (0x010ED8D4) carries the purecall body
-	// 0x0088C500 in this slot, so the slot is pure here too; BfmeRectVNI's
-	// own table (0x010EDA08) overrides it through 0x0042C656.
-	virtual int handle() = 0;
+	BFME_TABLE_SLOT( handle, BfmeBaseVNI, "?Rva003BBB50Noop@@YAXXZ" )
 
 	unsigned m_bfme04;
 	char m_bfme08;
-	BFME_TABLE_BASE
 	virtual void tableSlot02() = 0;
 	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVNI, "?bfmeGoFGF@BfmeThingFGF@@QAEXPAUBfmeSinkFGF@@@Z" )
 	virtual void tableSlot04() = 0;
@@ -102,6 +101,7 @@ public:
 	BfmeVNITree m_tree;
 	int m_at14;
 	int m_at18;
+	BFME_TABLE_SLOT( handle, BfmeBaseVNI, "?Rva003BC440Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeBaseVNI, "?m@Gen_003bc450@@QAEIXZ" )
 	BFME_TABLE_SLOT( tableSlot03, BfmeBaseVNI, "?xfer@Rva003BBA40@@QAEXPAVGenXferInterface@@@Z" )
 	BFME_TABLE_SLOT( tableSlot04, BfmeBaseVNI, "?refresh@Rva003BBA00@@QAE_NXZ" )

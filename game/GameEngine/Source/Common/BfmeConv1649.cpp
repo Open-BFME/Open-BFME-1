@@ -5,6 +5,16 @@
 // game/Libraries/Source/string/StringBase.cpp), so each member is the real
 // narrow string and its inline destructor reaches that body directly.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_003a88e0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003a89c0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003a8a20@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003a8b10@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003a8b80@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GGen_dtor_003ab430@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?noop@Rva003AA7D0Owner@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003AA7E0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeSeed@Gen_003A6540@@QAEXPAVBfmeSeedTarget@@@Z")() throw(...);
 
 typedef AsciiString BfmeStrVUO;
 
@@ -25,15 +35,16 @@ class BfmeOwnVUO
 {
 public:
 	~BfmeOwnVUO();
-	virtual void bfmeSlot0() = 0;
-	virtual void bfmeSlot1() = 0;
-	virtual void bfmeSlot2() = 0;
-	virtual void bfmeSlot3() = 0;
-	virtual void bfmeSlot4() = 0;
-	virtual void bfmeSlot5() = 0;
-	virtual void bfmeSlot6() = 0;
-	virtual void bfmeSlot7() = 0;
-	virtual void bfmeSlot8() = 0;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, BfmeOwnVUO, "??_GGen_dtor_003a88e0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot1, BfmeOwnVUO, "??_GGen_dtor_003a89c0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot2, BfmeOwnVUO, "??_GGen_dtor_003a8a20@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot3, BfmeOwnVUO, "??_GGen_dtor_003a8b10@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot4, BfmeOwnVUO, "??_GGen_dtor_003a8b80@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot5, BfmeOwnVUO, "??_GGen_dtor_003ab430@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( bfmeSlot6, BfmeOwnVUO, "?noop@Rva003AA7D0Owner@@QAEXXZ" )
+	BFME_TABLE_SLOT( bfmeSlot7, BfmeOwnVUO, "?name@Rva003AA7E0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( bfmeSlot8, BfmeOwnVUO, "?bfmeSeed@Gen_003A6540@@QAEXPAVBfmeSeedTarget@@@Z" )
 	BfmeStrVUO m_bfme04;
 	BfmeStrVUO m_bfme08;
 	BfmeStrVUO m_bfme0c;
