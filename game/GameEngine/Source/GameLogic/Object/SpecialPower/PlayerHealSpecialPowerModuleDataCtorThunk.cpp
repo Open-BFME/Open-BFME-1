@@ -10,7 +10,9 @@
 extern "C" void __identifier( "??_GGen_dtor_00263c60@@UAEPAXI@Z" )() throw( ... );
 
 // 0x00268120 (via ILT 0x00015C44) is ??0RiderChangeContainModuleData@@QAE@XZ
-// (RiderChangeContainModuleData_ctor_Thunk.cpp).
+// (RiderChangeContainModuleData_ctor_Thunk.cpp). RiderChangeContainModuleData
+// is only the ledger name of the shared (folded) constructor body and does not
+// prove the original base class.
 class RiderChangeContainModuleData
 {
 public:

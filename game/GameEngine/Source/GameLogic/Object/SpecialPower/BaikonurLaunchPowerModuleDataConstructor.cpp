@@ -16,7 +16,9 @@
 extern "C" void __identifier( "??_GGen_dtor_00212c40@@UAEPAXI@Z" )() throw( ... );
 
 // 0x002149D0 (via ILT 0x0003C556) is ??0RespawnBodyModuleData@@QAE@XZ
-// (RespawnBodyModuleDataCtorThunk.cpp).
+// (RespawnBodyModuleDataCtorThunk.cpp). RespawnBodyModuleData is only the
+// ledger name of the shared (folded) constructor body and does not prove the
+// original base class.
 class RespawnBodyModuleData
 {
 public:
