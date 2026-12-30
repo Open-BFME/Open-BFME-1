@@ -52,14 +52,17 @@ struct CommandHistory00669630
 	CommandHistory00669630() { memset(words, 0, sizeof(words)); words[0] = 0; }
 };
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?reset@ConnectionManager@@QAEXXZ" )() throw( ... );	// Retail 0x00665350, slot 1.
 class ConnectionManager
 {
 public:
 	ConnectionManager();
 	~ConnectionManager();
 	virtual void init();
-	virtual void reset();
-	virtual void update(bool isInGame, bool phase);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( reset, ConnectionManager, "?reset@ConnectionManager@@QAEXXZ" )
+	virtual void update(bool isInGame, int phase);
 
 	Connection *m_connections[8];
 	CommandHistory00669630 unknown24[9];

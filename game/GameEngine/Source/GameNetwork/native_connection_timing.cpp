@@ -577,6 +577,24 @@ private:
 public:
 	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?method@Rva00675A80@@QAE?AVAsciiString@@XZ" )
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAE?AV?$StringBase@D@@XZ")() throw(...);
+typedef AsciiString (BFMENetRequestGameSpyStatsAuthKeyCommandMsg::*BFMENetRequestGameSpyStatsAuthKeyCommandMsg_getText1CFn)();
+static __forceinline BFMENetRequestGameSpyStatsAuthKeyCommandMsg_getText1CFn BFMENetRequestGameSpyStatsAuthKeyCommandMsg_getText1C()
+{
+	union { void (*symbol)(); BFMENetRequestGameSpyStatsAuthKeyCommandMsg_getText1CFn member; } body;
+	body.symbol = &__identifier("?getText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAE?AV?$StringBase@D@@XZ");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z")() throw(...);
+typedef void (BFMENetRequestGameSpyStatsAuthKeyCommandMsg::*BFMENetRequestGameSpyStatsAuthKeyCommandMsg_setText1CFn)(AsciiString);
+static __forceinline BFMENetRequestGameSpyStatsAuthKeyCommandMsg_setText1CFn BFMENetRequestGameSpyStatsAuthKeyCommandMsg_setText1C()
+{
+	union { void (*symbol)(); BFMENetRequestGameSpyStatsAuthKeyCommandMsg_setText1CFn member; } body;
+	body.symbol = &__identifier("?setText1C@BFMENetRequestGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z");
+	return body.member;
+}
 class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
 {
 public:
@@ -589,6 +607,24 @@ private:
 public:
 	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText1C@BFMENetGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z")() throw(...);
+typedef void (BFMENetGameSpyStatsAuthKeyCommandMsg::*BFMENetGameSpyStatsAuthKeyCommandMsg_setText1CFn)(AsciiString);
+static __forceinline BFMENetGameSpyStatsAuthKeyCommandMsg_setText1CFn BFMENetGameSpyStatsAuthKeyCommandMsg_setText1C()
+{
+	union { void (*symbol)(); BFMENetGameSpyStatsAuthKeyCommandMsg_setText1CFn member; } body;
+	body.symbol = &__identifier("?setText1C@BFMENetGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z");
+	return body.member;
+}
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?setText20@BFMENetGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z")() throw(...);
+typedef void (BFMENetGameSpyStatsAuthKeyCommandMsg::*BFMENetGameSpyStatsAuthKeyCommandMsg_setText20Fn)(AsciiString);
+static __forceinline BFMENetGameSpyStatsAuthKeyCommandMsg_setText20Fn BFMENetGameSpyStatsAuthKeyCommandMsg_setText20()
+{
+	union { void (*symbol)(); BFMENetGameSpyStatsAuthKeyCommandMsg_setText20Fn member; } body;
+	body.symbol = &__identifier("?setText20@BFMENetGameSpyStatsAuthKeyCommandMsg@@QAEXV?$StringBase@D@@@Z");
+	return body.member;
+}
 // BFME adds two C-string accessors after the reference interface's eleven slots.
 // Their names describe use here; no claim of recovered retail source names.
 class GameSpyBuddyMessageQueueInterface
@@ -703,6 +739,15 @@ public:
 	unsigned char *getFileData();
 	unsigned int getFileLength();
 };
+// The defined body has another name; only its address is taken here.
+extern "C" void __identifier("?getRealFilename@NetFileCommandMsg@@QAE?AV?$StringBase@D@@XZ")() throw(...);
+typedef AsciiString (NetFileCommandMsg::*NetFileCommandMsg_getRealFilenameFn)();
+static __forceinline NetFileCommandMsg_getRealFilenameFn NetFileCommandMsg_getRealFilename()
+{
+	union { void (*symbol)(); NetFileCommandMsg_getRealFilenameFn member; } body;
+	body.symbol = &__identifier("?getRealFilename@NetFileCommandMsg@@QAE?AV?$StringBase@D@@XZ");
+	return body.member;
+}
 class File
 {
 public:
@@ -1639,7 +1684,7 @@ void ConnectionManager::update(Bool isInGame, int frameAdvanced)
 				msg->setExecutionFrame((unsigned int)-1);
 				if ((unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType()))
 					msg->setID(GenerateNextCommandID());
-				msg->setText1C(AsciiString(challenge));
+				(msg->*BFMENetRequestGameSpyStatsAuthKeyCommandMsg_setText1C())(AsciiString(challenge));
 				sendLocalCommandDirect(msg, (unsigned char)~(unsigned char)(1 << m_localSlot));
 				msg->detach();
 
@@ -2077,10 +2122,10 @@ void ConnectionManager::processChat(NetChatCommandMsg *msg)
 // Retail still emits completion if opening the destination fails.
 void ConnectionManager::processFile(NetFileCommandMsg *msg)
 {
-	TheFileSystem->doesFileExist(msg->getRealFilename().str());
+	TheFileSystem->doesFileExist((msg->*NetFileCommandMsg_getRealFilename())().str());
 	unsigned char *buffer = msg->getFileData();
 	int length = msg->getFileLength();
-	File *file = TheFileSystem->openFile(msg->getRealFilename().str(),
+	File *file = TheFileSystem->openFile((msg->*NetFileCommandMsg_getRealFilename())().str(),
 		File::CREATE | File::BINARY | File::WRITE);
 	if (file)
 	{
@@ -2338,7 +2383,7 @@ void BFMEConnectionManager::sendGameSpyStatsAuthKey(void *command)
 {
 	BFMENetRequestGameSpyStatsAuthKeyCommandMsg *request =
 		static_cast<BFMENetRequestGameSpyStatsAuthKeyCommandMsg *>(command);
-	char *challenge = goastrdup(request->getText1C().str());
+	char *challenge = goastrdup((request->*BFMENetRequestGameSpyStatsAuthKeyCommandMsg_getText1C())().str());
 	char *secret = goastrdup(TheGameSpyBuddyMessageQueue->getAuthSecretText());
 	char response[256];
 	GenerateAuthA(challenge, secret, response);
@@ -2349,8 +2394,8 @@ void BFMEConnectionManager::sendGameSpyStatsAuthKey(void *command)
 	msg->setExecutionFrame(-1);
 	if ((unsigned char)DoesCommandRequireACommandID(msg->getNetCommandType()))
 		msg->setID(GenerateNextCommandID());
-	msg->setText1C(AsciiString(response));
-	msg->setText20(AsciiString(TheGameSpyBuddyMessageQueue->getReplyIdentityText()));
+	(msg->*BFMENetGameSpyStatsAuthKeyCommandMsg_setText1C())(AsciiString(response));
+	(msg->*BFMENetGameSpyStatsAuthKeyCommandMsg_setText20())(AsciiString(TheGameSpyBuddyMessageQueue->getReplyIdentityText()));
 	if (request->getPlayerID() < 8)
 		reinterpret_cast<ConnectionManager *>(this)->sendLocalCommandDirect(msg,
 			(unsigned char)(1 << request->getPlayerID()));

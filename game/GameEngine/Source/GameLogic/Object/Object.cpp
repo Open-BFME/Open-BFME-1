@@ -151,6 +151,7 @@ template Int BitFlags<116>::getSingleBitFromName(const char *);
 #include "GameLogic/Module/DestroyModule.h"
 #include "GameLogic/Module/DieModule.h"
 #include "GameLogic/Module/DozerAIUpdate.h"
+#include "../../../Include/Common/bfme_object_helpers.h"	// Ahead of the four reference headers
 #include "GameLogic/Module/ObjectDefectionHelper.h"
 #include "GameLogic/Module/ObjectRepulsorHelper.h"
 #include "GameLogic/Module/ObjectSMCHelper.h"
@@ -823,6 +824,23 @@ enum
 {
 	BOOBY_TRAP_SCAN_RANGE = 25
 };
+
+// BFME does not pool iterators; it deletes them through their virtual
+// destructor, where the reference holder calls MemoryPool::freeBlock.
+class __declspec( novtable ) UnpooledIterator
+{
+public:
+	virtual ~UnpooledIterator();
+};
+class IteratorHolder
+{
+public:
+	IteratorHolder( ObjectIterator *iter ) : m_iter( (UnpooledIterator *)(void *)iter ) { }
+	~IteratorHolder() { delete m_iter; }
+private:
+	UnpooledIterator *m_iter;
+};
+
 // ?checkAndDetonateBoobyTrap@Object@@ present-unmatched
 Bool Object::checkAndDetonateBoobyTrap(const Object *victim)
 {
@@ -838,7 +856,7 @@ Bool Object::checkAndDetonateBoobyTrap(const Object *victim)
 
 	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( getPosition(), BOOBY_TRAP_SCAN_RANGE + getGeometryInfo().getBoundingCircleRadius(), 
 		FROM_CENTER_2D, filters, ITER_SORTED_NEAR_TO_FAR );
-	MemoryPoolObjectHolder hold(iter);// This is the magic thing that frees the dynamically made iter in its destructor
+	IteratorHolder hold(iter);// This is the magic thing that frees the dynamically made iter in its destructor
 
 	Object *ourBoobyTrap = NULL;
 	for( Object *other = iter->first(); other; other = iter->next() )
@@ -5925,3 +5943,25 @@ template<> const char *BitFlags<116>::s_bitNameList[] =
 };
 
 // Retail bodies of the names above, matched under another name.
+
+// The four helper classes emit no vftable here, so name the inline members
+// whose bodies this file owns; nothing calls this.
+class ObjectWeaponStatusHelperView : public ObjectWeaponStatusHelper
+{
+public:
+	// getUpdatePhase is protected
+	static __forceinline void phase( ObjectWeaponStatusHelperView *view ) { view->ObjectWeaponStatusHelper::getUpdatePhase(); }
+};
+
+// ?forceObjectHelperMembers@@YAXPAVObjectDefectionHelper@@PAVObjectRepulsorHelper@@PAVObjectSMCHelper@@PAVObjectWeaponStatusHelper@@@Z absent-from-retail (only emits the members it names)
+void forceObjectHelperMembers( ObjectDefectionHelper *defection, ObjectRepulsorHelper *repulsor,
+	ObjectSMCHelper *condition, ObjectWeaponStatusHelper *weapon )
+{
+	defection->ObjectDefectionHelper::getModuleNameKey();
+	defection->ObjectDefectionHelper::getDisabledTypesToProcess();
+	repulsor->ObjectRepulsorHelper::getModuleNameKey();
+	condition->ObjectSMCHelper::getModuleNameKey();
+	weapon->ObjectWeaponStatusHelper::getModuleNameKey();
+	weapon->ObjectWeaponStatusHelper::update();
+	ObjectWeaponStatusHelperView::phase( (ObjectWeaponStatusHelperView *)weapon );
+}

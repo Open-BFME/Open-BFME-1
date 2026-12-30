@@ -30,13 +30,16 @@ void HideDisconnectWindow();
 typedef std::map<unsigned short,AsciiString> FileCommandMap;
 typedef std::map<unsigned short,unsigned char> FileMaskMap;
 typedef std::map<unsigned short,int> FileProgressMap;
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?reset@ConnectionManager@@QAEXXZ" )() throw( ... );	// Retail 0x00665350, slot 1.
 class ConnectionManager {
 public:
  ConnectionManager();
  ~ConnectionManager();
  virtual void init();
- virtual void reset();
- virtual void update(bool isInGame);
+ BFME_TABLE_BASE
+ BFME_TABLE_SLOT( reset, ConnectionManager, "?reset@ConnectionManager@@QAEXXZ" )
+ virtual void update(bool isInGame, int phase);
  Connection *m_connections[8];
  char m_commandHistoryStorage[0x12000];
  Transport *m_transport;

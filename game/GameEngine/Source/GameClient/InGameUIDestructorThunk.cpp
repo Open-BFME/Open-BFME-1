@@ -246,6 +246,8 @@ class Gen_0043FBB0 { public: void bfmeClear(); };
 // Every field is public on purpose: a destructor is the one body where the
 // access specifiers buy nothing, and uniform access is what keeps MSVC from
 // being free to reorder the layout.
+extern "C" void __identifier("?name@Rva0044B3D0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?Rva0044B3C0@@YAXXZ")() throw(...);
 class InGameUI : public SubsystemInterface, public Snapshot
 {
 public:
@@ -253,8 +255,21 @@ public:
 	virtual void init();
 	virtual void reset();
 	virtual void update();
-	virtual const char *GetSnapshotName();
-	virtual void LoadPostProcess();
+	// Retail's Snapshot table at 0x010F5B24 holds these two matched bodies.
+	virtual const char *GetSnapshotName()
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); const char *(Body::*member)(); } call;
+		call.symbol = &__identifier("?name@Rva0044B3D0Named@@QBEPBDXZ");
+		return (reinterpret_cast<Body *>((void *)this)->*call.member)();
+	}
+	virtual void LoadPostProcess()
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); void (Body::*member)(); } call;
+		call.symbol = &__identifier("?Rva0044B3C0@@YAXXZ");
+		(reinterpret_cast<Body *>((void *)this)->*call.member)();
+	}
 protected:
 	virtual void DoXfer(Xfer &);
 public:

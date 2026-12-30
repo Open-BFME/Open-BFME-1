@@ -393,3 +393,39 @@ BFME_CALL_THEN_FLAG_PAIR( Rva00607F10CallThenFlagPair, Gen00113E70 )
 #pragma comment(linker, "/alternatename:?handle@Gen002CD700@@QAEXPAVFlagPairTarget@@@Z=?xfer@DockUpdate@@MAEXPAVXfer@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen002D9BD0@@QAEXPAVFlagPairTarget@@@Z=?bfmeSeed@Gen_002D9BD0@@QAEXPAVBfmeSeedTarget@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00776AC0@@QAEXPAVFlagPairTarget@@@Z=?rva00776AC0@Rva00776AC0Owner@@QAEXPAVXfer@@@Z")
+
+// ---- DrawModule's snapshot methods ------------------------------------------
+//
+// Retail's DrawModule table at 0x01121BA8 holds an empty body in the
+// loadPostProcess slot and the 0x001139A0 member above in the xfer slot. The
+// draw modules that still follow the reference call these two names. crc stays
+// undefined: BFME has none, and the empty body would not pop its argument.
+
+class Xfer;
+class MatchedBodyView {};
+extern "C" void __identifier( "?m@Gen_001139d0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?invoke@Rva001139A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" )() throw( ... );
+
+class __declspec( novtable ) DrawModule
+{
+protected:
+	virtual void crc( Xfer *xfer );
+	virtual void xfer( Xfer *xfer );
+	virtual void loadPostProcess();
+};
+
+// ?xfer@DrawModule@@MAEXPAVXfer@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void DrawModule::xfer( Xfer *xfer )
+{
+	union { void ( MatchedBodyView::*member )( Xfer * ); void ( *symbol )(); } call;
+	call.symbol = &__identifier( "?invoke@Rva001139A0CallThenFlagPair@@QAEXPAVFlagPairTarget@@@Z" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )( xfer );
+}
+
+// ?loadPostProcess@DrawModule@@MAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+void DrawModule::loadPostProcess()
+{
+	union { void ( MatchedBodyView::*member )(); void ( *symbol )(); } call;
+	call.symbol = &__identifier( "?m@Gen_001139d0@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
