@@ -208,10 +208,12 @@ extern "C" UnsignedInt __identifier("?g_Va012ED510@@3HA");
 extern "C" UnsignedInt __identifier("?g_Va012ED514@@3HA");
 UnsignedInt g_Va012ED518;
 UnsignedInt g_Va012ED51C = 0;	// first frame time; execute() is the only writer
+extern bool g_Va012ED520;	// shared with W3DDisplay::gatherNetworkStats
 extern bool g_deepCRC;
 extern bool g_liteCRC;
 
-#define TheGlobalData ((GlobalDataLayout *)TheWritableGlobalData)
+// Retail reloads the settings pointer for fastMode after writing LimitFrameRate.
+#define TheGlobalData reinterpret_cast<const GlobalDataLayout *>(static_cast<GlobalData *const volatile &>(TheWritableGlobalData))
 #define TheDebugManager ((DebugManager *)reinterpret_cast<BfmeDebugManager *>(g_Rva00F36E5C))
 
 extern GlobalLanguage *TheGlobalLanguageData;
@@ -221,8 +223,7 @@ UnsignedInt g_Va012ED50C;
 #define TheWatchdog Watchdog0040F780
 #define LogicTimeScale g_Va012A72A4
 #define SleepTimeTotal g_Va012ED50C
-// This one stays literal: a named extern changes this body's generated code.
-#define LimitFrameRate (*(bool *)0x012ED520)
+#define LimitFrameRate g_Va012ED520
 
 #define LogicFrameAdjustment (*g_Va012A7244)
 #define SavedClientFrame BfmeSavedClientFrame
@@ -244,8 +245,8 @@ UnsignedInt g_Va012ED50C;
 
 // ?execute@GameEngine@@UAEXXZ
 // Retail 0x0006BBE0, 959 bytes. The parent row covers the 94 bytes up to the
-// INIException handler; the handlers and the 611 bytes that resume at
-// 0x0006BD3C after them bind through their object labels.
+// INIException handler; the handlers and the 614 bytes that resume at
+// 0x0006BD39 after them bind through their object labels.
 void GameEngine::execute(void)
 {
 	GameEngine *self = this;
@@ -289,7 +290,8 @@ void GameEngine::execute(void)
 
 		TacticalView *view = (TacticalView *)TheTacticalView;
 		LimitFrameRate = false;
-		if (view->getTimeMultiplier() <= 1 && !TheScriptEngine->isTimeFast())
+		const bool normalSpeed = view->getTimeMultiplier() <= 1 && !TheScriptEngine->isTimeFast();
+		if (normalSpeed)
 			LimitFrameRate = TheGlobalData->useFpsLimit;
 		if (TheGlobalData->fastMode)
 			LimitFrameRate = false;

@@ -1,5 +1,25 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Keep both settings pointer loads when naming the frame limiter (2026-12-30)
+
+In `game/GameEngine/Source/Common/GameEngine_execute.cpp` (0x0006BBE0),
+replacing the literal flag with its existing bool extern alone produced
+945 bytes with VC7.1 `/O2 /GR- /MD /EHsc`. EBX held zero in the prologue
+where retail saves the receiver. Changing the assignment from
+`useFpsLimit` alone reproduced this difference.
+
+Retail reads the settings pointer at +0x18c and again at +0x19b for
+`fastMode`, across the conditional flag store. Read the pointer through
+`static_cast<GlobalData *const volatile &>(TheWritableGlobalData)` in the
+local layout view. This kept both loads and restored all 959 bytes after
+relocation. A const reference alone still gave 945. The pointer declaration
+and both fields retain their original types.
+
+Keeping the short-circuit expression directly in the if statement moved
+the continuation label and left only 14 float checks. Binding the same
+expression to a local const bool before the branch kept the original
+continuation label and all 24 float checks with the unchanged ledger.
+
 ## Keep the current element across token reads with out-of-line constructors (2026-12-30)
 
 In `game/GameEngine/Source/Common/System/GeometryParseOther.cpp` at 0x00880780,
