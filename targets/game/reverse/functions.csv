@@ -13081,7 +13081,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Adjust_X_Translation@Matrix3D@@QAEXM@Z,,0x002A0A30,13,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp,matched,
 ?Advance_Next@HashTableIteratorClass@@AAEXXZ,,0x009E0030,42,game/Libraries/Source/WWVegas/WWLib/hash.cpp,matched,
 ?AllCommandsReady@Network@@AAE_NI@Z,,0x006822A0,41,game/GameEngine/Source/GameNetwork/Network_AllCommandsReady.cpp,matched,ilt-verified=T1-access(efp=8.81e-03)
-?Alloc@CAlloc@D3DXCore@@QAEPAEII@Z,,0x00A684B9,197,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\calloc.obj
 ?Alloc@CInstruction@D3DXShader@@SGPAII@Z,,0x00A6B25C,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?Alloc@FastAllocatorGeneral@@QAEPAXI@Z,,0x00AFEE40,316,game/Libraries/Source/WWVegas/WWLib/FastAllocator.cpp,matched,
 ?Alloc@FastFixedAllocator@@QAEPAXXZ,,0x00AFED40,120,game/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,matched,
@@ -173656,3 +173655,4 @@ _d3dx_zcfree@8,,0x00ACF67D,22,game/Libraries/Source/D3DX9/D3DXDefaultAllocator.c
 ?jpeg_fdct_ifast@D3DX@@YGXPAF@Z,,0x00AD3FB0,598,game/Libraries/Source/D3DX9/D3DXJpegFastDct.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;jfdctfst.obj 598B. Signed short intermediates and unrounded 8-bit descales. No relocations through RET 4.;model=GPT-6;host=stormheim56
 ??0CAlloc@D3DXCore@@QAE@II@Z,,0x00A68446,83,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 83B. 83-byte constructor through RET 8 using GetSystemInfo. Page-rounded commit and reserve sizes.;model=GPT-6;host=stormheim56
 ??1CAlloc@D3DXCore@@QAE@XZ,,0x00A68499,32,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 32B. Release the linked reservations with VirtualFree at +0x15.;model=GPT-6;host=stormheim56
+?Alloc@CAlloc@D3DXCore@@QAEPAEII@Z,,0x00A684B9,197,game/Libraries/Source/D3DX9/CAlloc.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calloc.obj 197B. 197-byte allocation method. VirtualAlloc at +4A +6E +B9. Checked real CNode caller at two link bases.;model=GPT-6;host=stormheim56

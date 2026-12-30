@@ -49,4 +49,40 @@ CAlloc::~CAlloc()
         VirtualFree(block, 0, MEM_RELEASE);
     }
 }
+
+unsigned char *CAlloc::Alloc(unsigned size, unsigned alignment)
+{
+    unsigned end = alignUp(m_used, alignment) + size;
+    if (end > m_reserved)
+    {
+        // Each new reservation starts with the link to the preceding block.
+        end = alignUp(sizeof(Block), alignment) + size;
+        m_reserved = m_reserveSize;
+        while (end > m_reserved)
+            m_reserved *= 2;
+
+        Block *block = static_cast<Block *>(VirtualAlloc(0, m_reserved, MEM_RESERVE, PAGE_READWRITE));
+        if (!block)
+            return 0;
+
+        unsigned committed = alignUp(end, m_commitSize);
+        if (!VirtualAlloc(block, committed, MEM_COMMIT, PAGE_READWRITE))
+            return 0;
+
+        block->previous = m_block;
+        m_block = block;
+        m_committed = committed;
+    }
+    else if (end > m_committed)
+    {
+        unsigned committed = alignUp(end, m_commitSize);
+        if (!VirtualAlloc(reinterpret_cast<unsigned char *>(m_block) + m_committed,
+                          committed - m_committed, MEM_COMMIT, PAGE_READWRITE))
+            return 0;
+        m_committed = committed;
+    }
+
+    m_used = end;
+    return reinterpret_cast<unsigned char *>(m_block) + end - size;
+}
 } // namespace D3DXCore
