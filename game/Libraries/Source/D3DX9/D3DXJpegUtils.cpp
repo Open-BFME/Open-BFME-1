@@ -20,4 +20,12 @@ void __stdcall jcopy_sample_rows(unsigned char** input, int sourceRow,
     }
 }
 
+typedef short CoefficientBlock[64];
+
+void __stdcall jcopy_block_row(CoefficientBlock* input, CoefficientBlock* output,
+                              unsigned int blockCount)
+{
+    memcpy(output, input, blockCount * sizeof(CoefficientBlock));
+}
+
 } // namespace D3DX
