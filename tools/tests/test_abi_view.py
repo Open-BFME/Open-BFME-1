@@ -234,6 +234,17 @@ def test_n4_asm_and_unreadable_canonicals_are_placeholders(ctx):
     assert abi_view.placeholder_canonical(c, row("?real@Foo@@QAEXHH@Z", 0x1200, 5, source="game/no/such/file.cpp"))
 
 
+def test_s5_naked_lift_canonical_is_no_proven_abi(ctx):
+    # The original example was rewritten in C++. Keep the two source forms
+    # under the same name so only the implementation changes the verdict.
+    canonical = row(CDECL, 0x1300, 1)
+    c = ctx([canonical])
+    c.read_source = lambda _: "void c(int, int) {}"
+    assert not abi_view.placeholder_canonical(c, canonical)
+    c.read_source = lambda _: "__declspec(naked) void c(int, int) { __asm { __emit 0xc3 } }"
+    assert abi_view.placeholder_canonical(c, canonical)
+
+
 def test_n5_slot_and_label_readers_skip_views():
     for path in ("tools/vtable_slots.py", "tools/dis_retail.py", "tools/family_scan.py"):
         assert "abi_view.is_view(" in (ROOT / path).read_text(encoding="utf-8")
@@ -343,15 +354,9 @@ def test_real_reviewer_cases_refused():
     assert "functions.csv row's name" in abi_view.view_verdict(
         c, "?getAdjustedVisionRangeForObject@Rva002BD020AI@@SAMPBVObject@@H@Z", 0x0002481B,
         "?getAdjustedVisionRangeForObject@AI@@SAMPBVObject@@H@Z")
-    # S1: real-sounding names over unrelated canonicals
+    # S1: test the unrelated name against the current owner, even after a rename.
+    canonical, = [r["name"] for r in c.at[0x0093EB50] if r["status"] == "matched"]
     assert "name-correction candidate" in abi_view.view_verdict(
-        c, "?Draw_Sentence@Render2DSentenceHHHH@@QAEXIIII@Z", 0x0093EB50, "?d_0093eb50@@YAXXZ")
-
-
-@needs_retail
-def test_s5_naked_lift_canonical_is_no_proven_abi():
-    c = abi_view.Context()
-    row = next(r for r in c.at[0x006C3170] if r["name"] == "?drawEvents@W3DRadar@@IAEXHHHH@Z")
-    assert abi_view.placeholder_canonical(c, row)
+        c, "?Draw_Sentence@Render2DSentenceHHHH@@QAEXIIII@Z", 0x0093EB50, canonical)
 
 
