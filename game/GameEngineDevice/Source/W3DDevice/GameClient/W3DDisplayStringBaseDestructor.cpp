@@ -73,3 +73,16 @@ W3DDisplayStringBase::~W3DDisplayStringBase()
 
 	m_bfme08 = 0;
 }
+
+// The device classes call this body as the DisplayString destructor.
+class __declspec( novtable ) DisplayString
+{
+public:
+	virtual ~DisplayString();
+};
+
+// ??1DisplayString@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+DisplayString::~DisplayString()
+{
+	( ( W3DDisplayStringBase * )( void * )this )->W3DDisplayStringBase::~W3DDisplayStringBase();
+}

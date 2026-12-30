@@ -573,3 +573,19 @@ void Dict::copyPairFrom(const Dict& that, NameKeyType key)
 }
 
 // Retail bodies of the names above, matched under another name.
+
+// WorldHeightMap.cpp resets the world dictionary through its own view.
+class BfmeMapObjectExtra
+{
+public:
+	void bfmeReset( void );
+};
+
+// ?bfmeReset@BfmeMapObjectExtra@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+void BfmeMapObjectExtra::bfmeReset( void )
+{
+	// A member pointer keeps this a jump instead of a second copy of the body.
+	union { void ( Dict::*body )(); void ( BfmeMapObjectExtra::*member )(); } call;
+	call.body = &Dict::clear;
+	( this->*call.member )();
+}

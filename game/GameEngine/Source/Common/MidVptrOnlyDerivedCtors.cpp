@@ -339,3 +339,22 @@ BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )
 BFME_VPTR_DERIVED_TABLE( Rva00972880, GenBase009EB7D0 )
 BFME_VPTR_DERIVED( Rva009CC350, GenBase009CA9E0 )
+
+// The complete EstablishConnectionsMenu destructor at 0x004B2CA0 is matched
+// under another name; its deleting destructor calls it by this one.
+class EstablishConnectionsMenuBodyView {};
+extern "C" void __identifier( "?m@Gen_004b2ca0@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) EstablishConnectionsMenu
+{
+protected:
+	virtual ~EstablishConnectionsMenu();
+};
+
+// ??1EstablishConnectionsMenu@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+EstablishConnectionsMenu::~EstablishConnectionsMenu()
+{
+	union { void ( *symbol )(); void ( EstablishConnectionsMenuBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_004b2ca0@@QAEXXZ" );
+	( ( ( EstablishConnectionsMenuBodyView * )( void * )this )->*call.member )();
+}

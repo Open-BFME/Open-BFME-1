@@ -80,3 +80,22 @@ protected:
 ObjectHelper::~ObjectHelper()
 {
 }
+
+// ObjectConstructor.cpp calls the body above under an address name.
+class ObjectHelperDestroyer : public ObjectHelper
+{
+public:
+	void destroy() { ObjectHelper::~ObjectHelper(); }
+};
+
+class __declspec( novtable ) Rva0002514EMultiBase
+{
+public:
+	virtual ~Rva0002514EMultiBase();
+};
+
+// ??1Rva0002514EMultiBase@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva0002514EMultiBase::~Rva0002514EMultiBase()
+{
+	( ( ObjectHelperDestroyer * )( void * )this )->destroy();
+}

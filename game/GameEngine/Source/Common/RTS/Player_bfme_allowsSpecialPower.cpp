@@ -47,3 +47,20 @@ unsigned char Player::_bfme_allowsSpecialPower( const SpecialPowerTemplate *tmpl
 
 	return 1;
 }
+
+// SpecialPower.cpp calls the body above through its own player view.
+class BfmeSpecialPowerPlayer
+{
+public:
+	unsigned char _bfme_allowsSpecialPower( const SpecialPowerTemplate *tmpl );
+};
+
+// ?_bfme_allowsSpecialPower@BfmeSpecialPowerPlayer@@QAEEPBVSpecialPowerTemplate@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+unsigned char BfmeSpecialPowerPlayer::_bfme_allowsSpecialPower( const SpecialPowerTemplate *tmpl )
+{
+	// A member pointer keeps this a jump instead of a second copy of the body.
+	union { unsigned char ( Player::*body )( const SpecialPowerTemplate * );
+		unsigned char ( BfmeSpecialPowerPlayer::*member )( const SpecialPowerTemplate * ); } call;
+	call.body = &Player::_bfme_allowsSpecialPower;
+	return ( this->*call.member )( tmpl );
+}

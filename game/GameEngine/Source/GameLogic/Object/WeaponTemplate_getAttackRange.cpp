@@ -51,3 +51,18 @@ Real WeaponTemplate::getAttackRange( const Object *source,
 	}
 	return *rangeStorage;
 }
+
+// Weapon.cpp calls the body above through its own template view.
+class BfmeRangedWeaponTemplate
+{
+public:
+	Real getAttackRange( const Object *source, const WeaponBonus &bonus,
+		const Coord3D *sourcePos ) const;
+};
+
+// ?getAttackRange@BfmeRangedWeaponTemplate@@QBEMPBVObject@@ABVWeaponBonus@@PBUCoord3D@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+Real BfmeRangedWeaponTemplate::getAttackRange( const Object *source,
+	const WeaponBonus &bonus, const Coord3D *sourcePos ) const
+{
+	return ( ( const WeaponTemplate * )( const void * )this )->getAttackRange( source, bonus, sourcePos );
+}

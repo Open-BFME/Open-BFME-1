@@ -9,6 +9,11 @@
 #define _BFME_RETAIL_PLAYER_INFO_LAYOUT
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <map>
+// The BFME classes below take these names; the Zero Hour ones step aside.
+#define RankPoints BfmeHeaderRankPoints
+#define TheRankPointValues BfmeHeaderTheRankPointValues
+#define GlobalData BfmeHeaderGlobalData
+#define TheWritableGlobalData BfmeHeaderTheWritableGlobalData
 #include "PreRTS.h"
 #include <set>
 
@@ -35,6 +40,10 @@
 #include "GameNetwork/RankPointValue.h"
 #include "GameLogic/GameLogic.h"
 #include "string_base.h"
+#undef RankPoints
+#undef TheRankPointValues
+#undef GlobalData
+#undef TheWritableGlobalData
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.
@@ -44,11 +53,12 @@ inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer()
 // inline implementation for the normal build, so this declaration-only view
 // keeps this TU on the already-proven retail accessor without emitting a new
 // helper or changing the shared header.
-class Rva006C9270GlobalData
+class GlobalData
 {
 public:
 	AsciiString getPath_UserData() const;
 };
+extern GlobalData *TheWritableGlobalData;
 
 // The GameSpyInfoInterface shim has the ZH slot order.  Retail's named
 // callers and this body's calls prove one extra slot before the four text
@@ -147,14 +157,15 @@ public:
 };
 
 // BFME's RankPoints object is 0x30 bytes; the Zero Hour definition is 0x3c.
-class BfmeSetUpRankPoints
+struct RankPoints
 {
 public:
-	BfmeSetUpRankPoints();
+	RankPoints();
 
 private:
 	unsigned char m_fields[0x30];
 };
+extern RankPoints *TheRankPointValues;
 
 void SetUpGameSpy(const char *motdBuffer, const char *configBuffer)
 {
@@ -164,11 +175,11 @@ void SetUpGameSpy(const char *motdBuffer, const char *configBuffer)
 		configBuffer = "";
 	TearDownGameSpy();
 
-	AsciiString dir = reinterpret_cast<const Rva006C9270GlobalData *>(TheWritableGlobalData)->getPath_UserData();
+	AsciiString dir = TheWritableGlobalData->getPath_UserData();
 	CreateDirectory(dir.str(), NULL);
-	dir.format(AsciiString("%sLoTRB4MEOnline"), reinterpret_cast<const Rva006C9270GlobalData *>(TheWritableGlobalData)->getPath_UserData().str());
+	dir.format(AsciiString("%sLoTRB4MEOnline"), TheWritableGlobalData->getPath_UserData().str());
 	CreateDirectory(dir.str(), NULL);
-	dir.format(AsciiString("%sLoTRB4MEOnline\\Ladders"), reinterpret_cast<const Rva006C9270GlobalData *>(TheWritableGlobalData)->getPath_UserData().str());
+	dir.format(AsciiString("%sLoTRB4MEOnline\\Ladders"), TheWritableGlobalData->getPath_UserData().str());
 	CreateDirectory(dir.str(), NULL);
 
 	TheGameSpyBuddyMessageQueue = GameSpyBuddyMessageQueueInterface::createNewMessageQueue();
@@ -195,5 +206,5 @@ void SetUpGameSpy(const char *motdBuffer, const char *configBuffer)
 	ThePinger = BfmeSetUpPingerFactory::createNewPingerInterface();
 	ThePinger->startThreads();
 
-	TheRankPointValues = (RankPoints *)NEW BfmeSetUpRankPoints;
+	TheRankPointValues = NEW RankPoints;
 }

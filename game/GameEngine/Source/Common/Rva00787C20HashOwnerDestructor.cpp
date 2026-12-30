@@ -60,3 +60,36 @@ Rva00787C20::~Rva00787C20()
 	_STL::for_each(m_first.begin(), m_first.end(), Rva00787C20CleanupA);
 	_STL::for_each(m_second.begin(), m_second.end(), Rva00787C20CleanupB);
 }
+
+// Rva00789220DualHashConstructor.cpp destroys its first container with this body.
+typedef _STL::hashtable<Rva00787C20PairA, int, _STL::hash<int>,
+	_STL::_Select1st<Rva00787C20PairA>, _STL::equal_to<int>,
+	_STL::allocator<Rva00787C20PairA> > Rva00787C20TableA;
+
+class Rva00789220VectorA
+{
+public:
+	~Rva00789220VectorA();
+};
+
+// ??1Rva00789220VectorA@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva00789220VectorA::~Rva00789220VectorA()
+{
+	( ( Rva00787C20TableA * )( void * )this )->~Rva00787C20TableA();
+}
+
+// The entry release functions at 0x007837C0 and 0x007849C0, typed by map entry.
+class Rva007837C0Owner;
+struct Rva007849C0Owner;
+void Rva007837C0( Rva007837C0Owner *owner );
+void Rva007849C0Clear( Rva007849C0Owner *owner );
+
+__declspec( noinline ) void __cdecl Rva00787C20CleanupA( Rva00787C20PairA &entry )
+{
+	Rva007837C0( ( Rva007837C0Owner * )( void * )&entry );
+}
+
+__declspec( noinline ) void __cdecl Rva00787C20CleanupB( Rva00787C20PairB &entry )
+{
+	Rva007849C0Clear( ( Rva007849C0Owner * )( void * )&entry );
+}

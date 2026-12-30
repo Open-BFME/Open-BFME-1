@@ -152,3 +152,16 @@ void Owner00739C90::cleanup()
 	m_subObject->cleanup();
 	m_dirty28 = true;
 }
+
+// W3DVideoBufferCtorBfme.cpp destroys its state array with the body at 0x00739F00.
+class Rva00739C70State
+{
+public:
+	~Rva00739C70State();
+};
+
+// ??1Rva00739C70State@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva00739C70State::~Rva00739C70State()
+{
+	( ( Rva00739C70 * )( void * )this )->~Rva00739C70();
+}

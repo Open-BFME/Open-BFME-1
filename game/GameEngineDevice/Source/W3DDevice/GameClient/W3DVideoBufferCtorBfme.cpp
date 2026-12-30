@@ -46,11 +46,18 @@ private:
     unsigned int m_flags;
 };
 
-class VideoBuffer
+// The matched base constructor at 0x0081C2F0.
+extern "C" void __identifier( "?set@Rva0081C2F0@@QAEAAV1@H@Z" )() throw( ... );
+class __declspec( novtable ) VideoBuffer
 {
 public:
     BFME_TABLE_BASE
-    VideoBuffer(int format);
+    __forceinline VideoBuffer(int format)
+	{
+		union { void ( *symbol )(); void ( VideoBuffer::*member )( int ); } call;
+		call.symbol = &__identifier( "?set@Rva0081C2F0@@QAEAAV1@H@Z" );
+		( this->*call.member )( format );
+	}
     virtual ~VideoBuffer();
     virtual void allocate() = 0;
     virtual void free() = 0;

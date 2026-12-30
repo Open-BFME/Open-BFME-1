@@ -70,3 +70,15 @@ Rva00423280Record::~Rva00423280Record()
 Rva00605080Record::~Rva00605080Record()
 {
 }
+
+// The animation sound behavior calls the 0x00605080 body under another name.
+struct Rva00605800Value
+{
+	~Rva00605800Value();
+};
+
+// ??1Rva00605800Value@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva00605800Value::~Rva00605800Value()
+{
+	( ( Rva00605080Record * )( void * )this )->~Rva00605080Record();
+}

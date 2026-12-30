@@ -100,3 +100,19 @@ void PrintOffsetsFromControlBarParent( void )
 	// destructor at slot 4 with the deleting flag set.
 	layout->deletingDestructor( 1 );
 }
+
+// ControlBar.cpp reserves its window list with the matched body at 0x004A4090.
+extern "C" void __identifier( "?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z" )() throw( ... );
+class Rva004A4090
+{
+public:
+	void call( unsigned count );
+};
+
+// ?call@Rva004A4090@@QAEXI@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void Rva004A4090::call( unsigned count )
+{
+	union { void ( *symbol )(); void ( Rva004A4090::*member )( unsigned ); } call;
+	call.symbol = &__identifier( "?reserve@?$vector@UGen_t_004a4090_p4pod@@V?$allocator@UGen_t_004a4090_p4pod@@@_STL@@@_STL@@QAEXI@Z" );
+	( this->*call.member )( count );
+}

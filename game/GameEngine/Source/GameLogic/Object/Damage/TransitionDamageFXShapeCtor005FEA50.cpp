@@ -4,13 +4,22 @@
 extern "C" void __identifier("?LoadPostProcess@WindModuleInfo@FXParticleSystem@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?handle@Rva005ECB60@@WBM@AEXXZ")() throw(...);
 
+// Matched base constructors at 0x005DD290 and 0x005FE6C0.
+extern "C" void __identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" )() throw( ... );
+extern "C" void __identifier( "??0WindModuleInfo@FXParticleSystem@@QAE@XZ" )() throw( ... );
+
 class Thing;
 class ModuleData;
 
-class TransitionDamageFXShapePrimary005FEA50
+class __declspec( novtable ) TransitionDamageFXShapePrimary005FEA50
 {
 public:
-	TransitionDamageFXShapePrimary005FEA50( Thing *, const ModuleData * );
+	__forceinline TransitionDamageFXShapePrimary005FEA50( Thing *thing, const ModuleData *data )
+	{
+		union { void ( *symbol )(); void ( TransitionDamageFXShapePrimary005FEA50::*member )( Thing *, const ModuleData * ); } call;
+		call.symbol = &__identifier( "??0BfmeHolderCU@@QAE@PAPAVBfmeListCU@@PAX@Z" );
+		( this->*call.member )( thing, data );
+	}
 	virtual void primarySlot();
 
 private:
@@ -29,11 +38,16 @@ public:
 	virtual void interfaceBSlot() = 0;
 };
 
-class TransitionDamageFXShapeMemberBase005FEA50
+class __declspec( novtable ) TransitionDamageFXShapeMemberBase005FEA50
 {
 public:
 	BFME_TABLE_BASE
-	TransitionDamageFXShapeMemberBase005FEA50();
+	__forceinline TransitionDamageFXShapeMemberBase005FEA50()
+	{
+		union { void ( *symbol )(); void ( TransitionDamageFXShapeMemberBase005FEA50::*member )(); } call;
+		call.symbol = &__identifier( "??0WindModuleInfo@FXParticleSystem@@QAE@XZ" );
+		( this->*call.member )();
+	}
 	BFME_TABLE_SLOT( memberBaseSlot, TransitionDamageFXShapeMemberBase005FEA50, "?handle@Rva005ECB60@@WBM@AEXXZ" )
 };
 

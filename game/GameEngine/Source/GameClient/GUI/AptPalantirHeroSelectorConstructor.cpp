@@ -8,12 +8,19 @@
 
 #include "ascii_string.h"
 
+// The matched constructor at 0x00888BC0.
+extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
 template <typename T> class BannerStringBase
 {
 	friend class BFMERetailAsciiString;
 
 private:
-	BannerStringBase( const T *text );
+	__forceinline BannerStringBase( const T *text )
+	{
+		union { void ( *symbol )(); void ( BannerStringBase::*member )( const T * ); } call;
+		call.symbol = &__identifier( "??0?$StringBase@D@@AAE@PBD@Z" );
+		( this->*call.member )( text );
+	}
 };
 
 #include "../../../Include/Common/bfme_table_slot.h"

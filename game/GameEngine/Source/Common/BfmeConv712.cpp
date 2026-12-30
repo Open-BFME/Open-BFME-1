@@ -44,3 +44,19 @@ void __fastcall bfmeGoDJA(BfmeThingDJA *p)
 	p->m_bfmeVft = bfmeVftDJA4;
 	p->m_bfmeBase.unlink();
 }
+
+// WindModuleConstructor.cpp calls the body above as its base destructor.
+namespace FXParticleSystem
+{
+class __declspec( novtable ) Rva005FEA50Base
+{
+public:
+	virtual ~Rva005FEA50Base();
+};
+
+// ??1Rva005FEA50Base@FXParticleSystem@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Rva005FEA50Base::~Rva005FEA50Base()
+{
+	bfmeGoDJA( ( BfmeThingDJA * )( void * )this );
+}
+}
