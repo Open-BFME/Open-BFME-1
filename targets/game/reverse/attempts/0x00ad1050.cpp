@@ -1,5 +1,5 @@
 // ?jpeg_idct_ifast@D3DX@@YGXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z
-// partial score=0.9549 date=2026-12-30
+// partial score=0.9697 date=2026-12-30
 // cl: /O2 /MD /Oa
 // D3DX9, DirectX 9.0 SDK Update (Summer 2003), obj\i386\jidctfst.obj.
 namespace D3DX {
@@ -108,8 +108,9 @@ void __stdcall jpeg_idct_ifast(jpeg_decompress_struct* cinfo,
         row[6] = sample; \
         row[7] = sample; \
     } else { \
-        tmp10 = (short)work[0] + (short)work[4]; \
-        tmp11 = (short)work[0] - (short)work[4]; \
+        tmp4 = (short)work[4]; \
+        tmp10 = (short)work[0] + tmp4; \
+        tmp11 = (short)work[0] - tmp4; \
         tmp13 = (short)work[2] + (short)work[6]; \
         tmp12 = ((((short)work[2] - (short)work[6]) * 362) >> 8) - tmp13; \
         tmp0 = tmp10 + tmp13; \
@@ -162,10 +163,12 @@ void __stdcall jpeg_idct_ifast(jpeg_decompress_struct* cinfo,
         tmp2 = tmp11 - tmp12; \
         tmp5 = (short)work[5]; \
         tmp4 = (short)work[3]; \
-        z10 = tmp5 - tmp4; \
         z13 = tmp5 + tmp4; \
-        z12 = (short)work[1] - (short)work[7]; \
-        z11 = (short)work[1] + (short)work[7]; \
+        z12 = (short)work[1]; \
+        tmp7 = (short)work[7]; \
+        z10 = tmp5 - tmp4; \
+        z11 = z12 + tmp7; \
+        z12 = z12 - tmp7; \
         tmp7 = z11 + z13; \
         tmp11 = (((z11 - z13) * 362) >> 8); \
         z5 = (((z10 + z12) * 473) >> 8); \
