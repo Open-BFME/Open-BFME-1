@@ -4,37 +4,6 @@ extern "C" unsigned long __stdcall d3dx_crc32(unsigned long crc, const unsigned 
 
 namespace D3DX {
 
-struct JQUANT_TBL {
-    unsigned char pad0[0x80];
-    int sent_table;
-};
-
-struct JHUFF_TBL {
-    unsigned char pad0[0x114];
-    int sent_table;
-};
-
-struct jpeg_common_struct;
-
-struct jpeg_error_mgr {
-    unsigned char pad0[0x08];
-    void (__stdcall *output_message)(jpeg_common_struct* cinfo);
-    void (__stdcall *format_message)(jpeg_common_struct* cinfo, char* buffer);
-};
-
-struct jpeg_memory_mgr {
-    void* (__stdcall *alloc_small)(jpeg_common_struct* cinfo, int pool_id, unsigned int sizeofobject);
-    unsigned char pad0[0x24];
-    void (__stdcall *self_destruct)(jpeg_common_struct* cinfo);
-};
-
-struct jpeg_common_struct {
-    jpeg_error_mgr* err;
-    jpeg_memory_mgr* mem;
-    unsigned char pad0[0x0c];
-    int global_state;
-};
-
 struct png_info_struct {
     unsigned char pad0[0x08];
     unsigned long valid;
