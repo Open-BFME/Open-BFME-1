@@ -41,6 +41,7 @@ def _modules():
 def _stub_gate(monkeypatch, red=()):
     """Replace every check with a recorder; names in `red` fail like the real ones."""
     build, pin_consistency = _modules()
+    body_guard = importlib.import_module("body_guard")
     null_reloc = importlib.import_module("null_reloc")
     data_rows = importlib.import_module("data_rows")
     calls = []
@@ -63,6 +64,7 @@ def _stub_gate(monkeypatch, red=()):
     monkeypatch.setattr(build, "verify_dir32_consistency", check("dir32"))
     monkeypatch.setattr(build, "verify_source_claims", check("source-claims"))
     monkeypatch.setattr(build, "verify_noop_patch", check("noop"))
+    monkeypatch.setattr(body_guard, "verify", check("body-guard"))
     monkeypatch.setattr(pin_consistency, "verify", check("pins"))
     monkeypatch.setattr(null_reloc, "verify", check("null-relocs"))
     monkeypatch.setattr(data_rows, "verify", check("data-rows"))
@@ -81,7 +83,7 @@ def test_a_red_check_cannot_silence_the_checks_behind_it(monkeypatch, capsys):
     assert "pins" in calls, (
         "the pin guard did not run behind a red DIR32 — this is the defect that "
         "made a landed guard a no-op on master for two days")
-    for late in ("string-refs", "constant-refs", "source-claims", "data-rows", "noop"):
+    for late in ("string-refs", "constant-refs", "body-guard", "source-claims", "data-rows", "noop"):
         assert late in calls, f"{late} was skipped by an earlier failure"
 
     out = capsys.readouterr().out
@@ -90,16 +92,16 @@ def test_a_red_check_cannot_silence_the_checks_behind_it(monkeypatch, capsys):
 
 
 def test_every_red_check_is_named_not_just_the_first(monkeypatch, capsys):
-    calls, build = _stub_gate(monkeypatch, red={"dir32", "pins", "source-claims"})
+    calls, build = _stub_gate(monkeypatch, red={"dir32", "body-guard", "pins", "source-claims"})
 
     with pytest.raises(SystemExit):
         build.main()
 
-    out = capsys.readouterr().out
-    assert "3 red" in out
-    for name in ("dir32", "pin consistency", "source claims"):
-        assert name in out, f"{name} missing from the summary"
-    assert calls.count("noop") == 1, "checks after three failures still run"
+    summary = capsys.readouterr().out.splitlines()[-1]
+    assert "4 red" in summary
+    for name in ("dir32", "body guard", "pin consistency", "source claims"):
+        assert name in summary, f"{name} missing from the summary"
+    assert calls.count("noop") == 1, "checks after earlier failures still run"
 
 
 def test_a_clean_gate_says_so_once(monkeypatch, capsys):
@@ -128,15 +130,19 @@ def test_an_unrunnable_noop_patch_fails_loudly_instead_of_being_skipped(
     assert "no-op patch (unrunnable)" in out
 
 
-def test_a_scoped_run_is_untouched(monkeypatch, capsys):
+def test_a_scoped_run_is_untouched(monkeypatch):
     """Only the full gate collects verdicts. The scoped path stays a fast fail:
     both hooks call it per file and it must exit on the first mismatch."""
     calls, build = _stub_gate(monkeypatch, red={"functions"})
-    monkeypatch.setattr(build, "verify_functions", lambda *a, **k: (
-        calls.append("functions"), (_ for _ in ()).throw(SystemExit(1)))[0])
+    source = "game/whatever.cpp"
+    monkeypatch.setattr(build, "load_function_rows", lambda: [{"source": source, "name": "f"}])
+    monkeypatch.setattr(importlib.import_module("data_rows"), "load", lambda: [])
 
-    with pytest.raises(SystemExit):
-        build.main(only=["game/whatever.cpp"])
+    with pytest.raises(SystemExit) as excinfo:
+        build.main(only=[source])
 
+    assert excinfo.value.code == 1
+    assert calls.count("functions") == 1, "the scoped run must reach the failing check"
+    assert "body-guard" not in calls
     assert "string-refs" not in calls, "the scoped path must not keep going"
     assert "pins" not in calls, "the scoped path does not run the full-gate checks"

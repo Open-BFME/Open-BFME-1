@@ -130,7 +130,16 @@ def refused(files):
 
 # --- allowed -------------------------------------------------------------------------
 
-def test_gen_dtor_repoint_lands_and_reverifies_frozen_tu_and_callers(tmp_path, monkeypatch):
+def expected_build(root, *selectors):
+    root = root.resolve()
+    if sys.platform == "win32":
+        return [sys.executable, str(root / "tools" / "build.py"), *selectors]
+    return [str(root / "build.sh"), *selectors]
+
+
+@pytest.mark.parametrize("platform", ["linux", "win32"])
+def test_gen_dtor_repoint_lands_and_reverifies_frozen_tu_and_callers(tmp_path, monkeypatch, platform):
+    monkeypatch.setattr(sys, "platform", platform)
     callers = ["row:0x00012345:20:?caller@@YAXXZ"]
     files, recorder, seen = arrange(tmp_path, monkeypatch, rows=[DTOR_ROW, SIBLING_ROW],
                                     callers=callers)
@@ -139,8 +148,7 @@ def test_gen_dtor_repoint_lands_and_reverifies_frozen_tu_and_callers(tmp_path, m
     assert DTOR_OLD not in ledger
     assert f"{REAL},,{RVA},84,{SOURCE_REL},matched," in ledger
     assert ledger.count(RVA) == 1
-    (command,) = recorder.builds
-    assert command[1:] == [SOURCE_REL, *callers, DTOR_TU]
+    assert recorder.builds == [expected_build(tmp_path, SOURCE_REL, *callers, DTOR_TU)]
     assert seen.callers == [(DTOR_OLD, 0x00707E60)]
     assert seen.shadow == [(DTOR_TU, REAL)]
     assert seen.definers == [REAL]
@@ -162,7 +170,7 @@ def test_both_gen_dtor_families_are_admitted(tmp_path, monkeypatch, tu, old, new
     add_match.main()
     assert old not in files[0].read_text()
     # last row of its TU: nothing left there to re-verify or to shadow the new body
-    assert recorder.builds[0][1:] == [SOURCE_REL]
+    assert recorder.builds == [expected_build(tmp_path, SOURCE_REL)]
 
 
 def test_hand_written_gen_small_identity_correction_lands(tmp_path, monkeypatch):
@@ -345,8 +353,19 @@ def test_s1_symlinked_successor_refused(tmp_path, monkeypatch):
     real.write_text("void body() {}\n")
     link = tmp_path / "game/GameEngine/Link.cpp"
     link.parent.mkdir(parents=True, exist_ok=True)
-    link.symlink_to(real)
-    sys.argv[sys.argv.index(SOURCE_REL)] = "game/GameEngine/Link.cpp"
+    try:
+        link.symlink_to(real)
+    except OSError as error:
+        if getattr(error, "winerror", None) != 1314:
+            raise
+        # An unprivileged Windows checkout can still exercise real path
+        # redirection through a directory junction without Developer Mode.
+        import _winapi
+        alias = link.parent / "alias"
+        _winapi.CreateJunction(str(real.parent), str(alias))
+        link = alias / real.name
+    assert link.samefile(real)
+    sys.argv[sys.argv.index(SOURCE_REL)] = link.relative_to(tmp_path).as_posix()
     refused(files)
     assert recorder.builds == []
 
@@ -579,7 +598,7 @@ def test_last_row_repoint_deletes_the_emptied_tu(tmp_path, monkeypatch):
     assert not tu.exists()
     assert f"{REAL},,{RVA},84,{SOURCE_REL},matched," in files[0].read_text()
     # nothing is left in the TU to re-verify
-    assert recorder.builds[0][1:] == [SOURCE_REL]
+    assert recorder.builds == [expected_build(tmp_path, SOURCE_REL)]
 
 
 def test_hand_written_last_row_deletes_its_tu(tmp_path, monkeypatch):
