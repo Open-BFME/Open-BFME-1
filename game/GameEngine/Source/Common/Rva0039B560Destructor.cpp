@@ -13,7 +13,19 @@
 
 // Second base: cleanup funclet 0x00C1CA48 destroys this+8 through ILT
 // 0x00001C80, the PE-exported Snapshot destructor.
-#include "System/snapshot.h"
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeGoDSP@BfmeThingDSP@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?GetSnapshotName@GlobalWeatherSystem@@MAEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva0039B2B0@@QAEXPAVXfer@@@Z")() throw(...);
+
+class Snapshot {
+public:
+	virtual ~Snapshot() {}
+	BFME_TABLE_BASE
+	virtual void LoadPostProcess() = 0;
+	virtual void GetSnapshotName() = 0;
+	virtual void DoXfer() = 0;
+};
 
 class SubsystemInterface
 {
@@ -54,6 +66,9 @@ class Rva0039B560 : public SubsystemInterface, public Snapshot
 {
 public:
 	~Rva0039B560();
+	BFME_TABLE_SLOT( LoadPostProcess, Snapshot, "?bfmeGoDSP@BfmeThingDSP@@QAEXXZ" )
+	BFME_TABLE_SLOT( GetSnapshotName, Snapshot, "?GetSnapshotName@GlobalWeatherSystem@@MAEPBDXZ" )
+	BFME_TABLE_SLOT( DoXfer, Snapshot, "?xfer@Rva0039B2B0@@QAEXPAVXfer@@@Z" )
 
 private:
 	unsigned char m_pad0C[0x18 - 0xC];                          ///< +0x0C, untouched by this body

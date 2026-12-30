@@ -14,6 +14,7 @@ extern "C" void __identifier("?Rva0061E080@Rva0061E080Owner@@QAEXXZ")() throw(..
 extern "C" void __identifier("?Rva0061E230@Rva0061E230Owner@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?applyPayloadOverrides@BfmeAnimationHolder@@QAEXHHH@Z")() throw(...);
 extern "C" void __identifier("?bfmeAdvanceDY@BfmeThingDY@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")() throw(...);
 extern "C" void __identifier("?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z")() throw(...);
 extern "C" void __identifier("?m@Gen_0061d140@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?refresh@Gen0060BE20@@AAEXXZ")() throw(...);
@@ -70,15 +71,14 @@ class Rva01117624Owner
 {
 public:
 	~Rva01117624Owner();
-	// Vtable 0x01117624; pure so MSVC does not emit its own copy.
-	virtual void slot00() = 0;
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( slot00, Rva01117624Owner, "?createRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z" )
 	AsciiString m_name;
 	Rva0061E3E0RefObject *m_object08;
 	Rva0061E3E0RefObject *m_object0c;
 	Rva0061E3E0RefObject *m_object10;
 	Rva0077B3F0Handle m_particleSystem;
 	ParticleSystemID m_particleSystemID;
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot01, Rva01117624Owner, "?createNonEmptyRenderObject@BfmeRenderObjectHolder@@QAEPAVRenderObjClass@@VAsciiString@@@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Rva01117624Owner, "?setAnimationByName@BfmeAnimationHolder@@QAEPAVHAnimClass@@VAsciiString@@@Z" )
 	BFME_TABLE_SLOT( tableSlot03, Rva01117624Owner, "?refresh@Gen0060BE20@@AAEXXZ" )
