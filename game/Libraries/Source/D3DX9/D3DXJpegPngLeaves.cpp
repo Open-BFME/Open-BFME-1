@@ -102,10 +102,6 @@ void __stdcall png_set_read_status_fn(png_struct_def* png_ptr, void (__cdecl *re
     png_ptr->read_row_fn = read_row_fn;
 }
 
-long __stdcall jdiv_round_up(long a, long b) {
-    return (a + b - 1L) / b;
-}
-
 void __stdcall png_start_read_image(png_struct_def* png_ptr) {
     if (!(png_ptr->flags & 0x40)) {
         png_read_start_row(png_ptr);

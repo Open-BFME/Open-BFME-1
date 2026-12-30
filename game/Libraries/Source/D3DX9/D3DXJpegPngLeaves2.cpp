@@ -89,11 +89,6 @@ void __stdcall png_crc_read(png_struct_def* png_ptr, unsigned char* buf, unsigne
     png_calculate_crc(png_ptr, buf, length);
 }
 
-long __stdcall jround_up(long a, long b) {
-    a += b - 1L;
-    return a - (a % b);
-}
-
 void __stdcall png_set_error_fn(png_struct_def* png_ptr, void* error_ptr, png_error_ptr error_fn, png_error_ptr warning_fn) {
     png_ptr->error_ptr = error_ptr;
     png_ptr->error_fn = error_fn;

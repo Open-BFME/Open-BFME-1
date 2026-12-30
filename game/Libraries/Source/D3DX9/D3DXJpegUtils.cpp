@@ -5,6 +5,15 @@
 
 namespace D3DX {
 
+long __stdcall jdiv_round_up(long a, long b) {
+    return (a + b - 1L) / b;
+}
+
+long __stdcall jround_up(long a, long b) {
+    a += b - 1L;
+    return a - (a % b);
+}
+
 void __stdcall jcopy_sample_rows(unsigned char** input, int sourceRow,
                                 unsigned char** output, int destRow,
                                 int rowCount, unsigned int columns)
