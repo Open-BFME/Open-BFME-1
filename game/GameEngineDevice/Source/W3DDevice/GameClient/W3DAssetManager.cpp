@@ -75,6 +75,7 @@
 #include "Common/PerfTimer.h"
 #include "Common/GlobalData.h"
 #include "Common/GameCommon.h"
+#include "../../../../GameEngine/Include/Common/bfme_unpooled_delete.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -154,7 +155,7 @@ public:
 	virtual const char*					Get_Name(void) const			{ return Name.str(); }
 	virtual int									Get_Class_ID(void) const	{ return Proto->Class_ID(); }
 	virtual RenderObjClass *		Create(void);
-	virtual void								DeleteSelf()							{	deleteInstance(); }
+	virtual void								DeleteSelf()							{	deleteUnpooled( this ); }
 
 protected:
 	//virtual ~W3DPrototypeClass(void);

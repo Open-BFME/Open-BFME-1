@@ -31,6 +31,7 @@
 ////////// NetPacket.cpp ///////////////////////////
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -1475,7 +1476,7 @@ Bool NetPacket::addFrameResendRequestCommand(NetCommandRef *msg) {
 
 		++m_numCommands;
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
@@ -1776,7 +1777,7 @@ Bool NetPacket::addPacketRouterAckCommand(NetCommandRef *msg) {
 
 		++m_numCommands;
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
@@ -1860,7 +1861,7 @@ Bool NetPacket::addPacketRouterQueryCommand(NetCommandRef *msg) {
 
 		++m_numCommands;
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());	
@@ -2021,7 +2022,7 @@ Bool NetPacket::addRunAheadCommand(NetCommandRef *msg) {
 
 		++m_numCommands;
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
@@ -2151,7 +2152,7 @@ Bool NetPacket::addRunAheadMetricsCommand(NetCommandRef *msg) {
 		m_packetLen += sizeof(averageFps);
 
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
@@ -2292,7 +2293,7 @@ Bool NetPacket::addAckCommand(NetCommandRef *msg, UnsignedShort commandID, Unsig
 		m_packet[m_packetLen] = 'Z';
 		++m_packetLen;
 		++m_numCommands;
-		m_lastCommand->deleteInstance();
+		deleteUnpooled( m_lastCommand );
 		m_lastCommand = NULL;
 
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
@@ -2330,7 +2331,7 @@ Bool NetPacket::addAckCommand(NetCommandRef *msg, UnsignedShort commandID, Unsig
 		m_packetLen += sizeof(UnsignedByte);
 
 		if (m_lastCommand != NULL) {
-			m_lastCommand->deleteInstance();
+			deleteUnpooled( m_lastCommand );
 			m_lastCommand = NULL;
 		}
 		m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());

@@ -39,6 +39,7 @@
 #define _STLP_USE_STATIC_LIB
 #define BFME_PARTICLE_LIST_NODE_TAIL
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #include <list>
 class Object;
@@ -1134,7 +1135,7 @@ ParticleSystem::~ParticleSystem()
 
 	// destroy all particles "in the air"
 	while (m_systemParticlesHead)
-		m_systemParticlesHead->deleteInstance();
+		deleteUnpooled( m_systemParticlesHead );
 
 	m_attachedToDrawableID = INVALID_DRAWABLE_ID;
 	m_attachedToObjectID = INVALID_ID;
@@ -2267,7 +2268,7 @@ ParticleSystemManager::~ParticleSystemManager()
 	TemplateMap::iterator begin(m_templateMap.begin());
 	TemplateMap::iterator end(m_templateMap.end());
 	for (; begin != end; ++begin) {
-		(*begin).second->deleteInstance();
+		deleteUnpooled( (*begin).second );
 	}
 }
 #endif
@@ -2309,7 +2310,7 @@ void ParticleSystemManager::update( void )
 		if (sys->update(m_localPlayerIndex) == false)
 		{
 			++it;
-			sys->deleteInstance();
+			deleteUnpooled( sys );
 		} else {
 			++it;
 		}

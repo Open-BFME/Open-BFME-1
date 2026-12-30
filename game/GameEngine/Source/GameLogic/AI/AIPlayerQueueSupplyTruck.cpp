@@ -342,7 +342,8 @@ class Team
     void *m_id;
     Object *m_head; // +0x0C
 
-    const AsciiString &getName() const;
+    // Reads the prototype string at +0x14; Team::getName (0x000EC5E0) reads +0x10.
+    const AsciiString &getRva14Name() const;
     DLINK_ITERATOR<Object> iterate_TeamMemberList() const
     {
         return DLINK_ITERATOR<Object>(m_head, Object::dlink_next_TeamMemberList);
@@ -366,7 +367,7 @@ class TeamPrototype
 };
 
 #define Rva01336E50EmptyString AsciiString::TheEmptyString
-const AsciiString &Team::getName() const
+__forceinline const AsciiString &Team::getRva14Name() const
 {
     if (!m_proto)
         return Rva01336E50EmptyString;
@@ -1008,7 +1009,7 @@ void AIPlayer::queueSupplyTruck(void)
                         }
                         else
                         {
-                            startTraining(order, team->m_priorityBuild, team->m_team->getName());
+                            startTraining(order, team->m_priorityBuild, team->m_team->getRva14Name());
                         }
                         break;
                     }

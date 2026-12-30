@@ -50,6 +50,7 @@
 // retail-equal copies carry the name. Inlined calls are unchanged.
 #define setNumRebuilds setNumRebuilds_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/DataChunk.h"
 #include "Common/GameState.h"
@@ -92,11 +93,11 @@ SidesInfo::SidesInfo(const SidesInfo& thatref) :
 // ?init@SidesInfo@@QAEXPBVDict@@@Z present-unmatched
 void SidesInfo::init(const Dict* d)
 {
-	m_pBuildList->deleteInstance();
+	deleteUnpooled( (MemoryPoolObject *)(void *)m_pBuildList );
 	m_pBuildList = NULL;
 	m_dict.clear();
 	if (m_scripts) 
-		m_scripts->deleteInstance();
+		deleteUnpooled( m_scripts );
 	m_scripts = NULL;
 	if (d)
 		m_dict = *d;
@@ -305,12 +306,12 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 	for (i=0; i<count; i++) {
 		if (i<TheSidesList->getNumSides()) {
 			ScriptList *pSL = TheSidesList->getSideInfo(i)->getScriptList();
-			pSL->deleteInstance();
+			deleteUnpooled( pSL );
 			TheSidesList->getSideInfo(i)->setScriptList(scripts[i]);
 			scripts[i] = NULL;
 		} else {
 			// Read in more players worth than we have.
-			scripts[i]->deleteInstance();
+			deleteUnpooled( scripts[i] );
 			scripts[i] = NULL;
 		}
 	}

@@ -53,6 +53,7 @@
 #define unregisterWindowLayout unregisterWindowLayout_LocalView
 #define compare compare_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../Include/Common/bfme_unpooled_delete.h"
 
 #include <list>
 extern "C" void __identifier("??0?$StringBase@G@@AAE@ABV0@@Z")() throw(...);
@@ -4288,7 +4289,7 @@ void InGameUI::clearFloatingText( void )
 	{
 		ftd = *it;
 		it = m_floatingTextList.erase(it);
-		ftd->deleteInstance();
+		deleteUnpooled( ftd );
 	}
 	
 }
@@ -4513,7 +4514,7 @@ void InGameUI::clearWorldAnimations( void )
 		{
 
 			// delete the animation instance
-			wad->m_anim->deleteInstance();
+			deleteUnpooled( (MemoryPoolObject *)(void *)wad->m_anim );
 
 			// delete the world animation data
 			delete wad;

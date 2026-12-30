@@ -53,6 +53,7 @@
 // The Zero Hour layout puts this field at another offset than retail; keep the copy off the retail name.
 #define setActive setActive_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -221,7 +222,7 @@ void ScriptList::reset(void)
 	{
 		ScriptList* pList = TheSidesList->getSideInfo(i)->getScriptList();
 		TheSidesList->getSideInfo(i)->setScriptList(NULL);
-		pList->deleteInstance();
+		deleteUnpooled( pList );
 	}
 }
 
@@ -241,11 +242,11 @@ void ScriptList::reset(void)
 ScriptList::~ScriptList(void) 
 {
 	if (m_firstGroup) {
-		m_firstGroup->deleteInstance();
+		deleteUnpooled( m_firstGroup );
 		m_firstGroup = NULL;
 	}
 	if (m_firstScript) {
-		m_firstScript->deleteInstance();
+		deleteUnpooled( m_firstScript );
 		m_firstScript = NULL;
 	}
 }
@@ -455,7 +456,7 @@ void ScriptList::discard(void)
 {
 	m_firstGroup = NULL;
 	m_firstScript = NULL;
-	this->deleteInstance();
+	deleteUnpooled( this );
 }
 
 /**
@@ -530,7 +531,7 @@ void ScriptList::deleteScript(Script *pScr)
 	}
 	// Clear the link & delete.
 	pCur->setNextScript(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 /**
@@ -556,7 +557,7 @@ void ScriptList::deleteGroup(ScriptGroup *pGrp)
 	}
 	// Clear the link & delete.
 	pCur->setNextGroup(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 /**
@@ -575,7 +576,7 @@ Bool ScriptList::ParseScriptsDataChunk(DataChunkInput &file, DataChunkInfo *info
 	DEBUG_ASSERTCRASH(s_numInReadList==0, ("Leftover scripts floating aroung."));
 	for (i=0; i<s_numInReadList; i++) {
 		if (s_readLists[i]) {
-			s_readLists[i]->deleteInstance();
+			deleteUnpooled( s_readLists[i] );
 			s_readLists[i] = NULL;
 		}
 	}
@@ -852,7 +853,7 @@ void ScriptGroup::deleteScript(Script *pScr)
 	}
 	// Clear link & delete.
 	pCur->setNextScript(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 /**
@@ -991,10 +992,10 @@ Script *Script::duplicate(void) const
 {
 	Script *pNew = newInstance(Script);	
 	if (pNew->m_condition) {
-		pNew->m_condition->deleteInstance();
+		deleteUnpooled( pNew->m_condition );
 	}
 	if (pNew->m_action) {
-		pNew->m_action->deleteInstance();
+		deleteUnpooled( pNew->m_action );
 	}
 	pNew->m_scriptName = m_scriptName;
 	pNew->m_comment = m_comment;
@@ -1031,10 +1032,10 @@ Script *Script::duplicateAndQualify(const AsciiString& qualifier,
 {
 	Script *pNew = newInstance(Script);
 	if (pNew->m_condition) {
-		pNew->m_condition->deleteInstance();
+		deleteUnpooled( pNew->m_condition );
 	}
 	if (pNew->m_action) {
-		pNew->m_action->deleteInstance();
+		deleteUnpooled( pNew->m_action );
 	}
 	pNew->m_scriptName = m_scriptName;
 	pNew->m_scriptName.concat(qualifier);
@@ -1081,17 +1082,17 @@ void Script::updateFrom(Script *pSrc)
 	this->m_normal = pSrc->m_normal;
 	this->m_hard = pSrc->m_hard;
 	if (this->m_condition) {
-		this->m_condition->deleteInstance();
+		deleteUnpooled( this->m_condition );
 	}
 	this->m_condition = pSrc->m_condition;
 	pSrc->m_condition = NULL;
 	if (this->m_action) {
-		this->m_action->deleteInstance();
+		deleteUnpooled( this->m_action );
 	}
 	this->m_action = pSrc->m_action;
 	pSrc->m_action = NULL;
 	if (this->m_actionFalse) {
-		this->m_actionFalse->deleteInstance();
+		deleteUnpooled( this->m_actionFalse );
 	}
 	this->m_actionFalse = pSrc->m_actionFalse;
 	pSrc->m_actionFalse = NULL;
@@ -1117,7 +1118,7 @@ void Script::deleteOrCondition(OrCondition *pCond)
 		m_condition = pCur->getNextOrCondition();
 	}
 	pCur->setNextOrCondition(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 
@@ -1141,7 +1142,7 @@ void Script::deleteAction(ScriptAction *pAct)
 		m_action = pCur->getNext();
 	}
 	pCur->setNextAction(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 
@@ -1165,7 +1166,7 @@ void Script::deleteFalseAction(ScriptAction *pAct)
 		m_actionFalse = pCur->getNext();
 	}
 	pCur->setNextAction(NULL);
-	pCur->deleteInstance();
+	deleteUnpooled( pCur );
 }
 
 
@@ -1357,7 +1358,7 @@ OrCondition *Script::findPreviousOrCondition( OrCondition *curOr )
 OrCondition::~OrCondition(void) 
 {
 	if (m_firstAnd) {
-		m_firstAnd->deleteInstance();
+		deleteUnpooled( m_firstAnd );
 		m_firstAnd = NULL;
 	}
 	if (m_nextOr) {
@@ -1366,7 +1367,7 @@ OrCondition::~OrCondition(void)
 		while (cur) {
 			next = cur->getNextOrCondition();
 			cur->setNextOrCondition(NULL); // prevents recursion. 
-			cur->deleteInstance();
+			deleteUnpooled( cur );
 			cur = next; 
 		}
 	}
@@ -1552,7 +1553,7 @@ Condition::~Condition(void)
 {
 	Int i;
 	for (i=0; i<m_numParms; i++) {
-		m_parms[i]->deleteInstance();
+		deleteUnpooled( m_parms[i] );
 		m_parms[i] = NULL;
 	}
 	if (m_nextAndCondition) {
@@ -1561,7 +1562,7 @@ Condition::~Condition(void)
 		while (cur) {
 			next = cur->getNext();
 			cur->setNextCondition(NULL); // prevents recursion. 
-			cur->deleteInstance();
+			deleteUnpooled( cur );
 			cur = next; 
 		}
 	}
@@ -1725,7 +1726,7 @@ void ScriptAction::setActionType(enum ScriptActionType type)
 	Int i;
 	for (i=0; i<m_numParms; i++) {
 		if (m_parms[i]) 
-			m_parms[i]->deleteInstance();
+			deleteUnpooled( m_parms[i] );
 		m_parms[i] = NULL;
 	}
 	m_actionType = type;
@@ -1797,7 +1798,7 @@ ScriptAction::~ScriptAction(void)
 {
 	Int i;
 	for (i=0; i<m_numParms; i++) {
-		m_parms[i]->deleteInstance();
+		deleteUnpooled( m_parms[i] );
 		m_parms[i] = NULL;
 	}
 	if (m_nextAction) {
@@ -1806,7 +1807,7 @@ ScriptAction::~ScriptAction(void)
 		while (cur) {
 			next = cur->getNext();
 			cur->setNextAction(NULL); // prevents recursion. 
-			cur->deleteInstance();
+			deleteUnpooled( cur );
 			cur = next; 
 		}
 	}

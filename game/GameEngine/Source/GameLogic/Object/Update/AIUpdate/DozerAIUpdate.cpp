@@ -42,6 +42,7 @@
 // into a declaration so calls bind to the retail body 0x000D86C0.
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../../Include/Common/bfme_unpooled_holder.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -553,7 +554,7 @@ static Object *findObjectToRepair( Object *dozer )
 																																		 FROM_CENTER_2D,
 																																		 filters );
 
-	MemoryPoolObjectHolder hold( iter );
+	UnpooledObjectHolder hold( iter );
 	Object *obj;
 	Object *closestRepairTarget = NULL;
 	Real closestRepairTargetDistSqr = 0.0f;
@@ -883,7 +884,7 @@ protected:
 
 };
 // ??1DozerActionState@@MAE@XZ present-unmatched
-inline DozerActionState::~DozerActionState( void ) { if (m_actionMachine) m_actionMachine->deleteInstance(); }
+inline DozerActionState::~DozerActionState( void ) { if (m_actionMachine) deleteUnpooled( m_actionMachine ); }
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
@@ -1154,7 +1155,7 @@ DozerAIUpdate::~DozerAIUpdate( void )
 
 	// delete our behavior state machine
 	if( m_dozerMachine )
-		m_dozerMachine->deleteInstance();
+		deleteUnpooled( m_dozerMachine );
 
 	// no orders
 	for( Int i = 0; i < DOZER_NUM_TASKS; i++ )

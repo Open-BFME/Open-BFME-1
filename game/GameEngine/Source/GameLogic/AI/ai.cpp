@@ -29,6 +29,7 @@
 // The Artificial Intelligence system
 // Author: Michael S. Booth, November 2000
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_holder.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -115,7 +116,7 @@ AISideBuildList::AISideBuildList( AsciiString side ) :
 AISideBuildList::~AISideBuildList()
 {
 	if (m_buildList) {
-		m_buildList->deleteInstance(); // note - deletes all in the list.
+		deleteUnpooled( (MemoryPoolObject *)(void *)m_buildList ); // note - deletes all in the list.
 	}
 	m_buildList = NULL;
 }
@@ -564,7 +565,7 @@ void AI::destroyGroup( AIGroup *group )
 	m_groupList.erase( i );
 
 	// destroy group
-	group->deleteInstance();
+	deleteUnpooled( group );
 }
 #endif
 
@@ -779,7 +780,7 @@ Object *forceFindClosestEnemyFilters( const Object *me, Real range, UnsignedInt 
 	Int			effectivePriority=0;
 	Int			actualPriority=0;
 	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(me, range, FROM_BOUNDINGSPHERE_2D, filters, ITER_SORTED_NEAR_TO_FAR);
-	MemoryPoolObjectHolder holder(iter);
+	UnpooledObjectHolder holder(iter);
 	for (Object *theEnemy = iter->first(); theEnemy; theEnemy = iter->next()) 
 	{
 		Int curPriority = info->getPriority(theEnemy->getTemplate());
