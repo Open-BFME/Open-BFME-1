@@ -5504,7 +5504,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0SDeclData@@QAE@XZ,,0x00A59376,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ??0SDefaultList@@QAE@XZ,,0x00A58981,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ??0SFaceCorner@@QAE@XZ,,0x00A04AD5,10,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-??0SLoadedFace@@QAE@XZ,,0x00A99E65,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ??0SSEMatrix@@QAE@PBUD3DXMATRIX@@@Z,,0x00AA792D,378,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\x3d_vec3.obj
 ??0SStringList@@QAE@PADPAU0@@Z,,0x00A57BDD,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\savexh.obj
 ??0SVertexCopyContext@@QAE@PBU_D3DVERTEXELEMENT9@@0@Z,,0x00A1194E,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -16533,7 +16532,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Init@MinMaxAABoxClass@@QAEXABVAABoxClass@@@Z,,0x009791A0,84,game/Libraries/Source/WWVegas/WWMath/aabox.cpp,matched,
 ?Init@OutputLightStruct@LightEnvironmentClass@@QAEXABUInputLightStruct@2@ABVMatrix3D@@@Z,,0x0094AA30,179,game/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,matched,
 ?Init@ProxyRecordClass@@QAEXABUW3dHLodSubObjectStruct@@@Z,,0x00978900,30,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,
-?Init@SLoadedFace@@QAEXKKK@Z,,0x00A99748,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?Init@SegLineRendererClass@@QAEXABUW3dEmitterLinePropertiesStruct@@@Z,,0x00960190,237,game/Libraries/Source/WWVegas/WW3D2/seglinerenderer.cpp,matched,
 ?Init@SphereClass@@QAEXABVVector3@@M@Z,,0x0042E380,30,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadow.cpp,matched,
 ?Init@StreakRendererClass@@QAEXABUW3dEmitterLinePropertiesStruct@@@Z,,0x0095C8F0,234,game/Libraries/Source/WWVegas/WW3D2/StreakRendererInit.cpp,matched,ZH StreakRendererClass Init flag switch and layout; BFME tile clamp and UV rate restored;model=gpt-6-astra
@@ -16547,7 +16545,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?InitCaps@CVSProgram@D3DXShader@@MAEJXZ,,0x00A95F99,313,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?InitCorners@@YGJAAPAUSCorner@@K@Z,,0x00A9A55A,178,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?InitDbghelp@@YAXXZ,,0x0088C550,329,game/Libraries/Source/debug/debug_stack.cpp,matched,resweep exact post-GWM-fix (exact-ambiguous)
-?InitEmpty@SLoadedFace@@QAEXXZ,,0x00A99763,16,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?InitEstablishConnectionsDialog@@YAXXZ,,0x004C85B0,137,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/EstablishConnectionsWindow.cpp,matched,
 ?InitExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A7E4E0,246,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?InitFaces@@YGJAAPAUSLoadedFace@@K@Z,,0x00A99F7E,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
@@ -173656,3 +173653,6 @@ uw_00c419c0,,0x00C419C0,11,game/GameEngine/Source/GameNetwork/GameSpy/Thread/Bud
 ?BEndOfList@?$CFaceListIter@G$00$0PPPP@@@QAE_NXZ,,0x00A080B7,12,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IGetPointIndex@?$CFaceListIter@G$00$0PPPP@@@QBEGXZ,,0x00A080C3,20,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ,,0x00A08103,20,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InitEmpty@SLoadedFace@@QAEXXZ,,0x00A99763,16,game/Libraries/Source/D3DX9/SLoadedFaceLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0SLoadedFace@@QAE@XZ,,0x00A99E65,18,game/Libraries/Source/D3DX9/SLoadedFaceLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@SLoadedFace@@QAEXKKK@Z,,0x00A99748,27,game/Libraries/Source/D3DX9/SLoadedFaceLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
