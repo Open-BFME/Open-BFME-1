@@ -34,7 +34,7 @@
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )() throw( ... );
 extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
 
 // Coord3D is spelled with the class key here: retail's ILT slot for this body
@@ -244,11 +244,11 @@ public:
 protected:
 
 public:
-    Bool dlink_isInList_TeamReadyQueue(TeamInQueue *const *pListHead) const
+    Bool dlink_isInList_TeamReadyQueueLocal(TeamInQueue *const *pListHead) const
     {
         return *pListHead == this || m_readyPrevious || m_readyNext;
     }
-    void dlink_prependTo_TeamReadyQueue(TeamInQueue **pListHead)
+    void dlink_prependTo_TeamReadyQueueLocal(TeamInQueue **pListHead)
     {
         m_readyNext = *pListHead;
         if (*pListHead)
@@ -273,7 +273,7 @@ public:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
-	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
@@ -296,12 +296,12 @@ public:
 
     Bool isInList_TeamReadyQueue(TeamInQueue *o) const
     {
-        return o->dlink_isInList_TeamReadyQueue(&m_readyQueueHead);
+        return o->dlink_isInList_TeamReadyQueueLocal(&m_readyQueueHead);
     }
     void prependTo_TeamReadyQueue(TeamInQueue *o)
     {
         if (!isInList_TeamReadyQueue(o))
-            o->dlink_prependTo_TeamReadyQueue(&m_readyQueueHead);
+            o->dlink_prependTo_TeamReadyQueueLocal(&m_readyQueueHead);
     }
 
 private:

@@ -49,7 +49,7 @@ enum { TEAM_SINGLETON = 0x01 };
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )() throw( ... );
 extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
 
 // StringBase<char>'s buffer header: refcount, length, capacity, data.
@@ -310,7 +310,7 @@ public:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
-	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 

@@ -38,6 +38,7 @@ extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva00465400@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva00465410NoOp@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?handle@Rva005699A0@@WCBI@AEXXZ" )() throw( ... );
 
 class GameTextInterface
 {
@@ -212,6 +213,7 @@ public:
 class BfmeAptScreenQuitMenuSecondary
 {
 public:
+	BFME_TABLE_BASE
 	virtual void slot00() = 0;
 
 private:
@@ -242,6 +244,7 @@ public:
 	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot11, _bfme_AptGameWindow, "?Rva004653F0True@@YA_NXZ" )
 	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot12, _bfme_AptGameWindow, "?Rva00465400@@YAXXZ" )
 	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot13, _bfme_AptGameWindow, "?Rva00465410NoOp@@YAXXZ" )
+	BFME_TABLE_SLOT( slot00, BfmeAptScreenQuitMenuSecondary, "?handle@Rva005699A0@@WCBI@AEXXZ" )
 };
 
 BfmeAptScreenQuitMenu::~BfmeAptScreenQuitMenu()

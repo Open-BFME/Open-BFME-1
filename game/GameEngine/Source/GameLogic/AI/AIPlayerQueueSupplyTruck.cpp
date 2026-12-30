@@ -6,8 +6,10 @@
 // are established by AIPlayerIsSupplySourceAttacked.cpp, AIPlayerFindSupplyCenter.cpp,
 // AIPlayerCheckReadyTeams.cpp, and native AIPlayer_findFactory.cpp.
 // The four-slot WorkOrder/TeamInQueue tables are verified independently:
-// destructor, loadPostProcess, crc(Xfer*), xfer(Xfer*). Native MAKE_DLINK member
-// constructors are necessary for TeamInQueue's table-store scheduling.
+// retail TeamInQueue vtable 0x01096940 has destructor (0x00161260),
+// loadPostProcess (0x00160F60), GetSnapshotName (0x00160F70), xfer (0x00161B50).
+// Native MAKE_DLINK member constructors are necessary for TeamInQueue's
+// table-store scheduling.
 // Native STLport bitset/list/hash_map and the existing ObjectDlinkPmf.h express
 // the actual container and virtual-base member-pointer operations.
 // The warehouse module pointer is declared and cleared at the top of the
@@ -594,6 +596,11 @@ class WorkOrder
         m_isResourceGatherer = false;
     }
 };
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
+
 class TeamInQueue
 {
   public:
@@ -609,10 +616,11 @@ class TeamInQueue
   protected:
 public:
     virtual ~TeamInQueue();
-protected:
-    virtual void loadPostProcess();
-    virtual void crc(Xfer *);
-    virtual void xfer(Xfer *);
+public:
+    BFME_TABLE_BASE
+    BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueue, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+    BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueue, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
+    BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueue, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 
   public:
     struct BuildLinks

@@ -14,7 +14,7 @@ class ThingTemplate;
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?loadPostProcess@TeamInQueue@@MAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?m@Gen_00160f70@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )() throw( ... );
 extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ... );
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
@@ -64,7 +64,7 @@ public:
 	Team *m_team;	// +0x1c
 public:
 	BFME_TABLE_SLOT( teamInQueueBaseSlot01, TeamInQueueBase, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
-	BFME_TABLE_SLOT( teamInQueueBaseSlot02, TeamInQueueBase, "?m@Gen_00160f70@@QAEIXZ" )
+	BFME_TABLE_SLOT( teamInQueueBaseSlot02, TeamInQueueBase, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
 	BFME_TABLE_SLOT( teamInQueueBaseSlot03, TeamInQueueBase, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
