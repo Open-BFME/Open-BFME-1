@@ -1,11 +1,11 @@
-// cl: /DNDEBUG /MD /EHs-c-
+// cl: /DNDEBUG /MD /EHsc
 // readable body of ??1AIUpdateModuleData@@: game/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
 // readable body of ??4AudioEventRTS@@: game/GameEngine/Source/Common/Audio/AudioEventRTS.cpp
 // readable body of ?format_va@AsciiString@@: game/GameEngine/Source/Common/System/AsciiString.cpp
 // readable body of ?format_va@UnicodeString@@: game/GameEngine/Source/Common/System/UnicodeString.cpp
 // readable body of ?freeBytes@AsciiString@@: game/GameEngine/Source/Common/System/AsciiString.cpp
 // readable body of ?set@UnicodeString@@: game/GameEngine/Source/Common/System/UnicodeString.cpp
-#include "../WWVegas/WWLib/string_base.h"
+#include "StringBase.h"
 
 // The original translation unit linked the dynamic CRT, so CRT calls that are
 // not compiler intrinsics (e.g. wcslen) go through the import table. Defining
@@ -14,6 +14,103 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdarg.h>
+
+// Retail 0x00886FC0 (narrow) and 0x00886FE0 (wide): file-static
+// single-character whitespace predicates. File-static scope is what
+// keeps the argument in EAX (push eax / movsx eax,al) instead of
+// loading it from the stack.
+
+// iswspace's IAT cell (0x01359438) read as a plain pointer: a dllimport
+// declaration lets MSVC hoist the cell into a register across the wide trim's
+// removeLastChar loop, which retail does not do.
+extern "C" int (__cdecl *_imp__iswspace)(unsigned short);
+
+static bool Rva00886FC0(char value)
+{
+	return isspace(value) != 0;
+}
+
+static bool Rva00886FE0(unsigned short value)
+{
+	return _imp__iswspace(value) != 0;
+}
+
+// Retail 0x00887000 (14 B narrow tolower) and 0x00887010 (11 B wide
+// towlower): file-static single-character case wrappers. File-static
+// scope is what keeps the narrow argument as (movsx eax,al / push
+// eax) instead of loading it from the stack. The wide one returns
+// towlower's unsigned short unchanged (no movzx), so it is declared
+// that way.
+
+static int Rva00887000Narrow(char value)
+{
+	return tolower(value);
+}
+
+static unsigned short Rva00887010Wide(unsigned short value)
+{
+	return towlower(value);
+}
+
+// Retail 0x00887020 (14 B narrow toupper) and 0x00887030 (11 B wide
+// towupper): file-static single-character case wrappers. File-static
+// scope is what keeps the narrow argument as (movsx eax,al / push
+// eax) instead of loading it from the stack. The wide one returns
+// towupper's unsigned short unchanged (no movzx).
+
+static int Rva00887020Narrow(char value)
+{
+	return toupper(value);
+}
+
+static unsigned short Rva00887030Wide(unsigned short value)
+{
+	return towupper(value);
+}
+
+// Retail 0x00887040 (narrow _vsnprintf) and 0x00887060 (wide vswprintf):
+// file-static va_list forwarders. File-static scope is what keeps the
+// incoming va_list in EAX (push eax / mov eax,[esp+8]).
+
+// Retail imports the wide formatter by its C++ mangled name
+// ?vswprintf@@YAHPAGIPBGPAD@Z (IAT 0x01359228, targets/game/reverse/imports.csv),
+// so the declaration carries C++ linkage and that signature (wchar_t is
+// unsigned short without /Zc:wchar_t, and mangles as PAG / PBG exactly as the
+// import table spells it). Declaring it extern "C" names `__imp__vswprintf`,
+// an import slot retail's table does not have.
+
+static int Rva00887040Narrow(char *buffer, unsigned int size, const char *format, va_list args)
+{
+	return _vsnprintf(buffer, size, format, args);
+}
+
+static int Rva00887060Wide(unsigned short *buffer, unsigned int size, const unsigned short *format, va_list args)
+{
+	return vswprintf(buffer, size, format, args);
+}
+
+// Retail 0x008872E0 (narrow) and 0x00887300 (wide): file-static character scans
+// used by skipSeps and skipNonSeps below. Found first in the BFME 2 donor
+// Code/Libraries/Source/WWVegas/WWLib/WideStrLenSource.cpp (open-bfme-2
+// 20a0cb6173, its 0x00035840); the loops are BFME 1's own.
+static const char *Rva008872E0Scan(const char *s, char c)
+{
+	for (; *s; ++s)
+		if (*s == c)
+			return s;
+	return 0;
+}
+
+static const unsigned short *Rva00887300Scan(const unsigned short *s, unsigned short c)
+{
+	for (; *s; ++s)
+		if (*s == c)
+			return s;
+	return 0;
+}
 
 class DebugStringOutputShim
 {
@@ -57,7 +154,12 @@ struct Rva0005C4B0WideTraits
 // folding). A null m_data reads str()'s TheNullChr (exported at 0x00C7388C).
 struct Rva0009ECA0NoCaseTraits
 {
-    int compareNoCaseRaw(const wchar_t *a, const wchar_t *b, int len) const;
+};
+extern "C" void __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z")();
+union Rva0009ECA0Call
+{
+    void (__cdecl *raw)();
+    int (StringBase<wchar_t>::*member)(const wchar_t *, const wchar_t *, int) const;
 };
 struct Rva0005DC70Flags
 {
@@ -70,7 +172,6 @@ static __forceinline int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a,
     typedef int (__cdecl *Function)(const wchar_t *, int, const wchar_t *, int, Rva0005DC70Flags);
     return reinterpret_cast<Function>(&__identifier("?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z"))(a, aLen, b, bLen, flags);
 }
-
 
 // Per-character-type buffer lock. Retail guards each instantiation's shared
 // buffers with its own critical-section singleton: 0x008876E0 for char and
@@ -245,6 +346,19 @@ void StringBase<T>::set(const StringBase<T> &src, int start, int len)
 		releaseBuffer();
 }
 
+template <typename T>
+StringBase<T>::StringBase(T c)
+{
+	m_data = 0;
+	const T *str = &c;
+	int len = 1;
+	if (m_data != 0 && str == &m_data->data[0])
+		return;
+	if (len != 0)
+		ensureUniqueBufferOfSize(len, false, str, len, 0, 0);
+	else
+		releaseBuffer();
+}
 
 template <typename T>
 void StringBase<T>::debugIgnoreLeaks()
@@ -302,8 +416,6 @@ inline __declspec(noinline) int StringBase<char>::compare(const char *str) const
     }
     return result;
 }
-
-
 
 template <typename T>
 void StringBase<T>::concat(T c)
@@ -371,9 +483,6 @@ inline __declspec(noinline) int StringBase<wchar_t>::compare(const wchar_t *str)
     return compare(str, str ? stringLength(str) : 0);
 }
 
-
-
-
 template <>
 inline int StringBase<char>::compareNoCase(const StringBase<char> &str) const
 {
@@ -406,7 +515,9 @@ inline int StringBase<wchar_t>::compareNoCase(const wchar_t *str, int len) const
     const int myLen = m_data ? m_data->length : 0;
     const wchar_t *data = this->str();
     Rva0009ECA0NoCaseTraits traits;
-    int result = traits.compareNoCaseRaw(data, str, myLen < len ? myLen : len);
+    Rva0009ECA0Call call;
+    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
+    int result = (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(data, str, myLen < len ? myLen : len);
     if (result == 0) {
         result = myLen - len;
     }
@@ -426,9 +537,6 @@ inline __declspec(noinline) int StringBase<wchar_t>::compareNoCase(const wchar_t
 {
     return compareNoCase(str, str ? stringLength(str) : 0);
 }
-
-
-
 
 template <>
 bool StringBase<char>::endsWith(const StringBase<char> &str) const
@@ -464,7 +572,7 @@ bool StringBase<char>::endsWith(const char *str, int len) const
     return memcmp(addr, str, len) == 0;
 }
 
-
+template <>
 bool StringBase<wchar_t>::endsWith(const wchar_t *str, int len) const
 {
     if (str[0] == L'\0') {
@@ -480,15 +588,13 @@ bool StringBase<wchar_t>::endsWith(const wchar_t *str, int len) const
     return traits.compare(addr, str, len) == 0;
 }
 
+template <>
 bool StringBase<wchar_t>::endsWith(const StringBase<wchar_t> &str) const
 {
     int len = str.m_data ? str.m_data->length : 0;
     const wchar_t *data = str.str();
     return endsWith(data, len);
 }
-
-
-
 
 template <>
 __declspec(noinline) bool StringBase<char>::endsWithNoCase(const char *str, int len) const
@@ -505,7 +611,7 @@ __declspec(noinline) bool StringBase<char>::endsWithNoCase(const char *str, int 
     return _memicmp(addr, str, len) == 0;
 }
 
-
+template <>
 bool StringBase<wchar_t>::endsWithNoCase(const wchar_t *str, int len) const
 {
     if (str[0] == L'\0') {
@@ -518,9 +624,10 @@ bool StringBase<wchar_t>::endsWithNoCase(const wchar_t *str, int len) const
     int length = m_data ? m_data->length : 0;
     const wchar_t *addr = &m_data->data[length - len];
     Rva0009ECA0NoCaseTraits traits;
-    return traits.compareNoCaseRaw(addr, str, len) == 0;
+    Rva0009ECA0Call call;
+    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
+    return (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(addr, str, len) == 0;
 }
-
 
 template <typename T>
 void StringBase<T>::ensureUniqueBufferOfSize(int newLen, bool keepData, const T *src1, int src1Len, const T *src2, int src2Len)
@@ -586,7 +693,6 @@ void StringBase<T>::ensureUniqueBufferOfSize(int newLen, bool keepData, const T 
 	m_data = newData;
 }
 
-
 // Retail 00887BE0/00888480 allocates a fresh buffer when capacity or
 // uniqueness is insufficient, then sets the requested length and terminator.
 // Allocation includes the eight-byte header and rounds to a four-byte boundary.
@@ -622,8 +728,7 @@ T *StringBase<T>::getBufferForRead(int len)
 	return &m_data->data[0];
 }
 
-
-
+template <>
 bool StringBase<wchar_t>::startsWith(const wchar_t *str, int len) const
 {
     if (str[0] == L'\0') {
@@ -637,6 +742,7 @@ bool StringBase<wchar_t>::startsWith(const wchar_t *str, int len) const
     return traits.compare(&m_data->data[0], str, len) == 0;
 }
 
+template <>
 bool StringBase<wchar_t>::startsWith(const StringBase<wchar_t> &str) const
 {
     int len = str.m_data ? str.m_data->length : 0;
@@ -644,14 +750,13 @@ bool StringBase<wchar_t>::startsWith(const StringBase<wchar_t> &str) const
     return startsWith(data, len);
 }
 
+template <>
 bool StringBase<wchar_t>::startsWith(const wchar_t *str) const
 {
     return startsWith(str, str ? stringLength(str) : 0);
 }
 
-
-
-
+template <>
 __declspec(noinline) bool StringBase<char>::startsWithNoCase(const char *str, int len) const
 {
     if (str[0] == '\0') {
@@ -665,7 +770,7 @@ __declspec(noinline) bool StringBase<char>::startsWithNoCase(const char *str, in
     return _memicmp(data, str, len) == 0;
 }
 
-
+template <>
 bool StringBase<wchar_t>::startsWithNoCase(const wchar_t *str, int len) const
 {
     if (str[0] == L'\0') {
@@ -676,9 +781,12 @@ bool StringBase<wchar_t>::startsWithNoCase(const wchar_t *str, int len) const
         return false;
     }
     Rva0009ECA0NoCaseTraits traits;
-    return traits.compareNoCaseRaw(&m_data->data[0], str, len) == 0;
+    Rva0009ECA0Call call;
+    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
+    return (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(&m_data->data[0], str, len) == 0;
 }
 
+template <>
 bool StringBase<wchar_t>::startsWithNoCase(const StringBase<wchar_t> &str) const
 {
     int len = str.m_data ? str.m_data->length : 0;
@@ -686,13 +794,11 @@ bool StringBase<wchar_t>::startsWithNoCase(const StringBase<wchar_t> &str) const
     return startsWithNoCase(data, len);
 }
 
+template <>
 bool StringBase<wchar_t>::startsWithNoCase(const wchar_t *str) const
 {
     return startsWithNoCase(str, str ? stringLength(str) : 0);
 }
-
-
-
 
 template <typename T>
 void StringBase<T>::concat(const T *str)
@@ -772,14 +878,30 @@ void StringBase<T>::set(T c)
     set(&c, 1);
 }
 
+// Retail 0x00887240 (char) and 0x00887290 (wchar_t): StringBase::swap's exchange of
+// the two buffer pointers. WorldBuilder exports swap itself but not this helper.
+template <typename H>
+inline void Rva00887240Swap(H *&left, H *&right)
+{
+	H *tmp = left;
+	left = right;
+	right = tmp;
+}
+
+static inline char *skipWhitespace(char *p)
+{
+	while (*p && Rva00886FC0(*p))
+		++p;
+	return p;
+}
+
+template <>
 void StringBase<char>::trim()
 {
 	if (m_data)
 	{
 		// strip leading white space
-		char *c = peek();
-		while (*c && isspace(*c))
-			++c;
+		char *c = skipWhitespace(peek());
 		if (c != peek())
 		{
 			int len = getLength() - (int)(c - peek());
@@ -795,7 +917,7 @@ void StringBase<char>::trim()
 			for (int index = m_data->length; index > 0; )
 			{
 				--index;
-				if (!isspace(getCharAt(index)))
+				if (!Rva00886FC0(getCharAt(index)))
 					break;
 				removeLastChar();
 			}
@@ -803,21 +925,16 @@ void StringBase<char>::trim()
 	}
 }
 
-// The wide trim and its scan call MSVCR71 iswspace through the IAT cell
-// (0x01359438) read as a plain pointer: a dllimport declaration lets MSVC hoist
-// the cell into a register across the removeLastChar loop, which retail does
-// not do.
-extern "C" int (__cdecl *_imp__iswspace)(unsigned short);
-
 // Retail 0x008872B0: file-static scan the wide trim calls (MSVC passes its
 // pointer in EAX and returns it in EAX).
 static __declspec(noinline) wchar_t *skipWhitespace(wchar_t *p)
 {
-	while (*p && _imp__iswspace(*p))
+	while (*p && Rva00886FE0(*p))
 		++p;
 	return p;
 }
 
+template <>
 void StringBase<wchar_t>::trim()
 {
 	if (m_data)
@@ -836,17 +953,265 @@ void StringBase<wchar_t>::trim()
 		// clip trailing white space
 		if (m_data)
 		{
-			int index = m_data->length;
-			while (index > 0)
+			for (int index = m_data->length; index > 0; )
 			{
 				--index;
-				if (_imp__iswspace(getCharAt(index)))
-					removeLastChar();
-				else
+				if (!Rva00886FE0(getCharAt(index)))
 					break;
+				removeLastChar();
 			}
 		}
 	}
+}
+
+template <>
+StringBase<char>::StringBase(const char *str, int len)
+{
+    m_data = 0;
+    if (len)
+        ensureUniqueBufferOfSize(len, false, str, len, 0, 0);
+    else
+        releaseBuffer();
+}
+
+template <>
+StringBase<wchar_t>::StringBase(const wchar_t *str, int len)
+{
+    m_data = 0;
+    if (len)
+        ensureUniqueBufferOfSize(len, false, str, len, 0, 0);
+    else
+        releaseBuffer();
+}
+template <>
+StringBase<char>::StringBase(const StringBase<char> &src, int start, int len)
+{
+    m_data = 0;
+    set(src, start, len);
+}
+
+template <>
+StringBase<wchar_t>::StringBase(const StringBase<wchar_t> &src, int start, int len)
+{
+    m_data = 0;
+    set(src, start, len);
+}
+template <>
+void StringBase<char>::format_va(const char *fmt, char *args)
+{
+    char buffer[8192];
+    int len = Rva00887040Narrow(buffer, 8192, fmt, args);
+    if (m_data && buffer == &m_data->data[0])
+        return;
+    if (len)
+        ensureUniqueBufferOfSize(len, false, buffer, len, 0, 0);
+    else
+        releaseBuffer();
+}
+
+// Pick-any like the copy that Rva005B5E50Translate.cpp compiles for its own use.
+template <>
+inline __declspec(noinline) void StringBase<wchar_t>::format_va(const wchar_t *fmt, char *args)
+{
+    wchar_t buffer[8192];
+    int len = Rva00887060Wide(buffer, 8192, fmt, args);
+    if (m_data && buffer == &m_data->data[0])
+        return;
+    if (len)
+        ensureUniqueBufferOfSize(len, false, buffer, len, 0, 0);
+    else
+        releaseBuffer();
+}
+
+// ?forceWideFormatVa@@YAXAAV?$StringBase@G@@PBGPAD@Z absent-from-retail
+// Emits the pick-any body above for the link.
+void forceWideFormatVa(StringBase<wchar_t> &out, const wchar_t *fmt, char *args) { out.format_va(fmt, args); }
+// Case operations. Retail inlines ensureUniqueBufferOfSize into each of them.
+
+template <>
+void StringBase<char>::removeLastChar()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        int len = m_data->length - 1;
+        if (len > 0) {
+            m_data->data[len] = 0;
+            m_data->length = len;
+        } else releaseBuffer();
+    }
+}
+
+template <>
+void StringBase<char>::toLower()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        char *p = m_data->data;
+        char *end = p + m_data->length;
+        while (p != end) {
+            *p = (char)Rva00887000Narrow(*p);
+            ++p;
+        }
+    }
+}
+
+template <>
+void StringBase<char>::toUpper()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        char *p = m_data->data;
+        char *end = p + m_data->length;
+        while (p != end) {
+            *p = (char)Rva00887020Narrow(*p);
+            ++p;
+        }
+    }
+}
+
+template <>
+void StringBase<wchar_t>::removeLastChar()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        int len = m_data->length - 1;
+        if (len > 0) {
+            m_data->data[len] = 0;
+            m_data->length = len;
+        } else releaseBuffer();
+    }
+}
+
+template <>
+void StringBase<wchar_t>::toLower()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        wchar_t *p = m_data->data;
+        wchar_t *end = p + m_data->length;
+        while (p != end) {
+            wchar_t c = *p;
+            *p = Rva00887010Wide(c);
+            ++p;
+        }
+    }
+}
+
+template <>
+void StringBase<wchar_t>::toUpper()
+{
+    if (m_data) {
+        ensureUniqueBufferOfSize(m_data->length, true, 0, 0, 0, 0);
+        wchar_t *p = m_data->data;
+        wchar_t *end = p + m_data->length;
+        while (p != end) {
+            wchar_t c = *p;
+            *p = Rva00887030Wide(c);
+            ++p;
+        }
+    }
+}
+//
+// File-static skipSeps / skipNonSeps for StringBase::nextToken.
+// Retail calls them with the string in EAX and the separator set in EDI:
+// MSVC 7.1's private convention for a static whose every call site it can
+// see: StringBase<char>::nextToken below.
+
+static char *skipSeps(char *p, const char *seps);
+static char *skipNonSeps(char *p, const char *seps);
+
+// Retail 0x008880E0.
+template <>
+bool StringBase<char>::nextToken(StringBase<char> *tok, const char *seps)
+{
+	if (m_data == 0 || m_data->length == 0 || tok == this)
+		return false;
+	if (seps == 0)
+		seps = " \n\r\t";
+	char *start = skipSeps(&m_data->data[0], seps);
+	char *end = skipNonSeps(start, seps);
+	if (end > start)
+	{
+		int len = end - start;
+		char *tmp = tok->getBufferForRead(len);
+		memcpy(tmp, start, len);
+		tmp[len] = 0;
+		set(end, (m_data ? m_data->length : 0) - (int)(end - &m_data->data[0]));
+		return true;
+	}
+	releaseBuffer();
+	tok->releaseBuffer();
+	return false;
+}
+
+// Retail 0x00887720 and 0x00887760.
+static char *skipSeps(char *p, const char *seps)
+{
+	while (*p && Rva008872E0Scan(seps, *p))
+		++p;
+	return p;
+}
+
+static char *skipNonSeps(char *p, const char *seps)
+{
+	while (*p && !Rva008872E0Scan(seps, *p))
+		++p;
+	return p;
+}
+//
+// File-static wchar skipSeps / skipNonSeps for StringBase<wchar_t>::nextToken.
+// Retail calls them with the string in EAX and the separator set in EBX.
+
+static unsigned short *skipSepsW(unsigned short *p, const unsigned short *seps);
+static unsigned short *skipNonSepsW(unsigned short *p, const unsigned short *seps);
+
+// Retail 0x008889B0.
+template <>
+bool StringBase<wchar_t>::nextToken(StringBase<wchar_t> *tok, const wchar_t *seps)
+{
+	if (m_data == 0 || m_data->length == 0 || tok == this)
+		return false;
+	if (seps == 0)
+		seps = L" \n\r\t";
+	wchar_t *start = skipSepsW(&m_data->data[0], seps);
+	wchar_t *end = skipNonSepsW(start, seps);
+	if (end > start)
+	{
+		int len = end - start;
+		wchar_t *tmp = tok->getBufferForRead(len);
+		memcpy(tmp, start, len * sizeof(wchar_t));
+		tmp[len] = 0;
+		set(end, (m_data ? m_data->length : 0) - (int)(end - &m_data->data[0]));
+		return true;
+	}
+	releaseBuffer();
+	tok->releaseBuffer();
+	return false;
+}
+
+static unsigned short *skipSepsW(unsigned short *p, const unsigned short *seps)
+{
+	while (*p && Rva00887300Scan(seps, *p))
+		++p;
+	return p;
+}
+
+static unsigned short *skipNonSepsW(unsigned short *p, const unsigned short *seps)
+{
+	while (*p && !Rva00887300Scan(seps, *p))
+		++p;
+	return p;
+}
+template <>
+inline void StringBase<char>::swap(StringBase<char> &other)
+{
+	Rva00887240Swap(m_data, other.m_data);
+}
+
+template <>
+inline void StringBase<wchar_t>::swap(StringBase<wchar_t> &other)
+{
+	Rva00887240Swap(m_data, other.m_data);
 }
 
 template class StringBase<char>;
@@ -963,6 +1328,7 @@ inline __declspec(noinline) void StringBase<wchar_t>::concat(const StringBase<wc
     concat(data, len);
 }
 
+template <>
 bool StringBase<char>::endsWithNoCase(const StringBase<char> &str) const
 {
     const int len = str.m_data ? str.m_data->length : 0;
@@ -976,9 +1342,21 @@ inline __declspec(noinline) bool StringBase<char>::startsWithNoCase(const char *
     return startsWithNoCase(str, str ? stringLength(str) : 0);
 }
 
+template <>
 bool StringBase<wchar_t>::endsWithNoCase(const StringBase<wchar_t> &str) const
 {
     const int len = str.m_data ? str.m_data->length : 0;
     const wchar_t *data = str.m_data ? &str.m_data->data[0] : L"";
     return endsWithNoCase(data, len);
+}
+// Retail 0x00887920: wide less-than through StringBase<wchar_t>::
+// compareNoCase. The callee rides the ILT thunk j_0001609f (route
+// b_0009efe0) to the wide compareNoCase at 0x0009EFE0, declared out
+// of line the way the languagefilter shim routes retail's call.
+// __stdcall is what makes the epilogue (ret 8) and size (26 B);
+// the cdecl template operator< at 0x0054EB50 ends in a bare ret.
+
+bool __stdcall Rva00887920LessNoCase(const StringBase<unsigned short> &left, const StringBase<unsigned short> &right)
+{
+	return left.compareNoCase(right) < 0;
 }

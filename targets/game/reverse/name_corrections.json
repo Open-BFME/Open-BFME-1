@@ -27140,5 +27140,85 @@
   "after_sha256": "a77d5752e53777c609035363a9b3770ca072e836016594817cda3053ea4544c6",
   "evidence": "targets/game/reverse/identity_evidence/ini-library-ini.md",
   "reason": "The old name said only that the body reads a dword; get stood on an address-named class. It is an accessor of BlockParse, next to its list head, and the new name says which field while it keeps the address. No original name is known."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBase.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "_imp__iswspace",
+  "new_name": "Rva00886FE0",
+  "before_sha256": "5ab60101b9787c0561c5905ae59c587bcf4ec2e30cfe1eae77e0433bb9e7c3e5",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's _imp__iswspace directly because the static helper Rva00886FE0 stood in another file; in one unit it calls the helper, which calls _imp__iswspace. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBase.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "isspace",
+  "new_name": "Rva00886FC0",
+  "before_sha256": "5ab60101b9787c0561c5905ae59c587bcf4ec2e30cfe1eae77e0433bb9e7c3e5",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's isspace directly because the static helper Rva00886FC0 stood in another file; in one unit it calls the helper, which calls isspace. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseCaseOps.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "tolower",
+  "new_name": "Rva00887000Narrow",
+  "before_sha256": "3937bec92294ea863e5809a0fac327b394700d765a212bdcf826cff86ff32df0",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's tolower directly because the static helper Rva00887000Narrow stood in another file; in one unit it calls the helper, which calls tolower. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseCaseOps.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "toupper",
+  "new_name": "Rva00887020Narrow",
+  "before_sha256": "3937bec92294ea863e5809a0fac327b394700d765a212bdcf826cff86ff32df0",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's toupper directly because the static helper Rva00887020Narrow stood in another file; in one unit it calls the helper, which calls toupper. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseFormatVa.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "_vsnprintf",
+  "new_name": "Rva00887040Narrow",
+  "before_sha256": "f6e88772df26f9ccd35ffd906ebdc6763b3bd6462aabb18e874dff703b6d117f",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's _vsnprintf directly because the static helper Rva00887040Narrow stood in another file; in one unit it calls the helper, which calls _vsnprintf. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseFormatVa.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "vswprintf",
+  "new_name": "Rva00887060Wide",
+  "before_sha256": "f6e88772df26f9ccd35ffd906ebdc6763b3bd6462aabb18e874dff703b6d117f",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. The string function called the C runtime's vswprintf directly because the static helper Rva00887060Wide stood in another file; in one unit it calls the helper, which calls vswprintf. The helper's ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseToLower.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "towlower",
+  "new_name": "Rva00886FE0",
+  "before_sha256": "0ee11e27b908fd6f5e8371fa5f252371abf7e5309c0bab6fc5e1d07c15dc27b9",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. towlower is still called, by its own helper in StringBase.cpp. The checker pairs the removed direct call with the neighbouring iswspace helper Rva00886FE0, whose ledger name is unchanged."
+ },
+ {
+  "old_path": "game/Libraries/Source/string/StringBaseToUpper.cpp",
+  "new_path": "game/Libraries/Source/string/StringBase.cpp",
+  "old_name": "towupper",
+  "new_name": "Rva00886FE0",
+  "before_sha256": "6915de6d6da62216683c5fc3aa110b327f1134b43aac073b43e031734124fee0",
+  "after_sha256": "708c03a893a8a80604603e7845a99f9bb568451fd2f4d57b4b201cc1471cf510",
+  "evidence": "targets/game/reverse/identity_evidence/string-library-stringbase.md",
+  "reason": "Not a rename. towupper is still called, by its own helper in StringBase.cpp. The checker pairs the removed direct call with the neighbouring iswspace helper Rva00886FE0, whose ledger name is unchanged."
  }
 ]
