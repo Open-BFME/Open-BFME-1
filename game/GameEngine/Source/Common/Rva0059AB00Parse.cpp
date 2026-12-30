@@ -63,3 +63,12 @@ void Rva0059AB00::parse( INI *ini, Gen_00489270 *list )
 	ini->initFromINI( nugget, &Rva0059AB00FieldParse );
 	list->m( (int)nugget );
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?parse@Rva0059AB00@@SAXPAVINI@@PAVGen_00489270@@@Z" )();
+// ?createButtonFlashTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createButtonFlashTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?parse@Rva0059AB00@@SAXPAVINI@@PAVGen_00489270@@@Z" )();
+}

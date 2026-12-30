@@ -112,3 +112,12 @@ void BfmeQ1076::bfmeG1076(int)
 	BFME_GLOBAL_AT(BfmeMessageStream *, &TheMessageStream)->appendMessage(0x1D);
 	__identifier("?_bfme_showCampaignReview@@YA_NXZ")();
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeG1076@BfmeQ1076@@QAEXH@Z" )();
+// ?rva005780E0@BfmeAptScreenScoreScreen@@QAEXPBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva005780E0@BfmeAptScreenScoreScreen@@QAEXPBD@Z" )()
+{
+	__identifier( "?bfmeG1076@BfmeQ1076@@QAEXH@Z" )();
+}

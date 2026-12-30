@@ -126,3 +126,12 @@ void BfmeAptScreenPalantir::_bfme_onBttnObserveNextPlayer( const char *name )
 	(void)name;
 	ThePlayerList->observeNextPlayer( true );
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?_bfme_stopGameMovie@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+// ?_bfme_stopGameMovie@BfmeAptScreenMainMenu@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_stopGameMovie@BfmeAptScreenMainMenu@@QAEXXZ" )()
+{
+	__identifier( "?_bfme_stopGameMovie@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+}

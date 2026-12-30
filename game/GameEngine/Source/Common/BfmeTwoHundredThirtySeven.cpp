@@ -105,3 +105,12 @@ void BfmeThingMH::bfmeMarkMH(int at, unsigned short *out, unsigned char skip)
 	if (m_bfmeTable[at] != 0)
 		*out = 0x31;
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeMarkMH@BfmeThingMH@@QAEXHPAGE@Z" )();
+// ?rva00570260@BfmeAptScreenScoreScreen@@QAEXHPAD_N@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva00570260@BfmeAptScreenScoreScreen@@QAEXHPAD_N@Z" )()
+{
+	__identifier( "?bfmeMarkMH@BfmeThingMH@@QAEXHPAGE@Z" )();
+}

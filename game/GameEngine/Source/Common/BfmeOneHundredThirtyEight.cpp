@@ -62,3 +62,12 @@ void Gen_00598F70::bfmeReset(int unused)
 
 	m_bfmeReady = 1;
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeReset@Gen_00598F70@@QAEXH@Z" )();
+// ?_bfme_onInitialized@BfmeAptScreenSpellStore@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_onInitialized@BfmeAptScreenSpellStore@@QAEXXZ" )()
+{
+	__identifier( "?bfmeReset@Gen_00598F70@@QAEXH@Z" )();
+}

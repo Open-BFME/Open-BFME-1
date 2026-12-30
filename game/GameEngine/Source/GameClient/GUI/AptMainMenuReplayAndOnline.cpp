@@ -39,3 +39,18 @@ void BfmeAptScreenMainMenu::_bfme_onlineButtonPressed( const char *name )
 	( (Rva0051D590 *)this )->first();
 	StartPatchCheck( true );
 }
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?_bfme_loadReplay@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+// ?_bfme_loadReplay@BfmeAptScreenMainMenu@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_loadReplay@BfmeAptScreenMainMenu@@QAEXXZ" )()
+{
+	__identifier( "?_bfme_loadReplay@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+}
+extern "C" void __cdecl __identifier( "?_bfme_onlineButtonPressed@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+// ?_bfme_onlineButtonPressed@BfmeAptScreenMainMenu@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_onlineButtonPressed@BfmeAptScreenMainMenu@@QAEXXZ" )()
+{
+	__identifier( "?_bfme_onlineButtonPressed@BfmeAptScreenMainMenu@@QAEXPBD@Z" )();
+}

@@ -104,3 +104,18 @@ int BfmeH1066::bfmeHandle1066(
 
 	return 1;
 }
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeGo1066B@BfmeH1066@@QAEXH@Z" )();
+// ?_bfme_onInitialized@BfmeAptScreenMainMenu@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_onInitialized@BfmeAptScreenMainMenu@@QAEXXZ" )()
+{
+	__identifier( "?bfmeGo1066B@BfmeH1066@@QAEXH@Z" )();
+}
+extern "C" void __cdecl __identifier( "?bfmeGo1066A@BfmeH1066@@QAEXH@Z" )();
+// ?_bfme_onBttnClose@BfmeAptScreenSpellStore@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?_bfme_onBttnClose@BfmeAptScreenSpellStore@@QAEXXZ" )()
+{
+	__identifier( "?bfmeGo1066A@BfmeH1066@@QAEXH@Z" )();
+}

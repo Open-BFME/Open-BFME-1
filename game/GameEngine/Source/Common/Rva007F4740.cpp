@@ -33,3 +33,12 @@ void __cdecl Rva007F4740::bfmeCbBZC(void *, Rva007F4740Context *context)
 {
 	static_cast<Rva007F4740Slot *>(context)->slot0()->forwardSentinel();
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeCbBZC@Rva007F4740@@SAXPAXPAVRva007F4740Context@@@Z" )();
+// _bfmeCbBZC absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl bfmeCbBZC()
+{
+	__identifier( "?bfmeCbBZC@Rva007F4740@@SAXPAXPAVRva007F4740Context@@@Z" )();
+}

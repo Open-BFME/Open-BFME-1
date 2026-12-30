@@ -31,3 +31,30 @@ void __cdecl Rva009C3CF0(const short *coeffs, const short *quant, short *out)
 		memset(out, 0, 128);
 	}
 }
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?Rva009C2CE0@@YAXPBF0PAF@Z" )();
+// ?Rva009C2CE0@@YAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva009C2CE0@@YAXXZ" )()
+{
+	__identifier( "?Rva009C2CE0@@YAXPBF0PAF@Z" )();
+}
+extern "C" void __cdecl __identifier( "?Rva009C3CF0@@YAXPBF0PAF@Z" )();
+// ?Rva009C3CF0@@YAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva009C3CF0@@YAXXZ" )()
+{
+	__identifier( "?Rva009C3CF0@@YAXPBF0PAF@Z" )();
+}
+extern "C" void __cdecl __identifier( "?Rva009C3D50@@YAXPBF0PAF@Z" )();
+// ?Rva009C3D50@@YAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva009C3D50@@YAXXZ" )()
+{
+	__identifier( "?Rva009C3D50@@YAXPBF0PAF@Z" )();
+}
+extern "C" void __cdecl __identifier( "?Rva009C80C0@@YAXPBF0PAF@Z" )();
+// ?Rva009C80C0@@YAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva009C80C0@@YAXXZ" )()
+{
+	__identifier( "?Rva009C80C0@@YAXPBF0PAF@Z" )();
+}

@@ -102,3 +102,30 @@ S4_PARSE_WITH_FIELDS( 0059C4C0, 10, S4_NO_TAIL )
 S4_PARSE_WITH_FIELDS( 0059CB30, 8, S4_NO_TAIL )
 S4_PARSE_WITH_FIELDS( 0059F280, 6, S4_TAIL_16 )
 S4_PARSE_WITH_FIELDS( 0059F630, 6, S4_TAIL_16 )
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?s4parseFields0059CB30@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createFlashTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createFlashTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parseFields0059CB30@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parseFields0059C4C0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createWinFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createWinFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parseFields0059C4C0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parseFields0059F630@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createScoreScaleUpTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createScoreScaleUpTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parseFields0059F630@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parseFields0059F280@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createScaleUpTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createScaleUpTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parseFields0059F280@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}

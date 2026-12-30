@@ -86,3 +86,24 @@ S5_PARSE( 0059DE10, ,
 S5_PARSE_VFT( 0059FB50,
 	m_00 = &__identifier("??_7Rva0059FB40TailDtor@@6B@"); m_10 = 0; m_14 = 30; m_18 = 7; m_1C = 0; m_20 = 1.0f; m_24 = 0; m_04 = m_14;,
 	int m_10; int m_14; int m_18; char m_1C; float m_20; char m_24; )
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?s5parse0059D9E0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createImageCrossFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createImageCrossFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s5parse0059D9E0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s5parse0059DE10@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createImageFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createImageFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s5parse0059DE10@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s5parse0059FB50@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createSoundFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createSoundFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s5parse0059FB50@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}

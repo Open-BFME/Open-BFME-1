@@ -196,3 +196,12 @@ void BfmeM1020::bfmeGo1020M(int unused)
 	reinterpret_cast<BfmeN1020 *>(TheWindowManager)->bfmeReg1020(this);
 	m_bfmeState = 1;
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeGo1020M@BfmeM1020@@QAEXH@Z" )();
+// ?rva005701D0@BfmeAptScreenScoreScreen@@QAEXPBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva005701D0@BfmeAptScreenScoreScreen@@QAEXPBD@Z" )()
+{
+	__identifier( "?bfmeGo1020M@BfmeM1020@@QAEXH@Z" )();
+}

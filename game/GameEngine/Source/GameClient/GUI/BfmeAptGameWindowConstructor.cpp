@@ -67,3 +67,12 @@ extern "C" void * const __identifier("??_7_bfme_AptGameWindow@@6BGen_dtor_004654
 {
 	(void *)&__identifier("?handle@Rva00465420@@WCBI@AEXXZ"),
 };
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0_bfme_AptGameWindow@@QAE@PAX@Z" )();
+// ??0BfmeAptScreenLoadScreen@@QAE@PAX@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BfmeAptScreenLoadScreen@@QAE@PAX@Z" )()
+{
+	__identifier( "??0_bfme_AptGameWindow@@QAE@PAX@Z" )();
+}

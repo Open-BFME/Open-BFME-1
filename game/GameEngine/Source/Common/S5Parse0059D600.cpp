@@ -69,3 +69,12 @@ void s5parse0059D600( INI *ini, Gen_00489270 *sink )
 	record->m_04 = record->m_14;
 	sink->m( (int)record );
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?s5parse0059D600@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createFullFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createFullFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s5parse0059D600@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}

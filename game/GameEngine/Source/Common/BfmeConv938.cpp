@@ -76,3 +76,12 @@ void __fastcall bfmeGo938H(BfmeThing938H *t)
 #pragma comment(linker, "/alternatename:?bfmeCall938D@@YAXPAD0@Z=?loadSubsystemFiles@INI@@SA_NPBDPAX@Z")
 #pragma comment(linker, "/alternatename:?bfmeCall938C@@YAXHHH@Z=?showAptSaveLoad@@YAXPAXHD@Z")
 #pragma comment(linker, "/alternatename:?g_bfme938FnD@@3PADA=?parseAnim2DDefinition@INI@@SAXPAV1@@Z")
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeGo938C@@YGXPAX@Z" )();
+// ?rva00570200@BfmeAptScreenScoreScreen@@QAEXPBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva00570200@BfmeAptScreenScoreScreen@@QAEXPBD@Z" )()
+{
+	__identifier( "?bfmeGo938C@@YGXPAX@Z" )();
+}

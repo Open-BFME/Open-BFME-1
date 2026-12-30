@@ -58,3 +58,12 @@ Rva0059AA90::~Rva0059AA90()
 {
 	m_0C = 0;
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??1Rva0059AA90@@UAE@XZ" )();
+// ??1ButtonFlashTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1ButtonFlashTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059AA90@@UAE@XZ" )();
+}

@@ -308,3 +308,12 @@ Open2Rec81C6B0::Open2Rec81C6B0( const Open2Rec81C6B0 &other )
 	: m_at00( other.m_at00 ), m_at04( other.m_at04 ), m_at08( other.m_at08 ), m_at0c( other.m_at0c ), m_at10( other.m_at10 ), m_at14( other.m_at14 ), m_at18( other.m_at18 )
 {
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Open2Rec6270C0@@QAE@ABV0@@Z" )();
+// ??0BfmeErasedValue_00627200@@QAE@ABV0@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BfmeErasedValue_00627200@@QAE@ABV0@@Z" )()
+{
+	__identifier( "??0Open2Rec6270C0@@QAE@ABV0@@Z" )();
+}

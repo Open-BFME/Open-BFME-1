@@ -424,3 +424,24 @@ Geometry::Geometry()
 	m_18 = 0;
 	m_44 = 8;
 }
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??0Rva00489210@@QAE@XZ" )();
+// ??0BfmeBase1137C@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BfmeBase1137C@@QAE@XZ" )()
+{
+	__identifier( "??0Rva00489210@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??0Rva00489210@@QAE@XZ" )();
+// ??0BfmeBase1140A@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??0BfmeBase1140A@@QAE@XZ" )()
+{
+	__identifier( "??0Rva00489210@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
+// ??1CountUpTransitionBase@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1CountUpTransitionBase@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
+}

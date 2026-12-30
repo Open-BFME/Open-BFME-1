@@ -1313,3 +1313,12 @@ void __cdecl Rva009B6D80(Rva009B6D80Context *context, unsigned char *source, uns
 		}
 	}
 }
+
+// Other files register or call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?Rva009B6D80@@YAXPAURva009B6D80Context@@PAE1IIIPBI@Z" )();
+// ?Rva009B6D80@@YAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?Rva009B6D80@@YAXXZ" )()
+{
+	__identifier( "?Rva009B6D80@@YAXPAURva009B6D80Context@@PAE1IIIPBI@Z" )();
+}

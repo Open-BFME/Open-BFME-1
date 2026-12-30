@@ -188,3 +188,30 @@ S4Parsed0059F980::S4Parsed0059F980() : m_14( (m_00 = &g_s4Head0059F980, 30) )
 	m_2C = -1;
 	m_09 = 1;
 }
+
+// Other files register or call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?s4parse0059F980@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createScreenFadeTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createScreenFadeTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parse0059F980@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parse0059E860@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createMainMenuScaleUpTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createMainMenuScaleUpTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parse0059E860@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parse0059BDE0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createCountUpTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createCountUpTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parse0059BDE0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
+extern "C" void __cdecl __identifier( "?s4parse0059E290@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+// ?createMainMenuMediumScaleUpTransition@@YAPAVTransition@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?createMainMenuMediumScaleUpTransition@@YAPAVTransition@@XZ" )()
+{
+	__identifier( "?s4parse0059E290@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
+}
