@@ -14,6 +14,17 @@
 // erase target account for every non-trivial member in the 0x58-byte record.
 #include "PreRTS.h"
 #include "Common/INI.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+
+// A slot the reference class declares with an Xfer argument.
+#define BFME_TABLE_SLOT_XFER( METHOD, BASE, SYMBOL )                          \
+	virtual void METHOD( Xfer *xfer )                                         \
+	{                                                                         \
+		struct __single_inheritance Body {};                                  \
+		union { void (*symbol)(); void (Body::*member)( Xfer * ); } call;     \
+		call.symbol = &__identifier( SYMBOL );                                \
+		(reinterpret_cast<Body *>(BASE::tableSelf())->*call.member)( xfer );  \
+	}
 #include <vector>
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
@@ -40,6 +51,13 @@ private:
 	char m_unmodelled3C[ 0x78 ];
 };
 
+// Retail's table at 0x010E8F38: deleting destructor, an empty body, a constant
+// getter, and xfer in the fourth slot. The reference Snapshot starts with crc,
+// so the first three slots are filled here under the names it declares.
+extern "C" void __identifier( "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "?Rva00360A10Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?m@Gen_00362bd0@@QAEIXZ" )() throw( ... );
+extern "C" void __identifier( "?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z" )() throw( ... );
 class LivingWorldPlayerArmy : public Snapshot
 {
 public:
@@ -50,9 +68,6 @@ public:
 	Int currentCommandPoints() const;
 	// Takes the index by int * -- PAH in its own mangled name -- not Int *.
 	LivingWorldArmy *findArmy( const AsciiString &name, int *outIndex );
-	virtual void crc( Xfer *xfer );
-	virtual void xfer( Xfer *xfer );
-	virtual void loadPostProcess();
 	AsciiString getName() { return m_name; }
 
 	static const FieldParse m_fieldParseTable[];
@@ -76,6 +91,13 @@ public:
 	Bool m_unmodelled4C;
 	Int m_minCommandPoints;
 	AsciiString m_replenishArmyName;
+
+	BFME_TABLE_BASE
+protected:
+	BFME_TABLE_SLOT_XFER( crc, LivingWorldPlayerArmy, "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )
+	BFME_TABLE_SLOT_XFER( xfer, LivingWorldPlayerArmy, "?Rva00360A10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( loadPostProcess, LivingWorldPlayerArmy, "?m@Gen_00362bd0@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot03, LivingWorldPlayerArmy, "?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z" )
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ThingTemplate.h

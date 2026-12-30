@@ -31,6 +31,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
+#include "../../Include/Common/bfme_money.h"	// Ahead of PreRTS.h, which brings in the reference Money
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #define DEFINE_TERRAIN_LOD_NAMES

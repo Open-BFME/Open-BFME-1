@@ -29,6 +29,7 @@
 // game setup state info
 // Author: Matthew D. Campbell, December 2001
 
+#include "../../Include/Common/bfme_money.h"	// Ahead of PreRTS.h, which brings in the reference Money
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/CRCDebug.h"

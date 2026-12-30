@@ -2,7 +2,7 @@
 // ObjectTypes::ObjectTypes(const AsciiString&). Sibling of the default ctor
 // in ObjectTypes_ctor_Thunk.cpp. Retail copies m_listName at +4 through an
 // out-of-line copy ctor, then zeroes the three-word vector overlay at +8.
-// The empty base destructor is what gives the constructor its SEH frame
+// The base destructor is what gives the constructor its SEH frame
 // (same trick as AttackNugget_ctor_Thunk.cpp).
 
 #include "../../../Include/Common/bfme_table_slot.h"
@@ -50,14 +50,16 @@ private:
 	void *m_data;
 };
 
-class ObjectTypesBase
+// The base is Snapshot itself, whose destructor is virtual: retail's cleanup
+// jumps to 0x0005C520 with the object pointer unchanged.
+class __declspec( novtable ) Snapshot
 {
 public:
-	~ObjectTypesBase();
+	virtual ~Snapshot();
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ObjectTypes.h
-class ObjectTypes : public ObjectTypesBase
+class ObjectTypes : public Snapshot
 {
 public:
 	ObjectTypes(const AsciiString &listName);

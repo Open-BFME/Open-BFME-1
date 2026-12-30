@@ -41,6 +41,7 @@
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
+#include "../../Include/Common/bfme_money.h"	// Ahead of PreRTS.h, which brings in the reference Money
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 //-----------------------------------------------------------------------------

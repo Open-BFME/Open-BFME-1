@@ -227,3 +227,20 @@ Rva0051EF70FunctorHolder::~Rva0051EF70FunctorHolder()
 	call.symbol = &__identifier( "??1Rva00522E00RefPtr40@@QAE@XZ" );
 	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
 }
+
+// Money's deleting destructor at 0x000CD530 calls this name.
+extern "C" void __identifier( "?m@Gen_000cbae0@@QAEXXZ" )() throw( ... );
+
+class __declspec( novtable ) Money
+{
+protected:
+	virtual ~Money();
+};
+
+// ??1Money@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+Money::~Money()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?m@Gen_000cbae0@@QAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}

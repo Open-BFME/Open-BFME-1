@@ -28,16 +28,17 @@ private:
 
 // The frame is an unwind frame with one state, which means something already
 // constructed has to be torn down if the array constructor throws. The vtable
-// store is the only other thing the body does, so the something is an empty
-// base with a destructor: it contributes no layout, which is why the array
-// still starts at +4.
-class BfmeDelayedLuaEventListBase
+// store is the only other thing the body does, so the something is a base
+// that shares the vtable pointer, which is why the array starts at +4.
+// The base is Snapshot itself, whose destructor is virtual: retail's cleanup
+// jumps to 0x0005C520 with the object pointer unchanged.
+class __declspec( novtable ) Snapshot
 {
 public:
-	~BfmeDelayedLuaEventListBase(void);
+	virtual ~Snapshot();
 };
 
-class DelayedLuaEventList : public BfmeDelayedLuaEventListBase
+class DelayedLuaEventList : public Snapshot
 {
 public:
 	DelayedLuaEventList(void);

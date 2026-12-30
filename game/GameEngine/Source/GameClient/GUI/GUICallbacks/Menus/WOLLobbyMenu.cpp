@@ -41,6 +41,7 @@
 #define PlayerInfo() PlayerInfo( const PlayerInfo &other ); PlayerInfo()
 // Declare the destructor: retail's body is 0x004F9850 (GameSpyGroupRoomDestructorThunk.cpp).
 #define GameSpyGroupRoom() ~GameSpyGroupRoom(); GameSpyGroupRoom()
+#include "../../../../../Include/Common/bfme_money.h"	// Ahead of PreRTS.h, which brings in the reference Money
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/GameEngine.h"

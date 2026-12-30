@@ -15,6 +15,14 @@ private:
 	float m_high;
 };
 
+// The base is Snapshot itself, whose destructor is virtual: retail's cleanup
+// jumps to 0x0005C520 with the object pointer unchanged.
+class __declspec( novtable ) Snapshot
+{
+public:
+	virtual ~Snapshot();
+};
+
 namespace FXParticleSystem {
 
 struct RandomAlphaKeyframe
@@ -30,13 +38,6 @@ struct RandomAlphaKeyframe
 };
 
 class Xfer;
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
-class Snapshot
-{
-protected:
-	~Snapshot();
-};
 
 class DefaultAlphaModuleInfo : public Snapshot
 {

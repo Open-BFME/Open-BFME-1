@@ -64,6 +64,7 @@ public:
 };
 
 extern "C" void __identifier("?Update@Rva008C3EC0State@@QAEXXZ")() throw(...);
+extern "C" void __cdecl __identifier("??3Rva00891650HeaderedDelete@@SAXPAXI@Z")(void *, unsigned int);
 class BfmeNestedBE : public BfmeBaseAAA
 {
 public:
@@ -83,7 +84,11 @@ public:
 		return block;
 	}
 
-	void operator delete(void *block);
+	// Retail passes the size, 0x64, to the shared sized delete at 0x00891650.
+	void operator delete(void *block, unsigned int bytes)
+	{
+		__identifier("??3Rva00891650HeaderedDelete@@SAXPAXI@Z")(block, bytes);
+	}
 
 	int m_bfme08;
 	BfmeStrAAA m_bfme0c;

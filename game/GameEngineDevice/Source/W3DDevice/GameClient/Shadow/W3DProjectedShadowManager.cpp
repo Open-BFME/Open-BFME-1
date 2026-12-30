@@ -108,10 +108,10 @@ static void markListUnused(W3DProjectedShadow *shadow)
 }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/Shadow.h
-class ProjectedShadowManager
+class __declspec( novtable ) ProjectedShadowManager
 {
 public:
-	~ProjectedShadowManager();
+	virtual ~ProjectedShadowManager();
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include/W3DDevice/GameClient/W3DProjectedShadow.h
