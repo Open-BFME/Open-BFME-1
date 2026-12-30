@@ -32,6 +32,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/RandomValue.h"
 #include "GameClient/Shell.h"
@@ -427,7 +428,7 @@ WindowLayout *Shell::getOptionsLayout( Bool create )
 void Shell::destroyOptionsLayout() {
 	if (m_optionsLayout != NULL) {
 		m_optionsLayout->destroyWindows();
-		m_optionsLayout->deleteInstance();
+		deleteUnpooled( m_optionsLayout );
 		m_optionsLayout = NULL;
 	}
 }

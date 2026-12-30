@@ -33,6 +33,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/AudioEventRTS.h"
 #include "Common/PlayerList.h"
@@ -498,7 +499,7 @@ static void closeRightClickMenu(GameWindow *win)
 		if(!winLay)
 			return;
 		winLay->destroyWindows();					
-		winLay->deleteInstance();
+		deleteUnpooled( winLay );
 		winLay = NULL;
 
 	}

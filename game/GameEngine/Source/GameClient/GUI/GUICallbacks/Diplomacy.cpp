@@ -39,6 +39,7 @@
 #include "StringInline.h"
 bool operator==(const AsciiString &, const AsciiString &);
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/GlobalData.h"
 #include "Common/MultiplayerSettings.h"
@@ -431,7 +432,7 @@ void ResetDiplomacy( void )
 	{
 		TheInGameUI->unregisterWindowLayout(theLayout);
 		theLayout->destroyWindows();
-		theLayout->deleteInstance();
+		deleteUnpooled( theLayout );
 		InitBuddyControls(-1);
 	}
 	theLayout = NULL;

@@ -59,6 +59,7 @@
 // retail-equal copies carry the name. Inlined calls are unchanged.
 #define getMachine getMachine_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/PerfTimer.h"
 #include "Common/Team.h"
@@ -542,13 +543,13 @@ void AIGuardRetaliateInnerState::onExit( StateExitType status )
 	if (m_attackState) 
 	{
 		m_attackState->onExit(status);
-		m_attackState->deleteInstance();
+		deleteUnpooled( m_attackState );
 		m_attackState = NULL;
 	}
 	else if (m_enterState)
 	{
 		m_enterState->onExit(status);
-		m_enterState->deleteInstance();
+		deleteUnpooled( m_enterState );
 		m_enterState = NULL;
 	}
 	
@@ -661,7 +662,7 @@ void AIGuardRetaliateOuterState::onExit( StateExitType status )
 	if (m_attackState) 
 	{
 		m_attackState->onExit(status);
-		m_attackState->deleteInstance();
+		deleteUnpooled( m_attackState );
 		m_attackState = NULL;
 	}
 }
@@ -912,7 +913,7 @@ void AIGuardRetaliateAttackAggressorState::onExit( StateExitType status )
 	if (m_attackState) 
 	{
 		m_attackState->onExit(status);
-		m_attackState->deleteInstance();
+		deleteUnpooled( m_attackState );
 		m_attackState = NULL;
 	}
 

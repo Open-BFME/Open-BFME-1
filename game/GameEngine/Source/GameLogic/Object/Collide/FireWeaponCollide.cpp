@@ -39,6 +39,7 @@
 // copies carry the name. Inlined calls are unchanged.
 #define getFireWeaponCollideModuleData getFireWeaponCollideModuleData_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 #define DEFINE_OBJECT_STATUS_NAMES
 #include "Common/Xfer.h"
 #include "GameLogic/Object.h"
@@ -80,7 +81,7 @@ void FireWeaponCollideModuleData::buildFieldParse(MultiIniFieldParse& p)
 FireWeaponCollide::~FireWeaponCollide( void )
 {
 	if (m_collideWeapon)
-		m_collideWeapon->deleteInstance();
+		deleteUnpooled( m_collideWeapon );
 }
 
 //-------------------------------------------------------------------------------------------------

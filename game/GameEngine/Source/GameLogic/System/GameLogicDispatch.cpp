@@ -33,6 +33,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/CRCDebug.h"
 #include "Common/GameAudio.h"
@@ -216,7 +217,7 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 	if(m_background)
 	{
 		m_background->destroyWindows();
-		m_background->deleteInstance();
+		deleteUnpooled( m_background );
 		m_background = NULL;
 	}
 

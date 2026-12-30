@@ -56,6 +56,7 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/AudioAffect.h"
 #include "Common/AudioEventRTS.h"
@@ -989,7 +990,7 @@ void finishSinglePlayerInit( void )
 
 	//
 	s_blankLayout->destroyWindows();
-	s_blankLayout->deleteInstance();
+	deleteUnpooled( s_blankLayout );
 	s_blankLayout = NULL;
 
 	// set keyboard focus to main parent

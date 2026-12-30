@@ -32,6 +32,7 @@
 // Author: John Ahlquist, November 2001
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -116,7 +117,7 @@ PolygonTrigger::~PolygonTrigger(void)
 		while (cur) {
 			next = cur->getNext();
 			cur->setNextPoly(NULL); // prevents recursion. 
-			cur->deleteInstance();
+			deleteUnpooled( cur );
 			cur = next; 
 		}
 	}
@@ -228,7 +229,7 @@ Bool PolygonTrigger::ParsePolygonTriggersDataChunk(DataChunkInput &file, DataChu
 		if (numPoints<2) {
 			DEBUG_LOG(("Deleting polygon trigger '%s' with %d points.\n", 
 					pTrig->getTriggerName().str(), numPoints));
-			pTrig->deleteInstance();
+			deleteUnpooled( pTrig );
 			continue;
 		}
 		if (pPrevTrig) {
@@ -359,7 +360,7 @@ void PolygonTrigger::deleteTriggers(void)
 	PolygonTrigger *pList = ThePolygonTriggerListPtr;	
 	ThePolygonTriggerListPtr = NULL;
 	s_currentID = 1;
-	pList->deleteInstance();
+	deleteUnpooled( pList );
 }
 
 /**

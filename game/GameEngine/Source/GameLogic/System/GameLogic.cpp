@@ -52,6 +52,7 @@
 #endif
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 #include "Common/Overridable.h"
 #undef deleteOverrides
 #undef deleteOverrides_
@@ -646,7 +647,7 @@ GameLogic::~GameLogic()
 	if (m_background)
 	{
 		m_background->destroyWindows();
-		m_background->deleteInstance();
+		deleteUnpooled( m_background );
 		m_background = NULL;
 	}
 

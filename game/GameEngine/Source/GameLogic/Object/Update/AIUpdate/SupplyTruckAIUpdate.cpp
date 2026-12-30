@@ -45,6 +45,7 @@
 // into a declaration so calls bind to the retail body 0x000D86C0.
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -329,7 +330,7 @@ public:
 // ??1SupplyTruckAIUpdate@@ present-unmatched
 SupplyTruckAIUpdate::~SupplyTruckAIUpdate( void )
 {
-	m_supplyTruckStateMachine->deleteInstance();
+	deleteUnpooled( m_supplyTruckStateMachine );
 } 
 
 

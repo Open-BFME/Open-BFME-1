@@ -39,6 +39,7 @@
 // access flip held across the include chain; no header or shim is touched.
 #define protected public
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -186,7 +187,7 @@ TerrainTypeCollection::~TerrainTypeCollection( void )
 		temp = m_terrainList->friend_getNext();
 
 		// delete the head of the type list
-		m_terrainList->deleteInstance();
+		deleteUnpooled( m_terrainList );
 
 		// set the new head of the type list
 		m_terrainList = temp;

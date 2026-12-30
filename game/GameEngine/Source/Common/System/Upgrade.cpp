@@ -34,6 +34,7 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #define DEFINE_VETERANCY_NAMES
 #include "Common/Upgrade.h"
@@ -214,7 +215,7 @@ UpgradeCenter::~UpgradeCenter( void )
 		next = m_upgradeList->friend_getNext();
 
 		// delete head of list
-		m_upgradeList->deleteInstance();
+		deleteUnpooled( m_upgradeList );
 
 		// set head to next element
 		m_upgradeList = next;

@@ -31,6 +31,7 @@
 
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is the 12-byte body at 0x007EFFF0, which calls the CRT free import thunk.
@@ -268,7 +269,7 @@ GameFont *FontLibrary::getFont( AsciiString name, Int pointSize, Bool bold )
 	{
 
 		DEBUG_CRASH(( "getFont: Unable to load font data pointer '%s'\n", name ));
-		font->deleteInstance();
+		deleteUnpooled( font );
 		return NULL;
 
 	}  // end if
