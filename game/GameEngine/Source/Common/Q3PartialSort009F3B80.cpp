@@ -31,3 +31,14 @@ void Gen009F3B80(Q3SortElem8 *first, Q3SortElem8 *middle,
 	}
 	__identifier("??$sort_heap@PAUS4SortElem8@@US4Cmp009F34B0@@@_STL@@YAXPAUS4SortElem8@@0US4Cmp009F34B0@@@Z")(first, middle, comp);
 }
+
+struct Q3SortCompare
+{
+	int m_v;
+};
+
+// The name callers use. Only a jump: retail has one body, the one above.
+void Gen009F3B80( Q3SortElem8 *first, Q3SortElem8 *middle, Q3SortElem8 *last, int depth, Q3SortCompare comp )
+{
+	Gen009F3B80( (Q3SortElem8 *)first, (Q3SortElem8 *)middle, (Q3SortElem8 *)last, depth, comp.m_v );
+}

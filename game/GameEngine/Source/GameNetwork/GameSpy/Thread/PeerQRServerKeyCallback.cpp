@@ -172,7 +172,7 @@ static __forceinline Bool isHostingLocalView(const PeerThreadClass *t)
 	return *reinterpret_cast<const Bool *>(reinterpret_cast<const char *>(t) + 0xac);
 }
 
-static void QRServerKeyCallback
+void QRServerKeyCallback
 (
 	PEER peer,
 	int key,

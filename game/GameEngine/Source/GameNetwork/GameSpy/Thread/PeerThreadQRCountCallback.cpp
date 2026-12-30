@@ -35,7 +35,7 @@ public:
 };
 
 // ?QRCountCallback@@YAHPAXW4qr2_key_type@@0@Z
-static int QRCountCallback( PEER peer, qr2_key_type type, void *param )
+int QRCountCallback( PEER peer, qr2_key_type type, void *param )
 {
 	PeerThreadClass *t = (PeerThreadClass *)param;
 	if (t)

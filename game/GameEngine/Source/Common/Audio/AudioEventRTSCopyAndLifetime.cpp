@@ -97,6 +97,7 @@ public:
 	AudioEventRTS(const AsciiString &eventName, const Coord3D *positionOfAudio, int timeOfDay);
 	AudioEventRTS(const AudioEventRTS &right);
 	AudioEventRTS &operator=(const AudioEventRTS &right);
+	AudioEventRTS &assign(const AudioEventRTS &right);
 	virtual ~AudioEventRTS();
 	void commonInit(void);
 	void bfmeReset000B25B0(const AsciiString &eventName);
@@ -353,4 +354,10 @@ void AudioEventRTS::bfmeReset000B25B0(const AsciiString &eventName)
 	commonInit();
 	m_eventName = eventName;
 	m_eventInfo.clear();
+}
+
+// The name callers use. Only a jump: retail has one body, the one above.
+AudioEventRTS &AudioEventRTS::assign(const AudioEventRTS &right)
+{
+	return *this = right;
 }

@@ -122,7 +122,7 @@ private:
 	Bool m_isHosting;                                      // retail +0xAC
 };
 
-static void QRPlayerKeyCallback
+void QRPlayerKeyCallback
 (
 	PEER peer,
 	int key,

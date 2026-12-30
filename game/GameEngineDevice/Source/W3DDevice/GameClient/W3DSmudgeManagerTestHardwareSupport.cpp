@@ -492,3 +492,15 @@ bool Rva00722640W3DSmudgeManager::testHardwareSupport(void)
 
 	return m_hardwareSupportStatus == SMUDGE_SUPPORT_YES;
 }
+
+class W3DSmudgeManager
+{
+private:
+	bool testHardwareSupport(void);
+};
+
+// The name callers use. Only a jump: retail has one body, the one above.
+bool W3DSmudgeManager::testHardwareSupport(void)
+{
+	return ((Rva00722640W3DSmudgeManager *)this)->testHardwareSupport();
+}

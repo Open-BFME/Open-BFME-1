@@ -32,6 +32,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME's placement operator delete is one shared 12-byte body that calls the
 // CRT free import directly; ZH's macro routes it through ::operator delete,
@@ -210,7 +211,7 @@ static Bool ParseObjectDataChunk(DataChunkInput &file, DataChunkInfo *info, void
 		m_supplyPositions.push_back(loc);
 	}
 
-	pThisOne->deleteInstance();
+	deleteUnpooled( pThisOne );
 	return TRUE;
 }
 
@@ -225,7 +226,7 @@ Bool ParseObjectsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *user
 // referenced by the old C++ ParseObjectsDataChunk body; retail reaches them via MASM).
 static Bool (*s_bfmeKeepParseObjectDataChunk)(DataChunkInput &, DataChunkInfo *, void *) = ParseObjectDataChunk;
 
-static Bool ParseWorldDictDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+Bool ParseWorldDictDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
 {
 	worldDict = file.readDict();
 	return true;
@@ -273,7 +274,7 @@ static Bool ParseSizeOnly(DataChunkInput &file, DataChunkInfo *info, void *userD
 	return true;
 }
 
-static Bool ParseSizeOnlyInChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+Bool ParseSizeOnlyInChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
 {
 	return ParseSizeOnly(file, info, userData);
 }
@@ -335,7 +336,7 @@ static __forceinline void deleteWaypointMap(WaypointMap *waypoints)
 	::operator delete(waypoints);
 }
 
-static void resetMap( void )
+void resetMap( void )
 {
 	if (m_data)
 	{
@@ -842,7 +843,7 @@ Image *getMapPreviewImage( AsciiString mapName )
 	Region2D uv;
 	mapPreviewImage = TheMappedImageCollection->findImageByName("MapPreview");
 	if(mapPreviewImage)
-		mapPreviewImage->deleteInstance();
+		deleteUnpooled( mapPreviewImage );
 	
 	mapPreviewImage = TheMappedImageCollection->newImage();
 	mapPreviewImage->setName("MapPreview");
@@ -873,7 +874,7 @@ Image *getMapPreviewImage( AsciiString mapName )
 			file.registerParser( AsciiString("MapPreview"), AsciiString::TheEmptyString, parseMapPreviewChunk );
 			if (!file.parse(NULL)) {
 				DEBUG_ASSERTCRASH(false,("Unable to read MapPreview info."));
-				mapPreviewImage->deleteInstance();
+				deleteUnpooled( mapPreviewImage );
 				return NULL;
 			}
 		}
@@ -881,7 +882,7 @@ Image *getMapPreviewImage( AsciiString mapName )
 	}
 	else
 	{
-		mapPreviewImage->deleteInstance();
+		deleteUnpooled( mapPreviewImage );
 		return NULL;
 	}
 	

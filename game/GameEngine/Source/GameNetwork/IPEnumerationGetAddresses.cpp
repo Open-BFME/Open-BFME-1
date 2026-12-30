@@ -156,3 +156,15 @@ EnumeratedIP *Rva00624C80IPEnumeration::getAddresses()
 
 	return m_IPlist;
 }
+
+class IPEnumeration
+{
+public:
+	EnumeratedIP *getAddresses();
+};
+
+// The name callers use. Only a jump: retail has one body, the one above.
+EnumeratedIP *IPEnumeration::getAddresses()
+{
+	return ( ( Rva00624C80IPEnumeration * )this )->getAddresses();
+}

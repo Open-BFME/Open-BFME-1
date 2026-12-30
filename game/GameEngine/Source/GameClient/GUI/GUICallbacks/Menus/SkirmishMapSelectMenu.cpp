@@ -34,6 +34,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "Common/GameEngine.h"
 #include "Common/MessageStream.h"
@@ -85,7 +86,7 @@ extern WindowLayout *skirmishMapSelectLayout;
 
 // Tooltips -------------------------------------------------------------------------------
 
-static void mapListTooltipFunc(GameWindow *window,
+void mapListTooltipFunc(GameWindow *window,
 													WinInstanceData *instData,
 													UnsignedInt mouse)
 {
@@ -530,7 +531,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 				showSkirmishGameOptionsUnderlyingGUIElements(TRUE);
 
 				skirmishMapSelectLayout->destroyWindows();
-				skirmishMapSelectLayout->deleteInstance();
+				deleteUnpooled( skirmishMapSelectLayout );
 				skirmishMapSelectLayout = NULL;
 				skirmishPositionStartSpots();
 				//TheShell->pop();
@@ -592,7 +593,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 				skirmishUpdateSlotList();
 
 				skirmishMapSelectLayout->destroyWindows();
-				skirmishMapSelectLayout->deleteInstance();
+				deleteUnpooled( skirmishMapSelectLayout );
 				skirmishMapSelectLayout = NULL;
 					//TheShell->pop();
 

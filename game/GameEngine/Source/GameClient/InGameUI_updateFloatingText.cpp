@@ -174,3 +174,15 @@ void Rva0043F110InGameUI::updateFloatingText( void )
 		it = it->m_next;
 	}
 }
+
+class InGameUI
+{
+protected:
+	void updateFloatingText( void );
+};
+
+// The name callers use. Only a jump: retail has one body, the one above.
+void InGameUI::updateFloatingText( void )
+{
+	((Rva0043F110InGameUI *)this)->updateFloatingText();
+}

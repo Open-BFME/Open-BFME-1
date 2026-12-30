@@ -1125,7 +1125,7 @@ void GameSpyPeerMessageQueue::setSerialAuthResult( SerialAuthResult result ) { m
 
 // Thread_Function is defined in PeerThread_ThreadFunction.cpp (retail 0x0064FB90).
 
-static void qmProfileIDCallback( PEER peer, PEERBool success, const char *nick, int profileID, void *param )
+void qmProfileIDCallback( PEER peer, PEERBool success, const char *nick, int profileID, void *param )
 {
 	Int *i = (Int *)param;
 	if (!i || !success || !nick)
@@ -1450,7 +1450,7 @@ struct BFMEPSRequest : PSRequest
 	char m_bfmeExtension[0x2c];
 };
 
-static void stagingRoomPlayerEnum( PEER peer, PEERBool success, RoomType roomType, int index, const char * nick, int flags, void * param )
+void stagingRoomPlayerEnum( PEER peer, PEERBool success, RoomType roomType, int index, const char * nick, int flags, void * param )
 {
 	DEBUG_LOG(("Enum: success=%d, index=%d, nick=%s, flags=%d\n", success, index, nick, flags));
 	if (!nick || !success)

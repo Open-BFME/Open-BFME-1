@@ -39,7 +39,7 @@ private:
 };
 
 // ?QRTeamKeyCallback@@YAXPAXHH00@Z
-static void QRTeamKeyCallback
+void QRTeamKeyCallback
 (
 	PEER peer,
 	int key,

@@ -46,10 +46,14 @@
 // BFME's PathfindLayer::ClassifyWallCells (0x003FC380) takes no arguments; the Zero
 // Hour header only has classifyWallCells(wallPieces, numPieces). Declare both.
 #define classifyWallCells ClassifyWallCells(void); void classifyWallCells
+// Retail's thunk table has PathfindZoneManager::freeBlocks as protected.
+#define freeBlocks( ARG ) freeBlocks_ZeroHour( ARG ); protected: void freeBlocks( ARG ); private:
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #include "GameLogic/AIPathfind.h"
 #undef classifyWallCells
+#undef freeBlocks
 
 #include "Common/PerfTimer.h"
 #include "Common/Player.h"
@@ -8161,7 +8165,7 @@ Path *Pathfinder::findAttackPath( const Object *obj, const LocomotorSet& locomot
 	m_zoneManager.clearPassableFlags();
 	Path *hPat = findClosestHierarchicalPath(isHuman, locomotorSet, from, victimPos, isCrusher);
 	if (hPat) {
-		hPat->deleteInstance();
+		deleteUnpooled( hPat );
 	}	else {
 		m_zoneManager.setAllPassable();
 	}

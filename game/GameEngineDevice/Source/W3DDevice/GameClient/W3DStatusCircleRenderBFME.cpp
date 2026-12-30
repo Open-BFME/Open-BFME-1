@@ -206,9 +206,12 @@ __forceinline void Rva00726290SetWorld(const Rva00726290Matrix3D &m)
 }
 
 class Rva00726290W3DStatusCircle;
-class W3DStatusCircle
+class __declspec(novtable) W3DStatusCircle
 {
 	friend class Rva00726290W3DStatusCircle;
+
+public:
+	virtual void Render(RenderInfoClass &);
 
 protected:
 	int initData();
@@ -372,4 +375,10 @@ void Rva00726290W3DStatusCircle::Render(RenderInfoClass &)
 			break;
 	}
 	g_rva007A2330Flag = 1;
+}
+
+// The name callers use. Only a jump: retail has one body, the one above.
+void W3DStatusCircle::Render(RenderInfoClass &rinfo)
+{
+	((Rva00726290W3DStatusCircle *)this)->Rva00726290W3DStatusCircle::Render(rinfo);
 }

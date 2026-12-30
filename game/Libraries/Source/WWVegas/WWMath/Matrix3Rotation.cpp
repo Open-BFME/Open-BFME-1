@@ -66,3 +66,16 @@ RotateYFromSinCos emitRotateYFromSinCos( void )
 {
 	return static_cast<RotateYFromSinCos>( &Matrix3::Rotate_Y );
 }
+
+// matrix3.cpp keeps only the constructor for this body; the assignment compiles
+// to the same bytes and retail has one copy.
+class MatchedBodyView {};
+extern "C" void __identifier( "??0Matrix3@@QAE@ABVMatrix3D@@@Z" )() throw( ... );
+
+// ??4Matrix3@@QAEAAV0@ABVMatrix3D@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+Matrix3 &Matrix3::operator=( const Matrix3D &m )
+{
+	union { void ( *symbol )(); Matrix3 &( MatchedBodyView::*member )( const Matrix3D & ); } call;
+	call.symbol = &__identifier( "??0Matrix3@@QAE@ABVMatrix3D@@@Z" );
+	return ( ( ( MatchedBodyView * )( void * )this )->*call.member )( m );
+}

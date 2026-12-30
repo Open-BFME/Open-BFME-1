@@ -431,4 +431,7 @@ int MaterialCollectorClass::Find_Vertex_Material(VertexMaterialClass * mat)
 VertexMaterialClass *(MeshMatDescClass::*const Rva0092EFC0MaterialGetter)(int) const = &MeshMatDescClass::Get_Single_Material;
 VertexMaterialClass *(MeshModelClass::*const Rva0092F010MaterialGetter)(int) const = &MeshModelClass::Get_Single_Material;
 
+// Retail has this inline out of line at 0x007397B0, and two callers use it there.
+void (MaterialInfoClass::*const Rva007397B0MaterialsUnique)() = &MaterialInfoClass::Make_Vertex_Materials_Unique;
+
 // Retail bodies of the names above, matched under another name.

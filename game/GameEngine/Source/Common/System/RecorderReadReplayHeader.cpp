@@ -390,3 +390,9 @@ Bool RecorderClass::testVersionPlayback(AsciiString filename)
 		return TRUE;
 	return FALSE;
 }
+
+// The name callers use. Only a jump: retail has one body, the one above.
+Bool RecorderClass::readReplayHeader(ReplayHeader &header)
+{
+	return ((Rva00099490RecorderClass *)this)->readReplayHeader((Rva00099490RecorderClass::ReplayHeader &)header);
+}

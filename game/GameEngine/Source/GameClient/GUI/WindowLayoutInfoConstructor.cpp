@@ -47,3 +47,32 @@ WindowLayoutInfo::WindowLayoutInfo() :
 {
 	windows.clear();
 }
+
+// window_layout.h holds the file name in a class of its own; retail calls the
+// string bodies for it.
+class MatchedBodyView {};
+extern "C" void __identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?set@?$StringBase@D@@QAEXPBDH@Z" )() throw( ... );
+
+class LayoutFilename
+{
+public:
+	~LayoutFilename();
+	void set( const char *text, int length );
+};
+
+// ??1LayoutFilename@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+LayoutFilename::~LayoutFilename()
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
+	call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
+	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+}
+
+// ?set@LayoutFilename@@QAEXPBDH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+void LayoutFilename::set( const char *text, int length )
+{
+	union { void ( *symbol )(); void ( MatchedBodyView::*member )( const char *, int ); } call;
+	call.symbol = &__identifier( "?set@?$StringBase@D@@QAEXPBDH@Z" );
+	return ( ( ( MatchedBodyView * )( void * )this )->*call.member )( text, length );
+}
