@@ -150,13 +150,13 @@ class Gen_008BD820
 public:
 	~Gen_008BD820(void);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, Gen_008BD820, "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )
 
 private:
 	char m_bfmeHead[0x10 - 4];
 	BfmeChildB *m_bfmeChild;				// +0x10
 public:
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( table4Slot01, Gen_008BD820, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( table4Slot02, Gen_008BD820, "?go@Rva008A2C60@@QAEXXZ" )
 };
@@ -166,13 +166,13 @@ class Gen_008BD880
 public:
 	~Gen_008BD880(void);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, Gen_008BD880, "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )
 
 private:
 	char m_bfmeHead[0x10 - 4];
 	BfmeChildB *m_bfmeChild;				// +0x10
 public:
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot01, Gen_008BD880, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Gen_008BD880, "?go@Rva008A2C60@@QAEXXZ" )
 };
@@ -182,13 +182,13 @@ class Gen_008BD8E0
 public:
 	~Gen_008BD8E0(void);
 
-	virtual void bfmeSlot0(void);
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( bfmeSlot0, Gen_008BD8E0, "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )
 
 private:
 	char m_bfmeHead[0x10 - 4];
 	BfmeChildB *m_bfmeChild;				// +0x10
 public:
-	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( table2Slot01, Gen_008BD8E0, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( table2Slot02, Gen_008BD8E0, "?go@Rva008A2C60@@QAEXXZ" )
 };

@@ -108,3 +108,279 @@ extern "C" void __cdecl __identifier( "??0Rva003631D0String@@QAE@ABV0@@Z" )()
 {
 	__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
 }
+
+// Complete destructors of the classes in HeaderedDeleteDestructors.cpp and
+// SizedDeleteDestructors.cpp, each read from the call in its matched ??_G.
+extern "C" void __cdecl __identifier( "??1Rva00896060Owner@@QAE@XZ" )();
+// ??1Rva00891D40SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00891D40SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva00896060Owner@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?clear@Rva008A30A0Object@@QAEXXZ" )();
+// ??1Rva00891DA0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00891DA0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?clear@Rva008A30A0Object@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_uw_00893e70@@QAE@XZ" )();
+// ??1Rva00894350SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00894350SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_uw_00893e70@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1?$pair@$$CBUGen_t_00894a10_k4@@UGen_t_00894a10_p12cd@@@_STL@@QAE@XZ" )();
+// ??1Rva00894A60SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00894A60SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1?$pair@$$CBUGen_t_00894a10_k4@@UGen_t_00894a10_p12cd@@@_STL@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1BfmeDropObjectA@@QAE@XZ" )();
+// ??1Rva008952F0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008952F0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1BfmeDropObjectA@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?bfmeGoVB@BfmeThingVBW@@QAEXXZ" )();
+// ??1Rva008960D0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008960D0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?bfmeGoVB@BfmeThingVBW@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )();
+// ??1Rva008976F0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008976F0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Q3EhMember0089C900@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_uwm_00899380@@QAE@XZ" )();
+// ??1Rva00899500HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00899500HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_uwm_00899380@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_008996a0@@QAEXXZ" )();
+// ??1Rva00899670SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00899670SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_008996a0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva00899EB0Object@@QAE@XZ" )();
+// ??1Rva00899E80HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00899E80HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva00899EB0Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089A010@@QAE@XZ" )();
+// ??1Rva00899FE0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva00899FE0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089A010@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089A410Object@@QAE@XZ" )();
+// ??1Rva0089A3E0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089A3E0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089A410Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089A4E0@@QAE@XZ" )();
+// ??1Rva0089A4B0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089A4B0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089A4E0@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089A690Object@@QAE@XZ" )();
+// ??1Rva0089A660HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089A660HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089A690Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1EvaCheckInfo@@MAE@XZ" )();
+// ??1Rva0089A800HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089A800HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1EvaCheckInfo@@MAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089A9D0Object@@QAE@XZ" )();
+// ??1Rva0089A9A0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089A9A0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089A9D0Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0089AB70Object@@QAE@XZ" )();
+// ??1Rva0089AB40HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva0089AB40HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0089AB70Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_008a11d0@@QAEXXZ" )();
+// ??1Rva008A11A0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008A11A0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_008a11d0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008A2C80@@UAE@XZ" )();
+// ??1Rva008A3030SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008A3030SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008A2C80@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_008a4cc0@@QAEXXZ" )();
+// ??1Rva008A4C90SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008A4C90SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_008a4cc0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008A9830@@UAE@XZ" )();
+// ??1Rva008A9B60SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008A9B60SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008A9830@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008B2DF0TailBase@@UAE@XZ" )();
+// ??1Rva008B2F20HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008B2F20HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008B2DF0TailBase@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008B3980TailDtor@@UAE@XZ" )();
+// ??1Rva008B3A10HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008B3A10HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008B3980TailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008B58E0@@QAE@XZ" )();
+// ??1Rva008B58B0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008B58B0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008B58E0@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_008AC620@@QAE@XZ" )();
+// ??1Rva008BD7B0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008BD7B0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_008AC620@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_008BD820@@QAE@XZ" )();
+// ??1Rva008BD7F0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008BD7F0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_008BD820@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_008BD880@@QAE@XZ" )();
+// ??1Rva008BD850SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008BD850SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_008BD880@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Gen_008BD8E0@@QAE@XZ" )();
+// ??1Rva008BD8B0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008BD8B0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Gen_008BD8E0@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1BfmeDerived1285@@QAE@XZ" )();
+// ??1Rva008BED90SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008BED90SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1BfmeDerived1285@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_008cb5f0@@QAEXXZ" )();
+// ??1Rva008CB5C0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CB5C0SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_008cb5f0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_008cb6c0@@QAEXXZ" )();
+// ??1Rva008CB690SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CB690SizedDeleting@@UAE@XZ" )()
+{
+	__identifier( "?m@Gen_008cb6c0@@QAEXXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva8CB6D0Derived@@UAE@XZ" )();
+// ??1Rva008CB760HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CB760HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva8CB6D0Derived@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008CBA20@@QAE@XZ" )();
+// ??1Rva008CB9F0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CB9F0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008CBA20@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008CBAD0@@QAE@XZ" )();
+// ??1Rva008CBAA0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CBAA0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008CBAD0@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008A5500@@QAE@XZ" )();
+// ??1Rva008CBB50HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CBB50HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008A5500@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008CBDA0Object@@QAE@XZ" )();
+// ??1Rva008CBD70HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008CBD70HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008CBDA0Object@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008D5F70@@QAE@XZ" )();
+// ??1Rva008D6260HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008D6260HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008D5F70@@QAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008D5FD0TailDtor@@UAE@XZ" )();
+// ??1Rva008D62C0HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008D62C0HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008D5FD0TailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva008D5FF0TailDtor@@UAE@XZ" )();
+// ??1Rva008D6320HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Rva008D6320HeaderedDeleting@@UAE@XZ" )()
+{
+	__identifier( "??1Rva008D5FF0TailDtor@@UAE@XZ" )();
+}
+
+// GhostObject overrides of the virtual base table 0x0111CF8C, and the sound list
+// destructor EvaCheckInfo calls at 0x0089CC70.
+extern "C" void __cdecl __identifier( "?get@Rva001B3A60Address@@QBEPAXXZ" )();
+// ?rva001B3A60@GhostObject@@UBEPAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva001B3A60@GhostObject@@UBEPAXXZ" )()
+{
+	__identifier( "?get@Rva001B3A60Address@@QBEPAXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?get@Rva001B3A70Address@@QBEPAXXZ" )();
+// ?rva001B3A70@GhostObject@@UBEPAXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva001B3A70@GhostObject@@UBEPAXXZ" )()
+{
+	__identifier( "?get@Rva001B3A70Address@@QBEPAXXZ" )();
+}
+extern "C" void __cdecl __identifier( "?get@Rva001B3A80FloatField@@QBEMXZ" )();
+// ?rva001B3A80@GhostObject@@UBEMXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva001B3A80@GhostObject@@UBEMXZ" )()
+{
+	__identifier( "?get@Rva001B3A80FloatField@@QBEMXZ" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_001b3e30@@QAEXH@Z" )();
+// ?rva001B3E30@GhostObject@@UAEXH@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva001B3E30@GhostObject@@UAEXH@Z" )()
+{
+	__identifier( "?m@Gen_001b3e30@@QAEXH@Z" )();
+}
+extern "C" void __cdecl __identifier( "?m@Gen_001b3e50@@QAEHXZ" )();
+// ?rva001B3E50@GhostObject@@UBEHXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?rva001B3E50@GhostObject@@UBEHXZ" )()
+{
+	__identifier( "?m@Gen_001b3e50@@QAEHXZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Q4Sub00C9CC70@@QAE@XZ" )();
+// ??1BfmeEvaSideSoundsArray@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1BfmeEvaSideSoundsArray@@QAE@XZ" )()
+{
+	__identifier( "??1Q4Sub00C9CC70@@QAE@XZ" )();
+}

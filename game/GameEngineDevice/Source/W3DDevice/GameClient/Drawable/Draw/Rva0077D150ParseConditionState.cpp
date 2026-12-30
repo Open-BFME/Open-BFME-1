@@ -39,10 +39,7 @@ public:
 void parseAnimation(INI *, void *, void *, const void *);
 void parseFXEvent(INI *, void *, void *, const void *);
 void parseParticleSysBone(INI *, void *, void *, const void *);
-// 0x008522A0 is rowed as ?bfmeApplyVSO@@YAXPAVBfmeSrcVSO@@HPAVBfmeStrVSO@@@Z
-// (BfmeConv1589.cpp); the ?d_ spelling this table emits binds to it.
-#pragma comment(linker, "/alternatename:?d_008522a0@@YAXXZ=?bfmeApplyVSO@@YAXPAVBfmeSrcVSO@@HPAVBfmeStrVSO@@@Z")
-void d_008522a0();
+extern "C" void __identifier( "?parseRva008522A0@INI@@SAXPAV1@PAX1PBX@Z" )();
 
 const char *g_00EBB5DC[10] =
 {
@@ -66,7 +63,7 @@ extern "C" FieldParse __identifier("?g_012BB650@@3PAUFieldParse@@A")[11] =
 	{ "Flags", INI::parseBitString32, g_00EBB5DC, 0x38 },
 	{ "ShareAnimation", INI::parseBool, 0, 0x40 },
 	{ "EnteringStateFX", INI::parseFXList, 0, 0x44 },
-	{ "BeginScript", reinterpret_cast<void (*)(INI *, void *, void *, const void *)>(d_008522a0), 0, 0x48 },
+	{ "BeginScript", reinterpret_cast<void (*)(INI *, void *, void *, const void *)>(__identifier( "?parseRva008522A0@INI@@SAXPAV1@PAX1PBX@Z" )), 0, 0x48 },
 	{ "FrameForPristineBonePositions", INI::parseInt, 0, 0x3C },
 	{ "FXEvent", parseFXEvent, 0, 0 },
 	{ "ParticleSysBone", parseParticleSysBone, 0, 0 },

@@ -42,11 +42,11 @@ static __forceinline void __cdecl Rva00897330NotifyFree(void *storage)
     reinterpret_cast<Function>(&__identifier("?bfmeRemove@@YAXPAVBfmeItemDX@@@Z"))(storage);
 }
 
+// Only the deallocator is shared.  The bodies call different destructors, so
+// there is no common base destructor to name.
 class HeaderedDeleteBase
 {
 public:
-	virtual ~HeaderedDeleteBase();
-
 	static void operator delete( void *storage, unsigned int size )
 	{
 		Rva00897330NotifyFree( storage );
@@ -148,10 +148,7 @@ Rva008B01E0HeaderedDeleting::~Rva008B01E0HeaderedDeleting()
 		virtual ~NAME();                                                      \
                                                                               \
 		char m_pad[ PAD ];                                                    \
-	};                                                                        \
-	NAME::~NAME()                                                             \
-	{                                                                         \
-	}
+	};
 
 BFME_HEADERED_DELETE_DTOR( Rva00892ED0HeaderedDeleting, 96 )
 BFME_HEADERED_DELETE_DTOR( Rva00899500HeaderedDeleting, 28 )
@@ -184,11 +181,45 @@ public:
 
 	char m_pad[ 32 ];
 };
-// ?forceRva008D5780HeaderedDeletingVtable@@YAXXZ absent-from-retail
-void forceRva008D5780HeaderedDeletingVtable()
-{
-	Rva008D5780HeaderedDeleting value;
-}
 BFME_HEADERED_DELETE_DTOR( Rva008D6260HeaderedDeleting, 44 )
 BFME_HEADERED_DELETE_DTOR( Rva008D62C0HeaderedDeleting, 48 )
 BFME_HEADERED_DELETE_DTOR( Rva008D6320HeaderedDeleting, 48 )
+
+// The complete destructors are not here.  Each is matched at the address its
+// ??_G calls, under the name of the unit that owns the body, so the classes only
+// declare theirs; TableSlotTinyBodies.cpp forwards the names that differ.  The
+// placement construction below is what makes MSVC emit the tables with the ??_G.
+inline void *__cdecl operator new( unsigned int, void *storage )
+{
+	return storage;
+}
+
+// ?forceHeaderedDeleteVtables@@YAXPAX@Z absent-from-retail
+void forceHeaderedDeleteVtables( void *storage )
+{
+	::new( storage ) Rva00892ED0HeaderedDeleting;
+	::new( storage ) Rva00899500HeaderedDeleting;
+	::new( storage ) Rva00899E80HeaderedDeleting;
+	::new( storage ) Rva00899FE0HeaderedDeleting;
+	::new( storage ) Rva0089A3E0HeaderedDeleting;
+	::new( storage ) Rva0089A4B0HeaderedDeleting;
+	::new( storage ) Rva0089A660HeaderedDeleting;
+	::new( storage ) Rva0089A800HeaderedDeleting;
+	::new( storage ) Rva0089A9A0HeaderedDeleting;
+	::new( storage ) Rva0089AB40HeaderedDeleting;
+	::new( storage ) Rva008A6410HeaderedDeleting;
+	::new( storage ) Rva008B2F20HeaderedDeleting;
+	::new( storage ) Rva008B3A10HeaderedDeleting;
+	::new( storage ) Rva008B46D0HeaderedDeleting;
+	::new( storage ) Rva008B58B0HeaderedDeleting;
+	::new( storage ) Rva008B9C90HeaderedDeleting;
+	::new( storage ) Rva008CB760HeaderedDeleting;
+	::new( storage ) Rva008CB9F0HeaderedDeleting;
+	::new( storage ) Rva008CBAA0HeaderedDeleting;
+	::new( storage ) Rva008CBB50HeaderedDeleting;
+	::new( storage ) Rva008CBD70HeaderedDeleting;
+	::new( storage ) Rva008D6260HeaderedDeleting;
+	::new( storage ) Rva008D62C0HeaderedDeleting;
+	::new( storage ) Rva008D6320HeaderedDeleting;
+	::new( storage ) Rva008D5780HeaderedDeleting;
+}

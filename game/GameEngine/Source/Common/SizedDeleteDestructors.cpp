@@ -31,11 +31,11 @@
 extern "C" void ( __cdecl *__identifier("?TheBfmeFree@@3P6AXPAXI@ZA") )( void *storage, unsigned int size );
 #define g_Va01337830 __identifier("?TheBfmeFree@@3P6AXPAXI@ZA")
 
+// Only the deallocator is shared.  The bodies call different destructors, so
+// there is no common base destructor to name.
 class SizedDeleteBase
 {
 public:
-	virtual ~SizedDeleteBase();
-
 	static void operator delete( void *storage, unsigned int size )
 	{
 		g_Va01337830( storage, size );
@@ -49,20 +49,14 @@ public:
 		virtual ~NAME();                                                      \
                                                                               \
 		char m_pad[ PAD ];                                                    \
-	};                                                                        \
-	NAME::~NAME()                                                             \
-	{                                                                         \
-	}
+	};
 
 #define BFME_SIZED_DELETE_DTOR_BARE( NAME )                                   \
 	class NAME : public SizedDeleteBase                                       \
 	{                                                                         \
 	public:                                                                   \
 		virtual ~NAME();                                                      \
-	};                                                                        \
-	NAME::~NAME()                                                             \
-	{                                                                         \
-	}
+	};
 
 BFME_SIZED_DELETE_DTOR_BARE( Rva00891D40SizedDeleting )
 BFME_SIZED_DELETE_DTOR( Rva00891DA0SizedDeleting, 8 )
@@ -84,3 +78,37 @@ BFME_SIZED_DELETE_DTOR( Rva008BE450SizedDeleting, 116 )
 BFME_SIZED_DELETE_DTOR( Rva008BED90SizedDeleting, 32 )
 BFME_SIZED_DELETE_DTOR( Rva008CB5C0SizedDeleting, 8 )
 BFME_SIZED_DELETE_DTOR( Rva008CB690SizedDeleting, 8 )
+
+// The complete destructors are not here.  Each is matched at the address its
+// ??_G calls, under the name of the unit that owns the body, so the classes only
+// declare theirs; TableSlotTinyBodies.cpp forwards the names that differ.  The
+// placement construction below is what makes MSVC emit the tables with the ??_G.
+inline void *__cdecl operator new( unsigned int, void *storage )
+{
+	return storage;
+}
+
+// ?forceSizedDeleteVtables@@YAXPAX@Z absent-from-retail
+void forceSizedDeleteVtables( void *storage )
+{
+	::new( storage ) Rva00891D40SizedDeleting;
+	::new( storage ) Rva00891DA0SizedDeleting;
+	::new( storage ) Rva00894350SizedDeleting;
+	::new( storage ) Rva00894A60SizedDeleting;
+	::new( storage ) Rva008952F0SizedDeleting;
+	::new( storage ) Rva008960D0SizedDeleting;
+	::new( storage ) Rva008976F0SizedDeleting;
+	::new( storage ) Rva00899670SizedDeleting;
+	::new( storage ) Rva008A11A0SizedDeleting;
+	::new( storage ) Rva008A3030SizedDeleting;
+	::new( storage ) Rva008A4C90SizedDeleting;
+	::new( storage ) Rva008A9B60SizedDeleting;
+	::new( storage ) Rva008BD7B0SizedDeleting;
+	::new( storage ) Rva008BD7F0SizedDeleting;
+	::new( storage ) Rva008BD850SizedDeleting;
+	::new( storage ) Rva008BD8B0SizedDeleting;
+	::new( storage ) Rva008BE450SizedDeleting;
+	::new( storage ) Rva008BED90SizedDeleting;
+	::new( storage ) Rva008CB5C0SizedDeleting;
+	::new( storage ) Rva008CB690SizedDeleting;
+}
