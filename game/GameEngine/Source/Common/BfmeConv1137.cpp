@@ -107,7 +107,7 @@ BfmeB1137::BfmeB1137(void)
 	m_bfmee4 = 0;
 }
 
-extern "C" char g_bfmeV1137C[];
+extern "C" void * const g_bfmeV1137C[8];
 
 class BfmeBase1137C
 {
@@ -141,7 +141,7 @@ public:
 
 BfmeC1137::BfmeC1137(void)
 {
-	m_bfme00 = g_bfmeV1137C;
+	m_bfme00 = (char *)g_bfmeV1137C;
 	m_bfme10 = 0;
 	m_bfme14 = 0;
 	m_bfme18 = 0;
@@ -158,3 +158,26 @@ BfmeC1137::BfmeC1137(void)
 	m_bfme04 = 6;
 	m_bfme09 = 1;
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110CA7C, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_0059eb60@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@MainMenuSmallScaleDownTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@MainMenuSmallScaleDownTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@MainMenuSmallScaleDownTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@MainMenuSmallScaleDownTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?skip@MainMenuSmallScaleDownTransition@@UAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const g_bfmeV1137C[8] =
+{
+	(void *)&__identifier("??_GGen_dtor_0059eb60@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@MainMenuSmallScaleDownTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@MainMenuSmallScaleDownTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@MainMenuSmallScaleDownTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@MainMenuSmallScaleDownTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?skip@MainMenuSmallScaleDownTransition@@UAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};

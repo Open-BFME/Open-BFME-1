@@ -445,3 +445,22 @@ extern "C" void __cdecl __identifier( "??1CountUpTransitionBase@@UAE@XZ" )()
 {
 	__identifier( "?m@Gen_00489260@@QAEXXZ" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x010F95E8, read from the retail image.
+extern "C" void __identifier("??_GRva004896E0Deleting@@UAEPAXI@Z")();
+extern "C" int __cdecl _purecall(void);
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?Gen010F95E8@@3HA")[8] =
+{
+	(void *)&__identifier("??_GRva004896E0Deleting@@UAEPAXI@Z"),
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&_purecall,
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};

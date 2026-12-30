@@ -191,7 +191,6 @@ void FlashTransition::update( Int frame )
 	}
 }
 
-// ?reverse@FlashTransition@@UAEXXZ present-unmatched
 void FlashTransition::reverse( void )
 {
 	m_isFinished = FALSE;
@@ -531,7 +530,6 @@ void FadeTransition::update( Int frame )
 	}	
 }
 
-// ?reverse@FadeTransition@@UAEXXZ present-unmatched
 void FadeTransition::reverse( void )
 {
 	m_isFinished = FALSE;
@@ -619,7 +617,6 @@ void ScaleUpTransition::update( Int frame )
 	}	
 }
 
-// ?reverse@ScaleUpTransition@@UAEXXZ present-unmatched
 void ScaleUpTransition::reverse( void )
 {
 	m_isFinished = FALSE;
@@ -1168,7 +1165,6 @@ void MainMenuSmallScaleDownTransition::update( Int frame )
 	}	
 }
 
-// ?reverse@MainMenuSmallScaleDownTransition@@UAEXXZ present-unmatched
 void MainMenuSmallScaleDownTransition::reverse( void )
 {
 	m_isFinished = FALSE;
@@ -1874,7 +1870,6 @@ void ReverseSoundTransition::update( Int frame )
 	}
 }
 
-// ?reverse@ReverseSoundTransition@@UAEXXZ present-unmatched
 void ReverseSoundTransition::reverse( void )
 {
 	m_isFinished = FALSE;

@@ -222,3 +222,37 @@ extern "C" void * const __identifier("?BfmeAptScreenObjectivesSecondaryVftable@@
 {
 	(void *)&__identifier("?handle@Rva0052C040@@WCBI@AEXXZ"),
 };
+
+// Only declared until now. Each slot is the matched function that the retail table reaches.
+// retail 0x01106DEC, read from the retail image.
+extern "C" void __identifier("??_GAptPlayerStatus@@UAEPAXI@Z")();
+extern "C" void __identifier("?input@AptPlayerStatus@@UAEHIII@Z")();
+extern "C" void __identifier("?_bfme_checkMsg@AptPlayerStatus@@QAEHHPAX0@Z")();
+extern "C" void __identifier("?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z")();
+extern "C" void __identifier("?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z")();
+extern "C" void __identifier("?m@Gen_0052af30@@QAEIXZ")();
+extern "C" void __identifier("?is@Rva00477D80@@QBE_NXZ")();
+extern "C" void __identifier("?m@Gen_0052cc70@@QAEIXZ")();
+extern "C" void __identifier("?is@Rva00477DD0@@QBE_NXZ")();
+extern "C" void __identifier("?has@Rva004653C0@@QAE_NXZ")();
+extern "C" void __identifier("?m@Gen_004653e0@@QAE_NXZ")();
+extern "C" void __identifier("?Rva004653F0True@@YA_NXZ")();
+extern "C" void __identifier("?Rva00465400@@YAXXZ")();
+extern "C" void __identifier("?Rva00465410NoOp@@YAXXZ")();
+extern "C" void * const __identifier("?BfmeAptScreenObjectivesVftable@@3PAPBXA")[14] =
+{
+	(void *)&__identifier("??_GAptPlayerStatus@@UAEPAXI@Z"),
+	(void *)&__identifier("?input@AptPlayerStatus@@UAEHIII@Z"),
+	(void *)&__identifier("?_bfme_checkMsg@AptPlayerStatus@@QAEHHPAX0@Z"),
+	(void *)&__identifier("?init@W3DShadowGeometry@@QAEHPAVRenderObjClass@@@Z"),
+	(void *)&__identifier("?IgnoreTwoArgumentsReturnOneThunk@@YGHHH@Z"),
+	(void *)&__identifier("?m@Gen_0052af30@@QAEIXZ"),
+	(void *)&__identifier("?is@Rva00477D80@@QBE_NXZ"),
+	(void *)&__identifier("?m@Gen_0052cc70@@QAEIXZ"),
+	(void *)&__identifier("?is@Rva00477DD0@@QBE_NXZ"),
+	(void *)&__identifier("?has@Rva004653C0@@QAE_NXZ"),
+	(void *)&__identifier("?m@Gen_004653e0@@QAE_NXZ"),
+	(void *)&__identifier("?Rva004653F0True@@YA_NXZ"),
+	(void *)&__identifier("?Rva00465400@@YAXXZ"),
+	(void *)&__identifier("?Rva00465410NoOp@@YAXXZ"),
+};

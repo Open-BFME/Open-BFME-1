@@ -12,7 +12,7 @@
 #pragma comment(linker, "/alternatename:?bfmeSetUND@BfmeStrUND@@QAEXPBD@Z=?set@?$StringBase@D@@QAEXABV1@@Z")
 // Open-BFME5 conversions.
 
-extern void *g_bfmeVftAUNA[];
+extern void *g_bfmeVftUNB[];
 extern void *g_bfmeVftBUNA[];
 
 void bfmeFreeRecUNA(void *p);
@@ -29,7 +29,7 @@ public:
 
 void *BfmeThingUNA::bfmeDelUNA(unsigned char flags)
 {
-	m_bfmeVft = g_bfmeVftAUNA;
+	m_bfmeVft = g_bfmeVftUNB;
 	bfmeFreeRecUNA(m_bfmeRec);
 	m_bfmeRec = 0;
 	m_bfme04 = 0;
@@ -162,3 +162,33 @@ void BfmeThingUND::bfmeClearUND()
 	for (int i = 0; i < 6; ++i)
 		m_bfmeStr[i].bfmeSetUND(g_bfmeEmptyUND);
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0112BBE8, read from the retail image.
+extern "C" void __identifier("?bfmeDelUNA@BfmeThingUNA@@QAEPAXE@Z")();
+extern "C" void __identifier("?setField04@Rva007FA6B0Owner@@QAEXPAX@Z")();
+extern "C" void __identifier("?rva007FA790@Rva007FA6C0@@QAEHI@Z")();
+extern "C" void __identifier("?bfmeGoVFA@BfmeThingVFA@@QAEHPAUBfmeRecVFA@@@Z")();
+extern "C" void __identifier("?openHost@Rva007FA6C0@@QAEHPAURva007FA6C0Arg@@E@Z")();
+extern "C" void __identifier("?bfmeGoTMB@BfmeThingTMB@@QAEXXZ")();
+extern "C" void * const __identifier("?g_bfmeVftUNB@@3PAPAXA")[6] =
+{
+	(void *)&__identifier("?bfmeDelUNA@BfmeThingUNA@@QAEPAXE@Z"),
+	(void *)&__identifier("?setField04@Rva007FA6B0Owner@@QAEXPAX@Z"),
+	(void *)&__identifier("?rva007FA790@Rva007FA6C0@@QAEHI@Z"),
+	(void *)&__identifier("?bfmeGoVFA@BfmeThingVFA@@QAEHPAUBfmeRecVFA@@@Z"),
+	(void *)&__identifier("?openHost@Rva007FA6C0@@QAEHPAURva007FA6C0Arg@@E@Z"),
+	(void *)&__identifier("?bfmeGoTMB@BfmeThingTMB@@QAEXXZ"),
+};
+
+// retail 0x0112B3B8, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_007f4880@@UAEPAXI@Z")();
+extern "C" int __cdecl _purecall(void);
+extern "C" void * const __identifier("?g_bfmeVftBUNA@@3PAPAXA")[4] =
+{
+	(void *)&__identifier("??_GGen_dtor_007f4880@@UAEPAXI@Z"),
+	(void *)&_purecall,
+	(void *)&_purecall,
+	(void *)&_purecall,
+};

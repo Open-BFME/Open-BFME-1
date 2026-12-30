@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-extern "C" char g_bfmeV1187[];
+extern "C" void * const g_bfmeV1187[5];
 
 struct BfmePair1187
 {
@@ -16,7 +16,7 @@ struct BfmePair1187
 class BfmeBase1187
 {
 public:
-	BfmeBase1187(void) { m_bfme00 = g_bfmeV1187; }
+	BfmeBase1187(void) { m_bfme00 = (char *)g_bfmeV1187; }
 	char *volatile m_bfme00;
 	volatile int m_bfme04;
 };
@@ -46,3 +46,20 @@ void *BfmeA1187::rva00806430(unsigned int flags)
   Gen007F4D00::operator delete(this, 0x48);
  return this;
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0112C768, read from the retail image.
+extern "C" void __identifier("?rva00806430@BfmeA1187@@QAEPAXI@Z")();
+extern "C" void __identifier("?get@Rva00806360DwordField@@QBEHXZ")();
+extern "C" void __identifier("?setValue@Rva00806400Owner@@QAEXHPAX@Z")();
+extern "C" void __identifier("?addSlot@Rva008063B0Owner@@QAEXHH@Z")();
+extern "C" void __identifier("?release@Rva00806400Owner@@QAEXPAX@Z")();
+extern "C" void * const g_bfmeV1187[5] =
+{
+	(void *)&__identifier("?rva00806430@BfmeA1187@@QAEPAXI@Z"),
+	(void *)&__identifier("?get@Rva00806360DwordField@@QBEHXZ"),
+	(void *)&__identifier("?setValue@Rva00806400Owner@@QAEXHPAX@Z"),
+	(void *)&__identifier("?addSlot@Rva008063B0Owner@@QAEXHH@Z"),
+	(void *)&__identifier("?release@Rva00806400Owner@@QAEXPAX@Z"),
+};

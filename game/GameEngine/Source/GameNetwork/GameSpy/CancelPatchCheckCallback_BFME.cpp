@@ -21,7 +21,7 @@ class BfmeAptScreenMainMenu;
 extern BfmeAptScreenMainMenu *g_rva012F49B4MainMenu;
 extern Bool s_asyncDNSLookupInProgress;
 extern volatile unsigned char g_rva012F7178PatchCheckLayoutActive;
-extern Bool checkingForPatchBeforeGameSpy;
+Bool checkingForPatchBeforeGameSpy = 0;	// retail 0x012F7160
 extern int checksLeftBeforeOnline;
 
 extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
@@ -33,7 +33,7 @@ static __forceinline void b_00042a50()
 
 extern std::list<QueuedDownload> queuedDownloads;
 extern char *MOTDBuffer;
-extern char *configBuffer;
+char *configBuffer = 0;	// retail 0x012F7174
 
 void CancelPatchCheckCallback(void)
 {

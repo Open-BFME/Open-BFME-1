@@ -66,14 +66,14 @@ private:
 	int m_194;
 };
 
-extern "C" char W3DHordeModelDrawModuleData_vtbl;
+extern "C" void * const W3DHordeModelDrawModuleData_vtbl[17];
 
 W3DHordeModelDrawModuleData::W3DHordeModelDrawModuleData()
 {
 	m_15C = 0;
 	m_160 = 1;
 	m_164 = 1;
-	*reinterpret_cast<char **>(this) = &W3DHordeModelDrawModuleData_vtbl;
+	*reinterpret_cast<char **>(this) = (char *)W3DHordeModelDrawModuleData_vtbl;
 	m_168 = 15.0f;
 	m_16C = 0;
 	m_170 = 1;
@@ -94,3 +94,44 @@ W3DHordeModelDrawModuleData::W3DHordeModelDrawModuleData()
 // W3DHordeModelDrawFriendNewModuleDataThunk.cpp, and two exclusive definitions
 // of that name cannot link, so this copy is gone; only this file's own ctor
 // body remains.
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x01122348, read from the retail image.
+extern "C" void __identifier("??_GW3DHordeModelDrawModuleData@@UAEPAXI@Z")();
+extern "C" void __identifier("?Rva00113AB0Noop@ModuleData@@UAEXXZ")();
+extern "C" void __identifier("?Rva00113AC0Name@ModuleData@@UBEPBDXZ")();
+extern "C" void __identifier("?Rva00113AD0@@YGXH@Z")();
+extern "C" void __identifier("?Rva001139F0@@YA_NXZ")();
+extern "C" void __identifier("?Rva00113A00@@YA_NXZ")();
+extern "C" void __identifier("?Rva00113A10@@YA_NXZ")();
+extern "C" void __identifier("?m@Gen_00113a20@@QAE_NXZ")();
+extern "C" void __identifier("?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z")();
+extern "C" void __identifier("?m@Gen_00113a30@@QAEHXZ")();
+extern "C" void __identifier("?m@Gen_00113a40@@QAEHXZ")();
+extern "C" void __identifier("?get@Rva006BFE80Self@@QBEPAXXZ")();
+extern "C" void __identifier("?Rva00113A60@@YAHXZ")();
+extern "C" void __identifier("?Rva00113A70@@YAHXZ")();
+extern "C" void __identifier("?get@Rva006BFEA0Dword@@QBEIXZ")();
+extern "C" void __identifier("?Rva00113A90@@YAHXZ")();
+extern "C" void __identifier("?get@Rva006BFE90@@QBEEXZ")();
+extern "C" void * const W3DHordeModelDrawModuleData_vtbl[17] =
+{
+	(void *)&__identifier("??_GW3DHordeModelDrawModuleData@@UAEPAXI@Z"),
+	(void *)&__identifier("?Rva00113AB0Noop@ModuleData@@UAEXXZ"),
+	(void *)&__identifier("?Rva00113AC0Name@ModuleData@@UBEPBDXZ"),
+	(void *)&__identifier("?Rva00113AD0@@YGXH@Z"),
+	(void *)&__identifier("?Rva001139F0@@YA_NXZ"),
+	(void *)&__identifier("?Rva00113A00@@YA_NXZ"),
+	(void *)&__identifier("?Rva00113A10@@YA_NXZ"),
+	(void *)&__identifier("?m@Gen_00113a20@@QAE_NXZ"),
+	(void *)&__identifier("?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z"),
+	(void *)&__identifier("?m@Gen_00113a30@@QAEHXZ"),
+	(void *)&__identifier("?m@Gen_00113a40@@QAEHXZ"),
+	(void *)&__identifier("?get@Rva006BFE80Self@@QBEPAXXZ"),
+	(void *)&__identifier("?Rva00113A60@@YAHXZ"),
+	(void *)&__identifier("?Rva00113A70@@YAHXZ"),
+	(void *)&__identifier("?get@Rva006BFEA0Dword@@QBEIXZ"),
+	(void *)&__identifier("?Rva00113A90@@YAHXZ"),
+	(void *)&__identifier("?get@Rva006BFE90@@QBEEXZ"),
+};

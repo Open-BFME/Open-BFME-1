@@ -1,7 +1,7 @@
-extern "C" unsigned char bfmeVftDJA1[];
-extern "C" unsigned char bfmeVftDJA2[];
-extern "C" unsigned char bfmeVftDJA3[];
-extern "C" unsigned char bfmeVftDJA4[];
+extern "C" unsigned char bfmeVftableBZ[];
+extern "C" char __identifier( "??_7V3Vt0110FA14@@6B@" )[];
+extern "C" char __identifier( "??_7V3Vt01110834@@6B@" )[];
+extern "C" char __identifier( "??_7V3NodeHead@@6B@" )[];
 
 struct GenNode_006fa270
 {
@@ -36,12 +36,12 @@ struct BfmeThingDJA
 void __fastcall bfmeGoDJA(BfmeThingDJA *p)
 {
 	BfmeSub1DJA *a = p ? &p->m_bfme1 : 0;
-	a->m_bfmeVft = bfmeVftDJA1;
+	a->m_bfmeVft = bfmeVftableBZ;
 	BfmeSub2DJA *b = p ? &p->m_bfme2 : 0;
-	b->m_bfmeVft = bfmeVftDJA2;
+	b->m_bfmeVft = __identifier( "??_7V3Vt0110FA14@@6B@" );
 	BfmeSub3DJA *c = p ? &p->m_bfme3 : 0;
-	c->m_bfmeVft = bfmeVftDJA3;
-	p->m_bfmeVft = bfmeVftDJA4;
+	c->m_bfmeVft = __identifier( "??_7V3Vt01110834@@6B@" );
+	p->m_bfmeVft = __identifier( "??_7V3NodeHead@@6B@" );
 	p->m_bfmeBase.unlink();
 }
 

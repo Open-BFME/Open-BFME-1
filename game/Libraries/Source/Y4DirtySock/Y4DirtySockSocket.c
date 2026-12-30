@@ -202,15 +202,15 @@ int Rva007FD7A0( struct Rva007FD4E0Socket *socket, int backlog )
 }
 
 /* Idle-list teardown: the same global list head is handed to both halves. */
-extern int g_Rva0130AC90;
+int g_Rva0130AC90[ 9 ] = { 0 };	/* one struct Rva0130AB68List, 0x24 bytes before 0x0130ACB4 */
 
 void Rva007FEBD0( void *list );
 void Rva007FECB0( void *list );
 
 void Rva007FEE10( void )
 {
-	Rva007FEBD0( &g_Rva0130AC90 );
-	Rva007FECB0( &g_Rva0130AC90 );
+	Rva007FEBD0( g_Rva0130AC90 );
+	Rva007FECB0( g_Rva0130AC90 );
 }
 
 long __cdecl time( long *destination );
@@ -232,7 +232,7 @@ unsigned int Rva007FEF60( void )
  * So the module registers its own destroyer, drains the list head until it is
  * empty, then tears the head down itself.  The trailing call is an import
  * thunk the ledger already names.  Every name here is address-derived. */
-extern void *g_Rva0130AB58Head;
+void *g_Rva0130AB58Head = 0;
 
 int Rva007FD3F0( struct Rva007FD4E0Socket *socket );
 void Rva007FD170( void *head );
@@ -320,12 +320,12 @@ unsigned int Rva007FEA00( void )
  * which is what makes this a drain rather than a single hand-off. The globals
  * remain address-derived. Retail's PE import directory identifies slot
  * 0x01358F30 as KERNEL32.dll!Sleep; windows.h supplies its native declaration. */
-extern int g_Rva012C3CDCDraining;
+int g_Rva012C3CDCDraining = -1;
 /* Holds the worker THREAD HANDLE: the startup at 0x007FE520 stores
  * CreateThread's return here, and the drain loops treat non-zero as
  * "worker still running". It is set to 1 first and then overwritten
  * with the handle, so the same word doubles as the running flag. */
-extern int g_Rva0130ACB8Thread;
+int g_Rva0130ACB8Thread = 0;
 
 void Rva007FEE40( void );
 
@@ -359,10 +359,10 @@ struct Rva0130AB68List
 	unsigned int m_ownerThread;     /* +0x00 */
 	unsigned int m_depth;           /* +0x04 */
 	int m_state;                    /* +0x08 */
-	char m_body[ 4 ];               /* +0x0C */
+	char m_body[ 0x18 ];            /* +0x0C, a CRITICAL_SECTION; the next global starts at +0x28 */
 };
 
-extern struct Rva0130AB68List g_Rva0130AB68Default;
+struct Rva0130AB68List g_Rva0130AB68Default = { 0 };
 
 
 void Rva007FEAA0( struct Rva0130AB68List *list )
@@ -387,7 +387,7 @@ void Rva007FE670( void )
 		Sleep( 1 );
 
 	Rva007FEAA0( 0 );
-	Rva007FEAA0( (struct Rva0130AB68List *)&g_Rva0130AC90 );
+	Rva007FEAA0( (struct Rva0130AB68List *)g_Rva0130AC90 );
 }
 
 /* 0x007FEA20: the initialiser counterpart of the reset at 0x007FEAA0 -- same
@@ -569,7 +569,7 @@ extern int g_Rva0130ACB4;
  * ABSOLUTE ADDRESSES before; an extern is the honest spelling, because
  * retail's operand is a RELOCATION and a bare integer literal only
  * happens to agree with it at this image base. */
-extern char g_Rva012C3CE0Message[];
+char g_Rva012C3CE0Message[] = "Warning: NetCritT is too small!\n";
 
 /* The diagnostic printer, which lives in Y4DirtySockDebug.c.  It is
  * VARARGS -- proven there by the format-string fast path -- and returns
@@ -586,7 +586,7 @@ void Rva007FE520( int priority )
 	g_Rva012C3CDCDraining = -1;
 
 	Rva007FEA20( 0 );
-	Rva007FEA20( (struct Rva0130AB68List *)&g_Rva0130AC90 );
+	Rva007FEA20( (struct Rva0130AB68List *)g_Rva0130AC90 );
 
 	g_Rva0130ACB8Thread = 1;
 	g_Rva0130ACB8Thread = (int)CreateThread( 0, 0,
@@ -758,7 +758,7 @@ int Rva007FDEE0( void )
  * the same destroyer the socket teardown uses -- a deferred-free list, drained
  * inside the lock so nothing can be resurrected while it empties.
  */
-extern struct Rva007FD4E0Socket *g_Rva0130AB5CKillList;
+struct Rva007FD4E0Socket *g_Rva0130AB5CKillList = 0;
 
 void Rva007FD170( struct Rva007FD4E0Socket *head )
 {
@@ -815,7 +815,7 @@ void Rva007FD170( struct Rva007FD4E0Socket *head )
  */
 int __stdcall closesocket( unsigned int socket );
 
-extern char g_Rva012C3C88Format[];
+char g_Rva012C3C88Format[] = "dirtynetwin: warning, trying to close socket 0x%08x that is not in the socket list\n";
 
 int Rva007FD3F0( struct Rva007FD4E0Socket *socket )
 {
@@ -891,7 +891,7 @@ int Rva007FD3F0( struct Rva007FD4E0Socket *socket )
  * The result of WSAGetLastError is stored and never read; it is retail's, and
  * removing the call would change the bytes.
  */
-extern int g_Rva0130AB54Version;
+int g_Rva0130AB54Version = 0;
 
 void *__cdecl memcpy( void *destination, const void *source,
 	unsigned int count );
@@ -997,8 +997,8 @@ struct Rva0130AB60Map
 
 char *Rva007FFB50AddrText( unsigned int address );
 
-extern char g_Rva012C3C60Message[];
-extern char g_Rva012C3C7CMessage[];
+char g_Rva012C3C60Message[] = "dirtynetwin: addr remap %s";
+char g_Rva012C3C7CMessage[] = " to %s\n";
 
 void *Rva007FD660( char *temp, void *address )
 {
@@ -1389,7 +1389,7 @@ void Rva007FEE40( void )
 	void ( __cdecl *pFunction )( void *ref );
 	void *pRef;
 
-	if ( Rva007FEB00( &g_Rva0130AC90 ) != 0 )
+	if ( Rva007FEB00( g_Rva0130AC90 ) != 0 )
 	{
 		for ( i = 0; i < g_Rva0130ACB4; i++ )
 		{
@@ -1413,7 +1413,7 @@ void Rva007FEE40( void )
 			pFunction( pRef );
 		}
 
-		Rva007FECB0( &g_Rva0130AC90 );
+		Rva007FECB0( g_Rva0130AC90 );
 	}
 }
 

@@ -2038,3 +2038,21 @@ void BfmeAptScreenQuickMatchMenu::_bfme_initGadgets()
 	m_widen->winHide( true );
 	isInQuickMatchInit = false;
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x01104DE4, read from the retail image.
+extern "C" void __identifier("?handle@Rva0050EAF0@@WCBI@AEXXZ")();
+extern "C" void * const __identifier("?BfmeAptScreenDisconnectScreenSecondaryVftable@@3PAPBXA")[1] =
+{
+	(void *)&__identifier("?handle@Rva0050EAF0@@WCBI@AEXXZ"),
+};
+
+// Other files call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??_GBfmeAptScreenDisconnectScreen@@UAEPAXI@Z" )();
+// ?handle@Rva0050EAF0@@UAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?handle@Rva0050EAF0@@UAEXXZ" )()
+{
+	__identifier( "??_GBfmeAptScreenDisconnectScreen@@UAEPAXI@Z" )();
+}

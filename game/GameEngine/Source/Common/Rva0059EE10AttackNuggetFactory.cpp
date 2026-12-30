@@ -64,3 +64,32 @@ extern "C" void __cdecl __identifier( "?createReverseSoundTransition@@YAPAVTrans
 {
 	__identifier( "?s4ParseFieldsRva0059EE10@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110CAB8, read from the retail image.
+extern "C" void __identifier("??_GReverseSoundTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@ReverseSoundTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@ReverseSoundTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@ReverseSoundTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@ReverseSoundTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?skip@ReverseSoundTransition@@UAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4HeadRva0059EE10@@3HA")[8] =
+{
+	(void *)&__identifier("??_GReverseSoundTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@ReverseSoundTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@ReverseSoundTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@ReverseSoundTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@ReverseSoundTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?skip@ReverseSoundTransition@@UAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110CAE0, read from the retail image: name, parser, user data, offset.
+extern "C" void * const __identifier("?s4TableRva0059EE10@@3UFieldParse@@B")[4] =
+{
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

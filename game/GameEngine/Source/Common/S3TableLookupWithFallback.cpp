@@ -127,3 +127,10 @@ void Rva006DF290::load3()
 		m_10 = localTheWritableGlobalData()->m_f3;
 }
 S3_LOAD( load4, GenKey0012A79D8, m_14, m_f4 )
+
+// The four keys the lookups above fetch; retail .data holds a null and the name.
+struct NameRva006DF290KeyData { int m_key; const char *m_name; };
+extern "C" NameRva006DF290KeyData __identifier("?GenKey0012A79B8@@3VGenKey@@A") = { 0, "cameraMinHeight" };
+extern "C" NameRva006DF290KeyData __identifier("?GenKey0012A79C0@@3VGenKey@@A") = { 0, "cameraMaxHeight" };
+extern "C" NameRva006DF290KeyData __identifier("?GenKey0012A79C8@@3VGenKey@@A") = { 0, "cameraPitchAngle" };
+extern "C" NameRva006DF290KeyData __identifier("?GenKey0012A79D8@@3VGenKey@@A") = { 0, "cameraScrollSpeedScalar" };

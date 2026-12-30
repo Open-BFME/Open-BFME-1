@@ -73,3 +73,18 @@ BFME_MI_IMPLICIT_DTOR( Rva005EADA0, BigMiNarrowE )
 BFME_MI_IMPLICIT_DTOR( Rva005EB010, BigMiWide )
 BFME_MI_IMPLICIT_DTOR( Rva005EB280, BigMiNarrowD )
 BFME_MI_IMPLICIT_DTOR( Rva005EB3C0, BigMiWide )
+
+// Other files call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??1Rva005EA3C0@@UAE@XZ" )();
+// ??1Gen_dtor_005ea390@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_005ea390@@UAE@XZ" )()
+{
+	__identifier( "??1Rva005EA3C0@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??_GGen_dtor_005ea390@@UAEPAXI@Z" )();
+// ?handle@Rva005EA380@@UAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?handle@Rva005EA380@@UAEXXZ" )()
+{
+	__identifier( "??_GGen_dtor_005ea390@@UAEPAXI@Z" )();
+}

@@ -129,3 +129,113 @@ extern "C" void __cdecl __identifier( "?createScaleUpTransition@@YAPAVTransition
 {
 	__identifier( "?s4parseFields0059F280@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110C708, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_0059c490@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@FlashTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@FadeTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@FadeTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@FadeTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?skip@FadeTransition@@UAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059C4C0@@3HA")[8] =
+{
+	(void *)&__identifier("??_GGen_dtor_0059c490@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@FlashTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@FadeTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@FadeTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@FadeTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?skip@FadeTransition@@UAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110C744, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_0059cb00@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@FadeTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@FlashTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@FlashTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@FlashTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?skip@FlashTransition@@UAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059CB30@@3HA")[8] =
+{
+	(void *)&__identifier("??_GGen_dtor_0059cb00@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@FadeTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@FlashTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@FlashTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@FlashTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?skip@FlashTransition@@UAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110CAF4, read from the retail image.
+extern "C" void __identifier("??_GScaleUpTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@ScaleUpTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@ScaleUpTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@ScaleUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@ScaleUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?invokeSix@VirtualSlot2IntCallThunk@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059F280@@3HA")[8] =
+{
+	(void *)&__identifier("??_GScaleUpTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@ScaleUpTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@ScaleUpTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@ScaleUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@ScaleUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?invokeSix@VirtualSlot2IntCallThunk@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110CB30, read from the retail image.
+extern "C" void __identifier("??_GScoreScaleUpTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@ScoreScaleUpTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@ScoreScaleUpTransition@@UAEXH@Z")();
+extern "C" void __identifier("?m@Gen_0059f4d0@@QAEXXZ")();
+extern "C" void __identifier("?draw@ScoreScaleUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?invokeSixAlternate@VirtualSlot2IntCallThunk@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059F630@@3HA")[8] =
+{
+	(void *)&__identifier("??_GScoreScaleUpTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@ScoreScaleUpTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@ScoreScaleUpTransition@@UAEXH@Z"),
+	(void *)&__identifier("?m@Gen_0059f4d0@@QAEXXZ"),
+	(void *)&__identifier("?draw@ScoreScaleUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?invokeSixAlternate@VirtualSlot2IntCallThunk@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110C730, read from the retail image: name, parser, user data, offset.
+extern "C" void * const __identifier("?s4Table0059C4C0@@3UFieldParse@@B")[4] =
+{
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110C76C, read from the retail image: name, parser, user data, offset.
+extern "C" void * const __identifier("?s4Table0059CB30@@3UFieldParse@@B")[4] =
+{
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110CB1C, read from the retail image: name, parser, user data, offset.
+extern "C" void * const __identifier("?s4Table0059F280@@3UFieldParse@@B")[4] =
+{
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110CB58, read from the retail image: name, parser, user data, offset.
+extern "C" void * const __identifier("?s4Table0059F630@@3UFieldParse@@B")[4] =
+{
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

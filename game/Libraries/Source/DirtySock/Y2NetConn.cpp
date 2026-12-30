@@ -56,7 +56,7 @@ extern const char g_Rva0112B918HexDigits[ 16 ] =
 };
 
 // The default parameter string 0x007EB380 substitutes for a null one.
-extern char g_Rva0130A59CDefault[];
+char g_Rva0130A59CDefault[ 4 ] = "";	// retail 0x0130A59C, zero-filled up to the next global
 extern "C" void *memcpy( void *dest, const void *src, unsigned int count );
 
 // FIVE SELECTORS, and the first one is answered BEFORE the initialisation

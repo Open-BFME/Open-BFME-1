@@ -356,8 +356,6 @@ protected:
 	static unsigned texture_changes;
 	static unsigned texture_stage_state_changes;
 	static unsigned TextureStageStates[8][32];
-private:
-	static Matrix4 render_state_world;
 
 public:
 	enum {
@@ -383,7 +381,7 @@ public:
 	{
 		switch (transform) {
 		case 256:
-			render_state_world = m;
+			*(Matrix4 *)((char *)&render_state + 460) = m;
 			render_state_changed |= (unsigned)WORLD_CHANGED;
 			render_state_changed &= ~(unsigned)WORLD_IDENTITY;
 			break;

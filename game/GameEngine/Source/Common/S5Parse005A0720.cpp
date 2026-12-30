@@ -83,3 +83,14 @@ extern "C" void __cdecl __identifier( "?createTextTypeTransition@@YAPAVTransitio
 {
 	__identifier( "?s5parse005A0720@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110CD24, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s5Table005A0720@@3UFieldParse@@B")[12] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

@@ -508,3 +508,66 @@ public:
 Rva00950FC0MultiTailDtor::~Rva00950FC0MultiTailDtor()
 {
 }
+
+// Other files call these bodies under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "??1Rva0059EF90MultiTailDtor@@UAE@XZ" )();
+// ??1ScaleUpTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1ScaleUpTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059EF90MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059C940MultiTailDtor@@UAE@XZ" )();
+// ??1Gen_dtor_0059cb00@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_0059cb00@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0059C940MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059EDF0MultiTailDtor@@UAE@XZ" )();
+// ??1ReverseSoundTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1ReverseSoundTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059EDF0MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059C2F0MultiTailDtor@@UAE@XZ" )();
+// ??1Gen_dtor_0059c490@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_0059c490@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0059C2F0MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva005A01D0MultiTailDtor@@UAE@XZ" )();
+// ??1TextOnFrameTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1TextOnFrameTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva005A01D0MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059F340MultiTailDtor@@UAE@XZ" )();
+// ??1ScoreScaleUpTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1ScoreScaleUpTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059F340MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059E4C0MultiTailDtor@@UAE@XZ" )();
+// ??1MainMenuScaleUpTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1MainMenuScaleUpTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059E4C0MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059DFF0MultiTailDtor@@UAE@XZ" )();
+// ??1MainMenuMediumScaleUpTransition@@MAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1MainMenuMediumScaleUpTransition@@MAE@XZ" )()
+{
+	__identifier( "??1Rva0059DFF0MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059F700MultiTailDtor@@UAE@XZ" )();
+// ??1Gen_dtor_0059f950@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_0059f950@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0059F700MultiTailDtor@@UAE@XZ" )();
+}
+extern "C" void __cdecl __identifier( "??1Rva0059E8F0MultiTailDtor@@UAE@XZ" )();
+// ??1Gen_dtor_0059eb60@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_0059eb60@@UAE@XZ" )()
+{
+	__identifier( "??1Rva0059E8F0MultiTailDtor@@UAE@XZ" )();
+}

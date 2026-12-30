@@ -72,3 +72,35 @@ extern "C" void __cdecl __identifier( "?createTextOnFrameTransition@@YAPAVTransi
 {
 	__identifier( "?s4ParseFieldsRva005A01F0@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110CC98, read from the retail image.
+extern "C" void __identifier("??_GTextOnFrameTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@TextOnFrameTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@TextOnFrameTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@TextOnFrameTransition@@UAEXXZ")();
+extern "C" void __identifier("?b_005a03b0@@YAXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?bfmeSkip@Gen_005a03c0@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4HeadRva005A01F0@@3HA")[8] =
+{
+	(void *)&__identifier("??_GTextOnFrameTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@TextOnFrameTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@TextOnFrameTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@TextOnFrameTransition@@UAEXXZ"),
+	(void *)&__identifier("?b_005a03b0@@YAXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?bfmeSkip@Gen_005a03c0@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110CCC0, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s4TableRva005A01F0@@3UFieldParse@@B")[12] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

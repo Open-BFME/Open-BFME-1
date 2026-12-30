@@ -691,3 +691,20 @@ extern "C" void * const __identifier("?R2Data01126B2C@@3HA")[5] =
 	(void *)&__identifier("?body@Rva00782D80Body@@QBEHXZ"),
 	(void *)&__identifier("?m@Gen_00787700@@QAEPAXXZ"),
 };
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x01126AFC, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_007881f0@@UAEPAXI@Z")();
+extern "C" void __identifier("?Rva007873A0One@@YAHXZ")();
+extern "C" void __identifier("?body@Rva00782D70Body@@QBEHXZ")();
+extern "C" void __identifier("?get@Rva007873B0@@QAEPAXXZ")();
+extern "C" void __identifier("?Rva00782D90Zero@@YAHXZ")();
+extern "C" void * const __identifier("?R2Data01126AFC@@3HA")[5] =
+{
+	(void *)&__identifier("??_GGen_dtor_007881f0@@UAEPAXI@Z"),
+	(void *)&__identifier("?Rva007873A0One@@YAHXZ"),
+	(void *)&__identifier("?body@Rva00782D70Body@@QBEHXZ"),
+	(void *)&__identifier("?get@Rva007873B0@@QAEPAXXZ"),
+	(void *)&__identifier("?Rva00782D90Zero@@YAHXZ"),
+};

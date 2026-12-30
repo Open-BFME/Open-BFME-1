@@ -1,4 +1,4 @@
-extern "C" unsigned char bfmeVftSI[];
+extern "C" char __identifier( "??_7BfmeThingSI@@6B@" )[];
 
 class Win32Mouse;
 extern Win32Mouse *TheWin32Mouse;
@@ -21,7 +21,7 @@ public:
 
 void BfmeThingSI::bfmeResetSI()
 {
-	m_bfmeVft = bfmeVftSI;
+	m_bfmeVft = __identifier( "??_7BfmeThingSI@@6B@" );
 	TheWin32Mouse = 0;
 	bfmeTailSI();
 }

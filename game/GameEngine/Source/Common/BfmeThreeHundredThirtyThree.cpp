@@ -19,3 +19,12 @@ void BfmeThingSE::bfmeResetSE()
 	m_bfmeTwo = 0;
 	bfmeTailSE();
 }
+
+// Other files call this body under the names below. A member wrapper would
+// call the body and return, so the jump is written on the symbol itself.
+extern "C" void __cdecl __identifier( "?bfmeResetSE@BfmeThingSE@@QAEXXZ" )();
+// ??1Gen_dtor_0059b8c0@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "??1Gen_dtor_0059b8c0@@UAE@XZ" )()
+{
+	__identifier( "?bfmeResetSE@BfmeThingSE@@QAEXXZ" )();
+}

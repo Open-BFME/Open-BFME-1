@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-extern char g_bfmeVft994C[];
+extern "C" char __identifier( "??_7Rva00808CB0LanGameEntry@@6B@" )[];
 
 extern "C" void __identifier( "??0SnapshotDupReplica@@QAE@XZ" )() throw( ... );
 class BfmeC994
@@ -33,7 +33,7 @@ BfmeC994::BfmeC994(char *a, int b)
 {
 	bfmeBase994C();
 
-	m_bfmeVft = g_bfmeVft994C;
+	m_bfmeVft = __identifier( "??_7Rva00808CB0LanGameEntry@@6B@" );
 	m_bfme08 = 0;
 	m_bfme0c = 0;
 	m_bfme04 = 0;

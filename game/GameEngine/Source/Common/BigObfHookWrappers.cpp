@@ -641,3 +641,19 @@ extern "C" unsigned int __identifier("?g_Slot012BC84C@@3UBigObfSlot@@A")[36] =
 	0x42D5E20,
 	0x0
 };
+
+// retail 0x012BD774: sizeof(BigObfSlot) as the matched wrappers index it: two null hooks, 0x80 state bytes, two words
+extern "C" unsigned int __identifier("?g_Slot012BD774@@3UBigObfSlot@@A")[36] =
+{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0x42E96F0, 0
+};
+
+// retail 0x012BF440: sizeof(BigObfSlot) as the matched wrappers index it: two null hooks, 0x80 state bytes, two words
+extern "C" unsigned int __identifier("?g_Slot012BF440@@3UBigObfSlot@@A")[36] =
+{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0x430E948, 0
+};

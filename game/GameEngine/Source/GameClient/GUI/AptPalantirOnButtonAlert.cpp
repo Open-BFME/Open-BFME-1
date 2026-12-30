@@ -86,3 +86,6 @@ void aptPalantirOnButtonAlert( char *command )
 			break;
 	}
 }
+
+// retail 0x0107C7B4
+extern "C" const char __identifier( "?g_aptPalantirNumberFormat@@3PADA" )[] = "%d";

@@ -215,3 +215,127 @@ extern "C" void __cdecl __identifier( "?createMainMenuMediumScaleUpTransition@@Y
 {
 	__identifier( "?s4parse0059E290@@YAXPAVINI@@PAUGen_00489270@@@Z" )();
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110C688, read from the retail image.
+extern "C" void __identifier("??_GCountUpTransition@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@CountUpTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@CountUpTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@CountUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?b_0059bcd0@@YAXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?bfmeSkip@Gen_0059bce0@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059BDE0@@3HA")[8] =
+{
+	(void *)&__identifier("??_GCountUpTransition@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@CountUpTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@CountUpTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@CountUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?b_0059bcd0@@YAXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?bfmeSkip@Gen_0059bce0@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110C994, read from the retail image.
+extern "C" void __identifier("??_GMainMenuMediumScaleUpTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@Rva0059E320MainMenuMediumInit@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@MainMenuMediumScaleUpTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@MainMenuMediumScaleUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@MainMenuMediumScaleUpTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?invokeMemberFourth@VirtualSlot2MemberCallThunk@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059E290@@3HA")[8] =
+{
+	(void *)&__identifier("??_GMainMenuMediumScaleUpTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@Rva0059E320MainMenuMediumInit@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@MainMenuMediumScaleUpTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@MainMenuMediumScaleUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@MainMenuMediumScaleUpTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?invokeMemberFourth@VirtualSlot2MemberCallThunk@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110C9F8, read from the retail image.
+extern "C" void __identifier("??_GMainMenuScaleUpTransition@@MAEPAXI@Z")();
+extern "C" void __identifier("?init@MainMenuScaleUpTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@MainMenuScaleUpTransition@@UAEXH@Z")();
+extern "C" void __identifier("?m@Gen_0059e6d0@@QAEXXZ")();
+extern "C" void __identifier("?draw@Rva0059E6E0MainMenuScaleUp@@QAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?invokeMemberFifth@VirtualSlot2MemberCallThunk@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059E860@@3HA")[8] =
+{
+	(void *)&__identifier("??_GMainMenuScaleUpTransition@@MAEPAXI@Z"),
+	(void *)&__identifier("?init@MainMenuScaleUpTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@MainMenuScaleUpTransition@@UAEXH@Z"),
+	(void *)&__identifier("?m@Gen_0059e6d0@@QAEXXZ"),
+	(void *)&__identifier("?draw@Rva0059E6E0MainMenuScaleUp@@QAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?invokeMemberFifth@VirtualSlot2MemberCallThunk@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110CB6C, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_0059f950@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@Rva0059F720FadeColor@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?set@Rva0059F890@@QAEXH@Z")();
+extern "C" void __identifier("?reverse@Rva0059F8D0Transition@@QAEXXZ")();
+extern "C" void __identifier("?bfmeDraw1293@BfmeOverlay1293@@QAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?invokeMemberSixth@VirtualSlot2MemberCallThunk@@QAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const __identifier("?g_s4Head0059F980@@3HA")[8] =
+{
+	(void *)&__identifier("??_GGen_dtor_0059f950@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@Rva0059F720FadeColor@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?set@Rva0059F890@@QAEXH@Z"),
+	(void *)&__identifier("?reverse@Rva0059F8D0Transition@@QAEXXZ"),
+	(void *)&__identifier("?bfmeDraw1293@BfmeOverlay1293@@QAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?invokeMemberSixth@VirtualSlot2MemberCallThunk@@QAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
+
+// retail 0x0110C6CC, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s4Table0059BDE0@@3UFieldParse@@B")[12] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110C9BC, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s4Table0059E290@@3UFieldParse@@B")[12] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110CA40, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s4Table0059E860@@3UFieldParse@@B")[12] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};
+
+// retail 0x0110CBA0, read from the retail image: name, parser, user data, offset.
+extern "C" void __identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void __identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z")();
+extern "C" void * const __identifier("?s4Table0059F980@@3UFieldParse@@B")[16] =
+{
+	(void *)"StartFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x10,
+	(void *)"EndFrame", (void *)&__identifier("?parseInt@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x14,
+	(void *)"FadeColor", (void *)&__identifier("?parseRGBColor@INI@@SAXPAV1@PAX1PBX@Z"), (void *)0x0, (void *)0x30,
+	(void *)0x0, (void *)0x0, (void *)0x0, (void *)0x0,
+};

@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-extern "C" char g_bfmeV1140A[];
+extern "C" void * const g_bfmeV1140A[8];
 
 class BfmeBase1140A
 {
@@ -32,7 +32,7 @@ public:
 
 BfmeA1140::BfmeA1140(void)
 {
-	m_bfme00 = g_bfmeV1140A;
+	m_bfme00 = (char *)g_bfmeV1140A;
 	m_bfme10 = 0;
 	m_bfme14 = 0;
 	m_bfme18 = 0;
@@ -97,3 +97,26 @@ BfmeB1140::BfmeB1140(void)
 	m_bfme04 = v;
 	m_bfme09 = 1;
 }
+
+// The tables below were only declared until now. Each slot is the matched function
+// that the retail table reaches, directly or through its incremental-link entry.
+// retail 0x0110C64C, read from the retail image.
+extern "C" void __identifier("??_GGen_dtor_0059b8c0@@UAEPAXI@Z")();
+extern "C" void __identifier("?init@ControlBarArrowTransition@@UAEXPAVGameWindow@@@Z")();
+extern "C" void __identifier("?update@ControlBarArrowTransition@@UAEXH@Z")();
+extern "C" void __identifier("?reverse@ButtonFlashTransition@@UAEXXZ")();
+extern "C" void __identifier("?draw@ControlBarArrowTransition@@UAEXXZ")();
+extern "C" void __identifier("?Rva00489240Noop@@YAXXZ")();
+extern "C" void __identifier("?skip@ControlBarArrowTransition@@UAEXXZ")();
+extern "C" void __identifier("?body@Rva00489250Body@@QBEHXZ")();
+extern "C" void * const g_bfmeV1140A[8] =
+{
+	(void *)&__identifier("??_GGen_dtor_0059b8c0@@UAEPAXI@Z"),
+	(void *)&__identifier("?init@ControlBarArrowTransition@@UAEXPAVGameWindow@@@Z"),
+	(void *)&__identifier("?update@ControlBarArrowTransition@@UAEXH@Z"),
+	(void *)&__identifier("?reverse@ButtonFlashTransition@@UAEXXZ"),
+	(void *)&__identifier("?draw@ControlBarArrowTransition@@UAEXXZ"),
+	(void *)&__identifier("?Rva00489240Noop@@YAXXZ"),
+	(void *)&__identifier("?skip@ControlBarArrowTransition@@UAEXXZ"),
+	(void *)&__identifier("?body@Rva00489250Body@@QBEHXZ"),
+};
