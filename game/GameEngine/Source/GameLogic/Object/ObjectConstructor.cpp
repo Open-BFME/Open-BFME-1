@@ -479,7 +479,9 @@ public:
 class __declspec(novtable) ObjectHelper {
 public:
 	ObjectHelper(Thing *, const ModuleData *);
+protected:
 	virtual ~ObjectHelper();
+public:
 	Object *getObject() { return m_object; }
 	const ModuleData *m_data;
 	Object *m_object;

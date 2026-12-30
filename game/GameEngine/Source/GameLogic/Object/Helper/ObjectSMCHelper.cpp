@@ -146,7 +146,9 @@ class ObjectHelper : public ModuleInterface,
 {
 public:
 	ObjectHelper(Thing *, const ModuleData *);
+protected:
 	virtual ~ObjectHelper();
+public:
 	virtual void moduleInterfaceAnchor();
 	virtual void behaviorModuleInterfaceAnchor();
 	virtual void updateModuleInterfaceAnchor();

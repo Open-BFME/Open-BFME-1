@@ -146,6 +146,7 @@ class ObjectHelper : public UpdateModule
 {
 public:
 	ObjectHelper(Thing *thing, const ModuleData *moduleData);
+protected:
 	virtual ~ObjectHelper();
 };
 

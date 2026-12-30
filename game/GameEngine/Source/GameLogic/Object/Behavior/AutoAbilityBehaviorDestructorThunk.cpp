@@ -1,18 +1,13 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 
-class Gen_dtor_00113f20
+// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
+class ObjectModule
 {
-public:
-	virtual ~Gen_dtor_00113f20();
+protected:
+	virtual ~ObjectModule();
 
 private:
 	const void *m_moduleData;
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ObjectModule : public Gen_dtor_00113f20
-{
-private:
 	void *m_object;
 };
 
@@ -71,5 +66,17 @@ private:
 
 // ??1AutoAbilityBehavior@@MAE@XZ
 AutoAbilityBehavior::~AutoAbilityBehavior()
+{
+}
+
+// Upstream layout: GameLogic/Module/ObjectHelper.h.
+class ObjectHelper : public UpdateModule
+{
+protected:
+	virtual ~ObjectHelper();
+};
+
+// Retail 0x00256C60, 25 bytes. ??_GObjectHelper at 0x001C0E70 calls it.
+ObjectHelper::~ObjectHelper()
 {
 }

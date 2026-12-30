@@ -78,10 +78,10 @@ struct BfmeAux947C
 	char m_bfmeFlag;
 };
 
-class BfmeGlob947C
+class Rva00465B80
 {
 public:
-	void bfmeTailB947C();
+	void apply();
 };
 
 class BfmeAptScreenQuitMenu;
@@ -94,12 +94,12 @@ extern Shell *TheShell;
 // retail 0x012F19E8: the canonical spelling is
 // ?g_rva012F19E8WindowManager@@3PAVWindowManager@@A, defined once in
 // game/GameEngine/Source/GameClient/GUI/WindowManager.cpp. This TU reaches the
-// same address through its own BfmeGlob947C view, so it casts at the use; the
+// same address through its own Rva00465B80 view, so it casts at the use; the
 // view keeps the callee's mangled spelling
-// ?bfmeTailB947C@BfmeGlob947C@@QAEXXZ.
+// ?apply@Rva00465B80@@QAEXXZ.
 class WindowManager;
 extern WindowManager *g_rva012F19E8WindowManager;
-void bfmeTailA947C(void);
+void showQuitMenu();
 
 void bfmeGo947C(void)
 {
@@ -110,8 +110,25 @@ void bfmeGo947C(void)
 		p->m_bfmeFlag = 1;
 		reinterpret_cast<BfmeObj947C * &>(g_obj12F4B40)->m_bfmeVal = 0;
 		((BfmeAux947C *)TheShell)->m_bfmeFlag = 1;
-		((BfmeGlob947C *)g_rva012F19E8WindowManager)->bfmeTailB947C();
+		((Rva00465B80 *)g_rva012F19E8WindowManager)->apply();
 	} else {
-		bfmeTailA947C();
+		showQuitMenu();
+	}
+}
+
+// Retail 0x00569D80, 68 bytes: a second copy of the body above, called from
+// CommandXlat.
+void rva00569D80()
+{
+	BfmeObj947C *p = reinterpret_cast<BfmeObj947C * &>(g_obj12F4B40);
+	if (p) {
+		if (p->m_bfmeFlag)
+			return;
+		p->m_bfmeFlag = 1;
+		reinterpret_cast<BfmeObj947C * &>(g_obj12F4B40)->m_bfmeVal = 0;
+		((BfmeAux947C *)TheShell)->m_bfmeFlag = 1;
+		((Rva00465B80 *)g_rva012F19E8WindowManager)->apply();
+	} else {
+		showQuitMenu();
 	}
 }

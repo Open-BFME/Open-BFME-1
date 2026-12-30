@@ -178,3 +178,34 @@ Gen00522E00::Gen00522E00() : m_34(0), m_38(4)
 		}
 	}
 }
+
+struct Rva00522E00RefCounted
+{
+	virtual void destroy( int deletingFlag );
+
+	int m_references;
+
+	int dropReference() { return --m_references; }
+};
+
+// Retail 0x004C5790, 26 bytes: drops one reference and deletes the object at zero.
+Rva00522E00RefPtr3C::~Rva00522E00RefPtr3C()
+{
+	Rva00522E00RefCounted *current = static_cast<Rva00522E00RefCounted *>( m_ptr );
+	if ( current != 0 )
+	{
+		if ( current->dropReference() <= 0 )
+			current->destroy( 1 );
+	}
+}
+
+// Retail 0x0051E6E0, 26 bytes: drops one reference and deletes the object at zero.
+Rva00522E00RefPtr40::~Rva00522E00RefPtr40()
+{
+	Rva00522E00RefCounted *current = static_cast<Rva00522E00RefCounted *>( m_ptr );
+	if ( current != 0 )
+	{
+		if ( current->dropReference() <= 0 )
+			current->destroy( 1 );
+	}
+}

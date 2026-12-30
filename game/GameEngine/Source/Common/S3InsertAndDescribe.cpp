@@ -573,3 +573,13 @@ void Gen_009F2880::bfmeDescribe(BfmeFlagTarget *target)
 
 	m_bfmeSink->bfmeAccept(target);
 }
+
+// Retail 0x009A2FC0, 27 bytes: asks the target to describe itself with both
+// flags set.
+__declspec(noinline) void BfmeSinkC::bfmeAccept(BfmeFlagTarget *target)
+{
+	BfmeFlagPair flags;
+	flags.m_bfmeFirst = true;
+	flags.m_bfmeSecond = true;
+	target->bfmeDescribe(&flags);
+}

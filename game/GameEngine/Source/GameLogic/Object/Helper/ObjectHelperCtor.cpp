@@ -75,7 +75,9 @@ class ObjectHelper : public UpdateModule
 {
 public:
 	ObjectHelper(Thing *, const ModuleData *);
+protected:
 	virtual ~ObjectHelper();
+public:
 	BFME_TABLE_SLOT( moduleSlot02, ObjectModule, "?name@Rva001C0E60Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( moduleSlot03, ObjectModule, "?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z" )
 };

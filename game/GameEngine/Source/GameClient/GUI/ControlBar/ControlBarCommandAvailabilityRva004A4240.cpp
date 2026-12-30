@@ -87,7 +87,7 @@ class BfmeWeaponStatusCache { public:
  }
  };
 class Rva0049AEB0 { public: Int pick(Int layer); };
-class Rva002855E0PlanUpdate { public: BattlePlanStatus getActiveBattlePlan() const; };
+class Rva002855E0PlanUpdate { public: BattlePlanStatus getActiveBattlePlan() const; char m_pad00[0x2c]; BattlePlanStatus m_plan; Int m_state; };
 class Rva002AC0B0 { public: UnsignedByte cmp(); };
 extern "C" void __identifier("?Rva004A3D50CommandMaskCheck@@YGHPBUBfmeCommandMaskOwner@@PBX@Z")() throw(...);
 class Rva004A3D50MaskCheck { public:
@@ -1124,4 +1124,12 @@ Int BfmeRva004A4240CommandAvailabilityView::call(const CommandButton *command, G
 			return COMMAND_AVAILABLE;
 	}
 	return COMMAND_AVAILABLE;
+}
+
+// Retail 0x002855E0, 13 bytes: the plan at +0x2C while the state at +0x30 is 2.
+__declspec(noinline) BattlePlanStatus Rva002855E0PlanUpdate::getActiveBattlePlan() const
+{
+	if (m_state == 2)
+		return m_plan;
+	return PLANSTATUS_NONE;
 }

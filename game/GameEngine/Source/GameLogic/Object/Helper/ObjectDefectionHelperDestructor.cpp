@@ -218,8 +218,9 @@ public:
 
 class ObjectHelper : public UpdateModule
 {
-public:
+protected:
 	virtual ~ObjectHelper();
+public:
 public:
 	BFME_TABLE_SLOT( objectModuleSlot02, ObjectModule, "?name@Rva001C0E60Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( objectModuleSlot03, ObjectModule, "?invoke@Rva00256C90Caller@@QAEXPAVFlagPairTarget@@@Z" )

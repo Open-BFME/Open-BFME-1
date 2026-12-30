@@ -30,7 +30,7 @@ protected:
 
 class ObjectHelper : public UpdateModule
 {
-public:
+protected:
 	virtual ~ObjectHelper();
 };
 

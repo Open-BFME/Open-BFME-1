@@ -9186,7 +9186,7 @@ name,address,notes
 ??1ObjectCreationUpgradeModuleDataMemberA@@QAE@XZ,0x0001B97D,Open-BFME5 pin
 ??1ObjectDefectionHelper@@MAE@XZ,0x00039667,destructor ILT to 0x002562C0;ilt-verified=T1-access(efp=3.26e-03)
 ??1ObjectGuardingHelper@@MAE@XZ,0x00004D3B,vtable 0x00CB3614 slots name ObjectGuardingHelper; protected complete destructor called by wrapper 0x00256940
-??1ObjectHelper@@UAE@XZ,0x0002514E,ObjectDefectionHelper destructor tail call reaches the UpdateModule destructor alias
+??1ObjectHelper@@MAE@XZ,0x0002514E,ObjectDefectionHelper destructor tail call reaches the UpdateModule destructor alias
 ??1ObjectModule@@MAE@XZ,0x00047C53,DockUpdate protected base destructor call shares the pinned ObjectModule destructor body
 ??1ObjectModule@@UAE@XZ,0x00047C53,Open-BFME5 FireWeaponCollide base destructor ILT pin
 ??1ObjectRecoveryHelper@@MAE@XZ,0x0003A7A1,destructor ILT to 0x00256D20;ilt-verified=T1-access(efp=1.30e-03)
@@ -92462,9 +92462,9 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ??1ShroudTexture@@QAE@XZ,0x00728C40,null-guarded texture-handle destructor body; tail-jumps to TextureClass::Release_Ref at 0x009EB7A0; WorldHeightMap cleanup state 0
 ?_M_insert_overflow@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@IAEXPAURva002E1520Record@@ABU3@ABU__false_type@2@I_N@Z,0x0001B8AB,ILT to the vector insert-overflow body at 0x002E1DA0; full-vector arm of push_back at 0x002E22F0 +0x1ed
 ?reserve@?$vector@URva002E1520Record@@V?$allocator@URva002E1520Record@@@_STL@@@_STL@@QAEXI@Z,0x000430F4,ILT to the vector reserve body at 0x002E1A90; 0x002E22F0 +0x6e passes the record count
-?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,abi-view=?dup_003ad410@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry
-?rva003AD3E0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x00020A54,abi-view=?dup_003ad3e0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3E0; called by the loop at 0x003AE490 on each 32-byte entry
-?rva003AD3B0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0000CE3C,abi-view=?dup_003ad3b0@@YAXXZ;ILT to the AsciiString copy getter at 0x003AD3B0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD410@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0002BA62,ILT to the AsciiString copy getter at 0x003AD410; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3E0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x00020A54,ILT to the AsciiString copy getter at 0x003AD3E0; called by the loop at 0x003AE490 on each 32-byte entry
+?rva003AD3B0@Glo012F1024Item32@@QBE?AVAsciiString@@XZ,0x0000CE3C,ILT to the AsciiString copy getter at 0x003AD3B0; called by the loop at 0x003AE490 on each 32-byte entry
 ?rva003ACA10@Glo012F1024Item32@@QBE?AUICoord2D@@XZ,0x00007950,abi-view=?getStartPos@AnimateWindow@@QAE?AUICoord2D@@XZ;ILT to the 18-byte two-int getter at 0x003ACA10; called by the loop at 0x003AE490 on each 32-byte entry
 ?rva003C0250@Glo012F1028Type@@QAE_NABVAsciiString@@ABUICoord2D@@_N00M@Z,0x00024D4D,ILT to 0x003C0250 (ret 0x18); 0x003AE490 +0xb4 calls it with the global 0x012F1028 in ECX and six arguments
 ?rva003CC780@Rva003CC780CopyView@@QAEXPBX@Z,0x003CC780,abi-view=??0Rva003CC780Record@@QAE@ABU0@@Z;void view of the record copy constructor; called through ILT 0x00042316 by the grid constructor 0x003D28D0
@@ -92482,13 +92482,13 @@ _wcslen,0x009F6F7C,route=MSVCR71.dll!wcslen;original public CODE call and indepe
 ?rva000FAB10@Rva000F95C0@@QAEPAVObject@@HPBUCoord3D@@@Z,0x000FAB10,member call from ProductionUpdate::update 0x0029E330 through thunk 0x000076FD; receiver is the revival tracker of lookup 0x000F95C0
 ?rva002230A0@Rva002230A0Map@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABH@Z,0x002230A0,abi-view=?find@BfmeMemberIndexMap@@QAE?AUBfmeMemberIndexIterator@@ABH@Z;address-qualified view returning the STLport iterator; retail CALL at 0x0024CFDD targets ILT 0x0001F000
 ?rva0029C410@Rva0029C410@@QAE?AVAsciiString@@XZ,0x0029C410,AsciiString getter at +0x24; called by ProductionUpdate::update 0x0029E330
-?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,abi-view=?dup_003ac9f0@@YAXXZ;by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
-?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,abi-view=?dup_003ad260@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AC9F0@Rec003AD8B0@@QBE?AURva003C1C50Coord@@XZ,0x003AC9F0,by-value two-int getter (+0x10) called from 0x003AD8B0 through its ILT
+?rva003AD260@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD260,by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD290@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD290,by-value string getter called from 0x003AD8B0 through its ILT
-?rva003AD2C0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2C0,abi-view=?dup_003ad2c0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
-?rva003AD2F0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2F0,abi-view=?dup_003ad2f0@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
-?rva003AD320@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD320,abi-view=?dup_003ad320@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
-?rva003AD350@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD350,abi-view=?dup_003ad350@@YAXXZ;by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2C0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2C0,by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD2F0@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD2F0,by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD320@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD320,by-value string getter called from 0x003AD8B0 through its ILT
+?rva003AD350@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD350,by-value string getter called from 0x003AD8B0 through its ILT
 ?rva003AD380@Rec003AD8B0@@QBE?AVAsciiString@@XZ,0x003AD380,abi-view=?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ;by-value string getter called from 0x003AD8B0 through its ILT
 ?rva009272e0@Rva009272E0Mesh@@QAEPBVVector3@@H@Z,0x009272E0,address-derived view of the matched body; the body returns the vertex normal array of get_vert_normals in EAX
 ?d_003e86a0@@YAXXZ,0x003E86A0,legacy address-only alias of ?rva003E86A0@Pathfinder@@QAEPAVPath@@PAVObject@@0PAV2@01@Z; game/gen_asm/d_002e22f0.asm still calls this name
