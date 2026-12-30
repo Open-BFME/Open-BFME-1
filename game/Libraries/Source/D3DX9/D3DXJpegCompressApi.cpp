@@ -116,4 +116,39 @@ unsigned __stdcall jpeg_write_scanlines(jpeg_compress_struct* cinfo, unsigned ch
     return written;
 }
 
+unsigned __stdcall jpeg_write_raw_data(jpeg_compress_struct* cinfo, unsigned char*** data,
+                                       unsigned num_lines)
+{
+    CompressState* state = reinterpret_cast<CompressState*>(cinfo);
+    jpeg_common_struct* common = reinterpret_cast<jpeg_common_struct*>(cinfo);
+    if (state->global_state != CSTATE_RAW_OK) {
+        state->err->msg_code = JERR_BAD_STATE;
+        state->err->msg_parm[0] = state->global_state;
+        state->err->error_exit(common);
+    }
+    if (state->next_scanline >= state->image_height) {
+        state->err->msg_code = JWRN_TOO_MUCH_DATA;
+        state->err->emit_message(common, -1);
+        return 0;
+    }
+    if (state->progress) {
+        state->progress->pass_counter = state->next_scanline;
+        state->progress->pass_limit = state->image_height;
+        state->progress->progress_monitor(common);
+    }
+    if (state->master->call_pass_startup)
+        state->master->pass_startup(cinfo);
+
+    // The caller must provide one complete row of minimum coded units.
+    unsigned lines = state->max_v_samp_factor * 8;
+    if (num_lines < lines) {
+        state->err->msg_code = JERR_BUFFER_SIZE;
+        state->err->error_exit(common);
+    }
+    if (!state->coef->compress_data(cinfo, data))
+        return 0;
+    state->next_scanline += lines;
+    return lines;
+}
+
 } // namespace D3DX
