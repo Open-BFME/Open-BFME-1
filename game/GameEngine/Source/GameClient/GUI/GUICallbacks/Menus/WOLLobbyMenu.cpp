@@ -96,6 +96,11 @@ struct LobbyIndexAlloc_LocalView : public std::allocator<T>
 	template <class U> LobbyIndexAlloc_LocalView(const LobbyIndexAlloc_LocalView<U> &) {}
 };
 typedef std::set<Int, LobbyIndexLess_LocalView, LobbyIndexAlloc_LocalView<Int> > LobbyIndexSet_LocalView;
+// Zero Hour only: same isolation for the temporary player-name set in
+// PopulateLobbyPlayerListbox so this unit emits no wrong set<AsciiString> /
+// _Rb_tree<AsciiString> COMDATs ahead of retail copies.
+struct LobbyNameLess_LocalView : public std::less<AsciiString> {};
+typedef std::set<AsciiString, LobbyNameLess_LocalView, LobbyIndexAlloc_LocalView<AsciiString> > LobbyNameSet_LocalView;
 
 // Declared only (pinned at ILT 0x0003BB51, emitted by GameSpyThreadDequeBodies.cpp): inlined
 // here it emitted Zero Hour's PeerResponse copy constructor, a wrong copy of retail 0x004FB2E0.
@@ -502,8 +507,8 @@ void PopulateLobbyPlayerListbox(void)
 		Int maxSelectedItems = GadgetListBoxGetNumEntries(listboxLobbyPlayers);
 		Int *selectedIndices;
 		GadgetListBoxGetSelected(listboxLobbyPlayers, (Int *)(&selectedIndices));
-		std::set<AsciiString> selectedNames;
-		std::set<AsciiString>::const_iterator selIt;
+		LobbyNameSet_LocalView selectedNames;
+		LobbyNameSet_LocalView::const_iterator selIt;
 		LobbyIndexSet_LocalView indicesToSelect;
 		UnicodeString uStr;
 		Int numSelected = 0;
