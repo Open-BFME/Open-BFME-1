@@ -13790,11 +13790,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmergencyFlush@DebugIONet@@UAEXXZ,,0x0088FCD0,1,game/Libraries/Source/debug/debug_io_net.cpp,matched,slot 4 of ??_7DebugIONet@@6B@ (dtor Read BFME-bool Write EmergencyFlush Execute Delete; Write 0x0088FC10 and Execute 0x0088FCE0 matched beside it); empty body is ret; 16-aligned after int3 pad;model=claude-opus;host=steamdeck
 ?EmergencyFlush@DebugIOOds@@UAEXXZ,,0x0088F9F0,1,game/Libraries/Source/debug/debug_io_ods.cpp,matched,native ZH internal_io.h inline body; DebugIOOds table1135060 slot4 with BFME slot2 insertion; RET then15 INT3; identity_evidence/0088f9f0-debug-ods-leaves.md;model=gpt-6-astra;host=steamdeck
 ?Emit@CAssembler@D3DXShader@@IAEJK@Z,,0x00A428E0,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
-?Emit@CShaderProgram@D3DXShader@@IAEJK@Z,,0x00ABB795,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?Emit@ParticleEmitterClass@@UAEXXZ,,0x0097FC20,328,game/Libraries/Source/WWVegas/WW3D2/part_emt.cpp,matched,exact-ambiguous COMDAT pinned by string anchor
 ?EmitADD@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEE42,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
-?EmitANDELSE@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE28E,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?EmitANDENDIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE2B6,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitANDIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE0BD,345,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitANDIFBOOL@CShaderProgram@D3DXShader@@IAEJH@Z,,0x00ABE216,120,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitASinACos@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAI11I@Z,,0x00A47F58,1307,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
@@ -13826,8 +13823,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitDest@CShaderProgram@D3DXShader@@MAEJKKK@Z,,0x00ABD3DF,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitDouble@CFXLProgram@D3DXShader@@QAEJN@Z,,0x00A98DF2,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfxlprogram.obj
 ?EmitENDIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABDEF3,458,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?EmitENDLOOP@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABD8AA,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?EmitENDLOOP_INC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABD8D2,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitEval@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A5499F,255,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitExpression@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIH@Z,,0x00A52F87,6169,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitFRC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABED64,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
@@ -16687,7 +16682,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?MatchMinMax@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB1C30,1401,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?MatchNEEQ2@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB2DC6,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?MatchNEEQ@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB2C7C,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?MatchNEG@CShaderProgram@D3DXShader@@IAEJH@Z,,0x00ABA6D5,42,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?MatchNEZero@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB2BA2,218,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?MatchNRM@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB3F83,1404,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?MatchOutputModifier@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A89B69,1463,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -173651,3 +173645,9 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ??HD3DXVECTOR3@@QBE?AU0@ABU0@@Z,,0x00A26C23,35,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??DD3DXVECTOR3@@QBE?AU0@M@Z,,0x00A26C46,35,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??KD3DXVECTOR3@@QBE?AU0@M@Z,,0x009FA50F,40,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitENDLOOP@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABD8AA,40,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitENDLOOP_INC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABD8D2,40,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitANDELSE@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE28E,40,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitANDENDIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE2B6,40,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?MatchNEG@CShaderProgram@D3DXShader@@IAEJH@Z,,0x00ABA6D5,42,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Emit@CShaderProgram@D3DXShader@@IAEJK@Z,,0x00ABB795,43,game/Libraries/Source/D3DX9/CShaderProgramEmitLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
