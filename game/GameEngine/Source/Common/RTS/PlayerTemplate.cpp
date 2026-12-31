@@ -185,27 +185,16 @@ void forceProductionTimeMapInsert( std::map< AsciiString, Real, std::less<AsciiS
 	table.insert( table.lower_bound( key ), std::pair<const AsciiString, Real>( key, 0.0f ) );
 }
 
-class BFMEPlayerTemplateAsciiString
-{
-public:
-	BFMEPlayerTemplateAsciiString( const char *text );
-	~BFMEPlayerTemplateAsciiString();
-
-private:
-	void *m_data;
-};
-
 //-------------------------------------------------------------------------------------------------
 /*static*/ void PlayerTemplate::parseProductionTimeChange( INI* ini, void *instance, void *store, const void* /*userData*/ )
 {
 	PlayerTemplate* self = (PlayerTemplate*)instance;
 
 	typedef std::map< AsciiString, Real, std::less<AsciiString> > BFMEProductionTimeChangeMap;
-	BFMEPlayerTemplateAsciiString buildTemplateKey( ini->getNextToken() );
+	AsciiString buildTemplateKey( ini->getNextToken() );
 	Real percentChange = INI::scanPercentToReal(ini->getNextToken());
 
-	AsciiString &key = *reinterpret_cast<AsciiString *>(&buildTemplateKey);
-	(*reinterpret_cast<BFMEProductionTimeChangeMap *>(reinterpret_cast<char *>(self) + 0x6C))[key] = percentChange;
+	(*reinterpret_cast<BFMEProductionTimeChangeMap *>(reinterpret_cast<char *>(self) + 0x6C))[buildTemplateKey] = percentChange;
 }
 
 //-------------------------------------------------------------------------------------------------

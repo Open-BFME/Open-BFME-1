@@ -9,29 +9,8 @@ extern "C" const char __identifier("??_7WinInstanceData@@6B@")[];
 // the slots this TU calls, so every use casts.
 class DisplayStringManager;
 
-// The four small members the destructor tears down are each one releaseBuffer
-// string body.  Retail's call at 0x00887940 lands on
-// ??1BFMEPlayerTemplateAsciiString@@QAE@XZ (game/Libraries/Source/string/
-// StringBase.cpp, a C++ alias of ?releaseBuffer@?$StringBase@D@@AAEXXZ), which
-// is the only string-destructor definition among the three bodies folded at that
-// VA.  The declaration below is the established local view -- see
-// game/GameEngine/Source/Common/BfmeOwnerDtorBU.cpp -- and stays
-// declaration-only: this TU never defines the body.
-template <class T>
-class StringBase
-{
-public:
-	~StringBase() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	void *m_bfmeDataEAZ;
-};
-
-class BFMEPlayerTemplateAsciiString : private StringBase<char>
-{
-};
+// The four small members are strings; each is released through 0x00887940.
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva0048EC80Manager
 {
@@ -58,10 +37,10 @@ public:
 
 	void *volatile m_bfmeVftEAZ;
 	unsigned char m_bfmeHeadEAZ[0x184];
-	BFMEPlayerTemplateAsciiString m_bfmeS0EAZ;
-	BFMEPlayerTemplateAsciiString m_bfmeS1EAZ;
-	BFMEPlayerTemplateAsciiString m_bfmeS2EAZ;
-	BFMEPlayerTemplateAsciiString m_bfmeS3EAZ;
+	AsciiString m_bfmeS0EAZ;
+	AsciiString m_bfmeS1EAZ;
+	AsciiString m_bfmeS2EAZ;
+	AsciiString m_bfmeS3EAZ;
 	int m_bfmePadEAZ;
 	void *m_bfmeAEAZ;
 	void *m_bfmeBEAZ;

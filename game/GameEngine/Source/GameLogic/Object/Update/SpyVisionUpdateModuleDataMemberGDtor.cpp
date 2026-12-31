@@ -8,16 +8,12 @@
 
 #include <vector>
 
-struct BFMEPlayerTemplateAsciiString
-{
-	~BFMEPlayerTemplateAsciiString();
-	void *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct SpyVisionMemberGElem
 {
-	BFMEPlayerTemplateAsciiString m_a;
-	BFMEPlayerTemplateAsciiString m_b;
+	AsciiString m_a;
+	AsciiString m_b;
 	int m_pad;
 };
 

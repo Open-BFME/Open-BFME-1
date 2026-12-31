@@ -2204,7 +2204,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00873950 _asinf
 @ one_identity.surplus 0x00887940 ??1?$_Rb_tree@IU?$pair@$$CBI_N@_STL@@U?$_Select1st@U?$pair@$$CBI_N@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAE@XZ
 @ one_identity.surplus 0x00887940 ??1AIUpdateModuleData@@UAE@XZ
-@ one_identity.surplus 0x00887940 ??1BFMEPlayerTemplateAsciiString@@QAE@XZ
 @ one_identity.surplus 0x00887940 ??1LayoutFilename@@QAE@XZ
 @ one_identity.surplus 0x00887940 ?freeBytes@AsciiString@@AAEXXZ
 @ one_identity.surplus 0x00887940 ?releaseBuffer@?$StringBase@D@@AAEXXZ
@@ -2224,7 +2223,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x008881D0 ??1?$_List_base@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ
 @ one_identity.surplus 0x008881D0 ?releaseBuffer@?$StringBase@G@@AAEXXZ
 @ one_identity.surplus 0x00888BC0 ??0?$StringBase@D@@AAE@PBD@Z
-@ one_identity.surplus 0x00888BC0 ??0BFMEPlayerTemplateAsciiString@@QAE@PBD@Z
 @ one_identity.surplus 0x00888BC0 ??0BFMERetailAsciiString@@QAE@PBD@Z
 @ one_identity.surplus 0x00888D50 ?format@?$StringBase@D@@QAAXPBDZZ
 @ one_identity.surplus 0x00888D50 ?format@AsciiString@@QAAXPBDZZ
@@ -2500,4 +2498,4 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00C6E270 _$E4
 @ one_identity.surplus 0x00C6E270 _$E7
 @ size_outlier.indicted getClassMemoryPool ObjectDefectionHelper
-one_identity.surplus = 2019
+one_identity.surplus = 2017

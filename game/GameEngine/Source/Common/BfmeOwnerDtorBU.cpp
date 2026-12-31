@@ -8,30 +8,13 @@
 #include "Common/INI.h"
 #include "GameNetwork/GameInfo.h"
 
-class BFMEPlayerTemplateAsciiString
-{
-public:
-	~BFMEPlayerTemplateAsciiString(void);
-
-private:
-	void *m_data;
-};
-
-class AsciiStringBU : public BFMEPlayerTemplateAsciiString
-{
-public:
-	~AsciiStringBU(void)
-	{
-	}
-};
-
 class ReplayGameInfo
 {
 public:
 	~ReplayGameInfo(void);
 
 	char m_bfmePadABU[0x3c];
-	AsciiStringBU m_bfmeNameBU;
+	AsciiString m_bfmeNameBU;
 	char m_bfmePadBBU[0x18];
 	GameSlot m_bfmeElemsBU[8];
 };
