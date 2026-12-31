@@ -2,7 +2,6 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008A6410HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
@@ -26,7 +25,7 @@ class __declspec(novtable) Rva00899F00Base
 {
 public:
 	Rva00899F00Base(unsigned int id, int kind);
-	__forceinline virtual ~Rva00899F00Base() { union { void (*raw)(); void (Rva00899F00Base::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
+	virtual ~Rva00899F00Base();
 
 private:
 	char _bfme_base_slice[0x1c];
