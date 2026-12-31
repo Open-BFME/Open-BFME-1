@@ -1,4 +1,4 @@
-// cl: -GX
+// cl: -GX /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // Open-BFME7: fuzzy twin of R5VectorDtorEHFramed.cpp's
