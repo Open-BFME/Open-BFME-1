@@ -191,18 +191,29 @@ Slot names come from the game's subsystem_interface.h and snapshot.h.
 The retail constructor at 0x00880F00 and destructor at 0x00880FC0
 write both table addresses. The first constructs the grid at 0x00881AA0.
 The second destroys it through 0x008813E0 and frees the allocation.
-The COFF weak external ??_ERva00880F00Subsystem@@UAEPAXI@Z selects
-??_GRva00880F00Subsystem@@UAEPAXI@Z, the matched scalar destructor
+The COFF weak external ??_ETaintManager@@UAEPAXI@Z selects
+??_GTaintManager@@UAEPAXI@Z, the matched scalar destructor
 wrapper at 0x00881180. Its relocation at +4 in the adjustment thunk
 reproduces the game jump. The old tree and weak alias have no remaining
 source consumers.
 Open2Store880FC0's map and tree destructor interpretation conflicts with
 the actual allocated object and array cleanup. The call at 0x00881183
 and the jump at 0x00880F93 tie both deleting paths to this destructor.
-The facade keeps the constructor spelling used by GameEngine::init at
-0x00079060 pending weak destructor verification for the primary table.
-See ../attempt_support/taintmanager-facade-weak.md.
-The subsystem registration and the Snapshot name identify the owner.
+GameEngine::init at 0x00079060 allocates 16 bytes and passes the result
+of 0x00880F00 to the TaintManager registration at 0x00074D50.
+The Snapshot name at 0x00880FB0 independently identifies TaintManager.
+These identify the former Rva00880F00Subsystem. The shared declaration
+places SubsystemInterface at +0, Snapshot at +8 and the grid pointer at
++12. The 20-byte BFME 2 allocation does not fit the BFME 1 caller.
+See ../attempt_support/taintmanager-facade-weak.md for donor paths.
+
+The 16-byte Snapshot table at VA 0x01132B44 starts with the adjustor.
+The 36-byte SubsystemInterface table at VA 0x01132B54 starts with
+VA 0x00C81180. Its weak DIR32 record has search mode 2 and names the
+scalar default defined in the same object. The secondary adjustor
+subtracts eight from ECX and its REL32 to that exact weak record
+reproduces the independent jump to VA 0x00C81180. Both emitted code
+bodies and all 13 table relocations agree with retail.
 The 0x30 byte grid and its eight-byte cells come from BFME 1.
 
 The retail call at 0x008816D3 reaches 0x00881C60. Like WorldBuilder
@@ -341,6 +352,47 @@ The BFME 1 loop takes one checksum over each entire row.
 BFME2-Rebuild d4b755ce include/GameLogic/BfmeTaintManager.h also
 shows an inline destructor. The BFME 1 call and emitted code establish
 the local choices.
+
+## Deleting destructor cross-check
+
+The retail and editor TaintManager name getters locate the two tables
+independently in each image. The first slot of Snapshot adjusts ECX
+before jumping to the first slot of SubsystemInterface. RVAs below
+are relative to each image.
+
+| Image | Snapshot adjustor | ECX delta | Scalar deleting destructor | Destructor |
+| --- | --- | --- | --- | --- |
+| BFME 1 | 0x00880F90 | -8 | 0x00881180 | 0x00880FC0 |
+| BFME 1 WorldBuilder | 0x0097B380 | -8 | 0x0097B560 | 0x0097B3B0 |
+| BFME 2 | 0x006C0980 | -12 | 0x006C0B60 | 0x006C09A0 |
+| BFME 2 WorldBuilder | 0x01342EF0 | -12 | 0x013430D0 | 0x01342F20 |
+
+All four 30-byte wrappers agree outside the two call displacements.
+Each calls the destructor and tests bit zero before conditional free.
+The BFME 1 calls reach 0x00880FC0 and operator delete at 0x00881EB0.
+Open-BFME-2 e2e99959 Code/GameEngine/Source/Common/TaintManagerImpl.cpp
+and BFME2-Rebuild d4b755ce src/Code/Libraries/Source/taintmanager/taintmanager_impl.cpp
+both delete the owned grid. Its pointer moves from +12 to +16 in BFME 2.
+The BFME 2 ledger and tools/build.py establish the same weak-default
+relationship on the donor. The BFME 1 COFF record and retail jump above
+establish it locally. Only the scalar owns 0x00881180. The weak name is
+resolved inside the object and has no separate global pin.
+
+## Remaining address names
+
+The editor string scans in both builds identify SetExtents on the
+implementation. They do not establish its spelling on the separate
+forwarder at 0x00880E20. The callback pair at 0x00880E10 and 0x008811B0
+and the visit at 0x00880E30 also lack independent names. The transforms
+at 0x00880E70, 0x00880EA0 and 0x00880ED0 floor the two coordinates
+and round distance up. The lookup at 0x00881500 returns the cell byte
+or 0x80. These roles alone do not establish method names.
+
+Neither the game nor the first editor has a direct E8/E9 or absolute
+pointer reference to its two standalone cell getters. The member
+wrapper at 0x00881C50 has no such retail reference either. Its helper
+label establishes the helper alone. The extra BfmeTaintManager view
+still serves callers including generated assembly at 0x002310F0.
 
 ## Verified scope
 

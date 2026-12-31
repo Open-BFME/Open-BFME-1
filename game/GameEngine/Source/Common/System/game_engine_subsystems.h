@@ -1,5 +1,6 @@
 #pragma once
 #include "subsystem_interface.h"
+#include "../../../../Libraries/Source/taintmanager/TaintManager.h"  // 0x00074D50
 
 // The subsystems GameEngine::init (0x00079060) registers through initSubsystem<T>.
 //
@@ -166,7 +167,7 @@ class BuildAssistant : public SubsystemInterface {};	// 0x00074390, TheBuildAssi
 class GameStateMap : public SubsystemInterface {};	// 0x000758A0, TheGameStateMap; (b) ZH: extern GameStateMap *TheGameStateMap
 
 // Still out, and now for one reason only -- no second source for the TYPE.
-// TheVictorySystem, TheLivingWorldManager, TheAerialPathfinder, TheTaintManager,
+// TheVictorySystem, TheLivingWorldManager, TheAerialPathfinder,
 // ThePlayerAITypeSet and TheExperienceLevelSystem are all BFME-only, so Zero
 // Hour cannot supply tier (b), and no ledger row carries a matching class name.
 // The variable names read like the class names, but that is the guess that
@@ -241,7 +242,6 @@ class AerialPathfinder           : public SubsystemInterface {};	// 0x00074A50
 class LivingWorldLogic           : public SubsystemInterface {};	// 0x00074B10
 class SplineService              : public SubsystemInterface {};	// 0x00074BD0  (shares ctor+vtable)
 class AttributeModifierStore     : public SubsystemInterface {};	// 0x00074C90  (shares ctor+vtable)
-class TaintManager               : public SubsystemInterface {};	// 0x00074D50
 class LuaScriptEngine            : public SubsystemInterface {};	// 0x00074ED0
 class HouseColorSystem           : public SubsystemInterface {};	// 0x000755A0  (shares ctor+vtable)
 class LivingWorldCampaignManager : public SubsystemInterface {};	// 0x00075660

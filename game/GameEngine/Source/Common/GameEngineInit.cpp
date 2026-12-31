@@ -107,6 +107,7 @@ public:
 protected:
 	AsciiString m_name;
 };
+#include "../../../Libraries/Source/taintmanager/TaintManager.h"
 class SubsystemInterfaceList
 {
 public:
@@ -198,7 +199,6 @@ class FileSystem { public: FileSystem(); void init(); char m_data[0x14]; };
 class Rva001B0BC0Store { public: Rva001B0BC0Store(); char m_data[0x1c]; };
 class Gen_000FDA80 { public: Gen_000FDA80(); char m_data[0x14]; };
 class Rva00076B60 { public: Rva00076B60(); char m_data[0x10]; };
-class Rva00880F00Subsystem { public: Rva00880F00Subsystem(); char m_data[0x10]; };
 class BfmeOwnBY { public: BfmeOwnBY(); char m_data[0x2c]; };
 class Rva000C3FF0 { public: Rva000C3FF0(); char m_data[0x8]; };
 class GameStateMap { public: GameStateMap(); char m_data[0xc]; };
@@ -231,7 +231,6 @@ class LivingWorldManager { public: LivingWorldManager(); char m_data[0x2a4]; };
 class AI { public: AI(); char m_data[0x20]; };
 class AerialPathfinder;
 class LivingWorldLogic { public: LivingWorldLogic(); char m_data[0xdc]; };
-class TaintManager;
 class ScriptEngine { public: ScriptEngine(); char m_data[0x17660]; };
 class LuaScriptEngine { public: LuaScriptEngine(); char m_data[0xbc]; };
 class TeamFactory { public: TeamFactory(); char m_data[0x20]; };
@@ -718,7 +717,7 @@ void GameEngine::init(Int argc, char *argv[])
 		initSubsystem((LivingWorldLogic *&)Glo012F1028, "TheLivingWorldLogic", new LivingWorldLogic, xfer);
 		initSubsystem((SplineService *&)g_bfmeMgrGK, "TheSplineService", (SplineService *)new Rva0006B140TailDtor, xfer);
 		initSubsystem((AttributeModifierStore *&)TheAttributeModifierDefinitionStore, "TheAttributeModifierStore", (AttributeModifierStore *)new Rva01075F6CSubsystem, xfer);
-		initSubsystem(TheTaintManager, "TheTaintManager", (TaintManager *)new Rva00880F00Subsystem, 0);
+		initSubsystem(TheTaintManager, "TheTaintManager", new TaintManager, 0);
 		initSubsystem(TheScriptEngine, "TheScriptEngine", new ScriptEngine, 0);
 		initSubsystem(TheLuaScriptEngine, "TheLuaScriptEngine", new LuaScriptEngine, 0);
 		initSubsystem(TheTeamFactory, "TheTeamFactory", new TeamFactory, 0);
