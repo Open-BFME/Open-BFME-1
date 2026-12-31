@@ -8104,3 +8104,10 @@ game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|v,d36359eac
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#2|s,d2a70e508890571d471d1f83,claude-opus,20261231060425-1e2efa,2026-12-31
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#3|s,1a7d0e4585be7bb1a4ec2b56,claude-opus,20261231060425-1e2efa,2026-12-31
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|local|bfmeFind|p,bc4a2877660d1a4481305c0b,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|type||Rva009CC2C0Entry,4cdf73c8d60716cee4e98cbd,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|type||Rva009CCAC0Order,6adad34a7a1cd8fa4bce8265,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|function||Rva009CC290Swap,f1ab4022b0a8a558944f0095,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2C0,402ad5d151c015b21c9b572b,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2F0,2b60dd5577cba1e1eb442c08,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Rva009CC290Swap|a,37e004f05f497240a3385b59,gpt-6,20261231133311-40bd89,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Win32BIGFileSystem::openArchiveFile|p,42b3bbb1f5614568a1122afa,gpt-6,20261231133311-40bd89,2026-12-31
