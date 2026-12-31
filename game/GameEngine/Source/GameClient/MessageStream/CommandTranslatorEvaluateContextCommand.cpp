@@ -20,7 +20,7 @@ extern "C" void __identifier("?issueFireWeaponCommand@CommandTranslator@@QAE?AW4
 extern "C" void __identifier("?issueCombatDropCommand@Rva005AD330CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z")() throw(...);
 extern "C" void __identifier("?issueCombatDropCommand@CommandTranslator@@QAE?AW4Type@GameMessage@@PBVCommandButton@@W4CommandEvaluateType@1@PAVDrawable@@PBUCoord3D@@@Z")() throw(...);
 extern "C" void __identifier("?canSelectedObjectsOverrideSpecialPowerDestination@InGameUI@@QBE_NPBUCoord3D@@W4SelectionRules@1@W4SpecialPowerType@@@Z")() throw(...);
-extern "C" void __identifier("?getShroudStatusForPlayer@PartitionManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?getShroudStatusForPlayer@ShroudManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z")() throw(...);
 extern "C" void __identifier("?issueAttackCommand@Rva005ACD40CommandTranslator@@QAE?AW4Type@GameMessage@@PAVDrawable@@PBUCoord3D@@W4CommandEvaluateType@1@H@Z")() throw(...);
 extern "C" void __identifier("?bfmeFindND@BfmeThingND@@QAEPAUBfmeNodeND@@PBI@Z")() throw(...);
 extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
@@ -351,7 +351,6 @@ public:
 enum PathfindLayerEnum { LAYER_INVALID, LAYER_GROUND };
 class TerrainLogic { public: __forceinline PathfindLayerEnum getLayerForDestination(const Object* a0, const Coord3D* a1) { union { void (*raw)(); PathfindLayerEnum (TerrainLogic::*call)(const Object*, const Coord3D*); } u; u.raw = __identifier("?getLayerForDestination@TerrainLogic@@QAE?AW4PathfindLayerEnum@@PAVObject@@PBUCoord3D@@@Z"); return (this->*u.call)(a0, a1); } };
 enum CellShroudStatus { CELLSHROUD_CLEAR };
-class PartitionManager { public: __forceinline CellShroudStatus getShroudStatusForPlayer(int a0, const Coord3D* a1) const { union { void (*raw)(); CellShroudStatus (PartitionManager::*call)(int, const Coord3D*) const; } u; u.raw = __identifier("?getShroudStatusForPlayer@PartitionManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z"); return (this->*u.call)(a0, a1); } };
 class Pathfinder { public: __forceinline bool slowDoesPathExistRva003EDF90(Object* a0, const Coord3D* a1, const Coord3D* a2, ObjectID a3) { union { void (*raw)(); bool (Pathfinder::*call)(Object*, const Coord3D*, const Coord3D*, ObjectID); } u; u.raw = __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z"); return (this->*u.call)(a0, a1, a2, a3); } };
 class Keyboard { public: bool isShift(); };
 struct BfmeNodeND { char pad00[0x118]; AsciiString field118; };
@@ -362,8 +361,8 @@ class ActionManager;
 extern ActionManager* TheActionManager;
 extern Keyboard* TheKeyboard;
 extern TerrainLogic* TheTerrainLogic;
-extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
-#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
+class ShroudManager { public: __forceinline CellShroudStatus getShroudStatusForPlayer(int a0, const Coord3D* a1) const { union { void (*raw)(); CellShroudStatus (ShroudManager::*call)(int, const Coord3D*) const; } u; u.raw = __identifier("?getShroudStatusForPlayer@ShroudManager@@QBE?AW4CellShroudStatus@@HPBUCoord3D@@@Z"); return (this->*u.call)(a0, a1); } };
+extern ShroudManager *TheShroudManager;
 class AI { public: char pad00[0xc]; Pathfinder* m_pathfinder; Pathfinder* getPathfinder() const { return m_pathfinder; } };
 extern AI* TheAI;
 extern "C" BfmeThingND *__identifier("?TheUpgradeCenter@@3PAVUpgradeCenter@@A");

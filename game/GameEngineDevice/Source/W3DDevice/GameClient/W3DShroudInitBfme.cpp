@@ -88,19 +88,12 @@ public:
 	Bool ReAcquireResources(void);
 };
 
-// Retail call target 0x008F7420 is ?m@Gen_008f7420@@QAEXXZ (defined by
-// game/gen_small/fun_005.cpp), so the call is respelled onto that class and
-// member directly instead of a stand-in PartitionManager::notify.
-class Gen_008f7420
+class ShroudManager
 {
 public:
-	void m(void);
+	void Rva008F7420Notify(void);
 };
-
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
-
-#define ThePartitionManager (*reinterpret_cast<Gen_008f7420 **>(&TheShroudManager))
 
 class Rva0071A150W3DShroud
 {
@@ -193,6 +186,6 @@ void Rva0071A150W3DShroud::init(Rva0071A150WorldHeightMap *map,
 		m_dstTextureHeight = dstTextureHeight;
 		reinterpret_cast<W3DShroud *>(this)->ReAcquireResources();
 	}
-	if (ThePartitionManager)
-		ThePartitionManager->m();
+	if (TheShroudManager)
+		TheShroudManager->Rva008F7420Notify();
 }

@@ -6,7 +6,7 @@
 // touched are the pointer at +0x1C and the three floats at +0x20, which is
 // exactly what the constructor at 0x006DF550 zeroes.  The predicate on that
 // pointer is the already-pinned thunk 0x0000A7DB, and the shroud query is the
-// already-pinned ?getShroudStatusForPlayer@PartitionManager@@... at 0x008F7430
+// already-pinned ?getShroudStatusForPlayer@ShroudManager@@... at 0x008F7430
 // reached through ?TheShroudManager@@3PAVPartitionManager@@A (0x012ED5BC) with
 // the local player's index out of 0x012ED748.  No new name is minted here: the
 // two globals, the shroud query and the polygon predicate all reuse pins that
@@ -47,7 +47,7 @@ public:
 
 
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(int playerIndex,
@@ -71,7 +71,6 @@ struct Rva005655C0PlayerList
 // above is the TU-local view of the members read below.
 class PlayerList;
 extern PlayerList *ThePlayerList;
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -108,7 +107,7 @@ bool Rva006DF550::bfmeProbeOffsets(Coord3D *position, float step)
 			if (m_polygon1c != 0)
 			{
 				int playerIndex = ((Rva005655C0PlayerList *)ThePlayerList)->m_localPlayer0c->m_index24;
-				if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(playerIndex,
+				if (TheShroudManager->getShroudStatusForPlayer(playerIndex,
 						&candidate) == 2)
 					continue;
 				if (!m_polygon1c->bfmeContainsPointAt0018FA20(candidate))

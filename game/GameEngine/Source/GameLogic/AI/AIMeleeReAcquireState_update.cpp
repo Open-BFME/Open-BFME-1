@@ -83,7 +83,13 @@ public:
 	void sleepUntil(UnsignedInt frame);
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -109,7 +115,7 @@ public:
 	char m_pad218[0x344 - 0x218];
 	unsigned char m_flags344;
 	char m_pad345[0x3b0 - 0x345];
-	PartitionData *m_partitionData;
+	ShroudManager::Data *m_partitionData;
 };
 
 class StateMachine

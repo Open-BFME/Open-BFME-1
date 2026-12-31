@@ -139,8 +139,7 @@ public:
 
 extern TerrainLogic *TheTerrainLogic;				// 0x012EF4CC
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
 	void doShroudReveal(const Coord3D *pos, Real radius, UnsignedInt playerMask);	// retail 0x008F7680
@@ -151,7 +150,6 @@ public:
 // the engine-init tag block at 0x0038A1F0 stores 0x012ED5BC and then pushes the
 // tag "TheShroudManager", while ThePartitionManager is constructed just before it
 // at 0x012ED5B8.  These entry points reach the former.
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 				///< retail 0x012ED5BC
 
@@ -206,7 +204,7 @@ void ScriptEngine::doNamedMapReveal(const AsciiString& revealName)
 
 	UnsignedShort playerMask = ((BfmeScriptEngine_getPlayerMaskFromAsciiString *)TheScriptEngine)->getPlayerMaskFromAsciiString(reveal->m_playerName, 0);
 
-	(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->doShroudReveal(way->getLocation(), reveal->m_radiusToReveal, playerMask);
+	TheShroudManager->doShroudReveal(way->getLocation(), reveal->m_radiusToReveal, playerMask);
 }
 
 void ScriptEngine::undoNamedMapReveal(const AsciiString& revealName)
@@ -232,7 +230,7 @@ void ScriptEngine::undoNamedMapReveal(const AsciiString& revealName)
 
 	UnsignedShort playerMask = ((BfmeScriptEngine_getPlayerMaskFromAsciiString *)TheScriptEngine)->getPlayerMaskFromAsciiString(reveal->m_playerName, 0);
 
-	(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->undoShroudReveal(way->getLocation(), reveal->m_radiusToReveal, playerMask);
+	TheShroudManager->undoShroudReveal(way->getLocation(), reveal->m_radiusToReveal, playerMask);
 }
 
 void ScriptEngine::removeNamedMapReveal(const AsciiString& revealName)

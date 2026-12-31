@@ -32,7 +32,7 @@ struct BfmePlayerList6DF1F0
 
 
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(int playerIndex, const Coord3D *point) const;
@@ -42,7 +42,6 @@ public:
 // Common/RTS/PlayerList.cpp. The view above is this TU's own layout of it.
 class PlayerList;
 extern PlayerList *ThePlayerList;
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -62,7 +61,7 @@ bool Rva006DF1F0::allowsLocation(const BfmeCoord6DF1F0 *point) const
 		return true;
 
 	int playerIndex = ((BfmePlayerList6DF1F0 *)ThePlayerList)->m_localPlayer0c->m_index24;
-	if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(playerIndex, reinterpret_cast<const Coord3D *>(point)) == CELLSHROUD_SHROUDED)
+	if (TheShroudManager->getShroudStatusForPlayer(playerIndex, reinterpret_cast<const Coord3D *>(point)) == CELLSHROUD_SHROUDED)
 		return false;
 
 	if (m_polygon1c->bfmeContainsPointAt0018FA20(*reinterpret_cast<Coord3D *>(const_cast<BfmeCoord6DF1F0 *>(point))))

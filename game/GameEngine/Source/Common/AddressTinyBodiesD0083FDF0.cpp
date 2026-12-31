@@ -6,19 +6,6 @@
 
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
 
-// 0x008F8E60: mov eax,ecx / ret
-class Rva008F8E60Body
-{
-public:
-	Rva008F8E60Body *body();
-};
-
-// ?body@Rva008F8E60Body@@QAEPAV1@XZ
-Rva008F8E60Body *Rva008F8E60Body::body()
-{
-	return this;
-}
-
 // 0x008FD4B0: mov al,1 / ret
 // ?Rva008FD4B0True@@YA_NXZ
 bool Rva008FD4B0True()
@@ -140,25 +127,6 @@ private:
 void Rva008C44F0Body::body(int enable)
 {
 	m_flag9 = enable != 0;
-}
-
-// 0x008F8E40: four-dword constructor; the second slot takes the last argument
-class Rva008F8E40Quad
-{
-public:
-	Rva008F8E40Quad(int a, int b, int c, int d);
-
-private:
-	int m_a;
-	int m_d;
-	int m_b;
-	int m_c;
-};
-
-// ??0Rva008F8E40Quad@@QAE@HHHH@Z
-Rva008F8E40Quad::Rva008F8E40Quad(int a, int b, int c, int d)
-	: m_a(a), m_d(d), m_b(b), m_c(c)
-{
 }
 
 // 0x008BD010: forward to the allocator pointer at 0x01337828

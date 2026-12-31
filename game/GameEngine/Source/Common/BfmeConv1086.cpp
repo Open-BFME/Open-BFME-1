@@ -1,9 +1,15 @@
 // Open-BFME5 conversions.
 
-class BfmeD1086
+class ShroudManager
 {
 public:
-	void bfmeClose1086(void);
+	class Data;
+};
+
+class ShroudManager::Data
+{
+public:
+	void makeDirty(void);
 };
 
 class BfmeQ1086;
@@ -46,7 +52,7 @@ public:
 	char m_bfmePad1[0x2f4];
 	char m_bfme368;
 	char m_bfmePad2[0x47];
-	BfmeD1086 *m_bfme3b0;
+	ShroudManager::Data *m_bfme3b0;
 	int m_bfme3b4;
 	int m_bfme3b8;
 };
@@ -54,7 +60,7 @@ public:
 void BfmeQ1086::bfmeGo1086A(void)
 {
 	if (m_bfme3b0)
-		m_bfme3b0->bfmeClose1086();
+		m_bfme3b0->makeDirty();
 	if (m_bfme3b4)
 		((BfmeA1086 *)ThePartitionManager)->bfmeDrop1086A(&m_bfme6c);
 	if (m_bfme3b8)
@@ -67,4 +73,3 @@ void BfmeQ1086::bfmeGo1086A(void)
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?bfmeDel1086@BfmeC1086@@QAEXPAVBfmeQ1086@@@Z=?rva002E4180@Rva0012F060COwner@@QAEXPAVObject@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeDrop1086A@BfmeA1086@@QAEXPAH@Z=?m@Gen_009f2670@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?bfmeClose1086@BfmeD1086@@QAEXXZ=?makeDirty@PartitionData@@QAEXXZ")

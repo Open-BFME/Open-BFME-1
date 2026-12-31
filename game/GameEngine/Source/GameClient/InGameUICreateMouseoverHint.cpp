@@ -522,8 +522,12 @@ struct BfmeHintMouseTooltipView
 
 extern "C" Rva002EE330PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
 #define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
-extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
-#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")				///< retail 0x012ED5BC
+class ShroudManager
+{
+public:
+	CellShroudStatus getShroudStatusForPlayer(Int playerIndex, const Coord3D *position) const;
+};
+extern ShroudManager *TheShroudManager;
 
 // ?createMouseoverHint@InGameUI@@UAEXPBVGameMessage@@@Z
 void InGameUI::createMouseoverHint( const GameMessage *msg )

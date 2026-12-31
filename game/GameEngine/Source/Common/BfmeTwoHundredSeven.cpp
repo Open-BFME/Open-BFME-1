@@ -121,31 +121,3 @@ public:
 	virtual void bfmeNextHL(BfmeRowHL *row) = 0;
 };
 
-class BfmeThingHL
-{
-public:
-	void bfmeGoHL(BfmeTargetHL *target);
-
-private:
-	unsigned char m_bfmeHead[4];		// 0x0
-	BfmeRowHL m_bfmeRows[16];		// 0x4
-};
-
-void BfmeThingHL::bfmeGoHL(BfmeTargetHL *target)
-{
-	BfmePairHL both;
-
-	both.m_bfmeFirst = 1;
-	both.m_bfmeSecond = 1;
-
-	target->bfmeFirstHL(&both);
-
-	BfmeRowHL *at = m_bfmeRows;
-
-	for (int left = 16; left != 0; --left)
-	{
-		target->bfmeNextHL(at);
-
-		++at;
-	}
-}

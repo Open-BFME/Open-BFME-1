@@ -57,7 +57,13 @@ public:
 	void sleepUntil(UnsignedInt frame);
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -89,7 +95,7 @@ private:
 	Int m_338;
 	Int m_33c;
 	unsigned char m_unmodelled340[0x3b0 - 0x340];
-	PartitionData *m_partitionData;
+	ShroudManager::Data *m_partitionData;
 };
 
 // ?setStatus@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z

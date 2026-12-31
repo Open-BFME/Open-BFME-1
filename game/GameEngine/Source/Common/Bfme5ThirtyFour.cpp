@@ -131,26 +131,3 @@ BfmeNodeDB *Gen_008BD1D0::bfmeAdvance(int count) const
 	return 0;
 }
 
-class Gen_008F7AC0
-{
-public:
-	void bfmeUnlink(void);
-
-private:
-	int m_bfmeHead[5];					// +0x00
-	Gen_008F7AC0 **m_bfmePrev;				// +0x14
-	Gen_008F7AC0 *m_bfmeNext;				// +0x18
-};
-
-// ?bfmeUnlink@Gen_008F7AC0@@QAEXXZ
-void Gen_008F7AC0::bfmeUnlink(void)
-{
-	*m_bfmePrev = m_bfmeNext;
-
-	Gen_008F7AC0 *next = m_bfmeNext;
-
-	if (next != 0)
-		next->m_bfmePrev = m_bfmePrev;
-
-	m_bfmePrev = 0;
-}

@@ -1651,6 +1651,19 @@ void Object::reactToTransformChange(const Matrix3D* oldMtx, const Coord3D* oldPo
 }
 
 //-------------------------------------------------------------------------------------------------
+// Libraries/Source/shroudmanager/shroudmanager_data.h, as much of it as this function calls.
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
+{
+public:
+	ObjectShroudStatus GetShroudedStatus(Int playerIndex);
+};
+
 // BFME inlines Thing::getTemplate at the call site (one inlined level of
 // Overridable::getFinalOverride), keeps ThingTemplate's KindOf word at +0xcc
 // with KINDOF_ALWAYS_VISIBLE at bit 20, and Object::m_partitionData at +0x3b0.
@@ -1665,10 +1678,10 @@ ObjectShroudStatus Object::getShroudedStatus(Int playerIndex) const
 			reinterpret_cast<const char *>(tmpl) + 0xcc ) & 0x100000)
 		return OBJECTSHROUD_CLEAR;
 
-	PartitionData *partitionData = *reinterpret_cast<PartitionData *const *>(
+	ShroudManager::Data *partitionData = *reinterpret_cast<ShroudManager::Data *const *>(
 		reinterpret_cast<const char *>(this) + 0x3b0 );
 	if (partitionData)
-		return partitionData->getShroudedStatus(playerIndex); 
+		return partitionData->GetShroudedStatus(playerIndex); 
 
 	// This can happen for objects removed from the partition system (e.g.,
 	// for soldiers that are garrisoned inside a building). 
@@ -1950,7 +1963,7 @@ struct BfmeObjectDifficultyFields
 
 extern "C" void __identifier("?hasUpgradeMask@Object@@QBE_NI@Z")() throw(...);
 extern "C" void __identifier("?friend_applyDifficultyBonusesForObject@Player@@QAEXPAVObject@@_N@Z")() throw(...);
-extern "C" void __identifier("?makeDirty@PartitionData@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?makeDirty@Data@ShroudManager@@QAEXXZ")() throw(...);
 
 class BfmeDifficultyBonusPlayer
 {
@@ -4054,7 +4067,7 @@ void Object::unshroud()
 	m_partitionLastShroud->reset();
 }
 
-// BFME's PartitionData::makeDirty takes no argument; the reference class
+// BFME's ShroudManager::Data::makeDirty takes no argument; the reference class
 // declares Zero Hour's makeDirty(Bool), so the no-argument entry needs its own
 // spelling.
 class BfmeDirtyablePartitionData
@@ -4063,7 +4076,7 @@ public:
 	__forceinline void makeDirty()
 	{
 		union { void (*symbol)(); void (BfmeDirtyablePartitionData::*member)(); } call;
-		call.symbol = &__identifier("?makeDirty@PartitionData@@QAEXXZ");
+		call.symbol = &__identifier("?makeDirty@Data@ShroudManager@@QAEXXZ");
 		(this->*call.member)();
 	}				///< retail 0x008f7b30
 };

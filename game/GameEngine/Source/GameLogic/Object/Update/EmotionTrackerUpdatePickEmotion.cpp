@@ -76,10 +76,10 @@ public:
 	unsigned short getPlayersWithRelationship(int index, int relation, bool flag);
 };
 
-class Rva002EEDA0ShroudManager
+class ShroudManager
 {
 public:
-	int lookup(const Coord3D *position, int mode, unsigned int mask);
+	int Rva008F7470GetValue(const Coord3D *position, int valueIndex, unsigned int mask) const;
 };
 
 class Gen_001BEC20
@@ -209,9 +209,9 @@ Emotion *EmotionTrackerUpdate::rva00290B90()
 			int enemies = ThePlayerList->getPlayersWithRelationship(player->getPlayerIndex(), 3, false);
 			int allies = ThePlayerList->getPlayersWithRelationship(player->getPlayerIndex(), 4, false);
 			Object *host = m_object;
-			enemyCount = reinterpret_cast<Rva002EEDA0ShroudManager *>(TheShroudManager)->lookup(&host->m_cachedPos, 1, allies);
+			enemyCount = TheShroudManager->Rva008F7470GetValue(&host->m_cachedPos, 1, allies);
 			Object *host2 = m_object;
-			allyCount = reinterpret_cast<Rva002EEDA0ShroudManager *>(TheShroudManager)->lookup(&host2->m_cachedPos, 1, enemies);
+			allyCount = TheShroudManager->Rva008F7470GetValue(&host2->m_cachedPos, 1, enemies);
 		}
 
 		level = 0;
@@ -277,5 +277,4 @@ Emotion *EmotionTrackerUpdate::rva00290B90()
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?lookup@Rva002EEDA0ShroudManager@@QAEHPBUCoord3D@@HI@Z=?m@Gen_008f7470@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?Rva0037C310@Rva0037C310Owner@@QAE_NHHPAVObject@@@Z=?CanBeActivatedFor@EmotionNugget@@QAE_NHHPBVObject@@@Z")

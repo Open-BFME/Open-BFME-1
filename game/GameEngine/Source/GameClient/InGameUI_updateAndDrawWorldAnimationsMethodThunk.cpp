@@ -50,13 +50,12 @@ public:
 
 extern PlayerList *ThePlayerList;
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer( Int playerIndex, const Coord3D *position ) const;
 };
 
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -273,7 +272,7 @@ void InGameUI::updateAndDrawWorldAnimations()
 		}
 
 		Int playerIndex = ThePlayerList->m_localPlayer->m_playerIndex;
-		if( (*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer( playerIndex, &wad->m_worldPos ) != CELLSHROUD_CLEAR )
+		if( TheShroudManager->getShroudStatusForPlayer( playerIndex, &wad->m_worldPos ) != CELLSHROUD_CLEAR )
 		{
 			it = it->m_next;
 			continue;

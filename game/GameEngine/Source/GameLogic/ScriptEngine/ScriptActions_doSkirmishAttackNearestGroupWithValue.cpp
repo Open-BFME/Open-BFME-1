@@ -88,18 +88,11 @@ public:
 // Engine initialization identifies TheShroudManager at VA012ED5BC;
 // ThePartitionManager is a distinct global at VA012ED5B8. Retail008F7460
 // forwards these five arguments through its implementation pointer at+0x0C
-// to008FBD00. Keep the method address-derived pending full callee identity.
+// to 008FBD00, ShroudManagerImpl::GetNearestGroupWithValue.
 class ShroudManager
 {
 public:
-	void rva008F7460(const Coord3D *sourceLocation, UnsignedInt allowedPlayers,
-		ValueOrThreat valueType, Int valueRequired, Coord3D *outLocation);
-// Nothing defines this address-derived spelling.  Retail's body at 0x008F7460 is
-// the eight-byte forwarder symbols.csv pins it to (`mov ecx,[ecx+0x0C];
-// jmp 0x00CFBD00`), and that address is already covered by the matched gen-shim
-// row ?m@Gen_008f7460@@QAEXXZ (game/gen_small/fun_005.cpp), so bind the name
-// onto that body rather than pinning a second one.
-#pragma comment(linker, "/alternatename:?rva008F7460@ShroudManager@@QAEXPBUCoord3D@@IW4ValueOrThreat@@HPAU2@@Z=?m@Gen_008f7460@@QAEXXZ")
+	bool Rva008F7460GetNearestGroupWithValue(const Coord3D *source, unsigned int mask, int valueIndex, int valueRequired, Coord3D *location) const;
 };
 
 extern ScriptEngine *TheScriptEngine;
@@ -135,7 +128,7 @@ void ScriptActions::doSkirmishAttackNearestGroupWithValue(
 	if (comparison == COMPARISON_GREATER_EQUAL ||
 		comparison == COMPARISON_GREATER)
 	{
-		TheShroudManager->rva008F7460(&groupLoc,
+		TheShroudManager->Rva008F7460GetNearestGroupWithValue(&groupLoc,
 			ThePlayerList->getPlayersWithRelationship(
 				player->getPlayerIndex(), ALLOW_ENEMIES, false),
 			VOT_CashValue, value, &loc);

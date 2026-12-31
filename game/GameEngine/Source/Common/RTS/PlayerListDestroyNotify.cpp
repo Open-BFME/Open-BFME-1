@@ -1,10 +1,9 @@
 // cl: /O2
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
-	void notify();
+	void Rva008F7420Notify();
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
@@ -90,8 +89,8 @@ void __stdcall destroyNotify(void *obj)
 {
 	if (!obj)
 		return;
-	if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager)))
-		(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->notify();
+	if (TheShroudManager)
+		TheShroudManager->Rva008F7420Notify();
 	TheControlBar->dropA(obj);
 	TheControlBar->dropB(obj);
 	BfmeLinkRV *n = ((ClientFrameSubsystem *)TheGameClient)->first();
@@ -107,4 +106,3 @@ void __stdcall destroyNotify(void *obj)
 #pragma comment(linker, "/alternatename:?bfmeFinishRV@@YAXH@Z=?ShowControlBar@@YAX_N@Z")
 #pragma comment(linker, "/alternatename:?dropB@ControlBar@@QAEXPAX@Z=?setControlBarSchemeByPlayer@ControlBar@@QAEXPAVPlayer@@@Z")
 #pragma comment(linker, "/alternatename:?dropA@ControlBar@@QAEXPAX@Z=?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z")
-#pragma comment(linker, "/alternatename:?notify@PartitionManager@@QAEXXZ=?m@Gen_008f7420@@QAEXXZ")

@@ -74,9 +74,10 @@ struct Gen_009f2640
 	void m();
 };
 
-struct Gen_008f7390
+class ShroudManager
 {
-	void m();
+public:
+	void Rva008F7390SetExtents(const Region3D &extents, Real cellSize);
 };
 
 class GameLogic
@@ -167,14 +168,7 @@ void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 	partitionCall.generic = &Gen_009f2640::m;
 	(ThePartitionManager->*partitionCall.typed)(&region);
 
-	typedef void (PartitionManager::*ShroudRegionCall)(const Region3D *, Real);
-	union
-	{
-		void (Gen_008f7390::*generic)();
-		ShroudRegionCall typed;
-	} shroudCall;
-	shroudCall.generic = &Gen_008f7390::m;
-	((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->*shroudCall.typed)(&region, 0.0f);
+	TheShroudManager->Rva008F7390SetExtents(region, 0.0f);
 
 	Object *object = TheGameLogic->getFirstObject();
 	while (object != 0)

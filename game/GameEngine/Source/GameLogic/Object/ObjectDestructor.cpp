@@ -208,8 +208,8 @@ extern AptPalantir *TheAptPalantir;
 class Radar { public: void removeObject(Object *); };
 extern Radar *TheRadar;
 
-class PartitionManager { public: void rva008F73C0(Rva00C9EE28 *obj); };
-class ShroudManager;
+class ShroudObjectClient;
+class ShroudManager { public: void Rva008F73C0UnRegisterObject(ShroudObjectClient *obj); };
 extern ShroudManager *TheShroudManager;
 
 
@@ -352,7 +352,7 @@ Object::~Object()
 	((BfmeQ1086 *)this)->bfmeGo1086A();
 
 	if (m_partitionData)
-		(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->rva008F73C0(this);
+		TheShroudManager->Rva008F73C0UnRegisterObject(reinterpret_cast<ShroudObjectClient *>(static_cast<Rva00C9EE28 *>(this)));
 
 	if (m_group)
 		m_group->remove(this);

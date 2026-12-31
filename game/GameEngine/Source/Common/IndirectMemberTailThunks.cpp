@@ -94,8 +94,6 @@ extern "C" void __identifier("?handle@Gen00752F40@@QAEHH@Z")() throw(...);
 BFME_POINTER_TAIL_CALLEE_TO( 00752F40, "?handle@Gen00752F40@@QAEHH@Z" )
 BFME_POINTER_TAIL_CALLEE( 00765B70 )
 BFME_POINTER_TAIL_CALLEE( 00765DC0 )
-extern "C" void __identifier("?drainPending@ShroudManagerImpl@@QAEXXZ")() throw(...);
-BFME_POINTER_TAIL_CALLEE_TO( 008FAFD0, "?drainPending@ShroudManagerImpl@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE( 009A4A30 )
 BFME_POINTER_TAIL_CALLEE( 009F1510 )
 
@@ -172,7 +170,6 @@ int Rva008035A0::invoke( unsigned int timestamp )
 {
 	return m_receiver->handle( timestamp );
 }
-BFME_POINTER_TAIL_THUNK( Rva008F7360, Gen008FAFD0, 12 )
 BFME_POINTER_TAIL_THUNK( Rva009A2560, Gen009A4A30, 12 )
 BFME_POINTER_TAIL_THUNK( Rva009EBA30, Gen009F1510, 8 )
 // 0x009F5040 is EA's PartitionManagerImpl::Update (ea_evidence.csv).

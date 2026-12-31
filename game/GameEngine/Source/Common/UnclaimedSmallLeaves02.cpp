@@ -625,21 +625,6 @@ int Rva008CB520::back() const
 	return m_items[ m_count - 1 ];
 }
 
-// 0x008F7DC0 (15 bytes): zeroes dword i of the array at +0x24
-class Rva008F7DC0
-{
-public:
-	void clear( int index );
-
-	char m_lead[ 0x24 ];
-	int m_slots[ 1 ];
-};
-
-void Rva008F7DC0::clear( int index )
-{
-	m_slots[ index ] = 0;
-}
-
 // 0x00903360 (14 bytes): byte +0x39 of 0x54-byte record i
 class Rva00903360
 {

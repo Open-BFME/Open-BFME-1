@@ -94,8 +94,13 @@ private:
 	char m_bytes[0x5c];
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -143,7 +148,7 @@ private:
 	GeometryInfo m_geometryInfo;			// +0x0AC, 0x5C bytes
 	BfmeCopyElementA *m_geometryClone;		// +0x108
 	unsigned char m_unmodelled_10c[0x3b0 - 0x10c];
-	PartitionData *m_partitionData;			// +0x3B0
+	ShroudManager::Data *m_partitionData;			// +0x3B0
 	Rva009F2BA0 *m_helper3b4;			// +0x3B4
 	Rva009A2350 *m_helper3b8;			// +0x3B8
 };

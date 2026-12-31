@@ -4,13 +4,16 @@
 // class layout.  Keep the owner and member names address-derived until one of
 // those sources identifies them.
 
-class Rva008F7B00
+class ShroudManager
 {
-	char m_pad[0xA4];
-	char m_slots[16];
-
 public:
-	char get(int index);
+	class Data;
+};
+
+class ShroudManager::Data
+{
+public:
+	char EverSeenByPlayer(int playerIndex);
 };
 
 class Team;
@@ -52,7 +55,7 @@ struct Rva001CA9C0
 	char _0[0x1D8];
 	Team *m_ptr01D8;
 	char _1[0x34C - 0x1D8 - 4];
-	Rva008F7B00 *m_ptr034C;
+	ShroudManager::Data *m_ptr034C;
 
 	bool rva001CA9C0(int);
 };
@@ -77,7 +80,7 @@ bool Rva001CA9C0::rva001CA9C0(int n)
 	else
 	{
 		o = (Thing *)((char *)this - 0x64);
-		if (o->isKindOf(hostKind) && m_ptr034C->get(playerIndex) &&
+		if (o->isKindOf(hostKind) && m_ptr034C->EverSeenByPlayer(playerIndex) &&
 			!o->isKindOf(KINDOF_B2))
 			goto deny;
 	}

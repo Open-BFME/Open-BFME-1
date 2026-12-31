@@ -152,7 +152,7 @@ typedef void (*ShroudRefreshProc)(Int, Int, Int);
 class ShroudManager
 {
 public:
-	void m_008F7380(Int playerIndex, ShroudRefreshProc refresh);
+	void Rva008F7380SetNotify(Int playerIndex, ShroudRefreshProc refresh);
 };
 
 class BfmeTaintManager
@@ -283,7 +283,7 @@ void PlayerList::observeNextPlayer(Bool forward)
 	TheInGameUI->message(message);
 
 	if (TheShroudManager)
-		TheShroudManager->m_008F7380(player->getPlayerIndex(), d_001072a0);
+		TheShroudManager->Rva008F7380SetNotify(player->getPlayerIndex(), d_001072a0);
 	if (TheTaintManager)
 		reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E10(reinterpret_cast<TaintCellVisitor>(d_001072f0));
 	reinterpret_cast<Rva000DF8A0 *>(this)->destroyNotifyMember(player);

@@ -34,8 +34,7 @@ private:
 	ObjectID m_id;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
 	void revealMapForPlayer(Int playerIndex);
@@ -45,7 +44,6 @@ public:
 // the engine-init tag block at 0x0038A1F0 stores 0x012ED5BC and then pushes the
 // tag "TheShroudManager", while ThePartitionManager is constructed just before it
 // at 0x012ED5B8.  This entry point reaches the former.
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 				///< retail 0x012ED5BC
 
@@ -160,7 +158,7 @@ protected:
 Bool ShroudCrateCollide::executeCrateBehavior(Object *other)
 {
 	Player *cratePlayer = other->getControllingPlayer();
-	(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->revealMapForPlayer(cratePlayer->getPlayerIndex());
+	TheShroudManager->revealMapForPlayer(cratePlayer->getPlayerIndex());
 
 	AudioEventRTS soundToPlay = TheAudio->getMiscAudio()->m_crateShroud;
 	soundToPlay.setObjectID(other->getID());

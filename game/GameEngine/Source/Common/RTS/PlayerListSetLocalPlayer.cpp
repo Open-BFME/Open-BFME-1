@@ -91,31 +91,13 @@ typedef void (*SubsystemRefreshProc3)( Int, Int, Int );
 class ShroudManager
 {
 public:
-	__declspec(noinline) void m_008F7380( Int tag, SubsystemRefreshProc3 refresh );
+	void Rva008F7380SetNotify( Int tag, SubsystemRefreshProc3 refresh );
 };
 
 class BfmeTaintManager
 {
 public:
 	void rva00880E10(TaintCellVisitor visitor);
-};
-
-// 0x008F7380 tail-jumps to 0x008F8C30, whose body is
-// ?set@Rva008F8C30@@QAEXHH@Z (Rva008F8C30Set.cpp, 17 bytes): a thiscall that
-// reads both arguments from the stack, stores them at +0x64 and +0x6C and
-// returns `ret 8`.  The caller here pushes the callback's address as a plain
-// four-byte value, so the second parameter is a plain `int`, matching that
-// mangling.  The class mirrors the one Rva008F8C30Set.cpp declares; only the
-// method is called here.
-class Rva008F8C30
-{
-	char m_lead[0x64];
-	int m_64;
-	char m_mid[4];
-	int m_6c;
-
-public:
-	void set( int a, int b );
 };
 
 extern ShroudManager *TheShroudManager;
@@ -138,13 +120,6 @@ private:
 	Player *m_players[32];									///< +0x14
 };
 
-// ?m_008F7380@ShroudManager@@QAEXHP6AXHHH@Z@Z
-// Select-any: PlayerListNewGame.cpp keeps an equal copy of this and of setLocalPlayer.
-inline __declspec(noinline) void ShroudManager::m_008F7380( Int tag, SubsystemRefreshProc3 refresh )
-{
-	((Rva008F8C30 *)*(void **)((char *)this + 12))->set( tag, (int)(void *)refresh );
-}
-
 //-----------------------------------------------------------------------------
 // ?setLocalPlayer@PlayerList@@QAEXPAVPlayer@@@Z
 inline void PlayerList::setLocalPlayer( Player *player )
@@ -161,7 +136,7 @@ inline void PlayerList::setLocalPlayer( Player *player )
 	}
 
 	if (TheShroudManager)
-		TheShroudManager->m_008F7380(player->m_playerIndex, d_001072a0);
+		TheShroudManager->Rva008F7380SetNotify(player->m_playerIndex, d_001072a0);
 
 	if (TheTaintManager)
 		reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E10(reinterpret_cast<TaintCellVisitor>(d_001072f0));

@@ -307,10 +307,16 @@ private:
 	char m_bfmeHead[0x8];
 	Gen_00681DD0Target *m_bfmeImpl;				// +0x8
 };
-class Gen_006BC890Target
+enum ObjectShroudStatus;
+class ShroudManager
 {
 public:
-	void bfmeForward(void *a0);		// retail 0x008F8110
+	class Data;
+};
+class ShroudManager::Data
+{
+public:
+	ObjectShroudStatus GetShroudedStatus(int playerIndex);	// retail 0x008F8110
 };
 class Gen_006BC890
 {
@@ -319,7 +325,7 @@ public:
 
 private:
 	char m_bfmeHead[0x7C];
-	Gen_006BC890Target *m_bfmeImpl;				// +0x7C
+	ShroudManager::Data *m_bfmeImpl;				// +0x7C
 };
 extern "C" void __identifier( "?isClearLineOfSight@BaseHeightMapRenderObjClass@@QBE_NABUCoord3D@@0@Z" )() throw( ... );
 class Gen_006BE210Target
@@ -680,7 +686,7 @@ bool Gen_00681DD0::bfmeForward(void *a0)
 void Gen_006BC890::bfmeForward(void *a0)
 {
 	if (m_bfmeImpl)
-		m_bfmeImpl->bfmeForward(a0);
+		m_bfmeImpl->GetShroudedStatus((int)a0);
 }
 // ?bfmeForward_006BE210@@YG_NPAX0@Z
 bool __stdcall bfmeForward_006BE210(void *a0, void *a1)

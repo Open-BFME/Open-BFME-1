@@ -81,14 +81,12 @@ struct Coord3D;
 
 
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(int player, const Coord3D *pos) const;
 };
 
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -103,8 +101,8 @@ public:
 
 char Bfme5ShroudedThing::bfmeIsShrouded(int player)
 {
-	if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager)) &&
-	    (*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(player, (const Coord3D *)&m_bfmePos) >= 1)
+	if (TheShroudManager &&
+	    TheShroudManager->getShroudStatusForPlayer(player, (const Coord3D *)&m_bfmePos) >= 1)
 		return 1;
 
 	return 0;

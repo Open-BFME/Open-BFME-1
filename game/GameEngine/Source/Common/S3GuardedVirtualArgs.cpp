@@ -81,16 +81,6 @@ public:
 	virtual void bfmeVirtual(void *a0);		// slot 2, vtable+0x08
 };
 
-class Gen_008F7B50
-{
-public:
-	void bfmeForward(void *a0);
-
-private:
-	char m_bfmeHead[0x8];
-	Gen_008F7B50Target *m_bfmeImpl;				// +0x8
-};
-
 // ?bfmeForward@Gen_000C9510@@QAEXPAX@Z
 void Gen_000C9510::bfmeForward(void *a0)
 {
@@ -112,9 +102,3 @@ void Gen_0075B730::bfmeForward(void *a0, void *a1)
 		m_bfmeImpl->bfmeVirtual(a0, a1);
 }
 
-// ?bfmeForward@Gen_008F7B50@@QAEXPAX@Z
-void Gen_008F7B50::bfmeForward(void *a0)
-{
-	if (m_bfmeImpl)
-		m_bfmeImpl->bfmeVirtual(a0);
-}

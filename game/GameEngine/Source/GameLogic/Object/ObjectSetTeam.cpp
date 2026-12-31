@@ -74,7 +74,13 @@ static __forceinline ThePlayerListType *thePlayers()
     return (ThePlayerListType *)ThePlayerList;
 }
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
   public:
     void makeDirty(); // retail 0x008F7B30
@@ -296,7 +302,7 @@ class Object
     Team *m_team;                   // +0x23c
     AsciiString m_originalTeamName; // +0x240
     unsigned char m_pad244[0x3b0 - 0x244];
-    PartitionData *m_partitionData; // +0x3b0
+    ShroudManager::Data *m_partitionData; // +0x3b0
     Rva009F2BA0 *m_field3b4;
     Rva009A2350 *m_field3b8;
 };

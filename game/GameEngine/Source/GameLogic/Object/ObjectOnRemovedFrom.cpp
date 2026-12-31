@@ -68,7 +68,13 @@ public:
 	virtual ContainmentStatus getStatus(const Object *object) const;
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -93,7 +99,7 @@ public:
 	unsigned char m_pad220[0x125];
 	unsigned char m_containedFlags;
 	unsigned char m_pad346[0x6a];
-	PartitionData *m_partitionData;
+	ShroudManager::Data *m_partitionData;
 };
 
 // Object::setStatus's out-of-line body is ObjectStatusBits.cpp's (0x001C7370);

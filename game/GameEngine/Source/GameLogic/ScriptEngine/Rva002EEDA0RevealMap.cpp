@@ -10,7 +10,7 @@
 // itself through the matched PlayerList::getEachPlayerFromMask, which takes the
 // mask BY REFERENCE -- that is why the mask lives in a stack slot -- and
 // reveals for each returned player's own +0x24 field instead.  Both arms call
-// the matched PartitionManager::revealMapForPlayer.
+// ShroudManager::revealMapForPlayer.
 //
 // THE GLOBALS KEEP THE NAMES THE LEDGER ALREADY PINS at their addresses.  The
 // player-list global is retail's, so it uses EA's own spelling and type
@@ -47,11 +47,6 @@ public:
 	unsigned short getPlayerMaskFromAsciiString(const AsciiString &name, bool *matchedAll);
 };
 
-class PartitionManager
-{
-public:
-	void revealMapForPlayer(int playerIndex);
-};
 
 class ScriptEngine;
 extern ScriptEngine *TheScriptEngine;
@@ -68,8 +63,11 @@ struct Rva002EE330PlayerList
 
 extern PlayerList *ThePlayerList;
 
-struct Rva002EEDA0ShroudManager;
-class ShroudManager;
+class ShroudManager
+{
+public:
+	void revealMapForPlayer(int playerIndex);
+};
 extern ShroudManager *TheShroudManager;
 
 
@@ -86,7 +84,7 @@ void __stdcall rva002EEDA0(const AsciiString &name)
 		{
 			Player *player = ThePlayerList->getNthPlayer(i);
 			if (player->m_field2c == 0)
-				((PartitionManager *)(*reinterpret_cast<Rva002EEDA0ShroudManager **>(&TheShroudManager)))->revealMapForPlayer(i);
+				TheShroudManager->revealMapForPlayer(i);
 		}
 	}
 	else
@@ -95,7 +93,7 @@ void __stdcall rva002EEDA0(const AsciiString &name)
 		{
 			Player *player = ThePlayerList->getEachPlayerFromMask(mask);
 			if (player != 0)
-				((PartitionManager *)(*reinterpret_cast<Rva002EEDA0ShroudManager **>(&TheShroudManager)))
+				TheShroudManager
 					->revealMapForPlayer(player->m_playerIndex);
 		}
 	}

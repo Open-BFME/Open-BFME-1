@@ -59,12 +59,11 @@ public:
 
 
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(Int playerIndex, const Coord3D *loc) const;
 };
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -286,7 +285,7 @@ Int WaterTracksObj::render(DX8VertexBufferClass	*vertexBuffer, Int batchStart, R
 	if (((const BFMECameraCullBox *)&rinfo.Camera)->Cull_Box(box))
 		return batchStart;
 
-	if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager)))
+	if (TheShroudManager)
 	{
 		Int playerIndex = ThePlayerList ? ThePlayerList->getLocalPlayer()->getPlayerIndex() : 0;
 		Bool shrouded = true;
@@ -296,7 +295,7 @@ Int WaterTracksObj::render(DX8VertexBufferClass	*vertexBuffer, Int batchStart, R
 			pos.x = points[i].X;
 			pos.y = points[i].Y;
 			pos.z = waterHeight+1.5f;
-			if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(playerIndex, &pos) != CELLSHROUD_SHROUDED)
+			if (TheShroudManager->getShroudStatusForPlayer(playerIndex, &pos) != CELLSHROUD_SHROUDED)
 			{
 				shrouded = false;
 				break;

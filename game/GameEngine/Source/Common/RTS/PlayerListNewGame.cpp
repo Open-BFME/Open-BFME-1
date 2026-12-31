@@ -89,7 +89,7 @@ static __forceinline void d_001072f0()
     typedef void (__cdecl *Function)();
     reinterpret_cast<Function>(&__identifier("?d_001072f0@@YAXHHE@Z"))();
 }
-class ShroudManager { public: __declspec(noinline) void m_008F7380(int,void (*)(int,int,int)); };
+class ShroudManager { public: __declspec(noinline) void Rva008F7380SetNotify(int,void (*)(int,int,int)); };
 class BfmeTaintManager
 {
 public:
@@ -99,10 +99,6 @@ extern ShroudManager *TheShroudManager;
 class TaintManager;
 extern TaintManager *TheTaintManager;
 
-struct T_008f8c30 { void m(int,void (*)(int,int,int)); };
-// Select-any: PlayerListSetLocalPlayer.cpp owns an equal copy.
-inline __declspec(noinline) void ShroudManager::m_008F7380(int tag,void (*refresh)(int,int,int))
-{ ((T_008f8c30*)*(void**)((char*)this+12))->m(tag,refresh); }
 
 class PlayerList
 {
@@ -139,7 +135,7 @@ inline void PlayerList::setLocalPlayer(Player *player)
         player->becomingLocalPlayer(true);
     }
     if (TheShroudManager)
-        TheShroudManager->m_008F7380(player->getPlayerIndexLocal(), d_001072a0);
+        TheShroudManager->Rva008F7380SetNotify(player->getPlayerIndexLocal(), d_001072a0);
     if (TheTaintManager) reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E10(reinterpret_cast<TaintCellVisitor>(d_001072f0));
 }
 

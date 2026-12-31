@@ -15,7 +15,13 @@ public:
 	void removeObjectFromPathfindMap(Object *object);
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -56,7 +62,7 @@ public:
 	unsigned char m_bfmeHeadCL[0x80];
 	Rva00411700 *m_bfmeGateCL;
 	unsigned char m_bfmeMidCL[0x32c];
-	PartitionData *m_bfmePartCL;
+	ShroudManager::Data *m_bfmePartCL;
 	Rva009F2BA0 *m_bfmeThirdCL;
 	Rva009A2350 *m_bfmeSecondCL;
 };

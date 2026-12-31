@@ -1,20 +1,25 @@
 // cl: /DNDEBUG /MD /EHsc
 
 // Open-BFME5: Object partition-cell refresh wrapper, retail 0x001BFD70,
-// 51 bytes. BFME's Object reaches PartitionData through a virtual base: the
+// 51 bytes. BFME's Object reaches ShroudManager::Data through a virtual base: the
 // vbptr is at Object +0x68, vbtable[1] contributes 0x358, and the resulting
 // interface begins at Object +0x3C0. Its five-slot table contains geometry,
 // position, orientation, the partition-data setter, and friend_getPartitionData
 // at slot 4 (+0x10). The duplicate lookup below intentionally reproduces the
 // two retail virtual-base dispatches.
 //
-// The final canonical friend_updateCellsTouched facade unlinks PartitionData
+// The final canonical friend_updateCellsTouched facade unlinks ShroudManager::Data
 // from the dirty list and then updates its touched cells. EA's WorldBuilder
 // build names this address Object::updateShroudNow
 // (targets/game/reverse/ea_evidence.csv, strong chain).
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void friend_updateCellsTouched();
@@ -35,7 +40,7 @@ public:
 	virtual void bfmeSlot01() = 0;
 	virtual void bfmeSlot02() = 0;
 	virtual void bfmeSlot03() = 0;
-	virtual PartitionData *friend_getPartitionData() const = 0; // +0x10
+	virtual ShroudManager::Data *friend_getPartitionData() const = 0; // +0x10
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h

@@ -1,8 +1,16 @@
-class BfmeSubZX
+enum ObjectShroudStatus;
+
+class ShroudManager
 {
 public:
-	void bfmeForwardZX(int index);
-	void bfmeGoZX();
+	class Data;
+};
+
+class ShroudManager::Data
+{
+public:
+	ObjectShroudStatus GetShroudedStatus(int playerIndex);
+	void Rva008F8BC0Release();
 };
 
 class BfmeNodeZX
@@ -11,7 +19,7 @@ public:
 	unsigned char m_bfmeHeadZX[0xc];
 	int m_bfmeFlagZX;
 	unsigned char m_bfmeMidZX[0x6c];
-	BfmeSubZX *m_bfmeSubZX;
+	ShroudManager::Data *m_bfmeSubZX;
 	void *m_bfmeArrZX[0x24];
 	BfmeNodeZX *m_bfmeNextZX;
 };
@@ -38,10 +46,10 @@ void BfmeOwnerZX::bfmeWalkZX(void *a, void *b)
 		if (node->m_bfmeFlagZX == 0)
 		{
 			if (node->m_bfmeSubZX != 0)
-				node->m_bfmeSubZX->bfmeForwardZX(m_bfmeIndexZX);
+				node->m_bfmeSubZX->GetShroudedStatus(m_bfmeIndexZX);
 
 			if (node->m_bfmeArrZX[m_bfmeIndexZX] == 0 && node->m_bfmeSubZX != 0)
-				node->m_bfmeSubZX->bfmeGoZX();
+				node->m_bfmeSubZX->Rva008F8BC0Release();
 		}
 
 		if (node == next)
@@ -53,5 +61,3 @@ void BfmeOwnerZX::bfmeWalkZX(void *a, void *b)
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?bfmeForwardZX@BfmeSubZX@@QAEXH@Z=?getShroudedStatus@PartitionData@@QAE?AW4ObjectShroudStatus@@H@Z")
-#pragma comment(linker, "/alternatename:?bfmeGoZX@BfmeSubZX@@QAEXXZ=?bfmeGoCDE@BfmeThingCDE@@QAEXXZ")

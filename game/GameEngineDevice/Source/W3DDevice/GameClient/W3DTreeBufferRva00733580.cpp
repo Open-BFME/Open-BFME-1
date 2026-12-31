@@ -13,7 +13,7 @@ struct Coord3D {
     void set(float px,float py,float pz) { x=px; y=py; z=pz; }
 };
 enum ObjectShroudStatus { RvaShroud0, RvaShroud1, RvaShroud2, RvaShroudFogged };
-class PartitionManager { public:
+class ShroudManager { public:
     ObjectShroudStatus getPropShroudStatusForPlayer(int,const Coord3D *) const;
 };
 class ShroudManager;
@@ -72,7 +72,7 @@ void Rva00733580Owner::update(Rva00733580Record *tree)
     position.x = tree->location.X;
     position.y = tree->location.Y;
     position.z = tree->location.Z;
-    ObjectShroudStatus status = (*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getPropShroudStatusForPlayer(playerIndex,&position);
+    ObjectShroudStatus status = TheShroudManager->getPropShroudStatusForPlayer(playerIndex,&position);
     if (status == RvaShroudFogged) {
         tree->toppleState = 2;
         return;

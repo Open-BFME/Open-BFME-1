@@ -1,5 +1,3 @@
-extern "C" void __identifier("??0Rva008F92F0Table@@QAE@XZ")() throw(...);
-extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // cl: /GX
 
 // Insertion sort and snapshot helpers.
@@ -11,8 +9,8 @@ extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // element second. The loop is rotated: the element for the next comparison is
 // loaded before the call, and the walk runs backwards four bytes at a time.
 //
-// 0x008F7650 and 0x009F2880 fill a two-byte pair with
-// true and hand its address to virtual slot ten of the argument, then pass the
+// 0x009F2880 fills a two-byte pair with
+// true and hands its address to virtual slot ten of the argument, then passes the
 // argument on to the member at +0x04. Both bytes come from one mov al,1, and
 // the pair lives in the four bytes reserved by the push ecx in the prologue.
 
@@ -170,202 +168,6 @@ public:
 	virtual void bfmeSlot35(bool *value);			// slot 35, vtable+0x8C
 };
 
-void *__cdecl operator new[](unsigned int size);
-void __cdecl operator delete[](void *block);
-
-unsigned long CRC_Memory(const unsigned char *data, unsigned long length,
-	unsigned long crc);
-
-class BfmeSinkB
-{
-public:
-	void bfmeAccept(BfmeFlagTarget *target);		// retail 0x008FB0B0
-
-private:
-	char m_bfmeHead[0x24];					// +0x00
-	unsigned int m_bfmeWidth;					// +0x24
-	unsigned int m_bfmeHeight;					// +0x28
-	class ShroudManagerImpl008FBA40Element *m_bfmeElements;		// +0x2C
-	class BfmeThingCDE *m_bfmeNodes;				// +0x30
-	class PartitionData *m_bfmePendingPartitionData;			// +0x34
-	int m_bfmeUnknown38;					// +0x38
-	char m_bfmeRecords[0x28];				// +0x3C
-	int m_bfmeUnknown64;					// +0x64
-	bool m_bfmeEnabled;					// +0x68
-	char m_bfmePadding69[3];					// +0x69
-};
-
-// retail 0x008F7EC0, defined in game/GameEngine/Source/Common/Rva008F7EC0Sweep.cpp
-class Rva008F7EC0
-{
-public:
-	void method();
-};
-
-class BfmeThingCDE
-{
-public:
-	char m_bfmeHead[0x10];					// +0x00
-	BfmeThingCDE *m_bfmeNext;					// +0x10
-};
-
-class BfmeHostXO
-{
-public:
-	void bfmeFlushXO();
-};
-
-extern "C" void __identifier("?bfmeUnlink@Gen_008F7AC0@@QAEXXZ")() throw(...);
-class PartitionData
-{
-public:
-	__forceinline void unlink()
-	{
-		union { void (*symbol)(); void (PartitionData::*member)(); } call;
-		call.symbol = &__identifier("?bfmeUnlink@Gen_008F7AC0@@QAEXXZ");
-		(this->*call.member)();
-	}
-	void makeDirty();
-
-	private:
-	void updateCellsTouched();
-	friend class BfmeSinkB;
-};
-
-class ShroudManagerImpl
-{
-public:
-	void drainPending();
-	void notify();
-
-	private:
-	void processPending(bool drainAll);
-	friend class BfmeSinkB;
-};
-
-class ShroudManagerImpl008FBA40Element
-{
-public:
-	__forceinline ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("??0Rva008F92F0Table@@QAE@XZ"); (this->*u.call)(); }
-	__forceinline ~ShroudManagerImpl008FBA40Element() { union { void (*raw)(); void (ShroudManagerImpl008FBA40Element::*call)(); } u; u.raw = __identifier("?Rva008F9330Empty@@YAXXZ"); (this->*u.call)(); }
-
-	char m_bfmeHead[4];					// +0x00
-	char m_bfmePayload[0x60];				// +0x04
-	int m_bfmeUnknown64;					// +0x64
-};
-
-class BfmeTargetHL;
-
-class BfmeThingHL
-{
-public:
-	void bfmeGoHL(BfmeTargetHL *target);
-};
-
-class BfmeTargetHL
-{
-};
-
-// ?bfmeAccept@BfmeSinkB@@QAEXPAVBfmeFlagTarget@@@Z
-void BfmeSinkB::bfmeAccept(BfmeFlagTarget *target)
-{
-	if (!target->bfmeSlot4())
-	{
-		reinterpret_cast<ShroudManagerImpl *>(this)->drainPending();
-
-		BfmeThingCDE *node = m_bfmeNodes;
-		while (node != 0)
-		{
-			reinterpret_cast<Rva008F7EC0 *>(node)->method();
-			reinterpret_cast<BfmeHostXO *>(node)->bfmeFlushXO();
-			reinterpret_cast<PartitionData *>(node)->makeDirty();
-			node = node->m_bfmeNext;
-		}
-
-		reinterpret_cast<ShroudManagerImpl *>(this)->processPending(false);
-
-		{
-			unsigned char flags[4];
-			flags[0] = true;
-			flags[1] = true;
-			target->bfmeDescribe(reinterpret_cast<BfmeFlagPair *>(flags));
-		}
-		target->bfmeSlot29(reinterpret_cast<unsigned int *>(this));
-		target->bfmeSlot22(reinterpret_cast<unsigned char *>(this) + 4);
-		target->bfmeSlot27(reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(this) + 0x1C));
-		target->bfmeSlot27(reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(this) + 0x20));
-		target->bfmeSlot30(reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x24));
-		target->bfmeSlot30(reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x28));
-		target->bfmeSlot29(reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned char *>(this) + 0x38));
-
-		if (!target->bfmeSlot3())
-			target->bfmeSlot30(&m_bfmeUnknown64);
-
-		target->bfmeSlot35(&m_bfmeEnabled);
-
-		if (target->bfmeSlot1())
-		{
-			delete[] m_bfmeElements;
-			m_bfmeElements = new ShroudManagerImpl008FBA40Element[
-				m_bfmeWidth * m_bfmeHeight];
-		}
-
-		ShroudManagerImpl008FBA40Element *element = m_bfmeElements;
-		unsigned int y = 0;
-		for (; y < m_bfmeHeight; ++y)
-		{
-			unsigned int x = 0;
-			for (; x < m_bfmeWidth; ++x, ++element)
-				reinterpret_cast<BfmeThingHL *>(element)->bfmeGoHL(
-					reinterpret_cast<BfmeTargetHL *>(target));
-		}
-
-		if (target->bfmeSlot1())
-		{
-			reinterpret_cast<ShroudManagerImpl *>(this)->notify();
-		}
-		else
-		{
-			++m_bfmeUnknown38;
-			while (m_bfmePendingPartitionData != 0)
-			{
-				PartitionData *partitionData = m_bfmePendingPartitionData;
-				partitionData->unlink();
-				partitionData->updateCellsTouched();
-			}
-			reinterpret_cast<ShroudManagerImpl *>(this)->processPending(true);
-		}
-	}
-	else
-	{
-		unsigned int scratch = 0;
-		ShroudManagerImpl008FBA40Element *element = m_bfmeElements;
-		unsigned int y = 0;
-		for (; y < m_bfmeHeight; ++y)
-		{
-			unsigned int x = 0;
-			for (; x < m_bfmeWidth; ++x, ++element)
-			{
-				scratch += CRC_Memory(
-					reinterpret_cast<const unsigned char *>(element->m_bfmePayload),
-					0x60,
-					0) + element->m_bfmeUnknown64;
-			}
-		}
-		target->bfmeSlot29(&scratch);
-	}
-}
-
-class Gen_008F7650
-{
-public:
-	void bfmeDescribe(BfmeFlagTarget *target);
-
-private:
-	char m_bfmeHead[4];
-	BfmeSinkB *m_bfmeSink;					// +0x04
-};
-
 class BfmeSinkD
 {
 public:
@@ -381,19 +183,6 @@ private:
 	char m_bfmeHead[4];
 	BfmeSinkD *m_bfmeSink;					// +0x04
 };
-
-// ?bfmeDescribe@Gen_008F7650@@QAEXPAVBfmeFlagTarget@@@Z
-void Gen_008F7650::bfmeDescribe(BfmeFlagTarget *target)
-{
-	BfmeFlagPair flags;
-
-	flags.m_bfmeFirst = true;
-	flags.m_bfmeSecond = true;
-
-	target->bfmeDescribe(&flags);
-
-	m_bfmeSink->bfmeAccept(target);
-}
 
 // ?bfmeDescribe@Gen_009F2880@@QAEXPAVBfmeFlagTarget@@@Z
 void Gen_009F2880::bfmeDescribe(BfmeFlagTarget *target)

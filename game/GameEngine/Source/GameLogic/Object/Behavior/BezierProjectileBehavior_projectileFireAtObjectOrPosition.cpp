@@ -198,7 +198,7 @@ public:
 	PathfindLayerEnum getLayerForDestination(Object *obj, const Coord3D *pos);
 };
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(Int playerIndex,
@@ -249,7 +249,6 @@ static __forceinline void luna10RecordTransform(Object *object, unsigned frame)
 
 extern GameLogic *TheGameLogic;
 extern TerrainLogic *TheTerrainLogic;
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 extern GameEngine *TheGameEngine;
@@ -372,7 +371,7 @@ void BezierProjectileBehavior::projectileFireAtObjectOrPosition(Object *victim,
 			else
 				producerShrouded = false;
 
-			Bool cellClear = (*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(
+			Bool cellClear = TheShroudManager->getShroudStatusForPlayer(
 				player, &m_flightPathEnd) == CELLSHROUD_CLEAR;
 
 			if (producerShrouded)

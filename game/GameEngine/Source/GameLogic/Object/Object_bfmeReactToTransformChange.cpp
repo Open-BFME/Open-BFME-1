@@ -3,7 +3,13 @@
 // This legacy class spelling is retained because it names the existing exact
 // resolver row at 0x008F7B20; the Object field itself is BFME shroud state.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void maybePrepend();
@@ -39,7 +45,7 @@ private:
 	unsigned char m_pad04[0x1fc - 4];
 	ContainModuleInterface *m_contain;
 	unsigned char m_pad200[0x3b0 - 0x200];
-	PartitionData *m_shroudData;
+	ShroudManager::Data *m_shroudData;
 	Rva009F2BA0 *m_partitionManagerState;
 	Rva009A2350 *m_collisionManagerState;
 };

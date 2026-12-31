@@ -457,8 +457,7 @@ public:
 
 #include "../../Include/Common/Enums/CellShroudStatus.h"
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(Int playerIndex, const Coord3D *pos) const;
@@ -482,7 +481,6 @@ extern Radar *TheRadar;
 class View;
 extern View *TheTacticalView;
 static inline TacticalViewFadeShim *tacticalViewFadeShim() { return (TacticalViewFadeShim *)TheTacticalView; }
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -752,10 +750,10 @@ void InGameUI::handleRadiusCursor()
 	{
 		tacticalViewFadeShim()->screenToTerrain(mousePos, &pos, false);
 
-		if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager)) && ThePlayerList)
+		if (TheShroudManager && ThePlayerList)
 		{
 			Int playerIndex = ThePlayerList->m_localPlayer->m_playerIndex;
-			if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(playerIndex, &pos) != SHROUD_CLEAR)
+			if (TheShroudManager->getShroudStatusForPlayer(playerIndex, &pos) != SHROUD_CLEAR)
 				tacticalViewFadeShim()->screenToTerrain(mousePos, &pos, true);
 		}
 	}

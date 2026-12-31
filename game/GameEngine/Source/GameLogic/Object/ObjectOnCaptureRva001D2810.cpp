@@ -75,7 +75,13 @@ public:
 	virtual void onCapture(Player *oldOwner, Player *newOwner) = 0;
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -126,7 +132,7 @@ public:
 	unsigned char m_unmodelled1F4[0x10];
 	AIUpdateInterface *m_ai;
 	unsigned char m_unmodelled208[0x1A8];
-	PartitionData *m_partitionData;
+	ShroudManager::Data *m_partitionData;
 	Rva009F2BA0 *m_helper3B4;
 	Rva009A2350 *m_helper3B8;
 };

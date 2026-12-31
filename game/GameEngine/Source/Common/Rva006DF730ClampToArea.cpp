@@ -60,7 +60,7 @@ extern "C" void __cdecl __identifier("?bfmeClipSegmentAt0018FBF0@PolygonTrigger@
 
 
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(int playerIndex,
@@ -89,7 +89,6 @@ static __forceinline Rva005655C0PlayerList *thePlayers()
 	return (Rva005655C0PlayerList *)ThePlayerList;
 }
 
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -135,11 +134,11 @@ void Rva006DF550::bfmeClampToArea(Coord3D *position)
 	}
 
 	int centerPlayer = thePlayers()->m_localPlayer0c->m_index24;
-	PartitionManager *centerShroud = (*reinterpret_cast<PartitionManager **>(&TheShroudManager));
+	ShroudManager *centerShroud = TheShroudManager;
 	bool centerVisible =
 		centerShroud->getShroudStatusForPlayer(centerPlayer, center) != 2;
 	int targetPlayer = thePlayers()->m_localPlayer0c->m_index24;
-	PartitionManager *targetShroud = (*reinterpret_cast<PartitionManager **>(&TheShroudManager));
+	ShroudManager *targetShroud = TheShroudManager;
 	bool targetVisible =
 		targetShroud->getShroudStatusForPlayer(targetPlayer, position) != 2;
 	if (centerVisible && !targetVisible)

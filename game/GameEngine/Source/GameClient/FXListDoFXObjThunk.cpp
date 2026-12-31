@@ -57,14 +57,12 @@ private:
 
 extern PlayerList *ThePlayerList;
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/PartitionManager.h
-class PartitionManager
+class ShroudManager
 {
 public:
 	CellShroudStatus getShroudStatusForPlayer(Int playerIndex, const Coord3D *position) const;
 };
 
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -124,7 +122,7 @@ void FXList::doFXObj(const Object *primary, const Object *secondary) const
 			if (primary->getShroudedStatus(ThePlayerList->getLocalPlayer()->getPlayerIndex()) > OBJECTSHROUD_PARTIAL_CLEAR)
 				return;
 		}
-		else if ((*reinterpret_cast<PartitionManager **>(&TheShroudManager))->getShroudStatusForPlayer(
+		else if (TheShroudManager->getShroudStatusForPlayer(
 			ThePlayerList->getLocalPlayer()->getPlayerIndex(), primary->getPosition()) != CELLSHROUD_CLEAR)
 		{
 			return;

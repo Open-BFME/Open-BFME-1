@@ -338,11 +338,14 @@ public:
                                 PartitionFilter *, bool);
   Object *getClosestObject(const Coord3D *, float, DistanceCalculationType,
                            PartitionFilter *);
-  CellShroudStatus getShroudStatusForPlayer(int, const Coord3D *) const;
 };
 extern PartitionManager *ThePartitionManager;
-extern "C" PartitionManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
-#define TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
+class ShroudManager
+{
+public:
+	CellShroudStatus getShroudStatusForPlayer(int playerIndex, const Coord3D *position) const;
+};
+extern ShroudManager *TheShroudManager;
 struct LocCoord : Coord3D {
   LocCoord(const Coord3D &p) {
     x = p.x;

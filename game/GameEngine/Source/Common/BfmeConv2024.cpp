@@ -28,7 +28,13 @@ class BfmeXTN
 public:
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void friend_updateCellsTouched();
@@ -41,7 +47,7 @@ public:
 	virtual void bfmeIfc01TN();
 	virtual void bfmeIfc02TN();
 	virtual void bfmeIfc03TN();
-	virtual PartitionData *bfmeGetPartTN();
+	virtual ShroudManager::Data *bfmeGetPartTN();
 };
 
 class BfmeWTN

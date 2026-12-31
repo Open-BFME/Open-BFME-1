@@ -31,7 +31,7 @@
 // those rows are free functions here; nothing in the bytes says otherwise.
 //
 // IDENTITY IS NOT RECOVERED, except where the ledger already names the body the
-// REL32 reaches -- PartitionData::makeDirty, ControlBarScheme::update,
+// REL32 reaches -- ShroudManager::Data::makeDirty, ControlBarScheme::update,
 // BFMEConnectionManager::sendLoadCompleteCommand, TextureClass::Release_Ref and
 // five `d_`-named free bodies are the real symbols at those addresses and need
 // no pin.  Every other name here is derived from an address: `RvaXXXXXXXX` for a
@@ -93,7 +93,16 @@
 	}
 
 // Callees the ledger already names.
-class PartitionData { public: void makeDirty(); };
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
+{
+ public: void makeDirty(); 
+};
 class ControlBarScheme { public: void update(); };
 class BFMEConnectionManager { public: void sendLoadCompleteCommand(); };
 class TextureClass { public: void Release_Ref(); };
@@ -106,7 +115,7 @@ BFME_GUARDED_CALLEE( 00663230 )
 BFME_GUARDED_CALLEE( 006BA220 )
 BFME_GUARDED_CALLEE( 006DEB70 )
 
-class Rva001BF380 { public: void go(); char m_lead[ 0x3b0 ]; PartitionData *m_receiver; };
+class Rva001BF380 { public: void go(); char m_lead[ 0x3b0 ]; ShroudManager::Data *m_receiver; };
 void Rva001BF380::go() { if( m_receiver ) m_receiver->makeDirty(); }
 
 class Rva004AD970 { public: void go(); ControlBarScheme *m_receiver; };

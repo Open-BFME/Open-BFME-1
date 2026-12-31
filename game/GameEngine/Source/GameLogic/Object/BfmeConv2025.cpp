@@ -43,7 +43,13 @@ class BfmeXTP
 public:
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void friend_updateCellsTouched();
@@ -56,7 +62,7 @@ public:
 	virtual void bfmeIfc01TP();
 	virtual void bfmeIfc02TP();
 	virtual void bfmeIfc03TP();
-	virtual PartitionData *bfmeGetPartTP();
+	virtual ShroudManager::Data *bfmeGetPartTP();
 };
 
 class BfmeWTP

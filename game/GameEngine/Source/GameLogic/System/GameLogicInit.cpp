@@ -72,33 +72,17 @@ public:
 	virtual void init(void);
 };
 
-extern "C" void __identifier("?m@Gen_008f7370@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?m@Gen_008f7390@@QAEXXZ")() throw(...);
+// Libraries/Source/shroudmanager/shroudmanager.h, as much of it as this file calls.
 class ShroudManager : public SubsystemInterface
 {
 public:
-	__forceinline void rva008F7390(const Region3D *extent, Real const &cellSize)
-	{
-		union { void (*symbol)(); void (ShroudManager::*member)(const Region3D *, Real); } call;
-		call.symbol = &__identifier("?m@Gen_008f7390@@QAEXXZ");
-		(this->*call.member)(extent, cellSize);
-	} // 0x008F7390
-	__forceinline void rva008F7370(Int const &duration)
-	{
-		union { void (*symbol)(); void (ShroudManager::*member)(Int); } call;
-		call.symbol = &__identifier("?m@Gen_008f7370@@QAEXXZ");
-		(this->*call.member)(duration);
-	} // 0x008F7370
+	ShroudManager(void);                                                  // 0x008F7510
+	virtual void init(void);
+	void Rva008F7370SetUndoDelay(UnsignedInt delay);
+	void Rva008F7390SetExtents(const Region3D &extents, Real cellSize);
 
 protected:
 	int m_impl[2];
-};
-
-class Rva008F7510ShroudManager : public ShroudManager
-{
-public:
-	Rva008F7510ShroudManager(void);                                       // 0x008F7510
-	virtual void init(void);
 };
 
 class CollisionManager : public SubsystemInterface
@@ -260,7 +244,7 @@ void GameLogic::init(void)
 	ThePartitionManager->init();
 	bfmeSetSubsystemName(ThePartitionManager, "ThePartitionManager");
 
-	TheShroudManager = new Rva008F7510ShroudManager;
+	TheShroudManager = new ShroudManager;
 	TheShroudManager->init();
 	bfmeSetSubsystemName(TheShroudManager, "TheShroudManager");
 
@@ -271,8 +255,8 @@ void GameLogic::init(void)
 
 	Region3D extent;
 	extent.zero();
-	TheShroudManager->rva008F7390(&extent, TheWritableGlobalData->m_partitionCellSize);
-	TheShroudManager->rva008F7370(TheWritableGlobalData->m_unlookPersistDuration);
+	TheShroudManager->Rva008F7390SetExtents(extent, TheWritableGlobalData->m_partitionCellSize);
+	TheShroudManager->Rva008F7370SetUndoDelay(TheWritableGlobalData->m_unlookPersistDuration);
 	ThePartitionManager->rva009F2650(7);
 	(*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager))->rva00880E20(&extent, TheWritableGlobalData->m_partitionCellSize);
 

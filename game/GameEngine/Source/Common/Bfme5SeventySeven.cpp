@@ -37,23 +37,3 @@ public:
 	int m_bfmeData[26];					// 104 bytes
 };
 
-class Gen_008F7CD0
-{
-public:
-	BfmeCellFD *bfmeAt(int x, int y) const;
-
-private:
-	int m_bfmeHead[9];					// +0x00
-	int m_width;					// +0x24
-	int m_height;					// +0x28
-	BfmeCellFD *m_cells;				// +0x2C
-};
-
-// ?bfmeAt@Gen_008F7CD0@@QBEPAVBfmeCellFD@@HH@Z
-BfmeCellFD *Gen_008F7CD0::bfmeAt(int x, int y) const
-{
-	if (x >= 0 && x < m_width && y >= 0 && y < m_height)
-		return &m_cells[m_width * y + x];
-
-	return 0;
-}

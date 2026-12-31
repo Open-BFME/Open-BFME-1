@@ -28440,5 +28440,705 @@
   "after_sha256": "a33695fed9a684081442f6a607879196bb2d2979eaab4f3fabec207e33444c3b",
   "evidence": "targets/game/reverse/identity_evidence/collisionmanager-lifetime.md",
   "reason": "The eight bytes of padding after the old implicit vptr are now the inherited subsystem name and the Snapshot base. The two vtable stores and the implementation pointer at +0x0C establish this layout. The unrelated m_bfmeHead remains in S3InsertAndDescribe.cpp."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Bfme5SeventySeven.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "old_name": "m_cells",
+  "new_name": "m_value",
+  "before_sha256": "fbdbeac38aee277378237514bea251c7b2fe29e9c81bc98019afd3b29ef8e110",
+  "after_sha256": "e92ad1c6721b1e3b369dddd9d54ce38b5dc3e6a5d6372ac89448b92c16647de8",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. m_cells was a member of BfmeCellFD's owner view, which left with its body; the checker pairs it with the value array of ShroudManager::Data."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1519.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "ShroudManagerImpl008FBA40Element",
+  "new_name": "Rva008F96B0AddLookerHelper",
+  "before_sha256": "a6fd5685495c673b91121e9e3e472ec6353b5acd08e7c882f78613324e45a46c",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. The element class keeps its name in the library. The checker pairs the removed local view of it with the scan-line helper of the same unit."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1563.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "PartitionManager",
+  "new_name": "Rva008F96B0AddLookerHelper",
+  "before_sha256": "81af4e3e4952ef6f2ec77acb4b6faf9c71ab0e4394352a1dda4e72cf206f2fc9",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. The file's PartitionManager was a private view of the shroud manager, whose class is ShroudManager; the checker pairs it with a scan-line helper."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeOwnerCDECount.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "getCDECount",
+  "new_name": "Rva008FA4B0CalcMaxCOIForGeometry",
+  "before_sha256": "0573b9867691aef18ed28795bbc431ecefffc686e2c90d13274788e9874c3a84",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008FA4B0 takes the name of its body in the shroud manager library. The old name was a converter's word; the body returns the largest number of cells an object of that geometry can cover; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/Player.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/Player.cpp",
+  "old_name": "m",
+  "new_name": "Rva008F7450GetMostValuableLocation",
+  "before_sha256": "0cd6920c6d0ea8e4b919bfb371e6e808084f631471e2109a726b6a7689c0af46",
+  "after_sha256": "d6ba1e424164ea2d7208f220691a5582f0ed6be8cd8345a93112e54da97076a1",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7450 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager.cpp",
+  "old_name": "configure",
+  "new_name": "Rva008F73A0RegisterObject",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "d953547feaa925779038fa601a215d4a63befef661e737bef251fc2a4a09fe6f",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. configure is 0x008FB5F0, now ShroudManagerImpl::_ReallocCells, the name BFME 2's WorldBuilder gives; the checker pairs it with another function of the library."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager.cpp",
+  "old_name": "doShroudReveal",
+  "new_name": "Rva008F7470GetValue",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "d953547feaa925779038fa601a215d4a63befef661e737bef251fc2a4a09fe6f",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. ShroudManager::doShroudReveal keeps its name in shroudmanager.cpp; the checker pairs a removed view's member with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_cell.cpp",
+  "old_name": "refreshCallback",
+  "new_name": "Rva008FC250NotifyCell",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "1c85129670c405186a8ccbf392dc628400d142e164b0ca6dbebab766f0046806",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. refreshCallback was the view's member for the callback; the library calls it m_notifyCallback. The checker pairs it with the function that calls it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_cell.cpp",
+  "old_name": "updatePlayerCells008FC3B0",
+  "new_name": "Rva008FC250NotifyCell",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "1c85129670c405186a8ccbf392dc628400d142e164b0ca6dbebab766f0046806",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. updatePlayerCells008FC3B0 is the cell function at 0x008FC3B0, listed in the evidence with its new name; the checker pairs it with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_cell.cpp",
+  "old_name": "width",
+  "new_name": "Rva008FC250NotifyCell",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "1c85129670c405186a8ccbf392dc628400d142e164b0ca6dbebab766f0046806",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. width was an inline helper of the removed file's private Region3D; the checker pairs it with a function of the library."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "PartitionManager",
+  "new_name": "Rva008F96B0AddLookerHelper",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. The file's PartitionManager was a private view of the shroud manager, whose class is ShroudManager; the checker pairs it with a scan-line helper."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "doShroudReveal",
+  "new_name": "Rva008F8C30SetNotify",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. ShroudManager::doShroudReveal keeps its name in shroudmanager.cpp; the checker pairs a removed view's member with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "method",
+  "new_name": "Rva008F7EC0RemoveFromAllCells",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The old name was the placeholder method of an address-named class for the body at 0x008F7EC0. The new one says what the body does and keeps the address."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "shroudFloatToLong",
+  "new_name": "Rva008F7990UndoReveals",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. shroudFloatToLong was a private rounding helper of the removed file; the library uses its own inline conversion. The checker pairs it with a call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBA40.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "updatePlayerCells008FC450",
+  "new_name": "Rva008FA4B0CalcMaxCOIForGeometry",
+  "before_sha256": "793b50895325a668260dd75041756a8c3ef743c8a26411bc91f4cf54cae3d8fd",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. updatePlayerCells008FC450 is the cell function at 0x008FC450, listed in the evidence with its new name; the checker pairs it with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/ShroudManagerImpl008FBD00.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/debug_release.h",
+  "old_name": "initialize",
+  "new_name": "_bfme_debugRecordCallsite",
+  "before_sha256": "dbc32802b4222e2d3416c66ad5d311ae6529829419a147cc29276716430ab444",
+  "after_sha256": "fddd8a69fa3ff665fdd7af1170a49b8f1441feb19d8ef7e20408e517dd1877f7",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. initialize wrapped the deque's _M_initialize_map in a private view that left; _bfme_debugRecordCallsite is the ledger's existing name of an external function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/S3InsertAndDescribe.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager.cpp",
+  "old_name": "method",
+  "new_name": "Rva008F8C20SetUndoDelay",
+  "before_sha256": "a33695fed9a684081442f6a607879196bb2d2979eaab4f3fabec207e33444c3b",
+  "after_sha256": "d953547feaa925779038fa601a215d4a63befef661e737bef251fc2a4a09fe6f",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. method was the placeholder member of the address-named class Rva008F7EC0, now Rva008F7EC0RemoveFromAllCells; the checker pairs it with another call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/S3InsertAndDescribe.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "drainPending",
+  "new_name": "Rva008F7EC0RemoveFromAllCells",
+  "before_sha256": "a33695fed9a684081442f6a607879196bb2d2979eaab4f3fabec207e33444c3b",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. drainPending keeps its name in shroudmanager_impl.cpp; the checker pairs a removed view's member with another call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/S3InsertAndDescribe.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp",
+  "old_name": "method",
+  "new_name": "Rva008F7990UndoReveals",
+  "before_sha256": "a33695fed9a684081442f6a607879196bb2d2979eaab4f3fabec207e33444c3b",
+  "after_sha256": "dab472c179c8b1be2ec7aa49820696b6ac10af0e46691690a4d48608e211bb16",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. method was the placeholder member of the address-named class Rva008F7EC0, now Rva008F7EC0RemoveFromAllCells; the checker pairs it with the call next to it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Map/TerrainLogic_setActiveBoundary_Thunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Map/TerrainLogic_setActiveBoundary_Thunk.cpp",
+  "old_name": "m",
+  "new_name": "Rva008F7390SetExtents",
+  "before_sha256": "86a9c70ee379754b0c26afbca57c47e260dfee90e258055ba1ec6dc3801bcd65",
+  "after_sha256": "71276059fc384565f8433d22b5bbacdda60c6138d3729fbeaffaed1d37aaf6b7",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7390 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionData_doSmallFill.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_cell.cpp",
+  "old_name": "addCoverage",
+  "new_name": "Rva008FC250NotifyCell",
+  "before_sha256": "c3b3f6b05dd39564768e7b0fc2f4ea1628bf712b015121cc848680ad88660d93",
+  "after_sha256": "1c85129670c405186a8ccbf392dc628400d142e164b0ca6dbebab766f0046806",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. addCoverage was an inline helper of the private fill view; its work is part of the fill in shroudmanager_data.cpp. The checker pairs it with a cell function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionData_updateCellsTouched.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "old_name": "m_slotAmount",
+  "new_name": "m_value",
+  "before_sha256": "bd3a44e064f68b12e43a0958347bac22263b07b2d991472e076860b88b1a41a9",
+  "after_sha256": "e92ad1c6721b1e3b369dddd9d54ce38b5dc3e6a5d6372ac89448b92c16647de8",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The same two dwords. The private view called them slot amounts; they are the values Data adds to the cells for the index, one per value kind."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionData_updateCellsTouched.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "old_name": "updateCellsTouched",
+  "new_name": "Rva008F7990UndoReveals",
+  "before_sha256": "bd3a44e064f68b12e43a0958347bac22263b07b2d991472e076860b88b1a41a9",
+  "after_sha256": "e92ad1c6721b1e3b369dddd9d54ce38b5dc3e6a5d6372ac89448b92c16647de8",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. updateCellsTouched is 0x008F8800, now UpdateCellsTouched, the name BFME 2's WorldBuilder gives; the checker pairs it with a call inside it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionData_updateCellsTouched.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "old_name": "worldToCellDist",
+  "new_name": "Rva008F74E0CellDist",
+  "before_sha256": "bd3a44e064f68b12e43a0958347bac22263b07b2d991472e076860b88b1a41a9",
+  "after_sha256": "e92ad1c6721b1e3b369dddd9d54ce38b5dc3e6a5d6372ac89448b92c16647de8",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The private inline copy is replaced by the manager's own function at 0x008F74E0. Its original name is not proven, so it keeps the address."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionManagerRevealMapForPlayer.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager.cpp",
+  "old_name": "revealMapForPlayer",
+  "new_name": "Rva008F73F0SetEnabled",
+  "before_sha256": "896e248df105aa4245a8417b0c97aec01de071ad14795a023551c0c92bd596e8",
+  "after_sha256": "d953547feaa925779038fa601a215d4a63befef661e737bef251fc2a4a09fe6f",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. ShroudManager::revealMapForPlayer keeps its name in shroudmanager.cpp; the checker pairs a removed view's member with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/Object/PartitionManagerRevealMapForPlayer.cpp",
+  "new_path": "game/Libraries/Source/shroudmanager/shroudmanager.cpp",
+  "old_name": "updatePlayerCells008FC300",
+  "new_name": "Rva008FB0B0DoXfer",
+  "before_sha256": "896e248df105aa4245a8417b0c97aec01de071ad14795a023551c0c92bd596e8",
+  "after_sha256": "d953547feaa925779038fa601a215d4a63befef661e737bef251fc2a4a09fe6f",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not this rename. updatePlayerCells008FC300 is the cell function at 0x008FC300, listed in the evidence with its new name; the checker pairs it with another function."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "old_name": "m",
+  "new_name": "Rva008F7420Notify",
+  "before_sha256": "2b3e040c1592fdb286c3acf8a6ae3cf6ce6cdeb3edcfd21ea49b250f8b8c8a6b",
+  "after_sha256": "9ecc2de4af94961377dac58fbbc6015c3e48f6edfd490d59d428e6e0b720781e",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7420 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudInitBfme.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudInitBfme.cpp",
+  "old_name": "m",
+  "new_name": "Rva008F7420Notify",
+  "before_sha256": "0ee04b4d14e600d8856f0de673b4736ceae59e5dabaaf0152add3a69b424ce3d",
+  "after_sha256": "c2679a6375676f83cee7805586cedef80accd958ab264254f30200905491b209",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7420 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5SeventySeven.cpp",
+  "old_name": "CDEVirtualBase",
+  "new_name": "BfmeEntryFA",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "c80b494bea07767ca0ee62be6ca37698eaf5681659b1696ef45871eb4a637534",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDEVirtualBase belonged to a private view in the old shroudmanager_data.cpp and left with it; BfmeEntryFA stood in Bfme5SeventySeven.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5SeventySeven.cpp",
+  "old_name": "__identifier",
+  "new_name": "bfmeLoad",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "c80b494bea07767ca0ee62be6ca37698eaf5681659b1696ef45871eb4a637534",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. __identifier belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeLoad stood in Bfme5SeventySeven.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5SeventySeven.cpp",
+  "old_name": "m_count",
+  "new_name": "m_bfmeB",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "c80b494bea07767ca0ee62be6ca37698eaf5681659b1696ef45871eb4a637534",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. m_count belonged to a private view in the old shroudmanager_data.cpp and left with it; m_bfmeB stood in Bfme5SeventySeven.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5ThirtyFour.cpp",
+  "old_name": "CDELeading",
+  "new_name": "BfmeHolderDB",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "b124112b96f4bb296caade536ef4f4d2ad682886c7824bcd4a56b5dc35d68a49",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDELeading belonged to a private view in the old shroudmanager_data.cpp and left with it; BfmeHolderDB stood in Bfme5ThirtyFour.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5ThirtyFour.cpp",
+  "old_name": "CDELinkNode",
+  "new_name": "Gen_008BD1D0",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "b124112b96f4bb296caade536ef4f4d2ad682886c7824bcd4a56b5dc35d68a49",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDELinkNode belonged to a private view in the old shroudmanager_data.cpp and left with it; Gen_008BD1D0 stood in Bfme5ThirtyFour.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5ThirtyFour.cpp",
+  "old_name": "CDEVirtualBase",
+  "new_name": "Gen_00892E90",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "b124112b96f4bb296caade536ef4f4d2ad682886c7824bcd4a56b5dc35d68a49",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDEVirtualBase belonged to a private view in the old shroudmanager_data.cpp and left with it; Gen_00892E90 stood in Bfme5ThirtyFour.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5ThirtyFour.cpp",
+  "old_name": "method",
+  "new_name": "bfmeAdvance",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "b124112b96f4bb296caade536ef4f4d2ad682886c7824bcd4a56b5dc35d68a49",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. method belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeAdvance stood in Bfme5ThirtyFour.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "CDELinkNode",
+  "new_name": "Gen_0075B730",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDELinkNode belonged to a private view in the old shroudmanager_data.cpp and left with it; Gen_0075B730 stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "CDEVirtualBase",
+  "new_name": "Gen_000C9510Target",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. CDEVirtualBase belonged to a private view in the old shroudmanager_data.cpp and left with it; Gen_000C9510Target stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "f0",
+  "new_name": "bfmeSlot0",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f0 belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeSlot0 stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "f1",
+  "new_name": "bfmeSlot1",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f1 belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeSlot1 stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "f1",
+  "new_name": "bfmeVirtual",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f1 belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeVirtual stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "f2",
+  "new_name": "bfmeSlot2",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f2 belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeSlot2 stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "f3",
+  "new_name": "bfmeVirtual",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f3 belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeVirtual stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp",
+  "old_name": "method",
+  "new_name": "bfmeSlot0",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "91c5c04b2b68ba9fa659c35992108a7f6cad1cfe48b015f6f82e4cdb4968e770",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. method belonged to a private view in the old shroudmanager_data.cpp and left with it; bfmeSlot0 stood in S3GuardedVirtualArgs.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedFloatFieldGetters.cpp",
+  "old_name": "f1",
+  "new_name": "BFME_FLOAT_GETTER",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "0a2dc58585e3f40750a1f81b2de21ea1009d789894c64e319214dea341449693",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f1 belonged to a private view in the old shroudmanager_data.cpp and left with it; BFME_FLOAT_GETTER stood in UnclaimedFloatFieldGetters.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f0",
+  "new_name": "_bfme_bmi_slot00",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f0 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_bmi_slot00 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f0",
+  "new_name": "_bfme_spu_slot0",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f0 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_spu_slot0 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f0",
+  "new_name": "_bfme_us_slot00",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f0 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_us_slot00 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f1",
+  "new_name": "_bfme_spu_slot1",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f1 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_spu_slot1 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f2",
+  "new_name": "_bfme_spu_slot2",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f2 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_spu_slot2 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "game/Libraries/Source/shroudmanager/shroudmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/Object/ObjectFields.cpp",
+  "old_name": "f3",
+  "new_name": "_bfme_spu_slot3",
+  "before_sha256": "604aec180d19d154dbc51a62a39f9b1f9b17af79ac6023a70494edcd36180b47",
+  "after_sha256": "735162ce07f131ea54ef1a7dfcaa03c18070562077958912e631063fbae340ab",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "Not a rename. f3 belonged to a private view in the old shroudmanager_data.cpp and left with it; _bfme_spu_slot3 stood in ObjectFields.cpp before this change and still does. The checker pairs the two files."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7410ShroudMapForPlayer",
+  "before_sha256": "0c7e975a1f84fc593431ddfcd0da5798a1badd83e5ac4a439dc2cca09c487eec",
+  "after_sha256": "b4ad15772629bd4eabf73bc669199fcf33e154f846d06a4b25464281b8a1c970",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7410 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7470GetValue",
+  "before_sha256": "0d4bded674b99425d2597aeff79bcd0a050c10edc4a70f038ada6b6fd0ead3e5",
+  "after_sha256": "454bbb22cedc94786f763f3802accae8441017fa1d9fcad23a2aae6ed4e3b2ec",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7470 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7420Notify",
+  "before_sha256": "2419ad16a83fcdf83613c06a5af8a3250e13cd849af86e3806198c8132a321f4",
+  "after_sha256": "97b082010541abbbc42224898359b8e4ee803e6be9966b6652cd6d78213e1e0c",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7420 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F73A0RegisterObject",
+  "before_sha256": "2ee63310d53a2172aeb38fc1824c0fc3ec94eada7cc878e430cce40f59703c40",
+  "after_sha256": "bc593bbec627b1083ecf16c74c53754bde03d876691bd95b42ef1481dc81006e",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F73A0 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "revealVariantFromPosition",
+  "new_name": "Rva008F77E0ChangeValue",
+  "before_sha256": "36d66ee5dfb61936c6632a11006c1a2b296007398826defb7e1d3d9cce2e8c81",
+  "after_sha256": "62c5ae9a9f662af2f3192eb69a06c41925bd1078c4d5f12a34e5e16905d4f459",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F77E0 takes the name of its body in the shroud manager library. The old name called it a kind of reveal, but the body changes one of the two values the cells keep per player and reveals nothing; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F8DF0SetEnabled",
+  "before_sha256": "40d67f286345fce065a692eb3c1973c9ca91bb9837b49892f9d0d4a02f77f3c4",
+  "after_sha256": "df454a21dd3c18fae0fa1f9c5a58c18b289ae1ec90a272feff0f332120c2264e",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F8DF0 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7460GetNearestGroupWithValue",
+  "before_sha256": "655b278dfc3d27cf82a7294b681e78bd63e3f06d1251a05fb439ddfbe2aa7424",
+  "after_sha256": "c5b4520d0c09bfe280731c740825262ed7b6c9f63b82e335bb3576e949107065",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7460 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "Rva008F7C30GetCellSize",
+  "before_sha256": "736b1cdf1eea8e1022dd4fd81b1cce30a64b4d9da6e6487cb959f9e53dd92731",
+  "after_sha256": "88fbb727d90703232d5f678a5ea0df2c03ca1b45191b27427bb1917761679804",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7C30 takes the name of its body in the shroud manager library. The old name stood on an address-named class and said only that a float is read; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "get",
+  "new_name": "Rva008F7C20GetInverseCellSize",
+  "before_sha256": "a11bafaf4a1588787ecd0966da297b8536efcee2cf972569c357e924ec689e4b",
+  "after_sha256": "1ec5936147c3c101eeea11b4d048d5aabdcc0d1583150b25b6b373b5ec497e49",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7C20 takes the name of its body in the shroud manager library. The old name stood on an address-named class and said only that a float is read; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F73F0SetEnabled",
+  "before_sha256": "a81fdc80b0f6ded8bb83fdf935d95ea45e12b34619c2652866dd09bc879a6390",
+  "after_sha256": "21d7d696cd95e4d1e6595c98b4737315dad9712cca5f1d4f1ad7675d2329387e",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F73F0 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7390SetExtents",
+  "before_sha256": "af15ff6833c901d011551a5b16737bfa5670ec5b6884cf5bb25f84cad88f3244",
+  "after_sha256": "2e356db4d40ecb00e2c6252a978b2f25a01f901114d28d27eff482b5a666db07",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7390 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "dispatch",
+  "new_name": "Rva008FC250NotifyCell",
+  "before_sha256": "b0e7319ac8520687439d69a481808d44f10e13134cfba38bb5d9950051159a97",
+  "after_sha256": "9b3ba4533a6b79f924b99185e658b682a838f081b69d96deb611e5b51bf55f44",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008FC250 takes the name of its body in the shroud manager library. The old name said only that it calls something; the body calls the notify callback for one cell; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7450GetMostValuableLocation",
+  "before_sha256": "b1b2c0e95920b098b28295b0987e2ef0ac223cac8a27909e3cce9933ff903317",
+  "after_sha256": "5bf01e99ff6be7b0de5fce335023f821baaf8a0e8abfc8494962b923c3e20fad",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7450 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "method",
+  "new_name": "Rva008F7EC0RemoveFromAllCells",
+  "before_sha256": "b64d72542c0186fdc15420d3da776e16065c32b23016ee89cea3e7e9789852a9",
+  "after_sha256": "e123fe2251f1e361524a01f41a93b5ab9d1d96bfcfcecc5ce8add69a5e2f2f20",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The old name was the placeholder method of an address-named class for the body at 0x008F7EC0. The new one says what the body does and keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F73C0UnRegisterObject",
+  "before_sha256": "c205b37940eef889b5a44afc7f0929eb89f4ddac2d7a48893cf9b6bbd280fa8b",
+  "after_sha256": "a013ed8112fa6d8807fb7f8ba9f4a5ea78fb8508e50022ca19dd6a74c6352e0d",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F73C0 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7370SetUndoDelay",
+  "before_sha256": "c9744e3a40a25b8aab34e4c1d2dcffa5c6f989707cd03d28780ee1f2be4fb97e",
+  "after_sha256": "e70675b42c3ee0462491891f781bf400a397290d990bdaf526d59312f92c6229",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7370 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "getCDECount",
+  "new_name": "Rva008FA4B0CalcMaxCOIForGeometry",
+  "before_sha256": "da6ed4254b955066ada4d20180d44046aedbeb611a3183d4dba6ff5dd9c1729d",
+  "after_sha256": "cc664576c52eb37609d2c903b343a0c7196d8125e21cdd498ef2749d69a1f5e8",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008FA4B0 takes the name of its body in the shroud manager library. The old name was a converter's word; the body returns the largest number of cells an object of that geometry can cover; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "set",
+  "new_name": "Rva008F8C30SetNotify",
+  "before_sha256": "e613f8eb44949427556ea4aad9252522b37b5e27b6a47f3e766a519f706599c3",
+  "after_sha256": "69fb96cf7cbf23a948019e0961e35caab1645499e7241b16338d7d2a5079f590",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F8C30 takes the name of its body in the shroud manager library. The old name stood on an address-named class and said only that two words are stored; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F7400UndoRevealMapForPlayerPermanently",
+  "before_sha256": "eb49e880e6429a2503ebca6154c6206b62cb019dcb8499f64d46265eb90f8ae5",
+  "after_sha256": "5a6fa61cce7b9d1de8d7d7b729d6cc2215bdaa8352e270c3f70d3fdab672fa33",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F7400 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "Rva008F8C20SetUndoDelay",
+  "before_sha256": "ed16dbc4505f69d4d4285d89b7047a83fdf335c61170b62fda9ea983007c30fa",
+  "after_sha256": "4f66d7f14beb32efcf352c1a0e915afc607d11c74b4af8ab5330843c230897b4",
+  "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
+  "reason": "The ledger row at 0x008F8C20 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
  }
 ]

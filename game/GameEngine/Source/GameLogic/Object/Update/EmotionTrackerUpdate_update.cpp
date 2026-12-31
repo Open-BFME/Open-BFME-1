@@ -164,9 +164,10 @@ public:
 	Object *getClosestObject(const Coord3D *position, float range, DistanceCalculationType distance, PartitionFilter *filter);
 };
 
-struct Rva002EEDA0ShroudManager
+class ShroudManager
 {
-	int lookup(const Coord3D *position, int value, unsigned int playerMask);
+public:
+	int Rva008F7470GetValue(const Coord3D *position, int valueIndex, unsigned int mask) const;
 };
 
 class PlayerList
@@ -260,8 +261,7 @@ extern "C" View *__identifier("?TheTacticalView@@3PAVView@@A");
 extern PartitionManager *ThePartitionManager;
 extern "C" PlayerList *__identifier("?ThePlayerList@@3PAVPlayerList@@A");
 #define Rva002EE330ThePlayers __identifier("?ThePlayerList@@3PAVPlayerList@@A")
-extern "C" Rva002EEDA0ShroudManager *__identifier("?TheShroudManager@@3PAVShroudManager@@A");
-#define Rva002EEDA0TheShroudManager __identifier("?TheShroudManager@@3PAVShroudManager@@A")
+extern ShroudManager *TheShroudManager;
 extern EmotionSystem *TheEmotionSystem;
 extern GameLogic *TheGameLogic;
 extern "C" BfmeThingFactory *__identifier("?TheThingFactory@@3PAVThingFactory@@A");
@@ -412,8 +412,8 @@ UpdateSleepTime EmotionTrackerUpdate::update()
 		{
 			unsigned int allies = Rva002EE330ThePlayers->getPlayersWithRelationship( player->getPlayerIndex(), 3, false );
 			unsigned int enemies = Rva002EE330ThePlayers->getPlayersWithRelationship( player->getPlayerIndex(), 4, false );
-			enemyCount = Rva002EEDA0TheShroudManager->lookup( getObject()->getPosition(), 1, enemies );
-			allyCount = Rva002EEDA0TheShroudManager->lookup( getObject()->getPosition(), 1, allies );
+			enemyCount = TheShroudManager->Rva008F7470GetValue( getObject()->getPosition(), 1, enemies );
+			allyCount = TheShroudManager->Rva008F7470GetValue( getObject()->getPosition(), 1, allies );
 		}
 		float shroudRange = obj->getShroudClearingRange();
 		float shroudDist = shroudRange * shroudRange;

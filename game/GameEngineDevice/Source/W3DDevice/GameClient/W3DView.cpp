@@ -1431,7 +1431,11 @@ struct PickPlayerListView
 	char m_pad00[0x0c];
 	PickPlayerView *m_local;
 };
-class ShroudManager;
+class ShroudManager
+{
+public:
+	ObjectShroudStatus getPropShroudStatusForPlayer(Int playerIndex, const Coord3D *position) const;
+};
 extern ShroudManager *TheShroudManager;
 // Drawable::bfmeVisibilityGate (0x0041B8B0, DrawableBFME.cpp) is not in the ZH Drawable view.
 class PickDrawableGateView {};
@@ -1514,7 +1518,7 @@ found:
 		if (hit)
 		{
 			Int playerIndex = ThePlayerList ? ((PickPlayerListView *)ThePlayerList)->m_local->m_playerIndex : 0;
-			if (((PartitionManager *)TheShroudManager)->getPropShroudStatusForPlayer(playerIndex, (const Coord3D *)hit) == 4)
+			if (TheShroudManager->getPropShroudStatusForPlayer(playerIndex, (const Coord3D *)hit) == 4)
 				return NULL;
 			if (hit->m_field0C)
 			{

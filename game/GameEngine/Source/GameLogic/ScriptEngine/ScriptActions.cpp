@@ -3486,7 +3486,13 @@ void ScriptActions::doRevealMapEntire(const AsciiString& playerName)
 	}
 }
 
-class ShroudManager;
+class ShroudManager
+{
+public:
+	void revealMapForPlayerPermanently(Int playerIndex);
+	void Rva008F7400UndoRevealMapForPlayerPermanently(Int playerIndex);
+	void Rva008F7410ShroudMapForPlayer(Int playerIndex);
+};
 extern ShroudManager *TheShroudManager;
 
 void ScriptActions::doRevealMapEntirePermanently( Bool reveal, const AsciiString& playerName )
@@ -3501,9 +3507,9 @@ void ScriptActions::doRevealMapEntirePermanently( Bool reveal, const AsciiString
 			if (!*reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(player) + 0x2c))
 			{
 				if (reveal)
-					(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->revealMapForPlayerPermanently(i);
+					TheShroudManager->revealMapForPlayerPermanently(i);
 				else
-					(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->undoRevealMapForPlayerPermanently(i);
+					TheShroudManager->Rva008F7400UndoRevealMapForPlayerPermanently(i);
 			}
 		}
 		return;
@@ -3514,9 +3520,9 @@ void ScriptActions::doRevealMapEntirePermanently( Bool reveal, const AsciiString
 		if (player)
 		{
 			if (reveal)
-				(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->revealMapForPlayerPermanently(player->getPlayerIndex());
+				TheShroudManager->revealMapForPlayerPermanently(player->getPlayerIndex());
 			else
-				(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->undoRevealMapForPlayerPermanently(player->getPlayerIndex());
+				TheShroudManager->Rva008F7400UndoRevealMapForPlayerPermanently(player->getPlayerIndex());
 		}
 	} while (mask);
 }
@@ -3535,7 +3541,7 @@ void ScriptActions::doShroudMapEntire(const AsciiString& playerName)
 			Player *player = ThePlayerList->getNthPlayer(i);
 			if (!*reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(player) + 0x2c))
 			{
-				(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->shroudMapForPlayer(i);
+				TheShroudManager->Rva008F7410ShroudMapForPlayer(i);
 			}
 		}
 		return;
@@ -3545,7 +3551,7 @@ void ScriptActions::doShroudMapEntire(const AsciiString& playerName)
 		Player *player = ThePlayerList->getEachPlayerFromMask(mask);
 		if (player)
 		{
-			(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->shroudMapForPlayer(player->getPlayerIndex());
+			TheShroudManager->Rva008F7410ShroudMapForPlayer(player->getPlayerIndex());
 		}
 	} while (mask);
 }
@@ -5168,14 +5174,14 @@ void ScriptActions::doBorderSwitch(Int borderToUse)
 
 	if (observerPlayerIndex != -1)
 	{
-		(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->undoRevealMapForPlayerPermanently( observerPlayerIndex );
+		TheShroudManager->Rva008F7400UndoRevealMapForPlayerPermanently( observerPlayerIndex );
 	}
 
 	TheTerrainLogic->setActiveBoundary(borderToUse);
 
 	if (observerPlayerIndex != -1)
 	{
-		(*reinterpret_cast<PartitionManager **>(&(*reinterpret_cast<PartitionManager **>(&TheShroudManager))))->revealMapForPlayerPermanently( observerPlayerIndex );
+		TheShroudManager->revealMapForPlayerPermanently( observerPlayerIndex );
 	}
 	// BFME stops here: the retail body @0x2EFC50 returns straight after the
 	// reveal call, with no refreshShroudForLocalPlayer().

@@ -2775,8 +2775,6 @@ name,va
 ??_7SkirmishGameInfo@@6BSnapshot@@@,0x01075E7C
 ??_7Open2Store880FC0@@6BSnapshot@@@,0x01132B44
 ??_7Open2Store880FC0@@6BSubsystemInterface@@@,0x01132B54
-??_7Open2Store8F75D0@@6BSnapshot@@@,0x01138D08
-??_7Open2Store8F75D0@@6BSubsystemInterface@@@,0x01138D18
 ??_7Open2Store9A2680@@6BSnapshot@@@,0x01141670
 ??_7Open2Store9A2680@@6BSubsystemInterface@@@,0x01141680
 ??_7OpenContain@@6B?$OpenContainSecondaryBase@$01@@@,0x010AC038
@@ -4556,8 +4554,6 @@ name,va
 ??_7Rva008D5F70@@6B@,0x01136058
 ??_7Rva008D5FD0TailDtor@@6B@,0x011376D0
 ??_7Rva008D5FF0TailDtor@@6B@,0x01137720
-??_7Rva008F7510ShroudManager@@6BSnapshot@@@,0x01138D08
-??_7Rva008F7510ShroudManager@@6BSubsystemInterface@@@,0x01138D18
 ??_7Rva008FEB20@@6B@,0x01138FF8
 ??_7Rva00900FF0@@6B@,0x01139068
 ??_7Rva0090BC40Dtor@@6B@,0x0113A510

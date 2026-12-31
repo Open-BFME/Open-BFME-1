@@ -57,7 +57,7 @@ bfmeScriptEngine(void)
 	return (BfmeScriptEngine_getPlayerMaskFromAsciiString *)TheScriptEngine;
 }
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	void doShroudReveal(const Coord3D *position, Real radius,
@@ -67,7 +67,6 @@ public:
 };
 
 extern TerrainLogic *TheTerrainLogic;
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -86,9 +85,9 @@ void ScriptActions::doRevealMapAtWaypoint(const AsciiString &waypointName,
 	{
 		UnsignedShort playerMask =
 			bfmeScriptEngine()->getPlayerMaskFromAsciiString(playerName, 0);
-		(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->doShroudReveal(&way->m_location,
+		TheShroudManager->doShroudReveal(&way->m_location,
 			radiusToReveal, playerMask);
-		(*reinterpret_cast<PartitionManager **>(&TheShroudManager))->undoShroudReveal(&way->m_location,
+		TheShroudManager->undoShroudReveal(&way->m_location,
 			radiusToReveal, playerMask);
 	}
 }

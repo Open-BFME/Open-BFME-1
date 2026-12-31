@@ -30,12 +30,11 @@ public:
 
 
 
-class PartitionManager
+class ShroudManager
 {
 public:
     CellShroudStatus getShroudStatusForPlayer(int playerIndex, const Coord3D *pos) const;
 };
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -70,7 +69,7 @@ bool __stdcall Rva00699F30ShroudCheck(AudioEventRTS *event)
                 Rva002EE330PlayerList *players = (Rva002EE330PlayerList *)ThePlayerList;
                 if (players)
                 {
-                    PartitionManager *shroud = (*reinterpret_cast<PartitionManager **>(&TheShroudManager));
+                    ShroudManager *shroud = TheShroudManager;
                     if (shroud)
                     {
                         int playerIndex = players->m_localPlayer->m_playerIndex;

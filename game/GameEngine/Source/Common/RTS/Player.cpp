@@ -1637,23 +1637,16 @@ private:
 	std::bitset<192> m_bits;
 };
 
-class BfmeShroudManagerHuntView
-{
-};
-
 class BfmePlayerListHuntView
 {
 };
 
-// retail 0x008F7450, the shroud manager's most-valuable-location forwarder,
-// which is the body ?m@Gen_008f7450@@QAEXXZ names.
-class Gen_008f7450
+// Libraries/Source/shroudmanager/shroudmanager.h, as much of it as this file calls.
+class ShroudManager
 {
 public:
-	void m();
+	void Rva008F7450GetMostValuableLocation(unsigned int mask, int valueIndex, Coord3D *location) const;
 };
-
-class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
 
@@ -1901,19 +1894,15 @@ void Player::setUnitsShouldHunt(Bool unitsShouldHunt, CommandSourceType source)
 	BfmePlayerHuntFields *self = (BfmePlayerHuntFields *)this;
 	self->m_unitsShouldHunt = unitsShouldHunt;
 
-	// Both callees are reached through retail's ILTs (0x00044C60 for the
-	// relationship mask, 0x008F7450 for the forwarder), which have no
-	// source-level argument list while the calls are thiscall, so each address
-	// is carried in the call's own member-pointer type.
+	// The relationship mask is reached through retail's ILT 0x00044C60, which has no
+	// source-level argument list while the call is thiscall, so the address is carried
+	// in the call's own member-pointer type.
 	typedef unsigned short (BfmePlayerListHuntView::*MaskFunc)(Int, Int, Bool);
 	union { void (*raw)(); MaskFunc member; } maskFunc;
 	maskFunc.raw = j_00044c60;
-	typedef void (BfmeShroudManagerHuntView::*LocationFunc)(Int, Int, Coord3D *);
-	union { void (Gen_008f7450::*raw)(); LocationFunc member; } locationFunc;
-	locationFunc.raw = &Gen_008f7450::m;
 
 	Coord3D pos;
-	(((BfmeShroudManagerHuntView *)(*reinterpret_cast<PartitionManager **>(&TheShroudManager)))->*locationFunc.member)(
+	TheShroudManager->Rva008F7450GetMostValuableLocation(
 		(((BfmePlayerListHuntView *)ThePlayerList)->*maskFunc.member)(
 			getPlayerIndex(), ALLOW_ENEMIES, false),
 		0, &pos);

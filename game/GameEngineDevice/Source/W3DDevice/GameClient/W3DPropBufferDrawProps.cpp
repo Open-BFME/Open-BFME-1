@@ -167,14 +167,13 @@ private:
 };
 extern PlayerList *ThePlayerList;
 
-class PartitionManager
+class ShroudManager
 {
 public:
 	ObjectShroudStatus getPropShroudStatusForPlayer(Int playerIndex, const Coord3D *loc) const;
 };
 // The shroud subsystem at 0x012ED5BC owns this pointer. The matched
-// 0x008F7440 forwarder retains its PartitionManager receiver spelling.
-class ShroudManager;
+// 0x008F7440 forwarder retains its ShroudManager receiver spelling.
 extern ShroudManager *TheShroudManager;
 
 class W3DShroud;
@@ -279,7 +278,7 @@ void W3DPropBuffer::drawProps(RenderInfoClass &rinfo)
 		}
 		if (m_props[i].ss == OBJECTSHROUD_INVALID) {
 			Int localPlayerIndex = ThePlayerList ? ThePlayerList->getLocalPlayer()->getPlayerIndex() : 0;
-			m_props[i].ss = reinterpret_cast<const PartitionManager *>(TheShroudManager)->getPropShroudStatusForPlayer(localPlayerIndex, &m_props[i].location);
+			m_props[i].ss = reinterpret_cast<const ShroudManager *>(TheShroudManager)->getPropShroudStatusForPlayer(localPlayerIndex, &m_props[i].location);
 		}
 		if (m_props[i].ss >= OBJECTSHROUD_SHROUDED) {
 			continue;

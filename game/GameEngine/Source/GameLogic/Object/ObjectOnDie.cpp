@@ -299,7 +299,13 @@ public:
 	void setTerrainDecalFadeTarget(Real target, Real rate);
 };
 
-class PartitionData
+class ShroudManager
+{
+public:
+	class Data;
+};
+
+class ShroudManager::Data
 {
 public:
 	void makeDirty();
@@ -614,7 +620,7 @@ public:
 	char m_pad244[0x39C - 0x244];
 	Bool m_influencing;				// +0x39C
 	char m_pad39D[0x3B0 - 0x39D];
-	PartitionData *m_partitionData;			// +0x3B0
+	ShroudManager::Data *m_partitionData;			// +0x3B0
 
 	SpawnBehaviorInterface *getSpawnBehaviorInterface() const
 	{

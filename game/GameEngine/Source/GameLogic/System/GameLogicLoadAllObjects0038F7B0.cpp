@@ -640,7 +640,9 @@ extern int BfmeSavedClientFrame;
 class GameEngine; extern GameEngine *TheGameEngine;
 extern unsigned int fadeQueueKey;
 class PartitionManager; extern PartitionManager *ThePartitionManager;
-class ShroudManager; extern ShroudManager *TheShroudManager;
+struct Region3D;
+class ShroudManager { public: void Rva008F7390SetExtents(const Region3D &extents, float cellSize); void Rva008F7420Notify(); void revealMapForPlayer(int); void revealMapForPlayerPermanently(int); };
+extern ShroudManager *TheShroudManager;
 class TaintManager; extern TaintManager *TheTaintManager;
 class GlobalData; extern GlobalData *TheWritableGlobalData;
 class BfmeMapObjectListHolder; extern BfmeMapObjectListHolder *BfmeTheMapObjectListHolder;
@@ -1176,15 +1178,12 @@ class PlayerIterateObjectsShim { public: void iterateObjects(void(__cdecl*)(Obje
 inline void D0002F1CB(void *p,int(__cdecl*f)(Object*,void*),void *ctx) {
  ((PlayerIterateObjectsShim*)p)->iterateObjects((void(__cdecl*)(Object*,void*))f,ctx);
 }
-class Gen_008f7390 { public: void m(); };
 static __forceinline void initShroud00394260(void *self, Region00394260* a0, float a1) {
-union { void (Gen_008f7390::*entry)(); void (Receiver00394260::*member)(Region00394260*, float); } call;
-call.entry=&Gen_008f7390::m; (((Receiver00394260*)self)->*call.member)(a0, a1);
+((ShroudManager*)self)->Rva008F7390SetExtents(*(const Region3D*)a0, a1);
 }
-class Gen_008f7420 { public: void m(); };
 static __forceinline void notifyShroud00394260(void *self) {
-union { void (Gen_008f7420::*entry)(); void (Receiver00394260::*member)(); } call;
-call.entry=&Gen_008f7420::m; (((Receiver00394260*)self)->*call.member)();
+union { void (ShroudManager::*entry)(); void (Receiver00394260::*member)(); } call;
+call.entry=&ShroudManager::Rva008F7420Notify; (((Receiver00394260*)self)->*call.member)();
 }
 struct Region3D;
 class BfmeTaintManager {
@@ -1205,12 +1204,11 @@ static __forceinline void initPartition00394260(void *self, Region00394260* a0) 
 union { void (Gen_009f2640::*entry)(); void (Receiver00394260::*member)(Region00394260*); } call;
 call.entry=&Gen_009f2640::m; (((Receiver00394260*)self)->*call.member)(a0);
 }
-class PartitionManager { public: void revealMapForPlayer(int); void revealMapForPlayerPermanently(int); };
 static __forceinline void revealPermanently00394260(void *self, int a0) {
-((PartitionManager*)self)->revealMapForPlayerPermanently(a0);
+((ShroudManager*)self)->revealMapForPlayerPermanently(a0);
 }
 
-inline void reveal00394260(void *p,int i) { ((PartitionManager*)p)->revealMapForPlayer(i); }
+inline void reveal00394260(void *p,int i) { ((ShroudManager*)p)->revealMapForPlayer(i); }
 struct Preferences00394260 { char data[0x14]; Preferences00394260() { D0003713C(this); } ~Preferences00394260() { D00001307(this); } };
 struct MenuGuard00394260 {
  MenuGuard00394260() { void *menu=GetSystemMenu((HWND)(*(void**)&ApplicationHWnd),FALSE); EnableMenuItem(menu,SC_CLOSE,MF_GRAYED); }

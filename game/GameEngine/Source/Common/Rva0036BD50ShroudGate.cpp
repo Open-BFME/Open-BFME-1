@@ -17,7 +17,7 @@ class GameLogic;
 extern GameLogic *TheGameLogic;
 
 #include "../../Include/Common/Enums/CellShroudStatus.h"
-class PartitionManager {
+class ShroudManager {
 public:
     CellShroudStatus getShroudStatusForPlayer(int playerIndex, const Coord3D *position) const;
 };
@@ -63,7 +63,7 @@ void Rva0036BD50Module::check(int)
         return;
 
     Rva0036BD50Owner *owner = *(Rva0036BD50Owner **)((char *)this - 4);
-    PartitionManager *shroud = (PartitionManager *)(*reinterpret_cast<Rva002EEDA0ShroudManager **>(&TheShroudManager));
+    ShroudManager *shroud = (ShroudManager *)(*reinterpret_cast<Rva002EEDA0ShroudManager **>(&TheShroudManager));
     if (!shroud || !owner)
         return;
     Rva002EE330PlayerList *players = (Rva002EE330PlayerList *)ThePlayerList;

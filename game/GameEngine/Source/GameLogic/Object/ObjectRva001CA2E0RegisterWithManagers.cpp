@@ -60,16 +60,19 @@ private:
 #undef OBJECT_TU_MEMBERS
 #undef THING_TU_MEMBERS
 
-class PartitionData
-{
-public:
-	void makeDirty();
-};
-
+class ShroudObjectClient;
 class ShroudManager
 {
 public:
-	void rva008F73A0(void *provider);
+	class Data;
+
+	void Rva008F73A0RegisterObject(ShroudObjectClient *obj);
+};
+
+class ShroudManager::Data
+{
+public:
+	void makeDirty();
 };
 
 class PartitionManager
@@ -122,20 +125,20 @@ void Object::rva001CA2E0()
 			return;
 		if (TheShroudManager && !m_partitionData)
 		{
-			TheShroudManager->rva008F73A0(&m_secondaryVfptr064);
+			TheShroudManager->Rva008F73A0RegisterObject(reinterpret_cast<ShroudObjectClient *>(&m_secondaryVfptr064));
 			m_unmodelled345[0x368 - 0x345] = true;
 		}
 		if (m_partitionData)
-			m_partitionData->makeDirty();
+			reinterpret_cast<ShroudManager::Data *>(m_partitionData)->makeDirty();
 		return;
 	}
 
 	if (!(getTemplate()->getKindOfWord(0) & (1u << 25)))
 	{
 		if (TheShroudManager && !m_partitionData)
-			TheShroudManager->rva008F73A0(&m_secondaryVfptr064);
+			TheShroudManager->Rva008F73A0RegisterObject(reinterpret_cast<ShroudObjectClient *>(&m_secondaryVfptr064));
 		if (m_partitionData)
-			m_partitionData->makeDirty();
+			reinterpret_cast<ShroudManager::Data *>(m_partitionData)->makeDirty();
 		if (ThePartitionManager)
 			ThePartitionManager->rva009F2660(&m_secondaryVfptr06C);
 	}
@@ -159,4 +162,3 @@ void Object::rva001CA2E0()
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?getFinalOverride@ThingTemplate@@QAEPAV1@XZ=?getFinalOverride@Overridable@@QBEPBV1@XZ")
 #pragma comment(linker, "/alternatename:?rva009F2660@PartitionManager@@QAEXPAX@Z=?m@Gen_009f2660@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?rva008F73A0@ShroudManager@@QAEXPAX@Z=?m@Gen_008f73a0@@QAEXXZ")

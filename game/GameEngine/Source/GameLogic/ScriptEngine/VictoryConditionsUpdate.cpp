@@ -71,7 +71,7 @@ class RecorderClass {
     bool isMultiplayer();
 };
 extern RecorderClass *TheRecorder;
-class PartitionManager {
+class ShroudManager {
   public:
     void revealMapForPlayerPermanently(int);
 };
@@ -222,7 +222,7 @@ void VictoryConditions::update() {
             p->m_484 = frame;
             if (frame > 1) {
                 int playerIndex = p->m_playerIndex;
-                (*reinterpret_cast<PartitionManager **>(&TheShroudManager))->revealMapForPlayerPermanently(playerIndex);
+                TheShroudManager->revealMapForPlayerPermanently(playerIndex);
                 if (TheGameLogic->_bfme_isInLivingWorldCampaign() && p->isLocalPlayer())
                     TheInGameUI->message("GUI:YouHaveBeenDefeated");
                 else if (!TheGameLogic->isInSinglePlayerGame() && TheGameLogic->m_gameMode != 6)

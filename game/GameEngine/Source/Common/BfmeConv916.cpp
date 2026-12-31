@@ -19,14 +19,17 @@ struct BfmeSlotJA
 	unsigned int m_bfmeBits;
 };
 
-// Retail calls the body at 0x008F7B50 by its ledger name
-// ?bfmeForward@Gen_008F7B50@@QAEXPAX@Z (defined in
-// game/GameEngine/Source/Common/S3GuardedVirtualArgs.cpp), so the local view of
-// the receiver takes that class/member spelling.
-class Gen_008F7B50
+// Libraries/Source/shroudmanager/shroudmanager_data.h, as much of it as this file calls.
+class ShroudManager
 {
 public:
-	void bfmeForward(void *a);
+	class Data;
+};
+
+class ShroudManager::Data
+{
+public:
+	void Rva008F7B50SnapShot(int playerIndex);
 };
 
 class BfmeThing916C
@@ -36,12 +39,12 @@ public:
 	int m_bfmePad;
 	BfmeSlotJA *m_bfmeSlot;
 	char m_bfmePad2[0x3a8];
-	Gen_008F7B50 *m_bfmeSub;
+	ShroudManager::Data *m_bfmeSub;
 };
 
 void BfmeThing916C::bfmeGo916C(void *a)
 {
-	Gen_008F7B50 *s = m_bfmeSub;
+	ShroudManager::Data *s = m_bfmeSub;
 	if (!s)
 		return;
 	BfmeSlotJA *x = m_bfmeSlot;
@@ -52,7 +55,7 @@ void BfmeThing916C::bfmeGo916C(void *a)
 				reinterpret_cast<const BfmeSlotJA *>( h->getFinalOverride() ) );
 	}
 	if (!(x->m_bfmeBits & 0x100000))
-		s->bfmeForward(a);
+		s->Rva008F7B50SnapShot((int)a);
 }
 
 class BfmeSub916D
