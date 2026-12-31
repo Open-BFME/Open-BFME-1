@@ -12775,8 +12775,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AttributeSort@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI00K@Z,,0x00A09C86,1183,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?AuthenticateCDKeyCallback@@YAXPAXHPBD0@Z,,0x00642E30,27,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp,matched,
 ?Axis_To_Quat@@YA?AVQuaternion@@ABVVector3@@M@Z,,0x008DC3C0,245,game/Libraries/Source/WWVegas/WWMath/quat.cpp,matched,
-?BElementPresent@?$CIndexQueue@G$0PPPP@@@QAE_NG@Z,,0x00A093DE,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?BElementPresent@?$CIndexQueue@I$0?0@@QAE_NI@Z,,0x00A09473,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BEqualVertices@@YGHVCD3DXCrackDecl1@@KQAMQAPBU_D3DVERTEXELEMENT9@@KK@Z,,0x00A0696F,312,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?BEqualWedges@@YG_NAAUSLoadVertex@@0@Z,,0x00A99FE5,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?BFMEComputeCRC@@YAIPBEII@Z,,0x00065250,42,game/GameEngine/Source/Common/native_packet_crc.cpp,matched,
@@ -15141,8 +15139,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetNextFace@?$CFaceListIter@I$0A@$0?0@@QAEIXZ,,0x00A0EBEB,205,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetNextFace@COrbitVertexIter@@QAEKXZ,,0x00A5D49E,187,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?GetNextFileBlock@Cftp@@QAEJPBDPAH@Z,,0x00886520,1267,game/Libraries/Source/WWVegas/WWDownload/CftpGetNextFileBlock.cpp,matched,ZH twin; CDownload PumpMessages caller; Cftp layout and helper call graph verified
-?GetNextWedge@?$GXHalfEdgePMesh@G$00$0PPPP@@@AAEGI@Z,,0x00A1A5BF,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?GetNextWedge@?$GXHalfEdgePMesh@I$0A@$0?0@@AAEII@Z,,0x00A1B86B,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetObjectsInRange@PartitionManagerImpl@@QAE?AUBfmeWideResult@@HHHHHH@Z,,0x009F63D0,555,game/GameEngine/Source/Common/BfmeWideResultForward.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0x009f63d0-wide-result-abi.md;model=gpt-6-luna
 ?GetOutputBuffer@UDP@@QAEHXZ,,0x00684870,55,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
 ?GetOutputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6B580,119,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
@@ -16182,8 +16178,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Insert@?$HashTemplateClass@UTriangleSide@@USideIndexInfo@@@@QAEXABUTriangleSide@@ABUSideIndexInfo@@@Z,,0x0094F5C0,151,game/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,matched,zh-sweep exact-unique placement in unclaimed .text
 ?Insert@?$HashTemplateClass@VVector3@@I@@QAEXABVVector3@@ABI@Z,,0x0094F520,115,game/Libraries/Source/WWVegas/WW3D2/meshmdl_sidehash.cpp,matched,vendored=cnc-zh
 ?InsertDeclElement@@YGXIPBU_D3DVERTEXELEMENT9@@QAU1@@Z,,0x00A05F6E,186,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?InsertElement@?$CIndexQueue@G$0PPPP@@@QAEXG@Z,,0x00A09406,38,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z,,0x00A0949A,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Insert_After@?$DLNodeClass@USmudge@@@@QAEXPAV1@@Z,,0x005D3980,42,game/GameEngine/Source/GameClient/System/Smudge.cpp,matched,
 ?Insert_After@?$DLNodeClass@USmudgeSet@@@@QAEXPAV1@@Z,,0x005D3A20,42,game/GameEngine/Source/GameClient/System/Smudge.cpp,matched,
 ?Insert_After@?$DLNodeClass@VSortingNodeStruct@@@@QAEXPAV1@@Z,,0x00938CA0,42,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,
@@ -17201,8 +17195,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Registry_Save_Render_Device@DX8Wrapper@@KA_NPBDHHHH_NH@Z,,0x00903ED0,263,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,
 ?Registry_Save_Render_Device@DX8Wrapper@@SA_NPBD@Z,,0x00906A60,56,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,
 ?RelayCommandsToCommandList@Network@@IAEXXZ,,0x00682A90,375,game/GameEngine/Source/GameNetwork/Network_RelayCommandsToCommandList.cpp,matched,clean C++; matched Network::update caller at 0x00682CBC; synchronized command delivery and router leave-frame barrier; byte player-ID ABI from beginPlayerLeave entry
-?Release@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ,,0x00A13477,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Release@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGKXZ,,0x00A148B4,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Release@Animatable3DObjClass@@IAEXXZ,,0x00982090,128,game/Libraries/Source/WWVegas/WW3D2/Animatable3DObjClass_Release_Thunk.cpp,matched,clean C++ conversion; ZH animobj.cpp switch plus an extra HTree release at this+0x100 that ZH does not have; case values are one higher than ZH's enum
 ?Release@CD3DXSkinInfo@@UAGKXZ,,0x00A1724D,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Release@CPMSharedData@@UAGKXZ,,0x00A0B446,47,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173637,3 +173629,11 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?dup_00C5AAE0@@YAXXZ,,0x00C5AAE0,11,game/Libraries/Source/shroudmanager/shroudmanager_impl.cpp,matched,gen-funclet;object-symbol=$L15210;parent=?Reset@ShroudManagerImpl@@QAEXXZ;state read from retail's unwind map and the compiled one;model=claude-opus-5-6;host=ubuntu24
 ?maybePrepend@Data@ShroudManager@@QAEXXZ,,0x008F7B20,16,game/Libraries/Source/shroudmanager/shroudmanager_data.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/shroudmanager-library.md;shroudmanager library unit; public: Object::bfmeReactToTransformChange calls it;model=claude-opus-5-6;host=ubuntu24
 ?Rva008F7420Notify@ShroudManager@@QAEXXZ,,0x008F7420,8,game/Libraries/Source/shroudmanager/shroudmanager.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/shroudmanager-library.md;shroudmanager library unit; decided by bytes; calls and order;model=claude-opus-5-6;host=ubuntu24
+?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z,,0x00A0949A,36,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetNextWedge@?$GXHalfEdgePMesh@G$00$0PPPP@@@AAEGI@Z,,0x00A1A5BF,36,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetNextWedge@?$GXHalfEdgePMesh@I$0A@$0?0@@AAEII@Z,,0x00A1B86B,37,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InsertElement@?$CIndexQueue@G$0PPPP@@@QAEXG@Z,,0x00A09406,38,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?BElementPresent@?$CIndexQueue@I$0?0@@QAE_NI@Z,,0x00A09473,39,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?BElementPresent@?$CIndexQueue@G$0PPPP@@@QAE_NG@Z,,0x00A093DE,40,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Release@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ,,0x00A13477,41,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Release@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGKXZ,,0x00A148B4,41,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
