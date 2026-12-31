@@ -54,12 +54,19 @@ struct Gen_t_009ee8e0_k4
 bool operator<(const Gen_t_009ee8e0_k4 &, const Gen_t_009ee8e0_k4 &);
 typedef _STL::set<Gen_t_009ee8e0_k4> Q1ReceiverSet;
 
+extern "C" void __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ")();
+
 struct Q1ReceiverTreeStorage
 {
 	Q1ReceiverTreeStorage(const Q1ReceiverSet &source);
 	~Q1ReceiverTreeStorage()
 	{
-		get().~Rva001408C0Set();
+		// Use the same witnessed tree teardown as assetmanager_impl.cpp so
+		// ??1Q1ReceiverLocalSet@@QAE@XZ matches the kept link copy.
+		typedef void (Rva001408C0Set::*TreeDestructor)();
+		union { void (*raw)(); TreeDestructor member; } destroy;
+		destroy.raw = __identifier("??1?$_Rb_tree@PAURva001408C0Target@@PAU1@U?$_Identity@PAURva001408C0Target@@@_STL@@U?$less@PAURva001408C0Target@@@3@V?$allocator@PAURva001408C0Target@@@3@@_STL@@QAE@XZ");
+		(get().*destroy.member)();
 	}
 	Rva001408C0Set &get() { return *(Rva001408C0Set *)m_storage; }
 	int m_storage[sizeof(Rva001408C0Set) / sizeof(int)];
