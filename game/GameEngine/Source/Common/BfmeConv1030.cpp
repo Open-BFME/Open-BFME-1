@@ -60,13 +60,6 @@ public:
 	BfmeSub1030 m_bfmeSub;
 };
 
-BfmeB1030 *BfmeB1030::bfmeGo1030B(int a)
-{
-	m_bfmeVfptr = __identifier("??_7_Locale_impl@_STL@@6B@");
-	m_bfmeSub.bfmeInit1030(a, &a);
-	return this;
-}
-
 // 0x008B9C60 is the out-of-line constructor of the type-22 array value whose
 // vtable is 0x01136D58 (??_7Rva008B9C90HeaderedDeleting@@6B@); ConcatArray
 // 0x008B9CC0 inlines the same constructor (same base call 0x00899F00(0x16, 8),

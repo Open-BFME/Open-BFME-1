@@ -404,7 +404,6 @@ int Rva00956A80Get( void )
 	return g_Va0134B20C;
 }
 
-
 int Rva00AFE950Get( void )
 {
 	return AllocateCount;
@@ -413,9 +412,4 @@ int Rva00AFE950Get( void )
 int Rva00AFE960Get( void )
 {
 	return FreeCount;
-}
-
-int Rva0084DBF0Get( void )
-{
-	return g_Va012C8394;
 }

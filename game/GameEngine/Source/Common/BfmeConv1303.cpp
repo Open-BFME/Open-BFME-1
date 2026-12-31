@@ -18,9 +18,3 @@ public:
 	void bfmePassSWA(int a);
 	void bfmeFwdSWA(int a);
 };
-
-void BfmeThingSWA::bfmePassSWA(int a)
-{
-	char m_bfmeScratch[0x48];
-	bfmeFwdSWA(a);
-}

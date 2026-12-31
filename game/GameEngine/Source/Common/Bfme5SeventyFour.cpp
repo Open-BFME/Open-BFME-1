@@ -17,18 +17,6 @@ int __cdecl bfmeSamePoint(const BfmeVec2FA *first, const BfmeVec2FA *second)
 	return 0;
 }
 
-// ?bfmeReplaceWords@@YAXPAG0PBG1@Z
-void __cdecl bfmeReplaceWords(unsigned short *first, unsigned short *last, const unsigned short *oldValue, const unsigned short *newValue)
-{
-	while (first != last)
-	{
-		if (*first == *oldValue)
-			*first = *newValue;
-
-		++first;
-	}
-}
-
 int g_bfmeLeft1221 = -1;					// retail 0x012D5DC8
 // Retail's seeder writes 624 DWORDs. The reload loop additionally reads
 // the lookahead word at index 624; its next-pointer datum starts at

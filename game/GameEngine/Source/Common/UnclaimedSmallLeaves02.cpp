@@ -216,66 +216,6 @@ unsigned int Rva008231F0( unsigned int count )
 	return ( count >> 1 ) + count + 0x20;
 }
 
-// 0x0084DBA0 (8 bytes): cdecl byte at +0xA of its argument
-char Rva0084DBA0( const char *record )
-{
-	return record[ 0xA ];
-}
-
-// 0x0084DBB0 (8 bytes): cdecl byte at +0xE of its argument
-char Rva0084DBB0( const char *record )
-{
-	return record[ 0xE ];
-}
-
-// 0x0084DC00 (8 bytes): cdecl argument plus 0x18
-char *Rva0084DC00( char *record )
-{
-	return record + 0x18;
-}
-
-// 0x0084DC10 (8 bytes): cdecl argument plus 0x1D
-char *Rva0084DC10( char *record )
-{
-	return record + 0x1D;
-}
-
-// 0x0084DC20 (8 bytes): cdecl byte at +0xA of its argument
-char Rva0084DC20( const char *record )
-{
-	return record[ 0xA ];
-}
-
-// 0x0084DC30 (8 bytes): cdecl byte at +0xE of its argument
-char Rva0084DC30( const char *record )
-{
-	return record[ 0xE ];
-}
-
-// 0x0084DC60 (8 bytes): cdecl argument plus 0x28
-char *Rva0084DC60( char *record )
-{
-	return record + 0x28;
-}
-
-// 0x0084DC70 (8 bytes): cdecl argument plus 0x23
-char *Rva0084DC70( char *record )
-{
-	return record + 0x23;
-}
-
-// 0x0084DC80 (8 bytes): cdecl byte at +0x34 of its argument
-char Rva0084DC80( const char *record )
-{
-	return record[ 0x34 ];
-}
-
-// 0x0084DC90 (8 bytes): cdecl byte at +0x30 of its argument
-char Rva0084DC90( const char *record )
-{
-	return record[ 0x30 ];
-}
-
 // 0x00858140 (11 bytes): cdecl dword at +0x18D4 of its argument
 struct Rva00858140Record
 {

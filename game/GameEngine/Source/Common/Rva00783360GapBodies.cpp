@@ -28,19 +28,12 @@ void Rva00C70A60() {}
 void Rva00C70A70() {}
 
 struct Rva0084A550 { char offset00[0x24]; int offset24; int body(); };
-int Rva0084A550::body() { return offset24; }
 struct Rva0084A560 { char offset00[8]; char offset08; void *body(); };
-void *Rva0084A560::body() { return &offset08; }
 struct Rva0084A570 { char offset00[0x38]; bool offset38; int body(); };
-int Rva0084A570::body() { return offset38 != 0; }
 struct Rva0084A580 { char offset00[4]; char offset04; void *body(); };
-void *Rva0084A580::body() { return &offset04; }
 struct Rva0084A590 { char offset00[0x34]; bool offset34; int body(); };
-int Rva0084A590::body() { return offset34 != 0; }
 struct Rva0084A5A0 { char offset00[0xC]; char offset0C; void *body(); };
-void *Rva0084A5A0::body() { return &offset0C; }
 struct Rva0084A5B0 { char offset00[0x3C]; bool offset3C; int body(); };
-int Rva0084A5B0::body() { return offset3C != 0; }
 
 struct Rva008C4530 { char offset00[12]; unsigned char bit0:1; int body(); };
 int Rva008C4530::body() { return bit0; }

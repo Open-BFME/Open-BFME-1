@@ -121,8 +121,3 @@ struct T2TableOwner
 	char m_head[0x88];
 	void *m_slots[1];
 };
-
-void *t2_table_slot(T2TableOwner *owner, int index)
-{
-	return owner->m_slots[index];
-}

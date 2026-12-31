@@ -112,12 +112,3 @@ public:
 	int m_srcB;
 	int m_srcC;
 };
-
-// @?adopt@Rva00842650@@QAEXXZ 0x00842650
-void Rva00842650::adopt()
-{
-	m_a = m_srcA;
-	m_b = m_srcB;
-	m_c = m_srcC;
-	m_flag = false;
-}

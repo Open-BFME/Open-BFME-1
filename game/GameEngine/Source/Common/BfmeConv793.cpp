@@ -67,8 +67,3 @@ bool BfmeThingDXD::bfmeGoDXD()
 }
 
 extern "C" __declspec(dllimport) DWORD WINAPI GetFileType(HANDLE a);
-
-bool bfmeGoDXF(void *a)
-{
-	return (GetFileType(a) & 0xffff7fff) == 1;
-}

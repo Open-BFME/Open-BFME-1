@@ -35,17 +35,6 @@ struct BfmeThingJB
 	void *m_bfmeBuf;			// 0x14
 };
 
-void bfmeDropJB(BfmeThingJB *what)
-{
-	if (what != 0)
-	{
-		if (what->m_bfmeBuf != 0)
-			free(what->m_bfmeBuf);
-
-		free(what);
-	}
-}
-
 struct BfmeThingJE
 {
 	void bfmeClearJE(void);
@@ -75,14 +64,3 @@ struct BfmeThingJF
 	unsigned char m_bfmeHead[0x14];		// 0x00
 	void *m_bfmeBuf;			// 0x14
 };
-
-void bfmeDropJF(BfmeThingJF *what)
-{
-	if (what != 0)
-	{
-		if (what->m_bfmeBuf != 0)
-			free(what->m_bfmeBuf);
-
-		free(what);
-	}
-}

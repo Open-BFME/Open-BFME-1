@@ -27,12 +27,6 @@ struct Rva00831F50Object
 	virtual void release();
 };
 
-Rva00831F50Object *Rva00831F50Release(Rva00831F50Object *p)
-{
-	p->release();
-	return p;
-}
-
 // The two refresh calls reach the matched wide iterator helper at
 // 0x00833D90. Its private const member must remain an out-of-line call.
 struct Rva00845250Node;
@@ -54,15 +48,6 @@ struct Rva00845250Node
 	char m_kind;
 
 };
-
-int Rva00845250Equal(Rva00845250Node *a, Rva00845250Node *b)
-{
-	if (a->m_source != 0)
-		reinterpret_cast<const _STL::istreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > *>(a)->_M_getc();
-	if (b->m_source != 0)
-		reinterpret_cast<const _STL::istreambuf_iterator<unsigned short, _STL::char_traits<unsigned short> > *>(b)->_M_getc();
-	return a->m_kind == b->m_kind;
-}
 
 // 0x008442E0 used to sit here. It is slot 1 of the collate<char> vtable at VA
 // 0x0112EAD4, so it is do_compare, and the callee it forwards to is the narrow

@@ -16,16 +16,6 @@ public:
 	char m_bfmeDone;
 };
 
-void BfmeThingSG::bfmeGoSG()
-{
-	if (m_bfmeDone)
-		return;
-	int r = m_bfmeSrc->bfmeQuerySG();
-	m_bfmeA = (char)r;
-	m_bfmeB = (r == -1);
-	m_bfmeDone = 1;
-}
-
 class Gen_00832090
 {
 public:

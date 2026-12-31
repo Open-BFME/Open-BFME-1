@@ -19,19 +19,9 @@ void BfmeThingSUA::bfmeOneSUA(char a)
 	bfmeFwdOneSUA(a, 0);
 }
 
-void BfmeThingSUA::bfmeTwoSUA(char a)
-{
-	bfmeFwdTwoSUA(1, a);
-}
-
 void BfmeThingSUA::bfmeThreeSUA(char a, int b)
 {
 	bfmeFwdThreeSUA(a, b);
-}
-
-void BfmeThingSUA::bfmeFourSUA(int a, int b)
-{
-	bfmeFwdFourSUA(a, b);
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.

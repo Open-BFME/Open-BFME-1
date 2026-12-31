@@ -22,24 +22,11 @@ private:
 	unsigned int m_bfmeCount;		// 0x2c
 };
 
-void BfmeThingIO::bfmeTellIO(void *what)
-{
-	unsigned int at = m_bfmeCount;
-
-	while (at > 0)
-	{
-		m_bfmeSlots[at - 1].m_bfmeTell(what, this, m_bfmeSlots[at - 1].m_bfmeNote);
-
-		--at;
-	}
-}
-
 struct BfmePairIP
 {
 	unsigned char m_bfmeFirst;		// 0x0
 	unsigned char m_bfmeSecond;		// 0x1
 };
-
 
 class BfmeItemIP
 {

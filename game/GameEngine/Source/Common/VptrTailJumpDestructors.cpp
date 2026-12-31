@@ -143,8 +143,6 @@ public:
 };
 }
 
-__declspec(noinline) _STL::locale::facet::~facet() {}
-
 class Rva008B2DF0TailBase
 {
 public:

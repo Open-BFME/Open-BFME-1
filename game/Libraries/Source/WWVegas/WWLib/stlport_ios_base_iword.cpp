@@ -25,40 +25,6 @@ GrowPair<T> *grow_array(GrowPair<T> *, T *, unsigned int, unsigned int);
 long g_0130BD24 = 0;
 void *g_0130BD28 = 0;
 
-long &ios_base::iword(int index)
-{
-	GrowPair<long> grown;
-	grow_array(&grown, _M_iwords, _M_num_iwords, index);
-	if (grown.first)
-	{
-		_M_iwords = grown.first;
-		_M_num_iwords = grown.second;
-		return _M_iwords[index];
-	}
-
-	_M_iostate |= 1;
-	if (_M_iostate & _M_exception_mask)
-		::fputs("ios failure", stderr);
-	return g_0130BD24;
-}
-
-void *&ios_base::pword(int index)
-{
-	GrowPair<void *> grown;
-	grow_array(&grown, _M_pwords, _M_num_pwords, index);
-	if (grown.first)
-	{
-		_M_pwords = grown.first;
-		_M_num_pwords = grown.second;
-		return _M_pwords[index];
-	}
-
-	_M_iostate |= 1;
-	if (_M_iostate & _M_exception_mask)
-		::fputs("ios failure", stderr);
-	return g_0130BD28;
-}
-
 // The helper's original spelling is unproven. Return the actual non-POD
 // STLport pair so MSVC supplies the retail hidden result argument.
 template <class T>
@@ -96,26 +62,6 @@ __declspec(noinline) pair<T *, unsigned> rva0083EF20(T *old_ptr, unsigned old_co
 		return pair<T *, unsigned>(0, 0);
 	}
 	return pair<T *, unsigned>(old_ptr, old_count);
-}
-
-void ios_base::register_callback(event_callback fn, int index)
-{
-	typedef pair<event_callback, int> Callback;
-	pair<Callback *, unsigned> grown = rva0083EF20(_M_callbacks, _M_num_callbacks, _M_callback_index);
-	if (grown.first)
-	{
-		pair<Callback *, unsigned> tmp = grown;
-		_M_num_callbacks = tmp.second;
-		_M_callbacks = tmp.first;
-		Callback cb;
-		cb.first = fn;
-		cb.second = index;
-		_M_callbacks[_M_callback_index++] = cb;
-		return;
-	}
-	_M_iostate |= 1;
-	if (_M_iostate & _M_exception_mask)
-		::fputs("ios failure", stderr);
 }
 
 }

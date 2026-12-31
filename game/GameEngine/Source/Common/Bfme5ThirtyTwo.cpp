@@ -135,19 +135,6 @@ private:
 	BfmeTableCZ *m_bfmeTable;				// +0x00
 };
 
-// ?bfmeLookup@Gen_008321B0@@QBEPAHPBI@Z
-int *Gen_008321B0::bfmeLookup(const unsigned int *key) const
-{
-	BfmeTableCZ *table = m_bfmeTable;
-
-	unsigned int index = *key;
-
-	if (index < table->m_bfmeCount)
-		return table->m_bfmeEntries[index];
-
-	return 0;
-}
-
 // retail 0x0112D210, read from the retail image.
 extern "C" void __identifier("?bfmeDelVIH@BfmeThingVIH@@QAEPAXI@Z")();
 extern "C" void __identifier("?get@Rva0081E4D0DwordField@@QBEHXZ")();

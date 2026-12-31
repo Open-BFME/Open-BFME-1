@@ -68,12 +68,6 @@ Gen_00654F20::Gen_00654F20(void *first, void *second, void *third)
 	bfmeStart(first, second, &second);
 }
 
-// ??0Gen_00844340@@QAE@PAX00@Z
-Gen_00844340::Gen_00844340(void *first, void *second, void *third)
-{
-	bfmeStart(first, second, &second);
-}
-
 // ??0Gen_008443A0@@QAE@PAX00@Z
 Gen_008443A0::Gen_008443A0(void *first, void *second, void *third)
 {

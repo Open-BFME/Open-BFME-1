@@ -64,7 +64,6 @@ using _STLP_VENDOR_CSTD::_streams;
 //  (3) Create streambufs for the global stream objects, and initialize
 //      the stream objects by calling the init() member function.
 
-
 #if defined (_STLP_MSVC) || defined(__MWERKS__) || defined (__ICL) || defined (__ISCPP__)
 
 // Definitions of the eight global I/O objects that are declared in 
@@ -102,7 +101,6 @@ _STLP_DECLSPEC wostream wclog(0);
 #endif
 
 #else
-
 
 // Definitions of the eight global I/O objects that are declared in 
 // <iostream>.  Disgusting hack: we deliberately define them with the
@@ -149,7 +147,6 @@ ios_base::Init::~Init() {
       ios_base::_S_uninitialize();
 }
 
-
 // ?_Stl_create_filebuf@_STL@@YAPAV?$basic_filebuf@DV?$char_traits@D@_STL@@@1@PAU_iobuf@@H@Z:
 // retail body 0x00842AC0 lives in CreateFilebuf.cpp; the body here was a second strong definition.
 filebuf* _Stl_create_filebuf(FILE* f, ios_base::openmode mode);
@@ -169,62 +166,6 @@ void forceFilebufMembers(void* p, ios_base::openmode mode)
 }
 
 # endif
-
-void  _STLP_CALL ios_base::_S_initialize()
-{
-# if !defined(_STLP_HAS_NO_NAMESPACES) && !defined(_STLP_WINCE)
-  using _SgI::stdio_istreambuf;
-  using _SgI::stdio_ostreambuf;
-# endif
-  if (Init::_S_count > 0)
-    return;
-
-  // Run constructors for the four narrow stream objects.
-  // check with locale system
-  if (_Loc_init::_S_count == 0) {
-    locale::_S_initialize();
-  }
-  istream* ptr_cin  = new((void*)&cin)  istream(0);
-  ostream* ptr_cout = new((void*)&cout) ostream(0);
-  ostream* ptr_cerr = new((void*)&cerr) ostream(0);
-  ostream* ptr_clog = new((void*)&clog) ostream(0);
-
-  // Initialize the four narrow stream objects.
-  if (_S_was_synced) {
-    ptr_cin->init(new stdio_istreambuf(stdin));
-    ptr_cout->init(new stdio_ostreambuf(stdout));
-    ptr_cerr->init(new stdio_ostreambuf(stderr));
-    ptr_clog->init(new stdio_ostreambuf(stderr));
-  } else {
-    ptr_cin->init(_Stl_create_filebuf(stdin, ios_base::in));
-    ptr_cin->init(_Stl_create_filebuf(stdout, ios_base::out));
-    ptr_cin->init(_Stl_create_filebuf(stderr, ios_base::out));
-    ptr_cin->init(_Stl_create_filebuf(stderr, ios_base::out));
-  }
-  ptr_cin->tie(ptr_cout);
-  ptr_cerr->setf(ios_base::unitbuf);
-
-  // Run constructors for the four wide stream objects.
-  wistream* ptr_wcin  = new(&wcin)  wistream(0);
-  wostream* ptr_wcout = new(&wcout) wostream(0);
-  wostream* ptr_wcerr = new(&wcerr) wostream(0);
-  wostream* ptr_wclog = new(&wclog) wostream(0);
-
-  wfilebuf* win  = _Stl_create_wfilebuf(stdin, ios_base::in);
-  wfilebuf* wout = _Stl_create_wfilebuf(stdout, ios_base::out);
-  wfilebuf* werr = _Stl_create_wfilebuf(stderr, ios_base::out);
-  wfilebuf* wlog = _Stl_create_wfilebuf(stderr, ios_base::out);
-
-  ptr_wcin->init(win);
-  ptr_wcout->init(wout);
-  ptr_wcerr->init(werr);
-  ptr_wclog->init(wlog);
-
-  ptr_wcin->tie(ptr_wcout);
-  ptr_wcerr->setf(ios_base::unitbuf);
-
-  --Init::_S_count;
-}
 
 void _STLP_CALL ios_base::_S_uninitialize()
 {
@@ -282,88 +223,6 @@ void _STLP_CALL ios_base::_S_uninitialize()
     if (_Loc_init::_S_count > 0)
       rva00832100Release();
     --Init::_S_count;
-}
-
-
-// ?sync_with_stdio@ios_base@_STL@@SA_N_N@Z (RVA 0x00842F80, 742 B)
-// Retail compiled this body with STLport's no-exception expansions of
-// _STLP_TRY / _STLP_CATCH_ALL (stl/_config.h): no try region, an FPO SEH
-// frame, and EH states only for the four new-expressions. With try/catch
-// MSVC 7.1 builds an ebp frame (the 0.46 banked attempts). It is the last
-// function in the TU, so the redefinition reaches nothing else.
-#undef _STLP_TRY
-#define _STLP_TRY
-#undef _STLP_CATCH_ALL
-#define _STLP_CATCH_ALL if (false)
-bool _STLP_CALL ios_base::sync_with_stdio(bool sync) {
-#if !defined(STLP_WINCE)
-# ifndef _STLP_HAS_NO_NAMESPACES
-  using _SgI::stdio_istreambuf;
-  using _SgI::stdio_ostreambuf;
-# endif
-  
-  bool was_synced =  _S_was_synced;
-
-  // if by any chance we got there before std streams initialization,
-  // just set the sync flag and exit
-  if (Init::_S_count == 0) {
-    _S_was_synced = sync;
-    return was_synced;
-  }
-
-  istream* ptr_cin  = __REINTERPRET_CAST(istream*,&cin);
-  ostream* ptr_cout = __REINTERPRET_CAST(ostream*,&cout);
-  ostream* ptr_cerr = __REINTERPRET_CAST(ostream*,&cerr);
-  ostream* ptr_clog = __REINTERPRET_CAST(ostream*,&clog);
-
-  streambuf* old_cin  = ptr_cin->rdbuf();
-  streambuf* old_cout = ptr_cout->rdbuf();
-  streambuf* old_cerr = ptr_cerr->rdbuf();
-  streambuf* old_clog = ptr_clog->rdbuf();
-
-  streambuf* new_cin  = 0;
-  streambuf* new_cout = 0;
-  streambuf* new_cerr = 0;
-  streambuf* new_clog = 0;
-
-  _STLP_TRY {
-    if (sync && !was_synced) {
-      new_cin  = new stdio_istreambuf(stdin);
-      new_cout = new stdio_ostreambuf(stdout);
-      new_cerr = new stdio_ostreambuf(stderr);
-      new_clog = new stdio_ostreambuf(stderr);
-    }
-    else if (!sync && was_synced) {
-      new_cin  = _Stl_create_filebuf(stdin, ios_base::in);
-      new_cout = _Stl_create_filebuf(stdout, ios_base::out);
-      new_cerr = _Stl_create_filebuf(stderr, ios_base::out);
-      new_clog = _Stl_create_filebuf(stderr, ios_base::out);
-    }
-  }
-  _STLP_CATCH_ALL {}
-
-  if (new_cin && new_cout && new_cerr && new_clog) {
-    ptr_cin->rdbuf(new_cin);
-    ptr_cout->rdbuf(new_cout);
-    ptr_cerr->rdbuf(new_cerr);
-    ptr_clog->rdbuf(new_clog);
-
-    delete old_cin;
-    delete old_cout;
-    delete old_cerr;
-    delete old_clog;
-  }
-  else {
-    delete new_cin;
-    delete new_cout;
-    delete new_cerr;
-    delete new_clog;
-  }
-
-  return was_synced;
-#else
-  return false;
-#endif /* _STLP_WINCE */
 }
 
 _STLP_END_NAMESPACE

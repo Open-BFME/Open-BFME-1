@@ -53,9 +53,3 @@ public:
 private:
 	int m_value;
 };
-
-Rva0082BD80Slot *Rva0082BD80Slot::assignFrom(const int *src)
-{
-	m_value = *src;
-	return this;
-}

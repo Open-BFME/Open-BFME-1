@@ -23,13 +23,6 @@ public:
 		int a5, int a6, int a7, int a8);
 };
 
-void *Rva008447E0VirtualForwarder::forward_008447E0(
-	void *result, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
-{
-	forwardSlot(result, a2, a3, a4, a5, a6, a7, a8);
-	return result;
-}
-
 // These independent, otherwise-identical eight-argument forwarding bodies
 // differ only in the virtual slot selected. Keep each owner's address in its
 // type and symbol rather than assuming a shared retail class identity.

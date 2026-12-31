@@ -52,24 +52,3 @@ struct BfmeSystemInfo
 };
 
 extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(BfmeSystemInfo *info);
-
-// ??0_Filebuf_base@_STL@@QAE@XZ
-_STL::_Filebuf_base::_Filebuf_base(void)
-{
-	_M_file_id = (void *)-1;
-	_M_openmode = 0;
-	_M_is_open = false;
-	_M_should_close = false;
-
-	if (_M_page_size == 0)
-	{
-		BfmeSystemInfo info;
-		GetSystemInfo(&info);
-		_M_page_size = info.dwPageSize;
-	}
-
-	_M_view_id = 0;
-
-	if (_M_page_size <= 0)
-		_M_page_size = 0x1000;
-}
