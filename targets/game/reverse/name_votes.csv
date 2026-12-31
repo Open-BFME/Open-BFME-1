@@ -8113,3 +8113,15 @@ game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Rva009CC290Swap|a,37e004
 game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Win32BIGFileSystem::openArchiveFile|p,42b3bbb1f5614568a1122afa,gpt-6,20261231133311-40bd89,2026-12-31
 game/Libraries/Source/file/FileSystem.cpp|function||Rva009C8660Body,aeee8eee6a5ebf32eec9a6c8,gpt-6,20261231133430-84e496,2026-12-31
 game/Libraries/Source/file/FileSystem.cpp|local|setPathWithSlash|n,a943b14e8cbe969aef3021fb,gpt-6,20261231133430-84e496,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendString|s,7dae73c56bb7f67c6e0cf823,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendString|v,c1fb232cd970e14dd8332dff,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendChar|s,7e96af1844a0060f6cae810f,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|endsWith|s,969d09d99805b21e4a74f4cf,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|findChar|s,d0f5bd9bacbb0bac74f89c22,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|findChar|p,5d480246895e693df047637f,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|SearchStringMatches|c1,5f3e5731b2364a83f1111187,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|SearchStringMatches|c2,d4102da73eb13f591f24e9bd,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::addFile|temp,bc6769fbe753ab2feed16582,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempDirInfo,b31add7df06bbfb2bd8e5c1d,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempdirname,3d1d27b7a1e0913269c63fe8,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempfilename,857ef92b4e20ef4ec8abf8e9,gpt-6,20261231133525-e971f0,2026-12-31
