@@ -1,5 +1,3 @@
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ?findSkirmishSide@Player@@QAE_NPAH@Z
 
 #include <string.h>
@@ -8,50 +6,11 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-class BFMERetailAsciiString
-{
-private:
-	struct Header
-	{
-		int references;
-		unsigned short length;
-		unsigned short capacity;
-		char data[1];
-	};
-
-	Header *m_data;
-
-	public:
-	void releaseBuffer(void);
-
-	int compare(const BFMERetailAsciiString &other) const
-	{
-		int otherLength = other.m_data ? other.m_data->length : 0;
-		const char *otherData = other.m_data ? other.m_data->data : "";
-		int thisLength = m_data ? m_data->length : 0;
-		const char *thisData = m_data ? m_data->data : "";
-		int count = thisLength < otherLength ? thisLength : otherLength;
-		int result = memcmp(thisData, otherData, count);
-		if (result != 0)
-			return result;
-		return thisLength - otherLength;
-	}
-
-	bool operator==(const BFMERetailAsciiString &other) const
-	{
-		return compare(other) == 0;
-	}
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // Retail calls StringBase<char>::releaseBuffer 0x00887940 for this destructor.
 #pragma comment(linker, "/alternatename:??1BfmeStringPresenceValue@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ILT 0x0002FF6D leads to Dict::getAsciiString at 0x00068580.
-#pragma comment(linker, "/alternatename:?getAsciiString@BfmeStringPresenceDict@@QBE?AVBfmeStringPresenceValue@@HPA_N@Z=?getAsciiString@Dict@@QBE?AVAsciiString@@W4NameKeyType@@PA_N@Z")
-class BfmeStringPresenceValue : public BFMERetailAsciiString
-{
-public:
-	~BfmeStringPresenceValue(void);
-};
 
 #include "../../../Include/Common/NameKeyType.h"
 
@@ -61,13 +20,13 @@ public:
 	NameKeyType key() const;
 };
 
-class BfmeStringPresenceDict
+class Dict
 {
 private:
 	char m_data[0x14];
 
 public:
-	BfmeStringPresenceValue getAsciiString(int key, bool *exists) const;
+	AsciiString getAsciiString(NameKeyType key, bool *exists) const;
 };
 
 extern const StaticNameKey TheKey_playerName;
@@ -75,7 +34,7 @@ extern const StaticNameKey TheKey_playerName;
 struct BfmeSkirmishSide
 {
 	char m_prefix[4];
-	BfmeStringPresenceDict m_dict;
+	Dict m_dict;
 };
 
 class BfmeSidesList
@@ -103,7 +62,7 @@ public:
 
 private:
 	char m_prefix[0x1c];
-	BFMERetailAsciiString m_playerName;
+	AsciiString m_playerName;
 };
 
 // ?findSkirmishSide@Player@@QAE_NPAH@Z
@@ -113,10 +72,10 @@ Bool Player::findSkirmishSide(int *index)
 	*index = 0;
 	for (int i = 0; i < count; ++i)
 	{
-		BfmeStringPresenceValue playerName =
+		AsciiString playerName =
 			((BfmeSidesList *)TheSidesList)->getSkirmishSideInfo(i)->m_dict.getAsciiString(
 				TheKey_playerName.key(), 0);
-		if (playerName == m_playerName)
+		if (playerName.compare(m_playerName) == 0)
 		{
 			*index = i;
 			return true;

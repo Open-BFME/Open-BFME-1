@@ -28,45 +28,11 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
-
 class ScriptAction;
 
 class Team;
 
-
-// The local output object is the BFME AsciiString ABI whose release body is
-// already landed at 0x00887940.  The private base and inline forwarding
-// destructor preserve the retail by-value string construction shape.
-template <typename T> class StringBase
-{
-	friend class BFMERetailAsciiString;
-	friend class BFMERetailUnicodeString;
-
-private:
-	StringBase() : m_data(0) {}
-	StringBase(const StringBase<T> &other);
-	~StringBase() { releaseBuffer(); }
-	void releaseBuffer();
-
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString() : StringBase<char>() {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: StringBase<char>(other) {}
-	~BFMERetailAsciiString() {}
-};
-
-class BFMERetailUnicodeString : private StringBase<char>
-{
-public:
-	BFMERetailUnicodeString() : StringBase<char>() {}
-	~BFMERetailUnicodeString() {}
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Script
 {
@@ -87,7 +53,7 @@ public:
 	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
 	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
 	virtual void v24();
-	virtual void friend_executeAction(BFMERetailUnicodeString *outName,
+	virtual void friend_executeAction(AsciiString *outName,
 		ScriptAction *action, Team *team);
 	virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
 	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
@@ -96,8 +62,8 @@ public:
 	virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
 	virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
 	virtual void v50(); virtual void v51(); virtual void v52();
-virtual Script *findScriptByName(BFMERetailAsciiString *teamName,
-        BFMERetailAsciiString *scriptName, BFMERetailUnicodeString *outName);
+virtual Script *findScriptByName(AsciiString *teamName,
+        AsciiString *scriptName, AsciiString *outName);
 
 	void clearTeamFlags();
 };
@@ -122,7 +88,7 @@ public:
 	unsigned char m_pad[0x13c];
 	Int m_initialIdleFrames;
 	unsigned char m_pad140[0x180 - 0x140];
-	BFMERetailAsciiString m_productionCondition;
+	AsciiString m_productionCondition;
 	Bool m_executeActions;
 };
 
@@ -130,7 +96,7 @@ class TeamPrototypeProductionView
 {
 public:
 	unsigned char m_pad[0x1e8];
-	BFMERetailAsciiString m_productionCondition;
+	AsciiString m_productionCondition;
 	Bool m_executeActions;
 };
 
@@ -141,11 +107,11 @@ public:
 	void *m_factory;
 	void *m_owningPlayer;
 	Int m_id;
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	unsigned char m_pad14[0x1a4 - 0x14];
 	Int m_initialIdleFrames;
 	unsigned char m_pad1a8[0x1e8 - 0x1a8];
-	BFMERetailAsciiString m_productionCondition;
+	AsciiString m_productionCondition;
 	Bool m_executeActions;
 
 	TeamTemplateInfo *getTemplateInfo()
@@ -183,10 +149,7 @@ private:
 };
 
 class AsciiString;
-extern "C" const AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
-#define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
 // 0x01336E50 is the object Rva00C6DC10StaticInit.cpp defines without const.
-#pragma comment(linker, "/alternatename:?Rva01336E50EmptyString@@3VAsciiString@@B=?Rva01336E50EmptyString@@3VAsciiString@@A")
 
 class Team
 {
@@ -197,10 +160,10 @@ public:
 	Object *m_head;
 
 	TeamPrototype *getPrototype() const { return m_proto; }
-	const BFMERetailAsciiString *getName() const
+	const AsciiString *getName() const
 	{
 		if (!m_proto)
-			return (const BFMERetailAsciiString *)&Rva01336E50EmptyString;
+			return &AsciiString::TheEmptyString;
 		return &m_proto->m_name;
 	}
 
@@ -503,9 +466,9 @@ void AIPlayer::checkQueuedTeams()
 			{
 				if (team->m_team->getPrototype()->m_executeActions)
 				{
-					BFMERetailUnicodeString outName;
+					AsciiString outName;
 				Script *script = TheScriptEngine->findScriptByName(
-					(BFMERetailAsciiString *)team->m_team->getName(),
+					(AsciiString *)team->m_team->getName(),
 					&team->m_team->getPrototype()->m_productionCondition, &outName);
 				if (script)
 					TheScriptEngine->friend_executeAction(

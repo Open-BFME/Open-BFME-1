@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 //
 // Retail 0x0033E9A0, 360 bytes: BFME's copy of the ScriptEngine.cpp file-scope
@@ -45,10 +43,12 @@ extern "C" __declspec(dllimport) FARPROC __stdcall GetProcAddress(
 
 // The shared empty string retail substitutes for a null buffer.
 
+template <class T> class BFMERetailStringBase;
+
 template <class T> class StringBase
 {
-	friend class BFMERetailAsciiString;
 	friend class AsciiString;
+	friend class BFMERetailStringBase<char>;
 
 protected:
 	struct Data
@@ -72,20 +72,6 @@ public:
 	Bool startsWith(const T *text, Int length) const;	// 0x008875A0
 
 	Data *m_data;
-};
-
-template <class T> class BFMERetailStringBase;
-
-class BFMERetailAsciiString : public StringBase<char>
-{
-	friend class AsciiString;
-	friend class BFMERetailStringBase<char>;
-
-public:
-	BFMERetailAsciiString(const char *text) : StringBase<char>(text) {}
-
-private:
-	void releaseBuffer();					// 0x00887940
 };
 
 extern "C" void __identifier("?concat@?$StringBase@D@@QAEXPBDH@Z")() throw(...);
@@ -181,11 +167,6 @@ class Player;
 
 #include "../../../Include/Common/Enums/GameDifficulty.h"
 
-
-
-
-
-
 enum NameKeyType;
 
 class Player
@@ -259,7 +240,7 @@ template <class T> class BFMERetailStringBase
 public:
 	~BFMERetailStringBase()
 	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
+		((StringBase<char> *)this)->releaseBuffer();
 	}
 
 	Bool isEmpty() const { return !m_data || m_data->m_length == 0; }
@@ -272,7 +253,6 @@ class Rva00338EF0Host
 public:
 	BFMERetailStringBase<char> copyStringAt30();		// ILT 0x00012378
 };
-
 
 // Types used by ScriptEngine::update (0x0034B9A0).
 extern AsciiString KEYNAME(NameKeyType);

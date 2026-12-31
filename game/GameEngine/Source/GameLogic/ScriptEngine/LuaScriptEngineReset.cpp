@@ -2,6 +2,7 @@
 // stlport
 
 #include <vector>
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct lua_State;
 extern "C" void lua_close(lua_State *state);
@@ -23,11 +24,6 @@ private:
 class Open2Elem2EB190
 {
 	public:
-	struct BFMERetailAsciiString
-	{
-		void *m_data;
-		~BFMERetailAsciiString();
-	};
 
 	struct Mem00887940
 	{
@@ -41,7 +37,7 @@ class Open2Elem2EB190
 		char m_trail[7];
 	};
 
-	BFMERetailAsciiString m_string;
+	AsciiString m_string;
 	char m_padding[4];
 	_STL::vector<Gen002E1260> m_vector;
 

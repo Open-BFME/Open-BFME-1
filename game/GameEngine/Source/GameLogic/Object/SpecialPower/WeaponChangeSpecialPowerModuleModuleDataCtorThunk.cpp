@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // The base is retail's SpecialPowerModuleData. Its constructor is called through
 // ILT 0x00015C44 (body 0x00268120), and the unwind funclet of this constructor
@@ -11,30 +9,7 @@
 #pragma comment(linker, "/alternatename:??0ElvenWoodSpecialPowerModuleDataBase@@QAE@XZ=?j_00015c44@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1ElvenWoodSpecialPowerModuleDataBase@@UAE@XZ=??1SpecialPowerModuleData@@UAE@XZ")
 
-class BFMERetailAsciiString
-{
-public:
-	void clear(void)
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer(void);
-
-protected:
-	char *m_data;
-};
-
-// Holds the inline constructor and destructor, so this unit emits no second
-// ??1BFMERetailAsciiString@@QAE@XZ beside the one that owns the name (same
-// device as WeaponChangeSpecialPowerModuleModuleDataDestructorThunk.cpp).
-class WeaponChangeModifierName : public BFMERetailAsciiString
-{
-public:
-	WeaponChangeModifierName() { m_data = 0; }
-	~WeaponChangeModifierName() { clear(); }
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class ZeroWord
 {
@@ -83,8 +58,8 @@ private:
 	ZeroWord m_flagsUsedForToggle;
 	unsigned int m_toggleOnSleepFrames;
 	unsigned int m_toggleOffSleepFrames;
-	WeaponChangeModifierName m_toggleOnAttributeModifier;
-	WeaponChangeModifierName m_toggleOffAttributeModifier;
+	AsciiString m_toggleOnAttributeModifier;
+	AsciiString m_toggleOffAttributeModifier;
 };
 
 // ??0WeaponChangeSpecialPowerModuleModuleData@@QAE@XZ

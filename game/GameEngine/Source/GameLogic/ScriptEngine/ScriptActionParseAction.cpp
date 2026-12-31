@@ -5,7 +5,6 @@ BFME_DELETING_BODY( Rva00351010Deleting, "?invoke@Rva0034FA40@@QAEXXZ" )
 extern "C" void __identifier("?destroy@?$Rva00351010Deleting@$0A@@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?parse@Rva0035DF10ScriptParser@@QAE_NAAVDataChunkInput@@PAUDataChunkInfo@@@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ?ParseAction@ScriptAction@@KAPAV1@AAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z
 // readable ZH body: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp
 //
@@ -36,38 +35,10 @@ extern "C" void _ReadWriteBarrier(void);
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-template <class T> class StringBase
-{
-public:
-	int compare(const T *str) const throw();
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-
-private:
-	friend class AsciiString;
-	friend class Parameter;
-	void releaseBuffer();
-	char *m_data;
-};
-
-class AsciiString
-{
-public:
-	AsciiString() : m_data(0) {}
-	AsciiString(const char *text)
-	{
-		((BFMERetailAsciiString *)this)->BFMERetailAsciiString::BFMERetailAsciiString(text);
-	}
-	~AsciiString() { ((BFMERetailAsciiString *)this)->releaseBuffer(); }
-	int compare(const char *text) const { return ((const StringBase<char> *)this)->compare(text); }
-
-private:
-	char *m_data;
-};
+// Retail keeps no unwind state across this call.
+template <> int StringBase<char>::compare(const char *str) const throw();
 
 AsciiString KEYNAME(NameKeyType key);
 

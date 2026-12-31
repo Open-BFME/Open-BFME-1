@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME: AI::parseSideInfo at retail 0x0014BF10, 299 bytes.
 // The SideInfo field table identifies this callback. The allocation size and
 // member offsets match AISideInfo, whose existing constructor body is named
@@ -11,93 +9,7 @@
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)
 
-class BFMERetailAsciiString;
-
-template <typename T>
-class StringBase
-{
-public:
-	struct Header
-	{
-		int m_refCount;
-		unsigned short m_length;
-		unsigned short m_capacity;
-		T m_data[1];
-	};
-
-	void set(const StringBase<T> &other);
-	Header *m_data;
-
-private:
-	friend class BFMERetailAsciiString;
-	friend class BfmeRetStringAIparseSideInfo;
-	StringBase(const T *text);
-	~StringBase();
-};
-
-
-class BFMERetailAsciiString
-{
-protected:
-	// Not emitted with the inline base ctor's name: the helper subobject needs a
-	// base constructor, and odr-using the public one left an
-	// ??0BFMERetailAsciiString@@QAE@PBD@Z COMDAT here that differs from the copy
-	// link order keeps (census "comdat ... differs from the kept copy").
-	BFMERetailAsciiString() { }
-
-public:
-	BFMERetailAsciiString(const char *text)
-	{
-		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
-	}
-
-
-
-	BFMERetailAsciiString &operator=(const BFMERetailAsciiString &other)
-	{
-		((StringBase<char> *)this)->set(*(const StringBase<char> *)&other);
-		return *this;
-	}
-
-	int compare(const BFMERetailAsciiString &other) const
-	{
-		int rightLength = other.m_data ? *(const unsigned short *)(other.m_data + 4) : 0;
-		const char *right = other.m_data ? other.m_data + 8 : "";
-		int leftLength = m_data ? *(const unsigned short *)(m_data + 4) : 0;
-		const char *left = m_data ? m_data + 8 : "";
-		int length = leftLength < rightLength ? leftLength : rightLength;
-		int result = memcmp(left, right, length);
-		if (result != 0)
-			return result;
-		return leftLength - rightLength;
-	}
-
-	bool operator==(const BFMERetailAsciiString &other) const
-	{
-		return compare(other) == 0;
-	}
-
-public:
-	void releaseBuffer();
-	char *m_data;
-};
-
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetStringAIparseSideInfo : public BFMERetailAsciiString
-{
-public:
-	BfmeRetStringAIparseSideInfo(const char *text)
-	{
-		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
-	}
-	bool operator==(const BFMERetailAsciiString &other) const { return compare(other) == 0; }
-	bool operator!=(const BFMERetailAsciiString &other) const { return !(*this == other); }
-	~BfmeRetStringAIparseSideInfo() { releaseBuffer(); }
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct FieldParse;
 
@@ -112,20 +24,18 @@ public:
 
 #include "../../../Include/Common/FieldParse.h"
 
-
-
 class Gen_0014B790
 {
 public:
 	Gen_0014B790();
 	virtual ~Gen_0014B790();
 
-	BfmeRetStringAIparseSideInfo m_side;
+	AsciiString m_side;
 	Int m_easy;
 	Int m_normal;
 	Int m_hard;
 	char m_skillSets[5 * 0x54];
-	BfmeRetStringAIparseSideInfo m_baseDefenseStructure1;
+	AsciiString m_baseDefenseStructure1;
 	Gen_0014B790 *m_next;
 };
 
@@ -194,7 +104,7 @@ public:
 void AI::parseSideInfo(INI *ini, void *instance, void *store, const void *userData)
 {
 	const char *c = ini->getNextToken();
-	BfmeRetStringAIparseSideInfo side(c);
+	AsciiString side(c);
 
 	static const FieldParse myFieldParse[] =
 	{
@@ -213,7 +123,7 @@ void AI::parseSideInfo(INI *ini, void *instance, void *store, const void *userDa
 	AISideInfo *resourceInfo = ((TAiData *)instance)->m_sideInfo;
 	while (resourceInfo)
 	{
-		if (side == resourceInfo->m_side)
+		if (side.compare(resourceInfo->m_side) == 0)
 			break;
 		resourceInfo = resourceInfo->m_next;
 	}

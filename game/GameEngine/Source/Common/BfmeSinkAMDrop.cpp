@@ -1,6 +1,4 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
@@ -16,33 +14,11 @@ protected:
 	char *m_data;
 };
 
-class BFMERetailAsciiString : private BfmeStringBase<char>
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+__forceinline const char *bfmeNameText(const AsciiString &name)
 {
-public:
-	BFMERetailAsciiString() : BfmeStringBase<char>() {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: BfmeStringBase<char>(other) {}
-	__forceinline ~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	void releaseBuffer();
-
-	const char *str() const
-	{
-		return m_data;
-	}
-};
-
-__forceinline const char *bfmeNameText(const BFMERetailAsciiString &name)
-{
-	const char *text = name.str();
-	if (text != 0)
-		text += 8;
-	else
-		text = "";
-	return text;
+	return name.str();
 }
 
 // Retail routes these two BfmeItemAM calls through ILT thunks
@@ -82,7 +58,7 @@ void BfmeSinkAM::bfmeDrop(int handle)
 		return;
 
 	BfmeItemAM *item = found->second;
-	typedef BFMERetailAsciiString(BfmeItemAM::*GetName)();
+	typedef AsciiString(BfmeItemAM::*GetName)();
 	union
 	{
 		void (*fn)();

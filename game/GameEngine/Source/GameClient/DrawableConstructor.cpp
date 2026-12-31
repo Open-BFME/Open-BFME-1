@@ -17,8 +17,6 @@ extern "C" void __identifier("?m@Gen_00132120@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_004199f0@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -26,7 +24,7 @@ extern "C" void __identifier("?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z")() thro
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 // ModuleInfo::getNthName: retail calls ILT 0x0000EB56, whose body 0x0013B2F0 is
 // matched under another class view (Rva0013B2F0StringGetter.cpp).
-#pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z=?getField0@Rva0013B2F0StringTable@@QBE?AVAsciiString@@H@Z")
+#pragma comment(linker, "/alternatename:?getNthName@ModuleInfo@@QBE?AVAsciiString@@H@Z=?getField0@Rva0013B2F0StringTable@@QBE?AVAsciiString@@H@Z")
 // stlport
 // Drawable::Drawable(const ThingTemplate *, DrawableStatus, Int), retail
 // 0x00418DA0, 2484 bytes. Identity: the matched W3DGameClient::
@@ -49,45 +47,24 @@ extern "C" void __identifier("?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z")() thro
 
 #include "../../Include/Common/ScalarTypes.h"
 
-
-
-
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 #include <string.h>
 extern "C" void __identifier("?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVAsciiString@@PBVModuleData@@W4ModuleType@@@Z")() throw(...);
 
-// The retail ModuleInfo::getNthName return type (pinned spelling at ILT
-// 0x0000EB56) and the 0x00887940 buffer release it destroys with.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void clear() { releaseBuffer(); }
-	// Retail inlines the comparison: length first, then the data pointer,
-	// memicmp over the shorter length, then the length difference.
-	Int compareNoCase(const char *s) const
-	{
-		Int len = m_data ? m_data->length : 0;
-		const char *p = m_data ? m_data->data : "";
-		Int slen = strlen(s);
-		Int c = _memicmp(p, s, len < slen ? len : slen);
-		if (c != 0)
-			return c;
-		return len - slen;
-	}
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-private:
-	void releaseBuffer();
-	struct Header
-	{
-		Int ref_count;
-		unsigned short length;
-		unsigned short capacity;
-		char data[1];
-	};
-	Header *m_data;
-};
+// Retail inlines the comparison: length first, then the data pointer,
+// memicmp over the shorter length, then the length difference.
+template <> inline int StringBase<char>::compareNoCase(const char *s) const
+{
+	Int len = m_data ? m_data->length : 0;
+	const char *p = m_data ? m_data->data : "";
+	Int slen = strlen(s);
+	Int c = _memicmp(p, s, len < slen ? len : slen);
+	if (c != 0)
+		return c;
+	return len - slen;
+}
 
 class ThingTemplate;
 class Module;
@@ -95,9 +72,6 @@ class ModuleData;
 class Xfer;
 
 #include "../../Include/Common/Enums/DrawableStatus.h"
-
-
-
 
 enum ModuleType
 {
@@ -168,7 +142,7 @@ public:
 			return m_info[i].second;
 		return 0;
 	}
-	BFMERetailAsciiString getNthName(Int i) const;
+	AsciiString getNthName(Int i) const;
 
 private:
 	std::vector<Nugget> m_info;
@@ -195,7 +169,7 @@ inline const ThingTemplateView00418DA0 *view(const ThingTemplate *t)
 class ModuleFactory
 {
 public:
-	__forceinline Module * newModule(Thing * a0, const BFMERetailAsciiString & a1, const ModuleData * a2, ModuleType a3) { union { void (*raw)(); Module * (ModuleFactory::*call)(Thing *, const BFMERetailAsciiString &, const ModuleData *, ModuleType); } u; u.raw = __identifier("?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVAsciiString@@PBVModuleData@@W4ModuleType@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
+	__forceinline Module * newModule(Thing * a0, const AsciiString & a1, const ModuleData * a2, ModuleType a3) { union { void (*raw)(); Module * (ModuleFactory::*call)(Thing *, const AsciiString &, const ModuleData *, ModuleType); } u; u.raw = __identifier("?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVAsciiString@@PBVModuleData@@W4ModuleType@@@Z"); return (this->*u.call)(a0, a1, a2, a3); }
 };
 extern ModuleFactory *TheModuleFactory;
 
@@ -435,8 +409,8 @@ private:
 	Real m_2c8;
 	void *m_2cc;
 	void *m_captionDisplayString;
-	BFMERetailAsciiString m_2d4;
-	BFMERetailAsciiString m_2d8;
+	AsciiString m_2d4;
+	AsciiString m_2d8;
 	UnsignedInt m_2dc;
 	void *m_2e0;
 	UnsignedInt m_2e4;

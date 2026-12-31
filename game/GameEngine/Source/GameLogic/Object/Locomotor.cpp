@@ -1,6 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/iniexception /Iinputs/reference/shims/ini_noinline /Iinputs/reference/shims/asciistring_outofline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/iniexception /Iinputs/reference/shims/ini_noinline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -31,7 +29,6 @@
 // Author: Steven Johnson, Feb 2002
 // Desc:   Locomotor descriptions
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
@@ -67,7 +64,6 @@ extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
 static const Real DONUT_TIME_DELAY_SECONDS=2.5f;
 static const Real DONUT_DISTANCE=4.0*PATHFIND_CELL_SIZE_F;
-
 
 #define MAX_BRAKING_FACTOR 5.0f
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -560,35 +556,6 @@ LocomotorTemplate *LocomotorStore::newOverride( LocomotorTemplate *locoTemplate 
 // order, from the vendored bodies it would instead strlen the token inline and
 // copy the buffer itself. Declared here, never defined -- same device as
 // BfmeLocomotorTemplateStorage above.
-class BFMERetailAsciiString
-{
-public:
-	// The real AsciiString is a single pointer to the shared ref-counted data
-	// block (game/Libraries/Source/string/StringBase.cpp matches its ctor at
-	// 0x00888BC0). Declaring the member makes the view a real four-byte object,
-	// which is the size of the frame slot retail builds the temporary in.
-	char *m_text;
-
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	__forceinline void set(const BFMERetailAsciiString & a0) { union { void (*raw)(); void (BFMERetailAsciiString::*call)(const BFMERetailAsciiString &); } u; u.raw = __identifier("?set@?$StringBase@D@@QAEXABV1@@Z"); (this->*u.call)(a0); }
-	void releaseBuffer();
-
-	// MEASURED LEVER, the last four bytes of this body: with `m_name.set(name)`
-	// written directly, VC7.1 sank the receiver load BELOW the argument push
-	// (`lea edx,[esp+10]; push edx; lea ecx,[esi+0xc]`) and the body missed
-	// retail's four bytes; routing the same call through this inline assignment
-	// (the real AsciiString::operator= forwards to set) gives retail's order
-	// (`lea edx; lea ecx; push edx`). A member-subobject receiver, a hoisted
-	// receiver pointer local and an inlined friend_setName all left the sunk
-	// form, and the inlined setter also cost the 0x14 frame and the SEH
-	// prologue form. Do not respell this call.
-	BFMERetailAsciiString &operator=(const BFMERetailAsciiString &stringSrc)
-	{
-		set(stringSrc);
-		return *this;
-	}
-};
 
 //-------------------------------------------------------------------------------------------------
 // A view of the template that reaches the name member the way retail's call site
@@ -598,7 +565,7 @@ class BFMERetailLocomotorNameHolder
 {
 public:
 	char m_pad0000[ 0x0C ];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -636,7 +603,7 @@ public:
 	// the block ends -- which is retail's order. See the operator= note for why
 	// the assignment is spelled as an assignment.
 	{
-		BFMERetailAsciiString name(token);
+		AsciiString name(token);
 		((BFMERetailLocomotorNameHolder *)loco)->m_name = name;
 	}
 	ini->initFromINI(loco, loco->getFieldParse());
@@ -919,13 +886,10 @@ void Locomotor::moveTowardsPositionTreads(Object* obj, PhysicsBehavior *physics,
 	if (angleCoeff > 1.0f)
 		angleCoeff = 1.0;
 
-
 	Real dx = obj->getPosition()->x - goalPos.x;
 	Real dy = obj->getPosition()->y - goalPos.y;
-	
 
 	Real goalSpeed = (1.0f - angleCoeff) * desiredSpeed;
-
 
 //	if (speed < m_minTurnSpeed)
 //		speed = m_minTurnSpeed;
@@ -966,7 +930,6 @@ void Locomotor::moveTowardsPositionTreads(Object* obj, PhysicsBehavior *physics,
 			goalSpeed = actualSpeed;
 		}
 	}
-
 
 	//DEBUG_LOG(("Actual speed %f, Braking factor %f, slowDownDist %f, Pathdist %f, goalSpeed %f\n", 
 	//	actualSpeed, m_brakingFactor, slowDownDist, onPathDistToGoal, goalSpeed));
@@ -1033,7 +996,6 @@ void Locomotor::moveTowardsPositionWheels(Object* obj, PhysicsBehavior *physics,
 		turnSpeed = maxSpeed/4.0f;
 	}
 
-
 	Real actualSpeed = physics->getForwardSpeed2D();
 	Bool do3pointTurn = false;
 #if 1
@@ -1075,15 +1037,12 @@ void Locomotor::moveTowardsPositionWheels(Object* obj, PhysicsBehavior *physics,
 		actualSpeed = -actualSpeed;
 	}
 
-
-
 	Real slowDownTime = actualSpeed / getBraking() + 1.0f;
 	Real slowDownDist = (actualSpeed/1.5f) * slowDownTime + actualSpeed;	
 	Real effectiveSlowDownDist = slowDownDist;
 	if (effectiveSlowDownDist < 1*PATHFIND_CELL_SIZE) {
 		effectiveSlowDownDist = 1*PATHFIND_CELL_SIZE;
 	}
-
 
 	const Real FIFTEEN_DEGREES = PI / 12.0f;
 	const Real PROJECT_FRAMES = LOGICFRAMES_PER_SECOND/2; // Project out 1/2 second.
@@ -1144,7 +1103,6 @@ void Locomotor::moveTowardsPositionWheels(Object* obj, PhysicsBehavior *physics,
 		m_brakingFactor = 1.1f;
 	}
 
-
 	if (onPathDistToGoal>PATHFIND_CELL_SIZE_F && onPathDistToGoal > 2.0*slowDownDist) 
 	{
 		setFlag(IS_BRAKING, false);
@@ -1177,10 +1135,8 @@ void Locomotor::moveTowardsPositionWheels(Object* obj, PhysicsBehavior *physics,
 		}
 	}
 
-
 	//DEBUG_LOG(("Actual speed %f, Braking factor %f, slowDownDist %f, Pathdist %f, goalSpeed %f\n", 
 	//	actualSpeed, m_brakingFactor, slowDownDist, onPathDistToGoal, goalSpeed));
-
 
 	// Wheeled can only turn while moving.
 	Real turnFactor = actualSpeed/turnSpeed;
@@ -1292,8 +1248,7 @@ Bool Locomotor::fixInvalidPosition(Object* obj, PhysicsBehavior *physics)
 			// It was already leaving.
 			return false;
 		}
-		
-		
+
 		// Kill current accel
 		//physics->clearAcceleration();
 
@@ -1338,7 +1293,6 @@ Real Locomotor::calcMinTurnRadius(BodyDamageType condition, Real* timeToTravelTh
 
 	return minTurnRadius;
 }
-
 
 //-------------------------------------------------------------------------------------------------
 // ?moveTowardsPositionLegs@Locomotor@@IAEXPAVObject@@PAVPhysicsBehavior@@ABUCoord3D@@MM@Z present-unmatched
@@ -1403,8 +1357,6 @@ void Locomotor::moveTowardsPositionLegs(Object* obj, PhysicsBehavior *physics, c
 		goalSpeed = m_template->m_minSpeed;
 	}
 
-
-
 	//
 	// Maintain goal speed
 	//
@@ -1430,8 +1382,6 @@ void Locomotor::moveTowardsPositionLegs(Object* obj, PhysicsBehavior *physics, c
 		force.y = accelForce * dir->y;
 		force.z = 0.0f;
 
-		
-
 		// apply forces to object
 		physics->applyMotiveForce( &force );
 	}
@@ -1450,7 +1400,6 @@ void Locomotor::moveTowardsPositionClimb(Object* obj, PhysicsBehavior *physics, 
 
 	// Locomotion for climbing infantry.
 
-
 	Bool moveBackwards = false;
 
 	Real dx, dy, dz;
@@ -1466,7 +1415,6 @@ void Locomotor::moveTowardsPositionClimb(Object* obj, PhysicsBehavior *physics, 
 	if (fabs(dz)<1) {
 		setFlag(CLIMBING, false);
 	}
-
 
 	//setFlag(CLIMBING, true);
 
@@ -1896,7 +1844,6 @@ PhysicsTurningType Locomotor::rotateObjAroundLocoPivot(Object* obj, const Coord3
 		desiredPos.x += Cos(angle + amount) * radius;
 		desiredPos.y += Sin(angle + amount) * radius;
 
-
 		// so, the thing is, we want to rotate ourselves so that our *center* is rotated
 		// by the given amount, but the rotation must be around turnPos. so do a little
 		// back-calculation.
@@ -2150,7 +2097,6 @@ void Locomotor::moveTowardsPositionOther(Object* obj, PhysicsBehavior *physics, 
 
 }
 
-
 //-------------------------------------------------------------------------------------------------
 /*
 	return true if we can maintain the position without being called every frame (eg, we are
@@ -2313,13 +2259,10 @@ void Locomotor::maintainCurrentPositionHover(Object* obj, PhysicsBehavior *physi
 			force.y = accelForce * dir->y;
 			force.z = 0.0f;
 
-
       // Apply a random kick (if applicable) to dirty-up visually.
       // The idea is that chopper pilots have to do course corrections all the time
       // Because of changes in wind, pressure, etc.
       // Those changes are added here, then the 
-
-
 
 			// apply forces to object
 			physics->applyMotiveForce( &force );
@@ -2341,14 +2284,12 @@ void Locomotor::maintainCurrentPositionOther(Object* obj, PhysicsBehavior *physi
 
 }
 
-
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
 // LocomotorSet default ctor: retail body in S2ZeroFillCtors.cpp.
-
 
 //-------------------------------------------------------------------------------------------------
 // ??0LocomotorSet@@ present-unmatched

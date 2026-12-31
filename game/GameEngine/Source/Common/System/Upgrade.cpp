@@ -1,6 +1,4 @@
-// cl: /D_STLP_USE_STATIC_LIB /DNDEBUG /MD /EHsc /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/asciistring8 /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// cl: /D_STLP_USE_STATIC_LIB /DNDEBUG /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // stlport
 /*
 **	Command & Conquer Generals Zero Hour(tm)
@@ -42,7 +40,6 @@
 #include "Common/Xfer.h"
 #include "GameClient/InGameUI.h"
 #include "GameClient/Image.h"
-
 
 const char *TheUpgradeTypeNames[] = // 0x012ABEA0
 {
@@ -185,7 +182,6 @@ static AsciiString getVetUpgradeName(VeterancyLevel v)
 // byte-exact reconstruction: game/GameEngine/Source/Common/System/UpgradeTemplate_cacheButtonImage.cpp
 // ?cacheButtonImage@UpgradeTemplate@@QAEXXZ: retail body 0x0010AE70 lives in game/GameEngine/Source/Common/System/UpgradeTemplate.cpp; the Zero Hour body here was a second strong definition.
 
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // UPGRADE CENTER /////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -255,7 +251,6 @@ UpgradeCenter::~UpgradeCenter( void )
 // ?findVeterancyUpgrade@UpgradeCenter@@QBEPBVUpgradeTemplate@@W4VeterancyLevel@@@Z
 // Body in Upgrade_findVeterancyUpgrade.asm (exact 101B retail @ 0x10B480;
 // queue 0x60810D was unrelated bitset loop body).
-
 
 //-------------------------------------------------------------------------------------------------
 /** Find upgrade matching name key */
@@ -400,21 +395,6 @@ std::vector<AsciiString> UpgradeCenter::getUpgradeNames( void ) const
 
 // Retail AsciiString(const char*) is the thin 0x888BC0 body (not ZH ensureUniqueBufferOfSize).
 // Same local shim pattern as DifficultySelect / PlayerTemplate.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *string );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const
-	{
-		return m_data ? m_data + 8 : "";
-	}
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 //-------------------------------------------------------------------------------------------------
 /** Parse an upgrade definition */
@@ -422,9 +402,9 @@ private:
 void UpgradeCenter::parseUpgradeDefinition( INI *ini )
 {
 	// read the name (retail thin AsciiString ctor @ 0x888BC0)
-	BFMERetailAsciiString name( ini->getNextToken() );
+	AsciiString name( ini->getNextToken() );
 
-	// find existing item if present — walk retail layout (nameKey@+0xC, next@+0x108)
+	// find existing item if present â walk retail layout (nameKey@+0xC, next@+0x108)
 	NameKeyType key = TheNameKeyGenerator->nameToKey( name.str() );
 	UpgradeTemplate *upgrade = NULL;
 	{

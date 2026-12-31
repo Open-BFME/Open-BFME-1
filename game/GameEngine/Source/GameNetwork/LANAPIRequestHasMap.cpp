@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // LANAPI::RequestHasMap, retail 0x006861C0, 809 bytes.
 //
@@ -12,10 +10,7 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
-
 #include "../../Include/Common/ScalarTypes/WideChar.h"
-
-
 
 extern "C" __declspec(dllimport) WideChar *__cdecl wcsncpy(
 	WideChar *, const WideChar *, unsigned int);
@@ -33,6 +28,7 @@ template <typename T> struct BfmeStringData
 template <typename T> class StringBase
 {
 	friend class UnicodeString;
+	friend class AsciiString;
 
 private:
 	StringBase(void) : m_data(0) {}
@@ -62,15 +58,6 @@ public:
 	void format(UnicodeString format, ...);
 };
 
-// The BFME retail AsciiString release body is exposed under this local ABI
-// name.  AsciiString below deliberately keeps the public return type used by
-// GameInfo/GameState while forwarding destruction to that proven body.
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer(void);
-};
-
 class AsciiString
 {
 public:
@@ -78,7 +65,7 @@ public:
 	AsciiString(const AsciiString &other) : m_data(other.m_data) {}
 	~AsciiString(void)
 	{
-		((BFMERetailAsciiString *)this)->releaseBuffer();
+		((StringBase<char> *)this)->releaseBuffer();
 	}
 
 	const char *str(void) const

@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include <map>
@@ -231,14 +229,12 @@ public:
 
 class CastleOwnedObject;
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-private:
-	void releaseBuffer();
-	void *m_data;
+// A string and the number that follows it.
+class CastleString100
+{
+	AsciiString m_data;
 	int m_length;
 };
 
@@ -262,7 +258,7 @@ private:
 	_STL::vector<CastleOwnedObject *> m_vectorDC;
 	_STL::vector<CastleOwnedObject *> m_vectorE8;
 	_STL::set<Gen_t_000ef440_k4> m_setF4;
-	BFMERetailAsciiString m_string100;
+	CastleString100 m_string100;
 	// Its destructor is retail 0x000A3C70, the map<Int, UnsignedInt> tree
 	// destructor (identity_evidence/000a3c70-000ab1c0-...).
 	_STL::map<int, unsigned int> m_map108;

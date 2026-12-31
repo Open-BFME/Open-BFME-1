@@ -1,68 +1,27 @@
 // cl: /DNDEBUG /MD /O2 /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // "AudioMap" record-vector transfer, retail 0x003D1020 (500 bytes). The owner stays
 // address-derived; each record is transferred by 0x003D0A40 with the version as context.
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
 extern "C" __declspec(dllimport) int __cdecl _memicmp(
 	const void *left, const void *right, unsigned int count);
 
-template <class T> class StringBase
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+// Retail has this comparison pasted in.
+template <> inline int StringBase<char>::compareNoCase(const StringBase<char> &other) const
 {
-public:
-	struct Header
-	{
-		int m_refCount;
-		UnsignedShort m_length;
-		UnsignedShort m_capacity;
-		T m_text[1];
-	};
-
-	StringBase(void) : m_data(0) {}
-
-private:
-	friend class BFMERetailAsciiString;
-	StringBase(const StringBase<T> &other);
-
-protected:
-	Header *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(void) : StringBase<char>() {}
-	// Copies go through the base-typed constructor, expanded to 0x00887B60 as in
-	// retail; an inline copy constructor would emit a forwarder retail lacks.
-	BFMERetailAsciiString(const BFMERetailAsciiString &other);
-	BFMERetailAsciiString(const StringBase<char> &other)
-		: StringBase<char>(other)
-	{
-	}
-	~BFMERetailAsciiString(void) { releaseBuffer(); }
-
-	int getLength(void) const { return m_data ? m_data->m_length : 0; }
-	const char *str(void) const { return m_data ? m_data->m_text : ""; }
-
-	int compareNoCase(const BFMERetailAsciiString &other) const
-	{
-		int lenOther = other.getLength();
-		const char *pOther = other.str();
-		int lenThis = getLength();
-		const char *pThis = str();
-		int shorter = lenThis < lenOther ? lenThis : lenOther;
-		int diff = _memicmp(pThis, pOther, shorter);
-		if (diff != 0)
-			return diff;
-		return lenThis - lenOther;
-	}
-
-private:
-	void releaseBuffer(void);
-};
+	int lenOther = other.getLength();
+	const char *pOther = other.str();
+	int lenThis = getLength();
+	const char *pThis = str();
+	int shorter = lenThis < lenOther ? lenThis : lenOther;
+	int diff = _memicmp(pThis, pOther, shorter);
+	if (diff != 0)
+		return diff;
+	return lenThis - lenOther;
+}
 
 struct XferVersion
 {
@@ -99,7 +58,7 @@ public:
 	virtual void slot5c(void);
 	virtual void slot60(void);
 	virtual void slot64(void);
-	virtual Xfer &xferAsciiString(BFMERetailAsciiString *value);
+	virtual Xfer &xferAsciiString(AsciiString *value);
 	virtual void slot6c(void);
 	virtual void slot70(void);
 	virtual void slot74(void);
@@ -115,7 +74,7 @@ class Rva003D0A40Record
 {
 public:
 	char m_pad00[0x14];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 };
 
 extern "C" void __identifier("?xfer@Rva003D0A40Map@@QAEXPAVXfer@@PAX@Z")() throw(...);
@@ -169,7 +128,7 @@ void Rva003D1020::xfer(Xfer *xfer)
 	{
 		if (xfer->isLoading())
 		{
-			BFMERetailAsciiString name;
+			AsciiString name;
 			xfer->xferAsciiString(&name);
 			Rva003D0A40Record **record = owner->m_begin;
 			for (; record != owner->m_end; ++record)
@@ -190,8 +149,8 @@ void Rva003D1020::xfer(Xfer *xfer)
 		else
 		{
 			Rva003D0A40Record *record = owner->m_begin[index];
-			const BFMERetailAsciiString *source = &record->m_name;
-			BFMERetailAsciiString savedName((const StringBase<char> &)*source);
+			const AsciiString *source = &record->m_name;
+			AsciiString savedName(*source);
 			xfer->xferAsciiString(&savedName);
 			xfer->beginBlock("AudioMap");
 			transferRecord(record, xfer, &version);

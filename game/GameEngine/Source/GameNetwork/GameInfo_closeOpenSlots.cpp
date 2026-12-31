@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/gameinfo /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/stringinline /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #define ASCIISTRING_H
@@ -45,6 +43,7 @@ public:
 		return m_data ? m_data->m_text : "";
 	}
 	int getLength(void) const;
+	void clear() { releaseBuffer(); }
 	int compareNoCase(const AsciiString &other) const;
 };
 
@@ -92,34 +91,11 @@ inline bool operator<(const UnicodeString &left, const UnicodeString &right)
 	return left.compareNoCase(right) < 0;
 }
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void clear() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
-
 #include "PreRTS.h"
 
 #include "../../Include/Common/ScalarTypes.h"
 
-
-
-
 #include "../../Include/Common/Enums/SlotState.h"
-
-
-
-
-
-
-
-
 
 enum
 {
@@ -264,7 +240,7 @@ private:
 	Int m_origStartPos;
 	Int m_origPlayerTemplate;
 	UnicodeString m_name;
-	BFMERetailAsciiString m_slotNameKeyText;
+	AsciiString m_slotNameKeyText;
 	UnsignedInt m_ip;
 	GameSlotConnectStorage m_connectInfo;
 	Int m_nat;

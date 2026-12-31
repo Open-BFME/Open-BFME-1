@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // ??0CommandButton@@QAE@XZ
 // BFME's CommandButton is the extended 0x1d8-byte record allocated by
@@ -10,17 +8,7 @@
 #include <string.h>
 #include <vector>
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void releaseBuffer();
-
-private:
-	void *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern const char g_Rva0107301CEmptyString[];
 
@@ -31,7 +19,7 @@ struct BfmeCommandButtonCommandTrigger
 	{
 	}
 
-	BFMERetailAsciiString m_string;
+	AsciiString m_string;
 };
 
 class Gen0049B890
@@ -185,23 +173,23 @@ public:
 	CommandButton();
 
 private:
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	int m_command;
 	CommandButton *m_next;
 	unsigned int m_options;
 	void *m_thingTemplate;
 	void *m_upgradeTemplate;
 	void *m_neededUpgrade;
-	BfmeCommandButtonVector<BFMERetailAsciiString> m_buildUpgrades;
+	BfmeCommandButtonVector<AsciiString> m_buildUpgrades;
 	void *m_specialPower;
 	int m_radiusCursor;
-	BFMERetailAsciiString m_cursorName;
-	BFMERetailAsciiString m_invalidCursorName;
-	BfmeCommandButtonVector<BFMERetailAsciiString> m_textLabel;
-	BfmeCommandButtonVector<BFMERetailAsciiString> m_descriptionLabel;
-	BFMERetailAsciiString m_purchasedLabel;
-	BFMERetailAsciiString m_conflictingLabel;
-	BFMERetailAsciiString m_lacksPrerequisiteLabel;
+	AsciiString m_cursorName;
+	AsciiString m_invalidCursorName;
+	BfmeCommandButtonVector<AsciiString> m_textLabel;
+	BfmeCommandButtonVector<AsciiString> m_descriptionLabel;
+	AsciiString m_purchasedLabel;
+	AsciiString m_conflictingLabel;
+	AsciiString m_lacksPrerequisiteLabel;
 	BfmeCommandButtonRawString m_unparsedLabel;
 	int m_weaponSlot;
 	int m_weaponSlotToggle1;
@@ -211,9 +199,9 @@ private:
 	int m_maxShotsToFire;
 	std::vector<BfmeScienceType> m_science;
 	int m_buttonBorder;
-	BfmeCommandButtonVector<BFMERetailAsciiString> m_buttonImageNames;
+	BfmeCommandButtonVector<AsciiString> m_buttonImageNames;
 	int m_flashCount;
-	BFMERetailAsciiString m_audioPrefix;
+	AsciiString m_audioPrefix;
 	BfmeCommandButtonVector<Gen0049B890> m_unitSpecificSound;
 	BfmeCommandButtonVector<Gen0049B890> m_audio01;
 	BfmeCommandButtonVector<Gen0049B890> m_audio02;
@@ -290,5 +278,5 @@ CommandButton::CommandButton() :
 	m_flagsUsedForToggle = 0;
 	m_enableOnModelCondition.clear();
 	m_disableOnModelCondition.clear();
-	((BFMERetailAsciiString *)&m_unparsedLabel)->releaseBuffer();
+	((AsciiString *)&m_unparsedLabel)->clear();
 }

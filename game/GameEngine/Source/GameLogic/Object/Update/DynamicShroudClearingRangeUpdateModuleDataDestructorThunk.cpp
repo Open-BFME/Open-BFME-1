@@ -1,24 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME5: DynamicShroudClearingRangeUpdateModuleData dtor.
-// Nested dual-BFMERetailAsciiString @+0x28.
+// Nested dual-AsciiString @+0x28.
 
-// The TU-local string view uses the canonical StringBase release method.
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
-
-namespace
-{
-class BFMERetailAsciiString
-{
-public:
-	__forceinline ~BFMERetailAsciiString()
-	{
-		reinterpret_cast<StringBase<char> *>(this)->clear();
-	}
-
-private:
-	unsigned char m_pad[4];
-};
-}
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class NestedBuffers
 {
@@ -28,8 +12,8 @@ public:
 	~NestedBuffers() {}
 
 private:
-	BFMERetailAsciiString m_a;
-	BFMERetailAsciiString m_b;
+	AsciiString m_a;
+	AsciiString m_b;
 };
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"

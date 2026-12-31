@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // Open-BFME: clean C++ reconstruction of MapMetaData::~MapMetaData().
 //
@@ -20,43 +18,8 @@
 
 #include "../../../Libraries/Include/Lib/Coord3D.h"
 
-template <typename T>
-class StringBase
-{
-public:
-	~StringBase()
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer( void );
-	T *m_data;
-};
-
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	void releaseBuffer( void );
-
-private:
-	char *m_data;
-};
-
-class AsciiString
-{
-public:
-	~AsciiString();
-	bool operator<( const AsciiString &other ) const;
-
-private:
-	char *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 
 class WaypointMap : public std::map< AsciiString, Coord3D >
 {
@@ -90,16 +53,16 @@ public:
 	~MapMetaData();
 
 private:
-	StringBase< UnsignedShort > m_displayName;
-	StringBase< UnsignedShort > m_description;
+	UnicodeString m_displayName;
+	UnicodeString m_description;
 	unsigned char m_extentAndFlags[ 0x30 ];
 	WaypointMap m_waypoints;
 	Coord3DList m_supplyPositions;
 	Coord3DList m_techPositions;
-	BFMERetailAsciiString m_fileName;
+	AsciiString m_fileName;
 	MapPlayers m_players;
-	StringBase< UnsignedShort > m_displayNameTail;
-	StringBase< UnsignedShort > m_descriptionTail;
+	UnicodeString m_displayNameTail;
+	UnicodeString m_descriptionTail;
 };
 
 // ??1MapMetaData@@QAE@XZ

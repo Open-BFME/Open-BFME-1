@@ -10,42 +10,13 @@
 // temporary stack slot before the manager removes the name.
 // Retail clears each STLport vector after its cleanup loop.
 
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
 // Retail calls ILT 0x00009EDA (body 0x0061E3E0) here.
 #pragma comment(linker, "/alternatename:?destroy@Rva006169D0Item@@QAEXXZ=?j_00009eda@@YAXXZ")
-// Retail calls ILT 0x0000510F (body 0x0060AA10) here.
-#pragma comment(linker, "/alternatename:?getName@Rva006169D0Item@@QAE?AVBFMERetailAsciiString@@XZ=?j_0000510f@@YAXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
 #include "Common/STLTypedefs.h"
-
-template <typename T>
-class StringBase
-{
-protected:
-	StringBase() : m_data(0) {}
-	StringBase(const T *text);
-	StringBase(const StringBase &other);
-	void releaseBuffer();
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: StringBase<char>(other) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void releaseBuffer();
-
-	const char *str() const
-	{
-		return m_data ? (const char *)m_data + 8 : "";
-	}
-};
 
 class Rva0061E3E0Attachment
 {
@@ -69,6 +40,12 @@ public:
 	virtual void slot40() = 0;
 };
 
+class Rva0060AA10Owner
+{
+public:
+	AsciiString getName();
+};
+
 class Rva006169D0Item
 {
 public:
@@ -89,10 +66,9 @@ public:
 	virtual void itemSlot38() = 0;
 	virtual void itemSlot3c() = 0;
 	virtual void itemSlot40() = 0;
-	BFMERetailAsciiString getName();
 	void destroy();
 
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	Rva0061E3E0Attachment *m_attachment;
 };
 
@@ -148,7 +124,7 @@ void BfmeLivingWorldManager::rva006169d0()
 			m_first.begin()[index]->m_attachment->slot40();
 
 			reinterpret_cast<BfmeHostCA *>(this)->bfmeRemoveCA(
-				m_first.begin()[index]->getName().str());
+				reinterpret_cast<Rva0060AA10Owner *>(m_first.begin()[index])->getName().str());
 
 			Rva006169D0Item *item = m_first.begin()[index];
 			if (item != 0)

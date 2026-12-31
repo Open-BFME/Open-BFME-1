@@ -10,8 +10,6 @@ extern "C" void __identifier("?rva00473500LoadFontSubstitution@@YAXXZ")() throw(
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // ??0BFMERetailFontLibrary@@QAE@XZ
@@ -36,19 +34,13 @@ static inline void *nodePoolAllocate(unsigned int bytes) { return __node_alloc<t
 
 }
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *str);
-	void set(const BFMERetailAsciiString &other);
-	void releaseBuffer();
-};
+#include "../../../../Libraries/Source/string/StringBase.h"
 
-class UnicodeString : public BFMERetailAsciiString
+class UnicodeString : public StringBase<char>
 {
 public:
-	UnicodeString(const char *str) : BFMERetailAsciiString(str) {}
-	~UnicodeString(void) { releaseBuffer(); }
+	UnicodeString(const char *str) : StringBase<char>(str) {}
+	~UnicodeString(void) {}
 	void set(const UnicodeString &other);
 	UnicodeString &operator=(const UnicodeString &other)
 	{

@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // Open-BFME5: CritterEmitterUpdate module-data constructor. The matched
 // friend_newModuleData factory allocates this class, while the independently
@@ -29,15 +27,7 @@ private:
 	std::bitset<181> m_bits;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString();
-	void releaseBuffer();
-private:
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class UnicodeString
 {
@@ -50,7 +40,6 @@ private:
 };
 
 // Retail 0x01336E50 is defined as AsciiString::TheEmptyString in Rva00C6DC10StaticInit.cpp.
-extern "C" const UnicodeString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 
 struct CritterEmitterPair { unsigned int m_words[2]; };
 
@@ -73,7 +62,7 @@ private:
 	unsigned int m_value70;
 	CritterEmitterMask m_allKinds;
 	CritterEmitterMask m_excludedKinds;
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	_STL::vector<CritterEmitterPair> m_pairs;
 	_STL::vector<_STL::vector<int> > m_nested;
 	UnicodeString m_displayName;
@@ -98,8 +87,8 @@ CritterEmitterUpdateModuleData::CritterEmitterUpdateModuleData()
 	  m_distance(5.0f),
 	  m_valueDC(0)
 {
-	m_displayName.set(__identifier("?TheEmptyString@AsciiString@@2V1@A"));
-	m_name.releaseBuffer();
+	m_displayName.set((const UnicodeString &)AsciiString::TheEmptyString);
+	m_name.clear();
 	m_pairs.clear();
 	m_allKinds.clear();
 	m_allKinds.flip();

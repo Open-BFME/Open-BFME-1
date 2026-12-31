@@ -21,11 +21,13 @@ private:
 	void *m_data;
 };
 
-class BFMERetailAsciiString : public RetailLayoutString
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+// Retail has this setter pasted in.
+template <> inline void StringBase<char>::set(const char *text)
 {
-public:
-	BFMERetailAsciiString(const char *text);
-};
+	set(text, text ? (int)strlen(text) : 0);
+}
 
 class INI
 {
@@ -36,7 +38,7 @@ public:
 
 struct Rva002D8C10Record
 {
-	BFMERetailAsciiString m_first;
+	AsciiString m_first;
 	RetailLayoutString m_second;
 	int m_number;
 

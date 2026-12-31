@@ -6,7 +6,6 @@
 
 typedef int Color;
 
-
 #define TRUE true
 #define FALSE false
 
@@ -22,7 +21,6 @@ private:
 	StringBase( const StringBase<Char> &source );
 	friend class UnicodeString;
 	friend class AsciiString;
-	friend class BFMERetailAsciiString_PopupLocalView;
 
 	void releaseBuffer();
 
@@ -32,6 +30,8 @@ private:
 class AsciiString : private StringBase<char>
 {
 public:
+	AsciiString( const char *text ) : StringBase<char>( text ) {}
+	~AsciiString() { releaseBuffer(); }
 	AsciiString( const AsciiString &source ) : StringBase<char>( source ) {}
 };
 
@@ -111,16 +111,6 @@ public:
 	void setGamePaused( Bool pause, Int pauseInput, Bool pauseMusic );
 };
 
-// Local name: these inline forwarders are not the bodies retail keeps under
-// BFMERetailAsciiString.
-#define BFMERetailAsciiString BFMERetailAsciiString_PopupLocalView
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	~BFMERetailAsciiString() {}
-};
-
 class BfmeWindowManager
 {
 public:
@@ -151,7 +141,7 @@ public:
 	virtual void slot24() = 0;
 	virtual void slot25() = 0;
 	virtual void slot26() = 0;
-	virtual BfmePopupWindowLayout *winCreateLayout( BFMERetailAsciiString filename ) = 0;
+	virtual BfmePopupWindowLayout *winCreateLayout( AsciiString filename ) = 0;
 };
 
 class GameTextInterface;
@@ -221,6 +211,6 @@ void InGameUI::popupMessage( const AsciiString &identifier, Int x, Int y,
 		TheBfmeGameLogicView()->setGamePaused( TRUE, pauseMusic == FALSE, TRUE );
 
 	self->m_popupMessageData->layout =
-		reinterpret_cast<BfmeWindowManager *>(TheWindowManager)->winCreateLayout( BFMERetailAsciiString( "InGamePopupMessage.wnd" ) );
+		reinterpret_cast<BfmeWindowManager *>(TheWindowManager)->winCreateLayout( AsciiString( "InGamePopupMessage.wnd" ) );
 	self->m_popupMessageData->layout->runInit( 0 );
 }

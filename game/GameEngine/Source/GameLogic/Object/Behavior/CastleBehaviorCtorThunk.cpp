@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 //
 // ??0CastleBehavior@@QAE@PAVThing@@PBVModuleData@@@Z, retail 0x00376250 (661 B,
@@ -37,21 +35,11 @@
 class Thing;
 class ModuleData;
 
-
 #include "../../../../Include/Common/ScalarTypes.h"
-
 
 #include "../../../../Include/GameLogic/Module/UpdateSleepTime.h"
 
-
-
-
 #include "../../../../Include/Common/Enums/GeometryType.h"
-
-
-
-
-
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?get@Rva002B9E30@@QAEPAV1@XZ" )() throw( ... );
@@ -302,19 +290,16 @@ class CastleOwnedObject;
 
 #include "../../../../Include/Common/ObjectID.h"
 
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-
-
-
-class BFMERetailAsciiString
+// A string and the number that follows it.
+class CastleString100
 {
 public:
-	BFMERetailAsciiString() : m_data(0), m_length(-1) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
+	CastleString100() : m_length(-1) {}
 
 private:
-	void releaseBuffer();
-	void *m_data;
+	AsciiString m_data;
 	int m_length;
 };
 
@@ -355,7 +340,7 @@ private:
 	_STL::vector<CastleOwnedObject *> m_vectorDC;
 	_STL::vector<CastleOwnedObject *> m_vectorE8;
 	_STL::set<Gen_t_000ef440_k4> m_setF4;
-	BFMERetailAsciiString m_string100;
+	CastleString100 m_string100;
 	_STL::map<int, unsigned int> m_map108;
 public:
 	BFME_TABLE_SLOT( behaviorModuleInterfaceAnchor, BehaviorModuleInterface, "?Rva00119EC0ReturnZero@@YAHXZ" )

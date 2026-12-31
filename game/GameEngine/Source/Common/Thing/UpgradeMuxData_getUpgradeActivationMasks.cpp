@@ -8,53 +8,13 @@
 #include <string.h>
 #include <vector>
 
-template <typename Char>
-class StringBase
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+// Retail has this test pasted in.
+template <> inline bool StringBase<char>::isEmpty() const
 {
-protected:
-	struct Header
-	{
-		int references;
-		unsigned short length;
-		unsigned short capacity;
-		Char text[1];
-	};
-
-	Header *m_data;
-
-public:
-	bool isEmpty() const
-	{
-		return !m_data || m_data->length == 0;
-	}
-
-	void set(const StringBase<Char> &other);
-	bool isNone() const;
-};
-
-class AsciiString : public StringBase<char>
-{
-};
-
-class BFMERetailAsciiString : public StringBase<char>
-{
-public:
-	~BFMERetailAsciiString();
-
-	BFMERetailAsciiString &operator=(const BFMERetailAsciiString &other)
-	{
-		set(other);
-		return *this;
-	}
-
-	const char *str() const
-	{
-		const char *data = *reinterpret_cast<const char *const *>(this);
-		return data ? data + 8 : "";
-	}
-
-private:
-};
+	return !m_data || m_data->length == 0;
+}
 
 template <int NUMBITS>
 class BitFlags
@@ -117,8 +77,8 @@ public:
 private:
 	mutable UpgradeMaskType m_activationMask;
 	mutable UpgradeMaskType m_conflictingMask;
-	mutable _STL::vector<BFMERetailAsciiString> m_activationUpgradeNames;
-	mutable _STL::vector<BFMERetailAsciiString> m_conflictingUpgradeNames;
+	mutable _STL::vector<AsciiString> m_activationUpgradeNames;
+	mutable _STL::vector<AsciiString> m_conflictingUpgradeNames;
 };
 
 // ?getUpgradeActivationMasks@UpgradeMuxData@@QBEXAAV?$BitFlags@$0IA@@@0@Z
@@ -130,7 +90,7 @@ void Rva002D9FF0UpgradeMuxData::getUpgradeActivationMasks(
 		clearMaskBits(m_activationMask);
 		clearMaskBits(m_conflictingMask);
 
-		_STL::vector<BFMERetailAsciiString>::const_iterator it;
+		_STL::vector<AsciiString>::const_iterator it;
 		for (it = m_activationUpgradeNames.begin();
 			it != m_activationUpgradeNames.end(); ++it)
 		{

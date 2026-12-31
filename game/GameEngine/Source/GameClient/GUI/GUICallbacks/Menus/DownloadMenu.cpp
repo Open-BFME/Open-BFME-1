@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // getErrorString retail4C7970 is recovered in NetworkStringGetterIdentities.cpp from this OnError caller.
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
@@ -126,22 +124,6 @@ inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 
 // Retail StringBase<char> temp ABI for DownloadMenuInput @ 0x4C8360:
 // ctor 0x888BC0, buffer data at +8, dtor via releaseBuffer 0x887940 (same as DifficultySelect).
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *string );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const
-	{
-		static const char nullCharacter = 0;
-		return m_data ? m_data + 8 : &nullCharacter;
-	}
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 static NameKeyType buttonCancelID = NAMEKEY_INVALID;
@@ -499,7 +481,7 @@ WindowMsgHandledType DownloadMenuInput( GameWindow *window, UnsignedInt msg,
 					//
 					if( BitTest( state, KEY_STATE_UP ) )
 					{
-						BFMERetailAsciiString buttonName( "DownloadMenu.wnd:ButtonCancel" );
+						AsciiString buttonName( "DownloadMenu.wnd:ButtonCancel" );
 						NameKeyType buttonID = TheNameKeyGenerator->nameToKey( buttonName.str() );
 						GameWindow *button = TheWindowManager->winGetWindowFromId( window, buttonID );
 
@@ -522,8 +504,6 @@ WindowMsgHandledType DownloadMenuInput( GameWindow *window, UnsignedInt msg,
 	return MSG_IGNORED;
 
 }  // end DownloadMenuInput
-
-
 
 //-------------------------------------------------------------------------------------------------
 /** menu window system callback */

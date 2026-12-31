@@ -3,32 +3,16 @@
 // removes each item from the BfmeHostCA name map, and then clears the table.
 
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-class BFMERetailAsciiString
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+__forceinline const char *bfmeNameText(const AsciiString &name)
 {
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other) : m_data(other.m_data) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const { return m_data; }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
-
-__forceinline const char *bfmeNameText(const BFMERetailAsciiString &name)
-{
-	const char *text = name.str();
-	return text != 0 ? text + 8 : "";
+	return name.str();
 }
 
 // Neither callee is a member of BfmeItemAM in retail: 0x0060AA10 is the shared
@@ -46,7 +30,7 @@ class BfmeItemAM
 {
 };
 
-typedef BFMERetailAsciiString (BfmeItemAM::*BfmeItemGetNameFn)();
+typedef AsciiString (BfmeItemAM::*BfmeItemGetNameFn)();
 typedef void (BfmeItemAM::*BfmeItemDtorFn)();
 
 class BfmeHostCA
