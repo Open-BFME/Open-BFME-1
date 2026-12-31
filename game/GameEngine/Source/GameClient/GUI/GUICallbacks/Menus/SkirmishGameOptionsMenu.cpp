@@ -255,10 +255,12 @@ Bool SkirmishPreferences::getSuperweaponRestricted(void) const
   return ( it->second.compareNoCase( "yes" ) == 0 );
 }
 
+// Use UserPreferences::setAsciiString instead of operator[] so this 4-byte ZH-AsciiString TU
+// emits no wrong map<AsciiString, AsciiString>::operator[] (7ac2ed58c000) ahead of 0x0007DF70.
 // ?setSuperweaponRestricted@SkirmishPreferences@@ present-unmatched
 void SkirmishPreferences::setSuperweaponRestricted( Bool superweaponRestricted )
 {
-  (*this)[superweaponRestrictionKey] = superweaponRestricted ? "Yes" : "No";
+  setAsciiString(superweaponRestrictionKey, superweaponRestricted ? "Yes" : "No");
 }
 
 static const char startingCashKey[] = "StartingCash";
@@ -285,7 +287,7 @@ void SkirmishPreferences::setStartingCash( const Money & startingCash )
   
   option.format( "%d", startingCash.countMoney() );
   
-  (*this)[startingCashKey] = option;
+  setAsciiString(startingCashKey, option);
 }
 
 
@@ -300,14 +302,14 @@ Bool SkirmishPreferences::write(void)
 	AsciiString tmp;
 
 	tmp.format("%d", TheSkirmishGameInfo->getConstSlot(0)->getColor());
-	(*this)["Color"] = tmp;
+	setAsciiString("Color", tmp);
 
 	tmp.format("%d", TheSkirmishGameInfo->getConstSlot(0)->getPlayerTemplate());
-	(*this)["PlayerTemplate"] = tmp;
+	setAsciiString("PlayerTemplate", tmp);
 
-	(*this)["Map"] = TheSkirmishGameInfo->getMap();
+	setAsciiString("Map", TheSkirmishGameInfo->getMap());
 
-	(*this)["UserName"] = UnicodeStringToQuotedPrintable(TheSkirmishGameInfo->getConstSlot(0)->getName());
+	setAsciiString("UserName", UnicodeStringToQuotedPrintable(TheSkirmishGameInfo->getConstSlot(0)->getName()));
 
   setStartingCash( TheSkirmishGameInfo->getStartingCash() );
   setSuperweaponRestricted( TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
