@@ -1,6 +1,6 @@
 // LuaSpyData xfer body, retail RVA 0x002E22F0.
 // Class name: slot 2 of vtable 0x010BA790 returns "LuaSpyData"; slot 3 is this body.
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /D_STLP_NO_EXCEPTIONS
 // stlport
 #include <list>
 #include <vector>
