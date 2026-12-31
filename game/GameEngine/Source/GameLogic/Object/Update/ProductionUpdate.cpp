@@ -712,3 +712,21 @@ void *forceUnitSpecificSound()
 	const AudioEventRTS *(UpgradeTemplate::*f)(void) const = &UpgradeTemplate::getUnitSpecificSound;
 	return *(void **)&f;
 }
+
+// Retail 0x0029C410. ProductionUpdate::update calls it on an UpgradeTemplate and hands the
+// result to FXListStore::findFXList. Retail's field table names +0x24 UpgradeFX; the
+// function's own name is not known, so it keeps its address.
+class Rva0029C410
+{
+public:
+	AsciiString rva0029C410();
+
+private:
+	char m_unmodelled_00[ 0x24 ];
+	AsciiString m_upgradeFX;		// +0x24
+};
+
+AsciiString Rva0029C410::rva0029C410()
+{
+	return m_upgradeFX;
+}

@@ -984,3 +984,20 @@ Bool Rva00194150Table::getIndexedRecord(Int key, Int index, BuildListInfo &dest,
 	}
 	return false;
 }
+
+// Retail 0x001913B0 exchanges one pointer with another object. Nothing calls it.
+class Rva001913B0Holder
+{
+public:
+	void rva001913B0( Rva001913B0Holder &other );
+
+private:
+	void *m_data;
+};
+
+void Rva001913B0Holder::rva001913B0( Rva001913B0Holder &other )
+{
+	void *data = m_data;
+	m_data = other.m_data;
+	other.m_data = data;
+}
