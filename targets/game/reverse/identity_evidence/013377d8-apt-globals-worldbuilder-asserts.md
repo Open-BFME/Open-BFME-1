@@ -85,7 +85,7 @@ called is `+0xA4`, the last member above.
 | --- | --- | ---: | --- |
 | `gpPool` | `0x0147BF38` | -0x50 | `0x013377D8` |
 | `bInitialized` | `0x0147BF60` | -0x28 | `0x01337800` |
-| `gpAptXmlImpl` | `0x0147BF80` | -0x08 | `0x01337820` (by the same offset; not independently confirmed) |
+| `gpAptXmlImpl` | `0x0147BF80` | -0x08 | `0x01337820` |
 
 `bInitialized` asserts: Apt.cpp 157 (`!bInitialized`, the branch passes on
 zero) and 243, 349, 384, 588, 648, 1094 (`bInitialized`, passes on non-zero),
@@ -93,6 +93,12 @@ each a dword load of `0x0147BF60`. Retail `0x01337800` is confirmed as the same
 variable by offset and by use: besides plain loads, both images contain exactly
 one `add eax, <address>` and one `cmp eax, <address>` naming it, and retail
 `Apt.cpp` stores 1 to it at the end of initialisation and 0 at shutdown.
+
+`gpAptXmlImpl` is asserted in `AptObject/AptXml.cpp` on a load of
+`0x0147BF80`. Retail `0x01337820` is the same variable by offset and by use:
+each image has one function that stores its argument there
+(WorldBuilder `0x00D82128`, retail `0x008921E0`), and retail's other use is in
+the functions EA's file evidence places in `AptXml.cpp`.
 
 `gpPool` asserts: Apt.cpp 228 (`gpPool == 0`), 245 and 267 (`gpPool`), AptActionInterpreter.cpp
 1180 (`gpPool->nIntervalTimers > 0`), AptAnimation.cpp 718.

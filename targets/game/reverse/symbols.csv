@@ -92873,3 +92873,4 @@ _exit,0x009F71EA,route=MSVCR71.dll!exit;import stub FF 25 [0x0135939C];functions
 ??0CPool@D3DXShader@@QAE@XZ,0x00ABEF3A,CPool empty ctor called after operator new(0x34) in CBaseProgram::AddPool/CopyPool
 ??_GCPool@D3DXShader@@QAEPAXI@Z,0x00A6B7C9,CPool scalar deleting destructor called directly in CBaseProgram::AddPool/CopyPool under /O1 /Ob0
 ?bInitialized@@3HA,0x01337800,EA's bInitialized (Apt.cpp): BFME 1 WorldBuilder asserts name the global 0x28 below gAptFuncs; data row owns it; identity_evidence/013377d8-apt-globals-worldbuilder-asserts.md
+?gpAptXmlImpl@@3PAVRva008B38F0Global@@A,0x01337820,EA's gpAptXmlImpl (AptXml.cpp assert in BFME 1 WorldBuilder; 8 below gAptFuncs); data row owns it; identity_evidence/013377d8-apt-globals-worldbuilder-asserts.md

@@ -33,10 +33,10 @@ Rva008B2EF0::Rva008B2EF0(unsigned int argument0, unsigned int argument1)
 
 // Retail 0x01337820: the global table pointer the input constructor loads. It is
 // defined as `class Rva008B38F0Global` in game/Libraries/Source/Apt/Rva008921E0.cpp
-// (recorded ?g_01337820@@3PAVRva008B38F0Global@@A); declare it the same way
+// (recorded ?gpAptXmlImpl@@3PAVRva008B38F0Global@@A); declare it the same way
 // here so this TU references the recorded name, not a struct-spelled twin.
 class Rva008B38F0Global;
-extern Rva008B38F0Global *g_01337820;
+extern Rva008B38F0Global *gpAptXmlImpl;
 
 class Rva008B38D0 : public Rva008B2EF0
 {
@@ -86,11 +86,11 @@ Rva008B38D0::Rva008B38D0(const Rva008B38F0Input *argument0)
 			source = (Rva008B38F0Nested *)argument0->m_value20;
 		}
 		_WriteBarrier();
-		value = g_01337820->get(source->m_value08 + 2);
+		value = gpAptXmlImpl->get(source->m_value08 + 2);
 	}
 	else
 	{
-		value = g_01337820->get(0);
+		value = gpAptXmlImpl->get(0);
 	}
 	if (value)
 	{
