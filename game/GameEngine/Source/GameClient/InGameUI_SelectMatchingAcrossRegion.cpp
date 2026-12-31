@@ -5,6 +5,7 @@
 // The native Override.h wrapper and visible noinline read-only kind query are essential.
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include
 // stlport
+#define _STLP_NO_EXCEPTIONS 1
 #include <set>
 #include <list>
 struct IRegion2D;
