@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // LivingWorld region ConnectsTo callback at 0x0061AD20, 188 bytes.
 // Table 0x01116D70 registers ILT 0x0002245D under ConnectsTo at
