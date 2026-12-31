@@ -433,6 +433,7 @@ NetAckBothCommandMsg::NetAckBothCommandMsg(NetCommandMsg *msg) : NetCommandMsg()
 class NetAckStage2CommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetAckStage2CommandMsg();
 	NetAckStage2CommandMsg();
 	NetAckStage2CommandMsg(NetCommandMsg *msg);
 
