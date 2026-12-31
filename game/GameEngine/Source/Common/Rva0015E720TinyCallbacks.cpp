@@ -14,29 +14,6 @@ int Rva00783710One() { return 1; }
 void Rva00783200Store() { Rva00892340::store(0); }
 void Rva009EFBE0ThreadEntry(void *manager) { ((AssetManagerImpl *)manager)->ThreadMain(); }
 
-class Rva0083E910
-{
-public:
-	int get();
-	int swap5C(int value);
-	char m_pad00[0x14];
-	int m_14;
-	char m_pad18[0x44];
-	int m_5C;
-};
-int Rva0083E910::get() { return m_14; }
-int Rva0083E910::swap5C(int value) { int old = m_5C; m_5C = value; return old; }
-
-class Rva00847D80
-{
-public:
-	virtual void slot0();
-	virtual void slot1();
-	virtual void slot2();
-	void forward();
-};
-void Rva00847D80::forward() { slot2(); }
-
 // Other files register or call this body under the names below. A member wrapper would
 // call the body and return, so the jump is written on the symbol itself.
 extern "C" void __cdecl __identifier( "?Rva009EFBE0ThreadEntry@@YAXPAX@Z" )();
