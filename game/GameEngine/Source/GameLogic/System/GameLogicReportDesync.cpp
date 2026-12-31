@@ -14,7 +14,7 @@
 // recording header with frame/seed and flushes it); getMode -> 0x00043EEB.
 // bfmeShowDesyncDialog -> 0x00020B21 -> 0x00522DD0; this forwards three args
 // plus an empty callback object to its four-argument dialog implementation.
-// BfmeByteStream::takeBuffer -> 0x009CB1F0; createMemoryReadFile -> 0x009CB470.
+// BfmeByteStream::takeBuffer -> 0x009CB1F0; MemoryReadFile::Open -> 0x009CB470.
 // bfmeDesyncDetail -> 0x00043072 -> 0x00387D90 (returns an AsciiString ref).
 // Recorder::bfmeDumpFrame -> 0x0000D9B8 -> 0x0009A580.
 // _bfme_dumpXferStream -> 0x009D9D90; output openFile -> 0x009C8860.
@@ -35,7 +35,7 @@ public:
 };
 class FileSystem { public: File *openFile(const char *name, int access); };
 extern FileSystem *TheFileSystem;
-File *createMemoryReadFile(char *buffer, int size);
+class MemoryReadFile { public: static File *Open( char *data, int size ); };
 class MemoryWriteFile { public: char *Rva009CB1F0TakeData(int *size); };
 class BfmeByteStream
 {
@@ -188,7 +188,7 @@ void GameLogic::bfme_reportDesync(BfmeByteStream *stream, unsigned int frame, in
 		return;
 	int size;
 	char *buffer = stream->takeBuffer(&size);
-	File *input = createMemoryReadFile(buffer, size);
+	File *input = MemoryReadFile::Open(buffer, size);
 	if (!input)
 		return;
 

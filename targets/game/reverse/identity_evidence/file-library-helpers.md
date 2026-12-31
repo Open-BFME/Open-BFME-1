@@ -383,3 +383,14 @@ These names replace older pins on the same bodies; each caller's object spells t
 
 pin-identity-override: ??$__linear_insert@PAVAsciiString@@V1@URva009CCAC0Order@@@_STL@@YAXPAVAsciiString@@0V1@URva009CCAC0Order@@@Z 0x009CD0D0 caller=0x009CD4F0 the insertion sort of BIG file names calls it
 pin-identity-override: ??$__make_heap@PAVAsciiString@@URva009CCAC0Order@@V1@H@_STL@@YAXPAVAsciiString@@0URva009CCAC0Order@@0PAH@Z 0x009CD5E0 caller=0x009CD740 make_heap of BIG file names calls it
+
+## MemoryReadFile::Open
+
+0x009CB470 makes a MemoryReadFile from a buffer and its size and returns no file for a missing buffer
+with a size. BFME 2's worldbuilder.exe has the string MemoryReadFile::Open in the assertion of its
+function at 0x01247960, with the same two arguments, the same test ("!(!buffer&&numBytes)"), a 0x20-byte
+allocation and the same place after the class's destructor. ea_evidence.csv pairs the two as well.
+
+- 0x009CB470: old name `?createMemoryReadFile@@YAPAVFile@@PADH@Z`, new name `?Open@MemoryReadFile@@SAPAVFile@@PADH@Z`
+
+Its write counterpart 0x009CB5F0 has no such string and keeps its address.

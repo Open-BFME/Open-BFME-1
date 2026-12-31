@@ -13,6 +13,17 @@ and each call and global in them resolves to the address the ledger records.
 0x00853B30 is INI::load(AsciiString, AsciiString, AsciiString, int, int). The old row
 spelled the three strings with a private stand-in class, BFMERetailAsciiString.
 
+Its name is EA's INI::loadBlock. BFME 2's worldbuilder.exe has that string in the assertion of its
+function at 0x002D18D0, which takes the same five arguments (ret 0x14) and calls the same steps in the
+same order: prepFile, readLine, isDeclarationOfType, parseLine. BFME 1's has the function at 0x00118C00
+without the string. ea_evidence.csv pairs it as strong. The last two arguments go to prepFile as an
+INILoadType and to s_xfer as an Xfer pointer.
+
+- 0x00853B30: old name `?load@INI@@QAE_NVAsciiString@@00HH@Z`, new name `?loadBlock@INI@@QAE_NVAsciiString@@00W4INILoadType@@PAVXfer@@@Z`
+
+INI::scanIndexList (0x008509E0) keeps its name although ea_evidence.csv says scanIndexListFromString:
+BFME 1's worldbuilder.exe says "INTERNAL ERROR! scanIndexList: No name list provided!" in that body.
+
 ## Left out: INI's constructor and destructor
 
 0x00851230 and 0x008512E0 build and destroy the TextFile at +0x834. TextFile's own
@@ -136,4 +147,4 @@ function: the one parseColorInt has pasted in.
 
 These names replace older pins on the same bodies; each caller's object spells the new one.
 
-pin-identity-override: ?load@INI@@QAE_NVAsciiString@@00HH@Z 0x00853B30 caller=0x00339330 the FX particle system manager loads one block through it
+pin-identity-override: ?loadBlock@INI@@QAE_NVAsciiString@@00W4INILoadType@@PAVXfer@@@Z 0x00853B30 caller=0x00339330 the FX particle system manager loads one block through it

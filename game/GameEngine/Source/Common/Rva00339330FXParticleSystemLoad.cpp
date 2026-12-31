@@ -5,13 +5,16 @@
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+class Xfer;
+enum INILoadType { INI_LOAD_INVALID, INI_LOAD_OVERWRITE };
+
 class INI
 {
 public:
 	INI();
 	~INI();
-	bool load(AsciiString file, AsciiString block,
-		AsciiString name, int loadType, int reload);
+	bool loadBlock(AsciiString filename, AsciiString blockType,
+		AsciiString blockName, INILoadType loadType, Xfer *pXfer);
 
 private:
 	char m_unported[0x848];
@@ -36,7 +39,7 @@ void Rva010E75C0FXParticleSystemManager::Rva00339330LoadFXParticleSystem(
 {
 	reset();
 	INI ini;
-	ini.load(AsciiString("Data\\INI\\FXParticleSystem.ini"),
+	ini.loadBlock(AsciiString("Data\\INI\\FXParticleSystem.ini"),
 		AsciiString("FXParticleSystem"),
-		AsciiString(name), 1, 0);
+		AsciiString(name), INI_LOAD_OVERWRITE, 0);
 }

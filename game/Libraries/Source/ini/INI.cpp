@@ -194,7 +194,7 @@ public:
 	~INI();
 
 	void load( AsciiString filename, INILoadType loadType, Xfer *pXfer );
-	bool load( AsciiString file, AsciiString block, AsciiString name, int loadType, int reload );
+	bool loadBlock( AsciiString filename, AsciiString blockType, AsciiString blockName, INILoadType loadType, Xfer *pXfer );
 	void load( AsciiString filename, int loadType, Xfer *pXfer, void (*parse)( INI *ini ) );
 	void loadDirectory( AsciiString dirName, bool subdirs, INILoadType loadType, Xfer *pXfer, int );
 
@@ -1403,12 +1403,13 @@ void INI::load( AsciiString filename, INILoadType loadType, Xfer *pXfer )
 
 }  // end load
 
-bool INI::load(AsciiString file, AsciiString block,
-	AsciiString name, int loadType, int reload)
+// EA's name: BFME 2's worldbuilder.exe has INI::loadBlock in this function's assertion.
+bool INI::loadBlock( AsciiString filename, AsciiString blockType, AsciiString blockName,
+	INILoadType loadType, Xfer *pXfer )
 {
 	setFPMode();
-	s_xfer = (Xfer *)reload;
-	prepFile(file, (INILoadType)loadType);
+	s_xfer = pXfer;
+	prepFile(filename, loadType);
 	bool eof = false;
 
 	try
@@ -1416,9 +1417,9 @@ bool INI::load(AsciiString file, AsciiString block,
 		while (m_endOfFile == eof)
 		{
 			readLine();
-			if (isDeclarationOfType(block, name, m_buffer))
+			if (isDeclarationOfType(blockType, blockName, m_buffer))
 			{
-				parseLine(file);
+				parseLine(filename);
 				return true;
 			}
 		}

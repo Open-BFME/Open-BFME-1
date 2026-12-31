@@ -95,6 +95,7 @@ public:
 
 public:
 	MemoryReadFile( char *data, Int size );
+	static File *Open( char *data, Int size );
 
 private:
 	char *m_data;			// +0x14
@@ -115,8 +116,9 @@ MemoryReadFile::MemoryReadFile( char *data, Int size )
 	setName( "<MemoryReadFile>" );
 }
 
-// ?createMemoryReadFile@@YAPAVFile@@PADH@Z
-File *createMemoryReadFile( char *data, Int size )
+// ?Open@MemoryReadFile@@SAPAVFile@@PADH@Z
+// EA's name: BFME 2's worldbuilder.exe has MemoryReadFile::Open in this function's assertion.
+File *MemoryReadFile::Open( char *data, Int size )
 {
 	if( data == NULL && size != 0 )
 	{
@@ -474,7 +476,7 @@ char *MemoryWriteFile::Rva009CB1F0TakeData( Int *size )
 	return data;
 }
 
-// Retail 0x009CB5F0, the write counterpart of createMemoryReadFile.
+// Retail 0x009CB5F0, the write counterpart of MemoryReadFile::Open.
 File *Rva009CB5F0CreateMemoryWriteFile( const char *name )
 {
 	return new MemoryWriteFile( name );

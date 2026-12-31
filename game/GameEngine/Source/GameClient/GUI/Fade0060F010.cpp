@@ -158,7 +158,7 @@ class File
 public:
 	virtual ~File();
 };
-extern File *createMemoryReadFile( char *data, int size );
+class MemoryReadFile { public: static File *Open( char *data, int size ); };
 
 class Gen009D8CA0 : public Xfer
 {
@@ -259,7 +259,7 @@ void Rva003C48E0::rva003C48E0()
 	if( m_size == 0 )
 		return;
 
-	File *file = createMemoryReadFile( m_data, m_size );
+	File *file = MemoryReadFile::Open( m_data, m_size );
 	if( file == 0 )
 		return;
 

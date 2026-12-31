@@ -235,7 +235,7 @@ public:
 	virtual void unlock();
 };
 
-File *createMemoryReadFile(char *data, int size);
+class MemoryReadFile { public: static File *Open( char *data, int size ); };
 
 class Gen009D8CA0
 {
@@ -381,7 +381,7 @@ void MilesAudioManager::rva006B7AE0(void)
 	dataSize = 0;
 	char *data = rva006B7AE0TakeECData(
 		reinterpret_cast<MemoryWriteFile *>(saveData), &dataSize);
-	File *file = createMemoryReadFile(data, dataSize);
+	File *file = MemoryReadFile::Open(data, dataSize);
 	try
 	{
 		Gen009D8CA0 reader(0, 0, 0);
