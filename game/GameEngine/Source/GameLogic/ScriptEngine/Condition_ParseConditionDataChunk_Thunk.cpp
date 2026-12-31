@@ -1,7 +1,5 @@
 // ?ParseConditionDataChunk@Condition@@SA_NAAVDataChunkInput@@PAUDataChunkInfo@@PAX@Z
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME: clean C++ reconstruction of Condition::ParseConditionDataChunk.
 //
 // The retail BFME parser uses the 0x4c-byte Condition layout and scans the
@@ -19,31 +17,14 @@ extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
 
 class BfmeStringLiteralBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	BfmeStringLiteralBase(const char *text);
 	~BfmeStringLiteralBase();
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString(const char *text)
-	{
-		((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(text);
-	}
-	BFMERetailAsciiString(const BFMERetailAsciiString &text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	__forceinline void set(const BFMERetailAsciiString & a0) { union { void (*raw)(); void (BFMERetailAsciiString::*call)(const BFMERetailAsciiString &); } u; u.raw = __identifier("?set@?$StringBase@D@@QAEXABV1@@Z"); (this->*u.call)(a0); }
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
-
-typedef BFMERetailAsciiString AsciiString;
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct DataChunkInfo
 {
@@ -93,7 +74,7 @@ public:
 
 	__forceinline void friend_setString(const AsciiString &text)
 	{
-		BFMERetailAsciiString *dst = &m_string;
+		AsciiString *dst = &m_string;
 		dst->set(text);
 	}
 

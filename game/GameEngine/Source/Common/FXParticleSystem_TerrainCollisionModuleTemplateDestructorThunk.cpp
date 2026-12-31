@@ -1,11 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: TerrainCollisionModuleTemplate dtor, clean C++.
 //
 // Template derives from CategoryModuleTemplate<8> (offset 0, size 0xc) and from
 // TerrainCollisionModuleInfo (offset 0xc). MSVC inlines both base destructors:
-// ~TerrainCollisionModuleInfo releases its BFMERetailAsciiString at +4 and restores the
+// ~TerrainCollisionModuleInfo releases its AsciiString at +4 and restores the
 // TerrainCollisionModuleInfoBase vptr, then ~CategoryModuleTemplate<8> restores
 // its two vptrs. The `this ? this + 4 : 0` adjustor in ~CategoryModuleTemplate<8>
 // is retail's own shape (see CategoryModuleTemplate07DestructorThunk.cpp) and
@@ -16,14 +14,7 @@
 // AsciiString, not the WWLib Buffer whose own destructor is the 40-byte
 // body at 0x009E1E30, so name it the way the other lifted ModuleData
 // destructors already do.
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern "C" const void *__identifier("??_7?$CategoryModuleInfo@$07@FXParticleSystem@@6B@")[];
 extern "C" const void *__identifier("??_7ModuleTemplate@FXParticleSystem@@6B@")[];
@@ -65,7 +56,7 @@ class __declspec(novtable) TerrainCollisionModuleTemplateInfo : public TerrainCo
 public:
 	virtual ~TerrainCollisionModuleTemplateInfo() {}
 private:
-	BFMERetailAsciiString m_buffer;
+	AsciiString m_buffer;
 };
 
 class __declspec(novtable) TerrainCollisionModuleTemplate

@@ -2,8 +2,6 @@
 // Retail resets the SubsystemInterface subobject first, then destroys the
 // tree range, waypoint list, filename, boundary vector, and base subobject.
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 #include <new>
 
@@ -76,18 +74,7 @@ public:
 	TerrainVectorElement *m_capacity;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer();
-};
-
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Member48
 {
@@ -136,7 +123,7 @@ private:
 	bool m_waterGridEnabled;
 	char m_pad39[3];
 	int m_field3c;
-	BFMERetailAsciiString m_filenameString;
+	AsciiString m_filenameString;
 	bool m_bridgeDamageStatesChanged;
 	char m_pad45[3];
 	Member48 m_list;

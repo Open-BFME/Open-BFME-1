@@ -1,5 +1,3 @@
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Fourteen unclaimed 8- and 9-byte forwarders that set up `this` for an
 // already-matched member and tail-jump into it:
 //
@@ -75,26 +73,7 @@ void Rva008FF900Forward( BfmeThingCFB *target ) { target->bfmeGoCFB(); }
 // its ILT stub); 0x0087EF90 destroys an AsciiString at +0x1C, whose inline
 // destructor is the tail call into the matched releaseBuffer (0x00887940).
 class StringClass { public: const StringClass &operator=( const char *text ); };
-class BFMERetailAsciiString
-{
-public:
-
-public:
-	void releaseBuffer();
-	char *m_text;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString() { }
-	~BfmeRetString() { releaseBuffer(); }
-};
-
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva009221F0Named { public: void setName( const char *name ); char m_lead[ 0x1C ]; StringClass m_name; };
 void Rva009221F0Named::setName( const char *name ) { m_name = name; }

@@ -45,21 +45,7 @@ public:
 
 extern const char g_bfmeEmptyAscii[];
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const
-	{
-		return m_data ? (const char *)m_data + 8 : g_bfmeEmptyAscii;
-	}
-
-private:
-	void releaseBuffer();
-
-	void *m_data;
-};
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // The list element (copy constructor at 0x00762E80): system id, bone index,
 // bone name and two scalars.
@@ -70,7 +56,7 @@ public:
 
 	ParticleSystemID m_id;
 	int m_boneIndex;
-	BFMERetailAsciiString m_boneName;
+	AsciiString m_boneName;
 	int m_0c;
 	char m_10;
 };

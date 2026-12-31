@@ -4,15 +4,7 @@
 // declaration order, followed by one more string built from "bordercloud"
 // after which nothing else can throw.
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) { }
-	BFMERetailAsciiString(const char *s);                      ///< pinned 0x00888BC0
-	~BFMERetailAsciiString();                                  ///< pinned 0x0000D828
-
-	void *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class BfmeThingRefEQ
 {
@@ -98,7 +90,7 @@ class BfmeCloudSetEQ
 public:
 	BfmeCloudSetEQ();
 
-	BFMERetailAsciiString m_s000;
+	AsciiString m_s000;
 	unsigned int m_at004;
 	unsigned int m_at008;
 	unsigned int m_at00C;
@@ -106,33 +98,33 @@ public:
 	unsigned int m_at014;
 	unsigned int m_at018;
 	unsigned int m_at01C;
-	BFMERetailAsciiString m_s020;
+	AsciiString m_s020;
 	BfmeCloudBlockEQ m_b024;
 	BfmeCloudBlockEQ m_b038;
 	BfmeCloudBlockEQ m_b04C;
 	unsigned int m_at060;
 	unsigned int m_at064;
 	unsigned int m_at068;
-	BFMERetailAsciiString m_s06C;
-	BFMERetailAsciiString m_s070;
-	BFMERetailAsciiString m_s074;
-	BFMERetailAsciiString m_s078;
-	BFMERetailAsciiString m_s07C;
-	BFMERetailAsciiString m_s080;
-	BFMERetailAsciiString m_s084;
-	BFMERetailAsciiString m_s088;
-	BFMERetailAsciiString m_s08C;
-	BFMERetailAsciiString m_s090;
-	BFMERetailAsciiString m_s094;
-	BFMERetailAsciiString m_s098;
+	AsciiString m_s06C;
+	AsciiString m_s070;
+	AsciiString m_s074;
+	AsciiString m_s078;
+	AsciiString m_s07C;
+	AsciiString m_s080;
+	AsciiString m_s084;
+	AsciiString m_s088;
+	AsciiString m_s08C;
+	AsciiString m_s090;
+	AsciiString m_s094;
+	AsciiString m_s098;
 	unsigned int m_at09C;
 	unsigned int m_at0A0;
 	unsigned int m_at0A4;
 	unsigned int m_at0A8;
 	unsigned int m_at0AC;
 	unsigned int m_at0B0;
-	BFMERetailAsciiString m_s0B4;
-	BFMERetailAsciiString m_s0B8;
+	AsciiString m_s0B4;
+	AsciiString m_s0B8;
 	unsigned int m_at0BC;
 	unsigned int m_at0C0;
 	unsigned int m_at0C4;
@@ -146,8 +138,8 @@ public:
 	BfmeThingRefEQ m_r0E4;
 	BfmeThingRefEQ m_r0E8;
 	BfmeThingRefEQ m_r0EC;
-	BFMERetailAsciiString m_s0F0;
-	BFMERetailAsciiString m_s0F4;
+	AsciiString m_s0F0;
+	AsciiString m_s0F4;
 	unsigned int m_at0F8;
 	unsigned int m_at0FC;
 	unsigned int m_at100;
@@ -156,8 +148,8 @@ public:
 	unsigned int m_at10C;
 	unsigned int m_at110;
 	unsigned int m_at114;
-	BFMERetailAsciiString m_s118;
-	BFMERetailAsciiString m_s11C;
+	AsciiString m_s118;
+	AsciiString m_s11C;
 	unsigned int m_at120;
 	unsigned int m_at124;
 	unsigned int m_at128;

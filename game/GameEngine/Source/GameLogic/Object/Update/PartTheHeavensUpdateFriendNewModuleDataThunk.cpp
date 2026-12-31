@@ -75,14 +75,7 @@ public:
 	Rva0006AA90Element *m_current;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva000299E10String
 {
@@ -90,7 +83,7 @@ public:
 	Rva000299E10String() {}
 	~Rva000299E10String() {}
 
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 };
 
 class Rva000299E10Record

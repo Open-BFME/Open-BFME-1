@@ -58,15 +58,7 @@ private:
 	unsigned int m_body;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) { }
-	~BFMERetailAsciiString();
-
-	void *m_data;
-};
-
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // These declarations name the matched bodies behind the retail callback ILTs.
 extern "C" void __identifier("??0IPEnumeration@@QAE@XZ")();
@@ -87,7 +79,6 @@ private:
 	unsigned int m_words[2];
 };
 
-
 class GlobalWeatherSystem : public SubsystemInterface, public BfmeBaseVUQ
 {
 public:
@@ -98,7 +89,7 @@ private:
 	unsigned int m_at10;
 	unsigned int m_at14;
 	AttributeHandleStandIn m_buffer;                                     ///< +0x18
-	BFMERetailAsciiString m_str;                               ///< +0x1C
+	AsciiString m_str;                               ///< +0x1C
 	unsigned int m_at20;
 	unsigned int m_at24;                                       ///< +0x24, untouched
 	    // Preserve the established element type and count while spelling the

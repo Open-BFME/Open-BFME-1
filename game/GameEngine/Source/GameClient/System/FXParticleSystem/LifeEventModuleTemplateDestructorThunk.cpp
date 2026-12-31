@@ -1,17 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // Open-BFME5: LifeEventModuleTemplate destructor.
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 namespace FXParticleSystem
 {
@@ -64,7 +55,7 @@ public:
 	virtual ~LifeEventModuleTemplateInfo() {}
 
 private:
-	BFMERetailAsciiString m_buffer;
+	AsciiString m_buffer;
 };
 
 class __declspec(novtable) LifeEventModuleTemplate

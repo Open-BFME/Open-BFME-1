@@ -10,8 +10,6 @@ extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")()
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?update@Rva0038DA10GameLogic@@UAEXH@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -47,7 +45,7 @@ extern "C" void __identifier("?update@Rva0038DA10GameLogic@@UAEXH@Z")() throw(..
 //   0x00387480/66B and 0x000CEBD0/66B: STLport int-list-base clear/destroy;
 //     sentinel next links are walked and 0x0C-byte nodes are deallocated.
 //     Their ILTs are 0x0000CD1F/0x0000E68D.
-//   0x000658A0/149B: matched STLport vector<BFMERetailAsciiString> teardown;
+//   0x000658A0/149B: matched STLport vector<AsciiString> teardown;
 //     three pointer fields and each four-byte string releases its buffer.
 //     Its ILT is 0x00026AB2.
 //   0x003894E0/126B: the third STLport int-key hash-map teardown; ILT
@@ -55,7 +53,7 @@ extern "C" void __identifier("?update@Rva0038DA10GameLogic@@UAEXH@Z")() throw(..
 //     callback receives node+0x08 and its node size is 0x10.
 //   0x00387FB0/45B: three-pointer int-vector base destructor, ILT 0x000392AC.
 //     0x00386080/8B adds 0x18 to ecx and tail-jumps to the matched
-//     BFMERetailAsciiString::releaseBuffer body at 0x00887940, ILT 0x0002A8E2.
+//     AsciiString::releaseBuffer body at 0x00887940, ILT 0x0002A8E2.
 //   0x003643C0/137B is the existing matched Gen_003643C0 destructor, ILT
 //     0x0000B5CD.  0x0038D000/112B is the existing matched
 //     Gen_0038D000::bfmeClear body, ILT 0x00041641.  The existing matched
@@ -180,7 +178,6 @@ public:
 	int *m_end;
 };
 
-
 class Gen_003643C0 : public Snapshot
 {
 public:
@@ -216,7 +213,6 @@ public:
 	BFME_TABLE_SLOT( tableSlot07, SubsystemInterface, "?unidentifiedSlot07@SubsystemInterface@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
-
 
 class BfmeBackground
 {
@@ -373,18 +369,7 @@ private:
 
 #pragma comment(linker, "/alternatename:??1Rva00387480IntList@@QAE@XZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ")
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString(void)
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer(void);                                // 0x00887940
-	void *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva000658A0AsciiVector
 {
@@ -392,9 +377,9 @@ public:
 	~Rva000658A0AsciiVector(void);
 
 private:
-	BFMERetailAsciiString *m_start;
-	BFMERetailAsciiString *m_finish;
-	BFMERetailAsciiString *m_endOfStorage;
+	AsciiString *m_start;
+	AsciiString *m_finish;
+	AsciiString *m_endOfStorage;
 };
 
 class Rva003894E0HashMap
@@ -428,7 +413,7 @@ public:
 
 private:
 	unsigned int m_prefix[6];                    // +0x00 .. +0x14
-	BFMERetailAsciiString m_string;              // +0x18; tail dtor adds 0x18
+	AsciiString m_string;              // +0x18; tail dtor adds 0x18
 };
 
 class Rva000CEBD0IntListState
@@ -503,18 +488,18 @@ private:
 	Rva0038E950HashMap m_hash0C;                      // +0x0C
 	Rva0038EA00HashMap m_controlBarOverrides;                      // +0x20
 	Rva00387480IntList m_list4C;                     // +0x4C
-	BFMERetailAsciiString m_string50;                 // +0x50
+	AsciiString m_string50;                 // +0x50
 	Rva000658A0AsciiVector m_vector54;                // +0x54
-	BFMERetailAsciiString m_scriptHulkMaxLifetimeOverride;                 // +0x60
-	BFMERetailAsciiString m_string64;                 // +0x64
+	AsciiString m_scriptHulkMaxLifetimeOverride;                 // +0x60
+	AsciiString m_string64;                 // +0x64
 	unsigned char m_pad68[8];                         // +0x68
-	BFMERetailAsciiString m_string70;                 // +0x70
+	AsciiString m_string70;                 // +0x70
 	unsigned char m_pad74[4];                         // +0x74
-	BFMERetailAsciiString m_string78;                 // +0x78
-	BFMERetailAsciiString m_string7C;                 // +0x7C
-	BFMERetailAsciiString m_string80;                 // +0x80
-	BFMERetailAsciiString m_string84;                 // +0x84
-	BFMERetailAsciiString m_string88;                 // +0x88
+	AsciiString m_string78;                 // +0x78
+	AsciiString m_string7C;                 // +0x7C
+	AsciiString m_string80;                 // +0x80
+	AsciiString m_string84;                 // +0x84
+	AsciiString m_string88;                 // +0x88
 	unsigned char m_pad8C[0x18];                      // +0x8C
 	BfmeBackground *m_background;                     // +0xA4
 	unsigned char m_padA8[8];                         // +0xA8

@@ -230,20 +230,12 @@ public:
 // is above. Its first member uses the retail AsciiString literal constructor,
 // and its two following members are vector headers. The owning class name is
 // not proven, so the constructor keeps its retail address-derived name.
-class BFMERetailAsciiString
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+class BfmeCtorString : public AsciiString
 {
 public:
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString(void);
-	void releaseBuffer(void);
-
-	void *m_data;
-};
-
-class BfmeCtorString : public BFMERetailAsciiString
-{
-public:
-	BfmeCtorString(const char *text) : BFMERetailAsciiString(text) {}
+	BfmeCtorString(const char *text) : AsciiString(text) {}
 };
 
 class Gen_00366B90 : public BfmeBaseR_003643C0

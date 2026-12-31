@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // Two members destroyed in reverse declaration order: the reference at +0x20
 // first, then the string at +0x8. The unwind state counts DOWN, 1 then 0, which
@@ -21,28 +19,7 @@
 // to be declared dllimport; without that the call comes out as a direct e8.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
 
-class BFMERetailAsciiString
-{
-public:
-
-
-public:
-	void releaseBuffer();
-
-	char *m_data;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetStringOneRingPenaltyUpdateModuleDataDestructorThunk : public BFMERetailAsciiString
-{
-public:
-	BfmeRetStringOneRingPenaltyUpdateModuleDataDestructorThunk() { }
-	~BfmeRetStringOneRingPenaltyUpdateModuleDataDestructorThunk() { releaseBuffer(); }
-};
-
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class RefCountedThing
 {
@@ -94,7 +71,7 @@ public:
 
 private:
 	unsigned char m_gap0[0x04];
-	BfmeRetStringOneRingPenaltyUpdateModuleDataDestructorThunk m_name;
+	AsciiString m_name;
 	unsigned char m_gap1[0x14];
 	ThingRef m_ref;
 

@@ -45,14 +45,7 @@ struct ParticleUplinkTenWordsC
 
 struct ParticleUplinkMapValue { unsigned int m_words[4]; };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString();
-private:
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
@@ -84,8 +77,8 @@ private:
 	unsigned char m_flag9C;
 	unsigned char m_pad9D[3];
 	std::map<unsigned int, ParticleUplinkMapValue> m_ownedValues;
-	BFMERetailAsciiString m_nameAC;
-	BFMERetailAsciiString m_nameB0;
+	AsciiString m_nameAC;
+	AsciiString m_nameB0;
 };
 
 // ??0ParticleUplinkCannonUpdateModuleData@@QAE@XZ

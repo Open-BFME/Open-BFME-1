@@ -4,8 +4,6 @@ extern "C" void __identifier("?DoXfer@Team@@MAEXAAVXfer@@@Z")() throw(...);
 extern "C" void __identifier("?loadPostProcess@Team@@MAEXXZ")() throw(...);
 extern "C" void __identifier("?name@Rva000F44B0Named@@QBEPBDXZ")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ??1Team@@MAE@XZ, retail RVA 0x000F4250 (480 bytes).
 //
 // The public Team declaration is the Zero Hour layout.  BFME's constructor,
@@ -18,7 +16,6 @@ extern "C" void __identifier("?name@Rva000F44B0Named@@QBEPBDXZ")() throw(...);
 
 class Team;
 class Player;
-
 
 // The calls below are incremental-link thunks at the exact retail call sites.
 // The receiver and argument types are carried by the local shims; their
@@ -208,27 +205,7 @@ public:
 
 // This is the one-pointer BFME StringBase object at Team+0x18.  Its private
 // releaseBuffer spelling is already pinned to the canonical WWLib body.
-class BFMERetailAsciiString
-{
-public:
-
-
-public:
-	void releaseBuffer();
-	void *m_data;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString() { }
-	~BfmeRetString() { releaseBuffer(); }
-};
-
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // Only the fields used by this destructor are laid out on the global objects.
 class ScriptEngine
@@ -279,7 +256,7 @@ private:
 	Rva000F4250MemberCall *m_firstMember;    // +0x0c
 	Team *m_previous;                        // +0x10
 	Team *m_next;                             // +0x14
-	BfmeRetString m_state;           // +0x18
+	AsciiString m_state;           // +0x18
 	Rva000F4250Hash m_hash;                  // +0x1c
 	unsigned char m_unmodelled[ 0xec - 0x30 ];
 	Rva000F4250RelationMap *m_teamRelations; // +0xec

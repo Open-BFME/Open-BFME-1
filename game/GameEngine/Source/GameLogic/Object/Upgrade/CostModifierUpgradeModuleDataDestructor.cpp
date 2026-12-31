@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // Five-member destructor at retail 0x002D4C00.
 
@@ -26,27 +24,7 @@ namespace _STL
 	};
 }
 
-class BFMERetailAsciiString
-{
-public:
-
-
-public:
-	void releaseBuffer();
-	char *m_data;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetStringCostModifierUpgradeModuleDataDestructor : public BFMERetailAsciiString
-{
-public:
-	BfmeRetStringCostModifierUpgradeModuleDataDestructor() { }
-	~BfmeRetStringCostModifierUpgradeModuleDataDestructor() { releaseBuffer(); }
-};
-
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // The four-byte member at +0x70: retail calls retail RVA 0x0039D550 from this
 // destructor, matched as AttributeHandleStandIn, so the member is spelled with
@@ -121,7 +99,7 @@ private:
 	AttributeHandleStandIn m_memberC;
 	Gen002D4C00Vector m_vector;
 	unsigned char m_flags[4];
-	BfmeRetStringCostModifierUpgradeModuleDataDestructor m_string;
+	AsciiString m_string;
 };
 
 // ??1CostModifierUpgradeModuleData@@UAE@XZ

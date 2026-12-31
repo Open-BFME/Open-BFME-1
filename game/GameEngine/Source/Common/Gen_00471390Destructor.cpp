@@ -4,8 +4,6 @@ extern "C" void __identifier("?initialize@ElvenTextAssets00471900@@QAEXXZ")() th
 extern "C" void __identifier("?draw@Rva00470C90@@QAEXPAVText00470C90@@PBUICoord2D@@I@Z")() throw(...);
 extern "C" void __identifier("?getField74@Rva00471460@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?get@Rva00471470Owner@@QBEHXZ")() throw(...);
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // The deleting-destructor caller at 0x00471850 pairs this body with the
 // credited constructor at 0x00471390.  The vtable at 0x010F756C identifies
@@ -34,26 +32,7 @@ public:
   virtual ~BfmeOwnedWB();
 };
 
-class BFMERetailAsciiString {
-public:
-
-  void releaseBuffer();
-
-private:
-  char *m_data;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString() { }
-	~BfmeRetString() { releaseBuffer(); }
-};
-
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct BfmePointerVectorWB {
   BfmeOwnedWB **m_start;
@@ -100,7 +79,7 @@ private:
   BfmePointerVectorWB m_second;
   BfmeOwnedWB *m_owned;
   int m_unused;
-  BfmeRetString m_name;
+  AsciiString m_name;
   char m_tail[0x10];
 };
 

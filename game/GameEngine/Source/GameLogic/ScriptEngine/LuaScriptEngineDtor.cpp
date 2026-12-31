@@ -41,11 +41,7 @@ struct Gen_002df780
 	unsigned char m_padding[3];
 };
 
-struct BFMERetailAsciiString
-{
-	void *m_data;
-	~BFMERetailAsciiString();
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct Mem00887940
 {
@@ -61,7 +57,7 @@ struct Gen002E1260
 
 struct Gen20
 {
-	BFMERetailAsciiString m_string;
+	AsciiString m_string;
 	char m_padding[4];
 	_STL::vector<Gen002E1260> m_vector;
 };

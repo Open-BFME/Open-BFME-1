@@ -44,12 +44,7 @@ public:
 	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
 };
 
-struct BFMERetailAsciiString
-{
-	~BFMERetailAsciiString();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class OCLSpecialPowerModuleData
 	: public BfmeSpecialPowerModuleDataBase
@@ -68,7 +63,7 @@ private:
 	_STL::vector<Upgrades> m_upgradeOCL;             // +0x210
 	const void *m_defaultOCL;                       // +0x21c
 	unsigned int m_createLoc;                       // +0x220
-	_STL::vector<BFMERetailAsciiString> m_names;    // +0x224
+	_STL::vector<AsciiString> m_names;    // +0x224
 };
 
 typedef char OCLModuleDataSizeMustBe230[

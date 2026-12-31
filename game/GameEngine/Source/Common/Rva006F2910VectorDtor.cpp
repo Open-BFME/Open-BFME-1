@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include <memory>
@@ -8,23 +6,12 @@
 #include <vector>
 #undef private
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString(void)
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer(void);
-	void *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct Rva006F2910Element
 {
-	BFMERetailAsciiString first;
-	BFMERetailAsciiString second;
+	AsciiString first;
+	AsciiString second;
 	unsigned char padding[0x30];
 };
 
