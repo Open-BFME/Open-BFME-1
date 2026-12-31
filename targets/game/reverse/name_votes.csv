@@ -8098,3 +8098,9 @@ game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|v,9b8d73cc5f
 game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,70774b688cadd0a765069291,claude-opus,20261231060419-f42c99,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,ff42bc4f0ba21404eff02461,claude-opus,20261231060419-f42c99,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,a94cb6215949d59136a629f4,claude-opus,20261231060419-f42c99,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeSet|s,00bebd930e4e0303496cad32,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|s,5a99a0591e8bbe249a3999a7,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|v,d36359eac9a186e1d5674180,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#2|s,d2a70e508890571d471d1f83,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#3|s,1a7d0e4585be7bb1a4ec2b56,claude-opus,20261231060425-1e2efa,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|local|bfmeFind|p,bc4a2877660d1a4481305c0b,claude-opus,20261231060425-1e2efa,2026-12-31
