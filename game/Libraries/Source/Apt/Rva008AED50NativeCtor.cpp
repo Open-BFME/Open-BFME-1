@@ -3,7 +3,7 @@
 // fingerprints (AptValue::toInteger, an AptValue-family float coercion, a
 // global GFx-style argument stack) place this in the same proprietary
 // Scaleform/ActionScript glue family as the blocked body at 0x008B2C60.
-// Globals per retail: 0x013377D8 (g_bfmeHolderBU), 0x01338750/0x01338748
+// Globals per retail: 0x013377D8 (gpPool), 0x01338750/0x01338748
 // (global argument array base/count), 0x013379BC (g_bfmeFallbackDB).
 
 class AptValue
@@ -48,7 +48,7 @@ struct BfmePickWorld1284
 	int m_baseY;                             // +0x1278
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;     // retail 0x013377D8
+extern BfmePickWorld1284 *gpPool;     // retail 0x013377D8
 // The argument array pointer 0x01338750 is the member at +8 of that stack.
 struct Rva008AE770Stack { int m_count; int m_04; AptValue **m_08;
 	AptValue *top(int i) { AptValue **base = m_08; return base[m_count - i]; } };     // retail 0x01338748
@@ -60,38 +60,38 @@ void *Rva008AED50Ctor(Rva008AED50Obj *obj, int argc)
 {
 	obj->bfmeRva008AED50Refresh();
 
-	g_bfmeHolderBU->m_target = obj;
-	g_bfmeHolderBU->m_fallbackX = 0.0f;
-	g_bfmeHolderBU->m_fallbackY = 0.0f;
-	g_bfmeHolderBU->m_rectA = -9999.0f;
-	g_bfmeHolderBU->m_rectB = -9999.0f;
-	g_bfmeHolderBU->m_rectC = -9999.0f;
-	g_bfmeHolderBU->m_rectD = -9999.0f;
+	gpPool->m_target = obj;
+	gpPool->m_fallbackX = 0.0f;
+	gpPool->m_fallbackY = 0.0f;
+	gpPool->m_rectA = -9999.0f;
+	gpPool->m_rectB = -9999.0f;
+	gpPool->m_rectC = -9999.0f;
+	gpPool->m_rectD = -9999.0f;
 
 	if (argc == 0 || !Rva008AE770TheStack.top(1)->toInteger())
 	{
-		g_bfmeHolderBU->m_fallbackX = (float)g_bfmeHolderBU->m_baseX - obj->m_field20;
-		g_bfmeHolderBU->m_fallbackY = (float)g_bfmeHolderBU->m_baseY - obj->m_field24;
+		gpPool->m_fallbackX = (float)gpPool->m_baseX - obj->m_field20;
+		gpPool->m_fallbackY = (float)gpPool->m_baseY - obj->m_field24;
 	}
 
 	if (argc > 0)
 	{
-		g_bfmeHolderBU->m_rectA = ((BfmeE1239 *)Rva008AE770TheStack.top(2))->bfmeF1239();
-		g_bfmeHolderBU->m_rectB = 0.0f;
-		g_bfmeHolderBU->m_rectC = 0.0f;
-		g_bfmeHolderBU->m_rectD = 0.0f;
+		gpPool->m_rectA = ((BfmeE1239 *)Rva008AE770TheStack.top(2))->bfmeF1239();
+		gpPool->m_rectB = 0.0f;
+		gpPool->m_rectC = 0.0f;
+		gpPool->m_rectD = 0.0f;
 	}
 	if (argc > 1)
 	{
-		g_bfmeHolderBU->m_rectB = ((BfmeE1239 *)Rva008AE770TheStack.top(3))->bfmeF1239();
+		gpPool->m_rectB = ((BfmeE1239 *)Rva008AE770TheStack.top(3))->bfmeF1239();
 	}
 	if (argc > 2)
 	{
-		g_bfmeHolderBU->m_rectC = ((BfmeE1239 *)Rva008AE770TheStack.top(4))->bfmeF1239();
+		gpPool->m_rectC = ((BfmeE1239 *)Rva008AE770TheStack.top(4))->bfmeF1239();
 	}
 	if (argc > 3)
 	{
-		g_bfmeHolderBU->m_rectD = ((BfmeE1239 *)Rva008AE770TheStack.top(5))->bfmeF1239();
+		gpPool->m_rectD = ((BfmeE1239 *)Rva008AE770TheStack.top(5))->bfmeF1239();
 	}
 
 	return g_bfmeFallbackDB;

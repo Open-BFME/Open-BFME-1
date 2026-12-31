@@ -62,15 +62,15 @@ struct BfmePickWorld1284
 	BfmeQuery1279 *m_query;
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 BfmeNestedBE *Rva008930C0AptLookup(int value)
 {
-	if (g_bfmeHolderBU)
+	if (gpPool)
 	{
-		if (g_bfmeHolderBU->m_query)
+		if (gpPool->m_query)
 		{
-			BfmeNestedBE *node = g_bfmeHolderBU->m_query->m_root;
+			BfmeNestedBE *node = gpPool->m_query->m_root;
 			if (node)
 			{
 				do
@@ -83,7 +83,7 @@ BfmeNestedBE *Rva008930C0AptLookup(int value)
 
 			BfmeNestedBE *newNode = new BfmeNestedBE(0x13, 0, 0);
 			newNode->setLookupFlags();
-			g_bfmeHolderBU->m_query->bfmeInsert1279(value, newNode);
+			gpPool->m_query->bfmeInsert1279(value, newNode);
 			return newNode;
 		}
 	}

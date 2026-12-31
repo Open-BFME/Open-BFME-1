@@ -5,7 +5,7 @@
 // independently ends RET8 and consumes both argument words.
 // Receiver reload after the calls and +0x122C adjustment are retail-proven.
 // Retail loads at +0x00 and +0x19 both read VA 0x013377D8, the
-// verified g_bfmeHolderBU pointer owned by AptInput.cpp.
+// verified gpPool pointer owned by AptInput.cpp.
 
 #include "AptAnimationPoolData.h"
 
@@ -16,18 +16,18 @@ public:
 };
 
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 extern char *g_bfmeArenaCursor;
 extern int g_bfmeB1038;
 void Rva00897110ArenaReadyThunk();
 
 void Rva00892000()
 {
-    if (g_bfmeHolderBU == 0)
+    if (gpPool == 0)
         return;
 
-    reinterpret_cast<AptAnimationPoolData *>(g_bfmeHolderBU)->bfmeClearHH();
+    reinterpret_cast<AptAnimationPoolData *>(gpPool)->bfmeClearHH();
     Rva00897110ArenaReadyThunk();
-    reinterpret_cast<BfmeSubF1038 *>(reinterpret_cast<char *>(g_bfmeHolderBU) + 0x122C)->bfmeAdd1038(g_bfmeB1038, 0);
+    reinterpret_cast<BfmeSubF1038 *>(reinterpret_cast<char *>(gpPool) + 0x122C)->bfmeAdd1038(g_bfmeB1038, 0);
     g_bfmeArenaCursor -= 0x60;
 }

@@ -21,14 +21,14 @@ struct Rva008A1DF0State;
 // retail 0x013377D8; defining spelling (BfmePicker1284.cpp), declared
 // incomplete here because only the pointer value is passed on.
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 extern void *Rva008A1DF0(Rva008A1DF0State *state, int unused);
 struct Rva008A1E80State;
 extern void *Rva008A1E80(Rva008A1E80State *state, int offset);
 
 void rva00891DE0RegisterChain()
 {
-	bfmeAppend(reinterpret_cast<int>(g_bfmeHolderBU),
+	bfmeAppend(reinterpret_cast<int>(gpPool),
 		reinterpret_cast<int>(&Rva008A1DF0),
 		reinterpret_cast<int>(&Rva008A1E80));
 }

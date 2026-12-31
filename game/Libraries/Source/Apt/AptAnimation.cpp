@@ -1063,7 +1063,7 @@ public:
 // retail 0x013377D8; defining spelling (AptInput.cpp), declared
 // incomplete here because only the physical field at +0x12a4 is read.
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 struct Rva008A1940Holder
 {
@@ -1091,7 +1091,7 @@ void AptAnimationPoolData::PreDestroy(void)
 
 	bucketOffset = 0;
 	counts[1] = 0;
-	for (; counts[1] < reinterpret_cast<Rva008A1940Holder *>(g_bfmeHolderBU)->timerCapacity;
+	for (; counts[1] < reinterpret_cast<Rva008A1940Holder *>(gpPool)->timerCapacity;
 		++counts[1], bucketOffset += 0x20)
 	{
 		if (reinterpret_cast<Rva008A1460Bucket *>(
@@ -1258,7 +1258,7 @@ void AptAnimationPoolData::tickIntervalTimers(int elapsed)
 {
 	Rva008CF740 *interpreter = (Rva008CF740 *)&Rva01338748State;
 	int left = m_tail.m_count;
-	for (int i = 0; i < reinterpret_cast<Rva008A1940Holder *>(g_bfmeHolderBU)->timerCapacity; ++i)
+	for (int i = 0; i < reinterpret_cast<Rva008A1940Holder *>(gpPool)->timerCapacity; ++i)
 	{
 		if (!recordAt(i).m_active)
 			continue;
@@ -1733,7 +1733,7 @@ void Rva008A1940Queue::flush()
                 int number = packed >> 17;
                 selector &= 0x7f;
                 if (it->field10.count > 0 && (packed & 0x3fc) == 4 && (selector & 7)) {
-                    if (it->field10.count > 1) Rva01338748State.primary.push((AptValue *)g_bfmeHolderBU->get());
+                    if (it->field10.count > 1) Rva01338748State.primary.push((AptValue *)gpPool->get());
                     if (selector == 4) number = -number;
                     Rva01338748State.primary.push((AptValue *)AptInteger::Create(number));
                 }

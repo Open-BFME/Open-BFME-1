@@ -100,7 +100,7 @@ public:
 
 BfmeNode1285 *bfmeFindDirectional1285(int direction, BfmeNode1285 *current, BfmeNode1285 *reference);
 
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 extern void *g_bfmeExtra1282;
 extern BfmeRoute1285 g_bfmeRouteTable1282[7];
 extern "C" int __identifier("bfmeObjDAE")[1];
@@ -146,7 +146,7 @@ private:
 							->bfmeFind1024((int)&g_bfmeRouteKeys1282[route[0]]);
 					if (node != 0) {
 						int encoded = ((route[1] & 0x7f) << 10) | 5;
-						reinterpret_cast<BfmeRouteManager1282 *>(g_bfmeHolderBU)
+						reinterpret_cast<BfmeRouteManager1282 *>(gpPool)
 							->bfmeSubmit1282(entry, reinterpret_cast<BfmeN1034 *>(node), 0, encoded);
 					}
 				}

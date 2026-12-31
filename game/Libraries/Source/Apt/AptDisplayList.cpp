@@ -223,8 +223,8 @@ struct Pool008BDE60
 	char m_pad014[0x126c - 0x14];
 	Node008BDE60 *m_126c;
 };
-extern "C" char *__identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A");
-#define Rva008A5380Holder __identifier("?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
+extern "C" char *__identifier("?gpPool@@3PAUBfmePickWorld1284@@A");
+#define Rva008A5380Holder __identifier("?gpPool@@3PAUBfmePickWorld1284@@A")
 #define POOL ((Pool008BDE60 *)Rva008A5380Holder)
 
 class BfmeThingBE
@@ -905,9 +905,9 @@ struct Rva008A5380List
 	BfmeNodeDX **m_items;
 	int m_count;
 };
-// retail 0x013377D8; its one definition is ?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A
+// retail 0x013377D8; its one definition is ?gpPool@@3PAUBfmePickWorld1284@@A
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 void BfmeSubmitter1283::create008BE760(int key, void *descriptorArg, int nameArg, int parentArg,
 	int replace, int value, BfmeNodeDX **output, int *created)
@@ -1024,9 +1024,9 @@ void BfmeSubmitter1283::create008BE760(int key, void *descriptorArg, int nameArg
 
 		if (kind == 13 || kind == 14)
 		{
-			Rva008A5380List *list = (Rva008A5380List *)((char *)g_bfmeHolderBU);
+			Rva008A5380List *list = (Rva008A5380List *)((char *)gpPool);
 			list->m_items[list->m_count] = node;
-			++((Rva008A5380List *)((char *)g_bfmeHolderBU))->m_count;
+			++((Rva008A5380List *)((char *)gpPool))->m_count;
 			node->retain();
 		}
 		else if (kind == 15)

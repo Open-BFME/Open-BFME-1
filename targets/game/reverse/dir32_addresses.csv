@@ -9391,7 +9391,6 @@ name,va
 ?g_bfmeHoldCW@@3PAVBfmeHoldCW@@A,0x012F706C
 ?g_bfmeHolderBU@@3PADA,0x013377D8
 ?g_bfmeHolderBU@@3PAUBfmeManager1282@@A,0x013377D8
-?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A,0x013377D8
 ?g_bfmeHolderBU@@3PAURva00892A00Holder@@A,0x013377D8
 ?g_bfmeHolderBU@@3PAURva008930C0Holder@@A,0x013377D8
 ?g_bfmeHolderBU@@3PAURva008A1940Holder@@A,0x013377D8

@@ -142,7 +142,7 @@ extern unsigned Rva008A5250LastKey;
 // retail 0x013377D8; defining spelling (AptInput.cpp), declared
 // incomplete here because only raw fields at +0x127c.. are read.
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 // Opaque Apt emit key at retail VA 0x0133853C: used only by address (see
 // targets/game/reverse/identity_evidence/0133853c-key.md). Retail holds 0,
 // so a one-byte BSS definition matches; the true bound is unevidenced.
@@ -161,14 +161,14 @@ Rva00899F00Base *axisEvent008A6CB0() {
     table->add((Rva8D0D80String *)key0133853C, integer);
     BfmeStrVKI key("fXAxisValue");
     if (event == 0x1f5) {
-        Rva8D0D80Value *x = (Rva8D0D80Value *)makeFloat(*(float *)((char *)g_bfmeHolderBU + 0x127c));
-        Rva8D0D80Value *y = (Rva8D0D80Value *)makeFloat(*(float *)((char *)g_bfmeHolderBU + 0x1280));
+        Rva8D0D80Value *x = (Rva8D0D80Value *)makeFloat(*(float *)((char *)gpPool + 0x127c));
+        Rva8D0D80Value *y = (Rva8D0D80Value *)makeFloat(*(float *)((char *)gpPool + 0x1280));
         table->add((Rva8D0D80String *)&key, x);
         key = "fYAxisValue";
         table->add((Rva8D0D80String *)&key, y);
     } else if (event == 0x1f6) {
-        Rva8D0D80Value *x = (Rva8D0D80Value *)makeFloat(*(float *)((char *)g_bfmeHolderBU + 0x128c));
-        Rva8D0D80Value *y = (Rva8D0D80Value *)makeFloat(*(float *)((char *)g_bfmeHolderBU + 0x1290));
+        Rva8D0D80Value *x = (Rva8D0D80Value *)makeFloat(*(float *)((char *)gpPool + 0x128c));
+        Rva8D0D80Value *y = (Rva8D0D80Value *)makeFloat(*(float *)((char *)gpPool + 0x1290));
         key = "fXAxisValue";
         table->add((Rva8D0D80String *)&key, x);
         key = "fYAxisValue";

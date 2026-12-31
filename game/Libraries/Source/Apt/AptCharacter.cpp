@@ -35,7 +35,7 @@ struct BfmePickWorld1284
 	void rva008A18C0();
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 // Member-flag masks for word values 0xC8..0xD9 (.rdata 0x01136808, 18
 // entries; 0x01136850 starts a float constant). The body indexes from the
 // first word value, so retail's operand is the biased base 0x011364E8.
@@ -83,7 +83,7 @@ void BfmeObject008AD350::setMember(BfmeString008AD350 *key, void *value, int ena
 
 		if (enabled == 0)
 		{
-			Rva008AD000 *members = (Rva008AD000 *)((char *)g_bfmeHolderBU + 0xA28);
+			Rva008AD000 *members = (Rva008AD000 *)((char *)gpPool + 0xA28);
 			if (members->has((int)value) == 0)
 				((Rva008ACFC0PointerRegistry *)members)->add((Rva008ACFC0RegisteredObject *)value);
 		}
@@ -712,7 +712,7 @@ void BfmeB1236::bfmeEmit1236(void *a, int unused, void *c)
 	{
 		BfmeQ1206 data;
 		((BfmeA1206 *)a)->bfmeGet1206(&data);
-		((BfmeThingLI *)(void *)g_bfmeHolderBU)->bfmeAddLI((BfmeItemLI *)this, (const BfmeDataLI *)&data);
+		((BfmeThingLI *)(void *)gpPool)->bfmeAddLI((BfmeItemLI *)this, (const BfmeDataLI *)&data);
 		m_bfme50->m_bfme20.bfmeAdd1038((int)a, (int)c);
 		return;
 	}
@@ -1280,7 +1280,7 @@ int rva008AE490(void *context, int value)
 				HolderThunk member;
 			} thunk;
 			thunk.raw = d_008a18c0;
-			(g_bfmeHolderBU->*thunk.member)();
+			(gpPool->*thunk.member)();
 		}
 		int result = reinterpret_cast<BfmeNode1220 *>(context)->bfmeTest1220(
 			reinterpret_cast<int *>(&secondName), 0);
@@ -1364,8 +1364,8 @@ AptValue *aptCreateChannels008AE7C0(Owner008AE7C0 *self,int argc) {
   ((BfmeSlotState1289*)result)->bfmeSetAxis1289(0,x,0);
   ((BfmeSlotState1289*)result)->bfmeSetAxis1289(1,y,0);
   if(g_bfmeDispatchEnabled1281 && flag0133781D) {
-   ((BfmePtrTable64_008A4B20*)((char *)g_bfmeHolderBU+0x924))->add((BfmeRef008A4B20*)result);
-   ((Rva008ACFC0PointerRegistry*)((char *)g_bfmeHolderBU+0xa28))->add((Rva008ACFC0RegisteredObject*)result);
+   ((BfmePtrTable64_008A4B20*)((char *)gpPool+0x924))->add((BfmeRef008A4B20*)result);
+   ((Rva008ACFC0PointerRegistry*)((char *)gpPool+0xa28))->add((Rva008ACFC0RegisteredObject*)result);
   }
  }
  return g_bfmeFallbackDB;
@@ -1691,10 +1691,10 @@ bool rva008AF650Implementation(Rva008AF650Object *object, BfmeStrVKI *key, AptVa
                 int enabled = value->toInteger();
                 text->m_bit3 = enabled;
                 if (enabled == 1) {
-                    Rva008A4BD0 *members = (Rva008A4BD0 *)((*(char **)&g_bfmeHolderBU) + 0x924);
+                    Rva008A4BD0 *members = (Rva008A4BD0 *)((*(char **)&gpPool) + 0x924);
                     if (!members->has((int)object)) {
                         ((BfmePtrTable64_008A4B20 *)members)->add((BfmeRef008A4B20 *)object);
-                        ((Rva008ACFC0PointerRegistry *)((*(char **)&g_bfmeHolderBU) + 0xa28))->add((Rva008ACFC0RegisteredObject *)object);
+                        ((Rva008ACFC0PointerRegistry *)((*(char **)&gpPool) + 0xa28))->add((Rva008ACFC0RegisteredObject *)object);
                     }
                 }
                 break;

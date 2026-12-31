@@ -22,7 +22,7 @@ class BfmeR1227
 };
 
 // Retail 0x013377D8: use the existing data owner; retain the local pointee view.
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 
 // BfmeOtherLP and BfmeThingLP are real classes (defined in
 // game/GameEngine/Source/Common/BfmeTwoHundredThirtyTwo.cpp); no header declares
@@ -54,7 +54,7 @@ void BfmeA1227::bfmeDump1227(void *a, int k)
 	for (i = 0; i < m_bfme04[k].m_bfme00; ++i) {
 		e = m_bfme04[k].m_bfme04[i];
 		if (e->m_bfme00 == 1)
-			reinterpret_cast<BfmeThingLP *>(g_bfmeHolderBU)->bfmePushLP(
+			reinterpret_cast<BfmeThingLP *>(gpPool)->bfmePushLP(
 				&e->m_bfme04,
 				reinterpret_cast<BfmeOtherLP *>(a),
 				reinterpret_cast<int>(g_bfmeExtra1282));

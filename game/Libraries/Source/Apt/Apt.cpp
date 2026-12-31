@@ -118,12 +118,12 @@ struct BfmePickWorld1284
     Rva00892A00Root *m_root;
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 // ?query@Rva00892A00@@YAXPAPAX0@Z
 void __cdecl Rva00892A00Query(void **firstResult, void **secondResult)
 {
-      BfmePickWorld1284 *holder = g_bfmeHolderBU;
+      BfmePickWorld1284 *holder = gpPool;
       if (!holder)
           return;
 
@@ -351,7 +351,7 @@ void Rva00894800(Gen_004659D0 *parameters)
 	g_bfmeTracker4310 = (BfmeTracker4310 *)new Rva008947A0Owner;
 	g_rva013377F0 = new Gen_uw_00893e70;
 	BfmeThingUEW *thing = new BfmeThingUEW((BfmeThingUEWConfig *)config);
-	g_bfmeHolderBU = (BfmePickWorld1284 *)thing;
+	gpPool = (BfmePickWorld1284 *)thing;
 	bfmeAppend((int)thing, (int)Rva008A1DF0, (int)Rva008A1E80);
 	bfmeArenaInit(0x800);
 	g_bfme1017H = 1;
@@ -439,7 +439,7 @@ struct BfmePickWorld1284;
 bool Rva00893670(const char *name)
 {
     if (name == 0) {
-        ((Rva008A0C20DwordSlot *)(*(char **)&g_bfmeHolderBU))->set(0);
+        ((Rva008A0C20DwordSlot *)(*(char **)&gpPool))->set(0);
         return true;
     }
     BfmeStrVKI value(name);
@@ -447,7 +447,7 @@ bool Rva00893670(const char *name)
         Rva008930C0AptLookup(0), 0, &value, 1, 1, 0);
     if (found == 0) return false;
     if (!found->Rva00893670Eligible()) return false;
-    ((Rva008A0C20DwordSlot *)(*(char **)&g_bfmeHolderBU))->set((int)found);
+    ((Rva008A0C20DwordSlot *)(*(char **)&gpPool))->set((int)found);
     return true;
 }
 
@@ -532,7 +532,7 @@ class Rva008A30A0Delete { public: ~Rva008A30A0Delete() { ((Rva008A30A0Object *)t
 void dup_00894A90(int mode)
 {
 	bfmeGoDWG();
-	((AptAnimationPoolData *)(*(char **)&g_bfmeHolderBU))->PreDestroy();
+	((AptAnimationPoolData *)(*(char **)&gpPool))->PreDestroy();
 	bfmeCall936F(1);
 
 	void *zero = 0;
@@ -559,8 +559,8 @@ void dup_00894A90(int mode)
 
 	g_rva01337810GcRoots->rva008A30C0();
 
-	delete (Rva008A2CF0Delete *)(*(char **)&g_bfmeHolderBU);
-	(*(char **)&g_bfmeHolderBU) = 0;
+	delete (Rva008A2CF0Delete *)(*(char **)&gpPool);
+	(*(char **)&gpPool) = 0;
 	delete (Rva008A30A0Delete *)g_registry01337814;
 
 	Rva00893410Block *data = g_String012D5140.block;
@@ -617,7 +617,7 @@ struct Rva00894660Value
 };
 struct Rva00894660Node { char pad[0x58]; Rva00894660Value *value; };
 struct Rva00894660Root { char pad[0x122c]; Rva00894660Node **nodes; char pad1230[8]; int count; };
-__forceinline Rva00894660Value *currentRva00894660Value() { return (*((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->nodes)->value; }
+__forceinline Rva00894660Value *currentRva00894660Value() { return (*((Rva00894660Root *)reinterpret_cast<char *>(gpPool))->nodes)->value; }
 __forceinline bool isTickAnimation(Rva00894660Value *value) { return value->kind == 0x12 && !value->isUndefined(); }
 // ?Rva00892A70@@YAHI@Z
 // Open BFME 2: Code/Libraries/Source/Apt/Apt.cpp.
@@ -630,10 +630,10 @@ static int Rva00892A70(unsigned elapsed)
     unsigned interval = state->movie->interval;
     while (elapsed >= interval)
     {
-        ((AptAnimationPoolData *)reinterpret_cast<char *>(g_bfmeHolderBU))->tickIntervalTimers(interval);
-        ((BfmeFilterWalk1236 *)&((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->nodes)->bfmeFilterWalk1236();
-        ((Rva008A1940Queue *)reinterpret_cast<char *>(g_bfmeHolderBU))->flush();
-        ((BfmeSlotDispatcher1281 *)reinterpret_cast<char *>(g_bfmeHolderBU))->bfmeFlushSlots1289();
+        ((AptAnimationPoolData *)reinterpret_cast<char *>(gpPool))->tickIntervalTimers(interval);
+        ((BfmeFilterWalk1236 *)&((Rva00894660Root *)reinterpret_cast<char *>(gpPool))->nodes)->bfmeFilterWalk1236();
+        ((Rva008A1940Queue *)reinterpret_cast<char *>(gpPool))->flush();
+        ((BfmeSlotDispatcher1281 *)reinterpret_cast<char *>(gpPool))->bfmeFlushSlots1289();
         g_bfmeTracker4310->rva00896710();
         elapsed -= interval;
         g_rva00891FA0Value += interval;
@@ -662,7 +662,7 @@ void bfmeRva00894660(unsigned elapsed)
         else
         {
             g_bfmeTracker4310->rva00896710();
-            ((Rva00894660Root *)reinterpret_cast<char *>(g_bfmeHolderBU))->count = 0;
+            ((Rva00894660Root *)reinterpret_cast<char *>(gpPool))->count = 0;
         }
     }
     ((Gen_008C6BC0 *)&Rva008AE770TheStack)->bfmeReset();
@@ -807,7 +807,7 @@ void Rva00894380()
                 {
                     unsigned word = *(unsigned *)thePlayback.m_cursor;
                     thePlayback.m_cursor += 4;
-                    ((BfmeJ1017 *)g_bfmeHolderBU)->bfmeInsert(word);
+                    ((BfmeJ1017 *)gpPool)->bfmeInsert(word);
                     break;
                 }
                 case 2:

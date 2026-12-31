@@ -81,7 +81,7 @@ struct BfmePickWorld1284
 	Rva008AD000 m_secondary;
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 extern void *g_bfmeExtra1282;
 extern unsigned char g_bfmeDispatchEnabled1281;
 extern unsigned char flag0133781D;
@@ -106,14 +106,14 @@ void BfmeSubmitter1283::bfmeRouteNode1282(BfmeNodeDX *node, int emit)
 	int type = *detail->m_type;
 	if (type == 4) {
 		for (int index = 0; index < 512; ++index) {
-			if (g_bfmeHolderBU->m_all.m_values[index] == (int)node)
+			if (gpPool->m_all.m_values[index] == (int)node)
 				return;
 		}
-		g_bfmeHolderBU->m_all.add((Rva008ACFC0RegisteredObject *)node);
+		gpPool->m_all.add((Rva008ACFC0RegisteredObject *)node);
 		return;
 	}
 	if (type == 5) {
-		if (g_bfmeHolderBU->m_secondary.has((int)node))
+		if (gpPool->m_secondary.has((int)node))
 			return;
 		BfmeFlagList1282 *flags = detail->m_flags;
 		if (emit != 0) {
@@ -125,7 +125,7 @@ void BfmeSubmitter1283::bfmeRouteNode1282(BfmeNodeDX *node, int emit)
 			return;
 		for (int index = 0; index < flags->m_count; ++index) {
 			if ((flags->m_entries[index].m_flags & 0x27cf8) != 0) {
-				((Rva008ACFC0PointerRegistry *)&g_bfmeHolderBU->m_secondary)->add(
+				((Rva008ACFC0PointerRegistry *)&gpPool->m_secondary)->add(
 					(Rva008ACFC0RegisteredObject *)node);
 				return;
 			}
@@ -133,8 +133,8 @@ void BfmeSubmitter1283::bfmeRouteNode1282(BfmeNodeDX *node, int emit)
 		return;
 	}
 	if (type == 2 && g_bfmeDispatchEnabled1281 == 1 && flag0133781D == 1) {
-		g_bfmeHolderBU->m_primary.add((BfmeRef008A4B20 *)node);
-		((Rva008ACFC0PointerRegistry *)&g_bfmeHolderBU->m_secondary)->add(
+		gpPool->m_primary.add((BfmeRef008A4B20 *)node);
+		((Rva008ACFC0PointerRegistry *)&gpPool->m_secondary)->add(
 			(Rva008ACFC0RegisteredObject *)node);
 	}
 }

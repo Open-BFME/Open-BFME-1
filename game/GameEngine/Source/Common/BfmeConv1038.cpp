@@ -153,7 +153,7 @@ public:
 };
 
 // Retail 0x013377D8: use the existing data owner; retain the local pointee view.
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 extern int g_bfmeB1038;
 // Retail 0x013378D4: use the existing data owner; retain the local pointee view.
 extern char *g_bfmeArenaCursor;
@@ -161,12 +161,12 @@ void bfmeFlush1038(void);
 
 void bfmeGo1038F(void)
 {
-	if (reinterpret_cast<BfmeAObj1038 *>(g_bfmeHolderBU) == 0)
+	if (reinterpret_cast<BfmeAObj1038 *>(gpPool) == 0)
 		return;
 
-	reinterpret_cast<BfmeAObj1038 *>(g_bfmeHolderBU)->bfmeStop1038F();
+	reinterpret_cast<BfmeAObj1038 *>(gpPool)->bfmeStop1038F();
 	bfmeFlush1038();
-	reinterpret_cast<BfmeAObj1038 *>(g_bfmeHolderBU)->m_bfmeSub.bfmeAdd1038(g_bfmeB1038, 0);
+	reinterpret_cast<BfmeAObj1038 *>(gpPool)->m_bfmeSub.bfmeAdd1038(g_bfmeB1038, 0);
 	g_bfmeArenaCursor -= 0x60;
 }
 

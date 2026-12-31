@@ -97,7 +97,10 @@ public:
 void rva8CCCE0ResolveValue(void *first, void *second, Rva8CCCE0Value *value, Rva8CCCE0Value **result);
 
 class Rva008A18C0Holder { public: void clear(); };
-extern Rva008A18C0Holder *g_bfmeHolderBU;
+// retail 0x013377D8 is EA's gpPool; its one definition is ?gpPool@@3PAUBfmePickWorld1284@@A
+// (AptInput.cpp), so it is declared under that type and cast to this file's view.
+struct BfmePickWorld1284;
+extern BfmePickWorld1284 *gpPool;
 
 class Rva008CF5A0Dispatch
 {
@@ -135,9 +138,8 @@ void Rva008CF5A0Dispatch::resolveSubmit(void *first, void *second, Rva8CCCE0Valu
 			if (clone->kind12to19())
 				clone->payload()->m_raw2c = 1;
 		}
-		g_bfmeHolderBU->clear();
+		((Rva008A18C0Holder *)gpPool)->clear();
 	}
 }
 
 // Same address as the defined data row (dir32_addresses.csv).
-#pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAVRva008A18C0Holder@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")

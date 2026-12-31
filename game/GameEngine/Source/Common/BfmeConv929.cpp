@@ -67,12 +67,12 @@ struct BfmePickWorld1284
 	void *m_bfmeP;
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 void bfmeCall929E(void *p, void **out);
 
 void bfmeGo929E(void *a)
 {
-	void *p = g_bfmeHolderBU->m_bfmeP;
+	void *p = gpPool->m_bfmeP;
 	if (p)
 		bfmeCall929E(p, &a);
 }
@@ -124,7 +124,7 @@ public:
 
 void rva008921C0Walk()
 {
-	BfmePickWorld1284 *world = g_bfmeHolderBU;
+	BfmePickWorld1284 *world = gpPool;
 	if (world)
 		reinterpret_cast<BfmeWalk1236 *>(world->m_bfmePad + 0x122c)->bfmeWalk1236();
 }
@@ -140,5 +140,5 @@ public:
 
 void rva00891E50Advance()
 {
-	reinterpret_cast<BfmeBroadcast1285 *>(g_bfmeHolderBU)->bfmeAdvance1285();
+	reinterpret_cast<BfmeBroadcast1285 *>(gpPool)->bfmeAdvance1285();
 }

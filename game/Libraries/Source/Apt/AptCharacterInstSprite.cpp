@@ -224,7 +224,7 @@ class Rva008CCED0BytecodeRunner { public: unsigned char *run(void *stream, void 
 class BfmeR1226 { public: void bfmeLine1226(char *text); };
 
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 extern void *g_bfmeExtra1282;
 
 class BfmeOtherLP;
@@ -295,9 +295,9 @@ static __forceinline AptValue *findChild(AptNativeHash *hash, const volatile Bfm
 static __forceinline void routeEvent(void *owner, AptValue *node, int event, void *value)
 {
 	if (event == 0x4000 || event == 0x2000)
-		((BfmeRouteManager1282 *)g_bfmeHolderBU)->produce(owner, (BfmeN1034 *)node, 0, (int)value);
+		((BfmeRouteManager1282 *)gpPool)->produce(owner, (BfmeN1034 *)node, 0, (int)value);
 	else
-		((BfmeRouteManager1282 *)g_bfmeHolderBU)->bfmeSubmit1282(owner, (BfmeN1034 *)node, 0, (int)value);
+		((BfmeRouteManager1282 *)gpPool)->bfmeSubmit1282(owner, (BfmeN1034 *)node, 0, (int)value);
 }
 
 bool BfmeNodeDX::bfmeEmit1281(int mask, void *value, int flag)
@@ -312,7 +312,7 @@ bool BfmeNodeDX::bfmeEmit1281(int mask, void *value, int flag)
 				continue;
 			switch (mask) {
 			case 2:
-				((BfmeRing008A0890 *)g_bfmeHolderBU)->insert((int)&pChar->mpClipActions->items[i].actions, (BfmeRingRef0890 *)this, (int)g_bfmeExtra1282);
+				((BfmeRing008A0890 *)gpPool)->insert((int)&pChar->mpClipActions->items[i].actions, (BfmeRingRef0890 *)this, (int)g_bfmeExtra1282);
 				bQueued = true;
 				break;
 			case 0x200:
@@ -337,13 +337,13 @@ bool BfmeNodeDX::bfmeEmit1281(int mask, void *value, int flag)
 				break;
 			}
 			default:
-				((BfmeThingLP *)g_bfmeHolderBU)->bfmePushLP(&pChar->mpClipActions->items[i].actions, (BfmeOtherLP *)this, (int)value);
+				((BfmeThingLP *)gpPool)->bfmePushLP(&pChar->mpClipActions->items[i].actions, (BfmeOtherLP *)this, (int)value);
 				bQueued = true;
 				break;
 			case 0x20000: {
 				unsigned int key = (unsigned int)value >> 17;
 				if (pChar->mpClipActions->items[i].keyCode == key) {
-					((BfmeRing008A0890 *)g_bfmeHolderBU)->insert((int)&pChar->mpClipActions->items[i].actions, (BfmeRingRef0890 *)this, (int)value);
+					((BfmeRing008A0890 *)gpPool)->insert((int)&pChar->mpClipActions->items[i].actions, (BfmeRingRef0890 *)this, (int)value);
 					bQueued = true;
 				}
 				break;

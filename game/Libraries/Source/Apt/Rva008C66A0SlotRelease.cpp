@@ -52,9 +52,9 @@ struct Rva008AE770Stack
 
 extern Rva008AE770Stack Rva008AE770TheStack;
 extern AptValue *g_bfmeFallbackDB;
-// retail 0x013377D8; its one definition is ?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A
+// retail 0x013377D8; its one definition is ?gpPool@@3PAUBfmePickWorld1284@@A
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 AptValue *__cdecl dup_008c66a0()
 {
@@ -65,13 +65,13 @@ AptValue *__cdecl dup_008c66a0()
 	if (!arg->isUndefined())
 	{
 		int index = arg->toInteger();
-		char *holder = ((char *)g_bfmeHolderBU);
+		char *holder = ((char *)gpPool);
 		if (((Rva008A0FF0ValueStack *)*(char **)(holder + 0x1230))[index].m_value00)
 		{
 			((Rva008A0FF0ValueStack *)*(char **)(holder + 0x1230))[index].m_value04->release();
-			((Rva008A0FF0ValueStack *)*(char **)(((char *)g_bfmeHolderBU) + 0x1230))[index].m_value00 = 0;
-			((Rva008A0FF0ValueStack *)*(char **)(((char *)g_bfmeHolderBU) + 0x1230))[index].releaseAll();
-			--*(int *)(((char *)g_bfmeHolderBU) + 0x1234);
+			((Rva008A0FF0ValueStack *)*(char **)(((char *)gpPool) + 0x1230))[index].m_value00 = 0;
+			((Rva008A0FF0ValueStack *)*(char **)(((char *)gpPool) + 0x1230))[index].releaseAll();
+			--*(int *)(((char *)gpPool) + 0x1234);
 		}
 	}
 	return g_bfmeFallbackDB;
@@ -125,7 +125,7 @@ struct AptIntervalPool
 	char m_pad1238[0x12a4 - 0x1238];
 	int m_maxTimers;
 };
-#define POOL ((AptIntervalPool *)g_bfmeHolderBU)
+#define POOL ((AptIntervalPool *)gpPool)
 
 AptValue *Rva008C64C0(AptValue *, int nParams)
 {

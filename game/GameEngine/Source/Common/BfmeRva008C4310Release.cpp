@@ -32,7 +32,7 @@ struct BfmePickWorld1284
 
 extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
 #define g_bfmeTracker4310 __identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")			// retail 0x013377F8
-extern BfmePickWorld1284 *g_bfmeHolderBU;			// retail 0x013377D8
+extern BfmePickWorld1284 *gpPool;			// retail 0x013377D8
 
 class BfmeNodeEA;
 void __cdecl bfmeUnlink(BfmeNodeEA *node);			// retail 0x008BD280
@@ -72,10 +72,10 @@ void BfmeObj4310::bfmeDrop(void)
 {
 	g_bfmeTracker4310->bfmeDrop(this);
 
-	if (g_bfmeHolderBU->m_bfmeCurrent == this)
+	if (gpPool->m_bfmeCurrent == this)
 	{
-		g_bfmeHolderBU->m_bfmeCurrent->release();
-		g_bfmeHolderBU->m_bfmeCurrent = 0;
+		gpPool->m_bfmeCurrent->release();
+		gpPool->m_bfmeCurrent = 0;
 	}
 
 	bfmeCleanup(1);

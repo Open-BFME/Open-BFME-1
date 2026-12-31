@@ -90947,7 +90947,7 @@ g_bfmeHeadDX,0x013379A0,Open-BFME5 the list head the push at 0x00897300 writes
 g_bfmeHolderBP,0x012F1464,Open-BFME5 the singleton the setter at 0x002F0DD0 writes its flag into
 g_bfmeHolderBQ,0x012F1464,Open-BFME5 the singleton the setter at 0x002F0DF0 writes its second flag into
 g_bfmeHolderBS,0x012EF4CC,Open-BFME5 the singleton the clear at 0x002ED870 also clears a flag in
-g_bfmeHolderBU,0x013377D8,Open-BFME5 the singleton the test at 0x00892210 reads its field from
+gpPool,0x013377D8,Open-BFME5 the singleton the test at 0x00892210 reads its field from
 g_bfmeHostVSF,0x012ED4F0,Open-BFME5 retail string object assigned by the 0x00062750 body
 g_bfmeIndexFA,0x012D5DC8,Open-BFME5 the index the seeder at 0x008D3AB0 clears
 g_bfmeInvalidScore1285,0x0109BF3C,address-derived invalid-direction sentinel returned by the 0x008BA970 retail scorer

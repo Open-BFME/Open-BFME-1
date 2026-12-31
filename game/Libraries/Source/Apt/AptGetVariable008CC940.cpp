@@ -183,7 +183,7 @@ extern "C" char *strcpy(char *, const char *);
 struct Root8C4DA0 { char pad[0x58]; BfmeNode1220 *root; };
 struct Owner8C4DA0 { Root8C4DA0 *root; };
 struct State8C4DA0 { char pad[0x122c]; Owner8C4DA0 *owner; };
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 
 inline __declspec(noinline) bool ParsePath8C4DA0(BfmeNode1220 *inputScope, BfmeNode1220 *context,
 	const BfmeStrVKI *path, BfmeNode1220 **out, char *name)
@@ -194,7 +194,7 @@ inline __declspec(noinline) bool ParsePath8C4DA0(BfmeNode1220 *inputScope, BfmeN
 	bool absolute = false;
 	if (*src == '/')
 	{
-		scope = reinterpret_cast<State8C4DA0 *>(g_bfmeHolderBU)->owner->root->root;
+		scope = reinterpret_cast<State8C4DA0 *>(gpPool)->owner->root->root;
 		++src;
 		*out = scope;
 		absolute = true;

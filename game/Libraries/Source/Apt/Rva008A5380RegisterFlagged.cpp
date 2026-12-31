@@ -17,7 +17,7 @@ struct Rva008AE770Stack
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
 struct BfmePickWorld1284;
-extern BfmePickWorld1284* g_bfmeHolderBU;
+extern BfmePickWorld1284* gpPool;
 
 AptValue* aptRegisterFlagged008A5380(void* self, int argc)
 {
@@ -30,7 +30,7 @@ AptValue* aptRegisterFlagged008A5380(void* self, int argc)
 		int flags = v->m_flags;
 		if (!(flags & 0x8000))
 			goto done;
-		char* table = (char*)g_bfmeHolderBU + 0x820;
+		char* table = (char*)gpPool + 0x820;
 		if (!((Rva008A4BD0*)table)->has((int)v))
 			((BfmePtrTable64_008A4B20*)table)->add((BfmeRef008A4B20*)v);
 	}
@@ -50,7 +50,7 @@ AptValue* aptRegisterFlagged008A5440(void* self, int argc)
 		int flags = v->m_flags;
 		if (!(flags & 0x8000))
 			goto done;
-		char* table = (char*)g_bfmeHolderBU + 0x924;
+		char* table = (char*)gpPool + 0x924;
 		if (!((Rva008A4BD0*)table)->has((int)v))
 			((BfmePtrTable64_008A4B20*)table)->add((BfmeRef008A4B20*)v);
 	}

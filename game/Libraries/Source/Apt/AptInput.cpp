@@ -170,7 +170,7 @@ extern const float g_bfmeDirectionWeight1285;
 
 // AptInput reaches the same singleton through two independently witnessed class slices.
 // Retail 0x013377D8: use the existing data owner; retain the local pointee view.
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 extern const float g_rva01075350;
 extern void *g_bfmeExtra1282;
 // Retail 0x012D5980, seven routes: every loop here stops at entry 7.
@@ -289,7 +289,7 @@ BfmeNode1285 *bfmeFindDirectional1285(
 				&candidateFirst, &candidateSecond)) {
 				continue;
 			}
-			if (reinterpret_cast<BfmeRouteManager1285 *>( g_bfmeHolderBU )
+			if (reinterpret_cast<BfmeRouteManager1285 *>( gpPool )
 				->bfmeAllows1285(candidate))
 				continue;
 			if (reference == 0) {
@@ -354,7 +354,7 @@ void BfmeBroadcast1285::bfmeAdvance1285()
 								(int)&bfmeObjDAE[route[0]]);
 					if (node != 0) {
 						int encoded = ((route[1] & 0x7f) << 10) | 5;
-						reinterpret_cast<BfmeRouteManager1285 *>( g_bfmeHolderBU )
+						reinterpret_cast<BfmeRouteManager1285 *>( gpPool )
 							->bfmeSubmit1285(entry, node, 0, encoded);
 					}
 				}
@@ -485,7 +485,7 @@ void BfmeBroadcast1282::bfmeBroadcast1282(BfmeEntry1282 *entry, int mode)
 					(int)&bfmeObjDAE[route[0]]);
 				if (node != 0) {
 					int encoded = ((route[1] & 0x7f) << 10) | 5;
-					reinterpret_cast<BfmeRouteManager1282 *>( g_bfmeHolderBU )
+					reinterpret_cast<BfmeRouteManager1282 *>( gpPool )
 						->bfmeSubmit1282(entry, node, 0, encoded);
 				}
 			}
@@ -785,7 +785,7 @@ struct BfmePickWorld1284
 	BfmePickEntry1284 *m_entries;
 };
 
-BfmePickWorld1284 *g_bfmeHolderBU = 0;
+BfmePickWorld1284 *gpPool = 0;
 
 class BfmePicker1284
 {
@@ -798,8 +798,8 @@ public:
 BfmePickNode1284 *BfmePicker1284::bfmePick1284(int pointX, int pointY)
 {
 	int visited = 0;
-	for (int entryIndex = g_bfmeHolderBU->m_entryCount - 1; entryIndex >= 0; --entryIndex) {
-		BfmePickNode1284 *node = g_bfmeHolderBU->m_entries[entryIndex].m_node;
+	for (int entryIndex = gpPool->m_entryCount - 1; entryIndex >= 0; --entryIndex) {
+		BfmePickNode1284 *node = gpPool->m_entries[entryIndex].m_node;
 		if (((unsigned char)(~(node->m_flags04 >> 15)) & 1) != 0)
 			continue;
 
@@ -809,13 +809,13 @@ BfmePickNode1284 *BfmePicker1284::bfmePick1284(int pointX, int pointY)
 				continue;
 
 			BfmeM1208 transform = mesh->m_elements[elementIndex].m_transform;
-			bfmeMul1208(&g_bfmeHolderBU->m_entries[entryIndex].m_transform04,
+			bfmeMul1208(&gpPool->m_entries[entryIndex].m_transform04,
 				&transform, &transform);
 			BfmePickObject1284 *object = mesh->m_elements[elementIndex].m_object04;
 			if (object->m_type == 1) {
 				if (bfmeMeshHitTest1290(mesh, (const BfmeTransform2_1290 *)&transform,
 					pointX, pointY))
-					return g_bfmeHolderBU->m_entries[entryIndex].m_node;
+					return gpPool->m_entries[entryIndex].m_node;
 			} else if (object->m_type == 2) {
 				float xA = object->m_xA08;
 				float xB = object->m_xB10;
@@ -825,10 +825,10 @@ BfmePickNode1284 *BfmePicker1284::bfmePick1284(int pointX, int pointY)
 					(float)pointX < transform.m10 * yB + transform.m00 * xB + transform.tx &&
 					(float)pointY > transform.m11 * yA + transform.m01 * xA + transform.ty &&
 					(float)pointY < transform.m11 * yB + transform.m01 * xB + transform.ty)
-					return g_bfmeHolderBU->m_entries[entryIndex].m_node;
+					return gpPool->m_entries[entryIndex].m_node;
 			}
 		}
-		if (++visited == g_bfmeHolderBU->m_entryCount)
+		if (++visited == gpPool->m_entryCount)
 			return 0;
 	}
 	return 0;
@@ -1039,7 +1039,7 @@ public:
 class BfmeNodeDX;
 
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 
 class AptValue;
 
@@ -1138,7 +1138,7 @@ void BfmeSlotDispatcher1281::bfmeResolve1281(int group, int slot, void **result,
 		value->slot00();
 	}
 
-	if (value->accepts() && !((Gen_008A0C30 *)g_bfmeHolderBU)->bfmeAllows((BfmeNodeDX *)value))
+	if (value->accepts() && !((Gen_008A0C30 *)gpPool)->bfmeAllows((BfmeNodeDX *)value))
 		*result = value;
 	value->slot04();
 }
@@ -1293,7 +1293,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 		if (visited == m_secondaryCount)
 			break;
 		BfmeNodeDX *entry = m_secondary[index];
-		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(g_bfmeHolderBU)->bfmeAllows(entry))
+		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(gpPool)->bfmeAllows(entry))
 			continue;
 		unsigned int flags = entry->m_flags04;
 		if ((flags & 0x3f) != 0xf || (static_cast<unsigned char>(~(flags >> 15)) & 1) != 0)
@@ -1342,7 +1342,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 	m_slot1278 = (encoded >> 2) & 0x7fff;
 	BfmeNodeDX *picked = reinterpret_cast<BfmeNodeDX *>(
 		reinterpret_cast<BfmePicker1284 *>(this)->bfmePick1284(m_group1274, m_slot1278));
-	if (reinterpret_cast<Gen_008A0C30 *>(g_bfmeHolderBU)->bfmeAllows(picked))
+	if (reinterpret_cast<Gen_008A0C30 *>(gpPool)->bfmeAllows(picked))
 		picked = 0;
 	else if (picked != 0)
 		picked->bfmeAttach1281();
@@ -1371,7 +1371,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 									(int)&bfmeObjDAE[route[0]]);
 								if (node != 0) {
 									int code = ((route[1] & 0x7f) << 10) | 5;
-									reinterpret_cast<BfmeRouteManager1282 *>( g_bfmeHolderBU )
+									reinterpret_cast<BfmeRouteManager1282 *>( gpPool )
 										->bfmeSubmit1282(entry, node, 0, code);
 								}
 							}
@@ -1399,7 +1399,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 								(int)&bfmeObjDAE[route[0]]);
 							if (node != 0) {
 								int code = ((route[1] & 0x7f) << 10) | 5;
-								reinterpret_cast<BfmeRouteManager1282 *>( g_bfmeHolderBU )
+								reinterpret_cast<BfmeRouteManager1282 *>( gpPool )
 									->bfmeSubmit1282(entry, node, 0, code);
 							}
 						}
@@ -1429,7 +1429,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 								(int)&bfmeObjDAE[route[0]]);
 							if (node != 0) {
 								int code = ((route[1] & 0x7f) << 10) | 5;
-								reinterpret_cast<BfmeRouteManager1282 *>( g_bfmeHolderBU )
+								reinterpret_cast<BfmeRouteManager1282 *>( gpPool )
 									->bfmeSubmit1282(entry, node, 0, code);
 							}
 						}
@@ -1459,7 +1459,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchDirect1281(unsigned int encoded)
 							(int)&bfmeObjDAE[route[0]]);
 						if (node != 0) {
 							int code = ((route[1] & 0x7f) << 10) | 5;
-							reinterpret_cast<BfmeRouteManager1282 *>( g_bfmeHolderBU )
+							reinterpret_cast<BfmeRouteManager1282 *>( gpPool )
 								->bfmeSubmit1282(entry, node, 0, code);
 						}
 					}
@@ -1519,7 +1519,7 @@ void BfmeSlotDispatcher1281::bfmePrepare1281(int group, int slot, unsigned int e
 		if (visited == m_secondaryCount)
 			break;
 		BfmeNodeDX *entry = m_secondary[index];
-		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(g_bfmeHolderBU)->bfmeAllows(entry))
+		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(gpPool)->bfmeAllows(entry))
 			continue;
 		if (g_bfmeDispatchEnabled1281 != 0 &&
 			reinterpret_cast<Gen_008D1EB0 *>(entry)->bfmeIdle()) {
@@ -1587,7 +1587,7 @@ void BfmeSlotDispatcher1281::bfmePrepare1281(int group, int slot, unsigned int e
 		if (visited == m_count14)
 			return;
 		BfmeNodeDX *entry = m_entries18[index];
-		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(g_bfmeHolderBU)->bfmeAllows(entry))
+		if (entry == 0 || reinterpret_cast<Gen_008A0C30 *>(gpPool)->bfmeAllows(entry))
 			continue;
 		BfmeDescriptor1281 *descriptor = entry->m_info50->m_descriptor0c;
 		for (int record = 0; record < descriptor->m_count34; ++record) {
@@ -1616,7 +1616,7 @@ void BfmeSlotDispatcher1281::bfmeDispatchVisible1281(int, void *tail)
 	for (int index = 0; index < 512 && visited != m_secondaryCount; ++index) {
 		BfmeNodeDX *entry = m_secondary[index];
 		if (entry != 0) {
-			if (!reinterpret_cast<Gen_008A0C30 *>(g_bfmeHolderBU)->bfmeAllows(entry)) {
+			if (!reinterpret_cast<Gen_008A0C30 *>(gpPool)->bfmeAllows(entry)) {
 				entry->bfmeEmit1281(0x40, tail, 0);
 				++visited;
 			}
@@ -1766,16 +1766,16 @@ void BfmeSlotDispatcher1281::bfmeApplySlot1281(void *entry, int mode, void *tail
 				Rva8CE5C0Object *copy = new Rva8CE5C0Object(detail,
 					(Rva8CE5C0Value *)node->m_value20, node->m_value24, entry);
 				copy->m_flags = (copy->m_flags & 0xffffc07f) | 0x40;
-				((BfmeRouteManager1282 *)g_bfmeHolderBU)->produce(entry, (BfmeN1034 *)copy, routeValue, (int)tail);
+				((BfmeRouteManager1282 *)gpPool)->produce(entry, (BfmeN1034 *)copy, routeValue, (int)tail);
 			} else {
 				detail = node->m_detail30;
 				Rva008D62F0Object *copy = new Rva008D62F0Object(detail,
 					(Rva8CE5C0Value *)node->m_value20, node->m_value24, entry);
 				copy->m_flags = (copy->m_flags & 0xffffc07f) | 0x40;
-				((BfmeRouteManager1282 *)g_bfmeHolderBU)->produce(entry, (BfmeN1034 *)copy, routeValue, (int)tail);
+				((BfmeRouteManager1282 *)gpPool)->produce(entry, (BfmeN1034 *)copy, routeValue, (int)tail);
 			}
 		} else {
-			((BfmeRouteManager1282 *)g_bfmeHolderBU)->produce(entry, (BfmeN1034 *)node, 0, (int)tail);
+			((BfmeRouteManager1282 *)gpPool)->produce(entry, (BfmeN1034 *)node, 0, (int)tail);
 		}
 	}
 }

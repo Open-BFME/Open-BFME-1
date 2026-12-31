@@ -167,7 +167,10 @@ struct BfmeManager1282
 		ring->add(item);
 	}
 };
-extern BfmeManager1282 *g_bfmeHolderBU;
+// retail 0x013377D8 is EA's gpPool; its one definition is ?gpPool@@3PAUBfmePickWorld1284@@A
+// (AptInput.cpp), so it is declared under that type and cast to this file's view.
+struct BfmePickWorld1284;
+extern BfmePickWorld1284 *gpPool;
 
 struct Character008B06C0;
 struct Export008B06C0 { const char *m_name; int m_character; };
@@ -281,7 +284,7 @@ void BfmeNodeDX::finish008B06C0()
 		{
 			if (table->bfmeLookup1279(*(BfmeKey1279 *)&g_bfmeRouteKeys1282[*index]))
 			{
-				BfmeManager1282 &manager = *g_bfmeHolderBU;
+				BfmeManager1282 &manager = *(BfmeManager1282 *)gpPool;
 				manager.add(this);
 				return;
 			}
@@ -298,7 +301,6 @@ void BfmeNodeDX::finish008B06C0()
 #pragma comment(linker, "/alternatename:?bfmeLookup1279@BfmeLookup1279@@QAEPAVBfmeNode1279@@AAUBfmeKey1279@@@Z=?bfmeFind1024@BfmeTab1024@@QAEHH@Z")
 
 // Same address as the defined data row (dir32_addresses.csv).
-#pragma comment(linker, "/alternatename:?g_bfmeHolderBU@@3PAUBfmeManager1282@@A=?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A")
 
 // The stack object is defined as a struct in Rva00C6DCC0StaticInit.cpp.
 #pragma comment(linker, "/alternatename:?Rva008AE770TheStack@@3VRva008AE770Stack@@A=?Rva008AE770TheStack@@3URva008AE770Stack@@A")

@@ -1111,7 +1111,7 @@ struct Rva8CD520Packet
 // Retail loads from 0x008CD5FC onward read the canonical VA 0x013377D8
 // pointer defined by AptInput.cpp. Retain only this TU's packet view.
 struct BfmePickWorld1284;
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 typedef void (__cdecl *Rva8CD520ResolveName)(void *, void *, Rva8CD520String *, void **,
 	Rva8CD520String *);
 
@@ -1130,27 +1130,27 @@ void rva8CD520ConfigureState(Rva8CD520State *state, Rva8CD520Context *context)
 
 	int popCount = 3;
 	value->addRef();
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_value = value;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_x = 0.0f;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_y = 0.0f;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_a = -9999.0f;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_b = -9999.0f;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_c = -9999.0f;
-	reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_d = -9999.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_value = value;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_x = 0.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_y = 0.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_a = -9999.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_b = -9999.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_c = -9999.0f;
+	reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_d = -9999.0f;
 
 	if (!state->top(1)->isType(7))
 	{
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_x = (float)reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_width - value->m_x;
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_y = (float)reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_height - value->m_y;
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_x = (float)reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_width - value->m_x;
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_y = (float)reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_height - value->m_y;
 	}
 
 	if (state->top(2)->isType(7))
 	{
 		popCount = 7;
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_d = state->top(3)->toFloat();
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_c = state->top(4)->toFloat();
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_b = state->top(5)->toFloat();
-		reinterpret_cast<Rva8CD520Packet *>(g_bfmeHolderBU)->m_a = state->top(6)->toFloat();
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_d = state->top(3)->toFloat();
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_c = state->top(4)->toFloat();
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_b = state->top(5)->toFloat();
+		reinterpret_cast<Rva8CD520Packet *>(gpPool)->m_a = state->top(6)->toFloat();
 	}
 	state->popValues(popCount);
 }
@@ -2299,21 +2299,21 @@ void __cdecl bfmeRetreatCounter8C5730(void *, BfmeCallback8C5700 *payload)
 
 // The 0x013377D8 slot retail loads here is the picker world pointer, whose one
 // definition is game/Libraries/Source/Apt/AptInput.cpp's
-// g_bfmeHolderBU (?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A).  The Apt slot at
+// gpPool (?gpPool@@3PAUBfmePickWorld1284@@A).  The Apt slot at
 // +0x1240 lives inside whatever that pointer points at, so the arithmetic is
 // done on a byte view of it and the global is re-read each time, as retail's
 // three separate `mov eax/ecx, [0x013377D8]` do.
 
 void __cdecl bfmeResetGlobalSlot8C5780(void)
 {
-	AptValue *held = *(AptValue **)((char *)g_bfmeHolderBU + 0x1240);
+	AptValue *held = *(AptValue **)((char *)gpPool + 0x1240);
 	if (held)
 	{
 		held->release();
-		*(AptValue **)((char *)g_bfmeHolderBU + 0x1240) = g_bfmeFallbackDB;
+		*(AptValue **)((char *)gpPool + 0x1240) = g_bfmeFallbackDB;
 		return;
 	}
-	*(AptValue **)((char *)g_bfmeHolderBU + 0x1240) = g_bfmeFallbackDB;
+	*(AptValue **)((char *)gpPool + 0x1240) = g_bfmeFallbackDB;
 }
 
 // Each address below starts immediately after retail INT3 padding and ends

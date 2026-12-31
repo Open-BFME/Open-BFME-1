@@ -257,7 +257,7 @@ struct BfmePickWorld1284 {
     char gap[0x1274];
     int field1274, field1278;
 };
-extern BfmePickWorld1284 *g_bfmeHolderBU;
+extern BfmePickWorld1284 *gpPool;
 void *Rva00897640(unsigned);
 class Rva00897670HeaderedDelete {
   public:
@@ -546,16 +546,16 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
         BfmeM1208 m = g_bfmeD1206;
         for (Rva008B0EE0Owner *p = owner; p; p = p->field4c)
             bfmeMul1208(&m, &p->field10, &m);
-        number = ((float)g_bfmeHolderBU->field1274 - m.m[4]) * m.m[0] -
-                  ((float)g_bfmeHolderBU->field1278 - m.m[5]) * m.m[1];
+        number = ((float)gpPool->field1274 - m.m[4]) * m.m[0] -
+                  ((float)gpPool->field1278 - m.m[5]) * m.m[1];
         break;
     }
     case 22: {
         BfmeM1208 m = g_bfmeD1206;
         for (Rva008B0EE0Owner *p = owner; p; p = p->field4c)
             bfmeMul1208(&m, &p->field10, &m);
-        number = ((float)g_bfmeHolderBU->field1274 - m.m[4]) * m.m[2] +
-                  ((float)g_bfmeHolderBU->field1278 - m.m[5]) * m.m[3];
+        number = ((float)gpPool->field1274 - m.m[4]) * m.m[2] +
+                  ((float)gpPool->field1278 - m.m[5]) * m.m[3];
         break;
     }
     case 118:

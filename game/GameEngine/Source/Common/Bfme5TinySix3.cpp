@@ -11,12 +11,12 @@ struct BfmePickWorld1284
 	int m_bfmeField;					// +0x126C
 };
 
-extern BfmePickWorld1284 *g_bfmeHolderBU;			// retail 0x013377D8
+extern BfmePickWorld1284 *gpPool;			// retail 0x013377D8
 
 // ?bfmeIsSet@@YAHXZ
 int __cdecl bfmeIsSet(void)
 {
-	return g_bfmeHolderBU->m_bfmeField != 0;
+	return gpPool->m_bfmeField != 0;
 }
 
 class BfmeThingBU

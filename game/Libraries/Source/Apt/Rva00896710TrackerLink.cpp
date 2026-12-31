@@ -175,7 +175,7 @@ class Rva008A1940Queue
 public:
 	void flush(void);
 };
-extern struct BfmePickWorld1284 *g_bfmeHolderBU;
+extern struct BfmePickWorld1284 *gpPool;
 
 struct Rva00891FA0Record
 {
@@ -237,7 +237,7 @@ void BfmeTracker4310::rva00896710(void)
 	{
 		BfmeDropObjectAVector finished;
 		m_pending.swap(finished);
-		((Rva008A1940Queue *)g_bfmeHolderBU)->flush();
+		((Rva008A1940Queue *)gpPool)->flush();
 	}
 }
 
