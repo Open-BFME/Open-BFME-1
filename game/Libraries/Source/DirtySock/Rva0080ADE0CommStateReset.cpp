@@ -10,7 +10,7 @@
  * caller symbol is `_Rva0080ADE0` and a plain C++ signature does not even
  * produce that name.
  *
- * `Rva0080AD00` takes its state pointer last, not first. Retail pushes the
+ * `_GenerateRandom` takes its state pointer last, not first. Retail pushes the
  * pointer expression before the two zero literals, and a cdecl call pushes
  * right to left, so the pointer has to be the rightmost parameter.
  *
@@ -22,8 +22,8 @@
  */
 
 extern void *Rva007F0000Alloc( int size );
-extern "C" void Rva007FD3F0( void *socket );
-extern "C" void Rva0080AD00( int a, int b, unsigned char *state );
+extern "C" void SocketClose( void *socket );
+extern "C" void _GenerateRandom( int a, int b, unsigned char *state );
 extern "C" void * __cdecl memset( void *dest, int c, unsigned int count );
 extern void bfmeGo1019C( int value );
 
@@ -40,7 +40,7 @@ struct Rva0080ADE0Object
 
 typedef void ( __cdecl *Rva0080ADE0Shutdown )( void **callbackTable );
 
-extern "C" int __cdecl Rva0080ADE0( struct Rva0080ADE0Object *object, int releaseState )
+extern "C" int __cdecl _ResetState( struct Rva0080ADE0Object *object, int releaseState )
 {
 	int i;
 	unsigned char *backend;
@@ -48,7 +48,7 @@ extern "C" int __cdecl Rva0080ADE0( struct Rva0080ADE0Object *object, int releas
 
 	if ( object->m_socket != 0 )
 	{
-		Rva007FD3F0( object->m_socket );
+		SocketClose( object->m_socket );
 		object->m_socket = 0;
 	}
 
@@ -79,7 +79,7 @@ extern "C" int __cdecl Rva0080ADE0( struct Rva0080ADE0Object *object, int releas
 			if ( object->m_backend != 0 )
 			{
 				memset( object->m_backend, 0, 0x88C0 );
-				Rva0080AD00( 0, 0, (unsigned char *)object->m_backend + 0x86BC );
+				_GenerateRandom( 0, 0, (unsigned char *)object->m_backend + 0x86BC );
 			}
 		}
 	}

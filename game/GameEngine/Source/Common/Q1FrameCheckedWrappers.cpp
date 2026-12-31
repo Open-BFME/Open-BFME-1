@@ -34,13 +34,13 @@
 // gives exactly that decorated symbol from C++; a C++-mangled
 // `Q1Wrapped007FEA00` is a different name nothing defines. Its unsigned int
 // result is dropped here, which is what these seven wrappers already do.
-extern "C" unsigned int Rva007FEA00( void );
+extern "C" unsigned int NetTick( void );
 
 #define Q1_FRAME_CHECKED_WRAPPER( NAME )                                  \
 	void NAME( void );                                                    \
 	void NAME( void )                                                     \
 	{                                                                     \
-		Rva007FEA00();                                                    \
+		NetTick();                                                    \
 	}
 
 Q1_FRAME_CHECKED_WRAPPER( Rva007F8B40 )

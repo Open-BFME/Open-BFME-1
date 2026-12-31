@@ -9,13 +9,14 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <windows.h>
+#include "dirtylib.h"
 
 /* Retail's PE import directory identifies slot 0x01358EA8 as
  * KERNEL32.dll!OutputDebugStringA. The C shim supplies its native ABI types;
  * this missing declaration mirrors the existing WWLib/win.h prototype. */
 __declspec(dllimport) void WINAPI OutputDebugStringA( LPCSTR pText );
 
-int Rva007FE780( const char *pFormat, ... )
+int NetPrintfCode( const char *pFormat, ... )
 {
 	va_list pArgs;
 	char strText[ 0x1000 ];

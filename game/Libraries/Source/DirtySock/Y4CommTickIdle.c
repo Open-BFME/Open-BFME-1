@@ -11,7 +11,7 @@ int Rva007FEB00( void *lock );
 void Rva007FECB0( void *lock );
 
 /* The millisecond tick source. */
-unsigned int Rva007FEA00( void );
+unsigned int NetTick( void );
 
 struct Rva00814700Comm
 {
@@ -68,7 +68,7 @@ void Rva008142B0( struct Rva00814700Comm *comm, void *socket )
 	comm->m_socketAlias = socket;
 }
 
-void Rva007FD3F0( void *socket );
+void SocketClose( void *socket );
 
 int Rva00814400( struct Rva00814700Comm *comm )
 {
@@ -77,7 +77,7 @@ int Rva00814400( struct Rva00814700Comm *comm )
 
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008142B0( comm, 0 );
 	}
 
@@ -92,7 +92,7 @@ int Rva00814460( struct Rva00814700Comm *comm )
 
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008142B0( comm, 0 );
 	}
 
@@ -111,7 +111,7 @@ void Rva008142D0( struct Rva00814700Comm *comm )
 
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008142B0( comm, 0 );
 	}
 
@@ -311,7 +311,7 @@ void Rva00816910( struct Rva00814700Comm *comm )
 	comm->m_countB = 0;
 	comm->m_readOffset = 0;
 	comm->m_writeOffset = 0;
-	comm->m_lastTick = Rva007FEA00() - 5000;
+	comm->m_lastTick = NetTick() - 5000;
 	comm->m_status = -1;
 }
 
@@ -323,7 +323,7 @@ void Rva00815170( struct Rva00814700Comm *comm )
 	comm->m_readOffset = 0;
 	comm->m_writeOffset = 0;
 	comm->m_sequence = 0;
-	comm->m_timeoutTick = Rva007FEA00() - 5000;
+	comm->m_timeoutTick = NetTick() - 5000;
 }
 
 void Rva008155F0( struct Rva00814700Comm *comm, int status );
@@ -335,7 +335,7 @@ void Rva00815C90( struct Rva00814700Comm *comm )
 		|| !( ( comm->m_endpoint[ 2 ] << 8 ) | comm->m_endpoint[ 3 ] ) )
 		return;
 
-	if ( Rva007FEA00() - comm->m_lastTick >= 1000 )
+	if ( NetTick() - comm->m_lastTick >= 1000 )
 	{
 		if ( comm->m_state == 1 )
 			Rva008155F0( comm, 16 );
@@ -347,14 +347,14 @@ void Rva00815C90( struct Rva00814700Comm *comm )
 void Rva00815D40( struct Rva00814700Comm *comm )
 {
 	if ( comm->m_state == 3 && comm->m_countA == comm->m_countB
-		&& Rva007FEA00() > comm->m_lastTick + 5000 )
+		&& NetTick() > comm->m_lastTick + 5000 )
 	{
 		Rva008155F0( comm, 19 );
 	}
 }
 
 struct Rva00815DA0Comm;
-void Rva00815DA0( struct Rva00815DA0Comm *comm );
+void _CommSRPProcessRecvQueue( struct Rva00815DA0Comm *comm );
 void Rva00816490( struct Rva00814700Comm *comm );
 
 void Rva00815BB0( struct Rva00814700Comm *comm )
@@ -362,7 +362,7 @@ void Rva00815BB0( struct Rva00814700Comm *comm )
 	if ( comm->m_state == 1 || comm->m_state == 2 )
 		Rva00815C90( comm );
 
-	Rva00815DA0( (struct Rva00815DA0Comm *)comm );
+	_CommSRPProcessRecvQueue( (struct Rva00815DA0Comm *)comm );
 	Rva00815D40( comm );
 	Rva00816490( comm );
 
@@ -400,7 +400,7 @@ void Rva00815510( struct Rva00815510Comm *comm )
 
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008154F0( comm, 0 );
 	}
 
@@ -572,10 +572,10 @@ struct Rva008151E0Comm
 	int m_state;                     /* +0x90 */
 };
 
-int Rva007FFCB0( struct Rva008151E0Address *address, const char *text );
-void *Rva007FD2D0( int family, int type, int protocol );
-int Rva007FD5C0( void *socket, struct Rva008151E0Address *address, int size );
-int Rva007FDE80( void *socket, int flags, int interval, void *ref,
+int SockaddrInParse( struct Rva008151E0Address *address, const char *text );
+void *SocketOpen( int family, int type, int protocol );
+int SocketConnect( void *socket, struct Rva008151E0Address *address, int size );
+int SocketCallback( void *socket, int flags, int interval, void *ref,
 	int ( *callback )( unsigned int, int, struct Rva00814700Comm * ) );
 int Rva00814700( unsigned int socket, int flags,
 	struct Rva00814700Comm *ref );
@@ -589,8 +589,8 @@ struct Rva00814770Record
 
 struct Rva00814D60Comm;
 void Rva00814D60( struct Rva00814D60Comm *comm );
-void *Rva007FD7D0( void *socket, void *address, int *addressLength );
-int Rva007FD920( void *socket, const char *buffer, int length, int flags,
+void *SocketAccept( void *socket, void *address, int *addressLength );
+int SocketSendto( void *socket, const char *buffer, int length, int flags,
 	void *address, int addressLength );
 
 int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
@@ -606,7 +606,7 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 	iTotal = 0;
 	if ( comm->m_state == 2 )
 	{
-		if ( Rva007FDB60( comm->m_socket, 0x73746174, 0, 0 ) > 0 )
+		if ( SocketInfo( comm->m_socket, 0x73746174, 0, 0 ) > 0 )
 		{
 			comm->m_state = 4;
 			Rva00814D60( (struct Rva00814D60Comm *)comm );
@@ -617,12 +617,12 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 	{
 		addrlen = 0x10;
 		newSocket = 0;
-		newSocket = Rva007FD7D0( comm->m_socket, addr, &addrlen );
+		newSocket = SocketAccept( comm->m_socket, addr, &addrlen );
 		if ( newSocket != 0 )
 		{
-			Rva007FD3F0( comm->m_socket );
+			SocketClose( comm->m_socket );
 			Rva008142B0( comm, newSocket );
-			Rva007FDE80( comm->m_socket, 2, 100, comm, Rva00814700 );
+			SocketCallback( comm->m_socket, 2, 100, comm, Rva00814700 );
 			comm->m_state = 4;
 			Rva00814D60( (struct Rva00814D60Comm *)comm );
 		}
@@ -642,7 +642,7 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 		if ( comm->m_sequence >= iResult )
 			iResult = record->m_length + iResult;
 		iResult -= comm->m_sequence;
-		iResult = Rva007FDA50( comm->m_socket, payload, iResult, 0, 0, 0 );
+		iResult = SocketRecvfrom( comm->m_socket, payload, iResult, 0, 0, 0 );
 		if ( iResult == 0 )
 			break;
 		if ( iResult < 0 )
@@ -651,7 +651,7 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 			break;
 		}
 
-		comm->m_receiveTick = Rva007FEA00();
+		comm->m_receiveTick = NetTick();
 		if ( comm->m_sequence == 0 )
 			record->m_tick = comm->m_receiveTick;
 		iTotal += iResult;
@@ -677,11 +677,11 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 
 	if ( comm->m_state == 4 && comm->m_pending < 0
 		&& comm->m_countC == comm->m_lastTick
-		&& Rva007FEA00() > comm->m_timeoutTick + 0x32 )
+		&& NetTick() > comm->m_timeoutTick + 0x32 )
 	{
 		record = (struct Rva00814770Record *)( (char *)comm->m_allocB
 			+ comm->m_countC );
-		record->m_tick = Rva007FEA00();
+		record->m_tick = NetTick();
 		record->m_length = 0;
 		comm->m_countC = ( comm->m_countC + comm->m_countA )
 			% comm->m_countB;
@@ -710,10 +710,10 @@ int Rva00814770( struct Rva00814700Comm *comm, unsigned int tick )
 		iResult = 2;
 		iResult = record->m_length + iResult;
 		iResult -= comm->m_pending;
-		iResult = Rva007FD920( comm->m_socket, payload, iResult, 0, 0, 0 );
+		iResult = SocketSendto( comm->m_socket, payload, iResult, 0, 0, 0 );
 		if ( iResult <= 0 )
 			break;
-		comm->m_timeoutTick = Rva007FEA00();
+		comm->m_timeoutTick = NetTick();
 		comm->m_pending += iResult;
 		if ( comm->m_pending == record->m_length + 2 )
 		{
@@ -748,24 +748,24 @@ int Rva008151E0( struct Rva008151E0Comm *comm, const char *text )
 	comm->m_address.m_address = 0;
 	comm->m_address.m_zeroA = 0;
 	comm->m_address.m_zeroB = 0;
-	if ( Rva007FFCB0( &comm->m_address, text ) != 3 )
+	if ( SockaddrInParse( &comm->m_address, text ) != 3 )
 		return -3;
 
 	Rva00815170( (struct Rva00814700Comm *)comm );
-	socket = Rva007FD2D0( 2, 1, 0 );
+	socket = SocketOpen( 2, 1, 0 );
 	Rva008142B0( (struct Rva00814700Comm *)comm, socket );
 	if ( comm->m_socket == 0 )
 		return -4;
 
-	Rva007FD5C0( comm->m_socket, &comm->m_address, 16 );
-	Rva007FDE80( comm->m_socket, 2, 100, comm, Rva00814700 );
+	SocketConnect( comm->m_socket, &comm->m_address, 16 );
+	SocketCallback( comm->m_socket, 2, 100, comm, Rva00814700 );
 	comm->m_state = 2;
 	return 0;
 }
 
-int Rva007FD510( void *socket, struct Rva008151E0Address *address,
+int SocketBind( void *socket, struct Rva008151E0Address *address,
 	int size );
-int Rva007FD7A0( void *socket, int backlog );
+int SocketListen( void *socket, int backlog );
 
 int Rva00814FE0( struct Rva008151E0Comm *comm, const char *text )
 {
@@ -781,26 +781,26 @@ int Rva00814FE0( struct Rva008151E0Comm *comm, const char *text )
 	*(unsigned int *)&bindaddr[ 4 ] = 0;
 	*(unsigned int *)&bindaddr[ 8 ] = 0;
 	*(unsigned int *)&bindaddr[ 12 ] = 0;
-	if ( ( Rva007FFCB0( (struct Rva008151E0Address *)bindaddr, text ) & 2 ) == 0 )
+	if ( ( SockaddrInParse( (struct Rva008151E0Address *)bindaddr, text ) & 2 ) == 0 )
 		return -3;
 
 	Rva00815170( (struct Rva00814700Comm *)comm );
-	socket = Rva007FD2D0( 2, 1, 0 );
+	socket = SocketOpen( 2, 1, 0 );
 	Rva008142B0( (struct Rva00814700Comm *)comm, socket );
 	if ( comm->m_socket == 0 )
 		return -4;
 
-	result = Rva007FD510( comm->m_socket,
+	result = SocketBind( comm->m_socket,
 		(struct Rva008151E0Address *)bindaddr, 16 );
 	if ( result < 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008142B0( (struct Rva00814700Comm *)comm, 0 );
 		return -5;
 	}
 
-	Rva007FD7A0( comm->m_socket, 5 );
-	Rva007FDE80( comm->m_socket, 2, 100, comm, Rva00814700 );
+	SocketListen( comm->m_socket, 5 );
+	SocketCallback( comm->m_socket, 2, 100, comm, Rva00814700 );
 	comm->m_state = 3;
 	return 0;
 }
@@ -816,25 +816,25 @@ struct Rva00814D60Comm
 	void *m_socket;                  /* +0x7C */
 };
 
-int Rva007FDB60( void *socket, int selector, void *address, int size );
-int Rva007FE780( const char *format, ... );
+int SocketInfo( void *socket, int selector, void *address, int size );
+int NetPrintfCode( const char *format, ... );
 extern char Rva012C4A80[];
 
 void Rva00814D60( struct Rva00814D60Comm *comm )
 {
 	unsigned char SockAddr[ 16 ];
 
-	Rva007FDB60( comm->m_socket, 0x70656572, SockAddr, 16 );
+	SocketInfo( comm->m_socket, 0x70656572, SockAddr, 16 );
 	comm->m_peerAddress = ( ( ( ( SockAddr[ 4 ] << 8 ) | SockAddr[ 5 ] )
 		<< 8 | SockAddr[ 6 ] ) << 8 ) | SockAddr[ 7 ];
 	comm->m_portA = ( SockAddr[ 2 ] << 8 ) | SockAddr[ 3 ];
 
-	Rva007FDB60( comm->m_socket, 0x62696E64, SockAddr, 16 );
+	SocketInfo( comm->m_socket, 0x62696E64, SockAddr, 16 );
 	comm->m_bindAddress = ( ( ( ( SockAddr[ 4 ] << 8 ) | SockAddr[ 5 ] )
 		<< 8 | SockAddr[ 6 ] ) << 8 ) | SockAddr[ 7 ];
 	comm->m_portA = ( SockAddr[ 2 ] << 8 ) | SockAddr[ 3 ];
 
-	Rva007FE780( Rva012C4A80, comm->m_peerAddress, comm->m_portB,
+	NetPrintfCode( Rva012C4A80, comm->m_peerAddress, comm->m_portB,
 		comm->m_bindAddress, comm->m_portA );
 }
 
@@ -875,13 +875,13 @@ int Rva00814540( struct Rva00814540Comm *comm, const void *payload,
 	if ( ( comm->m_writeOffset + comm->m_recordSize )
 		% comm->m_bufferSize == comm->m_readOffset )
 	{
-		Rva007FE780( Rva012C4AF0 );
+		NetPrintfCode( Rva012C4AF0 );
 		return 0;
 	}
 
 	if ( length > comm->m_recordSize - 8 )
 	{
-		Rva007FE780( Rva012C4B0C, length );
+		NetPrintfCode( Rva012C4B0C, length );
 		return -6;
 	}
 
@@ -897,7 +897,7 @@ int Rva00814540( struct Rva00814540Comm *comm, const void *payload,
 		+ comm->m_writeOffset );
 	record->m_length = (short)length;
 	memcpy( record->m_data, payload, length );
-	record->m_tick = Rva007FEA00();
+	record->m_tick = NetTick();
 	comm->m_writeOffset = ( comm->m_writeOffset + comm->m_recordSize )
 		% comm->m_bufferSize;
 	Rva00814700( (unsigned int)comm->m_socket, 0,
@@ -939,17 +939,17 @@ struct Rva00815DA0Comm
 	int m_flags;                     /* +0x214 */
 };
 
-int Rva007FDA50( void *socket, char *buffer, int length, int flags,
+int SocketRecvfrom( void *socket, char *buffer, int length, int flags,
 	char *from, int *fromLength );
-void Rva00816020( struct Rva00815DA0Comm *comm,
+void _CommSRPProcessSetup( struct Rva00815DA0Comm *comm,
 	struct Rva00815DA0Record *record, const void *from );
 void Rva00815FA0( struct Rva00815DA0Comm *comm,
 	struct Rva00815DA0Record *record );
-int Rva00816280( struct Rva00815DA0Comm *comm,
+int _CommSRPProcessData( struct Rva00815DA0Comm *comm,
 	struct Rva00815DA0Record *record );
 extern char Rva012C4C24[];
 
-void Rva00815DA0( struct Rva00815DA0Comm *comm )
+void _CommSRPProcessRecvQueue( struct Rva00815DA0Comm *comm )
 {
 	int result;
 	int sinlen;
@@ -965,7 +965,7 @@ void Rva00815DA0( struct Rva00815DA0Comm *comm )
 			+ comm->m_readOffset );
 		payload = (char *)record + 8;
 		sinlen = 16;
-		result = Rva007FDA50( comm->m_socket, payload,
+		result = SocketRecvfrom( comm->m_socket, payload,
 			comm->m_receiveSize, 0, (char *)sin, &sinlen );
 		if ( result > 0 )
 		{
@@ -973,12 +973,12 @@ void Rva00815DA0( struct Rva00815DA0Comm *comm )
 			record->m_address = ( ( ( ( sin[ 8 ] << 8 ) | sin[ 9 ] )
 				<< 8 | sin[ 10 ] ) << 8 ) | sin[ 11 ];
 			if ( record->m_type >= 0x10 && record->m_type <= 0x3F )
-				Rva00816020( comm, record, sin );
+				_CommSRPProcessSetup( comm, record, sin );
 			else if ( record->m_type >= 0xC0 )
 				Rva00815FA0( comm, record );
 			else
 			{
-				status = Rva00816280( comm, record );
+				status = _CommSRPProcessData( comm, record );
 				if ( status == 1 && record->m_type >= 0x80
 					&& record->m_type < 0xC0 )
 				{
@@ -991,7 +991,7 @@ void Rva00815DA0( struct Rva00815DA0Comm *comm )
 		{
 			if ( result < 0 )
 			{
-				Rva007FE780( Rva012C4C24, result );
+				NetPrintfCode( Rva012C4C24, result );
 				comm->m_state = 4;
 				break;
 			}
@@ -1002,7 +1002,7 @@ void Rva00815DA0( struct Rva00815DA0Comm *comm )
 
 extern char Rva012C4BD8[];
 
-int Rva00816280( struct Rva00815DA0Comm *comm,
+int _CommSRPProcessData( struct Rva00815DA0Comm *comm,
 	struct Rva00815DA0Record *record )
 {
 	unsigned char *destination;
@@ -1024,7 +1024,7 @@ int Rva00816280( struct Rva00815DA0Comm *comm,
 		if ( ( comm->m_readOffset + comm->m_receiveSize )
 			% comm->m_bufferSize == comm->m_writeOffset )
 		{
-			Rva007FE780( Rva012C4BD8 );
+			NetPrintfCode( Rva012C4BD8 );
 			return -1;
 		}
 
@@ -1142,7 +1142,7 @@ int Rva00814700( unsigned int socket, int flags, struct Rva00814700Comm *ref )
 
 	if ( Rva007FEB00( comm->m_lock ) != 0 )
 	{
-		uTick = Rva007FEA00();
+		uTick = NetTick();
 		Rva00814770( comm, uTick );
 		Rva007FECB0( comm->m_lock );
 	}

@@ -27,6 +27,7 @@
  */
 
 #include <windows.h>
+#include "dirtylib.h"
 
 int __stdcall shutdown( unsigned int socket, int how );
 
@@ -81,14 +82,14 @@ struct Rva007FD4E0Socket
 void *g_Rva0130AB60;
 int g_Rva0130AB64;
 
-int Rva007FD4E0( struct Rva007FD4E0Socket *socket, int how )
+int SocketShutdown( struct Rva007FD4E0Socket *socket, int how )
 {
 	socket->m_shutdownFlags |= how;
 	shutdown( socket->m_socket, how );
 	return 0;
 }
 
-int Rva007FDE80( struct Rva007FD4E0Socket *socket, void *callback,
+int SocketCallback( struct Rva007FD4E0Socket *socket, void *callback,
 	unsigned int rate, void *data,
 	void ( __cdecl *proc )( struct Rva007FD4E0Socket *, int, void * ) )
 {
@@ -99,7 +100,7 @@ int Rva007FDE80( struct Rva007FD4E0Socket *socket, void *callback,
 	return 0;
 }
 
-int Rva007FDEB0( int control, int value, void *pointer )
+int SocketControl( int control, int value, void *pointer )
 {
 	if( control == 'xmap' )
 		g_Rva0130AB60 = pointer;
@@ -108,7 +109,7 @@ int Rva007FDEB0( int control, int value, void *pointer )
 	return -1;
 }
 
-int Rva007FE200( const int *p )
+int SocketLookupDone( const int *p )
 {
 	return *p;
 }
@@ -188,17 +189,17 @@ void Rva007FED90( void *function, void *ref )
 int __stdcall bind( unsigned int socket, const void *address, int addressLength );
 int __stdcall listen( unsigned int socket, int backlog );
 
-int Rva007FD540( int result );
+int _XlatError( int result );
 
-int Rva007FD510( struct Rva007FD4E0Socket *socket, const void *address,
+int SocketBind( struct Rva007FD4E0Socket *socket, const void *address,
 	int addressLength )
 {
-	return Rva007FD540( bind( socket->m_socket, address, addressLength ) );
+	return _XlatError( bind( socket->m_socket, address, addressLength ) );
 }
 
-int Rva007FD7A0( struct Rva007FD4E0Socket *socket, int backlog )
+int SocketListen( struct Rva007FD4E0Socket *socket, int backlog )
 {
-	return Rva007FD540( listen( socket->m_socket, backlog ) );
+	return _XlatError( listen( socket->m_socket, backlog ) );
 }
 
 /* Idle-list teardown: the same global list head is handed to both halves. */
@@ -234,18 +235,18 @@ unsigned int Rva007FEF60( void )
  * thunk the ledger already names.  Every name here is address-derived. */
 void *g_Rva0130AB58Head = 0;
 
-int Rva007FD3F0( struct Rva007FD4E0Socket *socket );
+int SocketClose( struct Rva007FD4E0Socket *socket );
 void Rva007FD170( void *head );
 void Rva007FE670( void );
 void Rva0081BDE4( void );
 
-void Rva007FD270( void )
+void SocketDestroy( void )
 {
 	Rva007FED90( (void *)Rva007FD170, &g_Rva0130AB58Head );
 	Rva007FEE10();
 
 	while ( g_Rva0130AB58Head != 0 )
-		Rva007FD3F0( (struct Rva007FD4E0Socket *)g_Rva0130AB58Head );
+		SocketClose( (struct Rva007FD4E0Socket *)g_Rva0130AB58Head );
 
 	Rva007FD170( &g_Rva0130AB58Head );
 	Rva007FE670();
@@ -264,7 +265,7 @@ void Rva007FD270( void )
  * which is this library's convention rather than anything the bytes explain. */
 int __stdcall WSAGetLastError( void );
 
-int Rva007FD540( int result )
+int _XlatError( int result )
 {
 	if ( result < 0 )
 	{
@@ -294,7 +295,7 @@ __declspec(dllimport) LONG __stdcall InterlockedExchange(
 
 void Rva007F0030( void *object );
 
-void Rva007FE210( void *object )
+void SocketLookupFree( void *object )
 {
 	if ( InterlockedExchange( (LONG volatile *)((char *)object + 0x54), 1 ) )
 		Rva007F0030( object );
@@ -309,7 +310,7 @@ void Rva007FE210( void *object )
  * eax already holds it.  The pump at 0x007FD170 is what settles it: it stores
  * this call's eax and then uses it as a tick count, so the forwarder is
  * typed from its CALLER rather than from itself. */
-unsigned int Rva007FEA00( void )
+unsigned int NetTick( void )
 {
 	return GetTickCount();
 }
@@ -520,7 +521,7 @@ struct Rva007FE250Request
 
 struct Rva0081BDEAHostRecord * __stdcall Rva0081BDEA( const char *name );
 
-int Rva007FE250( struct Rva007FE250Request *request )
+int SocketLookupThread( struct Rva007FE250Request *request )
 {
 	/* DECLARATION ORDER IS LOAD-BEARING: /Od hands the first-declared local
 	 * the slot nearest the frame pointer, and retail puts the byte pointer
@@ -576,7 +577,7 @@ char g_Rva012C3CE0Message[] = "Warning: NetCritT is too small!\n";
  * int.  Neither fact is visible at a one-argument call site, since a
  * cdecl call with one argument compiles the same either way, so this
  * declaration is corrected from the DEFINITION rather than from use. */
-int Rva007FE780( const char *pFormat, ... );
+int NetPrintfCode( const char *pFormat, ... );
 
 void Rva007FE520( int priority )
 {
@@ -599,7 +600,7 @@ void Rva007FE520( int priority )
 	}
 
 	if ( 0 )
-		Rva007FE780( g_Rva012C3CE0Message );
+		NetPrintfCode( g_Rva012C3CE0Message );
 }
 
 /* A ROTATING-XOR STRING HASH, and every part of it is legible in the bytes
@@ -662,16 +663,16 @@ int __cdecl Rva007FF080( const char *pText )
 int __stdcall connect( unsigned int socket, const void *address,
 	int addressLength );
 
-void *Rva007FD660( char *temp, void *address );
+void *_MapAddress( char *temp, void *address );
 
-int Rva007FD5C0( struct Rva007FD4E0Socket *socket, const void *address,
+int SocketConnect( struct Rva007FD4E0Socket *socket, const void *address,
 	int addressLength )
 {
 	char temp[ 0x10 ];
 
 	socket->m_opened = 0;
-	return Rva007FD540( connect( socket->m_socket,
-		Rva007FD660( temp, (void *)address ), addressLength ) );
+	return _XlatError( connect( socket->m_socket,
+		_MapAddress( temp, (void *)address ), addressLength ) );
 }
 
 /* 0x007FDEE0 ASKS THE STACK FOR THIS MACHINE'S OWN ADDRESS.
@@ -710,9 +711,9 @@ struct Rva007FDEE0Addr
 
 void *__cdecl memset( void *destination, int value, unsigned int count );
 
-int Rva007FE310( void *host, int hostLength, const void *inet, int inetLength );
+int SocketHost( void *host, int hostLength, const void *inet, int inetLength );
 
-int Rva007FDEE0( void )
+int SocketGetLocalAddr( void )
 {
 	struct Rva007FDEE0Addr inet;
 	struct Rva007FDEE0Addr host;
@@ -730,7 +731,7 @@ int Rva007FDEE0( void )
 	inet.m_data[ 2 ] = (unsigned char)uAddress;
 
 	memset( &host, 0, sizeof host );
-	Rva007FE310( &host, sizeof host, &inet, sizeof inet );
+	SocketHost( &host, sizeof host, &inet, sizeof inet );
 
 	return ( ( ( ( host.m_data[ 2 ] << 8 ) | host.m_data[ 3 ] ) << 8
 		| host.m_data[ 4 ] ) << 8 ) | host.m_data[ 5 ];
@@ -767,7 +768,7 @@ void Rva007FD170( struct Rva007FD4E0Socket *head )
 	unsigned int uTick;
 
 	pList = head;
-	uTick = Rva007FEA00();
+	uTick = NetTick();
 	Rva007FEBD0( 0 );
 
 	for ( pSocket = pList->m_next; pSocket != 0; pSocket = pSocket->m_next )
@@ -778,7 +779,7 @@ void Rva007FD170( struct Rva007FD4E0Socket *head )
 		{
 			pSocket->m_lastTick = 0xFFFFFFFF;
 			pSocket->m_callbackProc( pSocket, 0, pSocket->m_callbackData );
-			uTick = Rva007FEA00();
+			uTick = NetTick();
 			pSocket->m_lastTick = uTick;
 		}
 	}
@@ -817,7 +818,7 @@ int __stdcall closesocket( unsigned int socket );
 
 char g_Rva012C3C88Format[] = "dirtynetwin: warning, trying to close socket 0x%08x that is not in the socket list\n";
 
-int Rva007FD3F0( struct Rva007FD4E0Socket *socket )
+int SocketClose( struct Rva007FD4E0Socket *socket )
 {
 	struct Rva007FD4E0Socket **ppLink;
 	unsigned char bFound;
@@ -839,7 +840,7 @@ int Rva007FD3F0( struct Rva007FD4E0Socket *socket )
 
 	if ( !bFound )
 	{
-		Rva007FE780( g_Rva012C3C88Format, socket );
+		NetPrintfCode( g_Rva012C3C88Format, socket );
 		return -1;
 	}
 
@@ -910,7 +911,7 @@ int __stdcall WSAIoctl( unsigned int socket, unsigned int code,
 	| ( (const unsigned char *)( p ) )[ 6 ] ) << 8 \
 	| ( (const unsigned char *)( p ) )[ 7 ] )
 
-int Rva007FE310( void *dest, int destLength, const void *src, int srcLength )
+int SocketHost( void *dest, int destLength, const void *src, int srcLength )
 {
 	unsigned int uSocket;
 	char addr[ 0x10 ];
@@ -995,12 +996,12 @@ struct Rva0130AB60Map
 	unsigned int m_replace;         /* +0x08, and zero terminates the list */
 };
 
-char *Rva007FFB50AddrText( unsigned int address );
+char *SocketInAddrGetText( unsigned int address );
 
 char g_Rva012C3C60Message[] = "dirtynetwin: addr remap %s";
 char g_Rva012C3C7CMessage[] = " to %s\n";
 
-void *Rva007FD660( char *temp, void *address )
+void *_MapAddress( char *temp, void *address )
 {
 	unsigned int uAddress;
 	struct Rva0130AB60Map *pMap;
@@ -1015,10 +1016,10 @@ void *Rva007FD660( char *temp, void *address )
 		{
 			if ( pMap->m_match == ( uAddress & pMap->m_mask ) )
 			{
-				Rva007FE780( g_Rva012C3C60Message,
-					Rva007FFB50AddrText( uAddress ) );
-				Rva007FE780( g_Rva012C3C7CMessage,
-					Rva007FFB50AddrText( pMap->m_replace ) );
+				NetPrintfCode( g_Rva012C3C60Message,
+					SocketInAddrGetText( uAddress ) );
+				NetPrintfCode( g_Rva012C3C7CMessage,
+					SocketInAddrGetText( pMap->m_replace ) );
 
 				memcpy( temp, address, 0x10 );
 
@@ -1072,7 +1073,7 @@ int __stdcall send( unsigned int socket, const char *buffer, int length,
 int __stdcall sendto( unsigned int socket, const char *buffer, int length,
 	int flags, const void *to, int toLength );
 
-int Rva007FD920( struct Rva007FD4E0Socket *socket, const char *buffer,
+int SocketSendto( struct Rva007FD4E0Socket *socket, const char *buffer,
 	int length, int flags, void *to, int toLength )
 {
 	int iResult;
@@ -1096,9 +1097,9 @@ int Rva007FD920( struct Rva007FD4E0Socket *socket, const char *buffer,
 		iResult = send( socket->m_socket, buffer, length, 0 );
 	else
 		iResult = sendto( socket->m_socket, buffer, length, 0,
-			Rva007FD660( temp, to ), toLength );
+			_MapAddress( temp, to ), toLength );
 
-	return Rva007FD540( iResult );
+	return _XlatError( iResult );
 }
 
 /* 0x007FDA50 is RECEIVE, and it carries the neatest trick in this file: on a
@@ -1122,7 +1123,7 @@ int __stdcall recv( unsigned int socket, char *buffer, int length, int flags );
 int __stdcall recvfrom( unsigned int socket, char *buffer, int length,
 	int flags, char *from, int *fromLength );
 
-int Rva007FDA50( struct Rva007FD4E0Socket *socket, char *buffer, int length,
+int SocketRecvfrom( struct Rva007FD4E0Socket *socket, char *buffer, int length,
 	int flags, char *from, int *fromLength )
 {
 	int iResult;
@@ -1139,7 +1140,7 @@ int Rva007FDA50( struct Rva007FD4E0Socket *socket, char *buffer, int length,
 			fromLength );
 		if ( iResult > 0 )
 		{
-			uTick = Rva007FEA00();
+			uTick = NetTick();
 			from[ 11 ] = (char)uTick;  uTick >>= 8;
 			from[ 10 ] = (char)uTick;  uTick >>= 8;
 			from[ 9 ] = (char)uTick;   uTick >>= 8;
@@ -1150,7 +1151,7 @@ int Rva007FDA50( struct Rva007FD4E0Socket *socket, char *buffer, int length,
 	if ( iResult == 0 )
 		iTranslated = -1;
 	else
-		iTranslated = Rva007FD540( iResult );
+		iTranslated = _XlatError( iResult );
 	iResult = iTranslated;
 
 	if ( flags & 0x20 )
@@ -1216,7 +1217,7 @@ int __stdcall WSAStartup( unsigned short versionRequested,
 
 void *__cdecl memset( void *destination, int value, unsigned int count );
 
-void Rva007FD080( int priority )
+void SocketCreate( int priority )
 {
 	struct Rva007FD080WsaData data;
 	int iResult;
@@ -1270,7 +1271,7 @@ int __stdcall ioctlsocket( unsigned int socket, long command,
 
 void *Rva007F0000( int size );
 
-struct Rva007FD4E0Socket *Rva007FD7D0( struct Rva007FD4E0Socket *socket,
+struct Rva007FD4E0Socket *SocketAccept( struct Rva007FD4E0Socket *socket,
 	void *address, unsigned int *addressLength )
 {
 	struct Rva007FD4E0Socket *pOpen;
@@ -1331,7 +1332,7 @@ struct Rva007FD4E0Socket *Rva007FD7D0( struct Rva007FD4E0Socket *socket,
  * The open flag at +0x14 is NOT set here -- an opened socket is not a connected
  * one, and only accept and the connect wrapper touch it.
  */
-struct Rva007FD4E0Socket *Rva007FD2D0( int family, int type, int protocol )
+struct Rva007FD4E0Socket *SocketOpen( int family, int type, int protocol )
 {
 	unsigned int uSocket;
 	struct Rva007FD4E0Socket *pSocket;
@@ -1488,7 +1489,7 @@ void Rva007FE880( int group, const unsigned char *buffer, int length )
 		if ( ( i + 1 ) % 32 == 0 )
 		{
 			if ( group & g_Rva0130ACBCGroupMask )
-				Rva007FE780( g_Rva012C3D14Format, addr, line );
+				NetPrintfCode( g_Rva012C3D14Format, addr, line );
 			pOut = 0;
 		}
 	}
@@ -1496,7 +1497,7 @@ void Rva007FE880( int group, const unsigned char *buffer, int length )
 	if ( pOut != 0 )
 	{
 		if ( group & g_Rva0130ACBCGroupMask )
-			Rva007FE780( g_Rva012C3D1CFormat, addr, line );
+			NetPrintfCode( g_Rva012C3D1CFormat, addr, line );
 	}
 }
 
@@ -1642,7 +1643,7 @@ int __stdcall select( int nfds, struct Rva007FDB60FdSet *readfds,
 	const struct Rva007FDB60TimeVal *timeout );
 int __stdcall getpeername( unsigned int socket, void *name, int *nameLength );
 
-int Rva007FDB60( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
+int SocketInfo( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
 	int bufferLength )
 {
 	int iResult;
@@ -1698,7 +1699,7 @@ int Rva007FDB60( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
 		if ( socket->m_opened > 0 )
 		{
 			bufferLength = 0x10;
-			iResult = Rva007FD540( getpeername( socket->m_socket, peeraddr,
+			iResult = _XlatError( getpeername( socket->m_socket, peeraddr,
 				&bufferLength ) );
 			if ( iResult == -2 )
 				socket->m_opened = -1;
@@ -1708,4 +1709,74 @@ int Rva007FDB60( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
 	}
 
 	return -1;
+}
+
+/* 0x007FDFF0 SocketLookup. A dotted numeric host is converted in place; any
+ * other name starts the lookup thread at 0x007FE250. The request's two
+ * callbacks are the bodies at 0x007FE200 and 0x007FE210. */
+struct Rva007FDFF0Request
+{
+	int status;
+	unsigned int address;
+	void *worker;
+	void *cleanup;
+	char pad10[0x44];
+};
+
+void *SocketLookup(const char *host, int timeout)
+{
+	int octet;
+	int value;
+	char *cursor;
+	struct Rva007FDFF0Request *request;
+	unsigned int pid;
+	void *thread;
+
+	if (timeout < 0)
+		return 0;
+
+	request = (struct Rva007FDFF0Request *)Rva007F0000(0x5c);
+	memset(request, 0, 0x5c);
+	request->worker = (void *)SocketLookupDone;
+	request->cleanup = (void *)SocketLookupFree;
+
+	cursor = (char *)host;
+	for (; *cursor != 0; ++cursor)
+	{
+		if (*cursor != '.' && (*cursor < '0' || *cursor > '9'))
+			break;
+	}
+	if (*cursor == 0)
+	{
+		cursor = (char *)host;
+		octet = 0;
+		for (; octet < 4; ++octet)
+		{
+			value = 0;
+			while (*cursor >= '0' && *cursor <= '9')
+			{
+				value = value * 10 + (*cursor & 0xf);
+				++cursor;
+			}
+			if (*cursor != (octet >= 3 ? 0 : '.') || value > 0xff)
+			{
+				request->status = -2;
+				request->address = 0;
+				goto numeric_return;
+			}
+			request->address = (request->address << 8) | value;
+			request->status = 1;
+			++cursor;
+		}
+	numeric_return:
+		return request;
+	}
+
+resolve:
+	memcpy((char *)request + 0x10, host, 0x40);
+	((char *)request)[0x4f] = 0;
+	thread = CreateThread(0, 0, (void *)SocketLookupThread, request, 0, &pid);
+	if (thread != 0)
+		CloseHandle(thread);
+	return request;
 }

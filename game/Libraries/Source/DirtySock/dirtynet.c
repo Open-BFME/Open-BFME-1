@@ -1,25 +1,15 @@
 // cl: /Od /GZ /GS /MD /DNDEBUG
-/* EA DirtySock -- address-to-text helper, a separate translation unit from the
- * socket layer at 0x007FD080..0x007FEF60 because it sits in a different block
- * of .text entirely, past the socket module's last body.
- *
- * 0x007FFB50 renders a 32-bit address as text.  It builds a bare socket
- * address whose FOUR ADDRESS BYTES ARE ALL IT FILLS IN -- the family and port
- * are left as whatever the /GZ fill put there -- and hands it to the formatter
- * at 0x007FF860 with a 20-byte destination.  So the formatter reads only
- * +4..+7, and this is address-only rendering rather than address-and-port.
- *
- * Retail's own name for the local, from the /GZ frame descriptor, is `sa`, and
- * its width is 0x10.  The byte placement is the same big-endian one used
- * throughout this library: the value is shifted right eight bits at a time
- * with the low byte written to the highest offset first.
- *
- * THE RESULT IS A SHARED STATIC BUFFER, NOT AN ALLOCATION -- the same address
- * is both the formatter's destination and the return value.  So the caller
- * does not own it and a second call clobbers the first; the remap lookup at
- * 0x007FD660 calls this twice in one printf-style argument list, which is
- * exactly the pattern that would break if it were per-call storage.  It gets
- * away with it because each result is consumed by a separate call.
+/* EA DirtySDK dirtynet.c: the platform-independent socket address helpers.
+ * Function names are EA's, from the public DirtySDKEAWebKit 7.5.3 copy at
+ * achellies/DuiBrowser commit 03db25634fe8696ee060e1c01bff8fa0911fcba8
+ * (local/core/source/dirtysock/dirtynet.c). Retail has that file's functions
+ * in the same order from 0x007FF720 to 0x007FFF8A, without
+ * SocketInAddrGetText2. The bodies here are the ones reconstructed from
+ * retail, with TU-local types; five of them (SockaddrCompare,
+ * SockaddrInGetAddrText, SocketInAddrGetText, SockaddrInParse,
+ * SockaddrInParse2) are byte-identical to the 7.5.3 text compiled with these
+ * flags, the rest belong to an older release.
+ * BFME 1 evidence: targets/game/reverse/identity_evidence/007ff720-dirtysdk-dirtynet.md.
  */
 
 /* Address-derived view of the 20-byte zero-filled retail storage interval.
@@ -30,9 +20,9 @@ char g_Rva0130ACC8Text[ 20 ];
 /* RETURNS the destination, or null on a rejected size.  Nothing at the call
  * site below shows that -- a discarded return costs no bytes -- so the type
  * comes from the definition further down, not from use. */
-char *Rva007FF860( const unsigned char *address, char *destination, int size );
+char *SockaddrInGetAddrText( const unsigned char *address, char *destination, int size );
 
-char *Rva007FFB50AddrText( unsigned int address )
+char *SocketInAddrGetText( unsigned int address )
 {
 	char sa[ 0x10 ];
 	unsigned int uAddress;
@@ -43,7 +33,7 @@ char *Rva007FFB50AddrText( unsigned int address )
 	sa[ 5 ] = (char)uAddress;  uAddress >>= 8;
 	sa[ 4 ] = (char)uAddress;
 
-	Rva007FF860( (const unsigned char *)sa, g_Rva0130ACC8Text, 20 );
+	SockaddrInGetAddrText( (const unsigned char *)sa, g_Rva0130ACC8Text, 20 );
 	return g_Rva0130ACC8Text;
 }
 
@@ -72,7 +62,7 @@ char *Rva007FFB50AddrText( unsigned int address )
  * comparisons are jle -- even though it is loaded with movzx and so can never
  * be negative.  Retail's spelling; an unsigned local would compile to div.
  */
-char *Rva007FF860( const unsigned char *address, char *destination, int size )
+char *SockaddrInGetAddrText( const unsigned char *address, char *destination, int size )
 {
 	int i;
 	char *p;
@@ -136,7 +126,7 @@ char *Rva007FF860( const unsigned char *address, char *destination, int size )
  * return is int rather than short: a caller gets 0x0000..0xFFFF and never a
  * sign-extended value.
  */
-int Rva007FF990( unsigned short value )
+int SocketHtons( unsigned short value )
 {
 	unsigned char x[ 2 ];
 
@@ -148,7 +138,7 @@ int Rva007FF990( unsigned short value )
  * descriptor names its local `x` and gives its width as 4.  Same idea: store
  * the argument whole, read the bytes back individually most-significant first.
  */
-int Rva007FF9F0( unsigned int value )
+int SocketHtonl( unsigned int value )
 {
 	unsigned char x[ 4 ];
 
@@ -170,7 +160,7 @@ int Rva007FF9F0( unsigned int value )
  * The return is a 16-bit `mov ax`, so this one returns unsigned short where
  * its counterpart returns int.
  */
-unsigned short Rva007FFA60( unsigned short value )
+unsigned short SocketNtohs( unsigned short value )
 {
 	unsigned char x[ 2 ];
 
@@ -179,6 +169,20 @@ unsigned short Rva007FFA60( unsigned short value )
 	x[ 0 ] = (unsigned char)value;
 
 	return *(unsigned short *)x;
+}
+
+unsigned int SocketNtohl( unsigned int value )
+{
+	unsigned char x[ 4 ];
+
+	x[ 3 ] = (unsigned char)value;
+	value >>= 8;
+	x[ 2 ] = (unsigned char)value;
+	value >>= 8;
+	x[ 1 ] = (unsigned char)value;
+	value >>= 8;
+	x[ 0 ] = (unsigned char)value;
+	return *(unsigned int *)x;
 }
 
 /* 0x007FF720 COMPARES TWO SOCKET ADDRESSES, and the interesting part is that
@@ -205,7 +209,7 @@ struct Rva007FF720SockAddr
 
 int Rva007FE6C0( const char *string1, const char *string2, int length );
 
-int Rva007FF720( const struct Rva007FF720SockAddr *a,
+int SockaddrCompare( const struct Rva007FF720SockAddr *a,
 	const struct Rva007FF720SockAddr *b )
 {
 	int iLength;
@@ -229,14 +233,14 @@ int Rva007FF720( const struct Rva007FF720SockAddr *a,
  */
 /* Returns 0 or -1; the extractor above ignores that, which is why the type
  * comes from the definition below rather than from this call site. */
-int Rva007FF790( char *sa, const char *text );
+int SockaddrInSetAddrText( char *sa, const char *text );
 
-int Rva007FFC10( const char *source )
+int SocketInTextGetAddr( const char *source )
 {
 	char sa[ 0x10 ];
 	unsigned int uAddress;
 
-	Rva007FF790( sa, source );
+	SockaddrInSetAddrText( sa, source );
 
 	uAddress = ( ( ( ( (unsigned char *)sa )[ 4 ] << 8
 		| ( (unsigned char *)sa )[ 5 ] ) << 8
@@ -266,7 +270,7 @@ int Rva007FFC10( const char *source )
  * The digit conversion masks with 0x0F rather than subtracting '0'.  The two
  * agree for actual digits, which the loop has already established.
  */
-int Rva007FF790( char *sa, const char *text )
+int SockaddrInSetAddrText( char *sa, const char *text )
 {
 	int i;
 	unsigned char *p;
@@ -325,10 +329,10 @@ struct Rva007FFCB0Addr
  * below passes a literal zero, which compiles identically either way, so
  * the type comes from the definition further down -- which tests it against
  * zero and then STORES THROUGH IT. */
-int Rva007FFDD0( unsigned int *address, int *port, int *extra,
+int SockaddrInParse2( unsigned int *address, int *port, int *extra,
 	const char *text );
 
-int Rva007FFCB0( struct Rva007FFCB0Addr *sa, const char *text )
+int SockaddrInParse( struct Rva007FFCB0Addr *sa, const char *text )
 {
 	int iResult;
 	int iPort;
@@ -343,7 +347,7 @@ int Rva007FFCB0( struct Rva007FFCB0Addr *sa, const char *text )
 	sa->m_reserved8 = 0;
 	sa->m_reservedC = 0;
 
-	iResult = Rva007FFDD0( &uAddr, &iPort, 0, text );
+	iResult = SockaddrInParse2( &uAddr, &iPort, 0, text );
 
 	uTemp = uAddr;
 	( (unsigned char *)sa )[ 7 ] = (unsigned char)uTemp;  uTemp >>= 8;
@@ -378,7 +382,7 @@ int Rva007FFCB0( struct Rva007FFCB0Addr *sa, const char *text )
  * Leading whitespace is skipped with `> 0 && <= ' '`, so any control character
  * counts as space and a high-bit byte does not.
  */
-int Rva007FFDD0( unsigned int *address, int *port, int *extra,
+int SockaddrInParse2( unsigned int *address, int *port, int *extra,
 	const char *text )
 {
 	int iFlags;

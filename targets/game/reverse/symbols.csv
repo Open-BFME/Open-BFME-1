@@ -13933,7 +13933,7 @@ name,address,notes
 ?Rva007E8640Copy@@YAXPADIPBD@Z,0x007E8640,U2 lane: bounded string copy called by the setters at 0x00801470 and 0x008014A0
 ?Rva007E9B70Get@@YAPAURva007E9B70Obj@@XZ,0x007E9B70,FESL getter used by 0x007FA6C0 vslot2
 ?Rva007EB410NetConnStatus@@YAHHPAXH@Z,0x007EB410,Y2 lane: NetConnStatus -- the body names itself in its own warning string; three-argument query with the third unused
-?Rva007EB520NetConnMAC@@YAIPAX@Z,0x007EB520,Y2 lane: NetConnMAC -- the body names itself in both of its log lines; NetConnStatus hands it the 0xF0-byte Adapter block
+?NetConnMAC@@YAIPAX@Z,0x007EB520,Y2 lane: NetConnMAC -- the body names itself in both of its log lines; NetConnStatus hands it the 0xF0-byte Adapter block
 ?Rva007EB650Shutdown@@YAHH@Z,0x007EB650,body 0x007EB650; Thread_Function 0x0063EB00 +0x20F push esi(0) call add esp 4: cdecl 1 arg; 34B body never reads it and returns 0; address-derived
 ?Rva007EB710Global@@3PAVRva007EB710Object@@A,0x0130A5A0,Address-derived release global loaded and cleared by retail 0x007EB710
 ?Rva007EB810Get@@YAPAURva007EB810Diag@@XZ,0x007EB810,U2 lane: cdecl getter of the diagnostic reporter used by the FESL asserts at 0x008013F0 and 0x00802980
@@ -13962,7 +13962,7 @@ name,address,notes
 ?Rva007FDB60SocketInfo@@YAXPAXH0H@Z,0x007FDB60,Y2 DirtySock lane: address-derived; the socket query 0x008053C0 calls with the selector 0x62696E64 (bind) and a 0x10-byte buffer
 ?Rva007FDE80SetCallback@@YAHPAXHI00@Z,0x007FDE80,Y2 lane: C++ spelling of the socket callback setter converted as _Rva007FDE80 in Y4DirtySockSocket.c
 ?Rva007FDEE0@@YAHXZ,0x007FDEE0,Y2 lane: C++ spelling of the address-translator self test converted as _Rva007FDEE0 in Y4DirtySockSocket.c; NetConnStatus returns its result for the addr selector
-?Rva007FDFF0Connect@@YAPAXPBDH@Z,0x007FDFF0,Y2 DirtySock lane: address-derived; 0x008046E0 stores its result in the http record and passes it a 30 timeout
+_SocketLookup,0x007FDFF0,Y2 DirtySock lane: address-derived; 0x008046E0 stores its result in the http record and passes it a 30 timeout
 ?Rva007FE310SocketHost@@YAXPAURva00804440SockAddr@@H0H@Z,0x007FE310,Y2 DirtySock lane: address-derived; four-argument (buf,len,buf,len) call that fills a sockaddr with the local interface reaching a destination
 ?Rva007FE780Printf@@YAHPBDZZ,0x007FE780,Y2 DirtySock lane: the int-returning spelling of the variadic logger; the definition in Y4DirtySockDebug.c returns 0 and 0x00805E50 stores that result
 ?Rva007FE780Printf@@YAXPBDZZ,0x007FE780,Y2 DirtySock lane: address-derived; variadic logger every ProtoMangle body calls with its own log line
@@ -13974,7 +13974,7 @@ name,address,notes
 ?Rva007FF990Swap16@@YAGG@Z,0x007FF990,Y2 lane: address-derived; the 16-bit byte swap 0x00806910 runs its port argument through, sibling of 0x007FF9F0 and 0x007FFAD0
 ?Rva007FF9F0Swap32@@YAII@Z,0x007FF9F0,Y2 lane: address-derived; one-dword-in one-dword-out helper 0x00807AB0 runs a value through before formatting it with %08x; the sibling at 0x007FFAD0 over the same shape is already ledgered as a byte swap
 ?Rva007FFA60Swap16@@YAGG@Z,0x007FFA60,Y2 lane: address-derived; the 16-bit counterpart of the byte swap at 0x007FFAD0, which 0x00806600 runs the port through
-?Rva007FFAD0@@YAII@Z,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under this name in Rva007FFAD0ByteSwap.cpp; pinned so C++ TUs resolve it
+_SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under this name in Rva007FFAD0ByteSwap.cpp; pinned so C++ TUs resolve it
 ?Rva007FFB50AddrText@@YAPADI@Z,0x007FFB50,Y2 DirtySock lane: address-derived; feeds the %s of the /getPeerAddress myIP query so it renders an address as text
 ?Rva007FFC10TextAddr@@YAIPBD@Z,0x007FFC10,Y2 DirtySock lane: address-derived; the dotted-quad text-to-address parser 0x00805870 feeds its peerIP tag to
 ?Rva00804920Update@@YAPBDPAURva008042B0Http@@@Z,0x00804920,Y2 DirtySock lane: address-derived; the 2668-byte ProtoMangle state machine whose log lines all prefix ProtoMangle:
@@ -89395,36 +89395,36 @@ _Rva007F0000Alloc,0x007F0000,Y4 lane: C-callable spelling of the allocator
 _Rva007F0030,0x007F0030,cdecl one-argument helper invoked by 0x007FE210 when its IAT probe returns non-zero; address read from the REL32
 _Rva007F5790Callback,0x007F5790,gap-seat dependency; caller 007F7030 pushes VA00BF5790 at 007F70B0; independent INT3-delimited body 007F5790..007F579E loads two stack args and forwards first to thiscall 007F5720 with second as ECX; cdecl ret; opaque identity
 _Rva007FD170,0x007FD170,list-head teardown; registered as a function pointer by 0x007FD270 and also called directly there
-_Rva007FD2D0,0x007FD2D0,address-derived socket creation helper called by 0x0080B150
-_Rva007FD3F0,0x007FD3F0,per-socket destroy helper; address read from the REL32 in the shutdown loop at 0x007FD270
-_Rva007FD510,0x007FD510,address-derived socket bind helper called by 0x0080B150
-_Rva007FD540,0x007FD540,Y4 lane: DirtySock winsock error translator called by 0x007FD510/0x007FD7A0; body still unclaimed
-_Rva007FD660,0x007FD660,Y4 lane: DirtySock address remap helper; fills a 16-byte scratch and returns it, called by the connect wrapper at 0x007FD5C0
-_Rva007FD7A0,0x007FD7A0,address-derived socket mode helper called by 0x0080B460
-_Rva007FD7D0,0x007FD7D0,address-derived socket accept helper called by 0x0080B0A0
-_Rva007FD920,0x007FD920,address-derived socket send helper called by 0x0080D980
-_Rva007FE310,0x007FE310,Y4 lane: DirtySock address translator (dest,destLen,src,srcLen); the self test at 0x007FDEE0 round-trips 192.168.1.1:79 through it
+_SocketOpen,0x007FD2D0,address-derived socket creation helper called by 0x0080B150
+_SocketClose,0x007FD3F0,per-socket destroy helper; address read from the REL32 in the shutdown loop at 0x007FD270
+_SocketBind,0x007FD510,address-derived socket bind helper called by 0x0080B150
+__XlatError,0x007FD540,Y4 lane: DirtySock winsock error translator called by 0x007FD510/0x007FD7A0; body still unclaimed
+__MapAddress,0x007FD660,Y4 lane: DirtySock address remap helper; fills a 16-byte scratch and returns it, called by the connect wrapper at 0x007FD5C0
+_SocketListen,0x007FD7A0,address-derived socket mode helper called by 0x0080B460
+_SocketAccept,0x007FD7D0,address-derived socket accept helper called by 0x0080B0A0
+_SocketSendto,0x007FD920,address-derived socket send helper called by 0x0080D980
+_SocketHost,0x007FE310,Y4 lane: DirtySock address translator (dest,destLen,src,srcLen); the self test at 0x007FDEE0 round-trips 192.168.1.1:79 through it
 _Rva007FE670,0x007FE670,tail cleanup called by the shutdown at 0x007FD270
-_Rva007FE780,0x007FE780,debug text sink; reached only from the folded-out guard at the tail of 0x007FE520, address read from that dead REL32
+_NetPrintfCode,0x007FE780,debug text sink; reached only from the folded-out guard at the tail of 0x007FE520, address read from that dead REL32
 _Rva007FEB00,0x007FEB00,Y4 lane: DirtySock recursive-lock acquire; returns non-zero on success and the idle dispatcher at 0x007FEE40 skips its whole pass when it returns zero
 _Rva007FEBD0,0x007FEBD0,Y4 lane: DirtySock idle-list half called by 0x007FEE10; body still unclaimed
 _Rva007FECB0,0x007FECB0,Y4 lane: DirtySock idle-list half called by 0x007FEE10; body still unclaimed
 _Rva007FEE40,0x007FEE40,worker pumped by the drain loop at 0x007FE620; address read from the REL32 at that call site
-_Rva007FF790,0x007FF790,Y4 lane: DirtySock text-to-socket-address parser
-_Rva007FF860,0x007FF860,Y4 lane: DirtySock socket-address formatter (address destination size); the address-to-text helper at 0x007FFB50 calls it with a 20-byte destination
-_Rva007FFB50AddrText,0x007FFB50,Y4 lane: C-callable spelling of the same body the C++ pin names; the xmap lookup at 0x007FD660 is a .c translation unit and cannot emit the decorated form
-_Rva007FFDD0,0x007FFDD0,Y4 lane: DirtySock host and port text parser
-_Rva0080ADE0,0x0080ADE0,address-derived comm object state release helper called by 0x0080B050
-_Rva0080B1B0,0x0080B1B0,address-derived comm connect helper called by the Y2 record pump at 0x00806B10
-_Rva0080B4B0,0x0080B4B0,address-derived comm pump called by the Y2 record pump at 0x00806B10
-_Rva0080C390,0x0080C390,address-derived comm buffered-send helper called by 0x0080D980
-_Rva0080C6F0,0x0080C6F0,address-derived DirtySock buffered receive helper called by 0x0080DA50
+_SockaddrInSetAddrText,0x007FF790,Y4 lane: DirtySock text-to-socket-address parser
+_SockaddrInGetAddrText,0x007FF860,Y4 lane: DirtySock socket-address formatter (address destination size); the address-to-text helper at 0x007FFB50 calls it with a 20-byte destination
+_SocketInAddrGetText,0x007FFB50,Y4 lane: C-callable spelling of the same body the C++ pin names; the xmap lookup at 0x007FD660 is a .c translation unit and cannot emit the decorated form
+_SockaddrInParse2,0x007FFDD0,Y4 lane: DirtySock host and port text parser
+__ResetState,0x0080ADE0,address-derived comm object state release helper called by 0x0080B050
+_ProtoSSLConnect,0x0080B1B0,address-derived comm connect helper called by the Y2 record pump at 0x00806B10
+_ProtoSSLUpdate,0x0080B4B0,address-derived comm pump called by the Y2 record pump at 0x00806B10
+__SendPacket,0x0080C390,address-derived comm buffered-send helper called by 0x0080D980
+__RecvPacket,0x0080C6F0,address-derived DirtySock buffered receive helper called by 0x0080DA50
 _Rva0080E500,0x0080E500,address-derived cleanup helper invoked immediately before release by 0x0080E4D0
-_Rva0080F5A0,0x0080F5A0,address-derived DirtySock state operation called by the wrapper at 0x0080F550
-_Rva0080FD30,0x0080FD30,address-derived multi-precision addition helper called by 0x0080FB40
-_Rva0080FDD0,0x0080FDD0,address-derived multi-precision subtraction helper called by 0x0080FB40
-_Rva00810120,0x00810120,Y4 lane: block transform for the digest whose update is 0x00810060. 3765 bytes, /Od /GZ, takes one context pointer cdecl and is called whenever the 64-byte block fills. Pinned so the update could land first; expected to be replaced by a converted row rather than to stay a pin.
-_Rva00811310,0x00811310,Y4 lane: SHA-1 block transform, the counterpart of the update at 0x008111D0. 891 bytes, /Od /GZ, takes (context, block) cdecl. Identified by all four SHA-1 round constants being present in the body and by the /GZ frame descriptor naming its message schedule W at 0x140 bytes, which is eighty words. Pinned so the update could land first; expected to be replaced by a converted row.
+__Exponentiate,0x0080F5A0,address-derived DirtySock state operation called by the wrapper at 0x0080F550
+__Addition,0x0080FD30,address-derived multi-precision addition helper called by 0x0080FB40
+__Subtract,0x0080FDD0,address-derived multi-precision subtraction helper called by 0x0080FB40
+__CryptMD5Transform,0x00810120,Y4 lane: block transform for the digest whose update is 0x00810060. 3765 bytes, /Od /GZ, takes one context pointer cdecl and is called whenever the 64-byte block fills. Pinned so the update could land first; expected to be replaced by a converted row rather than to stay a pin.
+__CryptSha1ProcessBlock,0x00811310,Y4 lane: SHA-1 block transform, the counterpart of the update at 0x008111D0. 891 bytes, /Od /GZ, takes (context, block) cdecl. Identified by all four SHA-1 round constants being present in the body and by the /GZ frame descriptor naming its message schedule W at 0x140 bytes, which is eighty words. Pinned so the update could land first; expected to be replaced by a converted row.
 _Rva008118C0,0x008118C0,Address-derived cdecl alias; Y5 configuration passes ignored table argument to existing empty helper; parent decoded call80E7F3 and ret8118C4
 _Rva008119A0,0x008119A0,address-derived DirtySock table insertion helper called by 0x0080EF50
 _Rva00812690,0x00812690,DirtySock socket callback helper called by Rva00812CD0 with socket, reason zero, and its owning object
@@ -89439,9 +89439,9 @@ _Rva00814EA0,0x00814EA0,Y4 lane: DirtySock comm operation wrapped by 0x00814F70;
 _Rva00814FE0,0x00814FE0,address-derived DirtySock operation table entry stored by 0x008140D0
 _Rva008155F0,0x008155F0,address-derived DirtySock timeout handler called by 0x00815D40
 _Rva00815BB0,0x00815BB0,Y4 lane: DirtySock ring transport pump; the socket callback at 0x00815B50 calls it under the try-lock
-_Rva00815DA0,0x00815DA0,address-derived DirtySock queue pump called by 0x00815BB0
+__CommSRPProcessRecvQueue,0x00815DA0,address-derived DirtySock queue pump called by 0x00815BB0
 _Rva00816160,0x00816160,Y4 lane: DirtySock comm connect-completion helper; the handshake at 0x00816020 calls it on the two transitions that reach the established state
-_Rva00816280,0x00816280,address-derived DirtySock received-record handler called by 0x00815DA0
+__CommSRPProcessData,0x00816280,address-derived DirtySock received-record handler called by 0x00815DA0
 _Rva00816520,0x00816520,Y4 lane: DirtySock comm enqueue wrapped by 0x008165F0; non-negative means the slot was consumed
 _Rva00816DF0,0x00816DF0,Y4 lane: DirtySock transport socket attach/detach
 _Rva00816E10,0x00816E10,Y4 lane: DirtySock transport registration
@@ -92866,3 +92866,6 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 ?_M_clear@?$vector@UContactPoint@@V?$allocator@UContactPoint@@@_STL@@@_STL@@IAEXXZ,0x0000F4A2,GeometryRecord vector growth callee: 0x0087FCD0 calls this thunk and its target 0x000FEB70 clears 16-byte elements; that body row is still a generated placeholder
 ?_M_clear@?$vector@VGeometryInfo@@V?$allocator@VGeometryInfo@@@_STL@@@_STL@@IAEXXZ,0x00008A7B,GeometryInfo vector growth callee: 0x008802E0 calls this thunk and its target 0x00136170 clears 0x5C-byte elements; that body row still carries a placeholder element name
 ??0GeometryShape@@QAE@ABV0@@Z,0x00013476,GeometryShape copy constructor thunk: vector<GeometryShape> growth 0x0087FBE0 and push_back 0x0087FF10 call it; the retail thunk table confirms the class spelling here and contradicts the Money pin it replaces
+__GenerateRandom,0x0080AD00,EA DirtySDK protossl.c _GenerateRandom; C spelling the C++-compiled _ResetState and ProtoSSLUpdate fragments call; identity_evidence/0080ad00-dirtysdk-protossl.md
+__CommSRPProcessSetup,0x00816020,named by its own retail log line; called across fragments by _CommSRPProcessRecvQueue at 0x00815DA0; identity_evidence/00815680-dirtysock-self-named.md
+__CommSRPSendImmediate,0x00815680,named by its own retail log line; called across fragments by _CommSRPSend at 0x008158B0; identity_evidence/00815680-dirtysock-self-named.md

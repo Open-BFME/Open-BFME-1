@@ -9,7 +9,7 @@
 
 // 0x0080B070, the teardown all three destructors here hand the record's first
 // pointer to; address-derived and pinned.
-extern "C" void Rva0080B070( void *object );
+extern "C" void ProtoSSLDestroy( void *object );
 
 // 0x007F0030, the one-argument release the rest of this directory uses.
 void bfmeGo1019C( int block );
@@ -20,8 +20,8 @@ void ji_0081bde4( void );
 extern "C" __declspec(dllimport) void __stdcall Sleep( unsigned long ms );
 
 // The two byte swaps in Y4DirtySock's range and the reset at 0x0080DFC0.
-extern "C" unsigned short Rva007FFA60( unsigned short value );   // 0x007FFA60
-unsigned int   Rva007FFAD0( unsigned int value );           // 0x007FFAD0
+extern "C" unsigned short SocketNtohs( unsigned short value );   // 0x007FFA60
+extern "C" unsigned int SocketNtohl( unsigned int value );           // 0x007FFAD0
 // The second argument is a KEY POINTER, not a flag: 0x00806710 passes the
 // 0x20-byte Secret it just derived, and 0x00806A90 passes null.
 extern "C" void Rva0080DFC0( void *object, const void *secret );        // 0x0080DFC0
@@ -30,16 +30,16 @@ extern "C" char *strncpy( char *dest, const char *src, unsigned int count );
 extern "C" void *memcpy( void *dest, const void *src, unsigned int count );
 extern "C" void *memset( void *dest, int value, unsigned int count );
 void *Rva007F0000Alloc( int size );                         // 0x007F0000
-extern "C" unsigned short Rva007FF990( unsigned short value );   // 0x007FF990
-extern "C" unsigned int   Rva007FF9F0( unsigned int value );     // 0x007FF9F0
-extern "C" void *Rva0080B000( void );                            // 0x0080B000
-extern "C" int   Rva0080B150( void *object, void *addr, int addrLen );  // 0x0080B150
-extern "C" int   Rva0080B460( void *object, int mode );                // 0x0080B460
-extern "C" int Rva0080ADE0( void *object, int releaseState );
-extern "C" void *Rva007FD2D0( int family, int type, int protocol );
-extern "C" int Rva007FF790( char *address, const char *text );
+extern "C" unsigned short SocketHtons( unsigned short value );   // 0x007FF990
+extern "C" unsigned int   SocketHtonl( unsigned int value );     // 0x007FF9F0
+extern "C" void *ProtoSSLCreate( void );                            // 0x0080B000
+extern "C" int   ProtoSSLBind( void *object, void *addr, int addrLen );  // 0x0080B150
+extern "C" int   ProtoSSLListen( void *object, int mode );                // 0x0080B460
+extern "C" int _ResetState( void *object, int releaseState );
+extern "C" void *SocketOpen( int family, int type, int protocol );
+extern "C" int SockaddrInSetAddrText( char *address, const char *text );
 extern "C" int atoi( const char *text );
-void *Rva007FDFF0Connect( const char *host, int timeout );
+extern "C" void *SocketLookup( const char *host, int timeout );
 struct Rva00806580Record;
 struct Rva0080B1B0Comm;
 int   Rva00807370( Rva00806580Record *record, int selector, int flag,
@@ -51,12 +51,12 @@ extern "C" int   Rva0080E330( void *crypto, int length );              // 0x0080
 // Accept at 0x0080B0A0, connect at 0x0080B1B0, the comm pump at 0x0080B4B0,
 // send/recv/info through the comm object, and the three crypto helpers the
 // packet path uses after a complete header has arrived.
-extern "C" void *Rva0080B0A0( void *comm, int unsupported, void *address,
+extern "C" void *ProtoSSLAccept( void *comm, int unsupported, void *address,
 		int *addressLength );
-extern "C" void  Rva0080B4B0( Rva0080B1B0Comm *comm );
-extern "C" int   Rva0080D980( void *comm, const char *data, int length );
-extern "C" int   Rva0080DA50( void *comm, char *output, int length );
-extern "C" int   Rva0080DBF0( void *comm, int selector, void *buffer,
+extern "C" void  ProtoSSLUpdate( Rva0080B1B0Comm *comm );
+extern "C" int   ProtoSSLSend( void *comm, const char *data, int length );
+extern "C" int   ProtoSSLRecv( void *comm, char *output, int length );
+extern "C" int   ProtoSSLStat( void *comm, int selector, void *buffer,
 		int bufferSize );
 extern "C" void  Rva0080E1C0( void *crypto, unsigned char *data, int length );
 extern "C" int   Rva0080E200( void *crypto, const unsigned char *data,
@@ -190,36 +190,36 @@ struct Rva0080B4B0Secure
 typedef int ( *Rva0080B4B0Done )( void *object );
 typedef void ( *Rva0080B4B0Free )( void *object );
 
-extern "C" int Rva007FD920( void *socket, const void *data, int length,
+extern "C" int SocketSendto( void *socket, const void *data, int length,
 	int flags, const void *address, int addressLength );
-extern "C" int Rva007FDA50( void *socket, void *data, int length, int flags,
+extern "C" int SocketRecvfrom( void *socket, void *data, int length, int flags,
 	void *address, int *addressLength );
-extern "C" int Rva007FD5C0( void *socket, const void *address, int length );
-extern "C" int Rva007FDB60( void *socket, int selector, void *data,
+extern "C" int SocketConnect( void *socket, const void *address, int length );
+extern "C" int SocketInfo( void *socket, int selector, void *data,
 	int dataLength );
-extern "C" unsigned int Rva007FEA00( void );
-extern "C" void Rva007FE780( const char *format, ... );
-extern "C" int Rva0080C390( void *comm, const void *data, int length );
-extern "C" unsigned char *Rva0080C6F0( void *comm );
-extern "C" int Rva0080C960( void *comm, void *certificate,
+extern "C" unsigned int NetTick( void );
+extern "C" void NetPrintfCode( const char *format, ... );
+extern "C" int _SendPacket( void *comm, const void *data, int length );
+extern "C" unsigned char *_RecvPacket( void *comm );
+extern "C" int _ParseCertificate( void *comm, void *certificate,
 	const unsigned char *data, int length );
-extern "C" void Rva0080AD00( unsigned char *data, int length, void *state );
-extern "C" void Rva0080F200( void *state, const unsigned char *key,
+extern "C" void _GenerateRandom( unsigned char *data, int length, void *state );
+extern "C" void CryptArc4Init( void *state, const unsigned char *key,
 	int length, int rounds );
-extern "C" void Rva0080F3D0( void *state, const void *first, int firstLength,
+extern "C" void CryptRSAInit( void *state, const void *first, int firstLength,
 	const void *second, int secondLength );
-extern "C" void Rva0080F430( void *state, const void *data, int length );
-extern "C" void Rva0080F550( unsigned char *state );
-extern "C" void Rva00810020( void *context );
-extern "C" void Rva00810060( void *context, const unsigned char *data,
+extern "C" void CryptRSAInitMaster( void *state, const void *data, int length );
+extern "C" void CryptRSAEncrypt( unsigned char *state );
+extern "C" void CryptMD5Init( void *context );
+extern "C" void CryptMD5Update( void *context, const unsigned char *data,
 	int length );
-extern "C" void Rva00810FF0( void *context, char *out, int outSize );
+extern "C" void CryptMD5Final( void *context, char *out, int outSize );
 extern "C" int memcmp( const void *first, const void *second,
 	unsigned int count );
 
 static const unsigned char g_Rva0080B4B0ClientPrefix[ 3 ] = { 1, 0, 0x80 };
 
-extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
+extern "C" void ProtoSSLUpdate( Rva0080B1B0Comm *comm )
 {
 	int result;
 	unsigned char strBuffer[ 0x400 ];
@@ -245,7 +245,7 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 	{
 		if( secure->m_sendBegin < secure->m_sendEnd )
 		{
-			result = Rva007FD920( comm->m_socket,
+			result = SocketSendto( comm->m_socket,
 				secure->m_sendData + secure->m_sendBegin,
 				secure->m_sendEnd - secure->m_sendBegin, 0, 0, 0 );
 			if( result > 0 )
@@ -256,7 +256,7 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 
 		if( secure->m_recvSize < 4 )
 		{
-			result = Rva007FDA50( comm->m_socket,
+			result = SocketRecvfrom( comm->m_socket,
 				secure->m_recvData + secure->m_recvSize,
 				4 - secure->m_recvSize, 0, 0, 0 );
 			if( result > 0 )
@@ -281,7 +281,7 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 
 		if( secure->m_recvBegin < secure->m_recvSize )
 		{
-			result = Rva007FDA50( comm->m_socket,
+			result = SocketRecvfrom( comm->m_socket,
 				secure->m_recvData + secure->m_recvBegin,
 				secure->m_recvSize - secure->m_recvBegin, 0, 0, 0 );
 			if( result > 0 )
@@ -323,13 +323,13 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 
 	if( comm->m_state == 2 )
 	{
-		Rva007FD5C0( comm->m_socket, &comm->m_family, 16 );
+		SocketConnect( comm->m_socket, &comm->m_family, 16 );
 		comm->m_state = 3;
 	}
 
 	if( comm->m_state == 3 )
 	{
-		result = Rva007FDB60( comm->m_socket, 'stat', 0, 0 );
+		result = SocketInfo( comm->m_socket, 'stat', 0, 0 );
 		if( result > 0 )
 		{
 			comm->m_state = secure != 0 ? 10 : 20;
@@ -360,40 +360,40 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 		handshake[ 8 ] = ( unsigned char )secure->m_sessionSize;
 		memcpy( headEnd, secure->m_sessionData, secure->m_sessionSize );
 		headEnd += secure->m_sessionSize;
-		Rva0080C390( comm, handshake, ( int )( headEnd - handshake ) );
+		_SendPacket( comm, handshake, ( int )( headEnd - handshake ) );
 		comm->m_state = 11;
 	}
 
 	if( comm->m_state == 11 && secure->m_recvBegin == secure->m_recvSize
 		&& secure->m_recvSize > 4 )
 	{
-		packet = Rva0080C6F0( comm );
+		packet = _RecvPacket( comm );
 		packetSize = secure->m_recvSize - ( int )( packet + 0xB - packet );
 		certSize = ( packet[ 5 ] << 8 ) | packet[ 6 ];
 		cipherSize = ( packet[ 7 ] << 8 ) | packet[ 8 ];
 		challengeSize = ( packet[ 9 ] << 8 ) | packet[ 10 ];
 
 		if( packet[ 0 ] != 4 )
-			Rva007FE780( "not server hello message\n" );
+			NetPrintfCode( "not server hello message\n" );
 		if( packet[ 2 ] != 1 )
-			Rva007FE780( "not x509 certificate\n" );
+			NetPrintfCode( "not x509 certificate\n" );
 		if( packet[ 3 ] != 0 || packet[ 4 ] != 2 )
-			Rva007FE780( "wrong server version\n" );
+			NetPrintfCode( "wrong server version\n" );
 		if( certSize < 16 || certSize > packetSize )
-			Rva007FE780( "certificate buffer overrun\n" );
+			NetPrintfCode( "certificate buffer overrun\n" );
 		if( cipherSize < 3 || ( unsigned int )cipherSize > 3
 			|| certSize + cipherSize > packetSize )
-			Rva007FE780( "returned bogus cipher information\n" );
+			NetPrintfCode( "returned bogus cipher information\n" );
 		if( challengeSize < 16 || challengeSize > 32
 			|| certSize + cipherSize + challengeSize > packetSize )
-			Rva007FE780( "invalid connection sequence size\n" );
+			NetPrintfCode( "invalid connection sequence size\n" );
 
 		data = packet + 0xB;
-		parseResult = Rva0080C960( comm, ( unsigned char * )secure + 0x81F4,
+		parseResult = _ParseCertificate( comm, ( unsigned char * )secure + 0x81F4,
 			data, certSize );
 		if( parseResult < 0 )
 		{
-			Rva007FE780( "x509 certificate is invalid (error=%d)\n", parseResult );
+			NetPrintfCode( "x509 certificate is invalid (error=%d)\n", parseResult );
 			comm->m_state = 0x1003;
 		}
 		else
@@ -414,28 +414,28 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 	{
 		state12Data = strBuffer;
 		secure->m_certWordCount = secure->m_certFlags[ 2 ] >> 3;
-		Rva0080AD00( secure->m_certData, secure->m_certWordCount,
+		_GenerateRandom( secure->m_certData, secure->m_certWordCount,
 			secure->m_cryptoState );
-		Rva00810020( MD5Context );
-		Rva00810060( MD5Context, secure->m_certData,
+		CryptMD5Init( MD5Context );
+		CryptMD5Update( MD5Context, secure->m_certData,
 				secure->m_certWordCount );
-		Rva00810060( MD5Context, ( const unsigned char * )"0", -1 );
-		Rva00810060( MD5Context, secure->m_sessionData,
+		CryptMD5Update( MD5Context, ( const unsigned char * )"0", -1 );
+		CryptMD5Update( MD5Context, secure->m_sessionData,
 				secure->m_sessionSize );
-		Rva00810060( MD5Context, secure->m_challengeData,
+		CryptMD5Update( MD5Context, secure->m_challengeData,
 				secure->m_challengeSize );
 		secure->m_field80A8 = 0x10;
-		Rva00810FF0( MD5Context,
+		CryptMD5Final( MD5Context,
 				( char * )secure->m_field80AC,
 				0x10 );
-				Rva0080F200( secure->m_cryptoState,
+				CryptArc4Init( secure->m_cryptoState,
 				secure->m_field80AC, secure->m_field80A8, 1 );
-		Rva0080F3D0( RSAContext, secure->m_cipherData,
+		CryptRSAInit( RSAContext, secure->m_cipherData,
 			secure->m_cipherDataSize, secure->m_verifyData,
 			secure->m_verifyDataSize );
-		Rva0080F430( RSAContext, secure->m_certData,
+		CryptRSAInitMaster( RSAContext, secure->m_certData,
 			secure->m_certWordCount );
-		Rva0080F550( RSAContext );
+		CryptRSAEncrypt( RSAContext );
 		memset( state12Data, 0, 0xB );
 		state12Data[ 0 ] = 2;
 		state12Data[ 1 ] = secure->m_certFlags[ 0 ];
@@ -444,21 +444,21 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 		state12Data[ 6 ] = ( unsigned char )( secure->m_cipherDataSize >> 8 );
 		state12Data[ 7 ] = ( unsigned char )secure->m_cipherDataSize;
 		memcpy( state12Data + 0xA, RSAContext, secure->m_cipherDataSize );
-		Rva0080C390( comm, state12Data, secure->m_cipherDataSize + 0xA );
+		_SendPacket( comm, state12Data, secure->m_cipherDataSize + 0xA );
 		comm->m_state = 13;
 	}
 
 	if( comm->m_state == 13 && secure->m_recvBegin == secure->m_recvSize
 		&& secure->m_recvSize > 4 )
 	{
-		state13Reply = Rva0080C6F0( comm );
+		state13Reply = _RecvPacket( comm );
 		if( state13Reply == 0 || state13Reply[ 0 ] != 5 )
-			Rva007FE780( "server verify failed\n" );
+			NetPrintfCode( "server verify failed\n" );
 		else
 		{
 			if( memcmp( state13Reply + 1, secure->m_sessionData,
 				secure->m_sessionSize ) != 0 )
-				Rva007FE780( "challenge data mismatch\n" );
+				NetPrintfCode( "challenge data mismatch\n" );
 		}
 		comm->m_state = 14;
 		secure->m_recvSize = 0;
@@ -473,31 +473,31 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 		if( comm->m_state == 14 )
 		{
 			state14Data = strBuffer;
-			Rva00810020( MD5Context );
-			Rva00810060( MD5Context, secure->m_certData,
+			CryptMD5Init( MD5Context );
+			CryptMD5Update( MD5Context, secure->m_certData,
 					secure->m_certWordCount );
-			Rva00810060( MD5Context, ( const unsigned char * )"1", -1 );
-			Rva00810060( MD5Context, secure->m_sessionData,
+			CryptMD5Update( MD5Context, ( const unsigned char * )"1", -1 );
+			CryptMD5Update( MD5Context, secure->m_sessionData,
 					secure->m_sessionSize );
-			Rva00810060( MD5Context, secure->m_challengeData,
+			CryptMD5Update( MD5Context, secure->m_challengeData,
 					secure->m_challengeSize );
 					secure->m_field812C = 0x10;
-			Rva00810FF0( MD5Context, ( char * )secure->m_field8130, 0x10 );
-			Rva0080F200( secure->m_rc4State, secure->m_field8130,
+			CryptMD5Final( MD5Context, ( char * )secure->m_field8130, 0x10 );
+			CryptArc4Init( secure->m_rc4State, secure->m_field8130,
 					secure->m_field812C, 1 );
 			state14Data[ 0 ] = 3;
 			memcpy( state14Data + 1, secure->m_challengeData,
 				secure->m_challengeSize );
-			Rva0080C390( comm, state14Data, secure->m_challengeSize + 1 );
+			_SendPacket( comm, state14Data, secure->m_challengeSize + 1 );
 			comm->m_state = 15;
 		}
 
 		if( comm->m_state == 15 && secure->m_recvBegin == secure->m_recvSize
 			&& secure->m_recvSize > 4 )
 		{
-			state15Reply = Rva0080C6F0( comm );
+			state15Reply = _RecvPacket( comm );
 			if( state15Reply[ 0 ] != 6 )
-				Rva007FE780( "did not get finish message\n" );
+				NetPrintfCode( "did not get finish message\n" );
 			secure->m_recvSize = 0;
 			secure->m_recvBegin = 0;
 			comm->m_state = 16;
@@ -506,18 +506,18 @@ extern "C" void Rva0080B4B0( Rva0080B1B0Comm *comm )
 	}
 }
 
-extern "C" int Rva0080B1B0( Rva0080B1B0Comm *comm, int secu, char *name,
+extern "C" int ProtoSSLConnect( Rva0080B1B0Comm *comm, int secu, char *name,
 	unsigned int addr, int port )
 {
 	unsigned int i;
 	int result;
 	unsigned int addressValue;
 
-	result = Rva0080ADE0( comm, secu );
+	result = _ResetState( comm, secu );
 	if( result != 0 )
 		return result;
 
-	comm->m_socket = Rva007FD2D0( 2, 1, 0 );
+	comm->m_socket = SocketOpen( 2, 1, 0 );
 	if( comm->m_socket == 0 )
 		return -9;
 
@@ -539,7 +539,7 @@ extern "C" int Rva0080B1B0( Rva0080B1B0Comm *comm, int secu, char *name,
 	}
 	comm->m_name[ i ] = 0;
 
-	Rva007FF790( (char *)&comm->m_family, comm->m_name );
+	SockaddrInSetAddrText( (char *)&comm->m_family, comm->m_name );
 
 	if( !( ( ( ( (unsigned int)comm->m_address.m_addressBytes[ 0 ] << 8 ) |
 			comm->m_address.m_addressBytes[ 1 ] ) << 8 |
@@ -572,7 +572,7 @@ extern "C" int Rva0080B1B0( Rva0080B1B0Comm *comm, int secu, char *name,
 			comm->m_address.m_addressBytes[ 2 ] ) << 8 |
 			comm->m_address.m_addressBytes[ 3 ] ) )
 	{
-		comm->m_connection = Rva007FDFF0Connect( comm->m_name, 0x7530 );
+		comm->m_connection = SocketLookup( comm->m_name, 0x7530 );
 		comm->m_state = 1;
 	}
 	else
@@ -593,7 +593,7 @@ extern "C" int Rva0080B1B0( Rva0080B1B0Comm *comm, int secu, char *name,
 void Rva00806580( Rva00806580Record *record )
 {
 	if( record->m_field00 != 0 )
-		Rva0080B070( record->m_field00 );
+		ProtoSSLDestroy( record->m_field00 );
 
 	Sleep( 50 );
 	ji_0081bde4();
@@ -620,7 +620,7 @@ int Rva008068B0( Rva00806580Record *record )
 {
 	if( record->m_field00 != 0 )
 	{
-		Rva0080B070( record->m_field00 );
+		ProtoSSLDestroy( record->m_field00 );
 		record->m_field00 = 0;
 	}
 
@@ -638,7 +638,7 @@ int Rva00806A10( Rva00806580Record *record )
 {
 	if( record->m_field00 != 0 )
 	{
-		Rva0080B070( record->m_field00 );
+		ProtoSSLDestroy( record->m_field00 );
 		record->m_field00 = 0;
 	}
 
@@ -682,9 +682,9 @@ int Rva00806600( Rva00806580Record *record, int selector )
 	int pending;
 
 	if( selector == 'port' )
-		return Rva007FFA60( record->m_port );
+		return SocketNtohs( record->m_port );
 	if( selector == 'addr' )
-		return Rva007FFAD0( record->m_addr );
+		return SocketNtohl( record->m_addr );
 	if( selector == 'ladr' )
 		return record->m_localAddr;
 	if( selector == 'lprt' )
@@ -767,7 +767,7 @@ Rva00806580Record *Rva008064A0( void )
 		return 0;
 
 	if( g_Rva0130ACDCEpoch == 0 )
-		g_Rva0130ACDCEpoch = Rva007FEA00();
+		g_Rva0130ACDCEpoch = NetTick();
 
 	record = (Rva00806580Record *)Rva007F0000Alloc( 0x2F0 );
 	if( record != 0 )
@@ -814,17 +814,17 @@ int Rva00806910( Rva00806580Record *record, unsigned int addr,
 
 	memset( &record->m_family, 0, 0x10 );
 	record->m_family = 2;
-	record->m_addr = Rva007FF9F0( addr );
-	record->m_port = Rva007FF990( port );
+	record->m_addr = SocketHtonl( addr );
+	record->m_port = SocketHtons( port );
 
-	record->m_field00 = Rva0080B000();
+	record->m_field00 = ProtoSSLCreate();
 	if( record->m_field00 == 0 )
 		return -1;
 
-	if( Rva0080B150( record->m_field00, &record->m_family, 0x10 ) < 0 )
+	if( ProtoSSLBind( record->m_field00, &record->m_family, 0x10 ) < 0 )
 		return -1;
 
-	if( Rva0080B460( record->m_field00, 2 ) < 0 )
+	if( ProtoSSLListen( record->m_field00, 2 ) < 0 )
 		return -1;
 
 	record->m_field5C = 1;
@@ -870,8 +870,8 @@ int Rva00806710( Rva00806580Record *record, const char *name, unsigned int addr,
 
 	memset( &record->m_family, 0, 0x10 );
 	record->m_family = 2;
-	record->m_addr = Rva007FF9F0( addr );
-	record->m_port = Rva007FF990( port );
+	record->m_addr = SocketHtonl( addr );
+	record->m_port = SocketHtons( port );
 
 	if( name != 0 )
 	{
@@ -919,7 +919,7 @@ void Rva008078B0( Rva00806580Record *record )
 	if( record->m_field00 == 0 )
 		return;
 
-	Rva0080B070( record->m_field00 );
+	ProtoSSLDestroy( record->m_field00 );
 	record->m_field00 = 0;
 }
 
@@ -1204,11 +1204,11 @@ void Rva00806B10( Rva00806580Record *record )
 	if( record->m_field5C == 1 )
 	{
 		len = 0x10;
-		ref = Rva0080B0A0( record->m_field00, 0, addr, &len );
+		ref = ProtoSSLAccept( record->m_field00, 0, addr, &len );
 		if( ref == 0 )
 			return;
 
-		Rva0080B070( record->m_field00 );
+		ProtoSSLDestroy( record->m_field00 );
 		record->m_field00 = ref;
 		record->m_field5C = 3;
 		record->m_outSent = 0;
@@ -1236,41 +1236,41 @@ void Rva00806B10( Rva00806580Record *record )
 
 	if( record->m_field5C == 2 )
 	{
-		if( Rva007FEA00() > (unsigned int)record->m_field60 )
+		if( NetTick() > (unsigned int)record->m_field60 )
 		{
 			if( record->m_field00 != 0 )
-				Rva0080B070( record->m_field00 );
+				ProtoSSLDestroy( record->m_field00 );
 
-			record->m_field00 = Rva0080B000();
+			record->m_field00 = ProtoSSLCreate();
 			if( record->m_field00 == 0 )
 				return;
 
-			if( Rva0080B1B0( (Rva0080B1B0Comm *)record->m_field00,
+			if( ProtoSSLConnect( (Rva0080B1B0Comm *)record->m_field00,
 					record->m_field8C != 0,
 					record->m_name,
-					Rva007FFAD0( record->m_addr ),
-					Rva007FFA60( record->m_port ) ) < 0 )
+					SocketNtohl( record->m_addr ),
+					SocketNtohs( record->m_port ) ) < 0 )
 				return;
 
-			record->m_field60 = Rva007FEA00() + 0x7530;
+			record->m_field60 = NetTick() + 0x7530;
 			Rva0080DFC0( &record->m_fieldE4, 0 );
 		}
 
 		if( record->m_field00 == 0 )
 			return;
 
-		Rva0080B4B0( ( Rva0080B1B0Comm * )record->m_field00 );
+		ProtoSSLUpdate( ( Rva0080B1B0Comm * )record->m_field00 );
 
-		if( Rva0080DBF0( record->m_field00, 'stat', 0, 0 ) <= 0 )
+		if( ProtoSSLStat( record->m_field00, 'stat', 0, 0 ) <= 0 )
 			return;
 
 		if( record->m_addr == 0 )
-			Rva0080DBF0( record->m_field00, 'peer', &record->m_family, 0x10 );
+			ProtoSSLStat( record->m_field00, 'peer', &record->m_family, 0x10 );
 
-		if( Rva0080DBF0( record->m_field00, 'bind', addr, 0x10 ) == 0 )
+		if( ProtoSSLStat( record->m_field00, 'bind', addr, 0x10 ) == 0 )
 		{
-			record->m_localAddr = Rva007FFAD0( *(unsigned int *)( addr + 4 ) );
-			record->m_localPort = Rva007FFA60( *(unsigned short *)( addr + 2 ) );
+			record->m_localAddr = SocketNtohl( *(unsigned int *)( addr + 4 ) );
+			record->m_localPort = SocketNtohs( *(unsigned short *)( addr + 2 ) );
 		}
 
 		record->m_field5C = 3;
@@ -1300,16 +1300,16 @@ void Rva00806B10( Rva00806580Record *record )
 	if( record->m_field00 == 0 )
 		return;
 
-	Rva0080B4B0( ( Rva0080B1B0Comm * )record->m_field00 );
+	ProtoSSLUpdate( ( Rva0080B1B0Comm * )record->m_field00 );
 
 	if( record->m_outBuffer != 0 && record->m_outSent != record->m_outUsed )
 	{
-		len = Rva0080D980( record->m_field00,
+		len = ProtoSSLSend( record->m_field00,
 				(char *)record->m_outBuffer + record->m_outSent,
 				record->m_outUsed - record->m_outSent );
 		if( len < 0 )
 		{
-			Rva0080B070( record->m_field00 );
+			ProtoSSLDestroy( record->m_field00 );
 			record->m_field00 = 0;
 			return;
 		}
@@ -1332,12 +1332,12 @@ void Rva00806B10( Rva00806580Record *record )
 			record->m_field78 = 0;
 		}
 
-		len = Rva0080DA50( record->m_field00,
+		len = ProtoSSLRecv( record->m_field00,
 				(char *)record + 0x80 + record->m_field78,
 				record->m_field74 - record->m_field78 );
 		if( len < 0 )
 		{
-			Rva0080B070( record->m_field00 );
+			ProtoSSLDestroy( record->m_field00 );
 			record->m_field00 = 0;
 			return;
 		}
@@ -1354,7 +1354,7 @@ void Rva00806B10( Rva00806580Record *record )
 
 			if( record->m_field74 < 0xC || record->m_field74 > 0x8000 )
 			{
-				Rva0080B070( record->m_field00 );
+				ProtoSSLDestroy( record->m_field00 );
 				record->m_field00 = 0;
 				return;
 			}
@@ -1362,7 +1362,7 @@ void Rva00806B10( Rva00806580Record *record )
 			record->m_field7C = Rva007F0000Alloc( record->m_field74 + 1 );
 			if( record->m_field7C == 0 )
 			{
-				Rva0080B070( record->m_field00 );
+				ProtoSSLDestroy( record->m_field00 );
 				record->m_field00 = 0;
 				return;
 			}
@@ -1383,12 +1383,12 @@ void Rva00806B10( Rva00806580Record *record )
 	{
 		if( record->m_field78 < record->m_field74 )
 		{
-			len = Rva0080DA50( record->m_field00,
+			len = ProtoSSLRecv( record->m_field00,
 					(char *)record->m_field7C + record->m_field78,
 					record->m_field74 - record->m_field78 );
 			if( len < 0 )
 			{
-				Rva0080B070( record->m_field00 );
+				ProtoSSLDestroy( record->m_field00 );
 				record->m_field00 = 0;
 				return;
 			}
@@ -1405,7 +1405,7 @@ void Rva00806B10( Rva00806580Record *record )
 						(unsigned char *)record->m_field7C,
 						record->m_field74 ) < 0 )
 				{
-					Rva0080B070( record->m_field00 );
+					ProtoSSLDestroy( record->m_field00 );
 					record->m_field00 = 0;
 					return;
 				}

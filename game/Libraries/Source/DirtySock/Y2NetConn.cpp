@@ -12,11 +12,11 @@ int g_Rva0130A590State = 0;		// retail 0x0130A590, 'open'
 int g_Rva0130A594Conn = 0;		// retail 0x0130A594, 'conn'
 int g_Rva0130A598Online = 0;		// retail 0x0130A598, 'onln'
 
-extern "C" int Rva007FE780( const char *format, ... );    // 0x007FE780
-extern "C" int Rva007FDEE0(void);                             // 0x007FDEE0
-unsigned int Rva007EB520NetConnMAC( void *adapter );   // 0x007EB520
-extern "C" void Rva007FD080( int priority );          // 0x007FD080
-extern "C" void Rva007FD270( void );                             // 0x007FD270
+extern "C" int NetPrintfCode( const char *format, ... );    // 0x007FE780
+extern "C" int SocketGetLocalAddr(void);                             // 0x007FDEE0
+unsigned int NetConnMAC( void *adapter );   // 0x007EB520
+extern "C" void SocketCreate( int priority );          // 0x007FD080
+extern "C" void SocketDestroy( void );                             // 0x007FD270
 void Rva007F8D30( void );                             // 0x007F8D30
 // Retail imports KERNEL32!Sleep at IAT VA 0x01358F30.
 extern "C" __declspec(dllimport) void __stdcall Sleep( unsigned long ms );
@@ -37,7 +37,7 @@ IdleHandlerSlot g_Rva0130A7B0Idle[ 16 ];
 // The tick the pump at 0x007F8C90 will next run at.
 unsigned int g_Rva0130A850Next = 0;		// retail 0x0130A850
 
-extern "C" unsigned int Rva007FEA00(void);                 // 0x007FEA00
+extern "C" unsigned int NetTick(void);                 // 0x007FEA00
 
 // The MAC 0x007F89F0 asks for and the text it caches beside it: 0x0130A830 is
 // the 0x10-byte buffer handed to the 'macx' selector, 0x0130A840 the fourteen
@@ -87,7 +87,7 @@ int Rva007EB410NetConnStatus( int selector, void *buffer, int bufferSize )
 
 	if( g_Rva0130A590State != 1 )
 	{
-		Rva007FE780( "netconn: warning - calling NetConnStatus() "
+		NetPrintfCode( "netconn: warning - calling NetConnStatus() "
 				"while module is not initialized\n" );
 		return -1;
 	}
@@ -99,11 +99,11 @@ int Rva007EB410NetConnStatus( int selector, void *buffer, int bufferSize )
 		return g_Rva0130A594Conn;
 
 	if( selector == 'addr' )
-		return Rva007FDEE0();
+		return SocketGetLocalAddr();
 
 	if( selector == 'macx' )
 	{
-		if( Rva007EB520NetConnMAC( Adapter ) >= 0 )
+		if( NetConnMAC( Adapter ) >= 0 )
 		{
 			memcpy( buffer, Adapter, 6 );
 			return 1;
@@ -163,7 +163,7 @@ extern "C" void *memset( void *dest, int value, unsigned int count );
 // block NetConnStatus declares for it, and only six bytes of the answer are
 // ever used.  A failed query returns -1 WITHOUT logging: the "no adapters"
 // line belongs to the loop running out, not to the query failing.
-unsigned int Rva007EB520NetConnMAC( void *adapter )
+unsigned int NetConnMAC( void *adapter )
 {
 	NCB ncb;
 	int result;
@@ -178,7 +178,7 @@ unsigned int Rva007EB520NetConnMAC( void *adapter )
 		if( result != 0 )
 		{
 			if( result != 0x23 )
-				Rva007FE780(
+				NetPrintfCode(
 						"NetConnMAC: The NCBRESET return code is: 0x%x \n",
 						ncb.ncb_retcode );
 		}
@@ -203,7 +203,7 @@ unsigned int Rva007EB520NetConnMAC( void *adapter )
 	}
 	else
 	{
-		Rva007FE780(
+		NetPrintfCode(
 				"NetConnMAC: Could not find any valid network addapters!\n" );
 	}
 
@@ -229,7 +229,7 @@ int Rva007EB380Startup( char *params )
 	if( params == 0 )
 		params = g_Rva0130A59CDefault;
 
-	Rva007FD080( 2 );
+	SocketCreate( 2 );
 
 	g_Rva0130A590State = 1;
 	g_Rva0130A594Conn = 0;
@@ -243,7 +243,7 @@ int Rva007EB380Startup( char *params )
 int Rva007EB650Shutdown( void )
 {
 	Rva007F8D30();
-	Rva007FD270();
+	SocketDestroy();
 	g_Rva0130A590State = 0;
 	return 0;
 }
@@ -293,7 +293,7 @@ void Rva007F8D30( void )
 	{
 		if( g_Rva0130A7B0Idle[ i ].m_function != 0 )
 		{
-			Rva007FE780(
+			NetPrintfCode(
 					"netconn: removing idle handler at shutdown\n" );
 			g_Rva0130A7B0Idle[ i ].m_function = 0;
 			g_Rva0130A7B0Idle[ i ].m_ref = 0;
@@ -322,7 +322,7 @@ int Rva007F8B60( void *function, void *ref )
 		if( g_Rva0130A7B0Idle[ i ].m_function == function
 				&& g_Rva0130A7B0Idle[ i ].m_ref == ref )
 		{
-			Rva007FE780(
+			NetPrintfCode(
 					"netconn: ignoring add of an idle handler that is "
 					"already registered\n" );
 			return -1;
@@ -336,7 +336,7 @@ int Rva007F8B60( void *function, void *ref )
 		}
 	}
 
-	Rva007FE780(
+	NetPrintfCode(
 			"netconn: unable to add new idle handler as table is full\n" );
 	return -2;
 }
@@ -360,7 +360,7 @@ int Rva007F8C00( void *function, void *ref )
 		}
 	}
 
-	Rva007FE780(
+	NetPrintfCode(
 			"netconn: ignoring delete of an idle handler that is not "
 			"registered\n" );
 	return -1;
@@ -384,17 +384,17 @@ void Rva007F8C90( void )
 
 	if( Rva007EB410NetConnStatus( 'open', 0, 0 ) != 0 )
 	{
-		if( Rva007FEA00() < g_Rva0130A850Next )
+		if( NetTick() < g_Rva0130A850Next )
 			return;
 
-		g_Rva0130A850Next = Rva007FEA00() + 5;
+		g_Rva0130A850Next = NetTick() + 5;
 	}
 
 	for( i = 0; i < 0x10; i++ )
 	{
 		if( g_Rva0130A7B0Idle[ i ].m_function != 0 )
 			( (IdleHandlerProc)g_Rva0130A7B0Idle[ i ].m_function )(
-					g_Rva0130A7B0Idle[ i ].m_ref, Rva007FEA00() );
+					g_Rva0130A7B0Idle[ i ].m_ref, NetTick() );
 	}
 }
 

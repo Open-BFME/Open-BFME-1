@@ -25,14 +25,14 @@ extern "C" {
 	int CommSRPSend(void *ref, const void *buffer, int length, int flags);
 	int CommSRPListen(void *ref, const char *text);
 	int CommSRPConnect(void *ref, const char *text);
-	int Rva00815680(void *ref, void *packet);
+	int _CommSRPSendImmediate(void *ref, void *packet);
 	int Rva00815AB0(void *ref, void *packet);
-	int Rva007FFDD0(unsigned int *address, int *port, int *extra, const char *text);
+	int SockaddrInParse2(unsigned int *address, int *port, int *extra, const char *text);
 	void Rva00816910(void *ref);
-	void *Rva007FD2D0(int family, int type, int protocol);
-	int Rva007FD510(void *socket, const void *address, int length);
-	int Rva007FDE80(void *socket, int flags, int interval, void *ref, void *callback);
-	void Rva007FD3F0(void *socket);
+	void *SocketOpen(int family, int type, int protocol);
+	int SocketBind(void *socket, const void *address, int length);
+	int SocketCallback(void *socket, int flags, int interval, void *ref, void *callback);
+	void SocketClose(void *socket);
 	int Rva00815B50(unsigned int socket, int flags, void *ref);
 }
 
@@ -42,7 +42,7 @@ void *Rva007F0000Alloc(int size);
 extern void Rva00815780(void);
 extern void Rva00815890(void);
 
-extern "C" int Rva007FE780(const char *format, ...);
+extern "C" int NetPrintfCode(const char *format, ...);
 
 struct CommSRPRef
 {
@@ -121,7 +121,7 @@ struct CommSRPRef *Rva00815300( int maxPacket, int recvCount,
 // Always fails: "Resolve functionality not supported by CommSRP".
 int CommSRPResolve()
 {
-	Rva007FE780("CommSRPResolve: Resolve functionality not supported by CommSRP\n");
+	NetPrintfCode("CommSRPResolve: Resolve functionality not supported by CommSRP\n");
 	return -1;
 }
 
@@ -137,11 +137,11 @@ int CommSRPSend(void *ref, const void *buffer, int length, int flags)
 	}
 	if ((*(int *)((char *)ref + 0xB8) + *(int *)((char *)ref + 0xB0)) %
 	        *(int *)((char *)ref + 0xB4) == *(int *)((char *)ref + 0xBC)) {
-		Rva007FE780("CommSRPSend: input queue full\n");
+		NetPrintfCode("CommSRPSend: input queue full\n");
 		return 0;
 	}
 	if (length > *(int *)((char *)ref + 0xB0) - 0x0B) {
-		Rva007FE780("CommSRP: Oversized packet send (%d bytes)\n", length);
+		NetPrintfCode("CommSRP: Oversized packet send (%d bytes)\n", length);
 		return -6;
 	}
 	if (length == 0) {
@@ -158,7 +158,7 @@ int CommSRPSend(void *ref, const void *buffer, int length, int flags)
 			(unsigned char)*(int *)((char *)ref + 0xCC) + 0x40;
 		++*(int *)((char *)ref + 0xCC);
 		*(int *)((char *)ref + 0xCC) &= 0x3F;
-		queued = Rva00815680(ref, packet);
+		queued = _CommSRPSendImmediate(ref, packet);
 		if (queued > 0) {
 			queued = 1;
 		}
@@ -191,25 +191,25 @@ int CommSRPListen(void *ref, const char *text)
 	*(unsigned int *)&bindaddr[4] = 0;
 	*(unsigned int *)&bindaddr[8] = 0;
 	*(unsigned int *)&bindaddr[12] = 0;
-	if ((Rva007FFDD0(&uPokeAddr, &iListenPort, &iConnPort, text) & 2) == 0) {
+	if ((SockaddrInParse2(&uPokeAddr, &iListenPort, &iConnPort, text) & 2) == 0) {
 		return -3;
 	}
 	bindaddr[2] = (unsigned char)(iListenPort >> 8);
 	bindaddr[3] = (unsigned char)iListenPort;
 	Rva00816910(ref);
-	socket = Rva007FD2D0(2, 2, 0);
+	socket = SocketOpen(2, 2, 0);
 	Rva008154F0(ref, socket);
 	if (*(void **)((char *)ref + 0x7C) == 0) {
 		return -4;
 	}
-	result = Rva007FD510(*(void **)((char *)ref + 0x7C), bindaddr, 0x10);
+	result = SocketBind(*(void **)((char *)ref + 0x7C), bindaddr, 0x10);
 	if (result < 0) {
-		Rva007FE780("CommSRPListen: Error %d binding socket\n", result);
-		Rva007FD3F0(*(void **)((char *)ref + 0x7C));
+		NetPrintfCode("CommSRPListen: Error %d binding socket\n", result);
+		SocketClose(*(void **)((char *)ref + 0x7C));
 		Rva008154F0(ref, 0);
 		return -5;
 	}
-	Rva007FDE80(*(void **)((char *)ref + 0x7C), 2, 0x64, ref, (void *)Rva00815B50);
+	SocketCallback(*(void **)((char *)ref + 0x7C), 2, 0x64, ref, (void *)Rva00815B50);
 	if (uPokeAddr != 0) {
 		if (iConnPort == 0) {
 			iConnPort = iListenPort + 1;
@@ -246,7 +246,7 @@ int CommSRPConnect(void *ref, const char *text)
 	if (*(int *)((char *)ref + 0x90) != 0 || *(int *)((char *)ref + 0x7C) != 0) {
 		return -2;
 	}
-	if ((Rva007FFDD0(&uAddr, &iListenPort, &iConnPort, text) & 3) != 3) {
+	if ((SockaddrInParse2(&uAddr, &iListenPort, &iConnPort, text) & 3) != 3) {
 		return -3;
 	}
 	if (iConnPort == 0) {
@@ -254,7 +254,7 @@ int CommSRPConnect(void *ref, const char *text)
 		++iListenPort;
 	}
 	Rva00816910(ref);
-	socket = Rva007FD2D0(2, 2, 0);
+	socket = SocketOpen(2, 2, 0);
 	Rva008154F0(ref, socket);
 	if (*(void **)((char *)ref + 0x7C) == 0) {
 		return -4;
@@ -266,9 +266,9 @@ int CommSRPConnect(void *ref, const char *text)
 	*(unsigned int *)&bindaddr[12] = 0;
 	bindaddr[2] = (unsigned char)(iListenPort >> 8);
 	bindaddr[3] = (unsigned char)iListenPort;
-	result = Rva007FD510(*(void **)((char *)ref + 0x7C), bindaddr, 0x10);
+	result = SocketBind(*(void **)((char *)ref + 0x7C), bindaddr, 0x10);
 	if (result < 0) {
-		Rva007FE780("CommSRPConnect: Error %d binding socket\n", result);
+		NetPrintfCode("CommSRPConnect: Error %d binding socket\n", result);
 		return -5;
 	}
 	*(unsigned short *)((char *)ref + 0x80) = 2;
@@ -283,7 +283,7 @@ int CommSRPConnect(void *ref, const char *text)
 	*((unsigned char *)ref + 0x84) = (unsigned char)temp;
 	*((unsigned char *)ref + 0x82) = (unsigned char)(iConnPort >> 8);
 	*((unsigned char *)ref + 0x83) = (unsigned char)iConnPort;
-	Rva007FDE80(*(void **)((char *)ref + 0x7C), 2, 0x64, ref, (void *)Rva00815B50);
+	SocketCallback(*(void **)((char *)ref + 0x7C), 2, 0x64, ref, (void *)Rva00815B50);
 	*(int *)((char *)ref + 0x90) = 1;
 	return 0;
 }

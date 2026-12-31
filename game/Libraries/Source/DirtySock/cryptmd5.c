@@ -1,32 +1,28 @@
 // cl: /Od /GZ /RTCu /MD /DNDEBUG
-/* EA DirtySock -- the comm layer's message digest, /Od with /GZ.  Placement is
- * by address neighbourhood within the 0x00810000 group.
+/* EA DirtySDK MD5 (cryptmd5.c). Function and type names are EA's, from the
+ * public DirtySDKEAWebKit 7.5.3 copy at achellies/DuiBrowser commit
+ * 03db25634fe8696ee060e1c01bff8fa0911fcba8 (local/core/source/crypt/cryptmd5.c).
+ * The bodies are NOT that release's text: BFME 1 shipped an older cryptmd5.c
+ * whose context has the count first and a 64-byte block last, whose update
+ * copies a byte at a time, and whose transform reads the block out of the
+ * context. They are reconstructed from retail and kept as they matched.
+ * BFME 1 evidence: targets/game/reverse/identity_evidence/0080f200-dirtysdk-cryptarc4-md5.md.
  */
 
-/* The digest state.  THE SHAPE IS THE ONLY EVIDENCE FOR WHAT IT IS: a running
- * BYTE count at the front, sixteen bytes of chaining state, and a 64-byte
- * block that is flushed whenever it fills.  Four state words with a 64-byte
- * block is MD5's shape, but nothing here proves the algorithm -- that is in
- * the transform at 0x00810120, which is not converted yet -- so the fields are
- * named for what this function does with them and not for what they probably
- * are.  Note the count is in BYTES, where MD5 conventionally keeps bits. */
-struct Rva00810060Context
-{
-	unsigned int m_count;			/* +0x00 */
-	unsigned int m_state[ 4 ];		/* +0x04 */
-	unsigned char m_block[ 0x40 ];		/* +0x14 */
-};
+/* CryptMD5T as retail addresses it. Field names are the donor's for the same
+ * roles (7.5.3 orders them strData, uCount, uRegs). uCount is in bytes. */
+#include "cryptmd5.h"
 
-void Rva00810020( struct Rva00810060Context *context )
+void CryptMD5Init( struct CryptMD5T *context )
 {
-	context->m_count = 0;
-	context->m_state[ 0 ] = 0x67452301;
-	context->m_state[ 1 ] = 0xEFCDAB89;
-	context->m_state[ 2 ] = 0x98BADCFE;
-	context->m_state[ 3 ] = 0x10325476;
+	context->uCount = 0;
+	context->uRegs[ 0 ] = 0x67452301;
+	context->uRegs[ 1 ] = 0xEFCDAB89;
+	context->uRegs[ 2 ] = 0x98BADCFE;
+	context->uRegs[ 3 ] = 0x10325476;
 }
 
-void Rva00810120( struct Rva00810060Context *context );
+void _CryptMD5Transform( struct CryptMD5T *context );
 
 /* 0x00810060 FEEDS BYTES INTO THE DIGEST, flushing whenever the block fills.
  *
@@ -45,7 +41,7 @@ void Rva00810120( struct Rva00810060Context *context );
  * which is safe because the position is masked on entry and advanced one byte
  * at a time -- an invariant of this loop rather than anything checked here.
  */
-void Rva00810060( struct Rva00810060Context *context, const unsigned char *data,
+void CryptMD5Update( struct CryptMD5T *context, const unsigned char *data,
 	int length )
 {
 	int iFill;
@@ -60,18 +56,18 @@ void Rva00810060( struct Rva00810060Context *context, const unsigned char *data,
 		}
 	}
 
-	iFill = context->m_count & 0x3F;
+	iFill = context->uCount & 0x3F;
 
 	for ( ; length > 0; length-- )
 	{
-		context->m_block[ iFill ] = *p;
+		context->strData[ iFill ] = *p;
 		iFill++;
 		p++;
-		context->m_count++;
+		context->uCount++;
 
 		if ( iFill == 0x40 )
 		{
-			Rva00810120( context );
+			_CryptMD5Transform( context );
 			iFill = 0;
 		}
 	}
@@ -106,7 +102,7 @@ void Rva00810060( struct Rva00810060Context *context, const unsigned char *data,
  * uninitialised-use check fires here at all: uData is written in a loop the
  * compiler cannot prove runs.
  */
-void Rva00810120( struct Rva00810060Context *context )
+void _CryptMD5Transform( struct CryptMD5T *context )
 {
 	unsigned int uData[ 0x10 ];
 	unsigned int a;
@@ -135,10 +131,10 @@ void Rva00810120( struct Rva00810060Context *context )
 		uData[ a ] = b;
 	}
 
-	a = context->m_state[ 0 ];
-	b = context->m_state[ 1 ];
-	c = context->m_state[ 2 ];
-	d = context->m_state[ 3 ];
+	a = context->uRegs[ 0 ];
+	b = context->uRegs[ 1 ];
+	c = context->uRegs[ 2 ];
+	d = context->uRegs[ 3 ];
 
 	a += ( ( ( c ^ d ) & b ) ^ d ) + uData[ 0 ] + 0xD76AA478;
 	a = ( a << 7 ) | ( a >> 25 );
@@ -395,18 +391,20 @@ void Rva00810120( struct Rva00810060Context *context )
 	b += ( ( ~a | c ) ^ d ) + uData[ 9 ] + 0xEB86D391;
 	b = ( b << 21 ) | ( b >> 11 );
 	b += c;
-	context->m_state[ 0 ] += a;
-	context->m_state[ 1 ] += b;
-	context->m_state[ 2 ] += c;
-	context->m_state[ 3 ] += d;
+	context->uRegs[ 0 ] += a;
+	context->uRegs[ 1 ] += b;
+	context->uRegs[ 2 ] += c;
+	context->uRegs[ 3 ] += d;
 }
 
 /* A POINTER to the hex digits, not the digits themselves -- the code loads a
  * dword from this address and indexes through it, so the table can be
  * retargeted at run time.  It points into the same short run of writable data
- * that holds the module's other configurable bytes. */
-static char g_Rva012C4998Digits[17] = "0123456789abcdef";
-char *g_Rva012C4998HexDigits = g_Rva012C4998Digits;
+ * that holds the module's other configurable bytes: retail's pointer holds
+ * 0x012C4984, where the seventeen bytes sit. 7.5.3 spells this
+ * static char *_MD5_HexChars = "0123456789abcdef". */
+static char g_Rva012C4984Digits[17] = "0123456789abcdef";
+char *g_Rva012C4998HexDigits = g_Rva012C4984Digits;
 
 /* 0x00810FF0 FINISHES THE DIGEST AND FORMATS IT, padding the block, appending
  * the length, running the final transform and writing the result out.
@@ -432,7 +430,7 @@ char *g_Rva012C4998HexDigits = g_Rva012C4998Digits;
  * produces text or binary depending on a number, and a caller passing 33 for a
  * 16-byte buffer gets neither what it asked for nor an error.
  */
-void Rva00810FF0( struct Rva00810060Context *context, char *out, int outSize )
+void CryptMD5Final( struct CryptMD5T *context, char *out, int outSize )
 {
 	int i;
 	unsigned int uWord;
@@ -443,7 +441,7 @@ void Rva00810FF0( struct Rva00810060Context *context, char *out, int outSize )
 	cPad = 0x80;
 	pOut = out;
 
-	i = context->m_count & 0x3F;
+	i = context->uCount & 0x3F;
 
 	/* AN EXPLICIT BREAK, not a do-while condition.  The two compile to the
 	 * same test but retail carries the pair of trampolines a break produces
@@ -451,13 +449,13 @@ void Rva00810FF0( struct Rva00810060Context *context, char *out, int outSize )
 	 * branches straight back and saves four bytes. */
 	for ( ;; )
 	{
-		context->m_block[ i ] = cPad;
+		context->strData[ i ] = cPad;
 		i++;
 		cPad = 0;
 
 		if ( i == 0x40 )
 		{
-			Rva00810120( context );
+			_CryptMD5Transform( context );
 			i = 0;
 		}
 
@@ -467,22 +465,22 @@ void Rva00810FF0( struct Rva00810060Context *context, char *out, int outSize )
 		}
 	}
 
-	context->m_block[ 0x38 ] = ( unsigned char )( context->m_count << 3 );
-	context->m_block[ 0x39 ] = ( unsigned char )( context->m_count >> 5 );
-	context->m_block[ 0x3A ] = ( unsigned char )( context->m_count >> 13 );
-	context->m_block[ 0x3B ] = ( unsigned char )( context->m_count >> 21 );
-	context->m_block[ 0x3C ] = ( unsigned char )( context->m_count >> 29 );
-	context->m_block[ 0x3D ] = 0;
-	context->m_block[ 0x3E ] = 0;
-	context->m_block[ 0x3F ] = 0;
+	context->strData[ 0x38 ] = ( unsigned char )( context->uCount << 3 );
+	context->strData[ 0x39 ] = ( unsigned char )( context->uCount >> 5 );
+	context->strData[ 0x3A ] = ( unsigned char )( context->uCount >> 13 );
+	context->strData[ 0x3B ] = ( unsigned char )( context->uCount >> 21 );
+	context->strData[ 0x3C ] = ( unsigned char )( context->uCount >> 29 );
+	context->strData[ 0x3D ] = 0;
+	context->strData[ 0x3E ] = 0;
+	context->strData[ 0x3F ] = 0;
 
-	Rva00810120( context );
+	_CryptMD5Transform( context );
 
 	for ( i = 0; i < 0x10; i++ )
 	{
 		if ( ( i & 3 ) == 0 )
 		{
-			uWord = context->m_state[ i >> 2 ];
+			uWord = context->uRegs[ i >> 2 ];
 		}
 
 		if ( outSize >= 0x21 )

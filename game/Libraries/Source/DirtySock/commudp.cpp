@@ -21,12 +21,12 @@ extern "C" {
 	int CommUDPWrite(void *ref, void *packet);
 	int CommUDPConnect(void *ref, const char *addr, int bind, int peer);
 	int CommUDPResolve(void *ref, const char *addr, char *buffer, int length, char divider);
-	int Rva007FD920(void *socket, const void *data, int length, int flags, void *address, int addressLength);
-	unsigned int Rva007FEA00();
-	int Rva007FFDD0(unsigned int *address, int *port, int *extra, const char *text);
-	void *Rva007FD2D0(int family, int type, int protocol);
-	int Rva007FD510(void *socket, const void *address, int addressLength);
-	void Rva007FD3F0(void *socket);
+	int SocketSendto(void *socket, const void *data, int length, int flags, void *address, int addressLength);
+	unsigned int NetTick();
+	int SockaddrInParse2(unsigned int *address, int *port, int *extra, const char *text);
+	void *SocketOpen(int family, int type, int protocol);
+	int SocketBind(void *socket, const void *address, int addressLength);
+	void SocketClose(void *socket);
 	void Rva00818FF0(void *ref, const char *text);
 	int Rva00819590(void *ref, void *socket, const void *peerAddress);
 	void Rva007FEBD0(void *lock);
@@ -38,13 +38,13 @@ extern "C" {
 char g_Rva0130AF38Lock[4] = { 0 };
 int g_Rva0130AD08Count = 0;
 
-extern "C" int Rva007FE780(const char *format, ...);
+extern "C" int NetPrintfCode(const char *format, ...);
 
 // Always fails: it logs "CommUDPResolve: Resolve functionality not supported by
 // CommUDP" and returns the error.
 int CommUDPResolve(void *ref, const char *addr, char *buffer, int length, char divider)
 {
-	Rva007FE780("CommUDPResolve: Resolve functionality not supported by CommUDP\n");
+	NetPrintfCode("CommUDPResolve: Resolve functionality not supported by CommUDP\n");
 	return -1;
 }
 
@@ -54,18 +54,18 @@ int CommUDPWrite(void *ref, void *packet)
 {
 	int result;
 	int packetLength = *(int *)packet + 8;
-	result = Rva007FD920(*(void **)((char *)ref + 0x7C),
+	result = SocketSendto(*(void **)((char *)ref + 0x7C),
 	                     (char *)packet + 8, packetLength, 0,
 	                     (char *)ref + 0x80, 0x10);
 	if (result == packetLength) {
-		*(unsigned int *)((char *)ref + 0xD8) = Rva007FEA00();
+		*(unsigned int *)((char *)ref + 0xD8) = NetTick();
 		*(int *)((char *)ref + 0x5C) += packetLength;
 		++*(int *)((char *)ref + 0x64);
 		if (*(int *)((char *)packet + 8) != 6) {
 			*(int *)((char *)ref + 0xB4) = 0;
 		}
 	} else {
-		Rva007FE780("CommUDPWrite: SocketSendto returned %d\n", result);
+		NetPrintfCode("CommUDPWrite: SocketSendto returned %d\n", result);
 		*(int *)((char *)ref + 0xD4) = result;
 		result = -1;
 	}
@@ -96,7 +96,7 @@ int CommUDPConnect(void *ref, const char *addr, int bind, int peer)
 	*(unsigned int *)&bindaddr[4] = 0;
 	*(unsigned int *)&bindaddr[8] = 0;
 	*(unsigned int *)&bindaddr[12] = 0;
-	result = Rva007FFDD0(&uAddr, &iListenPort, &iConnPort, addr);
+	result = SockaddrInParse2(&uAddr, &iListenPort, &iConnPort, addr);
 	if ((result & 3) != 3) {
 		return -3;
 	}
@@ -105,24 +105,24 @@ int CommUDPConnect(void *ref, const char *addr, int bind, int peer)
 		++iListenPort;
 	}
 	Rva00818FF0(ref, addr);
-	Rva007FE780("CommUdpConnect: addr=%08x, bind=%d, peer=%d connident=0x%08x\n",
+	NetPrintfCode("CommUdpConnect: addr=%08x, bind=%d, peer=%d connident=0x%08x\n",
 	                   uAddr, iListenPort, iConnPort, *(int *)((char *)ref + 0x94));
-	socket = Rva007FD2D0(2, 2, 0);
+	socket = SocketOpen(2, 2, 0);
 	if (socket == 0) {
 		return -4;
 	}
 	bindaddr[2] = (unsigned char)(iListenPort >> 8);
 	bindaddr[3] = (unsigned char)iListenPort;
-	result = Rva007FD510(socket, bindaddr, 0x10);
+	result = SocketBind(socket, bindaddr, 0x10);
 	if (result < 0) {
-		Rva007FE780("CommUDPConnect: bind to %d failed with %d\n", iListenPort, result);
+		NetPrintfCode("CommUDPConnect: bind to %d failed with %d\n", iListenPort, result);
 		bindaddr[2] = 0;
 		bindaddr[3] = 0;
-		result = Rva007FD510(socket, bindaddr, 0x10);
-		Rva007FE780("CommUDPConnect: bind to 0 with result %d\n", result);
+		result = SocketBind(socket, bindaddr, 0x10);
+		NetPrintfCode("CommUDPConnect: bind to 0 with result %d\n", result);
 	}
 	if (result < 0) {
-		Rva007FD3F0(socket);
+		SocketClose(socket);
 		return -5;
 	}
 	temp = uAddr;
@@ -219,9 +219,9 @@ struct CommUdpLockRegion
 // reached through the region view so the ledger's symbol keeps its own spelling.
 #define g_commUdpPacket (*(CommUdpBuf *)&g_Rva0130AD08Count)
 
-extern "C" int Rva007FDA50(void *socket, char *buffer, int length, int flags,
+extern "C" int SocketRecvfrom(void *socket, char *buffer, int length, int flags,
                            void *address, int *addressLength);
-extern "C" int Rva007FF720(const void *first, const void *second);
+extern "C" int SockaddrCompare(const void *first, const void *second);
 extern "C" int Rva00816F60(struct CommUdpRef *comm);
 extern "C" int Rva00818620(struct CommUdpRef *comm);
 extern "C" void Rva008186C0(struct CommUdpRef *comm, void *payload);
@@ -257,7 +257,7 @@ int CommUdpProcess(unsigned int tick)
 				// The packet header overlays the receive buffer: retail passes
 				// the buffer head at +0x10 (native 0x683AD7 pushes VA 0xe0a730),
 				// and m_type/m_typeExtra are the packet's first two dwords.
-				len = Rva007FDA50(lastSocket, (char *)&g_commUdpPacket.m_type,
+				len = SocketRecvfrom(lastSocket, (char *)&g_commUdpPacket.m_type,
 				                  0x220, 0, sin, &len);
 				if (len > 0)
 				{
@@ -266,9 +266,9 @@ int CommUdpProcess(unsigned int tick)
 						((((unsigned char)sin[8] << 8) | (unsigned char)sin[9]) << 8 |
 						 (unsigned char)sin[10]) << 8 | (unsigned char)sin[11];
 					if (g_commUdpPacket.m_type == 1)
-						Rva007FE780("CommUdpProcess: got RAW_PACKET_INIT\n");
+						NetPrintfCode("CommUdpProcess: got RAW_PACKET_INIT\n");
 					if (g_commUdpPacket.m_type == 2)
-						Rva007FE780("CommUdpProcess: got RAW_PACKET_CONN\n");
+						NetPrintfCode("CommUdpProcess: got RAW_PACKET_CONN\n");
 					count = count + 1;
 					break;
 				}
@@ -278,7 +278,7 @@ int CommUdpProcess(unsigned int tick)
 
 	for (cur = g_Rva0130B188List; cur != 0; cur = cur->m_next)
 	{
-		tick = Rva007FEA00();
+		tick = NetTick();
 		if (ready == 0 && lastSocket == cur->m_socket && cur->m_state == 3 &&
 		    g_commUdpPacket.m_length == 0 && g_commUdpPacket.m_type == 1 &&
 		    cur->m_sessionHash == g_commUdpPacket.m_typeExtra)
@@ -289,7 +289,7 @@ int CommUdpProcess(unsigned int tick)
 		{
 			if (cur->m_state != 3 && cur->m_state != 5 &&
 			    lastSocket == cur->m_socket &&
-			    Rva007FF720(cur->m_peer, sin) == 0)
+			    SockaddrCompare(cur->m_peer, sin) == 0)
 			{
 				cur->m_60 = cur->m_60 + g_commUdpPacket.m_length;
 				cur->m_68 = cur->m_68 + 1;
@@ -371,8 +371,8 @@ int CommUdpProcess(unsigned int tick)
 		if (cur->m_state == 4 && tick - cur->m_tickB > 0x1D4C0 &&
 		    tick - cur->m_tickA < 0x7D0)
 		{
-			Rva007FE780("CommUDP: closing connection due to timeout\n");
-			Rva007FE780("CommUDP: tick=%d, rtick=%d, stick=%d\n", tick,
+			NetPrintfCode("CommUDP: closing connection due to timeout\n");
+			NetPrintfCode("CommUDP: tick=%d, rtick=%d, stick=%d\n", tick,
 			            cur->m_tickB, cur->m_tickA);
 			Rva00816F60(cur);
 		}
@@ -399,7 +399,7 @@ int CommUdpProcess(unsigned int tick)
 			if (0) { }
 			cur->m_depth = cur->m_depth - 1;
 			cur->m_flags = 0;
-			tick = Rva007FEA00();
+			tick = NetTick();
 		}
 		if (cur->m_state == 4 && cur->m_sendAckOffset == cur->m_sendWriteOffset)
 		{
@@ -417,7 +417,7 @@ int CommUdpProcess(unsigned int tick)
 	if (g_commUdpPacket.m_length >= 0 && g_commUdpPacket.m_type == 5 &&
 	    *(unsigned short *)sin == 2)
 	{
-		Rva007FE780("CommUDP: received poke packet (from=%08x)\n",
+		NetPrintfCode("CommUDP: received poke packet (from=%08x)\n",
 			((((unsigned char)sin[4] << 8) | (unsigned char)sin[5]) << 8 |
 			 (unsigned char)sin[6]) << 8 | (unsigned char)sin[7]);
 		for (cur = g_Rva0130B188List; cur != 0; cur = cur->m_next)
@@ -425,12 +425,12 @@ int CommUdpProcess(unsigned int tick)
 			if (cur->m_state == 2 && *(unsigned short *)cur->m_peer == 2 &&
 			    cur->m_sessionHash == g_commUdpPacket.m_typeExtra)
 			{
-				Rva007FE780("CommUdp: poke source = %08x -- forcing match\n",
+				NetPrintfCode("CommUdp: poke source = %08x -- forcing match\n",
 					((((unsigned char)cur->m_peer[4] << 8) | (unsigned char)cur->m_peer[5]) << 8 |
 					 (unsigned char)cur->m_peer[6]) << 8 | (unsigned char)cur->m_peer[7]);
 				if (lastSocket == cur->m_socket)
 				{
-					Rva007FE780("CommUDP: changing peer to %08x:%d due to poke (was expecting %08x:%d)\n",
+					NetPrintfCode("CommUDP: changing peer to %08x:%d due to poke (was expecting %08x:%d)\n",
 						((((unsigned char)sin[4] << 8) | (unsigned char)sin[5]) << 8 |
 						 (unsigned char)sin[6]) << 8 | (unsigned char)sin[7],
 						((unsigned char)sin[2] << 8) | (unsigned char)sin[3],
@@ -465,15 +465,15 @@ void CommUdpSetup(void *ref, void *packet, void *from)
 	}
 
 		if (*(int *)((char *)packet + 0x0C) != *(int *)((char *)ref + 0x94)) {
-			Rva007FE780("commudp: warning - connident mismatch\n");
+			NetPrintfCode("commudp: warning - connident mismatch\n");
 			if (*(int *)((char *)packet + 8) == 1) {
 				*(int *)((char *)ref + 0x90) = 5;
 			}
 		} else {
-			*(unsigned int *)((char *)ref + 0xDC) = Rva007FEA00() - 1000;
+			*(unsigned int *)((char *)ref + 0xDC) = NetTick() - 1000;
 			if (*(int *)((char *)packet + 8) == 1) {
 				Rva00818500(ref, from);
-				Rva007FE780("CommUdpSetup: sending CONN in response to INIT\n");
+				NetPrintfCode("CommUdpSetup: sending CONN in response to INIT\n");
 				*(int *)((char *)packet + 8) = 2;
 				((int (__cdecl *)(void *, void *))CommUDPWrite)(ref, packet);
 			} else if (*(int *)((char *)packet + 8) == 2) {
@@ -492,7 +492,7 @@ void CommUdpSetup(void *ref, void *packet, void *from)
 int CommUdpPoke(void *ref)
 {
 	char packet[0x228];
-	Rva007FE780("CommUdpPoke: sending poke packet\n");
+	NetPrintfCode("CommUdpPoke: sending poke packet\n");
 	*(int *)&packet[0] = 0;
 	*(int *)&packet[8] = 5;
 	*(int *)&packet[12] = *(int *)((char *)ref + 0x94);
@@ -515,24 +515,24 @@ int CommUdpListen(void *ref, const char *text)
 	*(unsigned int *)&bindaddr[4] = 0;
 	*(unsigned int *)&bindaddr[8] = 0;
 	*(unsigned int *)&bindaddr[12] = 0;
-	if ((Rva007FFDD0(&poke, &iListenPort, &iConnPort, text) & 2) == 0) {
+	if ((SockaddrInParse2(&poke, &iListenPort, &iConnPort, text) & 2) == 0) {
 		return -3;
 	}
 	bindaddr[2] = (unsigned char)(iListenPort >> 8);
 	bindaddr[3] = (unsigned char)iListenPort;
-	socket = Rva007FD2D0(2, 2, 0);
+	socket = SocketOpen(2, 2, 0);
 	if (socket == 0) {
 		return -4;
 	}
 	result = Rva00819090(ref, socket, bindaddr);
 	Rva00818FF0(ref, text);
-	Rva007FE780("CommUdpListen: err=%d, bind=%d, connident=0x%08x\n",
+	NetPrintfCode("CommUdpListen: err=%d, bind=%d, connident=0x%08x\n",
 	                   result, iListenPort, *(int *)((char *)ref + 0x94));
 	if (result == 0 && poke != 0) {
 		if (iConnPort == 0) {
 			iConnPort = iListenPort + 1;
 		}
-		Rva007FE780("CommUdpListen: poke=%08x:%d\n", poke, iConnPort);
+		NetPrintfCode("CommUdpListen: poke=%08x:%d\n", poke, iConnPort);
 		*(unsigned short *)((char *)ref + 0x80) = 2;
 		*(unsigned short *)((char *)ref + 0x82) = 0;
 		*(unsigned int *)((char *)ref + 0x84) = 0;
@@ -566,7 +566,7 @@ int CommUDPSend(void *ref, const void *buffer, int length, int flags)
 		return 0;
 	}
 	if (length > *(int *)((char *)ref + 0xB8) - 0x10) {
-		Rva007FE780("CommUDP: Oversized packet send (%d bytes)\n", length);
+		NetPrintfCode("CommUDP: Oversized packet send (%d bytes)\n", length);
 		return -6;
 	}
 	if (length == 0) {
@@ -578,7 +578,7 @@ int CommUDPSend(void *ref, const void *buffer, int length, int flags)
 	packet = *(char **)((char *)ref + 0xCC) + *(int *)((char *)ref + 0xC0);
 	*(int *)packet = length;
 	memcpy(packet + 0x10, buffer, length);
-	*(unsigned int *)(packet + 4) = Rva007FEA00();
+	*(unsigned int *)(packet + 4) = NetTick();
 	if ((flags & 1) != 0) {
 		Rva007FEBD0(g_Rva0130AF38Lock);
 		*(int *)(packet + 8) = 6;
@@ -600,7 +600,7 @@ int CommUDPSend(void *ref, const void *buffer, int length, int flags)
 		Rva007FEBD0(g_Rva0130AF38Lock);
 		Rva00817640(ref);
 		if (g_Rva0130AD08Count != 0) {
-			tick = Rva007FEA00();
+			tick = NetTick();
 			while (CommUdpProcess(tick) > 0) {
 			}
 			g_Rva0130AD08Count = 0;

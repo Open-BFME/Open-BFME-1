@@ -20,8 +20,8 @@
 
 void *Rva007F0000Alloc( int size );
 void Rva007F0030( void *object );
-int Rva007FE780( const char *format, ... );
-unsigned int Rva007FEA00( void );
+int NetPrintfCode( const char *format, ... );
+unsigned int NetTick( void );
 void *__cdecl memset( void *destination, int value, unsigned int count );
 void *__cdecl memcpy( void *destination, const void *source,
 	unsigned int count );
@@ -145,7 +145,7 @@ struct Rva00816BF0Comm
 };
 
 struct Rva007FD4E0Socket;
-int Rva007FD3F0( struct Rva007FD4E0Socket *socket );
+int SocketClose( struct Rva007FD4E0Socket *socket );
 
 extern char g_Rva012C4F88Name[];
 extern struct Rva00816BF0Comm *g_Rva0130B188List;
@@ -259,7 +259,7 @@ void Rva00816E70( struct Rva00816BF0Comm *comm )
 
 		if ( p == 0 )
 		{
-			Rva007FD3F0( comm->m_socket );
+			SocketClose( comm->m_socket );
 			Rva00816DF0( comm, 0 );
 		}
 	}
@@ -483,7 +483,7 @@ int Rva00817240( struct Rva00816BF0Comm *comm )
 	if ( comm->m_socket != 0 )
 	{
 		Rva00816F60( comm );
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva00816DF0( comm, 0 );
 	}
 
@@ -513,7 +513,7 @@ int Rva008172C0( struct Rva00816BF0Comm *comm )
 	if ( comm->m_socket != 0 )
 	{
 		Rva00816F60( comm );
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva00816DF0( comm, 0 );
 	}
 
@@ -611,7 +611,7 @@ int Rva00818CB0( unsigned int socket, int flags,
 
 	if ( Rva007FEB00( g_Rva0130AF38Lock ) != 0 )
 	{
-		uTick = Rva007FEA00();
+		uTick = NetTick();
 
 		while ( Rva00817B30( uTick ) > 0 )
 		{
@@ -773,14 +773,14 @@ void Rva00819260( struct Rva00816BF0Comm *comm )
 	comm->m_recvSequence = 0x65;
 	comm->m_recvCounter = 0;
 
-	comm->m_tickA = Rva007FEA00() - 5000;
-	comm->m_tickB = Rva007FEA00() - 5000;
+	comm->m_tickA = NetTick() - 5000;
+	comm->m_tickB = NetTick() - 5000;
 }
 
 /* The socket callback installer from the socket unit.  Its second argument is
  * a small INTEGER here -- 2 -- not a pointer, which is worth recording because
  * that unit's own name for the field it lands in reads like a callback. */
-int Rva007FDE80( struct Rva007FD4E0Socket *socket, int mask, unsigned int rate,
+int SocketCallback( struct Rva007FD4E0Socket *socket, int mask, unsigned int rate,
 	void *data,
 	int ( __cdecl *proc )( unsigned int, int, struct Rva00816BF0Comm * ) );
 
@@ -803,7 +803,7 @@ int Rva00819590( struct Rva00816BF0Comm *comm,
 {
 	if ( comm->m_state != 1 )
 	{
-		Rva007FD3F0( socket );
+		SocketClose( socket );
 		return -2;
 	}
 
@@ -813,15 +813,15 @@ int Rva00819590( struct Rva00816BF0Comm *comm,
 	memcpy( comm->m_peer, peer, 0x10 );
 
 	Rva00816DF0( comm, socket );
-	Rva007FDE80( socket, 2, 0x64, 0, Rva00818CB0 );
+	SocketCallback( socket, 2, 0x64, 0, Rva00818CB0 );
 
 	comm->m_state = 2;
 	return 0;
 }
 
-int Rva007FDB60( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
+int SocketInfo( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
 	int bufferLength );
-int Rva007FDEE0( void );
+int SocketGetLocalAddr( void );
 
 extern char g_Rva012C4D48Message[];
 
@@ -843,14 +843,14 @@ void Rva00818500( struct Rva00816BF0Comm *comm, const unsigned char *from )
 		| from[ 6 ] ) << 8 | from[ 7 ];
 	comm->m_peerPort = (unsigned short)( ( from[ 2 ] << 8 ) | from[ 3 ] );
 
-	Rva007FDB60( comm->m_socket, 'bind', SockAddr, 0x10 );
+	SocketInfo( comm->m_socket, 'bind', SockAddr, 0x10 );
 
-	comm->m_localAddress = Rva007FDEE0();
+	comm->m_localAddress = SocketGetLocalAddr();
 	comm->m_localPort = (unsigned short)
 		( ( ( (unsigned char *)SockAddr )[ 2 ] << 8 )
 		| ( (unsigned char *)SockAddr )[ 3 ] );
 
-	Rva007FE780( g_Rva012C4D48Message, comm->m_peerAddress, comm->m_peerPort,
+	NetPrintfCode( g_Rva012C4D48Message, comm->m_peerAddress, comm->m_peerPort,
 		comm->m_localAddress, comm->m_localPort );
 }
 
@@ -891,7 +891,7 @@ void Rva00817640( struct Rva00816BF0Comm *comm )
 	}
 
 	if ( iBudget < 0x100
-		&& Rva007FEA00() - comm->m_tickA > 0xFA )
+		&& NetTick() - comm->m_tickA > 0xFA )
 	{
 		iBudget = 0x100;
 	}
@@ -1109,10 +1109,10 @@ void Rva00818AD0( struct Rva00816BF0Comm *comm )
 /* The socket-address compare from the text unit: it compares only 6 bytes for
  * AF_INET, so two addresses agreeing on family, port and address compare equal
  * whatever their trailing bytes hold.  Returns 0 when they match. */
-int Rva007FF720( const void *a, const void *b );
+int SockaddrCompare( const void *a, const void *b );
 
 /* The bind wrapper from the socket unit. */
-int Rva007FD510( struct Rva007FD4E0Socket *socket, const void *address,
+int SocketBind( struct Rva007FD4E0Socket *socket, const void *address,
 	int addressLength );
 
 /* 0x00819090 BINDS -- and it is where SOCKET SHARING COMES FROM.
@@ -1152,7 +1152,7 @@ int Rva00819090( struct Rva00816BF0Comm *comm,
 
 	if ( comm->m_state != 1 )
 	{
-		Rva007FD3F0( socket );
+		SocketClose( socket );
 		return -2;
 	}
 
@@ -1173,30 +1173,30 @@ int Rva00819090( struct Rva00816BF0Comm *comm,
 		if ( p == comm || p->m_socket == 0 )
 			continue;
 
-		if ( Rva007FDB60( p->m_socket, 'bind', glueaddr, 0x10 ) < 0 )
+		if ( SocketInfo( p->m_socket, 'bind', glueaddr, 0x10 ) < 0 )
 			continue;
 
-		if ( Rva007FF720( address, glueaddr ) == 0 )
+		if ( SockaddrCompare( address, glueaddr ) == 0 )
 		{
 			Rva00816DF0( comm, p->m_socket );
-			Rva007FD3F0( socket );
+			SocketClose( socket );
 			break;
 		}
 	}
 
 	if ( p == 0 )
 	{
-		iResult = Rva007FD510( socket, address, 0x10 );
+		iResult = SocketBind( socket, address, 0x10 );
 
 		if ( iResult < 0 )
 		{
 			comm->m_state = 0;
-			Rva007FD3F0( socket );
+			SocketClose( socket );
 			return -5;
 		}
 
 		Rva00816DF0( comm, socket );
-		Rva007FDE80( socket, 2, 0x64, 0, Rva00818CB0 );
+		SocketCallback( socket, 2, 0x64, 0, Rva00818CB0 );
 	}
 
 	comm->m_state = 3;
@@ -1242,7 +1242,7 @@ int Rva008187E0( struct Rva00816BF0Comm *comm,
 	if ( ( comm->m_recvWriteOffset + comm->m_recvRecordSize )
 		% comm->m_recvBufferSize == comm->m_recvReadOffset )
 	{
-		Rva007FE780( g_Rva012C4DF8Message );
+		NetPrintfCode( g_Rva012C4DF8Message );
 		return 2;
 	}
 

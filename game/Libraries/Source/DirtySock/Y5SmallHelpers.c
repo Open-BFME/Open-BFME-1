@@ -31,8 +31,8 @@ int Rva0080E300(const int *crypto, int length)
 	return length;
 }
 
-void Rva0080F300(void *state, unsigned char *data, int length);
-void Rva0080F200(void *state, const unsigned char *key, int length, int rounds);
+void CryptArc4Apply(void *state, unsigned char *data, int length);
+void CryptArc4Init(void *state, const unsigned char *key, int length, int rounds);
 void Rva0080E500(unsigned char *object);
 void Rva007F0030(void *object);
 void Rva00812CD0(void *object);
@@ -40,14 +40,14 @@ void Rva00812CD0(void *object);
 void Rva0080E410(void *crypto, unsigned char *data, int length)
 {
 	if (*(int *)crypto != 0)
-		Rva0080F300((unsigned char *)crypto + 0x10A, data, length);
+		CryptArc4Apply((unsigned char *)crypto + 0x10A, data, length);
 }
 
 void Rva0080E1C0(int *crypto, unsigned char *data, int length)
 {
 	if (crypto[0] != 0)
 	{
-		Rva0080F300((unsigned char *)crypto + 8, data, length);
+		CryptArc4Apply((unsigned char *)crypto + 8, data, length);
 		crypto[1] = 1;
 	}
 }
@@ -59,104 +59,10 @@ int Rva0080DFC0(int *crypto, const unsigned char *key)
 	{
 		crypto[0] = 1;
 		crypto[1] = 0;
-		Rva0080F200((unsigned char *)crypto + 0x10A, key, 0x10, -1);
-		Rva0080F200((unsigned char *)crypto + 8, key + 0x10, 0x10, -1);
+		CryptArc4Init((unsigned char *)crypto + 0x10A, key, 0x10, -1);
+		CryptArc4Init((unsigned char *)crypto + 8, key + 0x10, 0x10, -1);
 	}
 	return crypto[0];
-}
-
-void Rva0080F530(void *dest, const void *src, int length)
-{
-	memcpy(dest, src, length);
-}
-
-void Rva0080F3D0(unsigned char *state, const void *first, int firstLength,
-	const void *second, int secondLength)
-{
-	*(int *)(state + 0x400) = firstLength;
-	*(int *)(state + 0x488) = secondLength;
-	memcpy(state + 0x404, first, firstLength);
-	memcpy(state + 0x48C, second, secondLength);
-}
-
-int Rva0080FED0(unsigned short *result, int limbs,
-	const unsigned char *bytes, int byteCount);
-void Rva0080FB40(unsigned short *result, int count,
-	const unsigned short *bits, const unsigned short *addend,
-	const unsigned short *modulus);
-void Rva0080FFB0(const unsigned short *limbs, int limbCount,
-	unsigned char *bytes, int byteCount);
-
-void Rva0080F5A0(unsigned char *state, unsigned char *owner,
-	const unsigned char *first, int firstLength,
-	const unsigned char *second, int secondLength)
-{
-	int i;
-	int count;
-	unsigned int exponent;
-	unsigned short Modulus[ 0x100 ];
-	unsigned short Powerof[ 0x100 ];
-	unsigned short Accumul[ 0x100 ];
-
-	count = Rva0080FED0(Modulus, -1, first, firstLength);
-	Rva0080FED0(Powerof, -1, owner, firstLength);
-
-	exponent = 0;
-	for ( i = 0; i < secondLength; i++ )
-		exponent = ( exponent << 8 ) | second[ i ];
-
-	if ( exponent == 3 )
-	{
-		Rva0080FB40(Accumul, count, Powerof, Powerof, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Powerof, Modulus);
-	}
-	else if ( exponent == 0x11 )
-	{
-		Rva0080FB40(Accumul, count, Powerof, Powerof, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Powerof, Modulus);
-	}
-	else if ( exponent == 0x10001 )
-	{
-		Rva0080FB40(Accumul, count, Powerof, Powerof, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Accumul, Modulus);
-		Rva0080FB40(Accumul, count, Accumul, Powerof, Modulus);
-	}
-	else
-	{
-		memset( Accumul, 0, 0x200 );
-		Accumul[ count - 1 ] = 1;
-		for ( ; exponent != 0; exponent >>= 1 )
-		{
-			if ( ( exponent & 1 ) != 0 )
-				Rva0080FB40(Accumul, count, Accumul, Powerof, Modulus);
-			Rva0080FB40(Powerof, count, Powerof, Powerof, Modulus);
-		}
-	}
-
-	Rva0080FFB0(Accumul, count, state, firstLength);
-}
-
-void Rva0080F550(unsigned char *state)
-{
-	Rva0080F5A0(state, state, state + 0x404, *(int *)(state + 0x400),
-		state + 0x48C, *(int *)(state + 0x488));
 }
 
 int Rva0080DF70(const unsigned char *source, void *first, void *second)
@@ -202,26 +108,7 @@ void Rva0080EEF0(char **slot, const char *text)
 	strcpy(*slot, text);
 }
 
-int Rva007FDB60(void *socket, int selector, void *buffer, int bufferSize);
-
-int Rva0080DBF0(unsigned char *object, int selector, void *buffer,
-	int bufferSize)
-{
-	int result;
-
-	result = -1;
-	if (*(void **)object != 0)
-	{
-		result = Rva007FDB60(*(void **)object, selector, buffer, bufferSize);
-		if (selector == 'stat' && *(int *)(object + 0x118) == 1)
-			result = 0;
-		if (selector == 'stat' && result > 0
-			&& *(int *)(object + 0x118) != 0x14
-			&& *(int *)(object + 0x118) != 0x10)
-			result = 0;
-	}
-	return result;
-}
+int SocketInfo(void *socket, int selector, void *buffer, int bufferSize);
 
 void Rva0080DCE0(unsigned char *dest, const char *source,
 	unsigned int length)
@@ -293,7 +180,7 @@ void *Rva00816BF0(int maxPacket, int recvCount, int sendCount);
 void *Rva00815300(int maxPacket, int recvCount, int sendCount);
 void *Rva008140D0(int maxPacket, int recvCount, int sendCount);
 void *Rva00812DD0(int maxPacket, int recvCount, int sendCount);
-int Rva007FE780(const char *format, ...);
+int NetPrintfCode(const char *format, ...);
 void *Rva00812320(int entries);
 void Rva008118C0(void *table);
 int Rva008119A0(void *table, const char *name, const char *alias,
@@ -311,13 +198,13 @@ int Rva0080E6C0(unsigned char *object, int flags, const char *value)
 
 	if ((flags & 3) == 0 || (flags & 0xF00) == 0)
 	{
-		Rva007FE780(Rva012C4890);
+		NetPrintfCode(Rva012C4890);
 		return -1;
 	}
 	strcpy((char *)object + 0x24, value);
 	*(int *)(object + 0x6C) = (flags & 2) != 0;
 	*(int *)(object + 0x7C) = flags & ~3;
-	Rva007FE780(Rva012C48B4, flags, value);
+	NetPrintfCode(Rva012C48B4, flags, value);
 
 	for (i = 0; i < 4; i++)
 	{
@@ -477,7 +364,7 @@ void *Rva0080EA30(unsigned char *object)
 				Rva012C48F0, (char *)object + 0x24, &host, 0);
 			if (value != 0)
 			{
-				Rva007FE780(Rva012C48F8, value, host);
+				NetPrintfCode(Rva012C48F8, value, host);
 				if ((unsigned int)value > (unsigned int)host)
 				{
 					*(int *)(object + 0x70) = value;
@@ -524,7 +411,7 @@ void *Rva0080EA30(unsigned char *object)
 			((struct Rva0080EA30Slot *)(object + 0x90))[i].transport->field70;
 		*(unsigned int *)(object + 0x78) =
 			((struct Rva0080EA30Slot *)(object + 0x90))[i].transport->field48;
-		Rva007FE780(Rva012C4938);
+		NetPrintfCode(Rva012C4938);
 		break;
 	}
 
@@ -558,9 +445,9 @@ void *Rva0080EA30(unsigned char *object)
 	return selectedTransport;
 }
 
-void Rva00810020(void *context);
-void Rva00810060(void *context, const unsigned char *data, int length);
-void Rva00810FF0(void *context, char *out, int outSize);
+void CryptMD5Init(void *context);
+void CryptMD5Update(void *context, const unsigned char *data, int length);
+void CryptMD5Final(void *context, char *out, int outSize);
 
 int Rva0080E350(const int *crypto, unsigned char *data, int length)
 {
@@ -572,9 +459,9 @@ int Rva0080E350(const int *crypto, unsigned char *data, int length)
 		return 0;
 	if (payloadLength < 0)
 		return -1;
-	Rva00810020(SendHash);
-	Rva00810060(SendHash, data, payloadLength);
-	Rva00810FF0(SendHash, (char *)data + payloadLength, 8);
+	CryptMD5Init(SendHash);
+	CryptMD5Update(SendHash, data, payloadLength);
+	CryptMD5Final(SendHash, (char *)data + payloadLength, 8);
 	return 0;
 }
 
@@ -587,9 +474,9 @@ int Rva0080E200(const int *crypto, const unsigned char *data, int length)
 		return 0;
 	if (length < 8)
 		return -1;
-	Rva00810020(RecvHash);
-	Rva00810060(RecvHash, data, length - 8);
-	Rva00810FF0(RecvHash, strHash, 0x10);
+	CryptMD5Init(RecvHash);
+	CryptMD5Update(RecvHash, data, length - 8);
+	CryptMD5Final(RecvHash, strHash, 0x10);
 	if (memcmp(data + length - 8, strHash, 8) != 0)
 		return -2;
 	return 0;
@@ -604,27 +491,27 @@ void Rva0080DD80(unsigned char *output, const unsigned char *key,
 	int combinedLength;
 
 	sprintf(strCrypt, "send-%s-send", name);
-	Rva00810020(MD5);
-	Rva00810060(MD5, (const unsigned char *)strCrypt, -1);
-	Rva00810FF0(MD5, (char *)output, 0x10);
+	CryptMD5Init(MD5);
+	CryptMD5Update(MD5, (const unsigned char *)strCrypt, -1);
+	CryptMD5Final(MD5, (char *)output, 0x10);
 
 	sprintf(strCrypt, "recv-%s-recv", name);
-	Rva00810020(MD5);
-	Rva00810060(MD5, (const unsigned char *)strCrypt, -1);
-	Rva00810FF0(MD5, (char *)output + 0x10, 0x10);
+	CryptMD5Init(MD5);
+	CryptMD5Update(MD5, (const unsigned char *)strCrypt, -1);
+	CryptMD5Final(MD5, (char *)output + 0x10, 0x10);
 
 	memcpy(output + 0x30, output, 0x20);
 	*(int *)(output + 0x50) = value;
 
 	sprintf(strCrypt, "iv-%s-iv", name);
-	Rva00810020(MD5);
-	Rva00810060(MD5, (const unsigned char *)strCrypt, -1);
-	Rva00810FF0(MD5, (char *)output + 0x20, 0x10);
+	CryptMD5Init(MD5);
+	CryptMD5Update(MD5, (const unsigned char *)strCrypt, -1);
+	CryptMD5Final(MD5, (char *)output + 0x20, 0x10);
 
 	combinedLength = Rva0080DC90(key, output + 0x20,
 		(unsigned char *)strCrypt);
-	Rva0080F200(Arc4, (const unsigned char *)strCrypt, combinedLength, -1);
-	Rva0080F300(Arc4, output + 0x30, 0x24);
+	CryptArc4Init(Arc4, (const unsigned char *)strCrypt, combinedLength, -1);
+	CryptArc4Apply(Arc4, output + 0x30, 0x24);
 }
 
 /* Retail's /GZ stack-check table names this function's RC4 state local
@@ -652,126 +539,29 @@ int Rva0080E030(int *crypto, const unsigned char *input,
 	}
 	memcpy(Ticket, input, 0x34);
 	combinedLength = Rva0080DC90(key, Ticket, strCrypt);
-	Rva0080F200(rc4, strCrypt, combinedLength, -1);
-	Rva0080F300(rc4, Ticket + 0x10, 0x24);
+	CryptArc4Init(rc4, strCrypt, combinedLength, -1);
+	CryptArc4Apply(rc4, Ticket + 0x10, 0x24);
 	if (*(unsigned int *)(Ticket + 0x30) > totalLength
 		|| totalLength - *(unsigned int *)(Ticket + 0x30) > 0xE10)
 		return -1;
-	Rva0080F200((unsigned char *)crypto + 8, Ticket + 0x10, 0x10, -1);
-	Rva0080F200((unsigned char *)crypto + 0x10A, Ticket + 0x20, 0x10, -1);
+	CryptArc4Init((unsigned char *)crypto + 8, Ticket + 0x10, 0x10, -1);
+	CryptArc4Init((unsigned char *)crypto + 0x10A, Ticket + 0x20, 0x10, -1);
 	crypto[0] = 1;
 	crypto[1] = 0;
 	return 1;
 }
 
-unsigned char *Rva0080C6F0(unsigned char *object);
-int Rva007FDA50(void *socket, char *buffer, int length, int flags,
+int SocketRecvfrom(void *socket, char *buffer, int length, int flags,
 	void *from, int *fromLength);
-
-int Rva0080DA50(unsigned char *object, char *output, int length)
-{
-	int result;
-	unsigned char *state;
-
-	result = -1;
-	state = *(unsigned char **)(object + 0x120);
-	if (*(int *)(object + 0x118) == 0x10)
-	{
-		result = 0;
-		if (*(void **)(state + 0x801C) == 0)
-		{
-			if (*(int *)(state + 0x400C) == *(int *)(state + 0x4010))
-			{
-				if (*(int *)(state + 0x4010) > 4)
-				{
-					*(int *)(state + 0x4014) = 0;
-					*(unsigned char **)(state + 0x801C) = Rva0080C6F0(object);
-				}
-				else if (*(int *)(object + 0x11C) != 0)
-					result = -1;
-			}
-		}
-		if (*(void **)(state + 0x801C) != 0)
-		{
-			result = *(int *)(state + 0x4010) - *(int *)(state + 0x4014);
-			if (length < result)
-				result = length;
-			memcpy(output, *(unsigned char **)(state + 0x801C)
-				+ *(int *)(state + 0x4014), result);
-			*(int *)(state + 0x4014) += result;
-			if (*(int *)(state + 0x4014) >= *(int *)(state + 0x4010))
-			{
-				*(int *)(state + 0x4010) = 0;
-				*(int *)(state + 0x400C) = 0;
-				*(void **)(state + 0x801C) = 0;
-			}
-		}
-	}
-	if (*(int *)(object + 0x118) == 0x14)
-		result = Rva007FDA50(*(void **)object, output, length, 0, 0, 0);
-	if (result > 0 && result < length)
-		output[result] = 0;
-	return result;
-}
-
-/* 0x0080C6F0 builds the next received packet from the framed input ring.
- * Rva0080DA50 is the matched caller: it invokes this helper when the ring is
- * drained and then consumes the returned packet pointer.  The backend fields
- * are the same state words used by that reader and by the Y2 comm pump. */
-unsigned char *Rva0080C6F0(unsigned char *object)
-{
-	int length;
-	unsigned char MD5Context[ 0x54 ];
-	unsigned char uSeqn[ 4 ];
-	unsigned char MD5Data[ 0x10 ];
-	unsigned char *state;
-	unsigned char *packet;
-
-	state = *(unsigned char **)(object + 0x120);
-	packet = state + 0x4018;
-	packet = packet + ( packet[ 0 ] <= 0x7F ? 3 : 2 );
-	length = (int)( state + 0x4018 + *(int *)(state + 0x4010) - packet );
-
-	if( *(int *)(state + 0x80A8) > 0 )
-	{
-		Rva0080F300( state + 0x86BC, packet, length );
-
-		uSeqn[ 0 ] = (unsigned char)( *(unsigned int *)(state + 0x8018) >> 24 );
-		uSeqn[ 1 ] = (unsigned char)( *(unsigned int *)(state + 0x8018) >> 16 );
-		uSeqn[ 2 ] = (unsigned char)( *(unsigned int *)(state + 0x8018) >> 8 );
-		uSeqn[ 3 ] = (unsigned char)*(unsigned int *)(state + 0x8018);
-
-		Rva00810020( MD5Context );
-		Rva00810060( MD5Context, state + 0x80AC,
-			*(int *)(state + 0x80A8) );
-		Rva00810060( MD5Context, packet + 0x10, length - 0x10 );
-		Rva00810060( MD5Context, uSeqn, 4 );
-		Rva00810FF0( MD5Context, (char *)MD5Data, 0x10 );
-
-		if( memcmp( MD5Data, packet, 0x10 ) != 0 )
-			packet = 0;
-		else
-		{
-			packet = packet + 0x10;
-			*(int *)(state + 0x4010) = length - 0x10;
-			*(int *)(state + 0x400C) = *(int *)(state + 0x4010);
-		}
-	}
-
-	*(unsigned int *)(state + 0x8018) =
-		*(unsigned int *)(state + 0x8018) + 1;
-
-	return packet;
-}
 
 char *strchr(const char *text, int character);
 char *strstr(const char *text, const char *find);
 void *Rva00812320(int entries);
 int Rva00811CE0(const char *first, const char *second);
-int Rva007FD920(void *socket, const char *buffer, int length, int flags,
+int SocketSendto(void *socket, const char *buffer, int length, int flags,
 	void *to, int toLength);
-int Rva007FE780(const char *format, ...);
-unsigned int Rva007FEA00(void);
+int NetPrintfCode(const char *format, ...);
+unsigned int NetTick(void);
 void Rva007FEBD0(void *lock);
 void Rva007FECB0(void *lock);
 extern unsigned char Rva012C4A34[];
@@ -820,22 +610,22 @@ int Rva008119A0(struct Rva008119A0Table *table, const char *name,
 
 	if ( name == 0 || *name == 0 || strlen( name ) > 0x1F )
 	{
-		Rva007FE780( Rva012C49B4 );
+		NetPrintfCode( Rva012C49B4 );
 		return -1;
 	}
 	if ( alias == 0 || *alias == 0 || strlen( alias ) > 0x1F )
 	{
-		Rva007FE780( Rva012C49D4 );
+		NetPrintfCode( Rva012C49D4 );
 		return -2;
 	}
 	if ( detail == 0 || strlen( detail ) > 0xBF )
 	{
-		Rva007FE780( Rva012C49F4 );
+		NetPrintfCode( Rva012C49F4 );
 		return -3;
 	}
 	if ( templates == 0 || strlen( templates ) > 0x77 )
 	{
-		Rva007FE780( Rva012C4A14 );
+		NetPrintfCode( Rva012C4A14 );
 		return -4;
 	}
 
@@ -849,12 +639,12 @@ int Rva008119A0(struct Rva008119A0Table *table, const char *name,
 				if ( Rva00811CE0( templates, entry->templates ) != 0 )
 				{
 					strcpy( entry->templates, templates );
-					entry->timestamp = Rva007FEA00() - 1;
+					entry->timestamp = NetTick() - 1;
 				}
 				if ( Rva00811CE0( detail, entry->detail ) != 0 )
 				{
 					strcpy( entry->detail, detail );
-					entry->timestamp = Rva007FEA00() - 1;
+					entry->timestamp = NetTick() - 1;
 				}
 				return 0;
 			}
@@ -874,9 +664,9 @@ int Rva008119A0(struct Rva008119A0Table *table, const char *name,
 	strcpy( newEntry->alias, alias );
 	strcpy( newEntry->templates, templates );
 	strcpy( newEntry->detail, detail );
-	Rva007FD920( table->socket, (const char *)newEntry, 0x180, 0,
+	SocketSendto( table->socket, (const char *)newEntry, 0x180, 0,
 		table->peer, 0x10 );
-	newEntry->timestamp = Rva007FEA00() + 0xFA;
+	newEntry->timestamp = NetTick() + 0xFA;
 
 	Rva007FEBD0( table );
 	newEntry->next = table->first;

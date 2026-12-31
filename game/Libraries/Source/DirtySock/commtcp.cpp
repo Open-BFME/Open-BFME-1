@@ -11,7 +11,7 @@ extern "C" {
 	int CommTCPUnlisten(CommTCPRef *ref);
 }
 
-extern "C" int Rva007FE780(const char *format, ...);
+extern "C" int NetPrintfCode(const char *format, ...);
 
 struct CommTCPRef
 {
@@ -33,6 +33,6 @@ int CommTCPUnlisten(CommTCPRef *ref)
 // Always fails: "Resolve functionality not supported by CommTCP".
 int CommTCPResolve()
 {
-	Rva007FE780("CommTCPResolve: Resolve functionality not supported by CommTCP\n");
+	NetPrintfCode("CommTCPResolve: Resolve functionality not supported by CommTCP\n");
 	return -1;
 }

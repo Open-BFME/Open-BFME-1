@@ -93,7 +93,7 @@ struct Rva00815B50Comm
 	void *m_value;                  /* +0x218 */
 };
 
-void Rva007FD3F0( struct Rva007FD4E0Socket *socket );
+void SocketClose( struct Rva007FD4E0Socket *socket );
 
 void Rva008154F0( struct Rva00815B50Comm *comm,
 	struct Rva007FD4E0Socket *socket )
@@ -112,7 +112,7 @@ int Rva00815790( struct Rva00815B50Comm *comm )
 {
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008154F0( comm, 0 );
 	}
 	comm->m_state = 0;
@@ -123,7 +123,7 @@ int Rva008157E0( struct Rva00815B50Comm *comm )
 {
 	if ( comm->m_socket != 0 )
 	{
-		Rva007FD3F0( comm->m_socket );
+		SocketClose( comm->m_socket );
 		Rva008154F0( comm, 0 );
 	}
 	comm->m_state = 0;
@@ -233,12 +233,12 @@ struct Rva00815680Packet
 
 struct Rva007FD4E0Socket;
 
-int Rva007FD920( struct Rva007FD4E0Socket *socket, const char *buffer,
+int SocketSendto( struct Rva007FD4E0Socket *socket, const char *buffer,
 	int length, int flags, void *to, int toLength );
 /* Retail logging literals at VA 0x012C4B38, 0x012C4B64 and 0x012C4B98.
  * Emit their complete NUL-terminated strings in this TU rather than refer
  * to undefined address globals; the body guard verifies all three blobs. */
-int Rva007FE780( const char *format, ... );
+int NetPrintfCode( const char *format, ... );
 
 /* 0x00815680 SENDS ONE PACKET.  The length on the wire is the payload length
  * PLUS ONE, and the buffer starts at +0x08 -- so the leading data byte is a
@@ -254,7 +254,7 @@ int Rva007FE780( const char *format, ... );
  * byte counter and the packet counter -- and the tick is read AFTER the send
  * returns, so it records completion rather than submission.
  */
-int Rva00815680( struct Rva00815B50Comm *comm, struct Rva00815680Packet *packet )
+int _CommSRPSendImmediate( struct Rva00815B50Comm *comm, struct Rva00815680Packet *packet )
 {
 	/* Declared in this order because retail's frame has the length nearest
 	 * ebp; swapping them compiles cleanly and matches nothing. */
@@ -264,16 +264,16 @@ int Rva00815680( struct Rva00815B50Comm *comm, struct Rva00815680Packet *packet 
 	iLength = 1;
 	iLength = iLength + packet->m_length;
 
-	iSent = Rva007FD920( comm->m_socket, (const char *)packet->m_data,
+	iSent = SocketSendto( comm->m_socket, (const char *)packet->m_data,
 		iLength, 0, comm->m_peer, 0x10 );
 
 	if ( iSent != iLength )
 	{
-		Rva007FE780( "_CommSRPSendImmediate: SocketSendto returned %d\n", iSent );
+		NetPrintfCode( "_CommSRPSendImmediate: SocketSendto returned %d\n", iSent );
 		return -1;
 	}
 
-	comm->m_lastSendTick = Rva007FEA00();
+	comm->m_lastSendTick = NetTick();
 	comm->m_bytesSent = comm->m_bytesSent + iLength;
 	comm->m_packetsSent = comm->m_packetsSent + 1;
 
@@ -285,7 +285,7 @@ int Rva00815680( struct Rva00815B50Comm *comm, struct Rva00815680Packet *packet 
  * ARRAY that pulls in the /GS cookie this body carries and the neighbouring
  * ones do not.
  */
-unsigned int Rva007FEA00( void );
+unsigned int NetTick( void );
 
 int Rva008155F0( struct Rva00815B50Comm *comm, char kind )
 {
@@ -294,7 +294,7 @@ int Rva008155F0( struct Rva00815B50Comm *comm, char kind )
 	packet.m_length = 0;
 	packet.m_data[ 0 ] = kind;
 
-	return Rva00815680( comm, &packet );
+	return _CommSRPSendImmediate( comm, &packet );
 }
 
 int Rva008155A0( struct Rva00815B50Comm *comm )
@@ -334,10 +334,10 @@ void Rva00816160( struct Rva00815B50Comm *comm, const void *from );
  *
  * An unrecognised type is reported and otherwise ignored.
  */
-void Rva00816020( struct Rva00815B50Comm *comm,
+void _CommSRPProcessSetup( struct Rva00815B50Comm *comm,
 	struct Rva00815680Packet *packet, const void *from )
 {
-	comm->m_lastRecvTick = Rva007FEA00() - 1000;
+	comm->m_lastRecvTick = NetTick() - 1000;
 
 	/* THE SUBTRACTION OF 0x10 IN THE BYTES IS THE COMPILER'S, NOT THE
 	 * SOURCE'S.  MSVC normalises a switch whose cases start at 0x10 by
@@ -386,7 +386,7 @@ void Rva00816020( struct Rva00815B50Comm *comm,
 		break;
 
 	default:
-		Rva007FE780( "_CommSRPProcessSetup: Unrecognized control packet type %d\n", packet->m_data[ 0 ] );
+		NetPrintfCode( "_CommSRPProcessSetup: Unrecognized control packet type %d\n", packet->m_data[ 0 ] );
 		break;
 	}
 }
@@ -406,9 +406,9 @@ void Rva00816020( struct Rva00815B50Comm *comm,
  *
  * Everything is then logged in one call, peer first and local second.
  */
-int Rva007FDB60( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
+int SocketInfo( struct Rva007FD4E0Socket *socket, int selector, void *buffer,
 	int bufferLength );
-int Rva007FDEE0( void );
+int SocketGetLocalAddr( void );
 
 void Rva00816160( struct Rva00815B50Comm *comm, const unsigned char *from )
 {
@@ -418,14 +418,14 @@ void Rva00816160( struct Rva00815B50Comm *comm, const unsigned char *from )
 		| from[ 6 ] ) << 8 | from[ 7 ];
 	comm->m_peerPort = (unsigned short)( ( from[ 2 ] << 8 ) | from[ 3 ] );
 
-	Rva007FDB60( comm->m_socket, 'bind', SockAddr, 0x10 );
+	SocketInfo( comm->m_socket, 'bind', SockAddr, 0x10 );
 
-	comm->m_localAddress = Rva007FDEE0();
+	comm->m_localAddress = SocketGetLocalAddr();
 	comm->m_localPort = (unsigned short)
 		( ( ( (unsigned char *)SockAddr )[ 2 ] << 8 )
 		| ( (unsigned char *)SockAddr )[ 3 ] );
 
-	Rva007FE780( "commsrp: peer=0x%08x:%d, host=0x%08x:%d\n", comm->m_peerAddress, comm->m_peerPort,
+	NetPrintfCode( "commsrp: peer=0x%08x:%d, host=0x%08x:%d\n", comm->m_peerAddress, comm->m_peerPort,
 		comm->m_localAddress, comm->m_localPort );
 }
 
@@ -461,17 +461,17 @@ void Rva00816490( struct Rva00815B50Comm *comm )
 			+ comm->m_sendReadOffset );
 
 		if ( packet->m_sendTick == 0
-			|| Rva007FEA00() - packet->m_sendTick >= 250 )
+			|| NetTick() - packet->m_sendTick >= 250 )
 		{
 			/* THE SEND FAILURE IS AN EARLY RETURN, not another && term.  It
 			 * compiles to `jge` over a `jmp`, where folding it into the
 			 * condition above gives a single `jl`.  The styles really are
 			 * mixed in this body: wrapping ifs for the outer guards, a
 			 * short-circuit || for the timer, an early return here. */
-			if ( Rva00815680( comm, packet ) < 0 )
+			if ( _CommSRPSendImmediate( comm, packet ) < 0 )
 				return;
 
-			packet->m_sendTick = Rva007FEA00();
+			packet->m_sendTick = NetTick();
 		}
 	}
 }

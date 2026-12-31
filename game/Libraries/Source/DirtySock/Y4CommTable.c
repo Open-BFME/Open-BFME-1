@@ -158,7 +158,7 @@ struct Rva007FD4E0Socket;
  * TABLE THE LOOKUP WALKS IS THIS OBJECT -- 0x00812220 takes the same pointer
  * and reads the same two fields, so the "table" and the "module" are one
  * allocation and the split is only in how each function names it. */
-int Rva007FD920( struct Rva007FD4E0Socket *socket, const char *buffer,
+int SocketSendto( struct Rva007FD4E0Socket *socket, const char *buffer,
 	int length, int flags, void *to, int toLength );
 void * __cdecl memset( void *dest, int c, unsigned int count );
 void * __cdecl memcpy( void *dest, const void *src, unsigned int count );
@@ -194,7 +194,7 @@ int Rva008125C0( struct Rva00812320Module *context )
 	Packet[ 2 ] = g_Rva012C499CTag[ 10 ];
 	Packet[ 8 ] = 0x3F;
 
-	return Rva007FD920( context->m_socket, Packet, sizeof( Packet ), 0,
+	return SocketSendto( context->m_socket, Packet, sizeof( Packet ), 0,
 		context->m_peer, 0x10 );
 }
 
@@ -206,17 +206,17 @@ void Rva007F0030( void *block );
 
 struct Rva0130AB68List;
 
-struct Rva007FD4E0Socket *Rva007FD2D0( int family, int type, int protocol );
-int Rva007FD510( struct Rva007FD4E0Socket *socket, const void *address,
+struct Rva007FD4E0Socket *SocketOpen( int family, int type, int protocol );
+int SocketBind( struct Rva007FD4E0Socket *socket, const void *address,
 	int addressLength );
-int Rva007FDE80( struct Rva007FD4E0Socket *socket, void *callback,
+int SocketCallback( struct Rva007FD4E0Socket *socket, void *callback,
 	unsigned int rate, void *data,
 	int ( __cdecl *proc )( struct Rva007FD4E0Socket *, int, void * ) );
 void Rva007FEA20( struct Rva0130AB68List *list );
 void Rva007FEBD0( void *list );
 void Rva007FECB0( void *list );
 void Rva007FEAA0( void *list );
-void Rva007FD3F0( void *socket );
+void SocketClose( void *socket );
 void bfmeGo1019C( int value );
 int __cdecl Rva00812690( struct Rva007FD4E0Socket *socket, int reason,
 	void *data );
@@ -331,7 +331,7 @@ struct Rva00812320Module *Rva00812320( int iEntries )
 
 	pModule->m_active = 1;
 
-	pSocket = Rva007FD2D0( 2, 2, 0 );
+	pSocket = SocketOpen( 2, 2, 0 );
 
 	if ( pSocket == 0 )
 	{
@@ -353,7 +353,7 @@ struct Rva00812320Module *Rva00812320( int iEntries )
 	bindaddr[ 2 ] = 0x27;
 	bindaddr[ 3 ] = 0x0F;
 
-	Rva007FD510( pSocket, bindaddr, 0x10 );
+	SocketBind( pSocket, bindaddr, 0x10 );
 
 	*( short * )&peeraddr[ 0 ] = 2;
 	*( short * )&peeraddr[ 2 ] = 0;
@@ -377,7 +377,7 @@ struct Rva00812320Module *Rva00812320( int iEntries )
 	pModule->m_ready = 1;
 	pModule->m_socket = pSocket;
 
-	Rva007FDE80( pModule->m_socket, ( void * )2, 0x64, pModule,
+	SocketCallback( pModule->m_socket, ( void * )2, 0x64, pModule,
 		Rva00812690 );
 
 	Rva007FECB0( pModule );
@@ -416,7 +416,7 @@ void Rva00812CD0( void *object )
 	Rva007FEBD0( object );
 	socket = *( void ** )( ( char * )object + 0x38 );
 	*( void ** )( ( char * )object + 0x38 ) = 0;
-	Rva007FD3F0( socket );
+	SocketClose( socket );
 	Rva007FECB0( object );
 	Rva007FEAA0( object );
 	bfmeGo1019C( *( int * )( ( char * )object + 0x28 ) );
@@ -671,10 +671,10 @@ int Rva00811900( struct Rva00812320Module *module, int *pStamp, void *dest,
 }
 
 int Rva007FEB00( void *lock );
-int Rva007FDA50( struct Rva007FD4E0Socket *socket, char *buffer, int length, int flags, void *from, int *fromLength );
-int Rva007FE310( void *host, int hostLength, const void *inet, int inetLength );
-unsigned int Rva007FEA00( void );
-char *Rva007FF860( const unsigned char *address, char *destination, int size );
+int SocketRecvfrom( struct Rva007FD4E0Socket *socket, char *buffer, int length, int flags, void *from, int *fromLength );
+int SocketHost( void *host, int hostLength, const void *inet, int inetLength );
+unsigned int NetTick( void );
+char *SockaddrInGetAddrText( const unsigned char *address, char *destination, int size );
 int __cdecl memcmp( const void *left, const void *right, unsigned int count );
 
 // Retail /GZ names the receive-length slot fromlen.
@@ -712,13 +712,13 @@ void *data )
 
 		packet[ 8 ] = 0;
 		fromLength = 0x10;
-		result = Rva007FDA50( object->m_socket, packet, 0x180, 0,
+		result = SocketRecvfrom( object->m_socket, packet, 0x180, 0,
 			from, &fromLength );
 		if ( result <= 0 || packet[ 8 ] == 0 )
 		{
 			break;
 		}
-		Rva007FE310( base, 0x10, from, 0x10 );
+		SocketHost( base, 0x10, from, 0x10 );
 		status = 0;
 		if ( *( unsigned short * )base == *( unsigned short * )from )
 		{
@@ -737,7 +737,7 @@ void *data )
 
 		if ( packet[ 8 ] == 0x3F && packet[ 9 ] == 0 )
 		{
-			now = Rva007FEA00() + 0x3E8;
+			now = NetTick() + 0x3E8;
 			for ( entry = *( struct Rva00812220Entry ** )
 				( ( char * )object + 0x24 ); entry != 0;
 				entry = *( struct Rva00812220Entry ** )
@@ -788,7 +788,7 @@ void *data )
 		{
 			strcpy( entry->m_templates, packet + 0x108 );
 			*(int *)( ( char * )entry + 0x180 ) =
-				Rva007FEA00() + ( (unsigned char)packet[ 3 ] * 0x3E8 ) * 2 + 0x3E8;
+				NetTick() + ( (unsigned char)packet[ 3 ] * 0x3E8 ) * 2 + 0x3E8;
 			entry->m_pending = status;
 			*(unsigned int *)( ( char * )entry + 0x194 ) =
 				( ( ( ( (unsigned char)from[ 4 ] << 8 )
@@ -800,12 +800,12 @@ void *data )
 				| (unsigned char)base[ 5 ] ) << 8
 				| (unsigned char)base[ 6 ] ) << 8
 				| (unsigned char)base[ 7 ] );
-			Rva007FF860( from, entry->m_substitution, 0x10 );
+			SockaddrInGetAddrText( from, entry->m_substitution, 0x10 );
 			object->m_active++;
 		}
 	}
 
-	now = Rva007FEA00();
+	now = NetTick();
 	for ( entry = object->m_first; entry != object->m_end; entry++ )
 	{
 		if ( entry->m_nameB[ 0 ] != 0 && ( entry->m_templates[ 0 ] == 0
@@ -828,7 +828,7 @@ void *data )
 			*cursor = *( struct Rva00812220Entry ** )
 				( ( char * )*cursor + 0x1A0 );
 			candidate->m_templates[ 0 ] = 0;
-			Rva007FD920( object->m_socket, ( const char * )candidate,
+			SocketSendto( object->m_socket, ( const char * )candidate,
 				0x180, 0, object->m_peer, 0x10 );
 			bfmeGo1019C( ( int )candidate );
 		}
@@ -839,14 +839,14 @@ void *data )
 		}
 	}
 
-	now = Rva007FEA00();
+	now = NetTick();
 	for ( entry = *( struct Rva00812220Entry ** )
 		( ( char * )object + 0x24 ); entry != 0;
 	entry = *( struct Rva00812220Entry ** )( ( char * )entry + 0x1A0 ) )
 	{
 		if ( now > *(unsigned int *)( ( char * )entry + 0x180 ) )
 		{
-			Rva007FD920( object->m_socket, ( const char * )entry,
+			SocketSendto( object->m_socket, ( const char * )entry,
 				0x180, 0, object->m_peer, 0x10 );
 			*(int *)( ( char * )entry + 0x180 ) =
 				now + (unsigned char)*( ( char * )entry + 3 ) * 0x3E8;
