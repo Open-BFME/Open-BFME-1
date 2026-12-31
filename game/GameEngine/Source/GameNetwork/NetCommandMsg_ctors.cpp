@@ -332,6 +332,7 @@ NetChatCommandMsg::NetChatCommandMsg() : NetCommandMsg()
 class NetAckStage1CommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetAckStage1CommandMsg();
 	NetAckStage1CommandMsg();
 	NetAckStage1CommandMsg(NetCommandMsg *msg);
 
