@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // readable body of ?removePlayerRelationship@Player@@QAE_NPBV1@@Z: game/GameEngine/Source/Common/RTS/Player.cpp
 // readable body of ?setTeamRelationship@Player@@QAEXPBVTeam@@W4Relationship@@@Z: game/GameEngine/Source/Common/RTS/Player.cpp

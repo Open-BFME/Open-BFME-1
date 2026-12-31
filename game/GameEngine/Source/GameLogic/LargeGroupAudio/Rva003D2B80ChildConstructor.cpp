@@ -1,4 +1,4 @@
-// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Include/Precompiled
+// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Include/Precompiled /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // Constructor of one quarter of the large group audio grid at retail 0x003D28D0
