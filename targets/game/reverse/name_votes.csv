@@ -8131,3 +8131,10 @@ game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,70774b688cad
 game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,ff42bc4f0ba21404eff02461,gpt-6,20261231133623-194af3,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,a94cb6215949d59136a629f4,gpt-6,20261231133623-194af3,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|local|ArchiveFileSystem::loadIntoDirectoryTree|tempiter,fab72266c95065b42787adc8,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeSet|s,00bebd930e4e0303496cad32,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|s,5a99a0591e8bbe249a3999a7,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|v,4043d6c0f7f00fe2aba9d4ae,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#2|s,d2a70e508890571d471d1f83,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#3|s,1a7d0e4585be7bb1a4ec2b56,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|local|bfmeFind|p,bc4a2877660d1a4481305c0b,gpt-6,20261231133711-67a0b3,2026-12-31
+game/Libraries/Source/file/Win32LocalFileSystem.cpp|local|Win32LocalFileSystem::getFileListInDirectory|tempsearchstr,7b21da9f1c7baee369971bfd,gpt-6,20261231133711-67a0b3,2026-12-31
