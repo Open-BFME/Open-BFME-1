@@ -52,9 +52,30 @@ public:
 
 
 
+// StringBase<char>'s buffer header: refcount, length, capacity, data.
+struct BfmeAsciiHeader
+{
+	int m_refCount;
+	unsigned short m_length;
+	unsigned short m_capacity;
+	char m_data[1];
+};
+
+// Retail inlines AsciiString::concat(const AsciiString &) as
+// concat(str(), getLength()), each accessor with its own null test.
+class BfmeAsciiView
+{
+public:
+	int getLength() const { return m_data ? m_data->m_length : 0; }
+	const char *str() const { return m_data ? m_data->m_data : ""; }
+private:
+	const BfmeAsciiHeader *m_data;
+};
+
 static inline void bfmeConcat(AsciiString &dst, const AsciiString &text)
 {
-    dst.StringBase<char>::concat(text.str(), text.getLength());
+    const BfmeAsciiView &s = *(const BfmeAsciiView *)&text;
+    dst.StringBase<char>::concat(s.str(), s.getLength());
 }
 
 
@@ -402,7 +423,7 @@ void AISkirmishPlayer::recruitSpecificAITeam(TeamPrototype *teamProto,
 			if (singletonTeam && bfmeHasAnyObjects(singletonTeam, false))
 			{
 				AsciiString teamStr = "Unable to recruit singleton team '";
-				teamStr.concat("' because team already exists.");
+				((StringBase<char> *)&teamStr)->concat("' because team already exists.");
 				bfmeAppendDebugMessage(TheScriptEngine, teamStr, false);
 				return;
 			}

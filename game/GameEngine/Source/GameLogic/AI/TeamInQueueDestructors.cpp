@@ -47,9 +47,9 @@ public:
 	void *m_dlink2b;	// +0x10
 public:
 	BFME_TABLE_BASE
-	virtual void teamInQueueBaseSlot01() = 0;
-	virtual void teamInQueueBaseSlot02() = 0;
-	virtual void teamInQueueBaseSlot03() = 0;
+	virtual void teamInQueueSlot01() = 0;
+	virtual void teamInQueueSlot02() = 0;
+	virtual void teamInQueueSlot03() = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
@@ -63,9 +63,9 @@ public:
 	unsigned char m_priorityBuild;	// +0x18
 	Team *m_team;	// +0x1c
 public:
-	BFME_TABLE_SLOT( teamInQueueBaseSlot01, TeamInQueueBase, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
-	BFME_TABLE_SLOT( teamInQueueBaseSlot02, TeamInQueueBase, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
-	BFME_TABLE_SLOT( teamInQueueBaseSlot03, TeamInQueueBase, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
+	BFME_TABLE_SLOT( teamInQueueSlot01, TeamInQueueBase, "?loadPostProcess@TeamInQueue@@MAEXXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot02, TeamInQueueBase, "?GetSnapshotName@TeamInQueue@@MAEPBDXZ" )
+	BFME_TABLE_SLOT( teamInQueueSlot03, TeamInQueueBase, "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )
 };
 
 // ??1TeamInQueue@@UAE@XZ
