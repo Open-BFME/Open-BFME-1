@@ -8142,3 +8142,4 @@ game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeReadYU,860
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeRefPackDecode,0d76a290b29fb99f2c44518a,gpt-6,20261231133803-fc3388,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|s,385bc1faa85529c1b472c5fc,gpt-6,20261231133803-fc3388,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|d,a6261b203dba92bc8330c47e,gpt-6,20261231133803-fc3388,2026-12-31
+game/Libraries/Source/Apt/AptCIH.cpp|local|isKind|f,a8ac2a1365968cc49377403e,claude-fable,20261231232649-8bf6c6,2026-12-31
