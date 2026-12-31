@@ -47,39 +47,6 @@ int BfmeKeyXW::bfmeDiffersXW(const BfmeKeyXW *other) const
 	return 1;
 }
 
-class BfmeLinkXX;
-
-class BfmeReachXX
-{
-public:
-	BfmeLinkXX *m_bfmeBack;			// 0x00
-	unsigned char m_bfmeBody[0xc];		// 0x04
-	BfmeReachXX *m_bfmeOn;			// 0x10
-};
-
-class BfmeLinkXX
-{
-public:
-	void bfmeDropXX(void);
-
-private:
-	unsigned char m_bfmeHead[0x10];		// 0x00
-	BfmeReachXX *m_bfmeOn;			// 0x10
-	BfmeLinkXX *m_bfmeBack;			// 0x14
-};
-
-void BfmeLinkXX::bfmeDropXX(void)
-{
-	if (m_bfmeOn != 0)
-	{
-		if (m_bfmeBack != 0)
-			m_bfmeBack->m_bfmeOn = m_bfmeOn;
-
-		m_bfmeOn->m_bfmeBack = m_bfmeBack;
-		m_bfmeOn = 0;
-	}
-}
-
 struct BfmeNodeXZ
 {
 	BfmeNodeXZ *m_bfmeNext;			// 0x0
