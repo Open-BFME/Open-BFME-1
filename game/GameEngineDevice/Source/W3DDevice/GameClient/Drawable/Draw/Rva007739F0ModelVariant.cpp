@@ -74,8 +74,30 @@ public:
 	void concat(char c) { StringBase<char>::concat(&c, 1); }
 	void concat(const char *s, int len);
 
+	int compare(const AsciiString &s) const
+	{
+		int thatLen = s.m_data ? s.m_data->m_length : 0;
+		const char *thatData = s.m_data ? &s.m_data->m_text[0] : (const char *)"";
+		int thisLen = m_data ? m_data->m_length : 0;
+		const char *thisData = m_data ? &m_data->m_text[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		return c != 0 ? c : thisLen - thatLen;
+	}
+
 	friend bool operator<(const AsciiString &left, const AsciiString &right);
 };
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
 
 class Debug
 {
