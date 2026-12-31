@@ -565,7 +565,8 @@ def _weak_vftable_slot(raw, sections, symbols, table, weak, source, obj, img, re
     scalar = f"??_G{owner}@@UAEPAXI@Z"
     if (weak["name"] != name or weak["type"] != 0x20
             or sum(s["name"] == name for s in symbols.values()) != 1
-            or name in resolve.destructors or resolve.pins.get(name) != {actual - IMAGE_BASE}
+            or name in resolve.destructors
+            or (name in resolve.pins and resolve.pins[name] != {actual - IMAGE_BASE})
             or resolve(scalar) != {actual} or img.section(actual) != ".text"):
         return False
     try:
@@ -607,6 +608,10 @@ def _weak_vftable_slot(raw, sections, symbols, table, weak, source, obj, img, re
                 return False
         if resolve.symbol_map is None:
             resolve.symbol_map = build.load_symbol_map()
+        # A fallback is local to this object. A real binding must still
+        # pass the existing pin checks and cannot borrow the scalar's home.
+        if name not in resolve.pins and (resolve(name) or name in resolve.symbol_map):
+            return False
         patch = build.compile_function(row, resolve.symbol_map, obj)
         if (patch["masked"] or patch["unresolved"]
                 or not build.verified_patch_eligible(patch, img.read(va, size))):
@@ -698,16 +703,19 @@ def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
         if target is None or kind not in (DIR32, DIR32NB):
             return False, f"+{w - lo:#x}: unsupported relocation type {kind:#x}"
         addend = struct.unpack_from("<i", sec["body"], w)[0]
+        target_name = target["name"]
         if target["storage"] == WEAK_EXTERNAL:
             if (kind != DIR32 or w != lo or addend or row["section"] != ".rdata"
                     or not _weak_vftable_slot(raw, sections, symbols, sym, target, row["source"],
                                               obj, img, resolve, value)):
                 return False, f"+{w - lo:#x}: weak external {target['name']} cannot be placed"
+            if target_name not in resolve.pins:
+                target_name = "??_G" + target_name[4:]
         elif target["storage"] != EXTERNAL:
             return False, f"+{w - lo:#x}: relocation to TU-local {target['name']} cannot be placed"
         actual = value if kind == DIR32 else value + IMAGE_BASE
         want = {(home + addend - (IMAGE_BASE if kind == DIR32NB else 0)) & 0xFFFFFFFF
-                for home in resolve(target["name"])}
+                for home in resolve(target_name)}
         if not want:
             verdict, why = string_literal(sections, target, img, actual)
             if verdict is None:

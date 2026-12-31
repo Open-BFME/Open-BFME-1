@@ -580,7 +580,7 @@ def test_weak_vftable_requires_matching_scalar_and_adjustor(tmp_path, monkeypatc
     adjustor = "??_EProbe@@W7AEPAXI@Z"
     thunk = b"\x83\xe9\x08\xe9"
     code = b"\xc2\x04\x00"
-    obj = vftable_object(tmp_path, monkeypatch)
+    vftable_object(tmp_path, monkeypatch)
     pins = tmp_path / "targets/game/reverse/symbols.csv"
     pins.parent.mkdir(parents=True)
     rows = [dict(name=name, target_rva=hex(rva), target_size=str(size),
@@ -588,15 +588,20 @@ def test_weak_vftable_requires_matching_scalar_and_adjustor(tmp_path, monkeypatc
             for name, rva, size in [(scalar, 0x1008, 3), (adjustor, 0x1000, 8)]]
     monkeypatch.setattr(build, "load_function_rows", lambda: rows)
     monkeypatch.setattr(reloc_ledger, "read_csv_rows", lambda path: [])
-    monkeypatch.setattr(build, "load_symbol_map", lambda: {weak: [0x1008]})
+    monkeypatch.setattr(build, "load_all_function_rows", lambda: rows)
+    bindings = {weak: [0x1008], scalar: [0x1008]}
+    monkeypatch.setattr(build, "load_symbol_map", lambda: bindings)
+
+    sequence = iter(range(1000))
 
     def check(*, search=2, tag=scalar, addend=0, jump=0, body=code, pin=0x1008,
-              extra=(), dest=weak, actual=0x1008, slot=0, aux=True, offset=8):
+              extra=(), dest=weak, actual=0x1008, slot=0, aux=True, offset=8,
+              instruction=thunk, scalar_relocs=(), direct=False):
         raw = bytearray(emit([
             dict(name=".rdata", flags=VFT_FLAGS, body=bytes(slot) + struct.pack("<I", addend),
                  relocs=[(slot, weak, 6)] + ([(0, scalar, 6)] if slot else [])),
-            dict(name=".text", flags=TEXT | 0x1000, body=body),
-            dict(name=".text", flags=TEXT | 0x1000, body=thunk + bytes(4), relocs=[(4, dest, 20)])],
+            dict(name=".text", flags=TEXT | 0x1000, body=body, relocs=scalar_relocs),
+            dict(name=".text", flags=TEXT | 0x1000, body=instruction + bytes(4), relocs=[(4, dest, 20)])],
             [dict(name=table, sec=0), dict(name=scalar, sec=1), dict(name=adjustor, sec=2),
              dict(name=scalar), dict(name=weak, cls=105, weak=tag if aux else None), *extra]))
         at = struct.unpack_from("<I", raw, 8)[0]
@@ -606,10 +611,17 @@ def test_weak_vftable_requires_matching_scalar_and_adjustor(tmp_path, monkeypatc
             struct.pack_into("<H", raw, pos + 14, 0x20 if is_code else 0)
             if sym["storage"] == 105 and aux:
                 struct.pack_into("<I", raw, pos + 22, search)
+        # Distinct filenames keep equal-size cases independent on filesystems
+        # where several writes can share one timestamp.
+        obj = tmp_path / f"case{next(sequence)}.obj"
+        monkeypatch.setattr(build, "obj_path", lambda source: obj)
         obj.write_bytes(raw)
         text = b"\x83\xe9" + bytes([offset]) + b"\xe9" + struct.pack("<i", jump) + code
         img = image_with(text=text, rdata=bytes(slot) + struct.pack("<I", BASE + actual))
         monkeypatch.setattr(build, "read_target_bytes", lambda rva, size: img.read(BASE + rva, size))
+        if direct:
+            patch = build.compile_function(rows[1], bindings, obj)
+            return not patch["unresolved"] and not patch["masked"] and patch["bytes"] == patch["target"]
         pins.write_text(f"{weak},{pin:#x}\n" if pin else "")
         entry = dict(zip(data_rows.FIELDS, vftable_row(str(slot + 4), table)))
         return data_rows.verify_row(entry, img, data_rows.Resolver([]), compile=False)
@@ -622,6 +634,35 @@ def test_weak_vftable_requires_matching_scalar_and_adjustor(tmp_path, monkeypatc
                  dict(extra=[dict(name=weak, sec=1)]), dict(extra=[dict(name=scalar, sec=1)])]:
         ok, reason = check(**case)
         assert not ok and "cannot be placed" in reason, case
+    # Open-BFME-2 e2e99959 test_weak_dtor_defaults.py. A strong binding
+    # wins even if the weak alternative would have matched the retail jump.
+    bindings[weak] = [0x1010]
+    assert not check(direct=True)
+    del bindings[weak]
+    assert check(direct=True)
+    assert check(pin=None)[0]
+    assert weak not in bindings
+    for case in [dict(search=3), dict(aux=False), dict(tag=adjustor), dict(jump=1),
+                 dict(instruction=b"\x83\xe9\x08\xe8"), dict(instruction=b"\x83\xe9\x04\xe9"),
+                 dict(instruction=thunk + b"\x01"), dict(body=b"\xc2\x08\x00"),
+                 dict(extra=[dict(name=weak, sec=1)]), dict(extra=[dict(name=scalar, sec=1)])]:
+        assert not check(direct=True, **case), case
+        assert not check(pin=None, **case)[0], case
+    for reloc in [(0, weak, 6), (0, weak, 20)]:
+        assert not check(direct=True, scalar_relocs=[reloc])
+    for changes in [dict(notes="gen-alias"), dict(notes="gen-dump"),
+                    dict(status="unmatched"), dict(source="game/Other.cpp"),
+                    dict(notes="object-symbol=other"), dict(target_size="2")]:
+        original = rows[0]
+        rows[0] = dict(original, **changes)
+        assert not check(direct=True)
+        rows[0] = original
+    rows.append(rows[0])
+    assert not check(direct=True)
+    rows.pop()
+    del bindings[scalar]
+    assert not check(direct=True)
+    bindings[scalar] = [0x1008]
     for conflict in [rows[0], dict(rows[0], name=weak)]:
         rows.append(conflict)
         assert not check()[0]

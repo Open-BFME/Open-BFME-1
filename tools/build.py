@@ -2530,7 +2530,75 @@ def verify_claimed_boundary(row, patch):
         raise SystemExit(f"{row['name']} ({row['source']}): {issue}")
 
 
-def compile_function(row, symbol_map, output, *, retain_compiled=False):
+def proven_weak_dtor_default(row, name, output, symbol_map, compiled, relocs):
+    """Return the scalar RVA for a proven x86 adjustment thunk, else None.
+
+    Adapted from Open-BFME-2 e2e99959 tools/build.py. Only accept the
+    same-object case here. Never publish the weak name to the symbol map.
+    """
+    match = re.fullmatch(r"\?\?_E(\w+)@@W([0-9])AEPAXI@Z", row["name"])
+    if (not match or name != f"??_E{match[1]}@@UAEPAXI@Z" or name in symbol_map
+            or ledger_object_symbol(row) != row["name"] or int(row["target_size"]) != 8
+            or compiled != bytes((0x83, 0xE9, int(match[2]) + 1, 0xE9)) + bytes(4)
+            or relocs != [(4, REL32, name)]):
+        return None
+    default = "??_G" + name[4:]
+    try:
+        stat = output.stat()
+        data, sections, symbols = _object_layout(str(output), stat.st_mtime_ns, stat.st_size)
+        named = [(i, s) for i, s in enumerate(symbols) if s["name"] == name]
+        if len(named) != 1:
+            return None
+        index, weak = named[0]
+        if (weak["storage"] != 105 or weak["section"] or weak["value"] or weak["aux"] != 1
+                or weak["type"] != 0x20 or index + 1 >= u32(data, 12)):
+            return None
+        tag, search = struct.unpack_from("<II", data, u32(data, 8) + (index + 1) * 18)
+        if search != 2 or tag >= len(symbols) or symbols[tag]["name"] != default:
+            return None
+        # cl may tag an undefined declaration and define the same scalar later.
+        for key in (row["name"], default):
+            entries = [s for s in symbols if s["name"] == key]
+            if any(s["storage"] != 2 or s["type"] != 0x20 or s["value"] or s["section"] < 0
+                   for s in entries):
+                return None
+            definitions = [s for s in entries if s["section"] > 0]
+            if len(definitions) != 1:
+                return None
+            section = sections[definitions[0]["section"] - 1]
+            if not section["characteristics"] & 0x20:
+                return None
+        owners = [r for r in load_all_function_rows()
+                  if r["name"] == default or ledger_object_symbol(r) == default]
+        if len(owners) != 1:
+            return None
+        owner = owners[0]
+        address = int(owner["target_rva"], 16)
+        size = int(owner["target_size"])
+        if (owner["status"] != "matched" or owner["source"] != row["source"]
+                or owner["name"] != default or ledger_object_symbol(owner) != default
+                or is_scaffold_row(owner) or gen_alias_marked(owner.get("notes", ""))
+                or address not in symbol_map.get(default, ()) or size <= 0):
+            return None
+        body, sites = read_object_symbol_bytes(output, default, require_code=True)
+        if len(body) != size:
+            return None
+        # No masked data, overlap, addends or chains may prove the scalar.
+        end = 0
+        for offset, kind, _ in sorted(sites):
+            if (kind != REL32 or offset < end or offset + 4 > size
+                    or body[offset:offset + 4] != bytes(4)):
+                return None
+            end = offset + 4
+        patch = compile_function(owner, symbol_map, output, allow_weak=False)
+        if not patch["unresolved"] and not patch["masked"] and patch["bytes"] == patch["target"]:
+            return address
+    except (OSError, ValueError, IndexError, KeyError, struct.error, SystemExit):
+        return None
+    return None
+
+
+def compile_function(row, symbol_map, output, *, retain_compiled=False, allow_weak=True):
     target_rva = int(row["target_rva"], 16)
     target_size = int(row["target_size"])
     target = read_target_bytes(target_rva, target_size)
@@ -2609,9 +2677,13 @@ def compile_function(row, symbol_map, output, *, retain_compiled=False):
                         f"claims target_size {target_size}. The row's extent is wrong: raise "
                         "it to the real end of the function. This displacement is part of "
                         "this body, not of whatever follows it.")
-                if sym_name in symbol_map:
+                candidates = symbol_map.get(sym_name)
+                if candidates is None and allow_weak and sym_name.startswith("??_E"):
+                    default = proven_weak_dtor_default(row, sym_name, output, symbol_map, compiled, relocs)
+                    if default is not None:
+                        candidates = [default]
+                if candidates:
                     next_address = target_rva + offset + 4
-                    candidates = symbol_map[sym_name]
                     emitted = candidates[0]
                     displacement = struct.pack("<i", emitted - next_address)
                     for target_address in candidates[1:]:
