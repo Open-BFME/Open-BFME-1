@@ -1,17 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: clean C++ reconstruction of the retail ModuleData destructor.
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class RadiusDecalTemplate
 {
@@ -19,8 +9,8 @@ public:
 	~RadiusDecalTemplate() {}
 
 private:
-	BFMERetailAsciiString m_name;
-	BFMERetailAsciiString m_shadowName;
+	AsciiString m_name;
+	AsciiString m_shadowName;
 	unsigned char m_pad[0x28];
 };
 

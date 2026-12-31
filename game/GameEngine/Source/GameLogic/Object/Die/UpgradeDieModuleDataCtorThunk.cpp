@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Field names come from retail's own INI field table joined to upstream's
 // parse table on the key: retail supplies every offset, upstream only the
 // word. The offsets were derived from this class's declaration sequence and
@@ -45,19 +43,7 @@ public:
 	InstantDeathDieMuxData m_mux;			///< 0x08
 };
 
-class BFMERetailAsciiString
-{
-public:
-	// UpgradeDie's upstream UpgradeToRemove field is an AsciiString. Retail
-	// zero-initializes its four-byte storage in the ctor and releases it from
-	// +0x34 in the dtor, so both lifecycle bodies share this view.
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	int m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/UpgradeDie.h
 class UpgradeDieModuleData : public DieModuleData
@@ -68,7 +54,7 @@ public:
 
 	virtual void moduleDataAnchor() = 0;
 
-	BFMERetailAsciiString m_upgradeName;								///< 0x34
+	AsciiString m_upgradeName;								///< 0x34
 };
 
 // ??0UpgradeDieModuleData@@QAE@XZ

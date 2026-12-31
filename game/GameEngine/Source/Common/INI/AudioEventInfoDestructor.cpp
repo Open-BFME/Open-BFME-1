@@ -2,8 +2,6 @@
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?fieldAt08@Rva000AF870@@QBEPAXXZ")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -30,7 +28,7 @@ extern "C" void __identifier("?fieldAt08@Rva000AF870@@QBEPAXXZ")() throw(...);
 // middle finish pointer at +0x90 unread, threshold 128 = STLport
 // _MAX_BYTES).  Reverse member unwind: three opaque 0x10-byte members
 // (already-pinned dtor thunk 0x00018E5D) at +0x60/+0x50/+0x40, two
-// BFMERetailAsciiString members at +0xC/+0x8.
+// AsciiString members at +0xC/+0x8.
 
 namespace _STL
 {
@@ -142,19 +140,7 @@ class AudioManager;
 extern AudioManager *TheAudio;
 static inline ClientSubsystem *localAudio() { return (ClientSubsystem *)TheAudio; }
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	void releaseBuffer( void );
-
-private:
-	char *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Gen00018E5DMember
 {
@@ -196,8 +182,8 @@ public:
 
 private:
 	unsigned char m_unreconstructed04[ 8 - 4 ];
-	BFMERetailAsciiString m_str08;
-	BFMERetailAsciiString m_filename;
+	AsciiString m_str08;
+	AsciiString m_filename;
 	unsigned char m_unreconstructed10[ 0x40 - 0x10 ];
 	Gen00018E5DMember m_sounds;
 	Gen00018E5DMember m_attackSounds;

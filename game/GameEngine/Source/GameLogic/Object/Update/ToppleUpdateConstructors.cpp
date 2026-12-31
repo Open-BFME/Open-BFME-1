@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // readable body of ??0ToppleUpdate@@QAE@PAVThing@@PBVModuleData@@@Z: game/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate.cpp
 //
 // Open-BFME: the two constructors the module factory calls to make a topple
@@ -73,29 +71,7 @@ extern "C" void __identifier("?getDie@StructureToppleUpdate@@UAEPAVDieModuleInte
 // StringBase<char>::releaseBuffer (0x00887940) -- the member is a retail
 // AsciiString, not the WWLib Buffer whose own destructor is the 40-byte body at
 // 0x009E1E30, so name it the way the other lifted ModuleData destructors do.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString()
-	{
-		m_data = 0;
-	}
-
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	void clear(void)
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer(void);
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
@@ -125,7 +101,7 @@ public:
 private:
 	int m_toppleFX;					// +0x08
 	int m_bounceFX;					// +0x0C
-	BFMERetailAsciiString m_stumpName;		// +0x10
+	AsciiString m_stumpName;		// +0x10
 	float m_initialVelocityPercent;			// +0x14
 	float m_initialAccelPercent;			// +0x18
 	float m_bounceVelocityPercent;			// +0x1C

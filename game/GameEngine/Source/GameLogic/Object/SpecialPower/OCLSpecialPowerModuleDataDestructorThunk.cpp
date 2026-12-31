@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // Two vectors and an out-of-line base destructor, and the two vectors take
@@ -14,16 +12,7 @@
 // is a real call rather than an inlined empty one.
 #include <vector>
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct SpecialPowerEntry
 {
@@ -49,7 +38,7 @@ public:
 private:
 	std::vector<SpecialPowerEntry> m_entries;
 	unsigned char m_gap0[0x08];
-	std::vector<BFMERetailAsciiString> m_names;
+	std::vector<AsciiString> m_names;
 };
 
 // ??1OCLSpecialPowerModuleData@@UAE@XZ

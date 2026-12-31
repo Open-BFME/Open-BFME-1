@@ -1,22 +1,9 @@
 // cl: /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include <vector>
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct Gen_t_00770380_p8cd
 {
@@ -29,7 +16,7 @@ struct Gen_t_00770380_p8cd
 
 struct Rva0077AD90Element
 {
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	char m_padding[0x0c];
 	_STL::vector<Gen_t_00770380_p8cd> m_entries;
 	char m_tail[0x50];

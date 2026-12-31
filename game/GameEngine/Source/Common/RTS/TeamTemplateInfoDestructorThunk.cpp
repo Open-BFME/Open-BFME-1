@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // Twelve destructible members, destroyed in reverse declaration order with the
 // unwind state counting down from 0xB.
@@ -17,16 +15,7 @@
 // would put a store at entry too, since a derived class gets its own table. A
 // Snapshot MEMBER at offset zero gives one store in the right place: members are
 // destroyed in reverse declaration order, so the first-declared one goes last.
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class TeamGenericEntry
 {
@@ -69,19 +58,19 @@ private:
 	Snapshot m_snapshot;
 	TeamGenericEntry m_generic[7];
 	unsigned char m_gap0[0x14];
-	BFMERetailAsciiString m_6c;
-	BFMERetailAsciiString m_70;
-	BFMERetailAsciiString m_74;
+	AsciiString m_6c;
+	AsciiString m_70;
+	AsciiString m_74;
 	unsigned char m_gap1[0x04];
-	BFMERetailAsciiString m_7c;
-	BFMERetailAsciiString m_80;
-	BFMERetailAsciiString m_84;
-	BFMERetailAsciiString m_88;
+	AsciiString m_7c;
+	AsciiString m_80;
+	AsciiString m_84;
+	AsciiString m_88;
 	unsigned char m_gap2[0x20];
-	BFMERetailAsciiString m_ac;
-	BFMERetailAsciiString m_b0;
+	AsciiString m_ac;
+	AsciiString m_b0;
 	unsigned char m_gap3[0x08];
-	BFMERetailAsciiString m_bc;
+	AsciiString m_bc;
 	unsigned char m_gap4[0x04];
 	TeamWideEntry m_wide[0x20];
 };

@@ -9,8 +9,6 @@ extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() thro
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 namespace _STL
@@ -48,30 +46,18 @@ public:
 	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
-class BFMERetailAsciiString
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+class BfmeLiteralString : public AsciiString
 {
 public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	void clear() { releaseBuffer(); }
-	void releaseBuffer();
-
-private:
-	void *m_data;
-};
-
-class BfmeLiteralString : public BFMERetailAsciiString
-{
-public:
-	BfmeLiteralString(const char *text) : BFMERetailAsciiString(text) {}
+	BfmeLiteralString(const char *text) : AsciiString(text) {}
 };
 
 struct FontDesc
 {
 	FontDesc();
-	BFMERetailAsciiString name;
+	AsciiString name;
 	int size;
 	unsigned char bold;
 };
@@ -125,8 +111,8 @@ private:
 	BfmeLiteralString m_period;
 	BfmeLiteralString m_comma;
 	BfmeLiteralString m_colon;
-	BFMERetailAsciiString m_unicodeFontName;
-	BFMERetailAsciiString m_unicodeFontFileName;
+	AsciiString m_unicodeFontName;
+	AsciiString m_unicodeFontFileName;
 	HeaderTemplateString m_language;
 	unsigned char m_useHardWrap;
 	int m_militaryCaptionSpeed;

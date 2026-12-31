@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Nothing defines ??1ProductionUpdateModuleDataBase@@UAE@XZ; its pin 0x0003BD59 is the matched five-byte ILT
 // ?j_0003bd59@@YAXXZ, so bind the declaration there instead of giving it a body
 // retail keeps elsewhere.
@@ -9,16 +7,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class RefCountedThing
 {
@@ -85,7 +74,7 @@ public:
 private:
 	ProductionUpdateModuleDataBase m_quantityModifiers;
 	unsigned char m_gap[0x18];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	ThingRef m_ref;
 
 public:
@@ -97,7 +86,6 @@ public:
 ProductionUpdateModuleData::~ProductionUpdateModuleData()
 {
 }
-
 
 // Nothing defines ??1ProductionUpdateModuleDataBase@@UAE@XZ; its pin 0x0003BD59 is the matched five-byte ILT
 // ?j_0003bd59@@YAXXZ, so bind the declaration there instead of giving it a body

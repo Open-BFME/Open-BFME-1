@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // Five members destroyed in reverse declaration order -- the strings at +0x18
 // and +0x14, then the three references at +0x10, +0x0C and +0x08 -- with the
@@ -19,16 +17,7 @@
 // spelling out call dword ptr [...] at each site.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class RefCountedThing
 {
@@ -84,8 +73,8 @@ private:
 	ThingRef m_ref0;
 	ThingRef m_ref1;
 	ThingRef m_ref2;
-	BFMERetailAsciiString m_name0;
-	BFMERetailAsciiString m_name1;
+	AsciiString m_name0;
+	AsciiString m_name1;
 
 public:
 	BFME_TABLE_BASE

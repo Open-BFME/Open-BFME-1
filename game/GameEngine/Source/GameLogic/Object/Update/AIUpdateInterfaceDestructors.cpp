@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/vendor/stlport
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -161,18 +159,7 @@ private:
 	char m_body[0x1c];
 };
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class GiantBirdMemberA
 {
@@ -338,7 +325,7 @@ private:
 	char m_padding1d0[0x1e8 - 0x1d0];
 	TurretAI *m_turretAI[2];
 	char m_padding1f0[0x1f4 - 0x1f0];
-	BFMERetailAsciiString m_string;
+	AsciiString m_string;
 	char m_padding1f8[0x204 - 0x1f8];
 	BfmeEmbedded m_embeddedBase;
 	char m_padding214[0x27c - 0x214];

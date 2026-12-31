@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME5: ParticleUplinkCannonUpdateModuleData dtor.
 // Members @+0x08/+0xa0/+0xac/+0xb0.
 
@@ -25,15 +23,7 @@ private:
 // AsciiString, not the WWLib Buffer whose own destructor is the 40-byte
 // body at 0x009E1E30, so name it the way the other lifted ModuleData
 // destructors already do.
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	unsigned char m_pad[4];
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
@@ -60,8 +50,8 @@ private:
 	unsigned char m_gap1[0x94];
 	ParticleUplinkCannonUpdateModuleDataMemberB m_b;
 	unsigned char m_gap2[0x8];
-	BFMERetailAsciiString m_c;
-	BFMERetailAsciiString m_d;
+	AsciiString m_c;
+	AsciiString m_d;
 };
 
 // ??1ParticleUplinkCannonUpdateModuleData@@UAE@XZ

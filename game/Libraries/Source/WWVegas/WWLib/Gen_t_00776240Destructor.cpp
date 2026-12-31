@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include <list>
@@ -12,18 +10,7 @@ extern "C" void __identifier("??1?$vector@URva0013C2D0Record@@V?$allocator@URva0
 extern "C" void __identifier("??1?$vector@URva00770270Elem@@V?$allocator@URva00770270Elem@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva0013B8E0@@QAEXXZ")() throw(...);
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "ascii_string.h"
 
 struct Gen00776240Field2C
 {
@@ -81,12 +68,12 @@ struct Gen00776240FieldB0
 	unsigned int m_body[3];
 };
 
-class Gen_t_00776240_p128pod : public BFMERetailAsciiString
+class Gen_t_00776240_p128pod : public AsciiString
 {
 private:
 	char m_raw[0x28];
 	Gen00776240Field2C m_field2C;
-	BFMERetailAsciiString m_string48;
+	AsciiString m_string48;
 	unsigned int m_dword4C;
 	Gen00776240Field50 m_field50;
 	Gen00776240Field54 m_field54;

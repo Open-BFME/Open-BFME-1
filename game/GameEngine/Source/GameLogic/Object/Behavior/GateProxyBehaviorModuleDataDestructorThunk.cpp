@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // Seven members, destroyed in reverse declaration order with the unwind state
@@ -21,16 +19,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class RefCountedThing
 {
@@ -82,13 +71,13 @@ public:
 
 private:
 	unsigned char m_gap0[0x10];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	ThingRef m_ref0;
 	ThingRef m_ref1;
 	ThingRef m_ref2;
 	ThingRef m_ref3;
-	std::vector<BFMERetailAsciiString> m_vec0;
-	std::vector<BFMERetailAsciiString> m_vec1;
+	std::vector<AsciiString> m_vec0;
+	std::vector<AsciiString> m_vec1;
 
 public:
 	BFME_TABLE_BASE
