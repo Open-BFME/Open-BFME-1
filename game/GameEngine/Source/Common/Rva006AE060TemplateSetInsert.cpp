@@ -4,9 +4,22 @@
 // invalidation of the entry cache when a new non-default-scale key is added.
 
 #define _STLP_NO_EXCEPTIONS 1
-#include <set>
-
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <>
+struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
+#include <set>
 
 bool operator<(const AsciiString &left, const AsciiString &right);
 

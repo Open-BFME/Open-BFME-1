@@ -1,11 +1,25 @@
 // cl: /O2 /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /MD /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
+#include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <>
+struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include <hash_map>
 #include <list>
 #include <set>
 #include <vector>
-#include "ascii_string.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile *value);

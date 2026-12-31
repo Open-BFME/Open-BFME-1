@@ -18,9 +18,22 @@
 // destructor.
 
 #define _STLP_NO_EXCEPTIONS 1
-#include <set>
-
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <>
+struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
+#include <set>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 	void *handle, unsigned long milliseconds);
