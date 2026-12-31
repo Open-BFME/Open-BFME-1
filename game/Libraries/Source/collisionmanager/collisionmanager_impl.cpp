@@ -1,4 +1,4 @@
-// cl: /O2 /Ob1 /MD /EHsc /DNDEBUG /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
+// cl: /O2 /Ob2 /MD /EHs /DNDEBUG /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 
@@ -6,6 +6,7 @@
 // 0x009A36F0 detaches the source and defers removal when the manager is busy.
 // 0x009A3630 unlinks the record from its pair chains.
 #include <string.h>
+#include "../../../GameEngine/Source/Common/System/xfer.h"
 #pragma intrinsic(memcpy,memset)
 
 struct BfmeHolderZT
@@ -269,6 +270,13 @@ struct Rva009A3300Node
     unsigned int m_key1;
     char m_pad10[0x1c];
 };
+// The temporary key is 0x2C bytes. Stored nodes append two link words.
+struct Rva009A3300Link : Rva009A3300Node
+{
+	Rva009A3300Link **m_backlink;
+	Rva009A3300Link *m_next;
+};
+
 class Rva009A3300HashTable
 {
 public:
@@ -281,6 +289,11 @@ public:
         key.m_key1 = b;
         remove(&key);
     }
+private:
+	Rva009A3300Link *m_buckets[0x493];
+	Rva009A3300Link *m_freeHead;
+	void *m_spare;
+	Rva009A3300Link *m_cursor;
 };
 struct PairNode3630
 {
@@ -414,6 +427,88 @@ public:
 	void removePair(Rva009A3540OpaqueOwner *a, Rva009A3540OpaqueOwner *b);
 };
 
+struct Rva009A2FE0Sub
+{
+	unsigned char m_pad0[4];
+	unsigned m_bfme04;
+	unsigned char m_pad8[8];
+	unsigned m_bfme10;
+};
+
+struct Rva009A2FE0Node
+{
+	Rva009A2FE0Sub *m_bfme00;
+	Rva009A2FE0Sub *m_bfme04;
+	unsigned char m_pad8[8];
+	unsigned m_bfme10;
+	unsigned char m_pad14[0x18];
+	Rva009A2FE0Node **m_backSlot;
+	Rva009A2FE0Node *m_next;
+};
+
+template <int N>
+struct Rva009A45A0Table
+{
+	Rva009A2FE0Node *m_buckets[N];
+	Rva009A2FE0Node *m_active;
+	int m_index;
+	Rva009A2FE0Node *m_cur;
+
+	Rva009A45A0Table()
+	{
+		m_index = 0;
+		m_cur = 0;
+		memset(m_buckets, 0, sizeof(m_buckets));
+		m_active = 0;
+	}
+};
+
+struct Rva009A45A0Tail
+{
+	unsigned int m_axisCount;
+	bool m_rebuild;
+	bool m_bfmeBusy;
+
+	Rva009A45A0Tail()
+	{
+		m_rebuild = false;
+		m_bfmeBusy = false;
+		m_axisCount = 3;
+	}
+};
+
+// Retail 0x009A4620, 127 bytes. The list nodes
+// have the existing CollisionData destructor identity at 0x009A2390.
+// The two embedded table clear bodies (0x009A3200 and 0x009A4290)
+// only unlink nodes and call scalar operator delete at 0x00881EB0.
+// Their non-throwing release contract lets normal member destruction
+// reproduce the retail EH state without artificial state manipulation.
+
+class Rva009A4620Param
+{
+public:
+	unsigned char m_pad00[4];
+	void *m_child;
+};
+
+class Rva009A4620VMNView : public Rva009A45A0Table<0x2B7B>
+{
+public:
+	~Rva009A4620VMNView()
+	{
+		((BfmeTableVMN *)this)->bfmeClearVMN();
+	}
+};
+
+class Rva009A4620VDBView : public Rva009A45A0Table<0x493>
+{
+public:
+	~Rva009A4620VDBView()
+	{
+		((BfmeThingVDB *)this)->bfmeClearVDB();
+	}
+};
+
 // CollisionManagerImpl::UpdateSort, retail 0x009A3AD0 (1244 bytes); EA
 // evidence names it (chain+direct) and WorldBuilder places it in this file.
 // Each dirty data refreshes its coordinates; a moved one leaves its three
@@ -436,6 +531,11 @@ public:
 class CollisionManagerImpl
 {
 public:
+	CollisionManagerImpl();
+	~CollisionManagerImpl();
+	void rva009A4740();
+	Rva009A2FE0Node *nextNode();
+	Rva009A2FE0Node *nextNode2();
 	void Update();
 	void UnRegisterObject(Rva009A36F0Param *param);
 	void UpdateSort();
@@ -445,11 +545,9 @@ public:
 	unsigned int m_nodeCount;	// +0x04
 	Rva009A45A0CollisionData *m_dirty;	// +0x08
 	Rva009A3AD0Endpoint *m_axisHeads[3];	// +0x0c
-	unsigned char m_table[0xAE10 - 0x18];
-	unsigned char m_table2[0xC068 - 0xAE10];
-	unsigned int m_axisCount;	// +0xc068
-	bool m_rebuild;	// +0xc06c
-	bool m_bfmeBusy;	// +0xc06d
+	Rva009A4620VMNView m_table;
+	Rva009A4620VDBView m_table2;
+	Rva009A45A0Tail m_tail;	// +0xc068
 
 	__forceinline void addOverlap(Rva009A45A0CollisionData *a, Rva009A45A0CollisionData *b)
 	{
@@ -546,7 +644,7 @@ void CollisionManagerImpl::UnRegisterObject(Rva009A36F0Param *param)
 
 	param->slot18(0);
 
-	if (m_bfmeBusy)
+	if (m_tail.m_bfmeBusy)
 	{
 		if (thing->m_10 == 0)
 		{
@@ -613,7 +711,7 @@ void CollisionManagerImpl::UpdateSort()
 			unsigned int k = 0;
 			do
 			{
-				if (k < m_axisCount && !m_rebuild)
+				if (k < m_tail.m_axisCount && !m_tail.m_rebuild)
 					insertSorted(node, &node->m_intervals[k], &m_axisHeads[k]);
 				else
 				{
@@ -642,9 +740,9 @@ void CollisionManagerImpl::UpdateSort()
 	if (m_root == 0)
 		return;
 
-	if (totalScore * 100 <= m_nodeCount * 100 && !m_rebuild)
+	if (totalScore * 100 <= m_nodeCount * 100 && !m_tail.m_rebuild)
 	{
-		for (unsigned int k = 0; k < m_axisCount; ++k)
+		for (unsigned int k = 0; k < m_tail.m_axisCount; ++k)
 		{
 			Rva009A3AD0Endpoint **head = &m_axisHeads[k];
 			Rva009A3AD0Endpoint *cur = (*head)->m_next;
@@ -691,14 +789,14 @@ void CollisionManagerImpl::UpdateSort()
 		return;
 	}
 
-	m_rebuild = false;
+	m_tail.m_rebuild = false;
 	((Rva009A2A50Table *)((char *)this + 0x18))->recycleBuckets009A2A50();
 	((Rva009A2B80Owner *)((char *)this + 0xAE10))->clear();
 	for (Rva009A45A0CollisionData *root = m_root; root != 0; root = root->m_rootNext)
 		root->m_rva009A3AD0_020 = 0;
 	rva009A2750();
 
-	for (unsigned int k = 0; k < m_axisCount; ++k)
+	for (unsigned int k = 0; k < m_tail.m_axisCount; ++k)
 	{
 		Rva009A45A0CollisionData *open = 0;
 		for (Rva009A3AD0Endpoint *cur = m_axisHeads[k]; cur != 0; cur = cur->m_next)
@@ -742,7 +840,7 @@ typedef Rva009A3AD0Endpoint Endpoint;
 
 void CollisionManagerImpl::rva009A2750()
 {
-	for (unsigned int k = 0; k < m_axisCount; k++)
+	for (unsigned int k = 0; k < m_tail.m_axisCount; k++)
 	{
 		SortList lists[4];
 		lists[1].count = 0;
@@ -1304,70 +1402,6 @@ Rva009A3860Owner *Rva009A3860Owner::destroyAt9A3860(unsigned int flags)
 	return this;
 }
 
-// Retail 0x009A4620, 127 bytes. Address-derived owner; the list nodes
-// have the existing CollisionData destructor identity at 0x009A2390.
-// The two embedded table clear bodies (0x009A3200 and 0x009A4290)
-// only unlink nodes and call scalar operator delete at 0x00881EB0.
-// Their non-throwing release contract lets normal member destruction
-// reproduce the retail EH state without artificial state manipulation.
-
-class Rva009A4620Param
-{
-public:
-	unsigned char m_pad00[4];
-	void *m_child;
-};
-
-class Rva009A4620VMNView
-{
-public:
-	~Rva009A4620VMNView()
-	{
-		((BfmeTableVMN *)this)->bfmeClearVMN();
-	}
-
-private:
-	unsigned char m_storage[0xADF8];
-};
-
-class Rva009A4620VDBView
-{
-public:
-	~Rva009A4620VDBView()
-	{
-		((BfmeThingVDB *)this)->bfmeClearVDB();
-	}
-
-private:
-	unsigned char m_storage[0x1258];
-};
-
-class Rva009A4620CollisionData
-{
-public:
-	~Rva009A4620CollisionData();
-
-	Rva009A45A0CollisionData *m_root;
-	unsigned char m_pad04[0x14];
-	Rva009A4620VMNView m_vmn;
-	Rva009A4620VDBView m_vdb;
-};
-
-Rva009A4620CollisionData::~Rva009A4620CollisionData()
-{
-	while (m_root != 0)
-	{
-		Rva009A4620Param *param = (Rva009A4620Param *)m_root;
-		if (param->m_child != 0)
-			((CollisionManagerImpl *)this)->UnRegisterObject((Rva009A36F0Param *)param->m_child);
-
-		Rva009A45A0CollisionData *root = m_root;
-		if (root != 0)
-			delete root;
-	}
-}
-
-
 // The owning tree is unknown, so the comparator keeps this address token.
 #include <map>
 
@@ -1557,11 +1591,11 @@ void CollisionManagerImpl::Update()
 {
 	if (m_root != 0)
 	{
-		m_bfmeBusy = true;
+		m_tail.m_bfmeBusy = true;
 		((BfmeThingCGD *)this)->bfmeOneCGD();
 		UpdateSort();
 		((BfmeThingCGD *)this)->bfmeTwoCGD();
-		m_bfmeBusy = false;
+		m_tail.m_bfmeBusy = false;
 	}
 }
 
@@ -1597,4 +1631,153 @@ void BfmeThingCGD::bfmeTwoCGD()
 		node->second->m_source->respond(node->first->m_source->primaryObject(),
 			node->point, Rva009A30B0ReverseNormal(node->normal));
 	}
+}
+
+typedef char CheckCollisionManagerImplSize[sizeof(CollisionManagerImpl) == 0xC070 ? 1 : -1];
+
+CollisionManagerImpl::CollisionManagerImpl() : m_root(0), m_nodeCount(0), m_dirty(0)
+{
+	m_axisHeads[0] = 0;
+	m_axisHeads[1] = 0;
+	m_axisHeads[2] = 0;
+}
+
+CollisionManagerImpl::~CollisionManagerImpl()
+{
+	while (m_root != 0)
+	{
+		Rva009A4620Param *param = (Rva009A4620Param *)m_root;
+		if (param->m_child != 0)
+			UnRegisterObject((Rva009A36F0Param *)param->m_child);
+
+		Rva009A45A0CollisionData *root = m_root;
+		if (root != 0)
+			delete root;
+	}
+}
+
+// WorldBuilder logs collisionmanager_stat when counting the two tables.
+typedef _STL::map<Rva009A2FE0Sub *, unsigned int> Rva0075A1A0Counts;
+
+// ?CollisionManagerImpl::nextNode absent-from-retail (inlined into rva009A4740, no standalone retail body)
+inline Rva009A2FE0Node *CollisionManagerImpl::nextNode()
+{
+	while (m_table2.m_cur == 0)
+	{
+		int i = m_table2.m_index + 1;
+
+		if (i == 0x493)
+			return 0;
+		m_table2.m_index = i;
+		m_table2.m_cur = m_table2.m_buckets[i];
+	}
+	Rva009A2FE0Node *n = m_table2.m_cur;
+	m_table2.m_cur = m_table2.m_cur->m_next;
+	return n;
+}
+
+// ?CollisionManagerImpl::nextNode2 absent-from-retail (inlined into rva009A4740; no standalone retail body)
+inline Rva009A2FE0Node *CollisionManagerImpl::nextNode2()
+{
+	while (m_table.m_cur == 0)
+	{
+		int i = m_table.m_index + 1;
+
+		if (i == 0x2b7b)
+			return 0;
+		m_table.m_index = i;
+		m_table.m_cur = m_table.m_buckets[i];
+	}
+	Rva009A2FE0Node *n = m_table.m_cur;
+	m_table.m_cur = m_table.m_cur->m_next;
+	return n;
+}
+
+static inline void rva009A4740Count(Rva0075A1A0Counts &counts, Rva009A2FE0Sub *const &key)
+{
+	Rva0075A1A0Counts::iterator it = counts.find(key);
+	if (it == counts.end())
+		counts[key] = 1;
+	else
+		++(*it).second;
+}
+
+static inline unsigned int rva009A4740Max(Rva0075A1A0Counts &counts)
+{
+	unsigned int most = 0;
+	for (Rva0075A1A0Counts::iterator it = counts.begin(); it != counts.end(); ++it)
+		if ((*it).second > most)
+			most = (*it).second;
+	return most;
+}
+
+void CollisionManagerImpl::rva009A4740()
+{
+	Rva0075A1A0Counts counts;
+	Rva009A2FE0Node *n;
+
+	m_table2.m_index = 0;
+	m_table2.m_cur = m_table2.m_buckets[0];
+	while ((n = nextNode()) != 0)
+	{
+		rva009A4740Count(counts, n->m_bfme00);
+		rva009A4740Count(counts, n->m_bfme04);
+	}
+	{
+		unsigned int most = 0;
+		for (Rva0075A1A0Counts::iterator it = counts.begin(); it != counts.end(); ++it)
+			if ((*it).second > most)
+				most = (*it).second;
+	}
+	counts.clear();
+
+	m_table.m_index = 0;
+	m_table.m_cur = m_table.m_buckets[0];
+	while ((n = nextNode2()) != 0)
+	{
+		rva009A4740Count(counts, n->m_bfme00);
+		rva009A4740Count(counts, n->m_bfme04);
+	}
+	rva009A4740Max(counts);
+}
+
+class BfmeFlagTarget;
+
+class BfmeSinkC
+{
+public:
+	void bfmeAccept(BfmeFlagTarget *target);
+};
+
+// The implementation writes its own version through the same Xfer slot.
+__declspec(noinline) void BfmeSinkC::bfmeAccept(BfmeFlagTarget *target)
+{
+	Xfer::Version version;
+	version.data[0] = 1;
+	version.data[1] = 1;
+	*reinterpret_cast<Xfer *>(target) == version;
+}
+
+inline void Rva009A3300HashTable::remove(Rva009A3300Node *entry)
+{
+	unsigned int key0 = entry->m_key0;
+	unsigned int key1 = entry->m_key1;
+	unsigned int hash = (key0 << 16) + key1;
+	Rva009A3300Link *node = m_buckets[hash % 0x493];
+
+	while (node != 0 &&
+		(node->m_key0 != key0 || node->m_key1 != key1))
+		node = node->m_next;
+	if (node == 0)
+		return;
+
+	Rva009A3300Link *cursor = m_cursor;
+	if (cursor == node)
+		m_cursor = cursor->m_next;
+	if (node->m_next != 0)
+		node->m_next->m_backlink = node->m_backlink;
+	*node->m_backlink = node->m_next;
+	node->m_backlink = 0;
+	node->m_next = m_freeHead;
+	m_freeHead = node;
 }

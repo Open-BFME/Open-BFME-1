@@ -11,7 +11,7 @@ extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // element second. The loop is rotated: the element for the next comparison is
 // loaded before the call, and the walk runs backwards four bytes at a time.
 //
-// 0x008F7650, 0x009A2700 and 0x009F2880 fill a two-byte pair with
+// 0x008F7650 and 0x009F2880 fill a two-byte pair with
 // true and hand its address to virtual slot ten of the argument, then pass the
 // argument on to the member at +0x04. Both bytes come from one mov al,1, and
 // the pair lives in the four bytes reserved by the push ecx in the prologue.
@@ -366,22 +366,6 @@ private:
 	BfmeSinkB *m_bfmeSink;					// +0x04
 };
 
-class BfmeSinkC
-{
-public:
-	void bfmeAccept(BfmeFlagTarget *target);		// retail 0x009A2FC0
-};
-
-class Gen_009A2700
-{
-public:
-	void bfmeDescribe(BfmeFlagTarget *target);
-
-private:
-	char m_bfmeHead[4];
-	BfmeSinkC *m_bfmeSink;					// +0x04
-};
-
 class BfmeSinkD
 {
 public:
@@ -411,19 +395,6 @@ void Gen_008F7650::bfmeDescribe(BfmeFlagTarget *target)
 	m_bfmeSink->bfmeAccept(target);
 }
 
-// ?bfmeDescribe@Gen_009A2700@@QAEXPAVBfmeFlagTarget@@@Z
-void Gen_009A2700::bfmeDescribe(BfmeFlagTarget *target)
-{
-	BfmeFlagPair flags;
-
-	flags.m_bfmeFirst = true;
-	flags.m_bfmeSecond = true;
-
-	target->bfmeDescribe(&flags);
-
-	m_bfmeSink->bfmeAccept(target);
-}
-
 // ?bfmeDescribe@Gen_009F2880@@QAEXPAVBfmeFlagTarget@@@Z
 void Gen_009F2880::bfmeDescribe(BfmeFlagTarget *target)
 {
@@ -435,14 +406,4 @@ void Gen_009F2880::bfmeDescribe(BfmeFlagTarget *target)
 	target->bfmeDescribe(&flags);
 
 	m_bfmeSink->bfmeAccept(target);
-}
-
-// Retail 0x009A2FC0, 27 bytes: asks the target to describe itself with both
-// flags set.
-__declspec(noinline) void BfmeSinkC::bfmeAccept(BfmeFlagTarget *target)
-{
-	BfmeFlagPair flags;
-	flags.m_bfmeFirst = true;
-	flags.m_bfmeSecond = true;
-	target->bfmeDescribe(&flags);
 }

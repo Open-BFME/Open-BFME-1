@@ -5938,3 +5938,19 @@ Loading the nested pointer into a local also shortened 008BE480
 from 288 to 278 bytes. Reading it through the member at +0Ch on
 each use restored the loads across free callbacks. See
 targets/game/reverse/attempt_support/apt-display-list-deleting-slot.md.
+
+## CollisionManager pair removal and ECX reuse
+
+In `game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp`,
+MSVC 7.1 /O2 /Ob2 /MD /EHs with static STLport emitted the 127-byte
+0x009A3300 table removal correctly after merging it with 0x009A3630,
+but the caller loaded the table address outside the loop. The first
+difference was at +0x15. The call moved from +0x6A to +0x64.
+The caller needs a 0x2C stack key, while stored entries add two links.
+
+With those types fixed, adding `inline` on the out-of-class definition
+of Rva009A3300HashTable::remove restored the LEA at +0x5D and the
+call at +0x6A. The compiler still emitted the standalone callee and
+matched all 190 caller bytes. Marking it noinline alone did not help.
+The observed difference is consistent with changed register reuse
+across a visible call. It does not establish a general inlining rule.

@@ -28410,5 +28410,35 @@
   "after_sha256": "c524be8e5aa708722bb1127b51b894891c0bdda1ff8a6058c29961227108b720",
   "evidence": "targets/game/reverse/identity_evidence/collisionmanager-delegates.md",
   "reason": "The generator used m for this eight-byte shim. GameLogic::init passes no argument and the existing CollisionManager pin at 0x009A2570 identifies the receiver. The implementation target selects two axes."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "forward",
+  "new_name": "rva009A2580",
+  "before_sha256": "9450c84a7b22759a4e925407bee9d0a1bc0e36b8922ad64116c7326c0821cc6b",
+  "after_sha256": "0822d6604654806d25a0feebc08fe2d94a6dae65bbce1025ee49e0d78ac9bf4a",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-lifetime.md",
+  "reason": "The former Rva009A2580Forward::forward was an anonymous delegation view. It jumps to markState3 on the implementation at +0x0C. Preserve the address on the real CollisionManager class as for 0x009A2570, since forward is a description shared by the five delegates."
+ },
+ {
+  "old_path": "game/Libraries/Source/collisionmanager/Rva009A45A0CollisionDataCtor.cpp",
+  "new_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "old_name": "m_flagB",
+  "new_name": "m_bfmeBusy",
+  "before_sha256": "97710efeb46e95b96117e73eed72474442ab71ef1ea01cc2f7a2b187fa241eb2",
+  "after_sha256": "9cf3af106494ee9ecd89a6767ff6e277f9707e3387c03367c03a77e5f503d92e",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-lifetime.md",
+  "reason": "The constructor clears the byte at +0xC06D. The existing Update method sets m_bfmeBusy there before the contact passes and clears it afterward. UnRegisterObject reads the same byte to decide whether to defer deletion. The other byte at +0xC06C is the rebuild flag."
+ },
+ {
+  "old_path": "game/Libraries/Source/collisionmanager/collisionmanager_data.cpp",
+  "new_path": "game/GameEngine/Source/Common/S3InsertAndDescribe.cpp",
+  "old_name": "m_beforeData",
+  "new_name": "m_bfmeHead",
+  "before_sha256": "a14ef43db13df6679b251b95165d24cabd132e5817cfdd92d2d21eb2f9ed1342",
+  "after_sha256": "a33695fed9a684081442f6a607879196bb2d2979eaab4f3fabec207e33444c3b",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-lifetime.md",
+  "reason": "The eight bytes of padding after the old implicit vptr are now the inherited subsystem name and the Snapshot base. The two vtable stores and the implementation pointer at +0x0C establish this layout. The unrelated m_bfmeHead remains in S3InsertAndDescribe.cpp."
  }
 ]

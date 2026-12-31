@@ -1,4 +1,8 @@
-// cl: /O2 /DNDEBUG /MD /EHsc
+// cl: /O2 /Ob2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
+#include "PreRTS.h"
+#include "subsystem_interface.h"
+#include "snapshot.h"
+#include "xfer.h"
 
 struct Rva009A29A0Record;
 
@@ -177,8 +181,13 @@ class Rva009A36F0Param;
 class CollisionManagerImpl
 {
 public:
+	CollisionManagerImpl();
+	~CollisionManagerImpl();
 	void Update();
 	void UnRegisterObject(Rva009A36F0Param *param);
+
+private:
+	unsigned char m_data[0xc070];
 };
 
 class Rva009A2380Link
@@ -389,6 +398,7 @@ class Rva009A2960
 {
 public:
 	void markState();
+	void markState3();
 };
 
 class Rva009A29A0WindowManager
@@ -397,18 +407,72 @@ public:
 	void set(Rva009A29A0Window *window);
 };
 
-class CollisionManager
+class BfmeFlagTarget;
+
+class BfmeSinkC
 {
 public:
+	void bfmeAccept(BfmeFlagTarget *target);
+};
+
+class CollisionManager : public SubsystemInterface, public Snapshot
+{
+public:
+	CollisionManager();
+	virtual ~CollisionManager();
+	virtual void init();
+	virtual void reset();
 	virtual void update();
+	virtual void LoadPostProcess();
+	virtual const char *GetSnapshotName();
+	virtual void DoXfer(Xfer &xfer);
 	void rva009A2570();
+	void rva009A2580();
 	void rva009A2590(void *collidable);
 	void rva009A25A0(Rva009A36F0Param *param);
 
 private:
-	char m_beforeData[8];
 	CollisionManagerImpl *m_data;
 };
+
+typedef char CheckCollisionManagerSize[sizeof(CollisionManager) == 0x10 ? 1 : -1];
+
+CollisionManager::CollisionManager()
+{
+	m_data = new CollisionManagerImpl;
+}
+
+CollisionManager::~CollisionManager()
+{
+	delete m_data;
+}
+
+void CollisionManager::init()
+{
+}
+
+void CollisionManager::reset()
+{
+}
+
+void CollisionManager::LoadPostProcess()
+{
+}
+
+const char *CollisionManager::GetSnapshotName()
+{
+	return "CollisionManager";
+}
+
+void CollisionManager::DoXfer(Xfer &xfer)
+{
+	Xfer::Version version;
+	version.data[0] = 1;
+	version.data[1] = 1;
+	xfer == version;
+	reinterpret_cast<BfmeSinkC *>(m_data)->bfmeAccept(
+		reinterpret_cast<BfmeFlagTarget *>(&xfer));
+}
 
 void CollisionManager::update()
 {
@@ -418,6 +482,11 @@ void CollisionManager::update()
 void CollisionManager::rva009A2570()
 {
 	((Rva009A2960 *)m_data)->markState();
+}
+
+void CollisionManager::rva009A2580()
+{
+	((Rva009A2960 *)m_data)->markState3();
 }
 
 void CollisionManager::rva009A2590(void *collidable)

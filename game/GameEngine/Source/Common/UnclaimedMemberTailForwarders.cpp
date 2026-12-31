@@ -19,7 +19,6 @@
 class Rva007EAD30Owner { public: void send(); };
 class Rva007EADC0Owner { public: void send(); };
 class ShroudManagerImpl { public: void reset(); };
-class Rva009A2960 { public: void markState3(); };
 class Gen009F1510 { public: void handle(); };
 struct Rva00809500Entry;
 class Rva00803620Sink { public: void rva0080AA80( Rva00809500Entry *entry ); };
@@ -40,8 +39,6 @@ void Rva007EAE20Forward::forward() { m_target->send(); }
 class Rva008F7340Forward { public: void forward(); char m_lead[ 0xC ]; ShroudManagerImpl *m_target; };
 void Rva008F7340Forward::forward() { m_target->reset(); }
 
-class Rva009A2580Forward { public: void forward(); char m_lead[ 0xC ]; Rva009A2960 *m_target; };
-void Rva009A2580Forward::forward() { m_target->markState3(); }
 
 class Rva009EBA00Forward { public: void forward(); char m_lead[ 8 ]; Gen009F1510 *m_target; };
 void Rva009EBA00Forward::forward() { m_target->handle(); }

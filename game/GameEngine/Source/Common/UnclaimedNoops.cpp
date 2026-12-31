@@ -150,9 +150,6 @@ void Rva009A18D0Noop() {}
 void Rva009A1A20Noop() {}
 void Rva009A1CF0Noop() {}
 void Rva009A1D60Noop() {}
-void Rva009A2540Noop() {}
-void Rva009A2550Noop() {}
-void Rva009A2660Noop() {}
 void Rva009A2D10Noop() {}
 void Rva009A2DB0Noop() {}
 void Rva009A2EB0Noop() {}
