@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStopSounds(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -2309,7 +2310,7 @@ void __cdecl bfmeRetreatCounter8C5730(void *, BfmeCallback8C5700 *payload)
 // done on a byte view of it and the global is re-read each time, as retail's
 // three separate `mov eax/ecx, [0x013377D8]` do.
 
-void __cdecl bfmeResetGlobalSlot8C5780(void)
+void AptActionInterpreter::_FunctionAptActionStopDragMovie(AptActionInterpreter *, LocalContextT *)
 {
 	AptValue *held = *(AptValue **)((char *)gpPool + 0x1240);
 	if (held)
