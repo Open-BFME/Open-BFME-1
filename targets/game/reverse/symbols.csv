@@ -769,7 +769,6 @@ name,address,notes
 ??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@W4Rva00614D10Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@W4Rva00614D10Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva00614D10Mapped@@@_STL@@@2@@_STL@@QBEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@W4Rva00614D10Mapped@@@_STL@@@1@ABVAsciiString@@@Z,0x00031D68,ILT31D68 to613BB0; root independently verified complete emitted159B helper in this caller TU
 ??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@W4Rva00693020Mapped@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@W4Rva00693020Mapped@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva00693020Mapped@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@W4Rva00693020Mapped@@@_STL@@@1@ABVAsciiString@@@Z,0x0003CC81,ILT thunk to the hashtable bucket lookup at 0x006931A0; the hash_map spelling of the same table
 ??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@_N@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@_N@_STL@@@2@U?$equal_to@VAsciiString@@@5@V?$allocator@U?$pair@$$CBVAsciiString@@_N@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@_N@_STL@@@1@ABVAsciiString@@@Z,0x000043FE,ilt_oracle CONFIRMED exact (the unsigned-char twin above is CONTRADICTED); lookup called at 0x000F7338 by matched hash_map<AsciiString;bool>::operator[] 0x000F7310 (identity_evidence/000f7310-hash-map-asciistring-bool.md)
-??$_M_find@VBFMERetailAsciiString@@@?$hashtable@U?$pair@$$CBVBFMERetailAsciiString@@PAVRva00618600Poly@@@_STL@@VBFMERetailAsciiString@@U?$hash@VBFMERetailAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVBFMERetailAsciiString@@PAVRva00618600Poly@@@_STL@@@2@U?$equal_to@VBFMERetailAsciiString@@@2@V?$allocator@U?$pair@$$CBVBFMERetailAsciiString@@PAVRva00618600Poly@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVBFMERetailAsciiString@@PAVRva00618600Poly@@@_STL@@@1@ABVBFMERetailAsciiString@@@Z,0x00031D68,ILT thunk to the hashtable bucket lookup at 0x00613BB0 already matched under the Rva00614D10Mapped hash_map instantiation; same _M_find body reused for the BFMERetailAsciiString/Rva00618600Poly* instantiation for the rva00616240 find-or-insert factory (_M_find does not depend on the mapped type)
 ??$_M_find@VUnicodeString@@@?$_Rb_tree@VUnicodeString@@U?$pair@$$CBVUnicodeString@@V1@@_STL@@U?$_Select1st@U?$pair@$$CBVUnicodeString@@V1@@_STL@@@3@U?$less@VUnicodeString@@@3@V?$allocator@U?$pair@$$CBVUnicodeString@@V1@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVUnicodeString@@V1@@_STL@@@1@ABVUnicodeString@@@Z,0x00031DD6,ILT thunk the byte-matched 0x00690490 body calls at +0x277 and +0x2CB for the two UnicodeString login maps; thunk target is the 0x0068FD80 wide tree find whose matched row names the same bytes with a StringBase<G> key so this pin is the instantiation the caller needs and the body cannot tell the two apart
 ??$_M_get_base_or_zero@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@D@_STL@@YAHAAV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@0@0AAVios_base@0@PAD@Z,0x00832970,STLport 4.5.3 narrow _M_get_base_or_zero; called by signed __int64 num_get body at 0x00832DB0; exact retail parser family
 ??$_M_get_base_or_zero@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@G@_STL@@YAHAAV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@0@0AAVios_base@0@PAG@Z,0x00833DE0,STLport wide base parser called by _M_do_get_integer at 0x008348D0
@@ -2493,9 +2492,6 @@ name,address,notes
 ??0BFMENetworkState@@QAE@XZ,0x0004048A,native BFME network state constructor ILT
 ??0BFMENetworkThreadBase@@QAE@PBD@Z,0x009DB4E0,native BFME network-thread base constructor
 ??0BFMEPeerThreadView@@QAE@PAVBFMENetworkLock@@@Z,0x0001C00D,BFME PeerThreadClass constructor view used by GameSpyPeerMessageQueue::startThread
-??0BFMEPlayerTemplateAsciiString@@QAE@PBD@Z,0x00888BC0,PlayerTemplate time-change retail AsciiString constructor owner
-??0BFMERetailAsciiString@@QAE@ABV0@@Z,0x00887B60,same StringBase<char> copy-ctor body already pinned as ??0GameSpyGroupRoom@@QAE@ABV0@@Z and matched under ??0?$StringBase@D@@AAE@ABV0@@Z; BFMERetailAsciiString already carries the matching ctor(char*) 0x00888BC0 and releaseBuffer/dtor 0x00887940 pins for this same shim class
-??0BFMERetailAsciiString@@QAE@PBD@Z,0x00888BC0
 ??0BFMERetailFontLibrary@@QAE@XZ,0x0000FDF3
 ??0BFMETransitionGroup@@QAE@XZ,0x0048AAD0,TransitionGroup constructor called by retail getNewGroup
 ??0BFMEVertexFVFInfo@@QAE@II@Z,0x00964270,VertexBufferClass retail call targets the wrapper around the 0x40-byte FVF bit-layout initializer at 0x00964150
@@ -4615,7 +4611,6 @@ name,address,notes
 ??1?$vector@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@V?$allocator@V?$vector@UVectorPoint0019E880@@V?$allocator@UVectorPoint0019E880@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ,0x0019D850,0019E880 aligned call +0x11A; callee source confirms int-map nested-vector ABI and stride; address-labelled element type
 ??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ,0x00026AB2,LibraryMapLists temporary vector array destructor iterator
 ??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ,0x000658A0,SubsystemLegend.cpp TU copy of vector<AsciiString> dtor (unfolded; GameAudio.cpp has its own at 0x006FA6xx)
-??1?$vector@VBFMERetailAsciiString@@V?$allocator@VBFMERetailAsciiString@@@_STL@@@_STL@@QAE@XZ,0x000658A0,vector<AsciiString> dtor; the address is claimed as ??1PlayerUpgradeSpecialPowerModuleData which ICF folded onto it
 ??1?$vector@VBfmeLibraryMap@@V?$allocator@VBfmeLibraryMap@@@_STL@@@_STL@@QAE@XZ,0x0004003E,Bfme stand-in name for the STLport vector of 16-byte records destructor; retail call in parseBlock 0x000DEEC0 lands on this ILT thunk which jumps to 0x00078B80
 ??1?$vector@VGen_00193D50@@V?$allocator@VGen_00193D50@@@_STL@@@_STL@@QAE@XZ,0x00196F30,0019DE10 aligned call +0x11D; independent callee sources prove int-tree and vector140 ABI; copy type Gen_00193D50
 ??1?$vector@VLivingWorldArmy@@V?$allocator@VLivingWorldArmy@@@_STL@@@_STL@@QAE@XZ,0x00009AB1,LivingWorldPlayerArmy destructor retail call at 0x00362B68 invokes the vector<LivingWorldArmy> destructor ILT thunk
@@ -4802,7 +4797,6 @@ name,address,notes
 ??1BFMENetworkQueue@@QAE@XZ,0x00048117,BFMENetwork destructor dispatcher-queue dtor ILT target decoded at 0x00658C47
 ??1BFMENetworkQueueItem@@QAE@XZ,0x0001658B,BFMENetworkQueueItem temporary destructor called by the dispatcher deque growth helper
 ??1BFMENetworkThreadBase@@UAE@XZ,0x009DB530,BFMENetworkBackend destructor base call and existing unwind dtor pin at this body
-??1BFMEPlayerTemplateAsciiString@@QAE@XZ,0x00887940,PlayerTemplate time-change retail AsciiString release owner
 ??1BFMERetailAsciiString@@QAE@XZ,0x0000D828,alias of the string destructor ILT the ScriptActions unwind funclet jumps to; the destructor body itself is already pinned at 0x00887940 under ??1AsciiString and ?releaseBuffer
 ??1BFMETransitionGroup@@QAE@XZ,0x0000BB27,authentic scalar-deleting wrapper callee ILT; routes to exact complete destructor body 0x0048AB20
 ??1BFMEWaterTrackTextureHandle@@QAE@XZ,0x00030652,ILT thunk ?j_00030652 (as ??1Gen_uw_00030652, gen-uw-pin): retail unwind funclet 0x00C5BB40 of the matched parent jumps here to destroy this TU stand-in; state index proven via the parent handler stub
@@ -10343,7 +10337,6 @@ name,address,notes
 ??A?$hash_map@VAsciiString@@UAptTextRecord@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@UAptTextRecord@@@_STL@@@_STL@@@_STL@@QAEAAUAptTextRecord@@ABVAsciiString@@@Z,0x0046B490,AptTextRecordMap findOrInsert body; the optimized WindowManager caller reaches the inlined base operation directly
 ??A?$hash_map@VAsciiString@@UAptTextRecord@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@UAptTextRecord@@@_STL@@@6@@_STL@@QAEAAUAptTextRecord@@ABVAsciiString@@@Z,0x00041BDC,WindowManager APT text hash_map operator[] body at 0x0046B490; value is listener pointer plus UnicodeString
 ??A?$hash_map@VAsciiString@@W4BuildableStatus@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@4@V?$allocator@U?$pair@$$CBVAsciiString@@W4BuildableStatus@@@_STL@@@_STL@@@_STL@@QAEAAW4BuildableStatus@@ABVAsciiString@@@Z,0x00033A96,Open-BFME5 ILT; called by ?setBuildableStatusOverride@GameLogic@@QAEXPBVThingTemplate@@W4BuildableStatus@@@Z at 0x003919E0
-??A?$hash_map@VBFMERetailAsciiString@@PAVRva00618600Poly@@U?$hash@VBFMERetailAsciiString@@@rts@@U?$equal_to@VBFMERetailAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVBFMERetailAsciiString@@PAVRva00618600Poly@@@_STL@@@6@@_STL@@QAEAAPAVRva00618600Poly@@ABVBFMERetailAsciiString@@@Z,0x0004528C,ILT thunk to the hash_map operator[] insert helper at 0x006151B0 already matched under the Rva00614D10Mapped instantiation; reused for BFMERetailAsciiString/Rva00618600Poly* by the rva00616240 find-or-insert factory (operator[] codegen depends only on key type and 4-byte mapped size)
 ??A?$hash_map@W4NameKeyType@@P6APAVTransition@@XZU?$hash@W4NameKeyType@@@rts@@U?$equal_to@W4NameKeyType@@@4@V?$allocator@U?$pair@$$CBW4NameKeyType@@P6APAVTransition@@XZ@_STL@@@_STL@@@_STL@@QAEAAP6APAVTransition@@XZABW4NameKeyType@@@Z,0x0000F2FE,TU-local factory map member uses the retail STLport operator[] thunk
 ??A?$hash_map@W4NameKeyType@@VArmorTemplate@@U?$hash@W4NameKeyType@@@rts@@U?$equal_to@W4NameKeyType@@@4@V?$allocator@U?$pair@$$CBW4NameKeyType@@VArmorTemplate@@@_STL@@@_STL@@@_STL@@QAEAAVArmorTemplate@@ABW4NameKeyType@@@Z,0x0003F5EE,per-site ILT thunk used by ArmorStore::parseArmorDefinition
 ??A?$hash_map@W4NameKeyType@@VDamageFX@@U?$hash@W4NameKeyType@@@rts@@U?$equal_to@W4NameKeyType@@@4@V?$allocator@U?$pair@$$CBW4NameKeyType@@VDamageFX@@@_STL@@@_STL@@@_STL@@QAEAAVDamageFX@@ABW4NameKeyType@@@Z,0x00032506
@@ -78103,11 +78096,9 @@ name,address,notes
 ?bfmeFindByIdERP@BfmeLogicERP@@QAEPAVBfmeThingERP@@H@Z,0x0001F253,pin
 ?bfmeFindByIdESK@BfmeLogicESK@@QAEPAVBfmeObjESK@@H@Z,0x0001F253,pin
 ?bfmeFindByIdESN@BfmeLogicESN@@QAEPAVBfmeObjESN@@H@Z,0x0001F253,pin
-?bfmeFindCA@BfmeMapCA@@QAEPAVBfmeNodeCA@@PBVBFMERetailAsciiString@@@Z,0x00031D68,map find
 ?bfmeFindCRA@BfmeTableCRA@@QAEPAUBfmeMidCRA@@PAX@Z,0x0001F253,pin
 ?bfmeFindCW@BfmeVecCW@@QAEHPAX@Z,0x000329FC,pin
 ?bfmeFindCX@BfmeVecCX@@QAEHPAX@Z,0x000072F7,pin
-?bfmeFindDE@MappedImageCollection@@QAEPAVBfmeImageDE@@ABVBFMERetailAsciiString@@@Z,0x0001D606
 ?bfmeFindDEA@BfmeThingDEA@@QAEPAUBfmeSubDEA@@XZ,0x00017DF5,pin
 ?bfmeFindDEB@BfmeThingDEB@@QAEPAUBfmeSubDEB@@XZ,0x00017DF5,pin
 ?bfmeFindDEC@BfmeThingDEC@@QAEPAUBfmeSubDEC@@XZ,0x00017DF5,pin
@@ -79024,7 +79015,6 @@ name,address,notes
 ?bfmeLookupPV@BfmeTablePV@@QAEXPAPAVBfmeNodePV@@PAPAX@Z,0x0002DF6F,pin
 ?bfmeLookupQZ@@YAPAVBfmeThingQZ@@PAX@Z,0x0002FC7A,pin
 ?bfmeLookupSound@ThingTemplate@@ABEPBVAudioEventRTS@@H@Z,0x0000286A,Open-BFME5 ILT ThingTemplate::getSound at 0x00416FA0 looks the sound up through; it jumps to 0x00416F20
-?bfmeLookupXB@BfmeGameXB@@QAEPAVBfmeEntryXB@@PBVBFMERetailAsciiString@@@Z,0x00032C86,lookup call target for Rva00618600Poly constructor
 ?bfmeLookupZF@Rva0020AA00Registry@@QAEPAXPAX@Z,0x00028560,Open-BFME5 ILT registry lookup the 0x00233EC0 forwarder calls
 ?bfmeLookup_000d1020@@YAHPAX@Z,0x0004AFFC,Open-BFME5 ILT the bit setter at 0x000D1020 calls
 ?bfmeLookup_001c62b0@@YAHPAX@Z,0x000190F1,Open-BFME5 ILT the bit setter at 0x001C62B0 calls
@@ -82308,7 +82298,6 @@ name,address,notes
 ?findUpgradeByKey@UpgradeCenter@@QBEPBVUpgradeTemplate@@W4NameKeyType@@@Z,0x0010A9B0,UpgradeCenter list walk by NameKey; ILT 0x0001AD43; Player difficulty-bonus grant callee
 ?findValue@AttributeModifierValueRange@@QBE_NIPAI@Z,0x00014C18,ILT to exact AttributeModifierValueRange lookup body 0x00367DC0; called by AttributeModifierDefinitionStore::getValue
 ?findWaypointFollowingCapableWeapon@Object@@QAEPAVWeapon@@XZ,0x00033361,ILT thunk called by ScriptActions::doNamedFireWeaponFollowingWaypointPath at 0x00302A80
-?findWeaponTemplate@WeaponStore@@QBEPBVWeaponTemplate@@VBFMERetailAsciiString@@@Z,0x0000D3FA,WeaponFireSpecialAbilityUpdate WeaponStore lookup ILT thunk
 ?findWeaponTemplate@WeaponStore@@QBEPBVWeaponTemplate@@VRva002098B0Name@@@Z,0x0000D3FA,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x002098B0 calls; autopin
 ?findWeaponTemplate@WeaponStore@@QBEPBVWeaponTemplate@@VRva00250BA0Name@@@Z,0x0000D3FA,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00250BA0 calls; autopin
 ?findWeaponTemplatePrivate@BfmeWeaponStore@@IBEPAVWeaponTemplate@@W4NameKeyType@@@Z,0x0000D486,ILT to WeaponStore::findWeaponTemplatePrivate body 0x001E42F0; WeaponSet::updateWeaponSet
@@ -82391,7 +82380,6 @@ name,address,notes
 ?forceRefreshUpgrade@UpgradeMux@@UAEXXZ,0x002d6930,vtable-slot ??_7ModelConditionUpgrade@@6BUpgradeMux@@@ slot 7 anchors=3
 ?format@AsciiString@@QAAXV1@ZZ,0x00888FF0,populateSideInfo AsciiString::format by-value overload
 ?format@AsciiStringYW@@QAAXV1@ZZ,0x00888FF0,pin
-?format@BFMERetailAsciiString@@QAAXV1@ZZ,0x00888FF0,BannerUI one-dword retail AsciiString format alias
 ?format@HeaderTemplateString@@QAAXV1@ZZ,0x00888FF0,Open-BFME5 HeaderTemplateManager init relocation
 ?format@NATProbeString@@QAAXV1@ZZ,0x00888FF0,NAT sendAProbe string formatter body
 ?format@Rva002E32A0AsciiString@@QAAXV1@ZZ,0x00888FF0,AsciiString::format alias called by 0x002E32A0
@@ -84275,7 +84263,6 @@ name,address,notes
 ?getCurWeaponLockedStatus@BFMEWeaponSetLockShim@@QBEHXZ,0x000201E4,Object isCurWeaponLocked retail ILT to the raw BFME WeaponSet lock-state accessor at 0x001EAF40
 ?getCurrent@BezFwdIterator@@QBEABUCoord3D@@XZ,0x00028655,route=0x000B6560;retail getSegmentPoints call at 0x004B7DC6;model=gpt-6-luna
 ?getCurrentCampaign@CampaignManager@@QAEPAVCampaign@@XZ,0x005BB510,CampaignManager+8 getter; setEditDescription / startNextCampaignGame family
-?getCurrentMap@ScoreScreenRvaCampaignManagerView@@QAE?AVBFMERetailAsciiString@@XZ,0x0001A5AF,ILT thunk to 0x005BB960; ScoreScreenSystem 0x004E5420 calls CampaignManager::getCurrentMap through this ILT thunk with a retail-layout AsciiString return slot
 ?getCurrentReplayFilename@RecorderClass@@QAE?AVAsciiString@@XZ,0x000041A1,ZH QuitMenu twin identifies the by-value replay filename getter
 ?getCurrentSelectionAsAIGroup@Player@@QAEXPAVAIGroup@@@Z,0x00019222,GameLogic::deselectObject call-site target at 0x00382F96 and Player.cpp declaration prove this receiver and argument
 ?getCurrentVictim@AIUpdateInterface@@QBEPAVObject@@XZ,0x000261A2,GarrisonContain target victim ILT
@@ -84456,7 +84443,6 @@ name,address,notes
 ?getName@AttackPriorityInfo@@QBE?AVAsciiString@@XZ,0x00047AFF,Open-BFME5 ILT to the 32-byte AttackPriorityInfo name getter body 0x001C2E20
 ?getName@BfmeElementDVB@@QBE?AVBfmeStrAVTV@@XZ,0x00031002,address-derived BfmeSubDVB element string accessor; ILT 0x00031002 reaches retail body 0x00361990; matched wrapper at 0x00387190 proves the 0x58-byte element stride
 ?getName@BfmeGameSlot@@QBE?AVUnicodeString@@XZ,0x0003A20B,Open-BFME5 BFME GameSlot view used by the Skirmish APT player-name copier at 0x00579790
-?getName@BfmeItemAM@@QAE?AVBFMERetailAsciiString@@XZ,0x0000510F,BfmeSinkAM item name getter called by bfmeDrop at retail 0x00617A10
 ?getName@CrateTemplate@@QAE?AVAsciiString@@XZ,0x000259D7,Open-BFME5 ILT; ?friend_findCrateTemplate@CrateSystem@@QAEPAVCrateTemplate@@VAsciiString@@@Z at 0x003795E0 compares each vector entry on the name it returns by value ilt-verified=T1-access(efp=9.78e-04)
 ?getName@EmotionNugget@@QBE?AVBfmeEmotionName@@XZ,0x00036DC2,addNugget call-site ILT target for the AsciiString value-return body at 0x0037CB90
 ?getName@GameSlot@@QBE?AVUnicodeString@@XZ,0x0003A20B,Open-BFME5 ILT thunk (jmp 0x003879C0) read from the isUser call displacement at 0x0068E8FE; 0x003879C0 already carries object-symbol=?getName@GameSlot@@QBE?AVUnicodeString@@XZ
@@ -84466,7 +84452,6 @@ name,address,notes
 ?getName@LivingWorldPlayerArmy@@QAE?AVAsciiString@@XZ,0x0004B470,findArmy retail call at 0x003B440F invokes the ILT thunk for the player-army name getter
 ?getName@Rva00034045NameAccessor@@QBE?AVAsciiString@@XZ,0x00034045,Weapon::xfer retail call at 0x001E8D50
 ?getName@Rva0016F9E0WeaponNameShim@@QBE?AVAsciiString@@XZ,0x00027A48,BFME AIAttackState locked weapon name thunk
-?getName@Rva006169D0Item@@QAE?AVBFMERetailAsciiString@@XZ,0x0000510F,opaque item getter called by rva006169d0 at retail 0x006169D0 via ILT 0x0000510F
 ?getName@Rva007409A0@@QBE?AVAsciiString@@XZ,0x00022386,ILT called by 0x007409A0 copy-assign; body 0x00740970 ICF with CrateTemplate getName
 ?getName@Rva8CD130Value@@QAEXPAVRva8CD130String@@@Z,0x008985C0,address-derived Apt value name helper called by 0x008CD130
 ?getName@Rva8D0D80Value@@QAEXPAVRva8D0D80String@@@Z,0x008985C0,address-derived Apt value name helper called by 0x008D0D80
@@ -84494,7 +84479,6 @@ name,address,notes
 ?getNickForMessage@@YAXPAVGPConnection@@PAUGPGetInfoResponseArg@@PAX@Z,0x0063A8E0,Buddy message callback helper identified by its GP callback registration and nick copy into the message response
 ?getNightIndicatorColor@Object@@QBEHXZ,0x0001D18D,Open-BFME5 ILT thunk to the body already matched at 0x001BE530; ?changedTeam@Drawable@@QAEXXZ at 0x00418830 calls it on the night branch
 ?getNthInList@ObjectTypes@@QBE?AVAsciiString@@H@Z,0x000177A6,BFME inline object type list accessor forwards to the vector thunk
-?getNthName@ModuleInfo@@QBE?AVBFMERetailAsciiString@@H@Z,0x0000EB56,"Full13B2F097B validates signedindex and20B count, AsciiString copy ofnugget0 orsharedempty intohiddenreturnbuffer,ret8"
 ?getNthPlayer@PlayerList@@QAEPAVPlayer@@H@Z,0x00044F30,pinned by SupplyWarehouseCreate::onCreate packet 002505a0
 ?getNthPlayerTemplate@PlayerTemplateStore@@QAEPBVPlayerTemplate@@H@Z,0x00037BD2,ILT thunk to the indexed PlayerTemplate lookup
 ?getNthPlayerTemplate@PlayerTemplateStore@@QBEPBVPlayerTemplate@@H@Z,0x00037BD2,Skirmish callback retail ILT target
@@ -86527,7 +86511,6 @@ name,address,notes
 ?load@HeaderTemplateINI@@QAEXVHeaderTemplateString@@W4HeaderTemplateINILoadType@@PAVXfer@@@Z,0x00853A20,Open-BFME5 HeaderTemplateManager init relocation
 ?load@INI@@QAEXVAsciiString@@HHPAX@Z,0x00853CB0,retail INI::load(file loadType reload xfer); called by the subsystem loader at 0x000BB310
 ?load@INI@@QAEXVAsciiString@@HPAVXfer@@P6AXPAV1@@Z@Z,0x00853CB0,Retail853CE3 stores thirdarg toINI s_xfer130CE54;853D5F calls fourtharg cdecl with INI pointer. Corrects old reload/xfer labels
-?load@INI@@QAEXVBFMERetailAsciiString@@00HH@Z,0x00853B30,retail five-argument INI entry point called by the FX particle-system loader
 ?load@MapCacheLoadStandardMapsShim@@QAEXXZ,0x004507A0,MapCache loadStandardMaps incremental-link thunk target through a TU-local forwarding shim
 ?load@UserPreferences@@UAE_NVAsciiString@@@Z,0x00014308,QuickMatchPreferences retail constructor call ILT reaches UserPreferences::load at 0x000A9230
 ?loadAmmoNow@BfmeWeapon@@QAEXPBVObject@@@Z,0x0000FED4,ILT to Weapon::loadAmmoNow body 0x001E9D60; WeaponSet::updateWeaponSet
@@ -86758,7 +86741,6 @@ name,address,notes
 ?newMap@Player@@QAEXXZ,0x0001DB15,decoded from PlayerList::newMap call site at 0x000DF313; ILT thunk body 0x000C9200
 ?newMap@Radar@@UAEXPAVTerrainLogic@@@Z,0x000386AE,W3DRadar newMap retail base thunk
 ?newMission@Campaign@@QAEPAVMission@@VAsciiString@@@Z,0x0001A0A5,route=0x005BC7C0; parseMissionPart calls the canonical Campaign::newMission by-value body through its retail ILT
-?newModule@ModuleFactory@@QAEPAVModule@@PAVThing@@ABVBFMERetailAsciiString@@PBVModuleData@@W4ModuleType@@@Z,0x00127E00,BFMERetailAsciiString spelling of the matched ModuleFactory::newModule body; Drawable::Drawable 0x00418DA0 calls it through ILT 0x00003C1F (callees.py) with the getNthName BFMERetailAsciiString temporary
 ?newMultiplayerColorDefinition@MultiplayerSettings@@QAEPAVMultiplayerColorDefinition@@VAsciiString@@@Z,0x0002FD6A,harvested from parseMultiplayerColorDefinition (thunk)
 ?newObject@BfmeThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABUBfmeObjectStatusMask@@I@Z,0x00138520,ScriptActions createUnitOnTeamAt shim spelling of ThingFactory::newObject; retail call at 0x002F93A0 passes retail's three-word status mask so the mangled suffix differs from the canonical ?newObject@ThingFactory row; same body; lane=createUnitOnTeamAt
 ?newObject@ThingFactory@@QAEPAVObject@@PBVThingTemplate@@PAVTeam@@ABV?$BitFlags@$0FG@@@I@Z,0x00138520,canonical ThingFactory newObject body; format and forwarding ABI proven by ThingFactory.cpp and named callers
@@ -86968,7 +86950,6 @@ name,address,notes
 ?parseInt@INI@@SAXPAV1@PAX1PBX@Z,0x00852A60
 ?parseLadder@@YAPAVLadderInfo@@VAsciiString@@@Z,0x0062AD50,checkLadder direct call at 0x0062BD3C; parser grammar and LadderInfo layout; evidence=identity_evidence/0062ad50-ladder-parser.md
 ?parseLine@INI@@IAEXVAsciiString@@@Z,0x00851350,BFME factors the per-line block dispatch out of load - name is ours
-?parseLine@INI@@IAEXVBFMERetailAsciiString@@@Z,0x00851350,address-derived line parser call with the retail AsciiString ABI
 ?parseMappedImage@INI@@SAXPAV1@PAX1PBX@Z,0x0000FC3B
 ?parseObjectCreationList@INI@@SAXPAV1@PAX1PBX@Z,0x0003CBA0
 ?parseParticleSystem@BoneFXParseParticleSystemShim@@SAXPAVINI@@PAX1PBX@Z,0x00287E40,BoneFXUpdateModuleData::parseParticleSystem incremental-link thunk target through a TU-local forwarding shim
@@ -87084,7 +87065,6 @@ name,address,notes
 ?preflight@Rva00249310Owner@@QAE_NPAVRva00249310Object@@_N@Z,0x0002C836,secondary interface preflight call uses the existing incremental thunk
 ?prep@BfmeSub1CC_EC3@@QAEMPAUMat12@@@Z,0x00024EA6,ILT thunk to 0x001B5860 the copyMatrixAndGo prep at 0x001B9C50
 ?prep@Rva0026CBE0Owner@@QAEXXZ,0x000392B1,Open-BFME6 ILT prep callee of 0x0026CBE0
-?prepFile@INI@@IAEXVBFMERetailAsciiString@@H@Z,0x00853610,address-derived five-argument INI loader call with the retail AsciiString ABI
 ?prepFollowRva0015AB50@AIGroup@@QAEXW4CommandSourceType@@H@Z,0x0002E636,AIGroup prep before follow-as-team walk; body 0x0015AB50
 ?prepSpecial@AIGroup@@QAEXXZ,0x00006258,ILT to 0x00150A10 from tryGroupSpecial 0x001599A0
 ?prepare@Rva0019BC00Owner@@QAEXH@Z,0x00020D97,ILT thunk to 0x00197750 prepare before field writes
@@ -87328,7 +87308,6 @@ name,address,notes
 ?refreshTeamMember@BfmeTeamControlObject@@QAEXXZ,0x00039B5D,Team.cpp BFME-layout view spelling of the member refresh ILT to body 0x001BF380
 ?refreshTerrain@Radar@@UAEXPAVTerrainLogic@@@Z,0x0003A21A,matched W3DRadar::refreshTerrain at 0x006C4280 base call; route=0x00107240
 ?refreshTrackedLargeUnit@BfmeAODHordeContainOwner@@QAEXXZ,0x00031372,AODHordeContain large-unit hook refreshes the cached position through the 0x002302E0 body
-?registerAptCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VBannerAptCallbackHolder@@@Z,0x00023083,BannerUI APT callback registry ILT
 ?registerBannerAptCallbacks@@YAXXZ,0x0003DE6F,BannerUI init ILT to the helper that registers AptBannerUI OnBttnBanner and OnInitialized callbacks
 ?registerGameWindow@AnimateWindowManager@@QAEXPAVGameWindow@@H_NHH@Z,0x00045322,ILT thunk to the window animation registration
 ?registerItem@BfmeSinkAM@@QAEXHPAVGen_003BEA30@@H@Z,0x0001DF02,"Lead traced6176A0: handle key, item float coordinates, integer variant selects template; ret12"
@@ -87336,8 +87315,6 @@ name,address,notes
 ?registerObject@PartitionManager@@QAEXPAVObject@@@Z,0x001086C0,Open-BFME5 callee of ?friend_notifyOfNewMapBoundary@Object@@QAEXXZ at 0x001BED80 via ILT 0x00001F5A
 ?registerOwnedObject@CastleBehavior@@QAEXPAVObject@@@Z,0x0003ACD8,CastleBehavior owned-object registration ILT to body 0x00373220
 ?registerPalantirCallback@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z,0x00026328,Open-BFME5 pin: registerPalantirCallback callee for Rva00465200GameWindow::showPalantirScreen (sibling of the BFMERetailAsciiString-typed pin already at this address)
-?registerPalantirCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VPalantirCallbackHolder@@@Z,0x00026328,address-derived radar callback registry callee used by AptPalantir
-?registerPalantirPlayerSide@WindowManager@@QAEXABVBFMERetailAsciiString@@HVPalantirPlayerSideHolder@@@Z,0x0003A0BC,address-derived player-side callback registry callee used by AptPalantir
 ?registerParser@DataChunkInput@@QAEXABVAsciiString@@0P6A_NAAV1@PAUDataChunkInfo@@PAX@Z3@Z,0x00015BD1,Open-BFME5 DataChunkInput parser registration ILT
 ?registerParser@DataChunkInput@@QAEXABVAsciiString@@PAUDataChunkInfo@@P6A_NAAV1@1PAX@ZH@Z,0x00015BD1,DataChunkInput::registerParser via ILT thunk
 ?registerUpdate@Rva004A66AOwner@@QAEXPAVGen00296F90@@@Z,0x0004A66A,pin
@@ -87369,8 +87346,6 @@ name,address,notes
 ?releaseBuffer@AsciiString@@AAEXXZ,0x00887940,same body already pinned as ?releaseBuffer@BFMERetailAsciiString and ??1AsciiString; BFMERetailAsciiString is this tree's stand-in name for the same class
 ?releaseBuffer@AsciiString@@IAEXXZ,0x00887940,Ghidra GrabWindowInfo direct callee
 ?releaseBuffer@AsciiString@@QAEXXZ,0x00887940,same body already pinned as ?releaseBuffer@AsciiString@@AAEXXZ; Rva0034E2E0Destructor.cpp made the member public
-?releaseBuffer@BFMERetailAsciiString@@AAEXXZ,0x00887940
-?releaseBuffer@BFMERetailAsciiString@@QAEXXZ,0x00887940,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0051D4A0 calls; autopin
 ?releaseBuffer@BfmeRoadPath@@QAEXXZ,0x00887940,explicit release of the POD getPath temp in addMapObjects; folds with StringBase<char>::releaseBuffer
 ?releaseBuffer@BfmeSelectFriendsUnicodeBase@@AAEXXZ,0x008881D0,TU-scoped BFME UnicodeString release body
 ?releaseBuffer@BfmeShellSchemeString@@AAEXXZ,0x00887940,ShellMenuScheme parser local uses the BFME AsciiString release body
@@ -87387,8 +87362,6 @@ name,address,notes
 ?releaseBuffer@UnicodeString@@IAEXXZ,0x008881D0,retail body called by the GS message-box UnicodeString temporaries
 ?releaseBuffer@ZHUnicodeString@@IAEXXZ,0x008881D0,SelectionTranslator selectFriends UnicodeString release body
 ?releaseBufferCQ@UnicodeString@@QAEXXZ,0x00887940
-?releaseBufferCS@BFMERetailAsciiString@@QAEXXZ,0x00887940
-?releaseBufferDE@BFMERetailAsciiString@@QAEXXZ,0x00887940
 ?releaseBufferDF@UnicodeString@@QAEXXZ,0x00887940
 ?releaseCapture@DirectInputMouse@@UAEXXZ,0x006bba90,vtable-slot ??_7DirectInputMouse@@6B@ slot 16 anchors=11
 ?releaseCell@Pathfinder@@QAEXPAVPathfindCell@@H@Z,0x003F8820,BFME refresh-list cell invalidation helper; address-derived ABI spelling
@@ -87423,7 +87396,6 @@ name,address,notes
 ?remove@Rva000F4250PrototypeCall@@QAEXPAVTeam@@@Z,0x0001E416,Team destructor retail call via proven ILT
 ?remove@Rva007EAServiceList@@QAEXPAVRva00803080@@@Z,0x007EA590,Y2 lane: FESL service-list remove callback called by the 0x00803260 pending-request removal body
 ?remove@Rva00893030Manager@@QAEXPAX@Z,0x00895200,address-derived manager unlink target used by BfmeDropObjectA
-?remove@ScoreScreenRvaTransitionHandlerView@@QAEXVBFMERetailAsciiString@@_N@Z,0x0002D3B2,ILT thunk to 0x0048AFE0; ScoreScreenSystem 0x004E5420 +0x71 removes the ScoreScreenShow transition group through this ILT thunk (retail-layout AsciiString by value)
 ?removeAllSequentialScripts@ScriptEngine@@QAEXPAVObject@@@Z,0x0033C7B0,body behind gen-thunk ?b_0033c7b0@@YAXXZ; reached from 0x002EFAF0 through ILT 0x0003B26E
 ?removeAllSequentialScripts@ScriptEngine@@QAEXPAVTeam@@@Z,0x00040EFD,TEAM_STOP_SEQUENTIAL_SCRIPT canonical tail call through the ILT to the Team overload
 ?removeAllTerrainBibs@BaseHeightMapRenderObjClass@@QAEXXZ,0x0000CC8E,pinharvest x1 (thunk)
@@ -87431,7 +87403,6 @@ name,address,notes
 ?removeAll_TeamReadyQueue@AIPlayer@@QAEXP6AXPAVTeamInQueue@@@Z@Z,0x00012B20,Open-BFME5 AIPlayer destructor ready-queue cleanup callee ilt-verified=T1-access(efp=5.22e-03)
 ?removeApproachPosition@DockUpdateStorage@@QAEXH@Z,0x00010C85,retail DockUpdate approach-vector cleanup helper called by DockUpdate::cancelDock
 ?removeAptObject@WindowManager@@QAEXABVAsciiString@@@Z,0x0001E277,AsciiString alias of the BannerUI removeAptObject ILT; Home dtor removes tooltipPlayerLevelIcon
-?removeAptObject@WindowManager@@QAEXABVBFMERetailAsciiString@@@Z,0x0001E277,BannerUI destructor ILT removes each formatted APT object name
 ?removeBattlePlanBonusesForObject@Player@@QBEXPAVObject@@@Z,0x0002017B,Player::becomingTeamMember direct-call ILT thunk
 ?removeDrawableFromLookupTable@GameClient@@QAEXPAVDrawable@@@Z,0x0004819E,Open-BFME5 setID retail REL32 pin
 ?removeEntry@ProductionUpdate@@AAEXPAVProductionEntry@@@Z,0x0002F3C4,ProductionUpdate destructor queue-drain call target
@@ -88187,7 +88158,6 @@ name,address,notes
 ?rva0082B870@@YAPAURva0077B3F0Node@@PAU1@@Z,0x0082B870,Rva0077B3F0 call-site ABI; +0x3CE REL32 reaches matched STLport tree increment body 0x0082B870
 ?rva0082C6E0CopyValues@@YAPAURva0082C6E0Value@@PAU1@00@Z,0x00018179,0x0082C6E0 vector erase trivial-copy thunk;target=0x00065E30
 ?rva0082C760Acquire@@YAXPAVNodeAllocMutex@_STL@@@Z,0x0082C760,node_alloc real acquire called by _M_acquire_lock
-?rva00851BF0@@YA_NVBFMERetailAsciiString@@0PBD@Z,0x00851BF0,address-derived line filter called with two retail AsciiString values and the line buffer
 ?rva0087E650@GeometryInfo@@QAEXPAURva0087E650Bounds@@@Z,0x0087E650,body 0x0087E650; direct call at calcBoundingStuff 0x0087EE60+0x81 with ecx=this and one pushed stack-buffer pointer; callee ends ret 4 and fills six floats; matches targets/game/reverse/attempts/0x0087e650.cpp decoration; method name unproven so address token kept
 ?rva0087E8D0@GeometryInfo@@QBE_NXZ,0x0087E8D0,address-derived GeometryInfo predicate: full36B body returns shape vector +0x2C/+0x30 (0x24-byte elements) size==1 and shape[0].type==2 (BOX); moveObjectsForConstruction 0x001012B0 calls it on ThingTemplate+0x60 m_geometryInfo where ZH tests getGeomType()==GEOMETRY_BOX
 ?rva0087ED00@GeometryShape@@QBEMXZ,0x0087ED00,body 0x0087ED00; direct call at calcBoundingStuff 0x0087EE60+0x2C with ecx=GeometryShape element (0x24 stride) of vector at GeometryInfo+0x2C; callee plain ret no args returns st0 and never writes edx; method name unproven so address token kept
@@ -88356,8 +88326,6 @@ name,address,notes
 ?set@AsciiStringXK@@QAEXABV1@@Z,0x00887C90,pin
 ?set@AsciiStringYH@@QAEXABV1@@Z,0x00887C90,pin
 ?set@AsciiStringYW@@QAEXPBDH@Z,0x00887D20,pin
-?set@BFMERetailAsciiString@@QAEXABV1@@Z,0x00887C90,additive; same per-TU copy already pinned as ?set@UnicodeString@@QAEXABV1@@Z; used by Condition::ParseConditionDataChunk 0x0035A510
-?set@BFMERetailAsciiString@@QAEXPBDH@Z,0x00887D20,set
 ?set@BFMEWeatherAsciiString@@QAEXPBDH@Z,0x00887D20,Open-BFME5 WeatherSetting two-argument string setter
 ?set@BFMEZBiasSetter@@SAXM@Z,0x00905990,float-ABI shim for BFME's older DX8 Z-bias body called by BaseHeightMapScorchSetZBias
 ?set@BfmeAsciiStringLengthSetter@@QAEXPBDH@Z,0x00887D20,UserPreferences local view for BFME AsciiString pointer-and-length setter
@@ -88429,7 +88397,6 @@ name,address,notes
 ?setButtonImage@BFMERetailCommandButton@@QAEXPBVImage@@@Z,0x0002A7ED,Open-BFME5 ControlBar retail out-of-line button image setter thunk
 ?setCameraTransform@W3DView@@AAEXXZ,0x000312A0,BFME thunk reached by W3DView::setPitch
 ?setCampaign@Glo012F1024Type@@QAEXPAVAsciiString@@@Z,0x00012756,Reviewed3B41A0131B same campaign manager selection by AsciiString; called with MordorCampaign/GondorCampaign
-?setCampaign@ScoreScreenRvaCampaignManagerView@@QAEXVBFMERetailAsciiString@@@Z,0x00013B0B,ILT thunk to 0x005BC5D0; ScoreScreenSystem 0x004E5420 passes a copy of AsciiString::TheEmptyString to CampaignManager::setCampaign through this ILT thunk
 ?setCashValue@SupplyWarehouseDockUpdate@@QAEXH@Z,0x0002EF0F,ScriptActions warehouse-value call reaches the matched body through this ILT
 ?setChunkNumber@NetWrapperCommandMsg@@QAEXI@Z,0x0003AE36,ILT thunk; real body 0xA73F10
 ?setColor@CustomMatchPreferences@@QAEXH@Z,0x0002378B,ILT of CustomMatchPreferences color setter used by 0x005392B0

@@ -325,18 +325,3 @@ void CampaignManager::loadPostProcess( void )
 
 
 //-----------------------------------------------------------------------------
-
-// Callers name these bodies from outside this file differently. A member wrapper would
-// call the body and return, so the jump is written on the symbol itself.
-extern "C" void __cdecl __identifier( "?getCurrentMap@CampaignManager@@QAE?AVAsciiString@@XZ" )();
-// ?getCurrentMap@ScoreScreenRvaCampaignManagerView@@QAE?AVBFMERetailAsciiString@@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "?getCurrentMap@ScoreScreenRvaCampaignManagerView@@QAE?AVBFMERetailAsciiString@@XZ" )()
-{
-	__identifier( "?getCurrentMap@CampaignManager@@QAE?AVAsciiString@@XZ" )();
-}
-extern "C" void __cdecl __identifier( "?setCampaign@CampaignManager@@QAEXVAsciiString@@@Z" )();
-// ?setCampaign@ScoreScreenRvaCampaignManagerView@@QAEXVBFMERetailAsciiString@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "?setCampaign@ScoreScreenRvaCampaignManagerView@@QAEXVBFMERetailAsciiString@@@Z" )()
-{
-	__identifier( "?setCampaign@CampaignManager@@QAEXVAsciiString@@@Z" )();
-}

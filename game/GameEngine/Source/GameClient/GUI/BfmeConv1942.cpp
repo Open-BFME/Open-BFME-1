@@ -3,7 +3,7 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeFindDO@BfmeMapDO@@QAEPAVBfmeEntryDO@@ABVBFMERetailAsciiString@@@Z=??$_M_find@VAsciiString@@@?$hashtable@URva0046A2D0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0046A2D0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0046A2D0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva0046A2D0Value@@@1@ABVAsciiString@@@Z")
+#pragma comment(linker, "/alternatename:?bfmeFindDO@BfmeMapDO@@QAEPAVBfmeEntryDO@@ABVAsciiString@@@Z=??$_M_find@VAsciiString@@@?$hashtable@URva0046A2D0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva0046A2D0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva0046A2D0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva0046A2D0Value@@@1@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeSetDO@BfmeSubDO@@QAEXHHHH@Z=?bfmeGo1043F@BfmeL1043@@QAEXHHHH@Z")
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
