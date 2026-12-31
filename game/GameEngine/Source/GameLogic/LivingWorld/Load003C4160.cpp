@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/stringinline
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/stringinline /D_STLP_NO_EXCEPTIONS
 // stlport
 #include <vector>
 #include "StringInline.h"
