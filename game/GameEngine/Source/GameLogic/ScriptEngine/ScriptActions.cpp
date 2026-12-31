@@ -1,8 +1,6 @@
-// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/partitiondataoutofline /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/scriptenginelayout /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/partitiondataoutofline /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/scriptenginelayout /Iinputs/reference/shims/aicommandoutofline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // These copies are not the retail bodies; keep them off the retail names.
 #define dlink_next_TeamMemberList dlink_next_TeamMemberList_LocalView
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -70,7 +68,6 @@
 #define getName(args) getName(args) const; AsciiString zhInlineWaypointGetName(args)
 #include "GameLogic/TerrainLogic.h"
 #undef getName
-
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -361,16 +358,17 @@ public:
 	virtual Object *getUnitNamed(const AsciiString &name) = 0;
 };
 
-// Retail calls the AsciiString copy constructor out of line where the reference
-// header inlines the addref, so a by-value string argument is built through
-// AsciiString::copyConstructStringBaseArg, which calls StringBase<char>'s
-// out-of-line copy constructor (0x00887B60), the shape retail's compiler saw.
+// Retail calls the string's copy constructor (0x00887B60) out of line for a
+// by-value argument.
+extern "C" void __identifier("??0?$StringBase@D@@AAE@ABV0@@Z")() throw(...);
 class BfmeAsciiStringArg
 {
 public:
-	BfmeAsciiStringArg(const AsciiString &that)
+	__forceinline BfmeAsciiStringArg(const AsciiString &that)
 	{
-		AsciiString::copyConstructStringBaseArg(this, that);
+		union { void (*symbol)(); void (BfmeAsciiStringArg::*member)(const AsciiString &); } call;
+		call.symbol = &__identifier("??0?$StringBase@D@@AAE@ABV0@@Z");
+		(this->*call.member)(that);
 	}
 	~BfmeAsciiStringArg();									///< retail AsciiString destructor 0x00887940
 
@@ -598,35 +596,6 @@ public:
 };
 
 #define BfmeDefeatScreenTable ((unsigned char *)&AsciiString::TheEmptyString)
-
-// The retail one-dword AsciiString, already spelled this way in ControlBar.cpp
-// and elsewhere: BFME releases out of line where the reference header inlines the
-// refcount drop, and its format takes the format string by value as __cdecl.
-class BfmeStringLiteralBase
-{
-	friend class BFMERetailAsciiString;
-
-private:
-	BfmeStringLiteralBase( const char *string );			///< retail 0x00888BC0
-	~BfmeStringLiteralBase();
-};
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString( const char *string )
-	{
-		((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(string);
-	}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	void __cdecl format( BFMERetailAsciiString fmt, ... );
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 // BFME hangs the prototype off Team+0x04 where the reference puts it at +0x08,
 // and the prototype's production priority is at +0x1C8 against +0x100.
@@ -1021,7 +990,6 @@ void ScriptActions::update( void )
 	// Empty for now.  jba.
 }  // end update
 
-
 //-------------------------------------------------------------------------------------------------
 /** closeWindows */
 //-------------------------------------------------------------------------------------------------
@@ -1079,11 +1047,11 @@ void ScriptActions::doVictory( void )
 			((BfmeGameClientDefeatScreen *)ThePlayerList)->m_defeatScreenHolder;
 		if (TheVictoryConditions && holder)
 		{
-			BFMERetailAsciiString cheer( holder->m_window &&
+			AsciiString cheer( holder->m_window &&
 				((BfmeGameWindowExistingState *)holder->m_window)->m_existingState
 				? "Gui_VictoryCheerEvil" : "Gui_VictoryCheerGood" );
-			BFMERetailAsciiString screen( "Gui_VictoryScreen" );
-			BFMERetailAsciiString eventName( BfmeShouldShowGameOverEvent()
+			AsciiString screen( "Gui_VictoryScreen" );
+			AsciiString eventName( BfmeShouldShowGameOverEvent()
 				? "APT:EndGameOver" : "APT:EndVictorious" );
 			((BfmeVictoryConditionsVtbl *)TheVictoryConditions)->showScreen(
 				*(const AsciiString *)&eventName,
@@ -1109,8 +1077,8 @@ void ScriptActions::doDefeat( void )
 			((BfmeGameClientDefeatScreen *)ThePlayerList)->m_defeatScreenHolder;
 		if (TheVictoryConditions && holder)
 		{
-			BFMERetailAsciiString screen( "Gui_DefeatScreen" );
-			BFMERetailAsciiString eventName( BfmeShouldShowGameOverEvent()
+			AsciiString screen( "Gui_DefeatScreen" );
+			AsciiString eventName( BfmeShouldShowGameOverEvent()
 				? "APT:EndGameOver" : "APT:EndDefeat" );
 			GameWindow *existingWindow = holder->m_window;
 			((BfmeVictoryConditionsVtbl *)TheVictoryConditions)->showScreen(
@@ -1139,8 +1107,8 @@ void ScriptActions::doLocalDefeat( void )
 			((BfmeGameClientDefeatScreen *)ThePlayerList)->m_defeatScreenHolder;
 		if (holder)
 		{
-			BFMERetailAsciiString screen( "Gui_DefeatScreen" );
-			BFMERetailAsciiString eventName( "APT:EndDefeat" );
+			AsciiString screen( "Gui_DefeatScreen" );
+			AsciiString eventName( "APT:EndDefeat" );
 			GameWindow *existingWindow = holder->m_window;
 			((BfmeVictoryConditionsVtbl *)TheVictoryConditions)->showScreen(
 				*(const AsciiString *)&eventName,
@@ -1176,7 +1144,6 @@ void ScriptActions::doPlaySoundEffect(const AsciiString& sound)
 	audioEvent.setPlayerIndex(ThePlayerList->getLocalPlayer()->getPlayerIndex());
 	TheAudio->addAudioEvent( &audioEvent );
 }  
-
 
 //-------------------------------------------------------------------------------------------------
 /** doPlaySoundEffectAt */
@@ -1215,7 +1182,6 @@ void ScriptActions::doEnableObjectSound(const AsciiString& objectName, Bool enab
 
   drawable->enableAmbientSoundFromScript( enable );
 }	
-
 
 //-------------------------------------------------------------------------------------------------
 /** doDamageTeamMembers */
@@ -1541,7 +1507,6 @@ void ScriptActions::doCreateReinforcements(const AsciiString& team, const AsciiS
 	TeamPrototype *theTeamProto = TheTeamFactory->findTeamPrototype( team );
 	Coord3D destination;
 
-
 	Bool needToMoveToDestination = false;
 	//Validate the waypoint
 	Waypoint *way = TheTerrainLogic->getWaypointByName(waypoint); 
@@ -1629,7 +1594,6 @@ void ScriptActions::doCreateReinforcements(const AsciiString& team, const AsciiS
 					pos.z = TheTerrainLogic->getGroundHeight(pos.x, pos.y);
 					obj->setPosition( &pos );
 					obj->setOrientation(0.0f);
-          
 
 				}  // end if
 			}
@@ -1761,7 +1725,6 @@ void ScriptActions::doCreateReinforcements(const AsciiString& team, const AsciiS
 			}
 		}
 	}
-
 
 	if (theTeam) 
 	{
@@ -2067,7 +2030,6 @@ void ScriptActions::doBuildUpgrade(const AsciiString& player, const AsciiString&
 	}
 }
 
-
 //-------------------------------------------------------------------------------------------------
 /** doBuildBaseDefense */
 //-------------------------------------------------------------------------------------------------
@@ -2093,7 +2055,6 @@ void ScriptActions::doBuildBaseStructure(const AsciiString& buildingType, Bool f
 		thePlayer->buildBaseDefenseStructure(buildingType, flank);
 	}
 }
-
 
 //-------------------------------------------------------------------------------------------------
 /** createUnitOnTeamAt */
@@ -2210,7 +2171,7 @@ public:
 	virtual void _se70_1a() = 0;
 	virtual void _se70_1b() = 0;
 	virtual Bool didUnitExist( const AsciiString &unitName ) = 0;
-	virtual void addObjectToCache( Object *pNewObject, const BFMERetailAsciiString &name = "" ) = 0;
+	virtual void addObjectToCache( Object *pNewObject, const AsciiString &name = "" ) = 0;
 	virtual void _se78_00() = 0;
 	virtual void transferObjectName( const AsciiString &unitName, Object *pNewObject ) = 0;
 };
@@ -2276,7 +2237,7 @@ void Rva002F8FD0ScriptActions::createObject(const AsciiString& objectName, const
 		pOldObj = ((BfmeScriptEngineVtbl_6c *)TheScriptEngine)->getUnitNamedByValue(objectName);
 
 		if (pOldObj && !((BfmeCreatedObject *)pOldObj)->isEffectivelyDead()) {
-			BFMERetailAsciiString str = "WARNING - Object with name ";
+			AsciiString str = "WARNING - Object with name ";
 			((BfmeIltConcat *)&str)->concatString(objectName);
 			((BfmeIltConcat *)&str)->concatChars(" already exists. Failed Create.");
 			TheScriptEngine->AppendDebugMessage((const AsciiString &)str, false);
@@ -2288,7 +2249,7 @@ void Rva002F8FD0ScriptActions::createObject(const AsciiString& objectName, const
 	Team *theTeam = ((BfmeScriptEngineVtbl_44 *)TheScriptEngine)->getTeamNamed(teamName, TRUE);
 	if (theTeam == NULL) {
 		{
-			BFMERetailAsciiString str = "***WARNING - Team not found:***";
+			AsciiString str = "***WARNING - Team not found:***";
 			TheScriptEngine->AppendDebugMessage((const AsciiString &)str, false);
 		}
 		TheScriptEngine->AppendDebugMessage(teamName, true);
@@ -2329,7 +2290,7 @@ void ScriptActions::createUnitOnTeamAt(const AsciiString& unitName, const AsciiS
 	Object* pOldObj = ((BfmeScriptEngineVtbl_6c *)TheScriptEngine)->getUnitNamedByValue(unitName);
 
 	if (pOldObj && !((BfmeCreatedObject *)pOldObj)->isEffectivelyDead()) {
-		BFMERetailAsciiString str = "WARNING - Object with name ";
+		AsciiString str = "WARNING - Object with name ";
 		((BfmeConcatShim *)&str)->concat(bfmeStringChars(unitName), bfmeStringLength(unitName));
 		((BfmeConcatShim *)&str)->concat(" already exists. Failed Create.", 31);
 		TheScriptEngine->AppendDebugMessage((const AsciiString &)str, false);
@@ -2343,7 +2304,7 @@ void ScriptActions::createUnitOnTeamAt(const AsciiString& unitName, const AsciiS
 		// The warning string dies before the team name goes out, so it needs a
 		// scope of its own.
 		{
-			BFMERetailAsciiString str = "***WARNING - Team not found:***";
+			AsciiString str = "***WARNING - Team not found:***";
 			TheScriptEngine->AppendDebugMessage((const AsciiString &)str, false);
 		}
 		TheScriptEngine->AppendDebugMessage(teamName, true);
@@ -2494,7 +2455,6 @@ void ScriptActions::updateNamedSetAttitude(const AsciiString& unitName, Int atti
 // Body in ScriptActions_doTeamAttackNamed_Thunk.cpp (exact 144B retail @ 0x2F95A0).
 // Queue RVA 0x3992C6 was INSIDE already-matched logicMessageDispatcher (misplaced drift).
 
-
 //-------------------------------------------------------------------------------------------------
 /** doLoadAllTransports */
 //-------------------------------------------------------------------------------------------------
@@ -2539,7 +2499,6 @@ void ScriptActions::doNamedExitAll(const AsciiString& unitName)
 // ScriptActions::doTeamExitAll(const AsciiString& teamName)
 // Body in ScriptActionsTeamOrders.cpp (exact NB retail).
 
-
 //-------------------------------------------------------------------------------------------------
 /** doNamedSetGarrisonEvacDisposition */
 //-------------------------------------------------------------------------------------------------
@@ -2558,9 +2517,6 @@ void ScriptActions::doNamedSetGarrisonEvacDisposition(const AsciiString& unitNam
     // since only 1(EVAC_TO_LEFT) and 2(EVAC_TO_RIGHT) differ from default case
 
 }
-
-
-
 
 //-------------------------------------------------------------------------------------------------
 /** doNamedFollowWaypoints */
@@ -3026,7 +2982,7 @@ void ScriptActions::doTeamIncreasePriority(const AsciiString& teamName)
 		return;
 	}
 	theTeamProto->increaseAIPriorityForSuccess();
-	BFMERetailAsciiString msg;
+	AsciiString msg;
 	msg.format("Team '%s' priority increased to %d for success.", bfmeStringChars(teamName), ((const BfmeTeamPrototypeFields *)theTeamProto)->m_productionPriority);
 	TheScriptEngine->AppendDebugMessage(*(const AsciiString *)&msg, false);
 
@@ -3533,7 +3489,6 @@ void ScriptActions::doRevealMapEntire(const AsciiString& playerName)
 class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
-
 void ScriptActions::doRevealMapEntirePermanently( Bool reveal, const AsciiString& playerName )
 {
 	PlayerMaskType mask = ((BfmeScriptEngine_getPlayerMaskFromAsciiString *)TheScriptEngine)
@@ -3739,7 +3694,6 @@ void ScriptActions::doIdleAllPlayerUnits(const AsciiString& playerName)
 // ?doAmbientSoundsPause@ScriptActions@@IAEX_N@Z
 // Body in game/masm_dumps/ScriptActions_doAmbientSoundsPause.asm (exact 30B retail).
 
-
 //-------------------------------------------------------------------------------------------------
 /** doMusicTrackChange */
 //-------------------------------------------------------------------------------------------------
@@ -3821,7 +3775,6 @@ void ScriptActions::doTeamGarrisonNearestBuilding(const AsciiString& teamName)
 		return;
 	}
 
-
 	PartitionFilter *filters[16];
 	Int count = 0;
 
@@ -3847,7 +3800,6 @@ void ScriptActions::doTeamGarrisonNearestBuilding(const AsciiString& teamName)
 	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(leader, REALLY_FAR, FROM_CENTER_3D, filters, ITER_SORTED_NEAR_TO_FAR);
 	MemoryPoolObjectHolder hold(iter);
 
-	
 	// here's what we do. Find out how many slots each building has open, and tell each unit individually to 
 	// garrison a specific building. We won't use the partition solver because we've already done most of the work
 	
@@ -3935,7 +3887,6 @@ void ScriptActions::doUnitGarrisonNearestBuilding(const AsciiString& unitName)
 		return;
 	}
 
-
 	PartitionFilter *filters[16];
 	Int count = 0;
 
@@ -3944,7 +3895,6 @@ void ScriptActions::doUnitGarrisonNearestBuilding(const AsciiString& unitName)
 
 	PartitionFilterSameMapStatus filterMapStatus(theUnit);
 	filters[ count++ ] = &filterMapStatus;
-
 
 	PartitionFilterAcceptByKindOf f2( MAKE_KINDOF_MASK( KINDOF_FS_INTERNET_CENTER ), KINDOFMASK_NONE );
 	PartitionFilterRejectByKindOf f3( MAKE_KINDOF_MASK( KINDOF_FS_INTERNET_CENTER ), KINDOFMASK_NONE );
@@ -4327,7 +4277,6 @@ void ScriptActions::doWeather(Bool showWeather)
 //-------------------------------------------------------------------------------------------------
 // ?doFreezeTime@ScriptActions@@IAEXXZ
 // Body in ScriptActions_doFreezeTime.asm (exact 11B @ 0x2EF680).
-
 
 //-------------------------------------------------------------------------------------------------
 /** Unfreeze time */
@@ -4874,7 +4823,6 @@ void ScriptActions::doTeamUseCommandButtonAbilityAtWaypoint( const AsciiString& 
 		return;
 	}
 
-
 	AIGroup* theGroup = TheAI->createGroup();
 	if( !theGroup ) 
 	{
@@ -4885,10 +4833,6 @@ void ScriptActions::doTeamUseCommandButtonAbilityAtWaypoint( const AsciiString& 
 	
 	theGroup->groupDoCommandButtonAtPosition( commandButton, pWaypoint->getLocation(), CMD_FROM_SCRIPT );
 }
-
-		
-
-
 
 //-------------------------------------------------------------------------------------------------
 /** doRadarRefresh */
@@ -4907,7 +4851,6 @@ void ScriptActions::doRadarRefresh( void )
 {
 	((BfmeRadarVtableLayout *)TheRadar)->refreshTerrain(TheTerrainLogic);
 }
-
 
 //-------------------------------------------------------------------------------------------------
 /** doCameraTetherNamed */
@@ -5084,7 +5027,6 @@ void ScriptActions::doUnitStopSequentialScript(const AsciiString& unitName)
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions_doTeamStopSequentialScript_Thunk.cpp
 // ?doTeamStopSequentialScript@ScriptActions@@IAEXABVAsciiString@@@Z: retail body 0x002F4FF0 lives in game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActionsNamedTeam.cpp; the Zero Hour body here was a second strong definition.
-
 
 //-------------------------------------------------------------------------------------------------
 /** doUnitGuardForFramecount */
@@ -5960,7 +5902,6 @@ void ScriptActions::doPlayerSetScienceAvailability( const AsciiString& playerNam
 // Body in ScriptActionsDoNamedEmoticonThunk.cpp (exact 66B retail @ 0x2F04F0;
 // queue 0x9DE812 was profiler FUN float math, not this action).
 
-
 //-------------------------------------------------------------------------------------------------
 // if addObject, we're adding an object to a list. If not addObject, we're removing the associated 
 // object.
@@ -6186,13 +6127,10 @@ extern "C" void _ReadWriteBarrier(void);
 // matching buttons from the primary command set and from related behavior
 // module command sets.
 
-
-
 class CommandButton;
 class CommandSet;
 class ThingTemplate;
 class ThingFactory;
-
 
 // BFME compares the string at CommandButton+0x0C; only ZH names it m_name.
 class Rva002FC570CommandButtonName
@@ -6204,9 +6142,6 @@ private:
 	unsigned char m_beforeName[0x0c];
 	AsciiString m_0C;
 };
-
-
-
 
 extern ThingFactory *TheThingFactory;
 extern ControlBar *TheControlBar;
@@ -6254,7 +6189,6 @@ public:
 	virtual const void *getRelatedOwner() const = 0;
 };
 
-
 class Rva002FC570ThingTemplate
 {
 public:
@@ -6276,7 +6210,6 @@ struct Rva002FC570AsciiStringData
 };
 
 extern const char g_bfmeEmptyAscii[];	// retail 0x0107388B (data_rows)
-
 
 // Keep the button subobject address live until after the second lookup.  The
 // retail sequence adds +0x0c to that pointer before loading its AsciiString
@@ -6307,7 +6240,6 @@ static __forceinline Int bfmeCompareCommandButton(const CommandButton *button,
 		return result;
 	return (Int)buttonLength - (Int)requestedLength;
 }
-
 
 // ?doRemoveCommandBarButton@ScriptActions@@IAEXABVAsciiString@@0@Z
 void ScriptActions::doRemoveCommandBarButton(const AsciiString &buttonName,
@@ -6383,9 +6315,6 @@ void ScriptActions::doRemoveCommandBarButton(const AsciiString &buttonName,
 		count = end - nugget;
 	} while (index < count);
 }
-
-
-
 
 //-------------------------------------------------------------------------------------------------
 // BFME's script-only command slot ceiling is 20; ZH's ControlBar.h says 18. Kept
@@ -6609,8 +6538,6 @@ void ScriptActions::doChooseVictimAlwaysUsesNormal(Bool enable)
 	((BfmeScriptEngineChooseVictim *)TheScriptEngine)->m_ChooseVictimAlwaysUsesNormal = enable;
 }
 
-
-
 //-------------------------------------------------------------------------------------------------
 // ?doNamedSetTrainHeld@ScriptActions@@ present-unmatched
 void ScriptActions::doNamedSetTrainHeld( const AsciiString &locoName, const Bool set )
@@ -6629,7 +6556,6 @@ void ScriptActions::doNamedSetTrainHeld( const AsciiString &locoName, const Bool
     
 	}
 }
-
 
 //-------------------------------------------------------------------------------------------------
 /** Execute an action */

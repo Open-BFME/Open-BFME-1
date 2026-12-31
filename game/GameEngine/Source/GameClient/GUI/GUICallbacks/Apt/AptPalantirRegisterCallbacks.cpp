@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // AptPalantir's one-time callback registration.  The callback names and
 // handlers are retained from the retail string/data cross-references; the
@@ -12,17 +10,6 @@
 #include "../../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?bfmeGoFV@BfmeThingFV@@QAEXHHH@Z" )() throw( ... );
 extern "C" void __identifier( "?bfmeGoDD@BfmeThingDD@@QAEXHHHH@Z" )() throw( ... );
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 typedef void (__cdecl *BannerAptCallback)();
 
@@ -114,9 +101,17 @@ public:
 	#undef WINDOW_MANAGER_SLOT
 	virtual int loadAptWindow( AsciiString directory, AsciiString file,
 		int unknown1, int unknown2, int unknown3 ) = 0;
-	void registerAptCallback( const BFMERetailAsciiString &name,
-		BannerAptCallbackHolder callback );
 };
+// Retail registers through ILT 0x00023083. The class of the callback holder is not
+// known, so the call names the thunk.
+extern void j_00023083();
+typedef void ( WindowManager::*RegisterAptCallbackFn )( const AsciiString &, BannerAptCallbackHolder );
+static __forceinline RegisterAptCallbackFn registerAptCallbackFn()
+{
+	union { void ( *symbol )(); RegisterAptCallbackFn member; } call;
+	call.symbol = j_00023083;
+	return call.member;
+}
 
 // Retail calls these three registration entry points through ILT thunks, so the
 // call sites name the thunks directly instead of a member of WindowManager.
@@ -179,82 +174,82 @@ void d_00565f30()
 
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnInitialized" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnInitialized" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0001f62c ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnClosed" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnClosed" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_00034022 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnAlert" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnAlert" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_000127ba ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnCommand" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnCommand" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_00001942 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnRollOverBttnCommand" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnRollOverBttnCommand" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_00020428 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnSkillUpgrade" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnSkillUpgrade" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0003b0c5 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnSpell" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnSpell" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0003f6e8 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnSpellStore" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnSpellStore" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_00041597 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnOptions" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnOptions" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_00048c07 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnHeroSelect" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnHeroSelect" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0004a606 ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnSpellBookUIShown" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnSpellBookUIShown" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0002f01d ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnRegionPortraitClosed" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnRegionPortraitClosed" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			reinterpret_cast<BannerAptCallback>( &j_0001cff3 ) );
 	}
 
 	{
 		const char *playerSide = g_012B7D7C;
-		BFMERetailAsciiString name( playerSide );
+		AsciiString name( playerSide );
 		typedef void (WindowManager::*RegisterPalantirPlayerSideFn)(
-			const BFMERetailAsciiString &, int, PalantirPlayerSideHolder );
+			const AsciiString &, int, PalantirPlayerSideHolder );
 		union { void (*fn)(); RegisterPalantirPlayerSideFn call; }
 			registerPalantirPlayerSide = { j_0003a0bc };
 		(g_rva012F19E8WindowManager->*registerPalantirPlayerSide.call)( name, 0,
@@ -262,37 +257,37 @@ void d_00565f30()
 	}
 
 	typedef void (WindowManager::*RegisterPalantirCallbackFn)(
-		const BFMERetailAsciiString &, PalantirCallbackHolder );
+		const AsciiString &, PalantirCallbackHolder );
 	union { void (*fn)(); RegisterPalantirCallbackFn call; }
 		registerPalantirCallback = { j_00026328 };
 
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::RenderRadar" );
+		AsciiString name( "AptPalantir::RenderRadar" );
 		(g_rva012F19E8WindowManager->*registerPalantirCallback.call)( name,
 			PalantirFunctorSlot( reinterpret_cast<void *>( &j_00044544 ) ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::RenderRadarViewBox" );
+		AsciiString name( "AptPalantir::RenderRadarViewBox" );
 		(g_rva012F19E8WindowManager->*registerPalantirCallback.call)( name,
 			PalantirFunctorSlot( reinterpret_cast<void *>( &j_00019501 ) ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::ClipRadar" );
+		AsciiString name( "AptPalantir::ClipRadar" );
 		(g_rva012F19E8WindowManager->*registerPalantirCallback.call)( name,
 			PalantirFunctorSlot( reinterpret_cast<void *>( &j_0003e4e6 ) ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::RenderMovie" );
+		AsciiString name( "AptPalantir::RenderMovie" );
 		(g_rva012F19E8WindowManager->*registerPalantirCallback.call)( name,
 			PalantirFunctorSlot( reinterpret_cast<void *>( &j_0001a0f0 ) ) );
 	}
 	if( g_rva012F19E8WindowManager )
 	{
-		BFMERetailAsciiString name( "AptPalantir::RenderGlobe" );
+		AsciiString name( "AptPalantir::RenderGlobe" );
 		(g_rva012F19E8WindowManager->*registerPalantirCallback.call)( name,
 			PalantirFunctorSlot( reinterpret_cast<void *>( &j_0002d09c ) ) );
 	}

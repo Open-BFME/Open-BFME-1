@@ -1,21 +1,10 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // BFME registers two global callbacks for BannerUI.apt once the window manager
 // exists.  The callback holder owns the retail ref-counted wrapper created by
 // the one-argument constructor at 0x0085FC20.
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 typedef void (__cdecl *BannerAptCallback)();
 
@@ -31,9 +20,17 @@ private:
 class WindowManager
 {
 public:
-	void registerAptCallback( const BFMERetailAsciiString &name,
-		BannerAptCallbackHolder callback );
 };
+// Retail registers through ILT 0x00023083. The class of the callback holder is not
+// known, so the call names the thunk.
+extern void j_00023083();
+typedef void ( WindowManager::*RegisterAptCallbackFn )( const AsciiString &, BannerAptCallbackHolder );
+static __forceinline RegisterAptCallbackFn registerAptCallbackFn()
+{
+	union { void ( *symbol )(); RegisterAptCallbackFn member; } call;
+	call.symbol = j_00023083;
+	return call.member;
+}
 
 // Retail 0x012F19E8 is ?g_rva012F19E8WindowManager@@3PAVWindowManager@@A
 // (data_rows.csv, GUI/WindowManager.cpp); g_theWindowManager was only a pin.
@@ -48,15 +45,15 @@ void registerBannerAptCallbacks()
 	if( g_theWindowManager && !g_bannerAptCallbacksRegistered )
 	{
 		{
-			BFMERetailAsciiString name( "AptBannerUI::OnInitialized" );
-			g_theWindowManager->registerAptCallback(
+			AsciiString name( "AptBannerUI::OnInitialized" );
+			( g_theWindowManager->*registerAptCallbackFn() )(
 				name, bannerAptOnInitialized );
 		}
 
 		if( g_theWindowManager )
 		{
-			BFMERetailAsciiString name( "AptBannerUI::OnBttnBanner" );
-			g_theWindowManager->registerAptCallback(
+			AsciiString name( "AptBannerUI::OnBttnBanner" );
+			( g_theWindowManager->*registerAptCallbackFn() )(
 				name, bannerAptOnButton );
 		}
 
@@ -65,6 +62,5 @@ void registerBannerAptCallbacks()
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?registerAptCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VBannerAptCallbackHolder@@@Z=?bindShown@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z")
 #pragma comment(linker, "/alternatename:?bannerAptOnButton@@YAXXZ=?bfmeGoDXI@@YAXPAX@Z")
 #pragma comment(linker, "/alternatename:?bannerAptOnInitialized@@YAXXZ=?Rva0050D3B0@@YAXXZ")

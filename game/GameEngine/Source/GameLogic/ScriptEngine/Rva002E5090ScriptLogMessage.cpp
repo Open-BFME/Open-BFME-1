@@ -17,12 +17,18 @@ inline __declspec(noinline) const T *StringBase<T>::reverseFind(T c) const
     return 0;
 }
 
-
 extern "C" void __cdecl __identifier("??0AsciiString@@QAE@XZ")() throw(...);
-class BFMERetailAsciiString
+// Retail calls the out-of-line string destructor here, through ILT 0x0000D828.
+extern "C" void __identifier("??1AsciiString@@QAE@XZ")() throw(...);
+class OutOfLineString
 {
 public:
-    ~BFMERetailAsciiString();
+    __forceinline void destroy()
+    {
+        union { void (*raw)(void); void (OutOfLineString::*member)(void); } call;
+        call.raw = &__identifier("??1AsciiString@@QAE@XZ");
+        (this->*call.member)();
+    }
 };
 struct Rva002E5090CtorCall {};
 typedef void (Rva002E5090CtorCall::*Rva002E5090Ctor)(void);
@@ -43,7 +49,7 @@ public:
     // out-of-line string destructor through its ILT 0x0000D828.
     __forceinline ~Rva002E5090StaticMessage()
     {
-        ((BFMERetailAsciiString *)this)->~BFMERetailAsciiString();
+        ((OutOfLineString *)this)->destroy();
     }
     void *m_data;
 };

@@ -9,52 +9,18 @@
 // recovered and therefore remains address-derived, matching its siblings.
 //
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #define _STLP_NO_EXCEPTIONS 1
 #include "Common/STLTypedefs.h"
 #include <hash_map>
 
-class BFMERetailAsciiString
+class BfmeItemAM;
+
+class Rva0060AA10Owner
 {
 public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	bool operator==(const BFMERetailAsciiString &other) const
-	{
-		return strcmp((const char *)m_bfmeBufXB, (const char *)other.m_bfmeBufXB) == 0;
-	}
-
-	void *m_bfmeBufXB;
-
-private:
-	void releaseBuffer();
-};
-
-namespace rts
-{
-	template<> struct hash<BFMERetailAsciiString>
-	{
-		size_t operator()(BFMERetailAsciiString ast) const
-		{
-			std::hash<const char *> tmp;
-			return tmp((const char *)ast.m_bfmeBufXB);
-		}
-	};
-}
-
-extern "C" void __identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ")() throw(...);
-class BfmeItemAM
-{
-public:
-	__forceinline BFMERetailAsciiString getName()
-	{
-		union { void (*symbol)(); BFMERetailAsciiString (BfmeItemAM::*member)(); } call;
-		call.symbol = &__identifier("?getName@Rva0060AA10Owner@@QAE?AVAsciiString@@XZ");
-		return (this->*call.member)();
-	}
+	AsciiString getName();
 };
 
 class Rva00618600Poly
@@ -65,8 +31,11 @@ public:
 	unsigned char m_pad[0x24];
 };
 
-typedef _STL::hash_map<BFMERetailAsciiString, Rva00618600Poly *,
-	rts::hash<BFMERetailAsciiString>, _STL::equal_to<BFMERetailAsciiString> > Rva00616240Map;
+// The matched operator[] (0x006151B0) spells the mapped pointer as this four-byte type.
+enum Rva00614D10Mapped {};
+
+typedef _STL::hash_map<AsciiString, Rva00614D10Mapped,
+	rts::hash<AsciiString>, _STL::equal_to<AsciiString> > Rva00616240Map;
 
 class BfmeLivingWorldManager
 {
@@ -83,11 +52,11 @@ void BfmeLivingWorldManager::rva00616240(BfmeItemAM *item, int which, int second
 	if (item == 0)
 		return;
 
-	BFMERetailAsciiString key = item->getName();
+	AsciiString key = reinterpret_cast<Rva0060AA10Owner *>(item)->getName();
 
 	if (m_objects.find(key) == m_objects.end())
 	{
 		Rva00618600Poly *poly = new Rva00618600Poly(which, (int)item, second);
-		m_objects[key] = poly;
+		m_objects[key] = (Rva00614D10Mapped)(int)poly;
 	}
 }

@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/asciistring_outofline /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
@@ -155,7 +155,6 @@ GameWindow *listboxAcademyWindowScoreScreen = NULL;
 NameKeyType staticTextAcademyTitleID = NAMEKEY_INVALID;
 GameWindow *staticTextAcademyTitle = NULL;
 
-
 std::string LastReplayFileName;
 static Bool canSaveReplay = FALSE;
 extern void PopupReplayUpdate(WindowLayout *layout, void *userData);
@@ -205,7 +204,6 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 
 // Retail implementation is in ScoreScreenStartNextCampaignGame.cpp.
 void startNextCampaignGame(void);
-
 
 void ScoreScreenEnableControls(Bool enable)
 {
@@ -347,7 +345,6 @@ void ScoreScreenInit( WindowLayout *layout, void *userData )
 		buttonSaveReplay->winHide(TRUE);
 	}
 
-
 	// Make Sure the layout is visible
 	layout->hide( FALSE );
 
@@ -480,45 +477,12 @@ WindowMsgHandledType ScoreScreenInput( GameWindow *window, UnsignedInt msg,
 // ?ScoreScreenSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z  retail 0x004E5420, 1170 B.
 // Identity: the retail GUI function table entry at VA 0x012A96C0 pairs the string
 // "ScoreScreenSystem" (VA 0x010872DC) with ILT thunk 0x0043B0DE, which jumps here.
-// BFME string facades below are TU-local views of StringBase<T> (header {int ref_count;
-// ushort length; ushort capacity; T data[]}). Retail calls StringBase<WideChar>::isEmpty out of
-// line in the emote path but tests the ushort length inline at GEM_EDIT_DONE, and expands
-// UnicodeString::str() inline for the buddy-request text.
-
-// TU-local view of BFME's StringBase<T> (game/Libraries/Source/WWVegas/WWLib/string_base.h):
-// the same members, access and 8-byte header. That header befriends AsciiString and
-// UnicodeString, which in this TU are the Zero Hour classes, so the retail-layout string views
-// below are befriended here instead.
-extern const unsigned short BFMEEmptyUnicodeString;
-
-template <typename T> class StringBase
+// Retail calls StringBase<WideChar>::isEmpty out of line in the emote path but tests the
+// length inline at GEM_EDIT_DONE.
+template <> inline bool StringBase<WideChar>::isNotEmpty() const
 {
-	friend class BFMERetailAsciiString;
-	friend class ScoreScreenRvaUnicodeString;
-
-public:
-	bool isEmpty() const;
-	void set( const StringBase<T> &src );
-	void trim();
-
-private:
-	StringBase() : m_data( 0 ) {}
-	StringBase( const T *str );
-	StringBase( const StringBase<T> &src );
-	~StringBase() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-
-	struct Header
-	{
-		int ref_count;
-		unsigned short length;
-		unsigned short capacity;
-		T data[1];
-	};
-
-	Header *m_data;
-};
+	return m_data && m_data->length;
+}
 
 class ScoreScreenRvaWindowLayoutView
 {
@@ -529,59 +493,6 @@ public:
 	virtual void runShutdown( void *userData ) = 0;
 	virtual void hide( Bool hidden ) = 0;
 	virtual void bringForward( void ) = 0;
-};
-
-// BFME UnicodeString over StringBase<WideChar>.
-class ScoreScreenRvaUnicodeString : private StringBase<WideChar>
-{
-public:
-	ScoreScreenRvaUnicodeString() : StringBase<WideChar>() {}
-	ScoreScreenRvaUnicodeString( const ScoreScreenRvaUnicodeString &other )
-		: StringBase<WideChar>( other ) {}
-	~ScoreScreenRvaUnicodeString() {}
-	using StringBase<WideChar>::set;
-	using StringBase<WideChar>::trim;
-	using StringBase<WideChar>::isEmpty;
-	// Inline length view; retail compares the ushort length field directly.
-	unsigned short getLength( void ) const
-	{
-		return m_data ? m_data->length : (unsigned short)0;
-	}
-	const WideChar *str( void ) const
-	{
-		return m_data ? m_data->data : (const WideChar *)((const char *)&BFMEEmptyUnicodeString);
-	}
-};
-
-// BFME AsciiString over StringBase<char>; the name is the shared retail-layout view whose
-// constructor, destructor and format pins already exist.
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString() : StringBase<char>() {}
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const BFMERetailAsciiString &other ) : StringBase<char>( other ) {}
-	~BFMERetailAsciiString() {}
-	void __cdecl format( BFMERetailAsciiString format, ... );
-	using StringBase<char>::isEmpty;
-	const char *str( void ) const
-	{
-		return m_data ? m_data->data : "";
-	}
-};
-
-// GameWindowTransitionsHandler::remove (0x0048AFE0) taking the retail-layout string by value.
-class ScoreScreenRvaTransitionHandlerView
-{
-public:
-	void remove( BFMERetailAsciiString groupName, Bool skipPending );
-};
-
-class ScoreScreenRvaCampaignManagerView
-{
-public:
-	void setCampaign( BFMERetailAsciiString campaign );
-	BFMERetailAsciiString getCurrentMap( void );
 };
 
 // Address-derived name of the retail callback registration helper (pinned at ILT 0x0002FCB1).
@@ -601,11 +512,11 @@ public:
 	virtual void slot28( void ) = 0; virtual void slot2C( void ) = 0;
 	virtual void slot30( void ) = 0; virtual void slot34( void ) = 0;
 	virtual void slot38( void ) = 0; virtual void slot3C( void ) = 0;
-	virtual void RequestChat( ScoreScreenRvaUnicodeString message, int format ) = 0;
+	virtual void RequestChat( UnicodeString message, int format ) = 0;
 };
 
 // BFME keeps GadgetTextEntrySetText out of line (0x0047E5B0, ILT 0x0000C874).
-extern "C" void __cdecl __identifier("?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")( GameWindow *window, ScoreScreenRvaUnicodeString text ) throw(...);
+extern "C" void __cdecl __identifier("?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")( GameWindow *window, UnicodeString text ) throw(...);
 #define GadgetTextEntrySetText __identifier("?GadgetTextEntrySetText@@YAXPAVGameWindow@@VUnicodeString@@@Z")
 
 class ScoreScreenRvaGameSpyInfoView
@@ -650,7 +561,7 @@ public:
 WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 	WindowMsgData mData1, WindowMsgData mData2 )
 {
-	ScoreScreenRvaUnicodeString txtInput;
+	UnicodeString txtInput;
 	register GameWindow *control = (GameWindow *)mData1;
 
 	switch( msg )
@@ -669,16 +580,16 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 
 		case GBM_SELECTED:
 		{
-			((ScoreScreenRvaTransitionHandlerView *)TheTransitionHandler)->remove(
-				BFMERetailAsciiString("ScoreScreenShow"), TRUE);
+			TheTransitionHandler->remove(
+				AsciiString("ScoreScreenShow"), TRUE);
 			ReplayWasPressed = FALSE;
 
 			Int controlID = control->winGetWindowId();
 			if( controlID == buttonOkID )
 			{
 				TheShell->pop();
-				((ScoreScreenRvaCampaignManagerView *)TheCampaignManager)->setCampaign(
-					*(const BFMERetailAsciiString *)&AsciiString::TheEmptyString);
+				TheCampaignManager->setCampaign(
+					AsciiString::TheEmptyString);
 			}
 			else if ( controlID == buttonContinueID )
 			{
@@ -686,8 +597,8 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 					ReplayWasPressed = TRUE;
 				if( screenType == SCORESCREEN_SINGLEPLAYER)
 				{
-					BFMERetailAsciiString mapName =
-						((ScoreScreenRvaCampaignManagerView *)TheCampaignManager)->getCurrentMap();
+					AsciiString mapName =
+						TheCampaignManager->getCurrentMap();
 					if( mapName.isEmpty() )
 					{
 						ReplayWasPressed = FALSE;
@@ -717,19 +628,19 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 			}
 			else if ( controlID == buttonEmoteID )
 			{
-				txtInput.set(*(const StringBase<WideChar> *)&GadgetTextEntryGetText( textEntryChat ));
+				txtInput.set( GadgetTextEntryGetText( textEntryChat ) );
 				GadgetTextEntrySetText( textEntryChat,
-					*(const ScoreScreenRvaUnicodeString *)&UnicodeString::TheEmptyString );
+					*(const UnicodeString *)&UnicodeString::TheEmptyString );
 				txtInput.trim();
 				if (!txtInput.isEmpty())
 					if(TheLAN)
 						((ScoreScreenRvaLanApiView *)TheLAN)->RequestChat(
-							(ScoreScreenRvaUnicodeString &)txtInput,
+							(UnicodeString &)txtInput,
 							LANAPIInterface::LANCHAT_EMOTE);
 			}
 			for(Int i = 0; i < MAX_SLOTS; ++i)
 			{
-				BFMERetailAsciiString name;
+				AsciiString name;
 				name.format("ScoreScreen.wnd:ButtonAdd%d", i);
 				if( controlID ==
 					TheNameKeyGenerator->nameToKey(
@@ -753,8 +664,8 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 						ScoreScreenRvaBuddyRequest req;
 						req.buddyRequestType = ScoreScreenRvaBuddyRequest::BUDDYREQUEST_ADDBUDDY;
 						req.arg.addbuddy.id = playerID;
-						ScoreScreenRvaUnicodeString buddyAddstr;
-						buddyAddstr.set( *(const StringBase<WideChar> *)&TheGameText->fetch("GUI:BuddyAddReq") );
+						UnicodeString buddyAddstr;
+						buddyAddstr.set( TheGameText->fetch("GUI:BuddyAddReq")  );
 						wcsncpy(req.arg.addbuddy.text, buddyAddstr.str(), MAX_BUDDY_CHAT_LEN);
 						req.arg.addbuddy.text[MAX_BUDDY_CHAT_LEN-1] = 0;
 						((ScoreScreenRvaBuddyMessageQueueView *)TheGameSpyBuddyMessageQueue)->addRequest(req);
@@ -769,21 +680,20 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 			Int controlID = control->winGetWindowId();
 			if ( controlID == textEntryChatID )
 			{
-				txtInput.set(*(const StringBase<WideChar> *)&GadgetTextEntryGetText( textEntryChat ));
+				txtInput.set( GadgetTextEntryGetText( textEntryChat ) );
 				GadgetTextEntrySetText( textEntryChat,
-					*(const ScoreScreenRvaUnicodeString *)&UnicodeString::TheEmptyString );
+					*(const UnicodeString *)&UnicodeString::TheEmptyString );
 				txtInput.trim();
-				if (txtInput.getLength() != 0)
+				if (txtInput.isNotEmpty())
 					if(TheLAN)
 					((ScoreScreenRvaLanApiView *)TheLAN)->RequestChat(
-						(ScoreScreenRvaUnicodeString &)txtInput,
+						(UnicodeString &)txtInput,
 						LANAPIInterface::LANCHAT_NORMAL);
 			}
 		}
 	}
 	return MSG_HANDLED;
 }
-
 
 //-----------------------------------------------------------------------------
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
@@ -817,7 +727,6 @@ void initSkirmish( void )
 void PlayMovieAndBlock(AsciiString movieTitle);
 
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
-
 
 void displayChallengeWinLoss( const Image *imageGeneral, const UnicodeString strHeader, const UnicodeString strRemarks )
 {
@@ -1030,22 +939,17 @@ void finishSinglePlayerInit( void )
 //-------------------------------------------------------------------------------------------------
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
 
-
 /** Special Init path for making this a Multiplayer Score Screen(LAN) */
 //-------------------------------------------------------------------------------------------------
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
-
 
 /** Special Init path for making this a Multiplayer Score Screen(Internet) */
 //-------------------------------------------------------------------------------------------------
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
 
-
 /** Special Init path for making this a Multiplayer Score Screen(Replay) */
 //-------------------------------------------------------------------------------------------------
 // Retail implementation lives in the canonical ScoreScreen initializer TU.
-
-
 
 // BFME makes GameInfo::getLocalSlotNum virtual: retail dispatches it through
 // [vtbl+0x14], slot 5, where the vendored header declares it a plain inline
@@ -1382,7 +1286,6 @@ void forceScoreScreenInlines( PlayerColorGetter_LocalView &color, TechCapturedGe
 // The independently verified BFME 1 body at RVA 0x004E8050 (568 bytes)
 // is owned by ScoreScreenGrabMultiPlayerInfo.cpp. BFME 2 aa505f34 has no
 // corresponding provider or menu unit; no donor identity or layout used.
-
 
 enum
 {

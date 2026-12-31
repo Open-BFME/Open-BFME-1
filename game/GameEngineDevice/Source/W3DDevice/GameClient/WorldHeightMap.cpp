@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 class W3DShadowManager;
 extern W3DShadowManager *TheW3DShadowManager;
@@ -85,7 +83,6 @@ namespace _STL {
 template <> void vector<ICoord2D, allocator<ICoord2D> >::resize(size_type);
 }
 
-
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -115,7 +112,6 @@ public:
 			return(m_file->read(pData, numBytes));
 	};
 };
-
 
 /* ********* MapObject class ****************************/
 /*static*/ MapObject *MapObject::TheMapObjectListPtr = NULL;
@@ -181,7 +177,6 @@ MapObject::MapObject(Coord3D loc, AsciiString name, Real angle, Int flags, const
 
 }	
 
-
 // ??1MapObject@@MAE@XZ: retail body 0x00088350 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/MapObjectDestructor.cpp; the Zero Hour body here was a second strong definition.
 // The removed body was the only emitter of these inline rows; keep them emitted.
 // ?forceMapObjectSetShadowObj@@YAPAXXZ absent-from-retail
@@ -244,12 +239,9 @@ void *forceWorldHeightMapMapObjectStack(MapObject *object)
 	return object;
 }
 
-
-
 // ?setThingTemplate@MapObject@@QAEXPBVThingTemplate@@@Z: retail body 0x88a70 lives in game/GameEngine/Source/Common/BfmeConv589.cpp;
 // the Zero Hour body here was a second strong definition.
 #pragma comment(linker, "/alternatename:?setThingTemplate@MapObject@@QAEXPBVThingTemplate@@@Z=?bfmeGoCEF@BfmeThingCEF@@QAEXPAUBfmeOwnerCEF@@@Z")
-
 
 // ?setName@MapObject@@QAEXVAsciiString@@@Z present-unmatched
 void MapObject::setName(AsciiString name)
@@ -268,12 +260,6 @@ struct BfmeOwnerStringData
 	unsigned short m_length;
 	unsigned short m_capacity;
 	char m_text[1];
-};
-
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer();
 };
 
 // Retail calls StringBase<char>::releaseBuffer 0x00887940 for this destructor.
@@ -352,7 +338,6 @@ BfmeMapObjectListHolder *BfmeTheMapObjectListHolder;	///< retail [0x012ED5DC]
 // MapObject::getThingTemplate is inline at its matched callers; retail has no
 // claimed out-of-line body, and the Zero Hour copy here was a second definition.
 
-
 /* ********* WorldHeightMap class ****************************/
 
 TileData *WorldHeightMap::m_alphaTiles[NUM_ALPHA_TILES]={0,0,0,0,0,0,0,0,0,0,0,0};
@@ -378,7 +363,6 @@ void WorldHeightMap::freeListOfMapObjects(void)
 
 	reinterpret_cast<BfmeMapObjectExtra *>(&MapObject::TheWorldDict)->bfmeReset();
 }
-
 
 /**
  WorldHeightMap - create a new height map for class WorldHeightMap.
@@ -545,9 +529,6 @@ void WorldHeightMap::clearFlipStates(void) {
 	}
 }
 
-
-
-
 //////////////////////////////////////////////////////////////////////////////m_SeismicUpdateFlag
 // ?getSeismicUpdateFlag@WorldHeightMap@@QBE_NHH@Z present-unmatched
 Bool WorldHeightMap::getSeismicUpdateFlag(Int xIndex, Int yIndex) const
@@ -669,21 +650,6 @@ Real WorldHeightMap::getBilinearSampleSeismicZVelocity( Int x, Int y)
   return collector;
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /** Get whether the cell is a cliff cell (impassable to ground vehicles).
 */
@@ -891,7 +857,6 @@ bool Rva0074A680ParserRegistration::ParseLightingDataChunk(DataChunkInput &file,
 	return true;
 }
 
-
 /**
 * WorldHeightMap::ParseObjectsDataChunk - read a height map chunk.
 * Format is the newer CHUNKY format.
@@ -964,7 +929,6 @@ Bool WorldHeightMap::ParseHeightMapData(DataChunkInput &file, DataChunkInfo *inf
   clearSeismicUpdateFlags();
   m_seismicZVelocities = MSGNEW("WorldHeightMap_ParseHeightMapData _ zvelocities allocated") Real[m_dataSize];
   fillSeismicZVelocities( 0 );
-
 
 	file.readArrayOfBytes((char *)m_data, m_dataSize);
 	// Resize me. 
@@ -1059,7 +1023,6 @@ Bool WorldHeightMap::ParseBlendTileDataChunk(DataChunkInput &file, DataChunkInfo
 	WorldHeightMap *pThis = (WorldHeightMap *)userData;
 	return pThis->ParseBlendTileData(file, info, userData);
 }
-
 
 /**
 * WorldHeightMap::ParseBlendTileData - read a blend tile info chunk.
@@ -1229,7 +1192,6 @@ Bool WorldHeightMap::ParseBlendTileData(DataChunkInput &file, DataChunkInfo *inf
 	return true;
 }
 
-
 /**
 * WorldHeightMap::ParseObjectData - read a object info chunk.
 * Format is the newer CHUNKY format.
@@ -1298,7 +1260,6 @@ Bool WorldHeightMap::ParseObjectData(DataChunkInput &file, DataChunkInfo *info, 
 
 	if (pThisOne->getProperties()->getType(TheKey_scorchType) == Dict::DICT_INT)
 		pThisOne->setIsScorch();
-	
 
 	if (pPrevious) {
 		DEBUG_ASSERTCRASH(MapObject::TheMapObjectListPtr != NULL && pPrevious->getNext() == NULL, ("Bad linkage."));
@@ -1310,8 +1271,6 @@ Bool WorldHeightMap::ParseObjectData(DataChunkInput &file, DataChunkInfo *info, 
 	file.m_currentObject = pThisOne;
 	return true;
 }
-
-
 
 // Targa format:  Header
 
@@ -1335,8 +1294,6 @@ typedef struct {
 // followed by pixel data
 
 // followed by optional data.
-
-
 
 /// Count how many tiles come in from a targa file.
 Int WorldHeightMap::countTiles(InputStream *pStr, Bool *halfTile)
@@ -1440,8 +1397,6 @@ Bool WorldHeightMap::readTiles(InputStream *pStr, TileData **tiles, Int numRows)
 	}
 	return(true);
 }
-
-
 
 /** updateTileTexturePositions - assigns each tile a location in the texture.
 */
@@ -1843,7 +1798,6 @@ Bool WorldHeightMap::getUVForTileIndex(Int ndx, Short tileNdx, float U[4], float
 		Int tilesPerRow = TEXTURE_WIDTH/(2*TILE_PIXEL_EXTENT+TILE_OFFSET);
 		tilesPerRow *= 4;
 
-
 		getUVForNdx(tileNdx, &nU, &nV, &xU, &xV, fullTile);
 		U[0] = nU; U[1] = xU; U[2] = xU; U[3] = nU;
 		V[0] = xV; V[1] = xV; V[2] = nV; V[3] = nV;
@@ -2225,7 +2179,6 @@ TerrainTextureClass *WorldHeightMap::getFlatTexture(Int xCell, Int yCell, Int ce
 	return newTexture;
 }
 
-
 // ?setDrawOrg@WorldHeightMap@@QAE_NHH@Z present-unmatched
 Bool WorldHeightMap::setDrawOrg(Int xOrg, Int yOrg)
 {
@@ -2277,7 +2230,6 @@ Int WorldHeightMap::getTextureClass(Int xIndex, Int yIndex, Bool baseClass)
 	}
 	return getTextureClassFromNdx(textureNdx);
 }
-
 
 /** Sets all the cliff flags in map based on height. */
 // ?initCliffFlagsFromHeights@WorldHeightMap@@IAEXXZ present-unmatched
@@ -2401,7 +2353,6 @@ void WorldHeightMap::getTerrainColorAt(Real x, Real y, RGBColor *pColor)
 
 // ?getTerrainNameAt@WorldHeightMap@@QAE?AVAsciiString@@MM@Z: retail body 0x74a0d0 lives in game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap_getTerrainNameAt_Bfme.cpp;
 // the Zero Hour body here was a second strong definition.
-
 
 static UnsignedByte s_buffer[DATA_LEN_BYTES];
 static UnsignedByte s_blendBuffer[DATA_LEN_BYTES];
@@ -2535,7 +2486,6 @@ void WorldHeightMap::setupAlphaTiles(void)
 		pTile->updateMips();
 	}
 }
-
 
 // BFME's m_sourceTiles sits at this+0xa4 (not the ZH header's declared offset)
 // and NUM_SOURCE_TILES is 4096 here, not ZH's 1024 - same drift already

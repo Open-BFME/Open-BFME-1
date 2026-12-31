@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /DIN_ADDR=in_addr /MD /EHsc /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /DIN_ADDR=in_addr /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/stringbaseunicode /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -65,28 +65,6 @@ private:
 //#include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
 
-class BFMERetailAsciiString;
-
-template <typename T> class StringBase
-{
-friend class BFMERetailAsciiString;
-
-private:
-	StringBase() : m_data( 0 ) {}
-	StringBase( const T *text );
-	StringBase( const StringBase<T> &other );
-	~StringBase();
-
-	friend class UnicodeString;
-	void *m_data;
-};
-
-inline UnicodeString::UnicodeString( const UnicodeString &other )
-{
-	((StringBase<wchar_t> *)this)->StringBase<wchar_t>::StringBase(
-		*(const StringBase<wchar_t> *)&other);
-}
-
 void bfmeGo1086B( void );
 extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
 static __forceinline void b_00042a50()
@@ -115,15 +93,6 @@ public:
 	virtual void addWindow( void *window ) {}
 	virtual void removeWindow( void *window ) {}
 	virtual void destroyWindows( void ) {}
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const BFMERetailAsciiString &other )
-		: StringBase<char>( other ) {}
-	~BFMERetailAsciiString() {}
 };
 
 class AudioManager;
@@ -185,7 +154,7 @@ public:
 	virtual void slot60() = 0;
 	virtual void slot64() = 0;
 	virtual void slot68() = 0;
-	virtual WindowLayout *winCreateLayout( BFMERetailAsciiString filename ) = 0;
+	virtual WindowLayout *winCreateLayout( AsciiString filename ) = 0;
 };
 
 // Message boxes -------------------------------------
@@ -360,7 +329,7 @@ void GameSpyOpenOverlay( GSOverlayType overlay )
 			return;
 		}
 		AudioEventRTS buttonClick(
-			*(AsciiString *)&BFMERetailAsciiString("GUICommunicatorOpen"),
+			*(AsciiString *)&AsciiString("GUICommunicatorOpen"),
 			(ObjectID)2);
 
 		if( TheAudio )
@@ -379,7 +348,7 @@ void GameSpyOpenOverlay( GSOverlayType overlay )
 	{
 		overlayLayouts[overlay] =
 			((BFMEOverlayWindowManagerView *)TheWindowManager)->winCreateLayout(
-				BFMERetailAsciiString( gsOverlays[overlay] ));
+				AsciiString( gsOverlays[overlay] ));
 		if (overlayLayouts[overlay]->getFirstWindow())
 			*(int *)((char *)overlayLayouts[overlay]->getFirstWindow() +
 				0x1f4) = 0;

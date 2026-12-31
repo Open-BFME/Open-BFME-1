@@ -1,6 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/stringinline /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
 #include <algorithm>
@@ -12,7 +10,7 @@
 extern "C" void __identifier( "??0?$StringBase@D@@AAE@PBD@Z" )() throw( ... );
 template <typename T> class BannerStringBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	__forceinline BannerStringBase( const T *text )
@@ -26,23 +24,6 @@ private:
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?invoke@Rva0058D060FunctorInvoke@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0058FD60@@QAEXXZ" )() throw( ... );
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	BFMERetailAsciiString( const char *text )
-	{
-		((BannerStringBase<char> *)this)->BannerStringBase<char>::BannerStringBase( text );
-	}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	void __cdecl format( BFMERetailAsciiString format, ... );
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 class __single_inheritance FunctorTargetSingle
 {
@@ -148,11 +129,19 @@ public:
 class WindowManager
 {
 public:
-	void registerAptCallback( const BFMERetailAsciiString &name,
-		BannerAptCallbackHolder callback );
 	void bfmeBindRva004650F0( const AsciiString &name,
 		Rva0050F8B0FunctorHolder callback );
 };
+// Retail registers through ILT 0x00023083. The class of the callback holder is not
+// known, so the call names the thunk.
+extern void j_00023083();
+typedef void ( WindowManager::*RegisterAptCallbackFn )( const AsciiString &, BannerAptCallbackHolder );
+static __forceinline RegisterAptCallbackFn registerAptCallbackFn()
+{
+	union { void ( *symbol )(); RegisterAptCallbackFn member; } call;
+	call.symbol = j_00023083;
+	return call.member;
+}
 
 extern WindowManager *g_rva012F19E8WindowManager;
 extern void j_00040bbf();
@@ -203,8 +192,8 @@ AptPalantirHeroSelector::AptPalantirHeroSelector()
 	self->m_selectAll = false;
 	self->m_window = 0;
 	{
-		BFMERetailAsciiString name( "AptPalantir::OnBttnSelectAllHeroes" );
-		g_rva012F19E8WindowManager->registerAptCallback( name,
+		AsciiString name( "AptPalantir::OnBttnSelectAllHeroes" );
+		( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name,
 			BannerAptCallbackHolder(
 				FunctorBindingSingle( callback.member, self ) ) );
 	}
@@ -230,7 +219,7 @@ AptPalantirHeroSelector::AptPalantirHeroSelector()
 	}
 
 	{
-		BFMERetailAsciiString name( "Palantir/HeroSelectUI/SelectAllHeroesBttn/" );
+		AsciiString name( "Palantir/HeroSelectUI/SelectAllHeroesBttn/" );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( *(const AsciiString *)&name,
 			Rva0050F8B0FunctorHolder(
 				FunctorBindingSingle( rawFunctorMethod( (unsigned int)j_0001cfdf ), self ),

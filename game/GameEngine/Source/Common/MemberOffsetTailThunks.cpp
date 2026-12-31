@@ -1,6 +1,4 @@
 // cl: -GX
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // BINDING THE CALLEES.  Every `handle` in the family below is a retail call
 // target the ledger pins by address, so the name a call spells must resolve to
@@ -138,37 +136,19 @@
 #include <vector>
 #include "../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
-
-template <class T> class StringBase
-{
-public:
-	~StringBase() { releaseBuffer(); }
-	void set( const StringBase<T> &other );
-
-private:
-	void releaseBuffer();
-	T *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+#include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 
 struct Gen000DD310Fields
 {
 	char m_padding[0x14];
-	StringBase<unsigned short> m_wide;
-	BFMERetailAsciiString m_tail;
+	UnicodeString m_wide;
+	AsciiString m_tail;
 };
 
 struct Gen000DD310Entry
 {
-	BFMERetailAsciiString m_ascii;
+	AsciiString m_ascii;
 	char m_padding[0x40];
 	Gen000DD310Fields m_fields;
 };

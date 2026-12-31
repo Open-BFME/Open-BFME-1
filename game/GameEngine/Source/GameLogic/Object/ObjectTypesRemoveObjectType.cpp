@@ -84,16 +84,17 @@ inline const AsciiString *__find(const AsciiString *first, const AsciiString *la
 }
 }
 
-// The vendored GeneralsMD AsciiString destructor is a fully inline refcount
-// decrement (Common/AsciiString.h); BFME's is out of line.  Route the erase's
-// element destructor through the established ??1BFMERetailAsciiString alias
-// (reverse/symbols.csv, VA 0x0000D828) so it stays one call, as at retail+0x5c.
-class BFMERetailAsciiString
+// Retail calls the out-of-line string destructor here, through ILT 0x0000D828.
+extern "C" void __identifier("??1AsciiString@@QAE@XZ")() throw(...);
+class OutOfLineString
 {
 public:
-	~BFMERetailAsciiString();
-private:
-	void *m_data;
+	__forceinline void destroy()
+	{
+		union { void (*raw)(void); void (OutOfLineString::*member)(void); } call;
+		call.raw = &__identifier("??1AsciiString@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 // vector::erase's element copy goes through ILT 0x000485EF to the four-byte
@@ -121,7 +122,7 @@ struct BFMEObjectTypesVec : public std::vector<AsciiString>
 		if (pos + 1 != end())
 			bfmeCopyObjectTypes(pos + 1, _M_finish, pos, _STL::random_access_iterator_tag());
 		--_M_finish;
-		((BFMERetailAsciiString *)_M_finish)->~BFMERetailAsciiString();
+		((OutOfLineString *)_M_finish)->destroy();
 		return pos;
 	}
 };

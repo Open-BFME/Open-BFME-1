@@ -1,7 +1,5 @@
 // ?registerAptLivingWorldUICallbacks@@YAXXZ
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -19,29 +17,7 @@
 // the AptLivingWorldUI::On* callback family (string literals at
 // 0x01105c98-0x01105dec confirm the class/callback names).
 
-template <class T> class StringBase
-{
-	friend class AsciiString;
-	friend class UnicodeString;
-	friend class BFMERetailAsciiString;
-protected:
-private:
-	StringBase( const StringBase &other );
-protected:
-	StringBase( const T *text );
-	T *m_data;
-};
-
-class BFMERetailAsciiString : public StringBase<char>
-{
-public:
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const BFMERetailAsciiString &other ) : StringBase<char>( other ) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-};
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 typedef void (__cdecl *BannerAptCallback)();
 
@@ -62,25 +38,24 @@ public:
 	virtual void _pad06(); virtual void _pad07(); virtual void _pad08();
 	virtual void _pad09(); virtual void _pad10(); virtual void _pad11();
 	virtual void _pad12(); virtual void _pad13(); virtual void _pad14();
-	virtual int resolveAptWindow( BFMERetailAsciiString prefix,
-		BFMERetailAsciiString name, int a, int b, int c );	// vtable slot 0xF (+0x3c)
+	virtual int resolveAptWindow( AsciiString prefix,
+		AsciiString name, int a, int b, int c );	// vtable slot 0xF (+0x3c)
 
-	void registerAptCallback( const BFMERetailAsciiString &name,
-		BannerAptCallbackHolder callback );
 };
+// Retail registers through ILT 0x00023083. The class of the callback holder is not
+// known, so the call names the thunk.
+extern void j_00023083();
+typedef void ( WindowManager::*RegisterAptCallbackFn )( const AsciiString &, BannerAptCallbackHolder );
+static __forceinline RegisterAptCallbackFn registerAptCallbackFn()
+{
+	union { void ( *symbol )(); RegisterAptCallbackFn member; } call;
+	call.symbol = j_00023083;
+	return call.member;
+}
 
 extern WindowManager *g_rva012F19E8WindowManager;
 extern unsigned char g_aptLivingWorldInitialized;			// 0x0012F499D
 extern unsigned char g_aptLivingWorldVisible;			// 0x0012F499C
-class AsciiString
-{
-public:
-	AsciiString(const char *text);
-	~AsciiString();
-
-private:
-	void *m_data;
-};
 
 AsciiString g_aptLivingWorldCachedName("LivingWorldUI.apt");
 extern void *g_aptLivingWorldWindowIndex;		// 0x0012F49A8 (g_bfmeV1064)
@@ -102,56 +77,56 @@ void registerAptLivingWorldUICallbacks()
 	{
 		g_aptLivingWorldInitialized = false;
 		g_aptLivingWorldVisible = false;
-		int idx = g_rva012F19E8WindowManager->resolveAptWindow( BFMERetailAsciiString( "Apt\\" ),
-			BFMERetailAsciiString( reinterpret_cast<const BFMERetailAsciiString &>(g_aptLivingWorldCachedName) ), 0, 0, -1 );
+		int idx = g_rva012F19E8WindowManager->resolveAptWindow( AsciiString( "Apt\\" ),
+			AsciiString( reinterpret_cast<const AsciiString &>(g_aptLivingWorldCachedName) ), 0, 0, -1 );
 		g_aptLivingWorldWindowIndex = bfmeMakeEYA( idx, idx );
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnInitialized" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnInitialized );
+			AsciiString name( "AptLivingWorldUI::OnInitialized" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnInitialized );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnRegionPopupOpen" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnRegionPopupOpen );
+			AsciiString name( "AptLivingWorldUI::OnRegionPopupOpen" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnRegionPopupOpen );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnRegionPopupClosed" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnRegionPopupClosed );
+			AsciiString name( "AptLivingWorldUI::OnRegionPopupClosed" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnRegionPopupClosed );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnRollOverRegionBttn" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnRollOverRegionBttn );
+			AsciiString name( "AptLivingWorldUI::OnRollOverRegionBttn" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnRollOverRegionBttn );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnRollOutRegionBttn" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnRollOutRegionBttn );
+			AsciiString name( "AptLivingWorldUI::OnRollOutRegionBttn" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnRollOutRegionBttn );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnPressRegionBttn" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnPressRegionBttn );
+			AsciiString name( "AptLivingWorldUI::OnPressRegionBttn" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnPressRegionBttn );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnReleaseRegionBttn" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnReleaseRegionBttn );
+			AsciiString name( "AptLivingWorldUI::OnReleaseRegionBttn" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnReleaseRegionBttn );
 		}
 
 		if( g_rva012F19E8WindowManager )
 		{
-			BFMERetailAsciiString name( "AptLivingWorldUI::OnRegionConqueredNoticeClosed" );
-			g_rva012F19E8WindowManager->registerAptCallback( name, bfmeAptLivingWorldOnRegionConqueredNoticeClosed );
+			AsciiString name( "AptLivingWorldUI::OnRegionConqueredNoticeClosed" );
+			( g_rva012F19E8WindowManager->*registerAptCallbackFn() )( name, bfmeAptLivingWorldOnRegionConqueredNoticeClosed );
 		}
 	}
 }

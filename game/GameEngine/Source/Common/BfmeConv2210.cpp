@@ -5,7 +5,7 @@
 // (FuncInfo 0x0123FE1C).  Own vtable install=0x1124230 (masked DIR32).
 // Base is a trivial-inlined polymorphic class whose dtor forwards to the
 // already-landed shim at ILT 0x0000951B -- never called on the normal path,
-// so it needs no pin.  Nine BFMERetailAsciiString members (dtor already
+// so it needs no pin.  Nine AsciiString members (dtor already
 // pinned at 0x0000D828).  Six small zero-filled opaque sub-objects sized
 // from the unwind funclets (their own dtors are only reached on the
 // exception path and need no pin either).  The 0x84 member reuses the
@@ -68,7 +68,7 @@
 //     (opaque8's ctor, the memset block, any of the three preceding
 //     dtors) which is provably-nothrow by hand-inspection reproduces or
 //     removes it under any tried restructuring.  Next agent: try declaring
-//     BFMERetailAsciiString's dtor throw() (touches all nine string uses,
+//     AsciiString's dtor throw() (touches all nine string uses,
 //     high risk of regressing the already-matching earlier states, not
 //     attempted this round given budget) or dump the compiled .obj's own
 //     unwind table to see what state 0x10's registered cleanup action
@@ -102,14 +102,7 @@ public:
 	void set(const char *text, int length);
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data(0) { }
-	~BFMERetailAsciiString();
-
-	void *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva0077CDE0Opaque1
 {
@@ -232,14 +225,14 @@ public:
 private:
 	unsigned int m_pad04;                                 ///< +0x04, never written by retail
 	Rva0077CDE0Opaque1 m_opaque1;                        ///< +0x08
-	BFMERetailAsciiString m_str1;                        ///< +0x14
+	AsciiString m_str1;                        ///< +0x14
 	Rva0077CDE0Opaque2 m_opaque2;                        ///< +0x18
 	Rva0077CDE0Vec3 m_vec3;                               ///< +0x24
 	Rva0077CDE0Opaque4 m_opaque4;                         ///< +0x30
-	BFMERetailAsciiString m_str2;                         ///< +0x3c
-	BFMERetailAsciiString m_str3;                         ///< +0x40
-	BFMERetailAsciiString m_str4;                         ///< +0x44
-	BFMERetailAsciiString m_str5;                         ///< +0x48
+	AsciiString m_str2;                         ///< +0x3c
+	AsciiString m_str3;                         ///< +0x40
+	AsciiString m_str4;                         ///< +0x44
+	AsciiString m_str5;                         ///< +0x48
 	int m_neg1;                                           ///< +0x4c
 	float m_f50;                                          ///< +0x50
 	float m_f54;                                          ///< +0x54
@@ -256,10 +249,10 @@ private:
 	Rva0077CDE0Block28 m_block10;                        ///< +0xb4
 	unsigned char m_bdc;                                  ///< +0xdc
 	unsigned char m_paddd, m_padde, m_paddf;
-	BFMERetailAsciiString m_str6;                         ///< +0xe0
-	BFMERetailAsciiString m_str7;                         ///< +0xe4
-	BFMERetailAsciiString m_str8;                         ///< +0xe8
-	BFMERetailAsciiString m_str9;                         ///< +0xec
+	AsciiString m_str6;                         ///< +0xe0
+	AsciiString m_str7;                         ///< +0xe4
+	AsciiString m_str8;                         ///< +0xe8
+	AsciiString m_str9;                         ///< +0xec
 	Rva0077CDE0Opaque8 m_opaque8;                         ///< +0xf0 (12 bytes)
 	unsigned char m_b0c, m_b0d, m_b0e, m_b0f;             ///< +0xfc
 	unsigned int m_d10, m_d14;                            ///< +0x100
