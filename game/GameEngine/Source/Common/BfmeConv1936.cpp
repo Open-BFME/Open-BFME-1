@@ -4,8 +4,8 @@
 // AsciiString (ascii_string.h), whose inline ctor and destructor reference
 // ??0?$StringBase@D@@AAE@PBD@Z and ?releaseBuffer@?$StringBase@D@@AAEXXZ -- both
 // bodies game/Libraries/Source/string/StringBase.cpp defines. The TU-local
-// BFMERetailAsciiString shim it replaces spelled releaseBufferDE, i.e.
-// ?releaseBufferDE@BFMERetailAsciiString@@QAEXXZ, which nothing defines. Only
+// AsciiString shim it replaces spelled releaseBufferDE, i.e.
+// ?releaseBufferDE@AsciiString@@QAEXXZ, which nothing defines. Only
 // the references change: the constructor and destructor calls, and the length of
 // the scope-exit unwind state, are identical.
 

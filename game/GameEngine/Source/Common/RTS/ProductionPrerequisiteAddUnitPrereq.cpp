@@ -3,7 +3,7 @@
 #include "ascii_string.h"
 
 #pragma comment(linker, "/alternatename:??4AsciiString@@QAEAAV0@ABV0@@Z=?set@UnicodeString@@QAEXABV1@@Z")
-#pragma comment(linker, "/alternatename:??1AsciiString@@QAE@XZ=?releaseBuffer@BFMERetailAsciiString@@AAEXXZ")
+#pragma comment(linker, "/alternatename:??1AsciiString@@QAE@XZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 struct Rva00135C90Element
 {

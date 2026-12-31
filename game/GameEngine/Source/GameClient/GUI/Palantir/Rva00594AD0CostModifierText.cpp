@@ -65,7 +65,6 @@ inline AsciiString BfmeThingDQC::bfmeGoDQC()
 	return ((Rva0058D740 *)this)->rva0058D740();
 }
 
-typedef AsciiString BFMERetailAsciiString;
 
 class GameTextInterface
 {
@@ -155,7 +154,7 @@ void Rva00594AD0::method(Object *object)
 				return;
 			UnicodeString text;
 			text.format(TheGameText->fetch(valueView, 0), currentValue);
-			static BFMERetailAsciiString aptText("APT:CostModifierUpgrade");
+			static AsciiString aptText("APT:CostModifierUpgrade");
 			g_rva012F19E8WindowManager->setAptText((const AsciiString &)aptText, text);
 			m_valid = 1;
 			m_kind = kind;

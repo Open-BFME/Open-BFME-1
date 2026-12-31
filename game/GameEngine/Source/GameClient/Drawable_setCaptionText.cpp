@@ -48,7 +48,7 @@ public:
 };
 
 // The font name the caption is drawn with is a StringBase<char> temporary:
-// retail destroys it through ?releaseBuffer@BFMERetailAsciiString@@AAEXXZ
+// retail destroys it through ?releaseBuffer@?$StringBase@D@@AAEXXZ
 // (0x00887940) at +0xFC, after the getFont call at +0xEC.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

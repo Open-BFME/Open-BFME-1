@@ -29,16 +29,9 @@ public:
 	}
 };
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString();
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-private:
-	void *m_data;
-};
-
-class UnicodeString : public BFMERetailAsciiString
+class UnicodeString : public AsciiString
 {
 public:
 	void set(const UnicodeString &other);
@@ -76,7 +69,7 @@ public:
 		UnicodeString *result = rva0019be80Copy(last, m_last, first);
 		UnicodeString *finish = m_last;
 		for (UnicodeString *item = result; item != finish; ++item)
-			reinterpret_cast<BFMERetailAsciiString *>(item)->BFMERetailAsciiString::~BFMERetailAsciiString();
+			reinterpret_cast<AsciiString *>(item)->AsciiString::~AsciiString();
 		m_last = result;
 		return first;
 	}

@@ -80,7 +80,6 @@ void Gen_00784480::update(BfmeThingIH &thing)
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 template<> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 #include "ascii_string.h"
-typedef AsciiString BFMERetailAsciiString;
 
 class File
 {
@@ -234,7 +233,7 @@ public:
 	void bfmeRun(void);
 
 private:
-	BFMERetailAsciiString m_bfmeName;
+	AsciiString m_bfmeName;
 	char m_bfmeGap04[4];
 	BfmeLookupMap m_bfmeLookup;
 
@@ -254,12 +253,12 @@ private:
 // recovered game concept.
 void Gen_007892D0::bfmeStep2(void)
 {
-	BFMERetailAsciiString dataName(m_bfmeName);
+	AsciiString dataName(m_bfmeName);
 	dataName.StringBase<char>::concat(".dat", 4);
 
 	File *file;
 	{
-		BFMERetailAsciiString openName(dataName.str());
+		AsciiString openName(dataName.str());
 		file = Open2OpenPastSeparators(
 			*(const AsciiString *)&openName);
 	}
@@ -286,14 +285,14 @@ void Gen_007892D0::bfmeStep2(void)
 		if (line[0] == ';')
 			continue;
 
-		BFMERetailAsciiString textureName;
+		AsciiString textureName;
 		int first;
 		int second;
 
 		if (sscanf(line, "%d->%d", &first, &second) == 2)
-			textureName.format(BFMERetailAsciiString("apt_%s_%d.tga"), m_bfmeName.str(), second);
+			textureName.format(AsciiString("apt_%s_%d.tga"), m_bfmeName.str(), second);
 		else if (sscanf(line, "%d", &first) == one)
-			textureName.format(BFMERetailAsciiString("apt_%s_%d.tga"), m_bfmeName.str(), first);
+			textureName.format(AsciiString("apt_%s_%d.tga"), m_bfmeName.str(), first);
 		else continue;
 
 		{

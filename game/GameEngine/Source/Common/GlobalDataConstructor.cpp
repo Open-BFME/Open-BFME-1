@@ -12,8 +12,6 @@ extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")(
 // DIR32 debt this unit emits: retail stores the ILT thunk 0x00436E7B
 // for the reference ??0BfmeGdElem36@@QAE@XZ, so the operand is the thunk and not its body.
 // targets/game/reverse/symbols.csv pins that name at the thunk (see the row note).
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 //
 // GlobalData::GlobalData(), retail 0x00084510..0x0008571D (4621 B, ret).

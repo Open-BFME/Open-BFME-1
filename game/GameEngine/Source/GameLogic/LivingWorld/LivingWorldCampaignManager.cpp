@@ -11,7 +11,7 @@
 // TheLivingWorldCampaignManager"):
 //   * GameEngine::init site RVA 0x0007A18E pushes the literal
 //     "TheLivingWorldCampaignManager" (0x01076174, the image's only
-//     occurrence, its only xref) into a BFMERetailAsciiString and then pushes
+//     occurrence, its only xref) into a AsciiString and then pushes
 //     0x012F1024 as the `T*&` first argument of
 //     `??$initSubsystem@VLivingWorldCampaignManager@@` (RVA 0x00075660), whose
 //     `mov [esi],edi` at RVA 0x00075689 is the store. That is the top evidence

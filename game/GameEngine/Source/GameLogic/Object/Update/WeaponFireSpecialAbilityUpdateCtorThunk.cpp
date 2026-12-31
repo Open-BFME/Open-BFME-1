@@ -152,9 +152,7 @@ private:
 	T *m_data;
 };
 
-class BFMERetailAsciiString : public BFMERetailStringBase<char>
-{
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class WeaponFireSpecialAbilityUpdateModuleData
 {
@@ -162,13 +160,10 @@ private:
 	unsigned char m_pad[0x254];
 
 public:
-	BFMERetailAsciiString m_specialWeapon;
+	AsciiString m_specialWeapon;
 };
 
 #include "../../../../Include/Common/Enums/WeaponSlotType.h"
-
-
-
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
 class Weapon
@@ -185,7 +180,7 @@ public:
 class WeaponStore
 {
 public:
-	const WeaponTemplate *findWeaponTemplate(BFMERetailAsciiString name) const;
+	const WeaponTemplate *findWeaponTemplate(AsciiString name) const;
 	Weapon *allocateNewWeapon(const WeaponTemplate *weaponTemplate, WeaponSlotType slot) const;
 };
 
@@ -244,7 +239,7 @@ WeaponFireSpecialAbilityUpdate::WeaponFireSpecialAbilityUpdate(
 		reinterpret_cast<const WeaponFireSpecialAbilityUpdateModuleData *>(
 			*reinterpret_cast<const ModuleData **>(
 				reinterpret_cast<unsigned char *>(this) + 4));
-	BFMERetailAsciiString specialWeapon(data->m_specialWeapon);
+	AsciiString specialWeapon(data->m_specialWeapon);
 	const WeaponTemplate *weaponTemplate =
 		TheWeaponStore->findWeaponTemplate(specialWeapon);
 	if (weaponTemplate != 0)

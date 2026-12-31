@@ -12,7 +12,7 @@
 // LivingWorldManager"):
 //   * GameEngine::init site RVA 0x00079CAC pushes the literal
 //     "TheLivingWorldManager" (0x010762FC, the image's only occurrence of that
-//     string and its only xref) into a BFMERetailAsciiString and then pushes
+//     string and its only xref) into a AsciiString and then pushes
 //     0x012F706C as the `T*&` first argument of
 //     `??$initSubsystem@VLivingWorldManager@@` (RVA 0x00074810), whose
 //     `mov [esi],edi` at RVA 0x00074839 is the store. That is the top evidence

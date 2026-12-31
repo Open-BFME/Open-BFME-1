@@ -41,7 +41,7 @@ extern "C" void __identifier("?rva003A4BD0@Rva003A48B0Owner@@QAEXH@Z")();
 // The copy copyName() hands back is an AsciiString: retail releases it through
 // 0x00887940, the body StringBase<char>::releaseBuffer reaches from the inline
 // ~StringBase (string_base.h). This view is deliberately NOT spelled
-// BFMERetailAsciiString: that destructor is the ledger's and belongs to
+// AsciiString: that destructor is the ledger's and belongs to
 // game/GameEngine/Source/Common/CarvedBFMERetailAsciiStringDestructor.cpp
 // (row ??1BFMERetailAsciiString@@QAE@XZ, 0x0000D828, which derives it from
 // AsciiString too), and a second inline definition here collided with it

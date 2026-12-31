@@ -2,7 +2,7 @@
 // stlport
 // The retail body at 0x00430B80 walks GameClient's drawable TOC list and
 // returns the matching DrawableTOCEntry. The matching GameLogic TOC body at
-// 0x00388AC0 proves this STLport list and BFMERetailAsciiString layout.
+// 0x00388AC0 proves this STLport list and AsciiString layout.
 
 #include <list>
 

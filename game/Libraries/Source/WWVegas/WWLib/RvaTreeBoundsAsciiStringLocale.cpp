@@ -10,7 +10,7 @@
 //   ecx = functor-at-this+8; call thunk 0x0000B4B0 (target 0x00631350, still
 //   a dump); test al,al
 // The by-value ABI means the CALLEE destroys both temporaries -- 0x00631350's
-// own body ends with two calls to releaseBuffer@BFMERetailAsciiString, which
+// own body ends with two calls to StringBase<char>::releaseBuffer, which
 // is why this caller has no destructor calls of its own despite the /EHsc
 // unwind frame (needed only because the two copy constructors can throw).
 // Plain pass-by-value C++ reproduces this without any manual ABI trick.

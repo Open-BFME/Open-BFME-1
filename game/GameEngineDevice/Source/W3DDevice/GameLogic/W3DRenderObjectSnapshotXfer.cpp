@@ -1,14 +1,10 @@
 // cl: /O2 /Ob2 /GR- /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // ?xfer@W3DRenderObjectSnapshot@@MAEXPAVXfer@@@Z
 // Retail 0x006BD380, slot 3 of the W3DRenderObjectSnapshot vtable 0x0111D024 through ILT 0x0002DC45.
 
 #include <string.h>
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-
-
 
 struct Vector4
 {
@@ -55,22 +51,7 @@ protected:
 	void *m_text;
 };
 
-class BFMERetailAsciiString : private RetailLayoutString
-{
-public:
-	BFMERetailAsciiString() { m_text = 0; }
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str( void ) const
-	{
-		return m_text ? (const char *)m_text + 8 : "";
-	}
-
-	using RetailLayoutString::set;
-
-private:
-	void releaseBuffer( void );
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Xfer
 {
@@ -101,7 +82,7 @@ public:
 	virtual void slot23( void );
 	virtual void slot24( void );
 	virtual void slot25( void );
-	virtual void xferAsciiString( BFMERetailAsciiString *value );
+	virtual void xferAsciiString( AsciiString *value );
 	virtual void slot27( void );
 	virtual void slot28( void );
 	virtual void slot29( void );
@@ -324,7 +305,7 @@ void W3DRenderObjectSnapshot::xfer( Xfer *const xfer )
 
 	Bool visible;
 	RenderObjClass *subObject;
-	BFMERetailAsciiString subObjectName;
+	AsciiString subObjectName;
 	for( Int i = 0; i < subObjectCount; ++i )
 	{
 		if( xfer->isSaving() )
@@ -332,7 +313,7 @@ void W3DRenderObjectSnapshot::xfer( Xfer *const xfer )
 			subObject = m_robj->Get_Sub_Object( i );
 			const char *name = subObject->Get_Name();
 			Int length = name ? (Int)strlen( name ) : 0;
-			subObjectName.set( name, length );
+			subObjectName.StringBase<char>::set( name, length );
 			xfer->xferAsciiString( &subObjectName );
 		}
 		else

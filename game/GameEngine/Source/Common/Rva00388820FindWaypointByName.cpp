@@ -12,7 +12,7 @@
 //
 // retail 0x00388820, size 245, dump d_00384fd0.asm.
 //   callees: 0x0001026C x1 -> pinned ?getName@Waypoint@@QBE?AVBfmeWaypointNameString@@XZ (still a dump)
-//            0x00887940 x3 -> ?releaseBuffer@BFMERetailAsciiString@@AAEXXZ, matched, string_base.cpp
+//            0x00887940 x3 -> ?releaseBuffer@?$StringBase@D@@AAEXXZ, matched, string_base.cpp
 //   globals: 0x012EF4CC -> ?TheTerrainLogic@@3PAVTerrainLogic@@A
 
 #include <string.h>

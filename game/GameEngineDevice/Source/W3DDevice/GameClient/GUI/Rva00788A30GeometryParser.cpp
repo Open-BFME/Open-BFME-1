@@ -16,7 +16,6 @@
 
 #include "string_base.h"
 #include "ascii_string.h"
-typedef AsciiString BFMERetailAsciiString;
 
 class File
 {

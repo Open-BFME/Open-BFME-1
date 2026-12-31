@@ -15,7 +15,7 @@ public:
 // 0x012F1024 is EA's `TheLivingWorldCampaignManager`, defined once in
 // game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldCampaignManager.cpp:
 // GameEngine::init pushes the literal "TheLivingWorldCampaignManager"
-// (0x01076174, its only occurrence and only xref) into a BFMERetailAsciiString
+// (0x01076174, its only occurrence and only xref) into a AsciiString
 // and passes 0x012F1024 as the `T*&` to `??$initSubsystem@VLivingWorldCampaignManager@@`
 // (RVA 0x00075660), whose `mov [esi],edi` is the store.  BfmeOneCHF above is
 // this TU's view of that pointee (its member is the pinned bfmeOneCHF callee),

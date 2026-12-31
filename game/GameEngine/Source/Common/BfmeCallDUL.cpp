@@ -42,12 +42,12 @@
 //
 // Frame (proved from the unwind map; EBP = entry ESP X):
 //   X-0x18  EH flags word: bit0 = string temp alive, bit1 = return object alive
-//   X-0x14  BFMERetailAsciiString object
+//   X-0x14  AsciiString object
 //   X-0x10  raw operator new result
 //   X-0x0c  saved fs:[0] chain, X-0x08 handler, X-0x04 EH state variable
 //   X+0x04  the sret pointer,  X+0x08 the "PingAttack" string
 //
-// Retail order: operator new(0x18) -> BFMERetailAsciiString(what) ->
+// Retail order: operator new(0x18) -> AsciiString(what) ->
 // Owner((int)&arg) -> returnObject.m_ptr = p (store first, then AddRef) ->
 // string destructor -> return the object address.  The string object lives
 // until the end of the whole full expression, which is why it is written as a

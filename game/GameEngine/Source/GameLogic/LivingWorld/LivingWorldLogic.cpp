@@ -12,7 +12,7 @@
 //   * GameEngine::init site RVA 0x00079DB3 pushes the literal
 //     "TheLivingWorldLogic" (0x010762B4, the image's only occurrence of that
 //     string and its only xref) into a
-//     BFMERetailAsciiString and then pushes 0x012F1028 as the `T*&` first
+//     AsciiString and then pushes 0x012F1028 as the `T*&` first
 //     argument of `??$initSubsystem@VLivingWorldLogic@@` (RVA 0x00074B10,
 //     matched), whose `mov [esi],edi` at RVA 0x00074B39 is the store. That is
 //     the top evidence tier of docs/naming_evidence.md: the EA literal names
