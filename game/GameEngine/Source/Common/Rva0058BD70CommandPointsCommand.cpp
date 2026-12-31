@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -52,24 +50,9 @@ class LivingWorldLogic;
 extern LivingWorldLogic *TheLivingWorldLogic;
 #define Glo012F1028 ( reinterpret_cast<Glo012F1028Type *>( TheLivingWorldLogic ) )
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	void releaseBuffer();
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-private:
-	char *m_data;
-};
 
-// Destroys through a differently named helper so this TU emits no colliding
-// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString(const char *text) : BFMERetailAsciiString(text) {}
-	__forceinline ~BfmeRetString() { releaseBuffer(); }
-};
 
 class Gen0058BD70
 {
@@ -92,7 +75,7 @@ void Gen0058BD70::handle(int unused)
 
 	void *command;
 	{
-		BfmeRetString label(name);
+		AsciiString label(name);
 		command = ((BfmeMgr977 *)TheControlBar)->bfmeFind977B((BfmeB977 *)&label);
 	}
 

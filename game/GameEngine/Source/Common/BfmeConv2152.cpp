@@ -1,28 +1,6 @@
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-// The stand-in callee has no body of its own: the ledger pins the name to the
-// address its call was byte-matched against, so the call must reach the body
-// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
-// stub where the address holds one, which is the spelling retail's REL32
-// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *s) throw();
-	void releaseBuffer();
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-private:
-	char *m_bfmeDataCA;
-};
 
-// Destroys through a differently named helper so this TU emits no colliding
-// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString(const char *s) throw() : BFMERetailAsciiString(s) {}
-	__forceinline ~BfmeRetString() { releaseBuffer(); }
-};
 
 extern "C" void __identifier("?rva00618980@Rva00618980Object@@QAEXH@Z")() throw(...);
 class BfmeThingCA
@@ -56,9 +34,9 @@ extern "C" void __identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00613BB0
 class BfmeMapCA
 {
 public:
-	__forceinline BfmeNodeCA *bfmeFindCA(const BFMERetailAsciiString *k)
+	__forceinline BfmeNodeCA *bfmeFindCA(const AsciiString *k)
 	{
-		union { void (*symbol)(); BfmeNodeCA * (BfmeMapCA::*member)(const BFMERetailAsciiString *); } call;
+		union { void (*symbol)(); BfmeNodeCA * (BfmeMapCA::*member)(const AsciiString *); } call;
 		call.symbol = &__identifier("??$_M_find@VAsciiString@@@?$hashtable@URva00613BB0Value@@VAsciiString@@U?$hash@VAsciiString@@@rts@@URva00613BB0ExtractKey@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@URva00613BB0Value@@@7@@_STL@@ABEPAU?$_Hashtable_node@URva00613BB0Value@@@1@ABVAsciiString@@@Z");
 		return (this->*call.member)(k);
 	}
@@ -86,7 +64,7 @@ void BfmeHostCA::bfmeRemoveCA(const char *name)
 	if (name == 0)
 		return;
 
-	BfmeRetString key(name);
+	AsciiString key(name);
 
 	BfmeMapCA *m = &m_bfme224CA;
 

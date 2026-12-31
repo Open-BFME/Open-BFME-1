@@ -13,19 +13,18 @@
 // fact across.
 class FXList;
 
-class BFMERetailAsciiString
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+template <> inline bool StringBase<char>::isEmpty() const
 {
-public:
-	bool isNotEmpty(void) const
-	{
-		return m_data != 0 && *(const unsigned short *)(m_data + 4) != 0;
-	}
+	return !m_data || !m_data->length;
+}
+template <> inline bool StringBase<char>::isNotEmpty() const
+{
+	return m_data && m_data->length;
+}
 
-	char *m_data;
-};
-
-// File-static so this TU emits no BFMERetailAsciiString::str COMDAT.
-static inline const char *retailStr(const BFMERetailAsciiString &s) { return s.m_data ? s.m_data + 8 : ""; }
+// File-static so this TU emits no AsciiString::str COMDAT.
+static inline const char *retailStr(const AsciiString &s) { return s.str(); }
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/FXList.h
 class FXListStore
@@ -39,7 +38,7 @@ class GlobalData
 {
 public:
 	unsigned char m_head[0xAA8];
-	BFMERetailAsciiString m_structureDamageFX;
+	AsciiString m_structureDamageFX;
 };
 
 // Canonical identity of the retail global at 0x012ED5C8, defined once by

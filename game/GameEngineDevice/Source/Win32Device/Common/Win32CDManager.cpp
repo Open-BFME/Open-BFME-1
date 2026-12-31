@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 /*
@@ -63,48 +61,33 @@
 //         Externals                                                     
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Defines                                                         
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Private Types                                                     
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Private Data                                                     
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Public Data                                                      
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Private Prototypes                                               
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Private Functions                                               
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Public Functions                                                
 //----------------------------------------------------------------------------
-
 
 // BFME's CD-drive refresh body uses the retail string-layout aliases rather
 // than the shorter ZH declarations.  Keep these calls TU-local so the
@@ -115,11 +98,7 @@ public:
 	void set( const char *text, int length );
 };
 
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer( void );
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #define BFME_AUDIO_SLOT(n) virtual void slot##n( void ) = 0;
 
@@ -215,7 +194,7 @@ void Win32CDDrive::refreshInfo( void )
 	}
 	else
 	{
-		((BFMERetailAsciiString *)((char *)this + 0x18))->releaseBuffer();
+		((AsciiString *)((char *)this + 0x18))->clear();
 		m_disk = CD::NO_DISK;
 
 		if (mayRequireUpdate && BFME_FILE_SYSTEM_STATE != 0 &&
@@ -287,7 +266,6 @@ void Win32CDManager::update( void )
 {
 	CDManager::update();
 
-
 }
 
 //============================================================================
@@ -308,7 +286,6 @@ CDDriveInterface* Win32CDManager::createDrive( void )
 {
 	return NEW Win32CDDrive;
 }
-
 
 //============================================================================
 // Win32CDManager::refreshDrives

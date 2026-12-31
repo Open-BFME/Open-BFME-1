@@ -1,11 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-// The stand-in callee has no body of its own: the ledger pins the name to the
-// address its call was byte-matched against, so the call must reach the body
-// defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
-// stub where the address holds one, which is the spelling retail's REL32
-// encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
 // stlport
 
 struct BfmeWeaponVersion
@@ -22,18 +15,7 @@ struct BfmeWeaponFormattedText
 
 class AsciiString;
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() { m_data = 0; }
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	void *m_data;
-
-private:
-	void releaseBuffer();
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class XferException
 {
@@ -165,7 +147,7 @@ void BfmeWeaponSetFlags::xfer(BfmeWeaponSetXferView *xfer)
 				const char *name = TheBfmeWeaponSetFlagNames[bit];
 				if (name != 0)
 				{
-					BFMERetailAsciiString string(name);
+					AsciiString string(name);
 					xfer->xferAsciiString(reinterpret_cast<AsciiString &>(string));
 					--checksum;
 				}
@@ -177,16 +159,11 @@ void BfmeWeaponSetFlags::xfer(BfmeWeaponSetXferView *xfer)
 		bits = 0;
 		int count;
 		xfer->xferInt(count);
-		BFMERetailAsciiString string;
+		AsciiString string;
 		for (int bit = 0; bit < count; ++bit)
 		{
 			xfer->xferAsciiString(reinterpret_cast<AsciiString &>(string));
-			void *data = string.m_data;
-			void *lookupName;
-			if (data != 0)
-				lookupName = reinterpret_cast<unsigned char *>(data) + 8;
-			else
-				lookupName = "";
+			void *lookupName = (void *)string.str();
 			int flag = bfmeLookupB(lookupName);
 			if (flag < 0)
 			{

@@ -2,23 +2,7 @@
 
 // Open-BFME5: TerrainCollisionModuleInfo copy constructor.
 
-template <typename Character>
-class StringBase
-{
-private:
-	friend class BFMERetailAsciiString;
-	StringBase(const StringBase &);
-public:
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	__declspec(dllimport) __forceinline BFMERetailAsciiString(const BFMERetailAsciiString &that)
-		: StringBase<char>(that)
-	{
-	}
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Xfer;
 
@@ -53,7 +37,7 @@ public:
 	virtual void DoXfer(Xfer &xfer);
 
 private:
-	BFMERetailAsciiString m_eventName;
+	AsciiString m_eventName;
 	TerrainCollisionValueBlock m_eventTime;
 	bool m_flag;
 	unsigned int m_cached;

@@ -2,26 +2,7 @@
 
 // Open-BFME5: RenderObjectDrawModuleInfo copy constructor.
 
-template <typename Character>
-class StringBase
-{
-private:
-	friend class BFMERetailAsciiString;
-	StringBase(const StringBase &);
-
-private:
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(const BFMERetailAsciiString &that)
-		: StringBase<char>(that)
-	{
-	}
-	~BFMERetailAsciiString();
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 namespace FXParticleSystem
 {
@@ -43,15 +24,15 @@ private:
 	bool m_enabled;
 	unsigned int m_type;
 	bool m_flag;
-	BFMERetailAsciiString m_name0;
+	AsciiString m_name0;
 	unsigned int m_value00;
 	unsigned int m_value01;
 	unsigned int m_value02;
-	BFMERetailAsciiString m_name1;
+	AsciiString m_name1;
 	unsigned int m_value10;
 	unsigned int m_value11;
 	unsigned int m_value12;
-	BFMERetailAsciiString m_name2;
+	AsciiString m_name2;
 	unsigned int m_value20;
 	unsigned int m_value21;
 	unsigned int m_value22;

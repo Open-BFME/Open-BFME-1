@@ -1,6 +1,4 @@
 // cl: /O2 /Ob2 /GR- /MD /DNDEBUG /DWIN32 /D_WINDOWS /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // The LivingWorldManager particle record creates one particle system at the
 // manager position and retains its handle and system id in a 16-byte vector.
@@ -13,21 +11,6 @@ extern "C" void __identifier("?gen_copy_00610af0@@YAPAUGenNode_00610af0@@PAU1@00
 enum { FALSE = 0, TRUE = 1 };
 
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	char *m_data;
-
-private:
-	void releaseBuffer();
-};
 
 class ParticleSystemTemplate;
 
@@ -180,7 +163,7 @@ public:
 private:
 	unsigned char m_pad00[0x20];
 	Coord3D m_position;
-	BFMERetailAsciiString m_particleSystemName;
+	AsciiString m_particleSystemName;
 	unsigned char m_pad30[0x240];
 	Rva00617D60Vector m_particleSystems;
 };
@@ -220,10 +203,8 @@ void BfmeLivingWorldManager::rva00617e30()
 	{
 		const ParticleSystemTemplate *sysTemplate;
 		{
-			const char *name = m_particleSystemName.m_data
-				? m_particleSystemName.m_data + 8
-				: "";
-			BFMERetailAsciiString particleSystemName(name);
+			const char *name = m_particleSystemName.str();
+			AsciiString particleSystemName(name);
 			sysTemplate = TheParticleSystemManager->findTemplate(
 				*(const AsciiString *)&particleSystemName);
 		}

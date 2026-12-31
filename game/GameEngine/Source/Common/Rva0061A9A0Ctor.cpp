@@ -4,6 +4,8 @@
 
 #include <new>
 
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
 namespace _STL
 {
 
@@ -23,46 +25,6 @@ public:
 };
 
 }
-
-class AsciiString;
-class BFMERetailAsciiString;
-
-template <typename T>
-class StringBase
-{
-public:
-	StringBase() : m_data( 0 ) {}
-	friend class AsciiString;
-	friend class BFMERetailAsciiString;
-
-private:
-	StringBase( const T *text );
-	StringBase( const StringBase &other );
-	void releaseBuffer( void );
-
-	void *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString() : StringBase<char>() {}
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const AsciiString &other )
-		: StringBase<char>( *(const StringBase<char> *)&other ) {}
-
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	using StringBase<char>::releaseBuffer;
-
-};
 
 class Rva003BA9C0Range
 {
@@ -84,11 +46,11 @@ public:
 	void *m_capacity;
 };
 
-class Rva0061A5F0StringAt08 : public BFMERetailAsciiString
+class Rva0061A5F0StringAt08 : public AsciiString
 {
 public:
 	Rva0061A5F0StringAt08( const char *text )
-		: BFMERetailAsciiString( text ) {}
+		: AsciiString( text ) {}
 };
 
 struct Rva0061A5F0Elem8
@@ -122,20 +84,20 @@ public:
 	~Rva0061A5F0();
 
 private:
-	BFMERetailAsciiString m_str00;
-	BFMERetailAsciiString m_str04;
+	AsciiString m_str00;
+	AsciiString m_str04;
 	Rva0061A5F0StringAt08 m_str08;
-	BFMERetailAsciiString m_str0C;
-	BFMERetailAsciiString m_str10;
-	BFMERetailAsciiString m_str14;
-	BFMERetailAsciiString m_str18;
-	BFMERetailAsciiString m_str1C;
-	BFMERetailAsciiString m_str20;
-	BFMERetailAsciiString m_str24;
+	AsciiString m_str0C;
+	AsciiString m_str10;
+	AsciiString m_str14;
+	AsciiString m_str18;
+	AsciiString m_str1C;
+	AsciiString m_str20;
+	AsciiString m_str24;
 	volatile unsigned int m_unreconstructed28;
 	Rva003BA9C0Range m_member2C;
-	BFMERetailAsciiString m_str38;
-	BFMERetailAsciiString m_str3C;
+	AsciiString m_str38;
+	AsciiString m_str3C;
 	Rva0061A5F0VectorHolder m_vector40;
 	unsigned char m_flag4C;
 	Rva003BA9C0Range m_member50;
@@ -151,7 +113,7 @@ private:
 	unsigned char m_value88;
 	int m_value8C;
 	int m_value90;
-	BFMERetailAsciiString m_str94;
+	AsciiString m_str94;
 };
 
 // ??0Rva0061A5F0@@QAE@ABVAsciiString@@@Z

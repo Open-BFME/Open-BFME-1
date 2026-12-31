@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME: OpenContain::isValidContainerFor, retail 0x00226A80, 492 bytes.
 //
 // Identity: OpenContain's ContainModuleInterface vtable 0x010AC038 (the table
@@ -19,18 +17,12 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
-
 enum KindOfType
 {
 	KIND_NONE
 };
 
 #include "../../../../Include/Common/Enums/Relationship.h"
-
-
-
-
-
 
 class Player;
 class ThingTemplate;
@@ -44,31 +36,22 @@ public:
 
 template <typename T> class BfmeStringBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	void releaseBuffer();
 	void *m_data;
 };
 
-class BFMERetailAsciiString
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+template <> inline bool StringBase<char>::isEmpty() const
 {
-public:
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-	{
-		((BfmeStringBase<char> *)this)->m_data =
-			((BfmeStringBase<char> *)&other)->m_data;
-	}
-	~BFMERetailAsciiString()
-	{
-		releaseBuffer();
-	}
-
-	void *m_data;
-
-private:
-	void releaseBuffer();
-};
+	return !m_data || !m_data->length;
+}
+template <> inline bool StringBase<char>::isNotEmpty() const
+{
+	return m_data && m_data->length;
+}
 
 class BodyModuleInterface
 {
@@ -101,7 +84,7 @@ public:
 	virtual void slot25(void) = 0;
 	virtual void slot26(void) = 0;
 	virtual void slot27(void) = 0;
-	virtual BFMERetailAsciiString bfmeGetBUE(void) = 0;
+	virtual AsciiString bfmeGetBUE(void) = 0;
 };
 
 class Object : public Thing
@@ -269,9 +252,8 @@ Bool OpenContain::isValidContainerFor(const Object *object,
 	if (object->isKindOf((KindOfType)0x83) ||
 		object->isKindOf((KindOfType)0x87))
 	{
-		BFMERetailAsciiString name = object->m_body->bfmeGetBUE();
-		if (name.m_data != 0 &&
-			*(unsigned short *)((char *)name.m_data + 4) != 0)
+		AsciiString name = object->m_body->bfmeGetBUE();
+		if (name.isNotEmpty())
 		{
 			BfmeThingFactory *factory = (BfmeThingFactory *)TheThingFactory;
 			const ThingTemplate *thingTemplate =
