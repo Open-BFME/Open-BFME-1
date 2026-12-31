@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline /D_STLP_USE_STATIC_LIB
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 //
 // The callback map starts at WindowManager+0x08.  Retail builds a temporary
@@ -11,17 +9,6 @@
 #include <hash_map>
 #include <string.h>
 #pragma intrinsic(memcmp)
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 class FunctorNotSet : public std::exception
 {
@@ -110,7 +97,7 @@ void WindowManager::invokeCallback( const char *name, void *unused )
 
 	Rva0046C000Node *found;
 	{
-		BFMERetailAsciiString key( name );
+		AsciiString key( name );
 		const Rva0046C000Map *map = &self->m_callbacks;
 		found = map->find(
 			reinterpret_cast<const AsciiString &>( key ) )._M_cur;
@@ -168,7 +155,7 @@ Rva0046CA40Result Rva0046CA40Owner::lookupThreshold_0046CA40(const char *name)
 	const char *keyName = bfmeSkipLevelPrefix(name);
 	Rva0046AF20Node *found;
 	{
-		BFMERetailAsciiString key(keyName);
+		AsciiString key(keyName);
 		const Rva0046AF20Map *map = &m_callbacks;
 		found = map->find(reinterpret_cast<const AsciiString &>(key))._M_cur;
 	}

@@ -3,8 +3,6 @@
 extern "C" void __identifier("?get@Rva0006E6F0Null@@QAEPAXXZ")() throw(...);
 extern "C" void __identifier("?get@Rva0006E700Null@@QAEPAXXZ")() throw(...);
 
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 #define __PLACEMENT_VEC_NEW_INLINE  // always.h/GameMemory.h define array placement-new themselves
@@ -56,14 +54,6 @@ extern "C" void __identifier("?get@Rva0006E700Null@@QAEPAXXZ")() throw(...);
 
 #include "../../../../../Include/Common/Enums/SlotState.h"
 
-
-
-
-
-
-
-
-
 enum
 {
 	PLAYERTEMPLATE_RANDOM = -1,
@@ -81,7 +71,6 @@ struct GameSlotConnectInfo {
     unsigned short m_port;
 };
 struct BfmeWolAddress { unsigned int ip; unsigned short port; };
-
 
 /**
   * GameSlot class - maintains information about the contents of a
@@ -306,7 +295,6 @@ void				GameInfo::setUseStats( Int useStats )           { m_useStats = useStats;
 AsciiString GameInfoToAsciiString( const GameInfo *game );
 Bool ParseAsciiStringToGameInfo( GameInfo *game, AsciiString options, Bool value );
 
-
 /**
   * The SkirmishGameInfo class holds information about the skirmish game and
 	* the contents of its slot list.
@@ -335,7 +323,6 @@ extern SkirmishGameInfo *TheSkirmishGameInfo;
 extern SkirmishGameInfo *TheChallengeGameInfo;
 
 #endif // __GAMEINFO_H__
-
 
 #include "Common/GameEngine.h"
 #include "Common/GameState.h"
@@ -408,12 +395,6 @@ typedef std::map<Int, AsciiString> SavedIgnoreMap;
 
 #include "../../../../../Include/Common/Enums/RCItemType.h"
 
-
-
-
-
-
-
 class GameSpyRCMenuData
 {
 public:
@@ -483,7 +464,6 @@ struct AsciiComparator
 	bool operator()(AsciiString s1, AsciiString s2) const;
 };
 
-
 typedef std::map<AsciiString, PlayerInfo, AsciiComparator> PlayerInfoMap;
 
 enum GameSpyColors {
@@ -520,15 +500,6 @@ enum GameSpyColors {
 extern Color GameSpyColor[GSCOLOR_MAX];
 
 #include "../../../../../Include/Common/Enums/GameSpyBuddyStatus.h"
-
-
-
-
-
-
-
-
-
 
 // ---------------------------------------------------
 // this class holds info used in the main thread
@@ -699,12 +670,6 @@ void TearDownGameSpy( void );
 
 #include "../../../../../Include/Common/Enums/SerialAuthResult.h"
 
-
-
-
-
-
-
 // this class encapsulates a request for the peer thread
 class PeerRequest
 {
@@ -859,46 +824,7 @@ public:
 
 #include "../../../../../Include/Common/Enums/DisconnectReason.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "../../../../../Include/Common/Enums/QMStatus.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // this class encapsulates an action the peer thread wants from the UI
 class PeerResponse
@@ -1358,21 +1284,6 @@ static __forceinline const unsigned short *BfmeStartUnicodeString( const Unicode
 
 // The menu's literal temporaries call the retail StringBase constructor and
 // releaseBuffer body directly; AsciiString's inline constructor adds a shim.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	__forceinline const char *str() const
-	{
-		return m_text ? m_text + 8 : "";
-	}
-
-	private:
-	void releaseBuffer();
-	char *m_text;
-};
 
 struct BfmeStartMapMetaDataView
 {
@@ -1391,7 +1302,6 @@ struct BfmeStartGlobalDataView
 	Int m_netMinPlayers;
 };
 
-
 void WOLDisplaySlotList( void );
 extern "C" void __identifier("?WOLDisplaySlotList@@YAXXZ")() throw(...);
 
@@ -1403,7 +1313,6 @@ extern "C" void __identifier("?WOLDisplaySlotList@@YAXXZ")() throw(...);
 
 extern std::list<PeerResponse> TheLobbyQueuedUTMs;
 extern void MapSelectorTooltip(GameWindow *window, WinInstanceData *instData,	UnsignedInt mouse);
-
 
 #if defined(_DEBUG) || defined(_INTERNAL)
 extern Bool g_debugSlots;
@@ -1590,7 +1499,6 @@ void WOLPositionStartSpots( void )
 
 				// get text of the map to load
 				map = GadgetListBoxGetText( listboxMap, selected, 0 );
-
 
 				// set the map name in the global data map name
 				AsciiString asciiMap;
@@ -1827,7 +1735,6 @@ void pingTooltip(GameWindow *window, WinInstanceData *instData, UnsignedInt mous
 	x = LOLONGTOSHORT(mouse);
 	y = HILONGTOSHORT(mouse);
 
-
 	Int winPosX, winPosY, winWidth, winHeight;
 
 	window->winGetScreenPosition(&winPosX, &winPosY);
@@ -1949,7 +1856,6 @@ static void handlePlayerTemplateSelection(int index)
 			slot->setStartPos(-1);
 		}
 
-
 		if (((BfmeVirtualGameSpyInfo *)TheGameSpyInfo)->amIHost())
 		{
 			// send around a new slotlist
@@ -1974,7 +1880,6 @@ static void handlePlayerTemplateSelection(int index)
 		}
 	}
 }
-
 
 static void handleStartPositionSelection(Int player, int startPos)
 {
@@ -2039,8 +1944,6 @@ static void handleStartPositionSelection(Int player, int startPos)
 		}
 	}
 }
-
-
 
 static void handleTeamSelection(int index)
 {
@@ -2132,7 +2035,6 @@ static void handleLimitSuperweaponsClick()
     }
   }
 }
-
 
 static void StartPressed(void)
 {
@@ -2323,7 +2225,6 @@ void WOLDisplayGameOptions( void )
 		buttonMapStartPosition);
 }
 
-
 //  -----------------------------------------------------------------------------------------
 // The Bad munkee slot list displaying function
 //-------------------------------------------------------------------------------------------------
@@ -2387,15 +2288,15 @@ void InitWOLGameGadgets( void )
 {
 	GameInfo *theGameInfo = ((BfmeVirtualGameSpyInfo *)TheGameSpyInfo)->getCurrentStagingRoom();
 	{
-		BFMERetailAsciiString text( "Ping03" );
+		AsciiString text( "Ping03" );
 		pingImages[0] = TheMappedImageCollection->findImageByName(*(const AsciiString *)&text);
 	}
 	{
-		BFMERetailAsciiString text( "Ping02" );
+		AsciiString text( "Ping02" );
 		pingImages[1] = TheMappedImageCollection->findImageByName(*(const AsciiString *)&text);
 	}
 	{
-		BFMERetailAsciiString text( "Ping01" );
+		AsciiString text( "Ping01" );
 		pingImages[2] = TheMappedImageCollection->findImageByName(*(const AsciiString *)&text);
 	}
 	DEBUG_ASSERTCRASH(pingImages[0], ("Can't find ping image!"));
@@ -2404,43 +2305,43 @@ void InitWOLGameGadgets( void )
 
 	//Initialize the gadget IDs
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:GameSpyGameOptionsMenuParent" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:GameSpyGameOptionsMenuParent" );
 		parentWOLGameSetupID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonBack" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonBack" );
 		buttonBackID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonStart" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonStart" );
 		buttonStartID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:TextEntryChat" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:TextEntryChat" );
 		textEntryChatID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:TextEntryMapDisplay" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:TextEntryMapDisplay" );
 		textEntryMapDisplayID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:ListboxChatWindowGameSpyGameSetup" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:ListboxChatWindowGameSpyGameSetup" );
 		listboxGameSetupChatID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonEmote" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonEmote" );
 		buttonEmoteID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonSelectMap" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:ButtonSelectMap" );
 		buttonSelectMapID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "GameSpyGameOptionsMenu.wnd:MapWindow" );
+		AsciiString text( "GameSpyGameOptionsMenu.wnd:MapWindow" );
 		windowMapID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	{
-		BFMERetailAsciiString text( "WOLMapSelectMenu.wnd:WinMapPreview" );
+		AsciiString text( "WOLMapSelectMenu.wnd:WinMapPreview" );
 		checkBoxUseStatsID = TheNameKeyGenerator->nameToKey( text.str() );
 	}
 	NameKeyType staticTextTitleID = NAMEKEY("GameSpyGameOptionsMenu.wnd:StaticTextGameName");
@@ -2788,7 +2689,6 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 			game->adjustSlotsForMap(); // BGC- adjust the slots for the new map.
 		}
 
-
 		WOLDisplaySlotList();
 		WOLDisplayGameOptions();
 	}
@@ -2995,7 +2895,6 @@ static void fillPlayerInfo( const PeerResponse *resp, PlayerInfo *info )
 	bfmeInfo->m_side = resp->player.side;
 	bfmeInfo->m_preorder = resp->player.preorder;
 }
-
 
 //-------------------------------------------------------------------------------------------------
 /** WOL game setup update. FunctionLexicon: 00EA9B98 -> 000349A0 -> 004F6B60. */
@@ -3958,10 +3857,8 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 			}
 		}
 
-
 	}
 }// void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
-
 
 //-------------------------------------------------------------------------------------------------
 /** Lan Game Options menu input callback */
@@ -4016,7 +3913,6 @@ WindowMsgHandledType WOLGameSetupMenuInput( GameWindow *window, UnsignedInt msg,
 	*/
 	return MSG_IGNORED;
 }//WindowMsgHandledType WOLGameSetupMenuInput( GameWindow *window, UnsignedInt msg,
-
 
 // Slash commands -------------------------------------------------------------------------
 extern "C" {

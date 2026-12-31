@@ -1,34 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
 #include "ascii_string.h"
-
-class BfmeStringLiteralBase
-{
-    friend class BFMERetailAsciiString;
-
-private:
-    BfmeStringLiteralBase(const char *string);
-};
-
-class BFMERetailAsciiString
-{
-public:
-    BFMERetailAsciiString(const char *string)
-    {
-        ((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(string);
-    }
-
-    ~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-    void releaseBuffer();
-    char *m_data;
-};
 
 class Parameter
 {
@@ -84,7 +58,7 @@ void ScriptEngine::setPriorityDefault(ScriptAction *action)
     AttackPriorityInfo *info = findAttackInfo(action->getParameter(0)->getString(), true);
     if (info == 0)
     {
-        BFMERetailAsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
+        AsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
         AppendDebugMessage(*(const AsciiString *)&message, false);
         return;
     }
@@ -93,4 +67,3 @@ void ScriptEngine::setPriorityDefault(ScriptAction *action)
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:??0BfmeStringLiteralBase@@AAE@PBD@Z=??0?$StringBase@D@@AAE@PBD@Z")

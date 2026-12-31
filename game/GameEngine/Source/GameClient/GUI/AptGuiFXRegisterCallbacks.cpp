@@ -1,22 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // GuiFX.apt window load plus its OnInitialized and ToolTipText callback
 // registrations.  Retail strings identify the window and both callbacks.
 
 #include "StringInline.h"
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 typedef void (__cdecl *AptGuiFxCallback)();
 
@@ -126,8 +113,8 @@ void registerGuiFXCallbacks00510FA0()
 
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "AptGuiFX::OnInitialized" );
-		typedef void (WindowManager::*Register)( const BFMERetailAsciiString &,
+		AsciiString name( "AptGuiFX::OnInitialized" );
+		typedef void (WindowManager::*Register)( const AsciiString &,
 			BannerAptCallbackHolder );
 		union { void (*fn)(); Register call; } reg = { __identifier("?bindShown@WindowManager@@QAEXABVAsciiString@@VRva0050F8B0FunctorHolder@@@Z") };
 		( g_rva012F19E8WindowManager->*reg.call )( name,

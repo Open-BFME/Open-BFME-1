@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/subsystem_nine_slots /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/Compression /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/debug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -214,26 +212,10 @@ int TheCurrentBannerMovie = -1;
 
 template <typename T> class BannerStringBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	BannerStringBase( const T *text );
-};
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	BFMERetailAsciiString( const char *text )
-	{
-		((BannerStringBase<char> *)this)->BannerStringBase<char>::BannerStringBase( text );
-	}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void __cdecl format( BFMERetailAsciiString format, ... );
-
-private:
-	void releaseBuffer();
-	void *m_data;
 };
 
 class WindowManager
@@ -246,9 +228,9 @@ public:
 	WINDOW_MANAGER_SLOT( 9 ); WINDOW_MANAGER_SLOT( 10 ); WINDOW_MANAGER_SLOT( 11 );
 	WINDOW_MANAGER_SLOT( 12 ); WINDOW_MANAGER_SLOT( 13 ); WINDOW_MANAGER_SLOT( 14 );
 	#undef WINDOW_MANAGER_SLOT
-	virtual int loadAptWindow( BFMERetailAsciiString directory, BFMERetailAsciiString file,
+	virtual int loadAptWindow( AsciiString directory, AsciiString file,
 		int unknown1, int unknown2, int unknown3 ) = 0;
-	void removeAptObject( const BFMERetailAsciiString &name );
+	void removeAptObject( const AsciiString &name );
 	bool hideAptWindow( int index );
 	bool showAptWindow( int index );
 };
@@ -347,7 +329,7 @@ BannerUI::~BannerUI()
 	{
 		for( unsigned int location = 0; location < 2; ++location )
 		{
-			BFMERetailAsciiString name;
+			AsciiString name;
 			name.format( "BannerUI/~Location%d/Banner/AvailableBttn/", location );
 			g_rva012F19E8WindowManager->removeAptObject( name );
 			name.format( "BannerUI/~Location%d/Banner/WaitingBttn/", location );

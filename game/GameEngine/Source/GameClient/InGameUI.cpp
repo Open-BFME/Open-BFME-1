@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stringbaseascii /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/asciistringsetoutofline /Iinputs/reference/shims/radar /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngineDevice/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Main /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2 /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWMath /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWDebug /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWSaveLoad /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_NO_EXCEPTIONS
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 #define Matrix4x4 Matrix4  // BFME renamed it
 // The Zero Hour header's inline SpecialPowerStore::findSpecialPowerTemplate compiles
@@ -257,7 +255,6 @@ Rva00493FC0Message &Rva00493FC0Message::operator=( const Rva00493FC0Message &tha
 //#pragma optimize("", off)
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
-
 
 // ------------------------------------------------------------------------------------------------
 static const Real placementOpacity = 0.45f;
@@ -1613,7 +1610,6 @@ struct BfmeInitView
 	virtual void setDefaultView( Real pitch, Real angle, Real maxHeight ) = 0;	///< +0xE0
 };
 
-
 #undef BFME_INIT_SLOT
 
 }  // namespace
@@ -1852,7 +1848,6 @@ void InGameUI::setRadiusCursor(RadiusCursorType cursorType, const SpecialPowerTe
 // handleRadiusCursor
 // Body in InGameUIBodies.cpp (exact 210B retail).
 
-
 // ?triggerDoubleClickAttackMoveGuardHint@InGameUI@@QAEXXZ present-unmatched
 void InGameUI::triggerDoubleClickAttackMoveGuardHint( void ) 
 {
@@ -1861,14 +1856,12 @@ void InGameUI::triggerDoubleClickAttackMoveGuardHint( void )
 	TheTacticalView->screenToTerrain( &mouseIO->pos, &m_duringDoubleClickAttackMoveGuardHintStashedPosition );
 }
 
-
 //-------------------------------------------------------------------------------------------------
 /** Handle the placement "icons" that appear at the cursor when we're putting down a 
 	* structure to build.  Note that this has additional logic to also show a line
 	* of objects because when we build "walls" we want to draw a line of repeating
 	* wall pieces on the map where we want to put all of them */
 //-------------------------------------------------------------------------------------------------
-
 
 // BFME numbers KINDOF_MOB_NEXUS 46 and KINDOF_IGNORED_IN_GUI 47 where the
 // reference enum numbers them 42 and 43 -- four entries earlier in the same
@@ -1931,7 +1924,6 @@ void InGameUI::evaluateSoloNexus( Drawable *newlyAddedDrawable )
 		Drawable *draw = (*it);
 		const Object *obj = ((BfmeSoloNexusDrawable *)draw)->object;
 
-
 		if ( ! obj )
 			continue;
 			
@@ -1956,9 +1948,7 @@ void InGameUI::evaluateSoloNexus( Drawable *newlyAddedDrawable )
 
 	}  // end for
 
-
 }
-
 
 // ?handleBuildPlacements@InGameUI@@IAEXXZ present-unmatched
 void InGameUI::handleBuildPlacements( void )
@@ -2019,7 +2009,6 @@ void InGameUI::handleBuildPlacements( void )
 		m_placeIcon[ 0 ]->setPosition( &world );
 		m_placeIcon[ 0 ]->setOrientation( angle );
 
-
 		//
 		// check to see if this is a legal location to build something at and tint or "un-tint"
 		// the cursor icons as appropriate.  This involves a pathfind which could be
@@ -2051,9 +2040,6 @@ void InGameUI::handleBuildPlacements( void )
 			else
 				m_placeIcon[ 0 ]->colorTint( NULL );
 
-			
-
-
 			// Add the bibs around the structure.
 			if (lbc != LBC_OK) 
 			{
@@ -2062,8 +2048,6 @@ void InGameUI::handleBuildPlacements( void )
 				TheTerrainVisual->removeFactionBibDrawable(m_placeIcon[0]);
 			}
 		}  // end if
-
-
 
 		//
 		// we have additional place icons when we're placing down a line of walls or other
@@ -3249,10 +3233,8 @@ void InGameUI::deselectAllDrawables( Bool postMsg )
 	// keep our list all tidy
 	m_selectedDrawables.clear();
 
-
 	// our selection can no longer consist of exactly one angry mob
 	m_soloNexusSelectedDrawableID = INVALID_DRAWABLE_ID;
-
 
 	///@todo don't we want to not emit this message if there wasn't a group at all? (CBD)
 	/** @todo also, we probably are sending this message too much, we should come up with
@@ -3267,8 +3249,6 @@ void InGameUI::deselectAllDrawables( Bool postMsg )
 		groupMsg->appendBooleanArgument( true );
 	}
 }
-
-
 
 //-------------------------------------------------------------------------------------------------
 /** Return the list of all the currently selected Drawable pointers. */
@@ -3539,19 +3519,6 @@ VideoBuffer* InGameUI::videoBuffer( void )
 // Retail InGameUI::stopCameoMovie @ 0x441C50 (178B): thin AsciiString("ControlBar.wnd:RightHUD"),
 // winGetWindowFromId + setVideoBuffer(NULL), then close stream at this+0x568 via vtable+0x1c.
 // No buffer delete. BFME stream interface slot differs from ZH close@+0x0c.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *string );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	const char *str() const
-	{
-		return m_data ? m_data + 8 : "";
-	}
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 // BFME VideoStreamInterface: close is vtable slot 7 (+0x1c), not ZH slot 3 (+0x0c).
 class BFMECameoVideoStream
@@ -3572,7 +3539,7 @@ void InGameUI::stopCameoMovie( void )
 	// Keep `this` in edi like retail: declare a second local so esi is free for the window.
 	GameWindow *window;
 	{
-		BFMERetailAsciiString name( "ControlBar.wnd:RightHUD" );
+		AsciiString name( "ControlBar.wnd:RightHUD" );
 		window = TheWindowManager->winGetWindowFromId(
 			NULL, TheNameKeyGenerator->nameToKey( name.str() ) );
 	} // releaseBuffer before winGetInstanceData (retail order)
@@ -3918,7 +3885,6 @@ Bool InGameUI::canSelectedObjectsOverrideSpecialPowerDestination( const Coord3D 
 	return false;
 }
 
-
 //------------------------------------------------------------------------------
 // ?canSelectedObjectsEffectivelyUseWeapon@InGameUI@@QBE_NPBVCommandButton@@PBVObject@@PBUCoord3D@@W4SelectionRules@1@@Z
 // Body in InGameUI_canSelectedObjectsEffectivelyUseWeapon.asm (exact 269B retail; field offsets).
@@ -4156,8 +4122,7 @@ void InGameUI::addFloatingText(const UnicodeString& text,const Coord3D *pos, Col
 		newFTD->m_pos3D.y = pos->y;
 		newFTD->m_text = text;
 		newFTD->m_dString->setText(text);
-		
-			
+
 		if(m_floatingTextTimeOut <= 0)
 			newFTD->m_frameTimeOut = TheGameLogic->getFrame() +  DEFAULT_FLOATING_TEXT_TIMEOUT;
 		else
@@ -4376,7 +4341,6 @@ void InGameUI::clearPopupMessageData( void )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 /** Floating Text Constructor — body in
  *  game/masm_dumps/__0FloatingTextData__QAE_XZ_43F4D0.asm (0x0043F4D0/101).
@@ -4531,7 +4495,6 @@ static const UnsignedInt FRAMES_BEFORE_EXPIRE_TO_FADE = LOGICFRAMES_PER_SECOND *
 // InGameUI::updateAndDrawWorldAnimations: retail body in
 // InGameUI_updateAndDrawWorldAnimationsMethodThunk.cpp.
 
-
 Object *InGameUI::findIdleWorker( Object *obj)
 {
 	if(!obj)
@@ -4587,7 +4550,6 @@ void InGameUI::removeIdleWorker( Object *obj, Int playerNumber )
 	if(idleWorkers[playerNumber].empty())
 		return;
 
-
 	ObjectListIt it = idleWorkers[playerNumber].begin();
 	while(it != idleWorkers[playerNumber].end())
 	{
@@ -4607,7 +4569,6 @@ void InGameUI::removeIdleWorker( Object *obj, Int playerNumber )
 
 // getIdleWorkerCount
 // Body in InGameUIBodies.cpp (exact 41B retail).
-
 
 void InGameUI::showIdleWorkerLayout( void )
 {
@@ -4649,7 +4610,6 @@ void InGameUI::updateIdleWorker( void )
 	if((idleCount <= 0 && m_idleWorkerWin) || !getInputEnabled())
 		hideIdleWorkerLayout();
 }
-
 
 void InGameUI::resetIdleWorker( void )
 {
@@ -4739,7 +4699,6 @@ tooltipsEnabled:
 	// true/false returns while preserving the native-bool ABI.
 	return result.value;
 }
-
 
 WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg, 
 																				WindowMsgData mData1, WindowMsgData mData2 )
@@ -4875,6 +4834,5 @@ WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg,
 // The removed Zero Hour popupMessage body was the only emitter of the placement delete row forced here.
 // ?forceInGameUIPopupMessageDataPlacementDelete@@YAPAXXZ absent-from-retail
 void *forceInGameUIPopupMessageDataPlacementDelete() { void (*f)(void *, PopupMessageData::PopupMessageDataMagicEnum) = &PopupMessageData::operator delete; return (void *)f; }
-
 
 // Retail bodies of the names above, matched under another name.

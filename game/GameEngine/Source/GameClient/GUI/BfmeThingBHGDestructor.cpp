@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME7: the destructor at 0x0051D4A0 (145 B) of BfmeThingBHG, derived
 // from _bfme_AptGameWindow (Rva00465430AptGameWindowDestructor.cpp): the own
 // and second-base vtables are re-installed at +0 (0x11061C4) and +0x218
@@ -71,24 +69,6 @@ private:
 	AsciiString m_filenameString;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer( void );
-
-private:
-	char *m_data;
-};
-
-// Destroys through a differently named helper so this TU emits no colliding
-// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString() {}
-	~BfmeRetString() { releaseBuffer(); }
-};
-
 class Rva00690B40Owner
 {
 public:
@@ -121,7 +101,7 @@ public:
 private:
 	unsigned char m_unreconstructed250[ 0x268 - 0x250 ];
 	Rva00690B40Owner m_comOwner;
-	BfmeRetString m_filename27C;
+	AsciiString m_filename27C;
 public:
 	BFME_TABLE_SLOT( gameWindowSlot01, GameWindow, "?rva0051E700@BfmeAptScreenMainMenu@@UAEHHHH@Z" )
 	BFME_TABLE_SLOT( gameWindowSlot02, GameWindow, "?defaultHandler@BfmeMsgHandler@@QAEHHPAX0@Z" )

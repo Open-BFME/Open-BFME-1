@@ -9,17 +9,6 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-class BFMERetailAsciiString
-{
-public:
-    BFMERetailAsciiString() : m_data(0) {}
-    ~BFMERetailAsciiString() { releaseBuffer(); }
-    void releaseBuffer();
-    void set(const BFMERetailAsciiString &);
-private:
-    void *m_data;
-};
-
 // The three declarations below (StringBase<char>::set, and the two class
 // destructors) are layout-only in this TU: retail 0x002472D0 initialises the
 // Horse/HordeContain module data with plain stores and reaches no such call, so
@@ -45,21 +34,21 @@ private:
 class Rva002472D0AudioEntry
 {
 private:
-    BFMERetailAsciiString m_00;
-    BFMERetailAsciiString m_04;
+    AsciiString m_00;
+    AsciiString m_04;
     AudioEventRTS m_08;
     AudioEventRTS m_78;
 };
 class Rva002472D0TwoAsciiEntry
 {
 private:
-    BFMERetailAsciiString m_00;
-    BFMERetailAsciiString m_04;
+    AsciiString m_00;
+    AsciiString m_04;
 };
 class Rva002472D0OneAsciiEntry
 {
 private:
-    BFMERetailAsciiString m_00;
+    AsciiString m_00;
 };
 
 typedef _STL::_Rb_tree<int, int,

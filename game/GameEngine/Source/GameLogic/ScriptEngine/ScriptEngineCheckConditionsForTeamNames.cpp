@@ -1,12 +1,8 @@
 // ?checkConditionsForTeamNames@ScriptEngine@@IAEXPAVScript@@ABVAsciiString@@@Z
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // BFME's map loader checks team-condition names before evaluating scripts.
 
 #include "../../../Include/Common/ScalarTypes.h"
-
-
 
 // This unit's Script view defines setFrameToEvaluate inline at another offset than
 // retail's 0x00191490 (+0x34) and emits that COMDAT copy; rename it so only
@@ -179,29 +175,6 @@ protected:
     void checkConditionsForTeamNames(Script *pScript, const AsciiString &scriptName);
 };
 
-class BfmeStringLiteralBase
-{
-    friend class BFMERetailAsciiString;
-
-private:
-    BfmeStringLiteralBase(const char *string);
-};
-
-class BFMERetailAsciiString
-{
-public:
-    BFMERetailAsciiString(const char *string)
-    {
-        ((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(string);
-    }
-
-    ~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-    void releaseBuffer();
-    char *m_data;
-};
-
 void ScriptEngine::checkConditionsForTeamNames(Script *pScript, const AsciiString &scriptName)
 {
     AsciiString singletonTeamName;
@@ -250,7 +223,7 @@ void ScriptEngine::checkConditionsForTeamNames(Script *pScript, const AsciiStrin
                         else if (multiTeamName.compare(teamName) != 0)
                         {
                             {
-                                BFMERetailAsciiString message("***WARNING: Script contains multiple non-singleton team conditions::***");
+                                AsciiString message("***WARNING: Script contains multiple non-singleton team conditions::***");
                                 AppendDebugMessage(*(const AsciiString *)&message, false);
                             }
                             AppendDebugMessage(scriptName, false);

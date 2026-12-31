@@ -16,12 +16,6 @@ extern void j_000336ae();
 class Route0001D606 {};
 class Route000336AE {};
 
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-};
-
 class SubsystemInterface
 {
 public:
@@ -83,7 +77,7 @@ class Rva0079D9F0ImageSlot
 public:
 	__forceinline Rva0079D9F0ImageSlot()
 	{
-		BFMERetailAsciiString name( "RadarViewBoxEdge" );
+		AsciiString name( "RadarViewBoxEdge" );
 		// retail calls ImageCollection::findImageByName through ILT
 		// 0x0001D606; the route keeps that a plain `call <thunk>`.
 		typedef const Image *(Route0001D606::*Find)( const AsciiString & );

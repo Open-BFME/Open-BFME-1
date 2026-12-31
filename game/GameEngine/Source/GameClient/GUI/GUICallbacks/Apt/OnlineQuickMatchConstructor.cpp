@@ -1,7 +1,5 @@
 // ??0BfmeAptScreenOnlineQuickMatch@@QAE@H@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // BfmeAptScreenOnlineQuickMatch constructor, retail 0x00559400, 755 bytes.
 // The vtable, callback selector strings, and guarded 124-byte factory identify
@@ -22,17 +20,6 @@ extern "C" void __identifier( "?update@BfmeAptScreenOnlineQuickMatch@@QAEXXZ" )(
 extern "C" void __identifier( "?bfmeHandleAI@BfmeOwnAI@@QAEHPAXHEH@Z" )() throw( ... );
 extern "C" void __identifier( "?rva_00558430_constant_one@@YGHIIII@Z" )() throw( ... );
 extern "C" void __identifier( "?rva0055A240@Rva00559840QuickMatch@@QAEXXZ" )() throw( ... );
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 #include "ascii_string.h"
 
@@ -239,7 +226,6 @@ class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern WindowManager *g_rva012F19E8WindowManager;
 
-
 void _bfme_setAptScreenRefOnlineQuickMatch( const AsciiString &name,
 	Rva0050F840FunctorHolder callback );
 
@@ -259,12 +245,12 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 		reinterpret_cast<void * &>(g_s4Guard0055BC20) = this;
 
 		{
-			BFMERetailAsciiString name( "AptCustomMatchSelected" );
+			AsciiString name( "AptCustomMatchSelected" );
 			m_selectedImage = (int)reinterpret_cast<MappedImageCollection *>(TheMappedImageCollection)->findImageByName(
 				reinterpret_cast<const AsciiString &>( name ) );
 		}
 		{
-			BFMERetailAsciiString name( "AptCustomMatchUnselected" );
+			AsciiString name( "AptCustomMatchUnselected" );
 			m_unselectedImage = (int)reinterpret_cast<MappedImageCollection *>(TheMappedImageCollection)->findImageByName(
 				reinterpret_cast<const AsciiString &>( name ) );
 		}
@@ -275,7 +261,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_00036c64;
-			BFMERetailAsciiString name( "AptOnline::OnlineQuickMatch::PlayGame" );
+			AsciiString name( "AptOnline::OnlineQuickMatch::PlayGame" );
 			_bfme_showAptScreenOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F8B0FunctorHolder(
@@ -289,7 +275,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_00011e14;
-			BFMERetailAsciiString name( "AptOnline::OnlineQuickMatch::Cancel" );
+			AsciiString name( "AptOnline::OnlineQuickMatch::Cancel" );
 			_bfme_showAptScreenOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F8B0FunctorHolder(
@@ -303,7 +289,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_0003730d;
-			BFMERetailAsciiString name( "AptOnline::OnlineQuickMatch::WidenSearch" );
+			AsciiString name( "AptOnline::OnlineQuickMatch::WidenSearch" );
 			_bfme_showAptScreenOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F8B0FunctorHolder(
@@ -317,7 +303,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_00023015;
-			BFMERetailAsciiString name( "AptOnline::OnlineQuickMatch::StartSimple" );
+			AsciiString name( "AptOnline::OnlineQuickMatch::StartSimple" );
 			_bfme_showAptScreenOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F8B0FunctorHolder(
@@ -331,7 +317,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_0002f5e0;
-			BFMERetailAsciiString name( "AptOnline::OnlineQuickMatch::OnFoundMovieDone" );
+			AsciiString name( "AptOnline::OnlineQuickMatch::OnFoundMovieDone" );
 			_bfme_showAptScreenOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F8B0FunctorHolder(
@@ -345,7 +331,7 @@ BfmeAptScreenOnlineQuickMatch::BfmeAptScreenOnlineQuickMatch( int context )
 				FunctorMethodSingle member;
 			} callback;
 			callback.raw = &j_000178dc;
-			BFMERetailAsciiString name( "AptOnlineQuickMatch::InitGadgets" );
+			AsciiString name( "AptOnlineQuickMatch::InitGadgets" );
 			_bfme_setAptScreenRefOnlineQuickMatch(
 				reinterpret_cast<const AsciiString &>( name ),
 				Rva0050F840FunctorHolder(

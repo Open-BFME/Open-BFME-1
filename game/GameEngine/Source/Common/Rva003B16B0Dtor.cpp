@@ -10,16 +10,7 @@
 // the existing constructor-emission helper below.
 namespace
 {
-class BFMERetailAsciiString
-{
-	void *m_data;
 
-public:
-	~BFMERetailAsciiString()
-	{
-		reinterpret_cast<StringBase<char> *>(this)->clear();
-	}
-};
 }
 
 struct Gen003A99D0;
@@ -40,7 +31,6 @@ struct Gen_t_003ab360_p12cd;
 
 namespace _STL
 {
-
 
 template <class T>
 class allocator
@@ -67,14 +57,14 @@ public:
 	virtual ~Rva003B6680();
 
 private:
-	BFMERetailAsciiString m04;
+	AsciiString m04;
 	_STL::vector<Gen003A99D0> m08;
 	_STL::vector<Gen003A9A90> m14;
 	_STL::vector<Gen003A9B60> m20;
 	_STL::vector<Gen003A9C30> m2c;
 	_STL::vector<AsciiString> m38;
 	_STL::vector<AsciiString> m44;
-	BFMERetailAsciiString m50;
+	AsciiString m50;
 	_STL::vector<Gen003A9CF0> m54;
 	_STL::vector<Gen003A9DC0> m60;
 	_STL::vector<Gen003A9E90> m6c;

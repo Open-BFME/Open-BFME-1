@@ -6,20 +6,12 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
-
 struct XferVersion
 {
 	XferVersion(UnsignedByte value) : m_version(value), m_currentVersion(value) {}
 
 	UnsignedByte m_version;
 	UnsignedByte m_currentVersion;
-};
-
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer();
 };
 
 #include "unicode_string.h"

@@ -1,7 +1,5 @@
 // lane 25 scratch only: HorseHordeContainModuleData destructor reconstruction.
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include <list>
@@ -10,29 +8,6 @@
 
 extern void j_00017657();
 extern void j_00026f35();
-
-class BFMERetailAsciiString
-{
-public:
-
-
-	void releaseBuffer();
-
-private:
-	void *m_004;
-};
-// Destroys through a differently named helper so this TU emits no
-// ??1BFMERetailAsciiString COMDAT: retail has exactly one selected copy of that
-// thunk (the ledger's 0x0000D828 carve) and every emitter here collided with it
-// (census duplicate, 28 units). The body is unchanged, so call sites still
-// inline to ?releaseBuffer@BFMERetailAsciiString at 0x00887940.
-class BfmeRetStringHorseHordeContainModuleDataDestructorThunk : public BFMERetailAsciiString
-{
-public:
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk() { }
-	~BfmeRetStringHorseHordeContainModuleDataDestructorThunk() { releaseBuffer(); }
-};
-
 
 #include "ascii_string.h"
 
@@ -68,8 +43,8 @@ public:
 	~Rva002469D0AudioEntry() {}
 
 private:
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk m_00;
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk m_04;
+	AsciiString m_00;
+	AsciiString m_04;
 	Rva002469D0AudioEvent m_08;
 	Rva002469D0AudioEvent m_78;
 };
@@ -80,8 +55,8 @@ public:
 	~Rva002469D0TwoAsciiEntry() {}
 
 private:
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk m_00;
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk m_04;
+	AsciiString m_00;
+	AsciiString m_04;
 };
 
 class Rva002469D0OneAsciiEntry
@@ -90,7 +65,7 @@ public:
 	~Rva002469D0OneAsciiEntry() {}
 
 private:
-	BfmeRetStringHorseHordeContainModuleDataDestructorThunk m_00;
+	AsciiString m_00;
 };
 
 typedef _STL::_Rb_tree<int, int,

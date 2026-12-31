@@ -1,7 +1,5 @@
 #include "../../../Include/GameClient/BfmeAptScreenBaseLayout.h"
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // BfmeAptScreenScoreScreen destructor, retail 0x00575050, 290 bytes.
 // Resets its own vtable (0x0110AAB8) and the secondary base vtable at
@@ -11,7 +9,7 @@
 // singleton-identity guard unlike the sibling dtors -- when this is a
 // single-player screen (+0x25c == 0) and TheShell is set, hides the shell
 // (Shell::hide, ILT 0x000428ED, pinned as ?hide@Shell@@QAEX_N@Z). It clears
-// the TheScoreScreen global (0x012F4B50), destructs three BFMERetailAsciiString
+// the TheScoreScreen global (0x012F4B50), destructs three AsciiString
 // members (+0x330, +0x320, +0x300), inline-frees a raw pointer buffer member
 // (+0x2e8/+0x2f8: start/end, node-alloc under 0x80 bytes else operator
 // delete -- same shape as Q3VectorStorageRelease.cpp but the fields are
@@ -38,17 +36,6 @@ extern "C" void __identifier( "?m@Gen_004653e0@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva004653F0True@@YA_NXZ" )() throw( ... );
 extern "C" void __identifier( "?raise@Rva005701A0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Rva005701C0Noop@@YAXXZ" )() throw( ... );
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void releaseBuffer();
-
-private:
-	void *m_data;
-};
 
 class _bfme_AptGameWindow
 {
@@ -136,11 +123,11 @@ private:
 	char m_pad265[ 0x2e8 - 0x265 ];
 	RawVecBuffer m_rawBuffer;
 	char m_pad2fc[ 0x300 - 0x2fc ];
-	BFMERetailAsciiString m_s300;
+	AsciiString m_s300;
 	char m_pad304[ 0x320 - 0x304 ];
-	BFMERetailAsciiString m_s320;
+	AsciiString m_s320;
 	char m_pad324[ 0x330 - 0x324 ];
-	BFMERetailAsciiString m_s330;
+	AsciiString m_s330;
 public:
 	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot01, _bfme_AptGameWindow, "?bfmeGo1076A@BfmeQ1076@@QAEHHDD@Z" )
 	BFME_TABLE_SLOT( _bfme_AptGameWindowSlot02, _bfme_AptGameWindow, "?rva00574500@BfmeAptScreenScoreScreen@@QAEHHII@Z" )
@@ -160,7 +147,7 @@ public:
 BfmeAptScreenScoreScreen::~BfmeAptScreenScoreScreen()
 {
 	{
-		BFMERetailAsciiString name( "AptScoreScreen::InitGadgets" );
+		AsciiString name( "AptScoreScreen::InitGadgets" );
 		_bfme_closeAptScreen( reinterpret_cast<const AsciiString &>( name ) );
 	}
 

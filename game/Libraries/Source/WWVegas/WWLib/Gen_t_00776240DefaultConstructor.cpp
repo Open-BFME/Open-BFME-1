@@ -12,16 +12,6 @@
 
 extern "C" void *memset( void *destination, int value, unsigned int count );
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	~BFMERetailAsciiString();
-
-private:
-	void *m_data;
-};
-
 struct Raw10
 {
 	Raw10()
@@ -114,7 +104,7 @@ struct Rva00776240Vector2CElement
 	char m_body[ 0x38 ];
 };
 
-class Gen_t_00776240_p128pod : public BFMERetailAsciiString
+class Gen_t_00776240_p128pod : public AsciiString
 {
 	public:
 	// ??0Gen_t_00776240_p128pod@@QAE@XZ
@@ -127,7 +117,7 @@ private:
 	unsigned int m_dword3C;
 	unsigned char m_byte40;
 	unsigned int m_dword44;
-	BFMERetailAsciiString m_string48;
+	AsciiString m_string48;
 	unsigned int m_dword4C;
 	Rva00776240List50 m_list50;
 	Rva00776240Vector54 m_vector54;
@@ -142,7 +132,7 @@ private:
 
 // ??0Gen_t_00776240_p128pod@@QAE@XZ
 Gen_t_00776240_p128pod::Gen_t_00776240_p128pod()
-	: BFMERetailAsciiString(),
+	: AsciiString(),
 	  m_raw(),
 	  m_vector2C(),
 	  m_dword38( 0 ),

@@ -1,22 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /Iinputs/reference/shims/stlp_nodealloc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 #include "PreRTS.h"
 #include <vector>
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	~BFMERetailAsciiString();
-	void clear() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 class BfmeOtherX
 {
@@ -43,8 +29,8 @@ public:
 	virtual ~TerrainType();
 
 private:
-	BFMERetailAsciiString m_name;               // +0x04
-	BFMERetailAsciiString m_texture;            // +0x08
+	AsciiString m_name;               // +0x04
+	AsciiString m_texture;            // +0x08
 	bool m_blendEdgeTexture;                    // +0x0C
 	_STL::vector<TerrainClass> m_class;        // +0x10
 	bool m_restrictConstruction;                // +0x1C

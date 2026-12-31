@@ -4,8 +4,6 @@
 // These copies are not the retail bodies; keep them off the retail names.
 #define getDescriptionLabel getDescriptionLabel_LocalView
 #define getTextLabel getTextLabel_LocalView
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 #pragma comment(linker, "/alternatename:?canFireWeaponAtObject@ActionManager@@QAE_NPBVObject@@0W4CommandSourceType@@W4WeaponSlotType@@@Z=?bfmeTryAN@@YGDPAVBfmeThingAN@@PAX11@Z")
 #define Matrix4x4 Matrix4  // BFME renamed it
@@ -364,7 +362,6 @@ static Drawable *g_Rva012F340C;
 #define BFME_CONTEXT_GLO_12F4B98 ((Rva0058C040 *)TheAptPalantir)
 #define BFME_CONTEXT_SELECTION_CACHE g_Rva012F340C
 
-
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -613,7 +610,6 @@ void ControlBar::markUIDirty( void )
 #endif
 }
 
-
 // ?populatePurchaseScience@ControlBar@@IAEXPAVPlayer@@@Z
 // Body in game/masm_dumps/_str3__populatePurchaseScience_ControlBar_IAEXPAVPlayer_Z_4A0B90.asm (exact 783B retail @ 0x004A0B90).
 //-------------------------------------------------------------------------------------------------
@@ -785,7 +781,6 @@ public:
 	virtual BfmeCommandButtonProductionEntry *nextProduction(
 		const BfmeCommandButtonProductionEntry *) = 0;
 };
-
 
 Bool CommandButton::isValidToUseOn(const Object *sourceObj, const Object *targetObj, const Coord3D *targetLocation, CommandSourceType commandSource) const
 {
@@ -1086,7 +1081,6 @@ ControlBar::~ControlBar( void )
 		delete m_videoManager;
 	m_videoManager = NULL;
 
-
 	if(m_animateWindowManagerForGenShortcuts)
 		delete m_animateWindowManagerForGenShortcuts;
 	m_animateWindowManagerForGenShortcuts = NULL;
@@ -1211,7 +1205,6 @@ void ControlBar::init( void )
 		id = TheNameKeyGenerator->nameToKey( "ControlBar.wnd:ObserverPlayerInfoWindow" );
 		m_contextParent[ CP_OBSERVER_INFO ] = TheWindowManager->winGetWindowFromId( NULL, id );
 
-
 		// get the command windows and save for easy access later
 		Int i;
 		ICoord2D commandSize, commandPos;
@@ -1238,11 +1231,8 @@ void ControlBar::init( void )
 //			// set the size and position to make sure their in the same place as the buttons.
 //			m_commandMarkers[i]->winSetPosition(commandPos.x -2, commandPos.y - 2);
 //			m_commandMarkers[i]->winSetSize(commandSize.x + 2, commandSize.y + 2);
-			
-
 
 		}  // end for i
-
 
 		for( i = 0; i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
 		{
@@ -1347,7 +1337,6 @@ void ControlBar::init( void )
 
 		m_radarAttackGlowWindow = TheWindowManager->winGetWindowFromId(NULL, TheNameKeyGenerator->nameToKey("ControlBar.wnd:WinUAttack"));
 
-
 		win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) ));
 		win->winGetScreenPosition(&m_controlBarForegroundMarkerPos.x, &m_controlBarForegroundMarkerPos.y);
 		win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey( AsciiString( "ControlBar.wnd:BackgroundMarker" ) ));
@@ -1377,12 +1366,9 @@ void ControlBar::init( void )
 		m_rankEliteIcon		= TheMappedImageCollection ? TheMappedImageCollection->findImageByName( "SSChevron2L" ) : NULL;
 		m_rankHeroicIcon	= TheMappedImageCollection ? TheMappedImageCollection->findImageByName( "SSChevron3L" ) : NULL;
 
-
 //		if(!m_controlBarResizer)
 //			m_controlBarResizer = NEW ControlBarResizer;
 //		m_controlBarResizer->init();
-		
-
 
 		// Initialize the Observer controls
 		initObserverControls();
@@ -1425,7 +1411,6 @@ void ControlBar::onDrawableSelected( Drawable *draw )
 	// cancel any pending GUI commands
 	reinterpret_cast<BFMERetailInGameUIVTable *>(TheInGameUI)->setGUICommand( NULL );
 
-
 }  // end onDrawableSelected
 
 //-------------------------------------------------------------------------------------------------
@@ -1457,7 +1442,6 @@ void ControlBar::onDrawableDeselected( Drawable *draw )
 // Matched via game/masm_dumps/ControlBar_getStarImage.asm @ 0x0049CC00
 // ?getStarImage@ControlBar@@QAEPBVImage@@XZ: retail body 0x49cc00 lives in game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar_getStarImage_Thunk.cpp;
 // the Zero Hour body here was a second strong definition.
-
 
 //-------------------------------------------------------------------------------------------------
 // Matched via game/masm_dumps/ControlBar_onPlayerRankChanged.asm @ 0x0049DC90
@@ -1696,7 +1680,6 @@ public:
 // to reach through a cast stand-in (class Rva00478390) is retail's
 // GameWindow::winHide, declared by the real GameClient/GameWindow.h included
 // above as `Int winHide( Bool hide )`; they now name it directly.
-
 
 struct Rva004A5E30ControlBarView
 {
@@ -1983,7 +1966,6 @@ void ControlBar::populateCommand( Object *object, Bool refresh )
 	}
 }
 
-
 #undef field_02f0
 #undef field_0150
 #undef field_0100
@@ -2178,7 +2160,6 @@ CBCommandStatus ControlBar::processContextSensitiveButtonTransition( GameWindow 
 	return processCommandTransitionUI( button, gadgetMessage );
 
 }  // end processContextSensitiveButtonClick
-
 
 //-------------------------------------------------------------------------------------------------
 /** Switch the user interface to the new context specified and fill out any of the
@@ -2430,7 +2411,6 @@ void ControlBar::setCommandBarBorder( GameWindow *button, CommandButtonMappedBor
 	}
 }
 
-
 // Retail ControlBar::setControlCommand is implemented in ControlBar_setControlCommand_GameWindow.cpp.
 
 //-------------------------------------------------------------------------------------------------
@@ -2581,15 +2561,6 @@ void ControlBar::populateBeacon( Object *beacon )
 // is guarded by `if (marker)`.  The reference guards only the creation arm and
 // then dereferences the marker unconditionally -- under NDEBUG its
 // DEBUG_ASSERTCRASH compiles away and nothing is left to stop a null.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *string );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 // BFME's GameClient vtable is not the vendored one: findDrawableByID is slot 11
 // (+0x2C) against slot 8 (+0x20) here, and destroyDrawable slot 24 (+0x60)
@@ -2702,7 +2673,7 @@ void ControlBar::showRallyPoint( const Coord3D *loc )
 
 			const ThingTemplate* ttn;
 			{
-				BFMERetailAsciiString markerName( "RallyPointMarker" );
+				AsciiString markerName( "RallyPointMarker" );
 				ttn = ((BFMEThingFactory *)TheThingFactory)->findTemplate( *(const AsciiString *)&markerName );
 			}
 			marker = ((BFMEThingFactory *)TheThingFactory)->newDrawable( ttn, DRAWABLE_STATUS_NONE, -1 );
@@ -2856,7 +2827,6 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 // Retail: if manager, setControlBarScheme(by-value name); if not playback, setDefaultControlBarConfig.
 // (Not switchControlBarStage — inlined recorder check. C++ blocked on AsciiString by-value shape.)
 
-
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/ControlBarPreloadAssets.cpp
 // ?preloadAssets@ControlBar@@QAEXW4TimeOfDay@@@Z present-unmatched
 // preloadAssets cannot come home, and the blocker is the ledger row rather than
@@ -2927,8 +2897,6 @@ void ControlBar::updateBuildUpClockColor( Color color)
 {
 	m_buildUpClockColor = color;
 }
-
-
 
 // ?updateCommanBarBorderColors@ControlBar@@QAEXHHHH@Z present-unmatched
 void ControlBar::updateCommanBarBorderColors(Color build, Color action, Color upgrade, Color system )
@@ -3092,14 +3060,14 @@ void ControlBar::updateCommandMarkerImage( const Image *image )
 
 	CommandButton *cmdButton;
 	{
-		BFMERetailAsciiString commandName( "Command_StructureExit" );
+		AsciiString commandName( "Command_StructureExit" );
 		cmdButton = findNonConstCommandButton( *(const AsciiString*)&commandName );
 	}
 	if(cmdButton)
 		((BFMERetailCommandButton*)cmdButton)->setButtonImage(image);
 
 	{
-		BFMERetailAsciiString commandName( "Command_TransportExit" );
+		AsciiString commandName( "Command_TransportExit" );
 		cmdButton = findNonConstCommandButton( *(const AsciiString*)&commandName );
 	}
 	if(cmdButton)
@@ -3162,7 +3130,6 @@ void ControlBar::updateUpDownImages( const Image *toggleButtonUpIn, const Image 
 	m_toggleButtonDownIn = toggleButtonDownIn;
 	m_toggleButtonDownOn = toggleButtonDownOn;
 	m_toggleButtonDownPushed = toggleButtonDownPushed;
-
 
 	BfmeControlBarUpdateImageTail *bfme = reinterpret_cast<BfmeControlBarUpdateImageTail *>(this);
 	bfme->generalButtonEnable = generalButtonEnable;
@@ -3263,7 +3230,6 @@ void ControlBar::updateRadarAttackGlow ( void )
 		self->m_radarAttackGlowWindow->winEnable(!BitTest(self->m_radarAttackGlowWindow->winGetStatus(),WIN_STATUS_ENABLED));
 	}
 
-	
 }
 // ?initSpecialPowershortcutBar@ControlBar@@QAEXPAVPlayer@@@Z
 // Body in game/masm_dumps/_str3__initSpecialPowershortcutBar_ControlBar_QAEXPAVPlayer_Z_49F1C0.asm (exact 766B retail @ 0x0049F1C0).

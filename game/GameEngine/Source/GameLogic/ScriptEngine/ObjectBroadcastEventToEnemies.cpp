@@ -1,6 +1,4 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // The stand-in callee has no body of its own: the ledger pins the name to the
 // address its call was byte-matched against, so the call must reach the body
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
@@ -23,17 +21,6 @@ extern "C" const char *lua_tostring(lua_State *, int);
 extern "C" double lua_tonumber(lua_State *, int);
 
 unsigned Rva00990030Lookup(lua_State *, int);
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 class Player;
 
@@ -213,7 +200,6 @@ public:
 class PartitionManager;
 extern PartitionManager *ThePartitionManager;
 
-
 class Rva006C9270GlobalData
 {
 	unsigned char m_pad00[0xec8];
@@ -294,7 +280,7 @@ int ObjectBroadcastEventToEnemies(lua_State *state)
 	events[0].m_type = 3;
 	if (text != 0)
 	{
-		BFMERetailAsciiString value(text);
+		AsciiString value(text);
 		reinterpret_cast<UnicodeString *>(&events[1].m_string)->set(
 			reinterpret_cast<const UnicodeString &>(value));
 		events[1].m_type = 4;

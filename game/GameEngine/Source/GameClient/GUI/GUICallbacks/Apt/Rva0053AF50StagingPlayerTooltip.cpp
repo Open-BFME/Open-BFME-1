@@ -15,12 +15,7 @@
 // StringBase<unsigned short>::releaseBuffer (0x008881D0), not the ??1UnicodeString stub.
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short> *)this)->releaseBuffer(); }
 
-
-
 #include "../../../../../Include/Common/ScalarTypes.h"
-
-
-
 
 struct RGBColor;
 
@@ -29,16 +24,6 @@ class RetailLayoutString : public AsciiString
 public:
 	void set(const char *, Int);
 	void concat(const char *, Int);
-};
-
-class BFMERetailAsciiString : public RetailLayoutString
-{
-public:
-	BFMERetailAsciiString(const char *);
-	~BFMERetailAsciiString() {}
-
-private:
-	void releaseBuffer();
 };
 
 class GameSlot
@@ -222,7 +207,6 @@ UnicodeString formatLadderRankText(int rank);
 class GameSpyInfoInterface;
 extern GameSpyInfoInterface *TheGameSpyInfo;
 extern GameSpyPSMessageQueueInterface *TheGameSpyPSMessageQueue;
-
 
 extern GameTextInterface *TheGameText;
 extern Mouse *TheMouse;

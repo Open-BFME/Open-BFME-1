@@ -27,16 +27,7 @@ public:
 	BfmeOwnVVBNode *m_next;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString();
-
-private:
-	char m_body[4];
-};
-
-typedef BFMERetailAsciiString BfmeElemBX;
+typedef AsciiString BfmeElemBX;
 
 class BfmeOwnVVB
 {

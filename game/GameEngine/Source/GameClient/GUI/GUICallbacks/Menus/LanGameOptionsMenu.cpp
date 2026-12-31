@@ -34,7 +34,6 @@
 ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-
 #include "Common/PlayerTemplate.h"
 #include "Common/GameEngine.h"
 #include "Common/UserPreferences.h"
@@ -121,19 +120,6 @@ public:
 	virtual void hide( Bool immediate ) = 0;
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() : m_data( 0 ) {}
-	BFMERetailAsciiString( const char *text );
-	BFMERetailAsciiString( const BFMERetailAsciiString &other );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void releaseBuffer();
-
-private:
-	void *m_data;
-};
-
 class BfmePlayerTemplateAddress
 {
 public:
@@ -153,7 +139,7 @@ public:
 	virtual void slot30() = 0; virtual void slot34() = 0; virtual void slot38() = 0;
 	virtual void slot3C() = 0; virtual void slot40() = 0; virtual void slot44() = 0;
 	virtual void slot48() = 0; virtual void slot4C() = 0;
-	virtual void RequestGameOptions( BFMERetailAsciiString options, Bool isPublic,
+	virtual void RequestGameOptions( AsciiString options, Bool isPublic,
 		const BfmePlayerTemplateAddress &address = BfmePlayerTemplateAddress() ) = 0;
 	virtual void requestSerializedGameInfo( Bool unused,
 		BfmePlayerTemplateAddress *destination ) = 0;
@@ -219,7 +205,6 @@ public:
 
 static void rva004CB810StartPosition( Int player, Int startPos );
 static void rva004CB5E0Update( Int player );
-
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -1068,7 +1053,6 @@ void lanUpdateSlotList( void )
 	updateMapStartSpots(TheLAN->GetMyGame(), buttonMapStartPosition);
 }
 
-
 // InitLanGameGadgets reaches BFME's shifted LAN and GameWindow slots.
 class BfmeStartPositionAddress
 {
@@ -1491,8 +1475,6 @@ void updateGameOptions( void )
 	}
 }
 
-
-
 //-------------------------------------------------------------------------------------------------
 /** This is called when a shutdown is complete for this menu */
 //-------------------------------------------------------------------------------------------------
@@ -1699,7 +1681,6 @@ WindowMsgHandledType LanGameOptionsMenuInput( GameWindow *window, UnsignedInt ms
 	}  // end switch( msg )
 	return MSG_IGNORED;
 }//WindowMsgHandledType LanGameOptionsMenuInput( GameWindow *window, UnsignedInt msg,
-
 
 //-------------------------------------------------------------------------------------------------
 /** Lan Game Options menu window system callback */
@@ -2210,7 +2191,6 @@ public:
 	const Int *begin() const { return m_startPositions.begin(); }
 	Int size() const { return m_startPositions.size(); }
 };
-
 
 __forceinline LANGameInfo *bfmeStartPositionGetMyGame( BfmeStartPositionLANAPI *lan )
 {

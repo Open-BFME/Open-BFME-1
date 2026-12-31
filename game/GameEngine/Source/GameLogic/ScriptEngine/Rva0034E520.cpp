@@ -43,7 +43,6 @@ inline bool operator==(const BFMEFindAsciiStringView &a, const BFMEFindAsciiStri
 // Retail calls the matched STLport __find at 0x00080110, conditionally unlinks
 // its node, destroys the value at 0x0005EE90, and frees 12 bytes through
 // STLport's matched node allocator at 0x0082E5F0.
-class BFMERetailAsciiString { public: ~BFMERetailAsciiString(); };
 
 struct Rva0034E520Node
 {
@@ -71,7 +70,7 @@ bool Rva0034E520::m(const BFMEFindAsciiStringView &key, bool remove)
             Rva0034E520Node *prev = node->prev;
             prev->next = next;
             next->prev = prev;
-            ((BFMERetailAsciiString *)&node->value)->~BFMERetailAsciiString();
+            ((AsciiString *)&node->value)->~AsciiString();
             _STL::__node_alloc<true, 0>::deallocate(node, 12);
         }
         return true;
@@ -102,7 +101,7 @@ bool Rva0034E490::m(const BFMEFindAsciiStringView &key, bool remove)
             Rva0034E520Node *prev = node->prev;
             prev->next = next;
             next->prev = prev;
-            ((BFMERetailAsciiString *)&node->value)->~BFMERetailAsciiString();
+            ((AsciiString *)&node->value)->~AsciiString();
             _STL::__node_alloc<true, 0>::deallocate(node, 12);
         }
         return true;

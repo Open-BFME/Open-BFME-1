@@ -18,17 +18,12 @@
 
 // The BFME-retail AsciiString element type (destructor ILT 0x0000D828 ->
 // 0x0005EE90), as in CarvedBFMERetailAsciiStringDestructor.cpp.
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	~BFMERetailAsciiString();
-};
 
 struct Rva000AF660Record
 {
 	AsciiString name;
 	int index;
-	_STL::vector<BFMERetailAsciiString> values;
+	_STL::vector<AsciiString> values;
 };
 
 class Rva000AF660Owner
@@ -56,7 +51,7 @@ void Rva000AF660Owner::method()
 	{
 		Rva000AF660Record &record = records[entries[i].index];
 		const char *name = entries[i].name;
-		_STL::vector<BFMERetailAsciiString> &values = record.values;
+		_STL::vector<AsciiString> &values = record.values;
 		values.erase(values.begin(), values.end());
 		((StringBase<char> *)&record.name)->set(name, name ? (int)strlen(name) : 0);
 		record.index = entries[i].index;

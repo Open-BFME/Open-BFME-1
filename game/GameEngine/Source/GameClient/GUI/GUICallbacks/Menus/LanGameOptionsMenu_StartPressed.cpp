@@ -10,10 +10,7 @@
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 
-
-
 #include "../../../../../Include/Common/ScalarTypes/Win32/WCHAR.h"
-
 
 enum { MAX_SLOTS = 8, PLAYERTEMPLATE_OBSERVER = -2 };
 #define TRUE true
@@ -39,13 +36,6 @@ template <typename T> struct BfmeStartStringData
 };
 
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer(void);
-};
-
 
 class UnicodeString : private StringBase<WCHAR>
 {

@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Open-BFME: readable conversion of the predefined Eva-event field parser.
 // The INI registry row at 0x012B5250 names PredefinedEvaEvent and points
 // to this callback; its field-parse table is at 0x010F1B68.  EA's name for it
@@ -36,22 +34,7 @@ extern "C" const FieldParse bfmeStrEBJ[] =
 
 // The retail wrapper is a four-byte StringBase pointer.  Its constructor and
 // release helper are already matched in string_base.cpp; keeping the wrapper
-// local preserves the exact BFMERetailAsciiString ABI used by this callback.
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const
-	{
-		return m_data ? m_data + 8 : "";
-	}
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
+// local preserves the exact AsciiString ABI used by this callback.
 
 class INI
 {
@@ -185,7 +168,7 @@ extern Eva *TheEva;
 void Eva::iniParsePredefinedEvaEvent( INI *ini )
 {
 	const char *token = ini->getNextToken();
-	BFMERetailAsciiString name( token );
+	AsciiString name( token );
 	const _STL::_Hashtable_node<Rva004246F0Value> *found =
 		((Rva00425C90NameMap *)((char *)TheEva + 0x38))->find(
 			*(const AsciiString *)&name );

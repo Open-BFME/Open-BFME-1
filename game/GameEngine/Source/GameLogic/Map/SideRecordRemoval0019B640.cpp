@@ -12,7 +12,6 @@ class BuildListInfo { public: virtual ~BuildListInfo(); void deleteInstance() { 
 class ScriptList { public: virtual ~ScriptList(); void deleteInstance() { if (this) delete this; } };
 class Dict { public: void clear(); };
 class BfmeRecordCJ { public: void bfmeSwap(BfmeRecordCJ &other); };
-class BFMERetailAsciiString : public AsciiString { public: ~BFMERetailAsciiString(); };
 
 class Rva0019B640SideInfo {
 public:

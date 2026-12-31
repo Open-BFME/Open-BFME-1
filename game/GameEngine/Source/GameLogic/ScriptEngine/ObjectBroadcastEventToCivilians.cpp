@@ -1,6 +1,4 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 // Retail RVA 0x002E8950, 577 bytes.  The Lua registration at 0x002EC990
 // binds ILT 0x0002D614 to this callback as ObjectBroadcastEventToCivilians.
@@ -18,17 +16,6 @@ extern "C" const char *lua_tostring(lua_State *, int);
 extern "C" double lua_tonumber(lua_State *, int);
 
 unsigned Rva00990030Lookup(lua_State *, int);
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
 
 class Player;
 
@@ -202,7 +189,6 @@ public:
 class PartitionManager;
 extern PartitionManager *ThePartitionManager;
 
-
 // ?ObjectBroadcastEventToCivilians@@YAHPAUlua_State@@@Z
 int ObjectBroadcastEventToCivilians(lua_State *state)
 {
@@ -233,7 +219,7 @@ int ObjectBroadcastEventToCivilians(lua_State *state)
 	events[0].m_type = 3;
 	if (text != 0)
 	{
-		BFMERetailAsciiString value(text);
+		AsciiString value(text);
 		reinterpret_cast<UnicodeString *>(&events[1].m_string)->set(
 			reinterpret_cast<const UnicodeString &>(value));
 		events[1].m_type = 4;

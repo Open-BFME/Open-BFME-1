@@ -29,12 +29,6 @@ public:
 
 extern UpgradeCenter *TheUpgradeCenter;
 
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	~BFMERetailAsciiString();
-};
-
 class Rva002DF360
 {
 public:
@@ -45,13 +39,13 @@ private:
 	unsigned int m_firstMask[6];
 	unsigned int m_secondMask[6];
 	unsigned int m_padding34;
-	_STL::vector<BFMERetailAsciiString> m_firstNames;
-	_STL::vector<BFMERetailAsciiString> m_secondNames;
+	_STL::vector<AsciiString> m_firstNames;
+	_STL::vector<AsciiString> m_secondNames;
 };
 
 void Rva002DF360::clear(void)
 {
-	_STL::vector<BFMERetailAsciiString>::const_iterator first;
+	_STL::vector<AsciiString>::const_iterator first;
 	for (first = m_firstNames.begin(); first != m_firstNames.end(); ++first)
 	{
 		const UpgradeTemplate *upgrade = TheUpgradeCenter->findUpgrade(
@@ -63,7 +57,7 @@ void Rva002DF360::clear(void)
 		}
 	}
 
-	_STL::vector<BFMERetailAsciiString>::const_iterator second;
+	_STL::vector<AsciiString>::const_iterator second;
 	for (second = m_secondNames.begin(); second != m_secondNames.end(); ++second)
 	{
 		const UpgradeTemplate *upgrade = TheUpgradeCenter->findUpgrade(

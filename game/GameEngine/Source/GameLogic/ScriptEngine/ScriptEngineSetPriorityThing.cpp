@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 //
 // ScriptEngine::setPriorityThing at retail RVA 0x0033E040. The executeActions
@@ -10,30 +8,6 @@
 #include "ascii_string.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
-
-
-class BfmeStringLiteralBase
-{
-	friend class BFMERetailAsciiString;
-
-private:
-	BfmeStringLiteralBase(const char *string);
-};
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *string)
-	{
-		((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(string);
-	}
-
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
 
 class Parameter
 {
@@ -145,7 +119,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 		if (!thingTemplate)
 		{
 			{
-				BFMERetailAsciiString message("***Attempting to set attack priority on an invalid thing:***");
+				AsciiString message("***Attempting to set attack priority on an invalid thing:***");
 				AppendDebugMessage(*(const AsciiString *)&message, false);
 			}
 			AppendDebugMessage(action->getParameter(0)->getString(), false);
@@ -155,7 +129,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 		AttackPriorityInfo *info = findAttackInfo(action->getParameter(0)->getString(), true);
 		if (!info)
 		{
-			BFMERetailAsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
+			AsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
 			AppendDebugMessage(*(const AsciiString *)&message, false);
 			return;
 		}
@@ -172,7 +146,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 			if (!thisType)
 			{
 				{
-					BFMERetailAsciiString message("***Attempting to set attack priority on an invalid thing:***");
+					AsciiString message("***Attempting to set attack priority on an invalid thing:***");
 					AppendDebugMessage(*(const AsciiString *)&message, false);
 				}
 				AppendDebugMessage(action->getParameter(0)->getString(), false);
@@ -182,7 +156,7 @@ void ScriptEngine::setPriorityThing(ScriptAction *action)
 			AttackPriorityInfo *info = findAttackInfo(action->getParameter(0)->getString(), true);
 			if (!info)
 			{
-				BFMERetailAsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
+				AsciiString message("***Error allocating attack priority set - fix or raise limit. ***");
 				AppendDebugMessage(*(const AsciiString *)&message, false);
 				return;
 			}
