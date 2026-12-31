@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 // Open-BFME7: INI field parser at 0x000BD260 (107 B): every remaining token
 // is resolved through INI::scanIndexList against the name table the userData

@@ -76,4 +76,3 @@ void PeerThreadClass::trackStatsForPlayer(RoomType roomType, const char *nick,
 			break;
 	}
 }
-#pragma optimize("y", off)

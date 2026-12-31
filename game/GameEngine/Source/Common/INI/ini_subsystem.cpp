@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Oy- /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 //
 // The subsystem loader: look a subsystem up in the legend by name and load every
@@ -24,6 +24,7 @@
 // the je, mov [ebp-4],1 in the body. Per-iteration scope is what reproduces
 // that, and it says the loader abandons the whole subsystem at the first bad
 // file rather than skipping it.
+#pragma optimize("y", off)
 bool INI::loadSubsystemFiles(const char *subsystem, void *xfer)
 {
 	SubsystemLegendEntry *entry = TheSubsystemLegend->findEntry(AsciiString(subsystem));
@@ -46,3 +47,4 @@ bool INI::loadSubsystemFiles(const char *subsystem, void *xfer)
 	}
 	return false;
 }
+#pragma optimize("y", on)

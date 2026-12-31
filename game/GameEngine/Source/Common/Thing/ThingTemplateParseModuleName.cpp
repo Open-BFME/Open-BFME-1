@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Oy- /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 #include <string.h>
 #include "ascii_string.h"
 
@@ -10,18 +10,23 @@
 typedef int Int;
 typedef bool Bool;
 
-// The header-inline test, expanded in place by retail here.
-template <> inline bool StringBase<char>::isNotEmpty() const { return m_data != 0 && m_data->length != 0; }
+// The header-inline test, expanded in place by retail here; keep the local
+// copy off the canonical ?isNotEmpty@?$StringBase@D@@ / @AsciiString@@ names.
+static __forceinline bool isNotEmptyLocalView(const AsciiString &s)
+{
+	const unsigned short *hdr = *(const unsigned short *const *)&s;
+	return hdr != 0 && hdr[2] != 0;
+}
 
 class INIException
 {
 public:
+	char *mFailureMessage;
+	int m_argCount;
+	INIException(const char *errorMessage);
 	INIException(Int code, const char *message, ...);
 	INIException(const INIException &other);
-
-private:
-	Int m_code;
-	const char *m_message;
+	~INIException();
 };
 
 enum INILoadType
@@ -124,6 +129,7 @@ private:
 	char m_moduleParsingMode;
 };
 
+#pragma optimize("y", off)
 void __cdecl ThingTemplate::parseModuleName(INI *ini, void *instance, void *store, const void *userData)
 {
 	Int type = (Int)userData;
@@ -177,7 +183,7 @@ void __cdecl ThingTemplate::parseModuleName(INI *ini, void *instance, void *stor
 	unsigned char parsingMode = self->m_moduleParsingMode;
 
 	if (self->m_moduleParsingMode == MODULEPARSE_ADD_REMOVE_REPLACE
-			&& self->m_moduleBeingReplacedName.isNotEmpty()
+			&& isNotEmptyLocalView(self->m_moduleBeingReplacedName)
 			&& self->m_moduleBeingReplacedName.StringBase<char>::compare(tokenStr) != 0)
 	{
 		throw INIException(3,
@@ -186,7 +192,7 @@ void __cdecl ThingTemplate::parseModuleName(INI *ini, void *instance, void *stor
 	}
 
 	if (parsingMode == MODULEPARSE_ADD_REMOVE_REPLACE
-			&& self->m_moduleBeingReplacedTag.isNotEmpty()
+			&& isNotEmptyLocalView(self->m_moduleBeingReplacedTag)
 			&& self->m_moduleBeingReplacedTag.StringBase<char>::compare(moduleTagStr) == 0)
 	{
 		throw INIException(3,
@@ -204,3 +210,4 @@ void __cdecl ThingTemplate::parseModuleName(INI *ini, void *instance, void *stor
 	Bool inheritable = self->m_moduleParsingMode == MODULEPARSE_INHERITABLE;
 	mi->addModuleInfo(self, tokenStr, moduleTagStr, data, interfaceMask, inheritable, overrideableByLikeKind);
 }
+#pragma optimize("y", on)
