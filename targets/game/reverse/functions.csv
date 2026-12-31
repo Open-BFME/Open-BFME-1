@@ -2498,7 +2498,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CCompiler@D3DXShader@@QAE@XZ,,0x00A45253,120,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ??0CD3DXCrackDecl1@@QAE@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A11902,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
 ??0CD3DXCrackDecl1@@QAE@XZ,,0x00A05D46,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-??0CD3DXSkinInfo@@QAE@XZ,,0x00A116D3,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0CDDrive@@QAE@XZ,,0x00101E20,113,game/GameEngine/Source/Common/System/CDManager.cpp,matched,incremental thunk @0x2E997 to CDDrive constructor body @0x101E20; exact clean C++
 ??0CDManager@@QAE@XZ,,0x00101D50,74,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
 ??0CDManagerInterface@@QAE@XZ,,0x00101C10,18,game/GameEngine/Source/Common/System/CDManager.cpp,matched,gen-alias;object-symbol=??0CDManagerInterface@@QAE@XZ;C++ alias
@@ -13113,7 +13112,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ClwCorner@@YG?AUSFaceCorner@@AAU1@PAV?$CMeshStatus@G$00$0PPPP@@@@Z,,0x00A0B12B,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ClwCorner@@YG?AUSFaceCorner@@AAU1@PAV?$CMeshStatus@I$0A@$0?0@@@Z,,0x00A0B19A,72,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CmpFunc@@YAHPBX0@Z,,0x00A068C7,13,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?CoIssue@CPSLegacyProgram@D3DXShader@@MAEKK@Z,,0x00A8FDEA,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?CollapseEdge@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJPAV?$CEdgeInfo@G@@PAE@Z,,0x00A25208,247,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CollapseEdge@?$GXSimplifyMesh@I$0A@$0?0@@AAEJPAV?$CEdgeInfo@I@@PAE@Z,,0x00A239D6,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CollectAttributeIds@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAPAKPAK@Z,,0x00A070EF,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -13818,7 +13816,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitTEXLDPT@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FA7C,208,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?EmitTEXProj@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABDA9F,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitTypeInfo@D3DXShader@@YGJPAVCCommentBlock@1@PAVCNode@1@IKPAK@Z,,0x00AB71A5,759,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?EmitVersion@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A8FE05,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?EmitZeroDefaultValue@D3DXShader@@YGJPAVCCommentBlock@1@IPAK@Z,,0x00A6A1A7,84,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9fragment.obj
 ?Emitter_Is_Dead@ParticleBufferClass@@QAEXXZ,,0x00983A40,18,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?EmmulateReplicate@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A88202,963,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -16071,7 +16068,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Init@BTCollisionStruct@@QAEXABVAABoxClass@@ABVVector3@@ABVTriClass@@1@Z,,0x008DF290,353,game/Libraries/Source/WWVegas/WWMath/colmathaabtri.cpp,matched,
 ?Init@CComCriticalSection@ATL@@QAEJXZ,,0x007E5860,122,game/GameEngine/Source/Common/CComCriticalSectionInit.cpp,matched,ATL 7.1 CComCriticalSection Init; CAtlWinModule callers and InitializeCriticalSection import prove identity; structured exception handler matches retail
 ?Init@CD3DXSkinInfo@@QAEJK@Z,,0x00A0B4E0,141,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Init@CD3DXSkinInfo@@QAEJKQBU_D3DVERTEXELEMENT9@@K@Z,,0x00A0B56D,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@COrbitVertexIter@@QAEXKKE@Z,,0x00A5D989,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?Init@CStringBuffer@D3DXCore@@UAEJK@Z,,0x00A56FBD,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ?Init@DX8MeshRendererClass@@QAEXXZ,,0x00945E80,75,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
@@ -23510,7 +23506,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetBlocking@UDP@@AAEHH@Z,,0x006845E0,56,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
 ?SetBoneInfluence@CD3DXSkinInfo@@UAGJKKPBKPBM@Z,,0x00A0505A,199,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetBoneName@CD3DXSkinInfo@@UAGJKPBD@Z,,0x00A0513F,128,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?SetBoneOffsetMatrix@CD3DXSkinInfo@@UAGJKPBUD3DXMATRIX@@@Z,,0x00A051D7,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetBuildInfo@Debug@@QAEXPBD00@Z,,0x0088A430,85,game/Libraries/Source/debug/Debug_SetBuildInfoThunk.cpp,matched,thiscall strncpy triple into Debug version buffers
 ?SetCompBit@@YAXPAEKD@Z,,0x008753A0,50,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1.c static compiled byte-exact at this gap inside the nbench block; no rel32 caller in the image
 ?SetCursorProperties@CLoggableDevice@D3DXEffects@@UAGJIIPAUIDirect3DSurface9@@@Z,,0x00AB767C,8,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ceffect.obj
@@ -23520,7 +23515,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetDifficultyRadioButton@@YAXXZ,,0x004C6E70,189,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp,matched,
 ?SetDifficultyRadioButtonMapSelectMenu@@YAXXZ,,0x004D1120,471,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/004d1120-mapselectmenu-setdifficultyradiobutton.md;MapSelectMenu copy of ZH SetDifficultyRadioButton called by MapSelectMenuInit via ILT 0x00019727; menu suffix because DifficultySelect static copy 0x004C6E70 owns the plain mangled name;model=opus-5.5
 ?SetElement@@YGXPAU_D3DVERTEXELEMENT9@@W4_D3DDECLUSAGE@@KAAKK@Z,,0x00A064AE,58,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?SetFVF@CD3DXSkinInfo@@UAGJK@Z,,0x00A0B5AB,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetFlags@Geometry@@QAEXH@Z,,0x005F08C0,10,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
 ?SetGeometry@W3DVolumetricShadow@@IAEXPAVW3DShadowGeometry@@@Z,,0x007BAB00,207,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
 ?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00018345,0x007E6060,57,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,same-TU identity source retained for inline Coord3D setter;model=openai-codex/gpt-6-sol
@@ -173637,3 +173631,9 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?CompareLoad@CTReorderInstructions@D3DXShader@@KGHIIPBX@Z,,0x00ABF163,59,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?UpdateRead@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF0BD,60,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1CCompiler@D3DXShader@@QAE@XZ,,0x00A469E3,62,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CoIssue@CPSLegacyProgram@D3DXShader@@MAEKK@Z,,0x00A8FDEA,24,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitVersion@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A8FE05,33,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@CD3DXSkinInfo@@QAEJKQBU_D3DVERTEXELEMENT9@@K@Z,,0x00A0B56D,35,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SetFVF@CD3DXSkinInfo@@UAGJK@Z,,0x00A0B5AB,37,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SetBoneOffsetMatrix@CD3DXSkinInfo@@UAGJKPBUD3DXMATRIX@@@Z,,0x00A051D7,39,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CD3DXSkinInfo@@QAE@XZ,,0x00A116D3,52,game/Libraries/Source/D3DX9/CD3DXSkinInfoPSLegacyLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
