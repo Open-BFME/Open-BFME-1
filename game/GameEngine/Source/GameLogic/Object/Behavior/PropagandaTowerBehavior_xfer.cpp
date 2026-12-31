@@ -79,7 +79,7 @@ class ObjectTracker
 {
 public:
 	ObjectTracker() : objectID(0), next(0) {}
-	virtual ~ObjectTracker() {}
+	virtual ~ObjectTracker();
 
 	int objectID;
 	ObjectTracker *next;

@@ -14,14 +14,22 @@ public:
 	long m_field4;
 };
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva003BBC00Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva003BBC10Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z")() throw(...);
+extern "C" void __identifier("?bfmeRunCZ@BfmeHostCZ@@QAEDXZ")() throw(...);
+extern "C" void __identifier("?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z")() throw(...);
+extern "C" void __identifier("?parseNoLogOrCrash@@YAHQAPADH@Z")() throw(...);
+
 class BfmeBaseVUQ
 {
 public:
 	virtual ~BfmeBaseVUQ(void) { }
-	// Retail's table 0x01073744 has three pure-call slots after the destructor.
+	BFME_TABLE_BASE
 	virtual void LoadPostProcess() = 0;
-	virtual const char *GetSnapshotName() = 0;
-	virtual void DoXfer(class Xfer &xfer) = 0;
+	virtual void GetSnapshotName() = 0;
+	virtual void DoXfer() = 0;
 };
 
 struct Rva003BBC20Ref
@@ -45,7 +53,12 @@ class Rva003BD6D0 : public BfmeBaseVUQ
 {
 public:
     virtual ~Rva003BD6D0();
-    virtual void bfmePure003BBC20() = 0;
+    BFME_TABLE_SLOT( LoadPostProcess, BfmeBaseVUQ, "?Rva003BBC00Noop@@YAXXZ" )
+    BFME_TABLE_SLOT( GetSnapshotName, BfmeBaseVUQ, "?name@Rva003BBC10Named@@QBEPBDXZ" )
+    BFME_TABLE_SLOT( DoXfer, BfmeBaseVUQ, "?xfer@Rva003BB8F0@@QAEXPAVGenXferInterface@@@Z" )
+    BFME_TABLE_SLOT( handle4, BfmeBaseVUQ, "?bfmeRunCZ@BfmeHostCZ@@QAEDXZ" )
+    BFME_TABLE_SLOT( handle5, BfmeBaseVUQ, "?reject@Rva11A2A0FalseWithArgumentThunk@@QAE_NH@Z" )
+    BFME_TABLE_SLOT( handle6, BfmeBaseVUQ, "?parseNoLogOrCrash@@YAHQAPADH@Z" )
 private:
     unsigned char m_pad004[8];
     Rva003BBC20Ref m_ref;
