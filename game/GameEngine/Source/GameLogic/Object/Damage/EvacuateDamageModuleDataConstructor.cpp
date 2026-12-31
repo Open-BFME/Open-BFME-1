@@ -13,27 +13,61 @@
 // Three fields follow: three at +0x0C, 0.1f at +0x10 and six at +0x14.
 
 #include "../../../../Include/Common/ScalarTypes.h"
-
+#include "../../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva001139F0@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A00@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A10@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A50@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A60@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A70@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A80@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113A90@@YAHXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AA0@@YA_NXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AB0Noop@ModuleData@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AC0Name@ModuleData@@UBEPBDXZ")() throw(...);
+extern "C" void __identifier("?Rva00113AD0@@YGXH@Z")() throw(...);
+extern "C" void __identifier("?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a20@@QAE_NXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a30@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_00113a40@@QAEHXZ")() throw(...);
 
 #include "ascii_string.h"
 
-class BfmeDamageModuleDataBase
+class Snapshot
 {
 public:
-	~BfmeDamageModuleDataBase();
-
-	virtual void slot();
+	virtual ~Snapshot() {}
+	BFME_TABLE_BASE
+	virtual void tableSlot01() = 0;
+	virtual void tableSlot02() = 0;
+	virtual void tableSlot03() = 0;
 
 private:
 	char m_bfmePad[0x08 - 0x04];
 };
 
-class EvacuateDamageModuleData : public BfmeDamageModuleDataBase
+class EvacuateDamageModuleData : public Snapshot
 {
 public:
 	EvacuateDamageModuleData();
 
-	virtual void slot();
+	virtual ~EvacuateDamageModuleData();
+	BFME_TABLE_SLOT( tableSlot01, Snapshot, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Snapshot, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Snapshot, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, Snapshot, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Snapshot, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Snapshot, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot07, Snapshot, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot08, Snapshot, "?bfmeGoDNC@BfmeThingDNC@@QAEPAVBfmeOtherDNC@@PAV2@PAX@Z" )
+	BFME_TABLE_SLOT( tableSlot09, Snapshot, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, Snapshot, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot11, Snapshot, "?Rva00113A50@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot12, Snapshot, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot13, Snapshot, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot14, Snapshot, "?Rva00113A80@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot15, Snapshot, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot16, Snapshot, "?Rva00113AA0@@YA_NXZ" )
 
 private:
 	AsciiString m_bfmeName;					// +0x08

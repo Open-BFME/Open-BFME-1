@@ -11,9 +11,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot() {}
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void moduleDataSlot01() = 0;
+	virtual void moduleDataSlot02() = 0;
+	virtual void moduleDataSlot03() = 0;
 };
 
 class ThingRef
@@ -63,6 +63,7 @@ private:
 
 public:
 	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( W3DOverlordTankDrawModuleData )
 	BFME_MODULE_DATA_OWN_SLOTS( W3DOverlordTankDrawModuleData )
 };
 

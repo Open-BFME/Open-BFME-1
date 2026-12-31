@@ -24,34 +24,34 @@ extern "C" void __identifier("?m@Gen_00113a20@@QAE_NXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00113a30@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?m@Gen_00113a40@@QAEHXZ")() throw(...);
 
-class S4Base0077C1F0
+class W3DScriptedModelDrawModuleData
 {
 public:
-	virtual ~S4Base0077C1F0();
+	virtual ~W3DScriptedModelDrawModuleData();
 
 private:
 	char m_fields[ 0x158 ];
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, S4Base0077C1F0, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot02, S4Base0077C1F0, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
-	BFME_TABLE_SLOT( tableSlot03, S4Base0077C1F0, "?Rva00113AD0@@YGXH@Z" )
-	BFME_TABLE_SLOT( tableSlot04, S4Base0077C1F0, "?Rva001139F0@@YA_NXZ" )
-	BFME_TABLE_SLOT( tableSlot05, S4Base0077C1F0, "?Rva00113A00@@YA_NXZ" )
-	BFME_TABLE_SLOT( tableSlot06, S4Base0077C1F0, "?Rva00113A10@@YA_NXZ" )
-	BFME_TABLE_SLOT( tableSlot07, S4Base0077C1F0, "?m@Gen_00113a20@@QAE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot08, S4Base0077C1F0, "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )
-	BFME_TABLE_SLOT( tableSlot09, S4Base0077C1F0, "?m@Gen_00113a30@@QAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot10, S4Base0077C1F0, "?m@Gen_00113a40@@QAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot11, S4Base0077C1F0, "?get@Rva006BFE80Self@@QBEPAXXZ" )
-	BFME_TABLE_SLOT( tableSlot12, S4Base0077C1F0, "?Rva00113A60@@YAHXZ" )
-	BFME_TABLE_SLOT( tableSlot13, S4Base0077C1F0, "?Rva00113A70@@YAHXZ" )
-	BFME_TABLE_SLOT( tableSlot14, S4Base0077C1F0, "?get@Rva006BFEA0Dword@@QBEIXZ" )
-	BFME_TABLE_SLOT( tableSlot15, S4Base0077C1F0, "?Rva00113A90@@YAHXZ" )
-	BFME_TABLE_SLOT( tableSlot16, S4Base0077C1F0, "?get@Rva006BFE90@@QBEEXZ" )
+	BFME_TABLE_SLOT( tableSlot01, W3DScriptedModelDrawModuleData, "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, W3DScriptedModelDrawModuleData, "?Rva00113AC0Name@ModuleData@@UBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, W3DScriptedModelDrawModuleData, "?Rva00113AD0@@YGXH@Z" )
+	BFME_TABLE_SLOT( tableSlot04, W3DScriptedModelDrawModuleData, "?Rva001139F0@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, W3DScriptedModelDrawModuleData, "?Rva00113A00@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot06, W3DScriptedModelDrawModuleData, "?Rva00113A10@@YA_NXZ" )
+	BFME_TABLE_SLOT( tableSlot07, W3DScriptedModelDrawModuleData, "?m@Gen_00113a20@@QAE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot08, W3DScriptedModelDrawModuleData, "?bfmeNameForBI@@YG?AVAsciiStringBI@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot09, W3DScriptedModelDrawModuleData, "?m@Gen_00113a30@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot10, W3DScriptedModelDrawModuleData, "?m@Gen_00113a40@@QAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot11, W3DScriptedModelDrawModuleData, "?get@Rva006BFE80Self@@QBEPAXXZ" )
+	BFME_TABLE_SLOT( tableSlot12, W3DScriptedModelDrawModuleData, "?Rva00113A60@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot13, W3DScriptedModelDrawModuleData, "?Rva00113A70@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot14, W3DScriptedModelDrawModuleData, "?get@Rva006BFEA0Dword@@QBEIXZ" )
+	BFME_TABLE_SLOT( tableSlot15, W3DScriptedModelDrawModuleData, "?Rva00113A90@@YAHXZ" )
+	BFME_TABLE_SLOT( tableSlot16, W3DScriptedModelDrawModuleData, "?get@Rva006BFE90@@QBEEXZ" )
 };
 
-class W3DTruckDrawModuleData : public S4Base0077C1F0
+class W3DTruckDrawModuleData : public W3DScriptedModelDrawModuleData
 {
 public:
 	virtual ~W3DTruckDrawModuleData();
