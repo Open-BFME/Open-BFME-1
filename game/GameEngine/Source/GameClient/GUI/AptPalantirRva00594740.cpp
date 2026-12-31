@@ -22,6 +22,19 @@
 // accepted, mode 1 sets "APT:HeroRank" to the "APT:PalantirTimeRemaining"
 // text on first show; field 8 goes to setRankProgress when it changed.
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "unicode_string.h"
 #include <math.h>
 #include <map>

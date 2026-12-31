@@ -11,6 +11,19 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #define ASCIISTRING_H
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "PreRTS.h"
 #include "Common/UserPreferences.h"
 #include <map>

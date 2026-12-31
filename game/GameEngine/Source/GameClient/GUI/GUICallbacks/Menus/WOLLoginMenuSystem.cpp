@@ -10,6 +10,19 @@
 #define ASCIISTRING_H
 #define UNICODESTRING_H
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "unicode_string.h"
 
 inline UnicodeString::UnicodeString()

@@ -26,6 +26,19 @@
 #define UNICODESTRING_H
 #define _STLP_NO_EXCEPTIONS 1
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "unicode_string.h"
 #include <map>
 #include <string>

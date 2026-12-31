@@ -2,11 +2,23 @@
 // stlport
 // OptionPreferences AudioLOD setter at retail RVA 0x00092810.
 
-#include <map>
-#include <string.h>
-
 #include "string_base.h"
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
+#include <map>
+#include <string.h>
 
 typedef std::map<AsciiString, AsciiString> PreferenceMap;
 

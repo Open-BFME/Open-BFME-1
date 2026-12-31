@@ -2,6 +2,20 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
+#include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include <map>
 #include <list>
 #include <algorithm>
@@ -10,8 +24,6 @@
 // Small node allocations go through STLport's __node_alloc<true, 0>; its
 // inline allocate() reaches _M_allocate (retail 0x0082E540) for sizes
 // up to _MAX_BYTES.
-
-#include "ascii_string.h"
 
 struct BFMEFindStringHeader
 {

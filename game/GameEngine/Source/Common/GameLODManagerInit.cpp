@@ -19,11 +19,23 @@
 // The INI local is BFME's 0x848-byte INI (the frame is 0x87c with the
 // OptionPreferences local below it), the same view VideoPlayerInit.cpp uses.
 
-#include <map>
-#include <stdio.h>
-
 #include "string_base.h"
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
+#include <map>
+#include <stdio.h>
 
 #include "../../Include/Common/ScalarTypes.h"
 
