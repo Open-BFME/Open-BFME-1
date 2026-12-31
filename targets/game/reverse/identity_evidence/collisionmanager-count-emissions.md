@@ -63,3 +63,31 @@ in Code/Libraries/Source/collisionmanager/CollisionManagerImpl.cpp.
 BFME2-Rebuild d4b755ce groups the implementation at
 src/Code/Libraries/Source/collisionmanager/collisionmanager_impl.cpp.
 Neither donor supplies the game placements. GeneralsMD lacks the library.
+
+## Count node allocation at 0x009A3930
+
+The BFME 1 EA file run places this 33-byte body in collisionmanager_impl.cpp.
+The return pops four bytes and ends before padding at 0x009A3951.
+The retail calls allocate 0x18 bytes via 0x0082E540 and construct the
+pair at +0x10 via 0x009A3520. Only this function and the independently
+matched count-tree insertion at 0x009A4130 call that pair constructor.
+No named direct caller reaches this standalone copy. The implementation
+at inputs/vendor/stlport/stl/_tree.h allocates one node, constructs
+its value from the argument and returns the node. It needs no load
+through the receiver here, so the former free function did match.
+
+The isolated count object and the merged implementation each emit
+one such specialization with both target calls. The original MSVC 7.1
+objects put it in sections 117 and 248 respectively, between the
+base destructor and map clear above. The exact specialization follows
+from the two callee identities and the node layout.
+
+Open-BFME-2 e2e99959 reverse/functions.csv and reverse/re_attempts.log
+record the LINK-682 correction into Code/Libraries/Source/collisionmanager/CollisionManagerImpl.cpp.
+That 35-byte copy at 0x00759460 uses a folded constructor. It supports
+grouping only. The BFME2-Rebuild d4b755ce implementation in src/Code
+does not supply a separate name for this copy.
+
+| Game RVA | Previous symbol | Verified symbol |
+|---|---|---|
+| 0x009A3930 | `?Rva009A3930Create@@YGPAUAllocatedBlock18@@PAX@Z` | `?_M_create_node@?$_Rb_tree@PAURva009A2FE0Sub@@U?$pair@QAURva009A2FE0Sub@@I@_STL@@U?$_Select1st@U?$pair@QAURva009A2FE0Sub@@I@_STL@@@3@U?$less@PAURva009A2FE0Sub@@@3@V?$allocator@U?$pair@QAURva009A2FE0Sub@@I@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@QAURva009A2FE0Sub@@I@_STL@@@2@ABU?$pair@QAURva009A2FE0Sub@@I@2@@Z` |

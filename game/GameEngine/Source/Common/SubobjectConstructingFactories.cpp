@@ -1,5 +1,5 @@
-// One hundred and one allocating factories in two sizes -- sixty 33-byte
-// bodies and forty-one 39-byte bodies -- that allocate a fixed-size block,
+// Ninety-nine allocating factories in two sizes -- fifty-nine 33-byte
+// bodies and forty 39-byte bodies -- that allocate a fixed-size block,
 // construct a subobject inside it from the single argument, and return the
 // block.
 //
@@ -28,8 +28,8 @@
 // call -- a leading pointer field explicitly set null before the subobject is
 // built.
 //
-// THE ONLY AXIS IS THE REL32 TARGET.  Sixty distinct callees in the 33-byte
-// shape and forty-one in the 39-byte shape; four callees are shared between the
+// THE ONLY AXIS IS THE REL32 TARGET.  Fifty-nine distinct callees in the 33-byte
+// shape and forty in the 39-byte shape; four callees are shared between the
 // two shapes, which is consistent with one constructor helper being reachable
 // from two differently-shaped owners.  Every other byte is identical within a
 // shape.
@@ -186,7 +186,6 @@ BFME_SUBOBJECT_CTOR( 007850E0 )
 BFME_SUBOBJECT_CTOR( 00785100 )
 BFME_SUBOBJECT_CTOR( 00852240 )
 BFME_SUBOBJECT_CTOR( 0094C690 )
-BFME_SUBOBJECT_CTOR( 009A3520 )
 BFME_SUBOBJECT_CTOR( 009D73D0 )
 BFME_SUBOBJECT_CTOR( 009ED790 )
 
@@ -248,7 +247,6 @@ BFME_BLOCK18_FACTORY( Rva0068F9B0Create, gen0068F900 )
 BFME_BLOCK18_FACTORY( Rva00692B70Create, gen00692510 )
 BFME_BLOCK18_FACTORY( Rva0069EF80Create, gen0069CD90 )
 BFME_BLOCK18_FACTORY( Rva0094C8B0Create, gen0094C690 )
-BFME_BLOCK18_FACTORY( Rva009A3930Create, gen009A3520 )
 BFME_BLOCK18_FACTORY( Rva009ED7B0Create, gen009ED790 )
 
 BFME_BLOCKC_FACTORY( Rva0008F750Create, gen0008F6D0 )
