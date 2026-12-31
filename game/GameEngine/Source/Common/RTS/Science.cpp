@@ -30,6 +30,7 @@
 //-----------------------------------------------------------------------------
 
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
+#include "../../../Include/Common/retail_overridable.h"	// Ahead of PreRTS.h, which includes the pool-deleting one
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/INI.h"

@@ -35,6 +35,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #define DEFINE_SHADOW_NAMES								// for TheShadowNames[]
 #define DEFINE_WEAPONSLOTTYPE_NAMES
@@ -295,7 +296,7 @@ void AttackNugget::bfmeForcePoolComdats()
 {
 	AttackNugget* n = newInstance(AttackNugget);
 	if (n)
-		n->deleteInstance();
+		deleteUnpooled( n );
 }
 void (*bfme_force_AttackNugget_pool_comdats)() = &AttackNugget::bfmeForcePoolComdats;
 
@@ -749,7 +750,7 @@ void ApplyRandomForceNugget::bfmeForcePoolComdats()
 {
 	ApplyRandomForceNugget* n = newInstance(ApplyRandomForceNugget);
 	if (n)
-		n->deleteInstance();
+		deleteUnpooled( n );
 }
 void (*bfme_force_ApplyRandomForceNugget_pool_comdats)() = &ApplyRandomForceNugget::bfmeForcePoolComdats;
 EMPTY_DTOR(ApplyRandomForceNugget)

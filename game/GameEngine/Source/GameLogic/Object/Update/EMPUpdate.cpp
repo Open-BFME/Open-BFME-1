@@ -45,6 +45,7 @@
 #define firstWithNumeric(x) firstWithNumeric_ZHInline(x)
 #define m_curClump m_curClump; public: Object *__identifier("firstWithNumeric")(Real *num); private: struct FirstWithNumericSplice
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_holder.h"
 
 #include "Common/Thing.h"
 #include "Common/ThingTemplate.h"
@@ -231,7 +232,7 @@ void EMPUpdate::doDisableAttack( void )
 		curVictim = iter->firstWithNumeric(&curVictimDistSqr);
 	} 
 
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 
 	for ( ; curVictim != NULL; curVictim = iter ? iter->nextWithNumeric(&curVictimDistSqr) : NULL)
 	{
@@ -521,7 +522,7 @@ void LeafletDropBehavior::doDisableAttack( void )
 		curVictim = iter->firstWithNumeric(&curVictimDistSqr);
 	} 
 
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 
 	for ( ; curVictim != NULL; curVictim = iter ? iter->nextWithNumeric(&curVictimDistSqr) : NULL)
 	{

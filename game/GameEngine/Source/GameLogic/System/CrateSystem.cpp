@@ -54,6 +54,7 @@ typedef BitFlags<KINDOF_COUNT>	KindOfMaskType;
 #define CLEAR_KINDOFMASK(m) ((m).clear())
 
 #include "subsystem_nine_slots.h"	// Ahead of the headers that would supply the six-slot base
+#include "../../../Include/Common/retail_overridable.h"	// Ahead of PreRTS.h, which includes the pool-deleting one
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`

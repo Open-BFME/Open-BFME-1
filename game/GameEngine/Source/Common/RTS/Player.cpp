@@ -79,6 +79,7 @@
 // (setObjectID) its rows bind, so rename it to stop colliding with the retail copy.
 #define addToBuildList addToBuildList_LocalView
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
 
@@ -469,24 +470,24 @@ Player::~Player()
 	m_playerTeamPrototypes.clear();	// empty, but don't free the contents
 
 	// delete the relation maps (the destructor clears the actual map if any data is present)
-	m_teamRelations->deleteInstance();
-	m_playerRelations->deleteInstance();
+	deleteUnpooled( m_teamRelations );
+	deleteUnpooled( m_playerRelations );
 
 	for (Int i = 0; i < NUM_HOTKEY_SQUADS; ++i) {
 		if (m_squads[i] != NULL) {
-			m_squads[i]->deleteInstance();
+			deleteUnpooled( m_squads[i] );
 			m_squads[i] = NULL;
 		}
 	}
 
 	if (m_currentSelection != NULL) {
-		m_currentSelection->deleteInstance();
+		deleteUnpooled( m_currentSelection );
 		m_currentSelection = NULL;
 	}
 
 	if( m_battlePlanBonuses )
 	{
-		m_battlePlanBonuses->deleteInstance();
+		deleteUnpooled( m_battlePlanBonuses );
 		m_battlePlanBonuses = NULL;
 	}
 }
@@ -615,7 +616,7 @@ void Player::setBuildList(BuildListInfo *pBuildList)
 
 	if (m_pBuildList != NULL) 
 	{
-		m_pBuildList->deleteInstance();
+		deleteUnpooled( m_pBuildList );
 	}
 	m_pBuildList = pBuildList;
 
@@ -2756,7 +2757,7 @@ void Player::deleteUpgradeList( void )
 	{
 
 		next = m_upgradeList->friend_getNext();
-		m_upgradeList->deleteInstance();
+		deleteUnpooled( m_upgradeList );
 		m_upgradeList = next;
 
 	}  // end while
@@ -3557,7 +3558,7 @@ void Player::removeKindOfProductionCostChange(	KindOfMaskType kindOf, Real perce
 			{
 				m_kindOfPercentProductionChangeList.erase( it );
 				if(tof)
-					tof->deleteInstance();
+					deleteUnpooled( tof );
 			}
 			return;
 		}
@@ -3890,7 +3891,7 @@ void Player::xfer( Xfer *xfer )
 		// the head of these structures automatically deletes any links attached
 		//
 		if( m_pBuildList)
-			m_pBuildList->deleteInstance();
+			deleteUnpooled( m_pBuildList );
 		m_pBuildList = NULL;
 
 		// read each build list info
@@ -4231,7 +4232,7 @@ void Player::xfer( Xfer *xfer )
 	{
 		if (m_battlePlanBonuses)
 		{
-			m_battlePlanBonuses->deleteInstance();
+			deleteUnpooled( m_battlePlanBonuses );
 			m_battlePlanBonuses = NULL;
 		}
 		if ( battlePlanBonus )

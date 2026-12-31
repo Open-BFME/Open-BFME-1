@@ -35,6 +35,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_holder.h"
 
 // Declare GeometryInfo's copy constructor only: retail's body is 0x000FFD10 in
 // GeometryInfoCopyConstructor.cpp, the implicit Zero Hour copy differs.
@@ -233,7 +234,7 @@ Object* GenerateMinefieldBehavior::placeMineAt(const Coord3D& pt, const ThingTem
 	Real mineRadius = mineTemplate->getTemplateGeometryInfo().getBoundingCircleRadius();
 	geom.expandFootprint(mineRadius * -(1.0f - d->m_skipIfThisMuchUnderStructure));
 	ObjectIterator *iter = ThePartitionManager->iteratePotentialCollisions( &pt, geom, orient );
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 	for (Object* them = iter->first(); them; them = iter->next())
 	{
 		if (them->isKindOf(KINDOF_STRUCTURE))

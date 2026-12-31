@@ -10,7 +10,9 @@
 class UnpooledObjectHolder
 {
 public:
-	__forceinline explicit UnpooledObjectHolder( MemoryPoolObject *object ) : m_object( object ) { }
+	__forceinline explicit UnpooledObjectHolder( MemoryPoolObject *object = NULL ) : m_object( object ) { }
+	__forceinline void hold( MemoryPoolObject *object ) { m_object = object; }
+	__forceinline void release() { m_object = NULL; }
 	__forceinline ~UnpooledObjectHolder() { deleteUnpooled( m_object ); }
 
 private:

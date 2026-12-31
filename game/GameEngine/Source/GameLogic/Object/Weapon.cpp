@@ -48,6 +48,7 @@
 #define firstWithNumeric(x) firstWithNumeric_ZHInline(x)
 #define m_curClump m_curClump; public: Object *__identifier("firstWithNumeric")(Real *num); private: struct FirstWithNumericSplice
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_holder.h"
 
 #undef setTransformMatrix
 
@@ -1395,7 +1396,7 @@ void WeaponTemplate::dealDamageInternal(ObjectID sourceID, ObjectID victimID, co
 				return;
 			}
 		}
-		MemoryPoolObjectHolder hold(iter);
+		UnpooledObjectHolder hold(iter);
 
 		for (; curVictim != NULL; curVictim = iter ? iter->nextWithNumeric(&curVictimDistSqr) : NULL)
 		{
@@ -1577,7 +1578,7 @@ void WeaponStore::handleProjectileDetonation(const WeaponTemplate* wt, const Obj
 	Weapon* w = TheWeaponStore->allocateNewWeapon(wt, PRIMARY_WEAPON);
 	w->loadAmmoNow(source);
 	w->fireProjectileDetonationWeapon( source, pos, extraBonusFlags, inflictDamage );
-	w->deleteInstance();
+	deleteUnpooled( w );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2070,7 +2071,7 @@ Bool Weapon::isWithinAttackRange(const Object *source, const Object *target) con
 			//We're close enough to fire off ranged weapons -- but in the case of contact weapons
 			//we want to do a more detailed check to see if we're actually colliding with the target.
 			ObjectIterator *iter = ThePartitionManager->iteratePotentialCollisions( source->getPosition(), source->getGeometryInfo(), 0.0f );
-			MemoryPoolObjectHolder hold( iter );
+			UnpooledObjectHolder hold( iter );
 			for( Object *them = iter->first(); them; them = iter->next() )
 			{
 				if( target == them )

@@ -32,6 +32,7 @@
 // Author: Mark Wilczynski, July 2003
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#include "../../Include/Common/retail_overridable.h"	// Ahead of PreRTS.h, which includes the pool-deleting one
 #include "PreRTS.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`

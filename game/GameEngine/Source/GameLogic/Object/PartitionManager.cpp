@@ -56,6 +56,7 @@
 //         Includes                                                      
 //-----------------------------------------------------------------------------
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_holder.h"
 
 // Declare the five-argument GeometryInfo constructor only: retail's body is in
 // GeometryInfoConstructor.cpp, the Zero Hour inline differs. The destructor is
@@ -2361,7 +2362,7 @@ void PartitionContactList::resetContactList()
 	for (PartitionContactListNode* cd = m_contactList; cd; cd = cdnext)
 	{
 		cdnext = cd->m_next;
-		cd->deleteInstance();
+		deleteUnpooled( cd );
 	}
 
 	memset(m_contactHash, 0, sizeof(m_contactHash));
@@ -2805,7 +2806,7 @@ void PartitionManager::unRegisterObject( Object* object )
 		m_moduleList = next;
 
 	// delete module
-	mod->deleteInstance();
+	deleteUnpooled( mod );
 
 }
 
@@ -2865,7 +2866,7 @@ void PartitionManager::unRegisterGhostObject( GhostObject* object )
 		m_moduleList = next;
 
 	// delete module
-	mod->deleteInstance();
+	deleteUnpooled( mod );
 }
 
 /** 
@@ -3477,7 +3478,7 @@ SimpleObjectIterator *PartitionManager::iterateObjectsInRange(
 	IterOrderType order
 )
 {
-	MemoryPoolObjectHolder iterHolder;
+	UnpooledObjectHolder iterHolder;
 	SimpleObjectIterator *iter = newInstance(SimpleObjectIterator);
 	iterHolder.hold(iter);
 
@@ -3498,7 +3499,7 @@ SimpleObjectIterator *PartitionManager::iterateObjectsInRange(
 	IterOrderType order
 )
 {
-	MemoryPoolObjectHolder iterHolder;
+	UnpooledObjectHolder iterHolder;
 	SimpleObjectIterator *iter = newInstance(SimpleObjectIterator);
 	iterHolder.hold(iter);
 
@@ -3521,7 +3522,7 @@ SimpleObjectIterator* PartitionManager::iteratePotentialCollisions(
 	Real maxDist = geom.getBoundingSphereRadius();
 	maxDist *= 1.1f;	// just a little slop
 
-	MemoryPoolObjectHolder iterHolder;
+	UnpooledObjectHolder iterHolder;
 	SimpleObjectIterator *iter = newInstance(SimpleObjectIterator);
 	iterHolder.hold(iter);
 
@@ -3562,7 +3563,7 @@ Bool PartitionManager::isColliding( const Object *a, const Object *b ) const
 // ?iterateAllObjects@PartitionManager@@QAEPAVSimpleObjectIterator@@PAPAVPartitionFilter@@@Z present-unmatched
 SimpleObjectIterator *PartitionManager::iterateAllObjects(PartitionFilter **filters)
 {
-	MemoryPoolObjectHolder iterHolder;
+	UnpooledObjectHolder iterHolder;
 	SimpleObjectIterator *iter = newInstance(SimpleObjectIterator);
 	iterHolder.hold(iter);
 
@@ -3670,7 +3671,7 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 		//
 		GeometryInfo geometry( GEOMETRY_SPHERE, TRUE, 5.0f, 5.0f, 5.0f );
 		ObjectIterator *iter = ThePartitionManager->iteratePotentialCollisions( &pos, geometry, angle, true );
-		MemoryPoolObjectHolder hold( iter );
+		UnpooledObjectHolder hold( iter );
 //	Bool overlap = FALSE;
 
 		for( Object *them = iter->first(); them; them = iter->next() )
@@ -3889,7 +3890,7 @@ void PartitionManager::processPendingUndoShroudRevealQueue( Bool considerTimesta
 
 		undoShroudReveal( thisInfo->m_where.x, thisInfo->m_where.y, thisInfo->m_howFar, thisInfo->m_forWhom );
 
-		thisInfo->deleteInstance();
+		deleteUnpooled( thisInfo );
 		m_pendingUndoShroudReveals.pop();
 	}
 }
@@ -3912,7 +3913,7 @@ void PartitionManager::resetPendingUndoShroudRevealQueue()
 	while( !m_pendingUndoShroudReveals.empty() )
 	{
 		SightingInfo *thisInfo = m_pendingUndoShroudReveals.front();
-		thisInfo->deleteInstance();
+		deleteUnpooled( thisInfo );
 		m_pendingUndoShroudReveals.pop();
 	}
 }
@@ -4619,7 +4620,7 @@ Real PartitionManager::getGroundOrStructureHeight(Real posx, Real posy)
   pos.z = terrainHeightHere;
 	const Real RANGE = 1.0f;
 	ObjectIterator *iter = iterateObjectsInRange( &pos, RANGE, FROM_BOUNDINGSPHERE_2D, filters );
-	MemoryPoolObjectHolder hold( iter );
+	UnpooledObjectHolder hold( iter );
 
 	Real tallestHeight = 0.0f;
 	Real thisHeight;

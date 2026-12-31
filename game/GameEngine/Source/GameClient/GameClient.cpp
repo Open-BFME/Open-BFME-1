@@ -38,6 +38,7 @@
 
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../Include/Common/bfme_unpooled_delete.h"
 #include "GameClient/GameClient.h"
 
 // USER INCLUDES //////////////////////////////////////////////////////////////
@@ -400,7 +401,7 @@ void GameClient::update( void )
 
 
 					legal->destroyWindows();
-					legal->deleteInstance();
+					deleteUnpooled( legal );
 
 				}
 				TheWritableGlobalData->m_breakTheMovie = TRUE;

@@ -100,6 +100,7 @@ public:
 // Declare the copy constructor: retail's body is 0x000FFD10 (GeometryInfoCopyConstructor.cpp).
 #define GeometryInfo(a, b, c, d, e) GeometryInfo(const GeometryInfo &that); GeometryInfo(a, b, c, d, e)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../Include/Common/bfme_unpooled_holder.h"
 #include "Common/Geometry.h"
 #undef GeometryInfo
 
@@ -705,7 +706,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 																											 angle );
 	Object *them;
 	Bool onlyCheckEnemies = (options == NO_ENEMY_OBJECT_OVERLAP);
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 	for( them = iter->first(); them; them = iter->next() )
 	{
 		Bool feedbackWithFailure = TRUE;
@@ -808,7 +809,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 	PartitionFilter *filters[] = { &f1, NULL };
 
 	ObjectIterator *iter2 = ThePartitionManager->iterateObjectsInRange(worldPos, range, FROM_BOUNDINGSPHERE_2D, filters);
-	MemoryPoolObjectHolder hold2(iter2);
+	UnpooledObjectHolder hold2(iter2);
 
 	Real myFactoryExitWidth = build->getFactoryExitWidth();
 	Real myExtraWidth = build->getFactoryExtraBibWidth();

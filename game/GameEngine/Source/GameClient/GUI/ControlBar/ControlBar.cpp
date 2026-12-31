@@ -43,12 +43,6 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 
 #define BFME_STLP_NODE_ALLOC
-// Keep the native out-of-line Overridable provider.  This Zero Hour
-// inline uses the pool deleteInstance path instead of retail global delete.
-// Dispatch the declaration's void separately from its recursive empty call.
-#define deleteOverrides_void deleteOverrides(void); Overridable *zhInlineDeleteOverrides(void)
-#define deleteOverrides_ deleteOverrides()
-#define deleteOverrides(a) deleteOverrides_##a
 // retail spells the CommandButton parse table as a PUBLIC static member
 // (`?m_commandButtonFieldParseTable@CommandButton@@2QBUFieldParse@@B`, dir32
 // 0x010FA3B8). The ZH header here still carries the pre-release `s_` spelling,
@@ -60,11 +54,9 @@
 // retail's 0x000C8C90; rename it so only retail-equal copies carry the
 // name in the link. The calls in this file are unchanged.
 #define getSciencePurchasePoints getSciencePurchasePoints_LocalView
+#include "../../../../Include/Common/retail_overridable.h"	// Ahead of PreRTS.h, which includes the pool-deleting one
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
-#include "Common/Overridable.h"
-#undef deleteOverrides
-#undef deleteOverrides_
-#undef deleteOverrides_void
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 #include "Common/UnicodeString.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
@@ -1086,7 +1078,7 @@ ControlBar::~ControlBar( void )
 	if(m_scienceLayout)
 	{
 		m_scienceLayout->destroyWindows();
-		m_scienceLayout->deleteInstance();
+		deleteUnpooled( m_scienceLayout );
 	}
 	m_scienceLayout = NULL;
 	m_genArrow = NULL;
@@ -1118,7 +1110,7 @@ ControlBar::~ControlBar( void )
 	while( m_commandSets )
 	{
 		set = m_commandSets->friend_getNext();
-		m_commandSets->deleteInstance();
+		deleteUnpooled( m_commandSets );
 		m_commandSets = set;
 
 	}  // end while
@@ -1128,21 +1120,21 @@ ControlBar::~ControlBar( void )
 	while( m_commandButtons )
 	{
 		button = m_commandButtons->friend_getNext();
-		m_commandButtons->deleteInstance();
+		deleteUnpooled( m_commandButtons );
 		m_commandButtons = button;
 
 	}  // end while
 	if(m_buildToolTipLayout)
 	{
 		m_buildToolTipLayout->destroyWindows();
-		m_buildToolTipLayout->deleteInstance();
+		deleteUnpooled( m_buildToolTipLayout );
 		m_buildToolTipLayout = NULL;
 	}
 
 	if(m_specialPowerLayout)
 	{
 		m_specialPowerLayout->destroyWindows();
-		m_specialPowerLayout->deleteInstance();
+		deleteUnpooled( m_specialPowerLayout );
 		m_specialPowerLayout = NULL;
 	}
 
