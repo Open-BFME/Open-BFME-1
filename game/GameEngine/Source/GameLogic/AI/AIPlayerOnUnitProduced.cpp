@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // AIPlayer::onUnitProduced, retail 0x00168320 (595 bytes), AIPlayer vtable slot 7.
 // Zero Hour body plus BFME's isMoving test before the goal-position push.

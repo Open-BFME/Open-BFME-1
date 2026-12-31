@@ -1,5 +1,5 @@
 // ?rva00157BE0@AIGroup@@QAEXPBUCoord3D@@HHHH@Z
-// cl: /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D__PLACEMENT_VEC_NEW_INLINE
+// cl: /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /D__PLACEMENT_VEC_NEW_INLINE
 // stlport
 #include <list>
 #include <vector>

@@ -1,4 +1,4 @@
-// cl: /O2 /MD /EHsc /DNDEBUG /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /MD /EHsc /DNDEBUG /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #include <string.h>
 #include <vector>

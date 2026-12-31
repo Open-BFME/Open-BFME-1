@@ -1,4 +1,4 @@
-// cl: /O2 /MD /EHsc /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/stringinline /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 // BFME ObjectTypes::xfer.  This TU carries the witnessed BFME one-vtable and
 // retail StringBase ABI; the Zero Hour header's ObjectTypes layout is wider.
