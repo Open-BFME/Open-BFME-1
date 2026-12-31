@@ -1,9 +1,8 @@
 // cl: /DNDEBUG /MD /EHsc
 // Retail RVA 0x008AB8B0..0x008AB8CE. The installed vtable's first slot
 // points at the separate one-byte body at 0x008AB8D0.
-// Retail 0x01136854 is the vftable COMDAT ??_7BfmeBase1286@@6B@ (emitted by Rva008BE450Constructor/
-// Rva008BE450DerivedDestructor); the stand-in name g_bfmeBase1285Vtable resolved nothing.
-extern "C" const char __identifier("??_7BfmeBase1286@@6B@")[];
+// The three-entry base table at VA 01136854 is emitted by Gen_008AB930_Deleting.cpp.
+extern "C" const char __identifier("??_7Gen_008AB930@@6B@")[];
 
 class Rva008AB8B0Base
 {
@@ -20,7 +19,7 @@ private:
 };
 
 Rva008AB8B0Base::Rva008AB8B0Base()
-    : m_vtable((const void *)__identifier("??_7BfmeBase1286@@6B@")), m_04(-1), m_08(0),
+    : m_vtable((const void *)__identifier("??_7Gen_008AB930@@6B@")), m_04(-1), m_08(0),
       m_0c(0), m_10(0), m_14(0)
 {
 }

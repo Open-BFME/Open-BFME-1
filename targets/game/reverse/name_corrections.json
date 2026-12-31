@@ -27770,5 +27770,275 @@
   "after_sha256": "499355ca55c5fce499aef71a71726b2be4d8eae1dda4aa5417eeafe64c97b12b",
   "evidence": "targets/game/reverse/identity_evidence/retail-ascii-string-parameters.md",
   "reason": "The old name was invented with the call it served. The callee at 0x0046DBC0 is matched as bindShownWithArg and takes Rva0050F920FunctorHolder; retail's thunk table contradicts the old signature."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva00899D60",
+  "before_sha256": "7520f28080397591caf709da69b39a8bff4f1f3e87978b73eecc12624345cde4",
+  "after_sha256": "efc38e04ae09c5919b287a97f3ca893df820e4f1501afdb201f9cc57c23cdb4d",
+  "evidence": "targets/game/reverse/identity_evidence/apt-pool-and-display-list.md",
+  "reason": "The gen-shim Gen_00899d60::m in game/gen_small/fun_005.cpp has a one-letter generator name. Retail table VA 011360E8 slot 5 identifies the holder and Boolean result, with no evidence for a descriptive method name. The method retains the address."
+ },
+ {
+  "old_path": "game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp",
+  "old_name": "AptTaggedValue",
+  "new_name": "BfmeHeld99CB0",
+  "before_sha256": "e20da802bd8650cc8ee5b5b861be0cc920defbaf4e3376ea4b6dfdd9aaf8349e",
+  "after_sha256": "868f58ebc598f803dc920316702a9a115eb63f15ad4278819063f62f06a75f56",
+  "evidence": "targets/game/reverse/identity_evidence/apt-pool-and-display-list.md",
+  "reason": "The null-only inline copies in 0089ABC0 did not establish the held parameter type. The matched 00899CB0 constructor and non-null caller 008D60C0 already use BfmeHeld99CB0. AptTaggedValue remains the base and the link target in the shared declaration."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/GenUwm00899380Dtor.cpp",
+  "new_path": "game/Libraries/Source/Apt/GenUwm00899380Dtor.cpp",
+  "old_name": "Q4Base00D35D68",
+  "new_name": "Rva00899560Value",
+  "before_sha256": "b9ee82620a3de5bf510fbda37e82be6078fc4715b20d8e9374021f3f90be6767",
+  "after_sha256": "93f9de81488cee74cd03516dc474f8d07366024005faf0581fb18e9ab938a2df",
+  "evidence": "targets/game/reverse/identity_evidence/apt-pool-and-display-list.md",
+  "reason": "Both address-derived class views refer to the same value table at VA 01135D68. The 00C5A840 unwind action targets the existing Rva00899560Value destructor, while 00899380 still calls Q4Base00D35D68::notify at 008975D0. Both names remain on their respective matched providers."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/GenUwm00899380Dtor.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva00899F00Base.h",
+  "old_name": "Q4Base00D35D68",
+  "new_name": "Rva00899560Value",
+  "before_sha256": "b9ee82620a3de5bf510fbda37e82be6078fc4715b20d8e9374021f3f90be6767",
+  "after_sha256": "4c9ac9f4bb9520babd2d015c0d3240eab421cf49c040a3404b352dc4daa40459",
+  "evidence": "targets/game/reverse/identity_evidence/apt-pool-and-display-list.md",
+  "reason": "Both address-derived class views refer to the same value table at VA 01135D68. The 00C5A840 unwind action targets the existing Rva00899560Value destructor, while 00899380 still calls Q4Base00D35D68::notify at 008975D0. Both names remain on their respective matched providers."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue/Rva008A30A0ReleaseClear.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008947A0OwnerCtor.cpp",
+  "old_name": "clear",
+  "new_name": "Rva008947A0Owner",
+  "before_sha256": "dfeef0f065c710c5a880a4d284c1d339ae1403b9085eb5f4a00f92e7dcd7df82",
+  "after_sha256": "5998ab6b205935e2acfd2761e7a4106dff865c40b57b815f3242535d6afb6617",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The 008A30A0 clear method remains in AptValueVector.cpp and frees +8. The 008947A0 constructor initializes an unrelated list and pending vector."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeConv1852.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva00899F00Base.cpp",
+  "old_name": "AssetManagerImpl",
+  "new_name": "Rva00899560Value",
+  "before_sha256": "e284fb0b0d5ca77dbf94d0287aa02a7619f4b6acb0272c5ad0b97f9e07739ec1",
+  "after_sha256": "c180e34187b78fbc0ff6785a125ab9abc167835475181bb811b70803ed660283",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "AssetManagerImpl remains in the 008AC130 signature in AptCharacter.cpp and owns the 008D2E20 callee. The 00899F00 value header is a separate class."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008A1460AptCleanup.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptAnimation.cpp",
+  "old_name": "remove",
+  "new_name": "bfmeIndexOf",
+  "before_sha256": "41126411d1372143b9f10010e9319d7d308d9ca03270fa14323c9cfa17d23962",
+  "after_sha256": "0820ace0e7bb6af3d8d9c710714adb6e8c4ab22722abe03564cc109823842b47",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The 008A1460 cleanup still calls remove at 008A0E00. The independent index search at 008A0690 now shares that source file."
+ },
+ {
+  "old_path": "game/Libraries/Source/EA/Apt/Rva00899560AptValueCtor.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/Rva00899560Pool.h",
+  "old_name": "add",
+  "new_name": "rva008A30C0",
+  "before_sha256": "5c2660f8aea9b5a7a185ae0bcfc13eaeb45018d4313942da59dc9659f2570b59",
+  "after_sha256": "fb71ddfcad4a5a714555018a91fb09b5675a6891d82822804c29768921cb905e",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The inline add remains in Rva00899560AptValueCtor.cpp. The existing 008A30C0 pool drain has a different signature and effect."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1402.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeConv1402.cpp",
+  "old_name": "StringBase",
+  "new_name": "Rva8CD130String",
+  "before_sha256": "bd0f48ed47fd3491153409c77843cecd41b5455a3108bd1d93afa1665a6155cd",
+  "after_sha256": "4af560e232e615e4f60000d654363eedcb4a8fd2a3c6d9b3c2caced857de053f",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The old Apt-specific StringBase forwarded to 0089E680. The existing Rva8CD130String now does so directly. The independent engine constructor at 00888BC0 uses different storage."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1402.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "StringBase",
+  "new_name": "Rva8CD130String",
+  "before_sha256": "bd0f48ed47fd3491153409c77843cecd41b5455a3108bd1d93afa1665a6155cd",
+  "after_sha256": "0f4bd91e25377f50092c0047468a3f9dcd528970e9a80b14f0168fde0f3c9d0f",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "EAString.cpp now shares the existing Apt wrapper from BfmeConv1402.cpp. Its callee at 0089E680 uses the Apt allocator, unlike the engine StringBase constructor at 00888BC0."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008A1460AptCleanup.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptAnimation.cpp",
+  "old_name": "AptAnimationPoolData",
+  "new_name": "Rva008A1940Holder",
+  "before_sha256": "41126411d1372143b9f10010e9319d7d308d9ca03270fa14323c9cfa17d23962",
+  "after_sha256": "0820ace0e7bb6af3d8d9c710714adb6e8c4ab22722abe03564cc109823842b47",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "AptAnimationPoolData still owns tickIntervalTimers at 008A15F0. Rva008A1940Holder views a different object, the global supplying timerCapacity."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeConv1402.cpp",
+  "old_name": "unused",
+  "new_name": "m_unused",
+  "before_sha256": "23f8fde27b86e892dffa2206e4bf715a7ab6e0d46e0949127e045f9c5d1a8dd1",
+  "after_sha256": "4af560e232e615e4f60000d654363eedcb4a8fd2a3c6d9b3c2caced857de053f",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The former unused allocator slot is now called as allocate in EAString.cpp. The spelling m_unused was already present in BfmeConv1402.cpp."
+ },
+ {
+  "old_path": "game/Libraries/Source/EA/Apt/AptString/EAStringCFind.cpp",
+  "new_path": "game/Libraries/Source/Apt/BfmeDropObjectAVectorSwap00895F30.cpp",
+  "old_name": "strstr",
+  "new_name": "Rva008953C0Copy",
+  "before_sha256": "89964e3b97829f5b4143011da6d890f3fbadf1f8d30d8adb19bcb76e725723a0",
+  "after_sha256": "a6a46c3e7e9c122591afdfe82e481f42dad4a6324eff5e5d4a43ab91ff5ffa7f",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The Apt substring search still calls strstr in EAString.cpp. Rva008953C0Copy operates on object pointers in the 00895F30 swap."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptInput.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptInput.cpp",
+  "old_name": "g_bfmeRouteKeys1282",
+  "new_name": "bfmeObjDAE",
+  "before_sha256": "bbfc58bcad372e43e6953f96e781e9233491912ed414398009dd8abde7dd9561",
+  "after_sha256": "be7d9365e12d4e384f49a46b925cf53a114cfad7553e4122999fbe5ce830176c",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The previous macro expanded to bfmeObjDAE. The local typed key view remains in bfmeResolve1281 and all three sets of callers use the same array."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptShutdown00894A90.cpp",
+  "new_path": "game/Libraries/Source/Apt/Apt.cpp",
+  "old_name": "AptAnimationPoolData",
+  "new_name": "Rva008A0C20DwordSlot",
+  "before_sha256": "9fd0a01c64b24e8948bc36eee5d304e8728403ea130d2765170257e07d2bf61e",
+  "after_sha256": "6caf2195983a22ff47757d8abe3f7e9489941ba4803db585f7536b3eaad9a561",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The shutdown path still invokes AptAnimationPoolData::PreDestroy. The independent 008A0C20 setter is called from 00893410."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeApplyEVF.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_flags",
+  "new_name": "m_unknown06",
+  "before_sha256": "53f78887fad3b262a2ee75aa5f812846a3903b7daa9cd62e5b00d5c7622f39f4",
+  "after_sha256": "6cd14c3c62852a2b5999a48ea336c83423e30cbb6f8f9868e6a5e8a36dc7d654",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "BfmeStringData3AF0 keeps m_flags at +6. The m_unknown06 field belongs to the separate AptStringHeader declaration."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeB1236Emit.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptCharacter.cpp",
+  "old_name": "AptValue",
+  "new_name": "Rva00899770",
+  "before_sha256": "3f9924d24e54c8f2aa1dbf8e12af5b7ee41f44ff3fcced703b4d3a785041df15",
+  "after_sha256": "956ad0a752df04c025ffe64c0226ef357930662e1ea7563c687f85ac72c4e5de",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The emit helper previously declared typedef Rva00899770 AptValue. It now uses its actual type so the AptValue integer and number methods keep their distinct linkage."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeDispatchDirect1281.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptInput.cpp",
+  "old_name": "contains",
+  "new_name": "bfmePushLP",
+  "before_sha256": "dc4f6aed43a5ae5a1894ff232b407796a3bebb71cbd3f51655b0aba79fad2b87",
+  "after_sha256": "be7d9365e12d4e384f49a46b925cf53a114cfad7553e4122999fbe5ce830176c",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The bounds test on the 008BB720 dispatch path still calls contains. bfmePushLP submits a different event."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeDispatchDirect1281.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptInput.cpp",
+  "old_name": "g_bfmeRouteKeys1282",
+  "new_name": "bfmeObjDAE",
+  "before_sha256": "dc4f6aed43a5ae5a1894ff232b407796a3bebb71cbd3f51655b0aba79fad2b87",
+  "after_sha256": "be7d9365e12d4e384f49a46b925cf53a114cfad7553e4122999fbe5ce830176c",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The previous macro expanded to bfmeObjDAE. The local typed key view remains in bfmeResolve1281 and all three sets of callers use the same array."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptDisplayList.cpp",
+  "old_name": "Value008BEBF0",
+  "new_name": "BfmeObj4310",
+  "before_sha256": "fcfb444b682627aa5e0d970d9e5a53468635ae183242b2f06cd2abcf625cb247",
+  "after_sha256": "5e6188ae6db79155f4c90b0e66c5f437c47c264dcebcfaa26413990ccb752258",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "Value008BEBF0 still supplies the virtual calls in the 008BEBF0 color path. BfmeObj4310 is used by the independent display-list cleanup."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptDisplayList.cpp",
+  "old_name": "output",
+  "new_name": "Rva008C5D70Alloc",
+  "before_sha256": "fcfb444b682627aa5e0d970d9e5a53468635ae183242b2f06cd2abcf625cb247",
+  "after_sha256": "5e6188ae6db79155f4c90b0e66c5f437c47c264dcebcfaa26413990ccb752258",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The output pointer is still present in the color unpacking declaration and character creation. The allocator cell is independent."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeSubmitColors1283.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptDisplayList.cpp",
+  "old_name": "v0",
+  "new_name": "bfmeDrop",
+  "before_sha256": "fcfb444b682627aa5e0d970d9e5a53468635ae183242b2f06cd2abcf625cb247",
+  "after_sha256": "5e6188ae6db79155f4c90b0e66c5f437c47c264dcebcfaa26413990ccb752258",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "Value008BEBF0 still declares v0. bfmeDrop releases old display-list entries through BfmeObj4310."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeVisibleSlotDispatcher1281.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptInput.cpp",
+  "old_name": "g_bfmeRouteKeys1282",
+  "new_name": "bfmeObjDAE",
+  "before_sha256": "761cc194eee997834a7450c373d7b3e9fe356fdea8cbc49f0d00f99666fce301",
+  "after_sha256": "be7d9365e12d4e384f49a46b925cf53a114cfad7553e4122999fbe5ce830176c",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The previous macro expanded to bfmeObjDAE. The local typed key view remains in bfmeResolve1281 and all three sets of callers use the same array."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008A25C0Unrelocate.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptAnimation.cpp",
+  "old_name": "m_item",
+  "new_name": "m_value",
+  "before_sha256": "28fef47488f0ea921ad519f4825858a482be3edf20bd6186d015e67fe90bfff5",
+  "after_sha256": "0820ace0e7bb6af3d8d9c710714adb6e8c4ab22722abe03564cc109823842b47",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "The +0 pointer is the sole member of RefHandle008958D0. The canonical local definition in the 008A2130 path already names it m_value and uses the same increment and decrement calls."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008AF650SetMember.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptCharacter.cpp",
+  "old_name": "R4Word",
+  "new_name": "Rva008AD8F0",
+  "before_sha256": "deba141eee1c8039650a0c2e966aed94752aa020ca58efdb9f119a4e9e12910d",
+  "after_sha256": "956ad0a752df04c025ffe64c0226ef357930662e1ea7563c687f85ac72c4e5de",
+  "evidence": "targets/game/reverse/identity_evidence/apt-worldbuilder-consolidation.md",
+  "reason": "R4Word remains the return element of both 008ABF40 and 008D48F0. The separate method at 008AD8F0 has a pointer parameter and no such return."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Q2IndirectPairDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Q2PairDispatchFn",
+  "new_name": "Rva008CCED0BytecodeRunnerOpcode",
+  "before_sha256": "ba2eb0f16851a56555360d38fb6e84fd4ea6584dd6a7bc8d137c0f5272c5b519",
+  "after_sha256": "6cd14c3c62852a2b5999a48ea336c83423e30cbb6f8f9868e6a5e8a36dc7d654",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md",
+  "reason": "The old cast took two pointers. The cleanup passes a pointer and a byte count to TheBfmeFree. The opcode table uses an unrelated callback taking the runner and its execution context."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Q2IndirectPairDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptObject/Rva008B2F50PropertyLookup.cpp",
+  "old_name": "TheBfmeFree",
+  "new_name": "Rva008C5D70Alloc",
+  "before_sha256": "ba2eb0f16851a56555360d38fb6e84fd4ea6584dd6a7bc8d137c0f5272c5b519",
+  "after_sha256": "fda0e578c6df9897ad6b7e5f45222376359ec78f9238af1fd2c46b882dd9e1c0",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md",
+  "reason": "Both 008B2B10 and 008B2B70 still call TheBfmeFree at VA 01337830. The separate allocation callback at VA 01337828 cannot be its replacement."
  }
 ]

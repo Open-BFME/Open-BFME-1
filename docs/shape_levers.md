@@ -5891,3 +5891,40 @@ at 0x008811D0 likewise must stay separate from the 8-byte forwarding
 method at 0x00880E00. With the empty update visible, MSVC 7.1 emitted
 only RET even with __declspec(noinline). See
 targets/game/reverse/identity_evidence/taintmanager-grid.md.
+
+## Apt value destruction and the base table
+
+In game/Libraries/Source/Apt/Rva00899560AptValueCtor.cpp under MSVC 7.1
+with the default game flags, an implicit base destructor produced the
+seven bytes C7 01 imm32 C3 for 008996A0 and four siblings, but the
+DIR32 at +2 referenced each derived table. An explicit empty in-class
+base destructor produced the same instruction bytes with the correct
+Rva00899560Value table at VA 01135D68 and eliminated the extra derived
+tables and deleting destructors. The separate eight-byte object cleanup
+methods use a qualified call to that base destructor. In this unit the
+unqualified form also emitted a scalar deleting helper and a reference
+to global delete. See targets/game/reverse/identity_evidence/apt-pool-and-display-list.md.
+
+### Apt temporary string destruction in replace-all
+
+In Apt/string/EAString.cpp, MSVC 7.1 with /O2 /DNDEBUG /MD /EHsc
+stored eax at [esp+14h] instead of [esp+10h] at offset 108 in
+0089E2B0 when an inherited template destructor released the buffer.
+Later instructions also drifted by three bytes. In an isolated trial,
+keeping the base storage and moving the release into the EAStringC
+destructor restored all 503 bytes. The consolidated class keeps that
+destructor directly on EAStringC. This test isolates destructor
+ownership for this unit. It does not establish a general register
+allocation rule.
+
+### Reusing the Apt display-list base table
+
+In AptDisplayList.cpp, MSVC 7.1 emitted a second deleting destructor
+for the base. Its child call went directly to 0089CC70 instead of
+the 008976E0 jump used by 008AB930. With the unit's default game
+flags, novtable on the two intermediate records and an explicit
+restore of the existing Gen_008AB930 table kept both call routes.
+Loading the nested pointer into a local also shortened 008BE480
+from 288 to 278 bytes. Reading it through the member at +0Ch on
+each use restored the loads across free callbacks. See
+targets/game/reverse/attempt_support/apt-display-list-deleting-slot.md.

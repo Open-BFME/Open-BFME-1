@@ -1,7 +1,3 @@
-// Four errands: a run of four steps taken when the first says yes, a list of
-// parts each finished, two numbers built on the spot and handed over, and a
-// charge taken over from another record.
-
 class BfmeThingHG
 {
 public:
@@ -36,60 +32,6 @@ unsigned char BfmeThingHG::bfmeGoHG(void *what)
 	}
 
 	return 0;
-}
-
-class BfmeItemHH
-{
-public:
-	virtual void bfmeSpare000HH(void) = 0;
-	virtual void bfmeDoHH(void) = 0;
-};
-
-extern "C" void *__cdecl memmove(void *destination, const void *source, unsigned int bytes);
-
-struct BfmeSlotHH
-{
-	BfmeItemHH *m_bfmeItem;			// 0x00
-	unsigned char m_bfmeBody[0x18];		// 0x04
-};
-
-class AptAnimationPoolData
-{
-public:
-	void bfmeClearHH(void);
-	void removeFromBIL(BfmeItemHH *item);
-
-private:
-	unsigned char m_bfmeHead[0x818];	// 0x000
-	int m_bfmeCount;			// 0x818
-	BfmeSlotHH *m_bfmeSlots;		// 0x81c
-};
-
-void AptAnimationPoolData::bfmeClearHH(void)
-{
-	for (int i = 0; i < m_bfmeCount; ++i)
-		m_bfmeSlots[i].m_bfmeItem->bfmeDoHH();
-
-	m_bfmeCount = 0;
-}
-
-void AptAnimationPoolData::removeFromBIL(BfmeItemHH *item)
-{
-	int i = 0;
-	if (m_bfmeCount - 1 < 0)
-		return;
-
-	do
-	{
-		if (item == m_bfmeSlots[i].m_bfmeItem)
-		{
-			item->bfmeDoHH();
-			memmove(&m_bfmeSlots[i], &m_bfmeSlots[i + 1],
-				(m_bfmeCount - i) * sizeof(BfmeSlotHH));
-			--m_bfmeCount;
-		}
-		++i;
-	} while (i <= m_bfmeCount - 1);
 }
 
 struct BfmeTripleHI

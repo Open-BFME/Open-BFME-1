@@ -1,6 +1,3 @@
-// Three more: a twin of the guarded value read, the push matching the frame
-// pop, and a flag cleared across a vector.
-
 class BfmeItemEG
 {
 public:
@@ -41,32 +38,6 @@ int Gen_008C4200::bfmeValue(void) const
 		return item->m_bfmeValue;
 
 	return 0;
-}
-
-class BfmeFrameEG
-{
-public:
-	int m_bfmeData[8];					// 32 bytes
-};
-
-class Gen_008D2B50
-{
-public:
-	void bfmePush(void);
-
-private:
-	BfmeFrameEG m_bfmeCurrent;				// +0x000
-	char m_bfmeGap[0x18];					// +0x020
-	BfmeFrameEG m_bfmeStack[28];				// +0x038
-	int m_bfmeTop;						// +0x3B8
-};
-
-// ?bfmePush@Gen_008D2B50@@QAEXXZ
-void Gen_008D2B50::bfmePush(void)
-{
-	m_bfmeStack[m_bfmeTop] = m_bfmeCurrent;
-
-	++m_bfmeTop;
 }
 
 class BfmeSlotEG

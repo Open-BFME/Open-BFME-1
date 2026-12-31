@@ -1072,7 +1072,51 @@ address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/Water/WaterRend
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012A7A48	2
 address_global	game/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMapRva0074ACB0Load.cpp	g_Va012ED5E0	2
 address_global	game/Libraries/Source/Apt/AptOpcodeTable.cpp	g_Va012D5A68	1	allow=56377889af7751570ac577439740fa67cf05a28c
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136744	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136754	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136760	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va0113676C	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136774	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va0113677C	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136784	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va01136790	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va0113679C	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va011367A8	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va011367B0	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va011367B8	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va011367C0	2
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va012D5518	4
+address_global	game/Libraries/Source/Apt/AptStringMethodLookup.cpp	g_Va012D5580	4
+address_global	game/Libraries/Source/Apt/Bfme5AppendGlobal8CB020.cpp	g_Va013387D8	2
 address_global	game/Libraries/Source/Apt/Rva00896710TrackerLink.cpp	g_Va01337854	4	allow=b24aec4beb2ca3bd2a02a054227830d281398ca3
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013379C0	2	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338504	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338530	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338544	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338548	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385E8	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385F8	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013386E4	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133870C	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133873C	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A20	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A28Index	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379AC	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B4	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C4	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379CC	9	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379EC	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379FC	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A00	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A2C	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387B0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387D8	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp	g_Rva0107301CEmptyString	2
 address_global	game/Libraries/Source/Benchmark/nbench1.c	g_Rva0107301CEmptyString	9
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112C9C8	4
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112CB48	3
@@ -1139,57 +1183,6 @@ address_global	game/Libraries/Source/DirtySock/Y5SmallHelpers.c	g_Rva012C47A4	2
 address_global	game/Libraries/Source/DirtySock/commudp.cpp	g_Rva0130AD08Count	3
 address_global	game/Libraries/Source/DirtySock/commudp.cpp	g_Rva0130AF38Lock	5
 address_global	game/Libraries/Source/DirtySock/commudp.cpp	g_Rva0130B188List	4	allow=3e8c2d6e2a46f6a9c0f3dde033729d2812d5a0b7
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136744	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136754	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136760	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va0113676C	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136774	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va0113677C	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136784	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va01136790	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va0113679C	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va011367A8	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va011367B0	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va011367B8	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va011367C0	2	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va012D5518	4	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/AptStringMethodLookup.cpp	g_Va012D5580	4	allow=c4f249dfa55d1b196ac05c879471fbb3b317d7a4
-address_global	game/Libraries/Source/EA/Apt/ArrayFromStack008C8240.cpp	g_Va01337830	2
-address_global	game/Libraries/Source/EA/Apt/Bfme5AppendGlobal8CB020.cpp	g_Va013387D8	2
-address_global	game/Libraries/Source/EA/Apt/Rva00899800TableSet.cpp	g_Rva01337A28Index	5
-address_global	game/Libraries/Source/EA/Apt/Rva00899C20NodePredicate.cpp	g_Va013385F8	2
-address_global	game/Libraries/Source/EA/Apt/Rva00899C20NodePredicate.cpp	g_Va013387D8	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013379C0	2	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338504	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338530	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338544	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va01338548	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385E8	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013385F8	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013386E4	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133870C	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133873C	3	allow=4b92db7fc4f9b948a5f52eaf7cd81b71a3de5352
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A20	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A28Index	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379AC	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B0	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B4	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B8	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C4	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C8	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379CC	9
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379EC	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F0	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F8	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379FC	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A00	2
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A2C	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387B0	3
-address_global	game/Libraries/Source/EA/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387D8	2
-address_global	game/Libraries/Source/EA/Apt/Rva008C8350TypeOf.cpp	g_Va013385F8	2
-address_global	game/Libraries/Source/EA/Apt/Rva008CDC00TargetPath.cpp	g_Rva0107301CEmptyString	2
-address_global	game/Libraries/Source/EA/Apt/Rva008D2AA0.cpp	g_Va013387D8	2
-address_global	game/Libraries/Source/EA/Apt/Rva8CE890PushNamedString.cpp	g_Va01338710String	2
 address_global	game/Libraries/Source/WWVegas/WW3D2/AnonymousGlobalFlagCleanup_00C4FB46.cpp	g_Va01305A78	2
 address_global	game/Libraries/Source/WWVegas/WW3D2/AnonymousGlobalFlagCleanup_00C51A90.cpp	g_Va01306D4C	2
 address_global	game/Libraries/Source/WWVegas/WW3D2/Rva00C71270PoolBDtor.cpp	g_Rva00C71270Spacer1	1
@@ -1746,10 +1739,7 @@ alternatename	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBufferDes
 alternatename	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBufferDestructor.cpp	?loadPostProcess@W3DTreeBuffer@@UAEXXZ	1
 alternatename	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBufferDestructor.cpp	?xfer@W3DTreeBuffer@@UAEXPAVXfer@@@Z	1
 alternatename	game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBufferDestructor.cpp	_bfmeVftSnapshotBase	1
-alternatename	game/Libraries/Source/EA/Apt/AptBooleanCreate.cpp	?d_008996b0@@YAXXZ	1
-alternatename	game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp	_bfmeVftAptInteger	1
-alternatename	game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp	_bfmeVftAptValue	1
-alternatename	game/Libraries/Source/EA/Apt/Rva008CEE40.cpp	_bfmeVftAptValue	1
+alternatename	game/Libraries/Source/Apt/AptValue/AptBooleanCreate.cpp	?d_008996b0@@YAXXZ	1
 alternatename	game/Libraries/Source/WWVegas/WW3D2/SimpleSceneClass_dtor.cpp	??1BfmeRefSceneList@@UAE@XZ	1
 alternatename	game/Libraries/Source/WWVegas/WW3D2/SimpleSceneClass_dtor.cpp	??1BfmeSceneVectorElement@@QAE@XZ	1
 alternatename	game/Libraries/Source/WWVegas/WWDownload/CftpLogoffFromServer.cpp	?RecvReply@Cftp@@QAEJPBDHPAH@Z	1
@@ -17087,9 +17077,7 @@ object_symbol	targets/game/reverse/functions.csv	0x00894F40	1
 object_symbol	targets/game/reverse/functions.csv	0x00895010	1
 object_symbol	targets/game/reverse/functions.csv	0x00899660	1
 object_symbol	targets/game/reverse/functions.csv	0x0089A100	1
-object_symbol	targets/game/reverse/functions.csv	0x0089A110	1
 object_symbol	targets/game/reverse/functions.csv	0x0089A1E0	1
-object_symbol	targets/game/reverse/functions.csv	0x0089A280	1
 object_symbol	targets/game/reverse/functions.csv	0x0089C9D0	2
 object_symbol	targets/game/reverse/functions.csv	0x008A1190	1
 object_symbol	targets/game/reverse/functions.csv	0x008A2ED0	1
@@ -45340,7 +45328,7 @@ object_symbol	targets/game/reverse/functions.csv	0x00C57A80	1	allow=fe9b65798bea
 object_symbol	targets/game/reverse/functions.csv	0x00C57A99	1
 object_symbol	targets/game/reverse/functions.csv	0x00C57AB0	1
 object_symbol	targets/game/reverse/functions.csv	0x00C57AB8	1
-object_symbol	targets/game/reverse/functions.csv	0x00C57AD0	1	allow=2835a113bb5ebfec1e6751d245e62cbf31560118
+object_symbol	targets/game/reverse/functions.csv	0x00C57AD0	1
 object_symbol	targets/game/reverse/functions.csv	0x00C57AE9	1
 object_symbol	targets/game/reverse/functions.csv	0x00C57B00	1
 object_symbol	targets/game/reverse/functions.csv	0x00C57B19	1

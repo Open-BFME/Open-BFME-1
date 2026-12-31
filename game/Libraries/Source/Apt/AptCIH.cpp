@@ -1,11 +1,9 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // RVA 008C3F10, 701B: thiscall; one byte-tested stack argument; ret4.
 // Layout/ABI: docs/analysis/0x008cf740.md plus full retail instruction stream.
-class Rva008A0E00Owner { public: int remove(void *); };
 class BfmeRef008A4B20;
 class BfmePtrTable64_008A4B20 { public: int remove(BfmeRef008A4B20 *); };
-class BfmeItemHH;
-class AptAnimationPoolData { public: void removeFromBIL(BfmeItemHH *); };
+#include "AptAnimationPoolData.h"
 class BfmeNode1220 { public: int bfmeTest1220(int *,int); };
 class BfmeNodeDX { public: bool bfmeEmit1281(int,void *,int); };
 class BfmeD1046 { public: void bfmeReset1046(int); };

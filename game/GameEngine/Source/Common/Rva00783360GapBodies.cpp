@@ -14,15 +14,6 @@ float Rva007833B0() { return Rva01126AB4; }
 void Rva007833C0() {}
 void Rva007833D0() {}
 
-void Rva008C57C0() {}
-void Rva008C57D0() {}
-void Rva008C57E0() {}
-void Rva008C57F0() {}
-void Rva008C5800() {}
-void Rva008C5810() {}
-void Rva008C5820(void *, unsigned char *value) { value[0x14] = 1; }
-void Rva008C5830() {}
-
 void Rva00C70A50() {}
 void Rva00C70A60() {}
 void Rva00C70A70() {}

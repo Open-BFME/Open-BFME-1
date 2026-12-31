@@ -129,12 +129,6 @@ extern "C" void __cdecl __identifier( "??1Rva00894350SizedDeleting@@UAE@XZ" )()
 {
 	__identifier( "??1Gen_uw_00893e70@@QAE@XZ" )();
 }
-extern "C" void __cdecl __identifier( "??1?$pair@$$CBUGen_t_00894a10_k4@@UGen_t_00894a10_p12cd@@@_STL@@QAE@XZ" )();
-// ??1Rva00894A60SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva00894A60SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "??1?$pair@$$CBUGen_t_00894a10_k4@@UGen_t_00894a10_p12cd@@@_STL@@QAE@XZ" )();
-}
 extern "C" void __cdecl __identifier( "??1BfmeDropObjectA@@QAE@XZ" )();
 // ??1Rva008952F0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
 extern "C" void __cdecl __identifier( "??1Rva008952F0SizedDeleting@@UAE@XZ" )()
@@ -158,12 +152,6 @@ extern "C" void __cdecl __identifier( "??1Gen_uwm_00899380@@QAE@XZ" )();
 extern "C" void __cdecl __identifier( "??1Rva00899500HeaderedDeleting@@UAE@XZ" )()
 {
 	__identifier( "??1Gen_uwm_00899380@@QAE@XZ" )();
-}
-extern "C" void __cdecl __identifier( "?m@Gen_008996a0@@QAEXXZ" )();
-// ??1Rva00899670SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva00899670SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "?m@Gen_008996a0@@QAEXXZ" )();
 }
 extern "C" void __cdecl __identifier( "??1Rva00899EB0Object@@QAE@XZ" )();
 // ??1Rva00899E80HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
@@ -213,23 +201,11 @@ extern "C" void __cdecl __identifier( "??1Rva0089AB40HeaderedDeleting@@UAE@XZ" )
 {
 	__identifier( "??1Rva0089AB70Object@@QAE@XZ" )();
 }
-extern "C" void __cdecl __identifier( "?m@Gen_008a11d0@@QAEXXZ" )();
-// ??1Rva008A11A0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva008A11A0SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "?m@Gen_008a11d0@@QAEXXZ" )();
-}
 extern "C" void __cdecl __identifier( "??1Rva008A2C80@@UAE@XZ" )();
 // ??1Rva008A3030SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
 extern "C" void __cdecl __identifier( "??1Rva008A3030SizedDeleting@@UAE@XZ" )()
 {
 	__identifier( "??1Rva008A2C80@@UAE@XZ" )();
-}
-extern "C" void __cdecl __identifier( "?m@Gen_008a4cc0@@QAEXXZ" )();
-// ??1Rva008A4C90SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva008A4C90SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "?m@Gen_008a4cc0@@QAEXXZ" )();
 }
 extern "C" void __cdecl __identifier( "??1Rva008A9830@@UAE@XZ" )();
 // ??1Rva008A9B60SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
@@ -284,18 +260,6 @@ extern "C" void __cdecl __identifier( "??1BfmeDerived1285@@QAE@XZ" )();
 extern "C" void __cdecl __identifier( "??1Rva008BED90SizedDeleting@@UAE@XZ" )()
 {
 	__identifier( "??1BfmeDerived1285@@QAE@XZ" )();
-}
-extern "C" void __cdecl __identifier( "?m@Gen_008cb5f0@@QAEXXZ" )();
-// ??1Rva008CB5C0SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva008CB5C0SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "?m@Gen_008cb5f0@@QAEXXZ" )();
-}
-extern "C" void __cdecl __identifier( "?m@Gen_008cb6c0@@QAEXXZ" )();
-// ??1Rva008CB690SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva008CB690SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "?m@Gen_008cb6c0@@QAEXXZ" )();
 }
 extern "C" void __cdecl __identifier( "??1Rva8CB6D0Derived@@UAE@XZ" )();
 // ??1Rva008CB760HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)

@@ -14,7 +14,7 @@
 // none does.
 //
 // TWO AXES, both read directly: the REL32 base constructor and the DIR32
-// vftable.  Thirteen distinct base constructors are shared across the
+// vftable.  The base constructors are shared across the
 // members, so each base class below is declared once and the pin is reused.
 // The vftable operand is compiler-generated per class and needs no pin.
 //
@@ -84,9 +84,6 @@ extern "C" void __identifier("?rva0078ac80@@YGXPAUCoord2D@@000@Z")() throw(...);
 extern "C" void __identifier("?bfmeFwdWI@@YGHH@Z")() throw(...);
 extern "C" void __identifier("?rva0078adb0@@YGXH@Z")() throw(...);
 extern "C" void __identifier("?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z")() throw(...);
-extern "C" void __identifier("?invoke@Rva008AC6B0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("??_GRva008BD7B0SizedDeleting@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?init@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?reset@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?update@Rva0006B140TailDtor@@UAEXXZ")() throw(...);
@@ -155,12 +152,6 @@ extern "C" void __identifier("?name@Rva009728A0Named@@QBEPBDXZ")() throw(...);
 	BFME_TABLE_SLOT( handle13, Rva0078ABB0, "?bfmeFwdWI@@YGHH@Z" ) \
 	BFME_TABLE_SLOT( handle14, Rva0078ABB0, "?rva0078adb0@@YGXH@Z" ) \
 	BFME_TABLE_SLOT( handle15, Rva0078ABB0, "?loadAptWindow@WindowManager@@UAEHVAsciiString@@0_NHH@Z" )
-
-#define Rva008BD2B0_SLOTS \
-	BFME_TABLE_BASE \
-	BFME_TABLE_SLOT( handle, Rva008BD2B0, "?invoke@Rva008AC6B0@@QAEXXZ" ) \
-	BFME_TABLE_SLOT( handle1, Rva008BD2B0, "??_GRva008BD7B0SizedDeleting@@UAEPAXI@Z" ) \
-	BFME_TABLE_SLOT( handle2, Rva008BD2B0, "?go@Rva008A2C60@@QAEXXZ" )
 
 #define Rva0006B0D0_SLOTS \
 	BFME_TABLE_BASE \
@@ -271,7 +262,6 @@ BFME_VPTR_BASE( GenBase003BB1E0 )
 BFME_VPTR_BASE( WindowManager )
 BFME_VPTR_BASE( GenBase00479230 )
 BFME_VPTR_BASE( GenBase004B2C80 )
-BFME_VPTR_BASE( GenBase008AD3F0 )
 BFME_VPTR_BASE( GenBase009CA9E0 )
 
 // The eight that ran retail's 0x009A1A30 now derive from the real
@@ -330,7 +320,6 @@ BFME_VPTR_DERIVED_INHERITED( Rva00711B00, SimpleSceneClass )
 BFME_VPTR_DERIVED_INHERITED( Rva00789650, SimpleSceneClass )
 BFME_VPTR_DERIVED_TABLE( Rva0078ABB0, WindowManager )
 BFME_VPTR_DERIVED_INHERITED( Rva0079D030, SimpleSceneClass )
-BFME_VPTR_DERIVED_TABLE( Rva008BD2B0, GenBase008AD3F0 )
 BFME_VPTR_DERIVED( Rva008FEB20, GenBase009EB7D0 )
 BFME_VPTR_DERIVED_TABLE( Rva00972880, GenBase009EB7D0 )
 

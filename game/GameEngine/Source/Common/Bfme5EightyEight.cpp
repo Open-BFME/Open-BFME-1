@@ -1,31 +1,5 @@
-// A record pushed into the next slot and an owner lookup through one accessor.
 // The former 0x0094AC70 body now has its proven LightEnvironmentClass::Reset
 // identity in WW3D2/lightenvironment.cpp.
-
-class BfmeRecHE
-{
-public:
-	int m_bfmeWords[6];
-};
-
-class Gen_008D2C80
-{
-public:
-	void bfmePush(void);
-private:
-	int m_bfmeGap[8];							// +0x000
-	BfmeRecHE m_bfmeCurrent;					// +0x020
-	int m_bfmeGap2[128];						// +0x038
-	BfmeRecHE m_bfmeSlots[16];					// +0x238
-	int m_bfmeGap3;								// +0x3b8
-	int m_bfmeCount;							// +0x3bc
-};
-
-void Gen_008D2C80::bfmePush(void)
-{
-	m_bfmeSlots[m_bfmeCount] = m_bfmeCurrent;
-	++m_bfmeCount;
-}
 
 class BfmeThingHD;
 

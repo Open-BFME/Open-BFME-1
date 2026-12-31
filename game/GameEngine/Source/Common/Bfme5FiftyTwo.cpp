@@ -1,6 +1,3 @@
-// Five more: a search over a counted array, a two-step flag test, an index-of
-// search, a pop that copies the top frame down, and another counted handle.
-
 class BfmeSlotDV
 {
 public:
@@ -56,68 +53,6 @@ extern "C" int __cdecl piIsPlayerVIP(const BfmeThingDV *thing, int index)
 		return 0;
 
 	return (thing->m_bfmeFlags[index] & 0x60) != 0;
-}
-
-class Gen_008A0690
-{
-public:
-	int bfmeIndexOf(void *key) const;
-
-private:
-	int m_bfmeHead[3];					// +0x00
-	int m_bfmeCount;					// +0x0C
-	void **m_bfmeEntries;					// +0x10
-};
-
-// ?bfmeIndexOf@Gen_008A0690@@QBEHPAX@Z
-int Gen_008A0690::bfmeIndexOf(void *key) const
-{
-	int count = m_bfmeCount;
-
-	int index = 0;
-
-	if (index < count)
-	{
-		void **entry = m_bfmeEntries;
-
-		do
-		{
-			if (*entry == key)
-				return index;
-
-			++index;
-			++entry;
-		}
-		while (index < count);
-	}
-
-	return -1;
-}
-
-class BfmeFrameDV
-{
-public:
-	int m_bfmeData[8];					// 32 bytes
-};
-
-class Gen_008D2B80
-{
-public:
-	void bfmePop(void);
-
-private:
-	BfmeFrameDV m_bfmeCurrent;				// +0x000
-	char m_bfmeGap[0x18];					// +0x020
-	BfmeFrameDV m_bfmeStack[28];				// +0x038
-	int m_bfmeTop;						// +0x3B8
-};
-
-// ?bfmePop@Gen_008D2B80@@QAEXXZ
-void Gen_008D2B80::bfmePop(void)
-{
-	--m_bfmeTop;
-
-	m_bfmeCurrent = m_bfmeStack[m_bfmeTop];
 }
 
 class BfmeThingCX

@@ -105,15 +105,6 @@ private:
 	void *m_bfmeItem;
 };
 
-class Gen_00892CA0
-{
-public:
-	void bfmeCleanup(void);
-
-private:
-	void *m_bfmeItem;
-};
-
 class Gen_00893990
 {
 public:
@@ -217,16 +208,6 @@ void Gen_00783A50::bfmeCleanup(void)
 
 // ?bfmeCleanup@Gen_008925F0@@QAEXXZ
 void Gen_008925F0::bfmeCleanup(void)
-{
-	if (m_bfmeItem)
-	{
-		if (bfmeCheckB(m_bfmeItem) == 0)
-			bfmeDropB(m_bfmeItem);
-	}
-}
-
-// ?bfmeCleanup@Gen_00892CA0@@QAEXXZ
-void Gen_00892CA0::bfmeCleanup(void)
 {
 	if (m_bfmeItem)
 	{

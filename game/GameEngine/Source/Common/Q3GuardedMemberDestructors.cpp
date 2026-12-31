@@ -84,7 +84,7 @@ extern "C" void __identifier( "?bfmeBump@Gen_00899DA0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeRelease99DD0@Rva00899DD0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?next@Rva00899D70@@QAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo929D@BfmeThing929D@@QAEHH@Z" )() throw( ... );
-extern "C" void __identifier( "?m@Gen_00899d60@@QAE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?rva00899D60@Rva89ACB0Holder@@QAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?rva00899D40@Rva89ACB0Holder@@QAEPAXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00899D50True@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "??_GRva00899E80HeaderedDeleting@@UAEPAXI@Z" )() throw( ... );
@@ -221,7 +221,7 @@ struct Rva00899EB0Object : public Q3EhBaseTwo
 	BFME_TABLE_SLOT( slot01, Q3EhBaseTwo, "?bfmeRelease99DD0@Rva00899DD0@@QAEXXZ" )
 	BFME_TABLE_SLOT( slot03, Q3EhBaseTwo, "?next@Rva00899D70@@QAEHXZ" )
 	BFME_TABLE_SLOT( slot04, Q3EhBaseTwo, "?bfmeGo929D@BfmeThing929D@@QAEHH@Z" )
-	BFME_TABLE_SLOT( slot05, Q3EhBaseTwo, "?m@Gen_00899d60@@QAE_NXZ" )
+	BFME_TABLE_SLOT( slot05, Q3EhBaseTwo, "?rva00899D60@Rva89ACB0Holder@@QAE_NXZ" )
 	BFME_TABLE_SLOT( slot06, Q3EhBaseTwo, "?rva00899D40@Rva89ACB0Holder@@QAEPAXXZ" )
 	BFME_TABLE_SLOT( slot09, Q3EhBaseTwo, "?value@Rva00899D50True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( slot13, Q3EhBaseTwo, "??_GRva00899E80HeaderedDeleting@@UAEPAXI@Z" )

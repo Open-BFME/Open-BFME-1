@@ -54,24 +54,8 @@ public:
 	BfmeNestedBE *bfmeInsert1279(int value, BfmeNestedBE *node);
 };
 
-BfmeNestedBE *BfmeQuery1279::bfmeInsert1279(int value, BfmeNestedBE *node)
-{
-	void *previousValue;
-	void *other;
-	bfmeQuery1279((void *)value, 0, &previousValue, &other);
-	BfmeNestedBE *previous = (BfmeNestedBE *)previousValue;
-	node->m_next = previous->m_next;
-	node->m_prev = previous;
-	node->bfmeLinked1284();
-	if (node->m_next)
-		node->m_next->m_prev = node;
-	node->m_prev->m_next = node;
-	node->m_bfme08 = value;
-	return node;
-}
-
 // Layout stand-in for the retail singleton at 0x013377D8; the defining
-// spelling is BfmePicker1284.cpp's BfmePickWorld1284 (struct -> ?PAU).
+// spelling is AptInput.cpp's BfmePickWorld1284 (struct -> ?PAU).
 struct BfmePickWorld1284
 {
 	char m_prefix[0x122c];

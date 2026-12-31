@@ -1,4 +1,4 @@
-// 20 thirty-three-byte __thiscall members with one shape:
+// 18 thirty-three-byte __thiscall members with one shape:
 //
 //     push esi / mov esi,ecx / call <destructor> / test byte ptr [esp+8],1 /
 //     je +12 / push <SIZE> / push esi / call dword ptr [0x01337830] /
@@ -21,7 +21,7 @@
 // call, and at `/O1` the two-dword cleanup becomes `pop ecx / pop ecx` instead
 // of `add esp,8`.
 //
-// 20 bodies call 20 distinct destructors.  Each is an address decoded from the
+// 18 bodies call 18 distinct destructors.  Each is an address decoded from the
 // retail REL32 and pinned in `targets/game/reverse/symbols.csv` under an address-derived
 // name; where several bodies share one, that is identical-code folding of
 // destructors that do nothing of their own.
@@ -61,7 +61,6 @@ public:
 BFME_SIZED_DELETE_DTOR_BARE( Rva00891D40SizedDeleting )
 BFME_SIZED_DELETE_DTOR( Rva00891DA0SizedDeleting, 8 )
 BFME_SIZED_DELETE_DTOR( Rva00894350SizedDeleting, 24 )
-BFME_SIZED_DELETE_DTOR( Rva00894A60SizedDeleting, 20 )
 BFME_SIZED_DELETE_DTOR( Rva008952F0SizedDeleting, 20 )
 BFME_SIZED_DELETE_DTOR( Rva008960D0SizedDeleting, 12 )
 BFME_SIZED_DELETE_DTOR( Rva008976F0SizedDeleting, 12 )
@@ -74,7 +73,6 @@ BFME_SIZED_DELETE_DTOR( Rva008BD7B0SizedDeleting, 44 )
 BFME_SIZED_DELETE_DTOR( Rva008BD7F0SizedDeleting, 20 )
 BFME_SIZED_DELETE_DTOR( Rva008BD850SizedDeleting, 20 )
 BFME_SIZED_DELETE_DTOR( Rva008BD8B0SizedDeleting, 24 )
-BFME_SIZED_DELETE_DTOR( Rva008BE450SizedDeleting, 116 )
 BFME_SIZED_DELETE_DTOR( Rva008BED90SizedDeleting, 32 )
 BFME_SIZED_DELETE_DTOR( Rva008CB5C0SizedDeleting, 8 )
 BFME_SIZED_DELETE_DTOR( Rva008CB690SizedDeleting, 8 )
@@ -94,7 +92,6 @@ void forceSizedDeleteVtables( void *storage )
 	::new( storage ) Rva00891D40SizedDeleting;
 	::new( storage ) Rva00891DA0SizedDeleting;
 	::new( storage ) Rva00894350SizedDeleting;
-	::new( storage ) Rva00894A60SizedDeleting;
 	::new( storage ) Rva008952F0SizedDeleting;
 	::new( storage ) Rva008960D0SizedDeleting;
 	::new( storage ) Rva008976F0SizedDeleting;
@@ -107,7 +104,6 @@ void forceSizedDeleteVtables( void *storage )
 	::new( storage ) Rva008BD7F0SizedDeleting;
 	::new( storage ) Rva008BD850SizedDeleting;
 	::new( storage ) Rva008BD8B0SizedDeleting;
-	::new( storage ) Rva008BE450SizedDeleting;
 	::new( storage ) Rva008BED90SizedDeleting;
 	::new( storage ) Rva008CB5C0SizedDeleting;
 	::new( storage ) Rva008CB690SizedDeleting;

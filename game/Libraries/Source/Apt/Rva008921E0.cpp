@@ -9,7 +9,7 @@
 class Rva008B38F0Global;
 Rva008B38F0Global *g_01337820;    // retail VA 0x01337820 (zero-initialised .data)
 extern int g_bfme1017I;
-// retail 0x013377D8; defining spelling (BfmePicker1284.cpp), declared
+// retail 0x013377D8; defining spelling (AptInput.cpp), declared
 // incomplete here because only the pointer value is used.
 struct BfmePickWorld1284;
 extern BfmePickWorld1284 *g_bfmeHolderBU;

@@ -26,22 +26,7 @@ struct BfmeStringData3AF0
 	char m_data[1];
 };
 
-// The loaded movie; its matched destructor is at 0x00895260.
-class BfmeDropObjectA
-{
-public:
-	~BfmeDropObjectA(void);
-	static void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
-	int increment(void) { return ++m_refCount; }
-	int decrement(void) { return --m_refCount; }
-
-	int m_refCount;
-	BfmeStringData3AF0 *m_name; // +0x04
-	int m_kind;
-	void *m_argument;
-	void *m_object;
-	void *m_buffer;
-};
+#include "BfmeTracker4310.h"
 
 // The two counted handles have the same shape; retail reaches them through
 // different matched bodies.
@@ -192,55 +177,6 @@ public:
 };
 extern struct BfmePickWorld1284 *g_bfmeHolderBU;
 
-class Rva008947A0Elem
-{
-public:
-	Rva008947A0Elem(void);
-	~Rva008947A0Elem(void);
-	int m_value;
-};
-
-// The same 20-byte vector under the names of its matched destructor
-// (0x00893E00) and swap (0x00895F30).
-class Gen_t_00894a10_p12cd
-{
-public:
-	Gen_t_00894a10_p12cd(void) : m_count(0), m_capacity(0), m_data(m_inline) {}
-	~Gen_t_00894a10_p12cd(void);
-
-	int m_count;
-	int m_capacity;
-	Rva008947A0Elem *m_data;
-	Rva008947A0Elem m_inline[2];
-};
-
-struct Rva00896710Range
-{
-	Rva00896710Range(BfmeDropObjectA **first, BfmeDropObjectA **last) : m_first(first), m_last(last) {}
-	BfmeDropObjectA **begin(void) const { return m_first; }
-	BfmeDropObjectA **end(void) const { return m_last; }
-
-	BfmeDropObjectA **m_first;
-	BfmeDropObjectA **m_last;
-};
-
-class BfmeDropObjectAVector
-{
-public:
-	void swap(BfmeDropObjectAVector &other);
-	int size(void) const { return m_count; }
-	BfmeDropObjectA **begin(void) { return range().begin(); }
-	BfmeDropObjectA **end(void) { return range().end(); }
-
-private:
-	Rva00896710Range range(void) { return Rva00896710Range(m_data, m_data + m_count); }
-
-	int m_count;
-	int m_capacity;
-	BfmeDropObjectA **m_data;
-	BfmeDropObjectA *m_inline[2];
-};
-
 struct Rva00891FA0Record
 {
 	int m_value;
@@ -252,16 +188,6 @@ extern void (__cdecl *g_bfmeSlot05VB)(void);
 // Host callback at 0x01337854: movie name, character name.
 extern void(__cdecl *g_Va01337854)(char *movie, char *character);
 
-class BfmeTracker4310
-{
-public:
-	void rva00896710(void);
-
-private:
-	Rva00896710Node *m_chain;        // +0x00
-	BfmeDropObjectAVector m_pending; // +0x04
-};
-
 void BfmeTracker4310::rva00896710(void)
 {
 	g_rva00893030Manager->Rva008965B0();
@@ -272,7 +198,7 @@ void BfmeTracker4310::rva00896710(void)
 	for (BfmeDropObjectA **it = m_pending.begin(); it != m_pending.end(); ++it)
 	{
 		Rva008A2BA0Handle movie(*it);
-		for (Rva00896710Node *node = m_chain; node; node = node->m_next)
+		for (Rva00896710Node *node = m_head.m_chain; node; node = node->m_next)
 		{
 			Rva00896710ValueHandle owner(node->m_value);
 			Gen_00895650 *value = owner.m_ptr;
@@ -309,8 +235,8 @@ void BfmeTracker4310::rva00896710(void)
 		g_rva013377F0->Rva00895340();
 	if (pendingCount > 0)
 	{
-		Gen_t_00894a10_p12cd finished;
-		m_pending.swap((BfmeDropObjectAVector &)finished);
+		BfmeDropObjectAVector finished;
+		m_pending.swap(finished);
 		((Rva008A1940Queue *)g_bfmeHolderBU)->flush();
 	}
 }

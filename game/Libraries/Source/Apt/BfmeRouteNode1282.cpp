@@ -13,7 +13,7 @@ public:
 	void *m_detail;
 };
 
-// The emitter is retail 0x008D22C0, defined in AptCIHQueueClipEvents.cpp.
+// The emitter is retail 0x008D22C0, defined in AptCharacterInstSprite.cpp.
 
 class Rva008ACFC0RegisteredObject
 {
@@ -70,7 +70,7 @@ struct BfmeNodeDetail1282
 	BfmeFlagList1282 *m_flags;
 };
 
-// retail global 0x013377D8 (defined in BfmePicker1284.cpp); this TU sees it
+// retail global 0x013377D8 (defined in AptInput.cpp); this TU sees it
 // through the members it touches.
 struct BfmePickWorld1284
 {
