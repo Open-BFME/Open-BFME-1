@@ -8087,3 +8087,9 @@ game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeReadYU,97b
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeRefPackDecode,0d76a290b29fb99f2c44518a,claude-opus,20261231060405-fb9b5e,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|s,5bb159520230d677721ac2f6,claude-opus,20261231060405-fb9b5e,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|d,a6261b203dba92bc8330c47e,claude-opus,20261231060405-fb9b5e,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendString|s,7dae73c56bb7f67c6e0cf823,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendString|v,28da9c15c376cada6f3fa083,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|appendChar|s,7e96af1844a0060f6cae810f,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|endsWith|s,969d09d99805b21e4a74f4cf,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|param|findChar|s,d0f5bd9bacbb0bac74f89c22,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFile.cpp|local|findChar|p,5d480246895e693df047637f,claude-opus,20261231060412-ea3e89,2026-12-31
