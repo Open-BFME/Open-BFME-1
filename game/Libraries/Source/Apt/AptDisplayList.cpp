@@ -155,7 +155,7 @@ public:
 	virtual BfmeLookup1279 *getLookup();
 };
 class BfmeObj4310 { public: void bfmeDrop(); };
-class Rva008C3F10Value { public: void cleanup(char full); };
+class AptCIH { public: void ClearCIH(char full); };
 class BfmeWrapper1279 { public: void bfmeProcess1279(void *value); };
 class BfmeNodeDX;
 struct BfmeDescriptor1288;
@@ -292,7 +292,7 @@ void Rva008D2130List::rva008BDE60(BfmeThingBE *incoming, Rva0089C860State *tempo
 			}
 			else
 			{
-				((Rva008C3F10Value *)cur)->cleanup(1);
+				((AptCIH *)cur)->ClearCIH(1);
 				((BfmeRing008A0890 *)Rva008A5380Holder)->removeRva008A09D0((BfmeRingRef0890 *)cur);
 				((AptAnimationPoolData *)Rva008A5380Holder)->removeFromBIL((BfmeItemHH *)cur);
 				((Rva008A0E00Owner *)(Rva008A5380Holder + 0x14))->remove(cur);

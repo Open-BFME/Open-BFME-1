@@ -352,10 +352,10 @@ public:
 	BfmeHolderDB bfmeGet() const;
 };
 
-class Rva008C3F10Value
+class AptCIH
 {
 public:
-    void cleanup(char);
+    void ClearCIH(char);
 };
 
 class BfmeObj4310
@@ -675,7 +675,7 @@ void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String tex
     }
 
     BfmeObj4310 *cih = created;
-    ((Rva008C3F10Value *)cih)->cleanup(1);
+    ((AptCIH *)cih)->ClearCIH(1);
     if ((cih->m_bfmeState & 0xc0000) == 0x40000)
     {
         Rva008951B0Handle it = ((Rva008951B0Owner *)this)->find(cih);

@@ -9,7 +9,7 @@ class BfmeNodeDX { public: bool bfmeEmit1281(int,void *,int); };
 class BfmeD1046 { public: void bfmeReset1046(int); };
 class BfmeNestedBE;
 BfmeNestedBE *Rva008930C0AptLookup(int);
-class Rva008C3F10Value;
+class AptCIH;
 struct State008C3F10 {
     virtual void slot00(); virtual void slot04(int); virtual void slot08();
 };
@@ -17,10 +17,10 @@ class Rva008CF740Value;
 class Rva008CF740 {
 public:
     void run(Rva008CF740Value *,Rva008CF740Value *,int);
-    int field00; int field04; Rva008C3F10Value **field08;
+    int field00; int field04; AptCIH **field08;
 };
 struct Registry008C3F10 {
-    int field00,field04; Rva008C3F10Value **field08;
+    int field00,field04; AptCIH **field08;
 template<class V> __forceinline void append(V *value) {
     int capacity=field00;
     int count=field04;
@@ -30,9 +30,9 @@ template<class V> __forceinline void append(V *value) {
 }
 };
 struct Manager008C3F10 {
-    char gap00[0xc]; Rva008C3F10Value **field0C; int field10;
-    char gap14[0x125c-0x14]; Rva008C3F10Value *field125C,*field1260;
-    void remove008A1C20(Rva008C3F10Value *);
+    char gap00[0xc]; AptCIH **field0C; int field10;
+    char gap14[0x125c-0x14]; AptCIH *field125C,*field1260;
+    void remove008A1C20(AptCIH *);
 };
 // Retail 0x013377D8: use the existing data owner; retain the local pointee view.
 extern struct BfmePickWorld1284 *gpPool;
@@ -49,7 +49,7 @@ extern Registry008C3F10 *g_registry01337814;
 struct Rva008AE770Stack;
 extern struct Rva008AE770Stack Rva008AE770TheStack;
 extern "C" int bfmeObjDAE[178];
-class Rva008C3F10Value {
+class AptCIH {
 public:
     virtual void slot00(); virtual void slot04(); virtual void slot08();
     virtual void slot0C(); virtual void slot10(); virtual void slot14();
@@ -61,14 +61,14 @@ public:
         unsigned f=field04; return (f&0x3f)==k && !((unsigned char)~(f>>15)&1);
     }
     __forceinline unsigned char marked() const { return (field04>>30)&1; }
-    void cleanup(char mode);
+    void ClearCIH(char mode);
 };
-void Rva008C3F10Value::cleanup(char mode) {
+void AptCIH::ClearCIH(char mode) {
     if ((field60&0xc0000)==0x40000 || invalid()) return;
     ((Rva008A0E00Owner *)((char *)reinterpret_cast<Manager008C3F10 *>(gpPool)+0x14))->remove(this);
     ((Rva008A0E00Owner *)((char *)reinterpret_cast<Manager008C3F10 *>(gpPool)+0xa28))->remove(this);
-    if (reinterpret_cast<Manager008C3F10 *>(gpPool)->field125C==this) reinterpret_cast<Manager008C3F10 *>(gpPool)->field125C=(Rva008C3F10Value *)g_bfmeFallbackDB;
-    if (reinterpret_cast<Manager008C3F10 *>(gpPool)->field1260==this) reinterpret_cast<Manager008C3F10 *>(gpPool)->field1260=(Rva008C3F10Value *)g_bfmeFallbackDB;
+    if (reinterpret_cast<Manager008C3F10 *>(gpPool)->field125C==this) reinterpret_cast<Manager008C3F10 *>(gpPool)->field125C=(AptCIH *)g_bfmeFallbackDB;
+    if (reinterpret_cast<Manager008C3F10 *>(gpPool)->field1260==this) reinterpret_cast<Manager008C3F10 *>(gpPool)->field1260=(AptCIH *)g_bfmeFallbackDB;
     ((BfmePtrTable64_008A4B20 *)((char *)reinterpret_cast<Manager008C3F10 *>(gpPool)+0x820))->remove((BfmeRef008A4B20 *)this);
     if (g_bfmeDispatchEnabled1281)
         ((BfmePtrTable64_008A4B20 *)((char *)reinterpret_cast<Manager008C3F10 *>(gpPool)+0x924))->remove((BfmeRef008A4B20 *)this);
@@ -85,10 +85,10 @@ void Rva008C3F10Value::cleanup(char mode) {
         if (mode==1) {
             if (isKind(13)) {
                 ((BfmeNodeDX *)this)->bfmeEmit1281(4,0,0);
-                Rva008C3F10Value *value=(Rva008C3F10Value *)((BfmeNode1220 *)this)->bfmeTest1220(&bfmeObjDAE[117],0);
+                AptCIH *value=(AptCIH *)((BfmeNode1220 *)this)->bfmeTest1220(&bfmeObjDAE[117],0);
                 if (value && (value->field04&0x8000) && value->isKind(10)) {
                     ((Rva008CF740 *)&Rva008AE770TheStack)->run((Rva008CF740Value *)this,(Rva008CF740Value *)value,0);
-                    Rva008C3F10Value *top=((Rva008CF740 *)&Rva008AE770TheStack)->field08[((Rva008CF740 *)&Rva008AE770TheStack)->field00-1];
+                    AptCIH *top=((Rva008CF740 *)&Rva008AE770TheStack)->field08[((Rva008CF740 *)&Rva008AE770TheStack)->field00-1];
                     if (!top->marked()) top->slot04();
                     --((Rva008CF740 *)&Rva008AE770TheStack)->field00;
                 }
@@ -96,7 +96,7 @@ void Rva008C3F10Value::cleanup(char mode) {
             field50->slot00();
             field50->slot08();
         }
-        if ((int)(field60&0xffff)>0 && isKind(18) && this!=(Rva008C3F10Value *)Rva008930C0AptLookup(0)) {
+        if ((int)(field60&0xffff)>0 && isKind(18) && this!=(AptCIH *)Rva008930C0AptLookup(0)) {
             if (g_registry01337814->field04<g_registry01337814->field00) {
                 ((BfmeD1046 *)((char *)field50+0x24))->bfmeReset1046(1);
                 field60 &= ~0x10000u;

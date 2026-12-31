@@ -1,6 +1,6 @@
 // cl: /O2 /DNDEBUG /MD
 // Retail 0x008A1C20 (196 bytes, RET 4 at +0xC1). The matched caller
-// Rva008C3F10Value::cleanup (AptCIH.cpp, call at 0x008C3F10+0x114) names it
+// AptCIH::ClearCIH (AptCIH.cpp, call at 0x008C3F10+0x114) names it
 // Manager008C3F10::remove008A1C20 and passes the dying value with ECX holding
 // the manager at 0x013377D8. It walks the manager's 32-byte slot table at
 // +0x1230 up to the holder's slot limit at +0x12A4, visiting at most the
@@ -46,7 +46,7 @@ struct Rva008A1C20State
 	int m_key;
 };
 
-class Rva008C3F10Value
+class AptCIH
 {
 public:
 	char m_gap00[0x50];
@@ -66,14 +66,14 @@ struct Manager008C3F10
 	Rva008A1C20Slot *m_slots;
 	int m_liveSlots;
 
-	void remove008A1C20(Rva008C3F10Value *object);
+	void remove008A1C20(AptCIH *object);
 };
 
 // retail 0x013377D8; its one definition is ?gpPool@@3PAUBfmePickWorld1284@@A
 struct BfmePickWorld1284;
 extern BfmePickWorld1284 *gpPool;
 
-void Manager008C3F10::remove008A1C20(Rva008C3F10Value *object)
+void Manager008C3F10::remove008A1C20(AptCIH *object)
 {
 	int remaining = m_liveSlots;
 	if (remaining == 0)

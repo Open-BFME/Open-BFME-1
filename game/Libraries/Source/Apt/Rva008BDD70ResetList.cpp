@@ -41,10 +41,10 @@ public:
 	void bfmeDrop(void);
 };
 
-class Rva008C3F10Value
+class AptCIH
 {
 public:
-	void cleanup(char mode);
+	void ClearCIH(char mode);
 };
 
 struct Rva008AE770Stack
@@ -124,7 +124,7 @@ void BfmeD1046::bfmeReset1046(int n)
 		if ((char)n != 0)
 		{
 			entry->m_flags &= 0xffffc03f;
-			((Rva008C3F10Value *)entry)->cleanup(1);
+			((AptCIH *)entry)->ClearCIH(1);
 		}
 		if (g_rva01337810GcRoots->m_count != 0 && Rva008AE770TheStack.m_at00 == 0)
 			g_rva01337810GcRoots->rva008A30C0();

@@ -60,7 +60,7 @@ struct State008C3F10
 	RefHandle008958D0 m_file;			// +0x34
 };
 
-class Rva008C3F10Value
+class AptCIH
 {
 public:
 	char m_gap00[4];
@@ -77,13 +77,13 @@ struct Registry008C3F10
 {
 	int field00;
 	int field04;
-	Rva008C3F10Value **field08;
+	AptCIH **field08;
 
 	void removeAt(int index)
 	{
 		int count = --field04;
 		if (count != 0 && index != count)
-			memmove(&field08[index], &field08[index + 1], (count - index) * sizeof(Rva008C3F10Value *));
+			memmove(&field08[index], &field08[index + 1], (count - index) * sizeof(AptCIH *));
 		field08[field04] = 0;
 	}
 };
@@ -96,7 +96,7 @@ void bfmeCall936F(int force)
 {
 	for (int i = g_registry01337814->field04 - 1; i >= 0; --i)
 	{
-		Rva008C3F10Value *value = g_registry01337814->field08[i];
+		AptCIH *value = g_registry01337814->field08[i];
 		unsigned flags = value->field60;
 		if ((flags & 0xc0000) == 0x40000 && ((unsigned char)force || !(flags & 0xffff)))
 		{

@@ -102,10 +102,10 @@ public:
 };
 
 // The character instance a waiting value belongs to.
-class Rva008C3F10Value
+class AptCIH
 {
 public:
-	void cleanup(char mode);
+	void ClearCIH(char mode);
 	void setKind(int kind) { m_flags = (m_flags & ~0x3F) | kind; }
 	void setDefined(void) { m_flags |= 0x8000; }
 
@@ -128,7 +128,7 @@ public:
 
 	int m_refCount;
 	Rva008A2BA0Handle m_movie;     // +0x04
-	Rva008C3F10Value *m_character; // +0x08
+	AptCIH *m_character; // +0x08
 	unsigned char m_state;         // +0x0C
 };
 
@@ -205,10 +205,10 @@ void BfmeTracker4310::rva00896710(void)
 			if (value->bfmeGet().m_ptr == movie.m_ptr && value->m_state == 0)
 			{
 				Rva008A2C80 *instance = new Rva008A2C80(movie);
-				Rva008C3F10Value *character = value->m_character;
+				AptCIH *character = value->m_character;
 				if (AptGetSwfVersion() == 0)
 					Rva00892360::store(((Gen_008A12A0 *)instance)->bfmeDigit());
-				character->cleanup(1);
+				character->ClearCIH(1);
 				character->setKind(0x12);
 				character->m_instance = instance;
 				character->setDefined();
