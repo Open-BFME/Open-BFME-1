@@ -548,3 +548,11 @@ extern "C" void __cdecl __identifier( "??0GameSlot@@QAE@XZ" )()
 {
 	__identifier( "??0BfmeOwnVSW@@QAE@XZ" )();
 }
+
+// Package 162: retail reaches slot 1 of UpdateModule (0x002B2070) the same way.
+extern "C" void __cdecl __identifier( "?m@Gen_001ef410@@QAEXXZ" )();
+// ?crc@UpdateModule@@MAEXPAVXfer@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
+extern "C" void __cdecl __identifier( "?crc@UpdateModule@@MAEXPAVXfer@@@Z" )()
+{
+	__identifier( "?m@Gen_001ef410@@QAEXXZ" )();
+}

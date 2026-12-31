@@ -95,7 +95,7 @@ public:
 	~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 	AsciiString &operator=(const AsciiString &other) { ((StringBase<char> *)this)->set(*(const StringBase<char> *)&other); return *this; }
 	bool isEmpty() const { return m_data == 0 || m_data->m_length == 0; }
-	const char *str() const { return m_data->m_text; }
+	__declspec(dllimport) __forceinline const char *str() const { return m_data->m_text; }
 
 private:
 	Data *m_data;

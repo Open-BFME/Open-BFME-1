@@ -35,7 +35,7 @@ public:
 
 	int getLength() const { return m_data ? m_data->m_length : 0; }
 	const unsigned short *str() const { return m_data ? m_data->m_text : &BFMEEmptyUnicodeString; }
-	__forceinline int compare(const UnicodeString &that) const
+	__declspec(dllimport) __forceinline int compare(const UnicodeString &that) const
 	{
 		int thatLen = that.getLength();
 		const unsigned short *thatText = that.str();

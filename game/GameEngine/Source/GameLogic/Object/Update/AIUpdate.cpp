@@ -46,6 +46,7 @@
 #define slowDoesPathExist slowDoesPathExistRva003EDF90
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 #include "Common/INIException.h"
 
 #define DEFINE_LOCOMOTORSET_NAMES					// for TheLocomotorSetNames[]
@@ -1175,7 +1176,7 @@ AIUpdateModuleData::~AIUpdateModuleData()
 		{
 			TurretAIData* td = const_cast<TurretAIData*>(m_turretData[i]);
 			if (td)
-				td->deleteInstance();
+				deleteUnpooled( (MemoryPoolObject *)(void *)td );
 		}
 	}
 }
@@ -2033,13 +2034,13 @@ AIUpdateInterface::~AIUpdateInterface( void )
 
 	if( m_stateMachine ) {
 		m_stateMachine->halt();
-		m_stateMachine->deleteInstance();
+		deleteUnpooled( m_stateMachine );
 	}
 
 	for (int i = 0; i < MAX_TURRETS; i++)
 	{
 		if (m_turretAI[i])
-			m_turretAI[i]->deleteInstance();
+			deleteUnpooled( (MemoryPoolObject *)(void *)m_turretAI[i] );
 		m_turretAI[i] = NULL;
 	}
 	m_stateMachine = NULL;

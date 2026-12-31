@@ -34,6 +34,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME de-pooled this glue: retail's per-class `operator delete(void*, MagicEnum)`
 // is one 12-byte body (0x007EFFF0) that calls the CRT free IMPORT THUNK -- a
@@ -327,7 +328,7 @@ UpdateSleepTime PropagandaTowerBehavior::update( void )
 				prev->next = curr->next;
 			else
 				m_insideList = curr->next;
-			curr->deleteInstance();
+			deleteUnpooled( curr );
 				
 		}  // end else
 

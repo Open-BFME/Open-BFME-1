@@ -34,6 +34,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_holder.h"
 
 #define DEFINE_HORDEACTION_NAMES
 #include "Common/Player.h"
@@ -294,7 +295,7 @@ UpdateSleepTime HordeUpdate::update( void )
 		PartitionFilterHordeMember hmFilter(getObject(), md);
 		PartitionFilter *filters[] = { &hmFilter, NULL };
 		SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(getObject(), md->m_minDist, FROM_BOUNDINGSPHERE_3D, filters);
-		MemoryPoolObjectHolder hold(iter);
+		UnpooledObjectHolder hold(iter);
 
 		if ((iter->getCount() >= md->m_minCount - 1) )//we really are in the thick part of the horde
 		{

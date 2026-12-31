@@ -33,6 +33,7 @@
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_delete.h"
 
 // please talk to MDC (x36804) before taking this out
 #define NO_DEBUG_CRC
@@ -205,7 +206,7 @@ PhysicsBehavior::~PhysicsBehavior()
 {
 	if (m_bounceSound)
 	{
-		m_bounceSound->deleteInstance();
+		deleteUnpooled( m_bounceSound );
 		m_bounceSound = NULL;
 	}
 }
@@ -574,7 +575,7 @@ void PhysicsBehavior::setBounceSound(const AudioEventRTS* bounceSound)
 	{
 		if (m_bounceSound)
 		{
-			m_bounceSound->deleteInstance();
+			deleteUnpooled( m_bounceSound );
 			m_bounceSound = NULL;
 		}
 	}

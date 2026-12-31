@@ -33,6 +33,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_holder.h"
 
 #define DEFINE_DEATH_NAMES
 
@@ -679,7 +680,7 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 				PartitionFilter *filters[] = { &filterAlive, NULL };
 
 				ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( &m_currentTargetPosition, damageRadius, FROM_CENTER_2D, filters );
-				MemoryPoolObjectHolder hold( iter );
+				UnpooledObjectHolder hold( iter );
 				for( Object *obj = iter->first(); obj; obj = iter->next() )
 				{
 					BodyModuleInterface *body = obj->getBodyModule();

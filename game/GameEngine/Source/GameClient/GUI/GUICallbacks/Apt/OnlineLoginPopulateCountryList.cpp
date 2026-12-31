@@ -99,7 +99,7 @@ public:
 	~UnicodeString() {}
 
 	void translate( const AsciiString &that );
-	UnicodeString &operator=( const unsigned short *str )
+	__declspec(dllimport) __forceinline UnicodeString &operator=( const unsigned short *str )
 	{
 		set( str, wcslen( str ) );
 		return *this;

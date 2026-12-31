@@ -84,7 +84,7 @@ public:
 			*(const StringBase<WideChar> *)&other);
 	}
 
-	__forceinline int compare(const UnicodeString &other) const throw()
+	__declspec(dllimport) __forceinline int compare(const UnicodeString &other) const throw()
 	{
 		return ((const StringBase<WideChar> *)this)->compare(
 			*(const StringBase<WideChar> *)&other);

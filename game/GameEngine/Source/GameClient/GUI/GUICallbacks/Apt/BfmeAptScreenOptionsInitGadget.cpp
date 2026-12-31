@@ -59,7 +59,7 @@ public:
 	~AsciiString() {}
 
 	bool isEmpty( void ) const { return m_data == 0 || m_data->m_length == 0; }
-	const char *str( void ) const { return m_data->m_text; }
+	__declspec(dllimport) __forceinline const char *str( void ) const { return m_data->m_text; }
 };
 
 // upstream layout: reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h

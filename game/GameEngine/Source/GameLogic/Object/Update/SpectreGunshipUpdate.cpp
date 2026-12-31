@@ -37,6 +37,7 @@
 // into a declaration so calls bind to the retail body 0x000D86C0.
 #define aiMoveToPosition(a, b) aiMoveToPosition(a, b); void zhInlineAiMoveToPosition(a, b)
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Include/Common/bfme_unpooled_holder.h"
 
 #define DEFINE_DEATH_NAMES
 
@@ -558,7 +559,7 @@ UpdateSleepTime SpectreGunshipUpdate::update()
               FROM_BOUNDINGSPHERE_2D, 
               filters, 
               ITER_SORTED_NEAR_TO_FAR);
-	          MemoryPoolObjectHolder holder(iter);
+	          UnpooledObjectHolder holder(iter);
 	          for (Object *theEnemy = iter->first(); theEnemy; theEnemy = iter->next()) 
 	          {
               if ( theEnemy && isFairDistanceFromShip( theEnemy ) )
@@ -583,7 +584,7 @@ UpdateSleepTime SpectreGunshipUpdate::update()
                   FROM_BOUNDINGSPHERE_2D, 
                   filters, 
                   ITER_SORTED_NEAR_TO_FAR);
-	              MemoryPoolObjectHolder holder(iter);
+	              UnpooledObjectHolder holder(iter);
 	              for (Object *theEnemy = iter->first(); theEnemy; theEnemy = iter->next()) 
 	              {
                   if ( theEnemy && isFairDistanceFromShip( theEnemy ) )

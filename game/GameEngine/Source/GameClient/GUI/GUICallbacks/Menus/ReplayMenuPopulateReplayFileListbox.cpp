@@ -128,7 +128,7 @@ public:
 	void translate(const AsciiString &src);
 	void removeLastChar();
 
-	__forceinline Int compare(const UnicodeString &other) const
+	__declspec(dllimport) __forceinline Int compare(const UnicodeString &other) const
 	{
 		Int otherLength = other.getLength();
 		const WideChar *otherText = other.str();
