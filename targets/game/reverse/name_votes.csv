@@ -8093,3 +8093,8 @@ game/Libraries/Source/file/ArchiveFile.cpp|param|appendChar|s,7e96af1844a0060f6c
 game/Libraries/Source/file/ArchiveFile.cpp|param|endsWith|s,969d09d99805b21e4a74f4cf,claude-opus,20261231060412-ea3e89,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|param|findChar|s,d0f5bd9bacbb0bac74f89c22,claude-opus,20261231060412-ea3e89,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|local|findChar|p,5d480246895e693df047637f,claude-opus,20261231060412-ea3e89,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|s,2f62597c1860a59c97c37ff3,claude-opus,20261231060419-f42c99,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|v,9b8d73cc5fc72d66530f2794,claude-opus,20261231060419-f42c99,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,70774b688cadd0a765069291,claude-opus,20261231060419-f42c99,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,ff42bc4f0ba21404eff02461,claude-opus,20261231060419-f42c99,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,a94cb6215949d59136a629f4,claude-opus,20261231060419-f42c99,2026-12-31
