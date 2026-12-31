@@ -9674,7 +9674,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??DCoord3D@@QBEMABVCoord2D@@@Z,0x00044FE4,0x007E5CF0,19,game/Libraries/Source/math/MathCoord3D.cpp,matched,dot product with Coord2D
 ??DD3DXQUATERNION@@QBE?AU0@ABU0@@Z,,0x009FE730,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??DD3DXQUATERNION@@QBE?AU0@M@Z,,0x00A2CE5C,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
-??DD3DXVECTOR3@@QBE?AU0@M@Z,,0x00A26C46,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\shmath.obj
 ??Dfile_auto_ptr@@QBEAAVFileClass@@XZ,,0x0010BDB0,3,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
 ??E?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAE?AU01@H@Z,,0x002CACC0,48,game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,matched,
 ??E?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@XZ,,0x002CAB70,31,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenu.cpp,matched,
@@ -9716,7 +9715,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??G@YA?AVVector3@@ABV0@0@Z,,0x001A1BF0,37,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ??G@YG?AVF32vec1@@ABV0@0@Z,,0x00A9CDEE,34,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmathsse.obj
 ??GD3DXQUATERNION@@QBE?AU0@ABU0@@Z,,0x00A3099A,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\keyframed.obj
-??GD3DXVECTOR3@@QBE?AU0@ABU0@@Z,,0x009FA480,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crendertoenvmap.obj
 ??GVector2@@QBE?AV0@XZ,,0x00703CC0,21,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ??GVector3@@QBE?AV0@XZ,,0x0020DD70,29,game/Libraries/Source/WWVegas/WWMath/colmathplane.cpp,matched,
 ??H?$Int@$0EA@@@QBE?AV0@G@Z,,0x009EA840,87,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
@@ -9736,12 +9734,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??H@YG?AVF32vec1@@ABV0@0@Z,,0x00A9CDCC,34,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmathsse.obj
 ??H@YG?AVF32vec4@@ABV0@0@Z,,0x00A9D1D3,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\arraymath.obj
 ??HD3DXQUATERNION@@QBE?AU0@ABU0@@Z,,0x00A2CD00,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\keyframed.obj
-??HD3DXVECTOR3@@QBE?AU0@ABU0@@Z,,0x00A26C23,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\csprite.obj
 ??HRva00077710Value@@QBE?AV0@ABV0@@Z,,0x00077760,32,game/GameEngine/Source/Common/ObfuscatedValueOperators.cpp,matched,
 ??K@YA?AVVector2@@ABV0@M@Z,,0x00703D80,33,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
 ??K@YA?AVVector3@@ABV0@M@Z,,0x00710D80,47,game/Libraries/Source/WWVegas/WWMath/vector3.cpp,matched,
 ??KD3DXVECTOR2@@QBE?AU0@M@Z,,0x009FA34F,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
-??KD3DXVECTOR3@@QBE?AU0@M@Z,,0x009FA50F,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
 ??L?$Int@$0EA@@@QBEGG@Z,,0x009EA9F0,24,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
 ??M@YAHABUHuffStatTmpStruct@@0@Z,,0x00825DB0,40,game/Libraries/Source/Compression/LZHCompress/CompLibSource/Huff.cpp,matched,vendored=lzhl-1.0
 ??M@YA_NABUTempIndexStruct@@0@Z,,0x00938A70,30,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,
@@ -9811,7 +9807,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??S?$bitset@$0FG@@_STL@@QBE?AV01@XZ,,0x001C4BF0,43,game/GameEngine/Source/GameLogic/Object/ObjectStatusBits.cpp,matched,gen-alias;object-symbol=??S?$bitset@$0FG@@_STL@@QBE?AV01@XZ;C++ alias
 ??XCoord2D@@QAEAAV0@M@Z,0x00019C31,0x0014FF90,23,game/Libraries/Source/math/MathCoord2D.cpp,matched,scales x/y in place
 ??XCoord3D@@QAEAAV0@M@Z,0x00002A13,0x0016A290,33,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales x/y/z in place
-??XD3DXVECTOR3@@QAEAAU0@M@Z,,0x00A05039,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\crendertoenvmap.obj
 ??XMatrix4D@@QAEAAV0@M@Z,0x0002C7EB,0x007E66E0,163,game/Libraries/Source/math/MathMatrix4D.cpp,matched,scales matrix values in place
 ??XRectClass@@QAEAAV0@M@Z,,0x007D1E90,43,game/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,matched,
 ??XVector2@@QAEAAV0@M@Z,,0x0060D2F0,23,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
@@ -9865,7 +9860,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??YCoord2D@@QAEAAV0@ABV0@@Z,0x0001945C,0x002320C0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord2D
 ??YCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000267FB,0x007E5CB0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord2D x/y
 ??YD3DXQUATERNION@@QAEAAU0@ABU0@@Z,,0x00A30970,42,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
-??YD3DXVECTOR3@@QAEAAU0@ABU0@@Z,,0x00A04FF7,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\anim.obj
 ??YF32vec4@@QAEAAV0@AAV0@@Z,,0x00A9E04C,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
 ??YMatrix4D@@QAEAAV0@ABV0@@Z,0x00008742,0x007E6560,150,game/Libraries/Source/math/MathMatrix4D.cpp,matched,adds matrix values in place
 ??YRectClass@@QAEAAV0@ABV0@@Z,,0x0093C800,106,game/Libraries/Source/WWVegas/WW3D2/render2d.cpp,matched,
@@ -173651,3 +173645,9 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ??1CBlt@D3DXTex@@QAE@XZ,,0x00A2BFDF,30,game/Libraries/Source/D3DX9/D3DXMiscLeaves1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Close@CResource@D3DXCore@@QAEJXZ,,0x00A3C89B,31,game/Libraries/Source/D3DX9/D3DXMiscLeaves1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0SStringList@@QAE@PADPAU0@@Z,,0x00A57BDD,32,game/Libraries/Source/D3DX9/D3DXMiscLeaves1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??YD3DXVECTOR3@@QAEAAU0@ABU0@@Z,,0x00A04FF7,33,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??XD3DXVECTOR3@@QAEAAU0@M@Z,,0x00A05039,33,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??GD3DXVECTOR3@@QBE?AU0@ABU0@@Z,,0x009FA480,35,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??HD3DXVECTOR3@@QBE?AU0@ABU0@@Z,,0x00A26C23,35,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??DD3DXVECTOR3@@QBE?AU0@M@Z,,0x00A26C46,35,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??KD3DXVECTOR3@@QBE?AU0@M@Z,,0x009FA50F,40,game/Libraries/Source/D3DX9/D3DXVector3Ops.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
