@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStopSounds(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionWaitForFrame(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -1029,7 +1030,7 @@ void AptActionInterpreter::_FunctionRva008CAAE0(
 		context->m_owner->m_character->m_definition->m_frames.bfmeDump1226(context->m_owner, frame);
 }
 
-// ?rva8CD520ConfigureState@@YAXPAVRva8CD520State@@PAURva8CD520Context@@@Z
+// ?_FunctionAptActionStartDragMovie@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 // Apt handler 0x008CD520: resolve a string target, store it with offset and bounds, pop 3 or 7 values.
 
 struct Rva8CD520StringBlock { unsigned short m_refs; };
@@ -1115,8 +1116,10 @@ extern BfmePickWorld1284 *gpPool;
 typedef void (__cdecl *Rva8CD520ResolveName)(void *, void *, Rva8CD520String *, void **,
 	Rva8CD520String *);
 
-void rva8CD520ConfigureState(Rva8CD520State *state, Rva8CD520Context *context)
+void AptActionInterpreter::_FunctionAptActionStartDragMovie(AptActionInterpreter *interpreter, LocalContextT *localContext)
 {
+	Rva8CD520State *state = (Rva8CD520State *)interpreter;
+	Rva8CD520Context *context = (Rva8CD520Context *)localContext;
 	Rva8CD520Value *value = state->top(0);
 	if (value->isString())
 	{
@@ -1281,6 +1284,8 @@ public:
 	BfmeStrVKI m_text;
 	Rva008A9B00 *m_next;
 };
+// ?addOrClear@Rva00899560Pool@@QAEXPAVRva008A9B00@@@Z absent-from-retail
+// (always inlined: retail has no standalone body for this helper)
 __forceinline void Rva00899560Pool::addOrClear(Rva008A9B00 *obj)
 {
 	int index = m_count;

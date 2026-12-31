@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionGotoLabel(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStopSounds(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -151,7 +152,6 @@ void rva8CD3F0RouteDispatch(Rva8CD3F0State *, Rva8CD3F0Context *);
 void bfmeGo1231(BfmeA1231 *, BfmeB1231 *);
 void rva8CD490ResolveTop(Rva8CD490State *, Rva8CD490Context *);
 void TraceRva008C7D30(TraceStateRva008C7D30 *);
-void rva8CD520ConfigureState(Rva8CD520State *, Rva8CD520Context *);
 void bfmeResetGlobalSlot8C5780(void);
 void Rva008C57C0(void);
 void bfmePopKeep(BfmeStackB4 *);
@@ -276,7 +276,7 @@ Op g_Va012D5A68[186] =
 	(Op)&bfmeGo1231,	// 0x24
 	(Op)&rva8CD490ResolveTop,	// 0x25
 	(Op)&TraceRva008C7D30,	// 0x26
-	(Op)&rva8CD520ConfigureState,	// 0x27
+	(Op)&AptActionInterpreter::_FunctionAptActionStartDragMovie,	// 0x27
 	(Op)&bfmeResetGlobalSlot8C5780,	// 0x28
 	(Op)&Rva008C57C0,	// 0x29
 	(Op)&bfmePopKeep,	// 0x2A
