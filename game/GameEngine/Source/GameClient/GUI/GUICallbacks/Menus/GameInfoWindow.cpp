@@ -74,6 +74,7 @@ static NameKeyType winFreeForAllID = NAMEKEY_INVALID;
 static WindowLayout *gameInfoWindowLayout = NULL;
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 
+#if 0 // non-retail Zero Hour copy; retail 0x004C8830 is CreateLANGameInfoWindow.cpp
 void CreateLANGameInfoWindow( GameWindow *sizeAndPosWin )
 {
 	if( !gameInfoWindowLayout )
@@ -93,6 +94,7 @@ void CreateLANGameInfoWindow( GameWindow *sizeAndPosWin )
 	parent->winSetSize(width, height);
 
 }
+#endif
 
 #if 0 // non-retail Zero Hour copy; retail 0x004C8760 is BfmeConv1014.cpp
 void DestroyGameInfoWindow(void)
