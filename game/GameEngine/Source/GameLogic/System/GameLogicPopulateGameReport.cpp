@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // ?bfmePopulateGameReport@GameLogic@@QAEXPAVGameInfo@@PAH@Z
 // Retail 0x00393880, 2022 bytes.  BFME's start-game report helper.
