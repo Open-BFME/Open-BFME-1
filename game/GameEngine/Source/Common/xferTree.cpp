@@ -1,32 +1,25 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB
 // stlport
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #define _STLP_USE_NAMESPACES 1
 #define _STLP_USE_OWN_NAMESPACE 1
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include <set>
 
 #include "../../Include/Common/ScalarTypes.h"
-
-
-
-class AsciiString
-{
-public:
-	AsciiString() : m_data(0) {}
-	~AsciiString()
-	{
-		((StringBase<char> *)this)->releaseBuffer();
-	}
-
-private:
-	char *m_data;
-};
-
-inline bool operator<(const AsciiString &, const AsciiString &)
-{
-	return false;
-}
 
 struct XferVersion
 {

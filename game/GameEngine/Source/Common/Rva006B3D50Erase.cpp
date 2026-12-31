@@ -3,9 +3,21 @@
 // Mutex-guarded erase and cache invalidation in the 0x006B3C50 owner family.
 
 #define _STLP_NO_EXCEPTIONS 1
-#include <set>
-
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
+#include <set>
 
 bool operator<(const AsciiString &left, const AsciiString &right);
 

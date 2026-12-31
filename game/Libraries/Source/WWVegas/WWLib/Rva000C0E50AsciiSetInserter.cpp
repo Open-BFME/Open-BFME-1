@@ -1,8 +1,21 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
-#include <set>
 #include "ascii_string.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+    bool operator()(const AsciiString &left, const AsciiString &right) const
+    {
+        return left.compare(right) < 0;
+    }
+};
+}
+
+#include <set>
 
 typedef _STL::set<AsciiString> Rva000C0E50AsciiSet;
 
