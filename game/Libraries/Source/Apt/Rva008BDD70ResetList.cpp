@@ -35,15 +35,10 @@ public:
 	int bfmeFind1024(int key);
 };
 
-class BfmeObj4310
-{
-public:
-	void bfmeDrop(void);
-};
-
 class AptCIH
 {
 public:
+	void Remove(void);
 	void ClearCIH(char mode);
 };
 
@@ -119,7 +114,7 @@ void BfmeD1046::bfmeReset1046(int n)
 						((BfmeLookup1279 *)tab)->bfmeErase1279(entry->m_name);
 				}
 			}
-			((BfmeObj4310 *)entry)->bfmeDrop();
+			((AptCIH *)entry)->Remove();
 		}
 		if ((char)n != 0)
 		{

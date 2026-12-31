@@ -77426,7 +77426,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeClampedRange@Weapon@@QBEMXZ,0x00048324,ILT used by WeaponSet::chooseBestWeaponForTarget
 ?bfmeCleanBU@BfmeHostBU@@QAEXXZ,0x0002AE5F
 ?bfmeCleanYJ@BfmeChildYJ@@QAEXXZ,0x0002756B
-?bfmeCleanup@BfmeObj4310@@QAEXH@Z,0x008C3F10,thiscall cleanup with a mode argument used by 0x008C4310
 ?bfmeCleanupCC@BfmeOwnerCC@@QAEXXZ,0x00047FB4,Open-BFME5 the cleanup the destructor at 0x0073A4E0 runs first
 ?bfmeCleanupVMU@BfmeNodeVMU@@QAEXXZ,0x00893990,pin
 ?bfmeCleanupVOH@BfmeNodeVOH@@QAEXXZ,0x00893990,pin
@@ -77817,7 +77816,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeDrop1106@BfmeK1106@@QAEXXZ,0x00006D61,pin
 ?bfmeDrop988@BfmeReg988@@QAEXPAVBfmeE988@@@Z,0x00010F46,pin
 ?bfmeDrop@BfmeSinkAM@@QAEXH@Z,0x00010FFA,Open-BFME5 the ICF thunk (to 0x003C6D40) the remove at 0x003BEBA0 tells about the entry
-?bfmeDrop@BfmeTracker4310@@QAEXPAVBfmeObj4310@@@Z,0x00896FF0,thiscall drop from the tracker at 0x013377F8 used by 0x008C4310
+?bfmeDrop@BfmeTracker4310@@QAEXPAVAptCIH@@@Z,0x00896FF0,thiscall drop from the tracker at 0x013377F8 used by 0x008C4310
 ?bfmeDrop@Rva003D8530Owner@@QAEXPAX@Z,0x00016DB0,Open-BFME5 ILT thunk to body 0x003D8530; ??1MemoryPool@@QAE@XZ at 0x001F84C0 calls it on the sub-object at +0x0C of _TheAIParseDefinitionAI for each live slot whose kind is one of four; address-derived name
 ?bfmeDropA@@YAXPAX@Z,0x00895320,Open-BFME5 the drop the cleanup at 0x00783A50 calls
 ?bfmeDropAIB@BfmeListAIB@@QAEXPAX@Z,0x0000E363,pin

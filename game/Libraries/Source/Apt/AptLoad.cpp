@@ -355,15 +355,9 @@ public:
 class AptCIH
 {
 public:
-    void ClearCIH(char);
-};
-
-class BfmeObj4310
-{
-public:
 	virtual void destroy();
 	virtual void release();
-	void bfmeCleanup(int mode);
+	void ClearCIH(char mode);
 	__forceinline int getKind() const { return m_bfmeFlags & 0x3f; }
 	__forceinline bool isCIH() const
 	{
@@ -652,15 +646,15 @@ public:
 	}
 };
 
-static __forceinline void relink(BfmeObj4310 *cih)
+static __forceinline void relink(AptCIH *cih)
 {
-	if (cih->m_bfme54) ((BfmeObj4310 *)cih->m_bfme54)->m_bfme58 = cih;
-	if (cih->m_bfme58) ((BfmeObj4310 *)cih->m_bfme58)->m_bfme54 = cih;
+	if (cih->m_bfme54) ((AptCIH *)cih->m_bfme54)->m_bfme58 = cih;
+	if (cih->m_bfme58) ((AptCIH *)cih->m_bfme58)->m_bfme54 = cih;
 }
 
 void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String text)
 {
-    BfmeObj4310 *created = (BfmeObj4310 *)Rva008AE770TheStack.createString(
+    AptCIH *created = (AptCIH *)Rva008AE770TheStack.createString(
         Rva008930C0AptLookup(0), 0, &text, 1, 1, 0);
     if (!created || !created->isCIH()) return;
     BfmeRefVGO loaded;
@@ -674,7 +668,7 @@ void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String tex
             ((BfmeTracker4310 *)this)->rva00896390(loaded);
     }
 
-    BfmeObj4310 *cih = created;
+    AptCIH *cih = created;
     ((AptCIH *)cih)->ClearCIH(1);
     if ((cih->m_bfmeState & 0xc0000) == 0x40000)
     {
@@ -686,7 +680,7 @@ void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String tex
             ((BfmeListVMU *)this)->bfmeEraseVMU((BfmeNodeVMU **)&it.m_bfmeNode);
             owner->m_bfmeKind = 5;
         }
-        BfmeObj4310 *copy = (BfmeObj4310 *)new BfmeNestedBE(0x13, 0, (int)cih->m_bfme4c);
+        AptCIH *copy = (AptCIH *)new BfmeNestedBE(0x13, 0, (int)cih->m_bfme4c);
         copy->m_bfme08 = cih->m_bfme08;
         copy->m_bfme0c = cih->m_bfme0c;
         if (cih->m_bfme4c)
@@ -702,7 +696,7 @@ void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String tex
                 (int)copy, (int)copy->m_bfme08, 0, (int)&copy->m_bfme0c, (int)copy->m_bfme4c,
                 1, -1, (float *)((char *)copy + 0x28), (int)((char *)copy + 0x10), 0, 0, 0);
             cih->m_bfmeFlags |= 0x8000;
-            ((BfmeObj4310 *)copy->m_bfme4c)->release();
+            ((AptCIH *)copy->m_bfme4c)->release();
             cih->m_bfme4c = 0;
         }
         else

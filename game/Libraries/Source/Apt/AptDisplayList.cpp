@@ -154,8 +154,7 @@ public:
 	virtual void v0C(); virtual void v10(); virtual void v14();
 	virtual BfmeLookup1279 *getLookup();
 };
-class BfmeObj4310 { public: void bfmeDrop(); };
-class AptCIH { public: void ClearCIH(char full); };
+class AptCIH { public: void Remove(); void ClearCIH(char full); };
 class BfmeWrapper1279 { public: void bfmeProcess1279(void *value); };
 class BfmeNodeDX;
 struct BfmeDescriptor1288;
@@ -326,7 +325,7 @@ void Rva008D2130List::rva008BDE60(BfmeThingBE *incoming, Rva0089C860State *tempo
 				old->m_next = 0;
 				old->m_prev = 0;
 				old->m_50 = 0;
-				((BfmeObj4310 *)old)->bfmeDrop();
+				((AptCIH *)old)->Remove();
 			}
 			prev = cur;
 			cur = cur->m_next;
@@ -361,7 +360,7 @@ void Rva008D2130List::rva008BDE60(BfmeThingBE *incoming, Rva0089C860State *tempo
 					if (!key.isEmpty() && lookup && (Node008BDE60 *)((BfmeTab1024 *)lookup)->bfmeFind1024((int)&key) == cur)
 						lookup->bfmeErase1279(*(BfmeKey1279 *)&key);
 				}
-				((BfmeObj4310 *)cur)->bfmeDrop();
+				((AptCIH *)cur)->Remove();
 			}
 			cur = next;
 		}

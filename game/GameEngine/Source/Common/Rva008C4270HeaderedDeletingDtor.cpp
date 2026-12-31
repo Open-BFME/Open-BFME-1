@@ -89,10 +89,10 @@ public:
 	Rva00892ED0ReferenceCount *m_reference;
 };
 
-class BfmeObj4310
+class AptCIH
 {
 public:
-	void bfmeCleanup( int mode );
+	void ClearCIH( char mode );
 };
 
 class BfmeNodeEA;
@@ -136,7 +136,7 @@ Rva00892ED0HeaderedDeleting::~Rva00892ED0HeaderedDeleting()
 		m_block = 0;
 	}
 
-	((BfmeObj4310 *)this)->bfmeCleanup( 0 );
+	((AptCIH *)this)->ClearCIH( 0 );
 
 	if( (m_state & 0xc0000) != 0x40000 )
 		bfmeUnlink( (BfmeNodeEA *)this );

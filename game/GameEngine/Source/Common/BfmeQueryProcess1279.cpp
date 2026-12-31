@@ -47,10 +47,10 @@ public:
 	virtual BfmeLookup1279 *bfmeGetLookup1279() = 0;
 };
 
-class BfmeObj4310
+class AptCIH
 {
 public:
-	void bfmeDrop();
+	void Remove();
 	void *m_vtable;
 	unsigned int m_flags;
 	int m_bfme08;
@@ -76,7 +76,7 @@ extern EAStringC::StringDataC g_rva012D5298Empty;
 
 void BfmeWrapper1279::bfmeProcess1279(void *value)
 {
-	BfmeObj4310 *node = (BfmeObj4310 *)value;
+	AptCIH *node = (AptCIH *)value;
 	if (node) {
 		if (!((unsigned char)(~(node->m_flags >> 15)) & 1)) {
 			BfmeProvider1279 *provider = node->m_provider;
@@ -84,7 +84,7 @@ void BfmeWrapper1279::bfmeProcess1279(void *value)
 				BfmeLookup1279 *lookup = provider->bfmeGetLookup1279();
 				BfmeKey1279 &key = node->m_key;
 				if (key.m_vtable != (void *)&g_rva012D5298Empty && lookup) {
-					typedef BfmeObj4310 *(BfmeLookup1279::*Find)(BfmeKey1279 &);
+					typedef AptCIH *(BfmeLookup1279::*Find)(BfmeKey1279 &);
 					union { void (*function)(); Find member; } find;
 					find.function = d_0089cef0;
 					if ((lookup->*find.member)(key) == node) {
@@ -95,7 +95,7 @@ void BfmeWrapper1279::bfmeProcess1279(void *value)
 					}
 				}
 			}
-			node->bfmeDrop();
+			node->Remove();
 		}
 	}
 }

@@ -1,6 +1,6 @@
 // Release path: drop from a tracker, clear the holder slot, then tail-release.
 
-class BfmeObj4310;
+class AptCIH;
 
 class BfmeNodeVMU
 {
@@ -19,7 +19,7 @@ public:
 class BfmeTracker4310 : public BfmeListVMU
 {
 public:
-	__declspec(noinline) void bfmeDrop(BfmeObj4310 *obj);
+	__declspec(noinline) void bfmeDrop(AptCIH *obj);
 };
 
 // retail global 0x013377D8 (see game/GameEngine/Source/Common/BfmePicker1284.cpp);
@@ -27,7 +27,7 @@ public:
 struct BfmePickWorld1284
 {
 	char m_bfmePad[0x126c];
-	BfmeObj4310 *m_bfmeCurrent;				// +0x126c
+	AptCIH *m_bfmeCurrent;				// +0x126c
 };
 
 extern "C" BfmeTracker4310 *__identifier("?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A");
@@ -37,27 +37,27 @@ extern BfmePickWorld1284 *gpPool;			// retail 0x013377D8
 class BfmeNodeEA;
 void __cdecl bfmeUnlink(BfmeNodeEA *node);			// retail 0x008BD280
 
-class BfmeObj4310
+class AptCIH
 {
 public:
 	virtual void destroy(void);
 	virtual void release(void);
-	void bfmeCleanup(int mode);				// retail 0x008C3F10
+	void ClearCIH(char mode);				// retail 0x008C3F10
 
-	void bfmeDrop(void);
+	void Remove(void);
 
 	unsigned int m_bfmeFlags;				// +0x04
 	int m_bfmeGap[22];					// +0x08
 	unsigned int m_bfmeState;				// +0x60
 };
 
-// ?bfmeDrop@BfmeTracker4310@@QAEXPAVBfmeObj4310@@@Z
-void BfmeTracker4310::bfmeDrop(BfmeObj4310 *obj)
+// ?bfmeDrop@BfmeTracker4310@@QAEXPAVAptCIH@@@Z
+void BfmeTracker4310::bfmeDrop(AptCIH *obj)
 {
 	BfmeNodeVMU *node = m_bfmeHead;
 	while (node != 0)
 	{
-		if (*(BfmeObj4310 **)((char *)node->m_bfmePayload + 8) == obj)
+		if (*(AptCIH **)((char *)node->m_bfmePayload + 8) == obj)
 		{
 			BfmeNodeVMU *erase = node;
 			bfmeEraseVMU(&erase);
@@ -67,8 +67,8 @@ void BfmeTracker4310::bfmeDrop(BfmeObj4310 *obj)
 	}
 }
 
-// ?bfmeDrop@BfmeObj4310@@QAEXXZ
-void BfmeObj4310::bfmeDrop(void)
+// ?Remove@AptCIH@@QAEXXZ
+void AptCIH::Remove(void)
 {
 	g_bfmeTracker4310->bfmeDrop(this);
 
@@ -78,7 +78,7 @@ void BfmeObj4310::bfmeDrop(void)
 		gpPool->m_bfmeCurrent = 0;
 	}
 
-	bfmeCleanup(1);
+	ClearCIH(1);
 
 	unsigned packed = *(unsigned short *)((char *)this + 6) & 0xfff;
 
@@ -95,4 +95,3 @@ void BfmeObj4310::bfmeDrop(void)
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?g_bfmeTracker4310@@3PAVBfmeTracker4310@@A=?g_bfmeTracker4310@@3PAVRva00896AF0Tracker@@A")
-#pragma comment(linker, "/alternatename:?bfmeCleanup@BfmeObj4310@@QAEXH@Z=?ClearCIH@AptCIH@@QAEXD@Z")
