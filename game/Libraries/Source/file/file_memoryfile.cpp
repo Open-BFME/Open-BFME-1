@@ -296,8 +296,8 @@ public:
 
 private:
 	char *m_data;			// +0x14
-	Int m_size;				// +0x18
-	Int m_pos;				// +0x1c
+	Int m_numBytes;				// +0x18
+	Int m_curPos;				// +0x1c
 	Int m_capacity;			// +0x20
 	AsciiString m_pendingName;	// +0x24 -- the destructor releases it
 };
@@ -327,7 +327,7 @@ MemoryWriteFile::~MemoryWriteFile()
 }
 
 MemoryWriteFile::MemoryWriteFile( const char *name )
-: m_data(NULL), m_size(0), m_pos(0), m_capacity(0)
+: m_data(NULL), m_numBytes(0), m_curPos(0), m_capacity(0)
 {
 	m_open = TRUE;
 	m_access = WRITE | BINARY;
@@ -368,19 +368,19 @@ Int MemoryWriteFile::write( const void *buffer, Int bytes )
 		return -1;
 	}
 
-	Int needed = m_pos + bytes;
+	Int needed = m_curPos + bytes;
 	if( (UnsignedInt)needed > (UnsignedInt)m_capacity )
 	{
 		m_capacity = needed * 2 + 0x1000;
 		m_data = (char *)realloc( m_data, m_capacity );
 	}
 
-	memcpy( m_data + m_pos, buffer, bytes );
+	memcpy( m_data + m_curPos, buffer, bytes );
 
-	m_pos += bytes;
-	if( (UnsignedInt)m_pos > (UnsignedInt)m_size )
+	m_curPos += bytes;
+	if( (UnsignedInt)m_curPos > (UnsignedInt)m_numBytes )
 	{
-		m_size = m_pos;
+		m_numBytes = m_curPos;
 	}
 
 	return bytes;
@@ -397,21 +397,21 @@ Int MemoryWriteFile::seek( Int bytes, Int mode )
 			pos = bytes;
 			break;
 		case 1:		// CURRENT
-			pos = m_pos + bytes;
+			pos = m_curPos + bytes;
 			break;
 		case 2:		// END
-			pos = m_size + bytes;
+			pos = m_numBytes + bytes;
 			break;
 		default:
 			return -1;
 	}
 
-	if( (UnsignedInt)pos > (UnsignedInt)m_size )
+	if( (UnsignedInt)pos > (UnsignedInt)m_numBytes )
 	{
 		return -1;
 	}
 
-	m_pos = pos;
+	m_curPos = pos;
 	return pos;
 }
 
@@ -441,13 +441,13 @@ Bool MemoryWriteFile::scanString( AsciiString & /*newString*/ )
 // ?size@MemoryWriteFile@@UAEHXZ
 Int MemoryWriteFile::size( void )
 {
-	return m_size;
+	return m_numBytes;
 }
 
 // ?position@MemoryWriteFile@@UAEHXZ
 Int MemoryWriteFile::position( void )
 {
-	return m_pos;
+	return m_curPos;
 }
 
 // ?readEntireAndClose@MemoryWriteFile@@UAEPADXZ
@@ -466,11 +466,11 @@ File *MemoryWriteFile::convertToRAMFile( void )
 // Retail 0x009CB1F0: gives the buffer and its size to the caller and closes the file.
 char *MemoryWriteFile::Rva009CB1F0TakeData( Int *size )
 {
-	*size = m_size;
+	*size = m_numBytes;
 	char *data = m_data;
 	m_capacity = 0;
-	m_pos = 0;
-	m_size = 0;
+	m_curPos = 0;
+	m_numBytes = 0;
 	m_data = NULL;
 	close();
 	return data;
