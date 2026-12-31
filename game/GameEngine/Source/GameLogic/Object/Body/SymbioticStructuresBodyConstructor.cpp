@@ -32,7 +32,7 @@ extern "C" void __identifier( "?call00214DA0@Rva00214D00NoopCluster@@QAEXH@Z" )(
 extern "C" void __identifier( "?call00214DB0@Rva00214D00NoopCluster@@QAEXH@Z" )() throw( ... );
 extern "C" void __identifier( "?applyDamageScalar@BodyModule@@UAEXM@Z" )() throw( ... );
 extern "C" void __identifier( "?sample00215150@GenPart@@QAEMXZ" )() throw( ... );
-extern "C" void __identifier( "?bfmeGetBUE@BfmeThingBUE@@QAE?AVBFMERetailAsciiString@@XZ" )() throw( ... );
+extern "C" void __identifier( "?bfmeGetBUE@BfmeThingBUE@@QAE?AVAsciiString@@XZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGoDHA@BfmeThingDHA@@QAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?sample00215550@GenPart@@QAEMXZ" )() throw( ... );
 extern "C" void __identifier( "?sample002153D0@GenPart@@QAE?AUGenPair002153D0@@XZ" )() throw( ... );
@@ -375,7 +375,7 @@ public:
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot25, BodyModuleInterface, "?call00214DB0@Rva00214D00NoopCluster@@QAEXH@Z" )
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot26, BodyModuleInterface, "?applyDamageScalar@BodyModule@@UAEXM@Z" )
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot27, BodyModuleInterface, "?sample00215150@GenPart@@QAEMXZ" )
-	BFME_TABLE_SLOT( bodyModuleInterfaceSlot28, BodyModuleInterface, "?bfmeGetBUE@BfmeThingBUE@@QAE?AVBFMERetailAsciiString@@XZ" )
+	BFME_TABLE_SLOT( bodyModuleInterfaceSlot28, BodyModuleInterface, "?bfmeGetBUE@BfmeThingBUE@@QAE?AVAsciiString@@XZ" )
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot29, BodyModuleInterface, "?bfmeGoDHA@BfmeThingDHA@@QAEHXZ" )
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot30, BodyModuleInterface, "?sample00215550@GenPart@@QAEMXZ" )
 	BFME_TABLE_SLOT( bodyModuleInterfaceSlot31, BodyModuleInterface, "?sample002153D0@GenPart@@QAE?AUGenPair002153D0@@XZ" )

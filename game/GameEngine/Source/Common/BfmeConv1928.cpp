@@ -1,14 +1,4 @@
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBufferCS(); }
-
-	void releaseBufferCS();
-
-	void *m_bfmeBufCS;
-};
-
-class AsciiString;
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class AsciiStringCompareShim
 {
@@ -24,8 +14,6 @@ class BfmeDrawableWithID
 public:
 	unsigned int bfmeGetID();
 };
-
-
 
 struct BfmeSinkCSEntry
 {
@@ -75,7 +63,7 @@ struct BfmeSinkCSList
 class BfmeSinkCS
 {
 public:
-	void bfmeWriteCS(void *first, const BFMERetailAsciiString &text, void *third);
+	void bfmeWriteCS(void *first, const AsciiString &text, void *third);
 
 	unsigned char m_bfmeHead[0x20];
 	BfmeSinkCSList m_bfmeList;
@@ -86,13 +74,13 @@ public:
 class BfmeHostCS
 {
 public:
-	void bfmeSendCS(void *first, BFMERetailAsciiString text, void *third);
+	void bfmeSendCS(void *first, AsciiString text, void *third);
 
 	unsigned char m_bfmeHeadCS[0x30a4];
 	BfmeSinkCS *m_bfmeSinkCS;
 };
 
-void BfmeHostCS::bfmeSendCS(void *first, BFMERetailAsciiString text, void *third)
+void BfmeHostCS::bfmeSendCS(void *first, AsciiString text, void *third)
 {
 	BfmeSinkCS *s = m_bfmeSinkCS;
 
@@ -100,7 +88,7 @@ void BfmeHostCS::bfmeSendCS(void *first, BFMERetailAsciiString text, void *third
 		s->bfmeWriteCS(first, text, third);
 }
 
-void BfmeSinkCS::bfmeWriteCS(void *first, const BFMERetailAsciiString &text, void *third)
+void BfmeSinkCS::bfmeWriteCS(void *first, const AsciiString &text, void *third)
 {
 	BfmeSinkCS *self = this;
 	if (first == 0 || self->m_bfmeReady == 0)
@@ -114,7 +102,7 @@ void BfmeSinkCS::bfmeWriteCS(void *first, const BFMERetailAsciiString &text, voi
 		BfmeSinkCSEntry *const entry = node->entry();
 		if (id == entry->m_bfmeID)
 		{
-			if (entry->m_bfmeText.compare(*reinterpret_cast<const AsciiString *>(&text)) == 0)
+			if (entry->m_bfmeText.compare(text) == 0)
 			{
 				entry->m_bfmeValue = third;
 			}
@@ -124,4 +112,3 @@ void BfmeSinkCS::bfmeWriteCS(void *first, const BFMERetailAsciiString &text, voi
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
 #pragma comment(linker, "/alternatename:?bfmeGetID@BfmeDrawableWithID@@QAEIXZ=?getID@Drawable@@QBE?AW4DrawableID@@XZ")
-#pragma comment(linker, "/alternatename:?releaseBufferCS@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")

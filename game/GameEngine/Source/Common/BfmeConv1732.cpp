@@ -41,7 +41,7 @@ public:
 	void bfmeSendZE(BfmeBZE *target, BfmeRoomZE room, float range);
 	// Nothing defines this name; its pin is the five-byte ILT ?j_0001c2ba@@YAXXZ. The
 	// stub jumps to a matched body under another name, so bind that body.
-	#pragma comment(linker, "/alternatename:?bfmeSendZE@BfmeA1087@@QAEXPAVBfmeBZE@@VBfmeRoomZE@@M@Z=?bfmeSendCS@BfmeHostCS@@QAEXPAXVBFMERetailAsciiString@@0@Z")
+	#pragma comment(linker, "/alternatename:?bfmeSendZE@BfmeA1087@@QAEXPAVBfmeBZE@@VBfmeRoomZE@@M@Z=?bfmeSendCS@BfmeHostCS@@QAEXPAXVAsciiString@@0@Z")
 };
 
 // 0x012F7FE0 is retail's terrain render object singleton, defined by

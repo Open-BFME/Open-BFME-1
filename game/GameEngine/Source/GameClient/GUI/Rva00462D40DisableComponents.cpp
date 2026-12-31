@@ -11,9 +11,8 @@
 // component name runs the matched for_each 0x00462710 over the window table
 // at 0x012F19A4 (TheBfmeObject_00C700A0) with a disabling Rva0045F0A0
 // functor; otherwise g_bfmeDoneSJA is set and focus is cleared.
-// The functor's name comes from the normalizer 0x0046F800, whose ledger name
-// bfmeDoBSD returns the BFMERetailAsciiString placeholder type; it is spelled
-// here as an AsciiString with that class name. The table is reached through
+// The functor's name comes from the normalizer 0x0046F800, bfmeDoBSD. The table
+// is reached through
 // inline begin()/end() members: calling hashtable::begin directly picks ECX
 // instead of retail's EAX for the for_each result slot at +0x49.
 #define _STLP_NO_EXCEPTIONS 1
@@ -22,15 +21,7 @@
 #include <hash_map>
 #include "GameClient/GameWindowManager.h"
 
-// Copies go through the base-typed constructor, expanded to 0x00887B60 as in
-// retail; the implicit copy constructor would emit a forwarder retail lacks.
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	BFMERetailAsciiString(const AsciiString &other) : AsciiString(other) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other);
-};
-BFMERetailAsciiString bfmeDoBSD(void *what);
+AsciiString bfmeDoBSD(void *what);
 
 // The record's +0x14 unit; update 0x00462A20 calls its slot 5.
 class Rva0045F0A0Unit
@@ -65,7 +56,7 @@ public:
 private:
 	char m_enabled;
 	unsigned char m_padding01[3];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 };
 
 struct Rva0045F0A0ExtractKey

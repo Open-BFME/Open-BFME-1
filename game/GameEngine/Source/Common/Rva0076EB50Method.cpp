@@ -4,18 +4,9 @@
 // semantic owner. The body reads the shared stale-cache stamp through the
 // dispatcher subobject at this-0xc, then returns an item name by value.
 //
-// ?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z
+// ?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString() { m_data = 0; }
-	BFMERetailAsciiString(const char *s);
-	~BFMERetailAsciiString();
-
-private:
-	void *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva0076EB50Item
 {
@@ -53,7 +44,7 @@ class Rva0076EB50
 {
 public:
 	int rva0076EB10();
-	BFMERetailAsciiString method(int i);
+	AsciiString method(int i);
 
 	unsigned char m_padding00[0x90];
 	int m_stamp90;
@@ -61,7 +52,7 @@ public:
 	Rva0076EB50Entry m_entriesD0[3];
 };
 
-BFMERetailAsciiString Rva0076EB50::method(int i)
+AsciiString Rva0076EB50::method(int i)
 {
 	Rva0076CAF0ConditionalDispatch *owner =
 		(Rva0076CAF0ConditionalDispatch *)((char *)this - 0xc);
@@ -71,14 +62,14 @@ BFMERetailAsciiString Rva0076EB50::method(int i)
 		((Rva0076C080 *)owner)->advanceAnimation();
 
 	if (i < 0)
-		return BFMERetailAsciiString();
+		return AsciiString();
 	if ((unsigned int)i >= 3)
-		return BFMERetailAsciiString();
+		return AsciiString();
 	Rva0076EB50Item *&item = m_entriesD0[i].m_item;
 	if (item != 0)
-		return BFMERetailAsciiString(item->slot2());
+		return AsciiString(item->slot2());
 
-	return BFMERetailAsciiString();
+	return AsciiString();
 }
 
 // ?rva0076EB10@Rva0076EB50@@QAEHXZ

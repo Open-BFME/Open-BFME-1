@@ -80219,7 +80219,7 @@ name,address,notes
 ?bfmeStopBU@BfmeThingBU@@QAEXH@Z,0x00008337
 ?bfmeStopCA@BfmeThingCA@@QAEXH@Z,0x00036F7A,stop
 ?bfmeStopCL@BfmeGateCL@@QAEXXZ,0x00013A61
-?bfmeStopCW@ParticleSystemManager@@QAEXABVBFMERetailAsciiString@@@Z,0x000234F2
+?bfmeStopCW@ParticleSystemManager@@QAEXABVAsciiString@@@Z,0x000234F2
 ?bfmeStopERU@BfmeThingERU@@QAEXXZ,0x0000E525,pin
 ?bfmeStopFP@BfmeOwnerFP@@QAEXPAX@Z,0x0003EB17,REL32 pin from Thread_Function 0x0064FB90 (ILT call site)
 ?bfmeStopGF@BfmeModeGF@@QAEXH@Z,0x0003DB77,pin
@@ -80635,7 +80635,7 @@ name,address,notes
 ?bfmeWrite@BfmeSetupRecord@@QAEXPBDH@Z,0x007E8A10,Open-BFME5 the write the two-field setup stubs call twice
 ?bfmeWrite@BfmeSetupTarget@@QAEXPBDH@Z,0x007E8A10,Open-BFME5 the member the setup stubs at 0x007E95A0 and siblings finish with
 ?bfmeWriteAlt@BfmeSetupRecord@@QAEXPBDH@Z,0x007E88D0,Open-BFME5 the alternate write the setup stub at 0x007F26A0 finishes with
-?bfmeWriteCS@BfmeSinkCS@@QAEXPAXABVBFMERetailAsciiString@@0@Z,0x00019EB1
+?bfmeWriteCS@BfmeSinkCS@@QAEXPAXABVAsciiString@@0@Z,0x00019EB1
 ?bfmeWriteNCSG@BfmeOutCSG@@QAEXPAX@Z,0x00036192,pin
 ?bfmeWriteNCSH@BfmeOutCSH@@QAEXPAX@Z,0x00036192,pin
 ?bfmeWriteNCTA@BfmeOutCTA@@QAEXPAX@Z,0x0000314D,pin

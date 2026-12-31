@@ -12,15 +12,7 @@
 extern "C" __declspec(dllimport) int __stdcall AIL_3D_room_type(
 	unsigned int provider);
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	BFMERetailAsciiString(const BFMERetailAsciiString &other);
-	~BFMERetailAsciiString();
-
-	void *m_data;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // The 26 EAX room types and their display names, at VA 0x0111BAC8.
 // Defined once in MilesAudioRoomTypeLookupRva00694CA0.cpp.
@@ -60,7 +52,7 @@ public:
 	virtual void v44(); virtual void v45();
 	virtual bool isOn(int which) const;
 
-	BFMERetailAsciiString rva0069D240RoomTypeName(void) const;
+	AsciiString rva0069D240RoomTypeName(void) const;
 
 private:
 	char m_pad[0x650];
@@ -81,8 +73,8 @@ static const char *roomTypeName(int roomType)
 	return "<Unknown>";
 }
 
-// ?rva0069D240RoomTypeName@MilesAudioManager@@QBE?AVBFMERetailAsciiString@@XZ
-BFMERetailAsciiString MilesAudioManager::rva0069D240RoomTypeName(void) const
+// ?rva0069D240RoomTypeName@MilesAudioManager@@QBE?AVAsciiString@@XZ
+AsciiString MilesAudioManager::rva0069D240RoomTypeName(void) const
 {
-	return BFMERetailAsciiString(roomTypeName(AIL_3D_room_type(m_provider3D[m_selectedProvider].id)));
+	return AsciiString(roomTypeName(AIL_3D_room_type(m_provider3D[m_selectedProvider].id)));
 }

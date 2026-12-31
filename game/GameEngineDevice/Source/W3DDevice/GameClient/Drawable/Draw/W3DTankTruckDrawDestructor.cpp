@@ -12,7 +12,7 @@ extern "C" void __identifier( "?getProjectileLaunchOffset@Rva00775470ModelDraw@@
 extern "C" void __identifier( "?body@Rva0075C890Body@@QAEXHHH@Z" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva00751D70@@QAEXHH@Z" )() throw( ... );
 extern "C" void __identifier( "?rva0076EB10@Rva0076EB50@@QAEHXZ" )() throw( ... );
-extern "C" void __identifier( "?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z" )() throw( ... );
+extern "C" void __identifier( "?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z" )() throw( ... );
 extern "C" void __identifier( "?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z" )() throw( ... );
 extern "C" void __identifier( "?get@Rva0075BD90@@QAEPAURva0075BD90Sub@@XZ" )() throw( ... );
 extern "C" void __identifier( "?getBlend@Rva0076EDA0Holder@@QAEXHPAURva0076EDA0Output@@0@Z" )() throw( ... );
@@ -346,7 +346,7 @@ public:
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot07, W3DTankTruckSecondaryBase, "?body@Rva0075C890Body@@QAEXHHH@Z" )
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot08, W3DTankTruckSecondaryBase, "?invoke@Rva00751D70@@QAEXHH@Z" )
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot09, W3DTankTruckSecondaryBase, "?rva0076EB10@Rva0076EB50@@QAEHXZ" )
-	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot10, W3DTankTruckSecondaryBase, "?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot10, W3DTankTruckSecondaryBase, "?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z" )
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot11, W3DTankTruckSecondaryBase, "?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z" )
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot12, W3DTankTruckSecondaryBase, "?get@Rva0075BD90@@QAEPAURva0075BD90Sub@@XZ" )
 	BFME_TABLE_SLOT( w3DTankTruckSecondaryBaseSlot13, W3DTankTruckSecondaryBase, "?getBlend@Rva0076EDA0Holder@@QAEXHPAURva0076EDA0Output@@0@Z" )

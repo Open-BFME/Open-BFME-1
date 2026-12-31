@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // stlport
 
 // Open-BFME: carved body at retail 0x00462E80 (431 bytes), a plain __cdecl
@@ -37,28 +35,19 @@ extern "C" Rva00462DE0Table __identifier("?TheBfmeObject_00C70070@@3VGen_00C7007
 
 // retail AsciiString view: buffer header with the length word at +4 and the
 // characters at +8, inlined by retail at every check below
-class BFMERetailAsciiString
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
+// This function has the test pasted in.
+template <> inline bool StringBase<char>::isEmpty() const
 {
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	BFMERetailAsciiString(const char *text);
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	const char *str() const { return m_data ? m_data + 8 : ""; }
-	int getLength() const { return m_data ? *(const unsigned short *)(m_data + 4) : 0; }
-	bool isEmpty() const { return !m_data || !*(const unsigned short *)(m_data + 4); }
-
-private:
-	void releaseBuffer();
-
-	const char *m_data;
-};
+	return !m_data || !m_data->length;
+}
 
 class BfmeStrVMZ;
 
 const char *__cdecl bfmePathLeafAfterMarker(const char *path);
 char bfmeGetParamVMZ(const char *hay, const char *key, BfmeStrVMZ *out);
-BFMERetailAsciiString Rva0046F6F0SlashToDot(void *what);
+AsciiString Rva0046F6F0SlashToDot(void *what);
 int bfmeGoDYG(void *s);
 
 // layout from Gen_0078A430.cpp; the table pointer is the vtable at 0x01126CCC
@@ -67,8 +56,8 @@ struct Gen_0078A430
 	virtual void slot0();
 	virtual void slot1();
 	virtual void slot2();
-	virtual void slot3(const BFMERetailAsciiString &dotPath,
-		const BFMERetailAsciiString &renderObj, const BFMERetailAsciiString &animMode);
+	virtual void slot3(const AsciiString &dotPath,
+		const AsciiString &renderObj, const AsciiString &animMode);
 
 	int m_a;
 	int m_b;
@@ -85,7 +74,7 @@ struct Gen_0078A430
 
 Gen_0078A430 *createGen_0078A430(unsigned char flag);
 
-static inline BfmeStrVMZ *asParam(BFMERetailAsciiString *s)
+static inline BfmeStrVMZ *asParam(AsciiString *s)
 {
 	return reinterpret_cast<BfmeStrVMZ *>(s);
 }
@@ -105,19 +94,19 @@ void *Rva00462E80(const char *path, const char *query)
 {
 	const char *leaf = bfmePathLeafAfterMarker(path);
 
-	BFMERetailAsciiString renderObj;
+	AsciiString renderObj;
 	if (!bfmeGetParamVMZ(query, "_RenderObj", asParam(&renderObj)))
 		return 0;
 	if (renderObj.isEmpty())
 		return 0;
 
-	BFMERetailAsciiString keepAspect;
+	AsciiString keepAspect;
 	bfmeGetParamVMZ(query, "_KeepAspectRatio", asParam(&keepAspect));
 
 	const char *begin = keepAspect.str();
 	bool keepAspectRatio = findChar(begin, begin + keepAspect.getLength(), 'f') == 0;
 
-	BFMERetailAsciiString animMode;
+	AsciiString animMode;
 	bfmeGetParamVMZ(query, "_AnimMode", asParam(&animMode));
 
 	Gen_0078A430 *obj = createGen_0078A430(keepAspectRatio);

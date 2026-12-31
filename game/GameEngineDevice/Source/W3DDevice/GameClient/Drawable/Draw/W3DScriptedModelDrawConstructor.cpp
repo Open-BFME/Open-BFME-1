@@ -119,7 +119,7 @@ extern "C" void __identifier("?method@Gen_007639E0@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?method@Rva007638E0@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?method@Rva00767B30@@QAEHPAX@Z")() throw(...);
 extern "C" void __identifier("?method@Rva00767C70@@QAEHPAX@Z")() throw(...);
-extern "C" void __identifier("?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z")() throw(...);
+extern "C" void __identifier("?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z")() throw(...);
 extern "C" void __identifier("?rva00762F40@W3DModelDraw@@UAE_N_N@Z")() throw(...);
 extern "C" void __identifier("?rva0076B980@Rva0076B980ScriptedModelDraw@@QAEXABV?$BitFlags@$0BDA@@@_NH@Z")() throw(...);
 extern "C" void __identifier("?rva0076EB10@Rva0076EB50@@QAEHXZ")() throw(...);
@@ -538,7 +538,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot07, Rva0075B850, "?body@Rva0075C890Body@@QAEXHHH@Z" )
 	BFME_TABLE_SLOT( tableSlot08, Rva0075B850, "?invoke@Rva00751D70@@QAEXHH@Z" )
 	BFME_TABLE_SLOT( tableSlot09, Rva0075B850, "?rva0076EB10@Rva0076EB50@@QAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot10, Rva0075B850, "?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot10, Rva0075B850, "?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z" )
 	BFME_TABLE_SLOT( tableSlot11, Rva0075B850, "?describe@AnimationInfo0076EBE0@@QAEXHPAVAsciiString@@0@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva0075B850, "?get@Rva0075BD90@@QAEPAURva0075BD90Sub@@XZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva0075B850, "?getBlend@Rva0076EDA0Holder@@QAEXHPAURva0076EDA0Output@@0@Z" )

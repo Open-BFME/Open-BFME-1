@@ -1,25 +1,7 @@
-class BFMERetailAsciiString;
 
 extern const char g_Rva0107301CEmptyString[];
 
-template <typename T> class StringBase
-{
-	friend class BFMERetailAsciiString;
-
-private:
-	StringBase(const T *text);
-	StringBase(const StringBase &other);
-	void releaseBuffer();
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(const char *text) : StringBase<char>(text) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other) : StringBase<char>(other) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class BfmeValueBUE
 {
@@ -64,7 +46,7 @@ public:
 	virtual void bfmeSpareBUE25();
 	virtual void bfmeSpareBUE26();
 	virtual void bfmeSpareBUE27();
-	virtual BFMERetailAsciiString bfmeGetBUE();
+	virtual AsciiString bfmeGetBUE();
 };
 
 struct BfmeSubBUE
@@ -84,7 +66,7 @@ class BfmeThingBUE
 public:
 	void bfmeGoBUE(void *what);
 	BfmeValueBUE bfmeGetValueBUE();
-	BFMERetailAsciiString bfmeGetBUE();
+	AsciiString bfmeGetBUE();
 	unsigned char m_bfmeHead[0xd0];
 	BfmeSubBUE *m_bfmeSub;
 	unsigned char m_bfmeGap[4];
@@ -104,7 +86,7 @@ BfmeValueBUE BfmeThingBUE::bfmeGetValueBUE()
 		: m_bfmeFallback;
 }
 
-BFMERetailAsciiString BfmeThingBUE::bfmeGetBUE()
+AsciiString BfmeThingBUE::bfmeGetBUE()
 {
 	return ((BfmeOuterBUE *)((char *)this - 0x10))->bfmeAskBUE()
 		? m_bfmeSub->m_bfmeInner.bfmeGetBUE()
