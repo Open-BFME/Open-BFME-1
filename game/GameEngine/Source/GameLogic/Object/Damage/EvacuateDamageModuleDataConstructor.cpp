@@ -79,7 +79,7 @@ private:
 // ??0EvacuateDamageModuleData@@QAE@XZ
 EvacuateDamageModuleData::EvacuateDamageModuleData()
 {
-	m_bfmeName.clear();
+	((StringBase<char> *)&m_bfmeName)->clear();
 
 	m_bfme0C = 3;
 	m_bfme10 = 0.1f;
