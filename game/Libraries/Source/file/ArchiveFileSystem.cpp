@@ -131,15 +131,15 @@ protected:
 
 ArchiveFileSystem *TheArchiveFileSystem = NULL;
 
-static inline void appendString( AsciiString &s, const AsciiString &v ) { s.StringBase<char>::concat( v.str(), v.getLength() ); }
-static inline void appendChar( AsciiString &s, char c ) { s.StringBase<char>::concat( &c, 1 ); }
-static inline const char *findChar( const AsciiString &s, char c )
+static inline void appendString( AsciiString &dest, const AsciiString &v ) { dest.StringBase<char>::concat( v.str(), v.getLength() ); }
+static inline void appendChar( AsciiString &dest, char c ) { dest.StringBase<char>::concat( &c, 1 ); }
+static inline const char *findChar( const AsciiString &str, char c )
 {
-	const char *p = s.str();
-	const char *end = p + s.getLength();
-	for( ; p != end; ++p )
-		if( *p == c )
-			return p;
+	const char *cursor = str.str();
+	const char *end = cursor + str.getLength();
+	for( ; cursor != end; ++cursor )
+		if( *cursor == c )
+			return cursor;
 	return NULL;
 }
 
