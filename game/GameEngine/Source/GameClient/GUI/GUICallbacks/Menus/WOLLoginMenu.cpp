@@ -286,6 +286,14 @@ void GameSpyLoginPreferences::forgetLogin( AsciiString email )
 static const char *PREF_FILENAME = "GameSpyLogin.ini";
 static GameSpyLoginPreferences *loginPref = NULL;
 
+// Delegate to UserPreferences::setAsciiString via a const AsciiString & helper so this
+// ZH-AsciiString TU emits no wrong map<AsciiString, AsciiString>::operator[] (1a424f341ee6)
+// while keeping the single-temporary unwind frame shape inside WOLLoginMenuSystem.
+static __declspec(noinline) void setLoginPref_LocalView(UserPreferences &p, const AsciiString &k, const AsciiString &v)
+{
+	p.setAsciiString(k, v);
+}
+
 static void startPings( void )
 {
 	std::list<AsciiString> pingServers = TheGameSpyConfig->getPingServers();
@@ -1231,9 +1239,9 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							TheGameSpyBuddyMessageQueue->addRequest( req );
 							if(checkBoxRememberPassword && GadgetCheckBoxIsChecked(checkBoxRememberPassword))
 							{	
-								(*loginPref)["lastName"] = login;
-								(*loginPref)["lastEmail"] = email;
-								(*loginPref)["useProfiles"] = "yes";
+								setLoginPref_LocalView(*loginPref, "lastName", login);
+								setLoginPref_LocalView(*loginPref, "lastEmail", email);
+								setLoginPref_LocalView(*loginPref, "useProfiles", "yes");
 								AsciiString date;
 								date = month;
 								date.concat(day);
@@ -1320,9 +1328,9 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							TheGameSpyBuddyMessageQueue->addRequest( req );
 							if(checkBoxRememberPassword && GadgetCheckBoxIsChecked(checkBoxRememberPassword))
 							{	
-								(*loginPref)["lastName"] = login;
-								(*loginPref)["lastEmail"] = email;
-								(*loginPref)["useProfiles"] = "yes";
+								setLoginPref_LocalView(*loginPref, "lastName", login);
+								setLoginPref_LocalView(*loginPref, "lastEmail", email);
+								setLoginPref_LocalView(*loginPref, "useProfiles", "yes");
 								AsciiString date;
 								date = month;
 								date.concat(day);
@@ -1374,9 +1382,9 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							req.login.profileID = 0;
 							TheGameSpyPeerMessageQueue->addRequest( req );
 
-							(*loginPref)["lastName"] = login;
+							setLoginPref_LocalView(*loginPref, "lastName", login);
 							loginPref->erase("lastEmail");
-							(*loginPref)["useProfiles"] = "no";
+							setLoginPref_LocalView(*loginPref, "useProfiles", "no");
 							EnableLoginControls( FALSE );
 
 							// fire off some pings
@@ -1463,7 +1471,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 					}
 
 					OptionPreferences optionPref;
-					optionPref["SawTOS"] = "yes";
+					setLoginPref_LocalView(optionPref, "SawTOS", "yes");
 					optionPref.write();
 					webBrowserActive = FALSE;
 					buttonBack->winEnable(TRUE);
