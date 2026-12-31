@@ -5,27 +5,9 @@
 // later Zero Hour layout used by the reference header.
 
 #include "../../../../../Include/Common/ScalarTypes/Int.h"
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
 typedef int Bool;
-
-template <typename T> class StringBase
-{
-friend class BFMERetailAsciiString;
-
-private:
-	StringBase(const T *text);
-	StringBase(const StringBase<T> &other);
-	void releaseBuffer();
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(const char *text) : StringBase<char>(text) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: StringBase<char>(other) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-};
 
 class WindowLayout
 {
@@ -77,7 +59,7 @@ public:
 	virtual void bfmeWindowManagerSlot60();
 	virtual void bfmeWindowManagerSlot64();
 	virtual void bfmeWindowManagerSlot68();
-	virtual WindowLayout *winCreateLayout(BFMERetailAsciiString filename);
+	virtual WindowLayout *winCreateLayout(AsciiString filename);
 };
 
 extern GameWindowManager *TheWindowManager;
@@ -88,7 +70,7 @@ void CreateLANGameInfoWindow(GameWindow *sizeAndPosWin)
 {
 	if (!gameInfoWindowLayout)
 		gameInfoWindowLayout = TheWindowManager->winCreateLayout(
-			BFMERetailAsciiString("Menus/GameInfoWindow.wnd"));
+			AsciiString("Menus/GameInfoWindow.wnd"));
 
 	gameInfoWindowLayout->runInit();
 	gameInfoWindowLayout->bringForward();

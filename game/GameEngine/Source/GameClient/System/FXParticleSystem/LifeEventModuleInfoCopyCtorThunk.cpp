@@ -2,23 +2,7 @@
 
 // Open-BFME5: LifeEventModuleInfo copy constructor.
 
-template <typename Character>
-class StringBase
-{
-private:
-	friend class BFMERetailAsciiString;
-	StringBase(const StringBase &);
-public:
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString(const BFMERetailAsciiString &that)
-		: StringBase<char>(that)
-	{
-	}
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 namespace FXParticleSystem
 {
@@ -44,7 +28,7 @@ public:
 	virtual ~LifeEventModuleInfo();
 
 private:
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	LifeEventValueBlock m_values;
 	unsigned int m_eventType;
 };

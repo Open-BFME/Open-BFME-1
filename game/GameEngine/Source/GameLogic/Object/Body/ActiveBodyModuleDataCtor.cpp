@@ -1,7 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?set@BFMERetailAsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
+#pragma comment(linker, "/alternatename:?set@AsciiString@@QAEXPBDH@Z=?set@?$StringBase@D@@QAEXPBDH@Z")
 // Open-BFME: ActiveBodyModuleData's constructor, retail 0x0020F7C0, 230 bytes.
 //
 // The BFME1 module data is much wider than the Zero Hour twin, and every offset
@@ -31,8 +29,6 @@
 // spelled the way those two inline accessors compile.
 
 #include "../../../../Include/Common/ScalarTypes.h"
-
-
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Rva00113AB0Noop@ModuleData@@UAEXXZ" )() throw( ... );
@@ -78,33 +74,15 @@ class FXList;
 
 // The retail string: m_data points at a block whose length word sits at +4 and
 // whose characters start at +8; a null m_data reads as the empty literal.
-class BFMERetailAsciiString
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+template <> inline bool StringBase<char>::isEmpty() const
 {
-public:
-	BFMERetailAsciiString() : m_data(0) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-	// retail StringBase<char>::set, the two-argument setter the ledger already
-	// pins at 0x00887D20
-	void set(const char *text, int length);
-
-	// The two attribute-modifier names are emptied through the release body:
-	// retail's StringBase<char>::clear() IS that body (the ledger carries
-	// ?clear@?$StringBase@D@@QAEXXZ and ?releaseBuffer@BFMERetailAsciiString on
-	// the same 0x00887940), so the public releaseBuffer spelling already pinned
-	// for this class is the one used here.
-	void releaseBuffer(void);
-
-	const char *str(void) const { return m_data ? m_data + 8 : ""; }
-
-	bool isNotEmpty(void) const
-	{
-		return m_data != 0 && *(const unsigned short *)(m_data + 4) != 0;
-	}
-
-private:
-	char *m_data;
-};
+	return !m_data || !m_data->length;
+}
+template <> inline bool StringBase<char>::isNotEmpty() const
+{
+	return m_data && m_data->length;
+}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/FXList.h
 class FXListStore
@@ -124,7 +102,7 @@ class BodyModuleGlobalDataView
 {
 public:
 	unsigned char m_head[0xAA4];
-	BFMERetailAsciiString m_defaultUnitHealingBuffFxList;	///< retail +0xAA4
+	AsciiString m_defaultUnitHealingBuffFxList;	///< retail +0xAA4
 };
 
 extern FXListStore *TheFXListStore;
@@ -161,9 +139,9 @@ private:
 	UnsignedInt m_recoveryTime;									///< +0x24
 	Bool m_useDefaultDamageSettings;								///< +0x28
 
-	BFMERetailAsciiString m_grabObject;						///< +0x2C
-	BFMERetailAsciiString m_damagedAttributeModifier;			///< +0x30
-	BFMERetailAsciiString m_reallyDamagedAttributeModifier;		///< +0x34
+	AsciiString m_grabObject;						///< +0x2C
+	AsciiString m_damagedAttributeModifier;			///< +0x30
+	AsciiString m_reallyDamagedAttributeModifier;		///< +0x34
 	const FXList *m_grabFX;									///< +0x38
 	Real m_grabDamage;											///< +0x3C
 	Real m_grabOffsetX;											///< +0x40
@@ -205,7 +183,7 @@ ActiveBodyModuleData::ActiveBodyModuleData()
 	m_dodgePercent = 0.0f;
 	m_useDefaultDamageSettings = true;
 
-	m_grabObject.set("EntThrownBuildingRock", 21);
+	m_grabObject.StringBase<char>::set("EntThrownBuildingRock", 21);
 
 	m_grabFX = 0;
 	m_healingBuffFx = 0;
@@ -213,8 +191,8 @@ ActiveBodyModuleData::ActiveBodyModuleData()
 	m_grabOffsetX = 0.0f;
 	m_grabOffsetY = 0.0f;
 
-	m_damagedAttributeModifier.releaseBuffer();
-	m_reallyDamagedAttributeModifier.releaseBuffer();
+	m_damagedAttributeModifier.clear();
+	m_reallyDamagedAttributeModifier.clear();
 
 	if (((BodyModuleGlobalDataView *)TheWritableGlobalData)
 		->m_defaultUnitHealingBuffFxList.isNotEmpty()) {

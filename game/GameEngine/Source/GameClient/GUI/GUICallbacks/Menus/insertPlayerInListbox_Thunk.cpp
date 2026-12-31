@@ -1,10 +1,9 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // BFME's lobby displays the base player name with the preorder and rank icons.
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 
+#include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 template <typename T>
 inline const T &min(const T &left, const T &right)
@@ -13,28 +12,6 @@ inline const T &min(const T &left, const T &right)
 }
 
 #include "string_base.h"
-
-class AsciiString
-{
-protected:
-	void *m_data;
-};
-
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	void releaseBuffer();
-};
-
-// Destroys through a differently named helper so this TU emits no colliding
-// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString(const char *text) : BFMERetailAsciiString(text) {}
-	~BfmeRetString() { releaseBuffer(); }
-};
 
 class UnicodeString : private StringBase<unsigned short>
 {
@@ -199,7 +176,7 @@ static Int insertPlayerInListbox(const PlayerInfo &info, Int color)
 
 	const Image *preorderImg;
 	{
-		BfmeRetString imageName("OfficersClubsmall");
+		AsciiString imageName("OfficersClubsmall");
 		preorderImg = TheMappedImageCollection->findImageByName(imageName);
 	}
 	Int w = preorderImg ? preorderImg->m_imageWidth : 10;

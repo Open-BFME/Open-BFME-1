@@ -1,48 +1,18 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/stringinline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/shims/functionlexicon /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Retail 0x0046A870 creates and annotates the script main window.
 
 #include <list>
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-
 // g_bfmeEmptyAE is the pooled empty string at 0x0107388B (dir32_addresses.csv,
 // ?g_bfmeEmptyAE@@3QBDB).  0x00418F52 is the matched 5-byte ILT thunk
 // ?j_00018f52@@YAXXZ (functions.csv), used here as a function-pointer value.
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
 extern "C" const char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define g_bfmeEmptyAE __identifier("?g_bfmeEmptyAscii@@3QBDB")
 extern "C" void __identifier("?newLocomotor@Rva00465AB0LocomotorStore@@QBEPAVLocomotor@@PBVLocomotorTemplate@@@Z")() throw(...);
-
-template <typename T> class StringBase
-{
-	friend class AsciiString;
-	friend class UnicodeString;
-public:
-	struct Data
-	{
-		int m_refCount;
-		int m_length;
-		T m_text[ 1 ];
-	};
-
-	StringBase() : m_data( 0 ) {}
-private:
-	StringBase( const StringBase<T> &other );
-public:
-	~StringBase() {}
-	void set( const StringBase<T> &other );
-	void concat( const T *text, int length );
-
-	Data *m_data;
-};
-
-class BFMERetailAsciiString
-{
-public:
-	void releaseBuffer();
-};
 
 class UnicodeString;
 
@@ -52,19 +22,6 @@ class StringBaseG
 
 	private:
 	void releaseBuffer();
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString() : StringBase<char>() {}
-	AsciiString( const AsciiString &other ) : StringBase<char>( other ) {}
-	~AsciiString() { ((BFMERetailAsciiString *)this)->releaseBuffer(); }
-	void concat( const char *text, int length );
-	const char *str() const
-	{
-		return m_data ? (const char *)((const char *)m_data + 8) : g_bfmeEmptyAE;
-	}
 };
 
 class UnicodeString : private StringBase<UnsignedShort>
@@ -77,10 +34,6 @@ public:
 };
 
 #include "../../../Include/Common/NameKeyType.h"
-
-
-
-
 
 class NameKeyGenerator
 {
@@ -197,7 +150,6 @@ extern GameWindowManager *TheWindowManager;
 #pragma comment(linker, "/alternatename:?rva00105480@FunctionLexicon@@QAEPAXW4NameKeyType@@W4TableIndex@1@@Z=?j_00015a28@@YAXXZ")
 #pragma comment(linker, "/alternatename:?findFunction@FunctionLexicon@@IAEPAXW4NameKeyType@@W4TableIndex@1@@Z=?j_00025cd4@@YAXXZ")
 #pragma comment(linker, "/alternatename:?winSetText@GameWindow@@QAEHVUnicodeString@@@Z=?winSetText@GameWindow@@UAEHVUnicodeString@@@Z")
-#pragma comment(linker, "/alternatename:??1?$StringBase@D@@QAE@XZ=?releaseBuffer@BFMERetailAsciiString@@AAEXXZ")
 #pragma comment(linker, "/alternatename:??1?$StringBase@G@@QAE@XZ=?releaseBuffer@StringBaseG@@AAEXXZ")
 #pragma comment(linker, "/alternatename:?push_back@?$list@PAVGameWindow@@V?$allocator@PAVGameWindow@@@std@@@std@@QAEXABQAVGameWindow@@@Z=?j_000452a0@@YAXXZ")
 
@@ -244,7 +196,7 @@ GameWindow *Rva0046A870Manager::createMainWindow( const AsciiString &filename,
 	StringBase<char> *storedName = &result->m_name;
 	storedName->set( *(const StringBase<char> *)&filename );
 	AsciiString name( filename );
-	name.concat( ":MainWindow", 0xb );
+	name.StringBase<char>::concat( ":MainWindow", 0xb );
 	UnicodeString title;
 	title.translate( name );
 	window->GameWindow::winSetText( title );

@@ -9,13 +9,14 @@
 // the shared empty-string literal at VA 0x0107301C, and a flag byte) is
 // filled through INI::initFromINI with the table at VA 0x010ED1A0 and handed
 // to the instance's append routine (thunk 0x00449B48); the AsciiString uses
-// the retail BFMERetailAsciiString/StringBase<char> shim already landed in
+// the retail AsciiString/StringBase<char> shim already landed in
 // game/GameEngine/Source/Common/BfmeConv534.cpp (ctor at 0x00888BC0,
 // releaseBuffer at 0x00887940).  Address-derived names.
 
 #include "../../../Include/Common/ScalarTypes.h"
 #include "../../../Include/Common/FieldParse.h"
 
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class INIException
 {
@@ -37,27 +38,6 @@ public:
 
 extern const char g_Rva0107301CEmptyString[];
 
-class BFMERetailAsciiString;
-
-template <typename T> class StringBase
-{
-	friend class BFMERetailAsciiString;
-
-private:
-	StringBase( const T *text );
-	StringBase( const StringBase &other );
-	void releaseBuffer();
-	void *m_data;
-};
-
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	BFMERetailAsciiString( const char *text ) : StringBase<char>( text ) {}
-	BFMERetailAsciiString( const BFMERetailAsciiString &other ) : StringBase<char>( other ) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-};
-
 class Rva003B82D0Record
 {
 public:
@@ -65,7 +45,7 @@ public:
 	virtual ~Rva003B82D0Record() {}
 
 private:
-	BFMERetailAsciiString m_token;
+	AsciiString m_token;
 	bool m_flag08;
 };
 

@@ -1,5 +1,3 @@
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // BFME StealthUpdate::changeVisualDisguise, retail 0x002AC620..0x002ACA5D.
 // StealthUpdate::update calls through ILT0x000378DF. Actual destructor is
 // 0x002AC070, reached from deleting destructor0x002ACD50 viaILT0x0003EFC7.
@@ -7,9 +5,9 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
-
-
 #include "../../../../../Libraries/Include/Lib/Coord3D.h"
+
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Matrix3D;
 
@@ -28,27 +26,10 @@ class Team;
 
 class AudioEventRTS;
 
-
-template <class T> class StringBase
-{
-	protected:
-	StringBase(const T *text);
-	StringBase(const StringBase<T> &other);
-	T *m_data;
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-	AsciiString(const char *text) : StringBase<char>(text) {}
-	AsciiString(const AsciiString &other) : StringBase<char>(other) {}
-};
-
 // The interned empty AsciiString at retail 0x01336E50, defined by
 // game/GameEngine/Source/Common/Bfme/Rva00C6DC10StaticInit.cpp.
 extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
 #define Rva01336E50EmptyString __identifier("?TheEmptyString@AsciiString@@2V1@A")
-
 
 class AIUpdateInterface;
 
@@ -143,11 +124,6 @@ public:
 
 #include "../../../../Include/Common/Enums/Relationship.h"
 
-
-
-
-
-
 class Player
 {
 public:
@@ -198,9 +174,6 @@ public:
 extern GameClient *TheGameClient;
 
 #include "../../../../Include/Common/Enums/DrawableStatus.h"
-
-
-
 
 class BFMEThingFactory
 {
@@ -277,16 +250,6 @@ public:
 // this TU's view of it.
 class AudioManager;
 extern AudioManager *TheAudio;
-
-class BFMERetailAsciiString : public AsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text) : AsciiString(text) {}
-	BFMERetailAsciiString(const BFMERetailAsciiString &other)
-		: AsciiString(other) {}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-	void releaseBuffer();
-};
 
 class AudioEventRTS
 {
@@ -405,7 +368,7 @@ void StealthUpdate::changeVisualDisguise()
 			}
 
 			AudioEventRTS sound = *draw->getPerUnitSound(
-				BFMERetailAsciiString("DisguiseStarted"));
+				AsciiString("DisguiseStarted"));
 			sound.setObjectID(self->getID());
 			((AudioClient *)TheAudio)->addAudioEvent(&sound);
 		}
@@ -447,12 +410,12 @@ void StealthUpdate::changeVisualDisguise()
 			AudioEventRTS sound(Rva01336E50EmptyString, 0);
 			if (successfulReveal)
 			{
-				BFMERetailAsciiString eventName("DisguiseRevealedSuccess");
+				AsciiString eventName("DisguiseRevealedSuccess");
 				sound = *draw->getPerUnitSound(eventName);
 			}
 			else
 			{
-				BFMERetailAsciiString eventName("DisguiseRevealedFailure");
+				AsciiString eventName("DisguiseRevealedFailure");
 				sound = *draw->getPerUnitSound(eventName);
 			}
 			sound.setObjectID(self->getID());

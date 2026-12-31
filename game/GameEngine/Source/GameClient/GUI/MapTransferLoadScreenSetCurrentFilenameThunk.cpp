@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // MapTransferLoadScreen::setCurrentFilename(AsciiString), legacy GUI body.
 // Matches the readable LoadScreen method and MapTransfer vtable family;
 // no direct retail caller is asserted. The ret 4 at RVA 0x00492097 ends
@@ -8,64 +6,17 @@
 // The retail object uses the BFME eight-byte string header and keeps the
 // filename text window at this+0xB0, rather than the ZH header's offset.
 
-
 #include "../../../Include/Common/ScalarTypes/WideChar.h"
 
 // The shared empty-string sentinels (targets/game/reverse/symbols.csv:
 // _g_bfmeEmptyAscii at 0x0107388B, ?BFMEEmptyUnicodeString at 0x0107388C).  A
 // null StringBase reads them instead of a literal image address.
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
 extern "C" const char g_bfmeEmptyAscii[];
 extern const unsigned short BFMEEmptyUnicodeString;
 
-class AsciiString;
 class UnicodeString;
-
-class BFMERetailAsciiString
-{
-    friend class AsciiString;
-
-private:
-    void releaseBuffer();
-};
-
-template <typename T>
-class StringBase
-{ friend class AsciiString;
-    friend class UnicodeString;
-
-protected:
-private:
-    StringBase() : m_data(0) {}
-protected:
-private:
-    StringBase(const StringBase &other);
-protected:
-    ~StringBase() {}
-
-    void *m_data;
-
-private:
-    void releaseBuffer();
-};
-
-class AsciiString : private StringBase<char>
-{
-public:
-    AsciiString() : StringBase<char>() {}
-    AsciiString(const AsciiString &other)
-        : StringBase<char>(*reinterpret_cast<const StringBase<char> *>(&other)) {}
-    ~AsciiString()
-    {
-        reinterpret_cast<BFMERetailAsciiString *>(this)->releaseBuffer();
-    }
-
-    const char *str() const
-    {
-        if (m_data)
-            return reinterpret_cast<const char *>(m_data) + 8;
-        return g_bfmeEmptyAscii;
-    }
-};
 
 class UnicodeString : private StringBase<WideChar>
 {

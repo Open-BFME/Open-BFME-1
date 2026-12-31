@@ -7,6 +7,8 @@
 // 0x0001F94C, slot 4 reaches reset through 0x0001793B. init clears the two owned collections, releases the current region name,
 // and empties the two POD vectors at +0x84 and +0x94.
 
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+
 extern "C" __declspec(dllimport) void * __cdecl memmove(
 	void *destination, const void *source, unsigned int bytes);
 
@@ -18,23 +20,7 @@ extern "C" void _ReadWriteBarrier(void);
 class Gen_003C0EF0 { public: void bfmeClear(); };
 class Gen_003C0F70 { public: void bfmeClear(); };
 
-template <typename T>
-class StringBase
-{
-	friend class BFMERetailAsciiString;
-
-private:
-	void releaseBuffer();
-
-	void *m_data;
-};
-
 // Retail calls StringBase<char>::releaseBuffer 0x00887940 directly.
-class BFMERetailAsciiString : private StringBase<char>
-{
-public:
-	using StringBase<char>::releaseBuffer;
-};
 
 template <typename T>
 struct BfmeVector
@@ -81,7 +67,7 @@ private:
 	unsigned char m_at2C;
 	unsigned char m_at2D;
 	unsigned char m_unmodelled2E[2];
-	BFMERetailAsciiString m_currentRegionName;
+	AsciiString m_currentRegionName;
 	int m_at34;
 	BfmeVector<unsigned short> m_at38;
 	unsigned char m_at44;
@@ -122,7 +108,7 @@ void LivingWorldLogic::init()
 	m_at80 = 0;
 	m_at44 = 0;
 	m_at74 = 1;
-	m_currentRegionName.releaseBuffer();
+	m_currentRegionName.clear();
 
 	m_at38.m_finish = bfmeCopyTrivial(
 		m_at38.m_start, m_at38.m_finish, m_at38.m_finish);

@@ -14,22 +14,15 @@ struct StringData
 	char m_text[1];
 };
 
-class BFMERetailAsciiString
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
+template <> inline bool StringBase<char>::isEmpty() const
 {
-public:
-	BFMERetailAsciiString(const char *text);
-	BFMERetailAsciiString(const BFMERetailAsciiString &other);
-	~BFMERetailAsciiString();
-
-	bool isNotEmpty() const
-	{
-		const StringData *data = *(const StringData * const *)this;
-		return data != 0 && data->m_length != 0;
-	}
-
-private:
-	void *m_data;
-};
+	return !m_data || !m_data->length;
+}
+template <> inline bool StringBase<char>::isNotEmpty() const
+{
+	return m_data && m_data->length;
+}
 
 class BfmeAsciiStringArg : public AsciiString
 {
@@ -117,8 +110,8 @@ public:
 	virtual void rva004916D0(int unused);
 
 private:
-	BFMERetailAsciiString m_first;
-	BFMERetailAsciiString m_second;
+	AsciiString m_first;
+	AsciiString m_second;
 };
 
 extern ImageCollection *TheMappedImageCollection;
