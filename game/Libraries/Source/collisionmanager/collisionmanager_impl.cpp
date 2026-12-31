@@ -1,23 +1,178 @@
-// cl: /O2 /Ob1
-// Retail 0x009A36F0 (?d_009a36f0@@YAXXZ, dump d_0099d0c0.asm).
-// Full control-flow decode (verified against tools/dis_retail.py):
-//   this = ebx (a large object; the only fields it touches are a list-head
-//   pointer at +8 and a flag byte at +0xC06D -- both address-derived, no
-//   semantic class identity proven).
-//   param (edi, the one stack arg, ret 4) exposes two virtual slots: +0x18
-//   (void f(int), called with 0) and +0x1c (returns a "thing" pointer).
-//   If param is null, or the +0x1c call returns null, the function is a
-//   no-op.  Otherwise it calls param->slot18(0), then:
-//     - if this->m_flag is set: link `thing` into the doubly-linked list
-//       rooted at this+8 (same back-slot/next idiom as the landed
-//       Rva009A3770HashChainInsert.cpp), unless it is already linked
-//       (thing->m_10 != 0), then zero thing->m_4;
-//     - else: call the still-dump unlinker at 0x009A3630 (ecx=this), the
-//       matched dtor ??1Rva009A45A0CollisionData@@QAE@XZ on `thing`, then
-//       operator delete(thing).
-// callees: 0x009A3630 (dump, pinned below as unlinkChain), 0x009A2390
-// (matched CollisionData dtor), 0x00881EB0 (operator delete).
-// landed neighbour Rva009A3770HashChainInsert.cpp supplies the link idiom.
+// cl: /O2 /Ob1 /MD /EHsc /DNDEBUG /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
+// stlport
+#define _BFME_RETAIL_TREE_INSERT_LAYOUT
+
+// Collision manager implementation. WorldBuilder VA 0x012860A0 names this file.
+// 0x009A36F0 detaches the source and defers removal when the manager is busy.
+// 0x009A3630 unlinks the record from its pair chains.
+#include <string.h>
+#pragma intrinsic(memcpy,memset)
+
+struct BfmeHolderZT
+{
+	BfmeHolderZT *m_bfmeFirst;		// 0x0
+};
+
+struct BfmeNodeZT
+{
+	unsigned char m_bfmeHead[0x2c];		// 0x00
+	BfmeHolderZT *m_bfmeBefore;		// 0x2c
+	BfmeNodeZT *m_bfmeAfter;		// 0x30
+};
+
+class BfmeListZT
+{
+public:
+	void bfmeFreeZT(BfmeNodeZT *node);
+
+private:
+	unsigned char m_bfmeHead[0xadec];	// 0x0000
+	BfmeNodeZT *m_bfmeSpare;		// 0xadec
+	unsigned char m_bfmeGap[4];		// 0xadf0
+	BfmeNodeZT *m_bfmeAt;			// 0xadf4
+};
+
+void BfmeListZT::bfmeFreeZT(BfmeNodeZT *node)
+{
+	if (m_bfmeAt == node)
+		m_bfmeAt = m_bfmeAt->m_bfmeAfter;
+
+	if (node->m_bfmeAfter != 0)
+		node->m_bfmeAfter->m_bfmeBefore = node->m_bfmeBefore;
+
+	node->m_bfmeBefore->m_bfmeFirst = (BfmeHolderZT *)node->m_bfmeAfter;
+	node->m_bfmeBefore = 0;
+	node->m_bfmeAfter = m_bfmeSpare;
+	m_bfmeSpare = node;
+}
+
+// Retail 0x009A3200 frees every node through the global
+// allocator at 0x00881EB0, which is the game's
+// operator delete(void *) defined in game/Libraries/Source/WWVegas/WWLib/
+// mem_ops.cpp, so the call is spelled with the real operator.
+
+struct BfmeNodeVMN
+{
+	char m_bfmePad00[0x30];
+	BfmeNodeVMN *m_bfme30;
+};
+
+class BfmeTableVMN
+{
+public:
+	void bfmeClearVMN() throw();
+	BfmeNodeVMN *m_bfme00[0x2b7b];
+	BfmeNodeVMN *m_bfmeadec;
+};
+
+void BfmeTableVMN::bfmeClearVMN() throw()
+{
+	unsigned i;
+	BfmeNodeVMN *p;
+
+	for (i = 0; i < 0x2b7b; ++i)
+	{
+		p = m_bfme00[i];
+		while (p != 0)
+		{
+			BfmeNodeVMN *n = p->m_bfme30;
+
+			::operator delete(p);
+			p = n;
+		}
+	}
+
+	p = m_bfmeadec;
+	while (p != 0)
+	{
+		BfmeNodeVMN *n = p->m_bfme30;
+
+		::operator delete(p);
+		p = n;
+	}
+}
+
+// ?insert@Rva009A3770HashTable@@QAEPAURva009A3770Node@@PAU2@@Z
+extern "C" void *__cdecl memcpy(void *d, const void *s, unsigned int n);
+
+void *__cdecl operator new(unsigned int bytes);		// retail 0x00881F30
+
+struct Rva009A3770Node
+{
+	unsigned char m_head[0x2c];
+	void *m_backSlot;
+	Rva009A3770Node *m_next;
+};
+
+class Rva009A3770HashTable
+{
+public:
+	Rva009A3770Node *insert(Rva009A3770Node *src);
+
+	Rva009A3770Node *m_buckets[0x493];
+	Rva009A3770Node *m_freeList;
+};
+
+Rva009A3770Node *Rva009A3770HashTable::insert(Rva009A3770Node *src)
+{
+	Rva009A3770Node *node = m_freeList;
+
+	if (node)
+		m_freeList = node->m_next;
+	else
+		node = (Rva009A3770Node *)operator new(0x34);
+
+	memcpy(node, src, 0x2c);
+
+	unsigned int idx = ((*(unsigned int *)((char *)src + 8) << 16) + *(unsigned int *)((char *)src + 0xc)) % 0x493;
+
+	Rva009A3770Node **slot = &m_buckets[idx];
+	node->m_backSlot = slot;
+
+	Rva009A3770Node *head = *slot;
+	node->m_next = head;
+	if (head)
+		head->m_backSlot = &node->m_next;
+
+	*slot = node;
+
+	return node;
+}
+
+// retail calls 0x00881EB0, the matched operator delete row
+#define bfmeFreeVDB(p) operator delete(p)
+
+struct BfmeNodeVDB
+{
+	char m_bfmePad[0x30];
+	BfmeNodeVDB *m_bfmeNext;
+};
+
+class BfmeThingVDB
+{
+public:
+	void bfmeClearVDB() throw();
+	BfmeNodeVDB *m_bfmeTable[0x493];
+	BfmeNodeVDB *m_bfmeExtra;
+};
+
+void BfmeThingVDB::bfmeClearVDB() throw()
+{
+	for (unsigned i = 0; i < 0x493; ++i) {
+		BfmeNodeVDB *p = m_bfmeTable[i];
+		while (p) {
+			BfmeNodeVDB *next = p->m_bfmeNext;
+			bfmeFreeVDB(p);
+			p = next;
+		}
+	}
+	BfmeNodeVDB *p = m_bfmeExtra;
+	while (p) {
+		BfmeNodeVDB *next = p->m_bfmeNext;
+		bfmeFreeVDB(p);
+		p = next;
+	}
+}
 
 class Rva009A36F0Thing
 {
@@ -222,17 +377,75 @@ public:
 	void bfmeDropXX();
 };
 
+// ?recycleBuckets009A2A50@Rva009A2A50Table@@QAEXXZ
+// Address-qualified identity: retail moves every node from each hash bucket
+// to the table's spare-node chain.  The neighboring constructor and iterator
+// independently establish the 0x2B7B bucket count and +0x30 next link.
+
+struct Rva009A2A50Node
+{
+	unsigned char m_pad00[0x30];
+	Rva009A2A50Node *m_next;
+};
+
 class Rva009A2A50Table
 {
 public:
 	void recycleBuckets009A2A50();
+
+private:
+	Rva009A2A50Node *m_buckets[0x2B7B];
+	Rva009A2A50Node *m_spare;
+};
+
+void Rva009A2A50Table::recycleBuckets009A2A50()
+{
+	for (unsigned int i = 0; i < 0x2B7B; ++i)
+	{
+		Rva009A2A50Node *node = m_buckets[i];
+		while (node != 0)
+		{
+			Rva009A2A50Node *next = node->m_next;
+			node->m_next = m_spare;
+			m_spare = node;
+			node = next;
+		}
+		m_buckets[i] = 0;
+	}
+}
+
+struct Rva009A2B80Node
+{
+    char m_padding00[0x30];
+    Rva009A2B80Node * volatile m_next;
 };
 
 class Rva009A2B80Owner
 {
 public:
-	void clear();
+    void clear();
+
+private:
+    Rva009A2B80Node *m_buckets[0x493];
+    Rva009A2B80Node * volatile m_freeHead;
 };
+
+void Rva009A2B80Owner::clear()
+{
+    for (unsigned int i = 0; i < 0x493; ++i)
+    {
+        Rva009A2B80Node *node = m_buckets[i];
+        while (node)
+        {
+            Rva009A2B80Node *next = node->m_next;
+            node->m_next = m_freeHead;
+            m_freeHead = node;
+            node = next;
+        }
+
+        m_buckets[i] = 0;
+    }
+}
 
 class Rva009A3540PairOwner
 {
@@ -525,7 +738,6 @@ struct SortList
 };
 typedef Rva009A3AD0Endpoint Endpoint;
 
-
 void CollisionManagerImpl::rva009A2750()
 {
 	for (unsigned int k = 0; k < m_axisCount; k++)
@@ -609,5 +821,779 @@ void CollisionManagerImpl::rva009A2750()
 		m_axisHeads[k]->m_prev = 0;
 		for (Endpoint *p = m_axisHeads[k]; p->m_next != 0; p = p->m_next)
 			p->m_next->m_prev = p;
+	}
+}
+
+// Structural BFME recovery, retail 0x009A2960 (29 bytes).
+
+class Rva009A2960
+{
+public:
+	void markState();
+	void markState3();
+
+private:
+	unsigned char m_unmodelled_000[0xC068];
+	unsigned m_state;
+	unsigned char m_flag;
+};
+
+void Rva009A2960::markState()
+{
+	if (m_state != 2)
+	{
+		m_state = 2;
+		m_flag = 1;
+	}
+}
+
+void Rva009A2960::markState3()
+{
+	if (m_state != 3)
+	{
+		m_state = 3;
+		m_flag = 1;
+	}
+}
+
+struct Rva009A2A20Table {
+	int m_slots[0x2b7b];
+	int m_count;
+	int m_first;
+	int m_last;
+	Rva009A2A20Table();
+	void restartAt9A2A90();
+};
+Rva009A2A20Table::Rva009A2A20Table()
+{
+	m_first = 0;
+	m_last = 0;
+	memset(m_slots, 0, sizeof(m_slots));
+	m_count = 0;
+}
+
+void Rva009A2A20Table::restartAt9A2A90()
+{
+	int current = m_slots[0];
+	m_first = 0;
+	m_last = current;
+}
+
+// ?nextNode@Rva009A2AB0Iter@@QAEPAURva009A2AB0Node@@XZ
+struct Rva009A2AB0Node { char m_pad[0x30]; Rva009A2AB0Node* m_next; };
+struct Rva009A2AB0Iter {
+	Rva009A2AB0Node* m_buckets[0x2B7C];
+	int m_index;
+	Rva009A2AB0Node* m_cur;
+	Rva009A2AB0Node* nextNode();
+};
+Rva009A2AB0Node* Rva009A2AB0Iter::nextNode()
+{
+	while (!m_cur) {
+		int i = m_index + 1;
+		if (i == 0x2B7B)
+			return 0;
+		m_index = i;
+		m_cur = m_buckets[i];
+	}
+	Rva009A2AB0Node* n = m_cur;
+	m_cur = n->m_next;
+	return n;
+}
+
+struct Rva009A2B50Table {
+	int m_slots[0x493];
+	int m_count;
+	int m_first;
+	int m_last;
+	Rva009A2B50Table();
+	void restartAt9A2BC0();
+};
+Rva009A2B50Table::Rva009A2B50Table()
+{
+	m_first = 0;
+	m_last = 0;
+	memset(m_slots, 0, sizeof(m_slots));
+	m_count = 0;
+}
+
+void Rva009A2B50Table::restartAt9A2BC0()
+{
+	int current = m_slots[0];
+	m_first = 0;
+	m_last = current;
+}
+
+// ?nextNode@Rva009A2BE0Iter@@QAEPAURva009A2BE0Node@@XZ
+struct Rva009A2BE0Node { char m_pad[0x30]; Rva009A2BE0Node* m_next; };
+struct Rva009A2BE0Iter {
+	Rva009A2BE0Node* m_buckets[0x494];
+	int m_index;
+	Rva009A2BE0Node* m_cur;
+	Rva009A2BE0Node* nextNode();
+};
+Rva009A2BE0Node* Rva009A2BE0Iter::nextNode()
+{
+	while (!m_cur) {
+		int i = m_index + 1;
+		if (i == 0x493)
+			return 0;
+		m_index = i;
+		m_cur = m_buckets[i];
+	}
+	Rva009A2BE0Node* n = m_cur;
+	m_cur = n->m_next;
+	return n;
+}
+
+// ?releaseNode@Rva009A2C30Table@@QAEXPAURva009A2C30Node@@@Z
+struct Rva009A2C30Node { char m_pad[0x2c]; Rva009A2C30Node** m_prevLink; Rva009A2C30Node* m_next; };
+struct Rva009A2C30Table {
+	char m_pad[0x124c];
+	Rva009A2C30Node* m_free;
+	int m_1250;
+	Rva009A2C30Node* m_cur;
+	void releaseNode(Rva009A2C30Node* n);
+};
+void Rva009A2C30Table::releaseNode(Rva009A2C30Node* node)
+{
+	Rva009A2C30Node* cur = m_cur;
+	if (cur == node)
+		m_cur = cur->m_next;
+	if (node->m_next)
+		node->m_next->m_prevLink = node->m_prevLink;
+	*node->m_prevLink = node->m_next;
+	node->m_prevLink = 0;
+	node->m_next = m_free;
+	m_free = node;
+}
+
+//
+// Retail 0x009A2CD0 / 0x009A4090 are byte-identical stdcall list-teardown
+// walks: while the head is non-null, fetch the next link at +0x30, free the
+// head through operator delete (0x00881EB0), and advance. The void __stdcall
+// spelling is what emits the `ret 4` tail (the cdecl/free-function form
+// emits a bare `ret`); the while-loop spelling is what emits retail's
+// `test esi,esi / mov eax,esi / jne +0x10` latch instead of an early-out.
+// IDENTITY IS NOT RECOVERED: the node layout keeps its address token and
+// both twins land under distinct opaque owners (one-identity rule).
+void __cdecl operator delete(void *) throw();
+
+struct Rva009A2CD0Node
+{
+	char m_pad[0x30];
+	void *m_next;
+};
+
+class Rva009A2CD0Owner
+{
+public:
+	static void __stdcall Rva009A2CD0Walk(void *head);
+};
+
+void __stdcall Rva009A2CD0Owner::Rva009A2CD0Walk(void *head)
+{
+	void *cur = head;
+	while (cur != 0)
+	{
+		void *next = ((Rva009A2CD0Node *)cur)->m_next;
+		operator delete(cur);
+		cur = next;
+	}
+}
+
+struct Rva009A4090Node
+{
+	char m_pad[0x30];
+	void *m_next;
+};
+
+class Rva009A4090Owner
+{
+public:
+	static void __stdcall Rva009A4090Walk(void *head);
+};
+
+void __stdcall Rva009A4090Owner::Rva009A4090Walk(void *head)
+{
+	void *cur = head;
+	while (cur != 0)
+	{
+		void *next = ((Rva009A4090Node *)cur)->m_next;
+		operator delete(cur);
+		cur = next;
+	}
+}
+
+// ?find@Rva009A3250Table@@QAEPAURva009A3250Node@@PAURva009A3250Key@@@Z
+// Address-derived hash-bucket lookup: hash = ((key->m_8 << 16) + key->m_c) %
+// 0x2B7B, walk the chain at bucket[hash] via m_30, matching on (m_8, m_c).
+struct Rva009A3250Node
+{
+	unsigned char m_pad0[8];
+	unsigned m_8;
+	unsigned m_c;
+	unsigned char m_pad10[0x30 - 0x10];
+	Rva009A3250Node* m_30;
+};
+
+struct Rva009A3250Key
+{
+	unsigned char m_pad0[8];
+	unsigned m_8;
+	unsigned m_c;
+};
+
+struct Rva009A3250Table
+{
+	Rva009A3250Node* m_buckets[0x2b7b];
+
+	Rva009A3250Node* find(Rva009A3250Key* key);
+};
+
+Rva009A3250Node* Rva009A3250Table::find(Rva009A3250Key* key)
+{
+	unsigned h = ((key->m_8 << 16) + key->m_c) % 0x2b7b;
+
+	Rva009A3250Node* node = m_buckets[h];
+	while (node)
+	{
+		if (node->m_8 == key->m_8 && node->m_c == key->m_c)
+			return node;
+		node = node->m_30;
+	}
+	return 0;
+}
+
+// ?insertNode@Rva009A3290Owner@@QAEPAXPBX@Z
+#pragma intrinsic(memcpy)
+
+struct Rva009A3290Node
+{
+	int m_data[11];
+	void **m_back;
+	Rva009A3290Node *m_next;
+};
+
+struct Rva009A3290Owner
+{
+	Rva009A3290Node *m_buckets[0x2B7B];
+	Rva009A3290Node *m_freeHead;
+
+	void *insertNode( const void *src );
+};
+
+void *Rva009A3290Owner::insertNode( const void *src )
+{
+	Rva009A3290Node *node;
+	if( m_freeHead )
+	{
+		node = m_freeHead;
+		m_freeHead = node->m_next;
+	}
+	else
+	{
+		node = (Rva009A3290Node *)operator new( 0x34 );
+	}
+	memcpy( node, src, 0x2C );
+	unsigned int h = ( *(const unsigned int *)( (const char *)src + 8 ) << 16 )
+		+ *(const unsigned int *)( (const char *)src + 0xC );
+	unsigned int index = h % 0x2B7B;
+	Rva009A3290Node **bucket = &m_buckets[ index ];
+	node->m_back = (void **)bucket;
+	Rva009A3290Node *old = *bucket;
+	node->m_next = old;
+	if( old )
+		old->m_back = (void **)&node->m_next;
+	*bucket = node;
+	return node;
+}
+
+// Address-derived identity: a two-key decrement/removal operation. The owning
+// class is unknown; the verified layout is represented by explicit offsets.
+// rva009A3960 is the matching two-key add (Open-BFME-2 0x00759490, a
+// byte-identical body there; WorldBuilder places both in collisionmanager_impl).
+
+void *__cdecl operator new(unsigned int bytes);
+
+struct Rva009A3540PairNode
+{
+    struct Link
+    {
+        Link **backlink;
+        Link *next;
+
+    };
+
+    unsigned char pad00[8];
+    unsigned int key0;
+    unsigned int key1;
+    unsigned int counter;
+    Link link14;
+    unsigned int pad1c;
+    Link link20;
+    unsigned char pad28[8];
+    Rva009A3540PairNode *next;
+};
+
+struct Rva009A3540OpaqueOwner
+{
+    unsigned char pad00[0x18];
+    Rva009A3540PairNode *buckets[0x2b7b];
+};
+
+void Rva009A3540PairOwner::removePair(Rva009A3540OpaqueOwner *a,
+                                      Rva009A3540OpaqueOwner *b)
+{
+    unsigned int aGroup = *(unsigned int *)((char *)a + 0xa0);
+    if (aGroup != 0 &&
+        aGroup == *(unsigned int *)((char *)b + 0xa0))
+        return;
+
+    if (*(unsigned int *)((char *)a + 0x9c) >
+        *(unsigned int *)((char *)b + 0x9c))
+    {
+        Rva009A3540OpaqueOwner *swap = a;
+        a = b;
+        b = swap;
+    }
+    unsigned int aId = *(unsigned int *)((char *)a + 0x9c);
+    unsigned int bId = *(unsigned int *)((char *)b + 0x9c);
+
+    unsigned int hash = (aId << 16) + bId;
+    unsigned int bucket = hash % 0x2b7b;
+    Rva009A3540PairNode *node = ((Rva009A3540PairNode **)((char *)this + 0x18))[bucket];
+    while (node != 0 && (node->key0 != aId || node->key1 != bId))
+        node = *(Rva009A3540PairNode **)((char *)node + 0x30);
+    if (node == 0)
+        return;
+
+    if (node->counter == *(unsigned int *)((char *)this + 0xc068))
+    {
+        unsigned char keyRecord[44];
+        *(unsigned int *)(keyRecord + 8) = aId;
+        *(unsigned int *)(keyRecord + 0xc) = bId;
+        ((Rva009A3300HashTable *)((char *)this + 0xae10))->remove(
+            (Rva009A3300Node *)keyRecord);
+    }
+
+    --node->counter;
+    if (node->counter != 0)
+        return;
+
+    if (node->link14.next)
+        node->link14.next->backlink = node->link14.backlink;
+    *node->link14.backlink = node->link14.next;
+    // Capture the second link before clearing the first, as in retail.
+    Rva009A3540PairNode::Link *next = node->link20.next;
+    node->link14.backlink = 0;
+    if (next)
+        next->backlink = node->link20.backlink;
+    *node->link20.backlink = node->link20.next;
+    node->link20.backlink = 0;
+    ((BfmeListZT *)((char *)this + 0x18))->bfmeFreeZT((BfmeNodeZT *)node);
+}
+
+// Retail 0x009A3960 (363 bytes): find the pair node for (a, b) or take one
+// from the free list at +0xae04 (operator new(0x34) when empty), link it into
+// its bucket and onto both owners' lists at +0x20; an existing node's counter
+// is bumped and, on reaching the limit at +0xc068, the pair is queued in the
+// table at +0xae10. The no-op conditionals are the shape that reproduces
+// retail's register choice (as in Open-BFME-2's matched copy).
+void Rva009A3540PairOwner::rva009A3960(Rva009A3540OpaqueOwner *a,
+                                       Rva009A3540OpaqueOwner *b)
+{
+    unsigned int aGroup = (1 ? (*(unsigned int *)((char *)a + 0xa0))
+                             : (*(unsigned int *)((char *)a + 0xa0)));
+    if (aGroup != 0 &&
+        aGroup == *(unsigned int *)((char *)b + 0xa0))
+        return;
+
+    if (*(unsigned int *)((char *)a + 0x9c) >
+        *(unsigned int *)((char *)b + 0x9c))
+    {
+        Rva009A3540OpaqueOwner *swap = a;
+        a = b;
+        b = swap;
+    }
+
+    unsigned int aId = *(unsigned int *)((char *)a + 0x9c);
+    unsigned int bId = *(unsigned int *)((char *)b + 0x9c);
+    unsigned int bucket = ((aId << 16) + bId) % 0x2b7b;
+
+    unsigned char buf[44];
+    *(unsigned int *)(buf + 8) = aId;
+    *(unsigned int *)(buf + 0xc) = bId;
+    Rva009A3540PairNode *node =
+        ((Rva009A3540PairNode **)((char *)this + 0x18))[(bucket ? bucket : bucket)];
+    while (node != 0 && (node->key0 != aId || node->key1 != bId))
+        node = *(Rva009A3540PairNode **)((char *)node + 0x30);
+    if (node == 0)
+    {
+        *(unsigned int *)(buf + 0x10) = 1;
+        *(Rva009A3540OpaqueOwner **)buf = a;
+        *(Rva009A3540OpaqueOwner **)(buf + 4) = b;
+
+        Rva009A3540PairNode *fresh = *(Rva009A3540PairNode **)((char *)this + 0xae04);
+        if (fresh != 0)
+            *(Rva009A3540PairNode **)((char *)this + 0xae04) =
+                *(Rva009A3540PairNode **)((char *)fresh + 0x30);
+        else
+            fresh = (Rva009A3540PairNode *)operator new(0x34);
+
+        memcpy(fresh, buf, 0x2c);
+
+        Rva009A3540PairNode **slot =
+            &((Rva009A3540PairNode **)((char *)this + 0x18))[(bucket ? bucket : bucket)];
+        *(Rva009A3540PairNode ***)((char *)fresh + 0x2c) = slot;
+
+        Rva009A3540PairNode *old = *slot;
+        fresh->next = old;
+        if (old != 0)
+            *(Rva009A3540PairNode ***)((char *)old + 0x2c) = &fresh->next;
+        *slot = fresh;
+
+        Rva009A3540PairNode::Link **headA =
+            (Rva009A3540PairNode::Link **)((char *)a + 0x20);
+        fresh->link14.backlink = headA;
+        Rva009A3540PairNode::Link *oldA = *headA;
+        fresh->link14.next = oldA;
+        if (oldA != 0)
+            oldA->backlink = &fresh->link14.next;
+        *headA = &fresh->link14;
+
+        Rva009A3540PairNode::Link **headB =
+            (Rva009A3540PairNode::Link **)((char *)b + 0x20);
+        fresh->link20.backlink = headB;
+        Rva009A3540PairNode::Link *oldB = *headB;
+        fresh->link20.next = oldB;
+        if (oldB != 0)
+            oldB->backlink = &fresh->link20.next;
+        *headB = &fresh->link20;
+
+        *(Rva009A3540PairNode **)((char *)fresh + 0x28) = fresh;
+        fresh->pad1c = (unsigned int)fresh;
+        return;
+    }
+
+    unsigned int count = ++node->counter;
+    if (count != *(unsigned int *)((char *)this + 0xc068))
+        return;
+
+    *(unsigned int *)(buf + 0x10) = 0;
+    *(unsigned int *)(buf + 0xc) = bId;
+    *(Rva009A3540OpaqueOwner **)buf = a;
+    *(Rva009A3540OpaqueOwner **)(buf + 4) = b;
+    *(unsigned int *)(buf + 8) = aId;
+    ((Rva009A3770HashTable *)((char *)this + 0xae10))->insert((Rva009A3770Node *)buf);
+}
+
+// The retail body conditionally frees its receiver without changing fields.
+class Rva009A3860Owner
+{
+public:
+	Rva009A3860Owner *destroyAt9A3860(unsigned int flags);
+};
+
+Rva009A3860Owner *Rva009A3860Owner::destroyAt9A3860(unsigned int flags)
+{
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
+// Retail 0x009A4620, 127 bytes. Address-derived owner; the list nodes
+// have the existing CollisionData destructor identity at 0x009A2390.
+// The two embedded table clear bodies (0x009A3200 and 0x009A4290)
+// only unlink nodes and call scalar operator delete at 0x00881EB0.
+// Their non-throwing release contract lets normal member destruction
+// reproduce the retail EH state without artificial state manipulation.
+
+class Rva009A4620Param
+{
+public:
+	unsigned char m_pad00[4];
+	void *m_child;
+};
+
+class Rva009A4620VMNView
+{
+public:
+	~Rva009A4620VMNView()
+	{
+		((BfmeTableVMN *)this)->bfmeClearVMN();
+	}
+
+private:
+	unsigned char m_storage[0xADF8];
+};
+
+class Rva009A4620VDBView
+{
+public:
+	~Rva009A4620VDBView()
+	{
+		((BfmeThingVDB *)this)->bfmeClearVDB();
+	}
+
+private:
+	unsigned char m_storage[0x1258];
+};
+
+class Rva009A4620CollisionData
+{
+public:
+	~Rva009A4620CollisionData();
+
+	Rva009A45A0CollisionData *m_root;
+	unsigned char m_pad04[0x14];
+	Rva009A4620VMNView m_vmn;
+	Rva009A4620VDBView m_vdb;
+};
+
+Rva009A4620CollisionData::~Rva009A4620CollisionData()
+{
+	while (m_root != 0)
+	{
+		Rva009A4620Param *param = (Rva009A4620Param *)m_root;
+		if (param->m_child != 0)
+			((Rva009A36F0Owner *)this)->apply((Rva009A36F0Param *)param->m_child);
+
+		Rva009A45A0CollisionData *root = m_root;
+		if (root != 0)
+			delete root;
+	}
+}
+
+
+// The owning tree is unknown, so the comparator keeps this address token.
+#include <map>
+
+class State;
+
+typedef _STL::pair<const unsigned int, State *> Rva009A38E0Value;
+
+struct Rva009A38E0Less
+{
+	bool operator()(const unsigned int &left, const unsigned int &right) const
+	{
+		return left < right;
+	}
+};
+
+typedef _STL::_Rb_tree<unsigned int, Rva009A38E0Value,
+	_STL::_Select1st<Rva009A38E0Value>, Rva009A38E0Less,
+	_STL::allocator<Rva009A38E0Value> > Rva009A38E0Tree;
+
+template Rva009A38E0Tree::iterator
+Rva009A38E0Tree::find<unsigned int>(const unsigned int &);
+
+class Rva009A3FF0Tree : public Rva009A38E0Tree
+{
+public:
+	iterator findAt9A3FF0(const unsigned int &id);
+};
+
+Rva009A3FF0Tree::iterator Rva009A3FF0Tree::findAt9A3FF0(const unsigned int &id)
+{
+	return find(id);
+}
+
+// Retail RVA009A3880 is 35 bytes through RET4 at +0x20, bounded by INT3.
+// The first call, RVA009A3440, takes an ignored reference and one dword,
+// stores the dword at this+0, returns this in EAX, and ends in RET8.
+// Neither address proves an allocator/node template specialization.
+// Keep address-derived ABI views; native allocator<Rva009A3880Node>
+// supplies the separately named retail pool allocation of 0x18 bytes.
+// An explicit empty constructor preserves the uninitialized empty-object
+// temporary; aggregate value initialization would add a zero-byte store.
+#include <memory>
+struct Rva009A3880Allocator { Rva009A3880Allocator() {} };
+class Rva009A3440Proxy {
+protected:
+    unsigned m_value;
+public:
+    // Retail keeps this constructor out of line at 0x009A3440.
+    __declspec(noinline) Rva009A3440Proxy(const Rva009A3880Allocator &, unsigned value) { m_value = value; }
+};
+struct Rva009A3880Node { unsigned char bytes[0x18]; };
+class Rva009A3880Owner : public Rva009A3440Proxy {
+public:
+    Rva009A3880Owner(const Rva009A3880Allocator &);
+};
+Rva009A3880Owner::Rva009A3880Owner(const Rva009A3880Allocator &)
+    : Rva009A3440Proxy(Rva009A3880Allocator(), 0)
+{
+    m_value = (unsigned)_STL::allocator<Rva009A3880Node>().allocate(1);
+}
+
+#include "../../Include/Lib/Coord3D.h"
+
+struct Rva009A30B0Object;
+
+// Virtual interface at the contact data's +4 source pointer. Slot roles follow
+// the donor's ABI evidence: primaryObject is slot 0x0C; the test at 0x20 and
+// the response at 0x24 are three-argument callbacks (RET 12). The location and
+// normal belong to the outer callback, not to the getter.
+struct Rva009A30B0Source
+{
+	virtual void slot00() = 0;
+	virtual void slot04() = 0;
+	virtual void slot08() = 0;
+	virtual Rva009A30B0Object *primaryObject() const = 0;
+	virtual void slot10() = 0;
+	virtual void slot14() = 0;
+	virtual void slot18() = 0;
+	virtual void slot1C() = 0;
+	virtual bool test(const Rva009A30B0Object *, const Coord3D &, const Coord3D &) const = 0;
+	virtual void respond(Rva009A30B0Object *, const Coord3D &, const Coord3D &) = 0;
+};
+
+struct Rva009A30B0Data
+{
+	void *m_owner;				// +0x00
+	Rva009A30B0Source *m_source;		// +0x04
+	unsigned char m_pad8[8];
+	unsigned m_bfme10;
+};
+
+struct Rva009A30B0Node
+{
+	Rva009A30B0Data *first;			// +0x00
+	Rva009A30B0Data *second;		// +0x04
+	unsigned int key0;			// +0x08
+	unsigned int key1;			// +0x0C
+	unsigned int state;			// +0x10
+	Coord3D point;				// +0x14
+	Coord3D normal;				// +0x20
+	Rva009A30B0Node **back;			// +0x2C
+	Rva009A30B0Node *next;			// +0x30
+};
+
+struct Rva009A30B0ReverseNormal
+{
+	Coord3D value;
+	Rva009A30B0ReverseNormal(const Coord3D &normal)
+	{
+		value.x = normal.x;
+		value.y = normal.y;
+		value.z = normal.z;
+		value.x = -value.x;
+		value.y = -value.y;
+		value.z = -value.z;
+	}
+	operator const Coord3D &() const { return value; }
+};
+
+class BfmeThingCGD
+{
+public:
+	void bfmeOneCGD();
+	void bfmeTwoCGD();
+	void bfmeGoCGD();
+	void *m_bfmeFirst;
+	unsigned char m_bfmeGap[0xae10 - 4];
+	Rva009A30B0Node *m_buckets[0x493];
+	Rva009A30B0Node *m_active;
+	int m_index;
+	Rva009A30B0Node *m_cur;
+	unsigned char m_bfmeGap1[0xc06d - 0xc068];
+	bool m_bfmeBusy;
+};
+
+// Walk the 0x493-slot table at this+0xAE10 from the cursor at this+0xC064 and
+// move every node whose two sub-objects are both flagged at sub+0x04 out of its
+// bucket chain and onto the second list at this+0xC05C. Identity is proven by
+// the matched caller bfmeGoCGD (0x009A4A30, call at +0x0F); see
+// targets/game/reverse/identity_evidence/009a2fe0-bfmeOneCGD.md.
+void BfmeThingCGD::bfmeOneCGD()
+{
+	Rva009A30B0Node *nil = 0;
+	Rva009A30B0Node **curp = &m_cur;
+
+	m_index = 0;
+	m_cur = m_buckets[0];
+	for (;;)
+	{
+		while (m_cur == nil)
+		{
+			int i = m_index + 1;
+
+			if (i == 0x493)
+				return;
+			m_index = i;
+			m_cur = m_buckets[i];
+		}
+
+		Rva009A30B0Node *n = m_cur;
+
+		m_cur = m_cur->next;
+		if (n == nil)
+			return;
+
+		if (n->first->m_bfme10 == 0 && n->second->m_bfme10 == 0)
+			continue;
+
+		if (n->first->m_source == 0 || n->second->m_source == 0)
+		{
+			if (*curp == n)
+				*curp = (*curp)->next;
+			if (n->next != nil)
+				n->next->back = n->back;
+			*n->back = n->next;
+			n->back = (Rva009A30B0Node **)nil;
+			n->next = m_active;
+			m_active = n;
+		}
+		else
+		{
+			n->state = 0;
+		}
+	}
+}
+
+void BfmeThingCGD::bfmeGoCGD()
+{
+	if (m_bfmeFirst != 0)
+	{
+		m_bfmeBusy = true;
+		bfmeOneCGD();
+		((CollisionManagerImpl *)this)->UpdateSort();
+		bfmeTwoCGD();
+		m_bfmeBusy = false;
+	}
+}
+
+void BfmeThingCGD::bfmeTwoCGD()
+{
+	m_index = 0;
+	m_cur = m_buckets[0];
+	for (;;)
+	{
+		while (m_cur == 0)
+		{
+			int i = m_index + 1;
+			if (i == 0x493)
+				return;
+			m_index = i;
+			m_cur = m_buckets[i];
+		}
+		Rva009A30B0Node *node = m_cur;
+		m_cur = m_cur->next;
+		if (node == 0)
+			return;
+		if (node->first->m_source == 0 || node->second->m_source == 0)
+			continue;
+		if (node->state == 0)
+			node->state = node->first->m_source->test(
+				node->second->m_source->primaryObject(), node->point, node->normal) ? 1 : 2;
+		if (node->state == 2)
+			continue;
+		node->first->m_source->respond(
+			node->second->m_source->primaryObject(), node->point, node->normal);
+		if (node->first->m_source == 0 || node->second->m_source == 0)
+			continue;
+		node->second->m_source->respond(node->first->m_source->primaryObject(),
+			node->point, Rva009A30B0ReverseNormal(node->normal));
 	}
 }

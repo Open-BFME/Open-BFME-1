@@ -28340,5 +28340,35 @@
   "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
   "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
   "reason": "The final halfword at +6 in the shared EAStringData is hash. The assignment at 0x008A0480 copies that halfword. The m_hash declaration belongs to the distinct UTF-8 cursor view at 0x0089F810."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva009A4620Destructor.cpp",
+  "new_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "old_name": "apply",
+  "new_name": "bfmeFreeZT",
+  "before_sha256": "d5ec707e11e2ffa151946f6746f8bf5be16a5c95e037422c67b5e0e73234a665",
+  "after_sha256": "4532564b329f8b2bf5ea13b0c9783ef68d49b0f706367325f88fb366c90af6b3",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-impl-placement.md",
+  "reason": "The destructor at 0x009A4620 still calls Rva009A36F0Owner::apply (0x009A36F0). BfmeListZT::bfmeFreeZT is a separate definition at 0x009A2B00 from BfmeOneHundredSixtyOne.cpp."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva009A4620Destructor.cpp",
+  "new_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "old_name": "m_child",
+  "new_name": "m_bfmeAt",
+  "before_sha256": "d5ec707e11e2ffa151946f6746f8bf5be16a5c95e037422c67b5e0e73234a665",
+  "after_sha256": "4532564b329f8b2bf5ea13b0c9783ef68d49b0f706367325f88fb366c90af6b3",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-impl-placement.md",
+  "reason": "The destructor reads m_child at +4 and passes it to apply. The unrelated list cursor m_bfmeAt at +0xADF4 is still advanced by bfmeFreeZT."
+ },
+ {
+  "old_path": "game/Libraries/Source/collisionmanager/BfmeThingCGDBfmeTwoCGD.cpp",
+  "new_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "old_name": "pad00",
+  "new_name": "m_bfmeGap",
+  "before_sha256": "838a4413991285e029058b618d1d5500eb0914d0238752b6ba89f4423b6e2b61",
+  "after_sha256": "4532564b329f8b2bf5ea13b0c9783ef68d49b0f706367325f88fb366c90af6b3",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-impl-placement.md",
+  "reason": "The old contact view padded the first 0xAE10 bytes. The existing BfmeConv597.cpp view has m_bfmeFirst at +0 and m_bfmeGap starting at +4. The merged view retains both and the same m_buckets offset at +0xAE10. The four-byte m_bfmeGap in BfmeListZT is unrelated."
  }
 ]
