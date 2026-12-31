@@ -1,9 +1,4 @@
 // cl: /MD
-// stlport
-// Only the classification mask is needed. The public locale header also
-// emits an unused _Loc_init object with two DLL imports.
-#include <stl/_ctype.h>
-
 // Character-classification members driven by three 256-entry tables: a byte
 // upper table, a byte lower table, and a dword mask table.  The tables are
 // DIR32 operands the patcher fills, but each one is referenced from several of
@@ -57,18 +52,11 @@ extern const char t2_lower_table[256] =
 	(char)0xE0, (char)0xE1, (char)0xE2, (char)0xE3, (char)0xE4, (char)0xE5, (char)0xE6, (char)0xE7, (char)0xE8, (char)0xE9, (char)0xEA, (char)0xEB, (char)0xEC, (char)0xED, (char)0xEE, (char)0xEF,
 	(char)0xF0, (char)0xF1, (char)0xF2, (char)0xF3, (char)0xF4, (char)0xF5, (char)0xF6, (char)0xF7, (char)0xF8, (char)0xF9, (char)0xFA, (char)0xFB, (char)0xFC, (char)0xFD, (char)0xFE, (char)0xFF,
 };
-extern "C" const _STL::ctype_base::mask __identifier("?_S_classic_table@?$ctype@D@_STL@@0QBW4mask@ctype_base@2@B")[257];
-
-// The block copy is an indirect call through an import slot, so it is declared
-// as an imported function rather than the intrinsic the compiler would inline.
-extern "C" __declspec(dllimport) void *__cdecl memmove(void *dst, const void *src, unsigned int n);
 
 struct T2NarrowCtype
 {
 	char toUpper(char c) const;
 	const char *toLowerRange(char *low, char *high) const;
-	const char *widenRange(const char *low, const char *high, char *to) const;
-	const char *narrowRange(const char *low, const char *high, char dflt, char *to) const;
 };
 
 char T2NarrowCtype::toUpper(char c) const
@@ -86,44 +74,13 @@ const char *T2NarrowCtype::toLowerRange(char *low, char *high) const
 	return high;
 }
 
-const char *T2NarrowCtype::widenRange(const char *low, const char *high, char *to) const
-{
-	if (high != low)
-		memmove(to, low, (unsigned int)(high - low));
-	return high;
-}
-
-const char *T2NarrowCtype::narrowRange(const char *low, const char *high, char, char *to) const
-{
-	if (high != low)
-		memmove(to, low, (unsigned int)(high - low));
-	return high;
-}
-
 struct T2WideCtype
 {
-	const T2WChar *isRange(const T2WChar *low, const T2WChar *high, unsigned int *vec) const;
 	T2WChar toUpper(unsigned int c) const;
 	const T2WChar *toUpperRange(T2WChar *low, T2WChar *high) const;
 	T2WChar toLower(unsigned int c) const;
 	const T2WChar *toLowerRange(T2WChar *low, T2WChar *high) const;
-	T2WChar widen(char c) const;
-	const char *widenRange(const char *low, const char *high, T2WChar *to) const;
-	int narrow(T2WChar c, char dflt) const;
-	const T2WChar *narrowRange(const T2WChar *low, const T2WChar *high, char dflt, char *to) const;
 };
-
-const T2WChar *T2WideCtype::isRange(const T2WChar *low, const T2WChar *high,
-                                    unsigned int *vec) const
-{
-	while (low < high)
-	{
-		*vec = (*low < 0x100) ? __identifier("?_S_classic_table@?$ctype@D@_STL@@0QBW4mask@ctype_base@2@B")[*low + 1] : 0;
-		++low;
-		++vec;
-	}
-	return high;
-}
 
 T2WChar T2WideCtype::toUpper(unsigned int c) const
 {
@@ -157,43 +114,6 @@ const T2WChar *T2WideCtype::toLowerRange(T2WChar *low, T2WChar *high) const
 		T2WChar c = *low;
 		*low = (c < 0x100) ? (T2WChar)(unsigned char)t2_lower_table[c] : c;
 		++low;
-	}
-	return high;
-}
-
-T2WChar T2WideCtype::widen(char c) const
-{
-	return (T2WChar)(signed char)c;
-}
-
-const char *T2WideCtype::widenRange(const char *low, const char *high, T2WChar *to) const
-{
-	while (low != high)
-	{
-		*to = (T2WChar)(signed char)*low;
-		++to;
-		++low;
-	}
-	return high;
-}
-
-int T2WideCtype::narrow(T2WChar c, char dflt) const
-{
-	if ((int)(char)c == (int)c)
-		return c;
-	return dflt;
-}
-
-const T2WChar *T2WideCtype::narrowRange(const T2WChar *low, const T2WChar *high,
-                                        char dflt, char *to) const
-{
-	while (low != high)
-	{
-		T2WChar c = *low;
-		++low;
-		int v = ((int)(char)c == (int)c) ? (int)c : (int)dflt;
-		*to = (char)v;
-		++to;
 	}
 	return high;
 }
