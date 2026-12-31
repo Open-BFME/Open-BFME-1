@@ -3258,3 +3258,4 @@ game/Libraries/Source/file/Win32BIGFileSystem.cpp|type||Rva009CC2C0Entry,BIGFile
 game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2C0,GetOffset,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2F0,getSize,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Win32BIGFileSystem::openArchiveFile|p,entry,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/FileSystem.cpp|function||Rva009C8660Body,setLanguagePath,claude-opus+gpt-6,agreed,2026-12-31
