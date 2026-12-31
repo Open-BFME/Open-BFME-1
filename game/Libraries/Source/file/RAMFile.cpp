@@ -93,7 +93,7 @@ void *operator new[](unsigned int bytes);
 void __cdecl operator delete[](void *block);
 
 extern unsigned int bfmeReadYU(const unsigned char *data);
-extern int bfmeRefPackDecode(const unsigned char *compressedData,
+extern int refPackDecode(const unsigned char *compressedData,
                              unsigned char *destination);
 
 extern "C" void *__cdecl memcpy(void *dest, const void *src, unsigned int count);
@@ -368,7 +368,7 @@ Bool RAMFile::openFromArchive(File *archiveFile, const AsciiString &filename,
             if (decodedSize > 0)
             {
                 Char *decoded = new Char[decodedSize];
-                bfmeRefPackDecode((const unsigned char *)m_data,
+                refPackDecode((const unsigned char *)m_data,
                                   (unsigned char *)decoded);
                 delete [] m_data;
                 m_data = decoded;

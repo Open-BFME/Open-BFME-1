@@ -29,11 +29,11 @@ unsigned int bfmeReadYU(const unsigned char *data)
 	return 0;
 }
 
-int bfmeRefPackDecode(const UnsignedByte *compressedData,
+int refPackDecode(const UnsignedByte *compressedData,
                       UnsignedByte *destination)
 {
     UnsignedByte *s;
-    UnsignedByte *d;
+    UnsignedByte *dest;
     UnsignedByte *ref;
     UnsignedByte first;
     UnsignedByte second;
@@ -44,7 +44,7 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
     int ulen;
 
     s = (UnsignedByte *)compressedData;
-    d = destination;
+    dest = destination;
     ulen = 0L;
 
     if (s)
@@ -75,14 +75,14 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
                 run = first & 3;
                 while (run--)
                 {
-                    *d++ = *s++;
+                    *dest++ = *s++;
                 }
 
-                ref = d - 1 - (((first & 0x60) << 3) + second);
+                ref = dest - 1 - (((first & 0x60) << 3) + second);
                 run = ((first & 0x1c) >> 2) + 3 - 1;
                 do
                 {
-                    *d++ = *ref++;
+                    *dest++ = *ref++;
                 } while (run--);
                 continue;
             }
@@ -94,14 +94,14 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
                 run = second >> 6;
                 while (run--)
                 {
-                    *d++ = *s++;
+                    *dest++ = *s++;
                 }
 
-                ref = d - 1 - (((second & 0x3f) << 8) + third);
+                ref = dest - 1 - (((second & 0x3f) << 8) + third);
                 run = (first & 0x3f) + 4 - 1;
                 do
                 {
-                    *d++ = *ref++;
+                    *dest++ = *ref++;
                 } while (run--);
                 continue;
             }
@@ -114,15 +114,15 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
                 run = first & 3;
                 while (run--)
                 {
-                    *d++ = *s++;
+                    *dest++ = *s++;
                 }
 
-                ref = d - 1 - (((first & 0x10) >> 4 << 16)
+                ref = dest - 1 - (((first & 0x10) >> 4 << 16)
                                + (second << 8) + third);
                 run = ((first & 0x0c) >> 2 << 8) + forth + 5 - 1;
                 do
                 {
-                    *d++ = *ref++;
+                    *dest++ = *ref++;
                 } while (run--);
                 continue;
             }
@@ -132,7 +132,7 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
             {
                 while (run--)
                 {
-                    *d++ = *s++;
+                    *dest++ = *s++;
                 }
                 continue;
             }
@@ -140,7 +140,7 @@ int bfmeRefPackDecode(const UnsignedByte *compressedData,
             run = first & 3;
             while (run--)
             {
-                *d++ = *s++;
+                *dest++ = *s++;
             }
             break;
         }
