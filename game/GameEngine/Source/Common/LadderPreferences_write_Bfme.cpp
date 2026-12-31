@@ -7,6 +7,9 @@
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <map>
 
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
+
 // The BFME preference body uses the WWLib StringBase ABI for both string
 // members.  The visible forwarding constructors are important: retail calls
 // StringBase's copy bodies directly when LadderPref is copied, while str() is
@@ -52,6 +55,17 @@ public:
         return m_data ? &m_data->data[0] : &TheNullChr;
     }
 
+    int compare(const AsciiString &s) const
+    {
+        int thatLen = s.m_data ? s.m_data->length : 0;
+        const char *thatData = s.m_data ? &s.m_data->data[0] : (const char *)"";
+        int thisLen = m_data ? m_data->length : 0;
+        const char *thisData = m_data ? &m_data->data[0] : (const char *)"";
+        int n = thisLen < thatLen ? thisLen : thatLen;
+        int c = memcmp(thisData, thatData, n);
+        return c != 0 ? c : thisLen - thatLen;
+    }
+
     void __cdecl format(AsciiString format, ...);
     AsciiString &operator=(const AsciiString &source)
     {
@@ -83,6 +97,17 @@ extern AsciiString AsciiStringToQuotedPrintable(AsciiString original);
 extern AsciiString UnicodeStringToQuotedPrintable(UnicodeString original);
 
 bool operator<(const AsciiString &left, const AsciiString &right);
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+    bool operator()(const AsciiString &left, const AsciiString &right) const
+    {
+        return left.compare(right) < 0;
+    }
+};
+}
 
 struct LadderPref
 {

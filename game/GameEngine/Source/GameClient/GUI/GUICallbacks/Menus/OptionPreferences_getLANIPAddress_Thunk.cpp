@@ -4,6 +4,9 @@
 
 #include <map>
 
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
+
 extern "C" __declspec(dllimport) int __cdecl _memicmp(const void *, const void *, unsigned int);
 
 template <class T> class StringBase
@@ -28,7 +31,7 @@ struct AsciiStringData
 class AsciiString
 {
 public:
-	AsciiString();
+	AsciiString() : m_data(0) {}
 	AsciiString(const char *text)
 	{
 		((StringBase<char> *)this)->StringBase<char>::StringBase(text);
@@ -62,6 +65,17 @@ public:
 		return result;
 	}
 
+	int compare(const AsciiString &s) const
+	{
+		int thatLen = s.m_data ? ((const AsciiStringData *)s.m_data)->m_length : 0;
+		const char *thatData = s.m_data ? &((const AsciiStringData *)s.m_data)->m_text[0] : (const char *)"";
+		int thisLen = m_data ? ((const AsciiStringData *)m_data)->m_length : 0;
+		const char *thisData = m_data ? &((const AsciiStringData *)m_data)->m_text[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		return c != 0 ? c : thisLen - thatLen;
+	}
+
 private:
 	void *m_data;
 };
@@ -70,7 +84,10 @@ namespace _STL
 {
 template <> struct less<AsciiString>
 {
-	bool operator()(const AsciiString &left, const AsciiString &right) const;
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
 };
 }
 

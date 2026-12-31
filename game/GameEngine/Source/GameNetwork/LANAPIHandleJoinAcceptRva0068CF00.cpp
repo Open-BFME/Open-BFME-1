@@ -6,6 +6,8 @@
 // retail's 0x000C8DB0 (+0x2C) and emits that COMDAT copy; rename it so only
 // retail-equal copies carry the name. Inlined calls are unchanged.
 #define setIP setIP_LocalView
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
 #include <stl/_config.h>
 #undef _STLP_DEFAULT_CONSTRUCTOR_BUG
 #include <map>
@@ -97,7 +99,16 @@ public:
 	AsciiString(const AsciiString &other)
 		: StringBase<char>(*(const StringBase<char> *)&other) {}
 	~AsciiString(void) {}
-	Int compare(const AsciiString &other) const;
+	Int compare(const AsciiString &s) const
+	{
+		int thatLen = s.m_data ? s.m_data->m_length : 0;
+		const char *thatData = s.m_data ? &s.m_data->m_text[0] : (const char *)"";
+		int thisLen = m_data ? m_data->m_length : 0;
+		const char *thisData = m_data ? &m_data->m_text[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		return c != 0 ? c : thisLen - thatLen;
+	}
 };
 
 typedef char BfmeUnicodeStringSizeCheck[sizeof(UnicodeString) == 4 ? 1 : -1];

@@ -4,6 +4,8 @@
 // The shutdown caller and the pinned bfmeAltAAV symbol establish the identity.
 
 #define __PLACEMENT_VEC_NEW_INLINE
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
 #include <stl/_config.h>
 #undef _STLP_DEFAULT_CONSTRUCTOR_BUG
 #include <map>
@@ -62,6 +64,17 @@ public:
 		StringBase<char>::set(*(const StringBase<char> *)&other);
 		return *this;
 	}
+
+	int compare(const AsciiString &s) const
+	{
+		int thatLen = s.m_data ? s.m_data->m_length : 0;
+		const char *thatData = s.m_data ? &s.m_data->m_text[0] : (const char *)"";
+		int thisLen = m_data ? m_data->m_length : 0;
+		const char *thisData = m_data ? &m_data->m_text[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		return c != 0 ? c : thisLen - thatLen;
+	}
 };
 
 class UnicodeString : private StringBase<WideChar>
@@ -88,7 +101,10 @@ namespace _STL
 {
 template <> struct less<AsciiString>
 {
-	bool operator()(const AsciiString &left, const AsciiString &right) const;
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
 };
 }
 

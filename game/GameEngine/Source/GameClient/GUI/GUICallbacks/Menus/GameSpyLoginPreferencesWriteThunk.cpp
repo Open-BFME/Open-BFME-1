@@ -12,6 +12,9 @@
 #include <list>
 #include <map>
 
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
+
 #include "../../../../../Include/Common/ScalarTypes.h"
 #include "../../../../../Include/Common/ScalarTypes/WideChar.h"
 
@@ -81,6 +84,17 @@ public:
         ((StringBase<char> *)this)->concat(&character, 1);
     }
 
+    int compare(const AsciiString &s) const
+    {
+        int thatLen = s.m_data ? s.m_data->length : 0;
+        const char *thatData = s.m_data ? &s.m_data->data[0] : (const char *)"";
+        int thisLen = m_data ? m_data->length : 0;
+        const char *thisData = m_data ? &m_data->data[0] : (const char *)"";
+        int n = thisLen < thatLen ? thisLen : thatLen;
+        int c = memcmp(thisData, thatData, n);
+        return c != 0 ? c : thisLen - thatLen;
+    }
+
 private:
     StringBase<char>::Header *m_data;
 };
@@ -112,7 +126,10 @@ private:
 class GameSpyLoginAsciiStringLess
 {
 public:
-    bool operator()(const AsciiString &lhs, const AsciiString &rhs) const;
+    bool operator()(const AsciiString &lhs, const AsciiString &rhs) const
+    {
+        return lhs.compare(rhs) < 0;
+    }
 };
 
 namespace _STL

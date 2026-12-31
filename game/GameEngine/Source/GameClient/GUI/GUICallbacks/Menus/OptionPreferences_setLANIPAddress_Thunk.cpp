@@ -8,10 +8,14 @@
 
 #include <map>
 
+extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
+#pragma intrinsic(memcmp)
+
 template <typename T> struct StringInlineData
 {
 	int m_refCount;
-	int m_length;
+	unsigned short m_length;
+	unsigned short m_capacity;
 	T m_text[1];
 };
 
@@ -47,13 +51,27 @@ public:
 		StringBase<char>::set( other );
 		return *this;
 	}
+
+	int compare( const AsciiString &s ) const
+	{
+		int thatLen = s.m_data ? s.m_data->m_length : 0;
+		const char *thatData = s.m_data ? &s.m_data->m_text[0] : (const char *)"";
+		int thisLen = m_data ? m_data->m_length : 0;
+		const char *thisData = m_data ? &m_data->m_text[0] : (const char *)"";
+		int n = thisLen < thatLen ? thisLen : thatLen;
+		int c = memcmp(thisData, thatData, n);
+		return c != 0 ? c : thisLen - thatLen;
+	}
 };
 
 namespace _STL
 {
 template <> struct less<AsciiString>
 {
-	bool operator()( const AsciiString &left, const AsciiString &right ) const;
+	bool operator()( const AsciiString &left, const AsciiString &right ) const
+	{
+		return left.compare( right ) < 0;
+	}
 };
 }
 
