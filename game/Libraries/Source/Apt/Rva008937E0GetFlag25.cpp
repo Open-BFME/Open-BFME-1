@@ -9,8 +9,8 @@
 //
 // IDENTITY IS NOT RECOVERED.  The name is derived from the address.
 
-class BfmeNestedBE;
-extern BfmeNestedBE *Rva008930C0AptLookup( int value );
+class AptCIH;
+extern AptCIH *Rva008930C0AptLookup( int value );
 
 struct Rva008937E0Inner
 {

@@ -415,8 +415,8 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 #define g_rva8CD130IdleHook ( *(Rva00893410Registry **)&g_rva01337810GcRoots )
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-class BfmeNestedBE;
-extern BfmeNestedBE *Rva008930C0AptLookup(int);
+class AptCIH;
+extern AptCIH *Rva008930C0AptLookup(int);
 // Retail's object at 0x01338748 is `struct Rva008AE770Stack` (Rva00C6DCC0StaticInit.cpp
 // defines it), and MSVC 7.1 mangles a global's class type 3V for `class` but 3U for
 // `struct`, so this must be spelled `struct` to reference ?Rva008AE770TheStack@@3U...

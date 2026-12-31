@@ -352,29 +352,6 @@ public:
 	BfmeHolderDB bfmeGet() const;
 };
 
-class AptCIH
-{
-public:
-	virtual void destroy();
-	virtual void release();
-	void ClearCIH(char mode);
-	__forceinline int getKind() const { return m_bfmeFlags & 0x3f; }
-	__forceinline bool isCIH() const
-	{
-		return getKind() >= 0xc && getKind() <= 0x13 && !(((unsigned char)~(m_bfmeFlags >> 15)) & 1);
-	}
-
-	unsigned m_bfmeFlags;
-	void *m_bfme08;
-	BfmeStrVKI m_bfme0c;
-	char m_gap10[0x4c - 0x10];
-	void *m_bfme4c;
-	void *m_bfme50;
-	void *m_bfme54;
-	void *m_bfme58;
-	char m_gap5c[4];
-	unsigned m_bfmeState;
-};
 
 class BfmeSubmitter1283
 {
@@ -407,33 +384,42 @@ public:
 	__forceinline Rva00896AF0Sprite *getSprite() const { return m_bfme50; }
 };
 
+
 class Rva00891650HeaderedDelete
 {
 public:
     static void operator delete(void *, unsigned int);
 };
-class BfmeNestedBE : public Rva00891650HeaderedDelete
+class AptCIH : public Rva00891650HeaderedDelete
 {
 public:
-    BfmeNestedBE(int kind, unsigned int marker, int value);
-    virtual void destroy();
-    virtual void release();
-    static void *operator new(unsigned int bytes)
-    {
-        char *block = (char *)Rva008C5D70Alloc(bytes + 8);
-        BfmeItemDX *node = (BfmeItemDX *)(block + 8);
-        bfmePush(node);
-        return node;
-    }
-    unsigned m_bfmeFlags;
-    void *m_bfme08;
-    BfmeHdrVKI *m_bfme0c;
-    char m_gap10[0x4c - 0x10];
-    void *m_bfme4c;
-    void *m_bfme50;
-    void *m_bfme54;
-    void *m_bfme58;
-    char m_gap5c[8];
+	AptCIH(int kind, unsigned int marker, int value);
+	virtual void destroy();
+	virtual void release();
+	static void *operator new(unsigned int bytes)
+	{
+		char *block = (char *)Rva008C5D70Alloc(bytes + 8);
+		BfmeItemDX *node = (BfmeItemDX *)(block + 8);
+		bfmePush(node);
+		return node;
+	}
+	void ClearCIH(char mode);
+	__forceinline int getKind() const { return m_bfmeFlags & 0x3f; }
+	__forceinline bool isCIH() const
+	{
+		return getKind() >= 0xc && getKind() <= 0x13 && !(((unsigned char)~(m_bfmeFlags >> 15)) & 1);
+	}
+
+	unsigned m_bfmeFlags;
+	void *m_bfme08;
+	BfmeStrVKI m_bfme0c;
+	char m_gap10[0x4c - 0x10];
+	void *m_bfme4c;
+	void *m_bfme50;
+	void *m_bfme54;
+	void *m_bfme58;
+	char m_gap5c[4];
+	unsigned m_bfmeState;
 };
 
 class Rva008951B0Entry
@@ -566,7 +552,7 @@ public:
 	void add(Rva8D0D80String *name, Rva8D0D80Value *value);
 };
 
-extern BfmeNestedBE *Rva008930C0AptLookup(int value);
+extern AptCIH *Rva008930C0AptLookup(int value);
 
 struct Rva008AE770Stack
 {
@@ -680,7 +666,7 @@ void Rva00896AF0Tracker::rva00896AF0(Rva8CD130String *input, Rva8CD130String tex
             ((BfmeListVMU *)this)->bfmeEraseVMU((BfmeNodeVMU **)&it.m_bfmeNode);
             owner->m_bfmeKind = 5;
         }
-        AptCIH *copy = (AptCIH *)new BfmeNestedBE(0x13, 0, (int)cih->m_bfme4c);
+        AptCIH *copy = (AptCIH *)new AptCIH(0x13, 0, (int)cih->m_bfme4c);
         copy->m_bfme08 = cih->m_bfme08;
         copy->m_bfme0c = cih->m_bfme0c;
         if (cih->m_bfme4c)

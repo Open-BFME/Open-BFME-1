@@ -13,10 +13,10 @@ public:
 };
 class AptValue { public: int toInteger() const; };
 class Rva8CD130Value { public: void getName(Rva8CD130String *); };
-class BfmeNestedBE;
+class AptCIH;
 class BfmeNodeEA;
 void __cdecl bfmeUnlink(BfmeNodeEA *);
-class BfmeQuery1279 { public: void bfmeQuery1279(void*,int,void**,void**); BfmeNestedBE *bfmeInsert1279(int,BfmeNestedBE*); };
+class BfmeQuery1279 { public: void bfmeQuery1279(void*,int,void**,void**); AptCIH *bfmeInsert1279(int,AptCIH*); };
 struct State008AEAC0 { int m_f0,m_f4; char pad08[0x1c]; BfmeQuery1279 *m_f24; };
 struct Value008AEAC0 {
  virtual void slot00(); virtual void slot04();
@@ -53,15 +53,15 @@ AptValue *aptSwapKeys008AEAC0(Value008AEAC0 *self,int argc) {
  if(other && (other->m_flags&0x8000)) {
   int key=other->m_f8; other->m_f8=self->m_f8; self->m_f8=key;
   bfmeUnlink((BfmeNodeEA*)other); bfmeUnlink((BfmeNodeEA*)self);
-  self->m_f4C->m_f50->m_f24->bfmeInsert1279(self->m_f8,(BfmeNestedBE*)self);
-  self->m_f4C->m_f50->m_f24->bfmeInsert1279(other->m_f8,(BfmeNestedBE*)other);
+  self->m_f4C->m_f50->m_f24->bfmeInsert1279(self->m_f8,(AptCIH*)self);
+  self->m_f4C->m_f50->m_f24->bfmeInsert1279(other->m_f8,(AptCIH*)other);
   self->slot04(); other->slot04();
  } else {
 integer_case:
   if(v->m_type==7 && !((unsigned char)~(v->m_flags>>15)&1)) {
    bfmeUnlink((BfmeNodeEA*)self);
    State008AEAC0 *state=self->m_f4C->m_f50;
-   state->m_f24->bfmeInsert1279(((AptValue*)v)->toInteger(),(BfmeNestedBE*)self);
+   state->m_f24->bfmeInsert1279(((AptValue*)v)->toInteger(),(AptCIH*)self);
    self->slot04();
   }
  }

@@ -46,8 +46,8 @@ struct Rva008AE770Stack
 };
 
 extern Rva008AE770Stack Rva008AE770TheStack;
-class BfmeNestedBE;
-extern BfmeNestedBE *Rva008930C0AptLookup(int value);
+class AptCIH;
+extern AptCIH *Rva008930C0AptLookup(int value);
 
 void aptExportString(const char *name, char *out)
 {

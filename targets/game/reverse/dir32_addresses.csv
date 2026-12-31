@@ -1212,7 +1212,6 @@ name,va
 ??_7BfmeMiddleZX@@6B@,0x0109CBAC
 ??_7BfmeMsgDN@@6B@,0x010F5738
 ??_7BfmeNamedBG@@6B@,0x01115C60
-??_7BfmeNestedBE@@6B@,0x01135DB0
 ??_7BfmeNetGameMessageArgument@@6B@,0x0107D530
 ??_7BfmeObjEE@@6B@,0x010F0DC0
 ??_7BfmeObjEQT@@6B@,0x010956B0
@@ -4510,7 +4509,6 @@ name,va
 ??_7Rva0088FAA0DebugIOInterface@@6B@,0x01135044
 ??_7Rva0088FB30NetIO@@6B@,0x0113507C
 ??_7Rva00892ED0Base@@6B@,0x01135D68
-??_7Rva00892ED0HeaderedDeleting@@6B@,0x01135DB0
 ??_7Rva00899560Value@@6B@,0x01135D68
 ??_7Rva008995E0Value@@6B@,0x011360A8
 ??_7Rva00899EB0Object@@6B@,0x011360E8

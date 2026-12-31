@@ -2639,7 +2639,7 @@ name,address,notes
 ??0BfmeMsgVJH@@QAE@XZ,0x007E8810,FESL message ctor alias used by the 0x00809520 TADG loop
 ??0BfmeMsgVJI@@QAE@PADH@Z,0x007E8850,pin
 ??0BfmeNamedSlot@@QAE@ABVAsciiString@@H@Z,0x00025306,Open-BFME5 ILT thunk; ??0BloodthirstyUpdateModuleData@@QAE@XZ at 0x00286EC0 constructs its two 0x70-byte members at +0x10 and +0x80 through it with the global AsciiString and a zero; address-derived name
-??0BfmeNestedBE@@QAE@HIH@Z,0x00892DA0,matched callers name this constructor as BfmeNestedBE, including BfmeThingBE at 0x008BE3B0, AptDisplayList at 0x008BE5A0, and Rva008930C0AptLookup at 0x008930C0
+??0AptCIH@@QAE@HIH@Z,0x00892DA0,matched callers name this constructor as BfmeNestedBE, including BfmeThingBE at 0x008BE3B0, AptDisplayList at 0x008BE5A0, and Rva008930C0AptLookup at 0x008930C0
 ??0BfmeNodeEVC@@QAE@PAVBfmeSrcEVC@@@Z,0x0097D0D0,pin node ctor for BfmeConv1994
 ??0BfmeObjEE@@QAE@XZ,0x0003198F,Display base default ctor: ILT to 0x0040F260 which installs vtable 0x010F0DC0 like matched dtor ??1BfmeObjEE 0x0040F6D0; W3DDisplay ctor 0x006EF850 calls it with ecx=this and no stack args
 ??0BfmeOnlineLoginMember3C@@QAE@XZ,0x00010BE0,OnlineLogin member at +0x3C constructed by ctor 0x005538A0; ILT of GameSpyLoginPreferences-shaped body 0x00082970
@@ -9515,7 +9515,7 @@ name,address,notes
 ??1Rva00891DA0SizedDeleting@@UAE@XZ,0x008A30A0,destructor address decoded from the retail REL32 call site; name is address-derived
 ??1Rva00892640Item@@QAE@XZ,0x00892890,BODY pin: 22-byte refcounted item dtor is passed directly to EH vector destruction by 0x00895050 and 0x00893E70; decrements item handle and releases through pool 0x01337A30; campaign=luna36h-20260907;lane=anim;model=gpt-5.6-sol-ultra
 ??1Rva00892890@@UAE@XZ,0x00892890,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00892D40 calls; autopin
-??1Rva00892ED0HeaderedDeleting@@UAE@XZ,0x008C4270,address decoded from the retail REL32 call site; name is address-derived
+??1AptCIH@@UAE@XZ,0x008C4270,address decoded from the retail REL32 call site; name is address-derived
 ??1Rva00894350SizedDeleting@@UAE@XZ,0x00894110,destructor address decoded from the retail REL32 call site; name is address-derived
 ??1Rva00894A60SizedDeleting@@UAE@XZ,0x00894A10,destructor address decoded from the retail REL32 call site; name is address-derived
 ??1Rva008952F0SizedDeleting@@UAE@XZ,0x00895260,destructor address decoded from the retail REL32 call site; name is address-derived
@@ -78837,7 +78837,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeInnerEQC@Rva003F0EC0Owner@@QAEH_NIPAXPBX2I0@Z,0x003EEB90,RVA003F0EC0 helper through ILT0001FA14; live ECX saved003EEBA3 and receiver+8 read003EEBCB; ret1C003EFE7E; args0/6 byte predicates; arg2 object pointer; args3/4 float addresses; args1/5 opaque dwords
 ?bfmeInnerEQK@@YAXHPAUBfmeVec3EQK@@0U1@HH@Z,0x00034AB8,pin
 ?bfmeInnerEQM@@YAXHPAUBfmeVec3EQK@@0U1@HH@Z,0x0000DF5D,pin
-?bfmeInsert1279@BfmeQuery1279@@QAEPAVBfmeNestedBE@@HPAV2@@Z,0x008BD230,caller at 0x008930C0 and the 75-byte body prove the list insertion method
+?bfmeInsert1279@BfmeQuery1279@@QAEPAVAptCIH@@HPAV2@@Z,0x008BD230,caller at 0x008930C0 and the 75-byte body prove the list insertion method
 ?bfmeInsert@BfmeJ1017@@QAEXI@Z,0x008A0700,callee of the 0x008A07A0 and 0x008A0770 send wrappers
 ?bfmeInsert@Gen009D76F0@@QAEPAUBfmeHashPair@@PBU2@@Z,0x009D7AF0,hashtable insert callee of operator[]
 ?bfmeInsert@Gen009D7B80@@QAEPAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@PBU23@@Z,0x009D8350,insert body called by Gen009D7B80 operator[]

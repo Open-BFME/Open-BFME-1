@@ -40,8 +40,8 @@ struct R4Word
 };
 const R4Word *Rva00897FD0(const char *str, unsigned int len);
 
-class BfmeNestedBE;
-BfmeNestedBE *Rva008930C0AptLookup(int level);
+class AptCIH;
+AptCIH *Rva008930C0AptLookup(int level);
 
 class Gen_008C41D0
 {

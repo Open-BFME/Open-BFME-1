@@ -106,12 +106,12 @@ struct Rva008D20F0Node
 	Rva008D20F0Node *walk();
 };
 
-class BfmeNestedBE
+class AptCIH
 {
 public:
 	virtual void bfmeLinked1284();
 };
-extern BfmeNestedBE *Rva008930C0AptLookup(int value);
+extern AptCIH *Rva008930C0AptLookup(int value);
 
 class BfmeTab1024
 {
@@ -163,7 +163,7 @@ Rva01137770Value::Rva01137770Value(unsigned int first, unsigned int second, RvaD
 		m_lookup = (RvaD60Virtual *)((Rva008D20F0Node *)m_value)->walk();
 	else
 		m_lookup = (RvaD60Virtual *)Rva008930C0AptLookup(0);
-	((BfmeNestedBE *)m_lookup)->bfmeLinked1284();
+	((AptCIH *)m_lookup)->bfmeLinked1284();
 
 	Rva89ACB0Holder *holder = new Rva89ACB0Holder((BfmeHeld99CB0 *)this);
 	m_sub.hold((RvaD60Virtual *)holder);

@@ -16,10 +16,10 @@ public:
 	static void operator delete(void *storage, unsigned int size);
 };
 
-class BfmeNestedBE : public Rva00891650HeaderedDelete
+class AptCIH : public Rva00891650HeaderedDelete
 {
 public:
-	BfmeNestedBE(int kind, unsigned int marker, int value);
+	AptCIH(int kind, unsigned int marker, int value);
 	virtual void bfmeLinked1284();
 
 	void *operator new(unsigned int bytes)
@@ -41,17 +41,17 @@ public:
 	} m_flags;
 	int m_bfme08;
 	char m_padding0c[0x54 - 0x0c];
-	BfmeNestedBE *m_prev;
-	BfmeNestedBE *m_next;
+	AptCIH *m_prev;
+	AptCIH *m_next;
 	char m_padding5c[0x64 - 0x5c];
 };
 
 class BfmeQuery1279
 {
 public:
-	BfmeNestedBE *m_root;
+	AptCIH *m_root;
 	void bfmeQuery1279(void *value, int zero, void **other, void **result);
-	BfmeNestedBE *bfmeInsert1279(int value, BfmeNestedBE *node);
+	AptCIH *bfmeInsert1279(int value, AptCIH *node);
 };
 
 // Layout stand-in for the retail singleton at 0x013377D8; the defining
@@ -64,13 +64,13 @@ struct BfmePickWorld1284
 
 extern BfmePickWorld1284 *gpPool;
 
-BfmeNestedBE *Rva008930C0AptLookup(int value)
+AptCIH *Rva008930C0AptLookup(int value)
 {
 	if (gpPool)
 	{
 		if (gpPool->m_query)
 		{
-			BfmeNestedBE *node = gpPool->m_query->m_root;
+			AptCIH *node = gpPool->m_query->m_root;
 			if (node)
 			{
 				do
@@ -81,7 +81,7 @@ BfmeNestedBE *Rva008930C0AptLookup(int value)
 				} while (node);
 			}
 
-			BfmeNestedBE *newNode = new BfmeNestedBE(0x13, 0, 0);
+			AptCIH *newNode = new AptCIH(0x13, 0, 0);
 			newNode->setLookupFlags();
 			gpPool->m_query->bfmeInsert1279(value, newNode);
 			return newNode;

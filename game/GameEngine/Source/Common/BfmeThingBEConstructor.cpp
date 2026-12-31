@@ -65,13 +65,13 @@ public:
 
 extern "C" void __identifier("?Update@Rva008C3EC0State@@QAEXXZ")() throw(...);
 extern "C" void __cdecl __identifier("??3Rva00891650HeaderedDelete@@SAXPAXI@Z")(void *, unsigned int);
-class BfmeNestedBE : public BfmeBaseAAA
+class AptCIH : public BfmeBaseAAA
 {
 public:
-	BfmeNestedBE(int kind, unsigned int marker, int value);
+	AptCIH(int kind, unsigned int marker, int value);
 	virtual void bfmeLinked1284()
 	{
-		union { void (*symbol)(); void (BfmeNestedBE::*member)(); } call;
+		union { void (*symbol)(); void (AptCIH::*member)(); } call;
 		call.symbol = &__identifier("?Update@Rva008C3EC0State@@QAEXXZ");
 		(this->*call.member)();
 	}
@@ -115,7 +115,7 @@ public:
 	unsigned int m_bfme60;
 };
 
-BfmeNestedBE::BfmeNestedBE(int kind, unsigned int marker, int value)
+AptCIH::AptCIH(int kind, unsigned int marker, int value)
 	: BfmeBaseAAA(kind), m_bfme08(0)
 {
 	m_bfme48 = 0;
@@ -161,12 +161,12 @@ public:
 	BfmeThingBE();
 
 private:
-	BfmeNestedBE *m_nested;
+	AptCIH *m_nested;
 };
 
 BfmeThingBE::BfmeThingBE()
 {
-	m_nested = new BfmeNestedBE(0x1b, 0xbaadf00d, 0);
+	m_nested = new AptCIH(0x1b, 0xbaadf00d, 0);
 	m_nested->m_flags &= ~0x8000;
 	m_nested->m_flags = (m_nested->m_flags & 0xffffc07f) | 0x40;
 	m_nested->m_bfme08 = -1;

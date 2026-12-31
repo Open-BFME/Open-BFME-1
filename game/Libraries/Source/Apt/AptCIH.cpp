@@ -7,9 +7,8 @@ class BfmePtrTable64_008A4B20 { public: int remove(BfmeRef008A4B20 *); };
 class BfmeNode1220 { public: int bfmeTest1220(int *,int); };
 class BfmeNodeDX { public: bool bfmeEmit1281(int,void *,int); };
 class BfmeD1046 { public: void bfmeReset1046(int); };
-class BfmeNestedBE;
-BfmeNestedBE *Rva008930C0AptLookup(int);
 class AptCIH;
+AptCIH *Rva008930C0AptLookup(int);
 struct State008C3F10 {
     virtual void slot00(); virtual void slot04(int); virtual void slot08();
 };
@@ -96,7 +95,7 @@ void AptCIH::ClearCIH(char mode) {
             field50->slot00();
             field50->slot08();
         }
-        if ((int)(field60&0xffff)>0 && isKind(18) && this!=(AptCIH *)Rva008930C0AptLookup(0)) {
+        if ((int)(field60&0xffff)>0 && isKind(18) && this!=Rva008930C0AptLookup(0)) {
             if (g_registry01337814->field04<g_registry01337814->field00) {
                 ((BfmeD1046 *)((char *)field50+0x24))->bfmeReset1046(1);
                 field60 &= ~0x10000u;

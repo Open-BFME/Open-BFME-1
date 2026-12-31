@@ -4,11 +4,13 @@ extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
 class BfmeItemDX;
 void __cdecl bfmePush(BfmeItemDX *item);
 
-class BfmeNestedBE
+class AptCIH
 {
 public:
-	BfmeNestedBE(int kind, unsigned int marker, int value);
+	AptCIH(int kind, unsigned int marker, int value);
 	virtual void bfmeLinked1284();
+	void Remove();
+	void ClearCIH(char full);
 
 	void *operator new(unsigned int bytes)
 	{
@@ -31,8 +33,8 @@ public:
 	int m_bfme08;
 	char m_padding0c[0x50 - 0x0c];
 	int m_bfme50;
-	BfmeNestedBE *m_prev;
-	BfmeNestedBE *m_next;
+	AptCIH *m_prev;
+	AptCIH *m_next;
 	char m_padding5c[0x64 - 0x5c];
 };
 
@@ -41,19 +43,19 @@ class BfmeQuery1279
 {
 public:
 	__declspec(noinline) void bfmeQuery1279(void *key, int name, void **previous, void **found);
-	BfmeNestedBE *bfmeCreate1284(void *key, int kind, int record);
-	BfmeNestedBE *bfmeInsert1279(int key, BfmeNestedBE *node);
+	AptCIH *bfmeCreate1284(void *key, int kind, int record);
+	AptCIH *bfmeInsert1279(int key, AptCIH *node);
 
 private:
 	BfmeQueryNode1279 *m_root;
 };
 
-BfmeNestedBE *BfmeQuery1279::bfmeCreate1284(void *value, int kind, int marker)
+AptCIH *BfmeQuery1279::bfmeCreate1284(void *value, int kind, int marker)
 {
 	int originalMarker;
-	BfmeNestedBE *node = new BfmeNestedBE(kind, (originalMarker = marker), 0);
+	AptCIH *node = new AptCIH(kind, (originalMarker = marker), 0);
 	bfmeQuery1279(value, 0, (void **)&marker, (void **)&kind);
-	BfmeNestedBE *anchor = (BfmeNestedBE *)marker;
+	AptCIH *anchor = (AptCIH *)marker;
 	node->m_bfme50 = originalMarker;
 	node->m_bfme08 = (int)value;
 	node->m_next = anchor->m_next;
@@ -154,7 +156,6 @@ public:
 	virtual void v0C(); virtual void v10(); virtual void v14();
 	virtual BfmeLookup1279 *getLookup();
 };
-class AptCIH { public: void Remove(); void ClearCIH(char full); };
 class BfmeWrapper1279 { public: void bfmeProcess1279(void *value); };
 class BfmeNodeDX;
 struct BfmeDescriptor1288;
@@ -876,7 +877,7 @@ struct BfmeContainer1024
 	int m_depth;
 };
 
-class BfmeNestedBE;
+class AptCIH;
 class BfmeNodeEA;
 struct BfmeQueryData1279
 {
@@ -1010,7 +1011,7 @@ void BfmeSubmitter1283::create008BE760(int key, void *descriptorArg, int nameArg
 			if (key != node->m_key)
 			{
 				bfmeUnlink((BfmeNodeEA *)node);
-				m_query->bfmeInsert1279(key, (BfmeNestedBE *)node);
+				m_query->bfmeInsert1279(key, (AptCIH *)node);
 				node->release();
 			}
 			node->m_record = record;
@@ -1272,12 +1273,12 @@ void BfmeSubmitter1283::rva008BEF00(BfmeDescriptor1288 *descriptor,
 	}
 }
 
-BfmeNestedBE *BfmeQuery1279::bfmeInsert1279(int value, BfmeNestedBE *node)
+AptCIH *BfmeQuery1279::bfmeInsert1279(int value, AptCIH *node)
 {
 	void *previousValue;
 	void *other;
 	bfmeQuery1279((void *)value, 0, &previousValue, &other);
-	BfmeNestedBE *previous = (BfmeNestedBE *)previousValue;
+	AptCIH *previous = (AptCIH *)previousValue;
 	node->m_next = previous->m_next;
 	node->m_prev = previous;
 	node->bfmeLinked1284();

@@ -106,8 +106,8 @@ public:
 	void append(void *text);
 };
 
-class BfmeNestedBE;
-extern BfmeNestedBE *Rva008930C0AptLookup(int value);
+class AptCIH;
+extern AptCIH *Rva008930C0AptLookup(int value);
 
 // m_count is the stack depth the Apt interpreter reads; the cast below reinterprets the
 // whole object as Rva008CF3C0State, so the member is only here to spell the type MSVC

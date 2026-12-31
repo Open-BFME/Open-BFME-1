@@ -31,7 +31,7 @@ extern "C" void __identifier( "?bfmeSetFlag@Gen_00892E90@@QAEXPAX@Z" )() throw( 
 extern "C" void __identifier( "?bfmeHasThing@Gen_008C4230@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?lookup@Rva008C3E50@@UAEPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z" )() throw( ... );
 extern "C" void __identifier( "?rva008C3E70Adapter@@YGXHHH@Z" )() throw( ... );
-extern "C" void __identifier( "??_GRva00892ED0HeaderedDeleting@@UAEPAXI@Z" )() throw( ... );
+extern "C" void __identifier( "??_GAptCIH@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?go@Rva008C3E10@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo911D@BfmeThing911D@@QAEXXZ" )() throw( ... );
 
@@ -89,19 +89,14 @@ public:
 	Rva00892ED0ReferenceCount *m_reference;
 };
 
-class AptCIH
-{
-public:
-	void ClearCIH( char mode );
-};
-
 class BfmeNodeEA;
 extern void __cdecl bfmeUnlink( BfmeNodeEA *node );
 
-class Rva00892ED0HeaderedDeleting : public Rva00892ED0Base
+class AptCIH : public Rva00892ED0Base
 {
 public:
-	virtual ~Rva00892ED0HeaderedDeleting();
+	virtual ~AptCIH();
+	void ClearCIH( char mode );
 
 	unsigned int m_flags;
 	void *m_slot;
@@ -121,12 +116,12 @@ public:
 	BFME_TABLE_SLOT( rva00892ED0BaseSlot09, Rva00892ED0Base, "?bfmeHasThing@Gen_008C4230@@QBE_NXZ" )
 	BFME_TABLE_SLOT( rva00892ED0BaseSlot10, Rva00892ED0Base, "?lookup@Rva008C3E50@@UAEPAURva00899560Value@@PAURva008B0EE0Owner@@ABVBfmeStrVKI@@@Z" )
 	BFME_TABLE_SLOT( rva00892ED0BaseSlot11, Rva00892ED0Base, "?rva008C3E70Adapter@@YGXHHH@Z" )
-	BFME_TABLE_SLOT( rva00892ED0BaseSlot13, Rva00892ED0Base, "??_GRva00892ED0HeaderedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( rva00892ED0BaseSlot13, Rva00892ED0Base, "??_GAptCIH@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( rva00892ED0BaseSlot14, Rva00892ED0Base, "?go@Rva008C3E10@@QAEXXZ" )
 	BFME_TABLE_SLOT( rva00892ED0BaseSlot15, Rva00892ED0Base, "?bfmeGo911D@BfmeThing911D@@QAEXXZ" )
 };
 
-Rva00892ED0HeaderedDeleting::~Rva00892ED0HeaderedDeleting()
+AptCIH::~AptCIH()
 {
 	void *block = m_block;
 
@@ -136,7 +131,7 @@ Rva00892ED0HeaderedDeleting::~Rva00892ED0HeaderedDeleting()
 		m_block = 0;
 	}
 
-	((AptCIH *)this)->ClearCIH( 0 );
+	ClearCIH( 0 );
 
 	if( (m_state & 0xc0000) != 0x40000 )
 		bfmeUnlink( (BfmeNodeEA *)this );
