@@ -360,13 +360,13 @@ def blocked_sources(root):
 
 
 def ea_directories(root):
-    """source -> (the one directory EA's own paths give every row the source owns, EA's file
-    name when those rows also agree on the file, else None)."""
+    """Return (directory, optional filename) for agreed moves and confirmed current paths."""
     where = {}
     with open(root / EA_EVIDENCE, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if r["kind"] == "file" and r["route"] in EA_ROUTES:
-                where[int(r["rva"], 16)] = r["value"]
+                where[int(r["rva"], 16)] = (r["value"], r["route"])
+    at_home = set()
     dirs, claims = collections.defaultdict(set), collections.Counter()
     rows = []
     with open(root / "targets/game/reverse/functions.csv", newline="") as fh:
@@ -387,9 +387,20 @@ def ea_directories(root):
             continue
         # An address two rows claim is an over-claim: which file owns the body is
         # exactly what is unsettled, so neither moves on the address's evidence.
-        dirs[source].add(where.get(rva) if claims[row["target_rva"]] == 1 else None)
+        if claims[row["target_rva"]] != 1:
+            dirs[source].add(None)
+            continue
+        path, route = where.get(rva, (None, None))
+        dirs[source].add(path)
+        # WorldBuilder can confirm this exact file even when other rows have
+        # only ZH or no paths. A partial match never nominates a new location.
+        if route == "wb1" and ("game/" + path).casefold() == source.casefold():
+            at_home.add(source)
     cased, out = {}, {}
     for s, paths in dirs.items():
+        if s in at_home:
+            out[s] = (posixpath.dirname(s), None)
+            continue
         folders = {posixpath.dirname(p) for p in paths if p}
         if None not in paths and len(folders) == 1:
             out[s] = (existing_case(root, "game/" + folders.pop(), cased),

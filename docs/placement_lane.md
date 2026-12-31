@@ -36,23 +36,20 @@ broken.
 
 ## Where a file belongs
 
-A file is queued only when the evidence names a different home. Strongest first:
+Keep a source when a uniquely owned function's direct BFME 1 WorldBuilder
+path matches its full path ignoring case. Other files named `File.cpp` remain
+independent. Otherwise check in order, stopping at the current directory or
+an ancestor.
 
-1. EA's own source path for every row the file owns (`ea_evidence.csv`, routes
-   `wb1`/`zh`; `targets/game/reverse/analysis/worldbuilder_evidence.md`): its
-   directory. The only rule that reaches BFME-only classes, free functions and
-   address-named shims.
-2. The file's one owning class has a ZH `.cpp`: its directory.
-3. A ZH header declares the class: the mirrored `Source/` directory, only if that
-   directory exists in ZH.
-4. The class keeps two or more bodies in one other directory. One sibling
-   elsewhere is as likely to be misplaced; two candidates are ambiguous.
+1. All rows agree on one EA directory (`ea_evidence.csv`, routes `wb1`/`zh`,
+   `targets/game/reverse/analysis/worldbuilder_evidence.md`). This also covers
+   BFME-only classes, free functions and address-named shims.
+2. The sole owning class's ZH `.cpp` directory.
+3. The existing ZH `Source/` directory mirroring the class's declaring header.
+4. Exactly one other directory with at least two bodies of that class.
 
-A byte-neutral move to the wrong place passes every gate, so these rules carry the
-lane:
+Byte checks cannot detect misplaced files.
 
-- When a rule says the file is already home (its directory or an ancestor), stop.
-  Never fall through to weaker evidence.
 - An exact ZH source path for the file beats an inferred owner. An inline method
   emitted from an included header does not make its class the TU's owner.
 - Never move into an ancestor of the current directory, or into the flat

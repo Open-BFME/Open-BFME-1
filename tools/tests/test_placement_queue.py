@@ -501,6 +501,35 @@ def test_ea_paths_need_every_row_of_a_file_to_agree(tmp_path):
     assert queue.build(root)[0] == []
 
 
+@pytest.mark.parametrize("route,path,kept", [
+    ("wb1", "Libraries/Source/file/File.cpp", True),
+    ("wb1", "libraries/source/File/file.cpp", True),
+    ("wb1", "Libraries/Source/other/File.cpp", False),
+    ("wb1-run", "Libraries/Source/file/File.cpp", False),
+])
+def test_direct_worldbuilder_path_protects_only_its_own_mixed_source(tmp_path, route, path, kept):
+    root = tmp_path / "repo"
+    home = "game/Libraries/Source/file/File.cpp"
+    other = "game/GameEngine/Source/Common/File.cpp"
+    zh = "GameEngine/Source/Common/System"
+    for source in (home, other, f"game/{zh}/keep.txt"):
+        _write(root, source)
+    _write(root, f"{queue.ZH}/{zh}/File.cpp", "void File::close() {}\n")
+    _write(root, "targets/game/reverse/functions.csv",
+           "name,export_rva,target_rva,target_size,source,status,notes\n"
+           f"?print@File@@QAEXXZ,,0x009CB6C0,16,{home},matched,\n"
+           f"?close@File@@QAEXXZ,,0x009CB880,16,{home},matched,\n"
+           f"uw_00c60740,,0x00C60740,16,{home},matched,\n"
+           f"?open@File@@QAEXXZ,,0x00100010,16,{other},matched,\n")
+    _write(root, queue.EA_EVIDENCE,
+           "rva,kind,value,route,basis\n"
+           f"0x009CB6C0,file,{path},{route},\n"
+           f"0x009CB880,file,{zh}/File.cpp,zh,\n")
+    moves = {s: t for s, t, _ in queue.build(root)[0]}
+    assert moves[other] == f"game/{zh}/File.cpp"
+    assert (home not in moves) == kept
+
+
 def test_a_placeholder_file_takes_eas_file_name_when_it_alone_claims_it(tmp_path):
     root = tmp_path / "repo"
     stray, quoted, kept = (f"{queue.DUMPING_GROUND}/Rva00600000Thing.cpp", f"{queue.DUMPING_GROUND}/Rva00600010Pinned.cpp",
