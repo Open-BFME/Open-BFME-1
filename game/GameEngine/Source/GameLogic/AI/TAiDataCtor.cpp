@@ -22,7 +22,7 @@ class Snapshot
 {
 public:
 	Snapshot() {}
-	virtual ~Snapshot();
+	virtual ~Snapshot() {}
 
 protected:
 	virtual void LoadPostProcess() = 0;
