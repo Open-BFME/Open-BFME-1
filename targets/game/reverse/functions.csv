@@ -9694,7 +9694,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??HRva00077710Value@@QBE?AV0@ABV0@@Z,,0x00077760,32,game/GameEngine/Source/Common/ObfuscatedValueOperators.cpp,matched,
 ??K@YA?AVVector2@@ABV0@M@Z,,0x00703D80,33,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
 ??K@YA?AVVector3@@ABV0@M@Z,,0x00710D80,47,game/Libraries/Source/WWVegas/WWMath/vector3.cpp,matched,
-??KD3DXVECTOR2@@QBE?AU0@M@Z,,0x009FA34F,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ??L?$Int@$0EA@@@QBEGG@Z,,0x009EA9F0,24,game/Libraries/Source/WWVegas/WWLib/pk.cpp,matched,
 ??M@YAHABUHuffStatTmpStruct@@0@Z,,0x00825DB0,40,game/Libraries/Source/Compression/LZHCompress/CompLibSource/Huff.cpp,matched,vendored=lzhl-1.0
 ??M@YA_NABUTempIndexStruct@@0@Z,,0x00938A70,30,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,
@@ -13173,8 +13172,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?CompactPool_Read@CProgram@D3DXShader@@AAEJPAU_D3DXCP_DATA@2@IH@Z,,0x00A7817D,537,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_ReadCount@CProgram@D3DXShader@@AAEXPAU_D3DXCP_DATA@2@II@Z,,0x00A6ECEF,371,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_Score@CProgram@D3DXShader@@AAEIPAU_D3DXCP_DATA@2@IIHPAII@Z,,0x00A6EA6A,645,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?CompactPool_Write@CProgram@D3DXShader@@AAEJPAU_D3DXCP_DATA@2@I@Z,,0x00A78396,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?CompactPool_WriteCount@CProgram@D3DXShader@@AAEXPAU_D3DXCP_DATA@2@II@Z,,0x00A6EE62,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactRegisters@CProgram@D3DXShader@@IAEJXZ,,0x00A7B39A,849,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareDuplicateInstructions@D3DXShader@@YGHIIPBX@Z,,0x00A6F913,366,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareDuplicateInstructionsStable@D3DXShader@@YGHIIPBX@Z,,0x00A6FA81,42,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -14634,7 +14631,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GenerateCode@CFXLProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A99013,1845,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfxlprogram.obj
 ?GenerateCode@CPSLegacyProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A871A2,95,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?GenerateCode@CPSProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A92B60,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
-?GenerateCode@CProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAV12@@Z,,0x00A7BA01,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?GenerateCode@CShaderProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00ABC7A4,2859,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?GenerateGameOptionsString@@YA?AVAsciiString@@XZ,,0x0068DFF0,117,game/GameEngine/Source/GameNetwork/GenerateGameOptionsString.cpp,matched,
 ?GenerateNextCommandID@@YAGXZ,,0x00682D10,13,game/GameEngine/Source/GameNetwork/NetworkUtil.cpp,matched,
@@ -17011,7 +17007,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Project_To_Axis@OBBoxClass@@QBEMABVVector3@@@Z,,0x008E2330,190,game/Libraries/Source/WWVegas/WWMath/obbox.cpp,matched,
 ?PropagateMovs@CProgram@D3DXShader@@IAEJXZ,,0x00A6D824,410,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?PropagatePredicates@CProgram@D3DXShader@@IAEJXZ,,0x00A7A4FD,1821,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?PropagatePredicates_Depth@CProgram@D3DXShader@@AAEXIPAI@Z,,0x00A6C5D6,45,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?PropagateSwizzles@CProgram@D3DXShader@@IAEJXZ,,0x00A75907,5397,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?PropagateSwizzles_Unswizzle@CProgram@D3DXShader@@AAEJIPAII0@Z,,0x00A6D33B,747,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?PullOut@CPSLegacyProgram@D3DXShader@@IAEJPAIIPAPAVCInstruction@2@0@Z,,0x00A8A3A2,478,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -173637,3 +173632,8 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?IsTextureInst@D3DXShader@@YGHI@Z,,0x00A87110,56,game/Libraries/Source/D3DX9/D3DXShaderHelpers2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?ArgCompare@D3DXShader@@YGHPAII0I@Z,,0x00AB0421,56,game/Libraries/Source/D3DX9/D3DXShaderHelpers2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RegisterHash@D3DXShader@@YGIPBD@Z,,0x00A41B03,60,game/Libraries/Source/D3DX9/D3DXShaderHelpers2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??KD3DXVECTOR2@@QBE?AU0@M@Z,,0x009FA34F,29,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompactPool_WriteCount@CProgram@D3DXShader@@AAEXPAU_D3DXCP_DATA@2@II@Z,,0x00A6EE62,35,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompactPool_Write@CProgram@D3DXShader@@AAEJPAU_D3DXCP_DATA@2@I@Z,,0x00A78396,39,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?PropagatePredicates_Depth@CProgram@D3DXShader@@AAEXIPAI@Z,,0x00A6C5D6,45,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GenerateCode@CProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAV12@@Z,,0x00A7BA01,63,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
