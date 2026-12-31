@@ -10,14 +10,14 @@ struct BfmeWindowResult
 	int m_bfmeValue;
 };
 
-class BfmeWindowManager
+class Rva009A36F0Param;
+class CollisionManager
 {
 public:
-	void bfmeClear(int *focus);
-	void bfmeSet(int *focus);
+	void rva009A2590(void *collidable);
+	void rva009A25A0(Rva009A36F0Param *param);
 };
 
-class CollisionManager;
 extern CollisionManager *TheCollisionManager;
 
 
@@ -32,32 +32,15 @@ private:
 	unsigned char m_bfmePending;
 };
 
-// The two delegates at 0x009A2590 and 0x009A25A0 forward the argument
-// to the collision implementation at +0x0C. The older window names are
-// local aliases for the pinned caller symbols.
-struct Rva009A29A0Window;
-class Rva009A29A0WindowManager
-{
-public:
-	void set(Rva009A29A0Window *window);
-};
-
-class Rva009A36F0Param;
-class CollisionManagerImpl
-{
-public:
-	void UnRegisterObject(Rva009A36F0Param *param);
-};
-
 // ?bfmeUpdate@Gen_0028B810@@QAEHXZ
 int Gen_0028B810::bfmeUpdate(void)
 {
 	if (m_bfmeActive) {
-		if ((*reinterpret_cast<BfmeWindowManager **>(&TheCollisionManager)) != 0) {
+		if (TheCollisionManager != 0) {
 			BfmeWindowNode *node = *reinterpret_cast<BfmeWindowNode **>(
 				reinterpret_cast<char *>(this) - 8);
 			int *focus = node != 0 ? &node->m_bfmeFocus : 0;
-			(*reinterpret_cast<BfmeWindowManager **>(&TheCollisionManager))->bfmeClear(focus);
+			TheCollisionManager->rva009A25A0((Rva009A36F0Param *)focus);
 		}
 
 		m_bfmeActive = 0;
@@ -67,28 +50,12 @@ int Gen_0028B810::bfmeUpdate(void)
 		return result->m_bfmeValue;
 	}
 
-	if (!m_bfmePending && (*reinterpret_cast<BfmeWindowManager **>(&TheCollisionManager)) != 0) {
+	if (!m_bfmePending && TheCollisionManager != 0) {
 		BfmeWindowNode *node = *reinterpret_cast<BfmeWindowNode **>(
 			reinterpret_cast<char *>(this) - 8);
 		int *focus = node != 0 ? &node->m_bfmeFocus : 0;
-		(*reinterpret_cast<BfmeWindowManager **>(&TheCollisionManager))->bfmeSet(focus);
+		TheCollisionManager->rva009A2590(focus);
 	}
 
 	return 1;
-}
-
-// Out-of-line definitions of the two forwarders the caller above names. Each is
-// the retail 8-byte delegate (reload this from +0xC, tail-jump to the matched
-// owner), so the caller keeps emitting `push focus; call <forwarder>` and the
-// link finds a definition for the pinned symbols.
-void __declspec(noinline) BfmeWindowManager::bfmeClear(int *focus)
-{
-	((CollisionManagerImpl *)*(void **)((char *)this + 0xC))->UnRegisterObject(
-		(Rva009A36F0Param *)focus);
-}
-
-void __declspec(noinline) BfmeWindowManager::bfmeSet(int *focus)
-{
-	((Rva009A29A0WindowManager *)*(void **)((char *)this + 0xC))->set(
-		(Rva009A29A0Window *)focus);
 }

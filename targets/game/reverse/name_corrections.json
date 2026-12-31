@@ -28380,5 +28380,35 @@
   "after_sha256": "74f8de9cf6bb0fb687d69419b7a5395ba00a9a88b0017b536c1e665389e90866",
   "evidence": "targets/game/reverse/identity_evidence/collisionmanager-update-unregister.md",
   "reason": "Both types already exist in both snapshots. The cast to CollisionManagerImpl for UpdateSort disappears when the caller becomes CollisionManagerImpl::Update. Only the calls to the two unchanged contact passes now need casts to their existing BfmeThingCGD view."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva009A2590",
+  "before_sha256": "30b6cc986454281e38f28b58f65c993ff57b4c11b3429c0bf4d96a377ea0638e",
+  "after_sha256": "69e69bf6420e2fcfcdb6d195fc8fe26f52a42455a499a646a3e172951d0566df",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-delegates.md",
+  "reason": "The generated m declaration omits the argument passed by Object at 0x001CA2E0. The existing CollisionManager pin for 0x009A2590 carries the correct single pointer. The target consumes it to attach a record."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva009A25A0",
+  "before_sha256": "48d6f5c673e981b8946f4d80b5d06d7b2aade9108950ec90a4d1c00c141f75a0",
+  "after_sha256": "fee104f1d9e6b6448a0bd3b91d79ad2e89f9aad1cf0b9c967c3f3a56968b2215",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-delegates.md",
+  "reason": "The generated m declaration omits the interface pointer pushed by 0x001BF300. The delegate at 0x009A25A0 forwards it to UnRegisterObject, which consumes four stack bytes. Keep the address because the facade spelling is unknown."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva009A2570",
+  "before_sha256": "933f0190ce41b3e08faa7330724e09746b086baafb51fa35c7b3cec7ff8d6b52",
+  "after_sha256": "c524be8e5aa708722bb1127b51b894891c0bdda1ff8a6058c29961227108b720",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-delegates.md",
+  "reason": "The generator used m for this eight-byte shim. GameLogic::init passes no argument and the existing CollisionManager pin at 0x009A2570 identifies the receiver. The implementation target selects two axes."
  }
 ]

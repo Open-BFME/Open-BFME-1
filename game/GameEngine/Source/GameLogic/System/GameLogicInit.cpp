@@ -101,18 +101,12 @@ public:
 	virtual void init(void);
 };
 
-extern "C" void __identifier("?m@Gen_009a2570@@QAEXXZ")() throw(...);
 class CollisionManager : public SubsystemInterface
 {
 public:
 	CollisionManager(void);                                               // 0x009A25B0
 	virtual void init(void);
-	__forceinline void rva009A2570()
-	{
-		union { void (*symbol)(); void (CollisionManager::*member)(); } call;
-		call.symbol = &__identifier("?m@Gen_009a2570@@QAEXXZ");
-		(this->*call.member)();
-	} // 0x009A2570
+	void rva009A2570(); // 0x009A2570
 
 protected:
 	int m_impl[2];

@@ -177,6 +177,7 @@ class Rva009A36F0Param;
 class CollisionManagerImpl
 {
 public:
+	void Update();
 	void UnRegisterObject(Rva009A36F0Param *param);
 };
 
@@ -380,4 +381,51 @@ unsigned int Rva009A2420CollisionNode::getMovementScore(bool allowCache)
 	m_value98 = current[2];
 	m_value84 = previous[2];
 	return score;
+}
+
+// The manager holds the implementation at +0x0C. Each forwarding method
+// passes its argument, if any, through the same tail jump as the game.
+class Rva009A2960
+{
+public:
+	void markState();
+};
+
+class Rva009A29A0WindowManager
+{
+public:
+	void set(Rva009A29A0Window *window);
+};
+
+class CollisionManager
+{
+public:
+	virtual void update();
+	void rva009A2570();
+	void rva009A2590(void *collidable);
+	void rva009A25A0(Rva009A36F0Param *param);
+
+private:
+	char m_beforeData[8];
+	CollisionManagerImpl *m_data;
+};
+
+void CollisionManager::update()
+{
+	m_data->Update();
+}
+
+void CollisionManager::rva009A2570()
+{
+	((Rva009A2960 *)m_data)->markState();
+}
+
+void CollisionManager::rva009A2590(void *collidable)
+{
+	((Rva009A29A0WindowManager *)m_data)->set((Rva009A29A0Window *)collidable);
+}
+
+void CollisionManager::rva009A25A0(Rva009A36F0Param *param)
+{
+	m_data->UnRegisterObject(param);
 }
