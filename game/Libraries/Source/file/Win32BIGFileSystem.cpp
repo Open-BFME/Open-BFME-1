@@ -88,10 +88,10 @@ inline UnsignedInt __cdecl Rva009CC290Swap( UnsignedInt v )
 	return a + hi + (v >> 24);
 }
 
-struct Rva009CC2C0Entry
+struct BIGFileEntry
 {
-	UnsignedInt swap009CC2C0() const { return Rva009CC290Swap( m_offset ); }
-	UnsignedInt swap009CC2F0() const { return Rva009CC290Swap( m_size ); }
+	UnsignedInt GetOffset() const { return Rva009CC290Swap( m_offset ); }
+	UnsignedInt getSize() const { return Rva009CC290Swap( m_size ); }
 	char *field() { return m_name; }
 	char *end() { return m_name + strlen( m_name ) + 1; }
 
@@ -102,12 +102,12 @@ struct Rva009CC2C0Entry
 
 // Nothing calls these out of line; retail kept its copies.
 // ?forceRva009CC2C0Entry@@YAXPAURva009CC2C0Entry@@PAP81@BEIXZPAP81@AEPADXZPAP6AII@Z@Z absent-from-retail
-void forceRva009CC2C0Entry( Rva009CC2C0Entry *entry, UnsignedInt (Rva009CC2C0Entry::**number)() const, char *(Rva009CC2C0Entry::**text)(), UnsignedInt (**word)( UnsignedInt ) )
+void forceRva009CC2C0Entry( BIGFileEntry *entry, UnsignedInt (BIGFileEntry::**number)() const, char *(BIGFileEntry::**text)(), UnsignedInt (**word)( UnsignedInt ) )
 {
-	number[0] = &Rva009CC2C0Entry::swap009CC2C0;
-	number[1] = &Rva009CC2C0Entry::swap009CC2F0;
-	text[0] = &Rva009CC2C0Entry::field;
-	text[1] = &Rva009CC2C0Entry::end;
+	number[0] = &BIGFileEntry::GetOffset;
+	number[1] = &BIGFileEntry::getSize;
+	text[0] = &BIGFileEntry::field;
+	text[1] = &BIGFileEntry::end;
 	*word = &Rva009CC290Swap;
 }
 
@@ -309,15 +309,15 @@ ArchiveFile *Win32BIGFileSystem::openArchiveFile( const Char *filename )
 		if (fp->read( table, archiveFileSize - 0x10 ) == archiveFileSize - 0x10)
 		{
 			// Each entry stores an offset, a size and a NUL-terminated name.
-			char *p = table;
+			char *entry = table;
 			for (UnsignedInt i = numLittleFiles; i != 0; --i)
 			{
 				fileInfo.m_archiveFilename.set( archiveFileName );
-				fileInfo.m_offset = swapTableInt( *(UnsignedInt *)p );
-				fileInfo.m_size   = swapTableInt( *(UnsignedInt *)(p + 4) );
+				fileInfo.m_offset = swapTableInt( *(UnsignedInt *)entry );
+				fileInfo.m_size   = swapTableInt( *(UnsignedInt *)(entry + 4) );
 
 				// Everything up to the last separator is the path.
-				const char *name = p + 8;
+				const char *name = entry + 8;
 				Int sep = (Int)strlen( name );
 				while (sep >= 0 && name[sep] != '\\' && name[sep] != '/')
 					--sep;
@@ -329,7 +329,7 @@ ArchiveFile *Win32BIGFileSystem::openArchiveFile( const Char *filename )
 				AsciiString path( AsciiString( name ), 0, sep + 1 );
 				archiveFile->addFile( path, &fileInfo );
 
-				p += (Int)strlen( name ) + 9;
+				entry += (Int)strlen( name ) + 9;
 			}
 		}
 

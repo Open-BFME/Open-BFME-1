@@ -41587,3 +41587,7 @@ tg_0081d990,0x0081D990,"gen-tgrid scaffold placeholder superseded by the real id
 ?releaseBuffer@BFMERetailAsciiString@@AAEXXZ,0x00887940,invented private string class; retail exports the body as ?releaseBuffer@?$StringBase@D@@AAEXXZ and no source names this alias any more
 ?Rva009C8660Body@@YAXPBD@Z,0x009C8660,renamed to ?setLanguagePath@@YAXPBD@Z by tools/name_lane.py: two models agreed
 ?bfmeRefPackDecode@@YAHPBEPAE@Z,0x009D12E0,renamed to ?refPackDecode@@YAHPBEPAE@Z by tools/name_lane.py: two models agreed
+?swap009CC2C0@Rva009CC2C0Entry@@QBEIXZ,0x009CC2C0,renamed to ?GetOffset@BIGFileEntry@@QBEIXZ by tools/name_lane.py: two models agreed
+?swap009CC2F0@Rva009CC2C0Entry@@QBEIXZ,0x009CC2F0,renamed to ?getSize@BIGFileEntry@@QBEIXZ by tools/name_lane.py: two models agreed
+?field@Rva009CC2C0Entry@@QAEPADXZ,0x009CC320,renamed to ?field@BIGFileEntry@@QAEPADXZ by tools/name_lane.py: two models agreed
+?end@Rva009CC2C0Entry@@QAEPADXZ,0x009CC330,renamed to ?end@BIGFileEntry@@QAEPADXZ by tools/name_lane.py: two models agreed

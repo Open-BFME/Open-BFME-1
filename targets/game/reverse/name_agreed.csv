@@ -3282,3 +3282,7 @@ game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,cursor,claude-
 game/Libraries/Source/file/FileSystem.cpp|function||Rva009C8660Body,setLanguagePath,claude-opus+gpt-6,applied,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeRefPackDecode,refPackDecode,claude-opus+gpt-6,applied,2026-12-31
 game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|d,dest,claude-opus+gpt-6,applied,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|type||Rva009CC2C0Entry,BIGFileEntry,claude-opus+gpt-6,applied,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2C0,GetOffset,claude-opus+gpt-6,applied,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|function|Rva009CC2C0Entry@|swap009CC2F0,getSize,claude-opus+gpt-6,applied,2026-12-31
+game/Libraries/Source/file/Win32BIGFileSystem.cpp|local|Win32BIGFileSystem::openArchiveFile|p,entry,claude-opus+gpt-6,applied,2026-12-31
