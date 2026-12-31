@@ -2,7 +2,7 @@
 // BFME retail 0x004DB560 (1205 bytes); caller SendStatsToOtherPlayers via ILT 0x00023F8D.
 // The body is the BFME typed PSPlayerStats* overload.  It uses the local
 // UserPreferences and GameSpyInfo views from the retail call sequence.
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #include <map>

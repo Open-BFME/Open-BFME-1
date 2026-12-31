@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/iniexception
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/iniexception
 // stlport
 // HordeContainModuleData::parseRankInfo, the "RankInfo" FieldParse callback:
 // the HordeContain field table at VA 0x010AF710 pairs RankInfo (row VA

@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath
 // stlport
 // Vtable 0x01117258 slot 3 reaches this LivingWorldRegion transfer body.
 #include "ascii_string.h"
