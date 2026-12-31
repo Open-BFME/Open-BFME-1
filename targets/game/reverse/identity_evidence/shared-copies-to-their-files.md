@@ -41,3 +41,25 @@ call to these copies. The type is an inference from the file: which such pair it
   0x00440570: old name `?dup_00440570@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@PAVNamedTimerInfo@@@_STL@@QAE@ABVAsciiString@@ABQAVNamedTimerInfo@@@Z`
 - PlayerInit.cpp, a part of Player.cpp, emits one, for a map whose value type is still named by address.
   0x000CEFF0: old name `?dup_000ceff0@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva000D6C60Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva000D6C60Mapped@@@Z`
+- AudioEventInfoHash.cpp emits one, right after the pair's destructor, and holds that destructor's row
+  (0x0069DEC0). Retail has the constructor 0x50 bytes after the destructor. The block is
+  MilesAudioManager.cpp's, but that file is compiled without inlining here and calls AsciiString's copy
+  constructor where retail calls StringBase's (0x00887B60).
+  0x0069DF10: old name `?dup_0069df10@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@PAVAudioEventInfo@@@_STL@@QAE@ABVAsciiString@@ABQAVAudioEventInfo@@@Z`
+
+## Map entries whose file is known and whose type is not
+
+These seven are the same 28 bytes. The file follows from the named bodies on both sides in
+ea_evidence.csv. No code we have in these files emits the constructor yet, so each file has a small user
+of such a map, marked absent-from-retail; the real code replaces it when it is recovered. The value
+types keep the address. Leads, none proven: int for 0x0034C750 (ScriptEngine's map of int),
+LivingWorldSound * and an enum for 0x0060F7E0 and 0x0060F820 (pair destructors at 0x0060F780 and
+0x0060F7C0).
+
+- 0x00423530: old name `?dup_00423530@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva00423530Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva00423530Mapped@@@Z`
+- 0x004737D0: old name `?dup_004737d0@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva004737D0Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva004737D0Mapped@@@Z`
+- 0x005C2A40: old name `?dup_005c2a40@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva005C2A40Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva005C2A40Mapped@@@Z`
+- 0x0034C750: old name `?dup_0034c750@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva0034C750Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva0034C750Mapped@@@Z`
+- 0x00692030: old name `?dup_00692030@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva00692030Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva00692030Mapped@@@Z`
+- 0x0060F7E0: old name `?dup_0060f7e0@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva0060F7E0Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva0060F7E0Mapped@@@Z`
+- 0x0060F820: old name `?dup_0060f820@@YAXXZ`, new name `??0?$pair@$$CBVAsciiString@@W4Rva0060F820Mapped@@@_STL@@QAE@ABVAsciiString@@ABW4Rva0060F820Mapped@@@Z`

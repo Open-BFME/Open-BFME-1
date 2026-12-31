@@ -548,3 +548,16 @@ void Eva::processPlayingMessages(UnsignedInt currentFrame)
 
 //-------------------------------------------------------------------------------------------------
 Eva *TheEva = NULL;
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+enum Rva00423530Mapped {};
+typedef _STL::map<AsciiString, Rva00423530Mapped> Rva00423530Map;
+
+// ?useRva00423530Map@@YAXAAV?$map@VAsciiString@@W4Rva00423530Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva00423530Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva00423530Map( Rva00423530Map &table, const AsciiString &key )
+{
+	table[ key ];
+}

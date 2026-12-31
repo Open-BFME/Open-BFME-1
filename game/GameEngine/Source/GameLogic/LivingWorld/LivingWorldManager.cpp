@@ -1,6 +1,7 @@
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline
+// stlport
 //
-// FILE: LivingWorldManager.cpp -- data only.
+// FILE: LivingWorldManager.cpp -- the singleton, and two map entries at the end.
 //
 // The singleton the class's own TU owns, per EA's convention
 // (`GameClient *TheGameClient = NULL;` in GameClient.cpp:210). Retail links the
@@ -37,3 +38,27 @@
 class LivingWorldManager;
 
 LivingWorldManager *TheLivingWorldManager = NULL;
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+#include "StringInline.h"
+bool operator<( const AsciiString &a, const AsciiString &b );
+enum Rva0060F7E0Mapped {};
+typedef _STL::map<AsciiString, Rva0060F7E0Mapped> Rva0060F7E0Map;
+
+// ?useRva0060F7E0Map@@YAXAAV?$map@VAsciiString@@W4Rva0060F7E0Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva0060F7E0Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva0060F7E0Map( Rva0060F7E0Map &table, const AsciiString &key )
+{
+	table[ key ];
+}
+
+enum Rva0060F820Mapped {};
+typedef _STL::map<AsciiString, Rva0060F820Mapped> Rva0060F820Map;
+
+// ?useRva0060F820Map@@YAXAAV?$map@VAsciiString@@W4Rva0060F820Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva0060F820Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva0060F820Map( Rva0060F820Map &table, const AsciiString &key )
+{
+	table[ key ];
+}

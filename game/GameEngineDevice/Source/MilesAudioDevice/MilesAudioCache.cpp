@@ -3,6 +3,7 @@
 // name argument first under MSVC 7.1; after that copy, the dead value pointer
 // parameter can carry the scalar stamp without changing observable behavior.
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringinline
+// stlport
 #include "StringInline.h"
 #include "../../../GameEngine/Include/Common/ScalarTypes.h"
 
@@ -69,4 +70,18 @@ void Gen0002857EOwner::Rva00693B00(Gen0002857E *value)
         (UnsignedInt)(value = reinterpret_cast<Gen0002857E *>(value->m_stamp)),
         nameValue->m_name);
     eraseKey(&m_map, key);
+}
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+bool operator<( const AsciiString &a, const AsciiString &b );
+enum Rva00692030Mapped {};
+typedef _STL::map<AsciiString, Rva00692030Mapped> Rva00692030Map;
+
+// ?useRva00692030Map@@YAXAAV?$map@VAsciiString@@W4Rva00692030Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva00692030Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva00692030Map( Rva00692030Map &table, const AsciiString &key )
+{
+	table[ key ];
 }

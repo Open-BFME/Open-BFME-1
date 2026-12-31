@@ -1,4 +1,5 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline /Iinputs/reference/shims/zhcanonascii /Iinputs/reference/shims/sweep /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include /Iinputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include /Igame/Libraries/Source/WWVegas/WWLib
+// stlport
 
 // FILE: ScriptEngine.cpp /////////////////////////////////////////////////////
 //
@@ -295,4 +296,18 @@ void Rva00339A80ParticleSystemSinkStart()
 
 	g_rva00339a80Sink->attach(TheParticleSystemManager->m_sinkData);
 	g_rva00339a80Sink->start();
+}
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+bool operator<( const AsciiString &a, const AsciiString &b );
+enum Rva0034C750Mapped {};
+typedef _STL::map<AsciiString, Rva0034C750Mapped> Rva0034C750Map;
+
+// ?useRva0034C750Map@@YAXAAV?$map@VAsciiString@@W4Rva0034C750Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva0034C750Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva0034C750Map( Rva0034C750Map &table, const AsciiString &key )
+{
+	table[ key ];
 }

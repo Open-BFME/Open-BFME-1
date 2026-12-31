@@ -2670,3 +2670,16 @@ static Real angleBetween(const Coord2D *vecA, const Coord2D *vecB)
 // Keep this TU's header inline emitted so the row has a carrier.
 static const Coord3D *(ParticleSystem::* volatile s_keepGetDriftVelocity)( void ) =
 	&ParticleSystem::getDriftVelocity;
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+enum Rva005C2A40Mapped {};
+typedef _STL::map<AsciiString, Rva005C2A40Mapped> Rva005C2A40Map;
+
+// ?useRva005C2A40Map@@YAXAAV?$map@VAsciiString@@W4Rva005C2A40Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva005C2A40Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva005C2A40Map( Rva005C2A40Map &table, const AsciiString &key )
+{
+	table[ key ];
+}

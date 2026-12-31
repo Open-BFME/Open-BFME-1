@@ -281,3 +281,16 @@ GameFont *FontLibrary::getFont( AsciiString name, Int pointSize, Bool bold )
 	return font;
 
 }  // end getFont
+
+// Entries of a map keyed by a string. Retail has the constructor of one such entry in this
+// file's block and no call to it. Its four-byte value type is not known; see
+// identity_evidence/shared-copies-to-their-files.md.
+#include <map>
+enum Rva004737D0Mapped {};
+typedef _STL::map<AsciiString, Rva004737D0Mapped> Rva004737D0Map;
+
+// ?useRva004737D0Map@@YAXAAV?$map@VAsciiString@@W4Rva004737D0Mapped@@U?$less@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@W4Rva004737D0Mapped@@@_STL@@@4@@_STL@@ABVAsciiString@@@Z absent-from-retail
+void useRva004737D0Map( Rva004737D0Map &table, const AsciiString &key )
+{
+	table[ key ];
+}
