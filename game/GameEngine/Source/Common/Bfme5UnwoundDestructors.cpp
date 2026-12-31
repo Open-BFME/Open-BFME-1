@@ -100,7 +100,6 @@ private:
 // defined in its own class body. Twelve bytes of base -- vptr plus two fields
 // -- is what puts the member at +0x0C.
 
-
 class BfmeDtorMemberA
 {
 public:
@@ -244,14 +243,7 @@ public:
 	BFME_TABLE_SLOT( gen_009D9C00Slot37, Gen_009D9C00, "?body@Rva009D9100@@QAEXHHH@Z" )
 };
 
-BfmeDtorMemberA::~BfmeDtorMemberA(void)
-{
-}
-
 // ??1Gen_00837480@@UAE@XZ
-Gen_00837480::~Gen_00837480(void)
-{
-}
 
 void DeleteGen00837480(Gen_00837480 *value)
 {
@@ -259,9 +251,6 @@ void DeleteGen00837480(Gen_00837480 *value)
 }
 
 // ??1Gen_008374F0@@UAE@XZ
-Gen_008374F0::~Gen_008374F0(void)
-{
-}
 
 void DeleteGen008374F0(Gen_008374F0 *value)
 {
@@ -269,9 +258,6 @@ void DeleteGen008374F0(Gen_008374F0 *value)
 }
 
 // ??1Gen_00837560@@UAE@XZ
-Gen_00837560::~Gen_00837560(void)
-{
-}
 
 void DeleteGen00837560(Gen_00837560 *value)
 {
@@ -279,9 +265,6 @@ void DeleteGen00837560(Gen_00837560 *value)
 }
 
 // ??1Gen_008375D0@@UAE@XZ
-Gen_008375D0::~Gen_008375D0(void)
-{
-}
 
 void DeleteGen008375D0(Gen_008375D0 *value)
 {
