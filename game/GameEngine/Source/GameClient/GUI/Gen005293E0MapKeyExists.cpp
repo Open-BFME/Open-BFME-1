@@ -10,6 +10,17 @@
 #include <set>
 #include "ascii_string.h"
 
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 typedef _STL::set<AsciiString> Rva006AEE00Tree;
 
 class Gen005293E0Object

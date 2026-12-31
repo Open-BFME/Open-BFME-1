@@ -13,6 +13,18 @@
 #define __INI_H_
 #define __PLACEMENT_VEC_NEW_INLINE
 #include "Common/AsciiString.h"
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "GameClient/MapUtil.h"
 #include "Common/FileSystem.h"
 

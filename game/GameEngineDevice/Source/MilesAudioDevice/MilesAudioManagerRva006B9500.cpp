@@ -17,6 +17,17 @@
 #include <set>
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 	void *handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *handle);

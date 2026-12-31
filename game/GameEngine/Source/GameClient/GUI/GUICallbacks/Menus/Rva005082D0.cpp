@@ -21,6 +21,17 @@ template <> inline const char *StringBase<char>::str() const { return m_data ? m
 #include <vector>
 #include <algorithm>
 
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 
 
 #include "../../../../../Include/Common/ScalarTypes.h"

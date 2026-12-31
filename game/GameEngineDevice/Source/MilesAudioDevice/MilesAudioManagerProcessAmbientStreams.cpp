@@ -10,6 +10,17 @@
 #include <vector>
 #include "ascii_string.h"
 
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 // KW_ emits nothing. It only raises the use count of a value, which decides the
 // register it gets.
 extern "C" void __cdecl _WriteBarrier(void);

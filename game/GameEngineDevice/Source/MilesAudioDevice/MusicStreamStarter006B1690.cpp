@@ -14,6 +14,17 @@
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"
 
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 extern "C" __declspec(dllimport) void *__stdcall AIL_open_stream(void *driver, const char *filename, int memory);

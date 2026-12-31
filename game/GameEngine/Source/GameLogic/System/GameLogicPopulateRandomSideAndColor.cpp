@@ -18,6 +18,19 @@
 // GetGameLogicRandomSeedCRC as GetGameLogicRandomSeed does in Zero Hour.
 // GetGameLogicRandomValue receives retail's __FILE__ literal and lines.
 #include "PreRTS.h"
+#include <functional>
+
+namespace _STL
+{
+template <> struct less<AsciiString>
+{
+	bool operator()(const AsciiString &left, const AsciiString &right) const
+	{
+		return left.compare(right) < 0;
+	}
+};
+}
+
 #include "Common/PlayerTemplate.h"
 #include "Common/MultiplayerSettings.h"
 #include "GameClient/MapUtil.h"
