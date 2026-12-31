@@ -17,15 +17,21 @@
 // a name (PartitionFilterPlayer, PartitionFilterGarrisonable and
 // PartitionFilterUnmannedObject); for the others no class name is known.
 
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("??_GGen_dtor_00385ed0@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Rva00385E70Query@@YGHHH@Z")() throw(...);
+
 class VptrZeroHead
 {
 public:
 	VptrZeroHead() : m_unmodelled_04( 0 ) {}
 
-	// Pure: no slot body is recovered, and a declared-only virtual left the
-	// derived vftables naming a symbol nothing defines.  The constructors
-	// only store the vftable address, so their bytes do not depend on it.
+	BFME_TABLE_BASE
+	// Retail 0x010EAE94 (Rva00385E50VptrZeroObject, 2 slots):
+	// slot 0 -> 0x00385ED0 (??_GGen_dtor_00385ed0@@UAEPAXI@Z)
+	// slot 1 -> 0x00385E70 (?Rva00385E70Query@@YGHHH@Z)
 	virtual void vptrZeroAnchor() = 0;
+	virtual void vptrZeroSlot1() = 0;
 
 	unsigned int m_unmodelled_04;
 };
@@ -212,7 +218,9 @@ BFME_VPTR_ZERO_BYTE_CTOR( Rva002ED590VptrZeroObject, PartitionFilterGarrisonable
 BFME_VPTR_ZERO_PTR_BYTE_PTR_CTOR( Rva002ED5C0VptrZeroObject, PartitionFilter, BFME_OWN_ALLOW )
 BFME_VPTR_ZERO_BYTE_CTOR( Rva002ED600VptrZeroObject, PartitionFilterUnmannedObject, BFME_INHERITED_SLOTS )
 
-BFME_VPTR_ZERO_UNUSED_ARG_CTOR( Rva00385E50VptrZeroObject, VptrZeroHead, BFME_INHERITED_SLOTS )
+BFME_VPTR_ZERO_UNUSED_ARG_CTOR( Rva00385E50VptrZeroObject, VptrZeroHead,
+	BFME_TABLE_SLOT( vptrZeroAnchor, VptrZeroHead, "??_GGen_dtor_00385ed0@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( vptrZeroSlot1, VptrZeroHead, "?Rva00385E70Query@@YGHHH@Z" ) )
 
 // The slots of retail's tables hold these ILTs, see the pins. The bodies are
 // rowed under members of other classes, which no slot of these can name.
