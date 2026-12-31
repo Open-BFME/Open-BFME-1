@@ -187,6 +187,68 @@ belongs to the grid and occurs before the region is set. The caller
 and ledger changes preserve the verified identities and remove this
 ambiguous token. No EA spelling for those five methods was found.
 
+## WorldBuilder layout cross-check
+
+WorldBuilder.exe references Libraries/Source/math/MathCoord3D.h at RVA
+0x00CDC404 and the path to Source/math/math.h at 0x00CDC7DC. The
+width, height and depth routines at 0x0001B197, 0x0001B294 and 0x0001B391
+check that hi and lo are initialized, then subtract the corresponding
+components at offsets 0x0C/0, 0x10/4 and 0x14/8. Retail 0x001066B0,
+0x001066C0 and 0x007E6E30 perform the same subtractions. The 43-byte
+copy at editor 0x0001B870 matches retail 0x000BEC90. Both constructors
+(editor 0x00015027 and retail 0x000642F0) store three floats in order.
+
+The local taintmanager_impl.h shares the two Coord3D endpoints and grid
+storage across the four game units. This header placement is local.
+The editor strings identify assertion sites and do not establish the
+original include chain. The existing game Coord3D contract preserves the
+struct key used by the matched callers. The editor uses a class spelling.
+Zero Hour GeneralsMD/Code/Libraries/Include/Lib/BaseType.h agrees on the
+endpoint layout but does not establish a BFME 1 source path.
+
+The editor's taintmanager_impl.cpp assertion path at 0x00E7B5C8 is used
+by the cell size and extent checks. The grid constructors at editor
+0x0097BEB0 and retail 0x00881AA0, configuration, and visitor accessors
+agree on the following 32-bit layout.
+
+| Offset | Storage |
+| --- | --- |
+| 0x00 | Region3D with lo and hi |
+| 0x18, 0x1C | Cell size and reciprocal |
+| 0x20, 0x24 | Grid width and height in cells |
+| 0x28 | Pointer to eight-byte cells |
+| 0x2C | Visitor callback |
+
+Retail 0x008815A0 transfers the region through Xfer slot 22, then the
+two real values through 27 and dimensions through 30. The implementation
+uses the game's Common/System/xfer.h overloads. The old ledger scopes
+remain at the ABI boundaries. They do not describe separate allocations.
+BFME2-Rebuild d4b755ce include/GameLogic/BfmeTaintManager.h has a
+similar grid with twelve-byte cells. The BFME 1 array stride and CRC
+length rule out adopting that cell layout.
+
+## Snapshot link checks
+
+Retail 0x008815A0 calls RVA 0x0000A984 at +0x17B. Its E9 reaches
+BFMEComputeCRC at 0x00065250 in GameEngine/Source/Common/native_packet_crc.cpp.
+The three arguments are the row address, byte length and zero. The old
+CRC_Memory relocation passed the byte gate through an additional pin on
+the stub, but the ledger owner for that name at 0x009E19C0 implements a
+different checksum. The typed call preserves the stub's retail destination.
+See also 0000a984-thunk-call.md for the jump bytes.
+
+Before sharing the empty destructor, TaintSnapshot.cpp emitted an 84-byte
+deletion helper that called the scalar destructor in the non-array branch.
+The implementation emitted the retail 77-byte helper at 0x00881390.
+With the destructor visible to both units, the two copies have identical
+code and relocations. The one-byte destructor at 0x00881210 is unchanged.
+Open-BFME-2 e2e99959 Code/GameEngine/Source/Common/TaintManagerImpl.cpp
+also uses a three-argument checksum per field and an inline empty destructor.
+The BFME 1 loop takes one checksum over each entire row.
+BFME2-Rebuild d4b755ce include/GameLogic/BfmeTaintManager.h also
+shows an inline destructor. The BFME 1 call and emitted code establish
+the local choices.
+
 ## Verified scope
 
 The 51 distinct entries from 0x00880DD0 up to 0x00881CA0, end excluded,

@@ -4,7 +4,7 @@
 // form is declared where it can see it; retail calls ??_V@YAXPAX@Z here.
 void operator delete[]( void *block );
 
-#include "../../../GameEngine/Include/Common/ScalarTypes.h"
+#include "taintmanager_impl.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double value);
 extern "C" __declspec(dllimport) double __cdecl ceil(double value);
@@ -31,17 +31,6 @@ __forceinline long bfmeFloatToLongFC(Real value)
 	return result;
 }
 
-class BfmeCellFC
-{
-public:
-	BfmeCellFC();
-	~BfmeCellFC();
-
-	unsigned char m_bfmeKind;				// +0x00
-	unsigned char m_bfmeGap[3];				// +0x01
-	int m_bfmeValue;					// +0x04
-};
-
 // WorldBuilder identifies the grid's circle update by its EA class and method.
 // The remaining grid rows retain the existing Gen_008812D0 ledger scope.
 class TaintManagerImpl
@@ -50,99 +39,11 @@ public:
 	__declspec(noinline) void ChangeTaintLevel(int x, int y, int radius, int amount, bool absolute);
 };
 
-class Rva00881BE0Class					// 0x00881BE0, 68 bytes
-{
-public:
-	void update(int amount, bool absolute);
-};
-
-// The cell byte lookup is emitted by TaintGridUpdate.cpp.
-class Gen_008814C0
-{
-public:
-	int bfmeKindAt(int x, int y) const;
-};
-
 // ??0BfmeCellFC@@QAE@XZ — retail881200,13B; array ctor callback in8815A0.
 BfmeCellFC::BfmeCellFC()
 	: m_bfmeKind(0x80), m_bfmeValue(0)
 {
 }
-
-// ??1BfmeCellFC@@QAE@XZ — retail881210,1B; array dtor callback in8815A0.
-BfmeCellFC::~BfmeCellFC()
-{
-}
-
-typedef void (__cdecl *BfmeCellVisitorFC)(int x, int y,
-	unsigned char kind);
-
-struct BfmePointFC
-{
-	Real x;
-	Real y;
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../Include/Lib/Coord3D.h"
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-struct Region3D
-{
-	__forceinline Region3D() {}
-
-	__forceinline Region3D(const Region3D &other)
-	{
-		lo.x = other.lo.x;
-		lo.y = other.lo.y;
-		lo.z = other.lo.z;
-		hi.x = other.hi.x;
-		hi.y = other.hi.y;
-		hi.z = other.hi.z;
-	}
-
-	__forceinline ~Region3D() {}
-
-	Real width() const { return hi.x - lo.x; }
-	Real height() const { return hi.y - lo.y; }
-
-	Coord3D lo;
-	Coord3D hi;
-};
-
-class Gen_008812D0
-{
-public:
-	Gen_008812D0();
-	~Gen_008812D0();
-	void bfmeReset();
-	__declspec(noinline) void rva008811B0(BfmeCellVisitorFC visitor);
-	void update();
-	void bfmeConfigure(Region3D region, Real cellSize);
-	__declspec(noinline) void bfmeSetRegion(const Region3D *region, Real cellSize);
-	BfmeCellFC *bfmeAt(int x, int y) const;
-	void bfmeGetCellRange(BfmeCellFC **first, BfmeCellFC **last,
-		int x1, int x2, int y);
-	BfmeCellFC *bfmeCellAtWorld(Real x, Real y) const;
-	__declspec(noinline) void bfmeVisitCells(void);
-	__declspec(noinline) int bfmeValueAtWorld(const BfmePointFC *point) const;
-	int rva00880E70(Real worldX) const;
-	int rva00880EA0(Real worldY) const;
-	int rva00880ED0(Real distance) const;
-	int rva00881500(const BfmePointFC *point) const;
-
-	friend class BfmeRangeUpdaterFC;
-	friend class BfmeTaintManager;
-
-private:
-	Region3D m_region;					// +0x00
-	Real m_cellSize;					// +0x18
-	float m_cellSizeInv;				// +0x1C
-	int m_width;					// +0x20
-	int m_height;					// +0x24
-	BfmeCellFC *m_cells;				// +0x28
-	BfmeCellVisitorFC m_bfmeVisitor;			// +0x2C
-};
 
 class BfmeRangeUpdaterFC
 {
@@ -299,7 +200,7 @@ void Gen_008812D0::bfmeGetCellRange(BfmeCellFC **first,
 // 0x00880E70, 0x00880EA0 and 0x00880ED0 are out-of-line Gen_008812D0 helpers
 // with no direct callers; each is the expression bfmeCellAtWorld and
 // BfmeTaintManager::bfmeApplyCircleWorld inline (lo.x/lo.y at +0x00/+0x04,
-// m_bfmeCellSizeInv at +0x1C, CRT floor/ceil then fistp). Retail places them
+// m_cellSizeInv at +0x1C, CRT floor/ceil then fistp). Retail places them
 // right after this class's ??_G at 0x00880DD0. Names keep the address.
 
 // ?rva00880E70@Gen_008812D0@@QBEHM@Z

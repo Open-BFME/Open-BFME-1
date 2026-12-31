@@ -1,5 +1,17 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Expose the cell destructor to both array owners (2026-12-31)
+
+In `game/Libraries/Source/taintmanager/TaintSnapshot.cpp`, MSVC 7.1
+with `/GX` emitted 84 bytes for the vector deleting destructor at
+0x00881390. Its scalar branch set ECX and called the empty destructor.
+The same helper in `taintmanager_impl.cpp` used 77 bytes because the
+empty definition was visible there. Moving just that definition into
+`taintmanager_impl.h` removed the extra seven bytes. Both copies retain
+the destructor callback in the array branch. Check every object that
+deletes the array, since the ledger owner already matched before the move.
+See `targets/game/reverse/identity_evidence/taintmanager-grid.md`.
+
 ## Keep both settings pointer loads when naming the frame limiter (2026-12-30)
 
 In `game/GameEngine/Source/Common/GameEngine_execute.cpp` (0x0006BBE0),

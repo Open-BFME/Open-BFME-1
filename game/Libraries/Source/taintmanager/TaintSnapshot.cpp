@@ -1,163 +1,87 @@
 // cl: /GX /Igame/GameEngine/Source/Common/System
 #include "xfer.h"
-
-struct BfmeFlagPair
-{
-	bool m_bfmeFirst;
-	bool m_bfmeSecond;
-};
+#include "taintmanager_impl.h"
 
 struct BfmeAcceptFrame
 {
-	BfmeFlagPair m_bfmePair;
+	Xfer::Version version;
 	unsigned int m_bfmeScratch;
-};
-
-class BfmeFlagTarget
-{
-public:
-	virtual void bfmeSlot0(void);
-	virtual bool bfmeSlot1(void);
-	virtual void bfmeSlot2(void);
-	virtual bool bfmeSlot3(void);
-	virtual bool bfmeSlot4(void);
-	virtual void bfmeSlot5(void);
-	virtual void bfmeSlot6(void);
-	virtual void bfmeSlot7(void);
-	virtual void bfmeSlot8(void);
-	virtual void bfmeSlot9(void);
-	virtual void bfmeDescribe(BfmeFlagPair *flags);		// slot 10, vtable+0x28
-	virtual void bfmeSlot11(void);
-	virtual void bfmeSlot12(void);
-	virtual void bfmeSlot13(void);
-	virtual void bfmeSlot14(void);
-	virtual void bfmeSlot15(void);
-	virtual void bfmeSlot16(void);
-	virtual void bfmeSlot17(void);
-	virtual void bfmeSlot18(void);
-	virtual void bfmeSlot19(void);
-	virtual void bfmeSlot20(void);
-	virtual void bfmeSlot21(void);
-	virtual void bfmeSlot22(void *region);			// slot 22, vtable+0x58
-	virtual void bfmeSlot23(void);
-	virtual void bfmeSlot24(void);
-	virtual void bfmeSlot25(void);
-	virtual void bfmeSlot26(void);
-	virtual void bfmeSlot27(float *value);			// slot 27, vtable+0x6C
-	virtual void bfmeSlot28(void);
-	virtual void bfmeSlot29(unsigned int *value);		// slot 29, vtable+0x74
-	virtual void bfmeSlot30(int *value);			// slot 30, vtable+0x78
-	virtual void bfmeSlot31(void);
-	virtual void bfmeSlot32(void);
-	virtual void bfmeSlot33(void);
-	virtual void bfmeSlot34(void);
-	virtual void bfmeSlot35(bool *value);			// slot 35, vtable+0x8C
-};
-
-class BfmeSinkA
-{
-public:
-	void bfmeAccept(BfmeFlagTarget *target);		// retail 0x008815A0
-
-private:
-	char m_bfmeRegion[0x18];				// +0x00
-	float m_bfmeCellSize;				// +0x18
-	float m_bfmeCellSizeInv;				// +0x1C
-	int m_bfmeWidth;					// +0x20
-	int m_bfmeHeight;					// +0x24
-	class BfmeCellFC *m_bfmeCells;				// +0x28
-};
-
-class Gen_008812D0
-{
-public:
-	void bfmeVisitCells(void);					// matched 0x00881410
-};
-
-class BfmeCellFC
-{
-public:
-	BfmeCellFC();
-	~BfmeCellFC();
-	__declspec(noinline) void bfmeSeed(Xfer &xfer);
-
-	unsigned char m_bfmeKind;
-	unsigned char m_bfmeGap[3];
-	int m_bfmeValue;
 };
 
 void *__cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void *block);
 
-unsigned long CRC_Memory(const unsigned char *data, unsigned long length,
-	unsigned long crc);
+// Retail calls BFMEComputeCRC through the ILT entry at RVA 0x0000A984.
+UnsignedInt BFMEComputeCRC(const UnsignedByte *data, UnsignedInt length,
+	UnsignedInt crc);
 
 // ?bfmeAccept@BfmeSinkA@@QAEXPAVBfmeFlagTarget@@@Z
 void BfmeSinkA::bfmeAccept(BfmeFlagTarget *target)
 {
-	if (!target->bfmeSlot4())
+	Gen_008812D0 *grid = reinterpret_cast<Gen_008812D0 *>(this);
+	if (!reinterpret_cast<Xfer *>(target)->IsLightCRC())
 	{
+		Xfer &xfer = *reinterpret_cast<Xfer *>(target);
 		{
 			BfmeAcceptFrame frame;
-			frame.m_bfmePair.m_bfmeFirst = true;
-			frame.m_bfmePair.m_bfmeSecond = true;
-			target->bfmeDescribe(&frame.m_bfmePair);
-			target->bfmeSlot22(this);
-			target->bfmeSlot27((float *)&m_bfmeCellSize);
-			target->bfmeSlot27((float *)&m_bfmeCellSizeInv);
-
-			target->bfmeSlot30(&m_bfmeWidth);
-			target->bfmeSlot30(&m_bfmeHeight);
-
+			frame.version.data[0] = 1;
+			frame.version.data[1] = 1;
+			xfer == frame.version;
+			xfer == grid->m_region;
+			xfer == grid->m_cellSize;
+			xfer == grid->m_cellSizeInv;
+			xfer == grid->m_width;
+			xfer == grid->m_height;
 			frame.m_bfmeScratch = 0;
-			target->bfmeSlot29(&frame.m_bfmeScratch);
+			xfer == frame.m_bfmeScratch;
 		}
 
-		if (target->bfmeSlot1())
+		if (xfer.IsLoading())
 		{
-			delete[] m_bfmeCells;
-			m_bfmeCells = new BfmeCellFC[m_bfmeWidth * m_bfmeHeight];
+			delete[] grid->m_cells;
+			grid->m_cells = new BfmeCellFC[grid->m_width * grid->m_height];
 		}
 
-		BfmeCellFC *cell = m_bfmeCells;
+		BfmeCellFC *cell = grid->m_cells;
 		unsigned int scratch = 0;
-		for (; scratch < (unsigned int)m_bfmeHeight; ++scratch)
+		for (; scratch < (unsigned int)grid->m_height; ++scratch)
 		{
-			for (unsigned int x = 0; x < (unsigned int)m_bfmeWidth;
+			for (unsigned int x = 0; x < (unsigned int)grid->m_width;
 				++x, ++cell)
 			{
-				cell->bfmeSeed(*reinterpret_cast<Xfer *>(target));
+				cell->bfmeSeed(xfer);
 			}
 		}
 	}
 	else
 	{
+		Xfer &xfer = *reinterpret_cast<Xfer *>(target);
 		unsigned int scratch = 0;
 		unsigned int y = 0;
-		if (y < (unsigned int)m_bfmeHeight)
+		if (y < (unsigned int)grid->m_height)
 		{
 			do
 			{
-				unsigned int width = (unsigned int)m_bfmeWidth;
+				unsigned int width = (unsigned int)grid->m_width;
 				unsigned char *cells =
-					reinterpret_cast<unsigned char *>(m_bfmeCells);
+					reinterpret_cast<unsigned char *>(grid->m_cells);
 				unsigned int offset = width;
 				offset *= y;
-				unsigned char *rowData = cells + offset * 8;
-				unsigned int rowLength = width << 3;
-				scratch += CRC_Memory(
+				unsigned char *rowData = cells + offset * sizeof(BfmeCellFC);
+				unsigned int rowLength = width * sizeof(BfmeCellFC);
+				scratch += BFMEComputeCRC(
 					rowData,
 					rowLength,
 					0);
 				++y;
 			}
-			while (y < (unsigned int)m_bfmeHeight);
+			while (y < (unsigned int)grid->m_height);
 		}
-		target->bfmeSlot29(&scratch);
+		xfer == scratch;
 	}
 
-	if (target->bfmeSlot1())
-		reinterpret_cast<Gen_008812D0 *>(this)->bfmeVisitCells();
+	if (reinterpret_cast<Xfer *>(target)->IsLoading())
+		grid->bfmeVisitCells();
 }
 
 // WorldBuilder xfer.h:525 checks numBytes against sizeof(T) here.
