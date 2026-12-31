@@ -3273,3 +3273,5 @@ game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat|s,dest,clau
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#2|s,dest,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|param|bfmeConcat#3|s,dest,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/Win32LocalFileSystem.cpp|local|bfmeFind|p,cursor,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|function||bfmeRefPackDecode,refPackDecode,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/Rva009D12A0RefPackDecode.cpp|local|bfmeRefPackDecode|d,dest,claude-opus+gpt-6,agreed,2026-12-31
