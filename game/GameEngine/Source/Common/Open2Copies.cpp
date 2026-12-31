@@ -15,7 +15,7 @@
 // the trailing padding: the members below account for every byte the copy
 // touches, and the record is padded out to the stride the loop walks.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

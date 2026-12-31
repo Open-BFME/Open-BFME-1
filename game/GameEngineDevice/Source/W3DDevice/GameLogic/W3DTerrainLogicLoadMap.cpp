@@ -20,7 +20,7 @@ struct Gen_t_006bea40_p8pod
 
 typedef _STL::vector<Gen_t_006bea40_p8pod> BoundaryVector;
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : public StringBase<char>
 {

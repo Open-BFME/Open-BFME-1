@@ -2,7 +2,7 @@
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "Lib/Coord3D.h"
 #include "../../../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }

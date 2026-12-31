@@ -20,7 +20,7 @@ typedef bool Bool;
 
 extern "C" __declspec(dllimport) UnsignedInt __stdcall timeGetTime(void);
 
-#include <string_base.h>
+#include "../../../Libraries/Source/string/StringBase.h"
 extern const unsigned short BFMEEmptyUnicodeString;
 template <> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 template <> inline void StringBase<char>::clear() { releaseBuffer(); }

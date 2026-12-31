@@ -15,7 +15,7 @@ struct StringInlineData
 	T m_text[1];
 };
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // Same four-byte StringBase-backed view as the matched Script copy
 // constructor.  The string-record table stores this header at record +0x08.

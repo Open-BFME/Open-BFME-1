@@ -13,7 +13,7 @@ inline int clamp779(int v,int lo,int hi) { if(v<lo)return lo; if(v>hi)return hi;
 // vector<string> pin at its proven 0x00755CA0 body (ILT 0x0000DB2F).
 // Named string scopes preserve retail unwind states. The value-taking clamp
 // preserves one pre-loop decrement and its first-iteration register lifetime.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <string>
 #include <vector>

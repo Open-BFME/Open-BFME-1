@@ -11,7 +11,7 @@
 // record per EventHandler child, and replaces or appends the list by name.
 #include <string.h>
 #include <vector>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 #include "ascii_string.h"
 

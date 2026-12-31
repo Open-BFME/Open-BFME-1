@@ -11,7 +11,7 @@
 // a hidden out pointer; their old opaque ledger names are preserved by
 // typed member-call views. setEventName consumes a by-value string.
 #include <string.h>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
 template<> inline int StringBase<char>::compare(const char *s) const {
  int n=(int)strlen(s);

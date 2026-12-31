@@ -5,7 +5,7 @@ typedef unsigned short WideChar;
 #include "../../Include/Common/ScalarTypes.h"
 
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern "C" __declspec(dllimport) WideChar *__cdecl wcsrchr(
 	const WideChar *text, WideChar c );

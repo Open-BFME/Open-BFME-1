@@ -20,7 +20,7 @@
 #include <algorithm>
 #include <stl/_iterator_base.h>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *left, const void *right,
 	unsigned int count);

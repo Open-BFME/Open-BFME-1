@@ -10,7 +10,7 @@
 // ComboBoxNumPlayers/ComboBoxLadder/ListBoxMapSelect members the matched menu
 // constructor 0x00505830 binds by name key.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "unicode_string.h"
 #include <list>

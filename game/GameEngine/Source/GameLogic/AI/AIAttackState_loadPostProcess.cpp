@@ -8,7 +8,7 @@ class Team;
 class Weapon;
 #include "../../../Include/Common/Enums/WeaponSlotType.h"
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

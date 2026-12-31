@@ -48,7 +48,7 @@
 // because the vector has to start at 8.
 #include <map>
 #include <vector>
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct U4MapKey
 {

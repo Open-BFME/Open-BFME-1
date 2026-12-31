@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../../../../../game/Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../game/Libraries/Source/string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)

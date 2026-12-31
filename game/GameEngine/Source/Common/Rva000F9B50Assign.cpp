@@ -1,6 +1,6 @@
 // cl: /O2 /Ob0
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 typedef StringBase<char> Rva0036CA00Str;
 

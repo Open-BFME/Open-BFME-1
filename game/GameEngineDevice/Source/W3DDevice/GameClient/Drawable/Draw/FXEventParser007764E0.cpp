@@ -10,7 +10,7 @@
 // pin evidence is in targets/game/reverse/identity_evidence/007764e0.md.
 // The nextToken local separator is significant to MSVC's scratch allocation.
 // Separate zero stores preserve the record constructor's field order.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "Common/INI/INI.h"
 #include <string.h>

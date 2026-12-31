@@ -2,7 +2,7 @@
 
 #define _STLP_NO_EXCEPTIONS 1
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 
 

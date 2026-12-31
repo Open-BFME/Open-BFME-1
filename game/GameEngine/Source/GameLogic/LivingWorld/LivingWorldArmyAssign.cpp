@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/campaignmanagerascii /Iinputs/reference/shims/stringbaseunicode /Igame/Libraries/Source/WWVegas/WWLib
 
 #include "Common/AsciiString.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.

@@ -20,7 +20,7 @@
 // The GameInfo and GameSlot views carry only the offsets this body reads.
 // Fields whose meaning no matched caller proves keep address-derived names.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 extern "C" void * __cdecl memset( void *, int, unsigned int );

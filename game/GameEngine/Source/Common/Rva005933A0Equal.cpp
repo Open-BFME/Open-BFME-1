@@ -2,7 +2,7 @@
 
 typedef unsigned short wchar_t;
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct Rva005933A0Value
 {

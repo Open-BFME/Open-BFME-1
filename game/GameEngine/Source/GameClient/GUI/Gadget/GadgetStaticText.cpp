@@ -61,7 +61,7 @@
 // StringBase<unsigned short> body directly, not the out-of-line
 // UnicodeString::operator= forwarder (the 19-byte wrapper lives on at
 // 0x000680A0 for retail call sites that really call it; ours must not).
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 // Retail's by-value cleanup calls StringBase<wchar_t>::releaseBuffer directly
 // (GadgetStaticTextSetText +0x4D), rather than the UnicodeString destructor

@@ -18,7 +18,7 @@
 ** along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "unicode_string.h"
 

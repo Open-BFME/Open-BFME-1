@@ -64,7 +64,7 @@
 // AsciiString this TU goes on to define below (standard not-yet-defined-
 // friend idiom) -- so our reinterpret_cast + explicit-ctor-call pattern
 // below gets access to StringBase<char>'s private ctors/dtor/releaseBuffer.
-#include "../../../../game/Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../game/Libraries/Source/string/StringBase.h"
 
 class UnicodeString;
 

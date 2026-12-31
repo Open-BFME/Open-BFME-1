@@ -2,7 +2,7 @@
 // readable body of ?translate@AsciiString@@: game/GameEngine/Source/Common/System/AsciiString.cpp
 #include "unicode_string.h"
 #include "ascii_string.h"
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 // AsciiString() is inline in the header (retail inlines it at every call site,
 // e.g. SubsystemLegendEntry's ctor at 0x009A1390 zeroes m_data with one store).

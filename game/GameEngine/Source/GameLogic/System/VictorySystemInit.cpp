@@ -2,7 +2,7 @@
 // stlport
 
 #include <vector>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" __declspec(dllimport) int __cdecl _memicmp( const void *left,
 	const void *right, unsigned int count );

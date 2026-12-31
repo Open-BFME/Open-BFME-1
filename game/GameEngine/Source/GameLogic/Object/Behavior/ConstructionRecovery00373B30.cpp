@@ -6,7 +6,7 @@
 #define _OPERATOR_NEW_DEFINED_
 #include "Common/NameKeyGenerator.h"
 #include "CastleBehaviorRecovery.h"
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "../../../GameClient/FXListRetail.h"
 enum DamageType { DAMAGE_TYPE_8 = 8 };
 enum DeathType { DEATH_TYPE_0 = 0 };

@@ -7,7 +7,7 @@
 
 #include "GameClient/GameText.h"
 #include "GameNetwork/DownloadManager.h"
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // BFME inlines UnicodeString's copy-set through the wide StringBase body at
 // 0x00888530.  The reference UnicodeString declaration otherwise leaves an

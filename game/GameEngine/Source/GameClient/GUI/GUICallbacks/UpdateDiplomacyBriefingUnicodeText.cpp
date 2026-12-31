@@ -5,7 +5,7 @@
 // setting reproduce inlined list-node construction; /EHsc remains enabled.
 // cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include <algorithm>
 #include <list>
 

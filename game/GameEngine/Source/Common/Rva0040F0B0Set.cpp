@@ -5,7 +5,7 @@
 // than pulled from inputs/reference/shims/stringinline because that shim's copy has no
 // public set(), and a shim edit would take the full gate.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : public StringBase<unsigned short>
 {

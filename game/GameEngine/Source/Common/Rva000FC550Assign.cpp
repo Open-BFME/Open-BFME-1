@@ -2,7 +2,7 @@
 
 // Retail +0x24 calls void StringBase<char>::set at RVA 0x00887C90.
 // Reuse the canonical string field and signature; no assignment alias is needed.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct Rva000FC550Pod
 {

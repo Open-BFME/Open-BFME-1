@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

@@ -11,7 +11,7 @@
 // _Construct pin via ILT 0x000334EC to 0x00768D20; no new callee pin is needed.
 // The named wasShown local preserves retail's bool normalization and scratch
 // register allocation. The two record scopes preserve the two unwind states.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 #include "ascii_string.h"
 #include <string.h>

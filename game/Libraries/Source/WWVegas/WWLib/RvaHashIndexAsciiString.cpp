@@ -26,7 +26,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 typedef int Int;
 typedef bool Bool;

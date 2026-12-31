@@ -11,7 +11,7 @@ struct UnicodeStringData
 	unsigned short m_length;
 };
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : public StringBase<unsigned short>
 {

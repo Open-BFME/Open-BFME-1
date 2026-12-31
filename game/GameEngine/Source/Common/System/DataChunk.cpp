@@ -87,7 +87,7 @@ public:
 // forwarders away: the call sites below encode the StringBase<WideChar> bodies
 // directly, not the ZH UnicodeString spellings (which resolve to the NARROW
 // StringBase<char> bodies).
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // ??0?$StringBase@G@@AAE@ABV0@@Z at 0x00888400 -- private, which is what
 // mangles it AAE.

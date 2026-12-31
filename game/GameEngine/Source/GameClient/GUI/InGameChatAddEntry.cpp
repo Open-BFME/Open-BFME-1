@@ -4,7 +4,7 @@
 // windows at +0x260/+0x264/+0x268; adds the by-value line through
 // GadgetListBoxAddEntryText then the follow-up at ILT 0x00049F30.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 class UnicodeString : public StringBase<unsigned short>

@@ -7,7 +7,7 @@
 // game-info payload, but nothing there names it, so the name describes the
 // body rather than claiming a retail identity.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../Include/Common/ScalarTypes.h"
 

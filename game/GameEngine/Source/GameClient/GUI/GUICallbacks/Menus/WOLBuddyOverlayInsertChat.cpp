@@ -7,7 +7,7 @@
 // getLocalBaseName at +0x88. BFME dropped ZH's two unused BuddyInfoMap::find
 // lookups: retail makes the getBuddyMap call and discards the result.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "unicode_string.h"
 

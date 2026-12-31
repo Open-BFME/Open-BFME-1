@@ -6,7 +6,7 @@
 // 0x01117258, calls BfmeThingDCG::bfmeGoDCG, then appends the pointer to the
 // campaign vector at instance+0x30.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

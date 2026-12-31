@@ -8,7 +8,7 @@
 // StringBase is only needed by their unrelated ASCII shims in this TU.
 #define UNICODESTRING_H
 #define StringBase BfmeHeaderStringBase
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #undef StringBase
 
 

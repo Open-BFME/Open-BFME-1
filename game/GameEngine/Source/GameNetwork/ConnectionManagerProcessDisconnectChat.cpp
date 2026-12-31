@@ -40,7 +40,7 @@
 #include "../../Include/Common/ScalarTypes.h"
 #include "../../Include/Common/ScalarTypes/Win32/WCHAR.h"
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 class UnicodeString

@@ -4,7 +4,7 @@
 // ArchiveFileSystem callers establish the mapped type; node layout and
 // all six callee routes are independently verified.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // The four-byte thin AsciiString layout and member compare route are the same
 // view used by the already matched RvaTreeMInsertStringKey.cpp family.

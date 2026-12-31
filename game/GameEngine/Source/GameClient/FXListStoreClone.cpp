@@ -9,7 +9,7 @@
 // FXList constructor at 0x0042B4D0, the secondary vtable 0x00CEAD58 with its
 // count at +28 and the final vtables 0x00CF3558/0x00CF3554 are read from the
 // retail body.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <list>
 

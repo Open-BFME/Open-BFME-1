@@ -5,7 +5,7 @@
 // are callees whose real names are not known yet.
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template <> inline const char *StringBase<char>::str() const {
   static const char TheNullChr = 0;
   return m_data ? m_data->data : &TheNullChr;

@@ -16,7 +16,7 @@
 // retail does. The setters are called by their ledger names: style bit 0x01
 // reaches 0x004BC6E0 and bit 0x02 0x004BD400, both through ILT thunks.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 template <> inline bool StringBase<char>::isEmpty() const { return m_data == 0 || m_data->length == 0; }
 

@@ -74,7 +74,7 @@
 //added by saad
 //used to access a messagebox that does "ok" and "cancel"
 #include "GameClient/MessageBox.h"
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 inline AsciiString::AsciiString(const char *text)
 {

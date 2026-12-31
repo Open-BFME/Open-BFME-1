@@ -13,7 +13,7 @@ typedef int Color;
 #include "../../../../../../GameEngine/Include/Common/ScalarTypes/Win32/WCHAR.h"
 
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString
 {

@@ -19,7 +19,7 @@
 // (0x00684200) mangle TransportAddress. They are the same eight bytes.
 
 #include "../../Include/Common/ScalarTypes.h"
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 
 typedef unsigned short WideChar;

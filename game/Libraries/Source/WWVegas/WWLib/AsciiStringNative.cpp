@@ -1,7 +1,7 @@
 // Native AsciiString methods live apart from the unrelated Unicode naked lifts.
 #include "unicode_string.h"
 #include "ascii_string.h"
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 extern "C" unsigned int __cdecl strlen(const char *str);
 

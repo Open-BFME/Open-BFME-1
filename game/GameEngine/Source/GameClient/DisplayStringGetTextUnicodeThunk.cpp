@@ -12,7 +12,7 @@
 // (0x00888400). One compiled body cannot carry both displacements, so this TU
 // spells the delegation the wide string needs and the other TU keeps the
 // declared-only copy ctor the ASCII dups need.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 {

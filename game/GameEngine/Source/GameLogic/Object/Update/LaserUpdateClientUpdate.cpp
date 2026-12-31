@@ -16,7 +16,7 @@
 // Shared coordinate/string declarations retain their native inline operations;
 // the StringBase specialization keeps the nullable buffer adjustment explicit.
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "coord.h"
 #include "matrix3d.h"
 

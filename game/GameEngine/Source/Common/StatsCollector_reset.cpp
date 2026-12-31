@@ -5,7 +5,7 @@
 // The retail body at 0x000A2F60 resets BFME's expanded stats record after it
 // writes the new file header. The file-system call, StatsCollector call chain,
 // field offsets, and GameLogic frame read identify this as StatsCollector::reset.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

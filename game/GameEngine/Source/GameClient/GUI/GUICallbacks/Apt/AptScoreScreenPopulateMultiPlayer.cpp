@@ -21,7 +21,7 @@
 
 #include <vector>
 #include <string.h>
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 

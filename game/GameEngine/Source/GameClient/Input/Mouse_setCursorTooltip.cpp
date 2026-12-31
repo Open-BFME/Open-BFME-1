@@ -5,7 +5,7 @@
 // -1, NULL, 1.0f). BFME keeps the tooltip in a Mouse string at +0x1100 instead
 // of re-wrapping a display string, and ignores the width argument.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : public StringBase<unsigned short>
 {

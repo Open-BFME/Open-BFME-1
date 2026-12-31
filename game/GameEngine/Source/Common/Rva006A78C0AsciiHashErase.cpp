@@ -15,7 +15,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2,
 	unsigned int count);

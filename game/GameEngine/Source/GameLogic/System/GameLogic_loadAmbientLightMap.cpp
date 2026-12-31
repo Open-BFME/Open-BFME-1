@@ -6,7 +6,7 @@ void __cdecl operator delete[](void *);
 // The GameLogic method selects the TGA path. The TerrainLogic method loads its pixels.
 
 #include "Common/AsciiString.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include <stdio.h>
 #include <string.h>

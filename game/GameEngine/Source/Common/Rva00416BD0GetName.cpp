@@ -6,7 +6,7 @@
 // call site encodes the base body at 0x00888400
 // (??0?$StringBase@G@@AAE@ABV0@@Z). The delegation has to be visible here
 // for this TU to encode the same call.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }

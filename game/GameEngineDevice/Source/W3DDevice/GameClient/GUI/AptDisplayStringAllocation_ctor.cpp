@@ -16,7 +16,7 @@
 #include <string>
 #include <string.h>
 #include <new>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline char StringBase<char>::getCharAt(int i) const { return m_data ? m_data->data[i] : 0; }
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length==0; }
 template<> inline void StringBase<char>::set(const char *s) { set(s,s?strlen(s):0); }

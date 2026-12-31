@@ -57,7 +57,7 @@
 // forwarders away: the call sites below encode the StringBase<WideChar> bodies
 // directly, not the ZH UnicodeString spellings (which resolve to the NARROW
 // StringBase<char> bodies).
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // ?set@?$StringBase@G@@QAEXABV1@@Z at 0x00888530
 inline void UnicodeString::set( const UnicodeString &stringSrc )

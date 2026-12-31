@@ -8,7 +8,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

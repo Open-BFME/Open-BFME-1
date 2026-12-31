@@ -80,7 +80,7 @@ namespace _STL { template <> void _Construct(UnicodeString *, const UnicodeStrin
 #include "GameNetwork/GameSpyOverlay.h"
 #include "GameNetwork/RankPointValue.h"
 #include "GameLogic/GameLogic.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #undef PlayerInfo
 
 // Retail 0x004D51B0 / 0x004D52D0: the PeerRequest constructor and destructor

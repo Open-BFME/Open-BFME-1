@@ -19,7 +19,7 @@
 // The INI local is BFME's 0x848-byte INI (the frame is 0x87c with the
 // OptionPreferences local below it), the same view VideoPlayerInit.cpp uses.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <functional>
 

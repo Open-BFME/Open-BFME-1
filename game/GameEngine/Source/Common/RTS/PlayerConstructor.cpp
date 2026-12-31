@@ -9,7 +9,7 @@
 #include <map>
 #include <bitset>
 #include <hash_map>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 #include "../../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"

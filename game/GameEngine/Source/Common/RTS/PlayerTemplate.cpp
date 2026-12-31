@@ -57,7 +57,7 @@
 #include "Common/INI.h"
 #include "Common/Science.h"
 #include "GameClient/Image.h"
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...

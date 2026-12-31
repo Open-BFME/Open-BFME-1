@@ -1,4 +1,4 @@
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // ILT 000480F4 targets the const three-argument wide comparator at 0009ECA0.
 extern "C" void __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z")();

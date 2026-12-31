@@ -2,7 +2,7 @@
 // stlport
 // OptionPreferences AudioLOD setter at retail RVA 0x00092810.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <functional>
 

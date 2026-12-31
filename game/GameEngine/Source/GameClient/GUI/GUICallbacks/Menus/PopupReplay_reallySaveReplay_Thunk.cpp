@@ -31,7 +31,7 @@ struct BfmeStringHeader
     BfmeChar data[1];
 };
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

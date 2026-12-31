@@ -21,7 +21,7 @@
 #include <list>
 #include <bitset>
 #include "ObjectDlinkPmf.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template <> inline int StringBase<char>::getLength() const
 {
     return m_data ? m_data->length : 0;

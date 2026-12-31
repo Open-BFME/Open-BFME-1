@@ -9,7 +9,7 @@
 // (0x00497CE0 through ILT 0x0000C0A4, pinned under an address-derived name).
 // Layout of WindowLayoutInfo follows WindowLayoutInfoConstructor.cpp.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

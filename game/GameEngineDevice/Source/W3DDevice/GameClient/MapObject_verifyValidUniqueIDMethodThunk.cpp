@@ -7,7 +7,7 @@
 // proves it cannot modify MapObject and preserves retail's cached pointer.
 #include <stdlib.h>
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : private StringBase<char> {
 public:

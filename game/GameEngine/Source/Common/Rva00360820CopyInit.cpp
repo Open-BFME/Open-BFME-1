@@ -4,7 +4,7 @@
 #include "../../Include/Common/ScalarTypes/UnsignedByte.h"
 typedef unsigned char Bool;
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct Rva00360820Destination
 {

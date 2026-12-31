@@ -11,7 +11,7 @@
 #include <vector>
 
 #include <wchar.h>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<unsigned short>::isEmpty() const { return !m_data || m_data->length == 0; }
 template<> inline unsigned short StringBase<unsigned short>::getCharAt(int index) const { return m_data ? peek()[index] : 0; }
 #include "unicode_string.h"

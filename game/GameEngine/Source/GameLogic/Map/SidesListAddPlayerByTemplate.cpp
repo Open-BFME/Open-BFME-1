@@ -7,7 +7,7 @@
 // BfmeThingCMC::bfmeAddCMC caller at 0x0019A780.  The team record uses the
 // independently proven 0x1c-byte append body reached through ILT 0x45DC7.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" unsigned int __cdecl strlen(const char *text);
 #pragma intrinsic(strlen)

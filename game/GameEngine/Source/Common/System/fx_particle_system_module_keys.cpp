@@ -3,7 +3,7 @@
 // a function-local static AsciiString initialized to "Default" then extended once
 // with the category key (GetKey), returning str(). One template body, instantiated
 // per category N (0,1,2,3,6,7). All object/guard/literal addresses are DIR32 (masked).
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" unsigned int __cdecl strlen(const char *str);
 

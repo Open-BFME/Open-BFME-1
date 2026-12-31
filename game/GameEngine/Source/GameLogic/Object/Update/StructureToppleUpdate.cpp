@@ -60,7 +60,7 @@
 // retail inlines that forwarder here. asciistring_copyctor_outofline leaves the
 // copy ctor undefined on purpose for the TUs that need the forwarder call;
 // defining it here puts the delegation in front of the use in this TU alone.
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 inline AsciiString::AsciiString(const AsciiString &stringSrc)
 {

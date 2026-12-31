@@ -39,7 +39,7 @@
 #include <vector>
 #include <bitset>
 typedef _STL::bitset<86> Rva00391C40StatusBits;
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template <> inline const char *StringBase<char>::str() const
 {
     static const char TheNullChr = 0;

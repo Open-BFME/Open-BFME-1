@@ -3,7 +3,7 @@
 // ZH MapUtil.cpp supplies the algorithm; BFME metadata ctor/assignment supply
 // the 0xfc-byte layout. The standalone prologue and ret 16 prove the boundary.
 #include <string.h>
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 template <class T> inline bool StringBase<T>::isEmpty() const { return !m_data || m_data->length == 0; }
 template <class T> inline const T *StringBase<T>::reverseFind(T c) const {
  const T *start = str(); const T *p = start + getLength();

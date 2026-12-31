@@ -5,7 +5,7 @@
 // volatile-vptr overlay as AIAttackMeleeSquishStateCtor.cpp.  The name passed
 // to the State base is the GiantBirdNormalFlightState literal.
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

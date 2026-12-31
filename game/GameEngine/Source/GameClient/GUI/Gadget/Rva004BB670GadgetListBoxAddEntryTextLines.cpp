@@ -6,7 +6,7 @@
 // the original spelling, so the name keeps the address token and records the
 // observed behavior.
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 template <typename T> inline T StringBase<T>::getCharAt( int index ) const
 {

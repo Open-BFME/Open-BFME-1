@@ -16,7 +16,7 @@
 
 class AsciiString;
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail inlines the forwarding copy and calls the narrow StringBase body.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

@@ -4,7 +4,7 @@
 // heap helpers. Retail 0x004748F0 copies three scalar words and an
 // AsciiString, then calls __adjust_heap at 0x00474330 with the element count.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

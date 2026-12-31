@@ -30,7 +30,7 @@
 #include "PreRTS.h"
 #include "Common/INI.h"
 #include "GameClient/CampaignManager.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // The retail callee at 0x005BCBF0 is generic in the ledger.  Its raw
 // prologue/epilogue and this caller prove the ABI, but not the historical

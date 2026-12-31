@@ -5,7 +5,7 @@
 
 #include <list>
 #include <string>
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 

@@ -15,7 +15,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl operator delete[](void *block);
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

@@ -16,7 +16,7 @@ struct Q3SortCompare
 	void *m_state;
 };
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 #include "unicode_string.h"
 inline UnicodeString::UnicodeString() { m_text = 0; }

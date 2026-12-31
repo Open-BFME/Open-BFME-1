@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 #include <bitset>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || !m_data->length; }
 #include "ascii_string.h"
 extern "C" __declspec(dllimport) int __cdecl sprintf(char*,const char*,...);

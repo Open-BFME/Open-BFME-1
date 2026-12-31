@@ -7,7 +7,7 @@
 // j_00041899 thunk reaches this body, but no named caller or owner/vtable is
 // present in the current retail evidence, so the C++ identity stays neutral.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *handle, unsigned long timeout);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *handle);

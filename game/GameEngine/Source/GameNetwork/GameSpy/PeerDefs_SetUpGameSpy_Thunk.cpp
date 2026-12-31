@@ -39,7 +39,7 @@
 #include "GameNetwork/GameSpyOverlay.h"
 #include "GameNetwork/RankPointValue.h"
 #include "GameLogic/GameLogic.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #undef RankPoints
 #undef TheRankPointValues
 #undef GlobalData

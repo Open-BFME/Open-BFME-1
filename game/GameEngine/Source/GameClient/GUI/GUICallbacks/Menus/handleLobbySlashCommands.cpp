@@ -9,7 +9,7 @@
 #include "PreRTS.h"
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 // Retail inlines ~UnicodeString at every scope exit and calls
 // StringBase<unsigned short>::releaseBuffer (0x008881D0) directly, never

@@ -9,7 +9,7 @@
 // Identity stays address-derived: the helper is only reached from the
 // TooltipText builder at 0x004B25D0 and no owning class name survives.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class Object;
 

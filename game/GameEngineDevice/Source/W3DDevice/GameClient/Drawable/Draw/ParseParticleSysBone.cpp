@@ -14,7 +14,7 @@
 // bfmeCallEMA is Zero Hour's parseParticleSysBone body (bone name, toLower,
 // particle system template, push_back) plus BFME's optional FollowBone or
 // HouseColor, FXTrigger, Persist and PersistID keywords.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <string.h>
 #pragma intrinsic(strcmp)

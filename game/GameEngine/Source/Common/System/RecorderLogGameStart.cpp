@@ -1,6 +1,6 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib /DNDEBUG /MD /EHsc
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 typedef long time_t;
 

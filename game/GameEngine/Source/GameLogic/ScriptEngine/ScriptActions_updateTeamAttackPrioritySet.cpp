@@ -9,7 +9,7 @@
 
 typedef int BfmeBool;
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #define BFME_ASCIISTRING_STRINGBASE_COPY
 #include "Common/AsciiString.h"
 

@@ -46,7 +46,7 @@
 //
 // IDENTITY IS NOT RECOVERED.  Every name is derived from an address.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

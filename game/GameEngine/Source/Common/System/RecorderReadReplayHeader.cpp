@@ -1,6 +1,6 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib /DNDEBUG /MD /EHsc
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char *left, const char *right, unsigned int count);
 extern "C" __declspec(dllimport) int __cdecl atoi(const char *str);

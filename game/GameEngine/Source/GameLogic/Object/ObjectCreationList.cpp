@@ -64,7 +64,7 @@
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/DeliverPayloadAIUpdate.h"
 #define AsciiString BFMERetailPayloadString
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #undef AsciiString
 
 // Retail's DeliverPayload payload copy body uses the count-before-name layout.

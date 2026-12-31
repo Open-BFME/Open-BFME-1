@@ -24,7 +24,7 @@
 // IMECandidateMainDraw 0x004C4AB0.
 
 #include <wchar.h>
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "Common/UnicodeString.h"
 inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t> *)this)->releaseBuffer(); }
 

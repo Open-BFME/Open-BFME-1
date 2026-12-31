@@ -1,7 +1,7 @@
 // cl: /O2 /Ob0
 // stlport
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include <map>
 
 class AsciiString;

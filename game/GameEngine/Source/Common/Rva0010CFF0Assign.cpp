@@ -4,7 +4,7 @@
 // 0x00888530, which is StringBase<unsigned short>::set (it mangles @G for
 // unsigned short), not an operator=.  One pointer wide, same layout as before.
 // The narrow members call 0x00887C90, StringBase<char>::set.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct Rva0010CFF0Pod
 {

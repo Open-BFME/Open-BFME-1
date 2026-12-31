@@ -48,7 +48,7 @@
 // unit emits that COMDAT copy; rename it so only retail's 0x000E59A0 (BFME reads
 // 0x204) is ?getAI@Object@@QAEPAVAIUpdateInterface@@XZ. Inlined calls are unchanged.
 #define getAI getAI_ZHLayout
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #define BFME_ASCIISTRING_STRINGBASE_COPY
 // The aicommandoutofline AI.h keeps AICommandInterface::aiMoveToPosition inline
 // with Zero Hour's 0x94-byte AICommandParms, which emits a non-retail 142-byte

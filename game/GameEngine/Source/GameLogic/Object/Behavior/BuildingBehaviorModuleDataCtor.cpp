@@ -36,7 +36,7 @@
 // 9-byte 0x00062030 body and its 5-byte `jmp releaseBuffer` 0x0005EE90
 // exactly, which is the same COMDAT set every TU including these two headers
 // already carries.
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "../../../../Include/Common/bfme_table_slot.h"

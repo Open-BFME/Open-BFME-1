@@ -12,7 +12,7 @@ extern void j_00048725();
 extern void j_0000efde();
 extern void j_00007a63();
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 typedef StringBase<char> BfmeNarrowString;
 

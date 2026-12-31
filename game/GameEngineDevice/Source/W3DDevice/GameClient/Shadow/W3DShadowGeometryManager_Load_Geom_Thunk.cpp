@@ -3,7 +3,7 @@
 // Open-BFME5: clean C++ reconstruction of W3DShadowGeometryManager::Load_Geom.
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes.h"
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #define FALSE false
 #define TRUE true
 #ifndef NULL

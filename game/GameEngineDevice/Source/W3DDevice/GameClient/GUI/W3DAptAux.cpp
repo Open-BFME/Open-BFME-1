@@ -76,7 +76,7 @@ void Gen_00784480::update(BfmeThingIH &thing)
 #include "../../../../../Libraries/Source/WWVegas/WW3D2/texturefilter.h"
 #include <hash_map>
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 template<> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 #include "ascii_string.h"

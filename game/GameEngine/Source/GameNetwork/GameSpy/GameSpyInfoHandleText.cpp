@@ -21,7 +21,7 @@ struct UnicodeStringData
 
 // Retail inlines this wrapper into StringBase<unsigned short> directly; declare just the
 // StringBase<unsigned short> members it reaches (see build/whatif/wrapfix.py).
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 class UnicodeString
 {
 public:

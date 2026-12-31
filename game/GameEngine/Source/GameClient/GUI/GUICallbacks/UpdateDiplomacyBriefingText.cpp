@@ -3,7 +3,7 @@
 // This wrapper translates a label and delegates to the Unicode list updater
 // at 0x004C4630; it does not itself manipulate the briefing list.
 // cl: /O2 /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "unicode_string.h"
 

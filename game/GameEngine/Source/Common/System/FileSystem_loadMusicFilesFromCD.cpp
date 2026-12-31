@@ -2,7 +2,7 @@
 // FileSystem::loadMusicFilesFromCD. ZH twin in FileSystem.cpp; retail
 // 0x0069D0A0 walks TheCDManager drives and loadBigFilesFromDirectory(path, "Music.big").
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

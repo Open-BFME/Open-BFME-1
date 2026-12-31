@@ -27,7 +27,7 @@
 #include "PreRTS.h"
 #include "Common/INI.h"
 #include "Common/STLTypedefs.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class SkyboxTextureSet
 {

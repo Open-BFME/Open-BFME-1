@@ -204,7 +204,7 @@ _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_insert(
 
 }
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 struct Gen_t_00605630_p12cd
 {

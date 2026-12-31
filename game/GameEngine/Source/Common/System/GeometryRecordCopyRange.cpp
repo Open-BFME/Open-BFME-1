@@ -11,7 +11,7 @@
 // vector erase uses the mutable-source form at 0x000FCD80.  Their StringBase
 // assignments call the already recovered StringBase::set body at 0x00887C90.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 struct GeometryRecordValues
 {

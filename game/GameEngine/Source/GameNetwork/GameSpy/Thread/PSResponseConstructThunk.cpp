@@ -8,7 +8,7 @@
 // frame is the new-expression's cleanup region for the matching placement
 // operator delete.
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

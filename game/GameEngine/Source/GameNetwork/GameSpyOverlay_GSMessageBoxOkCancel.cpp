@@ -16,7 +16,7 @@
 
 #include "GameClient/MessageBox.h"
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString( const UnicodeString &other )
 {

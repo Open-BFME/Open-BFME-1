@@ -6,7 +6,7 @@
 // BFME's two-argument pixel-shader loader.  The retail body is the target of
 // the 0x0001FC99 ILT used by the flat-terrain shader initializers.  The file-system types come from their existing headers. The BFME-specific
 // D3D loader retains its two-argument declaration and shifted device slot.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "d3d8_shim_validated.h"
 
 #ifndef NULL

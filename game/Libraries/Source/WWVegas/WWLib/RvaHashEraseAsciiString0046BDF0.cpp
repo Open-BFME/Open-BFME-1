@@ -8,7 +8,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2,
 	unsigned int count);

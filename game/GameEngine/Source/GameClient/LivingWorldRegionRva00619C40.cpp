@@ -7,7 +7,7 @@
 class INI;
 #include "GameNetwork/GameInfo.h"
 #include "Common/NameKeyGenerator.h"
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 inline UnicodeString::UnicodeString(const UnicodeString &s) { ((StringBase<WideChar>*)this)->StringBase<WideChar>::StringBase(*(const StringBase<WideChar>*)&s); }
 inline AsciiString::~AsciiString() { ((StringBase<char>*)this)->StringBase<char>::~StringBase(); }
 struct Rva00619C40Entry {

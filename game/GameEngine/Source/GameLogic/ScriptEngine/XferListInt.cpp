@@ -11,7 +11,7 @@ static inline void appendListWord(_STL::list<int> *list, const int &value)
 {
 	list->insert(list->end(), value);
 }
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

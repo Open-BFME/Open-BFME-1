@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // OnlineChat member at RVA00536870, native240B RET0. Constructor536DC0
 // binds OnBttnEnterText to member wrapper536DB0 through ILT1B3DD.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<unsigned short>::isEmpty() const { return !m_data || m_data->length == 0; }
 #include "unicode_string.h"
 inline UnicodeString::UnicodeString() { ((StringBase<unsigned short>*)this)->StringBase<unsigned short>::StringBase(); }

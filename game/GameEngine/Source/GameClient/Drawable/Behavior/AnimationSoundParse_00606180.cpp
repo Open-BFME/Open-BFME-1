@@ -10,7 +10,7 @@
 // AnimationSoundInfo constructor is the landed 0x00605270; the tree insert at
 // 0x00605F00 is reached through its ILT thunk 0x0000AAB5.
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"

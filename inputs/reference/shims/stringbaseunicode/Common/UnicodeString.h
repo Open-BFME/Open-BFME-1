@@ -17,7 +17,7 @@
 // string_base.h instead, which is the header campaignmanagerascii already pulls
 // in, so a file that needs both string classes can take both shims.
 
-#include "string_base.h"
+#include "../../../../../game/Libraries/Source/string/StringBase.h"
 
 class AsciiString;
 

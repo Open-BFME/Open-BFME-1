@@ -12,7 +12,7 @@
 typedef char Bool;
 #include "../../../../Include/Common/ScalarTypes/WideChar.h"
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 // Retail inlines the UnicodeString default constructor, destructor and
 // copy assignment into StringBase<unsigned short> calls; unicode_string.h

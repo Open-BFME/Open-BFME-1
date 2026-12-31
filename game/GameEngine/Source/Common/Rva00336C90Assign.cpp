@@ -2,7 +2,7 @@
 
 // The two retail calls are void StringBase<char>::set at 0x00887C90.
 // This proves the canonical base view, without identifying an AsciiString subtype.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva00336C90
 {

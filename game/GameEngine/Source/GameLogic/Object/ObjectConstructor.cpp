@@ -17,7 +17,7 @@ extern "C" void _ReadWriteBarrier();
 		else                                                                                                 \
 			_ReadWriteBarrier();                                                                             \
 	}
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template <> inline StringBase<char>::~StringBase() { releaseBuffer(); }
 template <> inline bool StringBase<char>::isEmpty() const { return !m_data || !m_data->length; }
 template <> inline bool StringBase<char>::isNotEmpty() const { return m_data && m_data->length; }

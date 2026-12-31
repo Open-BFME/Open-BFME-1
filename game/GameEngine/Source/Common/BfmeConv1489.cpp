@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 typedef StringBase<char> BfmeStrVMX;
 

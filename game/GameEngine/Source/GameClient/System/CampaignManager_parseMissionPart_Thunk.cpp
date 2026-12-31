@@ -11,7 +11,7 @@
 extern "C" unsigned int __cdecl strlen(const char *text);
 #pragma intrinsic(strlen)
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class RetailLayoutString
 {

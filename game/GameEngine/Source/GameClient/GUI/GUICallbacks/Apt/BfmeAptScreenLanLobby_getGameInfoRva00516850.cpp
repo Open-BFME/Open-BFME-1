@@ -27,7 +27,7 @@
 // declared the frame is 0x18 (14 B off). Handoff:
 // targets/game/reverse/attempt_support/20261106-00519150-lanlobby-update-visible-callee.md.
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

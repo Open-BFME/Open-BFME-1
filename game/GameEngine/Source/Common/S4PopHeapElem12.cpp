@@ -5,7 +5,7 @@
 // *(last-1), comp, 0).  *result = *first goes through StringBase<char>::set
 // at 0x00887C90; the by-value element is then handed to __adjust_heap.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

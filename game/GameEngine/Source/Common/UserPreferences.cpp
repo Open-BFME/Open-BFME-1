@@ -88,7 +88,7 @@ template <> LadderPrefTree_LocalView::iterator LadderPrefTree_LocalView::_M_inse
 // ?set@?$StringBase@G@@QAEXABV1@@Z at 0x00888530 directly, not the ZH
 // ?set@UnicodeString@@QAEXABV1@@Z spelling (which resolves to the NARROW
 // StringBase<char> body at 0x00887C90).
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 inline void UnicodeString::set( const UnicodeString &stringSrc )
 {

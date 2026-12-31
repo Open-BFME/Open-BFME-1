@@ -4,7 +4,7 @@
 // invokes the State base with the normal-flight name, installs the derived
 // vtable, and creates the AIAttackMoveMachine sub-machine.
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

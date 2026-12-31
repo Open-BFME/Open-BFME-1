@@ -41,7 +41,7 @@
 extern "C" __declspec(dllimport) char *getenv( const char *name );
 
 #include "Lib/BaseType.h"
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "Common/CRC.h"
 #include "Common/GameEngine.h"
 #include "Common/GlobalData.h"

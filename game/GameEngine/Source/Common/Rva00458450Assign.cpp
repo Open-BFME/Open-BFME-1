@@ -1,6 +1,6 @@
 // cl: /O2 /Ob0 /Igame/Libraries/Source/WWVegas/WWLib
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva0036CA00Str
 {

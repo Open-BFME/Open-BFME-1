@@ -3,7 +3,7 @@
 // readable body of ?translate@UnicodeString@@: game/GameEngine/Source/Common/System/UnicodeString.cpp
 #include "ascii_string.h"
 #include "unicode_string.h"
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 inline UnicodeString::UnicodeString()
 {

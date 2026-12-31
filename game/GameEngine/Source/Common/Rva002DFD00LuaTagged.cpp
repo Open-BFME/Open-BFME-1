@@ -10,7 +10,7 @@ extern "C" int lua_type(lua_State *state, int index);
 extern "C" double lua_tonumber(lua_State *state, int index);
 extern "C" const char *lua_tostring(lua_State *state, int index);
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : private StringBase<char>
 {

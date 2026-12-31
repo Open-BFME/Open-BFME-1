@@ -69,7 +69,7 @@
 #include "GameClient/GadgetPushButton.h"
 #include "GameClient/GadgetStaticText.h"
 #include "GameClient/Controlbar.h"
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // Retail inlines ~AsciiString at every scope exit and calls
 // StringBase<char>::releaseBuffer (0x00887940) directly, never the

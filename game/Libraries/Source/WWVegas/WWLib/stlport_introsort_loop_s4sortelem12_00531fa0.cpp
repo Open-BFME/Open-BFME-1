@@ -10,7 +10,7 @@
 // owner address-derived; the family evidence does not prove a higher-level
 // game class for this COMDAT.
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 struct S4Named0052E880
 {

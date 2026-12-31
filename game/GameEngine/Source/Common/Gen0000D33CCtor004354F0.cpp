@@ -78,7 +78,7 @@ class Gen_00C6FFC0Target;
 extern Gen_00C6FFC0Target TheBfmeObject_00C6FFC0;
 
 // The constructor passes the sample string by value through DisplayString.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<WideChar>
 {

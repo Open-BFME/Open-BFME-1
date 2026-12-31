@@ -63,7 +63,7 @@ private:
 // retail's 0x00191490 (+0x34) and emits that COMDAT copy; rename it so only
 // retail-equal copies carry the name. Inlined calls are unchanged.
 #define setFrameToEvaluate setFrameToEvaluate_LocalView
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 class UnicodeString : private StringBase<char>

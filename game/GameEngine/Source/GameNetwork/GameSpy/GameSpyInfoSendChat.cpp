@@ -16,7 +16,7 @@
 #define Matrix4x4 Matrix4
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <new>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<typename T> inline bool StringBase<T>::isEmpty() const { return !m_data || m_data->length == 0; }
 template<> int StringBase<char>::compareNoCase(const StringBase<char>&) const throw();
 #include "Common/AsciiString.h"

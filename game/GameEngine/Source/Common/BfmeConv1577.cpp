@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern "C" void __identifier("?deleteScratchSaveFile@GameState@@AAEXXZ")();
 

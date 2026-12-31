@@ -4,7 +4,7 @@
 // retail 0x0052F3F0, 171 bytes.  Named by the matched adjust_heap at
 // 0x005300E0 whose last call is this body through ILT 0x000058AD.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct S4Named0052E880
 {

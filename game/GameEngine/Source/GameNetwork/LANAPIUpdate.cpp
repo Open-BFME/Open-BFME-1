@@ -15,7 +15,7 @@
 // m_currentGame in the host-drop loop, which gives retail's base/index order
 // in lea ecx,[edi+eax+0x88] at +0x7A1 (the BFME2 0x0052F63F SIB recipe).
 #include <wchar.h>
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 template<> inline const wchar_t *StringBase<wchar_t>::str() const { return m_data ? m_data->data : L""; }
 #include "Common/AsciiString.h"

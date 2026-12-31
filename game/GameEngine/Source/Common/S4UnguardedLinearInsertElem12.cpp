@@ -8,7 +8,7 @@
 // matched linear_insert at 0x0052FE90 already names: key descending, then
 // the pointed-to StringBase at +4.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct S4Named0052E880
 {

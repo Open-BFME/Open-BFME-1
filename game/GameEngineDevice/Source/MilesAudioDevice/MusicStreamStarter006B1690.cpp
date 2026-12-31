@@ -10,7 +10,7 @@
 // and a track of the active system fades back in.
 #define _STLP_NO_EXCEPTIONS 1
 #include <set>
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 template<> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"
 

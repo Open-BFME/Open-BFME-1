@@ -8,7 +8,7 @@
 typedef unsigned char Byte;
 #include "../../../../GameEngine/Include/Common/ScalarTypes/Bool.h"
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

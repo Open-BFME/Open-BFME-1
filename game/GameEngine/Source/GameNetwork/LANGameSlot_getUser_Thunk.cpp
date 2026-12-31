@@ -2,7 +2,7 @@
 // readable body of ?getUser@LANGameSlot@@QAEPAULANPlayer@@XZ: game/GameEngine/Source/GameNetwork/LANGameInfo.cpp
 
 #include "Lib/BaseType.h"
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #define LANUnicodeString UnicodeString
 class LANUnicodeString

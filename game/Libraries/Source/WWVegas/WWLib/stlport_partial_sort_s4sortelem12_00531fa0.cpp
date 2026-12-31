@@ -5,7 +5,7 @@
 // introsort caller at 0x005331E0 and the surrounding insertion-sort family
 // use this same pointer, key, and third-word record layout.
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 struct S4Named0052E880
 {

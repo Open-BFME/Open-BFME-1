@@ -8,7 +8,7 @@
 class AsciiString;
 class UnicodeString;
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail copies each string through its matching narrow or wide StringBase body.
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

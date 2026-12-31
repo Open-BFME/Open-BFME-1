@@ -4,7 +4,7 @@
 // AudioEventRTS::operator= rows at that address are ICF aliases of the same
 // body. The string field is one pointer wide, so the local view casts onto the
 // real StringBase.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct Rva00887C90String
 {

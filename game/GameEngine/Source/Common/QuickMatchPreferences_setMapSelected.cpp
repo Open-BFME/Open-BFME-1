@@ -25,7 +25,7 @@ template <> struct less<AsciiString>
 // and inherits this `set(const char *, Int)` from it; the body at 0x00887D20 is
 // the one StringBase.cpp defines and the ledger matches as
 // `?set@?$StringBase@D@@QAEXPBDH@Z`. Call that definition by its real name.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern const char g_rva01080FC0[2];
 

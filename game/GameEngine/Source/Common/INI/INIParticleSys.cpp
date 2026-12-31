@@ -3,7 +3,7 @@
 
 #include "PreRTS.h"
 #include "Common/INI.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

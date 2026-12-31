@@ -4,7 +4,7 @@
 // setCursor calls at 0x005A5A91/0x005A5AB2. BFME layout: display string +0x4DAC,
 // text color +0x4DB0, drop color +0x4DC0.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }

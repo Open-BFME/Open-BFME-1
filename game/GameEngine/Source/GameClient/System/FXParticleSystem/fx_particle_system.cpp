@@ -3,7 +3,7 @@
 #define FXPS_V virtual
 #include "fx_particle_system.h"
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 #include "region.h"
 

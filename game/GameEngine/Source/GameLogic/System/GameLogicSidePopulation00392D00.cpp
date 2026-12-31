@@ -44,7 +44,7 @@
 //   reads or set() rotates scratch registers elsewhere in the body.
 #include <string.h>
 #include <wchar.h>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<> inline void StringBase<char>::concat(const char *s) { concat(s, (int)strlen(s)); }
 template<> inline void StringBase<char>::concat(const StringBase<char> &s) { concat(s.str(), s.getLength()); }
 template<> inline void StringBase<char>::set(const char *s) { set(s, (int)strlen(s)); }

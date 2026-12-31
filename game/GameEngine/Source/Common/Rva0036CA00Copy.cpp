@@ -4,7 +4,7 @@
 // the shared StringBase<char>::set body (0x00887C90) and then the dword; the
 // head is declared opaquely here so nothing but that proven member call is
 // assumed about it.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva0036CA00Str
 {

@@ -7,7 +7,7 @@
 // copy constructor is an inline forwarder so MSVC records the temporary in
 // the EH frame before loading its this pointer.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class BfmeStringLiteralBase
 {

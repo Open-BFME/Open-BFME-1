@@ -17,7 +17,7 @@
 // message from the node's second word. A miss throws INIException with the
 // token in the message. The lookup is the landed STLport hashtable _M_find at
 // 0x004246F0, whose value type the ledger already calls Rva004246F0Value.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 #include "../../Include/Common/ScalarTypes.h"

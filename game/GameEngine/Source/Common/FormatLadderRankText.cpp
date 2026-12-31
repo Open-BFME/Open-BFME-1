@@ -4,7 +4,7 @@
 // convention which lets MSVC reuse the dead rank argument slot for a
 // UnicodeString temporary.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

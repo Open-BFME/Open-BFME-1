@@ -8,7 +8,7 @@
 // CommandSetUpgrade's BFME slot-7 removal hook at retail 0x002D4470.
 // The secondary UpgradeMux vtable proves the slot identity.
 
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Include/Common/ScalarTypes.h"
 

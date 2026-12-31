@@ -8,7 +8,7 @@
 extern "C" int __cdecl strcmp(const char *, const char *);
 #pragma intrinsic(strcmp)
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 class INI
 {

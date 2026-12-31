@@ -3,7 +3,7 @@
 // Open-BFME5: the cached handle resolve at retail 0x0013EE70, 59 bytes.  The
 // name is looked up once and then released, so the handle is what survives.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail's singleton at 0x012F6924 is ?TheMappedImageCollection@@3PAVImageCollection@@A
 // and the lookup it drives is ?findImageByName@ImageCollection@@QAEPBVImage@@ABVAsciiString@@@Z

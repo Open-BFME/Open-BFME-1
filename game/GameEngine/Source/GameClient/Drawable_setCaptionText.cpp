@@ -24,7 +24,7 @@
 
 #include <stddef.h>
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail's caption text is a StringBase<unsigned short>, not the Zero Hour
 // four-byte header: the emptiness test is the inline m_data/m_firstChar pair

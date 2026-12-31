@@ -15,7 +15,7 @@
 // constructor is the landed Open2Rec5822D0 copy at 0x005822D0, which already
 // models the same three members.
 #include <vector>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 

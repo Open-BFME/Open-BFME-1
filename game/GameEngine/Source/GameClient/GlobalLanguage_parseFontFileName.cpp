@@ -3,7 +3,7 @@
 // stlport
 // Retail 0x0043A3B0, 203 bytes: the LocalFontFile field parser. As in Zero Hour,
 // the new entry goes to the FRONT of a list embedded in GlobalLanguage (+0x134).
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <list>
 

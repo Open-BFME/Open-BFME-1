@@ -4,7 +4,7 @@
 // The face-state constructor at 0x00180320 also passes "AIIdleState", so the
 // state name alone does not identify this class.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

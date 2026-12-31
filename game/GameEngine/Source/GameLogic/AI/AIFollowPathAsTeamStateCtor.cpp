@@ -3,7 +3,7 @@
 // AIFollowPathAsTeamState.  The caller passes the state machine, a Bool, and
 // the name "AIFollowPathAsTeamState"; vtable 0x01099C08 confirms the class.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class BfmeOrderedBool
 {

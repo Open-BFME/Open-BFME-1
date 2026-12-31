@@ -9,7 +9,7 @@
 // preserves the retail load before the empty-table branch.
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "xfer.h"
 #include "ascii_string.h"
 namespace rts { template<class T> struct hash { unsigned int operator()(T value) const; }; }

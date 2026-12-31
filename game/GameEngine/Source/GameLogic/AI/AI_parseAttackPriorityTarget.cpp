@@ -17,7 +17,7 @@
 // initFromINI): retail loads the sentinel from the store and links the new node
 // before the sentinel's next, which is insert(begin()). The record copy runs
 // through the landed Open2Construct14BBC0 at 0x0014BBC0.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 class INI

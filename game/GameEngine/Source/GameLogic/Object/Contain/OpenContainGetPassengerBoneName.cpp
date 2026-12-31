@@ -24,7 +24,7 @@ typedef BitFlags<116> KindOfMaskType;
 // either way, hence the same bytes).
 extern const BitFlags<192> KINDOFMASK_NONE;
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

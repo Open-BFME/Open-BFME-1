@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Iinputs/reference/shims/objectdlink
 #include <string.h>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template <> inline void StringBase<char>::concat(const char *s)
 {
     concat(s, s ? strlen(s) : 0);

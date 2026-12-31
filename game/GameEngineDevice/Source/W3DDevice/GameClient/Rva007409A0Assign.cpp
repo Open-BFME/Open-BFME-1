@@ -10,7 +10,7 @@
 // then copies the waypoint location (+0xC Coord3D) to +0 and the dword at
 // waypoint +4 to +0x10, returning this.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h

@@ -12,7 +12,7 @@
 #include <hash_map>
 #undef private
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *left, const void *right,
 	unsigned int count);

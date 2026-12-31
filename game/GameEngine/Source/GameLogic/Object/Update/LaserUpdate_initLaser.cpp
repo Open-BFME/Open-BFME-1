@@ -15,7 +15,7 @@
 // (not +0x268) and emits that COMDAT copy; rename it so only retail's 0x0049C950
 // (reads +0x268) carries the name. Inlined calls are unchanged.
 #define getSystemID getSystemID_LocalView
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "coord.h"
 #include "matrix3d.h"
 

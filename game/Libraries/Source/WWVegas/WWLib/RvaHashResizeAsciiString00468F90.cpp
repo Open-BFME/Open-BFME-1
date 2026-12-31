@@ -3,7 +3,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *first, const void *second, unsigned int count);
 #pragma intrinsic(memcmp)

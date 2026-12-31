@@ -1,5 +1,5 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib /DNDEBUG /MD /EHsc
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include <stdio.h>
 
 extern "C" unsigned int __cdecl strlen(const char *str);

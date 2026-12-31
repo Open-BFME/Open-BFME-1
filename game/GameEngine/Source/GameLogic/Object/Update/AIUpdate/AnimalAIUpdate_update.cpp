@@ -34,7 +34,7 @@ struct Coord3D
 	float GetLengthEstimate() const;
 };
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 template <> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"
 

@@ -8,7 +8,7 @@
 #include "sphere.h"
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" __declspec(dllimport) int __cdecl _memicmp(const void *buf1, const void *buf2, unsigned int count);
 

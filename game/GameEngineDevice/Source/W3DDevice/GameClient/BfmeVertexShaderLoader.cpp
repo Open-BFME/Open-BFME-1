@@ -6,7 +6,7 @@
 // this helper for Trees.vso through the 0x000078CE ILT.  Its file-system and
 // exception shape is the same as the adjacent pixel loader; the BFME device
 // exposes the vertex creation entry at the shifted slot 0x16C.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "d3d8_shim_validated.h"
 
 #ifndef NULL

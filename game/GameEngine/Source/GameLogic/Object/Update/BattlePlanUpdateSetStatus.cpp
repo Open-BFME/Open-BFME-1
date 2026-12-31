@@ -3,7 +3,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 // Native template definitions are required: explicit specializations let VC7.1
 // infer a narrower callee register-clobber set and change this caller.
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template <typename T> bool StringBase<T>::isEmpty() const
 {
     return m_data == 0 || m_data->length == 0;

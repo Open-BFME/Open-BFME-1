@@ -16,7 +16,7 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #define ASCIISTRING_H
 #define UNICODESTRING_H
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 template <> inline const char *StringBase<char>::str() const {
   return m_data ? m_data->data : "";

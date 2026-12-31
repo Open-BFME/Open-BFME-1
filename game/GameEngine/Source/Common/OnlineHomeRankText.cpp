@@ -4,7 +4,7 @@
 // rank formatter. Internal linkage lets MSVC reuse the dead rank argument
 // slot for the UnicodeString temporary, matching retail.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

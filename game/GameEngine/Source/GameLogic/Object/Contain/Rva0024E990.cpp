@@ -17,7 +17,7 @@ struct StringBufferData
 	T m_text[1];
 };
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : public StringBase<char>
 {

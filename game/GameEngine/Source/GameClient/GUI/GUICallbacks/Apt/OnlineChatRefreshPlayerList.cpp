@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "ascii_string.h"
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 typedef int Int;
 typedef bool Bool;

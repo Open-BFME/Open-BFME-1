@@ -12,7 +12,7 @@ struct StringHeader
 	T data[1];
 };
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : private StringBase<char>
 {

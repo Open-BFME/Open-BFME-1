@@ -4,7 +4,7 @@
 // argument, so the local view casts onto the real StringBase instead of
 // assigning.
 #include <stdlib.h>
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva00630D00UStr
 {

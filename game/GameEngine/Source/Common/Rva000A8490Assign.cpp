@@ -1,7 +1,7 @@
 // cl: /O2 /Ob0 /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include <vector>
 
 struct Gen_t_000a7cb0_p4pod;

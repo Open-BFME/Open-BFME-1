@@ -4,7 +4,7 @@
 // retail 0x005300E0, 221 bytes.  The sift-down comparison is the same
 // BfmeLess0052E880 the matched linear_insert names; copies are three dwords.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct S4Named0052E880
 {

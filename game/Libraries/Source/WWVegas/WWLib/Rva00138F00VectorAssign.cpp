@@ -11,7 +11,7 @@
 
 #include <vector>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 #include "ascii_string.h"
 

@@ -3,7 +3,7 @@
 
 class AsciiString;
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

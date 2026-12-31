@@ -17,7 +17,7 @@
 // the same shape AsciiString::compare(const AsciiString&) already gets right by hand.
 
 #include <list>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)

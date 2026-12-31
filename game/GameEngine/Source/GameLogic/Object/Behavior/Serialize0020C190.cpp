@@ -6,7 +6,7 @@
 // stlport
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length==0; }
 #include "ascii_string.h"
 #include "xfer.h"

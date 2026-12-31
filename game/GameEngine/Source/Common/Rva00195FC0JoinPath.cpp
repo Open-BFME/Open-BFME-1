@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../Include/Common/ScalarTypes.h"
 

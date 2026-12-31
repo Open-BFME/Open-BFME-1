@@ -15,7 +15,7 @@
 // m_NATBehavior follows Zero Hour's GameSlot order (address, port, NAT
 // behavior). The setter at 0x0061E9C0 keeps an address-derived name.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 typedef int Int;

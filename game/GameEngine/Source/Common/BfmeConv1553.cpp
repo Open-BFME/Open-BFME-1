@@ -2,7 +2,7 @@
 
 // The string field setter this body calls is retail 0x00887C90, defined as
 // StringBase<char>::set (game/Libraries/Source/WWVegas/WWLib/string_base.h).
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 typedef StringBase<char> BfmeStrVOX;
 

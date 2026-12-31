@@ -5,7 +5,7 @@
 // retail 0x0052FB30. The matched introsort body at 0x00533520 reaches this
 // specialization through ILT 0x000206C6.
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 struct S4Name
 {

@@ -11,7 +11,7 @@
 // The GameWindow setters are declared as not throwing: retail keeps `this`,
 // the portrait and the button cursor in registers as if they cannot unwind.
 #include <vector>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 class Image;

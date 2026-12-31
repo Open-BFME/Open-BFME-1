@@ -4,7 +4,7 @@
 // and the five name-key stores at 0x012F424C..0x012F425C follow the ZH body
 // line for line.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 #include "../../../../../Include/Common/NameKeyType.h"

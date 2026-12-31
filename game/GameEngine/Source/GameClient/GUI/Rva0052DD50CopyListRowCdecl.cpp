@@ -9,7 +9,7 @@
 extern "C" __declspec(dllimport) char *__cdecl strncpy( char *dest, const char *src, unsigned int count );
 extern "C" unsigned int __cdecl strlen( const char *str );
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 struct Rva0052DD50ListRow
 {

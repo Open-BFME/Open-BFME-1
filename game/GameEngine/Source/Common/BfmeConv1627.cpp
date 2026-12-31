@@ -1,6 +1,6 @@
 // Open-BFME5 conversions.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // The table at VA 0x010E7688 holds ILT 0x0001D499 -> deleting destructor
 // 0x00339FA0, already emitted by BfmeOwnCDDeletingDestructor.cpp.

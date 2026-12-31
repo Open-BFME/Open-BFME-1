@@ -23,7 +23,7 @@
 // single outer pos below packs to retail's sub esp 0x30 with zero diffs.
 #include <list>
 #include <string.h>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 template<class T> inline bool StringBase<T>::isEmpty() const { return !m_data || !m_data->length; }
 template<> inline int StringBase<char>::compare(const char *s) const {
  int n=s?(int)strlen(s):0;

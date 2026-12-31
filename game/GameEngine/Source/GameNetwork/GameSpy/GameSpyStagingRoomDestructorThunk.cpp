@@ -12,7 +12,7 @@
 // public and non-virtual, so there is no vptr and the layout starts with data.
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 class UnicodeString : public StringBase<unsigned short>

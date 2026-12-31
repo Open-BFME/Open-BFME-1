@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ??0GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 typedef int Int;
 typedef unsigned int UnsignedInt;

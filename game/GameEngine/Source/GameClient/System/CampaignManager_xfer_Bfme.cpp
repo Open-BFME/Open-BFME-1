@@ -2,7 +2,7 @@
 // BFME CampaignManager snapshot transfer at retail RVA 0x005BCDA0.
 // The body stores campaign state in the version-one save format.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

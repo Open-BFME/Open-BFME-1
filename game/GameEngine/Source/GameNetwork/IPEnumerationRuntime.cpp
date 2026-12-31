@@ -21,7 +21,7 @@ void __cdecl operator delete(void *);
 // forwarder at 0x0005EE50 and it holds nothing of its own, so a caller that
 // copies a string encodes the base body at 0x00887B60 directly. The delegation
 // has to be visible here for this TU to encode the same call.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

@@ -6636,7 +6636,7 @@ StateReturnType AIMoveToState::onEnter()
 // Native 0x0017CAE0 views. Shared Zero Hour classes and their existing
 // providers retain their layout. The comparison's retail 90-byte body is
 // a read-only strlen/memcmp operation and cannot throw a C++ exception.
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return m_data==0 || m_data->length==0; }
 template<> int StringBase<char>::compare(const char *) const throw();
 extern void j_0002191d();

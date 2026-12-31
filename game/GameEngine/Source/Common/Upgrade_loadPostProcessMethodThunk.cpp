@@ -3,7 +3,7 @@
 // previously misidentified as Upgrade::loadPostProcess, whose reference body
 // is empty and whose this pointer the retail function never reads.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

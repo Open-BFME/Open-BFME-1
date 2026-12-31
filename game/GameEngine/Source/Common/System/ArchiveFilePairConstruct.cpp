@@ -11,7 +11,7 @@ class ArchiveFile;
 
 // The thin string view follows ArchiveFileSystem.cpp. A potentially throwing
 // StringBase copy preserves the compiler's placement-delete cleanup envelope.
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 inline AsciiString::AsciiString(const AsciiString &src)
 {

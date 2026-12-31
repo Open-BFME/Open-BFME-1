@@ -4,7 +4,7 @@
 // 0x0052E370, 152 bytes.  Same layout gen00531D80 copies; the temporary goes
 // through StringBase<char>'s copy ctor at 0x00887B60 and set at 0x00887C90.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

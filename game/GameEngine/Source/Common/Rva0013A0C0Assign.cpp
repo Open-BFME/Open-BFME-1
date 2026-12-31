@@ -3,7 +3,7 @@
 // Retail's ten string calls reach void StringBase<char>::set directly at
 // RVA 0x00887C90. Adopt its canonical layout and signature; the enclosing
 // address-derived owner and its public void assignment signature are retained.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 
 class Rva0013A0C0

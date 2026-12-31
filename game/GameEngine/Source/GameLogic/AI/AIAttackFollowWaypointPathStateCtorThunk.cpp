@@ -3,7 +3,7 @@
 // its two retail literals are "AIFollowWaypointPathState" and
 // "AIAttackFollowMachine", matching the upstream constructor exactly.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // One byte, like EA's Bool field.  Its inline construction retains the source
 // initializer boundary that VC6 used before setting up the following new-expression.

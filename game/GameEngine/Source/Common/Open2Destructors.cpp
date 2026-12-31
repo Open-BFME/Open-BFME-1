@@ -21,7 +21,7 @@ public:
 	char m_bytes[ N ];
 };
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

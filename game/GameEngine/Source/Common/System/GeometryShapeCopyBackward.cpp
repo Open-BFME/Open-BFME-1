@@ -9,7 +9,7 @@
 // non-const one is a separate body at 0x0087EA20 (Geometry.cpp), and the real
 // __copy_backward is 0x0087EAA0.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

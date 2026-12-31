@@ -10,7 +10,7 @@
 // thunk's address (the thunk drops the assignment's result, so its void
 // signature loses nothing).
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct BfmeDestWE
 {

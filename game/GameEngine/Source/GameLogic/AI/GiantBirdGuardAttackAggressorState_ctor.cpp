@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // Address-derived state constructor: name literal "GiantBirdGuardAttackAggressorState"
 // verified at 0x010C7DDC; base ctor at the already-named thunk 0x000035B2

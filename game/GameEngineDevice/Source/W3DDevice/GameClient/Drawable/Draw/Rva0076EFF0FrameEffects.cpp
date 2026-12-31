@@ -8,7 +8,7 @@
 // events, and plays the effects of the current condition.
 // BFME 2 has a later version at 0x000BD6C2 (open-bfme-2,
 // W3DScriptedModelDrawEventUpdate.cpp); layouts and flow here are BFME 1's.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 // The list element the FXEvent parser (0x007764E0) also pushes; its _Construct

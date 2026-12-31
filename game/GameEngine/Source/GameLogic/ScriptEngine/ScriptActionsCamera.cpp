@@ -55,7 +55,7 @@ struct BfmeAsciiStringData
 	unsigned short m_unreconstructed_06;
 };
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // One data pointer. Only the name compare reads through it; the other bodies
 // take it by reference and hand it straight on, which is why two of the four

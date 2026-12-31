@@ -6,7 +6,7 @@
 // TheWritableGlobalData +0x94 campaign name or MordorCampaign/GondorCampaign
 // from the bool argument, then owner notify/clear.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : private StringBase<char>
 {

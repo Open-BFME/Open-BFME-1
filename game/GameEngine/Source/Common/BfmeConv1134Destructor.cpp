@@ -4,7 +4,7 @@
 // string default ctor would; this TU is the unwind: five AsciiString members
 // in reverse declaration order, then the SubsystemInterface base.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 #include "../../Include/Common/bfme_table_slot.h"

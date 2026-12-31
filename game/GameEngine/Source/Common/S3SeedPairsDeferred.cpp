@@ -10,7 +10,7 @@
 // This batch is helper-heavy: 46 of its hand-overs go through the __cdecl
 // helper rather than a slot on the target.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

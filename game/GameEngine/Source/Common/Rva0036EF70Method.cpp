@@ -5,7 +5,7 @@
 // Rename the inline header wrapper so this TU preserves that call.
 #define NAMEKEY Rva0036EF70InlineNAMEKEY
 #include "PreRTS.h"
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include <map>
 #include "Common/NameKeyGenerator.h"
 #include "GameLogic/Object.h"

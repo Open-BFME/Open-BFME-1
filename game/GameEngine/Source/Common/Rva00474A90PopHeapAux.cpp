@@ -4,7 +4,7 @@
 // helpers. Retail 0x00474A90 steps back one element and forwards it by value to
 // __pop_heap at 0x004748F0 through the 0x0000561E jump stub.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

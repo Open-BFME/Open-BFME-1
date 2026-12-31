@@ -1,7 +1,7 @@
 #pragma once
 
 #include <wchar.h>
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 class AsciiString;
 

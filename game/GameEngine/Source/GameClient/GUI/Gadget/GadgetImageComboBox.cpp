@@ -22,7 +22,7 @@ private:
 #include "GameClient/Keyboard.h"
 #include "GameClient/Gadget.h"
 #include "GameClient/GadgetListBox.h"
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString(const UnicodeString& other)
 {

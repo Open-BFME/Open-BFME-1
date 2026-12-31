@@ -5,7 +5,7 @@
 // recompute the ints at +0x2EC and +0x2F0.  Same StringBase<unsigned short> forwarder
 // shape as the AsciiString one in the landed TU.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

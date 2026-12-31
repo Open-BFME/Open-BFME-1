@@ -49,7 +49,7 @@
 //         Includes                                                      
 //-----------------------------------------------------------------------------
 #include "W3DDevice/GameClient/W3DPropBuffer.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include <stdio.h>
 #include <string.h>

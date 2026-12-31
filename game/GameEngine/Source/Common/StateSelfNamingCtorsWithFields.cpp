@@ -34,7 +34,7 @@
 // the class name, and for the bases and their pins.  IDENTITY IS NOT RECOVERED:
 // every name here is derived from an address.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

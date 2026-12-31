@@ -1,6 +1,6 @@
 // cl: /O2 /Ob0
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // The two string members are retail's StringBase<T>::set bodies, reached through
 // their shared narrow/wide addresses 0x00887C90 / 0x00888530 (the same calls

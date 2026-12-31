@@ -13,7 +13,7 @@
 #include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 static __forceinline void bfmeUnicodeStringSet(UnicodeString &dest, const UnicodeString &source)
 {

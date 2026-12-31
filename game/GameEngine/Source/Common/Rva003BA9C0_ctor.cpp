@@ -3,7 +3,7 @@
 // Rva003BA500 ctor, retail 0x003BA9C0, 102 bytes.
 // Same vtable 0x010ED46C as ??1Rva003BA500. Zeros scalars, builds the
 // +0x0C range member, then range-assigns start/finish (ILT 0x00024C17).
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class AsciiString : private StringBase<char>
 {

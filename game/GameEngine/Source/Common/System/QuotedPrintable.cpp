@@ -49,7 +49,7 @@
 // 0x00888400 (??0?$StringBase@G@@AAE@ABV0@@Z) directly. The vendored
 // UnicodeString.h leaves the copy ctor declared and undefined, so without this
 // cl emits an out-of-line call to ??0UnicodeString@@QAE@ABV0@@Z instead.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 {

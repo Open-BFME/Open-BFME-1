@@ -7,7 +7,7 @@
 // inlined 20-byte push_back. Copy ctor is Rva003B9AD0 (ILT 0x00048923).
 // Dtors: rb_tree at +8 (0x00032FD3) then AsciiString releaseBuffer.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

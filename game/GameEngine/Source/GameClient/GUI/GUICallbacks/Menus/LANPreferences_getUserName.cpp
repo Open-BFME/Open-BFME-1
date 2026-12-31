@@ -6,7 +6,7 @@
 // on the UserPreferences map at this + 4. The reference LanLobbyMenu.cpp
 // supplies the matching UserName, IPEnumeration, and quoted-printable flow.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include <map>
 
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

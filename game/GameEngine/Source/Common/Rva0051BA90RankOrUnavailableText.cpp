@@ -15,7 +15,7 @@
 // externally-linked definition of the same body places the slot 53 bytes
 // apart. Static plus a TU-local absent-from-retail caller reproduces it.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

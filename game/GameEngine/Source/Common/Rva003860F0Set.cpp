@@ -1,6 +1,6 @@
 // cl: /O2 /Ob0
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail calls the private StringBase release directly. Keep its native
 // linkage and zero-argument thiscall ABI without defining another wrapper.

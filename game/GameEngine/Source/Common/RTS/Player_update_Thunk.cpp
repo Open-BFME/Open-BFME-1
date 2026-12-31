@@ -13,7 +13,7 @@
 #include <hash_map>
 #include <map>
 #include <list>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 namespace rts

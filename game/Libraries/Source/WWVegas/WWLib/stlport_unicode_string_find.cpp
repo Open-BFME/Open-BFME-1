@@ -25,7 +25,7 @@
 #include <algorithm>
 #include <stl/_iterator_base.h>
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 struct Rva0005DC70Flags
 {

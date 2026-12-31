@@ -7,7 +7,7 @@
 // friend_newModuleData (0x00125D70) registers through 0x0020D260:
 // UnitName +0x08, UnitCommand +0x0C, SpawnOnce +0x1C.
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 // Retail's StringBase<char> equality (ILT 0x000259B9 -> 0x0007FFF0), declared
 // before ascii_string.h so its inline AsciiString operator== binds to it.

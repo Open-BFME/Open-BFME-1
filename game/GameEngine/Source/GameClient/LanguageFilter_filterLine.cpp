@@ -37,7 +37,7 @@ extern const unsigned short BFMEEmptyUnicodeString;
 // BFME's StringBase keeps the 2-argument set (retail 0x008885C0) and the
 // raw-separator nextToken (retail 0x008889B0) out of line; string_base.h
 // already declares both with retail's shapes.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<WideChar>
 {

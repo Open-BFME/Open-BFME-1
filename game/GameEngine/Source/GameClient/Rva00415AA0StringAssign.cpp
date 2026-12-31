@@ -2,7 +2,7 @@
 // TooltipUpgrade::upgradeImplementation (0x002D9510) reaches this through
 // ILT 0x00025162 as its second target updater. The owner and method name remain
 // address-derived: neither that caller nor the field offset proves an EA name.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 extern "C" void _WriteBarrier();
 extern "C" void _ReadWriteBarrier();

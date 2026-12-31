@@ -2,7 +2,7 @@
 
 // Retail string calls target the existing void StringBase<char>::set body
 // at RVA 0x00887C90. Adopt its canonical header and exact signature.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 
 class Rva003B3080

@@ -40,7 +40,7 @@
 #include "GameClient/GadgetSlider.h"
 #include "GameClient/GameWindowGlobal.h"
 #include "GameClient/Keyboard.h"
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 {
     ((StringBase<WideChar> *)this)

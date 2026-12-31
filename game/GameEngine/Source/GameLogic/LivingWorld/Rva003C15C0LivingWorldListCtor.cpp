@@ -12,7 +12,7 @@
 // handle proven by the cleanup call at 0x008881D0; the two trailing words are
 // initialized by the retail default value to 0 and 3.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include <list>
 
 class UnicodeString

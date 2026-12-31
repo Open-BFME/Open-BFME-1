@@ -19,7 +19,7 @@
 // Returns are byte-wide throughout (mov al,1 / xor al,al / setl dl), so the
 // result type is bool rather than int.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString

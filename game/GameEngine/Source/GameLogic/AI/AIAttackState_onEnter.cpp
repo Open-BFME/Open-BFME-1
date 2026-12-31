@@ -5,7 +5,7 @@
 // Layout follows the landed BFME ctor, destructor and attack-machine factory.
 // The BFME extensions select an attack machine and adjust victim/model flags.
 // Both native StringBase cleanup wrappers inline the same releaseBuffer call.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "../../../../Libraries/Include/Lib/Coord3D.h"
 #define BFME_HAVE_COORD3D 1

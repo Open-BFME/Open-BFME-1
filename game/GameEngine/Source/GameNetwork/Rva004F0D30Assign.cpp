@@ -12,7 +12,7 @@ private:
 
 // callees.py 0x4F0D30: the five string-member assignments call 0x00887C90,
 // the ledger row set@?$StringBase@D@@QAEXABV1@@Z.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva004F0D30 : public GameSlot
 {

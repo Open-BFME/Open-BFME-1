@@ -23,7 +23,7 @@ extern ControlBar *TheControlBar;
 // StringBase<char>::clear() is, so the placeholder bfmeClearUYA is spelled as
 // the real StringBase<char>, viewed through a local POD because StringBase's
 // default constructor is private.
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 
 struct BfmeStrUYA
 {

@@ -3,7 +3,7 @@
 // and the object-type vector. Open-BFME-2's matched ObjectTypes::operator= is
 // byte-identical and BFME1's ILT slot confirms the decoration.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva0076F980Mid
 {

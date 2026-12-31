@@ -8,7 +8,7 @@
 // call uses the matched _STL::__adjust_heap<S4SortElem12 *, int,
 // S4SortElem12, S4Cmp002E0CD0> specialization at 0x002E07A0.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Ob1 /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Include
 // stlport
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template <> inline const char *StringBase<char>::str() const { return m_data ? m_data->data : ""; }
 #include "ascii_string.h"
 #include "unicode_string.h"

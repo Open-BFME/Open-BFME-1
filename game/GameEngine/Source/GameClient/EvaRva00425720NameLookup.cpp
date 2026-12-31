@@ -22,7 +22,7 @@
 #include <hash_map>
 #undef private
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

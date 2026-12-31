@@ -27,7 +27,7 @@
 // holds a one-byte "is the evil campaign selected" flag at +0x1C.  The function's
 // own name is still derived from its address, and so is the global's type.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // One type for 0x012F1024, shared with V4TwoCallForwarders.cpp, which calls the
 // niladic member declared here.

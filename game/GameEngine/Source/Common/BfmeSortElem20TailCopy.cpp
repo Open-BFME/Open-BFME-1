@@ -6,7 +6,7 @@
 // The ILT at RVA 0x000266BB is called by the named Rva002E8FC0 copy
 // constructor for its +0x08 member.  Its body is the retail STLport vector
 // copy constructor at RVA 0x002E7320.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

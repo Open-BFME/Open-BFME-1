@@ -2,7 +2,7 @@
 // Retail 0x00579790: copy slot zero's current skirmish name into the
 // by-reference UnicodeString supplied by the Skirmish APT callback.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

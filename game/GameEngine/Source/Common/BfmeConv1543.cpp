@@ -3,7 +3,7 @@
 // The +4 string member is retail's StringBase<char> (4-byte Header*), and the
 // per-element copy at 0x00887C90 is the matched StringBase<char>::set body
 // (StringBase.cpp), so this TU calls that body under its own name.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // Retail 0x0052D740 is STLport's _STL::__copy_backward for the (byte, string,
 // dword) record S4SortElem12_00532740: its only proven caller, __linear_insert

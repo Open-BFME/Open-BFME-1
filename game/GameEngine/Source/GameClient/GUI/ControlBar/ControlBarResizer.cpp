@@ -59,7 +59,7 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 #include "GameClient/ControlBar.h"
-#include "../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "GameClient/ControlBarResizer.h"
 #include "GameClient/GameWindow.h"
 #include "GameClient/GameWindowManager.h"

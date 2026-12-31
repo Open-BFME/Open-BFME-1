@@ -1,6 +1,6 @@
 // cl: /O2
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 // Retail 0x0042F160 only releases its by-value argument, and calls 0x00887940 for it,

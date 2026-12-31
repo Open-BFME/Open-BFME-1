@@ -28,7 +28,7 @@
 // pointer directly rather than through a shim: that symbol is already pinned.
 #include "PreRTS.h"
 #include "Common/INI.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include <vector>
 
 extern "C" int __cdecl memcmp( const void *left, const void *right, unsigned int count );

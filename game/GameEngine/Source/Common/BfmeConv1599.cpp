@@ -4,7 +4,7 @@
 // body 0x008881D0); retail destroys it through the base's inline destructor,
 // which is why the owner's destructor calls releaseBuffer directly rather than
 // an out-of-line wide-string destructor.
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class BfmeStrWVSX
 {

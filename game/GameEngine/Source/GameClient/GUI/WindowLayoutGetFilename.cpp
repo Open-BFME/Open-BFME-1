@@ -11,7 +11,7 @@
 // base. AsciiString privately inherits and inlines the forwarder so the
 // call that remains is the base's (docs/shape_levers.md, stringinline).
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 

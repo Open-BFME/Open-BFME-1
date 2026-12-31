@@ -1,4 +1,4 @@
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // DisplayString::removeLastChar, retail 0x0040FF90 (19 bytes): Zero Hour's
 // body, with notifyTextChanged at BFME's vtable slot +0x10 (the shared

@@ -338,7 +338,7 @@ void GadgetTabControlFixupSubPaneList( GameWindow *tabControl )
 
 // BFME's factory consumes a 52-byte record, not the ZH scalar argument list.
 // Slots not assigned by this caller retain their constructor's zero values.
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 struct Rva004BDE80CreateData {
     GameWindow *slot_00;
     unsigned slot_04;

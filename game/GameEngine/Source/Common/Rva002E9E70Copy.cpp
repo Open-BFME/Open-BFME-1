@@ -1,7 +1,7 @@
 // cl: /O2 /Ob0
 // stlport
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 #include <vector>
 
 struct Gen_t_002e13b0_p12cd;

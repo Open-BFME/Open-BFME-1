@@ -6,7 +6,7 @@
 // are defined elsewhere, so the member is held at its own size and viewed
 // through the real header at the two uses that matter.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva001C0B40
 {

@@ -5,7 +5,7 @@
 // the string copy unwind into the base destructor, which is what emits the
 // EH3 frame.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 #include "../../Include/Common/bfme_table_slot.h"

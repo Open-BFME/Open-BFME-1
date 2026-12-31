@@ -3,7 +3,7 @@
 // Both retail string calls reach void StringBase<char>::set directly at
 // RVA 0x00887C90. Reuse its native layout and signature while preserving
 // the opaque owner, record layout, and public assignment ABI.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 
 struct Rva0014A470Pod

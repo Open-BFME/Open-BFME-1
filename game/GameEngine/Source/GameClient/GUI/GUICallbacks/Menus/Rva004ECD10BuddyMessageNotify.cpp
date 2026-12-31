@@ -27,7 +27,7 @@
 // two-argument constructor 0x000B2CC0 (ILT 0x00025306); the snippet cap is
 // 30 characters while BFME2's twin caps at 11.
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "unicode_string.h"
 

@@ -2,7 +2,7 @@
 
 // Both retail calls are StringBase<char>::set at 0x00887C90; the opaque
 // member type keeps the ledgered name and is only that string base.
-#include "Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva0036CA00Str : public StringBase<char>
 {

@@ -6,7 +6,7 @@
 // tree's static AsciiString::TheEmptyString (retail symbol
 // ?TheEmptyString@AsciiString@@2V1@A), which the WWLib class does not declare.
 
-#include "string_base.h"
+#include "../../../../../game/Libraries/Source/string/StringBase.h"
 
 extern "C" int __cdecl memcmp(const void *buf1, const void *buf2, unsigned int count);
 #pragma intrinsic(memcmp)

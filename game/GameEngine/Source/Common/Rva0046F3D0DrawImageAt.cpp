@@ -116,7 +116,7 @@ extern WindowManager *g_rva012F19E8WindowManager;
 // query string handed to bfmeGetParamVMZ (0x0046EFA0 via ILT 0x0003C1B4) for
 // key "_mode"; the value is matched case-insensitively against the six-entry
 // {mode, name} table at VA 0x010F738C; no value or no match is mode 2.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length == 0; }
 #include "ascii_string.h"
 

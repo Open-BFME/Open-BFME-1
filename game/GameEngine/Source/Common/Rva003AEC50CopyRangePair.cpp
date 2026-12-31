@@ -6,7 +6,7 @@
 // Two retail sites (0x003AEC50, 0x003B3460) share this exact shape; both are
 // instantiated below from the one struct/function pair.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 typedef StringBase<char> Rva003AEC50Str;
 

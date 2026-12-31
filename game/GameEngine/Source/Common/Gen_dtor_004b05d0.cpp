@@ -4,7 +4,7 @@
 // derived object owns an AsciiString at +0x08.  Its destructor first reports
 // DeleteButtonFlash for that string, then releases the string and reseats the
 // base vftable.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct GenStringData
 {

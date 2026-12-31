@@ -7,7 +7,7 @@
 // pointer at +0: null is less than non-null, and two live objects compare
 // through StringBase<char>::compareNoCase on the string sitting at +4.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 struct S4Named0052E880
 {

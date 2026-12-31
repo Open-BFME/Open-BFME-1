@@ -8,7 +8,7 @@
 // Use a BFME-layout TU rather than the incompatible reference AIPlayer header.
 // j_00022057 is the actual AsciiString::concat(const char*) ILT; the public
 // ascii_string.h convenience wrapper targets StringBase directly instead.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 template<class T> inline void StringBase<T>::concat(T c) { concat(&c,1); }
 #include "ascii_string.h"
 #include "../../../Include/Common/ScalarTypes.h"

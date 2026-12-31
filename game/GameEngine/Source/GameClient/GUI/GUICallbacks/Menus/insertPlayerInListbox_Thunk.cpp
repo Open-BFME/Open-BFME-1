@@ -11,7 +11,7 @@ inline const T &min(const T &left, const T &right)
 	return left < right ? left : right;
 }
 
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {

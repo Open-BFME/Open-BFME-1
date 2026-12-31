@@ -64,7 +64,7 @@
 // The canonical StringBase<char> shim supplies BFME AsciiString layout.
 // Retail inlines its reference release here; expose that base operation
 // within this TU. Every existing sibling remains byte-verified.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 inline AsciiString::~AsciiString() { ((StringBase<char>*)this)->releaseBuffer(); }
 

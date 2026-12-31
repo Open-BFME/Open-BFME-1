@@ -10,7 +10,7 @@
 
 // Retail inlines the copy constructor, so the return copy reaches the base body
 // directly; left declared-only, cl emits a call to ??0UnicodeString@@QAE@ABV0@@Z.
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 {

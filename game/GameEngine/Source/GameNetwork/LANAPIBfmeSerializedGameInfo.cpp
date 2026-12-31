@@ -11,7 +11,7 @@
 // the retained global (or its no-global/fallback arm) is signalled through the
 // BFME-only thunks below.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // class-gate: allow AsciiString this unit is a byte-proved reconstruction whose private
 // StringBase<char>/AsciiString pair reproduces retail's inlined string ABI at 0x00689170

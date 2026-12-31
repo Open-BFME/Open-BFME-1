@@ -5,7 +5,7 @@
 // readable body of ?setPingString@GameSpyGameSlot@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 // readable body of ?setPingString@GameSpyStagingRoom@@: game/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

@@ -8,7 +8,7 @@
 // in slot 2. The display strings are this+0x19C (text) and +0x1A0 (tooltip).
 
 #include "unicode_string.h"
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 inline UnicodeString::UnicodeString(const UnicodeString &stringSrc)
 {

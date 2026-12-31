@@ -5,7 +5,7 @@
 // definitions come directly from WorkerAIUpdate.cpp; this focused TU keeps the
 // retail out-of-line constructor bodies available even though the full source
 // inlines them into WorkerStateMachine's constructor.
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

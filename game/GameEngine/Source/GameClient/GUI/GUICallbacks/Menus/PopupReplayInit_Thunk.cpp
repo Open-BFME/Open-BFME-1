@@ -2,7 +2,7 @@
 // Retail 0x004DE270. This clean callback keeps PopupReplay's name-key, window,
 // and replay-list setup while using the inline UnicodeString shape from retail.
 
-#include "../../../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 
 #include "../../../../../../Libraries/Source/WWVegas/WWLib/unicode_string.h"
 inline UnicodeString::UnicodeString(const UnicodeString &that) { ((StringBase<unsigned short> *)this)->StringBase<unsigned short>::StringBase(*(const StringBase<unsigned short> *)&that); }

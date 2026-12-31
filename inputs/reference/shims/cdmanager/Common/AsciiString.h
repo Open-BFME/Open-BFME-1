@@ -33,7 +33,7 @@
 
 #include <string.h>
 
-#include "../../../../game/Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../../game/Libraries/Source/string/StringBase.h"
 
 class UnicodeString;
 

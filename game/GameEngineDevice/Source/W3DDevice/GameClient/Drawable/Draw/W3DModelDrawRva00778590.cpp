@@ -20,7 +20,7 @@
 // getModelSeed, get130) decide which of eax/ecx/edx is used after them. The
 // second test of newState before m_shadowType keeps newState in ebx.
 // No vtable is emitted from this file: the class views define no constructor.
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include <string>
 #include <vector>

@@ -8,7 +8,7 @@
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(
 	char *, unsigned int, const char *, va_list);
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

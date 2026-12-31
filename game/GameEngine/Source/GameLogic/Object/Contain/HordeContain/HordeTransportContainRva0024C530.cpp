@@ -30,7 +30,7 @@
 // matrix is applied with setPosition(translation), not setTransformMatrix, and
 // the random range is 5..10 at line 623.
 #include <list>
-#include "string_base.h"
+#include "../../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 #include "Lib/Coord3D.h"
 

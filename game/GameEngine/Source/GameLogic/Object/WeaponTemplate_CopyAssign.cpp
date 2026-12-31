@@ -11,7 +11,7 @@
 // Scalar slots retain raw integer storage to preserve retail copy codegen;
 // INI names identify properties, not recovered C++ types.
 
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

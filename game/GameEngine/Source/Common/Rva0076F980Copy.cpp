@@ -5,7 +5,7 @@
 // vector<AsciiString>::operator= at 0x000DE2C0.  This is therefore an
 // assignment operator, not a copy constructor.
 
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class Rva0076F980Mid
 {

@@ -10,7 +10,7 @@
 // body Pinger_getPingString.cpp: vtable(0), m_requestMutex(4), m_responseMutex(0xC),
 // m_pingMapMutex(0x14), m_pad(0x1C..0x74), m_pingMap(0x74).
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include <map>
 #include <string>
 

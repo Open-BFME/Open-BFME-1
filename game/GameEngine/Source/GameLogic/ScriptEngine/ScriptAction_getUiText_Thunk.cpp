@@ -4,7 +4,7 @@
 // readable body of ?getUiText@ScriptAction@@QAE?AVAsciiString@@XZ: game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp
 
 #include <string.h>
-#include "string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 
 // BFME's script UI strings use the WWLib StringBase<char> ABI: a string is a
 // single data pointer, with an eight-byte header, and the set/concat calls take

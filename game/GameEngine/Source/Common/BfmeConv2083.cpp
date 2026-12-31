@@ -1,4 +1,4 @@
-#include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 class BfmeStrXD
 {

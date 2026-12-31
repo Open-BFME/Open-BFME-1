@@ -7,7 +7,7 @@
 // m_buildUser when m_localBuildNum is set; return by value (hidden sret, ret 4).
 // No " Debug"/" Internal" suffix concat follows in retail.
 
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString : public StringBase<char>

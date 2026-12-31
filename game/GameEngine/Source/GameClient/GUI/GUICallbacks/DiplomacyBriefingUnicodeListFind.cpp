@@ -3,7 +3,7 @@
 // stlport
 #include <list>
 #include <algorithm>
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 #include "unicode_string.h"
 extern const unsigned short BFMEEmptyUnicodeString;
 

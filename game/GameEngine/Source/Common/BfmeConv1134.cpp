@@ -6,7 +6,7 @@
 // `AsciiString m_name` at +0x04 is the same four bytes the old
 // `char *m_bfme00 / int m_bfme04` placeholder pair stood for. The paired
 // destructor TU (BfmeConv1134Destructor.cpp) already spells BfmeA1134 that way.
-#include "string_base.h"
+#include "../../../Libraries/Source/string/StringBase.h"
 
 #include "ascii_string.h"
 

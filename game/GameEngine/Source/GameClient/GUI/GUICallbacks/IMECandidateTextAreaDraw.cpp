@@ -14,7 +14,7 @@
 // SubsystemInterface (IMEManagerInit.cpp); DisplayString's follow the matched
 // W3D gadget draw TUs (setTextColor +0x28, draw +0x38, setClipRegion +0x50).
 
-#include "string_base.h"
+#include "../../../../../Libraries/Source/string/StringBase.h"
 typedef unsigned short wchar_t;
 
 #include "../../../../Include/Common/ScalarTypes/Int.h"

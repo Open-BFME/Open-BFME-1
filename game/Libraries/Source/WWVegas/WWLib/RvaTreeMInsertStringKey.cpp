@@ -32,7 +32,7 @@
 // class with an out-of-line compare.  That was true and it was less than the
 // bytes said: the compare's own address was sitting in the displacement.
 
-#include "string_base.h"
+#include "../../string/StringBase.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString : public StringBase<char>

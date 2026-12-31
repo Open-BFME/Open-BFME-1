@@ -4,7 +4,7 @@
 // 0x0051F3A0 binds the callback thunk at 0x0002BC2E to this body and owns the
 // provider fields at +0x25D and +0x27C.
 
-#include "../../../../Libraries/Source/WWVegas/WWLib/string_base.h"
+#include "../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
 
 class GameState
