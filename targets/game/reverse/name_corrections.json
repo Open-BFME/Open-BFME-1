@@ -28370,5 +28370,15 @@
   "after_sha256": "4532564b329f8b2bf5ea13b0c9783ef68d49b0f706367325f88fb366c90af6b3",
   "evidence": "targets/game/reverse/identity_evidence/collisionmanager-impl-placement.md",
   "reason": "The old contact view padded the first 0xAE10 bytes. The existing BfmeConv597.cpp view has m_bfmeFirst at +0 and m_bfmeGap starting at +4. The merged view retains both and the same m_buckets offset at +0xAE10. The four-byte m_bfmeGap in BfmeListZT is unrelated."
+ },
+ {
+  "old_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "new_path": "game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp",
+  "old_name": "CollisionManagerImpl",
+  "new_name": "BfmeThingCGD",
+  "before_sha256": "4532564b329f8b2bf5ea13b0c9783ef68d49b0f706367325f88fb366c90af6b3",
+  "after_sha256": "74f8de9cf6bb0fb687d69419b7a5395ba00a9a88b0017b536c1e665389e90866",
+  "evidence": "targets/game/reverse/identity_evidence/collisionmanager-update-unregister.md",
+  "reason": "Both types already exist in both snapshots. The cast to CollisionManagerImpl for UpdateSort disappears when the caller becomes CollisionManagerImpl::Update. Only the calls to the two unchanged contact passes now need casts to their existing BfmeThingCGD view."
  }
 ]

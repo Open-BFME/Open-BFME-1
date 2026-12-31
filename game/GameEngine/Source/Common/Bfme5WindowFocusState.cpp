@@ -32,16 +32,9 @@ private:
 	unsigned char m_bfmePending;
 };
 
-// The two window-focus entry points the class above calls live at
-// 0x009A2590/0x009A25A0. Retail bodies there are 8-byte thiscall forwarders:
-//   mov ecx, [ecx+0Ch] ; jmp <0x009A29A0 / 0x009A36F0>
-// i.e. they reload `this` from the CollisionManager's +0xC member and tail-jump
-// to the owner whose setter/apply is already matched:
-//   ?set@Rva009A29A0WindowManager@@QAEXPAURva009A29A0Window@@@Z (0x009A29A0)
-//   ?apply@Rva009A36F0Owner@@QAEXPAVRva009A36F0Param@@@Z      (0x009A36F0)
-// Their types have no shared header (they are .cpp-local in
-// Rva009A29A0WindowManagerSet.cpp and collisionmanager_impl.cpp), so declare
-// them TU-locally with the tags their ledger names require.
+// The two delegates at 0x009A2590 and 0x009A25A0 forward the argument
+// to the collision implementation at +0x0C. The older window names are
+// local aliases for the pinned caller symbols.
 struct Rva009A29A0Window;
 class Rva009A29A0WindowManager
 {
@@ -50,10 +43,10 @@ public:
 };
 
 class Rva009A36F0Param;
-class Rva009A36F0Owner
+class CollisionManagerImpl
 {
 public:
-	void apply(Rva009A36F0Param *param);
+	void UnRegisterObject(Rva009A36F0Param *param);
 };
 
 // ?bfmeUpdate@Gen_0028B810@@QAEHXZ
@@ -90,7 +83,7 @@ int Gen_0028B810::bfmeUpdate(void)
 // link finds a definition for the pinned symbols.
 void __declspec(noinline) BfmeWindowManager::bfmeClear(int *focus)
 {
-	((Rva009A36F0Owner *)*(void **)((char *)this + 0xC))->apply(
+	((CollisionManagerImpl *)*(void **)((char *)this + 0xC))->UnRegisterObject(
 		(Rva009A36F0Param *)focus);
 }
 

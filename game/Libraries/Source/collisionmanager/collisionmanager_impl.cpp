@@ -249,7 +249,6 @@ void __cdecl operator delete(void *block);
 class Rva009A36F0Owner
 {
 public:
-	void apply(Rva009A36F0Param *param);
 	void unlinkChain(Rva009A36F0Thing *thing);
 
 private:
@@ -262,45 +261,6 @@ private:
 	unsigned char m_padToFlagAE10[0xc06d - 0xae10];
 	unsigned char m_flag;
 };
-
-void Rva009A36F0Owner::apply(Rva009A36F0Param *param)
-{
-	if (param == 0)
-		return;
-
-	Rva009A36F0Thing *thing = param->slot1c();
-	if (thing == 0)
-		return;
-
-	param->slot18(0);
-
-	if (m_flag)
-	{
-		if (thing->m_10 == 0)
-		{
-			Rva009A36F0Thing **slot = (Rva009A36F0Thing **)&m_listHead;
-
-			thing->m_10 = slot;
-
-			Rva009A36F0Thing *head = *slot;
-			thing->m_14 = head;
-			if (head != 0)
-				head->m_10 = &thing->m_14;
-
-			*slot = thing;
-		}
-
-		thing->m_4 = 0;
-		return;
-	}
-
-	unlinkChain(thing);
-	// The qualified destructor call (p->T::~T(), not p->~T()) is what keeps the
-// call direct: the unqualified spelling makes MSVC 7.1 route through the
-// scalar-deleting destructor ??_GT@@QAEPAXI@Z, which retail does not call here.
-	((Rva009A45A0CollisionData *)thing)->Rva009A45A0CollisionData::~Rva009A45A0CollisionData();
-	operator delete(thing);
-}
 
 struct Rva009A3300Node
 {
@@ -476,6 +436,8 @@ public:
 class CollisionManagerImpl
 {
 public:
+	void Update();
+	void UnRegisterObject(Rva009A36F0Param *param);
 	void UpdateSort();
 	void rva009A2750();
 
@@ -487,6 +449,7 @@ public:
 	unsigned char m_table2[0xC068 - 0xAE10];
 	unsigned int m_axisCount;	// +0xc068
 	bool m_rebuild;	// +0xc06c
+	bool m_bfmeBusy;	// +0xc06d
 
 	__forceinline void addOverlap(Rva009A45A0CollisionData *a, Rva009A45A0CollisionData *b)
 	{
@@ -571,6 +534,45 @@ public:
 		*head = endpoint;
 	}
 };
+
+void CollisionManagerImpl::UnRegisterObject(Rva009A36F0Param *param)
+{
+	if (param == 0)
+		return;
+
+	Rva009A36F0Thing *thing = param->slot1c();
+	if (thing == 0)
+		return;
+
+	param->slot18(0);
+
+	if (m_bfmeBusy)
+	{
+		if (thing->m_10 == 0)
+		{
+			Rva009A36F0Thing **slot = (Rva009A36F0Thing **)&m_dirty;
+
+			thing->m_10 = slot;
+
+			Rva009A36F0Thing *head = *slot;
+			thing->m_14 = head;
+			if (head != 0)
+				head->m_10 = &thing->m_14;
+
+			*slot = thing;
+		}
+
+		thing->m_4 = 0;
+		return;
+	}
+
+	((Rva009A36F0Owner *)this)->unlinkChain(thing);
+	// The qualified destructor call (p->T::~T(), not p->~T()) is what keeps the
+	// call direct: the unqualified spelling makes MSVC 7.1 route through the
+	// scalar-deleting destructor ??_GT@@QAEPAXI@Z, which retail does not call here.
+	((Rva009A45A0CollisionData *)thing)->Rva009A45A0CollisionData::~Rva009A45A0CollisionData();
+	operator delete(thing);
+}
 
 void CollisionManagerImpl::UpdateSort()
 {
@@ -1357,7 +1359,7 @@ Rva009A4620CollisionData::~Rva009A4620CollisionData()
 	{
 		Rva009A4620Param *param = (Rva009A4620Param *)m_root;
 		if (param->m_child != 0)
-			((Rva009A36F0Owner *)this)->apply((Rva009A36F0Param *)param->m_child);
+			((CollisionManagerImpl *)this)->UnRegisterObject((Rva009A36F0Param *)param->m_child);
 
 		Rva009A45A0CollisionData *root = m_root;
 		if (root != 0)
@@ -1490,7 +1492,6 @@ class BfmeThingCGD
 public:
 	void bfmeOneCGD();
 	void bfmeTwoCGD();
-	void bfmeGoCGD();
 	void *m_bfmeFirst;
 	unsigned char m_bfmeGap[0xae10 - 4];
 	Rva009A30B0Node *m_buckets[0x493];
@@ -1504,7 +1505,7 @@ public:
 // Walk the 0x493-slot table at this+0xAE10 from the cursor at this+0xC064 and
 // move every node whose two sub-objects are both flagged at sub+0x04 out of its
 // bucket chain and onto the second list at this+0xC05C. Identity is proven by
-// the matched caller bfmeGoCGD (0x009A4A30, call at +0x0F); see
+// the matched caller CollisionManagerImpl::Update (0x009A4A30, call at +0x0F); see
 // targets/game/reverse/identity_evidence/009a2fe0-bfmeOneCGD.md.
 void BfmeThingCGD::bfmeOneCGD()
 {
@@ -1552,14 +1553,14 @@ void BfmeThingCGD::bfmeOneCGD()
 	}
 }
 
-void BfmeThingCGD::bfmeGoCGD()
+void CollisionManagerImpl::Update()
 {
-	if (m_bfmeFirst != 0)
+	if (m_root != 0)
 	{
 		m_bfmeBusy = true;
-		bfmeOneCGD();
-		((CollisionManagerImpl *)this)->UpdateSort();
-		bfmeTwoCGD();
+		((BfmeThingCGD *)this)->bfmeOneCGD();
+		UpdateSort();
+		((BfmeThingCGD *)this)->bfmeTwoCGD();
 		m_bfmeBusy = false;
 	}
 }
