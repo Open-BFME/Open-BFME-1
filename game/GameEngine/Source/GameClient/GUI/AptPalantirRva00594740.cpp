@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_NO_EXCEPTIONS
 // AptPalantir::rva00594740, retail 0x00594740 (724 B, ret 4), plus the two
 // static helpers VC7.1 compiled beside it with a private register ABI:
 // 0x005946A0 (63 B, list in EAX, result slot in EBX) and 0x005946F0 (63 B,

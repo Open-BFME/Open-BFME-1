@@ -1,5 +1,5 @@
 // ?rva005294F0@SkirmishScreenState@@QAEXH@Z
-// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_NO_EXCEPTIONS
 // stlport
 //
 // SkirmishScreenState::rva005294F0(Int), retail 0x005294F0, 1214 bytes, RET 4.
