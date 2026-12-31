@@ -22,7 +22,7 @@ struct Rva00892100Event
 
 extern unsigned char g_bfmeDispatchEnabled1281;
 // retail VA 0x01337800 (dir32 of the matched bfmeGo1017X/Y reads).
-int g_bfme1017H;
+int bInitialized;
 extern int g_bfme1017I;
 
 // retail 0x013377D8; defining spelling (BfmePicker1284.cpp), declared
@@ -32,13 +32,13 @@ extern BfmePickWorld1284 *gpPool;
 
 void bfmeGo1017X(int a, int b)
 {
-	if (g_bfmeDispatchEnabled1281 != 0 && g_bfme1017H != 0 && g_bfme1017I == 0 && gpPool != 0)
+	if (g_bfmeDispatchEnabled1281 != 0 && bInitialized != 0 && g_bfme1017I == 0 && gpPool != 0)
 		((BfmeJ1017 *)gpPool)->bfmeSendX1017(a, b);
 }
 
 void bfmeGo1017Y(int a, int b, int c)
 {
-	if (g_bfme1017H != 0 && g_bfme1017I == 0 && gpPool != 0)
+	if (bInitialized != 0 && g_bfme1017I == 0 && gpPool != 0)
 		((BfmeJ1017 *)gpPool)->bfmeSendY1017(a, b, c);
 }
 
@@ -47,6 +47,6 @@ void bfmeGo1017Event00892100(Rva00892100Event event)
 	typedef void (BfmeJ1017::*Send)(Rva00892100Event);
 	union { void (BfmeJ1017::*scalar)(int, int, unsigned char, int); Send send; } u =
 		{ &BfmeJ1017::rva008A1BB0 };
-	if (g_bfme1017H != 0 && g_bfme1017I == 0 && gpPool != 0)
+	if (bInitialized != 0 && g_bfme1017I == 0 && gpPool != 0)
 		(((BfmeJ1017 *)gpPool)->*u.send)(event);
 }

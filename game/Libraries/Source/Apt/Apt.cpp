@@ -240,7 +240,7 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 void bfmeResetAll();
 void bfmeAppend(int, int, int);
 void bfmeArenaInit(unsigned int);
-extern int g_bfme1017H;
+extern int bInitialized;
 void d_008bf100();
 void Rva0089BBF0InitGlobals();
 struct Rva008A1DF0State;
@@ -354,7 +354,7 @@ void Rva00894800(Gen_004659D0 *parameters)
 	gpPool = (BfmePickWorld1284 *)thing;
 	bfmeAppend((int)thing, (int)Rva008A1DF0, (int)Rva008A1E80);
 	bfmeArenaInit(0x800);
-	g_bfme1017H = 1;
+	bInitialized = 1;
 }
 
 // The callees below have a byte-matched retail body under another name;
@@ -579,7 +579,7 @@ void dup_00894A90(int mode)
 	g_rva01337810GcRoots = 0;
 	g_rva01337A30AllocPair = 0;
 	((Rva008C6220ScoreBuffers *)&Rva008AE770TheStack)->clear();
-	g_bfme1017H = 0;
+	bInitialized = 0;
 }
 
 // 00894A10 destroys the vector at +4, then clears the list at +0.
