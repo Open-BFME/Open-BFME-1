@@ -12549,8 +12549,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x000263B4,0x007E5DE0,28,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds two Coord3DBase x/y values
 ?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00002734,0x007E5DC0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord3DBase x/y
 ?Add@?$CSimpleArray@PAXV?$CSimpleArrayEqualHelper@PAX@ATL@@@ATL@@QAEHABQAX@Z,,0x009F6A90,75,game/GameEngine/Source/Common/AtlSimpleArrayHInstanceAdd.cpp,matched,Open-BFME5 clean C++ ATL 7.1 CSimpleArray HINSTANCE Add; Ghidra Add; VS2003 atlsimpcoll growth and indexed pointer assignment
-?Add@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A16E24,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Add@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A16D6E,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Add@?$DynamicVectorClass@H@@QAE_NABH@Z,,0x00906150,78,game/Libraries/Source/WWVegas/WWSaveLoad/twiddler.cpp,matched,
 ?Add@?$DynamicVectorClass@K@@QAE_NABK@Z,,0x00980F90,78,game/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,matched,
 ?Add@?$DynamicVectorClass@M@@QAE_NABM@Z,,0x0096E160,78,game/Libraries/Source/WWVegas/WW3D2/hanim.cpp,matched,
@@ -13605,8 +13603,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DeinitLanGameGadgets@@YAXXZ,,0x004CB010,301,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp,matched,ILT-backed BFME LAN game options gadget teardown with descriptive state names
 ?DelayOutputs@CProgram@D3DXShader@@IAEJXZ,,0x00A6FFF0,619,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Deleta_All_Values@RegistryClass@@QAEXXZ,,0x009DD400,235,game/Libraries/Source/WWVegas/WWLib/registry.cpp,matched,
-?Delete@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A2688D,59,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Delete@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A24DCE,59,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Delete@?$DynamicVectorClass@M@@QAE_NH@Z,,0x0093CAC0,51,game/Libraries/Source/WWVegas/WWMath/cardinalspline.cpp,matched,
 ?Delete@?$DynamicVectorClass@PAUtThreadInfoType@@@@QAE_NH@Z,,0x0093CAC0,51,game/Libraries/Source/WWVegas/WWLib/Except.cpp,matched,
 ?Delete@?$DynamicVectorClass@PAVFontCharsBuffer@@@@QAE_NH@Z,,0x0093CAC0,51,game/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,matched,
@@ -17008,8 +17004,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Peek_Vertex_Material@MaterialCollectorClass@@QAEPAVVertexMaterialClass@@H@Z,,0x0092F580,13,game/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,matched,
 ?Peek_Vertex_Material@MaterialInfoClass@@QAEPAVVertexMaterialClass@@H@Z,,0x006BCB60,13,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDraw.cpp,matched,
 ?Peek_Vertex_Material@MeshLoadContextClass@@AAEPAVVertexMaterialClass@@H@Z,,0x0096D070,16,game/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,matched,
-?PeiExtractMin@?$CSimplificationHeap@G@@QAEPAV?$CEdgeInfo@G@@XZ,,0x00A1682F,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?PeiExtractMin@?$CSimplificationHeap@I@@QAEPAV?$CEdgeInfo@I@@XZ,,0x00A1613A,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PerformEdgeCollapse@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJAAU?$SEdgeCollapseContext@G@@PAE@Z,,0x00A263CD,965,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?PerformEdgeCollapse@?$GXSimplifyMesh@I$0A@$0?0@@AAEJAAU?$SEdgeCollapseContext@I@@PAE@Z,,0x00A249B4,832,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Perp_Dot_Product@Vector2@@SAMABV1@0@Z,,0x001A0E70,21,game/Libraries/Source/WWVegas/WW3D2/aabtree.cpp,matched,
@@ -24202,8 +24196,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SwapRegisters@CShaderProgram@D3DXShader@@IAEJIII@Z,,0x00AB5EC5,145,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?SwapVertex@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIIPAE@Z,,0x00A0A795,173,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SwapVertex@?$GXTri3Mesh@I$0A@$0?0@@AAEXIIPAE@Z,,0x00A0AB6B,170,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Switch@?$CSimplificationHeap@G@@AAEXII@Z,,0x00A0A52F,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Switch@?$CSimplificationHeap@I@@AAEXII@Z,,0x00A0A40A,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SwizzleParameter@CProgram@D3DXShader@@AAEJPAI0IH@Z,,0x00A6EF21,223,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?SwizzleRegisters@CProgram@D3DXShader@@IAEJXZ,,0x00A77F83,506,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Sync@WW3D@@SAXI@Z,,0x008FD310,21,game/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,matched,gen-alias;object-symbol=?Sync@WW3D@@SAXI@Z;C++ alias
@@ -24317,8 +24309,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Unregister_Mesh_Type@DX8MeshRendererClass@@QAEXPAVMeshModelClass@@@Z,,0x00945F20,97,game/Libraries/Source/WWVegas/WW3D2/DX8MeshRendererUnregisterMeshTypeBFME.cpp,matched,Exact MeshModel destructor and DX8TextureCategory destructor call this typed body; BFME drains PolygonRendererList at +0xA4 then unlinks registered-mesh +0xBC/+0xC0 links without the ZH GapFiller tail
 ?Unswizzle@CPSProgram@D3DXShader@@IAEJXZ,,0x00A94133,3026,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?UpPropZ@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@II@Z,,0x00A8D5A4,987,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?Update@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A26B16,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Update@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A25011,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Update@Debug@@QAEXXZ,,0x0088C3F0,228,game/Libraries/Source/debug/Debug_Update_0088C3F0.cpp,matched,no commas
 ?Update@PartitionManagerImpl@@QAEXXZ,,0x009F5040,148,game/Libraries/Source/partitionmanager/Gen009F5040Handle.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?Update@Rva008C3EC0State@@QAEXXZ,,0x008C3EC0,77,game/Libraries/Source/WWVegas/WW3D2/Rva008C3EC0StateUpdate.cpp,matched,packed renderer-state level update and zero callback
@@ -173651,3 +173641,13 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ?DoLine@CPreProcessor@D3DXShader@@IAEJIPBD@Z,,0x00A3CF30,53,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?NonNull@CPreProcessor@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A3E03A,54,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetBufferPointer@CPreProcessor@D3DXShader@@QAEJPAPBDPAI@Z,,0x00A3CE3C,60,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Update@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A25011,35,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Update@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A26B16,35,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Add@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A16D6E,43,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Add@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A16E24,43,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Switch@?$CSimplificationHeap@I@@AAEXII@Z,,0x00A0A40A,57,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Switch@?$CSimplificationHeap@G@@AAEXII@Z,,0x00A0A52F,57,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Delete@?$CSimplificationHeap@I@@QAEJPAV?$CEdgeInfo@I@@@Z,,0x00A24DCE,59,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Delete@?$CSimplificationHeap@G@@QAEJPAV?$CEdgeInfo@G@@@Z,,0x00A2688D,59,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?PeiExtractMin@?$CSimplificationHeap@I@@QAEPAV?$CEdgeInfo@I@@XZ,,0x00A1613A,64,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?PeiExtractMin@?$CSimplificationHeap@G@@QAEPAV?$CEdgeInfo@G@@XZ,,0x00A1682F,64,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
