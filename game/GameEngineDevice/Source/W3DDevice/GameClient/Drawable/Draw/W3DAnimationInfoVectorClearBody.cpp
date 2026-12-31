@@ -1,4 +1,4 @@
-// cl: /EHsc
+// cl: /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // Open-BFME: vector<W3DAnimationInfo>::_M_clear, retail 0x003B0E90, 81
 // bytes.  The generated shape row is retired here after the element identity
