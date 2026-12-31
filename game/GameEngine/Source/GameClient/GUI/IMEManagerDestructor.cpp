@@ -94,7 +94,7 @@ class IMEManagerInterface : public SubsystemInterface
 public:
 	virtual ~IMEManagerInterface() {}
 	virtual void attach() = 0;
-	virtual void detatch() = 0;
+	virtual void detatchSlot() = 0;
 	virtual void enable() = 0;
 	virtual void disable() = 0;
 	virtual void isEnabled() = 0;
@@ -137,7 +137,7 @@ public:
 	BFME_TABLE_SLOT( getCandidatePageStart, SubsystemInterface, "?m@Gen_0048d1a0@@QAEHXZ" )
 	BFME_TABLE_SLOT( serviceIMEMessage, SubsystemInterface, "?serviceIMEMessage@IMEManager@@UAE_NPAXIHH@Z" )
 	BFME_TABLE_SLOT( result, SubsystemInterface, "?get@Rva0048CDC0DwordField@@QBEHXZ" )
-	BFME_TABLE_SLOT( detatch, SubsystemInterface, "?deactivate@Rva0048CD50Input@@QAEXXZ" )
+	BFME_TABLE_SLOT( detatchSlot, SubsystemInterface, "?deactivate@Rva0048CD50Input@@QAEXXZ" )
 
 private:
 	int m_result;                                      // +0x08
@@ -168,7 +168,7 @@ IMEManager::~IMEManager()
 
 	// IMEManager's vtable slot 10 is the existing 0x000155C3 thunk to
 	// the byte-verified detatch body at 0x0048CD50.
-	detatch();
+	detatchSlot();
 	ImmAssociateContext( Rva0048CD50WindowHandle, m_oldContext );
 	ImmReleaseContext( Rva0048CD50WindowHandle, m_oldContext );
 	if ( m_context != 0 )

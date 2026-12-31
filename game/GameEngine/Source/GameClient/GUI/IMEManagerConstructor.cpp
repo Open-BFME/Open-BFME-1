@@ -50,7 +50,7 @@ class IMEManagerInterface : public SubsystemInterface
 public:
 	virtual ~IMEManagerInterface() {}
 	virtual void attach() = 0;
-	virtual void detatch() = 0;
+	virtual void detatchSlot() = 0;
 	virtual void enable() = 0;
 	virtual void disable() = 0;
 	virtual void isEnabled() = 0;
@@ -78,7 +78,7 @@ public:
 	BFME_TABLE_SLOT( reset, SubsystemInterface, "?dup_0048cd30@@YAXXZ" )
 	BFME_TABLE_SLOT( update, SubsystemInterface, "?Rva0048CD40NoOp@@YAXXZ" )
 	BFME_TABLE_SLOT( attach, SubsystemInterface, "?setWindow@Rva0048D2D0Input@@QAEXPAVGameWindow@@@Z" )
-	BFME_TABLE_SLOT( detatch, SubsystemInterface, "?deactivate@Rva0048CD50Input@@QAEXXZ" )
+	BFME_TABLE_SLOT( detatchSlot, SubsystemInterface, "?deactivate@Rva0048CD50Input@@QAEXXZ" )
 	BFME_TABLE_SLOT( enable, SubsystemInterface, "?decrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ" )
 	BFME_TABLE_SLOT( disable, SubsystemInterface, "?incrementAndNotify@Rva0048CDD0CounterNotify@@QAEXXZ" )
 	BFME_TABLE_SLOT( isEnabled, SubsystemInterface, "?test@Rva0048CDD0CounterNotify@@QBEHXZ" )
