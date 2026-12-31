@@ -35,45 +35,25 @@ extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
 class Q4Base00D35D68
 {
 public:
-	virtual void v0()
-	{
-		union { void (*symbol)(); void (Q4Base00D35D68::*member)(); } call;
-		call.symbol = &__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ");
-		(this->*call.member)();
-	}
-	virtual void v1()
-	{
-		union { void (*symbol)(); void (Q4Base00D35D68::*member)(); } call;
-		call.symbol = &__identifier("?release@Rva00899560Value@@UAEXXZ");
-		(this->*call.member)();
-	}
-	virtual void v2()
-	{
-		union { void (*symbol)(); void (Q4Base00D35D68::*member)(); } call;
-		call.symbol = &__identifier("?invoke@Rva00891810Object@@QAEXXZ");
-		(this->*call.member)();
-	}
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( v0, Q4Base00D35D68, "?bfmeBump@Gen_008991B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( v1, Q4Base00D35D68, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( v2, Q4Base00D35D68, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void v3() = 0;
 	virtual void v4() = 0;
-	virtual void v5()
-	{
-		union { void (*symbol)(); void (Q4Base00D35D68::*member)(); } call;
-		call.symbol = &__identifier("?value@Rva00891830False@@QBE_NXZ");
-		(this->*call.member)();
-	}
+	BFME_TABLE_SLOT( v5, Q4Base00D35D68, "?value@Rva00891830False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( v6, Q4Base00D35D68, "?value@Rva00891840Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( v7, Q4Base00D35D68, "?value@Rva00891850Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( v8, Q4Base00D35D68, "?body@Rva00891860Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( v9, Q4Base00D35D68, "?value@Rva00891870False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( v10, Q4Base00D35D68, "?Init@CComModule@@QAEJPAX0@Z" )
+	BFME_TABLE_SLOT( v11, Q4Base00D35D68, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( v12, Q4Base00D35D68, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( v13, Q4Base00D35D68, "??_GMemoryPoolObject@@MAEPAXI@Z" )
+	BFME_TABLE_SLOT( v14, Q4Base00D35D68, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?Rva008918C0Noop@@YAXXZ" )
 	void notify(int a, int b);
 	~Q4Base00D35D68() { }
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot06, Q4Base00D35D68, "?value@Rva00891840Zero@@QBEHXZ" )
-	BFME_TABLE_SLOT( tableSlot07, Q4Base00D35D68, "?value@Rva00891850Zero@@QBEHXZ" )
-	BFME_TABLE_SLOT( tableSlot08, Q4Base00D35D68, "?body@Rva00891860Body@@QAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot09, Q4Base00D35D68, "?value@Rva00891870False@@QBE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot10, Q4Base00D35D68, "?Init@CComModule@@QAEJPAX0@Z" )
-	BFME_TABLE_SLOT( tableSlot11, Q4Base00D35D68, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Q4Base00D35D68, "?apply@Rva008918A0@@QAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Q4Base00D35D68, "??_GMemoryPoolObject@@MAEPAXI@Z" )
-	BFME_TABLE_SLOT( tableSlot14, Q4Base00D35D68, "?Rva008918B0Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( tableSlot15, Q4Base00D35D68, "?Rva008918C0Noop@@YAXXZ" )
 };
 
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
@@ -106,13 +86,13 @@ public:
 	Q4Sub00C9CC70 m_sub;
 	char m_gap1[0x18 - 9];
 	int m_flag;
-	BFME_TABLE_SLOT( tableSlot06, Q4Base00D35D68, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
-	BFME_TABLE_SLOT( tableSlot07, Q4Base00D35D68, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot08, Q4Base00D35D68, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot09, Q4Base00D35D68, "?value@Rva008994A0True@@QBE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot10, Q4Base00D35D68, "?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z" )
-	BFME_TABLE_SLOT( tableSlot13, Q4Base00D35D68, "??_GRva00899500HeaderedDeleting@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( tableSlot15, Q4Base00D35D68, "?process@Rva00899460Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( v6, Q4Base00D35D68, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
+	BFME_TABLE_SLOT( v7, Q4Base00D35D68, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
+	BFME_TABLE_SLOT( v8, Q4Base00D35D68, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
+	BFME_TABLE_SLOT( v9, Q4Base00D35D68, "?value@Rva008994A0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( v10, Q4Base00D35D68, "?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z" )
+	BFME_TABLE_SLOT( v13, Q4Base00D35D68, "??_GRva00899500HeaderedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?process@Rva00899460Object@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot16, Q4Base00D35D68, "?notify@Q4Base00D35D68@@QAEXHH@Z" )
 	BFME_TABLE_SLOT( tableSlot17, Q4Base00D35D68, "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )
 	BFME_TABLE_SLOT( tableSlot18, Q4Base00D35D68, "?contains@Rva008994D0@@QAE_NPAI@Z" )

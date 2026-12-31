@@ -6,13 +6,26 @@
 // derived module constructors corroborate identity; the wrapper calls the
 // already pinned ObjectModule destructor through ILT 0x00047C53.
 
+#include "../../../Include/Common/bfme_behavior_module_slots.h"
+
+// Match retail 0x01089774 (10 slots).
+struct ObjectModuleViewTag {};
+
 class ObjectModule
 {
 public:
+	__forceinline ObjectModule(ObjectModuleViewTag) {}
 	virtual ~ObjectModule();
+	BFME_OBJECT_MODULE_SLOTS
 };
 
-void forceObjectModuleDeletingDestructor()
+struct ObjectModuleForcer : public ObjectModule
 {
-	ObjectModule value;
+	__forceinline ObjectModuleForcer(ObjectModuleViewTag tag) : ObjectModule(tag) {}
+	virtual void moduleSlot04() {}
+};
+
+void forceObjectModuleDeletingDestructor(ObjectModuleViewTag tag)
+{
+	ObjectModuleForcer value(tag);
 }
