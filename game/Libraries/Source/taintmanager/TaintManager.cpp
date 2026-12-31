@@ -18,12 +18,12 @@ public:
     virtual const char *GetSnapshotName();
     virtual void DoXfer(Xfer &xfer);
 private:
-    Gen_008812D0 *m_data;
+    TaintManagerImpl *m_data;
 };
 
 Rva00880F00Subsystem::Rva00880F00Subsystem()
 {
-    m_data = new Gen_008812D0;
+    m_data = new TaintManagerImpl;
 }
 
 Rva00880F00Subsystem::~Rva00880F00Subsystem()
@@ -41,7 +41,7 @@ void Rva00880F00Subsystem::init()
     region.hi.x = 0.0f;
     region.hi.y = 0.0f;
     region.hi.z = 0.0f;
-    m_data->bfmeSetRegion(&region, 0.0f);
+    m_data->SetExtents(&region, 0.0f);
 }
 
 void Rva00880F00Subsystem::reset()

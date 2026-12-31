@@ -18,7 +18,7 @@ UnsignedInt BFMEComputeCRC(const UnsignedByte *data, UnsignedInt length,
 // ?bfmeAccept@BfmeSinkA@@QAEXPAVBfmeFlagTarget@@@Z
 void BfmeSinkA::bfmeAccept(BfmeFlagTarget *target)
 {
-	Gen_008812D0 *grid = reinterpret_cast<Gen_008812D0 *>(this);
+	TaintManagerImpl *grid = reinterpret_cast<TaintManagerImpl *>(this);
 	if (!reinterpret_cast<Xfer *>(target)->IsLightCRC())
 	{
 		Xfer &xfer = *reinterpret_cast<Xfer *>(target);
@@ -84,9 +84,22 @@ void BfmeSinkA::bfmeAccept(BfmeFlagTarget *target)
 		grid->bfmeVisitCells();
 }
 
-// WorldBuilder xfer.h:525 checks numBytes against sizeof(T) here.
-// The game build forwards the byte count directly to virtual slot 9.
-Xfer &Rva00881C30(Xfer &xfer, void *data, unsigned int numBytes)
+// WorldBuilder xfer.h checks numBytes % sizeof(T) before slot 9.
+// The enum spelling survives in the second editor's specialization label.
+enum CellTaintStatus;
+
+template <class T, int>
+class XferRawBytesHelper;
+
+template <>
+class XferRawBytesHelper<CellTaintStatus, 1>
+{
+public:
+    static Xfer &DoXfer(Xfer &xfer, void *data, unsigned int numBytes);
+};
+
+Xfer &XferRawBytesHelper<CellTaintStatus, 1>::DoXfer(
+    Xfer &xfer, void *data, unsigned int numBytes)
 {
     return xfer.XferRawBytes(data, numBytes);
 }
@@ -101,7 +114,8 @@ public:
 
 Xfer &Rva00881C50::invoke(void *data, unsigned int numBytes)
 {
-    return Rva00881C30(*reinterpret_cast<Xfer *>(this), data, numBytes);
+    return XferRawBytesHelper<CellTaintStatus, 1>::DoXfer(
+        *reinterpret_cast<Xfer *>(this), data, numBytes);
 }
 
 void BfmeCellFC::bfmeSeed(Xfer &xfer)
@@ -112,5 +126,6 @@ void BfmeCellFC::bfmeSeed(Xfer &xfer)
 
     xfer == version;
     xfer == m_bfmeKind;
-    Rva00881C30(xfer, &m_bfmeValue, sizeof(m_bfmeValue));
+    XferRawBytesHelper<CellTaintStatus, 1>::DoXfer(
+        xfer, &m_bfmeValue, sizeof(m_bfmeValue));
 }

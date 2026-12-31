@@ -27690,5 +27690,55 @@
   "after_sha256": "63bf07fd640c2d3afe9834c6749f95dda162e4791500338f804b610300e54fa6",
   "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
   "reason": "The generated m token was never a descriptive name. GameLogic passes the region pointer and cell size at 0x00880E20. The old void() shim lost both arguments."
+ },
+ {
+  "old_path": "game/Libraries/Source/taintmanager/TaintGridUpdate.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintGridUpdate.cpp",
+  "old_name": "m_target",
+  "new_name": "m_bfmeGrid",
+  "before_sha256": "8c53db888724cb5995b72646b84e09186e3275848c8e244e6cea54a73c6a9c29",
+  "after_sha256": "173e3ebc821bc91f621fc6fc9b806c641d1b102915b00e8b65338bee61bc0500",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The old getter view at 0x00880E40 reads the same pointer at +12 as BfmeTaintManager. It now uses the existing grid field."
+ },
+ {
+  "old_path": "game/Libraries/Source/taintmanager/TaintGridUpdate.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/taintmanager_impl.cpp",
+  "old_name": "m_a",
+  "new_name": "m_bfmeGrid",
+  "before_sha256": "8c53db888724cb5995b72646b84e09186e3275848c8e244e6cea54a73c6a9c29",
+  "after_sha256": "9d1675d99f2a8666c9eb076afbd2213c16b2c202907d7db4c25e3d837aa0f392",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The first argument of 0x008811E0 is the grid receiver stored at +0 in the existing BfmeRangeUpdaterFC."
+ },
+ {
+  "old_path": "game/Libraries/Source/taintmanager/TaintGridUpdate.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/taintmanager_impl.cpp",
+  "old_name": "m_b",
+  "new_name": "m_bfmeAmount",
+  "before_sha256": "8c53db888724cb5995b72646b84e09186e3275848c8e244e6cea54a73c6a9c29",
+  "after_sha256": "9d1675d99f2a8666c9eb076afbd2213c16b2c202907d7db4c25e3d837aa0f392",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The second word at +4 is the amount passed to the cell update by 0x00881530. The existing updater already gives it that name."
+ },
+ {
+  "old_path": "game/Libraries/Source/taintmanager/TaintGridUpdate.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/taintmanager_impl.cpp",
+  "old_name": "m_flag",
+  "new_name": "m_bfmeAbsolute",
+  "before_sha256": "8c53db888724cb5995b72646b84e09186e3275848c8e244e6cea54a73c6a9c29",
+  "after_sha256": "9d1675d99f2a8666c9eb076afbd2213c16b2c202907d7db4c25e3d837aa0f392",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The byte at +8 is the absolute flag constructed at 0x00881BAC. The existing updater already names it."
+ },
+ {
+  "old_path": "game/Libraries/Source/taintmanager/taintmanager_impl.h",
+  "new_path": "game/Libraries/Source/taintmanager/taintmanager_impl.h",
+  "old_name": "update",
+  "new_name": "bfmeApplyCircleWorld",
+  "before_sha256": "06bb2cb955690c135a173a420c07861a1211b3feb36a712699edb9335c3b5bfb",
+  "after_sha256": "44caebc322eb3337aa4c2d057e82559d13e5e51f733b609e32882cd50b930b64",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "False pairing across two declarations. The cell update and grid update retain their names at 0x00881BE0 and 0x008811D0. The facade method at 0x008810D0 moved to the header unchanged."
  }
 ]

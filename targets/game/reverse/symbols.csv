@@ -76947,7 +76947,7 @@ name,address,notes
 ?bfmeApplyCVC@BfmeThingCVC@@QAEXXZ,0x00022999,pin
 ?bfmeApplyCVD@BfmeThingCVD@@QAEXXZ,0x00022999,pin
 ?bfmeApplyCZ@BfmeOwnCZ@@QAEXPAXHH@Z,0x00032010,pin
-?bfmeApplyCircle@Gen_008812D0@@QAEXHHHH_N@Z,0x00881B90,Open-BFME5 semantic identity for the exact TaintManager grid circle-update wrapper already claimed under an address-derived class
+?ChangeTaintLevel@TaintManagerImpl@@QAEXHHHH_N@Z,0x00881B90,Open-BFME5 semantic identity for the exact TaintManager grid circle-update wrapper already claimed under an address-derived class
 ?bfmeApplyEQW@BfmeSubEQW@@QAEXPAVBfmeThingEQW@@H@Z,0x00022BBA,pin
 ?bfmeApplyERD@@YAXPAUBfmeObjectERD@@M@Z,0x000246A4,pin
 ?bfmeApplyESP@@YAXPBD0@Z,0x00891E70,pin
@@ -77563,7 +77563,7 @@ name,address,notes
 ?bfmeComputeVID@BfmePartVID@@QAEHXZ,0x00977870,pin
 ?bfmeConcatAP@StringBaseWideAP@@QAEXPBGH@Z,0x00888600,pin
 ?bfmeConcatERC@BfmeStrERC@@QAEXPBDH@Z,0x00887D60,pin
-?bfmeConfigure@Gen_008812D0@@QAEXURegion3D@@M@Z,0x00881800,Open-BFME5 semantic identity for the exact TaintManager grid configuration body
+?_ReallocCells@TaintManagerImpl@@QAEXURegion3D@@M@Z,0x00881800,Open-BFME5 semantic identity for the exact TaintManager grid configuration body
 ?bfmeConstruct00788290@Rva00788290Allocation@@QAEPAV1@PAVRva00788290Object@@@Z,0x0003097C,retail ILT constructor callee for the assigned 0x00788290 factory
 ?bfmeConstructA@@YAXPAUBfmeAppendValue@@PAX@Z,0x0004031D,Open-BFME5 ILT the list append at 0x0014C700 constructs through
 ?bfmeConstructA@@YAXPAUBfmeHashValue@@PBU1@@Z,0x0003BAB1,Open-BFME5 ILT the hash insert at 0x0008FAB0 constructs through
@@ -79545,7 +79545,7 @@ name,address,notes
 ?bfmeReset@AptMapPreview@@QAEXXZ,0x005207C0,MpGameSetup shutdown 0x005249B0 passes the same receiver+0x28 used by named preview initialization; retail ILT 0x00018FB1
 ?bfmeReset@BfmeMapObjectExtra@@QAEXXZ,0x00033F46,Open-BFME5 the thiscall WorldHeightMap::freeListOfMapObjects at 0x00746E90 tail-jumps into on the global object at 0x012ED5E0
 ?bfmeReset@Gen009D6E10@@QAEXPAVBfmePeer@@@Z,0x009D6410,address-derived reset target from the direct REL32 call at retail 0x009D6E33
-?bfmeReset@Gen_008812D0@@QAEXXZ,0x008811A0,Open-BFME5 semantic no-op reset hook called immediately before the Taint grid region is cleared
+?bfmeReset@TaintManagerImpl@@QAEXXZ,0x008811A0,Open-BFME5 semantic no-op reset hook called immediately before the Taint grid region is cleared
 ?bfmeResetA@BfmeActivationPartA@@QAEXXZ,0x0001EF4C,activation handshake member at 0x009D8460 resets its first subobject
 ?bfmeResetAAV@ScriptEngine@@QAEXH@Z,0x000126BB,Open-BFME5 ILT script reset the 0x004D1B00 shutdown calls
 ?bfmeResetAAY@Rva00367E30Logic@@QAEXXZ,0x0003B417,Open-BFME5 ILT logic reset the 0x00617DB0 shutdown calls when present
@@ -80541,7 +80541,7 @@ name,address,notes
 ?bfmeUpdEOG@BfmeNodeEOG@@QAEPAU1@XZ,0x00048C61,pin
 ?bfmeUpdFBA@BfmeThingFBA@@QAEXPAX@Z,0x00021ABC,pin
 ?bfmeUpdate1888B0@AIFollowWaypointPathState@@QAE?AW4StateReturnType@@XZ,0x00047EEC,base class update entry the AIAttackFollowWaypointPathState update at 0x00188CD0 tail jumps to; the ILT reaches 0x001888B0 not the 0x001888D9 row of the same method
-?bfmeUpdate@BfmeCellFC@@QAEXH_N@Z,0x00881BE0,Open-BFME5 semantic identity for exact address-derived cell update body at 0x00881BE0
+?update@BfmeCellFC@@QAEXH_N@Z,0x00881BE0,Open-BFME5 semantic identity for exact address-derived cell update body at 0x00881BE0
 ?bfmeUpdateBFromPointGuardedNA@BfmeThingNA@@QAEXABUCoord2D@@@Z,0x000307EC,LivingWorldManager caller 0x00615A70 reaches exact body 0x0061C2F0 through this ILT; U-tag Coord2D matches the LivingWorldManagerRva00615A70.cpp caller TU view
 ?bfmeUpdateBFromPointNA@BfmeThingNA@@QAEXABUCoord2D@@@Z,0x0001365B,matched LivingWorldManager caller 0x00615900 reaches exact body 0x0061C220 through this ILT
 ?bfmeUpdateCHE@BfmeThingCHE@@QAEXXZ,0x00004A70,pin
@@ -85363,7 +85363,7 @@ name,address,notes
 ?handle@Gen00848AC0@@QAEXXZ,0x00848AC0,niladic __thiscall tail-jump target of an absolute-operand forwarder; address-derived name
 ?handle@Gen00850920@@QAEXPBXH@Z,0x00850920,callee of the 102 17-byte table-register forwarders (MidTableRegisterForwarders.cpp); thiscall two-arg appender; ret 8
 ?handle@Gen00853580@@QAEXXZ,0x00853580,niladic __thiscall tail-jump target of an absolute-operand forwarder; address-derived name
-?handle@Gen008811D0@@QAEXXZ,0x008811D0,exact retail rel32 target; the body carries the ledger's ?update@Gen_008812D0@@QAEXXZ after retail folded the pair
+?handle@Gen008811D0@@QAEXXZ,0x008811D0,exact retail rel32 target; the body carries the ledger's ?update@TaintManagerImpl@@QAEXXZ after retail folded the pair
 ?handle@Gen00887940@@QAEXXZ,0x00887940,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
 ?handle@Gen00887C90@@QAEXXZ,0x00887C90,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites
 ?handle@Gen008881D0@@QAEXXZ,0x008881D0,address-derived callee of the add-ecx offset tail-jump family; target read from the REL32 at its call sites

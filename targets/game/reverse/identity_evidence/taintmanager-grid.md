@@ -38,9 +38,100 @@ aligned chain+direct name TaintManagerImpl::ChangeTaintLevel. This replaces
 The world-space update at 0x008810D0 computes x, y and cell radius and
 passes them with the amount and absolute flag. The 75-byte body rejects
 negative radii and relative zero changes. It calls bfmeRasterCircleFC at
-0x00881770 with a 12-byte range updater and ends in RET 20. The other grid
-members retain their existing address-based scope. The unrelated ledger
-body at 0x0013B450 does not support applying a second EA label by address.
+0x00881770 with a 12-byte range updater and ends in RET 20. The editor comparisons below establish the other grid receivers.
+
+## Grid identities from the two editors
+
+All addresses here are RVAs. The BFME 2 editor is
+Open-BFME-2 e2e99959 baselines/bfme2/workshop-vanilla-1.06/files/worldbuilder.exe.
+The BFME 1 editor and retail executable independently establish the receivers,
+arguments and calls. The BFME 2 editor supplies the full assertion labels.
+
+| Role | Retail | BFME 1 editor | BFME 2 editor |
+| --- | --- | --- | --- |
+| TaintManagerImpl::_ReallocCells | 0x00881800 | 0x0097BBC0 | 0x013437A0 |
+| Grid constructor | 0x00881AA0 | 0x0097BEB0 | 0x01343AA0 |
+| TaintManagerImpl::SetExtents | 0x00881B10 | 0x0097BF50 | 0x01343B40 |
+| TaintManagerImpl::ChangeTaintLevel | 0x00881B90 | 0x0097C070 | 0x01343C60 |
+
+Both editors check m_cellSize at taintmanager_impl.cpp line 17 and
+extents.width() and extents.height() at lines 106 and 107. The BFME 2
+string operands at 0x013437FE, 0x01343BA7 and 0x01343C05 name the methods.
+The constructor calls the allocator at 0x00881AFC, 0x0097BF3F and
+0x01343B2F respectively. SetExtents calls it at 0x00881B82, 0x0097C058
+and 0x01343C52. In each binary the allocator ends in RET 28 and
+SetExtents ends in RET 8. This cross-check supersedes the earlier
+uncertainty about the grid scope. The unrelated 0x0013B450 alignment
+in ea_evidence.csv was excluded. BFME 2 has additional circle arguments
+and a different cell stride.
+
+The 48-byte allocation and unadjusted calls through the pointer at facade
+offset 12 identify Gen_008812D0 as TaintManagerImpl. The two integer
+lookups at 0x00881460 and 0x008814C0 match all 57 and 60 bytes of editor
+0x0097B840 and 0x0097B8A0. Both index that grid's array with its width
+and height, using the state at +4 and level at +0 respectively. The
+second is the target of 0x00880E50 and editor 0x0097B240. The other
+reader shares the same bounds, stride and neutral state as the world
+coordinate lookup. This joins Gen_00881460 and Gen_008814C0 to the grid.
+
+The jump at 0x00880E40 and editor 0x0097B230 uses the facade's grid
+pointer to reach 0x008811C0 and 0x0097B5A0. Each reads the slot written
+by the visitor setter at +44. This identifies Rva00880E40Forward and
+Rva008811C0DwordField as the existing facade and grid views. The method
+spellings forward and get are inherited. The range loop calls 0x00881BE0
+on an eight-byte cell, then reads that cell's first byte. The full 68 bytes
+match 0x0097C110 and the state mapping described below. This corroborates
+the cell owner in the former BfmeCellFC::bfmeUpdate pin. The new
+BfmeCellFC::update retains the update spelling from Rva00881BE0Class.
+These descriptive aliases do not claim original EA method spellings.
+
+### Range updater at 0x008811E0
+
+The 25-byte constructor through RET 12 matches editor 0x0097B5C0.
+The standalone stores at +0, +4 and +8 also occur in the inlined
+construction at 0x00881BAC through 0x00881BC3. The first is the grid
+receiver, the second the amount and the third the absolute flag.
+The call at 0x00881BCC passes this record by value to 0x00881770.
+The row operation at 0x00881530 uses the first field for the grid
+range query and the other two for the cell update. Neither image has
+a direct caller of the separate constructor. Its identity is inferred
+from this construction and consumption, the matching editor sequence,
+and the emitted standalone and inlined code. Open-BFME-2 e2e99959
+Code/GameEngine/Source/Common/TaintManagerImpl.cpp adds a mode argument
+which the BFME 1 RET and record size rule out.
+Replace `??0Rva008811E0Pair@@QAE@HH_N@Z` with
+`??0BfmeRangeUpdaterFC@@QAE@PAVTaintManagerImpl@@H_N@Z`.
+
+### Names carried across the class merge
+
+The field at facade offset 12 was m_target in the four-byte getter
+view and m_bfmeGrid in BfmeTaintManager. The eight-byte forwarder
+loads the grid from that offset. Both callers now use m_bfmeGrid.
+The previous Rva008811E0Pair fields m_a, m_b and m_flag were placeholders
+for the existing BfmeRangeUpdaterFC fields m_bfmeGrid, m_bfmeAmount
+and m_bfmeAbsolute at offsets 0, 4 and 8. The construction and loop
+above establish these roles. No new member spelling is introduced.
+The header comparison pairs update with bfmeApplyCircleWorld in error.
+The cell method update remains at 0x00881BE0, the grid update at
+0x008811D0, and the world-space method at 0x008810D0.
+
+### Raw transfer specialization at 0x00881C30
+
+The BFME 2 editor at 0x01343D70 checks the byte count against the
+same four-byte element size as editor 0x0097C160. It pushes the
+unique label `XferRawBytesHelper<enum CellTaintStatus,1>::DoXfer`
+at 0x01343DA4 beside the identical assertion in xfer.h. The wrapper
+at 0x01343DD0 calls it at 0x01343DDB. The following cell transfer at
+0x01343DF0 sends the byte at +0 then four bytes at +4 through slot 9
+before the extra version-dependent field. The BFME 1 dispatch pair
+and its cell transfer below agree through that second field.
+
+Replace `?Rva00881C30@@YAAAVXfer@@AAV1@PAXI@Z` with
+`?DoXfer@?$XferRawBytesHelper@W4CellTaintStatus@@$00@@SAAAVXfer@@AAV2@PAXI@Z`.
+The source models the numeric template parameter as int and preserves
+the existing Xfer reference and data pointer ABI. These are local type
+choices. The editor label identifies the specialization but does not
+give enum constants or a name for the separate member at 0x00881C50.
 
 ## References
 
@@ -108,7 +199,9 @@ source consumers.
 Open2Store880FC0's map and tree destructor interpretation conflicts with
 the actual allocated object and array cleanup. The call at 0x00881183
 and the jump at 0x00880F93 tie both deleting paths to this destructor.
-Keep the constructor spelling used by GameEngine::init at 0x00079060.
+The facade keeps the constructor spelling used by GameEngine::init at
+0x00079060 pending weak destructor verification for the primary table.
+See ../attempt_support/taintmanager-facade-weak.md.
 The subsystem registration and the Snapshot name identify the owner.
 The 0x30 byte grid and its eight-byte cells come from BFME 1.
 
@@ -161,8 +254,8 @@ Both end before INT3 padding. This supersedes the shared
 Use `?invoke@Rva00881C50@@QAEAAVXfer@@PAXI@Z`. Both wrappers preserve
 the Xfer reference returned by the exported method. This source choice
 models EAX forwarding. No caller establishes whether EA exposed that
-return value or the original template or wrapper spelling. The two
-addresses remain explicit. The cell transfer
+return value. The second editor identifies the template as detailed
+above. The member wrapper keeps its address. The cell transfer
 `?bfmeSeed@Gen_00881C60@@QAEXPAVBfmeSeedTarget@@@Z` becomes
 `?bfmeSeed@BfmeCellFC@@QAEXAAVXfer@@@Z`.
 
@@ -221,8 +314,8 @@ agree on the following 32-bit layout.
 
 Retail 0x008815A0 transfers the region through Xfer slot 22, then the
 two real values through 27 and dimensions through 30. The implementation
-uses the game's Common/System/xfer.h overloads. The old ledger scopes
-remain at the ABI boundaries. They do not describe separate allocations.
+uses the game's Common/System/xfer.h overloads. The grid methods now share a single receiver. The remaining ABI
+views do not describe separate allocations.
 BFME2-Rebuild d4b755ce include/GameLogic/BfmeTaintManager.h has a
 similar grid with twelve-byte cells. The BFME 1 array stride and CRC
 length rule out adopting that cell layout.

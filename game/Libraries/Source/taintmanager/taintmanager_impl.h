@@ -38,6 +38,7 @@ public:
 	// Retail 0x00881210. Both array owners inline the scalar path.
 	~BfmeCellFC() {}
 	__declspec(noinline) void bfmeSeed(Xfer &xfer);
+	void update(int amount, bool absolute);
 
 	unsigned char m_bfmeKind;
 	unsigned char m_bfmeGap[3];
@@ -53,19 +54,22 @@ struct BfmePointFC
 	Real y;
 };
 
-// WorldBuilder identifies this grid as TaintManagerImpl. The matched
-// symbols still have several scopes. Only this one owns the storage.
-// See targets/game/reverse/identity_evidence/taintmanager-grid.md.
-class Gen_008812D0
+// WorldBuilder's taintmanager_impl.cpp checks m_cellSize in _ReallocCells
+// and the dimensions of extents in SetExtents.
+class TaintManagerImpl
 {
 public:
-	Gen_008812D0();
-	~Gen_008812D0();
+	TaintManagerImpl();
+	~TaintManagerImpl();
 	void bfmeReset();
+	__declspec(noinline) void ChangeTaintLevel(int x, int y, int radius, int amount, bool absolute);
+	__declspec(noinline) int get() const;
+	int bfmeKindAt(int x, int y) const;
+	int bfmeValueAt(int x, int y) const;
 	__declspec(noinline) void rva008811B0(BfmeCellVisitorFC visitor);
 	void update();
-	void bfmeConfigure(Region3D region, Real cellSize);
-	__declspec(noinline) void bfmeSetRegion(const Region3D *region, Real cellSize);
+	void _ReallocCells(Region3D region, Real cellSize);
+	__declspec(noinline) void SetExtents(const Region3D *region, Real cellSize);
 	BfmeCellFC *bfmeAt(int x, int y) const;
 	void bfmeGetCellRange(BfmeCellFC **first, BfmeCellFC **last,
 		int x1, int x2, int y);
@@ -80,9 +84,6 @@ public:
 	friend class BfmeRangeUpdaterFC;
 	friend class BfmeTaintManager;
 	friend class BfmeSinkA;
-	friend class Gen_00881460;
-	friend class Gen_008814C0;
-	friend class Rva008811C0DwordField;
 
 private:
 	Region3D m_region;					// +0x00
@@ -96,7 +97,7 @@ private:
 
 typedef char CheckTaintRegionSize[sizeof(Region3D) == 0x18 ? 1 : -1];
 typedef char CheckTaintCellSize[sizeof(BfmeCellFC) == 8 ? 1 : -1];
-typedef char CheckTaintGridSize[sizeof(Gen_008812D0) == 0x30 ? 1 : -1];
+typedef char CheckTaintGridSize[sizeof(TaintManagerImpl) == 0x30 ? 1 : -1];
 
 class BfmeSinkA
 {
@@ -104,15 +105,19 @@ public:
 	void bfmeAccept(BfmeFlagTarget *target);		// retail 0x008815A0
 };
 
-// The cell byte lookup is emitted by TaintGridUpdate.cpp.
-class Gen_008814C0
+class BfmeTaintManager
 {
 public:
-	int bfmeKindAt(int x, int y) const;
-};
+	int forward() const;
+	void rva00880E10(BfmeCellVisitorFC visitor);
+	void rva00880E20(const Region3D *region, Real cellSize);
+	void rva00880E30();
+	unsigned char getTaintLevelByte006e(int x, int y);
+	int queryAt00880E60(const Coord3D *position);
+	void bfmeApplyCircleWorld(const BfmePointFC *point, Real radius,
+		int amount, bool absolute);
 
-class Rva00881BE0Class					// 0x00881BE0, 68 bytes
-{
-public:
-	void update(int amount, bool absolute);
+private:
+	unsigned char m_bfmeHead[0x0C];				// +0x00
+	TaintManagerImpl *m_bfmeGrid;				// +0x0C
 };
