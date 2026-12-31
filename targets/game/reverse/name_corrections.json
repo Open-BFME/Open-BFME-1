@@ -27450,5 +27450,45 @@
   "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
   "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
   "reason": "False pairing: the removed Zero Hour makeRandomOffsetOnPerimeter has no BFME body in the unit; rva0087FA50 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "getCenterPosition",
+  "new_name": "rva0087E190",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing across the file move: the removed Zero Hour out-of-line getCenterPosition has no BFME body in the unit; rva0087E190 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "isPointInFootprint",
+  "new_name": "rva0087ED70",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing across the file move: the removed Zero Hour isPointInFootprint has no BFME body in the unit; rva0087ED70 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "loadPostProcess",
+  "new_name": "rva008800D0",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing across the file move: the removed Zero Hour loadPostProcess is not BFME code (BFME has inline LoadPostProcess at 0x000FFE10); rva008800D0 is the contact-point adder"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Geometry.cpp",
+  "new_path": "game/Libraries/Source/geometry/Geometry.cpp",
+  "old_name": "makeRandomOffsetOnPerimeter",
+  "new_name": "rva0087FA50",
+  "before_sha256": "8f60ca827261338cba75b6ac0c65e117991a0db6b65126d84e800a00d108cd2f",
+  "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
+  "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
+  "reason": "False pairing across the file move: the removed Zero Hour makeRandomOffsetOnPerimeter has no BFME body in the unit; rva0087FA50 is a different retail body that already had this name"
  }
 ]
