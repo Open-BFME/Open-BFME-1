@@ -8125,3 +8125,9 @@ game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::addFile|temp,bc676
 game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempDirInfo,b31add7df06bbfb2bd8e5c1d,gpt-6,20261231133525-e971f0,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempdirname,3d1d27b7a1e0913269c63fe8,gpt-6,20261231133525-e971f0,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|local|ArchiveFile::getFileListInDirectory#2|tempfilename,857ef92b4e20ef4ec8abf8e9,gpt-6,20261231133525-e971f0,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|s,2f62597c1860a59c97c37ff3,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|v,e9991976b95586385b3bf0a9,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,70774b688cadd0a765069291,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,ff42bc4f0ba21404eff02461,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,a94cb6215949d59136a629f4,gpt-6,20261231133623-194af3,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|local|ArchiveFileSystem::loadIntoDirectoryTree|tempiter,fab72266c95065b42787adc8,gpt-6,20261231133623-194af3,2026-12-31

@@ -3264,3 +3264,7 @@ game/Libraries/Source/file/ArchiveFile.cpp|param|appendChar|s,dest,claude-opus+g
 game/Libraries/Source/file/ArchiveFile.cpp|param|endsWith|s,str,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|param|findChar|s,str,claude-opus+gpt-6,agreed,2026-12-31
 game/Libraries/Source/file/ArchiveFile.cpp|local|findChar|p,cursor,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|s,dest,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,dest,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,str,claude-opus+gpt-6,agreed,2026-12-31
+game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,cursor,claude-opus+gpt-6,agreed,2026-12-31
