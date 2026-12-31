@@ -438,11 +438,20 @@ const char *GameLODManager::getStaticGameLODLevelName(StaticGameLODLevel level)
 /**Function which calculates the recommended LOD level for current hardware
 configuration.*/
 // findStaticLODLevel's Zero Hour body was the only emitter of the matched
-// map<AsciiString, AsciiString> inline rows of this TU; keep them emitted.
+// pair<const AsciiString, AsciiString> ctor (0x00192D80) and iterator::operator*
+// (0x00589D80) rows of this TU; emit them directly without instantiating
+// map<AsciiString, AsciiString>::operator[] (a211ca6b5592) ahead of retail 0x0007DF70.
 // ?forceGameLODPreferenceMapIndex@@YAXAAVOptionPreferences@@PBD1@Z absent-from-retail
 void forceGameLODPreferenceMapIndex(OptionPreferences &pref, const char *key, const char *value)
 {
-	pref[key] = value;
+	AsciiString keyStr(key);
+	AsciiString valStr(value);
+	OptionPreferences::value_type entry(keyStr, valStr);
+	OptionPreferences::iterator it = pref.begin();
+	(*it).second = entry.second;
+	bool inserted = false;
+	_STL::pair<OptionPreferences::iterator, bool> result(it, inserted);
+	(void)result;
 }
 
 // byte-exact reconstruction: game/GameEngine/Source/Common/GameLODManager_findStaticLODLevel_Thunk.cpp
