@@ -34,7 +34,7 @@ BfmeStrUPA *BfmeThingUPA::bfmeGoUPA(BfmeStrUPA *out)
 extern const char g_Rva0107301CEmptyString[];
 
 char *Rva007EBCA0(const char *record, const char *tag);
-void bfmeFormatUPB(void *r, char *out, void *c, const char *fmt);
+extern "C" void Rva007EEC30(void *r, char *out, void *c, const char *fmt);
 
 class BfmeThingUPB
 {
@@ -51,7 +51,7 @@ char BfmeThingUPB::bfmeGoUPB(void *a, char *out, void *c)
 		*out = 0;
 		return 0;
 	}
-	bfmeFormatUPB(r, out, c, g_Rva0107301CEmptyString);
+	Rva007EEC30(r, out, c, g_Rva0107301CEmptyString);
 	return 1;
 }
 

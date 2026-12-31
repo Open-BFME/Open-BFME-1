@@ -36,7 +36,7 @@ public:
 class Matrix3D
 {
 public:
-    explicit Matrix3D(bool init)
+    __declspec( dllimport ) __forceinline explicit Matrix3D(bool init)
     {
         if (init)
         {

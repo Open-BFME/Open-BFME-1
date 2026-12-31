@@ -259,22 +259,3 @@ void ScriptEngine::Rva0033E880()
 	else
 		AppendDebugMessage(AsciiString("Stepping client frames."), forcePause);
 }
-
-// ScriptEngineSequentialScripts.cpp names vector::erase by its address.
-class Bfme5CtorA0;
-class MatchedBodyView {};
-extern "C" void __identifier( "?erase@?$vector@PAVBfme5CtorA0@@V?$allocator@PAVBfme5CtorA0@@@_STL@@@_STL@@QAEPAPAVBfme5CtorA0@@PAPAV3@@Z" )() throw( ... );
-
-class Rva00339D10Vector
-{
-public:
-	Bfme5CtorA0 **rva00339D10( Bfme5CtorA0 **position );
-};
-
-// ?rva00339D10@Rva00339D10Vector@@QAEPAPAVBfme5CtorA0@@PAPAV2@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
-Bfme5CtorA0 **Rva00339D10Vector::rva00339D10( Bfme5CtorA0 **position )
-{
-	union { void ( *symbol )(); Bfme5CtorA0 **( MatchedBodyView::*member )( Bfme5CtorA0 ** ); } call;
-	call.symbol = &__identifier( "?erase@?$vector@PAVBfme5CtorA0@@V?$allocator@PAVBfme5CtorA0@@@_STL@@@_STL@@QAEPAPAVBfme5CtorA0@@PAPAV3@@Z" );
-	return ( ( ( MatchedBodyView * )( void * )this )->*call.member )( position );
-}

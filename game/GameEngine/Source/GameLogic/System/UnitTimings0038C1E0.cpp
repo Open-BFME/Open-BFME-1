@@ -210,7 +210,7 @@ extern AI *TheAI;
 class Matrix3D
 {
 public:
-	explicit Matrix3D(bool init)
+	__declspec( dllimport ) __forceinline explicit Matrix3D(bool init)
 	{
 		Row[0][0] = 1.0f; Row[0][1] = 0.0f; Row[0][2] = 0.0f; Row[0][3] = 0.0f;
 		Row[1][0] = 0.0f; Row[1][1] = 1.0f; Row[1][2] = 0.0f; Row[1][3] = 0.0f;

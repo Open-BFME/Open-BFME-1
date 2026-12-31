@@ -134,7 +134,17 @@ extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 // TextureClass does not derive RefCountClass at all and releases through an
 // out-of-line body that can auto-delete via the vtable. The shim's
 // TextureBaseClass only spells the inline one, so name the real entry point.
-class BFMETextureRelease { public: void Release_Ref(); };
+extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
+class BFMETextureRelease
+{
+public:
+	__forceinline void retailReleaseRef()
+	{
+		union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
+		call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
+		(this->*call.member)();
+	}
+};
 extern "C" TCHAR __identifier("?m_NullChar@StringClass@@0DA");
 #define g_bfmeCh1035 __identifier("?m_NullChar@StringClass@@0DA")
 
@@ -149,7 +159,7 @@ public:
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			m_bfmeThing->retailReleaseRef();
 	}
 	operator TextureBaseClass *&()
 	{
@@ -259,7 +269,7 @@ namespace {
 
 	public:
 		StageTextureRef() : Texture(NULL) {}
-		~StageTextureRef() { if (Texture) Texture->Release_Ref(); }
+		~StageTextureRef() { if (Texture) Texture->retailReleaseRef(); }
 		operator TextureBaseClass *&() { return *(TextureBaseClass **)&Texture; }
 	};
 	typedef HRESULT (__stdcall *BFMESetTSSFn)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);

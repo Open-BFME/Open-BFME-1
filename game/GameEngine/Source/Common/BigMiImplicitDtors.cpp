@@ -82,9 +82,3 @@ extern "C" void __cdecl __identifier( "??1Gen_dtor_005ea390@@UAE@XZ" )()
 {
 	__identifier( "??1Rva005EA3C0@@UAE@XZ" )();
 }
-extern "C" void __cdecl __identifier( "??_GGen_dtor_005ea390@@UAEPAXI@Z" )();
-// ?handle@Rva005EA380@@UAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "?handle@Rva005EA380@@UAEXXZ" )()
-{
-	__identifier( "??_GGen_dtor_005ea390@@UAEPAXI@Z" )();
-}

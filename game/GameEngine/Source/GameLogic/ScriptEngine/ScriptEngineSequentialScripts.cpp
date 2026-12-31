@@ -306,7 +306,16 @@ extern GameLogic *TheGameLogic;
 extern AI *TheAI;
 extern ScriptConditionsInterface *TheScriptConditions;
 
-class Rva00339D10Vector { public: Bfme5CtorA0 **rva00339D10(Bfme5CtorA0 **); };
+extern "C" void __identifier( "?erase@?$vector@PAVBfme5CtorA0@@V?$allocator@PAVBfme5CtorA0@@@_STL@@@_STL@@QAEPAPAVBfme5CtorA0@@PAPAV3@@Z" )() throw( ... );
+class Rva00339D10Vector
+{
+public:
+	__forceinline Bfme5CtorA0 **retailErase( Bfme5CtorA0 **position )
+	{
+		union { void ( *symbol )(); Bfme5CtorA0 ** ( Rva00339D10Vector::*member )( Bfme5CtorA0 ** ); } call; call.symbol = &__identifier( "?erase@?$vector@PAVBfme5CtorA0@@V?$allocator@PAVBfme5CtorA0@@@_STL@@@_STL@@QAEPAPAVBfme5CtorA0@@PAPAV3@@Z" );
+		return ( this->*call.member )( position );
+	}
+};
 class ScriptEngine
 {
 public:
@@ -336,7 +345,7 @@ protected:
 				delete scriptToDelete;
 			}
 			*it = 0;
-			it = reinterpret_cast<Rva00339D10Vector *>(&m_sequentialScripts)->rva00339D10(it);
+			it = reinterpret_cast<Rva00339D10Vector *>(&m_sequentialScripts)->retailErase(it);
 		}
 		else
 		{
@@ -626,7 +635,7 @@ Bfme5CtorA0 **ScriptEngine::rva0033B1D0(Bfme5CtorA0 **it, Bool cleanDanglers, Bo
 	}
 
 	if (*it == 0 && eraseEmpty)
-		return reinterpret_cast<Rva00339D10Vector *>(&m_sequentialScripts)->rva00339D10(it);
+		return reinterpret_cast<Rva00339D10Vector *>(&m_sequentialScripts)->retailErase(it);
 
 	return it;
 }

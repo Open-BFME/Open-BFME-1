@@ -2,6 +2,7 @@
 // 0x007EAE30: ServiceHubImpl constructor. Three Snapshot-shaped members,
 // bounded copies from fesl/internal/util.h, then NetConn init.
 
+extern "C" void __identifier( "?init@Rva007EA9C0Owner@@QAEXXZ" )() throw( ... );
 struct Rva007EB810Diag
 {
 	virtual void v0();
@@ -54,7 +55,11 @@ class ServiceHubImpl
 public:
 	ServiceHubImpl(void *a, void *b, void *c, void *d, void *e, void *f) throw();
 	virtual void v0();
-	void init();
+	__forceinline void retailInit()
+	{
+		union { void ( *symbol )(); void ( ServiceHubImpl::*member )(  ); } call; call.symbol = &__identifier( "?init@Rva007EA9C0Owner@@QAEXXZ" );
+		( this->*call.member )();
+	}
 
 private:
 	void *m_04;
@@ -197,5 +202,5 @@ ServiceHubImpl::ServiceHubImpl(void *a, void *b, void *c, void *d, void *e, void
 	m_24C = 0;
 	m_230 = 1;
 	m_2AC = 0;
-	init();
+	retailInit();
 }

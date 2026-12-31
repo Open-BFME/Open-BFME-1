@@ -31,7 +31,7 @@ extern "C" TCHAR *__identifier("?m_EmptyString@StringClass@@0PADA");
 extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(...);
 
 class BFMETextureRelease { public:
- __forceinline void Release_Ref()
+ __forceinline void retailReleaseRef()
  {
  	union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
  	call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
@@ -48,7 +48,7 @@ public:
 	~BfmeHandleCX()
 	{
 		if (m_bfmeThing)
-			m_bfmeThing->Release_Ref();
+			m_bfmeThing->retailReleaseRef();
 	}
 	operator TextureBaseClass *&()
 	{
@@ -175,7 +175,7 @@ public:
     TextureHandle(const TextureHandle &other) : m_texture(other.m_texture) {
         if (m_texture) ++m_texture->m_refs;
     }
-    ~TextureHandle() { if (m_texture) reinterpret_cast<BFMETextureRelease *>(m_texture)->Release_Ref(); }
+    ~TextureHandle() { if (m_texture) reinterpret_cast<BFMETextureRelease *>(m_texture)->retailReleaseRef(); }
     operator TextureBaseClass *&() { return *(TextureBaseClass **)&m_texture; }
     operator TextureBaseClass &() { return *(TextureBaseClass *)&m_texture; }
 };

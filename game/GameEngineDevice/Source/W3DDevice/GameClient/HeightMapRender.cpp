@@ -23,7 +23,7 @@ extern "C" void __identifier("?Release_Ref@TextureBaseClass@@QAEXXZ")() throw(..
 class BFMETextureRelease
 {
 public:
-	__forceinline void Release_Ref()
+	__forceinline void retailReleaseRef()
 	{
 		union { void (*symbol)(); void (BFMETextureRelease::*member)(); } call;
 		call.symbol = &__identifier("?Release_Ref@TextureBaseClass@@QAEXXZ");
@@ -49,7 +49,7 @@ public:
 	~BfmeHandleCX()
 	{
 		if (m_p)
-			m_p->Release_Ref();
+			m_p->retailReleaseRef();
 	}
 
 	BFMETextureRelease *m_p;
@@ -65,7 +65,7 @@ public:
 		if (other.m_p)
 			++other.m_p->m_bfmeRefCount;
 		if (m_p)
-			m_p->Release_Ref();
+			m_p->retailReleaseRef();
 		m_p = other.m_p;
 		return *this;
 	}
@@ -84,7 +84,7 @@ inline __declspec(noinline) void __cdecl bfme5SetTextureSlot(int i, TextureClass
 		++t->m_bfmeRefCount;
 	BFMETextureRelease *old = *slot;
 	if (old)
-		old->Release_Ref();
+		old->retailReleaseRef();
 	*slot = *(BFMETextureRelease **)src;
 }
 

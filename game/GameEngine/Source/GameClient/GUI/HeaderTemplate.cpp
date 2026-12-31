@@ -74,6 +74,8 @@ class HeaderTemplateString : public AsciiString
 {
 public:
 	HeaderTemplateString( void ) {}
+	// Bound to the matched release body in GlobalLanguageConstructor.cpp.
+	~HeaderTemplateString( void );
 	HeaderTemplateString( const HeaderTemplateString &that ) : AsciiString( that ) {}
 	HeaderTemplateString( const char *text ) : AsciiString( text ) {}
 	const char *str( void ) const

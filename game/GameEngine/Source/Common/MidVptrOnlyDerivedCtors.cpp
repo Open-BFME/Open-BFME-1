@@ -308,6 +308,7 @@ class SimpleSceneClass : public RefCountClass
 {
 public:
 	SimpleSceneClass();
+	virtual ~SimpleSceneClass();	// matched in SimpleSceneClass_dtor.cpp
 };
 
 BFME_VPTR_DERIVED_SUBSYSTEM_TABLE( Rva0006B0D0 )
