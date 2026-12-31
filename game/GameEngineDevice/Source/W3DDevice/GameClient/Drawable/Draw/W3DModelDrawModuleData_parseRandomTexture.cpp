@@ -1,6 +1,6 @@
 // ?parseRandomTexture@W3DModelDrawModuleData@@SAXPAVINI@@PAX1PBX@Z
 // Retail field-table owner: W3DModelDrawModuleData::RandomTexture, table 0x00D24F90; reached through ILT 0x000133FE.
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Include /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/GameEngine/Include /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #include "Common/INI/INI.h"

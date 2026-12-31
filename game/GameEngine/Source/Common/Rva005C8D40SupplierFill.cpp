@@ -4,7 +4,7 @@
 // original semantic owner, so this reconstruction retains the target RVA.
 // Retail calls reserve0x5C7870 and overflow0x5C6040; the donor uses distinct
 // helpers0x5C7940/0x5C6190. Each element here is one pointer (four bytes).
-// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB
+// cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 #include <vector>
 

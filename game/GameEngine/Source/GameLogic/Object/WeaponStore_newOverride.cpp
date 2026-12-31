@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 // Open-BFME5: WeaponStore::newOverride, retail 0x001E9AF0 size 268.
 // parseWeaponTemplateDefinition already names this callee (ecx left holding

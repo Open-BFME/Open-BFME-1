@@ -1,6 +1,6 @@
 // Opaque owner reconstruction for the carved BFME transfer body.
 // Field types are limited to offsets and helper ABIs proven by retail code.
-// cl: /Iinputs/reference/shims/stlp_nodealloc /Igame/Libraries/Source/WWVegas/WWLib
+// cl: /Iinputs/reference/shims/stlp_nodealloc /Igame/Libraries/Source/WWVegas/WWLib /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #define BFME_STLP_NODE_ALLOC
