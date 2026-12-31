@@ -13718,7 +13718,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DoInclude@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3CF65,489,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoLU@@YAXXZ,,0x00878610,946,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark DoLU946 canonical LU benchmark; raw calls matched DoLUIteration877A60; full ret8789C1 end8789C2; actual empty error literal and retail-absent array-limit printf verified
 ?DoLUIteration@@YAKPAN000K@Z,,0x00877A60,430,game/Libraries/Source/Benchmark/nbench1.cpp,matched,
-?DoLine@CPreProcessor@D3DXShader@@IAEJIPBD@Z,,0x00A3CF30,53,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoNNET@@YAXXZ,,0x00878530,222,game/Libraries/Source/Benchmark/nbench1.cpp,matched,already emitted by this TU; found byte-exact by build/obj_dump_scan.py; callees autopinned
 ?DoNNetIteration@@YAKK@Z,,0x00877960,241,game/Libraries/Source/Benchmark/nbench1.cpp,matched,already emitted by this TU; found byte-exact by build/obj_dump_scan.py; callees autopinned
 ?DoNumSort@@YAXXZ,,0x008789D0,404,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark DoNumSort body identified by DoNumSortIteration and the numeric sort globals; retail uses the shared empty error string and omits the array-limit printf
@@ -13956,7 +13955,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?End_Statistics@DX8Wrapper@@SAXXZ,,0x009023C0,113,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,vendored=cnc-zh
 ?End_Statistics@Debug_Statistics@@YAXXZ,,0x00937EF0,112,game/Libraries/Source/WWVegas/WW3D2/statistics.cpp,matched,vendored=cnc-zh;bfme-extra-dx8-renders
 ?Enter@D3DXShader@@YGXXZ,,0x00A3C948,83,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?EnterCriticalSection@CPreProcessor@D3DXShader@@QAEXXZ,,0x00A3E0A4,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Entry_Count@INIClass@@QBEHPBD@Z,,0x009E3790,25,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?EnumAssets@AssetManagerImpl@@QAE?AVAssetReference@@XZ,,0x009EEF10,224,game/Libraries/Source/assetmanager/Get_Current_Asset.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?EnumThreadWndProc@@YGHPAXJ@Z,,0x00889700,17,game/Libraries/Source/debug/debug_debug.cpp,matched,
@@ -15119,7 +15117,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetBasePathFromPath@@YA?AVAsciiString@@V1@@Z,,0x0066D260,276,game/GameEngine/Source/GameNetwork/FileTransfer_GetBasePathFromPath.cpp,matched,Authentic ZH FileTransfer directory-prefix helper using recovered AsciiString layout reverse search and buffer construction; exact C++ 276/276 bytes.
 ?GetBoneInfluence@CD3DXSkinInfo@@UAGJKPAKPAM@Z,,0x00A058C9,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetBuffer@FrameGrabClass@@QAEPAJXZ,,0x00958600,38,game/Libraries/Source/WWVegas/WW3D2/FrameGrabClassGetBuffer.cpp,matched,matched WW3D movie capture caller and FrameGrab buffered-frame layout establish accessor identity; exact retail call reaches the address-derived flush body at 0x00958570
-?GetBufferPointer@CPreProcessor@D3DXShader@@QAEJPAPBDPAI@Z,,0x00A3CE3C,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?GetBufferSizeNeededForCommand@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067F2E0,268,game/GameEngine/Source/GameNetwork/NetPacket_GetBufferSizeNeededForCommand.cpp,matched,per-command-type size dispatcher; six arms reach ledgered Get*CommandSize helpers and the rest are retail six-byte constant helpers inlined after the jump table was built
 ?GetCPUBenchTime@W3DShaderManager@@SAMXZ,,0x007179E0,175,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,
 ?GetChatCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067D3C0,62,game/GameEngine/Source/GameNetwork/NetPacket_commandSizes.cpp,matched,
@@ -15153,7 +15150,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetFileAnnounceCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067D460,55,game/GameEngine/Source/GameNetwork/NetPacket_commandSizes.cpp,matched,
 ?GetFileCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067D410,55,game/GameEngine/Source/GameNetwork/NetPacket_commandSizes.cpp,matched,
 ?GetFileFromPath@@YA?AVAsciiString@@V1@@Z,,0x0066D3C0,152,game/GameEngine/Source/GameNetwork/FileTransfer_GetFileFromPath.cpp,matched,Authentic FileTransfer path basename helper using the proven AsciiString reverse-search ABI shared with GetExtensionFromFile; exact C++ 152/152 bytes.
-?GetFileLine@CPreProcessor@D3DXShader@@QAEJPAPBDPAI@Z,,0x00A3CE11,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?GetFilename@OutputStream@DebugIOFlat@@QAEPBDXZ,,0x0010BDB0,3,game/Libraries/Source/debug/debug_io_flat.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
 ?GetFormatInfo@D3DXTex@@YGPBU_D3DXFORMAT_INFO@@W4_D3DFORMAT@@@Z,,0x009FF2B7,38,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9tex.obj
 ?GetFrameEntry@Debug@@AAEPAUFrameHashEntry@1@IIPBDH@Z,,0x0088AEC0,94,game/Libraries/Source/debug/Debug_GetFrameEntry_Thunk.cpp,matched,authentic upstream inline body; matched caller semantics pin AddFrameEntry and UpdateFrameStatus;extent-evidence=targets/game/reverse/identity_evidence/0088aec0-complete-lookup-tail.md;full lookup-success MOV and backward JMP included;model=gpt-6-astra;host=steamdeck
@@ -15964,7 +15960,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Has_Y_Translation@HRawAnimClass@@UAE_NH@Z,,0x00959670,28,game/Libraries/Source/WWVegas/WW3D2/hrawanim.cpp,matched,
 ?Has_Z_Translation@HCompressedAnimClass@@UAE_NH@Z,,0x0095B390,28,game/Libraries/Source/WWVegas/WW3D2/hcanim.cpp,matched,
 ?Has_Z_Translation@HRawAnimClass@@UAE_NH@Z,,0x00959690,28,game/Libraries/Source/WWVegas/WW3D2/hrawanim.cpp,matched,
-?Hash@CPreProcessor@D3DXShader@@IAEIPBD@Z,,0x00A3DBF8,50,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Hash@HashTableClass@@AAEHPBD@Z,,0x009E0010,27,game/Libraries/Source/WWVegas/WWLib/hash.cpp,matched,
 ?HashAdd@@YGXKKKKPAPAUhashentry@@PAU1@KAAH@Z,,0x00A04C1A,73,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?HashFind@@YGKKKKPAPAUhashentry@@KKPAEK@Z,,0x00A0B369,221,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -16484,7 +16479,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?LanMapSelectMenuUpdate@@YAXPAVWindowLayout@@PAX@Z,,0x004D0220,1,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp,matched,name proven by the window layout update lexicon table row at 0x012A9B68 which pairs the callback string with this body
 ?Least_Common_Multiple@@YAIII@Z,,0x009E6470,58,game/Libraries/Source/WWVegas/WWLib/gcd_lcm.cpp,matched,
 ?Leave@D3DXShader@@YGXXZ,,0x00A3C99B,78,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?LeaveCriticalSection@CPreProcessor@D3DXShader@@QAEXXZ,,0x00A3E0C9,23,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Left@EAStringC@@QBE?AV1@H@Z,,0x0089F010,206,game/Libraries/Source/Apt/string/EAString.cpp,matched,EAStringC Left identity follows adjacent Left Right Mid family and exact ChangeBuffer call at 0x0089E570
 ?LeftHUDInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004BFFE0,1117,game/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp,matched,Identity: FunctionLexicon RVA 0x00EA98E8 pairs LeftHUDInput literal VA 0x01086E24 with ILT 0x000489A0 to 0x004BFFE0; code ends ret 0x004C040C followed by 3-byte alignment and 5-entry switch table plus 25 selectors ending 0x004C043D; ZH-adapted C++ with witnessed BFME interface slots and voice-info position run=20260923T123342Z-9503b0083740
 ?LegacyChildParentInfo@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@I@Z,,0x00A89A33,310,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -16750,7 +16744,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Node_Count_Recursive@AABTreeBuilderClass@@AAEHPAUCullNodeStruct@1@H@Z,,0x0096B3C0,50,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
 ?NonNull@CAssembler@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A41CDC,53,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?NonNull@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7BC77,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?NonNull@CPreProcessor@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A3E03A,54,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Normalize2D@Coord3D@@QAEMXZ,0x0001C661,0x007E7990,42,game/Libraries/Source/math/MathCoord3D.cpp,matched,normalizes x/y and returns 2D length
 ?Normalize@@YAMMMM@Z,,0x0045B2E0,19,game/GameEngine/Source/Common/System/statistics.cpp,matched,
 ?Normalize@Coord2D@@QAEMXZ,0x0002C548,0x003A4140,42,game/Libraries/Source/math/MathCoord2D.cpp,matched,normalizes vector and returns length; clean C++; x87 load order retained by scalar locals;model=inclusionai/ling-3.1-flash-free;host=archlinux
@@ -173651,3 +173644,10 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ??0CInstruction@D3DXShader@@QAE@XZ,,0x00A6AF50,51,game/Libraries/Source/D3DX9/CInstructionMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsCopy@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B060,56,game/Libraries/Source/D3DX9/CInstructionMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetInputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6AF9E,58,game/Libraries/Source/D3DX9/CInstructionMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LeaveCriticalSection@CPreProcessor@D3DXShader@@QAEXXZ,,0x00A3E0C9,23,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EnterCriticalSection@CPreProcessor@D3DXShader@@QAEXXZ,,0x00A3E0A4,37,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetFileLine@CPreProcessor@D3DXShader@@QAEJPAPBDPAI@Z,,0x00A3CE11,43,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Hash@CPreProcessor@D3DXShader@@IAEIPBD@Z,,0x00A3DBF8,50,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?DoLine@CPreProcessor@D3DXShader@@IAEJIPBD@Z,,0x00A3CF30,53,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?NonNull@CPreProcessor@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A3E03A,54,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetBufferPointer@CPreProcessor@D3DXShader@@QAEJPAPBDPAI@Z,,0x00A3CE3C,60,game/Libraries/Source/D3DX9/CPreProcessorLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
