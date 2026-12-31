@@ -45,7 +45,7 @@ class UnicodeString : private StringBase<WideChar>
 public:
 	UnicodeString(const WideChar *text) : StringBase<WideChar>(text) {}
 	UnicodeString(const UnicodeString &other) : StringBase<WideChar>(other) {}
-	~UnicodeString() {}
+	__declspec(dllimport) __forceinline ~UnicodeString() {}
 
 	const WideChar *str() const
 	{

@@ -5434,8 +5434,7 @@ void AIUpdateInterface::privateCommandButton( const CommandButton *commandButton
 void AIUpdateInterface::crc( Xfer *x )
 {
 	CRCGEN_LOG(("AIUpdateInterface::crc() begin - %8.8X\n", ((XferCRC *)x)->getCRC()));
-	// extend base class
-	UpdateModule::crc( x );
+	// the base slot (0x002B2070 -> 0x001EF410) is empty in retail and takes no argument
 
 	xfer(x);
 

@@ -86,10 +86,7 @@ public:
 // here (/DNDEBUG), which is why retail carries no string reference for either.
 struct UnicodeStringLessThan
 {
-	Bool operator()(UnicodeString a, UnicodeString b) const
-	{
-		return a.compareNoCase(b) < 0;
-	}
+	Bool operator()(UnicodeString a, UnicodeString b) const; // 0x0044D2A0, UnicodeStringLessThan_Thunk.cpp
 };
 
 typedef _STL::pair<const UnicodeString, Bool> LangMapPair;

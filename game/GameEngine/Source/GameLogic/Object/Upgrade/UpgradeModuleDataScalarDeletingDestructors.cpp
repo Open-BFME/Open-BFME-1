@@ -4,7 +4,7 @@
 // destructor and is the unique 30-byte ??_G that calls that destructor.
 
 #define DECLARE_MODULE_DELETING_DESTRUCTOR(ModuleName) \
-    class ModuleName { public: virtual ~ModuleName(); }; \
+    class ModuleName { public: __declspec(dllimport) __forceinline ModuleName() {} virtual ~ModuleName(); }; \
     ModuleName *Make##ModuleName() { return new ModuleName; } \
     void Delete##ModuleName(ModuleName *object) { delete object; }
 

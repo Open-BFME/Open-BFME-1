@@ -84,7 +84,7 @@ DockUpdateModuleData::DockUpdateModuleData( void )
 // ?forceDockUpdateApproachVectors@@YAXAAV?$vector@UCoord3D@@V?$allocator@UCoord3D@@@_STL@@@_STL@@AAV?$vector@W4ObjectID@@V?$allocator@W4ObjectID@@@_STL@@@2@H@Z absent-from-retail
 void forceDockUpdateApproachVectors( std::vector<Coord3D> &positions, std::vector<ObjectID> &owners, Int count )
 {
-	positions.resize( count );
+	positions.resize( count, Coord3D() );
 	owners.resize( count );
 }
 

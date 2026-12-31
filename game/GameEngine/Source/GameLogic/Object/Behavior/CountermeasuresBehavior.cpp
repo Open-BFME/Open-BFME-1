@@ -364,8 +364,7 @@ void CountermeasuresBehavior::launchVolley()
 void CountermeasuresBehavior::crc( Xfer *xfer )
 {
 
-	// extend base class
-	UpdateModule::crc( xfer );
+	// the base slot (0x002B2070 -> 0x001EF410) is empty in retail and takes no argument
 
 	// extend base class
 	UpgradeMux::upgradeMuxCRC( xfer );

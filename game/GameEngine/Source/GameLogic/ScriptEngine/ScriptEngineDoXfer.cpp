@@ -33,6 +33,7 @@ extern "C" void __identifier("?loadPostProcess@SequentialScript@@MAEXXZ")() thro
 // The ledger records the vtable of SequentialScript under this name.
 class Bfme5CtorA0 : public Snapshot {
 public:
+	__declspec(dllimport) __forceinline Bfme5CtorA0() {}
 	virtual const char *GetSnapshotName()
 	{
 		union { void (*symbol)(); const char * (Bfme5CtorA0::*member)(); } call;

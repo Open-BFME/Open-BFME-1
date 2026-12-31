@@ -23,7 +23,7 @@ public:
 			++thing->m_bfmeRefs;
 	}
 
-	~BfmeHandleCX(void)
+	__declspec(dllimport) __forceinline ~BfmeHandleCX(void)
 	{
 		if (m_bfmeThing)
 			--m_bfmeThing->m_bfmeRefs;
