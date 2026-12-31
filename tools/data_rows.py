@@ -65,7 +65,7 @@ HEADER = "name,address,address_kind,size,section,source,status,evidence,model"
 FIELDS = HEADER.split(",")
 IMAGE_BASE = 0x400000
 DIR32, DIR32NB = 0x0006, 0x0007
-EXTERNAL, STATIC = 2, 3
+EXTERNAL, STATIC, WEAK_EXTERNAL = 2, 3, 105
 UNINIT = 0x80
 LITERAL_PREFIX = "??_C@"  # MSVC string-literal COMDAT: named by its content, not by an address
 SOURCE_SUFFIXES = (".c", ".cpp")
@@ -520,11 +520,16 @@ class Resolver:
     def __init__(self, data_rows):
         build, rl = _tools()
         self.homes = {}
+        self.destructors = {}
+        self.pins = {}
+        self.symbol_map = None
         for row in build.load_function_rows():
             if row["target_rva"].startswith("0x"):
                 va = IMAGE_BASE + int(row["target_rva"], 16)
                 for key in {row["name"], build.ledger_object_symbol(row)}:
                     self.homes.setdefault(key, set()).add(va)
+                    if key.startswith(("??_G", "??_E")):
+                        self.destructors.setdefault(key, []).append(row)
         for row in data_rows:
             self.homes.setdefault(row["name"], set()).add(va_of(row))
         for row in rl.read_csv_rows(build.DIR32_ADDRESSES):
@@ -533,11 +538,80 @@ class Resolver:
             for row in csv.reader(handle):
                 if len(row) >= 2 and row[1].startswith("0x"):
                     value = int(row[1], 16)
+                    if row[0].startswith("??_E"):
+                        self.pins.setdefault(row[0], set()).add(value)
                     readings = [value] + ([value - IMAGE_BASE] if value >= IMAGE_BASE else [])
                     self.homes.setdefault(row[0], set()).update(IMAGE_BASE + r for r in readings)
 
     def __call__(self, name):
         return self.homes.get(name, set())
+
+
+def _weak_vftable_slot(raw, sections, symbols, table, weak, source, obj, img, resolve, actual):
+    """Prove an MSVC primary deleting-destructor slot in this object only.
+
+    The scalar fallback and an independent secondary-base adjustor referencing
+    this exact weak record must both reproduce retail and converge on the slot.
+    This establishes no selection for a different object or for a full link.
+    """
+    import link_census
+    build, _ = _tools()
+    match = re.fullmatch(r"\?\?_7(\w+)@@6B\w+@@@", table["name"])
+    if (not match or not isinstance(resolve, Resolver)
+            or not _vftable_size(sections[table["section"] - 1], symbols, table)):
+        return False
+    owner = match[1]
+    name = f"??_E{owner}@@UAEPAXI@Z"
+    scalar = f"??_G{owner}@@UAEPAXI@Z"
+    if (weak["name"] != name or weak["type"] != 0x20
+            or sum(s["name"] == name for s in symbols.values()) != 1
+            or name in resolve.destructors or resolve.pins.get(name) != {actual - IMAGE_BASE}
+            or resolve(scalar) != {actual} or img.section(actual) != ".text"):
+        return False
+    try:
+        records = {s["index"]: s for s in link_census._coff_symbols(raw)}
+    except (ValueError, struct.error):
+        return False
+    # The census parser checks the auxiliary count, search mode, undefined
+    # weak and external function tag. cl may tag a declaration of the default.
+    if records[weak["index"]].get("weak_default") != scalar:
+        return False
+    adjustors = [s for s in symbols.values() if s["section"] > 0
+                 and re.fullmatch(rf"\?\?_E{owner}@@W[0-9]AEPAXI@Z", s["name"])]
+    if len(adjustors) != 1:
+        return False
+    adjustor = adjustors[0]["name"]
+    for key in (scalar, adjustor):
+        rows = resolve.destructors.get(key, [])
+        defs = [s for s in symbols.values() if s["name"] == key]
+        if (len(rows) != 1 or rows[0]["source"] != source or rows[0]["name"] != key
+                or build.ledger_object_symbol(rows[0]) != key
+                or any(s["storage"] != EXTERNAL or s["type"] != 0x20 or s["value"] != 0
+                       or s["section"] < 0 for s in defs)):
+            return False
+        defined = [s for s in defs if s["section"] > 0]
+        if len(defined) != 1 or defined[0]["section"] > len(sections):
+            return False
+        sec = sections[defined[0]["section"] - 1]
+        row = rows[0]
+        va = IMAGE_BASE + int(row["target_rva"], 16)
+        size = int(row["target_size"])
+        if (resolve(key) != {va} or size != sec["size"] or size <= 0
+                or img.section(va) != ".text" or img.section(va + size - 1) != ".text"):
+            return False
+        if key == adjustor:
+            delta = int(key.split("@@W")[1][0]) + 1
+            prefix = bytes((0x83, 0xE9, delta, 0xE9))
+            if (sec["body"] != prefix + bytes(4) or sec["relocs"] != [(4, weak["index"], 0x14)]
+                    or img.read(va, 8) != prefix + struct.pack("<i", actual - (va + 8))):
+                return False
+        if resolve.symbol_map is None:
+            resolve.symbol_map = build.load_symbol_map()
+        patch = build.compile_function(row, resolve.symbol_map, obj)
+        if (patch["masked"] or patch["unresolved"]
+                or not build.verified_patch_eligible(patch, img.read(va, size))):
+            return False
+    return True
 
 
 def string_literal(sections, target, img, actual):
@@ -584,7 +658,8 @@ def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
             return False, f"{row['source']} does not compile: {(text or '').strip()[-300:]}"
     if not obj.exists():
         return False, f"object {obj.name} missing"
-    sections, symbols = rl.parse_coff(obj.read_bytes())
+    raw = obj.read_bytes()
+    sections, symbols = rl.parse_coff(raw)
     found = [s for s in symbols.values() if s["name"] == row["name"] and s["storage"] == EXTERNAL
              and (s["section"] > 0 or s["value"] > 0)]
     if len(found) != 1:
@@ -622,9 +697,14 @@ def verify_row(row, img, resolve, compile=True, sizer=compiled_size):
         value = struct.unpack_from("<I", retail, w - lo)[0]
         if target is None or kind not in (DIR32, DIR32NB):
             return False, f"+{w - lo:#x}: unsupported relocation type {kind:#x}"
-        if target["storage"] != EXTERNAL:
-            return False, f"+{w - lo:#x}: relocation to TU-local {target['name']} cannot be placed"
         addend = struct.unpack_from("<i", sec["body"], w)[0]
+        if target["storage"] == WEAK_EXTERNAL:
+            if (kind != DIR32 or w != lo or addend or row["section"] != ".rdata"
+                    or not _weak_vftable_slot(raw, sections, symbols, sym, target, row["source"],
+                                              obj, img, resolve, value)):
+                return False, f"+{w - lo:#x}: weak external {target['name']} cannot be placed"
+        elif target["storage"] != EXTERNAL:
+            return False, f"+{w - lo:#x}: relocation to TU-local {target['name']} cannot be placed"
         actual = value if kind == DIR32 else value + IMAGE_BASE
         want = {(home + addend - (IMAGE_BASE if kind == DIR32NB else 0)) & 0xFFFFFFFF
                 for home in resolve(target["name"])}

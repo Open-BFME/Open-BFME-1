@@ -568,3 +568,65 @@ def test_vftable_existing_weak_external_policy_still_refuses_the_slot(tmp_path, 
     img = image_with(rdata=struct.pack("<2I", BASE + 0x1004, BASE + 0x1008))
     ok, message = verify(img, vftable_row(), VFT_HOMES)
     assert not ok and "cannot be placed" in message
+
+
+def test_weak_vftable_requires_matching_scalar_and_adjustor(tmp_path, monkeypatch):
+    from test_link_cycle_identity import emit, TEXT
+    import reloc_ledger
+    build, _ = data_rows._tools()
+    table = "??_7Probe@@6BPrimary@@@"
+    weak = "??_EProbe@@UAEPAXI@Z"
+    scalar = "??_GProbe@@UAEPAXI@Z"
+    adjustor = "??_EProbe@@W7AEPAXI@Z"
+    thunk = b"\x83\xe9\x08\xe9"
+    code = b"\xc2\x04\x00"
+    obj = vftable_object(tmp_path, monkeypatch)
+    pins = tmp_path / "targets/game/reverse/symbols.csv"
+    pins.parent.mkdir(parents=True)
+    rows = [dict(name=name, target_rva=hex(rva), target_size=str(size),
+                 source="game/G.cpp", status="matched", notes="")
+            for name, rva, size in [(scalar, 0x1008, 3), (adjustor, 0x1000, 8)]]
+    monkeypatch.setattr(build, "load_function_rows", lambda: rows)
+    monkeypatch.setattr(reloc_ledger, "read_csv_rows", lambda path: [])
+    monkeypatch.setattr(build, "load_symbol_map", lambda: {weak: [0x1008]})
+
+    def check(*, search=2, tag=scalar, addend=0, jump=0, body=code, pin=0x1008,
+              extra=(), dest=weak, actual=0x1008, slot=0, aux=True, offset=8):
+        raw = bytearray(emit([
+            dict(name=".rdata", flags=VFT_FLAGS, body=bytes(slot) + struct.pack("<I", addend),
+                 relocs=[(slot, weak, 6)] + ([(0, scalar, 6)] if slot else [])),
+            dict(name=".text", flags=TEXT | 0x1000, body=body),
+            dict(name=".text", flags=TEXT | 0x1000, body=thunk + bytes(4), relocs=[(4, dest, 20)])],
+            [dict(name=table, sec=0), dict(name=scalar, sec=1), dict(name=adjustor, sec=2),
+             dict(name=scalar), dict(name=weak, cls=105, weak=tag if aux else None), *extra]))
+        at = struct.unpack_from("<I", raw, 8)[0]
+        for i, sym in reloc_ledger.parse_coff(raw)[1].items():
+            pos = at + i * 18
+            is_code = sym["name"] != table and sym["storage"] != 3
+            struct.pack_into("<H", raw, pos + 14, 0x20 if is_code else 0)
+            if sym["storage"] == 105 and aux:
+                struct.pack_into("<I", raw, pos + 22, search)
+        obj.write_bytes(raw)
+        text = b"\x83\xe9" + bytes([offset]) + b"\xe9" + struct.pack("<i", jump) + code
+        img = image_with(text=text, rdata=bytes(slot) + struct.pack("<I", BASE + actual))
+        monkeypatch.setattr(build, "read_target_bytes", lambda rva, size: img.read(BASE + rva, size))
+        pins.write_text(f"{weak},{pin:#x}\n" if pin else "")
+        entry = dict(zip(data_rows.FIELDS, vftable_row(str(slot + 4), table)))
+        return data_rows.verify_row(entry, img, data_rows.Resolver([]), compile=False)
+
+    ok, reason = check()
+    assert ok, reason
+    for case in [dict(search=3), dict(aux=False), dict(tag=adjustor), dict(slot=4),
+                 dict(addend=1, actual=0x1009), dict(jump=1), dict(offset=4), dict(dest=scalar),
+                 dict(body=b"\xc2\x08\x00"), dict(pin=None), dict(pin=0x1010),
+                 dict(extra=[dict(name=weak, sec=1)]), dict(extra=[dict(name=scalar, sec=1)])]:
+        ok, reason = check(**case)
+        assert not ok and "cannot be placed" in reason, case
+    for conflict in [rows[0], dict(rows[0], name=weak)]:
+        rows.append(conflict)
+        assert not check()[0]
+        rows.pop()
+    rows[0]["source"] = "game/Other.cpp"
+    assert not check()[0]
+    rows.pop(0)
+    assert not check()[0]
