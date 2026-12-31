@@ -8,6 +8,11 @@
 #include "PreRTS.h"
 
 #include "subsystem_interface.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?Rva009EBA10Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?Rva009EBA20Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?invoke@Rva009EBA30@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?forward@Rva009EBA00Forward@@QAEXXZ")() throw(...);
 
 class AssetManagerImpl
 {
@@ -19,6 +24,11 @@ class Rva009EB960 : public SubsystemInterface
 {
 public:
 	virtual ~Rva009EB960();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( init, Rva009EB960, "?Rva009EBA10Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( reset, Rva009EB960, "?Rva009EBA20Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( update, Rva009EB960, "?invoke@Rva009EBA30@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot09, Rva009EB960, "?forward@Rva009EBA00Forward@@QAEXXZ" )
 
 private:
 	AssetManagerImpl *m_renderObject;			// +0x08

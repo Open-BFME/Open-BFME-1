@@ -10,6 +10,9 @@ extern "C" void __identifier("?postProcessLoad@SubsystemInterface@@UAEXXZ")() th
 extern "C" void __identifier("?rva00067940@SubsystemInterface@@UAE_NH@Z")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot07@SubsystemInterface@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?Rva009F27E0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?name@Rva009F27F0Named@@QBEPBDXZ")() throw(...);
+extern "C" void __identifier("?bfmeDescribe@Gen_009F2880@@QAEXPAVBfmeFlagTarget@@@Z")() throw(...);
 
 class SubsystemInterface
 {
@@ -35,8 +38,9 @@ class Snapshot
 {
 public:
 	virtual ~Snapshot() {}
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
+	BFME_TABLE_BASE
+	virtual void crc() = 0;
+	virtual void xfer() = 0;
 	virtual void loadPostProcess() = 0;
 };
 
@@ -58,6 +62,9 @@ public:
 	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?m@Gen_009F28B0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?method@Rva009F2620@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?invoke@Rva009F2630@@QAEXXZ" )
+	BFME_TABLE_SLOT( crc, Snapshot, "?Rva009F27E0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( xfer, Snapshot, "?name@Rva009F27F0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( loadPostProcess, Snapshot, "?bfmeDescribe@Gen_009F2880@@QAEXPAVBfmeFlagTarget@@@Z" )
 };
 
 Rva009F2730Owner::~Rva009F2730Owner()
