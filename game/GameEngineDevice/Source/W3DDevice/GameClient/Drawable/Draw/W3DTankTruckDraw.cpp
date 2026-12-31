@@ -166,14 +166,7 @@ DEBUG_CRASH(("test me, may not work (srj)"));
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankTruckDrawDestructor.cpp
 // ??1W3DTankTruckDraw@@ present-unmatched
-W3DTankTruckDraw::~W3DTankTruckDraw()
-{
-	tossEmitters();
-
-	for (Int i=0; i<MAX_TREADS_PER_TANK; i++)
-		if (m_treads[i].m_robj)
-			REF_PTR_RELEASE(m_treads[i].m_robj);
-}
+// W3DTankTruckDraw::~W3DTankTruckDraw is defined in W3DTankTruckDrawDestructor.cpp (0x00781520).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

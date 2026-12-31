@@ -110,16 +110,7 @@ for the bibs. */
 //=============================================================================
 // byte-exact reconstruction: game/GameEngine/Source/Common/W3DWaypointBufferCtorThunk.cpp
 // ??0W3DWaypointBuffer@@ present-unmatched
-W3DWaypointBuffer::W3DWaypointBuffer(void)
-{
-	m_waypointNodeRobj = WW3DAssetManager::Get_Instance()->Create_Render_Obj( "SCMNode" );
-	m_line = new SegmentedLineClass;
-
-	m_texture = WW3DAssetManager::Get_Instance()->Get_Texture( "EXLaser.tga" );
-
-
-  setDefaultLineStyle();
-}
+// W3DWaypointBuffer::W3DWaypointBuffer is defined in W3DWaypointBufferCtor.cpp (0x007468B0).
 
 //=============================================================================
 // W3DWaypointBuffer::freeBibBuffers

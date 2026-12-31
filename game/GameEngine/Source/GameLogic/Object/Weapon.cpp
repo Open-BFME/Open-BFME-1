@@ -1619,18 +1619,7 @@ WeaponTemplate *WeaponStore::newWeaponTemplate(AsciiString name)
 } 
 
 //-------------------------------------------------------------------------------------------------
-WeaponTemplate *WeaponStore::newOverride(WeaponTemplate *weaponTemplate)
-{
-	if (!weaponTemplate)
-		return NULL;
-	
-	// allocate a new weapon
-	WeaponTemplate *wt = newInstance(WeaponTemplate);
-	(*wt) = (*weaponTemplate);
-	(wt)->friend_setNextTemplate(weaponTemplate);
-	
-	return wt;
-} 
+// WeaponStore::newOverride is defined in WeaponStore_newOverride.cpp (0x001E9AF0). 
 
 //-------------------------------------------------------------------------------------------------
 // Retail WeaponStore::update is the empty body at 0x001E17B0, owned by

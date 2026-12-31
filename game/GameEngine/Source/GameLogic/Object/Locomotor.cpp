@@ -413,10 +413,7 @@ static void parseFrictionPerSec( INI* ini, void * /*instance*/, void *store, con
 	*(Real *)store = fricPerFrame;
 }
 
-__declspec(naked) void INI::parseVelocityReal(INI* ini, void* instance, void* store, const void* userData)
-{
-	__asm { jmp parseFrictionPerSec }
-} 
+// INI::parseVelocityReal is defined in ini.cpp (0x000B9D20). 
 
 //-------------------------------------------------------------------------------------------------
 extern const FieldParse LocomotorTemplateFieldParse[];

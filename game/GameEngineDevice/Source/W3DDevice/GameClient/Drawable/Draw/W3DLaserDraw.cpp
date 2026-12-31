@@ -68,20 +68,7 @@
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDrawModuleDataConstructor.cpp
-W3DLaserDrawModuleData::W3DLaserDrawModuleData()
-{
-	m_innerBeamWidth = 0.0f;         //The total width of beam
-	m_outerBeamWidth = 1.0f;         //The total width of beam
-  m_numBeams = 1;                 //Number of overlapping cylinders that make the beam. 1 beam will just use inner data.
-  m_maxIntensityFrames = 0;				//Laser stays at max intensity for specified time in ms.
-  m_fadeFrames = 0;               //Laser will fade and delete.
-	m_scrollRate = 0.0f;
-	m_tile = false;
-	m_segments = 1;
-	m_arcHeight = 0.0f;
-	m_segmentOverlapRatio = 0.0f;
-	m_tilingScalar = 1.0f;
-}
+// W3DLaserDrawModuleData::W3DLaserDrawModuleData is defined in W3DLaserDrawModuleDataConstructor.cpp (0x00757960).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

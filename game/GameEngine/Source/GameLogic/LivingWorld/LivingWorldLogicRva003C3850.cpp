@@ -219,10 +219,10 @@ class CampaignManager
 {
 };
 
-class Rva003C1A50
+class Gen_003C0F70
 {
 public:
-	void clearTwoVec();
+	void bfmeClear();
 };
 
 class BfmeHostESA
@@ -349,7 +349,7 @@ bool LivingWorldLogic::rva003C3850(LivingWorldRegion * const record)
 		owner->m_currentRegionName.set(value->m_name);
 		TheInGameUI->slot23();
 
-		((Rva003C1A50 *)owner)->clearTwoVec();
+		((Gen_003C0F70 *)owner)->bfmeClear();
 
 		unsigned int count = value->missionObjectiveCount();
 		Rva003C3850VisibleValue initialValue;

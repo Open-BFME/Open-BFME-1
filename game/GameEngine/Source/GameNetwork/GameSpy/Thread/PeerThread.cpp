@@ -511,11 +511,7 @@ static void joinRoomCallback(PEER peer, PEERBool success, PEERJoinResult result,
 //-------------------------------------------------------------------------
 
 // ??0GameSpyPeerMessageQueue@@ present-unmatched
-GameSpyPeerMessageQueue::GameSpyPeerMessageQueue()
-{
-	m_thread = NULL;
-	m_serialAuth = SERIAL_OK;
-}
+// GameSpyPeerMessageQueue::GameSpyPeerMessageQueue is defined in GameSpyPeerMessageQueueConstructor.cpp (0x0064D650).
 
 // ??1GameSpyPeerMessageQueue@@ present-unmatched
 GameSpyPeerMessageQueue::~GameSpyPeerMessageQueue()

@@ -63,22 +63,7 @@
 // GameSpyGameSlot -------------------------------------------
 
 // ??0GameSpyGameSlot@@ present-unmatched
-GameSpyGameSlot::GameSpyGameSlot()
-{
-	GameSlot();
-	m_gameSpyLogin.clear();
-	m_gameSpyLocale.clear();
-	m_profileID = 0;
-	m_wins = 0;
-	m_losses = 0;
-	m_rankPoints = 0;
-	m_favoriteSide = 0;
-	m_pingInt = 0;
-	// Added By Sadullah Nader
-	// Initializations missing and needed
-	m_profileID = 0;
-	m_pingStr.clear();
-}
+// GameSpyGameSlot::GameSpyGameSlot is defined in GameSpyGameSlot_constructor.cpp (0x00638150).
 
 // Helper Functions ----------------------------------------
 /*
@@ -460,18 +445,7 @@ Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverP
 
 // byte-exact reconstruction: game/GameEngine/Source/GameNetwork/GameSpy/GameSpyStagingRoom_ctor.cpp
 // ??0GameSpyStagingRoom@@ present-unmatched
-GameSpyStagingRoom::GameSpyStagingRoom()
-{
-	cleanUpSlotPointers();
-
-	setLocalIP(0);
-	m_transport = NULL;
-
-	m_localName = "localhost";
-
-	m_ladderIP.clear();
-	m_ladderPort = 0;
-}
+// GameSpyStagingRoom::GameSpyStagingRoom is defined in GameSpyStagingRoom_ctor.cpp (0x006385A0).
 
 // BFME starts the slot array at GameSpyStagingRoom+0x58 with a 0x78 stride,
 // where this tree lands it at +0x60 with 0x64. The loop is otherwise retail's

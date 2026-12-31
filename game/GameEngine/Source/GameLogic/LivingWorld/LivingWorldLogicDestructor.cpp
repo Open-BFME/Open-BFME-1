@@ -7,7 +7,9 @@ typedef bool Bool;
 #include "GameEngine/Source/Common/System/subsystem_interface.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 extern "C" __declspec(dllimport) void __cdecl free(void *);
-class Rva003C1A50 { public: void clearTwoVec(); void clearSingleton(); void clearOwned(); };
+class Gen_003C0F70 { public: void bfmeClear(); };
+class Gen_003C0DB0 { public: void bfmeClear(); };
+class Gen_003C0EF0 { public: void bfmeClear(); };
 class LivingWorldRegionManager { public: virtual ~LivingWorldRegionManager(); };
 class Gen_uw_0002a081 { public: ~Gen_uw_0002a081(); char m_00[12]; };
 struct Gen_t_003c0c70_p12cd { char m_00[12]; ~Gen_t_003c0c70_p12cd(); };
@@ -28,9 +30,9 @@ public:
     char m_C4[0x10]; void *m_D4; int m_D8;
 };
 LivingWorldLogic::~LivingWorldLogic() {
-    ((Rva003C1A50*)this)->clearTwoVec();
-    ((Rva003C1A50*)this)->clearSingleton();
-    ((Rva003C1A50*)this)->clearOwned();
+    ((Gen_003C0F70*)this)->bfmeClear();
+    ((Gen_003C0DB0*)this)->bfmeClear();
+    ((Gen_003C0EF0*)this)->bfmeClear();
     delete m_28;
     m_28=0;
     free(m_D4);

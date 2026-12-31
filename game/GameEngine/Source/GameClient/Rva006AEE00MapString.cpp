@@ -227,29 +227,4 @@ public:
 	void *right;
 };
 
-void Rva006AEE00::init()
-{
-	Rva006AEE00ActualSet *actualTree =
-		reinterpret_cast<Rva006AEE00ActualSet *>(&m_tree);
-	if (!actualTree->empty())
-	{
-		actualTree->clear();
-	}
-	Rva006AEE00Tree *tree = &m_tree;
-
-	Rva006AEE00Hashtable::Iterator it =
-		reinterpret_cast<Rva006AEE00Hashtable *>(reinterpret_cast<char *>(this) + 0x70)->begin();
-	Rva006AEE00Hashtable::Node *current = it.current;
-	if (current)
-	{
-		Rva006AEE00Hashtable *table = it.table;
-		while (current)
-		{
-			Rva006AEE00Info *info = current->value.second;
-			if (info->m_lowPassCutoff == 0 && !(info->m_flags & 0x600))
-				tree->insert_unique(*info->getName());
-			current = rva006AEE00Next(current, table);
-		}
-	}
-	m_ready = 1;
-}
+// Rva006AEE00::init is defined in Rva006AEE00Init.cpp (0x006AECE0).

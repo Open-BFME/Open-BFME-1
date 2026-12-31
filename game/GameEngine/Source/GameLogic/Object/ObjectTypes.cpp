@@ -119,10 +119,7 @@ struct BfmeThingFactory { const ThingTemplate *findTemplate(const AsciiString &n
 
 //-------------------------------------------------------------------------------------------------
 // ??0ObjectTypes@@ present-unmatched
-ObjectTypes::ObjectTypes(const AsciiString& listName) : m_listName(listName)
-{
-	// Nada
-}
+// ObjectTypes::ObjectTypes is defined in ObjectTypes_named_ctor_Thunk.cpp (0x001DC260).
 
 // The vector<AsciiString> COMDAT this TU reaches is the _M_insert_overflow copy
 // at 0x00063700 -- the one whose element copy calls StringBase<char>'s

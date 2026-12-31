@@ -217,28 +217,7 @@ GameClient *TheGameClient = NULL;
 
 //-------------------------------------------------------------------------------------------------
 // ??0GameClient@@ present-unmatched
-GameClient::GameClient()
-{
-
-	// zero our translator list
-	for( Int i = 0; i < MAX_CLIENT_TRANSLATORS; i++ )
-		m_translators[ i ] = TRANSLATOR_ID_INVALID;
-	m_numTranslators = 0;
-	m_commandTranslator = NULL;
-
-	// Added By Sadullah Nader
-	// Initializations missing and needed
-	m_drawableTOC.clear();
-	//
-	m_textBearingDrawableList.clear();
-
-	m_frame = 0;
-
-	m_drawableList = NULL;
-
-	m_nextDrawableID = (DrawableID)1;
-	TheDrawGroupInfo = new DrawGroupInfo;
-}
+// GameClient::GameClient is defined in GameClientConstructor00433340.cpp (0x00433340).
 
 //std::vector<std::string>	preloadTextureNamesGlobalHack;
 //std::vector<std::string>	preloadTextureNamesGlobalHack2;

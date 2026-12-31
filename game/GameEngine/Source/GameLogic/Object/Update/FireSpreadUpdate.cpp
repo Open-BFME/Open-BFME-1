@@ -124,9 +124,7 @@ FireSpreadUpdate::FireSpreadUpdate( Thing *thing, const ModuleData* moduleData )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 // ??1FireSpreadUpdate@@UAE@XZ present-unmatched
-FireSpreadUpdate::~FireSpreadUpdate( void )
-{
-}
+// FireSpreadUpdate::~FireSpreadUpdate is defined in FireSpreadUpdateDestructor.cpp (0x00292550).
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

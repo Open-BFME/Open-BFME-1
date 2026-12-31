@@ -80,31 +80,7 @@ const Real CLOSE_ENOUGH_SQR = (CLOSE_ENOUGH * CLOSE_ENOUGH);
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameLogic/Object/Update/MobMemberSlavedUpdateCtorThunk.cpp
 // ??0MobMemberSlavedUpdate@@ present-unmatched
-MobMemberSlavedUpdate::MobMemberSlavedUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
-{
-
-	m_slaver = INVALID_ID;
-	m_framesToWait = GameLogicRandomValue(0,20);
-
-	// MDC: moving to GameLogicRandomValue.  This does not need to be synced, but having it so makes searches *so* much nicer.
-	m_personalColor.red = GameLogicRandomValueReal( 0.2f, 0.4f );
-	m_personalColor.green = GameLogicRandomValueReal( 0.2f, 0.4f );
-	m_personalColor.blue = GameLogicRandomValueReal( 0.2f, 0.4f );
-	
-//	Drawable *myDraw = getObject()->getDrawable();
-//	if ( myDraw )
-//		myDraw->colorTint( &m_personalColor );
-
-	m_mobState = MOB_STATE_NONE;
-	m_primaryVictimID = INVALID_ID;
-	m_squirrellinessRatio = 0;
-	m_isSelfTasking = FALSE;
-	m_catchUpCrisisTimer = 0;
-
-	// MDC: moving to GameLogicRandomValue.  This does not need to be synced, but having it so makes searches *so* much nicer.
-	//getObject()->getDrawable()->setInstanceScale(GameLogicRandomValueReal( 5.0f, 1.5f ));
-
-} 
+// MobMemberSlavedUpdate::MobMemberSlavedUpdate is defined in MobMemberSlavedUpdateCtor.cpp (0x001FB5D0). 
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/MobMemberSlavedUpdateDestructorThunk.cpp

@@ -1709,16 +1709,7 @@ void Parameter::qualify(const AsciiString& qualifier,
 // ******************************** class ScriptAction ***********************************************
 //-------------------------------------------------------------------------------------------------
 // ??0ScriptAction@@ present-unmatched
-ScriptAction::ScriptAction():
-m_actionType(NO_OP),
-m_hasWarnings(false),
-m_numParms(0),
-//Added By Sadullah Nader
-//Initializations inserted
-m_nextAction(NULL)
-//
-{
-}
+// ScriptAction::ScriptAction is defined in ScriptActionProtectedCtorThunk.cpp (0x0034FF60).
 
 // ?setActionType_LocalView@ScriptAction@@QAEXW4ScriptActionType@1@@Z present-unmatched
 void ScriptAction::setActionType(enum ScriptActionType type)

@@ -511,10 +511,7 @@ UnsignedInt NetDestroyPlayerCommandMsg::getPlayerIndex()
 	return m_playerIndex;
 }
 
-void NetDisconnectPlayerCommandMsg::setDisconnectFrame(UnsignedInt v)
-{
-	m_disconnectFrame = v;
-}
+// NetDisconnectPlayerCommandMsg::setDisconnectFrame is defined in NetCommandMsg.cpp (0x00673C90).
 
 UnsignedByte NetDisconnectVoteCommandMsg::getSlot()
 {

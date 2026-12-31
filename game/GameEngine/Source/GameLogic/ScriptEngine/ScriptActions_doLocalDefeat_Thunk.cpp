@@ -102,24 +102,4 @@ private:
 	Bool m_suppressNewWindows;
 };
 
-void ScriptActions::doLocalDefeat()
-{
-	TheScriptEngine->markMPLocalDefeatWindowShown();
-	m_suppressNewWindows = false;
-	TheGameLogic->closeWindows();
-	if (!m_suppressNewWindows && TheVictoryConditions && !localVictoryConditions()->amIObserver())
-	{
-		BfmeDefeatScreenHolder *holder = reinterpret_cast<BfmeGameClient *>(TheGameClient)->m_defeatScreenHolder;
-		if (holder)
-		{
-			AsciiString screen("Gui_DefeatScreen");
-			AsciiString eventName("APT:EndDefeat");
-			GameWindow *existingWindow = holder->m_window;
-			localVictoryConditions()->showScreen(eventName,
-				existingWindow ? existingWindow->m_existingState : false,
-				screen, BfmeDefeatScreenTable);
-		}
-	}
-	TheCampaignManager->m_victorious = false;
-	TheScriptEngine->startCloseWindowTimer();
-}
+// ScriptActions::doLocalDefeat is defined in ScriptActions.cpp (0x002F1EC0).

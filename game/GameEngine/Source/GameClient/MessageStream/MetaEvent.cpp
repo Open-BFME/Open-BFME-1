@@ -545,10 +545,7 @@ GameMessageDisposition MetaEventTranslator::translateGameMessage(const GameMessa
 
 //-------------------------------------------------------------------------------------------------
 // ??0MetaMap@@QAE@XZ present-unmatched
-MetaMap::MetaMap() : 
-	m_metaMaps(NULL)
-{
-}
+// MetaMap::MetaMap is defined in MetaMapDestructor.cpp (0x005B6A80).
 
 //-------------------------------------------------------------------------------------------------
 

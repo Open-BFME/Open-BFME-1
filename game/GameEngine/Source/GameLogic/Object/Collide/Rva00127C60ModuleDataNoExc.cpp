@@ -81,10 +81,4 @@ public:
 };
 
 // ?friend_newModuleData@FireWeaponCollide@@SAPAVModuleData@@PAVINI@@@Z
-ModuleData *FireWeaponCollide::friend_newModuleData(INI *ini)
-{
-	Rva00127C60ModuleData *data = new Rva00127C60ModuleData;
-	if (ini)
-		ini->initFromINIMultiProc(data, &FireWeaponCollideFieldParse);
-	return (ModuleData *)data;
-}
+// FireWeaponCollide::friend_newModuleData is defined in FireWeaponCollideFriendNewModuleDataThunk.cpp (0x00127D00).

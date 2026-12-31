@@ -259,29 +259,12 @@ const FieldParse EvaCheckInfo::s_evaEventInfo[] =
 
 //-------------------------------------------------------------------------------------------------
 // ??0Eva@@ present-unmatched
-Eva::Eva() : 
-	m_localPlayer(NULL),
-	m_previousBuildingCount(0),
-	m_previousUnitCount(0),
-	m_enabled(TRUE)
-{
-
-	for (Int i = 0; i < EVA_COUNT; ++i) {
-		m_shouldPlay[i] = FALSE;
-	}
-}
+// Eva::Eva is defined in EvaConstructor.cpp (0x004271B0).
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/GameClient/EvaDestructor.cpp
 // ??1Eva@@ present-unmatched
-Eva::~Eva()
-{
-	EvaCheckInfoPtrVecIt it;
-	for (it = m_allCheckInfos.begin(); it != m_allCheckInfos.end(); ++it) {
-		if (*it)
-			(*it)->deleteInstance();
-	}
-}
+// Eva::~Eva is defined in EvaDestructor.cpp (0x00426560).
 
 //-------------------------------------------------------------------------------------------------
 // ?init@Eva@@UAEXXZ: retail body is in EvaInit.cpp
