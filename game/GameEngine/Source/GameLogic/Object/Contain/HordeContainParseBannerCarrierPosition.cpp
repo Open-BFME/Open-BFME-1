@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /DWIN32 /MD /EHsc /Oi /Iinputs/reference/shims/iniexception
+// cl: /DNDEBUG /DWIN32 /MD /EHsc /Oi /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/iniexception
 // stlport
 // Open-BFME5: HordeContain BannerCarrierPosition INI field parser, retail
 // 0x0023E280. The HordeContain FieldParse table at 0x010AF710 pairs the

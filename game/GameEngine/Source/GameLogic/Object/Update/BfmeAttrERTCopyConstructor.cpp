@@ -1,5 +1,5 @@
 // ??0BfmeAttrERT@@QAE@ABV0@@Z
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
 #include <vector>
