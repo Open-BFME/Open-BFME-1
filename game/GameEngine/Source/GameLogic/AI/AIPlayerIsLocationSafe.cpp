@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // ?isLocationSafe@AIPlayer@@QAE_NPBUCoord3D@@PBVThingTemplate@@@Z
-// readable body of ?isLocationSafe@AIPlayer@@QAE_NPBUCoord3D@@PBVThingTemplate@@@Z:
-// inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
+// readable body of ?isLocationSafe@AIPlayer@@QAE_NPBUCoord3D@@PBVThingTemplate@@@Z: game/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
+// Reference: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
 //
 // AIPlayer::isLocationSafe, retail 0x00163030, 388 bytes, `ret 8` at +0x181.
 // This is the EXACT body: 388 bytes with no non-relocation byte difference

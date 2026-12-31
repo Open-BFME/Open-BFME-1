@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
-// readable body of ?findParentTemplate@ParticleSystemManager@FXParticleSystem@@QBEPAVParticleSystemTemplate@2@ABVAsciiString@@H@Z:
-// GeneralsMD ParticleSys.cpp (its global-namespace ZH copy stays present-unmatched there).
+// ?findParentTemplate@ParticleSystemManager@FXParticleSystem@@QBEPAVParticleSystemTemplate@2@ABVAsciiString@@H@Z
+// The global-namespace Zero Hour version remains present-unmatched in GeneralsMD ParticleSys.cpp.
 // Retail 0x005CB600 (230 bytes, through RET 8 at +0xE3); ILT 0x00048220 confirms the
 // FXParticleSystem name. The template map sits at +0x9C of the manager (as in
 // ParticleSystemManagerWriteINI.cpp) and m_slaveSystemName at +0x68 of the template

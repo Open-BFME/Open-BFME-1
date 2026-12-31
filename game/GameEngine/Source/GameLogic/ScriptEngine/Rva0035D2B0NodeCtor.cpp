@@ -1,7 +1,7 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWLib
-// readable body of ??0Rva0035D2B0Node@@QAE@XZ: the constructor the ScriptEngine
-// table's addNode (0x0035D2B0) calls through ILT 0x0004213B (thunk target
-// FUN_00754c10).  Retail stores a 4-byte link at +0, then an embedded Script
+// The ScriptEngine table calls ??0Rva0035D2B0Node@@QAE@XZ from addNode
+// (0x0035D2B0) through ILT 0x0004213B (thunk target FUN_00754c10).
+// Retail stores a 4-byte link at +0, then an embedded Script
 // subobject at +4: its vtable is the pinned ??_7Script@@6B@ (0x010E858C) and its
 // member pattern (name/comment/conditionComment, delay, seven booleans
 // 1110111, three pointers, nextScript, warning byte, trailing four dwords)

@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
-// readable body of ??0FireWeaponWhenDeadBehavior@@: this file (the Zero Hour
-// FireWeaponWhenDeadBehavior.cpp view cannot reproduce the BFME tables).
+// This constructor stays separate because the Zero Hour version in
+// FireWeaponWhenDeadBehavior.cpp cannot reproduce the BFME tables.
 // Real C++ for ??0FireWeaponWhenDeadBehavior@@QAE@PAVThing@@PBVModuleData@@@Z,
 // which until s555 was a __declspec(naked) __emit copy of retail.
 //

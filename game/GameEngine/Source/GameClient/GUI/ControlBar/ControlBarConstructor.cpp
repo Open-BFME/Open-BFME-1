@@ -1,4 +1,4 @@
-// readable body of 0x0049D660 (was game/gen_asm/d_00495de0.asm dump ?d_0049d660@@YAXXZ)
+// Recovered from the dump of RVA 0x0049D660 in game/gen_asm/d_00495de0.asm (?d_0049d660@@YAXXZ).
 // cl: /DNDEBUG /DWIN32 /MD /EHsc /O2 /Ob2
 // ??0ControlBar@@QAE@XZ -- ControlBar constructor, 787 B.
 //

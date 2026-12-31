@@ -1,8 +1,8 @@
 // ?computeParticleVelocity@ParticleSystem@@IAE?AUCoord3D@@PBU2@@Z
 // partial score=1.0 date=2026-09-29
 // cl: /DNDEBUG /MD /EHsc
-// readable body of ?computeParticleVelocity@ParticleSystem@@: retail RVA
-// 0x005C3630, 104 bytes, __thiscall with a hidden sret pointer and ret 8.
+// ParticleSystem::computeParticleVelocity occupies 104 bytes at retail RVA
+// 0x005C3630 and uses __thiscall with a hidden sret pointer and ret 8.
 //
 // Identity. The single call target 0x00008814 is an ILT thunk that jumps to
 // the MATCHED body 0x005FAC90, so the callee is the proven thiscall

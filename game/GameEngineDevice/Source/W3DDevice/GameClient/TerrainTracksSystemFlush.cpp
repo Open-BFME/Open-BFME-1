@@ -1,6 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-// readable body of ?flush@TerrainTracksRenderObjClassSystem@@QAEXXZ:
-//   game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainTracks.cpp
+// readable body of ?flush@TerrainTracksRenderObjClassSystem@@QAEXXZ: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainTracks.cpp
 // BFME retail 0x0072FEB0..0x0073030B (892 bytes), the tank-track flush.
 //
 // Ported from the Zero Hour body in W3DTerrainTracks.cpp.  Three BFME

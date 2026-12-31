@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHs-c-
 //
-// readable body of ?addShadow@W3DShadowManager@@QAEPAVShadow@@PAVRenderObjClass@@PAUShadowTypeInfo@2@PAVDrawable@@@Z
-// retail 0x007B76C0, 147 bytes, converted out of game/gen_asm/d_007b14a0.asm.
+// ?addShadow@W3DShadowManager@@QAEPAVShadow@@PAVRenderObjClass@@PAUShadowTypeInfo@2@PAVDrawable@@@Z
+// Recovered 147 bytes at retail RVA 0x007B76C0 from game/gen_asm/d_007b14a0.asm.
 //
 // BFME asks THREE shadow managers, not the two the Zero Hour source asks for.
 // The three receivers are address-proven by the routed targets retail tail-jumps to:
