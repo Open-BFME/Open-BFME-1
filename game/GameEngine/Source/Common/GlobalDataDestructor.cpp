@@ -59,7 +59,7 @@ public:
 // and dtor route through retail's ILT thunks, not AsciiString's real body.
 
 // The m_vertexWaterAvailableMaps[4] array's element dtor is called through the vector destructor
-// iterator (??_M), which needs the REAL ??1BFMERetailAsciiString@@QAE@XZ ILT
+// iterator (??_M), which needs the REAL ??1AsciiString@@QAE@XZ ILT
 // thunk address (0xD828), not releaseBuffer's own address -- so this element
 // spelling stays declare-only and is pinned to that thunk directly, instead
 // of sharing AsciiString's inline releaseBuffer() body.

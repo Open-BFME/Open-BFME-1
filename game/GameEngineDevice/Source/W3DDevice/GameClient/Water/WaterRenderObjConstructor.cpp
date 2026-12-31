@@ -138,8 +138,6 @@ private:
 #include <list>
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib/ascii_string.h
-// (already matched ??0BFMERetailAsciiString@@QAE@PBD@Z @0x888BC0 and
-// ??1BFMERetailAsciiString@@QAE@XZ, both declared only here.)
 #include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // Inline forwarding wrapper: retail computes the receiver (lea ecx) BEFORE

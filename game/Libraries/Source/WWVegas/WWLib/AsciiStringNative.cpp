@@ -112,12 +112,3 @@ void bfme_force_ascii_string_cstr_assign_emission(AsciiString &dst, const char *
     dst = src;
 }
 #pragma auto_inline(on)
-
-// Callers name this body from outside this file differently. A member wrapper would
-// call the body and return, so the jump is written on the symbol itself.
-extern "C" void __cdecl __identifier( "?format@AsciiString@@QAAXV1@ZZ" )();
-// ?format@BFMERetailAsciiString@@QAAXV1@ZZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "?format@BFMERetailAsciiString@@QAAXV1@ZZ" )()
-{
-	__identifier( "?format@AsciiString@@QAAXV1@ZZ" )();
-}

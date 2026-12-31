@@ -3,25 +3,13 @@
 #include "../../../Libraries/Source/WWVegas/WWLib/string_base.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
-// Retail's UnicodeString derives from a StringBase and releases through the
-// base's own releaseBuffer: this site encodes 0x00887940, the 134-byte body
-// functions.csv carries as ?releaseBuffer@?$StringBase@D@@AAEXXZ. Use its
-// public clear() wrapper so the private releaseBuffer member keeps that name.
-class UnicodeString;
-
-class BFMERetailAsciiString
-{
-	friend void __stdcall rva0042f160(UnicodeString other);
-
-private:
-	void releaseBuffer();
-};
-
-class UnicodeString : public BFMERetailAsciiString
+// Retail 0x0042F160 only releases its by-value argument, and calls 0x00887940 for it,
+// StringBase<char>::releaseBuffer. The argument is a narrow string, whatever the ledger's
+// name says; that name stays until a better one is proven.
+class UnicodeString : public StringBase<char>
 {
 };
 
-void __stdcall rva0042f160(UnicodeString other)
+void __stdcall rva0042f160(UnicodeString)
 {
-	reinterpret_cast<StringBase<char> *>(&other)->clear();
 }

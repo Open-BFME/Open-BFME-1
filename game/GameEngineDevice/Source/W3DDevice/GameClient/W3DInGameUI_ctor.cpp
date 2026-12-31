@@ -27,7 +27,7 @@ extern "C" void __identifier("?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z")(
 extern "C" void __identifier("?popupMessage@InGameUI@@UAEXABVAsciiString@@HHHH_N1@Z")() throw(...);
 extern "C" void __identifier("?bfmeGoHC@BfmeThingHC@@QAEXHHHHHH@Z")() throw(...);
 extern "C" void __identifier("?body@Rva0043DEF0Body@@QAAXPBXVUnicodeString@@ZZ")() throw(...);
-extern "C" void __identifier("?rva0043ded0@@YAXPAXVBFMERetailAsciiString@@ZZ")() throw(...);
+extern "C" void __identifier("?rva0043ded0@@YAXPAXVAsciiString@@ZZ")() throw(...);
 extern "C" void __identifier("?body@Rva0043DEE0Body@@QAAXVUnicodeString@@ZZ")() throw(...);
 extern "C" void __identifier("?messageColor@InGameUI@@UAAXPBURGBColor@@VUnicodeString@@ZZ")() throw(...);
 extern "C" void __identifier("?message@InGameUI@@UAAXVAsciiString@@ZZ")() throw(...);
@@ -291,7 +291,7 @@ public:
 	BFME_TABLE_SLOT( ui9, InGameUI, "?popupMessage@InGameUI@@UAEXABVAsciiString@@HHHH_N1@Z" )
 	BFME_TABLE_SLOT( ui10, InGameUI, "?bfmeGoHC@BfmeThingHC@@QAEXHHHHHH@Z" )
 	BFME_TABLE_SLOT( ui11, InGameUI, "?body@Rva0043DEF0Body@@QAAXPBXVUnicodeString@@ZZ" )
-	BFME_TABLE_SLOT( ui12, InGameUI, "?rva0043ded0@@YAXPAXVBFMERetailAsciiString@@ZZ" )
+	BFME_TABLE_SLOT( ui12, InGameUI, "?rva0043ded0@@YAXPAXVAsciiString@@ZZ" )
 	BFME_TABLE_SLOT( ui13, InGameUI, "?body@Rva0043DEE0Body@@QAAXVUnicodeString@@ZZ" )
 	BFME_TABLE_SLOT( ui14, InGameUI, "?messageColor@InGameUI@@UAAXPBURGBColor@@VUnicodeString@@ZZ" )
 	BFME_TABLE_SLOT( ui15, InGameUI, "?message@InGameUI@@UAAXVAsciiString@@ZZ" )

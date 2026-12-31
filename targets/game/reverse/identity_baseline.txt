@@ -2208,7 +2208,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00887940 ?freeBytes@AsciiString@@AAEXXZ
 @ one_identity.surplus 0x00887940 ?releaseBuffer@?$StringBase@D@@AAEXXZ
 @ one_identity.surplus 0x00887940 ?releaseBuffer@AsciiString@@IAEXXZ
-@ one_identity.surplus 0x00887940 ?releaseBuffer@BFMERetailAsciiString@@AAEXXZ
 @ one_identity.surplus 0x00887B60 ??0?$StringBase@D@@AAE@ABV0@@Z
 @ one_identity.surplus 0x00887B60 ??0?$list@PAVFXNugget@@V?$allocator@PAVFXNugget@@@_STL@@@_STL@@QAE@ABV01@@Z
 @ one_identity.surplus 0x00887B60 ??0BuddyInfo@@QAE@ABV0@@Z
@@ -2222,8 +2221,6 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00887D20 ?set@RetailLayoutString@@QAEXPBDH@Z
 @ one_identity.surplus 0x008881D0 ??1?$_List_base@UICoord2D@@V?$allocator@UICoord2D@@@_STL@@@_STL@@QAE@XZ
 @ one_identity.surplus 0x008881D0 ?releaseBuffer@?$StringBase@G@@AAEXXZ
-@ one_identity.surplus 0x00888BC0 ??0?$StringBase@D@@AAE@PBD@Z
-@ one_identity.surplus 0x00888BC0 ??0BFMERetailAsciiString@@QAE@PBD@Z
 @ one_identity.surplus 0x00888D50 ?format@?$StringBase@D@@QAAXPBDZZ
 @ one_identity.surplus 0x00888D50 ?format@AsciiString@@QAAXPBDZZ
 @ one_identity.surplus 0x00888D50 ?format@UnicodeString@@QAAXPBGZZ
@@ -2498,4 +2495,4 @@ null_reloc.max_unreadable = 1000
 @ one_identity.surplus 0x00C6E270 _$E4
 @ one_identity.surplus 0x00C6E270 _$E7
 @ size_outlier.indicted getClassMemoryPool ObjectDefectionHelper
-one_identity.surplus = 2017
+one_identity.surplus = 2015
