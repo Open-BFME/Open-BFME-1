@@ -7,7 +7,36 @@
 // _bstr_t::Data_t::Release at 0x00958BF0 independently matches the native
 // 70-byte InterlockedDecrement / string-buffer destruction implementation.
 #include <objbase.h>
+#include <ole2.h>
+#define _INC_COMUTIL
+class _variant_t;
 #include <comip.h>
+// Match WebBrowserComWrappers.cpp so this TU reuses the out-of-line _bstr_t ctor/dtor
+// instead of emitting duplicate ??0_bstr_t@@QAE@PBD@Z or wrong Data_t::Release (30f349af5f16).
+class BfmeThingVGP
+{
+public:
+	void *m_bfme00;
+	void *m_bfme04;
+	int m_bfme08;
+	int bfmeGoVGP() throw();
+};
+
+class _bstr_t
+{
+public:
+	BfmeThingVGP *m_data;
+	_bstr_t(const char *value);
+	~_bstr_t() throw()
+	{
+		if (m_data)
+			m_data->bfmeGoVGP();
+	}
+	operator BSTR() const throw()
+	{
+		return m_data ? (BSTR)m_data->m_bfme00 : 0;
+	}
+};
 extern void __stdcall _com_issue_errorex(HRESULT,IUnknown *,const IID &);
 struct __declspec(uuid("ee883b17-0778-4b18-a12b-e44c0d298412")) IFEBrowserEngine2 : IDispatch {
     virtual HRESULT __stdcall raw_Initialize(long *) = 0;
