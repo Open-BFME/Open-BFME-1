@@ -52,7 +52,86 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-#include "GameClient/DebugDisplay.h"
+#include "../../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z")() throw(...);
+extern "C" void __identifier("?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_005bd0d0@@QAEHXZ")() throw(...);
+extern "C" void __identifier("?get@Rva005BD0E0Field@@QBEIXZ")() throw(...);
+extern "C" void __identifier("?m@Gen_005bd0f0@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_005bd100@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?m@Gen_005bd110@@QAEXH@Z")() throw(...);
+
+// Local BFME vtable layout matching retail 0x0110F898 (12 slots) and 0x0110F8D4 (13 slots)
+// without modifying the shared GameClient/DebugDisplay.h header.
+class DebugDisplayInterface
+{
+public:
+	enum Color
+	{
+		WHITE,
+		BLACK,
+		YELLOW,
+		RED,
+		GREEN,
+		BLUE,
+		NUM_COLORS
+	};
+
+	BFME_TABLE_BASE
+	virtual ~DebugDisplayInterface() {}
+	virtual void ddSlot01() = 0;
+	virtual void ddSlot02() = 0;
+	virtual void setCursorPos( Int x, Int y ) = 0;
+	virtual Int  getCursorXPos( void ) = 0;
+	virtual Int  getCursorYPos( void ) = 0;
+	virtual void ddSlot06() = 0;
+	virtual void ddSlot07() = 0;
+	virtual void ddSlot08() = 0;
+	virtual void ddSlot09() = 0;
+	virtual void ddSlot10() = 0;
+	virtual void reset( void ) = 0;
+};
+
+class DebugDisplay : public DebugDisplayInterface
+{
+public:
+	DebugDisplay();
+	virtual ~DebugDisplay() {}
+
+	BFME_TABLE_SLOT(ddSlot01, DebugDisplayInterface, "?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z")
+	BFME_TABLE_SLOT(ddSlot02, DebugDisplayInterface, "?bfmeWriteFP@BfmeThingFP@@QAEXPBD@Z")
+	virtual void setCursorPos( Int x, Int y );
+	virtual Int  getCursorXPos( void );
+	virtual Int  getCursorYPos( void );
+	BFME_TABLE_SLOT(ddSlot06, DebugDisplayInterface, "?m@Gen_005bd0d0@@QAEHXZ")
+	BFME_TABLE_SLOT(ddSlot07, DebugDisplayInterface, "?get@Rva005BD0E0Field@@QBEIXZ")
+	BFME_TABLE_SLOT(ddSlot08, DebugDisplayInterface, "?m@Gen_005bd0f0@@QAEXH@Z")
+	BFME_TABLE_SLOT(ddSlot09, DebugDisplayInterface, "?m@Gen_005bd100@@QAEXH@Z")
+	BFME_TABLE_SLOT(ddSlot10, DebugDisplayInterface, "?m@Gen_005bd110@@QAEXH@Z")
+	virtual void reset( void );
+
+protected:
+	virtual void drawText( Int x, Int y, Char *text ) = 0;
+
+public:
+
+	// Kept non-virtual locally so they do not alter the retail 13-slot vtable.
+	void printf( Char *format, ... );
+	Int  getWidth( void );
+	Int  getHeight( void );
+	void setTextColor( Color color );
+	void setRightMargin( Int rightPos );
+	void setLeftMargin( Int leftPos );
+
+protected:
+	Color m_textColor;
+	Int   m_xPos;
+	Int   m_yPos;
+	Int   m_width;
+	Int   m_height;
+	Int   m_rightMargin;
+	Int   m_leftMargin;
+};
 
 //----------------------------------------------------------------------------
 //         Externals                                                     
