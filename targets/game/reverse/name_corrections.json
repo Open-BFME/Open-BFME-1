@@ -28040,5 +28040,305 @@
   "after_sha256": "fda0e578c6df9897ad6b7e5f45222376359ec78f9238af1fd2c46b882dd9e1c0",
   "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md",
   "reason": "Both 008B2B10 and 008B2B70 still call TheBfmeFree at VA 01337830. The separate allocation callback at VA 01337828 cannot be its replacement."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AddValues008C8500.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_data",
+  "new_name": "m_field8",
+  "before_sha256": "4090195a7ea9ecc893681fa5d1590f0b6b8165fd1d6f87e9dffe5853cd8f191b",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Rva008C3B60Node still holds the string data pointer m_data at +8. The m_field8 field belongs to Rva8CE530Context and receives a resolved value."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AddValues008C8500.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_next",
+  "new_name": "m_fieldC",
+  "before_sha256": "4090195a7ea9ecc893681fa5d1590f0b6b8165fd1d6f87e9dffe5853cd8f191b",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Rva008C3B60Node still links through m_next at +0x0C. The m_fieldC field belongs to Rva8CE530Context and holds the operand read from the instruction stream."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterBitAnd.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptInteger",
+  "new_name": "Rva8D0D80Result",
+  "before_sha256": "150e44a05de19b268b89070ed6ed6cf7d23c4c27aa18cad159a77a3966bf8872",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Bitwise handlers still call AptInteger::Create. Rva8D0D80Result is the result type on the separate object creation path."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterPush.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptValue",
+  "new_name": "Rva008B2EA0Node",
+  "before_sha256": "1149aadd383996266316738555dd3b14b9808d9898e51ac04f8558bb7f8048af",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The push handler still reads AptValue pointers, including the register and constant arrays. Rva008B2EA0Node is the distinct node with an append method."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/BfmeConv1231.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "toInteger",
+  "new_name": "bfmeIsKind",
+  "before_sha256": "c745dca1395a727901055c99409db88945237307f7d9c7879e794077e0163618",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "bfmeGo1231 still calls AptValue::toInteger on the top operand. Gen_008C5E80::bfmeIsKind is a separate predicate in the pre-existing object creation path."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/PushStringFusedOps008CEB20.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130String",
+  "new_name": "Rva008CCED0BytecodeRunnerValue",
+  "before_sha256": "87f89eae2ddff4f493d9dff129c9768f945ff5875064679310785b3f3d47a91a",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The handler still uses Rva8CD130String for its string value. Rva008CCED0BytecodeRunnerValue is the pre-existing stack value view of the bytecode runner."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/ResolveOperand008CE430.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "EAStringC",
+  "new_name": "BfmeF1034",
+  "before_sha256": "6659ba7bd58418681fbb97b82b128ae8b2a82ce837a2e198073cce90487acb8c",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The parent path resolver still calls EAStringC::TrimRight. BfmeF1034 is the label lookup table in the GoToLabel timeline."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/ResolveTopName008CD210.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130String",
+  "new_name": "Rva008CAAE0String",
+  "before_sha256": "03bb100e47a2bbaf0248995719078ce91ad82dc5d8361db74a84c293fb43c965",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "resolveTopName008CD210 still requests the name into Rva8CD130String. Rva008CAAE0String serves the separate CallFrame action."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/ResolveTopName008CD210.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130StringBlock",
+  "new_name": "Rva008CAAE0StringBlock",
+  "before_sha256": "03bb100e47a2bbaf0248995719078ce91ad82dc5d8361db74a84c293fb43c965",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The short string header view in 0x008CD210 is covered by BfmeStringData3AF0. The length test still reads +2 through Rva8CD130String::m_data. Rva008CAAE0StringBlock is the existing separate CallFrame header."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008C9B70StackString.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "toInteger",
+  "new_name": "bfmeTest1220",
+  "before_sha256": "acd3add06eefa33db7fe803dd0146ffab0519ed08a8d78366abeb567b49899a1",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The unused declaration of AptValue::toInteger in the string handler is now shared with the numeric handlers. BfmeNode1220::bfmeTest1220 performs a separate two-argument lookup."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008D1540ConvertPairDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptActionInterpreter",
+  "new_name": "Rva8CCED0IdleHook",
+  "before_sha256": "e966962eb1dbf5ad45bc109c4c2416d16bb910b13b52e83f4f5ebecb83313ade",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The handler at 0x008D1540 still calls AptActionInterpreter::_createObject. Rva8CCED0IdleHook handles the registry drain on a different path."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva8CEE00CursorDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CEE00Handler",
+  "new_name": "Rva008CEDA0Value",
+  "before_sha256": "bd63c45c261c97719f7737d8bacd48d12f5459711fc35d50c0aee1c9abfb09a1",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The constant table at +0x60 in Rva8CEE00State still contains Rva8CEE00Handler pointers. Rva008CEDA0Value belongs to the handler at 0x008CEDA0."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva8CEE00CursorDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CEE00State",
+  "new_name": "Rva008CEDA0Value",
+  "before_sha256": "bd63c45c261c97719f7737d8bacd48d12f5459711fc35d50c0aee1c9abfb09a1",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The 0x008CEE00 cursor dispatch still takes Rva8CEE00State and passes it to rva8CDE50Continue. Rva008CEDA0Value is a stack element in a different handler."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva8CEE00CursorDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_gap",
+  "new_name": "m_pad0C",
+  "before_sha256": "bd63c45c261c97719f7737d8bacd48d12f5459711fc35d50c0aee1c9abfb09a1",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Rva8CEE00State retains m_gap from +0x24 to +0x60 after accounting for the scope stack at +0x18. The m_pad0C padding belongs to Rva008CEDA0State."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/StringLiteralPush008CB050.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130String",
+  "new_name": "Rva008CCED0BytecodeRunnerValue",
+  "before_sha256": "2aeacd58340ede0b1a807da0bcc9a164c5d73b830d5bdb6db1d6a0c532c1899c",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "The handler still uses Rva8CD130String for its string value. Rva008CCED0BytecodeRunnerValue is the pre-existing stack value view of the bytecode runner."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/TraceRva008C7D30.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "g_bfmeSlot04VB",
+  "new_name": "Rva008C5D70Alloc",
+  "before_sha256": "cea985c6e68a2ec0bf4ba78260e0bd5099806ca3847dcffdd6bf28a21792a8b8",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Trace still invokes the formatted output callback g_bfmeSlot04VB. The separate allocation callback Rva008C5D70Alloc takes a byte count."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/TraceRva008C7D30.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_data",
+  "new_name": "m_field8",
+  "before_sha256": "cea985c6e68a2ec0bf4ba78260e0bd5099806ca3847dcffdd6bf28a21792a8b8",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Rva008C3B60Node still holds the string data pointer m_data at +8. The m_field8 field belongs to Rva8CE530Context and receives a resolved value."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/TraceRva008C7D30.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_next",
+  "new_name": "m_fieldC",
+  "before_sha256": "cea985c6e68a2ec0bf4ba78260e0bd5099806ca3847dcffdd6bf28a21792a8b8",
+  "after_sha256": "272d571a5d3f511d9457d9ac2858380457e27ecdf49437e755ae0a0f3ea4c2a2",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge.md",
+  "reason": "Rva008C3B60Node still links through m_next at +0x0C. The m_fieldC field belongs to Rva8CE530Context and holds the operand read from the instruction stream."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AppendStackArray008B96A0.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptArray.cpp",
+  "old_name": "field00",
+  "new_name": "m_bfmePad08",
+  "before_sha256": "3793906fb837a2f89426868494f6d482504a4b43087dc7b2fbb0512d8d4ca177",
+  "after_sha256": "aa16d1a9c4011031614e79a3b0b7e9d75d6d330bd1c7f7fa289481a83c75926a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The old BfmeN1242 byte array covered +0 through +0x1F. The shared declaration retains the words at +0 and +4 and covers only +8 through +0x1F with m_bfmePad08. The elements pointer is still at +0x20."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCAssign.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_uHash",
+  "new_name": "m_hash",
+  "before_sha256": "df48fd876e38fb975e90a67480866ea13fbe6b0ee208145640b412c1c755287a",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The final halfword at +6 in the shared EAStringData is hash. The assignment at 0x008A0480 copies that halfword. The m_hash declaration belongs to the distinct UTF-8 cursor view at 0x0089F810."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCAssignCodepoint.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_maxSize",
+  "new_name": "BfmeUtf8String008A01F0",
+  "before_sha256": "48e549c0b6a7641a854eeed7980b94a0b3c34b603187deb54a36c2fe39fecf48",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The capacity word remains EAStringData::maxSize at +4. BfmeUtf8String008A01F0 is the uppercase conversion wrapper and has no capacity member of its own."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCAssignCodepoint.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_size",
+  "new_name": "Rva8CD130String",
+  "before_sha256": "48e549c0b6a7641a854eeed7980b94a0b3c34b603187deb54a36c2fe39fecf48",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The four paths of setCodepoint0089DE40 still write the length to EAStringData::size at +2. Rva8CD130String is a separate string view used by find0089FF80."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCFirstOf.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "Mid",
+  "new_name": "rva0089F0E0",
+  "before_sha256": "9641df9aea5f6ae888d18fdf4fc2e76a5e6429f38c9f45586d384c539d202179",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "Both Mid overloads remain defined. The call here still reaches the one-argument Mid. The function at 0x0089F0E0 constructs a suffix and has its own independent ledger row."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCFirstOf.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "StringDataC",
+  "new_name": "Rva8CD130String",
+  "before_sha256": "9641df9aea5f6ae888d18fdf4fc2e76a5e6429f38c9f45586d384c539d202179",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "EAStringC::StringDataC is still declared and types the empty string global. Rva8CD130String has a separate append and find interface."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCStripPrefix.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "Mid",
+  "new_name": "rva0089F0E0",
+  "before_sha256": "18d243318b7dce453b8395e0e3b1f45f095f85260864d36ae06f87a0ff952274",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "Both Mid overloads remain defined. The call here still reaches the one-argument Mid. The function at 0x0089F0E0 constructs a suffix and has its own independent ledger row."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCStripPrefix.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_uHash",
+  "new_name": "m_hash",
+  "before_sha256": "18d243318b7dce453b8395e0e3b1f45f095f85260864d36ae06f87a0ff952274",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The final halfword at +6 in the shared EAStringData is hash. The assignment at 0x008A0480 copies that halfword. The m_hash declaration belongs to the distinct UTF-8 cursor view at 0x0089F810."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCTrimRight.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "Left",
+  "new_name": "rva0089F0E0",
+  "before_sha256": "301e37d31cb02af993d5fbaa36de886445b58661ddcc669abb60dafec2624fb2",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "TrimRight at 0x0089F530 still calls Left at 0x0089F010. The suffix function at 0x0089F0E0 has an independent entry and was never that callee."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCTrimRight.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_uHash",
+  "new_name": "m_hash",
+  "before_sha256": "301e37d31cb02af993d5fbaa36de886445b58661ddcc669abb60dafec2624fb2",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The final halfword at +6 in the shared EAStringData is hash. The assignment at 0x008A0480 copies that halfword. The m_hash declaration belongs to the distinct UTF-8 cursor view at 0x0089F810."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCUtf8Initialize008A0320.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_flags",
+  "new_name": "m_hash",
+  "before_sha256": "88d4465a8de25526841f2b2276e996376353df2f6631f63aa86fed2b010288f2",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "UTF8_Initialize008A0320 clears the last halfword of the same eight-byte header at +6. The destination spells this slot EAStringData::hash. The separate m_hash member belongs to the cursor view. The clear alone does not establish the meaning of this word."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAStringCase.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "m_uHash",
+  "new_name": "m_hash",
+  "before_sha256": "2cd9077981ef89a6d14f5c3a5e7b037cc9250e20de07457b7c8c4c230b902473",
+  "after_sha256": "d3f769e75e4456c9da24324a28d2f935311d535ae133fa5d7f833ff1f2dc37d4",
+  "evidence": "targets/game/reverse/identity_evidence/apt-array-string-merge.md",
+  "reason": "The final halfword at +6 in the shared EAStringData is hash. The assignment at 0x008A0480 copies that halfword. The m_hash declaration belongs to the distinct UTF-8 cursor view at 0x0089F810."
  }
 ]

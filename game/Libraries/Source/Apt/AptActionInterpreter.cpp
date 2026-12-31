@@ -1,6 +1,7 @@
 #include "Rva89ACB0Holder.h"
 
 #include <math.h>
+#include <string.h>
 
 extern "C" int __cdecl _strcmpi(const char *, const char *);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned);
@@ -31,6 +32,8 @@ class EAStringC
 public:
 	class StringDataC;
 	~EAStringC();
+	EAStringC &TrimRight(const char *);
+	int rva0089EEF0(int start, int count);
 
 private:
 	StringDataC *m_pData;
@@ -122,11 +125,22 @@ struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
 
 class Rva00899770;
-class BfmeStrVKI;
-struct Rva008AE770Stack
+class Rva8CD130Value;
+class Rva008AE770Stack
 {
 public:
+	int m_count;
+	int m_unknown04;
+	Rva8CD130Value **m_entries;
 	Rva00899770 *createString(void *, int, BfmeStrVKI *, int, int, int);
+	Rva00899770 *createStringFrom(void *const &value, int const &scope, BfmeStrVKI *name, int a, int b, int c)
+	{
+		return createString(value, scope, name, a, b, c);
+	}
+	Rva00899770 *createStringFrom(void *const &value, void *const &scope, BfmeStrVKI *name, int a, int b, int c)
+	{
+		return createString(value, (int)scope, name, a, b, c);
+	}
 };
 
 class BfmeA1232
@@ -261,7 +275,6 @@ struct Rva8CF1B0StringBlock { unsigned short m_refs; };
 // The Apt allocator-hook pair pointer at VA 0x01337A30, defined once by
 // game/Libraries/Source/Apt/Apt.cpp.  Slot +4 is the deallocator this TU calls;
 // the view below is the TU-local spelling of that second slot.
-struct BfmeStringPool3AF0;
 extern struct BfmeStringPool3AF0 *g_rva01337A30AllocPair;
 
 struct Rva01337A30PoolView
@@ -286,7 +299,6 @@ public:
 };
 
 class Rva8CD130String;
-class Rva8CD130Value;
 // 0x008CC690 has no converted body yet: symbols.csv names it as the Apt stack
 // append helper this TU's interpreter calls, and the retail bytes are already
 // in the link as the gen-dump row ?d_008cc690@@YAXXZ (687 B,
@@ -303,6 +315,9 @@ class Rva8CD130Value;
 class Rva8CD130State
 {
 public:
+	int m_count;
+	int m_unused;
+	Rva8CD130Value **m_stack;
 	void append(void *context, void *scope, Rva8CD130String *name,
 		Rva8CD130Value *value, int a, int b, int c);
 };
@@ -335,8 +350,6 @@ struct Rva8CF1B0Record
 	unsigned char m_slot;
 	const char *m_name;
 };
-
-class AptValue;
 
 void rva8CF1B0ProcessRecord(Rva8CF1B0State *state, Rva8CF1B0Cursor *cursor)
 {
@@ -439,6 +452,14 @@ private:
 	BfmeStringData3AF0 *m_data;
 };
 
+class BfmeTab1024
+{
+public:
+	int bfmeFind1024(int key);
+};
+struct AptStringData;
+struct Rva008C5A60Timeline;
+struct StringHandle008C8840;
 class AptPrototypeLink;
 class Rva008CAAE0String;
 class AptValue
@@ -461,6 +482,8 @@ public:
 	virtual void slot14();
 	virtual void slot15();
 	virtual void consumeArray(AptPrototypeLink **items, int count);
+	virtual void slot17();
+	virtual bool slot18(int);
 
 	int toInteger() const;
 	float toNumber();
@@ -478,9 +501,32 @@ public:
 		return *(Rva008CAAE0String *)((char *)(type == 1 ? this : m_stringObject) + 8);
 	}
 
-	unsigned int m_valueBits;
-	char m_pad08[0x18];
+	union { unsigned int m_valueBits; struct { unsigned m_type:6; unsigned m_bits06:9; unsigned m_valid15:1; }; };
+	union
+	{
+		int m_index;
+		AptStringData *m_string;
+		BfmeTab1024 m_08;
+	};
+	char m_pad0C[0x20 - 0x0c];
 	AptValue *m_stringObject;
+	char m_pad24[0x50 - 0x24];
+	Rva008C5A60Timeline *m_timeline;
+
+	bool isSprite() const { int kind = getType(); return kind >= 12 && kind <= 19 && !isUndefined(); }
+
+	unsigned int getType() const { return m_valueBits & 0x3f; }
+	__forceinline bool isInteger() const { return getType() == 7 && !isUndefined(); }
+	__forceinline bool isFloat() const { bool undefined = isUndefined(); return m_type == 6 && !undefined; }
+	AptValue *stringValue() { return getType() == 1 ? this : m_stringObject; }
+	AptStringData *stringData() { return m_string; }
+	bool rva00898480Check();
+	bool isString() const { return (getType() == 1 || getType() == 42) && !isUndefined(); }
+	__forceinline bool isType(int kind) const { return getType() == kind && !isUndefined(); }
+	__forceinline const StringHandle008C8840 &text() const
+	{
+		return *(const StringHandle008C8840 *)&(getType() == 1 ? this : m_stringObject)->m_string;
+	}
 };
 
 class AptPrototypeLink
@@ -748,7 +794,6 @@ struct AptObjectHash
 	unsigned char m_unknown00[0x0c];
 	AptTaggedObjectPtr m_prototype;
 };
-class BfmeTaggedItem;
 
 struct AptCreatedObject : AptValueMethods
 {
@@ -766,8 +811,6 @@ struct AptCreatedObject : AptValueMethods
 	unsigned m_state;
 };
 
-class Rva00899770;
-
 struct AptOperandStack
 {
 	__forceinline void pop()
@@ -777,10 +820,25 @@ struct AptOperandStack
 	}
 	int m_count;
 	int m_capacity;
-	AptCreatedObject **m_values;
+	AptValue **m_values;
 };
 
 class AptObject;
+
+struct Rva8CD490Holder;
+class Rva8CCCE0Value
+{
+public:
+	virtual void addRef();
+	virtual void release();
+	unsigned m_flags;
+	char m_gap[0x44];
+	union
+	{
+		Rva8CD490Holder *m_holder;
+		Rva8CCCE0Value *m_4C;
+	};
+};
 
 class AptActionInterpreter
 {
@@ -792,23 +850,63 @@ public:
 		void *m_scope;
 	};
 
+	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionToggleQuality(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionStopSounds(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionWaitForFrame(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionGotoLabel(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C6E20(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C6EE0(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C7060(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C6FA0(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionEquals(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionLessThan(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C72D0(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C73B0(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C7BF0(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionRandom(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C8160(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void rva008C8350StackBuiltin(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionSwap(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionBitAnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionBitOr(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionBitXor(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionBitLShift(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionBitRShift(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008CA3A0(AptActionInterpreter *, LocalContextT *);
+	static void _FunctionAptActionGotoFrame(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionStoreRegister(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionPush(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008CB3C0(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionRva008CAAE0(
 		AptActionInterpreter *interpreter, LocalContextT *context);
 
 	static void _FunctionAptActionImplementsOp(
 		AptActionInterpreter *interpreter, LocalContextT *context);
-	AptValue *At(int index) { return (AptValue *)m_stack.m_values[m_stack.m_count - index - 1]; }
+	AptValue *At(int index) { return m_stack.m_values[m_stack.m_count - index - 1]; }
 	void popValues(int count) { ((BfmeA1232 *)this)->bfmePop1232(count); }
 	AptObject *_createObject(AptValue *context, AptValue *with, const EAStringC *className, int nParams,
 	                         bool runConstructor);
 
 private:
-	__forceinline AptCreatedObject *object(int n) { return m_stack.m_values[m_stack.m_count - n]; }
-	__forceinline AptValue *value(int n) { return (AptValue *)m_stack.m_values[m_stack.m_count - n]; }
+	__forceinline AptCreatedObject *object(int n) { return (AptCreatedObject *)m_stack.m_values[m_stack.m_count - n]; }
+	__forceinline AptValue *value(int n) { return m_stack.m_values[m_stack.m_count - n]; }
 
 	AptOperandStack m_stack;
 	unsigned char m_unknown0C[0x30 - 0x0c];
 	AptOperandStack m_constructed;
+	char m_unknown3C[0x54 - 0x3c];
+	AptValue **m_registers54;
+	AptValue **m_registers58;
+	char m_pad5C[4];
+	AptValue **m_constants;
+
+	void push(AptValue *value)
+	{
+		m_stack.m_values[m_stack.m_count++] = value;
+		if (!value->GetMaxRefCountHit())
+			value->addRef();
+	}
 };
 
 void AptActionInterpreter::_FunctionAptActionImplementsOp(
@@ -841,8 +939,6 @@ void AptActionInterpreter::_FunctionAptActionImplementsOp(
 // pops a frame label or number and runs that frame's actions on the calling instance.
 
 struct Rva008CAAE0StringBlock { unsigned short m_refs; };
-
-struct BfmeStringPool3AF0;
 
 class Rva008CAAE0String
 {
@@ -941,8 +1037,6 @@ struct Rva8CD520StringBlock { unsigned short m_refs; };
 // 0x008CD5E6 loads the allocation pair at VA 0x01337A30, then calls
 // its second slot with one pointer and caller cleanup. Both have owners.
 
-struct BfmeStringPool3AF0;
-
 class Rva8CD520String
 {
 public:
@@ -986,9 +1080,6 @@ public:
 	union { Rva8CD520Value *m_inner; float m_x; };
 	float m_y;
 };
-
-class BfmeStrVKI;
-class Rva00899770;
 
 class Rva8CD520State
 {
@@ -1073,10 +1164,25 @@ void rva8CD520ConfigureState(Rva8CD520State *state, Rva8CD520Context *context)
 // Caller contract: PushOperandContinue008CE9E0.cpp.
 // String handles and hub ABI: docs/analysis/0x008985c0.md.
 
-class BfmeStrVKI;
 class BfmeStrVKK { public: void bfmeTruncVKK(unsigned); };
 class Rva8CD130String {
 public:
+    __forceinline const char *text() const { return (const char *)(m_data + 1); }
+    __forceinline bool operator==(const Rva8CD130String &other) const
+    {
+        int left = m_data->m_length;
+        return left == other.m_data->m_length && (m_data == other.m_data || memcmp(m_data + 1, other.m_data + 1, left) == 0);
+    }
+    Rva8CD130String &operator=(const Rva8CD130String &source)
+    {
+        ++source.m_data->m_refCount;
+        BfmeStringData3AF0 *old = m_data;
+        if (--old->m_refCount == 0) g_rva01337A30AllocPair->free(old);
+        m_data = source.m_data;
+        return *this;
+    }
+    Rva8CD130String(const char *text) { ((BfmeStrVKI *)this)->bfmeSetVKI(text); }
+    Rva8CD130String(const Rva8CD130String &other) : m_data(other.m_data) { ++m_data->m_refCount; }
     Rva8CD130String &rva0089EA60Append(const char *text);
     __forceinline Rva8CD130String() { m_data=&g_bfmeDefaultString1284; ++m_data->m_refCount; }
     __forceinline ~Rva8CD130String() {
@@ -1085,7 +1191,6 @@ public:
     }
     BfmeStringData3AF0 *m_data;
 };
-class Rva8CD130Value;
 struct Rva008CDE50Link {
     unsigned m_unknown00, m_unknown04, m_tagged08;
     __forceinline Rva8CD130Value *target() const {
@@ -1111,6 +1216,12 @@ public:
     unsigned char m_unknown0C[0x14];
     Rva8CD130Value *m_indirect;
     void getName(Rva8CD130String *);
+    __forceinline void addRef() { rva008CDE50Slot00(); }
+    __forceinline bool isType(int t) const { return (m_flags & 63) == t && !undefined(); }
+    Rva8CD130String &string() { return ((m_flags & 63) == 1 ? this : m_indirect)->m_string; }
+    __forceinline void release() { rva008CDE50Slot04(); }
+    __forceinline bool maxRefCountHit() const { return retained(); }
+    __forceinline bool isUndefined() const { return undefined(); }
     __forceinline bool undefined() const { return (~(m_flags>>15)&1)!=0; }
     __forceinline int type() const { return m_flags&0x3f; }
     __forceinline bool isArray() const { return type()==22; }
@@ -1122,7 +1233,6 @@ public:
 };
 
 class Gen_008B8E50 { public: int bfmeAt(int) const; };
-class Rva00899770;
 
 struct Rva008CDE50ScopeStack {
     int m_count;
@@ -1130,6 +1240,7 @@ struct Rva008CDE50ScopeStack {
     Rva8CD130Value **m_entries;
     __forceinline Rva8CD130Value *at(int i) const { return m_entries[m_count-1-i]; }
 };
+class Rva8CEE00Handler;
 class Rva8CEE00State {
 public:
     int m_count;
@@ -1137,6 +1248,8 @@ public:
     Rva8CD130Value **m_entries;
     unsigned char m_unknown0C[0x0C];
     Rva008CDE50ScopeStack m_scopes;
+    char m_gap[0x60 - 0x24];
+    Rva8CEE00Handler **m_table;
     __forceinline Rva8CD130Value *at(int i) const { return m_entries[m_count-1-i]; }
     __forceinline void pop(int n) {
         for (int i=1;i<=n;++i) {
@@ -1183,7 +1296,16 @@ __forceinline void Rva00899560Pool::addOrClear(Rva008A9B00 *obj)
 	++*pcount;
 }
 
-class Rva008B2EA0Node { public: void append(void *); };
+class Rva008B2EA0Node
+{
+public:
+	virtual void addRef();
+	void append(void *);
+	bool GetMaxRefCountHit() const { return (m_flags >> 30 & 1) != 0; }
+
+	unsigned m_flags;
+	AptStringHeader *m_block;
+};
 
 // ?rva8CDE50Continue@@YAXPAVRva8CEE00State@@PAURva8CEE00Cursor@@@Z
 void rva8CDE50Continue(Rva8CEE00State *state, Rva8CEE00Cursor *cursor) {
@@ -1263,10 +1385,10 @@ public:
     char m_gap0c[0x14];
     Rva008CE1E0Value *m_value20;
 };
-class Rva008A9B00;
 class Rva008CF3C0String;
 class Rva008CF3C0State {
 public:
+    void parseAndAppend(void *, void *, Rva008CF3C0String *);
     void append(void *owner, void *scope, Rva008CF3C0String *name, Rva008A9B00 *node, int a, int b, int c);
 };
 // 0x008A30C0 is ?rva008A30C0@Rva00899560Pool@@QAEXXZ (62 B, matched in
@@ -1377,12 +1499,11 @@ struct Rva008C4FA0Node
 	void *m_owner;
 };
 
-class Rva8D0D80String;
-class Rva8D0D80Value;
 class Rva8D0D80Table
 {
 public:
 	void add(Rva8D0D80String *key, Rva8D0D80Value *value);
+	void addIfAbsent(Rva8D0D80String *name, Rva8D0D80Value *value);
 };
 
 struct Rva008C4FA0Owner
@@ -1484,9 +1605,9 @@ class Rva008A0F20Header
 {
 public:
     int isKind13() const;
-    unsigned char invalid() const { return (unsigned char)~(m_04 >> 15) & 1; }
-    unsigned m_00;
-    unsigned m_04;
+    unsigned char invalid() const { return (unsigned char)~(m_flags >> 15) & 1; }
+    unsigned m_unreconstructed_00;
+    unsigned m_flags;
     char m_08[0x58];
     unsigned m_60;
 };
@@ -1529,17 +1650,15 @@ class BfmeStackBB { public: void bfmePopN(int); };
 
 class BfmeItem937E;
 class BfmeThing937E { public: void bfmeGo937E(BfmeItem937E *); };
-class Rva8D0D80String;
-class Rva8D0D80Value;
 
-class AptValue;
 struct Rva00899C20Registry;
 extern Rva00899C20Registry *g_Va013387D8;
 // VA 0x01338710 is element 164 of the 178-entry string array the .CRT initializer
 // 0x00C6DC90 vector-constructs at VA 0x01338480 (stride 4, count 0xB2), defined once
-// as bfmeObjDAE in Rva00C6DC90ArrayInit.cpp; Rva8CE890PushNamedString.cpp passes the
+// as bfmeObjDAE in Rva00C6DC90ArrayInit.cpp; the named string push handler passes the
 // same element.
 extern "C" BfmeStrVKI bfmeObjDAE[178];
+#define g_bfmeRouteKeys1282 bfmeObjDAE
 // VA 0x01338700: loader-zero four-byte string cell (one block pointer), written by the
 // Apt init dump d_008bf100 (references at +0x4143/+0x4170) and read here and by
 // Rva008CCED0BytecodeRunner::run under the same spelling ?g_Va01338700@@3HA.
@@ -1554,11 +1673,6 @@ struct Rva008CF740Array
         --m_00;
     }
 };
-
-class Rva8CD130String;
-class Rva8CD130Value;
-
-class Rva00899770;
 
 class BfmeNode1220 { public: int bfmeTest1220(int *, int); };
 
@@ -1827,21 +1941,7 @@ finished:
 // EA's name AptActionInterpreter::_createObject is recorded in ea_evidence.csv;
 // the structure comes from the Open-BFME-2 version.
 
-struct AptObjectHash;
-
-class Rva008CF740Value;
-
-class BfmeTab1024
-{
-public:
-	int bfmeFind1024(int key);
-};
-class BfmeE1242;
-
-struct Rva00899C20Registry;
-
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned bytes);
-class BfmeItemDX;
 void bfmePush(BfmeItemDX *item);
 inline void *headerAlloc(unsigned bytes)
 {
@@ -2116,10 +2216,10 @@ AptObject *AptActionInterpreter::_createObject(AptValue *context, AptValue *with
 		}
 		if (runConstructor)
 		{
-			m_constructed.m_values[m_constructed.m_count++] = created;
+			m_constructed.m_values[m_constructed.m_count++] = (AptValue *)created;
 			created->addRef();
 			((Rva008CF740 *)this)->run((Rva008CF740Value *)created, (Rva008CF740Value *)def, nParams);
-			AptCreatedObject *top = m_stack.m_values[m_stack.m_count - 1];
+			AptCreatedObject *top = (AptCreatedObject *)m_stack.m_values[m_stack.m_count - 1];
 			if (!top->marked())
 				top->release();
 			--m_stack.m_count;
@@ -2130,4 +2230,3750 @@ AptObject *AptActionInterpreter::_createObject(AptValue *context, AptValue *with
 	else
 		((BfmeStackBB *)this)->bfmePopN(nParams);
 	return (AptObject *)created;
+}
+
+// ActionScript dispatch table at RVA 0x00ED5A68 (VA 0x012D5A68).
+
+// Four EA Apt ActionScript handlers that do nothing in BFME, each a lone
+// `ret` in the opcode table based at 0x00ED5A68 (see
+// the StoreRegister handler for how the base is fixed):
+//   0x00 End            retail 0x008C56F0 (table slot 0x00ED5A68)
+//   0x08 ToggleQuality  retail 0x008C5760 (table slot 0x00ED5A88)
+//   0x09 StopSounds     retail 0x008C5770 (table slot 0x00ED5A8C)
+//   0x8A WaitForFrame   retail 0x008C5A50 (table slot 0x00ED5C90)
+
+void AptActionInterpreter::_FunctionAptActionEnd(AptActionInterpreter *, LocalContextT *)
+{
+}
+
+void AptActionInterpreter::_FunctionAptActionToggleQuality(AptActionInterpreter *, LocalContextT *)
+{
+}
+
+void AptActionInterpreter::_FunctionAptActionStopSounds(AptActionInterpreter *, LocalContextT *)
+{
+}
+
+void AptActionInterpreter::_FunctionAptActionWaitForFrame(AptActionInterpreter *, LocalContextT *)
+{
+}
+
+// Advance an Apt value's counter and clear its dirty flag.
+struct BfmeCounter8C5700
+{
+	char m_reserved[0x18];
+	int m_count;
+	unsigned m_flags;
+};
+
+class BfmeThingCBC
+{
+public:
+	void bfmeStepCBC(int count);
+
+	char m_reserved[0x50];
+	BfmeCounter8C5700 *m_counter;
+};
+
+struct BfmeCallback8C5700
+{
+	int m_unused;
+	BfmeThingCBC *m_value;
+};
+
+void __cdecl bfmeAdvanceCounter8C5700(void *, BfmeCallback8C5700 *payload)
+{
+	BfmeThingCBC *value = payload->m_value;
+	value->bfmeStepCBC(value->m_counter->m_count + 1);
+	value->m_counter->m_flags &= ~0x02000000u;
+}
+
+void __cdecl bfmeRetreatCounter8C5730(void *, BfmeCallback8C5700 *payload)
+{
+	BfmeThingCBC *value = payload->m_value;
+	value->bfmeStepCBC(value->m_counter->m_count - 1);
+	value->m_counter->m_flags &= ~0x02000000u;
+}
+
+// Release a held Apt value before restoring the global fallback.
+
+// The 0x013377D8 slot retail loads here is the picker world pointer, whose one
+// definition is game/Libraries/Source/Apt/AptInput.cpp's
+// g_bfmeHolderBU (?g_bfmeHolderBU@@3PAUBfmePickWorld1284@@A).  The Apt slot at
+// +0x1240 lives inside whatever that pointer points at, so the arithmetic is
+// done on a byte view of it and the global is re-read each time, as retail's
+// three separate `mov eax/ecx, [0x013377D8]` do.
+
+void __cdecl bfmeResetGlobalSlot8C5780(void)
+{
+	AptValue *held = *(AptValue **)((char *)g_bfmeHolderBU + 0x1240);
+	if (held)
+	{
+		held->release();
+		*(AptValue **)((char *)g_bfmeHolderBU + 0x1240) = g_bfmeFallbackDB;
+		return;
+	}
+	*(AptValue **)((char *)g_bfmeHolderBU + 0x1240) = g_bfmeFallbackDB;
+}
+
+// Each address below starts immediately after retail INT3 padding and ends
+// at RET followed by INT3. Address-derived identities do not assert a class.
+// Evidence: build/astra_seat/disassembly.txt (retail-1.03-unpacked).
+void Rva008C57C0() {}
+void Rva008C57D0() {}
+void Rva008C57E0() {}
+void Rva008C57F0() {}
+void Rva008C5800() {}
+void Rva008C5810() {}
+void Rva008C5820(void *, unsigned char *value) { value[0x14] = 1; }
+void Rva008C5830() {}
+
+// RVA 008C5840: aligned literal pair dispatch. A prefix uses the callback;
+// a .swf suffix is removed before the tracker call; empty names are forwarded.
+// By-value string layout and ABI are shared with the verified 008ACDC0 callback.
+
+extern EAStringC::StringDataC g_rva012D5298Empty;	// shared empty string block 0x012D5298
+
+class Rva00896AF0Tracker
+{
+public:
+	void rva00896AF0(Rva8CD130String *input, Rva8CD130String text);
+};
+
+extern Rva00896AF0Tracker *g_bfmeTracker4310;
+
+extern "C" unsigned strlen(const char *);
+extern "C" int strncmp(const char *, const char *, unsigned);
+#pragma intrinsic(strlen)
+extern const char *rva012D5A08Prefix;
+extern void (__cdecl *Callback01337858)(const char *, const char *);
+__forceinline bool prefix(const char *text) { return strncmp(text, rva012D5A08Prefix, strlen(rva012D5A08Prefix)) == 0; }
+void DispatchLiteral008C5840(void *, const char **cursor)
+{
+    const char **args = (const char **)(((unsigned)*cursor + 3) & ~3);
+    *cursor = (const char *)(args + 2);
+    if (prefix(args[0])) {
+        unsigned prefixLength = strlen(rva012D5A08Prefix);
+        Callback01337858(args[0] + prefixLength, args[1]);
+        return;
+    }
+    char buffer[260];
+    const char *src = args[0];
+    unsigned delta = (unsigned)buffer - (unsigned)src;
+    char c;
+    do { c = *src; *(char *)(delta + (unsigned)src) = c; ++src; } while(c);
+    unsigned length = strlen(buffer);
+    char *end = buffer + length;
+    if ((end[-1] == 'f' || end[-1] == 'F') &&
+        (end[-2] == 'w' || end[-2] == 'W') &&
+        (end[-3] == 's' || end[-3] == 'S') && end[-4] == '.') {
+        const char *arg = args[1];
+        end[-4] = 0;
+        g_bfmeTracker4310->rva00896AF0(&Rva8CD130String(buffer), Rva8CD130String(arg));
+    } else if (length == 0) {
+        g_bfmeTracker4310->rva00896AF0(&Rva8CD130String(""), Rva8CD130String(args[1]));
+    }
+}
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?Callback01337858@@3P6AXPBD0@ZA=?g_bfmeSlot10VB@@3P6AXXZA")
+
+// Consume two dwords from a four-byte-aligned instruction stream.
+struct BfmeReadCursor8C5A20
+{
+	unsigned char *m_next;
+};
+
+struct BfmeReadPair8C5A20
+{
+	unsigned char m_reserved[0x5c];
+	unsigned m_first;
+	unsigned m_second;
+};
+
+void __cdecl bfmeReadAlignedPair8C5A20(BfmeReadPair8C5A20 *destination, BfmeReadCursor8C5A20 *cursor)
+{
+	unsigned *words = (unsigned *)(((unsigned)cursor->m_next + 3) & ~3u);
+	cursor->m_next = (unsigned char *)(words + 2);
+	destination->m_first = words[0];
+	destination->m_second = words[1];
+}
+
+// EA Apt ActionScript GoToLabel (opcode 0x8C), retail 0x008C5A60: slot 0x8C of
+// the opcode table based at 0x00ED5A68 (see
+// the StoreRegister handler), at 0x00ED5C98.
+//
+// The aligned operand is the label text.  The current target sprite (context
+// +0x08, when it is a live sprite value) or else the default target (+0x04)
+// looks the label up in its timeline's frame-label table and, when found,
+// jumps there and clears the timeline's 0x02000000 flag.  The label string is
+// the same ref-counted Apt string the literal dispatch handler models.
+
+struct Rva008C5A60Labels
+{
+	char m_pad00[8];
+	BfmeF1034 m_labels;
+};
+
+struct Rva008C5A60Timeline
+{
+	char m_pad00[0x0c];
+	Rva008C5A60Labels *m_labelTable;
+	char m_pad10[0x0c];
+	unsigned int m_flags;
+};
+
+void AptActionInterpreter::_FunctionAptActionGotoLabel(
+	AptActionInterpreter *interpreter, LocalContextT *context)
+{
+	const unsigned char *p = (const unsigned char *)(((unsigned int)context->m_pc + 3) & ~3u);
+	context->m_pc = p + 4;
+	BfmeStrVKI label(*(const char *const *)p);
+
+	AptValue *target = (AptValue *)context->m_scope;
+	if (target == 0 || !target->isSprite())
+		target = (AptValue *)context->m_owner;
+
+	Rva008C5A60Timeline *timeline = target->m_timeline;
+	int frame = timeline->m_labelTable->m_labels.bfmeGo1034F((int)&label);
+	if (frame >= 0)
+	{
+		((BfmeThingCBC *)target)->bfmeStepCBC(frame);
+		target->m_timeline->m_flags &= ~0x02000000;
+	}
+}
+
+// ?aptMarkOwner@@YAXPAXPAURva008C6DC0Holder@@@Z
+struct Rva008C6DC0Owner { char m_pad[0x1c]; unsigned int m_flags; };
+struct Rva008C6DC0Value {
+	int m_0;
+	union { unsigned int m_flags; struct { unsigned int m_type : 6; unsigned int m_bits : 9; unsigned int m_pooled : 1; }; };
+	char m_pad[0x50 - 8];
+	Rva008C6DC0Owner* m_owner;
+};
+struct Rva008C6DC0Holder { int m_0; Rva008C6DC0Value* m_value; };
+void aptMarkOwner(void* self, Rva008C6DC0Holder* holder)
+{
+	Rva008C6DC0Value* v = holder->m_value;
+	bool notPooled = !v->m_pooled;
+	if (!notPooled && v->m_type != 0x13)
+		v->m_owner->m_flags |= 0x2000000;
+}
+
+// RVA 0x008C6DF0: adjacent action-table entry VA 0x012D5A84.
+// The matching setter is entry VA 0x012D5A80 -> RVA 0x008C6DC0.
+// Identical pooled/type guard and owner layout; this body clears bit 25.
+void aptClearOwnerFlag_008C6DF0(void* self, Rva008C6DC0Holder* holder)
+{
+	Rva008C6DC0Value* v = holder->m_value;
+	bool notPooled = !v->m_pooled;
+	if (!notPooled && v->m_type != 0x13)
+		v->m_owner->m_flags &= ~0x2000000u;
+}
+
+// The Apt action at opcode 0x0A (0x008C6E20) adds the top two numeric values.
+// The retail callee set and the shared stack layout match the
+// divide body, while the Apt handler slot and address identify this body.
+
+unsigned int AptGetSwfVersion();
+AptValue *__cdecl Rva008A4EA0MakeFloat(float);	// retail 0x008A4CD0 (AptFloatCreate.cpp)
+
+// ?_FunctionRva008C6E20@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C6E20(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+
+		result = ((AptValue *(__cdecl *)(float))Rva008A4EA0MakeFloat)(underValue + topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// The Apt action handler at 0x008C6EE0 subtracts the top two numeric values.
+// Its callee set and stack layout match the converted neighboring handlers.
+
+// ?_FunctionRva008C6EE0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C6EE0(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+
+		result = ((AptValue *(__cdecl *)(float))Rva008A4EA0MakeFloat)(underValue - topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Open-BFME7: near-twin of the 0x008C72D0 handler's _FunctionRva008C72D0
+// (0x008C72D0, 221 B) and the LessThan handler, retail
+// 0x008C7060, 210 bytes. Same SWF-version-7 undefined-operand fast path
+// reading g_bfmeFallbackDB, then both operands converted through AptValue::toNumber,
+// but this opcode computes underValue / topValue and boxes the float result
+// through the already-matched d_008a4cd0 (pinned _bfmeMakeF1239) rather than
+// d_008996b0's bool box; a division-by-zero (topValue == g_rva01075350)
+// falls back to the same g_bfmeFallbackDB sentinel reloaded fresh.
+//
+// IDENTITY: address-derived. Real opcode name not recovered (ActionScript
+// divide); the callee set (AptGetSwfVersion x1, AptValue::toNumber x2,
+// bfmeMakeF1239 x1)
+// matches the sibling near-twins.
+
+extern const float g_rva01075350;
+void __cdecl d_008a4cd0(void);
+
+// ?_FunctionRva008C7060@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C7060(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+
+		if (topValue == g_rva01075350)
+			result = g_bfmeFallbackDB;
+		else
+			result = ((AptValue *(__cdecl *)(float))d_008a4cd0)(underValue / topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// ?_FunctionRva008C6FA0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C6FA0(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+
+		result = ((AptValue *(__cdecl *)(float))d_008a4cd0)(underValue * topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?d_008a4cd0@@YAXXZ=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
+
+class AptBoolean : public AptValue { public: static AptBoolean *Create(bool); };	// retail 0x008996B0, matched as ?Create@AptBoolean@@SAPAV1@_N@Z
+
+void AptActionInterpreter::_FunctionAptActionEquals(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+		float difference = topValue - underValue;
+
+		difference = (float)fabs(difference);
+
+		result = ((AptValue *(__cdecl *)(unsigned char))&AptBoolean::Create)(
+			difference < 0.001);	// __real@3f50624dd2f1a9fc, retail 0x01075D80
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// retail 0x008996B0, matched as ?Create@AptBoolean@@SAPAV1@_N@Z
+
+void AptActionInterpreter::_FunctionAptActionLessThan(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+
+		result = ((AptValue *(__cdecl *)(unsigned char))&AptBoolean::Create)(
+			underValue < topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Open-BFME7: near-twin of AptActionInterpreter::_FunctionAptActionLessThan
+// (0x008C7210, the LessThan handler). Same shape (SWF-version-7
+// undefined-operand fast path, then the two operands converted through
+// bfmeF1239, then a boolean packed through d_008996b0, then the same
+// pop-two-refs/push-result stack tail), but this sibling opcode's fast-path
+// fallback reads the same retail cell (VA 0x013379BC, owned by
+// g_bfmeFallbackDB), and its "compare" is not `underValue < topValue`: both operands are
+// tested for exact equality against g_rva01075350 (0.0f), consistent with
+// the pinned name's "zero constant" origin -- an is-both-zero test rather
+// than a less-than.
+//
+// IDENTITY: address-derived. Real opcode name not recovered; the callee set
+// (AptGetSwfVersion x1, bfmeF1239 x2, d_008996b0 x1) matches the twin exactly.
+
+void __cdecl d_008996b0(void);
+
+// ?_FunctionRva008C72D0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C72D0(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+		int flag;
+
+		if (topValue != g_rva01075350 && underValue != g_rva01075350)
+			flag = 1;
+		else
+			flag = 0;
+
+		result = ((AptValue *(__cdecl *)(unsigned char))d_008996b0)(flag);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Open-BFME7: near-twin of the 0x008C72D0 handler's _FunctionRva008C72D0
+// (0x008C72D0, 221 B) and the LessThan handler. Same shape (SWF
+// version 7 undefined-operand fast path reading g_bfmeFallbackDB, then both
+// operands converted through AptValue::toNumber, then a boolean packed through
+// d_008996b0, then the same pop-two-refs/push-result stack tail), but this
+// sibling opcode is an is-either-nonzero test (topValue != 0 || underValue
+// != 0) rather than the 0x008C72D0 twin's is-both-nonzero test.
+//
+// IDENTITY: address-derived. Real opcode name not recovered; the callee set
+// (AptGetSwfVersion x1, AptValue::toNumber x2, d_008996b0 x1) matches both twins.
+
+void __cdecl d_008996b0(void);
+
+// ?_FunctionRva008C73B0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C73B0(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		float topValue = top->toNumber();
+		float underValue = under->toNumber();
+		int flag;
+
+		if (topValue != g_rva01075350 || underValue != g_rva01075350)
+			flag = 1;
+		else
+			flag = 0;
+
+		result = ((AptValue *(__cdecl *)(unsigned char))d_008996b0)(flag);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Pop the top entry, replace it with a factory product, and tail-release the old top.
+
+class BfmeStack7490
+{
+public:
+	int m_bfmeCount;					// +0x00
+	int m_bfmeGap04;					// +0x04
+	AptValue **m_bfmeArr;					// +0x08
+};
+
+	// retail 0x008996B0, matched as ?Create@AptBoolean@@SAPAV1@_N@Z
+
+// ?bfmeSwapTop@@YAXPAVBfmeStack7490@@@Z
+void __cdecl bfmeSwapTop(BfmeStack7490 *stack)
+{
+	AptValue *top = stack->m_bfmeArr[stack->m_bfmeCount - 1];
+
+	top->addRef();
+
+	AptValue *again = stack->m_bfmeArr[stack->m_bfmeCount - 1];
+	unsigned char mark = (unsigned char)(again->m_valueBits >> 30);
+
+	if ((mark & 1) == 0)
+		again->release();
+
+	stack->m_bfmeCount = stack->m_bfmeCount - 1;
+
+	AptValue *fresh = ((AptValue *(__cdecl *)(unsigned char))&AptBoolean::Create)(
+		!top->rva00898480Check());
+
+	stack->m_bfmeArr[stack->m_bfmeCount] = fresh;
+	stack->m_bfmeCount = stack->m_bfmeCount + 1;
+
+	unsigned char freshMark = (unsigned char)(fresh->m_valueBits >> 30);
+
+	if ((freshMark & 1) == 0)
+		fresh->addRef();
+
+	top->release();
+}
+
+class BfmeE1217
+{
+public:
+	virtual void bfmeV1217A();
+	virtual void bfmeV1217B();
+	unsigned m_bfme04;
+};
+
+class BfmeA1217
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1217 **m_bfme08;
+	char m_bfmePad0c[0x80 - 0x0c];
+	int m_bfme80;
+};
+
+void bfmeGo1217(BfmeA1217 *a, const unsigned char **b)
+{
+	int n;
+	BfmeE1217 *e;
+	Rva00899560Pool *g;
+
+	n = a->m_bfme00;
+	if (n > a->m_bfme80) {
+		e = a->m_bfme08[n - 1];
+		if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+			e->bfmeV1217B();
+		--a->m_bfme00;
+	}
+	if (n == 1) {
+		g = g_rva01337810GcRoots;
+		if (g->m_count)
+			g->rva008A30C0();
+	}
+}
+
+class AptInteger : public AptValue
+{
+public:
+	static AptInteger *Create(int value);
+};
+
+// AptGetSwfVersion is defined in GlobalDwordGetters.cpp and returns
+// the SWF version read by the retail undefined-value guard.
+
+void AptActionInterpreter::_FunctionRva008C7BF0(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& value->isUndefined()
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+		result = AptInteger::Create(value->toInteger());
+	}
+
+	AptValue *oldValue = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	if (!oldValue->GetMaxRefCountHit())
+		oldValue->release();
+
+	interpreter->m_stack.m_count--;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Retail 008C7D30, 433 bytes; address-derived name, not recovered identity.
+// Layouts and hub ABI: docs/analysis/0x008985c0.md, sections B/C/E.
+// +DD calls the landed char-input setter at 008927C0. +128 appends text
+// through 0089EA60 (ECX handle, one char pointer, EAX receiver, ret4).
+
+extern BfmeStringData3AF0 *g_stringBlock01338724;
+extern void (__cdecl *g_bfmeSlot04VB)(void);
+
+struct Rva008C3B60Node
+{
+    void *m_unknown00;
+    unsigned m_flags;
+    BfmeStringData3AF0 *m_data;
+    Rva008C3B60Node *m_next;
+};
+
+extern Rva00899560Pool *g_rva01337810GcRoots;
+
+static __forceinline Rva008C3B60Node *CreateStringRva008C7D30()
+{
+    Rva008C3B60Node *node = g_rva01338478NodeHead;
+    if (node)
+    {
+        g_rva01338478NodeHead = node->m_next;
+        g_rva01337810GcRoots->addOrClear((Rva008A9B00 *)node);
+        if (node->m_data != sharedEmptyString012D5298())
+            ((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
+        return node;
+    }
+    return (Rva008C3B60Node *)new Rva008A9B00;
+}
+
+struct TraceStateRva008C7D30
+{
+    int m_count, m_capacity;
+    Rva8CD130Value **m_values;
+};
+
+void TraceRva008C7D30(TraceStateRva008C7D30 *state)
+{
+    Rva8CD130Value *value = state->m_values[state->m_count - 1];
+    Rva8CD130String text;
+    Rva008C3B60Node *fallback;
+    if (AptGetSwfVersion() == 7 && value->isUndefined())
+    {
+        fallback = CreateStringRva008C7D30();
+        // The global holds a string block, whose characters begin at +8.
+        ((Rva008B2EA0Node *)fallback)->append((char *)g_stringBlock01338724 + 8);
+        ((Rva8CD130Value *)fallback)->getName(&text);
+        if (fallback)
+            goto converted;
+    }
+    value->getName(&text);
+
+converted:
+    Rva8CD130String line("AptTrace: ");
+    ((BfmeStrVKJ *)&line)->bfmeAssignVKJ(*(BfmeStrVKJ *)&text);
+    line.rva0089EA60Append("\n");
+    ((void (__cdecl *)(const char *, ...))g_bfmeSlot04VB)("%s", (char *)line.m_data + 8);
+
+    Rva8CD130Value *old = state->m_values[state->m_count - 1];
+    if (!old->maxRefCountHit())
+        old->release();
+    --state->m_count;
+}
+
+unsigned int bfmeNext1221();
+
+void AptActionInterpreter::_FunctionAptActionRandom(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	int resultValue;
+
+	if (value->isUndefined())
+	{
+		resultValue = 0;
+	}
+	else
+	{
+		int maximum = value->toInteger();
+		resultValue = bfmeNext1221() % maximum;
+	}
+
+	AptValue *result = AptInteger::Create(resultValue);
+	AptValue *oldValue = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+
+	if (!oldValue->GetMaxRefCountHit())
+		oldValue->release();
+
+	interpreter->m_stack.m_count--;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// RVA 008C7F70: convert the top integer to one repeated byte in a pooled string.
+// 0089E030 initializes the string and returns this; its constructor ABI controls EH state 1.
+// String layout and conversion ABI: docs/analysis/0x008985c0.md.
+
+class RepeatedByteString0089E030 : public Rva8CD130String {
+public:
+    RepeatedByteString0089E030(int, unsigned);
+};
+
+class Value008C7950
+{
+public:
+    virtual void retain();
+    virtual void release();
+    bool isUndefined() const { return ((m_flags >> 15) & 1) == 0; }
+    bool flag30() const { return ((m_flags >> 30) & 1) != 0; }
+    unsigned m_flags;
+};
+
+// 0x01337810: the Apt GC-root registry vector pointer, defined in
+// game/Libraries/Source/Apt/Apt.cpp. The view type below is this TU's own.
+
+struct Stack008C7950
+{
+    int m_count;
+    unsigned m_unknown04;
+    Value008C7950 **m_entries;
+    __forceinline void pop() {
+        Value008C7950 *old = m_entries[m_count - 1];
+        if (!old->flag30()) old->release();
+        --m_count;
+    }
+    __forceinline void push(Value008C7950 *v) {
+        m_entries[m_count++] = v;
+        if (!v->flag30()) v->retain();
+    }
+};
+
+void IntegerString008C7F70(Stack008C7950 *state)
+{
+    Value008C7950 *value = state->m_entries[state->m_count - 1];
+    if (!value->isUndefined()) {
+        Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+        if (result) {
+            (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+            g_rva01337810GcRoots->addOrClear(result);
+            if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
+                reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
+        } else result = new Rva008A9B00;
+        {
+            ((Rva8CD130String &)result->m_text) = RepeatedByteString0089E030(((AptValue *)value)->toInteger(), 1);
+        }
+        state->pop();
+        state->push((Value008C7950 *)result);
+    } else {
+        state->pop();
+        state->push((Value008C7950 *)g_bfmeFallbackDB);
+    }
+}
+
+// Push an integer Apt value created from the process-global seed.
+
+extern int g_rva00891FA0Value;
+
+struct BfmeStack8C8120
+{
+	int m_count;
+	int m_reserved;
+	AptInteger **m_values;
+};
+
+void __cdecl bfmePushInteger8C8120(BfmeStack8C8120 *stack)
+{
+	AptInteger *value = AptInteger::Create(g_rva00891FA0Value);
+	stack->m_values[stack->m_count++] = value;
+	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
+		value->addRef();
+}
+
+// The address-qualified handler at 0x008C8160 computes the numeric remainder.
+// Extent: final ret at +0xDD; two INT3 bytes then independent EH prologue at 008C8240.
+// Split the 491-byte scaffold at that witnessed boundary.
+
+AptValue *Rva008A4EA0MakeFloat(float);
+extern "C" double fmod(double, double);
+#pragma intrinsic(fmod)
+
+// ?_FunctionRva008C8160@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008C8160(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+	}
+	else
+	{
+        float topValue = top->toNumber();
+        if (topValue == g_rva01075350) result = g_bfmeFallbackDB;
+        else {
+            float underValue = under->toNumber();
+            result = Rva008A4EA0MakeFloat((float)fmod(underValue, topValue));
+        }
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Apt opcode 0x44 handler (Flash ActionTypeOf, slot 0x00ED5B78 of the table at 0x00ED5A68):
+// replaces the top value with a new string value whose text names the value's type.
+
+typedef int Bool;
+
+Rva008B2EA0Node *rva008B2EA0Create();
+
+// Retail tests only AL after calling the landed Bool predicate, so the call reads it as bool.
+typedef bool (Rva008A0F20Header::*Rva008A0F20BoolPredicate)() const;
+
+extern void *g_rva008B2EA0Base;
+
+// ?rva008C8350StackBuiltin@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::rva008C8350StackBuiltin(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	Rva008B2EA0Node *result = rva008B2EA0Create();
+
+	if ((top->m_valueBits & 0x8000) != 0)
+	{
+		if (top->isType(7) || top->isType(6))
+			result->append((char *)(bfmeObjDAE[99].m_data + 1));
+		else if (top->isType(5))
+			result->append((char *)(bfmeObjDAE[39].m_data + 1));
+		else if (((int)top->getType() == 1 || (int)top->getType() == 0x2a) && !top->isUndefined())
+			result->append((char *)(bfmeObjDAE[157].m_data + 1));
+		else if (top->isType(0x1b) || top->isType(0x16))
+			result->append((char *)(bfmeObjDAE[100].m_data + 1));
+		else if ((int)top->getType() >= 0x0c && (int)top->getType() <= 0x13 && !top->isUndefined())
+		{
+			if ((int)top->getType() == 0x0d || (int)top->getType() == 0x12)
+				result->append((char *)(bfmeObjDAE[94].m_data + 1));
+			else if ((reinterpret_cast<Rva008A0F20Header *>(top)->*
+				reinterpret_cast<Rva008A0F20BoolPredicate>(&Rva008A0F20Header::isKind13))())
+				result->append(g_stringBlock01338724 + 1);
+			else
+				result->append((char *)(bfmeObjDAE[100].m_data + 1));
+		}
+		else if ((int)top->getType() == 3)
+			result->append((char *)g_rva008B2EA0Base + 8);
+		else if (top->isUndefined())
+			result->append(g_stringBlock01338724 + 1);
+		else if ((int)top->getType() == 0x0a || (int)top->getType() == 9)
+			result->append((char *)(bfmeObjDAE[55].m_data + 1));
+	}
+	else
+		result->append(g_stringBlock01338724 + 1);
+
+	AptValue *old = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	if (!old->GetMaxRefCountHit())
+		old->release();
+
+	interpreter->m_stack.m_count--;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] =
+		reinterpret_cast<AptValue *>(result);
+
+	AptValue *resultValue = reinterpret_cast<AptValue *>(result);
+	if (!resultValue->GetMaxRefCountHit())
+		resultValue->addRef();
+}
+
+// RVA 008C8500: mixed-value addition. Keep the verified static 008C6C20 helper
+// in this TU: VC7.1 uses ECX plus one caller-cleaned stack argument for it.
+// Both the 817-byte caller and the copied 413-byte helper were probed exact.
+
+// 0x01337810: the Apt GC-root registry vector pointer, defined in
+// game/Libraries/Source/Apt/Apt.cpp. The view type here is this TU's own.
+
+static __forceinline Rva008C3B60Node *CreateStringRva008C6C20()
+{
+    Rva008C3B60Node *node = g_rva01338478NodeHead;
+    if (node)
+    {
+        g_rva01338478NodeHead = node->m_next;
+        g_rva01337810GcRoots->addOrClear((Rva008A9B00 *)node);
+        if (node->m_data != sharedEmptyString012D5298())
+            ((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
+        return node;
+    }
+    return (Rva008C3B60Node *)new Rva008A9B00;
+}
+
+// ?StringConcatRva008C6C20@@YAPAURva008C3B60Node@@PAVRva8CD130Value@@0@Z
+static __declspec(noinline) Rva008C3B60Node *StringConcatRva008C6C20(
+    Rva8CD130Value *first, Rva8CD130Value *second)
+{
+    Rva008C3B60Node *node = CreateStringRva008C6C20();
+    if (((AptValue *)first)->isString())
+        *(Rva8CD130String *)&node->m_data = first->string();
+    else
+        first->getName((Rva8CD130String *)&node->m_data);
+    if (((AptValue *)second)->isString())
+        ((BfmeStrVKJ *)&node->m_data)->bfmeAssignVKJ(*(BfmeStrVKJ *)&second->string());
+    else
+    {
+        Rva8CD130String text;
+        second->getName(&text);
+        ((BfmeStrVKJ *)&node->m_data)->bfmeAssignVKJ(*(BfmeStrVKJ *)&text);
+    }
+    return node;
+}
+
+AptValue *Rva008A4EA0MakeFloat(float);
+Rva008B2EA0Node *rva008B2EA0Create();
+struct Stack008C8500 {
+    int m_count, m_capacity;
+    Rva8CD130Value **m_values;
+    __forceinline void pop(int n) {
+        for(int i=1;i<=n;++i) {
+            Rva8CD130Value *v=m_values[m_count-i];
+            if (!v->maxRefCountHit()) v->release();
+        }
+        m_count-=n;
+    }
+    __forceinline void push(Rva8CD130Value *v) {
+        m_values[m_count++]=v;
+        if(!v->maxRefCountHit()) v->addRef();
+    }
+};
+void AddValues008C8500(Stack008C8500 *state) {
+    Rva8CD130Value *under=state->m_values[state->m_count-2];
+    Rva8CD130Value *top=state->m_values[state->m_count-1];
+    int version=AptGetSwfVersion();
+    if (((AptValue *)top)->isString() || ((AptValue *)under)->isString()) {
+        if(version==7) {
+            Rva008B2EA0Node *created=rva008B2EA0Create();
+            created->append(g_stringBlock01338724+1);
+            if(top->isUndefined()) top=(Rva8CD130Value *)created;
+            if(under->isUndefined()) under=(Rva8CD130Value *)created;
+        }
+        Rva008C3B60Node *result=StringConcatRva008C6C20(under,top);
+        state->pop(2); state->push((Rva8CD130Value *)result);
+    } else if ((top->isType(7) || under->isType(7)) && !top->isType(6) && !under->isType(6)) {
+        if(version==7 && (top->isUndefined() || under->isUndefined())) {
+            state->pop(2); state->push((Rva8CD130Value *)g_bfmeFallbackDB); return;
+        }
+        int right=((AptValue *)top)->toInteger();
+        int left=((AptValue *)under)->toInteger();
+        state->pop(2);
+        state->push((Rva8CD130Value *)AptInteger::Create(left+right));
+    } else {
+        if(version==7 && (top->isUndefined() || under->isUndefined())) {
+            state->pop(2); state->push((Rva8CD130Value *)g_bfmeFallbackDB); return;
+        }
+        float right=((AptValue *)top)->toNumber();
+        float left=((AptValue *)under)->toNumber();
+        state->pop(2);
+        state->push((Rva8CD130Value *)Rva008A4EA0MakeFloat(left+right));
+    }
+}
+
+// Address-qualified mixed string/integer/float ordering action.
+extern "C" int strcmp(const char *, const char *);
+struct StringHandle008C8840 { void *data; __forceinline int compare(const StringHandle008C8840 &other) const { return strcmp((const char *)data+8,(const char *)other.data+8); } };
+
+extern "C" void __cdecl __identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z")();
+struct Stack008C8840 {
+    int m_count, m_capacity;
+    AptValue **m_values;
+    __forceinline void pop(int n) {
+        for (int i=1;i<=n;++i) {
+            AptValue *v=m_values[m_count-i];
+            if (!v->GetMaxRefCountHit()) v->release();
+        }
+        m_count-=n;
+    }
+    __forceinline void push(AptValue *v) {
+        m_values[m_count++]=v;
+        if (!v->GetMaxRefCountHit()) v->addRef();
+    }
+};
+void LessThan008C8840(Stack008C8840 *state) {
+    AptValue *under=state->m_values[state->m_count-2];
+    AptValue *top=state->m_values[state->m_count-1];
+    if (AptGetSwfVersion()==7 && (top->isUndefined() || under->isUndefined())) {
+        state->pop(2); state->push(g_bfmeFallbackDB); return;
+    }
+    int comparison;
+    if (top->isString() && under->isString()) {
+        comparison=under->text().compare(top->text())<0;
+    } else {
+        if (((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(top) || ((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(under)) {
+            state->pop(2); state->push(g_bfmeFallbackDB); return;
+        }
+        if (top->isFloat() || under->isFloat()) {
+            float left=under->toNumber();
+            float right=top->toNumber();
+            comparison=left<right;
+        } else {
+            int left=under->toInteger();
+            int right=top->toInteger();
+            comparison=left<right;
+        }
+    }
+    under=AptBoolean::Create(comparison != 0);
+    state->pop(2); state->push(under);
+}
+
+// RVA 008C9B70, 612 bytes. Opaque name: retail state +0 count, +8 array.
+// String layout and conversion ABI: docs/analysis/0x008985c0.md.
+// cdecl state pointer; special getter==7 undefined arm and general conversion.
+
+class Value008C9B70
+{
+public:
+    virtual void retain();
+    virtual void release();
+    bool flag30() const { return ((m_flags >> 30) & 1) != 0; }
+    bool isUndefined() const { return ((m_flags >> 15) & 1) == 0; }
+    unsigned type() const { return m_flags & 0x3f; }
+    unsigned m_flags;
+};
+
+struct BfmeRegistryKind1
+{
+    int m_capacity, m_count;
+    void **m_entries;
+    void addOrClear(Rva008A9B00 *obj)
+    {
+        int index = m_count;
+        int *pcount = &m_count;
+        int cap = m_capacity;
+        if (index >= cap) { obj->m_flags &= ~0x40000000; return; }
+        m_entries[index] = obj;
+        ++*pcount;
+    }
+};
+struct Rva00899560Pool;
+struct Stack008C9B70
+{
+    int m_count;
+    unsigned m_unknown04;
+    Value008C9B70 **m_entries;
+};
+
+extern unsigned int AptGetSwfVersion();
+
+// Retail +DE..EA loads a shared block then passes its characters at +8.
+BfmeStringData3AF0 *g_stringBlock01338724 = 0;
+
+__forceinline Rva008A9B00 *makeString008C9B70()
+{
+    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    if (result)
+    {
+        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
+        if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
+            reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
+    }
+    else result = new Rva008A9B00;
+    return result;
+}
+
+void stackString008C9B70(Stack008C9B70 *state)
+{
+    Value008C9B70 *value = state->m_entries[state->m_count - 1];
+    unsigned kind = value->type();
+    if ((kind == 1 || kind == 42) && !value->isUndefined()) return;
+    if (AptGetSwfVersion() == 7 && value->isUndefined())
+    {
+        Rva008A9B00 *result = makeString008C9B70();
+        reinterpret_cast<Rva008B2EA0Node *>(result)->append(g_stringBlock01338724 + 1);
+        Value008C9B70 *old = state->m_entries[state->m_count - 1];
+        if (!old->flag30()) old->release();
+        --state->m_count;
+        state->m_entries[state->m_count++] = (Value008C9B70 *)result;
+        if (!((Value008C9B70 *)result)->flag30()) ((Value008C9B70 *)result)->retain();
+        return;
+    }
+    Rva8CD130String text;
+    reinterpret_cast<Rva8CD130Value *>(value)->getName(&text);
+    Value008C9B70 *old = state->m_entries[state->m_count - 1];
+    if (!old->flag30()) old->release();
+    --state->m_count;
+    Rva008A9B00 *result = makeString008C9B70();
+    ((Rva8CD130String &)result->m_text) = text;
+    state->m_entries[state->m_count++] = (Value008C9B70 *)result;
+    if (!((Value008C9B70 *)result)->flag30()) ((Value008C9B70 *)result)->retain();
+}
+
+// Duplicate a stack top and retain its counted value unless saturated.
+class BfmeValue8C9DE0
+{
+public:
+	virtual void addRef();
+	unsigned m_flags;
+};
+
+struct BfmeStack8C9DE0
+{
+	int m_count;
+	int m_reserved;
+	BfmeValue8C9DE0 **m_values;
+};
+
+void __cdecl bfmeDuplicateStackTop8C9DE0(BfmeStack8C9DE0 *stack)
+{
+	BfmeValue8C9DE0 *value = stack->m_values[stack->m_count - 1];
+	stack->m_values[stack->m_count++] = value;
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->addRef();
+}
+
+void AptActionInterpreter::_FunctionAptActionSwap(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+
+	top->addRef();
+	under->addRef();
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = top;
+
+	if (!top->GetMaxRefCountHit())
+		top->addRef();
+
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = under;
+
+	if (!under->GetMaxRefCountHit())
+		under->addRef();
+
+	top->release();
+	under->release();
+}
+
+class BfmeE1239
+{
+public:
+	virtual void bfmeV1239A();
+	virtual void bfmeV1239B();
+	unsigned m_bfme04;
+};
+
+class BfmeA1239
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1239 **m_bfme08;
+};
+
+// Retail calls the numeric coercion and factory bodies owned by the Apt TUs:
+// 00898300, 008983D0, 008A11E0 and 008A4CD0. No Apt header exists in game/.
+
+unsigned int AptGetSwfVersion(void);
+AptValue *Rva008A4EA0MakeFloat(float value);
+
+void bfmeGo1239(BfmeA1239 *a)
+{
+	BfmeE1239 *e;
+	BfmeE1239 *v;
+
+	e = a->m_bfme08[a->m_bfme00 - 1];
+
+	v = 0;
+	if (AptGetSwfVersion() == 7 && ((unsigned char)(~(e->m_bfme04 >> 15)) & 1))
+		v = (BfmeE1239 *)g_bfmeFallbackDB;
+
+	if (!v) {
+		if ((e->m_bfme04 & 0x3f) == 7 && !((unsigned char)(~(e->m_bfme04 >> 15)) & 1))
+			v = (BfmeE1239 *)AptInteger::Create(((AptValue *)e)->toInteger() + 1);
+		else
+			// VA 01075334 holds the four-byte 1.0f operand, independently
+			// verified by data_rows.csv and AptValue::toNumber.
+			v = (BfmeE1239 *)Rva008A4EA0MakeFloat(((AptValue *)e)->toNumber() + 1.0f);
+	}
+
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1239B();
+	--a->m_bfme00;
+	a->m_bfme08[a->m_bfme00] = v;
+	++a->m_bfme00;
+	if (!((unsigned char)(v->m_bfme04 >> 30) & 1))
+		v->bfmeV1239A();
+}
+
+class BfmeE1240
+{
+public:
+	virtual void bfmeV1240A();
+	virtual void bfmeV1240B();
+	int bfmeVal1240();
+	float bfmeF1240();
+	unsigned m_bfme04;
+};
+
+class BfmeA1240
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1240 **m_bfme08;
+};
+
+extern float g_bfmeDefaultBU;
+
+extern "C" int bfmeQuery1240(void);
+extern "C" BfmeE1240 *bfmeMake1240(int a);
+extern "C" BfmeE1240 *bfmeMakeF1240(float a);
+
+void bfmeGo1240(BfmeA1240 *a)
+{
+	BfmeE1240 *e;
+	BfmeE1240 *v;
+
+	e = a->m_bfme08[a->m_bfme00 - 1];
+
+	v = 0;
+	if (bfmeQuery1240() == 7 && ((unsigned char)(~(e->m_bfme04 >> 15)) & 1))
+		v = (BfmeE1240 *)g_bfmeFallbackDB;
+
+	if (!v) {
+		if ((e->m_bfme04 & 0x3f) == 7 && !((unsigned char)(~(e->m_bfme04 >> 15)) & 1))
+			v = bfmeMake1240(e->bfmeVal1240() - 1);
+		else
+			v = bfmeMakeF1240(e->bfmeF1240() - g_bfmeDefaultBU);
+	}
+
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1240B();
+	--a->m_bfme00;
+	a->m_bfme08[a->m_bfme00] = v;
+	++a->m_bfme00;
+	if (!((unsigned char)(v->m_bfme04 >> 30) & 1))
+		v->bfmeV1240A();
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeF1240@BfmeE1240@@QAEMXZ=?toNumber@AptValue@@QAEMXZ")
+#pragma comment(linker, "/alternatename:?bfmeVal1240@BfmeE1240@@QAEHXZ=?toInteger@AptValue@@QBEHXZ")
+#pragma comment(linker, "/alternatename:_bfmeMake1240=?Create@AptInteger@@SAPAV1@H@Z")
+#pragma comment(linker, "/alternatename:_bfmeMakeF1240=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
+#pragma comment(linker, "/alternatename:_bfmeQuery1240=?AptGetSwfVersion@@YAIXZ")
+
+void AptActionInterpreter::_FunctionAptActionBitAnd(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+		// SWF 7 preserves undefined instead of coercing it through integer arithmetic.
+	}
+	else
+	{
+		int topValue = top->toInteger();
+		int underValue = under->toInteger();
+
+		result = AptInteger::Create(underValue & topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+void AptActionInterpreter::_FunctionAptActionBitOr(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+		// SWF 7 preserves undefined instead of coercing it through integer arithmetic.
+	}
+	else
+	{
+		int topValue = top->toInteger();
+		int underValue = under->toInteger();
+
+		result = AptInteger::Create(underValue | topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+void AptActionInterpreter::_FunctionAptActionBitXor(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (top->isUndefined() || under->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+		// SWF 7 preserves undefined instead of coercing it through integer arithmetic.
+	}
+	else
+	{
+		int topValue = top->toInteger();
+		int underValue = under->toInteger();
+
+		result = AptInteger::Create(underValue ^ topValue);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+void AptActionInterpreter::_FunctionAptActionBitLShift(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (under->isUndefined() || top->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+		// SWF 7 preserves undefined instead of coercing it through integer arithmetic.
+	}
+	else
+	{
+		int shift = top->toInteger();
+		int underValue = under->toInteger();
+
+		result = AptInteger::Create(underValue << shift);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+void AptActionInterpreter::_FunctionAptActionBitRShift(
+	AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+	AptValue *result;
+
+	if (AptGetSwfVersion() == 7
+		&& (under->isUndefined() || top->isUndefined())
+		&& (result = g_bfmeFallbackDB) != 0)
+	{
+		// SWF 7 preserves undefined instead of coercing it through integer arithmetic.
+	}
+	else
+	{
+		int shift = top->toInteger();
+		int underValue = under->toInteger();
+
+		result = AptInteger::Create(underValue >> shift);
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+}
+
+// Apt opcode-table entry 0x66.
+// Boundary and ABI evidence: targets/game/reverse/identity_evidence/008CA3A0-boundary.md
+
+struct AptStringData
+{
+    unsigned short m_refs;
+    unsigned short m_length;
+    unsigned int m_capacity;
+    char m_text[1];
+};
+
+// ?_FunctionRva008CA3A0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008CA3A0(AptActionInterpreter *interpreter, LocalContextT *)
+{
+    AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+    AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+    int equal = 0;
+    if (top->getType() == 19) top = g_bfmeFallbackDB;
+    if (under->getType() == 19) under = g_bfmeFallbackDB;
+    if (AptGetSwfVersion() == 7)
+    {
+        if (top->isUndefined()) ++equal;
+        if (under->isUndefined()) ++equal;
+        if (equal > 0)
+        {
+            for (int index = 1; index <= 2; ++index)
+            {
+                AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+                if (!value->GetMaxRefCountHit()) value->release();
+            }
+            interpreter->m_stack.m_count -= 2;
+            AptValue *result = AptBoolean::Create(equal == 2);
+            interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+            if (!result->GetMaxRefCountHit()) result->addRef();
+            return;
+        }
+    }
+    if (((top->isInteger() || top->isFloat()) && (under->isInteger() || under->isFloat())) || top->getType() == under->getType())
+    {
+        switch (top->getType())
+        {
+        case 1:
+        case 42:
+        {
+            AptValue *topString = top->stringValue();
+            AptValue *underString = under->stringValue();
+            AptStringData *a = topString->stringData();
+            AptStringData *b = underString->stringData();
+            if (b->m_length != a->m_length) break;
+            if (b != a && _strcmpi(b->m_text, a->m_text) != 0) break;
+            equal = 1;
+            break;
+        }
+        case 6:
+        {
+            float a = top->toNumber();
+            if (under->isInteger()) equal = fabs(a - under->toInteger()) < 0.001f;
+            else equal = fabs(a - under->toNumber()) < 0.001f;
+            break;
+        }
+        case 5:
+        case 7:
+        {
+            int a = top->toInteger();
+            if (under->isInteger()) equal = a == under->toInteger();
+            else equal = fabs((float)a - under->toNumber()) < 0.001f;
+            break;
+        }
+        default:
+            equal = top == under;
+        }
+    }
+    for (int index = 1; index <= 2; ++index)
+    {
+        AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+        if (!value->GetMaxRefCountHit()) value->release();
+    }
+    interpreter->m_stack.m_count -= 2;
+    AptValue *result = AptBoolean::Create(equal != 0);
+    interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+    if (!result->GetMaxRefCountHit()) result->addRef();
+}
+
+// Address-qualified mixed string/integer/float ordering action, retail
+// 0x008CA6A0: slot 0x67 (SWF ActionGreater) of the Apt opcode table based at
+// 0x00ED5A68. It is LessThan008C8840 with the operands' order reversed, no
+// 0x008C4A30 guard, and a case-insensitive string compare that treats one
+// shared string as equal.
+extern "C" int _strcmpi(const char *, const char *);
+struct StringHandle008CA6A0 {
+    void *data;
+    __forceinline int compare(const StringHandle008CA6A0 &other) const {
+        if (data == other.data) return 0;
+        return _strcmpi((const char *)data+8,(const char *)other.data+8);
+    }
+};
+
+struct Stack008CA6A0 {
+    int m_count, m_capacity;
+    AptValue **m_values;
+    __forceinline void pop(int n) {
+        for (int i=1;i<=n;++i) {
+            AptValue *v=m_values[m_count-i];
+            if (!v->GetMaxRefCountHit()) v->release();
+        }
+        m_count-=n;
+    }
+    __forceinline void push(AptValue *v) {
+        m_values[m_count++]=v;
+        if (!v->GetMaxRefCountHit()) v->addRef();
+    }
+};
+void Greater008CA6A0(Stack008CA6A0 *state) {
+    AptValue *under=state->m_values[state->m_count-2];
+    AptValue *top=state->m_values[state->m_count-1];
+    if (AptGetSwfVersion()==7 && (top->isUndefined() || under->isUndefined())) {
+        state->pop(2); state->push(g_bfmeFallbackDB); return;
+    }
+    int comparison=0;
+    if (top->isString() && under->isString()) {
+        if (((const StringHandle008CA6A0 &)under->text()).compare(((const StringHandle008CA6A0 &)top->text()))>0) comparison=1;
+    } else if (top->isFloat() || under->isFloat()) {
+        float left=under->toNumber();
+        float right=top->toNumber();
+        comparison=left>right;
+    } else {
+        int left=under->toInteger();
+        int right=top->toInteger();
+        comparison=left>right;
+    }
+    under=AptBoolean::Create(comparison != 0);
+    state->pop(2); state->push(under);
+}
+
+// EA Apt ActionScript GotoFrame (opcode 0x81), retail 0x008CA890. The
+// interpreter's opcode table is indexed by the Flash action code from
+// 0x00ED5A68 (see the StoreRegister handler), which puts this
+// body in slot 0x81 at 0x00ED5C6C.
+//
+// The operand is the frame as an aligned dword. The target is the context's
+// +8 object when it is a sprite with its +4 flag word's bit 15 set, else
+// the +4 object under the same test (that one is not null-checked, as
+// retail reads it unguarded). The sprite goes to the frame through
+// 0x008D2130 and its +0x50 record's +0x1C flags lose bit 25. Afterwards the
+// idle hook runs when it is enabled and the interpreter's stack is empty.
+
+class AptObject
+{
+public:
+	void bfmeStepCBC( int frame );
+
+	int m_pad00;
+	unsigned int m_flags;
+	char m_pad08[0x48];
+	struct State { char m_pad[0x1C]; unsigned int m_flags; } *m_state;
+};
+// The 0x008D2130 method's pinned spelling.
+
+static inline bool isTargetSprite( const AptObject *o )
+{
+	int kind = o->m_flags & 0x3F;
+	return kind >= 12 && kind <= 19 && !( (unsigned char)~( o->m_flags >> 15 ) & 1 );
+}
+
+// Retail 0x01337810 is ?g_rva01337810GcRoots@@3PAURva00899560Pool@@A (data_rows.csv,
+// Apt/Apt.cpp); g_rva8CD130IdleHook was only a pin.
+// The native tail jump at 0x008CA917 reaches this existing registry-drain
+// owner at 0x008A30C0 with the same ECX and no stack arguments.
+
+#define g_rva8CD130IdleHook ( *(Rva00899560Pool **)&g_rva01337810GcRoots )
+
+void AptActionInterpreter::_FunctionAptActionGotoFrame(
+	AptActionInterpreter *interpreter, LocalContextT *context)
+{
+	const unsigned char *p = (const unsigned char *)(((unsigned int)context->m_pc + 3) & ~3u);
+	context->m_pc = p + 4;
+
+	AptObject *target = 0;
+	if ( (AptObject *)context->m_scope && isTargetSprite( (AptObject *)context->m_scope ) )
+		target = (AptObject *)context->m_scope;
+	else if ( isTargetSprite( (AptObject *)context->m_owner ) )
+		target = (AptObject *)context->m_owner;
+	if ( target )
+	{
+		( (BfmeThingCBC *)target )->bfmeStepCBC( *(const int *)p );
+		target->m_state->m_flags &= ~0x02000000u;
+	}
+
+	if ( ( (Rva8CCED0IdleHook *)g_rva8CD130IdleHook )->m_enabled && interpreter->m_stack.m_count == 0 )
+		g_rva8CD130IdleHook->rva008A30C0();
+}
+
+// EA Apt ActionScript StoreRegister (opcode 0x87), retail 0x008CA920.
+// The interpreter's opcode table in .data is indexed by the Flash action
+// code: Equals (0x0E, 0x008C7140) sits at 0x00ED5AA0 and BitAnd (0x60,
+// 0x008CA030) at 0x00ED5BE8, which puts the table base at 0x00ED5A68 and
+// this body in slot 0x87 at 0x00ED5C84.
+//
+// The operand is the register index as an aligned dword.  The top of the
+// stack replaces that register, releasing the old value and adding a
+// reference to the new one.  Retail tests whether the +0x58 register array
+// is the +0x54 one and then runs the same store in both branches, re-reading
+// the operand each time; the two arms are kept that way.
+
+void AptActionInterpreter::_FunctionAptActionStoreRegister(
+	AptActionInterpreter *interpreter, LocalContextT *context)
+{
+	const unsigned char *p = (const unsigned char *)(((unsigned int)context->m_pc + 3) & ~3u);
+	context->m_pc = p + 4;
+	if (interpreter->m_registers58 != interpreter->m_registers54)
+	{
+		if (interpreter->m_registers58[*(const int *)p])
+			interpreter->m_registers58[*(const int *)p]->release();
+		interpreter->m_registers58[*(const int *)p] = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+		if (interpreter->m_registers58[*(const int *)p])
+			interpreter->m_registers58[*(const int *)p]->addRef();
+	}
+	else
+	{
+		if (interpreter->m_registers58[*(const int *)p])
+			interpreter->m_registers58[*(const int *)p]->release();
+		interpreter->m_registers58[*(const int *)p] = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+		if (interpreter->m_registers58[*(const int *)p])
+			interpreter->m_registers58[*(const int *)p]->addRef();
+	}
+}
+
+// ?_FunctionAptActionPush@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+
+// EA Apt ActionScript Push (opcode 0x96), retail 0x008CA9D0: slot 0x96 of
+// the opcode table based at 0x00ED5A68 (see
+// the StoreRegister handler), at 0x00ED5CC0.
+//
+// Apt pre-resolves a push into an aligned count and a pointer to the
+// pushed values.  A value of type 8 names a constant-pool entry (+0x60) and
+// one of type 4 names a register (+0x58, an empty register pushing the
+// undefined value); anything else is pushed as it is.
+
+// retail 0x013379BC; defined as g_bfmeFallbackDB (the fallback push handler)
+
+void AptActionInterpreter::_FunctionAptActionPush(
+	AptActionInterpreter *interpreter, LocalContextT *context)
+{
+	const unsigned char *p = (const unsigned char *)(((unsigned int)context->m_pc + 3) & ~3u);
+	context->m_pc = p + 8;
+	for (int i = 0; i < *(const int *)p; i++)
+	{
+		AptValue *value = (*(AptValue ***)(p + 4))[i];
+		if (value->getType() == 8 && !value->isUndefined())
+			interpreter->push(interpreter->m_constants[value->m_index]);
+		else if (value->getType() == 4 && !value->isUndefined())
+		{
+			// Retail loads the register table before the index: read it first.
+			AptValue *r = (*(AptValue **const volatile *)&interpreter->m_registers58)[value->m_index];
+			if (r)
+				interpreter->push(r);
+			else
+				interpreter->push(g_bfmeFallbackDB);
+		}
+		else
+			interpreter->push(value);
+	}
+}
+
+class BfmeA1218
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	AptValue **m_bfme08;
+};
+
+void bfmeGo1218(BfmeA1218 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	AptValue *e;
+	Rva00899560Pool *g;
+
+	p = (const unsigned char *)(((unsigned int)*b + 3) & 0xfffffffc);
+	*b = p + 4;
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_valueBits >> 30) & 1))
+		e->release();
+	--a->m_bfme00;
+	if (e->rva00898480Check() == 1)
+		*b += *(const int *)p;
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+	{
+		g->rva008A30C0();
+	}
+}
+
+// Advance an aligned cursor by a length encoded in its leading dword.
+struct BfmeCursor8CAE00
+{
+	unsigned char *m_next;
+};
+
+void __cdecl bfmeAdvanceCursor8CAE00(int *target, BfmeCursor8CAE00 *cursor)
+{
+	unsigned char *aligned = (unsigned char *)(((unsigned)cursor->m_next + 3) & ~3u);
+	cursor->m_next = aligned + 4;
+	cursor->m_next += *(unsigned *)aligned;
+	if (g_rva01337810GcRoots->m_count != 0 && *target == 0)
+		g_rva01337810GcRoots->rva008A30C0();
+}
+
+class Rva008CAE40Array
+{
+public:
+    int m_count;
+    char m_gap04[4];
+    Rva008B2EA0Node **m_values;
+};
+
+extern Rva008B2EA0Node *rva008B2EA0Create();
+// The default block is element 164 of the existing Apt string array.
+
+// VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
+
+void rva008CAE40NodeAppend(Rva008CAE40Array *array)
+{
+    Rva008B2EA0Node *node = rva008B2EA0Create();
+
+    ++bfmeObjDAE[164].m_data->m_refs;
+    AptStringHeader *old_block = node->m_block;
+    --old_block->m_refs;
+    if (old_block->m_refs == 0)
+        g_rva01337A30AllocPair->free(old_block);
+    node->m_block = bfmeObjDAE[164].m_data;
+
+    array->m_values[array->m_count] = node;
+    ++array->m_count;
+
+    if (!node->GetMaxRefCountHit())
+        node->addRef();
+}
+
+class Rva008CAEA0Array
+{
+public:
+    int m_count;
+    char m_gap04[4];
+    Rva008B2EA0Node **m_values;
+};
+
+// The default block is element 7 of the existing Apt string array.
+
+// VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
+
+void rva008CAEA0NodeAppend(Rva008CAEA0Array *array)
+{
+    Rva008B2EA0Node *node = rva008B2EA0Create();
+
+    ++bfmeObjDAE[7].m_data->m_refs;
+    AptStringHeader *old_block = node->m_block;
+    --old_block->m_refs;
+    if (old_block->m_refs == 0)
+        g_rva01337A30AllocPair->free(old_block);
+    node->m_block = bfmeObjDAE[7].m_data;
+
+    array->m_values[array->m_count] = node;
+    ++array->m_count;
+
+    if (!node->GetMaxRefCountHit())
+        node->addRef();
+}
+
+class Rva008CAF00Array
+{
+public:
+    int m_count;
+    char m_gap04[4];
+    AptValue **m_values;
+};
+
+void rva008CAF00IntegerAppend(Rva008CAF00Array *array)
+{
+    AptValue *value = AptInteger::Create(0);
+    array->m_values[array->m_count] = value;
+    ++array->m_count;
+
+    if (!value->GetMaxRefCountHit())
+        value->addRef();
+}
+
+// Gap boundary evidence: each entry is preceded by int3 and ends in RET
+// before the next aligned entry; retail RVA 008CAF30/60/90 are 47 bytes,
+// 008CAFC0 is 37 bytes. Slot zero is preserved as in the existing wrapper.
+
+void rva008CAF30Append(Rva008CAF00Array *array)
+{
+    AptValue *value = AptInteger::Create(1);
+    array->m_values[array->m_count] = value;
+    ++array->m_count;
+    if (!value->GetMaxRefCountHit())
+        value->addRef();
+}
+
+void rva008CAF60Append(Rva008CAF00Array *array)
+{
+    AptValue *value = AptBoolean::Create(true);
+    array->m_values[array->m_count] = value;
+    ++array->m_count;
+    if (!value->GetMaxRefCountHit())
+        value->addRef();
+}
+
+void rva008CAF90Append(Rva008CAF00Array *array)
+{
+    AptValue *value = AptBoolean::Create(false);
+    array->m_values[array->m_count] = value;
+    ++array->m_count;
+    if (!value->GetMaxRefCountHit())
+        value->addRef();
+}
+
+void rva008CAFC0Append(Rva008CAF00Array *array)
+{
+    AptValue *value = g_bfmeFallbackDB;
+    array->m_values[array->m_count] = value;
+    ++array->m_count;
+    if (!value->GetMaxRefCountHit())
+        value->addRef();
+}
+
+// Append the global fallback Apt value to an interpreter stack.
+
+AptValue *g_bfmeFallbackDB = 0;
+
+struct BfmeStack8CAFF0
+{
+	int m_count;
+	int m_reserved;
+	AptValue **m_values;
+};
+
+void __cdecl bfmeAppendFallback8CAFF0(BfmeStack8CAFF0 *stack)
+{
+	AptValue *value = g_bfmeFallbackDB;
+	stack->m_values[stack->m_count++] = value;
+	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
+		value->addRef();
+}
+
+// Append a process-global value to an Apt interpreter stack.
+class BfmeValue8CB020
+{
+public:
+	virtual void addRef();
+	unsigned m_flags;
+};
+
+struct BfmeStack8CB020
+{
+	int m_count;
+	int m_reserved;
+	BfmeValue8CB020 **m_values;
+};
+
+void __cdecl bfmeAppendGlobal8CB020(BfmeStack8CB020 *stack)
+{
+	BfmeValue8CB020 *value = (BfmeValue8CB020 *)g_Va013387D8;
+	stack->m_values[stack->m_count++] = value;
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->addRef();
+}
+
+// RVA 008CB050: aligned string literal decode and pooled value push.
+// String layout and conversion ABI: docs/analysis/0x008985c0.md.
+
+void StringLiteralPush008CB050(Stack008C7950 *state, const char **cursor)
+{
+    const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
+    *cursor = (const char *)(literal + 1);
+    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    if (result)
+    {
+        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
+        if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
+            reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
+    }
+    else result = new Rva008A9B00;
+    ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
+    state->m_entries[state->m_count++] = (Value008C7950 *)result;
+    if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
+}
+
+// Read a bytecode constant index and push its referenced value.
+class BfmeValue8CB180
+{
+public:
+	virtual void addRef();
+	unsigned m_flags;
+};
+
+struct BfmeCursor8CB180
+{
+	const unsigned char *m_next;
+};
+
+struct BfmeState8CB180
+{
+	int m_count;
+	int m_reserved;
+	BfmeValue8CB180 **m_stack;
+	char m_other[0x54];
+	BfmeValue8CB180 **m_constants;
+};
+
+void __cdecl bfmePushConstant8CB180(BfmeState8CB180 *state, BfmeCursor8CB180 *cursor)
+{
+	unsigned char index = *cursor->m_next++;
+	BfmeValue8CB180 *value = state->m_constants[index];
+	state->m_stack[state->m_count++] = value;
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->addRef();
+}
+
+// Two Apt bytecode handlers beside Rva008CB260AppendToken (0x008CB260).
+// Address-derived identity: each reads an inline operand from *reader->m_pos
+// (advancing the cursor), finds or makes a value node, appends it to the
+// target's count/array pair, then returns if bit 30 of the node's flag word
+// is set or else tail-dispatches the node's first virtual function.
+//
+// 0x008CB1C0: two-byte operand indexes the node table at +0x60.
+// 0x008CB200: four-byte float operand goes through Rva008A4EA0MakeFloat.
+
+struct Rva008CB1C0Reader
+{
+	char *m_pos;
+};
+
+struct Rva008CB1C0Node
+{
+	virtual void invoke();
+	unsigned int m_flags;
+};
+
+AptValue *__cdecl Rva008A4EA0MakeFloat(float value);
+
+struct Rva008CB1C0Target
+{
+	int m_count;
+	void *m_pad4;
+	Rva008CB1C0Node **m_items;
+	char m_padC[0x54];
+	Rva008CB1C0Node **m_table;
+};
+
+// ?rva008CB1C0PushIndexed@@YAXPAURva008CB1C0Target@@PAURva008CB1C0Reader@@@Z
+void rva008CB1C0PushIndexed(Rva008CB1C0Target *target, Rva008CB1C0Reader *reader)
+{
+	unsigned short index;
+	char *pos = reader->m_pos;
+	((char *)&index)[0] = *pos++;
+	((char *)&index)[1] = *pos++;
+	reader->m_pos = pos;
+
+	Rva008CB1C0Node *node = target->m_table[index];
+	target->m_items[target->m_count] = node;
+	target->m_count++;
+
+	unsigned char flags = (unsigned char)(node->m_flags >> 30);
+	if (flags & 1)
+		return;
+
+	node->invoke();
+}
+
+// ?rva008CB200PushFloat@@YAXPAURva008CB1C0Target@@PAURva008CB1C0Reader@@@Z
+void rva008CB200PushFloat(Rva008CB1C0Target *target, Rva008CB1C0Reader *reader)
+{
+	float value;
+	char *pos = reader->m_pos;
+	((char *)&value)[0] = *pos++;
+	((char *)&value)[1] = *pos++;
+	((char *)&value)[2] = *pos++;
+	((char *)&value)[3] = *pos++;
+	reader->m_pos = pos;
+
+	Rva008CB1C0Node *node = (Rva008CB1C0Node *)Rva008A4EA0MakeFloat(value);
+	target->m_items[target->m_count] = node;
+	target->m_count = target->m_count + 1;
+
+	unsigned char flags = (unsigned char)(node->m_flags >> 30);
+	if (flags & 1)
+		return;
+
+	node->invoke();
+}
+
+// Retail 0x008CB260 (60 bytes), address-derived identity: read one char from *reader->m_pos (post-
+// incrementing the cursor), look it up through the already-dumped helper at
+// 0x008A11E0 (cdecl, one int arg, returns a node pointer), append the node to
+// target's array/count pair, then either return (if bit 30 of the node's
+// flags word is set) or tail-dispatch the node's first virtual function.
+// The narrow flag local preserves retail's shift/test instruction pair.
+struct Rva008CB260Reader
+{
+	char* m_pos;
+};
+
+struct Rva008CB260Node
+{
+	virtual void invoke();
+	unsigned int m_flags;
+};
+
+struct Rva008CB260Target
+{
+	int m_count;
+	void* m_pad4;
+	Rva008CB260Node** m_items;
+};
+
+void rva008CB260AppendToken(Rva008CB260Target* target, Rva008CB260Reader* reader)
+{
+	char c = *reader->m_pos;
+	reader->m_pos = reader->m_pos + 1;
+
+	Rva008CB260Node* node = (Rva008CB260Node*)AptInteger::Create(c);
+
+	target->m_items[target->m_count] = node;
+	target->m_count = target->m_count + 1;
+
+	unsigned char flags = (unsigned char)(node->m_flags >> 30);
+	if (flags & 1)
+		return;
+
+	node->invoke();
+}
+
+// Decode a little-endian signed immediate and push its AptInteger value.
+
+struct BfmeCursor8CB2A0
+{
+	const unsigned char *m_next;
+};
+
+struct BfmeStack8CB2A0
+{
+	int m_count;
+	int m_reserved;
+	AptInteger **m_values;
+};
+
+void __cdecl bfmePushShort8CB2A0(BfmeStack8CB2A0 *stack, BfmeCursor8CB2A0 *cursor)
+{
+	short immediate;
+	unsigned char *parts = (unsigned char *)&immediate;
+	const unsigned char *source = cursor->m_next;
+	parts[0] = *source++;
+	parts[1] = *source++;
+	cursor->m_next = source;
+	AptInteger *value = AptInteger::Create(immediate);
+	stack->m_values[stack->m_count++] = value;
+	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
+		value->addRef();
+}
+
+// Retail 0x008CB2F0: consume a little-endian integer and append its Apt value.
+
+struct Rva008CB2F0Stack {
+    int count;
+    int capacity;
+    AptValue **values;
+};
+
+void rva008CB2F0DecodeInteger(Rva008CB2F0Stack *state, const unsigned char **cursor)
+{
+    const unsigned char *p = *cursor;
+    int value;
+    unsigned char *out = (unsigned char *)&value;
+    out[0] = *p++;
+    out[1] = *p++;
+    out[2] = *p++;
+    out[3] = *p++;
+    *cursor = p;
+
+    AptValue *result = AptInteger::Create(value);
+    state->values[state->count] = result;
+    ++state->count;
+    if (!((unsigned char)(result->m_valueBits >> 30) & 1))
+        result->addRef();
+}
+
+class BfmeA1219
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	AptValue **m_bfme08;
+};
+
+void bfmeGo1219(BfmeA1219 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	AptValue *e;
+	Rva00899560Pool *g;
+
+	p = (const unsigned char *)(((unsigned int)*b + 3) & 0xfffffffc);
+	*b = p + 4;
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_valueBits >> 30) & 1))
+		e->release();
+	--a->m_bfme00;
+	if (!e->rva00898480Check())
+		*b += *(const int *)p;
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+	{
+		g->rva008A30C0();
+	}
+}
+
+// Apt opcode-table entry 0x2B: retail RVA 0x008CB3C0 (259 bytes).
+//
+// Boundary: the body ends in the virtual Release tail jump `jmp [edx+4]` at
+// +0x100, followed by int3 padding at +0x103.
+// Caller: the opcode table at VA 0x012D5A68 (see identity_evidence/
+// 008CA3A0-boundary.md) holds VA 0x00CCB3C0 in entry 0x2B at VA 0x012D5B14;
+// the dispatcher calls entries as cdecl (interpreter, context). The body
+// reads only the interpreter: stack count at +0x0 and value array at +0x8,
+// like the matched BitAnd/StoreRegister/0x66 handlers. It pops two values,
+// pushes the top one when its tag/validity tests pass (tag 27 over tag 10
+// asks top's virtual slot 18 about the under value's lookup of key slot 120)
+// and otherwise pushes g_bfmeFallbackDB. The EA handler name is unproven, so
+// the method keeps its address.
+
+// 0x01338480 is g_bfmeRouteKeys1282 (four-byte string slots); 0x01338660 is slot 120,
+// the same key BfmeStringList0089CBA0Rva0089D4C0.cpp tests.
+
+// ?_FunctionRva008CB3C0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+void AptActionInterpreter::_FunctionRva008CB3C0(AptActionInterpreter *interpreter, LocalContextT *)
+{
+	AptValue *result = g_bfmeFallbackDB;
+	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
+	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
+
+	if (top->getType() == 27 && !top->isUndefined()
+		&& under->getType() == 10 && !under->isUndefined())
+	{
+		int found = under->m_08.bfmeFind1024((int)&g_bfmeRouteKeys1282[120]);
+		if (top->slot18(found))
+		{
+			result = top;
+			top->addRef();
+		}
+	}
+	else if (!(top->getType() == 10 && !top->isUndefined())
+		&& !(top->getType() == 27 && !top->isUndefined())
+		&& top->getType() == under->getType())
+	{
+		result = top;
+		top->addRef();
+	}
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
+
+		if (!value->GetMaxRefCountHit())
+			value->release();
+	}
+
+	interpreter->m_stack.m_count -= 2;
+	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
+
+	if (!result->GetMaxRefCountHit())
+		result->addRef();
+	result->release();
+}
+
+// Pop the top stack entry, keep a copy, and release it unless marked.
+
+class BfmeItemB4
+{
+public:
+	virtual void retain(void);
+	virtual void release(void);
+
+	unsigned int m_bfmeFlags;				// +0x04
+};
+
+class BfmeStackB4
+{
+public:
+	int m_bfmeCount;					// +0x00
+	int m_bfmeGap04;					// +0x04
+	BfmeItemB4 **m_bfmeArr;					// +0x08
+	int m_bfmeGap0C[28];					// +0x0C
+	BfmeItemB4 *m_bfmeKept;					// +0x7C
+};
+
+// ?bfmePopKeep@@YAXPAVBfmeStackB4@@@Z
+void __cdecl bfmePopKeep(BfmeStackB4 *stack)
+{
+	BfmeItemB4 *top = stack->m_bfmeArr[stack->m_bfmeCount - 1];
+
+	top->retain();
+	stack->m_bfmeKept = top;
+
+	BfmeItemB4 *again = stack->m_bfmeArr[stack->m_bfmeCount - 1];
+	unsigned char mark = (unsigned char)(again->m_bfmeFlags >> 30);
+
+	if ((mark & 1) == 0)
+		again->release();
+
+	stack->m_bfmeCount = stack->m_bfmeCount - 1;
+}
+
+// Address-derived Apt handler at 0x008CD210. The top stack value supplies
+// a name; an empty name clears context +8, otherwise it resolves the name.
+// Retail RVA 0x008CD2CE loads VA 0x01337A30 and calls slot +4
+// with one pointer and caller cleanup: Apt.cpp owns this allocation pair.
+
+Rva8CCCE0Value *rva8CC570Resolve(void *, void *, void *);
+struct Rva008CD210State { int m_00; int m_04; Rva8CD130Value **m_08; };
+struct Rva008CD210Context { unsigned m_00; void *m_04; Rva8CCCE0Value *m_08; unsigned m_0C; };
+void resolveTopName008CD210(Rva008CD210State *state, Rva008CD210Context *context) {
+ Rva8CD130Value *top=state->m_08[state->m_00-1];
+ Rva8CD130String name;
+ top->getName(&name);
+ if(name.m_data->m_length==0) {
+  if(context->m_08) context->m_08->release();
+  context->m_08=0;
+ } else {
+  Rva8CCCE0Value *value=rva8CC570Resolve(context->m_04,context->m_08,&name);
+  context->m_0C=0;
+  context->m_08=value;
+  value->addRef();
+ }
+ Rva8CD130Value *value=state->m_08[state->m_00-1];
+ if(!((unsigned char)(value->m_flags>>30)&1)) value->release();
+ --state->m_00;
+}
+
+// ?rva8CD2F0GetProperty@@YAXPAVRva8CD2F0State@@PAURva8CD2F0Context@@@Z
+// EA Apt ActionScript GetProperty (opcode 0x22), retail 0x008CD2F0: slot 0x22
+// of the opcode table based at 0x00ED5A68 (see
+// the StoreRegister handler), at 0x00ED5AF0.  The mirror of the
+// landed SetProperty handler (the property dispatch handler, 0x008CD3F0): the
+// target below the property index is resolved (rva8CCCE0ResolveValue), the
+// index is mapped through the same route tables to a property key, and the
+// property value is fetched with the interpreter's createString (0x008CC940,
+// as the handler at 0x008CDAD0 calls it).  Both operands are popped and the
+// value -- or the fallback value when the target does not resolve -- is
+// pushed.
+
+struct Rva8CD2F0Context
+{
+	int m_unused;
+	void *m_first;
+	void *m_second;
+};
+
+class Rva8CD2F0State
+{
+public:
+	int m_count;
+	int m_unused;
+	Rva8CCCE0Value **m_stack;
+};
+
+// VA 0x012D5A10: the property-index table this handler and SetProperty
+// (the property dispatch handler, 0x008CD3F0) map an ActionScript property
+// number (0..21) through to its key slot in bfmeObjDAE. Retail .data holds
+// these 22 dwords; the next absolute reference is the opcode table at
+// 0x012D5A68. Open BFME 2 defines the same values as
+// g_aptPropertyCodesAtDDC928[22] (AptActionInterpreterConstantHandlers.cpp).
+int g_rva8CD3F0RouteIndices[22] = {
+	23, 26, 25, 28, 2, 17, 1, 21, 22, 8, 14,
+	16, 6, 11, 4, 20, 9, 5, 15, 12, 24, 27
+};
+
+void rva8CCCE0ResolveValue(void *first, void *second, Rva8CCCE0Value *value,
+	Rva8CCCE0Value **result);
+
+// The key is fetched through an inline lookup taking the mapped route code,
+// the shape Open BFME 2's _FunctionAptActionGetProperty (AptActionInterpreterConstantHandlers.cpp
+// at b5a7b8290a) spells as
+// Rva0070B4F0GetString(g_aptPropertyCodes[n]); it keeps retail's registers.
+inline BfmeStrVKI *rva8CD2F0GetString(int code) { return (BfmeStrVKI *)&g_bfmeRouteKeys1282[code]; }
+
+void rva8CD2F0GetProperty(Rva8CD2F0State *state, Rva8CD2F0Context *context)
+{
+	Rva8CCCE0Value *top = state->m_stack[state->m_count - 1];
+	Rva8CCCE0Value *under = state->m_stack[state->m_count - 2];
+	Rva8CCCE0Value *resolved;
+	rva8CCCE0ResolveValue(context->m_first, context->m_second, under, &resolved);
+	Rva8CCCE0Value *target = resolved;
+	if (target != 0)
+	{
+		unsigned int n = ((const AptValue *)top)->toInteger();
+		Rva8CCCE0Value *value = (Rva8CCCE0Value *)((Rva008AE770Stack *)state)->createString(
+			target, (int)context->m_second, rva8CD2F0GetString(g_rva8CD3F0RouteIndices[n]), 1, 1, 0);
+		for (int i = 1; i <= 2; ++i)
+		{
+			Rva8CCCE0Value *old = state->m_stack[state->m_count - i];
+			if (!((unsigned char)(old->m_flags >> 30) & 1))
+				old->release();
+		}
+		state->m_count -= 2;
+		state->m_stack[state->m_count++] = value;
+		if (!((unsigned char)(value->m_flags >> 30) & 1))
+			value->addRef();
+	}
+	else
+	{
+		for (int i = 1; i <= 2; ++i)
+		{
+			Rva8CCCE0Value *old = state->m_stack[state->m_count - i];
+			if (!((unsigned char)(old->m_flags >> 30) & 1))
+				old->release();
+		}
+		state->m_count -= 2;
+		Rva8CCCE0Value *fallback = (Rva8CCCE0Value *)g_bfmeFallbackDB;
+		state->m_stack[state->m_count++] = fallback;
+		if (!((unsigned char)(fallback->m_flags >> 30) & 1))
+			fallback->addRef();
+	}
+}
+
+// ?rva8CD3F0RouteDispatch@@YAXPAVRva8CD3F0State@@PAURva8CD3F0Context@@@Z
+// readable Apt three-value route dispatch, retail 0x008CD3F0 (155 bytes).
+
+class Rva8CD3F0Value
+{
+public:
+	virtual void addRef();
+	virtual void release();
+
+	unsigned m_flags;
+};
+
+struct Rva8CD3F0Context
+{
+	int m_unused;
+	void *m_first;
+	void *m_second;
+};
+
+class Rva8CD3F0State
+{
+public:
+	void append(Rva8CD3F0Value *resolved, void *contextValue, int *routeKey,
+		Rva8CD3F0Value *top, int one1, int one2, int zero);
+
+	int m_count;
+	int m_unused;
+	Rva8CD3F0Value **m_stack;
+};
+
+extern int g_rva8CD3F0RouteIndices[];
+
+void rva8CD3F0ResolveValue(void *first, void *second, Rva8CD3F0Value *value,
+	Rva8CD3F0Value **result);
+
+void rva8CD3F0RouteDispatch(Rva8CD3F0State *state, Rva8CD3F0Context *context)
+{
+	Rva8CD3F0State *owner = state;
+	int count = owner->m_count;
+	Rva8CD3F0Value *top = owner->m_stack[count - 1];
+	Rva8CD3F0Value *under = owner->m_stack[count - 2];
+	Rva8CD3F0Value *candidate = owner->m_stack[count - 3];
+	Rva8CD3F0Value *resolved;
+	rva8CD3F0ResolveValue(context->m_first, context->m_second, candidate, &resolved);
+	int routeIndex = ((AptValue *)under)->toInteger();
+	if (resolved != 0)
+	{
+		int keyIndex = g_rva8CD3F0RouteIndices[routeIndex];
+		owner->append(resolved, context->m_second, (int *)&g_bfmeRouteKeys1282[keyIndex],
+			top, 1, 1, 0);
+	}
+
+	for (int i = 1; i <= 3; ++i)
+	{
+		Rva8CD3F0Value *value = owner->m_stack[owner->m_count - i];
+		unsigned char flags = (unsigned char)(value->m_flags >> 30);
+		if (!(flags & 1))
+			value->release();
+	}
+	owner->m_count -= 3;
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?append@Rva8CD3F0State@@QAEXPAVRva8CD3F0Value@@PAXPAH0HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
+#pragma comment(linker, "/alternatename:?rva8CD3F0ResolveValue@@YAXPAX0PAVRva8CD3F0Value@@PAPAV1@@Z=?rva8CCCE0ResolveValue@@YAXPAX0PAVRva8CCCE0Value@@PAPAV1@@Z")
+
+// ?rva8CD490ResolveTop@@YAXPAVRva8CD490State@@PAURva8CD490Context@@@Z
+// readable Apt top-of-stack resolver, retail 0x008CD490 (133 bytes).
+
+class Rva8CD490Target;
+struct Rva8CD490Holder
+{
+	char m_gap[0x50];
+	Rva8CD490Target *m_target_storage;
+};
+
+class Rva8CD490Target
+{
+public:
+	void consume(Rva8CCCE0Value *value);
+};
+
+struct Rva8CD490Context
+{
+	int m_unused;
+	void *m_first;
+	void *m_second;
+};
+
+class Rva8CD490State
+{
+public:
+	int m_count;
+	int m_unused;
+	Rva8CCCE0Value **m_stack;
+};
+
+void rva8CCCE0ResolveValue(void *first, void *second, Rva8CCCE0Value *value,
+	Rva8CCCE0Value **result);
+
+void rva8CD490ResolveTop(Rva8CD490State *state, Rva8CD490Context *context)
+{
+	Rva8CD490State *owner = state;
+	Rva8CCCE0Value *value = owner->m_stack[owner->m_count - 1];
+	unsigned char shifted = (unsigned char)(value->m_flags >> 15);
+	shifted = (unsigned char)~shifted;
+	if (!(shifted & 1))
+	{
+		Rva8CCCE0Value *resolved;
+		rva8CCCE0ResolveValue(context->m_first, context->m_second, value, &resolved);
+		if (resolved != 0)
+		{
+			unsigned flags = resolved->m_flags;
+			int type = flags & 0x3f;
+			unsigned char indirect = (unsigned char)(flags >> 15);
+			indirect = (unsigned char)~indirect;
+			if (type >= 12 && type <= 19 && !(indirect & 1))
+				((Rva8CD490Target *)((char *)resolved->m_holder->m_target_storage + 0x24))->consume(resolved);
+		}
+	}
+	value = owner->m_stack[owner->m_count - 1];
+	unsigned char releaseFlags = (unsigned char)(value->m_flags >> 30);
+	if (!(releaseFlags & 1))
+		value->release();
+	--owner->m_count;
+}
+
+// ?rva8CDA60StackDispatch@@YAXPAVRva8CDA60State@@PAURva8CDA60Context@@@Z
+// readable stack operation, retail 0x008CDA60 (109 bytes).
+
+class Rva8CDA60Value
+{
+public:
+	virtual void unused();
+	virtual void release();
+
+	unsigned m_flags;
+	char m_gap[0x18];
+	Rva8CDA60Value *m_indirect;
+};
+
+struct Rva8CDA60Context
+{
+	int m_unused;
+	void *m_first;
+	void *m_second;
+};
+
+class Rva8CDA60State
+{
+public:
+	int m_count;
+	int m_unused;
+	Rva8CDA60Value **m_stack;
+};
+
+// The seven-argument append at 0x008CC690 is linked as the gen-dump
+// ?d_008cc690@@YAXXZ, so the thiscall is reached through a member-pointer call
+// (the pattern Rva008AF650SetMember.cpp uses for the same body).
+extern void d_008cc690();
+typedef void (Rva8CDA60State::*Rva8CDA60Append)(void *first, void *second, void *data, Rva8CDA60Value *value,
+	int zero1, int one, int zero2);
+
+void rva8CDA60StackDispatch(Rva8CDA60State *state, Rva8CDA60Context *context)
+{
+	int count = state->m_count;
+	Rva8CDA60Value *value = state->m_stack[count - 1];
+	Rva8CDA60Value *dataValue = state->m_stack[count - 2];
+	void *data = (char *)(dataValue->m_flags % 64 == 1 ? dataValue : dataValue->m_indirect) + 8;
+	union { void (*fn)(); Rva8CDA60Append call; } append = { d_008cc690 };
+	(state->*append.call)(context->m_first, context->m_second, data, value, 0, 1, 0);
+
+	for (int i = 1; i <= 2; ++i)
+	{
+		Rva8CDA60Value *item = state->m_stack[state->m_count - i];
+		unsigned char flags = (unsigned char)(item->m_flags >> 30);
+		if (!(flags & 1))
+			item->release();
+	}
+	state->m_count -= 2;
+}
+
+// Address-derived Apt handler at 0x008CDAD0. Resolve a top-value name in
+// the current owner stack or context, install fallback if invalid, then pop.
+class Rva008CDAD0Value {
+public:
+ virtual void addRef(); virtual void release();
+ unsigned m_04; char m_08[0x18]; Rva008CDAD0Value *m_20;
+ unsigned type() { return m_04&63; }
+ BfmeStrVKI *name() { Rva008CDAD0Value *v; if(type()==1) v=this; else v=m_20; return (BfmeStrVKI *)((char *)v+8); }
+ unsigned char invalid() { return (unsigned char)~(unsigned char)(m_04>>15); }
+};
+
+// Nothing defines this name; its pin is the 687-byte retail body at 0x008CC690,
+// dumps as ?d_008cc690@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
+#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
+struct Rva008CDAD0Stack { int m_count; int m_unused; void **m_items; int size() { return m_count; } void *top() { return m_items[m_count-1]; } };
+struct Rva008CDAD0State {
+ int sizeOwner() { return m_owner.size(); }
+ void *topOwner() { return m_owner.top(); }
+ int m_00; int m_04; Rva008CDAD0Value **m_08;
+ Rva008CDAD0Stack m_owner;
+ char m_18[0x24]; int m_3C; int m_40; Rva008CDAD0Value **m_44;
+};
+struct Rva008CDAD0Context { unsigned m_00; void *m_04; void *m_08; };
+void ensureName008CDAD0(Rva008CDAD0State *state,Rva008CDAD0Context *context) {
+ Rva008CDAD0Value *value=state->m_08[state->m_00-1];
+ if(state->m_owner.size()>0) {
+  Rva008CDAD0Value *found=(Rva008CDAD0Value *)((Rva008AE770Stack *)state)->createString(state->topOwner(),(int)context->m_08,value->name(),0,1,0);
+  if(found->invalid()&1) {
+   ((Rva008CF3C0State *)state)->append(state->m_owner.top(),context->m_08,(Rva008CF3C0String *)value->name(),(Rva008A9B00 *)g_bfmeFallbackDB,0,1,0);
+  }
+  state->m_44[state->m_3C]=value;
+  ++state->m_3C;
+  value->addRef();
+ } else {
+  Rva008CDAD0Value *found=(Rva008CDAD0Value *)((Rva008AE770Stack *)state)->createString(context->m_04,(int)context->m_08,value->name(),0,1,0);
+  if(found->invalid()&1) {
+   ((Rva008CF3C0State *)state)->append(context->m_04,context->m_08,(Rva008CF3C0String *)value->name(),(Rva008A9B00 *)g_bfmeFallbackDB,0,1,0);
+  }
+ }
+ value=state->m_08[state->m_00-1];
+ if(!((unsigned char)(value->m_04>>30)&1)) value->release();
+ --state->m_00;
+}
+
+// Dispatch two value references from an Apt instruction payload.
+class Rva8CCD60State
+{
+public:
+	void expandPrototypeValues(void *first, void *second);
+};
+
+struct BfmePrototypeCall8CDE30
+{
+	int m_opcode;
+	void *m_first;
+	void *m_second;
+};
+
+void __cdecl bfmeExpandPrototype8CDE30(Rva8CCD60State *state, const BfmePrototypeCall8CDE30 *call)
+{
+	state->expandPrototypeValues(call->m_first, call->m_second);
+}
+
+void __cdecl bfmeExpandPrototype8CE410(Rva8CCD60State *state, const BfmePrototypeCall8CDE30 *call)
+{
+	state->expandPrototypeValues(call->m_first, call->m_second);
+}
+
+// Address-derived Apt operand resolver; retail 0x008CE430.
+
+// Retail RVA 0x008CE50F loads VA 0x01337A30, then calls slot +4
+// with one pointer and caller cleanup. Apt.cpp owns this allocation pair.
+
+Rva8CCCE0Value *rva8CC570Resolve(void *,void *,void *);
+struct Rva008CE430Context { unsigned m_00; Rva8CCCE0Value *m_04; Rva8CCCE0Value *m_08; unsigned m_0C; };
+__forceinline Rva8CCCE0Value *walk008CE430(const char *p,Rva8CCCE0Value *value) {
+ while(*p=='.' && p[1]=='.' && value->m_4C) {
+  p+=2;
+  value=value->m_4C;
+ }
+ return value;
+}
+void resolveOperand008CE430(void *state,Rva008CE430Context *context) {
+ const char **operand=(const char **)((context->m_00+3)&~3u);
+ context->m_00=(unsigned)(operand+1);
+ if(**operand==0) {
+  if(context->m_08) context->m_08->release();
+  context->m_08=0;
+  return;
+ }
+ BfmeStrVKI name(*operand);
+ const char *p=*operand;
+ Rva8CCCE0Value *value;
+ if(*p!='/' && *p!='.') {
+  ((EAStringC *)&name)->TrimRight("/");
+  value=rva8CC570Resolve(context->m_04,0,&name);
+ } else {
+  value=walk008CE430(*operand,context->m_04);
+ }
+ context->m_0C=0;
+ context->m_08=value;
+ value->addRef();
+}
+
+// ?rva8CE530PopResolve@@YAXPAVRva8CE530State@@PAURva8CE530Context@@@Z
+// readable Apt pop-and-resolve, retail 0x008CE530 (129 bytes).
+
+void rva8CCCE0ResolveValue(void *first, void *second, Rva8CCCE0Value *value,
+	Rva8CCCE0Value **result);
+
+class Rva8CE530State
+{
+public:
+	int m_count;
+	int m_unused;
+	Rva8CCCE0Value **m_stack;
+};
+
+struct Rva8CE530Context
+{
+	unsigned int m_field0;
+	void *m_first;
+	Rva8CCCE0Value *m_field8;
+	unsigned int m_fieldC;
+};
+
+void rva8CE530PopResolve(Rva8CE530State *state, Rva8CE530Context *context)
+{
+	unsigned char *slot = (unsigned char *)(((unsigned int)context->m_field0 + 3) & ~3u);
+	context->m_field0 = (unsigned int)(slot + 4);
+
+	Rva8CCCE0Value *value = state->m_stack[state->m_count - 1];
+	unsigned flags = value->m_flags;
+
+	if (((unsigned char)~(unsigned char)(flags >> 15) & 1) != 0)
+	{
+		context->m_field8 = 0;
+		context->m_field0 = *(unsigned int *)slot;
+	}
+	else
+	{
+		void *first = context->m_first;
+		Rva8CCCE0Value *resolved;
+		rva8CCCE0ResolveValue(first, 0, value, &resolved);
+		context->m_fieldC = *(unsigned int *)slot;
+		context->m_field8 = resolved;
+		resolved->addRef();
+	}
+
+	value = state->m_stack[state->m_count - 1];
+
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->release();
+
+	state->m_count--;
+}
+
+// ?rva8CE5C0AppendRecord@@YAXPAVRva8CE5C0State@@PAURva8CE5C0Cursor@@@Z
+// Apt record append, retail 0x008CE5C0 (383 bytes).
+
+extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
+void Gen00897300(void *block);
+
+class Rva008BA800HeaderedDelete
+{
+public:
+	static void operator delete(void *storage, unsigned int size);
+};
+
+class Rva8CE5C0Value
+{
+public:
+	virtual void addRef();
+	virtual void release();
+	bool maxRefCountHit() const { return ((m_flags >> 30) & 1) != 0; }
+	unsigned m_flags;
+};
+
+// 0x34-byte value built by the constructor at 0x008D6290; freed through 0x008BA800.
+class Rva8CE5C0Object : public Rva8CE5C0Value, public Rva008BA800HeaderedDelete
+{
+public:
+	Rva8CE5C0Object(void *record, Rva8CE5C0Value *top, int property, void *context);
+	static void *operator new(unsigned int bytes)
+	{
+		char *raw = (char *)Rva008C5D70Alloc(bytes + 8);
+		char *block = raw + 8;
+		Gen00897300(block);
+		return block;
+	}
+	char m_gap08[0x2c];
+};
+
+struct Rva8CE5C0Stack
+{
+	int size() const { return m_count; }
+	Rva8CE5C0Value *top() const { return m_stack[m_count - 1]; }
+
+	int m_count;
+	int m_unused;
+	Rva8CE5C0Value **m_stack;
+};
+
+class Rva8CE5C0State : public Rva8CD130State
+{
+public:
+	Rva8CE5C0Stack m_stack0C;
+	char m_gap18[0x44];
+	int m_line;
+	int m_column;
+};
+
+struct Rva8CE5C0ContextRoot { char m_gap00[0x0c]; int *m_properties; };
+struct Rva8CE5C0Context
+{
+	int *properties() { return m_root->m_properties; }
+
+	char m_gap00[0x50];
+	Rva8CE5C0ContextRoot *m_root;
+};
+struct Rva8CE5C0Cursor { unsigned char *m_position; Rva8CE5C0Context *m_context; void *m_scope; };
+struct Rva8CE5C0Record { const char *m_name; char m_gap04[8]; unsigned m_size; int m_line; int m_column; };
+
+// ?rva8CE5C0AppendRecord@@YAXPAVRva8CE5C0State@@PAURva8CE5C0Cursor@@@Z
+void rva8CE5C0AppendRecord(Rva8CE5C0State *state, Rva8CE5C0Cursor *cursor)
+{
+	Rva8CE5C0Record *record = (Rva8CE5C0Record *)(((unsigned)cursor->m_position + 3) & ~3u);
+	cursor->m_position = (unsigned char *)(record + 1);
+	cursor->m_position += record->m_size;
+	record->m_line = state->m_line;
+	record->m_column = state->m_column;
+
+	BfmeStrVKI name(record->m_name);
+	Rva8CE5C0Value *top;
+	if (state->m_stack0C.size() > 0)
+	{
+		top = state->m_stack0C.top();
+		top->addRef();
+	}
+	else
+		top = 0;
+	Rva8CE5C0Value *value = new Rva8CE5C0Object(record, top,
+		cursor->m_context->properties()[1], cursor->m_context);
+
+	if (*record->m_name == 0)
+	{
+		state->m_stack[state->m_count++] = (Rva8CD130Value *)value;
+		if (!value->maxRefCountHit())
+			value->addRef();
+	}
+	else
+	{
+		name = BfmeStrVKI(record->m_name);
+		state->append(cursor->m_context, cursor->m_scope, (Rva8CD130String *)&name,
+			(Rva8CD130Value *)value, 1, 1, 0);
+	}
+}
+
+// Retail sibling at 0x008CE740 follows one int3 byte; ends with ret at
+// 0x008CE885 and ten int3 bytes. Its record has an additional dword at +0x0c.
+struct Rva008CE740Record
+{
+ const char *m_name;
+ char m_gap04[0x0c];
+ unsigned m_size;
+ int m_line;
+ int m_column;
+};
+// Retail's construction-unwind funclet 0x00C5A310 frees through the 0x008BA870 copy.
+class Rva008BA870HeaderedDelete
+{
+public:
+	static void operator delete(void *storage, unsigned int size);
+};
+
+class Rva008D62F0Object : public Rva8CE5C0Value, public Rva008BA870HeaderedDelete
+{
+public:
+ Rva008D62F0Object(void *, Rva8CE5C0Value *, int, void *);
+ static void *operator new(unsigned int bytes)
+ {
+  char *raw = (char *)Rva008C5D70Alloc(bytes + 8);
+  char *block = raw + 8;
+  Gen00897300(block);
+  return block;
+ }
+ char m_gap08[0x2c];
+};
+// Existing ledger names 0x008D62F0 as bfmeGo1055C. Its full 44-byte body
+// calls the base constructor with args 2..4, stores arg1 at +0x30, installs
+// the vtable and returns this (ret 16): exactly the constructor ABI here.
+
+void rva008CE740(Rva8CE5C0State *state, Rva8CE5C0Cursor *cursor)
+{
+ Rva008CE740Record *record = (Rva008CE740Record *)(((unsigned)cursor->m_position + 3) & ~3u);
+ cursor->m_position = (unsigned char *)(record + 1);
+ cursor->m_position += record->m_size;
+ record->m_line = state->m_line;
+ record->m_column = state->m_column;
+ Rva8CE5C0Value *top;
+ if (state->m_stack0C.size() > 0) {
+  top = state->m_stack0C.top();
+  top->addRef();
+ } else top = 0;
+ Rva8CE5C0Value *value = new Rva008D62F0Object(record, top,
+  cursor->m_context->properties()[1], cursor->m_context);
+ if (*record->m_name == 0) {
+  state->m_stack[state->m_count++] = (Rva8CD130Value *)value;
+  if (!value->maxRefCountHit()) value->addRef();
+ } else {
+  BfmeStrVKI name(record->m_name);
+  state->append(cursor->m_context, cursor->m_scope, (Rva8CD130String *)&name,
+   (Rva8CD130Value *)value, 1, 1, 0);
+ }
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:??0Rva008D62F0Object@@QAE@PAXPAVRva8CE5C0Value@@H0@Z=?bfmeGo1055C@BfmeB1055@@QAEPAV1@HHHH@Z")
+#pragma comment(linker, "/alternatename:??0Rva8CE5C0Object@@QAE@PAXPAVRva8CE5C0Value@@H0@Z=?bfmeGo1055B@BfmeB1055@@QAEPAV1@HHHH@Z")
+#pragma comment(linker, "/alternatename:?Gen00897300@@YAXPAX@Z=?bfmePush@@YAXPAVBfmeItemDX@@@Z")
+
+// Apt handler, retail 0x008CE890 (64 bytes), address-derived identity: build a
+// string value through Rva008AE770Stack::createString (0x008CC940) from the
+// context's two operand words and the fixed string object at 0x01338710,
+// push it on the state's count/array pair, and tail-dispatch the value's
+// first virtual unless bit 30 of its flag word is set.
+
+class Rva8CE890Value
+{
+public:
+	virtual void invoke();
+	unsigned int m_flags;
+};
+
+struct Rva8CE890Context
+{
+	int m_unknown00;
+	void *m_unknown04;
+	int m_unknown08;
+};
+
+// ?rva8CE890PushNamedString@@YAXPAVRva008AE770Stack@@PAURva8CE890Context@@@Z
+void rva8CE890PushNamedString(Rva008AE770Stack *state, Rva8CE890Context *context)
+{
+	Rva8CE890Value *value = reinterpret_cast<Rva8CE890Value *>(state->createString(
+		context->m_unknown04, context->m_unknown08, reinterpret_cast<BfmeStrVKI *>(&bfmeObjDAE[164]), 1, 1, 0));
+	state->m_entries[state->m_count] = (Rva8CD130Value *)value;
+	state->m_count++;
+
+	unsigned char flags = (unsigned char)(value->m_flags >> 30);
+	if (flags & 1)
+		return;
+
+	value->invoke();
+}
+
+// Apt handler, retail 0x008CE8D0 (61 bytes), address-derived identity: push
+// AptInteger::Create(0) onto the state's count/array pair, dispatch the new
+// node's first virtual unless bit 30 of its flag word is set, then hand the
+// same state and context to rva8CD130NamedDispatch (0x008CD130).
+
+class Rva8CE8D0Node
+{
+public:
+	virtual void invoke();
+	unsigned int m_flags;
+};
+
+struct Rva8CD130Context;
+
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+// ?rva8CE8D0PushZeroDispatch@@YAXPAVRva8CD130State@@PAURva8CD130Context@@@Z
+void rva8CE8D0PushZeroDispatch(Rva8CD130State *state, Rva8CD130Context *context)
+{
+	Rva8CE8D0Node *node = (Rva8CE8D0Node *)AptInteger::Create(0);
+	state->m_stack[state->m_count] = (Rva8CD130Value *)node;
+	state->m_count = state->m_count + 1;
+
+	unsigned char flags = (unsigned char)(node->m_flags >> 30);
+	if (!(flags & 1))
+		node->invoke();
+
+	rva8CD130NamedDispatch(state, context);
+}
+
+// Address-derived Apt handler. Retail 0x008CE910 reads an aligned string
+// operand, assigns global 0x012D5140, creates a value and pushes it.
+
+// VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
+
+extern BfmeStrVKI g_String012D5140;
+class Rva008CE910Value { public: virtual void invoke(); unsigned m_flags; };
+
+struct Rva008CE910Context { unsigned m_00; void *m_04; int m_08; };
+void pushString008CE910(Rva008AE770Stack *state, Rva008CE910Context *context) {
+ const char **operand=(const char **)((context->m_00+3)&~3u);
+ context->m_00=(unsigned)(operand+1);
+ g_String012D5140=BfmeStrVKI(*operand);
+ Rva008CE910Value *value=(Rva008CE910Value *)state->createStringFrom(context->m_04,context->m_08,&g_String012D5140,1,1,0);
+ state->m_entries[state->m_count]=(Rva8CD130Value *)value;
+ ++state->m_count;
+ unsigned char flags=(unsigned char)(value->m_flags>>30);
+ if (!(flags&1)) value->invoke();
+}
+
+// BFME's two fused Apt opcodes 0xA6 (retail 0x008CEB20) and 0xA7 (retail
+// 0x008CEC60), slots 0x00ED5D00 and 0x00ED5D04 of the opcode table based at
+// 0x00ED5A68: each decodes an aligned string literal and pushes it as a
+// pooled value exactly like the handler at 0x008CB050 (Push of one
+// constant string), then runs the next action in place -- the named
+// get-variable dispatch (0x008CD130) for 0xA6, the member store (0x008CE1E0)
+// for 0xA7.  The layout below is that file's, verbatim.
+
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+void rva008CE1E0StoreMember(Rva008CE1E0State *state, Rva008CE1E0Context *context);
+
+void PushStringGetVariable008CEB20(Stack008C7950 *state, const char **cursor)
+{
+    const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
+    *cursor = (const char *)(literal + 1);
+    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    if (result)
+    {
+        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
+        if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
+            reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
+    }
+    else result = new Rva008A9B00;
+    ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
+    state->m_entries[state->m_count++] = (Value008C7950 *)result;
+    if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
+    rva8CD130NamedDispatch((Rva8CD130State *)state, (Rva8CD130Context *)cursor);
+}
+
+void PushStringStoreMember008CEC60(Stack008C7950 *state, const char **cursor)
+{
+    const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
+    *cursor = (const char *)(literal + 1);
+    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    if (result)
+    {
+        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
+        if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
+            reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
+    }
+    else result = new Rva008A9B00;
+    ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
+    state->m_entries[state->m_count++] = (Value008C7950 *)result;
+    if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
+    rva008CE1E0StoreMember((Rva008CE1E0State *)state, (Rva008CE1E0Context *)cursor);
+}
+
+// BFME Apt opcode 0xAE, retail 0x008CEDA0 (93 bytes), slot 0x00ED5D20 of the
+// opcode table based at 0x00ED5A68 (see the StoreRegister handler).
+// No ledger row covered it.  A one-byte operand indexes the constant pool
+// (+0x60); the entry's name string (the entry itself when it is a string
+// value, type 1, else its +0x20 string object) is resolved to a value through
+// the interpreter's createString (0x008CC940, the call the handler at 0x008CDAD0
+// makes), which is pushed with a reference added.
+
+class Rva008CEDA0Value
+{
+public:
+	virtual void addRef();
+	virtual void release();
+
+	unsigned int m_valueBits;
+	char m_pad08[0x18];
+	Rva008CEDA0Value *m_stringObject;
+};
+
+struct Rva008CEDA0State
+{
+	int m_count;
+	int m_capacity;
+	Rva008CEDA0Value **m_stack;
+	char m_pad0C[0x54];
+	Rva008CEDA0Value **m_constants;
+};
+
+struct Rva008CEDA0Context
+{
+	const unsigned char *m_pc;
+	void *m_owner;
+	int m_scope;
+};
+
+void rva8CEDA0PushConstantVariable(Rva008CEDA0State *state, Rva008CEDA0Context *context)
+{
+	unsigned char index = *context->m_pc++;
+	Rva008CEDA0Value *constant = state->m_constants[index];
+	if ((constant->m_valueBits & 0x3f) != 1)
+		constant = constant->m_stringObject;
+	Rva008CEDA0Value *value = (Rva008CEDA0Value *)((Rva008AE770Stack *)state)->createString(
+		context->m_owner, context->m_scope, (BfmeStrVKI *)((char *)constant + 8), 1, 1, 0);
+	state->m_stack[state->m_count++] = value;
+	if (!((unsigned char)(value->m_valueBits >> 30) & 1))
+		value->addRef();
+}
+
+// ?rva8CEE00Dispatch@@YAXPAVRva8CEE00State@@PAURva8CEE00Cursor@@@Z
+
+class Rva8CEE00Handler
+{
+public:
+	virtual void invoke();
+
+	unsigned m_flags;
+};
+
+struct Rva8CEE00Cursor
+{
+	unsigned char *m_ptr;
+};
+
+// The continuation is retail 0x008CDE50 (cdecl, two stack arguments), matched
+// in Rva008CDE50MemberLookup.cpp.
+void rva8CDE50Continue(Rva8CEE00State *state, Rva8CEE00Cursor *cursor);
+
+void rva8CEE00Dispatch(Rva8CEE00State *state, Rva8CEE00Cursor *cursor)
+{
+	unsigned char code = *cursor->m_ptr++;
+	int index = state->m_count;
+	Rva8CEE00Handler *handler = state->m_table[code];
+	state->m_entries[index] = (Rva8CD130Value *)handler;
+	++state->m_count;
+	unsigned char flags = (unsigned char)(handler->m_flags >> 30);
+	if (!(flags & 1))
+		handler->invoke();
+	rva8CDE50Continue(state, cursor);
+}
+
+class BfmeE1231
+{
+public:
+	virtual void bfmeV1231A();
+	virtual void bfmeV1231B();
+	unsigned m_bfme04;
+};
+
+class BfmeB1231
+{
+public:
+	int m_bfme00;
+	void *m_bfme04;
+	void *m_bfme08;
+};
+
+class BfmeA1231
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1231 **m_bfme08;
+};
+
+// The emitter at 0x008CF5A0 (Rva008CF5A0ResolveSubmit.cpp).
+class Rva008CF5A0Dispatch
+{
+public:
+	void resolveSubmit(void *first, void *second, Rva8CCCE0Value *input, Rva8CD130Value *nameValue, void *key, int last);
+};
+
+void bfmeGo1231(BfmeA1231 *a, BfmeB1231 *b)
+{
+	BfmeE1231 *e1;
+	BfmeE1231 *e2;
+	BfmeE1231 *e3;
+	BfmeE1231 *e;
+	void *v;
+	int i;
+
+	e1 = a->m_bfme08[a->m_bfme00 - 1];
+	e2 = a->m_bfme08[a->m_bfme00 - 2];
+	e3 = a->m_bfme08[a->m_bfme00 - 3];
+	v = (void *)((AptValue *)e1)->toInteger();
+	((Rva008CF5A0Dispatch *)a)->resolveSubmit(b->m_bfme04, b->m_bfme08, (Rva8CCCE0Value *)e3, (Rva8CD130Value *)e2, v, 0);
+	for (i = 1; i <= 3; ++i) {
+		e = a->m_bfme08[a->m_bfme00 - i];
+		if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+			e->bfmeV1231B();
+	}
+	a->m_bfme00 -= 3;
+}
+
+// ?rva8D0C60NewObject@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z
+// EA Apt ActionScript NewObject (opcode 0x40), retail 0x008D0C60: slot 0x40
+// of the opcode table based at 0x00ED5A68 (see
+// the StoreRegister handler), at 0x00ED5B68.  The class name on
+// top of the value stack and the argument count below it are popped, the
+// object is built through the same AptActionInterpreter::_createObject the landed
+// InitObject handler (Rva8D0D80BuildObject.cpp, 0x008D0D80) uses, and the
+// result -- or the fallback value when creation fails -- is pushed.  Layout
+// below is that file's.
+
+struct Rva8D0D80StringBlock { unsigned short m_refs; };
+// 0x012D5298: the shared empty EA string block, defined once in
+// game/GameEngine/Source/Common/Data/Rva012D5298.cpp.  This TU keeps its own
+// Rva8D0D80StringBlock view of it and casts at the use.
+
+// VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
+
+class Rva8D0D80String
+{
+public:
+	Rva8D0D80String()
+	{
+		m_block = (Rva8D0D80StringBlock *)&g_rva012D5298Empty;
+		++m_block->m_refs;
+	}
+	~Rva8D0D80String()
+	{
+		Rva8D0D80StringBlock *block = m_block;
+		--block->m_refs;
+		if (block->m_refs == 0)
+			g_rva01337A30AllocPair->free(block);
+	}
+private:
+	Rva8D0D80StringBlock *m_block;
+};
+
+// Rva8D0D80Table::addIfAbsent is defined in Rva8D0D80BuildObject.cpp (0x0089DBC0).
+
+class Rva8D0D80Result : public Rva8D0D80Value
+{
+public:
+	Rva8D0D80Table m_table;
+};
+
+// Retail 0x008D0080, AptActionInterpreter::_createObject.
+
+// 0x013379BC is the fallback value database pointer, defined as AptValue *
+// by the fallback push handler (?g_bfmeFallbackDB@@3PAVAptValue@@A).
+
+void rva8D0C60NewObject(Rva8D0D80State *state, Rva8D0D80Context *context)
+{
+	Rva8D0D80Value *nameValue = state->m_stack[state->m_count - 1];
+	Rva8D0D80Value *countValue = state->m_stack[state->m_count - 2];
+	Rva8D0D80String name;
+	((Rva8CD130Value *)nameValue)->getName((Rva8CD130String *)&name);
+	int count = ((AptValue *)countValue)->toInteger();
+
+	for (int index = 1; index <= 2; ++index)
+	{
+		Rva8D0D80Value *old = state->m_stack[state->m_count - index];
+		if (!((unsigned char)(old->m_flags >> 30) & 1))
+			old->release();
+	}
+	state->m_count -= 2;
+
+	Rva8D0D80Result *result = reinterpret_cast<Rva8D0D80Result *>(
+		reinterpret_cast<AptActionInterpreter *>(state)->_createObject((AptValue *)context->m_owner,
+			(AptValue *)context->m_scope, (const EAStringC *)&name, count, true));
+	if (result != 0)
+	{
+		state->m_stack[state->m_count++] = result;
+		if (!((unsigned char)(result->m_flags >> 30) & 1))
+			result->addRef();
+		result->release();
+	}
+	else
+	{
+		Rva8D0D80Value *fallback = reinterpret_cast<Rva8D0D80Value *>(g_bfmeFallbackDB);
+		state->m_stack[state->m_count++] = fallback;
+		if (!((unsigned char)(fallback->m_flags >> 30) & 1))
+			fallback->addRef();
+	}
+}
+
+// RVA 008D1540: cdecl dispatch-table body, 350 bytes.
+// docs/analysis/0x008985c0.md: both conversions use the same top value.
+// The address-derived types describe only the accessed layout.
+
+// Retail 0x008D0080, AptActionInterpreter::_createObject.
+
+struct Rva008D1540Context { void *m_unknown00; void *m_unknown04; void *m_scope08; };
+
+void rva008D1540ConvertPairDispatch(Rva8D0D80State *state, Rva008D1540Context *context)
+{
+    Rva8CD130Value *under = (Rva8CD130Value *)state->m_stack[state->m_count - 2];
+    Rva8CD130Value *number = (Rva8CD130Value *)state->m_stack[state->m_count - 3];
+    Rva8CD130Value *top = (Rva8CD130Value *)state->m_stack[state->m_count - 1];
+    Rva8CD130String first;
+    top->getName(&first);
+    int count = ((AptValue *)number)->toInteger();
+    Rva8CD130String second;
+    top->getName(&second);
+    Rva8D0D80Result *result = reinterpret_cast<Rva8D0D80Result *>(
+        reinterpret_cast<AptActionInterpreter *>(state)->_createObject(
+            (AptValue *)under, (AptValue *)context->m_scope08, (const EAStringC *)&first, count, true));
+    for (int index = 1; index <= 3; ++index) {
+        Rva8CD130Value *old = (Rva8CD130Value *)state->m_stack[state->m_count - index];
+        if (!((unsigned char)(old->m_flags >> 30) & 1)) old->release();
+    }
+    state->m_count -= 3;
+    if (result) {
+        state->m_stack[state->m_count++] = (Rva8D0D80Value *)result;
+        if (!((unsigned char)(result->m_flags >> 30) & 1)) result->addRef();
+        result->release();
+    } else {
+        Rva8CD130Value *fallback = (Rva8CD130Value *)g_bfmeFallbackDB;
+        state->m_stack[state->m_count++] = (Rva8D0D80Value *)fallback;
+        if (!((unsigned char)(fallback->m_flags >> 30) & 1)) fallback->addRef();
+    }
+}
+
+// RVA 008D16A0, opaque Apt dispatch-table body. No proprietary identity claim.
+// Hub analysis proves the getName receivers and one-pointer mutable handles.
+extern "C" unsigned __cdecl strlen(const char *);
+extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
+static __forceinline bool startsWith(const char *text, const char *prefix) {
+    return strncmp(text,prefix,strlen(prefix))==0;
+}
+
+static inline BfmeStringData3AF0 *sharedEmptyString012D5298();
+
+// Rva8CD130String is this TU's handle-only view of the Apt string; the range
+// removal it calls at 0x0089EEF0 is defined by EAStringC (see
+// game/Libraries/Source/Apt/string/EAStringCRemoveRange.cpp), so the
+// call is spelled through the defining owner rather than the stand-in view.
+// The handle is one pointer wide in both views, so the cast carries no change.
+
+extern void bfmeResetEVF(void *, BfmeStrVKI *);
+struct Rva008D16A0Context { int m_unknown00; void *m_unknown04; int m_unknown08; };
+extern void (__cdecl *rva01337858Callback)(const char *, const char *);
+static __forceinline void dispatchCommand(const Rva8CD130String &name, const char *value) {
+    const char *command=name.text()+strlen(rva012D5A08Prefix);
+    rva01337858Callback(command,value);
+}
+
+void rva008D16A0Dispatch(Rva008AE770Stack *state, Rva008D16A0Context *context) {
+    Rva8CD130Value *top=state->m_entries[state->m_count-1];
+    Rva8CD130Value *under=state->m_entries[state->m_count-2];
+    Rva8CD130String value;
+    Rva8CD130String name;
+    under->getName(&name);
+    if (startsWith(name.text(),rva012D5A08Prefix)) {
+        top->getName(&value);
+        dispatchCommand(name,value.text());
+    } else {
+        int length=name.m_data->m_length;
+        Rva8CD130String shortened;
+        const unsigned block=(unsigned)name.m_data;
+        // Retail +100/+10C reuse the LAST character for uppercase W/S.
+        // Preserve that observed check, including its reads before the text
+        // for nonempty strings shorter than four characters.
+        if (!length || ((*(const char *)(length+block+7)=='f' || *(const char *)(length+block+7)=='F') &&
+            (*(const char *)(length+block+6)=='w' || *(const char *)(length+block+7)=='W') &&
+            (*(const char *)(length+block+5)=='s' || *(const char *)(length+block+7)=='S') && *(const char *)(length+block+4)=='.')) {
+            top->getName(&value);
+            shortened=name;
+            if (shortened.m_data->m_length>=4) reinterpret_cast<EAStringC *>(&shortened)->rva0089EEF0(shortened.m_data->m_length-4,4);
+            Rva8CD130Value *resolved=reinterpret_cast<Rva8CD130Value *>(state->createString(
+                context->m_unknown04,context->m_unknown08,reinterpret_cast<BfmeStrVKI *>(&value),1,1,0));
+            int type=resolved->m_flags&0x3f;
+            if (type>=12 && type<=19 && !resolved->undefined()) bfmeResetEVF(resolved,reinterpret_cast<BfmeStrVKI *>(&value));
+            for (int index=1;index<=2;++index) {
+                Rva8CD130Value *old=state->m_entries[state->m_count-index];
+                if (!old->retained()) old->rva008CDE50Slot04();
+            }
+            state->m_count-=2;
+            g_bfmeTracker4310->rva00896AF0(&shortened,value);
+            return;
+        } else {
+            Rva8CD130Value *resolved;
+            int type=top->m_flags&0x3f;
+            if ((type==1 || type==42) && !top->undefined()) {
+                Rva8CD130Value *source=top;
+                if (type!=1) source=source->m_indirect;
+                resolved=reinterpret_cast<Rva8CD130Value *>(state->createString(context->m_unknown04,
+                    context->m_unknown08,reinterpret_cast<BfmeStrVKI *>(&source->m_string),1,1,0));
+            } else resolved=top;
+            reinterpret_cast<Rva008CF3C0State *>(state)->parseAndAppend(resolved,
+                reinterpret_cast<void *>(context->m_unknown08),reinterpret_cast<Rva008CF3C0String *>(&name));
+        }
+    }
+    for (int index=1;index<=2;++index) {
+        Rva8CD130Value *old=state->m_entries[state->m_count-index];
+        if (!old->retained()) old->rva008CDE50Slot04();
+    }
+    state->m_count-=2;
+}
+
+// Link-Census: the name below has a byte-matched retail definition under another name.
+#pragma comment(linker, "/alternatename:?rva01337858Callback@@3P6AXPBD0@ZA=?g_bfmeSlot10VB@@3P6AXXZA")
+
+// Apt stack wrappers at 0x008D19C0 and 0x008D1A50.
+struct Rva008D19C0Value { virtual void s0(); virtual void release(); unsigned int m_bits; };
+struct Rva008D19C0Stack { int m_count; int m_4; Rva008D19C0Value** m_values; };
+
+// Each step receives two cdecl arguments. The registry drain uses ECX.
+class Rva8D0B00State;
+struct Rva8D0B00Context;
+void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
+struct Rva008D0F10Context;
+extern void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
+typedef void (__cdecl *Rva008D19C0Step)(Rva008D19C0Stack*, int);
+
+void aptPopAfter008D19C0(Rva008D19C0Stack* stack, int arg)
+{
+	(reinterpret_cast<Rva008D19C0Step>(rva8D0B00RouteAction))(stack, arg);
+	Rva008D19C0Value* top = stack->m_values[stack->m_count - 1];
+	unsigned char flags = (unsigned char)(top->m_bits >> 30);
+	if (!(flags & 1))
+		top->release();
+	stack->m_count--;
+	if (g_rva01337810GcRoots->m_count && stack->m_count == 0)
+		g_rva01337810GcRoots->rva008A30C0();
+}
+
+void aptPopAfter008D1A50(Rva008D19C0Stack* stack, int arg)
+{
+	(reinterpret_cast<Rva008D19C0Step>(rva008D0F10InvokeNamedMember))(stack, arg);
+	Rva008D19C0Value* top = stack->m_values[stack->m_count - 1];
+	unsigned char flags = (unsigned char)(top->m_bits >> 30);
+	if (!(flags & 1))
+		top->release();
+	stack->m_count--;
+	if (g_rva01337810GcRoots->m_count && stack->m_count == 0)
+		g_rva01337810GcRoots->rva008A30C0();
+}
+
+class BfmeG1211
+{
+public:
+	void bfmeStep1211C();
+	int m_bfme00;
+	int m_bfme04;
+};
+
+extern "C" void bfmeStep1211A(int *a, void *b);
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+void bfmeGo1211(int *a, void *b)
+{
+	BfmeG1211 *g;
+
+	bfmeStep1211A(a, b);
+	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
+	g = (BfmeG1211 *)g_rva01337810GcRoots;
+	if (g->m_bfme04 && *a == 0)
+		g->bfmeStep1211C();
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeStep1211C@BfmeG1211@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")
+#pragma comment(linker, "/alternatename:_bfmeStep1211A=?rva8D0B00RouteAction@@YAXPAVRva8D0B00State@@PAURva8D0B00Context@@@Z")
+
+class BfmeG1212
+{
+public:
+	void bfmeStep1212C();
+	int m_bfme00;
+	int m_bfme04;
+};
+
+// The global at VA 0x01337810 is defined once in game/Libraries/Source/Apt/Apt.cpp
+// as `struct Rva00899560Pool *g_rva01337810GcRoots`; this TU views it through
+// its own local class, so the reference carries the canonical mangled name.
+
+static BfmeG1212 *localBfme1212()
+{
+	return (BfmeG1212 *)g_rva01337810GcRoots;
+}
+
+extern "C" void bfmeStep1212A(int *a, void *b);
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+void bfmeGo1212(int *a, void *b)
+{
+	BfmeG1212 *g;
+
+	bfmeStep1212A(a, b);
+	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
+	g = localBfme1212();
+	if (g->m_bfme04 && *a == 0)
+		g->bfmeStep1212C();
+}
+
+// The callees below have a byte-matched retail body under another name;
+// each alias lands on the address the pin or row already records.
+#pragma comment(linker, "/alternatename:?bfmeStep1212C@BfmeG1212@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")
+#pragma comment(linker, "/alternatename:_bfmeStep1212A=?rva008D0F10InvokeNamedMember@@YAXPAVRva008AE770Stack@@PAURva008D0F10Context@@@Z")
+
+class BfmeE1215
+{
+public:
+	virtual void bfmeV1215A();
+	virtual void bfmeV1215B();
+	unsigned m_bfme04;
+};
+
+class BfmeA1215
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1215 **m_bfme08;
+	char m_bfmePad0c[0x60 - 0x0c];
+	BfmeE1215 **m_bfme60;
+};
+
+void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
+
+void bfmeGo1215(BfmeA1215 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	unsigned char c;
+	BfmeE1215 *e;
+	Rva00899560Pool *g;
+
+	p = *b;
+	c = *p;
+	*b = p + 1;
+	e = a->m_bfme60[c];
+	a->m_bfme08[a->m_bfme00] = e;
+	++a->m_bfme00;
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1215A();
+	rva8D0B00RouteAction((Rva8D0B00State *)a, (Rva8D0B00Context *)b);
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1215B();
+	--a->m_bfme00;
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+		g->rva008A30C0();
+}
+
+class BfmeE1213
+{
+public:
+	virtual void bfmeV1213();
+	unsigned m_bfme04;
+};
+
+class BfmeA1213
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1213 **m_bfme08;
+	char m_bfmePad0c[0x60 - 0x0c];
+	BfmeE1213 **m_bfme60;
+};
+
+void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
+
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+void bfmeGo1213(BfmeA1213 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	unsigned char c;
+	BfmeE1213 *e;
+	Rva00899560Pool *g;
+
+	p = *b;
+	c = *p;
+	*b = p + 1;
+	e = a->m_bfme60[c];
+	a->m_bfme08[a->m_bfme00] = e;
+	++a->m_bfme00;
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1213();
+	rva8D0B00RouteAction((Rva8D0B00State *)a, (Rva8D0B00Context *)b);
+	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+		g->rva008A30C0();
+}
+
+class BfmeE1216
+{
+public:
+	virtual void bfmeV1216A();
+	virtual void bfmeV1216B();
+	unsigned m_bfme04;
+};
+
+class BfmeA1216
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1216 **m_bfme08;
+	char m_bfmePad0c[0x60 - 0x0c];
+	BfmeE1216 **m_bfme60;
+};
+
+void bfmeGo1216(BfmeA1216 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	unsigned char c;
+	BfmeE1216 *e;
+	Rva00899560Pool *g;
+
+	p = *b;
+	c = *p;
+	*b = p + 1;
+	e = a->m_bfme60[c];
+	a->m_bfme08[a->m_bfme00] = e;
+	++a->m_bfme00;
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1216A();
+	rva008D0F10InvokeNamedMember((Rva008AE770Stack *)a, (Rva008D0F10Context *)b);
+	e = a->m_bfme08[a->m_bfme00 - 1];
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1216B();
+	--a->m_bfme00;
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+		g->rva008A30C0();
+}
+
+class BfmeE1214
+{
+public:
+	virtual void bfmeV1214();
+	unsigned m_bfme04;
+};
+
+class BfmeA1214
+{
+public:
+	int m_bfme00;
+	int m_bfme04;
+	BfmeE1214 **m_stack;
+	char m_bfmePad0c[0x60 - 0x0c];
+	BfmeE1214 **m_bfme60;
+};
+
+void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
+
+void bfmeGo1214(BfmeA1214 *a, const unsigned char **b)
+{
+	const unsigned char *p;
+	unsigned char index;
+	BfmeE1214 *e;
+	Rva00899560Pool *g;
+
+	p = *b;
+	index = *p;
+	*b = p + 1;
+	e = a->m_bfme60[index];
+	a->m_stack[a->m_bfme00] = e;
+	++a->m_bfme00;
+	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
+		e->bfmeV1214();
+	rva008D0F10InvokeNamedMember((Rva008AE770Stack *)a, (Rva008D0F10Context *)b);
+	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
+	g = g_rva01337810GcRoots;
+	if (g->m_count && a->m_bfme00 == 0)
+		g->rva008A30C0();
 }

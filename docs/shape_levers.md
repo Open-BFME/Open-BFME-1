@@ -1,5 +1,15 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Preserve the order of the Apt stack loads (2026-12-31)
+
+In `game/Libraries/Source/Apt/AptArray.cpp` with MSVC 7.1
+`/O2 /DNDEBUG /MD`, sharing the operand stack declaration caused
+join (0x008B94F0) and splice (0x008B9A40) to read the count at +0
+before the data pointer at +8. Qualifying only the pointer load as
+volatile restored the retail order and both byte matches. This is a
+local code generation choice. Other handlers use the ordinary view.
+See [array verification](../targets/game/reverse/identity_evidence/apt-array-string-merge.md).
+
 ## Expose the cell destructor to both array owners (2026-12-31)
 
 In `game/Libraries/Source/taintmanager/TaintSnapshot.cpp`, MSVC 7.1
