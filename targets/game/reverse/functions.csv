@@ -27463,7 +27463,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeAllocJX@@YAPAUCodecState@@XZ,,0x009A4C20,216,game/GameEngine/Source/Common/BfmeConv2080.cpp,matched,allocates and seeds a codec state and frees it when the bucket setup fails
 ?bfmeAllocPR@@YAPAXI@Z,,0x0082E9D0,52,game/GameEngine/Source/Common/BfmeTwoHundredSeventySeven.cpp,matched,
 ?bfmeAllocSlotVPE@BfmeMgrVPE@@QAEPAUBfmeSlotVPE@@XZ,,0x007F94D0,84,game/GameEngine/Source/Common/BfmeConv1559.cpp,matched,
-?bfmeAllocVLV@@YAPAXI@Z,,0x0082ECD0,152,game/GameEngine/Source/Common/BfmeConv1421.cpp,matched,
 ?bfmeAllocVLW@@YAPAXI@Z,,0x0082EE30,152,game/GameEngine/Source/Common/BfmeConv1422.cpp,matched,
 ?bfmeAllocate@Gen_0089C9E0@@QAEXXZ,,0x0089C9E0,48,game/GameEngine/Source/Common/Bfme5AllocAndClear.cpp,matched,
 ?bfmeAllocateCells@PathfindLayer@@QAEXPBUIRegion2D@@@Z,,0x003FBED0,767,game/GameEngine/Source/GameLogic/Pathfinder/PathfindLayerAllocateCells.cpp,matched,Open-BFME5 exact clean C++ PathfindLayer::allocateCells with BFME PolygonTrigger-chain bounds fallback when m_bridge is null; cell-size operand is the pooled __real@3dcccccd 0.1f at VA 0x01075C70 in .rdata and not a mutable global which is what fixes the long-standing fadd operand commutation
@@ -28356,8 +28355,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeFillJR@@YAXPAUBfmeElemJR@@IPBU1@@Z,,0x00581C90,46,game/GameEngine/Source/Common/BfmeTwoHundredSeventeen.cpp,matched,
 ?bfmeFillNine@@YAXPAVBfmeItemEE@@0PBV1@@Z,,0x007492C0,41,game/GameEngine/Source/Common/Bfme5FiftyNine.cpp,matched,
 ?bfmeFillPart@@YAXPAVBfmeItemEL@@0PBV1@@Z,,0x00593220,54,game/GameEngine/Source/Common/Bfme5SeventyThree.cpp,matched,
-?bfmeFillQL@@YAPAPAHPAPAH00@Z,,0x0082BCB0,97,game/GameEngine/Source/Common/BfmeTwoHundredNinetySix.cpp,matched,
-?bfmeFillQT@@YAPAPAHPAPAHI0@Z,,0x0082BD20,95,game/GameEngine/Source/Common/BfmeThreeHundredTwo.cpp,matched,
 ?bfmeFillSmall@@YA_NHHHVBfmeSmallFillRange@@@Z,,0x008F82A0,155,game/GameEngine/Source/GameLogic/Object/PartitionData_doSmallFill.cpp,matched,An existing pin at 0x008F82A0 names this body. Matched PartitionData::doSmallFill calls it at 0x008F83F0.
 ?bfmeFillZJ@@YAXPAUBfmeGridZJ@@@Z,,0x009A5EC0,58,game/GameEngine/Source/GameNetwork/BfmeOneHundredFiftyEight.cpp,matched,
 ?bfmeFilterBlockByIndexMmx@@YAXHPAXH@Z,,0x009C0D50,622,game/GameEngine/Source/Common/BfmeFilterBlockByIndexMmx.cpp,matched,
@@ -28661,9 +28658,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeFreeCodecJW@@YAHPAPAUCodecState@@@Z,,0x009A5820,67,game/GameEngine/Source/Common/BfmeConv2080.cpp,matched,releases five codec sub-objects when the handle is non-null
 ?bfmeFreeJT@@YAXPAVBfmeThingJT@@@Z,,0x009A4A60,166,game/GameEngine/Source/Common/BfmeConv2079.cpp,matched,frees five owned pointers then clears ten fields
 ?bfmeFreePM@@YAXPAXI@Z,,0x0082EA10,44,game/GameEngine/Source/Common/BfmeTwoHundredSeventyThree.cpp,matched,
-?bfmeFreePZ@BfmeThingPZ@@QAEXPAX@Z,,0x0082EA40,59,game/GameEngine/Source/Common/BfmeTwoHundredEightySix.cpp,matched,
-?bfmeFreeQJ@BfmeThingQJ@@QAEXPAX@Z,,0x0082F2D0,59,game/GameEngine/Source/Common/BfmeTwoHundredNinetyFour.cpp,matched,
-?bfmeFreeVLX@@YAXPAXI@Z,,0x0082ED70,177,game/GameEngine/Source/Common/BfmeConv1423.cpp,matched,
 ?bfmeFreeVNC@BfmeMgrVNC@@QAEXPAVBfmeKeyVNC@@@Z,,0x00800CD0,132,game/GameEngine/Source/Common/BfmeConv1503.cpp,matched,
 ?bfmeFreeXU@BfmeThingXU@@QBEHXZ,,0x00218D70,23,game/GameEngine/Source/Common/BfmeOneHundredFortyEight.cpp,matched,
 ?bfmeFreeYY@@YGXPAUBfmeNodeYY@@@Z,,0x00883C60,59,game/GameEngine/Source/Common/BfmeConv1868.cpp,matched,release the child handle then the node handle
@@ -29945,7 +29939,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGoPG@BfmeThingPG@@QAEXHHPAX@Z,,0x006ADD20,35,game/GameEngine/Source/Common/BfmeConv906.cpp,matched,
 ?bfmeGoPI@BfmeThingPI@@QAEXPBUBfmeRangePI@@PAX@Z,,0x0082F9E0,43,game/GameEngine/Source/Common/BfmeTwoHundredSixtyNine.cpp,matched,
 ?bfmeGoPL@BfmeThingPL@@QAEXPAD@Z,,0x00831840,43,game/GameEngine/Source/Common/BfmeTwoHundredSeventyTwo.cpp,matched,
-?bfmeGoPO@BfmeThingPO@@QAEXXZ,,0x0082F770,32,game/GameEngine/Source/Common/BfmeTwoHundredSeventyFour.cpp,matched,
 ?bfmeGoPW@BfmeThingPW@@QAEXPAD@Z,,0x0082DC20,56,game/GameEngine/Source/Common/BfmeTwoHundredEightyThree.cpp,matched,
 ?bfmeGoQB@BfmeThingQB@@QAEXXZ,,0x00751E80,40,game/GameEngine/Source/Common/BfmeConv907.cpp,matched,
 ?bfmeGoQC@@YGXPAX@Z,,0x006EAB90,35,game/GameEngine/Source/Common/BfmeConv907.cpp,matched,
@@ -30423,13 +30416,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeMakeNode_0046A070@@YGPAUBfmeNode@@PAX@Z,,0x0046A070,39,game/GameEngine/Source/Common/S3NodeMakers.cpp,matched,
 ?bfmeMakeNode_0046B1C0@@YGPAUBfmeNode@@PAX@Z,,0x0046B1C0,39,game/GameEngine/Source/Common/S3NodeMakers.cpp,matched,
 ?bfmeMakeNode_00927760@@YGPAUBfmeNode@@PAX@Z,,0x00927760,39,game/GameEngine/Source/Common/S3NodeMakers.cpp,matched,
-?bfmeMakePV@@YAXI@Z,,0x0082BBF0,54,game/GameEngine/Source/Common/BfmeTwoHundredEightyTwo.cpp,matched,
 ?bfmeMakePair@@YA?AVBfmePairDW@@PBHPBVBfmeHandleCX@@@Z,,0x0094C550,39,game/GameEngine/Source/Common/Bfme5FiftyThree.cpp,matched,
 ?bfmeMakePairEL@@YA?AUBfmePairEL@@ABVBfmeWordEL@@0@Z,,0x00193520,86,game/GameEngine/Source/Common/Bfme5TwoWordPairFactory.cpp,matched,returned pair of two nontrivial four byte values
-?bfmeMakeQA@@YAXIPBD@Z,,0x0082BC70,58,game/GameEngine/Source/Common/BfmeTwoHundredEightyFour.cpp,matched,
-?bfmeMakeQB@BfmeThingQB@@QAEXIPAX@Z,,0x0082C230,59,game/GameEngine/Source/Common/BfmeTwoHundredEightyFive.cpp,matched,
-?bfmeMakeQF@BfmeThingQF@@QAEXIPBD@Z,,0x0082C530,63,game/GameEngine/Source/Common/BfmeTwoHundredNinety.cpp,matched,
-?bfmeMakeQG@BfmeThingQG@@QAEXIPBH@Z,,0x0082C5B0,63,game/GameEngine/Source/Common/BfmeTwoHundredNinetyOne.cpp,matched,
 ?bfmeMakeSubJX@@YAPAUBfmeSubJX@@XZ,,0x009A6F20,73,game/GameEngine/Source/Common/Rva009A6DA0ReleaseBuffers.cpp,matched,authored C++ codec subobject factory; matched bfmeInitCodecJX caller; complete990 allocation memset and private EAX initializer with failure release; full73 extent
 ?bfmeMakeV18@@YGPAXIHH@Z,,0x0082F1D0,153,game/GameEngine/Source/Common/BfmeConv1458.cpp,matched,Open-BFME5 convert /Od alloc n*4 then xor-zero forwarder
 ?Rva00851FA0Read@INI@@QAE?AVAsciiString@@XZ,,0x00851FA0,249,game/Libraries/Source/ini/INI.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ini-library-ini.md;decided by order and calls;model=claude-opus-5-6;host=ubuntu24
@@ -30693,7 +30681,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmePushRW@BfmeListRW@@QAEXPAX@Z,,0x00093570,46,game/GameEngine/Source/Common/BfmeThreeHundredTwentyFive.cpp,matched,
 ?bfmePushRX@BfmeListRX@@QAEXPAG@Z,,0x000D0700,47,game/GameEngine/Source/Common/BfmeThreeHundredTwentySix.cpp,matched,
 ?bfmePushShort8CB2A0@@YAXPAUBfmeStack8CB2A0@@PAUBfmeCursor8CB2A0@@@Z,,0x008CB2A0,73,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,opaque little endian short AptInteger push byte proof;model=openai-codex/gpt-6-sol
-?bfmePushV34@@YGXPAH@Z,,0x0082F580,135,game/GameEngine/Source/Common/BfmeConv1475.cpp,matched,
 ?bfmePushVKN@BfmeVecVKN@@QAEXPBUBfmeElemVKN@@@Z,,0x00144EF0,67,game/GameEngine/Source/Common/BfmeConv1405.cpp,matched,
 ?bfmePushXR@BfmeOwnerXR@@QAEXPAVBfmeThingXR@@PAX@Z,,0x000D26A0,86,game/GameEngine/Source/Common/BfmeConv1851.cpp,matched,list push front with an allocated node and placement construct
 ?bfmePut1242@BfmeN1242@@QAEXHPAVBfmeE1242@@@Z,,0x008B84C0,80,game/GameEngine/Source/Common/BfmeN1242Put.cpp,matched,Open-BFME5 clean C++ tagged-slot update; virtual hooks and tag branch probe exact
@@ -34814,7 +34801,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_0005d5a0@@YAXXZ,,0x0005D5A0,1,game/GameEngine/Source/Common/Rva0005D5A0Noop.cpp,matched,carved one-byte ret at 0x0005D5A0; one caller; identity remains address-derived
 ?d_0005d7e0@@YIXPAPAX@Z,,0x0005D7E0,18,game/GameEngine/Source/Common/Bfme5TinyFree18.cpp,matched,
 ?d_0005db90@@YAXXZ,,0x0005DB90,20,game/GameEngine/Source/Common/AlignUpThunk.cpp,matched,object-symbol=?alignUp@@YGKKK@Z;Open-BFME5 clean C++ stdcall alignment helper
-?d_000607e0@@YAXXZ,,0x000607E0,5,game/GameEngine/Source/Common/OpenBFME5CleanLeaves.cpp,matched,object-symbol=?OpenBFME5_ReturnSecondPointer@@YAPAXPAX0@Z;C++ clean leaf;ghidra=FUN_004607e0
 ?d_00060870@@YAXXZ,,0x00060870,6,game/GameEngine/Source/Common/Rva60870ConstantOne.cpp,matched,object-symbol=?rva_60870_constant_one@@YAIXZ;Open-BFME5 clean C++ RVA 60870 constant one return
 ?d_00060900@@YAXXZ,,0x00060900,6,game/GameEngine/Source/Common/Rva60900ConstantOne.cpp,matched,object-symbol=?rva_60900_constant_one@@YAIXZ;Open-BFME5 clean C++ RVA 60900 constant one return
 ?d_000614e0@@YAXXZ,,0x000614E0,6,game/GameEngine/Source/Common/Rva614E0ConstantTwo.cpp,matched,object-symbol=?rva_614e0_constant_two@@YAIXZ;Open-BFME5 clean C++ RVA 614E0 constant two return
@@ -118877,8 +118863,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?j_0004b6b4@@YAXXZ,,0x0004B6B4,5,game/gen_small/gthunks_084.cpp,matched,gen-thunk;gap;target=0x000641F0
 ?j_0004b6b9@@YAXXZ,,0x0004B6B9,5,game/gen_small/gthunks_084.cpp,matched,gen-thunk;gap;target=0x0069C760
 ?j_0005dbf0@@YAXXZ,,0x0005DBF0,5,game/gen_small/thunks_036.cpp,matched,gen-thunk;target=FUN_00cfc5b0
-?j_00060800@@YAXXZ,,0x00060800,5,game/gen_small/thunks_036.cpp,matched,gen-thunk;target=FUN_00c81f30
-?j_00060810@@YAXXZ,,0x00060810,5,game/gen_small/thunks_036.cpp,matched,gen-thunk;target=FUN_00c81eb0
 ??1?$pair@$$CBVAsciiString@@PAVArchiveFile@@@_STL@@QAE@XZ,,0x00062270,5,game/Libraries/Source/file/ArchiveFileSystem.cpp,matched,decided by order and calls;model=claude-opus-5-6;host=ubuntu24
 ?j_000650b0@@YAXXZ,,0x000650B0,5,game/gen_small/thunks_036.cpp,matched,gen-thunk;target=thunk_FUN_00464e90
 ?j_00067530@@YAXXZ,,0x00067530,5,game/gen_small/gthunks_084.cpp,matched,gen-thunk;gap;target=0x000429F6
@@ -120539,7 +120523,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?m@Gen_00095270@@QAEPAXHH@Z,,0x00095270,11,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=this-store-arg2;ghidra=FUN_00495270
 ?m@Gen_0009ed10@@QAE_NXZ,,0x0009ED10,15,game/gen_small/accessors_000.cpp,matched,gen-shim;accessor-batch;skeleton=access-pred-pointee;source=Code/gen_asm/d_0006bbe0.asm
 ?m@Gen_000a1250@@QAEHXZ,,0x000A1250,3,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-zero;ghidra=FUN_004a1250
-?m@Gen_000a30c0@@QAEXXZ,,0x000A30C0,1,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-void;ghidra=FUN_004a30c0
 ?m@Gen_000a34e0@@QAEXXZ,,0x000A34E0,1,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-void;ghidra=FUN_004a34e0
 ?m@Gen_000a37d0@@QAEXXZ,,0x000A37D0,1,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=ret-void;ghidra=FUN_004a37d0
 ?m@Gen_000af7e0@@QAEXXZ,,0x000AF7E0,7,game/gen_small/fun_000.cpp,matched,gen-shim;skeleton=store-imm-0;ghidra=FUN_004af7e0
@@ -131922,7 +131905,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 Gen_f265_b7a8aa_00065e30,,0x00065E30,41,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,authentic duplicate trivial copy instance;object-symbol=?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 Gen_f265_b7a8aa_000956b0,,0x000956B0,37,game/gen_small/fam_017.cpp,matched,gen-shim;family=f265_b7a8aa;object-symbol=??0?$_Vector_base@UGen_t_000956b0_m4pod@@V?$allocator@UGen_t_000956b0_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_000956b0_m4pod@@@1@@Z
 Gen_f265_b7a8aa_000a0d10,,0x000A0D10,37,game/gen_small/fam_017.cpp,matched,gen-shim;family=f265_b7a8aa;object-symbol=??0?$_Vector_base@UGen_t_000a0d10_m4pod@@V?$allocator@UGen_t_000a0d10_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_000a0d10_m4pod@@@1@@Z
-Gen_f265_b7a8aa_000a3100,,0x000A3100,41,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,authentic duplicate trivial copy instance;object-symbol=?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 Gen_f265_b7a8aa_000a3ff0,,0x000A3FF0,41,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,authentic duplicate trivial copy instance;object-symbol=?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 Gen_f265_b7a8aa_000a7710,,0x000A7710,37,game/gen_small/fam_017.cpp,matched,gen-shim;family=f265_b7a8aa;object-symbol=??0?$_Vector_base@UGen_t_000a7710_m4pod@@V?$allocator@UGen_t_000a7710_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_000a7710_m4pod@@@1@@Z
 Gen_f265_b7a8aa_000a7780,,0x000A7780,37,game/gen_small/fam_017.cpp,matched,gen-shim;family=f265_b7a8aa;object-symbol=??0?$_Vector_base@UGen_t_000a7780_m4pod@@V?$allocator@UGen_t_000a7780_m4pod@@@_STL@@@_STL@@QAE@ABV?$allocator@UGen_t_000a7780_m4pod@@@1@@Z
@@ -173651,3 +173633,21 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ??3Rva008B38D0@@SAXPAXI@Z,,0x008C47A0,34,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md;Sized operator delete for _createObject unwind 0x00C5A5A0 and 0x00C5A5AF. Unregister user pointer then free header and payload.;model=gpt-6;host=laptop
 ??3BfmeThingTG@@SAXPAXI@Z,,0x008C4800,34,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md;Sized operator delete for _createObject unwind 0x00C5A5BE. Unregister user pointer then free header and payload.;model=gpt-6;host=laptop
 ??3Rva8CBB80Derived@@SAXPAXI@Z,,0x008C4860,34,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/apt-interpreter-sized-deletes.md;Sized operator delete for _createObject unwind 0x00C5A5D5 and 0x00C5A5E4. Unregister user pointer then free header and payload.;model=gpt-6;host=laptop
+??2@YAPAXIPAX@Z,,0x000607E0,5,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000607e0-stlport-dll-main-callees.md;vendored=stlport-4.6;model=claude-fable-5-2;host=laptop
+?__stl_new@_STL@@YAPAXI@Z,,0x00060800,5,game/Libraries/Source/STLport/src/dll_main.cpp,matched,vendored=stlport-4.6;model=claude-fable-5-2;host=laptop
+?__stl_delete@_STL@@YAXPAX@Z,,0x00060810,5,game/Libraries/Source/STLport/src/dll_main.cpp,matched,vendored=stlport-4.6;model=claude-fable-5-2;host=laptop
+?_Destroy@_STL@@YAXPAD0@Z,,0x000A30C0,1,game/Libraries/Source/STLport/src/dll_main.cpp,matched,vendored=stlport-4.6;model=claude-fable-5-2;host=laptop
+?uninitialized_copy@_STL@@YAPADPBD0PAD@Z,,0x000A3100,41,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000607e0-stlport-dll-main-callees.md;vendored=stlport-4.6;model=claude-fable-5-2;host=laptop
+??$_Construct@D@_STL@@YAXPAD@Z,,0x0082BBF0,54,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+??$_Construct@DD@_STL@@YAXPADABD@Z,,0x0082BC70,58,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__false_type@0@@Z,,0x0082BCB0,97,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__false_type@0@@Z,,0x0082BD20,95,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?_M_construct_null_aux@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPADABU__false_type@2@@Z,,0x0082C230,59,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?construct@?$allocator@D@_STL@@QAEXPADABD@Z,,0x0082C530,63,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?construct@?$allocator@PAX@_STL@@QAEXPAPAXABQAX@Z,,0x0082C5B0,63,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?deallocate@?$allocator@PAX@_STL@@QBEXPAPAX@Z,,0x0082EA40,59,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?allocate@?$__debug_alloc@V?$__node_alloc@$00$0A@@_STL@@@_STL@@SAPAXI@Z,,0x0082ECD0,152,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?deallocate@?$__debug_alloc@V?$__node_alloc@$00$0A@@_STL@@@_STL@@SAXPAXI@Z,,0x0082ED70,177,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?deallocate@?$allocator@D@_STL@@QBEXPAD@Z,,0x0082F2D0,59,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?push_back@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXABQAX@Z,,0x0082F580,135,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
+?push_back@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXXZ,,0x0082F770,32,game/Libraries/Source/STLport/src/dll_main.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0082ad50-stlport-dll-main-unit.md;vendored=stlport-4.6; STLport 4.6 src/dll_main.cpp unmodified; bytes equal outside relocation fields and the body sits at its emission position between verified neighbours of the unit;model=claude-fable-5-2;host=laptop
