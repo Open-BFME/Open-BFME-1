@@ -531,7 +531,7 @@ Int Rva000772C0(Int a, Int b);
 void Rva00104750SetGlobal();
 void HideControlBar(Bool immediate);
 void InitGameLogicRandom(UnsignedInt seed);
-void Rva009C8660Body(const char *dir);
+void setLanguagePath(const char *dir);
 void InitRandom();
 AsciiString GetRegistryLanguage();
 void parseCommandLine(Int argc, char *argv[]);
@@ -651,7 +651,7 @@ void GameEngine::init(Int argc, char *argv[])
 		TheFileSystem->init();
 		AsciiString language;
 		language.format("Lang\\%s", GetRegistryLanguage().str());
-		Rva009C8660Body(language.str());
+		setLanguagePath(language.str());
 		TheNameKeyGenerator = new NameKeyGenerator;
 		TheNameKeyGenerator->init();
 		TheCommandList = new CommandList;

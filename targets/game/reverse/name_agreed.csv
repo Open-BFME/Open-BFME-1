@@ -3279,3 +3279,4 @@ game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendString|s,dest,claud
 game/Libraries/Source/file/ArchiveFileSystem.cpp|param|appendChar|s,dest,claude-opus+gpt-6,applied,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|param|findChar|s,str,claude-opus+gpt-6,applied,2026-12-31
 game/Libraries/Source/file/ArchiveFileSystem.cpp|local|findChar|p,cursor,claude-opus+gpt-6,applied,2026-12-31
+game/Libraries/Source/file/FileSystem.cpp|function||Rva009C8660Body,setLanguagePath,claude-opus+gpt-6,applied,2026-12-31

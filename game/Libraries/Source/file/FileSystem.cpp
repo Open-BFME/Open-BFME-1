@@ -117,7 +117,7 @@ void setPathWithSlash( const char *path )
 		strcat( byte_134CB50, "\\" );
 }
 
-void __cdecl Rva009C8660Body( const char *source )
+void __cdecl setLanguagePath( const char *source )
 {
 	strcpy( byte_134CA48, source );
 }
