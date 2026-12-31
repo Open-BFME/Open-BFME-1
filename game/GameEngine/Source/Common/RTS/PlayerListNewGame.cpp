@@ -81,6 +81,8 @@ public:
     void setDefaultTeam();
 };
 void d_001072a0(int,int,int);
+// The recorded DIR32 is the jump entry at 0x0041D98A. Its target takes x, y and a byte.
+typedef void (*TaintCellVisitor)(int, int, unsigned char);
 extern "C" void __identifier("?d_001072f0@@YAXHHE@Z")() throw(...);
 static __forceinline void d_001072f0()
 {
@@ -88,7 +90,11 @@ static __forceinline void d_001072f0()
     reinterpret_cast<Function>(&__identifier("?d_001072f0@@YAXHHE@Z"))();
 }
 class ShroudManager { public: __declspec(noinline) void m_008F7380(int,void (*)(int,int,int)); };
-class Gen_012ED5C0 { public: void m_00880E10(void (*)()); };
+class BfmeTaintManager
+{
+public:
+	void rva00880E10(TaintCellVisitor visitor);
+};
 extern ShroudManager *TheShroudManager;
 class TaintManager;
 extern TaintManager *TheTaintManager;
@@ -134,7 +140,7 @@ inline void PlayerList::setLocalPlayer(Player *player)
     }
     if (TheShroudManager)
         TheShroudManager->m_008F7380(player->getPlayerIndexLocal(), d_001072a0);
-    if ((*reinterpret_cast<Gen_012ED5C0 **>(&TheTaintManager))) (*reinterpret_cast<Gen_012ED5C0 **>(&TheTaintManager))->m_00880E10(d_001072f0);
+    if (TheTaintManager) reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E10(reinterpret_cast<TaintCellVisitor>(d_001072f0));
 }
 
 // ?newGame@PlayerList@@UAEXXZ

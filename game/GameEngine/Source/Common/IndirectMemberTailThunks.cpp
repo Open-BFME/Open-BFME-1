@@ -1,4 +1,4 @@
-// Twenty-four tiny __thiscall members that load a pointer held at a fixed
+// Tiny __thiscall members that load a pointer held at a fixed
 // offset in the object and tail-jump to a __thiscall member of what it points
 // at:
 //
@@ -94,8 +94,6 @@ extern "C" void __identifier("?handle@Gen00752F40@@QAEHH@Z")() throw(...);
 BFME_POINTER_TAIL_CALLEE_TO( 00752F40, "?handle@Gen00752F40@@QAEHH@Z" )
 BFME_POINTER_TAIL_CALLEE( 00765B70 )
 BFME_POINTER_TAIL_CALLEE( 00765DC0 )
-extern "C" void __identifier("?update@Gen_008812D0@@QAEXXZ")() throw(...);
-BFME_POINTER_TAIL_CALLEE_TO( 008811D0, "?update@Gen_008812D0@@QAEXXZ" )
 extern "C" void __identifier("?drainPending@ShroudManagerImpl@@QAEXXZ")() throw(...);
 BFME_POINTER_TAIL_CALLEE_TO( 008FAFD0, "?drainPending@ShroudManagerImpl@@QAEXXZ" )
 BFME_POINTER_TAIL_CALLEE( 009A4A30 )
@@ -174,7 +172,6 @@ int Rva008035A0::invoke( unsigned int timestamp )
 {
 	return m_receiver->handle( timestamp );
 }
-BFME_POINTER_TAIL_THUNK( Rva00880E00, Gen008811D0, 12 )
 BFME_POINTER_TAIL_THUNK( Rva008F7360, Gen008FAFD0, 12 )
 BFME_POINTER_TAIL_THUNK( Rva009A2560, Gen009A4A30, 12 )
 BFME_POINTER_TAIL_THUNK( Rva009EBA30, Gen009F1510, 8 )

@@ -137,6 +137,8 @@ private:
 
 // SubsystemRefreshCallbacks.cpp
 void d_001072a0(Int, Int, Int);
+// The recorded DIR32 is the jump entry at 0x0041D98A. Its target takes x, y and a byte.
+typedef void (*TaintCellVisitor)(int, int, unsigned char);
 extern "C" void __identifier("?d_001072f0@@YAXHHE@Z")() throw(...);
 static __forceinline void d_001072f0()
 {
@@ -145,7 +147,6 @@ static __forceinline void d_001072f0()
 }
 
 typedef void (*ShroudRefreshProc)(Int, Int, Int);
-typedef void (*TaintRefreshProc)();
 
 // The two forwarders PlayerListSetLocalPlayer.cpp calls the same way.
 class ShroudManager
@@ -154,10 +155,10 @@ public:
 	void m_008F7380(Int playerIndex, ShroudRefreshProc refresh);
 };
 
-class Gen_012ED5C0
+class BfmeTaintManager
 {
 public:
-	void m_00880E10(TaintRefreshProc refresh);
+	void rva00880E10(TaintCellVisitor visitor);
 };
 
 class TaintManager;
@@ -284,9 +285,6 @@ void PlayerList::observeNextPlayer(Bool forward)
 	if (TheShroudManager)
 		TheShroudManager->m_008F7380(player->getPlayerIndex(), d_001072a0);
 	if (TheTaintManager)
-		reinterpret_cast<Gen_012ED5C0 *>(TheTaintManager)->m_00880E10(d_001072f0);
+		reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E10(reinterpret_cast<TaintCellVisitor>(d_001072f0));
 	reinterpret_cast<Rva000DF8A0 *>(this)->destroyNotifyMember(player);
 }
-
-// Retail 0x00880E10 is matched under this name in fun_005.cpp.
-#pragma comment(linker, "/alternatename:?m_00880E10@Gen_012ED5C0@@QAEXP6AXXZ@Z=?m@Gen_00880e10@@QAEXXZ")

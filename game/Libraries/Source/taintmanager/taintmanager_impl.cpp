@@ -42,14 +42,12 @@ public:
 	int m_bfmeValue;					// +0x04
 };
 
-// The three grid/cell bodies this TU calls are defined out of line under the
-// ledger's own (still address-derived) names, so the reference has to carry
-// those exact scopes.  Each is a separate view class over the same object,
-// cast at the use below; none of them is defined here, so no body moves.
-class Rva00881B90Class					// 0x00881B90, 75 bytes
+// WorldBuilder identifies the grid's circle update by its EA class and method.
+// The remaining grid rows retain the existing Gen_008812D0 ledger scope.
+class TaintManagerImpl
 {
 public:
-	void update(int x, int y, int radius, int amount, bool absolute);
+	__declspec(noinline) void ChangeTaintLevel(int x, int y, int radius, int amount, bool absolute);
 };
 
 class Rva00881BE0Class					// 0x00881BE0, 68 bytes
@@ -58,9 +56,11 @@ public:
 	void update(int amount, bool absolute);
 };
 
-struct Gen_008811a0					// 0x008811A0, 1-byte ret
+// The cell byte lookup is emitted by TaintGridUpdate.cpp.
+class Gen_008814C0
 {
-	void m(void);
+public:
+	int bfmeKindAt(int x, int y) const;
 };
 
 // ??0BfmeCellFC@@QAE@XZ — retail881200,13B; array ctor callback in8815A0.
@@ -115,14 +115,17 @@ class Gen_008812D0
 public:
 	Gen_008812D0();
 	~Gen_008812D0();
+	void bfmeReset();
+	__declspec(noinline) void rva008811B0(BfmeCellVisitorFC visitor);
+	void update();
 	void bfmeConfigure(Region3D region, Real cellSize);
-	void bfmeSetRegion(const Region3D *region, Real cellSize);
+	__declspec(noinline) void bfmeSetRegion(const Region3D *region, Real cellSize);
 	BfmeCellFC *bfmeAt(int x, int y) const;
 	void bfmeGetCellRange(BfmeCellFC **first, BfmeCellFC **last,
 		int x1, int x2, int y);
 	BfmeCellFC *bfmeCellAtWorld(Real x, Real y) const;
-	void bfmeVisitCells(void);
-	int bfmeValueAtWorld(const BfmePointFC *point) const;
+	__declspec(noinline) void bfmeVisitCells(void);
+	__declspec(noinline) int bfmeValueAtWorld(const BfmePointFC *point) const;
 	int rva00880E70(Real worldX) const;
 	int rva00880EA0(Real worldY) const;
 	int rva00880ED0(Real distance) const;
@@ -146,6 +149,8 @@ class BfmeRangeUpdaterFC
 public:
 	__declspec(noinline) void operator()(int firstX, int lastX, int y);
 
+friend class TaintManagerImpl;
+
 private:
 	Gen_008812D0 *m_bfmeGrid;
 	int m_bfmeAmount;
@@ -155,7 +160,11 @@ private:
 class BfmeTaintManager
 {
 public:
-	void bfmeResetGrid();
+	void rva00880E10(BfmeCellVisitorFC visitor);
+	void rva00880E20(const Region3D *region, Real cellSize);
+	void rva00880E30();
+	unsigned char getTaintLevelByte006e(int x, int y);
+	int queryAt00880E60(const Coord3D *position);
 	void bfmeApplyCircleWorld(const BfmePointFC *point, Real radius,
 		int amount, bool absolute);
 
@@ -256,17 +265,6 @@ void Gen_008812D0::bfmeSetRegion(const Region3D *region, Real cellSize)
 	{
 		bfmeConfigure(*region, cellSize);
 	}
-}
-
-// ?bfmeResetGrid@BfmeTaintManager@@QAEXXZ
-void BfmeTaintManager::bfmeResetGrid()
-{
-	((Gen_008811a0 *)m_bfmeGrid)->m();
-
-	Region3D region;
-	{ Coord3D *const position = &region.lo; position->x = 0.0f; position->y = 0.0f; position->z = 0.0f; }
-	{ Coord3D *const position = &region.hi; position->x = 0.0f; position->y = 0.0f; position->z = 0.0f; }
-	m_bfmeGrid->bfmeSetRegion(&region, 0.0f);
 }
 
 // ?bfmeAt@Gen_008812D0@@QBEPAVBfmeCellFC@@HH@Z
@@ -443,5 +441,47 @@ void BfmeTaintManager::bfmeApplyCircleWorld(const BfmePointFC *point,
 		(point->x - m_bfmeGrid->m_region.lo.x)
 			* m_bfmeGrid->m_cellSizeInv));
 
-	((Rva00881B90Class *)m_bfmeGrid)->update(x, y, cellRadius, amount, absolute);
+	reinterpret_cast<TaintManagerImpl *>(m_bfmeGrid)->ChangeTaintLevel(x, y, cellRadius, amount, absolute);
+}
+
+void TaintManagerImpl::ChangeTaintLevel(int x, int y, int radius, int amount, bool absolute)
+{
+	if (radius >= 0 && (amount != 0 || absolute))
+	{
+		BfmeRangeUpdaterFC updater;
+		updater.m_bfmeGrid = reinterpret_cast<Gen_008812D0 *>(this);
+		updater.m_bfmeAmount = amount;
+		updater.m_bfmeAbsolute = absolute;
+		bfmeRasterCircleFC(x, y, radius, updater);
+	}
+}
+
+void Gen_008812D0::rva008811B0(BfmeCellVisitorFC visitor)
+{
+	m_bfmeVisitor = visitor;
+}
+
+void BfmeTaintManager::rva00880E10(BfmeCellVisitorFC visitor)
+{
+	m_bfmeGrid->rva008811B0(visitor);
+}
+
+void BfmeTaintManager::rva00880E20(const Region3D *region, Real cellSize)
+{
+	m_bfmeGrid->bfmeSetRegion(region, cellSize);
+}
+
+void BfmeTaintManager::rva00880E30()
+{
+	m_bfmeGrid->bfmeVisitCells();
+}
+
+unsigned char BfmeTaintManager::getTaintLevelByte006e(int x, int y)
+{
+	return (unsigned char)((Gen_008814C0 *)m_bfmeGrid)->bfmeKindAt(x, y);
+}
+
+int BfmeTaintManager::queryAt00880E60(const Coord3D *position)
+{
+	return m_bfmeGrid->bfmeValueAtWorld((const BfmePointFC *)position);
 }

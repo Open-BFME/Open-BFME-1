@@ -2,15 +2,6 @@
 #include "PreRTS.h"
 #include "subsystem_interface.h"
 
-// Opaque views of two subsystem forwarding entries. The inherited init
-// declaration supplies the independently established slot-one ABI.
-class Rva00880DF0 : public SubsystemInterface
-{
-public:
-    virtual void method();
-};
-void Rva00880DF0::method() { init(); }
-
 class Rva009F2620 : public SubsystemInterface
 {
 public:

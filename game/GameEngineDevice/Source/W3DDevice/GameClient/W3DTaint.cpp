@@ -18,17 +18,12 @@ extern GlobalData *TheWritableGlobalData;
 
 class BfmeTaintManager
 {
+public:
+	void rva00880E30();
 };
 
 class TaintManager;
 extern TaintManager *TheTaintManager;
-
-
-class Gen_00880e30
-{
-public:
-	void m(void);
-};
 
 class Bfme5TextureHolderB
 {
@@ -211,8 +206,8 @@ void Rva00727E00::update(CameraClass *unused)
 		reinterpret_cast<TaintBuffer *>(this)->init(
 			reinterpret_cast<WorldHeightMap *>(map), m_cellWidth, m_cellHeight);
 
-		if ((*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager)) != 0)
-			reinterpret_cast<Gen_00880e30 *>((*reinterpret_cast<BfmeTaintManager **>(&TheTaintManager)))->m();
+		if (TheTaintManager)
+			reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E30();
 
 		m_taintOn = TheWritableGlobalData->m_taintOn;
 		m_clear = 1;

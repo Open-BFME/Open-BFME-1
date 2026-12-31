@@ -27490,5 +27490,205 @@
   "after_sha256": "89b4d3b4ebfbecd2e440cd24302f671d043e3b64019e27b6dfcd5f9b48051da4",
   "evidence": "targets/game/reverse/identity_evidence/geometry-consolidation-false-name-pairings.md",
   "reason": "False pairing across the file move: the removed Zero Hour makeRandomOffsetOnPerimeter has no BFME body in the unit; rva0087FA50 is a different retail body that already had this name"
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/RTS/PlayerListSetLocalPlayer.cpp",
+  "new_path": "game/GameEngine/Source/Common/RTS/PlayerListSetLocalPlayer.cpp",
+  "old_name": "m",
+  "new_name": "rva00880E10",
+  "before_sha256": "60827465a5111e03103374d8e52d85a1dd939965a2cd1537099c7ed7cd37a37c",
+  "after_sha256": "e252f6151bd5ac9705cdd4abdd821357acf5abb893cbb8ff094e87680c4dcfab",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. PlayerList passes a three-argument visitor at 0x00880E10. The old void() shim lost that argument."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva00880F00SubsystemCtor.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "SubsystemInterface",
+  "new_name": "BfmeFlagTarget",
+  "before_sha256": "59ab1d15ba7dc2ad6391197cb46ddbd6a53f69ff640872c0af5c769a63f22198",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The class is still the first base, now included from subsystem_interface.h. The paired serialization target is the argument to Snapshot slot 3, not a replacement base."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva00880F00SubsystemCtor.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "crc",
+  "new_name": "bfmeSlot5",
+  "before_sha256": "59ab1d15ba7dc2ad6391197cb46ddbd6a53f69ff640872c0af5c769a63f22198",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The former handwritten Snapshot declaration called slot 1 crc(void*). The canonical slot is LoadPostProcess() and 0x00880FA0 takes no stack arguments. The paired target slot is unrelated."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva00880F00SubsystemCtor.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "init",
+  "new_name": "bfmeSlot2",
+  "before_sha256": "59ab1d15ba7dc2ad6391197cb46ddbd6a53f69ff640872c0af5c769a63f22198",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The override init remains at subsystem slot 1, RVA 0x00881070. The paired method is an unrelated declaration in the serialization argument view."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva00880F00SubsystemCtor.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "loadPostProcess",
+  "new_name": "bfmeSlot7",
+  "before_sha256": "59ab1d15ba7dc2ad6391197cb46ddbd6a53f69ff640872c0af5c769a63f22198",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The old private Snapshot declaration put loadPostProcess at slot 3, where 0x00881040 transfers data. The canonical LoadPostProcess belongs at slot 1. The target slot paired by the checker is unrelated."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/System/Rva00880F00SubsystemCtor.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "xfer",
+  "new_name": "bfmeSlot6",
+  "before_sha256": "59ab1d15ba7dc2ad6391197cb46ddbd6a53f69ff640872c0af5c769a63f22198",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The old private Snapshot declaration put xfer at slot 2. That entry returns TaintManager at 0x00880FB0. The canonical DoXfer is slot 3. The paired argument-view method is unrelated."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/Open2Twins006.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "Open2Map880FC0",
+  "new_name": "Gen_008812D0",
+  "before_sha256": "5ae7e6088e36a8eabae41c7a4624179cdc916d430c5863830e003139927e00fd",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The Open2 map interpretation conflicts with the grid allocated by 0x00880F00 and destroyed through 0x008813E0. Both vptr stores agree. The deleting wrappers select this same destructor at 0x00880FC0."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/Open2Twins006.cpp",
+  "new_path": "game/Libraries/Source/taintmanager/TaintManager.cpp",
+  "old_name": "Open2Store880FC0",
+  "new_name": "Rva00880F00Subsystem",
+  "before_sha256": "5ae7e6088e36a8eabae41c7a4624179cdc916d430c5863830e003139927e00fd",
+  "after_sha256": "de9a265c303e6748e2b9993403d4ff939e158004c67e0ed345c5540ec0322bc3",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The Open2 map interpretation conflicts with the grid allocated by 0x00880F00 and destroyed through 0x008813E0. Both vptr stores agree. The deleting wrappers select this same destructor at 0x00880FC0."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "old_name": "m",
+  "new_name": "rva00880E20",
+  "before_sha256": "28a0ef6312dca62b928fe6ed8b54e046fd5bbde79b0c3b5fd9c1c2ae7577b87c",
+  "after_sha256": "2b3e040c1592fdb286c3acf8a6ae3cf6ce6cdeb3edcfd21ea49b250f8b8c8a6b",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. GameLogic passes the region pointer and cell size at 0x00880E20. The old void() shim lost both arguments."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicLoadAllObjects0038F7B0.cpp",
+  "old_name": "m",
+  "new_name": "rva00880E30",
+  "before_sha256": "28a0ef6312dca62b928fe6ed8b54e046fd5bbde79b0c3b5fd9c1c2ae7577b87c",
+  "after_sha256": "2b3e040c1592fdb286c3acf8a6ae3cf6ce6cdeb3edcfd21ea49b250f8b8c8a6b",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The tail jump at 0x00880E30 selects bfmeVisitCells, which calls the installed visitor. No original EA spelling is established."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/TaintBufferInit.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/TaintBufferInit.cpp",
+  "old_name": "m",
+  "new_name": "rva00880E30",
+  "before_sha256": "d533bd481ac4d663a319d0935250a2b6701fff5fd18eca884adc66e1498800d2",
+  "after_sha256": "3e97a0909a350b067384d7db813e9d61a81da258136c259f51094d0c88ddeadd",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The tail jump at 0x00880E30 selects bfmeVisitCells, which calls the installed visitor. No original EA spelling is established."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTaint.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTaint.cpp",
+  "old_name": "m",
+  "new_name": "rva00880E30",
+  "before_sha256": "620a1eb5feb07b25f942e15b98dde1c74cd4d9c9c77a822599bea9a412b53cbf",
+  "after_sha256": "9a387f1d83a02c881027e6cb340a8d02ea4bdd12247b2bd7e322f9dee79ee19c",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The tail jump at 0x00880E30 selects bfmeVisitCells, which calls the installed visitor. No original EA spelling is established."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "Open2Store880FC0",
+  "new_name": "Rva00880F00Subsystem",
+  "before_sha256": "029acf02155ee9d5aaef70ece26eb7c4697c71a7c769de34d7e6bfc1333794f8",
+  "after_sha256": "9d2774e8c8db26c6804b65e3ae0ac0cbf373daa1dd1176d973ecccfb7071a2d7",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The Open2 map interpretation conflicts with the grid allocated by 0x00880F00 and destroyed through 0x008813E0. Both vptr stores agree. The deleting wrappers select this same destructor at 0x00880FC0."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "bfmeReset",
+  "before_sha256": "39733313d3d441a6dd7cc0a53c6edd7ead837f4787746d1e6ab3a47bd5b00fbf",
+  "after_sha256": "a5d2342d52fb2270d444714c1548efb3ba07f9827fb40bc7dcc6f134d27740b2",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The one-byte 0x008811A0 entry is the call before setting the empty region in init. It is separate from the empty update at 0x008811D0."
+ },
+ {
+  "old_path": "targets/game/reverse/symbols.csv",
+  "new_path": "targets/game/reverse/symbols.csv",
+  "old_name": "Open2Store880FC0",
+  "new_name": "Rva00880F00Subsystem",
+  "before_sha256": "3a049e837d9cc7c5c32e0166d8c93ffedaf678bfabe0e653069db378a3e3aace",
+  "after_sha256": "ae58cc135678fbc5bec590962162ba00089394d6e444bc3e5496f1ca2d683c76",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The Open2 map interpretation conflicts with the grid allocated by 0x00880F00 and destroyed through 0x008813E0. Both vptr stores agree. The deleting wrappers select this same destructor at 0x00880FC0."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva00880E30",
+  "before_sha256": "705831447440a2263c847770fa0fdf0dae0c7ce6efeb4f34eee910227d09c6d2",
+  "after_sha256": "d8ea5b1b09991eefbd004bbed622a8ee1e2119c9566288c6cf5e5df1c8497beb",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The tail jump at 0x00880E30 selects bfmeVisitCells, which calls the installed visitor. No original EA spelling is established."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva008811B0",
+  "before_sha256": "842e06fa81bd51f46356d6ea1823bae354a57315071e75b77f9e007ab4aa84df",
+  "after_sha256": "ad0a6b5c0acff118e22fc44392e39966b7744b70475ae4a2bd0b367c8932749d",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. The store to +0x2C at 0x008811B0 installs the function pointer invoked by bfmeVisitCells. An int parameter obscured the callback ABI."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva00880E10",
+  "before_sha256": "ca928a30e937770d2454bdd4696961e8691e989de06f82b137d43ac13b528d80",
+  "after_sha256": "449820a45de57aecf698d6f087c9167880818a2a2a703b4c389c51df3b61197a",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. PlayerList passes a three-argument visitor at 0x00880E10. The old void() shim lost that argument."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "Open2Store880FC0",
+  "new_name": "Rva00880F00Subsystem",
+  "before_sha256": "d36a3c37cd39380a6c11b400abe5019e6dd4d972ea82bc1bdad4fccaa353fe67",
+  "after_sha256": "9067bb5e6fe5ab1013f34b42374f0cffdaaa77bf0c4f286916cf95791513f60d",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The Open2 map interpretation conflicts with the grid allocated by 0x00880F00 and destroyed through 0x008813E0. Both vptr stores agree. The deleting wrappers select this same destructor at 0x00880FC0."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "m",
+  "new_name": "rva00880E20",
+  "before_sha256": "ea871c9cbdf8bc81cc66371558c07fbd888c3ecb248f9ce8f1b00d0c213d16ce",
+  "after_sha256": "63bf07fd640c2d3afe9834c6749f95dda162e4791500338f804b610300e54fa6",
+  "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
+  "reason": "The generated m token was never a descriptive name. GameLogic passes the region pointer and cell size at 0x00880E20. The old void() shim lost both arguments."
  }
 ]

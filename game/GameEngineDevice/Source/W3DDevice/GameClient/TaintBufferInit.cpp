@@ -110,12 +110,10 @@ public:
 	void reacquire(void);
 };
 
-// The body this calls lives at 0x00880E30, whose one identity in the ledger is
-// ?m@Gen_00880e30@@QAEXXZ, so the class and member are spelled to that name.
-class Gen_00880e30
+class BfmeTaintManager
 {
 public:
-	void m(void);
+	void rva00880E30();
 };
 
 class TaintManager;
@@ -221,6 +219,6 @@ void TaintBuffer::init(WorldHeightMap *map, Real worldCellSizeX,
 		}
 
 	if (TheWritableGlobalData && TheWritableGlobalData->m_taintOn &&
-		(*reinterpret_cast<Gen_00880e30 **>(&TheTaintManager)))
-		(*reinterpret_cast<Gen_00880e30 **>(&TheTaintManager))->m();
+		TheTaintManager)
+		reinterpret_cast<BfmeTaintManager *>(TheTaintManager)->rva00880E30();
 }

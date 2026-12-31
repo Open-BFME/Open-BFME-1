@@ -1,7 +1,3 @@
-// Four more: a flag that only reaches the target when nothing blocks it, a
-// pair of setters that share one dirty bit, a search over a list of pointers
-// and a grid lookup that checks both axes.
-
 class BfmeTargetHB
 {
 public:
@@ -84,35 +80,4 @@ BfmeThingHA *Gen_00808E90::bfmeFind(const BfmeThingHA *key) const
 			return thing;
 	}
 	return 0;
-}
-
-class BfmeCellHC
-{
-public:
-	int m_bfmeGap;								// +0x00
-	int m_bfmeValue;							// +0x04
-};
-
-class Gen_00881460
-{
-public:
-	int bfmeValueAt(int x, int y) const;
-private:
-	int m_bfmeGap[8];							// +0x00
-	int m_bfmeWidth;							// +0x20
-	int m_bfmeHeight;							// +0x24
-	BfmeCellHC *m_bfmeCells;					// +0x28
-};
-
-int Gen_00881460::bfmeValueAt(int x, int y) const
-{
-	if (x < 0 || x >= m_bfmeWidth)
-		return 0;
-	if (y < 0 || y >= m_bfmeHeight)
-		return 0;
-
-	BfmeCellHC *cell = &m_bfmeCells[y * m_bfmeWidth + x];
-	if (cell == 0)
-		return 0;
-	return cell->m_bfmeValue;
 }

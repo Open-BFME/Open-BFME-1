@@ -726,17 +726,6 @@ private:
 	BfmeSubAccept_0002C41C m_bfmeSub3;		// +0x378
 };
 
-class Gen_00881C60
-{
-public:
-	void bfmeSeed(BfmeSeedTarget *target);
-
-private:
-	char m_bfmeItem0;				// +0x00
-	char m_bfmePad1[0x3];
-	char m_bfmeItem1;				// +0x04
-};
-
 // ?bfmeSeed@Gen_0016B250@@QAEXPAVBfmeSeedTarget@@@Z		81 bytes
 void Gen_0016B250::bfmeSeed(BfmeSeedTarget *target)
 {
@@ -1453,17 +1442,4 @@ void Gen_0077F790::bfmeSeed(BfmeSeedTarget *target)
 		m_bfmeSub2.bfmeAccept(target);
 		m_bfmeSub3.bfmeAccept(target);
 	}
-}
-
-// ?bfmeSeed@Gen_00881C60@@QAEXPAVBfmeSeedTarget@@@Z		61 bytes
-void Gen_00881C60::bfmeSeed(BfmeSeedTarget *target)
-{
-	BfmeSeedPair pair;
-
-	pair.m_bfmeFirst = 1;
-	pair.m_bfmeSecond = 1;
-
-	target->bfmeSeed(&pair);
-	target->bfmeTakeAt84(&m_bfmeItem0);
-	target->bfmeTakeAt24(&m_bfmeItem1, 4);
 }

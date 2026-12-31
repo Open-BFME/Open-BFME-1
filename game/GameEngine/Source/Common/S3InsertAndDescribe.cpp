@@ -2,7 +2,7 @@ extern "C" void __identifier("??0Rva008F92F0Table@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // cl: /GX
 
-// Eight more bodies in two shapes.
+// Insertion sort and snapshot helpers.
 //
 // 0x00340860, 0x00452910, 0x00452970 and 0x00753460 are the unguarded linear
 // insert of an insertion sort. The comparator arrives BY VALUE as the third
@@ -11,7 +11,7 @@ extern "C" void __identifier("?Rva008F9330Empty@@YAXXZ")() throw(...);
 // element second. The loop is rotated: the element for the next comparison is
 // loaded before the call, and the walk runs backwards four bytes at a time.
 //
-// 0x00881040, 0x008F7650, 0x009A2700 and 0x009F2880 fill a two-byte pair with
+// 0x008F7650, 0x009A2700 and 0x009F2880 fill a two-byte pair with
 // true and hand its address to virtual slot ten of the argument, then pass the
 // argument on to the member at +0x04. Both bytes come from one mov al,1, and
 // the pair lives in the four bytes reserved by the push ecx in the prologue.
@@ -21,13 +21,6 @@ struct BfmeFlagPair
 	bool m_bfmeFirst;
 	bool m_bfmeSecond;
 };
-
-struct BfmeAcceptFrame
-{
-	BfmeFlagPair m_bfmePair;
-	unsigned int m_bfmeScratch;
-};
-
 
 struct BfmeInsertCompareA
 {
@@ -177,128 +170,11 @@ public:
 	virtual void bfmeSlot35(bool *value);			// slot 35, vtable+0x8C
 };
 
-class BfmeSinkA
-{
-public:
-	void bfmeAccept(BfmeFlagTarget *target);		// retail 0x008815A0
-
-private:
-	char m_bfmeRegion[0x18];				// +0x00
-	float m_bfmeCellSize;				// +0x18
-	float m_bfmeCellSizeInv;				// +0x1C
-	int m_bfmeWidth;					// +0x20
-	int m_bfmeHeight;					// +0x24
-	struct BfmeCellFC *m_bfmeCells;				// +0x28
-};
-
-class BfmeSeedTarget;
-
-class Gen_00881C60
-{
-public:
-	void bfmeSeed(BfmeSeedTarget *target);			// matched 0x00881C60
-};
-
-class Gen_008812D0
-{
-public:
-	void bfmeVisitCells(void);					// matched 0x00881410
-};
-
-struct BfmeCellFC
-{
-	BfmeCellFC();
-	~BfmeCellFC();
-
-	unsigned char m_bfmeKind;
-	unsigned char m_bfmeGap[3];
-	int m_bfmeValue;
-};
-
 void *__cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void *block);
 
 unsigned long CRC_Memory(const unsigned char *data, unsigned long length,
 	unsigned long crc);
-
-// ?bfmeAccept@BfmeSinkA@@QAEXPAVBfmeFlagTarget@@@Z
-void BfmeSinkA::bfmeAccept(BfmeFlagTarget *target)
-{
-	if (!target->bfmeSlot4())
-	{
-		{
-			BfmeAcceptFrame frame;
-			frame.m_bfmePair.m_bfmeFirst = true;
-			frame.m_bfmePair.m_bfmeSecond = true;
-			target->bfmeDescribe(&frame.m_bfmePair);
-			target->bfmeSlot22(this);
-			target->bfmeSlot27((float *)&m_bfmeCellSize);
-			target->bfmeSlot27((float *)&m_bfmeCellSizeInv);
-
-			target->bfmeSlot30(&m_bfmeWidth);
-			target->bfmeSlot30(&m_bfmeHeight);
-
-			frame.m_bfmeScratch = 0;
-			target->bfmeSlot29(&frame.m_bfmeScratch);
-		}
-
-		if (target->bfmeSlot1())
-		{
-			delete[] m_bfmeCells;
-			m_bfmeCells = new BfmeCellFC[m_bfmeWidth * m_bfmeHeight];
-		}
-
-		BfmeCellFC *cell = m_bfmeCells;
-		unsigned int scratch = 0;
-		for (; scratch < (unsigned int)m_bfmeHeight; ++scratch)
-		{
-			for (unsigned int x = 0; x < (unsigned int)m_bfmeWidth;
-				++x, ++cell)
-			{
-				reinterpret_cast<Gen_00881C60 *>(cell)->bfmeSeed(
-					reinterpret_cast<BfmeSeedTarget *>(target));
-			}
-		}
-	}
-	else
-	{
-		unsigned int scratch = 0;
-		unsigned int y = 0;
-		if (y < (unsigned int)m_bfmeHeight)
-		{
-			do
-			{
-				unsigned int width = (unsigned int)m_bfmeWidth;
-				unsigned char *cells =
-					reinterpret_cast<unsigned char *>(m_bfmeCells);
-				unsigned int offset = width;
-				offset *= y;
-				unsigned char *rowData = cells + offset * 8;
-				unsigned int rowLength = width << 3;
-				scratch += CRC_Memory(
-					rowData,
-					rowLength,
-					0);
-				++y;
-			}
-			while (y < (unsigned int)m_bfmeHeight);
-		}
-		target->bfmeSlot29(&scratch);
-	}
-
-	if (target->bfmeSlot1())
-		reinterpret_cast<Gen_008812D0 *>(this)->bfmeVisitCells();
-}
-
-class Gen_00881040
-{
-public:
-	void bfmeDescribe(BfmeFlagTarget *target);
-
-private:
-	char m_bfmeHead[4];
-	BfmeSinkA *m_bfmeSink;					// +0x04
-};
 
 class BfmeSinkB
 {
@@ -521,19 +397,6 @@ private:
 	char m_bfmeHead[4];
 	BfmeSinkD *m_bfmeSink;					// +0x04
 };
-
-// ?bfmeDescribe@Gen_00881040@@QAEXPAVBfmeFlagTarget@@@Z
-void Gen_00881040::bfmeDescribe(BfmeFlagTarget *target)
-{
-	BfmeFlagPair flags;
-
-	flags.m_bfmeFirst = true;
-	flags.m_bfmeSecond = true;
-
-	target->bfmeDescribe(&flags);
-
-	m_bfmeSink->bfmeAccept(target);
-}
 
 // ?bfmeDescribe@Gen_008F7650@@QAEXPAVBfmeFlagTarget@@@Z
 void Gen_008F7650::bfmeDescribe(BfmeFlagTarget *target)

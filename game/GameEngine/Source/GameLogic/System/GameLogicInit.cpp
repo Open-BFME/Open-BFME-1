@@ -118,16 +118,10 @@ protected:
 	int m_impl[2];
 };
 
-extern "C" void __identifier("?m@Gen_00880e20@@QAEXXZ")() throw(...);
 class BfmeTaintManager
 {
 public:
-	__forceinline void rva00880E20(const Region3D *extent, Real const &cellSize)
-	{
-		union { void (*symbol)(); void (BfmeTaintManager::*member)(const Region3D *, Real); } call;
-		call.symbol = &__identifier("?m@Gen_00880e20@@QAEXXZ");
-		(this->*call.member)(extent, cellSize);
-	} // 0x00880E20
+	void rva00880E20(const Region3D *extent, Real cellSize);
 };
 
 class Snapshot

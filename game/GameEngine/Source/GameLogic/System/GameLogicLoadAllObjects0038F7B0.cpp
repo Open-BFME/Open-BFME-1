@@ -1186,15 +1186,19 @@ static __forceinline void notifyShroud00394260(void *self) {
 union { void (Gen_008f7420::*entry)(); void (Receiver00394260::*member)(); } call;
 call.entry=&Gen_008f7420::m; (((Receiver00394260*)self)->*call.member)();
 }
-class Gen_00880e20 { public: void m(); };
-static __forceinline void initTaint00394260(void *self, Region00394260* a0, float a1) {
-union { void (Gen_00880e20::*entry)(); void (Receiver00394260::*member)(Region00394260*, float); } call;
-call.entry=&Gen_00880e20::m; (((Receiver00394260*)self)->*call.member)(a0, a1);
+struct Region3D;
+class BfmeTaintManager {
+public:
+	void rva00880E20(const Region3D *extent, float cellSize);
+	void rva00880E30();
+};
+static __forceinline void initTaint00394260(void *self, Region00394260 *extent, float cellSize) {
+	// MSVC 7.1 preserves the later EBX/EDI reload order with a typed member pointer here.
+	void (BfmeTaintManager::*call)(const Region3D *, float) = &BfmeTaintManager::rva00880E20;
+	(static_cast<BfmeTaintManager *>(self)->*call)(reinterpret_cast<const Region3D *>(extent), cellSize);
 }
-class Gen_00880e30 { public: void m(); };
 static __forceinline void resetTaint00394260(void *self) {
-union { void (Gen_00880e30::*entry)(); void (Receiver00394260::*member)(); } call;
-call.entry=&Gen_00880e30::m; (((Receiver00394260*)self)->*call.member)();
+	static_cast<BfmeTaintManager *>(self)->rva00880E30();
 }
 class Gen_009f2640 { public: void m(); };
 static __forceinline void initPartition00394260(void *self, Region00394260* a0) {

@@ -140,7 +140,7 @@ struct Rva0025ED50WideResult
 	}
 };
 
-// Three names this unit references had no body. Each is bound to the code
+// These references are bound to the code
 // retail reaches, read from this row's own calls (tools/callees.py 0x002803F0
 // 1471) and from the filter table it materialises:
 //   Rva0025F2D0KindOfAnyFilter::allow -> table 0x00CB243C slot [1] = 0x00416F7C
@@ -154,7 +154,6 @@ struct Rva0025ED50WideResult
 //   `mov ecx,[ecx+0xC]; jmp 0x00C814A0` (?bfmeValueAtWorld@Gen_008812D0), which
 //   is what the two +0x471/+0x490 call sites reach.
 #pragma comment(linker, "/alternatename:?isAnyKindOf@Thing@@QBE_NABUKindOfMask@@@Z=?j_0004250a@@YAXXZ")
-#pragma comment(linker, "/alternatename:?queryAt00880E60@BfmeTaintManager@@QAEHPBUCoord3D@@@Z=?m@Gen_00880e60@@QAEXXZ")
 
 extern void j_00016f7c();	// ILT onto Rva0025F2D0KindOfAnyFilter::allow body 0x001DCCA0
 
@@ -294,4 +293,3 @@ UpdateSleepTime AttributeModifierAuraUpdate::update() {
  }
  return (UpdateSleepTime)(field2803<int>(object,0x74)%5+field2803<int>(data,0x18));
 }
-

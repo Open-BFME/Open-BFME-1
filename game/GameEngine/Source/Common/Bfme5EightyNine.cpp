@@ -1,37 +1,3 @@
-// Two more: the kind byte of a grid cell, and a one-shot that only fires while
-// nothing blocks it.
-
-class BfmeCellID
-{
-public:
-	unsigned char m_bfmeKind;					// +0x00
-	unsigned char m_bfmeGap[7];					// +0x01
-};
-
-class Gen_008814C0
-{
-public:
-	int bfmeKindAt(int x, int y) const;
-private:
-	int m_bfmeGap[8];							// +0x00
-	int m_bfmeWidth;							// +0x20
-	int m_bfmeHeight;							// +0x24
-	BfmeCellID *m_bfmeCells;					// +0x28
-};
-
-int Gen_008814C0::bfmeKindAt(int x, int y) const
-{
-	if (x < 0 || x >= m_bfmeWidth)
-		return 0x80;
-	if (y < 0 || y >= m_bfmeHeight)
-		return 0x80;
-
-	BfmeCellID *cell = &m_bfmeCells[y * m_bfmeWidth + x];
-	if (cell == 0)
-		return 0x80;
-	return cell->m_bfmeKind;
-}
-
 class BfmeThingIA
 {
 public:

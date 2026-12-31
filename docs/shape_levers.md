@@ -5858,3 +5858,24 @@ construction with unwind state at 0x0081C6B0 and 0x0081C8D0. The eleven
 vector rows and all ten player methods verified together. The same
 45-byte uninitialized copy and 41-byte fill wrappers can be checked at
 0x0081C940 and 0x0081C970.
+
+### GameLogic member pointer and the later loop reloads
+
+In GameLogicLoadAllObjects0038F7B0.cpp, MSVC 7.1 with /MD /EHsc,
+_STLP_USE_STATIC_LIB and _STLP_NO_EXCEPTIONS emitted the full 7,643 bytes
+of GameLogic::startNewGame at 0x00394260 with two loads reversed at +0x131B.
+Direct calls to both typed TaintManager forwarders loaded EDI from ESP+0x14
+before EBX from ESP+0x2C. Calling only rva00880E20 through a local typed
+pointer to member restored the retail EBX then EDI order. Using a member
+pointer for rva00880E30 alone or for both calls kept the mismatch. All
+three TaintManager call relocations retained their offsets in these trials.
+
+In taintmanager_impl.cpp with /GX, a visible empty definition of the grid
+reset hook at 0x008811A0 shortened bfmeResetGrid from 82 bytes to 70 even
+with __declspec(noinline). Keeping its definition in TaintGridUpdate.cpp
+restored the call. The same 82-byte entry now lives in TaintManager.cpp
+as the subsystem init override at 0x00881070. The grid update target
+at 0x008811D0 likewise must stay separate from the 8-byte forwarding
+method at 0x00880E00. With the empty update visible, MSVC 7.1 emitted
+only RET even with __declspec(noinline). See
+targets/game/reverse/identity_evidence/taintmanager-grid.md.

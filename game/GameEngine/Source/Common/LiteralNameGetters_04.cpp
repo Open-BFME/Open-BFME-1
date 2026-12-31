@@ -1,4 +1,4 @@
-// 99 of the image's 429 six-byte __thiscall members with one shape:
+// 98 of the image's 429 six-byte __thiscall members with one shape:
 //
 //     mov eax,<offset string literal> / ret
 //
@@ -138,7 +138,6 @@ BFME_LITERAL_NAME_GETTER( Rva0077DBC0Named, "W3DSupplyDraw" )
 BFME_LITERAL_NAME_GETTER( Rva0077F1F0Named, "W3DTreeDraw" )
 BFME_LITERAL_NAME_GETTER( Rva0077FD70Named, "W3DTruckDraw" )
 BFME_LITERAL_NAME_GETTER( Rva007A4AC0Named, "WaterRenderObjClass" )
-BFME_LITERAL_NAME_GETTER( Rva00880FB0Named, "TaintManager" )
 BFME_LITERAL_NAME_GETTER( Rva008F75C0Named, "ShroudManager" )
 BFME_LITERAL_NAME_GETTER( Rva009728A0Named, "NULL" )
 BFME_LITERAL_NAME_GETTER( Rva009A2670Named, "CollisionManager" )
