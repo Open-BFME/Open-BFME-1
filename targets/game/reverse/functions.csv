@@ -2584,7 +2584,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CStringBuffer@D3DXCore@@QAE@XZ,,0x00A571D5,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ??0CTReorderInstructions@D3DXShader@@QAE@PAVCProgram@1@@Z,,0x00A6C4AE,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ??0CTokenize@D3DXShader@@QAE@XZ,,0x00A40658,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-??0CVSProgram@D3DXShader@@QAE@H@Z,,0x00A95F70,30,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ??0CacheStraw@@QAE@H@Z,,0x009E1F60,88,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ??0CachedFileInputStream@@QAE@XZ,,0x00102A40,20,game/GameEngine/Source/Common/System/DataChunk.cpp,matched,retail ctor zeroes m_size/m_buffer/m_pos and writes vtable 0x1086304; 0x00102330 is InputStream::InputStream (vtable 0x1086300 = one _purecall slot)
 ??0CameraClass@@QAE@ABV0@@Z,,0x00932690,604,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,
@@ -13279,7 +13278,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Configure_Material@MeshMatDescClass@@IAEXPAVVertexMaterialClass@@H_N@Z,,0x00929A70,89,game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,matched,zh-sweep exact-unique placement in unclaimed .text
 ?ConnectToServer@Cftp@@QAEJPBD@Z,,0x00885B50,562,game/Libraries/Source/WWVegas/WWDownload/CftpConnectToServer.cpp,matched,object-symbol=?ConnectToServer@Rva00884Ftp@@QAEJPBD@Z;ZH twin;direct Winsock thunk calls;BFME FTP status path
 ?Constrain@CPSProgram@D3DXShader@@MAEJXZ,,0x00A94E9D,118,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
-?Constrain@CVSProgram@D3DXShader@@MAEJXZ,,0x00A966F8,56,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?ConstrainPorts@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB83A6,1145,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?ConstructBigCommandPacketList@NetPacket@@SA?AV?$list@PAVNetPacket@@V?$allocator@PAVNetPacket@@@_STL@@@_STL@@PAVNetCommandRef@@@Z,,0x006814B0,725,game/GameEngine/Source/GameNetwork/NetPacket_ConstructBigCommandPacketList.cpp,matched,campaign=luna36h-20260907;lane=xfer;public static factory ABI;BFME NetCommandRef +0 layout and wrapper/packet/list lifetime flow proven;typed STL helpers exact run=20260907T092206Z-096615aa0856
 ?Contains@AABoxClass@@QBE_NABVVector3@@@Z,,0x008DDA80,139,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
@@ -13856,7 +13854,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitSINCOS@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEF14,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
 ?EmitSQRT@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEDA8,122,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitSinCos@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAI11I@Z,,0x00A4799E,1466,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?EmitSize@CVSProgram@D3DXShader@@MAEJXZ,,0x00A96730,50,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?EmitSpecialTex@CPSLegacyProgram@D3DXShader@@IAEJK@Z,,0x00A8F865,318,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?EmitSrc@CShaderProgram@D3DXShader@@MAEJKKK@Z,,0x00ABD423,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitSrc@CVSProgram@D3DXShader@@MAEJKKK@Z,,0x00A97B82,144,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
@@ -14062,7 +14059,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?FindInput@CPSLegacyProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A8FE72,66,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?FindInput@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A9399E,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?FindInput@CShaderProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00AB77E4,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?FindInput@CVSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A962AA,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?FindIntrinsic@CParse@D3DXShader@@IAEJPAUD3DXTOKEN@2@PAVCNode@2@PAPAV42@2@Z,,0x00A7D349,1834,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?FindMatch@CShaderProgram@D3DXShader@@IAEPAVCInstruction@2@KPAV32@PAIII@Z,,0x00AB6BA2,609,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?FindMatchUp@CShaderProgram@D3DXShader@@IAEJKPAVCInstruction@2@PAPAV32@I@Z,,0x00AB6E03,465,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
@@ -14697,7 +14693,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GenerateCode@CPSProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A92B60,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?GenerateCode@CProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAV12@@Z,,0x00A7BA01,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?GenerateCode@CShaderProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00ABC7A4,2859,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?GenerateCode@CVSProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A962DE,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?GenerateGameOptionsString@@YA?AVAsciiString@@XZ,,0x0068DFF0,117,game/GameEngine/Source/GameNetwork/GenerateGameOptionsString.cpp,matched,
 ?GenerateNextCommandID@@YAGXZ,,0x00682D10,13,game/GameEngine/Source/GameNetwork/NetworkUtil.cpp,matched,
 ?GenerateSkinnedMesh@CD3DXSkinInfo@@QAGJXZ,,0x00A17269,286,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -34657,7 +34652,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitVersion@CPSProgram@D3DXShader@@MAEJXZ,,0x00A93515,56,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj;identity=slot 12 of retail ??_7CPSProgram 0x01158598 points here; its twin 0x00A96B48 is slot 12 of ??_7CVSProgram 0x01158808"
 ?d3dx9_twin_00a93e1a@@YAXXZ,,0x00A93E1A,45,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj;object-symbol=?ValidSwizzle@CPSLegacyProgram@D3DXShader@@IAEHPAI0@Z;lib-twin=2 masked-identical archive bodies could sit at this address and nothing in the image separates them, so this name asserts none of them"
 ?d3dx9_twin_00a95a1f@@YAXXZ,,0x00A95A1F,96,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj;object-symbol=?ViolatesWriteLim@CPSProgram@D3DXShader@@MAEHPAVCInstruction@2@I@Z;lib-twin=3 masked-identical archive bodies could sit at this address and nothing in the image separates them, so this name asserts none of them"
-?EmitVersion@CVSProgram@D3DXShader@@MAEJXZ,,0x00A96B48,56,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj;identity=slot 12 of retail ??_7CVSProgram 0x01158808 points here; its twin 0x00A93515 is slot 12 of ??_7CPSProgram 0x01158598"
 ?d3dx9_twin_00a98768@@YAXXZ,,0x00A98768,96,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj;object-symbol=?ViolatesWriteLim@CPSLegacyProgram@D3DXShader@@MAEHPAVCInstruction@2@I@Z;lib-twin=3 masked-identical archive bodies could sit at this address and nothing in the image separates them, so this name asserts none of them"
 ?d3dx9_twin_00a9aef9@@YAXXZ,,0x00A9AEF9,16,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj;object-symbol=??0CBone@@QAE@XZ;lib-twin=2 masked-identical archive bodies could sit at this address and nothing in the image separates them; so this name asserts none of them;model=claude-opus-5.5;host=JonathanPC
 ?d3dx9_twin_00a9b1bf@@YAXXZ,,0x00A9B1BF,126,inputs/vendor/d3dx9/d3dx9.lib,matched,"vendored=d3dx9-summer2003;member=obj\i386\d3dxquatsse.obj;object-symbol=?sse_D3DXQuaternionInverse@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z;lib-twin=2 masked-identical archive bodies could sit at this address and nothing in the image separates them, so this name asserts none of them"
@@ -173651,3 +173645,9 @@ uw_00c5568a,,0x00C5568A,33,game/Libraries/Source/STLport/src/locale_impl.cpp,mat
 ?DecrementCount@?$CMeshStatus@I$0A@$0?0@@AAEXI@Z,,0x00A0ADB1,42,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DecrementCount@?$CMeshStatus@G$00$0PPPP@@@AAEXG@Z,,0x00A0AA9E,49,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?PrependElement@?$CMeshStatus@I$0A@$0?0@@AAEXI@Z,,0x00A0AD72,63,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CVSProgram@D3DXShader@@QAE@H@Z,,0x00A95F70,30,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GenerateCode@CVSProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAVCProgram@2@@Z,,0x00A962DE,33,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitSize@CVSProgram@D3DXShader@@MAEJXZ,,0x00A96730,50,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?FindInput@CVSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A962AA,52,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Constrain@CVSProgram@D3DXShader@@MAEJXZ,,0x00A966F8,56,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitVersion@CVSProgram@D3DXShader@@MAEJXZ,,0x00A96B48,56,game/Libraries/Source/D3DX9/CVSProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
