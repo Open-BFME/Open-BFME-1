@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 //
 // Retail 0x0046FD40, 1228 B, SEH frame.  Called from WindowManager::init
 // (WindowManagerInit.cpp) through ILT 0x00025086.  Registers eleven Apt
@@ -13,16 +11,7 @@
 // AptPalantirRegisterCallbacks.cpp land.  The handlers are ILT thunks whose
 // identities are not recovered, so they keep their address names.
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text );
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 typedef void (__cdecl *AptCallback)();
 
@@ -72,56 +61,56 @@ public:
 	AptCallback m_callback;
 };
 
-class BannerAptCallbackHolder
+class Rva0050F8B0FunctorHolder
 {
 public:
-	BannerAptCallbackHolder( AptCallback callback )
+	Rva0050F8B0FunctorHolder( AptCallback callback )
 	{
 		m_ptr = new BannerAptCallbackWrapper( callback );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}
 
-	BannerAptCallbackHolder( const BannerAptCallbackHolder &other )
+	Rva0050F8B0FunctorHolder( const Rva0050F8B0FunctorHolder &other )
 		: m_ptr( other.m_ptr ) {}
 
-	~BannerAptCallbackHolder() {}
+	~Rva0050F8B0FunctorHolder() {}
 
 	BannerAptCallbackWrapper *m_ptr;
 };
 
-class PalantirPlayerSideHolder
+class Rva0050F920FunctorHolder
 {
 public:
-	PalantirPlayerSideHolder( AptCallback callback )
+	Rva0050F920FunctorHolder( AptCallback callback )
 	{
 		m_ptr = new PalantirPlayerSideWrapper( callback );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}
 
-	PalantirPlayerSideHolder( const PalantirPlayerSideHolder &other )
+	Rva0050F920FunctorHolder( const Rva0050F920FunctorHolder &other )
 		: m_ptr( other.m_ptr ) {}
 
-	~PalantirPlayerSideHolder() {}
+	~Rva0050F920FunctorHolder() {}
 
 	PalantirPlayerSideWrapper *m_ptr;
 };
 
-class PalantirCallbackHolder
+class AptMapPreviewFunctorHolder
 {
 public:
-	PalantirCallbackHolder( AptCallback callback )
+	AptMapPreviewFunctorHolder( AptCallback callback )
 	{
 		m_ptr = new PalantirCallbackWrapper( callback );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}
 
-	PalantirCallbackHolder( const PalantirCallbackHolder &other )
+	AptMapPreviewFunctorHolder( const AptMapPreviewFunctorHolder &other )
 		: m_ptr( other.m_ptr ) {}
 
-	~PalantirCallbackHolder() {}
+	~AptMapPreviewFunctorHolder() {}
 
 	PalantirCallbackWrapper *m_ptr;
 };
@@ -129,12 +118,12 @@ public:
 class WindowManager
 {
 public:
-	void registerAptCallback( const BFMERetailAsciiString &name,
-		BannerAptCallbackHolder callback );
-	void registerPalantirPlayerSide( const BFMERetailAsciiString &name,
-		int unknown, PalantirPlayerSideHolder callback );
-	void registerPalantirCallback( const BFMERetailAsciiString &name,
-		PalantirCallbackHolder callback );
+	void bindShown( const AsciiString &name,
+		Rva0050F8B0FunctorHolder callback );
+	void bindShownWithArg( const AsciiString &name,
+		void * unknown, Rva0050F920FunctorHolder callback );
+	void registerAptCallback( const AsciiString &name,
+		AptMapPreviewFunctorHolder callback );
 };
 
 extern WindowManager *g_rva012F19E8WindowManager;
@@ -155,59 +144,57 @@ void registerAptCallbacks0046FD40()
 {
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "MouseSetVisibility" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_00026111 );
+		AsciiString name( "MouseSetVisibility" );
+		g_rva012F19E8WindowManager->bindShown( name, j_00026111 );
 	}
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "CloseWindow" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_000480b3 );
+		AsciiString name( "CloseWindow" );
+		g_rva012F19E8WindowManager->bindShown( name, j_000480b3 );
 	}
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "PlaySound" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_00002e0f );
+		AsciiString name( "PlaySound" );
+		g_rva012F19E8WindowManager->bindShown( name, j_00002e0f );
 	}
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "OnClickThroughPress" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_0000cd5b );
+		AsciiString name( "OnClickThroughPress" );
+		g_rva012F19E8WindowManager->bindShown( name, j_0000cd5b );
 	}
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "OnClickThroughRelease" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_00035f5d );
+		AsciiString name( "OnClickThroughRelease" );
+		g_rva012F19E8WindowManager->bindShown( name, j_00035f5d );
 	}
 	if( g_rva012F19E8WindowManager != 0 )
 	{
-		BFMERetailAsciiString name( "SetBackground" );
-		g_rva012F19E8WindowManager->registerAptCallback( name, j_00028cb3 );
+		AsciiString name( "SetBackground" );
+		g_rva012F19E8WindowManager->bindShown( name, j_00028cb3 );
 	}
 	{
-		BFMERetailAsciiString name( "InGame" );
-		g_rva012F19E8WindowManager->registerPalantirPlayerSide( name, 0, j_000183f4 );
+		AsciiString name( "InGame" );
+		g_rva012F19E8WindowManager->bindShownWithArg( name, 0, j_000183f4 );
 	}
 	{
-		BFMERetailAsciiString name( "DoTrace" );
-		g_rva012F19E8WindowManager->registerPalantirPlayerSide( name, 0, j_0004aae8 );
+		AsciiString name( "DoTrace" );
+		g_rva012F19E8WindowManager->bindShownWithArg( name, 0, j_0004aae8 );
 	}
 	{
-		BFMERetailAsciiString name( "RenderImage" );
-		g_rva012F19E8WindowManager->registerPalantirCallback( name, j_0001d8a4 );
+		AsciiString name( "RenderImage" );
+		g_rva012F19E8WindowManager->registerAptCallback( name, j_0001d8a4 );
 	}
 	{
-		BFMERetailAsciiString name( "RenderImageDisabled" );
-		g_rva012F19E8WindowManager->registerPalantirCallback( name, j_00008f71 );
+		AsciiString name( "RenderImageDisabled" );
+		g_rva012F19E8WindowManager->registerAptCallback( name, j_00008f71 );
 	}
 	{
-		BFMERetailAsciiString name( "TimerOverlay" );
-		g_rva012F19E8WindowManager->registerPalantirCallback( name, j_00003fa8 );
+		AsciiString name( "TimerOverlay" );
+		g_rva012F19E8WindowManager->registerAptCallback( name, j_00003fa8 );
 	}
 }
 
 // Retail reaches these callees at the addresses below, where the matched bodies
 // carry the names on the right.
 // 0x0046DE20
-#pragma comment(linker, "/alternatename:?registerPalantirCallback@WindowManager@@QAEXABVBFMERetailAsciiString@@VPalantirCallbackHolder@@@Z=?registerAptCallback@WindowManager@@QAEXABVAsciiString@@VAptMapPreviewFunctorHolder@@@Z")
 // 0x0046DBC0
-#pragma comment(linker, "/alternatename:?registerPalantirPlayerSide@WindowManager@@QAEXABVBFMERetailAsciiString@@HVPalantirPlayerSideHolder@@@Z=?bindShownWithArg@WindowManager@@QAEXABVAsciiString@@PAXVRva0050F920FunctorHolder@@@Z")

@@ -140,25 +140,16 @@ private:
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WWLib/ascii_string.h
 // (already matched ??0BFMERetailAsciiString@@QAE@PBD@Z @0x888BC0 and
 // ??1BFMERetailAsciiString@@QAE@XZ, both declared only here.)
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *s);
-	~BFMERetailAsciiString(void);
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 // Inline forwarding wrapper: retail computes the receiver (lea ecx) BEFORE
 // pushing the literal for this non-final member call; a flat member with the
 // pinned constructor pushes first.  The wrapper's own inline constructor
 // forwards to the retail string and reproduces retail's order.
-class BfmeSkyStringWR : private BFMERetailAsciiString
+class BfmeSkyStringWR : private AsciiString
 {
 public:
-	BfmeSkyStringWR(const char *s) : BFMERetailAsciiString(s) { }
+	BfmeSkyStringWR(const char *s) : AsciiString(s) { }
 	~BfmeSkyStringWR(void) { }
 };
 
@@ -187,8 +178,6 @@ struct ZeroQuad4
 	ZeroQuad4(void) : a(0), b(0), c(0), d(0) { }
 	unsigned long a, b, c, d;
 };
-
-
 
 struct ZeroBlock250
 {

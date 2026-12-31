@@ -1,12 +1,10 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Constructor of the Palantir resource-bar slot that retail 0x00597FC0 builds at +0x460
 // (ILT 0x00048E96); the same subobject receives cacheResourceImage (0x00592570).
 
 template <typename T> class BannerStringBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	BannerStringBase( const T *text );
@@ -14,19 +12,7 @@ private:
 
 class AsciiString;
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text )
-	{
-		((BannerStringBase<char> *)this)->BannerStringBase<char>::BannerStringBase( text );
-	}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	void *m_data;
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class __single_inheritance FunctorTargetSingle
 {
@@ -81,20 +67,20 @@ RESOURCE_SLOT_WRAPPER( Rva0058D120FunctorSlotWrapper )
 RESOURCE_SLOT_WRAPPER( Rva0058D160FunctorSlotWrapper )
 RESOURCE_SLOT_WRAPPER( Rva0058D1A0FunctorSlotWrapper )
 
-class PalantirCallbackHolder
+class AptMapPreviewFunctorHolder
 {
 public:
-	PalantirCallbackHolder( FunctorBindingSingle binding )
+	AptMapPreviewFunctorHolder( FunctorBindingSingle binding )
 	{
 		m_ptr = new Rva0058D0E0FunctorSingleWrapper( binding );
 		if( m_ptr != 0 )
 			m_ptr->m_refCount++;
 	}
 
-	PalantirCallbackHolder( const PalantirCallbackHolder &other )
+	AptMapPreviewFunctorHolder( const AptMapPreviewFunctorHolder &other )
 		: m_ptr( other.m_ptr ) {}
 
-	~PalantirCallbackHolder() {}
+	~AptMapPreviewFunctorHolder() {}
 
 	Rva0058D0E0FunctorSingleWrapper *m_ptr;
 };
@@ -124,8 +110,8 @@ public:
 class WindowManager
 {
 public:
-	void registerPalantirCallback( const BFMERetailAsciiString &name,
-		PalantirCallbackHolder callback );
+	void registerAptCallback( const AsciiString &name,
+		AptMapPreviewFunctorHolder callback );
 	void bfmeBindRva004650F0( const AsciiString &name,
 		Rva0050F8B0FunctorHolder callback );
 };
@@ -193,8 +179,8 @@ Rva00592570ResourceImageSlot::Rva00592570ResourceImageSlot()
 	, m_resourceImage( 0 )
 {
 	{
-		BFMERetailAsciiString key( "Resource_Icon" );
-		BFMERetailAsciiString image( "ResourceBar/ResourceIcon" );
+		AsciiString key( "Resource_Icon" );
+		AsciiString image( "ResourceBar/ResourceIcon" );
 		( (BfmeA1024 *)g_rva012F19E8WindowManager )->bfmeGo1024A( (int)&image, (int)&key );
 	}
 
@@ -205,28 +191,28 @@ Rva00592570ResourceImageSlot::Rva00592570ResourceImageSlot()
 			FunctorMethodSingle member;
 		} callback;
 		callback.raw = j_000062b2;
-		BFMERetailAsciiString name( "RenderFactionIcon" );
-		g_rva012F19E8WindowManager->registerPalantirCallback( name,
-			PalantirCallbackHolder(
+		AsciiString name( "RenderFactionIcon" );
+		g_rva012F19E8WindowManager->registerAptCallback( name,
+			AptMapPreviewFunctorHolder(
 				FunctorBindingSingle( callback.member, (FunctorTargetSingle *)this ) ) );
 	}
 
 	{
-		BFMERetailAsciiString name( "Palantir/ResourceBar/Resources/" );
+		AsciiString name( "Palantir/ResourceBar/Resources/" );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( *(const AsciiString *)&name,
 			Rva0050F8B0FunctorHolder( FunctorSlot( &m_resources ),
 				(Rva0058D120FunctorSlotWrapper *)0 ) );
 	}
 
 	{
-		BFMERetailAsciiString name( "Palantir/ResourceBar/ResourceMultiplier/" );
+		AsciiString name( "Palantir/ResourceBar/ResourceMultiplier/" );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( *(const AsciiString *)&name,
 			Rva0050F8B0FunctorHolder( FunctorSlot( &m_resourceMultiplier ),
 				(Rva0058D160FunctorSlotWrapper *)0 ) );
 	}
 
 	{
-		BFMERetailAsciiString name( "Palantir/ResourceBar/CommandPoints/" );
+		AsciiString name( "Palantir/ResourceBar/CommandPoints/" );
 		g_rva012F19E8WindowManager->bfmeBindRva004650F0( *(const AsciiString *)&name,
 			Rva0050F8B0FunctorHolder( FunctorSlot( &m_commandPoints ),
 				(Rva0058D1A0FunctorSlotWrapper *)0 ) );

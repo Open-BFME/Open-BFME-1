@@ -1,48 +1,10 @@
 #include "../../../Include/GameClient/BfmeAptScreenBaseLayout.h"
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 // Retail 0x005199A0: BfmeAptScreenLanLobby destructor.
 
 #include "../../../Include/Common/bfme_table_slot.h"
 
-class AsciiString
-{
-private:
-	void *m_data;
-};
-
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString(const char *text);
-	void releaseBuffer();
-
-private:
-	void *m_data;
-};
-
-// Destroys through a differently named helper so this TU emits no colliding
-// ??1BFMERetailAsciiString@@QAE@XZ COMDAT (retail keeps the 0x0000D828 carve).
-class BfmeRetString : public BFMERetailAsciiString
-{
-public:
-	BfmeRetString(const char *text) : BFMERetailAsciiString(text) {}
-	~BfmeRetString() { releaseBuffer(); }
-};
-
-template <typename T> class StringBase
-{
-	friend class UnicodeString;
-
-private:
-	StringBase();
-	~StringBase() { releaseBuffer(); }
-private:
-	void releaseBuffer();
-
-	void *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class UnicodeString : private StringBase<unsigned short>
 {
@@ -203,11 +165,7 @@ extern GameWindowManager *TheWindowManager;
 extern void j_00010f8c();
 extern "C" void __identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ")() throw(...);
 
-
-
-
 void _bfme_closeAptScreen(const AsciiString &name);
-
 
 class BfmeAptScreenLanLobby;
 extern BfmeAptScreenLanLobby *g_rva012F4998LanLobby;
@@ -248,7 +206,7 @@ BfmeAptScreenLanLobby::~BfmeAptScreenLanLobby()
 
 		m_tail.m_state = 0;
 		{
-			BfmeRetString name("AptLanLobby::InitGadgets");
+			AsciiString name("AptLanLobby::InitGadgets");
 			_bfme_closeAptScreen(reinterpret_cast<const AsciiString &>(name));
 		}
 		((void (__fastcall *)(BfmeAptScreenLanLobby *))__identifier("?restorePreferencesRva005195B0@BfmeAptScreenLanLobby@@QAEXXZ"))(this);

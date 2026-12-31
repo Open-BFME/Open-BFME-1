@@ -14,26 +14,13 @@ inline UnicodeString::~UnicodeString()
 
 class BfmeStringLiteralBase
 {
-	friend class BFMERetailAsciiString;
+	friend class AsciiString;
 
 private:
 	BfmeStringLiteralBase( const char *text );
 };
 
-class BFMERetailAsciiString
-{
-public:
-	BFMERetailAsciiString( const char *text )
-	{
-		((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase(
-			text );
-	}
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-	char *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class GameTextInterface
 {
@@ -72,7 +59,7 @@ public:
 struct Rva00579160Manager
 {
 public:
-	void bfme_setAptText( const BFMERetailAsciiString &name, const UnicodeString &text );
+	void bfme_setAptText( const AsciiString &name, const UnicodeString &text );
 	void fire( void *target, const char *name, int a, int b, int c, int d, int e, int f );
 };
 
@@ -108,12 +95,12 @@ void BfmeAptScreenMainMenu::rva0051DB30MultiplayerButtonPressed( const char *nam
 		else
 		{
 			{
-				BFMERetailAsciiString name( "APT:FirewallPopUpMessage" );
+				AsciiString name( "APT:FirewallPopUpMessage" );
 				Rva00579160TheManager->bfme_setAptText(
 					name, TheGameText->fetch( "GUI:FirewallPopUpMessage" ) );
 			}
 			{
-				BFMERetailAsciiString name( "APT:FirewallPopUpTitle" );
+				AsciiString name( "APT:FirewallPopUpTitle" );
 				Rva00579160TheManager->bfme_setAptText(
 					name, TheGameText->fetch( "GUI:FirewallPopUpTitle" ) );
 			}
@@ -131,4 +118,4 @@ void BfmeAptScreenMainMenu::rva0051DB30MultiplayerButtonPressed( const char *nam
 // Retail reaches these callees at the addresses below, where the matched bodies
 // carry the names on the right.
 // 0x0046CBF0
-#pragma comment(linker, "/alternatename:?bfme_setAptText@Rva00579160Manager@@QAEXABVBFMERetailAsciiString@@ABVUnicodeString@@@Z=?bfme_setAptText@WindowManager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z")
+#pragma comment(linker, "/alternatename:?bfme_setAptText@Rva00579160Manager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z=?bfme_setAptText@WindowManager@@QAEXABVAsciiString@@ABVUnicodeString@@@Z")

@@ -1,6 +1,4 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@AAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
-#pragma comment(linker, "/alternatename:?releaseBuffer@BFMERetailAsciiString@@QAEXXZ=?releaseBuffer@?$StringBase@D@@AAEXXZ")
 
 // Six destructible members, destroyed in reverse declaration order with the
 // unwind state counting down 4 to -1.
@@ -12,16 +10,7 @@
 // Two different releaseBuffer targets appear, so two string types: the narrow one
 // and StringBase<unsigned short> for the wide member at +0x418. The name is QAE,
 // public and non-virtual, so there is no vptr and the layout starts with data.
-class BFMERetailAsciiString
-{
-public:
-	~BFMERetailAsciiString() { releaseBuffer(); }
-
-private:
-	void releaseBuffer();
-
-	char *m_data;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 #include "string_base.h"
 
@@ -47,15 +36,15 @@ public:
 
 private:
 	unsigned char m_gap0[0x3C];
-	BFMERetailAsciiString m_name;
+	AsciiString m_name;
 	unsigned char m_gap1[0x18];
 	GameSpyGameSlot m_slots[8];
 	UnicodeString m_wide;
 	unsigned char m_gap2[0x08];
-	BFMERetailAsciiString m_424;
+	AsciiString m_424;
 	unsigned char m_gap3[0x1C];
-	BFMERetailAsciiString m_444;
-	BFMERetailAsciiString m_448;
+	AsciiString m_444;
+	AsciiString m_448;
 };
 
 // ??1GameSpyStagingRoom@@QAE@XZ

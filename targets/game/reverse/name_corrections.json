@@ -27740,5 +27740,35 @@
   "after_sha256": "44caebc322eb3337aa4c2d057e82559d13e5e51f733b609e32882cd50b930b64",
   "evidence": "targets/game/reverse/identity_evidence/taintmanager-grid.md",
   "reason": "False pairing across two declarations. The cell update and grid update retain their names at 0x00881BE0 and 0x008811D0. The facade method at 0x008810D0 moved to the header unchanged."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/Palantir/AptPalantirResourceImageSlotConstructor.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/Palantir/AptPalantirResourceImageSlotConstructor.cpp",
+  "old_name": "m_data",
+  "new_name": "m_ptr",
+  "before_sha256": "804b6605d299d8b02b4be3a28cdeeefc7453d3c27f8a9bd38879259650749e2a",
+  "after_sha256": "98b57f545e83c2e68486631cb0925ef8090dc20732f7bd1c02216406e2c77ceb",
+  "evidence": "targets/game/reverse/identity_evidence/retail-ascii-string-parameters.md",
+  "reason": "Not a rename. m_data belonged to the private string class that left the file; the checker pairs it with the next class's own m_ptr, which is unchanged."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/WindowManagerRegisterAptCallbacks0046FD40.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/WindowManagerRegisterAptCallbacks0046FD40.cpp",
+  "old_name": "BannerAptCallbackHolder",
+  "new_name": "Rva0050F8B0FunctorHolder",
+  "before_sha256": "a29c0306e2e2380b9fc4533b38b77eefff8a79d41ec47ab2c1c00a40f70dec0e",
+  "after_sha256": "499355ca55c5fce499aef71a71726b2be4d8eae1dda4aa5417eeafe64c97b12b",
+  "evidence": "targets/game/reverse/identity_evidence/retail-ascii-string-parameters.md",
+  "reason": "The old name was invented with the call it served. The callee at 0x0046DA70 is matched as bindShown and takes Rva0050F8B0FunctorHolder; retail's thunk table contradicts the old signature."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameClient/GUI/WindowManagerRegisterAptCallbacks0046FD40.cpp",
+  "new_path": "game/GameEngine/Source/GameClient/GUI/WindowManagerRegisterAptCallbacks0046FD40.cpp",
+  "old_name": "PalantirPlayerSideHolder",
+  "new_name": "Rva0050F920FunctorHolder",
+  "before_sha256": "a29c0306e2e2380b9fc4533b38b77eefff8a79d41ec47ab2c1c00a40f70dec0e",
+  "after_sha256": "499355ca55c5fce499aef71a71726b2be4d8eae1dda4aa5417eeafe64c97b12b",
+  "evidence": "targets/game/reverse/identity_evidence/retail-ascii-string-parameters.md",
+  "reason": "The old name was invented with the call it served. The callee at 0x0046DBC0 is matched as bindShownWithArg and takes Rva0050F920FunctorHolder; retail's thunk table contradicts the old signature."
  }
 ]

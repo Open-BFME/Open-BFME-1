@@ -14,3 +14,15 @@ AsciiString. Only the type in the encoded name changes; what the functions are c
 - 0x006F9C50: old name `?bfmeWriteCS@BfmeSinkCS@@QAEXPAXABVBFMERetailAsciiString@@0@Z`, new name `?bfmeWriteCS@BfmeSinkCS@@QAEXPAXABVAsciiString@@0@Z`
 - 0x0076EB50: old name `?method@Rva0076EB50@@QAE?AVBFMERetailAsciiString@@H@Z`, new name `?method@Rva0076EB50@@QAE?AVAsciiString@@H@Z`
 - 0x0069D240: old name `?rva0069D240RoomTypeName@MilesAudioManager@@QBE?AVBFMERetailAsciiString@@XZ`, new name `?rva0069D240RoomTypeName@MilesAudioManager@@QBE?AVAsciiString@@XZ`
+
+## Callback registration calls the matched rows by their names
+
+WindowManagerRegisterAptCallbacks0046FD40.cpp and AptPalantirResourceImageSlotConstructor.cpp called three
+WindowManager members under invented names, bound by /alternatename. tools/ilt_oracle.py contradicts
+them at the thunks they call:
+
+- 0x00023083 -> 0x0046DA70: registerAptCallback(BannerAptCallbackHolder); the matched row is bindShown(Rva0050F8B0FunctorHolder)
+- 0x00026328 -> 0x0046DE20: registerPalantirCallback(PalantirCallbackHolder); the matched row is registerAptCallback(AptMapPreviewFunctorHolder)
+- 0x0003A0BC -> 0x0046DBC0: registerPalantirPlayerSide(PalantirPlayerSideHolder); the matched row is bindShownWithArg(Rva0050F920FunctorHolder)
+
+The files now use the rows' names and holder types. The holders' own EA names are not known.
