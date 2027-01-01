@@ -264,6 +264,7 @@ NetFileProgressCommandMsg::NetFileProgressCommandMsg() : NetCommandMsg()
 class NetDisconnectFrameCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectFrameCommandMsg();
 	NetDisconnectFrameCommandMsg();
 	void setDisconnectFrame(UnsignedInt v);
 	UnsignedInt m_disconnectFrame;
