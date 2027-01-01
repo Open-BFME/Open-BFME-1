@@ -56,8 +56,8 @@ extern "C" void __identifier("?rva008AA130@@YAPAURva008C3B60Node@@PAVBfmeHostEAW
 #define Va00CAA130 __identifier("?rva008AA130@@YAPAURva008C3B60Node@@PAVBfmeHostEAW@@H@Z")
 extern "C" void __identifier("?rva008AA2B0@@YAPAURva008C3B60Node@@HH@Z")();
 #define Va00CAA2B0 __identifier("?rva008AA2B0@@YAPAURva008C3B60Node@@HH@Z")
-extern "C" void __identifier("?findStringValue008A9C30@@YAPAUAptInteger@@PAVRva8CD130Value@@H@Z")();
-#define Va00CA9C30 __identifier("?findStringValue008A9C30@@YAPAUAptInteger@@PAVRva8CD130Value@@H@Z")
+extern "C" void __identifier("?findStringValue008A9C30@@YAPAVAptInteger@@PAVRva8CD130Value@@H@Z")();
+#define Va00CA9C30 __identifier("?findStringValue008A9C30@@YAPAVAptInteger@@PAVRva8CD130Value@@H@Z")
 extern "C" void __identifier("?Rva008A99C0Get@@YAPAVAptValue@@XZ")();
 #define Va00CA99C0 __identifier("?Rva008A99C0Get@@YAPAVAptValue@@XZ")
 extern "C" void __identifier("?sliceValue008AA420@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")();

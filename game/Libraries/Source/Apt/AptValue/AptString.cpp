@@ -440,3 +440,33 @@ Rva008C3B60Node *rva008AA2B0(int unused, int count)
 	node->m_string = result;
 	return (Rva008C3B60Node *)node;
 }
+
+// 0x0089FF80 finds text in a string from a start index. The body is filed
+// under this class name in string/EAString.cpp.
+class Rva8CD130String
+{
+public:
+	int find0089FF80(const char *text, int start);
+};
+
+// RVA 0x008A9C30: the index of the argument's text in the owner's text,
+// searched from an optional start.
+AptInteger *findStringValue008A9C30(Rva8CD130Value *value, int count)
+{
+	EAStringC text;
+	EAStringC needle;
+	int start = 0;
+	value->getName((Rva8CD130String *)&text);
+	if (!count)
+		return (AptInteger *)g_bfmeFallbackDB;
+	Rva8CD130Value *top = (Rva8CD130Value *)APT_STACK_ARGUMENT(1);
+	top->getName((Rva8CD130String *)&needle);
+	if (count == 2)
+	{
+		start = APT_STACK_ARGUMENT(2)->toInteger();
+		if (start < 0)
+			start = 0;
+	}
+	int found = ((Rva8CD130String *)&text)->find0089FF80(needle.GetInternalBuffer(), start);
+	return AptInteger::createInline(found);
+}

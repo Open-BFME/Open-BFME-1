@@ -29900,5 +29900,15 @@
   "after_sha256": "e0bc9eddefebfafa4216c5220ad0929ebf193e09ec291fd6615e66f837231098",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "The private view file is deleted and its bodies are compiled in AptString.cpp on the canonical AptString, whose EAStringC at +8 is m_string. The private m_data was the same field read as a raw block pointer."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/FindStringValue008A9C30.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "__identifier",
+  "new_name": "bfmeSetVKI",
+  "before_sha256": "d8b627061b4b4bdfe4fd8c31eadcea024fb2960fc270323a5c19220362049502",
+  "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its body is compiled in AptString.cpp on the canonical classes. Nothing was renamed: the old file spelled a free-list global through __identifier, and the checker pairs that token with an unrelated member already in the destination file."
  }
 ]
