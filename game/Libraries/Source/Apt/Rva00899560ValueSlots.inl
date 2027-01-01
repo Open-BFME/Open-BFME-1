@@ -7,7 +7,7 @@
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void tableSlot03() = 0;
 	virtual void tableSlot04() = 0;
-	BFME_TABLE_SLOT( tableSlot05, Rva00899560Value, "?value@Rva00891830False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot05, Rva00899560Value, "?slotAt14@AptValue@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot06, Rva00899560Value, "?value@Rva00891840Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( tableSlot07, Rva00899560Value, "?value@Rva00891850Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( tableSlot08, Rva00899560Value, "?body@Rva00891860Body@@QAEXH@Z" )

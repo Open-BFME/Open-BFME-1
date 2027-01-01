@@ -17,7 +17,7 @@ extern "C" void __identifier("?getBit8@Rva008993E0Owner@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
-extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00891840Zero@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);

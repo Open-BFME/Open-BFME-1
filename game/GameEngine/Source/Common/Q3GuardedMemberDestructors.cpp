@@ -69,7 +69,7 @@ BFME_EH_BASE( Q3EhBaseOne )
 extern "C" void __identifier( "?AddRef@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt14@AptValue@@UAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891840Zero@@QBEHXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891850Zero@@QBEHXZ" )() throw( ... );
 extern "C" void __identifier( "?body@Rva00891860Body@@QAEXH@Z" )() throw( ... );
@@ -144,7 +144,7 @@ struct Q3EhBaseTwo
 	BFME_TABLE_SLOT( slot02, Q3EhBaseTwo, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void slot03() = 0;
 	virtual void slot04() = 0;
-	BFME_TABLE_SLOT( slot05, Q3EhBaseTwo, "?value@Rva00891830False@@QBE_NXZ" )
+	BFME_TABLE_SLOT( slot05, Q3EhBaseTwo, "?slotAt14@AptValue@@UAE_NXZ" )
 	BFME_TABLE_SLOT( slot06, Q3EhBaseTwo, "?value@Rva00891840Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( slot07, Q3EhBaseTwo, "?value@Rva00891850Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( slot08, Q3EhBaseTwo, "?body@Rva00891860Body@@QAEXH@Z" )

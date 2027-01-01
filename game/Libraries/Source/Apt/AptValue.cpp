@@ -59,3 +59,9 @@ void AptValue::slotAt08()
 	slotAt3C();
 	delete this;
 }
+
+// RVA 0x00891830, slot 5.
+bool AptValue::slotAt14()
+{
+	return false;
+}
