@@ -2598,7 +2598,68 @@ def proven_weak_dtor_default(row, name, output, symbol_map, compiled, relocs):
     return None
 
 
-def compile_function(row, symbol_map, output, *, retain_compiled=False, allow_weak=True):
+_ANON_TOKEN = re.compile(r"(?<=@)\?A0x[0-9a-fA-F]{8}(?=@)")
+
+
+@functools.lru_cache(maxsize=1)
+def _anonymous_rows(path, mtime_ns, size):
+    # Same invalidation as load_all_function_rows. Keep only the small subset
+    # needed for unresolved local calls, including any competing aliases.
+    with path.open(encoding="utf-8", newline="") as handle:
+        return [r for r in csv.DictReader(handle)
+                if "@?A0x" in r["name"] or "@?A0x" in r["notes"]]
+
+
+def proven_local_call(row, name, output, symbol_map, depth):
+    """Prove an MSVC path-hash change without exporting a global alias."""
+    tokens = set(_ANON_TOKEN.findall(name))
+    if len(tokens) != 1 or depth >= 2:
+        return None
+    key = _ANON_TOKEN.sub("?", name)
+    try:
+        # A reference to an undefined name, a weak record or a different
+        # definition with the same normalized name is not a local call.
+        body, sites, detail = read_object_symbol_bytes(output, name, require_code=True, detail=True)
+        matches = [s for s in detail["symbols"] if _ANON_TOKEN.sub("?", s["name"]) == key]
+        if len(matches) != 1:
+            return None
+        sym = matches[0]
+        if (sym["name"] != name or sym["section"] <= 0 or sym["value"]
+                or sym["type"] != 0x20 or sym["storage"] != 2):
+            return None
+        st = FUNCTIONS.stat()
+        owners = [r for r in _anonymous_rows(FUNCTIONS, st.st_mtime_ns, st.st_size)
+                  if r["source"] == row["source"] and
+                  (key == _ANON_TOKEN.sub("?", r["name"])
+                   or key == _ANON_TOKEN.sub("?", ledger_object_symbol(r)))]
+        if len(owners) != 1:
+            return None
+        owner = owners[0]
+        address = int(owner["target_rva"], 16)
+        if (owner["status"] != "matched" or is_scaffold_row(owner)
+                or gen_alias_marked(owner["notes"]) or ledger_object_symbol(owner) != owner["name"]
+                or len(set(_ANON_TOKEN.findall(owner["name"]))) != 1
+                or symbol_map.get(owner["name"]) != [address]
+                or not body or len(body) != int(owner["target_size"])):
+            return None
+        # FillCircle calls HLine. Allow that second level only with the
+        # same proof. No masked data, overlapping relocations or addends.
+        end = 0
+        for offset, kind, _ in sorted(sites):
+            if (kind != REL32 or offset <= end or body[offset - 1] != 0xe8
+                    or body[offset:offset + 4] != bytes(4)):
+                return None
+            end = offset + 4
+        patch = compile_function(owner, symbol_map, output, allow_weak=False, _local_depth=depth + 1)
+        if not patch["unresolved"] and not patch["masked"] and patch["bytes"] == patch["target"]:
+            return address
+    except (OSError, ValueError, IndexError, KeyError, struct.error, SystemExit):
+        return None
+    return None
+
+
+def compile_function(row, symbol_map, output, *, retain_compiled=False, allow_weak=True,
+                     _local_depth=0):
     target_rva = int(row["target_rva"], 16)
     target_size = int(row["target_size"])
     target = read_target_bytes(target_rva, target_size)
@@ -2678,6 +2739,13 @@ def compile_function(row, symbol_map, output, *, retain_compiled=False, allow_we
                         "it to the real end of the function. This displacement is part of "
                         "this body, not of whatever follows it.")
                 candidates = symbol_map.get(sym_name)
+                if (candidates is None and "@?A0x" in sym_name and offset > 0
+                        and compiled[offset - 1:offset + 4] == b"\xe8\0\0\0\0"
+                        and sum(pos < offset + 4 and pos + 4 > offset - 1
+                                for pos, _, _ in relocs) == 1):
+                    local = proven_local_call(row, sym_name, output, symbol_map, _local_depth)
+                    if local is not None:
+                        candidates = [local]
                 if candidates is None and allow_weak and sym_name.startswith("??_E"):
                     default = proven_weak_dtor_default(row, sym_name, output, symbol_map, compiled, relocs)
                     if default is not None:
