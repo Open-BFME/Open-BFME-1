@@ -5,13 +5,14 @@
 //   extra       0x000B2D90 101B  (inlined twin 0x000B2CC0)
 //   positional  0x000B2F00 133B  (inlined twin 0x000B2E10)
 //   ObjectID    0x000B4440 141B  (AudioEventInfoRef overload; caller-proven)
-//   DrawableID  0x000B45E0 141B  (inlined twin 0x000B44F0)
+//   DrawableID  0x000B45E0 141B  (counted reference)
 //   LivingWorld 0x000B4780 145B  (inlined twin 0x000B4690)
 
 #include "ascii_string.h"
 
-// One-word opaque ABI view. SlowDeathBehavior retains/releases this pointer
-// and the callee helper reads info+8, proving this overload takes an info ref.
+// One-word ABI view shared with the ObjectID overload. The legacy
+// initFromName declaration uses AsciiString for this word. At RVA 0x000B2610
+// the helper reads the name at info+8 and binds the counted reference.
 struct AudioEventInfoRef { void *ptr; };
 
 #include "../../../Include/Common/ObjectID.h"
@@ -49,7 +50,7 @@ public:
 	AudioEventRTS(const AsciiString &eventName, int extra);
 	AudioEventRTS(const AsciiString &eventName, const Coord3D *positionOfAudio, int extra);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
-	AudioEventRTS(const AsciiString &eventName, DrawableID drawableID);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID);
 	AudioEventRTS(const AsciiString &eventName, LivingWorldID ownerID);
 	virtual ~AudioEventRTS();
 	void initFromName(const AsciiString &eventName);
@@ -108,10 +109,10 @@ AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerI
 		reinterpret_cast<char *>(&pos) + 0x1C));
 }
 
-// object-symbol=??0AudioEventRTS@@QAE@ABVAsciiString@@W4DrawableID@@@Z
-AudioEventRTS::AudioEventRTS(const AsciiString &eventName, DrawableID drawableID)
+// object-symbol=??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4DrawableID@@@Z
+AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID)
 {
-	initFromName(eventName);
+	initFromName(reinterpret_cast<const AsciiString &>(eventInfo));
 	m_objectID = static_cast<unsigned int>(drawableID);
 	m_timeOfDay = 0;
 	if (drawableID)
