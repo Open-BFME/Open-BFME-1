@@ -3,15 +3,14 @@
 #include "../../../Libraries/Source/math/MathCoord2D.h"
 
 typedef AsciiString BfmeStrVVC;
-typedef Coord2D BfmeElemVVC;
 
 class BfmeOwnVVC
 {
 public:
 	~BfmeOwnVVC();
 	char m_bfmePad00[0x24];
-	BfmeElemVVC m_bfme24[2];
-	BfmeElemVVC m_bfme34[2];
+	Coord2D m_bfme24[2];
+	Coord2D m_bfme34[2];
 	char m_bfmePad44[4];
 	BfmeStrVVC m_bfme48;
 	BfmeStrVVC m_bfme4c;

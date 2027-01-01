@@ -2562,7 +2562,6 @@ name,address,notes
 ??0BfmeBinkPlayerMember@@QAE@XZ,0x0002833F,Open-BFME5 ILT the member constructor BinkVideoPlayer at 0x00691230 calls for its member at +0x0C
 ??0BfmeBits1133@@QAE@HHHH@Z,0x0003284E,pin
 ??0BfmeBits1133@@QAE@HHHHHH@Z,0x00031133,pin
-??0BfmeBoxYP@@QAE@ABUBfmePairYP@@0@Z,0x000277EB,Open-BFME5 the bounds constructor the initialiser at 0x00C6C350 calls
 ??0BfmeBridgeNode@@QAE@PAVObject@@@Z,0x00047C0D,alias of the Bridge constructor pinned below; TerrainLogic.cpp builds the landmark bridge through a view struct because BFME's Bridge is 0x90 bytes and uses the global operator new
 ??0BfmeBstrESQ@@QAE@PBD@Z,0x00958990,pin
 ??0BfmeBstrVGP@@QAE@PBD@Z,0x00958990,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00959410 calls; autopin
@@ -84128,7 +84127,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?getAmmoPipShowingInfo@Object@@QBE_NAAH0@Z,0x0001858E,Open-BFME5 canonical Object ammo-pip query ILT thunk to body 0x001BE2C0; surviving Object.cpp implementation and retail Object WeaponSet offset 0x264
 ?getArchiveFilenameForFile@ArchiveFileSystem@@QBE?AVAsciiString@@ABV2@@Z,0x009CA2A0,called by ArchiveFileSystem::openFile at 0x009CA62B; ZH openFile calls exactly this before assigning and length-checking the result
 ?getArgumentDataType@GameMessage@@QAEHH@Z,0x0001A3D4,GameMessage::getArgumentDataType via ILT thunk
-?getAsInt@RGBColor@@QBEIXZ,0x0002D989,ILT thunk to the RGBColor packer
 ?getAsciiString@BfmeStringPresenceDict@@QBE?AVBfmeStringPresenceValue@@HPA_N@Z,0x0002FF6D,address-derived Dict-compatible string lookup
 ?getAsciiString@Dict@@QBE?AVAsciiString@@W4NameKeyType@@PA_N@Z,0x0002FF6D
 ?getAt80@Rva007EA6B0Accessor@@QAEPAXXZ,0x007EA6B0,address-derived accessor at player-view offset 0x80; decoded caller 0x007F62F0 and target lea eax [ecx+0x80] ret
@@ -89920,7 +89918,6 @@ _bfmeDtorCbDLG,0x00039C7A,pin
 _bfmeDtorCbDLH,0x0002F2A2,pin
 _bfmeDtorCbDLI,0x0000D59E,pin
 _bfmeDtorCbDLJ,0x0001D9EE,pin
-_bfmeDtorCbDMA,0x0001364C,pin
 _bfmeDtorCbDMB,0x00001C80,pin
 _bfmeDtorCbDMD,0x00015A14,pin
 _bfmeDtorCbDME,0x00038D2A,pin

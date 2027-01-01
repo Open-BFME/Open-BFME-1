@@ -5,7 +5,7 @@
 // second ignoreObstacle before the move order.
 // upstream: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp
 
-#include "Lib/Coord2D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord2D.h"
 #include "Lib/Coord3D.h"
 #include "../../../command_source_type.h"
 
@@ -46,17 +46,6 @@ struct FindPositionOptions
 };
 
 bool findPositionAround( const Coord3D *center, const FindPositionOptions *options, Coord3D *result );
-
-// TU-local adapter for Coord2D::toAngle, pinned at ILT 0x00046E52.
-class BfmeStructureToppleCoord2DCall
-{
-public:
-	Real toAngle() const;
-	// Nothing defines this name; its pin is the five-byte ILT ?j_00046e52@@YAXXZ, a matched
-	// gen-thunk that pin_consistency routes to the body the call was byte-matched
-	// against, so bind it there.
-	#pragma comment(linker, "/alternatename:?toAngle@BfmeStructureToppleCoord2DCall@@QBEMXZ=?j_00046e52@@YAXXZ")
-};
 
 class GameLogic
 {
@@ -284,7 +273,7 @@ StateReturnType DozerActionPickActionPosState::update()
 		Real radius = goalObject->m_boundingCircleRadius;
 		fpOptions.minRadius = radius;
 		fpOptions.maxRadius = radius;
-		fpOptions.startAngle = ( (const BfmeStructureToppleCoord2DCall *)&v )->toAngle();
+		fpOptions.startAngle = v.toAngle();
 		if( !findPositionAround( &goalObject->m_position, &fpOptions, &goalPos ) )
 			goalPos = goalObject->m_position;
 		ai->ignoreObstacle( goalObject );
