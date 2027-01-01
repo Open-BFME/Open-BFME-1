@@ -27226,7 +27226,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeAtVLH@BfmeVecVLH@@QAEPAUBfmeElemVLH@@H@Z,,0x000F94B0,68,game/GameEngine/Source/Common/Bfme/BfmeConv1412.cpp,matched,
 ?bfmeAtYJ@Gen_0048DE20@@QAEPAVAsciiString@@H@Z,,0x0048DE20,92,game/GameEngine/Source/Common/BfmeSlotAccessorYJ.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/slot_accessor_yj_0048de20.md;Open-BFME5 bounds-checked slot accessor with a local static fallback; AsciiString slots (atexit dtor StringBase<char>::releaseBuffer 0x00887940);model=claude-opus-5.5;host=GreatFaram
 ?bfmeAttach@Bfme5AttachNodeA@@QAEXXZ,,0x008A9B90,70,game/GameEngine/Source/Common/Bfme5SharedStringAttach.cpp,matched,
-?bfmeAttach@Bfme5AttachNodeB@@QAEXXZ,,0x008A9BE0,70,game/GameEngine/Source/Common/Bfme5SharedStringAttach.cpp,matched,
+?slotAt08@AptString@@UAEXXZ,,0x008A9BE0,70,game/Libraries/Source/Apt/AptValue/AptString.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 2 of the AptString table at VA 0x011367C8; member of the canonical class in AptValue.h;model=claude-fable-5-2;host=laptop
 ?bfmeAttach@BfmeQuickMatchScreenBase@@AAEXPAX@Z,,0x00497CE0,72,game/GameEngine/Source/GameClient/GUI/BfmeQuickMatchScreenBaseConstructor.cpp,matched,
 ?bfmeAttach@Gen009D6E10@@QAEPAV1@PAVBfmePeer@@@Z,,0x009D6E10,61,game/GameEngine/Source/Common/Gen009D6E10.cpp,matched,clean C++ peer attach reset and finalize
 ?bfmeAttach@Gen009D8BD0@@QAEPAV1@PAVBfmePeer@@@Z,,0x009D8BD0,88,game/GameEngine/Source/Common/Gen009D8BD0.cpp,matched,flagged snapshot attach with optional callback

@@ -60,30 +60,3 @@ void Bfme5AttachNodeA::bfmeAttach(void)
 		++*bfme5SharedEmptyRef();
 	}
 }
-
-class Bfme5AttachNodeB
-{
-public:
-	void bfmeAttach(void);
-
-	int m_bfme00;
-	int m_bfme04;
-	Rva0089E1E0 m_bfmeStr;
-	Bfme5AttachNodeB *m_next;
-};
-
-void Bfme5AttachNodeB::bfmeAttach(void)
-{
-	m_next = (Bfme5AttachNodeB *)g_rva01338478NodeHead;
-	g_rva01338478NodeHead = (Rva008C3B60Node *)this;
-
-	if (m_bfmeStr.cmp(0x21)) {
-		unsigned short *h = m_bfmeStr.m_bfmeData;
-
-		if (--*h == 0)
-			((Bfme5FreeTable *)g_rva01337A30AllocPair)->m_bfmeF1(h);
-
-		m_bfmeStr.m_bfmeData = bfme5SharedEmptyRef();
-		++*bfme5SharedEmptyRef();
-	}
-}
