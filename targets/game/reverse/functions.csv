@@ -2501,12 +2501,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CDDrive@@QAE@XZ,,0x00101E20,113,game/GameEngine/Source/Common/System/CDManager.cpp,matched,incremental thunk @0x2E997 to CDDrive constructor body @0x101E20; exact clean C++
 ??0CDManager@@QAE@XZ,,0x00101D50,74,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
 ??0CDManagerInterface@@QAE@XZ,,0x00101C10,18,game/GameEngine/Source/Common/System/CDManager.cpp,matched,gen-alias;object-symbol=??0CDManagerInterface@@QAE@XZ;C++ alias
-??0CDataCollector@D3DXTex@@QAE@XZ,,0x00A27908,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ??0CDownload@@QAE@PAVIDownload@@@Z,,0x006267A0,229,game/GameEngine/Source/GameNetwork/DownloadManagerCtor.cpp,matched,constructor companion emitted by the node-allocator DownloadManager ctor TU
 ??0CFXLProgram@D3DXShader@@QAE@XZ,,0x00A98C86,25,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfxlprogram.obj
 ??0CFile@D3DXCore@@QAE@XZ,,0x00A3C629,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfile.obj
 ??0CFragmentInfo@D3DXShader@@QAE@H@Z,,0x00A437BC,88,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
-??0CImage@D3DXTex@@QAE@XZ,,0x00A27B89,25,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ??0CLockSurface@D3DXTex@@QAE@XZ,,0x00A2F9A6,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\clock.obj
 ??0CLockVolume@D3DXTex@@QAE@XZ,,0x00A2FB47,6,game/GameEngine/Source/Common/D3DXTexCLockVolume.cpp,matched,reloc-derived;d3dx9-archive;size-opt
 ??0CNodeAsmInstruction@D3DXShader@@QAE@PBUD3DXTOKEN@1@KKK@Z,,0x00A6AD64,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnodeasm.obj
@@ -2644,7 +2642,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z,0x0002B79C,0x005D7930,62,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ,0x0004AEB7,0x005D7860,106,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ??0D3DXCOLOR@@QAE@K@Z,,0x00A3091B,85,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\btri.obj
-??0D3DXCOLOR@@QAE@MMMM@Z,,0x00A2C947,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9core.obj
 ??0D3DXVECTOR4@@QAE@MMMM@Z,,0x005F09D0,32,game/GameEngine/Source/Common/Bezier/BezierSegmentEvaluation.cpp,matched,Existing retail-proven inline emitter retained after duplicate BezFwdIterator::start removal;model=gpt-6.1-sol
 ??0DX8Caps@@QAE@PAUIDirect3D8@@ABU_D3DCAPS8@@W4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091CBF0,261,game/Libraries/Source/WWVegas/WW3D2/DX8Caps_ctor_caps_Thunk.cpp,matched,clean C++ DX8Caps capability-record constructor
 ??0DX8Caps@@QAE@PAUIDirect3D8@@PAUIDirect3DDevice8@@W4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091CB00,233,game/Libraries/Source/WWVegas/WW3D2/DX8Caps_ctor_caps_Thunk.cpp,matched,canonical DX8Caps TU; same upstream dx8caps layout and compiler flags as capability-record constructor
@@ -6732,7 +6729,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1CPreProcessor@D3DXShader@@QAE@XZ,,0x00A3EAEC,180,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??1CRegisterEntryNode@D3DXShader@@QAE@XZ,,0x00A44116,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??1CShaderProgram@D3DXShader@@UAE@XZ,,0x00AB8350,86,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-??1CStringStack@D3DXCore@@QAE@XZ,,0x00A9AF09,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cstack.obj
 ??1CTErrors@D3DXShader@@QAE@XZ,,0x00A403C8,47,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ??1CacheStraw@@UAE@XZ,,0x009E1FC0,76,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,sibling
 ??1CachedFileInputStream@@QAE@XZ,,0x00102340,34,game/GameEngine/Source/Common/System/DataChunk.cpp,matched,
@@ -16004,7 +16000,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Init@CComCriticalSection@ATL@@QAEJXZ,,0x007E5860,122,game/GameEngine/Source/Common/CComCriticalSectionInit.cpp,matched,ATL 7.1 CComCriticalSection Init; CAtlWinModule callers and InitializeCriticalSection import prove identity; structured exception handler matches retail
 ?Init@CD3DXSkinInfo@@QAEJK@Z,,0x00A0B4E0,141,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@COrbitVertexIter@@QAEXKKE@Z,,0x00A5D989,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
-?Init@CStringBuffer@D3DXCore@@UAEJK@Z,,0x00A56FBD,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ?Init@DX8MeshRendererClass@@QAEXXZ,,0x00945E80,75,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
 ?Init@DX8Wrapper@@SA_NPAX_N@Z,,0x0090AB60,594,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,WW3D::Init caller and symbols.csv pin prove identity; split rep-stosd asm removed: upstream order (scalar stores and light-enable clear first then the three 0x40 matrix memsets) lets MSVC 7.1 hoist the third clear's setup above the stores as retail does;model=claude-opus-5.5;host=GreatFaram
 ?Init@FastFixedAllocator@@QAEXI@Z,,0x00B02740,20,game/Libraries/Source/WWVegas/WWDebug/FastFixedAllocatorThunks.cpp,matched,Converted to an exact standalone C++ thunk
@@ -16365,7 +16360,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?LoadAndCreateD3DShader@BfmeShaderLoader@@SAJPBDPAK@Z,,0x00718A10,260,game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeShaderLoader.cpp,matched,BFME two-argument pixel shader loader through FileSystem and shifted D3D device slot 106;literal evidence=targets/game/reverse/identity_evidence/00718a10-complete-string-operands.md;model=gpt-6-astra;host=steamdeck
 ?LoadAndCreateD3DShader@BfmeVertexShaderLoader@@SAJPBDPAK@Z,,0x007188B0,260,game/GameEngineDevice/Source/W3DDevice/GameClient/BfmeVertexShaderLoader.cpp,matched,BFME Trees.vso two-argument vertex shader loader through FileSystem and shifted D3D device slot 91
 ?LoadAssignArrayWithRand@@YAXPAJK@Z,,0x00877210,106,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark LoadAssignArrayWithRand; retail keeps the pre-Dierks i*ROWS*COLS stride; DoAssignIteration caller 0x00878010 and nbench1.c prove identity
-?LoadBMP@CImage@D3DXTex@@AAEJPBXK@Z,,0x00A2A943,48,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?LoadDDS@CImage@D3DXTex@@AAEJPBXK@Z,,0x00A2A24D,876,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?LoadDIB@CImage@D3DXTex@@AAEJPBXK@Z,,0x00A27D38,2860,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?LoadDefault@@YGJPAUIDirectXFileData@@PAU_D3DXEFFECTDEFAULT@@@Z,,0x00A586A6,731,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
@@ -16866,7 +16860,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Poke_Texture@TextureBaseClass@@IAEXPAUIDirect3DBaseTexture8@@@Z,,0x001BD780,10,game/Libraries/Source/WWVegas/WW3D2/texture.cpp,matched,
 ?Poly_Count@AABTreeBuilderClass@@QAEHXZ,,0x0096B3B0,4,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
 ?Pop@ActiveCategoryClass@@QAEXXZ,,0x00AFF670,9,game/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,matched,
-?Pop@CStringStack@D3DXCore@@QAEJPAPAD@Z,,0x00A9AFEA,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cstack.obj
 ?PopBackToLobby@@YAXXZ,,0x004F0760,111,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp,matched,clean owner-TU C++ using BFME GameSpy vtable views; replaces stale ZH body and preserves the witnessed 0x00537C00 tail path
 ?PopScope@CParse@D3DXShader@@IAEJXZ,,0x00A7D166,149,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Pop_Active_Category@MemLogClass@@QAEXXZ,,0x00AFF7B0,95,game/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,matched,
@@ -173637,3 +173630,10 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?Instance@CArgument@D3DXShader@@QAEJPAV12@@Z,,0x00A6B717,56,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Copy@CNode@D3DXShader@@UAEPAV12@XZ,,0x00A69499,38,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Append@CNode@D3DXShader@@SGPAV12@PAV12@0@Z,,0x00A685F4,39,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@CStringBuffer@D3DXCore@@UAEJK@Z,,0x00A56FBD,36,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CImage@D3DXTex@@QAE@XZ,,0x00A27B89,25,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CDataCollector@D3DXTex@@QAE@XZ,,0x00A27908,29,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0D3DXCOLOR@@QAE@MMMM@Z,,0x00A2C947,32,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LoadBMP@CImage@D3DXTex@@AAEJPBXK@Z,,0x00A2A943,48,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1CStringStack@D3DXCore@@QAE@XZ,,0x00A9AF09,49,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Pop@CStringStack@D3DXCore@@QAEJPAPAD@Z,,0x00A9AFEA,49,game/Libraries/Source/D3DX9/D3DXTexMathLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
