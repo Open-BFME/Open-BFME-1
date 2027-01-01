@@ -381,3 +381,62 @@ AptString *rva008AAFD0Make(BfmeE1233 *source)
 	object->m_string = name;
 	return object;
 }
+
+// 0x0089E8A0 appends a string. The body is still filed under a placeholder
+// class.
+class BfmeStrVKJ
+{
+public:
+	BfmeStrVKJ *bfmeAssignVKJ(const BfmeStrVKJ &other);
+};
+
+class BfmeHostEAW;
+
+// RVA 0x008AA130: the owner's text with the text of each argument appended.
+Rva008C3B60Node *rva008AA130(BfmeHostEAW *first, int count)
+{
+	EAStringC result;
+	((Rva8CD130Value *)first)->getName((Rva8CD130String *)&result);
+	int index = 0;
+	if (count > 0)
+	{
+		do
+		{
+			{
+				EAStringC text;
+				AptValue *value = APT_STACK_VALUES[Rva008AE770TheStack.m_count - index - 1];
+				((Rva8CD130Value *)value)->getName((Rva8CD130String *)&text);
+				((BfmeStrVKJ *)&result)->bfmeAssignVKJ(*(const BfmeStrVKJ *)&text);
+			}
+			++index;
+		} while (index < count);
+	}
+	AptString *node = acquireString();
+	node->m_string = result;
+	return (Rva008C3B60Node *)node;
+}
+
+// RVA 0x008AA2B0: a string of the code points the arguments give.
+Rva008C3B60Node *rva008AA2B0(int unused, int count)
+{
+	EAStringC result(count + count);
+	int index = 0;
+	if (count > 0)
+	{
+		do
+		{
+			int value = APT_STACK_VALUES[Rva008AE770TheStack.m_count - index - 1]->toInteger();
+			{
+				EAStringC text;
+				{
+					text.UTF8_Initialize008A0320(value);
+				}
+				((BfmeStrVKJ *)&result)->bfmeAssignVKJ(*(const BfmeStrVKJ *)&text);
+			}
+			++index;
+		} while (index < count);
+	}
+	AptString *node = acquireString();
+	node->m_string = result;
+	return (Rva008C3B60Node *)node;
+}
