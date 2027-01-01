@@ -10,7 +10,7 @@ public:
 };
 
 extern int g_bfmeFirstEB;
-int g_bfmeSecondEB;
+extern int g_bfmeSecondEB;
 int g_bfmeThirdEB;
 extern int g_bfmeFourthEB;
 extern int g_bfmeFifthEB;
