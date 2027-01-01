@@ -1,0 +1,46 @@
+// cl: /EHsc
+#include "../../../Libraries/Source/Apt/AptObject/AptObject.h"
+extern "C" void __identifier( "?Rva008B4DA0@Rva01136AB8Owner@@QAEPAXPAXPBUBfmeCandidateDX@@@Z" )() throw( ... );
+
+// The object's own slot 10 is the body at RVA 0x008B4DA0, which its row
+// names as a member of another view.
+
+class Rva008B42F0Item
+{
+public:
+	virtual void invoke();
+	virtual void release();
+};
+
+class Rva008B42F0Holder
+{
+public:
+	~Rva008B42F0Holder()
+	{
+		if (m_item)
+			m_item->release();
+	}
+
+private:
+	Rva008B42F0Item *m_item;
+};
+
+class Rva008B46D0HeaderedDeleting : public AptObject
+{
+public:
+	virtual int slotAt28(int self, int name)
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); int (Body::*member)(int, int); } call;
+		call.symbol = &__identifier( "?Rva008B4DA0@Rva01136AB8Owner@@QAEPAXPAXPBUBfmeCandidateDX@@@Z" );
+		return (reinterpret_cast<Body *>((void *)this)->*call.member)(self, name);
+	}
+	virtual ~Rva008B46D0HeaderedDeleting();
+
+private:
+	Rva008B42F0Holder m_item;
+};
+
+Rva008B46D0HeaderedDeleting::~Rva008B46D0HeaderedDeleting()
+{
+}

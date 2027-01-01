@@ -39,7 +39,14 @@ public:
 	virtual void slotAt20(int value);           // 0x008993E0: sets it
 	virtual bool slotAt24();                    // 0x008994A0: true
 	virtual int slotAt28(int self, int name);   // 0x008A48A0: the registerClass native
-	virtual ~AptObject();                       // 0x00899380, deleting form 0x00899500
+	// 0x00899380, deleting form 0x00899500. The destructors of the derived
+	// classes carry this body with the call to slot 16 left as a call; the
+	// compiler only does that here when the destructor is forced inline.
+	__forceinline virtual ~AptObject()
+	{
+		AptObject::slotAt40(0, 0);
+		m_interfaces = 0;
+	}
 	virtual void slotAt3C();                    // 0x00899460: drops members and interfaces
 	virtual void slotAt40(AptValue **interfaces, int count);   // 0x008975D0: replaces the interface list
 	virtual AptValue **slotAt44(int *count);    // 0x008994B0: the interface list
