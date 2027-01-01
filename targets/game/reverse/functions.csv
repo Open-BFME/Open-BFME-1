@@ -3481,7 +3481,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0ObbCollisionStruct@@QAE@ABVOBBoxClass@@ABVVector3@@01@Z,,0x008E3760,218,game/Libraries/Source/WWVegas/WWMath/colmathobbobb.cpp,matched,
 ??0ObbIntersectionStruct@@QAE@ABVOBBoxClass@@0@Z,,0x008E2A20,153,game/Libraries/Source/WWVegas/WWMath/colmathobbobb.cpp,matched,
 ??0Obf00062D90@@QAE@PAH0@Z,,0x00062D90,173,game/GameEngine/Source/Common/BigObfHookWrappers.cpp,matched,
-??0Obf00076550@@QAE@PAH0@Z,,0x00076550,171,game/GameEngine/Source/Common/BigObfHookWrappers.cpp,matched,
 ??0Obf00076630@@QAE@PAH0@Z,,0x00076630,171,game/GameEngine/Source/Common/BigObfHookWrappers.cpp,matched,
 ??0Obf00076710@@QAE@PAH0@Z,,0x00076710,171,game/GameEngine/Source/Common/BigObfHookWrappers.cpp,matched,
 ??0Obf000767F0@@QAE@PAH0@Z,,0x000767F0,171,game/GameEngine/Source/Common/BigObfHookWrappers.cpp,matched,
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?bfmeLinearInsertAP@@YAXPAH0HVBfmeCompAP@@@Z,,0x00453110,83,game/Libraries/Source/WWVegas/WWLib/stlport_insertion_sort_q3sortelem4_00453a80.cpp,matched,verified home copy from game/GameEngine/Source/Common/Bfme5LinearInsert.cpp; shares retail ILT 00039CB1 and 000389B5 plus memmove IAT 0135945C with inline insertion in 00453A80;model=gpt-6;host=laptop
 ?bfme5SetTextureSlot@@YAXHPAPAVTextureClass@@@Z,,0x006D25E0,60,game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp,matched,HeightMapRender 006D3480 calls setter nine times through ILT 0003F427. Matched table at VA 012F9D28 and release leaf 009EB7A0. Rehome from game/GameEngine/Source/Common/Bfme5ReadyQueue.cpp;model=gpt-6;host=laptop
 ??0AIBackAwayState@@QAE@PAVStateMachine@@@Z,,0x001804B0,57,game/GameEngine/Source/GameLogic/AI/BackAwayAndCowerStateMachineCtor.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/001804b0-ai-back-away-state.md;AIBackAwayState takes StateMachine pointer confirmed by ILT 0001FDA7 and base call 00032182. Shared standalone and inlined initialization in 00182190.;model=gpt-6;host=laptop
+??0Obf00076550@@QAE@PAH0@Z,,0x00076550,171,game/GameEngine/Source/Common/GameEngineConstructor.cpp,matched,Identical 171-byte provider and both record relocations in GameEngineConstructor.cpp; retained wrapper 0x00077140 calls it at +52. Rehome from BigObfHookWrappers.cpp;model=gpt-6;host=laptop
