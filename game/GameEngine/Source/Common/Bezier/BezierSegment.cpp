@@ -38,6 +38,8 @@
 // Preserve its 22-byte default-value forwarding body instead of emitting the
 // 32-byte Zero Hour variant while instantiating the remaining vector members.
 namespace _STL {
+// Coord3DVectorFillInsert.cpp supplies the 310-byte retail specialization at 0x000B7AF0.
+template <> void vector<Coord3D, allocator<Coord3D> >::_M_fill_insert(Coord3D *, unsigned int, const Coord3D &);
 template <> void vector<Coord3D, allocator<Coord3D> >::resize(size_type);
 }
 

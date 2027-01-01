@@ -40,6 +40,14 @@
 #include "GameLogic/Module/DockUpdate.h"
 
 _STLP_BEGIN_NAMESPACE
+// Coord3DVectorFillInsert.cpp supplies the 310-byte retail specialization at 0x000B7AF0.
+template <> void vector<Coord3D, allocator<Coord3D> >::_M_fill_insert(Coord3D *, unsigned int, const Coord3D &);
+
+// Keep the helpers matched here at 0x000B6B70 and 0x000B6C10.
+template void fill(Coord3D *, Coord3D *, const Coord3D &);
+template Coord3D *__copy_backward(Coord3D *, Coord3D *, Coord3D *,
+                                  const random_access_iterator_tag &, int *);
+
 template<>
 __declspec(noinline) void _Construct<Coord3D, Coord3D>( Coord3D *destination, const Coord3D &value )
 {
