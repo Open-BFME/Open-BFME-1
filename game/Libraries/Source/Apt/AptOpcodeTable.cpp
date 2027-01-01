@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionSetTarget(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -206,7 +207,6 @@ void rva008CAFC0Append(Rva008CAF00Array *);
 void bfmeAppendFallback8CAFF0(BfmeStack8CAFF0 *);
 void DispatchLiteral008C5840(void *, const char **);
 void bfmeReadAlignedPair8C5A20(BfmeReadPair8C5A20 *, BfmeReadCursor8C5A20 *);
-void resolveOperand008CE430(void *, Rva008CE430Context *);
 void rva008CE740(Rva8CE5C0State *, Rva8CE5C0Cursor *);
 void rva8CF1B0ProcessRecord(Rva8CF1B0State *, Rva8CF1B0Cursor *);
 void rva8CE530PopResolve(Rva8CE530State *, Rva8CE530Context *);
@@ -376,7 +376,7 @@ Op g_Va012D5A68[186] =
 	(Op)&bfmeReadAlignedPair8C5A20,	// 0x88
 	0,	// 0x89
 	(Op)&AptActionInterpreter::_FunctionAptActionWaitForFrame,	// 0x8A
-	(Op)&resolveOperand008CE430,	// 0x8B
+	(Op)&AptActionInterpreter::_FunctionAptActionSetTarget,	// 0x8B
 	(Op)&AptActionInterpreter::_FunctionAptActionGotoLabel,	// 0x8C
 	0,	// 0x8D
 	(Op)&rva008CE740,	// 0x8E

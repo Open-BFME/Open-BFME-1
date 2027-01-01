@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionSetTarget(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5008,7 +5009,10 @@ __forceinline Rva8CCCE0Value *walk008CE430(const char *p,Rva8CCCE0Value *value) 
  }
  return value;
 }
-void resolveOperand008CE430(void *state,Rva008CE430Context *context) {
+void AptActionInterpreter::_FunctionAptActionSetTarget(AptActionInterpreter *interpreter, LocalContextT *localContext)
+{
+	void *state = (void *)interpreter;
+	Rva008CE430Context *context = (Rva008CE430Context *)localContext;
  const char **operand=(const char **)((context->m_00+3)&~3u);
  context->m_00=(unsigned)(operand+1);
  if(**operand==0) {
