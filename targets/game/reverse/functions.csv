@@ -14918,7 +14918,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetNextFileBlock@Cftp@@QAEJPBDPAH@Z,,0x00886520,1267,game/Libraries/Source/WWVegas/WWDownload/CftpGetNextFileBlock.cpp,matched,ZH twin; CDownload PumpMessages caller; Cftp layout and helper call graph verified
 ?GetObjectsInRange@PartitionManagerImpl@@QAE?AUBfmeWideResult@@HHHHHH@Z,,0x009F63D0,555,game/GameEngine/Source/Common/BfmeWideResultForward.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0x009f63d0-wide-result-abi.md;model=gpt-6-luna
 ?GetOutputBuffer@UDP@@QAEHXZ,,0x00684870,55,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
-?GetOutputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6B580,119,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?GetPalette@Image@Gdiplus@@QAEHPAUColorPalette@2@H@Z,,0x0005BD40,39,game/GameEngine/Source/Common/T3GdiplusImageMembers.cpp,matched,gdiplus header member; SetStatus tail returns both arms
 ?GetPaletteSize@Image@Gdiplus@@QAEHXZ,,0x0005BD00,40,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,gdiplusheaders.h inline member emitted by the ATL CImage TU; calls GdipGetImagePaletteSize import stub;model=claude-opus-5-5;host=GreatFaram
 ?GetPicPreviewFromMap@@YA?AVAsciiString@@V1@@Z,,0x0066D9A0,300,game/GameEngine/Source/GameNetwork/FileTransfer_GetPicPreviewFromMap.cpp,matched,Authentic BFME FileTransfer picture-preview path builder recovered from exact sibling control flow plus format literal and AsciiString helper ABI; exact C++ 300/300 bytes.
@@ -15917,7 +15916,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Initialize@CArgument@D3DXShader@@QAEJPAV12@@Z,,0x00A6B666,177,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cargument.obj
 ?Initialize@CImage@D3DXTex@@QAEJPAUD3DX_BLT@@@Z,,0x00A27C17,213,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?Initialize@CInstruction@D3DXShader@@QAEJKIIH@Z,,0x00A6B2B5,556,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
-?Initialize@CInstruction@D3DXShader@@QAEJPAV12@@Z,,0x00A6B4E1,159,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?Initialize@CPool@D3DXShader@@QAEJPAV12@@Z,,0x00ABEF84,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
 ?Initialize@CPool@D3DXShader@@QAEJPBDKII@Z,,0x00ABEF3E,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
 ?Initialize@CProgram@D3DXShader@@QAEJPAVCNode@2@PAVCTErrors@2@KK@Z,,0x00A6FAC7,512,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -16028,7 +16026,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsLightCRC@Xfer@@UBE_NXZ,0x00028B78,0x007E76A0,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsLimited@CCompiler@D3DXShader@@IAEHIIPAI0@Z,,0x00A49743,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?IsLoading@Xfer@@UBE_NXZ,0x0004A7FA,0x0006B1C0,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
-?IsMacro@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B098,74,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?IsMantissaZero@@YAHPAG@Z,,0x00879560,35,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark 2.1 (pre-Dierks) emfloat helper
 ?IsNumeric@CCompiler@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A46E18,118,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?IsNumeric@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7C171,114,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??0CNodeVariable@D3DXShader@@QAE@XZ,,0x00A68DCD,60,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsEqual@CNodeVariable@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68E66,181,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsMacro@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B098,74,game/Libraries/Source/D3DX9/CInstructionAndStringBuf.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetOutputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6B580,119,game/Libraries/Source/D3DX9/CInstructionAndStringBuf.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Initialize@CInstruction@D3DXShader@@QAEJPAV12@@Z,,0x00A6B4E1,159,game/Libraries/Source/D3DX9/CInstructionAndStringBuf.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
