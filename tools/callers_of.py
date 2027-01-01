@@ -316,11 +316,23 @@ def closure(seeds_path):
     naked = progress.naked_cpp_rows(
         matched, {s: Path(s).read_bytes().decode('utf-8', errors='replace') for s in sources})
 
+    # The inventory also starts functions at SEH continuations and inner labels.
+    # Such an address belongs to the row whose body contains it.
+    starts = sorted(rows_at)
+
+    def covering(rva):
+        at = bisect.bisect_right(starts, rva) - 1
+        if at < 0:
+            return []
+        return [r for r in rows_at[starts[at]]
+                if rva < starts[at] + int(r['target_size'])]
+
     def state(rva):
-        if rva not in rows_at:
+        rows = rows_at.get(rva) or covering(rva)
+        if not rows:
             return 'UNCLAIMED'
         states = set()
-        for row in rows_at[rva]:
+        for row in rows:
             if build.is_scaffold_row(row) or (row['name'], row['target_rva']) in naked \
                     or row['source'].startswith('game/masm_dumps/'):
                 states.add('ASM')

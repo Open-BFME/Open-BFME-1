@@ -568,9 +568,9 @@ Rule A).
   groups A-D) with call-site evidence; `targets/game/reverse/re_attempts.log`: 122 + 174
   rows (`mapped` / `identity-suspect`).
 * `tools/callers_of.py --closure targets/game/reverse/game_end/seeds.json`: every anonymous
-  function of A/B/C/D/E tiers 0-1 is named except four leftovers (`0x00067940`
-  shared slot-6 stub, `0x00340C9E` SEH continuation, `0x00624B90` ICF twin,
-  `0x00BF2AD0` unwind funclet); `CLOSURE_BASELINE` in `test_inventory.py` pins
+  function of A/B/C/D/E tiers 0-1 is named except three leftovers (`0x00067940`
+  shared slot-6 stub, `0x00624B90` ICF twin, `0x00BF2AD0` unwind funclet); the
+  SEH continuation inside ScriptEngine's init belongs to `0x00340B80`; `CLOSURE_BASELINE` in `test_inventory.py` pins
   it.
 
 ## Object layouts pinned by the matched bodies
