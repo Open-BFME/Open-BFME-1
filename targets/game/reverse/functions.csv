@@ -47815,7 +47815,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?emit_eobrun@D3DX@@YGXPAUphuff_entropy_encoder@1@@Z,,0x00AC9B60,173,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcphuff.obj
 ?emit_jfif_app0@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00AAB490,629,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcmarker.obj
 ?emit_marker@D3DX@@YGXPAUjpeg_compress_struct@1@W4JPEG_MARKER@1@@Z,,0x00AAAB70,81,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcmarker.obj
-?emit_message@D3DX@@YGXPAUjpeg_common_struct@1@H@Z,,0x00A61790,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jerror.obj
 ?emit_restart@D3DX@@YGHPAUworking_state@1@H@Z,,0x00AC9090,193,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jchuff.obj
 ?emit_restart@D3DX@@YGXPAUphuff_entropy_encoder@1@H@Z,,0x00AC9C10,229,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcphuff.obj
 ?emit_sof@D3DX@@YGXPAUjpeg_compress_struct@1@W4JPEG_MARKER@1@@Z,,0x00AAB0A0,492,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcmarker.obj
@@ -48886,7 +48885,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?finishTransition@Rva00493F30TransitionState@@QAEXXZ,,0x00493EA0,57,game/GameEngine/Source/GameClient/GUI/Rva00493EA0FinishTransition.cpp,matched,caller-proven transition completion body
 ?finishUpdate@OpenContain@@QAEXXZ,,0x00224340,195,game/GameEngine/Source/GameLogic/Object/Contain/OpenContainFinishUpdate.cpp,matched,clean BFME OpenContain finishUpdate; update caller and 0x0000BA50 ILT identify the method; containment dispatch and object cleanup callees match retail
 ?finish_input_pass@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9E50,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdinput.obj
-?finish_output_pass@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9810,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmaster.obj
 ?finish_pass_gather@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00AC9700,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jchuff.obj
 ?finish_pass_gather_phuff@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00ACA3F0,230,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcphuff.obj
 ?finish_pass_huff@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00AC9290,136,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jchuff.obj
@@ -55188,7 +55186,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?grantScience@Player@@QAE_NW4ScienceType@@@Z,,0x000D5600,42,game/GameEngine/Source/Common/RTS/Player.cpp,matched,
 ?gray_rgb_convert@D3DX@@YGXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z,,0x00AC6010,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdcolor.obj
 ?grayscale_convert@D3DX@@YGXPAUjpeg_compress_struct@1@PAPAEPAPAPAEIH@Z,,0x00ACD050,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jccolor.obj
-?grayscale_convert@D3DX@@YGXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z,,0x00AC5FE0,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdcolor.obj
 ?greaterThan@BfmeCompareBOB@@QAE_NPAV1@@Z,,0x0037D7A0,86,game/GameEngine/Source/Common/Rva0037D730CompareBOB.cpp,matched,BOB key comparator greater than
 ?greater_than@@YA_NU?$pair@W4ObjectID@@I@_STL@@0@Z,,0x00094BE0,13,game/GameEngine/Source/GameLogic/AI/partition_solver.cpp,matched,
 ?grokFwd@BfmeFwdVML@@QAEXH@Z,,0x0048E9A0,28,game/GameEngine/Source/Common/BfmeGrokFwd28.cpp,matched,Open-BFME5 cdecl helper of this plus two members and arg address
@@ -119810,7 +119807,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?jpeg_mem_available@D3DX@@YGJPAUjpeg_common_struct@1@JJJ@Z,,0x00AC8020,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jmemansi.obj
 ?jpeg_new_colormap@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9840,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmaster.obj
 ?jpeg_open_backing_store@D3DX@@YGXPAUjpeg_common_struct@1@PAUbacking_store_struct@1@J@Z,,0x00AC8120,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jmemansi.obj
-?jpeg_quality_scaling@D3DX@@YGHH@Z,,0x00A62140,62,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\jcparam.obj;model=claude-opus-5.5;host=JonathanPC
 ?jpeg_read_header@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A5FB30,97,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdapimin.obj
 ?jpeg_resync_to_restart@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A61390,242,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
 ?jpeg_save_markers@D3DX@@YGXPAUjpeg_decompress_struct@1@HI@Z,,0x00A61540,211,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
@@ -124982,7 +124978,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?reset_003855F0@Rva003855F0Owner@@QAEXXZ,,0x003855F0,117,game/GameEngine/Source/GameLogic/System/Rva003855F0Transition.cpp,matched,GameLogic dispatcher caller proves receiver and transition; neutral address-derived method; existing ILT thunks preserve all physical call routes
 ?reset_error_mgr@D3DX@@YGXPAUjpeg_common_struct@1@@Z,,0x00A61880,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jerror.obj
 ?reset_input_controller@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9E00,67,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdinput.obj
-?reset_marker_reader@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00A61490,48,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
 ?reset_resolution_list@RenderDeviceDescClass@@AAEXXZ,,0x009037A0,35,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,
 ?resize@?$hashtable@PAURva006A43D0Payload@@IU?$hash@I@_STL@@URva006A43D0ExtractKey@@U?$equal_to@I@3@V?$allocator@PAURva006A43D0Payload@@@3@@_STL@@QAEXI@Z,,0x006A43D0,287,game/Libraries/Source/WWVegas/WWLib/Rva006A43D0PointerHashResize.cpp,matched,campaign=36h-20260908-1018;batch=42;real-C++;parent-reviewed identity ABI bindings and lifetime;model=gpt-5.6-luna-max
 ?resize@?$hashtable@U?$pair@$$CBHW4Relationship@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHW4Relationship@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHW4Relationship@@@_STL@@@2@@_STL@@QAEXI@Z,,0x007868B0,281,game/GameEngine/Source/Common/RelationshipHashInsert.cpp,matched,
@@ -129585,7 +129580,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?start_pass_huff@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00AC9800,345,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jchuff.obj
 ?start_pass_huff_decoder@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AC3790,313,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdhuff.obj
 ?start_pass_main@D3DX@@YGXPAUjpeg_decompress_struct@1@W4J_BUF_MODE@1@@Z,,0x00AC1CD0,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmainct.obj
-?start_pass_merged_upsample@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AC7500,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmerge.obj
 ?start_pass_phuff@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00ACA4E0,388,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcphuff.obj
 ?start_pass_phuff_decoder@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AC42D0,570,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdphuff.obj
 ?start_pass_prep@D3DX@@YGXPAUjpeg_compress_struct@1@W4J_BUF_MODE@1@@Z,,0x00ACB7C0,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcprepct.obj
@@ -173637,3 +173631,9 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?png_calculate_crc@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00A62DC1,63,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_destroy_write_struct@D3DX@@YGXPAPAUpng_struct_def@1@PAPAUpng_info_struct@1@@Z,,0x00A63868,63,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_write_chunk_start@D3DX@@YGXPAUpng_struct_def@1@PAEK@Z,,0x00AAC0B7,64,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?start_pass_merged_upsample@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AC7500,26,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?finish_output_pass@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9810,35,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?grayscale_convert@D3DX@@YGXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z,,0x00AC5FE0,40,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?reset_marker_reader@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00A61490,48,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?emit_message@D3DX@@YGXPAUjpeg_common_struct@1@H@Z,,0x00A61790,52,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?jpeg_quality_scaling@D3DX@@YGHH@Z,,0x00A62140,62,game/Libraries/Source/D3DX9/D3DXJpegPngBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
