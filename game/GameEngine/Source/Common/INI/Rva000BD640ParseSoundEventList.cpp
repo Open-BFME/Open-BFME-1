@@ -43,7 +43,7 @@ public:
 	long m_refCount;
 };
 
-class AudioEventInfoRef
+struct AudioEventInfoRef
 {
 public:
 	// ??0AudioEventInfoRef@@QAE@XZ absent-from-retail
@@ -117,7 +117,7 @@ static inline Rva005A00B0AudioClient *theAudioClient()
 class AudioEventRTS
 {
 public:
-	AudioEventRTS( const AsciiString &eventName, int extra );
+	AudioEventRTS( const AudioEventInfoRef &eventInfo, int extra );
 	AudioEventRTS( const AudioEventRTS &other );
 	~AudioEventRTS();
 
@@ -185,10 +185,9 @@ void INI::rva000BD640( INI *ini, void *, void *store, const void * )
 			if( info.m_ptr == 0 )
 				throw INIException( 3, "Invalid Sound '%s'", token );
 		}
-		// The thin ctor takes the info ref under its pinned AsciiString spelling.
 		( (Rva000BD640SoundVector *)store )->append(
 			static_cast<const P5Elem000BD360 &>(
-				AudioEventRTS( reinterpret_cast<const AsciiString &>( info ), 0 ) ) );
+				AudioEventRTS( info, 0 ) ) );
 		token = ini->getNextTokenOrNull();
 	}
 }

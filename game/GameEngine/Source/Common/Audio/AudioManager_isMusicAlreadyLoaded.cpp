@@ -100,10 +100,12 @@ inline __declspec(noinline) Rva00087750Ref &Rva00087750Ref::operator=(const Rva0
 	return *this;
 }
 
+struct AudioEventInfoRef;
+
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &name, int priority);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int priority);
 	~AudioEventRTS();
 	void bfmeGenerateFilename();
 	AsciiString getFilename();
@@ -196,8 +198,7 @@ bool AudioManager::isMusicAlreadyLoaded(void) const
 	if (!musicToLoad)
 		return false;
 
-	// Same body as the (name, int) constructor; the handle is passed in its place.
-	AudioEventRTS aud(*(const AsciiString *)&musicToLoad, 2);
+	AudioEventRTS aud(reinterpret_cast<const AudioEventInfoRef &>(musicToLoad), 2);
 	aud.bfmeGenerateFilename();
 	AsciiString filename = aud.getFilename();
 	return TheFileSystem->doesFileExist(filename.str());

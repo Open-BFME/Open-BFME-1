@@ -11,12 +11,6 @@
 #include <vector>
 #include "ascii_string.h"
 
-// Retail tests only the string's backing pointer at +0x11a, not its length.
-static inline bool hasStringStorage(const AsciiString &value)
-{
-	return *reinterpret_cast<const void * const *>(&value) != 0;
-}
-
 #include "../../../Include/Common/ScalarTypes.h"
 
 
@@ -61,17 +55,19 @@ struct MissionObjectiveState
 typedef _STL::vector<MissionObjectiveState,
 	_STL::allocator<MissionObjectiveState> > MissionObjectiveStateVector;
 
+struct AudioEventInfoRef { void *ptr; };
+
 class PlayerTemplate
 {
 public:
-	const AsciiString &getMissionObjectiveCompletedSound() const
+	const AudioEventInfoRef &getMissionObjectiveCompletedSound() const
 	{
 		return m_missionObjectiveCompletedSound;
 	}
 
 private:
 	unsigned char m_unmodelled00[0x108];
-	AsciiString m_missionObjectiveCompletedSound;
+	AudioEventInfoRef m_missionObjectiveCompletedSound;
 };
 
 class Player
@@ -101,7 +97,7 @@ private:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &name, Int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, Int extra);
 	virtual void slot00();
 	~AudioEventRTS();
 	void setPlayerIndex(Int index);
@@ -193,8 +189,8 @@ void LivingWorldLogic::setMissionObjectiveCompleted(
 	{
 		if (ThePlayerList->getLocalPlayer() != 0 &&
 			ThePlayerList->getLocalPlayer()->getPlayerTemplate() != 0 &&
-			hasStringStorage(ThePlayerList->getLocalPlayer()->getPlayerTemplate()->
-				getMissionObjectiveCompletedSound()) &&
+			ThePlayerList->getLocalPlayer()->getPlayerTemplate()->
+				getMissionObjectiveCompletedSound().ptr != 0 &&
 			TheGameLogic != 0 && TheGameLogic->getFrame() > 3)
 		{
 			AudioEventRTS event(

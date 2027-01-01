@@ -86,10 +86,12 @@ public:
 class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 
+struct AudioEventInfoRef { void *ptr; };
+
 class AudioEventRTS
 {
 public:
-    AudioEventRTS(const AsciiString &name, int extra);
+    AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
     ~AudioEventRTS();
 private:
     unsigned char m_body[0x70];
@@ -154,7 +156,7 @@ private:
     char m_padA8[0x14];
     float m_fieldBC;
     char m_padC0[0x34];
-    AsciiString m_fieldF4;
+    AudioEventInfoRef m_fieldF4;
     char m_padF8[0x118];
     BfmeItemMapAM m_items;
 };
@@ -187,8 +189,7 @@ void BfmeSinkAM::registerItem(int handle, Gen_003BEA30 *item, int variant)
         }
         m_items[handle] = (BfmeItemAM *)marker;
         ((BfmeLivingWorldManager *)this)->rva00616240((BfmeItemAM *)marker, 2, 0);
-        // Retail tests only the +0xF4 string's buffer pointer.
-        if (*(void *const *)&m_fieldF4 != 0)
+        if (m_fieldF4.ptr != 0)
         {
             AudioEventRTS sound(m_fieldF4, 1);
             TheAudio->addAudioEvent(&sound);

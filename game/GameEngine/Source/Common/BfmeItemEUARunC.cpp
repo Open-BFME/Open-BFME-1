@@ -1,15 +1,11 @@
 // Retail body at 0x000CBEC0 is the C callback selected by bfmeGoEUAc.
 
-class AsciiString
-{
-public:
-	void *m_data;
-};
+struct AudioEventInfoRef { void *ptr; };
 
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &name, int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
 	~AudioEventRTS();
 	void setPlayerIndex(int index);
 
@@ -58,7 +54,7 @@ private:
 	unsigned char m_padding[0x100];
 
 public:
-	AsciiString m_audioEventName;
+	AudioEventInfoRef m_audioEventName;
 };
 
 // Retail global at 0x012ED668 is AudioManager *TheAudio (GameAudio.cpp);
@@ -86,7 +82,7 @@ void BfmeItemEUA::bfmeRunEUAc(void *context)
 	int delta = reinterpret_cast<int>(context);
 	m_specialPowerState.adjust(delta);
 
-	if (m_playerTemplate && delta > 0 && m_playerTemplate->m_audioEventName.m_data && TheAudio)
+	if (m_playerTemplate && delta > 0 && m_playerTemplate->m_audioEventName.ptr && TheAudio)
 	{
 		AudioEventRTS event(m_playerTemplate->m_audioEventName, 0);
 		event.setPlayerIndex(m_playerIndex);

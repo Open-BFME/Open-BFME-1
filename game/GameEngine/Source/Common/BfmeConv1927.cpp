@@ -1,16 +1,14 @@
-class AsciiString;
+struct AudioEventInfoRef { void *ptr; };
 
 class BfmeSrcCR
 {
 public:
-	void *m_bfmeHeadCR;
+	AudioEventInfoRef m_bfmeHeadCR;
 };
 
 // The 0x70-byte stack request is an AudioEventRTS: retail builds it with the
-// plain-int overload (0x000B2CC0, reached through the ILT 0x0001EC13) and
+// counted-reference overload (0x000B2D90, reached through the ILT 0x0001EC13) and
 // releases it through the scalar destructor ILT 0x00026F35 -> 0x000B31F0.
-// Only the reference is passed, so spelling it with its real name and its real
-// const-reference parameter type reproduces retail's two pushes.
 //
 // LINK BLOCKER (re-measured 2026-10-03, byte-neutral): the scalar destructor
 // call is a thiscall member call, so its name must be a `??1X@@..@XZ`.  Retail's
@@ -35,7 +33,7 @@ public:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, int timeOfDay);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int timeOfDay);
 	~AudioEventRTS();
 
 	unsigned char m_bfmePadCR[0x70];
@@ -72,9 +70,9 @@ extern AudioManager *TheAudio;
 
 void __stdcall bfmeQueueCR(BfmeSrcCR *src)
 {
-	if (src->m_bfmeHeadCR != 0)
+	if (src->m_bfmeHeadCR.ptr != 0)
 	{
-		AudioEventRTS req(*(const AsciiString *)src, 1);
+		AudioEventRTS req(src->m_bfmeHeadCR, 1);
 
 		((Rva005A00B0AudioClient *)TheAudio)->bfmeSendCR(&req);
 	}

@@ -6597,7 +6597,6 @@ pins	0x0001EA60	?parse@TerrainCollisionTemplateParseShim@FXParticleSystem@@QAEXP
 pins	0x0001EA97	??1UpgradeSoundSelectorClientBehaviorModuleDataMember@@QAE@XZ
 pins	0x0001EAA6	?init@W3DVolumetricShadowManager@@QAE_NXZ
 pins	0x0001EBDC	??_GMainMenuScaleUpTransition@@MAEPAXI@Z
-pins	0x0001EC13	??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z
 pins	0x0001EC18	?getSlot@GameSpyStagingRoom@@QAEPAVGameSlot@@H@Z
 pins	0x0001EC18	?getSlot@LANGameInfo@@QAEPAVGameSlot@@H@Z
 pins	0x0001EC36	?assign@DefaultModuleTemplate1AssignShim@FXParticleSystem@@QAEXPBX@Z

@@ -2,7 +2,7 @@
 
 // Open-BFME5: thin AudioEventRTS constructors that call outlined initFromName
 // (ILT 0x0004A86D) after the member zeros.
-//   extra       0x000B2D90 101B  (inlined twin 0x000B2CC0)
+//   extra       0x000B2D90 101B  (counted reference)
 //   positional  0x000B2F00 133B  (counted reference)
 //   ObjectID    0x000B4440 141B  (AudioEventInfoRef overload; caller-proven)
 //   DrawableID  0x000B45E0 141B  (counted reference)
@@ -47,7 +47,7 @@ struct Coord3D
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, const Coord3D *positionOfAudio, int extra);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID);
@@ -74,10 +74,10 @@ private:
 	AsciiString m_tail;
 };
 
-// object-symbol=??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z
-AudioEventRTS::AudioEventRTS(const AsciiString &eventName, int extra)
+// object-symbol=??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@H@Z
+AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra)
 {
-	initFromName(eventName);
+	initFromName(reinterpret_cast<const AsciiString &>(eventInfo));
 	m_timeOfDay = static_cast<unsigned int>(extra);
 }
 

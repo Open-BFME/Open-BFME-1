@@ -3,16 +3,12 @@
 // plays that entry's sound through TheAudio. Same +0x0C/+0x10/+0x28 layout
 // as the constructor and destructor.
 
-class AsciiString
-{
-public:
-	char *m_data;
-};
+struct AudioEventInfoRef { void *ptr; };
 
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
 	~AudioEventRTS();
 
 private:
@@ -43,7 +39,7 @@ extern AudioManager *TheAudio;
 class WeatherData
 {
 public:
-	AsciiString m_sound;
+	AudioEventInfoRef m_sound;
 	int m_hasLightning;
 };
 
@@ -71,10 +67,10 @@ void GlobalWeatherSystem::setWeather(int which)
 
 	((ClientSubsystem *)TheAudio)->removeAudioEvent(m_handle);
 
-	AsciiString *name = &m_weather[which].m_sound;
+	AudioEventInfoRef *name = &m_weather[which].m_sound;
 	m_handle = 1;
 	m_current = which;
-	if (name->m_data)
+	if (name->ptr)
 	{
 		AudioEventRTS ev(*name, 0);
 		m_handle = ((ClientSubsystem *)TheAudio)->addAudioEvent(&ev);

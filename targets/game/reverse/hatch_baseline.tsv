@@ -1626,7 +1626,6 @@ alternatename	game/GameEngine/Source/GameLogic/Object/Contain/Rva002459D0HordeMe
 alternatename	game/GameEngine/Source/GameLogic/Object/Helper/ObjectDefectionHelperUpdate.cpp	__ftol2	1
 alternatename	game/GameEngine/Source/GameLogic/Object/Helper/ObjectSMCHelperUpdate.cpp	?deallocate@?$BfmeNodeAllocator@$00$0A@@@SAXPAXI@Z	1
 alternatename	game/GameEngine/Source/GameLogic/Object/ObjectRva001CD540PropagateStatus.cpp	?rva001CD540@Object@@QAEXABV?$BitFlags@$0FG@@@_N@Z	1
-alternatename	game/GameEngine/Source/GameLogic/Object/ObjectSetDisabledUntil.cpp	??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z	1
 alternatename	game/GameEngine/Source/GameLogic/Object/ObjectSetDisabledUntil.cpp	??1AudioEventRTS@@QAE@XZ	1
 alternatename	game/GameEngine/Source/GameLogic/Object/ObjectSetDisabledUntil.cpp	??4AudioEventRTS@@QAEAAV0@ABV0@@Z	1
 alternatename	game/GameEngine/Source/GameLogic/Object/ObjectSetDisabledUntil.cpp	?isKindOf@Thing@@QBE_NW4KindOfType@@@Z	1

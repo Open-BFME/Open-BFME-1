@@ -6,7 +6,7 @@
 // and the m_41 pad running to +0x6C, then m_tail), and the two calls the ILT
 // thunks 0x0001EC13 and 0x00026F35 forward to are real, matched bodies:
 //
-//   0x0001EC13 -> 0x000B2D90 ??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z
+//   0x0001EC13 -> 0x000B2D90 ??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@H@Z
 //                  (game/.../Audio/AudioEventRTSThinExtraCtor.cpp)
 //   0x00026F35 -> 0x000B31F0 ??1AudioEventRTS@@QAE@XZ
 //                  (game/.../Audio/AudioEventRTSCopyAndLifetime.cpp)
@@ -39,10 +39,12 @@ struct Coord3D
 	unsigned int x, y, z;
 };
 
+struct AudioEventInfoRef { void *ptr; };
+
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
 	~AudioEventRTS();
 
 private:
@@ -64,14 +66,6 @@ private:
 	unsigned char m_scalarDtorPad[4];
 };
 
-// AsciiString's m_data word is private and retail only tests that word
-// (`cmp dword ptr [ecx+0xf8],0`) before building the request, so the
-// emptiness test is made through this TU-local one-word view.
-struct AsciiStringDataWord
-{
-	void *m_data;
-};
-
 // Retail's global at 0x012ED668 is `AudioManager *TheAudio`, defined once in
 // Common/Audio/GameAudio.cpp. Only the name has to be canonical for the link;
 // this TU keeps its own TU-local view of the pointee and casts at the use.
@@ -85,7 +79,7 @@ public:
 	void bfmeStopDA();
 
 	unsigned char m_bfmeHeadDA[0xf8];
-	AsciiString m_bfmeSlotDA;
+	AudioEventInfoRef m_bfmeSlotDA;
 	unsigned char m_bfmeMidDA[0x18c];
 	unsigned char m_bfmeADA;
 	unsigned char m_bfmePadDA[0xb];
@@ -122,9 +116,9 @@ void BfmeHostDA::bfmeStopDA()
 
 	if (TheAudio != 0)
 	{
-		AsciiString *slot = &m_bfmeSlotDA;
+		AudioEventInfoRef *slot = &m_bfmeSlotDA;
 
-		if (reinterpret_cast<AsciiStringDataWord *>(slot)->m_data != 0)
+		if (slot->ptr != 0)
 		{
 			AudioEventRTS req(*slot, 1);
 

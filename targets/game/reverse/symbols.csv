@@ -2453,7 +2453,6 @@ name,address,notes
 ??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4ObjectID@@@Z,0x00008E86,route=0x000B4440; SlowDeathBehavior doPhaseStuff passes retained AudioEventInfoRef; ctor helper 0x000B2610 extracts info+8 name then binds ref to AudioEventRTS+8
 ??0AudioEventRTS@@QAE@ABV0@@Z,0x00047B27,Open-BFME5 ILT to the copy constructor body at 0x000B2FB0; used by ?disableRadar@Player@@QAEXXZ and ?enableRadar@Player@@QAEXXZ to take a MiscAudio sound by value
 ??0AudioEventRTS@@QAE@ABVAsciiString@@@Z,0x00025306,single-arg AudioEventRTS ctor ICF-folded onto the two-arg ctor body; GameSpyOpenOverlay call site confirms
-??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z,0x0001EC13,"Lead verified ILT to matched thin extra ctorB2D90; 70B AudioEventRTS, name reference and zero extra"
 ??0AudioEventRTS@@QAE@ABVAsciiString@@PBUCoord3D@@H@Z,0x0004941D,Open-BFME5 positional AudioEventRTS constructor ILT used by ScriptActions doPlaySoundEffectAt
 ??0AudioEventRTS@@QAE@ABVAsciiString@@W4ObjectID@@@Z,0x00025306,doAudioFeedback AudioEventRTS constructor thunk
 ??0AudioLoopUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,0x00046EA7,link thunk to the AudioLoopUpgrade constructor; named from the ModuleFactory registration that pairs "AudioLoopUpgrade" with factory 0x0011E0B0

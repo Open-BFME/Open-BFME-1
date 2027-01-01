@@ -49,10 +49,12 @@ public:
 	AudioEventInfo *m_info;
 };
 
+struct AudioEventInfoRef;
+
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &eventName, Int owner);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, Int owner);
 	~AudioEventRTS();
 	void setPlayerIndex(Int playerIndex);
 	void setPosition(const Coord3D *position);
@@ -212,8 +214,8 @@ void Eva::rva004237E0PlayHighestPriorityEvent()
 			const AudioEventRef &sound = (*it).second;
 			if (sound.m_info != 0)
 			{
-				// The constructor's recorded name takes the reference as a string handle.
-				AudioEventRTS speech(*(const AsciiString *)&sound, 0);
+
+				AudioEventRTS speech(reinterpret_cast<const AudioEventInfoRef &>(sound), 0);
 				speech.setPlayerIndex(localPlayer->getPlayerIndex());
 				const AudioEventInfo *event = sound.m_info;
 				if (event->m_kind == 3 || (event->m_kind == 2 && (event->m_type & 2)))

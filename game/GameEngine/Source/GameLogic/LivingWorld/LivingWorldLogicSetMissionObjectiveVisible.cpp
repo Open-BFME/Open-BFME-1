@@ -56,17 +56,19 @@ struct MissionObjectiveState
 typedef _STL::vector<MissionObjectiveState,
 	_STL::allocator<MissionObjectiveState> > MissionObjectiveStateVector;
 
+struct AudioEventInfoRef { void *ptr; };
+
 class PlayerTemplate
 {
 public:
-	const AsciiString &getMissionObjectiveVisibleSound() const
+	const AudioEventInfoRef &getMissionObjectiveVisibleSound() const
 	{
 		return m_missionObjectiveVisibleSound;
 	}
 
 private:
 	unsigned char m_unmodelled00[0x104];
-	AsciiString m_missionObjectiveVisibleSound;
+	AudioEventInfoRef m_missionObjectiveVisibleSound;
 };
 
 class Player
@@ -95,7 +97,7 @@ private:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AsciiString &name, Int extra);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, Int extra);
 	virtual void slot00();
 	~AudioEventRTS();
 	void setPlayerIndex(Int index);
@@ -177,9 +179,8 @@ void LivingWorldLogic::setMissionObjectiveVisible(Int objectiveIndex, Bool visib
 	{
 		if (ThePlayerList->getLocalPlayer() != 0 &&
 			ThePlayerList->getLocalPlayer()->getPlayerTemplate() != 0 &&
-			*reinterpret_cast<const void *const *>(
-                &ThePlayerList->getLocalPlayer()->getPlayerTemplate()->
-                    getMissionObjectiveVisibleSound()) != 0)
+			ThePlayerList->getLocalPlayer()->getPlayerTemplate()->
+				getMissionObjectiveVisibleSound().ptr != 0)
 		{
 			AudioEventRTS event(
 				ThePlayerList->getLocalPlayer()->getPlayerTemplate()->
