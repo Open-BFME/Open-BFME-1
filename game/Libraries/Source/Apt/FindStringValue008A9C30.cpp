@@ -86,10 +86,10 @@ struct Rva00899560Value {
 	}
 #include "Rva00899560ValueSlots.inl"
 };
-struct Rva008A1110Value : Rva00899560Value {
+struct AptInteger : Rva00899560Value {
 	int m_value;
 	__forceinline void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
-    __declspec(dllimport) __forceinline Rva008A1110Value(int value) : Rva00899560Value(7), m_value(value) {}
+    __declspec(dllimport) __forceinline AptInteger(int value) : Rva00899560Value(7), m_value(value) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
@@ -97,27 +97,27 @@ struct Rva008A1110Value : Rva00899560Value {
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
 };
 
-extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+extern "C" AptInteger *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
 #define g_free013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 // 0x013379BC is the fallback value database pointer, defined as AptValue *
 // by Bfme5AppendFallback8CAFF0.cpp (?g_bfmeFallbackDB@@3PAVAptValue@@A).
 extern AptValue *g_bfmeFallbackDB;
-__forceinline Rva008A1110Value *makeInteger008A9C30(int value) {
-    Rva008A1110Value *obj = g_free013387D0;
+__forceinline AptInteger *makeInteger008A9C30(int value) {
+    AptInteger *obj = g_free013387D0;
     if (obj) {
-        g_free013387D0 = (Rva008A1110Value *)obj->m_value;
+        g_free013387D0 = (AptInteger *)obj->m_value;
         g_rva01337810GcRoots->addPooled(obj);
         obj->m_value = value;
         return obj;
     }
-    return new Rva008A1110Value(value);
+    return new AptInteger(value);
 }
-Rva008A1110Value *findStringValue008A9C30(Rva8CD130Value *value, int count) {
+AptInteger *findStringValue008A9C30(Rva8CD130Value *value, int count) {
     Rva8CD130String text;
     Rva8CD130String needle;
     int start = 0;
     value->getName(&text);
-    if (!count) return (Rva008A1110Value *)g_bfmeFallbackDB;
+    if (!count) return (AptInteger *)g_bfmeFallbackDB;
     Rva8CD130Value *top = (Rva8CD130Value *)(*(AptValue ***)((char *)&Rva008AE770TheStack + 8))[Rva008AE770TheStack.field00 - 1];
     top->getName(&needle);
     if (count == 2) {

@@ -29,7 +29,70 @@ public:
     unsigned char isType(unsigned char t) const { unsigned f=flags; return (f & 0x3f)==t && !((unsigned char)(~(f>>15)) & 1); }
 };
 
-class AptInteger { public: static AptInteger *Create(int); };
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
+extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptInteger@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
+extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
+extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptInteger@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt0C@AptInteger@@UAEHXZ")() throw(...);
+struct Rva00899560Value;
+struct Rva00899560Pool {
+    int m_capacity, m_count;
+    Rva00899560Value **m_items;
+    template <class T> __forceinline void addPooled(T *v) {
+        int &count = m_count;
+        if (count >= m_capacity) {
+            v->m_flags &= 0xBFFFFFFF;
+            return;
+        }
+        m_items[count] = (Rva00899560Value *)v;
+        ++count;
+    }
+};
+extern Rva00899560Pool *g_rva01337810GcRoots;
+extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
+struct Rva00899560Value {
+    unsigned m_flags;
+    __declspec(dllimport) __forceinline Rva00899560Value(int type) {
+        unsigned flags = (((m_flags & ~0x3f) | type) & 0xF000803F) | 0x8000;
+        m_flags = flags;
+        if (type != 0x1c && type != 0xa) {
+            m_flags = flags | 0x40000000;
+            g_rva01337810GcRoots->addPooled(this);
+        } else
+            m_flags = flags & 0xBFFFFFFF;
+    }
+    static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
+#include "Rva00899560ValueSlots.inl"
+};
+class AptInteger : public Rva00899560Value {
+public:
+    static AptInteger *Create(int);
+    union {
+        int m_value;
+        AptInteger *m_next;
+    };
+    __declspec(dllimport) __forceinline AptInteger(int x) : Rva00899560Value(7), m_value(x) {}
+	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
+	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
+};
 
 struct Rva008AE770Stack
 {
@@ -432,81 +495,19 @@ AptValue *AptArray::sMethod_shift(AptValue *pThis, int nParams)
 	return result;
 }
 
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
-extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt30@AptInteger@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
-extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt08@AptInteger@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
-extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?slotAt0C@AptInteger@@UAEHXZ")() throw(...);
 
 // RVA 008BA0B0: array property dispatch, callbacks, numeric indexing and table fallback.
-struct Rva00899560Value;
-struct Rva00899560Pool {
-    int m_capacity, m_count;
-    Rva00899560Value **m_items;
-    template <class T> __forceinline void addPooled(T *v) {
-        int &count = m_count;
-        if (count >= m_capacity) {
-            v->m_flags &= 0xBFFFFFFF;
-            return;
-        }
-        m_items[count] = (Rva00899560Value *)v;
-        ++count;
-    }
-};
-extern Rva00899560Pool *g_rva01337810GcRoots;
-extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
-struct Rva00899560Value {
-    unsigned m_flags;
-    __declspec(dllimport) __forceinline Rva00899560Value(int type) {
-        unsigned flags = (((m_flags & ~0x3f) | type) & 0xF000803F) | 0x8000;
-        m_flags = flags;
-        if (type != 0x1c && type != 0xa) {
-            m_flags = flags | 0x40000000;
-            g_rva01337810GcRoots->addPooled(this);
-        } else
-            m_flags = flags & 0xBFFFFFFF;
-    }
-    static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
-#include "Rva00899560ValueSlots.inl"
-};
-struct Rva008A1110Value : Rva00899560Value {
-    union {
-        int m_value;
-        Rva008A1110Value *m_next;
-    };
-    __declspec(dllimport) __forceinline Rva008A1110Value(int x) : Rva00899560Value(7), m_value(x) {}
-	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
-};
-extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+extern "C" AptInteger *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
 #define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
-static __forceinline Rva008A1110Value *pooledInteger(int value) {
-    Rva008A1110Value *v = Rva013387D0;
+static __forceinline AptInteger *pooledInteger(int value) {
+    AptInteger *v = Rva013387D0;
     if (v) {
         Rva013387D0 = v->m_next;
         g_rva01337810GcRoots->addPooled(v);
         v->m_value = value;
         return v;
     }
-    return new Rva008A1110Value(value);
+    return new AptInteger(value);
 }
 
 struct R4Word { const char *name; int id; };

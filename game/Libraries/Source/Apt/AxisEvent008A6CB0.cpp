@@ -52,9 +52,9 @@ struct Rva00899560Value {
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
 #include "Rva00899560ValueSlots.inl"
 };
-struct Rva008A1110Value : Rva00899560Value {
-    union { int m_value; Rva008A1110Value *m_next; };
-    __declspec(dllimport) __forceinline Rva008A1110Value(int value) : Rva00899560Value(7), m_value(value) {}
+struct AptInteger : Rva00899560Value {
+    union { int m_value; AptInteger *m_next; };
+    __declspec(dllimport) __forceinline AptInteger(int value) : Rva00899560Value(7), m_value(value) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
@@ -78,15 +78,15 @@ extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 #define g_rva008D2A10 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 class Rva008D29A0;
 extern Rva008D29A0 *g_rva008D29A0;
-static __forceinline Rva008A1110Value *makeInteger(int value) {
-    Rva008A1110Value *object = (Rva008A1110Value *)g_rva008D2A10;
+static __forceinline AptInteger *makeInteger(int value) {
+    AptInteger *object = (AptInteger *)g_rva008D2A10;
     if (object) {
         g_rva008D2A10 = (Rva008D2A10 *)object->m_next;
         g_rva01337810GcRoots->addPooled(object);
         object->m_value = value;
         return object;
     }
-    return new Rva008A1110Value(value);
+    return new AptInteger(value);
 }
 static __forceinline AptFloat *makeFloat(float value) {
     AptFloat *object = (AptFloat *)g_rva008D29A0;

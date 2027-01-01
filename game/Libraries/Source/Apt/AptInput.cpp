@@ -1855,38 +1855,34 @@ struct Rva00899560Value
 #include "Rva00899560ValueSlots.inl"
 };
 
-struct Rva008A1110Value : Rva00899560Value
+struct AptInteger : Rva00899560Value
 {
 	union
 	{
-		Rva008A1110Value *m_next;
+		AptInteger *m_next;
 		int m_value;
 	};
 
-	__declspec(dllimport) __forceinline Rva008A1110Value(int value) : Rva00899560Value(7), m_value(value) {}
+	__declspec(dllimport) __forceinline AptInteger(int value) : Rva00899560Value(7), m_value(value) {}
 	void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
-};
 
-class AptInteger
-{
-public:
-	static __forceinline Rva008A1110Value *Create(int value)
+	static __forceinline AptInteger *Create(int value)
 	{
-		Rva008A1110Value *object;
+		AptInteger *object;
 		if (g_rva008D2A10)
 		{
-			object = (Rva008A1110Value *)g_rva008D2A10;
+			object = (AptInteger *)g_rva008D2A10;
 			g_rva008D2A10 = (Rva008D2A10 *)object->m_next;
 			g_rva8CD130IdleHook->addPooled((Rva008D2A30Node *)object);
 			object->m_value = value;
 			return object;
 		}
-		return new Rva008A1110Value(value);
+		return new AptInteger(value);
 	}
 };
 
@@ -1935,7 +1931,7 @@ void BfmeSlotDispatcher1281::bfmeMirror1281(int group, int slot, unsigned int en
 						int amount = group;
 						if (slot == 4)
 							amount = -amount;
-						Rva008A1110Value *integer = AptInteger::Create(amount);
+						AptInteger *integer = AptInteger::Create(amount);
 						BfmeStrVKI name("scroll");
 						rva008AF650Implementation((Rva008AF650Object *)entry, &name, (AptValue *)integer);
 					}

@@ -44,3 +44,16 @@ void AptInteger::slotAt30()
 	m_next = (AptInteger *)Rva008D29C0Head;
 	Rva008D29C0Head = (Rva008D29C0Node *)this;
 }
+
+// RVA 0x008A1110 is an out-of-line copy of the constructor, which the header
+// defines inline: retail had at least one caller that did not inline it.
+// That caller is not known. The function below stands in for it so that the
+// compiler emits the copy; inline expansion is off for its body only.
+inline void *__cdecl operator new(unsigned int, void *storage) { return storage; }
+#pragma inline_depth(0)
+// ?emitAptIntegerConstructor@@YAXPAXH@Z absent-from-retail
+void emitAptIntegerConstructor(void *storage, int value)
+{
+	::new (storage) AptInteger(value);
+}
+#pragma inline_depth()

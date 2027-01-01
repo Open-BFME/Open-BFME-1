@@ -56,29 +56,29 @@ struct Rva00899560Value {
     Rva00899560Value() {}
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
 };
-struct Rva008A1110Value : Rva00899560Value {
+struct AptInteger : Rva00899560Value {
     union {
         int m_value;
-        Rva008A1110Value *m_next;
+        AptInteger *m_next;
     };
-    __declspec(dllimport) __forceinline Rva008A1110Value(int x) : Rva00899560Value(7), m_value(x) {}
+    __declspec(dllimport) __forceinline AptInteger(int x) : Rva00899560Value(7), m_value(x) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
 };
-extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
+extern "C" AptInteger *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
 #define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
-static __forceinline Rva008A1110Value *pooledInteger(int value) {
-    Rva008A1110Value *v = Rva013387D0;
+static __forceinline AptInteger *pooledInteger(int value) {
+    AptInteger *v = Rva013387D0;
     if (v) {
         Rva013387D0 = v->m_next;
         g_rva01337810GcRoots->addPooled(v);
         v->m_value = value;
         return v;
     }
-    return new Rva008A1110Value(value);
+    return new AptInteger(value);
 }
 
 struct R4Word { const char *name; int id; };
