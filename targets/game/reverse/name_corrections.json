@@ -29500,5 +29500,155 @@
   "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "False pairing. m_flags was the flags word of the fragment's private value classes; the moved handler uses AptValue::m_flags from AptValue.h. m_value is an unrelated field of the local view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterEquals2.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptStringBlock",
+  "new_name": "BfmeStringData3AF0",
+  "before_sha256": "788b0441a7657863998e45537ad133a662cf868d4dadcacc3225bee6a2038836",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment declared the string block privately as AptStringBlock; the interpreter file already declares the same eight-byte header as BfmeStringData3AF0 and the moved handler at 0x008C8AC0 uses that declaration."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterEquals2.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptValue",
+  "new_name": "Rva008C8AC0Value",
+  "before_sha256": "788b0441a7657863998e45537ad133a662cf868d4dadcacc3225bee6a2038836",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment carried a private class named AptValue with extra fields. In the interpreter file AptValue is the canonical class from AptValue.h; the extra fields and the fragment's predicates sit on a local view derived from it, which needs its own name."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterEquals2.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptValueRegistry",
+  "new_name": "Rva008C8AC0Stack",
+  "before_sha256": "788b0441a7657863998e45537ad133a662cf868d4dadcacc3225bee6a2038836",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing. AptValueRegistry was the fragment's private copy of the release registry; the moved handler uses AptReleaseRegistry from AptValue.h through AptBoolean::createInline. Rva008C8AC0Stack is the view of the interpreter's value stack, an unrelated type."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterEquals2.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "EAStringC",
+  "new_name": "Rva008C8AC0String",
+  "before_sha256": "788b0441a7657863998e45537ad133a662cf868d4dadcacc3225bee6a2038836",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment redefined EAStringC privately with inline members. The interpreter file already declares EAStringC, so the inline view needs its own name; EAStringC::Find (0x0089E230) is still called under its real name."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterEquals2.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130String",
+  "new_name": "Rva008C8AC0Value",
+  "before_sha256": "788b0441a7657863998e45537ad133a662cf868d4dadcacc3225bee6a2038836",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing. The fragment forward-declared Rva8CD130String, which the interpreter file defines under the same name; it is unrelated to the local value view Rva008C8AC0Value."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterStringEquals.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AddRef",
+  "new_name": "rva008CDE50Slot00",
+  "before_sha256": "30cacd75d6ffeb93e777d00f57589dc6d251064752462bb0c7ebae9aaa0ac24c",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment declared slot 0 of its private Rva8CD130Value as AddRef. The interpreter file already declares that class with address-named slots and an addRef() wrapper, which the moved handler calls. AptValue::AddRef (0x008991B0) keeps its name in AptValue.h."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterStringEquals.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Release",
+  "new_name": "rva008CDE50Slot04",
+  "before_sha256": "30cacd75d6ffeb93e777d00f57589dc6d251064752462bb0c7ebae9aaa0ac24c",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment declared slot 1 of its private Rva8CD130Value as Release. The interpreter file already declares that class with address-named slots and a release() wrapper, which the moved handler calls. AptValue::Release (0x008991E0) keeps its name in AptValue.h."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterStringEquals.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_next",
+  "new_name": "m_04",
+  "before_sha256": "30cacd75d6ffeb93e777d00f57589dc6d251064752462bb0c7ebae9aaa0ac24c",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing. m_next was the free-list link of the fragment's private boolean node; the moved handler uses AptBoolean::m_next from AptValue.h. m_04 is a field of an unrelated type in the interpreter file."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterToNumber.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptValue",
+  "new_name": "Rva008C8AC0Value",
+  "before_sha256": "3768a269ef2ee45382035626402b2b91b58b60ad7508d09e4591205217f2296b",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment carried a private class named AptValue. In the interpreter file AptValue is the canonical class from AptValue.h; the moved handler at 0x008C9650 reads its operand through the local view derived from it that Equals2 already uses."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterToNumber.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "EAStringC",
+  "new_name": "Rva008C8AC0String",
+  "before_sha256": "3768a269ef2ee45382035626402b2b91b58b60ad7508d09e4591205217f2296b",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing. The fragment only forward-declared EAStringC for the shared empty string block, which the interpreter file declares under the same name. Rva008C8AC0String is the inline string view the moved handler uses."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterToNumber.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130String",
+  "new_name": "Rva008C8AC0String",
+  "before_sha256": "3768a269ef2ee45382035626402b2b91b58b60ad7508d09e4591205217f2296b",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment defined Rva8CD130String privately with inline members. The interpreter file already defines that class, so the moved handler uses the inline string view Rva008C8AC0String; find0089FF80 (0x0089FF80) is still called as a member of Rva8CD130String."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptActionInterpreterToNumber.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_flags",
+  "new_name": "m_value",
+  "before_sha256": "3768a269ef2ee45382035626402b2b91b58b60ad7508d09e4591205217f2296b",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing. m_flags was the flags word of the fragment's private value classes; the moved handler uses AptValue::m_flags from AptValue.h. m_value is an unrelated field of the local view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CEE40.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AddRef",
+  "new_name": "rva008CDE50Slot00",
+  "before_sha256": "add3efbdbc2373ca43d17bc72611b7ae52170b3672931621d18fe178c7e2fb27",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment declared slot 0 of its private Rva8CD130Value as AddRef. The interpreter file already declares that class with address-named slots and an addRef() wrapper, which the moved handler calls. AptValue::AddRef (0x008991B0) keeps its name in AptValue.h."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CEE40.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Release",
+  "new_name": "rva008CDE50Slot04",
+  "before_sha256": "add3efbdbc2373ca43d17bc72611b7ae52170b3672931621d18fe178c7e2fb27",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment declared slot 1 of its private Rva8CD130Value as Release. The interpreter file already declares that class with address-named slots and a release() wrapper, which the moved handler calls. AptValue::Release (0x008991E0) keeps its name in AptValue.h."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CEE40.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "slot02",
+  "new_name": "rva008CDE50Slot08",
+  "before_sha256": "add3efbdbc2373ca43d17bc72611b7ae52170b3672931621d18fe178c7e2fb27",
+  "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "Fragment merge, not a rename. The fragment numbered the virtuals of its private Rva8CD130Value by index; the interpreter file already declares that class with address-named slots. Both are placeholders."
  }
 ]
