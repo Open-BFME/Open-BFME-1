@@ -13507,7 +13507,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DoNNetIteration@@YAKK@Z,,0x00877960,241,game/Libraries/Source/Benchmark/nbench1.cpp,matched,already emitted by this TU; found byte-exact by build/obj_dump_scan.py; callees autopinned
 ?DoNumSort@@YAXXZ,,0x008789D0,404,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark DoNumSort body identified by DoNumSortIteration and the numeric sort globals; retail uses the shared empty error string and omits the array-limit printf
 ?DoNumSortIteration@@YAKPAJKI@Z,,0x00877C10,87,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) numeric sort iteration
-?DoPragma@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3E150,163,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoPragmaDef@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D8E1,791,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoPragmaPackMatrix@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D3C3,312,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoPragmaWarning@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D4FB,998,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
@@ -23882,7 +23881,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?TypeDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82DE8,454,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?TypeSize@D3DXShader@@YGIPAVCNode@1@@Z,,0x00AB7147,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?UTF8_Initialize008A0320@EAStringC@@QAEAAV1@H@Z,,0x008A0320,345,game/Libraries/Source/Apt/string/EAString.cpp,matched,UTF-8 initialization with address-qualified method identity; complete ABI and extent; evidence=targets/game/reverse/identity_evidence/008a0320-utf8-initialize.md;model=gpt-6.1-sol;host=fleet
-?UintDefine@CPreProcessor@D3DXShader@@IAEIPBD@Z,,0x00A3E2A8,165,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?UnInstall_Materials@BfmeB1137@@UBEXXZ,,0x006E1EB0,695,game/GameEngine/Source/Common/BfmeConv1137Uninstall.cpp,matched,BfmeB1137 vtable 0x00D1E23C slot 3; constructor 0x006E1D60 and destructor 0x006E1E00 establish identity; exact DX8 texture-stage cleanup run=20260918T064555Z-84b802303745
 ?UnInstall_Materials@W3DMaskMaterialPassClass@@UBEXXZ,,0x0071A130,16,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,matched,
 ?UnInstall_Materials@W3DShroudMaterialPassClass@@UBEXXZ,,0x0071A110,9,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,matched,authoritative W3DShroud declaration and neighboring material-pass methods; exact ST_SHROUD_TEXTURE resetShader thunk
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Adjust@?$CSimplificationHeap@G@@AAEXI_N0@Z,,0x00A1118B,170,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Reset_Mappers@VertexMaterialClass@@QAEXXZ,,0x009644C0,38,game/Libraries/Source/WWVegas/WW3D2/VertexMaterialMappersLeaves.cpp,matched,reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Are_Mappers_Time_Variant@VertexMaterialClass@@QBE_NXZ,,0x009644F0,43,game/Libraries/Source/WWVegas/WW3D2/VertexMaterialMappersLeaves.cpp,matched,reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?DoPragma@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3E150,163,game/Libraries/Source/D3DX9/CPreProcessorMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?UintDefine@CPreProcessor@D3DXShader@@IAEIPBD@Z,,0x00A3E2A8,165,game/Libraries/Source/D3DX9/CPreProcessorMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
