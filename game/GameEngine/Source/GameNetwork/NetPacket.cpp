@@ -96,7 +96,7 @@ inline DEFINE_PACKET_DELETE(NetPacket)
 inline DEFINE_PACKET_DELETE(NetPacketRouterAckCommandMsg)
 inline DEFINE_PACKET_DELETE(NetPacketRouterQueryCommandMsg)
 inline DEFINE_PACKET_DELETE(NetPlayerLeaveCommandMsg)
-inline DEFINE_PACKET_DELETE(NetProgressCommandMsg)
+DEFINE_PACKET_DELETE(NetProgressCommandMsg)
 inline DEFINE_PACKET_DELETE(NetRunAheadCommandMsg)
 inline DEFINE_PACKET_DELETE(NetRunAheadMetricsCommandMsg)
 inline DEFINE_PACKET_DELETE(NetWrapperCommandMsg)
@@ -2803,19 +2803,7 @@ NetCommandMsg * NetPacket::readDisconnectVoteMessage(UnsignedByte *data, Int &i)
 	return msg;
 }
 
-/**
- * Reads the Progress data.  Which is the slot number of the player being disconnected.
- */
-NetCommandMsg * NetPacket::readProgressMessage(UnsignedByte *data, Int &i) {
-	NetProgressCommandMsg *msg = newInstance(NetProgressCommandMsg);
-
-	UnsignedByte percentage = 0;
-	memcpy(&percentage, data + i, sizeof(UnsignedByte));
-	i += sizeof(UnsignedByte);
-	msg->setPercentage(percentage);
-
-	return msg;
-}
+// readProgressMessage is defined in NetPacket_read.cpp.
 
 // readLoadCompleteMessage is defined in NetPacket_read.cpp.
 
