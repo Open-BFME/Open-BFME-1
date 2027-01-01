@@ -12,7 +12,7 @@ public:
 extern int g_bfmeFirstEB;
 int g_bfmeSecondEB;
 int g_bfmeThirdEB;
-int g_bfmeFourthEB;
+extern int g_bfmeFourthEB;
 extern int g_bfmeFifthEB;
 extern "C" float __identifier("?rva01346DD8@@3IA");
 #define g_bfmeStencilDepthRef __identifier("?rva01346DD8@@3IA")
