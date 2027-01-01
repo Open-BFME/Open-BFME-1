@@ -13070,7 +13070,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?CompactLiterals_Remap@CProgram@D3DXShader@@AAEJPAI0I@Z,,0x00A6DC6B,132,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactOutputs@CProgram@D3DXShader@@IAEJXZ,,0x00A725E6,645,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_Begin@CProgram@D3DXShader@@IAEJPAU_D3DXCP_DATA@2@II@Z,,0x00A783BD,1710,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?CompactPool_End@CProgram@D3DXShader@@IAEJPAU_D3DXCP_DATA@2@@Z,,0x00A6EE85,156,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_Map@CProgram@D3DXShader@@AAEIPAU_D3DXCP_DATA@2@III@Z,,0x00A6E96E,252,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_Process@CProgram@D3DXShader@@IAEJPAU_D3DXCP_DATA@2@H@Z,,0x00A78A6B,1675,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactPool_Read@CProgram@D3DXShader@@AAEJPAU_D3DXCP_DATA@2@IH@Z,,0x00A7817D,537,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?CompareRegister@D3DXShader@@YGHIIPBX@Z,,0x00A6BD97,127,game/Libraries/Source/D3DX9/D3DXShaderFreeBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EvalUint@CParse@D3DXShader@@IAEJPAVCNode@2@PAI@Z,,0x00A82D93,85,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Restore@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8B3AD,159,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompactPool_End@CProgram@D3DXShader@@IAEJPAU_D3DXCP_DATA@2@@Z,,0x00A6EE85,156,game/Libraries/Source/D3DX9/CProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
