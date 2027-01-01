@@ -134749,9 +134749,6 @@ _d3dx_inflate_blocks_free@8,,0x00ACFEC3,51,inputs/vendor/d3dx9/d3dx9.lib,matched
 _d3dx_inflate_blocks_new@12,,0x00ACF6F9,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
 _d3dx_inflate_blocks_reset@12,,0x00ACF693,102,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
 _d3dx_inflate_blocks_sync_point@4,,0x00ACFF29,15,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_codes@12,,0x00AD45A3,1367,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infcodes.obj
-_d3dx_inflate_codes_free@8,,0x00AD4AFA,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infcodes.obj
-_d3dx_inflate_codes_new@20,,0x00AD4570,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infcodes.obj
 _d3dx_inflate_set_dictionary@12,,0x00ACFEF6,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
 _d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
@@ -173637,3 +173634,6 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?bfmeGet@Gen_0092C9D0@@QBE?AVBfmeHandleCX@@HH@Z,,0x0092C9D0,41,game/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,matched,verified home copy from game/GameEngine/Source/Common/Bfme5FiftyFive.cpp; 0x0092CA90 calls the pass/stage getter using the four-byte handle at +0x74;model=gpt-6;host=laptop
 ?bfmeGet@Gen_00929290@@QBE?AVBfmeHandleCX@@H@Z,,0x00929290,36,game/GameEngine/Source/Common/Bfme5MeshMatDescGetTexture.cpp,matched,verified home copy from game/GameEngine/Source/Common/Bfme5FiftySeven.cpp; 0x00929A20 and 0x0096EE60 call this indexed handle getter with array pointer at +8;model=gpt-6;host=laptop
 ?bfmeGet@Gen_00929260@@QBE?AVBfmeHandleCX@@H@Z,,0x00929260,36,game/GameEngine/Source/Common/Bfme5MeshMatDescGetTexture.cpp,matched,verified home copy from game/GameEngine/Source/Common/Bfme5FiftyTwo.cpp; 0x009299D0 calls this indexed handle getter with array pointer at +8;model=gpt-6;host=laptop
+_d3dx_inflate_codes_new@20,,0x00AD4570,51,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 51B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
+_d3dx_inflate_codes@12,,0x00AD45A3,1367,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 1367B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
+_d3dx_inflate_codes_free@8,,0x00AD4AFA,17,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 17B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
