@@ -3,6 +3,7 @@
 
 #include "Rva89ACB0Holder.h"
 extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva00899500HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);

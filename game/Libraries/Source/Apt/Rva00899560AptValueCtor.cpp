@@ -2,7 +2,7 @@
 #include "Rva89A110DeletingDestructorThunk.h"
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);

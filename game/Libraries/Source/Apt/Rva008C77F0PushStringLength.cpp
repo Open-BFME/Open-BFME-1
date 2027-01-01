@@ -13,7 +13,7 @@ extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?link@Rva008D2A20Node@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00891840Zero@@QBEHXZ")() throw(...);
@@ -88,7 +88,7 @@ public:
 	unsigned int m_flags;
 	__forceinline AptValue(int type);
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, AptValue, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot01, AptValue, "?Release@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, AptValue, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void tableSlot03() = 0;
 	virtual void tableSlot04() = 0;

@@ -27,7 +27,7 @@ extern "C" void __identifier("?invoke@Rva0089A3C0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva0089A3D0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z")() throw(...);
 extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
@@ -77,7 +77,7 @@ protected:
 	unsigned int m_flags;
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, BfmeBaseKind17, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot01, BfmeBaseKind17, "?Release@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, BfmeBaseKind17, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void tableSlot03() = 0;
 	virtual void tableSlot04() = 0;

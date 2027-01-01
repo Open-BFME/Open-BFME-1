@@ -6,7 +6,7 @@
 // pinned as ??1Q4Sub00C9CC70@@QAE@XZ.
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "?release@Rva00899560Value@@UAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891840Zero@@QBEHXZ" )() throw( ... );
@@ -51,7 +51,7 @@ public:
 	virtual ~Rva008D5780Root() {}
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( rva008D5780RootSlot01, Rva008D5780Root, "?release@Rva00899560Value@@UAEXXZ" )
+	BFME_TABLE_SLOT( rva008D5780RootSlot01, Rva008D5780Root, "?Release@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( rva008D5780RootSlot02, Rva008D5780Root, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void rva008D5780RootSlot03() = 0;
 	virtual void rva008D5780RootSlot04() = 0;

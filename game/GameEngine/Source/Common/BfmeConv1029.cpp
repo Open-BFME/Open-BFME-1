@@ -115,7 +115,7 @@ void BfmeE1029::bfmeGo1029E(char *s, int n)
 
 // Globals this unit owns, read from the retail image.
 extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")() throw(...);
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
@@ -140,7 +140,7 @@ extern "C" void __identifier("??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z")() thr
 extern "C" void * bfmeVftTB[19] =
 {
 	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
-	(void *)__identifier("?release@Rva00899560Value@@UAEXXZ"),
+	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
@@ -163,7 +163,7 @@ extern "C" void * bfmeVftTB[19] =
 extern "C" void * bfmeVftTG[19] =
 {
 	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
-	(void *)__identifier("?release@Rva00899560Value@@UAEXXZ"),
+	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
@@ -186,7 +186,7 @@ extern "C" void * bfmeVftTG[19] =
 extern "C" void * bfmeVft1029A[19] =
 {
 	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
-	(void *)__identifier("?release@Rva00899560Value@@UAEXXZ"),
+	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),

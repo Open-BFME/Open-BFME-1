@@ -7,7 +7,7 @@
 // Retail table at VA 0x01136AF8: 19 slots, ending before 0x01136B44.
 // Keep each witnessed ILT target symbolic so the table relocates with the image.
 extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")();
-extern "C" void __identifier("?release@Rva00899560Value@@UAEXXZ")();
+extern "C" void __identifier("?Release@AptValue@@UAEXXZ")();
 extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")();
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")();
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")();
@@ -27,7 +27,7 @@ extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")();
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")();
 extern "C" void *bfmeVft008B5880[] = {
     reinterpret_cast<void *>(&__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")),
-    reinterpret_cast<void *>(&__identifier("?release@Rva00899560Value@@UAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?Release@AptValue@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?invoke@Rva00891810Object@@QAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")),
     reinterpret_cast<void *>(&__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")),
