@@ -22,3 +22,9 @@ void AptString::slotAt08()
 		++((EAStringData *)&g_rva012D5298Empty)->refCount;
 	}
 }
+
+// RVA 0x008A9890, slot 3.
+int AptString::slotAt0C()
+{
+	return 0;
+}
