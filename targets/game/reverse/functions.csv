@@ -134736,14 +134736,6 @@ _d3dx_deflateInit_@16,,0x00AAE889,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendo
 _d3dx_deflateParams@12,,0x00AAE5F7,177,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _d3dx_deflateReset@4,,0x00AAE588,111,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _d3dx_deflateSetDictionary@12,,0x00AAD521,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_inflate@8,,0x00AAEA1A,867,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateEnd@4,,0x00AAE8E8,61,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateInit2_@16,,0x00AAE925,223,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateInit_@12,,0x00AAEA04,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateReset@4,,0x00AAE8A9,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateSetDictionary@12,,0x00AAED7D,117,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateSync@4,,0x00AAEDF2,175,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflateSyncPoint@4,,0x00AAEEA1,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
 _d3dx_zError@4,,0x00ACF64E,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\zutil.obj
 _deflate,,0x008233E0,656,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflateCopy,,0x00823730,423,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
@@ -173637,3 +173629,11 @@ _huft_build@40,,0x00AD4B0B,895,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,
 _d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 121B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
 _d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 250B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
 _d3dx_inflate_trees_fixed@20,,0x00AD4FFD,49,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 49B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
+_d3dx_inflateReset@4,,0x00AAE8A9,63,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 63B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateEnd@4,,0x00AAE8E8,61,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 61B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateInit2_@16,,0x00AAE925,223,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 223B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateInit_@12,,0x00AAEA04,22,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 22B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflate@8,,0x00AAEA1A,867,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 867B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateSetDictionary@12,,0x00AAED7D,117,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 117B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateSync@4,,0x00AAEDF2,175,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 175B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_inflateSyncPoint@4,,0x00AAEEA1,37,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 37B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56

@@ -5996,3 +5996,11 @@ In D3DXInflateBlocks.cpp, keep the four independent LOADIN reads
 in n, b, p, k order. The default LOAD macro swaps two reloads in the
 1868-byte inflate_blocks dispatch under VC7.1 /O1 /Oi /Gz.
 Check the resulting register choices in the block decoder. Leave the common zlib headers alone.
+
+### Field reuse at a null check before a call
+
+For the first blocks test in D3DXInflate.cpp (inflateEnd and
+inflateSyncPoint), read the field through a volatile-qualified
+internal_state pointer. VC7.1 then reloads the pointer for the
+call argument. Qualifying the whole stream would affect unrelated
+reads. Confirm both the compare and the push against the original.
