@@ -137,3 +137,28 @@ renamed, because two things have to change first:
 Thirty-four files use the placeholder name. The second constructor at
 0x008928D0 (38 bytes, two arguments, no registry insert) belongs to the
 same step.
+
+## Slot names the BFME 1 WorldBuilder proves
+
+`worldbuilder.exe` (workshop 1.03) is built from the same Apt sources with
+asserts compiled in. Two asserts spell a virtual call and the code in front
+of them shows the table offset:
+
+- `pWithStkTop->ContainsNativeHashVirtual() && pWithStkTop->getHasClass()`:
+  at VA 0x00D91664 `call [edx+0x24]`, result tested as a byte; at VA
+  0x00D9166F `call [eax+0x1C]`, result tested as an int.
+- `pTemp->canCreateScriptObject() && pTemp->ContainsNativeHashVirtual()`
+  (VA 0x00DB75BC) and `pSuperClass->ContainsNativeHashVirtual() &&
+  pSubClass->ContainsNativeHashVirtual()` (VA 0x00DBCC86, 0x00DBCC91):
+  `call [reg+0x24]`, byte result.
+
+So slot 7 (offset 0x1C, int) is `getHasClass` and slot 9 (offset 0x24,
+bool) is `ContainsNativeHashVirtual`. The retail bodies agree: the base
+returns 0 and false, the override in the table at VA 0x01136058 returns
+bit 8 of the word at +0x1C and true. Const-ness is not visible in either
+image.
+
+The names are not applied. The pre-commit naming check accepts a real name
+for a placeholder only from the naming lane, `ea_evidence.csv` or an existing
+header, and an assert expression is none of those. The slots stay
+`slotAt1C` and `slotAt24`; this section is the lead for the naming lane.
