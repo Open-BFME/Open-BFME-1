@@ -73,16 +73,15 @@ public:
 protected:
 	__forceinline AptValue(int type)
 	{
-		unsigned int flags = (((m_flags & ~0x3f) | type) & 0xf000803f) | 0x8000;
-		m_flags = flags;
+		m_flags = (((m_flags & ~0x3f) | type) & 0xf000803f) | 0x8000;
 		if (type != 0x1c && type != 0xa)
 		{
-			m_flags = flags | 0x40000000;
+			m_flags |= 0x40000000;
 			queueRelease();
 		}
 		else
 		{
-			m_flags = flags & 0xbfffffff;
+			m_flags &= 0xbfffffff;
 		}
 	}
 };

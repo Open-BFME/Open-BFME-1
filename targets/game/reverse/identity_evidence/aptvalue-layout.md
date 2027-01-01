@@ -50,6 +50,25 @@ apart.
   list, slot 3 (0x008A4C70, zero), slot 4 (0x008A4C80, zero with `ret 4`)
   and slot 13 (0x008A4C90, which calls the destructor 0x008A4CC0 and frees
   12 bytes). Built from the header, all of these reproduce retail.
+- **String.** The table at VA 0x011367C8 belongs to a 16-byte value of
+  type 1: the constructor at RVA 0x008A9B00 stores the base table, type 1,
+  queues the value, stores this table, points the string at +8 at the
+  shared empty block (VA 0x012D5298) and clears the link at +0xC. The
+  table overrides slot 2 (0x008A9BE0) and slot 12 (0x008A9B90), which push
+  the value on the free list at VA 0x01338478 and drop a string whose
+  capacity is above 0x21; slot 3 (0x008A9890, zero); slot 4 (0x008A98A0,
+  null); slot 10 (0x008AB0E0, the string's member lookup); and slot 13
+  (0x008A9B60), which calls the destructor at 0x008A9830 and frees 16
+  bytes. Built from `AptValue/AptString.h`, the constructor, destructor,
+  deleting destructor and slots 2, 3, 4 and 12 reproduce retail. The
+  WorldBuilder image carries `AptValue/AptString.h` and an assert on
+  `AptVFT_StringValue`; the class name AptString follows the pattern of
+  the three classes below and the BFME 2 rebuild (a lead), and is not
+  itself spelled in either image.
+- **Constructor form.** The string constructor is out of line and has the
+  base constructor inline. It reproduces retail only when the base
+  constructor updates `m_flags` in place, without a local copy; the three
+  factories reproduce retail with either form.
 - **Class names.** The BFME 1 WorldBuilder image carries the header paths
   `..\..\include\apt\AptValue/AptInteger.h`, `AptValue/AptBoolean.h` and
   `AptValue/AptFloat.h`, each beside an assert on `getVtblIndex() ==
