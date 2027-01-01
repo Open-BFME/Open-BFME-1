@@ -77,7 +77,7 @@ inline DEFINE_PACKET_DELETE(NetAckBothCommandMsg)
 inline DEFINE_PACKET_DELETE(NetAckStage1CommandMsg)
 inline DEFINE_PACKET_DELETE(NetAckStage2CommandMsg)
 inline DEFINE_PACKET_DELETE(NetChatCommandMsg)
-inline DEFINE_PACKET_DELETE(NetCommandMsg)
+DEFINE_PACKET_DELETE(NetCommandMsg)
 inline DEFINE_PACKET_DELETE(NetCommandRef)
 inline DEFINE_PACKET_DELETE(NetDestroyPlayerCommandMsg)
 inline DEFINE_PACKET_DELETE(NetDisconnectChatCommandMsg)
@@ -2807,10 +2807,7 @@ NetCommandMsg * NetPacket::readDisconnectVoteMessage(UnsignedByte *data, Int &i)
 
 // readLoadCompleteMessage is defined in NetPacket_read.cpp.
 
-NetCommandMsg * NetPacket::readTimeOutGameStartMessage(UnsignedByte *data, Int &i) {
-	NetCommandMsg *msg = newInstance(NetCommandMsg);
-	return msg;
-}
+// readTimeOutGameStartMessage is defined in NetPacket_read.cpp.
 
 NetCommandMsg * NetPacket::readWrapperMessage(UnsignedByte *data, Int &i) {
 	NetWrapperCommandMsg *msg = newInstance(NetWrapperCommandMsg);
