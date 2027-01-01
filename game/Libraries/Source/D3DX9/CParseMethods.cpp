@@ -24,9 +24,19 @@ namespace D3DXShader
         D3DXSCOPE_DUMMY = 0
     };
 
+    enum _D3DXTYPE_TEMPLATE
+    {
+        D3DXTT_DUMMY = 0
+    };
+
     enum _D3DXCOMPONENT_TYPE
     {
         D3DXCT_DUMMY = 0
+    };
+
+    enum _D3DXEXPR_OP
+    {
+        D3DXEO_DUMMY = 0
     };
 
     struct D3DXTOKEN
@@ -103,7 +113,11 @@ namespace D3DXShader
             int m_i10;
             unsigned int m_u10;
         }; // +0x10
-        unsigned int m_u14;    // +0x14
+        union
+        {
+            unsigned int m_u14;
+            CNode *m_p14;
+        }; // +0x14
         union
         {
             unsigned int m_u18;
@@ -116,7 +130,8 @@ namespace D3DXShader
             CNode *m_pNode20;
             unsigned int m_u20;
         }; // +0x20
-        unsigned char m_pad24[0x0c];
+        unsigned char m_pad24[0x08];
+        unsigned int m_u2c;    // +0x2c
         D3DXTOKEN m_token;     // +0x30
 
     protected:
@@ -126,6 +141,8 @@ namespace D3DXShader
         virtual void Dummy0();
         virtual CNode *Clone();
 
+        static CNode * __stdcall Copy(CNode *pNode);
+
         static void *operator new(unsigned int size)
         {
             return s_pAlloc->Alloc(size, 16);
@@ -134,6 +151,8 @@ namespace D3DXShader
         friend class CNodeList;
         friend class CNodeStatement;
         friend class CNodeArray;
+        friend class CNodeType;
+        friend class CNodeExpression;
     };
 
     inline void *CNodeScope::operator new(unsigned int size)
@@ -195,6 +214,32 @@ namespace D3DXShader
         operator CNode *() { return reinterpret_cast<CNode *>(this); }
     };
 
+    class CNodeType
+    {
+    public:
+        unsigned char m_pad00[0x24];
+
+        static void *operator new(unsigned int size)
+        {
+            return CNode::s_pAlloc->Alloc(size, 16);
+        }
+        CNodeType(_D3DXTYPE_TEMPLATE eTemplate, _D3DXCOMPONENT_TYPE eType, unsigned int uRows, unsigned int uCols, unsigned long uFlags);
+        operator CNode *() { return reinterpret_cast<CNode *>(this); }
+    };
+
+    class CNodeExpression
+    {
+    public:
+        unsigned char m_pad00[0x50];
+
+        static void *operator new(unsigned int size)
+        {
+            return CNode::s_pAlloc->Alloc(size, 16);
+        }
+        CNodeExpression(CNode *pType, _D3DXEXPR_OP eOp, CNode *pArg0, CNode *pArg1, int bLValue, const D3DXTOKEN *pToken);
+        operator CNode *() { return reinterpret_cast<CNode *>(this); }
+    };
+
     class CTErrors
     {
     public:
@@ -209,6 +254,29 @@ namespace D3DXShader
         CTErrors m_errors; // +0x18
     };
 
+    struct D3DXTOKEN_FULL
+    {
+        unsigned int m_d[8];
+    };
+
+    class CNodeUsage
+    {
+    public:
+        unsigned char m_pad00[0x10];
+        D3DXTOKEN_FULL m_token; // +0x10
+    };
+
+    class CNodeScopeFull
+    {
+    public:
+        unsigned char m_pad00[0x10];
+        unsigned int m_uKind;   // +0x10
+        const char *m_szName;   // +0x14
+        CNode *m_pDeclsList;    // +0x18
+        CNodeDecl *m_pDecls;    // +0x1c
+        CNodeScopeFull *m_pParent; // +0x20
+    };
+
     class CParse
     {
     protected:
@@ -216,7 +284,9 @@ namespace D3DXShader
         CCompiler *m_pCompiler; // +0x04
         unsigned char m_pad08[0x08];
         CNodeScope *m_pScope;   // +0x10
-        unsigned char m_pad14[0x0c];
+        CNode *m_pUsageStack;   // +0x14
+        unsigned int m_bInFunc; // +0x18
+        unsigned int m_pad1c;
         D3DXTOKEN m_token;      // +0x20
         unsigned char m_pad2c[0x14];
         int m_bError;           // +0x40
@@ -230,6 +300,7 @@ namespace D3DXShader
         CNode *TypeDim(CNode *pType, CNode *pDim);
         CNode *StructDecl(CNode *pType, CNode *pId);
         CNode *Stmt(CNode *pNode);
+        CNode *DiscardStmt();
         CNode *Eval(CNode *pNode);
         long EvalUint(CNode *pNode, unsigned int *pOut);
         CNode *ScalarExpr(CNode *pNode);
@@ -239,6 +310,14 @@ namespace D3DXShader
         int IsNumeric(CNode *pNode);
         int IsPartiallyLiteral(CNode *pNode);
         long PushScope(_D3DXSCOPE_TYPE eType, const char *szName);
+        long PopScope();
+        long AddDeclTree(CNodeScope *pScope, CNode *pNode);
+        long PushUsageType(CNode *pNode);
+        long ApplyUsage(CNode *pDst, CNode *pSrc);
+        long CombineUsages(CNode *pDst, CNode *pSrc);
+        long MakeTypeConst(CNode *pNode, int bConst);
+        CNode *VectorType(CNode *pType, CNode *pDim);
+        void __cdecl Error(const char *szFormat, ...);
         void __cdecl Error(D3DXTOKEN *pToken, unsigned int uCode, const char *szFormat, ...);
         void __cdecl Warning(D3DXTOKEN *pToken, unsigned int uCode, const char *szFormat, ...);
         void __cdecl FatalError(D3DXTOKEN *pToken, unsigned int uCode, const char *szFormat, ...);
@@ -438,5 +517,112 @@ namespace D3DXShader
         if (!pNode || pNode->m_type != 9)
             return 0;
         return pNode->m_u10 == 0;
+    }
+
+    unsigned int CParse::TypeSize(CNode *pType)
+    {
+        unsigned int uSize = 0;
+        while (pType && pType->m_type == 1)
+        {
+            uSize += TypeSize(pType->m_p08);
+            pType = pType->m_p0c;
+        }
+        if (!pType)
+            return uSize;
+        switch (pType->m_type)
+        {
+        case 6:
+            return uSize + TypeSize(pType->m_p18);
+        case 8:
+            return uSize + TypeSize(pType->m_p10) * pType->m_u14;
+        case 9:
+            return uSize + pType->m_u18 * pType->m_u1c;
+        case 11:
+            return uSize + TypeSize(pType->m_pNode20);
+        default:
+            FatalError(0, 0, "internal error: unknown node");
+            return 0;
+        }
+    }
+
+    long CParse::PushUsageType(CNode *pNode)
+    {
+        CNodeList *pList = new CNodeList(0, m_pUsageStack, "UsageType");
+        if (!pList)
+        {
+            NonNull(0);
+            return 0x8007000e;
+        }
+        m_pUsageStack = *pList;
+        if (!pNode)
+            return 0;
+        CNode *pCopy = CNode::Copy(pNode);
+        pList->m_p08 = pCopy;
+        if (!pCopy)
+        {
+            NonNull(0);
+            return 0x8007000e;
+        }
+        long hr = ApplyUsage(pCopy, pCopy->m_p18);
+        if (hr < 0)
+            return hr;
+        reinterpret_cast<unsigned char *>(pCopy)[0x11] &= 0xf1;
+        return 0;
+    }
+
+    long CParse::CombineUsages(CNode *pDst, CNode *pSrc)
+    {
+        if (pDst->m_u10 & pSrc->m_u10)
+            Error(&m_token, 0xbe8, "duplicate usages specified");
+        if (pDst->m_p14 && pSrc->m_p14)
+        {
+            *reinterpret_cast<D3DXTOKEN_FULL *>(&m_token) = reinterpret_cast<CNodeUsage *>(pSrc->m_p14)->m_token;
+            Error("syntax error");
+        }
+        pDst->m_u10 |= pSrc->m_u10;
+        if (!pDst->m_p14 && pSrc->m_p14)
+        {
+            pDst->m_p14 = CNode::Copy(pSrc->m_p14);
+            if (!pDst->m_p14)
+                return 0x8007000e;
+        }
+        return 0;
+    }
+
+    long CParse::MakeTypeConst(CNode *pNode, int bConst)
+    {
+        if (!pNode)
+            return 0;
+        switch (pNode->m_type)
+        {
+        case 1:
+            while (pNode && pNode->m_type == 1)
+            {
+                MakeTypeConst(pNode->m_p08, bConst);
+                pNode = pNode->m_p0c;
+            }
+            if (pNode)
+                MakeTypeConst(pNode, bConst);
+            break;
+        case 6:
+            MakeTypeConst(pNode->m_p18, bConst);
+            break;
+        case 8:
+            MakeTypeConst(pNode->m_p10, bConst);
+            break;
+        case 9:
+            if (bConst)
+                reinterpret_cast<unsigned char *>(pNode)[0x21] |= 2;
+            else
+                reinterpret_cast<unsigned char *>(pNode)[0x21] &= ~2;
+            break;
+        case 11:
+            MakeTypeConst(pNode->m_pNode20, bConst);
+            break;
+        default:
+            FatalError(0, 0, "internal error: unknown node");
+            break;
+        }
+        return 0;
     }
 }
