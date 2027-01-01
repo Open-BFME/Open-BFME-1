@@ -1,3 +1,2 @@
 # /alternatename aliases whose target is not the body at the alias's pinned address
 # (tools/alias_guard.py). Shrink-only: fix the alias, never add a line. 'source: A=B'.
-game/GameEngine/Source/GameLogic/System/GameLogicDestructorThunk.cpp: ??1Rva00387480IntList@@QAE@XZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

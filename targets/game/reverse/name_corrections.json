@@ -29140,5 +29140,15 @@
   "after_sha256": "4f66d7f14beb32efcf352c1a0e915afc607d11c74b4af8ab5330843c230897b4",
   "evidence": "targets/game/reverse/identity_evidence/shroudmanager-library.md",
   "reason": "The ledger row at 0x008F8C20 takes the name of its body in the shroud manager library. The old name stood on a class named after the address and said nothing of the function; the new one keeps the address because the original name is not proven."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/System/GameLogicDestructorThunk.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/System/GameLogicDestructorThunk.cpp",
+  "old_name": "m_node",
+  "new_name": "m_value",
+  "before_sha256": "fe896970846f795ece9aef36d699527bbcd1ff5e117f20b31c858991994d2fd3",
+  "after_sha256": "9a57131633c564e77e47dd0bd9c5782910bcc847e2f04f3f419a7d07bab3ecd7",
+  "evidence": "targets/game/reverse/identity_evidence/00387480-gamelogic-list-destructor.md",
+  "reason": "Not a rename. m_node was the sentinel pointer of the removed Rva00387480IntList view, which STLport's own _M_node replaces; the checker pairs it with the value of the new element type."
  }
 ]

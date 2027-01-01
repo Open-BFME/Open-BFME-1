@@ -9399,7 +9399,6 @@ name,address,notes
 ??1Rva00364980HeapElement@@QAE@XZ,0x000257ED,REL32 wide heap element destructor target from 0x00363D6A
 ??1Rva00365B40Record@@QAE@XZ,0x000257ED,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00365B40 calls; autopin
 ??1Rva003691A0OwnedRecord@@QAE@XZ,0x00024DB6,retail clean C++ delete loop calls the bounded 0x003691A0 record destructor through this ILT thunk
-??1Rva00387480IntList@@QAE@XZ,0x00387480,Open-BFME5 address-qualified typed STLport int-list-base destructor; complete 66B body walks sentinel links and deallocates 0x0C-byte int nodes; target ILT 0x0000CD1F
 ??1Rva00387FB0IntVector@@QAE@XZ,0x00387FB0,Open-BFME5 address-qualified typed three-pointer int-vector base destructor; complete 45B body uses +0x00 and +0x08 and dispatches scalar/deallocate at 0x80; target ILT 0x000392AC
 ??1Rva003894E0HashMap@@QAE@XZ,0x003894E0,Open-BFME5 address-qualified typed STLport int-key hash-map destructor; complete distinct 126B body reads bucket pointers and dispatches scalar/deallocate at 0x80; target ILT 0x0003711E
 ??1Rva0038E950HashMap@@QAE@XZ,0x0038E950,Open-BFME5 address-qualified typed STLport int-key hash-map destructor; complete 126B body reads bucket pointers at +0x04 and +0x0C and dispatches 0x80-byte release; target ILT 0x00039590

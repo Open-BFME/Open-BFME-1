@@ -64,11 +64,14 @@ extern "C" void __identifier("?update@Rva0038DA10GameLogic@@UAEXH@Z")() throw(..
 #include <list>
 #include "../../Common/System/snapshot.h"
 
-// The +0x4C member is the concrete STLport list<int> whose out-of-line base
-// destructor is the retail 0x00387480 body.  Keep the vendor instantiation in
-// this production TU so its object symbol is available to the address-qualified
-// ledger row below without retaining the old generated tgrid owner.
-template class _STL::_List_base<int, _STL::allocator<int> >;
+// The list at GameLogic +0x4C holds four-byte values of unproven type. Its
+// base destructor is retail's own copy at 0x00387480; list<int> names the
+// identical copy at 0x0020ACD0, so the element type carries the address.
+struct Rva00387480Value
+{
+	int m_value;
+};
+template class _STL::_List_base<Rva00387480Value, _STL::allocator<Rva00387480Value> >;
 
 extern void __cdecl setFPMode(void);                    // retail 0x008FC4C0
 
@@ -354,20 +357,7 @@ struct RvaIntListNode
 	int m_value;
 };
 
-// Address-qualified ledger identity for the concrete STLport list<int> member
-// at GameLogic +0x4C.  Its exact body is the vendor _List_base<int> dtor; the
-// alternatename preserves the authentic member-dtor call in GameLogic while
-// the vendor instantiation supplies the sole emitted implementation.
-class Rva00387480IntList
-{
-public:
-	~Rva00387480IntList(void);
-
-private:
-	RvaIntListNode *m_node;
-};
-
-#pragma comment(linker, "/alternatename:??1Rva00387480IntList@@QAE@XZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ")
+typedef _STL::_List_base<Rva00387480Value, _STL::allocator<Rva00387480Value> > Rva00387480IntList;
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
