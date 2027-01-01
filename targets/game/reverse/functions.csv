@@ -12972,7 +12972,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Clone@BaseHeightMapRenderObjClass@@UBEPAVRenderObjClass@@XZ,,0x006C7620,3,game/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,matched,Primary BaseHeightMap vtable slot 2 ILT 0x00014D3A routes to this NDEBUG null Clone body
 ?Clone@Bitmap2DObjClass@@UBEPAVRenderObjClass@@XZ,,0x00956610,96,game/Libraries/Source/WWVegas/WW3D2/Bitmap2DObjClone.cpp,matched,Open-BFME5 clean C++ BFME bitmap clone
 ?Clone@BumpEnvTextureMapperClass@@UBEPAVTextureMapperClass@@XZ,,0x0096A500,71,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
-?Clone@CD3DXSkinInfo@@UAGJPAPAUID3DXSkinInfo@@@Z,,0x00A11884,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Clone@CameraClass@@UBEPAVRenderObjClass@@XZ,,0x00932B50,96,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,RenderObjClass +0x34 (camera shim)
 ?Clone@ClassicEnvironmentMapperClass@@UBEPAVTextureMapperClass@@XZ,,0x009213E0,48,game/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,matched,
 ?Clone@EdgeMapperClass@@UBEPAVTextureMapperClass@@XZ,,0x00966410,31,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
@@ -14909,7 +14908,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetAssetUsageFromMap@@YA?AVAsciiString@@V1@@Z,,0x0066DE50,211,game/GameEngine/Source/GameNetwork/FileTransfer_GetAssetUsageFromMap.cpp,matched,Authentic ZH FileTransfer assetusage.txt path builder using recovered AsciiString return ABI base-path helper and by-value format overload; exact C++ 211/211 bytes.
 ?GetBaseFileFromFile@@YA?AVAsciiString@@V1@@Z,,0x0066D540,276,game/GameEngine/Source/GameNetwork/FileTransfer_GetBaseFileFromFile.cpp,matched,Authentic ZH FileTransfer basename-without-extension helper using recovered AsciiString layout reverse search and buffer construction; exact C++ 276/276 bytes.
 ?GetBasePathFromPath@@YA?AVAsciiString@@V1@@Z,,0x0066D260,276,game/GameEngine/Source/GameNetwork/FileTransfer_GetBasePathFromPath.cpp,matched,Authentic ZH FileTransfer directory-prefix helper using recovered AsciiString layout reverse search and buffer construction; exact C++ 276/276 bytes.
-?GetBoneInfluence@CD3DXSkinInfo@@UAGJKPAKPAM@Z,,0x00A058C9,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetBuffer@FrameGrabClass@@QAEPAJXZ,,0x00958600,38,game/Libraries/Source/WWVegas/WW3D2/FrameGrabClassGetBuffer.cpp,matched,matched WW3D movie capture caller and FrameGrab buffered-frame layout establish accessor identity; exact retail call reaches the address-derived flush body at 0x00958570
 ?GetBufferSizeNeededForCommand@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067F2E0,268,game/GameEngine/Source/GameNetwork/NetPacket_GetBufferSizeNeededForCommand.cpp,matched,per-command-type size dispatcher; six arms reach ledgered Get*CommandSize helpers and the rest are retail six-byte constant helpers inlined after the jump table was built
 ?GetCPUBenchTime@W3DShaderManager@@SAMXZ,,0x007179E0,175,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,matched,
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?IsEqual@CNodeFunction@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68D11,187,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?PrependElement@?$CMeshStatus@G$00$0PPPP@@@AAEXG@Z,,0x00A0AA52,76,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?MarkAsProcessed@?$CMeshStatus@I$0A@$0?0@@QAEXI@Z,,0x00A1149B,101,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetBoneInfluence@CD3DXSkinInfo@@UAGJKPAKPAM@Z,,0x00A058C9,100,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Clone@CD3DXSkinInfo@@UAGJPAPAUID3DXSkinInfo@@@Z,,0x00A11884,126,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

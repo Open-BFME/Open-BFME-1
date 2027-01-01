@@ -1,4 +1,6 @@
 // cl: /O1 /Op /MD
+#include <string.h>
+#pragma intrinsic(memcpy, memset, strlen)
 
 struct D3DXMATRIX {
     float m[4][4];
@@ -59,12 +61,33 @@ int __stdcall BValidMeshDecl(const _D3DVERTEXELEMENT9* const pDecl, char* pszErr
 long __stdcall D3DXFVFFromDeclaratorEx(const _D3DVERTEXELEMENT9* pDeclarator, unsigned long* pFVF, int bAllowMultiStream);
 void __stdcall CopyDecls(_D3DVERTEXELEMENT9* pDest, const _D3DVERTEXELEMENT9* pSrc);
 
+struct ID3DXSkinInfo {
+    virtual long __stdcall QueryInterface(const void* riid, void** ppvObj) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+    virtual long __stdcall SetBoneInfluence(unsigned long bone, unsigned long numInfluences, const unsigned long* vertices, const float* weights) = 0;
+    virtual long __stdcall SetBoneVertexInfluence(unsigned long boneNum, unsigned long influenceNum, float weight) = 0;
+    virtual unsigned long __stdcall GetNumBoneInfluences(unsigned long bone) = 0;
+    virtual long __stdcall GetBoneInfluence(unsigned long bone, unsigned long* vertices, float* weights) = 0;
+    virtual long __stdcall GetBoneVertexInfluence(unsigned long boneNum, unsigned long influenceNum, float* pWeight, unsigned long* pVertexNum) = 0;
+    virtual long __stdcall GetMaxVertexInfluences(unsigned long* maxVertexInfluences) = 0;
+    virtual unsigned long __stdcall GetNumBones() = 0;
+    virtual long __stdcall FindBoneVertexInfluenceIndex(unsigned long boneNum, unsigned long vertexNum, unsigned long* pInfluenceIndex) = 0;
+    virtual long __stdcall SetBoneName(unsigned long Bone, const char* pName) = 0;
+    virtual const char* __stdcall GetBoneName(unsigned long Bone) = 0;
+    virtual long __stdcall SetBoneOffsetMatrix(unsigned long Bone, const D3DXMATRIX* pBoneTransform) = 0;
+};
+
+extern "C" long __stdcall D3DXCreateSkinInfo(unsigned long NumVertices, const _D3DVERTEXELEMENT9* pDeclaration, unsigned long NumBones, ID3DXSkinInfo** ppSkinInfo);
+
 class CBone {
 public:
+    CBone();
     ~CBone();
     unsigned long m_cInfluences;
-    unsigned char m_pad0[8];
-    const char* m_szName;
+    unsigned long* m_pVertices;
+    float* m_pWeights;
+    char* m_szName;
     D3DXMATRIX m_matOffset;
 };
 
@@ -103,7 +126,7 @@ public:
     virtual const char* __stdcall GetBoneName(unsigned long Bone);
     virtual long __stdcall SetBoneOffsetMatrix(unsigned long Bone, const D3DXMATRIX* pBoneTransform);
     virtual D3DXMATRIX* __stdcall GetBoneOffsetMatrix(unsigned long Bone);
-    virtual long __stdcall Clone(CD3DXSkinInfo** ppSkinInfo);
+    virtual long __stdcall Clone(ID3DXSkinInfo** ppSkinInfo);
     virtual long __stdcall Remap(unsigned long NumVertices, unsigned long* pVertexRemap);
     virtual long __stdcall SetFVF(unsigned long FVF);
     virtual long __stdcall SetDeclaration(const _D3DVERTEXELEMENT9* pDeclaration);
@@ -185,6 +208,28 @@ public:
         ID3DXBuffer** ppBoneCombinationTable,
         ID3DXMesh** ppMesh);
 };
+
+long __stdcall CD3DXSkinInfo::GetBoneInfluence(unsigned long bone, unsigned long* vertices, float* weights) {
+    if (bone < m_cBones) {
+        memcpy(vertices, m_rgBones[bone].m_pVertices, m_rgBones[bone].m_cInfluences * sizeof(unsigned long));
+        memcpy(weights, m_rgBones[bone].m_pWeights, m_rgBones[bone].m_cInfluences * sizeof(float));
+        return 0;
+    }
+    return (long)0x8876086c;
+}
+
+long __stdcall CD3DXSkinInfo::Clone(ID3DXSkinInfo** ppSkinInfo) {
+    long hr = D3DXCreateSkinInfo(m_pad0, m_pDeclaration, m_cBones, ppSkinInfo);
+    if (hr < 0) {
+        return hr;
+    }
+    for (unsigned long i = 0; i < m_cBones; i++) {
+        (*ppSkinInfo)->SetBoneInfluence(i, m_rgBones[i].m_cInfluences, m_rgBones[i].m_pVertices, m_rgBones[i].m_pWeights);
+        (*ppSkinInfo)->SetBoneName(i, m_rgBones[i].m_szName);
+        (*ppSkinInfo)->SetBoneOffsetMatrix(i, &m_rgBones[i].m_matOffset);
+    }
+    return 0;
+}
 
 CD3DXSkinInfo::~CD3DXSkinInfo() {
     if (m_rgBones) {
