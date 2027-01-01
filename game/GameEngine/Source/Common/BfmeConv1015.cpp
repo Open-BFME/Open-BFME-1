@@ -90,11 +90,20 @@ public:
 	virtual int bfmeTry1015(int a, int b);
 };
 
+extern "C" void __identifier("?slotAt28@AptObject@@UAEHHH@Z")() throw(...);
+
 class BfmeM1015
 {
 public:
 	void bfmeGo1015M(int a, int b);
-	int bfmeFallback1015(int a, const char **b);
+	// The base's slot 10, AptObject::slotAt28, called without the table.
+	__forceinline int bfmeFallback1015(int a, int b)
+	{
+		struct __single_inheritance Body {};
+		union { void (*symbol)(); int (Body::*member)(int, int); } call;
+		call.symbol = &__identifier("?slotAt28@AptObject@@UAEHHH@Z");
+		return (reinterpret_cast<Body *>(this)->*call.member)(a, b);
+	}
 
 	char m_bfmePad[0x20];
 	BfmeSub1015 *m_bfmeSub;
@@ -103,7 +112,7 @@ public:
 void BfmeM1015::bfmeGo1015M(int a, int b)
 {
 	if (m_bfmeSub->bfmeTry1015(a, b) == 0)
-		bfmeFallback1015(a, (const char **)b);
+		bfmeFallback1015(a, b);
 }
 
 // The 0x012F12CC singleton is DisplayStringManager *TheDisplayStringManager,

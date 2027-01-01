@@ -5,6 +5,11 @@ class Rva0089CC10Object { public: int get() const; };
 
 class BfmeS1238 { public: BfmeS1238 *bfmeAt1238B(int index); };
 
+extern "C" int __cdecl strcmp(const char *a, const char *b);
+
+// Set by the builtin registration (RVA 0x0089ABC0).
+int g_bfmeRegisterClass1015 = 0;
+
 int AptObject::slotAt0C()
 {
 	return ((Rva0089CC10Object *)&m_members)->get() + m_interfaceCount;
@@ -40,4 +45,11 @@ void AptObject::slotAt20(int value)
 bool AptObject::slotAt24()
 {
 	return true;
+}
+
+// The name argument is a string whose characters start eight bytes into
+// its block.
+int AptObject::slotAt28(int self, int name)
+{
+	return strcmp(*(const char **)name + 8, "registerClass") == 0 ? g_bfmeRegisterClass1015 : 0;
 }
