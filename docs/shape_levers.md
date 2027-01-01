@@ -6012,3 +6012,14 @@ with two byte arms can keep a byte type in C++. Make the C integer
 promotions explicit for d_code and MAX. Check the zero extensions
 in both arms and in each inlined caller. Keeping the change local
 avoids affecting other builds of the bundled compression sources.
+
+### STLport bucket subscripts in SelectionTranslator
+
+VC7.1 can emit a different out-of-line vector<void*> subscript even
+when the inlined indexing in the caller is correct. In the translation
+unit for 0x005B8520, specialize both const and mutable subscripts using
+a local iterator initialized from _M_start. Limit
+`#pragma optimize("g",off)` to the two definitions and restore the original options afterwards.
+Verify the two 32-byte copies at 0x0082B250 and 0x0082B270 as well as
+the 4578-byte selection caller. Recheck the link census because a
+matching caller alone does not prove which copy will be selected.

@@ -362,12 +362,6 @@ extern "C" void __cdecl __identifier( "??1BfmeHelperYS@@QAE@XZ" )()
 {
 	__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" )();
 }
-extern "C" void __cdecl __identifier( "??0?$hash_map@HUGen_t_005b84c0_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_005b84c0_p12cd@@@_STL@@@3@@_STL@@QAE@XZ" )();
-// ??0?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??0?$hash_map@H_NU?$hash@H@_STL@@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBH_N@_STL@@@2@@_STL@@QAE@XZ" )()
-{
-	__identifier( "??0?$hash_map@HUGen_t_005b84c0_p12cd@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUGen_t_005b84c0_p12cd@@@_STL@@@3@@_STL@@QAE@XZ" )();
-}
 extern "C" void __cdecl __identifier( "?m@Gen_00489260@@QAEXXZ" )();
 // ??1Rva0001AA9BMultiBase@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
 extern "C" void __cdecl __identifier( "??1Rva0001AA9BMultiBase@@UAE@XZ" )()

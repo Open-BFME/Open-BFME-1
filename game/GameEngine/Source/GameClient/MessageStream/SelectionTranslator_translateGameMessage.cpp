@@ -428,7 +428,24 @@ template <> struct hash<ObjectID> { size_t operator()(ObjectID key) const { retu
 typedef std::hash_map<Int, Bool> Rva005B8520SelectedIDs;
 
 namespace _STL {
-extern template hash_map<Int, Bool, hash<Int>, equal_to<Int>, allocator<pair<const Int, Bool> > >::hash_map();
+// Match STLport's out-of-line vector<void*> subscripts from dll_main.cpp
+// while keeping the hash table's inlined bucket access. begin() is _M_start.
+#pragma optimize("g",off)
+template <> __forceinline void*& vector<void*>::operator[](size_t n)
+{
+    iterator first = this->_M_start;
+    return *(first + n);
+}
+template <> __forceinline void* const& vector<void*>::operator[](size_t n) const
+{
+    const_iterator first = this->_M_start;
+    return *(first + n);
+}
+#pragma optimize("",on)
+extern template void vector<void*>::reserve(size_t);
+extern template void vector<void*>::_M_fill_insert(void**, size_t, void* const&);
+
+template hash_map<Int, Bool, hash<Int>, equal_to<Int>, allocator<pair<const Int, Bool> > >::hash_map();
 }
 typedef char Rva005B8520MapSize[sizeof(Rva005B8520SelectedIDs)==20?1:-1];
 
@@ -452,23 +469,12 @@ public:
 };
 static __forceinline Rva005B8520Stream *selectionStream() { return (Rva005B8520Stream *)TheMessageStream; }
 // ?translateGameMessage@SelectionTranslator@@UAE?AW4GameMessageDisposition@@PBVGameMessage@@@Z
-// Thing::isKindOf (retail 0x000A2CF0) and the override walk (0x00087A80) only
-// read memory. Retail's compiler could see both, which is what keeps the
-// containing object in a register across the call in the selection loop.
-struct Rva005B8520Override
-{
-	void *m_vtable;
-	const Rva005B8520Override *m_nextOverride;
-	Int m_unreconstructed_08[48];
-	UnsignedInt m_kindof[3];
-	const Rva005B8520Override *getFinal() const { if (m_nextOverride) return m_nextOverride->getFinal(); return this; }
-	Bool isKindOf(KindOfType t) const { return (m_kindof[(UnsignedInt)t>>5]&(1<<((UnsignedInt)t&31)))!=0; }
-};
+// As in Thing_isKindOf.cpp, the BFME template kind bits start at +0xC8.
+// Keep the override walk visible so the selection loop can retain the
+// containing object across this read-only call.
 inline __declspec(noinline) Bool Thing::isKindOf(KindOfType t) const
 {
-	const Rva005B8520Override *thingTemplate=((const Rva005B8520Override *const *)this)[1];
-	if (thingTemplate!=NULL && thingTemplate->m_nextOverride) thingTemplate=thingTemplate->m_nextOverride->getFinal();
-	return thingTemplate->isKindOf(t);
+    return m_template->isKindOf(t);
 }
 // Declared only: the never-taken call makes the list iterator live in memory,
 // as in retail.
