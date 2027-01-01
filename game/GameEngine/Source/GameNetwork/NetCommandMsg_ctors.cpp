@@ -157,6 +157,7 @@ NetPlayerLeaveCommandMsg::NetPlayerLeaveCommandMsg() : NetCommandMsg()
 class NetDestroyPlayerCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDestroyPlayerCommandMsg();
 	NetDestroyPlayerCommandMsg();
 	void setPlayerIndex(UnsignedInt v);
 	UnsignedInt getPlayerIndex();
