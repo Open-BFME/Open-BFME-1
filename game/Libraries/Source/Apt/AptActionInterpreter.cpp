@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionSetTarget2(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -4635,7 +4636,10 @@ void __cdecl bfmePopKeep(BfmeStackB4 *stack)
 Rva8CCCE0Value *rva8CC570Resolve(void *, void *, void *);
 struct Rva008CD210State { int m_00; int m_04; Rva8CD130Value **m_08; };
 struct Rva008CD210Context { unsigned m_00; void *m_04; Rva8CCCE0Value *m_08; unsigned m_0C; };
-void resolveTopName008CD210(Rva008CD210State *state, Rva008CD210Context *context) {
+void AptActionInterpreter::_FunctionAptActionSetTarget2(AptActionInterpreter *interpreter, LocalContextT *localContext)
+{
+	Rva008CD210State *state = (Rva008CD210State *)interpreter;
+	Rva008CD210Context *context = (Rva008CD210Context *)localContext;
  Rva8CD130Value *top=state->m_08[state->m_00-1];
  Rva8CD130String name;
  top->getName(&name);

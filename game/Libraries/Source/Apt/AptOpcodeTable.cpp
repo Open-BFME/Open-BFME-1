@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionSetTarget2(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStartDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionToggleQuality(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -146,7 +147,6 @@ void stackSubstring008C7950(Stack008C7950 *);
 void bfmeGo1217(BfmeA1217 *, const unsigned char **);
 void Rva008CD050(Rva8CD130State *, Rva8CD130Context *);
 void rva8CD130NamedDispatch(Rva8CD130State *, Rva8CD130Context *);
-void resolveTopName008CD210(Rva008CD210State *, Rva008CD210Context *);
 void Rva008C7C80(Rva008C7C80State *);
 void rva8CD2F0GetProperty(Rva8CD2F0State *, Rva8CD2F0Context *);
 void rva8CD3F0RouteDispatch(Rva8CD3F0State *, Rva8CD3F0Context *);
@@ -269,7 +269,7 @@ Op g_Va012D5A68[186] =
 	(Op)&rva8CD130NamedDispatch,	// 0x1D
 	0,	// 0x1E
 	0,	// 0x1F
-	(Op)&resolveTopName008CD210,	// 0x20
+	(Op)&AptActionInterpreter::_FunctionAptActionSetTarget2,	// 0x20
 	(Op)&Rva008C7C80,	// 0x21
 	(Op)&rva8CD2F0GetProperty,	// 0x22
 	(Op)&rva8CD3F0RouteDispatch,	// 0x23
