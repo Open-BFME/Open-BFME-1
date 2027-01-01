@@ -1,6 +1,3 @@
-// Five more: the counted handle taken from a two-dimensional table in two
-// classes, a global accumulator, an unlink, and a third saturating counter.
-
 class BfmeThingCX
 {
 public:
@@ -47,22 +44,6 @@ private:
 
 // ?bfmeGet@Gen_009292E0@@QBE?AVBfmeHandleCX@@HH@Z
 BfmeHandleCX Gen_009292E0::bfmeGet(int row, int column) const
-{
-	return m_bfmeSlots[column + row * 2];
-}
-
-class Gen_0092C9D0
-{
-public:
-	BfmeHandleCX bfmeGet(int row, int column) const;
-
-private:
-	int m_bfmeHead[29];					// +0x00
-	BfmeHandleCX m_bfmeSlots[8];				// +0x74
-};
-
-// ?bfmeGet@Gen_0092C9D0@@QBE?AVBfmeHandleCX@@HH@Z
-BfmeHandleCX Gen_0092C9D0::bfmeGet(int row, int column) const
 {
 	return m_bfmeSlots[column + row * 2];
 }
