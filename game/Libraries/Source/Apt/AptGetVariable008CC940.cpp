@@ -123,17 +123,17 @@ public:
 	Rva00899770 *m_next;
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
 	static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
 	static void operator delete(void *, unsigned int);
-	Rva008A9B00();
+	AptString();
 
 	void *m_vptr;
 	unsigned int m_flags;
 	BfmeStringData3AF0 *m_data;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 class AptValue;
@@ -306,7 +306,7 @@ static __forceinline Rva00899770 *pooledString()
 			((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
 		return (Rva00899770 *)node;
 	}
-	return (Rva00899770 *)new Rva008A9B00;
+	return (Rva00899770 *)new AptString;
 }
 
 typedef void (__cdecl *NotifyString)(const char *);

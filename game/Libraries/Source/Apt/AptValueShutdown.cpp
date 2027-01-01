@@ -43,7 +43,7 @@ class Rva89A540Derived; extern Rva89A540Derived *g_Va013379AC;
 struct Rva00899C20Registry; extern Rva00899C20Registry *g_Va013387D8;
 struct BfmeMap1024; extern BfmeMap1024 *g_bfmeMap1024;
 class Rva89AA20Derived; extern Rva89AA20Derived *g_Va01337A00;
-class Rva008A9B00; extern Rva008A9B00 *g_Va013379F0;
+class AptString; extern AptString *g_Va013379F0;
 extern int g_bfmeB1038;
 class BfmeA1029;
 extern BfmeA1029 *g_Va013379EC;

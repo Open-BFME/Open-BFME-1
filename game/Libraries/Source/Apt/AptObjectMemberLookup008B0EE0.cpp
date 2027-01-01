@@ -161,27 +161,27 @@ class Rva008B2EA0Node {
   public:
     void append(void *);
 };
-class Rva008A9B00 {
+class AptString {
   public:
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
     static void operator delete(void *, unsigned);
-    Rva008A9B00();
+    AptString();
     void *m_vtable;
     unsigned m_flags;
     BfmeStrVKI m_string;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-__forceinline Rva008A9B00 *pooledString() {
-    Rva008A9B00 *v = (Rva008A9B00 *)g_rva01338478NodeHead;
+__forceinline AptString *pooledString() {
+    AptString *v = (AptString *)g_rva01338478NodeHead;
     if (v) {
         g_rva01338478NodeHead = (Rva008C3B60Node *)v->m_next;
         g_rva01337810GcRoots->addPooled(v);
         if (v->m_string.m_data != (BfmeStringData3AF0 *)&g_rva012D5298Empty)
             ((BfmeStrVKK *)&v->m_string)->bfmeTruncVKK(0);
     } else
-        v = new Rva008A9B00;
+        v = new AptString;
     return v;
 }
 struct Rva8BB1A0Bounds {
@@ -367,7 +367,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
         Rva008B0EE0State *state = owner->field50;
         switch (word->value) {
         case 1: {
-            Rva008A9B00 *v = pooledString();
+            AptString *v = pooledString();
             switch (state->field38) {
             case 0:
                 ((Rva008A9A70 *)v)->set(g_013385D8);
@@ -412,7 +412,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
             return pooled(Rva013387D0, (int)state->field2c);
         case 12: {
             ((Rva008AD750StringBinding *)state)->refresh((Rva8CD130Value *)owner);
-            Rva008A9B00 *v = pooledString();
+            AptString *v = pooledString();
             v->m_string = state->field18;
             return (Rva00899560Value *)v;
         }
@@ -427,13 +427,13 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
                 owner->refresh();
             return pooled(Rva008AF330Head, state->field44);
         case 16: {
-            Rva008A9B00 *v = pooledString();
+            AptString *v = pooledString();
             ((Rva008B2EA0Node *)v)->append((void *)"dynamic");
             return (Rva00899560Value *)v;
         }
         case 17:
             if (state->field1c.m_data != (BfmeStringData3AF0 *)&g_rva012D5298Empty) {
-                Rva008A9B00 *v = pooledString();
+                AptString *v = pooledString();
                 v->m_string = state->field1c;
                 return (Rva00899560Value *)v;
             }
@@ -511,7 +511,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
     case 12: {
         BfmeStrVKI text;
         bfmeNormalizeEVF(owner, &text);
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         v->m_string = text;
         result = (Rva00899560Value *)v;
         goto text12;
@@ -605,12 +605,12 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
     case 122:
         return nativeFunction(g_01338324, (int)&aptSetNextKey008AECC0);
     case 14: {
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         v->m_string = owner->field0c;
         return (Rva00899560Value *)v;
     }
     case 16: {
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         BfmeStrVKI text;
         bfmeResetEVF(owner, &text);
         ((Rva008B2EA0Node *)v)->append((char *)text.m_data + 8);

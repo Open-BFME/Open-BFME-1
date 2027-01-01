@@ -125,8 +125,8 @@ extern Rva00899FC0 *g_Va0133842C;
 extern "C" void __identifier("?aptSetField008B7260@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")() throw(...);
 #define Va00CB7260 __identifier("?aptSetField008B7260@@YAPAVAptValue@@PAURva008B6D70Obj@@H@Z")
 extern Rva00899FC0 *g_Va01338430;
-extern "C" void __identifier("?formatStringValue008B72B0@@YAPAVRva008A9B00@@PAVRva008B6880@@@Z")() throw(...);
-#define Va00CB72B0 __identifier("?formatStringValue008B72B0@@YAPAVRva008A9B00@@PAVRva008B6880@@@Z")
+extern "C" void __identifier("?formatStringValue008B72B0@@YAPAVAptString@@PAVRva008B6880@@@Z")() throw(...);
+#define Va00CB72B0 __identifier("?formatStringValue008B72B0@@YAPAVAptString@@PAVRva008B6880@@@Z")
 extern Rva00899FC0 *g_Va01338434;
 extern "C" void __identifier("?Rva008B6B10Get@@YAPAVAptValue@@XZ")() throw(...);
 #define Va00CB6B10 __identifier("?Rva008B6B10Get@@YAPAVAptValue@@XZ")

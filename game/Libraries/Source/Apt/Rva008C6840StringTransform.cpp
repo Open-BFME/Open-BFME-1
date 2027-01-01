@@ -58,10 +58,10 @@ public:
     BfmeStrVKJ *bfmeAssignVKJ(const BfmeStrVKJ &other);
 };
 extern void (__cdecl *TheBfmeFree)(void *, unsigned int);
-class Rva008A9B00
+class AptString
 {
 public:
-    Rva008A9B00();
+    AptString();
     void *operator new(unsigned bytes) { return Rva008C5D70Alloc(bytes); }
     // Retail EH state 0 pushes 16 and the allocation pointer, calls 00891A80,
     // the six-byte jump through callback VA 01337830, then removes eight bytes.
@@ -72,13 +72,13 @@ public:
     void *m_unknown00;
     unsigned m_flags;
     BfmeStringData3AF0 *m_data;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 struct Rva00899560Pool
 {
     int m_capacity, m_count;
     void **m_items;
-    __forceinline void addPooled(Rva008A9B00 *object)
+    __forceinline void addPooled(AptString *object)
     {
         int index = m_count;
         int *count = &m_count;
@@ -94,11 +94,11 @@ struct Rva00899560Pool
 extern Rva00899560Pool *g_rva01337810GcRoots;
 // The Apt global node free list at 0x01338478, defined once by
 // game/GameEngine/Source/Common/Data/Rva01338478.cpp.  These bodies keep their
-// own view of a node (Rva008A9B00) and reach the next link through it.
+// own view of a node (AptString) and reach the next link through it.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&rva01338478FreeHead() {
-    return *(Rva008A9B00 **)&g_rva01338478NodeHead;
+static __forceinline AptString *&rva01338478FreeHead() {
+    return *(AptString **)&g_rva01338478NodeHead;
 }
 struct Rva008AE770Stack { int field00; };
 extern Rva008AE770Stack Rva008AE770TheStack;
@@ -108,9 +108,9 @@ namespace Rva008C54A0
 void method(Rva8CD130String *text);
 }
 
-Rva008A9B00 *rva008C6840StringTransform()
+AptString *rva008C6840StringTransform()
 {
-    Rva008A9B00 *result = rva01338478FreeHead();
+    AptString *result = rva01338478FreeHead();
     if (result)
     {
         rva01338478FreeHead() = result->m_next;
@@ -119,7 +119,7 @@ Rva008A9B00 *rva008C6840StringTransform()
             ((BfmeStrVKK *)&result->m_data)->bfmeTruncVKK(0);
     }
     else
-        result = new Rva008A9B00;
+        result = new AptString;
     {
         Rva8CD130Value *value = (*(Rva8CD130Value ***)((char *)&Rva008AE770TheStack + 8))[Rva008AE770TheStack.field00 - 1];
         unsigned type = value->m_flags & 0x3f;

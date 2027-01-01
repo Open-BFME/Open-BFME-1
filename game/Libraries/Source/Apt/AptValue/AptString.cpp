@@ -7,6 +7,16 @@
 // its argument. Its own name is not known; it is called through this view.
 class Rva0089E1E0 { public: unsigned char cmp(int n); };
 
+// RVA 0x008A9B00. The base constructor and the string's are inline.
+AptString::AptString() : AptValue(1), m_next(0)
+{
+}
+
+// RVA 0x008A9830; the deleting form at 0x008A9B60 is the compiler's.
+AptString::~AptString()
+{
+}
+
 // RVA 0x008A9BE0, slot 2: back onto the free list. A string that grew
 // past 0x21 characters of capacity is dropped for the shared empty one.
 void AptString::slotAt08()

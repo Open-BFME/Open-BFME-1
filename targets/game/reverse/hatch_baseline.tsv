@@ -1099,23 +1099,23 @@ address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013
 address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va013386E4	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
 address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133870C	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
 address_global	game/Libraries/Source/Apt/Rva0089ABC0RegisterBuiltins.cpp	g_Va0133873C	3	allow=53a7bb9d8f091f1195055537f0fc6658d49d4aa6
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A20	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A28Index	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379AC	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B4	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C4	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379CC	9	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379EC	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F8	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379FC	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A00	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A2C	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387B0	3	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
-address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387D8	2	allow=87e49e807ba6d8e08109bc94cb8814a59377b885
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A20	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Rva01337A28Index	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379AC	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B0	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B4	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379B8	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C4	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379C8	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379CC	9
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379EC	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F0	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379F8	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013379FC	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A00	2
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va01337A2C	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387B0	3
+address_global	game/Libraries/Source/Apt/Rva0089BBF0InitGlobals.cpp	g_Va013387D8	2
 address_global	game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp	g_Rva0107301CEmptyString	2
 address_global	game/Libraries/Source/Benchmark/nbench1.c	g_Rva0107301CEmptyString	9
 address_global	game/Libraries/Source/DirtySock/ProtoSSLParseCertificate.c	g_Rva0112C9C8	4

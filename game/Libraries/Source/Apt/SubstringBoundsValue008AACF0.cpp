@@ -52,21 +52,21 @@ class BfmeStrVKK { public: void bfmeTruncVKK(unsigned n); };
 struct Rva008AE770Stack { int field00; };
 extern Rva008AE770Stack Rva008AE770TheStack;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
-class Rva008A9B00 {
+class AptString {
 public:
-    __declspec(nothrow) Rva008A9B00();
+    __declspec(nothrow) AptString();
     __forceinline void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
     void *m_unknown00;
     unsigned int m_flags;
     Rva8CD130String m_string;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 // 0x01337810: the Apt GC-root registry vector pointer, defined in
 // game/Libraries/Source/Apt/Apt.cpp. The view type below is this TU's own.
 struct Rva00899560Pool {
     int m_capacity, m_count;
     void **m_entries;
-    __forceinline void add(Rva008A9B00 *obj) {
+    __forceinline void add(AptString *obj) {
         int index = m_count;
         if (index >= m_capacity) { obj->m_flags &= ~0x40000000u; return; }
         m_entries[index] = obj;
@@ -81,9 +81,9 @@ extern Rva008C3B60Node *g_rva01338478NodeHead;
 // so the reinterpret_cast below compiles to the same mov.
 extern AptValue *g_bfmeFallbackDB;
 
-__forceinline Rva008A9B00 *acquire008AACF0() {
-    Rva008A9B00 *result;
-    Rva008A9B00 *obj = (Rva008A9B00 *)g_rva01338478NodeHead;
+__forceinline AptString *acquire008AACF0() {
+    AptString *result;
+    AptString *obj = (AptString *)g_rva01338478NodeHead;
     if (obj) {
         g_rva01338478NodeHead = (Rva008C3B60Node *)obj->m_next;
         g_rva01337810GcRoots->add(obj);
@@ -91,17 +91,17 @@ __forceinline Rva008A9B00 *acquire008AACF0() {
             ((BfmeStrVKK *)&obj->m_string)->bfmeTruncVKK(0);
         result = obj;
     } else {
-        Rva008A9B00 *fresh = new Rva008A9B00;
+        AptString *fresh = new AptString;
         result = fresh;
     }
     return result;
 }
 
-Rva008A9B00 *substringBoundsValue008AACF0(Rva8CD130Value *value, int count) {
+AptString *substringBoundsValue008AACF0(Rva8CD130Value *value, int count) {
     Rva8CD130String text;
     int start = -1;
     int length = 9999999;
-    if (!count) return (Rva008A9B00 *)g_bfmeFallbackDB;
+    if (!count) return (AptString *)g_bfmeFallbackDB;
     if (count >= 1) start = (*(AptValue ***)((char *)&Rva008AE770TheStack + 8))[Rva008AE770TheStack.field00 - 1]->toInteger();
     if (count >= 2) length = (*(AptValue ***)((char *)&Rva008AE770TheStack + 8))[Rva008AE770TheStack.field00 - 2]->toInteger();
     if (start > length) { int swap = length; length = start; start = swap; }
@@ -109,7 +109,7 @@ Rva008A9B00 *substringBoundsValue008AACF0(Rva8CD130Value *value, int count) {
     if (length < 0) length = 0;
     if (start > length) { int swap = length; length = start; start = swap; }
     value->getName(&text);
-    Rva008A9B00 *obj = acquire008AACF0();
+    AptString *obj = acquire008AACF0();
     obj->m_string = reinterpret_cast<const Rva8CD130String &>(
         ((const EAStringC *)&text)->utf8Mid0089FBC0(start, length - start));
     return obj;

@@ -132,15 +132,15 @@ struct Rva008C3B60Node
 	Rva008C3B60Node *m_next;
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
 
 	void *m_vptr;
 	unsigned int m_flags;
 	BfmeStringData3AF0 *m_data;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 // 0x01337810: the Apt GC-root registry vector pointer, defined in
@@ -215,9 +215,9 @@ Rva008C3B60Node *rva008AA130(BfmeHostEAW *first, int count)
 	else
 	{
 		void *raw = Rva008C5D70Alloc(0x10);
-		Rva008A9B00 *fresh;
+		AptString *fresh;
 		if (raw != 0)
-			fresh = new (raw) Rva008A9B00();
+			fresh = new (raw) AptString();
 		else
 			fresh = 0;
 		node = (Rva008C3B60Node *)fresh;
@@ -264,9 +264,9 @@ Rva008C3B60Node *rva008AA2B0(int unused, int count)
 	else
 	{
 		void *raw = Rva008C5D70Alloc(0x10);
-		Rva008A9B00 *fresh;
+		AptString *fresh;
 		if (raw != 0)
-			fresh = new (raw) Rva008A9B00();
+			fresh = new (raw) AptString();
 		else
 			fresh = 0;
 		node = (Rva008C3B60Node *)fresh;

@@ -1,5 +1,5 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// ?rva8AAEC0MakeString@@YAPAVRva008A9B00@@PAVBfmeE1233@@@Z
+// ?rva8AAEC0MakeString@@YAPAVAptString@@PAVBfmeE1233@@@Z
 // Apt string-value factory at 0x008AAEC0: getName, utf8 map, recycle or new.
 
 struct AptStringBlock
@@ -78,15 +78,15 @@ public:
 	AptStringBlock *m_bfme00;
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	__declspec(nothrow) Rva008A9B00();
+	__declspec(nothrow) AptString();
 
 	void *m_vtable;
 	unsigned int m_flags;
 	AptStringBlock *m_string;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 inline void *operator new(unsigned int, void *p)
@@ -103,7 +103,7 @@ struct AptValueRegistry
  int m_capacity;
  int m_count;
  void **m_entries;
- __forceinline void addOrClear(Rva008A9B00 *obj)
+ __forceinline void addOrClear(AptString *obj)
 {
 	int index = m_count;
 	int cap = m_capacity;
@@ -117,16 +117,16 @@ struct AptValueRegistry
 }
 
 };
-Rva008A9B00 *rva8AAEC0MakeString(BfmeE1233 *source)
+AptString *rva8AAEC0MakeString(BfmeE1233 *source)
 {
 	BfmeUtf8String008A00C0 name;
 	((Rva8CD130Value *)source)->getName((Rva8CD130String *)&name);
 	name.map();
 
-	Rva008A9B00 *object = reinterpret_cast<Rva008A9B00 *>(g_rva01338478NodeHead);
+	AptString *object = reinterpret_cast<AptString *>(g_rva01338478NodeHead);
 	if (object)
 	{
-		g_rva01338478NodeHead = reinterpret_cast<Rva008C3B60Node *>(static_cast<Rva008A9B00 *>(object->m_next));
+		g_rva01338478NodeHead = reinterpret_cast<Rva008C3B60Node *>(static_cast<AptString *>(object->m_next));
 		reinterpret_cast<AptValueRegistry *>(g_rva01337810GcRoots)->addOrClear(object);
 		if (object->m_string != rva012D5298Block())
 			((BfmeStrVKK *)&object->m_string)->bfmeTruncVKK(0);
@@ -134,9 +134,9 @@ Rva008A9B00 *rva8AAEC0MakeString(BfmeE1233 *source)
 	else
 	{
 		void *raw = Rva008C5D70Alloc(0x10);
-		Rva008A9B00 *fresh;
+		AptString *fresh;
 		if (raw)
-			fresh = new (raw) Rva008A9B00;
+			fresh = new (raw) AptString;
 		else
 			fresh = 0;
 		object = fresh;

@@ -10127,7 +10127,7 @@ name,address,notes
 ??3Gen_uws960_008979b0@@SAXPAXI@Z,0x008979B0,gen-uw-pin dtor target read from the retail funclet bytes
 ??3Rva00803080Request@@SAXPAXI@Z,0x007F0190,FESL Rva00803080Request sized delete alias of Gen007F0190
 ??3Rva00899F00Base@@SAXPAXI@Z,0x008A3160,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched HeaderedDeleteOperators.cpp body; retail funclet 00C5A5F3 call rel32 targets 0x008A3160
-??3Rva008A9B00@@SAXPAXI@Z,0x00891A80,opaque sized deallocation of Rva008A9B00; retail 008C7950 unwind state1 at 00C59E08 and 008C9B70 states0/2 at 00C59F10/00C59F27 push16 then allocation pointer and caller pop8; 00891A80 tail-forwards through callback VA01337830
+??3AptString@@SAXPAXI@Z,0x00891A80,opaque sized deallocation of AptString; retail 008C7950 unwind state1 at 00C59E08 and 008C9B70 states0/2 at 00C59F10/00C59F27 push16 then allocation pointer and caller pop8; 00891A80 tail-forwards through callback VA01337830
 ??3Rva008B2EF0@@SAXPAXI@Z,0x008B2B10,resolve Rva008B2F50PropertyLookup.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclets 00C58AE4/00C58B02/00C58B2F/00C58B7A call rel32 targets 0x008B2B10
 ??3Rva008B38D0@@SAXPAXI@Z,0x008C47A0,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C5A5A0 call rel32 targets 0x008C47A0
 ??3Rva008B4630@@SAXPAXI@Z,0x008C46E0,resolve Rva008D0080CreateObject.cpp local class view sized delete to the matched Q2IndirectPairDispatch.cpp body; retail funclet 00C5A582 call rel32 targets 0x008C46E0
@@ -16735,8 +16735,8 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?append@Rva003BABE0Owner@@QAEXPAVRva003BABE0Record@@@Z,0x0003F972,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x003BABE0 calls; autopin
 ?append@Rva003BAE20Owner@@QAEXPAVRva003BAE20Record@@@Z,0x0004A354,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x003BAE20 calls; autopin
 ?append@Rva008B2EA0Node@@QAEXPAX@Z,0x008927C0,thiscall append called by 0x008B2EA0
-?append@Rva008CF3C0State@@QAEXPAX0PAVBfmeStrVKI@@PAVRva008A9B00@@HHH@Z,0x008CC690,Address-derived alias for the Apt append helper at 0x008CC690. The matched parser calls and ret 0x1C prove the thiscall ABI with seven stack arguments.
-?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z,0x008CC690,seven-argument node append called once by the 0x008CF3C0 pair parser (thiscall ecx); callee identity ?d_008cc690@@YAXXZ
+?append@Rva008CF3C0State@@QAEXPAX0PAVBfmeStrVKI@@PAVAptString@@HHH@Z,0x008CC690,Address-derived alias for the Apt append helper at 0x008CC690. The matched parser calls and ret 0x1C prove the thiscall ABI with seven stack arguments.
+?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVAptString@@HHH@Z,0x008CC690,seven-argument node append called once by the 0x008CF3C0 pair parser (thiscall ecx); callee identity ?d_008cc690@@YAXXZ
 ?append@Rva8CD130State@@QAEXPAX0PAVRva8CD130String@@PAVRva8CD130Value@@HHH@Z,0x008CC690,address-derived Apt stack append helper called by 0x008CD130
 ?append@Rva8CD3F0State@@QAEXPAVRva8CD3F0Value@@PAXPAH0HHH@Z,0x008CC690,address-derived Apt stack append helper called by 0x008CD3F0
 ?append@Rva8CDA60State@@QAEXPAX00PAVRva8CDA60Value@@HHH@Z,0x008CC690,address-derived stack append helper called by 0x008CDA60

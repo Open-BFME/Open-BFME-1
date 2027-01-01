@@ -42,24 +42,24 @@ class Rva008B2EA0Node
 public:
     void append(void *text);
 };
-class Rva008A9B00
+class AptString
 {
 public:
-    Rva008A9B00();
+    AptString();
     void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
     void operator delete(void *, unsigned int);
     __forceinline void clearRegistered() { m_flags &= ~0x40000000; }
     void *m_vptr;
     unsigned m_flags;
     BfmeStringData3AF0 *m_block;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 struct BfmeRegistryKind1
 {
     int m_capacity;
     int m_count;
     void **m_entries;
-    __forceinline void addOrClear(Rva008A9B00 *obj)
+    __forceinline void addOrClear(AptString *obj)
     {
         int index = m_count;
         int *pcount = &m_count;
@@ -74,36 +74,36 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
 
-// ?aptCallbackString008A6100@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z
-Rva008A9B00 *aptCallbackString008A6100(KeyValuePairs00898D80 *src, int)
+// ?aptCallbackString008A6100@@YAPAVAptString@@PAVKeyValuePairs00898D80@@H@Z
+AptString *aptCallbackString008A6100(KeyValuePairs00898D80 *src, int)
 {
-    Rva008A9B00 *obj = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
     if (obj)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = obj->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(obj);
         if (obj->m_block != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&obj->m_block)->bfmeTruncVKK(0);
     }
     else
-        obj = new Rva008A9B00();
+        obj = new AptString();
     reinterpret_cast<Rva008B2EA0Node *>(obj)->append(const_cast<char *>(src->keyValuePairs00898D80().text()));
     return obj;
 }
 
-// ?aptCallbackString008A62A0@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z
-Rva008A9B00 *aptCallbackString008A62A0(KeyValuePairs00898D80 *src, int)
+// ?aptCallbackString008A62A0@@YAPAVAptString@@PAVKeyValuePairs00898D80@@H@Z
+AptString *aptCallbackString008A62A0(KeyValuePairs00898D80 *src, int)
 {
-    Rva008A9B00 *obj = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
     if (obj)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = obj->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(obj);
         if (obj->m_block != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&obj->m_block)->bfmeTruncVKK(0);
     }
     else
-        obj = new Rva008A9B00();
+        obj = new AptString();
     reinterpret_cast<Rva008B2EA0Node *>(obj)->append(const_cast<char *>(src->keyValuePairs00898D80().text()));
     return obj;
 }

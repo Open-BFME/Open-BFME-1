@@ -59,10 +59,10 @@ public:
 	Rva008CF3C0Block *m_block;
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
 
 	void *operator new(unsigned int bytes)
 	{
@@ -74,7 +74,7 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	Rva008CF3C0Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct BfmeRegistryKind1
@@ -83,7 +83,7 @@ struct BfmeRegistryKind1
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -122,7 +122,7 @@ void Rva008CF3C0State::parseAndAppend(void *owner, void *scope,
 	typedef char *(Rva008CF3C0State::*ParseFn)(char *, Rva008CF3C0String *,
 		Rva008CF3C0String *);
 	typedef void (Rva008CF3C0State::*AppendFn)(void *, void *,
-		Rva008CF3C0String *, Rva008A9B00 *, int, int, int);
+		Rva008CF3C0String *, AptString *, int, int, int);
 	union { void (*fn)(); ParseFn call; } parseThunk = { d_008c55b0 };
 	union { void (*fn)(); AppendFn call; } appendThunk = { d_008cc690 };
 
@@ -139,17 +139,17 @@ void Rva008CF3C0State::parseAndAppend(void *owner, void *scope,
 	{
 		if (name.m_block != &g_default012D5298)
 		{
-			Rva008A9B00 *node = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+			AptString *node = (*(AptString **)&g_rva01338478NodeHead);
 			if (node != 0)
 			{
-				(*(Rva008A9B00 **)&g_rva01338478NodeHead) = node->m_next;
+				(*(AptString **)&g_rva01338478NodeHead) = node->m_next;
 				((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(node);
 				if (node->m_block != &g_default012D5298)
 					((BfmeStrVKK *)&node->m_block)->bfmeTruncVKK(0);
 			}
 			else
 			{
-				node = new Rva008A9B00();
+				node = new AptString();
 			}
 
 			++value.m_block->m_ref;

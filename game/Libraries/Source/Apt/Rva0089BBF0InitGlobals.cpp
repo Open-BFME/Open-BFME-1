@@ -7,7 +7,7 @@
 // Rva00894800 in Apt.cpp. The original owner and name remain unknown.
 //
 // WHAT THE BYTES PROVE.
-//  * Three allocation policies.  Kind3, KindB, Rva008D2B10 and Rva008A9B00 are
+//  * Three allocation policies.  Kind3, KindB, Rva008D2B10 and AptString are
 //    allocated straight through the allocator pointer at 0x01337828; the
 //    registry values (0x18/0x20/0x24 bytes) go through the eight-byte-headered
 //    allocator inline (alloc(size + 8) + 8, then the list push at 0x00897300),
@@ -16,7 +16,7 @@
 //    new-expression cleanup: state 0 sized-frees 0x3C0 bytes through
 //    0x008979B0; states 1-6 go to the class operators delete at 0x00897790,
 //    0x008977F0, 0x00897850, 0x008978B0, 0x00897910 and 0x00897970; state 7
-//    frees 16 bytes through 0x00891A80 (the pinned Rva008A9B00 delete); states
+//    frees 16 bytes through 0x00891A80 (the pinned AptString delete); states
 //    8-14 all free 0x24 bytes through 0x00897670.  Kind3 and KindB get NO
 //    state, so from this TU their constructors cannot throw.
 //  * The 0x24-byte values are the standalone constructor at 0x00899FC0
@@ -227,16 +227,16 @@ public:
 	void bfmeTruncVKK(unsigned n);
 };
 
-class Rva008A9B00 : public Rva0089BBF0PlainNew
+class AptString : public Rva0089BBF0PlainNew
 {
 public:
-	Rva008A9B00();
+	AptString();
 	static void operator delete(void *storage, unsigned int size);
 
 	void *m_vptr;
 	unsigned m_flags;
 	Rva00891B80Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 class Rva0089BBF0Notify
@@ -245,8 +245,8 @@ public:
 	virtual void notify();
 };
 
-// ?addOrClear@Rva00899560Pool@@QAEXPAVRva008A9B00@@@Z present-unmatched (inlined at 0089BBF0, no separate address established)
-__forceinline void Rva00899560Pool::addOrClear(Rva008A9B00 *obj)
+// ?addOrClear@Rva00899560Pool@@QAEXPAVAptString@@@Z present-unmatched (inlined at 0089BBF0, no separate address established)
+__forceinline void Rva00899560Pool::addOrClear(AptString *obj)
 {
 	int index = m_count;
 	int *pcount = &m_count;
@@ -263,13 +263,13 @@ __forceinline void Rva00899560Pool::addOrClear(Rva008A9B00 *obj)
 
 // The Apt global node free list at 0x01338478, defined once by
 // game/GameEngine/Source/Common/Data/Rva01338478.cpp.  This body keeps its own
-// view of a node (Rva008A9B00) and reaches the next link through it, so the
-// cell is read and written as Rva008A9B00 * in place.
+// view of a node (AptString) and reaches the next link through it, so the
+// cell is read and written as AptString * in place.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&rva01338478FreeHead()
+static __forceinline AptString *&rva01338478FreeHead()
 {
-	return *(Rva008A9B00 **)&g_rva01338478NodeHead;
+	return *(AptString **)&g_rva01338478NodeHead;
 }
 
 extern void __cdecl Rva0089ABC0RegisterBuiltins();
@@ -282,8 +282,8 @@ class AptValue;
 extern AptValue *__cdecl rva008C4F90(void *, int);
 extern AptValue *__cdecl dup_008c66a0();
 extern AptValue *__cdecl rva008C6AD0(void *, int);
-Rva008A9B00 *rva008C6840StringTransform();
-Rva008A9B00 *rva008C6990StringTransform(void *unknown, int count);
+AptString *rva008C6840StringTransform();
+AptString *rva008C6990StringTransform(void *unknown, int count);
 
 // ---- globals written by the body ----------------------------------------
 
@@ -330,7 +330,7 @@ Rva00899C20Registry *g_Va013387D8 = 0;
 struct BfmeMap1024;
 BfmeMap1024 *g_bfmeMap1024 = 0;
 Rva89AA20Derived *g_Va01337A00 = 0;
-Rva008A9B00 *g_Va013379F0 = 0;
+AptString *g_Va013379F0 = 0;
 // Defining name at 0x00F37A28: the lazily built Apt global table, spelled
 // void* by the matched 0x00899800 body (Rva00899800TableSet.cpp).
 void *g_Rva01337A28Index = 0;
@@ -357,9 +357,9 @@ static __forceinline void rva0089BBF0ResetBits6to13(BfmeA1029 *value)
 	value->m_bits.setBit6();
 }
 
-static __forceinline Rva008A9B00 *rva0089BBF0CreateString()
+static __forceinline AptString *rva0089BBF0CreateString()
 {
-	Rva008A9B00 *string = rva01338478FreeHead();
+	AptString *string = rva01338478FreeHead();
 	if (string != 0)
 	{
 		rva01338478FreeHead() = string->m_next;
@@ -369,7 +369,7 @@ static __forceinline Rva008A9B00 *rva0089BBF0CreateString()
 		return string;
 	}
 
-	return new Rva008A9B00();
+	return new AptString();
 }
 
 // ---- the body -----------------------------------------------------------
@@ -395,7 +395,7 @@ void Rva0089BBF0InitGlobals()
 	Rva89AA20Derived *aa20 = new Rva89AA20Derived();
 	g_Va01337A00 = aa20;
 
-	Rva008A9B00 *string = rva0089BBF0CreateString();
+	AptString *string = rva0089BBF0CreateString();
 	g_Va013379F0 = string;
 	string->m_flags = (string->m_flags & 0xffffc03f) | 0x40;
 	((Rva0089BBF0Notify *)g_Va013379F0)->notify();

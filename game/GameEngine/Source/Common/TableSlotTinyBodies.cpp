@@ -207,12 +207,6 @@ extern "C" void __cdecl __identifier( "??1Rva008A3030SizedDeleting@@UAE@XZ" )()
 {
 	__identifier( "??1Rva008A2C80@@UAE@XZ" )();
 }
-extern "C" void __cdecl __identifier( "??1Rva008A9830@@UAE@XZ" )();
-// ??1Rva008A9B60SizedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "??1Rva008A9B60SizedDeleting@@UAE@XZ" )()
-{
-	__identifier( "??1Rva008A9830@@UAE@XZ" )();
-}
 extern "C" void __cdecl __identifier( "??1Rva008B2DF0TailBase@@UAE@XZ" )();
 // ??1Rva008B2F20HeaderedDeleting@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
 extern "C" void __cdecl __identifier( "??1Rva008B2F20HeaderedDeleting@@UAE@XZ" )()

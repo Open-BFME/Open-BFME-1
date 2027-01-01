@@ -1273,21 +1273,21 @@ struct Rva8CEE00Cursor;
 extern void (__cdecl *g_bfmeFreeDWF)(void *);
 extern void (__cdecl *g_bfmeSlot13VB)();
 typedef void *(__cdecl *ExternLookup)(const char *);
-class Rva008A9B00
+class AptString
 {
 public:
 	static void *operator new(unsigned bytes) { return Rva008C5D70Alloc(bytes); }
 	static void operator delete(void *, unsigned);
-	Rva008A9B00();
+	AptString();
 
 	void *m_vtable;
 	unsigned m_flags;
 	BfmeStrVKI m_text;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
-// ?addOrClear@Rva00899560Pool@@QAEXPAVRva008A9B00@@@Z absent-from-retail
+// ?addOrClear@Rva00899560Pool@@QAEXPAVAptString@@@Z absent-from-retail
 // (always inlined: retail has no standalone body for this helper)
-__forceinline void Rva00899560Pool::addOrClear(Rva008A9B00 *obj)
+__forceinline void Rva00899560Pool::addOrClear(AptString *obj)
 {
 	int index = m_count;
 	int *pcount = &m_count;
@@ -1327,13 +1327,13 @@ void rva8CDE50Continue(Rva8CEE00State *state, Rva8CEE00Cursor *cursor) {
             Rva8CD130Value *source=top;
             if (!top->isString()) source=source->m_indirect;
             void *buffer=reinterpret_cast<ExternLookup>(g_bfmeSlot13VB)(reinterpret_cast<const char *>(source->m_string.m_data)+8);
-            Rva008A9B00 *node=reinterpret_cast<Rva008A9B00 *&>(g_rva01338478NodeHead);
+            AptString *node=reinterpret_cast<AptString *&>(g_rva01338478NodeHead);
             if (node) {
-                reinterpret_cast<Rva008A9B00 *&>(g_rva01338478NodeHead)=node->m_next;
+                reinterpret_cast<AptString *&>(g_rva01338478NodeHead)=node->m_next;
                 g_rva01337810GcRoots->addOrClear(node);
                 if (node->m_text.m_data!=(AptStringHeader *)&g_rva012D5298Empty) reinterpret_cast<BfmeStrVKK *>(&node->m_text)->bfmeTruncVKK(0);
             } else {
-                node=new Rva008A9B00();
+                node=new AptString();
             }
             reinterpret_cast<Rva008B2EA0Node *>(node)->append(buffer);
             g_bfmeFreeDWF(buffer);
@@ -1395,7 +1395,7 @@ class Rva008CF3C0String;
 class Rva008CF3C0State {
 public:
     void parseAndAppend(void *, void *, Rva008CF3C0String *);
-    void append(void *owner, void *scope, Rva008CF3C0String *name, Rva008A9B00 *node, int a, int b, int c);
+    void append(void *owner, void *scope, Rva008CF3C0String *name, AptString *node, int a, int b, int c);
 };
 // 0x008A30C0 is ?rva008A30C0@Rva00899560Pool@@QAEXXZ (62 B, matched in
 // AptValue/AptValueVector.cpp): the GC-root registry drain. The call below
@@ -1429,7 +1429,7 @@ void rva008CE1E0StoreMember(Rva008CE1E0State *state, Rva008CE1E0Context *context
         Rva8CD130String name;
         ((Rva8CD130Value *)key)->getName(&name);
         ((Rva008CF3C0State *)state)->append(owner, context->m_scope08,
-            (Rva008CF3C0String *)&name, (Rva008A9B00 *)value, 1, 0, 1);
+            (Rva008CF3C0String *)&name, (AptString *)value, 1, 0, 1);
         if (strcmp((const char *)name.m_data + 8, "__proto__") == 0 &&
             ((owner->kind() == 27 && !owner->undefined()) || owner->kindRange()))
             owner->slot20(1);
@@ -2147,7 +2147,7 @@ AptObject *AptActionInterpreter::_createObject(AptValue *context, AptValue *with
 		else if (name->is("String"))
 		{
 			BfmeStrVKI text;
-			Rva008A9B00 *string = (Rva008A9B00 *)g_rva01338478NodeHead;
+			AptString *string = (AptString *)g_rva01338478NodeHead;
 			if (string)
 			{
 				g_rva01338478NodeHead = (Rva008C3B60Node *)string->m_next;
@@ -2156,7 +2156,7 @@ AptObject *AptActionInterpreter::_createObject(AptValue *context, AptValue *with
 					((BfmeStrVKK *)&string->m_text)->bfmeTruncVKK(0);
 			}
 			else
-				string = new Rva008A9B00;
+				string = new AptString;
 			if (nParams == 1)
 				((Rva8CD130Value *)value(1))->getName((Rva8CD130String *)&text);
 			string->m_text = text;
@@ -2991,12 +2991,12 @@ static __forceinline Rva008C3B60Node *CreateStringRva008C7D30()
     if (node)
     {
         g_rva01338478NodeHead = node->m_next;
-        g_rva01337810GcRoots->addOrClear((Rva008A9B00 *)node);
+        g_rva01337810GcRoots->addOrClear((AptString *)node);
         if (node->m_data != sharedEmptyString012D5298())
             ((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
         return node;
     }
-    return (Rva008C3B60Node *)new Rva008A9B00;
+    return (Rva008C3B60Node *)new AptString;
 }
 
 struct TraceStateRva008C7D30
@@ -3106,13 +3106,13 @@ void IntegerString008C7F70(Stack008C7950 *state)
 {
     Value008C7950 *value = state->m_entries[state->m_count - 1];
     if (!value->isUndefined()) {
-        Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+        AptString *result = (*(AptString **)&g_rva01338478NodeHead);
         if (result) {
-            (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+            (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
             g_rva01337810GcRoots->addOrClear(result);
             if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
                 reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
-        } else result = new Rva008A9B00;
+        } else result = new AptString;
         {
             ((Rva8CD130String &)result->m_text) = RepeatedByteString0089E030(((AptValue *)value)->toInteger(), 1);
         }
@@ -3267,7 +3267,7 @@ static __forceinline void addRootRva008C6C20(Rva008C3B60Node *node)
         node->m_flags &= 0xbfffffff;
     else
     {
-        g_rva01337810GcRoots->m_items[count] = (Rva008A9B00 *)node;
+        g_rva01337810GcRoots->m_items[count] = (AptString *)node;
         ++count;
     }
 }
@@ -3282,7 +3282,7 @@ static __forceinline Rva008C3B60Node *CreateStringRva008C6C20()
             ((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
         return node;
     }
-    return (Rva008C3B60Node *)new Rva008A9B00;
+    return (Rva008C3B60Node *)new AptString;
 }
 
 // ?StringConcatRva008C6C20@@YAPAURva008C3B60Node@@PAVRva8CD130Value@@0@Z
@@ -3420,7 +3420,7 @@ struct BfmeRegistryKind1
 {
     int m_capacity, m_count;
     void **m_entries;
-    void addOrClear(Rva008A9B00 *obj)
+    void addOrClear(AptString *obj)
     {
         int index = m_count;
         int *pcount = &m_count;
@@ -3443,17 +3443,17 @@ extern unsigned int AptGetSwfVersion();
 // Retail +DE..EA loads a shared block then passes its characters at +8.
 BfmeStringData3AF0 *g_stringBlock01338724 = 0;
 
-__forceinline Rva008A9B00 *makeString008C9B70()
+__forceinline AptString *makeString008C9B70()
 {
-    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *result = (*(AptString **)&g_rva01338478NodeHead);
     if (result)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
         if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
     }
-    else result = new Rva008A9B00;
+    else result = new AptString;
     return result;
 }
 
@@ -3464,7 +3464,7 @@ void stackString008C9B70(Stack008C9B70 *state)
     if ((kind == 1 || kind == 42) && !value->isUndefined()) return;
     if (AptGetSwfVersion() == 7 && value->isUndefined())
     {
-        Rva008A9B00 *result = makeString008C9B70();
+        AptString *result = makeString008C9B70();
         reinterpret_cast<Rva008B2EA0Node *>(result)->append(g_stringBlock01338724 + 1);
         Value008C9B70 *old = state->m_entries[state->m_count - 1];
         if (!old->flag30()) old->release();
@@ -3478,7 +3478,7 @@ void stackString008C9B70(Stack008C9B70 *state)
     Value008C9B70 *old = state->m_entries[state->m_count - 1];
     if (!old->flag30()) old->release();
     --state->m_count;
-    Rva008A9B00 *result = makeString008C9B70();
+    AptString *result = makeString008C9B70();
     ((Rva8CD130String &)result->m_text) = text;
     state->m_entries[state->m_count++] = (Value008C9B70 *)result;
     if (!((Value008C9B70 *)result)->flag30()) ((Value008C9B70 *)result)->retain();
@@ -4307,15 +4307,15 @@ void StringLiteralPush008CB050(Stack008C7950 *state, const char **cursor)
 {
     const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
     *cursor = (const char *)(literal + 1);
-    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *result = (*(AptString **)&g_rva01338478NodeHead);
     if (result)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
         if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
     }
-    else result = new Rva008A9B00;
+    else result = new AptString;
     ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
     state->m_entries[state->m_count++] = (Value008C7950 *)result;
     if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
@@ -4956,7 +4956,7 @@ public:
 
 // Nothing defines this name; its pin is the 687-byte retail body at 0x008CC690,
 // dumps as ?d_008cc690@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
-#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
+#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVAptString@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
 struct Rva008CDAD0Stack { int m_count; int m_unused; void **m_items; int size() { return m_count; } void *top() { return m_items[m_count-1]; } };
 struct Rva008CDAD0State {
  int sizeOwner() { return m_owner.size(); }
@@ -4971,7 +4971,7 @@ void ensureName008CDAD0(Rva008CDAD0State *state,Rva008CDAD0Context *context) {
  if(state->m_owner.size()>0) {
   Rva008CDAD0Value *found=(Rva008CDAD0Value *)((Rva008AE770Stack *)state)->createString(state->topOwner(),(int)context->m_08,value->name(),0,1,0);
   if(found->invalid()&1) {
-   ((Rva008CF3C0State *)state)->append(state->m_owner.top(),context->m_08,(Rva008CF3C0String *)value->name(),(Rva008A9B00 *)g_bfmeFallbackDB,0,1,0);
+   ((Rva008CF3C0State *)state)->append(state->m_owner.top(),context->m_08,(Rva008CF3C0String *)value->name(),(AptString *)g_bfmeFallbackDB,0,1,0);
   }
   state->m_44[state->m_3C]=value;
   ++state->m_3C;
@@ -4979,7 +4979,7 @@ void ensureName008CDAD0(Rva008CDAD0State *state,Rva008CDAD0Context *context) {
  } else {
   Rva008CDAD0Value *found=(Rva008CDAD0Value *)((Rva008AE770Stack *)state)->createString(context->m_04,(int)context->m_08,value->name(),0,1,0);
   if(found->invalid()&1) {
-   ((Rva008CF3C0State *)state)->append(context->m_04,context->m_08,(Rva008CF3C0String *)value->name(),(Rva008A9B00 *)g_bfmeFallbackDB,0,1,0);
+   ((Rva008CF3C0State *)state)->append(context->m_04,context->m_08,(Rva008CF3C0String *)value->name(),(AptString *)g_bfmeFallbackDB,0,1,0);
   }
  }
  value=state->m_08[state->m_00-1];
@@ -5371,15 +5371,15 @@ void PushStringGetVariable008CEB20(Stack008C7950 *state, const char **cursor)
 {
     const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
     *cursor = (const char *)(literal + 1);
-    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *result = (*(AptString **)&g_rva01338478NodeHead);
     if (result)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
         if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
     }
-    else result = new Rva008A9B00;
+    else result = new AptString;
     ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
     state->m_entries[state->m_count++] = (Value008C7950 *)result;
     if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
@@ -5390,15 +5390,15 @@ void PushStringStoreMember008CEC60(Stack008C7950 *state, const char **cursor)
 {
     const char **literal = (const char **)(((unsigned)*cursor + 3) & ~3);
     *cursor = (const char *)(literal + 1);
-    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *result = (*(AptString **)&g_rva01338478NodeHead);
     if (result)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
         if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
     }
-    else result = new Rva008A9B00;
+    else result = new AptString;
     ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
     state->m_entries[state->m_count++] = (Value008C7950 *)result;
     if (!((Value008C7950 *)result)->flag30()) ((Value008C7950 *)result)->retain();
@@ -5412,15 +5412,15 @@ void pushOperandContinue008CE9E0(Rva8CEE00State *state, Rva8CEE00Cursor *cursor)
 {
     const char **literal = (const char **)((*(unsigned *)cursor + 3) & ~3u);
     *(unsigned *)cursor = (unsigned)(literal + 1);
-    Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *result = (*(AptString **)&g_rva01338478NodeHead);
     if (result)
     {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = result->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
         if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
             reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
     }
-    else result = new Rva008A9B00;
+    else result = new AptString;
     ((Rva8CD130String &)result->m_text) = Rva8CD130String(*literal);
     state->push((Rva8CD130Value *)result);
     rva8CDE50Continue(state, cursor);
@@ -6140,15 +6140,15 @@ void stackSubstring008C7950(Stack008C7950 *state)
 	if (start < 0) start = 0;
 	Rva8CD130String text;
 	reinterpret_cast<Rva8CD130Value *>(value)->getName(&text);
-	Rva008A9B00 *result = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+	AptString *result = (*(AptString **)&g_rva01338478NodeHead);
 	if (result)
 	{
-		(*(Rva008A9B00 **)&g_rva01338478NodeHead) = result->m_next;
+		(*(AptString **)&g_rva01338478NodeHead) = result->m_next;
 		((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(result);
 		if (((Rva8CD130String &)result->m_text).m_data != sharedEmptyString012D5298())
 			reinterpret_cast<BfmeStrVKK *>(&((Rva8CD130String &)result->m_text))->bfmeTruncVKK(0);
 	}
-	else result = new Rva008A9B00;
+	else result = new AptString;
 	if (count == 0) clearString008C7950((Rva8CD130String &)result->m_text);
 	else if (count < 0) ((Rva8CD130String &)result->m_text) = (text.*suffix.view)(start);
 	else ((Rva8CD130String &)result->m_text) = (text.*mid.view)(start, count);

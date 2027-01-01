@@ -133,10 +133,10 @@ struct StringBuffer008AB0E0 { unsigned short field00, field02; char field04[4]; 
 struct String008AB0E0 { StringBuffer008AB0E0 *field00; };
 
 // The twelve string-method callbacks, by retail VA.
-extern "C" void __identifier("?rva008A9E20CodepointStringValue@@YAPAVRva008A9B00@@PAVAptValue@@@Z")();
-#define Va00CA9E20 __identifier("?rva008A9E20CodepointStringValue@@YAPAVRva008A9B00@@PAVAptValue@@@Z")
-extern "C" void __identifier("?rva008A9F70CodepointStringValue@@YAPAVRva008A9B00@@PAVAptValue@@@Z")();
-#define Va00CA9F70 __identifier("?rva008A9F70CodepointStringValue@@YAPAVRva008A9B00@@PAVAptValue@@@Z")
+extern "C" void __identifier("?rva008A9E20CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")();
+#define Va00CA9E20 __identifier("?rva008A9E20CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")
+extern "C" void __identifier("?rva008A9F70CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")();
+#define Va00CA9F70 __identifier("?rva008A9F70CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")
 extern "C" void __identifier("?rva008AA130@@YAPAURva008C3B60Node@@PAVBfmeHostEAW@@H@Z")();
 #define Va00CAA130 __identifier("?rva008AA130@@YAPAURva008C3B60Node@@PAVBfmeHostEAW@@H@Z")
 extern "C" void __identifier("?rva008AA2B0@@YAPAURva008C3B60Node@@HH@Z")();
@@ -145,18 +145,18 @@ extern "C" void __identifier("?findStringValue008A9C30@@YAPAURva008A1110Value@@P
 #define Va00CA9C30 __identifier("?findStringValue008A9C30@@YAPAURva008A1110Value@@PAVRva8CD130Value@@H@Z")
 extern "C" void __identifier("?Rva008A99C0Get@@YAPAVAptValue@@XZ")();
 #define Va00CA99C0 __identifier("?Rva008A99C0Get@@YAPAVAptValue@@XZ")
-extern "C" void __identifier("?sliceValue008AA420@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")();
-#define Va00CAA420 __identifier("?sliceValue008AA420@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")
+extern "C" void __identifier("?sliceValue008AA420@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")();
+#define Va00CAA420 __identifier("?sliceValue008AA420@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")
 extern "C" void __identifier("?rva008AA650StringSplit@@YAPAXPAVRva8CD130Value@@H@Z")();
 #define Va00CAA650 __identifier("?rva008AA650StringSplit@@YAPAXPAVRva8CD130Value@@H@Z")
-extern "C" void __identifier("?substringValue008AAB20@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")();
-#define Va00CAAB20 __identifier("?substringValue008AAB20@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")
-extern "C" void __identifier("?substringBoundsValue008AACF0@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")();
-#define Va00CAACF0 __identifier("?substringBoundsValue008AACF0@@YAPAVRva008A9B00@@PAVRva8CD130Value@@H@Z")
-extern "C" void __identifier("?rva8AAEC0MakeString@@YAPAVRva008A9B00@@PAVBfmeE1233@@@Z")();
-#define Va00CAAEC0 __identifier("?rva8AAEC0MakeString@@YAPAVRva008A9B00@@PAVBfmeE1233@@@Z")
-extern "C" void __identifier("?rva008AAFD0Make@@YAPAVRva008A9B00@@PAVBfmeE1233@@@Z")();
-#define Va00CAAFD0 __identifier("?rva008AAFD0Make@@YAPAVRva008A9B00@@PAVBfmeE1233@@@Z")
+extern "C" void __identifier("?substringValue008AAB20@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")();
+#define Va00CAAB20 __identifier("?substringValue008AAB20@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")
+extern "C" void __identifier("?substringBoundsValue008AACF0@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")();
+#define Va00CAACF0 __identifier("?substringBoundsValue008AACF0@@YAPAVAptString@@PAVRva8CD130Value@@H@Z")
+extern "C" void __identifier("?rva8AAEC0MakeString@@YAPAVAptString@@PAVBfmeE1233@@@Z")();
+#define Va00CAAEC0 __identifier("?rva8AAEC0MakeString@@YAPAVAptString@@PAVBfmeE1233@@@Z")
+extern "C" void __identifier("?rva008AAFD0Make@@YAPAVAptString@@PAVBfmeE1233@@@Z")();
+#define Va00CAAFD0 __identifier("?rva008AAFD0Make@@YAPAVAptString@@PAVBfmeE1233@@@Z")
 
 // Retail 0x01337AC8..0x01337AF4: one cached callable per string method.
 // These are the twelve release-loop slots released by

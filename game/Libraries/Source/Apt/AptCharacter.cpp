@@ -1486,9 +1486,9 @@ typedef int (__cdecl *Rva008AF650Compare)(const char *, const char *);
 
 class Rva8CD130String;
 
-class Rva008A9B00 {
+class AptString {
 public:
-    Rva008A9B00();
+    AptString();
     static void *operator new(unsigned bytes) { return Rva008C5D70Alloc(bytes); }
     __forceinline static void operator delete(void *memory, unsigned bytes) {
         TheBfmeFree(memory, bytes);
@@ -1496,14 +1496,14 @@ public:
     void *m_unknown00;
     unsigned m_flags;
     BfmeStrVKI m_string;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
 struct Rva00899560Pool {
     int m_capacity, m_count;
     void **m_items;
-    __forceinline void add(Rva008A9B00 *node) {
+    __forceinline void add(AptString *node) {
         int index = m_count;
         int *count = &m_count;
         if (index >= m_capacity) node->m_flags &= 0xbfffffff;
@@ -1519,7 +1519,7 @@ extern void d_008cc690();
 class Rva008CF3C0State {
 };
 typedef void (Rva008CF3C0State::*Rva008CF3C0Append)(void *owner, void *scope,
-    BfmeStrVKI *name, Rva008A9B00 *node, int a, int b, int c);
+    BfmeStrVKI *name, AptString *node, int a, int b, int c);
 
 struct Rva008AF650TextSource { char m_gap00[0x2c]; int m_unknown2c; int m_unknown30; };
 class Rva008AD530StringBinding {
@@ -1638,14 +1638,14 @@ bool rva008AF650Implementation(Rva008AF650Object *object, BfmeStrVKI *key, AptVa
                             if (!scope->m_unknown4c) break;
                             scope = scope->m_unknown4c;
                         }
-                        Rva008A9B00 *node = (Rva008A9B00 *)g_rva01338478NodeHead;
+                        AptString *node = (AptString *)g_rva01338478NodeHead;
                         if (node) {
                             g_rva01338478NodeHead = (Rva008C3B60Node *)node->m_next;
                             g_rva01337810GcRoots->add(node);
                             if (node->m_string.m_data != sharedEmptyString012D5298())
                                 ((BfmeStrVKK *)&node->m_string)->bfmeTruncVKK(0);
                         } else {
-                            node = new Rva008A9B00();
+                            node = new AptString();
                         }
                         node->m_string = name;
                         union { void (*fn)(); Rva008CF3C0Append call; } u = { d_008cc690 };

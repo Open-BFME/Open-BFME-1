@@ -39,7 +39,7 @@ extern "C" int __cdecl strcmp(const char *a, const char *b);
 extern Rva00899FC0 *g_rva01337abc;
 extern void d_008a62a0();
 // d_008a62a0 is retail 0x008A62A0, matched as aptCallbackString008A62A0.
-#pragma comment(linker, "/alternatename:?d_008a62a0@@YAXXZ=?aptCallbackString008A62A0@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")
+#pragma comment(linker, "/alternatename:?d_008a62a0@@YAXXZ=?aptCallbackString008A62A0@@YAPAVAptString@@PAVKeyValuePairs00898D80@@H@Z")
 
 struct Rva00891B80Block
 {
@@ -62,10 +62,10 @@ public:
 	void bfmeTruncVKK(unsigned n);
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
 
 	void *operator new(unsigned int bytes)
 	{
@@ -81,7 +81,7 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	Rva00891B80Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct Rva00899560Pool
@@ -90,7 +90,7 @@ struct Rva00899560Pool
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -109,11 +109,11 @@ struct Rva00899560Pool
 extern Rva00899560Pool *g_rva01337810GcRoots;
 // The Apt global node free list at 0x01338478, defined once by
 // game/GameEngine/Source/Common/Data/Rva01338478.cpp.  This body keeps its own
-// view of a node (Rva008A9B00) and reaches the next link through it.
+// view of a node (AptString) and reaches the next link through it.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&rva01338478FreeHead() {
-	return *(Rva008A9B00 **)&g_rva01338478NodeHead;
+static __forceinline AptString *&rva01338478FreeHead() {
+	return *(AptString **)&g_rva01338478NodeHead;
 }
 
 class Rva008B2EA0Node
@@ -136,7 +136,7 @@ void *Rva008A78D0Owner::bfmeGetOrCreateDefault(int unused, void **arg2)
 {
 	if (strcmp((const char *)*arg2 + 8, "message") == 0)
 	{
-		Rva008A9B00 *obj = rva01338478FreeHead();
+		AptString *obj = rva01338478FreeHead();
 
 		if (obj != 0)
 		{
@@ -148,7 +148,7 @@ void *Rva008A78D0Owner::bfmeGetOrCreateDefault(int unused, void **arg2)
 		}
 		else
 		{
-			obj = new Rva008A9B00();
+			obj = new AptString();
 		}
 
 		void *arg = (char *)m_slot20 + 8;
@@ -159,7 +159,7 @@ void *Rva008A78D0Owner::bfmeGetOrCreateDefault(int unused, void **arg2)
 
 	if (strcmp((const char *)*arg2 + 8, "name") == 0)
 	{
-		Rva008A9B00 *obj = rva01338478FreeHead();
+		AptString *obj = rva01338478FreeHead();
 
 		if (obj != 0)
 		{
@@ -171,7 +171,7 @@ void *Rva008A78D0Owner::bfmeGetOrCreateDefault(int unused, void **arg2)
 		}
 		else
 		{
-			obj = new Rva008A9B00();
+			obj = new AptString();
 		}
 
 		void *arg = (char *)m_slot24 + 8;

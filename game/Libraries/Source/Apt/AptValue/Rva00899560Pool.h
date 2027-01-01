@@ -1,7 +1,7 @@
 #ifndef RVA00899560_POOL_H
 #define RVA00899560_POOL_H
 
-class Rva008A9B00;
+class AptString;
 class Rva00899560Value;
 
 // The release registry at VA 01337810. Callers test the count at
@@ -14,7 +14,7 @@ struct Rva00899560Pool
 
 	void rva008A30C0();
 	void addPooled(Rva00899560Value *value);
-	void addOrClear(Rva008A9B00 *obj);
+	void addOrClear(AptString *obj);
 	bool drainPass();
 };
 

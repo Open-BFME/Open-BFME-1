@@ -1122,11 +1122,11 @@ public:
 };
 
 class Rva008CF3C0String;
-class Rva008A9B00;
+class AptString;
 class Rva008CF3C0State
 {
 public:
-	void append(void *, void *, Rva008CF3C0String *, Rva008A9B00 *, int, int, int);
+	void append(void *, void *, Rva008CF3C0String *, AptString *, int, int, int);
 };
 
 struct Rva008AE770Stack {};
@@ -1152,7 +1152,7 @@ public:
 void BfmeSubmitter1283::bfmeSubmit1283(int nodeArg, int a2, int a3, int a4, int a5, int a6, int a7,
 	float *a8, int a9, int a10, int a11, int a12)
 {
-	typedef void (Rva008CF3C0State::*AppendFn)(void *, void *, Rva008CF3C0String *, Rva008A9B00 *, int, int, int);
+	typedef void (Rva008CF3C0State::*AppendFn)(void *, void *, Rva008CF3C0String *, AptString *, int, int, int);
 	union { void (*fn)(); AppendFn call; } append = { d_008cc690 };
 	BfmeNodeDX *a1 = (BfmeNodeDX *)nodeArg;
 	float *colors = a8;
@@ -1185,7 +1185,7 @@ void BfmeSubmitter1283::bfmeSubmit1283(int nodeArg, int a2, int a3, int a4, int 
 				if (strcmp((char *)it->m_data + 8, "__proto__") &&
 					strcmp((char *)it->m_data + 8, "prototype"))
 					(((Rva008CF3C0State *)&Rva008AE770TheStack)->*append.call)(node, 0,
-						(Rva008CF3C0String *)it, (Rva008A9B00 *)(it->m_extra & ~1), 1, 1, 0);
+						(Rva008CF3C0String *)it, (AptString *)(it->m_extra & ~1), 1, 1, 0);
 			}
 		}
 		node->finish008B06C0();

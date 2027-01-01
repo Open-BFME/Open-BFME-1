@@ -367,7 +367,7 @@ void Rva00894800(Gen_004659D0 *parameters)
 // The fixed nine-argument bfmeAssembleAN pin is a caller's incomplete prototype;
 // this body walks trailing arguments from the fourth parameter and is variadic.
 // Reused 16-byte string values: vptr+00 flags+04 holder+08 free-next+0C.
-// Rva008A9B00RegistryCtor.cpp witnesses the same 16-byte constructor layout.
+// AptValue/AptString.cpp witnesses the same 16-byte constructor layout.
 // Registry VA01337810: capacity+00 count+04 array+08. Free list VA01338478.
 // Interpreter VA01338748: count+00 array+08. Allocation callback VA01337828.
 // Calls in retail order: 89E680/8930C0/8CC940; alternative 8930C0;
@@ -384,7 +384,7 @@ class Rva00899770 { public: void exportString(char *); };
 class Rva008CF740Value;
 class Rva008CF740 { public: void run(Rva008CF740Value *, Rva008CF740Value *, int); };
 
-class Rva008A9B00 {
+class AptString {
 public:
     virtual void retain();
     virtual void release();
@@ -395,15 +395,15 @@ public:
     }
     unsigned flags;
     Rva00893410Block *block;
-    Rva008A9B00 *next;
-    Rva008A9B00();
+    AptString *next;
+    AptString();
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
     static void operator delete(void *p, unsigned size);
 };
 struct Rva00893410Registry {
     int capacity, count;
-    Rva008A9B00 **values;
-    void addOrClear(Rva008A9B00 *v) {
+    AptString **values;
+    void addOrClear(AptString *v) {
         if (count >= capacity) v->flags &= 0xbfffffff;
         else values[count++] = v;
     }
@@ -422,10 +422,10 @@ extern AptCIH *Rva008930C0AptLookup(int);
 // `struct`, so this must be spelled `struct` to reference ?Rva008AE770TheStack@@3U...
 struct Rva008AE770Stack {
     int count, unused;
-    Rva008A9B00 **values;
-    Rva008A9B00 *top() { return values[count - 1]; }
+    AptString **values;
+    AptString *top() { return values[count - 1]; }
     Rva00899770 *createString(void *, int, BfmeStrVKI *, int, int, int);
-    void push(Rva008A9B00 *v) {
+    void push(AptString *v) {
         values[count++] = v;
         if (!v->permanent()) v->retain();
     }
@@ -443,7 +443,7 @@ bool Rva00893670(const char *name)
         return true;
     }
     BfmeStrVKI value(name);
-    Rva008A9B00 *found = (Rva008A9B00 *)Rva008AE770TheStack.createString(
+    AptString *found = (AptString *)Rva008AE770TheStack.createString(
         Rva008930C0AptLookup(0), 0, &value, 1, 1, 0);
     if (found == 0) return false;
     if (!found->Rva00893670Eligible()) return false;
@@ -451,21 +451,21 @@ bool Rva00893670(const char *name)
     return true;
 }
 
-static __forceinline Rva008A9B00 *createValue() {
-    Rva008A9B00 *value = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+static __forceinline AptString *createValue() {
+    AptString *value = (*(AptString **)&g_rva01338478NodeHead);
     if (value) {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = value->next;
+        (*(AptString **)&g_rva01338478NodeHead) = value->next;
         g_rva8CD130IdleHook->addOrClear(value);
         if (value->block != localEmptyString1284())
             ((BfmeStrVKK *)&value->block)->bfmeTruncVKK(0);
         return value;
     }
-    return new Rva008A9B00;
+    return new AptString;
 }
 
 void rva00893410InvokeStrings(const char *name, char *output, const char *scope, int count, ...)
 {
-    Rva008A9B00 *arguments[32];
+    AptString *arguments[32];
     void *receiver;
     int i = 0;
     if (scope) {
@@ -476,7 +476,7 @@ void rva00893410InvokeStrings(const char *name, char *output, const char *scope,
     va_list args;
     va_start(args, count);
     for (; i < total; ++i) {
-        Rva008A9B00 *value = createValue();
+        AptString *value = createValue();
         arguments[i] = value;
         ((Rva008B2EA0Node *)value)->append(va_arg(args, void *));
     }
@@ -487,7 +487,7 @@ void rva00893410InvokeStrings(const char *name, char *output, const char *scope,
     Rva00899770 *function = Rva008AE770TheStack.createString(receiver, 0, &functionName, 1, 1, 0);
     ((Rva008CF740 *)&Rva008AE770TheStack)->run((Rva008CF740Value *)receiver, (Rva008CF740Value *)function, total);
     if (output) ((Rva00899770 *)Rva008AE770TheStack.top())->exportString(output);
-    Rva008A9B00 *top = Rva008AE770TheStack.top();
+    AptString *top = Rva008AE770TheStack.top();
     if (!top->permanent()) top->release();
     --Rva008AE770TheStack.count;
 }

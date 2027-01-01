@@ -69,10 +69,10 @@ public:
 	void getName(Rva8CD130String *a);
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	__declspec(nothrow) Rva008A9B00();
+	__declspec(nothrow) AptString();
 
 	void *operator new(unsigned int bytes)
 	{
@@ -87,7 +87,7 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	Rva00891B80Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct BfmeRegistryKind1
@@ -96,7 +96,7 @@ struct BfmeRegistryKind1
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -118,23 +118,23 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
 
-Rva008A9B00 *rva008AAFD0Make(BfmeE1233 *src)
+AptString *rva008AAFD0Make(BfmeE1233 *src)
 {
 	BfmeUtf8String008A01F0 local;
 	((Rva8CD130Value *)src)->getName((Rva8CD130String *)&local);
 	local.map();
 
-	Rva008A9B00 *obj = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+	AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
 	if (obj)
 	{
-		(*(Rva008A9B00 **)&g_rva01338478NodeHead) = obj->m_next;
+		(*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
 		((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(obj);
 		if (obj->m_block != rva012D5298Block())
 			((BfmeStrVKK *)&obj->m_block)->bfmeTruncVKK(0);
 	}
 	else
 	{
-		Rva008A9B00 *fresh = new Rva008A9B00();
+		AptString *fresh = new AptString();
 		obj = fresh;
 	}
 

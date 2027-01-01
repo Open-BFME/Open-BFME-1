@@ -70,10 +70,10 @@ public:
 	void bfmeName1233(BfmeStr1233 *a);
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
     static void operator delete(void *, unsigned);
 
 	void *operator new(unsigned int bytes)
@@ -89,7 +89,7 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	Rva00891B80Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct BfmeRegistryKind1
@@ -98,7 +98,7 @@ struct BfmeRegistryKind1
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -123,16 +123,16 @@ extern Rva008C3B60Node *g_rva01338478NodeHead;
 class Rva8CD130String;
 class Rva008B6880 { public: void invoke(Rva8CD130String *); };
 class Rva008B2EA0Node { public: void append(void *); };
-Rva008A9B00 *formatStringValue008B72B0(Rva008B6880 *src)
+AptString *formatStringValue008B72B0(Rva008B6880 *src)
 {
-    Rva008A9B00 *obj = (*(Rva008A9B00 **)&g_rva01338478NodeHead);
+    AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
     if (obj) {
-        (*(Rva008A9B00 **)&g_rva01338478NodeHead) = obj->m_next;
+        (*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
         ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(obj);
         if (obj->m_block != rva012D5298Block())
             ((BfmeStrVKK *)&obj->m_block)->bfmeTruncVKK(0);
     } else {
-        Rva008A9B00 *fresh = new Rva008A9B00();
+        AptString *fresh = new AptString();
         obj = fresh;
     }
     BfmeUtf8String008A01F0 local;

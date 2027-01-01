@@ -9,7 +9,7 @@ struct AptStringBlock
 
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
 
-class Rva008A9B00
+class AptString
 {
 public:
 	void *operator new(unsigned int bytes)
@@ -19,12 +19,12 @@ public:
 
 	void operator delete(void *) {}
 
-	Rva008A9B00();
+	AptString();
 
 	void *m_vtable;
 	unsigned int m_flags;
 	AptStringBlock *m_string;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct AptValueRegistry
@@ -33,7 +33,7 @@ struct AptValueRegistry
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *object)
+	__forceinline void addOrClear(AptString *object)
 	{
 		int index = m_count;
 		int capacity = m_capacity;
@@ -78,17 +78,17 @@ class Rva008B2EA0Node;
 
 Rva008B2EA0Node *rva008B2EA0Create()
 {
-	Rva008A9B00 *object = reinterpret_cast<Rva008A9B00 *>(g_rva01338478NodeHead);
+	AptString *object = reinterpret_cast<AptString *>(g_rva01338478NodeHead);
 	if (object)
 	{
-		g_rva01338478NodeHead = reinterpret_cast<Rva008C3B60Node *>(static_cast<Rva008A9B00 *>(object->m_next));
+		g_rva01338478NodeHead = reinterpret_cast<Rva008C3B60Node *>(static_cast<AptString *>(object->m_next));
 		reinterpret_cast<AptValueRegistry *>(g_rva01337810GcRoots)->addOrClear(object);
 		if (object->m_string != rva012D5298Block())
 			((BfmeStrVKK *)&object->m_string)->bfmeTruncVKK(0);
 	}
 	else
 	{
-		object = new Rva008A9B00;
+		object = new AptString;
 	}
 	return (Rva008B2EA0Node *)object;
 }

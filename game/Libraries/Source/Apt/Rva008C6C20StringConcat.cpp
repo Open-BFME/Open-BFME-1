@@ -125,16 +125,16 @@ extern Rva008C3B60Node *g_rva01338478NodeHead;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
 
-class Rva008A9B00
+class AptString
 {
 public:
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
     static void operator delete(void *, unsigned);
-    Rva008A9B00();
+    AptString();
     void *m_unknown00;
     unsigned m_flags;
     BfmeStringData3AF0 *m_data;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 
 class Rva008B2EA0Node
@@ -154,7 +154,7 @@ static __forceinline Rva008C3B60Node *CreateStringRva008C6C20()
             ((BfmeStrVKK *)&node->m_data)->bfmeTruncVKK(0);
         return node;
     }
-    return (Rva008C3B60Node *)new Rva008A9B00;
+    return (Rva008C3B60Node *)new AptString;
 }
 
 // Retail 0x008C3C00 (510 bytes): the Apt string-pool lookup-or-insert that the

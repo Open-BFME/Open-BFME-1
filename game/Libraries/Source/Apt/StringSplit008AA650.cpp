@@ -135,16 +135,16 @@ struct Rva008AE770Stack
 extern Rva008AE770Stack Rva008AE770TheStack;
 
 // String value: header, flags with the kind in the low six bits, text, free list link.
-class Rva008A9B00
+class AptString
 {
 public:
-	__declspec(nothrow) Rva008A9B00();
+	__declspec(nothrow) AptString();
 	void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
 
 	void *m_unknown00;
 	unsigned int m_flags;
 	EAStringC m_text;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct Rva00891B80Block { unsigned short m_ref; };
@@ -166,7 +166,7 @@ struct Rva00899560Pool
 	int m_count;
 	void **m_entries;
 
-	__forceinline void add(Rva008A9B00 *object)
+	__forceinline void add(AptString *object)
 	{
 		int index = m_count;
 		if (index >= m_capacity)
@@ -184,13 +184,13 @@ extern Rva008C3B60Node *g_rva01338478NodeHead;
 
 class BfmeStrVKK { public: void bfmeTruncVKK(unsigned int length); };
 
-static __forceinline Rva008A9B00 *createString008AA650()
+static __forceinline AptString *createString008AA650()
 {
-	Rva008A9B00 *result;
-	Rva008A9B00 *object = *(Rva008A9B00 **)&g_rva01338478NodeHead;
+	AptString *result;
+	AptString *object = *(AptString **)&g_rva01338478NodeHead;
 	if (object)
 	{
-		*(Rva008A9B00 **)&g_rva01338478NodeHead = object->m_next;
+		*(AptString **)&g_rva01338478NodeHead = object->m_next;
 		g_rva01337810GcRoots->add(object);
 		if (object->m_text.m_pData != &g_rva012D5298Empty)
 			((BfmeStrVKK *)&object->m_text)->bfmeTruncVKK(0);
@@ -198,7 +198,7 @@ static __forceinline Rva008A9B00 *createString008AA650()
 	}
 	else
 	{
-		Rva008A9B00 *fresh = new Rva008A9B00;
+		AptString *fresh = new AptString;
 		result = fresh;
 	}
 	return result;
@@ -268,7 +268,7 @@ void *rva008AA650StringSplit(Rva8CD130Value *self, int argc)
 					break;
 				EAStringC character;
 				character.UTF8_Initialize008A0320(codepoint);
-				Rva008A9B00 *piece = createString008AA650();
+				AptString *piece = createString008AA650();
 				((Rva008B2EA0Node *)piece)->append(character.GetInternalBuffer());
 				result->set(i, piece);
 			}
@@ -282,7 +282,7 @@ void *rva008AA650StringSplit(Rva8CD130Value *self, int argc)
 				int found = source.Find(delimiter.GetInternalBuffer(), position);
 				if (found == -1)
 				{
-					Rva008A9B00 *piece = createString008AA650();
+					AptString *piece = createString008AA650();
 					EAStringC rest;
 					if (position != -1)
 						((BfmeBufVKG &)rest).bfmeAppendVKG(source.GetInternalBuffer() + position, -1 - position);
@@ -290,7 +290,7 @@ void *rva008AA650StringSplit(Rva8CD130Value *self, int argc)
 					result->set(i, piece);
 					break;
 				}
-				Rva008A9B00 *piece = createString008AA650();
+				AptString *piece = createString008AA650();
 				EAStringC part;
 				((BfmeBufVKG &)part).bfmeAppendVKG(text + position, found - position);
 				piece->m_text = part;

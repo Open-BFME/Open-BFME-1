@@ -993,10 +993,10 @@ public:
 	void bfmeTruncVKK(unsigned n);
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
     static void operator delete(void *, unsigned);
 
 	void *operator new(unsigned int bytes)
@@ -1012,7 +1012,7 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	Rva00891B80Block *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct BfmeRegistryKind1
@@ -1021,7 +1021,7 @@ struct BfmeRegistryKind1
 	int m_count;
 	void **m_entries;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -1041,11 +1041,11 @@ struct Rva00899560Pool;
 
 // The Apt global node free list at 0x01338478, defined once by
 // game/GameEngine/Source/Common/Data/Rva01338478.cpp.  This body keeps its own
-// view of a node (Rva008A9B00) and reaches the next link through it.
+// view of a node (AptString) and reaches the next link through it.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&rva01338478FreeHead() {
-    return *(Rva008A9B00 **)&g_rva01338478NodeHead;
+static __forceinline AptString *&rva01338478FreeHead() {
+    return *(AptString **)&g_rva01338478NodeHead;
 }
 
 class Rva8CD130String;
@@ -1071,14 +1071,14 @@ void *joinArray008B94F0(Value008B94F0 *src, int count)
         } else {
             ((BfmeStringWriter1284 *)src)->bfmeBuildString1284((BfmeString1284 *)&output,(int)",");
         }
-        Rva008A9B00 *obj = rva01338478FreeHead();
+        AptString *obj = rva01338478FreeHead();
         if (obj) {
             rva01338478FreeHead() = obj->m_next;
             ((BfmeRegistryKind1 *)g_rva01337810GcRoots)->addOrClear(obj);
             if (obj->m_block != (Rva00891B80Block *)&g_rva012D5298Empty)
                 ((BfmeStrVKK *)&obj->m_block)->bfmeTruncVKK(0);
         } else {
-            Rva008A9B00 *fresh = new Rva008A9B00();
+            AptString *fresh = new AptString();
             obj = fresh;
         }
         ++output.m_block->m_ref;

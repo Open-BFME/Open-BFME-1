@@ -42,9 +42,9 @@ public:
     char m_gap08[0x44];
     Rva8CD130Value *m_unknown4c;
 };
-class Rva008A9B00 {
+class AptString {
 public:
-    Rva008A9B00();
+    AptString();
     static void *operator new(unsigned bytes) { return Rva008C5D70Alloc(bytes); }
     // Retail unwind 00C58540 passes (allocation,16) to 00891A80,
     // the six-byte jump through callback VA 01337830. Caller removes 8.
@@ -54,14 +54,14 @@ public:
     void *m_unknown00;
     unsigned m_flags;
     BfmeStrVKI m_string;
-    Rva008A9B00 *m_next;
+    AptString *m_next;
 };
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
 struct Rva00899560Pool {
     int m_capacity, m_count;
     void **m_items;
-    __forceinline void add(Rva008A9B00 *node) {
+    __forceinline void add(AptString *node) {
         int index = m_count;
         int *count = &m_count;
         if (index >= m_capacity) node->m_flags &= 0xbfffffff;
@@ -77,11 +77,11 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 class Rva008CF3C0String;
 class Rva008CF3C0State {
 public:
-    void append(void *owner, void *scope, Rva008CF3C0String *name, Rva008A9B00 *node, int a, int b, int c);
+    void append(void *owner, void *scope, Rva008CF3C0String *name, AptString *node, int a, int b, int c);
 };
 // Nothing defines this name; its pin is the 687-byte retail body at 0x008CC690,
 // dumps as ?d_008cc690@@YAXXZ (game/gen_asm/d_008cb600.asm, matched gen-dump), so bind it there.
-#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVRva008A9B00@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
+#pragma comment(linker, "/alternatename:?append@Rva008CF3C0State@@QAEXPAX0PAVRva008CF3C0String@@PAVAptString@@HHH@Z=?assignNamed@Rva008CC690State@@QAE_NPAVValue008CC690@@PAXPAVBfmeStrVKI@@0HHH@Z")
 struct Rva008AD530TextSource { char m_gap00[0x34]; const char *m_text34; };
 class Rva008AD530StringBinding {
 public:
@@ -109,14 +109,14 @@ void Rva008AD530StringBinding::resolve(Rva8CD130Value *scope)
     }
     Rva8CD130Value *value = (Rva8CD130Value *)Rva008AE770TheStack.createString(scope, 0, &key, 1, 1, 0);
     if (value->undefined()) {
-        Rva008A9B00 *node = (Rva008A9B00 *)g_rva01338478NodeHead;
+        AptString *node = (AptString *)g_rva01338478NodeHead;
         if (node) {
             g_rva01338478NodeHead = (Rva008C3B60Node *)node->m_next;
             g_rva01337810GcRoots->add(node);
             if (node->m_string.m_data != sharedEmptyString012D5298())
                 ((BfmeStrVKK *)&node->m_string)->bfmeTruncVKK(0);
         } else {
-            node = new Rva008A9B00();
+            node = new AptString();
         }
         node->m_string = BfmeStrVKI(m_unknown0c->m_text34);
         m_string18 = node->m_string;

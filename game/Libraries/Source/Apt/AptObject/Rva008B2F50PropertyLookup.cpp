@@ -131,27 +131,27 @@ public:
     void add(Rva8D0D80String *name, Rva8D0D80Value *value);
 };
 
-class Rva008A9B00 : public Rva00899560Value {
+class AptString : public Rva00899560Value {
 public:
     virtual void tableSlot03();
     virtual void tableSlot04();
-    Rva008A9B00();
+    AptString();
     static void operator delete(void *, unsigned);
     StringBlock008B3C40 *field08;
-    Rva008A9B00 *field0C;
+    AptString *field0C;
 };
 // The Apt string free list head, defined in Common/Data/Rva01338478.cpp.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&stringFreeHead() { return *(Rva008A9B00 **)&g_rva01338478NodeHead; }
-static __forceinline Rva008A9B00 *pooledString() {
-    Rva008A9B00 *v = stringFreeHead();
+static __forceinline AptString *&stringFreeHead() { return *(AptString **)&g_rva01338478NodeHead; }
+static __forceinline AptString *pooledString() {
+    AptString *v = stringFreeHead();
     if (v) {
         stringFreeHead() = v->field0C;
         g_rva01337810GcRoots->addPooled(v);
         if (v->field08 != (StringBlock008B3C40 *)&g_rva012D5298Empty)
             ((BfmeStrVKK *)&v->field08)->bfmeTruncVKK(0);
-    } else v = new Rva008A9B00;
+    } else v = new AptString;
     return v;
 }
 class Rva008B2EA0Node { public: void append(void *); };
@@ -272,7 +272,7 @@ Rva00899560Value *PropertyLookup008B2F50::lookup(NativeProperties008B3C40 *owner
         if (m_value20) {
             NativePair008B2F50 it = m_value20->slot08();
             while (it.name && it.value) {
-                Rva008A9B00 *text = pooledString();
+                AptString *text = pooledString();
                 ((Rva008B2EA0Node *)text)->append((void *)it.value);
                 Rva8D0D80String name(it.name);
                 object->m_table.add(&name, (Rva8D0D80Value *)text);
@@ -336,7 +336,7 @@ Rva00899560Value *PropertyLookup008B2F50::lookup(NativeProperties008B3C40 *owner
         return (Rva00899560Value *)g_bfmeFallbackDB;
     }
     case 10: {
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         ((Rva008B2EA0Node *)v)->append((char *)g_rva008B2EA0Base + 8);
         if (m_value20) {
             const void *text = m_value20->slot34();
@@ -348,7 +348,7 @@ Rva00899560Value *PropertyLookup008B2F50::lookup(NativeProperties008B3C40 *owner
         if (!m_value20) return (Rva00899560Value *)g_bfmeFallbackDB;
         return pooledInteger(m_value20->slot3C());
     case 12: {
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         ((Rva008B2EA0Node *)v)->append((char *)g_rva008B2EA0Base + 8);
         if (m_value20) {
             const void *text = m_value20->slot40();

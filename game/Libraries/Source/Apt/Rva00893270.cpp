@@ -54,10 +54,10 @@ public:
 	void bfmeTruncVKK(unsigned n);
 };
 
-class Rva008A9B00
+class AptString
 {
 public:
-	Rva008A9B00();
+	AptString();
 
 	// Preserve inline allocation without another conflicting allocator copy.
 	__declspec(dllimport) __forceinline void *operator new(unsigned int bytes)
@@ -70,16 +70,16 @@ public:
 	void *m_vptr;
 	unsigned m_flags;
 	BfmeStringData3AF0 *m_block;
-	Rva008A9B00 *m_next;
+	AptString *m_next;
 };
 
 struct Rva00899560Pool
 {
 	int m_capacity;
 	int m_count;
-	Rva008A9B00 **m_items;
+	AptString **m_items;
 
-	__forceinline void addOrClear(Rva008A9B00 *obj)
+	__forceinline void addOrClear(AptString *obj)
 	{
 		int index = m_count;
 		int *pcount = &m_count;
@@ -125,11 +125,11 @@ class Rva008CF3C0State
 };
 
 typedef void (Rva008CF3C0State::*Rva008CF3C0Append)(void *owner, void *scope,
-	BfmeStrVKI *name, Rva008A9B00 *node, int a, int b, int c);
+	BfmeStrVKI *name, AptString *node, int a, int b, int c);
 
 void Rva00893270(const char *first, const char *second)
 {
-	Rva008A9B00 *node = (Rva008A9B00 *)g_rva01338478NodeHead;
+	AptString *node = (AptString *)g_rva01338478NodeHead;
 	if (node != 0)
 	{
 		g_rva01338478NodeHead = (Rva008C3B60Node *)node->m_next;
@@ -139,7 +139,7 @@ void Rva00893270(const char *first, const char *second)
 	}
 	else
 	{
-		node = new Rva008A9B00();
+		node = new AptString();
 	}
 
 	((Rva008B2EA0Node *)node)->append((void *)second);

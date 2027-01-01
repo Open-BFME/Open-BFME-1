@@ -118,8 +118,8 @@ Boolean008A58C0 *aptCallStrings008A58C0(KeyValuePairs00898D80 *, int);
 Boolean008A58C0 *aptReplacePairs008A5BF0(Owner008A5BF0 *, int);
 AptValue *aptCallbackFloat008A60A0();
 AptValue *aptCallbackFloat008A60D0();
-extern "C" void __identifier("?aptCallbackString008A6100@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")() throw(...);
-#define d_008a6100 __identifier("?aptCallbackString008A6100@@YAPAVRva008A9B00@@PAVKeyValuePairs00898D80@@H@Z")
+extern "C" void __identifier("?aptCallbackString008A6100@@YAPAVAptString@@PAVKeyValuePairs00898D80@@H@Z")() throw(...);
+#define d_008a6100 __identifier("?aptCallbackString008A6100@@YAPAVAptString@@PAVKeyValuePairs00898D80@@H@Z")
 
 struct StringBlock008A73E0 { unsigned short refs, length; };
 struct String008A73E0 { StringBlock008A73E0 *data; };
@@ -133,32 +133,32 @@ public:
 extern EAStringC::StringDataC g_rva012D5298Empty;
 #define g_default012D5298 ( *(StringBlock008A73E0 *)&g_rva012D5298Empty )
 class BfmeStrVKK { public: void bfmeTruncVKK(unsigned); };
-class Rva008A9B00 {
+class AptString {
 public:
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
-    Rva008A9B00();
+    AptString();
     static void operator delete(void *, unsigned);
     void *vtable;
     unsigned m_flags;
     StringBlock008A73E0 *field08;
-    Rva008A9B00 *field0C;
+    AptString *field0C;
 };
 // The Apt global node free list at 0x01338478, defined once by
 // game/GameEngine/Source/Common/Data/Rva01338478.cpp.  This TU keeps its own
-// view of a node (Rva008A9B00) and reaches the next link through it.
+// view of a node (AptString) and reaches the next link through it.
 struct Rva008C3B60Node;
 extern Rva008C3B60Node *g_rva01338478NodeHead;
-static __forceinline Rva008A9B00 *&rva01338478FreeHead() {
-    return *(Rva008A9B00 **)&g_rva01338478NodeHead;
+static __forceinline AptString *&rva01338478FreeHead() {
+    return *(AptString **)&g_rva01338478NodeHead;
 }
-static __forceinline Rva008A9B00 *pooledString() {
-    Rva008A9B00 *v = rva01338478FreeHead();
+static __forceinline AptString *pooledString() {
+    AptString *v = rva01338478FreeHead();
     if (v) {
         rva01338478FreeHead() = v->field0C;
         g_rva01337810GcRoots->addPooled(v);
         if (v->field08 != &g_default012D5298)
             ((BfmeStrVKK *)&v->field08)->bfmeTruncVKK(0);
-    } else v = new Rva008A9B00;
+    } else v = new AptString;
     return v;
 }
 class Rva008B2EA0Node { public: void append(void *); };
@@ -229,7 +229,7 @@ Rva00899560Value *Rva008A73E0Properties::lookup(void *owner, const String008A73E
         }
         return (Rva00899560Value *)g_rva008A48D0_5;
     case 8: {
-        Rva008A9B00 *v = pooledString();
+        AptString *v = pooledString();
         ((Rva008B2EA0Node *)v)->append((void *)"application/x-www-form-urlencoded");
         return (Rva00899560Value *)v;
     }
