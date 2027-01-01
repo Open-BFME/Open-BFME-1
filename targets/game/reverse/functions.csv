@@ -2491,7 +2491,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CCodec_R16F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A375ED,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodec_R8G8B8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A35F99,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CD3DXCrackDecl1@@QAE@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A11902,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
-??0CD3DXCrackDecl1@@QAE@XZ,,0x00A05D46,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0CDDrive@@QAE@XZ,,0x00101E20,113,game/GameEngine/Source/Common/System/CDManager.cpp,matched,incremental thunk @0x2E997 to CDDrive constructor body @0x101E20; exact clean C++
 ??0CDManager@@QAE@XZ,,0x00101D50,74,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
 ??0CDManagerInterface@@QAE@XZ,,0x00101C10,18,game/GameEngine/Source/Common/System/CDManager.cpp,matched,gen-alias;object-symbol=??0CDManagerInterface@@QAE@XZ;C++ alias
@@ -2770,9 +2769,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0ExperienceScalarUpgrade@@QAE@PAVThing@@PBVModuleData@@@Z,,0x002D4FD0,53,game/GameEngine/Source/GameLogic/Object/Upgrade/ExperienceScalarUpgradeConstructor.cpp,matched,thunk-dump converted to clean C++ constructor body at destination 0x2D4FD0
 ??0ExperienceScalarUpgradeModuleData@@QAE@XZ,,0x002D5180,28,game/GameEngine/Source/GameLogic/Object/Upgrade/ExperienceScalarUpgradeModuleData.cpp,matched,Open-BFME5 clean C++ UpgradeModuleDataSub@+8 + vtbl + zero@+0x70
 ??0ExperienceTracker@@QAE@PAVObject@@@Z,,0x001B2570,181,game/GameEngine/Source/GameLogic/Object/ExperienceTrackerProgression.cpp,matched,Clean ExperienceTracker constructor with BFME scalar helper
-??0F32vec1@@QAE@ABM@Z,,0x00A9CD96,35,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmathsse.obj
-??0F32vec1@@QAE@H@Z,,0x00A9E069,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
-??0F32vec4@@QAE@ABM@Z,,0x00A9CD35,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmathsse.obj
 ??0FXDamageFXListInfo@@QAE@XZ,,0x000E49D0,10,game/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFX.cpp,matched,
 ??0FXDamageOCLInfo@@QAE@XZ,,0x000E49D0,10,game/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFX.cpp,matched,
 ??0FXDamageParticleSystemInfo@@QAE@XZ,,0x000E49D0,10,game/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFX.cpp,matched,
@@ -9755,7 +9751,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??YCoord2D@@QAEAAV0@ABUCoord3DBase@@@Z,0x0003521A,0x007E5A80,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord3DBase x/y
 ??YCoord2D@@QAEAAV0@ABV0@@Z,0x0001945C,0x002320C0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord2D
 ??YCoord3D@@QAEAAV0@ABVCoord2D@@@Z,0x000267FB,0x007E5CB0,24,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds Coord2D x/y
-??YF32vec4@@QAEAAV0@AAV0@@Z,,0x00A9E04C,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\skinning.obj
 ??YMatrix4D@@QAEAAV0@ABV0@@Z,0x00008742,0x007E6560,150,game/Libraries/Source/math/MathMatrix4D.cpp,matched,adds matrix values in place
 ??YRectClass@@QAEAAV0@ABV0@@Z,,0x0093C800,106,game/Libraries/Source/WWVegas/WW3D2/render2d.cpp,matched,
 ??YRectClass@@QAEAAV0@ABVVector2@@@Z,,0x0093C720,41,game/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,matched,
@@ -16098,7 +16093,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsEqual@CNodeArray@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68BA3,46,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeBuffer@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A693D8,61,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeExpression@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A69070,122,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-?IsEqual@CNodeFunction@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68D11,187,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeList@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68661,88,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeProgram@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A688DF,62,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeToken@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68862,34,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
@@ -173637,3 +173631,9 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?AccessVertex@?$CSimVertexCache@I$0?0@@QAEXIAA_N@Z,,0x00A0F827,37,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1SDefaultList@@QAE@XZ,,0x00A58992,43,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0D3DXCOLOR@@QAE@K@Z,,0x00A3091B,85,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0F32vec1@@QAE@H@Z,,0x00A9E069,27,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??YF32vec4@@QAEAAV0@AAV0@@Z,,0x00A9E04C,29,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0F32vec1@@QAE@ABM@Z,,0x00A9CD96,35,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0F32vec4@@QAE@ABM@Z,,0x00A9CD35,39,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CD3DXCrackDecl1@@QAE@XZ,,0x00A05D46,63,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsEqual@CNodeFunction@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68D11,187,game/Libraries/Source/D3DX9/CNodeIsEqualBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
