@@ -1,32 +1,5 @@
 // cl: /O2 /DNDEBUG /MD
 
-class BfmeHeldC680
-{
-public:
-	virtual void bfmeAddRefC680(void) = 0;
-	virtual void bfmeReleaseC680(void) = 0;
-	virtual void bfmeSpare002C680(void) = 0;
-	virtual void bfmeSpare003C680(void) = 0;
-	virtual void bfmeSpare004C680(void) = 0;
-	virtual unsigned char bfmeIsUniqueC680(void) = 0;
-};
-
-struct BfmeSlotC680
-{
-	void *m_bfmeHead;
-	void *m_bfmeHeld;
-};
-
-class AptNativeHash
-{
-public:
-	void SetAt(int index, BfmeHeldC680 *obj);
-
-private:
-	int m_bfmeHead;
-	BfmeSlotC680 *m_bfmeSlots;
-};
-
 // Apt name lookup 0x0089C290 (929 B with its jump tables). Open BFME 2
 // donor (59e3f8f8) Code/Libraries/Source/Apt/AptValue.cpp names the same body
 // AptValue::findChild; the BFME 1 ledger keeps the reloc-derived caller name.
@@ -292,18 +265,6 @@ int BfmeNode1220::bfmeTest1220(int *name, int contextArg)
 	if (value)
 		return value;
 	return g_Va013387D8->m_table.bfmeFind1024((int)name);
-}
-
-void AptNativeHash::SetAt(int index, BfmeHeldC680 *obj)
-{
-	BfmeHeldC680 *old = (BfmeHeldC680 *)((unsigned)m_bfmeSlots[index].m_bfmeHeld & ~1u);
-	obj->bfmeAddRefC680();
-	if (old)
-		old->bfmeReleaseC680();
-	if (obj->bfmeIsUniqueC680() == 1)
-		m_bfmeSlots[index].m_bfmeHeld = (void *)((unsigned)obj | 1);
-	else
-		m_bfmeSlots[index].m_bfmeHeld = obj;
 }
 
 // An older caller still uses the retired dump name.
