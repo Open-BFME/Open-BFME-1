@@ -233,6 +233,7 @@ NetDisconnectVoteCommandMsg::NetDisconnectVoteCommandMsg() : NetCommandMsg()
 class NetProgressCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetProgressCommandMsg();
 	NetProgressCommandMsg();
 	UnsignedByte m_percent;
 };
