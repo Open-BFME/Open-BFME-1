@@ -45705,7 +45705,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_00890410@@YAXXZ,,0x00890410,5,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?Init@CComModule@@QAEJPAX0@Z;C++ alias
 ?dup_008916e0@@YAXXZ,,0x008916E0,10,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?setFramesPerSecondLimit@GameEngine@@UAEXH@Z;C++ alias
 ?dup_00891720@@YAXXZ,,0x00891720,10,game/GameEngine/Source/Common/ConditionalPointerStoreThunk.cpp,matched,gen-alias;object-symbol=?assignSecond@ConditionalPointerStoreThunk@@QAEXPAX@Z;C++ alias
-?dup_00891880@@YAXXZ,,0x00891880,5,game/GameEngine/Source/Common/GameEngine.cpp,matched,gen-alias;object-symbol=?Init@CComModule@@QAEJPAX0@Z;C++ alias
+?slotAt28@AptValue@@UAEHHH@Z,,0x00891880,5,game/Libraries/Source/Apt/AptValue.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 10 of the AptValue table at VA 0x01135D68; member of the canonical class in AptValue.h;model=claude-fable-5-2;host=laptop
 ?returnFalse@Rva00891890Object@@QAE_NHHH@Z,,0x00891890,5,game/GameEngine/Source/Common/Rva00891890False.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000c7e10-link-owners.md
 ?dup_00891c70@@YAXXZ,,0x00891C70,10,game/GameEngine/Source/Common/Rva87820PointerPresent.cpp,matched,gen-alias;object-symbol=?has_value@Rva87820PointerPresent@@QAEIXZ;C++ alias
 ?dup_00892440@@YAXXZ,,0x00892440,10,game/GameEngine/Source/Common/Rva87820PointerPresent.cpp,matched,gen-alias;object-symbol=?has_value@Rva87820PointerPresent@@QAEIXZ;C++ alias
