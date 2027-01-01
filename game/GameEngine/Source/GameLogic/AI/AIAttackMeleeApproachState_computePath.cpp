@@ -23,13 +23,6 @@
 #include <math.h>
 typedef bool Bool;
 typedef float Real;
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-__forceinline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {
-    struct Raw { unsigned x,y,z; }; *(Raw*)this=*(const Raw*)&p; return *this;
-}
-__forceinline Coord3D &Coord3D::operator=(const Coord3D &p) { Coord3DBase *base=this; *base=p; return *this; }
-inline Coord3D::Coord3D(const Coord3D &p) { x=p.x; y=p.y; z=p.z; }
 inline void Coord3D::set(float ax, float ay, float az) { x=ax; y=ay; z=az; }
 inline Coord3D &Coord3D::Sub2D(const Coord3DBase &p) {x-=p.x; y-=p.y; return *this;}
 inline __declspec(noinline) float Coord3D::length() const { return (float)sqrt(x*x+y*y+z*z); }

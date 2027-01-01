@@ -16,20 +16,6 @@
 
 namespace _STL { template<> void __node_alloc<true, 0>::deallocate(void *, size_t); }
 
-inline Coord3D::~Coord3D() {}
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &that)
-{
-    struct Words { unsigned x, y, z; };
-    *(Words *)this = *(const Words *)&that;
-    return *this;
-}
-inline Coord3D &Coord3D::operator=(const Coord3D &that)
-{
-    Coord3DBase *base = this;
-    *base = that;
-    return *this;
-}
-
 extern void j_0000de68();
 
 template<class F> __forceinline F entry001DA4B0(void (__cdecl *p)())

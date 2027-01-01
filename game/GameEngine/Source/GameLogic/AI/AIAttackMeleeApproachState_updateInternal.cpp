@@ -19,13 +19,6 @@
 #include "../../../Include/Common/ScalarTypes.h"
 #include "../../../Include/Common/Enums/StateReturnType.h"
 #include "../../../Include/Common/Enums/CrushSquishTestType.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-__forceinline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {
-	struct Raw { unsigned x, y, z; }; *(Raw *)this = *(const Raw *)&p; return *this;
-}
-__forceinline Coord3D &Coord3D::operator=(const Coord3D &p) { Coord3DBase *base = this; *base = p; return *this; }
-
 enum WeaponSlotType;
 enum ObjectStatusTypes { OBJECT_STATUS_28 = 28 };
 

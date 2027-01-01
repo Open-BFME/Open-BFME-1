@@ -3,12 +3,6 @@
 // Layouts are address-derived views witnessed by this body. The zero vector is a
 // Coord3D temporary with an inline destructor, which retail's zero store at +0x15 needs.
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-// ??0Coord3D@@QAE@MMM@Z absent-from-retail
-inline Coord3D::Coord3D(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-// ??1Coord3D@@QAE@XZ absent-from-retail
-inline Coord3D::~Coord3D() {}
-
-
 class FiringTracker { friend struct Tracker0026DA00; void coolDown(bool); };
 class Overridable { public: const Overridable* getFinalOverride() const; };
 class Object { public: void* unidentified_001BFE20() const; void rva001CE6F0(int); };

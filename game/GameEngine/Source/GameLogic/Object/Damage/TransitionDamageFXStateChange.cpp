@@ -9,9 +9,6 @@
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #undef class
 #include "ascii_string.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &other) {x=other.x;y=other.y;z=other.z;}
 class Matrix3D;
 class Drawable {
 public:
@@ -77,9 +74,6 @@ static Coord3D getLocalEffectPos( const FXLocInfo *locInfo, Drawable *draw )
 
 }  // end getLocalEffectPos
 
-
-// ??4Coord3D@@QAEAAU0@ABU0@@Z absent-from-retail
-inline Coord3D &Coord3D::operator=(const Coord3D &other) { x=other.x; y=other.y; z=other.z; return *this; }
 
 class ParticleSystemTemplate;
 #include "../../../../Include/Common/Enums/BodyDamageType.h"

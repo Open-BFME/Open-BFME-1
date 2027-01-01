@@ -20,8 +20,6 @@ class Rva00887C90String { public: void set(const AsciiString &); };
 #undef Coord3D
 #undef Coord2D
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }
-inline Coord3D::~Coord3D() {}
 extern float __cdecl Cos(float);
 extern float __cdecl Sin(float);
 #include "../../../Include/Common/Enums/BridgeTowerType.h"

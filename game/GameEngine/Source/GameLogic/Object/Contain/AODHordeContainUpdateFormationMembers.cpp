@@ -43,11 +43,6 @@ extern "C" void __identifier("?bfmeRelativeAngleTo@Thing@@QBEMPBUCoord3D@@@Z")(v
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <string.h>
 #pragma intrinsic(memcpy)
-inline Coord3D::Coord3D() {}
-inline Coord3D::Coord3D(float ax,float ay,float az) {x=ax;y=ay;z=az;}
-inline Coord3D::Coord3D(const Coord3D &other) {x=other.x;y=other.y;z=other.z;}
-inline Coord3D::~Coord3D() {}
-inline Coord3D &Coord3D::operator=(const Coord3D &o) {memcpy(this,&o,sizeof(*this));return *this;}
 static inline void subLocal(Coord3D &a, const Coord3DBase *that) {a.x-=that->x;a.y-=that->y;a.z-=that->z;}
 static inline float dotLocal(const Coord3D &a, const Coord3DBase &that) {float v=a.x*that.x;v=v+a.z*that.z;v=v+a.y*that.y;return v;}
 inline void Coord3D::add(const Coord3DBase *that) {x+=that->x;y+=that->y;z+=that->z;}

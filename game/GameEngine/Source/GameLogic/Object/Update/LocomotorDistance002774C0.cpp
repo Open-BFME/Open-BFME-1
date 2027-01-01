@@ -13,13 +13,6 @@
 #include <math.h>
 #include <string.h>
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &c) { x=c.x; y=c.y; z=c.z; }
-inline Coord3D &Coord3D::operator=(const Coord3D &c) {
-    struct Words { unsigned x,y,z; };
-    *(Words*)this=*(const Words*)&c; return *this;
-}
 extern void j_0003251f();
 extern void j_00048e4b();
 extern void j_00024d1b();

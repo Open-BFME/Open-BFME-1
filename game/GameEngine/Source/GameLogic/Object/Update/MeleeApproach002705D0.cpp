@@ -6,8 +6,6 @@
 // Five-argument hub and two-argument terrain contract: docs/analysis/0x003e9720.md.
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 // coord3d.cpp owns ??0Coord3D@@QAE@ABV0@@Z and ??4Coord3DBase@@QAEAAU0@ABU0@@Z
 // as out-of-line definitions; giving them COMDAT copies here would collide.
 // This TU inlines every copy instead, so nothing external is referenced.

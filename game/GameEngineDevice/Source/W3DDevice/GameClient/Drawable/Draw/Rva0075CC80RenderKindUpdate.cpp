@@ -16,8 +16,6 @@
 
 extern "C" void *memcpy(void *,const void *,unsigned int);
 #pragma intrinsic(memcpy)
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 class Drawable;
 int rva0075B4A0(const Drawable *, bool *);
 class Rva0075CC80Owner;

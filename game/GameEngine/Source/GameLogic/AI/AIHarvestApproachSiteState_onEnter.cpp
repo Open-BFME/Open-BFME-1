@@ -30,13 +30,6 @@
 
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &that) { x=that.x; y=that.y; z=that.z; }
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &that) {
- struct Raw { unsigned int x,y,z; }; *(Raw*)this=*(const Raw*)&that; return *this;
-}
-inline Coord3D &Coord3D::operator=(const Coord3D &that) { Coord3DBase *base=this; *base=that; return *this; }
 inline Coord3D &Coord3D::Scale(float n) {x*=n;y*=n;z*=n;return *this;}
 
 class LocomotorSet

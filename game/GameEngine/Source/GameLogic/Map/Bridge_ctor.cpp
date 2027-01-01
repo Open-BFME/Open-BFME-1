@@ -13,9 +13,6 @@
 #include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include <bitset>
 
-inline Coord2D::Coord2D() {}
-inline Coord2D::~Coord2D() {}
-
 class BridgeInfo;
 class Dict;
 class Team;

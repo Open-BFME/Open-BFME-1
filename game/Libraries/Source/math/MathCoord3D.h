@@ -2,26 +2,42 @@
 
 #include "MathCoord2D.h"
 
-struct Coord3DBase {
+// Retail exports this class. MathCoordExports.cpp defines the macro as dllexport, which emits
+// every member, those the compiler generates included.
+#ifndef MATH_COORD3D_EXPORT
+#define MATH_COORD3D_EXPORT
+#endif
+
+struct MATH_COORD3D_EXPORT Coord3DBase {
+#ifdef MATH_COORD3D_WRITTEN_OUT
     Coord3DBase &operator=(const Coord3DBase &that);
 
+#endif
     float x;
     float y;
     float z;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-class Coord3D : public Coord3DBase {
+class MATH_COORD3D_EXPORT Coord3D : public Coord3DBase {
 public:
+#ifdef MATH_COORD3D_WRITTEN_OUT
+    // WorldBuilder's constructor fills in a marker that isInitialized tests. Its source writes
+    // out the copies, because its verifier needs a source line for every body.
     Coord3D();
     Coord3D(const Coord3D &that);
+    Coord3D(float x, float y, float z);
+    Coord3D &operator=(const Coord3D &that);
+#else
+    Coord3D() {}
+    Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }
+    Coord3D(float X, float Y, float Z) { x = X; y = Y; z = Z; }
+#endif
     Coord3D(const Coord2D &that);
     Coord3D(const Coord3DBase &that);
-    Coord3D(float x, float y, float z);
     Coord3D(int x, int y, int z);
-    ~Coord3D();
+    ~Coord3D() {}
 
-    Coord3D &operator=(const Coord3D &that);
     Coord3D &operator=(const Coord2D &that);
     Coord3D &operator=(const Coord2DBase &that);
     Coord3D &operator=(const Coord3DBase &that);

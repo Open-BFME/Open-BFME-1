@@ -9,10 +9,6 @@
 #undef private
 #undef Coord3D
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-// Authentic inline bodies from WWMath/coord3d.cpp, not substitute callees.
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &c) {x=c.x;y=c.y;z=c.z;}
 inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
 inline void Coord3D::add(const Coord3DBase *c) {x+=c->x;y+=c->y;z+=c->z;}
 

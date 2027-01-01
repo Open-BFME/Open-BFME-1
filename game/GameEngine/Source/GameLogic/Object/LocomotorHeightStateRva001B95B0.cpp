@@ -8,12 +8,8 @@
 // All three caller sites pass this+4 through the ILT at 0x00026E95.
 // Object+38/+344 and template+60 names are layout/name-oracle witnesses.
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D(const Coord3D &p) { x=p.x; y=p.y; z=p.z; }
-inline Coord3D::~Coord3D() {}
 #include <math.h>
 #pragma intrinsic(sqrt)
-inline Coord2D::Coord2D(float a, float b) { x=a; y=b; }
-inline Coord2D::~Coord2D() {}
 inline Coord2D &Coord2D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; return *this; }
 inline float Coord2D::length() const { return (float)sqrt(x*x+y*y); }
 inline Coord3D &Coord3D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; z-=p.z; return *this; }

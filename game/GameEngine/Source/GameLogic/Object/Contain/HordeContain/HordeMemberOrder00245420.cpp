@@ -3,15 +3,6 @@
 // Opaque owner and fields follow the complete retail instructions. Hub ABI:
 // docs/analysis/0x003e9720.md. The source-file literal proves the home directory.
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &p) : Coord3DBase(p) {}
-inline Coord3D& Coord3D::operator=(const Coord3D &p) {
-    struct Raw { unsigned x,y,z; };
-    *(Raw*)this=*(const Raw*)&p;
-    return *this;
-}
-
 // Method-only ABI declaration; Thing::setOrientation is independently landed at
 // 00132E40 with the existing 000399A5 ILT pin. No Thing storage is instantiated.
 #define THING_TU_MEMBERS \

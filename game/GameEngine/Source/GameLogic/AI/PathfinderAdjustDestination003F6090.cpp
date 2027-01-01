@@ -32,11 +32,6 @@ struct RadiusAccess003DEE30 : RadiusContract003DEE30::Pathfinder {
 
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &p) {x=p.x; y=p.y; z=p.z;}
-inline Coord3D &Coord3D::operator=(const Coord3D &p) {x=p.x; y=p.y; z=p.z;return *this;}
-
 #include "../../../Include/Common/Enums/PathfindLayerEnum.h"
 class LocomotorSet;
 class CRCParameterCheck;
@@ -249,7 +244,7 @@ Bool Pathfinder::adjustDestination(Object *obj,const LocomotorSet &locomotorSet,
  ((RadiusAccess003DEE30*)this)->getRadiusAndCenter((const RadiusContract003DEE30::Object*)obj,iRadius,center);
  if (Glo012F0239 && TheCRCParameterCheck)
   bfmeRetailCritterDesyncLog(TheCRCParameterCheck,"  iRadius=%d, center=%s",iRadius,center?"TRUE":"FALSE");
- adjustDest=*dest;
+ adjustDest.x=dest->x; adjustDest.y=dest->y; adjustDest.z=dest->z;
  if (!center) {
   if (Glo012F0239 && TheCRCParameterCheck)
    bfmeRetailCritterDesyncLog(TheCRCParameterCheck,"  before adjustDest=%d,%d",adjustDest.x,adjustDest.y);

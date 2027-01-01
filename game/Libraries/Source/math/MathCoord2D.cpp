@@ -1,4 +1,5 @@
 // cl: /Igame/GameEngine/Source/Common
+#define MATH_COORD2D_WRITTEN_OUT
 #include "MathCoord2D.h"
 #include "debug.h"
 #include "MathCoord3D.h"

@@ -14,15 +14,7 @@
 #include <math.h>
 #include <bitset>
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3DBase &v) { z=v.z; x=v.x; y=v.y; }
-inline Coord3D::Coord3D(const Coord3D &v) { x=v.x; y=v.y; z=v.z; }
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &v) {
-    struct Words { unsigned x,y,z; }; *(Words*)this=*(const Words*)&v; return *this;
-}
-inline Coord3D &Coord3D::operator=(const Coord3D &v) { *(Coord3DBase*)this=v; return *this; }
-
 // Existing ILT names retained, with signatures witnessed at the call sites
 // and checked against the target bodies. No semantic callee pin is introduced.
 struct LocoOverride;

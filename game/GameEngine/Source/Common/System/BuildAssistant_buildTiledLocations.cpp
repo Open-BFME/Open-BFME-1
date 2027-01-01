@@ -13,19 +13,6 @@
 #define DEBUG_ASSERTCRASH(condition, message) ((void)0)
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &that)
-{
-    struct Raw { unsigned int x, y, z; };
-    *(Raw *)this = *(const Raw *)&that;
-    return *this;
-}
-inline Coord3D &Coord3D::operator=(const Coord3D &that)
-{
-    *(Coord3DBase *)this = that;
-    return *this;
-}
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 __declspec(noinline) inline void Coord3D::normalize()
 {
     float len = (float)sqrt(x * x + y * y + z * z);

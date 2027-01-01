@@ -18,9 +18,6 @@
 #include <math.h>
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-
 class Object;
 
 

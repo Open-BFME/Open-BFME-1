@@ -10,8 +10,6 @@
 // 40.0f independently read from retail VA01096C50; log strings are byte checked.
 #include <math.h>
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 template<class T> struct PathVector00178EA0 {
     T *start; T *finish;
     T *begin() { return start; }

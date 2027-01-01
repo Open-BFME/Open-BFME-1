@@ -17,16 +17,6 @@
 // All existing ILT names are reused without new semantic pins. Float angle
 // type and slot1e4's argument are independently proved by x87 dataflow.
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &p) : Coord3DBase(p) {}
-inline Coord3D& Coord3D::operator=(const Coord3D &p) {
-    struct Raw { unsigned x,y,z; };
-    *(Raw*)this=*(const Raw*)&p;
-    return *this;
-}
-
-
 #include <math.h>
 extern "C" void _ReadWriteBarrier();
 extern "C" void _WriteBarrier();

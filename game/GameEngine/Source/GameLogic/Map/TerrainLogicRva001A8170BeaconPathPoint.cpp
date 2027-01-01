@@ -8,10 +8,6 @@
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &v) { x = v.x; y = v.y; z = v.z; }
-inline Coord3D &Coord3D::operator=(const Coord3D &v) { struct Raw { unsigned x, y, z; }; *(Raw *)this = *(const Raw *)&v; return *this; }
 inline float Coord3D::GetLength() const { float xv = x; float yv = y; float zv = z; return (float)sqrt(xv * xv + yv * yv + zv * zv); }
 // This view keeps the inlined length and difference off the names of the retail
 // Coord3D::GetLength2D and Coord3D::sub bodies in coord3d.cpp.

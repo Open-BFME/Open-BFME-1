@@ -63,28 +63,11 @@ inline UnicodeString::~UnicodeString()
 {
     ((StringBase<wchar_t> *)this)->releaseBuffer();
 }
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(int a, int b, int c)
 {
     x = (float)a;
     y = (float)b;
     z = (float)c;
-}
-inline Coord3D::Coord3D(const Coord3D &p)
-{
-    x = p.x;
-    y = p.y;
-    z = p.z;
-}
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p)
-{
-    struct Words
-    {
-        unsigned x, y, z;
-    };
-    *(Words *)this = *(const Words *)&p;
-    return *this;
 }
 class XferException
 {

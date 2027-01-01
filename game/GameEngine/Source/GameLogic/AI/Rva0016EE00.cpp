@@ -15,11 +15,6 @@
 // calls. Object+0xBC and AI data+0xD0 remain address-derived field offsets.
 #include <math.h>
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &p) {x=p.x;y=p.y;z=p.z;}
-inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {struct Raw {unsigned x,y,z;};*(Raw*)this=*(const Raw*)&p;return *this;}
-inline Coord3D &Coord3D::operator=(const Coord3D &p) {Coord3DBase *base=this;*base=p;return *this;}
 inline void Coord3D::set(const Coord3DBase *p) {x=p->x;y=p->y;z=p->z;}
 static inline void subLocal(Coord3D &d, const Coord3DBase *p) {d.x-=p->x;d.y-=p->y;d.z-=p->z;}
 static inline float getLength2DLocal(const Coord3D &d) {float a=d.x,b=d.y;return (float)sqrt(a*a+b*b);}

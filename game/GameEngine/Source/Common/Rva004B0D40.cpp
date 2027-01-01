@@ -86,12 +86,6 @@ struct Rva004B0D40Size
 
 #define RVA004B0D40_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-// Built through the inline constructor so its fields stay on the x87 stack.
-// ??0Coord2D@@QAE@MM@Z absent-from-retail
-inline Coord2D::Coord2D(float px, float py) { x = px; y = py; }
-// ??1Coord2D@@QAE@XZ absent-from-retail
-inline Coord2D::~Coord2D() {}
-
 // Coord2D::Rotate (coord2d.cpp), inlined here as retail does.
 // ?Rotate_LocalView@Coord2D@@QAEAAV1@M@Z absent-from-retail
 __forceinline Coord2D &Coord2D::Rotate(float angle)

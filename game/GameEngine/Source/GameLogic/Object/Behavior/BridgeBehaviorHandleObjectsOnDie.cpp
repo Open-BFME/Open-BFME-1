@@ -16,9 +16,6 @@
 #include <math.h>
 #include <string.h>
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D &Coord3D::operator=(const Coord3D &v) { memcpy(this,&v,12); return *this; }
 #include "../../../../Include/Common/Enums/PathfindLayerEnum.h"
 enum DamageType { DAMAGE_UNRESISTABLE=8 };
 #include "../../../../Include/Common/Enums/DeathType.h"
@@ -67,8 +64,6 @@ void j_000015e1();
 void j_0003a391();
 struct Rva001BEC20View { int call() const; };
 inline int getLayer(const Object *o) { union { void (*f)(); int (Rva001BEC20View::*m)() const; } u;u.f=j_0003a391;return (((const Rva001BEC20View*)o)->*u.m)(); }
-inline Coord2D::Coord2D() {}
-inline Coord2D::~Coord2D() {}
 inline float Coord2D::length() const { return (float)sqrt(x*x+y*y); }
 class BridgeBehavior { char pad00[8]; Object *m_object; protected: void handleObjectsOnBridgeOnDie(); };
 void BridgeBehavior::handleObjectsOnBridgeOnDie() {

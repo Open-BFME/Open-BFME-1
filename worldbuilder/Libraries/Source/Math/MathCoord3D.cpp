@@ -1,4 +1,5 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common
+#define MATH_COORD3D_WRITTEN_OUT
 #include "../../../../game/Libraries/Source/math/MathCoord3D.h"
 #include "icoord.h"
 

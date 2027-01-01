@@ -6,15 +6,6 @@
 #include "../../Common/Thing/GameLogicObjectLookup.h"
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &that) { x=that.x; y=that.y; z=that.z; }
-inline Coord3D &Coord3D::operator=(const Coord3D &that)
-{
-	struct Raw { unsigned int x, y, z; };
-	*(Raw *)this = *(const Raw *)&that;
-	return *this;
-}
 typedef Coord3D Rva001676A0Coord3D;
 
 class Rva001676A0Object;

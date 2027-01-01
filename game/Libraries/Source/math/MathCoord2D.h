@@ -3,8 +3,10 @@
 struct Coord3DBase;
 
 struct Coord2DBase {
+#ifdef MATH_COORD2D_WRITTEN_OUT
     Coord2DBase &operator=(const Coord2DBase &that);
 
+#endif
     float x;
     float y;
 };
@@ -12,15 +14,23 @@ struct Coord2DBase {
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 class Coord2D : public Coord2DBase {
 public:
+#ifdef MATH_COORD2D_WRITTEN_OUT
+    // MathCoord2D.cpp, which WorldBuilder builds too, writes these members out. WorldBuilder's
+    // constructor fills in a marker and stands in its MathRegion2D.cpp.
     Coord2D();
     Coord2D(const Coord2D &that);
+    Coord2D(float x, float y);
+    Coord2D &operator=(const Coord2D &that);
+#else
+    Coord2D() {}
+    Coord2D(const Coord2D &that) { x = that.x; y = that.y; }
+    Coord2D(float X, float Y) { x = X; y = Y; }
+#endif
     Coord2D(const Coord2DBase &that);
     Coord2D(const Coord3DBase &that);
-    Coord2D(float x, float y);
     Coord2D(int x, int y);
-    ~Coord2D();
+    ~Coord2D() {}
 
-    Coord2D &operator=(const Coord2D &that);
     Coord2D &operator=(const Coord2DBase &that);
     Coord2D &operator=(const Coord3DBase &that);
     float operator*(const Coord2D &that) const;

@@ -20,10 +20,6 @@
 // helper names stay address-derived.
 #include <math.h>
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D&o) {x=o.x;y=o.y;z=o.z;}
-__forceinline Coord3D& Coord3D::operator=(const Coord3D&o) {struct Words{int x,y,z;};*(Words*)this=*(const Words*)&o;return *this;}
 enum ObjectStatusTypes { Rva00266F40Status63=63 };
 #define BFME_HAVE_COORD3D
 #define THING_TU_MEMBERS float bfmeRelativeAngleTo(const Coord3D*) const;

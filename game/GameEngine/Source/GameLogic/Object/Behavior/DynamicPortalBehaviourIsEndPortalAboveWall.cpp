@@ -21,11 +21,6 @@
 #define TRUE true
 #define FALSE false
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }
-inline Coord3D &Coord3D::operator=(const Coord3D &that) { memcpy(this, &that, sizeof(Coord3D)); return *this; }
-
 #define BFME_HAVE_COORD3D
 class Matrix3D;
 

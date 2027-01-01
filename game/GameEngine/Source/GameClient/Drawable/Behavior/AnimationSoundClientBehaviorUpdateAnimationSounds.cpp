@@ -49,11 +49,6 @@ public:
 };
 
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }
-
-
 #include "../../../../Include/Common/DrawableID.h"
 
 

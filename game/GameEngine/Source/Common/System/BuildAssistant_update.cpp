@@ -16,9 +16,6 @@
 #include <list>
 #include "StringInline.h"
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &v) { x=v.x; y=v.y; z=v.z; }
 class Player;
 class ProductionUpdateInterface;
 class Rva001CE3F0 { public: void apply(); };

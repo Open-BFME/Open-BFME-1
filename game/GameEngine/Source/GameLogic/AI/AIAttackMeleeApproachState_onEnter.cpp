@@ -10,13 +10,6 @@
 // read (a 2D copy of its position, y first), so the data pointer reuses ESI
 // as retail does; loading it first kept `source` live and took EDI.
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-__forceinline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {
-    struct Raw { unsigned x,y,z; }; *(Raw*)this=*(const Raw*)&p; return *this;
-}
-__forceinline Coord3D &Coord3D::operator=(const Coord3D &p) { Coord3DBase *base=this; *base=p; return *this; }
-inline Coord3D::Coord3D(const Coord3D &p) {x=p.x; y=p.y; z=p.z;}
 // Retail inlines Coord3D::Sub2D here; the 0x007E5E10 COMDAT is owned by
 // AIAttackMeleeApproachState_computePath.cpp, so this unit uses a TU-local
 // copy (no external symbol) instead of defining that member again.

@@ -15,10 +15,6 @@
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "matrix3d.h"
 
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D() {}
-inline Coord3D::Coord3D( const Coord3D &that ) { struct Raw { unsigned x, y, z; }; *(Raw *)this = *(const Raw *)&that; }
-
 typedef bool Bool;
 typedef float Real;
 

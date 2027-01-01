@@ -34,15 +34,10 @@ inline __declspec(noinline) void Coord3D::normalize() {
  if(len != 0.0f) { float scale=1.0f/len; x*=scale; y*=scale; z*=scale; }
 }
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
 inline Coord3D &Coord3D::Scale(float scale) { x*=scale; y*=scale; z*=scale; return *this; }
 inline Coord3D &Coord3D::Add(const Coord3DBase &that) { x+=that.x; y+=that.y; z+=that.z; return *this; }
 inline Coord3D &Coord3D::Sub(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
 inline Coord3D &Coord3D::Sub(const Coord3DBase &left, const Coord3DBase &right) { x=left.x-right.x; y=left.y-right.y; z=left.z-right.z; return *this; }
-
-inline Coord3D::Coord3D(const Coord3D &that) { x=that.x; y=that.y; z=that.z; }
-
 
 extern "C" void __identifier("??0GeometryInfo@@QAE@ABV0@@Z")() throw(...);
 extern "C" void __identifier("??1Rva000FFCA0@@QAE@XZ")() throw(...);

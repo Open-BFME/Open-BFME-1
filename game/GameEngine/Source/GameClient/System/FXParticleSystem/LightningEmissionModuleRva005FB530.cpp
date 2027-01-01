@@ -47,24 +47,6 @@ public:
 	Rva005FB4D0Host *m_host;
 };
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-
-inline Coord3D &Coord3D::operator=(const Coord3D &that)
-{
-	x = that.x;
-	y = that.y;
-	z = that.z;
-	return *this;
-}
-
-inline Coord3D::Coord3D(const Coord3D &that)
-{
-	x = that.x;
-	y = that.y;
-	z = that.z;
-}
-
 inline Coord3D::Coord3D(const Coord3DBase &that)
 {
 	struct Raw { unsigned int x, y, z; };
@@ -196,12 +178,16 @@ Coord3D LightningEmissionModule::rva005FB530(float, float, int index, int count)
 				const Matrix3D &transform = node->m_localTransform;
 				Vector3 localStart;
 				inverseTransform(transform, transform.Get_Translation(), &localStart);
-				start = *(Coord3D *)&localStart;
+				start.x = localStart.X;
+				start.y = localStart.Y;
+				start.z = localStart.Z;
 
 				ParticleSystemZA *system = node.operator->();
 				Vector3 localEnd;
 				inverseTransform(transform, Vector3(system->m_anchorX, system->m_anchorY, system->m_anchorZ), &localEnd);
-				end = *(Coord3D *)&localEnd;
+				end.x = localEnd.X;
+				end.y = localEnd.Y;
+				end.z = localEnd.Z;
 			}
 
 			Coord3D delta;

@@ -5,10 +5,6 @@
 #pragma comment(linker, "/alternatename:?clientSafeQuickDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1H@Z=?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &source) { x = source.x; y = source.y; z = source.z; }
-
 class Object
 {
 public:

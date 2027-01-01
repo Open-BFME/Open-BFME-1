@@ -4,14 +4,12 @@
 #include "debug.h"
 #include <math.h>
 
-// Coord3DBase::operator= (0x007E5960, 29 bytes) is an inline header member in
-// retail: nine TUs emit it as a pick-any COMDAT.  An out-of-line copy here was
-// an exclusive duplicate; its row lives with an inline emitter
-// (Common/System/BuildAssistant_buildTiledLocations.cpp).  The same holds for
-// eleven Coord3D members (operator*, operator-=, Add, GetLength,
-// GetLengthSqrd2D, Normalize, normalize, Scale, both Sub, equals): each row
-// lives with a retail-verified inline COMDAT emitter.  GetLength2D stays here
-// as an inline definition (Normalize2D inlines it).
+// MathCoordExports.cpp emits the inline and generated members.
+// An out-of-line copy of these eleven Coord3D members would be an exclusive duplicate:
+// operator*, operator-=, Add, GetLength, GetLengthSqrd2D, Normalize, normalize,
+// Scale, both Sub and equals. Each row lives with a retail-verified inline
+// COMDAT emitter. GetLength2D stays here as an inline definition (Normalize2D
+// inlines it).
 //
 // operator+=(const Coord3DBase &) joins them: retail 0x00148730 (33 bytes) is
 // the same three-add pick-any body that the inline definitions emit, and an

@@ -23,13 +23,6 @@ extern "C" double __cdecl fabs(double);
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 
-// BFME's Coord3D has a user-declared constructor and destructor (coord3d.h);
-// both are trivial and inline here. The non-POD corners are what give
-// retail's frame: the top-left corner shares the height array's slot and the
-// bottom-right corner sits above it with its Y kept in EBX.
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-
 class Gen_003F68B0
 {
 public:

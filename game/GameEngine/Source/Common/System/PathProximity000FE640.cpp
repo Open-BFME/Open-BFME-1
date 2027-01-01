@@ -8,11 +8,6 @@
 // preserves retail floating-point comparison including unordered inputs.
 // cl: /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/GameLogic/Object
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-// Inline coordinate operations preserve the matched implementation's raw copy.
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &v) { x=v.x; y=v.y; z=v.z; }
-inline Coord3D &Coord3D::operator=(const Coord3D &v) { struct Raw { unsigned x,y,z; }; *(Raw*)this=*(const Raw*)&v; return *this; }
 __forceinline Coord3D &Coord3D::operator+=(const Coord3DBase &v) { x+=v.x; y+=v.y; z+=v.z; return *this; }
 // The canonical headers supply the layout and operator declarations, but not
 // their inline bodies. Keep this caller's inline arithmetic local so the

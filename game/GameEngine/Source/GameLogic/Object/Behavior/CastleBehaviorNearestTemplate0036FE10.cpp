@@ -35,7 +35,6 @@ inline __declspec(noinline) float Coord3D::GetLengthEstimate() const
 
 
 inline Coord3D::Coord3D(const Coord3DBase &that) { x=that.x; y=that.y; z=that.z; }
-inline Coord3D::~Coord3D() {}
 inline Coord3D &Coord3D::operator-=(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
 class Overridable { public: const Overridable *getFinalOverride() const; };
 // Retail 0x012f0898: use the existing data owner; retain the local pointee view.

@@ -15,15 +15,6 @@
 struct Rva001E2640AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
 static inline bool rva001E2640IsNotEmpty(const AsciiString &s) { const Rva001E2640AsciiView &v = (const Rva001E2640AsciiView &)s; return v.m_data && v.m_data->length != 0; }
 
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &other)
-{
-	x = other.x;
-	y = other.y;
-	z = other.z;
-}
-
 #include "../../../Include/Common/Enums/KindOfType.h"
 #define BFME_HAVE_COORD3D
 #define THING_TU_MEMBERS Bool isKindOf(KindOfType kind) const;

@@ -10,9 +10,6 @@
 #include "command_source_type.h"
 class Pathfinder;
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &v) { x=v.x;y=v.y;z=v.z; }
 #include "../../../Include/Common/Enums/Relationship.h"
 #include "../../../Include/Common/Enums/KindOfType.h"
 #include "../../../Include/Common/Enums/SpecialPowerType.h"

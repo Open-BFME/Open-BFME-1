@@ -4,9 +4,6 @@
 #include <math.h>
 #include <new>
 #include "../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::~Coord3D() {}
-
 // Matched normalize body (RVA 0x000FB930, 79 bytes), kept out of line but visible.
 // Select-any COMDAT: a strong definition would collide in the link with the
 // inline copies in AIAttackMeleeApproachState_computePath.cpp,

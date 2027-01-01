@@ -5,10 +5,6 @@
 // Hub ABI: docs/analysis/0x003e9720.md; retail instructions in
 // build/hub_003e9720/retail/0x0023fa80.asm. No original method name claimed.
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D::Coord3D() {}
-inline Coord3D::Coord3D(const Coord3D &c) { x=c.x; y=c.y; z=c.z; }
-inline Coord3D::~Coord3D() {}
-
 extern void j_0004a37c(); extern void j_00035ca1();
 extern void j_000133ef(); extern void j_00046894();
 extern void j_00044774(); extern void j_00014d62();

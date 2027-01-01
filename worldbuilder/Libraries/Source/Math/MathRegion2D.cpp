@@ -1,4 +1,5 @@
 // cl: -Igame/Libraries/Source/WWVegas/WWMath -Igame/GameEngine/Source/Common
+#define MATH_COORD2D_WRITTEN_OUT
 #include "region.h"
 #include "icoord.h"
 
