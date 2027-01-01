@@ -12628,7 +12628,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Are_End_Caps_Enabled@ParticleBufferClass@@QBEHXZ,,0x00988E80,20,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Are_End_Caps_Enabled@ParticleEmitterClass@@QBEHXZ,,0x0097E4A0,11,game/Libraries/Source/WWVegas/WW3D2/part_emt.cpp,matched,
 ?Are_End_Caps_Enabled@SegmentedLineClass@@QAEHXZ,,0x0094FC60,10,game/Libraries/Source/WWVegas/WW3D2/segline.cpp,matched,
-?Are_Mappers_Time_Variant@VertexMaterialClass@@QBE_NXZ,,0x009644F0,43,inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,zh-sweep exact-unique placement in unclaimed .text
 ?Are_Shadows_Enabled@LightClass@@QBE_NXZ,,0x003BC640,7,game/Libraries/Source/WWVegas/WW3D2/light.cpp,matched,gen-alias;object-symbol=?Are_Shadows_Enabled@LightClass@@QBE_NXZ;C++ alias
 ?Are_Sub_Object_Transforms_Dirty@RenderObjClass@@QAE_NXZ,,0x0091FD80,10,game/Libraries/Source/WWVegas/WW3D2/animobj.cpp,matched,
 ?ArrayExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A831B4,582,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -17160,7 +17159,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Reset_Line@SegLineRendererClass@@QAEXXZ,,0x009600A0,17,game/Libraries/Source/WWVegas/WW3D2/seglinerenderer.cpp,matched,
 ?Reset_List@?$MultiListClass@VMeshModelClass@@@@QAEXXZ,,0x00712130,38,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
 ?Reset_List@?$RefMultiListClass@VRenderObjClass@@@@QAEXXZ,,0x00712200,58,game/Libraries/Source/WWVegas/WW3D2/renderobjectrecycler.cpp,matched,
-?Reset_Mappers@VertexMaterialClass@@QAEXXZ,,0x009644C0,38,inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,zh-sweep exact-unique placement in unclaimed .text
 ?Reset_Opacity@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@M@@@Z,,0x00985680,1168,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Reset_Rotations@ParticleBufferClass@@QAEXAAU?$ParticlePropertyStruct@M@@M@Z,,0x00986050,1665,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Reset_Sentence_Data@Render2DSentenceClass@@AAEXXZ,,0x0093D120,85,game/Libraries/Source/WWVegas/WW3D2/Render2DSentenceClass_Reset_Sentence_Data.cpp,matched,BFME SentenceData layout and release loop clean C++ exact
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Init@?$CFaceListIter@G$00$0PPPP@@@QAEXGGE@Z,,0x00A0E4F8,113,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Adjust@?$CSimplificationHeap@I@@AAEXI_N0@Z,,0x00A10B4B,170,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Adjust@?$CSimplificationHeap@G@@AAEXI_N0@Z,,0x00A1118B,170,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Reset_Mappers@VertexMaterialClass@@QAEXXZ,,0x009644C0,38,game/Libraries/Source/WWVegas/WW3D2/VertexMaterialMappersLeaves.cpp,matched,reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Are_Mappers_Time_Variant@VertexMaterialClass@@QBE_NXZ,,0x009644F0,43,game/Libraries/Source/WWVegas/WW3D2/VertexMaterialMappersLeaves.cpp,matched,reconstructed in C++;model=gemini-helium;host=REMOTEUSE
