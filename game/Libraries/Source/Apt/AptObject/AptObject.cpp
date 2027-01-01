@@ -10,6 +10,8 @@ extern "C" int __cdecl strcmp(const char *a, const char *b);
 // Set by the builtin registration (RVA 0x0089ABC0).
 int g_bfmeRegisterClass1015 = 0;
 
+class Gen0089C880 { public: void handle(); };
+
 int AptObject::slotAt0C()
 {
 	return ((Rva0089CC10Object *)&m_members)->get() + m_interfaceCount;
@@ -52,4 +54,10 @@ bool AptObject::slotAt24()
 int AptObject::slotAt28(int self, int name)
 {
 	return strcmp(*(const char **)name + 8, "registerClass") == 0 ? g_bfmeRegisterClass1015 : 0;
+}
+
+void AptObject::slotAt3C()
+{
+	((Gen0089C880 *)&m_members)->handle();
+	slotAt40(0, 0);
 }

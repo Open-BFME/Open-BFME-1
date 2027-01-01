@@ -21,7 +21,7 @@ extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")();
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")();
 extern "C" void __identifier("??_GRva008B58B0HeaderedDeleting@@UAEPAXI@Z")();
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")();
-extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")();
+extern "C" void __identifier("?slotAt3C@AptObject@@UAEXXZ")();
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")();
 extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")();
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")();
@@ -41,7 +41,7 @@ extern "C" void *bfmeVft008B5880[] = {
     reinterpret_cast<void *>(&__identifier("?slotAt30@AptValue@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("??_GRva008B58B0HeaderedDeleting@@UAEPAXI@Z")),
     reinterpret_cast<void *>(&__identifier("?slotAt38@AptValue@@UAEXXZ")),
-    reinterpret_cast<void *>(&__identifier("?process@Rva00899460Object@@QAEXXZ")),
+    reinterpret_cast<void *>(&__identifier("?slotAt3C@AptObject@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")),
     reinterpret_cast<void *>(&__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")),
     reinterpret_cast<void *>(&__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")),

@@ -123351,7 +123351,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?process@Rva006A57D0Owner@@QAEXHHHH@Z,,0x006A57D0,118,game/GameEngine/Source/Common/Rva006A57D0GridDrain.cpp,matched,no commas
 ?process@Rva006B9AA0@@QAEXXZ,,0x006B9AA0,391,game/GameEngine/Source/Common/Rva006B9AA0RequestDrain.cpp,matched,Opaque thiscall owner; native pointer-list and pointer-set drain; complete construction and ABI evidence in targets/game/reverse/identity_evidence/006b9aa0-request-drain.md;model=gpt-6.1-sol;host=fleet
 ?process@Rva007FA340@@QAEXPAX@Z,,0x007FA340,134,game/GameEngine/Source/GameNetwork/Rva007FA340ChainReport.cpp,matched,exact FESL chain diagnostic report
-?process@Rva00899460Object@@QAEXXZ,,0x00899460,24,game/GameEngine/Source/Common/Rva00899460VirtualPair.cpp,matched,clean C++; subobject cleanup followed by two-zero virtual slot-16 call
+?slotAt3C@AptObject@@UAEXXZ,,0x00899460,24,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 15 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?processAck@BFMEConnectionManager@@QAEXPAVNetCommandMsg@@@Z,,0x006658F0,150,game/GameEngine/Source/GameNetwork/ConnectionManager_processAck.cpp,matched,
 ?processAck@Connection@@QAEPAVNetCommandRef@@GEI@Z,,0x00661CC0,166,game/GameEngine/Source/GameNetwork/Connection_processAck.cpp,matched,
 ?processAck@Connection@@QAEPAVNetCommandRef@@PAVNetCommandMsg@@@Z,,0x00662270,91,game/GameEngine/Source/GameNetwork/Connection_processAck.cpp,matched,
