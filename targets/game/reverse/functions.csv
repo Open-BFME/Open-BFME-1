@@ -15963,7 +15963,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Initialize@CPool@D3DXShader@@QAEJPAV12@@Z,,0x00ABEF84,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
 ?Initialize@CPool@D3DXShader@@QAEJPBDKII@Z,,0x00ABEF3E,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
 ?Initialize@CProgram@D3DXShader@@QAEJPAVCNode@2@PAVCTErrors@2@KK@Z,,0x00A6FAC7,512,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?Initialize@CTokenize@D3DXShader@@QAEJPBXIPBDIPAVCAlloc@D3DXCore@@PAVCTErrors@2@@Z,,0x00A40673,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?Initialize@DX8WebBrowser@@SA_NPBD000@Z,,0x00958F20,717,game/Libraries/Source/WWVegas/WW3D2/DX8WebBrowserInitialize.cpp,matched,Start after int3 at 0x00958F1F; ret at 0x009591EC then three int3; BrowserEngine.DLL DllRegisterServer strings and interface/CLSID GUIDs independently establish Initialize identity; native VS2003 COM smart pointer implementation;model=gpt-6-astra
 ?Initialize@HLodDefClass@@QAEXAAVHLodClass@@@Z,,0x0097CA80,485,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,clean C++ replaces the naked dump
 ?Initialize@INIClass@@AAEXXZ,,0x009E3640,98,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
@@ -16216,8 +16215,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?LexFloat@CTokenize@D3DXShader@@IAEIPBDPAN@Z,,0x00A40734,393,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexHex@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A41013,165,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexIdentifier@CTokenize@D3DXShader@@IAEIPBDPAPBD@Z,,0x00A408BD,129,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-?LexIntegerSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A90,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-?LexOctal@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A410B8,124,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexOperator@CTokenize@D3DXShader@@IAEIPBDPAD@Z,,0x00A4093E,268,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexString@CTokenize@D3DXShader@@IAEIPBDPAPBD@Z,,0x00A414AE,328,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexStringChar@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A411D5,407,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?InitZs@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8D97F,115,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?InitCaps@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A87201,176,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Translate@CPSLegacyProgram@D3DXShader@@MAEJXZ,,0x00A90CFA,188,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Initialize@CTokenize@D3DXShader@@QAEJPBXIPBDIPAVCAlloc@D3DXCore@@PAVCTErrors@2@@Z,,0x00A40673,104,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LexOctal@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A410B8,124,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LexIntegerSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A90,135,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
