@@ -52678,7 +52678,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?getBehaviorModuleInfo@ThingTemplate@@QBEABVModuleInfo@@XZ,,0x003BC900,7,game/GameEngine/Source/GameLogic/Object/Object.cpp,matched,byte-verified inline C++ body from ThingTemplate.h
 ?getBestWinStreak@SkirmishBattleHonors@@QBEHVAsciiString@@@Z,,0x0009CC90,128,game/GameEngine/Source/Common/SkirmishBattleHonorsPlayerStats.cpp,matched,per-player BestWinStreak concatenates key onto name then getInt
 ?getBfmeDisplayName@@YA?AVUnicodeString@@XZ,,0x00109560,173,game/GameEngine/Source/Common/Upgrade_loadPostProcessMethodThunk.cpp,matched,address-derived global Unicode registry DisplayName getter; official Upgrade loadPostProcess is empty; sole caller at 0x0005F2B0; three retail wide-string anchors
-?getBit8@Rva008993E0Owner@@QAEHXZ,,0x00899400,10,game/GameEngine/Source/Common/SmallGaps/Rva008993E0Bit8Access.cpp,matched,EXACT bit 8 getter
+?slotAt1C@AptObject@@UAEHXZ,,0x00899400,10,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 7 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?getBody@BehaviorModule@@UAEPAVBodyModuleInterface@@XZ,,0x006CF680,3,game/GameEngine/Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp,matched,icf-owner=?Get_Sort_Level@RenderObjClass@@UBEHXZ
 ?getBody@BodyModule@@UAEPAVBodyModuleInterface@@XZ,,0x0011A150,14,game/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,matched,
 ?getBool@Dict@@QBE_NW4NameKeyType@@PA_N@Z,,0x00067E20,52,game/GameEngine/Source/Common/Dict.cpp,matched,

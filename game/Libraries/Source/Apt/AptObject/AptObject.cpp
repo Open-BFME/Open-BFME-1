@@ -26,3 +26,8 @@ int AptObject::slotAt18()
 {
 	return (int)&m_members;
 }
+
+int AptObject::slotAt1C()
+{
+	return m_hasClass;
+}
