@@ -13885,7 +13885,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?FindFile@Rva00884Ftp@@QAEJPBDPAH@Z,,0x00886020,1276,game/Libraries/Source/WWVegas/WWDownload/Rva00884FtpFindFile.cpp,matched,Open BFME 2 FTP.CPP donor; BFME 1 PumpMessages caller and existing FindFile pin; complete target and helper ABI decoded;model=gpt-6.1-sol;host=fleet
 ?FindFunction@CCompiler@D3DXShader@@IAEPAVCNode@2@PAV32@PAPBD@Z,,0x00A4665E,282,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?FindFunction@CCompiler@D3DXShader@@IAEPAVCNode@2@PBD@Z,,0x00A4654A,276,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?FindInput@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A9399E,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?FindIntrinsic@CParse@D3DXShader@@IAEJPAUD3DXTOKEN@2@PAVCNode@2@PAPAV42@2@Z,,0x00A7D349,1834,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?FindMatch@CShaderProgram@D3DXShader@@IAEPAVCInstruction@2@KPAV32@PAIII@Z,,0x00AB6BA2,609,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?FindMatchUp@CShaderProgram@D3DXShader@@IAEJKPAVCInstruction@2@PAPAV32@I@Z,,0x00AB6E03,465,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Assure@CAssembler@D3DXShader@@IAEJI@Z,,0x00A42862,126,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RemapFace@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIPAI0@Z,,0x00A0A728,109,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?VertexOptimize@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI0@Z,,0x00A0A125,115,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?FindInput@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A9399E,87,game/Libraries/Source/D3DX9/CPSProgramMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
