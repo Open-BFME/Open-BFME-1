@@ -92864,3 +92864,9 @@ _exit,0x009F71EA,route=MSVCR71.dll!exit;import stub FF 25 [0x0135939C];functions
 ??_GCPool@D3DXShader@@QAEPAXI@Z,0x00A6B7C9,CPool scalar deleting destructor called directly in CBaseProgram::AddPool/CopyPool under /O1 /Ob0
 ?bInitialized@@3HA,0x01337800,EA's bInitialized (Apt.cpp): BFME 1 WorldBuilder asserts name the global 0x28 below gAptFuncs; data row owns it; identity_evidence/013377d8-apt-globals-worldbuilder-asserts.md
 ?gpAptXmlImpl@@3PAVRva008B38F0Global@@A,0x01337820,EA's gpAptXmlImpl (AptXml.cpp assert in BFME 1 WorldBuilder; 8 below gAptFuncs); data row owns it; identity_evidence/013377d8-apt-globals-worldbuilder-asserts.md
+_setlocale,0x009F7CC6,route=MSVCR71.dll!setlocale;native original CODE import stub ji_009f7cc6 (IAT slot 0x01359484)
+??_GRva00A3CA3CSizeOptDeleting@@QAEPAXI@Z,0x00A3CA3C,abi-view=??_GRva00A3CA3CSizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::DoEndif
+??_GRva00A3CAE0SizeOptDeleting@@QAEPAXI@Z,0x00A3CAE0,abi-view=??_GRva00A3CAE0SizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::~CPreProcessor
+??_GRva00A3CD76SizeOptDeleting@@QAEPAXI@Z,0x00A3CD76,abi-view=??_GRva00A3CD76SizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::~CPreProcessor
+??_GRva00A3CDB1SizeOptDeleting@@QAEPAXI@Z,0x00A3CDB1,abi-view=??_GRva00A3CDB1SizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::~CPreProcessor
+??_GRva00A3E088SizeOptDeleting@@QAEPAXI@Z,0x00A3E088,abi-view=??_GRva00A3E088SizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::DoUndef/AddDefine/~CPreProcessor
