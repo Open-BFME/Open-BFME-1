@@ -2,7 +2,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891840Zero@@QBEHXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891850Zero@@QBEHXZ" )() throw( ... );
@@ -53,7 +53,7 @@ public:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( rva008B93A0RootSlot01, Rva008B93A0Root, "?Release@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( rva008B93A0RootSlot02, Rva008B93A0Root, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva008B93A0RootSlot02, Rva008B93A0Root, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void rva008B93A0RootSlot03() = 0;
 	virtual void rva008B93A0RootSlot04() = 0;
 	BFME_TABLE_SLOT( rva008B93A0RootSlot05, Rva008B93A0Root, "?value@Rva00891830False@@QBE_NXZ" )

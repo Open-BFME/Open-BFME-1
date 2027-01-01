@@ -58,7 +58,7 @@
 // at 0x01135D68 hold __purecall (0x0088C500).
 extern "C" void __identifier( "?AddRef@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891840Zero@@QBEHXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891850Zero@@QBEHXZ" )() throw( ... );
@@ -95,7 +95,7 @@ public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( v0, Q4Base00D35D68, "?AddRef@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( v1, Q4Base00D35D68, "?Release@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( v2, Q4Base00D35D68, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( v2, Q4Base00D35D68, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void v3() = 0;
 	virtual void v4() = 0;
 	BFME_TABLE_SLOT( v5, Q4Base00D35D68, "?value@Rva00891830False@@QBE_NXZ" )

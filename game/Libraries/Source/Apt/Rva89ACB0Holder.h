@@ -5,7 +5,7 @@
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?bfmeBump@Gen_00899DA0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeRelease99DD0@Rva00899DD0@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?next@Rva00899D70@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeGo929D@BfmeThing929D@@QAEHH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
@@ -115,7 +115,7 @@ public:
 
 	BFME_TABLE_SLOT( addRef, AptTaggedValue, "?bfmeBump@Gen_00899DA0@@QAEXXZ" )
 	BFME_TABLE_SLOT( release, AptTaggedValue, "?bfmeRelease99DD0@Rva00899DD0@@QAEXXZ" )
-	BFME_TABLE_SLOT( slot2, AptTaggedValue, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot2, AptTaggedValue, "?slotAt08@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( slot3, AptTaggedValue, "?next@Rva00899D70@@QAEHXZ" )
 	BFME_TABLE_SLOT( slot4, AptTaggedValue, "?bfmeGo929D@BfmeThing929D@@QAEHH@Z" )
 	virtual bool isTagged() { return rva00899D60(); }

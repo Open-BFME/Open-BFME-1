@@ -15,7 +15,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Rva0089A790Noop@@YAXXZ" )() throw( ... );
-extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0089A7E0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0089A7F0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva0089A7D0True@@QBE_NXZ" )() throw( ... );
@@ -99,7 +99,7 @@ protected:
 
 public:
 	BFME_TABLE_SLOT( memoryPoolObjectSlot01, MemoryPoolObject, "?Rva0089A790Noop@@YAXXZ" )
-	BFME_TABLE_SLOT( memoryPoolObjectSlot02, MemoryPoolObject, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( memoryPoolObjectSlot02, MemoryPoolObject, "?slotAt08@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot03, MemoryPoolObject, "?invoke@Rva0089A7E0@@QAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot04, MemoryPoolObject, "?invoke@Rva0089A7F0@@QAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot05, MemoryPoolObject, "?value@Rva0089A7D0True@@QBE_NXZ" )

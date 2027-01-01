@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) int __stdcall CreateMutexA(int a, int b, int c)
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeGo1035E@BfmeE1035@@QAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?at@Rva008B8D00Owner@@QAEPAXH@Z" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00899480True@@QBE_NXZ" )() throw( ... );
@@ -102,7 +102,7 @@ public:
 	Rva008B9C90HeaderedDeleting();
 public:
 	BFME_TABLE_SLOT( rva00899F00BaseSlot01, Rva00899F00Base, "?Release@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( rva00899F00BaseSlot02, Rva00899F00Base, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva00899F00BaseSlot02, Rva00899F00Base, "?slotAt08@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot03, Rva00899F00Base, "?bfmeGo1035E@BfmeE1035@@QAEHXZ" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot04, Rva00899F00Base, "?at@Rva008B8D00Owner@@QAEPAXH@Z" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot05, Rva00899F00Base, "?value@Rva00899480True@@QBE_NXZ" )

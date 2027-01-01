@@ -116,7 +116,7 @@ void BfmeE1029::bfmeGo1029E(char *s, int n)
 // Globals this unit owns, read from the retail image.
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
@@ -141,7 +141,7 @@ extern "C" void * bfmeVftTB[19] =
 {
 	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
-	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
+	(void *)__identifier("?slotAt08@AptValue@@UAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
 	(void *)__identifier("?value@Rva00899480True@@QBE_NXZ"),
@@ -164,7 +164,7 @@ extern "C" void * bfmeVftTG[19] =
 {
 	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
-	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
+	(void *)__identifier("?slotAt08@AptValue@@UAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
 	(void *)__identifier("?value@Rva00899480True@@QBE_NXZ"),
@@ -187,7 +187,7 @@ extern "C" void * bfmeVft1029A[19] =
 {
 	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
-	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
+	(void *)__identifier("?slotAt08@AptValue@@UAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
 	(void *)__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z"),
 	(void *)__identifier("?value@Rva00899480True@@QBE_NXZ"),

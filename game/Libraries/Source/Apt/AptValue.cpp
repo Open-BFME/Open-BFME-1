@@ -51,3 +51,11 @@ void AptValue::Release()
 	else
 		slotAt08();
 }
+
+// RVA 0x00891810, slot 2.
+void AptValue::slotAt08()
+{
+	slotAt38();
+	slotAt3C();
+	delete this;
+}

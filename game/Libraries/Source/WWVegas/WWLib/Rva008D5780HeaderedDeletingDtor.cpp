@@ -7,7 +7,7 @@
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891840Zero@@QBEHXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891850Zero@@QBEHXZ" )() throw( ... );
@@ -52,7 +52,7 @@ public:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( rva008D5780RootSlot01, Rva008D5780Root, "?Release@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( rva008D5780RootSlot02, Rva008D5780Root, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva008D5780RootSlot02, Rva008D5780Root, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void rva008D5780RootSlot03() = 0;
 	virtual void rva008D5780RootSlot04() = 0;
 	BFME_TABLE_SLOT( rva008D5780RootSlot05, Rva008D5780Root, "?value@Rva00891830False@@QBE_NXZ" )

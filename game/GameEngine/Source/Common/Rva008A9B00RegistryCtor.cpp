@@ -12,7 +12,7 @@ extern "C" void __identifier("?bfmeAttach@Bfme5AttachNodeA@@QAEXXZ")() throw(...
 extern "C" void __identifier("?bfmeAttach@Bfme5AttachNodeB@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
-extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00891830False@@QBE_NXZ")() throw(...);
@@ -67,7 +67,7 @@ private:
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( tableSlot01, Rva008A9B00Base, "?Release@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot02, Rva008A9B00Base, "?invoke@Rva00891810Object@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Rva008A9B00Base, "?slotAt08@AptValue@@UAEXXZ" )
 	virtual void tableSlot03() = 0;
 	virtual void tableSlot04() = 0;
 	BFME_TABLE_SLOT( tableSlot05, Rva008A9B00Base, "?value@Rva00891830False@@QBE_NXZ" )
