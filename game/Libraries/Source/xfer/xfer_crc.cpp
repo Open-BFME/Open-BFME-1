@@ -7,9 +7,11 @@
 // which keeps it non-virtual and leaves the accumulator at +0x44. XferSave's
 // real declaration is not in a game header, so this is the same local view the
 // sibling xfer_load.cpp gives Xfer.
+class BfmeByteStream;
 class XferSave
 {
 public:
+	bool Open(BfmeByteStream *stream, int version, bool flags);
 	virtual void XferEnum(void *context, const void *bytes, unsigned int count);
 };
 
@@ -42,4 +44,26 @@ void XferMD5CRC::XferImpl(void *context, const void *rawBytes, unsigned int coun
 		++bytes;
 		--count;
 	}
+}
+
+// GameLogic::getCRC calls this wrapper before feeding the accumulator.
+// The reset at +0x44 agrees with XferImpl. Its EA spelling is unknown.
+class Gen009D6300
+{
+public:
+	bool bfmeActivate(void *value);
+
+private:
+	unsigned char m_pad[0x44];
+	int m_state;
+};
+
+bool Gen009D6300::bfmeActivate(void *value)
+{
+	if (value != 0 &&
+		!reinterpret_cast<XferSave *>(this)->Open(static_cast<BfmeByteStream *>(value), 1, false))
+		return false;
+
+	m_state = 0;
+	return true;
 }

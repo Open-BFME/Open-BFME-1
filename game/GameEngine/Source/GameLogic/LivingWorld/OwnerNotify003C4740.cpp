@@ -21,8 +21,8 @@ struct Holder003C4740 { char m_00[8]; Gen003BD8D0Built *m_08; };
 // stream's buffer and size at +0xD4/+0xD8.
 class Xfer;
 class Gen_009D83D0 { public: Gen_009D83D0(); virtual ~Gen_009D83D0(); private: unsigned char body[0x3c]; };
-class BfmeActivationStream {};
-class Gen009D6300 { public: bool bfmeTryActivate(BfmeActivationStream *stream, int enabled, bool flags); };
+class BfmeByteStream;
+class XferSave { public: bool Open(BfmeByteStream *stream, int version, bool flags); };
 class Gen009D6DD0 { public: void bfmeClose(); };
 struct Version003C3F40 { unsigned char version; unsigned char current; };
 class XferView003C3F40 {
@@ -87,7 +87,7 @@ void Glo012F1028Type::StateSnapshotSave() {
         return;
     Gen_009D83D0 writer;
     XferView003C3F40 *xfer = (XferView003C3F40 *)&writer;
-    ((Gen009D6300 *)&writer)->bfmeTryActivate((BfmeActivationStream *)stream, 0, false);
+    ((XferSave *)&writer)->Open((BfmeByteStream *)stream, 0, false);
     ((Transfer003C3D90 *)this)->transfer((Xfer *)&writer);
     ((Owner003C3F40 *)TheLivingWorldCampaignManager)->m_snapshot.xfer((Xfer *)&writer);
     ((SnapshotView003C3F40 *)m_28)->xfer((Xfer *)&writer);

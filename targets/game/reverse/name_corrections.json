@@ -29760,5 +29760,15 @@
   "after_sha256": "97299bde42fb7eacea7ace55d4e97da5758e9650644d501776358f07ba8a81b2",
   "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
   "reason": "FeslEchoNotifier was a stand-in for the owner of 0x00800D60 alone. That body reads the same object as the other 20: 0x00800F40, from the object's own table, calls it on the object. The owner keeps the name its constructor row has."
+ },
+ {
+  "old_path": "game/Libraries/Source/xfer/xfer_save.cpp",
+  "new_path": "game/Libraries/Source/xfer/xfer_save.cpp",
+  "old_name": "StringOffsetPair",
+  "new_name": "BfmeHashPair",
+  "before_sha256": "d643c997651c99015cc1e68426c5846d5cf386ac93c9978c6ac6127edadeef64",
+  "after_sha256": "0db461a46ca0c29449826a033b27995ed5e3a1d4f488c55d47448f30be8d46fc",
+  "evidence": "targets/game/reverse/identity_evidence/xfer-save-open.md",
+  "reason": "The table node retains StringOffsetPair for its stored key and offset. Only the insert call needs BfmeHashPair to bind to the matched provider at 0x009D7AF0 and agree with the caller at 0x009D7D30."
  }
 ]

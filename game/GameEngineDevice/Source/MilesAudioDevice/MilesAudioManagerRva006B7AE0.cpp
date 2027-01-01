@@ -147,17 +147,12 @@ public:
 	int tagValue;
 };
 
-class BfmeActivationStream
-{
-public:
-	virtual void slot0(); virtual void slot1(); virtual void slot2();
-	virtual void slot3(); virtual void slot4();
-};
+class BfmeByteStream;
 
-class Gen009D6300
+class XferSave
 {
 public:
-	bool bfmeTryActivate(BfmeActivationStream *stream, int enabled, bool flags);
+	bool Open(BfmeByteStream *stream, int version, bool flags);
 };
 
 class Gen009D6DD0
@@ -313,8 +308,8 @@ void MilesAudioManager::rva006B7AE0(void)
 	try
 	{
 		Gen_009D83D0 writer;
-		reinterpret_cast<Gen009D6300 *>(&writer)->bfmeTryActivate(
-			reinterpret_cast<BfmeActivationStream *>(saveData), 0, false);
+		reinterpret_cast<XferSave *>(&writer)->Open(
+			reinterpret_cast<BfmeByteStream *>(saveData), 0, false);
 		BfmePeer *peer = this != 0
 			? reinterpret_cast<BfmePeer *>(reinterpret_cast<char *>(this) + 8)
 			: 0;

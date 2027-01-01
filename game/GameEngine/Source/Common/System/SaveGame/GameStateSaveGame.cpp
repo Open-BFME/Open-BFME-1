@@ -250,12 +250,12 @@ public:
 	virtual void message(AsciiString label, ...);
 };
 
-class BfmeActivationStream {};
+class BfmeByteStream {};
 
-class Gen009D6300
+class XferSave
 {
 public:
-	Bool bfmeTryActivate(BfmeActivationStream *stream, int enabled,
+	Bool Open(BfmeByteStream *stream, int version,
 		Bool flags);
 };
 
@@ -348,8 +348,8 @@ SaveCode GameState::saveGame(AsciiString filename, UnicodeString desc,
 	Gen_009D83D0 xferSave;
 	try
 	{
-		reinterpret_cast<Gen009D6300 *>(&xferSave)->bfmeTryActivate(
-			reinterpret_cast<BfmeActivationStream *>(file), 1, TheWriterFlag);
+		reinterpret_cast<XferSave *>(&xferSave)->Open(
+			reinterpret_cast<BfmeByteStream *>(file), 1, TheWriterFlag);
 	}
 	catch (...)
 	{

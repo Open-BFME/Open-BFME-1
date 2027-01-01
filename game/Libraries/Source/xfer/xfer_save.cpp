@@ -67,11 +67,16 @@ public:
 // copies here claim no rows.  They have to be visible to rva009D7DE0: retail
 // keeps the string and the found entry in registers across these calls, which
 // the compiler only does when it sees that the key's address does not escape.
+struct StringOffsetPair
+{
+	const char *m_key;
+	int m_offset;
+};
+
 struct StringOffsetNode
 {
 	StringOffsetNode *m_next;
-	const char *m_key;
-	int m_offset;
+	StringOffsetPair m_pair;
 };
 
 struct StringOffsetBuckets
@@ -83,10 +88,12 @@ struct StringOffsetBuckets
 	StringOffsetNode *&operator[](unsigned int index) { return m_begin[index]; }
 };
 
-struct StringOffsetPair
+// Match the insert provider in Gen009D7AF0.cpp. The stored second word is
+// interpreted as a string offset by this writer.
+struct BfmeHashPair
 {
-	const char *m_key;
-	int m_offset;
+	const char *key;
+	void *value;
 };
 
 struct SelfPair
@@ -105,25 +112,25 @@ public:
 		Gen009D76F0 *table = this;
 		unsigned int bucket = hashText(key) % table->m_buckets.size();
 		StringOffsetNode *node;
-		for (node = table->m_buckets[bucket]; node != 0 && node->m_key != key; node = node->m_next)
+		for (node = table->m_buckets[bucket]; node != 0 && node->m_pair.m_key != key; node = node->m_next)
 		{
 		}
 		return node;
 	}
 
-	StringOffsetPair *bfmeInsert(const StringOffsetPair *value);
+	BfmeHashPair *bfmeInsert(const BfmeHashPair *value);
 
 	__declspec(noinline) void *bfmeAt(void **key)
 	{
 		void *found = evaluate(key);
 		if (found == 0)
 		{
-			StringOffsetPair entry;
-			entry.m_key = static_cast<const char *>(*key);
-			entry.m_offset = 0;
-			return &bfmeInsert(&entry)->m_offset;
+			BfmeHashPair entry;
+			entry.key = static_cast<const char *>(*key);
+			entry.value = 0;
+			return &bfmeInsert(&entry)->value;
 		}
-		return &static_cast<StringOffsetNode *>(found)->m_offset;
+		return &static_cast<StringOffsetNode *>(found)->m_pair.m_offset;
 	}
 
 	int size() const { return m_count; }
@@ -166,9 +173,39 @@ struct XferReservedTag
 	char *m_text;
 };
 
+// The first table calls the clear specialization at 0x009D8230. The payload
+// spelling is the existing COFF binding, not a recovered EA type.
+struct Gen_t_009d8230_p12cd;
+namespace _STL
+{
+template <class T1, class T2> struct pair;
+template <class T> struct hash;
+template <class T> struct equal_to;
+template <class T> struct _Select1st;
+template <class T> class allocator;
+template <class V, class K, class HF, class ExK, class EqK, class A>
+class hashtable
+{
+public:
+	void clear();
+};
+}
+typedef _STL::pair<const int, Gen_t_009d8230_p12cd> TgPair_hash_int_p12cd_009d8230;
+typedef _STL::hashtable<TgPair_hash_int_p12cd_009d8230, int,
+	_STL::hash<int>, _STL::_Select1st<TgPair_hash_int_p12cd_009d8230>,
+	_STL::equal_to<int>, _STL::allocator<TgPair_hash_int_p12cd_009d8230> > BfmeActivationPartB;
+
+// The other clear at 0x009D77A0 has multiple generated twins. Preserve its
+// specific retail binding until a unique provider is available.
+class BfmeActivationPartC { public: void bfmeResetC(); };
+
+// The vector clear is reached through the retail ILT. Its jump preserves ECX.
+void j_0001ef4c();
+
 class XferSave
 {
 public:
+	bool Open(BfmeByteStream *stream, int version, bool flags);
 	virtual void XferEnum(void *context, const void *bytes, unsigned int count);
 	virtual void endBlock();
 	virtual XferSave &rva009D7DE0(XferReservedTag &str);
@@ -278,7 +315,7 @@ XferSave &XferSave::rva009D7DE0(XferReservedTag &str)
 			unsigned char escape = 0xFF;
 			if (m_stream->write(&escape, 1) != 1)
 				throwStreamError();
-			if (m_stream->write(&node->m_offset, 4) != 4)
+			if (m_stream->write(&node->m_pair.m_offset, 4) != 4)
 				throwStreamError();
 		}
 		else
@@ -297,4 +334,32 @@ XferSave &XferSave::rva009D7DE0(XferReservedTag &str)
 		}
 	}
 	return *this;
+}
+
+// WorldBuilder identifies XferSave::Open at 0x009D8460. See xfer-save-open.md.
+bool XferSave::Open(BfmeByteStream *stream, int version, bool flags)
+{
+	if (m_stream != 0)
+		return false;
+
+	unsigned int magic[2] = {'EALA', 'RTS2'};
+	if (stream->write(&magic[0], 4) != 4)
+		return false;
+	if (stream->write(&magic[1], 4) != 4)
+		return false;
+	if (stream->write(&version, 4) != 4)
+		return false;
+
+	int normalizedFlags = flags != 0;
+	if (stream->write(&normalizedFlags, 4) != 4)
+		return false;
+
+	m_stream = stream;
+	m_flag = flags;
+	union { void (*symbol)(); void (BfmePositionVector::*member)(); } reset;
+	reset.symbol = &j_0001ef4c;
+	(m_positions.*reset.member)();
+	reinterpret_cast<BfmeActivationPartB *>(m_unmodelled18)->clear();
+	reinterpret_cast<BfmeActivationPartC *>(&m_strings)->bfmeResetC();
+	return true;
 }
