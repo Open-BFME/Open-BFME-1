@@ -266,6 +266,7 @@ public:
 class NetFrameCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetFrameCommandMsg();
 	NetFrameCommandMsg()
 	{
 		m_frame = 0;
