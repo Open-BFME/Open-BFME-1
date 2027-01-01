@@ -20,7 +20,7 @@ extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt14@AptObject@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 
 class RvaD60Virtual;

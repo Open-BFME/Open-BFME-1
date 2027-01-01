@@ -16,3 +16,8 @@ AptValue *AptObject::slotAt10(int index)
 		return m_interfaces[index];
 	return (AptValue *)((BfmeS1238 *)&m_members)->bfmeAt1238B(index - m_interfaceCount);
 }
+
+bool AptObject::slotAt14()
+{
+	return true;
+}

@@ -72,7 +72,7 @@ extern "C" void __identifier( "?slotAt38@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt3C@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt0C@AptObject@@UAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt10@AptObject@@UAEPAVAptValue@@H@Z" )() throw( ... );
-extern "C" void __identifier( "?value@Rva00899480True@@QBE_NXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt14@AptObject@@UAE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?field@Rva00899490FieldAddress@@QAEPAHXZ" )() throw( ... );
 extern "C" void __identifier( "?getBit8@Rva008993E0Owner@@QAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?setBit8@Rva008993E0Owner@@QAEXH@Z" )() throw( ... );
@@ -150,7 +150,7 @@ public:
 	}; \
 	Q4_SLOT_BODY( NAME, v3, "?slotAt0C@AptObject@@UAEHXZ" ) \
 	Q4_SLOT_BODY( NAME, v4, "?slotAt10@AptObject@@UAEPAVAptValue@@H@Z" ) \
-	Q4_SLOT_BODY( NAME, v5, "?value@Rva00899480True@@QBE_NXZ" ) \
+	Q4_SLOT_BODY( NAME, v5, "?slotAt14@AptObject@@UAE_NXZ" ) \
 	NAME::~NAME() \
 	{ \
 		notify( 0, 0 ); \
