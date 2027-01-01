@@ -11,7 +11,7 @@ extern "C" void __identifier("?Rva006FE200@Rva006FE200Owner@@QAEXPBUCoord2D@@M@Z
 extern "C" void __identifier("?Gen_006fd020@@YAXXZ")() throw(...);
 extern "C" void __identifier("?build@Rva006FE3C0CameraRay@@QAEXPBUICoord2D@@PAVVector3@@1@Z")() throw(...);
 extern "C" void __identifier("?slot08@Rva006FD090Owner@@UAEXMPAVVector3@@@Z")() throw(...);
-extern "C" void __identifier("?worldToScreen@Rva006FD180Mouse@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z")() throw(...);
+extern "C" void __identifier("?worldToScreen@Rva006FD180Mouse@@QAE_NPBVCoord3D@@PAUICoord2D@@@Z")() throw(...);
 extern "C" void __identifier("?bfmeSendBE@BfmeThingBE@@QAEXPAX@Z")() throw(...);
 extern "C" void __identifier("?bfmeGo928B@BfmeThing928B@@QAEXPAX@Z")() throw(...);
 extern "C" void __identifier("?rva006fea60@Rva006FEA60Owner@@QAEXHH@Z")() throw(...);
@@ -27,7 +27,7 @@ extern "C" void __identifier("?get@Rva00609F70Byte@@QBEEXZ")() throw(...);
 extern "C" void __identifier("?clear@Rva00609F80ByteClear@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?clear@Rva00609F90ByteClear@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?beginTarget@Rva00609940CursorTarget@@QAEXPBUCoord3D@@HI@Z")() throw(...);
-extern "C" void __identifier("?setCursorWorldPosition@Rva006FD2E0Mouse@@QAEXPBUCoord3D@@@Z")() throw(...);
+extern "C" void __identifier("?setCursorWorldPosition@Rva006FD2E0Mouse@@QAEXPBVCoord3D@@@Z")() throw(...);
 extern "C" void __identifier("?set@Gen_006fd030@@QAEXE@Z")() throw(...);
 extern "C" void __identifier("?bfmeSetRate@Gen_006FD060@@QAEX_N@Z")() throw(...);
 extern "C" void __identifier("?getParticleCount@ParticleSystemManager@@QBEIXZ")() throw(...);
@@ -41,7 +41,7 @@ extern const void *const g_011207C0[] = {
 	(const void *)__identifier("?Gen_006fd020@@YAXXZ"),
 	(const void *)__identifier("?build@Rva006FE3C0CameraRay@@QAEXPBUICoord2D@@PAVVector3@@1@Z"),
 	(const void *)__identifier("?slot08@Rva006FD090Owner@@UAEXMPAVVector3@@@Z"),
-	(const void *)__identifier("?worldToScreen@Rva006FD180Mouse@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z"),
+	(const void *)__identifier("?worldToScreen@Rva006FD180Mouse@@QAE_NPBVCoord3D@@PAUICoord2D@@@Z"),
 	(const void *)__identifier("?bfmeSendBE@BfmeThingBE@@QAEXPAX@Z"),
 	(const void *)__identifier("?bfmeGo928B@BfmeThing928B@@QAEXPAX@Z"),
 	(const void *)__identifier("?rva006fea60@Rva006FEA60Owner@@QAEXHH@Z"),
@@ -57,7 +57,7 @@ extern const void *const g_011207C0[] = {
 	(const void *)__identifier("?clear@Rva00609F80ByteClear@@QAEXXZ"),
 	(const void *)__identifier("?clear@Rva00609F90ByteClear@@QAEXXZ"),
 	(const void *)__identifier("?beginTarget@Rva00609940CursorTarget@@QAEXPBUCoord3D@@HI@Z"),
-	(const void *)__identifier("?setCursorWorldPosition@Rva006FD2E0Mouse@@QAEXPBUCoord3D@@@Z"),
+	(const void *)__identifier("?setCursorWorldPosition@Rva006FD2E0Mouse@@QAEXPBVCoord3D@@@Z"),
 	(const void *)__identifier("?set@Gen_006fd030@@QAEXE@Z"),
 	(const void *)__identifier("?bfmeSetRate@Gen_006FD060@@QAEX_N@Z"),
 	(const void *)__identifier("?getParticleCount@ParticleSystemManager@@QBEIXZ"),
