@@ -13586,8 +13586,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DoBitfieldIteration@@YAKPAK0J0@Z,,0x00876F70,385,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark 2.1 (pre-Dierks) bitfield iteration; symbols pin and nbench1 source prove identity
 ?DoBitops@@YAXXZ,,0x00877D00,483,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1 DoBitops matches the bitfield adjustment and operation loop at the retail address
 ?DoDefine@CPreProcessor@D3DXShader@@IAEJPBDH@Z,,0x00A3F033,696,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?DoElif@CPreProcessor@D3DXShader@@IAEJH@Z,,0x00A3D28C,121,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?DoElse@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D305,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoEmFloat@@YAXXZ,,0x00874560,533,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark DoEmFloat clean conversion; identity from SetupCPUEmFloatArrays and DoEmFloatIteration calls; retail uses the shared empty error context
 ?DoEmFloatIteration@@YAKPAUInternalFPF@@00KK@Z,,0x0087A3B0,236,game/Libraries/Source/Benchmark/emfloat.cpp,matched,target_size corrected from 211 to 236: compiled symbol 236 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
 ?DoEndif@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D36D,86,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
@@ -13851,7 +13849,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Error@ResourceFileClass@@UAEXHHPBD@Z,,0x006CF660,3,game/Libraries/Source/WWVegas/WWLib/rcfile.cpp,matched,icf-owner=?Scale@RenderObjClass@@UAEXMMM@Z
 ?ErrorExit@@YAXXZ,,0x00879390,8,game/Libraries/Source/Benchmark/d_00879390.cpp,matched,BYTEmark ErrorExit; calls MSVCR71 exit(1) through the retail IAT; matched nbench callers
 ?ErrorUnsupportedCast@CParse@D3DXShader@@IAEXPAUD3DXTOKEN@2@PBDPAVCNode@2@2H@Z,,0x00A7E086,167,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?Escape@CPreProcessor@D3DXShader@@IAEIPBDIPAD@Z,,0x00A3DFD5,101,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?EstablishConnectionsControlInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C8560,3,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/EstablishConnectionsWindow.cpp,matched,FunctionLexicon table 0x012A96E4 pairs the string EstablishConnectionsControlInput with ILT thunk 0x00432A2E into this body
 ?EstablishConnectionsControlSystem@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C8570,44,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/EstablishConnectionsWindow.cpp,matched,zh_sweep packet 004c8570
 ?Eval@CParse@D3DXShader@@IAEJPAVCNode@2@PAU_D3DXVALUE@2@@Z,,0x00A81423,2090,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -16082,11 +16079,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Initialize@INIClass@@AAEXXZ,,0x009E3640,98,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?InitializeDefines@CPreProcessor@D3DXShader@@IAEJPBU_D3DXMACRO@@@Z,,0x00A3F2EB,583,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?InitializeFromFile@CPPInclude@D3DXShader@@QAEJPBXHPAVCAlloc@D3DXCore@@PAVCTErrors@2@PAUID3DXInclude@@W4_D3DXINCLUDE_TYPE@@0@Z,,0x00A3CAFC,429,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?InitializeFromFile@CPreProcessor@D3DXShader@@QAEJPBXHPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FE67,117,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?InitializeFromMemory@CPPInclude@D3DXShader@@QAEJPBXIPAVCAlloc@D3DXCore@@PAVCTErrors@2@@Z,,0x00A3CD0F,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?InitializeFromMemory@CPreProcessor@D3DXShader@@QAEJPBXIPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FF4D,110,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?InitializeFromResource@CPPInclude@D3DXShader@@QAEJPAUHINSTANCE__@@PBXHPAVCAlloc@D3DXCore@@PAVCTErrors@2@@Z,,0x00A3CCA9,102,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?InitializeFromResource@CPreProcessor@D3DXShader@@QAEJPAUHINSTANCE__@@PBXHPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FEDC,113,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Initialize_GDI_Font@FontCharsClass@@QAEXPBDM_NH@Z,,0x0093E070,82,game/Libraries/Source/WWVegas/WW3D2/FontCharsClass_Initialize_GDI_Font_BFME.cpp,matched,BFME float size and fourth setting clean C++ exact
 ?Initialize_Particle@ParticleEmitterClass@@AAEXPAUNewParticleStruct@@IABVQuaternion@@ABVVector3@@@Z,,0x0097F1F0,850,game/Libraries/Source/WWVegas/WW3D2/part_emt.cpp,matched,
 ?Initialize_Randomizer_Struct@ParticleEmitterDefClass@@MAEXABVVector3Randomizer@@AAUW3dVolumeRandomizerStruct@@@Z,,0x0098DAF0,164,game/Libraries/Source/WWVegas/WW3D2/part_ldr.cpp,matched,true size 164B; row claimed 49B (switch dispatch + case bodies)
@@ -173637,3 +173631,9 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?close_backing_store@D3DX@@YGXPAUjpeg_common_struct@1@PAUbacking_store_struct@1@@Z,,0x00AC8100,17,game/Libraries/Source/D3DX9/D3DXJpegBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?error_exit@D3DX@@YGXPAUjpeg_common_struct@1@@Z,,0x00A61750,25,game/Libraries/Source/D3DX9/D3DXJpegBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?self_destruct@D3DX@@YGXPAUjpeg_common_struct@1@@Z,,0x00AAA8C0,56,game/Libraries/Source/D3DX9/D3DXJpegBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Escape@CPreProcessor@D3DXShader@@IAEIPBDIPAD@Z,,0x00A3DFD5,101,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?DoElse@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3D305,104,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InitializeFromMemory@CPreProcessor@D3DXShader@@QAEJPBXIPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FF4D,110,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InitializeFromResource@CPreProcessor@D3DXShader@@QAEJPAUHINSTANCE__@@PBXHPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FEDC,113,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?InitializeFromFile@CPreProcessor@D3DXShader@@QAEJPBXHPBU_D3DXMACRO@@PAUID3DXInclude@@@Z,,0x00A3FE67,117,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?DoElif@CPreProcessor@D3DXShader@@IAEJH@Z,,0x00A3D28C,121,game/Libraries/Source/D3DX9/CPreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
