@@ -1,0 +1,76 @@
+# AptValue and AptInteger layout
+
+Basis for `game/Libraries/Source/Apt/AptValue.h`. Facts from the BFME 1
+retail image, facts carried from the BFME 2 donor and inferences are kept
+apart.
+
+## BFME 1 retail facts
+
+- **Size.** `AptInteger::Create` (RVA 0x008A11E0) allocates 12 bytes, stores
+  the table at +0, the flags at +4 and the integer at +8. The base part is
+  therefore eight bytes: table pointer and one flags word.
+- **Tables.** The base table is at VA 0x01135D68 and has sixteen slots; the
+  word after slot 15 is string data. The integer table is at VA 0x01136400.
+  `AptInteger::Create` stores the base table, then the integer table, which
+  is the order of a base and a derived constructor.
+- **Slots of the base table** (RVA, size, what the bytes do):
+
+| Slot | RVA | Bytes | Behaviour |
+| --- | --- | --- | --- |
+| 0 | 0x008991B0 | 41 | adds one to bits 16-27 of the flags, saturating at 0xFFF |
+| 1 | 0x008991E0 | 120 | subtracts one; at zero queues the value in the registry at VA 0x01337810, or calls slot 2 when the registry is full |
+| 2 | 0x00891810 | 26 | calls slot 14, slot 15, then slot 13 with 1 |
+| 3, 4 | `__purecall` | | pure |
+| 5 | 0x00891830 | 3 | returns false (`xor al,al`) |
+| 6, 7 | 0x00891840, 0x00891850 | 3 | return zero (`xor eax,eax`) |
+| 8 | 0x00891860 | 3 | `ret 4` |
+| 9 | 0x00891870 | 3 | returns false |
+| 10 | 0x00891880 | 5 | returns zero, `ret 8` |
+| 11 | 0x00891890 | 5 | returns false, `ret 0Ch` |
+| 12 | 0x008918A0 | 12 | null test, then slot 13 with 1 |
+| 13 | 0x008928B0 | 31 | scalar deleting destructor; the plain destructor is 0x00891800 |
+| 14, 15 | 0x008918B0, 0x008918C0 | 1 | `ret` |
+
+- **Integer overrides.** Slot 2 (0x008D2A20) and slot 12 (0x008D2A10) push
+  the value on the free list at VA 0x013387D0. Slot 3 (0x008A1180) returns
+  zero. Slot 4 (0x008A1190) returns zero with `ret 4`. Slot 13 (0x008A11A0)
+  calls the destructor 0x008A11D0 and frees 12 bytes through VA 0x01337830.
+- **Flags.** Bits 0-5 hold the type (7 for an integer, 5 for a boolean).
+  Bit 15 is set by the constructor and tested as "defined". Bits 16-27 are
+  the reference count. Bit 30 is set when the value is queued in the
+  registry and cleared when the registry is full. The string pool at
+  0x008C3C00 counts in bits 6-13.
+- **Constructor.** The out-of-line form is at 0x00899560; the factories and
+  several handlers have it inline. Types 0x0A and 0x1C are not queued.
+
+## Verified by compilation
+
+With the header, built by the BFME 1 toolchain, these reproduce retail byte
+for byte: `AptInteger::Create` written as `new AptInteger(value)`; every
+base slot body as a member of `AptValue`; the four integer overrides; and
+the destructors and deleting destructors of both classes (0x00891800,
+0x008928B0, 0x008A11D0, 0x008A11A0), which the compiler emits from the
+inline destructors. The 7-byte integer destructor stores the base table and
+returns, so the base destructor is inline in retail.
+
+## Carried from the donor
+
+BFME2-Rebuild d4b755ce `include/Apt/AptValue.h` and `AptInteger.h` describe
+the same family: an eight-byte base, a 12-byte integer, a free list linked
+through the payload, `AddRef`/`Release` as the first two slots. Its table has
+fifteen slots in another order and its flags word is laid out differently,
+so no slot index, bit position or method name was copied. Its slot names
+(`ForceDelete`, `DeleteThis`, `PreDestroy`, `DestroyGCPointers`) are leads for
+slots 2, 12, 14 and 15 only.
+
+## Inferences and open names
+
+- `AddRef` and `Release` are the names the existing Apt views use for slots
+  0 and 1; the bodies are a saturating reference count. The BFME 1
+  WorldBuilder assert `nRefCount > 0` sits in `AptValue.cpp`.
+- All other slots are named after their table offset (`slotAt08` ...).
+- `GetMaxRefCountHit` is kept from the existing sources for bit 30. The
+  retail body of slot 1 shows the bit means "queued for release", so the
+  name is probably wrong and is not evidence.
+- WorldBuilder asserts name `getNumGCPointer` and `getGCPointer` in
+  `AptGC.cpp`; they may be the two pure slots. Not proven.
