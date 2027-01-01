@@ -16988,7 +16988,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Re_Orthogonalize@Matrix3D@@QAEXXZ,,0x008D8260,534,game/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,matched,
 ?Re_Partition@GridCullSystemClass@@UAEXABVVector3@@0M@Z,,0x008DEDA0,575,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ?Read@BufferedFileClass@@UAEHPAXH@Z,,0x009E7630,272,game/Libraries/Source/WWVegas/WWLib/bufffile.cpp,matched,
-?Read@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABEFE4,114,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctransform.obj
 ?Read@ChunkLoadClass@@QAEKPAXK@Z,,0x009E15C0,142,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,Luna Open-BFME5.0 clean C++ BFME loader layout
 ?Read@DebugIOCon@@UAEHPADH@Z,,0x00890F80,561,game/Libraries/Source/debug/debug_io_con.cpp,matched,Open-BFME5 exact C++; BFME declares the console input counters signed where the reference header has them unsigned
 ?Read@DebugIONet@@UAEHPADH@Z,,0x0088FB90,115,game/Libraries/Source/debug/debug_io_net.cpp,matched,
@@ -17027,7 +17026,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Record_Texture_Begin@@YAXXZ,,0x00937890,108,game/Libraries/Source/WWVegas/WW3D2/TextureStatisticsVector.cpp,matched,bfme-statistics-vector
 ?Record_Texture_End@@YAXXZ,,0x00937900,957,game/Libraries/Source/WWVegas/WW3D2/DebugStatisticsRecordTextureEnd.cpp,matched,identity proven by reverse/symbols.csv pin and Debug_Statistics::End_Statistics caller; separate initialized local reproduces retail cmp al bl branch
 ?RecvReply@Cftp@@QAEJPBDHPAH@Z,,0x00885570,268,game/Libraries/Source/WWVegas/WWDownload/CftpLoginToServer.cpp,matched,WWDownload FTP.CPP Cftp::RecvReply; SendNewPort and LogoffFromServer callers use this signature
-?Reduce@CTReorderInstructions@D3DXShader@@IAEJXZ,,0x00ABF789,107,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctransform.obj
 ?ReduceFaces@?$GXSimplifyMesh@G$00$0PPPP@@@UAGJK@Z,,0x00A2511E,234,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ReduceFaces@?$GXSimplifyMesh@I$0A@$0?0@@UAGJK@Z,,0x00A238EC,234,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ReduceVertices@?$GXSimplifyMesh@G$00$0PPPP@@@UAGJK@Z,,0x00A26B39,234,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -17420,7 +17418,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Return_File@RawFileFactoryClass@@QAEXPAVFileClass@@@Z,,0x009DD5D0,23,game/Libraries/Source/WWVegas/WWLib/ffactory.cpp,matched,
 ?Return_File@SimpleFileFactoryClass@@UAEXPAVFileClass@@@Z,,0x009DD620,23,game/Libraries/Source/WWVegas/WWLib/ffactory.cpp,matched,
 ?Return_File@W3DFileSystem@@UAEXPAVFileClass@@@Z,,0x00470A80,23,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DFileSystem.cpp,matched,
-?ReverseInsts@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF11B,72,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctransform.obj
 ?Rotate@Coord2D@@QAEAAV1@AAV1@MM@Z,0x00023772,0x007E5BD0,44,game/Libraries/Source/math/MathCoord2D.cpp,matched,rotates source by sine/cosine into this
 ?Rotate@Coord2D@@QAEAAV1@ABV1@M@Z,0x0002F1E9,0x007E5B80,61,game/Libraries/Source/math/MathCoord2D.cpp,matched,rotates source by angle
 ?Rotate@Coord2D@@QAEAAV1@M@Z,0x0001ac94,0x004afaa0,76,game/Libraries/Source/math/MathCoord2D.cpp,matched,
@@ -24285,7 +24282,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?WithinEpsilon@@YGHMM@Z,,0x009F9B82,48,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dxmath.obj
 ?WouldMapTransfer@@YA_NPAVGameInfo@@@Z,,0x004515F0,188,game/GameEngine/Source/GameClient/MapUtil_WouldMapTransferGameInfo.cpp,matched,matched LANAPI and WOL callers pass GameInfo through ILT 0x000393FB; map-mask 0x200 guard and canonical getMap/getUserMapDir callees prove BFME overload
 ?Write@BufferedFileClass@@UAEHPBXH@Z,,0x009E7740,5,game/Libraries/Source/WWVegas/WWLib/bufffile.cpp,matched,
-?Write@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF056,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctransform.obj
 ?Write@ChunkSaveClass@@QAEKABUIOQuaternionStruct@@@Z,,0x009E1940,15,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,
 ?Write@ChunkSaveClass@@QAEKABUIOVector2Struct@@@Z,,0x009E1910,15,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,
 ?Write@ChunkSaveClass@@QAEKABUIOVector3Struct@@@Z,,0x009E1920,15,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,
@@ -173637,3 +173633,7 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?AddInstruction@CBaseProgram@D3DXShader@@QAEIKII@Z,,0x00A6BB67,84,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?AddPool@CBaseProgram@D3DXShader@@QAEIPBDKII@Z,,0x00A6BAB5,87,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?AddArgument@CBaseProgram@D3DXShader@@QAEIIIIN@Z,,0x00A6BB0C,91,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ReverseInsts@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF11B,72,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Write@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF056,103,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Reduce@CTReorderInstructions@D3DXShader@@IAEJXZ,,0x00ABF789,107,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Read@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABEFE4,114,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
