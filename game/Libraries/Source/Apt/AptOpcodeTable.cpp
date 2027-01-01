@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionTry(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionNewMethod(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionNewObject(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionWith(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -209,7 +210,6 @@ void bfmeAppendFallback8CAFF0(BfmeStack8CAFF0 *);
 void DispatchLiteral008C5840(void *, const char **);
 void bfmeReadAlignedPair8C5A20(BfmeReadPair8C5A20 *, BfmeReadCursor8C5A20 *);
 void rva008CE740(Rva8CE5C0State *, Rva8CE5C0Cursor *);
-void rva8CF1B0ProcessRecord(Rva8CF1B0State *, Rva8CF1B0Cursor *);
 void bfmeAdvanceCursor8CAE00(int *, BfmeCursor8CAE00 *);
 void rva008D16A0Dispatch(Rva008AE770Stack *, Rva008D16A0Context *);
 void rva8CE5C0AppendRecord(Rva8CE5C0State *, Rva8CE5C0Cursor *);
@@ -380,7 +380,7 @@ Op g_Va012D5A68[186] =
 	(Op)&AptActionInterpreter::_FunctionAptActionGotoLabel,	// 0x8C
 	0,	// 0x8D
 	(Op)&rva008CE740,	// 0x8E
-	(Op)&rva8CF1B0ProcessRecord,	// 0x8F
+	(Op)&AptActionInterpreter::_FunctionAptActionTry,	// 0x8F
 	0,	// 0x90
 	0,	// 0x91
 	0,	// 0x92

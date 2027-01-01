@@ -65,3 +65,5 @@ The handlers are static members taking `(AptActionInterpreter *,
 LocalContextT *)`, the signature the already-named handlers carry. The
 per-handler parameter views the bodies were written against are kept as local
 casts; member names and layouts are not established by this note.
+`_FunctionAptActionTry` casts its parameters at each use instead: see the
+"Apt action handler" entry in `docs/shape_levers.md`.

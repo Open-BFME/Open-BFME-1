@@ -5969,3 +5969,23 @@ Adding /EHsc to this translation unit removed the store and matched all
 retained the 193-byte shape. The /EHsc result is consistent with the
 compiler treating the C import as nonthrowing. The 52-byte deleting
 destructor at 0x00886F80 matched under both settings.
+
+## Apt action handler: typed local copies of the parameters
+
+In `game/Libraries/Source/Apt/AptActionInterpreter.cpp`, the 520-byte
+handler at 0x008CF1B0 matched as a free function taking its two view
+types directly. Rewritten as the static member
+`AptActionInterpreter::_FunctionAptActionTry(AptActionInterpreter *,
+LocalContextT *)` with the views copied into two typed locals at the
+top, MSVC 7.1 (`/O2 /MD /EHsc`) swapped two loads at +0x1B0: retail
+reads `[esi+4]` into EDX and then `[esi]` into EBX; the compiled body
+read `[esi]` into EDX and `[esi+4]` into EBX. The sum is the same.
+
+Reordering the operands of that address expression, reordering the two
+local declarations, `const` locals and reference aliases of the
+parameters all left the swap in place. Casting the parameters at each
+use, with no local copy, restored all 520 bytes. Ten sibling handlers
+converted the same way matched with the local copies, so this is one
+observation in one body, consistent with the extra locals changing
+which value is assigned a register first. It does not establish a
+general rule.
