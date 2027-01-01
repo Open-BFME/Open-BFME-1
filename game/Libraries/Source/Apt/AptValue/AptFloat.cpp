@@ -15,3 +15,9 @@ int AptFloat::slotAt0C()
 {
 	return 0;
 }
+
+// RVA 0x008A4C80, slot 4.
+AptValue *AptFloat::slotAt10(int)
+{
+	return 0;
+}
