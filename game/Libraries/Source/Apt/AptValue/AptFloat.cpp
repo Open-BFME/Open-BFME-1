@@ -21,3 +21,10 @@ AptValue *AptFloat::slotAt10(int)
 {
 	return 0;
 }
+
+// RVA 0x008D29A0, slot 12: back onto the free list.
+void AptFloat::slotAt30()
+{
+	m_next = (AptFloat *)g_rva008D29A0;
+	g_rva008D29A0 = (Rva008D29A0 *)this;
+}
