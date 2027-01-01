@@ -405,12 +405,24 @@ NetWrapperCommandMsg::NetWrapperCommandMsg() : NetCommandMsg()
 	m_wrappedCommandID = 0;
 }
 
+// The retail destructor calls the nonthrowing global delete at RVA 0x00881EB0.
+void __cdecl operator delete(void *) throw();
+
+NetWrapperCommandMsg::~NetWrapperCommandMsg()
+{
+	if (m_data != 0) {
+		delete m_data;
+		m_data = 0;
+	}
+}
+
 // 0x006737A0 (47B) and 0x00673740 (68B), type ACKBOTH. Same three-field shape as AckStage1.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/NetCommandMsg.h
 class NetAckBothCommandMsg : public NetCommandMsg
 {
 public:
 	NetAckBothCommandMsg();
+	virtual ~NetAckBothCommandMsg() {}
 	NetAckBothCommandMsg(NetCommandMsg *msg);
 
 	void setCommandID(UnsignedShort commandID);
