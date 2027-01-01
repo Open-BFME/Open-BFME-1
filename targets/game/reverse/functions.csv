@@ -2484,7 +2484,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CCodecDXT@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3A855,484,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodecYUV@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3A643,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodec_A16B16G16R16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A368B3,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_A32B32G32R32F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37705,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodec_D3DX_R16G16B16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37B6A,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodec_Q16W16V16U16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3727D,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodec_Q8W8V8U8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A371D5,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
@@ -2499,8 +2498,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CLockVolume@D3DXTex@@QAE@XZ,,0x00A2FB47,6,game/GameEngine/Source/Common/D3DXTexCLockVolume.cpp,matched,reloc-derived;d3dx9-archive;size-opt
 ??0CNodeAsmInstruction@D3DXShader@@QAE@PBUD3DXTOKEN@1@KKK@Z,,0x00A6AD64,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnodeasm.obj
 ??0CNodeAsmInstruction@D3DXShader@@QAE@XZ,,0x00A6AD28,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnodeasm.obj
-??0CNodeExpression@D3DXShader@@QAE@PAVCNode@1@W4_D3DXEXPR_OP@1@00HPBUD3DXTOKEN@1@@Z,,0x00A6901F,81,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-??0CNodeExpression@D3DXShader@@QAE@XZ,,0x00A68FE2,61,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeFunction@D3DXShader@@QAE@IIKPAVCNode@1@000000@Z,,0x00A68CB1,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeFunction@D3DXShader@@QAE@XZ,,0x00A68C75,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
@@ -13376,7 +13373,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Decode@CCodec_A2B10G10R10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A390AE,224,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Decode@CCodec_A2R10G10B10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A39380,224,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Decode@CCodec_A2W10V10U10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A39EBC,266,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-?Decode@CCodec_A32B32G32R32F@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A3A4BC,89,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Decode@CCodec_A4L4@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A399DA,143,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Decode@CCodec_A4R4G4B4@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A38FF9,181,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Decode@CCodec_A8@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A39600,124,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
@@ -13710,7 +13706,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Encode@CCodec_A2B10G10R10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A33E8E,977,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Encode@CCodec_A2R10G10B10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A34B9F,977,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Encode@CCodec_A2W10V10U10@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A37724,1010,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-?Encode@CCodec_A32B32G32R32F@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A385F6,74,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Encode@CCodec_A4L4@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A35AE6,680,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Encode@CCodec_A4R4G4B4@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A32F4C,940,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?Encode@CCodec_A8@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A3360E,446,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
@@ -13919,7 +13914,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Float_To_Long@WWMath@@SAJM@Z,,0x009523C0,13,game/Libraries/Source/WWVegas/WW3D2/hrawanim.cpp,matched,clean C++ replaces the naked dump
 ?Floor@WWMath@@SAMM@Z,,0x00069750,20,game/Libraries/Source/WWVegas/WW3D2/ddsfile.cpp,matched,
 ?Flush@Base64Pipe@@UAEHXZ,,0x009E7B20,87,game/Libraries/Source/WWVegas/WWLib/b64pipe.cpp,matched,
-?Flush@CDataCollector@D3DXTex@@QAEJXZ,,0x00A27B3C,77,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?Flush@DX8MeshRendererClass@@QAEXXZ,,0x00949DD0,193,game/Libraries/Source/WWVegas/WW3D2/DX8MeshRendererClass_Flush.cpp,matched,BFME Flush rigid+skin+delayed then Set_VB/IB Apply Invalidate Apply_Default_State
 ?Flush@OutputStream@DebugIOFlat@@QAEXXZ,,0x0088FFE0,183,game/Libraries/Source/debug/debug_io_flat.cpp,matched,
 ?Flush@Pipe@@UAEHXZ,,0x009E7970,17,game/Libraries/Source/WWVegas/WWLib/pipe.cpp,matched,
@@ -173637,3 +173631,9 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Close@CFile@D3DXCore@@QAEJXZ,,0x00A3C834,65,game/Libraries/Source/D3DX9/D3DXMathCrackLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetTexCoordSizes@DXCrackFVF@@QAEXPAK@Z,,0x00A58E6D,65,game/Libraries/Source/D3DX9/D3DXMathCrackLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0CD3DXCrackDecl1@@QAE@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A11902,76,game/Libraries/Source/D3DX9/D3DXMathCrackLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_A32B32G32R32F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37705,31,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CNodeExpression@D3DXShader@@QAE@XZ,,0x00A68FE2,61,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Encode@CCodec_A32B32G32R32F@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A385F6,74,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Flush@CDataCollector@D3DXTex@@QAEJXZ,,0x00A27B3C,77,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CNodeExpression@D3DXShader@@QAE@PAVCNode@1@W4_D3DXEXPR_OP@1@00HPBUD3DXTOKEN@1@@Z,,0x00A6901F,81,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Decode@CCodec_A32B32G32R32F@D3DXTex@@UAEXIIPAUD3DXCOLOR@@@Z,,0x00A3A4BC,89,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
