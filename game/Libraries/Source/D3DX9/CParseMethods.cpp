@@ -400,4 +400,35 @@ namespace D3DXShader
         }
         return ScalarExpr((_D3DXCOMPONENT_TYPE)uKind, uType, dVal, pTok);
     }
+
+    long CParse::EvalUint(CNode *pNode, unsigned int *pOut)
+    {
+        CNode *pEval = Eval(pNode);
+        if (pEval && pEval->m_p10 && pEval->m_p10->m_type == 9 && IsScalar(pEval->m_p10))
+        {
+            long hr = CastToUint(pOut, &pEval->m_p20->m_pValue->m_value, &pEval->m_token);
+            if (hr < 0)
+                return hr;
+            return 0;
+        }
+        return 0x80004005;
+    }
+
+    CNode *CParse::TypeDim(CNode *pType, CNode *pDim)
+    {
+        if (EvalUint(pDim, reinterpret_cast<unsigned int *>(&pDim)) < 0)
+        {
+            Error(0, 0xbf2, "array dimensions must be literal scalar expressions");
+            return 0;
+        }
+        CNodeArray *pArray = new CNodeArray(0, reinterpret_cast<unsigned int>(pDim));
+        if (!pArray)
+            return 0;
+        CNode **ppNode = &pType;
+        while (*ppNode && (*ppNode)->m_type == 8)
+            ppNode = &(*ppNode)->m_p10;
+        pArray->m_p10 = *ppNode;
+        *ppNode = *pArray;
+        return pType;
+    }
 }

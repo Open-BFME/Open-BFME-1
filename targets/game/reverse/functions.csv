@@ -24000,7 +24000,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?TruncVertexSkinData@CD3DXSkinInfo@@QAEJPAUID3DXMesh@@KPBK@Z,,0x00A0547B,385,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Try_Acquire_Device_Lock@DX8Wrapper@@SAEK@Z,,0x00903120,76,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperTryAcquireDeviceLock.cpp,matched,MSVC volatile owner and depth preserve retail store order
 ?TypeDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82DE8,454,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?TypeDim@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A83135,127,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?TypeSize@CParse@D3DXShader@@IAEIPAVCNode@2@@Z,,0x00A7C1E3,137,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?TypeSize@D3DXShader@@YGIPAVCNode@1@@Z,,0x00AB7147,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?UTF8_Initialize008A0320@EAStringC@@QAEAAV1@H@Z,,0x008A0320,345,game/Libraries/Source/Apt/string/EAString.cpp,matched,UTF-8 initialization with address-qualified method identity; complete ABI and extent; evidence=targets/game/reverse/identity_evidence/008a0320-utf8-initialize.md;model=gpt-6.1-sol;host=fleet
@@ -173637,3 +173636,4 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ??0COrbitVertexIter@@QAE@PBKPAXI@Z,,0x00A5D408,45,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?FindWedge@COrbitVertexIter@@QAEKKK@Z,,0x00A5D435,75,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@COrbitVertexIter@@QAEXKKE@Z,,0x00A5D989,87,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?TypeDim@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A83135,127,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
