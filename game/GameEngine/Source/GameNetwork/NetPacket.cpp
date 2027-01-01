@@ -91,7 +91,7 @@ inline DEFINE_PACKET_DELETE(NetFileProgressCommandMsg)
 inline DEFINE_PACKET_DELETE(NetFrameCommandMsg)
 inline DEFINE_PACKET_DELETE(NetFrameResendRequestCommandMsg)
 inline DEFINE_PACKET_DELETE(NetGameCommandMsg)
-inline DEFINE_PACKET_DELETE(NetKeepAliveCommandMsg)
+DEFINE_PACKET_DELETE(NetKeepAliveCommandMsg)
 inline DEFINE_PACKET_DELETE(NetPacket)
 inline DEFINE_PACKET_DELETE(NetPacketRouterAckCommandMsg)
 inline DEFINE_PACKET_DELETE(NetPacketRouterQueryCommandMsg)
@@ -2723,14 +2723,7 @@ NetCommandMsg * NetPacket::readDestroyPlayerMessage(UnsignedByte *data, Int &i) 
 	return msg;
 }
 
-/**
- * Reads the keep alive data, of which there is none.
- */
-NetCommandMsg * NetPacket::readKeepAliveMessage(UnsignedByte *data, Int &i) {
-	NetKeepAliveCommandMsg *msg = newInstance(NetKeepAliveCommandMsg);
-
-	return msg;
-}
+// readKeepAliveMessage is defined in NetPacket_read.cpp.
 
 // readDisconnectKeepAliveMessage is defined in NetPacket_read.cpp.
 
