@@ -17193,7 +17193,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?RemapConstants@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8CDF1,1244,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?RemapFace@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIPAI0@Z,,0x00A0A728,109,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?RemapFace@?$GXTri3Mesh@I$0A@$0?0@@AAEXIPAI0@Z,,0x00A0AB0B,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?RemapFaceNeighbors@@YGXIPAIPAK@Z,,0x00A04B15,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?RemapInput@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IIIIPAI@Z,,0x00A8A120,341,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?RemapInput@CPSProgram@D3DXShader@@IAEJAAPAVCInstruction@2@II@Z,,0x00A93E9B,379,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
@@ -173637,3 +173636,4 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?SetDeclaration@CD3DXSkinInfo@@UAGJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A0B5D0,77,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetMaxFaceInfluences@CD3DXSkinInfo@@UAGJPAUIDirect3DIndexBuffer9@@KPAK@Z,,0x00A05CA8,82,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1CD3DXSkinInfo@@QAE@XZ,,0x00A11707,85,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?RemapFace@?$GXTri3Mesh@I$0A@$0?0@@AAEXIPAI0@Z,,0x00A0AB0B,96,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
