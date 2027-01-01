@@ -15,6 +15,7 @@
 // Writing the four bounds tests as one conjunction is what reaches the exact
 // bytes.  Four separate early returns invert two of the x87 status tests and
 // swap which callee-saved register holds the argument count.
+#include "AptValue.h"
 
 struct Rva8BB1A0Bounds
 {
@@ -24,18 +25,7 @@ struct Rva8BB1A0Bounds
 	float bottom;
 };
 
-class AptValue
-{
-public:
-	float toNumber();
-	int toInteger() const;
-};
 
-class AptInteger : public AptValue
-{
-public:
-	static AptInteger *Create(int value);
-};
 
 class BfmeN1235
 {

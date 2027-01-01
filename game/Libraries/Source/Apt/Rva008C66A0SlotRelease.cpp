@@ -4,21 +4,8 @@
 // the holder's 32-byte value-stack table is live, releases its +4 value,
 // clears it, releases the whole stack and drops the live-slot count at
 // holder+0x1234. Its registered name and semantic identity are unknown.
+#include "AptValue.h"
 
-class AptValue
-{
-public:
-	virtual void addRef();
-	int toInteger() const;
-	float toNumber();
-	unsigned int kind() const { return m_valueBits & 0x3f; }
-	bool isUndefined() const { return ((m_valueBits >> 15) & 1) == 0; }
-	bool isScriptFunction() const { return kind() == 10 && !isUndefined(); }
-	bool isNativeFunction() const { return kind() == 9 && !isUndefined(); }
-
-private:
-	unsigned int m_valueBits;
-};
 
 class Rva008A0FF0Value
 {
@@ -82,11 +69,6 @@ AptValue *__cdecl dup_008c66a0()
 // callback006FEFF0 supplies the shape: claim the first free 32-byte timer,
 // resolve object+method callbacks through findChild (bfmeTest1220), copy the
 // remaining arguments, return AptInteger::Create(slot).
-class AptInteger
-{
-public:
-	static AptInteger *Create(int value);
-};
 
 class BfmeNode1220
 {
@@ -103,7 +85,7 @@ struct AptIntervalParams
 	{
 		m_items[m_count] = value;
 		++m_count;
-		value->addRef();
+		value->AddRef();
 	}
 };
 
@@ -142,7 +124,7 @@ AptValue *Rva008C64C0(AptValue *, int nParams)
 			++POOL->m_activeTimers;
 			POOL->m_timers[i].m_used = 1;
 			POOL->m_timers[i].m_context = g_bfmeFallbackDB;
-			if (!callback->isScriptFunction() && !callback->isNativeFunction())
+			if (!callback->isType(10) && !callback->isType(9))
 			{
 				AptValue *context = callback;
 				delay = Rva008AE770TheStack.at(2);
@@ -151,7 +133,7 @@ AptValue *Rva008C64C0(AptValue *, int nParams)
 				POOL->m_timers[i].m_context = context;
 			}
 			POOL->m_timers[i].m_callback = callback;
-			POOL->m_timers[i].m_callback->addRef();
+			POOL->m_timers[i].m_callback->AddRef();
 			POOL->m_timers[i].m_interval = delay->toNumber();
 			POOL->m_timers[i].m_countdown = POOL->m_timers[i].m_interval;
 			if (nParams > firstParam)

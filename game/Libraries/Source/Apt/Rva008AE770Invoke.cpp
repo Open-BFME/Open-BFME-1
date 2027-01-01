@@ -1,9 +1,5 @@
 // cl: /DNDEBUG /DWIN32 /MD /EHsc
-class AptValue
-{
-public:
-    int toInteger() const;
-};
+#include "AptValue.h"
 struct Rva008AE770Stack
 {
     int m_count;

@@ -1,10 +1,6 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD
 // RVA 0x008B4370: unpack an Apt integer into three float channel setters.
-class AptValue
-{
-public:
-    int toInteger() const;
-};
+#include "../AptValue.h"
 
 class BfmeSlotState1289
 {

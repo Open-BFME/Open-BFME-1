@@ -1,11 +1,7 @@
 // Open-BFME5 conversions.
 
 // Matched at 0x00898300 in game/Libraries/Source/EA/Apt/AptValueToInteger.cpp.
-class AptValue
-{
-public:
-	int toInteger() const;
-};
+#include "../../../Libraries/Source/Apt/AptValue.h"
 
 struct Rva8CB8C0BoundsBlock;
 
@@ -17,11 +13,6 @@ public:
 };
 
 // Matched at 0x008A11E0 in game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp.
-class AptInteger
-{
-public:
-	static AptInteger *Create(int n);
-};
 
 class BfmeA1243
 {

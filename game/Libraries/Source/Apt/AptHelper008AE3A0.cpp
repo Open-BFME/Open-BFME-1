@@ -12,12 +12,8 @@
 // (retail's `mov edx,eax; shr; not; test` keeps the type in EAX) with plain
 // early returns; the bank's raw flag expressions and gotos kept the flags
 // dword in ESI (83-104 diffs).
+#include "AptValue.h"
 
-class AptValue
-{
-public:
-	int toInteger() const;
-};
 
 class BfmeF1034
 {

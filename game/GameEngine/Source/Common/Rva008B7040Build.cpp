@@ -1,10 +1,6 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+#include "../../../Libraries/Source/Apt/AptValue.h"
 
-class AptValue
-{
-public:
-	int toInteger() const;
-};
 
 struct Rva8CB8C0BoundsBlock;
 
@@ -38,11 +34,6 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 extern AptValue *g_bfmeFallbackDB;
 
 // Matched at 0x008A11E0 in game/Libraries/Source/EA/Apt/AptIntegerCreate.cpp.
-class AptInteger
-{
-public:
-	static AptInteger *Create(int n);
-};
 
 void *rva008B7040Build(Rva008B7040Object *a, int n)
 {

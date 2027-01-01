@@ -13,25 +13,10 @@
 // The case-5 Boolean goes through a named local (retail spills it into the
 // count argument's home).  The non-number path's `!check && number != 0`
 // keeps its compare as the copy the helper's number case jumps back into.
+#include "AptValue.h"
 class Rva8CD130Value;
 
-class AptValue
-{
-public:
-	float toNumber();
-	int getType() const { return m_valueBits & 63; }
-	bool isUndefined() const { return ((m_valueBits >> 15) & 1) == 0; }
 
-	void *m_vtable;
-	unsigned int m_valueBits;
-	bool m_boolean;
-};
-
-class AptBoolean : public AptValue
-{
-public:
-	static AptBoolean *Create(bool value);
-};
 
 struct Rva008AE770Stack
 {
@@ -59,7 +44,7 @@ static __forceinline AptBoolean *toBooleanValue(AptValue *value)
 	int type = value->getType();
 	if (type == 5)
 	{
-		bool b = value->m_boolean;
+		bool b = ((AptBoolean *)value)->m_value;
 		return AptBoolean::Create(b);
 	}
 	if (type == 6 || type == 7)

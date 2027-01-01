@@ -8,6 +8,7 @@
 #pragma comment(linker, "/alternatename:?bfmeStep1034@BfmeH1034@@QAEXXZ=?j_00006906@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeTest1034@@YADH@Z=?j_0002789a@@YAXXZ")
 // Open-BFME5 conversions.
+#include "../../../Libraries/Source/Apt/AptValue.h"
 
 class BfmeSubA1034
 {
@@ -87,11 +88,6 @@ void BfmeE1034::bfmeGo1034E(void)
 	m_bfmeRc = 0;
 }
 
-class AptValue
-{
-public:
-	int toInteger(void) const;
-};
 
 class BfmeN1034
 {

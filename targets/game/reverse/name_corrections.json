@@ -29860,5 +29860,15 @@
   "after_sha256": "ffb8d3d83cdb90209a7e8d1b9ed32a50a3920285a0c6d01579fe4682c25db767",
   "evidence": "targets/game/reverse/identity_evidence/templates-trackingptr.md",
   "reason": "U1Sub was a stand-in for EA's TrackingPtr, which the thunk table confirms and the source now includes. BfmeParticleSystemHandle was in the source before; it only takes over the members it inherited."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008C6AD0BooleanCoerce.cpp",
+  "new_path": "game/Libraries/Source/Apt/Rva008C6AD0BooleanCoerce.cpp",
+  "old_name": "m_boolean",
+  "new_name": "m_value",
+  "before_sha256": "6deb3504337a9c6fe939c4b45b78a0b4108a1fcece122d9dfe80da73ae1730cd",
+  "after_sha256": "37c69f1ffa4f7102e1d552b71d955d245d7a7d05e42c547b94fe20eeba8dc808",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private AptValue view is gone; the Boolean payload at +8 is AptBoolean::m_value in the canonical AptValue.h, which the unit now includes. The field is the same one, read through the class that owns it."
  }
 ]

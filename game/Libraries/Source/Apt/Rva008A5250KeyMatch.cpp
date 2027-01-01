@@ -13,20 +13,11 @@
 // duplicates that tail into both mapping arms with retail's sete al.  Two
 // written compare calls leave the second as sete cl (2 bytes off).
 
-class AptValue
-{
-public:
-	int toInteger() const;
-};
 
-class AptBoolean
-{
-public:
-	static AptBoolean *Create(bool value);
-};
 
 // 0x01338748: the Apt stack, as in Rva008C6800.cpp and
 // Rva008C6AD0BooleanCoerce.cpp.
+#include "AptValue.h"
 struct Rva008AE770Stack
 {
 	int m_count;

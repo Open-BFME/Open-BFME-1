@@ -6,14 +6,10 @@
 // Globals per retail: 0x013377D8 (gpPool), 0x01338750/0x01338748
 // (global argument array base/count), 0x013379BC (g_bfmeFallbackDB).
 
-class AptValue
-{
-public:
-	int toInteger() const;
-};
 
 // Retail 0x008983D0.
 #pragma comment(linker, "/alternatename:?bfmeF1239@BfmeE1239@@QAEMXZ=?toNumber@AptValue@@QAEMXZ")
+#include "AptValue.h"
 class BfmeE1239
 {
 public:
