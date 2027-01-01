@@ -2532,7 +2532,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CPUIDStruct@@QAE@I@Z,,0x009DE980,64,game/Libraries/Source/WWVegas/WWLib/cpudetect.cpp,matched,
 ??0CPreProcessor@D3DXShader@@QAE@XZ,,0x00A3EA18,212,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CProgram@D3DXShader@@QAE@XZ,,0x00A6C23A,146,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-??0CRegisterEntryNode@D3DXShader@@QAE@PADIIPAV01@@Z,,0x00A43663,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??0CShaderProgram@D3DXShader@@QAE@XZ,,0x00AB82AA,166,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ??0CStringBuffer@D3DXCore@@QAE@XZ,,0x00A571D5,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
 ??0CacheStraw@@QAE@H@Z,,0x009E1F60,88,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
@@ -8306,7 +8305,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??2@YAPAXI@Z,,0x00881F30,17,game/Libraries/Source/WWVegas/WWLib/mem_ops.cpp,matched,operator new
 ??2AudioRequest@@SAPAXIW4AudioRequestMagicEnum@0@@Z,,0x007EFFE0,14,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,
 ??2Bucket@@SAPAXIW4BucketMagicEnum@0@@Z,,0x009A5970,14,game/GameEngine/Source/Common/BucketPlacementNew.cpp,matched,isolated Bucket placement allocator wrapper calls proven bfmeAllocBlock body at 0x009A5920
-??2CArgument@D3DXShader@@SGPAXI@Z,,0x00A6B762,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cargument.obj
 ??2DynamicAudioEventRTS@@SAPAXIW4DynamicAudioEventRTSMagicEnum@0@@Z,,0x007EFFE0,14,game/GameEngine/Source/Common/INI/ini.cpp,matched,ICF alias; every pooled MagicEnum operator new is the same `return malloc(s)` forwarder so retail keeps one body. Repointed from 0x008921B0 which forwards to the atof import (0x009F6FAC) not malloc (0x009F6C34) and is not an operator new at all
 ??2Gen007F0130@@SAPAXI@Z,,0x007F0130,20,game/GameEngine/Source/Common/S3AllocatorOperatorNewDelete.cpp,matched,Open-BFME5 class operator through the Gen007EFFC0 allocator with flags 0
 ??2Gen007F0150@@SAPAXI@Z,,0x007F0150,20,game/GameEngine/Source/Common/S3AllocatorOperatorNewDelete.cpp,matched,Open-BFME5 class operator through the Gen007EFFC0 allocator with flags 0
@@ -8407,7 +8405,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??3BridgeTowerBehavior@@SAXPAXW4BridgeTowerBehaviorMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/GameLogic/Object/module_pool_glue_bulk.cpp,matched,
 ??3Bucket@@SAXPAXW4BucketMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/Common/BucketPlacementDelete.cpp,matched,ICF alias; isolated Bucket placement delete uses the proven CRT free body; allocator remains at its distinct retail target
 ??3BuildListInfo@@SAXPAXW4BuildListInfoMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/Common/RTS/RtsPoolGlueDeletes.cpp,matched,
-??3CArgument@D3DXShader@@SGXPAX@Z,,0x00A6B78A,25,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cargument.obj
 ??3Campaign@@SAXPAXW4CampaignMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/GameClient/System/CampaignManager.cpp,matched,
 ??3CaveContain@@SAXPAXW4CaveContainMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/GameLogic/Object/module_pool_glue_bulk.cpp,matched,
 ??3ChinookAIStateMachine@@SAXPAXW4ChinookAIStateMachineMagicEnum@0@@Z,,0x007EFFF0,12,game/GameEngine/Source/GameLogic/Object/Update/AIUpdate/ChinookAIUpdate.cpp,matched,
@@ -12684,7 +12681,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Anim_Update@Animatable3DObjClass@@IAEXABVMatrix3D@@PAVHAnimClass@@M@Z,,0x00981E10,112,game/Libraries/Source/WWVegas/WW3D2/animobj.cpp,matched,
 ?Anim_Update@HTreeClass@@QAEXABVMatrix3D@@PAVHAnimClass@@M@Z,,0x00953AD0,987,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
 ?Anim_Update@HTreeClass@@QAEXABVMatrix3D@@PAVHRawAnimClass@@M@Z,,0x00953EB0,2047,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
-?Append@CNode@D3DXShader@@SGPAV12@PAV12@0@Z,,0x00A685F4,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?AppendDebugMessage@ScriptEngine@@QAEXABVAsciiString@@_N@Z,,0x0033C8E0,197,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineAppendDebugMessage.cpp,matched,
 ?AppendDeclElement@@YGXPBU_D3DVERTEXELEMENT9@@QAU1@@Z,,0x00A59334,66,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ?Append_Anim_Combo_Data@HAnimComboClass@@QAEXPAVHAnimComboDataClass@@@Z,,0x009743C0,68,game/Libraries/Source/WWVegas/WW3D2/hanim.cpp,matched,
@@ -13232,7 +13228,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Convert_Vert@Render2DClass@@QAEXAAVVector3@@ABVVector2@@@Z,,0x006E7190,42,game/Libraries/Source/WWVegas/WW3D2/Render2DClassConvertVert.cpp,matched,ZH Convert_Vert Vector2 overload; BFME writes Vector3 Z from g_BfmeRender2DZ run=20260913T002344Z-d132d46c3775
 ?Convert_Vert@Render2DClass@@QAEXAAVVector3@@MM@Z,,0x006E71D0,41,game/Libraries/Source/WWVegas/WW3D2/Render2DClassConvertVert.cpp,matched,ZH Convert_Vert float overload; BFME writes Vector3 Z from g_BfmeRender2DZ run=20260913T002344Z-d132d46c3775
 ?Coord3DInsideRect2D@@YA_NPBUCoord3D@@PBUCoord2D@@1@Z,,0x0044EE20,69,game/GameEngine/Source/Common/line2_d.cpp,matched,
-?Copy@CNode@D3DXShader@@UAEPAV12@XZ,,0x00A69499,38,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?Copy@CNodeArray@D3DXShader@@UAEPAV12@XZ,,0x00A69780,74,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?Copy@CNodeAsmInstruction@D3DXShader@@UAEPAV12@XZ,,0x00A6AE2F,185,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnodeasm.obj
 ?Copy@CNodeAsmRegister@D3DXShader@@UAEPAV12@XZ,,0x00A6AEE8,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnodeasm.obj
@@ -15014,7 +15009,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetDisconnectFrameCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676CC0,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
 ?GetDisconnectPlayerCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676C40,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
 ?GetElement@CFragmentRegisterAllocator@D3DXShader@@QAEPAVCRegisterEntryNode@2@PBD@Z,,0x00A41B3F,50,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
-?GetElements@CFragmentRegisterAllocator@D3DXShader@@QAEXPAPAVCRegisterEntryNode@2@@Z,,0x00A41B71,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z,,0x0005F680,409,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,model=claude-sonnet-5-5;host=GreatFaram
 ?GetErrorBuffer@CTErrors@D3DXShader@@QAEJPAPAUID3DXBuffer@@@Z,,0x00A405E7,105,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?GetExceptionType@DebugExceptionhandler@@SAPBDPAU_EXCEPTION_POINTERS@@PAD@Z,,0x0088D430,1044,game/Libraries/Source/debug/DebugExceptionGetType.cpp,matched,target_size corrected from 845 to 1044: compiled symbol 1044 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
@@ -16124,7 +16118,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Install_Materials@W3DMaskMaterialPassClass@@UBEXXZ,,0x0071A120,13,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,matched,gen-alias;object-symbol=?Install_Materials@W3DMaskMaterialPassClass@@UBEXXZ;C++ alias
 ?Install_Materials@W3DShroudMaterialPassClass@@UBEXXZ,,0x0071A680,140,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroudMaterialPassClass_Install_Materials.cpp,matched,ZH twin W3DShroud.cpp; vtable 0x011209C8 slot 1 via ILT 0x00029262; getShroud read twice plus inline setTexture by const ref into handle table 0x012F9D28 then setShader ST_SHROUD_TEXTURE
 ?Install_UV_Array@MeshMatDescClass@@QAEXHHPAVVector2@@H@Z,,0x0092A560,355,game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,matched,
-?Instance@CArgument@D3DXShader@@QAEJPAV12@@Z,,0x00A6B717,56,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cargument.obj
 ?Int32ToInternalFPF@@YAXJPAUInternalFPF@@@Z,,0x0087A290,106,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark emfloat Int32ToInternalFPF body named by SetupCPUEmFloatArrays callers; exact 106-byte probe; calls ShiftMantLeft1
 ?IntegerString008C7F70@@YAXPAUStack008C7950@@@Z,,0x008C7F70,419,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,Byte-repeat string action; address-qualified; constructor ABI proven by initializing callee and temporary lifetime;model=gpt-6-astra
 ?InternalCopy@D3DXTex@@YGJPAUIDirect3DSurface9@@0@Z,,0x00A2F9B9,221,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\clock.obj
@@ -173637,3 +173630,10 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?SkipToEOL@CTokenize@D3DXShader@@QAEHXZ,,0x00A406DB,89,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Begin@CPreProcessor@D3DXShader@@QAEJK@Z,,0x00A3CDCD,68,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DoIf@CPreProcessor@D3DXShader@@IAEJH@Z,,0x00A3D230,92,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CRegisterEntryNode@D3DXShader@@QAE@PADIIPAV01@@Z,,0x00A43663,36,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetElements@CFragmentRegisterAllocator@D3DXShader@@QAEXPAPAVCRegisterEntryNode@2@@Z,,0x00A41B71,37,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??3CArgument@D3DXShader@@SGXPAX@Z,,0x00A6B78A,25,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??2CArgument@D3DXShader@@SGPAXI@Z,,0x00A6B762,40,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Instance@CArgument@D3DXShader@@QAEJPAV12@@Z,,0x00A6B717,56,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Copy@CNode@D3DXShader@@UAEPAV12@XZ,,0x00A69499,38,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Append@CNode@D3DXShader@@SGPAV12@PAV12@0@Z,,0x00A685F4,39,game/Libraries/Source/D3DX9/D3DXShaderSmallClasses.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
