@@ -116,9 +116,9 @@ private:
 
 typedef Rva0043F110FloatingTextNode *Rva0043F110FloatingTextListIt;
 
-class Rva0043F110InGameUI
+class InGameUI
 {
-public:
+protected:
 	void updateFloatingText( void );
 
 private:
@@ -130,9 +130,9 @@ private:
 };
 
 // ?updateFloatingText@InGameUI@@IAEXXZ
-void Rva0043F110InGameUI::updateFloatingText( void )
+void InGameUI::updateFloatingText( void )
 {
-	register Rva0043F110InGameUI *self = this;
+	register InGameUI *self = this;
 	Rva0043F110FloatingTextData *ftd;
 	Rva0043F110FloatingTextList &floatingTextList = self->m_floatingTextList;
 	UnsignedInt currLogicFrame = theGameClientView()->getFrame();
@@ -173,18 +173,6 @@ void Rva0043F110InGameUI::updateFloatingText( void )
 
 		it = it->m_next;
 	}
-}
-
-class InGameUI
-{
-protected:
-	void updateFloatingText( void );
-};
-
-// The name callers use. Only a jump: retail has one body, the one above.
-void InGameUI::updateFloatingText( void )
-{
-	((Rva0043F110InGameUI *)this)->updateFloatingText();
 }
 
 // Callers name these bodies from outside this file differently. A member wrapper would
