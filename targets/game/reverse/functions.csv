@@ -12690,7 +12690,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AssignSampler@CPSLegacyProgram@D3DXShader@@IAEHPAPAVCInstruction@2@PAI0II@Z,,0x00A8BBD4,468,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?Assign_Index@AABTreeBuilderClass@@AAEHPAUCullNodeStruct@1@H@Z,,0x0096B370,52,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
 ?Assignment@@YAXQAY0GF@J@Z,,0x00877280,96,game/Libraries/Source/Benchmark/nbench1.cpp,matched,already emitted by this TU; found byte-exact by build/obj_dump_scan.py; callees autopinned
-?Assure@CAssembler@D3DXShader@@IAEJI@Z,,0x00A42862,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?Assure@CShaderProgram@D3DXShader@@IAEJI@Z,,0x00AB749C,152,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?AsyncGetHostByName@Cftp@@QAEHPADAAUsockaddr_in@@@Z,,0x00885480,165,game/Libraries/Source/WWVegas/WWDownload/CftpConstructorThunk.cpp,matched,Cftp async DNS worker state machine from WWDownload FTP.CPP
 ?Atan2@WWMath@@SAMMM@Z,,0x005F0980,11,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,
@@ -15024,7 +15023,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetRunAheadCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676BF0,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
 ?GetSemanticElement@CD3DXCrackDecl@@QAEPBU_D3DVERTEXELEMENT9@@II@Z,,0x00A059C9,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?GetSemanticName@D3DXShader@@YGPBDE@Z,,0x00A41A50,179,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
-?GetShaderCode@CAssembler@D3DXShader@@IAEJPAPAUID3DXBuffer@@@Z,,0x00A436D0,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ,0x000204E1,0x005D46E0,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
 ?GetSnapshotName@DefaultAlphaModuleInfo@FXParticleSystem@@UAEPBDXZ,0x00035CA6,0x005D4540,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
 ?GetSnapshotName@DefaultColorModuleInfo@FXParticleSystem@@UAEPBDXZ,0x0001B3CE,0x005D4560,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
@@ -24069,7 +24067,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?VSMatchDST@CVSProgram@D3DXShader@@IAEJXZ,,0x00A97C34,1650,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?Valid_File@FilePipe@@AAE_NXZ,,0x009E1B80,11,game/Libraries/Source/WWVegas/WWLib/xpipe.cpp,matched,
 ?Valid_File@FileStraw@@AAE_NXZ,,0x009E7D40,11,game/Libraries/Source/WWVegas/WWLib/xstraw.cpp,matched,
-?Validate@CAssembler@D3DXShader@@IAEJPAUD3DXTOKEN@2@@Z,,0x00A42812,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?Validate@CProgram@D3DXShader@@IAEJXZ,,0x00A6FCC7,809,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?ValidateIndices@?$@G$00$0PPPP@@@YGJPAGPBKKKPAVCStringStack@D3DXCore@@@Z,,0x00A5D6EA,341,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?ValidateIndices@?$@I$0A@$0?0@@YGJPAIPBKKKPAVCStringStack@D3DXCore@@@Z,,0x00A5D83F,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
@@ -24082,7 +24079,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Validate_Cached_Bounding_Volumes@RenderObjClass@@IBEXXZ,,0x0091FD90,8,game/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,matched,
 ?Validate_Texture_Size@TextureLoader@@SAXAAI0@Z,,0x009056F0,81,game/Libraries/Source/WWVegas/WW3D2/TextureLoaderValidateTextureSize.cpp,matched,TextureLoader two-argument Validate_Texture_Size; null caps early out then power-of-two clamp per dimension via one inlined conditional-expression helper;model=claude-opus-5-5
 ?Validate_Transform@RenderObjClass@@UBEXXZ,,0x00920270,80,game/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,matched,clean C++ replaces the naked dump
-?ValidationError@CAssembler@D3DXShader@@KGJPBDIKI0PAX@Z,,0x00A41C70,108,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?ValidationError@CShaderProgram@D3DXShader@@KGJPBDIKI0PAX@Z,,0x00AB7F04,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?Value@CRCEngine@@IBEJXZ,,0x009E8020,17,game/Libraries/Source/WWVegas/WWLib/crc.cpp,matched,
 ?VariableDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@000@Z,,0x00A838DD,2379,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -173637,3 +173633,7 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??1CCodec@D3DXTex@@UAE@XZ,,0x00A303D9,38,game/Libraries/Source/D3DX9/CCodecMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?ConvertFromFloat@CCodec@D3DXTex@@QAEJXZ,,0x00A31582,83,game/Libraries/Source/D3DX9/CCodecMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?ConvertFrom@CCodec@D3DXTex@@QAEJPAV12@@Z,,0x00A31505,125,game/Libraries/Source/D3DX9/CCodecMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Validate@CAssembler@D3DXShader@@IAEJPAUD3DXTOKEN@2@@Z,,0x00A42812,80,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetShaderCode@CAssembler@D3DXShader@@IAEJPAPAUID3DXBuffer@@@Z,,0x00A436D0,87,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ValidationError@CAssembler@D3DXShader@@KGJPBDIKI0PAX@Z,,0x00A41C70,108,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Assure@CAssembler@D3DXShader@@IAEJI@Z,,0x00A42862,126,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
