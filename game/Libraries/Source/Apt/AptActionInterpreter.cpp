@@ -678,6 +678,7 @@ public:
 	static void _FunctionRva008CDC00(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionRva008C7500(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionEquals2(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionToNumber(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionRva008CAC20(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionTry(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -1169,6 +1170,7 @@ void AptActionInterpreter::_FunctionAptActionStartDragMovie(AptActionInterpreter
 class BfmeStrVKK { public: void bfmeTruncVKK(unsigned); };
 class Rva8CD130String {
 public:
+    int find0089FF80(const char *needle, int start);   // 0x0089FF80
     __forceinline const char *text() const { return (const char *)(m_data + 1); }
     __forceinline bool operator==(const Rva8CD130String &other) const
     {
@@ -6984,6 +6986,7 @@ public:
 	int getLength() const { return m_data->m_length; }
 	char *text() const { return (char *)(m_data + 1); }
 	int find(char c) { return ((EAStringC *)this)->Find(c, 0); }
+	int find0089FF80(const char *needle, int start) { return ((Rva8CD130String *)this)->find0089FF80(needle, start); }
 	__forceinline bool isEqualTo(const Rva008C8AC0String *other) const
 	{
 		int length = getLength();
@@ -7232,4 +7235,56 @@ void AptActionInterpreter::_FunctionAptActionEquals2(
 
 	interpreter->pop(2);
 	interpreter->push((Rva008C8AC0Value *)AptBoolean::createInline(result != 0));
+}
+
+struct Rva008C9650Stack
+{
+	__forceinline void pop()
+	{
+		Rva008C8AC0Value *value = m_stack[m_stackTop - 1];
+		if (!value->GetMaxRefCountHit())
+			value->Release();
+		--m_stackTop;
+	}
+	__forceinline void push(Rva008C8AC0Value *value)
+	{
+		m_stack[m_stackTop++] = value;
+		if (!value->GetMaxRefCountHit())
+			value->AddRef();
+	}
+	int m_stackTop;
+	int m_stackCapacity;
+	Rva008C8AC0Value **m_stack;
+};
+
+// Apt opcode 0x4A (SWF ToNumber), retail 0x008C9650, 1304 bytes: turns the
+// value on top of the stack into a number. A string that holds a '.' becomes
+// a float, any other numeric value an integer. A value that is no number,
+// and an undefined one in SWF 7, becomes "undefined". Both number values are
+// created inline.
+void AptActionInterpreter::_FunctionAptActionToNumber(
+	AptActionInterpreter *interpreterArg, LocalContextT *)
+{
+	Rva008C9650Stack *interpreter = (Rva008C9650Stack *)interpreterArg;
+	Rva008C8AC0Value *value = interpreter->m_stack[interpreter->m_stackTop - 1];
+	if (value->isFloat() || value->isInteger())
+		return;
+	Rva008C8AC0Value *result = (Rva008C8AC0Value *)g_bfmeFallbackDB;
+	if (!failsNumericConversion008C8AC0(value))
+	{
+		if (AptGetSwfVersion() == 7 && value->isUndefined())
+		{
+			interpreter->pop();
+			interpreter->push(result);
+			return;
+		}
+		Rva008C8AC0String text;
+		value->toString(&text);
+		if (text.find0089FF80(".", 0) != -1)
+			result = (Rva008C8AC0Value *)AptFloat::createInline(value->toNumber());
+		else
+			result = (Rva008C8AC0Value *)AptInteger::createInline(value->toInteger());
+	}
+	interpreter->pop();
+	interpreter->push(result);
 }
