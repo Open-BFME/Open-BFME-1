@@ -57,15 +57,7 @@ public:
 	virtual ~Radar();
 };
 
-class Coord2D
-{
-public:
-	Coord2D();
-	~Coord2D();
-
-	float x;
-	float y;
-};
+#include "../../../../../Libraries/Source/math/MathCoord2D.h"
 
 class TextureClass
 {

@@ -13,11 +13,7 @@
 
 // Spelled as the landed caller (CommandXlat.cpp) spells it, so the decorated
 // name is the pinned ?rva00107140@Radar@@QAE_NPAVCoord3D@@@Z.
-class Coord3D
-{
-public:
-	Real x, y, z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The retail GameClient vtable's getFrame entry is slot 0x68 (same view as
 // Win32Mouse_translateEvent.cpp).

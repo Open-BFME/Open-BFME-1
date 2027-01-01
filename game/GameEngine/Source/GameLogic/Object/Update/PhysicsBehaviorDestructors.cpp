@@ -20,13 +20,7 @@ class Thing;
 class Object;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-class Coord3D
-{
-public:
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class ModuleData;
 

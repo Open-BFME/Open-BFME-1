@@ -1,18 +1,4 @@
-class Coord3D
-{
-public:
-	Coord3D(const Coord3D &other) throw()
-	{
-		m_bfmeXUC = other.m_bfmeXUC;
-		m_bfmeYUC = other.m_bfmeYUC;
-		m_bfmeZUC = other.m_bfmeZUC;
-	}
-	~Coord3D() throw() {}
-
-	int m_bfmeXUC;
-	int m_bfmeYUC;
-	int m_bfmeZUC;
-};
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class BfmeVecUE
 {

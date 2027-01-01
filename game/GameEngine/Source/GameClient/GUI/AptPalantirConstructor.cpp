@@ -138,13 +138,7 @@ public:
 	TextureClass *m_texture;
 };
 
-struct Coord2D
-{
-	Coord2D();
-	~Coord2D();
-	float x;
-	float y;
-};
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 // Retail records this class's two tables (VA 0x01127A48 and 0x01127A34) under
 // the destructor unit's spelling, Rva0079D1D0AptPalantir. The constructor uses

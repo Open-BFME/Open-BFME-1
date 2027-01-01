@@ -29,15 +29,7 @@ private:
 // The record's ten-element array is destroyed through ILT 0x0001364C, the
 // matched empty ??1Coord3D@@QAE@XZ (0x0005BC40): BFME's class-keyed Coord3D.
 // class-gate: allow Coord3D the array destructor needs BFME's declared Coord3D destructor, absent from the struct-keyed canonical header
-class Coord3D
-{
-public:
-	~Coord3D();
-
-	float x;
-	float y;
-	float z;
-};
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class GiantBirdNestedRecord
 {

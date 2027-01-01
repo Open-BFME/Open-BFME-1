@@ -7,13 +7,7 @@
 
 
 // Class-keyed as in the defined ?adjustDestination@Pathfinder@@...PAVCoord3D@@PBV4@@Z (0x003F6090).
-class Coord3D
-{
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class LocomotorSet
 {

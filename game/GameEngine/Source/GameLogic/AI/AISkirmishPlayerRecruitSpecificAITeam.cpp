@@ -42,11 +42,7 @@ extern "C" void __identifier( "?xfer@TeamInQueue@@MAEXPAVXfer@@@Z" )() throw( ..
 // a class-key Coord3D. The layout is the canonical 12-byte {Real x, y, z}; the
 // view is a layout view, not a claim about the shipped header's class key.
 // class-gate: allow Coord3D retail's ILT slot for this body spells the third parameter PBVCoord3D@@ (class key). The canonical header's struct spelling mangles PBUCoord3D@@ and does not compile against this body (our=0 bytes).
-class Coord3D
-{
-public:
-	Real x, y, z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "command_source_type.h"
 

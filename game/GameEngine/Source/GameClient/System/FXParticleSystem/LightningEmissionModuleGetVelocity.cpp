@@ -22,36 +22,7 @@
 extern const float g_rva01075350;
 extern float g_bfmeDefaultBU;
 
-struct Coord3DBase
-{
-	float x;
-	float y;
-	float z;
-};
-
-class Coord3D : public Coord3DBase
-{
-public:
-	Coord3D() {}
-	Coord3D(float xValue, float yValue, float zValue)
-	{
-		x = xValue;
-		y = yValue;
-		z = zValue;
-	}
-	// The copy constructor is never called by name from this source, but VC7.1
-	// only elides the `return result` copy when the body is visible here:
-	// leaving the declaration unfulfilled makes it emit a real call and the
-	// frame grows from 0x18 to 0x24 (measured).  It is `inline` so /Gy puts it
-	// in a foldable COMDAT rather than an exclusive definition.
-	inline Coord3D(const Coord3D &that)
-	{
-		x = that.x;
-		y = that.y;
-		z = that.z;
-	}
-	~Coord3D() {}
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // length(), normalize() and the static crossProduct() are owned by
 // game/Libraries/Source/WWVegas/WWMath/coord3d.cpp, which emits each of them

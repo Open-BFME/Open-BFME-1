@@ -25,15 +25,7 @@
 // sees Coord2D with inline members; math/MathCoord2D.h declares them out of
 // line, which keeps that loop out of line.
 // class-gate: allow Coord2D the canonical header is a bare struct, but the ILT confirms the class key V for this body's vector helpers, and the proven codegen needs inline default/copy constructors (402/402, 0 non-reloc diffs).
-class Coord2D
-{
-public:
-	Coord2D() {}
-	Coord2D(const Coord2D &that) : x(that.x), y(that.y) {}
-
-	float x;
-	float y;
-};
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 
 extern "C" void __identifier("??$_Construct@U?$pair@W4ObjectID@@W41@@_STL@@U12@@_STL@@YAXPAU?$pair@W4ObjectID@@W41@@0@ABU10@@Z")() throw(...);
 typedef void (__cdecl *ConstructCoord2D)( Coord2D *destination, const Coord2D &value );

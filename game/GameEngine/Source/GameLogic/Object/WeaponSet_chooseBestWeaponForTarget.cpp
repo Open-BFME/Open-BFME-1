@@ -36,13 +36,7 @@ enum KindOfType
 class AIUpdateInterface;
 
 
-struct Coord3D
-{
-	float x;
-	float y;
-	float z;
-	float length() const;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct KindOfMask
 {

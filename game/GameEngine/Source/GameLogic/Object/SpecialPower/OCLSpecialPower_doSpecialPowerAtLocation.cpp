@@ -23,14 +23,7 @@
 #pragma auto_inline(on)
 
 // class-gate: allow Coord3D the body calls the matched member GetLengthEstimate2D (0x000C3D10) and needs its visible body; the canonical Lib header is a member-less struct while the thunk order proves class Coord3D in this name
-class Coord3D
-{
-public:
-	float x;
-	float y;
-	float z;
-	float GetLengthEstimate2D() const;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 inline __declspec(noinline) float Coord3D::GetLengthEstimate2D() const
 {

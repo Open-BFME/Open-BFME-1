@@ -36,12 +36,7 @@ class BfmeOutOfWeaponRangeObject;
 
 
 // class-gate: allow Coord3D length() is a member retail calls here and the canonical struct has no methods
-class Coord3D
-{
-public:
-	Real length() const;
-	Real x, y, z;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 template <int N> class VirtualSlots : public VirtualSlots<N - 1>
 {

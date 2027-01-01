@@ -79,7 +79,7 @@ extern PartitionManager *ThePartitionManager;
 class ShroudManager;
 extern ShroudManager *TheShroudManager;
 
-struct Coord3D;
+class Coord3D;
 enum ObjectShroudStatus { RvaShroud0, RvaShroud1, RvaShroud2, RvaShroud3 };
 class PartitionManager {
 public:

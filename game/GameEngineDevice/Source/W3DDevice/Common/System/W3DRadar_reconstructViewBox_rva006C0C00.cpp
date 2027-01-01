@@ -12,21 +12,8 @@
 // These are the WWMath classes used by retail.  Their empty constructor and
 // destructor are existing canonical functions; declaring them here makes the
 // compiler emit the same EH vector construction/cleanup calls as retail.
-class Coord3D
-{
-public:
-	Coord3D();
-	~Coord3D();
-	Real x, y, z;
-};
-
-class Coord2D
-{
-public:
-	Coord2D();
-	~Coord2D();
-	Real x, y;
-};
+#include "../../../../../Libraries/Source/math/MathCoord2D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct RvaPoint3D
 {

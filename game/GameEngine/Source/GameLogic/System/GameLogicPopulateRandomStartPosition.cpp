@@ -48,7 +48,8 @@ public:
 };
 bool operator<(const AsciiString&,const AsciiString&);
 // class-gate: allow Coord3D the canonical bare-layout header omits the memberwise copy constructor that this body's proven x87 sequence needs (1510/1510, 0 non-reloc diffs).
-struct Coord3D {float x,y,z; Coord3D(){} Coord3D(const Coord3D& p):x(p.x),y(p.y),z(p.z){} };
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
+
 // The waypoint map's tree, under the value names RvaTreeFindAsciiString.cpp owns
 // retail's _M_find (0x0038BFE0) by. _M_find is declared only: a copy emitted with
 // this file's string view differs from retail.

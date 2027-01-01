@@ -18,25 +18,7 @@
 extern float GetGameClientRandomValueReal(float low, float high,
 	char *file, int line);
 
-struct Coord3DBase
-{
-	float x;
-	float y;
-	float z;
-};
-
-class Coord3D : public Coord3DBase
-{
-public:
-	Coord3D() {}
-	Coord3D(const Coord3D &that)
-	{
-		x = that.x;
-		y = that.y;
-		z = that.z;
-	}
-	~Coord3D() {}
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // Matched cdecl helper at RVA 0x005FAD00.  It fills its Coord3D output and
 // returns that address in EAX; no new pin or helper body is introduced here.

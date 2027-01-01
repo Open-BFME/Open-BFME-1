@@ -184,15 +184,7 @@ public:
 	TextureClass *m_texture;
 };
 
-class Coord2D
-{
-public:
-	Coord2D();
-	~Coord2D();
-
-	float m_x;
-	float m_y;
-};
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 class Rva0079D1D0AptPalantir : public Rva00597FC0Client
 {

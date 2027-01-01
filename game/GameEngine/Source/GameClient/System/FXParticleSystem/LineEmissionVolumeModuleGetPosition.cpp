@@ -15,31 +15,7 @@
 extern float GetGameClientRandomValueReal(float low, float high,
 	char *file, int line);
 
-struct Coord3DBase
-{
-	float x;
-	float y;
-	float z;
-};
-
-class Coord3D : public Coord3DBase
-{
-public:
-	Coord3D() {}
-	Coord3D(const Coord3D &that)
-	{
-		x = that.x;
-		y = that.y;
-		z = that.z;
-	}
-	~Coord3D() {}
-	void set(float ax, float ay, float az)
-	{
-		x = ax;
-		y = ay;
-		z = az;
-	}
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 namespace FXParticleSystem
 {

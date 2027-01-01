@@ -6,7 +6,7 @@
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 
-struct Coord3D;
+class Coord3D;
 struct Rva00733E30Coord3 { Real x, y, z; };
 struct Rva00733E30Coord2 { Real x, y; };
 

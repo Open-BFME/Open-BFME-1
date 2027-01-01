@@ -151,13 +151,7 @@ static Bool isInBuildVariations(const ThingTemplate *ttWithVariations,
 }
 
 // class-gate: allow Coord3D retail's ILT slot for tryToRecruit spells the parameter PBVCoord3D@@ (class key, confirmed exact by tools/ilt_oracle.py); the canonical header's struct spelling is contradicted
-class Coord3D
-{
-public:
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Player;
 class Team;

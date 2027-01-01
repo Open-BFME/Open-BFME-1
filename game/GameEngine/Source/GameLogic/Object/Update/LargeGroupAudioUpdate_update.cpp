@@ -22,15 +22,7 @@
 int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-class Coord3D
-{
-public:
-	Bool IsExactlyEqualTo(const Coord3D &other) const;
-
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class ModelConditionFlags
 {

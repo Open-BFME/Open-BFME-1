@@ -36,15 +36,7 @@ class Rva006092D0State;
 extern Rva006092D0State *g_rva012F7048LivingWorld;
 
 // class-gate: allow Coord3D the by-value argument needs a user copy constructor and an empty destructor for retail's saved-esp slot; the canonical Lib struct has neither
-struct Coord3D
-{
-	Coord3D() {}
-	Coord3D(const Coord3D &other) throw() { x = other.x; y = other.y; z = other.z; }
-	~Coord3D() {}
-	float x;
-	float y;
-	float z;
-};
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class Rva003A44A0Item
 {

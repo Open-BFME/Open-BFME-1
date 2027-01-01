@@ -15,16 +15,7 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct Coord3D
-{
-	float x;
-	float y;
-	float z;
-
-	// Making the aggregate copy explicit preserves retail's inlined
-	// source-plus-0x18 cursor while retaining ordinary memberwise semantics.
-	Coord3D(const Coord3D &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class GeometryShape
 {

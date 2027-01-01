@@ -22,13 +22,7 @@ typedef unsigned int UnsignedInt;
 typedef float Real;
 
 // class-gate: allow Coord3D retail's ILT slot spells triggerSpecialPower's parameter PBVCoord3D@@ (class key); the canonical header's struct key is contradicted by tools/ilt_oracle.py
-class Coord3D
-{
-public:
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Object;
 class Player;

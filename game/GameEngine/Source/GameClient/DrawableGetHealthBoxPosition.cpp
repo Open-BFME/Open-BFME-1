@@ -10,13 +10,7 @@
 
 
 // class-gate: allow Coord3D canonical header is struct-keyed; retail ILT 0x000239ED proves the class-keyed mangling (ilt_oracle CONFIRMED)
-class Coord3D
-{
-public:
-	float x;
-	float y;
-	float z;
-};
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class GeometryInfo
 {

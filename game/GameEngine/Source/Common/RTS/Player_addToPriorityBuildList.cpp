@@ -12,12 +12,7 @@
 #include "ascii_string.h"
 
 // class-gate: allow Coord3D BFME decorations key Coord3D as a class (ILT oracle CONFIRMED); canonical Lib header declares a struct
-class Coord3D
-{
-public:
-	float x, y, z;
-	Coord3D(const Coord3D &other) : x(other.x), y(other.y), z(other.z) {}
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class BuildListInfo
 {

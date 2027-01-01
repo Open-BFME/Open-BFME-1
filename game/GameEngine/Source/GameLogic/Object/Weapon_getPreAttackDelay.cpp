@@ -19,20 +19,11 @@
 
 #include "../../../Include/Common/ScalarTypes.h"
 
-struct Coord3DBase
-{
-	float x, y, z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // Class-keyed, as BFME declares it: tools/ilt_oracle.py confirms the PBV
 // decoration for this body and contradicts the struct-keyed one.
 // class-gate: allow Coord3D the canonical header is struct-keyed but ilt_oracle CONFIRMS the class-keyed PBVCoord3D decoration at ILT 0x00013818
-class Coord3D : public Coord3DBase
-{
-public:
-	bool equals(const Coord3DBase &other) const;
-};
-
 union BfmeFiringPositionWord
 {
 	float f;
