@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionInitObject(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionInitArray(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionTry(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionNewMethod(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -174,7 +175,6 @@ void rva8CDA60StackDispatch(Rva8CDA60State *, Rva8CDA60Context *);
 void rva8D0B00RouteAction(Rva8D0B00State *, Rva8D0B00Context *);
 void Rva008C5820(void *, unsigned char *);
 void ensureName008CDAD0(Rva008CDAD0State *, Rva008CDAD0Context *);
-void rva8D0D80BuildObject(Rva8D0D80State *, Rva8D0D80Context *);
 void bfmeExpandPrototype8CDE30(Rva8CCD60State *, const BfmePrototypeCall8CDE30 *);
 void AddValues008C8500(Stack008C8500 *);
 void LessThan008C8840(Stack008C8840 *);
@@ -304,7 +304,7 @@ Op g_Va012D5A68[186] =
 	(Op)&AptActionInterpreter::_FunctionAptActionNewObject,	// 0x40
 	(Op)&ensureName008CDAD0,	// 0x41
 	(Op)&AptActionInterpreter::_FunctionAptActionInitArray,	// 0x42
-	(Op)&rva8D0D80BuildObject,	// 0x43
+	(Op)&AptActionInterpreter::_FunctionAptActionInitObject,	// 0x43
 	(Op)&AptActionInterpreter::rva008C8350StackBuiltin,	// 0x44
 	(Op)&AptActionInterpreter::_FunctionRva008CDC00,	// 0x45
 	(Op)&bfmeExpandPrototype8CDE30,	// 0x46

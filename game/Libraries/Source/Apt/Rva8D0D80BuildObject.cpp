@@ -1,4 +1,4 @@
-// ?rva8D0D80BuildObject@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z
+// ?_FunctionAptActionInitObject@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 struct Rva8D0D80StringBlock { unsigned short m_refs; };
@@ -91,6 +91,8 @@ class AptObject;
 class AptActionInterpreter
 {
 public:
+	struct LocalContextT;
+	static void _FunctionAptActionInitObject(AptActionInterpreter *interpreter, LocalContextT *context);
 	AptObject *_createObject(AptValue *, AptValue *, const EAStringC *, int, bool);
 };
 
@@ -116,8 +118,10 @@ extern "C" int bfmeObjDAE[178];
 class AptValue;
 extern AptValue *g_bfmeFallbackDB;
 
-void rva8D0D80BuildObject(Rva8D0D80State *state, Rva8D0D80Context *context)
+void AptActionInterpreter::_FunctionAptActionInitObject(AptActionInterpreter *interpreter, LocalContextT *localContext)
 {
+	Rva8D0D80State *state = (Rva8D0D80State *)interpreter;
+	Rva8D0D80Context *context = (Rva8D0D80Context *)localContext;
 	int count = state->m_stack[state->m_count - 1]->toInteger();
 	Rva8D0D80Value *countValue = state->m_stack[state->m_count - 1];
 	if (!((unsigned char)(countValue->m_flags >> 30) & 1))
