@@ -29870,5 +29870,25 @@
   "after_sha256": "37c69f1ffa4f7102e1d552b71d955d245d7a7d05e42c547b94fe20eeba8dc808",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "The private AptValue view is gone; the Boolean payload at +8 is AptBoolean::m_value in the canonical AptValue.h, which the unit now includes. The field is the same one, read through the class that owns it."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008AAFD0Factory.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "free",
+  "new_name": "bfmeTruncVKK",
+  "before_sha256": "e8bbcdbddd0262b80adb3b3be3235c0084ae72b367a69224eb70bab092a14404",
+  "after_sha256": "aad3e78a1a72d2da5a120fb810165b07cce39317ef85f8965a1439d56251ee32",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its body is compiled in AptString.cpp on the canonical AptString and EAStringC. Nothing was renamed: the old private members are gone, and the checker pairs them with unrelated names already in the destination file."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008AAFD0Factory.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "m_block",
+  "new_name": "m_string",
+  "before_sha256": "e8bbcdbddd0262b80adb3b3be3235c0084ae72b367a69224eb70bab092a14404",
+  "after_sha256": "aad3e78a1a72d2da5a120fb810165b07cce39317ef85f8965a1439d56251ee32",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its body is compiled in AptString.cpp on the canonical AptString and EAStringC. Nothing was renamed: the old private members are gone, and the checker pairs them with unrelated names already in the destination file."
  }
 ]

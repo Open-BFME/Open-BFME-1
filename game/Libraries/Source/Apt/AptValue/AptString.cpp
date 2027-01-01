@@ -343,3 +343,41 @@ AptString *substringBoundsValue008AACF0(Rva8CD130Value *value, int count)
 	obj->m_string = text.utf8Mid0089FBC0(start, length - start);
 	return obj;
 }
+
+// The two case mappings at 0x008A00C0 and 0x008A01F0 are still filed under
+// placeholder classes.
+class BfmeUtf8String008A00C0
+{
+public:
+	BfmeUtf8String008A00C0 &map();
+};
+
+class BfmeUtf8String008A01F0
+{
+public:
+	BfmeUtf8String008A01F0 &map();
+};
+
+class BfmeE1233;
+
+// RVA 0x008AAEC0: the text mapped through 0x008A00C0, as a new string value.
+AptString *rva8AAEC0MakeString(BfmeE1233 *source)
+{
+	EAStringC name;
+	((Rva8CD130Value *)source)->getName((Rva8CD130String *)&name);
+	((BfmeUtf8String008A00C0 *)&name)->map();
+	AptString *object = acquireString();
+	object->m_string = name;
+	return object;
+}
+
+// RVA 0x008AAFD0: the text mapped through 0x008A01F0, as a new string value.
+AptString *rva008AAFD0Make(BfmeE1233 *source)
+{
+	EAStringC name;
+	((Rva8CD130Value *)source)->getName((Rva8CD130String *)&name);
+	((BfmeUtf8String008A01F0 *)&name)->map();
+	AptString *object = acquireString();
+	object->m_string = name;
+	return object;
+}
