@@ -7,9 +7,8 @@
 // byte count plus one element -- which is why the addition comes after the
 // subtraction.
 //
-// Three of the four take a comparator by value and hand their unguarded arm to
-// an out-of-line copy of itself; the comparator object is four bytes, passed
-// on by value and called through its own address in the argument slot.
+// The AO, AQ and AR variants pass a four-byte comparator by value.
+// The Q3 insertion sort owns the AP variant at RVA 0x00453110.
 
 extern "C" __declspec(dllimport) void * __cdecl memmove(void *destination, const void *source, unsigned int bytes);
 
@@ -77,33 +76,6 @@ void __cdecl bfmeLinearInsertAO(int *first, int *last, int value, BfmeCompAO com
 	else
 	{
 		bfmeUnguardedInsertAO(last, value, comp);
-	}
-}
-
-class BfmeCompAP
-{
-public:
-	bool operator()(int left, int right);			// retail thunk 0x00039CB1 -> 0x00439CB1
-
-	int m_bfmeState;					// +0x00
-};
-
-extern "C" void __cdecl __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")(int *last, int value, BfmeCompAP comp) throw(...);
-#define bfmeUnguardedInsertAP __identifier("?bfmeLinearInsert_00452970@@YAXPAPAXPAXUBfmeInsertCompareC@@@Z")
-								// retail thunk 0x000389B5 -> 0x004389B5
-
-// ?bfmeLinearInsertAP@@YAXPAH0HVBfmeCompAP@@@Z
-void __cdecl bfmeLinearInsertAP(int *first, int *last, int value, BfmeCompAP comp)
-{
-	if (comp(value, *first))
-	{
-		bfmeCopyBackward(first, last, last + 1);
-
-		*first = value;
-	}
-	else
-	{
-		bfmeUnguardedInsertAP(last, value, comp);
 	}
 }
 
