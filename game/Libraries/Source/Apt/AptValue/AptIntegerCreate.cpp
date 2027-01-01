@@ -25,3 +25,9 @@ void AptInteger::slotAt08()
 	m_next = (AptInteger *)Rva008D29C0Head;
 	Rva008D29C0Head = (Rva008D29C0Node *)this;
 }
+
+// RVA 0x008A1180, slot 3.
+int AptInteger::slotAt0C()
+{
+	return 0;
+}

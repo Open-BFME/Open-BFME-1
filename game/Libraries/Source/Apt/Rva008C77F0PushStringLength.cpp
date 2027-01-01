@@ -19,7 +19,7 @@ extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva008A1180Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt0C@AptInteger@@UAEHXZ")() throw(...);
 
 struct BfmeStringData3AF0
 {
@@ -184,7 +184,7 @@ public:
 		return new AptInteger(value);
 	}
 	BFME_TABLE_SLOT( tableSlot02, AptValue, "?slotAt08@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot03, AptValue, "?value@Rva008A1180Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, AptValue, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, AptValue, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, AptValue, "?apply@Rva008D2A10@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, AptValue, "??_GRva008A11A0SizedDeleting@@UAEPAXI@Z" )
