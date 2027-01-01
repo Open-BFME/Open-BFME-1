@@ -2,7 +2,7 @@
 // Retail 0026DA00: WeaponFireSpecialAbilityUpdate::triggerAbilityEffect (vtable 0x010B8D18 slot 15).
 // Layouts are address-derived views witnessed by this body. The zero vector is a
 // Coord3D temporary with an inline destructor, which retail's zero store at +0x15 needs.
-#include "../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 // ??0Coord3D@@QAE@MMM@Z absent-from-retail
 inline Coord3D::Coord3D(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 // ??1Coord3D@@QAE@XZ absent-from-retail

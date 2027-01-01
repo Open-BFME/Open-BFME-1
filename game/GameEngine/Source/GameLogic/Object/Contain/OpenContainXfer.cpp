@@ -33,7 +33,7 @@
 #include "object.h"
 #include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "Libraries/Source/WWVegas/WWLib/ascii_string.h"
-#include "Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <list>
 #include <map>
 

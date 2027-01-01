@@ -16,7 +16,7 @@ namespace rts { template<class T> struct hash { unsigned operator()(T value) con
 bool operator==(const AsciiString &, const AsciiString &);
 class Xfer;
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Region2DBase
 {

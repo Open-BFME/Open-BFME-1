@@ -5,7 +5,7 @@
 // AptPalantir derives from; it is not GameClient, whose destructor is
 // 0x00431380 (identity_evidence/00431380-gameclient-vs-00597fc0-client.md).
 
-#include "../../../../game/Libraries/Source/WWVegas/WWMath/coord2d.h"
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 
 // Retail's guard global is `GameWindowManager *TheWindowManager'
 // (?TheWindowManager@@3PAVGameWindowManager@@A); window_layout.h is the

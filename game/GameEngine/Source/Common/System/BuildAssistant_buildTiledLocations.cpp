@@ -12,7 +12,7 @@
 #define NULL 0
 #define DEBUG_ASSERTCRASH(condition, message) ((void)0)
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &that)
 {
     struct Raw { unsigned int x, y, z; };

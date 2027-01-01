@@ -6,7 +6,7 @@
 // BFME 2's version is Open-BFME-2 0x003118DF (149 bytes, /O1): same record,
 // same reset of the key and the ten value/point pairs.
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Rva003A3770Position
 {

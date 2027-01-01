@@ -5,7 +5,7 @@
 // The helper stays static in this TU so VC7.1 gives it retail's private register ABI.
 
 #include <list>
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 
 inline Coord3D::Coord3D() {}

@@ -23,7 +23,7 @@
 
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "GameLogicObjectLookup.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

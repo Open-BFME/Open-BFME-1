@@ -7,7 +7,7 @@
 // pointers, so the callees do not depend on the class name; no real name is
 // provable for this record, so it is claimed address-derived.
 
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "StringInline.h"
 
 class Rva00735D80TreeType

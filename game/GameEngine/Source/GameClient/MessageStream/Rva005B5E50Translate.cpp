@@ -173,7 +173,7 @@ inline __declspec(noinline) void __cdecl UnicodeString::format(UnicodeString fmt
 }
 inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t>*)this)->releaseBuffer(); }
 #include "icoord.h"
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "region.h"
 inline Coord2D::Coord2D() { }
 inline Coord2D::~Coord2D() { }

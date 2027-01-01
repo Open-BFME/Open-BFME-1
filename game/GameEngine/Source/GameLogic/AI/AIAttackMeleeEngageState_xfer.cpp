@@ -15,7 +15,7 @@
 
 #include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class StateMachine;
 class NotifyWeaponFiredInterface;

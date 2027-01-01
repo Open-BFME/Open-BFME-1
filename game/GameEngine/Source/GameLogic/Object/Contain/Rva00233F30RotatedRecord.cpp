@@ -17,7 +17,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 // BFME's Coord2D, as Rva00233F30RotatedOffset.cpp sees it.
-#include "coord2d.h"
+#include "../../../../../Libraries/Source/math/MathCoord2D.h"
 #include "../../../../Include/Common/ScalarTypes.h"
 
 

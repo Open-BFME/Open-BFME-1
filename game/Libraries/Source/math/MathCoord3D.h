@@ -1,6 +1,6 @@
 #pragma once
 
-#include "coord2d.h"
+#include "MathCoord2D.h"
 
 struct Coord3DBase {
     Coord3DBase &operator=(const Coord3DBase &that);

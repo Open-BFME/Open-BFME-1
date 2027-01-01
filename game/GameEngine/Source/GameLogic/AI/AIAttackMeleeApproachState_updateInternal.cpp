@@ -15,7 +15,7 @@
 // then dead at that load and the data pointer reuses ESI, as in retail.
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../Include/Common/ScalarTypes.h"
 #include "../../../Include/Common/Enums/StateReturnType.h"
 #include "../../../Include/Common/Enums/CrushSquishTestType.h"

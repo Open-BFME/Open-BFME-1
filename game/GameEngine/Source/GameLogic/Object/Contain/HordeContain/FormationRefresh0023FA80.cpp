@@ -4,7 +4,7 @@
 // its owner is at -8 and its primary interface is at -0x10.
 // Hub ABI: docs/analysis/0x003e9720.md; retail instructions in
 // build/hub_003e9720/retail/0x0023fa80.asm. No original method name claimed.
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &c) { x=c.x; y=c.y; z=c.z; }
 inline Coord3D::~Coord3D() {}

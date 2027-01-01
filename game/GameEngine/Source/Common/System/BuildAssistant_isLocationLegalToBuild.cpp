@@ -20,7 +20,7 @@
 
 typedef unsigned int ObjectID;
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 extern "C" void __identifier("?isQuickPathAvailable@AIUpdateInterface@@QBE_NPBUCoord3D@@@Z")() throw(...);
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}

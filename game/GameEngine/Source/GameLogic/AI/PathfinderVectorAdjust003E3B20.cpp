@@ -8,7 +8,7 @@
 #include "GameLogic/AIPathfind.h"
 #undef private
 #undef Coord3D
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 // Authentic inline bodies from WWMath/coord3d.cpp, not substitute callees.
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}

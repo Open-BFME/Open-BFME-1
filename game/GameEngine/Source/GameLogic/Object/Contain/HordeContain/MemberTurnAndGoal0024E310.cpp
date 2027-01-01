@@ -16,7 +16,7 @@
 // ret16; 0000E200 -> 0024DA80: Object*, coordinate*, float, ret12.
 // All existing ILT names are reused without new semantic pins. Float angle
 // type and slot1e4's argument are independently proved by x87 dataflow.
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &p) : Coord3DBase(p) {}

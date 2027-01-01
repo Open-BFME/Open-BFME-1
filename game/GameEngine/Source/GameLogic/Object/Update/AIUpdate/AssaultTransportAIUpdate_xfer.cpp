@@ -12,7 +12,7 @@
 typedef int ObjectID;
 #include "../../../../../Include/Common/ScalarTypes.h"
 
-#include "../../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 enum AssaultStateTypes
 {

@@ -15,7 +15,7 @@
 #include <vector>
 #include <math.h>
 #include <string.h>
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D &Coord3D::operator=(const Coord3D &v) { memcpy(this,&v,12); return *this; }

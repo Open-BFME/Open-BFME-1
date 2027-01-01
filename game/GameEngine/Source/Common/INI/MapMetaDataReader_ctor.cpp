@@ -20,11 +20,11 @@
 // inlined default ctor is what makes the two +0x20/+0x24 pointers plain stores
 // instead of out-of-line calls.
 
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 // Retail list destructor decorates Coord3D as a struct (U), not a class (V).
 // Reuse its canonical layout and methods with that ABI class-key view.
 #define class struct
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #undef class
 #include "ascii_string.h"
 #include <list>

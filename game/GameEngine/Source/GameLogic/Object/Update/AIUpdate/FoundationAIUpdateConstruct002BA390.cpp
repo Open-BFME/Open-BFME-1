@@ -12,7 +12,7 @@
 #include <bitset>
 #define _OPERATOR_NEW_DEFINED_
 #include <math.h>
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "matrix3d.h"
 
 inline Coord3D::~Coord3D() {}

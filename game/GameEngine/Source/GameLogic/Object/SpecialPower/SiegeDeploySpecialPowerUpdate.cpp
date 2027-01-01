@@ -19,7 +19,7 @@
 // (direct member access reallocates every register). Field, slot and
 // helper names stay address-derived.
 #include <math.h>
-#include "../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D&o) {x=o.x;y=o.y;z=o.z;}

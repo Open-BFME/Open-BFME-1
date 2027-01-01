@@ -10,7 +10,7 @@
 // The Coord3D members, the gap helper and isSamePosition have visible bodies:
 // VC7.1 schedules the caller around them as retail does.
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
 typedef bool Bool;

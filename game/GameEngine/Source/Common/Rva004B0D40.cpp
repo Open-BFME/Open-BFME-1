@@ -14,7 +14,7 @@
 // The inline copy below differs from the out-of-line Coord2D::Rotate (0x004AFAA0,
 // coord2d.cpp) in operand order, so it must not carry that name.
 #define Rotate Rotate_LocalView
-#include "coord2d.h"
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 
 #include "../../Include/Common/ScalarTypes.h"
 

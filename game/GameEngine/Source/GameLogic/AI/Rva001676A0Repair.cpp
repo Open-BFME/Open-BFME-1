@@ -5,7 +5,7 @@
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "../../Common/Thing/GameLogicObjectLookup.h"
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &that) { x=that.x; y=that.y; z=that.z; }

@@ -8,7 +8,7 @@
 // Reading the owner position inline in the subtraction, instead of through a named
 // pointer, gives retail's register choice (this in EDX, copied z in ECX).
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 static __forceinline float estimateLength2D(float a, float b)
 {

@@ -6,7 +6,7 @@
 #include <vector>
 #define _OPERATOR_NEW_DEFINED_
 #include "vector2.h"
-#include "Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Rva0029AB10Coord3D
 {

@@ -9,7 +9,7 @@
 // The second distance check loads TheAI's data only after `source` is last
 // read (a 2D copy of its position, y first), so the data pointer reuses ESI
 // as retail does; loading it first kept `source` live and took EDI.
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 __forceinline Coord3DBase &Coord3DBase::operator=(const Coord3DBase &p) {

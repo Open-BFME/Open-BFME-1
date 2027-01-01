@@ -3,7 +3,7 @@
 #include <list>
 #include <math.h>
 #include <new>
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 

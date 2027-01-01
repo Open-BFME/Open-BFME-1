@@ -16,7 +16,7 @@
 
 #include "ascii_string.h"
 #include "matrix3d.h"
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 #define SLOT(n) virtual void slot##n();
 #define REF_PTR_RELEASE(x)                                                                                   \

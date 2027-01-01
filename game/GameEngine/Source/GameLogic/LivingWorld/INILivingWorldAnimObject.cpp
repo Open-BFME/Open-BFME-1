@@ -50,7 +50,7 @@ typedef void (*INIFieldParseProc)( INI *ini, void *instance, void *store, const 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/INI.h
 #include "../../../Include/Common/FieldParse.h"
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Snapshot

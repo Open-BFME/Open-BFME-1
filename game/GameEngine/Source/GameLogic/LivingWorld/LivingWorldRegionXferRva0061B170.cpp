@@ -3,7 +3,7 @@
 // Vtable 0x01117258 slot 3 reaches this LivingWorldRegion transfer body.
 #include "ascii_string.h"
 #include "../../../../Libraries/Source/xfer/xfer.h"
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #include <vector>

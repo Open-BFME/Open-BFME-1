@@ -31,7 +31,7 @@ struct RadiusAccess003DEE30 : RadiusContract003DEE30::Pathfinder {
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &p) {x=p.x; y=p.y; z=p.z;}

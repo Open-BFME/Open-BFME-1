@@ -4,7 +4,7 @@
 
 #include <vector>
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Rva003A3770Position
 {

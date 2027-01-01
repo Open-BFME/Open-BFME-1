@@ -13,7 +13,7 @@
 // "+ 0.0f" on the distance folds away but keeps the addition behind the push.
 #include <math.h>
 #include <bitset>
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3DBase &v) { z=v.z; x=v.x; y=v.y; }

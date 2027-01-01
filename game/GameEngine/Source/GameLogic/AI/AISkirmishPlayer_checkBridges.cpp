@@ -3,7 +3,7 @@
 // to this body. Slot 14 dispatches repairStructure when a broken bridge is found.
 // Retail calls ILT 0x0004A327, body 0x003EDF90 (PathfinderRva003EDF90.cpp).
 #pragma comment(linker, "/alternatename:?clientSafeQuickDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBVCoord3D@@1H@Z=?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}

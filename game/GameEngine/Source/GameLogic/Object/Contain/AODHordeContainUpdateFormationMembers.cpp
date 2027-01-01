@@ -40,7 +40,7 @@ template<int N> class BitFlags { public: UnsignedInt m_bits[(N + 31) / 32]; };
 extern "C" void __identifier("?bfmeRelativeAngleTo@Thing@@QBEMPBUCoord3D@@@Z")(void);
 #define OBJECT_TU_MEMBERS int getID() const { return m_id; } void bfmeClearYG(const BitFlags<320> &flags); Real distanceSquared(const Object *other) const { return ((const Gen_0016E370 *)this)->bfmeDistanceSquared((const BfmeSpotCN *)other); }
 #include "../object.h"
-#include "../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <string.h>
 #pragma intrinsic(memcpy)
 inline Coord3D::Coord3D() {}

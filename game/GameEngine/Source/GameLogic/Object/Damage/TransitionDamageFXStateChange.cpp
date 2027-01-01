@@ -6,7 +6,7 @@
 // (not +0x268) and emits that COMDAT copy; rename it so only retail's 0x0049C950
 // (reads +0x268) carries the name. Inlined calls are unchanged.
 #define getSystemID getSystemID_LocalView
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #undef class
 #include "ascii_string.h"
 inline Coord3D::Coord3D() {}

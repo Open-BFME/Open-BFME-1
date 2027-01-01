@@ -9,7 +9,7 @@
 #include <bitset>
 #include "command_source_type.h"
 class Pathfinder;
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &v) { x=v.x;y=v.y;z=v.z; }

@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 // Drawable::Drawable at 0x00418DA0 passes this+0x31C at +0x2D2 and calls
 // this constructor through ILT 0x0003B700 at +0x313; the next field starts

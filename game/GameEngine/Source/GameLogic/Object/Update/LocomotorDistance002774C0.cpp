@@ -12,7 +12,7 @@
 // are checked against the whole 537-byte body. 003FD7D0 writes 36 output bytes.
 #include <math.h>
 #include <string.h>
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &c) { x=c.x; y=c.y; z=c.z; }

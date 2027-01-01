@@ -112,7 +112,7 @@ BFME_POINTER_TAIL_THUNK( Rva0016A980, Gen001E1790, 4 )
 // load-bearing: MSVC7.1 emits a pointee's const (`PBU`) for a struct-keyword
 // type and drops it (`PBV`) for a class-keyword one, and retail's callee is
 // ?get@BFMERopeDrawableGetPositionShim@@QBEPBUCoord3D@@XZ (the `U`).
-// WWMath/coord3d.h must NOT be included here: its Coord3D is
+// math/MathCoord3D.h must NOT be included here: its Coord3D is
 // `class Coord3D : public Coord3DBase` and so mangles `PBV` instead.  The two
 // other real declarations of Coord3D (WWLib/basetype.h, WWMath/coord.h) are
 // struct-keyword, but neither header is self-contained on this include path.

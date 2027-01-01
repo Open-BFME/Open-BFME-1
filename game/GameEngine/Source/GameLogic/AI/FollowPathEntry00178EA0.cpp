@@ -9,7 +9,7 @@
 // 000A2CF0 accepts ordinal25 and returns AL. Hub 00172600 returns EAX, RET0.
 // 40.0f independently read from retail VA01096C50; log strings are byte checked.
 #include <math.h>
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 template<class T> struct PathVector00178EA0 {

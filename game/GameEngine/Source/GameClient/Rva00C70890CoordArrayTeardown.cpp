@@ -3,5 +3,5 @@
 // The initializing caller 005FB530 constructs the same array with stride12
 // through Coord3D ctor ILT16C93 and registers this cleanup with atexit.
 // The compiler emits the native vector destructor callback as _$E2.
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 Coord3D Rva012F6E50Array[30];

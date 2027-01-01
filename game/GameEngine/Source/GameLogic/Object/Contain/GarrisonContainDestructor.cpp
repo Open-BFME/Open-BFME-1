@@ -10,7 +10,7 @@
 // recovered layout in the proper source family so the SEH cleanup and base
 // destructor remain tied to the real class.
 
-#include "../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class OpenContainPrimaryBase
 {

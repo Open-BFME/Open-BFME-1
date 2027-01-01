@@ -5,7 +5,7 @@
 #include <bitset>
 #include <vector>
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?Rva00119EE0@@YAHXZ")() throw(...);
 extern "C" void __identifier("?Rva00119EF0ReturnZero@@YAHXZ")() throw(...);

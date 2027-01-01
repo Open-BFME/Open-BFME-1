@@ -21,7 +21,7 @@ extern "C" double __cdecl fabs(double);
 
 #define PATHFIND_CELL_SIZE_F 10.0f
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // BFME's Coord3D has a user-declared constructor and destructor (coord3d.h);
 // both are trivial and inline here. The non-POD corners are what give

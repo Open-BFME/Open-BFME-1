@@ -8,7 +8,7 @@
 // The statements follow Open BFME 2's twin at 0x0055DDD1. The method name stays
 // address-derived: the thunk order does not support the name the draft used.
 
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "fx_particle_system.h"
 #include "matrix3d.h"
 #include <string.h>

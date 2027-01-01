@@ -20,7 +20,7 @@
 // defined in game/Libraries/Source/WWVegas/WWMath/coord3d.cpp), so the
 // element reference must spell that class rather than a TU-local one.
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // Retail frees these arrays through operator delete[] (??_V@YAXPAX@Z,
 // 0x00881EF0). Without the declaration cl falls back to scalar

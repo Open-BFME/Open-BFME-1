@@ -8,7 +8,7 @@
 // (0x001E2670 bfmeRangeBase, 0x001E2730 getAttackRange). Identity not
 // recovered: the owner is named for the address.
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../Include/Common/ScalarTypes.h"
 #include <string.h>
 

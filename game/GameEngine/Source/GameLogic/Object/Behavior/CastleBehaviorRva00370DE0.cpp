@@ -16,7 +16,7 @@
 #include <set>
 
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 typedef int ObjectID;
 

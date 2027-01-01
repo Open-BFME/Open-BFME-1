@@ -42,7 +42,7 @@ extern "C" void __identifier("?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z")() thro
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector>
 #include "matrix3d.h"
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 #include "snapshot.h"
 
 #include "../../Include/Common/ScalarTypes.h"

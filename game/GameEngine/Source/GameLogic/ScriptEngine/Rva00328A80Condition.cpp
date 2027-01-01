@@ -10,7 +10,7 @@
 // shared loop header and receiver/register lifetimes.
 #include <bitset>
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include "game_logic_dispatch.h"
 class Module; class PolygonTrigger;
 #define BFME_HAVE_COORD3D

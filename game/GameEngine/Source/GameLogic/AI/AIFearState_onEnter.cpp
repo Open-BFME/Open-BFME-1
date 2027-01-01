@@ -27,7 +27,7 @@ private: _STL::bitset<N> bits;
 
 
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 inline __declspec(noinline) void Coord3D::normalize() {
  float len=(float)sqrt(x*x+y*y+z*z);

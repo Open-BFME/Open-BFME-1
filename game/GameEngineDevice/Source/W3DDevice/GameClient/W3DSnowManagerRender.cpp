@@ -18,7 +18,7 @@
 // (bits 0x000198B7; Alpha's are 0x001198B3). Nothing else in retail references it.
 // The bits are written out, as in shader.cpp: their primary-gradient value, 6, has no name in shader.h.
 ShaderClass Rva012BAFA8Shader(0x000198B7);
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Overridable {
 public:

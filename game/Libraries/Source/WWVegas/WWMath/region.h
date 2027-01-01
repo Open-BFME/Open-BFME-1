@@ -1,7 +1,7 @@
 #pragma once
 
-#include "coord2d.h"
-#include "coord3d.h"
+#include "../../math/MathCoord2D.h"
+#include "../../math/MathCoord3D.h"
 
 struct ICoord2D;
 struct ICoord3D;

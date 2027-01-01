@@ -19,7 +19,7 @@
 // timestamp store at +0xAE; the field spellings left it in edx.
 // Callee spellings bind to ledger/symbols.csv names: Object::getLayer (ILT
 // 0x0003A391), Rva00266340::is, rva001F8AB0 returning BehaviorModule*.
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 typedef bool Bool;
 typedef float Real;

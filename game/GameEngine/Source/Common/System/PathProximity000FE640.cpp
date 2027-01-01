@@ -7,7 +7,7 @@
 // Coord3D inline operations reproduce coord3d.cpp; strict greater-than rejection
 // preserves retail floating-point comparison including unordered inputs.
 // cl: /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/GameLogic/Object
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 // Inline coordinate operations preserve the matched implementation's raw copy.
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}

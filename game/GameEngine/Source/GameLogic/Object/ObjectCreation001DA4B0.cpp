@@ -12,7 +12,7 @@
 // The inlined AI command builder retains retail's assignment/call scheduling.
 // Object +204, adjusted AI interface +20, parms+8/+20 are retail witnesses.
 #include <vector>
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 namespace _STL { template<> void __node_alloc<true, 0>::deallocate(void *, size_t); }
 

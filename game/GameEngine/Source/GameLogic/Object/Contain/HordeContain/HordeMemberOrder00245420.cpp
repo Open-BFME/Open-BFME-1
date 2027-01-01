@@ -2,7 +2,7 @@
 // Retail RVA 00245420, 931 bytes; ECX owner and four stack arguments, ret 16.
 // Opaque owner and fields follow the complete retail instructions. Hub ABI:
 // docs/analysis/0x003e9720.md. The source-file literal proves the home directory.
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &p) : Coord3DBase(p) {}

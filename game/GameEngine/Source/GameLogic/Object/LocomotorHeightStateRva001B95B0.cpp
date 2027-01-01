@@ -7,7 +7,7 @@
 // returns the pointed-to override, following +4 with 0x000022BB when present.
 // All three caller sites pass this+4 through the ILT at 0x00026E95.
 // Object+38/+344 and template+60 names are layout/name-oracle witnesses.
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D(const Coord3D &p) { x=p.x; y=p.y; z=p.z; }
 inline Coord3D::~Coord3D() {}
 #include <math.h>

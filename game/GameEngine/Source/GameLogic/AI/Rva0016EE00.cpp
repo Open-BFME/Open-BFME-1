@@ -14,7 +14,7 @@
 // Existing ILTs provide the query, path check, preparation, and adjustment
 // calls. Object+0xBC and AI data+0xD0 remain address-derived field offsets.
 #include <math.h>
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &p) {x=p.x;y=p.y;z=p.z;}

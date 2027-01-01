@@ -1,5 +1,5 @@
 // cl: /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common
-#include "coord3d.h"
+#include "../../../../game/Libraries/Source/math/MathCoord3D.h"
 #include "icoord.h"
 
 #include <float.h>

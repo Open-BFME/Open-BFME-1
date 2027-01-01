@@ -12,7 +12,7 @@
 // vtable temporary for the slot +0x138 call) come from the documented typed
 // vtable-slot lever with a register-only __fastcall table argument; the
 // level stays the stack argument.
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 extern "C" void *memcpy(void *,const void *,unsigned int);
 #pragma intrinsic(memcpy)

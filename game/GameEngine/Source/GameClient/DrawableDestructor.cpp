@@ -15,7 +15,7 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector>
 #include "ascii_string.h"
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 #include "snapshot.h"
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 

@@ -48,7 +48,7 @@ public:
     Rva006059F0Counted *m_eventRef;
 };
 
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 inline Coord3D::Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }

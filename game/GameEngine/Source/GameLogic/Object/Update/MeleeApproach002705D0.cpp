@@ -4,7 +4,7 @@
 // literal "CritterDesync: requestMeleeApproachPath1" at VA 010B9758.
 // Offset view is deliberately address-derived; no unverified class layout.
 // Five-argument hub and two-argument terrain contract: docs/analysis/0x003e9720.md.
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}

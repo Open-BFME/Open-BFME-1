@@ -10,7 +10,7 @@
 
 
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D() {}
 inline Coord3D::~Coord3D() {}
 // Static, so no COMDAT copy competes with the retail Coord3D::sub in coord3d.cpp.

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "coord3d.h"
+#include "../../math/MathCoord3D.h"
 
 class Matrix4D {
 public:

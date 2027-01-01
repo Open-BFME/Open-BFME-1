@@ -4,7 +4,7 @@
 // The split coordinate sums preserve retail's x87 evaluation order.
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWMath
 
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class BfmeHandleERU;
 

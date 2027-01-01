@@ -13,7 +13,7 @@
 #include <deque>
 #include <map>
 #include "ascii_string.h"
-#include "coord2d.h"
+#include "../../../../../Libraries/Source/math/MathCoord2D.h"
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?invoke@Rva0058D260FunctorInvoke@@QAEXXZ" )() throw( ... );

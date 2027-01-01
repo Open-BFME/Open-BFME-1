@@ -14,7 +14,7 @@
 #include "vector3.h"
 #include "vector4.h"
 #include "sharebuf.h"
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "game_client_random_variable.h"
 
 // Candidate symbol: ?draw@LightningDraw005F43B0@@QAEHPAX0PAH@Z

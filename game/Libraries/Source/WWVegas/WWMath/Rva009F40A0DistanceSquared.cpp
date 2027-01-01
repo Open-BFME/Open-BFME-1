@@ -1,5 +1,5 @@
 // cl: /O2
-#include "coord3d.h"
+#include "../../math/MathCoord3D.h"
 class Rva009F40A0PositionProvider {
 public:
  virtual void slot0();

@@ -3,7 +3,7 @@
 // stlport
 // The matched callees at 0x001A7C20, 0x0009A510, and 0x000EF060 establish
 // the class names and method signatures used below.
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include "Common/Thing/GameLogicObjectLookup.h"
 extern GameLogic *TheGameLogic;
 

@@ -10,7 +10,7 @@
 #include <map>
 
 #include "StringInline.h"
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Rva003A2360Element
 {

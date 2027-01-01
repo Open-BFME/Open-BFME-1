@@ -9,7 +9,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <map>
 #include "../../../Libraries/Source/xfer/xfer.h"
-#include "coord3d.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 #include "Thing/GameLogicObjectLookup.h"
 #include "Rva000A1310StateLookup.h"
 

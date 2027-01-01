@@ -15,7 +15,7 @@ const ObjectID INVALID_ID = 0;
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 struct IRegion2D { ICoord2D lo, hi; };
 

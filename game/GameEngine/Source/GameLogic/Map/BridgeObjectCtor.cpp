@@ -19,7 +19,7 @@ class Rva00887C90String { public: void set(const AsciiString &); };
 #include "coord.h"
 #undef Coord3D
 #undef Coord2D
-#include "coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 inline Coord3D::Coord3D(const Coord3D &that) { x = that.x; y = that.y; z = that.z; }
 inline Coord3D::~Coord3D() {}
 extern float __cdecl Cos(float);

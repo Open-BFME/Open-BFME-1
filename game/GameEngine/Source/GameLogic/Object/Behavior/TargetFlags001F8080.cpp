@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 #include <bitset>
-#include "../../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 // Retail 0x001F8080, 542 bytes. Owner remains address-derived: this is
 // the update interface; module data is at this-0x0C and Object at this-8.
 // Calls use existing matched identities and verified ILT routes. The native

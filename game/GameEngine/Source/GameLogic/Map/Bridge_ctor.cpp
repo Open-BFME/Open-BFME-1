@@ -10,7 +10,7 @@
 #define Coord2D ZeroHourCoord2D
 #include "coord.h"
 #undef Coord2D
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include <bitset>
 
 inline Coord2D::Coord2D() {}

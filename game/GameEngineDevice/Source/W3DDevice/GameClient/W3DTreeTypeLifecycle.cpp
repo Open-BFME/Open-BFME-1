@@ -5,7 +5,7 @@
 // reciprocal constructor. The vector helpers use Coord2D's matched lifecycle
 // bodies at 0x00421710 and 0x0043EAB8.
 
-#include "coord2d.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "StringInline.h"
 
 class TTreeType

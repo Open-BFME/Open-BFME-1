@@ -12,7 +12,7 @@
 // calls it through ILT 0x00046E52 (coord2d.cpp, 0x001A5CB0), so this TU must
 // not instantiate Zero Hour BaseType.h's inline copy.
 #include <math.h>
-#include "coord2d.h"
+#include "../../../../../Libraries/Source/math/MathCoord2D.h"
 #include "../../../../Include/Common/ScalarTypes.h"
 class Coord3D;
 class TerrainLogic;

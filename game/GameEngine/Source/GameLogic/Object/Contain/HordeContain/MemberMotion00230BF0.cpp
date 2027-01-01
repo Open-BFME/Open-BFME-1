@@ -15,7 +15,7 @@
 #include <bitset>
 #include <math.h>
 #include <string.h>
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #define _OPERATOR_NEW_DEFINED_
 #include "WWMath/matrix3d.h"
 inline Coord3D::Coord3D() {}

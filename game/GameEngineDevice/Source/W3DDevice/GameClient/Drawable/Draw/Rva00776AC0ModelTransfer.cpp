@@ -18,7 +18,7 @@
 #include <string>
 #include "ascii_string.h"
 #include "../../../../../../Libraries/Source/xfer/xfer.h"
-#include "coord3d.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../../../GameEngine/Include/Common/ScalarTypes.h"
 #define INT_TO_REAL(x) ((Real)(x))
 #include <string.h>

@@ -11,7 +11,7 @@
 
 class BfmeItemXB;
 
-#include "../../../../Libraries/Source/WWVegas/WWMath/coord3d.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Snapshot
 {

@@ -22,7 +22,7 @@
 // ?_M_insert_overflow@?$vector@VCoord2D@@...@IAEXPAVCoord2D@@ABV3@ABU__false_type@2@I_N@Z
 // (0x001E9020, via ILT 0x0001CB9D). Retail inlines the copy loop of
 // vector::clear and runs no constructor for the transfer temporary, so this TU
-// sees Coord2D with inline members; WWMath/coord2d.h declares them out of
+// sees Coord2D with inline members; math/MathCoord2D.h declares them out of
 // line, which keeps that loop out of line.
 // class-gate: allow Coord2D the canonical header is a bare struct, but the ILT confirms the class key V for this body's vector helpers, and the proven codegen needs inline default/copy constructors (402/402, 0 non-reloc diffs).
 class Coord2D

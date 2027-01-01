@@ -5,7 +5,7 @@
 
 #include <vector>
 
-#include "coord3d.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Thing;
 class ModuleData;
