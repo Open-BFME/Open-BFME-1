@@ -81,7 +81,7 @@ enum
 	DX8_FVF_XYZDUV1 = 0x142
 };
 
-class Rva007AAD20WaterTracksRenderSystem
+class WaterTracksRenderSystem
 {
 public:
 	// The first two fields are the BFME resource pointers.  The remaining
@@ -99,7 +99,7 @@ public:
 };
 
 // ?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ
-void Rva007AAD20WaterTracksRenderSystem::ReAcquireResources(void)
+void WaterTracksRenderSystem::ReAcquireResources(void)
 {
 	int i, j, k;
 
