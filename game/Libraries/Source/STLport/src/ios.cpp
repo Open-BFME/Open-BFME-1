@@ -1,9 +1,8 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// STLport 4.6 src/ios.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
-// Only additions: the `// ?name present-unmatched|absent-from-retail` marker comments that
-// tools/find_declared_unmatched.py reads (rows held elsewhere, or code this build compiles out).
+// STLport 4.6 src/ios.cpp (STLport-4.6.tar.gz), adapted for VC7.1.
+// Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// Marker comments identify definitions held elsewhere or compiled out.
 // Rowed elsewhere: ios_base::xalloc reads the private static ios_base::_S_index, which the
 // data tools cannot record (false-reject data_rows private-static), so its row stays in
 // WWLib/IosBaseRva0083F090Index.cpp.
@@ -46,7 +45,9 @@ ios_base::failure::failure(const string& s)
 
 ios_base::failure::~failure() _STLP_NOTHROW_INHERENTLY {}
 
-#if !defined (_STLP_STATIC_CONST_INIT_BUG)
+// VC7.1 emits the in-class constants as COMDATs. Out-of-line definitions
+// here would add strong definitions for the same symbols.
+#if !defined (_STLP_STATIC_CONST_INIT_BUG) && (_MSC_VER != 1310)
 
 // Definitions of ios_base's formatting flags.
 const ios_base::fmtflags ios_base::left;

@@ -131757,5 +131757,3 @@ present_unmatched	game/Libraries/Source/debug/debug_stack.cpp	GetSymbol@Signatur
 present_unmatched	game/Libraries/Source/debug/debug_stack.cpp	IsOldDbghelp@DebugStackwalk@@SA_NXZ	1
 present_unmatched	game/gen_small/U3_deleting_dtors.cpp	1Rva0006B450Node@@UAE@XZ	1
 present_unmatched	game/gen_small/U3_deleting_dtors.cpp	_GRva0007B850Exception@@UAEPAXI@Z	1
-present_unmatched	game/stlport/X4Iostream.cpp	0Init@ios_base@_STL@@QAE@XZ	1
-present_unmatched	game/stlport/X4Iostream.cpp	1Init@ios_base@_STL@@QAE@XZ	1

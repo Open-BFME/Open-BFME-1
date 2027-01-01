@@ -1,7 +1,7 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// STLport 4.6 src/ctype.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// STLport 4.6 src/ctype.cpp (STLport-4.6.tar.gz), adapted for VC7.1.
+// Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
 // Rowed elsewhere: the eight do_toupper/do_tolower bodies read the private statics
 // ctype<char>::_S_upper/_S_lower, which the data tools cannot record (false-reject data_rows
 // private-static), so their rows stay in Common/T2CtypeTableFacets.cpp and
@@ -38,7 +38,9 @@ _STLP_BEGIN_NAMESPACE
 
 // The classic table: static data members.
 
-# if !defined(_STLP_STATIC_CONST_INIT_BUG) && !(defined(__MRC__) || defined(__SC__))
+// VC7.1 emits the in-class constants as COMDATs. Out-of-line definitions
+// here would add strong definitions for the same symbols.
+# if !defined(_STLP_STATIC_CONST_INIT_BUG) && !(defined(__MRC__) || defined(__SC__)) && (_MSC_VER != 1310)
 //*TY 02/25/2000 - added workaround for MPW compilers; they confuse on in-class static const
 const size_t ctype<char>::table_size;
 # endif

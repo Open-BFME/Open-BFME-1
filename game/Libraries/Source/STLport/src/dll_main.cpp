@@ -1,11 +1,8 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// stlport-range-errors: vendored
-// STLport 4.6 src/dll_main.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
-// Only additions: the `// ?name present-unmatched|absent-from-retail` marker comments that
-// tools/find_declared_unmatched.py reads (rows held elsewhere, or code this build compiles out).
-// This unit defines the __stl_throw_* hooks, so it takes the vendored _range_errors.h.
+// STLport 4.6 src/dll_main.cpp (STLport-4.6.tar.gz), adapted for BFME 1.
+// Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// Use the shared BFME range-error hooks from stlport_bfme/stl/_range_errors.h.
  /*
  *
  * Copyright (c) 1994
@@ -65,51 +62,11 @@
 # include <stl/_pthread_alloc.h>
 # endif
 
-// boris : this piece of code duplicated from _range_errors.h
-#undef _STLP_THROW_MSG
-#if defined(_STLP_THROW_RANGE_ERRORS)
-# ifndef _STLP_STDEXCEPT
-#  include <stdexcept>
-# endif
-# ifndef _STLP_STRING
-#  include <string>
-# endif
-# define _STLP_THROW_MSG(ex,msg)  throw ex(string(msg))
-#else
-# if defined (_STLP_WINCE)
-#  define _STLP_THROW_MSG(ex,msg)  TerminateProcess(GetCurrentProcess(), 0)
-# else
-#  include <cstdlib>
-#  include <cstdio>
-#  define _STLP_THROW_MSG(ex,msg)  puts(msg),_STLP_ABORT()
-# endif
-#endif
-
 #ifdef _STLP_MSVC
 #pragma optimize("g",off)
 #endif 
 
 _STLP_BEGIN_NAMESPACE
-
-void _STLP_DECLSPEC _STLP_CALL __stl_throw_range_error(const char* __msg) { 
-  _STLP_THROW_MSG(range_error, __msg); 
-}
-
-void _STLP_DECLSPEC _STLP_CALL __stl_throw_out_of_range(const char* __msg) { 
-  _STLP_THROW_MSG(out_of_range, __msg); 
-}
-
-void _STLP_DECLSPEC _STLP_CALL __stl_throw_length_error(const char* __msg) { 
-  _STLP_THROW_MSG(length_error, __msg); 
-}
-
-void _STLP_DECLSPEC _STLP_CALL __stl_throw_invalid_argument(const char* __msg) { 
-  _STLP_THROW_MSG(invalid_argument, __msg); 
-}
-
-void _STLP_DECLSPEC _STLP_CALL __stl_throw_overflow_error(const char* __msg) { 
-  _STLP_THROW_MSG(overflow_error, __msg); 
-}
 
 _STLP_DECLSPEC const char*  _STLP_CALL
 __get_c_string(const string& __str) { 

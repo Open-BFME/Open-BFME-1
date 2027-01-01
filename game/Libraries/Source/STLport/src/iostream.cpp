@@ -1,11 +1,8 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// STLport 4.6 src/iostream.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
-// Only additions: the `// ?name present-unmatched|absent-from-retail` marker comments that
-// tools/find_declared_unmatched.py reads (rows held elsewhere, or code this build compiles out).
-// STLport 4.6 src/iostream.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// STLport 4.6 src/iostream.cpp, BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// BFME 1 adaptation: use the existing name for the locale teardown called
+// by ios_base::_S_uninitialize at RVA 0x00842C00. Keep the Init ledger marker.
 /*
  * Copyright (c) 1999
  * Silicon Graphics Computer Systems, Inc.
@@ -43,6 +40,8 @@
 #endif
 
 _STLP_BEGIN_NAMESPACE
+
+void rva00832100Release();
 
 #if defined (__BORLANDC__) && ! defined (_STLP_USE_GLIBC)
 using _STLP_VENDOR_CSTD::_streams;
@@ -320,7 +319,7 @@ void _STLP_CALL ios_base::_S_uninitialize()
 
 # endif
     if (_Loc_init::_S_count > 0) {
-      locale::_S_uninitialize();
+      rva00832100Release();
     }
 
     --ios_base::Init::_S_count;

@@ -1,9 +1,8 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// STLport 4.6 src/locale_impl.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
-// Only additions: the `// ?name present-unmatched|absent-from-retail` marker comments that
-// tools/find_declared_unmatched.py reads (rows held elsewhere, or code this build compiles out).
+// STLport 4.6 src/locale_impl.cpp (STLport-4.6.tar.gz), adapted for VC7.1.
+// Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// Marker comments identify definitions held elsewhere or compiled out.
 /*
  * Copyright (c) 1999
  * Silicon Graphics Computer Systems, Inc.
@@ -475,7 +474,9 @@ locale::global(const locale& L)
 
 // static data members.
 
-# if !defined (_STLP_STATIC_CONST_INIT_BUG) && ! defined (_STLP_USE_DECLSPEC)
+// VC7.1 emits the in-class constants as COMDATs. Out-of-line definitions
+// here would add strong definitions for the same symbols.
+# if !defined (_STLP_STATIC_CONST_INIT_BUG) && ! defined (_STLP_USE_DECLSPEC) && (_MSC_VER != 1310)
 
 const locale::category locale::none;
 const locale::category locale::collate;
