@@ -18,10 +18,10 @@ Established:
   next entry first. It is always expanded.
 - The thunk table also confirms FXParticleSystem::ParticleSystem::getSlave 0x0060BB60, returning a TrackingPtr, and
   the body matches with this type.
+- It confirms FXParticleSystem::ParticleSystemManager::findParticleSystem 0x005C3B30 too, returning a TrackingPtr, with
+  a ParticleSystemID of the same namespace. The body matches with these types and reads the system's ID through
+  operator->, null check included.
 - One template compiles to retail's bytes for all of them that have a row here.
-
-Lead, not applied: the thunk table confirms FXParticleSystem::ParticleSystemManager::findParticleSystem for 0x005C3B30,
-returning a TrackingPtr, with a ParticleSystemID of the same namespace. 13 sources use the old name.
 
 Not established:
 

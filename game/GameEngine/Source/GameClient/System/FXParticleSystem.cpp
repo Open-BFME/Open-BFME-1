@@ -11,24 +11,73 @@
 #include <list>
 #include <vector>
 
+class ParticleSystemZA;
+ParticleSystemZA *bfmeNullSystemZA();
+
 namespace FXParticleSystem
 {
+
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
 
 class ParticleSystem
 {
 public:
 	TrackingPtr<ParticleSystem> getSlave();
+	ParticleSystemID getSystemID() const { return m_systemID; }
 
 	unsigned char m_unreconstructed00[ 0x98 ];
 	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
 	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
-	unsigned char m_unreconstructedA0[ 0xC0 ];
+	unsigned char m_unreconstructedA0[ 0x0C ];
+	ParticleSystemID m_systemID;
+	unsigned char m_unreconstructedB0[ 0xB0 ];
 	TrackingPtr<ParticleSystem> m_slaveSystem;
 };
 
 TrackingPtr<ParticleSystem> ParticleSystem::getSlave()
 {
 	return m_slaveSystem;
+}
+
+}
+
+// The template only declares this operator. The function that supplies the object for a null pointer is
+// known by its address, 0x005CFF50; its name here is this repo's.
+template <> inline FXParticleSystem::ParticleSystem *TrackingPtr<FXParticleSystem::ParticleSystem>::operator->() const
+{
+	return m_obj ? m_obj : reinterpret_cast<FXParticleSystem::ParticleSystem *>( bfmeNullSystemZA() );
+}
+
+namespace FXParticleSystem
+{
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+
+private:
+	typedef std::list< TrackingPtr<ParticleSystem> > ParticleSystemList;
+
+	unsigned char m_unreconstructed00[ 0x80 ];
+	ParticleSystemList m_allParticleSystemList;
+};
+
+TrackingPtr<ParticleSystem> ParticleSystemManager::findParticleSystem( ParticleSystemID id )
+{
+	if( id == INVALID_PARTICLE_SYSTEM_ID )
+		return TrackingPtr<ParticleSystem>();
+
+	for( ParticleSystemList::iterator it = m_allParticleSystemList.begin(); it != m_allParticleSystemList.end(); ++it )
+	{
+		if( it->m_obj && (*it)->getSystemID() == id )
+			return *it;
+	}
+
+	return TrackingPtr<ParticleSystem>();
 }
 
 }

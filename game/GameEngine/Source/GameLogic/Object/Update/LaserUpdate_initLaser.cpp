@@ -71,8 +71,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 class BfmeParticleSystemHandle {
 public:
     BfmeParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
@@ -83,12 +84,25 @@ public:
     ParticleSystem *m_system;
     BfmeParticleSystemHandle *m_previous, *m_next;
 };
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager {
 public:
     ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
     BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate, bool createSlaves);
 private:
-    BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID);
     friend class LaserUpdate;
 };
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -207,14 +221,14 @@ void LaserUpdate::initLaser(const Object *parent, const Coord3D *startPos, const
 
     if( m_particleSystemID )
     {
-        system = TheParticleSystemManager->findParticleSystemByID( m_particleSystemID );
+        system = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_particleSystemID );
         if( system.m_system )
             system.m_system->setPosition( &m_startPos );
     }
 
     if( m_targetParticleSystemID )
     {
-        system = TheParticleSystemManager->findParticleSystemByID( m_targetParticleSystemID );
+        system = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_targetParticleSystemID );
         if( system.m_system )
             system.m_system->setPosition( &m_endPos );
     }

@@ -36,6 +36,30 @@ private:
 	char m_bfme_tail[8];
 };
 
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ParticleSys.h
 class ParticleSystemManager
 {
@@ -43,12 +67,12 @@ public:
 	void destroyParticleSystemByID(ParticleSystemID id);
 
 private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);	// ILT 0x0002A216
 };
 
 void ParticleSystemManager::destroyParticleSystemByID( ParticleSystemID id )
 {
-	BfmeParticleSystemHandle sys = findParticleSystemByID(id);
+	TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)this )->findParticleSystem( (FXParticleSystem::ParticleSystemID)id );
+	BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)found;
 
 	if (sys.m_system)
 		sys.m_system->destroy();

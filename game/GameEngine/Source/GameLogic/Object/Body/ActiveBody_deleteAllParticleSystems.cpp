@@ -57,12 +57,25 @@ private:
 	BodyParticleSystem *m_particleSystems;
 };
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend void ActiveBody::deleteAllParticleSystems(void);
 
 private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -87,9 +100,8 @@ void ActiveBody::deleteAllParticleSystems(void)
 
 	while (m_particleSystems)
 	{
-		BfmeParticleSystemHandle system =
-			TheParticleSystemManager->findParticleSystemByID(
-				m_particleSystems->m_particleSystemID);
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_particleSystems->m_particleSystemID );
+		BfmeParticleSystemHandle &system = (BfmeParticleSystemHandle &)found;
 		if (((ParticleSystem *)system.m_obj))
 			((ParticleSystem *)system.m_obj)->destroy();
 

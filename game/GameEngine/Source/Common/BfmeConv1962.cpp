@@ -3,12 +3,10 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
-#pragma comment(linker, "/alternatename:?bfmeGetERU@BfmeMgrERU@@QAE?AVBfmeHandleERU@@H@Z=?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z")
 #pragma comment(linker, "/alternatename:?bfmeStartERU@BfmeThingERU@@QAEXXZ=?j_00013075@@YAXXZ")
 #pragma comment(linker, "/alternatename:?bfmeStopERU@BfmeThingERU@@QAEXXZ=?destroy@ParticleSystem@@QAEXXZ")
 // Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager;
-// only the global's spelling matters to the link, so the pointee keeps this
-// TU's own handle-list view (BfmeMgrERU) and is cast at the use.
+// EA's class is the one in FXParticleSystem, so the pointer is cast to it at the use.
 class ParticleSystemManager;
 
 class BfmeThingERU
@@ -34,11 +32,29 @@ public:
 	unsigned char m_bfmeTailERU[8];
 };
 
-class BfmeMgrERU
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
 {
 public:
-	BfmeHandleERU bfmeGetERU(int id);
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
 };
+}
 
 extern ParticleSystemManager *TheParticleSystemManager;
 
@@ -58,7 +74,8 @@ void BfmeHostERU::bfmeClearERU()
 
 	if (id != 0 && m_bfmeActiveERU != 0)
 	{
-		BfmeHandleERU handle = ((BfmeMgrERU *)TheParticleSystemManager)->bfmeGetERU(id);
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)id );
+		BfmeHandleERU &handle = (BfmeHandleERU &)found;
 
 		if (handle.m_bfmePtrERU != 0)
 		{

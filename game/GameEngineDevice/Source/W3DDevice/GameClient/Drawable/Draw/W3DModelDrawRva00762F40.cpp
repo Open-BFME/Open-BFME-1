@@ -6,7 +6,7 @@
 // Zero Hour's W3DModelDraw::updateBonesForClientParticleSystems loop (move each
 // tracked client particle system to its bone) reshaped by BFME: the trackers
 // sit in a STLport list at +0x3C of the interface, systems come back as
-// by-value handles from ParticleSystemManager::findParticleSystemByID, a
+// by-value handles from ParticleSystemManager::findParticleSystem, a
 // module-data flag (+0xFE) switches to the drawable's named-bone lookup, and
 // a bool argument stops the walk at the first system whose +0x1AB byte is
 // clear. The ILT contradicts the Zero Hour decoration (with or without the
@@ -110,11 +110,24 @@ public:
 	BfmeParticleSystemHandle *m_next;
 };
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend class W3DModelDraw;
 private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -190,7 +203,8 @@ Bool W3DModelDraw::rva00762F40(Bool stopAtInactive)
 	for (_STL::list<Rva00762E80>::iterator it = m_particleSystemIDs.begin();
 		it != m_particleSystemIDs.end(); ++it)
 	{
-		BfmeParticleSystemHandle sys = TheParticleSystemManager->findParticleSystemByID((*it).m_id);
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)( (*it).m_id ) );
+		BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)found;
 		if (sys.m_system == 0)
 			continue;
 		if (!sys->isActive() && stopAtInactive)

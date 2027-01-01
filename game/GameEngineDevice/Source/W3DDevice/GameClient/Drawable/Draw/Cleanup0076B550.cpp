@@ -19,11 +19,22 @@ public:
 };
 }
 
-class BfmeHandleERU : public TrackingPtr<FXParticleSystem::ParticleSystem> {};
-class BfmeMgrERU { public: BfmeHandleERU bfmeGetERU(int); };
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 // Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager;
-// only the global's spelling matters to the link, so the pointee keeps this
-// TU's own handle-list view (BfmeMgrERU) and is cast at the use.
+// EA's class is the one in FXParticleSystem, so the pointer is cast to it at the use.
 class ParticleSystemManager;
 extern ParticleSystemManager* TheParticleSystemManager;
 struct Record0076B550 { int id; int at04; AsciiString name; int at0c; bool at10; };
@@ -37,7 +48,7 @@ void Cleanup0076B550::stopParticles(bool preserve) {
  while(it!=node) {
   bool skip=false;
   if(preserve) { Record0076B550 copy=it->value; if(copy.at0c) skip=true; }
-  BfmeHandleERU handle=((BfmeMgrERU*)TheParticleSystemManager)->bfmeGetERU(it->value.id);
+  TrackingPtr<FXParticleSystem::ParticleSystem> handle=((FXParticleSystem::ParticleSystemManager*)TheParticleSystemManager)->findParticleSystem((FXParticleSystem::ParticleSystemID)it->value.id);
   if(!skip && handle.m_obj) {
    ((BfmeThingERU*)handle.m_obj)->bfmeStopERU();
    Node0076B550* next=it->next;

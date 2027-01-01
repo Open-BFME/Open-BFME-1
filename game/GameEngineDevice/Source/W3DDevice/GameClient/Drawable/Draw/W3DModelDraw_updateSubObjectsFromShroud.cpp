@@ -6,13 +6,13 @@
 // getDrawable()->isDrawableEffectivelyHidden() || m_fullyObscuredByShroud,
 // then start/stop every tracked particle system. BFME stores the IDs in a
 // STLport list at this+0x48 (pointer-to-sentinel _M_node) and looks each
-// one up through ParticleSystemManager::findParticleSystemByID, which
+// one up through ParticleSystemManager::findParticleSystem, which
 // returns a 12-byte handle by value. The handle destructor unlinks from
 // ParticleSystem +0x98/+0x9C.
 //
 // Callers already matched: setFullyObscuredByShroud @0x007628C0 and
 // setHidden @0x00762640. Callees: isDrawableEffectivelyHidden ILT 0x00012E3B,
-// findParticleSystemByID ILT 0x0002A216, start ILT 0x0000FFD3 (body
+// findParticleSystem ILT 0x0002A216, start ILT 0x0000FFD3 (body
 // 0x005BDD90 writes [this+0x1A7]=0), stop ILT 0x00013075 (body 0x005BDDA0
 // writes [this+0x1A7]=1). Manager global at 0x00EF64BC.
 
@@ -60,11 +60,24 @@ class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSy
 public:
 };
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend class W3DModelDraw;
 private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);	// ILT 0x0002A216
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -91,7 +104,8 @@ void W3DModelDraw::updateSubObjectsFromShroud()
 	for (_STL::list<ParticleSystemID>::iterator it = m_particleSystemIDs.begin();
 		it != m_particleSystemIDs.end(); ++it)
 	{
-		BfmeParticleSystemHandle sys = TheParticleSystemManager->findParticleSystemByID(*it);
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)( *it ) );
+		BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)found;
 		if (!sys.m_obj)
 			continue;
 		if (hidden)

@@ -123,6 +123,20 @@ public:
 
 class W3DModelDraw;
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend class W3DModelDraw;
@@ -132,7 +146,6 @@ public:
 		Bool createSlaves);
 
 private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -382,8 +395,8 @@ __forceinline void W3DModelDraw::updateBoneParticleSystem(Rva0076A930Element inf
 
 			if (mode == 2 || mode == 1)
 			{
-				BfmeParticleSystemHandle existing =
-					TheParticleSystemManager->findParticleSystemByID(t->id);
+				TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)t->id );
+				BfmeParticleSystemHandle &existing = (BfmeParticleSystemHandle &)found;
 				if (existing)
 					existing->destroy();
 				if (mode == 1)

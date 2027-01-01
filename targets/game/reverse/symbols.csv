@@ -78508,7 +78508,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeGetEHA@BfmeObjEHA@@QAEPAUBfmeSubEHA@@XZ,0x00046538,pin
 ?bfmeGetEME@BfmeObjEME@@QAEPAXPAX@Z,0x009EED20,pin
 ?bfmeGetENK@BfmeObjENK@@QAEPAUBfmeSubENK@@XZ,0x00046538,pin
-?bfmeGetERU@BfmeMgrERU@@QAE?AVBfmeHandleERU@@H@Z,0x0002A216,pin
 ?bfmeGetESA@BfmeObjESA@@QAEPAUBfmeSubESA@@XZ,0x00020824,pin
 ?bfmeGetESI@BfmeDictESI@@QAEPAXPBDPAX@Z,0x007E8900,pin
 ?bfmeGetFAD@BfmeSubFAD@@QAEPAUBfmeResFAD@@XZ,0x0002BE77,pin
@@ -82208,8 +82207,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?findOrInsert@AptScreenRefMap@@QAEPAVRva0050F840FunctorHolder@@ABVAsciiString@@@Z,0x00461A00,find-or-insert of the named functor-holder slot used by _bfme_setAptScreenRef; body is the gen-dump at 0x00461A00
 ?findOrInsert@ControlBarOverrideMapABI@@QAEAAPBVCommandButton@@ABVAsciiString@@@Z,0x00008170,Open-BFME5 control-bar override hash-map subscript ILT
 ?findOwnerByID@LivingWorldOwnerLookup@@QAEPAXH@Z,0x00020379,AudioEventRTS isDead owner-type 5 branch calls this lookup through the matched ILT
-?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z,0x0002A216,Open-BFME5 ILT; returns the particle system by value into a hidden slot for ?destroyParticleSystemByID@ParticleSystemManager@@QAEXW4ParticleSystemID@@@Z at 0x005C3C10
-?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z,0x0002A216,ILT to 0x005C3B30; handle-returning lookup by ID (hidden return + ID); same body as the BfmeParticleSystemHandle spelling; called by BeaconClientUpdate::hideBeacon 0x00603520
+?findParticleSystem@ParticleSystemManager@FXParticleSystem@@QAE?AV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@W4ParticleSystemID@2@@Z,0x0002A216,Open-BFME5 ILT; returns the particle system by value into a hidden slot for ?destroyParticleSystemByID@ParticleSystemManager@@QAEXW4ParticleSystemID@@@Z at 0x005C3C10
 ?findPositionAround@@YA_NPBUCoord3D@@PBUFindPositionOptions@@PAU1@@Z,0x00026C4C,"Independent peer and lead verified free cdecl findPositionAround; ILT to1AF610, uses ThePartitionManager"
 ?findRoad@TerrainRoadCollection@@QAEPAVTerrainRoadType@@VAsciiString@@@Z,0x00019DC6,walks the list at collection+0x08; identical 246-byte body to findBridge which walks +0x0c. Called by the Road block whose create branch is the already-matched newRoad
 ?findSafePath@Pathfinder@@EAEPAVPath@@PBVObject@@ABVLocomotorSet@@PBUCoord3D@@22M@Z,0x003ec8c0,vtable-slot ??_7Pathfinder@@6BPathfindServicesInterface@@@ slot 4 anchors=2

@@ -20,8 +20,6 @@
 
 // Retail calls ILT 0x0000EBE7 (body 0x005C3A30) here.
 #pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
-// Retail calls ILT 0x0002A216 (body 0x005C3B30) here.
-#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z")
 // These inline views are expanded in place here; keep their out-of-line copies
 // off the names whose retail bodies other sources own.
 #define getObject getObject_LocalView
@@ -137,13 +135,26 @@ public:
 	}
 };
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate( const AsciiString &name ) const;
 	ParticleSystemHandle createParticleSystem( const ParticleSystemTemplate *sysTemplate,
 		Bool createSlaves ) throw();
-	ParticleSystemHandle findParticleSystemByID( ParticleSystemID id ) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -338,7 +349,8 @@ void BeaconClientUpdate::hideBeacon( void )
 	// clean up particle system
 	if (m_particleSystemID != INVALID_PARTICLE_SYSTEM_ID)
 	{
-		ParticleSystemHandle system = TheParticleSystemManager->findParticleSystemByID( m_particleSystemID );
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_particleSystemID );
+		ParticleSystemHandle &system = (ParticleSystemHandle &)found;
 
 		if( system )
 			system->stop();

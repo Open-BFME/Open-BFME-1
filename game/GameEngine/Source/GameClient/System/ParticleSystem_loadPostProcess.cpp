@@ -68,12 +68,35 @@ public:
 	~BfmeParticleSystemHandle();
 };
 
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
+
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend class ParticleSystem;
 
 	private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -105,7 +128,7 @@ void ParticleSystem::loadPostProcess(void)
 			THROW_XFER_EXCEPTION((5, 0));
 		}
 
-		m_slaveSystem = TheParticleSystemManager->findParticleSystemByID(m_slaveSystemID);
+		m_slaveSystem = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_slaveSystemID );
 
 		if (m_slaveSystem.m_ptr == 0 || m_slaveSystem->m_isDestroyed == 1)
 		{
@@ -120,7 +143,7 @@ void ParticleSystem::loadPostProcess(void)
 			THROW_XFER_EXCEPTION((5, 0));
 		}
 
-		m_masterSystem = TheParticleSystemManager->findParticleSystemByID(m_masterSystemID);
+		m_masterSystem = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_masterSystemID );
 
 		if (m_masterSystem.m_ptr == 0 || m_masterSystem->m_isDestroyed == 1)
 		{

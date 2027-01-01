@@ -24,8 +24,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
@@ -59,12 +60,25 @@ static __forceinline void setControlParticle(ParticleSystem *system, Particle *p
 	*reinterpret_cast<Particle **>(reinterpret_cast<char *>(system) + 0x1A0) = particle;
 }
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
 class ParticleSystemManager
 {
 	friend class Particle;
 
 	private:
-	BfmeParticleSystemHandle findParticleSystemByID(ParticleSystemID id);
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -111,8 +125,8 @@ void Particle::loadPostProcess()
 {
 	if (m_systemUnderControlID != INVALID_PARTICLE_SYSTEM_ID)
 	{
-		BfmeParticleSystemHandle system =
-			TheParticleSystemManager->findParticleSystemByID(m_systemUnderControlID);
+		TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)m_systemUnderControlID );
+		BfmeParticleSystemHandle &system = (BfmeParticleSystemHandle &)found;
 		setControlParticle(system.operator->(), this);
 		m_systemUnderControl = system;
 		if (m_systemUnderControlID == INVALID_PARTICLE_SYSTEM_ID)

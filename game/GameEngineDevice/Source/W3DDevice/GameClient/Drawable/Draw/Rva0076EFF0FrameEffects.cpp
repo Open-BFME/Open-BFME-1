@@ -75,14 +75,25 @@ public:
 private:
 };
 
+namespace FXParticleSystem
+{
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
 class ParticleSystemManager
 {
 public:
-	ParticleSystemHandle findParticleSystemByID( ParticleSystemID id );
+	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 extern ParticleSystemManager *TheParticleSystemManager;
-// Retail 0x005C3B30, reached through the ILT entry 0x0002A216.
-#pragma comment(linker, "/alternatename:?findParticleSystemByID@ParticleSystemManager@@QAE?AVParticleSystemHandle@@W4ParticleSystemID@@@Z=?findParticleSystemByID@ParticleSystemManager@@AAE?AVBfmeParticleSystemHandle@@W4ParticleSystemID@@@Z")
 
 struct FxNugget007764E0
 {
@@ -253,7 +264,8 @@ void Rva0077B3F0::rva0076EFF0()
 						FxNugget007764E0 *particles = nugget->value;
 						if( particles->m_type == 9 )
 						{
-							ParticleSystemHandle system = TheParticleSystemManager->findParticleSystemByID( particles->m_systemID );
+							TrackingPtr<FXParticleSystem::ParticleSystem> found = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->findParticleSystem( (FXParticleSystem::ParticleSystemID)particles->m_systemID );
+							ParticleSystemHandle &system = (ParticleSystemHandle &)found;
 							if( system )
 							{
 								system->stop();
