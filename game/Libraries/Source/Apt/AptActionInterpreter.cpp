@@ -309,46 +309,31 @@ struct Rva008C5A60Timeline;
 struct StringHandle008C8840;
 class AptPrototypeLink;
 class Rva008CAAE0String;
-class AptValue
+#include "AptValue.h"
+
+// What AptValue's subclasses keep behind its eight bytes, as the handlers in
+// this file read it: the payload at +8, the string object at +0x20 (0x008CA3A0
+// and 0x008CAAE0 both read it) and the timeline at +0x50. Reached by cast.
+class Rva008CA3A0ValueView : public AptValue
 {
 public:
-	virtual void addRef();
-	virtual void release();
-	virtual void slot2();
-	virtual void slot3();
-	virtual void slot4();
-	virtual bool tagged();
-	virtual AptPrototypeLink *getList();
-	virtual void slot7();
-	virtual void slot8();
-	virtual void slot9();
-	virtual void slot10();
-	virtual void slot11();
-	virtual void slot12();
-	virtual void slot13();
-	virtual void slot14();
-	virtual void slot15();
-	virtual void consumeArray(AptPrototypeLink **items, int count);
-	virtual void slot17();
-	virtual bool slot18(int);
-
-	int toInteger() const;
-	float toNumber();
-	bool isUndefined() const
-	{
-		return ((m_valueBits >> 15) & 1) == 0;
-	}
-	bool GetMaxRefCountHit() const
-	{
-		return (m_valueBits >> 30 & 1) != 0;
-	}
 	Rva008CAAE0String &string()
 	{
-		int type = m_valueBits & 63;
+		int type = m_flags & 63;
 		return *(Rva008CAAE0String *)((char *)(type == 1 ? this : m_stringObject) + 8);
 	}
+	Rva008CA3A0ValueView *stringValue() { return getType() == 1 ? this : m_stringObject; }
+	AptStringData *stringData() { return m_string; }
+	__forceinline const StringHandle008C8840 &text() const
+	{
+		return *(const StringHandle008C8840 *)&(getType() == 1 ? this : m_stringObject)->m_string;
+	}
 
-	union { unsigned int m_valueBits; struct { unsigned m_type:6; unsigned m_bits06:9; unsigned m_valid15:1; }; };
+	// Table slots past AptValue's sixteen, as the subclasses here extend it.
+	virtual void consumeArray(AptPrototypeLink **items, int count);
+	virtual void slotAt44();
+	virtual bool slotAt48(int);
+
 	union
 	{
 		int m_index;
@@ -356,25 +341,13 @@ public:
 		BfmeTab1024 m_08;
 	};
 	char m_pad0C[0x20 - 0x0c];
-	AptValue *m_stringObject;
+	Rva008CA3A0ValueView *m_stringObject;
 	char m_pad24[0x50 - 0x24];
 	Rva008C5A60Timeline *m_timeline;
-
-	bool isSprite() const { int kind = getType(); return kind >= 12 && kind <= 19 && !isUndefined(); }
-
-	unsigned int getType() const { return m_valueBits & 0x3f; }
-	__forceinline bool isInteger() const { return getType() == 7 && !isUndefined(); }
-	__forceinline bool isFloat() const { bool undefined = isUndefined(); return m_type == 6 && !undefined; }
-	AptValue *stringValue() { return getType() == 1 ? this : m_stringObject; }
-	AptStringData *stringData() { return m_string; }
-	bool rva00898480Check();
-	bool isString() const { return (getType() == 1 || getType() == 42) && !isUndefined(); }
-	__forceinline bool isType(int kind) const { return getType() == kind && !isUndefined(); }
-	__forceinline const StringHandle008C8840 &text() const
-	{
-		return *(const StringHandle008C8840 *)&(getType() == 1 ? this : m_stringObject)->m_string;
-	}
 };
+// The same cast for every site.
+__forceinline Rva008CA3A0ValueView *fields(AptValue *value) { return (Rva008CA3A0ValueView *)value; }
+__forceinline const Rva008CA3A0ValueView *fields(const AptValue *value) { return (const Rva008CA3A0ValueView *)value; }
 
 class AptPrototypeLink
 {
@@ -662,7 +635,7 @@ struct AptOperandStack
 {
 	__forceinline void pop()
 	{
-		m_values[m_count - 1]->release();
+		m_values[m_count - 1]->Release();
 		--m_count;
 	}
 	int m_count;
@@ -766,7 +739,7 @@ private:
 	{
 		m_stack.m_values[m_stack.m_count++] = value;
 		if (!value->GetMaxRefCountHit())
-			value->addRef();
+			value->AddRef();
 	}
 };
 
@@ -944,18 +917,18 @@ void AptActionInterpreter::_FunctionAptActionImplementsOp(
 	for (int index = 0; index < count; ++index)
 	{
 		AptValue *value = interpreter->At(index + 2);
-		AptPrototypeLink *list = value->getList()->next();
+		AptPrototypeLink *list = ((AptPrototypeLink *)value->slotAt18())->next();
 
 		if (!list)
 		{
 			Rva89ACB0Holder *made = new Rva89ACB0Holder((BfmeHeld99CB0 *)value);
 			list = (AptPrototypeLink *)made;
-			value->getList()->setNext((AptPrototypeLink *)made);
+			((AptPrototypeLink *)value->slotAt18())->setNext((AptPrototypeLink *)made);
 		}
 		items[index] = list;
 	}
 
-	top->consumeArray(items, count);
+	fields(top)->consumeArray(items, count);
 	interpreter->popValues(count + 2);
 }
 
@@ -1028,7 +1001,7 @@ void AptActionInterpreter::_FunctionRva008CAAE0(
 	AptActionInterpreter *interpreter, LocalContextT *context)
 {
 	AptValue *value = interpreter->At(0);
-	int type = value->m_valueBits & 63;
+	int type = value->m_flags & 63;
 	int frame = -1;
 
 	if ((type == 1 || type == 42) && !value->isUndefined())
@@ -1036,7 +1009,7 @@ void AptActionInterpreter::_FunctionRva008CAAE0(
 		Rva008CAAE0Instance *target;
 		Rva008CAAE0String name;
 		((Rva008CAAE0ResolveName)d_008c6320)(context->m_owner, context->m_scope,
-			&value->string(), &target, &name);
+			&fields(value)->string(), &target, &name);
 		frame = target->m_character->findFrame(&name);
 	}
 	else if (type == 7 && !value->isUndefined())
@@ -1046,7 +1019,7 @@ void AptActionInterpreter::_FunctionRva008CAAE0(
 
 	AptValue *old = interpreter->At(0);
 	if (!old->GetMaxRefCountHit())
-		old->release();
+		old->Release();
 	interpreter->m_stack.m_count--;
 
 	if (frame != -1)
@@ -2347,7 +2320,7 @@ void AptActionInterpreter::_FunctionAptActionStopDragMovie(AptActionInterpreter 
 	AptValue *held = *(AptValue **)((char *)gpPool + 0x1240);
 	if (held)
 	{
-		held->release();
+		held->Release();
 		*(AptValue **)((char *)gpPool + 0x1240) = g_bfmeFallbackDB;
 		return;
 	}
@@ -2472,12 +2445,12 @@ void AptActionInterpreter::_FunctionAptActionGotoLabel(
 	if (target == 0 || !target->isSprite())
 		target = (AptValue *)context->m_owner;
 
-	Rva008C5A60Timeline *timeline = target->m_timeline;
+	Rva008C5A60Timeline *timeline = fields(target)->m_timeline;
 	int frame = timeline->m_labelTable->m_labels.bfmeGo1034F((int)&label);
 	if (frame >= 0)
 	{
 		((BfmeThingCBC *)target)->bfmeStepCBC(frame);
-		target->m_timeline->m_flags &= ~0x02000000;
+		fields(target)->m_timeline->m_flags &= ~0x02000000;
 	}
 }
 
@@ -2542,14 +2515,14 @@ void AptActionInterpreter::_FunctionRva008C6E20(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // The Apt action handler at 0x008C6EE0 subtracts the top two numeric values.
@@ -2581,14 +2554,14 @@ void AptActionInterpreter::_FunctionRva008C6EE0(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Open-BFME7: near-twin of the 0x008C72D0 handler's _FunctionRva008C72D0
@@ -2637,14 +2610,14 @@ void AptActionInterpreter::_FunctionRva008C7060(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // ?_FunctionRva008C6FA0@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
@@ -2673,14 +2646,14 @@ void AptActionInterpreter::_FunctionRva008C6FA0(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // The callees below have a byte-matched retail body under another name;
@@ -2718,14 +2691,14 @@ void AptActionInterpreter::_FunctionAptActionEquals(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // retail 0x008996B0, matched as ?Create@AptBoolean@@SAPAV1@_N@Z
@@ -2756,14 +2729,14 @@ void AptActionInterpreter::_FunctionAptActionLessThan(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Open-BFME7: near-twin of AptActionInterpreter::_FunctionAptActionLessThan
@@ -2814,14 +2787,14 @@ void AptActionInterpreter::_FunctionRva008C72D0(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Open-BFME7: near-twin of the 0x008C72D0 handler's _FunctionRva008C72D0
@@ -2869,14 +2842,14 @@ void AptActionInterpreter::_FunctionRva008C73B0(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Pop the top entry, replace it with a factory product, and tail-release the old top.
@@ -2896,13 +2869,13 @@ void __cdecl bfmeSwapTop(BfmeStack7490 *stack)
 {
 	AptValue *top = stack->m_bfmeArr[stack->m_bfmeCount - 1];
 
-	top->addRef();
+	top->AddRef();
 
 	AptValue *again = stack->m_bfmeArr[stack->m_bfmeCount - 1];
-	unsigned char mark = (unsigned char)(again->m_valueBits >> 30);
+	unsigned char mark = (unsigned char)(again->m_flags >> 30);
 
 	if ((mark & 1) == 0)
-		again->release();
+		again->Release();
 
 	stack->m_bfmeCount = stack->m_bfmeCount - 1;
 
@@ -2912,12 +2885,12 @@ void __cdecl bfmeSwapTop(BfmeStack7490 *stack)
 	stack->m_bfmeArr[stack->m_bfmeCount] = fresh;
 	stack->m_bfmeCount = stack->m_bfmeCount + 1;
 
-	unsigned char freshMark = (unsigned char)(fresh->m_valueBits >> 30);
+	unsigned char freshMark = (unsigned char)(fresh->m_flags >> 30);
 
 	if ((freshMark & 1) == 0)
-		fresh->addRef();
+		fresh->AddRef();
 
-	top->release();
+	top->Release();
 }
 
 class BfmeE1217
@@ -2958,11 +2931,6 @@ void bfmeGo1217(BfmeA1217 *a, const unsigned char **b)
 	}
 }
 
-class AptInteger : public AptValue
-{
-public:
-	static AptInteger *Create(int value);
-};
 
 // AptGetSwfVersion is defined in GlobalDwordGetters.cpp and returns
 // the SWF version read by the retail undefined-value guard.
@@ -2985,13 +2953,13 @@ void AptActionInterpreter::_FunctionRva008C7BF0(
 
 	AptValue *oldValue = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 	if (!oldValue->GetMaxRefCountHit())
-		oldValue->release();
+		oldValue->Release();
 
 	interpreter->m_stack.m_count--;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Retail 008C7D30, 433 bytes; address-derived name, not recovered identity.
@@ -3082,13 +3050,13 @@ void AptActionInterpreter::_FunctionAptActionRandom(
 	AptValue *oldValue = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 
 	if (!oldValue->GetMaxRefCountHit())
-		oldValue->release();
+		oldValue->Release();
 
 	interpreter->m_stack.m_count--;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // RVA 008C7F70: convert the top integer to one repeated byte in a pooled string.
@@ -3166,8 +3134,8 @@ void __cdecl bfmePushInteger8C8120(BfmeStack8C8120 *stack)
 {
 	AptInteger *value = AptInteger::Create(g_rva00891FA0Value);
 	stack->m_values[stack->m_count++] = value;
-	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
-		value->addRef();
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->AddRef();
 }
 
 // The address-qualified handler at 0x008C8160 computes the numeric remainder.
@@ -3206,14 +3174,14 @@ void AptActionInterpreter::_FunctionRva008C8160(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Apt opcode 0x44 handler (Flash ActionTypeOf, slot 0x00ED5B78 of the table at 0x00ED5A68):
@@ -3235,7 +3203,7 @@ void AptActionInterpreter::rva008C8350StackBuiltin(
 	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 	Rva008B2EA0Node *result = rva008B2EA0Create();
 
-	if ((top->m_valueBits & 0x8000) != 0)
+	if ((top->m_flags & 0x8000) != 0)
 	{
 		if (top->isType(7) || top->isType(6))
 			result->append((char *)(bfmeObjDAE[99].m_data + 1));
@@ -3267,7 +3235,7 @@ void AptActionInterpreter::rva008C8350StackBuiltin(
 
 	AptValue *old = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 	if (!old->GetMaxRefCountHit())
-		old->release();
+		old->Release();
 
 	interpreter->m_stack.m_count--;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] =
@@ -3275,7 +3243,7 @@ void AptActionInterpreter::rva008C8350StackBuiltin(
 
 	AptValue *resultValue = reinterpret_cast<AptValue *>(result);
 	if (!resultValue->GetMaxRefCountHit())
-		resultValue->addRef();
+		resultValue->AddRef();
 }
 
 // RVA 008C8500: mixed-value addition. Keep the verified static 008C6C20 helper
@@ -3392,13 +3360,13 @@ struct Stack008C8840 {
     __forceinline void pop(int n) {
         for (int i=1;i<=n;++i) {
             AptValue *v=m_values[m_count-i];
-            if (!v->GetMaxRefCountHit()) v->release();
+            if (!v->GetMaxRefCountHit()) v->Release();
         }
         m_count-=n;
     }
     __forceinline void push(AptValue *v) {
         m_values[m_count++]=v;
-        if (!v->GetMaxRefCountHit()) v->addRef();
+        if (!v->GetMaxRefCountHit()) v->AddRef();
     }
 };
 void LessThan008C8840(Stack008C8840 *state) {
@@ -3409,7 +3377,7 @@ void LessThan008C8840(Stack008C8840 *state) {
     }
     int comparison;
     if (top->isString() && under->isString()) {
-        comparison=under->text().compare(top->text())<0;
+        comparison=fields(under)->text().compare(fields(top)->text())<0;
     } else {
         if (((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(top) || ((bool (__cdecl *)(AptValue *))__identifier("?Rva008C4A30Check@@YA_NPAVRva8CD130Value@@@Z"))(under)) {
             state->pop(2); state->push(g_bfmeFallbackDB); return;
@@ -3540,30 +3508,30 @@ void AptActionInterpreter::_FunctionAptActionSwap(
 	AptValue *top = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 	AptValue *under = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 2];
 
-	top->addRef();
-	under->addRef();
+	top->AddRef();
+	under->AddRef();
 
 	for (int index = 1; index <= 2; ++index)
 	{
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = top;
 
 	if (!top->GetMaxRefCountHit())
-		top->addRef();
+		top->AddRef();
 
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = under;
 
 	if (!under->GetMaxRefCountHit())
-		under->addRef();
+		under->AddRef();
 
-	top->release();
-	under->release();
+	top->Release();
+	under->Release();
 }
 
 class BfmeE1239
@@ -3704,14 +3672,14 @@ void AptActionInterpreter::_FunctionAptActionBitAnd(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 void AptActionInterpreter::_FunctionAptActionBitOr(
@@ -3740,14 +3708,14 @@ void AptActionInterpreter::_FunctionAptActionBitOr(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 void AptActionInterpreter::_FunctionAptActionBitXor(
@@ -3776,14 +3744,14 @@ void AptActionInterpreter::_FunctionAptActionBitXor(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 void AptActionInterpreter::_FunctionAptActionBitLShift(
@@ -3812,14 +3780,14 @@ void AptActionInterpreter::_FunctionAptActionBitLShift(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 void AptActionInterpreter::_FunctionAptActionBitRShift(
@@ -3848,14 +3816,14 @@ void AptActionInterpreter::_FunctionAptActionBitRShift(
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
+		result->AddRef();
 }
 
 // Apt opcode-table entry 0x66.
@@ -3886,12 +3854,12 @@ void AptActionInterpreter::_FunctionRva008CA3A0(AptActionInterpreter *interprete
             for (int index = 1; index <= 2; ++index)
             {
                 AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
-                if (!value->GetMaxRefCountHit()) value->release();
+                if (!value->GetMaxRefCountHit()) value->Release();
             }
             interpreter->m_stack.m_count -= 2;
             AptValue *result = AptBoolean::Create(equal == 2);
             interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
-            if (!result->GetMaxRefCountHit()) result->addRef();
+            if (!result->GetMaxRefCountHit()) result->AddRef();
             return;
         }
     }
@@ -3902,10 +3870,10 @@ void AptActionInterpreter::_FunctionRva008CA3A0(AptActionInterpreter *interprete
         case 1:
         case 42:
         {
-            AptValue *topString = top->stringValue();
-            AptValue *underString = under->stringValue();
-            AptStringData *a = topString->stringData();
-            AptStringData *b = underString->stringData();
+            AptValue *topString = fields(top)->stringValue();
+            AptValue *underString = fields(under)->stringValue();
+            AptStringData *a = fields(topString)->stringData();
+            AptStringData *b = fields(underString)->stringData();
             if (b->m_length != a->m_length) break;
             if (b != a && _strcmpi(b->m_text, a->m_text) != 0) break;
             equal = 1;
@@ -3933,12 +3901,12 @@ void AptActionInterpreter::_FunctionRva008CA3A0(AptActionInterpreter *interprete
     for (int index = 1; index <= 2; ++index)
     {
         AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
-        if (!value->GetMaxRefCountHit()) value->release();
+        if (!value->GetMaxRefCountHit()) value->Release();
     }
     interpreter->m_stack.m_count -= 2;
     AptValue *result = AptBoolean::Create(equal != 0);
     interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
-    if (!result->GetMaxRefCountHit()) result->addRef();
+    if (!result->GetMaxRefCountHit()) result->AddRef();
 }
 
 // Address-qualified mixed string/integer/float ordering action, retail
@@ -3961,13 +3929,13 @@ struct Stack008CA6A0 {
     __forceinline void pop(int n) {
         for (int i=1;i<=n;++i) {
             AptValue *v=m_values[m_count-i];
-            if (!v->GetMaxRefCountHit()) v->release();
+            if (!v->GetMaxRefCountHit()) v->Release();
         }
         m_count-=n;
     }
     __forceinline void push(AptValue *v) {
         m_values[m_count++]=v;
-        if (!v->GetMaxRefCountHit()) v->addRef();
+        if (!v->GetMaxRefCountHit()) v->AddRef();
     }
 };
 void Greater008CA6A0(Stack008CA6A0 *state) {
@@ -3978,7 +3946,7 @@ void Greater008CA6A0(Stack008CA6A0 *state) {
     }
     int comparison=0;
     if (top->isString() && under->isString()) {
-        if (((const StringHandle008CA6A0 &)under->text()).compare(((const StringHandle008CA6A0 &)top->text()))>0) comparison=1;
+        if (((const StringHandle008CA6A0 &)fields(under)->text()).compare(((const StringHandle008CA6A0 &)fields(top)->text()))>0) comparison=1;
     } else if (top->isFloat() || under->isFloat()) {
         float left=under->toNumber();
         float right=top->toNumber();
@@ -4070,18 +4038,18 @@ void AptActionInterpreter::_FunctionAptActionStoreRegister(
 	if (interpreter->m_registers58 != interpreter->m_registers54)
 	{
 		if (interpreter->m_registers58[*(const int *)p])
-			interpreter->m_registers58[*(const int *)p]->release();
+			interpreter->m_registers58[*(const int *)p]->Release();
 		interpreter->m_registers58[*(const int *)p] = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 		if (interpreter->m_registers58[*(const int *)p])
-			interpreter->m_registers58[*(const int *)p]->addRef();
+			interpreter->m_registers58[*(const int *)p]->AddRef();
 	}
 	else
 	{
 		if (interpreter->m_registers58[*(const int *)p])
-			interpreter->m_registers58[*(const int *)p]->release();
+			interpreter->m_registers58[*(const int *)p]->Release();
 		interpreter->m_registers58[*(const int *)p] = interpreter->m_stack.m_values[interpreter->m_stack.m_count - 1];
 		if (interpreter->m_registers58[*(const int *)p])
-			interpreter->m_registers58[*(const int *)p]->addRef();
+			interpreter->m_registers58[*(const int *)p]->AddRef();
 	}
 }
 
@@ -4107,11 +4075,11 @@ void AptActionInterpreter::_FunctionAptActionPush(
 	{
 		AptValue *value = (*(AptValue ***)(p + 4))[i];
 		if (value->getType() == 8 && !value->isUndefined())
-			interpreter->push(interpreter->m_constants[value->m_index]);
+			interpreter->push(interpreter->m_constants[fields(value)->m_index]);
 		else if (value->getType() == 4 && !value->isUndefined())
 		{
 			// Retail loads the register table before the index: read it first.
-			AptValue *r = (*(AptValue **const volatile *)&interpreter->m_registers58)[value->m_index];
+			AptValue *r = (*(AptValue **const volatile *)&interpreter->m_registers58)[fields(value)->m_index];
 			if (r)
 				interpreter->push(r);
 			else
@@ -4139,8 +4107,8 @@ void bfmeGo1218(BfmeA1218 *a, const unsigned char **b)
 	p = (const unsigned char *)(((unsigned int)*b + 3) & 0xfffffffc);
 	*b = p + 4;
 	e = a->m_bfme08[a->m_bfme00 - 1];
-	if (!((unsigned char)(e->m_valueBits >> 30) & 1))
-		e->release();
+	if (!((unsigned char)(e->m_flags >> 30) & 1))
+		e->Release();
 	--a->m_bfme00;
 	if (e->rva00898480Check() == 1)
 		*b += *(const int *)p;
@@ -4242,7 +4210,7 @@ void rva008CAF00IntegerAppend(Rva008CAF00Array *array)
     ++array->m_count;
 
     if (!value->GetMaxRefCountHit())
-        value->addRef();
+        value->AddRef();
 }
 
 // Gap boundary evidence: each entry is preceded by int3 and ends in RET
@@ -4255,7 +4223,7 @@ void rva008CAF30Append(Rva008CAF00Array *array)
     array->m_values[array->m_count] = value;
     ++array->m_count;
     if (!value->GetMaxRefCountHit())
-        value->addRef();
+        value->AddRef();
 }
 
 void rva008CAF60Append(Rva008CAF00Array *array)
@@ -4264,7 +4232,7 @@ void rva008CAF60Append(Rva008CAF00Array *array)
     array->m_values[array->m_count] = value;
     ++array->m_count;
     if (!value->GetMaxRefCountHit())
-        value->addRef();
+        value->AddRef();
 }
 
 void rva008CAF90Append(Rva008CAF00Array *array)
@@ -4273,7 +4241,7 @@ void rva008CAF90Append(Rva008CAF00Array *array)
     array->m_values[array->m_count] = value;
     ++array->m_count;
     if (!value->GetMaxRefCountHit())
-        value->addRef();
+        value->AddRef();
 }
 
 void rva008CAFC0Append(Rva008CAF00Array *array)
@@ -4282,7 +4250,7 @@ void rva008CAFC0Append(Rva008CAF00Array *array)
     array->m_values[array->m_count] = value;
     ++array->m_count;
     if (!value->GetMaxRefCountHit())
-        value->addRef();
+        value->AddRef();
 }
 
 // Append the global fallback Apt value to an interpreter stack.
@@ -4300,8 +4268,8 @@ void __cdecl bfmeAppendFallback8CAFF0(BfmeStack8CAFF0 *stack)
 {
 	AptValue *value = g_bfmeFallbackDB;
 	stack->m_values[stack->m_count++] = value;
-	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
-		value->addRef();
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->AddRef();
 }
 
 // Append a process-global value to an Apt interpreter stack.
@@ -4517,8 +4485,8 @@ void __cdecl bfmePushShort8CB2A0(BfmeStack8CB2A0 *stack, BfmeCursor8CB2A0 *curso
 	cursor->m_next = source;
 	AptInteger *value = AptInteger::Create(immediate);
 	stack->m_values[stack->m_count++] = value;
-	if (((unsigned char)(value->m_valueBits >> 30) & 1) == 0)
-		value->addRef();
+	if (((unsigned char)(value->m_flags >> 30) & 1) == 0)
+		value->AddRef();
 }
 
 // Retail 0x008CB2F0: consume a little-endian integer and append its Apt value.
@@ -4543,8 +4511,8 @@ void rva008CB2F0DecodeInteger(Rva008CB2F0Stack *state, const unsigned char **cur
     AptValue *result = AptInteger::Create(value);
     state->values[state->count] = result;
     ++state->count;
-    if (!((unsigned char)(result->m_valueBits >> 30) & 1))
-        result->addRef();
+    if (!((unsigned char)(result->m_flags >> 30) & 1))
+        result->AddRef();
 }
 
 class BfmeA1219
@@ -4564,8 +4532,8 @@ void bfmeGo1219(BfmeA1219 *a, const unsigned char **b)
 	p = (const unsigned char *)(((unsigned int)*b + 3) & 0xfffffffc);
 	*b = p + 4;
 	e = a->m_bfme08[a->m_bfme00 - 1];
-	if (!((unsigned char)(e->m_valueBits >> 30) & 1))
-		e->release();
+	if (!((unsigned char)(e->m_flags >> 30) & 1))
+		e->Release();
 	--a->m_bfme00;
 	if (!e->rva00898480Check())
 		*b += *(const int *)p;
@@ -4603,11 +4571,11 @@ void AptActionInterpreter::_FunctionRva008CB3C0(AptActionInterpreter *interprete
 	if (top->getType() == 27 && !top->isUndefined()
 		&& under->getType() == 10 && !under->isUndefined())
 	{
-		int found = under->m_08.bfmeFind1024((int)&g_bfmeRouteKeys1282[120]);
-		if (top->slot18(found))
+		int found = fields(under)->m_08.bfmeFind1024((int)&g_bfmeRouteKeys1282[120]);
+		if (fields(top)->slotAt48(found))
 		{
 			result = top;
-			top->addRef();
+			top->AddRef();
 		}
 	}
 	else if (!(top->getType() == 10 && !top->isUndefined())
@@ -4615,7 +4583,7 @@ void AptActionInterpreter::_FunctionRva008CB3C0(AptActionInterpreter *interprete
 		&& top->getType() == under->getType())
 	{
 		result = top;
-		top->addRef();
+		top->AddRef();
 	}
 
 	for (int index = 1; index <= 2; ++index)
@@ -4623,15 +4591,15 @@ void AptActionInterpreter::_FunctionRva008CB3C0(AptActionInterpreter *interprete
 		AptValue *value = interpreter->m_stack.m_values[interpreter->m_stack.m_count - index];
 
 		if (!value->GetMaxRefCountHit())
-			value->release();
+			value->Release();
 	}
 
 	interpreter->m_stack.m_count -= 2;
 	interpreter->m_stack.m_values[interpreter->m_stack.m_count++] = result;
 
 	if (!result->GetMaxRefCountHit())
-		result->addRef();
-	result->release();
+		result->AddRef();
+	result->Release();
 }
 
 // Pop the top stack entry, keep a copy, and release it unless marked.
@@ -5467,7 +5435,7 @@ public:
 	virtual void addRef();
 	virtual void release();
 
-	unsigned int m_valueBits;
+	unsigned int m_flags;
 	char m_pad08[0x18];
 	Rva008CEDA0Value *m_stringObject;
 };
@@ -5492,12 +5460,12 @@ void rva8CEDA0PushConstantVariable(Rva008CEDA0State *state, Rva008CEDA0Context *
 {
 	unsigned char index = *context->m_pc++;
 	Rva008CEDA0Value *constant = state->m_constants[index];
-	if ((constant->m_valueBits & 0x3f) != 1)
+	if ((constant->m_flags & 0x3f) != 1)
 		constant = constant->m_stringObject;
 	Rva008CEDA0Value *value = (Rva008CEDA0Value *)((Rva008AE770Stack *)state)->createString(
 		context->m_owner, context->m_scope, (BfmeStrVKI *)((char *)constant + 8), 1, 1, 0);
 	state->m_stack[state->m_count++] = value;
-	if (!((unsigned char)(value->m_valueBits >> 30) & 1))
+	if (!((unsigned char)(value->m_flags >> 30) & 1))
 		value->addRef();
 }
 
@@ -6062,8 +6030,8 @@ struct Stack008C8240
 {
 	int m_count, m_capacity;
 	AptValue **m_values;
-	__forceinline void pop(int n) { for (int i = 1; i <= n; ++i) { AptValue *v = m_values[m_count - i]; if (!v->GetMaxRefCountHit()) v->release(); } m_count -= n; }
-	__forceinline void push(AptValue *v) { m_values[m_count++] = v; if (!v->GetMaxRefCountHit()) v->addRef(); }
+	__forceinline void pop(int n) { for (int i = 1; i <= n; ++i) { AptValue *v = m_values[m_count - i]; if (!v->GetMaxRefCountHit()) v->Release(); } m_count -= n; }
+	__forceinline void push(AptValue *v) { m_values[m_count++] = v; if (!v->GetMaxRefCountHit()) v->AddRef(); }
 };
 void AptActionInterpreter::_FunctionAptActionInitArray(AptActionInterpreter *interpreter, LocalContextT *)
 {
@@ -6071,12 +6039,12 @@ void AptActionInterpreter::_FunctionAptActionInitArray(AptActionInterpreter *int
 	int count = state->m_values[state->m_count - 1]->toInteger();
 	state->pop(1);
 	AptValue *array = (AptValue *)new (sizeof(Rva008B9C90HeaderedDeleting)) Rva008B9C90HeaderedDeleting;
-	array->addRef();
+	array->AddRef();
 	for (int i = 0; i < count; ++i)
 		((BfmeN1242 *)array)->rva008B8E10(i, (BfmeE1242 *)state->m_values[state->m_count - i - 1]);
 	if (count > 0) state->pop(count);
 	state->push(array);
-	array->release();
+	array->Release();
 }
 
 // Apt opcodes 0x1C and 0x1D: the named get and set on the two top stack values.
@@ -6232,13 +6200,13 @@ void AptActionInterpreter::_FunctionRva008CAC20(
 	else if (owner->value()->isSprite())
 		target = owner;
 
-	int type = value->m_valueBits & 63;
+	int type = value->m_flags & 63;
 	int frame = -1;
 	if ((type == 1 || type == 42) && !value->isUndefined())
 	{
 		Rva008CAC20Instance *found;
 		Rva008CAAE0String name;
-		((Rva008CAC20ResolveName)d_008c6320)(owner, scope, &value->string(), &found, &name);
+		((Rva008CAC20ResolveName)d_008c6320)(owner, scope, &fields(value)->string(), &found, &name);
 		if (found->value()->isSprite() && (found->value()->getType() == 13 || found->value()->getType() == 18))
 			frame = found->m_character->findFrame(&name);
 	}
@@ -6255,7 +6223,7 @@ void AptActionInterpreter::_FunctionRva008CAC20(
 
 	AptValue *old = interpreter->At(0);
 	if (!old->GetMaxRefCountHit())
-		old->release();
+		old->Release();
 	interpreter->m_stack.m_count--;
 }
 #undef owner
@@ -6339,7 +6307,7 @@ void AptActionInterpreter::_FunctionRva008CDC00(
 	AptValue *target = resolveValue008CDC00(context, interpreter->At(0));
 	if (target)
 	{
-		int type = target->m_valueBits & 63;
+		int type = target->m_flags & 63;
 		if (type >= 12 && type <= 19 && !target->isUndefined())
 			bfmeResetEVF(target, &path);
 		else
@@ -6348,7 +6316,7 @@ void AptActionInterpreter::_FunctionRva008CDC00(
 		*(BfmeStrVKI *)&result->m_data = path;
 		AptValue *old = interpreter->At(0);
 		if (!old->GetMaxRefCountHit())
-			old->release();
+			old->Release();
 		interpreter->m_stack.m_count--;
 		interpreter->push((AptValue *)result);
 	}
@@ -6356,7 +6324,7 @@ void AptActionInterpreter::_FunctionRva008CDC00(
 	{
 		AptValue *old = interpreter->At(0);
 		if (!old->GetMaxRefCountHit())
-			old->release();
+			old->Release();
 		interpreter->m_stack.m_count--;
 		interpreter->push(g_bfmeFallbackDB);
 	}
@@ -6488,7 +6456,7 @@ void AptActionInterpreter::_FunctionAptActionCallFunction(AptActionInterpreter *
 	AptValue *function = 0;
 	AptValue *selected = 0;
 	{
-		unsigned flags = name->m_valueBits;
+		unsigned flags = name->m_flags;
 		int type = flags & 0x3f;
 		if (type == 22)
 		{
@@ -6496,11 +6464,11 @@ void AptActionInterpreter::_FunctionAptActionCallFunction(AptActionInterpreter *
 			if (!((unsigned char)~flags & 1))
 				name = (AptValue *)((const Gen_008B8E50 *)name)->bfmeAt(0);
 		}
-		flags = name->m_valueBits;
+		flags = name->m_flags;
 		type = flags & 0x3f;
 		if ((type == 1 || type == 42) && !((unsigned char)~(flags >> 15) & 1))
 		{
-			AptValue *stringValue = type == 1 ? name : name->m_stringObject;
+			AptValue *stringValue = type == 1 ? name : fields(name)->m_stringObject;
 			rva008C6320((BfmeNode1220 *)context->m_owner,
 				(BfmeNode1220 *)context->m_scope,
 				(const BfmeStrVKI *)((char *)stringValue + 8),
@@ -6511,18 +6479,18 @@ void AptActionInterpreter::_FunctionAptActionCallFunction(AptActionInterpreter *
 		else
 			function = name;
 	}
-	function->addRef();
+	function->AddRef();
 	for (int i = 1; i <= 2; ++i)
 	{
 		AptValue *value = owner->m_values[owner->m_count - i];
-		if (!((unsigned char)(value->m_valueBits >> 30) & 1))
-			value->release();
+		if (!((unsigned char)(value->m_flags >> 30) & 1))
+			value->Release();
 	}
 	owner->m_count -= 2;
 	((Rva008CF740 *)owner)->run(
 		(Rva008CF740Value *)(selected != 0 ? selected : (AptValue *)context->m_owner),
 		(Rva008CF740Value *)function, number);
-	function->release();
+	function->Release();
 }
 // Older callers still use the retired dump name.
 #pragma comment(linker, "/alternatename:?d_008c6320@@YAXXZ=?rva008C6320@@YA_NPAVBfmeNode1220@@0PBVBfmeStrVKI@@PAPAV1@PAV2@@Z")
