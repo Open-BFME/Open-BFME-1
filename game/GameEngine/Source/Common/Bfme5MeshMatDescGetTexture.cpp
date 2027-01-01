@@ -52,9 +52,8 @@ private:
 	BfmeHandleCX *m_bfmeSlots;				// +0x08
 };
 
-// Same-TU getters so the compiler can see edx is preserved across the call.
-// Bodies already matched at 0x00929260 / 0x00929290; these copies are for
-// intra-TU register allocation only.
+// Keep these getters visible so the compiler can see that both preserve EDX.
+// The callers at 0x009299D0 and 0x00929A20 select distinct retail addresses.
 BfmeHandleCX Gen_00929260::bfmeGet(int index) const
 {
 	return m_bfmeSlots[index];
