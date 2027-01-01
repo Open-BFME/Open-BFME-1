@@ -131,14 +131,7 @@ public:
 };
 class __declspec(novtable) Rva00566EC0Profile {
 public:
-  Rva00566EC0Profile() {
-    union {
-      void (*raw)();
-      void (Rva00566EC0Profile::*member)();
-    } f;
-    f.raw = __identifier("??0Rva00566EC0Profile@@QAE@XZ");
-    (this->*f.member)();
-  }
+  Rva00566EC0Profile();
   virtual ~Rva00566EC0Profile();
   char field04[0x18];
 };
