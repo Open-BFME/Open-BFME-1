@@ -10847,7 +10847,7 @@
   "before_sha256": "f7e5d09f1cbf930ac788454f477de0f8a34230a240809a07b39ad4de302464bb",
   "after_sha256": "d2b55bf8e53365558121bbc7b5b9e7ba359746f86886b4d7d44fffbbd6e4b1ec",
   "evidence": "targets/game/reverse/identity_evidence/00905140-gen-handle.md",
-  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank’s RefCountPtr<TextureClass> return."
+  "reason": "The matched WaterRenderObjClass::ReAcquireResources source declares DX8Wrapper::Create_Render_Target as returning Gen_005D2040 and stores it in a Gen_005D2040 member. That signature refutes the bank\u2019s RefCountPtr<TextureClass> return."
  },
  {
   "old_path": "targets/game/reverse/attempts/0x00410f90.cpp",
@@ -29280,5 +29280,15 @@
   "after_sha256": "a43509173c157135b59396e6d7355622d8f95f0035c41b109f54eaa7e7132fba",
   "evidence": "targets/game/reverse/identity_evidence/name-lane-disputes.md",
   "reason": "False pairing in AptCIH deallocation. __identifier spells a decorated sized delete at RVA 0x00891650. The existing bfmeRemove at 0x00897330 is its first callee and the direct call at +17 of 0x00892ED0. No identifier was renamed."
+ },
+ {
+  "old_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "new_path": "game/GameEngineDevice/Source/W3DDevice/GameClient/HeightMapRender.cpp",
+  "old_name": "TextureHandle",
+  "new_name": "BfmeHandleCX",
+  "before_sha256": "6cec9a052423cacefd4afdf03ff4a6570c73bdd6283eaa7d61ea048303d74201",
+  "after_sha256": "2d3d312aa042965d6315b7396f8a0d4b5a4bbb235913ff51e76dd0fd8ead1ab9",
+  "evidence": "targets/game/reverse/identity_evidence/name-lane-disputes.md",
+  "reason": "HeightMapRender declared the eight handles at VA 0x012F9D28 as TextureHandle. The matched array owner and its initialization and cleanup require BfmeHandleCX. Both classes remain distinct. See 00ef9d28-pointer-global.md."
  }
 ]

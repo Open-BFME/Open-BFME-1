@@ -46,6 +46,15 @@ public:
 		if (m_p)
 			++m_p->m_bfmeRefCount;
 	}
+	BfmeHandleCX &operator=(const BfmeHandleCX &other)
+	{
+		if (other.m_p)
+			++other.m_p->m_bfmeRefCount;
+		if (m_p)
+			m_p->retailReleaseRef();
+		m_p = other.m_p;
+		return *this;
+	}
 	~BfmeHandleCX()
 	{
 		if (m_p)
@@ -60,25 +69,16 @@ class TextureHandle : public BfmeHandleCX
 public:
 	TextureHandle(int = 0) {}
 	TextureHandle(const TextureHandle &other) : BfmeHandleCX(other) {}
-	TextureHandle &operator=(const TextureHandle &other)
-	{
-		if (other.m_p)
-			++other.m_p->m_bfmeRefCount;
-		if (m_p)
-			m_p->retailReleaseRef();
-		m_p = other.m_p;
-		return *this;
-	}
 	operator TextureBaseClass *&() const { return *(TextureBaseClass **)&m_p; }
 };
 
-extern TextureHandle g_bfmeTableDU[8];
+extern BfmeHandleCX g_bfmeTableDU[8];
 void BoxSetTexture(unsigned stage, TextureBaseClass *&texture);
 
-// 0x006D25E0, matched in Bfme5ReadyQueue.cpp.
+// The eight owning handles at VA 0x012F9D28 are defined in Rva00C6C520StaticInit.cpp.
 inline __declspec(noinline) void __cdecl bfme5SetTextureSlot(int i, TextureClass **src)
 {
-	BFMETextureRelease **slot = &((BFMETextureRelease **)&g_bfmeTableDU)[i];
+	BFMETextureRelease **slot = &g_bfmeTableDU[i].m_p;
 	BFMETextureRelease *t = *(BFMETextureRelease **)src;
 	if (t)
 		++t->m_bfmeRefCount;

@@ -26,3 +26,20 @@ through +4, call bfmeRemove through +17 and load TheBfmeFree through
 three relocations in BfmeThingBEConstructor.cpp, HeaderedDeleteDestructors.cpp
 and Rva008C4270HeaderedDeletingDtor.cpp. The latter owns the 154-byte
 complete destructor. See also 00892da0-aptcih-constructor.md.
+
+## Shader texture table at VA 0x012F9D28
+
+HeightMapRender.cpp used TextureHandle for the element type of
+g_bfmeTableDU. The existing [datum evidence](00ef9d28-pointer-global.md)
+identifies the eight BfmeHandleCX elements defined in
+Rva00C6C520StaticInit.cpp. The initializer at 0x00C6C520 supplies
+count eight and stride four. The registered cleanup at 0x00C70A20
+calls the element destructor through ILT 0x00030652. No object in
+the game link provides the derived TextureHandle array spelling.
+
+Both types remain in HeightMapRender.cpp. Assignment belongs to the
+owning base handle as in VectorClassBfmeHandleCXResize.cpp. The
+60-byte setter at 0x006D25E0 and the 3395-byte draw at 0x006D3480
+keep their code and now reference the verified table at all five
+relocations. The nine draw calls go through ILT 0x0003F427. The
+water shader uses the same setter. No function or class was renamed.
