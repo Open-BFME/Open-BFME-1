@@ -12646,7 +12646,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AssignSampler@CPSLegacyProgram@D3DXShader@@IAEHPAPAVCInstruction@2@PAI0II@Z,,0x00A8BBD4,468,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?Assign_Index@AABTreeBuilderClass@@AAEHPAUCullNodeStruct@1@H@Z,,0x0096B370,52,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
 ?Assignment@@YAXQAY0GF@J@Z,,0x00877280,96,game/Libraries/Source/Benchmark/nbench1.cpp,matched,already emitted by this TU; found byte-exact by build/obj_dump_scan.py; callees autopinned
-?Assure@CShaderProgram@D3DXShader@@IAEJI@Z,,0x00AB749C,152,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?AsyncGetHostByName@Cftp@@QAEHPADAAUsockaddr_in@@@Z,,0x00885480,165,game/Libraries/Source/WWVegas/WWDownload/CftpConstructorThunk.cpp,matched,Cftp async DNS worker state machine from WWDownload FTP.CPP
 ?Atan2@WWMath@@SAMMM@Z,,0x005F0980,11,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,
 ?Atan@WWMath@@SAMM@Z,,0x0045B6F0,9,game/Libraries/Source/WWVegas/WW3D2/texproject.cpp,matched,icf-owner=_atanf
@@ -13617,7 +13616,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitInstructions@CVSProgram@D3DXShader@@MAEJXZ,,0x00A98824,1122,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cvsprogram.obj
 ?EmitIntrinsic@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAI@Z,,0x00A4B968,21884,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitLIT@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEEFC,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
-?EmitLOOP_INC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEBA6,130,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitLRP@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE43F,281,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitLT@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEE32,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
 ?EmitLerp@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAI111I@Z,,0x00A48CA5,935,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Are_Mappers_Time_Variant@VertexMaterialClass@@QBE_NXZ,,0x009644F0,43,game/Libraries/Source/WWVegas/WW3D2/VertexMaterialMappersLeaves.cpp,matched,reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DoPragma@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3E150,163,game/Libraries/Source/D3DX9/CPreProcessorMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?UintDefine@CPreProcessor@D3DXShader@@IAEIPBD@Z,,0x00A3E2A8,165,game/Libraries/Source/D3DX9/CPreProcessorMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitLOOP_INC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEBA6,130,game/Libraries/Source/D3DX9/CShaderProgramMethods3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Assure@CShaderProgram@D3DXShader@@IAEJI@Z,,0x00AB749C,152,game/Libraries/Source/D3DX9/CShaderProgramMethods3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
