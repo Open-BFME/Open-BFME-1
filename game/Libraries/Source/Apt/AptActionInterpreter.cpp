@@ -6777,3 +6777,77 @@ void Rva008C7C80(Rva008C7C80State *state)
     if (!value->maxRefCountHit())
         value->addRef();
 }
+
+// Apt opcodes 0x3A and 0x3B (SWF Delete and Delete2), retail 0x008CD740 and
+// 0x008CD8E0. Each clears a named value and replaces its operands with the
+// pooled integer 1, which retail creates inline in both bodies.
+struct Rva008CD740Context { unsigned m_00; void *m_04; void *m_08; };
+struct Rva008CD8E0Context { unsigned m_00; void *m_04; void *m_08; };
+
+// ?clearObjectName008CD740@@YAXPAVRva008CF3C0State@@PAURva008CD740Context@@@Z
+void clearObjectName008CD740(Rva008CF3C0State *state, Rva008CD740Context *context)
+{
+	Rva8CD130State *stack = (Rva8CD130State *)state;
+	Rva8CD130Value *top = stack->m_stack[stack->m_count - 1];
+	Rva8CD130Value *under = stack->m_stack[stack->m_count - 2];
+	if (under->rva008CDE50Slot24())
+	{
+		Rva8CD130String name;
+		top->getName(&name);
+		state->append(under, context->m_08, (Rva008CF3C0String *)&name, 0, 1, 1, 0);
+	}
+	for (int i = 1; i <= 2; ++i)
+	{
+		Rva8CD130Value *old = stack->m_stack[stack->m_count - i];
+		if (!((unsigned char)(old->m_flags >> 30) & 1)) old->release();
+	}
+	stack->m_count -= 2;
+	Rva8CD130Value *value = (Rva8CD130Value *)AptInteger::createInline(1);
+	stack->m_stack[stack->m_count] = value;
+	++stack->m_count;
+	if (!((unsigned char)(value->m_flags >> 30) & 1)) value->addRef();
+}
+
+// ?clearNamedValue008CD8E0@@YAXPAVRva008CF3C0State@@PAURva008CD8E0Context@@@Z
+void clearNamedValue008CD8E0(Rva008CF3C0State *state, Rva008CD8E0Context *context)
+{
+	Rva8CD130State *stack = (Rva8CD130State *)state;
+	Rva8CD130Value *top = stack->m_stack[stack->m_count - 1];
+	Rva8CD130String name;
+	top->getName(&name);
+	state->append(context->m_04, context->m_08, (Rva008CF3C0String *)&name, 0, 1, 1, 0);
+	Rva8CD130Value *old = stack->m_stack[stack->m_count - 1];
+	if (!((unsigned char)(old->m_flags >> 30) & 1)) old->release();
+	--stack->m_count;
+	Rva8CD130Value *value = (Rva8CD130Value *)AptInteger::createInline(1);
+	stack->m_stack[stack->m_count] = value;
+	++stack->m_count;
+	if (!((unsigned char)(value->m_flags >> 30) & 1)) value->addRef();
+}
+
+class Rva8C77F0State
+{
+public:
+	int m_count;
+	int m_unused;
+	Rva8CD130Value **m_stack;
+};
+
+// ?rva8C77F0PushStringLength@@YAXPAVRva8C77F0State@@@Z
+// Apt opcode 0x14 (SWF StringLength), retail 0x008C77F0: replace the top value
+// with an integer holding the length of its text. The integer is created inline.
+void rva8C77F0PushStringLength(Rva8C77F0State *state)
+{
+	Rva8CD130Value *top = state->m_stack[state->m_count - 1];
+	Rva8CD130String name;
+	top->getName(&name);
+	Rva8CD130Value *result = (Rva8CD130Value *)AptInteger::createInline(name.m_data->m_length);
+	Rva8CD130Value *old = state->m_stack[state->m_count - 1];
+	if (!old->maxRefCountHit())
+		old->release();
+	state->m_count--;
+	state->m_stack[state->m_count] = result;
+	state->m_count++;
+	if (!result->maxRefCountHit())
+		result->addRef();
+}
