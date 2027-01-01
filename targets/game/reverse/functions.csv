@@ -2410,7 +2410,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0BfmeThingTKB@@QAE@XZ,,0x006D4FD0,23,game/GameEngine/Source/Common/BfmeConv1316.cpp,matched,
 ??0BfmeThingTQA@@QAE@XZ,,0x003A0FD0,53,game/GameEngine/Source/Common/BfmeConv1321.cpp,matched,
 ??0BfmeThingTTD@@QAE@XZ,,0x00690940,45,game/GameEngine/Source/Common/BfmeConv1323.cpp,matched,
-??0BfmeThingTUA@@QAE@XZ,,0x008008E0,50,game/GameEngine/Source/Common/BfmeConv1324.cpp,matched,
 ??0BfmeThingTWA@@QAE@PAVRva007EAServiceList@@@Z,,0x007F8730,95,game/GameEngine/Source/GameNetwork/BfmeThingTWAConstructor.cpp,matched,Actual constructor; matched factory7F89D0 and deleting dtor7F8970 primary vtable112B8A4 establish owner; secondary+4 and existing base/entry constructors reproduce interleaved stores naturally; campaign=luna12-0915; model=gpt-6-astra
 ??0BfmeThingUBA@@QAE@XZ,,0x002DB0B0,29,game/GameEngine/Source/Common/BfmeConv1329.cpp,matched,
 ??0BfmeThingUBB@@QAE@XZ,,0x001925D0,36,game/GameEngine/Source/Common/BfmeConv1329.cpp,matched,
@@ -5071,7 +5070,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0Rva007FC020Ticket@@QAE@PAVRva007E8810Message@@@Z,,0x007FC020,240,game/GameEngine/Source/GameNetwork/Y4FeslGameDetailRecords.cpp,matched,Y4 lane FESL/jabba Aries record constructor
 ??0Rva007FC150Object@@QAE@PAX@Z,,0x007FC150,32,game/GameEngine/Source/GameNetwork/Rva007F1DE0DerivedCtors.cpp,matched,Derived FESL object installs two vptrs after common secondary-base payload;model=gpt-6-sol
 ??0Rva007FF700Date@@QAE@XZ,,0x007FF700,27,game/GameEngine/Source/GameNetwork/Y4DirtySockDate.cpp,matched,default constructor 1 January 1900
-??0Rva00800920Owner@@QAE@PAURva00800920Host@@@Z,,0x00800920,210,game/GameEngine/Source/GameNetwork/Rva00800920FeslCtor.cpp,matched,polymorphic twin-base constructor restores retail vptr initialization order
 ??0Rva008011C0VfptrCtor@@QAE@XZ,,0x008011C0,9,game/GameEngine/Source/Common/UnclaimedVfptrCtors.cpp,matched,ctor storing only its vftable; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ??0Rva00801FB0Elem@@QAE@XZ,,0x00801FB0,106,game/GameEngine/Source/GameNetwork/Rva00801FB0FeslElemCtor.cpp,matched,FESL Rva00801FB0Elem ctor 106B; twin Rva00800630Owner +0x10/+0x1C; m_4C=-1; stride 0x80
 ??0Rva00802040Owner@@QAE@PAVRva00802040Src@@PAVRva00802040OwnerSrc@@@Z,,0x00802040,138,game/GameEngine/Source/GameNetwork/Rva00802040FeslCtor.cpp,matched,FESL browser owner ctor 138B; V2ZeroPair+Buf+Arr; allocate sibling 0x801BD0; Buf set from owner+0x2AC/0x2B4
@@ -21114,8 +21112,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00800040JoinI64@@YAXPB_JIPADID@Z,,0x00800040,289,game/GameEngine/Source/GameNetwork/Y2FeslUtilJoinI64.cpp,matched,jabba util.cpp int64-array join; sprintf %I64d; address-derived name
 ?Rva00800170Join@@YAXPAPBDIPADID@Z,,0x00800170,261,game/GameEngine/Source/GameNetwork/Y2FeslUtilJoin.cpp,matched,jabba util.cpp string-array join; sep between parts; overflow fail util.cpp:0x67
 ?Rva00800520Alloc@@YAPAXPAX@Z,,0x00800520,29,game/GameEngine/Source/GameNetwork/Y2FeslBufferAndChain.cpp,matched,opaque address-derived name; chain-node acquire (int)owner+4 plus null head store; same TU as Rva00800550Chain::append; model=muse-spark-1.3-contributor
-?Rva00800850Noop@@YAXXZ,,0x00800850,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D2C308; address-derived name;model=claude-opus
-?Rva00800860Noop@@YAXXZ,,0x00800860,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D2C30C; address-derived name;model=claude-opus
 ?Rva008014F0ResetHpState@@YGXPAVRva008022A0Owner@@@Z,,0x008014F0,14,game/GameEngine/Source/GameNetwork/Y2FeslBufferAndChain.cpp,matched,Y2 FESL lane: jabba gamebrowser stdcall thunk; address-derived name
 ?Rva008035F0Go@@YAXPAX0@Z,,0x008035F0,37,game/GameEngine/Source/GameNetwork/Rva0080A110Route.cpp,matched,FESL key/value copy over caller pair; RF getter on second slot CIB setter on first; proven by sibling route 0x0080A110 head; opaque name;model=muse-spark-1.3-contributor
 ?Rva00804250CopyField@@YAXPADPBDH@Z,,0x00804250,83,game/Libraries/Source/DirtySock/Y2ProtoMangleHelpers.cpp,matched,Y2 DirtySock lane: protomangle.cpp file-static (/Od /GZ); address-derived name
@@ -27685,7 +27681,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeDistanceSquared@Gen_000E5A90@@QBEMPBV1@@Z,,0x000E5A90,47,game/GameEngine/Source/Common/Bfme5SixtyTwo.cpp,matched,
 ?bfmeDistanceSquared@Gen_0016E370@@QBEMPBVBfmeSpotCN@@@Z,,0x0016E370,33,game/GameEngine/Source/Common/Bfme5TinyTwentyTwo.cpp,matched,
 ?bfmeDo1015B@BfmeI1015B@@QAEXHH@Z,,0x007023C0,223,game/GameEngine/Source/Common/BfmeI1015BRemoveNearby.cpp,matched,caller 0x006C8890 via pinned thunk 0x000020CC; empty asm barrier replaced by a volatile slot read;model=claude-opus-5.5;host=GreatFaram
-?bfmeDo1052@BfmeH1052@@QAEXHPAVBfmeI1052@@H@Z,,0x00800BD0,164,game/GameEngine/Source/Common/BfmeConv1052Do.cpp,matched,FESL PROB notify: copy header stamp status addInt TID/TYPE Rva007F93E0
 ?bfmeDo1235@BfmeN1235@@QAEXPAX0@Z,,0x008AE180,303,game/Libraries/Source/Apt/Rva008AE180.cpp,matched,existing typed matched callers BfmeN1235InitEmpty and Rva008AE2E0BoundsGetter;extentRET8+12c thenINT3; native packed-kind dispatch and integerfallback switch; canonical layout BfmeConv1235.cpp; sixnamedthiscalltargets preserved; run=sol-20261002-1843;model=gpt-6.1-sol;host=wings02
 ?bfmeDoAC@BfmeOwnerAC@@QAEXPAVBfmeItemAC@@@Z,,0x002D1850,87,game/GameEngine/Source/Common/BfmeConv1891.cpp,matched,mark the item then visit it against every slot
 ?bfmeDoBDB@BfmeSubBDB@@QAEXPAXH@Z,,0x0021D070,213,game/GameEngine/Source/Common/BfmeConv443.cpp,matched,model=gpt-6-luna
@@ -27905,7 +27900,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeFind@Gen_00430400@@QBEPAHG@Z,,0x00430400,40,game/GameEngine/Source/Common/Bfme5FortySeven.cpp,matched,
 ?bfmeFind@Gen_007F7110@@QBEPAVBfmeSlotDV@@PAX@Z,,0x007F7110,36,game/GameEngine/Source/Common/Bfme5FiftyTwo.cpp,matched,
 ?bfmeFind@Gen_007F7180@@QBEPAVBfmeSlotEH@@PAX@Z,,0x007F7180,36,game/GameEngine/Source/Common/Bfme5SixtyOne.cpp,matched,
-?bfmeFind@Gen_00800880@@QAEPAVBfmeSlotFB@@PAX@Z,,0x00800880,49,game/GameEngine/Source/Common/Bfme5SeventyFive.cpp,matched,
 ?bfmeFind@Gen_00808E90@@QBEPAVBfmeThingHA@@PBV2@@Z,,0x00808E90,57,game/GameEngine/Source/Common/Bfme5EightySeven.cpp,matched,
 ?bfmeFind@Gen_00889290@@QBEPAVBfmeNodeFC@@I@Z,,0x00889290,50,game/GameEngine/Source/Common/Bfme5SeventySix.cpp,matched,
 ?bfmeFindAEA@BfmeThingAEA@@QAE_NPAUBfmeKeyAEA@@PAX@Z,,0x00802B70,60,game/GameEngine/Source/Common/BfmeThreeHundredEightyFour.cpp,matched,
@@ -28185,7 +28179,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeFreeCodecJW@@YAHPAPAUCodecState@@@Z,,0x009A5820,67,game/GameEngine/Source/Common/BfmeConv2080.cpp,matched,releases five codec sub-objects when the handle is non-null
 ?bfmeFreeJT@@YAXPAVBfmeThingJT@@@Z,,0x009A4A60,166,game/GameEngine/Source/Common/BfmeConv2079.cpp,matched,frees five owned pointers then clears ten fields
 ?bfmeFreePM@@YAXPAXI@Z,,0x0082EA10,44,game/GameEngine/Source/Common/BfmeTwoHundredSeventyThree.cpp,matched,
-?bfmeFreeVNC@BfmeMgrVNC@@QAEXPAVBfmeKeyVNC@@@Z,,0x00800CD0,132,game/GameEngine/Source/Common/BfmeConv1503.cpp,matched,
 ?bfmeFreeXU@BfmeThingXU@@QBEHXZ,,0x00218D70,23,game/GameEngine/Source/Common/BfmeOneHundredFortyEight.cpp,matched,
 ?bfmeFreeYY@@YGXPAUBfmeNodeYY@@@Z,,0x00883C60,59,game/GameEngine/Source/Common/BfmeConv1868.cpp,matched,release the child handle then the node handle
 ?bfmeFreeZT@BfmeListZT@@QAEXPAUBfmeNodeZT@@@Z,,0x009A2B00,71,game/Libraries/Source/collisionmanager/collisionmanager_impl.cpp,matched,
@@ -28449,7 +28442,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo1044B@BfmeB1044@@QAEXXZ,,0x004B17E0,49,game/GameEngine/Source/Common/BfmeConv1044.cpp,matched,
 ?bfmeGo1044C@BfmeC1044@@QAEXH@Z,,0x00232670,49,game/GameEngine/Source/Common/BfmeConv1044.cpp,matched,
 ?bfmeGo1044F@BfmeF1044@@QAEPAXXZ,,0x0005C1D0,49,game/GameEngine/Source/Common/BfmeConv1044.cpp,matched,
-?bfmeGo1045B@BfmeB1045@@QAEXXZ,,0x00800A00,53,game/GameEngine/Source/Common/BfmeConv1045.cpp,matched,
 ?bfmeGo1045G@BfmeG1045@@QAEPAV1@PAV1@@Z,,0x008924B0,53,game/GameEngine/Source/Common/BfmeConv1045.cpp,matched,
 ?bfmeGo1046A@BfmeA1046@@QAEXH@Z,,0x000F8D80,55,game/GameEngine/Source/Common/BfmeConv1046.cpp,matched,
 ?bfmeGo1046D@BfmeD1046@@QAEXXZ,,0x008BDE20,54,game/GameEngine/Source/Common/BfmeConv1046.cpp,matched,
@@ -28471,7 +28463,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo1051G@@YGPAXH@Z,,0x0042DE10,39,game/GameEngine/Source/Common/BfmeConv1051.cpp,matched,
 ?bfmeGo1052C@BfmeC1052@@QAEDHH@Z,,0x00221870,38,game/GameEngine/Source/Common/BfmeConv1052.cpp,matched,
 ?bfmeGo1052F@BfmeF1052@@QAEDPAUBfmeG1052@@H@Z,,0x005790B0,38,game/GameEngine/Source/Common/BfmeConv1052.cpp,matched,
-?bfmeGo1052H@BfmeH1052@@QAEXPAVBfmeI1052@@@Z,,0x00800CA0,38,game/GameEngine/Source/Common/BfmeConv1052.cpp,matched,
 ?bfmeGo1052L@BfmeL1052@@QAEXPAUBfmeM1052@@@Z,,0x003BEF30,47,game/GameEngine/Source/Common/BfmeConv1052.cpp,matched,
 ?bfmeGo1053A@BfmeA1053@@QAEPAV1@XZ,,0x007FA680,40,game/GameEngine/Source/Common/BfmeConv1053.cpp,matched,
 ?bfmeGo1053E@BfmeE1053@@QAEXHH@Z,,0x0064EC80,41,game/GameEngine/Source/Common/BfmeConv1053.cpp,matched,
@@ -28809,7 +28800,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo9A@BfmeObj9A@@QAEXPAVBfmeSrc9A@@@Z,,0x00409A60,122,game/GameEngine/Source/Common/Rva00409A60Walk.cpp,matched,Open-BFME5 convert 0x00409A60 two-byte flags virt walk and global
 ?bfmeGo9F@BfmeObj9F@@QAEXIE@Z,,0x00409F40,125,game/GameEngine/Source/Common/Rva00409F40Loop.cpp,matched,Open-BFME5 convert 0x00409F40 six-slot flag walk
 ?bfmeGo@Gen_006A6AF0@@QAEXHHH@Z,,0x006A6AF0,57,game/GameEngine/Source/Common/Bfme/Rva006A6AF0Grid.cpp,matched,
-?bfmeGo@Rva00800B70Owner@@QAEPAXE@Z,,0x00800B70,90,game/GameEngine/Source/GameNetwork/Rva00800B70FeslDtor.cpp,matched,FESL scalar-deleting twin of 0x800A00; 8x0x24 reverse bfmeDone1045; sized delete 0x1F8; 90B (ghidra 84 truncated)
 ?bfmeGoA955@BfmeIter955@@QAEXXZ,,0x00234090,64,game/GameEngine/Source/Common/BfmeConv955.cpp,matched,
 ?bfmeGoAAA@BfmeThingAAA@@QAEXH@Z,,0x00588CA0,60,game/GameEngine/Source/Common/BfmeThreeHundredEighty.cpp,matched,
 ?bfmeGoAAB@BfmeThingAAB@@QAEXH@Z,,0x00589700,60,game/GameEngine/Source/Common/BfmeThreeHundredEightyOne.cpp,matched,
@@ -32036,7 +32026,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?body@Rva007F56E0@@QAEXXZ,,0x007F56E0,7,game/GameEngine/Source/Common/Rva007F56C0TableStores.cpp,matched,model=gpt-6-astra; padding-proven start; terminal before INT3; address-derived identity
 ?body@Rva007F8DB0@@QAEXHH@Z,,0x007F8DB0,3,game/GameEngine/Source/Common/UnclaimedSmallLeaves04.cpp,matched,ret 8 only; 16-aligned start after int3 pad; terminal then int3 pad; data ref 0x00D2B954; address-derived name;model=claude-opus
 ?body@Rva00800450Body@@QAEXH@Z,,0x00800450,3,game/GameEngine/Source/Common/UnclaimedOneArgNoops.cpp,matched,ret 4 only; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
-?body@Rva00800870Body@@QAEXH@Z,,0x00800870,3,game/GameEngine/Source/Common/UnclaimedOneArgNoops.cpp,matched,ret 4 only; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D2C310; address-derived name;model=claude-opus
 ?body@Rva00808E50Body@@QAEXH@Z,,0x00808E50,3,game/GameEngine/Source/Common/UnclaimedOneArgNoops.cpp,matched,ret 4 only; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D2C838; address-derived name;model=claude-opus
 ?body@Rva0087DD30Body@@QBE_NH@Z,,0x0087DD30,20,game/GameEngine/Source/Common/AddressTinyBodiesD0087DD30.cpp,matched,address-derived; byte +1 greater than int argument;model=claude-opus-5.5
 ?body@Rva00883CA0Body@@QAEXH@Z,,0x00883CA0,3,game/GameEngine/Source/Common/UnclaimedOneArgNoops.cpp,matched,ret 4 only; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
@@ -33191,7 +33180,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?clearEntries@Rva00351940Owner@@QAEXXZ,,0x00351940,39,game/GameEngine/Source/Common/Rva00351940IndexedListClear.cpp,matched,carved indexed-list clear matches the adjacent markEntries family; owner identity remains address-derived
 ?clearEntries@Rva004A8FC0@@QAEXXZ,,0x004A8FC0,52,game/GameEngine/Source/Common/Rva004A8FC0ClearEntries.cpp,matched,address-derived twenty-entry release and flag-clear loop
 ?clearField@Rva008B2BC0@@QAEXXZ,,0x008B2BC0,8,game/GameEngine/Source/Common/Bfme/Rva008B2BC0ClearField.cpp,matched,Frontier virtual-table target at VA01136A28; adjacent slots identify matched 00899460/008994B0/008994D0 family; padded start and decoded ret end; clears witnessed dword this+20; address-derived identity
-?clearFields@Rva008008C0Owner@@QAEXXZ,,0x008008C0,17,game/GameEngine/Source/Common/Rva008008C0ClearFields.cpp,matched,clears object words at offsets 0 4 0xC 0x20 and byte at 8; owner identity remains address-derived;model=GPT-6
 ?clearFields@Rva00801430Owner@@QAEXXZ,,0x00801430,18,game/GameEngine/Source/Common/Rva00801430ClearFields.cpp,matched,clears object words at 4 0x28 0x2C and bytes at 0x30 0x55; identity kept address-derived;model=GPT-6
 ?clearFirstByte@Rva003366C0@@QAEPAV1@XZ,,0x003366C0,6,game/GameEngine/Source/Common/Rva00336550TinyBodies.cpp,matched,carved leaf fluent clear of byte at this plus 0x00; opaque owner
 ?clearFlag@AddressState0014E5F0@@QAEXXZ,,0x0014E5F0,5,game/GameEngine/Source/Common/FlagClear0014E5F0.cpp,matched,Open-BFME5 clean C++ flag clear at offset 0x40
@@ -33468,7 +33456,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?configure3D@Rva006B3F90Owner@@QAEXRAURva006B3F90Wrapper@@PBVCoord3D@@@Z,,0x006B3F90,196,game/GameEngineDevice/Source/MilesAudioDevice/Rva006B3F90Configure3D.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/coord-classes.md;BFME 3D sample distance and position setup with filter handoff
 ?configure@BfmeObjectReferenceStore@@QAEXHABHPBVObject@@ABVAsciiString@@H@Z,,0x0039B6D0,105,game/GameEngine/Source/GameLogic/Object/Update/BfmeObjectReferenceStoreClear.cpp,matched,configure object reference store and rebuild entries
 ?configure@Rva0073C700@@QAEXHHHHHH@Z,,0x0073C700,148,game/GameEngineDevice/Source/W3DDevice/GameClient/Rva0073C700Configure.cpp,matched,address-derived camera state helper with proven array offsets and easing subobject
-?connect@Rva008006C0Owner@@QAEHPBD0H@Z,,0x008006C0,178,game/GameEngine/Source/GameNetwork/Y2FeslDemanglerConnect.cpp,matched,jabba demangler connect; busy sink notify else strncpy name/addr stamp txn
 ?connectCallback@BuddyThreadClass@@QAEXPAVGPConnection@@PAUGPConnectResponseArg@@@Z,,0x000314AD,5,game/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThreadClassConnectCallbackThunk.cpp,matched,5-byte incremental-link BuddyThreadClass callback thunk converted to focused C++ source
 ?connectionUpdate@NAT@@IAE?AW4NATConnectionState@@XZ,,0x006721D0,989,game/GameEngine/Source/GameNetwork/NAT_connectionUpdate.cpp,matched,Real C++ BFME NAT state machine; retry and mangler paths plus incoming PROBE/KEEPALIVE; actual packed transport and compact NAT layout; full989B includes both returns
 ?connectsZones@PathfindLayer@@QAE_NPAVPathfindZoneManager@@ABVLocomotorSet@@HH@Z,,0x003FC5A0,328,game/GameEngine/Source/GameLogic/AI/PathfindLayerConnectsZones.cpp,matched,
@@ -48729,7 +48716,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?format_va@?$StringBase@D@@QAEXPBDPAD@Z,0x00888060,0x00888060,116,game/Libraries/Source/string/StringBase.cpp,matched,merged into the one StringBase.cpp WorldBuilder names;model=claude-opus-5-6;host=ubuntu24
 ?format_va@?$StringBase@G@@QAEXABV1@PAD@Z,0x00888B00,0x888b00,36,game/Libraries/Source/string/StringBase.cpp,matched,
 ?format_va@?$StringBase@G@@QAEXPBGPAD@Z,0x00888930,0x00888930,116,game/Libraries/Source/string/StringBase.cpp,matched,merged into the one StringBase.cpp WorldBuilder names;model=claude-opus-5-6;host=ubuntu24
-?forward00800C80@BfmeH1052@@QAEXPAUBfmeRecord00800C80@@@Z,,0x00800C80,21,game/GameEngine/Source/Common/BfmeConv1052Do.cpp,matched,forwards record prefix plus embedded object to matched BfmeH1052 method;model=openai-codex/gpt-6-sol
 ?forward009F29A0@BfmeWideForward009F29A0@@QAE?AUBfmeWideResult@@HHH@Z,,0x009F29A0,51,game/GameEngine/Source/Common/BfmeWideResultForward.cpp,matched,same return-value and source forwarding shape as three neighboring wide-result methods;model=openai-codex/gpt-6-sol
 ?forward@BfmeGuardedForward414050@@QAEXH@Z,,0x00414050,32,game/GameEngine/Source/Common/BfmeGuardedForward414050.cpp,matched,guarded virtual forwarder exact
 ?forward@ControlBarSetDefaultControlBarConfigThunk@@QAEXXZ,,0x00043E73,5,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarSetDefaultControlBarConfigThunk.cpp,matched,forwarder=ControlBar::setDefaultControlBarConfig;target=0x0049E090;ILT=0x00043E73
@@ -121975,7 +121961,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?notifyArrays@Rva004155A0Owner@@QAEXHHH@Z,,0x004155A0,113,game/GameEngine/Source/GameClient/Rva004155A0NotifyArrays.cpp,matched,two callback arrays notify primary and secondary entries
 ?notifyBehaviorModulesOfValue@Object@@QAEXXZ,,0x001BF2A0,47,game/GameEngine/Source/GameLogic/Object/ObjectNotifyBehaviorModulesOfValue.cpp,matched,
 ?notifyCameraChange@ScriptEngine@@QAEXXZ,,0x00336F80,28,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineDebugFrame.cpp,matched,BFME ScriptEngine debug DLL NotifyCameraChange hook; exact clean C++
-?notifyEcho@FeslEchoNotifier@@QAEXXZ,,0x00800D60,227,game/GameEngine/Source/GameNetwork/FeslEchoNotifier.cpp,matched,
 ?notifyFired@TurretAI@@UAEXXZ,,0x0018C790,8,game/GameEngine/Source/GameLogic/AI/TurretAI.cpp,matched,gen-alias;object-symbol=?notifyFired@TurretAI@@UAEXXZ;C++ alias
 ?notifyHilight@Rva003C8340@@QAEXPAVRva003C8340Item@@_N@Z,,0x003C7420,262,game/GameEngine/Source/Common/Rva003C8340NotifyHilight.cpp,matched,Rva003C8340 receiver retained in ECX by thunk 0x0003F413; owner at +0x04 and HilightBordersEffect notifications at holder +0x40
 ?notifyLauncher@CopyProtect@@SA_NXZ,,0x001020D0,242,game/GameEngine/Source/Common/System/CopyProtection.cpp,matched,ZH CopyProtect::notifyLauncher with BFME's protect GUID CA5F8EE2-0630-4ef3-BD73-D71F832CD25F; exact against the unpacked retail image (the workshop exe had four branches forced open);model=claude-opus-5-5
@@ -122149,7 +122134,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?onCollide@HordeMemberCollide@@UAEXPAVObject@@PBVCoord3D@@1@Z,,0x00216940,292,game/GameEngine/Source/GameLogic/Object/Collide/HordeMemberCollideOnCollide.cpp,matched,Collision interface slot zero and complete receiver ABI; evidence=targets/game/reverse/identity_evidence/00216940-collision-donor.md; Open BFME 2 near twin with native getters;model=gpt-6.1-sol;host=fleet
 ?onCollide@Object@@QAEXPAV1@PBUCoord3D@@1@Z,,0x001C8A80,116,game/GameEngine/Source/GameLogic/Object/Object_onCollide.cpp,matched,
 ?onCollide@ToppleUpdate@@UAEXPAVObject@@PBUCoord3D@@1@Z,,0x002B12C0,161,game/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate_onCollide.cpp,matched,Real C++161; matchedconstructor2B1060 writes Collide vtable10C4E20 at+20; slot0 ILT28948->2B12C0; ownerObject at interface-this minus18; actualObject crushers/height/topple helpers; fullret12at2B135E end2B1361
-?onConnectReply@Rva00800780Owner@@QAEXPAVRva007E8810Message@@@Z,,0x00800780,174,game/GameEngine/Source/GameNetwork/Y2FeslDemanglerConnectReply.cpp,matched,jabba demangler connect-reply TID/ADDR/PORT sink notify
 ?onConnectionBroken@FeslConnectionHandler@@QAEXXZ,,0x007F9170,37,game/GameEngine/Source/GameNetwork/Rva007F9140ConnectionEvents.cpp,matched,
 ?onConnectionMade@FeslConnectionHandler@@QAEXXZ,,0x007F9140,37,game/GameEngine/Source/GameNetwork/Rva007F9140ConnectionEvents.cpp,matched,
 ?onContainedBy@Object@@QAEXPAV1@@Z,,0x001CB9F0,184,game/GameEngine/Source/GameLogic/Object/ObjectOnContainedBy.cpp,matched,canonical Object.cpp identity; named OpenContain and TunnelTracker callers; BFME Object and contain layout; exact 184B 4 relocs
@@ -122199,7 +122183,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?onDie@TunnelContain@@UAEXPBVDamageInfo@@@Z,,0x0022F300,81,game/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/diemodule-slot0-container-ondie.md;model=gpt-6-astra;host=steamdeck
 ?onDie@UpgradeDie@@UAEXPBVDamageInfo@@@Z,,0x00256240,101,game/GameEngine/Source/GameLogic/Object/Die/UpgradeDieOnDie.cpp,matched,UpgradeDie registered ctor and DieModuleInterface slot0 plus ZH twin; canonical module and object headers; genuine lookup visibility; evidence=00256240-upgrade-die.md;model=gpt-6-astra;host=steamdeck
 ?onDisabledEdge@Object@@IAEX_N@Z,,0x001C3550,259,game/GameEngine/Source/GameLogic/Object/Object_onDisabledEdge_Thunk.cpp,matched,clean C++ conversion; clearDisabled caller and retail 0x001C3550 establish Object identity
-?onDispatch@Rva00800E50Owner@@QAEXPAURva00800E50Header@@@Z,,0x00800E50,230,game/GameEngine/Source/GameNetwork/Y2FeslDemanglerDispatch.cpp,matched,jabba demangler inbound dispatch; ECHO/PROB FourCC; address-derived name
 ?onDockReached@DockUpdate@@UAEXPAVObject@@@Z,,0x002CC750,122,game/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate_onDockReached.cpp,matched,vtable-slot-10;caller=AIDock;retail=0x002CC750
 ?onDrawableSelected@ControlBar@@QAEXPAVDrawable@@@Z,,0x0049CB90,26,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp,matched,Open-BFME5 setGUICommand at InGameUI vtable slot 46
 ?onEnter@AIAttackAimAtTargetState@@UAE?AW4StateReturnType@@XZ,,0x00183E40,523,game/GameEngine/Source/GameLogic/AI/AIAttackAimAtTargetState_onEnter_Bfme.cpp,matched,vtable 0x01097C60 slot 4 via ILT 0x0000B12C installed by ctor 0x00171180; STLport bitset mask init; BfmeZeroRange float compare; pin ?stateReturn@Gen00039BD5 for the value-returning tail call; model=opencode/space-bunny-free
@@ -130023,7 +130006,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?update@Rva00766A70W3DScriptedModelDraw@@QAEXH@Z,,0x00766A70,34,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/Rva00766A70W3DScriptedModelDraw.cpp,matched,
 ?update@Rva007E4AD0Vp6Stream@@QAEXXZ,,0x007E4AD0,136,game/GameEngine/Source/Common/Rva007E4AD0Vp6Update.cpp,matched,clean C++ VP6 update loop; AVP6 and MVhd parser tags
 ?update@Rva007E4B80Vp6Stream@@QAEHH@Z,,0x007E4B80,320,game/GameEngine/Source/Common/Rva007E4B80Vp6Update.cpp,matched,clean C++ VP6 timing and frame update state machine
-?update@Rva00800F40PendingProbeUpdate@@QAEXI@Z,,0x00800F40,251,game/GameEngine/Source/GameNetwork/Rva00800F40PendingProbeUpdate.cpp,matched,
 ?update@Rva00803080@@QAEXI@Z,,0x00803320,446,game/GameEngine/Source/GameNetwork/Y2FeslGameBrowserPinger.cpp,matched,Open BFME 2 donor Y2FeslGameBrowserPinger.cpp at game.dat 0x0066F380; existing opaque update identity; vtable and result helper decoded; evidence=targets/game/reverse/identity_evidence/00803320-donor.md;model=gpt-6.1-sol;host=fleet
 ?update@BfmeCellFC@@QAEXH_N@Z,,0x00881BE0,68,game/Libraries/Source/taintmanager/TaintGridUpdate.cpp,matched,
 ?update@Rva008D3610Owner@@QAEXHPAX@Z,,0x008D3610,580,game/Libraries/Source/Apt/Rva008D3610Update.cpp,matched,address-derived Apt reverse relocation; identity-evidence=008d3610-relocation-update.md; complete code and switch table verified; caller=thiscall ret8;model=gpt-6.1-sol;host=fleet
@@ -167363,7 +167345,6 @@ _piCalculatePing,,0x00872EA0,3,game/GameEngine/Source/GameNetwork/GameSpy/pinger
 ?release@Rva00958940Ptr@@QAEXXZ,,0x00958940,13,game/GameEngine/Source/Common/Small03eComGuard.cpp,matched,unreferenced 13B thiscall after int3 pad; IUnknown Release (slot 2) on the held pointer when non-null; same shape as 0x00958760; address-derived name;model=claude-opus-5-5;host=app
 ?iid@Rva00958940Ptr@@SAABU_GUID@@XZ,,0x00958950,6,game/GameEngine/Source/Common/Small03eComGuard.cpp,matched,unreferenced 6B directly after the 0x00958940 release leaf; returns the IFEBrowserEngine2 GUID 0x0113DF00; address-derived name;model=claude-opus-5-5;host=app
 ?Rva008982F0Entry@@YAPAHH@Z,,0x008982F0,12,game/GameEngine/Source/Common/Rva008981TaggedRecords.cpp,matched,unreferenced 12B cdecl after int3 pad; returns &g_bfmeValues1220[index] at 0x01338480; address-derived name;model=claude-opus-5-5;host=app
-?send@Rva00800830Owner@@QAEXPAX@Z,,0x00800830,25,game/GameEngine/Source/GameNetwork/Y2FeslDemanglerConnectReply.cpp,matched,unreferenced 25B thiscall after int3 pad beside the demangler connect reply; Rva007F93E0(msg ->D this+0x10); address-derived name;model=claude-opus-5-5;host=app
 ?rva00903070@DX8Wrapper@@SAHXZ,,0x00903070,31,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperOwnsDeviceLock.cpp,matched,unreferenced 31B after int3 pad; 1 unless another thread holds the DX8 device lock (OwnerThreadId 0x01340584 LockCount 0x01340588); address-derived name;model=claude-opus-5-5;host=app
 ?rva009031C0@DX8Wrapper@@SAIXZ,,0x009031C0,19,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperOwnsDeviceLock.cpp,matched,unreferenced 19B directly after Owns_Device_Lock; LockCount when the current thread owns the lock else the thread id; address-derived name;model=claude-opus-5-5;host=app
 ?do_forward_pass@@YAXH@Z,,0x00875550,10,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1.c do_forward_pass (static; patt in eax) between the matched do_mid_forward/do_out_forward pair it calls and tail-jumps; TU already emits it;model=claude-opus-5-5;host=app
@@ -173635,5 +173616,24 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??0Coord3D@@QAE@MMM@Z,0x000156C7,0x000642F0,25,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,inline in MathCoord3D.h; emitted by the exported class;model=claude-opus-5-6;host=ubuntu24
 ??4Coord3D@@QAEAAV0@ABV0@@Z,0x000040CA,0x007E5990,29,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,compiler-generated; emitted by the exported class;model=claude-opus-5-6;host=ubuntu24
 ??4Coord3DBase@@QAEAAU0@ABU0@@Z,0x00010FD2,0x007E5960,29,game/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehaviorHandleObjectsOnDie.cpp,matched,compiler-generated; emitted by the exported class;model=claude-opus-5-6;host=ubuntu24
-?rva00800b30@Rva00800920Owner@@QAEXPAURva00800920Slot@@@Z,,0x00800B30,58,game/Libraries/Source/fesl/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;ends a probe; asserts mNumProbes >= 0;model=claude-opus-5-6;host=ubuntu24
-?rva00800a40@Rva00800920Owner@@QAEHPAVRva007E8760Addr@@EH@Z,,0x00800A40,225,game/Libraries/Source/fesl/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;starts a probe; asserts addr->GetType() == AddressInternet;model=claude-opus-5-6;host=ubuntu24
+?rva00800b30@Rva00800920Owner@@QAEXPAURva00800920Slot@@@Z,,0x00800B30,58,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;ends a probe; asserts mNumProbes >= 0;model=claude-opus-5-6;host=ubuntu24
+?rva00800a40@Rva00800920Owner@@QAEHPAVRva007E8760Addr@@EH@Z,,0x00800A40,225,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;starts a probe; asserts addr->GetType() == AddressInternet;model=claude-opus-5-6;host=ubuntu24
+?find@Rva00800920Owner@@QAEPAURva00800920Slot@@H@Z,,0x00800880,49,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;finds the slot of a probe id;model=claude-opus-5-6;host=ubuntu24
+?clear@Rva00800920Slot@@QAEXXZ,,0x008008C0,17,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;frees a slot;model=claude-opus-5-6;host=ubuntu24
+??0Rva00800920Slot@@QAE@XZ,,0x008008E0,50,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;slot constructor;model=claude-opus-5-6;host=ubuntu24
+?rva00800bd0@Rva00800920Owner@@QAEXHPAVRva007E8760Addr@@H@Z,,0x00800BD0,164,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;sends PROB;model=claude-opus-5-6;host=ubuntu24
+?rva00800c80@Rva00800920Owner@@QAEXPAURva00800920Slot@@@Z,,0x00800C80,21,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;sends the probe of a slot;model=claude-opus-5-6;host=ubuntu24
+?rva00800ca0@Rva00800920Owner@@QAEXPAVRva007E8810Message@@@Z,,0x00800CA0,38,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;answers a probe;model=claude-opus-5-6;host=ubuntu24
+?rva00800cd0@Rva00800920Owner@@QAEXPAVRva007E8810Message@@@Z,,0x00800CD0,132,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;takes the answer to a probe;model=claude-opus-5-6;host=ubuntu24
+?notifyEcho@Rva00800920Owner@@QAEXXZ,,0x00800D60,227,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;sends ECHO;model=claude-opus-5-6;host=ubuntu24
+?connect@Rva00800920Owner@@QAEHPBD0H@Z,,0x008006C0,178,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;asks for an ECHO;model=claude-opus-5-6;host=ubuntu24
+?onConnectReply@Rva00800920Owner@@QAEXPAVRva007E8810Message@@@Z,,0x00800780,174,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;takes the answer to ECHO;model=claude-opus-5-6;host=ubuntu24
+?send@Rva00800920Owner@@QAEXPAX@Z,,0x00800830,25,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;sends a message by the demangler's route;model=claude-opus-5-6;host=ubuntu24
+?rva00800850@Rva00800920Owner@@UAEXXZ,,0x00800850,1,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C308 slot 0;model=claude-opus-5-6;host=ubuntu24
+?rva00800860@Rva00800920Owner@@UAEXXZ,,0x00800860,1,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C308 slot 1;model=claude-opus-5-6;host=ubuntu24
+?rva00800870@Rva00800920Owner@@UAEXH@Z,,0x00800870,3,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C308 slot 2;model=claude-opus-5-6;host=ubuntu24
+?onDispatch@Rva00800920Owner@@UAEXPAURva00800E50Header@@@Z,,0x00800E50,230,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C308 slot 3; takes ECHO and PROB;model=claude-opus-5-6;host=ubuntu24
+??1Rva00800920Owner@@UAE@XZ,,0x00800A00,53,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;destructor;model=claude-opus-5-6;host=ubuntu24
+??_GRva00800920Owner@@UAEPAXI@Z,,0x00800B70,90,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C308 slot 4; sized delete of 0x1F8;model=claude-opus-5-6;host=ubuntu24
+?update@Rva00800920Owner@@UAEXI@Z,,0x00800F40,251,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md;table 0x0112C304; repeats ECHO and PROB after 200 ms;model=claude-opus-5-6;host=ubuntu24
+??0Rva00800920Owner@@QAE@PAURva00800920Host@@@Z,,0x00800920,210,game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp,matched,constructor; installs both tables;model=claude-opus-5-6;host=ubuntu24

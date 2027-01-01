@@ -123,32 +123,6 @@ char BfmeF1052::bfmeSetSlot1052(GameSlot *slot, int state,
 	return 1;
 }
 
-class BfmeI1052
-{
-};
-
-// Retail body at 0x007E8900 is BfmeThingRF::bfmeGoRF; declared here (no real
-// header owns it) so this call spells its defining mangled name.
-class BfmeThingRF
-{
-public:
-	void *bfmeGoRF(void *name, void *fallback);
-};
-
-extern const char g_feslTransactionIdKey[4];
-
-class BfmeH1052
-{
-public:
-	void bfmeGo1052H(BfmeI1052 *p);
-	void bfmeDo1052(int a, BfmeI1052 *p, int r);
-};
-
-void BfmeH1052::bfmeGo1052H(BfmeI1052 *p)
-{
-	bfmeDo1052(0, p, (int)(long)reinterpret_cast<BfmeThingRF *>(p)->bfmeGoRF(const_cast<char *>(g_feslTransactionIdKey), 0));
-}
-
 extern "C" void bfmeHook1052(void);
 
 struct BfmeM1052

@@ -20,8 +20,6 @@
 void Rva005A7600Noop() {}
 void Rva007F0330Noop() {}
 void Rva007F0340Noop() {}
-void Rva00800850Noop() {}
-void Rva00800860Noop() {}
 void Rva00808E30Noop() {}
 void Rva00808E40Noop() {}
 void Rva0081C4B0Noop() {}

@@ -32,10 +32,10 @@ public:
 	virtual void onSlot0( int status );
 };
 
-class Rva008006C0Owner
+class Rva00800920Owner
 {
 public:
-	int connect( const char *name, const char *addr, int cookie );
+	int connect( const char *name, const char *secret, int cookie );
 };
 
 struct Rva007EB810Diag
@@ -57,7 +57,7 @@ private:
 	char m_pad000[ 0x1c ];
 	Rva007F6260Listener *m_listener;
 	char m_pad020[ 4 ];
-	Rva008006C0Owner *m_connectOwner;
+	Rva00800920Owner *m_connectOwner;
 	char m_pad028[ 8 ];
 	int m_state;
 	bool m_connectProtocol;

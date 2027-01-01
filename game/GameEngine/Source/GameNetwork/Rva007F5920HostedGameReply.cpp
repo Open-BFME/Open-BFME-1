@@ -59,7 +59,7 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(int status);
 };
-class Rva008006C0Owner
+class Rva00800920Owner
 {
 public:
     int connect(const char *ugid, const char *secret, int flag);
@@ -79,7 +79,7 @@ private:
     char m_pad004[0x18];
     Rva007F5920Listener *m_listener;
     char m_pad020[4];
-    Rva008006C0Owner *m_connection;
+    Rva00800920Owner *m_connection;
     char m_pad028[0xe];
     unsigned char m_flag36;
     char m_pad037[0x2a1];

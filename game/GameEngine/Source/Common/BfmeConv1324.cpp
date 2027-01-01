@@ -1,45 +1,5 @@
 // Open-BFME5 conversions.
 
-extern void *g_bfmeVftTUA[];
-
-class BfmeSubTUA
-{
-public:
-	void bfmeInitTUA();
-	void *m_bfmeVft;
-	int m_bfme04;
-	int m_bfme08;
-	int m_bfme0c;
-};
-
-class BfmeThingTUA
-{
-public:
-	BfmeThingTUA();
-	int m_bfme00;
-	int m_bfme04;
-	char m_bfme08;
-	char m_bfmePad[3];
-	int m_bfme0c;
-	BfmeSubTUA m_bfmeSub;
-	int m_bfme20;
-};
-
-BfmeThingTUA::BfmeThingTUA()
-{
-	BfmeSubTUA *s = &m_bfmeSub;
-	s->bfmeInitTUA();
-	s->m_bfme08 = 0;
-	s->m_bfme0c = 0;
-	s->m_bfme04 = 0;
-	s->m_bfmeVft = g_bfmeVftTUA;
-	m_bfme00 = 0;
-	m_bfme04 = 0;
-	m_bfme0c = 0;
-	m_bfme20 = 0;
-	m_bfme08 = 0;
-}
-
 extern void *g_bfmeVftTVA[];
 
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void *h);

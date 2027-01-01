@@ -77678,8 +77678,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeDo1015B@BfmeI1015B@@QAEXHH@Z,0x000020CC,pin
 ?bfmeDo1026@BfmeStore1026@@QAEXH@Z,0x0001D0DE,pin
 ?bfmeDo1037@BfmeG1037@@QAEXHH@Z,0x00013CCD,pin
-?bfmeDo1052@BfmeH1052@@QAEXHPAVBfmeI1052@@H@Z,0x00800BD0,pin
-?bfmeDo1052@Rva00800E50Owner@@QAEXHPAURva00800E50Stamp@@H@Z,0x00800BD0,jabba demangler PROB+flag handler alias of 0x800BD0
 ?bfmeDo1081@BfmeD1081@@QAEDPAVBfmeE1081@@PAD1H@Z,0x0004A327,pin
 ?bfmeDo1100@@YAXH@Z,0x00024848,pin
 ?bfmeDo1207@BfmeA1207@@QAEXABUBfmeV1207@@00000H@Z,0x00024BCC,pin
@@ -78447,7 +78445,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeFreeVA@@YGXPAX@Z,0x009F6C16,pin
 ?bfmeFreeVB@@YGXPAX@Z,0x009F6C16,pin
 ?bfmeFreeVCC@@YAXPAXH@Z,0x007F0170,pin
-?bfmeFreeVNC@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z,0x00800CD0,jabba demangler PROB handler alias of 0x800CD0
 ?bfmeFreeVNY@@YAXPAXI@Z,0x0082E5F0,pin
 ?bfmeFreeVOK@@YAXPAXI@Z,0x0082E5F0,pin
 ?bfmeFreeVOL@@YAXPAXI@Z,0x0082E5F0,pin
@@ -86774,7 +86771,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?okToPlayRadarEdgeSound@Player@@QAE_NXZ,0x000141F0,Open-BFME5 ILT; the third condition of both radar edge tests in Player::disableRadar 0x000CC1C0 and Player::enableRadar 0x000CC2C0
 ?onBusy@Rva007FA2C0@@QAEXPAX@Z,0x007F99B0,FESL helper from 0x007FA2C0 busy path
 ?onCapture@TransportContain@@UAEXPAVPlayer@@0@Z,0x00005524,ilt_oracle CONFIRMED at this ILT; RiderChangeContain extend-base forwarder tail-jumps here
-?onConnectReply@Rva00800E50Owner@@QAEXPAVRva007E8810Message@@@Z,0x00800780,jabba demangler ECHO handler alias of landed 0x800780
 ?onContaining@BfmeRvaBBD0Owner@@QAEXPAVBfmeRvaBBD0Object@@@Z,0x000088FF,assigned-body helper for Rva0024BBD0
 ?onContaining@OpenContain@@UAEXPAVObject@@_N@Z,0x000476F9,packet 00219850 pin
 ?onContaining@TransportContain@@UAEXPAVObject@@_N@Z,0x0022DD10,callee pin from RiderChangeContain onContaining at 0x0022B3E0

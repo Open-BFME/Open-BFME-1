@@ -29650,5 +29650,115 @@
   "after_sha256": "a121c86cd3e16562b3d5b6ba2c8e7c1babc9f47b8f943f8d70d5de3c99fcf751",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "Fragment merge, not a rename. The fragment numbered the virtuals of its private Rva8CD130Value by index; the interpreter file already declares that class with address-named slots. Both are placeholders."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1045.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "__identifier",
+  "new_name": "Rva007EB810Get",
+  "before_sha256": "ef17fe25a597a6109427141f0edc0826865684bc0d8153d608578510aa604e39",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. __identifier is a compiler keyword that spelled a table name in the removed destructor; the checker pairs it with the diagnostics call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1052Do.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "forward00800C80",
+  "new_name": "rva00800c80",
+  "before_sha256": "f41d475516104c5a2281843885c2494ba890948e44195680759e03eea8e66ad3",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Both names describe the 21-byte body, which sends the probe of one slot. It is a method of the demangler object and takes the form its sibling methods have; the address stays."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1052Do.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "g_feslTypeKey",
+  "new_name": "m_pad29c",
+  "before_sha256": "f41d475516104c5a2281843885c2494ba890948e44195680759e03eea8e66ad3",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. g_feslTypeKey is defined in the new file under its name; the checker pairs an old use with a padding member."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1324.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "g_bfmeVftTUA",
+  "new_name": "Rva007E9B70Get",
+  "before_sha256": "e4a9d9e15f90591163645540acc18ee478a62302e2c7363d5295f57ca203a58d",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. g_bfmeVftTUA stood for the address table ??_7Rva00808CB0LanGameEntry@@6B@, which the new file names; the checker pairs it with a clock call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/FeslEchoNotifier.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "FeslEchoNotifier",
+  "new_name": "Rva007E8810",
+  "before_sha256": "d2ee4567f200c8c31db9dfbfb5f3dbf7843e2133fd8e753895fdb612910067a5",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. The checker pairs the removed stand-in class with the message base class of the new file."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/FeslEchoNotifier.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "FeslEchoNotifier",
+  "new_name": "Rva00800920Owner",
+  "before_sha256": "d2ee4567f200c8c31db9dfbfb5f3dbf7843e2133fd8e753895fdb612910067a5",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "FeslEchoNotifier was a stand-in for the owner of 0x00800D60 alone. That body reads the same object as the other 20: 0x00800F40, from the object's own table, calls it on the object. The owner keeps the name its constructor row has."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/Rva00800B70FeslDtor.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "__identifier",
+  "new_name": "Rva007EB810Get",
+  "before_sha256": "39ba97f1f386ceac01274bf41a54be3a2a0eb9efc56e38f713c6c5a33e30ab89",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. __identifier is a compiler keyword that spelled a table name in the removed destructor; the checker pairs it with the diagnostics call."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameNetwork/Y2FeslDemanglerConnectReply.cpp",
+  "new_path": "game/Libraries/Source/fesl/source/gamebrowser/gamebrowserdemangler.cpp",
+  "old_name": "onConnectReply",
+  "new_name": "bfmeGoCIB",
+  "before_sha256": "3051cd68109763a85384563ac8613ffdc1886cd71a7c12eb16eca0decaccddf4",
+  "after_sha256": "7ad6b840646ad80df65edb7dc31929495a9491602737b71cc898c55751ce73a7",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Not a rename. onConnectReply keeps its name in the new file; the checker pairs it with the message writer, a callee."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "forward00800C80",
+  "new_name": "rva00800c80",
+  "before_sha256": "b04f84ea9abc03dabfbf3e72286afafd3e27e2f3dfe924d92cf5edcc6707e1aa",
+  "after_sha256": "0420d18af2134c790f5e7cd01bb53751f66a89ad79af5b4aeee45c871f008d56",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "Both names describe the 21-byte body, which sends the probe of one slot. It is a method of the demangler object and takes the form its sibling methods have; the address stays."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "body",
+  "new_name": "rva00800870",
+  "before_sha256": "bef673d78d167eb0842bf2e90aadd32d22e1a1a261b346571eebe51c127bb9f4",
+  "after_sha256": "bf7c177ca9aaf41c46e96fba65e221f2d1af2e77ce4c057a68b7ec07325d4412",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "The old name was the placeholder of a macro for bodies without an owner. The body is slot 2 of the demangler's table 0x0112C308 and does nothing; the new name keeps the address."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "FeslEchoNotifier",
+  "new_name": "Rva00800920Owner",
+  "before_sha256": "df0abae4e1cd9c61e4778714bf28200b4c86aa9679c81e63614fc289b2747aea",
+  "after_sha256": "97299bde42fb7eacea7ace55d4e97da5758e9650644d501776358f07ba8a81b2",
+  "evidence": "targets/game/reverse/identity_evidence/fesl-gamebrowserdemangler.md",
+  "reason": "FeslEchoNotifier was a stand-in for the owner of 0x00800D60 alone. That body reads the same object as the other 20: 0x00800F40, from the object's own table, calls it on the object. The owner keeps the name its constructor row has."
  }
 ]
