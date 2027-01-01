@@ -28,7 +28,7 @@ extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z")() throw(...);
 extern "C" void __identifier("?bfmeGo1015M@BfmeM1015@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
-extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt0C@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
 extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
@@ -118,7 +118,7 @@ private:
 	int m_flag;
 	char m_gap2[0x20 - 0x1C];
 public:
-	BFME_TABLE_SLOT( tableSlot03, Rva8CB6D0Root, "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva8CB6D0Root, "?slotAt0C@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva8CB6D0Root, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
 	BFME_TABLE_SLOT( tableSlot05, Rva8CB6D0Root, "?value@Rva00899480True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot06, Rva8CB6D0Root, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )

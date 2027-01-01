@@ -70,7 +70,7 @@ extern "C" void __identifier( "?slotAt30@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "??_GMemoryPoolObject@@MAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?slotAt38@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt3C@AptValue@@UAEXXZ" )() throw( ... );
-extern "C" void __identifier( "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt0C@AptObject@@UAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00899480True@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?field@Rva00899490FieldAddress@@QAEPAHXZ" )() throw( ... );
@@ -148,7 +148,7 @@ public:
 		char m_gap1[ 0x18 - 9 ]; \
 		int m_flag; \
 	}; \
-	Q4_SLOT_BODY( NAME, v3, "?bfmeTotal899410@BfmeThing899410@@QBEHXZ" ) \
+	Q4_SLOT_BODY( NAME, v3, "?slotAt0C@AptObject@@UAEHXZ" ) \
 	Q4_SLOT_BODY( NAME, v4, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" ) \
 	Q4_SLOT_BODY( NAME, v5, "?value@Rva00899480True@@QBE_NXZ" ) \
 	NAME::~NAME() \

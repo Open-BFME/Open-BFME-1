@@ -31435,7 +31435,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeTintSlowPathfindObject@@YAXPAVObject@@@Z,,0x003DAB50,159,game/GameEngine/Source/GameLogic/AI/PathfinderTintSlowObject.cpp,matched,BFME pathfinder slow-request debug tint recursively visits contained objects
 ?bfmeToggleAK@BfmeOwnAK@@QAEXH@Z,,0x0055E1D0,72,game/GameEngine/Source/Common/BfmeConv1738.cpp,matched,start/stop toggle on a -1 handle sentinel
 ?bfmeTooLong@@YGHPBVBfmeThingDX@@@Z,,0x007F8F10,39,game/GameEngine/Source/Common/Bfme5FiftyFour.cpp,matched,
-?bfmeTotal899410@BfmeThing899410@@QBEHXZ,,0x00899410,24,game/GameEngine/Source/Common/BfmeTotal899410.cpp,matched,
+?slotAt0C@AptObject@@UAEHXZ,,0x00899410,24,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 3 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?bfmeTotal@Bfme5Holder@@QAEHXZ,,0x0092D090,28,game/GameEngine/Source/Common/Bfme5SmallBodies.cpp,matched,
 ?Compute_Ram_Size@BfmeThingVNQ@@QAEHXZ,,0x0092F140,63,game/GameEngine/Source/Common/BfmeConv1517.cpp,matched,
 ?bfmeTouch@Gen_0069ADF0@@QAEXPAPAVBfmeThingIA@@@Z,,0x0069ADF0,59,game/GameEngine/Source/Common/Bfme5EightyNine.cpp,matched,
