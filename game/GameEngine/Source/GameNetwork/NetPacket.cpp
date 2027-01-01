@@ -83,7 +83,7 @@ inline DEFINE_PACKET_DELETE(NetDestroyPlayerCommandMsg)
 inline DEFINE_PACKET_DELETE(NetDisconnectChatCommandMsg)
 DEFINE_PACKET_DELETE(NetDisconnectFrameCommandMsg)
 inline DEFINE_PACKET_DELETE(NetDisconnectPlayerCommandMsg)
-inline DEFINE_PACKET_DELETE(NetDisconnectScreenOffCommandMsg)
+DEFINE_PACKET_DELETE(NetDisconnectScreenOffCommandMsg)
 inline DEFINE_PACKET_DELETE(NetDisconnectVoteCommandMsg)
 inline DEFINE_PACKET_DELETE(NetFileAnnounceCommandMsg)
 inline DEFINE_PACKET_DELETE(NetFileCommandMsg)
@@ -2910,16 +2910,7 @@ NetCommandMsg * NetPacket::readFileProgressMessage(UnsignedByte *data, Int &i) {
 
 // readDisconnectFrameMessage is defined in NetPacket_read.cpp.
 
-NetCommandMsg * NetPacket::readDisconnectScreenOffMessage(UnsignedByte *data, Int &i) {
-	NetDisconnectScreenOffCommandMsg *msg = newInstance(NetDisconnectScreenOffCommandMsg);
-
-	UnsignedInt newFrame = 0;
-	memcpy(&newFrame, data + i, sizeof(newFrame));
-	i += sizeof(newFrame);
-	msg->setNewFrame(newFrame);
-
-	return msg;
-}
+// readDisconnectScreenOffMessage is defined in NetPacket_read.cpp.
 
 // ?readFrameResendRequestMessage@NetPacket@@KAPAVNetCommandMsg@@PAEAAH@Z absent-from-retail
 NetCommandMsg * NetPacket::readFrameResendRequestMessage(UnsignedByte *data, Int &i) {
