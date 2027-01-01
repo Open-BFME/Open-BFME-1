@@ -29,10 +29,9 @@ void AptFloat::slotAt30()
 	g_rva008D29A0 = (Rva008D29A0 *)this;
 }
 
-// RVA 0x008A4CD0, the factory. Its name is the placeholder its callers use;
-// the statements are those of createInline in the header, which changes the
-// prologue when called from here.
-AptValue *__cdecl Rva008A4EA0MakeFloat(float value)
+// RVA 0x008A4CD0, the factory. The statements are those of createInline in
+// the header, which changes the prologue when called from here.
+AptFloat *AptFloat::Create(float value)
 {
 	AptFloat *object = (AptFloat *)g_rva008D29A0;
 	if (object != 0)

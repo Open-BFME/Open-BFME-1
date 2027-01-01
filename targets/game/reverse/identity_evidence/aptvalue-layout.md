@@ -162,3 +162,14 @@ The names are not applied. The pre-commit naming check accepts a real name
 for a placeholder only from the naming lane, `ea_evidence.csv` or an existing
 header, and an assert expression is none of those. The slots stay
 `slotAt1C` and `slotAt24`; this section is the lead for the naming lane.
+
+## The float factory
+
+RVA 0x008A4CD0 (184 bytes) is the float twin of `AptInteger::Create`
+(0x008A11E0) and `AptBoolean::Create` (0x008996B0): the same 184-byte
+shape, taking the free list at VA 0x013387CC, else allocating 12 bytes and
+running the `AptFloat` constructor, and the only difference is the stored
+value's type. It was the free function `Rva008A4EA0MakeFloat`; it is now
+the static member `AptFloat::Create`, returning `AptFloat *` as its
+siblings return their own class. The name `Create` is carried from the
+integer factory's row, not separately witnessed for the float class.

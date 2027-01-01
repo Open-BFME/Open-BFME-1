@@ -11,7 +11,6 @@ struct Rva008AE770Stack
 	AptValue** m_rva01338750;
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
-AptValue* __cdecl Rva008A4EA0MakeFloat(float value);
 AptValue* aptMathAtan2(void* self, int argc)
 {
 	if (argc < 2)
@@ -20,5 +19,5 @@ AptValue* aptMathAtan2(void* self, int argc)
 	AptValue* second = Rva008AE770TheStack.m_rva01338750[Rva008AE770TheStack.m_count - 2];
 	float x = second->toNumber();
 	float y = top->toNumber();
-	return Rva008A4EA0MakeFloat((float)atan2(y, x));
+	return AptFloat::Create((float)atan2(y, x));
 }

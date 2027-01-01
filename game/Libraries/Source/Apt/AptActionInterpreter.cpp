@@ -2492,7 +2492,6 @@ void aptClearOwnerFlag_008C6DF0(void* self, Rva008C6DC0Holder* holder)
 // divide body, while the Apt handler slot and address identify this body.
 
 unsigned int AptGetSwfVersion();
-AptValue *__cdecl Rva008A4EA0MakeFloat(float);	// retail 0x008A4CD0 (AptFloatCreate.cpp)
 
 // ?_FunctionRva008C6E20@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 void AptActionInterpreter::_FunctionRva008C6E20(
@@ -2512,7 +2511,7 @@ void AptActionInterpreter::_FunctionRva008C6E20(
 		float topValue = top->toNumber();
 		float underValue = under->toNumber();
 
-		result = ((AptValue *(__cdecl *)(float))Rva008A4EA0MakeFloat)(underValue + topValue);
+		result = ((AptValue *(__cdecl *)(float))AptFloat::Create)(underValue + topValue);
 	}
 
 	for (int index = 1; index <= 2; ++index)
@@ -2551,7 +2550,7 @@ void AptActionInterpreter::_FunctionRva008C6EE0(
 		float topValue = top->toNumber();
 		float underValue = under->toNumber();
 
-		result = ((AptValue *(__cdecl *)(float))Rva008A4EA0MakeFloat)(underValue - topValue);
+		result = ((AptValue *(__cdecl *)(float))AptFloat::Create)(underValue - topValue);
 	}
 
 	for (int index = 1; index <= 2; ++index)
@@ -2663,7 +2662,7 @@ void AptActionInterpreter::_FunctionRva008C6FA0(
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?d_008a4cd0@@YAXXZ=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
+#pragma comment(linker, "/alternatename:?d_008a4cd0@@YAXXZ=?Create@AptFloat@@SAPAV1@M@Z")
 
 // AptBoolean::Create is retail 0x008996B0.
 
@@ -3147,7 +3146,6 @@ void __cdecl bfmePushInteger8C8120(BfmeStack8C8120 *stack)
 // Extent: final ret at +0xDD; two INT3 bytes then independent EH prologue at 008C8240.
 // Split the 491-byte scaffold at that witnessed boundary.
 
-AptValue *Rva008A4EA0MakeFloat(float);
 extern "C" double fmod(double, double);
 #pragma intrinsic(fmod)
 
@@ -3170,7 +3168,7 @@ void AptActionInterpreter::_FunctionRva008C8160(
         if (topValue == g_rva01075350) result = g_bfmeFallbackDB;
         else {
             float underValue = under->toNumber();
-            result = Rva008A4EA0MakeFloat((float)fmod(underValue, topValue));
+            result = AptFloat::Create((float)fmod(underValue, topValue));
         }
 	}
 
@@ -3305,7 +3303,6 @@ static __declspec(noinline) Rva008C3B60Node *StringConcatRva008C6C20(
     return node;
 }
 
-AptValue *Rva008A4EA0MakeFloat(float);
 Rva008B2EA0Node *rva008B2EA0Create();
 struct Stack008C8500 {
     int m_count, m_capacity;
@@ -3350,7 +3347,7 @@ void AddValues008C8500(Stack008C8500 *state) {
         float right=((AptValue *)top)->toNumber();
         float left=((AptValue *)under)->toNumber();
         state->pop(2);
-        state->push((Rva8CD130Value *)Rva008A4EA0MakeFloat(left+right));
+        state->push((Rva8CD130Value *)AptFloat::Create(left+right));
     }
 }
 
@@ -3559,7 +3556,6 @@ public:
 // 00898300, 008983D0, 008A11E0 and 008A4CD0. No Apt header exists in game/.
 
 unsigned int AptGetSwfVersion(void);
-AptValue *Rva008A4EA0MakeFloat(float value);
 
 void bfmeGo1239(BfmeA1239 *a)
 {
@@ -3578,7 +3574,7 @@ void bfmeGo1239(BfmeA1239 *a)
 		else
 			// VA 01075334 holds the four-byte 1.0f operand, independently
 			// verified by data_rows.csv and AptValue::toNumber.
-			v = (BfmeE1239 *)Rva008A4EA0MakeFloat(((AptValue *)e)->toNumber() + 1.0f);
+			v = (BfmeE1239 *)AptFloat::Create(((AptValue *)e)->toNumber() + 1.0f);
 	}
 
 	e = a->m_bfme08[a->m_bfme00 - 1];
@@ -3648,7 +3644,7 @@ void bfmeGo1240(BfmeA1240 *a)
 #pragma comment(linker, "/alternatename:?bfmeF1240@BfmeE1240@@QAEMXZ=?toNumber@AptValue@@QAEMXZ")
 #pragma comment(linker, "/alternatename:?bfmeVal1240@BfmeE1240@@QAEHXZ=?toInteger@AptValue@@QBEHXZ")
 #pragma comment(linker, "/alternatename:_bfmeMake1240=?Create@AptInteger@@SAPAV1@H@Z")
-#pragma comment(linker, "/alternatename:_bfmeMakeF1240=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
+#pragma comment(linker, "/alternatename:_bfmeMakeF1240=?Create@AptFloat@@SAPAV1@M@Z")
 #pragma comment(linker, "/alternatename:_bfmeQuery1240=?AptGetSwfVersion@@YAIXZ")
 
 void AptActionInterpreter::_FunctionAptActionBitAnd(
@@ -4359,7 +4355,7 @@ void __cdecl bfmePushConstant8CB180(BfmeState8CB180 *state, BfmeCursor8CB180 *cu
 // is set or else tail-dispatches the node's first virtual function.
 //
 // 0x008CB1C0: two-byte operand indexes the node table at +0x60.
-// 0x008CB200: four-byte float operand goes through Rva008A4EA0MakeFloat.
+// 0x008CB200: four-byte float operand goes through AptFloat::Create.
 
 struct Rva008CB1C0Reader
 {
@@ -4372,7 +4368,6 @@ struct Rva008CB1C0Node
 	unsigned int m_flags;
 };
 
-AptValue *__cdecl Rva008A4EA0MakeFloat(float value);
 
 struct Rva008CB1C0Target
 {
@@ -4414,7 +4409,7 @@ void rva008CB200PushFloat(Rva008CB1C0Target *target, Rva008CB1C0Reader *reader)
 	((char *)&value)[3] = *pos++;
 	reader->m_pos = pos;
 
-	Rva008CB1C0Node *node = (Rva008CB1C0Node *)Rva008A4EA0MakeFloat(value);
+	Rva008CB1C0Node *node = (Rva008CB1C0Node *)AptFloat::Create(value);
 	target->m_items[target->m_count] = node;
 	target->m_count = target->m_count + 1;
 

@@ -14,7 +14,7 @@ extern AptValue *g_bfmeFallbackDB;
 // the installed targets 0x007833A0/B0 each return float in ST(0): fld; ret.
 extern void (__cdecl *g_bfmeSlot31VB)(void);
 extern void (__cdecl *g_bfmeSlot32VB)(void);
-extern AptValue *__cdecl Rva008A4EA0MakeFloat(float value);
+class AptFloat { public: static AptFloat *Create(float value); };
 
 class Rva008A6390
 {
@@ -38,9 +38,9 @@ AptValue *Rva008A6390::method(void *arg1, BfmeStrVKI *arg2)
     case 3:
         return g_bfmeFallbackDB;
     case 1:
-        return Rva008A4EA0MakeFloat(reinterpret_cast<float (__cdecl *)(void)>(g_bfmeSlot31VB)());
+        return (AptValue *)AptFloat::Create(reinterpret_cast<float (__cdecl *)(void)>(g_bfmeSlot31VB)());
     case 2:
-        return Rva008A4EA0MakeFloat(reinterpret_cast<float (__cdecl *)(void)>(g_bfmeSlot32VB)());
+        return (AptValue *)AptFloat::Create(reinterpret_cast<float (__cdecl *)(void)>(g_bfmeSlot32VB)());
     default:
         return 0;
     }

@@ -9,7 +9,6 @@ struct Rva008AE770Stack
 	AptValue** m_rva01338750;
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
-AptValue* __cdecl Rva008A4EA0MakeFloat(float value);
 AptValue* aptMax(void* self, int argc)
 {
 	if (argc < 2)
@@ -19,5 +18,5 @@ AptValue* aptMax(void* self, int argc)
 	float fa = a->toNumber();
 	AptValue* pick = (b->toNumber() > fa) ? a : b;
 	float result = pick->toNumber();
-	return Rva008A4EA0MakeFloat(result);
+	return AptFloat::Create(result);
 }

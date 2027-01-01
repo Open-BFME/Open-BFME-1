@@ -5,7 +5,6 @@
 struct R4Word { const char *name; int value; };
 const R4Word *Rva008D4F80(const char *, unsigned int);
 class AptValue;
-AptValue *Rva008A4EA0MakeFloat(float);
 class Rva008B2EA0Node { public: void append(void *); };
 Rva008B2EA0Node *rva008B2EA0Create();
 struct Rva008A9A70Str { void *block; };
@@ -58,7 +57,7 @@ AptValue *Rva008D5430::method(void *arg, Rva008D5430String **key) {
  case 8: if(f30 & 0x100000) { bool b=false; if(f30 & 0x10) b=true; return (AptValue*)AptBoolean::Create(b); } return g_bfmeFallbackDB;
  case 10: if(f38 == -1) return g_bfmeFallbackDB; else return (AptValue*)AptInteger::Create(f38);
  case 11: if(f3c == -1) return g_bfmeFallbackDB; else return (AptValue*)AptInteger::Create(f3c);
- case 14: if(bits24 != 0xbf800000) return Rva008A4EA0MakeFloat(f24); return g_bfmeFallbackDB;
+ case 14: if(bits24 != 0xbf800000) return AptFloat::Create(f24); return g_bfmeFallbackDB;
  case 15: if(!(f30 & 0x1000000)) return g_bfmeFallbackDB; else { bool b=false; if(f30 & 0x100) b=true; return (AptValue*)AptBoolean::Create(b); }
  default: break;
  }

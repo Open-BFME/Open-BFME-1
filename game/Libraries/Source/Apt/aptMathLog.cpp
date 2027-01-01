@@ -14,7 +14,6 @@ struct Rva008AE770Stack
 };
 
 extern Rva008AE770Stack Rva008AE770TheStack;
-AptValue* __cdecl Rva008A4EA0MakeFloat(float value);
 AptValue* __cdecl Rva008B6D70MakeValue(int value);
 AptValue* aptMathLog(void* self, int argc)
 {
@@ -22,5 +21,5 @@ AptValue* aptMathLog(void* self, int argc)
 		return g_bfmeFallbackDB;
 	AptValue** args = Rva008AE770TheStack.m_rva01338750;
 	float v = args[Rva008AE770TheStack.m_count - 1]->toNumber();
-	return Rva008A4EA0MakeFloat((float)log(v));
+	return AptFloat::Create((float)log(v));
 }

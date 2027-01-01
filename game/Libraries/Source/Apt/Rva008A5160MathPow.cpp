@@ -11,7 +11,6 @@ struct Rva008AE770Stack
 	AptValue** m_rva01338750;
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
-AptValue* __cdecl Rva008A4EA0MakeFloat(float value);
 AptValue* aptMathPow(void* self, int argc)
 {
 	if (argc < 2)
@@ -20,5 +19,5 @@ AptValue* aptMathPow(void* self, int argc)
 	int count = Rva008AE770TheStack.m_count;
 	AptValue* base = *(AptValue* volatile*)(values + count - 1);
 	AptValue* exponent = values[count - 2];
-	return Rva008A4EA0MakeFloat((float)pow(base->toNumber(), exponent->toNumber()));
+	return AptFloat::Create((float)pow(base->toNumber(), exponent->toNumber()));
 }

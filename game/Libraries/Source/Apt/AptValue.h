@@ -213,7 +213,8 @@ extern Rva008D29A0 *g_rva008D29A0;
 class AptFloat : public AptValue
 {
 public:
-	// The body of the factory at 0x008A4CD0. Several handlers have it inline.
+	static AptFloat *Create(float value);     // 0x008A4CD0
+	// The body of Create. Several action handlers have it inline.
 	static __forceinline AptFloat *createInline(float value);
 
 	static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }

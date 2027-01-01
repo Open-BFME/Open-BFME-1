@@ -5,10 +5,10 @@ class AptValue;
 // address-qualified users (this TU and Rva008AF330StringToFloatValue.cpp)
 // call it as int __cdecl(const char *, int). Defined once here.
 int (__cdecl *Rva013378B8)(const char *, int) = 0;
-AptValue *Rva008A4EA0MakeFloat(float value);
+class AptFloat { public: static AptFloat *Create(float value); };
 
 AptValue *aptCallbackFloat008A60A0()
 {
     float value = (float)Rva013378B8(0, 3);
-    return Rva008A4EA0MakeFloat(value);
+    return (AptValue *)AptFloat::Create(value);
 }
