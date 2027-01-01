@@ -126,6 +126,7 @@ NetCommandMsg::NetCommandMsg()
 class NetKeepAliveCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetKeepAliveCommandMsg();
 	NetKeepAliveCommandMsg();
 };
 
