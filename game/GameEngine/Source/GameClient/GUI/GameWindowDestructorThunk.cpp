@@ -122,21 +122,3 @@ GameWindow::~GameWindow()
 		bfmeUnlock1179();
 	}
 }
-
-// S4TwoMemberDestructors.cpp names this body by its address.
-class MatchedBodyView {};
-extern "C" void __identifier( "??1GameWindow@@MAE@XZ" )() throw( ... );
-
-class __declspec( novtable ) S4Base00479CD0
-{
-public:
-	virtual ~S4Base00479CD0();
-};
-
-// ??1S4Base00479CD0@@UAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-S4Base00479CD0::~S4Base00479CD0()
-{
-	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
-	call.symbol = &__identifier( "??1GameWindow@@MAE@XZ" );
-	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
-}

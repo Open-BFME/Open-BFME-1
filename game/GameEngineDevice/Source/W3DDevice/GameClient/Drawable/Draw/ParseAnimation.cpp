@@ -244,22 +244,3 @@ void (*volatile g_parseAnimationAnchor)(INI *, void *, void *, const void *) = p
 
 // 0x000448D2 (ILT, body 0x00762250): the Animation element destructor.
 #pragma comment(linker, "/alternatename:??1Gen_uw_000448d2@@QAE@XZ=??1Gen_00762250@@QAE@XZ")
-
-// W3DModelDraw's member at +0x13C is a vector; its destructor is matched in
-// R5VectorDtorEHFramed.cpp.
-class MatchedBodyView {};
-extern "C" void __identifier( "??1?$vector@UBfmeDtorMemberBElement@@V?$allocator@UBfmeDtorMemberBElement@@@_STL@@@_STL@@QAE@XZ" )() throw( ... );
-
-class BfmeDtorMemberB
-{
-public:
-	~BfmeDtorMemberB();
-};
-
-// ??1BfmeDtorMemberB@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-BfmeDtorMemberB::~BfmeDtorMemberB()
-{
-	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
-	call.symbol = &__identifier( "??1?$vector@UBfmeDtorMemberBElement@@V?$allocator@UBfmeDtorMemberBElement@@@_STL@@@_STL@@QAE@XZ" );
-	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
-}

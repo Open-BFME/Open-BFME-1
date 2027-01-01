@@ -2036,6 +2036,18 @@ static void handleLimitSuperweaponsClick()
   }
 }
 
+// Both assignments go through 0x00048ADB to the BFME slot layout at 0x004F15B0.
+extern "C" void __identifier("??4GameSpyStagingRoom@@QAEAAV0@ABV0@@Z")() throw(...);
+static __forceinline void assignStagingRoom(GameSpyStagingRoom *room, const GameSpyStagingRoom &source)
+{
+	union {
+		void (*symbol)();
+		GameSpyStagingRoom &(GameSpyStagingRoom::*member)(const GameSpyStagingRoom &);
+	} call;
+	call.symbol = &__identifier("??4GameSpyStagingRoom@@QAEAAV0@ABV0@@Z");
+	(room->*call.member)(source);
+}
+
 static void StartPressed(void)
 {
 	Bool isReady = TRUE;
@@ -2170,7 +2182,7 @@ static void StartPressed(void)
 			buttonBuddy->winEnable(FALSE);
 		GameSpyCloseOverlay(GSOVERLAY_BUDDY);
 
-		*TheGameSpyGame = *myGame;
+		assignStagingRoom(TheGameSpyGame, *myGame);
 		((BfmeStartGameInfo *)TheGameSpyGame)->startGame(0);
 	}
 	else if (allHaveMap)
@@ -3187,7 +3199,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 						buttonBuddy->winEnable(FALSE);
 					GameSpyCloseOverlay(GSOVERLAY_BUDDY);
 
-					*TheGameSpyGame = *myGame;
+					assignStagingRoom(TheGameSpyGame, *myGame);
 					TheGameSpyGame->startGame(0);
 				}
 				break;

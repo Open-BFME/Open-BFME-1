@@ -65,6 +65,8 @@ private:
 //#include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpy/BuddyThread.h"
 
+inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t> *)this)->releaseBuffer(); }
+
 void bfmeGo1086B( void );
 extern "C" void __identifier("?Rva004C5490@@YAXXZ")() throw(...);
 static __forceinline void b_00042a50()

@@ -104,14 +104,24 @@ void BfmeHelperYS::bfmeAttachYS(Gen_00755E70 *owner)
 	owner->m_rva00754970Record = record;
 }
 
+// The exit callback at 0x00C70A80 destroys this same static via 0x0001F5B9.
+class Gen007558B0
+{
+public:
+	__forceinline Gen007558B0() { ((BfmeHelperYS *)m_storage)->BfmeHelperYS::BfmeHelperYS(); }
+	~Gen007558B0();
+
+	unsigned int m_storage[sizeof(BfmeHelperYS) / sizeof(unsigned int)];
+};
+
 BfmeHelperYS *g_bfmeCurrentYS;				// retail 0x01304B64
 
 // ?bfmeBeginYS@Gen_00755E70@@QAEXXZ
 void Gen_00755E70::bfmeBeginYS(void)
 {
-	static BfmeHelperYS s_bfmeHelperYS;
+	static Gen007558B0 s_bfmeHelperYS;
 
-	BfmeHelperYS *helper = &s_bfmeHelperYS;
+	BfmeHelperYS *helper = (BfmeHelperYS *)s_bfmeHelperYS.m_storage;
 
 	g_bfmeCurrentYS = helper;
 

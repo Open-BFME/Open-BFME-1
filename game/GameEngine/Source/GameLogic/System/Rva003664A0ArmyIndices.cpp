@@ -3,12 +3,12 @@
 
 #include <cstring>
 
-extern "C" void *(__cdecl *_imp__memmove)( void *, const void *, unsigned int );
-#define bfme_memmove_ptr _imp__memmove
-
-#define memmove (*bfme_memmove_ptr)
+#include <string.h>
 #include <vector>
-#undef memmove
+
+struct Gen_t_000bbe70_m4pod { int a[1]; };
+bool operator==(const Gen_t_000bbe70_m4pod &, const Gen_t_000bbe70_m4pod &);
+bool operator<(const Gen_t_000bbe70_m4pod &, const Gen_t_000bbe70_m4pod &);
 
 class GameLogic
 {
@@ -59,6 +59,7 @@ public:
 
 namespace _STL
 {
+template <> struct __type_traits<Gen_t_000bbe70_m4pod> : __type_traits_aux<1> {};
 template <> struct __type_traits<Rva00366060> : __type_traits_aux<1> {};
 }
 
@@ -76,7 +77,8 @@ private:
 // +0x20 value is neither 1 nor 4 and whose +0x4C flag is clear.
 void Rva003664A0Collection::rva003664A0( _STL::vector< void * > &output )
 {
-	output.clear();
+	_STL::vector<Gen_t_000bbe70_m4pod> &indices = (_STL::vector<Gen_t_000bbe70_m4pod> &)output;
+	indices.clear();
 	if( !TheGameLogic->_bfme_isInLivingWorldCampaign() )
 		return;
 
@@ -92,6 +94,7 @@ void Rva003664A0Collection::rva003664A0( _STL::vector< void * > &output )
 		Rva00366060 &army = m_playerArmies[ i ];
 		if( army.m_unmodelled4C )
 			continue;
-		output.push_back( (void *)(long)army.m_index );
+		Gen_t_000bbe70_m4pod index = { army.m_index };
+		indices.push_back( index );
 	}
 }

@@ -86,10 +86,17 @@ S4_MEMBER( 005879C0 )
 S4_MEMBER( 005B33B0 )
 S4_MEMBER( 00887940 )
 
-struct S4Base00479CD0
+extern "C" void __identifier("??0S4Base00479CD0@@QAE@PAX@Z")() throw(...);
+class __declspec(novtable) GameWindow
 {
-	S4Base00479CD0( void *owner );
-	virtual ~S4Base00479CD0();
+protected:
+	__forceinline GameWindow( void *owner )
+	{
+		union { void (*symbol)(); void (GameWindow::*member)(void *); } call;
+		call.symbol = &__identifier("??0S4Base00479CD0@@QAE@PAX@Z");
+		(this->*call.member)(owner);
+	}
+	virtual ~GameWindow();
 
 	char m_pad04[ 4 ];
 	unsigned int m_flags08;
@@ -105,6 +112,7 @@ struct S4Base00479CD0
 	virtual void tableSlot09() = 0;
 	virtual void tableSlot10() = 0;
 };
+typedef GameWindow S4Base00479CD0;
 S4_BASE( 0077C1F0 )
 
 // The two SubsystemInterface rows spell their padding explicitly because the

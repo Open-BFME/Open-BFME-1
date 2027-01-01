@@ -5,7 +5,7 @@
 // Native STLport list lifetime, push_back(this), and explicit scalar argument
 // copies preserve both register allocation and the exception-cleanup sequence.
 // The 391-byte timing sibling is called through retail ILT 0x0002F84C.
-// Radar::notify00108A60 is an ABI view of the independently decoded 37-byte
+// The Radar call uses an ABI view of the independently decoded 37-byte
 // bfmeGoEZF body. It reads its Object stack argument, uses position +0x38,
 // calls the radar-event helper with 3, then the control-bar helper, and RET 4.
 // Its receiver is unused by the callee but is explicitly supplied by retail.
@@ -139,11 +139,8 @@ class Eva
     void setShouldPlay(EvaMessage);
 };
 extern Eva *TheEva;
-class Radar
-{
-  public:
-    void notify00108A60(const Object *);
-};
+extern "C" void __identifier("?bfmeGoEZF@@YGXPAUBfmeArgEZF@@@Z")() throw(...);
+class Radar {};
 extern Radar *TheRadar;
 struct Rva0058D8E0Target;
 class Rva0058D8E0SlotLookup
@@ -279,7 +276,11 @@ void Drawable::react0041EBD0(const ReactionInfo0041EBD0 *info)
         if (info->m_21)
         {
             if (object->m_20c)
-                TheRadar->notify00108A60(object);
+            {
+                union { void (*symbol)(); void (Radar::*member)(const Object *); } call;
+                call.symbol = &__identifier("?bfmeGoEZF@@YGXPAUBfmeArgEZF@@@Z");
+                (TheRadar->*call.member)(object);
+            }
             if (getTemplate())
                 TheEva->setShouldPlay(getTemplate()->m_458, &object->m_position);
         }

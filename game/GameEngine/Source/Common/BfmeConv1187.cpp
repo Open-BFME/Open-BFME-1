@@ -35,7 +35,7 @@ BfmeA1187::BfmeA1187(void)
 }
 
 extern "C" void *__identifier("??_7T2EmptyDtor_00806460@@6B@")[];
-struct Gen007F4D00 {static void operator delete(void *, unsigned);};
+extern "C" void __identifier("??3Gen007F0170@@SAXPAX@Z")() throw(...);
 
 // Open BFME 2: Code/Libraries/Source/DirtySock/Y2ScalarDeleters.cpp
 // ?rva00806430@BfmeA1187@@QAEPAXI@Z
@@ -43,7 +43,11 @@ void *BfmeA1187::rva00806430(unsigned int flags)
 {
  m_bfme00 = (char *)__identifier("??_7T2EmptyDtor_00806460@@6B@");
  if (flags & 1)
-  Gen007F4D00::operator delete(this, 0x48);
+ {
+  // Retail passes the size even though the allocator reads only the block.
+  typedef void (__cdecl *SizedDelete)(void *, unsigned);
+  reinterpret_cast<SizedDelete>(&__identifier("??3Gen007F0170@@SAXPAX@Z"))(this, 0x48);
+ }
  return this;
 }
 

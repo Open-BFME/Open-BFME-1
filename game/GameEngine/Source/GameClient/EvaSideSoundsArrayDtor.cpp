@@ -94,7 +94,7 @@ Q3EhMember0089C900::~Q3EhMember0089C900()
 class Q4Sub00C9CC70
 {
 public:
-	~Q4Sub00C9CC70();
+	__declspec(noinline) ~Q4Sub00C9CC70();
 };
 
 Q4Sub00C9CC70::~Q4Sub00C9CC70()
@@ -102,19 +102,14 @@ Q4Sub00C9CC70::~Q4Sub00C9CC70()
 	reinterpret_cast<Q3EhMember0089C900 *>(this)->~Q3EhMember0089C900();
 }
 
-class MatchedBodyView {};
-extern "C" void __identifier( "??1Q3EhMember0089C900@@QAE@XZ" )() throw( ... );
-
 class BfmeChildA
 {
 public:
 	~BfmeChildA();
 };
 
-// ??1BfmeChildA@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
+// ??1BfmeChildA@@QAE@XZ absent-from-retail (stands for the jump at 0x008976E0, which goes to 0x0089CC70)
 BfmeChildA::~BfmeChildA()
 {
-	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
-	call.symbol = &__identifier( "??1Q3EhMember0089C900@@QAE@XZ" );
-	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
+	reinterpret_cast<Q4Sub00C9CC70 *>(this)->~Q4Sub00C9CC70();
 }

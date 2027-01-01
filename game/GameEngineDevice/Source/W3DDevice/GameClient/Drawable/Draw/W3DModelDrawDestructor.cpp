@@ -235,17 +235,8 @@ typedef _STL::vector<ICoord2D, _STL::allocator<ICoord2D> > BoneList;
 typedef _STL::vector<BoneList, _STL::allocator<BoneList> > BoneListVector;
 
 // Destructor 0x007556A0; clear() goes through the shared erase at 0x00755E10.
-class BfmeDtorMemberB
-{
-public:
-	~BfmeDtorMemberB();
-	void clear() { ((BoneListVector *)this)->clear(); }
-
-private:
-	void *m_start;
-	void *m_finish;
-	void *m_endOfStorage;
-};
+struct BfmeDtorMemberBElement;
+typedef _STL::vector<BfmeDtorMemberBElement, _STL::allocator<BfmeDtorMemberBElement> > BfmeDtorMemberB;
 
 class Rva0076A8E0Vector
 {
@@ -741,7 +732,7 @@ W3DModelDraw::~W3DModelDraw()
 {
 	((Cleanup0076B550 *)this)->stopParticles( false );
 	rva0077AB30();
-	m_13c.clear();
+	((BoneListVector *)&m_13c)->clear();
 
 	if (m_trackRenderObject && TheTerrainTracksRenderObjClassSystem)
 	{

@@ -116,14 +116,20 @@ private:
 	BfmeDtorByteVector m_vector210;
 };
 
-class BfmeDtorMemberB
+struct BfmeDtorMemberBElement;
+namespace _STL
+{
+template <> class vector<BfmeDtorMemberBElement>
 {
 public:
-	~BfmeDtorMemberB(void);				// retail 0x0000B109
+	~vector();
 
 private:
-	int m_bfmeValue;
+	BfmeDtorMemberBElement *m_start;
+	BfmeDtorMemberBElement *m_finish;
+	BfmeDtorMemberBElement *m_endOfStorage;
 };
+}
 
 template <int RetailCopy>
 class BfmeDtorBase
@@ -200,8 +206,7 @@ public:
 	Gen_009D9C00(void);
 
 private:
-	BfmeDtorMemberB m_bfmeMember;				// +0x0C
-	unsigned int m_bfmeExtendedState[2];			// +0x10
+	_STL::vector<BfmeDtorMemberBElement> m_bfmeMember;	// +0x0C
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( gen_009D9C00Slot01, Gen_009D9C00, "?IsLoading@Xfer@@UBE_NXZ" )

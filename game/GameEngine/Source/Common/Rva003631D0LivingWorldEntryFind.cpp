@@ -27,16 +27,21 @@ template <typename T> class StringBase
 
 private:
 	StringBase(const StringBase<T> &other);
-	~StringBase();
+	~StringBase() { releaseBuffer(); }
+	void releaseBuffer();
 
 	Rva003631D0StringData *m_data;
 };
 
 class Rva003631D0String : private StringBase<char>
 {
+	friend class Rva003631D0Entry;
+	friend class Rva003631D0LivingWorldEntryStore;
+
+	~Rva003631D0String() {}
+
 public:
 	Rva003631D0String(const Rva003631D0String &other);
-	~Rva003631D0String();
 
 	int compare(const Rva003631D0String &other) const
 	{

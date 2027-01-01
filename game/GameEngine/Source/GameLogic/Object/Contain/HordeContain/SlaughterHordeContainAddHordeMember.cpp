@@ -123,10 +123,10 @@ public:
 	__forceinline bool isAcceptingExperiencePoints() const { THUNK(ExperienceTracker, bool, () const, j_00025eeb) return (this->*call.member)(); }
 	__forceinline void addExperiencePoints(float points, bool a, bool b, bool c, bool d) { THUNK(ExperienceTracker, void, (float, bool, bool, bool, bool), j_00010096) (this->*call.member)(points, a, b, c, d); }
 };
-class Drawable
+class SlaughterDrawableView
 {
 public:
-	__forceinline void setDrawableHidden(bool hidden) { THUNK(Drawable, void, (bool), j_00008337) (this->*call.member)(hidden); }
+	__forceinline void setDrawableHidden(bool hidden) { THUNK(SlaughterDrawableView, void, (bool), j_00008337) (this->*call.member)(hidden); }
 };
 class AICommandInterface
 {
@@ -149,7 +149,7 @@ class Team;
 class Object : public SlotGap<10>
 {
 public:
-	virtual Drawable *getDrawable();
+	virtual SlaughterDrawableView *getDrawable();
 	__forceinline const ThingTemplate *getTemplate() const { THUNK(Object, const ThingTemplate *, () const, j_000084b8) return (this->*call.member)(); }
 	__forceinline Player *getControllingPlayer() const { THUNK(Object, Player *, () const, j_00020824) return (this->*call.member)(); }
 	__forceinline int getBountyValue() const { THUNK(Object, int, () const, j_0001cd91) return (this->*call.member)(); }
@@ -278,7 +278,7 @@ void SlaughterHordeContain::AddHordeMember(Object *member)
 		if (tracker && tracker->isAcceptingExperiencePoints())
 			tracker->addExperiencePoints((float)REAL_TO_INT_CEIL(money), true, true, true, false);
 	}
-	Drawable *draw = member->getDrawable();
+	SlaughterDrawableView *draw = member->getDrawable();
 	if (draw)
 		draw->setDrawableHidden(true);
 	bool transfer = data->m_bountyMultiplier == 0;

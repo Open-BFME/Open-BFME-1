@@ -83,8 +83,9 @@ extern "C" StreamWriter *__identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_
 #define formatReal __identifier("??$_M_put_num@DV?$char_traits@D@_STL@@N@_STL@@YAAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@AAV10@N@Z")
 extern const float g_rva01075350;
 
+void Rva005EEDA0WriteBase(const void *self, File *file, unsigned int *flags);
+
 namespace FXParticleSystem {
-void writeDefaultAlphaHeader(const void *self, File *file, unsigned int *flags);
 void writeINI_part2(File *file, unsigned int *flags);
 
 struct AlphaKeyWriteView {
@@ -106,7 +107,7 @@ private:
 // ?writeINI@?$DefaultModuleTemplate@$00@FXParticleSystem@@UBEXAAVFile@@I@Z
 void DefaultModuleTemplate<1>::writeINI(File &file, unsigned int flags) const
 {
-	writeDefaultAlphaHeader(this, &file, &flags);
+	Rva005EEDA0WriteBase(this, &file, &flags);
 	OutputStream stream(0x10);
 	for (unsigned int keyIndex = 0; keyIndex < 8; ++keyIndex) {
 		const AlphaKeyWriteView &key = alphaKeys_[keyIndex];

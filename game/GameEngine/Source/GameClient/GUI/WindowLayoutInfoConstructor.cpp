@@ -76,18 +76,3 @@ void LayoutFilename::set( const char *text, int length )
 	call.symbol = &__identifier( "?set@?$StringBase@D@@QAEXPBDH@Z" );
 	return ( ( ( MatchedBodyView * )( void * )this )->*call.member )( text, length );
 }
-
-// Rva003631D0LivingWorldEntryFind.cpp has a string class of its own, too.
-class Rva003631D0String
-{
-public:
-	~Rva003631D0String();
-};
-
-// ??1Rva003631D0String@@QAE@XZ absent-from-retail (only a jump; the retail body is matched under the name called here)
-Rva003631D0String::~Rva003631D0String()
-{
-	union { void ( *symbol )(); void ( MatchedBodyView::*member )(); } call;
-	call.symbol = &__identifier( "?releaseBuffer@?$StringBase@D@@AAEXXZ" );
-	( ( ( MatchedBodyView * )( void * )this )->*call.member )();
-}

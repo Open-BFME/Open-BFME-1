@@ -100,22 +100,3 @@ void BfmeThingEZG::bfmeGoEZG()
 		}
 	}
 }
-
-// Retail reaches this body as a Radar member; it never reads the radar itself.
-class Object;
-class MatchedBodyView {};
-extern "C" void __identifier( "?bfmeGoEZF@@YGXPAUBfmeArgEZF@@@Z" )() throw( ... );
-
-class Radar
-{
-public:
-	void notify00108A60( const Object *object );
-};
-
-// ?notify00108A60@Radar@@QAEXPBVObject@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
-void Radar::notify00108A60( const Object *object )
-{
-	union { void ( *symbol )(); void ( MatchedBodyView::*member )( const Object * ); } call;
-	call.symbol = &__identifier( "?bfmeGoEZF@@YGXPAUBfmeArgEZF@@@Z" );
-	( ( ( MatchedBodyView * )( void * )this )->*call.member )( object );
-}
