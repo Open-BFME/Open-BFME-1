@@ -28,3 +28,9 @@ int AptString::slotAt0C()
 {
 	return 0;
 }
+
+// RVA 0x008A98A0, slot 4.
+AptValue *AptString::slotAt10(int)
+{
+	return 0;
+}
