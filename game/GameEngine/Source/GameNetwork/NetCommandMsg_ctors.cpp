@@ -211,6 +211,7 @@ NetDisconnectPlayerCommandMsg::NetDisconnectPlayerCommandMsg() : NetCommandMsg()
 class NetDisconnectVoteCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectVoteCommandMsg();
 	NetDisconnectVoteCommandMsg();
 	UnsignedByte getSlot();
 	UnsignedInt getVoteFrame();
