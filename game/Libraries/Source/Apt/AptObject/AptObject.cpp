@@ -12,6 +12,8 @@ int g_bfmeRegisterClass1015 = 0;
 
 class Gen0089C880 { public: void handle(); };
 
+extern void (*g_bfmeFreeDWF)(void *);
+
 int AptObject::slotAt0C()
 {
 	return ((Rva0089CC10Object *)&m_members)->get() + m_interfaceCount;
@@ -60,4 +62,16 @@ void AptObject::slotAt3C()
 {
 	((Gen0089C880 *)&m_members)->handle();
 	slotAt40(0, 0);
+}
+
+void AptObject::slotAt40(AptValue **interfaces, int count)
+{
+	unsigned int index;
+	for (index = 0; index < m_interfaceCount; ++index)
+		m_interfaces[index]->Release();
+	g_bfmeFreeDWF(m_interfaces);
+	m_interfaceCount = (unsigned char)count;
+	m_interfaces = interfaces;
+	for (index = 0; index < m_interfaceCount; ++index)
+		m_interfaces[index]->AddRef();
 }

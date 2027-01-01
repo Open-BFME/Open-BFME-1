@@ -122,7 +122,7 @@ extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptObject@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
+extern "C" void __identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z")() throw(...);
 extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
 // retail 0x01136238: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
@@ -145,7 +145,7 @@ extern "C" void * __identifier("?g_bfmeVftVDW@@3PADA")[19] =
 	(void *)__identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z"),
 	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?slotAt3C@AptObject@@UAEXXZ"),
-	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
+	(void *)__identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z"),
 	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
 	(void *)__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")
 };
