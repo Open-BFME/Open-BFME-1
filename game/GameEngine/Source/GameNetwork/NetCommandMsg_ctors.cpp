@@ -380,6 +380,7 @@ NetAckStage1CommandMsg::NetAckStage1CommandMsg(NetCommandMsg *msg) : NetCommandM
 class NetWrapperCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetWrapperCommandMsg();
 	NetWrapperCommandMsg();
 
 	UnsignedByte *m_data;							// this+0x1C
