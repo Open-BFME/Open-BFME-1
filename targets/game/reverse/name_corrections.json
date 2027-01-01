@@ -29300,5 +29300,55 @@
   "after_sha256": "1a6a011d499234da3ab06ae871b7dc03ac3c3fc0172b1acd25d25ef0b68473bb",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "Fragment merge, not a rename. The removed fragment numbered the virtual at table offset 0x24 by index (slot9). The interpreter file already declares that slot on its view of the same class as rva008CDE50Slot24, and the moved handler at 0x008CD740 uses that declaration. Both are placeholders."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue.cpp",
+  "new_path": "game/GameEngine/Source/Common/Bfme5FiftyFour.cpp",
+  "old_name": "release",
+  "new_name": "bfmeBump",
+  "before_sha256": "72ea3442c0fd9750c75e6a68b545a24262b7c0416b516081ca81f39db81c8e11",
+  "after_sha256": "b4d2a8eeb41994acf16770974381a438d4ccbcd1319c3c7082412ba2afa41e57",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing across files. AptValue.cpp's release was renamed in place to AptValue::Release (0x008991E0, slot 1 of the table at VA 0x01135D68) when the file adopted AptValue.h. The paired name belongs to an unrelated file that lost a definition in the same range; no identifier there was renamed."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedFalseReturners.cpp",
+  "old_name": "idle",
+  "new_name": "BFME_FALSE_RETURNER",
+  "before_sha256": "72ea3442c0fd9750c75e6a68b545a24262b7c0416b516081ca81f39db81c8e11",
+  "after_sha256": "c45f212d9be0bce510a0566f86cbb4e69cd21afe8c151e135898f176dbb84672",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing across files. idle was AptValue.cpp's private declaration of slot 2; the file now uses AptValue.h, where that slot is slotAt08 (0x00891810). The paired name belongs to an unrelated file that lost a definition in the same range; no identifier there was renamed."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedNoops.cpp",
+  "old_name": "idle",
+  "new_name": "Rva007F0330Noop",
+  "before_sha256": "72ea3442c0fd9750c75e6a68b545a24262b7c0416b516081ca81f39db81c8e11",
+  "after_sha256": "ad0ca36d3bbbc400ffb8dd114114f7339c1937ab6029600eafcbca3e0080c537",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing across files. idle was AptValue.cpp's private declaration of slot 2; the file now uses AptValue.h, where that slot is slotAt08 (0x00891810). The paired name belongs to an unrelated file that lost a definition in the same range; no identifier there was renamed."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedNoops.cpp",
+  "old_name": "release",
+  "new_name": "Rva005A7600Noop",
+  "before_sha256": "72ea3442c0fd9750c75e6a68b545a24262b7c0416b516081ca81f39db81c8e11",
+  "after_sha256": "ad0ca36d3bbbc400ffb8dd114114f7339c1937ab6029600eafcbca3e0080c537",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing across files. AptValue.cpp's release was renamed in place to AptValue::Release (0x008991E0, slot 1 of the table at VA 0x01135D68) when the file adopted AptValue.h. The paired name belongs to an unrelated file that lost a definition in the same range; no identifier there was renamed."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/AptValue.cpp",
+  "new_path": "game/GameEngine/Source/Common/UnclaimedZeroReturners.cpp",
+  "old_name": "idle",
+  "new_name": "BFME_ZERO_RETURNER",
+  "before_sha256": "72ea3442c0fd9750c75e6a68b545a24262b7c0416b516081ca81f39db81c8e11",
+  "after_sha256": "1c565a5f93f00791d6f24a74f84e48e17722ea1fde011ff6c86fc4dc344b35fa",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "False pairing across files. idle was AptValue.cpp's private declaration of slot 2; the file now uses AptValue.h, where that slot is slotAt08 (0x00891810). The paired name belongs to an unrelated file that lost a definition in the same range; no identifier there was renamed."
  }
 ]
