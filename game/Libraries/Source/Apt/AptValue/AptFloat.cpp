@@ -44,3 +44,18 @@ AptValue *__cdecl Rva008A4EA0MakeFloat(float value)
 	}
 	return new AptFloat(value);
 }
+
+// RVA 0x008A4C00 is an out-of-line copy of the constructor, which the header
+// defines inline: retail had at least one caller that did not inline it.
+// That caller is not known. The function below stands in for it so that the
+// compiler emits the copy; inline expansion is off for its body only, and
+// the constructor's own body, defined in the header, still has the base
+// constructor and the registry insert inline.
+inline void *__cdecl operator new(unsigned int, void *storage) { return storage; }
+#pragma inline_depth(0)
+// ?emitAptFloatConstructor@@YAXPAXM@Z absent-from-retail
+void emitAptFloatConstructor(void *storage, float value)
+{
+	::new (storage) AptFloat(value);
+}
+#pragma inline_depth()

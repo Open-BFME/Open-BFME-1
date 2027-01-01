@@ -6034,3 +6034,26 @@ a local iterator initialized from _M_start. Limit
 Verify the two 32-byte copies at 0x0082B250 and 0x0082B270 as well as
 the 4578-byte selection caller. Recheck the link census because a
 matching caller alone does not prove which copy will be selected.
+
+### Apt value constructors: one inline form, and its out-of-line copies
+
+Two measured effects, VC7.1 with `/DNDEBUG /MD /EHsc`, in
+`game/Libraries/Source/Apt/AptValue.h` and the files under `AptValue/`.
+
+The base constructor sets the type bits in `m_flags`. Written through a
+local copy of the flags, it reproduces the inline copies in the integer,
+Boolean and float factories, but in the out-of-line string constructor at
+0x008A9B00 the flags land in EDX and the registry's count pointer in ECX,
+the reverse of retail (11 bytes differ, same size). Updating `m_flags`
+in place (`m_flags = ...; m_flags |= 0x40000000;`) reproduces all four.
+Why the local changes the allocation only in the out-of-line body is not
+established.
+
+Retail also has out-of-line copies of the three inline constructors
+(0x008A1110, 0x008995E0, 0x008A4C00, 101 bytes each) with the base
+constructor and the registry insert inline inside them. A caller defined
+under `#pragma inline_depth(0)` makes the compiler emit each copy, and the
+copy itself, defined in the header before the pragma, keeps its own
+inlining: all three are exact. The caller is a stand-in marked
+absent-from-retail; which retail function failed to inline them is not
+known. Verified in `AptValue/AptBoolean.cpp` and `AptValue/AptFloat.cpp`.
