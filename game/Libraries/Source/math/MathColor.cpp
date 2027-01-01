@@ -1,7 +1,6 @@
-// cl: /Igame/GameEngine/Source/Common
 #include "../WWVegas/WWMath/color.h"
 
-#include "debug.h"
+#include "../debug/debug_debug.h"
 
 RGBColor &RGBColor::operator=(const RGBColor &that)
 {

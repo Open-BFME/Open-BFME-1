@@ -1,4 +1,5 @@
 // cl: -Igame/Libraries/Source/WWVegas/WWMath
+#define MATH_REGION_WRITTEN_OUT
 #include "region.h"
 
 // Retail zeroes the six bounds in member order (0x0001B48E): six fldz/fstp

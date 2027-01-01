@@ -4,14 +4,10 @@
 // Object/Thing layouts come from the canonical headers. AIUpdateInterface+0x140
 // is m_path (name_oracle witness); path/node offsets come from this retail body.
 // queryAt001CF980 is the matched Object contract; slot 104 remains unnamed.
-// Coord3D inline operations reproduce coord3d.cpp; strict greater-than rejection
+// Strict greater-than rejection
 // preserves retail floating-point comparison including unordered inputs.
 // cl: /DNDEBUG /MD /Igame/Libraries/Source/WWVegas/WWMath /Igame/GameEngine/Source/GameLogic/Object
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-__forceinline Coord3D &Coord3D::operator+=(const Coord3DBase &v) { x+=v.x; y+=v.y; z+=v.z; return *this; }
-// The canonical headers supply the layout and operator declarations, but not
-// their inline bodies. Keep this caller's inline arithmetic local so the
-// out-of-line copies remain owned by coord3d.cpp.
 static __forceinline Coord3D &Rva000FE640Subtract(Coord3D &self, const Coord3DBase &v) { self.x-=v.x; self.y-=v.y; self.z-=v.z; return self; }
 static __forceinline Coord3D &Rva000FE640Scale(Coord3D &self, float s) { self.x*=s; self.y*=s; self.z*=s; return self; }
 static __forceinline float Rva000FE640Dot(const Coord3D &self, const Coord3DBase &v) { return self.x*v.x+self.y*v.y+self.z*v.z; }

@@ -5,7 +5,7 @@
 // /Ob1 and the WWMath include follow the matched sibling of the same class,
 // AIAttackMeleeApproachState_onEnter.cpp.
 // The Coord3D members the body calls (length, normalize, Scale, Add, -=, +=)
-// have visible noinline bodies: VC7.1 then proves `direction` never escapes,
+// have visible bodies. VC7.1 then proves `direction` never escapes,
 // shares one 12-byte slot for every direction value (retail sub esp,0x1C) and
 // schedules the unit-direction copy around the x87 radius math as retail does.
 // The two position54 -> m_goalPosition copies before Add are plain word copies:
@@ -24,16 +24,6 @@
 typedef bool Bool;
 typedef float Real;
 inline void Coord3D::set(float ax, float ay, float az) { x=ax; y=ay; z=az; }
-inline Coord3D &Coord3D::Sub2D(const Coord3DBase &p) {x-=p.x; y-=p.y; return *this;}
-inline __declspec(noinline) float Coord3D::length() const { return (float)sqrt(x*x+y*y+z*z); }
-inline __declspec(noinline) void Coord3D::normalize() {
- float len=(float)sqrt(x*x+y*y+z*z);
- if(len != 0.0f) { float scale=1.0f/len; x*=scale; y*=scale; z*=scale; }
-}
-inline __declspec(noinline) Coord3D &Coord3D::Scale(float scale) { x*=scale; y*=scale; z*=scale; return *this; }
-inline __declspec(noinline) Coord3D &Coord3D::Add(const Coord3DBase &that) { x+=that.x; y+=that.y; z+=that.z; return *this; }
-inline __declspec(noinline) Coord3D &Coord3D::operator-=(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
-inline __declspec(noinline) Coord3D &Coord3D::operator+=(const Coord3DBase &that) { x+=that.x; y+=that.y; z+=that.z; return *this; }
 
 
 enum NameKeyType {};

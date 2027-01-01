@@ -175,7 +175,6 @@ inline UnicodeString::~UnicodeString() { ((StringBase<wchar_t>*)this)->releaseBu
 #include "icoord.h"
 #include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "region.h"
-inline ICoord2D::ICoord2D() { }
 inline ICoord2D::ICoord2D(const ICoord2DBase &p) { x=p.x; y=p.y; }
 inline ICoord2D &ICoord2D::operator=(const ICoord2D &p) { x=p.x; y=p.y; return *this; }
 inline ICoord2D &ICoord2D::operator=(const ICoord2DBase &p) { x=p.x; y=p.y; return *this; }

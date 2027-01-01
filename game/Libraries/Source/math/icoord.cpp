@@ -1,7 +1,6 @@
-// cl: /Igame/GameEngine/Source/Common
 #include "../WWVegas/WWMath/icoord.h"
 
-#include "debug.h"
+#include "../debug/debug_debug.h"
 #include <math.h>
 
 ICoord2DBase &ICoord2DBase::operator=(const ICoord2DBase &that)

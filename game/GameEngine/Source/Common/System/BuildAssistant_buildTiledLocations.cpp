@@ -13,16 +13,6 @@
 #define DEBUG_ASSERTCRASH(condition, message) ((void)0)
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-__declspec(noinline) inline void Coord3D::normalize()
-{
-    float len = (float)sqrt(x * x + y * y + z * z);
-    if (len != 0.0f) {
-        float scale = 1.0f / len;
-        x *= scale;
-        y *= scale;
-        z *= scale;
-    }
-}
 
 class ThingTemplate;
 class Object;

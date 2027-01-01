@@ -308,7 +308,6 @@ public:
 
 // The body of the matched row 0x000B6CA0: with it visible the compiler knows the
 // call does not keep the vector's address.
-__declspec(noinline) inline Real Coord3D::length() const { return (Real)sqrt(x * x + y * y + z * z); }
 
 static __forceinline Bool canReach(Object *object, Object *target)
 {

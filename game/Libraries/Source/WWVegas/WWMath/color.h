@@ -11,6 +11,22 @@ struct RGBColor {
     void setFromInt(int color);
 };
 
+inline int RGBColor::getAsInt() const
+{
+    return ((int)(red * 255.0) << 16) |
+           ((int)(green * 255.0) << 8) |
+           (int)(blue * 255.0);
+}
+
+#ifndef MATH_COLOR_WRITTEN_OUT
+inline __declspec(noinline) void RGBColor::setFromInt(int color)
+{
+    red = ((color >> 16) & 0xff) / 255.0f;
+    green = ((color >> 8) & 0xff) / 255.0f;
+    blue = (color & 0xff) / 255.0f;
+}
+#endif
+
 bool operator==(const RGBColor &left, const RGBColor &right);
 bool operator!=(const RGBColor &left, const RGBColor &right);
 

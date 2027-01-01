@@ -1,4 +1,5 @@
 // cl: -Igame/Libraries/Source/WWVegas/WWMath -Igame/GameEngine/Source/Common
+#define MATH_COLOR_WRITTEN_OUT
 #include "color.h"
 
 // The game build emits RGBColor's conversions from the donor BaseType.h

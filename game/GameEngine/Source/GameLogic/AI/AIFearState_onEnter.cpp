@@ -2,7 +2,7 @@
 // AIFearState::onEnter, retail RVA 0x00189800 (456 bytes).
 // Hub ABI: docs/analysis/0x00172600.md. Geometry storage is 0x5C bytes;
 // copy at 000FFD10 and cleanup at 000FFCA0 use the same local +2C.
-// Normalizer body below is the existing coord3d.cpp implementation (79 bytes),
+// MathCoord3D.h supplies the 79-byte normalize body,
 // visible but not inlined: its actual non-escaping behavior lets VC7.1 discard
 // dead direction.x/y stores. Both normalizer and this caller byte-match.
 // Native coordinate copy and getMachineOwner()->getAI() recover register
@@ -29,15 +29,7 @@ private: _STL::bitset<N> bits;
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
-inline __declspec(noinline) void Coord3D::normalize() {
- float len=(float)sqrt(x*x+y*y+z*z);
- if(len != 0.0f) { float scale=1.0f/len; x*=scale; y*=scale; z*=scale; }
-}
 
-inline Coord3D &Coord3D::Scale(float scale) { x*=scale; y*=scale; z*=scale; return *this; }
-inline Coord3D &Coord3D::Add(const Coord3DBase &that) { x+=that.x; y+=that.y; z+=that.z; return *this; }
-inline Coord3D &Coord3D::Sub(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
-inline Coord3D &Coord3D::Sub(const Coord3DBase &left, const Coord3DBase &right) { x=left.x-right.x; y=left.y-right.y; z=left.z-right.z; return *this; }
 
 extern "C" void __identifier("??0GeometryInfo@@QAE@ABV0@@Z")() throw(...);
 extern "C" void __identifier("??1Rva000FFCA0@@QAE@XZ")() throw(...);

@@ -6057,3 +6057,36 @@ copy itself, defined in the header before the pragma, keeps its own
 inlining: all three are exact. The caller is a stand-in marked
 absent-from-retail; which retail function failed to inline them is not
 known. Verified in `AptValue/AptBoolean.cpp` and `AptValue/AptFloat.cpp`.
+
+### Coord2D float constants and section placement
+
+With MSVC 7.1 `/O2 /GR- /EHsc-`, MathCoord2D.cpp matched instruction bytes
+but used two external globals for zero and one. Placing its local constants
+together also contradicted retail data at the length estimate. Using
+`0.0f`, `1.0f` and `0.25f` directly emitted individual `__real@` references
+at the same six relocation sites. All six kept the same retail targets.
+Using a named static zero instead produced conflicting section bases.
+Check both the instruction bytes and the referenced sections before using
+this transformation elsewhere. See
+`targets/game/reverse/identity_evidence/math-library.md`.
+
+### Keeping Coord3D subtraction inline at one call site
+
+For MSVC 7.1 /O2 /Ob1, ordinary inline visibility of Coord3D::operator-=
+made AIAttackMeleeHordeApproachTargetState::computePath at 0x00182F70
+emit an extra call and shrink from 1,107 bytes to 1,083. Forcing expansion
+globally changed four other callers. Selecting __forceinline just in
+AIAttackMeleeHordeApproachTargetState_computePath.cpp restored both expanded
+subtractions and the 1,107-byte body. Other consumers use ordinary inline.
+The shared definition is in game/Libraries/Source/math/MathCoord3D.h.
+
+### Coord3D normalization in shared headers
+
+In the MSVC 7.1 /O2 Math header trial, keeping normalize() visible with
+__declspec(noinline) preserved the 79-byte body at 0x000FB930. The callers
+at 0x0016E9C0 and 0x0016EE00 shrank from 669 to 613 bytes with that call.
+Selecting __forceinline in those two units restored the two expanded bodies.
+At 0x002705D0 even the visible out-of-line definition changed the x87 operands
+at +0x5B in a 783-byte caller. Including only the declarations in that unit
+restored the retail instructions. See MathCoord3D.h and the three game sources
+named for those caller addresses.

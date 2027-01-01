@@ -88,16 +88,6 @@ static __forceinline void inverseTransform(const Matrix3D &matrix, const Vector3
 	inverseRotateVector(matrix, diff, out);
 }
 
-inline __declspec(noinline) void Coord3D::normalize()
-{
-	float len = (float)sqrt(x * x + y * y + z * z);
-	if (len != Rva00C75350Zero) {
-		float scale = g_bfmeDefaultBU / len;
-		x *= scale;
-		y *= scale;
-		z *= scale;
-	}
-}
 
 class ParticleSystemZA
 {

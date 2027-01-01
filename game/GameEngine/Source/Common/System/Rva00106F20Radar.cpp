@@ -4,7 +4,9 @@ public:
 	void computeAspect(float *xRatio, float *yRatio);
 
 private:
+	#define MATH_COORD3D_DECLARATIONS_ONLY
 	#include "../../../../Libraries/Source/math/MathCoord3D.h"
+	#undef MATH_COORD3D_DECLARATIONS_ONLY
 
 
 	struct Region3D

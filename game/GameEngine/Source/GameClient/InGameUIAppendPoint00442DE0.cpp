@@ -4,22 +4,6 @@
 #include <math.h>
 #include <new>
 #include "../../../Libraries/Source/math/MathCoord3D.h"
-// Matched normalize body (RVA 0x000FB930, 79 bytes), kept out of line but visible.
-// Select-any COMDAT: a strong definition would collide in the link with the
-// inline copies in AIAttackMeleeApproachState_computePath.cpp,
-// AIAttackMeleeHordeApproachTargetState_computePath.cpp,
-// AIFearState_onEnter.cpp,
-// others.
-inline __declspec(noinline) void Coord3D::normalize()
-{
-    float len = (float)sqrt(x * x + y * y + z * z);
-    if (len != 0.0f) {
-        float scale = 1.0f / len;
-        x *= scale;
-        y *= scale;
-        z *= scale;
-    }
-}
 
 // Retail 0x00442DE0..0x00442F6D: complete thiscall body, ret 8, point passed by value.
 // Address-qualified owner and method: no matched caller proves an InGameUI name.

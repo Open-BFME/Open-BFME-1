@@ -13,7 +13,6 @@
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 // Static, so no COMDAT copy competes with the retail Coord3D::sub in coord3d.cpp.
 static __forceinline void subCoord(Coord3D &v, const Coord3DBase *that) { v.x -= that->x; v.y -= that->y; v.z -= that->z; }
-__declspec(noinline) inline bool Coord3D::equals(const Coord3DBase &that) const { return x == that.x && y == that.y && z == that.z; }
 
 class BfmeStringArgBase
 {

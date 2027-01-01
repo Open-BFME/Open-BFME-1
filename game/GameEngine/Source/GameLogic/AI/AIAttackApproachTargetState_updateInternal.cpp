@@ -4,8 +4,6 @@
 // Retail 0x001827C0, 1398 bytes. Natural Coord3D direction copy with the inline Coord3D::Scale body visible
 // (its COMDAT equals the retail 0x0014FFD0 body); calls without a matching typed pin go through their ILT names.
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D &Coord3D::operator+=(const Coord3DBase &v) {x+=v.x; y+=v.y; z+=v.z; return *this;}
-inline Coord3D &Coord3D::Scale(float s) {x*=s; y*=s; z*=s; return *this;}
 
 #include "../../../Include/Common/Enums/StateReturnType.h"
 #include "../../../Include/Common/Enums/WeaponSlotType.h"

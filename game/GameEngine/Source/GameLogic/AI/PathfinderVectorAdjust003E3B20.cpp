@@ -9,8 +9,6 @@
 #undef private
 #undef Coord3D
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
-inline void Coord3D::add(const Coord3DBase *c) {x+=c->x;y+=c->y;z+=c->z;}
 
 // Independently witnessed ILTs: layer 1BEC20; contact 272800; position
 // 1C0010; world-to-cell 3D7EC0; layer cell 3FBB20; override 087A80.

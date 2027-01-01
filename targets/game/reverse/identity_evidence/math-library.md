@@ -86,3 +86,191 @@ carry new object paths for length_estimate_factor and bfmeOne. Section review
 still reports the pre-existing overlap at VA 0x01083B6C in the Coord3D object.
 The type and size review sets are unchanged. These checks cover object bytes
 and relocation targets only.
+
+## Standalone Math archive
+
+WorldBuilder verifies Sin, Cos, Tan, ACos, ASin, deg2rad and rad2deg from
+the same Trig.cpp as the game. The five trig exports at editor RVAs
+0x00119710 through 0x00119750 have the same ordering as the game at
+0x00873910 through 0x00873950. Both calls in the game's Coord2D::toAngle
+reach 0x00873940. The existing Libraries/Include/Lib/trig.h declares all
+seven functions. Keeping the intact unit under Libraries/Source/math is a
+structural inference. Neither image establishes its original directory.
+
+Open-BFME-2 e2e99959 places the free wrappers in
+Code/Libraries/Source/WWVegas/WWMath/wwmath.cpp and the conversions in
+Code/GameEngine/Source/Common/System/Trig.cpp. Its neighboring coord2d.cpp
+uses literal bounds and calls ACos. BFME2-Rebuild d4b755ce has no named
+ACos in src/Code/Libraries/Source/WWVegas/WWMath/wwmath.cpp. Zero Hour's
+GeneralsMD/Code/Libraries/Include/Lib/BaseType.h also uses literal bounds.
+Its GameEngine trig tables do not describe these BFME 1 wrappers.
+
+WorldBuilder records Libraries/Source/debug/debug_debug.cpp. The existing
+BFME 1 Debug declaration now lives in the corresponding debug_debug.h,
+following the Zero Hour header stem. Common/debug.h forwards to it for
+engine callers. This preserves the stream slots used here and makes no
+new claim about the full Debug layout.
+
+On ee60381c95 the seven archive sources verified against 177 game rows
+and 81 WorldBuilder rows. Four additional game consumers of Common/debug.h
+verified together with Math. The scoped reloc_ledger.py comparison kept
+all 86 compiler sites, kinds and targets. Of 177 rows, 173 have distinct
+compiler placements. Two Tan aliases and one each for Coord2D::SetZero and
+ICoord2D inequality account for the difference. All 30 referenced object
+sections verified after the literal repair. The earlier overlap cleared.
+
+Run `py -3 tools/component_link.py math` on Windows. The map accounts for
+all seven members of math.lib. Only CRT symbols remain external to Math.
+This tests the directory's archive, not every user of these types elsewhere
+in the game.
+
+Before the inline header repair, the public API had a separate gap. Of the 206
+retail type exports counted above, 167 have external definitions in the
+archive. A consumer using the library headers supplied seven more through
+inline or implicit special members. Calling the remainder with MSVC 7.1
+`/O2 /MD` and linking against math.lib and the CRT left 32 unresolved
+symbols. These are 18 Coord3D operations, six Region3D members, three
+IRegion2D members, two Region2D members, two RGBColor conversions and
+the default ICoord2D constructor. The game ledger records 28 of these in
+GameEngine, three Region3D special members in taintmanager_impl.cpp and
+the ICoord2D constructor in WWMath/W3DGadgetTextEntryDraw.cpp.
+
+Trig.cpp has no such dependency. A consumer including only trig.h linked
+and ran all seven functions with just the Trig object selected from
+math.lib. Its only undefined symbols were __CIacos, __CIasin and __fltused.
+
+## WorldBuilder evidence for the shared inline methods
+
+The editor and game export the same 32 decorated names. Follow the E9 at
+each editor export to its body. In 22 bodies, the uninitialized-coordinate
+report passes a filename and line number. The filename is pushed directly
+or loaded into EBX and pushed after the line number. The other ten bodies
+do not give that evidence. The editor's assertion code is editor-specific.
+
+The first path is `z:\lotr\code\libraries\source\math\MathCoord3D.h`.
+The second is `z:\lotr\code\libraries\include\rts\../../source/math/math.h`.
+The table gives the first assertion line for each member.
+
+| Header | Member | Line |
+| --- | --- | ---: |
+| MathCoord3D.h | length, lengthSqr | 372, 377 |
+| MathCoord3D.h | add, scale, equals | 413, 431, 436 |
+| MathCoord3D.h | GetLength, GetLengthSqrd2D | 466, 496 |
+| MathCoord3D.h | operator+=, operator-=, operator* | 533, 544, 576 |
+| MathCoord3D.h | Add, Sub(one vector), Sub(two vectors) | 650, 672, 683 |
+| MathCoord3D.h | Scale, Normalize, Sub2D | 694, 725, 759 |
+| math.h | Region2D width, height | 320, 326 |
+| math.h | IRegion2D width, height | 394, 400 |
+| math.h | Region3D width, height | 459, 465 |
+
+The current BFME 1 emitters use select-any COMDATs for all 32 methods.
+The ledger still names the objects that supply the verified copies. Prior
+repairs d5043e1658, 9b63caec5f and fb1c1bba08 document the duplicate symbols
+from out-of-line Coord3D definitions. The MathCoord3D.h view here retains
+the Coord3DBase subobject and class key used by the game exports. The region
+view retains the existing scalar bounds. WWMath/region.h now forwards to
+math/math.h. Include the latter from its parent directory so the compiler
+can still resolve the CRT's angle-bracket math.h.
+
+Open-BFME-2 e2e99959 records 30 of the 32 under Code/Libraries/Source/WWVegas/WWMath
+in coord3d.cpp, region.cpp and color.cpp. Its equals and ICoord2D constructor
+copies come from other units. BFME2-Rebuild d4b755ce uses inline operations in
+include/Common/Coord3D.h and include/Common/Region3D.h. These support the
+shared use of the types. The header locations above come from BFME 1.
+
+With MSVC 7.1 /O2 /MD, taking all 22 member addresses from math/math.h
+emitted 22 bodies with the same code and relocations as the verified game
+providers. At that stage the consumer probe resolved 196 of 206 type exports.
+The ten remaining references were ICoord2D's default constructor, Region3D's
+default and copy constructors, destructor and zero, IRegion2D assignment,
+Coord3D::zero and normalize, and RGBColor::getAsInt and setFromInt.
+
+Scoped builds verified 1,114 rows in 335 game units and 105 editor rows.
+The four affected cleanup groups have 17 unwind-state-proven labels after
+eh_state_pins.py. The two reloc_ledger.py runs have identical sites, kinds
+and targets for 3,642 compiler references. Both have eight section conflicts
+and one contradicted section across this larger set of consumers.
+
+## Final ten header definitions
+
+The headers provide the ten operations inline. The game ledger retains the
+verified emitters, including the three Region3D special members in the
+TaintManager object. None of those objects are needed to link a Math consumer.
+The locations follow the existing game declarations. The editor confirms the
+member identities but supplies no assertion path for these ten bodies.
+
+| Members | Game target RVAs | Editor body RVAs |
+| --- | --- | --- |
+| ICoord2D default constructor | 00083360 | 0001AA54 |
+| Region3D default and copy constructors | 000BEC80, 000BEC90 | 0001B856, 0001B870 |
+| Region3D destructor and zero | 0006B0C0, 000BEC60 | 0001B86F, 0001B48E |
+| IRegion2D assignment | 007E6D90 | 0001B039 |
+| Coord3D normalize and zero | 000FB930, 00083340 | 00015481, 000156C9 |
+| RGBColor getAsInt and setFromInt | 0008E050, 00083370 | 0001BBE7, 0001BC2D |
+
+WorldBuilder has eight verified rows in this group. Its constructors write
+initialization markers. The game default constructors return the receiver
+without writing fields. Each image exports the Region3D destructor as a
+single RET. The editor RGB getter reads the three floats at offsets 0, 4 and
+8 and converts the scaled channels to integers. The game getter uses the
+double constant 255.0 and three calls to __ftol2. Zero Hour GeneralsMD
+Libraries/Include/Lib/BaseType.h and Open-BFME-2 e2e99959 WWMath/color.cpp
+agree on the packing order. The latter's region.cpp and BFME2-Rebuild
+d4b755ce include/Common/Region3D.h also support the empty special members.
+The game preserves the existing field layout and the native four-word
+assignment used by the zone manager.
+
+At ee60381c95 with these edits, MSVC 7.1 /O2 /MD emitted all 32 formerly
+unavailable members in the standalone harness. Each had the same instructions
+and relocation symbols as its game provider. A separate link required every
+decorated symbol in the 206-export type set with /INCLUDE. Its map selected
+166 from math.lib and 40 from the consumer's inline or implicit members,
+including the Coord3D destructor available in both. The seven free trig
+functions are tested separately from this count. This is a link coverage
+measurement. The initial executable ran 45 behavior checks.
+
+Scoped builds covered 1,895 game rows in 413 units and 112 WorldBuilder rows.
+The unwind-map checker confirmed the 23 cleanup labels in the five affected
+sources. The final ten methods preserved all 6,267 compiler relocation sites,
+kinds and targets. Both scoped relocation reports have 13 section conflicts
+and one contradicted section. These checks cover the standalone archive and
+its consumers. Whole-game link status remains unknown.
+
+## Coord2D copy assignments
+
+The retail exports establish separate identities for two identical 19-byte
+copies. WorldBuilder also exports both. The entries below are body RVAs.
+
+| Assignment | Game ordinal | Game RVA | Editor ordinal | Editor RVA |
+| --- | ---: | --- | ---: | --- |
+| Coord2D | 606 | 007E5A00 | 608 | 00016009 |
+| Coord2DBase | 607 | 007E59C0 | 609 | 00015E27 |
+
+Both copy x and y at offsets 0 and 4 and return the destination. Neither
+has callees or relocations. The exports identify Coord2D as a class and
+Coord2DBase as a struct. See coord-classes.md for the class-key evidence.
+Open-BFME-2 e2e99959 Code/Libraries/Source/WWVegas/WWMath/coord2d.cpp
+also copies these fields, but its ledger folds the two assignments at
+005CFBC2. That placement does not transfer. BFME2-Rebuild d4b755ce
+include/Common/Coord2D.h and Zero Hour GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
+do not establish the BFME 1 export identities.
+
+With MSVC 7.1 /O2 /MD, taking typed member pointers in a public client
+emitted two pick-any copies. The original MathCoord2D.cpp definitions
+were exclusive and caused two LNK2005 errors followed by LNK1169. Merely
+declaring both assignments for ordinary consumers changed the verified
+STLport copy loop in LivingWorldEyeTower::DoXfer at 0060CFE0. Instead the
+written-out declarations export both members and their definitions are
+inline. This retains both library bodies as pick-any COMDATs and leaves
+ordinary consumers' implicit assignments intact. The COMDAT choice is
+a reconstruction decision. Both the client and archive emit the same bytes.
+
+The standalone Math link uses /OPT:NOICF as in link_cycle.py. Otherwise
+link.exe folds the identical bodies to one address even after LNK2005
+is fixed. The test checks both emitted copies and requires exactly one
+map entry per operator at distinct addresses. The expanded harness passed
+99 checks. The separate 206-symbol link selected both copies from math.lib
+at distinct addresses. The scoped rebuild passed 1,123 game rows across
+337 sources and 112 editor rows. All 3,747 compiler relocation sites,
+kinds and targets were unchanged. The smaller scope had eight section
+conflicts and one contradicted section before and after the change.

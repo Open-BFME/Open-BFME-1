@@ -6,13 +6,6 @@
 // readable body of ?calculateZones@PathfindZoneManager@@QAEXPAPAVPathfindCell@@QAVPathfindLayer@@ABUIRegion2D@@@Z: game/GameEngine/Source/GameLogic/AI/AIPathfind.cpp
 
 #include "region.h"
-// Same native aggregate copy used by region.cpp, visible to this caller.
-inline IRegion2D &IRegion2D::operator=(const IRegion2D &that)
-{
-    struct BoundsWords { int x_min, y_min, x_max, y_max; };
-    *(BoundsWords *)this = *(const BoundsWords *)&that;
-    return *this;
-}
 
 class PathfindCell;
 struct LayerRecord403EC0;

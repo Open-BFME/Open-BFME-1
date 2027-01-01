@@ -1,22 +1,10 @@
-// cl: /Igame/GameEngine/Source/Common
 #include "MathCoord3D.h"
 
-#include "debug.h"
+#include "../debug/debug_debug.h"
 #include <math.h>
 
-// BridgeBehaviorHandleObjectsOnDie.cpp emits the inline and generated members.
-// An out-of-line copy of these eleven Coord3D members would be an exclusive duplicate:
-// operator*, operator-=, Add, GetLength, GetLengthSqrd2D, Normalize, normalize,
-// Scale, both Sub and equals. Each row lives with a retail-verified inline
-// COMDAT emitter. GetLength2D stays here as an inline definition (Normalize2D
-// inlines it).
-//
-// operator+=(const Coord3DBase &) joins them: retail 0x00148730 (33 bytes) is
-// the same three-add pick-any body that the inline definitions emit, and an
-// exclusive out-of-line copy here made the link keep a strong definition ahead
-// of three identical COMDATs (the `duplicates` blocker on
-// AI/AIAttackApproachTargetState_updateInternal.cpp).  Its row now lives with
-// that inline emitter; nothing here defines it.
+// MathCoord3D.h supplies the shared inline members. Keep their verified
+// COMDAT copies in callers to avoid duplicate out-of-line definitions.
 
 Coord3D::Coord3D(const Coord2D &that)
 {

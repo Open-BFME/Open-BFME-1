@@ -8,7 +8,6 @@
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 #include <math.h>
 
-inline float Coord3D::GetLength() const { float xv = x; float yv = y; float zv = z; return (float)sqrt(xv * xv + yv * yv + zv * zv); }
 // This view keeps the inlined length and difference off the names of the retail
 // Coord3D::GetLength2D and Coord3D::sub bodies in coord3d.cpp.
 struct BeaconPathCoord3D : public Coord3D
@@ -18,13 +17,6 @@ struct BeaconPathCoord3D : public Coord3D
 	// ?beaconSub@BeaconPathCoord3D@@QAEXPBUCoord3DBase@@@Z absent-from-retail
 	void beaconSub(const Coord3DBase *v) { x -= v->x; y -= v->y; z -= v->z; }
 };
-inline float Coord3D::GetLengthSqrd2D() const { float xv = x; float yv = y; return xv * xv + yv * yv; }
-inline float Coord3D::lengthSqr() const { return z * z + y * y + x * x; }
-inline float Coord3D::operator*(const Coord3DBase &v) const { return x * v.x + y * v.y + z * v.z; }
-inline Coord3D &Coord3D::operator-=(const Coord3DBase &v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
-inline float Coord3D::Normalize() { float len = GetLength(); float s = 1.0f / len; x *= s; y *= s; z *= s; return len; }
-inline void Coord3D::add(const Coord3DBase *v) { x += v->x; y += v->y; z += v->z; }
-inline void Coord3D::scale(float s) { x *= s; y *= s; z *= s; }
 
 #include "../../../Include/Common/ScalarTypes.h"
 

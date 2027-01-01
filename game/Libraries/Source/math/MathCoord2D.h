@@ -4,8 +4,8 @@ struct Coord3DBase;
 
 struct Coord2DBase {
 #ifdef MATH_COORD2D_WRITTEN_OUT
-    Coord2DBase &operator=(const Coord2DBase &that);
-
+    // Both the game and WorldBuilder export the two copy assignments.
+    __declspec(dllexport) Coord2DBase &operator=(const Coord2DBase &that);
 #endif
     float x;
     float y;
@@ -20,7 +20,7 @@ public:
     Coord2D();
     Coord2D(const Coord2D &that);
     Coord2D(float x, float y);
-    Coord2D &operator=(const Coord2D &that);
+    __declspec(dllexport) Coord2D &operator=(const Coord2D &that);
 #else
     Coord2D() {}
     Coord2D(const Coord2D &that) { x = that.x; y = that.y; }

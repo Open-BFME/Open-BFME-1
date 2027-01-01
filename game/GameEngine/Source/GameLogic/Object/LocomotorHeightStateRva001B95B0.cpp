@@ -12,7 +12,6 @@
 #pragma intrinsic(sqrt)
 inline Coord2D &Coord2D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; return *this; }
 inline float Coord2D::length() const { return (float)sqrt(x*x+y*y); }
-inline Coord3D &Coord3D::Sub(const Coord3DBase &p) { x-=p.x; y-=p.y; z-=p.z; return *this; }
 inline float Coord3D::GetLength2D() const
 {
     float x_value = x;

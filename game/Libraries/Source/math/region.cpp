@@ -1,7 +1,6 @@
-// cl: /Igame/GameEngine/Source/Common
-#include "../WWVegas/WWMath/region.h"
+#include "math.h"
 
-#include "debug.h"
+#include "../debug/debug_debug.h"
 #include "../WWVegas/WWMath/icoord.h"
 
 extern "C" void _ReadWriteBarrier();

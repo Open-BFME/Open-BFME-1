@@ -4,7 +4,10 @@
 // literal "CritterDesync: requestMeleeApproachPath1" at VA 010B9758.
 // Offset view is deliberately address-derived; no unverified class layout.
 // Five-argument hub and two-argument terrain contract: docs/analysis/0x003e9720.md.
+// Seeing normalize() here changes the x87 operands in the distance check.
+#define MATH_COORD3D_DECLARATIONS_ONLY
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
+#undef MATH_COORD3D_DECLARATIONS_ONLY
 #include <math.h>
 // coord3d.cpp owns ??0Coord3D@@QAE@ABV0@@Z and ??4Coord3DBase@@QAEAAU0@ABU0@@Z
 // as out-of-line definitions; giving them COMDAT copies here would collide.

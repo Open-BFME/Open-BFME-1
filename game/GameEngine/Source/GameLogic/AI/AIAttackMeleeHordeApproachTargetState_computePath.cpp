@@ -10,23 +10,16 @@
 // The Coord3D members, the gap helper and isSamePosition have visible bodies:
 // VC7.1 schedules the caller around them as retail does.
 
+// Both vector subtractions in this /Ob1 caller are expanded in retail.
+#define MATH_COORD3D_FORCE_SUB_ASSIGN
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
+#undef MATH_COORD3D_FORCE_SUB_ASSIGN
 #include <math.h>
 extern "C" void __identifier("?slowDoesPathExistRva003EDF90@Pathfinder@@QAE_NPAVObject@@PBUCoord3D@@1W4ObjectID@@@Z")() throw(...);
 typedef bool Bool;
 typedef float Real;
 inline void Coord3D::set(float ax, float ay, float az) { x=ax; y=ay; z=az; }
-inline Coord3D &Coord3D::Sub2D(const Coord3DBase &p) {x-=p.x; y-=p.y; return *this;}
-inline __declspec(noinline) float Coord3D::GetLength() const { return (float)sqrt(x*x+y*y+z*z); }
-inline __declspec(noinline) void Coord3D::normalize() {
- float len=(float)sqrt(x*x+y*y+z*z);
- if(len != 0.0f) { float scale=1.0f/len; x*=scale; y*=scale; z*=scale; }
-}
-inline __declspec(noinline) Coord3D &Coord3D::Scale(float scale) { x*=scale; y*=scale; z*=scale; return *this; }
-inline __declspec(noinline) Coord3D &Coord3D::Add(const Coord3DBase &that) { x+=that.x; y+=that.y; z+=that.z; return *this; }
-inline __declspec(noinline) Coord3D &Coord3D::Sub(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
 __forceinline Coord3D &Coord3D::operator*=(float scale) { x*=scale; y*=scale; z*=scale; return *this; }
-__forceinline Coord3D &Coord3D::operator-=(const Coord3DBase &that) { x-=that.x; y-=that.y; z-=that.z; return *this; }
 
 #include "Common/Enums/KindOfType.h"
 #include "Common/Enums/PathfindLayerEnum.h"

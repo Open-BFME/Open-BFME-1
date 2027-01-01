@@ -18,9 +18,6 @@
 #include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #define _OPERATOR_NEW_DEFINED_
 #include "WWMath/matrix3d.h"
-inline Coord3D& Coord3D::Sub(const Coord3DBase &p) {x-=p.x; y-=p.y; z-=p.z; return *this;}
-inline void Coord3D::scale(float a) {x*=a;y*=a;z*=a;}
-inline void Coord3D::add(const Coord3DBase *p) {x+=p->x;y+=p->y;z+=p->z;}
 
 class Call00230BF0 {};
 template<class T> __forceinline T method230BF0(void (*raw)()) {

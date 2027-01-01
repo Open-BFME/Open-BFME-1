@@ -9,7 +9,11 @@ struct ICoord2DBase {
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct ICoord2D : public ICoord2DBase {
+#ifdef MATH_COORD2D_WRITTEN_OUT
     ICoord2D();
+#else
+    ICoord2D() {}
+#endif
     ICoord2D(const ICoord2DBase &that);
     ICoord2D(int x, int y);
 

@@ -1,20 +1,14 @@
-// cl: /Igame/GameEngine/Source/Common
 #define MATH_COORD2D_WRITTEN_OUT
 #include "MathCoord2D.h"
-#include "debug.h"
+#include "../debug/debug_debug.h"
 #include "MathCoord3D.h"
+#include "../../Include/Lib/trig.h"
 
 #include <math.h>
 
-extern float ACos(float);  // Lib/trig.h, defined in Trig.cpp (retail 0x00873940)
-
-// Retail's toAngle clamps the cosine against named globals rather than
-// literals: 0x01075350 (0.0f), 0x0109BF3C (-1.0f) and 0x01075334 (1.0f).
-extern const float g_rva01075350;
-
-extern float g_bfmeDefaultBU;
-
-Coord2DBase &Coord2DBase::operator=(const Coord2DBase &that)
+// Clients taking either assignment's address emit an identical inline copy.
+// Export the library copies as pick-any COMDATs so both can coexist.
+inline Coord2DBase &Coord2DBase::operator=(const Coord2DBase &that)
 {
     x = that.x;
     y = that.y;
@@ -56,7 +50,7 @@ Coord2D::Coord2D(int x, int y)
     this->y = (float)y;
 }
 
-Coord2D &Coord2D::operator=(const Coord2D &that)
+inline Coord2D &Coord2D::operator=(const Coord2D &that)
 {
     x = that.x;
     y = that.y;
@@ -177,10 +171,6 @@ Coord2D &Coord2D::Negate()
     return *this;
 }
 
-static const float one = 1.0f;
-static const float zero_value = 0.0f;
-static const float length_estimate_factor = 0.25f;
-
 // Select-any COMDAT: a strong definition would collide in the link with the
 // inline copies in AIGroupMoveInfantry00156C60.cpp,
 // AIGroupMoveVehicles00158A40.cpp,
@@ -189,8 +179,8 @@ static const float length_estimate_factor = 0.25f;
 inline __declspec(noinline) void Coord2D::normalize()
 {
     float len = (float)sqrt(x * x + y * y);
-    if (len != g_rva01075350) {
-        float scale = one / len;
+    if (len != 0.0f) {
+        float scale = 1.0f / len;
         x *= scale;
         y *= scale;
     }
@@ -202,7 +192,7 @@ float Coord2D::Normalize()
     float x_value = x;
     float y_value = y;
     float len = (float)sqrt(x_value * x_value + y_value * y_value);
-    float scale = one / len;
+    float scale = 1.0f / len;
     x *= scale;
     y *= scale;
     return len;
@@ -213,9 +203,9 @@ float Coord2D::GetLengthEstimate() const
     float ax = fabs(x);
     float ay = fabs(y);
     if (ax > ay) {
-        return ax + length_estimate_factor * ay;
+        return ax + 0.25f * ay;
     }
-    return ay + length_estimate_factor * ax;
+    return ay + 0.25f * ax;
 }
 
 Coord2D &Coord2D::Rotate(float sine, float cosine)
@@ -240,14 +230,14 @@ Coord2D &Coord2D::Rotate(Coord2D &coord, float sine, float cosine)
 inline __declspec(noinline) float Coord2D::toAngle() const
 {
     const float len = length();
-    if (len == g_rva01075350)
-        return g_rva01075350;
+    if (len == 0.0f)
+        return 0.0f;
 
     const float c = x / len;
     // bound it in case of numerical error
-    const float bounded = c < -1.0f ? -1.0f : (c > g_bfmeDefaultBU ? 1.0f : c);
+    const float bounded = c < -1.0f ? -1.0f : (c > 1.0f ? 1.0f : c);
 
-    return y < g_rva01075350 ? -ACos(bounded) : ACos(bounded);
+    return y < 0.0f ? -ACos(bounded) : ACos(bounded);
 }
 
 Coord2D &Coord2D::Rotate(float angle)

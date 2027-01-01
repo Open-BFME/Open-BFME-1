@@ -45,8 +45,6 @@ extern "C" void __identifier("?bfmeRelativeAngleTo@Thing@@QBEMPBUCoord3D@@@Z")(v
 #pragma intrinsic(memcpy)
 static inline void subLocal(Coord3D &a, const Coord3DBase *that) {a.x-=that->x;a.y-=that->y;a.z-=that->z;}
 static inline float dotLocal(const Coord3D &a, const Coord3DBase &that) {float v=a.x*that.x;v=v+a.z*that.z;v=v+a.y*that.y;return v;}
-inline void Coord3D::add(const Coord3DBase *that) {x+=that->x;y+=that->y;z+=that->z;}
-inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
 
 class Pathfinder {
 public:

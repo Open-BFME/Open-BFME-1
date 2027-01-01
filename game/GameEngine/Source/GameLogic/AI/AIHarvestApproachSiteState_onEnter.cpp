@@ -30,7 +30,6 @@
 
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
-inline Coord3D &Coord3D::Scale(float n) {x*=n;y*=n;z*=n;return *this;}
 
 class LocomotorSet
 {

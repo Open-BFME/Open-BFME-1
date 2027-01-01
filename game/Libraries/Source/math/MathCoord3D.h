@@ -101,3 +101,156 @@ public:
     Coord3D &Sub2D(const Coord3DBase &that);
     Coord3D &Sub2D(const Coord3DBase &left, const Coord3DBase &right);
 };
+
+// The editor writes its members out and calls its checked length() at 0x15066.
+// Some game sources include this class inside a local type or use a
+// conflicting single-precision C declaration of sqrt.
+#if !defined(MATH_COORD3D_WRITTEN_OUT) && !defined(MATH_COORD3D_DECLARATIONS_ONLY)
+// Declaring only sqrt avoids changing overload resolution for unrelated CRT calls.
+extern "C" double __cdecl sqrt(double);
+
+// WorldBuilder's uninitialized-coordinate checks name MathCoord3D.h.
+// Keep the two length expressions in their respective retail x87 orders.
+inline __declspec(noinline) float Coord3D::length() const
+{
+    return (float)sqrt(x * x + y * y + z * z);
+}
+
+inline float Coord3D::lengthSqr() const
+{
+    return z * z + y * y + x * x;
+}
+
+inline void Coord3D::add(const Coord3DBase *that)
+{
+    x += that->x;
+    y += that->y;
+    z += that->z;
+}
+
+inline void Coord3D::scale(float scale)
+{
+    x *= scale;
+    y *= scale;
+    z *= scale;
+}
+
+inline bool Coord3D::equals(const Coord3DBase &that) const
+{
+    return x == that.x && y == that.y && z == that.z;
+}
+
+inline float Coord3D::GetLength() const
+{
+    float xv = x;
+    float yv = y;
+    float zv = z;
+    return (float)sqrt(xv * xv + yv * yv + zv * zv);
+}
+
+inline float Coord3D::GetLengthSqrd2D() const
+{
+    float xv = x;
+    float yv = y;
+    return xv * xv + yv * yv;
+}
+
+inline Coord3D &Coord3D::operator+=(const Coord3DBase &that)
+{
+    x += that.x;
+    y += that.y;
+    z += that.z;
+    return *this;
+}
+
+#ifdef MATH_COORD3D_FORCE_SUB_ASSIGN
+__forceinline
+#else
+inline
+#endif
+Coord3D &Coord3D::operator-=(const Coord3DBase &that)
+{
+    x -= that.x;
+    y -= that.y;
+    z -= that.z;
+    return *this;
+}
+
+inline float Coord3D::operator*(const Coord3DBase &that) const
+{
+    return x * that.x + y * that.y + z * that.z;
+}
+
+inline Coord3D &Coord3D::Add(const Coord3DBase &that)
+{
+    x += that.x;
+    y += that.y;
+    z += that.z;
+    return *this;
+}
+
+inline Coord3D &Coord3D::Sub(const Coord3DBase &that)
+{
+    x -= that.x;
+    y -= that.y;
+    z -= that.z;
+    return *this;
+}
+
+inline Coord3D &Coord3D::Sub(const Coord3DBase &left, const Coord3DBase &right)
+{
+    x = left.x - right.x;
+    y = left.y - right.y;
+    z = left.z - right.z;
+    return *this;
+}
+
+inline Coord3D &Coord3D::Scale(float scale)
+{
+    x *= scale;
+    y *= scale;
+    z *= scale;
+    return *this;
+}
+
+inline float Coord3D::Normalize()
+{
+    float len = GetLength();
+    float factor = 1.0f / len;
+    x *= factor;
+    y *= factor;
+    z *= factor;
+    return len;
+}
+
+inline Coord3D &Coord3D::Sub2D(const Coord3DBase &that)
+{
+    x -= that.x;
+    y -= that.y;
+    return *this;
+}
+
+inline void Coord3D::zero()
+{
+    x = 0.0f;
+    y = 0.0f;
+    z = 0.0f;
+}
+
+// The game computes the length here. The editor calls its checked length().
+#ifdef MATH_COORD3D_FORCE_NORMALIZE
+__forceinline
+#else
+inline __declspec(noinline)
+#endif
+void Coord3D::normalize()
+{
+    float len = (float)sqrt(x * x + y * y + z * z);
+    if (len != 0.0f) {
+        float scale = 1.0f / len;
+        x *= scale;
+        y *= scale;
+        z *= scale;
+    }
+}
+#endif

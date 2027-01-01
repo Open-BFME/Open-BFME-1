@@ -14,14 +14,14 @@
 // Existing ILTs provide the query, path check, preparation, and adjustment
 // calls. Object+0xBC and AI data+0xD0 remain address-derived field offsets.
 #include <math.h>
+#define MATH_COORD3D_FORCE_NORMALIZE
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
+#undef MATH_COORD3D_FORCE_NORMALIZE
 inline void Coord3D::set(const Coord3DBase *p) {x=p->x;y=p->y;z=p->z;}
 static inline void subLocal(Coord3D &d, const Coord3DBase *p) {d.x-=p->x;d.y-=p->y;d.z-=p->z;}
 static inline float getLength2DLocal(const Coord3D &d) {float a=d.x,b=d.y;return (float)sqrt(a*a+b*b);}
 static inline float getLengthLocal(const Coord3D &d) {float a=d.x*d.x; a+=d.y*d.y;a+=d.z*d.z;return (float)sqrt(a);}
 static inline float normalizeLocal(Coord3D &d) {float len=getLengthLocal(d);float inv=1.0f/len;d.x*=inv;d.y*=inv;d.z*=inv;return len;}
-inline void Coord3D::scale(float s) {x*=s;y*=s;z*=s;}
-__forceinline void Coord3D::normalize() {float len=(float)sqrt(x*x+y*y+z*z);if(len!=0.0f){float inv=1.0f/len;x*=inv;y*=inv;z*=inv;}}
 class Receiver {};
 extern void j_0003a391();
 extern void j_0004a327();
