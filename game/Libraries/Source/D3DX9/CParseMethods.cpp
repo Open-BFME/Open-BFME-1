@@ -431,4 +431,12 @@ namespace D3DXShader
         *ppNode = *pArray;
         return pType;
     }
+
+    // ?CParse::IsScalar present-unmatched (enables intra-TU edx-preservation in EvalUint)
+    int CParse::IsScalar(CNode *pNode)
+    {
+        if (!pNode || pNode->m_type != 9)
+            return 0;
+        return pNode->m_u10 == 0;
+    }
 }
