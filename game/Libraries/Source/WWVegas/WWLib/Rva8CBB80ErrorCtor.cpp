@@ -4,7 +4,7 @@
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GRva008A6410HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
-extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeGetOrCreateDefault@Rva008A78D0Owner@@QAEPAXHPAPAX@Z")() throw(...);
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
@@ -85,7 +85,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot09, Rva00899F00Base, "?value@Rva008994A0True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, Rva00899F00Base, "?bfmeGetOrCreateDefault@Rva008A78D0Owner@@QAEPAXHPAPAX@Z" )
 	BFME_TABLE_SLOT( tableSlot11, Rva00899F00Base, "?rva008A4960@Rva8CBB80Derived@@UAE_NPAXPAVRva8CBB80FieldString@@PAVRva8CD130Value@@@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Rva00899F00Base, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot12, Rva00899F00Base, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899F00Base, "??_GRva008A6410HeaderedDeleting@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, Rva00899F00Base, "?Rva008918B0Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot15, Rva00899F00Base, "?process@Rva00899460Object@@QAEXXZ" )

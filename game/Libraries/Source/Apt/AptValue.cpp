@@ -100,3 +100,9 @@ bool AptValue::slotAt2C(int, int, int)
 {
 	return false;
 }
+
+// RVA 0x008918A0, slot 12.
+void AptValue::slotAt30()
+{
+	delete this;
+}

@@ -12,7 +12,7 @@ extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A370Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A490Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A4A0Noop@@YAXXZ")() throw(...);
-extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
@@ -88,7 +88,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot09, BfmeBaseKind17, "?slotAt24@AptValue@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, BfmeBaseKind17, "?Init@CComModule@@QAEJPAX0@Z" )
 	BFME_TABLE_SLOT( tableSlot11, BfmeBaseKind17, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
-	BFME_TABLE_SLOT( tableSlot12, BfmeBaseKind17, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot12, BfmeBaseKind17, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, BfmeBaseKind17, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, BfmeBaseKind17, "?Rva008918B0Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot15, BfmeBaseKind17, "?Rva008918C0Noop@@YAXXZ" )
@@ -153,7 +153,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot25, BfmeBaseKind17, "?value@Rva008994A0True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot26, BfmeBaseKind17, "?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z" )
 	BFME_TABLE_SLOT( tableSlot27, BfmeBaseKind17, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
-	BFME_TABLE_SLOT( tableSlot28, BfmeBaseKind17, "?apply@Rva008918A0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot28, BfmeBaseKind17, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot29, BfmeBaseKind17, "??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot30, BfmeBaseKind17, "?Rva008918B0Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( tableSlot31, BfmeBaseKind17, "?process@Rva00899460Object@@QAEXXZ" )

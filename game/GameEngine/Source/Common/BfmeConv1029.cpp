@@ -126,7 +126,7 @@ extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
-extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008CBAA0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
@@ -151,7 +151,7 @@ extern "C" void * bfmeVftTB[19] =
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
-	(void *)__identifier("?apply@Rva008918A0@@QAEXXZ"),
+	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva008CBAA0HeaderedDeleting@@UAEPAXI@Z"),
 	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
@@ -174,7 +174,7 @@ extern "C" void * bfmeVftTG[19] =
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?lookup@Rva008A73E0Properties@@QAEPAURva00899560Value@@PAXPBUString008A73E0@@@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
-	(void *)__identifier("?apply@Rva008918A0@@QAEXXZ"),
+	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva008CBB50HeaderedDeleting@@UAEPAXI@Z"),
 	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
@@ -197,7 +197,7 @@ extern "C" void * bfmeVft1029A[19] =
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
-	(void *)__identifier("?apply@Rva008918A0@@QAEXXZ"),
+	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z"),
 	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),

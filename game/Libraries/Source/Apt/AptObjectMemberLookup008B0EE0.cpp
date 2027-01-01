@@ -9,7 +9,7 @@ extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
-extern "C" void __identifier("?apply@Rva008918A0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?apply@Rva008D29A0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?apply@Rva008D2A10@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?apply@Rva008D2A80@@QAEXXZ")() throw(...);
