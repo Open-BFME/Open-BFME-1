@@ -3,7 +3,7 @@
 // thiscall on the unit-timing state at 0x012F08A0; sole caller is
 // GameLogic::startNewGame (0x00395B6B) after the enable-byte test.
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct SYSTEMTIME
 {

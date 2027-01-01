@@ -39,7 +39,7 @@ class SpecialPowerTemplate;
 class CommandButton;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The retail SpecialPower name table identifies 0x71 as SPECIAL_EAT.
 enum SpecialPowerType

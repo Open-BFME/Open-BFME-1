@@ -11,7 +11,7 @@ extern "C" float sqrt(float value);
 
 extern const float g_rva01075350;
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct IdRecord002DD390
 {

@@ -112,7 +112,7 @@ struct BfmeOwnerVOK { void bfmeClearVOK(); };
 struct Gen_0043F5D0 { void bfmeClear(); };
 struct Gen_0043FBB0 { void bfmeClear(); };
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct MoveHint0043AAD0
 {

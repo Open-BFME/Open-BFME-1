@@ -37,7 +37,7 @@
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/GameCommon.h
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 // Reused from the matched game/GameEngine/Source/Common/Rva006187D0MoveArmyToPosition.cpp
 class GameMessage

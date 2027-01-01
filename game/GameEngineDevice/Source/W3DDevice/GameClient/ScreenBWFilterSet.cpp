@@ -222,7 +222,7 @@ enum FilterModes
 	FM_VIEW_BW_GREEN_AND_WHITE = 3
 };
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 class ScreenBWFilter
 {

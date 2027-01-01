@@ -98,7 +98,7 @@ extern ScriptEngine *TheScriptEngine;
 extern TerrainLogic *TheTerrainLogic;
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/TerrainLogic.h
 class Waypoint

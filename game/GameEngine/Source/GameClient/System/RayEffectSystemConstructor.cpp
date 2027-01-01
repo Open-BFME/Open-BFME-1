@@ -28,7 +28,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot08, SubsystemInterface, "?unidentifiedSlot08@SubsystemInterface@@UAEXH@Z" )
 };
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct RayEffectData
 {

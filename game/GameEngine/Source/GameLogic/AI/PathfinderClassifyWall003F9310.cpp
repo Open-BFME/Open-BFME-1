@@ -8,7 +8,7 @@
 #include "ascii_string.h"
 #include "../../../Include/Common/ScalarTypes.h"
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct IRegion2D { ICoord2D lo, hi; };
 

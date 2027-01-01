@@ -22,7 +22,7 @@
 // body is repeated here, as in W3DViewRotateCameraOneFrameBfme.cpp, because
 // retail keeps EDX live across the calls.
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 typedef float Real;
 typedef int Int;

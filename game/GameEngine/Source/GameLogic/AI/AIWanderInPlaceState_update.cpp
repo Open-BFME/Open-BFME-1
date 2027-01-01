@@ -24,7 +24,7 @@ __forceinline long fast_float2long_round(float value)
 
 #define REAL_TO_INT_FLOOR(x) (fast_float2long_round((float)floor((double)(x))))
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Object;
 

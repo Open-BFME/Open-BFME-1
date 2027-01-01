@@ -15,7 +15,7 @@ public:
 	UnicodeString(const UnicodeString &that);
 	void __cdecl format(UnicodeString format, ...);
 };
-#include "../../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 #pragma pointers_to_members(full_generality, single_inheritance)
 enum CommandSourceType { CMD_FROM_PLAYER = 0, CMD_FROM_SCRIPT, CMD_FROM_AI };

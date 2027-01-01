@@ -44,7 +44,7 @@ int GetGameLogicRandomValue(int lo, int hi, char *file, int line);
 
 enum { PATHFIND_CELL_SIZE = 10 };
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 // Same STLport configuration as the other Object views that spell
 // setModelConditionState (PreorderCreate_onBuildComplete.cpp,

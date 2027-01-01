@@ -54,7 +54,7 @@ template<> __declspec(dllimport) inline bool StringBase<unsigned short>::isEmpty
 // Coord3D: shared header/view; no private copy.
 #define COORD3D_VIEW_INLINE
 #define COORD3D_VIEW_INLINE_ONLY
-#include "Lib/Coord3D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../../../Include/Common/ScalarTypes.h"
 
@@ -79,7 +79,7 @@ extern "C" FILE *__identifier("?TheCRCParameterCheck@@3PAVCRCParameterCheck@@A")
 // Logic random log switch (data ledger 0x00A03745).
 
 
-#include "Lib/Coord2D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord2D.h"
 
 #include "../../../../../Include/Common/ObjectID.h"
 

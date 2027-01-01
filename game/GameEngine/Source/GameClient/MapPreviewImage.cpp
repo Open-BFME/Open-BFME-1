@@ -54,7 +54,7 @@ public:
  ~Rva0044F4D0() { if(ptr) ptr->Release_Ref(); }
 private: TextureClass *ptr;
 };
-#include "../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 struct Region2D {Coord2D lo,hi;};
 #include "../../../Libraries/Include/Lib/ICoord2D.h"
 class Image {

@@ -8,7 +8,7 @@
 
 #include "../../../../Libraries/Source/WWVegas/WWMath/vector3.h"
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 class Dict;
 
 // Declaration-only vtable slices, as in W3DTerrainLogicGetLayerHeight.cpp.

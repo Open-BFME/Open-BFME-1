@@ -91,7 +91,7 @@ void BfmeOwnerZE::bfmeCloseZE(void *unused)
 	m_bfmeWinZE->bfmeDoneZE();
 }
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class GeometryInfo
 {

@@ -11,7 +11,7 @@
 // waypoint +4 to +0x10, returning this.
 
 #include "../../../../Libraries/Source/string/StringBase.h"
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"

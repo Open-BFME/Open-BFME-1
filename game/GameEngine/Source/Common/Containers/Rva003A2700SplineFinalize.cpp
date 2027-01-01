@@ -14,7 +14,7 @@
 #include <vector>
 #include "vector3.h"
 #include <d3dx8math.h>
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The matched 0x003A14C0, inlined here with `imported` false. Its D3DX branch
 // folds away but still decides the frame: the output escapes through it.

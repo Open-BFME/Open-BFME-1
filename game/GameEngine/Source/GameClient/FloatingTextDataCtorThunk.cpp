@@ -25,7 +25,7 @@ public:
 
 extern DisplayStringManager *TheDisplayStringManager;
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class FloatingTextData
 {

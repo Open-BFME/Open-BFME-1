@@ -10,7 +10,7 @@
 
 
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 // Retail's call lands on the incremental-link ILT 0x0001A36B, rowed as ?j_0001a36b@@YAXXZ
 // and jumping to the matched body this TU only declares. symbols.csv pins the
 // name below at that ILT, but a pin is an address, not a definition, so bind the

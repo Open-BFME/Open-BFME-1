@@ -12,7 +12,7 @@
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 template <unsigned N> class BitFlags
 {
 	_STL::bitset<N> bits;

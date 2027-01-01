@@ -11,7 +11,7 @@ typedef int CommandSourceType;
 // Preserve the retail source value without assigning a disputed enum identity.
 enum { RETAIL_COMMAND_SOURCE_2 = 2 };
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Object;
 

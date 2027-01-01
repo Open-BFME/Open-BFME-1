@@ -183,7 +183,7 @@ Rva003B6680::Rva003B6680(const Rva003B6680 &other)
 // Rva003B6680 above. The explicit Coord3D copy preserves the +0x10 cursors.
 // Donor: Open BFME 2 StlportCapturedBoneVectorCopy.cpp (0x00166110).
 #include <vector>
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 extern int R2Data010EC764;
 
 // Existing retail allocation specialization and empty-allocator accessor.

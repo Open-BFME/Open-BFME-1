@@ -4,7 +4,7 @@ public:
 	void computeAspect(float *xRatio, float *yRatio);
 
 private:
-	#include "../../../../Libraries/Include/Lib/Coord3D.h"
+	#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 
 	struct Region3D

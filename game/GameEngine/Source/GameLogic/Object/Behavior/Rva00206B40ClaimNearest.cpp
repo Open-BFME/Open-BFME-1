@@ -20,7 +20,7 @@
 #include <math.h>
 #pragma intrinsic(sqrt)
 
-#include "Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Overridable
 {

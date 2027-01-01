@@ -2,7 +2,7 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS
 // stlport
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 #include <algorithm>
 
 // Payload mapping: targets/game/reverse/identity_evidence/003b3560-nested-payload-copy.md

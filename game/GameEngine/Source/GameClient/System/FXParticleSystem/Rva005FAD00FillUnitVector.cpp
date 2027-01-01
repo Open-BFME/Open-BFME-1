@@ -17,7 +17,7 @@ extern float GetGameClientRandomValueReal( float low, float high,
 extern const float g_rva01075350;
 extern float g_bfmeDefaultBU;
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 
 static char kRetailFile[] =

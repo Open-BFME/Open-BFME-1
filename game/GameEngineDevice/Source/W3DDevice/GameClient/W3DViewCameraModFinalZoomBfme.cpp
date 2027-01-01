@@ -22,7 +22,7 @@ public:
 
 #define BFME_W3D_SLOT(n) virtual void slot##n() = 0;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct WaypointXY
 {

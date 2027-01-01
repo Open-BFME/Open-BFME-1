@@ -4,7 +4,7 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 #define BFME_UNUSED_VIRTUALS_16(prefix) \
 	virtual void prefix##0() = 0; virtual void prefix##1() = 0; \

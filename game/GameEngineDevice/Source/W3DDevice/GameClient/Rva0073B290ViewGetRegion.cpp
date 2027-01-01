@@ -5,7 +5,7 @@
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Region3D
 {

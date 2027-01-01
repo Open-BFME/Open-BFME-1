@@ -12,7 +12,7 @@
 
 #include <stddef.h>
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../Include/Common/ScalarTypes.h"
 
 typedef unsigned int ObjectID;

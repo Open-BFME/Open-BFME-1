@@ -242,7 +242,7 @@ private:
 extern GameLogic *TheGameLogic;
 extern AI *TheAI;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class AITNGuardMachine : public StateMachine
 {

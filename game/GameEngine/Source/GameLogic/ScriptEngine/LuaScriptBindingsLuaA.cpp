@@ -12,7 +12,7 @@ unsigned Rva00990030Lookup( lua_State *range, int index );
 
 #define _bfmeString10CF498 "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\ScriptEngine\\LuaScriptEngine.cpp"
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 extern "C" void __identifier("?aiBfmeCommand3A@AICommandInterface@@QAEXW4CommandSourceType@@@Z")() throw(...);
 class Rva002E9F70CommandIface

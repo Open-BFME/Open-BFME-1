@@ -95,7 +95,7 @@ private:
 	Parameter *m_parms[12];
 };
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 struct BreezeInfo
 {

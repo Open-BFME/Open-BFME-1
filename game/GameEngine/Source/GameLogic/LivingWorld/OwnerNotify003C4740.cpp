@@ -2,7 +2,7 @@
 // stlport
 #include <vector>
 #include "ascii_string.h"
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 class Gen003BD8D0Built;
 class Gen003BD7D0Node { public: Gen003BD8D0Built *build(); char m_00[0xc]; float m_0c; float m_10; };
 class Rva003BF540 { public: Gen003BD7D0Node *find(int); };

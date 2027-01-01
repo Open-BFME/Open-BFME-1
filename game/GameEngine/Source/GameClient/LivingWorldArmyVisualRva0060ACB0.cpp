@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /O2 /Ob2 /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWDebug /Igame/Libraries/Include
 
-#include "Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 #include "ascii_string.h"
 #include "vector3.h"
 

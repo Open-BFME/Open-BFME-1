@@ -11,7 +11,7 @@ extern "C" float __cdecl sinf(float);
 extern "C" __declspec(dllimport) double floor(double x);
 extern "C" __declspec(dllimport) double ceil(double x);
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 

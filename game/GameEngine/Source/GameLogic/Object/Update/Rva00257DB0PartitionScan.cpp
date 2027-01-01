@@ -30,7 +30,7 @@
 #include "../../../../Include/Common/Enums/KindOfType.h"
 #include "../../../../Include/Common/Enums/IterOrderType.h"
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Overridable
 {

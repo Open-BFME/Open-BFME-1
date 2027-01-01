@@ -18,7 +18,7 @@
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The embedded scalar field at this+0x2448.  The ledger spells its two entry
 // points on two different address-derived classes, so both are declared here

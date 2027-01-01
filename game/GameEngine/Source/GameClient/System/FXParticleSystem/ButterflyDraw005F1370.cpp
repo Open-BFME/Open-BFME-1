@@ -13,7 +13,7 @@
 #include "vector2.h"
 #include "vector3.h"
 #include "vector4.h"
-#include "Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Rva005C30A0Owner {
   public:

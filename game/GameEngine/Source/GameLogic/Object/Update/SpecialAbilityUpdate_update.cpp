@@ -9,7 +9,7 @@
 // Its legacy integer return is consumed as AL, exactly as retail requires.
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
  class SpecialAbilityUpdate;
 enum CommandSourceType { DummyCommand002AA9D0 }; enum SpecialPowerType { DummyPower002AA9D0 };
 class AICommandInterface {public:void aiIdle(CommandSourceType);};

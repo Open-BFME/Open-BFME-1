@@ -25,7 +25,7 @@ __forceinline long fast_float2long_round(float value)
 
 
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 class Object;
 class Waypoint;

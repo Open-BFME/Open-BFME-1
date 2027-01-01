@@ -16,7 +16,7 @@ enum KindOfType
 
 typedef unsigned int ObjectID;
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct BFMEDamageInfoInput
 {

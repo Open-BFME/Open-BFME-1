@@ -216,7 +216,7 @@ private:
 	volatile unsigned int m_field2c;
 };
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 __declspec(novtable) class AITNGuardMachine : public StateMachine
 {

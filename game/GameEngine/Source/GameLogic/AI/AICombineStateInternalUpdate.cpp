@@ -18,7 +18,7 @@
 #include "../../../Include/Common/Enums/StateReturnType.h"
 #include "../command_source_type.h"
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class Gen_000ED3B0
 {

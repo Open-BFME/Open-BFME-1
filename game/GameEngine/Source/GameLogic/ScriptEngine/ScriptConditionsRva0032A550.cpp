@@ -22,7 +22,7 @@ extern const float g_rva01075350;
 
 class Object;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The constructor lives at retail 0x00324540 (R3ScalarFieldConstructors.cpp).
 struct Rva00324540

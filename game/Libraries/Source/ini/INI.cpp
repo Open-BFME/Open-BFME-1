@@ -12,8 +12,8 @@
 #include "ascii_string.h"
 #include "Common/INIException.h"
 #include "../file/TextFile.h"
-#include "../../Include/Lib/Coord2D.h"
-#include "../../Include/Lib/Coord3D.h"
+#include "../math/MathCoord2D.h"
+#include "../math/MathCoord3D.h"
 #include "../../Include/Lib/ICoord2D.h"
 
 typedef int Int;

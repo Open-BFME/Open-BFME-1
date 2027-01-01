@@ -23,7 +23,7 @@
 
 extern "C" AsciiString rva0060E7F0(int marker);
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 class Vector3
 {

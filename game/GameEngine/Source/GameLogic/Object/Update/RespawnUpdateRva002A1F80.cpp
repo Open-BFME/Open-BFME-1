@@ -19,7 +19,7 @@ typedef BitFlags<320> BfmeConditionFlags;
 class Player;
 #include "../../../../Include/Common/Enums/DisabledType.h"
 class Object;
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 class ExitInterface {public:
  virtual void slot00(); virtual void slot04(); virtual void slot08(Object*,int);
  virtual void slot0c();virtual void slot10();virtual void slot14();virtual void slot18();virtual void slot1c();virtual void slot20();virtual void slot24(Coord3D*,bool);

@@ -24,7 +24,7 @@ public:
 	virtual void notifyFired() = 0;
 };
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // upstream source: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp
 // The four tail fields are BFME additions absent from the later Generals header;

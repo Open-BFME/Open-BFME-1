@@ -11,7 +11,7 @@
 // stores first (9-byte residue).
 // cl: /DNDEBUG /MD /GX- /O2 /Ob2
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class View;
 extern View *TheTacticalView;

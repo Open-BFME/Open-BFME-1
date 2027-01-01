@@ -52,7 +52,7 @@ typedef UnsignedInt DrawableID;
 
 #include "../../Include/Common/ScalarTypes/WideChar.h"
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 struct ICoord2D { Int x, y; };
 struct IRegion2D { Int loX, loY, hiX, hiY; };
 

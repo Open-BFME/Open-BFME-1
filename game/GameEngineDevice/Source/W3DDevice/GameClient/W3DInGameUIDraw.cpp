@@ -91,7 +91,7 @@ class Matrix3D
 	Real Row[3][4];
 };
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../../GameEngine/Include/Common/Enums/PathfindLayerEnum.h"
 

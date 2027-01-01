@@ -18,7 +18,7 @@
 
 
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // ?isMoving: retail body 0x00278830 (99 B, still the gen dump
 // ?d_00278830@@YAXXZ) reached from every caller through the 5-byte ILT row

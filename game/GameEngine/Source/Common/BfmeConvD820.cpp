@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHs-c-
 // Convert 0x0026D820: GameLogic findObjectByID + Coord3D + this-adj -8.
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class Object
 {

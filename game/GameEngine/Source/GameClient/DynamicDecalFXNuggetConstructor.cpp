@@ -15,7 +15,7 @@ struct RGBColor
 	volatile Real blue;
 };
 
-#include "../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/FXList.h
 class FXNugget

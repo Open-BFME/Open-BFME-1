@@ -12,7 +12,7 @@
 
 
 
-#include "../../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // The condition-change notification is Object's own member: the call goes
 // through ILT 0x0002191D, whose thunk jumps to

@@ -14,7 +14,7 @@ public:
 
 typedef BitFlags<0xC0> KindOfMaskType;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #define BFME_HAVE_COORD3D
 #include "../../GameLogic/Object/object.h"

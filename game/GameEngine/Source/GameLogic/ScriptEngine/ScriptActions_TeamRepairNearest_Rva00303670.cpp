@@ -25,7 +25,7 @@ class Player;
 class Team;
 class PartitionManager;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 template <size_t NUMBITS>
 class BitFlags

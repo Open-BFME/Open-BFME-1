@@ -16,7 +16,7 @@ extern void j_0003b741(); extern void j_00001ece(); extern void j_00016f86(); ex
 extern void j_0000268a(); extern void j_0001079e(); extern void j_00021ff3();
  extern void j_0003aa6c(); extern void j_0004066f(); extern void j_00046a33();
 template<class M> inline M member006B7E70(void (*fn)()) { union { void(*f)(); M m; } u; u.f=fn; return u.m; }
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 struct WaveInfo006B7E70 { int format; void *data; unsigned size; int rate,bits,channels; unsigned extra[3]; };
 struct SampleFile006B7E70 { char pad00[8]; WaveInfo006B7E70 info; int m_rva006B5900Word2c; };
 extern "C" AsciiString __identifier("?TheEmptyString@AsciiString@@2V1@A");
