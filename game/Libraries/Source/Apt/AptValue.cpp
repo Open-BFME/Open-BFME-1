@@ -65,3 +65,9 @@ bool AptValue::slotAt14()
 {
 	return false;
 }
+
+// RVA 0x00891840, slot 6.
+int AptValue::slotAt18()
+{
+	return 0;
+}
