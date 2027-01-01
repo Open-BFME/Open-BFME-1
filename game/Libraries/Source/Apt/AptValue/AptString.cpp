@@ -82,14 +82,15 @@ struct AptStringObjectView
 	AptValue *m_indirect;
 };
 
-// 0x01338748: the Apt stack, defined in Rva00C6DCC0StaticInit.cpp.
+// 0x01338748: the Apt stack, defined in Rva00C6DCC0StaticInit.cpp. Only the
+// count is declared: these bodies reproduce retail when the array at
+// 0x01338750 is read as a location of its own, not as a member.
 struct Rva008AE770Stack
 {
 	int m_count;
-	int m_rva0133874C;
-	AptValue **m_rva01338750;
 };
 extern Rva008AE770Stack Rva008AE770TheStack;
+#define APT_STACK_VALUES (*(AptValue ***)((char *)&Rva008AE770TheStack + 8))
 
 // 0x013379BC: the undefined value.
 extern AptValue *g_bfmeFallbackDB;
@@ -99,7 +100,7 @@ extern AptValue *g_bfmeFallbackDB;
 AptString *rva008A9E20CodepointStringValue(AptValue *value)
 {
 	Rva008AE770Stack &stk = Rva008AE770TheStack;
-	AptValue **args = stk.m_rva01338750;
+	AptValue **args = APT_STACK_VALUES;
 	int index = args[stk.m_count - 1]->toInteger();
 	unsigned int type = value->m_flags & 0x3f;
 	AptValue *source = value;
@@ -135,4 +136,210 @@ AptString *rva008A9E20CodepointStringValue(AptValue *value)
 			return obj;
 		}
 	}
+}
+
+extern "C" int __cdecl sprintf(char *, const char *, ...);
+
+// 0x0089E680 sets a string from text. The body is still filed under a
+// placeholder class.
+class BfmeStrVKI
+{
+public:
+	void bfmeSetVKI(const char *text);
+};
+
+// A string built from text through 0x0089E680, with nothing stored first.
+class AptTextString
+{
+public:
+	AptTextString(const char *text) { ((BfmeStrVKI *)this)->bfmeSetVKI(text); }
+	~AptTextString()
+	{
+		EAStringData *old = m_data;
+		if (--old->refCount == 0)
+			g_rva01337A30AllocPair->free(old);
+	}
+	EAStringData *m_data;
+};
+
+// RVA 0x008A9F70: the code point at an index of a UTF-8 string, in decimal,
+// as a new string value.
+AptString *rva008A9F70CodepointStringValue(AptValue *value) {
+    Rva008AE770Stack& stk = Rva008AE770TheStack;
+    AptValue** args = APT_STACK_VALUES;
+    int index = args[stk.m_count - 1]->toInteger();
+    unsigned int type = value->m_flags & 0x3f;
+    AptValue *source = value;
+    if (type != 1) source = ((AptStringObjectView *)value)->m_indirect;
+    const BfmeUtf8Cursor0089F810 *cursor = (const BfmeUtf8Cursor0089F810 *)&((AptString *)source)->m_string;
+    if (index < 0) {
+        return (AptString *)g_bfmeFallbackDB;
+    } else {
+    const unsigned char *p = cursor->after(index);
+    if (!p) return (AptString *)g_bfmeFallbackDB;
+    unsigned char c = *p;
+    int code;
+    if (c <= 0x7f) code = c;
+    else if ((c & 0xe0) == 0xc0) {
+        code = c & 0x1f;
+        code <<= 6;
+        code |= p[1] & 0x3f;
+    } else if ((c & 0xf0) == 0xe0) {
+        unsigned char b1 = p[1];
+        unsigned char b2 = p[2];
+        code = c & 0x0f;
+        code <<= 6;
+        code |= b1 & 0x3f;
+        code <<= 6;
+        code |= b2 & 0x3f;
+    } else {
+        unsigned char b1 = p[1];
+        unsigned char b2 = p[2];
+        unsigned char b3 = p[3];
+        code = c & 7;
+        code <<= 6;
+        code |= b1 & 0x3f;
+        code <<= 6;
+        code |= b2 & 0x3f;
+        code <<= 6;
+        code |= b3 & 0x3f;
+    }
+    char buffer[8];
+    sprintf(buffer, "%d", code);
+    {
+    AptTextString result(buffer);
+    AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
+    if (obj) {
+        (*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
+        obj->queueRelease();
+        if (*(EAStringData **)&obj->m_string != sharedEmptyString012D5298())
+            ((BfmeStrVKK *)&obj->m_string)->bfmeTruncVKK(0);
+    } else {
+        AptString *fresh = new AptString;
+        obj = fresh;
+    }
+    obj->m_string = *(EAStringC *)&result;
+    return obj;
+    }
+    }
+}
+
+class Rva8CD130String;
+class Rva8CD130Value
+{
+public:
+	void getName(Rva8CD130String *output);
+};
+
+// A string value off the free list, emptied, or a new one.
+static __forceinline AptString *acquireString()
+{
+	AptString *result;
+	AptString *obj = (*(AptString **)&g_rva01338478NodeHead);
+	if (obj)
+	{
+		(*(AptString **)&g_rva01338478NodeHead) = obj->m_next;
+		obj->queueRelease();
+		if (*(EAStringData **)&obj->m_string != sharedEmptyString012D5298())
+			((BfmeStrVKK *)&obj->m_string)->bfmeTruncVKK(0);
+		result = obj;
+	}
+	else
+	{
+		AptString *fresh = new AptString;
+		result = fresh;
+	}
+	return result;
+}
+
+// An argument, counted from the top of the stack.
+#define APT_STACK_ARGUMENT(index) (APT_STACK_VALUES[Rva008AE770TheStack.m_count - (index)])
+
+// RVA 0x008AA420: the text between two indices, negative ones counted from
+// the end.
+AptString *sliceValue008AA420(Rva8CD130Value *value, int count)
+{
+	EAStringC text;
+	int start = -1;
+	int length = 9999999;
+	if (!count)
+		return (AptString *)g_bfmeFallbackDB;
+	if (count >= 1)
+		start = APT_STACK_ARGUMENT(1)->toInteger();
+	if (count >= 2)
+		length = APT_STACK_ARGUMENT(2)->toInteger();
+	value->getName((Rva8CD130String *)&text);
+	int total = text.bfmeUtf8Length();
+	if (start < 0)
+		start += total;
+	if (length < 0)
+		length += total;
+	if (start < 0)
+		start = 0;
+	if (length < 0)
+		length = 0;
+	if (start >= total)
+		start = total;
+	if (length >= total)
+		length = total;
+	EAStringC result;
+	result = text.utf8Mid0089FBC0(start, length - start);
+	AptString *obj = acquireString();
+	obj->m_string = result;
+	return obj;
+}
+
+// RVA 0x008AAB20: the text from an index for a count.
+AptString *substringValue008AAB20(Rva8CD130Value *value, int count)
+{
+	EAStringC text;
+	int start = -1;
+	int length = 9999999;
+	if (!count)
+		return (AptString *)g_bfmeFallbackDB;
+	if (count >= 1)
+		start = APT_STACK_ARGUMENT(1)->toInteger();
+	if (count >= 2)
+		length = APT_STACK_ARGUMENT(2)->toInteger();
+	value->getName((Rva8CD130String *)&text);
+	int total = text.bfmeUtf8Length();
+	if (start < 0)
+		start += total;
+	AptString *obj = acquireString();
+	obj->m_string = text.utf8Mid0089FBC0(start, length);
+	return obj;
+}
+
+// RVA 0x008AACF0: the text between two indices, swapped when out of order.
+AptString *substringBoundsValue008AACF0(Rva8CD130Value *value, int count)
+{
+	EAStringC text;
+	int start = -1;
+	int length = 9999999;
+	if (!count)
+		return (AptString *)g_bfmeFallbackDB;
+	if (count >= 1)
+		start = APT_STACK_ARGUMENT(1)->toInteger();
+	if (count >= 2)
+		length = APT_STACK_ARGUMENT(2)->toInteger();
+	if (start > length)
+	{
+		int swap = length;
+		length = start;
+		start = swap;
+	}
+	if (start < 0)
+		start = 0;
+	if (length < 0)
+		length = 0;
+	if (start > length)
+	{
+		int swap = length;
+		length = start;
+		start = swap;
+	}
+	value->getName((Rva8CD130String *)&text);
+	AptString *obj = acquireString();
+	obj->m_string = text.utf8Mid0089FBC0(start, length - start);
+	return obj;
 }
