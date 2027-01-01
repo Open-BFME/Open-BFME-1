@@ -32,9 +32,9 @@
 #ifndef __GEOMETRY_H_
 #define __GEOMETRY_H_
 
-#include "base_type.h"
-#include "ascii_string.h"
-#include "snapshot.h"
+#include "../../../GameEngine/Source/Common/System/base_type.h"
+#include "../WWVegas/WWLib/ascii_string.h"
+#include "../../../GameEngine/Source/Common/System/snapshot.h"
 #include <vector>
 
 class INI;

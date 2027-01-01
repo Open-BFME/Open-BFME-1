@@ -11,7 +11,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 
 struct Rva003C15C0Element

@@ -7,7 +7,7 @@
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/SubsystemInterface.h
 #include "PreRTS.h"
 
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 #include "../../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?init@Rva003CDF50@@QAEXXZ")() throw(...);

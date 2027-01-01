@@ -26,7 +26,7 @@
 #include <list>
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-#include "../../../../GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
 

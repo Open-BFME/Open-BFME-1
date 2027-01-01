@@ -12,7 +12,7 @@
 
 #include <vector>
 #include "ascii_string.h"
-#include "../../Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "../../Common/System/snapshot.h"
 
 class BfmeLivingWorldCampaignManager

@@ -7,7 +7,7 @@
 
 #include "prerts.h"
 #include "ascii_string.h"
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "window_video_manager.h"
 class GameWindow { public: Bool winIsHidden( void ); };
 

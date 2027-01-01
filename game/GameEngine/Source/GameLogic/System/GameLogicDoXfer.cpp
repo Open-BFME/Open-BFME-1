@@ -55,10 +55,10 @@ template <> inline bool StringBase<char>::isEmpty() const
 template <> __declspec(nothrow) int StringBase<wchar_t>::compare(const StringBase<wchar_t> &) const;
 #include "Common/UnicodeString.h"
 #include "coord3d.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 inline UnicodeString::~UnicodeString()
 {
     ((StringBase<wchar_t> *)this)->releaseBuffer();

@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include/Common /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 struct BfmeParticleSystemMatrixView
 {

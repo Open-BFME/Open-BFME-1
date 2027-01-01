@@ -6,7 +6,7 @@
 // ZH list-walking xfer is absent; BFME only persists m_isGroupActive.
 // Layout: single vptr + two owned ptrs + packed bools (ctor/dtor at 0x352900/0x352950).
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Scripts.h
 class ScriptGroup

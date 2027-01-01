@@ -2,7 +2,7 @@
 // Xfer::xferUpgradeMask (reference Xfer.cpp) as BFME's cdecl helper taking the Xfer and
 // a 192-bit upgrade mask; UpgradeTemplate keeps its name at +8, bit index at +0x20, next at +0x108.
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "ascii_string.h"
 #include <string.h>
 

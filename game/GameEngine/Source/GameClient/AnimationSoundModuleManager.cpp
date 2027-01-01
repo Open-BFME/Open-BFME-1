@@ -14,7 +14,7 @@ extern char g_bfmeVft963[];
 // subobject is still eight bytes -- a vptr plus the four-byte AsciiString m_name
 // -- and every member keeps its retail offset.
 #include "Lib/BaseType.h"
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 class __declspec(novtable) BfmeReg963 : public SubsystemInterface
 {

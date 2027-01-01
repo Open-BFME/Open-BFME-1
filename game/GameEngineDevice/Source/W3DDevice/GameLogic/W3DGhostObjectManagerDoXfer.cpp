@@ -33,7 +33,7 @@
 #define _STLP_USE_STATIC_LIB 1
 #include <hash_map>
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 
 // BFME's two-byte version record (version, current version) built in place,

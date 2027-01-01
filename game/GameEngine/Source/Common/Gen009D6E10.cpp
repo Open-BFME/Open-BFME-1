@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /O2
 // Clean C++ conversion of the peer attach/finalize helper at retail RVA 0x009D6E10.
 
-#include "System/xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 #include "System/snapshot.h"
 
 class BfmePeer

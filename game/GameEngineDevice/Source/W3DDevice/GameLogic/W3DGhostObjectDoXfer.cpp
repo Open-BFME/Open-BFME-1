@@ -33,7 +33,7 @@
 
 
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 
 // BFME's two-byte version record (version, current version) built in place,

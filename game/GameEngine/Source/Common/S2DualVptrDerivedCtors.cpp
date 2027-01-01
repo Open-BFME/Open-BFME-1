@@ -31,7 +31,7 @@
 // m_name -- so the second base still lands at +8 and the three vptr stores
 // keep their retail offsets.
 #include "Lib/BaseType.h"
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 

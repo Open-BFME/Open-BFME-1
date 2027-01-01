@@ -2,7 +2,7 @@
 // stlport
 // ?xfer@AIStateMachine@@MAEXPAVXfer@@@Z
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "../../Common/Rva000A1310StateLookup.h"
 #include <vector>
 

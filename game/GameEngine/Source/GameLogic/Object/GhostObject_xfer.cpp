@@ -19,7 +19,7 @@
 // version record shares its frame slot with the throw temporary while the
 // ID takes the dead xfer argument slot, as in retail.
 
-#include "../../Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 #define BFME_GAMELOGIC_LOOKUP_VISIBLE
 #include "GameLogicObjectLookup.h"

@@ -65,7 +65,7 @@ extern "C" void __identifier("?updateState@Rva00493F30TransitionState@@QAEHXZ")(
 // +0x04 is the four bytes the old vptr-only stand-in padded around. BASESIZE
 // carries the base's size so the two members keep retail's offsets.
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 #define S4_MEMBER( ADDR ) struct S4Mem##ADDR { ~S4Mem##ADDR(); };
 #define S4_BASE( ADDR ) struct S4Base##ADDR { virtual ~S4Base##ADDR(); };

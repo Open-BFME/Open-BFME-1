@@ -1,5 +1,5 @@
 #pragma once
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "../../../../Libraries/Source/taintmanager/TaintManager.h"  // 0x00074D50
 
 // The subsystems GameEngine::init (0x00079060) registers through initSubsystem<T>.

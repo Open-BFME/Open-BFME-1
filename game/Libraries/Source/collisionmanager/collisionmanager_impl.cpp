@@ -6,7 +6,7 @@
 // 0x009A36F0 detaches the source and defers removal when the manager is busy.
 // 0x009A3630 unlinks the record from its pair chains.
 #include <string.h>
-#include "../../../GameEngine/Source/Common/System/xfer.h"
+#include "../xfer/xfer.h"
 #pragma intrinsic(memcpy,memset)
 
 struct BfmeHolderZT

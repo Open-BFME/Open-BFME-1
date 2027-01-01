@@ -32,7 +32,7 @@ static inline void appendListWord(_STL::list<int> *list, const int &value)
 }
 
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-#include "../System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "../System/snapshot.h"
 
 #include "../../../Include/Common/ScalarTypes.h"

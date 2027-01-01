@@ -1,5 +1,5 @@
 // cl: /GX /Igame/GameEngine/Source/Common/System
-#include "xfer.h"
+#include "../xfer/xfer.h"
 #include "taintmanager_impl.h"
 
 struct BfmeAcceptFrame

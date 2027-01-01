@@ -7,7 +7,7 @@
 // to the matched copy constructor at 0x000F9FF0.
 // cl: /DNDEBUG /MD /D_STLP_USE_STATIC_LIB /Iinputs/reference/shims/stringinline /Igame/GameEngine/Source/Common/System
 #include "StringInline.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include <new>
 // stlport
 #include <vector>

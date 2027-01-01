@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source/Common/System /Igame/Libraries/Source/WWVegas/WWLib
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "unicode_string.h"
 
 class Rva009D6A70TransferView

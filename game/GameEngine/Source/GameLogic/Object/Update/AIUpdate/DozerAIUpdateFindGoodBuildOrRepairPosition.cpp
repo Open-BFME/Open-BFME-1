@@ -24,7 +24,7 @@ public:
 };
 
 // Only the bounding circle radius (+0x10) is read here.  The class itself is in
-// Common/System/geometry.h, whose <vector> include collides with this unit's
+// Libraries/Source/geometry/Geometry.h, whose <vector> include collides with this unit's
 // own placement new.
 class GeometryInfo
 {

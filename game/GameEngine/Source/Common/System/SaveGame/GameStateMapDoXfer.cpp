@@ -9,7 +9,7 @@
 #define setObjectIDCounter setObjectIDCounter_LocalView
 #include "ascii_string.h"
 #include "snapshot.h"
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "Common/ObjectID.h"
 #include "Common/DrawableID.h"
 

@@ -7,7 +7,7 @@
 // 4763-byte extent: RVA 0041D290 through RET 4 at 0041E528.
 // cl: /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /DNDEBUG /DWIN32 /MD /EHsc /Ob2 /Iinputs/reference/shims/stringbaseascii /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System /Igame/Libraries/Source/WWVegas/WWMath /Iinputs/reference/shims/sweep
 #include "Common/AsciiString.h"
-#include "xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 #define _STLP_NO_EXCEPTIONS 1
 #include <vector>
 // BFME Drawable::xfer reconstruction. Offsets below are from Snapshot subobject

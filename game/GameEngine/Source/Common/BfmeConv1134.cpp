@@ -11,7 +11,7 @@
 #include "ascii_string.h"
 
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 // Retail's constructor stores 0x010F0AE0 over the base's vptr at +0x0A. That
 // address is this class's own vftable, `??_7BfmeA1134@@6B@`, which no C++

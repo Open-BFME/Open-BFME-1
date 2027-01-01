@@ -40,7 +40,7 @@
 #include <map>
 #include <new>
 #include "ascii_string.h"
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "snapshot.h"
 
 // ---------------------------------------------------------------- members

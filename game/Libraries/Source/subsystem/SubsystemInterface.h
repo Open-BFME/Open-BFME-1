@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <utility>
-#include "ascii_string.h"
+#include "../WWVegas/WWLib/ascii_string.h"
 
 class INI;
 class Xfer;

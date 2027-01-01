@@ -11,7 +11,7 @@
 // argument types. The no-argument Gen forwarders were ABI-misidentified.
 
 #include "Common/DynamicAudioEventInfo.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 // Receiver/layout view; never constructed and never emits an audio vtable.
 class Rva000B5710Owner
 {

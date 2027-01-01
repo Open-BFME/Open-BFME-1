@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../GameEngine/Include/Common/ScalarTypes.h"
-#include "../../../GameEngine/Source/Common/System/subsystem_interface.h"
+#include "../subsystem/SubsystemInterface.h"
 #include "../../../GameEngine/Source/Common/System/snapshot.h"
 
 class Xfer;

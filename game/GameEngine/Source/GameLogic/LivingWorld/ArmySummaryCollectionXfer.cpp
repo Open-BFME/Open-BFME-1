@@ -10,7 +10,7 @@
 
 #include "ascii_string.h"
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "Coord2D.h"
 
 class LivingWorldPlayerArmy

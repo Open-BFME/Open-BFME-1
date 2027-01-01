@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) unsigned long __cdecl _beginthread(void (__cdec
 // header's `AsciiString m_name` at +0x04 is the four bytes the old
 // `int m_value` placeholder stood for.
 typedef bool Bool;
-#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?Rva009EBA10Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva009EBA20Noop@@YAXXZ")() throw(...);

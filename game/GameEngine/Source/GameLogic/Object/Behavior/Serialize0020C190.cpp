@@ -9,7 +9,7 @@
 #include "../../../../../Libraries/Source/string/StringBase.h"
 template<> inline bool StringBase<char>::isEmpty() const { return !m_data || m_data->length==0; }
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 class XferException { public: XferException(int,const char*,...); XferException(const XferException&); ~XferException(); char* text; int tag; };
 struct TransferVersion0020C190 : Xfer::Version { TransferVersion0020C190(unsigned char a,unsigned char b) { data[0]=a;data[1]=b; } };
 class Serialize0020C190;

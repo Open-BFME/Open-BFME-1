@@ -16,9 +16,9 @@
 #include <list>
 #include "ascii_string.h"
 #include "unicode_string.h"
-#include "xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "snapshot.h"
 inline UnicodeString::UnicodeString() { m_text = 0; }
 inline UnicodeString::~UnicodeString() { ((StringBase<unsigned short>*)this)->releaseBuffer(); }

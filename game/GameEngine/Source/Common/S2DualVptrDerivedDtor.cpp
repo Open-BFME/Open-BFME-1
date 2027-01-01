@@ -8,7 +8,7 @@
 // address-derived name: its vptr + m_name make it eight bytes, which is what
 // keeps the second base at +8.
 #include "PreRTS.h"
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 class GenBase01073744
 {

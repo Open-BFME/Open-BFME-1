@@ -29,7 +29,7 @@
 #include <new>
 #include "ascii_string.h"
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "snapshot.h"
 
 extern "C" void __identifier("?noop@Rva0043AAE0Noop@@QAEXXZ")() throw(...);

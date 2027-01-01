@@ -7,7 +7,7 @@
 // m_currentMembers at +0x398 and the retail body serializes the object fields
 // beginning at +0x344.
 
-#include "../../../../Common/System/xfer.h"
+#include "../../../../../../Libraries/Source/xfer/xfer.h"
 
 typedef int ObjectID;
 #include "../../../../../Include/Common/ScalarTypes.h"

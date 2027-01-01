@@ -79,7 +79,7 @@ public:
 // header's `AsciiString m_name` at +0x04 is the four bytes the old
 // `int m_bfmeField` placeholder stood for.
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 struct BfmeArrayElementD
 {

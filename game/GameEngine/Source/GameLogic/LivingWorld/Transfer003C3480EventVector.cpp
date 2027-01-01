@@ -17,7 +17,7 @@
 #define _M_insert_overflow j_00007e96
 #include <vector>
 #undef _M_insert_overflow
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 // The enum transfer sits in slot 36 of the retail table; xfer.h places it one
 // slot later.

@@ -4,7 +4,7 @@
 #include <vector>
 #include <map>
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "snapshot.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*,unsigned long);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void*);

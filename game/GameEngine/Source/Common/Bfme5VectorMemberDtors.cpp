@@ -122,7 +122,7 @@ public:
 // retail's 0x009A1A40 body is its destructor, and the header's `AsciiString
 // m_name` at +0x04 is the four bytes the old `int m_bfmeField` stood for.
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 // Retail cleanup C1AEA8 calls Snapshot::~Snapshot through ILT 00001C80.
 // FuncInfo E0B28C proves this is the secondary base of parent 00378650.

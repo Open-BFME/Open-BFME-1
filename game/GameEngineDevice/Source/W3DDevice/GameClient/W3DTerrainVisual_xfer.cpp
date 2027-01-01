@@ -5,7 +5,7 @@
 // base-class xfer comes first and everything else is skipped for a light CRC,
 // the version is 1 so the height map and the render object's snapshot are
 // unconditional, and the height map holds two bytes per cell.
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 
 struct BfmeFormattedText

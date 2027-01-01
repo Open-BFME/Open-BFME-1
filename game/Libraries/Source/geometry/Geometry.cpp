@@ -35,11 +35,11 @@
 #define DEFINE_GEOMETRY_NAMES
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "geometry.h"
+#include "Geometry.h"
 #include "ini.h"
 #include "random_value.h"
 #include "logic_random_value.h"
-#include "xfer.h"
+#include "../xfer/xfer.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...

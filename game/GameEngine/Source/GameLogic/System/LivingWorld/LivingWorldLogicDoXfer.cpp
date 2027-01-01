@@ -16,7 +16,7 @@
 // every field, call and branch below is read from the retail body. Member
 // names are offset labels.
 #include <stdlib.h>
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 
 static inline int Rva003C4490Active(int mode)
 {

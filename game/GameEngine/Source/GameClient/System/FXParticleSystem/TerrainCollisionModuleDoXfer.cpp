@@ -11,7 +11,7 @@
 // Inlining that base call is what keeps the two +0x34 transfers from sharing
 // one cached address: retail recomputes lea eax,[edi+0x34] for both.
 
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "ascii_string.h"
 #include "game_client_random_variable.h"
 

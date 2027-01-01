@@ -3,7 +3,7 @@
 
 // DockUpdate::xfer at RVA 0x002CD700. RailedTransportDockUpdate::xfer
 // calls this base implementation through ILT 0x0001D043.
-// Xfer slot 4 is IsLightCRC (Common/System/xfer.h); slots 10, 24, 30
+// Xfer slot 4 is IsLightCRC (Libraries/Source/xfer/xfer.h); slots 10, 24, 30
 // and 35 are its version, Coord3D, int and bool transfer operators.
 #include <limits.h>
 #include "../../../../../../Libraries/Include/Lib/Coord3D.h"

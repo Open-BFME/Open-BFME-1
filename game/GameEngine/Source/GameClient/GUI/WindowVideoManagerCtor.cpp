@@ -31,7 +31,7 @@ typedef unsigned int UnsignedInt;
 #include <hash_map>
 #include <map>
 #include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
-#include "../../Common/System/subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "../window_video_manager.h"
 
 WindowVideoManager::WindowVideoManager( void )

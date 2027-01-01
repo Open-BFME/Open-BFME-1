@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/GameEngine/Source/Common/System
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 // Local dispatch view preserves the retail +0x94 transfer slot.
 // The shared header still gives that slot the older XferEnum label.

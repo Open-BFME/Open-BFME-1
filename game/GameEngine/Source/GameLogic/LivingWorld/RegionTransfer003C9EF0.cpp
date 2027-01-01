@@ -2,7 +2,7 @@
 // stlport
 #include <vector>
 #include "ascii_string.h"
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 class Gen_003BEA30;
 class BfmeSinkAM { public: void registerItem(int,Gen_003BEA30 *,int); };
 // The global at 0x012F706C is EA's `LivingWorldManager *TheLivingWorldManager`

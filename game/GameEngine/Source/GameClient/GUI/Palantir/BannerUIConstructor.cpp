@@ -14,7 +14,7 @@
 // cl: /O2 /Ob2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
 // stlport
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include <hash_map>
 #include <vector>
 #include "../../../../Include/Common/bfme_table_slot.h"

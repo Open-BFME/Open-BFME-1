@@ -24,7 +24,7 @@
 #include <vector>
 
 #include "Common/AsciiString.h"
-#include "Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 // Retail inlines ~AsciiString: temporaries are released by a direct call to
 // StringBase<char>::releaseBuffer (0x00887940), not the ??1AsciiString stub.

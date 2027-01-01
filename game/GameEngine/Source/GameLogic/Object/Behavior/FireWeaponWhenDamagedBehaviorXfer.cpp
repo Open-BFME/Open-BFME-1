@@ -6,7 +6,7 @@
 // The BFME body deliberately orders the base transfers before its light-CRC
 // early-out and version transfer; that differs from the later ZH source.
 
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 
 #include "../../../../Include/Common/ScalarTypes.h"

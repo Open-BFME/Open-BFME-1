@@ -6,7 +6,7 @@
 // Particle-manager transfer through the Snapshot receiver at primary +8.
 // Evidence: targets/game/reverse/identity_evidence/005c9fc0-particle-manager-xfer.md.
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 // ?isEmpty@?$StringBase@D@@QBE_NXZ absent-from-retail in this TU; native inline accessor.
 template<> inline bool StringBase<char>::isEmpty() const { return m_data==0 || m_data->length==0; }
 #include "FXParticleSystem/fx_particle_system.h"

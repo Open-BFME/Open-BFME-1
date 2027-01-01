@@ -3,7 +3,7 @@
 #include <vector>
 #include <list>
 #include "Libraries/Source/WWVegas/WWLib/unicode_string.h"
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 struct MissionObjectiveState { bool m_visible, m_completed; };
 Xfer *Rva003C2830XferMissionObjectiveStateVector(Xfer *, std::vector<MissionObjectiveState> *);

@@ -25,11 +25,11 @@
 //
 // Xfer vtable slots (0x28 Version, 0x64 UnicodeString, 0x68 AsciiString, 0x78 int,
 // 0x7c unsigned short) reused verbatim from the already-tracked
-// game/GameEngine/Source/Common/System/xfer.h shim -- its comment documents the same
+// game/Libraries/Source/xfer/xfer.h shim -- its comment documents the same
 // slot table, derived from this family's retail bodies.
 
 #include <windows.h>
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 
 // ---- minimal string wrappers completing xfer.h's forward declarations ----
 class UnicodeString {

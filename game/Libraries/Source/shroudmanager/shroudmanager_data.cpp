@@ -8,7 +8,7 @@
 #include "shroud_client.h"
 #include "shroud_math.h"
 #include "../../Include/Lib/trig.h"
-#include "../../../GameEngine/Source/Common/System/geometry.h"
+#include "../geometry/Geometry.h"
 #include "debug_release.h"
 #include "../../Source/WWVegas/WWLib/ascii_string.h"
 

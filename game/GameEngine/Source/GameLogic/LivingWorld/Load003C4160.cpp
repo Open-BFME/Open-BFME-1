@@ -3,7 +3,7 @@
 #include <vector>
 #include "StringInline.h"
 #include <new>
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 struct MissionObjectiveState { bool m_visible, m_completed; };
 Xfer *Rva003C2830XferMissionObjectiveStateVector(Xfer *, std::vector<MissionObjectiveState> *);

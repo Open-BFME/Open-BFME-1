@@ -85,7 +85,7 @@ private:
 // +0x04 is the first of the two ints the old placeholder stood for. The base is
 // eight bytes wide here, so four bytes of padding carry the vector to +0x0C.
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 class Gen_004B1670 : public SubsystemInterface
 {

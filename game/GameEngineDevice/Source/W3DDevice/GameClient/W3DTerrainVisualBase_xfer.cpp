@@ -4,7 +4,7 @@
 // xfer slot), and W3DTerrainVisual::xfer (0x007318A0) calls it first as its
 // base-class xfer. It is Zero Hour's TerrainVisual::xfer: version 1 and
 // nothing else.
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 class W3DTerrainVisualBase
 {

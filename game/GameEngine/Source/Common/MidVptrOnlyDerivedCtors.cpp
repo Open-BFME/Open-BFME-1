@@ -56,7 +56,7 @@
 // defining a second placement operator new[] that always.h has already defined.
 #define __PLACEMENT_VEC_NEW_INLINE
 typedef bool Bool;
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 #include "../../../Libraries/Source/WWVegas/WWLib/refcount.h"
 #include "../../Include/Common/bfme_table_slot.h"

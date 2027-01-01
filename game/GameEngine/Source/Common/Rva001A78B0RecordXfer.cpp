@@ -16,7 +16,7 @@
 
 
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 struct Rva001A78B0AsciiView { struct Header { int ref; unsigned short length; unsigned short cap; } *m_data; };
 static inline bool rva001A78B0IsNotEmpty(const AsciiString &s) { const Rva001A78B0AsciiView &v = (const Rva001A78B0AsciiView &)s; return v.m_data != 0 && v.m_data->length != 0; }
 #include "../../../Libraries/Source/WWVegas/WWMath/coord3d.h"

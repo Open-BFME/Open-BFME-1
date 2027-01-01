@@ -4,7 +4,7 @@
 // its second base, so the registrar adjusts the object pointer by four bytes.
 
 #include "PreRTS.h"
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 class Snapshot
 {

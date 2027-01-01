@@ -13,7 +13,7 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector>
 #include "PreRTS.h"
-#include "subsystem_interface.h"
+#include "SubsystemInterface.h"
 #include "subsystem_legend.h"
 #include "Common/INI/INI.h"
 #include "game_engine_subsystems.h"

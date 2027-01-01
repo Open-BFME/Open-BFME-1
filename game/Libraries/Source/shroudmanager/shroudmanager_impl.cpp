@@ -10,7 +10,7 @@
 #include "internal_cell.h"
 #include "shroudmanager_impl.inl"
 #include "shroud_client.h"
-#include "../../../GameEngine/Source/Common/System/geometry.h"
+#include "../geometry/Geometry.h"
 #include "debug_release.h"
 #include "../../Source/WWVegas/WWLib/ascii_string.h"
 #include "../../../GameEngine/Include/Common/Enums/CellShroudStatus.h"

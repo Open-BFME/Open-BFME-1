@@ -8,7 +8,7 @@
 // offsets match HordeContainDestructors.cpp. Member names are offset labels.
 #define _STLP_NO_EXCEPTIONS 1
 #include "object.h"
-#include "xfer.h"
+#include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "Libraries/Source/WWVegas/WWMath/coord3d.h"
 #include <list>
 #include <map>

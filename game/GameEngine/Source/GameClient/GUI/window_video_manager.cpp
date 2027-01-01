@@ -70,7 +70,7 @@
 //-----------------------------------------------------------------------------
 #include "prerts.h"
 #include "ascii_string.h"
-#include "subsystem_interface.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "window_video_manager.h"
 #include "game_window.h"

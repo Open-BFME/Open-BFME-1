@@ -7,7 +7,7 @@
 // at 0x010FD1D8 inherits slots 2, 3, 6, 7 and 8 of SubsystemInterface's own
 // vtable at 0x01141640 unchanged. Use the real header, not a stand-in base.
 #include "PreRTS.h"
-#include "System/subsystem_interface.h"
+#include "../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 // Retail's buffer allocation at 0x0082E540 is STLport's private
 // __node_alloc<true, 0>::_M_allocate, matched in

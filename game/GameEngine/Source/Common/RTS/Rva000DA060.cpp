@@ -3,7 +3,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <hash_map>
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 namespace rts { template<class T> struct hash { unsigned int operator()(T value) const; }; }
 typedef _STL::hash_map<AsciiString,float,rts::hash<AsciiString> > Rva000DA060Rooms;

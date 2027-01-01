@@ -5,7 +5,7 @@
 // Retail calls the ILT entry 0x000249C4 (body 0x004C3340).
 // The import thunk 0x009F6D00, defined by game/gen_small/imports_000.cpp.
 #pragma comment(linker, "/alternatename:?_CxxThrowException@@YGXPAX0@Z=?ji_009f6d00@@YAXXZ")
-#include "xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 #include <list>
 #include "ascii_string.h"
 #include "unicode_string.h"

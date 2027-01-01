@@ -2,7 +2,7 @@
 // stlport
 // Vtable 0x01117258 slot 3 reaches this LivingWorldRegion transfer body.
 #include "ascii_string.h"
-#include "Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "coord2d.h"
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

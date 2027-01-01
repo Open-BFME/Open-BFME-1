@@ -4,7 +4,7 @@
 // getLength(), str() and clear() are expanded in place in retail and are written out,
 // because this file may only emit the one body it claims.
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../../../game/Libraries/Source/xfer/xfer.h"
 
 extern "C" const char __identifier("?TheNullChr@?1??str@?$StringBase@D@@QBEPBDXZ@4DB");
 #define EMPTY_TEXT __identifier("?TheNullChr@?1??str@?$StringBase@D@@QBEPBDXZ@4DB")

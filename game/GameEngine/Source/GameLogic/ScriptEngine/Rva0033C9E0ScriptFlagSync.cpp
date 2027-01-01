@@ -15,7 +15,7 @@
 
 #include "ascii_string.h"
 typedef bool Bool;
-#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 
 typedef _STL::map<AsciiString, unsigned char> Rva0033C9E0FlagMap;

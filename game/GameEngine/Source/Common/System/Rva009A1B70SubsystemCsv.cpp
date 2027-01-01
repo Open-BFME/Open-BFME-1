@@ -6,7 +6,7 @@
 // calling 0x009A1B70. The body walks its pair-vector and formats one CSV name
 // per subsystem; its method identity remains address-derived.
 #include "Lib/BaseType.h"
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 
 class Rva009A1B70Dispatch
 {

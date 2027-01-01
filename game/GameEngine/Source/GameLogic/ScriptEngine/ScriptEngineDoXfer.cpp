@@ -7,7 +7,7 @@
 // type lists. It is entered through the Snapshot base, so the layout below
 // starts 8 bytes into the ScriptEngine of ScriptEngineReset.cpp.
 #include "ascii_string.h"
-#include "System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "System/snapshot.h"
 #define _BFME_RETAIL_TREE_INSERT_LAYOUT
 #include <map>

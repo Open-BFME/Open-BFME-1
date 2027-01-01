@@ -5,7 +5,7 @@
 
 #define _STLP_NO_EXCEPTIONS 1
 #include <list>
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Snapshot

@@ -4,7 +4,7 @@
 #include "internal_cell.h"
 #include "debug_release.h"
 #include "shroudmanager_impl.h"
-#include "../../../GameEngine/Source/Common/System/xfer.h"
+#include "../xfer/xfer.h"
 
 inline void ShroudManagerImpl::Rva008FC250NotifyCell( int playerIndex, int status, ShroudManagerCell *cell )
 {

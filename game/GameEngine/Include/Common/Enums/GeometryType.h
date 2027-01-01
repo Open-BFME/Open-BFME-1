@@ -17,7 +17,7 @@
 */
 #pragma once
 
-// Existing BFME1 enum contract from game/GameEngine/Source/Common/System/geometry.h.
+// Existing BFME1 enum contract from game/Libraries/Source/geometry/Geometry.h.
 // Original provider contexts remain intact; this narrow header is for proven consumers.
 enum GeometryType
 {

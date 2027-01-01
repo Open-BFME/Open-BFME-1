@@ -3,7 +3,7 @@
 // XferException identity is witnessed by ThrowInfo VA 0x011DFE5C.
 // cl: /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Source/Common/System
 #include "ascii_string.h"
-#include "xfer.h"
+#include "../../../Libraries/Source/xfer/xfer.h"
 class XferException {public:
  XferException(int,const char*,...);
  XferException(const XferException&);

@@ -4,7 +4,7 @@
 #include <list>
 #include "ascii_string.h"
 typedef bool Bool;
-#include "GameEngine/Source/Common/System/subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
 extern "C" __declspec(dllimport) void __cdecl free(void *);
 class Gen_003C0F70 { public: void bfmeClear(); };

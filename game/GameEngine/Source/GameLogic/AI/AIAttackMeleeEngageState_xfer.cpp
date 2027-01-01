@@ -13,7 +13,7 @@
 // read, VC7.1 stores the int transfer temporary before pushing its address
 // and swaps EAX/EDX (retail +0xC2..+0xE4).
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include "snapshot.h"
 #include "coord3d.h"
 

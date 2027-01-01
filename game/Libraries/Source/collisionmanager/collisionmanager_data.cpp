@@ -1,8 +1,8 @@
 // cl: /O2 /Ob2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /D_STLP_NO_EXCEPTIONS /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include /Igame/GameEngine/Include/Precompiled /Igame/Libraries/Source/WWVegas/WWLib
 #include "PreRTS.h"
-#include "subsystem_interface.h"
+#include "../subsystem/SubsystemInterface.h"
 #include "snapshot.h"
-#include "xfer.h"
+#include "../xfer/xfer.h"
 
 struct Rva009A29A0Record;
 

@@ -16,7 +16,7 @@
 #include <vector>
 #include "ascii_string.h"
 typedef bool Bool;
-#include "subsystem_interface.h"
+#include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "snapshot.h"
 #include "../../../Include/Common/Enums/BuildableStatus.h"
 class CommandButton;

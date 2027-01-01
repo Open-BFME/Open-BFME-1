@@ -27,7 +27,7 @@ inline Int compareNamesNoCase(const AsciiString &self, const AsciiString &other)
  return lenThis-lenOther;
 }
 
-#include "GameEngine/Source/Common/System/xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 struct Rva00721380Version : Xfer::Version
 {
  Rva00721380Version(unsigned char v, unsigned char c)

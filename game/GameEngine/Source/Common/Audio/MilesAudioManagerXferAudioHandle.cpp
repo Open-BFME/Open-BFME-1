@@ -29,7 +29,7 @@ enum ObjectID;
 typedef unsigned int AudioHandle;
 typedef unsigned char UnsignedByte;
 
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *value);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(

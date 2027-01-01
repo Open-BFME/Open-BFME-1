@@ -2,7 +2,7 @@
 // GameStateMap's constructor: Zero Hour's empty body over two bases. See
 // targets/game/reverse/identity_evidence/001129b0-gamestatemap-lifecycle.md.
 #include "Lib/BaseType.h"
-#include "subsystem_interface.h"
+#include "../../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "System/snapshot.h"
 
 // The two tables under the names the DIR32 record holds, emitted with the

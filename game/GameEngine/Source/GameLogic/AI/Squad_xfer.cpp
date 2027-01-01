@@ -5,7 +5,7 @@
 // Squad.cpp's xfer through BFME's Xfer interface: a light CRC skips it, the
 // count goes through the unsigned-short overload, and saving is asked of the
 // Xfer directly.
-#include "xfer.h"
+#include "../../../../Libraries/Source/xfer/xfer.h"
 #include <vector>
 
 struct BfmeFormattedText
