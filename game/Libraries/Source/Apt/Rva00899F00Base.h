@@ -21,7 +21,7 @@ extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt14@AptObject@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt24@AptObject@@UAE_NXZ")() throw(...);
 
 class RvaD60Virtual;
 // The state at +8 is initialized at 0089C860 and destroyed through

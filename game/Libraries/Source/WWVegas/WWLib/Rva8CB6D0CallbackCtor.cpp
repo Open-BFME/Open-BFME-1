@@ -56,7 +56,7 @@ extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt20@AptObject@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptObject@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt24@AptObject@@UAE_NXZ")() throw(...);
 
 // Unknown identity; named for its address.  Rva00899F00Base ctor at 0x00899F00,
 // subobject size 0x20 (vptr + 0x1C).  Local ABI-slice replica, same as the
@@ -80,7 +80,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot06, Rva00899F00Base, "?slotAt18@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot07, Rva00899F00Base, "?slotAt1C@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot08, Rva00899F00Base, "?slotAt20@AptObject@@UAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot09, Rva00899F00Base, "?value@Rva008994A0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot09, Rva00899F00Base, "?slotAt24@AptObject@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, Rva00899F00Base, "?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z" )
 	BFME_TABLE_SLOT( tableSlot11, Rva00899F00Base, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899F00Base, "?slotAt30@AptValue@@UAEXXZ" )

@@ -45,7 +45,7 @@ extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt14@AptObject@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt24@AptObject@@UAE_NXZ")() throw(...);
 
 class Q3EhMember0089C900
 {
@@ -124,7 +124,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot06, Rva8CB6D0Root, "?slotAt18@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot07, Rva8CB6D0Root, "?slotAt1C@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot08, Rva8CB6D0Root, "?slotAt20@AptObject@@UAEXH@Z" )
-	BFME_TABLE_SLOT( tableSlot09, Rva8CB6D0Root, "?value@Rva008994A0True@@QBE_NXZ" )
+	BFME_TABLE_SLOT( tableSlot09, Rva8CB6D0Root, "?slotAt24@AptObject@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, Rva8CB6D0Root, "?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z" )
 	BFME_TABLE_SLOT( tableSlot13, Rva8CB6D0Root, "??_GRva00899500HeaderedDeleting@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot15, Rva8CB6D0Root, "?process@Rva00899460Object@@QAEXXZ" )
