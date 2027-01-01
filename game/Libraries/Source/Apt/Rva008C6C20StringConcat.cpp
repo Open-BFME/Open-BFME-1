@@ -1,5 +1,6 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-// Both bodies retain address-derived identities; the caller is the complete 174-byte retail body.
+// The string concat handler 0x008C7C80 and its helper 0x008C6C20 now live in
+// AptActionInterpreter.cpp; this unit keeps the string-pool lookup 0x008C3C00.
 
 struct BfmeStringData3AF0
 {
@@ -154,69 +155,6 @@ static __forceinline Rva008C3B60Node *CreateStringRva008C6C20()
         return node;
     }
     return (Rva008C3B60Node *)new Rva008A9B00;
-}
-
-// ?StringConcatRva008C6C20@@YAPAURva008C3B60Node@@PAVRva8CD130Value@@0@Z
-static __declspec(noinline) Rva008C3B60Node *StringConcatRva008C6C20(
-    Rva8CD130Value *first, Rva8CD130Value *second)
-{
-    Rva008C3B60Node *node = CreateStringRva008C6C20();
-    if (first->isString())
-        ((Rva8CD130String *)&node->m_data)->assign(first->string());
-    else
-        first->getName((Rva8CD130String *)&node->m_data);
-    if (second->isString())
-        ((BfmeStrVKJ *)&node->m_data)->bfmeAssignVKJ(*(BfmeStrVKJ *)&second->string());
-    else
-    {
-        Rva8CD130String text;
-        second->getName(&text);
-        ((BfmeStrVKJ *)&node->m_data)->bfmeAssignVKJ(*(BfmeStrVKJ *)&text);
-    }
-    return node;
-}
-
-struct Rva008C7C80State
-{
-    int m_count;
-    int m_unknown04;
-    Rva8CD130Value **m_values;
-};
-
-extern unsigned int AptGetSwfVersion();
-extern Rva008B2EA0Node *rva008B2EA0Create();
-
-// ?Rva008C7C80@@YAXPAURva008C7C80State@@@Z
-void Rva008C7C80(Rva008C7C80State *state)
-{
-    Rva8CD130Value *first = state->m_values[state->m_count - 2];
-    Rva8CD130Value *second = state->m_values[state->m_count - 1];
-    if (AptGetSwfVersion() == 7)
-    {
-        Rva008C3B60Node *created = (Rva008C3B60Node *)rva008B2EA0Create();
-        ((Rva008B2EA0Node *)created)->append(g_stringBlock01338724 + 1);
-        if (second->isUndefined())
-            second = (Rva8CD130Value *)created;
-        if (first->isUndefined())
-            first = (Rva8CD130Value *)created;
-    }
-    Rva008C3B60Node *result = StringConcatRva008C6C20(first, second);
-
-    int index = 1;
-    do
-    {
-        Rva8CD130Value *old = state->m_values[state->m_count - index];
-        if (!old->maxRefCountHit())
-            old->release();
-        ++index;
-    } while (index <= 2);
-
-    state->m_count -= 2;
-    state->m_values[state->m_count] = (Rva8CD130Value *)result;
-    ++state->m_count;
-    Rva8CD130Value *value = (Rva8CD130Value *)result;
-    if (!value->maxRefCountHit())
-        value->slot00();
 }
 
 // Retail 0x008C3C00 (510 bytes): the Apt string-pool lookup-or-insert that the

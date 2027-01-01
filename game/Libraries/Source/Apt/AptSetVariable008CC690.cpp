@@ -5,7 +5,7 @@
 // The value is then stored through the target's own member setter, in the current
 // call frame when that frame already has the name, or in the target's member table.
 // Without a frame search (`locals` false) it goes straight to the current frame.
-// The two path parser bodies are copies of the matched ones in Rva008C6320.cpp and
+// The two path parser bodies are copies of the matched ones in AptActionInterpreter.cpp and
 // the static event helper one of Rva008C6460MemberOrEvent.cpp. They must be visible
 // here: the parser for the stack slot of the found target, the helper for its
 // private register arguments.

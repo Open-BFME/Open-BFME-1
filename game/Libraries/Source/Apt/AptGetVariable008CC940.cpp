@@ -5,7 +5,7 @@
 // looked up in the found context, in the locals of the current call frame, and
 // through the context's own member lookup. A miss is retried once without the
 // `with` object. Structure from the BFME 2 AptActionInterpreter::getVariable.
-// The two path parser bodies are copies of the matched ones in Rva008C6320.cpp.
+// The two path parser bodies are copies of the matched ones in AptActionInterpreter.cpp.
 // They must be visible here: only then can `found` use the slot of `value`.
 struct BfmeStringData3AF0
 {

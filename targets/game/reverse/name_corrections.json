@@ -29150,5 +29150,125 @@
   "after_sha256": "9a57131633c564e77e47dd0bd9c5782910bcc847e2f04f3f419a7d07bab3ecd7",
   "evidence": "targets/game/reverse/identity_evidence/00387480-gamelogic-list-destructor.md",
   "reason": "Not a rename. m_node was the sentinel pointer of the removed Rva00387480IntList view, which STLport's own _M_node replaces; the checker pairs it with the value of the new element type."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/PushOperandContinue008CE9E0.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Gen_uws16_00891a80",
+  "new_name": "Rva008A3160HeaderedDelete",
+  "before_sha256": "59a44ac31a8e152fb2d9061ba3472a80f23ec03661667e5db302ea60b810316b",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Gen_uws16_00891a80 was the fragment's base class for the sized delete at 0x00891A80; the destination's Rva008A9B00 declares that delete itself. Rva008A3160HeaderedDelete is a different class for the delete at 0x008A3160."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008C6320.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "flags",
+  "new_name": "m_unknown06",
+  "before_sha256": "d8c72a4fc3326b4757ea441388236f4797073cfd3f330ffb1e4c4a48f868270e",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "The moved bodies never read the word at +6 of the string block. The destination's AptStringHeader keeps m_unknown06, and 0x008C3C00 compares that word with a 16-bit hash, so the fragment's name flags was unsupported."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008C7950StackSubstring.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "EAStringC",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "3492f39b3fabc1d5107e0a4fad9c8483f1a351b763058773725a09bda3dcd52f",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. EAStringC is still declared in the destination and gained the two UTF-8 slice members; BfmeStrVKI is the destination's separate string view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AddRef",
+  "new_name": "rva008CDE50Slot00",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. The destination's AptValue keeps slot 0 as addRef; rva008CDE50Slot00 is a member of the separate Rva8CD130Value view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "AptValue",
+  "new_name": "Rva8CD130Value",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. AptValue is still declared in the destination and the moved handler uses it; Rva8CD130Value is a separate view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Release",
+  "new_name": "rva008CDE50Slot04",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. The destination's AptValue keeps slot 1 as release; rva008CDE50Slot04 is a member of the separate Rva8CD130Value view."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CCCE0Value",
+  "new_name": "Rva8CEE00Handler",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. Rva8CCCE0Value is still the parameter type of rva8CCCE0ResolveValue; Rva8CEE00Handler is unrelated."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_data",
+  "new_name": "m_field8",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Rva008C3B60Node still holds the string data pointer m_data at +8. The m_field8 field belongs to Rva8CE530Context."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008CDC00TargetPath.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "m_next",
+  "new_name": "m_fieldC",
+  "before_sha256": "843a63829f5ed9c6114dd73523c4758cffa80428f8f7ef4c4fce7f7533c4eec1",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Rva008C3B60Node still links through m_next at +0x0C. The m_fieldC field belongs to Rva8CE530Context."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva008D0F10InvokeNamedMember.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130Value",
+  "new_name": "Rva008D0F10Value",
+  "before_sha256": "f93f46b69042c452dd205474b98b3009aa107e2b8a2752a0ecca3733960d25d3",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "The CallMethod handler keeps its own value view, renamed after its address because the destination already declares Rva8CD130Value with other members. Both names are address-derived."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva8CD130NamedDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "Rva8CD130Value",
+  "new_name": "Rva008CCED0BytecodeRunnerValue",
+  "before_sha256": "6b36b83924c5e64c21ea2fccac9e1c7b233608eb1b8f7fe43dabc17827d55f13",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. Rva8CD130Value is still declared in the destination and the moved handlers use it; Rva008CCED0BytecodeRunnerValue belongs to the bytecode runner."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/Rva8CD130NamedDispatch.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptActionInterpreter.cpp",
+  "old_name": "symbol",
+  "new_name": "Rva008CCED0BytecodeRunnerOpcode",
+  "before_sha256": "6b36b83924c5e64c21ea2fccac9e1c7b233608eb1b8f7fe43dabc17827d55f13",
+  "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
+  "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
+  "reason": "Not a rename. symbol was a union member of the fragment's removed call wrapper; Rva008CCED0BytecodeRunnerOpcode belongs to the bytecode runner."
  }
 ]
