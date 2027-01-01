@@ -3032,7 +3032,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0Gen_008A0D60@@QAE@H@Z,,0x008A0D30,38,game/GameEngine/Source/Common/S3TeardownHelpers.cpp,matched,allocating ctor of the matched bfmeFreeBuffer buffer: count at +4 and count*4 bytes via the 0x01337828 allocator at +8; refs=0 so the class keeps its address name;model=claude-opus-5-5
 ??0Gen_008A3070@@QAE@H@Z,,0x008A3070,38,game/Libraries/Source/Apt/AptValue/AptValueVector.cpp,matched,
 ??0Gen_008AC620@@QAE@XZ,,0x008AD3F0,284,game/Libraries/Source/Apt/Rva008AD3F0Constructor.cpp,matched,vtable 0x0113693C and matched deleting destructor establish address-derived owner; visible child ctor delegates opaque initialize; canonical allocation and EH lifetimes
-??0Gen_008BE660@@QAE@XZ,,0x008BE660,101,game/GameEngine/Source/Common/Bfme5NewMember.cpp,matched,
+??0Gen_008BE660@@QAE@XZ,,0x008BE660,101,game/Libraries/Source/Apt/Bfme5NewMember.cpp,matched,
 ??0Gen_00920A20@@QAE@H@Z,,0x00920A20,41,game/GameEngine/Source/Common/BfmeOneHundredThirtySix.cpp,matched,
 ??0?$pair@$$CBVAsciiString@@VArchivedDirectoryInfo@@@_STL@@QAE@ABVAsciiString@@ABVArchivedDirectoryInfo@@@Z,,0x009CAA70,80,game/Libraries/Source/file/ArchiveFileSystem.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/file-library-helpers.md;decided by order and calls;model=claude-opus-5-6;host=ubuntu24
 ??0?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@QAE@ABVAsciiString@@ABVArchivedFileInfo@@@Z,,0x009CF070,80,game/Libraries/Source/file/ArchiveFile.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/file-library-helpers.md;decided by order and calls;model=claude-opus-5-6;host=ubuntu24
@@ -5100,7 +5100,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0Rva008B38D0@@QAE@I@Z,,0x008B38D0,27,game/Libraries/Source/Apt/AptObject/AptXml.cpp,matched,Address-derived constructor; calls 0x008B2EF0 with literal 0x21 and its raw 32-bit argument then installs distinct vtable VA0x01136A40; former texture-loader identity was unsupported
 ??0Rva008B38D0@@QAE@PBURva008B38F0Input@@@Z,,0x008B38F0,140,game/Libraries/Source/Apt/AptObject/AptXml.cpp,matched,Address-derived constructor in the Rva008B38D0 vtable family; vtable 0x01136A40 and the call to verified Rva008B2EF0 prove the family while input and global types remain address-derived
 ??0Rva008B4630@@QAE@PAVRva008B4630Callback@@@Z,,0x008B4630,153,game/Libraries/Source/Apt/Rva008B4630Ctor.cpp,matched,Address-derived constructor. The retail vtable store at 0x01136A90 and the Rva899F00Base call with 0x1A and 8 identify this callback constructor.
-??0Rva008B5880@@QAE@PAURva008B5880Arg@@@Z,,0x008B5880,48,game/GameEngine/Source/Common/Rva008B5880Constructor.cpp,matched,vtable 0x01136AF8 and base constructor 0x00899F00
+??0Rva008B5880@@QAE@PAURva008B5880Arg@@@Z,,0x008B5880,48,game/Libraries/Source/Apt/Rva008B5880Constructor.cpp,matched,vtable 0x01136AF8 and base constructor 0x00899F00
 ??0Rva008BD2B0@@QAE@XZ,,0x008BD2B0,18,game/Libraries/Source/Apt/AptDisplayList.cpp,matched,18-byte __thiscall constructor: run the offset-0 polymorphic base constructor then store this class's vftable; address-derived name
 ??0Rva008BD2D0@@QAE@XZ,,0x008BD2D0,30,game/GameEngine/Source/Common/R3ScalarFieldConstructors.cpp,matched,family=mn-0x000CBAF0;shape=scalar-field-ctor
 ??0Rva008BD2F0@@QAE@XZ,,0x008BD2F0,30,game/GameEngine/Source/Common/R3ScalarFieldConstructors.cpp,matched,family=mn-0x000CBAF0;shape=scalar-field-ctor
@@ -5184,7 +5184,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0Rva8CB6D0Derived@@QAE@PAVRva8CB6D0Callback@@@Z,,0x008CB6D0,87,game/Libraries/Source/Apt/Rva8CB6D0CallbackCtor.cpp,matched,derived Rva899F00Base ctor id=0x2a kind=8 calls a param vtbl0 method under EH then stores the pointer at +0x20; identity of both base and callback types unrecovered same family as ThreadClassCtorThunk.cpp
 ??0Rva8CB820Derived@@QAE@HHHHHHHHHHHHH@Z,,0x008CB820,145,game/Libraries/Source/Apt/Rva8CB820PayloadCtor.cpp,matched,derived constructor with thirteen argument secondary base
 ??0Rva8CB820Payload@@QAE@HHHHHHHHHHHHH@Z,,0x008AD100,442,game/Libraries/Source/Apt/PayloadCtorRva008AD100.cpp,matched,Opaque 13-argument secondary-base constructor; matched caller 008CB820 adjusts receiver by 20h; analyst hub confirms two value-to-string contracts run=20260922T050933Z-e6255b7b77ac
-??0Rva8CB8C0Bounds@@QAE@HHHHHHH@Z,,0x008CB8C0,304,game/Libraries/Source/WWVegas/WWLib/Rva8CB8C0BoundsCtor.cpp,matched,bounds constructor with two dimensional offset normalization
+??0Rva8CB8C0Bounds@@QAE@HHHHHHH@Z,,0x008CB8C0,304,game/Libraries/Source/Apt/Rva8CB8C0BoundsCtor.cpp,matched,bounds constructor with two dimensional offset normalization
 ??0Rva8CBB80Derived@@QAE@VBfmeStrVKI@@@Z,,0x008CBBF0,131,game/Libraries/Source/Apt/Rva8CBB80StringCtor.cpp,matched,by value string constructor with inline error member initialization
 ??0Rva8CBB80Derived@@QAE@XZ,,0x008CBB80,101,game/Libraries/Source/Apt/Rva8CBB80ErrorCtor.cpp,matched,derived constructor with inline error member initialization
 ??0Rva8CBC80Derived@@QAE@XZ,,0x008CBC80,132,game/Libraries/Source/WWVegas/WWLib/Rva8CBC80RegistryStateCtor.cpp,matched,registry-inserting ctor kind=0x14 then Rva0089C860State(4) at +8; overflow clears bit 0x40000000; identity of class unrecovered
@@ -21230,7 +21230,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00892730CopyItems@@YAPAURva00892640Item@@PAU1@00@Z,,0x00892730,89,game/Libraries/Source/Apt/Rva00892640RefcountCopy.cpp,matched,backward refcount copy sibling of 0x00892640
 ?Rva00892A00Query@@YAXPAPAX0@Z,,0x00892A00,112,game/Libraries/Source/Apt/Apt.cpp,matched,exact holder query flag and output propagation
 ?Rva00892A70@@YAHI@Z,,0x00892A70,258,game/Libraries/Source/Apt/Apt.cpp,matched,Opaque static tick helper with elapsed in EAX and int result; Open BFME 2 Apt.cpp donor Rva006CF040Tick; evidence=targets/game/reverse/identity_evidence/00894660-donor-tick.md;model=gpt-6.1-sol;host=fleet
-?Rva00893030@@YAXVRva00893030Ref@@PAX11@Z,,0x00893030,132,game/GameEngine/Source/Common/Rva00893030RefDispatch.cpp,matched,retail caller 0x007892F0 passes a refcounted value by value into the 0x013377D4 manager
+?Rva00893030@@YAXVRva00893030Ref@@PAX11@Z,,0x00893030,132,game/Libraries/Source/Apt/Rva00893030RefDispatch.cpp,matched,retail caller 0x007892F0 passes a refcounted value by value into the 0x013377D4 manager
 ?Rva008930C0AptLookup@@YAPAVAptCIH@@H@Z,,0x008930C0,209,game/Libraries/Source/Apt/Rva008930C0AptLookup.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00892da0-aptcih-constructor.md;class is AptCIH; see targets/game/reverse/identity_evidence/00892da0-aptcih-constructor.md;model=claude-fable-5-2;host=laptop
 ?Rva00893270@@YAXPBD0@Z,,0x00893270,269,game/Libraries/Source/Apt/Rva00893270.cpp,matched,address-derived Apt body with exact string and node handling;model=gpt-6-luna
 ?Rva00893670@@YA_NPBD@Z,,0x00893670,302,game/Libraries/Source/Apt/Apt.cpp,matched,gap-seat; INT3-delimited 302-byte cdecl body; Apt holder selection; type check 12..19 and defined bit; calls decoded against retail;model=gpt-6-astra
@@ -21257,7 +21257,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00897880Allocate@@YAPAXI@Z,,0x00897880,33,game/Libraries/Source/Apt/Rva00897760AllocFamily.cpp,matched,Distinct allocation wrapper storing item after eight-byte header and registering item;model=openai-codex/gpt-6-sol
 ?Rva008978E0Allocate@@YAPAXI@Z,,0x008978E0,33,game/Libraries/Source/Apt/Rva00897760AllocFamily.cpp,matched,Distinct allocation wrapper storing item after eight-byte header and registering item;model=openai-codex/gpt-6-sol
 ?Rva00897940Allocate@@YAPAXI@Z,,0x00897940,33,game/Libraries/Source/Apt/Rva00897760AllocFamily.cpp,matched,Distinct allocation wrapper storing item after eight-byte header and registering item;model=openai-codex/gpt-6-sol
-?Rva00897FD0@@YAPBUR4Word@@PBDI@Z,,0x00897FD0,273,game/GameEngine/Source/Common/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..8 MAXHASH 0x25 overflow-at-37; callee is unconverted dump at 0x008979C0 pinned as bfmeSkipVF sibling of VC/VD/VE/VG/VH; wordlist/lookup DIR32 operands cost no pin
+?Rva00897FD0@@YAPBUR4Word@@PBDI@Z,,0x00897FD0,273,game/Libraries/Source/Apt/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..8 MAXHASH 0x25 overflow-at-37; callee is unconverted dump at 0x008979C0 pinned as bfmeSkipVF sibling of VC/VD/VE/VG/VH; wordlist/lookup DIR32 operands cost no pin
 ?Rva00898D20Get@@YAHXZ,,0x00898D20,18,game/Libraries/Source/Apt/Rva00898D20GlobalLookup.cpp,matched,Guarded global object calls matched Rva0089CC10Object getter;model=openai-codex/gpt-6-sol
 ?Rva00898D40At@@YAPAVBfmeS1238@@PAXH@Z,,0x00898D40,24,game/Libraries/Source/Apt/Rva00898D20GlobalLookup.cpp,matched,Guarded global object calls matched indexed BfmeS1238 lookup;model=openai-codex/gpt-6-sol
 ?Rva00898D60Invoke@@YAXXZ,,0x00898D60,22,game/Libraries/Source/Apt/Rva00898D60GlobalTail.cpp,matched,reconstructed two-global virtual chain; globals=0x013379BC/0x01337A20 slot=0x08
@@ -21281,9 +21281,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva0089D4C0@BfmeStringList0089CBA0@@QAE_NXZ,,0x0089D4C0,238,game/Libraries/Source/Apt/BfmeStringList0089CBA0Rva0089D4C0.cpp,matched,no-duplicate string list validator; two forbidden route keys plus a pairwise scan reusing find/bfmeCompareVSC from the sibling find() body
 ?Rva008A1DF0@@YAPAXPAURva008A1DF0State@@H@Z,,0x008A1DF0,135,game/Libraries/Source/Apt/Rva008A1DF0DataOffset.cpp,matched,address-derived callback identity; startup at 0x008949CB registers 0x008A1DF0 and 0x008A1E80 for the object built by 0x008A2CF0; the 0x008BD1B0 chain count and retail field offsets prove the body shape
 ?Rva008A3130@@YAPAXI@Z,,0x008A3130,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
-?Rva008A3DC0@@YAPBUR4Word@@PBDI@Z,,0x008A3DC0,273,game/GameEngine/Source/Common/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..6 MAXHASH 0x31 overflow-at-18; callee real bfmeSkipVC (BfmeOneHundredTwentyFour.cpp already landed); wordlist/lookup DIR32 operands cost no pin
-?Rva008A44A0@@YAPBUR4Word@@PBDI@Z,,0x008A44A0,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
-?Rva008A4AA0Invoke@@YAXXZ,,0x008A4AA0,26,game/GameEngine/Source/Common/Rva008A4AA0GuardedGlobal.cpp,matched,reconstructed guarded global dispatch and pointer clear
+?Rva008A3DC0@@YAPBUR4Word@@PBDI@Z,,0x008A3DC0,273,game/Libraries/Source/Apt/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..6 MAXHASH 0x31 overflow-at-18; callee real bfmeSkipVC (BfmeOneHundredTwentyFour.cpp already landed); wordlist/lookup DIR32 operands cost no pin
+?Rva008A44A0@@YAPBUR4Word@@PBDI@Z,,0x008A44A0,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008A4AA0Invoke@@YAXXZ,,0x008A4AA0,26,game/Libraries/Source/Apt/Rva008A4AA0GuardedGlobal.cpp,matched,reconstructed guarded global dispatch and pointer clear
 ?Rva008A4B00Global@@YAPAXXZ,,0x008A4B00,6,game/GameEngine/Source/Common/UnclaimedGlobalGetters.cpp,matched,returns the pointer global g_bfmeFallbackDB (0x013379BC); 16-aligned start after int3 pad; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ?Rva008A4B10Global@@YAPAXXZ,,0x008A4B10,6,game/GameEngine/Source/Common/UnclaimedGlobalGetters.cpp,matched,returns the pointer global g_bfmeFallbackDB (0x013379BC); 16-aligned start after int3 pad; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ?Create@AptFloat@@SAPAV1@M@Z,,0x008A4CD0,184,game/Libraries/Source/Apt/AptValue/AptFloat.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;the float factory; static member of AptFloat like its integer and boolean twins;model=claude-fable-5-2;host=laptop
@@ -21291,16 +21291,16 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva008A9710@@YAPBUR4Word@@PBDI@Z,,0x008A9710,273,game/Libraries/Source/Apt/AptStringMethodLookup.cpp,matched,Grok conversion independently reviewed; exact C++; no new pins
 ?slotAt28@AptString@@UAEHHH@Z,,0x008AB0E0,1788,game/Libraries/Source/Apt/StringProperties008AB0E0.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 10 of the AptString table at VA 0x011367C8;model=claude-fable-5-2;host=laptop
 ?Rva008AB840@@YAPAXI@Z,,0x008AB840,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
-?Rva008ABF40@@YAPBUR4Word@@PBDI@Z,,0x008ABF40,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008ABF40@@YAPBUR4Word@@PBDI@Z,,0x008ABF40,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
 ?Rva008AED50Ctor@@YAPAXPAVRva008AED50Obj@@H@Z,,0x008AED50,366,game/Libraries/Source/Apt/Rva008AED50NativeCtor.cpp,matched,address-derived name; no ZH twin; same proprietary Scaleform/ActionScript-glue family as blocked 0x008B2C60 (AptValue toInteger + AptValue-family float coercion bfmeF1239 + global GFx argument stack). Byte-exact via probe.py.
 ?Rva008AEEC0@@YAPAVAptValue@@PAVBfmeN1235@@H@Z,,0x008AEEC0,487,game/Libraries/Source/Apt/AptCharacter.cpp,matched,Apt native hit test; overlap and point tests as separate conjunctions;model=claude-opus-5-5
 ?Rva008B2AE0@@YAPAXI@Z,,0x008B2AE0,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
 ?Rva008B2B40@@YAPAXI@Z,,0x008B2B40,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
 ?Rva008B4DA0@Rva01136AB8Owner@@QAEPAXPAXPBUBfmeCandidateDX@@@Z,,0x008B4DA0,674,game/Libraries/Source/Apt/Rva008B4DA0CandidateLookup.cpp,matched,Address-derived cached-callback lookup;vtable slot zero;full allocator and constructor ABI;four native sized-delete cleanups;proof=targets/game/reverse/identity_evidence/008b4da0-allocator-binding.md;model=gpt-6.1-sol;host=fleet
-?Rva008B5610@@YAPBUR4Word@@PBDI@Z,,0x008B5610,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008B5610@@YAPBUR4Word@@PBDI@Z,,0x008B5610,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
 ?Rva008B5940Lookup@@YGPAVBfmeS1083@@PAXPBUString008B5940@@@Z,,0x008B5940,432,game/Libraries/Source/Apt/Rva008B5940Lookup.cpp,matched,INT3 precedes entry; RET8 at 008B5AED ends exactly at next proven start; three cached callbacks from perfect hash IDs;model=gpt-6-astra
-?Rva008B60B0@@YAPBUR4Word@@PBDI@Z,,0x008B60B0,273,game/GameEngine/Source/Common/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..0x12 MAXHASH 0x39 overflow-at-37; callee real bfmeSkipVH (BfmeOneHundredTwentyFive.cpp already landed); wordlist/lookup DIR32 operands cost no pin
-?Rva008B8AD0@@YAPBUR4Word@@PBDI@Z,,0x008B8AD0,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008B60B0@@YAPBUR4Word@@PBDI@Z,,0x008B60B0,273,game/Libraries/Source/Apt/R4PerfectHashWithOverflow.cpp,matched,near-twin of Rva008A9710 (AptStringMethodLookup.cpp); two-level gperf shape len 3..0x12 MAXHASH 0x39 overflow-at-37; callee real bfmeSkipVH (BfmeOneHundredTwentyFive.cpp already landed); wordlist/lookup DIR32 operands cost no pin
+?Rva008B8AD0@@YAPBUR4Word@@PBDI@Z,,0x008B8AD0,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
 ?Rva008BA7D0@@YAPAXI@Z,,0x008BA7D0,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
 ?Rva008BA840@@YAPAXI@Z,,0x008BA840,33,game/Libraries/Source/Apt/WideHeaderedAlloc.cpp,matched,33-byte __cdecl allocator growing the request by 8; calls an indirect global allocator pointer; advances past the 8-byte header; links the block into a tracked list and returns it; address-derived name
 ?Rva008BD010Alloc@@YAPAXI@Z,,0x008BD010,6,game/GameEngine/Source/Common/AddressTinyBodiesD0083FDF0.cpp,matched,address-derived; tail-jumps the allocator pointer 0x01337828 (Rva008C5D70Alloc pin);model=claude-opus-5.5
@@ -21323,9 +21323,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva008C5830@@YAXXZ,,0x008C5830,1,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,model=gpt-6-astra; padding-proven start; complete ret before INT3; address-derived identity
 ?Rva008C7C80@@YAXPAURva008C7C80State@@@Z,,0x008C7C80,174,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,address-derived caller; count-2/count-1 fallback synthesis and caller-cleaned private helper ABI; verified home copy from game/Libraries/Source/Apt/Rva008C6C20StringConcat.cpp;model=claude-fable-5-2;host=laptop
 ?Rva008CD050@@YAXPAVRva8CD130State@@PAURva8CD130Context@@@Z,,0x008CD050,223,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,gap-seat; INT3 bounded entry 008CD050 final RET 008CD12E; top-name resolution then replacement with reference balancing; verified home copy from game/Libraries/Source/Apt/Rva8CD130NamedDispatch.cpp;model=claude-fable-5-2;host=laptop
-?Rva008D48F0@@YAPBUR4Word@@PBDI@Z,,0x008D48F0,132,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
-?Rva008D4F80@@YAPBUR4Word@@PBDI@Z,,0x008D4F80,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
-?Rva008D5DC0@@YAPBUR4Word@@PBDI@Z,,0x008D5DC0,130,game/GameEngine/Source/Common/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008D48F0@@YAPBUR4Word@@PBDI@Z,,0x008D48F0,132,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008D4F80@@YAPBUR4Word@@PBDI@Z,,0x008D4F80,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
+?Rva008D5DC0@@YAPBUR4Word@@PBDI@Z,,0x008D5DC0,130,game/Libraries/Source/Apt/R4PerfectHashWordSets.cpp,matched,gperf in_word_set lookup; unsigned length window signed key window separate first-char compare and inline strcmp intrinsic; address-derived names
 ?Rva008FC4F0_PixelSize@@YAIABUSurfaceDescription@SurfaceClass@@@Z,,0x008FC4F0,105,game/Libraries/Source/WWVegas/WW3D2/SurfaceClass_DrawPixel.cpp,matched,canonical SurfaceClass TU; same upstream surfaceclass layout and compiler flags as DrawPixel
 ?Rva008FCA30_Surface_Byte_Size@SurfaceClass@@QBEIXZ,,0x008FCA30,120,game/Libraries/Source/WWVegas/WW3D2/SurfaceClass_DrawPixel.cpp,matched,canonical SurfaceClass TU; same upstream surfaceclass layout and compiler flags as DrawPixel
 ?Rva008FD440Get@@YAHXZ,,0x008FD440,6,game/GameEngine/Source/Common/GlobalDwordGetters.cpp,matched,global dword getter reading 0x0133F460; address-derived placeholder name
@@ -27060,7 +27060,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeApplyDO@BfmeHostDO@@QAEXPBDHHHH@Z,,0x0046CDB0,132,game/GameEngine/Source/GameClient/GUI/BfmeConv1942.cpp,matched,Open-BFME5 map apply: look the entry up by name through a scoped string temporary then push four values into its sub-object
 ?bfmeApplyERK@@YAXPAVBfmeThingERK@@0@Z,,0x000CDBB0,149,game/GameEngine/Source/Common/BfmeConv1955.cpp,matched,CastleBehavior static key; both module lookups hoisted into locals for left-to-right order
 ?bfmeApplyESI@BfmeHostESI@@QAEXPAVBfmeDictESI@@@Z,,0x007F6520,106,game/GameEngine/Source/Common/BfmeConv1972.cpp,matched,gamebrowser PID apply with an hp assert on the failure path
-?bfmeApplyESP@@YAXPBD0@Z,,0x00891E70,192,game/GameEngine/Source/Common/BfmeApplyESP.cpp,matched,symbols pin and retail address identify the Apt tracker wrapper; Common source preserves both string lifetimes
+?bfmeApplyESP@@YAXPBD0@Z,,0x00891E70,192,game/Libraries/Source/Apt/BfmeApplyESP.cpp,matched,symbols pin and retail address identify the Apt tracker wrapper; Common source preserves both string lifetimes
 ?fireCurrentWeapon@BfmeHostETB@@QAEXPAVBfmeArgETB@@@Z,,0x001CDA40,111,game/GameEngine/Source/GameLogic/Object/BfmeConv1981.cpp,matched,indexed item dispatch with a notify hook; ebx save shrink-wrapped into the call setup
 ?bfmeApplyETH@BfmeViewETH@@QAEXPAVBfmeSubETH@@@Z,,0x0073B8E0,152,game/GameEngine/Source/Common/BfmeViewETHApply.cpp,matched,matched caller bfmeSetAngleETH via ILT 0x00030846; in-place Vector3 offset with literal 0.25f
 ?bfmeApplyEVF@@YAXPAXPAVBfmeStrVKI@@H@Z,,0x008C4FA0,541,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,Open-BFME7 recursive Apt path builder; callers bfmeResetEVF 0x008C52C0 and bfmeNormalizeEVF 0x008C51C0
@@ -27094,8 +27094,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeApplyZone@PathfindLayer@@QAEXXZ,,0x003FBC20,72,game/GameEngine/Source/GameLogic/AI/PathfindLayerApplyZone.cpp,matched,
 ?bfmeAptLevel00465CE0@@YAHPAVBfmeH1065@@@Z,,0x00465CE0,85,game/GameEngine/Source/GameClient/GUI/BfmeAptLevel00465CE0.cpp,matched,named by BfmeAptScreenQuitMenu and BfmeThingME callers; parent walk matches retail body
 ?bfmeAreaGate@ScriptConditions@@IAE_NPAVParameter@@00@Z,,0x0032C400,77,game/GameEngine/Source/GameLogic/ScriptEngine/BfmeScriptCondAreaGate.cpp,matched,Open-BFME5 ScriptConditions gate: getQualifiedTriggerAreaByName then invert-call 0x32C090 via ILT 0xC586
-?bfmeArenaInit@@YAXI@Z,,0x00897120,40,game/GameEngine/Source/Common/Bfme5NewMember.cpp,matched,
-?bfmeArenaReady@@YAXXZ,,0x00897050,188,game/GameEngine/Source/Common/BfmeArenaReady.cpp,matched,retail stores the one value before zero stores; exact probe and arena cursor thunk identify bfmeArenaReady
+?bfmeArenaInit@@YAXI@Z,,0x00897120,40,game/Libraries/Source/Apt/Bfme5NewMember.cpp,matched,
+?bfmeArenaReady@@YAXXZ,,0x00897050,188,game/Libraries/Source/Apt/BfmeArenaReady.cpp,matched,retail stores the one value before zero stores; exact probe and arena cursor thunk identify bfmeArenaReady
 ?bfmeArm@Gen_001BFF50@@QAEXXZ,,0x001BFF50,18,game/GameEngine/Source/Common/Bfme5TinyFive.cpp,matched,
 ?bfmeArm@Gen_001E19F0@@QAEXH@Z,,0x001E19F0,18,game/GameEngine/Source/Common/Bfme5TinyFive.cpp,matched,
 ?bfmeArm@Gen_0035EFF0@@QAEXHHHHH@Z,,0x0035EFF0,65,game/GameEngine/Source/Common/Bfme5EightyThree.cpp,matched,
@@ -28289,9 +28289,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo1015M@BfmeM1015@@QAEXHH@Z,,0x008CB730,42,game/GameEngine/Source/Common/BfmeConv1015.cpp,matched,
 ?bfmeGo1015O@BfmeO1015@@QAEXH@Z,,0x0040E200,43,game/GameEngine/Source/Common/BfmeConv1015.cpp,matched,
 ?bfmeGo1016T@@YAXXZ,,0x00900960,68,game/GameEngine/Source/Common/BfmeConv1016.cpp,matched,
-?bfmeGo1017Event00892100@@YAXURva00892100Event@@@Z,,0x00892100,66,game/GameEngine/Source/Common/BfmeConv1017.cpp,matched,Apt event forwarder: guards g_bfme1017H and g_bfme1017I and the 0x013377D8 holder then forwards a 16-byte aggregate by value (sub esp 16 plus four dword stores) to BfmeJ1017::rva008A1BB0 0x008A1BB0 ret 16; address-derived name;model=claude-opus-5-5;host=Lighthouse
-?bfmeGo1017X@@YAXHH@Z,,0x00892080,53,game/GameEngine/Source/Common/BfmeConv1017.cpp,matched,
-?bfmeGo1017Y@@YAXHHH@Z,,0x008920C0,49,game/GameEngine/Source/Common/BfmeConv1017.cpp,matched,
+?bfmeGo1017Event00892100@@YAXURva00892100Event@@@Z,,0x00892100,66,game/Libraries/Source/Apt/BfmeConv1017.cpp,matched,Apt event forwarder: guards g_bfme1017H and g_bfme1017I and the 0x013377D8 holder then forwards a 16-byte aggregate by value (sub esp 16 plus four dword stores) to BfmeJ1017::rva008A1BB0 0x008A1BB0 ret 16; address-derived name;model=claude-opus-5-5;host=Lighthouse
+?bfmeGo1017X@@YAXHH@Z,,0x00892080,53,game/Libraries/Source/Apt/BfmeConv1017.cpp,matched,
+?bfmeGo1017Y@@YAXHHH@Z,,0x008920C0,49,game/Libraries/Source/Apt/BfmeConv1017.cpp,matched,
 ?bfmeGo1018I@BfmeI1018@@QAEXXZ,,0x0028C930,56,game/GameEngine/Source/Common/BfmeConv1018.cpp,matched,
 ?bfmeGo1019A@@YAXXZ,,0x0051B6B0,31,game/GameEngine/Source/Common/BfmeConv1019.cpp,matched,
 ?bfmeGo1019C@@YAXH@Z,,0x007F0030,42,game/GameEngine/Source/Common/BfmeConv1019.cpp,matched,
@@ -29451,7 +29451,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGoUDC@@YAHXZ,,0x007D4620,31,game/GameEngine/Source/Common/BfmeConv1330.cpp,matched,
 ?bfmeGoUDD@BfmeThingUDD@@QAEPAXXZ,,0x00618EA0,29,game/GameEngine/Source/Common/BfmeConv1330.cpp,matched,
 ?bfmeGoUDE@BfmeThingUDE@@QAEPAXXZ,,0x001AA3E0,29,game/GameEngine/Source/Common/BfmeConv1330.cpp,matched,
-?bfmeGoUE@BfmeThingUEW@@QAEPAXI@Z,,0x00891D70,36,game/GameEngine/Source/Common/BfmeConv910.cpp,matched,
+?bfmeGoUE@BfmeThingUEW@@QAEPAXI@Z,,0x00891D70,36,game/Libraries/Source/Apt/BfmeConv910.cpp,matched,
 ?bfmeGoUKA@BfmeThingUKA@@QAEJPAX@Z,,0x00958820,40,game/GameEngine/Source/Common/BfmeConv1335.cpp,matched,
 ?bfmeGoUKC@BfmeThingUKC@@QAEXH@Z,,0x003609C0,32,game/GameEngine/Source/Common/BfmeConv1335.cpp,matched,
 ?bfmeGoUKD@BfmeThingUKD@@QAEHXZ,,0x0029BD20,36,game/GameEngine/Source/Common/BfmeConv1335.cpp,matched,
@@ -29468,10 +29468,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGoUVA@BfmeThingUVA@@QAEXPBD00@Z,,0x007EA400,99,game/GameEngine/Source/Common/BfmeConv1344.cpp,matched,
 ?bfmeGoUVB@@YAHPAUBfmeRecUVB@@PAD@Z,,0x007FFFD0,98,game/GameEngine/Source/Common/BfmeConv1344.cpp,matched,
 ?bfmeGoUXC@BfmeThingUXC@@QAEPAV1@PBDM@Z,,0x00094820,41,game/GameEngine/Source/Common/BfmeConv1345.cpp,matched,
-?bfmeGoVB@BfmeThingVBW@@QAEXXZ,,0x00895F00,40,game/GameEngine/Source/Common/BfmeConv910.cpp,matched,
-?bfmeGoVC@BfmeThingVCW@@QAEXXZ,,0x00893EE0,37,game/GameEngine/Source/Common/BfmeConv910.cpp,matched,
+?bfmeGoVB@BfmeThingVBW@@QAEXXZ,,0x00895F00,40,game/Libraries/Source/Apt/BfmeConv910.cpp,matched,
+?bfmeGoVC@BfmeThingVCW@@QAEXXZ,,0x00893EE0,37,game/Libraries/Source/Apt/BfmeConv910.cpp,matched,
 ?bfmeGoVCC@@YGXPAUBfmeThingVCC@@@Z,,0x007F9AC0,79,game/GameEngine/Source/Common/BfmeConv1349.cpp,matched,
-?bfmeGoVD@BfmeThingVDW@@QAEPAV1@XZ,,0x0089A460,38,game/GameEngine/Source/Common/BfmeConv910.cpp,matched,
+?bfmeGoVD@BfmeThingVDW@@QAEPAV1@XZ,,0x0089A460,38,game/Libraries/Source/Apt/BfmeConv910.cpp,matched,
 ?bfmeGoVFA@BfmeThingVFA@@QAEHPAUBfmeRecVFA@@@Z,,0x007FA750,49,game/GameEngine/Source/Common/BfmeConv1351.cpp,matched,
 ?bfmeGoVFC@BfmeThingVFC@@QAEDPAVBfmeChunkVFC@@@Z,,0x00980550,49,game/GameEngine/Source/Common/BfmeConv1351.cpp,matched,
 ?bfmeGoVFD@@YGXPAUBfmeThingVFD@@@Z,,0x007F7760,50,game/GameEngine/Source/Common/BfmeConv1351.cpp,matched,
@@ -29981,7 +29981,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeNewOverrideERG@BfmeCrateSystemERG@@QAEPAVBfmeCrateERG@@PAV2@@Z,,0x0060F620,147,game/GameEngine/Source/Common/BfmeConv1678.cpp,matched,Open-BFME5 zh_sweep near-lead newCrateTemplateOverride@CrateSystem; the ZH memberwise copy is a pinned base assignment plus three inline field copies and the override flag is set after the back-link
 ?bfmeNewRva006C0570@@YAPAVRva006C0570@@XZ,,0x006BA8C0,86,game/GameEngine/Source/Common/Rva006BA8C0New.cpp,matched,return new Rva006C0570; 0x24-byte allocation
 ?bfmeNewUNB@@YAPAVBfmeThingUNB@@XZ,,0x007FA900,65,game/GameEngine/Source/Common/BfmeConv1338.cpp,matched,
-?bfmeNext1221@@YAIXZ,,0x008D3C00,68,game/GameEngine/Source/Common/BfmeConv1221.cpp,matched,
+?bfmeNext1221@@YAIXZ,,0x008D3C00,68,game/Libraries/Source/Apt/BfmeConv1221.cpp,matched,
 ?bfmeNext1285@BfmeIteratorList1285@@QAEPAUBfmeIterator1285@@PAU2@@Z,,0x0089D140,49,game/Libraries/Source/Apt/AptNativeHash.cpp,matched,hash table iterator advance skipping empty slots
 ?bfmeNextMC@BfmeThingMC@@QAEPAUBfmeRowMC@@PAU2@@Z,,0x007602F0,45,game/GameEngine/Source/Common/BfmeTwoHundredThirtySix.cpp,matched,
 ?scanString@RAMFile@@UAE_NAAVAsciiString@@@Z,,0x009D1C50,151,game/Libraries/Source/file/RAMFile.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/file-library-ramfile-localfile.md;RAMFile vtable VA 0x01143C58; Zero Hour RAMFile method;model=claude-opus-5-6;host=ubuntu24
@@ -30293,7 +30293,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeReplenishPair@BfmeLivingWorldCampaignManager@@QAEXPAX00E@Z,,0x003B4510,102,game/GameEngine/Source/GameLogic/LivingWorld/BfmeLwcmReplenishPair.cpp,matched,Open-BFME5 LWCM replenish-pair helper; findFGE x2 then replenish or findArmy+applyPair
 ?bfmeReportBT@BfmeHostBT@@QAEXHH@Z,,0x007F7C00,103,game/GameEngine/Source/GameNetwork/BfmeHostBT_bfmeReportBT.cpp,matched,FESL slot cleanup matches caller Rva007F7C70 and retail vtable report call
 ?bfmeReportCG@BfmeOwnCG@@QAEXPAX0@Z,,0x00427CE0,100,game/GameEngine/Source/Common/BfmeConv1767.cpp,matched,string temporary built from a char member then passed by reference
-?bfmeReportEAW@@YGDPAXPAVBfmeStrEAW@@PAVBfmeHostEAW@@@Z,,0x0089A1F0,136,game/GameEngine/Source/Common/BfmeConv2012.cpp,matched,default-constructed string filled by the host then passed to a global compare function pointer
+?bfmeReportEAW@@YGDPAXPAVBfmeStrEAW@@PAVBfmeHostEAW@@@Z,,0x0089A1F0,136,game/Libraries/Source/Apt/BfmeConv2012.cpp,matched,default-constructed string filled by the host then passed to a global compare function pointer
 ?bfmeReportEHR@@YAXPAVBfmeObjEHR@@@Z,,0x00465670,152,game/GameEngine/Source/Common/BfmeConv1944.cpp,matched,SEH string temp; sret getName in the dead arg slot; reporter family 0x15235
 ?bfmeReportEQH@@YAXPAUBfmeSinkEQH@@PAX1@Z,,0x005BD120,43,game/GameEngine/Source/Common/BfmeConv1671.cpp,matched,
 ?bfmeReportObsoleteAffectsKindOf00280040@@YAXXZ,,0x00280040,67,game/Libraries/Source/WWVegas/WW3D2/BfmeDebugReport00280040.cpp,matched,debug-report gated by _bfme_debugReportingEnabled calls Begin_Report Get_Stream Put_String Finish(2) reuses BFMEIndexBufferDebugClass/Stream vtables from dx8indexbuffer.cpp family
@@ -30901,9 +30901,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeSendRC@BfmeOwnerRC@@QAEDPAVBfmeUnitRC@@PAVBfmeHolderRC@@PAX222@Z,,0x00413A40,922,game/GameEngine/Source/GameClient/BfmeOwnerRCRva0041EFD0.cpp,matched,ILT 0x00036EA3 and the matched callers in Drawable::calcPhysicsXformWheels and Rva0041EFD0 identify bfmeSendRC. The body shares BfmeOwnerRCRva0041EFD0.cpp to reuse its BfmeOwnerRC definition.;model=gpt-6-luna;host=Gabriels-Mac-mini.local
 ?bfmeSendRP@@YGXPAX0@Z,,0x002EE290,45,game/GameEngine/Source/Common/BfmeThreeHundredTwenty.cpp,matched,
 ?bfmeSendSKA@BfmeSinkSKA@@QAEXHHH@Z,,0x00804010,103,game/GameEngine/Source/GameNetwork/FeslTidMessageSender.cpp,matched,
-?bfmeSendX1017@BfmeJ1017@@QAEXHH@Z,,0x008A07A0,40,game/GameEngine/Source/Common/BfmeJ1017Send.cpp,matched,packed two-int send wrapper
+?bfmeSendX1017@BfmeJ1017@@QAEXHH@Z,,0x008A07A0,40,game/Libraries/Source/Apt/BfmeJ1017Send.cpp,matched,packed two-int send wrapper
 ?bfmeSendXI@BfmeOwnerXI@@QAEXPAVBfmeMsgXI@@@Z,,0x001C1E30,84,game/GameEngine/Source/GameLogic/Object/BfmeConv1844.cpp,matched,message dispatch through the hub then the fallback target
-?bfmeSendY1017@BfmeJ1017@@QAEXHHH@Z,,0x008A0770,46,game/GameEngine/Source/Common/BfmeJ1017Send.cpp,matched,packed three-int send wrapper
+?bfmeSendY1017@BfmeJ1017@@QAEXHHH@Z,,0x008A0770,46,game/Libraries/Source/Apt/BfmeJ1017Send.cpp,matched,packed three-int send wrapper
 ?bfmeSendZB@@YAXPAX00VBfmeTagZB@@@Z,,0x00522D20,136,game/GameEngine/Source/Common/BfmeConv1733.cpp,matched,bfmeSendZB exact pointer-backed BfmeTagZB; existing pin ILT 0x0002E0B9 resolves body; j_0004782a routes to 0x00522990; sibling bfmeMakeZB 0x00522DD0 remains exact
 ?bfmeSendZF@BfmeOwnerZF@@QAEXPAX00@Z,,0x0075C000,49,game/GameEngine/Source/Common/BfmeConv1873.cpp,matched,forward three arguments plus the state to the sub object
 ?bfmeSet1064B@AptLanLobby@@QAEXD@Z,,0x005112D0,83,game/GameEngine/Source/Common/BfmeConv1064.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
@@ -35685,7 +35685,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?d_00889dd0@Rva00889DD0Class@@QAEXH@Z,,0x00889DD0,55,game/Libraries/Source/debug/Rva00889DD0.cpp,matched,
 ?d_0088e8d0@@YGXKKKPBK@Z,,0x0088E8D0,160,game/Libraries/Source/WWVegas/WWDebug/DebugRaiseExceptionHook0088E8D0.cpp,matched,Open BFME 2 DebugRaiseExceptionHook.cpp donor; BFME 1 import installer proves entry and stdcall four-argument ABI; scalar assembly captures EIP EBP ESP after C trial failed;model=gpt-6.1-sol;host=fleet
 ?d_00891fa0@@YAXXZ,,0x00891FA0,81,game/GameEngine/Source/Common/Rva00891FA0Diagnostics.cpp,matched,address-derived diagnostics callback sequence exact
-?d_008acac0@@YAXXZ,,0x008ACAC0,551,game/GameEngine/Source/Common/Rva008ACAC0GlobalReleases.cpp,matched,no commas
+?d_008acac0@@YAXXZ,,0x008ACAC0,551,game/Libraries/Source/Apt/Rva008ACAC0GlobalReleases.cpp,matched,no commas
 ?lookup@PropertyLookup008B2F50@@QAEPAURva00899560Value@@PAVNativeProperties008B3C40@@PAUString008B3C40@@@Z,,0x008B2F50,2396,game/Libraries/Source/Apt/AptObject/Rva008B2F50PropertyLookup.cpp,matched,base Apt XML node property lookup: sixteen names; exact with one KEEP_USE on the child index;model=claude-opus-5-6;host=vm
 ?d_008b64e0@@YAXXZ,,0x008B64E0,65,game/Libraries/Source/Apt/LeapYearPredicateThunk.cpp,matched,object-symbol=?isLeapYear@@YG_NH@Z;Open-BFME5 clean C++ Gregorian leap-year predicate
 ?d_008bb1a0@@YAXXZ,,0x008BB1A0,96,game/Libraries/Source/Apt/Rva8BB1A0BoundsCheckThunk.cpp,matched,object-symbol=?contains@Rva8BB1A0BoundsCheckThunk@@QAE_NPAURva8BB1A0BoundsSource@@PAX@Z;Open-BFME5 clean C++ bounds check
@@ -126650,14 +126650,14 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?rva008A0530@@YAXPAXI@Z,,0x008A0530,6,game/Libraries/Source/Apt/Rva008A04F0Accessors.cpp,matched,int3-bounded complete ret or tail jump;opaque identity;model=gpt-6-astra
 ?rva008A1BB0@BfmeJ1017@@QAEXHHEH@Z,,0x008A1BB0,101,game/Libraries/Source/Apt/BfmeJ1017Rva008A1BB0.cpp,matched,
 ?rva008A1CF0@Rva008A1CF0@@QAEHH@Z,,0x008A1CF0,135,game/Libraries/Source/Apt/Rva008A1CF0.cpp,matched,address-derived identity no named caller vtable literal or layout witness anonymous caller 0x008D3860 direct thiscall int int inline strcmp table +0x24 slot +0x0C owner +0x10 group +0x30 count +0x34 items loop locals and name-before-item shape verified exact 135B run=20260917T174240Z-4aac90d15193
-?rva008A4630ReleaseGlobals@@YAXXZ,,0x008A4630,383,game/GameEngine/Source/Common/Rva008A4630ReleaseGlobals.cpp,matched,eighteen global release slots at 0x01337A34-0x01337A78
+?rva008A4630ReleaseGlobals@@YAXXZ,,0x008A4630,383,game/Libraries/Source/Apt/Rva008A4630ReleaseGlobals.cpp,matched,eighteen global release slots at 0x01337A34-0x01337A78
 ?rva008A47B0ReleaseGlobals@@YAXXZ,,0x008A47B0,173,game/Libraries/Source/Apt/Rva008A47B0ReleaseGlobals.cpp,matched,near-twin of Rva008A48D0ReleaseGlobals.cpp; eight ref-counted globals released through vtable slot +4 then nulled; address-derived identity; proven caller 0x00894A90
-?rva008A48D0ReleaseGlobals@@YAXXZ,,0x008A48D0,131,game/GameEngine/Source/Common/Rva008A48D0ReleaseGlobals.cpp,matched,twin of rva008B2BD0ReleaseGlobals; six-slot conditional release teardown vslot+4
+?rva008A48D0ReleaseGlobals@@YAXXZ,,0x008A48D0,131,game/Libraries/Source/Apt/Rva008A48D0ReleaseGlobals.cpp,matched,twin of rva008B2BD0ReleaseGlobals; six-slot conditional release teardown vslot+4
 ?rva008A4960@Rva8CBB80Derived@@UAE_NPAXPAVRva8CBB80FieldString@@PAVRva8CD130Value@@@Z,,0x008A4960,305,game/Libraries/Source/Apt/Rva8CBB80MessageName.cpp,matched,Vtable 0x011366E0 slot 11 and the Rva8CBB80 constructors identify the derived owner; retail literals message and name select the two EA string fields.
 ?rva008A7270@@YGPAXPAXPAPAX@Z,,0x008A7270,368,game/Libraries/Source/Apt/Rva008A7270.cpp,matched,opaque address identity; table VA011362B0 points directly here; two stack args and RET8; native allocation constructor EH states; strcmp literals addListener/removeListener; complete RET8 through008A73DF before next function; proof=targets/game/reverse/identity_evidence/008a7270-native-allocation.md;model=gpt-6-astra;host=steamdeck
 ?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z,,0x008A7B00,5603,game/Libraries/Source/Apt/Rva008A7B00KeyboardProperties.cpp,matched,native keyboard property dispatch;ret8 two stack args;18 pooled constants and8 cached callbacks;proof=targets/game/reverse/identity_evidence/008a7b00-keyboard-properties.md;model=GPT-6
-?rva008A98B0ReleaseAll@@YAXXZ,,0x008A98B0,257,game/GameEngine/Source/Common/Rva008A98B0ReleaseAll.cpp,matched,address-derived twelve-slot release loop exact
-?rva008A99D0FormattedString@@YAXPAURva008A99D0Object@@PBDZZ,,0x008A99D0,156,game/GameEngine/Source/Common/Rva008A99D0FormattedString.cpp,matched,address-derived formatted string assignment exact
+?rva008A98B0ReleaseAll@@YAXXZ,,0x008A98B0,257,game/Libraries/Source/Apt/Rva008A98B0ReleaseAll.cpp,matched,address-derived twelve-slot release loop exact
+?rva008A99D0FormattedString@@YAXPAURva008A99D0Object@@PBDZZ,,0x008A99D0,156,game/Libraries/Source/Apt/Rva008A99D0FormattedString.cpp,matched,address-derived formatted string assignment exact
 ?rva008A9E20CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z,,0x008A9E20,326,game/Libraries/Source/Apt/AptValue/AptString.cpp,matched,compiled in AptString.cpp after the constructor on the canonical classes;model=claude-fable-5-2;host=laptop
 ?rva008A9F70CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z,,0x008A9F70,439,game/Libraries/Source/Apt/AptValue/AptString.cpp,matched,compiled in AptString.cpp after the constructor on the canonical classes;model=claude-fable-5-2;host=laptop
 ?rva008AA130@@YAPAURva008C3B60Node@@PAVBfmeHostEAW@@H@Z,,0x008AA130,371,game/Libraries/Source/Apt/AptValue/AptString.cpp,matched,compiled in AptString.cpp after the constructor on the canonical classes;model=claude-fable-5-2;host=laptop
@@ -126673,7 +126673,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?rva008AF330@@YAPAVAptFloat@@PAX@Z,,0x008AF330,395,game/Libraries/Source/Apt/Rva008AF330StringToFloatValue.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;return type only: the float value class is AptFloat; function name stays address-derived;model=claude-fable-5-2;host=laptop
 ?rva008AF4C0@@YAPAVAptFloat@@PAX@Z,,0x008AF4C0,395,game/Libraries/Source/Apt/Rva008AF4C0StringToFloatValue.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;return type only: the float value class is AptFloat; function name stays address-derived;model=claude-fable-5-2;host=laptop
 ?rva008AF650Implementation@@YA_NPAVRva008AF650Object@@PAVBfmeStrVKI@@PAVAptValue@@@Z,,0x008AF650,2764,game/Libraries/Source/Apt/AptCharacter.cpp,matched,Open-BFME5 exact C++ cdecl bool member store for text fields and display objects; returns al;model=claude-opus-5-5;host=Jakob
-?rva008B2BD0ReleaseGlobals@@YAXXZ,,0x008B2BD0,131,game/GameEngine/Source/Common/Rva008B2BD0ReleaseGlobals.cpp,matched,release-and-null six consecutive globals through vtable slot 1
+?rva008B2BD0ReleaseGlobals@@YAXXZ,,0x008B2BD0,131,game/Libraries/Source/Apt/Rva008B2BD0ReleaseGlobals.cpp,matched,release-and-null six consecutive globals through vtable slot 1
 ?rva008B2C60NodeProperty@@YG_NPAVRva8CD130Value@@PAVRva8CD130String@@0@Z,,0x008B2C60,332,game/Libraries/Source/Apt/AptObject/Rva008B2C60NodeProperty.cpp,matched,opaque owner;NodeName NodeValue literals;stdcall ret12 AL return;analyst layouts;model=gpt-6-astra-xhigh run=20260922T050945Z-a9869203af38
 ?rva008B2EA0Create@@YAPAVRva008B2EA0Node@@XZ,,0x00892940,184,game/Libraries/Source/Apt/Rva008B2EA0Factory.cpp,matched,
 ?rva008B2EA0Walk@@YAPAXPAVRva008B2EA0Obj@@@Z,,0x008B2EA0,77,game/Libraries/Source/Apt/Rva008B2EA0Walk.cpp,matched,cdecl walk: kind-0x20 guard then create append optional slot54
@@ -126682,7 +126682,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?rva008B66B0@Rva008B6880@@QAEHHHH@Z,,0x008B66B0,450,game/Libraries/Source/Apt/Rva008B66B0Weekday.cpp,matched,Open BFME 2 AptDateGetDayOfWeek.cpp donor; opaque matched-caller identity; canonical ignored-receiver leap call; evidence=targets/game/reverse/identity_evidence/008b66b0-bfme2-calendar.md;model=gpt-6.1-sol;host=fleet
 ?rva008B7040Build@@YAPAXPAVRva008B7040Object@@H@Z,,0x008B7040,136,game/Libraries/Source/Apt/Rva008B7040Build.cpp,matched,
 ?rva008B73B0@@YGPAVRva00899FC0@@PAXPBURva008B73B0String@@@Z,,0x008B73B0,4320,game/Libraries/Source/Apt/Rva008B73B0Properties.cpp,matched,Gap recovery; start after ten INT3 bytes and vtable slot VA011371F8; ret8 at 008B83F9; owned 37-entry switch table 008B83FC..008B8490; address-derived identity; constructor ABI pinned independently by keyboard properties;model=gpt-6-astra
-?rva008B8B80ReleaseAll@@YAXXZ,,0x008B8B80,236,game/GameEngine/Source/Common/Rva008B8B80ReleaseAll.cpp,matched,address-derived eleven-slot release loop; fuzzy twin of 0x008A98B0 (twelve slots); exact
+?rva008B8B80ReleaseAll@@YAXXZ,,0x008B8B80,236,game/Libraries/Source/Apt/Rva008B8B80ReleaseAll.cpp,matched,address-derived eleven-slot release loop; fuzzy twin of 0x008A98B0 (twelve slots); exact
 ?rva008B8E10@BfmeN1242@@QAEXHPAVBfmeE1242@@@Z,,0x008B8E10,53,game/Libraries/Source/Apt/AptArray.cpp,matched,Apt index store: reserve index+1 then bfmePut1242 then raise +28 count; conditional-expression max fixes the ESI/EDI mirror;model=claude-opus-5-5
 ?rva008B8F80AtoiOrZero@@YAHPBD@Z,,0x008B8F80,26,game/Libraries/Source/Apt/Rva008B8F80AtoiOrZero.cpp,matched,ESI-arg atoi-or-zero-digit helper run=20260913T014039Z-f46957e3a032
 ?rva008B8FA0@@YG_NPAVBfmeN1242@@PAPBDPAVBfmeE1242@@@Z,,0x008B8FA0,117,game/Libraries/Source/Apt/Rva008B8FA0.cpp,matched,
@@ -130784,7 +130784,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?wrap@Rva005329C0@@QAEXPAVRva005329C0Obj@@@Z,,0x005329C0,15,game/GameEngine/Source/Common/Rva005329C0Classify.cpp,matched,Open-BFME5 exact C++ thiscall classify(obj 2) wrapper
 ?wrap@Rva005329E0@@QAEXPAVRva005329C0Obj@@@Z,,0x005329E0,15,game/GameEngine/Source/Common/Rva005329C0Classify.cpp,matched,Open-BFME5 exact C++ thiscall classify(obj 3) wrapper
 ?wrap@Rva007F5FB0@@UAEXPAX000@Z,,0x007F5FB0,36,game/GameEngine/Source/GameNetwork/Rva007F5FB0VirtualForward.cpp,matched,
-?wrapAngle@@YAMM@Z,,0x008AC750,54,game/GameEngine/Source/Common/SmallGaps/wrapAngle.cpp,matched,EXACT angle wrap via fmod then span adjust
+?wrapAngle@@YAMM@Z,,0x008AC750,54,game/Libraries/Source/Apt/wrapAngle.cpp,matched,EXACT angle wrap via fmod then span adjust
 ?wrap_006f4660@@YGXH@Z,,0x006F4660,16,game/GameEngineDevice/Source/W3DDevice/GameClient/Gen_006f4660_Repeat.cpp,matched,converted from gen-dump d_006e7d70
 ?write@BuildListsWriter00198A10@@QAEXAAVDataChunkOutput@@@Z,,0x00198A10,1003,game/GameEngine/Source/GameLogic/Map/BuildListsWriter00198A10.cpp,matched,Retail BuildLists chunk v1 writer; receiver count28 entries2C stride24; PlayerTemplate side8 and ThingTemplate kindofC8 oracle witnesses; native Coord3D set preserves x87 push schedule; owner address-derived;model=gpt-6-astra
 ?write@DataChunkTableOfContents@@QAEXAAVOutputStream@@@Z,,0x00102E60,153,game/GameEngine/Source/Common/System/DataChunkTableOfContents.cpp,matched,clean C++ DataChunkTableOfContents serialization; CkMp mapping and stream layout proven
