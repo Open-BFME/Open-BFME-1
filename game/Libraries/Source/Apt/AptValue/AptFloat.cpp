@@ -9,3 +9,9 @@ void AptFloat::slotAt08()
 	m_next = (AptFloat *)g_rva008D29A0;
 	g_rva008D29A0 = (Rva008D29A0 *)this;
 }
+
+// RVA 0x008A4C70, slot 3.
+int AptFloat::slotAt0C()
+{
+	return 0;
+}

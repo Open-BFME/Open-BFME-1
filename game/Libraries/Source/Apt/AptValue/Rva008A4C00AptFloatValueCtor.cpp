@@ -18,7 +18,7 @@ extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?value@Rva008A4C70Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt0C@AptFloat@@UAEHXZ")() throw(...);
 
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME7: Apt script value constructor (101 B): the base constructor
@@ -62,7 +62,7 @@ struct Rva008A4C00Value : Rva00899560Value {
 	float m_value;
 	Rva008A4C00Value(float value);
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptFloat@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?value@Rva008A4C70Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptFloat@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?apply@Rva008D29A0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A4C90SizedDeleting@@UAEPAXI@Z" )
