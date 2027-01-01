@@ -16,7 +16,7 @@ extern "C" void __identifier("?apply@Rva008D2A10@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
 extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?link@Rva008D2A20Node@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptInteger@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
@@ -62,7 +62,7 @@ struct Rva008A1110Value : Rva00899560Value {
         Rva008A1110Value *m_next;
     };
     __declspec(dllimport) __forceinline Rva008A1110Value(int x) : Rva00899560Value(7), m_value(x) {}
-	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?link@Rva008D2A20Node@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?value@Rva008A1180Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?apply@Rva008D2A10@@QAEXXZ" )

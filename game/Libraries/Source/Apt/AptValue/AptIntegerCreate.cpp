@@ -18,3 +18,10 @@ AptInteger *AptInteger::Create(int value)
 	}
 	return new AptInteger(value);
 }
+
+// RVA 0x008D2A20, slot 2: back onto the free list.
+void AptInteger::slotAt08()
+{
+	m_next = (AptInteger *)Rva008D29C0Head;
+	Rva008D29C0Head = (Rva008D29C0Node *)this;
+}

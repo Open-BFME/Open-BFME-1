@@ -12,7 +12,7 @@ extern "C" void __identifier("?apply@Rva008D2A10@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
 extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?link@Rva008D2A20Node@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt08@AptInteger@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
@@ -183,7 +183,7 @@ public:
 
 		return new AptInteger(value);
 	}
-	BFME_TABLE_SLOT( tableSlot02, AptValue, "?link@Rva008D2A20Node@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, AptValue, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, AptValue, "?value@Rva008A1180Zero@@QBEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, AptValue, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, AptValue, "?apply@Rva008D2A10@@QAEXXZ" )
