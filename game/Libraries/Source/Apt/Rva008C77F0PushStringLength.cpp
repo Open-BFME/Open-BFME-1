@@ -3,7 +3,7 @@
 
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva008A11A0SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -187,7 +187,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot03, AptValue, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, AptValue, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, AptValue, "?slotAt30@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, AptValue, "??_GRva008A11A0SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, AptValue, "??_GAptInteger@@UAEPAXI@Z" )
 };
 
 // ?rva8C77F0PushStringLength@@YAXPAVRva8C77F0State@@@Z
