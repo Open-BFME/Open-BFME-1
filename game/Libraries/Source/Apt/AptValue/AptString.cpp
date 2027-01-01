@@ -34,3 +34,18 @@ AptValue *AptString::slotAt10(int)
 {
 	return 0;
 }
+
+// RVA 0x008A9B90, slot 12: the same body as slot 2.
+void AptString::slotAt30()
+{
+	m_next = (AptString *)g_rva01338478NodeHead;
+	g_rva01338478NodeHead = (Rva008C3B60Node *)this;
+	if (((Rva0089E1E0 *)&m_string)->cmp(0x21))
+	{
+		EAStringData *old = m_string.data;
+		if (--old->refCount == 0)
+			g_rva01337A30AllocPair->free(old);
+		m_string.data = (EAStringData *)&g_rva012D5298Empty;
+		++((EAStringData *)&g_rva012D5298Empty)->refCount;
+	}
+}

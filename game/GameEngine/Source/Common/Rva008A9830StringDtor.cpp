@@ -18,7 +18,7 @@ extern "C" void __identifier( "?slotAt08@AptString@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt0C@AptString@@UAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )() throw( ... );
 extern "C" void __identifier( "?Rva008AB0E0StringProperties@@YGPAXPAVRva8CD130Value@@PAUString008AB0E0@@@Z" )() throw( ... );
-extern "C" void __identifier( "?bfmeAttach@Bfme5AttachNodeA@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt30@AptString@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "??_GRva008A9B60SizedDeleting@@UAEPAXI@Z" )() throw( ... );
 
 struct BfmeStringPool3AF0
@@ -87,7 +87,7 @@ public:
 	BFME_TABLE_SLOT( rva008A9830BaseSlot03, Rva008A9830Base, "?slotAt0C@AptString@@UAEHXZ" )
 	BFME_TABLE_SLOT( rva008A9830BaseSlot04, Rva008A9830Base, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( rva008A9830BaseSlot10, Rva008A9830Base, "?Rva008AB0E0StringProperties@@YGPAXPAVRva8CD130Value@@PAUString008AB0E0@@@Z" )
-	BFME_TABLE_SLOT( rva008A9830BaseSlot12, Rva008A9830Base, "?bfmeAttach@Bfme5AttachNodeA@@QAEXXZ" )
+	BFME_TABLE_SLOT( rva008A9830BaseSlot12, Rva008A9830Base, "?slotAt30@AptString@@UAEXXZ" )
 	BFME_TABLE_SLOT( rva008A9830BaseSlot13, Rva008A9830Base, "??_GRva008A9B60SizedDeleting@@UAEPAXI@Z" )
 };
 
