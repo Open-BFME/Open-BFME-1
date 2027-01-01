@@ -2,6 +2,7 @@
 #include <string.h>
 
 #pragma intrinsic(memcpy)
+#pragma intrinsic(strcmp)
 
 struct ID3DXBuffer
 {
@@ -25,9 +26,15 @@ namespace D3DXShader
 {
     struct D3DXTOKEN
     {
-        unsigned int m_pad00[4];
-        const char *m_szText; // +0x10
-        unsigned int m_uLen;  // +0x14
+        int m_Type;               // +0x00
+        unsigned int m_pad04;     // +0x04
+        const char *m_szName;     // +0x08
+        unsigned int m_pad0c;     // +0x0c
+        const char *m_szText;     // +0x10
+        unsigned int m_uLen;      // +0x14
+        unsigned int m_pad18[4];  // +0x18..+0x27
+        unsigned int m_uOpcode;   // +0x28
+        unsigned int m_pad2c[3];  // +0x2c..+0x37
     };
 
     class CTErrors
@@ -35,6 +42,7 @@ namespace D3DXShader
     public:
         long __cdecl Error(D3DXTOKEN *pToken, unsigned int uCode, const char *szFormat, ...);
         long __cdecl Warning(D3DXTOKEN *pToken, unsigned int uCode, const char *szFormat, ...);
+        long SyntaxError(unsigned int uCode, D3DXTOKEN *pToken);
     };
 
     class IValidator
@@ -51,6 +59,7 @@ namespace D3DXShader
     {
     public:
         virtual ~CPreProcessor();
+        long GetToken(D3DXTOKEN *pToken);
     };
 
     class CAssembler
@@ -60,16 +69,26 @@ namespace D3DXShader
         long Validate(D3DXTOKEN *pToken);
         long GetShaderCode(ID3DXBuffer **ppBuf);
         long Assure(unsigned int uNeeded);
+        int DecodeOpcode(D3DXTOKEN *pToken);
+        int Token();
 
         CTErrors *m_pErrors;        // +0x00
-        unsigned int m_pad04;       // +0x04
+        CPreProcessor *m_pPreProc04;// +0x04
         IValidator *m_pValidator;   // +0x08
-        unsigned char m_pad0c[0x24];
-        D3DXTOKEN *m_pCurToken;     // +0x30
-        unsigned char m_pad34[0x18];
+        unsigned int m_pad0c;       // +0x0c
+        union
+        {
+            struct
+            {
+                unsigned char m_pad10[0x20];
+                D3DXTOKEN *m_pCurToken; // +0x30
+            };
+            D3DXTOKEN m_Token;          // +0x10..+0x47
+        };
+        unsigned int m_pad48;       // +0x48
         int m_bError;               // +0x4c
         int m_bFatal;               // +0x50
-        unsigned int m_pad54;       // +0x54
+        unsigned int m_uSyntaxError;// +0x54
         unsigned long *m_pCode;     // +0x58
         unsigned int m_uCount;      // +0x5c
         unsigned int m_uMax;        // +0x60
@@ -140,5 +159,53 @@ namespace D3DXShader
             m_uMax = uNewMax;
         }
         return 0;
+    }
+
+    int CAssembler::Token()
+    {
+        for (;;)
+        {
+            if (m_pPreProc04->GetToken(&m_Token) < 0)
+            {
+                m_bError = 1;
+                m_bFatal = 1;
+                return -1;
+            }
+            switch (m_Token.m_Type)
+            {
+            case 12:
+                continue;
+            case 13:
+                return -1;
+            case 10:
+            case 0:
+                return 0x110;
+            case 9:
+                if (!strcmp(m_Token.m_szName, "entrypoint"))
+                    return 0x101;
+                if (!strcmp(m_Token.m_szName, "true"))
+                    return 0x111;
+                if (!strcmp(m_Token.m_szName, "false"))
+                    return 0x112;
+                if (m_Token.m_uOpcode != (unsigned int)-1)
+                    return DecodeOpcode(&m_Token);
+                return 0x10d;
+            case 1:
+                if (reinterpret_cast<const char *>(&m_Token.m_szName)[1] == 0)
+                    return reinterpret_cast<const char *>(&m_Token.m_szName)[0];
+                return 0x110;
+            case 2:
+            case 3:
+            case 4:
+                return 0x10e;
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                return 0x10f;
+            default:
+                return 0x110;
+            }
+        }
     }
 }
