@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /Igame/Libraries/Source/WWVegas/WWLib /Igame/GameEngine/Include
 // stlport
-// Visible helper bodies preserve the call setup and vector lifetime.
+// The selection helper stays visible for vector cleanup. BfmeLevelPathAN.cpp owns the dispatcher.
 #include "GameClient/BfmeAptScreenBaseLayout.h"
 #include "../../../../../Include/Common/ScalarTypes.h"
 
@@ -9,11 +9,6 @@
 #include <vector>
 
 #include "ascii_string.h"
-
-extern char g_bfmeBufferAN[];
-
-void bfmeAssembleAN(int a, char *buffer, const char *text, int p3, int p4, int p5,
-		int p6, int p7, int p8);
 
 class BfmeLevelAN
 {
@@ -24,27 +19,6 @@ public:
 	char m_bfmePadAN[0x1c4];
 	char m_bfmeBuiltAN;
 };
-
-// ?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z
-inline __declspec(noinline) char *BfmeLevelAN::bfmeBuildAN(unsigned int level, int p2, int p3, int p4, int p5,
-		int p6, int p7, int p8)
-{
-	g_bfmeBufferAN[0] = 0;
-
-	if (level < 12)
-	{
-		AsciiString suffix;
-
-		suffix.format(AsciiString("/_level%d"), level);
-
-		bfmeAssembleAN(p2, g_bfmeBufferAN, suffix.str(), p3, p4, p5, p6, p7, p8);
-
-		m_bfmeBuiltAN = 1;
-	}
-
-	return g_bfmeBufferAN;
-}
-
 
 class GameWindow;
 
