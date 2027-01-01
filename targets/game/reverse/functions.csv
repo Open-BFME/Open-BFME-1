@@ -2627,7 +2627,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CylindricalEmissionVelocityModule@FXParticleSystem@@QAE@AAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@1@PBVCylindricalEmissionVelocityModuleTemplate@1@@Z,,0x005E3B90,128,game/GameEngine/Source/GameClient/System/FXParticleSystem/EmissionVelocityModuleCtors.cpp,matched,real module identity proven by matched createModule caller and CylindricalEmissionVelocityInfo vtable/copy layout
 ??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z,0x0002B79C,0x005D7930,62,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
 ??0CylindricalEmissionVelocityModuleTemplate@FXParticleSystem@@QAE@XZ,0x0004AEB7,0x005D7860,106,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system_bulk.cpp,matched,
-??0D3DXCOLOR@@QAE@K@Z,,0x00A3091B,85,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\btri.obj
 ??0D3DXVECTOR4@@QAE@MMMM@Z,,0x005F09D0,32,game/GameEngine/Source/Common/Bezier/BezierSegmentEvaluation.cpp,matched,Existing retail-proven inline emitter retained after duplicate BezFwdIterator::start removal;model=gpt-6.1-sol
 ??0DX8Caps@@QAE@PAUIDirect3D8@@ABU_D3DCAPS8@@W4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091CBF0,261,game/Libraries/Source/WWVegas/WW3D2/DX8Caps_ctor_caps_Thunk.cpp,matched,clean C++ DX8Caps capability-record constructor
 ??0DX8Caps@@QAE@PAUIDirect3D8@@PAUIDirect3DDevice8@@W4WW3DFormat@@ABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091CB00,233,game/Libraries/Source/WWVegas/WW3D2/DX8Caps_ctor_caps_Thunk.cpp,matched,canonical DX8Caps TU; same upstream dx8caps layout and compiler flags as capability-record constructor
@@ -5233,7 +5232,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0S4Publisher005F8540@@QAE@XZ,,0x005F8540,98,game/GameEngine/Source/Common/S4CtorThenPublishNew.cpp,matched,constructor that makes two no-argument calls then publishes a new object into a global; first callee is ambiguous between free function and base ctor; identity not recovered
 ??0SBoneCombinationNode@@QAE@XZ,,0x00A05714,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0SDeclData@@QAE@XZ,,0x00A59376,18,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
-??0SDefaultList@@QAE@XZ,,0x00A58981,17,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ??0SFaceCorner@@QAE@XZ,,0x00A04AD5,10,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??0SSEMatrix@@QAE@PBUD3DXMATRIX@@@Z,,0x00AA792D,378,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\x3d_vec3.obj
 ??0SVertexCopyContext@@QAE@PBU_D3DVERTEXELEMENT9@@0@Z,,0x00A1194E,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -7957,7 +7955,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1S4Elem007746E0@@QAE@XZ,,0x00753E80,200,game/GameEngine/Source/GameLogic/Object/Update/S4Elem007746E0Destructor.cpp,matched,Grok conversion independently reviewed; exact C++; no new pins
 ??1S4Mem005879C0@@QAE@XZ,,0x005879C0,124,game/GameEngine/Source/Common/S4Mem005879C0Destructor.cpp,matched,
 ??1S4Owner@@UAE@XZ,,0x00464E20,140,game/GameEngine/Source/Common/S4OwnerDestructor.cpp,matched,S4Owner destructor drains four vector<AsciiString> members via matched drain methods then unwinds them; vtable 0x010F7114 shared with matched ctor Rva00464B20Ctor.cpp
-??1SDefaultList@@QAE@XZ,,0x00A58992,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ??1SHitNode@@QAE@XZ,,0x00A3CD5E,24,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\intersect.obj
 ??1SStringList@@QAE@XZ,,0x00A59388,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\savexh.obj
 ??1SalvageCrateCollide@@MAE@XZ,,0x00218090,25,game/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,matched,official header and all three class vtables identify the SalvageCrateCollide destructor
@@ -12435,8 +12432,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??_V@YAXPAX@Z,,0x00881EF0,21,game/Libraries/Source/WWVegas/WWLib/mem_ops.cpp,matched,operator delete[]
 ?ACos@@YAMM@Z,0x00873940,0x00873940,10,game/GameEngine/Source/Common/System/Trig.cpp,matched,wraps internal acos helper
 ?ASin@@YAMM@Z,0x00873950,0x00873950,10,game/GameEngine/Source/Common/System/Trig.cpp,matched,wraps internal asin helper
-?AccessVertex@?$CSimVertexCache@G$0PPPP@@@QAEXGAA_N@Z,,0x00A0F7FD,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?AccessVertex@?$CSimVertexCache@I$0?0@@QAEXIAA_N@Z,,0x00A0F827,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Acos@WWMath@@SAMM@Z,,0x00873940,10,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,icf-owner=?ACos@@YAMM@Z
 ?Add16Bits@@YAXPAG0GG@Z,,0x00879590,34,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark static compiled byte-exact at this gap inside the benchmark block
 ?Add2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x000263B4,0x007E5DE0,28,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds two Coord3DBase x/y values
@@ -173637,3 +173632,8 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?RemapFace@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIPAI0@Z,,0x00A0A728,109,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?VertexOptimize@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI0@Z,,0x00A0A125,115,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?FindInput@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1@Z,,0x00A9399E,87,game/Libraries/Source/D3DX9/CPSProgramMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0SDefaultList@@QAE@XZ,,0x00A58981,17,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?AccessVertex@?$CSimVertexCache@G$0PPPP@@@QAEXGAA_N@Z,,0x00A0F7FD,37,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?AccessVertex@?$CSimVertexCache@I$0?0@@QAEXIAA_N@Z,,0x00A0F827,37,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1SDefaultList@@QAE@XZ,,0x00A58992,43,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0D3DXCOLOR@@QAE@K@Z,,0x00A3091B,85,game/Libraries/Source/D3DX9/D3DXColorAndDataCollector.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
