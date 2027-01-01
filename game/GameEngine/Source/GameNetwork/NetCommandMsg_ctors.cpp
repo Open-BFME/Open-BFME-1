@@ -305,6 +305,7 @@ NetDisconnectScreenOffCommandMsg::NetDisconnectScreenOffCommandMsg() : NetComman
 class NetDisconnectChatCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectChatCommandMsg();
 	NetDisconnectChatCommandMsg();
 	void *m_text;
 };
