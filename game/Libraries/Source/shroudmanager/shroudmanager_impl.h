@@ -6,7 +6,6 @@
 
 #include <deque>
 #include "shroudmanager_data.h"
-#include "shroud_math.h"
 #include "coord.h"
 
 class GeometryShape;

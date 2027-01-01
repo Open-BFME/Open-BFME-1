@@ -15,6 +15,8 @@
 #include <vector>
 #include <math.h>
 #include <string.h>
+// Retail exports Coord3D. Exporting it here emits its inline members and generated assignments.
+#define MATH_COORD3D_EXPORT __declspec(dllexport)
 #include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../Include/Common/Enums/PathfindLayerEnum.h"
 enum DamageType { DAMAGE_UNRESISTABLE=8 };

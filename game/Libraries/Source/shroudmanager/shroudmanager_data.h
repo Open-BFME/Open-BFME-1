@@ -6,6 +6,8 @@
 // its functions in capitals, m_owningObj, m_ghostObj, m_prevDirty, m_COI and
 // m_numTotalCOI. The other members' names describe their use.
 
+class AsciiString;
+class GeometryInfo;
 class ShroudClient;
 class ShroudGhostClient;
 class ShroudManagerCell;
@@ -83,4 +85,92 @@ private:
 inline void ShroudManager::Data::InvalidateShroudedStatusForPlayer( int player )
 {
 	m_shroudedness[player] = OBJECTSHROUD_INVALID;
+}
+
+// What the shroud manager needs from the things it hides: an object, or the ghost that
+// stands in for it. Slot orders are retail's. EA's worldbuilder.exe names ShroudGetData,
+// ShroudHideIfFogged and ShroudGetValueRangeAndMask; the other names describe the calls.
+
+class ShroudClient
+{
+public:
+	virtual const GeometryInfo *ShroudGetGeometryInfo() const = 0;
+	virtual const Coord3D *ShroudGetPosition() const = 0;
+	virtual float ShroudGetOrientation() const = 0;
+	virtual void ShroudSetData( ShroudManager::Data *data ) = 0;
+	virtual ShroudManager::Data *ShroudGetData() const = 0;
+};
+
+class ShroudGhostClient : public virtual ShroudClient
+{
+public:
+	virtual void detach() = 0;
+	virtual void reset() = 0;
+	virtual void snapShot( int playerIndex ) = 0;
+	virtual void freeSnapShot( int playerIndex ) = 0;
+};
+
+class ShroudObjectClient : public virtual ShroudClient
+{
+public:
+	virtual AsciiString ShroudGetName() const = 0;
+	virtual void ShroudCellChanged() = 0;
+	virtual ShroudGhostClient *ShroudCreateGhost() = 0;
+	virtual float ShroudGetLookerRangeAndMask( unsigned int *mask ) = 0;
+	virtual float ShroudGetValueRangeAndMask( int valueIndex, unsigned int *value, unsigned int *mask ) = 0;
+	virtual bool ShroudHideIfFogged( int playerIndex ) = 0;
+};
+
+extern "C" __declspec(dllimport) double __cdecl floor( double value );
+extern "C" __declspec(dllimport) double __cdecl ceil( double value );
+
+__forceinline int roundToInt( float value )
+{
+	long result;
+	__asm
+	{
+		fld [value]
+		fistp [result]
+	}
+	return result;
+}
+__forceinline float floorToFloat( float value ) { return (float)floor( (double)value ); }
+__forceinline float ceilToFloat( float value ) { return (float)ceil( (double)value ); }
+#define FLOOR_TO_INT( x ) roundToInt( floorToFloat( x ) )
+#define CEIL_TO_INT( x ) roundToInt( ceilToFloat( x ) )
+
+template <class T> bool FillCircle( int centerX, int centerY, int radius, T helper )
+{
+	int x = 0;
+	int y = radius;
+	int error = 2 - 2 * radius;
+	int left = centerX;
+	int right = centerX;
+	for( ;; )
+	{
+		if( error + y > 0 )
+		{
+			if( y == 0 && radius == 1 )
+			{
+				++x;
+				++right;
+				--left;
+			}
+			if( !helper.HLine( left, right, centerY + y ) )
+				return false;
+			if( y == 0 )
+				return true;
+			if( !helper.HLine( left, right, centerY - y ) )
+				return false;
+			--y;
+			error += 1 - 2 * y;
+		}
+		if( x > error )
+		{
+			++x;
+			++right;
+			--left;
+			error += 2 * x + 1;
+		}
+	}
 }

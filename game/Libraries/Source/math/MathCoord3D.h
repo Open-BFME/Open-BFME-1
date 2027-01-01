@@ -2,8 +2,8 @@
 
 #include "MathCoord2D.h"
 
-// Retail exports this class. MathCoordExports.cpp defines the macro as dllexport, which emits
-// every member, those the compiler generates included.
+// Retail exports this class. BridgeBehaviorHandleObjectsOnDie.cpp defines the macro as
+// dllexport, which emits every member, those the compiler generates included.
 #ifndef MATH_COORD3D_EXPORT
 #define MATH_COORD3D_EXPORT
 #endif

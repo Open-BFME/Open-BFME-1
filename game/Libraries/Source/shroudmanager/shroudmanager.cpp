@@ -1,7 +1,7 @@
 // cl: /O2 /DNDEBUG /MD /EHsc /D_STLP_USE_STATIC_LIB /DBFME_STLP_NODE_ALLOC /D_STLP_NO_EXCEPTIONS /Iinputs/reference/shims/stlp_nodealloc /Igame/GameEngine/Source/Common/System /Igame/GameEngine/Include/Precompiled /Igame/GameEngine/Include/Common /Igame/Libraries/Source/WWVegas/WWMath /Igame/Libraries/Source/WWVegas/WWLib
 // stlport
 
-#include "xfer_version.h"
+#include "internal_cell.h"
 #include "shroudmanager_impl.h"
 #include "shroudmanager_impl.inl"
 

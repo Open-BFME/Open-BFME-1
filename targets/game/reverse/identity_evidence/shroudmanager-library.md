@@ -12,9 +12,10 @@ library in one block, 0x008F7320..0x008FC4B0, in this order:
 | 0x008F8C20..0x008FC1E3 | shroudmanager_impl.cpp: ShroudManagerImpl | 155 |
 | 0x008FC1F0..0x008FC4B0 | shroudmanager_cell.cpp: ShroudManagerCell | 9 |
 
-No string names the first file; shroudmanager.cpp is an assumption. So are shroudmanager.h,
-shroudmanager_impl.h, shroudmanager_impl.inl, shroud_client.h, shroud_math.h, debug_release.h and
-xfer_version.h.
+No string names the first file; shroudmanager.cpp is an assumption. So are shroudmanager.h, shroudmanager_impl.h
+and shroudmanager_impl.inl. The interfaces of the clients and the math helpers stand in shroudmanager_data.h, the
+release form of EA's Debug in internal_coi.h and the saved version pair in internal_cell.h; that they stood there in
+EA's files is not known.
 
 ## What names what
 

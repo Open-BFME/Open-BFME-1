@@ -4,7 +4,7 @@
 #include "debug.h"
 #include <math.h>
 
-// MathCoordExports.cpp emits the inline and generated members.
+// BridgeBehaviorHandleObjectsOnDie.cpp emits the inline and generated members.
 // An out-of-line copy of these eleven Coord3D members would be an exclusive duplicate:
 // operator*, operator-=, Add, GetLength, GetLengthSqrd2D, Normalize, normalize,
 // Scale, both Sub and equals. Each row lives with a retail-verified inline

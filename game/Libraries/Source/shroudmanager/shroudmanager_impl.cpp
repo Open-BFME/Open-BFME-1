@@ -5,13 +5,10 @@
 #include <vector>
 #include <math.h>
 
-#include "xfer_version.h"
-#include "shroudmanager_impl.h"
 #include "internal_cell.h"
+#include "shroudmanager_impl.h"
 #include "shroudmanager_impl.inl"
-#include "shroud_client.h"
 #include "../geometry/Geometry.h"
-#include "debug_release.h"
 #include "../../Source/WWVegas/WWLib/ascii_string.h"
 #include "../../../GameEngine/Include/Common/Enums/CellShroudStatus.h"
 

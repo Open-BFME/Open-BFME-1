@@ -5,11 +5,8 @@
 #include "internal_cell.h"
 #include "shroudmanager_impl.h"
 #include "shroudmanager_impl.inl"
-#include "shroud_client.h"
-#include "shroud_math.h"
 #include "../../Include/Lib/trig.h"
 #include "../geometry/Geometry.h"
-#include "debug_release.h"
 #include "../../Source/WWVegas/WWLib/ascii_string.h"
 
 void ShroudManagerCOI::AddToCell( ShroudManagerCell *cell )
