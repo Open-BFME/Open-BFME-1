@@ -1,3 +1,4 @@
+// cl: /EHsc
 // Retail 0x0090F050 releases every registered device-reset resource.
 // DX8Wrapper::Reset_Device calls this helper at 0x009082B0 after the mesh
 // renderer cleanup and before it clears the reset state.
@@ -13,18 +14,16 @@ struct BfmeLockTEA
 class Rva00886F60Class
 {
 public:
-	Rva00886F60Class(BfmeLockTEA *lock)
+	Rva00886F60Class(BfmeLockTEA *lock) : m_lock(lock)
 	{
-		m_lock = lock;
 		if (lock && lock->m_armed)
-		{
 			EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION *>(lock));
-		}
 	}
-
-	~Rva00886F60Class() {}
-
-	virtual void guardVirtual();
+	virtual ~Rva00886F60Class()
+	{
+		if (m_lock && m_lock->m_armed)
+			LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION *>(m_lock));
+	}
 
 private:
 	BfmeLockTEA *m_lock;
@@ -48,7 +47,6 @@ public:
 
 extern Gen_00C71060Target TheBfmeObject_00C71060;
 extern CRITICAL_SECTION g_bfmeRva012D6DE0CriticalSection;
-extern bool g_012D6DF8;
 
 extern void W3DRadarResetLock(void);
 extern char bfmeUnlock1179(void);
@@ -70,10 +68,5 @@ void Rva0090F050()
 		(*it)->releaseResources();
 	}
 	bfmeUnlock1179();
-	bool armed = g_012D6DF8;
 	TheBfmeObject_00C71060.m_end = TheBfmeObject_00C71060.m_begin;
-	if (armed)
-	{
-		LeaveCriticalSection(&g_bfmeRva012D6DE0CriticalSection);
-	}
 }

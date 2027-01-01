@@ -5954,3 +5954,18 @@ call at +0x6A. The compiler still emitted the standalone callee and
 matched all 190 caller bytes. Marking it noinline alone did not help.
 The observed difference is consistent with changed register reuse
 across a visible call. It does not establish a general inlining rule.
+
+## Releasing the device reset guard under /EHsc
+
+In game/GameEngineDevice/Source/W3DDevice/Common/System/DeviceReset_releaseResources_rva0090F050.cpp,
+MSVC 7.1 with /O2 /GR- /EHsc- emitted 193 bytes for the reset loop
+with the inline virtual lock destructor. The 175-byte retail caller at
+0x0090F050 lacks the store of -1 to the unwind state before the
+conditional LeaveCriticalSection call. The extra code also changed
+the first branch and aligned the loop differently.
+
+Adding /EHsc to this translation unit removed the store and matched all
+175 bytes. Both /EHs alone and an explicit throw() on the destructor
+retained the 193-byte shape. The /EHsc result is consistent with the
+compiler treating the C import as nonthrowing. The 52-byte deleting
+destructor at 0x00886F80 matched under both settings.
