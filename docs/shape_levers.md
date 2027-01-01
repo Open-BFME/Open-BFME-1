@@ -6004,3 +6004,11 @@ inflateSyncPoint), read the field through a volatile-qualified
 internal_state pointer. VC7.1 then reloads the pointer for the
 call argument. Qualifying the whole stream would affect unrelated
 reads. Confirm both the compare and the push against the original.
+
+### Preserve integer promotions when translating C ternaries
+
+In the D3DX zlib 1.1.4 deflate and trees modules, a conditional
+with two byte arms can keep a byte type in C++. Make the C integer
+promotions explicit for d_code and MAX. Check the zero extensions
+in both arms and in each inlined caller. Keeping the change local
+avoids affecting other builds of the bundled compression sources.

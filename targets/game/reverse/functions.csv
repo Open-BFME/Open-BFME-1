@@ -134460,20 +134460,15 @@ _bfmeVisitXM,,0x00872650,33,game/GameEngine/Source/Common/BfmeTableWalkXMVisitor
 _bfmeVp6ThresholdSelect,,0x009A5000,404,game/GameEngine/Source/Common/Rva009A5000Vp6ThresholdSelect.cpp,matched,VP6 threshold selector; preserved banked identity and field names; corrected unsigned divisor100 and scale0 existing-mode return; high-branch source placement matches shared epilogues; boundary ret009A5193; t=4min;model=gpt-6-astra
 _bfme_timeGetTime@0,,0x00105750,49,game/GameEngine/Source/GameClient/GUI/ProcessAnimateWindowSlideFromBottomTimed_initReverseAnimateWindow_Thunk.cpp,matched,
 _bi_flush,,0x00828240,127,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_bi_flush@4,,0x00ACEDEA,109,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _bi_reverse,,0x00828220,23,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_bi_reverse@8,,0x00ACEDC9,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _bi_windup,,0x008282C0,109,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_bi_windup@4,,0x00ACEE57,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _bint,,0x009D5980,15,game/GameEngine/Source/GameNetwork/GameSpy/gstats/gbucket.c,matched,
 _block,,0x0099B670,46,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _block_follow,,0x0099B620,71,game/Libraries/Source/Lua/lparser.c,matched,byte-scan placement; unique
 _body,,0x0099BE30,182,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _breakstat,,0x0099BC90,156,game/Libraries/Source/Lua/lparser.c,matched,
 _build_bl_tree,,0x008286B0,108,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_build_bl_tree@4,,0x00ACF1E2,90,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _build_tree,,0x008284B0,498,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_build_tree@8,,0x00ACEFFF,483,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _callCclosure,,0x00995BD0,102,game/Libraries/Source/Lua/ldo.c,matched,vendored=lua-4.0.1
 _call_arith,,0x00997840,42,game/Libraries/Source/Lua/lvm.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _call_binTM,,0x009977C0,115,game/Libraries/Source/Lua/lvm.c,matched,vendored=lua-4.0.1
@@ -134711,23 +134706,16 @@ _compareValues008B90F0,,0x008B90F0,250,game/Libraries/Source/Apt/AptArray.cpp,ma
 _compress,,0x0081EF30,31,game/Libraries/Source/Compression/ZLib/compress.c,matched,vendored=zlib-1.1.4
 _compress2,,0x0081EE80,169,game/Libraries/Source/Compression/ZLib/compress.c,matched,vendored=zlib-1.1.4
 _compress_block,,0x00827D70,1055,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_compress_block@12,,0x00ACE9C0,948,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _compute_challenge_response,,0x00855710,136,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
 _cond,,0x0099CC40,25,game/Libraries/Source/Lua/lparser.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _constructor,,0x0099C2D0,181,game/Libraries/Source/Lua/lparser.c,matched,
 _constructor_part,,0x0099C180,335,game/Libraries/Source/Lua/lparser.c,matched,
 _copy_block,,0x00828330,130,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_copy_block@16,,0x00ACEEAE,122,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _cosf,,0x00873920,7,game/GameEngine/Source/Common/Audio/GameAudio.cpp,matched,icf-owner=?Cos@@YAMM@Z
 _create_challenge,,0x009D2EB0,55,game/GameEngine/Source/GameNetwork/GameSpy/gstats/gstats.c,matched,vendored=gamespy-2004
 _current_time_hires,,0x008542F0,123,game/GameEngine/Source/GameNetwork/GameSpy/nonport.c,matched,vendored=gamespy-2004
 _currentline,,0x009963E0,92,game/Libraries/Source/Lua/ldebug.c,matched,vendored=lua-4.0.1
 _currentpc,,0x009963C0,28,game/Libraries/Source/Lua/ldebug.c,matched,vendored=lua-4.0.1
-_d3dx__tr_align@4,,0x00ACF2C8,457,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx__tr_flush_block@16,,0x00ACF491,439,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx__tr_init@4,,0x00ACEF28,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx__tr_stored_block@16,,0x00ACF23C,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx__tr_tally@12,,0x00ACE92A,150,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _d3dx_zError@4,,0x00ACF64E,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\zutil.obj
 _deflate,,0x008233E0,656,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflateCopy,,0x00823730,423,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
@@ -134779,9 +134767,7 @@ _funcname,,0x0099BB40,141,game/Libraries/Source/Lua/lparser.c,matched,vendored=l
 _funcstat,,0x0099C390,117,game/Libraries/Source/Lua/lparser.c,matched,
 _g_crc32,,0x009D2E80,37,game/GameEngine/Source/GameNetwork/GameSpy/gstats/gstats.c,matched,vendored=gamespy-2004
 _gen_bitlen,,0x00827220,563,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_gen_bitlen@8,,0x00ACDFDC,440,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _gen_codes,,0x00828430,113,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_gen_codes@12,,0x00ACEF8F,112,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _get_sockaddrin__available,,0x00854F90,56,game/GameEngine/Source/GameNetwork/GameSpy/available.c,matched,vendored=gamespy-2004;object-symbol=_get_sockaddrin
 _get_sockaddrin__gstats,,0x009D2FF0,102,game/GameEngine/Source/GameNetwork/GameSpy/gstats/gstats.c,matched,vendored=gamespy-2004;object-symbol=_get_sockaddrin
 _get_sockaddrin__qr2,,0x00855450,112,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004;object-symbol=_get_sockaddrin
@@ -135182,7 +135168,6 @@ _inflate_trees_dynamic,,0x0082A6C0,387,game/Libraries/Source/Compression/ZLib/in
 _inflate_trees_fixed,,0x0082A850,46,game/Libraries/Source/Compression/ZLib/inftrees.c,matched,vendored=zlib-1.1.4
 _infoLproto,,0x00996580,23,game/Libraries/Source/Lua/ldebug.c,matched,vendored=lua-4.0.1
 _init_block,,0x008270E0,100,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_init_block@4,,0x00ACDECC,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _init_entry,,0x009989B0,46,game/Libraries/Source/Lua/ltm.c,matched,vendored=lua-4.0.1
 _invalidaterefs,,0x00999C40,136,game/Libraries/Source/Lua/lgc.c,matched,vendored=lua-4.0.1
 _invertjump,,0x0099E580,108,game/Libraries/Source/Lua/lcode.c,matched,
@@ -135924,7 +135909,6 @@ _png_set_strip_16@4,,0x00A64947,11,game/Libraries/Source/LibPNG/pngrtran.c,match
 _posrelat,,0x00991980,9,game/Libraries/Source/Lua/lstrlib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _powf,,0x00097070,14,game/Libraries/Source/WWVegas/WWMath/vp.cpp,matched,
 _pqdownheap,,0x00827150,196,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_pqdownheap@12,,0x00ACDF2A,178,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _previous_instruction,,0x0099E340,21,game/Libraries/Source/Lua/lcode.c,matched,vendored=lua-4.0.1
 _protectedparser,,0x00995E40,100,game/Libraries/Source/Lua/ldo.c,matched,vendored=lua-4.0.1
 _protomark,,0x009999F0,147,game/Libraries/Source/Lua/lgc.c,matched,vendored=lua-4.0.1
@@ -135995,17 +135979,13 @@ _rva0074CD80CopySignedShorts,,0x0074CD80,37,game/GameEngine/Source/Common/Bfme/R
 _rva0093D050,,0x0093D050,110,game/Libraries/Source/WWVegas/WW3D2/Rva0093D050CopySurfaceRects.cpp,matched,
 _rva009B1ED0,,0x009B1ED0,701,game/GameEngine/Source/Common/Rva009B1ED0Filter.cpp,matched,Address-derived cdecl-view scalar filter; boundary and ABI evidence=targets/game/reverse/identity_evidence/009b1ed0-exact-filter.md;model=gpt-6.1-sol;host=fleet
 _scan_tree,,0x00827460,216,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_scan_tree@12,,0x00ACE194,190,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _search_local,,0x0099AED0,98,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _send_all_trees,,0x00827A50,621,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_send_all_trees@16,,0x00ACE6EF,571,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _send_heartbeat,,0x00856900,1620,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
 _send_keepalive,,0x00856240,76,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
 _send_tree,,0x00827540,1290,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_send_tree@12,,0x00ACE252,1181,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _set2,,0x00995290,26,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _set_data_type,,0x00828190,129,game/Libraries/Source/Compression/ZLib/trees.c,matched,vendored=zlib-1.1.4
-_set_data_type@4,,0x00ACED74,85,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _setcallhook,,0x009911C0,37,game/Libraries/Source/Lua/ldblib.c,matched,
 _setfilebyname,,0x009930E0,26,game/Libraries/Source/Lua/liolib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _sethook,,0x00991120,152,game/Libraries/Source/Lua/ldblib.c,matched,vendored=lua-4.0.1
@@ -173637,3 +173617,23 @@ _d3dx_deflateReset@4,,0x00AAE588,111,game/Libraries/Source/D3DX9/D3DXDeflate.cpp
 _d3dx_deflateParams@12,,0x00AAE5F7,177,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 177B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
 _d3dx_deflateInit2_@32,,0x00AAE6A8,481,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 481B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
 _d3dx_deflateInit_@16,,0x00AAE889,32,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 32B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_init_block@4,,0x00ACDECC,94,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 94B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_pqdownheap@12,,0x00ACDF2A,178,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 178B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_gen_bitlen@8,,0x00ACDFDC,440,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 440B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_scan_tree@12,,0x00ACE194,190,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 190B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_send_tree@12,,0x00ACE252,1181,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 1181B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_send_all_trees@16,,0x00ACE6EF,571,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 571B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_d3dx__tr_tally@12,,0x00ACE92A,150,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 150B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_compress_block@12,,0x00ACE9C0,948,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 948B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_set_data_type@4,,0x00ACED74,85,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 85B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_bi_reverse@8,,0x00ACEDC9,33,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 33B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_bi_flush@4,,0x00ACEDEA,109,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 109B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_bi_windup@4,,0x00ACEE57,87,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 87B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_copy_block@16,,0x00ACEEAE,122,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 122B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_d3dx__tr_init@4,,0x00ACEF28,103,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 103B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_gen_codes@12,,0x00ACEF8F,112,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 112B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_build_tree@8,,0x00ACEFFF,483,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 483B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_build_bl_tree@4,,0x00ACF1E2,90,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 90B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_d3dx__tr_stored_block@16,,0x00ACF23C,140,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 140B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_d3dx__tr_align@4,,0x00ACF2C8,457,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 457B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
+_d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;trees.obj 439B. Zlib 1.1.4 trees.c with typed parameters and C integer promotions in d_code and MAX.;model=GPT-6;host=stormheim56
