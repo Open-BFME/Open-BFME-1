@@ -6,7 +6,7 @@
 //   positional  0x000B2F00 133B  (inlined twin 0x000B2E10)
 //   ObjectID    0x000B4440 141B  (AudioEventInfoRef overload; caller-proven)
 //   DrawableID  0x000B45E0 141B  (counted reference)
-//   LivingWorld 0x000B4780 145B  (inlined twin 0x000B4690)
+//   LivingWorld 0x000B4780 145B  (counted reference)
 
 #include "ascii_string.h"
 
@@ -51,7 +51,7 @@ public:
 	AudioEventRTS(const AsciiString &eventName, const Coord3D *positionOfAudio, int extra);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID);
-	AudioEventRTS(const AsciiString &eventName, LivingWorldID ownerID);
+	AudioEventRTS(const AudioEventInfoRef &eventInfo, LivingWorldID ownerID);
 	virtual ~AudioEventRTS();
 	void initFromName(const AsciiString &eventName);
 	void resolveOwnerPosition(Coord3D *pos, bool *found);
@@ -125,10 +125,10 @@ AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID draw
 		reinterpret_cast<char *>(&pos) + 0x1C));
 }
 
-// object-symbol=??0AudioEventRTS@@QAE@ABVAsciiString@@W4LivingWorldID@@@Z
-AudioEventRTS::AudioEventRTS(const AsciiString &eventName, LivingWorldID ownerID)
+// object-symbol=??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4LivingWorldID@@@Z
+AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, LivingWorldID ownerID)
 {
-	initFromName(eventName);
+	initFromName(reinterpret_cast<const AsciiString &>(eventInfo));
 	m_objectID = static_cast<unsigned int>(ownerID);
 	m_timeOfDay = 1;
 	if (ownerID)
