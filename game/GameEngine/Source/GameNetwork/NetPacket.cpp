@@ -52,8 +52,7 @@ public: \
 	inline void *operator new(size_t s, ARGCLASS##MagicEnum e DECLARE_LITERALSTRING_ARG2) \
 	{ return MP_GLUE_ALLOCATE(ARGCLASS); } \
 public: \
-	inline void operator delete(void *p, ARGCLASS##MagicEnum e DECLARE_LITERALSTRING_ARG2) \
-	{ BfmePoolGlue::free(p); } \
+	void operator delete(void *p, ARGCLASS##MagicEnum e DECLARE_LITERALSTRING_ARG2); \
 protected: \
 	inline void *operator new(size_t s) { return ::operator new(s); } \
 	inline void operator delete(void *p) { ::operator delete(p); } \
@@ -67,6 +66,41 @@ public:
 #include "GameNetwork/NetworkUtil.h"
 // Retail command predicates return Int in EAX; their callers test only AL.
 #include "GameNetwork/GameMessageParser.h"
+
+// Keep placement deletes in this unit even when NetPacket_read.cpp owns
+// the only reader that allocates a given command.
+#define DEFINE_PACKET_DELETE(T) \
+	void T::operator delete(void *p, T##MagicEnum) { BfmePoolGlue::free(p); }
+
+inline DEFINE_PACKET_DELETE(GameMessageParser)
+inline DEFINE_PACKET_DELETE(NetAckBothCommandMsg)
+inline DEFINE_PACKET_DELETE(NetAckStage1CommandMsg)
+inline DEFINE_PACKET_DELETE(NetAckStage2CommandMsg)
+inline DEFINE_PACKET_DELETE(NetChatCommandMsg)
+inline DEFINE_PACKET_DELETE(NetCommandMsg)
+inline DEFINE_PACKET_DELETE(NetCommandRef)
+inline DEFINE_PACKET_DELETE(NetDestroyPlayerCommandMsg)
+inline DEFINE_PACKET_DELETE(NetDisconnectChatCommandMsg)
+DEFINE_PACKET_DELETE(NetDisconnectFrameCommandMsg)
+inline DEFINE_PACKET_DELETE(NetDisconnectPlayerCommandMsg)
+inline DEFINE_PACKET_DELETE(NetDisconnectScreenOffCommandMsg)
+inline DEFINE_PACKET_DELETE(NetDisconnectVoteCommandMsg)
+inline DEFINE_PACKET_DELETE(NetFileAnnounceCommandMsg)
+inline DEFINE_PACKET_DELETE(NetFileCommandMsg)
+inline DEFINE_PACKET_DELETE(NetFileProgressCommandMsg)
+inline DEFINE_PACKET_DELETE(NetFrameCommandMsg)
+inline DEFINE_PACKET_DELETE(NetFrameResendRequestCommandMsg)
+inline DEFINE_PACKET_DELETE(NetGameCommandMsg)
+inline DEFINE_PACKET_DELETE(NetKeepAliveCommandMsg)
+inline DEFINE_PACKET_DELETE(NetPacket)
+inline DEFINE_PACKET_DELETE(NetPacketRouterAckCommandMsg)
+inline DEFINE_PACKET_DELETE(NetPacketRouterQueryCommandMsg)
+inline DEFINE_PACKET_DELETE(NetPlayerLeaveCommandMsg)
+inline DEFINE_PACKET_DELETE(NetProgressCommandMsg)
+inline DEFINE_PACKET_DELETE(NetRunAheadCommandMsg)
+inline DEFINE_PACKET_DELETE(NetRunAheadMetricsCommandMsg)
+inline DEFINE_PACKET_DELETE(NetWrapperCommandMsg)
+#undef DEFINE_PACKET_DELETE
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -2874,18 +2908,7 @@ NetCommandMsg * NetPacket::readFileProgressMessage(UnsignedByte *data, Int &i) {
 	return msg;
 }
 
-NetCommandMsg * NetPacket::readDisconnectFrameMessage(UnsignedByte *data, Int &i) {
-	NetDisconnectFrameCommandMsg *msg = newInstance(NetDisconnectFrameCommandMsg);
-
-	UnsignedInt disconnectFrame = 0;
-	memcpy(&disconnectFrame, data + i, sizeof(disconnectFrame));
-	i += sizeof(disconnectFrame);
-	msg->setDisconnectFrame(disconnectFrame);
-
-	DEBUG_LOG(("NetPacket::readDisconnectFrameMessage - read disconnect frame for frame %d\n", disconnectFrame));
-
-	return msg;
-}
+// readDisconnectFrameMessage is defined in NetPacket_read.cpp.
 
 NetCommandMsg * NetPacket::readDisconnectScreenOffMessage(UnsignedByte *data, Int &i) {
 	NetDisconnectScreenOffCommandMsg *msg = newInstance(NetDisconnectScreenOffCommandMsg);
