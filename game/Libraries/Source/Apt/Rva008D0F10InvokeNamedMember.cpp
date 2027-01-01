@@ -1,4 +1,4 @@
-// ?rva008D0F10InvokeNamedMember@@YAXPAVRva008AE770Stack@@PAURva008D0F10Context@@@Z
+// ?_FunctionAptActionCallMethod@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // RVA 008D0F10, opaque Apt action body shared by the 1212A/1214A/1216A entry
 // points. It pops a member name, an object and an argument count, resolves the
@@ -162,8 +162,17 @@ extern Rva89ACB0Holder *g_Va013379C0;
 extern "C" int __cdecl _strcmpi(const char *, const char *);
 __forceinline bool Rva8CD130String::is(const char *other) const { return _strcmpi(text(), other) == 0; }
 
-void rva008D0F10InvokeNamedMember(Rva008AE770Stack *state, Rva008D0F10Context *context)
+class AptActionInterpreter
 {
+public:
+	struct LocalContextT;
+	static void _FunctionAptActionCallMethod(AptActionInterpreter *interpreter, LocalContextT *context);
+};
+
+void AptActionInterpreter::_FunctionAptActionCallMethod(AptActionInterpreter *interpreter, LocalContextT *localContext)
+{
+	Rva008AE770Stack *state = (Rva008AE770Stack *)interpreter;
+	Rva008D0F10Context *context = (Rva008D0F10Context *)localContext;
     Rva8CD130Value *function = state->at(0);
     Rva8CD130Value *object = state->at(1);
     Rva8CD130Value *params = state->at(2);

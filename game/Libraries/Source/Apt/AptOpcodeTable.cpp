@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionCallMethod(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionCallFunction(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionInitObject(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionInitArray(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -186,7 +187,6 @@ void bfmeGo1239(BfmeA1239 *);
 void bfmeGo1240(BfmeA1240 *);
 class Rva008AE770Stack;
 struct Rva008D0F10Context;
-void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 void rva008CEE40(Rva008AE770Stack *, Rva008CEE40Context *);
 void bfmeExpandPrototype8CE410(Rva8CCD60State *, const BfmePrototypeCall8CDE30 *);
 void rva008CAE40NodeAppend(Rva008CAE40Array *);
@@ -319,7 +319,7 @@ Op g_Va012D5A68[186] =
 	(Op)&rva008CE1E0StoreMember,	// 0x4F
 	(Op)&bfmeGo1239,	// 0x50
 	(Op)&bfmeGo1240,	// 0x51
-	(Op)&rva008D0F10InvokeNamedMember,	// 0x52
+	(Op)&AptActionInterpreter::_FunctionAptActionCallMethod,	// 0x52
 	(Op)&AptActionInterpreter::_FunctionAptActionNewMethod,	// 0x53
 	(Op)&rva008CEE40,	// 0x54
 	(Op)&bfmeExpandPrototype8CE410,	// 0x55

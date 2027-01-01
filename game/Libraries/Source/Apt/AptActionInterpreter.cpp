@@ -695,6 +695,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionCallMethod(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionTry(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionNewMethod(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5747,7 +5748,6 @@ struct Rva008D19C0Stack { int m_count; int m_4; Rva008D19C0Value** m_values; };
 class Rva8D0B00State;
 struct Rva8D0B00Context;
 struct Rva008D0F10Context;
-extern void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 typedef void (__cdecl *Rva008D19C0Step)(Rva008D19C0Stack*, int);
 
 void aptPopAfter008D19C0(Rva008D19C0Stack* stack, int arg)
@@ -5764,7 +5764,7 @@ void aptPopAfter008D19C0(Rva008D19C0Stack* stack, int arg)
 
 void aptPopAfter008D1A50(Rva008D19C0Stack* stack, int arg)
 {
-	(reinterpret_cast<Rva008D19C0Step>(rva008D0F10InvokeNamedMember))(stack, arg);
+	(reinterpret_cast<Rva008D19C0Step>(&AptActionInterpreter::_FunctionAptActionCallMethod))(stack, arg);
 	Rva008D19C0Value* top = stack->m_values[stack->m_count - 1];
 	unsigned char flags = (unsigned char)(top->m_bits >> 30);
 	if (!(flags & 1))
@@ -5816,14 +5816,13 @@ static BfmeG1212 *localBfme1212()
 	return (BfmeG1212 *)g_rva01337810GcRoots;
 }
 
-extern "C" void bfmeStep1212A(int *a, void *b);
 void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
 
 void bfmeGo1212(int *a, void *b)
 {
 	BfmeG1212 *g;
 
-	bfmeStep1212A(a, b);
+	AptActionInterpreter::_FunctionAptActionCallMethod((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
 	g = localBfme1212();
 	if (g->m_bfme04 && *a == 0)
@@ -5833,7 +5832,6 @@ void bfmeGo1212(int *a, void *b)
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
 #pragma comment(linker, "/alternatename:?bfmeStep1212C@BfmeG1212@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")
-#pragma comment(linker, "/alternatename:_bfmeStep1212A=?rva008D0F10InvokeNamedMember@@YAXPAVRva008AE770Stack@@PAURva008D0F10Context@@@Z")
 
 class BfmeE1215
 {
@@ -5954,7 +5952,7 @@ void bfmeGo1216(BfmeA1216 *a, const unsigned char **b)
 	++a->m_bfme00;
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1216A();
-	rva008D0F10InvokeNamedMember((Rva008AE770Stack *)a, (Rva008D0F10Context *)b);
+	AptActionInterpreter::_FunctionAptActionCallMethod((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	e = a->m_bfme08[a->m_bfme00 - 1];
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1216B();
@@ -5998,7 +5996,7 @@ void bfmeGo1214(BfmeA1214 *a, const unsigned char **b)
 	++a->m_bfme00;
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1214();
-	rva008D0F10InvokeNamedMember((Rva008AE770Stack *)a, (Rva008D0F10Context *)b);
+	AptActionInterpreter::_FunctionAptActionCallMethod((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
 	g = g_rva01337810GcRoots;
 	if (g->m_count && a->m_bfme00 == 0)
