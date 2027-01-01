@@ -28,6 +28,7 @@ public:
     unsigned char m_b19;
 
     CFaceListIter(T iFace, T iPoint, GXTri3Mesh<T, b16, UNUSED>* pMesh, unsigned char iDir);
+    void Init(T iFace, T iPoint, unsigned char iDir);
     bool BEndOfList();
     T IGetPointIndex() const;
 };
@@ -50,6 +51,22 @@ CFaceListIter<T, b16, UNUSED>::CFaceListIter(T iFace, T iPoint, GXTri3Mesh<T, b1
 }
 
 template <class T, int b16, int UNUSED>
+void CFaceListIter<T, b16, UNUSED>::Init(T iFace, T iPoint, unsigned char iDir) {
+    bool bCCW = (iDir != 2);
+    bool bWrap = (iDir != 0);
+    m_f0 = iFace;
+    m_f8 = iFace;
+    m_f4 = iPoint;
+    m_b18 = bCCW;
+    m_b19 = bWrap;
+    m_f10 = static_cast<T>(m_pMesh->FindWedge(m_pMesh->m_pFaces + iFace * 3, iPoint));
+    if (!bCCW) {
+        m_f10 = static_cast<T>((m_f10 + 2) % 3);
+    }
+    m_iPointIndex = m_f10;
+}
+
+template <class T, int b16, int UNUSED>
 bool CFaceListIter<T, b16, UNUSED>::BEndOfList() {
     return m_f8 == static_cast<T>(UNUSED);
 }
@@ -64,3 +81,5 @@ template unsigned short CFaceListIter<unsigned short, 1, 0xffff>::IGetPointIndex
 template unsigned int CFaceListIter<unsigned int, 0, -1>::IGetPointIndex() const;
 template CFaceListIter<unsigned short, 1, 0xffff>::CFaceListIter(unsigned short iFace, unsigned short iPoint, GXTri3Mesh<unsigned short, 1, 0xffff>* pMesh, unsigned char iDir);
 template CFaceListIter<unsigned int, 0, -1>::CFaceListIter(unsigned int iFace, unsigned int iPoint, GXTri3Mesh<unsigned int, 0, -1>* pMesh, unsigned char iDir);
+template void CFaceListIter<unsigned short, 1, 0xffff>::Init(unsigned short iFace, unsigned short iPoint, unsigned char iDir);
+template void CFaceListIter<unsigned int, 0, -1>::Init(unsigned int iFace, unsigned int iPoint, unsigned char iDir);
