@@ -28,7 +28,7 @@ extern "C" void __identifier("?invoke@Rva0089A3D0@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z")() throw(...);
 extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
@@ -87,7 +87,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot08, BfmeBaseKind17, "?slotAt20@AptValue@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot09, BfmeBaseKind17, "?slotAt24@AptValue@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, BfmeBaseKind17, "?Init@CComModule@@QAEJPAX0@Z" )
-	BFME_TABLE_SLOT( tableSlot11, BfmeBaseKind17, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot11, BfmeBaseKind17, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
 	BFME_TABLE_SLOT( tableSlot12, BfmeBaseKind17, "?apply@Rva008918A0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, BfmeBaseKind17, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, BfmeBaseKind17, "?Rva008918B0Noop@@YAXXZ" )
@@ -152,7 +152,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot24, BfmeBaseKind17, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot25, BfmeBaseKind17, "?value@Rva008994A0True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot26, BfmeBaseKind17, "?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B00Owner@@PBURva008A7B00String@@@Z" )
-	BFME_TABLE_SLOT( tableSlot27, BfmeBaseKind17, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot27, BfmeBaseKind17, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
 	BFME_TABLE_SLOT( tableSlot28, BfmeBaseKind17, "?apply@Rva008918A0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot29, BfmeBaseKind17, "??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot30, BfmeBaseKind17, "?Rva008918B0Noop@@YAXXZ" )

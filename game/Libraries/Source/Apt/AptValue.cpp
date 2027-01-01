@@ -94,3 +94,9 @@ int AptValue::slotAt28(int, int)
 {
 	return 0;
 }
+
+// RVA 0x00891890, slot 11.
+bool AptValue::slotAt2C(int, int, int)
+{
+	return false;
+}

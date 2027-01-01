@@ -19,7 +19,7 @@ extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?link@Rva008D29B0Node@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?link@Rva008D2A20Node@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?link@Rva008D2A90Node@@QAEXXZ")() throw(...);
-extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);

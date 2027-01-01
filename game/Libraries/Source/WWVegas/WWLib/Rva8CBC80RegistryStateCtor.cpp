@@ -19,7 +19,7 @@ extern "C" void __identifier("?invoke@Rva008CBD10@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva008CBD50@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva008CBD60@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
+extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
@@ -74,7 +74,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot08, BfmeBaseKind14, "?slotAt20@AptValue@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot09, BfmeBaseKind14, "?slotAt24@AptValue@@UAE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, BfmeBaseKind14, "?Init@CComModule@@QAEJPAX0@Z" )
-	BFME_TABLE_SLOT( tableSlot11, BfmeBaseKind14, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )
+	BFME_TABLE_SLOT( tableSlot11, BfmeBaseKind14, "?slotAt2C@AptValue@@UAE_NHHH@Z" )
 	BFME_TABLE_SLOT( tableSlot12, BfmeBaseKind14, "?apply@Rva008918A0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, BfmeBaseKind14, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, BfmeBaseKind14, "?Rva008918B0Noop@@YAXXZ" )
