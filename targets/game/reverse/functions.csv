@@ -2518,7 +2518,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CNodeStatement@D3DXShader@@QAE@XZ,,0x00A68F1C,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeVariable@D3DXShader@@QAE@XZ,,0x00A68DCD,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-??0COrbitVertexIter@@QAE@PBKPAXI@Z,,0x00A5D408,45,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ??0CPPBlock@D3DXShader@@QAE@K@Z,,0x00A3CD48,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPConditional@D3DXShader@@QAE@HH@Z,,0x00A3CA0A,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPDefine@D3DXShader@@QAE@PBDPAVCNode@1@1@Z,,0x00A3C9E9,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
@@ -13924,7 +13923,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?FindPoint@@YGKPAKKPAUSLoadVertex@@@Z,,0x00A99773,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?FindPoolName@CShaderProgram@D3DXShader@@IAEJPBDPAPBDDI@Z,,0x00AB096F,129,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?FindTex@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IPAV32@PAI20HH@Z,,0x00A8E94E,351,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?FindWedge@COrbitVertexIter@@QAEKKK@Z,,0x00A5D435,75,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?Find_Asset@AssetManagerImpl@@QAE?AVAssetReference@@PBD@Z,,0x009EEC60,188,game/Libraries/Source/assetmanager/Find_Asset.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?Find_Color_And_Z_Mode@DX8Wrapper@@KA_NHHHPAW4_D3DFORMAT@@00@Z,,0x00906AA0,152,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,
 ?Find_Color_Mode@DX8Wrapper@@KA_NW4_D3DFORMAT@@HHPAI@Z,,0x009021C0,248,game/Libraries/Source/WWVegas/WW3D2/DX8Wrapper_D3DCalls.cpp,matched,Open-BFME5 exact C++ __emit thunk converted from MASM dump
@@ -15922,7 +15920,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ID@?$VectorClass@VVector4@@@@UAEHPBVVector4@@@Z,,0x00905C60,25,game/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,matched,
 ?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z,,0x00A11503,248,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z,,0x00A115FB,216,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?IGetPointIndex@COrbitVertexIter@@QBEKXZ,,0x00A5D48A,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?IMECandidateMainDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4AB0,224,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateMainDraw_Thunk.cpp,matched,
 ?IMECandidateTextAreaDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4BD0,838,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateTextAreaDraw.cpp,matched,Identity: FunctionLexicon literal 0x01087930 with ILT 0x00428C9A; ZH body plus BFME frame and inset black fill and setTextColor; ABI slice on BFME SubsystemInterface and W3D DisplayString slots;model=opus-5.5
 ?IMECandidateWindowInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C4A30,6,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateWindowInput.cpp,matched,FunctionLexicon table 0x012A96E4 row 0x012A9948 pairs the string IMECandidateWindowInput with ILT thunk 0x0040A4B1 into this body
@@ -15967,7 +15964,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Init@BTCollisionStruct@@QAEXABVAABoxClass@@ABVVector3@@ABVTriClass@@1@Z,,0x008DF290,353,game/Libraries/Source/WWVegas/WWMath/colmathaabtri.cpp,matched,
 ?Init@CComCriticalSection@ATL@@QAEJXZ,,0x007E5860,122,game/GameEngine/Source/Common/CComCriticalSectionInit.cpp,matched,ATL 7.1 CComCriticalSection Init; CAtlWinModule callers and InitializeCriticalSection import prove identity; structured exception handler matches retail
 ?Init@CD3DXSkinInfo@@QAEJK@Z,,0x00A0B4E0,141,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Init@COrbitVertexIter@@QAEXKKE@Z,,0x00A5D989,87,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?Init@DX8MeshRendererClass@@QAEXXZ,,0x00945E80,75,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
 ?Init@DX8Wrapper@@SA_NPAX_N@Z,,0x0090AB60,594,game/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,matched,WW3D::Init caller and symbols.csv pin prove identity; split rep-stosd asm removed: upstream order (scalar stores and light-enable clear first then the three 0x40 matrix memsets) lets MSVC 7.1 hoist the third clear's setup above the stores as retail does;model=claude-opus-5.5;host=GreatFaram
 ?Init@FastFixedAllocator@@QAEXI@Z,,0x00B02740,20,game/Libraries/Source/WWVegas/WWDebug/FastFixedAllocatorThunks.cpp,matched,Converted to an exact standalone C++ thunk
@@ -173637,3 +173633,7 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?Or@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DA0,82,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?And@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DF2,82,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsSubset@CD3DXBitField256@@QAEHAAV1@@Z,,0x00A04D32,110,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IGetPointIndex@COrbitVertexIter@@QBEKXZ,,0x00A5D48A,20,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0COrbitVertexIter@@QAE@PBKPAXI@Z,,0x00A5D408,45,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?FindWedge@COrbitVertexIter@@QAEKKK@Z,,0x00A5D435,75,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@COrbitVertexIter@@QAEXKKE@Z,,0x00A5D989,87,game/Libraries/Source/D3DX9/COrbitVertexIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
