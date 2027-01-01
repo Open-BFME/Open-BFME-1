@@ -1,5 +1,16 @@
 # Shape levers: the checklist for "everything matches except..."
 
+## Check standalone and inlined constructor stores together (2027-01-01)
+
+In `BackAwayAndCowerStateMachineCtor.cpp`, VC7.1 with
+`/O2 /DNDEBUG /MD /EHsc` and the stringinline shim needs different
+orders for the AIBackAwayState table store and the byte at +0x58.
+Moving the byte before the table matched the 57-byte constructor but
+changed the 308-byte caller at +148. Keeping the original source order
+and removing volatile from the table pointer and three ordinary
+fields matched both. The compiler moved the table store after +0x58
+only in the standalone body. See the [retail and unwind evidence](../targets/game/reverse/identity_evidence/001804b0-ai-back-away-state.md).
+
 ## Preserve the order of the Apt stack loads (2026-12-31)
 
 In `game/Libraries/Source/Apt/AptArray.cpp` with MSVC 7.1

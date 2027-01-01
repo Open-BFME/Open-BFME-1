@@ -84,19 +84,19 @@ extern int g_AICowerStateVTable;
 class AIBackAwayState : public AIInternalMoveToState
 {
 public:
-	AIBackAwayState( void *machine );
+	AIBackAwayState( StateMachine *machine );
 
 private:
-	int *volatile m_vftable;
+	int *m_vftable;
 	char m_gap0[ 0x4C ];
-	volatile int m_field50;
-	volatile unsigned char m_field54;
+	int m_field50;
+	unsigned char m_field54;
 	char m_gap1[ 0x3 ];
-	volatile unsigned char m_field58;
+	unsigned char m_field58;
 };
 
-AIBackAwayState::AIBackAwayState( void *machine )
-	: AIInternalMoveToState( (StateMachine *)machine, AsciiString( "AIBackAwayState" ) )
+AIBackAwayState::AIBackAwayState( StateMachine *machine )
+	: AIInternalMoveToState( machine, AsciiString( "AIBackAwayState" ) )
 {
 	m_field54 = 0;
 	m_field50 = 0;
