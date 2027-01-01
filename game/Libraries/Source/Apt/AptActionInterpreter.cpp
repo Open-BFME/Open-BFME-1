@@ -33,6 +33,7 @@ public:
 	class StringDataC;
 	~EAStringC();
 	EAStringC &TrimRight(const char *);
+	int Find(char c, int start);              // 0x0089E230
 	int rva0089EEF0(int start, int count);
 	// UTF-8 slices, retail 0x0089FAC0 (ret 8) and 0x0089FBC0 (ret 12).
 	EAStringC utf8Suffix0089FAC0(int start) const;
@@ -675,6 +676,8 @@ public:
 	static void _FunctionAptActionInitArray(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionInitObject(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionRva008CDC00(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionRva008C7500(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionEquals2(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionRva008CAC20(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionTry(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -6850,4 +6853,383 @@ void rva8C77F0PushStringLength(Rva8C77F0State *state)
 	state->m_count++;
 	if (!result->maxRefCountHit())
 		result->addRef();
+}
+
+struct Rva008C7500Stack
+{
+	int m_stackTop;
+	int m_stackCapacity;
+	Rva8CD130Value **m_stack;
+};
+
+// Apt opcode 0x13 (string equality), retail 0x008C7500, 752 bytes. For SWF 7
+// two undefined operands are equal and one gives the undefined value; otherwise
+// the operands' names are compared. The boolean is created inline.
+void AptActionInterpreter::_FunctionRva008C7500(
+	AptActionInterpreter *interpreterArg, LocalContextT *)
+{
+	Rva008C7500Stack *interpreter = (Rva008C7500Stack *)interpreterArg;
+	Rva8CD130Value *top = interpreter->m_stack[interpreter->m_stackTop - 1];
+	Rva8CD130Value *under = interpreter->m_stack[interpreter->m_stackTop - 2];
+	Rva8CD130Value *result = 0;
+	int undefinedCount = 0;
+	if (AptGetSwfVersion() == 7)
+	{
+		if (top->isUndefined())
+			++undefinedCount;
+		if (under->isUndefined())
+			++undefinedCount;
+		switch (undefinedCount)
+		{
+		case 1:
+			result = (Rva8CD130Value *)g_bfmeFallbackDB;
+			break;
+		case 2:
+			result = (Rva8CD130Value *)AptBoolean::createInline(true);
+			break;
+		}
+	}
+	if (result == 0)
+	{
+		Rva8CD130String topName;
+		Rva8CD130String underName;
+		top->getName(&topName);
+		under->getName(&underName);
+		if (topName == underName)
+			undefinedCount = 1;
+		result = (Rva8CD130Value *)AptBoolean::createInline(undefinedCount != 0);
+	}
+	for (int index = 1; index <= 2; ++index)
+	{
+		Rva8CD130Value *value =
+			interpreter->m_stack[interpreter->m_stackTop - index];
+		if (!value->maxRefCountHit())
+			value->release();
+	}
+	interpreter->m_stackTop -= 2;
+	interpreter->m_stack[interpreter->m_stackTop] = result;
+	++interpreter->m_stackTop;
+	if (!result->maxRefCountHit())
+		result->addRef();
+}
+
+struct Rva008CEE40Context
+{
+	int field00;
+	void *field04;
+	int field08;
+};
+
+// ?rva008CEE40@@YAXPAVRva008AE770Stack@@PAURva008CEE40Context@@@Z
+// Apt opcode 0x54, retail 0x008CEE40, 491 bytes; semantic identity unproven.
+// The two top values are resolved by name; the result is true when the first
+// is a defined type 0x1B, the second a defined type 0x1C, and the virtual at
+// +0x48 of the first accepts the second. The boolean is created inline.
+void rva008CEE40(Rva008AE770Stack *stack, Rva008CEE40Context *context)
+{
+	Rva8CD130Value *topString;
+	Rva8CD130Value *underString;
+	{
+		Rva8CD130String name;
+		Rva8CD130String *out = &name;
+		stack->m_entries[stack->m_count - 1]->getName(out);
+		topString = (Rva8CD130Value *)stack->createString(
+			context->field04, context->field08, (BfmeStrVKI *)&name, 1, 1, 0);
+		Rva8CD130Value *under = stack->m_entries[stack->m_count - 2];
+		under->getName(&name);
+		underString = (Rva8CD130Value *)stack->createString(
+			context->field04, context->field08, (BfmeStrVKI *)&name, 1, 1, 0);
+	}
+	bool equal;
+	if ((topString->m_flags & 0x3f) == 0x1b &&
+		!topString->isUndefined() &&
+		(underString->m_flags & 0x3f) == 0x1c &&
+		!underString->isUndefined() &&
+		fields((AptValue *)topString)->slotAt48((int)underString))
+		equal = 1;
+	else
+		equal = 0;
+	for (int index = 1; index <= 2; ++index)
+	{
+		Rva8CD130Value *value = stack->m_entries[stack->m_count - index];
+		if (!value->maxRefCountHit())
+			value->release();
+	}
+	stack->m_count -= 2;
+	AptBoolean *result = AptBoolean::createInline(equal);
+	stack->m_entries[stack->m_count] = (Rva8CD130Value *)result;
+	++stack->m_count;
+	if (!((Rva8CD130Value *)result)->maxRefCountHit())
+		((Rva8CD130Value *)result)->addRef();
+}
+
+extern "C" long __cdecl strtol(const char *, char **, int);
+extern "C" int __cdecl isdigit(int);
+#pragma intrinsic(memcmp, fabs)
+
+// The views Equals2 reads its operands through.
+class Rva008C8AC0String
+{
+public:
+	Rva008C8AC0String() : m_data((BfmeStringData3AF0 *)&g_rva012D5298Empty)
+	{
+		++m_data->m_refCount;
+	}
+	__forceinline ~Rva008C8AC0String()
+	{
+		BfmeStringData3AF0 *old = m_data;
+		if (--old->m_refCount == 0)
+			g_rva01337A30AllocPair->free(old);
+	}
+	int getLength() const { return m_data->m_length; }
+	char *text() const { return (char *)(m_data + 1); }
+	int find(char c) { return ((EAStringC *)this)->Find(c, 0); }
+	__forceinline bool isEqualTo(const Rva008C8AC0String *other) const
+	{
+		int length = getLength();
+		if (length != other->getLength())
+			return false;
+		if (m_data == other->m_data)
+			return true;
+		if (memcmp(text(), other->text(), length) == 0)
+			return true;
+		return false;
+	}
+	BfmeStringData3AF0 *m_data;
+};
+
+class Rva008C8AC0Value : public AptValue
+{
+public:
+	void toString(Rva008C8AC0String *output)
+	{
+		((Rva8CD130Value *)this)->getName((Rva8CD130String *)output);
+	}
+	__forceinline bool isUndefined() const { return !m_valid15; }
+	__forceinline bool isInteger() const { return m_type == 7 && !isUndefined(); }
+	__forceinline bool isFloat() const { return m_type == 6 && !isUndefined(); }
+	__forceinline bool isString() const
+	{
+		return (m_type == 1 || m_type == 42) && !isUndefined();
+	}
+	__forceinline bool isNone() const { return m_type == 3; }
+	__forceinline bool isBoolean() const { return m_type == 5 && !isUndefined(); }
+	__forceinline int getVtblIndex() const { return m_type; }
+	__forceinline Rva008C8AC0String *string()
+	{
+		return (Rva008C8AC0String *)&(m_type == 1 ? this : m_indirect)->m_value;
+	}
+	int m_value;
+	char m_pad0c[0x14];
+	Rva008C8AC0Value *m_indirect;
+};
+
+struct Rva008C8AC0Stack
+{
+	Rva008C8AC0Value *at(int index) { return m_stack[m_stackTop - index - 1]; }
+	__forceinline void pop(int count)
+	{
+		for (int index = 1; index <= count; ++index)
+		{
+			Rva008C8AC0Value *value = m_stack[m_stackTop - index];
+			if (!value->GetMaxRefCountHit())
+				value->Release();
+		}
+		m_stackTop -= count;
+	}
+	__forceinline void push(Rva008C8AC0Value *value)
+	{
+		m_stack[m_stackTop++] = value;
+		if (!value->GetMaxRefCountHit())
+			value->AddRef();
+	}
+	int m_stackTop;
+	int m_stackCapacity;
+	Rva008C8AC0Value **m_stack;
+};
+
+// Expanded in place here; its own body is matched at 0x008C4A30
+// (Rva008C4A30Check.cpp).
+static __forceinline bool failsNumericConversion008C8AC0(Rva008C8AC0Value *value)
+{
+	if (value->isInteger() || value->isFloat())
+		return false;
+
+	if (value->isString())
+	{
+		Rva008C8AC0String string;
+		value->toString(&string);
+
+		if (string.getLength() == 0)
+			return true;
+
+		if (string.text()[0] == '0' && string.getLength() > 2
+			&& string.text()[1] == 'x')
+		{
+			char *end;
+			strtol(string.text(), &end, 16);
+			if (*end == 0)
+				return false;
+		}
+
+		bool sawDot = false;
+		char last = string.text()[string.getLength() - 1];
+		if (last != '-' && last != '+' && last != 'e' && last != '.'
+			&& !isdigit(last))
+			return true;
+
+		char first = string.text()[0];
+		if (first != '.' && first != '-' && first != '+' && !isdigit(first))
+			return true;
+
+		for (int index = 1; index < string.getLength(); ++index)
+		{
+			if (string.text()[index] == '.' && !sawDot)
+			{
+				sawDot = true;
+				continue;
+			}
+			if (string.text()[index] == 'e' && index != 1)
+			{
+				if (index == 2 && (string.text()[0] == '+'
+					|| string.text()[0] == '-'))
+					return true;
+				int next = index + 1;
+				if (next < string.getLength())
+				{
+					char following = string.text()[index + 1];
+					if (following != '-' && following != '+'
+						&& !isdigit(following))
+						return true;
+					index = next;
+				}
+				continue;
+			}
+			if (!isdigit(string.text()[index]))
+				return true;
+		}
+		return false;
+	}
+
+	if (!value->isUndefined() && !value->isNone())
+		return true;
+	if (AptGetSwfVersion() == 7)
+		return true;
+	return false;
+}
+
+// Apt opcode 0x49 (SWF Equals2), retail 0x008C8AC0, 2954 bytes. The
+// result boolean is created inline.
+void AptActionInterpreter::_FunctionAptActionEquals2(
+	AptActionInterpreter *interpreterArg, LocalContextT *)
+{
+	Rva008C8AC0Stack *interpreter = (Rva008C8AC0Stack *)interpreterArg;
+	Rva008C8AC0Value *a = interpreter->at(0);
+	Rva008C8AC0Value *b = interpreter->at(1);
+	int result = 0;
+
+	if (a->getVtblIndex() == 19)
+		a = (Rva008C8AC0Value *)g_bfmeFallbackDB;
+	if (b->getVtblIndex() == 19)
+		b = (Rva008C8AC0Value *)g_bfmeFallbackDB;
+
+	if (AptGetSwfVersion() == 7)
+	{
+		if (a->isUndefined())
+			result++;
+		if (b->isUndefined())
+			result++;
+		if (result > 0)
+		{
+			interpreter->pop(2);
+			interpreter->push((Rva008C8AC0Value *)AptBoolean::createInline(result == 2));
+			return;
+		}
+	}
+
+	if (((a->isInteger() || a->isFloat() || a->isBoolean() || a->isString())
+			&& (b->isInteger() || b->isFloat() || b->isBoolean() || b->isString()))
+		|| a->getVtblIndex() == b->getVtblIndex())
+	{
+		if (a->isUndefined())
+			result = 1;
+		else if (a->isInteger() && b->isInteger())
+			result = a->toInteger() == b->toInteger();
+		else if (a->isFloat() && b->isFloat())
+			result = a->toNumber() == b->toNumber();
+		else if (a->isString() && b->isString())
+		{
+			// The string itself, or the one a wrapper (type 42) points to.
+			Rva008C8AC0Value *sa = a->getVtblIndex() == 1 ? a : a->m_indirect;
+			Rva008C8AC0Value *sb = b->getVtblIndex() == 1 ? b : b->m_indirect;
+			if (((Rva008C8AC0String *)&sb->m_value)->isEqualTo((Rva008C8AC0String *)&sa->m_value))
+				result = 1;
+		}
+		else if (((a->isInteger() || a->isFloat()) && !failsNumericConversion008C8AC0(b))
+			|| ((b->isInteger() || b->isFloat()) && !failsNumericConversion008C8AC0(a)))
+		{
+			bool aHasDot = false;
+			bool bHasDot = false;
+			if (a->isString() || a->isFloat())
+			{
+				if (a->isFloat() || a->string()->find('.') != -1)
+					aHasDot = true;
+			}
+			if (b->isString() || b->isFloat())
+			{
+				if (b->isFloat() || b->string()->find('.') != -1)
+					bHasDot = true;
+			}
+			if (a->isInteger())
+			{
+				int na = a->toInteger();
+				if (bHasDot)
+				{
+					float fb = b->toNumber();
+					result = (float)fabs(na - fb) < 0.001f;
+				}
+				else
+				{
+					int nb = b->toInteger();
+					result = na == nb;
+				}
+			}
+			else if (b->isInteger())
+			{
+				int nb = b->toInteger();
+				if (aHasDot)
+				{
+					float fa = a->toNumber();
+					result = (float)fabs(fa - nb) < 0.001f;
+				}
+				else
+				{
+					int na = a->toInteger();
+					result = na == nb;
+				}
+			}
+			else
+			{
+				float fa = a->toNumber();
+				float fb = b->toNumber();
+				result = (float)fabs(fa - fb) < 0.001f;
+			}
+		}
+		else if (a->isString() && !b->isBoolean())
+		{
+			Rva008C8AC0String textA, textB;
+			a->toString(&textA);
+			b->toString(&textB);
+			result = textA.isEqualTo(&textB) ? 1 : 0;
+		}
+		else if (a->isBoolean() && !b->isString())
+			result = a->toInteger() == b->toInteger() ? 1 : 0;
+		else
+			result = a == b;
+	}
+	else if (a->isUndefined() && b->isUndefined())
+		result = 1;
+
+	interpreter->pop(2);
+	interpreter->push((Rva008C8AC0Value *)AptBoolean::createInline(result != 0));
 }
