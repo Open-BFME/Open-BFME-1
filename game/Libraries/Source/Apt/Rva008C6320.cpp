@@ -221,10 +221,18 @@ public:
 	void run(Rva008CF740Value *primary, Rva008CF740Value *value, int count);
 };
 
-// ?rva8D0B00RouteAction@@YAXPAVRva8D0B00State@@PAURva8D0B00Context@@@Z
-void rva8D0B00RouteAction(Rva8D0B00State *state,
-	Rva8D0B00Context *context)
+// ?_FunctionAptActionCallFunction@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
+class AptActionInterpreter
 {
+public:
+	struct LocalContextT;
+	static void _FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *context);
+};
+
+void AptActionInterpreter::_FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *localContext)
+{
+	Rva8D0B00State *state = (Rva8D0B00State *)interpreter;
+	Rva8D0B00Context *context = (Rva8D0B00Context *)localContext;
 	Rva8D0B00State *owner = state;
 	int count = owner->m_count;
 	Rva8D0B00Value *name = owner->m_stack[count - 1];

@@ -90031,7 +90031,6 @@ _bfmeRva0036CFD0Callback,0x0002DC95,"Root disassembled full query36FF70/524 and 
 _bfmeScanYA,0x009F6FA6
 _bfmeSearch1155,0x0082F1A0,pin
 _bfmeSkirmishOptionsVft,0x0110A314,Opaque vtable of Rva00566EC0Profile; ctor00566EC0 and dtor005668C0 install it; deleting slot00566AE0; distinct from full-screen0057DA50 views
-_bfmeStep1211A,0x008D0B00,pin
 _bfmeStep1211B,0x008CD130,pin
 _bfmeStep1212A,0x008D0F10,pin
 _bfmeStep1212B,0x008CD130,pin

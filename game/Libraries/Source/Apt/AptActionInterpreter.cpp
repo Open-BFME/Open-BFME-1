@@ -695,6 +695,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionCallFunction(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionTry(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionNewMethod(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionNewObject(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5745,14 +5746,13 @@ struct Rva008D19C0Stack { int m_count; int m_4; Rva008D19C0Value** m_values; };
 // Each step receives two cdecl arguments. The registry drain uses ECX.
 class Rva8D0B00State;
 struct Rva8D0B00Context;
-void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
 struct Rva008D0F10Context;
 extern void rva008D0F10InvokeNamedMember(Rva008AE770Stack *, Rva008D0F10Context *);
 typedef void (__cdecl *Rva008D19C0Step)(Rva008D19C0Stack*, int);
 
 void aptPopAfter008D19C0(Rva008D19C0Stack* stack, int arg)
 {
-	(reinterpret_cast<Rva008D19C0Step>(rva8D0B00RouteAction))(stack, arg);
+	(reinterpret_cast<Rva008D19C0Step>(&AptActionInterpreter::_FunctionAptActionCallFunction))(stack, arg);
 	Rva008D19C0Value* top = stack->m_values[stack->m_count - 1];
 	unsigned char flags = (unsigned char)(top->m_bits >> 30);
 	if (!(flags & 1))
@@ -5782,14 +5782,13 @@ public:
 	int m_bfme04;
 };
 
-extern "C" void bfmeStep1211A(int *a, void *b);
 void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
 
 void bfmeGo1211(int *a, void *b)
 {
 	BfmeG1211 *g;
 
-	bfmeStep1211A(a, b);
+	AptActionInterpreter::_FunctionAptActionCallFunction((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
 	g = (BfmeG1211 *)g_rva01337810GcRoots;
 	if (g->m_bfme04 && *a == 0)
@@ -5799,7 +5798,6 @@ void bfmeGo1211(int *a, void *b)
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
 #pragma comment(linker, "/alternatename:?bfmeStep1211C@BfmeG1211@@QAEXXZ=?rva008A30C0@Rva00899560Pool@@QAEXXZ")
-#pragma comment(linker, "/alternatename:_bfmeStep1211A=?rva8D0B00RouteAction@@YAXPAVRva8D0B00State@@PAURva8D0B00Context@@@Z")
 
 class BfmeG1212
 {
@@ -5855,7 +5853,6 @@ public:
 	BfmeE1215 **m_bfme60;
 };
 
-void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
 
 void bfmeGo1215(BfmeA1215 *a, const unsigned char **b)
 {
@@ -5872,7 +5869,7 @@ void bfmeGo1215(BfmeA1215 *a, const unsigned char **b)
 	++a->m_bfme00;
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1215A();
-	rva8D0B00RouteAction((Rva8D0B00State *)a, (Rva8D0B00Context *)b);
+	AptActionInterpreter::_FunctionAptActionCallFunction((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	e = a->m_bfme08[a->m_bfme00 - 1];
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1215B();
@@ -5899,7 +5896,6 @@ public:
 	BfmeE1213 **m_bfme60;
 };
 
-void rva8D0B00RouteAction(Rva8D0B00State *state, Rva8D0B00Context *context);	// Apt opcode 0x3D, 0x008D0B00
 
 void rva8CD130NamedDispatch(Rva8CD130State *state, Rva8CD130Context *context);
 
@@ -5918,7 +5914,7 @@ void bfmeGo1213(BfmeA1213 *a, const unsigned char **b)
 	++a->m_bfme00;
 	if (!((unsigned char)(e->m_bfme04 >> 30) & 1))
 		e->bfmeV1213();
-	rva8D0B00RouteAction((Rva8D0B00State *)a, (Rva8D0B00Context *)b);
+	AptActionInterpreter::_FunctionAptActionCallFunction((AptActionInterpreter *)a, (AptActionInterpreter::LocalContextT *)b);
 	rva8CD130NamedDispatch((Rva8CD130State *)a, (Rva8CD130Context *)b);
 	g = g_rva01337810GcRoots;
 	if (g->m_count && a->m_bfme00 == 0)
