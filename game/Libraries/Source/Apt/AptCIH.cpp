@@ -9,6 +9,12 @@ class BfmeNodeDX { public: bool bfmeEmit1281(int,void *,int); };
 class BfmeD1046 { public: void bfmeReset1046(int); };
 class AptCIH;
 AptCIH *Rva008930C0AptLookup(int);
+// Retail 0x013377F8: the load tracker; only its drop member (0x00896FF0) is called here.
+class BfmeTracker4310 { public: void bfmeDrop(AptCIH *); };
+class Rva00896AF0Tracker;
+extern Rva00896AF0Tracker *g_bfmeTracker4310;
+class BfmeNodeEA;
+void __cdecl bfmeUnlink(BfmeNodeEA *);   // retail 0x008BD280
 struct State008C3F10 {
     virtual void slot00(); virtual void slot04(int); virtual void slot08();
 };
@@ -31,6 +37,7 @@ template<class V> __forceinline void append(V *value) {
 struct Manager008C3F10 {
     char gap00[0xc]; AptCIH **field0C; int field10;
     char gap14[0x125c-0x14]; AptCIH *field125C,*field1260;
+    char gap1264[8]; AptCIH *field126C;
     void remove008A1C20(AptCIH *);
 };
 // Retail 0x013377D8: use the existing data owner; retain the local pointee view.
@@ -61,6 +68,7 @@ public:
     }
     __forceinline unsigned char marked() const { return (field04>>30)&1; }
     void ClearCIH(char mode);
+    void Remove();
 };
 void AptCIH::ClearCIH(char mode) {
     if ((field60&0xc0000)==0x40000 || invalid()) return;
@@ -113,4 +121,21 @@ void AptCIH::ClearCIH(char mode) {
     }
     field60 &= ~0x10000u;
     slot20(0);
+}
+
+// RVA 008C4310, 111B: EA name from the BFME 1 WorldBuilder label (ea_evidence.csv, chain).
+void AptCIH::Remove() {
+    ((BfmeTracker4310 *)g_bfmeTracker4310)->bfmeDrop(this);
+    Manager008C3F10 *pool=reinterpret_cast<Manager008C3F10 *>(gpPool);
+    if (pool->field126C==this) {
+        pool->field126C->slot04();
+        reinterpret_cast<Manager008C3F10 *>(gpPool)->field126C=0;
+    }
+    ClearCIH(1);
+    unsigned packed=*(unsigned short *)((char *)this+6)&0xfff;
+    if (packed>1) {
+        bfmeUnlink((BfmeNodeEA *)this);
+        if ((field60&0xc0000)==0) field04 &= 0xffff7fff;
+    }
+    slot04();
 }
