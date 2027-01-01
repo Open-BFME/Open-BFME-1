@@ -92868,3 +92868,5 @@ __imp___exit,0x013592C4,MSVCR71.dll _exit; called by GameEngine::init
 __GenerateRandom,0x0080AD00,EA DirtySDK protossl.c _GenerateRandom; C spelling the C++-compiled _ResetState and ProtoSSLUpdate fragments call; identity_evidence/0080ad00-dirtysdk-protossl.md
 __CommSRPProcessSetup,0x00816020,named by its own retail log line; called across fragments by _CommSRPProcessRecvQueue at 0x00815DA0; identity_evidence/00815680-dirtysock-self-named.md
 __CommSRPSendImmediate,0x00815680,named by its own retail log line; called across fragments by _CommSRPSend at 0x008158B0; identity_evidence/00815680-dirtysock-self-named.md
+_fclose,0x009F6EAE,route=MSVCR71.dll!fclose;import stub FF 25 [0x013593A0];functions.csv ?ji_009f6eae@@YAXXZ
+_exit,0x009F71EA,route=MSVCR71.dll!exit;import stub FF 25 [0x0135939C];functions.csv ?ji_009f71ea@@YAXXZ
