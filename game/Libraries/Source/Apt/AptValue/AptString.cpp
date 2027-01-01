@@ -5,7 +5,6 @@
 
 // The 16-byte member at 0x0089E1E0: whether the string's capacity is above
 // its argument. Its own name is not known; it is called through this view.
-class Rva0089E1E0 { public: unsigned char cmp(int n); };
 
 // RVA 0x008A9B00. The base constructor and the string's are inline.
 AptString::AptString() : AptValue(1), m_next(0)
@@ -23,7 +22,7 @@ void AptString::slotAt08()
 {
 	m_next = (AptString *)g_rva01338478NodeHead;
 	g_rva01338478NodeHead = (Rva008C3B60Node *)this;
-	if (((Rva0089E1E0 *)&m_string)->cmp(0x21))
+	if (m_string.cmp(0x21))
 	{
 		EAStringData *old = m_string.data;
 		if (--old->refCount == 0)
@@ -50,7 +49,7 @@ void AptString::slotAt30()
 {
 	m_next = (AptString *)g_rva01338478NodeHead;
 	g_rva01338478NodeHead = (Rva008C3B60Node *)this;
-	if (((Rva0089E1E0 *)&m_string)->cmp(0x21))
+	if (m_string.cmp(0x21))
 	{
 		EAStringData *old = m_string.data;
 		if (--old->refCount == 0)

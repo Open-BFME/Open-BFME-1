@@ -28,19 +28,12 @@ Bool EAStringC::rva0089F730(const char *suffix)
 	return false;
 }
 
-// Address-derived emission view. Original class and member identities unknown.
-// Native wrapper: entry ECX, one stack byte, RET4; forwards callee EAX.
-class Rva0089EFE0
-{
-public:
-    int method(char value);
-};
-
-int Rva0089EFE0::method(char value)
+// RVA 0x0089EFE0.
+int EAStringC::rva0089EFE0(char value)
 {
     char text[2] = "*";
     text[0] = value;
-    return reinterpret_cast<EAStringC *>(this)->rva0089E2B0(text, "");
+    return rva0089E2B0(text, "");
 }
 
 class BfmeStrVKI
@@ -1535,4 +1528,143 @@ EAStringC &EAStringC::Assign(const EAStringC &other)
 	data->size = (unsigned short)otherSize;
 	data->hash = other.data->hash;
 	return *this;
+}
+
+// The bodies below were separate units under placeholder classes.
+
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+extern "C" char *__cdecl strchr(const char *, int);
+// Retail 0x009F6FA0 is the MSVCR71._strcmpi thunk at IAT VA 0x0135933C.
+extern "C" int __cdecl _strcmpi(const char *a, const char *b);
+#pragma intrinsic(memset)
+
+// RVA 0x0089E030.
+EAStringC::EAStringC(int character, unsigned int count)
+{
+	if (count != 0)
+	{
+		unsigned int bytes = (count + 0xc) & ~3u;
+		data = (EAStringData *)g_rva01337A30AllocPair->allocate(bytes);
+		data->refCount = 1;
+		data->maxSize = (unsigned short)(bytes - 9);
+		memset(GetInternalBuffer(), character, count);
+		data->size = (unsigned short)count;
+		data->hash = 0;
+		GetInternalBuffer()[count] = 0;
+	}
+	else
+	{
+		data = sharedEmptyString012D5298();
+		++sharedEmptyString012D5298()->refCount;
+	}
+}
+
+// RVA 0x0089DC60.
+void EAStringC::allocate(int length)
+{
+	unsigned int bytes = (length + 0xc) & ~3;
+	data = (EAStringData *)g_rva01337A30AllocPair->allocate(bytes);
+	data->refCount = 1;
+	data->maxSize = (unsigned short)(bytes - 9);
+}
+
+// RVA 0x0089C7B0.
+bool EAStringC::equalsHashed(const EAStringC *other)
+{
+	if (data == other->data)
+		return true;
+	if (data->hash != other->data->hash)
+		return false;
+	return _strcmpi(GetInternalBuffer(), other->GetInternalBuffer()) == 0;
+}
+
+// RVA 0x0089E1E0.
+unsigned char EAStringC::cmp(int value)
+{
+	return (unsigned)value < data->maxSize;
+}
+
+// RVA 0x0089E4B0.
+void *EAStringC::replaceChar(char from, char to)
+{
+	for (char *p = strchr(GetInternalBuffer(), from); p; p = strchr(p + 1, from))
+		*p = to;
+	return 0;
+}
+
+// RVA 0x0089E4F0.
+bool EAStringC::equalsChars(const char *text)
+{
+	unsigned int length = strlen(text);
+	if (data->size < length)
+		return false;
+	if (memcmp(GetInternalBuffer(), text, length))
+		return false;
+	return true;
+}
+
+// RVA 0x0089E530.
+bool EAStringC::endsWith(const char *suffix) const
+{
+	unsigned int size = data->size;
+	unsigned int suffixSize = (unsigned int)strlen(suffix);
+	if (size < suffixSize)
+		return false;
+	const char *tail = GetInternalBuffer() + (size - suffixSize);
+	return memcmp(tail, suffix, suffixSize) == 0;
+}
+
+// RVA 0x0089E700. 16777619 is the 32-bit FNV prime; a zero low word is
+// stored as 0x4567.
+void EAStringC::rva0089E700()
+{
+	EAStringData *block = data;
+	char *s = reinterpret_cast<char *>(block) + 8;
+	unsigned hash = 0x811C9DC5;
+	int c = (signed char)*s;
+	if (c)
+	{
+		do
+		{
+			++s;
+			if (c <= 'Z' && c >= 'A')
+				c += 32;
+			hash = (unsigned)((c ^ (int)hash) * 16777619);
+			c = (signed char)*s;
+		}
+		while (c);
+	}
+	unsigned int value;
+	if ((unsigned short)hash == 0)
+		value = 0x4567;
+	else
+		value = hash;
+	block->hash = (unsigned short)value;
+}
+
+// RVA 0x0089F3D0.
+EAStringC *EAStringC::rva0089F3D0()
+{
+	unsigned len = data->size;
+	ChangeBuffer(len, 0, len, CB_PUSH_ZERO, len);
+	unsigned n = data->size;
+	if (n > 1)
+	{
+		char *a = GetInternalBuffer();
+		char *b = a + n - 1;
+		if (a < b)
+		{
+			do
+			{
+				char x = *b;
+				char y = *a;
+				*a = x;
+				++a;
+				*b = y;
+				--b;
+			} while (a < b);
+		}
+		data->hash = 0;
+	}
+	return this;
 }

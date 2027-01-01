@@ -6,14 +6,12 @@ struct BfmeStringData3AF0
 	unsigned short m_refCount;
 };
 
+// This unit's view of the Apt string: the block pointer and the one member
+// it calls, EAStringC::cmp at RVA 0x0089E1E0.
 class EAStringC
 {
 public:
 	class StringDataC;
-};
-
-struct Rva0089E1E0
-{
 	BfmeStringData3AF0 *m_inner;
 	unsigned char cmp(int value);
 };
@@ -22,7 +20,7 @@ struct Rva008C3B60Node
 {
 	void *m_vptr;
 	int m_4;
-	Rva0089E1E0 m_8;
+	EAStringC m_8;
 	Rva008C3B60Node *m_next;
 
 	void insertRva008A9AB0(void);

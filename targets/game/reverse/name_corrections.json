@@ -29770,5 +29770,55 @@
   "after_sha256": "0db461a46ca0c29449826a033b27995ed5e3a1d4f488c55d47448f30be8d46fc",
   "evidence": "targets/game/reverse/identity_evidence/xfer-save-open.md",
   "reason": "The table node retains StringOffsetPair for its stored key and offset. Only the insert call needs BfmeHashPair to bind to the matched provider at 0x009D7AF0 and agree with the caller at 0x009D7D30."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1420.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "EAStringC",
+  "new_name": "BfmeStrVKI",
+  "before_sha256": "830fc374ef16726b0abc8688d95c5f4451f93009c9cb57779f27af1037653878",
+  "after_sha256": "8c7ad901529f4c93098e2fb841e049ffba169636f7804fc29ebccd9873844303",
+  "evidence": "targets/game/reverse/identity_evidence/eastringc-members.md",
+  "reason": "False pairing: the row moved from a deleted unit into EAString.cpp, and the checker matched its removed name to a class or member that was already there and replaced nothing."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeConv1420.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "RepeatedByteString0089E030",
+  "new_name": "bfmeSetVKI",
+  "before_sha256": "830fc374ef16726b0abc8688d95c5f4451f93009c9cb57779f27af1037653878",
+  "after_sha256": "8c7ad901529f4c93098e2fb841e049ffba169636f7804fc29ebccd9873844303",
+  "evidence": "targets/game/reverse/identity_evidence/eastringc-members.md",
+  "reason": "False pairing: the row moved from a deleted unit into EAString.cpp, and the checker matched its removed name to a class or member that was already there and replaced nothing."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeConv1404.cpp",
+  "old_name": "method",
+  "new_name": "bfmeTruncVKK",
+  "before_sha256": "bf75c73e7bc548e2fda09b55441ad3c6fd66753673eac924b183e301f21687ac",
+  "after_sha256": "51936f9a26584329f1d02f5fe1c96a7806ba1dc8e8a63ea14110caaf7d27b008",
+  "evidence": "targets/game/reverse/identity_evidence/eastringc-members.md",
+  "reason": "False pairing: the removed view name method was matched to BfmeStrVKK::bfmeTruncVKK, a member BfmeConv1404.cpp already had; only bfmeReverseVKK left that file and nothing was renamed to bfmeTruncVKK."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "new_path": "game/Libraries/Source/Apt/string/EAString.cpp",
+  "old_name": "method",
+  "new_name": "rva0089EFE0",
+  "before_sha256": "bf75c73e7bc548e2fda09b55441ad3c6fd66753673eac924b183e301f21687ac",
+  "after_sha256": "8c7ad901529f4c93098e2fb841e049ffba169636f7804fc29ebccd9873844303",
+  "evidence": "targets/game/reverse/identity_evidence/eastringc-members.md",
+  "reason": "Rva0089EFE0::method was an emission view name that describes nothing; the body at 0x0089EFE0 is an EAStringC member and takes an address-derived name."
+ },
+ {
+  "old_path": "targets/game/reverse/functions.csv",
+  "new_path": "targets/game/reverse/functions.csv",
+  "old_name": "method",
+  "new_name": "rva0089EFE0",
+  "before_sha256": "29d195a2bbeac1b39a8013dbc795321a0ab7bdc018a3ea673cd444505dcf067c",
+  "after_sha256": "cab7eb36cadab46edddccca532169e4e96a2697fc2abeb7160081c88b681d4d0",
+  "evidence": "targets/game/reverse/identity_evidence/eastringc-members.md",
+  "reason": "Rva0089EFE0::method was an emission view name that describes nothing; the body at 0x0089EFE0 is an EAStringC member and takes an address-derived name."
  }
 ]

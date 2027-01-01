@@ -90,6 +90,19 @@ public:
 	char *GetInternalBuffer() const { return reinterpret_cast<char *>(data) + 8; }
 	Bool rva0089F730(const char *suffix);
 	int rva0089E2B0(const char *find, const char *replacement);
+
+	// Members found as separate bodies under other class names. They work on
+	// this class's block (reference count, size, capacity, hash, then text).
+	EAStringC(int character, unsigned int count);           // 0x0089E030: count copies of one byte
+	void allocate(int length);                           // allocates a block for length characters
+	bool equalsHashed(const EAStringC *other);               // same block, or same hash and equal ignoring case
+	unsigned char cmp(int value);                   // value is below the capacity
+	void *replaceChar(char from, char to);                  // replaces every from by to
+	bool equalsChars(const char *text);                     // the string starts with text
+	bool endsWith(const char *suffix) const;             // the string ends with suffix
+	void rva0089E700();                                     // stores the case-folded FNV-1 hash of the text
+	int rva0089EFE0(char value);                            // rva0089E2B0 with a one-character pattern and ""
+	EAStringC *rva0089F3D0();                               // reverses the text in place
 };
 
 // The static empty block has an eight-byte header and eight bytes of text.

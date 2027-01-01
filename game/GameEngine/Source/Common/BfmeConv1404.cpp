@@ -12,7 +12,6 @@ class BfmeStrVKK
 {
 public:
 	void bfmeTruncVKK(unsigned n);
-	BfmeStrVKK *bfmeReverseVKK();
 	BfmeHdrVKK *m_bfme00;
 };
 
@@ -39,31 +38,4 @@ void BfmeStrVKK::bfmeTruncVKK(unsigned n)
 		len = n;
 	reinterpret_cast<EAStringC *>(this)->ChangeBuffer(n, 0, len,
 		EAStringC::CB_PUSH_ZERO, len);
-}
-
-BfmeStrVKK *BfmeStrVKK::bfmeReverseVKK()
-{
-	unsigned len = m_bfme00->m_bfme02;
-	reinterpret_cast<EAStringC *>(this)->ChangeBuffer(len, 0, len,
-		EAStringC::CB_PUSH_ZERO, len);
-	unsigned n = m_bfme00->m_bfme02;
-	if (n > 1)
-	{
-		char *a = (char *)m_bfme00 + 8;
-		char *b = a + n - 1;
-		if (a < b)
-		{
-			do
-			{
-				char x = *b;
-				char y = *a;
-				*a = x;
-				++a;
-				*b = y;
-				--b;
-			} while (a < b);
-		}
-		m_bfme00->m_bfme06 = 0;
-	}
-	return this;
 }
