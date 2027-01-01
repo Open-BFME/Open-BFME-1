@@ -19,7 +19,8 @@ It prints and checks:
   selected    the object the map took each component definition from; a COMDAT
               whose copies differ across the linked objects; any duplicate.
   retail      each section of each component object placed at its retail
-              address -- code from its ledger row, everything else DERIVED from
+              address -- code from its ledger row or a verified PE export,
+              everything else DERIVED from
               the relocations retail's own code carries (a static table has no
               name in retail, but the instruction that reads it holds its
               address) -- then compared byte for byte outside relocation
@@ -217,6 +218,41 @@ class Placement:
                     else:
                         self.anchors[row["name"]].add(int(row["target_rva"], 16))
                     self.ledger_rows[row["name"]].append(row)
+
+    def place_exported_leaves(self, target):
+        """Check otherwise unplaced code against named exports of the verified PE.
+
+        A matched row in another TU can use a different class key. The export
+        proves the exact public spelling, the row proves the extent. Do not
+        infer aliases, follow arbitrary jumps or mask any bytes here.
+        """
+        if target.image_bytes != self.image:
+            raise ValueError("component placement and export evidence use different images")
+        entries = collections.defaultdict(list)
+        for export in target.exports:
+            if export.name in self.defined and export.forwarder is None:
+                entries[export.name].append(target.follow_ilt(export.rva))
+        sizes = {rvas[0]: [] for rvas in entries.values() if len(rvas) == 1}
+        with target.ledger_path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if row["status"] != "matched" or "gen-alias" in row["notes"]:
+                    continue
+                rva = int(row["target_rva"] or "0", 16)
+                if rva in sizes:
+                    sizes[rva].append(int(row["target_size"]))
+        for name, rvas in entries.items():
+            if len(rvas) != 1:
+                continue
+            rva = rvas[0]
+            obj, number, offset = self.defined[name]
+            key = obj, number
+            section = self.objs[obj][0][number - 1]
+            if (offset or not section["name"].startswith(".text") or section["relocs"]
+                    or not section["body"] or sizes[rva] != [section["size"]]
+                    or self.read(rva, section["size"]) != section["body"]):
+                continue
+            if self.place(key, rva, f"PE export {name}"):
+                print(f"  retail export {name} at 0x{rva:08X} ({section['size']} exact bytes)")
 
     def read(self, rva, size):
         try:
@@ -469,6 +505,9 @@ def main(argv=None):
 
     placement = Placement(objs, rows)
     placement.run()
+    if spec.get("exported_leaves"):
+        from targets import load_target
+        placement.place_exported_leaves(load_target("game"))
     runtime = link_census.library_symbols(build.vc71_root() / "Vc7" / "lib" / "msvcrt.lib")
     stubs, imported = link_census.import_stubs(), link_census.retail_imports()
     print(f"\nexternals ({len(needs)}): name -> where the link resolved it; retail imports it?")
@@ -550,8 +589,8 @@ def main(argv=None):
     counts = collections.Counter(r[5].split(" ")[0] for r in results)
     print(f"\nretail placement: {len(results)} sections; {dict(counts)}")
     code = [r for r in results if r[2].startswith(".text")]
-    print(f"  code: {len(code)} sections, {sum(r[5] == 'match' for r in code)} match retail (at a ledger "
-          f"address or one retail's own references give) with every relocation landing where retail's does")
+    print(f"  code: {len(code)} sections, {sum(r[5] == 'match' for r in code)} match retail "
+          "(ledger, export or retail reference) with every relocation landing where retail's does")
     print(f"  data ({len(results) - len(code)} sections):")
     for obj, label, sname, size, rva, verdict, members in results:
         if verdict == "unplaced":

@@ -4,6 +4,9 @@ import csv
 import struct
 import sys
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import component_link as c
@@ -129,3 +132,61 @@ def test_only_matched_named_definition_rows_supply_native_anchors(tmp_path, monk
     assert p.anchor_ext['_dtor'] == {0x3000}
     assert not p.anchor_ext['_other']
     assert not p.anchor_ext['_alias']
+
+
+def exported_leaf(tmp_path, *, body=b'\x33\xc0\xc3', size=3, notes='', status='matched'):
+    p = placement(anchors=(), body=body)
+    p.image = b'fixture'
+    p.read = lambda rva, n: b'\x33\xc0\xc3'[:n] if rva == 0x3000 else None
+    ledger = tmp_path / 'functions.csv'
+    ledger.write_text('name,target_rva,target_size,status,notes\n'
+                      f'_other_view,0x3000,{size},{status},{notes}\n')
+    target = SimpleNamespace(image_bytes=p.image, ledger_path=ledger,
+                             exports=[SimpleNamespace(name='_dtor', forwarder=None, rva=0x1000)],
+                             follow_ilt={0x1000: 0x3000}.__getitem__)
+    return p, target
+
+
+def test_export_proves_name_and_independent_row_proves_extent(tmp_path):
+    p, target = exported_leaf(tmp_path)
+    p.place_exported_leaves(target)
+    assert p.base == {('one.obj', 2): 0x3000}
+    assert p.why['one.obj', 2] == 'PE export _dtor'
+    assert not p.anchor_ext['_other_view']
+
+
+@pytest.mark.parametrize('bad', ['name', 'forwarder', 'ambiguous', 'relocation', 'offset',
+                                 'data', 'different', 'prefix', 'alias', 'unmatched', 'two rows'])
+def test_export_alone_cannot_validate_a_section(tmp_path, bad):
+    p, target = exported_leaf(tmp_path, body=b'\x33\xc9\xc3' if bad == 'different' else b'\x33\xc0\xc3',
+                              size=4 if bad == 'prefix' else 3,
+                              notes='gen-alias' if bad == 'alias' else '',
+                              status='unmatched' if bad == 'unmatched' else 'matched')
+    section = p.objs['one.obj'][0][1]
+    if bad == 'name':
+        target.exports[0].name = '_other_view'
+    if bad == 'forwarder':
+        target.exports[0].forwarder = 'other.dll'
+    if bad == 'ambiguous':
+        target.exports *= 2
+    if bad == 'relocation':
+        section['relocs'] = [(0, 1, c.DIR32)]
+    if bad == 'offset':
+        p.defined['_dtor'] = ('one.obj', 2, 1)
+    if bad == 'data':
+        section['name'] = '.data'
+    if bad == 'two rows':
+        with target.ledger_path.open('a') as f:
+            f.write('_third_view,0x3000,3,matched,\n')
+    p.place_exported_leaves(target)
+    assert not p.base
+
+
+def test_export_does_not_override_an_existing_placement(tmp_path):
+    p, target = exported_leaf(tmp_path)
+    p.place(('one.obj', 2), 0x4000, 'ledger')
+    p.place_exported_leaves(target)
+    assert p.conflicts and p.base['one.obj', 2] == 0x4000
+    target.image_bytes = b'different'
+    with pytest.raises(ValueError):
+        p.place_exported_leaves(target)
