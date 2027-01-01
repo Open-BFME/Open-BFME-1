@@ -12489,7 +12489,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?AddAdjacency@@YGJPAUIDirectXFileSaveObject@@PAUID3DXMesh@@PBKPAUIDirectXFileData@@@Z,,0x00A581D4,182,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ?AddArgument@CBaseProgram@D3DXShader@@QAEIPAVCArgument@2@@Z,,0x00A6B89D,352,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbaseprogram.obj
 ?AddBanner@@YAXHABVAsciiString@@0@Z,,0x0050D400,185,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/BannerUIAptHelpers.cpp,matched,BannerUI.apt AddBanner dispatch; sibling of reloc-named DeleteBanner
-?AddChild@D3DXShader@@YGJPAVCInstruction@1@I@Z,,0x00A899DD,86,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?AddDecl@CParse@D3DXShader@@IAEJPAVCNode@2@H@Z,,0x00A7D1FB,334,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?AddDeclDataElements@@YGJPAU_D3DVERTEXELEMENT9@@0@Z,,0x00A59939,111,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ?AddDeclTree@CParse@D3DXShader@@IAEJPAVCNodeScope@2@PAVCNode@2@@Z,,0x00A7BD50,321,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -13083,10 +13082,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ComparePredicate@D3DXShader@@YGHIIPBX@Z,,0x00A6BE64,556,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareRead@D3DXShader@@YGHIIPBX@Z,,0x00A6C090,65,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareReadStable@D3DXShader@@YGHIIPBX@Z,,0x00A6C106,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?CompareRegister@D3DXShader@@YGHIIPBX@Z,,0x00A6BD97,127,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareStringA@D3DXShader@@YGIPBD0I@Z,,0x00A551C8,62,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?CompareStringWFake@ATL@@YGHKKPBGH0H@Z,,0x0005E9A0,358,game/GameEngine/Source/Common/W3Win9xCompareString.cpp,matched,VS2003 ATL CompareStringWFake installed by matched wide thunk; campaign=luna36h-20260907;lane=xfer;model=gpt-5.6-sol-ultra run=20260907T212614Z-eeb6815bc082
-?CompareValue@D3DXShader@@YGHIIPBX@Z,,0x00A6BD4B,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompareVariable@D3DXShader@@YGHIIPBX@Z,,0x00AB019D,219,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?Compare_No_Case@StringClass@@QBEHPBD@Z,,0x0093CB20,20,game/Libraries/Source/WWVegas/WWLib/mixfile.cpp,matched,
 ?CompileExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@00H@Z,,0x00A8465D,502,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?png_write_filtered_row@D3DX@@YGXPAUpng_struct_def@1@PAE@Z,,0x00AAC9EF,170,game/Libraries/Source/D3DX9/D3DXPngBatch7.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Constrain@CPSProgram@D3DXShader@@MAEJXZ,,0x00A94E9D,118,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Warning@CProgram@D3DXShader@@IAAJPAVCNode@2@IPBDZZ,,0x00A6F89C,119,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompareValue@D3DXShader@@YGHIIPBX@Z,,0x00A6BD4B,76,game/Libraries/Source/D3DX9/D3DXShaderFreeBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?AddChild@D3DXShader@@YGJPAVCInstruction@1@I@Z,,0x00A899DD,86,game/Libraries/Source/D3DX9/D3DXShaderFreeBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompareRegister@D3DXShader@@YGHIIPBX@Z,,0x00A6BD97,127,game/Libraries/Source/D3DX9/D3DXShaderFreeBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
