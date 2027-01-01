@@ -134728,14 +134728,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,inputs/vendor/d3dx9/d3dx9.lib,matched,v
 _d3dx__tr_init@4,,0x00ACEF28,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _d3dx__tr_stored_block@16,,0x00ACF23C,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
 _d3dx__tr_tally@12,,0x00ACE92A,150,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\trees.obj
-_d3dx_deflate@8,,0x00AAD683,555,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateCopy@8,,0x00AAD93A,401,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateEnd@4,,0x00AAD8AE,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateInit2_@32,,0x00AAE6A8,481,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateInit_@16,,0x00AAE889,32,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateParams@12,,0x00AAE5F7,177,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateReset@4,,0x00AAE588,111,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
-_d3dx_deflateSetDictionary@12,,0x00AAD521,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _d3dx_zError@4,,0x00ACF64E,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\zutil.obj
 _deflate,,0x008233E0,656,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflateCopy,,0x00823730,423,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
@@ -134746,11 +134738,8 @@ _deflateParams,,0x008246D0,631,game/Libraries/Source/Compression/ZLib/deflate.c,
 _deflateReset,,0x00824650,114,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflateSetDictionary,,0x00823250,238,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflate_fast,,0x00823EF0,867,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_deflate_fast@8,,0x00AADF73,678,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _deflate_slow,,0x00824260,994,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_deflate_slow@8,,0x00AAE219,879,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _deflate_stored,,0x00823CE0,525,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_deflate_stored@8,,0x00AADE4F,292,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _deprecated_func,,0x00995780,32,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _deprecated_funcs,,0x009957A0,53,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _discharge,,0x0099F1D0,520,game/Libraries/Source/Lua/lcode.c,matched,
@@ -134775,12 +134764,10 @@ _f_luaopen,,0x00996D90,110,game/Libraries/Source/Lua/lstate.c,matched,Lua 4 f_lu
 _f_parser,,0x00995890,68,game/Libraries/Source/Lua/ldo.c,matched,vendored=lua-4.0.1
 _file_collect,,0x009932B0,128,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _fill_window,,0x00823B50,392,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_fill_window@4,,0x00AADCF7,344,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _findevent,,0x009988C0,98,game/Libraries/Source/Lua/ltm.c,matched,vendored=lua-4.0.1
 _floorf,,0x001066D0,20,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DScene.cpp,matched,
 _floorf@4,,0x00A2BFFD,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 _flush_pending,,0x00823370,100,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_flush_pending@4,,0x00AAD62F,84,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _fmodf,,0x003A0F80,14,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DMouse.cpp,matched,Verified float fmod wrapper; correct _CIfmod import at RVA 0x009F70CC
 _forbody,,0x0099B6A0,165,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _forlist,,0x0099B850,238,game/Libraries/Source/Lua/lparser.c,matched,
@@ -135223,13 +135210,11 @@ _leavebreak,,0x0099B190,26,game/Libraries/Source/Lua/lparser.c,matched,pristine 
 _linef,,0x009910F0,39,game/Libraries/Source/Lua/ldblib.c,matched,vendored=lua-4.0.1
 _listfields,,0x0099C060,281,game/Libraries/Source/Lua/lparser.c,matched,
 _lm_init,,0x00823950,135,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_lm_init@4,,0x00AADB28,133,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _lmemfind,,0x00992550,110,game/Libraries/Source/Lua/lstrlib.c,matched,vendored=lua-4.0.1
 _localstat,,0x0099BA20,273,game/Libraries/Source/Lua/lparser.c,matched,byte-scan placement; explist1 pinned from the call displacement
 _log10f,,0x00799CE0,11,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DControlBar.cpp,matched,
 _logf,,0x0045B370,11,game/GameEngine/Source/Common/System/statistics.cpp,matched,
 _longest_match,,0x008239E0,359,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_longest_match@8,,0x00AADBAD,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _longrand,,0x008549F0,79,game/GameEngine/Source/GameNetwork/GameSpy/nonport.c,matched,vendored=gamespy-2004
 _lookahead,,0x0099A9F0,17,game/Libraries/Source/Lua/lparser.c,matched,icf-scan
 _luaA_index,,0x0098FD40,31,game/Libraries/Source/Lua/lapi.c,matched,vendored=lua-4.0.1
@@ -135950,7 +135935,6 @@ _pushpc,,0x00996770,23,game/Libraries/Source/Lua/ldebug.c,matched,vendored=lua-4
 _pushresult_close,,0x00992F70,67,game/Libraries/Source/Lua/liolib.c,matched,Lua liolib static compiled byte-exact immediately before gethandle inside the liolib block
 _pushupvalue,,0x0099B000,121,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1; EA-patched TK_TRUE/TK_FALSE+OP_PUSHBOOL; reloc-named
 _putShortMSB,,0x00823340,39,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_putShortMSB@8,,0x00AAD60D,34,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _qr2_buffer_addA,,0x00855360,103,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
 _qr2_buffer_addW,,0x008553D0,52,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
 _qr2_buffer_add_int,,0x008568D0,43,game/GameEngine/Source/GameNetwork/GameSpy/qr2/qr2.c,matched,vendored=gamespy-2004
@@ -135988,7 +135972,6 @@ _readByteFromBuffer,,0x0068D990,33,game/GameEngine/Source/GameNetwork/readByteFr
 _readByteFromBuffer_0068D9C0,,0x0068D9C0,33,game/GameEngine/Source/GameNetwork/readByteFromBuffer.cpp,matched,Redundant LAN decoder bounded byte reader shares the canonical upstream helper and flags
 _readByteFromBuffer_0068D9F0,,0x0068D9F0,33,game/GameEngine/Source/GameNetwork/readByteFromBuffer.cpp,matched,Third redundant LAN decoder byte reader shares the canonical upstream helper and flags
 _read_buf,,0x008238E0,109,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
-_read_buf@12,,0x00AADACB,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\deflate.obj
 _read_chars,,0x009937B0,145,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _read_file,,0x00993710,151,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _read_line,,0x00993660,170,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
@@ -173637,3 +173620,20 @@ _d3dx_inflate@8,,0x00AAEA1A,867,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matc
 _d3dx_inflateSetDictionary@12,,0x00AAED7D,117,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 117B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
 _d3dx_inflateSync@4,,0x00AAEDF2,175,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 175B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
 _d3dx_inflateSyncPoint@4,,0x00AAEEA1,37,game/Libraries/Source/D3DX9/D3DXInflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inflate.obj 37B. Zlib 1.1.4 inflate.c with the SDK calling convention and separate blocks loads.;model=GPT-6;host=stormheim56
+_d3dx_deflateSetDictionary@12,,0x00AAD521,236,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 236B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_putShortMSB@8,,0x00AAD60D,34,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 34B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_flush_pending@4,,0x00AAD62F,84,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 84B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflate@8,,0x00AAD683,555,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 555B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateEnd@4,,0x00AAD8AE,140,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 140B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateCopy@8,,0x00AAD93A,401,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 401B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_read_buf@12,,0x00AADACB,93,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 93B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_lm_init@4,,0x00AADB28,133,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 133B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_longest_match@8,,0x00AADBAD,330,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 330B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_fill_window@4,,0x00AADCF7,344,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 344B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_deflate_stored@8,,0x00AADE4F,292,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 292B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_deflate_fast@8,,0x00AADF73,678,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 678B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_deflate_slow@8,,0x00AAE219,879,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 879B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateReset@4,,0x00AAE588,111,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 111B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateParams@12,,0x00AAE5F7,177,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 177B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateInit2_@32,,0x00AAE6A8,481,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 481B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
+_d3dx_deflateInit_@16,,0x00AAE889,32,game/Libraries/Source/D3DX9/D3DXDeflate.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;deflate.obj 32B. Zlib 1.1.4 deflate.c with C promotions and separate deflateEnd field reads.;model=GPT-6;host=stormheim56
