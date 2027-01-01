@@ -21,13 +21,22 @@ public:
 extern "C" StringBase<char> __identifier("?TheEmptyString@AsciiString@@2V1@A");
 #define g_Va01336E50 __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
-void *rbIncrement(void *node);
-void *rbDecrement(void *node);
+class AsciiString;
+extern "C" void __identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@VAsciiString@@@3@@_STL@@ABEPAU?$_Rb_tree_node@VAsciiString@@@1@ABVAsciiString@@@Z")() throw(...);
 
 class Rva006AEE00Tree
 {
 public:
-	void *find(void *key);
+	__forceinline void *find(void *key) const
+	{
+		union
+		{
+			void (*address)();
+			void *(Rva006AEE00Tree::*member)(const AsciiString &) const;
+		} target;
+		target.address = &__identifier("??$_M_find@VAsciiString@@@?$_Rb_tree@VAsciiString@@V1@U?$_Identity@VAsciiString@@@_STL@@U?$less@VAsciiString@@@3@V?$allocator@VAsciiString@@@3@@_STL@@ABEPAU?$_Rb_tree_node@VAsciiString@@@1@ABVAsciiString@@@Z");
+		return (this->*target.member)(*static_cast<const AsciiString *>(key));
+	}
 
 	struct InsertResult
 	{
@@ -193,7 +202,7 @@ StringBase<char> Rva006AEE00::get(void *key)
 		init();
 	void *it = m_tree.find(key);
 	if (it != m_tree.header)
-		it = rbIncrement(it);
+		it = _STL::_Rb_global<bool>::_M_increment((_STL::_Rb_tree_node_base *)it);
 	void *header = m_tree.header;
 	if (it == header)
 	{
@@ -214,7 +223,7 @@ StringBase<char> Rva006AEE00::getPrev(void *key)
 	void *header = m_tree.header;
 	if (it == *((void **)header + 2))
 		it = header;
-	it = rbDecrement(it);
+	it = _STL::_Rb_global<bool>::_M_decrement((_STL::_Rb_tree_node_base *)it);
 	return *reinterpret_cast<StringBase<char> *>((char *)it + 0x10);
 }
 

@@ -1,12 +1,12 @@
 extern int g_s5Head0059D9E0;
 
-class BfmeBaseBE
+class Rva00489210
 {
 public:
-	BfmeBaseBE(void);
+	Rva00489210(void);
 };
 
-class BfmeOwnBE : public BfmeBaseBE
+class BfmeOwnBE : public Rva00489210
 {
 public:
 	BfmeOwnBE(void);

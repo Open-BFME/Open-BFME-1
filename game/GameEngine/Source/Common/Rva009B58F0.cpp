@@ -45,9 +45,8 @@ extern int g_bfmeTableJX;
 unsigned char Rva009B4A10(unsigned char *, short *, int);	// matched body; formerly reached as d_009b4a10
 typedef unsigned char (__cdecl *Rva009B4A10Fn)(void *, short *, int);
 #define VP6_ReadHuffTokens(p,a,b) ((Rva009B4A10Fn)Rva009B4A10)(p,(short *)(a),b)
-extern void d_009ab9d0();
-typedef unsigned char (__cdecl *Rva009AB9D0Fn)(void *, short *, int, void *, void *);
-#define VP6_ReadTokens(p,a,b,c,d) ((Rva009AB9D0Fn)d_009ab9d0)(p,(short *)(a),b,c,d)
+unsigned char __cdecl d_009ab9d0(void *, short *, int, unsigned char *, unsigned char *);
+#define VP6_ReadTokens(p,a,b,c,d) d_009ab9d0(p,(short *)(a),b,(unsigned char *)(c),(unsigned char *)(d))
 struct Rva009B4880State;
 struct Rva009B4880Neighbor;
 struct Rva009B5830State;

@@ -106,15 +106,12 @@ public:
 class GameClient;
 extern GameClient *TheGameClient;
 
-struct Rva005A63D0Mouse
+class Mouse
 {
-	void bfmeSetHV(int flag);
+public:
+	void _bfme_setEngineVisibility(bool visible);
 };
 
-// Retail's singleton at 0x012F4C5C is EA's Mouse *TheMouse; (defined once in
-// GameClient/Input/Mouse.cpp).  This TU keeps its own view of the layout and
-// casts at the use so the reference links to the one global.
-class Mouse;
 extern Mouse *TheMouse;
 
 void ClientRoot4120::bfmeCloseHV(void)
@@ -150,7 +147,7 @@ void BfmeOwnerHV::bfmeEndHV(int reason)
 		else
 			reinterpret_cast<Gen_0042E800 *>(TheGameClient)->bfmeRestore();
 
-		((Rva005A63D0Mouse *)TheMouse)->bfmeSetHV(0);
+		TheMouse->_bfme_setEngineVisibility(false);
 		m_bfmeStateHV = 0;
 	}
 }

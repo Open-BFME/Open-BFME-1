@@ -54,15 +54,20 @@ public:
 	virtual void moduleSlot12() = 0;
 };
 
-// The constructor actually called is ClientUpdateModule's, which is pinned at
-// the same incremental-link thunk as seven other module constructors. Module
-// itself is what the factory returns, and it sits at offset zero, so the
-// returned pointer needs no adjustment.
+// ClientUpdateModule forwards to DrawableModule through ILT 0x00002874.
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/ClientUpdateModule.h
-class ClientUpdateModule : public Module
+class DrawableModule : public Module
 {
 public:
-	ClientUpdateModule(Thing *thing, const ModuleData *moduleData);
+	DrawableModule(Thing *thing, const ModuleData *moduleData);
+};
+
+class __declspec(novtable) ClientUpdateModule : public DrawableModule
+{
+public:
+	template <class T>
+	__forceinline ClientUpdateModule(T *thing, const ModuleData *moduleData)
+		: DrawableModule(thing, moduleData) {}
 };
 
 class SoundSelectorInterface

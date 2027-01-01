@@ -11,20 +11,12 @@
 // The BFME string implementation is shared by several source-level aliases.
 // This one-word view preserves the proven findNugget parameter spelling while
 // making the retail const-char constructor and release body explicit callees.
-class BfmeStringLiteralBase
-{
-	friend class BfmeEmotionName;
-
-private:
-	BfmeStringLiteralBase( const char *text );
-};
-
 class BfmeEmotionName
 {
 public:
 	BfmeEmotionName( const char *text )
 	{
-		((BfmeStringLiteralBase *)this)->BfmeStringLiteralBase::BfmeStringLiteralBase( text );
+		((AsciiString *)this)->AsciiString::AsciiString( text );
 	}
 	~BfmeEmotionName();
 

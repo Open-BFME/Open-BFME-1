@@ -42,12 +42,17 @@ public:
 	virtual void snapSlot03() = 0;
 };
 
+class GameStateMap
+{
+public:
+	void clearScratchPadMaps(void);
+};
+
 class BfmeOwnCE : public SubsystemInterface, public Snapshot
 {
 public:
 	virtual ~BfmeOwnCE(void);
 
-	void bfmeShutdownCE(void);
 	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?init@GameStateMap@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?reset@GameStateMap@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot05, SubsystemInterface, "?update@GameStateMap@@UAEXXZ" )
@@ -58,5 +63,5 @@ public:
 
 BfmeOwnCE::~BfmeOwnCE(void)
 {
-	bfmeShutdownCE();
+	reinterpret_cast<GameStateMap *>(this)->clearScratchPadMaps();
 }

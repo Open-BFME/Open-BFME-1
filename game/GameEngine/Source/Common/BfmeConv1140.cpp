@@ -53,15 +53,15 @@ BfmeA1140::BfmeA1140(void)
 // vftable is compiler-emitted, so it is spelled here by its decorated name.
 extern "C" int __identifier("??_7Rva0059D400MultiTailDtor@@6BRva0001AA9BMultiBase@@@");
 
-class BfmeBase1140B
+class Rva00489210
 {
 public:
-	BfmeBase1140B(void) throw();
+	Rva00489210(void) throw();
 	char *volatile m_bfme00;
 	volatile int m_bfme04;
 };
 
-class BfmeB1140 : public BfmeBase1140B
+class BfmeB1140 : public Rva00489210
 {
 public:
 	BfmeB1140(void);
