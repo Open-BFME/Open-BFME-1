@@ -23,7 +23,7 @@ extern "C" void __identifier( "??_GRva008B9C90HeaderedDeleting@@UAEPAXI@Z" )() t
 extern "C" void __identifier( "?slotAt38@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeResetVOQ@BfmeThingVOQ@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z" )() throw( ... );
-extern "C" void __identifier( "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )() throw( ... );
+extern "C" void __identifier( "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" )() throw( ... );
 extern "C" void __identifier( "?contains@Rva008994D0@@QAE_NPAI@Z" )() throw( ... );
 
 class BfmeA1030
@@ -117,7 +117,7 @@ public:
 	BFME_TABLE_SLOT( rva00899F00BaseSlot14, Rva00899F00Base, "?slotAt38@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot15, Rva00899F00Base, "?bfmeResetVOQ@BfmeThingVOQ@@QAEXXZ" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot16, Rva00899F00Base, "?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z" )
-	BFME_TABLE_SLOT( rva00899F00BaseSlot17, Rva00899F00Base, "?copyLowByte@Rva008994B0@@QAEIPAI@Z" )
+	BFME_TABLE_SLOT( rva00899F00BaseSlot17, Rva00899F00Base, "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" )
 	BFME_TABLE_SLOT( rva00899F00BaseSlot18, Rva00899F00Base, "?contains@Rva008994D0@@QAE_NPAI@Z" )
 };
 

@@ -11,7 +11,7 @@ extern "C" void __identifier("?slotAt28@AptObject@@UAEHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")() throw(...);
 extern "C" void __identifier("?slotAt0C@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
-extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
+extern "C" void __identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z")() throw(...);
 extern "C" void __identifier("?slotAt18@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z")() throw(...);

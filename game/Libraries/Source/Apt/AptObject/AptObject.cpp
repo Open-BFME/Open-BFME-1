@@ -75,3 +75,9 @@ void AptObject::slotAt40(AptValue **interfaces, int count)
 	for (index = 0; index < m_interfaceCount; ++index)
 		m_interfaces[index]->AddRef();
 }
+
+AptValue **AptObject::slotAt44(int *count)
+{
+	*count = m_interfaceCount;
+	return m_interfaces;
+}

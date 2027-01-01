@@ -131,7 +131,7 @@ extern "C" void __identifier("??_GRva008CBAA0HeaderedDeleting@@UAEPAXI@Z")() thr
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptObject@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z")() throw(...);
-extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
+extern "C" void __identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z")() throw(...);
 extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
 extern "C" void __identifier("?lookup@Rva008A73E0Properties@@QAEPAURva00899560Value@@PAXPBUString008A73E0@@@Z")() throw(...);
 extern "C" void __identifier("??_GRva008CBB50HeaderedDeleting@@UAEPAXI@Z")() throw(...);
@@ -156,7 +156,7 @@ extern "C" void * bfmeVftTB[19] =
 	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?slotAt3C@AptObject@@UAEXXZ"),
 	(void *)__identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z"),
-	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
+	(void *)__identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z"),
 	(void *)__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")
 };
 // retail 0x01137270: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
@@ -179,7 +179,7 @@ extern "C" void * bfmeVftTG[19] =
 	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?slotAt3C@AptObject@@UAEXXZ"),
 	(void *)__identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z"),
-	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
+	(void *)__identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z"),
 	(void *)__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")
 };
 // retail 0x01136128: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
@@ -202,6 +202,6 @@ extern "C" void * bfmeVft1029A[19] =
 	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?slotAt3C@AptObject@@UAEXXZ"),
 	(void *)__identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z"),
-	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
+	(void *)__identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z"),
 	(void *)__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")
 };
