@@ -9,3 +9,9 @@ void AptBoolean::slotAt08()
 	m_next = (AptBoolean *)g_rva008D2A80;
 	g_rva008D2A80 = (Rva008D2A80 *)this;
 }
+
+// RVA 0x00899650, slot 3.
+int AptBoolean::slotAt0C()
+{
+	return 0;
+}
