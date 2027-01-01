@@ -27,7 +27,7 @@ extern "C" void __identifier( "?rva008D2AA0@Rva89A6E0Derived@@QAEHHH@Z" )() thro
 extern "C" void __identifier( "?bfmeGo1024D@BfmeD1024@@QAEDHHH@Z" )() throw( ... );
 extern "C" void __identifier( "?slotAt30@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "??_GRva0089A800HeaderedDeleting@@UAEPAXI@Z" )() throw( ... );
-extern "C" void __identifier( "?Rva008918B0Noop@@YAXXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt38@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0089A7A0@@QAEXXZ" )() throw( ... );
 
 // The member at +0x8 is NOT an STLport vector, which is what the work packet
@@ -111,7 +111,7 @@ public:
 	BFME_TABLE_SLOT( memoryPoolObjectSlot11, MemoryPoolObject, "?bfmeGo1024D@BfmeD1024@@QAEDHHH@Z" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot12, MemoryPoolObject, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot13, MemoryPoolObject, "??_GRva0089A800HeaderedDeleting@@UAEPAXI@Z" )
-	BFME_TABLE_SLOT( memoryPoolObjectSlot14, MemoryPoolObject, "?Rva008918B0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( memoryPoolObjectSlot14, MemoryPoolObject, "?slotAt38@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot15, MemoryPoolObject, "?invoke@Rva0089A7A0@@QAEXXZ" )
 };
 

@@ -128,7 +128,7 @@ extern "C" void __identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z")() thro
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008CBAA0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
@@ -153,7 +153,7 @@ extern "C" void * bfmeVftTB[19] =
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
 	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva008CBAA0HeaderedDeleting@@UAEPAXI@Z"),
-	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
+	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
 	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
 	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
@@ -176,7 +176,7 @@ extern "C" void * bfmeVftTG[19] =
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
 	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva008CBB50HeaderedDeleting@@UAEPAXI@Z"),
-	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
+	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
 	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
 	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),
@@ -199,7 +199,7 @@ extern "C" void * bfmeVft1029A[19] =
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
 	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z"),
-	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
+	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
 	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
 	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),

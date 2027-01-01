@@ -120,7 +120,7 @@ extern "C" void __identifier("?rva008A7B00@@YGPAURva00899560Value@@PAURva008A7B0
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?Rva008918B0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?process@Rva00899460Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?notify@Q4Base00D35D68@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z")() throw(...);
@@ -143,7 +143,7 @@ extern "C" void * __identifier("?g_bfmeVftVDW@@3PADA")[19] =
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
 	(void *)__identifier("?slotAt30@AptValue@@UAEXXZ"),
 	(void *)__identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z"),
-	(void *)__identifier("?Rva008918B0Noop@@YAXXZ"),
+	(void *)__identifier("?slotAt38@AptValue@@UAEXXZ"),
 	(void *)__identifier("?process@Rva00899460Object@@QAEXXZ"),
 	(void *)__identifier("?notify@Q4Base00D35D68@@QAEXHH@Z"),
 	(void *)__identifier("?copyLowByte@Rva008994B0@@QAEIPAI@Z"),

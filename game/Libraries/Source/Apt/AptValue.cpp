@@ -106,3 +106,8 @@ void AptValue::slotAt30()
 {
 	delete this;
 }
+
+// RVA 0x008918B0, slot 14.
+void AptValue::slotAt38()
+{
+}
