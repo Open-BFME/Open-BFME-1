@@ -36,7 +36,7 @@
 
 
 
-#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GRva00899500HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008CB760HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);

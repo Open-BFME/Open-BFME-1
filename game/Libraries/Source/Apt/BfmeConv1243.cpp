@@ -1,7 +1,7 @@
 // Open-BFME5 conversions.
 
 // Matched at 0x00898300 in game/Libraries/Source/EA/Apt/AptValueToInteger.cpp.
-#include "../../../Libraries/Source/Apt/AptValue.h"
+#include "AptValue.h"
 
 struct Rva8CB8C0BoundsBlock;
 

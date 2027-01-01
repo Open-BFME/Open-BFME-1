@@ -1,4 +1,4 @@
-#include "../../Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "??_GRva008BED90SizedDeleting@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );
 

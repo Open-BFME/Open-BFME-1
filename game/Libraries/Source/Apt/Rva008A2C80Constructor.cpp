@@ -5,7 +5,7 @@
 // Argument and member are one-pointer owning handles: retail guards the
 // by-value argument before base construction and drops it on normal exit.
 // Names are address-derived ABI views, not asserted original game names.
-#include "../../Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 
 extern "C" void __identifier("??1Gen_008AC620@@QAE@XZ")() throw(...);
 extern "C" void __identifier("?run@Rva008A06F0@@QAEXXZ")() throw(...);

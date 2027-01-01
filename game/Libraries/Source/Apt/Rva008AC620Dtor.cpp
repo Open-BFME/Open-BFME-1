@@ -3,7 +3,7 @@
 extern void (*TheBfmeFree)(void *p, unsigned int bytes);
 extern void (__cdecl *g_bfmeFreeDWF)(void *p);
 
-#include "../../Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?rva008ab8d0@Rva008AB8B0Base@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?go@Rva008A2C60@@QAEXXZ" )() throw( ... );

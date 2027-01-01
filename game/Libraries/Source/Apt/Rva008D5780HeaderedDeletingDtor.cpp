@@ -5,7 +5,7 @@
 // 0x01135D68.  The +0x08 member destructor is called through ILT 0x0089CC70,
 // pinned as ??1Q4Sub00C9CC70@@QAE@XZ.
 
-#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt08@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt14@AptValue@@UAE_NXZ" )() throw( ... );

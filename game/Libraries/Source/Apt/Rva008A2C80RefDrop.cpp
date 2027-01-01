@@ -5,7 +5,7 @@
 // pointer decremented via Rva00894D90Accessor::decrement and dropped via
 // bfmeDropA when the count reaches zero (instead of a two-vcall release).
 
-#include "../../Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GGen_008AC620@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008A3030SizedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);

@@ -1,7 +1,9 @@
-// ??0Rva8CBB80Derived@@QAE@XZ
+// ??0Rva8CBB80Derived@@QAE@VBfmeStrVKI@@@Z
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
+// readable by-value string constructor, retail 0x008CBBF0 (131 bytes).
 
-#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008A6410HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
@@ -25,7 +27,7 @@ class __declspec(novtable) Rva00899F00Base
 {
 public:
 	Rva00899F00Base(unsigned int id, int kind);
-	virtual ~Rva00899F00Base();
+	__forceinline virtual ~Rva00899F00Base() { union { void (*raw)(); void (Rva00899F00Base::*call)(); } u; u.raw = __identifier("?m@Gen_00122d40@@QAEXXZ"); (this->*u.call)(); }
 
 private:
 	char _bfme_base_slice[0x1c];
@@ -51,6 +53,15 @@ public:
 	virtual void tableSlot18() = 0;
 };
 
+struct BfmeHdrVKI
+{
+	unsigned short m_count;
+};
+
+// VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
+struct BfmeStringPool3AF0 { void *m_alloc; void (__cdecl *m_free)(void *storage); };
+extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
+
 class BfmeStrVKI
 {
 public:
@@ -58,17 +69,29 @@ public:
 	{
 		bfmeSetVKI("Error");
 	}
-	~BfmeStrVKI();
+	BfmeStrVKI(const BfmeStrVKI &other)
+	{
+		BfmeHdrVKI *data = other.m_data;
+		m_data = data;
+		++data->m_count;
+	}
+	~BfmeStrVKI()
+	{
+		BfmeHdrVKI *data = m_data;
+		--data->m_count;
+		if (data->m_count == 0)
+			g_rva01337A30AllocPair->m_free(data);
+	}
 	void bfmeSetVKI(const char *s);
 
 private:
-	void *m_data;
+	BfmeHdrVKI *m_data;
 };
 
 class Rva8CBB80Derived : public Rva00899F00Base
 {
 public:
-	Rva8CBB80Derived();
+	Rva8CBB80Derived(BfmeStrVKI name);
 
 private:
 	BfmeStrVKI m_first;
@@ -94,9 +117,9 @@ public:
 	BFME_TABLE_SLOT( tableSlot18, Rva00899F00Base, "?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z" )
 };
 
-Rva8CBB80Derived::Rva8CBB80Derived() :
+Rva8CBB80Derived::Rva8CBB80Derived(BfmeStrVKI name) :
 	Rva00899F00Base(0x29, 8),
-	m_first(),
+	m_first(name),
 	m_second()
 {
 }

@@ -53,7 +53,7 @@
 // seven times.  The six virtuals are placeholders sized to the retail tables;
 // the three overrides exist only so each class owns a table at all.
 
-#include "../../Include/Common/bfme_table_slot.h"
+#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
 // Bodies in the retail tables, read slot by slot.  Slots 3 and 4 of the base table
 // at 0x01135D68 hold __purecall (0x0088C500).
 extern "C" void __identifier( "?AddRef@AptValue@@UAEXXZ" )() throw( ... );
