@@ -31,3 +31,9 @@ int AptInteger::slotAt0C()
 {
 	return 0;
 }
+
+// RVA 0x008A1190, slot 4.
+AptValue *AptInteger::slotAt10(int)
+{
+	return 0;
+}
