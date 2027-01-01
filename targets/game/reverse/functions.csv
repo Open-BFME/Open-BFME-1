@@ -2489,8 +2489,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CLockVolume@D3DXTex@@QAE@XZ,,0x00A2FB47,6,game/GameEngine/Source/Common/D3DXTexCLockVolume.cpp,matched,reloc-derived;d3dx9-archive;size-opt
 ??0CNodeFunction@D3DXShader@@QAE@IIKPAVCNode@1@000000@Z,,0x00A68CB1,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CNodeFunction@D3DXShader@@QAE@XZ,,0x00A68C75,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-??0CNodeVariable@D3DXShader@@QAE@XZ,,0x00A68DCD,60,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ??0CPPBlock@D3DXShader@@QAE@K@Z,,0x00A3CD48,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPConditional@D3DXShader@@QAE@HH@Z,,0x00A3CA0A,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ??0CPPDefine@D3DXShader@@QAE@PBDPAVCNode@1@1@Z,,0x00A3C9E9,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
@@ -16019,7 +16017,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsEqual@CNodeTree@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68706,75,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeType@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68C34,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsEqual@CNodeValue@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A6929A,75,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
-?IsEqual@CNodeVariable@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68E66,181,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cnode.obj
 ?IsExactlyEqualTo@Coord2D@@QBE_NABV1@@Z,0x0003012A,0x003BC910,45,game/Libraries/Source/math/MathCoord2D.cpp,matched,compares exact x/y
 ?IsExactlyEqualTo@Coord3D@@QBE_NABV1@@Z,0x0001DD72,0x001B2C20,60,game/Libraries/Source/math/MathCoord3D.cpp,matched,compares exact x/y/z
 ?IsExactlyEqualTo@Matrix4D@@QAE_NABV1@@Z,0x000080F8,0x007E6BF0,104,game/Libraries/Source/math/MathMatrix4D.cpp,matched,compares 16 float values bit-for-bit
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??1?$GXHalfEdgePMesh@I$0A@$0?0@@QAE@XZ,,0x00A148DD,65,game/Libraries/Source/D3DX9/GXHalfEdgePMeshCtors.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetAdjacency@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJPAK@Z,,0x00A131D0,73,game/Libraries/Source/D3DX9/GXHalfEdgePMeshCtors.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DecodePalette@CCodec@D3DXTex@@IAEJPAUD3DX_BLT@@@Z,,0x00A315D5,243,game/Libraries/Source/D3DX9/CCodecMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CNodeVariable@D3DXShader@@QAE@XZ,,0x00A68DCD,60,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CNodeVariable@D3DXShader@@QAE@IIW4_D3DXSCOPE_TYPE@1@KPAVCNode@1@1111@Z,,0x00A68E09,93,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsEqual@CNodeVariable@D3DXShader@@UAEHPAVCNode@2@@Z,,0x00A68E66,181,game/Libraries/Source/D3DX9/CNodeSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
