@@ -38,9 +38,9 @@ fixes of research 29, 31 and the round-2 review:
      quarantined and the link repeats until no order item drifts.
   3. Link setup: __except_list is an absolute 0 (the CRT's definition);
      import libraries are generated from retail's own import table for every
-     __imp_ name an object references; proved source-owned native thunks retain
-     only their library IAT cells. Shipped /MD runtime archives supply CRT statics
-     and legacy aliases; /OPT:NOICF. Unresolved names get 4-byte
+     __imp_ name an object references; proved source-owned native thunks and the
+     CRT _onexit wrapper retain only their library IAT cells. Shipped /MD runtime
+     archives supply CRT statics and legacy aliases; /OPT:NOICF. Unresolved names get 4-byte
      data stubs, duplicate definitions need /FORCE; both are counted.
   4. Measure (per ledger row, every failing relocation, not the first):
      - a unit counts only when the /MAP shows the link selected its own copy
@@ -547,8 +547,62 @@ def read_through(code, fo):
     return fo >= 1 and code[fo - 1] == 0xA1 and not (fo >= 2 and code[fo - 2] in (0x8B, 0x8D, 0xFF, 0x89, 0xC7))
 
 
+def _onexit_owner(row, symbol, obj, retail, imports, expected):
+    """Prove the whole atonexit.obj wrapper, including its conditional FF25.
+
+    BFME2 requests DATA for source-defined callables. Here the DLL branch
+    and the table-growth branch must both match BFME1 retail. See
+    targets/game/reverse/identity_evidence/20261120-fp8-atonexit-members.md.
+    """
+    secs, syms, raw = obj
+    sec = secs[symbol.sec - 1]
+    if (expected != ("msvcr71.dll", "_onexit") or row["name"] != "__onexit"
+            or row.get("status") != "matched"
+            or symbol.value or sec.size != 38 or int(row["target_size"]) != sec.size
+            or not sec.flags & 0x20):
+        return False
+    rva = int(row["target_rva"], 16)
+    original = bytearray(retail[rva:rva + sec.size])
+    if len(original) != sec.size or original[9:11] != b"\xff\x25" or original[29] != 0xe8:
+        return False
+
+    # The indirect jump reads _onexit itself. The direct call reaches
+    # __dllonexit through a different retail import thunk.
+    slot = struct.unpack_from("<I", original, 11)[0] - BASE
+    target = rva + 34 + struct.unpack_from("<i", original, 30)[0]
+    if (imports.get(slot) != expected or not 0 <= target <= len(retail) - 6
+            or retail[target:target + 2] != b"\xff\x25"):
+        return False
+    helper_slot = struct.unpack_from("<I", retail, target + 2)[0] - BASE
+    if imports.get(helper_slot) != ("msvcr71.dll", "__dllonexit"):
+        return False
+
+    begin, end = "___onexitbegin", "___onexitend"
+    bounds = [d for d in census.data_ledger() if d["name"] in (begin, end)]
+    if len(bounds) != 2 or any(d["source"] != row["source"] or int(d["size"]) != 4 for d in bounds):
+        return False
+    table = {d["name"]: BASE + census.data_rva(d) for d in bounds}
+    if any(struct.unpack_from("<I", original, off)[0] != table.get(name)
+           for off, name in ((2, begin), (16, end), (21, begin))):
+        return False
+    relocs = []
+    for off, index, kind in sec.relocs:
+        ref = syms[index]
+        if ref.cls != EXTERNAL or ref.sec or ref.value != (4 if ref.name in (begin, end) else 0):
+            return False
+        relocs.append((off, ref.name, kind))
+    if sorted(relocs) != [(2, begin, DIR32), (11, "__imp___onexit", DIR32), (16, end, DIR32),
+                          (21, begin, DIR32), (30, "___dllonexit", REL32)]:
+        return False
+    # All five targets are now accounted for. Require zero COFF addends
+    # and identical bytes everywhere else, including the sentinel branch.
+    for off, _, _ in relocs:
+        original[off:off + 4] = bytes(4)
+    return raw[sec.ptr:sec.ptr + sec.size] == original
+
+
 def native_import_thunks(rows, objs, retail, imports, entries):
-    """Source-owned FF25 providers proved at their own ledgered retail IAT slots."""
+    """Callable owners proved at their own ledgered retail IAT routes."""
     expected = {(name if name.startswith("?") else "_" + name): (dll, import_name(name))
                 for dll, names in entries.items() for name in names}
     owners = collections.defaultdict(list)
@@ -561,6 +615,8 @@ def native_import_thunks(rows, objs, retail, imports, entries):
             continue
         secs, syms, raw = obj
         for y in syms.values():
+            if y.name == "__imp___onexit" and (y.cls == WEAK or (y.cls == EXTERNAL and (y.sec or y.value))):
+                refused.add("__onexit")  # the IAT cell itself must come from the import library
             if y.cls != EXTERNAL or y.name not in expected:
                 continue
             if y.sec <= 0:
@@ -568,7 +624,16 @@ def native_import_thunks(rows, objs, retail, imports, entries):
                     refused.add(y.name)
                 continue
             rows_at = owners.get((str(path), y.name), [])
-            if len(rows_at) != 1 or row_kind(rows_at[0]) != "real" or int(rows_at[0]["target_size"]) != 6:
+            if len(rows_at) != 1 or row_kind(rows_at[0]) != "real":
+                refused.add(y.name)
+                continue
+            if y.name == "__onexit":
+                if y.name in proved or not _onexit_owner(rows_at[0], y, obj, retail, imports, expected[y.name]):
+                    refused.add(y.name)
+                else:
+                    proved.add(y.name)
+                continue
+            if int(rows_at[0]["target_size"]) != 6:
                 refused.add(y.name)
                 continue
             sec = secs[y.sec - 1]

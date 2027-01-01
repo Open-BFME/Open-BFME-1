@@ -1,4 +1,5 @@
 """BFME1 CRT/import setup controls; donor evidence: BFME2 runtime-link-20261017."""
+import csv
 import hashlib
 import os
 from pathlib import Path
@@ -115,29 +116,33 @@ def test_stdcall_import_rewrite_preserves_offsets_and_data_type(tmp_path):
     assert path.read_bytes() == changed
 
 
+def link_dll(tmp_path, obj, libs, label, base=lc.BASE):
+    root = lc.build.vc71_root()
+    target = tmp_path / (label + ".dll")
+    command = [str(root / "Vc7/bin/link.exe"), "/NOLOGO", "/DLL", "/NOENTRY", "/NODEFAULTLIB",
+               "/MACHINE:X86", "/OPT:NOREF", "/OPT:NOICF", f"/BASE:{base}", "/OUT:" + target.name,
+               "/MAP:" + label + ".map", os.path.relpath(obj, tmp_path)]
+    command += [os.path.relpath(path, tmp_path) for path in libs]
+    if sys.platform != "win32":
+        command.insert(0, "wine")
+    assert not any(arg.upper().startswith(("/FORCE", "/ALTERNATENAME")) for arg in command)
+    result = subprocess.run(command, cwd=tmp_path, env=lc.build.compiler_environment(root),
+                            capture_output=True, text=True, errors="replace", timeout=10800)
+    (tmp_path / (label + ".log")).write_text(result.stdout + result.stderr)
+    return result, target
+
+
 def test_native_thunk_and_crt_statics_link_without_force_at_both_bases(tmp_path, monkeypatch):
     if sys.platform != "win32" and not shutil.which("wine"):
         pytest.skip("requires the committed MSVC/Wine toolchain")
     import pefile
     refs = ["__fltused", "___security_cookie", "__except_handler3", "_strcmpi"]
     obj = thunk_object(tmp_path / "probe.obj", refs=refs)
-    root = lc.build.vc71_root()
     original = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in lc.runtime_libraries()}
     retail_imports = {(dll.lower(), name) for dll, name, _ in lc.census._retail_import_entries()}
 
     def link(libs, label, base=lc.BASE):
-        target = tmp_path / (label + ".dll")
-        command = [str(root / "Vc7/bin/link.exe"), "/NOLOGO", "/DLL", "/NOENTRY", "/NODEFAULTLIB",
-                   "/MACHINE:X86", "/OPT:NOREF", "/OPT:NOICF", f"/BASE:{base}", "/OUT:" + target.name,
-                   "/MAP:" + label + ".map", obj.name]
-        command += [os.path.relpath(path, tmp_path) for path in libs]
-        if sys.platform != "win32":
-            command.insert(0, "wine")
-        result = subprocess.run(command, cwd=tmp_path, env=lc.build.compiler_environment(root),
-                                capture_output=True, text=True, errors="replace")
-        (tmp_path / (label + ".log")).write_text(result.stdout + result.stderr)
-        assert not any(arg.upper().startswith(("/FORCE", "/ALTERNATENAME")) for arg in command)
-        return result, target
+        return link_dll(tmp_path, obj, libs, label, base)
 
     before = tmp_path / "before"
     before.mkdir()
@@ -188,3 +193,105 @@ def test_native_thunk_and_crt_statics_link_without_force_at_both_bases(tmp_path,
             if rva not in covered:
                 assert a[rva] == b[rva]
     assert original == {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in original}
+
+
+@pytest.fixture(scope="module")
+def onexit():
+    if sys.platform != "win32" and not shutil.which("wine"):
+        pytest.skip("requires the committed MSVC/Wine toolchain")
+    source = "game/Libraries/Source/WWVegas/WWDebug/AtexitThunk.c"
+    gate = [str(lc.ROOT / "build.cmd")] if sys.platform == "win32" else ["bash", "build.sh"]
+    subprocess.run([*gate, source], cwd=lc.ROOT, check=True, timeout=10800)
+    with (lc.REVERSE / "functions.csv").open(newline="", encoding="utf-8") as f:
+        row, = (r for r in csv.DictReader(f) if r["source"] == source and r["name"] == "__onexit")
+    _, retail, _, imports = lc.pe_view(lc.build.EXE)
+    return row, lc.row_obj(row), retail, imports
+
+
+def test_onexit_requires_both_routes_and_every_native_relocation(onexit, tmp_path, monkeypatch):
+    row, path, retail, imports = onexit
+    entries = {"msvcr71.dll": ["_onexit"]}
+    objs = lc.Objects([path])
+
+    def proof(rows=(row,), objects=objs, slots=imports):
+        return lc.native_import_thunks(rows, objects, retail, slots, entries)
+
+    assert proof() == {"__onexit"}
+    assert not proof([])
+    assert not proof([row, row])
+    assert not proof([dict(row, status="unmatched")])
+    assert not proof([dict(row, notes="gen-import")])
+    assert not proof([dict(row, target_size="6")])
+    assert not proof([dict(row, target_rva="0x009F6E26")])
+    for name in ("_onexit", "__dllonexit"):
+        slot, = (s for s, route in imports.items() if route == ("msvcr71.dll", name))
+        assert not proof(slots={**imports, slot: ("another.dll", name)})
+        assert not proof(slots={**imports, slot: ("msvcr71.dll", "_other")})
+    other = tmp_path / "competing.obj"
+    other.write_bytes(path.read_bytes())
+    assert not proof(objects=lc.Objects([path, other]))
+    cell = lc.write_coff(tmp_path / "cell.obj", [], [("__imp___onexit", 0, 4, lc.EXTERNAL)])
+    assert not proof(objects=lc.Objects([cell, path]))
+    assert not proof(objects=lc.Objects([path, cell]))
+    secs, syms, raw = objs.get(path)
+    sec = secs[next(s.sec for s in syms.values() if s.name == "__onexit") - 1]
+    for offset in (0, 2, 11, 16, 21, 30, 37):
+        patched = bytearray(raw)
+        patched[sec.ptr + offset] ^= 1
+        bad = lc.Objects([path])
+        bad.cache[path] = secs, syms, bytes(patched)
+        assert not proof(objects=bad)
+    for off, index, kind in sec.relocs:
+        bad = lc.Objects([path])
+        changed = bad.get(path)[0][sec.idx - 1]
+        changed.relocs.remove((off, index, kind))
+        assert not proof(objects=bad)
+    bounds = [d for d in lc.census.data_ledger() if d["source"] == row["source"]]
+    monkeypatch.setattr(lc.census, "data_ledger", lambda: bounds)
+    assert proof() == {"__onexit"}
+    bounds.append(bounds[0])
+    assert not proof()
+    bounds.pop()
+    bounds[0]["address"] = bounds[1]["address"]
+    assert not proof()
+    bounds.clear()
+    assert not proof()
+
+
+def test_onexit_keeps_local_wrapper_and_imports_only_the_cell(onexit, tmp_path):
+    row, path, retail, imports = onexit
+    objs = lc.Objects([path])
+    entries, missing = lc.import_def_entries(lc.undefined_imports(objs), lc.retail_imports())
+    assert not missing and entries == {"msvcr71.dll": ["_onexit"]}
+    owners = lc.native_import_thunks([row], objs, retail, imports, entries)
+    assert owners == {"__onexit"}
+    before, after = tmp_path / "before", tmp_path / "after"
+    before.mkdir()
+    after.mkdir()
+    code = lc.make_import_libs(entries, before) + lc.runtime_libraries()
+    failed, _ = link_dll(tmp_path, path, code, "duplicate")
+    assert failed.returncode and "LNK2005: __onexit " in failed.stdout
+    libs = lc.make_import_libs(entries, after, owners) + lc.runtime_libraries()
+    symbols = lc.census.library_symbols(libs[0])
+    assert "__imp___onexit" in symbols and "__onexit" not in symbols
+    for label, base in (("normal", lc.BASE), ("shifted", lc.SHIFT_BASE)):
+        result, dll = link_dll(tmp_path, path, libs, label, base)
+        assert result.returncode == 0 and not result.stdout.strip(), result.stdout + result.stderr
+        lines = (tmp_path / (label + ".map")).read_text().splitlines()
+        def address(name):
+            owner, = (line for line in lines if f" {name} " in line)
+            if name in ("__onexit", "_atexit"):
+                assert owner.endswith(path.name)
+            return int(owner.split()[2], 16)
+
+        pe, image, _, slots = lc.pe_view(dll)
+        assert pe.OPTIONAL_HEADER.ImageBase == base
+        assert set(slots.values()) == {("msvcr71.dll", "_onexit"), ("msvcr71.dll", "__dllonexit")}
+        rva = address("__onexit") - base
+        assert image[rva + 9:rva + 11] == b"\xff\x25"
+        assert slots[struct.unpack_from("<I", image, rva + 11)[0] - base] == ("msvcr71.dll", "_onexit")
+        for offset, name in ((2, "___onexitbegin"), (16, "___onexitend"), (21, "___onexitbegin")):
+            assert struct.unpack_from("<I", image, rva + offset)[0] == address(name)
+        assert rva + 34 + struct.unpack_from("<i", image, rva + 30)[0] == address("___dllonexit") - base
+        adapter = address("_atexit") - base
+        assert adapter + 9 + struct.unpack_from("<i", image, adapter + 5)[0] == rva
