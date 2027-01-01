@@ -439,16 +439,18 @@ def test_driver_local_imports_are_declared_semantic_dependencies():
     import ast
     import link_cycle_context as ctx
     tools = Path(lc.__file__).parent
-    tree = ast.parse(Path(lc.__file__).read_text())
-    local = set()
-    for node in ast.walk(tree):
-        names = [a.name for a in node.names] if isinstance(node, ast.Import) else (
-            [node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
-        for name in names:
-            filename = name.split(".")[0] + ".py"
-            if (tools / filename).is_file():
-                local.add(filename)
-    assert local <= set(ctx.MEASUREMENT_FILES), local - set(ctx.MEASUREMENT_FILES)
+    # Check the whole driver, plus unconditional imports of every provider.
+    # A missing transitive import broke snapshot startup in body_guard.py.
+    for source in ctx.MEASUREMENT_FILES:
+        tree = ast.parse((tools / source).read_text(encoding="utf-8"))
+        nodes = ast.walk(tree) if source == "link_cycle.py" else tree.body
+        for node in nodes:
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else (
+                [node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
+            for name in names:
+                filename = name.split(".")[0] + ".py"
+                if (tools / filename).is_file():
+                    assert filename in ctx.MEASUREMENT_FILES, (source, filename)
 
 
 def test_clean_run_evidence_binds_both_observations_and_diagnostic_options():

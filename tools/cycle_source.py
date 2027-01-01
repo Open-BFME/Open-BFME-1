@@ -34,6 +34,9 @@ _cycle_io = {'events': {}, 'reads': {}, 'read_errors': set(), 'directories': {},
 sys._bfme_cycle_io = _cycle_io
 _io_os = None
 _io_pending = []
+def _io_generation(st):
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
 def _cycle_open_audit(event, args):
     if event not in ('open', 'os.listdir', 'os.scandir'):
         return
@@ -81,11 +84,10 @@ def _cycle_open_audit(event, args):
         path = _io_os.path.realpath(_io_os.fsdecode(path))
         try:
             st = _io_os.stat(path)
-            generation = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            generation = _io_generation(st)
         except FileNotFoundError:
             generation = None
-        if descriptor is not None and generation != (descriptor.st_dev, descriptor.st_ino,
-                descriptor.st_size, descriptor.st_mtime_ns, descriptor.st_ctime_ns):
+        if descriptor is not None and generation != _io_generation(descriptor):
             raise ValueError('cannot resolve audited file descriptor generation')
         previous = _cycle_io['events'].setdefault(path, generation)
         if previous != generation:
@@ -102,9 +104,19 @@ def _cycle_open_audit(event, args):
                 if previous is None:
                     import hashlib
                     with open(path, 'rb') as stream:
+                        if _io_os.name == 'nt':
+                            start = _io_fstat(stream.fileno())
                         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
                         end = _io_fstat(stream.fileno())
-                    if (end.st_dev, end.st_ino, end.st_size, end.st_mtime_ns, end.st_ctime_ns) != generation:
+                    # Mirror _installed_hash: Windows path and handle ctime
+                    # can have different meanings. Check each independently.
+                    actual = _io_generation(end)
+                    if _io_os.name == 'nt':
+                        if _io_generation(start) != actual or _io_generation(_io_os.stat(path)) != generation:
+                            _cycle_io['read_errors'].add(path)
+                        if actual != generation and hasattr(end, 'st_birthtime_ns'):
+                            actual = actual[:4] + (end.st_birthtime_ns,)
+                    if actual != generation:
                         _cycle_io['read_errors'].add(path)
                     _cycle_io['reads'][path] = {'generation': generation, 'sha256': digest}
                 elif tuple(previous['generation']) != generation:
@@ -196,14 +208,28 @@ def dependency_locations():
             for name in DEPENDENCIES}
 
 
-# Kept only in this process. A new launcher/preflight always reads fresh bytes.
-@functools.lru_cache(maxsize=None)
-def _installed_hash(path, generation):
+def _read_installed_hash(path, generation):
     with open(path, "rb") as stream:
+        if os.name == "nt":
+            start = os.fstat(stream.fileno())
         value = hashlib.file_digest(stream, "sha256").hexdigest()
-        if _generation(os.fstat(stream.fileno())) != generation:
+        end = os.fstat(stream.fileno())
+        actual = _generation(end)
+        if os.name == "nt":
+            # CPython 3.13 can report creation time in stat().st_ctime_ns
+            # and change time in fstat().st_ctime_ns. Check both endpoints
+            # for changes before comparing the common creation timestamp.
+            if _generation(start) != actual or _generation(os.stat(path)) != generation:
+                raise ValueError(f"interpreter file changed while hashing: {path}")
+            if actual != generation and hasattr(end, "st_birthtime_ns"):
+                actual = actual[:4] + (end.st_birthtime_ns,)
+        if actual != generation:
             raise ValueError(f"interpreter file changed while hashing: {path}")
     return value
+
+
+# Kept only in this process. A new launcher/preflight always reads fresh bytes.
+_installed_hash = functools.lru_cache(maxsize=None)(_read_installed_hash)
 
 
 def _generation(st):
@@ -212,7 +238,13 @@ def _generation(st):
 
 def file_hash(path):
     path = Path(path)
-    return _installed_hash(str(path), _generation(path.stat()))
+    st = path.stat()
+    # On Windows, consecutive writes within one filesystem clock tick
+    # can have the same size, mtime and creation time. Don't populate or
+    # reuse the process cache for files written within the last second.
+    if os.name == "nt" and time.time_ns() - st.st_mtime_ns < 1_000_000_000:
+        return _read_installed_hash(str(path), _generation(st))
+    return _installed_hash(str(path), _generation(st))
 
 
 _INTERPRETER = sys.executable

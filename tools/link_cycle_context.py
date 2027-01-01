@@ -31,7 +31,7 @@ MEASUREMENT_FILES = (
     "link_cycle.py", "link_cycle_context.py", "cycle_source.py", "link_census.py", "build.py",
     "census_receipts.py", "data_rows.py", "reloc_ledger.py", "alias_guard.py",
     "pin_consistency.py", "progress.py", "abi_view.py", "import_pin_guard.py", "ilt_oracle.py",
-    "body_guard.py", "dir32_record_guard.py", "archive_import.py",
+    "body_guard.py", "protected_paths.py", "dir32_record_guard.py", "archive_import.py",
     "coffar.py", "gen_case_shims.py", "portable_lock.py", "target_guard.py",
     "dump_relocs.py", "dump_apply.py", "retail_relocs.py",
     "layout_history.py", "gaps.py", "list_naked_candidates.py", "eligibility.py",

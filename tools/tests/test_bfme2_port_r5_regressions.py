@@ -232,10 +232,19 @@ def test_shift_executor_is_joined_on_failure(tmp_path, failure):
 def private_python(tmp_path):
     """A disposable stdlib, executable and dependency installation; no host writes."""
     home = tmp_path / "private-python"
-    executable = home / "bin/python"
+    executable = home / ("python.exe" if os.name == "nt" else "bin/python")
     executable.parent.mkdir(parents=True)
     shutil.copy2(Path(sys.executable).resolve(), executable)
-    stdlib = home / "lib" / f"python{sys.version_info.major}.{sys.version_info.minor}"
+    if os.name == "nt":
+        # The isolated child has only System32 on PATH. Give the disposable
+        # interpreter its own runtime, extension modules and Windows layout.
+        prefix = Path(sys.base_prefix)
+        for dll in prefix.glob("*.dll"):
+            shutil.copy2(dll, home)
+        shutil.copytree(prefix / "DLLs", home / "DLLs")
+        stdlib = home / "Lib"
+    else:
+        stdlib = home / "lib" / f"python{sys.version_info.major}.{sys.version_info.minor}"
     shutil.copytree(sysconfig.get_path("stdlib"), stdlib,
                     ignore=shutil.ignore_patterns("site-packages", "dist-packages", "__pycache__", "test", "tests"))
     packages = stdlib / "site-packages"
@@ -545,6 +554,8 @@ def test_recorder_inventories_every_prebootstrap_module(tmp_path):
 def test_installed_hash_cache_is_memory_only_and_invalidates_on_file_generation(tmp_path, monkeypatch):
     path = tmp_path / 'rules.json'
     path.write_bytes(b'before')
+    # Exercise the cache with a settled timestamp, then a different generation.
+    os.utime(path, (1000000000, 1000000000))
     import builtins
     original_open = builtins.open
     reads = []
