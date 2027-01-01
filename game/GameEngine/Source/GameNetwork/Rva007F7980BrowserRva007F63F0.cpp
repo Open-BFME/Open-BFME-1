@@ -69,7 +69,7 @@ public:
 class Rva00800920Owner
 {
 public:
-    int rva00800a40(void *record, unsigned char flag, int extra);
+    int rva00800a40(Rva007E8760Addr *addr, unsigned char flag, int cookie);
 };
 class Rva007E86B0Base
 {
@@ -132,7 +132,7 @@ void Rva007F7980Browser::rva007f63f0(void *message)
     {
         ::new ((void *)storage) Rva00808CB0LanGameEntry();
         ((Rva007E8760Addr *)storage)->parse(ticket.m_ip, ticket.m_port);
-        field24->rva00800a40(reinterpret_cast<Rva00808CB0LanGameEntry *>(storage), 0, 0);
+        field24->rva00800a40((Rva007E8760Addr *)storage, 0, 0);
         reinterpret_cast<Rva00808CB0LanGameEntry *>(storage)->Rva00808CB0LanGameEntry::~Rva00808CB0LanGameEntry();
     }
 }

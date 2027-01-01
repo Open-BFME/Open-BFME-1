@@ -76,7 +76,7 @@ struct BfmeEntryZI
 	int m_bfmeKey;
 	Rva007E8760Addr m_address;
 	BfmeE1029 m_text;
-	void *m_current;
+	Rva007E8760Addr *m_current;
 	char m_pad68[ 4 ];
 	char m_ugid[ 0x25 ];
 	char m_tail91[ 3 ];
@@ -117,7 +117,7 @@ extern const char g_Rva0107301CEmptyString[];
 class Rva00800920Owner
 {
 public:
-	int rva00800a40( void *input, unsigned char flag, int value );
+	int rva00800a40( Rva007E8760Addr *addr, unsigned char flag, int cookie );
 };
 
 class BfmeThingZI
@@ -201,13 +201,13 @@ void BfmeThingZI::rva007F7DA0( Rva007E8810Message *msg )
 			{
 				((BfmeE1029 *)( (char *)entry + 0x3c ))->bfmeGo1029E(
 					ticket.m_host, ticket.m_p );
-				entry->m_current = (void *)((char *)entry + 0x3c);
+				entry->m_current = (Rva007E8760Addr *)((char *)entry + 0x3c);
 			}
 			else
 			{
 				((Rva007E8760Addr *)( (char *)entry + 0x2c ))->parse(
 					ticket.m_i, ticket.m_p );
-				entry->m_current = (void *)((char *)entry + 0x2c);
+				entry->m_current = (Rva007E8760Addr *)((char *)entry + 0x2c);
 			}
 			if( !notifyOwner )
 			{
