@@ -4,8 +4,11 @@
 #include <string.h>
 #pragma intrinsic(memset)
 
+extern "C" int __cdecl tolower(int);
+
 namespace D3DXShader
 {
+    class CNode;
     struct CInstValidator;
 
     struct CArgDesc
@@ -24,6 +27,8 @@ namespace D3DXShader
         unsigned int m_dw3C;
         unsigned int m_dw40;
         unsigned int m_dw44;
+        unsigned char m_pad48[0x14];
+        CNode* m_p5C;
     };
 
     struct CTypeDesc
@@ -77,6 +82,8 @@ namespace D3DXShader
         virtual void VSlot26();
 
     protected:
+        long Error(CNode* pNode, unsigned int dwCode, const char* pszFormat, ...);
+
         unsigned char m_pad04[0x04];
         unsigned int m_cArgs;          // 0x08
         unsigned int m_dw0C;           // 0x0C
@@ -100,6 +107,7 @@ namespace D3DXShader
     protected:
         long EmitDOT();
         long MatchABS();
+        long FindPoolName(const char* psz, const char** ppOut, char ch, unsigned int dwArg);
 
         long EmitInstComplex(unsigned long dwOp, unsigned int* pDst, unsigned int cDst, unsigned int* pSrc, unsigned int* pSrcMod, unsigned int* pSrcSwiz, unsigned int cSrc, unsigned long f0, unsigned long f1, unsigned long f2);
         long EmitInstSimple(unsigned long dwOp);
@@ -210,6 +218,32 @@ namespace D3DXShader
 
         pInst->m_dwOpcode = (cSize & 0xFFFFF) | 0xF0000000;
         m_pCurInst->m_dw04 = cSize;
+        return 0;
+    }
+
+    long CShaderProgram::FindPoolName(const char* psz, const char** ppOut, char ch, unsigned int dwArg)
+    {
+        *ppOut = 0;
+        while (*psz)
+        {
+            if (tolower(*psz) == ch)
+            {
+                if (*ppOut != 0)
+                {
+                    CArgDesc* pArg = 0;
+                    for (unsigned int i = 0; i < m_cArgs; i++)
+                    {
+                        if (m_ppArgs[i]->m_dw04 == dwArg)
+                            pArg = m_ppArgs[i];
+                    }
+                    CNode* pNode = pArg ? pArg->m_p5C : 0;
+                    Error(pNode, 0x119D, "cannot bind the same variable to multiple constants in the same constant bank");
+                    return 0x80004005L;
+                }
+                *ppOut = psz;
+            }
+            psz++;
+        }
         return 0;
     }
 }
