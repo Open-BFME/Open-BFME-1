@@ -57,7 +57,7 @@ class Rva008A6410Ref
 
 #include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?slotAt0C@AptObject@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")() throw(...);
+extern "C" void __identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")() throw(...);
 
 class Rva008A6410Middle : public Q4Base00D35D68
@@ -65,7 +65,7 @@ class Rva008A6410Middle : public Q4Base00D35D68
 public:
 	BFME_TABLE_BASE
 	BFME_TABLE_SLOT( v3, Rva008A6410Middle, "?slotAt0C@AptObject@@UAEHXZ" )
-	BFME_TABLE_SLOT( v4, Rva008A6410Middle, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
+	BFME_TABLE_SLOT( v4, Rva008A6410Middle, "?slotAt10@AptObject@@UAEPAVAptValue@@H@Z" )
 	BFME_TABLE_SLOT( v5, Rva008A6410Middle, "?value@Rva00899480True@@QBE_NXZ" )
 	__forceinline virtual ~Rva008A6410Middle()
 	{

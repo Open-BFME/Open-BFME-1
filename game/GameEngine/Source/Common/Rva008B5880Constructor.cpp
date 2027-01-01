@@ -10,7 +10,7 @@ extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")();
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")();
 extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")();
 extern "C" void __identifier("?slotAt0C@AptObject@@UAEHXZ")();
-extern "C" void __identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")();
+extern "C" void __identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")();
 extern "C" void __identifier("?value@Rva00899480True@@QBE_NXZ")();
 extern "C" void __identifier("?field@Rva00899490FieldAddress@@QAEPAHXZ")();
 extern "C" void __identifier("?getBit8@Rva008993E0Owner@@QAEHXZ")();
@@ -30,7 +30,7 @@ extern "C" void *bfmeVft008B5880[] = {
     reinterpret_cast<void *>(&__identifier("?Release@AptValue@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?slotAt08@AptValue@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?slotAt0C@AptObject@@UAEHXZ")),
-    reinterpret_cast<void *>(&__identifier("?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z")),
+    reinterpret_cast<void *>(&__identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")),
     reinterpret_cast<void *>(&__identifier("?value@Rva00899480True@@QBE_NXZ")),
     reinterpret_cast<void *>(&__identifier("?field@Rva00899490FieldAddress@@QAEPAHXZ")),
     reinterpret_cast<void *>(&__identifier("?getBit8@Rva008993E0Owner@@QAEHXZ")),

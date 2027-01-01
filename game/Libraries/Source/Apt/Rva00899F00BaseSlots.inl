@@ -1,6 +1,6 @@
 // Shared overrides for VA 01136058. Slots 0..2, 11, 12 and 14 come from the value base.
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptObject@@UAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z" )
+	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?slotAt10@AptObject@@UAEPAVAptValue@@H@Z" )
 	BFME_TABLE_SLOT( tableSlot05, Rva00899560Value, "?value@Rva00899480True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot06, Rva00899560Value, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
 	BFME_TABLE_SLOT( tableSlot07, Rva00899560Value, "?getBit8@Rva008993E0Owner@@QAEHXZ" )

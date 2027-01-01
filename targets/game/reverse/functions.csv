@@ -31307,7 +31307,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeStore@@YAXHHHH@Z,,0x00746DA0,48,game/GameEngine/Source/Common/Bfme5SeventyFour.cpp,matched,
 ?bfmeStoreVSD@BfmeItemVSD@@QAEXPBDH@Z,,0x000AF5F0,85,game/GameEngine/Source/Common/BfmeConv1571.cpp,matched,
 ?bfmeStoreXK@Gen_00602DB0@@QAE_NVAsciiStringXK@@H@Z,,0x00602DB0,127,game/GameEngine/Source/Common/BfmeLabelStoreXK.cpp,matched,Open-BFME5 conditional label store
-?bfmeSub1224@BfmeA1224@@QAEPAVBfmeE1224@@H@Z,,0x00899430,40,game/GameEngine/Source/Common/BfmeSub1224Lookup.cpp,matched,indexed table with pinned integer tail lookup
+?slotAt10@AptObject@@UAEPAVAptValue@@H@Z,,0x00899430,40,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 4 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?bfmeSub8to16Mmx@@YAXPBXPAXH@Z,,0x009C6E80,66,game/GameEngine/Source/Common/BfmeSub8to16Mmx.cpp,matched,mmx unpack bytes and subtract dest words
 ?bfmeSubAAll1158@BfmeOwner1158@@QAEXPAVBfmeArg1158@@@Z,,0x00411EA0,53,game/GameEngine/Source/Common/BfmeConv1158.cpp,matched,
 ?bfmeSubBAll1158@BfmeOwner1158@@QAEXXZ,,0x00411EF0,47,game/GameEngine/Source/Common/BfmeConv1158.cpp,matched,
