@@ -5989,3 +5989,10 @@ converted the same way matched with the local copies, so this is one
 observation in one body, consistent with the extra locals changing
 which value is assigned a register first. It does not establish a
 general rule.
+
+### Reload order at inflate state transitions
+
+In D3DXInflateBlocks.cpp, keep the four independent LOADIN reads
+in n, b, p, k order. The default LOAD macro swaps two reloads in the
+1868-byte inflate_blocks dispatch under VC7.1 /O1 /Oi /Gz.
+Check the resulting register choices in the block decoder. Leave the common zlib headers alone.

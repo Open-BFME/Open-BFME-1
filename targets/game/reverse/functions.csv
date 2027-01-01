@@ -134744,12 +134744,6 @@ _d3dx_inflateReset@4,,0x00AAE8A9,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendor
 _d3dx_inflateSetDictionary@12,,0x00AAED7D,117,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
 _d3dx_inflateSync@4,,0x00AAEDF2,175,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
 _d3dx_inflateSyncPoint@4,,0x00AAEEA1,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflate_blocks@12,,0x00ACF777,1868,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_blocks_free@8,,0x00ACFEC3,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_blocks_new@12,,0x00ACF6F9,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_blocks_reset@12,,0x00ACF693,102,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_blocks_sync_point@4,,0x00ACFF29,15,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
-_d3dx_inflate_set_dictionary@12,,0x00ACFEF6,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\infblock.obj
 _d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _d3dx_inflate_trees_fixed@20,,0x00AD4FFD,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
@@ -173637,3 +173631,9 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 _d3dx_inflate_codes_new@20,,0x00AD4570,51,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 51B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
 _d3dx_inflate_codes@12,,0x00AD45A3,1367,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 1367B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
 _d3dx_inflate_codes_free@8,,0x00AD4AFA,17,game/Libraries/Source/D3DX9/D3DXInflateCodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infcodes.obj 17B. Zlib 1.1.4 infcodes.c with the SDK stdcall ABI. Includes the literal and distance decoder and the two state management entries.;model=GPT-6;host=stormheim56
+_d3dx_inflate_blocks_reset@12,,0x00ACF693,102,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 102B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_d3dx_inflate_blocks_new@12,,0x00ACF6F9,126,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 126B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_d3dx_inflate_blocks@12,,0x00ACF777,1868,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 1868B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_d3dx_inflate_blocks_free@8,,0x00ACFEC3,51,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 51B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_d3dx_inflate_set_dictionary@12,,0x00ACFEF6,51,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 51B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_d3dx_inflate_blocks_sync_point@4,,0x00ACFF29,15,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 15B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
