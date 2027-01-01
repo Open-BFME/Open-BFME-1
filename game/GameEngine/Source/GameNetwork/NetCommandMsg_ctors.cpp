@@ -246,6 +246,7 @@ NetProgressCommandMsg::NetProgressCommandMsg() : NetCommandMsg()
 class NetFileProgressCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetFileProgressCommandMsg();
 	NetFileProgressCommandMsg();
 	UnsignedShort getFileID();
 	void setFileID(UnsignedShort v);
