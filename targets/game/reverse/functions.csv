@@ -27347,7 +27347,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeBuildAN@BfmeLevelAN@@QAEPADIHHHHHHH@Z,,0x004675F0,206,game/GameEngine/Source/Common/BfmeLevelPathAN.cpp,matched,Open-BFME5 level-path builder filling a shared buffer
 ?bfmeBuildKeyString@LargeGroupAudioKeyMap@@QAE?AVAsciiString@@XZ,,0x003D37E0,264,game/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudioKeyMapBuildKeyString.cpp,matched,caller xfer at 0x003D3930 and global key-record tree scan identify the helper
 ?bfmeBuildObjectInfo@Object@@QBEXPAUBfmeObjectInfo@@@Z,,0x001C5C00,194,game/GameEngine/Source/GameLogic/Object/ObjectBuildObjectInfo.cpp,matched,Clean Object snapshot-info builder
-?bfmeBump@Gen_008991B0@@QAEXXZ,,0x008991B0,41,game/GameEngine/Source/Common/Bfme5FiftyFour.cpp,matched,
+?AddRef@AptValue@@UAEXXZ,,0x008991B0,41,game/Libraries/Source/Apt/AptValue.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 0 of the AptValue table at VA 0x01135D68; member of the canonical class in AptValue.h;model=claude-fable-5-2;host=laptop
 ?bfmeBump@Gen_00899DA0@@QAEXXZ,,0x00899DA0,41,game/GameEngine/Source/Common/Bfme5FiftyFour.cpp,matched,
 ?bfmeBump@Gen_008C3E90@@QAEXXZ,,0x008C3E90,41,game/GameEngine/Source/Common/Bfme5FiftyFive.cpp,matched,
 ?bfmeBumpClientGuard@@YAXXZ,,0x004120E0,49,game/GameEngine/Source/Common/BfmeBumpClientGuard4120E0.cpp,matched,inc 0x012F12F0 after optional TheGameClient v30 chain walk via +0x104

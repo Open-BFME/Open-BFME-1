@@ -1790,7 +1790,7 @@ void BfmeSlotDispatcher1281::bfmeApplySlot1281(void *entry, int mode, void *tail
 // constructor at 0x008A11E0, inlined here.
 
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008A11A0SizedDeleting@@UAEPAXI@Z")() throw(...);

@@ -8,7 +8,7 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
 #include "../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008A11A0SizedDeleting@@UAEPAXI@Z")() throw(...);

@@ -3,6 +3,21 @@
 // Layout and slot evidence: targets/game/reverse/identity_evidence/aptvalue-layout.md.
 #include "AptValue.h"
 
+// RVA 0x008991B0, slot 0. The count is masked by hand, not declared as a
+// bitfield: a bitfield store comes out as xor-and-xor instead of
+// and-shift-or.
+void AptValue::AddRef()
+{
+	unsigned int bits = m_flags;
+
+	unsigned int count = ((bits >> 16) & 0xFFF) + 1;
+
+	if (count > 0xFFF)
+		count = 0xFFF;
+
+	m_flags = (bits & 0xF000FFFF) | (count << 16);
+}
+
 // RVA 0x008991E0, slot 1. The twelve-bit reference count saturates on
 // underflow; a transition to zero queues the value once in the release
 // registry, or dispatches slot 2 when the registry is full.

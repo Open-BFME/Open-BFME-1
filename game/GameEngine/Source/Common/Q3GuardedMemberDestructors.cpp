@@ -66,7 +66,7 @@ BFME_EH_BASE( Q3EhBaseOne )
 #include "../../Include/Common/bfme_table_slot.h"
 // Bodies in the retail tables, read slot by slot.  Slots 3 and 4 of the base table
 // at 0x01135D68 hold __purecall (0x0088C500).
-extern "C" void __identifier( "?bfmeBump@Gen_008991B0@@QAEXXZ" )() throw( ... );
+extern "C" void __identifier( "?AddRef@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?Release@AptValue@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva00891810Object@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva00891830False@@QBE_NXZ" )() throw( ... );
@@ -139,7 +139,7 @@ extern "C" void __identifier( "?invoke@Rva008CBD10@@QAEXXZ" )() throw( ... );
 struct Q3EhBaseTwo
 {
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( slot00, Q3EhBaseTwo, "?bfmeBump@Gen_008991B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( slot00, Q3EhBaseTwo, "?AddRef@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( slot01, Q3EhBaseTwo, "?Release@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( slot02, Q3EhBaseTwo, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void slot03() = 0;

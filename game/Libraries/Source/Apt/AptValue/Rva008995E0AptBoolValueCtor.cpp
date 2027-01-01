@@ -1,6 +1,6 @@
 // ??0Rva008995E0Value@@QAE@_N@Z
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva00899670SizedDeleting@@UAEPAXI@Z")() throw(...);

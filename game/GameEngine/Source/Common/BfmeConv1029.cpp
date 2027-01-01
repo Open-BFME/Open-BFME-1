@@ -114,7 +114,7 @@ void BfmeE1029::bfmeGo1029E(char *s, int n)
 }
 
 // Globals this unit owns, read from the retail image.
-extern "C" void __identifier("?bfmeBump@Gen_008991B0@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?invoke@Rva00891810Object@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ")() throw(...);
@@ -139,7 +139,7 @@ extern "C" void __identifier("??_GRva00899FE0HeaderedDeleting@@UAEPAXI@Z")() thr
 // retail 0x01137220: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
 extern "C" void * bfmeVftTB[19] =
 {
-	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
+	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
@@ -162,7 +162,7 @@ extern "C" void * bfmeVftTB[19] =
 // retail 0x01137270: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
 extern "C" void * bfmeVftTG[19] =
 {
-	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
+	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),
@@ -185,7 +185,7 @@ extern "C" void * bfmeVftTG[19] =
 // retail 0x01136128: complete code-pointer table; every slot holds a matched function, next dword is zero or another table
 extern "C" void * bfmeVft1029A[19] =
 {
-	(void *)__identifier("?bfmeBump@Gen_008991B0@@QAEXXZ"),
+	(void *)__identifier("?AddRef@AptValue@@UAEXXZ"),
 	(void *)__identifier("?Release@AptValue@@UAEXXZ"),
 	(void *)__identifier("?invoke@Rva00891810Object@@QAEXXZ"),
 	(void *)__identifier("?bfmeTotal899410@BfmeThing899410@@QBEHXZ"),

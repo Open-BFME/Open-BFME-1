@@ -2,7 +2,7 @@
 // Boolean, integer and float tables all start with 008991B0 and 008991E0.
 // Slot zero increments the reference count. Deletion uses slot thirteen.
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot00, Rva00899560Value, "?bfmeBump@Gen_008991B0@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot00, Rva00899560Value, "?AddRef@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( release, Rva00899560Value, "?Release@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?invoke@Rva00891810Object@@QAEXXZ" )
 	virtual void tableSlot03() = 0;

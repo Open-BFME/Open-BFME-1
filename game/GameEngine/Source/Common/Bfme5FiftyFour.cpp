@@ -96,31 +96,6 @@ int __stdcall bfmeTooLong(const BfmeThingDX *thing)
 	return strlen(thing->m_bfmeText) > 0x800;
 }
 
-class Gen_008991B0
-{
-public:
-	void bfmeBump(void);
-
-private:
-	int m_bfmeHead;						// +0x00
-	unsigned int m_bfmeBits;				// +0x04
-};
-
-// ?bfmeBump@Gen_008991B0@@QAEXXZ
-void Gen_008991B0::bfmeBump(void)
-{
-	// The field is masked by hand, not declared as a bitfield: a bitfield
-	// store comes out as xor-and-xor instead of and-shift-or.
-	unsigned int bits = m_bfmeBits;
-
-	unsigned int count = ((bits >> 16) & 0xFFF) + 1;
-
-	if (count > 0xFFF)
-		count = 0xFFF;
-
-	m_bfmeBits = (bits & 0xF000FFFF) | (count << 16);
-}
-
 class Gen_00899DA0
 {
 public:
