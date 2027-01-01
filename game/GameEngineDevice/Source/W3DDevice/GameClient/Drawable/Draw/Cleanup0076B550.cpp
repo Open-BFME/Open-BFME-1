@@ -5,21 +5,21 @@
 // mangling, ?..@@CAXPAXI@Z, is a non-public static, so the call needs access).
 class Cleanup0076B550;
 namespace _STL { template<bool Threads,int Instance> class __node_alloc { static void _M_deallocate(void*,unsigned int); friend class ::Cleanup0076B550; }; }
-class BfmeHandleERU;
-class BfmeThingERU { public:
- char pad00[0x98]; BfmeHandleERU* m_head; BfmeHandleERU* m_tail;
- void bfmeStopERU();
+class BfmeThingERU { public: void bfmeStopERU(); };
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
-class BfmeHandleERU { public:
- BfmeThingERU* m_bfmePtrERU; BfmeHandleERU* m_previous; BfmeHandleERU* m_next;
- ~BfmeHandleERU() {
-  if(m_bfmePtrERU) {
-   if(m_previous) m_previous->m_next=m_next; else m_bfmePtrERU->m_head=m_next;
-   if(m_next) m_next->m_previous=m_previous; else m_bfmePtrERU->m_tail=m_previous;
-   m_previous=0; m_next=0;
-  }
- }
-};
+}
+
+class BfmeHandleERU : public TrackingPtr<FXParticleSystem::ParticleSystem> {};
 class BfmeMgrERU { public: BfmeHandleERU bfmeGetERU(int); };
 // Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager;
 // only the global's spelling matters to the link, so the pointee keeps this
@@ -38,8 +38,8 @@ void Cleanup0076B550::stopParticles(bool preserve) {
   bool skip=false;
   if(preserve) { Record0076B550 copy=it->value; if(copy.at0c) skip=true; }
   BfmeHandleERU handle=((BfmeMgrERU*)TheParticleSystemManager)->bfmeGetERU(it->value.id);
-  if(!skip && handle.m_bfmePtrERU) {
-   handle.m_bfmePtrERU->bfmeStopERU();
+  if(!skip && handle.m_obj) {
+   ((BfmeThingERU*)handle.m_obj)->bfmeStopERU();
    Node0076B550* next=it->next;
    Node0076B550* previous=it->previous;
    previous->next=next;

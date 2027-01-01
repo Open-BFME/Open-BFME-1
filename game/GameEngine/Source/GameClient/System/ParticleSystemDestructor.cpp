@@ -39,24 +39,36 @@ class ParticleSystem;
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
-class ParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	ParticleSystemHandle(ParticleSystem *system = 0);
-	~ParticleSystemHandle() throw();
-	ParticleSystemHandle &operator=(const ParticleSystemHandle &that) throw();
-	operator bool() const { return m_system != 0; }
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	ParticleSystemHandle() {}
+	ParticleSystemHandle(ParticleSystem *system) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)system ) {}
+	operator bool() const { return m_obj != 0; }
 	ParticleSystem *operator->() const
 	{
-		if (m_system == 0)
+		if (m_obj == 0)
 			return (ParticleSystem *)bfmeNullSystemZA();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
 	void release();
-
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_prev;
-	ParticleSystemHandle *m_next;
 };
 
 namespace FXParticleSystem {
@@ -121,24 +133,24 @@ public:
 	void setSlave(const ParticleSystemHandle &slave)
 	{
 		ParticleSystemID slaveID = slave ? slave->getSystemID() : 0;
-		m_slaveSystem = slave;
+		m_slaveSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(slave);
 		m_slaveSystemID = slaveID;
 	}
 	void setMaster(const ParticleSystemHandle &master)
 	{
 		ParticleSystemID masterID = master ? master->getSystemID() : 0;
-		m_masterSystem = master;
+		m_masterSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(master);
 		m_masterSystemID = masterID;
 	}
 
 	void setSlave(const ParticleSystemHandle &slave, ParticleSystemID slaveID)
 	{
-		m_slaveSystem = slave;
+		m_slaveSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(slave);
 		m_slaveSystemID = slaveID;
 	}
 	void setMaster(const ParticleSystemHandle &master, ParticleSystemID masterID)
 	{
-		m_masterSystem = master;
+		m_masterSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(master);
 		m_masterSystemID = masterID;
 	}
 
@@ -173,43 +185,22 @@ public:
 	BFME_TABLE_SLOT( tableSlot05, ParticleSystemInfo, "?createParticle@ParticleSystem@@MAEPAVParticle@@PBVParticleInfo@@W4ParticlePriorityType@@_N@Z" )
 };
 
-// ??0ParticleSystemHandle@@QAE@PAVParticleSystem@@@Z absent-from-retail
-inline ParticleSystemHandle::ParticleSystemHandle(ParticleSystem *system)
-	: m_system(system)
-{
-	if (m_system)
-	{
-		m_prev = m_system->m_lastHandle;
-		m_next = 0;
-		m_system->m_lastHandle = this;
-		if (m_prev)
-			m_prev->m_next = this;
-		else
-			m_system->m_firstHandle = this;
-	}
-	else
-	{
-		m_prev = 0;
-		m_next = 0;
-	}
-}
-
 // ?release@ParticleSystemHandle@@QAEXXZ absent-from-retail
 inline void ParticleSystemHandle::release()
 {
-	if (m_system)
+	if (m_obj)
 	{
-		if (m_prev)
-			m_prev->m_next = m_next;
+		if (m_previous)
+			m_previous->m_next = m_next;
 		else
-			m_system->m_firstHandle = m_next;
+			m_obj->m_firstTrackingPtr = m_next;
 		if (m_next)
-			m_next->m_prev = m_prev;
+			m_next->m_previous = m_previous;
 		else
-			m_system->m_lastHandle = m_prev;
-		m_prev = 0;
+			m_obj->m_lastTrackingPtr = m_previous;
+		m_previous = 0;
 		m_next = 0;
-		m_system = 0;
+		m_obj = 0;
 	}
 }
 
@@ -218,13 +209,13 @@ ParticleSystem::~ParticleSystem()
 	if (m_slaveSystem)
 	{
 		m_slaveSystem->setMaster(ParticleSystemHandle(), 0);
-		setSlave(0);
+		setSlave(ParticleSystemHandle());
 	}
 
 	if (m_masterSystem)
 	{
 		m_masterSystem->setSlave(ParticleSystemHandle(), 0);
-		setMaster(0);
+		setMaster(ParticleSystemHandle());
 	}
 
 	while (m_systemParticlesHead)

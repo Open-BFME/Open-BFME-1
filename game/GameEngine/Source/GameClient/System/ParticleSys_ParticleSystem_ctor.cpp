@@ -36,30 +36,34 @@ enum ParticlePriorityType;
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
-class ParticleSystemHandle {
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
 public:
-    ParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
-    ParticleSystemHandle(ParticleSystem *system);
-    ParticleSystemHandle(const ParticleSystemHandle &that) throw();
-    ~ParticleSystemHandle() throw();
-    ParticleSystemHandle &operator=(const ParticleSystemHandle &that) throw();
-    operator bool() const { return m_system != 0; }
-    ParticleSystem *operator->() const { return m_system ? m_system : (ParticleSystem *)bfmeNullSystemZA(); }
-    ParticleSystem *m_system;
-    ParticleSystemHandle *m_previous;
-    ParticleSystemHandle *m_next;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem> {
+public:
+    ParticleSystemHandle() {}
+    ParticleSystemHandle(ParticleSystem *system) : TrackingPtr<FXParticleSystem::ParticleSystem>((FXParticleSystem::ParticleSystem *)system) {}
+    operator bool() const { return m_obj != 0; }
+    ParticleSystem *operator->() const { return m_obj ? (ParticleSystem *)m_obj : (ParticleSystem *)bfmeNullSystemZA(); }
 };
 
 class BfmeParticleSystemHandle : public ParticleSystemHandle {
 public:
     BfmeParticleSystemHandle(ParticleSystem *system) throw();
-};
-
-template <class T> class TrackingPtr : public ParticleSystemHandle {
-public:
-    TrackingPtr() {}
-    TrackingPtr(::ParticleSystem *system) : ParticleSystemHandle(system) {}
-    __forceinline TrackingPtr(const TrackingPtr &that) throw() : ParticleSystemHandle(that) {}
 };
 
 namespace FXParticleSystem {
@@ -226,13 +230,13 @@ protected:
     virtual Particle *createParticle(const ParticleInfo *, ParticlePriorityType, bool);
 public:
     ParticleSystemID getSystemID() const { return m_systemID; }
-    void setSlave(const ParticleSystemHandle &slave) {
-        m_slaveSystem = slave;
-        m_slaveSystemID = slave.m_system ? slave.m_system->getSystemID() : INVALID_PARTICLE_SYSTEM_ID;
+    void setSlave(const TrackingPtr<FXParticleSystem::ParticleSystem> &slave) {
+        m_slaveSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(slave);
+        m_slaveSystemID = slave.m_obj ? ((ParticleSystem *)slave.m_obj)->getSystemID() : INVALID_PARTICLE_SYSTEM_ID;
     }
     void setMaster(const ParticleSystemHandle &master) {
-        m_masterSystem = master;
-        m_masterSystemID = master.m_system ? master.m_system->getSystemID() : INVALID_PARTICLE_SYSTEM_ID;
+        m_masterSystem.TrackingPtr<FXParticleSystem::ParticleSystem>::operator=(master);
+        m_masterSystemID = master.m_obj ? ((ParticleSystem *)master.m_obj)->getSystemID() : INVALID_PARTICLE_SYSTEM_ID;
     }
     ParticleSystemHandle *m_firstHandle;
     ParticleSystemHandle *m_lastHandle;
@@ -267,36 +271,6 @@ public:
     Rva005CDFF0 m_member1B0;
     unsigned char m_fields1DC[4];
 };
-
-// ??0ParticleSystemHandle@@QAE@PAVParticleSystem@@@Z absent-from-retail
-inline ParticleSystemHandle::ParticleSystemHandle(ParticleSystem *system) : m_system(system) {
-    if (m_system) {
-        m_previous = m_system->m_lastHandle;
-        m_next = 0;
-        m_system->m_lastHandle = this;
-        if (m_previous) m_previous->m_next = this;
-        else m_system->m_firstHandle = this;
-    } else {
-        m_next = 0;
-        m_previous = 0;
-    }
-}
-
-// ??0ParticleSystemHandle@@QAE@ABV0@@Z absent-from-retail
-__forceinline ParticleSystemHandle::ParticleSystemHandle(const ParticleSystemHandle &that) throw() {
-    m_system = that.m_system;
-    ParticleSystem *system = that.m_system;
-    if (system) {
-        m_previous = system->m_lastHandle;
-        m_next = 0;
-        system->m_lastHandle = this;
-        if (m_previous) m_previous->m_next = this;
-        else m_system->m_firstHandle = this;
-    } else {
-        m_next = 0;
-        m_previous = 0;
-    }
-}
 
 inline void ParticleSystemManager::friend_addParticleSystem(const TrackingPtr<FXParticleSystem::ParticleSystem> &system) {
     m_systemList.push_back(system);
@@ -385,7 +359,7 @@ ParticleSystem::ParticleSystem(const ParticleSystemTemplate *systemTemplate,
     if (createSlaves) {
         TrackingPtr<FXParticleSystem::ParticleSystem> slave =
             reinterpret_cast<const FXParticleSystem::ParticleSystemTemplate *>(systemTemplate)->createSlaveSystem(true);
-        if (slave) {
+        if (slave.m_obj) {
             setSlave(slave);
             m_slaveSystem->setMaster(BfmeParticleSystemHandle(this));
         }
@@ -403,5 +377,5 @@ ParticleSystem::ParticleSystem(const ParticleSystemTemplate *systemTemplate,
         m_member1B0.module() = static_cast<BigChainVictim *>(provider ? provider->unknownSlot2(system) : 0);
         reinterpret_cast<U1Rest_005CF1F0 *>(reinterpret_cast<unsigned char *>(&m_member1B0) + 4)->collect(&system, (U1Supplier_005CF1F0 *)systemTemplate);
     }
-    TheParticleSystemManager->friend_addParticleSystem(TrackingPtr<FXParticleSystem::ParticleSystem>(this));
+    TheParticleSystemManager->friend_addParticleSystem(TrackingPtr<FXParticleSystem::ParticleSystem>((FXParticleSystem::ParticleSystem *)this));
 }

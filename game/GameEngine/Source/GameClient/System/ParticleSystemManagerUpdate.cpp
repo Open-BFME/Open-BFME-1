@@ -61,61 +61,22 @@ public:
 	BfmeParticleSystemHandle *m_handleTail;	// +0x9C
 };
 
-struct BfmeParticleSystemHandle
-{
-	BfmeParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
-	~BfmeParticleSystemHandle()
-	{
-		if (m_system)
-		{
-			if (m_previous)
-				m_previous->m_next = m_next;
-			else
-				m_system->m_handleHead = m_next;
-			if (m_next)
-				m_next->m_previous = m_previous;
-			else
-				m_system->m_handleTail = m_previous;
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
-	__forceinline BfmeParticleSystemHandle &operator=(const BfmeParticleSystemHandle &other)
-	{
-		if (this != &other)
-		{
-			if (m_system)
-			{
-				if (m_previous)
-					m_previous->m_next = m_next;
-				else
-					m_system->m_handleHead = m_next;
-				if (m_next)
-					m_next->m_previous = m_previous;
-				else
-					m_system->m_handleTail = m_previous;
-				m_previous = 0;
-				m_next = 0;
-			}
-			m_system = other.m_system;
-			if (m_system)
-			{
-				m_previous = m_system->m_handleTail;
-				m_next = 0;
-				m_system->m_handleTail = this;
-				if (m_previous)
-					m_previous->m_next = this;
-				else
-					m_system->m_handleHead = this;
-			}
-		}
-		return *this;
-	}
-	ParticleSystem *operator->() const { return m_system; }
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+struct BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+	ParticleSystem *operator->() const { return (ParticleSystem *)m_obj; }
 };
 
 struct BfmeParticleSystemNode
@@ -168,7 +129,7 @@ void ParticleSystemManager::update005C37E0()
 		it != m_allParticleSystemList.m_node;)
 	{
 		sys = it->m_value;
-		if (!sys.m_system)
+		if (!sys.m_obj)
 			continue;
 
 		if (sys->m_needsUpdate || skipUpdate)
@@ -176,7 +137,7 @@ void ParticleSystemManager::update005C37E0()
 			if (sys->update(m_localPlayerIndex) == false)
 			{
 				it = it->m_next;
-				delete sys.m_system;
+				delete ((ParticleSystem *)sys.m_obj);
 				continue;
 			}
 		}

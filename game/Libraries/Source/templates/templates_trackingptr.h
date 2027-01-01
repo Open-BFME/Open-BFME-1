@@ -10,7 +10,8 @@ template <class T>
 class TrackingPtr
 {
 public:
-	TrackingPtr( T *obj = 0 ) : m_obj( obj )
+	TrackingPtr() : m_obj( 0 ), m_previous( 0 ), m_next( 0 ) {}
+	TrackingPtr( T *obj ) : m_obj( obj )
 	{
 		if( m_obj )
 			AddTrackingPtr();

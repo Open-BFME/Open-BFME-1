@@ -107,44 +107,34 @@ class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
 // Intrusive handle: each handle links itself into its system's handle list.
-class ParticleSystemHandle
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	ParticleSystemHandle() : m_system( 0 ), m_previous( 0 ), m_next( 0 ) {}
-	ParticleSystemHandle( const ParticleSystemHandle &other )
-	{
-		ParticleSystem *system = other.m_system;
-		m_system = system;
-		if (system)
-		{
-			m_previous = system->m_lastHandle;
-			m_next = 0;
-			system->m_lastHandle = this;
-			if (m_previous)
-				m_previous->m_next = this;
-			else
-				m_system->m_firstHandle = this;
-		}
-		else
-		{
-			m_next = 0;
-			m_previous = 0;
-		}
-	}
-	~ParticleSystemHandle() throw();
-	ParticleSystemHandle &operator=( const ParticleSystemHandle &other ) throw();
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	operator Bool() const { return m_system != 0; }
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+
+	operator Bool() const { return m_obj != 0; }
 	ParticleSystem *operator->() const
 	{
-		if (!m_system)
+		if (!m_obj)
 			return (ParticleSystem *)bfmeNullSystemZA();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
-
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
 };
 
 class ParticleSystemManager

@@ -14,39 +14,22 @@ class __node_alloc
 };
 }
 
-struct Rva006152A0Node;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct Rva006152A0Owner
+namespace FXParticleSystem
 {
-	char m_head[0x98];
-	Rva006152A0Node *m_first;
-	Rva006152A0Node *m_last;
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
+}
 
-struct Rva006152A0Node
+struct Rva006152A0Node : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
-	Rva006152A0Owner *m_owner;
-	Rva006152A0Node *m_previous;
-	Rva006152A0Node *m_next;
 	unsigned int m_value;
-
-	void unlink()
-	{
-		if (m_owner != 0) {
-			if (m_previous != 0)
-				m_previous->m_next = m_next;
-			else
-				m_owner->m_first = m_next;
-
-			if (m_next != 0)
-				m_next->m_previous = m_previous;
-			else
-				m_owner->m_last = m_previous;
-
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
 };
 
 class Rva006152A0Vector
@@ -66,7 +49,7 @@ void Rva006152A0Vector::destroy()
 	Rva006152A0Node *last = m_end;
 
 	while (it != last) {
-		it->unlink();
+		it->~Rva006152A0Node();
 		++it;
 	}
 

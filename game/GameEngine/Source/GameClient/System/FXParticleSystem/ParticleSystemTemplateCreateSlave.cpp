@@ -11,69 +11,30 @@ public:
 	void *m_data;
 };
 
-namespace FXParticleSystem { class ParticleSystem; }
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
 
-class ParticleSystemHandle;
-
-namespace FXParticleSystem {
+namespace FXParticleSystem
+{
 class ParticleSystem
 {
 public:
-	unsigned char m_pad[0x98];
-	ParticleSystemHandle *m_firstHandle;
-	ParticleSystemHandle *m_lastHandle;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
 }
 
-class ParticleSystemHandle
-{
-public:
-	ParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
-	ParticleSystemHandle(const ParticleSystemHandle &that) throw()
-	{
-		FXParticleSystem::ParticleSystem *system = that.m_system;
-		m_system = system;
-		if (system)
-		{
-			m_previous = system->m_lastHandle;
-			m_next = 0;
-			system->m_lastHandle = this;
-			if (m_previous)
-				m_previous->m_next = this;
-			else
-				m_system->m_firstHandle = this;
-		}
-		else
-		{
-			m_next = 0;
-			m_previous = 0;
-		}
-	}
-	ParticleSystemHandle &operator=(const ParticleSystemHandle &that) throw();
-	~ParticleSystemHandle() throw();
-
-	FXParticleSystem::ParticleSystem *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
-};
-
-template <class T>
-class TrackingPtr : public ParticleSystemHandle
-{
-public:
-	TrackingPtr() {}
-	TrackingPtr(const TrackingPtr &that) throw() : ParticleSystemHandle(that) {}
-	TrackingPtr(const ParticleSystemHandle &that) throw() : ParticleSystemHandle(that) {}
-	TrackingPtr &operator=(const ParticleSystemHandle &that) throw()
-	{
-		ParticleSystemHandle::operator=(that);
-		return *this;
-	}
-};
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
 
 // Retail's global at 0x012F64BC is ParticleSystemManager *TheParticleSystemManager
 // in the global namespace, so the manager view below is cast to it at the use.
 class ParticleSystemManager;
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+};
 
 extern ParticleSystemManager *TheParticleSystemManager;
 

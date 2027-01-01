@@ -3,66 +3,23 @@
 // intrusive-list node. Address-derived identity; no W3DAnimationInfo name
 // is inferred from a pre-existing pin.
 
-struct GenNode_00610af0;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct GenOwner_00610af0
+namespace FXParticleSystem
 {
-	char m_pad[0x98];
-	GenNode_00610af0 *m_head;
-	GenNode_00610af0 *m_tail;
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
+}
 
-struct GenNode_00610af0
+// A TrackingPtr and the number that goes with it.
+struct GenNode_00610af0 : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
-	GenOwner_00610af0 *m_owner;
-	GenNode_00610af0 *m_prev;
-	GenNode_00610af0 *m_next;
 	unsigned int m_extra;
-
-	void unlink(void)
-	{
-		if (m_owner != 0)
-		{
-			if (m_prev != 0)
-				m_prev->m_next = m_next;
-			else
-				m_owner->m_head = m_next;
-
-			if (m_next != 0)
-				m_next->m_prev = m_prev;
-			else
-				m_owner->m_tail = m_prev;
-
-			m_prev = 0;
-			m_next = 0;
-		}
-	}
-
-	void setOwner(GenOwner_00610af0 *owner)
-	{
-		m_owner = owner;
-		if (owner != 0)
-		{
-			m_prev = owner->m_tail;
-			m_next = 0;
-			owner->m_tail = this;
-			if (m_prev != 0)
-				m_prev->m_next = this;
-			else
-				m_owner->m_head = this;
-		}
-	}
-
-	GenNode_00610af0 &operator=(const GenNode_00610af0 &o)
-	{
-		if (this != &o)
-		{
-			unlink();
-			setOwner(o.m_owner);
-		}
-		m_extra = o.m_extra;
-		return *this;
-	}
 };
 
 GenNode_00610af0 *gen_copy_00610af0(GenNode_00610af0 *first, GenNode_00610af0 *last, GenNode_00610af0 *result)

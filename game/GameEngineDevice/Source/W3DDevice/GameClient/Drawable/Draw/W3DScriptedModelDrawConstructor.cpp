@@ -294,19 +294,25 @@ class __declspec(novtable) Va01123C68InterfaceBase : public W3DModelDrawInterfac
 public:
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeParticleSystemHandle() throw(...)
-		: m_system(0), m_previous(0), m_next(0)
-	{
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	~BfmeParticleSystemHandle() throw();
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
-	void *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
 };
 
 // The three opaque members use the existing unwind pins.  They are each three

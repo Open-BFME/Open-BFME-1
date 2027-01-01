@@ -14,15 +14,28 @@ template<> inline bool StringBase<char>::isEmpty() const { return m_data==0 || m
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 struct Rva005C9FC0Particle;
-class ParticleSystemHandle {
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
 public:
-    ParticleSystemHandle(Rva005C9FC0Particle *);
-    ~ParticleSystemHandle() throw();
-    Rva005C9FC0Particle *m_system;
-    ParticleSystemHandle *m_previous;
-    ParticleSystemHandle *m_next;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	ParticleSystemHandle( Rva005C9FC0Particle *obj ) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)obj ) {}
     // ??CParticleSystemHandle@@QBEPAURva005C9FC0Particle@@XZ absent-from-retail
-    Rva005C9FC0Particle *operator->() const { if(!m_system) return (Rva005C9FC0Particle *)bfmeNullSystemZA(); return m_system; }
+    Rva005C9FC0Particle *operator->() const { if(!m_obj) return (Rva005C9FC0Particle *)bfmeNullSystemZA(); return (Rva005C9FC0Particle *)m_obj; }
 };
 struct Rva005C9FC0Particle {
     char bytes00[0x98];
@@ -42,15 +55,6 @@ struct Rva005C9FC0Particle {
     bool isSaveable() const { return m_isSaveable; }
 };
 // ??0ParticleSystemHandle@@QAE@PAURva005C9FC0Particle@@@Z absent-from-retail
-inline ParticleSystemHandle::ParticleSystemHandle(Rva005C9FC0Particle *system) : m_system(system) {
-    if(m_system) {
-        m_previous=m_system->m_lastHandle;
-        m_next=0;
-        m_system->m_lastHandle=this;
-        if(m_previous) m_previous->m_next=this;
-        else m_system->m_firstHandle=this;
-    } else { m_next=0; m_previous=0; }
-}
 struct Rva005C9FC0ListNode {
     Rva005C9FC0ListNode *next,*previous;
     ParticleSystemHandle value;
@@ -129,7 +133,7 @@ void Rva005C9FC0::method(Xfer &xfer) {
     if(xfer.IsStoring()) {
         for(Rva005C9FC0ListNode *it=value78->next;it!=value78;it=it->next) {
             --systemCount;
-            ParticleSystemHandle system(it->value.m_system);
+            ParticleSystemHandle system(((Rva005C9FC0Particle *)it->value.m_obj));
             if(system->isDestroyed()==true || system->isSaveable()==false) {
                 AsciiString mtString="";
                 xfer==mtString;
@@ -137,7 +141,7 @@ void Rva005C9FC0::method(Xfer &xfer) {
             }
             AsciiString systemName=system->getTemplate()->getName();
             xfer==systemName;
-            xfer==*(Snapshot *)system.m_system;
+            xfer==*(Snapshot *)((Rva005C9FC0Particle *)system.m_obj);
         }
     } else {
         for(unsigned i=0;i<systemCount;++i) {
@@ -153,10 +157,10 @@ void Rva005C9FC0::method(Xfer &xfer) {
                 { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }
             ParticleSystemHandle system=manager->createParticleSystem(systemTemplate,false);
-            if(!system.m_system) {
+            if(!system.m_obj) {
                 { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }
-            xfer==*(Snapshot *)system.m_system;
+            xfer==*(Snapshot *)((Rva005C9FC0Particle *)system.m_obj);
         }
     }
 }

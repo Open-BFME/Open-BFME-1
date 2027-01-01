@@ -24,18 +24,23 @@ class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
 // Tracking pointer to the particle system that owns a module.
-class BfmeHandleERU
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeHandleERU : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
-	~BfmeHandleERU() throw();
 	ParticleSystemZA *operator->() const
 	{
-		return m_host == 0 ? bfmeNullSystemZA() : (ParticleSystemZA *)m_host;
+		return m_obj == 0 ? bfmeNullSystemZA() : (ParticleSystemZA *)((Rva005FB4D0Host *)m_obj);
 	}
-
-	Rva005FB4D0Host *m_host;
-	BfmeHandleERU *m_next;
-	BfmeHandleERU *m_previous;
 };
 
 class Rva005FB4D0Owner

@@ -7,19 +7,25 @@ typedef unsigned int ObjectID;
 class ParticleSystem;
 struct BfmeParticleSystemNode;
 
-class BfmeParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeParticleSystemHandle(ParticleSystem *system = 0) :
-		m_system(system), m_previous(0), m_next(0) { }
-	BfmeParticleSystemHandle(const BfmeParticleSystemNode *node);
-	~BfmeParticleSystemHandle() throw();
-	operator bool() const { return m_system != 0; }
-	ParticleSystem *operator->() const { return m_system; }
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	BfmeParticleSystemHandle(const BfmeParticleSystemNode *node);
+	operator bool() const { return m_obj != 0; }
+	ParticleSystem *operator->() const { return (ParticleSystem *)m_obj; }
 };
 
 class ParticleSystem
@@ -35,24 +41,6 @@ public:
 	ObjectID m_attachedToObjectID;
 };
 
-// ??1BfmeParticleSystemHandle@@QAE@XZ present-unmatched
-inline BfmeParticleSystemHandle::~BfmeParticleSystemHandle() throw()
-{
-	if (m_system)
-	{
-		if (m_previous)
-			m_previous->m_next = m_next;
-		else
-			m_system->m_firstHandle = m_next;
-		if (m_next)
-			m_next->m_previous = m_previous;
-		else
-			m_system->m_lastHandle = m_previous;
-		m_previous = 0;
-		m_next = 0;
-	}
-}
-
 struct BfmeParticleSystemNode
 {
 	BfmeParticleSystemNode *m_next;
@@ -63,23 +51,8 @@ struct BfmeParticleSystemNode
 // ??0BfmeParticleSystemHandle@@QAE@PBUBfmeParticleSystemNode@@@Z absent-from-retail
 inline BfmeParticleSystemHandle::BfmeParticleSystemHandle(
 	const BfmeParticleSystemNode *node)
+	: TrackingPtr<FXParticleSystem::ParticleSystem>(node->m_value)
 {
-	m_system = node->m_value.m_system;
-	if (m_system)
-	{
-		m_previous = m_system->m_lastHandle;
-		m_next = 0;
-		m_system->m_lastHandle = this;
-		if (m_previous)
-			m_previous->m_next = this;
-		else
-			m_system->m_firstHandle = this;
-	}
-	else
-	{
-		m_next = 0;
-		m_previous = 0;
-	}
 }
 
 class BfmeParticleSystemIterator

@@ -16,14 +16,19 @@ public:
 	ParticleSystemID m_systemID;
 };
 
-class ParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
-	ParticleSystemHandle &operator=(const ParticleSystemHandle &that) throw();
-
-	ParticleSystemData *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
 };
 
 class ParticleSystem : public ParticleSystemHandle
@@ -32,7 +37,7 @@ public:
 	void setSlave(ParticleSystem *slave);
 	ParticleSystemID getSystemID() const
 	{
-		return m_system->m_systemID;
+		return ((ParticleSystemData *)m_obj)->m_systemID;
 	}
 
 private:
@@ -44,5 +49,5 @@ private:
 void ParticleSystem::setSlave(ParticleSystem *slave)
 {
 	m_slaveSystem = *slave;
-	m_slaveSystemID = slave->m_system ? slave->getSystemID() : 0;
+	m_slaveSystemID = ((ParticleSystemData *)slave->m_obj) ? slave->getSystemID() : 0;
 }

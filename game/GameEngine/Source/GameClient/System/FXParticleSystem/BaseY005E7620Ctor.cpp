@@ -36,32 +36,26 @@ struct Rva005FB4D0Host
 	BfmeHandleERU *tail;
 };
 
-class BfmeHandleERU
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeHandleERU(Rva005FB4D0Host *host) : m_host(host)
-	{
-		if ( host )
-		{
-			m_previous = host->tail;
-			m_next = 0;
-			host->tail = this;
-			if ( m_previous )
-				m_previous->m_next = this;
-			else
-				m_host->head = this;
-		}
-		else
-		{
-			m_next = 0;
-			m_previous = 0;
-		}
-	}
-	~BfmeHandleERU() throw();
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	Rva005FB4D0Host *m_host;
-	BfmeHandleERU *m_previous;
-	BfmeHandleERU *m_next;
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeHandleERU : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	BfmeHandleERU( Rva005FB4D0Host *obj ) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)obj ) {}
 };
 
 class Rva005FB4D0Owner
@@ -173,23 +167,23 @@ public:
 BaseY005E7620::BaseY005E7620( OwnerY005E7620 *owner )
 {
 	BfmeHandleERU handle = owner->makeHandle();
-	ParticleSystem *system = !handle.m_host
-		? Make00001B18() : (ParticleSystem *)handle.m_host;
+	ParticleSystem *system = !handle.m_obj
+		? Make00001B18() : (ParticleSystem *)((Rva005FB4D0Host *)handle.m_obj);
 
-	ParticleSystem *firstScaleSystem = (ParticleSystem *)handle.m_host;
+	ParticleSystem *firstScaleSystem = (ParticleSystem *)((Rva005FB4D0Host *)handle.m_obj);
 	if ( firstScaleSystem == 0 )
 		firstScaleSystem = Make00001B18();
 	float firstScale = firstScaleSystem->m_field180;
 	m_field0 = system->m_random.getValue()
 			* TheWritableGlobalData->m_particleScale * firstScale;
-	ParticleSystem *scaleSystem = (ParticleSystem *)handle.m_host;
+	ParticleSystem *scaleSystem = (ParticleSystem *)((Rva005FB4D0Host *)handle.m_obj);
 	if ( scaleSystem == 0 )
 		scaleSystem = Make00001B18();
 	float scale = scaleSystem->m_field180;
 	m_field1 = owner->m_random20.getValue()
 			* TheWritableGlobalData->m_particleScale * scale;
 	m_field2 = owner->m_random2c.getValue();
-	ParticleSystem *biasSystem = (ParticleSystem *)handle.m_host;
+	ParticleSystem *biasSystem = (ParticleSystem *)((Rva005FB4D0Host *)handle.m_obj);
 	if ( biasSystem == 0 )
 		biasSystem = Make00001B18();
 	m_field0 += biasSystem->m_field184;

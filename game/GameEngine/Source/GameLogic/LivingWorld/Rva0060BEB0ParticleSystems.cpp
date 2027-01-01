@@ -21,7 +21,11 @@ ParticleSystemZA *bfmeNullSystemZA();
 
 namespace FXParticleSystem
 {
-class ParticleSystem;
+class ParticleSystem
+{
+public:
+	TrackingPtr<ParticleSystem> getSlave();
+};
 }
 
 // Retail calls this function here instead of expanding it.
@@ -44,12 +48,11 @@ public:
 
 };
 
-class ParticleSystem
+class ParticleSystem : public FXParticleSystem::ParticleSystem
 {
 public:
 	void start();
 	void stop();
-	ParticleSystemHandle getSlave();
 	void setPosition(const Coord3D *position);
 };
 
@@ -110,8 +113,8 @@ void Rva0060BEB0Object::startParticleSystems()
 	if( m_particleSystem )
 	{
 		m_particleSystem->start();
-		if( m_particleSystem->getSlave() )
-			m_particleSystem->getSlave()->start();
+		if( (const ParticleSystemHandle &)m_particleSystem->getSlave() )
+			( (const ParticleSystemHandle &)m_particleSystem->getSlave() )->start();
 	}
 }
 
@@ -120,8 +123,8 @@ void Rva0060BEB0Object::stopParticleSystems()
 {
 	if( m_particleSystem )
 	{
-		if( m_particleSystem->getSlave() )
-			m_particleSystem->getSlave()->stop();
+		if( (const ParticleSystemHandle &)m_particleSystem->getSlave() )
+			( (const ParticleSystemHandle &)m_particleSystem->getSlave() )->stop();
 		m_particleSystem->stop();
 	}
 }

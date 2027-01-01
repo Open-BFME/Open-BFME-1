@@ -19,21 +19,30 @@ static __forceinline ParticleSystem * Make00001B18()
     return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
 }
 
-class BfmeParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) { }
-	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
-	~BfmeParticleSystemHandle() throw();
-	operator bool() const { return m_system != 0; }
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	operator bool() const { return m_obj != 0; }
 	ParticleSystem *operator->() const
 	{
-		return m_system ? m_system : Make00001B18();
+		return ((ParticleSystem *)m_obj) ? ((ParticleSystem *)m_obj) : Make00001B18();
 	}
-
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class ParticleSystem
@@ -46,27 +55,6 @@ public:
 	ParticleSystemID m_id;
 };
 
-__forceinline BfmeParticleSystemHandle::BfmeParticleSystemHandle(
-	const BfmeParticleSystemHandle &that )
-{
-	ParticleSystem *system = that.m_system;
-	m_system = system;
-	if (system)
-	{
-		m_previous = system->m_lastHandle;
-		m_next = 0;
-		system->m_lastHandle = this;
-		if (m_previous)
-			m_previous->m_next = this;
-		else
-			m_system->m_firstHandle = this;
-	}
-	else
-	{
-		m_previous = 0;
-		m_next = 0;
-	}
-}
 
 struct BfmeParticleSystemNode
 {

@@ -84549,7 +84549,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?getSingleBitFromName@?$BitFlags@$0L@@@SAHPBD@Z,0x00031246,retail 11-name lookup table VA 0x012A68D8;route=0x0020E380;evidence=targets/game/reverse/identity_evidence/bitflags-name-lookup-family.md
 ?getSingleBitFromName@?$BitFlags@$0LF@@@SAHPBD@Z,0x0004AFFC,retail KindOf lookup table has 181 names at VA 0x012AA068; route=0x000CB330; evidence=targets/game/reverse/identity_evidence/000cb330-BitFlags181-getSingleBitFromName.md
 ?getSkillPointsNeeded@RankInfo@@QBEHABVAsciiString@@@Z,0x000066A4,Open-BFME5 ILT thunk to body 0x003A0860; resetRank passes Player::m_side and consumes the returned next-rank threshold; BFME RankInfo has five side override fields at 0x14..0x24
-?getSlave@ParticleSystem@@QAE?AVParticleSystemHandle@@XZ,0x00029208,tracked slave particle-system accessor
+?getSlave@ParticleSystem@FXParticleSystem@@QAE?AV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@XZ,0x00029208,tracked slave particle-system accessor
 ?getSlot@BfmeDisconnectVoteMsg@@QAEEXZ,0x000058B7,alias of the NetCommandMsg spelling pinned at the same ILT; DisconnectManager.cpp reaches it through a view class
 ?getSlot@BfmeGameInfo@@QAEPAVBfmeGameSlot@@H@Z,0x0001EC18,LANAPI::sendMessage direct-connect slot lookup ILT through TU-local BFME layout shim
 ?getSlot@GameSpyStagingRoom@@QAEPAVGameSlot@@H@Z,0x000061D6,same ICF body as 0x0001EC18; CustomMatch applyLocalSlot 0x005392B0 encodes this ILT

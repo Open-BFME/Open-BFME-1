@@ -53,43 +53,37 @@ public:
 
 // Reference to a particle system that is linked into the system's own list, so the
 // system can clear it. An empty handle reads the shared null system.
-class ParticleSystemHandle
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	ParticleSystemHandle(const ParticleSystemHandle &other) : m_system(other.m_system)
-	{
-		if (m_system)
-		{
-			m_next = m_system->m_firstHandle;
-			m_previous = 0;
-			m_system->m_firstHandle = this;
-			if (m_next)
-				m_next->m_previous = this;
-			else
-				m_system->m_lastHandle = this;
-		}
-		else
-		{
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
-	~ParticleSystemHandle() throw();	// ILT 0x00013994 -> 0x001DA440
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	ParticleSystem *operator->() const { if (!m_system) return emptyParticleSystem(); return m_system; }
-	ParticleSystem *getA() const { if (!m_system) return emptyParticleSystem(); return m_system; }
-	ParticleSystem *getB() const { ParticleSystem *s = m_system; if (!s) s = emptyParticleSystem(); return s; }
-	ParticleSystem *getC() const { ParticleSystem *s = m_system; return s ? s : emptyParticleSystem(); }
-	ParticleSystem *raw() const { return m_system; }
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+
+	ParticleSystem *operator->() const { if (!m_obj) return emptyParticleSystem(); return (ParticleSystem *)m_obj; }
+	ParticleSystem *getA() const { if (!m_obj) return emptyParticleSystem(); return (ParticleSystem *)m_obj; }
+	ParticleSystem *getB() const { ParticleSystem *s = ((ParticleSystem *)m_obj); if (!s) s = emptyParticleSystem(); return s; }
+	ParticleSystem *getC() const { ParticleSystem *s = ((ParticleSystem *)m_obj); return s ? s : emptyParticleSystem(); }
+	ParticleSystem *raw() const { return (ParticleSystem *)m_obj; }
 	ParticleSystem *getD() const { return raw() ? raw() : emptyParticleSystem(); }
-	ParticleSystem &getE() const { return m_system ? *m_system : *emptyParticleSystem(); }
-	ParticleSystem *getF() const { if (m_system) return m_system; return emptyParticleSystem(); }
-	ParticleSystem *getG() const { const ParticleSystem *s = m_system; return s != 0 ? m_system : emptyParticleSystem(); }
+	ParticleSystem &getE() const { return ((ParticleSystem *)m_obj) ? *((ParticleSystem *)m_obj) : *emptyParticleSystem(); }
+	ParticleSystem *getF() const { if (((ParticleSystem *)m_obj)) return (ParticleSystem *)m_obj; return emptyParticleSystem(); }
+	ParticleSystem *getG() const { const ParticleSystem *s = ((ParticleSystem *)m_obj); return s != 0 ? ((ParticleSystem *)m_obj) : emptyParticleSystem(); }
 
 public:
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_next;
-	ParticleSystemHandle *m_previous;
 };
 
 // Readers of the system's wind settings.

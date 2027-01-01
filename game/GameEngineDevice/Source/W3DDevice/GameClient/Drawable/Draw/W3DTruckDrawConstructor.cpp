@@ -262,22 +262,29 @@ private:
 	Char m_unmodelled_10[ 0x27C - 0x10 ];
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeParticleSystemHandle( void *system ) throw(...)
-	{
-		m_system = system;
-		m_next = 0;
-		m_previous = 0;
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	~BfmeParticleSystemHandle() throw();
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	BfmeParticleSystemHandle( void *obj ) throw(...) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)obj ) {}
+
 
 private:
-	void *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class BfmeTruckZeroSlots

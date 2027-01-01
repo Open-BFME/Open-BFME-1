@@ -11,7 +11,11 @@ ParticleSystemZA *bfmeNullSystemZA();
 
 namespace FXParticleSystem
 {
-class ParticleSystem;
+class ParticleSystem
+{
+public:
+	TrackingPtr<ParticleSystem> getSlave();
+};
 }
 
 // Retail calls this function here instead of expanding it.
@@ -34,12 +38,11 @@ public:
 
 };
 
-class ParticleSystem
+class ParticleSystem : public FXParticleSystem::ParticleSystem
 {
 public:
 	void start();
 	void stop();
-	ParticleSystemHandle getSlave();
 };
 
 class LivingWorldEyeTower
@@ -59,8 +62,8 @@ void LivingWorldEyeTower::startParticleSystems()
 	if( m_particleSystem )
 	{
 		m_particleSystem->start();
-		if( m_particleSystem->getSlave() )
-			m_particleSystem->getSlave()->start();
+		if( (const ParticleSystemHandle &)m_particleSystem->getSlave() )
+			( (const ParticleSystemHandle &)m_particleSystem->getSlave() )->start();
 	}
 }
 
@@ -69,8 +72,8 @@ void LivingWorldEyeTower::stopParticleSystems()
 {
 	if( m_particleSystem )
 	{
-		if( m_particleSystem->getSlave() )
-			m_particleSystem->getSlave()->stop();
+		if( (const ParticleSystemHandle &)m_particleSystem->getSlave() )
+			( (const ParticleSystemHandle &)m_particleSystem->getSlave() )->stop();
 		m_particleSystem->stop();
 	}
 }

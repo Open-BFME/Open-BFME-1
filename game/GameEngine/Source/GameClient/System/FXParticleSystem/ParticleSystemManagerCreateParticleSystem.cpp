@@ -23,33 +23,26 @@ public:
 	unsigned char m_bfmeTail[0x1e0 - 0xa0];
 };
 
-class ParticleSystemHandle
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	ParticleSystemHandle(ParticleSystem *system)
-		: m_system(system)
-	{
-		if (m_system)
-		{
-			m_previous = m_system->m_lastHandle;
-			m_next = 0;
-			m_system->m_lastHandle = this;
-			if (m_previous)
-				m_previous->m_next = this;
-			else
-				m_system->m_firstHandle = this;
-		}
-		else
-		{
-			m_next = 0;
-			m_previous = 0;
-		}
-	}
-	~ParticleSystemHandle();
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	ParticleSystemHandle( ParticleSystem *obj ) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)obj ) {}
 };
 
 ParticleSystemHandle makeParticleSystemHandle005C33E0(

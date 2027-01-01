@@ -17,10 +17,19 @@ namespace FXParticleSystem
 class ParticleSystem
 {
 public:
+	TrackingPtr<ParticleSystem> getSlave();
+
 	unsigned char m_unreconstructed00[ 0x98 ];
 	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
 	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+	unsigned char m_unreconstructedA0[ 0xC0 ];
+	TrackingPtr<ParticleSystem> m_slaveSystem;
 };
+
+TrackingPtr<ParticleSystem> ParticleSystem::getSlave()
+{
+	return m_slaveSystem;
+}
 
 }
 

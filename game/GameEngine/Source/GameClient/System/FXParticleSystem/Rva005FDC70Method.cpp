@@ -16,35 +16,25 @@ public:
 	BfmeHandleERU *m_tail;
 };
 
-class BfmeHandleERU
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeHandleERU(const BfmeHandleERU &that)
-	{
-		BfmeHandleERUOwner *owner = that.m_bfmePtrERU;
-		m_bfmePtrERU = owner;
-		if (m_bfmePtrERU != 0)
-		{
-			m_previous = m_bfmePtrERU->m_tail;
-			m_next = 0;
-			m_bfmePtrERU->m_tail = this;
-			if (m_previous != 0)
-				m_previous->m_next = this;
-			else
-				m_bfmePtrERU->m_head = this;
-		}
-		else
-		{
-			m_next = 0;
-			m_previous = 0;
-		}
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	~BfmeHandleERU() throw();
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
-	BfmeHandleERUOwner *m_bfmePtrERU;
-	BfmeHandleERU *m_previous;
-	BfmeHandleERU *m_next;
+class BfmeHandleERU : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
 };
 
 class Rva005FDC70Particle
@@ -90,7 +80,7 @@ void Rva005FDC70Owner::method()
 	Rva005FDC70Particle *particle = m_particle;
 
 	Rva005C34D0Owner *source =
-		(Rva005C34D0Owner *)handle.m_bfmePtrERU;
+		(Rva005C34D0Owner *)((BfmeHandleERUOwner *)handle.m_obj);
 	if (source == 0)
 		source = (Rva005C34D0Owner *)bfmeNullSystemZA();
 	particle->m_at04.z = source->Rva005C34D0();
@@ -104,7 +94,7 @@ void Rva005FDC70Owner::method()
 	particle->m_at10.z *= m_scale;
 
 	Rva005C34F0 *dispatch =
-		(Rva005C34F0 *)handle.m_bfmePtrERU;
+		(Rva005C34F0 *)((BfmeHandleERUOwner *)handle.m_obj);
 	if (dispatch == 0)
 		dispatch = (Rva005C34F0 *)bfmeNullSystemZA();
 	float *vector = (float *)dispatch->dispatch();

@@ -13,17 +13,24 @@ Established:
   the constructor from a pointer 0x005C2110, the copy constructor 0x005C2170, the assignment 0x005C21D0, the
   destructor 0x001DA440, the private RemoveTrackingPtr 0x001DA3F0, _List_base::clear 0x005C5CE0, vector::push_back
   0x006FA960, __copy 0x006FA270 and __destroy_aux 0x006FA420. The names used before fit none of these.
+- The class has a default constructor of its own. It clears the object, the previous and the next entry in this order
+  (0x005C3B30, 0x005C37E0, 0x00603520, W3DTankDraw's and Particle's constructors); the one from a pointer clears the
+  next entry first. It is always expanded.
+- The thunk table also confirms FXParticleSystem::ParticleSystem::getSlave 0x0060BB60, returning a TrackingPtr, and
+  the body matches with this type.
 - One template compiles to retail's bytes for all of them that have a row here.
+
+Lead, not applied: the thunk table confirms FXParticleSystem::ParticleSystemManager::findParticleSystem for 0x005C3B30,
+returning a TrackingPtr, with a ParticleSystemID of the same namespace. 13 sources use the old name.
 
 Not established:
 
 - The names of the members and of the two list fields in the object.
-- The default argument of the constructor.
 - operator-> is declared only. With a null object it returns what 0x005CFF50 supplies, whose name is not known.
 - The function at 0x005C2240 takes the entry out and clears the object as well. 46 names tried (each as private,
   protected and public) fit nothing; it keeps its name BfmeNodeZK::bfmeLeaveZK.
 - The home of the ledger's copies. FXParticleSystem.cpp is a file that WorldBuilder names, but as templates they can
   have come from any source that uses them.
 
-Some sources keep a class of their own on top of the template, because their functions' names use it. Others still
-have a full stand-in: a conversion by script did not keep their bytes or did not compile.
+Some sources keep a class of their own on top of the template, because their functions' names use it.
+LivingWorldEyeTowerDestructor.cpp keeps a plain stand-in: retail's destructor there does not take the entry out.

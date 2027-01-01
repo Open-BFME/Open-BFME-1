@@ -5,6 +5,7 @@
 #include "../../../../../Libraries/Source/xfer/xfer.h"
 #include "color.h"
 #include "snapshot.h"
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
 
 struct Region2D;
 class AssetList;
@@ -17,10 +18,6 @@ public:
 };
 class File;
 class FXList;
-template <class T>
-class TrackingPtr {
-    T *m_ptr;
-};
 
 // The base vptr every 7-byte ModuleInfo destructor restores is retail
 // 0x01073744, ??_7BfmeBaseVUQ@@6B@ (symbols.csv): Snapshot's table, a destructor

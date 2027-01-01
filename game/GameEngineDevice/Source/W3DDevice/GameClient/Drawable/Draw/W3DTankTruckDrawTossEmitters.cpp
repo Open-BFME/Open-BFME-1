@@ -23,12 +23,21 @@ public:
 	void bfmeLeaveZK(void);
 };
 
-class ParticleSystemFieldClearShim
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	ParticleSystem *m_system;
-	ParticleSystemFieldClearShim *m_previous;
-	ParticleSystemFieldClearShim *m_next;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+class ParticleSystemFieldClearShim : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
 };
 
 static __forceinline void clearField(ParticleSystemFieldClearShim *field)
@@ -47,14 +56,14 @@ private:
 	public:
 		operator bool(void) const
 		{
-			return m_system != 0;
+			return m_obj != 0;
 		}
 
 		ParticleSystem *operator->(void) const
 		{
-			if (!m_system)
+			if (!m_obj)
 				return (ParticleSystem *)bfmeNullSystemZA();
-			return m_system;
+			return (ParticleSystem *)m_obj;
 		}
 	};
 
