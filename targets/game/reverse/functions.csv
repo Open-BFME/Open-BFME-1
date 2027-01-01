@@ -12572,8 +12572,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Add_Visible_Material_Pass@DX8FVFCategoryContainer@@QAEXPAVMaterialPassClass@@PAVMeshClass@@@Z,,0x009466D0,109,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 ?Add_Visible_Skin@DX8SkinFVFCategoryContainer@@QAEXPAVMeshClass@@@Z,,0x00945DB0,68,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,reloc-needle Open-BFME4+Grok
 ?Add_Visible_Texture_Category_Retail@DX8FVFCategoryContainer@@QAEXPAVDX8TextureCategoryClass@@H@Z,,0x00945520,37,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
-?Adjust@?$CSimplificationHeap@G@@AAEXI_N0@Z,,0x00A1118B,170,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Adjust@?$CSimplificationHeap@I@@AAEXI_N0@Z,,0x00A10B4B,170,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Adjust_Translation@Matrix3D@@QAEXABVVector3@@@Z,,0x000FBBB0,33,game/Libraries/Source/WWVegas/WW3D2/pivot.cpp,matched,
 ?Adjust_X_Translation@Matrix3D@@QAEXM@Z,,0x002A0A30,13,game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp,matched,
 ?Advance_Next@HashTableIteratorClass@@AAEXXZ,,0x009E0030,42,game/Libraries/Source/WWVegas/WWLib/hash.cpp,matched,
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?RemoveWedgeElement@?$GXSimplifyMesh@G$00$0PPPP@@@AAEXGGG@Z,,0x00A267C1,120,game/Libraries/Source/D3DX9/GXSimplifyMeshLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@?$CFaceListIter@I$0A@$0?0@@QAEXIIE@Z,,0x00A0E569,97,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@?$CFaceListIter@G$00$0PPPP@@@QAEXGGE@Z,,0x00A0E4F8,113,game/Libraries/Source/D3DX9/CFaceListIterLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Adjust@?$CSimplificationHeap@I@@AAEXI_N0@Z,,0x00A10B4B,170,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Adjust@?$CSimplificationHeap@G@@AAEXI_N0@Z,,0x00A1118B,170,game/Libraries/Source/D3DX9/CSimplificationHeapLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

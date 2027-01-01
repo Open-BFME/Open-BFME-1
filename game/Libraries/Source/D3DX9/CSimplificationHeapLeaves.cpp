@@ -8,7 +8,7 @@ class CEdgeInfo
 public:
     UINT_IDX m_iVertex0;
     UINT_IDX m_iVertex1;
-    unsigned int m_pad;
+    float m_fCost;
     unsigned int m_iHeap;
 };
 
@@ -102,6 +102,63 @@ CEdgeInfo<UINT_IDX>* CSimplificationHeap<UINT_IDX>::PeiExtractMin()
     return pei;
 }
 
+template <class UINT_IDX>
+void CSimplificationHeap<UINT_IDX>::Adjust(unsigned int i, bool bUp, bool bDown)
+{
+    float fCost = m_rgpei[i]->m_fCost;
+    while (true)
+    {
+        unsigned int iTarget;
+        if (bUp)
+        {
+            iTarget = (i - 1) >> 1;
+            if (i > 0 && m_rgpei[iTarget]->m_fCost > fCost)
+            {
+                goto swap_elem;
+            }
+        }
+        if (bDown)
+        {
+            unsigned int iLeft = i * 2 + 1;
+            if (iLeft < m_cei)
+            {
+                float fLeft = m_rgpei[iLeft]->m_fCost;
+                unsigned int iRight = i * 2 + 2;
+                if (iRight >= m_cei)
+                {
+                    if (fLeft < fCost)
+                    {
+                        iTarget = iLeft;
+                        goto swap_elem;
+                    }
+                    break;
+                }
+                else
+                {
+                    float fRight = m_rgpei[iRight]->m_fCost;
+                    if (fLeft < fCost && fLeft < fRight)
+                    {
+                        iTarget = iLeft;
+                    }
+                    else if (fRight < fCost)
+                    {
+                        iTarget = iRight;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                    goto swap_elem;
+                }
+            }
+        }
+        break;
+swap_elem:
+        Switch(i, iTarget);
+        i = iTarget;
+    }
+}
+
 template long CSimplificationHeap<unsigned int>::Update(CEdgeInfo<unsigned int>*);
 template long CSimplificationHeap<unsigned short>::Update(CEdgeInfo<unsigned short>*);
 template long CSimplificationHeap<unsigned int>::Add(CEdgeInfo<unsigned int>*);
@@ -112,3 +169,5 @@ template long CSimplificationHeap<unsigned int>::Delete(CEdgeInfo<unsigned int>*
 template long CSimplificationHeap<unsigned short>::Delete(CEdgeInfo<unsigned short>*);
 template CEdgeInfo<unsigned int>* CSimplificationHeap<unsigned int>::PeiExtractMin();
 template CEdgeInfo<unsigned short>* CSimplificationHeap<unsigned short>::PeiExtractMin();
+template void CSimplificationHeap<unsigned int>::Adjust(unsigned int, bool, bool);
+template void CSimplificationHeap<unsigned short>::Adjust(unsigned int, bool, bool);
