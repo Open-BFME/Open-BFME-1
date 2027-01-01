@@ -71,6 +71,17 @@ public:
 	__forceinline void queueRelease();
 
 protected:
+	// The form that leaves the release registry alone. AptCIH's constructor at
+	// 0x00892DA0 has it inline; the second argument only selects it.
+	__forceinline AptValue(int type, int)
+	{
+		unsigned int value = m_flags & 0xffffffc0;
+		value |= type;
+		value &= 0xb000803f;
+		value |= 0x8000;
+		m_flags = value;
+	}
+
 	__forceinline AptValue(int type)
 	{
 		m_flags = (((m_flags & ~0x3f) | type) & 0xf000803f) | 0x8000;

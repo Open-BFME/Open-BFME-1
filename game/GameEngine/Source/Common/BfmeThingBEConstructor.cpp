@@ -119,45 +119,7 @@ public:
 	unsigned int m_bfme60;
 };
 
-AptCIH::AptCIH(int kind, unsigned int marker, int value)
-	: BfmeBaseAAA(kind), m_bfme08(0)
-{
-	m_bfme48 = 0;
-	m_bfme4c = value;
-	m_bfme50 = marker;
-	m_bfme54 = 0;
-	m_bfme58 = 0;
-	m_bfme5c = -1;
-
-	m_bfme10 = 1.0f;
-	m_bfme14 = 0.0f;
-	m_bfme18 = 0.0f;
-	m_bfme1c = 1.0f;
-	m_bfme20 = 0.0f;
-	m_bfme24 = 0.0f;
-	m_bfme28 = 1.0f;
-	m_bfme2c = 1.0f;
-	m_bfme30 = 1.0f;
-	m_bfme34 = 1.0f;
-	m_bfme38 = 0.0f;
-	m_bfme3c = 0.0f;
-	m_bfme40 = 0.0f;
-	m_bfme44 = 0.0f;
-
-	if (value != 0)
-		((BfmeArgAAA *)value)->bfmeNotifyAAA();
-
-	unsigned int h;
-	unsigned int g;
-	h = m_bfme60;
-	g = m_flags;
-	h &= 0xfff0ffff;
-	g &= 0xffffc07f;
-	m_bfme60 = h;
-	g |= 0x40;
-	*(unsigned short *)&m_bfme60 = 0;
-	m_flags = g;
-}
+// AptCIH::AptCIH (0x00892DA0) is defined in game/Libraries/Source/Apt/AptCIH.cpp.
 
 class BfmeThingBE
 {

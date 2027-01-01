@@ -150,7 +150,6 @@ Rva008B01E0HeaderedDeleting::~Rva008B01E0HeaderedDeleting()
 		char m_pad[ PAD ];                                                    \
 	};
 
-BFME_HEADERED_DELETE_DTOR( AptCIH, 96 )
 BFME_HEADERED_DELETE_DTOR( Rva00899500HeaderedDeleting, 28 )
 BFME_HEADERED_DELETE_DTOR( Rva00899E80HeaderedDeleting, 24 )
 BFME_HEADERED_DELETE_DTOR( Rva00899FE0HeaderedDeleting, 32 )
@@ -197,7 +196,6 @@ inline void *__cdecl operator new( unsigned int, void *storage )
 // ?forceHeaderedDeleteVtables@@YAXPAX@Z absent-from-retail
 void forceHeaderedDeleteVtables( void *storage )
 {
-	::new( storage ) AptCIH;
 	::new( storage ) Rva00899500HeaderedDeleting;
 	::new( storage ) Rva00899E80HeaderedDeleting;
 	::new( storage ) Rva00899FE0HeaderedDeleting;
