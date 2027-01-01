@@ -43,7 +43,16 @@ struct Stack008C8240 {
         if (!v->flag30()) v->retain();
     }
 };
-void ArrayFromStack008C8240(Stack008C8240 *state) {
+class AptActionInterpreter
+{
+public:
+	struct LocalContextT;
+	static void _FunctionAptActionInitArray(AptActionInterpreter *interpreter, LocalContextT *context);
+};
+
+void AptActionInterpreter::_FunctionAptActionInitArray(AptActionInterpreter *interpreter, LocalContextT *)
+{
+	Stack008C8240 *state = (Stack008C8240 *)interpreter;
     int count = state->m_values[state->m_count-1]->toInteger();
     state->pop(1);
     Rva008B9C90HeaderedDeleting *array = new Rva008B9C90HeaderedDeleting;
