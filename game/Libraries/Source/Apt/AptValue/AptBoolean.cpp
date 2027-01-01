@@ -15,3 +15,9 @@ int AptBoolean::slotAt0C()
 {
 	return 0;
 }
+
+// RVA 0x00899660, slot 4.
+AptValue *AptBoolean::slotAt10(int)
+{
+	return 0;
+}
