@@ -5762,9 +5762,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0WriteLockClass@DynamicIBAccessClass@@QAE@PAV1@@Z,,0x0091D410,208,game/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,matched,
 ??0WriteLockClass@IndexBufferClass@@QAE@PAV1@H@Z,,0x0091CE50,156,game/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,matched,
 ??0WriteLockClass@VertexBufferClass@@QAE@PAV1@H@Z,,0x0091DD70,150,game/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.cpp,matched,
-??0Xfer@@QAE@XZ,0x00041BAF,0x007E7660,9,game/GameEngine/Source/Common/System/Xfer.cpp,matched,constructor sets vtable
+??0Xfer@@QAE@XZ,0x00041BAF,0x007E7660,9,game/Libraries/Source/xfer/Xfer.cpp,matched,constructor sets vtable
 ??0XferException@@QAA@HPBDZZ,,0x009D6220,103,game/GameEngine/Source/Common/Gen009D6220.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/009d6220-xferexception-variadic-ctor.md;XferException variadic cdecl ctor; RTTI CT 0xDDFE34/TI 0xDDFE5C thrown after it at retail sites;model=claude-opus-5-5;host=GreatFaram
-??0XferException@@QAE@ABV0@@Z,,0x00065C50,25,game/GameEngine/Source/Common/System/XferVersionTransfer.cpp,matched,exact XferException copy constructor alias; RTTI CatchableType copy ILT and matched text helper prove identity
+??0XferException@@QAE@ABV0@@Z,,0x00065C50,25,game/Libraries/Source/xfer/Xfer.cpp,matched,exact XferException copy constructor alias; RTTI CatchableType copy ILT and matched text helper prove identity
 ??0ZigZagLinearOffsetTextureMapperClass@@QAE@ABV0@@Z,,0x00965500,92,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
 ??0ZigZagLinearOffsetTextureMapperClass@@QAE@ABVINIClass@@PBDI@Z,,0x00965420,209,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
 ??0ZigZagLinearOffsetTextureMapperClass@@QAE@ABVVector2@@M0I@Z,,0x00965350,166,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
@@ -8252,8 +8252,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1WriteLockClass@DynamicIBAccessClass@@QAE@XZ,,0x0091D4E0,127,game/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,matched,
 ??1WriteLockClass@IndexBufferClass@@QAE@XZ,,0x0091CEF0,121,game/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,matched,
 ??1WriteLockClass@VertexBufferClass@@QAE@XZ,,0x0091DE10,121,game/Libraries/Source/WWVegas/WW3D2/VertexBufferClass_WriteLockClass_QAEDestructorThunk.cpp,matched,
-??1Xfer@@UAE@XZ,0x00038D2A,0x007E7670,7,game/GameEngine/Source/Common/System/Xfer.cpp,matched,destructor
-??1XferException@@QAE@XZ,,0x00065C70,10,game/GameEngine/Source/Common/System/XferVersionTransfer.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00065c70-xferexception-destructor.md;Genuine XferException destructor; native class ThrowInfo unwind ILT00040804 proves ownership; complete10B explicit operator delete array; existing canonical class and copy ctor retained; no aliases or new pins;model=gpt-6-astra;host=ccf2ec58c344
+??1Xfer@@UAE@XZ,0x00038D2A,0x007E7670,7,game/Libraries/Source/xfer/Xfer.cpp,matched,destructor
+??1XferException@@QAE@XZ,,0x00065C70,10,game/Libraries/Source/xfer/Xfer.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00065c70-xferexception-destructor.md;Genuine XferException destructor; native class ThrowInfo unwind ILT00040804 proves ownership; complete10B explicit operator delete array; existing canonical class and copy ctor retained; no aliases or new pins;model=gpt-6-astra;host=ccf2ec58c344
 ??1ZigZagLinearOffsetTextureMapperClass@@UAE@XZ,,0x00967110,7,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,Clean C++ scalar destructor; constructor/vtable and deleting-wrapper call establish ZigZagLinearOffsetTextureMapperClass identity.
 ??1_bfme_AptGameWindow@@UAE@XZ,,0x00465430,113,game/GameEngine/Source/GameClient/GUI/Rva00465430AptGameWindowDestructor.cpp,matched,near-twin of W3DTerrainVisualBase dtor; symbol name from lane brief pin; second base dtor 0x00021FC1 and primary base GameWindow dtor 0x0002C98F both still dumps reached via ILT thunks; field layout beyond the two known offsets is unmodelled padding
 ??1file_auto_ptr@@QAE@XZ,,0x009DD560,14,game/Libraries/Source/WWVegas/WWLib/ffactory.cpp,matched,
@@ -9251,31 +9251,31 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??8TriangleSide@@QAE_NABU0@@Z,,0x0094E160,66,game/Libraries/Source/WWVegas/WW3D2/meshmdl_sidehash.cpp,matched,vendored=cnc-zh
 ??8UVBufferClass@@QAE_NABV0@@Z,,0x00928EF0,18,game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,matched,
 ??8WSYS_String@@QBE_NPBD@Z,,0x0010A0A0,79,game/GameEngine/Source/Common/System/String.cpp,matched,
-??8Xfer@@UAEAAV0@AAD@Z,0x0002A2D4,0x0006B1E0,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream char
-??8Xfer@@UAEAAV0@AAE@Z,0x0002A306,0x0006B210,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream unsigned char
-??8Xfer@@UAEAAV0@AAF@Z,0x0002A35B,0x0006B300,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream short
-??8Xfer@@UAEAAV0@AAG@Z,0x0002A356,0x0006B330,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream unsigned short
-??8Xfer@@UAEAAV0@AAH@Z,0x0002A405,0x0006B270,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream int
-??8Xfer@@UAEAAV0@AAI@Z,0x0002A3D3,0x0006B2D0,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream unsigned int
-??8Xfer@@UAEAAV0@AAM@Z,0x0002A4D2,0x0006B360,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream float
-??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z,0x009D64F0,0x009D64F0,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream Coord3DBase
-??8Xfer@@UAEAAV0@AAUICoord2D@@@Z,0x009D6620,0x009D6620,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream ICoord2D
-??8Xfer@@UAEAAV0@AAUICoord3D@@@Z,0x009D6520,0x009D6520,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream ICoord3D
-??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z,0x009D66A0,0x009D66A0,65,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream IRegion2D
-??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z,0x009D65A0,0x009D65A0,65,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream IRegion3D
-??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z,0x009D6780,0x009D6780,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream RGBAColorInt
-??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z,0x009D6750,0x009D6750,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream RGBAColorReal
-??8Xfer@@UAEAAV0@AAURGBColor@@@Z,0x009D6720,0x009D6720,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream RGBColor
-??8Xfer@@UAEAAV0@AAURealRange@@@Z,0x009D66F0,0x009D66F0,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream RealRange
-??8Xfer@@UAEAAV0@AAURegion2D@@@Z,0x009D6650,0x009D6650,65,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream Region2D
-??8Xfer@@UAEAAV0@AAURegion3D@@@Z,0x009D6550,0x009D6550,65,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream Region3D
-??8Xfer@@UAEAAV0@AAVAsciiString@@@Z,0x009D6940,0x009D6940,294,game/GameEngine/Source/Common/System/XferAsciiStringTransfer.cpp,matched,Full 294-byte ordinary C++ string transfer; actual string headers; four audited references and three returns
-??8Xfer@@UAEAAV0@AAVCoord2D@@@Z,0x009D65F0,0x009D65F0,45,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream Coord2D
-??8Xfer@@UAEAAV0@AAVSnapshot@@@Z,0x000429C9,0x009D6410,19,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream Snapshot
-??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z,0x009D6A70,0x009D6A70,301,game/GameEngine/Source/Common/System/XferUnicodeStringTransfer.cpp,matched,Full 301-byte ordinary C++ Unicode transfer; actual string headers; four audited references and three returns
-??8Xfer@@UAEAAV0@AAVVersion@0@@Z,0x009D6430,0x009D6430,176,game/GameEngine/Source/Common/System/XferVersionTransfer.cpp,matched,Full 176-byte ordinary C++ version transfer; eight audited refs; natural XferException graph; terminal CC excluded
-??8Xfer@@UAEAAV0@AA_J@Z,0x0002A086,0x0006B2A0,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream __int64
-??8Xfer@@UAEAAV0@AA_N@Z,0x00038866,0x0006B240,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,stream bool
+??8Xfer@@UAEAAV0@AAD@Z,0x0002A2D4,0x0006B1E0,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream char
+??8Xfer@@UAEAAV0@AAE@Z,0x0002A306,0x0006B210,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream unsigned char
+??8Xfer@@UAEAAV0@AAF@Z,0x0002A35B,0x0006B300,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream short
+??8Xfer@@UAEAAV0@AAG@Z,0x0002A356,0x0006B330,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream unsigned short
+??8Xfer@@UAEAAV0@AAH@Z,0x0002A405,0x0006B270,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream int
+??8Xfer@@UAEAAV0@AAI@Z,0x0002A3D3,0x0006B2D0,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream unsigned int
+??8Xfer@@UAEAAV0@AAM@Z,0x0002A4D2,0x0006B360,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream float
+??8Xfer@@UAEAAV0@AAUCoord3DBase@@@Z,0x009D64F0,0x009D64F0,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream Coord3DBase
+??8Xfer@@UAEAAV0@AAUICoord2D@@@Z,0x009D6620,0x009D6620,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream ICoord2D
+??8Xfer@@UAEAAV0@AAUICoord3D@@@Z,0x009D6520,0x009D6520,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream ICoord3D
+??8Xfer@@UAEAAV0@AAUIRegion2D@@@Z,0x009D66A0,0x009D66A0,65,game/Libraries/Source/xfer/Xfer.cpp,matched,stream IRegion2D
+??8Xfer@@UAEAAV0@AAUIRegion3D@@@Z,0x009D65A0,0x009D65A0,65,game/Libraries/Source/xfer/Xfer.cpp,matched,stream IRegion3D
+??8Xfer@@UAEAAV0@AAURGBAColorInt@@@Z,0x009D6780,0x009D6780,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream RGBAColorInt
+??8Xfer@@UAEAAV0@AAURGBAColorReal@@@Z,0x009D6750,0x009D6750,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream RGBAColorReal
+??8Xfer@@UAEAAV0@AAURGBColor@@@Z,0x009D6720,0x009D6720,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream RGBColor
+??8Xfer@@UAEAAV0@AAURealRange@@@Z,0x009D66F0,0x009D66F0,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream RealRange
+??8Xfer@@UAEAAV0@AAURegion2D@@@Z,0x009D6650,0x009D6650,65,game/Libraries/Source/xfer/Xfer.cpp,matched,stream Region2D
+??8Xfer@@UAEAAV0@AAURegion3D@@@Z,0x009D6550,0x009D6550,65,game/Libraries/Source/xfer/Xfer.cpp,matched,stream Region3D
+??8Xfer@@UAEAAV0@AAVAsciiString@@@Z,0x009D6940,0x009D6940,294,game/Libraries/Source/xfer/Xfer.cpp,matched,Full 294-byte ordinary C++ string transfer; actual string headers; four audited references and three returns
+??8Xfer@@UAEAAV0@AAVCoord2D@@@Z,0x009D65F0,0x009D65F0,45,game/Libraries/Source/xfer/Xfer.cpp,matched,stream Coord2D
+??8Xfer@@UAEAAV0@AAVSnapshot@@@Z,0x000429C9,0x009D6410,19,game/Libraries/Source/xfer/Xfer.cpp,matched,stream Snapshot
+??8Xfer@@UAEAAV0@AAVUnicodeString@@@Z,0x009D6A70,0x009D6A70,301,game/Libraries/Source/xfer/Xfer.cpp,matched,Full 301-byte ordinary C++ Unicode transfer; actual string headers; four audited references and three returns
+??8Xfer@@UAEAAV0@AAVVersion@0@@Z,0x009D6430,0x009D6430,176,game/Libraries/Source/xfer/Xfer.cpp,matched,Full 176-byte ordinary C++ version transfer; eight audited refs; natural XferException graph; terminal CC excluded
+??8Xfer@@UAEAAV0@AA_J@Z,0x0002A086,0x0006B2A0,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream __int64
+??8Xfer@@UAEAAV0@AA_N@Z,0x00038866,0x0006B240,31,game/Libraries/Source/xfer/Xfer.cpp,matched,stream bool
 ??8_List_iterator_base@_STL@@QBE_NABU01@@Z,,0x0007F8E0,16,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,matched,
 ??8_Rb_tree_base_iterator@_STL@@QBE_NABU01@@Z,,0x00061B60,16,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,matched,
 ??9@YAHABVMatrix4@@0@Z,,0x00B01A50,24,game/Libraries/Source/WWVegas/WWMath/matrix4.cpp,matched,zh-sweep exact-unique placement in unclaimed .text;model=claude-opus-5-5;host=GreatFaram
@@ -12402,7 +12402,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??_GWoundArrowUpdate@@MAEPAXI@Z,,0x0026E130,30,game/GameEngine/Source/GameLogic/Object/Update/WoundArrowUpdate.cpp,matched,primary WoundArrowUpdate vtable slot zero reaches this deleting destructor
 ??_GWriteLockClass@IndexBufferClass@@QAEPAXI@Z,,0x007C1530,30,game/Libraries/Source/WWVegas/WW3D2/IndexBufferClass_WriteLockClass_DeletingDestructor.cpp,matched,authentic scalar-deleting destructor; matched IndexBufferClass::WriteLockClass constructor 0x0091CE50 and complete destructor 0x0091CEF0 establish nested class identity
 ??_GWriteLockClass@VertexBufferClass@@QAEPAXI@Z,,0x007C1500,30,game/Libraries/Source/WWVegas/WW3D2/VertexBufferClass_WriteLockClass_DeletingDestructor.cpp,matched,authentic scalar-deleting destructor; matched VertexBufferClass::WriteLockClass constructor 0x0091DD70 and complete destructor 0x0091DE10 establish nested class identity
-??_GXfer@@UAEPAXI@Z,,0x007E76B0,31,game/GameEngine/Source/Common/System/Xfer.cpp,matched,gen-alias;object-symbol=??_GXfer@@UAEPAXI@Z;C++ alias
+??_GXfer@@UAEPAXI@Z,,0x007E76B0,31,game/Libraries/Source/xfer/Xfer.cpp,matched,gen-alias;object-symbol=??_GXfer@@UAEPAXI@Z;C++ alias
 ??_GZigZagLinearOffsetTextureMapperClass@@UAEPAXI@Z,,0x009670F0,30,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,
 ??_G_bfme_AptGameWindow@@UAEPAXI@Z,,0x00465500,30,game/GameEngine/Source/GameClient/GUI/Rva00465430AptGameWindowDestructor.cpp,matched,authentic scalar-deleting destructor; constructor-installed vtables 0x010F711C/0x010F7118 at 0x00465310 and matched complete destructor at 0x00465430 establish _bfme_AptGameWindow identity
 ??_H@YGXPAXIHP6EPAX0@Z@Z,,0x0005C600,48,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
@@ -16046,7 +16046,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Inverse_Transform_Vector@Matrix3D@@SAXABV1@ABVVector3@@PAV2@@Z,,0x005FB3E0,184,game/Libraries/Source/WWVegas/WWMath/colmathsphere.cpp,matched,
 ?InvertImage@Targa@@AAEXXZ,,0x009E04B0,99,game/Libraries/Source/WWVegas/WWLib/TARGA.CPP,matched,model=claude-opus-5-5;host=GreatFaram
 ?Invert_Backface_Culling@ShaderClass@@SAX_N@Z,,0x00910DF0,26,game/Libraries/Source/WWVegas/WW3D2/shader.cpp,matched,
-?IsCRC@Xfer@@UBE_NXZ,0x0001BE7D,0x007E7690,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,returns false
+?IsCRC@Xfer@@UBE_NXZ,0x0001BE7D,0x007E7690,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsCameraShaking@CameraShakeSystemClass@@QAE_NXZ,,0x006D1A50,36,game/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,matched,
 ?IsCast@CParse@D3DXShader@@IAEHW4_D3DXCOMPONENT_TYPE@2@0@Z,,0x00A7BEF1,181,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsColumnMajor@CCompiler@D3DXShader@@IAEHPAIW4_D3DXTYPE_TEMPLATE@2@II@Z,,0x00A46480,202,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
@@ -16073,9 +16073,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsFrameReady@Network@@UAEHXZ,,0x00681F70,395,game/GameEngine/Source/GameNetwork/Network_update.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;EA Network::IsFrameReady; vtable 0x0111A968 slot 15 via ILT 0x000168AB;model=claude-opus-5-5;host=ymo-workstation
 ?IsFullyLiteral@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7CAC0,278,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsIntelSSEProcessor@@YGKXZ,,0x00A27599,165,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpudetect.obj
-?IsLightCRC@Xfer@@UBE_NXZ,0x00028B78,0x007E76A0,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,returns false
+?IsLightCRC@Xfer@@UBE_NXZ,0x00028B78,0x007E76A0,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsLimited@CCompiler@D3DXShader@@IAEHIIPAI0@Z,,0x00A49743,330,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?IsLoading@Xfer@@UBE_NXZ,0x0004A7FA,0x0006B1C0,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,returns false
+?IsLoading@Xfer@@UBE_NXZ,0x0004A7FA,0x0006B1C0,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsMacro@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B098,74,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
 ?IsMantissaZero@@YAHPAG@Z,,0x00879560,35,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark 2.1 (pre-Dierks) emfloat helper
 ?IsNumeric@CCompiler@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A46E18,118,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
@@ -16083,7 +16083,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsPartiallyLiteral@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7CA49,119,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsRowMajor@CCompiler@D3DXShader@@IAEHPAIW4_D3DXTYPE_TEMPLATE@2@II@Z,,0x00A463B6,202,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?IsScalar@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7C152,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?IsStoring@Xfer@@UBE_NXZ,0x0003C286,0x007E7680,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,returns false
+?IsStoring@Xfer@@UBE_NXZ,0x0003C286,0x007E7680,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsSupportedCast@CParse@D3DXShader@@IAEHPAVCNode@2@0H@Z,,0x00A7DD50,822,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsTypeEqual@CParse@D3DXShader@@IAEHPAVCNode@2@0@Z,,0x00A7C26C,174,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -23769,7 +23769,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Single_Anim_Progress@Animatable3DObjClass@@IAEXXZ,,0x00982870,51,game/Libraries/Source/WWVegas/WW3D2/Animatable3DObjClass_Single_Anim_Progress.cpp,matched,Open-BFME5 Zero Hour body without the PrevFrame lines; flag at +0xF8
 ?Size@RawFileClass@@UAEHXZ,,0x009E6830,118,game/Libraries/Source/WWVegas/WWLib/rawfile.cpp,matched,
 ?Size@Signature@DebugStackwalk@@QBEIXZ,,0x0010BDB0,3,game/Libraries/Source/debug/debug_stack.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
-?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z,0x00048B44,0x0006B1D0,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,no-op
+?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z,0x00048B44,0x0006B1D0,3,game/Libraries/Source/xfer/Xfer.cpp,matched,no-op
 ?SkipBadBlock@XferLoad@@QAEXPAXH@Z,,0x009D8B60,109,game/Libraries/Source/xfer/xfer_load.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?SkipWhitespace@CTokenize@D3DXShader@@QAEHXZ,,0x00A40EEC,295,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?SkirmishGameOptionsMenuInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004D3C40,69,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp,matched,
@@ -24042,7 +24042,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?VectorizeType@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIIHH011@Z,,0x00A46B8F,522,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeVar@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIIHH01001@Z,,0x00A477A3,507,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?Vendor_Specific_Hacks@DX8Caps@@AAEXABU_D3DADAPTER_IDENTIFIER8@@@Z,,0x0091BE00,1059,game/Libraries/Source/WWVegas/WW3D2/dx8caps.cpp,matched,Open BFME 2 donor dx8caps.cpp at game.dat 0x0012B9B0; BFME Compute_Caps caller and vendor literals; identity_evidence/0091be00-donor-port.md;model=gpt-6.1-sol;host=fleet
-?Version1@Xfer@@QAEXXZ,0x000429C9,0x000C7E90,21,game/GameEngine/Source/Common/System/Xfer.cpp,matched,xfer version 1 marker
+?Version1@Xfer@@QAEXXZ,0x000429C9,0x000C7E90,21,game/Libraries/Source/xfer/Xfer.cpp,matched,xfer version 1 marker
 ?VertexHashAdd@@YGHPAUD3DXVECTOR3@@KPAPAUSVertexHashEntry@@PAU2@KPAK3PAV?$GXTri3Face@G@@33@Z,,0x00A18A4F,206,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?VertexHashAdd@@YGHPAUD3DXVECTOR3@@KPAPAUSVertexHashEntry@@PAU2@KPAK3PAV?$GXTri3Face@I@@33@Z,,0x00A197B5,197,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?VertexOptimize@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAI0@Z,,0x00A09AA4,141,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -24205,10 +24205,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?WriteScriptsDataChunk@ScriptList@@SAXAAVDataChunkOutput@@QAPAV1@H@Z,,0x0035B4B0,121,game/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,matched,object-symbol override dropped with the donor; it named the const spelling PBQAV1 that donor emitted and Scripts.cpp emits QAPAV1
 ?XFlip@Targa@@QAEXXZ,,0x009E0290,193,game/Libraries/Source/WWVegas/WWLib/TARGA.CPP,matched,model=claude-opus-5-5;host=GreatFaram
 ?XMP_Hybrid_Mul@@YAXPAG0GH@Z,,0x009E8A70,79,game/Libraries/Source/WWVegas/WWLib/mpmath.cpp,matched,
-?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z,0x009D67B0,0x009D67B0,212,game/GameEngine/Source/Common/System/XferEnumTransfer.cpp,matched,Canonical exported Xfer enum transfer; assembly dump replaced by ordinary C++ switch and natural XferException; full196 code plus16-byte four-entry switch table audited; local view retains real slot94 transfer ABI with shared header unchanged
+?XferEnum@Xfer@@UAEAAV1@PBDPAXI@Z,0x009D67B0,0x009D67B0,212,game/Libraries/Source/xfer/Xfer.cpp,matched,Canonical exported Xfer enum transfer; assembly dump replaced by ordinary C++ switch and natural XferException; full196 code plus16-byte four-entry switch table audited; local view retains real slot94 transfer ABI with shared header unchanged
 ?XferEnum@XferSave@@UAEXPAXPBXI@Z,,0x009D6E50,161,game/Libraries/Source/xfer/xfer_save.cpp,matched,campaign=luna36h-20260907;lane=xfer;XferSave vtable slot 37;save stream writes context pointer and payload run=20260907T065533Z-0a02a3134d00
 ?XferImpl@XferMD5CRC@@QAEXPAXPBXI@Z,,0x009D6330,109,game/Libraries/Source/xfer/xfer_crc.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5
-?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z,0x009D63C0,0x009D63C0,67,game/GameEngine/Source/Common/System/XferRawBytesTransfer.cpp,matched,Full 67-byte ordinary C++ raw transfer; all unmasked bytes exact; two audited virtual calls and ret8
+?XferRawBytes@Xfer@@UAEAAV1@PAXI@Z,0x009D63C0,0x009D63C0,67,game/Libraries/Source/xfer/Xfer.cpp,matched,Full 67-byte ordinary C++ raw transfer; all unmasked bytes exact; two audited virtual calls and ret8
 ?XferRawBytes@XferSaveAsText@@QAEPAV1@PBXI@Z,,0x009D9220,312,game/Libraries/Source/xfer/xfer_debug.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
 ?YFlip@Targa@@QAEXXZ,,0x009E0360,144,game/Libraries/Source/WWVegas/WWLib/TARGA.CPP,matched,identity-correction=targets/game/reverse/identity_evidence/009e0360-targa-yflip.md;proven by matched Targa::Load 0x009E0BF0 direct call; see identity_evidence/009e0360-targa-yflip.md;model=claude-opus-5-5;host=GreatFaram
 ?ZeroStuff@Cftp@@AAEXXZ,,0x008853C0,109,game/Libraries/Source/WWVegas/WWDownload/CftpConstructorThunk.cpp,matched,
@@ -46852,8 +46852,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?dup_00C3D378@@YAXXZ,,0x00C3D378,39,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainVisualBaseDestructor.cpp,matched,gen-funclet;object-symbol=$L913;parent=??1W3DTerrainVisualBase@@UAE@XZ;retail FuncInfo 0x00E2CE70 map E2CE60 state 1 via handler C3D39F from parent 00602D30;39-byte cleanup ends at handler C3D39F;model=gpt-6-astra;host=steamdeck
 ?dup_00C3D93B@@YAXXZ,,0x00C3D93B,23,game/GameEngine/Source/GameClient/Drawable/Behavior/Rva00608FE0ElementParse.cpp,matched,authored C++ cleanup;gen-funclet;parent=?parse@Rva00608FE0Element@@QAEXPAVINI@@@Z;object-symbol=$L15321;retail parent 0x006087E0 pushes handler stub 0x00C3D952 (mov eax FuncInfo) whose unwind map names this action;label mapped by state index;model=claude-opus-5-5;host=GreatFaram
 ?dup_00C3DA2B@@YAXXZ,,0x00C3DA2B,23,game/GameEngine/Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehaviorParseSoundUpgrade.cpp,matched,authored C++ cleanup;gen-funclet;parent=?parseSoundUpgrade@UpgradeSoundSelectorClientBehaviorModuleData@@SAXPAVINI@@PAX1PBX@Z;object-symbol=$L3999;retail parent 0x00609030 pushes handler stub 0x00C3DA42 (mov eax FuncInfo) whose unwind map names this action;label mapped by state index;model=claude-opus-5-5;host=GreatFaram
-?dup_00C3E1B3@@YAXXZ,,0x00C3E1B3,25,game/GameEngine/Source/GameClient/GUI/Fade0060F010.cpp,matched,authored C++ cleanup;gen-funclet;parent=?fade0060F010@@YAIM_N@Z;object-symbol=$L1121;retail 0060F010->00C3E1F0->FuncInfo00E2DC60 states2->1/3->0;compiler states agree;RET 00C3E1CB;bit1EBP-18 guards ASCIIlocalEBP-1C;D828->5EE90;both shared states2->1 and3->0 independently align in7-state parent;model=gpt-6-astra;host=steamdeck;eh-state-pin $L1092->$L1100: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1100;repin-model=claude-opus-5-5;eh-state-pin $L1100->$L1107: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1107;repin-model=claude-opus-5-5;eh-state-pin $L1107->$L1111: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1111;repin-model=claude-opus-5-5;eh-state-pin $L1111->$L1114: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1114;repin-model=claude-fable-5-2;eh-state-pin $L1114->$L1121: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1121;repin-model=claude-opus-5-6
-?dup_00C3E1D7@@YAXXZ,,0x00C3E1D7,25,game/GameEngine/Source/GameClient/GUI/Fade0060F010.cpp,matched,object-symbol=$L1159;parent=?fade0060F010@@YAIM_N@Z;retail handler C3E1F0 FuncInfo E2DC60 states5 and6 share this cleanup;model=gpt-6-astra;host=steamdeck;eh-state-pin $L1130->$L1138: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1138;repin-model=claude-opus-5-5;eh-state-pin $L1138->$L1145: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1145;repin-model=claude-opus-5-5;eh-state-pin $L1145->$L1149: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1149;repin-model=claude-opus-5-5;eh-state-pin $L1149->$L1152: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1152;repin-model=claude-fable-5-2;eh-state-pin $L1152->$L1159: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1159;repin-model=claude-opus-5-6
+?dup_00C3E1B3@@YAXXZ,,0x00C3E1B3,25,game/GameEngine/Source/GameClient/GUI/Fade0060F010.cpp,matched,authored C++ cleanup;gen-funclet;parent=?fade0060F010@@YAIM_N@Z;object-symbol=$L1130;retail 0060F010->00C3E1F0->FuncInfo00E2DC60 states2->1/3->0;compiler states agree;RET 00C3E1CB;bit1EBP-18 guards ASCIIlocalEBP-1C;D828->5EE90;both shared states2->1 and3->0 independently align in7-state parent;model=gpt-6-astra;host=steamdeck;eh-state-pin $L1092->$L1100: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1100;repin-model=claude-opus-5-5;eh-state-pin $L1100->$L1107: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1107;repin-model=claude-opus-5-5;eh-state-pin $L1107->$L1111: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1111;repin-model=claude-opus-5-5;eh-state-pin $L1111->$L1114: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1114;repin-model=claude-fable-5-2;eh-state-pin $L1114->$L1121: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1121;repin-model=claude-opus-5-6;eh-state-pin $L1121->$L1130: retail unwind map (?fade0060F010@@YAIM_N@Z states [2  3]) binds this address to $L1130;repin-model=gpt-6
+?dup_00C3E1D7@@YAXXZ,,0x00C3E1D7,25,game/GameEngine/Source/GameClient/GUI/Fade0060F010.cpp,matched,object-symbol=$L1168;parent=?fade0060F010@@YAIM_N@Z;retail handler C3E1F0 FuncInfo E2DC60 states5 and6 share this cleanup;model=gpt-6-astra;host=steamdeck;eh-state-pin $L1130->$L1138: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1138;repin-model=claude-opus-5-5;eh-state-pin $L1138->$L1145: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1145;repin-model=claude-opus-5-5;eh-state-pin $L1145->$L1149: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1149;repin-model=claude-opus-5-5;eh-state-pin $L1149->$L1152: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1152;repin-model=claude-fable-5-2;eh-state-pin $L1152->$L1159: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1159;repin-model=claude-opus-5-6;eh-state-pin $L1159->$L1168: retail unwind map (?fade0060F010@@YAIM_N@Z states [5  6]) binds this address to $L1168;repin-model=gpt-6
 ?dup_00C3E290@@YAXXZ,,0x00C3E290,11,game/GameEngine/Source/Common/BfmeConv1678.cpp,matched,authored C++ cleanup;gen-funclet;parent=?bfmeNewOverrideERG@BfmeCrateSystemERG@@QAEPAVBfmeCrateERG@@PAV2@@Z;object-symbol=$L337;retail parent 0x0060F620 pushes handler stub 0x00C3E29B (mov eax FuncInfo) whose unwind map names this action;label mapped by state index;model=claude-opus-5-5;host=GreatFaram
 ?dup_00C3E530@@YAXXZ,,0x00C3E530,25,game/GameEngine/Source/GameLogic/LivingWorld/Rva006155E0SoundLookup.cpp,matched,gen-funclet;object-symbol=$L7610;parent=??A?$hash_map@VAsciiString@@PAVLivingWorldSound@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVLivingWorldSound@@@_STL@@@6@@_STL@@QAEAAPAVLivingWorldSound@@ABVAsciiString@@@Z;model=gpt-6-astra;host=steamdeck;eh-state-pin $L7571->$L7610: retail unwind map (??A?$hash_map@VAsciiString@@PAVLivingWorldSound@@U?$hash@VAsciiString@@@rts@@U?$equal_to@VAsciiString@@@_STL@@V?$allocator@U?$pair@$$CBVAsciiString@@PAVLivingWorldSound@@@_STL@@@6@@_STL@@QAEAAPAVLivingWorldSound@@ABVAsciiString@@@Z states [0]) binds this address to $L7610;repin-model=codex
 ?dup_00C3E610@@YAXXZ,,0x00C3E610,11,game/GameEngine/Source/GameLogic/LivingWorld/LivingWorldManagerRva006155E0.cpp,matched,authored C++ cleanup;gen-funclet;parent=?rva006155e0@BfmeLivingWorldManager@@QAEPAVBfmeItemEQV@@PAX@Z;object-symbol=$L384;retail parent 0x006155E0 pushes handler stub 0x00C3E61B (mov eax FuncInfo) whose unwind map names this action;label mapped by state index;model=claude-opus-5-5;host=GreatFaram

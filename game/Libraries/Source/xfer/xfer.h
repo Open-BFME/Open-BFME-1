@@ -38,9 +38,10 @@ public:
     virtual bool IsStoring() const;                                 // slot 2
     virtual bool IsCRC() const;                                     // slot 3
     virtual bool IsLightCRC() const;                                // slot 4
-    virtual void ReservedVirtual1();                                // slot 5
-    virtual void ReservedVirtual2();                                // slot 6
-    virtual void ReservedVirtual3();                                // slot 7
+    // The base table at VA 0x01129258 points slots 5, 6, 7, 11 and 37 to __purecall.
+    virtual void ReservedVirtual1() = 0;                            // slot 5
+    virtual void ReservedVirtual2() = 0;                            // slot 6
+    virtual void ReservedVirtual3() = 0;                            // slot 7
     virtual void SkipBadBlock(Snapshot &snapshot, unsigned int size); // slot 8
     virtual Xfer &XferRawBytes(void *data, unsigned int size);      // slot 9
 
@@ -69,7 +70,7 @@ public:
     virtual Xfer &operator==(RGBAColorReal &v);                     // slot 14
     virtual Xfer &operator==(RGBAColorInt &v);                      // slot 13
     virtual Xfer &operator==(Snapshot &snapshot);                   // slot 12
-    virtual Xfer &operator==(XferReservedTag &r);                   // slot 11 (reserved overload)
+    virtual Xfer &operator==(XferReservedTag &r) = 0;               // slot 11 (reserved overload)
     virtual Xfer &operator==(Version &v);                           // slot 10
 
     // Slot 36 (+0x90) is the one callers reach with (name, data, size):
@@ -80,7 +81,7 @@ public:
     // Slot 37 (+0x94) is the primitive every operator== forwards to, with a
     // four-character type tag in place of a name.  It carried the XferEnum label
     // before; its own name is not established.
-    virtual Xfer &xferSlot37(const char *tag, void *data, unsigned int size); // slot 37
+    virtual Xfer &xferSlot37(const char *tag, void *data, unsigned int size) = 0; // slot 37
 
 public:
     // Stubs so Xfer-using .cpp files compile; the xfer() methods that call these

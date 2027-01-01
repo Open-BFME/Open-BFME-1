@@ -165,6 +165,14 @@ class Gen009D8CA0 : public Xfer
 public:
 	Gen009D8CA0( int first, int second, int third );
 	virtual ~Gen009D8CA0();
+	// The reader table at VA 0x01144180 implements all five pure Xfer slots.
+	virtual void ReservedVirtual1();
+	virtual void ReservedVirtual2();
+	virtual void ReservedVirtual3();
+	using Xfer::operator==;
+	virtual Xfer &operator==(XferReservedTag &);
+	virtual Xfer &xferSlot37(const char *tag, void *data, unsigned int size);
+
 	bool readAt009D89E0( File *file, void *output );
 
 private:
