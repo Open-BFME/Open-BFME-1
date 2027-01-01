@@ -29270,5 +29270,15 @@
   "after_sha256": "275be2556e8f2ae1df27c11912cd2f0cf3c6e9b0d779ed5d13f659272f36da1a",
   "evidence": "targets/game/reverse/identity_evidence/apt-interpreter-merge-2.md",
   "reason": "Not a rename. symbol was a union member of the fragment's removed call wrapper; Rva008CCED0BytecodeRunnerOpcode belongs to the bytecode runner."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/BfmeThingBEConstructor.cpp",
+  "new_path": "game/GameEngine/Source/Common/BfmeThingBEConstructor.cpp",
+  "old_name": "__identifier",
+  "new_name": "bfmeRemove",
+  "before_sha256": "26963a7ca1e5df8daa83ea64bbc7c6d0ba7a1d7c7cc524633002735e3fbb9040",
+  "after_sha256": "a43509173c157135b59396e6d7355622d8f95f0035c41b109f54eaa7e7132fba",
+  "evidence": "targets/game/reverse/identity_evidence/name-lane-disputes.md",
+  "reason": "False pairing in AptCIH deallocation. __identifier spells a decorated sized delete at RVA 0x00891650. The existing bfmeRemove at 0x00897330 is its first callee and the direct call at +17 of 0x00892ED0. No identifier was renamed."
  }
 ]

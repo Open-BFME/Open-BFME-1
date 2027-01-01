@@ -64,11 +64,14 @@ public:
 };
 
 extern "C" void __identifier("?Update@Rva008C3EC0State@@QAEXXZ")() throw(...);
-extern "C" void __cdecl __identifier("??3Rva00891650HeaderedDelete@@SAXPAXI@Z")(void *, unsigned int);
+extern void __cdecl bfmeRemove(BfmeItemDX *item);
+extern void (__cdecl *TheBfmeFree)(void *, unsigned int);
+
 class AptCIH : public BfmeBaseAAA
 {
 public:
 	AptCIH(int kind, unsigned int marker, int value);
+	virtual ~AptCIH();
 	virtual void bfmeLinked1284()
 	{
 		union { void (*symbol)(); void (AptCIH::*member)(); } call;
@@ -84,10 +87,11 @@ public:
 		return block;
 	}
 
-	// Retail passes the size, 0x64, to the shared sized delete at 0x00891650.
+	// The scalar deleting destructor unlinks the allocation and frees its eight-byte header.
 	void operator delete(void *block, unsigned int bytes)
 	{
-		__identifier("??3Rva00891650HeaderedDelete@@SAXPAXI@Z")(block, bytes);
+		bfmeRemove((BfmeItemDX *)block);
+		TheBfmeFree((char *)block - 8, bytes + 8);
 	}
 
 	int m_bfme08;
