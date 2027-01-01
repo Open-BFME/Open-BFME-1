@@ -110,15 +110,14 @@ class NameKeyGenerator
 };
 extern NameKeyGenerator *TheNameKeyGenerator;
 
-struct AudioEventInfoRef
-{
-    void *ptr;
-};
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
+
 class AudioEventRTS
 {
   public:
     AudioEventRTS(const AudioEventRTS &);
-    AudioEventRTS(const AudioEventInfoRef &, ObjectID);
+    AudioEventRTS(const ReferencePtr<const AudioEventInfo> &, ObjectID);
     ~AudioEventRTS();
     void setObjectID(ObjectID);
     void *m_vtable;
@@ -585,7 +584,7 @@ class SpecialAbilityUpdateModuleData
     char m_rva000[0x158];
     AudioEventRTS m_triggerSound;
     char m_rva1C8[12];
-    AudioEventInfoRef m_rva1D4;
+    ReferencePtr<const AudioEventInfo> m_rva1D4;
     const SpecialPowerTemplate *m_specialPowerTemplate;
     char m_rva1DC[12];
     AsciiString m_rva1E8;
@@ -662,7 +661,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
     AudioEventRTS sound = data->m_triggerSound;
     sound.setObjectID(object->getID());
     TheAudio->addAudioEvent(&sound);
-    if (data->m_rva1D4.ptr && !TheAudio->isCurrentlyPlaying(m_rva0A4))
+    if (data->m_rva1D4.m_obj && !TheAudio->isCurrentlyPlaying(m_rva0A4))
     {
         AudioEventRTS loop(data->m_rva1D4, object->getID());
         m_rva0A4 = TheAudio->addAudioEvent(&loop);

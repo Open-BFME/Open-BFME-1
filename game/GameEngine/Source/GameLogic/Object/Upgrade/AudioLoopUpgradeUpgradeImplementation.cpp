@@ -4,14 +4,12 @@
 // targets/game/reverse/identity_evidence/upgrademux-slot9-upgradeimplementation.md
 // The stack event this TU builds and destroys leaves through the ILT thunks
 // 0x00008E86 and 0x00026F35, which reach 0x000B4440 and 0x000B31F0 -- the
-// AudioEventInfoRef/ObjectID constructor and the scalar AudioEventRTS
+// ReferencePtr/ObjectID constructor and the scalar AudioEventRTS
 // destructor owned by Audio/AudioEventRTSThinExtraCtor.cpp and
 // Audio/AudioEventRTSCopyAndLifetime.cpp. The names below are the ones the
 // ledger defines at those addresses; nothing else spells them.
-struct AudioEventInfoRef
-{
-	void *ptr;
-};
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
 
 #include "../../../../Include/Common/ObjectID.h"
 
@@ -25,7 +23,7 @@ struct AudioEventInfoRef
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
+	AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, ObjectID ownerID);
 	~AudioEventRTS();
 
 	unsigned char m_bfmeBodyERR[0x70]; // the leading dword is the vptr retail writes
@@ -122,7 +120,7 @@ void AudioLoopUpgrade::upgradeImplementation()
 
 		BfmeXERR *owner = *(BfmeXERR **)((char *)this - 0x18);
 		void *value = owner->m_bfmeValueERR;
-		AudioEventRTS buf(*(const AudioEventInfoRef *)&node->m_bfmePayloadERR,
+		AudioEventRTS buf(*(const ReferencePtr<const AudioEventInfo> *)&node->m_bfmePayloadERR,
 			static_cast<ObjectID>(reinterpret_cast<int>(value)));
 		AudioEventRTS *arg = &buf;
 

@@ -33,34 +33,21 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr) {
-			m_ptr->Release_Ref();
-		}
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 #include "ascii_string.h"
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
 
 struct Rva00423280Record
 {
 	~Rva00423280Record();
 	AsciiString m_name;
-	ThingRef m_ref;
+	ReferencePtr<RefCountedThing> m_ref;
 };
 
 struct Rva00605080Record
 {
 	~Rva00605080Record();
 	AsciiString m_name;
-	ThingRef m_ref;
+	ReferencePtr<RefCountedThing> m_ref;
 };
 
 Rva00423280Record::~Rva00423280Record()

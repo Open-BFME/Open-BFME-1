@@ -21,6 +21,7 @@
 typedef bool Bool;
 #include "../../../../Libraries/Source/subsystem/SubsystemInterface.h"
 #include "GameEngine/Source/Common/System/snapshot.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 
@@ -75,17 +76,6 @@ public:
 	}
 };
 
-class LwmRefPtr
-{
-public:
-	~LwmRefPtr()
-	{
-		if (m_p != 0)
-			m_p->Release_Ref();
-	}
-	LwmRef *m_p;
-};
-
 // Value types carry address-derived names: the mangled container names are
 // part of the pinned callee identities (retail's thunk table cannot confirm a
 // guessed class name, so the placeholder spelling is the honest one).
@@ -124,7 +114,7 @@ public:
 	Rva00614820 m_1AC[5];
 	Rva006129E0 m_210;
 	Lwm224Map m_224;
-	LwmRefPtr m_238;
+	ReferencePtr<LwmRef> m_238;
 	int m_23C;
 	_STL::vector<int> m_240;
 	_STL::vector<int> m_24C;

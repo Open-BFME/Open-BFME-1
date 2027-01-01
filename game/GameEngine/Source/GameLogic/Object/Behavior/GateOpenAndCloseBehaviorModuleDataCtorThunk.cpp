@@ -31,25 +31,11 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	ThingRef() : m_ptr(0) {}
-	~ThingRef()
-	{
-		if (m_ptr) {
-			m_ptr->Release_Ref();
-		}
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Snapshot.h
 class Xfer;
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 class Snapshot
 {
@@ -72,10 +58,10 @@ private:
 	int m_dword0C;
 	int m_dword10;
 	AsciiString m_string14;
-	ThingRef m_ref18;
-	ThingRef m_ref1C;
-	ThingRef m_ref20;
-	ThingRef m_ref24;
+	ReferencePtr<RefCountedThing> m_ref18;
+	ReferencePtr<RefCountedThing> m_ref1C;
+	ReferencePtr<RefCountedThing> m_ref20;
+	ReferencePtr<RefCountedThing> m_ref24;
 	std::vector<AsciiString> m_vector28;
 	std::vector<AsciiString> m_vector34;
 	unsigned int m_dword40;

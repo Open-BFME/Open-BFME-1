@@ -27,6 +27,7 @@ public:
  const char *seps606180() const { return *(const char **)((const char *)this + 0x41c); }
 };
 #include "Common/INIException.h"
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
 class RefCountedThing {
 public:
  virtual ~RefCountedThing();
@@ -39,10 +40,6 @@ struct AudioEventInfoRef {
  ~AudioEventInfoRef();
 };
 // The same handle where retail has the release inline (the record's own member).
-struct AudioEventInfoMember {
- RefCountedThing *m_referent;
- ~AudioEventInfoMember() { if (m_referent) m_referent->Release_Ref(); }
-};
 class ModelConditionFlags {
 public:
  unsigned int m_words[10];
@@ -55,7 +52,7 @@ public:
  AnimationSoundInfo(const AudioEventInfoRef &, const AsciiString &, float,
                     const ModelConditionFlags &, const ModelConditionFlags &);
  AsciiString m_animation;
- AudioEventInfoMember m_sound;
+ ReferencePtr<RefCountedThing> m_sound;
  float m_frame;
  ModelConditionFlags m_required;
  ModelConditionFlags m_excluded;

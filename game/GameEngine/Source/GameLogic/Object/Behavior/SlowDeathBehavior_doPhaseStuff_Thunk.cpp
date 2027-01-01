@@ -9,7 +9,7 @@
 // the runtime gate is the module-data byte at +0x1A4.
 //
 // Audio ctor ILT 0x00008E86 -> 0x000B4440 -> helper 0x000B2610 consumes an
-// AudioEventInfoRef: it reads the retained object's name at +8, then binds
+// ReferencePtr: it reads the retained object's name at +8, then binds
 // that ref to AudioEventRTS+8. Older ledger AsciiString spellings describe
 // the same one-word ABI but do not describe this refcounted argument.
 //
@@ -54,23 +54,18 @@ extern WeaponStore *TheWeaponStore;
 class AudioEventInfo {
 public:
     virtual ~AudioEventInfo();
-    long m_refCount;
-    void Release_Ref() {
+    mutable long m_refCount;
+    // A ReferencePtr to a const object counts as well.
+    void Add_Ref() const { InterlockedIncrement(&m_refCount); }
+    void Release_Ref() const {
         if (InterlockedDecrement(&m_refCount) <= 0) delete this;
     }
 };
-struct AudioEventInfoRef {
-    AudioEventInfo *ptr;
-    AudioEventInfoRef(AudioEventInfo *other) : ptr(other) {
-        if (ptr) InterlockedIncrement(&ptr->m_refCount);
-    }
-    ~AudioEventInfoRef() {
-        if (ptr) ptr->Release_Ref();
-    }
-};
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+
 class AudioEventRTS {
 public:
-    AudioEventRTS(const AudioEventInfoRef &, ObjectID);
+    AudioEventRTS(const ReferencePtr<const AudioEventInfo> &, ObjectID);
     ~AudioEventRTS();
 private:
     char storage[0x70];
@@ -138,8 +133,8 @@ void SlowDeathBehavior::doPhaseStuff(SlowDeathPhaseType phase)
     if (listSize > 0) {
         idx = GetGameClientRandomValue(0, listSize - 1, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Behavior\\SlowDeathBehavior.cpp", 568);
         AudioEventInfo **base = d->sounds[phase].begin;
-        AudioEventInfoRef sound = base[idx];
-        if (sound.ptr && TheAudio) {
+        ReferencePtr<const AudioEventInfo> sound = base[idx];
+        if (sound.m_obj && TheAudio) {
             Object *obj = object;
             ObjectID id = obj->id;
             AudioEventRTS event(sound, id);

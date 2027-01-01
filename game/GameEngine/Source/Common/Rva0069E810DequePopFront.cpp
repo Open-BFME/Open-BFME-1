@@ -1,6 +1,8 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // deque pop_front of a 4-byte refcounted handle with 0x80-byte blocks.
 
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *lpAddend);
 
@@ -35,19 +37,6 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 // Finish iterator sits at +0x10 of the deque, so the this pointer is the
 // deque object and fields are at +0x10/+0x14/+0x18/+0x1c.
 
@@ -57,10 +46,10 @@ public:
 	void _M_pop_back_aux();
 
 	char m_pad[0x10];
-	ThingRef *_M_cur;
-	ThingRef *_M_first;
-	ThingRef *_M_last;
-	ThingRef **_M_node;
+	ReferencePtr<RefCountedThing> *_M_cur;
+	ReferencePtr<RefCountedThing> *_M_first;
+	ReferencePtr<RefCountedThing> *_M_last;
+	ReferencePtr<RefCountedThing> **_M_node;
 };
 
 // ?_M_pop_back_aux@Open269E810DequeFull@@QAEXXZ
@@ -69,12 +58,12 @@ void Open269E810DequeFull::_M_pop_back_aux()
 	if (_M_first)
 		_STL::nodePoolDeallocate(_M_first, 0x80);
 
-	ThingRef **node = _M_node - 1;
+	ReferencePtr<RefCountedThing> **node = _M_node - 1;
 	_M_node = node;
-	ThingRef *first = *node;
+	ReferencePtr<RefCountedThing> *first = *node;
 	_M_first = first;
-	ThingRef *last = first + 32;
+	ReferencePtr<RefCountedThing> *last = first + 32;
 	_M_last = last;
 	_M_cur = last - 1;
-	_M_cur->~ThingRef();
+	_M_cur->~ReferencePtr<RefCountedThing>();
 }

@@ -31,6 +31,7 @@ inline void _Construct( Rva0076CEE0Element *destination, const Rva0076CEE0Elemen
 }
 #include <list>
 #include <vector>
+#include "../../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 enum ParticleSystemID { INVALID_PARTICLE_SYSTEM_ID = 0 };
 
@@ -143,8 +144,8 @@ class Rva0076EFF0Counted
 {
 public:
 	virtual ~Rva0076EFF0Counted();
-	void addRef() { ++m_references; }
-	void release() { if( --m_references <= 0 ) delete this; }
+	void Add_Ref() { ++m_references; }
+	void Release_Ref() { if( --m_references <= 0 ) delete this; }
 	int m_references;
 };
 class Rva0076EFF0EffectsHead
@@ -157,25 +158,6 @@ public:
 class Rva0076EFF0Effects : public Rva0076EFF0EffectsHead, public Rva0076EFF0Counted
 {
 };
-class Rva0076EFF0EffectsRef
-{
-public:
-	Rva0076EFF0EffectsRef( const Rva0076EFF0EffectsRef &other ) : m_held( other.m_held )
-	{
-		if( m_held )
-			m_held->addRef();
-	}
-	~Rva0076EFF0EffectsRef()
-	{
-		if( m_held )
-			m_held->release();
-	}
-	Rva0076EFF0Effects *operator->() const { return m_held; }
-
-private:
-	Rva0076EFF0Effects *m_held;
-};
-
 // A frame-timed effect: with a negative first frame it repeats every m_period frames.
 struct Rva0076EFF0Event
 {
@@ -183,7 +165,7 @@ struct Rva0076EFF0Event
 	int m_firstFrame;
 	int m_lastFrame;
 	AsciiString m_boneName;
-	Rva0076EFF0EffectsRef m_effects;
+	ReferencePtr<Rva0076EFF0Effects> m_effects;
 };
 
 struct Rva0076EFF0State

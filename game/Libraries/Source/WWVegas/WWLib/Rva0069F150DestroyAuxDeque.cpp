@@ -2,6 +2,8 @@
 // _STL::__destroy_aux over deque iterators of 4-byte refcounted handles.
 // Block width is 0x80 bytes (32 elements), read from the retail lea.
 
+#include "../../templates/templates_referenceptr.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *lpAddend);
 
@@ -19,19 +21,6 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 namespace _STL
 {
 
@@ -41,10 +30,10 @@ struct __false_type
 
 struct _Deque_iterator
 {
-	ThingRef *_M_cur;
-	ThingRef *_M_first;
-	ThingRef *_M_last;
-	ThingRef **_M_node;
+	ReferencePtr<RefCountedThing> *_M_cur;
+	ReferencePtr<RefCountedThing> *_M_first;
+	ReferencePtr<RefCountedThing> *_M_last;
+	ReferencePtr<RefCountedThing> **_M_node;
 
 	void operator++()
 	{
@@ -73,7 +62,7 @@ void __destroy_aux(_Deque_iterator first, _Deque_iterator last,
 	const __false_type &)
 {
 	for (; first != last; ++first)
-		first._M_cur->~ThingRef();
+		first._M_cur->~ReferencePtr<RefCountedThing>();
 }
 
 }

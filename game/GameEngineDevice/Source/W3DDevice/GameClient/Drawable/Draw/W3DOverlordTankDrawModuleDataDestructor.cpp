@@ -17,23 +17,10 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr) {
-			m_ptr->Release_Ref();
-		}
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 class Xfer;
 
 #include "../../../../../../GameEngine/Include/Common/bfme_module_data_slots.h"
+#include "../../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 class Snapshot
 {
@@ -66,7 +53,7 @@ public:
 
 private:
 	unsigned char m_gap04[4];
-	ThingRef m_ref;
+	ReferencePtr<RefCountedThing> m_ref;
 	unsigned int m_value0C;
 	bool m_enabled;
 	unsigned char m_gap11[3];

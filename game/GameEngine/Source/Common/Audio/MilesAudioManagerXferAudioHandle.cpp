@@ -30,6 +30,7 @@ typedef unsigned int AudioHandle;
 typedef unsigned char UnsignedByte;
 
 #include "../../../../Libraries/Source/xfer/xfer.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *value);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
@@ -93,13 +94,6 @@ public:
 	long m_refCount;
 	char m_pad008[0x34 - 0x08];
 	unsigned char m_flag34;
-};
-
-class AudioInfo006A28D0Ref {
-public:
- AudioInfo006A28D0Ref() : ptr(0) {}
- __forceinline ~AudioInfo006A28D0Ref() { if (ptr) ptr->Release_Ref(); }
- Rva006AInfo *ptr;
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(
@@ -422,7 +416,7 @@ void MilesAudioManager::xferAudioHandle(Xfer &xfer, AudioHandle *handle)
 	{
 		AudioManagerMutex guard(m_mutex);
 		bool accepted;
-		AudioInfo006A28D0Ref info;
+		ReferencePtr<Rva006AInfo> info;
 		AudioEventRTS *event;
 		accepted = rva006A20D0(*handle, &event, &info);
 
@@ -430,7 +424,7 @@ void MilesAudioManager::xferAudioHandle(Xfer &xfer, AudioHandle *handle)
 		{
 			if (event == 0 || event->m_flag45)
 				accepted = false;
-			if (info.ptr != 0 && info.ptr->m_flag34)
+			if (info.m_obj != 0 && info.m_obj->m_flag34)
 				accepted = false;
 		}
 

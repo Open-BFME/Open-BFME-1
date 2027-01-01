@@ -12,6 +12,7 @@
 #include <hash_map>
 
 #include "ascii_string.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 namespace rts
 {
@@ -43,18 +44,6 @@ public:
 
 	long m_refCount;
 	AsciiString m_audioName;
-};
-
-class AudioEventInfoRef
-{
-public:
-	~AudioEventInfoRef(void)
-	{
-		if (m_info)
-			m_info->Release_Ref();
-	}
-
-	AudioEventInfo *m_info;
 };
 
 class AudioManagerMutex
@@ -124,7 +113,7 @@ public:
 	virtual void slot60(); virtual void slot61(); virtual void slot62(); virtual void slot63();
 	virtual void slot64(); virtual void slot65(); virtual void slot66(); virtual void slot67();
 	virtual void slot68(); virtual void slot69();
-	virtual AudioEventInfoRef findAudioEventInfo(const AsciiString *eventName) const;
+	virtual ReferencePtr<AudioEventInfo> findAudioEventInfo(const AsciiString *eventName) const;
 	virtual void addAudioEventInfo(AudioEventInfo *newEvent);
 
 private:
@@ -139,8 +128,8 @@ private:
 void AudioManager::addAudioEventInfo(AudioEventInfo *newEvent)
 {
 	AudioManagerMutex guard(m_mutex);
-	AudioEventInfoRef eventInfo = findAudioEventInfo(&newEvent->m_audioName);
-	if (!eventInfo.m_info)
+	ReferencePtr<AudioEventInfo> eventInfo = findAudioEventInfo(&newEvent->m_audioName);
+	if (!eventInfo.m_obj)
 	{
 		m_allAudioEventInfo[newEvent->m_audioName] = newEvent;
 		m_infoDirty = 0;

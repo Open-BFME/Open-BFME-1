@@ -2450,7 +2450,7 @@ name,address,notes
 ??0AttributeModifierAuraUpdateModuleDataMemberC@@QAE@XZ,0x0003747A,CostModifierUpgradeModuleData retail constructor 0x002D4B30 calls this handle constructor at this+0x70; paired exact destructor calls its destructor at the same offset
 ??0AudioEvent006059F0@@QAE@ABVEventNameRef006059F0@@W4DrawableID@@@Z,0x000B45E0,ILT 0x0000AFBF reaches this body; opaque audio-record constructor consumes counted-info reference and dword drawable ID; complete constructor initializer and unwind decoded in identity_evidence/0x006059f0-x87-close.md
 ??0AudioEventInfoRef@@QAE@ABV0@@Z,0x000B97D0,AudioEventInfoRef one-pointer copy constructor used by the ThingTemplate selector fallback
-??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4ObjectID@@@Z,0x00008E86,route=0x000B4440; SlowDeathBehavior doPhaseStuff passes retained AudioEventInfoRef; ctor helper 0x000B2610 extracts info+8 name then binds ref to AudioEventRTS+8
+??0AudioEventRTS@@QAE@ABV?$ReferencePtr@$$CBVAudioEventInfo@@@@W4ObjectID@@@Z,0x00008E86,route=0x000B4440; SlowDeathBehavior doPhaseStuff passes retained AudioEventInfoRef; ctor helper 0x000B2610 extracts info+8 name then binds ref to AudioEventRTS+8
 ??0AudioEventRTS@@QAE@ABV0@@Z,0x00047B27,Open-BFME5 ILT to the copy constructor body at 0x000B2FB0; used by ?disableRadar@Player@@QAEXXZ and ?enableRadar@Player@@QAEXXZ to take a MiscAudio sound by value
 ??0AudioEventRTS@@QAE@ABVAsciiString@@@Z,0x00025306,single-arg AudioEventRTS ctor ICF-folded onto the two-arg ctor body; GameSpyOpenOverlay call site confirms
 ??0AudioEventRTS@@QAE@ABVAsciiString@@PBUCoord3D@@H@Z,0x0004941D,Open-BFME5 positional AudioEventRTS constructor ILT used by ScriptActions doPlaySoundEffectAt

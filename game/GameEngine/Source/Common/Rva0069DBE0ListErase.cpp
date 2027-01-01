@@ -2,6 +2,8 @@
 // STLport list::erase(iterator) of a 4-byte refcounted handle: unlink the
 // node, Release_Ref the payload, free the 12-byte node, return next via sret.
 
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *lpAddend);
 
@@ -36,25 +38,12 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 class ListNode
 {
 public:
 	ListNode *m_next;
 	ListNode *m_prev;
-	ThingRef m_value;
+	ReferencePtr<RefCountedThing> m_value;
 };
 
 class ListIterator
@@ -73,7 +62,7 @@ ListIterator __stdcall erase_Open269DBE0(ListNode *node)
 	ListNode *prev = node->m_prev;
 	prev->m_next = next;
 	next->m_prev = prev;
-	node->m_value.~ThingRef();
+	node->m_value.~ReferencePtr<RefCountedThing>();
 	_STL::nodePoolDeallocate(node, 12);
 	return ListIterator(next);
 }

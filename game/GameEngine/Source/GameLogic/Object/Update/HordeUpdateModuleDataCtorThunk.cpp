@@ -10,7 +10,7 @@
 // Shape: `class HordeUpdateModuleData : public Snapshot`. Snapshot supplies
 // the single vptr store (root polymorphic, own vtable stored directly -- a
 // constructor never elides its vptr store the way a derived destructor can).
-// Three ThingRef members at +0x08/+0x0C/+0x10 default-construct to a zeroed
+// Three ReferencePtr<RefCountedThing> members at +0x08/+0x0C/+0x10 default-construct to a zeroed
 // pointer with no call (their non-trivial destructors are what gives this
 // ctor its EH unwind frame, matching retail's SEH prologue). Two AsciiString
 // sub-objects at +0x14/+0x18 default-construct their internal pointer to
@@ -39,21 +39,6 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	ThingRef() : m_ptr(0) {}
-	~ThingRef()
-	{
-		if (m_ptr) {
-			m_ptr->Release_Ref();
-		}
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
 class AsciiString
 {
@@ -71,6 +56,7 @@ private:
 class Xfer;
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 class Snapshot
 {
@@ -90,9 +76,9 @@ public:
 
 private:
 	unsigned char m_gap0[4];
-	ThingRef m_ref0;
-	ThingRef m_ref1;
-	ThingRef m_ref2;
+	ReferencePtr<RefCountedThing> m_ref0;
+	ReferencePtr<RefCountedThing> m_ref1;
+	ReferencePtr<RefCountedThing> m_ref2;
 	AsciiString m_name0;
 	AsciiString m_name1;
 	bool m_rubOffRadius;

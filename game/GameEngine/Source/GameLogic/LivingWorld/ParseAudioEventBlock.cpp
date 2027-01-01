@@ -11,6 +11,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 #include "../../../Include/Common/FieldParse.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement( long volatile *lpAddend );
 
@@ -44,18 +45,6 @@ public:
 	long m_refCount;
 };
 
-class BfmeReleaseHolder
-{
-public:
-	BfmeReleaseHolder() : m_ptr( 0 ) {}
-	~BfmeReleaseHolder()
-	{
-		if( m_ptr )
-			m_ptr->Release_Ref();
-	}
-	RefCountedThing *m_ptr;
-};
-
 class Rva003B7740
 {
 public:
@@ -64,7 +53,7 @@ public:
 
 private:
 	void *m_pad;
-	BfmeReleaseHolder m_hold;
+	ReferencePtr<RefCountedThing> m_hold;
 	bool m_summaryEvent;
 };
 

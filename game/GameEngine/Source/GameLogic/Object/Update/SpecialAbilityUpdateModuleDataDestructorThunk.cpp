@@ -22,20 +22,6 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr) {
-			m_ptr->Release_Ref();
-		}
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 class AudioEventRTS
 {
 public:
@@ -46,6 +32,7 @@ private:
 };
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 class SpecialAbilityUpdateModuleDataBase
 {
@@ -72,7 +59,7 @@ private:
 	AudioEventRTS m_prepSoundLoop;
 	AudioEventRTS m_triggerSound;
 	unsigned char m_gap0[0x0c];
-	ThingRef m_ref;
+	ReferencePtr<RefCountedThing> m_ref;
 	unsigned char m_gap1[0x08];
 	AsciiString m_string0;
 	AsciiString m_string1;

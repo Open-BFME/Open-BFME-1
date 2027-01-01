@@ -6,6 +6,7 @@
 
 #include "../../Include/Common/bfme_table_slot.h"
 #include "../../Include/Common/bfme_deleting_body.h"
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
 BFME_DELETING_BODY( Rva003850F0Deleting, "?m@Gen_00383f60@@QAEXXZ" )
 extern "C" void __identifier( "?destroy@?$Rva003850F0Deleting@$0A@@@QAEPAXI@Z" )() throw( ... );
 
@@ -34,18 +35,6 @@ protected:
 
 namespace {
 
-class Rva00476440RefPtr
-{
-public:
-	~Rva00476440RefPtr()
-	{
-		if( m_ptr )
-			m_ptr->Release_Ref();
-	}
-private:
-	Mem004CRefCounted *m_ptr;
-};
-
 }
 
 #pragma comment(linker, "/alternatename:??1Mem0001FD66@@QAE@XZ=?j_0001fd66@@YAXXZ")
@@ -61,7 +50,7 @@ class __declspec(novtable) Rva00476440 : public Inner010EAD58
 public:
 	virtual ~Rva00476440();
 	char m_pad[ 4 ];
-	Rva00476440RefPtr m_ref;		// +0x8
+	ReferencePtr<Mem004CRefCounted> m_ref;		// +0x8
 	Mem0001FD66 m_tail;			// +0xC
 };
 

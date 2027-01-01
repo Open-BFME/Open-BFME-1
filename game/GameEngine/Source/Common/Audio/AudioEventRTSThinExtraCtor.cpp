@@ -4,8 +4,8 @@
 // (ILT 0x0004A86D) after the member zeros.
 //   extra       0x000B2D90 101B  (counted reference)
 //   positional  0x000B2F00 133B  (counted reference)
-//   ObjectID    0x000B4440 141B  (AudioEventInfoRef overload; caller-proven)
-//   DrawableID  0x000B45E0 141B  (counted reference)
+//   ObjectID    0x000B4440 141B  (ReferencePtr<const AudioEventInfo>)
+//   DrawableID  0x000B45E0 141B  (ReferencePtr<const AudioEventInfo>)
 //   LivingWorld 0x000B4780 145B  (counted reference)
 
 #include "ascii_string.h"
@@ -14,6 +14,11 @@
 // initFromName declaration uses AsciiString for this word. At RVA 0x000B2610
 // the helper reads the name at info+8 and binds the counted reference.
 struct AudioEventInfoRef { void *ptr; };
+
+// Retail's thunk table confirms this type for the ObjectID and DrawableID overloads. It fits neither
+// the class above nor this one for the other three, so more than this type is open there.
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
 
 #include "../../../Include/Common/ObjectID.h"
 
@@ -49,8 +54,8 @@ class AudioEventRTS
 public:
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, int extra);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, const Coord3D *positionOfAudio, int extra);
-	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
-	AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID);
+	AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, ObjectID ownerID);
+	AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, DrawableID drawableID);
 	AudioEventRTS(const AudioEventInfoRef &eventInfo, LivingWorldID ownerID);
 	virtual ~AudioEventRTS();
 	void initFromName(const AsciiString &eventName);
@@ -91,8 +96,7 @@ AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, const Coord3D *
 	m_flag40 = 1;
 }
 
-// ??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4ObjectID@@@Z
-AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID)
+AudioEventRTS::AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, ObjectID ownerID)
 {
     // Keep the established helper's source-local spelling and pin. Its argument
     // is the same one-pointer ref ABI; the helper dereferences it as info+8.
@@ -109,8 +113,7 @@ AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerI
 		reinterpret_cast<char *>(&pos) + 0x1C));
 }
 
-// object-symbol=??0AudioEventRTS@@QAE@ABUAudioEventInfoRef@@W4DrawableID@@@Z
-AudioEventRTS::AudioEventRTS(const AudioEventInfoRef &eventInfo, DrawableID drawableID)
+AudioEventRTS::AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, DrawableID drawableID)
 {
 	initFromName(reinterpret_cast<const AsciiString &>(eventInfo));
 	m_objectID = static_cast<unsigned int>(drawableID);

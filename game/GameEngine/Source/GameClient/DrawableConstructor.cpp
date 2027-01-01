@@ -72,6 +72,7 @@ class ModuleData;
 class Xfer;
 
 #include "../../Include/Common/Enums/DrawableStatus.h"
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
 
 enum ModuleType
 {
@@ -271,24 +272,12 @@ class RefTarget00418DA0
 public:
 	virtual ~RefTarget00418DA0();
 	long m_04;
-	void release()
+	void Release_Ref()
 	{
 		long count = InterlockedDecrement(&m_04);
 		if (count <= 0)
 			delete this;
 	}
-};
-
-class RefHolder00418DA0
-{
-public:
-	RefHolder00418DA0() : p(0) {}
-	~RefHolder00418DA0()
-	{
-		if (p)
-			p->release();
-	}
-	RefTarget00418DA0 *p;
 };
 
 // The five-dword block at +0x23C; its constructor sets the first field to -1.
@@ -371,7 +360,7 @@ private:
 	UnsignedInt m_id;
 	Drawable *m_nextDrawable;
 	Drawable *m_prevDrawable;
-	RefHolder00418DA0 m_10c;
+	ReferencePtr<RefTarget00418DA0> m_10c;
 	UnsignedInt m_status;
 	UnsignedInt m_tintStatus;
 	UnsignedInt m_prevTintStatus;

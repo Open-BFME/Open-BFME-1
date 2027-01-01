@@ -8,6 +8,8 @@
 // chaining to the base destructor S4Owner::~S4Owner (0x00464E20 via ILT)
 // (0x00021FC1).
 
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 extern void *g_rva012F49D0;					// retail 0x012F49D0
 
 class Rva005225F0RefCounted
@@ -24,18 +26,6 @@ protected:
 	int m_refs;
 };
 
-class Rva005225F0RefPtr
-{
-public:
-	~Rva005225F0RefPtr()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-	Rva005225F0RefCounted *m_ptr;
-};
-
 class S4Owner
 {
 public:
@@ -49,8 +39,8 @@ public:
 
 private:
 	char m_unreconstructed04[ 0x3c - 0x04 ];
-	Rva005225F0RefPtr m_ptr3c;
-	Rva005225F0RefPtr m_ptr40;
+	ReferencePtr<Rva005225F0RefCounted> m_ptr3c;
+	ReferencePtr<Rva005225F0RefCounted> m_ptr40;
 };
 
 // ??1Rva005225F0@@UAE@XZ

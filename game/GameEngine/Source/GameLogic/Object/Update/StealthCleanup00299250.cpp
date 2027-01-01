@@ -1,10 +1,12 @@
 // Retail 0x00299250: stealth state cleanup and conditional audio notification.
 // Address-derived module owner; offsets read directly from retail.
-struct AudioEventInfoRef { void* ptr; };
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
+
 #include "../../../../Include/Common/ObjectID.h"
 class AudioEventRTS {
 public:
- AudioEventRTS(const AudioEventInfoRef&,ObjectID);
+ AudioEventRTS(const ReferencePtr<const AudioEventInfo>&,ObjectID);
  ~AudioEventRTS();
  void* vtable; char data[108];
 };
@@ -32,7 +34,7 @@ static inline AudioDispatch00299250 *localTheAudio()
 {
 	return (AudioDispatch00299250 *)TheAudio;
 }
-struct Config00299250 { char pad00[0x20]; AudioEventInfoRef at20; };
+struct Config00299250 { char pad00[0x20]; ReferencePtr<const AudioEventInfo> at20; };
 class StealthCleanup00299250 { public: void apply(); char pad00[4]; Config00299250* at04; Object* at08; char pad0c[0x18]; int at24; int at28; int at2c; unsigned at30; };
 extern "C" void __cdecl __identifier("?j_0002ae23@@YAXXZ")();
 extern "C" void __cdecl __identifier("?j_000272af@@YAXXZ")();
@@ -52,7 +54,7 @@ void StealthCleanup00299250::apply() {
   (stealth->*update.member)();
   object->clearStatus(STATUS18);
   object->bfmeApplySpecialModelCondition(5,0,1);
-  if(config->at20.ptr) {
+  if(config->at20.m_obj) {
    ObjectID id=object->m_id;
    AudioEventRTS audio(config->at20,id);
    localTheAudio()->add(&audio);

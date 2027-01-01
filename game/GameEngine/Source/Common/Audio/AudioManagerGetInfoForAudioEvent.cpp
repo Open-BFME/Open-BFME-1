@@ -1,6 +1,7 @@
 // cl: /O2 /Ob1 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc /Iinputs/reference/shims/stringinline
 
 #include "StringInline.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *value);
@@ -17,18 +18,6 @@ public:
 	}
 
 	long m_refCount;
-};
-
-class AudioEventInfoRef
-{
-public:
-	~AudioEventInfoRef(void)
-	{
-		if (m_info)
-			m_info->Release_Ref();
-	}
-
-	AudioEventInfo *m_info;
 };
 
 class AudioEventRTS
@@ -94,7 +83,7 @@ public:
 	virtual void slot60(); virtual void slot61(); virtual void slot62(); virtual void slot63();
 	virtual void slot64(); virtual void slot65(); virtual void slot66(); virtual void slot67();
 	virtual void slot68(); virtual void slot69();
-	virtual AudioEventInfoRef findAudioEventInfo(const AsciiString *eventName) const;
+	virtual ReferencePtr<AudioEventInfo> findAudioEventInfo(const AsciiString *eventName) const;
 
 	virtual void getInfoForAudioEvent(const AudioEventRTS *eventToFindAndFill) const;
 
@@ -113,8 +102,8 @@ void AudioManager::getInfoForAudioEvent(const AudioEventRTS *eventToFindAndFill)
 	if (eventToFindAndFill->getAudioEventInfo())
 		return;
 
-	AudioEventInfoRef eventInfo = findAudioEventInfo(&eventToFindAndFill->m_eventName);
-	typedef void (AudioEventRTS::*SetAudioEventInfo)(AudioEventInfoRef *);
+	ReferencePtr<AudioEventInfo> eventInfo = findAudioEventInfo(&eventToFindAndFill->m_eventName);
+	typedef void (AudioEventRTS::*SetAudioEventInfo)(ReferencePtr<AudioEventInfo> *);
 	union SetAudioEventInfoBits
 	{
 		void (*freeFunction)(void);

@@ -3,6 +3,8 @@
 // inlined Release_Ref, free each 12-byte node, then relink the sentinel
 // to itself.
 
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *lpAddend);
 
@@ -37,25 +39,13 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	RefCountedThing *m_ptr;
-
-	~ThingRef()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/Babylon/list.h
 class ListNode
 {
 public:
 	ListNode *m_next;
 	ListNode *m_prev;
-	ThingRef m_value;
+	ReferencePtr<RefCountedThing> m_value;
 };
 
 class Open269E7A0List
@@ -75,7 +65,7 @@ void Open269E7A0List::clear()
 	{
 		ListNode *cur = node;
 		node = node->m_next;
-		cur->m_value.~ThingRef();
+		cur->m_value.~ReferencePtr<RefCountedThing>();
 		_STL::nodePoolDeallocate(cur, 12);
 		sentinel = m_node;
 	}

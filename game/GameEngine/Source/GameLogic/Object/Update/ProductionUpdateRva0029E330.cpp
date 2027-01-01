@@ -62,10 +62,12 @@ typedef BitFlags<320> ModelConditionFlags;
 class NameKeyGenerator { public: NameKeyType nameToKey(const char *); };
 extern NameKeyGenerator *TheNameKeyGenerator;
 
-struct AudioEventInfoRef { void *value; };
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
+
 class AudioEventRTS {
 public:
-  AudioEventRTS(const AudioEventInfoRef &, ObjectID);
+  AudioEventRTS(const ReferencePtr<const AudioEventInfo> &, ObjectID);
   AudioEventRTS(const AudioEventRTS &);
   virtual ~AudioEventRTS();
   AudioEventRTS &operator=(const AudioEventRTS &);
@@ -215,7 +217,7 @@ struct DoorInfo { unsigned m_doorOpenedFrame, m_doorWaitOpenFrame, m_doorClosedF
 
 struct ProductionUpdateModuleData {
   char m_unmodelled_00[8]; int m_numDoorAnimations; char m_unmodelled_0c[0x18 - 0xc]; unsigned m_constructionCompleteDuration; char m_unmodelled_1c[0x30 - 0x1c]; bool m_noExperience; char m_unmodelled_31[3];
-  unsigned m_unsigned34, m_unsigned38; bool m_bool3c; bool m_bool3d; char m_unmodelled_3e[2]; AsciiString m_name40; AudioEventInfoRef m_sound44;
+  unsigned m_unsigned34, m_unsigned38; bool m_bool3c; bool m_bool3d; char m_unmodelled_3e[2]; AsciiString m_name40; ReferencePtr<const AudioEventInfo> m_sound44;
 };
 class Rva0029C380 { public: Rva0029C380Record *m0029C380(); };
 class BfmeThingFEA { public: void bfmeGoFEA(void *); };
@@ -264,7 +266,7 @@ UpdateSleepTime ProductionUpdate::update()
 			else
 				us->clearModelConditionState( 299 );
 		}
-		if( d->m_sound44.value )
+		if( d->m_sound44.m_obj )
 		{
 			if( us->getControllingPlayer()->getProductionTimeChangePercent( d->m_name40 ) < 0.0f && !( us->m_flag344 & 1 ) && !( us->m_status & 4 ) )
 			{

@@ -213,10 +213,13 @@ struct AudioEventInfoRef : public Rva00087750Ref
 {
 };
 
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
+
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
+	AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, ObjectID ownerID);
 	~AudioEventRTS();
 
 private:
@@ -412,7 +415,8 @@ void GettingBuiltBehavior::rva001FECD0(Bool alreadyPaid)
 		}
 		if (sound.m_ptr != 0)
 		{
-			AudioEventRTS audioEvent(sound, object->getID());
+			AudioEventRTS audioEvent(
+				reinterpret_cast<const ReferencePtr<const AudioEventInfo> &>(sound), object->getID());
 			m_audioHandle = TheAudio->addAudioEvent(&audioEvent);
 		}
 	}

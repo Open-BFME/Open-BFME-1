@@ -53,23 +53,18 @@ extern WeaponStore *TheWeaponStore;
 class AudioEventInfo {
 public:
     virtual ~AudioEventInfo();
-    long m_refCount;
-    void Release_Ref() {
+    mutable long m_refCount;
+    // A ReferencePtr to a const object counts as well.
+    void Add_Ref() const { InterlockedIncrement(&m_refCount); }
+    void Release_Ref() const {
         if (InterlockedDecrement(&m_refCount) <= 0) delete this;
     }
 };
-struct AudioEventInfoRef {
-    AudioEventInfo *ptr;
-    AudioEventInfoRef(AudioEventInfo *other) : ptr(other) {
-        if (ptr) InterlockedIncrement(&ptr->m_refCount);
-    }
-    ~AudioEventInfoRef() {
-        if (ptr) ptr->Release_Ref();
-    }
-};
+#include "../../../../../Libraries/Source/templates/templates_referenceptr.h"
+
 class AudioEventRTS {
 public:
-    AudioEventRTS(const AudioEventInfoRef &, ObjectID);
+    AudioEventRTS(const ReferencePtr<const AudioEventInfo> &, ObjectID);
     ~AudioEventRTS();
 private:
     char storage[0x70];
@@ -144,8 +139,8 @@ void Rva00200DF0::onDie(const DamageInfo *damageInfo)
     listSize=d->sounds.size();
     if(listSize>0) {
         idx=GetGameLogicRandomValue(0,listSize-1,"F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\Object\\Behavior\\InstantDeathBehavior.cpp",169);
-        AudioEventInfoRef sound=d->sounds[idx];
-        if(sound.ptr && TheAudio) {
+        ReferencePtr<const AudioEventInfo> sound=d->sounds[idx];
+        if(sound.m_obj && TheAudio) {
             Object *obj = getObject();
             ObjectID id = obj->id;
             AudioEventRTS event(sound,id);

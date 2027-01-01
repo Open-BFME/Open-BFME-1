@@ -4,6 +4,7 @@
 // sound if it is playing, then releases it and the name.
 
 #include "Common/AsciiString.h"
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 // Retail releases the string directly through StringBase at 0x00887940.
 inline AsciiString::~AsciiString()
@@ -44,18 +45,6 @@ public:
 	unsigned int getPlayingHandle() const
 	{
 		return m_playingHandle;
-	}
-};
-
-class SoundEvent
-{
-public:
-	Rva00087750Counted *m_sound;
-
-	__forceinline ~SoundEvent()
-	{
-		if (m_sound != 0)
-			m_sound->Release_Ref();
 	}
 };
 
@@ -105,7 +94,7 @@ public:
 	{
 		if (TheAudioClientUpdate != 0 && static_cast<unsigned int>(m_playState) >= 5)
 		{
-			if (m_sound.m_sound != 0 && m_sound.m_sound->getPlayingHandle() == 0)
+			if (m_sound.m_obj != 0 && m_sound.m_obj->getPlayingHandle() == 0)
 				TheAudioClientUpdate->startAudio(1, 1, 0);
 			else
 				TheAudioClientUpdate->removeAudioEvent(m_playState);
@@ -119,7 +108,7 @@ public:
 
 	AsciiString m_name;
 	unsigned char m_position[0xc];
-	SoundEvent m_sound;
+	ReferencePtr<Rva00087750Counted> m_sound;
 	unsigned int m_flags;
 	unsigned char m_zoomRegion[0x10];
 	int m_playState;

@@ -3,6 +3,8 @@
 // behind the heap sentinel, run the inlined Release_Ref destructor, free
 // the 12-byte node.
 
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(
 	long volatile *lpAddend);
 
@@ -37,26 +39,13 @@ public:
 	long m_refCount;
 };
 
-class ThingRef
-{
-public:
-	~ThingRef()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-private:
-	RefCountedThing *m_ptr;
-};
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Tools/Babylon/list.h
 class ListNode
 {
 public:
 	ListNode *m_next;
 	ListNode *m_prev;
-	ThingRef m_value;
+	ReferencePtr<RefCountedThing> m_value;
 };
 
 class Open269DC90List
@@ -75,6 +64,6 @@ void Open269DC90List::pop_back()
 	ListNode *prev = node->m_prev;
 	prev->m_next = next;
 	next->m_prev = prev;
-	node->m_value.~ThingRef();
+	node->m_value.~ReferencePtr<RefCountedThing>();
 	_STL::nodePoolDeallocate(node, 12);
 }

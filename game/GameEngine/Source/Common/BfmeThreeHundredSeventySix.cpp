@@ -13,15 +13,13 @@ class GameLogic;
 // reads it through a local view holding only the frame stamp.
 extern GameLogic *TheGameLogic;
 
-struct AudioEventInfoRef
-{
-	void *m_bfmeData;
-};
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+class AudioEventInfo;
 
 class AudioEventRTS
 {
 public:
-	AudioEventRTS(const AudioEventInfoRef &eventInfo, ObjectID ownerID);
+	AudioEventRTS(const ReferencePtr<const AudioEventInfo> &eventInfo, ObjectID ownerID);
 	~AudioEventRTS();
 	unsigned char m_bfmeTail[0x70];
 };
@@ -72,9 +70,9 @@ public:
 struct BfmeSoundSetYD
 {
 	unsigned char m_bfmeHead[0x18];
-	AudioEventInfoRef m_bfmeEventName;
+	ReferencePtr<const AudioEventInfo> m_bfmeEventName;
 	unsigned char m_bfmeGap[4];
-	AudioEventInfoRef m_bfmeEventNameTwo;
+	ReferencePtr<const AudioEventInfo> m_bfmeEventNameTwo;
 };
 
 struct BfmeOwnerYD
@@ -132,7 +130,7 @@ void BfmeThingYD::bfmeSetYD(int what)
 	switch (what)
 	{
 	case 0:
-		if (soundSet->m_bfmeEventName.m_bfmeData != 0)
+		if (soundSet->m_bfmeEventName.m_obj != 0)
 		{
 			ObjectID ownerID = owner->m_bfmeOwnerID;
 			AudioEventRTS event(soundSet->m_bfmeEventName, ownerID);
@@ -142,7 +140,7 @@ void BfmeThingYD::bfmeSetYD(int what)
 		}
 		goto setNotPlaying;
 	case 2:
-		if (soundSet->m_bfmeEventNameTwo.m_bfmeData != 0)
+		if (soundSet->m_bfmeEventNameTwo.m_obj != 0)
 		{
 			ObjectID ownerID = owner->m_bfmeOwnerID;
 			AudioEventRTS event(soundSet->m_bfmeEventNameTwo, ownerID);

@@ -3,6 +3,8 @@
 // defined there.  A TU-local alias onto the row at that address (its ?j_ ILT
 // stub where the address holds one, which is the spelling retail's REL32
 // encodes) adds no code; tools/alias_guard.py judges each pair `ok`.
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
+
 #pragma comment(linker, "/alternatename:??1BfmeElemN@@QAE@XZ=?j_000295ff@@YAXXZ")
 // Two counted clears: the span is recomputed on every pass, so it is the
 // condition of a for loop, and the unsigned compares make the index unsigned
@@ -175,7 +177,7 @@ class BfmeRefN
 public:
 	virtual ~BfmeRefN(void);
 
-	void bfmeRelease(void)
+	void Release_Ref(void)
 	{
 		if (InterlockedDecrement(&m_bfmeRefCount) <= 0)
 			delete this;
@@ -185,19 +187,6 @@ private:
 	long m_bfmeRefCount;
 };
 
-class BfmeRefHandleN
-{
-public:
-	~BfmeRefHandleN(void)
-	{
-		if (m_bfmeRef)
-			m_bfmeRef->bfmeRelease();
-	}
-
-private:
-	BfmeRefN *m_bfmeRef;
-};
-
 class Gen_0060B470 : public AsciiString
 {
 public:
@@ -205,8 +194,8 @@ public:
 	void bfmeClear(void);
 
 private:
-	BfmeRefHandleN m_bfmeRefA;				// +0x04
-	BfmeRefHandleN m_bfmeRefB;				// +0x08
+	ReferencePtr<BfmeRefN> m_bfmeRefA;				// +0x04
+	ReferencePtr<BfmeRefN> m_bfmeRefB;				// +0x08
 	BfmeVecN m_bfmeVector;					// +0x0C
 };
 

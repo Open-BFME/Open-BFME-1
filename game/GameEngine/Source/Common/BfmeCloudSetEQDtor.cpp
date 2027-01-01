@@ -14,6 +14,7 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *lpAddend);
 
 #include "ascii_string.h"
+#include "../../../Libraries/Source/templates/templates_referenceptr.h"
 
 class BfmeThingEQ
 {
@@ -27,18 +28,6 @@ public:
 	}
 
 	long m_refCount;
-};
-
-class BfmeThingRefEQ
-{
-public:
-	~BfmeThingRefEQ()
-	{
-		if (m_ptr)
-			m_ptr->Release_Ref();
-	}
-
-	BfmeThingEQ *m_ptr;
 };
 
 class BfmeCloudSetEQ
@@ -72,9 +61,9 @@ public:
 	AsciiString m_s0B4;
 	AsciiString m_s0B8;
 	unsigned int m_at0BC[10];		// +0x0BC..+0x0E0
-	BfmeThingRefEQ m_r0E4;
-	BfmeThingRefEQ m_r0E8;
-	BfmeThingRefEQ m_r0EC;
+	ReferencePtr<BfmeThingEQ> m_r0E4;
+	ReferencePtr<BfmeThingEQ> m_r0E8;
+	ReferencePtr<BfmeThingEQ> m_r0EC;
 	AsciiString m_s0F0;
 	AsciiString m_s0F4;
 	unsigned int m_at0F8[8];		// +0x0F8..+0x114

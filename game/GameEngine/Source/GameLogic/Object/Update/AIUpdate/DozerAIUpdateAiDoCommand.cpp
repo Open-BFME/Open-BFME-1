@@ -1536,6 +1536,7 @@ struct ObjectStatusMask : public _STL::_Base_bitset<4>
 };
 
 #include "../../../../../Include/Common/Enums/BodyDamageType.h"
+#include "../../../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 
 
@@ -1644,18 +1645,11 @@ public:
 	void Release_Ref();
 };
 
-class Rva0036CA00Str
-{
-public:
-	~Rva0036CA00Str() { if (m_ref) m_ref->Release_Ref(); }
-	OpaqueRefCounted *m_ref;
-};
-
 class Rva002390CB
 {
 public:
 	int m_0;
-	Rva0036CA00Str m_4;
+	ReferencePtr<OpaqueRefCounted> m_4;
 };
 
 class GameTextInterface

@@ -6,6 +6,7 @@
 #include "Common/Money.h"
 #include "Common/NameKeyGenerator.h"
 #include <vector>
+#include "../../../../Libraries/Source/templates/templates_referenceptr.h"
 
 template <class CharT> class Rva000E27A0StringBase
 {
@@ -76,24 +77,12 @@ class Rva000E27A0SoundRef
 {
 public:
 	virtual ~Rva000E27A0SoundRef();
-	void releaseAtRva000E27A0()
+	void Release_Ref()
 	{
 		if (InterlockedDecrement(&m_refCount) <= 0)
 			delete this;
 	}
 	volatile long m_refCount;
-};
-
-class Rva000E27A0SoundSlot
-{
-public:
-	~Rva000E27A0SoundSlot()
-	{
-		if (m_object != 0)
-			m_object->releaseAtRva000E27A0();
-	}
-
-	Rva000E27A0SoundRef *m_object;
 };
 
 // The shared PlayerTemplate header keeps Zero Hour field order; this view uses BFME offsets.
@@ -138,9 +127,9 @@ private:
 	Rva000E27A0StringView m_at_0e4;                              // +0x0e4
 	Rva000E27A0Object0E8 m_at_0e8;                               // +0x0e8
 	Rva000E27A0Object0E8 m_at_0f4;                               // +0x0f4
-	Rva000E27A0SoundSlot m_at_100;                               // +0x100
-	Rva000E27A0SoundSlot m_at_104;                               // +0x104
-	Rva000E27A0SoundSlot m_at_108;                               // +0x108
+	ReferencePtr<Rva000E27A0SoundRef> m_at_100;                               // +0x100
+	ReferencePtr<Rva000E27A0SoundRef> m_at_104;                               // +0x104
+	ReferencePtr<Rva000E27A0SoundRef> m_at_108;                               // +0x108
 	Rva000E27A0StringView m_at_10c;                              // +0x10c
 	Rva000E27A0StringView m_at_110;                              // +0x110
 	Rva000E27A0StringView m_at_114;                              // +0x114
