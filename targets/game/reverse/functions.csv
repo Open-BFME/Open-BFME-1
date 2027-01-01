@@ -13594,7 +13594,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABDCEC,519,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitIf@CCompiler@D3DXShader@@IAEJPAVCNode@2@I00@Z,,0x00A4988D,3307,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitInst@CCompiler@D3DXShader@@IAEJPAVCNode@2@KPAI11K@Z,,0x00A46F29,2069,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?EmitInst@CShaderProgram@D3DXShader@@IAEJK@Z,,0x00ABD2CF,254,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitInstComplex@CShaderProgram@D3DXShader@@IAEJKPAII000IKKK@Z,,0x00ABD48B,484,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitInstScalar@CShaderProgram@D3DXShader@@IAEJKPAI0IIKH@Z,,0x00ABE961,477,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitInstruction@CAssembler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A42904,1914,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?GetOutputs@CInstruction@D3DXShader@@QAEIIPAPAI@Z,,0x00A6B580,119,game/Libraries/Source/D3DX9/CInstructionAndStringBuf.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Initialize@CInstruction@D3DXShader@@QAEJPAV12@@Z,,0x00A6B4E1,159,game/Libraries/Source/D3DX9/CInstructionAndStringBuf.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Token@CAssembler@D3DXShader@@IAEHXZ,,0x00A43B2B,220,game/Libraries/Source/D3DX9/CAssemblerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitInst@CShaderProgram@D3DXShader@@IAEJK@Z,,0x00ABD2CF,254,game/Libraries/Source/D3DX9/CShaderProgramMethods3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

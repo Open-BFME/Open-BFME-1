@@ -7,14 +7,50 @@
 
 namespace D3DXShader
 {
+	struct CNode
+	{
+		unsigned int m_pad00;
+		unsigned int m_Type;       // +0x04
+		unsigned int m_pad08[0x0E];
+		const char *m_szFile;      // +0x40
+		unsigned int m_uLine;      // +0x44
+	};
+
 	class CInstruction
 	{
 	public:
-		unsigned int m_pad00[2];    // 0x00..0x07
+		unsigned int m_uFlags;      // 0x00
+		unsigned int m_pad04;       // 0x04
 		unsigned int *m_puSrc;      // 0x08
+		unsigned int m_pad0C;       // 0x0C
+		unsigned int *m_puDst;      // 0x10
+		unsigned int m_pad14[0x0A]; // 0x14..0x3B
+		CNode *m_pNode;             // 0x3C
 	};
 
-	class CVar;
+	class CVar
+	{
+	public:
+		unsigned int m_pad00;
+		unsigned int m_uType;       // 0x04
+	};
+
+	class IValidator
+	{
+	public:
+		virtual void Vt0() = 0;
+		virtual void Vt1() = 0;
+		virtual void Vt2() = 0;
+		virtual void Vt3() = 0;
+		virtual long __stdcall Validate(const char *szFile, unsigned int uLine, unsigned int *puCode, unsigned int uCount) = 0; // 0x10
+	};
+
+	struct SDebugEntry
+	{
+		unsigned int m_u00;
+		unsigned int m_u04;
+		unsigned int m_u08[4];
+	};
 
 	class CShaderProgram
 	{
@@ -44,22 +80,44 @@ namespace D3DXShader
 		virtual void Vt22() = 0; // 0x58
 		virtual void Vt23() = 0; // 0x5C
 		virtual long GetVarSrc(CVar *pVar, unsigned int *puReg, unsigned int *puMod); // 0x60
+		virtual void Vt25() = 0; // 0x64
+		virtual void Vt26() = 0; // 0x68
+		virtual long AllocTemp(unsigned int uPool, unsigned int *puOut, unsigned int uCount, unsigned int uA, unsigned int uB); // 0x6C
 
 	protected:
+		long Emit(unsigned long uTok);
 		long EmitInst(unsigned long uOp);
+		long EmitInstComplex(unsigned long uOp, unsigned int *puDst, unsigned int uDstCount, unsigned int *puSrc0, unsigned int *puSrc1, unsigned int *puSrc2, unsigned int uSrcCount, unsigned long uA, unsigned long uB, unsigned long uC);
 		long ValidateInst();
+		long EmitNRM();
 		long EmitLOOP_INC();
 		long Assure(unsigned int uAdd);
 
 	private:
 		unsigned int m_pad04[4];          // 0x04..0x13
 		CVar **m_ppVars;                  // 0x14
-		unsigned int m_pad18[0x32];       // 0x18..0xDF
+		unsigned int m_pad18[0x1C];       // 0x18..0x87
+		unsigned int m_uRegType;          // 0x88
+		unsigned int m_pad8C[0x0E];       // 0x8C..0xC3
+		unsigned int m_uFlags;            // 0xC4
+		unsigned int m_padC8;             // 0xC8
+		int m_bError;                     // 0xCC
+		unsigned int m_padD0[3];          // 0xD0..0xDB
+		unsigned int m_uPool;             // 0xDC
 		CInstruction *m_pCurInst;         // 0xE0
-		unsigned int m_padE4[2];          // 0xE4..0xEB
+		unsigned int m_uLine;             // 0xE4
+		unsigned int m_padE8;             // 0xE8
 		unsigned int *m_puCode;           // 0xEC
 		unsigned int m_uCodeLen;          // 0xF0
 		unsigned int m_uCodeCap;          // 0xF4
+		unsigned int m_uInstStart;        // 0xF8
+		unsigned int m_uValidated;        // 0xFC
+		unsigned int m_pad100;            // 0x100
+		SDebugEntry *m_pDebug;            // 0x104
+		unsigned int m_uDebugCount;       // 0x108
+		unsigned int m_uDebugCap;         // 0x10C
+		unsigned int m_pad110[0x16];      // 0x110..0x167
+		IValidator *m_pValidator;         // 0x168
 	};
 
 	long CShaderProgram::EmitLOOP_INC()
@@ -102,6 +160,31 @@ namespace D3DXShader
 			m_puCode = puNew;
 			m_uCodeCap = uCap;
 		}
+		return 0;
+	}
+
+	long CShaderProgram::EmitInst(unsigned long uOp)
+	{
+		if ((m_uFlags & 1) && m_pDebug)
+		{
+			if (m_uDebugCount >= m_uDebugCap)
+			{
+				SDebugEntry *pNew = new SDebugEntry[m_uDebugCap * 2];
+				if (!pNew)
+					return 0x8007000E;
+				memcpy(pNew, m_pDebug, m_uDebugCount * sizeof(SDebugEntry));
+				delete[] m_pDebug;
+				m_pDebug = pNew;
+				m_uDebugCap *= 2;
+			}
+			m_pDebug[m_uDebugCount].m_u00 = m_uLine;
+			m_pDebug[m_uDebugCount].m_u04 = m_uCodeLen * 4;
+			for (unsigned int i = 0; i < 4; i++)
+				m_pDebug[m_uDebugCount].m_u08[i] = (unsigned int)-1;
+			m_uDebugCount++;
+		}
+		m_uInstStart = m_uCodeLen;
+		Emit(uOp);
 		return 0;
 	}
 }
