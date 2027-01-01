@@ -140,6 +140,7 @@ NetKeepAliveCommandMsg::NetKeepAliveCommandMsg() : NetCommandMsg()
 class NetPlayerLeaveCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetPlayerLeaveCommandMsg();
 	NetPlayerLeaveCommandMsg();
 	UnsignedByte getLeavingPlayerID();
 	void setLeavingPlayerID(UnsignedByte v);
