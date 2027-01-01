@@ -81,3 +81,11 @@ AptValue **AptObject::slotAt44(int *count)
 	*count = m_interfaceCount;
 	return m_interfaces;
 }
+
+bool AptObject::slotAt48(AptValue *value)
+{
+	for (unsigned int index = 0; index < m_interfaceCount; ++index)
+		if (m_interfaces[index] == value)
+			return true;
+	return false;
+}

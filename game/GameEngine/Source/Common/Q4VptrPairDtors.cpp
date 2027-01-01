@@ -81,7 +81,7 @@ extern "C" void __identifier( "?slotAt28@AptObject@@UAEHHH@Z" )() throw( ... );
 extern "C" void __identifier( "??_GRva00899500HeaderedDeleting@@UAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?slotAt3C@AptObject@@UAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" )() throw( ... );
-extern "C" void __identifier( "?contains@Rva008994D0@@QAE_NPAI@Z" )() throw( ... );
+extern "C" void __identifier( "?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z" )() throw( ... );
 
 class Q4Sub00C9CC70
 {
@@ -140,7 +140,7 @@ public:
 		BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?slotAt3C@AptObject@@UAEXXZ" ) \
 		virtual void v16( int a, int b ) { notify( a, b ); } \
 		BFME_TABLE_SLOT( v17, Q4Base00D35D68, "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" ) \
-		BFME_TABLE_SLOT( v18, Q4Base00D35D68, "?contains@Rva008994D0@@QAE_NPAI@Z" ) \
+		BFME_TABLE_SLOT( v18, Q4Base00D35D68, "?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z" ) \
 		~NAME(); \
  \
 		char m_gap0[ 8 - 4 ]; \

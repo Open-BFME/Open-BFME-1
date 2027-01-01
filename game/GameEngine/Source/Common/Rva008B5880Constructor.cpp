@@ -24,7 +24,7 @@ extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")();
 extern "C" void __identifier("?slotAt3C@AptObject@@UAEXXZ")();
 extern "C" void __identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z")();
 extern "C" void __identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z")();
-extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")();
+extern "C" void __identifier("?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z")();
 extern "C" void *bfmeVft008B5880[] = {
     reinterpret_cast<void *>(&__identifier("?AddRef@AptValue@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?Release@AptValue@@UAEXXZ")),
@@ -44,7 +44,7 @@ extern "C" void *bfmeVft008B5880[] = {
     reinterpret_cast<void *>(&__identifier("?slotAt3C@AptObject@@UAEXXZ")),
     reinterpret_cast<void *>(&__identifier("?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z")),
     reinterpret_cast<void *>(&__identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z")),
-    reinterpret_cast<void *>(&__identifier("?contains@Rva008994D0@@QAE_NPAI@Z")),
+    reinterpret_cast<void *>(&__identifier("?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z")),
 };
 
 struct Rva008B5880Inner

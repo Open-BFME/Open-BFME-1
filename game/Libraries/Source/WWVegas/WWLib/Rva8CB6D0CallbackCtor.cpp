@@ -45,7 +45,7 @@ extern "C" void __identifier("?slotAt28@AptObject@@UAEHHH@Z")() throw(...);
 extern "C" void __identifier("?bfmeGo1015M@BfmeM1015@@QAEXHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")() throw(...);
 extern "C" void __identifier("?slotAt0C@AptObject@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?contains@Rva008994D0@@QAE_NPAI@Z")() throw(...);
+extern "C" void __identifier("?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z")() throw(...);
 extern "C" void __identifier("?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z")() throw(...);
 extern "C" void __identifier("?slotAt18@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptObject@@UAEHXZ")() throw(...);
@@ -89,7 +89,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot15, Rva00899F00Base, "?slotAt3C@AptObject@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot16, Rva00899F00Base, "?slotAt40@AptObject@@UAEXPAPAVAptValue@@H@Z" )
 	BFME_TABLE_SLOT( tableSlot17, Rva00899F00Base, "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" )
-	BFME_TABLE_SLOT( tableSlot18, Rva00899F00Base, "?contains@Rva008994D0@@QAE_NPAI@Z" )
+	BFME_TABLE_SLOT( tableSlot18, Rva00899F00Base, "?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z" )
 };
 
 // Unknown identity; the object passed to this constructor.  Only vtbl slot 0

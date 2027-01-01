@@ -33498,7 +33498,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?contains@Rva000F72B0AsciiHashOwner@@QAEEABVAsciiString@@@Z,,0x000F72B0,21,game/GameEngine/Source/Common/Rva000F72B0AsciiHashContains.cpp,matched,clean C++ structural AsciiString hash membership wrapper
 ?contains@Rva0029BF00@@QAE_NPAX@Z,,0x0029BF00,54,game/GameEngine/Source/Common/Open2Conv009.cpp,matched,Open2 conversion of a byte-true dump
 ?contains@Rva003B9100@@QBE_NABVAsciiString@@@Z,,0x003B9100,204,game/GameEngine/Source/Common/Rva003B9100Contains.cpp,matched,Grok conversion independently reviewed; exact C++; no new pins
-?contains@Rva008994D0@@QAE_NPAI@Z,,0x008994D0,45,game/GameEngine/Source/Common/Bfme/Rva008994D0Contains.cpp,matched,address-derived bounded dword membership scan; low-byte count at +0x1C and table at +0x18
+?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z,,0x008994D0,45,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 18 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?contains@Rva008D1EE0Chain@@QAE_NPAX@Z,,0x008D1EE0,37,game/Libraries/Source/Apt/AptCharacterInstSprite.cpp,matched,carved body; this+0x4c and node+0x4c chain; two generated callers only
 ?containsAnyObjectsNotOwnedByPlayer@AIGroup@@QAE_NPBVPlayer@@@Z,,0x001509C0,57,game/GameEngine/Source/GameLogic/AI/AIGroupMembership.cpp,matched,
 ?containsDifferentKey@Rva0036E3E0KeySet@@QBE_NHH@Z,,0x0036E3E0,51,game/GameEngine/Source/Common/Rva0036E3E0KeyScan.cpp,matched,clean C++ tree scan for differing key
