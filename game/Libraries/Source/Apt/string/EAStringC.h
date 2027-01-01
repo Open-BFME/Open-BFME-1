@@ -35,6 +35,7 @@ class EAStringC
 	friend class BfmeUtf8String008A00C0;
 	friend class BfmeBufVKG;
 	friend class AptString;
+	friend class AptValue;
 
 	EAStringC(EAStringData *value) : data(value) { ++data->refCount; }
 	EAStringC(const EAStringC &other) : data(other.data) { ++data->refCount; }
