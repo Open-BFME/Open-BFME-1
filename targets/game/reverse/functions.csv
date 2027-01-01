@@ -134744,9 +134744,6 @@ _d3dx_inflateReset@4,,0x00AAE8A9,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendor
 _d3dx_inflateSetDictionary@12,,0x00AAED7D,117,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
 _d3dx_inflateSync@4,,0x00AAEDF2,175,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
 _d3dx_inflateSyncPoint@4,,0x00AAEEA1,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inflate.obj
-_d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
-_d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
-_d3dx_inflate_trees_fixed@20,,0x00AD4FFD,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _d3dx_zError@4,,0x00ACF64E,19,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\zutil.obj
 _deflate,,0x008233E0,656,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
 _deflateCopy,,0x00823730,423,game/Libraries/Source/Compression/ZLib/deflate.c,matched,vendored=zlib-1.1.4
@@ -135179,7 +135176,6 @@ _hash_s,,0x00998E90,49,game/Libraries/Source/Lua/lstring.c,matched,vendored=lua-
 _hasmark,,0x00999BE0,84,game/Libraries/Source/Lua/lgc.c,matched,vendored=lua-4.0.1
 _hookf,,0x00991050,101,game/Libraries/Source/Lua/ldblib.c,matched,vendored=lua-4.0.1
 _huft_build,,0x0082A120,1256,game/Libraries/Source/Compression/ZLib/inftrees.c,matched,vendored=zlib-1.1.4
-_huft_build@40,,0x00AD4B0B,895,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\inftrees.obj
 _ifstat,,0x0099CF40,267,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
 _inclinenumber,,0x009A03B0,108,game/Libraries/Source/Lua/llex.c,matched,vendored=lua-4.0.1
 _indexupvalue,,0x0099AF80,125,game/Libraries/Source/Lua/lparser.c,matched,vendored=lua-4.0.1
@@ -173637,3 +173633,7 @@ _d3dx_inflate_blocks@12,,0x00ACF777,1868,game/Libraries/Source/D3DX9/D3DXInflate
 _d3dx_inflate_blocks_free@8,,0x00ACFEC3,51,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 51B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
 _d3dx_inflate_set_dictionary@12,,0x00ACFEF6,51,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 51B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
 _d3dx_inflate_blocks_sync_point@4,,0x00ACFF29,15,game/Libraries/Source/D3DX9/D3DXInflateBlocks.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;infblock.obj 15B. Zlib 1.1.4 infblock.c with SDK stdcall ABI and LOADIN register order.;model=GPT-6;host=stormheim56
+_huft_build@40,,0x00AD4B0B,895,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 895B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
+_d3dx_inflate_trees_bits@20,,0x00AD4E8A,121,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 121B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
+_d3dx_inflate_trees_dynamic@36,,0x00AD4F03,250,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 250B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
+_d3dx_inflate_trees_fixed@20,,0x00AD4FFD,49,game/Libraries/Source/D3DX9/D3DXInflateTrees.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;inftrees.obj 49B. Zlib 1.1.4 inftrees.c with SDK stdcall ABI and retail table addresses.;model=GPT-6;host=stormheim56
