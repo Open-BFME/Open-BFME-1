@@ -68,16 +68,21 @@ struct BfmeCreateParticleSystem
 	UnsignedInt m_particleCount;
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
 	BfmeParticleSystemHandle(ParticleSystem *system);
-	~BfmeParticleSystemHandle() throw();
-
 private:
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class Particle
@@ -148,4 +153,4 @@ Particle *ParticleSystem::createParticle(const ParticleInfo *info,
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:??0BfmeParticleSystemHandle@@QAE@PAVParticleSystem@@@Z=??0BfmeNodeZK@@QAE@PAVBfmeOwnerZK@@@Z")
+#pragma comment(linker, "/alternatename:??0BfmeParticleSystemHandle@@QAE@PAVParticleSystem@@@Z=??0?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAE@PAVParticleSystem@FXParticleSystem@@@Z")

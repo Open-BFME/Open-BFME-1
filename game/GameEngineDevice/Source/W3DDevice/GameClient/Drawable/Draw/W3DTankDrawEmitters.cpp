@@ -9,9 +9,8 @@
 // difference was not cosmetic and the pins decide it: the handle's clear() is
 // pinned as ?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ through the ILT thunk
 // 0x00015640, and tossEmitters is the body that calls it, so that is the name
-// the base keeps. The other two files put the same storage on a U1Sub base
-// whose apply() they only declared and never called -- nothing pins it from
-// here, so it goes.
+// the base keeps. The other two files put the same storage on EA's TrackingPtr,
+// which that name does not belong to yet.
 //
 // The null-object callee is one function under three pinned spellings, all at
 // 0x00001B18: ?emptyParticleSystem@@YAPAVParticleSystem@@XZ,

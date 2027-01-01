@@ -28,13 +28,20 @@ public:
     void *m_previous;
     void *m_next;
 };
-class U1CachedHolder;
-class U1Sub { public: U1Sub &apply(U1CachedHolder *other); };
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
 class Particle {
 public:
-    void controlParticleSystem(const BfmeParticleSystemHandle &sys) { m_destroySystem.apply((U1CachedHolder *)&sys); }
+    void controlParticleSystem(const BfmeParticleSystemHandle &sys) { m_destroySystem = (const TrackingPtr<FXParticleSystem::ParticleSystem> &)sys; }
     unsigned char m_head[0x7c];
-    U1Sub m_destroySystem;
+    TrackingPtr<FXParticleSystem::ParticleSystem> m_destroySystem;
 };
 class ParticleInfo {
 public:

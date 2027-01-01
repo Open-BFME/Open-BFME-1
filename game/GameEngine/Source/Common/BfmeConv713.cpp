@@ -5,10 +5,15 @@ extern "C" unsigned char __identifier("??_7?$CategoryModuleInfo@$0A@@FXParticleS
 extern "C" unsigned char __identifier("??_7Rva005D47A0Poly@@6B@")[];
 extern "C" unsigned char __identifier("??_7V3NodeHead@@6B@")[];
 
-struct GenNode_006fa270
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	void unlink();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 struct BfmeSub1DJB
 {
@@ -28,8 +33,8 @@ struct BfmeSub3DJB
 struct BfmeThingDJB
 {
 	void *m_bfmeVft;
-	GenNode_006fa270 m_bfmeBase;
-	unsigned char m_bfmeGap[0xf];
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_bfmeBase;
+	unsigned char m_bfmeGap[0x4];
 	BfmeSub3DJB m_bfme3;
 	BfmeSub2DJB m_bfme2;
 	BfmeSub1DJB m_bfme1;
@@ -44,5 +49,5 @@ void __fastcall bfmeGoDJB(BfmeThingDJB *p)
 	BfmeSub3DJB *c = p ? &p->m_bfme3 : 0;
 	c->m_bfmeVft = __identifier("??_7Rva005D47A0Poly@@6B@");
 	p->m_bfmeVft = __identifier("??_7V3NodeHead@@6B@");
-	p->m_bfmeBase.unlink();
+	p->m_bfmeBase.~TrackingPtr();
 }

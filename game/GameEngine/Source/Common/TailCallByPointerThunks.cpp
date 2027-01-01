@@ -35,23 +35,26 @@
 		object->handle();                                                 \
 	}
 
-// The callee at 0x001DA440 is not an unknown body: it is the byte-verified
-// GenNode_006fa270::unlink from game/GameEngine/Source/Common/Gen_006fa270.cpp,
-// and this file's own forwarder at 0x005C4450 already carries the address-derived
+// The callee at 0x001DA440 is the destructor of EA's TrackingPtr, and this file's own forwarder at 0x005C4450 already carries the address-derived
 // parameter type Gen001DA440 that targets/game/reverse/functions.csv matches on.
 // So the class of the parameter cannot be respelled without changing the
 // forwarder's own symbol, and the call is made through a cast to the defining
 // class instead.  The emitted code is unchanged: ecx still holds [esp+4] and the
 // call still tail-jumps to the same address.
-struct GenNode_006fa270
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	void unlink();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 #define BFME_TAIL_CALL_TO_NODE_UNLINK( NAME, CALLEE )                     \
 	void NAME( CALLEE *object )                                           \
 	{                                                                     \
-		reinterpret_cast<GenNode_006fa270 *>(object)->unlink();           \
+		reinterpret_cast<TrackingPtr<FXParticleSystem::ParticleSystem> *>(object)->~TrackingPtr();           \
 	}
 
 BFME_TAIL_CALL_CALLEE( 0005CC00 )

@@ -286,15 +286,28 @@ public:
 };
 class ParticleSystemTemplate;
 class ParticleSystem { public: void attachToObject(const Object *); };
-class U1Sub { public: void _bfme_detach(); };
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+template <> void TrackingPtr<FXParticleSystem::ParticleSystem>::RemoveTrackingPtr();
+
 class ParticleSystemHandle;
 // The handle as this function sees it. Retail expands the null check here and
-// calls detach, while the handle's own destructor expands detach as well.
+// calls RemoveTrackingPtr, while the handle's own destructor expands that as well.
 class ParticleSystemHandle_LocalView
 {
 public:
     // ??1ParticleSystemHandle_LocalView@@QAE@XZ absent-from-retail
-    ~ParticleSystemHandle_LocalView() { if (m_system) ((U1Sub *)this)->_bfme_detach(); }
+    ~ParticleSystemHandle_LocalView() { ((TrackingPtr<FXParticleSystem::ParticleSystem> *)this)->~TrackingPtr(); }
     ParticleSystem *get() const;
     ParticleSystem *m_system;
     void *m_next;

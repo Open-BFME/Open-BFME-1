@@ -64,17 +64,21 @@ public:
     ParticleSystemID m_systemID;
 };
 class ParticleSystemTemplate;
-class U1CachedHolder;
-class U1Sub {
-public:
-    U1Sub &apply(U1CachedHolder *other) throw();
-};
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
 class BfmeParticleSystemHandle {
 public:
     BfmeParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
     ~BfmeParticleSystemHandle() throw();
     BfmeParticleSystemHandle &operator=(const BfmeParticleSystemHandle &other) {
-        ((U1Sub *)this)->apply((U1CachedHolder *)&other); return *this;
+        *(TrackingPtr<FXParticleSystem::ParticleSystem> *)this = (const TrackingPtr<FXParticleSystem::ParticleSystem> &)other; return *this;
     }
     ParticleSystem *m_system;
     BfmeParticleSystemHandle *m_previous, *m_next;

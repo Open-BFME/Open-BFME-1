@@ -26,4 +26,4 @@ template void __destroy_aux<AsciiString *>(AsciiString *, AsciiString *, const _
 
 // The callees below have a byte-matched retail body under another name;
 // each alias lands on the address the pin or row already records.
-#pragma comment(linker, "/alternatename:?destroy@AsciiStringDestroyAuxShim@_STL@@SAXPAX0ABU__false_type@2@@Z=?gen_destroy_006fa420@@YAXPAUGenNode_006fa270@@0@Z")
+#pragma comment(linker, "/alternatename:?destroy@AsciiStringDestroyAuxShim@_STL@@SAXPAX0ABU__false_type@2@@Z=??$__destroy_aux@PAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@@_STL@@YAXPAV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@0ABU__false_type@0@@Z")

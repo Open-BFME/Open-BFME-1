@@ -58,76 +58,25 @@ public:
     virtual void slot0c();
     virtual int render(RenderInfoClass &, const AABoxClass &, int *);
 };
-struct GenNode_006fa270;
-struct GenOwner_006fa270 {
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
+public:
     unsigned char m_beforeKind[0xc];
     int m_kind;
     AsciiString m_name;
     unsigned char m_beforePriority[0x10];
     unsigned int m_deferredIndex24;
     unsigned char m_beforeHandles[0x70];
-    GenNode_006fa270 *m_head, *m_tail;
+    TrackingPtr<ParticleSystem> *m_firstTrackingPtr, *m_lastTrackingPtr;
     Rva006FA9B0Particle *m_firstParticle;
     unsigned char m_beforeRenderer[0x124];
     Rva006FA9B0Renderer *m_renderer;
 };
-struct GenNode_006fa270 {
-    GenOwner_006fa270 *m_owner;
-    GenNode_006fa270 *m_prev, *m_next;
-    GenNode_006fa270(GenOwner_006fa270 *owner) {
-        m_owner=owner;
-        if (owner) {
-            m_prev=owner->m_tail;
-            m_next=0;
-            owner->m_tail=this;
-            if (m_prev) m_prev->m_next=this;
-            else m_owner->m_head=this;
-        } else { m_next=0; m_prev=0; }
-    }
-    GenNode_006fa270(const GenNode_006fa270 &other) {
-        m_owner=other.m_owner;
-        if (m_owner) {
-            // Read once, like retail 0x005C2170 (Common/V3HeadNodeCopyCtors.cpp).
-            GenOwner_006fa270 *owner=m_owner;
-            m_prev=owner->m_tail;
-            m_next=0;
-            owner->m_tail=this;
-            if (m_prev) m_prev->m_next=this;
-            else m_owner->m_head=this;
-        } else { m_next=0; m_prev=0; }
-    }
-    void unlink() {
-        if (m_owner) {
-            if (m_prev) m_prev->m_next=m_next;
-            else m_owner->m_head=m_next;
-            if (m_next) m_next->m_prev=m_prev;
-            else m_owner->m_tail=m_prev;
-            m_prev=0; m_next=0;
-        }
-    }
-    ~GenNode_006fa270() {
-        if (m_owner) {
-            if (m_prev) m_prev->m_next=m_next;
-            else m_owner->m_head=m_next;
-            if (m_next) m_next->m_prev=m_prev;
-            else m_owner->m_tail=m_prev;
-            m_prev=0; m_next=0;
-        }
-    }
-    GenNode_006fa270 &operator=(const GenNode_006fa270 &other) {
-        if (this!=&other) {
-            unlink();
-            GenOwner_006fa270 *owner=other.m_owner;
-            m_owner=owner;
-            if (owner) {
-                m_prev=owner->m_tail; m_next=0; owner->m_tail=this;
-                if (m_prev) m_prev->m_next=this;
-                else m_owner->m_head=this;
-            }
-        }
-        return *this;
-    }
-};
+}
 class BfmeHandleCX {
 public:
     TextureClass *p;
@@ -141,7 +90,7 @@ public:
     virtual void slot18(); virtual void slot1c(); virtual void slot20();
     virtual void slot24(); virtual void setOnScreenParticleCount(int);
     unsigned char m_beforeList[0x7c];
-    std::list<GenNode_006fa270> m_allParticleSystemList;
+    std::list<TrackingPtr<FXParticleSystem::ParticleSystem> > m_allParticleSystemList;
 };
 extern ParticleSystemManager *TheParticleSystemManager;
 class W3DParticleSystemManager {
@@ -153,10 +102,10 @@ public:
     int m_onScreenParticleCount;
     unsigned char m_beforeReady[0x28];
     bool m_readyToRender;
-    std::vector<GenNode_006fa270> m_deferred[2];
+    std::vector<TrackingPtr<FXParticleSystem::ParticleSystem> > m_deferred[2];
 };
-typedef char check_owner_renderer[offsetof(GenOwner_006fa270,m_renderer)==0x1c8?1:-1];
-typedef char check_handle[sizeof(GenNode_006fa270)==12?1:-1];
+typedef char check_owner_renderer[offsetof(FXParticleSystem::ParticleSystem,m_renderer)==0x1c8?1:-1];
+typedef char check_handle[sizeof(TrackingPtr<FXParticleSystem::ParticleSystem>)==12?1:-1];
 typedef char check_ready[offsetof(W3DParticleSystemManager,m_readyToRender)==0xbc?1:-1];
 typedef char check_deferred[offsetof(W3DParticleSystemManager,m_deferred)==0xc0?1:-1];
 
@@ -181,24 +130,24 @@ void W3DParticleSystemManager::doParticles006FA9B0(RenderInfoClass &rinfo)
     SmudgeSet *set=0;
     if (TheSmudgeManager) set=TheSmudgeManager->addSmudgeSet(); //global smudge set through which all smudges are rendered.
     BfmeHandleCX texture;
-    std::list<GenNode_006fa270> &systems=TheParticleSystemManager->m_allParticleSystemList;
-    for (std::list<GenNode_006fa270>::iterator it=systems.begin();it!=systems.end();++it) {
-        GenNode_006fa270 sys(*it);
-        if (!sys.m_owner) continue;
+    std::list<TrackingPtr<FXParticleSystem::ParticleSystem> > &systems=TheParticleSystemManager->m_allParticleSystemList;
+    for (std::list<TrackingPtr<FXParticleSystem::ParticleSystem> >::iterator it=systems.begin();it!=systems.end();++it) {
+        TrackingPtr<FXParticleSystem::ParticleSystem> sys(*it);
+        if (!sys.m_obj) continue;
         // only look at particle/point style systems
-        if (sys.m_owner->m_kind==6) continue;
-        if (g_get_006f9ff0 && sys.m_owner->m_deferredIndex24>0 && sys.m_owner->m_deferredIndex24<2) {
-            m_deferred[sys.m_owner->m_deferredIndex24].push_back(sys);
+        if (sys.m_obj->m_kind==6) continue;
+        if (g_get_006f9ff0 && sys.m_obj->m_deferredIndex24>0 && sys.m_obj->m_deferredIndex24<2) {
+            m_deferred[sys.m_obj->m_deferredIndex24].push_back(sys);
             continue;
         }
-        const char *name=sys.m_owner->m_name.str();
+        const char *name=sys.m_obj->m_name.str();
         //temporary hack that checks if texture name starts with "SMUD" - if so, we can assume it's a smudge type
         if (/*sys->isUsingSmudge()*/ *(const unsigned int *)name==0x44554d53) {
             if (TheSmudgeManager && TheSmudgeManager->getHardwareSupport() &&
                 ((Rva006FA9B0GlobalData *)TheWritableGlobalData)->m_useHeatEffects) {
                 bool gotColor=false;
                 //set-up all the per-particle
-                for (Rva006FA9B0Particle *p=sys.m_owner->m_firstParticle;p;p=p->m_systemNext) {
+                for (Rva006FA9B0Particle *p=sys.m_obj->m_firstParticle;p;p=p->m_systemNext) {
                     const Vector3 *pos=&p->m_position;
                     float psize=((Rva005C30A0Owner *)p)->Rva005C30A0();
                     //Cull particle to edges of screen and terrain.
@@ -223,7 +172,7 @@ void W3DParticleSystemManager::doParticles006FA9B0(RenderInfoClass &rinfo)
             }
             continue;
         }
-        Rva006FA9B0Renderer *renderer=sys.m_owner->m_renderer;
+        Rva006FA9B0Renderer *renderer=sys.m_obj->m_renderer;
         if (renderer) {
             int count=renderer->render(rinfo,bbox,&m_fieldParticleCount);
             m_onScreenParticleCount+=count;
@@ -235,11 +184,11 @@ void W3DParticleSystemManager::doParticles006FA9B0(RenderInfoClass &rinfo)
         for (int pass=1;pass>=0;--pass) {
             int i=m_deferred[pass].size()-1;
             if (i>=0) {
-                int byteOffset=i*sizeof(GenNode_006fa270);
-                for (;i>=0;--i,byteOffset-=sizeof(GenNode_006fa270)) {
-                    GenNode_006fa270 sys(*(GenNode_006fa270 *)((char *)m_deferred[pass].begin()+byteOffset));
-                    if (!sys.m_owner) continue;
-                    Rva006FA9B0Renderer *renderer=sys.m_owner->m_renderer;
+                int byteOffset=i*sizeof(TrackingPtr<FXParticleSystem::ParticleSystem>);
+                for (;i>=0;--i,byteOffset-=sizeof(TrackingPtr<FXParticleSystem::ParticleSystem>)) {
+                    TrackingPtr<FXParticleSystem::ParticleSystem> sys(*(TrackingPtr<FXParticleSystem::ParticleSystem> *)((char *)m_deferred[pass].begin()+byteOffset));
+                    if (!sys.m_obj) continue;
+                    Rva006FA9B0Renderer *renderer=sys.m_obj->m_renderer;
                     if (renderer)
                         m_onScreenParticleCount+=renderer->render(rinfo,bbox,&m_fieldParticleCount);
                 }

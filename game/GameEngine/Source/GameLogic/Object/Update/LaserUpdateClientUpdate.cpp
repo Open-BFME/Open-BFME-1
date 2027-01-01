@@ -11,7 +11,7 @@
 // are independently witnessed by name_oracle. The Object geometry view below
 // claims only the call-site offset +0xAC, not a complete Object layout.
 // All REL32 declarations reuse existing matched bodies or established pins.
-// U1Sub::apply cannot throw: its 84-byte body only unlinks/splices handles.
+// TrackingPtr's assignment cannot throw: its 84-byte body only unlinks/splices handles.
 // That contract suppresses unwind states for the two returned temporaries.
 // Shared coordinate/string declarations retain their native inline operations;
 // the StringBase specialization keeps the nullable buffer adjustment explicit.
@@ -58,17 +58,21 @@ public:
 };
 extern GameClient *TheGameClient;
 class ParticleSystem { public: void setPosition(const Coord3D *); };
-class U1CachedHolder;
-class U1Sub {
-public:
-    U1Sub &apply(U1CachedHolder *other) throw();
-};
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
 class BfmeParticleSystemHandle {
 public:
     BfmeParticleSystemHandle() : m_system(0), m_previous(0), m_next(0) {}
     ~BfmeParticleSystemHandle() throw();
     BfmeParticleSystemHandle &operator=(const BfmeParticleSystemHandle &other) {
-        ((U1Sub *)this)->apply((U1CachedHolder *)&other); return *this;
+        *(TrackingPtr<FXParticleSystem::ParticleSystem> *)this = (const TrackingPtr<FXParticleSystem::ParticleSystem> &)other; return *this;
     }
     ParticleSystem *m_system;
     BfmeParticleSystemHandle *m_previous, *m_next;

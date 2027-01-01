@@ -13,15 +13,8 @@
 // function at this+4.
 //
 // THE TAIL CALL IS ALREADY IDENTIFIED IN THE TREE.  The REL32 encodes the
-// incremental-link thunk 0x00013994, which jumps to 0x001DA440 -- the matched
-// row ?unlink@GenNode_006fa270@@QAEXXZ, the 12-byte intrusive doubly-linked
-// list node whose owner keeps head at +0x98 and tail at +0x9C (see
-// game/GameEngine/Source/Common/Gen_006fa270.cpp).  That file's node already
-// spells `~GenNode_006fa270(void) { unlink(); }`, which is exactly the shape
-// needed here, so this file posits NO new entity and mints NO pin: the node is
-// re-declared with the same layout and the destructor resolves to the existing
-// ledger row.  (unlink is declared without its body here so that this TU emits
-// no second copy of that COMDAT.)
+// incremental-link thunk 0x00013994, which jumps to 0x001DA440 -- the
+// destructor of EA's TrackingPtr (see templates_trackingptr.h).
 //
 // WHERE THE NODE SITS.  The call runs AFTER the offset-0 vptr store, i.e. after
 // the last base destructor has begun, not before the bases as a member of the
@@ -55,20 +48,15 @@ extern "C" int __cdecl _purecall(void);
 extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
 
-struct GenOwner_006fa270;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct GenNode_006fa270
+namespace FXParticleSystem
 {
-	GenOwner_006fa270 *m_owner;	// +0
-	GenNode_006fa270 *m_prev;	// +4
-	GenNode_006fa270 *m_next;	// +8
+class ParticleSystem;
+}
 
-	void unlink(void);
-
-	// Declared only: retail jumps to 0x001DA440, which is the whole destructor.
-	// An inline body here would emit a second, different copy of it.
-	~GenNode_006fa270(void) throw();
-};
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 // first base -- vftable 0x0111126C, 0x14 bytes wide.  Retail's table has two
 // slots: the 5-byte thunk at 0x00003E3B to the 30-byte scalar deleting wrapper
@@ -81,7 +69,7 @@ public:
 	~V3NodeHead() {}
 	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
 	virtual void head1() = 0;
-	GenNode_006fa270 m_node;		// +4
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;		// +4
 	int m_unreconstructed_10;		// +0x10
 };
 

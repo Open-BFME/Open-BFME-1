@@ -7,25 +7,21 @@
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-struct GenOwner_006fa270;
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct GenNode_006fa270
+namespace FXParticleSystem
 {
-	GenOwner_006fa270 *m_owner;
-	GenNode_006fa270 *m_prev;
-	GenNode_006fa270 *m_next;
+class ParticleSystem;
+}
 
-	void unlink(void) throw();
-	// Declared only: retail jumps to 0x001DA440, which is the whole destructor.
-	// An inline body here would emit a second, different copy of it.
-	~GenNode_006fa270(void) throw();
-};
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class V3NodeHead
 {
 public:
 	virtual ~V3NodeHead() {}
-	GenNode_006fa270 m_node;
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;
 	int m_unreconstructed_10;
 	BFME_TABLE_BASE
 	virtual void tableSlot01() = 0;

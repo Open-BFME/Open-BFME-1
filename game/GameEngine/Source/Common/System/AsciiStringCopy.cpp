@@ -2,10 +2,15 @@
 
 class AsciiString;
 
-// The retail thunk targets the matched 12-byte node copier at 0x006FA270.
-struct GenNode_006fa270;
-GenNode_006fa270 *gen_copy_006fa270(GenNode_006fa270 *first,
-    GenNode_006fa270 *last, GenNode_006fa270 *result);
+// The retail thunk goes to the same function for EA's TrackingPtr, at 0x006FA270.
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+typedef TrackingPtr<FXParticleSystem::ParticleSystem> ParticleSystemPtr;
 
 namespace _STL
 {
@@ -14,16 +19,15 @@ struct random_access_iterator_tag {};
 template <class In, class Out, class Distance>
 Out __copy(In, In, Out, const random_access_iterator_tag &, Distance *);
 
+template <>
+ParticleSystemPtr *__copy(ParticleSystemPtr *, ParticleSystemPtr *, ParticleSystemPtr *,
+    const random_access_iterator_tag &, int *);
+
 template <class In, class Out, class Distance>
 Out __copy(In first, In last, Out result, const random_access_iterator_tag &tag, Distance *n)
 {
-    // Keep the five-slot cdecl tail-call shape. The target reads only the
-    // first three slots; iterator tag and distance remain caller-owned.
-    typedef GenNode_006fa270 *(__cdecl *RetailCopyCall)(GenNode_006fa270 *,
-        GenNode_006fa270 *, GenNode_006fa270 *,
-        const random_access_iterator_tag &, int *);
-    return (Out)((RetailCopyCall)gen_copy_006fa270)((GenNode_006fa270 *)first,
-        (GenNode_006fa270 *)last, (GenNode_006fa270 *)result, tag, (int *)n);
+    return (Out)__copy((ParticleSystemPtr *)first, (ParticleSystemPtr *)last,
+        (ParticleSystemPtr *)result, tag, (int *)n);
 }
 
 template AsciiString *__copy<AsciiString *, AsciiString *, int>(AsciiString *, AsciiString *, AsciiString *, const random_access_iterator_tag &, int *);

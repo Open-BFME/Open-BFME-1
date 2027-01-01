@@ -105,10 +105,7 @@ public:
 		m_target = p;
 		m_hasTarget = true;
 	}
-	unsigned char m_pad000[0x98];
-	class U1Sub *m_firstHandle;
-	class U1Sub *m_lastHandle;
-	unsigned char m_pad0a0[0x124 - 0xa0];
+	unsigned char m_pad000[0x124];
 	unsigned int m_delayLeft;
 	unsigned char m_pad128[4];
 	int m_systemLifetime;
@@ -116,39 +113,34 @@ public:
 	Vector3 m_target;
 	bool m_hasTarget;
 };
-class U1Sub
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	void _bfme_detach()
-	{
-		if (m_previous)
-			m_previous->m_next = m_next;
-		else
-			m_system->m_firstHandle = m_next;
-		if (m_next)
-			m_next->m_previous = m_previous;
-		else
-			m_system->m_lastHandle = m_previous;
-		m_previous = 0;
-		m_next = 0;
-	}
-	ParticleSystem *m_system;
-	U1Sub *m_previous;
-	U1Sub *m_next;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
+}
 extern "C" void __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")() throw(...);
 static __forceinline ParticleSystem * Make00001B18()
 {
     typedef ParticleSystem * (__cdecl *Function)();
     return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
 }
-class BfmeParticleSystemHandle : public U1Sub
+class BfmeParticleSystemHandle
 {
 public:
+	ParticleSystem *m_system;
+	BfmeParticleSystemHandle *m_previous;
+	BfmeParticleSystemHandle *m_next;
+
 	~BfmeParticleSystemHandle()
 	{
-		if (m_system)
-			_bfme_detach();
+		((TrackingPtr<FXParticleSystem::ParticleSystem> *)this)->~TrackingPtr();
 	}
 	operator bool() const { return m_system != 0; }
 	ParticleSystem *operator->() const { return m_system ? m_system : Make00001B18(); }

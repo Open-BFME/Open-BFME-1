@@ -31,22 +31,28 @@ static __forceinline ParticleSystem * Make00001B18()
     return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
 }
 
-class BfmeParticleSystemHandle
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
 	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
-	~BfmeParticleSystemHandle() throw();
-	operator bool() const { return m_system != 0; }
+	operator bool() const { return m_obj != 0; }
 	ParticleSystem *operator->() const
 	{
-		if (!m_system)
+		if (!m_obj)
 			return Make00001B18();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class ParticleSystemManager

@@ -21,33 +21,25 @@ public:
 	class BfmeParticleSystemHandle *m_lastHandle;
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	BfmeParticleSystemHandle(ParticleSystem *system = 0) :
-		m_system(system), m_previous(0), m_next(0) { }
-	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
-	~BfmeParticleSystemHandle() throw()
-	{
-		if (m_system)
-		{
-			if (m_previous)
-				m_previous->m_next = m_next;
-			else
-				m_system->m_firstHandle = m_next;
-			if (m_next)
-				m_next->m_previous = m_previous;
-			else
-				m_system->m_lastHandle = m_previous;
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	operator bool() const { return m_system != 0; }
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	BfmeParticleSystemHandle(ParticleSystem *system = 0) : TrackingPtr<FXParticleSystem::ParticleSystem>( (FXParticleSystem::ParticleSystem *)system ) {}
+	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
+	operator bool() const { return m_obj != 0; }
 };
 
 // MemoryPoolObject::deleteInstance ultimately dispatches the virtual
@@ -98,8 +90,8 @@ void ActiveBody::deleteAllParticleSystems(void)
 		BfmeParticleSystemHandle system =
 			TheParticleSystemManager->findParticleSystemByID(
 				m_particleSystems->m_particleSystemID);
-		if (system.m_system)
-			system.m_system->destroy();
+		if (((ParticleSystem *)system.m_obj))
+			((ParticleSystem *)system.m_obj)->destroy();
 
 		nextBodySystem = m_particleSystems->m_next;
 		m_particleSystems->deleteInstance();

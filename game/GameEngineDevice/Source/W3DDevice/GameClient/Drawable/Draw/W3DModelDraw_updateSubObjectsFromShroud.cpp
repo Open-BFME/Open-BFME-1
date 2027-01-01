@@ -8,7 +8,7 @@
 // STLport list at this+0x48 (pointer-to-sentinel _M_node) and looks each
 // one up through ParticleSystemManager::findParticleSystemByID, which
 // returns a 12-byte handle by value. The handle destructor unlinks from
-// ParticleSystem +0x98/+0x9C (same shape as ParticleSystemHandleListClear).
+// ParticleSystem +0x98/+0x9C.
 //
 // Callers already matched: setFullyObscuredByShroud @0x007628C0 and
 // setHidden @0x00762640. Callees: isDrawableEffectivelyHidden ILT 0x00012E3B,
@@ -42,29 +42,22 @@ public:
 	class BfmeParticleSystemHandle *m_lastHandle;
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	~BfmeParticleSystemHandle()
-	{
-		if (m_system)
-		{
-			if (m_previous)
-				m_previous->m_next = m_next;
-			else
-				m_system->m_firstHandle = m_next;
-			if (m_next)
-				m_next->m_previous = m_previous;
-			else
-				m_system->m_lastHandle = m_previous;
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
 };
 
 class ParticleSystemManager
@@ -99,11 +92,11 @@ void W3DModelDraw::updateSubObjectsFromShroud()
 		it != m_particleSystemIDs.end(); ++it)
 	{
 		BfmeParticleSystemHandle sys = TheParticleSystemManager->findParticleSystemByID(*it);
-		if (!sys.m_system)
+		if (!sys.m_obj)
 			continue;
 		if (hidden)
-			sys.m_system->stop();
+			((ParticleSystem *)sys.m_obj)->stop();
 		else
-			sys.m_system->start();
+			((ParticleSystem *)sys.m_obj)->start();
 	}
 }

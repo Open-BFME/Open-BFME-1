@@ -889,21 +889,23 @@ extern "C" void *__identifier("??_7LightningEmissionModule@FXParticleSystem@@6B@
 extern "C" const char __identifier("??_7LightningEmissionModule@FXParticleSystem@@6BT1A1_005DD290@@@")[];
 extern const char g_Va01112420[], g_Va0111241C[], g_Va01112418[], g_Va01112404[];
 
-struct GenNode_006fa270
-{
-	GenNode_006fa270( const GenNode_006fa270 & );
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-	void *m_owner;
-	GenNode_006fa270 *m_previous;
-	GenNode_006fa270 *m_next;
-};
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::TrackingPtr( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 struct Rva005EDFA0FirstBase
 {
 	Rva005EDFA0FirstBase( const Rva005EDFA0FirstBase & );
 
 	void *m_vftable;
-	GenNode_006fa270 m_node;
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;
 	int m_value;
 };
 

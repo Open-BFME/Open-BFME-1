@@ -83,7 +83,7 @@
 #pragma comment(linker, "/alternatename:?handle@Gen0058BD70@@QAEXXZ=?handle@Gen0058BD70@@QAEXH@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen0058D820@@QAEXXZ=?rva0058D820@BfmeHostDN@@QAEXH@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00594D60@@QAEXXZ=?invoke@SelectionTable00594D60@@QAEXH@Z")
-#pragma comment(linker, "/alternatename:?handle@Gen005C21D0@@QAEXXZ=?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z")
+#pragma comment(linker, "/alternatename:?handle@Gen005C21D0@@QAEXXZ=??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen005EF6C0@@QAEXXZ=?tintAllColors@DefaultColorModuleInfo@FXParticleSystem@@QAEXH@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen005FE750@@QAEXXZ=?DoXfer@WindModuleInfo@FXParticleSystem@@UAEXAAVXfer@@@Z")
 #pragma comment(linker, "/alternatename:?handle@Gen00706F70@@QAEXXZ=??4TRoadSegInfo@@QAEAAU0@ABU0@@Z")

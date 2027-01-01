@@ -26,11 +26,8 @@
 // link thunk 0x0002E70D.  Disassembled, it does `m_owner = o.m_owner` and then
 // splices this onto the owner's list -- reading the tail at owner+0x9C, writing
 // the head at owner+0x98, zeroing prev and next when the owner is null.  Those
-// are the same two owner fields and the same three node fields that
-// game/GameEngine/Source/Common/Gen_006fa270.cpp recovered from __copy and
-// __destroy_aux, so this is that node's copy constructor.  Its body is defined
-// here because these nine callers independently prove both its identity and
-// its insertion semantics.
+// are the fields of EA's TrackingPtr, and this is its copy constructor.  Its body is
+// in templates_trackingptr.h; FXParticleSystem.cpp has the ledger's copy.
 //
 // TWO ROW SHAPES, ONE SOURCE SHAPE.  Six rows carry a third base at 0x18 and
 // three do not; nothing else differs.  Both extra bases are DEFAULT-constructed,
@@ -122,51 +119,16 @@ extern "C" void __identifier("??_GGen_dtor_005ece80@@UAEPAXI@Z")() throw(...);
 	virtual void head2() = 0; \
 	virtual void head3() = 0;
 
-struct GenNode_006fa270;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct GenOwner_006fa270
+namespace FXParticleSystem
 {
-	char m_unreconstructed_00[ 0x98 ];
-	GenNode_006fa270 *m_head;
-	GenNode_006fa270 *m_tail;
-};
-
-struct GenNode_006fa270
-{
-	GenOwner_006fa270 *m_owner;	// +0
-	GenNode_006fa270 *m_prev;	// +4
-	GenNode_006fa270 *m_next;	// +8
-
-	void unlink(void);
-
-	// Retail's nine head constructors call this COMDAT instead of absorbing it.
-	__declspec(noinline) GenNode_006fa270( const GenNode_006fa270 & );
-
-	// Declared only: retail jumps to 0x001DA440, which is the whole destructor.
-	// An inline body here would emit a second, different copy of it.
-	~GenNode_006fa270(void) throw();
-};
-
-inline __declspec(noinline) GenNode_006fa270::GenNode_006fa270( const GenNode_006fa270 &other )
-{
-	m_owner = other.m_owner;
-	if ( m_owner )
-	{
-		GenOwner_006fa270 *owner = m_owner;
-		m_prev = owner->m_tail;
-		m_next = 0;
-		owner->m_tail = this;
-		if ( m_prev )
-			m_prev->m_next = this;
-		else
-			m_owner->m_head = this;
-	}
-	else
-	{
-		m_next = 0;
-		m_prev = 0;
-	}
+class ParticleSystem;
 }
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::TrackingPtr( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class V3NodeHead
 {
@@ -175,7 +137,7 @@ public:
 	~V3NodeHead() {}
 	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
 	virtual void head1() = 0;
-	GenNode_006fa270 m_node;		// +4
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;		// +4
 	int m_unreconstructed_10;		// +0x10
 };
 

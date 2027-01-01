@@ -91,16 +91,16 @@ public:
 	virtual ~Rva00008D32MultiBase();
 };
 
-// The jump target of this shape is the 0x00013994 ILT thunk, which routes to
-// the byte-verified 0x001DA440 = GenNode_006fa270::unlink in
-// game/GameEngine/Source/Common/Gen_006fa270.cpp.  The base is therefore spelled
-// with that defining name and its cleanup is the real `unlink` member rather
-// than a destructor: a destructor mangles as ??1...@@QAE@XZ and would leave the
-// reference unresolved.
-struct GenNode_006fa270
+// The jump of this shape goes through the thunk 0x00013994 to 0x001DA440, the destructor of EA's TrackingPtr.
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	void unlink();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 class Rva00017EEAMultiBase
 {
@@ -426,7 +426,7 @@ Rva005A01D0MultiTailDtor::~Rva005A01D0MultiTailDtor()
 {
 }
 
-class Rva005DD320MultiTailDtor : public GenNode_006fa270
+class Rva005DD320MultiTailDtor : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
 	virtual ~Rva005DD320MultiTailDtor();
@@ -434,7 +434,6 @@ public:
 
 Rva005DD320MultiTailDtor::~Rva005DD320MultiTailDtor()
 {
-	GenNode_006fa270::unlink();
 }
 
 class Rva006BE0C0MultiTailDtor : public Rva00008D32MultiBase, public TailMixinA

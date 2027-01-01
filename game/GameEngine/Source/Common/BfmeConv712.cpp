@@ -3,10 +3,15 @@ extern "C" char __identifier( "??_7V3Vt0110FA14@@6B@" )[];
 extern "C" char __identifier( "??_7V3Vt01110834@@6B@" )[];
 extern "C" char __identifier( "??_7V3NodeHead@@6B@" )[];
 
-struct GenNode_006fa270
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	void unlink();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 struct BfmeSub1DJA
 {
@@ -26,8 +31,8 @@ struct BfmeSub3DJA
 struct BfmeThingDJA
 {
 	void *m_bfmeVft;
-	GenNode_006fa270 m_bfmeBase;
-	unsigned char m_bfmeGap[0xf];
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_bfmeBase;
+	unsigned char m_bfmeGap[0x4];
 	BfmeSub3DJA m_bfme3;
 	BfmeSub2DJA m_bfme2;
 	BfmeSub1DJA m_bfme1;
@@ -42,7 +47,7 @@ void __fastcall bfmeGoDJA(BfmeThingDJA *p)
 	BfmeSub3DJA *c = p ? &p->m_bfme3 : 0;
 	c->m_bfmeVft = __identifier( "??_7V3Vt01110834@@6B@" );
 	p->m_bfmeVft = __identifier( "??_7V3NodeHead@@6B@" );
-	p->m_bfmeBase.unlink();
+	p->m_bfmeBase.~TrackingPtr();
 }
 
 // WindModuleConstructor.cpp calls the body above as its base destructor.

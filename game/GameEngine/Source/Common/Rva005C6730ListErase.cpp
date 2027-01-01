@@ -21,23 +21,22 @@ namespace _STL
 	static inline void nodePoolDeallocate(void *block, unsigned int bytes) { __node_alloc<true, 0>::_M_deallocate(block, bytes); }
 }
 
-// The 12-byte value slot at the tail of the node is the intrusive list node of
-// game/GameEngine/Source/Common/Gen_006fa270.cpp: its unlink() is the shared
-// handle the 0x00013994 thunk reaches, so the member is spelled with that
-// class's real name rather than a per-TU placeholder.
-struct GenNode_006fa270
-{
-	void unlink();
+// The 12-byte value at the end of the node is EA's TrackingPtr; the thunk 0x00013994 goes to its destructor.
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-	int m_id;
-	unsigned char m_pad[8];
-};
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 struct Rva005C6730Node
 {
 	Rva005C6730Node *m_next;
 	Rva005C6730Node *m_prev;
-	GenNode_006fa270 m_value;
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_value;
 };
 
 struct Rva005C6730Key
@@ -63,7 +62,7 @@ void Rva005C6730List::erase(Rva005C6730Key *key)
 
 	while (node != sentinel)
 	{
-		if (node->m_value.m_id == key->m_id)
+		if (reinterpret_cast<int>(node->m_value.m_obj) == key->m_id)
 			break;
 
 		node = node->m_next;
@@ -77,7 +76,7 @@ void Rva005C6730List::erase(Rva005C6730Key *key)
 	prev->m_next = next;
 	next->m_prev = prev;
 
-	node->m_value.unlink();
+	node->m_value.~TrackingPtr();
 
 	_STL::nodePoolDeallocate(node, 0x14);
 

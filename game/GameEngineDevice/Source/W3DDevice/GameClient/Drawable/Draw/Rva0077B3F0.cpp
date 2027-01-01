@@ -481,7 +481,7 @@ void Rva0077B3F0::rva0075F400()
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:??1Rva0077B3F0Handle@@QAE@XZ=?unlink@GenNode_006fa270@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??1Rva0077B3F0Handle@@QAE@XZ=??1?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAE@XZ")
 #pragma comment(linker, "/alternatename:?rva005C2240@Rva0077B3F0HandleBase@@QAEXXZ=?bfmeLeaveZK@BfmeNodeZK@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?rva007629F0@Rva0077B3F0@@QAEXAAVMatrix3D@@@Z=?adjust@AttachmentTransform007629F0@@QAEXAAVMatrix3D@@@Z")
 #pragma comment(linker, "/alternatename:?rva005CFF50@@YAPAVRva0077B3F0Particle@@XZ=?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")
@@ -496,7 +496,7 @@ void Rva0077B3F0::rva0075F400()
 #pragma comment(linker, "/alternatename:?rva0076C080@Rva0077B3F0@@QAEXXZ=?advanceAnimation@Rva0076C080@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?rva005C1FB0@Rva0077B3F0Particle@@QAEXXZ=?destroy@ParticleSystem@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?rva005BDD90@Rva0077B3F0Particle@@QAEXXZ=?start@ParticleSystem@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?rva005C21D0@Rva0077B3F0HandleBase@@QAEAAV1@ABV1@@Z=?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z")
+#pragma comment(linker, "/alternatename:?rva005C21D0@Rva0077B3F0HandleBase@@QAEAAV1@ABV1@@Z=??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z")
 #pragma comment(linker, "/alternatename:?rva005C3A30@Rva0077B3F0Manager@@QAE?AVRva0077B3F0Handle@@PBURva0077B3F0Template@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 #pragma comment(linker, "/alternatename:?rva005C9F90@Rva0077B3F0Manager@@QBEPAURva0077B3F0Template@@ABVAsciiString@@@Z=?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?rva005BDE00@Rva0077B3F0Particle@@QAEXPBURva0077B3F0Coord@@@Z=?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z")

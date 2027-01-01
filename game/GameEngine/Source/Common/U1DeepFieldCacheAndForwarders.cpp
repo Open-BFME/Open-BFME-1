@@ -67,15 +67,15 @@ public:
 	U1Cached *m_cached;
 };
 
-// 0x005C21D0 is matched in functions.csv as U1Sub::apply; it hands the subobject
-// back as a reference, so the declaration here matches that return type and the
-// call sites below discard it. The class is redeclared TU-locally; only the
-// declaration lives here.
-class U1Sub
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-public:
-	U1Sub &apply( U1CachedHolder *holder );
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
 
 #define U1_CACHE_ROW( ROW, SUBOFF )                                           \
 	class U1Cache_##ROW                                                       \
@@ -84,13 +84,12 @@ public:
 		void update( U1CachedHolder *holder );                                \
                                                                               \
 		char m_pad[ SUBOFF ];                                                 \
-		U1Sub m_sub;                                                          \
-		char m_gap[ 11 ];                                                     \
+		TrackingPtr<FXParticleSystem::ParticleSystem> m_sub;                \
 		void *m_cachedField;                                                  \
 	};                                                                        \
 	void U1Cache_##ROW::update( U1CachedHolder *holder )                      \
 	{                                                                         \
-		m_sub.apply( holder );                                                \
+		m_sub = *reinterpret_cast<const TrackingPtr<FXParticleSystem::ParticleSystem> *>( holder ); \
 		U1Cached *cached = holder->m_cached;                                  \
 		m_cachedField = cached ? cached->m_fieldAC : 0;                       \
 	}

@@ -187,15 +187,16 @@ extern "C" void __identifier("?handle@Rva005E38A0@@WBM@AEXXZ")() throw(...);
 
 // ---- the head, landed in V3HeadNodeCopyCtors.cpp; the node call survives ----
 
-struct GenNode_006fa270
-{
-	void *m_owner;
-	GenNode_006fa270 *m_prev;
-	GenNode_006fa270 *m_next;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-	GenNode_006fa270( const GenNode_006fa270 & );
-	~GenNode_006fa270(void);
-};
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls these functions here instead of expanding them.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::TrackingPtr( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 class V3NodeHead
 {
@@ -204,7 +205,7 @@ public:
 	~V3NodeHead() {}
 	BFME_TABLE_SLOT( head0, V3NodeHead, "??_GBfmeHolderCU@@MAEPAXI@Z" )
 	virtual void head1() = 0;
-	GenNode_006fa270 m_node;		// +4
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;		// +4
 	Int m_unreconstructed_10;		// +0x10
 };
 

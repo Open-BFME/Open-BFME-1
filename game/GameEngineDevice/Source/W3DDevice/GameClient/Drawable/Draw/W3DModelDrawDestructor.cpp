@@ -258,14 +258,15 @@ private:
 	void *m_endOfStorage;
 };
 
-class GenNode_006fa270
-{
-public:
-	~GenNode_006fa270() throw();
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
 
-private:
-	unsigned char m_pad[0x1c];
-};
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class RadiusDecal
 {
@@ -607,7 +608,8 @@ protected:
 
 private:
 	unsigned char m_pad10[8];
-	GenNode_006fa270 m_18;
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_18;
+	unsigned char m_pad24[0x10];
 	RenderObjClass *m_renderObject;			// +0x34
 	AsciiString m_38;
 	Shadow *m_shadow;						// +0x3C

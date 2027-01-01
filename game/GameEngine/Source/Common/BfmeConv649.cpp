@@ -1,16 +1,16 @@
 extern "C" unsigned char __identifier("??_7V3Vt0110F9AC@@6B@")[];
 extern "C" unsigned char __identifier("??_7V3NodeHead@@6B@")[];
 
-// The tail call at this+4 is the 0x00013994 ILT thunk into the matched
-// ?unlink@GenNode_006fa270@@QAEXXZ (see
-// game/GameEngine/Source/Common/Gen_006fa270.cpp), so the node is
-// re-declared here by its defining name with the member function
-// declared but not defined: this TU emits no second copy of that
-// COMDAT.
-struct GenNode_006fa270
+// The tail call at this+4 goes through the thunk 0x00013994 to the destructor of EA's TrackingPtr.
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	void unlink();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
 
 struct BfmeSecondCUD
 {
@@ -20,8 +20,8 @@ struct BfmeSecondCUD
 struct BfmeThingCUD
 {
 	void *m_bfmeVftB;
-	GenNode_006fa270 m_bfmeBase;
-	unsigned char m_bfmeGap[0xc];
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_bfmeBase;
+	unsigned char m_bfmeGap[0x4];
 	BfmeSecondCUD m_bfmeSecond;
 };
 
@@ -30,5 +30,5 @@ void __fastcall bfmeGoCUD(BfmeThingCUD *p)
 	BfmeSecondCUD *s = p ? &p->m_bfmeSecond : 0;
 	s->m_bfmeVft = __identifier("??_7V3Vt0110F9AC@@6B@");
 	p->m_bfmeVftB = __identifier("??_7V3NodeHead@@6B@");
-	p->m_bfmeBase.unlink();
+	p->m_bfmeBase.~TrackingPtr();
 }

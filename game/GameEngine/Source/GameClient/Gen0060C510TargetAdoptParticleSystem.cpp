@@ -18,33 +18,43 @@ public:
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
-extern "C" void __cdecl __identifier("?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z")();
-class ParticleSystemHandle
+extern "C" void __cdecl __identifier("??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z")();
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
 	operator bool() const
 	{
-		return m_system != 0;
+		return m_obj != 0;
 	}
 
-	// 0x005C21D0 is ledgered as ?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z; call it by that defined name.
+	// 0x005C21D0 is ledgered as ??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z; call it by that defined name.
 	ParticleSystemHandle &operator=(const ParticleSystemHandle &that) throw()
 	{
 		union { void (__cdecl *symbol)(); ParticleSystemHandle &(ParticleSystemHandle::*member)(const ParticleSystemHandle &); } c;
-		c.symbol = &__identifier("?apply@U1Sub@@QAEAAV1@PAVU1CachedHolder@@@Z");
+		c.symbol = &__identifier("??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z");
 		return (this->*c.member)(that);
 	}
 
 	ParticleSystem *operator->() const
 	{
-		if (m_system == 0)
+		if (m_obj == 0)
 			return (ParticleSystem *)bfmeNullSystemZA();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
 
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
 };
 
 class BfmeParticleSystemHandle : public ParticleSystemHandle

@@ -7,11 +7,21 @@ public:
 	virtual ~ParticleSystem();
 };
 
-struct BfmeParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
+class ParticleSystem
+{
+public:
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+struct BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
 };
 
 struct BfmeParticleSystemNode
@@ -30,7 +40,7 @@ struct BfmeParticleSystemList
 
 	ParticleSystem *front()
 	{
-		return m_node->m_next->m_value.m_system;
+		return ((ParticleSystem *)m_node->m_next->m_value.m_obj);
 	}
 
 	BfmeParticleSystemNode *m_node;

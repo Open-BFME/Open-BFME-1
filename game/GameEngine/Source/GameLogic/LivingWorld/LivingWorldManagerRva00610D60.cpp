@@ -49,39 +49,32 @@ static __forceinline ParticleSystem * Make00001B18()
 }
 extern void j_00013075();
 
-class ParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	~ParticleSystemHandle() throw()
-	{
-		if (m_system)
-		{
-			if (m_previous)
-				m_previous->m_next = m_next;
-			else
-				m_system->m_firstHandle = m_next;
-			if (m_next)
-				m_next->m_previous = m_previous;
-			else
-				m_system->m_lastHandle = m_previous;
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
+class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
 	operator Bool() const
 	{
-		return m_system != 0;
+		return m_obj != 0;
 	}
 
 	ParticleSystem *operator->() const
 	{
-		return m_system ? m_system : Make00001B18();
+		return ((ParticleSystem *)m_obj) ? ((ParticleSystem *)m_obj) : Make00001B18();
 	}
 
-	ParticleSystem *m_system;
-	ParticleSystemHandle *m_previous;
-	ParticleSystemHandle *m_next;
 };
 
 class BfmeParticleSystemHandle : public ParticleSystemHandle

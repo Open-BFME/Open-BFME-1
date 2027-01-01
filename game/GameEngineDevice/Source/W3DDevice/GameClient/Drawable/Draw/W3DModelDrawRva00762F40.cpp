@@ -83,18 +83,20 @@ public:
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA(void);
 
-class GenNode_006fa270
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
 {
-public:
-	// Declared as not throwing: retail leaves out the unwind-state store before
-	// the last destructor call.
-	void unlink(void) throw();
-};
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class BfmeParticleSystemHandle
 {
 public:
-	~BfmeParticleSystemHandle() { ((GenNode_006fa270 *)this)->unlink(); }
+	~BfmeParticleSystemHandle() { ((TrackingPtr<FXParticleSystem::ParticleSystem> *)this)->~TrackingPtr(); }
 
 	ParticleSystem *operator->() const
 	{

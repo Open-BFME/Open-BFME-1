@@ -12,10 +12,8 @@
 //     [this] = <VFTABLE 1> ; ecx = this + 4 ; jmp <unlink>
 //
 // The tail call is the same one that file identified: the REL32 reaches the
-// incremental-link thunk at 0x00013994 and through it 0x001DA440, the matched
-// ?unlink@GenNode_006fa270@@QAEXXZ.  So this file posits no new entity for it
-// and mints no pin -- the node is re-declared with the same layout and the
-// destructor resolves to the existing ledger row.
+// incremental-link thunk at 0x00013994 and through it 0x001DA440, the
+// destructor of EA's TrackingPtr.
 //
 // The node runs AFTER the offset-0 vptr store, so it is a member of the FIRST
 // base at offset 4, and the first base is 0x14 wide because that is where the
@@ -40,20 +38,15 @@ extern "C" int __cdecl _purecall(void);
 extern "C" void __identifier("?bfmeGoDMB@BfmeThingDMB@@QAEPAXE@Z")() throw(...);
 extern "C" void __identifier("?method@Rva005DD340Wrapper@@QAEPAXI@Z")() throw(...);
 
-struct GenOwner_006fa270;
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct GenNode_006fa270
+namespace FXParticleSystem
 {
-	GenOwner_006fa270 *m_owner;	// +0
-	GenNode_006fa270 *m_prev;	// +4
-	GenNode_006fa270 *m_next;	// +8
+class ParticleSystem;
+}
 
-	void unlink(void);
-
-	// Declared only: retail jumps to 0x001DA440, which is the whole destructor.
-	// An inline body here would emit a second, different copy of it.
-	~GenNode_006fa270(void) throw();
-};
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 // first base -- vftable 0x0111126C, 0x14 bytes wide.  Retail's table has two
 // slots: the 5-byte thunk at 0x00003E3B to the 30-byte scalar deleting wrapper
@@ -66,7 +59,7 @@ public:
 	~V3NodeHead() {}
 	BFME_TABLE_SLOT( head0, V3NodeHead, "?method@Rva005DD340Wrapper@@QAEPAXI@Z" )
 	virtual void head1() = 0;
-	GenNode_006fa270 m_node;		// +4
+	TrackingPtr<FXParticleSystem::ParticleSystem> m_node;		// +4
 	int m_unreconstructed_10;		// +0x10
 };
 

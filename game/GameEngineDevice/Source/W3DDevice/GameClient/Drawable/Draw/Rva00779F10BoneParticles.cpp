@@ -94,38 +94,31 @@ static __forceinline ParticleSystem * Make00001B18()
 
 // The intrusive handle the BFME particle-system manager hands out: the handle
 // links itself into the system's handle list at +0x98/+0x9C.
-class BfmeParticleSystemHandle
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	~BfmeParticleSystemHandle()
-	{
-		if (m_system)
-		{
-			if (m_previous)
-				m_previous->m_next = m_next;
-			else
-				m_system->m_handleHead = m_next;
-			if (m_next)
-				m_next->m_previous = m_previous;
-			else
-				m_system->m_handleTail = m_previous;
-			m_previous = 0;
-			m_next = 0;
-		}
-	}
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
 
-	operator Bool() const { return m_system != 0; }
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	operator Bool() const { return m_obj != 0; }
 
 	ParticleSystem *operator->() const
 	{
-		if (!m_system)
+		if (!m_obj)
 			return Make00001B18();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class W3DModelDraw;

@@ -42,49 +42,18 @@ public:
 	virtual void loadPostProcess() = 0;
 };
 
-class ParticleSystem;
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
 
-struct BfmeParticleSystemHandle;
-
+namespace FXParticleSystem
+{
 class ParticleSystem
 {
 public:
-	unsigned char m_reserved[0x98];
-	BfmeParticleSystemHandle *m_firstHandle;
-	BfmeParticleSystemHandle *m_lastHandle;
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
 };
-
-struct BfmeParticleSystemHandle
-{
-public:
-	BfmeParticleSystemHandle(ParticleSystem *system = 0) :
-		m_system(system), m_previous(0), m_next(0) {}
-	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
-	~BfmeParticleSystemHandle() throw();
-
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
-};
-
-#define BFME_PARTICLE_SYSTEM_HANDLE_DESTRUCTOR BfmeParticleSystemHandle::~BfmeParticleSystemHandle
-inline BFME_PARTICLE_SYSTEM_HANDLE_DESTRUCTOR()
-{
-	if (m_system)
-	{
-		if (m_previous)
-			m_previous->m_next = m_next;
-		else
-			m_system->m_firstHandle = m_next;
-		if (m_next)
-			m_next->m_previous = m_previous;
-		else
-			m_system->m_lastHandle = m_previous;
-		m_previous = 0;
-		m_next = 0;
-	}
 }
-#undef BFME_PARTICLE_SYSTEM_HANDLE_DESTRUCTOR
 
 class ParticleSystemTemplate
 {
@@ -119,7 +88,7 @@ namespace rts
 
 typedef std::hash_map<AsciiString, ParticleSystemTemplate *, rts::hash<AsciiString>,
 	rts::equal_to<AsciiString> > TemplateMap;
-typedef std::list<BfmeParticleSystemHandle> ParticleSystemList;
+typedef std::list<TrackingPtr<FXParticleSystem::ParticleSystem> > ParticleSystemList;
 
 extern "C" void __identifier("?LoadPostProcess@ParticleSystemManager@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?setOnScreenParticleCount@ParticleSystemManager@@UAEXH@Z")() throw(...);

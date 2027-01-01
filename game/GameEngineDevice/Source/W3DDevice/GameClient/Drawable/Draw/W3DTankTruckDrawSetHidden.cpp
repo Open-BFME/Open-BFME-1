@@ -16,21 +16,31 @@ static __forceinline ParticleSystem * Make00001B18()
     return reinterpret_cast<Function>(&__identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ"))();
 }
 
-class BfmeTankTruckParticlePtr
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem
 {
 public:
-	operator bool(void) const { return m_system != 0; }
+	unsigned char m_unreconstructed00[ 0x98 ];
+	TrackingPtr<ParticleSystem> *m_firstTrackingPtr;
+	TrackingPtr<ParticleSystem> *m_lastTrackingPtr;
+};
+}
+
+class BfmeTankTruckParticlePtr : public TrackingPtr<FXParticleSystem::ParticleSystem>
+{
+public:
+	operator bool(void) const { return m_obj != 0; }
 
 	ParticleSystem *operator->(void) const
 	{
-		if (!m_system)
+		if (!m_obj)
 			return Make00001B18();
-		return m_system;
+		return (ParticleSystem *)m_obj;
 	}
 
-	ParticleSystem *m_system;
-	BfmeTankTruckParticlePtr *m_previous;
-	BfmeTankTruckParticlePtr *m_next;
 };
 
 // The base setHidden at 0x00762640 is ledgered as W3DModelDraw::setHidden.

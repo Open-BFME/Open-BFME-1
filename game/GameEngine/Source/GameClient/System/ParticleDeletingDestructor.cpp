@@ -74,25 +74,30 @@ public:
 	void removeParticle(Particle *particle);
 };
 
-class BfmeParticleSystemHandle
+#include "../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+class BfmeParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
 	BfmeParticleSystemHandle(const BfmeParticleSystemHandle &that);
-	~BfmeParticleSystemHandle() throw();
-
 	ParticleSystem *operator->() const
 	{
-		return m_system ? m_system : Make00001B18();
+		return ((ParticleSystem *)m_obj) ? ((ParticleSystem *)m_obj) : Make00001B18();
 	}
 
 	operator bool() const
 	{
-		return m_system != 0;
+		return m_obj != 0;
 	}
 
-	ParticleSystem *m_system;
-	BfmeParticleSystemHandle *m_previous;
-	BfmeParticleSystemHandle *m_next;
 };
 
 class Rva005CE920
