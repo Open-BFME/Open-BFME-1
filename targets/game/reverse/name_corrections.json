@@ -29910,5 +29910,35 @@
   "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "The private view file is deleted and its body is compiled in AptString.cpp on the canonical classes. Nothing was renamed: the old file spelled a free-list global through __identifier, and the checker pairs that token with an unrelated member already in the destination file."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008AA2B0BuildString.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "m_data",
+  "new_name": "m_string",
+  "before_sha256": "59de64634c52ca217d635d41dc72022ab3fd8b260a9adf2b6d4fd463189affc2",
+  "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its bodies are compiled in AptString.cpp on the canonical AptString, whose EAStringC at +8 is m_string. The private member was the same field read as a raw block pointer. This entry covers the final state of AptString.cpp after the series."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008AAFD0Factory.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "free",
+  "new_name": "bfmeTruncVKK",
+  "before_sha256": "e8bbcdbddd0262b80adb3b3be3235c0084ae72b367a69224eb70bab092a14404",
+  "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its body is compiled in AptString.cpp on the canonical classes. Nothing was renamed: the checker pairs a member of the deleted private pool view with an unrelated name in the destination file. This entry covers the final state of AptString.cpp after the series."
+ },
+ {
+  "old_path": "game/GameEngine/Source/Common/Rva008AAFD0Factory.cpp",
+  "new_path": "game/Libraries/Source/Apt/AptValue/AptString.cpp",
+  "old_name": "m_block",
+  "new_name": "m_string",
+  "before_sha256": "e8bbcdbddd0262b80adb3b3be3235c0084ae72b367a69224eb70bab092a14404",
+  "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
+  "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
+  "reason": "The private view file is deleted and its bodies are compiled in AptString.cpp on the canonical AptString, whose EAStringC at +8 is m_string. The private member was the same field read as a raw block pointer. This entry covers the final state of AptString.cpp after the series."
  }
 ]
