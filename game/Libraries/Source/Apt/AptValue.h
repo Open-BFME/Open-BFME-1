@@ -206,4 +206,46 @@ __forceinline AptBoolean *AptBoolean::createInline(bool value)
 	return new AptBoolean(value);
 }
 
+// Twelve bytes, type 6: the value or, on the free list at VA 0x013387CC,
+// the link. Table at VA 0x01136698.
+class Rva008D29A0;
+extern Rva008D29A0 *g_rva008D29A0;
+
+class AptFloat : public AptValue
+{
+public:
+	// The body of the factory at 0x008A4CD0. Several handlers have it inline.
+	static __forceinline AptFloat *createInline(float value);
+
+	static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
+	static void operator delete(void *memory, unsigned int bytes) { TheBfmeFree(memory, bytes); }
+
+	__forceinline AptFloat(float value) : AptValue(6), m_value(value) {}
+
+	virtual void slotAt08();                    // 0x008D29B0: onto the free list
+	virtual int slotAt0C();                     // 0x008A4C70: zero
+	virtual AptValue *slotAt10(int);            // 0x008A4C80: null
+	virtual void slotAt30();                    // 0x008D29A0: onto the free list
+	virtual ~AptFloat() {}                    // 0x008A4CC0, deleting form 0x008A4C90
+
+	union
+	{
+		AptFloat *m_next;
+		float m_value;
+	};
+};
+
+__forceinline AptFloat *AptFloat::createInline(float value)
+{
+	AptFloat *object = (AptFloat *)g_rva008D29A0;
+	if (object != 0)
+	{
+		g_rva008D29A0 = (Rva008D29A0 *)object->m_next;
+		object->queueRelease();
+		object->m_value = value;
+		return object;
+	}
+	return new AptFloat(value);
+}
+
 #endif

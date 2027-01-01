@@ -43,6 +43,19 @@ apart.
   (0x00899660, zero with `ret 4`) and slot 13 (0x00899670, which calls the
   destructor 0x008996A0 and frees 12 bytes). Built from the header, the
   factory, the four overrides and both destructors reproduce retail.
+- **Float.** The factory at RVA 0x008A4CD0 has the same shape again: 12
+  bytes, type 6, the base table then the table at VA 0x01136698, a float
+  at +8, and a free list at VA 0x013387CC. That table overrides slot 2
+  (0x008D29B0) and slot 12 (0x008D29A0), which push the value on the free
+  list, slot 3 (0x008A4C70, zero), slot 4 (0x008A4C80, zero with `ret 4`)
+  and slot 13 (0x008A4C90, which calls the destructor 0x008A4CC0 and frees
+  12 bytes). Built from the header, all of these reproduce retail.
+- **Class names.** The BFME 1 WorldBuilder image carries the header paths
+  `..\..\include\apt\AptValue/AptInteger.h`, `AptValue/AptBoolean.h` and
+  `AptValue/AptFloat.h`, each beside an assert on `getVtblIndex() ==
+  AptVFT_Integer`, `AptVFT_Boolean` and `AptVFT_Float`. The three class
+  names are EA's; the type tags 7, 5 and 6 are matched to them by the
+  factories above.
 - **Flags.** Bits 0-5 hold the type (7 for an integer, 5 for a boolean).
   Bit 15 is set by the constructor and tested as "defined". Bits 16-27 are
   the reference count. Bit 30 is set when the value is queued in the
