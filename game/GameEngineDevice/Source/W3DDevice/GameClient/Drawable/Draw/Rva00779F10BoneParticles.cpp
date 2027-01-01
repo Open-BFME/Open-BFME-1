@@ -130,9 +130,12 @@ enum ParticleSystemID
 	INVALID_PARTICLE_SYSTEM_ID = 0
 };
 
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
 	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
 };
 }
@@ -142,8 +145,6 @@ class ParticleSystemManager
 	friend class W3DModelDraw;
 
 public:
-	BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate,
-		Bool createSlaves);
 
 private:
 };
@@ -284,8 +285,8 @@ public:
 __forceinline void W3DModelDraw::createBoneParticleSystem(const Rva0076A930Element &info,
 	const Drawable *drawable)
 {
-	BfmeParticleSystemHandle handle = TheParticleSystemManager->createParticleSystem(
-		info.particleSystemTemplate, true);
+	TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)info.particleSystemTemplate, true );
+	BfmeParticleSystemHandle &handle = (BfmeParticleSystemHandle &)created;
 	if (!handle)
 		return;
 

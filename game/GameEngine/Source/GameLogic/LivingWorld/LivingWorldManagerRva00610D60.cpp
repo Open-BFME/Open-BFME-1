@@ -81,12 +81,21 @@ class BfmeParticleSystemHandle : public ParticleSystemHandle
 {
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *sysTemplate, Bool createSlaves) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -169,9 +178,8 @@ void BfmeLivingWorldManager::rva00610d60()
 				}
 				if (sysTemplate)
 				{
-					BfmeParticleSystemHandle created =
-						TheParticleSystemManager->createParticleSystem(
-							sysTemplate, TRUE);
+					TrackingPtr<FXParticleSystem::ParticleSystem> newSystem = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
+					BfmeParticleSystemHandle &created = (BfmeParticleSystemHandle &)newSystem;
 					if (created)
 					{
 						Gen0060CBB0Coord3D position;
@@ -206,9 +214,8 @@ void BfmeLivingWorldManager::rva00610d60()
 				}
 				if (sysTemplate)
 				{
-					BfmeParticleSystemHandle created =
-						TheParticleSystemManager->createParticleSystem(
-							sysTemplate, TRUE);
+					TrackingPtr<FXParticleSystem::ParticleSystem> newSystem = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
+					BfmeParticleSystemHandle &created = (BfmeParticleSystemHandle &)newSystem;
 					if (created)
 					{
 						Gen0060CBB0Coord3D position;

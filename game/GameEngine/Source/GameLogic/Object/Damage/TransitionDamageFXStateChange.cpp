@@ -167,9 +167,19 @@ public:
  operator bool() const {return ((ParticleSystem *)m_obj)!=0;}
  ParticleSystem *operator->() const {if(!m_obj)return Make00001B18();return (ParticleSystem *)m_obj;}
 };
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
 class ParticleSystemManager {
 public:
- BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *,bool);
  void destroyParticleSystemByID(ParticleSystemID);
 };
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -292,7 +302,8 @@ void TransitionDamageFX::onBodyDamageStateChange( const DamageInfo* damageInfo,
 				{
 
 					// create a new particle system based on the template provided
-					BfmeParticleSystemHandle pSystem = TheParticleSystemManager->createParticleSystem( pSystemT, true );
+					TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)pSystemT, true );
+					BfmeParticleSystemHandle &pSystem = (BfmeParticleSystemHandle &)created;
 					if( pSystem )
 					{
 

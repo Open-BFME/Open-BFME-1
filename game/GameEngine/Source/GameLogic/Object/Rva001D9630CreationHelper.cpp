@@ -317,11 +317,21 @@ extern "C" ParticleSystem *__cdecl __identifier("?bfmeNullSystemZA@@YAPAVParticl
 inline ParticleSystem *ParticleSystemHandle_LocalView::get() const {
     return m_system ? m_system : __identifier("?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ")();
 }
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
 class ParticleSystemManager
 {
 public:
     ParticleSystemTemplate *findTemplate(const AsciiString &) const;
-    ParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *, Bool);
 };
 extern ParticleSystemManager *TheParticleSystemManager;
 class ContainModuleInterface
@@ -578,8 +588,7 @@ void GenericObjectCreationNugget::rva001D9630(Object *obj, const AsciiString &mo
     if (!m_particleSysName.isEmpty()) {
         const ParticleSystemTemplate *particleTemplate = TheParticleSystemManager->findTemplate(m_particleSysName);
         if (particleTemplate) {
-            (TheParticleSystemManager->*reinterpret_cast<ParticleSystemHandle_LocalView (ParticleSystemManager::*)(
-                const ParticleSystemTemplate *, Bool)>(&ParticleSystemManager::createParticleSystem))(particleTemplate, TRUE).get()->attachToObject(obj);
+            ( (const ParticleSystemHandle_LocalView &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)particleTemplate, TRUE ) ).get()->attachToObject(obj);
         }
     }
     BodyModuleInterface *body = obj->getBodyModule();

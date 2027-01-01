@@ -35,8 +35,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class BfmeParticleSystemHandle
 {
@@ -64,12 +65,21 @@ public:
 	}
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *sysTemplate, Bool createSlaves) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -136,8 +146,7 @@ void W3DTankDraw::createEmitters(void)
 			getW3DTankDrawModuleData()->m_treadDebrisNameLeft);
 		if (sysTemplate)
 		{
-			m_treadDebrisLeft = TheParticleSystemManager->createParticleSystem(
-				sysTemplate, TRUE);
+			m_treadDebrisLeft = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 			m_treadDebrisLeft->attachToDrawable(getDrawable());
 			m_treadDebrisLeft->setSaveable(FALSE);
 			m_treadDebrisLeft->stop();
@@ -150,8 +159,7 @@ void W3DTankDraw::createEmitters(void)
 			getW3DTankDrawModuleData()->m_treadDebrisNameRight);
 		if (sysTemplate)
 		{
-			m_treadDebrisRight = TheParticleSystemManager->createParticleSystem(
-				sysTemplate, TRUE);
+			m_treadDebrisRight = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 			m_treadDebrisRight->attachToDrawable(getDrawable());
 			m_treadDebrisRight->setSaveable(FALSE);
 			m_treadDebrisRight->stop();

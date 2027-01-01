@@ -48,8 +48,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class BfmeParticleSystemHandle
 {
@@ -78,12 +79,21 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-	BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate,
-		Bool createSlaves) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -154,7 +164,7 @@ void W3DTankTruckDraw::createEmitters(void)
 				TheParticleSystemManager->findTemplate(getW3DTankTruckDrawModuleData()->m_dustEffectName);
 			if (sysTemplate)
 			{
-				m_dustEffect = TheParticleSystemManager->createParticleSystem(sysTemplate, TRUE);
+				m_dustEffect = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 				m_dustEffect->attachToObject(getDrawable()->getObject());
 				m_dustEffect->setSaveable(FALSE);
 			}
@@ -165,7 +175,7 @@ void W3DTankTruckDraw::createEmitters(void)
 				TheParticleSystemManager->findTemplate(getW3DTankTruckDrawModuleData()->m_dirtEffectName);
 			if (sysTemplate)
 			{
-				m_dirtEffect = TheParticleSystemManager->createParticleSystem(sysTemplate, TRUE);
+				m_dirtEffect = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 				m_dirtEffect->attachToObject(getDrawable()->getObject());
 				m_dirtEffect->setSaveable(FALSE);
 			}
@@ -176,7 +186,7 @@ void W3DTankTruckDraw::createEmitters(void)
 				TheParticleSystemManager->findTemplate(getW3DTankTruckDrawModuleData()->m_powerslideEffectName);
 			if (sysTemplate)
 			{
-				m_powerslideEffect = TheParticleSystemManager->createParticleSystem(sysTemplate, TRUE);
+				m_powerslideEffect = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 				m_powerslideEffect->attachToObject(getDrawable()->getObject());
 				m_powerslideEffect->setSaveable(FALSE);
 			}

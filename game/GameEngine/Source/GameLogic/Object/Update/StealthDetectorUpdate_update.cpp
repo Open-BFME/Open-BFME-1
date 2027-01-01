@@ -21,7 +21,7 @@
 //    ?update002AD250@StealthUpdate@@QAEXXZ) fires when module-data field
 //    0x13A is set and StealthUpdate+0x2D is set;
 //  - particle systems come back as tracked 12-byte ParticleSystemHandle
-//    values (create through 0x005C3A30, matched ?make@Rva005C3A30);
+//    values (createParticleSystem, 0x005C3A30);
 //  - the 8-byte WWLib AsciiString header (stringbaseascii shim) reproduces
 //    the inline StringBase<char>::str() empty-string shape at +0x5CB.
 //
@@ -378,20 +378,35 @@ class ParticleSystem {public:
  void setPosition(const Coord3D*);
 };
 
-// ??1ParticleSystemHandle@@QAE@XZ (matched, 0x001DA440) is the tracked handle's
-// destructor; the null system fallback goes through the matched
-// ?bfmeNullSystemZA@@YAPAVParticleSystemZA@@XZ.
+// The view of EA's TrackingPtr that this function needs. For a null pointer the
+// object comes from bfmeNullSystemZA.
 class ParticleSystemHandle {public:
  ParticleSystem *value;void *previous,*next;
  ~ParticleSystemHandle();
  ParticleSystem *operator->()const{return value?value:(ParticleSystem*)bfmeNullSystemZA();}
 };
 
-// The particle-system factory callee is matched as
-// ?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z (0x005C3A30); its by-value return
-// is the 12-byte tracked handle.
-struct BfmeVec3:ParticleSystemHandle {};
-class Rva005C3A30 {public:BfmeVec3 make(void*,void*);};
+#include "../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr();
+
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
 class ParticleSystemManager;
 extern ParticleSystemManager *TheParticleSystemManager;
 
@@ -437,7 +452,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
    stealth->markAsDetected(data->m_updateRate+1,true);
    if(data->field13a && stealth->field2d())stealth->update002AD250();
    if(data->m_IRGridParticleSysTmpl){
-    BfmeVec3 sys=((Rva005C3A30*)TheParticleSystemManager)->make(data->m_IRGridParticleSysTmpl,(void*)1);
+    TrackingPtr<FXParticleSystem::ParticleSystem> created=((FXParticleSystem::ParticleSystemManager*)TheParticleSystemManager)->createParticleSystem((FXParticleSystem::ParticleSystemTemplate*)data->m_IRGridParticleSysTmpl,true);ParticleSystemHandle &sys=(ParticleSystemHandle&)created;
     if(sys.value){Coord3D gridPosition;gridPosition.x=them->position()->x;gridPosition.y=them->position()->y;gridPosition.z=self->position()->z+17;gridPosition.x-=((int)gridPosition.x)%12;gridPosition.y-=((int)gridPosition.y)%12;sys.value->setPosition(&gridPosition);}
    }
   } else {
@@ -452,9 +467,9 @@ UpdateSleepTime StealthDetectorUpdate::update()
   Drawable *myDraw=self->getDrawable();Coord3D bonePosition={-1.66f,5.5f,15};
   if(myDraw)((const BFMEDrawableBoneQuery*)myDraw)->getPristineBonePositions(data->m_IRParticleSysBone.str(),0,&bonePosition,0,1,0);
   void *pingTemplate=foundSomeone?data->m_IRBrightParticleSysTmpl:data->m_IRParticleSysTmpl;
-  if(pingTemplate){BfmeVec3 sys=((Rva005C3A30*)TheParticleSystemManager)->make(pingTemplate,(void*)1);if(sys.value){if(myDraw)sys->attachToDrawable(myDraw);else sys->attachToObject(self);sys->setPosition(&bonePosition);}}
+  if(pingTemplate){TrackingPtr<FXParticleSystem::ParticleSystem> created=((FXParticleSystem::ParticleSystemManager*)TheParticleSystemManager)->createParticleSystem((FXParticleSystem::ParticleSystemTemplate*)pingTemplate,true);ParticleSystemHandle &sys=(ParticleSystemHandle&)created;if(sys.value){if(myDraw)sys->attachToDrawable(myDraw);else sys->attachToObject(self);sys->setPosition(&bonePosition);}}
   void *beaconTemplate=data->m_IRBeaconParticleSysTmpl;
-  if(beaconTemplate){BfmeVec3 sys=((Rva005C3A30*)TheParticleSystemManager)->make(beaconTemplate,(void*)1);if(sys.value){if(myDraw)sys->attachToDrawable(myDraw);else sys->attachToObject(self);sys->setPosition(&bonePosition);}}
+  if(beaconTemplate){TrackingPtr<FXParticleSystem::ParticleSystem> created=((FXParticleSystem::ParticleSystemManager*)TheParticleSystemManager)->createParticleSystem((FXParticleSystem::ParticleSystemTemplate*)beaconTemplate,true);ParticleSystemHandle &sys=(ParticleSystemHandle&)created;if(sys.value){if(myDraw)sys->attachToDrawable(myDraw);else sys->attachToObject(self);sys->setPosition(&bonePosition);}}
   AudioEventRTS IRPingSound(Rva01336E50EmptyAscii,0);
   if(foundSomeone)IRPingSound.assign(data->m_loudPingSound);else IRPingSound.assign(data->m_pingSound);
   IRPingSound.setObjectID((ObjectID)self->id());reinterpret_cast<Rva0041D290Audio *>(TheAudio)->addAudioEvent(&IRPingSound);

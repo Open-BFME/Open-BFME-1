@@ -65,8 +65,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & ) throw();
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 
 class BfmeParticleSystemHandle
 {
@@ -102,12 +103,21 @@ public:
 	~BfmeParticleSystemHandle() throw();
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *sysTemplate, Bool createSlaves) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -213,8 +223,7 @@ void BfmeLivingWorldManager::rva00617e30()
 		if (sysTemplate)
 		{
 			Rva00617D60Element particleSystem;
-			particleSystem.m_handle = TheParticleSystemManager->createParticleSystem(
-				sysTemplate, TRUE);
+			particleSystem.m_handle = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)sysTemplate, TRUE );
 			if (particleSystem.m_handle)
 			{
 				particleSystem.m_systemId = particleSystem.m_handle->m_systemId;

@@ -146,11 +146,21 @@ public:
 	ParticleSystem *operator->() const { return m_system ? m_system : Make00001B18(); }
 };
 class ParticleSystemTemplate;
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &) const;
-	BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *, bool);
 };
 extern ParticleSystemManager *TheParticleSystemManager;
 enum PathfindLayerEnum
@@ -249,8 +259,8 @@ protected:
 		if (particleTemplate)
 			for (int i = 0; i < m_count; ++i)
 			{
-				BfmeParticleSystemHandle sys =
-				    TheParticleSystemManager->createParticleSystem(particleTemplate, true);
+				TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)particleTemplate, true );
+				BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)created;
 				if (sys)
 				{
 					Coord3D newPos;

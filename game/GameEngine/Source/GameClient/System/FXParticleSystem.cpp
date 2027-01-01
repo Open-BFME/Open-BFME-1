@@ -11,6 +11,21 @@
 #include <list>
 #include <vector>
 
+#include "../../../Include/Common/Enums/ParticleSystemID.h"
+
+class ParticleSystemTemplate;
+
+// The constructor's row still names the class and its types without their namespace. The thunk table confirms
+// them in FXParticleSystem, with a template that is not const.
+class ParticleSystem
+{
+public:
+	ParticleSystem( const ParticleSystemTemplate *sysTemplate, ParticleSystemID id, bool createSlaves );
+	virtual ~ParticleSystem();
+
+	unsigned char m_unreconstructed04[ 0x1DC ];
+};
+
 class ParticleSystemZA;
 ParticleSystemZA *bfmeNullSystemZA();
 
@@ -22,9 +37,13 @@ enum ParticleSystemID
 	INVALID_PARTICLE_SYSTEM_ID = 0
 };
 
+class ParticleSystemTemplate;
+
 class ParticleSystem
 {
 public:
+	static TrackingPtr<ParticleSystem> Create( ParticleSystemTemplate *sysTemplate, ParticleSystemID id, bool createSlaves );
+
 	TrackingPtr<ParticleSystem> getSlave();
 	ParticleSystemID getSystemID() const { return m_systemID; }
 
@@ -35,7 +54,14 @@ public:
 	ParticleSystemID m_systemID;
 	unsigned char m_unreconstructedB0[ 0xB0 ];
 	TrackingPtr<ParticleSystem> m_slaveSystem;
+	unsigned char m_unreconstructed16C[ 0x74 ];
 };
+
+TrackingPtr<ParticleSystem> ParticleSystem::Create( ParticleSystemTemplate *sysTemplate, ParticleSystemID id, bool createSlaves )
+{
+	return reinterpret_cast<ParticleSystem *>( new ::ParticleSystem(
+		reinterpret_cast<const ::ParticleSystemTemplate *>( sysTemplate ), (::ParticleSystemID)id, createSlaves ) );
+}
 
 TrackingPtr<ParticleSystem> ParticleSystem::getSlave()
 {
@@ -57,14 +83,24 @@ namespace FXParticleSystem
 class ParticleSystemManager
 {
 public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
 	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
 
 private:
 	typedef std::list< TrackingPtr<ParticleSystem> > ParticleSystemList;
 
-	unsigned char m_unreconstructed00[ 0x80 ];
+	unsigned char m_unreconstructed00[ 0x7C ];
+	int m_uniqueSystemID;
 	ParticleSystemList m_allParticleSystemList;
 };
+
+TrackingPtr<ParticleSystem> ParticleSystemManager::createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves )
+{
+	if( sysTemplate == 0 )
+		return TrackingPtr<ParticleSystem>();
+
+	return ParticleSystem::Create( sysTemplate, (ParticleSystemID)++m_uniqueSystemID, createSlaves );
+}
 
 TrackingPtr<ParticleSystem> ParticleSystemManager::findParticleSystem( ParticleSystemID id )
 {

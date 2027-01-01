@@ -143,11 +143,20 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *, Bool) throw();
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -271,9 +280,8 @@ afterDelayFX:
 	{
 		for (FXBoneInfo *it = d->fxbones.m_begin; it != d->fxbones.m_end; ++it)
 		{
-			BfmeParticleSystemHandle sys =
-				TheParticleSystemManager->createParticleSystem(
-					it->particleSystemTemplate, true);
+			TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)it->particleSystemTemplate, true );
+			BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)created;
 			if (sys)
 			{
 				Coord3D pos;

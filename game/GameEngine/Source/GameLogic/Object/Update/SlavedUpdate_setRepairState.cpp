@@ -113,12 +113,21 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *sysTemplate, Bool createSlaves) throw();
 };
 
 class AudioEventRTS
@@ -234,7 +243,6 @@ private:
 #pragma comment(linker, "/alternatename:?moveToNewRepairSpot@SlavedUpdate@@QAEXXZ=?j_00020e5f@@YAXXZ")
 #pragma comment(linker, "/alternatename:?isEmpty@?$StringBase@D@@QBE_NXZ=?j_0000c752@@YAXXZ")
 #pragma comment(linker, "/alternatename:?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z=?j_00015267@@YAXXZ")
-#pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVBfmeParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 #pragma comment(linker, "/alternatename:?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z=?j_00021832@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1BfmeParticleSystemHandle@@QAE@XZ=?j_00013994@@YAXXZ")
 #pragma comment(linker, "/alternatename:??0AudioEventRTS@@QAE@ABV0@@Z=??0AudioEventRTS@@QAE@ABV0@@Z")
@@ -309,8 +317,8 @@ void SlavedUpdate::setRepairState(RepairStates repairState)
 				TheParticleSystemManager->findTemplate(data->m_weldingSysName);
 			if (tmp)
 			{
-				BfmeParticleSystemHandle weldingSys =
-					TheParticleSystemManager->createParticleSystem(tmp, true);
+				TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)tmp, true );
+				BfmeParticleSystemHandle &weldingSys = (BfmeParticleSystemHandle &)created;
 				if (weldingSys)
 				{
 					Coord3D pos;

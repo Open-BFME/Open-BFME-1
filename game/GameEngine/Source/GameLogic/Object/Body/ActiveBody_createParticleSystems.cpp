@@ -98,11 +98,20 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *sysTemplate, Bool createSlaves = true) throw();
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -190,8 +199,8 @@ void ActiveBody::createParticleSystems(const AsciiString &boneBaseName,
 				usedBoneIndices[boneIndex] = true;
 				if (pos)
 				{
-					BfmeParticleSystemHandle particleSystem =
-						TheParticleSystemManager->createParticleSystem(systemTemplate, true);
+					TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)systemTemplate, true );
+					BfmeParticleSystemHandle &particleSystem = (BfmeParticleSystemHandle &)created;
 					if (particleSystem)
 					{
 						particleSystem->setPosition(pos);

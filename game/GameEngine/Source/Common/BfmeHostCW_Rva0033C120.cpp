@@ -49,10 +49,30 @@ public:
 
 class BfmeTmplERD;
 
+#include "../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
-	BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *tmpl, bool createSlaves);
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 
 // The template lookup goes through the same manager global; this TU keeps its
@@ -106,7 +126,8 @@ void BfmeHostCW::rva0033C120(const char *name)
 
 	if (tmpl != 0)
 	{
-		BfmeParticleSystemHandle handle = TheParticleSystemManager->createParticleSystem(tmpl, true);
+		TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)tmpl, true );
+		BfmeParticleSystemHandle &handle = (BfmeParticleSystemHandle &)created;
 
 		if (handle.m_system != 0)
 		{

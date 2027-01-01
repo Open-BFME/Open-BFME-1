@@ -100,7 +100,7 @@ extern int g_guardTargetTypeThrowInfo;
 extern "C" void __cdecl __identifier("?Rva0010C2E0@@YAXPAVMidVirtualSlot90Receiver@@PAX@Z")(Xfer *,void *);
 namespace FXParticleSystem { class ParticleSystemManager {
 public:
-    ParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *,bool);
+    TrackingPtr<ParticleSystem> createParticleSystem(ParticleSystemTemplate *,bool);
     char bytes00[0x9c];
     Rva005C9FC0TemplateMap value9c;
 }; }
@@ -156,7 +156,8 @@ void Rva005C9FC0::method(Xfer &xfer) {
             if(!systemTemplate) {
                 { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }
-            ParticleSystemHandle system=manager->createParticleSystem(systemTemplate,false);
+            TrackingPtr<FXParticleSystem::ParticleSystem> created=manager->createParticleSystem(systemTemplate,false);
+            ParticleSystemHandle &system=(ParticleSystemHandle &)created;
             if(!system.m_obj) {
                 { BfmeFormattedText error; ((XferException *)&error)->XferException::XferException(5,0); _CxxThrowException(&error,&g_guardTargetTypeThrowInfo); }
             }

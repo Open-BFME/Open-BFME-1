@@ -32,10 +32,6 @@ template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticl
 // in the global namespace, so the manager view below is cast to it at the use.
 class ParticleSystemManager;
 
-class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
-{
-};
-
 extern ParticleSystemManager *TheParticleSystemManager;
 
 namespace FXParticleSystem {
@@ -52,7 +48,7 @@ public:
 class ParticleSystemManager
 {
 public:
-	ParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate, bool createSlaves) throw();
+	TrackingPtr<ParticleSystem> createParticleSystem(ParticleSystemTemplate *sysTemplate, bool createSlaves) throw();
 
 	unsigned char m_pad[0x9c];
 	TemplateMap m_templates;
@@ -97,5 +93,4 @@ TrackingPtr<ParticleSystem> ParticleSystemTemplate::createSlaveSystem(bool creat
 }
 
 // Link-Census: the callees below have a byte-matched retail body under another name.
-#pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@FXParticleSystem@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@2@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 #pragma comment(linker, "/alternatename:?find@TemplateMap@FXParticleSystem@@QAEPAUNode@12@PBVAsciiString@@@Z=??$_M_find@VAsciiString@@@?$hashtable@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@VAsciiString@@U?$hash@VAsciiString@@@rts@@U?$_Select1st@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@U?$equal_to@VAsciiString@@@2@V?$allocator@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVAsciiString@@PAVParticleSystemTemplate@@@_STL@@@1@ABVAsciiString@@@Z")

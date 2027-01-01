@@ -133,11 +133,20 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
-	BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate,
-		bool createSlaves) throw();
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -207,7 +216,8 @@ void BoneFXUpdate::doParticleSystemAtBone(const ParticleSystemTemplate *particle
 		return;
 
 	Object *building = getObject();
-	BfmeParticleSystemHandle psys = TheParticleSystemManager->createParticleSystem(particleSystemTemplate, true);
+	TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)particleSystemTemplate, true );
+	BfmeParticleSystemHandle &psys = (BfmeParticleSystemHandle &)created;
 	if (psys)
 	{
 		m_particleSystemIDs.push_back(psys->getSystemID());

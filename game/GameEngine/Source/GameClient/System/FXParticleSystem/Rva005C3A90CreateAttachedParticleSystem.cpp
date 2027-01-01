@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /EHsc
-// Retail 0x005C3A90, 119 bytes through RET 12. The operation corresponds to
-// ParticleSys.cpp's createAttachedParticleSystemID, but that member's name is
-// contradicted by the retail ILT order, so this wrapper keeps its address.
+// Retail 0x005C3A90, 119 bytes through RET 12. The thunk table confirms the
+// name in FXParticleSystem; see identity_evidence/templates-trackingptr.md. It does not
+// use the manager that it is called on.
 // Factory ABI and nullable handle: W3DTankDrawCreateEmitters.cpp (0x0077EC40).
 // System ID +0xAC: ParticleSystemDestructor.cpp and ParticleSystemSetMaster.cpp.
 // Object +0x74 and attached-object ID +0xB8: BFME layout witnesses.
@@ -55,20 +55,35 @@ public:
 
 };
 
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+enum ParticleSystemID
+{
+	INVALID_PARTICLE_SYSTEM_ID = 0
+};
+
 class ParticleSystemManager
 {
 public:
-	BfmeParticleSystemHandle createParticleSystem(
-		const ParticleSystemTemplate *systemTemplate, bool createSlaves) throw();
+	ParticleSystemID createAttachedParticleSystemID( ParticleSystemTemplate *sysTemplate, Object *attachTo, bool createSlaves );
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
+class ParticleSystemManager
+{
+public:
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
 
-unsigned int __stdcall rva005C3A90(const ParticleSystemTemplate *systemTemplate,
-	Object *attachTo, bool createSlaves)
+FXParticleSystem::ParticleSystemID FXParticleSystem::ParticleSystemManager::createAttachedParticleSystemID(
+	ParticleSystemTemplate *sysTemplate, Object *attachTo, bool createSlaves )
 {
-	BfmeParticleSystemHandle system =
-		TheParticleSystemManager->createParticleSystem(systemTemplate, createSlaves);
+	TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( sysTemplate, createSlaves );
+	BfmeParticleSystemHandle &system = (BfmeParticleSystemHandle &)created;
 	unsigned int result;
 	if (system)
 	{
@@ -78,5 +93,5 @@ unsigned int __stdcall rva005C3A90(const ParticleSystemTemplate *systemTemplate,
 	}
 	else
 		result = 0;
-	return result;
+	return (ParticleSystemID)result;
 }

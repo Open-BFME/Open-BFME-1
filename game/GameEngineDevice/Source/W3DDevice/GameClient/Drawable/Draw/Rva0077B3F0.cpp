@@ -41,11 +41,31 @@ public:
     }
 };
 struct Rva0077B3F0Template;
+#include "../../../../../../Libraries/Source/templates/templates_trackingptr.h"
+
+namespace FXParticleSystem
+{
+class ParticleSystem;
+}
+
+// Retail calls this function here instead of expanding it.
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
+
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
+};
+}
+
 class Rva0077B3F0Manager
 {
 public:
     Rva0077B3F0Template *rva005C9F90(const AsciiString &) const;
-    Rva0077B3F0Handle rva005C3A30(const Rva0077B3F0Template *, bool) throw();
 };
 
 // Virtual slot names are address-derived. No unrelated virtual identities.
@@ -322,7 +342,7 @@ void Rva0077B3F0::method(const Matrix3D *transform)
             Rva0077B3F0Template *t = ((Rva0077B3F0Manager *)TheParticleSystemManager)->rva005C9F90(data->WadingParticleSys);
             if (t)
             {
-                h018.rva005C21D0(((Rva0077B3F0Manager *)TheParticleSystemManager)->rva005C3A30(t,true));
+                h018.rva005C21D0((const Rva0077B3F0Handle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)t, true ));
                 if (h018)
                 {
                     h018->rva005BDE00(&pos);
@@ -497,6 +517,5 @@ void Rva0077B3F0::rva0075F400()
 #pragma comment(linker, "/alternatename:?rva005C1FB0@Rva0077B3F0Particle@@QAEXXZ=?destroy@ParticleSystem@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?rva005BDD90@Rva0077B3F0Particle@@QAEXXZ=?start@ParticleSystem@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?rva005C21D0@Rva0077B3F0HandleBase@@QAEAAV1@ABV1@@Z=??4?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@QAEAAV0@ABV0@@Z")
-#pragma comment(linker, "/alternatename:?rva005C3A30@Rva0077B3F0Manager@@QAE?AVRva0077B3F0Handle@@PBURva0077B3F0Template@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 #pragma comment(linker, "/alternatename:?rva005C9F90@Rva0077B3F0Manager@@QBEPAURva0077B3F0Template@@ABVAsciiString@@@Z=?findTemplate@ParticleSystemManager@@QBEPAVParticleSystemTemplate@@ABVAsciiString@@@Z")
 #pragma comment(linker, "/alternatename:?rva005BDE00@Rva0077B3F0Particle@@QAEXPBURva0077B3F0Coord@@@Z=?setPosition@ParticleSystem@@QAEXPBUCoord3D@@@Z")

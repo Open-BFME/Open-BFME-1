@@ -81311,9 +81311,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?createNamedMapReveal@ScriptEngine@@QAEXABVAsciiString@@0M0@Z,0x0002C8EA
 ?createNewMessageQueue@BfmeSetUpPSFactory@@SAPAVGameSpyPSMessageQueueInterface@@XZ,0x000362C3,SetUpGameSpy third message-queue factory call; ILT routes to the 0x0065C1F0 BFME concrete implementation
 ?createNewPingerInterface@BfmeSetUpPingerFactory@@SAPAVPingerInterface@@XZ,0x0003AC83,SetUpGameSpy Pinger factory call; ILT routes to 0x00661490 which allocates 0xB4 and calls the Pinger constructor
-?createParticleSystem@ParticleSystemManager@@QAE?AVBfmeParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z,0x0000EBE7,handle-returning BFME particle-system factory called by W3DTankDraw::createEmitters at 0x0077EC40
-?createParticleSystem@ParticleSystemManager@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z,0x0000EBE7,handle-returning ParticleSystemManager factory ILT to 0x005C3A30; same ABI as the BfmeParticleSystemHandle and FXParticleSystem spellings; called by BeaconClientUpdate createParticleSystem 0x006032F0
-?createParticleSystem@ParticleSystemManager@FXParticleSystem@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@2@_N@Z,0x0000EBE7,exact createSlaveSystem callsite; ILT to factory 0x005C3A30; upstream ParticleSys.cpp identity
+?createParticleSystem@ParticleSystemManager@FXParticleSystem@@QAE?AV?$TrackingPtr@VParticleSystem@FXParticleSystem@@@@PAVParticleSystemTemplate@2@_N@Z,0x0000EBE7,EA's name; thunk table confirms it; see reverse/identity_evidence/templates-trackingptr.md
 ?createPayload@SiegeEngineContain@@MAEXXZ,0x0001E191,ilt_oracle CONFIRMED at this ILT; RiderChangeContain extend-base forwarder tail-jumps here
 ?createPayload@TransportContain@@MAEXXZ,0x0022d2a0,vtable-slot ??_7TransportContain@@6BMemoryPoolObject@@@ slot 27 anchors=3
 ?createRadiusDecal@RadiusDecalTemplate@@QBEXABUCoord3D@@MPBVPlayer@@AAVRadiusDecal@@@Z,0x00037826,RadiusDecalUpdate::createRadiusDecal retail callee
@@ -88000,7 +87998,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?rva005C1FB0@Rva0077B3F0Particle@@QAEXXZ,0x0000E525,Rva0077B3F0 call-site ABI; +0x18E REL32 reaches ILT 0x0000E525 to matched body 0x005C1FB0
 ?rva005C21D0@Rva0077B3F0HandleBase@@QAEAAV1@ABV1@@Z,0x0000FA3D,Rva0077B3F0 call-site ABI; +0x131 REL32 reaches ILT 0x0000FA3D to matched body 0x005C21D0
 ?rva005C2240@Rva0077B3F0HandleBase@@QAEXXZ,0x00015640,Rva0077B3F0 call-site ABI; +0x195 REL32 reaches ILT 0x00015640 to matched body 0x005C2240
-?rva005C3A30@Rva0077B3F0Manager@@QAE?AVRva0077B3F0Handle@@PBURva0077B3F0Template@@_N@Z,0x0000EBE7,Rva0077B3F0 call-site ABI; +0x129 REL32 reaches ILT 0x0000EBE7 to matched body 0x005C3A30
 ?rva005C9F90@Rva0077B3F0Manager@@QBEPAURva0077B3F0Template@@ABVAsciiString@@@Z,0x00015267,Rva0077B3F0 call-site ABI; +0x112 REL32 reaches ILT 0x00015267 to matched body 0x005C9F90
 ?rva005CFF50@@YAPAVRva0077B3F0Particle@@XZ,0x00001B18,Rva0077B3F0 call-site ABI; +0x0E2 REL32 reaches ILT 0x00001B18 to matched body 0x005CFF50
 ?rva005FAC90@Rva005FAC90Owner@@QAE?AUCoord3D@@PAXPBU2@M0@Z,0x00008814,address-derived member sret call-site ABI decoded from the exact 0x005C3630 caller and the matched 0x005FAC90 body via this retail ILT

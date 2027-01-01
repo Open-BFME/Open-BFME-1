@@ -35,8 +35,9 @@ namespace FXParticleSystem
 class ParticleSystem;
 }
 
-// Retail calls this function here instead of expanding it.
+// Retail calls these functions here instead of expanding them.
 template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticleSystem::ParticleSystem>::operator=( const TrackingPtr<FXParticleSystem::ParticleSystem> & );
+template <> TrackingPtr<FXParticleSystem::ParticleSystem>::~TrackingPtr() throw();
 class Particle {
 public:
     void controlParticleSystem(const BfmeParticleSystemHandle &sys) { m_destroySystem = (const TrackingPtr<FXParticleSystem::ParticleSystem> &)sys; }
@@ -102,9 +103,19 @@ static bool operator==(const AsciiString &left, const AsciiString &right)
     return ((const StringBase<char> &)left).compare((const StringBase<char> &)right) == 0;
 }
 typedef _STL::hash_map<AsciiString, ParticleSystemTemplate *, rts::hash<AsciiString>, _STL::equal_to<AsciiString> > BfmeParticleHash;
+namespace FXParticleSystem
+{
+class ParticleSystemTemplate;
+
+class ParticleSystemManager
+{
+public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
+};
+}
+
 class ParticleSystemManager {
 public:
-    BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *, bool);
     unsigned char m_head[0x9c];
     BfmeParticleHash m_templates;
     const ParticleSystemTemplate *findTemplate(const AsciiString &name) const {
@@ -173,7 +184,8 @@ void ParticleSystem::emit(const Coord3D *pos, int priority, bool isIdentity, con
                 if (!m_isEmitAboveGroundOnly || info->m_pos.z >= TheTerrainLogic->getGroundHeight(info->m_pos.x, info->m_pos.y, 0)) {
                     Particle *p = createParticle(info, priority, false);
                     if (p) {
-                        BfmeParticleSystemHandle sys = TheParticleSystemManager->createParticleSystem(tmp, true);
+                        TrackingPtr<FXParticleSystem::ParticleSystem> created = ( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)tmp, true );
+                        BfmeParticleSystemHandle &sys = (BfmeParticleSystemHandle &)created;
                         *(Particle **)((char *)sys.operator->() + 0x1a0) = p;
                         p->controlParticleSystem(sys);
                     }

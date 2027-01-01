@@ -91,9 +91,12 @@ enum ParticleSystemID
 	INVALID_PARTICLE_SYSTEM_ID = 0
 };
 
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves );
 	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id );
 };
 }
@@ -101,7 +104,6 @@ public:
 class ParticleSystemManager {
 public:
     ParticleSystemTemplate *findTemplate(const AsciiString &name) const;
-    BfmeParticleSystemHandle createParticleSystem(const ParticleSystemTemplate *sysTemplate, bool createSlaves);
 private:
     friend class LaserUpdate;
 };
@@ -201,7 +203,7 @@ void LaserUpdate::initLaser(const Object *parent, const Coord3D *startPos, const
             const ParticleSystemTemplate *tmp = TheParticleSystemManager->findTemplate( data->m_particleSystemName );
             if( tmp )
             {
-                system = TheParticleSystemManager->createParticleSystem( tmp, true );
+                system = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)tmp, true );
                 if( system.m_system )
                     m_particleSystemID = system.m_system->getSystemID();
             }
@@ -212,7 +214,7 @@ void LaserUpdate::initLaser(const Object *parent, const Coord3D *startPos, const
             const ParticleSystemTemplate *tmp = TheParticleSystemManager->findTemplate( data->m_targetParticleSystemName );
             if( tmp )
             {
-                system = TheParticleSystemManager->createParticleSystem( tmp, true );
+                system = (const BfmeParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)tmp, true );
                 if( system.m_system )
                     m_targetParticleSystemID = system.m_system->getSystemID();
             }

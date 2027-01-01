@@ -18,8 +18,6 @@
 // offset 3 units up, the failsafe no longer tints, and a hidden beacon is made
 // unselectable and sunk to -100.
 
-// Retail calls ILT 0x0000EBE7 (body 0x005C3A30) here.
-#pragma comment(linker, "/alternatename:?createParticleSystem@ParticleSystemManager@@QAE?AVParticleSystemHandle@@PBVParticleSystemTemplate@@_N@Z=?make@Rva005C3A30@@QAE?AUBfmeVec3@@PAX0@Z")
 // These inline views are expanded in place here; keep their out-of-line copies
 // off the names whose retail bodies other sources own.
 #define getObject getObject_LocalView
@@ -142,9 +140,12 @@ enum ParticleSystemID
 	INVALID_PARTICLE_SYSTEM_ID = 0
 };
 
+class ParticleSystemTemplate;
+
 class ParticleSystemManager
 {
 public:
+	TrackingPtr<ParticleSystem> createParticleSystem( ParticleSystemTemplate *sysTemplate, bool createSlaves ) throw();
 	TrackingPtr<ParticleSystem> findParticleSystem( ParticleSystemID id ) throw();
 };
 }
@@ -153,8 +154,6 @@ class ParticleSystemManager
 {
 public:
 	ParticleSystemTemplate *findTemplate( const AsciiString &name ) const;
-	ParticleSystemHandle createParticleSystem( const ParticleSystemTemplate *sysTemplate,
-		Bool createSlaves ) throw();
 };
 
 extern ParticleSystemManager *TheParticleSystemManager;
@@ -294,7 +293,7 @@ static ParticleSystemHandle createParticleSystem( Drawable *draw )
 			const ParticleSystemTemplate *particleTemplate = TheParticleSystemManager->findTemplate( templateName );
 			if (particleTemplate)
 			{
-				system = TheParticleSystemManager->createParticleSystem( particleTemplate, TRUE );
+				system = (const ParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)particleTemplate, TRUE );
 				if (system)
 				{
 					Coord3D offset;
@@ -311,7 +310,7 @@ static ParticleSystemHandle createParticleSystem( Drawable *draw )
 				const ParticleSystemTemplate *failsafeTemplate = TheParticleSystemManager->findTemplate( templateName );
 				if (failsafeTemplate)
 				{
-					system = TheParticleSystemManager->createParticleSystem( failsafeTemplate, TRUE );
+					system = (const ParticleSystemHandle &)( (FXParticleSystem::ParticleSystemManager *)TheParticleSystemManager )->createParticleSystem( (FXParticleSystem::ParticleSystemTemplate *)failsafeTemplate, TRUE );
 					if (system)
 						system->attachToDrawable( draw );
 				}
