@@ -13003,7 +13003,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVAABoxClass@@1PAUCastResultStruct@@@Z,,0x008E5A20,189,game/Libraries/Source/WWVegas/WWMath/colmathobbobb.cpp,matched,
 ?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVPlaneClass@@PAUCastResultStruct@@@Z,,0x008E2700,533,game/Libraries/Source/WWVegas/WWMath/colmathobbox.cpp,matched,
 ?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVTriClass@@1PAUCastResultStruct@@@Z,,0x008E7180,4528,game/Libraries/Source/WWVegas/WWMath/colmathobbtri.cpp,matched,ICF of ?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVTriClass@@1PAUCastResu Open-BFME4+Grok
-?ColorGetDiffuse@CD3DXCrackDecl1@@QAEXPAEPAUD3DXCOLOR@@@Z,,0x00A58EE5,129,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
 ?ColorKey@CCodec@D3DXTex@@IAEXPAUD3DXCOLOR@@@Z,,0x00A31778,109,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ?CombineConstants@CShaderProgram@D3DXShader@@IAEJIIKKD@Z,,0x00AB09F0,1624,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?CombineDecls@@YGJPAU_D3DVERTEXELEMENT9@@00@Z,,0x00A599A8,91,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadx.obj
@@ -23207,7 +23206,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetBuildInfo@Debug@@QAEXPBD00@Z,,0x0088A430,85,game/Libraries/Source/debug/Debug_SetBuildInfoThunk.cpp,matched,thiscall strncpy triple into Debug version buffers
 ?SetCompBit@@YAXPAEKD@Z,,0x008753A0,50,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1.c static compiled byte-exact at this gap inside the nbench block; no rel32 caller in the image
 ?SetCursorProperties@CLoggableDevice@D3DXEffects@@UAGJIIPAUIDirect3DSurface9@@@Z,,0x00AB767C,8,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ceffect.obj
-?SetDeclaration@CD3DXCrackDecl1@@QAEJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A0B739,252,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadxh.obj
 ?SetDefaults@CConstantTable@D3DXShader@@UAGJPAUIDirect3DDevice9@@@Z,,0x00A5696D,311,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cconstanttable.obj
 ?SetDifficultyRadioButton@@YAXXZ,,0x004C6E70,189,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp,matched,
 ?SetDifficultyRadioButtonMapSelectMenu@@YAXXZ,,0x004D1120,471,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/004d1120-mapselectmenu-setdifficultyradiobutton.md;MapSelectMenu copy of ZH SetDifficultyRadioButton called by MapSelectMenuInit via ILT 0x00019727; menu suffix because DifficultySelect static copy 0x004C6E70 owns the plain mangled name;model=opus-5.5
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??0CNodeFunction@D3DXShader@@QAE@IIKPAVCNode@1@000000@Z,,0x00A68CB1,96,game/Libraries/Source/D3DX9/CNodeFunction.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EmitSrc@CVSProgram@D3DXShader@@MAEJKKK@Z,,0x00A97B82,144,game/Libraries/Source/D3DX9/CVSProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?FindOutput@CVSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1PAH@Z,,0x00A961F2,184,game/Libraries/Source/D3DX9/CVSProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ColorGetDiffuse@CD3DXCrackDecl1@@QAEXPAEPAUD3DXCOLOR@@@Z,,0x00A58EE5,129,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SetDeclaration@CD3DXCrackDecl1@@QAEJPBU_D3DVERTEXELEMENT9@@@Z,,0x00A0B739,252,game/Libraries/Source/D3DX9/CD3DXCrackDecl1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

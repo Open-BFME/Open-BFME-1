@@ -11,7 +11,14 @@ struct D3DXVECTOR3 {
     float z;
 };
 
-struct D3DVERTEXELEMENT9 {
+struct D3DXCOLOR {
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct _D3DVERTEXELEMENT9 {
     unsigned short Stream;
     unsigned short Offset;
     unsigned char Type;
@@ -19,10 +26,20 @@ struct D3DVERTEXELEMENT9 {
     unsigned char Usage;
     unsigned char UsageIndex;
 };
+typedef _D3DVERTEXELEMENT9 D3DVERTEXELEMENT9;
 
-class CD3DXCrackDecl1 {
+extern "C" unsigned int __stdcall D3DXGetDeclVertexSize(const _D3DVERTEXELEMENT9* pDecl, unsigned long Stream);
+
+class CD3DXCrackDecl {
 public:
-    unsigned char m_pad0[0x88];
+    const _D3DVERTEXELEMENT9* m_pDecl;
+    unsigned char m_pad04[0x84];
+
+    long SetDeclaration(const _D3DVERTEXELEMENT9* pDecl);
+};
+
+class CD3DXCrackDecl1 : public CD3DXCrackDecl {
+public:
     const D3DVERTEXELEMENT9* m_pPosition;
     const D3DVERTEXELEMENT9* m_pWeights;
     const D3DVERTEXELEMENT9* m_pIndices;
@@ -46,6 +63,8 @@ public:
     unsigned char* GetArrayElem(unsigned char* pVertices, unsigned int iIndex);
     int BTexCoord(unsigned int iTex);
     void SetNormal(unsigned char* pVertex, D3DXVECTOR3* pvNormal);
+    void ColorGetDiffuse(unsigned char* pVertex, D3DXCOLOR* pColor);
+    long SetDeclaration(const _D3DVERTEXELEMENT9* pDecl);
 };
 
 int CD3DXCrackDecl1::BPosition() {
@@ -107,4 +126,64 @@ void CD3DXCrackDecl1::SetNormal(unsigned char* pVertex, D3DXVECTOR3* pvNormal) {
     if (m_pNormal != 0) {
         *(D3DXVECTOR3*)(pVertex + m_pNormal->Offset) = *pvNormal;
     }
+}
+
+void CD3DXCrackDecl1::ColorGetDiffuse(unsigned char* pVertex, D3DXCOLOR* pColor) {
+    D3DXCOLOR color;
+    const D3DXCOLOR* pSrc;
+    if (m_pDiffuse->Type == 4) {
+        unsigned long dwColor = *(unsigned long*)(pVertex + m_pDiffuse->Offset);
+        const float fScale = 1.0f / 255.0f;
+        color.r = fScale * (float)(unsigned char)(dwColor >> 16);
+        color.g = fScale * (float)(unsigned char)(dwColor >> 8);
+        color.b = fScale * (float)(unsigned char)dwColor;
+        color.a = fScale * (float)(unsigned char)(dwColor >> 24);
+        pSrc = &color;
+    } else {
+        pSrc = (const D3DXCOLOR*)(pVertex + m_pDiffuse->Offset);
+    }
+    *pColor = *pSrc;
+}
+
+long CD3DXCrackDecl1::SetDeclaration(const _D3DVERTEXELEMENT9* pDecl) {
+    CD3DXCrackDecl::SetDeclaration(pDecl);
+    const _D3DVERTEXELEMENT9* pElem = m_pDecl;
+    while (pElem->Stream != 0xff) {
+        if (pElem->UsageIndex == 0 || pElem->Usage == 5 || pElem->Usage == 10) {
+            switch (pElem->Usage) {
+            case 0:
+                if (pElem->Type == 2)
+                    m_pPosition = pElem;
+                break;
+            case 1:
+                if (pElem->Type <= 3)
+                    m_pWeights = pElem;
+                break;
+            case 2:
+                if (pElem->Type == 5 || pElem->Type == 4)
+                    m_pIndices = pElem;
+                break;
+            case 3:
+                if (pElem->Type == 2)
+                    m_pNormal = pElem;
+                break;
+            case 5:
+                if (pElem->Type <= 3 && pElem->UsageIndex < 8)
+                    m_pTexCoord[pElem->UsageIndex] = pElem;
+                break;
+            case 10:
+                if (pElem->UsageIndex == 0) {
+                    if (pElem->Type == 3 || pElem->Type == 4)
+                        m_pDiffuse = pElem;
+                } else if (pElem->UsageIndex == 1) {
+                    if (pElem->Type == 3 || pElem->Type == 4)
+                        m_pSpecular = pElem;
+                }
+                break;
+            }
+        }
+        pElem++;
+    }
+    m_cBytesPerVertex = D3DXGetDeclVertexSize(m_pDecl, 0);
+    return 0;
 }
