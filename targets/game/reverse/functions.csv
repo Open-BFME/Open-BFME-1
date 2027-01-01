@@ -23254,9 +23254,9 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Set@Matrix3D@@QAEXABVVector3@@M@Z,,0x006DFB30,237,game/GameEngine/Source/GameLogic/Object/Locomotor.cpp,matched,
 ?Set@Matrix3D@@QAEXABVVector3@@MM@Z,,0x006DF970,223,game/GameEngine/Source/GameLogic/Object/Locomotor.cpp,matched,
 ?Set@Matrix3D@@QAEXMMMMMMMMMMMM@Z,,0x00131EC0,86,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,
-?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@@Z,0x0003670F,0x007E6150,80,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,native Coord3D setter inlines SetIdentity in same TU;model=openai-codex/gpt-6-sol
+?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@@Z,0x0003670F,0x007E6150,80,game/Libraries/Source/math/MathMatrix4D.cpp,matched,native Coord3D setter inlines SetIdentity in same TU;model=openai-codex/gpt-6-sol
 ?Set@Matrix4D@@QAEAAV1@ABVCoord3D@@M@Z,0x0000BE51,0x007E61C0,247,game/Libraries/Source/math/MathMatrix4D.cpp,matched,export ordinal 1311; Rodrigues C++; proven 58B x87 compiler exception; identity_evidence/Matrix4D_Set_007E61C0.md; unchanged ctor is not new conversion credit;model=gpt-6.1-sol;host=GreatFaram
-?Set@Matrix4D@@QAEAAV1@MMMMMMMMMMMMMMMM@Z,0x0000D7CE,0x007E60B0,116,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,native float setter isolated from mixed naked matrix overload;model=openai-codex/gpt-6-sol
+?Set@Matrix4D@@QAEAAV1@MMMMMMMMMMMMMMMM@Z,0x0000D7CE,0x007E60B0,116,game/Libraries/Source/math/MathMatrix4D.cpp,matched,native float setter isolated from mixed naked matrix overload;model=openai-codex/gpt-6-sol
 ?Set@PlaneClass@@QAEXABVVector3@@00@Z,,0x001A5DC0,305,game/Libraries/Source/WWVegas/WWMath/frustum.cpp,matched,
 ?Set@PlaneClass@@QAEXABVVector3@@0@Z,,0x008DA3F0,50,game/Libraries/Source/WWVegas/WWMath/colmathline.cpp,matched,
 ?Set@PlaneClass@@QAEXMMMM@Z,,0x009523D0,30,game/Libraries/Source/WWVegas/WW3D2/shattersystem.cpp,matched,
@@ -23286,7 +23286,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetElement@@YGXPAU_D3DVERTEXELEMENT9@@W4_D3DDECLUSAGE@@KAAKK@Z,,0x00A064AE,58,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SetFlags@Geometry@@QAEXH@Z,,0x005F08C0,10,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
 ?SetGeometry@W3DVolumetricShadow@@IAEXPAVW3DShadowGeometry@@@Z,,0x007BAB00,207,game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,matched,
-?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00018345,0x007E6060,57,game/Libraries/Source/math/Matrix4DSetNative.cpp,matched,same-TU identity source retained for inline Coord3D setter;model=openai-codex/gpt-6-sol
+?SetIdentity@Matrix4D@@QAEAAV1@XZ,0x00018345,0x007E6060,57,game/Libraries/Source/math/MathMatrix4D.cpp,matched,same-TU identity source retained for inline Coord3D setter;model=openai-codex/gpt-6-sol
 ?SetImage@Targa@@QAEPADPAD@Z,,0x009E03F0,74,game/Libraries/Source/WWVegas/WWLib/TARGA.CPP,matched,model=claude-opus-5-5;host=GreatFaram
 ?SetIndexBuffer@RoadSegment@@QAEXPAGH@Z,,0x00703FA0,102,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?SetInputBuffer@UDP@@QAEHI@Z,,0x006847A0,42,game/GameEngine/Source/GameNetwork/udp.cpp,matched,

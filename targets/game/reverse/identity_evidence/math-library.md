@@ -12,9 +12,10 @@ WorldBuilder.exe contains these paths under z:/lotr/code/libraries/source/math.
 The second spelling of math.h passes through libraries/include/rts/../../source.
 These are header paths. The implementation filenames under game/Libraries/Source/math
 follow the header stems, the existing WorldBuilder Math sources or the existing game
-units. The image does not establish original .cpp filenames. The existing WWMath
-headers still supply the declarations. WWMath Vector3, Matrix3D and Matrix4 remain
-separate. Matrix4DSetNative.cpp retains the separate compiler context of the setters.
+units. The image does not establish original .cpp filenames. Coord2D, Coord3D and
+Matrix4D stand in the headers of those names; WWMath headers still supply the other
+declarations. WWMath Vector3, Matrix3D and Matrix4 remain separate. The three Matrix4D
+setters that stood in Matrix4DSetNative.cpp compile to the same bytes in MathMatrix4D.cpp.
 The two axis-angle bodies in MathMatrix4D.cpp retain their x87 scheduling blocks.
 
 ## Retail scope
