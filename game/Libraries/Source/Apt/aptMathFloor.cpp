@@ -2,8 +2,8 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME7: Apt script Math.floor callback (59 B gap): argc<1 returns the
 // fallback value else the top stack value converted and wrapped.
+#include "AptValue.h"
 extern "C" double __cdecl floor(double);
-class AptValue { public: float toNumber(); int toInteger(); };
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

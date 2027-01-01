@@ -6,7 +6,7 @@
 // value converted and wrapped through tan().
 #include <math.h>
 #pragma intrinsic(atan, log, sqrt, tan, abs)
-class AptValue { public: float toNumber(); int toInteger(); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

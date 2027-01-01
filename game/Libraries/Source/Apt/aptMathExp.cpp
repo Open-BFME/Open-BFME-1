@@ -2,7 +2,7 @@
 // cl: /DNDEBUG /MD /EHsc
 #include <math.h>
 #pragma intrinsic(exp)
-class AptValue { public: float toNumber(); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

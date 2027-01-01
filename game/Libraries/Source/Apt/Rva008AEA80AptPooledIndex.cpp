@@ -1,7 +1,7 @@
 // ?aptPooledIndex@@YAPAVAptValue@@PAURva008AEA80Value@@H@Z
 // cl: /DNDEBUG /MD /EHsc
+#include "AptValue.h"
 class AptValue;
-class AptInteger { public: static AptInteger* Create(int value); };
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AEA80Value {
 	int m_0;

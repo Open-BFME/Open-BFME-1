@@ -3,7 +3,7 @@
 // Open-BFME7: two Apt script callbacks (71 B) that register the last stack
 // value in a pointer table inside the global holder when its flag word has
 // bit 15 set.
-class AptValue { public: int toInteger(); };
+#include "AptValue.h"
 class BfmeRef008A4B20;
 class Rva008A4BD0 { public: unsigned char has(int value); };
 class BfmePtrTable64_008A4B20 { public: void add(BfmeRef008A4B20* value); };

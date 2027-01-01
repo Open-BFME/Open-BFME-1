@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
 // RVA 008B4480: eight independently looked-up channels; address-derived layouts.
-class AptValue { public: int toInteger() const; };
+#include "../AptValue.h"
 class BfmeTab1024 { public: int bfmeFind1024(int); };
 struct Value008B4480 {
  int m_f0;

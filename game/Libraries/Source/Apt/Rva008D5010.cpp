@@ -2,6 +2,7 @@
 // Opaque vtable method: slot VA 0x01136994 -> RVA 0x008D5010.
 // Int3 before start; ret 12 at 0x008D53EB; dispatch table to next proven start 0x008D5430.
 #include <string.h>
+#include "AptValue.h"
 struct R4Word { const char *name; int value; };
 const R4Word *Rva008D4F80(const char *, unsigned int);
 struct Rva8CD130StringBlock { unsigned short refs, len; int capacity; char text[1]; };
@@ -24,7 +25,6 @@ public:
  Rva8CD130StringBlock *block;
 };
 class Rva8CD130Value { public: void getName(Rva8CD130String *); };
-class AptValue { public: int toInteger() const; float toNumber(); };
 class Rva008D5010 {
 public:
  bool method(void *, Rva8CD130String *, AptValue *);

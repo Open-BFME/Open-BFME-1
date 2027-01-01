@@ -2,7 +2,7 @@
 // cl: /DNDEBUG /MD /EHsc
 // Open-BFME7: six Apt script setter callbacks (68 B each) that store the
 // last argument as an integer into one member of the object and refresh it.
-class AptValue { public: int toInteger() const; };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {
@@ -32,7 +32,6 @@ static __forceinline void refreshFields(Rva008B6D70Obj* self)
 		reinterpret_cast<Rva8CB8C0BoundsBlock *>(self->m_extra), self->m_context);
 }
 // Each retail tail calls the existing cdecl integer factory at RVA 0x008A11E0.
-class AptInteger { public: static AptInteger *Create(int value); };
 
 AptValue* aptSetField008B6D70(Rva008B6D70Obj* self, int argc)
 {

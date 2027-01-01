@@ -1,5 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc
 // Actual first body is 511 bytes; the old 649-byte dump crosses INT3 and a second entry.
+#include "AptValue.h"
 struct BfmeStringData3AF0 { unsigned short m_refCount; unsigned short m_length; unsigned m_capacity; };
 struct BfmeStringPool3AF0 { void *unused; void (__cdecl *free)(void *); };
 class EAStringC { public: class StringDataC; };
@@ -11,7 +12,6 @@ public:
  ~Rva8CD130String() { BfmeStringData3AF0 *old=m_data; if(--old->m_refCount==0) g_rva01337A30AllocPair->free(old); }
  BfmeStringData3AF0 *m_data;
 };
-class AptValue { public: int toInteger() const; };
 class Rva8CD130Value { public: void getName(Rva8CD130String *); };
 class AptCIH;
 class BfmeNodeEA;

@@ -4,7 +4,7 @@
 // fallback value else the top stack value converted and wrapped.
 #include <math.h>
 #pragma intrinsic(atan, log, sqrt, tan, abs)
-class AptValue { public: float toNumber(); int toInteger() const; };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {
@@ -17,7 +17,6 @@ extern Rva008AE770Stack Rva008AE770TheStack;
 AptValue* __cdecl Rva008A4EA0MakeFloat(float value);
 // Retail call at RVA 0x008A4F87 reaches the existing factory at
 // 0x008A11E0 with one integer and caller cleanup; its result is a pointer.
-class AptInteger { public: static AptInteger *Create(int value); };
 AptValue* aptMathAbs(void* self, int argc)
 {
 	if (argc < 1)

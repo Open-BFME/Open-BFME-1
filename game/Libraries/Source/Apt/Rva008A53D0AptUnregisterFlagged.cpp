@@ -3,6 +3,7 @@
 // Open-BFME7: Apt script callback (100 B): with exactly one argument whose
 // flag word has bit 15 set remove it from the pointer table inside the global
 // holder and return true; otherwise false.
+#include "AptValue.h"
 class AptValue;
 class BfmeRef008A4B20;
 class Rva008A4BD0 { public: unsigned char has(int value); };
@@ -23,7 +24,6 @@ extern BfmePickWorld1284* gpPool;
 // argument and the pointer return match the old local spelling exactly.
 // AptValue is only forward-declared here, so AptBoolean cannot derive from it;
 // the cast at the return sites bridges the two pointer views.
-class AptBoolean { public: static AptBoolean *Create(bool); };
 AptValue* aptUnregisterFlagged008A53D0(void* self, int argc)
 {
 	if (argc != 1)

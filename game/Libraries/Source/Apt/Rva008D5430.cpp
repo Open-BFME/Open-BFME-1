@@ -1,11 +1,10 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Address identity only. Vtable pointer VA 0x01136990 names this start.
 // Retail returns at 0x008D55F8; following switch tables end at 0x008D5648.
+#include "AptValue.h"
 struct R4Word { const char *name; int value; };
 const R4Word *Rva008D4F80(const char *, unsigned int);
 class AptValue;
-class AptBoolean { public: static AptBoolean *Create(bool); };
-class AptInteger { public: static AptInteger *Create(int); };
 AptValue *Rva008A4EA0MakeFloat(float);
 class Rva008B2EA0Node { public: void append(void *); };
 Rva008B2EA0Node *rva008B2EA0Create();

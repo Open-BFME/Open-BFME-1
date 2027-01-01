@@ -3,7 +3,7 @@
 // Open-BFME7: five more Apt script setter callbacks (70 B each): store the
 // last argument as an integer into one member then refresh with the extra
 // block first and the context negated.
-class AptValue { public: int toInteger(); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

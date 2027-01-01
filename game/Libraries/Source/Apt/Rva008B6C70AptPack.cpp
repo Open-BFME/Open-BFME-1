@@ -1,8 +1,8 @@
 // ?aptWeekday50At008B6C70@@YAPAVAptInteger@@PAXH@Z
 // ?aptThirdHi@@YAPAVAptValue@@PAURva008B6C70Self@@H@Z
 // cl: /DNDEBUG /MD /EHsc
+#include "AptValue.h"
 class AptValue;
-class AptInteger { public: static AptInteger* Create(int value); };
 // Opaque receiver of the matched weekday helper at 0x008B66B0, here read
 // through its second date block at +0x50..+0x58.
 class Rva008B6880 {

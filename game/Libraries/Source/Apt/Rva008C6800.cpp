@@ -1,9 +1,9 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // Retail 0x008C6800 (50 bytes). The registered Apt callback returns an
 // AptBoolean from either true or the Boolean predicate on the stack top.
+#include "AptValue.h"
 
 class AptValue;
-class AptBoolean { public: static AptBoolean *Create(bool); };
 struct Rva008AE770Stack
 {
 	int m_count;

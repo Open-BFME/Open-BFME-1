@@ -1,6 +1,6 @@
 // ?aptMin@@YAPAVAptValue@@PAXH@Z
 // cl: /DNDEBUG /MD /EHsc
-class AptValue { public: float toNumber(); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

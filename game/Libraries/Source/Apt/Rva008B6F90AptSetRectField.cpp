@@ -4,7 +4,7 @@
 // 008B65E0 uses its third argument as a signed integer; refreshNeg is the
 // existing integer-ABI binding, also used by the neighboring setters.
 // cl: /DNDEBUG /MD /EHsc
-class AptValue { public: int toInteger() const; };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack;
 extern Rva008AE770Stack Rva008AE770TheStack;
@@ -17,7 +17,6 @@ struct Rva008B6D70Obj {
 	int m_context;
 	void refreshNeg(void* rect, void* extra, int context);
 };
-class AptInteger { public: static AptInteger* Create(int value); };
 AptValue* aptSetRectField008B6F90(Rva008B6D70Obj* self, int argc)
 {
 	if (argc < 1)

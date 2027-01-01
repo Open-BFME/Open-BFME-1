@@ -1,11 +1,10 @@
 // ?aptMathRound@@YAPAVAptValue@@PAXH@Z
 // cl: /DNDEBUG /MD /EHsc
-class AptValue { public: float toNumber(); };
 // 0x008A11E0 is matched in functions.csv as AptInteger::Create returning
 // AptInteger* (Libraries/Source/Apt/AptValue/AptIntegerCreate.cpp), so the local
 // declaration spells that return type and the uses cast, as the other Apt
 // translation units do.
-class AptInteger { public: static AptInteger* Create(int value); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

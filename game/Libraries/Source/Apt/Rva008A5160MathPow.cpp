@@ -2,7 +2,7 @@
 // Apt Math.pow callback; the volatile stack-slot read preserves operand order.
 // Retail ends at 0x008A51AE; 0x008A51AF is int3 padding.
 #include <math.h>
-class AptValue { public: float toNumber(); };
+#include "AptValue.h"
 extern AptValue* g_bfmeFallbackDB;
 struct Rva008AE770Stack
 {

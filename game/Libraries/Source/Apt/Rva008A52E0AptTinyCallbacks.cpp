@@ -4,10 +4,9 @@
 // return a fresh false/zero value, and one clears its object's first dword. Retail links
 // without identical-COMDAT folding, so each is its own body; all keep
 // address-derived names.
+#include "AptValue.h"
 
 class AptValue;
-class AptBoolean { public: static AptBoolean *Create(bool); };
-class AptInteger { public: static AptInteger *Create(int); };
 
 extern AptValue *g_bfmeFallbackDB;
 

@@ -3,6 +3,7 @@
 // Open-BFME7: Apt script callback (100 B): with exactly one argument whose
 // flag word has bit 15 set remove it from the pointer table inside the global
 // holder and return true; otherwise false.
+#include "AptValue.h"
 class AptValue;
 class BfmeRef008A4B20;
 class Rva008A4BD0 { public: unsigned char has(int value); };
@@ -21,7 +22,6 @@ extern BfmePickWorld1284* gpPool;
 // ?Create@AptBoolean@@SAPAV1@_N@Z, so the true/false results below come
 // from AptBoolean::Create instead of a TU-local factory. AptValue is only
 // forward-declared here, so the cast bridges the two pointer views.
-class AptBoolean { public: static AptBoolean *Create(bool); };
 AptValue* aptUnregisterFlagged008A5490(void* self, int argc)
 {
 	if (argc != 1)

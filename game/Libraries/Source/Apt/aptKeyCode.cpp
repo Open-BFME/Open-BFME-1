@@ -2,8 +2,8 @@
 // Open-BFME7: Apt key-code callback (41 B): maps the last key through the
 // special-key table when the modifier bits are set and the code is small.
 // cl: /DNDEBUG /MD /EHsc
+#include "AptValue.h"
 class AptValue;
-class AptInteger { public: static AptInteger* Create(int value); };
 extern "C" int __cdecl toupper(int);
 extern unsigned int Rva008A5250LastKey;
 // Retail .rdata VA 0x011364B0: special-key code table (20 ints).
