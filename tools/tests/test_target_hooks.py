@@ -233,7 +233,8 @@ def hook_fixture(repo):
                  "one_identity", "b_pin_check", "identity_guard", "adopt_header", "delta_sources",
                  "doc_budget", "link_debt", "ea_name_guard", "name_lane", "header_dependents",
                  "layout_migration", "ledger_guard", "class_gate", "ilt_guard", "alias_guard",
-                 "hatch_counters", "tu_ownership"):
+                 "hatch_counters", "tu_ownership", "empty_commits",
+                 "replay_check", "duplicate_global"):
         put(repo, "tools/" + name + ".py", "raise SystemExit(0)\n")
     put(repo, "tools/find_declared_unmatched.py", "open('game-parser', 'w').write('called')\n")
     put(repo, "build.sh", "#!/usr/bin/env bash\nprintf '%s\\n' \"$@\" > game-build\n")
