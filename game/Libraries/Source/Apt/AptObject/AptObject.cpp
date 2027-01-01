@@ -31,3 +31,8 @@ int AptObject::slotAt1C()
 {
 	return m_hasClass;
 }
+
+void AptObject::slotAt20(int value)
+{
+	m_hasClass = value != 0;
+}

@@ -122,7 +122,7 @@ extern "C" void __identifier("?slotAt10@AptObject@@UAEPAVAptValue@@H@Z")() throw
 extern "C" void __identifier("?slotAt14@AptObject@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptObject@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptObject@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?slotAt20@AptObject@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva008994A0True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
@@ -147,7 +147,7 @@ extern "C" void * bfmeVftTB[19] =
 	(void *)__identifier("?slotAt14@AptObject@@UAE_NXZ"),
 	(void *)__identifier("?slotAt18@AptObject@@UAEHXZ"),
 	(void *)__identifier("?slotAt1C@AptObject@@UAEHXZ"),
-	(void *)__identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z"),
+	(void *)__identifier("?slotAt20@AptObject@@UAEXH@Z"),
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
@@ -170,7 +170,7 @@ extern "C" void * bfmeVftTG[19] =
 	(void *)__identifier("?slotAt14@AptObject@@UAE_NXZ"),
 	(void *)__identifier("?slotAt18@AptObject@@UAEHXZ"),
 	(void *)__identifier("?slotAt1C@AptObject@@UAEHXZ"),
-	(void *)__identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z"),
+	(void *)__identifier("?slotAt20@AptObject@@UAEXH@Z"),
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?lookup@Rva008A73E0Properties@@QAEPAURva00899560Value@@PAXPBUString008A73E0@@@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),
@@ -193,7 +193,7 @@ extern "C" void * bfmeVft1029A[19] =
 	(void *)__identifier("?slotAt14@AptObject@@UAE_NXZ"),
 	(void *)__identifier("?slotAt18@AptObject@@UAEHXZ"),
 	(void *)__identifier("?slotAt1C@AptObject@@UAEHXZ"),
-	(void *)__identifier("?setBit8@Rva008993E0Owner@@QAEXH@Z"),
+	(void *)__identifier("?slotAt20@AptObject@@UAEXH@Z"),
 	(void *)__identifier("?value@Rva008994A0True@@QBE_NXZ"),
 	(void *)__identifier("?bfmeFallback1015@BfmeM1015@@QAEHHPAPBD@Z"),
 	(void *)__identifier("?slotAt2C@AptValue@@UAE_NHHH@Z"),

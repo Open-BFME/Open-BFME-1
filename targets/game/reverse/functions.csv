@@ -128133,7 +128133,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?setBit14@Rva00891940Flags@@QAEX_N@Z,,0x00891960,30,game/GameEngine/Source/Common/Rva00891940FlagSetters.cpp,matched,bool bit 14 setter on the +4 flag word; carved from the 0x00891940 dump;model=claude-opus-5-5
 ?setBit15@Rva00891940Flags@@QAEXH@Z,,0x00891940,30,game/GameEngine/Source/Common/Rva00891940FlagSetters.cpp,matched,bit 15 setter on the +4 flag word; clears then ors when nonzero;model=claude-opus-5-5
 ?setBit30@Rva00898100@@QAEXXZ,,0x00898100,8,game/GameEngine/Source/Common/UnclaimedSmallLeaves02.cpp,matched,sets bit 30 of +4; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus
-?setBit8@Rva008993E0Owner@@QAEXH@Z,,0x008993E0,32,game/GameEngine/Source/Common/SmallGaps/Rva008993E0Bit8Access.cpp,matched,EXACT bit 8 setter via bitfield assignment
+?slotAt20@AptObject@@UAEXH@Z,,0x008993E0,32,game/Libraries/Source/Apt/AptObject/AptObject.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptobject-layout.md;slot 8 of the AptObject table at VA 0x01136058; member of the class in AptObject.h;model=claude-fable-5-2;host=laptop
 ?setBit@Rva000D0070BitArray@@QAEXIH@Z,,0x000D0070,64,game/GameEngine/Source/Common/SmallGaps/Rva000D0070BitArraySet.cpp,matched,small gap leaf: set or clear bit index (unsigned) in a dword bit array; ret 8
 ?setBit@Rva000D00C0BitSet@@QAEXIH@Z,,0x000D00C0,64,game/GameEngine/Source/Common/WordIndexedBitSetters.cpp,matched,word-indexed bit set-or-clear; identity not recovered
 ?setBit@Rva000FE0E0BitSet@@QAEXIH@Z,,0x000FE0E0,64,game/GameEngine/Source/Common/WordIndexedBitSetters.cpp,matched,word-indexed bit set-or-clear; identity not recovered
