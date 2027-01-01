@@ -123369,21 +123369,17 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?playerUTMCallback@@YAXPAXPBD11H0@Z,,0x0064A950,226,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PlayerUTMCallback.cpp,matched,BFME PeerThread playerUTMCallback; response type 16 and three string fields
 ?png_build_gamma_table@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A66007,771,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj
 ?png_build_grayscale_palette@D3DX@@YGXHPAUpng_color_struct@1@@Z,,0x00A655EA,98,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj;model=claude-opus-5.5;host=JonathanPC
-?png_calculate_crc@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00A62DC1,63,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\png.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_check_chunk_name@D3DX@@YGXPAUpng_struct_def@1@PAE@Z,,0x00AAEF73,98,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_chunk_error@D3DX@@YGXPAUpng_struct_def@1@PBD@Z,,0x00A62C73,36,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngerror.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_chunk_warning@D3DX@@YGXPAUpng_struct_def@1@PBD@Z,,0x00A62C97,36,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngerror.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_combine_row@D3DX@@YGXPAUpng_struct_def@1@PAEH@Z,,0x00AAEFD5,534,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_crc_error@D3DX@@YGHPAUpng_struct_def@1@@Z,,0x00AAEF17,92,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_crc_finish@D3DX@@YGHPAUpng_struct_def@1@K@Z,,0x00AAF7C9,133,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
-?png_create_info_struct@D3DX@@YGPAUpng_info_struct@1@PAUpng_struct_def@1@@Z,,0x00A62E35,40,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\png.obj
 ?png_create_read_struct@D3DX@@YGPAUpng_struct_def@1@PBDPAXP6AXPAU21@0@Z3@Z,,0x00A63ABC,244,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngread.obj
 ?png_create_struct@D3DX@@YGPAXH@Z,,0x00AABE80,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
 ?png_create_write_struct@D3DX@@YGPAUpng_struct_def@1@PBDPAXP6AXPAU21@0@Z3@Z,,0x00A63709,150,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
-?png_destroy_info_struct@D3DX@@YGXPAUpng_struct_def@1@PAPAUpng_info_struct@1@@Z,,0x00A62E5D,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\png.obj
 ?png_destroy_read_struct@D3DX@@YGXPAPAUpng_struct_def@1@PAPAUpng_info_struct@1@1@Z,,0x00A64469,125,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngread.obj
 ?png_destroy_struct@D3DX@@YGXPAX@Z,,0x00AABEC4,20,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
-?png_destroy_write_struct@D3DX@@YGXPAPAUpng_struct_def@1@PAPAUpng_info_struct@1@@Z,,0x00A63868,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_do_chop@D3DX@@YGXPAUpng_row_info_struct@1@PAE@Z,,0x00A6536B,70,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_do_dither@D3DX@@YGXPAUpng_row_info_struct@1@PAE11@Z,,0x00A65EF8,271,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_do_expand@D3DX@@YGXPAUpng_row_info_struct@1@PAEPAUpng_color_16_struct@1@@Z,,0x00A65BA5,851,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj
@@ -123399,7 +123395,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_format_buffer@D3DX@@YGXPAUpng_struct_def@1@PADPBD@Z,,0x00A62B80,137,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngerror.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_free@D3DX@@YGXPAUpng_struct_def@1@PAX@Z,,0x00AABF0F,27,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
 ?png_get_uint_16@D3DX@@YGGPAE@Z,,0x00AAEEEB,21,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
-?png_get_uint_32@D3DX@@YGKPAE@Z,,0x00AAEEC6,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_handle_IEND@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@K@Z,,0x00AAFB47,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_handle_IHDR@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@K@Z,,0x00AAF84E,480,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_handle_PLTE@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@K@Z,,0x00AAFA2E,281,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
@@ -123409,8 +123404,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_handle_unknown@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@K@Z,,0x00AAFF11,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_init_read_transformations@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A6630A,276,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_malloc@D3DX@@YGPAXPAUpng_struct_def@1@K@Z,,0x00AABED8,55,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
-?png_memcpy_check@D3DX@@YGPAXPAUpng_struct_def@1@PAX1K@Z,,0x00AABF2A,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
-?png_memset_check@D3DX@@YGPAXPAUpng_struct_def@1@PAXHK@Z,,0x00AABF4F,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngmem.obj
 ?png_read_data@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00A665BA,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrio.obj
 ?png_read_destroy@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@1@Z,,0x00A64343,277,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngread.obj
 ?png_read_end@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z,,0x00A6424B,248,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngread.obj
@@ -123423,9 +123416,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_read_rows@D3DX@@YGXPAUpng_struct_def@1@PAPAE1K@Z,,0x00A6418D,115,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngread.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_read_start_row@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAF62F,410,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrutil.obj
 ?png_read_transform_info@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z,,0x00A64FF4,237,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj
-?png_save_uint_32@D3DX@@YGXPAEK@Z,,0x00AAC07D,37,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_set_IHDR@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@KKHHHHH@Z,,0x00A63943,161,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngset.obj
-?png_set_PLTE@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@PAUpng_color_struct@1@H@Z,,0x00A639E4,38,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngset.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_set_compression_method@D3DX@@YGXPAUpng_struct_def@1@H@Z,,0x00A636CF,41,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_set_compression_window_bits@D3DX@@YGXPAUpng_struct_def@1@H@Z,,0x00A6369A,53,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_set_crc_action@D3DX@@YGXPAUpng_struct_def@1@HH@Z,,0x00A648C8,127,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj;model=claude-opus-5.5;host=JonathanPC
@@ -123443,10 +123434,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_write_IEND@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC854,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_IHDR@D3DX@@YGXPAUpng_struct_def@1@KKHHHHH@Z,,0x00AAC594,672,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_PLTE@D3DX@@YGXPAUpng_struct_def@1@PAUpng_color_struct@1@K@Z,,0x00AAC166,144,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
-?png_write_chunk@D3DX@@YGXPAUpng_struct_def@1@PAE1I@Z,,0x00AAC569,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
-?png_write_chunk_data@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00AAC0F7,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
-?png_write_chunk_end@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC11E,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
-?png_write_chunk_start@D3DX@@YGXPAUpng_struct_def@1@PAEK@Z,,0x00AAC0B7,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_data@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00A638A7,41,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwio.obj
 ?png_write_destroy@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A631A7,225,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_end@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z,,0x00A62EE4,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
@@ -123458,7 +123445,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_write_info@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z,,0x00A62E84,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_init@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A6379F,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_row@D3DX@@YGXPAUpng_struct_def@1@PAE@Z,,0x00A62F08,482,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
-?png_write_rows@D3DX@@YGXPAUpng_struct_def@1@PAPAEK@Z,,0x00A637FD,36,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_write_sig@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC145,33,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_start_row@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC1F6,317,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_zalloc@D3DX@@YGPAXPAXII@Z,,0x00A62D52,83,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\png.obj
@@ -173637,3 +173623,17 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?PropagatePredicates_Depth@CProgram@D3DXShader@@AAEXIPAI@Z,,0x00A6C5D6,45,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GenerateCode@CProgram@D3DXShader@@UAEJPAPAUID3DXBuffer@@PAV12@@Z,,0x00A7BA01,63,game/Libraries/Source/D3DX9/CProgramVec2Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1?$_List_base@URva00387480Value@@V?$allocator@URva00387480Value@@@_STL@@@_STL@@QAE@XZ,,0x00387480,66,game/GameEngine/Source/GameLogic/System/GameLogicDestructorThunk.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00387480-gamelogic-list-destructor.md;STLport list base destructor of GameLogic +0x4C; ILT 0x0000CD1F; element type unproven;model=claude-opus-5-6;host=ubuntu24
+?png_write_rows@D3DX@@YGXPAUpng_struct_def@1@PAPAEK@Z,,0x00A637FD,36,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_memcpy_check@D3DX@@YGPAXPAUpng_struct_def@1@PAX1K@Z,,0x00AABF2A,37,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_save_uint_32@D3DX@@YGXPAEK@Z,,0x00AAC07D,37,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_get_uint_32@D3DX@@YGKPAE@Z,,0x00AAEEC6,37,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_set_PLTE@D3DX@@YGXPAUpng_struct_def@1@PAUpng_info_struct@1@PAUpng_color_struct@1@H@Z,,0x00A639E4,38,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_destroy_info_struct@D3DX@@YGXPAUpng_struct_def@1@PAPAUpng_info_struct@1@@Z,,0x00A62E5D,39,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_write_chunk_data@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00AAC0F7,39,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_write_chunk_end@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC11E,39,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_create_info_struct@D3DX@@YGPAUpng_info_struct@1@PAUpng_struct_def@1@@Z,,0x00A62E35,40,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_write_chunk@D3DX@@YGXPAUpng_struct_def@1@PAE1I@Z,,0x00AAC569,43,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_memset_check@D3DX@@YGPAXPAUpng_struct_def@1@PAXHK@Z,,0x00AABF4F,51,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_calculate_crc@D3DX@@YGXPAUpng_struct_def@1@PAEI@Z,,0x00A62DC1,63,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_destroy_write_struct@D3DX@@YGXPAPAUpng_struct_def@1@PAPAUpng_info_struct@1@@Z,,0x00A63868,63,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_write_chunk_start@D3DX@@YGXPAUpng_struct_def@1@PAEK@Z,,0x00AAC0B7,64,game/Libraries/Source/D3DX9/D3DXJpegPngBatch1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
