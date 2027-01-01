@@ -176,6 +176,7 @@ NetDestroyPlayerCommandMsg::NetDestroyPlayerCommandMsg() : NetCommandMsg()
 class NetDisconnectKeepAliveCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectKeepAliveCommandMsg();
 	NetDisconnectKeepAliveCommandMsg();
 
 };
