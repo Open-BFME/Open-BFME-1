@@ -92870,3 +92870,6 @@ __CommSRPProcessSetup,0x00816020,named by its own retail log line; called across
 __CommSRPSendImmediate,0x00815680,named by its own retail log line; called across fragments by _CommSRPSend at 0x008158B0; identity_evidence/00815680-dirtysock-self-named.md
 _fclose,0x009F6EAE,route=MSVCR71.dll!fclose;import stub FF 25 [0x013593A0];functions.csv ?ji_009f6eae@@YAXXZ
 _exit,0x009F71EA,route=MSVCR71.dll!exit;import stub FF 25 [0x0135939C];functions.csv ?ji_009f71ea@@YAXXZ
+??0CArgument@D3DXShader@@QAE@XZ,0x00A6B5F7,CArgument empty ctor called after CArgument::operator new in CBaseProgram::AddArgument/CopyArgument
+??0CPool@D3DXShader@@QAE@XZ,0x00ABEF3A,CPool empty ctor called after operator new(0x34) in CBaseProgram::AddPool/CopyPool
+??_GCPool@D3DXShader@@QAEPAXI@Z,0x00A6B7C9,CPool scalar deleting destructor called directly in CBaseProgram::AddPool/CopyPool under /O1 /Ob0
