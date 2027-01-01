@@ -2535,7 +2535,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CRegisterEntryNode@D3DXShader@@QAE@PADIIPAV01@@Z,,0x00A43663,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ??0CShaderProgram@D3DXShader@@QAE@XZ,,0x00AB82AA,166,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ??0CStringBuffer@D3DXCore@@QAE@XZ,,0x00A571D5,22,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbuffer.obj
-??0CTokenize@D3DXShader@@QAE@XZ,,0x00A40658,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ??0CacheStraw@@QAE@H@Z,,0x009E1F60,88,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ??0CachedFileInputStream@@QAE@XZ,,0x00102A40,20,game/GameEngine/Source/Common/System/DataChunk.cpp,matched,retail ctor zeroes m_size/m_buffer/m_pos and writes vtable 0x1086304; 0x00102330 is InputStream::InputStream (vtable 0x1086300 = one _purecall slot)
 ??0CameraClass@@QAE@ABV0@@Z,,0x00932690,604,game/Libraries/Source/WWVegas/WW3D2/camera.cpp,matched,
@@ -12772,7 +12771,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?BattleHonorTooltip@@YAXPAVGameWindow@@PAVWinInstanceData@@I@Z,,0x004D9100,1434,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp,matched,Exact 1434B BattleHonorTooltip retarget Open-BFME4+Grok
 ?BattleSchool@AptMainMenu@@QAEXPAX@Z,,0x0051DE00,88,game/GameEngine/Source/GameClient/GUI/AptMainMenuBattleSchool.cpp,matched,
 ?BeaconWindowInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004A37E0,62,game/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarBeacon.cpp,matched,Open-BFME5 named by the FunctionLexicon table; fresh TU - BFME posts a 0x3EB message with a TRUE argument before deselecting and deselectAllDrawables takes no argument
-?Begin@CPreProcessor@D3DXShader@@QAEJK@Z,,0x00A3CDCD,68,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?Begin_Chunk@ChunkSaveClass@@QAE_NK@Z,,0x009E16F0,138,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,
 ?Begin_Micro_Chunk@ChunkSaveClass@@QAE_NK@Z,,0x009E1950,76,game/Libraries/Source/WWVegas/WWLib/chunkio.cpp,matched,
 ?Begin_Render@WW3D@@SA?AW4WW3DErrorType@@_N0ABVVector3@@MP6AXXZ@Z,,0x008FE280,318,game/Libraries/Source/WWVegas/WW3D2/WW3D_Begin_Render_Bfme.cpp,matched,object-symbol=?Begin_Render@WW3D@@SA_N_N0ABVVector3@@MP6AXXZ@Z;BFME byte-result ABI with fixed WW3D flag globals and viewport clear sequence
@@ -13608,7 +13606,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?DoHuffIteration@@YAKPAD00KKPAUhuff_node@@@Z,,0x00877380,1504,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1 DoHuffIteration; identity from the symbols pin and the two matched DoHuffman call sites with hufftree in ebx; lever: index j declared ulong (with i ulong) turns the unrolled frequency-count back edge from jl to retail jb; all other nbench1 rows unchanged;model=opus-5.5
 ?DoHuffman@@YAXXZ,,0x008782C0,612,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark nbench1 DoHuffman: HuffStruct globals 0x01356460..70 (adjust/request_secs/arraysize/loops/iterspersec); hufftree 0x0130E8D8 and plaintextlen 0x0130E8DC; 5-arg DoHuffIteration and create_text_block call shape; 50 sibling nbench1 bodies exact in the same TU; retail errorcontext is the shared empty string 0x0107301C as in the siblings; body ends ret +0x263 then int3 pad to DoNNET 0x00878530; lever: DoHuffIteration index i declared ulong gives retail ebx hufftree register pass and 0x18 frame
 ?DoIDEAIteration@@YAKPAE00KKQAG1@Z,,0x008772E0,151,game/Libraries/Source/Benchmark/nbench1.cpp,matched,
-?DoIf@CPreProcessor@D3DXShader@@IAEJH@Z,,0x00A3D230,92,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoInclude@CPreProcessor@D3DXShader@@IAEJXZ,,0x00A3CF65,489,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?DoLU@@YAXXZ,,0x00878610,946,game/Libraries/Source/Benchmark/nbench1.cpp,matched,BYTEmark DoLU946 canonical LU benchmark; raw calls matched DoLUIteration877A60; full ret8789C1 end8789C2; actual empty error literal and retail-absent array-limit printf verified
 ?DoLUIteration@@YAKPAN000K@Z,,0x00877A60,430,game/Libraries/Source/Benchmark/nbench1.cpp,matched,
@@ -16351,10 +16348,8 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Lerp@Vector3@@SAXABV1@0MPAV1@@Z,,0x006DF920,57,game/Libraries/Source/WWVegas/WWMath/vector3.cpp,matched,
 ?Lerp@WWMath@@SAMMMM@Z,,0x001EF4A0,17,game/Libraries/Source/WWVegas/WW3D2/motchan.cpp,matched,
 ?LessThan008C8840@@YAXPAUStack008C8840@@@Z,,0x008C8840,637,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,Address-qualified ordering action; neighboring string predicate and conditional string-handle accessor recover register lifetimes;model=gpt-6-astra
-?LexChar@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A4146F,63,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexDecimal@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A41134,161,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexFloat@CTokenize@D3DXShader@@IAEIPBDPAN@Z,,0x00A40734,393,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
-?LexFloatSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A4A,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexHex@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A41013,165,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexIdentifier@CTokenize@D3DXShader@@IAEIPBDPAPBD@Z,,0x00A408BD,129,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?LexIntegerSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A90,135,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
@@ -23926,7 +23921,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Size@Signature@DebugStackwalk@@QBEIXZ,,0x0010BDB0,3,game/Libraries/Source/debug/debug_stack.cpp,matched,icf-owner=?getDistributionType@GameClientRandomVariable@@QBE?AW4DistributionType@1@XZ
 ?SkipBadBlock@Xfer@@UAEXAAVSnapshot@@I@Z,0x00048B44,0x0006B1D0,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,no-op
 ?SkipBadBlock@XferLoad@@QAEXPAXH@Z,,0x009D8B60,109,game/Libraries/Source/xfer/xfer_load.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=claude-opus-5-5;host=ymo-workstation
-?SkipToEOL@CTokenize@D3DXShader@@QAEHXZ,,0x00A406DB,89,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?SkipWhitespace@CTokenize@D3DXShader@@QAEHXZ,,0x00A40EEC,295,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?SkirmishGameOptionsMenuInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004D3C40,69,game/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp,matched,
 ?Slave_Update@HTreeClass@@QAEXPBV1@ABVMatrix3D@@@Z,,0x00952340,109,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
@@ -173637,3 +173631,9 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?GetAdjacency@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGJPAK@Z,,0x00A14613,68,game/Libraries/Source/D3DX9/GXPMeshSimplifyMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RemoveWedge@?$GXSimplifyMesh@I$0A@$0?0@@AAEXIG@Z,,0x00A24D87,71,game/Libraries/Source/D3DX9/GXPMeshSimplifyMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RemoveWedge@?$GXSimplifyMesh@G$00$0PPPP@@@AAEXGG@Z,,0x00A26839,84,game/Libraries/Source/D3DX9/GXPMeshSimplifyMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CTokenize@D3DXShader@@QAE@XZ,,0x00A40658,26,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LexChar@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A4146F,63,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?LexFloatSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A4A,70,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SkipToEOL@CTokenize@D3DXShader@@QAEHXZ,,0x00A406DB,89,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Begin@CPreProcessor@D3DXShader@@QAEJK@Z,,0x00A3CDCD,68,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?DoIf@CPreProcessor@D3DXShader@@IAEJH@Z,,0x00A3D230,92,game/Libraries/Source/D3DX9/CTokenizePreProcessorMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
