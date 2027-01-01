@@ -2482,12 +2482,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??0CCodec@D3DXTex@@IAE@PAUD3DX_BLT@@IK@Z,,0x00A31321,456,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodecDXT@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3A855,484,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CCodecYUV@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3A643,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_A16B16G16R16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A368B3,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_D3DX_R16G16B16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37B6A,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_Q16W16V16U16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3727D,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_Q8W8V8U8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A371D5,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_R16F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A375ED,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??0CCodec_R8G8B8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A35F99,28,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??0CDDrive@@QAE@XZ,,0x00101E20,113,game/GameEngine/Source/Common/System/CDManager.cpp,matched,incremental thunk @0x2E997 to CDDrive constructor body @0x101E20; exact clean C++
 ??0CDManager@@QAE@XZ,,0x00101D50,74,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
 ??0CDManagerInterface@@QAE@XZ,,0x00101C10,18,game/GameEngine/Source/Common/System/CDManager.cpp,matched,gen-alias;object-symbol=??0CDManagerInterface@@QAE@XZ;C++ alias
@@ -6677,7 +6671,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1CBaseProgram@D3DXShader@@UAE@XZ,,0x00A6BC9A,149,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cbaseprogram.obj
 ??1CBone@@QAE@XZ,,0x00A04E78,44,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ??1CCodecDXT@D3DXTex@@UAE@XZ,,0x00A3110F,122,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
-??1CCodecYUV@D3DXTex@@UAE@XZ,,0x00A3A72F,39,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccodec.obj
 ??1CCommentBlock@D3DXShader@@QAE@XZ,,0x00A69CB6,54,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccommentblock.obj
 ??1CDCCache@@QAE@XZ,,0x009F6855,29,game/GameEngine/Source/Common/CDCCacheDestructor.cpp,matched,Open-BFME5 four-entry cache allocation destructor
 ??1CDManager@@UAE@XZ,,0x00101DB0,85,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
@@ -173637,3 +173630,10 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Initialize@CTokenize@D3DXShader@@QAEJPBXIPBDIPAVCAlloc@D3DXCore@@PAVCTErrors@2@@Z,,0x00A40673,104,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?LexOctal@CTokenize@D3DXShader@@IAEIPBDPAI@Z,,0x00A410B8,124,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?LexIntegerSuffix@CTokenize@D3DXShader@@IAEIPBDPAUD3DXTOKEN@2@@Z,,0x00A40A90,135,game/Libraries/Source/D3DX9/CTokenizeLexBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_R8G8B8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A35F99,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_A16B16G16R16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A368B3,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_Q8W8V8U8@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A371D5,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_Q16W16V16U16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A3727D,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_R16F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A375ED,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??0CCodec_D3DX_R16G16B16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37B6A,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1CCodecYUV@D3DXTex@@UAE@XZ,,0x00A3A72F,39,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
