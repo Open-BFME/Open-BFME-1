@@ -13,8 +13,8 @@
 #include "vector2.h"
 #include "vector3.h"
 
-#include "Lib/Coord3D.h"
-#include "Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 struct WaypointRecord
 {

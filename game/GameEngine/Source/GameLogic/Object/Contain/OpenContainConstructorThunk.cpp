@@ -187,7 +187,7 @@ private:
 	_STL::bitset<320> m_bits;
 };
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // Zero Hour's Coord3D::zero(); the canonical struct carries no methods.
 inline void zeroCoord3D(Coord3D *c) { c->x = 0.0f; c->y = 0.0f; c->z = 0.0f; }

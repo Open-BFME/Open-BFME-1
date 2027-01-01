@@ -22,7 +22,7 @@ extern "C" __declspec(dllimport) void __stdcall AIL_set_3D_sample_occlusion(
 	unsigned int sample, Real occlusion);
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 
 // AudioEventInfo+0x70 m_lowPassFreq (name_oracle field_names witness).

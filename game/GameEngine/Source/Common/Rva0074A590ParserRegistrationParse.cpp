@@ -11,7 +11,7 @@
 // cl: /DNDEBUG /MD /EHsc /Iinputs/reference/shims/stringbaseascii/Common /Igame/Libraries/Source/WWVegas/WWLib /Igame/Libraries/Include
 
 #include "AsciiString.h"
-#include "Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 inline AsciiString::~AsciiString() { ((StringBase<char> *)this)->releaseBuffer(); }
 

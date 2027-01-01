@@ -13,7 +13,7 @@
 // float types of the ease-in/ease-out parameters (a donor fact, not a BFME 1 proof).
 // Writing the tail fields 0x3C..0x50 directly, rather than through the bank's inline
 // reset() sub-struct, gives retail's setne dl / mov [esi+0x46],dl.
-#include "Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../Include/Common/ScalarTypes.h"
 

@@ -14,7 +14,7 @@ class ObjectCreationList;
 class FXList;
 class TerrainRoadType;
 class AudioEventRTS;
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../Include/Common/Enums/BodyDamageType.h"
 class Object { char prefix[0x38]; public: Coord3D position; };
 class Bridge { public: AsciiString getBridgeTemplateName(); };

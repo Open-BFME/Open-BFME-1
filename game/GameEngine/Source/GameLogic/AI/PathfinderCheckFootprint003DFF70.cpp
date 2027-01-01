@@ -24,7 +24,7 @@ typedef unsigned int ObjectID;
 const ObjectID INVALID_ID = 0;
 
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 struct IRegion2D { ICoord2D lo, hi; };
 
 enum Relationship { ENEMIES = 0, NEUTRAL = 1, ALLIES = 2 };

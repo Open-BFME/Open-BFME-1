@@ -18,7 +18,7 @@
 #define __PLACEMENT_VEC_NEW_INLINE
 #include <vector>
 #include <bitset>
-#include "../../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../../Libraries/Source/math/MathCoord3D.h"
 #include "../../../../../Include/Common/Enums/IterOrderType.h"
 template<int N> class BitFlags { public: _STL::bitset<N> bits; };
 extern const BitFlags<192> KINDOFMASK_NONE;

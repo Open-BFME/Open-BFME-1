@@ -8,11 +8,11 @@
 
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 static __forceinline void normalizePathCoord(Coord2D &p){float length=(float)sqrt(p.x*p.x+p.y*p.y);if(length!=0.0f){p.x/=length;p.y/=length;}}
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPathfind.h
 class PathNode
@@ -42,7 +42,7 @@ private:
 	PathNode *m_cpopRecentStart;
 };
 
-// ?bfmeComputeFlightDistToGoal@Path@@QAEMPBUCoord3D@@AAU2@@Z
+// ?bfmeComputeFlightDistToGoal@Path@@QAEMPBVCoord3D@@AAV2@@Z
 Real Path::bfmeComputeFlightDistToGoal(const Coord3D *currentPosition,
 	Coord3D &goalPosition)
 {

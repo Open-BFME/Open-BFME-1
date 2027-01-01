@@ -5,7 +5,7 @@
 // pixel shader constants, lets the grid helper 0x007D4AF0 fill a 10x10 dynamic
 // grid, and draws the grid or a plain quad while the draw strength is positive.
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "../../../../GameEngine/Include/Common/Enums/FilterModes.h"
 class StringClass
 {

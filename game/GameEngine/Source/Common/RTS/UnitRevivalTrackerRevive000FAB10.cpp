@@ -29,7 +29,7 @@ typedef float Real;
 typedef int Int;
 typedef bool Bool;
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 enum NameKeyType { NAMEKEY_INVALID = 0 };
 enum ScienceType { SCIENCE_INVALID = -1 };

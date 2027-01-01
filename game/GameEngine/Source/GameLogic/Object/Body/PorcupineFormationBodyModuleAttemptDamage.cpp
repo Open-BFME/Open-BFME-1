@@ -1,6 +1,6 @@
 // cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Include
 
-#include "Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 class DamageInfo;
 

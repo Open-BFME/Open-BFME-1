@@ -10,7 +10,7 @@
 
 #include "../command_source_type.h"
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 class AICommandInterface
 {

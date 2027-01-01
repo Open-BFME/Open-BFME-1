@@ -21,3 +21,18 @@ MATH_COORD3D_WRITTEN_OUT and write these members out.
 Pointers and references to these types: tools/ilt_oracle.py confirms 59 of 59 exported names and contradicts all
 59 with class and base struct exchanged. Of 730 matched rows that name `struct Coord2D` or `struct Coord3D`, it
 confirms none under that spelling and 221 with `class`.
+
+## Names that change
+
+A row or pin changes from `struct` to `class` only together with every source that uses the name. The new
+spelling is read from the compiled object, back-references included. Retail's exports prove the class key. The
+thunk table confirms some of these names and contradicts others under both spellings, which leaves another part
+of those names open.
+
+Left alone so far:
+
+- clearNear@TerrainLogicP48ClearNear, setStoredPosition@SupplyTruckAIUpdate and @WorkerAIUpdate: the thunk table
+  contradicts the class spelling too, so more than the class key is wrong.
+- BfmeCoord2DConstruct, Rva001E21F0CopyConstruct and _M_insert_overflow@Rva003BADA0Vector: their bodies already
+  carry another name.
+- Constructors local to four postRender functions: dir32_addresses.csv records them and cannot retire them.

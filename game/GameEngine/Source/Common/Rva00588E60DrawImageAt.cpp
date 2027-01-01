@@ -10,7 +10,7 @@
 
 #include "../../Include/Common/ScalarTypes.h"
 
-#include "../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../Libraries/Source/math/MathCoord2D.h"
 
 class Rva00588E60Image;
 

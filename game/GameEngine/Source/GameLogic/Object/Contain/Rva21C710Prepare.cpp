@@ -4,7 +4,7 @@
 #define _STLP_NO_EXCEPTIONS 1
 #include <bitset>
 
-struct Coord3D;
+class Coord3D;
 struct Rva21C710Vector
 {
 	float x;
@@ -29,15 +29,7 @@ public:
 };
 
 // class-gate: allow Coord3D Retail array callbacks require the constructor and destructor omitted by the generated layout header.
-struct Coord3D
-{
-	Coord3D();
-	~Coord3D();
-
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 // ?set@Rva21C710Vector@@QAEXPAUCoord3D@@@Z absent-from-retail
 inline void Rva21C710Vector::set(const Coord3D *a) { x = a->x; y = a->y; z = a->z; }

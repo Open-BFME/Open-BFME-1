@@ -11,7 +11,7 @@ void j_00044486();
 extern "C" void __identifier("??_H@YGXPAXIHP6EPAX0@Z@Z")();
 typedef void (__stdcall *Rva0005C600Iterator)(void *, unsigned int, int, const void *);
 
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 #include "../../../../GameEngine/Include/Common/Enums/FilterModes.h"
 
@@ -129,7 +129,7 @@ public:
 	void *m_20;
 };
 
-// ?postRender@Rva007D85C0@@UAE_NW4FilterModes@@AAUCoord2D@@AA_NPAU3@@Z
+// ?postRender@Rva007D85C0@@UAE_NW4FilterModes@@AAVCoord2D@@AA_NPAV3@@Z
 Bool Rva007D85C0::postRender(FilterModes mode, Coord2D &scrollDelta,
 	Bool &doExtraRender, Coord2D *displaySize)
 {

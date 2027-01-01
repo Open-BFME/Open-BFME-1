@@ -11,7 +11,7 @@
 #include <string.h>
 
 #include "../../../../GameEngine/Include/Common/ScalarTypes.h"
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "../../../../GameEngine/Include/Common/Enums/FilterModes.h"
 
 struct D3DXVECTOR4
@@ -148,7 +148,7 @@ private:
 	Int m_savedMode;				// +0x0c
 };
 
-// ?postRender@Rva007D24A0Filter@@UAE_NW4FilterModes@@AAUCoord2D@@AA_NPAU3@@Z
+// ?postRender@Rva007D24A0Filter@@UAE_NW4FilterModes@@AAVCoord2D@@AA_NPAV3@@Z
 Bool Rva007D24A0Filter::postRender(FilterModes mode, Coord2D &scrollDelta,
 	Bool &doExtraRender, Coord2D *displaySize)
 {

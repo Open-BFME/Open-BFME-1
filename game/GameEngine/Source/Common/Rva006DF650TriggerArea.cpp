@@ -32,7 +32,7 @@
 // x/y/z order -- that interleaving of `fld` and the store of the previous
 // result is the compiler's, not source order.
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct ICoord3D
 {

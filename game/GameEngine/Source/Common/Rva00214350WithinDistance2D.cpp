@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD /Igame/Libraries/Include
 // Address-derived 2D distance predicate at retail RVA 0x00214350.
 
-#include "Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 extern "C" double sqrt( double value );
 #pragma intrinsic( sqrt )

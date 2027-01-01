@@ -24,7 +24,7 @@ typedef unsigned int Color;
 
 class GameFont;
 
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 #include "../../../Libraries/Include/Lib/ICoord2D.h"
 

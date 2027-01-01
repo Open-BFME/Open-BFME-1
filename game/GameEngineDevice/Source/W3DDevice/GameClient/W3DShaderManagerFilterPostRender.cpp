@@ -1,7 +1,7 @@
 // cl: /DNDEBUG /MD
 // readable body of ?filterPostRender@W3DShaderManager@@SA_NW4FilterTypes@@W4FilterModes@@AAUCoord2D@@AA_N@Z: game/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp
 
-struct Coord2D;
+class Coord2D;
 
 #include "../../../../GameEngine/Include/Common/Enums/FilterTypes.h"
 

@@ -12,7 +12,7 @@
 // at 0x012BC2C3 is an ordinary global, which lets its load move up.
 
 #include "../../../../GameEngine/Source/Common/System/d3dx8math.h"
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 typedef float Real;
 
@@ -181,7 +181,7 @@ public:
 	ShroudTexture vapor[2];
 };
 
-// ?postRender@Rva007DCA80@@UAE_NW4FilterModes@@AAUCoord2D@@AA_NPAU3@@Z
+// ?postRender@Rva007DCA80@@UAE_NW4FilterModes@@AAVCoord2D@@AA_NPAV3@@Z
 bool Rva007DCA80::postRender(FilterModes mode, Coord2D &unused, bool &extra,
 	Coord2D *displaySize)
 {

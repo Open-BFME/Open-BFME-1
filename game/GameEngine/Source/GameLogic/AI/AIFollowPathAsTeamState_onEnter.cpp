@@ -22,15 +22,9 @@
 #include "../../../Include/Common/Enums/StateReturnType.h"
 
 // class-gate: allow Coord3D BFME's class-keyed Coord3D (ilt_oracle confirms PBVCoord3D for 0x0016FFD0) with the canonical x/y/z layout
-class Coord3D
-{
-public:
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
-#include "Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 
 // Zero Hour's inline Coord2D::length (BaseType.h), absent from the canonical header.
 static inline Real coord2DLength(const Coord2D &c) { return (Real)sqrt(c.x * c.x + c.y * c.y); }

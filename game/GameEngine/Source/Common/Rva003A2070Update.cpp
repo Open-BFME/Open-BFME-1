@@ -2,9 +2,9 @@
 
 #include <math.h>
 
-#include <Lib/Coord3D.h>
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
-// ?setCoord@@YAXPAUCoord3D@@PBU1@@Z absent-from-retail
+// ?setCoord@@YAXPAVCoord3D@@PBV1@@Z absent-from-retail
 static inline void setCoord(Coord3D *to, const Coord3D *from)
 {
     to->x=from->x; to->y=from->y; to->z=from->z;

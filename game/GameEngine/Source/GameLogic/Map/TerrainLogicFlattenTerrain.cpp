@@ -3,8 +3,8 @@
 // TerrainLogic::flattenTerrain, retail 0x001AE610. Matched Dozer and Worker
 // construct callers reach ILT 0x00049D2D; ZH flattenTerrain is the source twin.
 extern "C" __declspec(dllimport) double __cdecl floor(double);
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
-#include "../../../../Libraries/Include/Lib/Coord2D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord2D.h"
 #include "../../../../Libraries/Include/Lib/ICoord2D.h"
 class Object;
 extern void j_00042ccb();

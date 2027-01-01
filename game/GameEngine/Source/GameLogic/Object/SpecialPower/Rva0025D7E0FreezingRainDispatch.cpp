@@ -9,7 +9,7 @@ public:
 
 class Rva0025D7E0Subject;
 class Rva0025D7E0Context;
-struct Coord3D;
+class Coord3D;
 struct Coord3D_259CD0;
 
 class Rva00259CD0Dispatch

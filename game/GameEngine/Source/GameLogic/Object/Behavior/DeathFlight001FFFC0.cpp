@@ -9,7 +9,7 @@ extern "C" double sin(double); extern "C" double cos(double);
 class DamageInfo;
 class SlowDeathBehavior { public: virtual void beginSlowDeath(const DamageInfo *); };
 struct Rva0029AB10Coord3D { float x,y,z; };
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 template <int N> class BitFlags { public: unsigned int words[6]; };
 struct SixWords001FFFC0 { unsigned int words[6]; };
 struct Data001FFFC0 { char pad000[0x224]; SixWords001FFFC0 field224; float field23c; };

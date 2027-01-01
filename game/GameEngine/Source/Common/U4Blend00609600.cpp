@@ -22,7 +22,7 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
-#include "../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 struct U4Blend006095D0
 {
@@ -31,7 +31,7 @@ struct U4Blend006095D0
 	void blend3(const Coord3D *lo, const Coord3D *hi, Coord3D *out, int t) const;
 };
 
-// ?blend3@U4Blend006095D0@@QBEXPBUCoord3D@@0PAU2@H@Z
+// ?blend3@U4Blend006095D0@@QBEXPBVCoord3D@@0PAV2@H@Z
 void U4Blend006095D0::blend3(const Coord3D *lo, const Coord3D *hi, Coord3D *out, int t) const
 {
 	int tt = t;

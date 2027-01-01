@@ -3,7 +3,7 @@
 
 #include "../../../../Include/Common/ScalarTypes.h"
 
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 
 struct Region3D
 {
@@ -103,7 +103,7 @@ private:
 	BfmeThingCOF *thing;
 };
 
-// ?apply@Rva0025D7E0FreezingRainDispatch@@QAEXPAUCoord3D@@@Z
+// ?apply@Rva0025D7E0FreezingRainDispatch@@QAEXPAVCoord3D@@@Z
 void Rva0025D7E0FreezingRainDispatch::apply(Coord3D *subject)
 {
 	if (reinterpret_cast<BfmeModeAZC *>(TheGlobalWeatherSystem)->mode == 2)

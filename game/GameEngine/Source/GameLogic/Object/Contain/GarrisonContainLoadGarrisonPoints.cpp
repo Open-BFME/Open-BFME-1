@@ -13,7 +13,7 @@
 #include <bitset>
 #include "../../../../../Libraries/Source/string/StringBase.h"
 #include "ascii_string.h"
-#include "../../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
 class Matrix3D;
 template <int N> class BitFlags
 {

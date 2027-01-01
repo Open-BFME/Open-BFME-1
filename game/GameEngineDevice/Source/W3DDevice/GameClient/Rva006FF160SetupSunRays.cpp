@@ -22,15 +22,7 @@ extern "C" void __cdecl _ReadWriteBarrier(void);
 // class-gate: allow Coord3D the by-value argument of 0x006FE600 needs the
 // member-wise copy constructor; with the canonical bare header, or a derived
 // point type, the frame is 4 bytes larger and over 240 lines differ.
-struct Coord3D
-{
-	Coord3D() {}
-	Coord3D(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	Coord3D(const Coord3D &other) { x = other.x; y = other.y; z = other.z; }
-	float x;
-	float y;
-	float z;
-};
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 extern "C" char __identifier("?g_bfmeEmptyAscii@@3QBDB")[];
 #define Rva006A16B0Empty __identifier("?g_bfmeEmptyAscii@@3QBDB")

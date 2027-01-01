@@ -12,7 +12,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 
-#include "../../../../Libraries/Include/Lib/Coord3D.h"
+#include "../../../../Libraries/Source/math/MathCoord3D.h"
 
 // Layout shared with the byte-matched TerrainLogic name lookups: the target
 // reads the location at +0x0c and the next link at +0x1c.

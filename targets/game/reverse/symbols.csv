@@ -3704,7 +3704,7 @@ name,address,notes
 ??0Rva00712F60@@QAE@XZ,0x000337DA,W3DDisplay init allocates 0x8A0 bytes and calls this retail constructor ILT; the target body is 0x00712F60
 ??0Rva00739C70State@@QAE@XZ,0x00739DE0,body pin for the address-derived 20-byte W3DVideoBuffer state constructor proven by stores at +8 +C +10; campaign=luna36h-20260907;lane=particle;model=gpt-5.6-sol-ultra
 ??0Rva00740BC0Elem@@QAE@XZ,0x0003ABCF,element constructor of the 0x14-byte arrays built at 0x00740AE0
-??0Rva00741830@@QAE@ABVAsciiString@@ABUCoord3D@@MMMMMM@Z,0x00741830,constructor ABI alias for six float values used by the W3DView camera snapshot
+??0Rva00741830@@QAE@ABVAsciiString@@ABVCoord3D@@MMMMMM@Z,0x00741830,constructor ABI alias for six float values used by the W3DView camera snapshot
 ??0Rva0076F980Mid@@QAE@ABV0@@Z,0x00007A63,Open-BFME5 fresh thiscall copy ctor at ILT of 12-byte mid member of 0x0076F980
 ??0Rva00770CB0Base@@QAE@ABV0@@Z,0x00887B60,offset-zero base copy called by the aggregate copy ctor at 0x00770CB0
 ??0Rva00770CB0Member12@@QAE@ABV0@@Z,0x00037934,12-byte member copy called by the aggregate copy ctor at 0x00770CB0
@@ -89112,7 +89112,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?winSetTooltipFunc@GameWindow@@QAEHP6AXPAV1@PAVWinInstanceData@@I@Z@Z,0x0003D127,Ghidra GrabWindowInfo call-site thunk
 ?winSetUserData@GameWindow@@QAEXPAX@Z,0x00002E69
 ?withdraw@Money@@QAEII_N@Z,0x00041894,ILT Money::withdraw (body 0xC8610)
-?withinDistance00214350@PorcupineDamageHelper@@QAEEMPBUCoord3D@@0@Z,0x00214350,142B Porcupine caller2144D0 sets ECX then callsILT2593C to67B predicate; callee ignoresECX readsXY fromtwoCoord3D pointers andret12 at214390
+?withinDistance00214350@PorcupineDamageHelper@@QAEEMPBVCoord3D@@0@Z,0x00214350,142B Porcupine caller2144D0 sets ECX then callsILT2593C to67B predicate; callee ignoresECX readsXY fromtwoCoord3D pointers andret12 at214390
 ?worldLineNoHit@Pathfinder@@QAE_NPBUCoord3D@@0@Z,0x00030ECC,address-derived world line predicate called by 0x001A3280
 ?worldToCell@Pathfinder@@AAEXPBUCoord3D@@PAUICoord2D@@@Z,0x000171E8,ILT thunk to the world-to-cell conversion at 0x003D7EC0; name is descriptive of what the body does
 ?worldToCell@Pathfinder@@QAE_NPBUCoord3D@@PAUICoord2D@@@Z,0x000171E8
@@ -92410,7 +92410,7 @@ _D3DXVec3Transform@12,0x009FA2BE,d3dx9.lib d3dxmath.obj public dispatch stub; re
 ?_M_insert_overflow@?$vector@US4SortElem12_00532740@@V?$allocator@US4SortElem12_00532740@@@_STL@@@_STL@@IAEXPAUS4SortElem12_00532740@@ABU3@ABU__false_type@2@I_N@Z,0x0004B54C,retail 0x00534380 calls ILT 0x0004B54C; five-argument STLport false_type overflow of the 12-byte ignore list entry; body 0x00532B50
 ??1?$vector@US4SortElem12_00532740@@V?$allocator@US4SortElem12_00532740@@@_STL@@@_STL@@QAE@XZ,0x0003C051,retail 0x00534380 calls ILT 0x0003C051; destructor of the vector of 12-byte ignore list entries; body 0x00532580
 ??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z,0x0003D5AA,retail 0x00534380 calls ILT 0x0003D5AA; STLport int range find; body 0x0052D210
-??0_TRANS_LIT_TEX2_VERTEX@?5??postRender@Rva007D24A0Filter@@UAE_NW4FilterModes@@AAUCoord2D@@AA_NPAU4@@Z@QAE@XZ,0x00042CD5,retail 0x007D24A0 passes ILT 0x00042CD5 to the vector constructor iterator; empty vertex constructor; body 0x007D1EF0
+??0_TRANS_LIT_TEX2_VERTEX@?5??postRender@Rva007D24A0Filter@@UAE_NW4FilterModes@@AAVCoord2D@@AA_NPAV4@@Z@QAE@XZ,0x00042CD5,retail 0x007D24A0 passes ILT 0x00042CD5 to the vector constructor iterator; empty vertex constructor; body 0x007D1EF0
 ?_M_insert_overflow@?$vector@VGeometryInfo@@V?$allocator@VGeometryInfo@@@_STL@@@_STL@@IAEXPAVGeometryInfo@@ABV3@ABU__false_type@2@I_N@Z,0x008802E0,vector<GeometryInfo> insert overflow; 0x5C-byte elements copied by 0x000FFD10; called from GeometryInfo::parseGeometryOther 0x00880780
 ?clear@W3DRadarResetSurface@@QAEX_N@Z,0x008FC830,bool spelling of the matched clear; 0x0094D450 +0x33B zero-extends its byte flag as MSVC does for a bool argument
 ?rva009A2590@CollisionManager@@QAEXPAX@Z,0x009A2590,Object::rva001CA2E0 0x001CA2E0 calls it on TheCollisionManager with Object+0x70; 8-byte body forwards this+0xC

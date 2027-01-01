@@ -5,15 +5,7 @@
 
 #include "ascii_string.h"
 
-struct Coord3D
-{
-	Coord3D() {}
-	Coord3D(const Coord3D &that) : x(that.x), y(that.y), z(that.z) {}
-
-	Real x;
-	Real y;
-	Real z;
-};
+#include "../../../Libraries/Source/math/MathCoord3D.h"
 
 class Matrix3D;
 class Object;

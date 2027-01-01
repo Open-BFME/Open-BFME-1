@@ -36,7 +36,8 @@ enum { VK_F5=0x74,VK_F6=0x75,VK_F7=0x76,VK_F8=0x77,VK_DELETE=0x2e,VK_INSERT=0x2d
 
 #include "../../../../../GameEngine/Include/Common/ScalarTypes/Bool.h"
 
-struct Coord3D { float x,y,z; Coord3D() {} ~Coord3D() {} };
+#include "../../../../../Libraries/Source/math/MathCoord3D.h"
+
 struct ICoord2D { int x,y; };
 #include "../../../../../GameEngine/Include/Common/Enums/waveType.h"
 
