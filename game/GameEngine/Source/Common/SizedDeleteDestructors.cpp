@@ -64,7 +64,6 @@ BFME_SIZED_DELETE_DTOR( Rva00894350SizedDeleting, 24 )
 BFME_SIZED_DELETE_DTOR( Rva008952F0SizedDeleting, 20 )
 BFME_SIZED_DELETE_DTOR( Rva008960D0SizedDeleting, 12 )
 BFME_SIZED_DELETE_DTOR( Rva008976F0SizedDeleting, 12 )
-BFME_SIZED_DELETE_DTOR( Rva00899670SizedDeleting, 8 )
 BFME_SIZED_DELETE_DTOR( Rva008A3030SizedDeleting, 52 )
 BFME_SIZED_DELETE_DTOR( Rva008A4C90SizedDeleting, 8 )
 BFME_SIZED_DELETE_DTOR( Rva008A9B60SizedDeleting, 12 )
@@ -94,7 +93,6 @@ void forceSizedDeleteVtables( void *storage )
 	::new( storage ) Rva008952F0SizedDeleting;
 	::new( storage ) Rva008960D0SizedDeleting;
 	::new( storage ) Rva008976F0SizedDeleting;
-	::new( storage ) Rva00899670SizedDeleting;
 	::new( storage ) Rva008A3030SizedDeleting;
 	::new( storage ) Rva008A4C90SizedDeleting;
 	::new( storage ) Rva008A9B60SizedDeleting;

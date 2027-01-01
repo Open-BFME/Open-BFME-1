@@ -1,9 +1,9 @@
-// ??0Rva008995E0Value@@QAE@_N@Z
+// ??0AptBoolean@@QAE@_N@Z
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva00899670SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptBoolean@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -58,16 +58,16 @@ inline void Rva00899560Pool::addPooled(Rva00899560Value* v)
 	m_items[count] = v;
 	count++;
 }
-struct Rva008995E0Value : Rva00899560Value {
+struct AptBoolean : Rva00899560Value {
 	bool m_value;
-	Rva008995E0Value(bool value);
+	AptBoolean(bool value);
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptBoolean@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptBoolean@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptBoolean@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva00899670SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptBoolean@@UAEPAXI@Z" )
 };
-Rva008995E0Value::Rva008995E0Value(bool value)
+AptBoolean::AptBoolean(bool value)
 	: Rva00899560Value(5), m_value(value)
 {
 }

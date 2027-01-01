@@ -70,7 +70,7 @@ extern AptValue *g_bfmeFallbackDB;
 extern "C" const char __identifier("??_7Rva00899560Value@@6B@")[];
 extern "C" const char __identifier("??_7Rva008A4C00Value@@6B@")[];
 extern "C" const char __identifier("??_7AptInteger@@6B@")[];
-extern "C" const char __identifier("??_7Rva008995E0Value@@6B@")[];
+extern "C" const char __identifier("??_7AptBoolean@@6B@")[];
 
 struct Rva008C3B60Node;
 Rva008C3B60Node *rva008C3C00(const char *string);
@@ -165,7 +165,7 @@ struct AptBoolean : public PooledValue
 		m_vtable = (void *)__identifier("??_7Rva00899560Value@@6B@");
 		m_flags = (m_flags & 0xf0008005) | 0x40008005;
 		g_rva01337810GcRoots->addPooled(this);
-		m_vtable = (void *)__identifier("??_7Rva008995E0Value@@6B@");
+		m_vtable = (void *)__identifier("??_7AptBoolean@@6B@");
 		m_bool = value;
 	}
 };

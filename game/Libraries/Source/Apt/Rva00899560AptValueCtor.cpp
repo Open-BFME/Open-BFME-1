@@ -63,19 +63,6 @@ Rva00899560Value::Rva00899560Value(int type, int unused)
 // The sized deleting destructors in SizedDeleteDestructors.cpp each
 // call one complete destructor. Their 12-byte objects end destruction
 // with the same base table store. The last word has no proven type.
-class Rva00899670SizedDeleting : public Rva00899560Value
-{
-public:
-	virtual ~Rva00899670SizedDeleting();
-
-private:
-	char m_pad[4];
-};
-
-Rva00899670SizedDeleting::~Rva00899670SizedDeleting()
-{
-}
-
 class Rva008A4C90SizedDeleting : public Rva00899560Value
 {
 public:

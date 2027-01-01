@@ -91,12 +91,12 @@ extern void __cdecl bfmeAppend(int, int, int);
 extern "C" void (*TheBfmeFree)(void *, UnsignedInt);
 extern "C" const char __identifier("??_7Rva00899560Value@@6B@")[];
 // 0x01135D68 is the compiler-emitted vftable COMDAT of Rva00899560Value; the stand-in name resolved nothing.
-// 0x011360A8 is Rva008995E0Value's vftable, emitted as a COMDAT by
+// 0x011360A8 is AptBoolean's vftable, emitted as a COMDAT by
 // Rva008995E0AptBoolValueCtor.cpp; the stand-in name declared here resolved
 // nothing.  __identifier spells the compiler-emitted symbol, and the array
 // type keeps the decay-to-pointer that retail's `mov dword ptr [eax], imm32`
 // needs (a plain int declaration would load the vftable's first slot instead).
-extern "C" const char __identifier("??_7Rva008995E0Value@@6B@")[];
+extern "C" const char __identifier("??_7AptBoolean@@6B@")[];
 
 struct BfmeStateNode
 {
@@ -184,7 +184,7 @@ struct Rva00899800Boolean
 			object->m_vtable = (void *)__identifier("??_7Rva00899560Value@@6B@");
 			object->m_flags = (object->m_flags & 0xf0008005) | 0x40008005;
 			g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
-			object->m_vtable = (void *)__identifier("??_7Rva008995E0Value@@6B@");
+			object->m_vtable = (void *)__identifier("??_7AptBoolean@@6B@");
 			object->m_value = 0;
 			return object;
 		}
@@ -212,7 +212,7 @@ struct Rva00899800Boolean
 			object->m_vtable = (void *)__identifier("??_7Rva00899560Value@@6B@");
 			object->m_flags = flags;
 			g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
-			object->m_vtable = (void *)__identifier("??_7Rva008995E0Value@@6B@");
+			object->m_vtable = (void *)__identifier("??_7AptBoolean@@6B@");
 			object->m_value = 1;
 			return object;
 		}

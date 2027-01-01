@@ -3,7 +3,7 @@
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva00899670SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptBoolean@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -58,26 +58,26 @@ struct Rva00899560Value {
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
 #include "Rva00899560ValueSlots.inl"
 };
-struct Rva008995E0Value : Rva00899560Value {
-    union { bool m_value; Rva008995E0Value *m_next; };
-    __declspec(dllimport) __forceinline Rva008995E0Value(bool x) : Rva00899560Value(5), m_value(x) {}
+struct AptBoolean : Rva00899560Value {
+    union { bool m_value; AptBoolean *m_next; };
+    __declspec(dllimport) __forceinline AptBoolean(bool x) : Rva00899560Value(5), m_value(x) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptBoolean@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptBoolean@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptBoolean@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva00899670SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptBoolean@@UAEPAXI@Z" )
 };
 class Rva008D2A80;
 extern Rva008D2A80 *g_rva008D2A80;
-static __forceinline Rva008995E0Value *pooledBoolean(bool value) {
-    Rva008995E0Value *v = (Rva008995E0Value *)g_rva008D2A80;
+static __forceinline AptBoolean *pooledBoolean(bool value) {
+    AptBoolean *v = (AptBoolean *)g_rva008D2A80;
     if (v) {
         g_rva008D2A80 = (Rva008D2A80 *)v->m_next;
         g_rva01337810GcRoots->addPooled(v);
         v->m_value = value;
         return v;
     }
-    return new Rva008995E0Value(value);
+    return new AptBoolean(value);
 }
 
 struct R4Word { const char *name; int value; };

@@ -111,7 +111,7 @@ extern Rva008D2A80 *g_rva008D2A80;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int bytes);
 extern const char vtable01135D68[];	// base AptValue table
-extern const char vtable011360A8[];	// boolean value table
+extern "C" const char __identifier("??_7AptBoolean@@6B@")[];	// boolean value table
 
 struct Rva008C7500Boolean
 {
@@ -143,7 +143,7 @@ struct Rva008C7500Boolean
 				object->m_vtable = (void *)vtable01135D68;
 				object->m_flags = (object->m_flags & 0xf0008005) | 0x40008005;
 				g_rva01337810GcRoots->addPooled((Rva008D2A30Node *)object);
-				object->m_vtable = (void *)vtable011360A8;
+				object->m_vtable = (void *)__identifier("??_7AptBoolean@@6B@");
 				object->m_value = value;
 			}
 			else
@@ -228,6 +228,5 @@ void AptActionInterpreter::_FunctionRva008C7500(
 		result->AddRef();
 }
 
-// The two tables under the names dir32_addresses.csv records.
+// The base table under the name dir32_addresses.csv records.
 #pragma comment(linker, "/alternatename:?vtable01135D68@@3QBDB=??_7Rva008A9B00Base@@6B@")
-#pragma comment(linker, "/alternatename:?vtable011360A8@@3QBDB=??_7Rva008995E0Value@@6B@")

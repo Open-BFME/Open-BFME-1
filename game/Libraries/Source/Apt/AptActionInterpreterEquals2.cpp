@@ -3,7 +3,7 @@
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva00899670SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptBoolean@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -187,26 +187,26 @@ public:
 #include "Rva00899560ValueSlots.inl"
 };
 
-class Rva008995E0Value : public Rva00899560Value
+class AptBoolean : public Rva00899560Value
 {
 public:
 	static void *operator new(unsigned int bytes)
 	{
 		return g_aptAllocate(bytes);
 	}
-	__declspec(dllimport) __forceinline Rva008995E0Value(bool value)
+	__declspec(dllimport) __forceinline AptBoolean(bool value)
 		: Rva00899560Value(5), m_value(value) {}
 
 	union
 	{
-		Rva008995E0Value *m_next;
+		AptBoolean *m_next;
 		bool m_value;
 	};
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptBoolean@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptBoolean@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptBoolean@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva00899670SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptBoolean@@UAEPAXI@Z" )
 };
 
 class Rva008D2A80;
@@ -214,7 +214,7 @@ extern Rva008D2A80 *g_rva008D2A80;
 
 static __forceinline AptValue *makeBoolean(bool value)
 {
-	Rva008995E0Value *object = (Rva008995E0Value *)g_rva008D2A80;
+	AptBoolean *object = (AptBoolean *)g_rva008D2A80;
 	if (object)
 	{
 		g_rva008D2A80 = (Rva008D2A80 *)object->m_next;
@@ -222,7 +222,7 @@ static __forceinline AptValue *makeBoolean(bool value)
 		object->m_value = value;
 		return (AptValue *)object;
 	}
-	return (AptValue *)new Rva008995E0Value(value);
+	return (AptValue *)new AptBoolean(value);
 }
 
 // Expanded in place here; its own body is matched at 0x008C4A30

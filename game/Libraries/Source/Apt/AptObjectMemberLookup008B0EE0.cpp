@@ -3,7 +3,7 @@
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva00899670SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptBoolean@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
@@ -61,17 +61,17 @@ struct Rva00899560Value {
     static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
 #include "Rva00899560ValueSlots.inl"
 };
-struct Rva008995E0Value : Rva00899560Value {
+struct AptBoolean : Rva00899560Value {
     union {
         bool m_value;
-        Rva008995E0Value *m_next;
+        AptBoolean *m_next;
     };
-    __declspec(dllimport) __forceinline Rva008995E0Value(bool x) : Rva00899560Value(5), m_value(x) {}
+    __declspec(dllimport) __forceinline AptBoolean(bool x) : Rva00899560Value(5), m_value(x) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptBoolean@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptBoolean@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptBoolean@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva00899670SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptBoolean@@UAEPAXI@Z" )
 };
 struct Rva008A1110Value : Rva00899560Value {
     union {
@@ -388,11 +388,11 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
             return (Rva00899560Value *)v;
         }
         case 2:
-            return pooled((Rva008995E0Value *&)g_rva008D2A80, ((state->field74 >> 2) & 1) != 0);
+            return pooled((AptBoolean *&)g_rva008D2A80, ((state->field74 >> 2) & 1) != 0);
         case 3:
             return pooled(Rva013387D0, (int)(state->field30 & 0xffffff));
         case 4:
-            return pooled((Rva008995E0Value *&)g_rva008D2A80, ((state->field74 >> 1) & 1) != 0);
+            return pooled((AptBoolean *&)g_rva008D2A80, ((state->field74 >> 1) & 1) != 0);
         case 5:
             return pooled(Rva013387D0, (int)(state->field34 & 0xffffff));
         case 7:
@@ -405,7 +405,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
                 owner->refresh();
             return pooled(Rva013387D0, (int)state->field28);
         case 10:
-            return pooled((Rva008995E0Value *&)g_rva008D2A80, (*(unsigned *)(state->field0c + 0x2c) & 0xffffff) != 0);
+            return pooled((AptBoolean *&)g_rva008D2A80, (*(unsigned *)(state->field0c + 0x2c) & 0xffffff) != 0);
         case 11:
             if (state->field6c & 4)
                 owner->refresh();
@@ -439,7 +439,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
             }
             return (Rva00899560Value *)g_bfmeFallbackDB;
         case 18:
-            return pooled((Rva008995E0Value *&)g_rva008D2A80, (*(unsigned *)(state->field0c + 0x30) & 0xffffff) != 0);
+            return pooled((AptBoolean *&)g_rva008D2A80, (*(unsigned *)(state->field0c + 0x30) & 0xffffff) != 0);
         case 19: {
             if (state->field6c & 4)
                 owner->refresh();
@@ -461,7 +461,7 @@ Rva00899560Value *rva008B0EE0(Rva008B0EE0Owner *owner, const BfmeStrVKI &key) {
             return pooled(Rva008AF330Head, v);
         }
         case 21:
-            return pooled((Rva008995E0Value *&)g_rva008D2A80, ((state->field74 >> 3) & 1) != 0);
+            return pooled((AptBoolean *&)g_rva008D2A80, ((state->field74 >> 3) & 1) != 0);
         }
     }
     int type = flags & 0x3f;
