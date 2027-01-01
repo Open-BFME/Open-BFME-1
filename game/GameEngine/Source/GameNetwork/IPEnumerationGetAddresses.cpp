@@ -59,7 +59,7 @@ private:
 	EnumeratedIP *m_next;
 };
 
-class Rva00624C80IPEnumeration
+class IPEnumeration
 {
 public:
 	EnumeratedIP *getAddresses();
@@ -70,7 +70,7 @@ private:
 };
 
 // ?getAddresses@IPEnumeration@@QAEPAVEnumeratedIP@@XZ
-EnumeratedIP *Rva00624C80IPEnumeration::getAddresses()
+EnumeratedIP *IPEnumeration::getAddresses()
 {
 	if (m_IPlist != 0)
 		return m_IPlist;
@@ -155,16 +155,4 @@ EnumeratedIP *Rva00624C80IPEnumeration::getAddresses()
 	}
 
 	return m_IPlist;
-}
-
-class IPEnumeration
-{
-public:
-	EnumeratedIP *getAddresses();
-};
-
-// The name callers use. Only a jump: retail has one body, the one above.
-EnumeratedIP *IPEnumeration::getAddresses()
-{
-	return ( ( Rva00624C80IPEnumeration * )this )->getAddresses();
 }
