@@ -67,7 +67,7 @@ class ObjectHelper : public BfmeMultiBaseZY, public BfmeIfaceAZY, public BfmeIfa
 public:
 	ObjectHelper(Thing *thing, const ModuleData *moduleData);
 protected:
-	virtual ~ObjectHelper() {}
+	virtual ~ObjectHelper();
 };
 
 class BfmeOwnerZYBodyView {};
