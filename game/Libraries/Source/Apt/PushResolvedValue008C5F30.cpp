@@ -14,30 +14,15 @@
 // Shape: each arm pushes on its own (MSVC cross-jumps the copies into one
 // tail), which is what keeps the receiver in EAX and the value in ECX.
 
-class AptValue
+
+// The values tagged 4 and 8 keep a table index at +8; their classes are
+// not modelled.
+#include "AptValue.h"
+struct AptIndexedValueView
 {
-public:
-	virtual void AddRef();
-
-	int isPooledType(unsigned int type)
-	{
-		bool notPooled = !m_pooled;
-		if (m_type == type && !notPooled)
-			return 1;
-		return 0;
-	}
-
-	union {
-		unsigned int m_valueBits;
-		struct {
-			unsigned int m_type : 6;
-			unsigned int m_bits06 : 9;
-			unsigned int m_pooled : 1;
-			unsigned int m_bits16 : 14;
-			unsigned int m_maxRefCountHit : 1;
-		};
-	};
-	int m_index;							// +0x08
+	void *m_table;
+	unsigned int m_flags;
+	int m_index;
 };
 
 extern AptValue *g_bfmeFallbackDB;
@@ -52,7 +37,7 @@ private:
 	{
 		m_values[m_count] = value;
 		m_count++;
-		bool maxRefCountHit = value->m_maxRefCountHit;
+		bool maxRefCountHit = value->GetMaxRefCountHit();
 		if (!maxRefCountHit)
 			value->AddRef();
 	}
@@ -69,14 +54,14 @@ private:
 // ?pushResolved@Rva008C5F30Stack@@QAEXPAVAptValue@@@Z
 void Rva008C5F30Stack::pushResolved(AptValue *value)
 {
-	if (value->isPooledType(8))
+	if (value->isType(8))
 	{
-		push(m_table60[value->m_index]);
+		push(m_table60[((AptIndexedValueView *)value)->m_index]);
 		return;
 	}
-	if (value->isPooledType(4))
+	if (value->isType(4))
 	{
-		AptValue *found = m_table58[value->m_index];
+		AptValue *found = m_table58[((AptIndexedValueView *)value)->m_index];
 		if (found)
 			push(found);
 		else

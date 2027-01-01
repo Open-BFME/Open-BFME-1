@@ -6,6 +6,7 @@
 // the -1 frame marker at +0x18 is activated (BfmeNode1236::bfmeActivate1236)
 // -- then releases the value and finally zeroes the count.  The Apt dispatch
 // reaches it only through generated code, so the holder keeps the address.
+#include "AptValue.h"
 
 struct Info
 {
@@ -14,27 +15,20 @@ struct Info
 	void *m_link;
 };
 
-class AptValue
+
+// The display values (types 0x0D and 0x0E) keep their record at +0x50.
+struct AptDisplayRecordView
 {
-public:
-	virtual void AddRef();
-	virtual void Release();
-
-	bool isLive(char type) const
-	{
-		unsigned int bits = m_valueBits;
-		return m_type == (unsigned char)type && !((unsigned char)~(bits >> 15) & 1);
-	}
-
-	bool isUndefined() const
-	{
-		return (m_valueBits >> 15 & 1) == 0;
-	}
-
-	union { unsigned int m_valueBits; struct { unsigned m_type:6; unsigned m_bits06:9; unsigned m_valid15:1; }; };
-	char m_pad08[0x48];
+	char m_pad00[0x50];
 	Info *m_record;
 };
+
+// The type test as this body has it: the type byte against a char.
+static __forceinline bool isLive(const AptValue *value, char type)
+{
+	unsigned int bits = value->m_flags;
+	return value->m_type == (unsigned char)type && !((unsigned char)~(bits >> 15) & 1);
+}
 
 class BfmeNode1285
 {
@@ -63,14 +57,14 @@ void Rva008A18C0Holder::clear()
 	for (int i = 0; i < m_count; ++i)
 	{
 		AptValue *value = m_values[i];
-		if (value->isLive(0x0e))
+		if (isLive(value, 0x0e))
 		{
-			if (value->m_record->m_link == 0)
+			if (((AptDisplayRecordView *)value)->m_record->m_link == 0)
 				((BfmeNode1285 *)value)->bfmeSetState1285(1);
 		}
-		else if (value->isLive(0x0d))
+		else if (isLive(value, 0x0d))
 		{
-			if (value->m_record->m_frame == -1)
+			if (((AptDisplayRecordView *)value)->m_record->m_frame == -1)
 				((BfmeNode1236 *)value)->bfmeActivate1236();
 		}
 		m_values[i]->Release();
