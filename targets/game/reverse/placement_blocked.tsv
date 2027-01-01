@@ -3,3 +3,4 @@ game/GameEngine/Source/GameLogic/Object/Update/DynamicGeometryInfoUpdateConstruc
 game/GameEngine/Source/Common/BfmeN1242Put.cpp	defines a function no ledger row declares
 game/GameEngine/Source/GameClient/GUI/OnlineLoginConstructor.cpp	defines a function no ledger row declares
 game/GameEngine/Source/Common/BfmeConv1729.cpp	class-gate: private Coord3D copy; canonical struct header changes mangled name (retail VCoord3D class), adoption needs identity work
+game/GameEngine/Source/Common/Rva00891B80Release.cpp	defines a function no ledger row declares
