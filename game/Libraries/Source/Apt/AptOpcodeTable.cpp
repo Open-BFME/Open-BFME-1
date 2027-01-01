@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionNewObject(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionWith(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSetTarget(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -169,7 +170,6 @@ void clearNamedValue008CD8E0(Rva008CF3C0State *, Rva008CD8E0Context *);
 void rva8CDA60StackDispatch(Rva8CDA60State *, Rva8CDA60Context *);
 void rva8D0B00RouteAction(Rva8D0B00State *, Rva8D0B00Context *);
 void Rva008C5820(void *, unsigned char *);
-void rva8D0C60NewObject(Rva8D0D80State *, Rva8D0D80Context *);
 void ensureName008CDAD0(Rva008CDAD0State *, Rva008CDAD0Context *);
 void ArrayFromStack008C8240(Stack008C8240 *);
 void rva8D0D80BuildObject(Rva8D0D80State *, Rva8D0D80Context *);
@@ -301,7 +301,7 @@ Op g_Va012D5A68[186] =
 	(Op)&rva8D0B00RouteAction,	// 0x3D
 	(Op)&Rva008C5820,	// 0x3E
 	(Op)&AptActionInterpreter::_FunctionRva008C8160,	// 0x3F
-	(Op)&rva8D0C60NewObject,	// 0x40
+	(Op)&AptActionInterpreter::_FunctionAptActionNewObject,	// 0x40
 	(Op)&ensureName008CDAD0,	// 0x41
 	(Op)&ArrayFromStack008C8240,	// 0x42
 	(Op)&rva8D0D80BuildObject,	// 0x43

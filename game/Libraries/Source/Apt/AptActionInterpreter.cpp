@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionNewObject(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionWith(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5523,7 +5524,7 @@ void bfmeGo1231(BfmeA1231 *a, BfmeB1231 *b)
 	a->m_bfme00 -= 3;
 }
 
-// ?rva8D0C60NewObject@@YAXPAVRva8D0D80State@@PAURva8D0D80Context@@@Z
+// ?_FunctionAptActionNewObject@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 // EA Apt ActionScript NewObject (opcode 0x40), retail 0x008D0C60: slot 0x40
 // of the opcode table based at 0x00ED5A68 (see
 // the StoreRegister handler), at 0x00ED5B68.  The class name on
@@ -5572,8 +5573,10 @@ public:
 // 0x013379BC is the fallback value database pointer, defined as AptValue *
 // by the fallback push handler (?g_bfmeFallbackDB@@3PAVAptValue@@A).
 
-void rva8D0C60NewObject(Rva8D0D80State *state, Rva8D0D80Context *context)
+void AptActionInterpreter::_FunctionAptActionNewObject(AptActionInterpreter *interpreter, LocalContextT *localContext)
 {
+	Rva8D0D80State *state = (Rva8D0D80State *)interpreter;
+	Rva8D0D80Context *context = (Rva8D0D80Context *)localContext;
 	Rva8D0D80Value *nameValue = state->m_stack[state->m_count - 1];
 	Rva8D0D80Value *countValue = state->m_stack[state->m_count - 2];
 	Rva8D0D80String name;
