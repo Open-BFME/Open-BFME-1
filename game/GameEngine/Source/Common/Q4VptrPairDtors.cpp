@@ -109,7 +109,7 @@ public:
 	BFME_TABLE_SLOT( v13, Q4Base00D35D68, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( v14, Q4Base00D35D68, "?slotAt38@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?slotAt3C@AptValue@@UAEXXZ" )
-	void notify( int a, int b );
+	void notify( int a, int b );   // AptObject::slotAt40, RVA 0x008975D0, defined in AptObject.cpp
 	~Q4Base00D35D68() { }
 };
 
@@ -164,38 +164,3 @@ Q4_TABLE_DTOR( Rva008B58E0 )
 Q4_TABLE_DTOR( Rva008CBA20 )
 Q4_TABLE_DTOR( Rva008CBAD0 )
 Q4_TABLE_DTOR( Rva008D5F70 )
-
-class __declspec( novtable ) Q4NotifyItem
-{
-	public:
-	virtual void retain();
-	virtual void release();
-};
-
-extern "C" void (*__identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA"))( void * );
-
-struct Q4NotifyState
-{
-	char m_gap[ 0x18 ];
-	Q4NotifyItem **m_items;
-	unsigned char m_count;
-};
-
-void Q4Base00D35D68::notify( int a, int b )
-{
-	Q4NotifyState *state = (Q4NotifyState *)this;
-	unsigned int index;
-	for ( index = 0; index < ( (*(unsigned int *)&state->m_count) & 0xff ); ++index )
-	{
-		state->m_items[ index ]->release();
-	}
-
-	__identifier("?g_bfmeFreeDWF@@3P6AXPAX@ZA")( state->m_items );
-	state->m_count = (unsigned char)b;
-	state->m_items = (Q4NotifyItem **)a;
-
-	for ( index = 0; index < ( (*(unsigned int *)&state->m_count) & 0xff ); ++index )
-	{
-		state->m_items[ index ]->retain();
-	}
-}
