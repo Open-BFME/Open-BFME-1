@@ -8,7 +8,7 @@ extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?apply@Rva008D2A10@@QAEXXZ")() throw(...);
+extern "C" void __identifier("?slotAt30@AptInteger@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
 extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
@@ -65,7 +65,7 @@ struct Rva008A1110Value : Rva00899560Value {
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?apply@Rva008D2A10@@QAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A11A0SizedDeleting@@UAEPAXI@Z" )
 };
 // The pooled-integer free head at 0x013387D0 is the defining Rva008D2A10 list

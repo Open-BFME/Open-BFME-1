@@ -26246,7 +26246,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?apply@Rva00841150@@QAEXXZ,,0x00841150,15,game/GameEngine/Source/Common/Rva00841150Store.cpp,matched,Open-BFME5: /O2 thiscall store vtable through this-4 plus hold offset
 ?slotAt30@AptValue@@UAEXXZ,,0x008918A0,12,game/Libraries/Source/Apt/AptValue.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 12 of the AptValue table at VA 0x01135D68; member of the canonical class in AptValue.h;model=claude-fable-5-2;host=laptop
 ?apply@Rva008D29A0@@QAEXXZ,,0x008D29A0,15,game/GameEngine/Source/Common/Rva008D29A0Link.cpp,matched,Open-BFME5: /O2 thiscall publish this as list head
-?apply@Rva008D2A10@@QAEXXZ,,0x008D2A10,15,game/GameEngine/Source/Common/Rva008D2A10Link.cpp,matched,Open-BFME5: /O2 thiscall publish this as list head
+?slotAt30@AptInteger@@UAEXXZ,,0x008D2A10,15,game/Libraries/Source/Apt/AptValue/AptIntegerCreate.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/aptvalue-layout.md;slot 12 of the AptInteger table at VA 0x01136400; member of the canonical class in AptValue.h;model=claude-fable-5-2;host=laptop
 ?apply@Rva008D2A80@@QAEXXZ,,0x008D2A80,15,game/GameEngine/Source/Common/Rva008D2A80Link.cpp,matched,Open-BFME5: /O2 thiscall publish this as list head
 ?apply@Rva009391B0@@SAXAAURenderStateStruct@@@Z,,0x009391B0,448,game/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,matched,Opaque address identity from direct caller and 448-byte retail boundary
 ?apply@Rva0093C330SelectObject@@QAEXXZ,,0x0093C330,14,game/GameEngine/Source/Common/Rva0093C330SelectObject.cpp,matched,reconstructed two-field thiscall wrapper around imported SelectObject

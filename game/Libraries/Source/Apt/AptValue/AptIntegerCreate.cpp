@@ -37,3 +37,10 @@ AptValue *AptInteger::slotAt10(int)
 {
 	return 0;
 }
+
+// RVA 0x008D2A10, slot 12: back onto the free list.
+void AptInteger::slotAt30()
+{
+	m_next = (AptInteger *)Rva008D29C0Head;
+	Rva008D29C0Head = (Rva008D29C0Node *)this;
+}
