@@ -9,7 +9,7 @@ extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?next@Rva00899D70@@QAEHXZ")() throw(...);
 extern "C" void __identifier("?bfmeGo929D@BfmeThing929D@@QAEHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?body@Rva00891860Body@@QAEXH@Z")() throw(...);
+extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?value@Rva00899D50True@@QBE_NXZ")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
@@ -121,7 +121,7 @@ public:
 	virtual bool isTagged() { return rva00899D60(); }
 	virtual AptValueLinks *links() { return static_cast<AptValueLinks *>(rva00899D40()); }
 	BFME_TABLE_SLOT( tableSlot07, AptTaggedValue, "?slotAt1C@AptValue@@UAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot08, AptTaggedValue, "?body@Rva00891860Body@@QAEXH@Z" )
+	BFME_TABLE_SLOT( tableSlot08, AptTaggedValue, "?slotAt20@AptValue@@UAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot09, AptTaggedValue, "?value@Rva00899D50True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( tableSlot10, AptTaggedValue, "?Init@CComModule@@QAEJPAX0@Z" )
 	BFME_TABLE_SLOT( tableSlot11, AptTaggedValue, "?returnFalse@Rva00891890Object@@QAE_NHHH@Z" )

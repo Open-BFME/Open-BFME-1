@@ -77,3 +77,8 @@ int AptValue::slotAt1C()
 {
 	return 0;
 }
+
+// RVA 0x00891860, slot 8.
+void AptValue::slotAt20(int)
+{
+}
