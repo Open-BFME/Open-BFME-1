@@ -12903,7 +12903,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Capture_Update@PivotClass@@QAEXXZ,,0x00973080,865,game/Libraries/Source/WWVegas/WW3D2/pivot.cpp,matched,layout-fixed via PivotFade member
 ?Cast@CParse@D3DXShader@@IAEJPAU_D3DXVALUE@2@0PAUD3DXTOKEN@2@@Z,,0x00A7EDE8,308,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?CastExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0HH@Z,,0x00A80E4A,559,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?CastToFloat@CParse@D3DXShader@@IAEJPANPAU_D3DXVALUE@2@PAUD3DXTOKEN@2@@Z,,0x00A7C9E7,92,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?CastToUint@CParse@D3DXShader@@IAEJPAIPAU_D3DXVALUE@2@PAUD3DXTOKEN@2@@Z,,0x00A7EF1C,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?CastToValue@CParse@D3DXShader@@IAEJPAU_D3DXVALUE@2@NPAUD3DXTOKEN@2@@Z,,0x00A7EF79,107,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Cast_AABox@AABTreeClass@@QAE_NAAVAABoxCollisionTestClass@@@Z,,0x00924840,17,game/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,matched,
@@ -13186,7 +13185,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?CompileInternal@CCompiler@D3DXShader@@IAEJPAVCPreProcessor@2@PAVCNode@2@PBD111H2KPAPAUID3DXBuffer@@PAPAUID3DXConstantTable@@@Z,,0x00A54A9E,1095,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?CompressFile@@YA_NPAD0@Z,,0x0081EC50,372,game/Libraries/Source/Compression/LZHCompress/NoxCompress.cpp,matched,EA NoxCompress reference identity and matching LZH file compressor body
 ?CompressMemory@@YA_NPAXH0AAH@Z,,0x0081EDD0,168,game/Libraries/Source/Compression/LZHCompress/NoxCompress.cpp,matched,ZH CompressMemory twin ported into NoxCompress.cpp beside CompressFile/DecompressMemory
-?ComputeExprSize@CParse@D3DXShader@@IAEXPAVCNode@2@@Z,,0x00A7CBD6,67,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?ComputePointReps@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ,,0x00A0F024,246,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ComputePointReps@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ,,0x00A0EDF2,248,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ComputeSwizzle@CShaderProgram@D3DXShader@@IAEJPAVCInstruction@2@PAII11IH@Z,,0x00AB0278,425,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
@@ -13982,7 +13980,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?FindComp@CShaderProgram@D3DXShader@@IAEJIPAPAVCInstruction@2@PAI@Z,,0x00AB4C35,279,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?FindConsumers@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IIPAII1AAI@Z,,0x00A8CAE3,349,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?FindDecl@CParse@D3DXShader@@IAEJW4_D3DXDECL_TYPE@2@PAUD3DXTOKEN@2@PAVCNode@2@2PAVCNodeScope@2@KPAPAV52@4@Z,,0x00A8060D,1821,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?FindDecls@CParse@D3DXShader@@IAEPAVCNode@2@PAUD3DXTOKEN@2@PAVCNodeScope@2@@Z,,0x00A7BE91,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?FindDefine@CPreProcessor@D3DXShader@@IAEHPBDPAPAVCNode@2@1@Z,,0x00A3DF27,133,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
 ?FindEdge@@YGIPBGG@Z,,0x00A08376,26,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?FindFile@Rva00884Ftp@@QAEJPBDPAH@Z,,0x00886020,1276,game/Libraries/Source/WWVegas/WWDownload/Rva00884FtpFindFile.cpp,matched,Open BFME 2 FTP.CPP donor; BFME 1 PumpMessages caller and existing FindFile pin; complete target and helper ABI decoded;model=gpt-6.1-sol;host=fleet
@@ -16642,7 +16639,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?NoTexClobber@CPSLegacyProgram@D3DXShader@@IAEJIPAPAVCInstruction@2@IPAII@Z,,0x00A8D2CD,425,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?Node_Count@AABTreeBuilderClass@@QAEHXZ,,0x0096B950,52,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
 ?Node_Count_Recursive@AABTreeBuilderClass@@AAEHPAUCullNodeStruct@1@H@Z,,0x0096B3C0,50,game/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,matched,
-?NonNull@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7BC77,49,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Normalize2D@Coord3D@@QAEMXZ,0x0001C661,0x007E7990,42,game/Libraries/Source/math/MathCoord3D.cpp,matched,normalizes x/y and returns 2D length
 ?Normalize@@YAMMMM@Z,,0x0045B2E0,19,game/GameEngine/Source/Common/System/statistics.cpp,matched,
 ?Normalize@Coord2D@@QAEMXZ,0x0002C548,0x003A4140,42,game/Libraries/Source/math/MathCoord2D.cpp,matched,normalizes vector and returns length; clean C++; x87 load order retained by scalar locals;model=inclusionai/ling-3.1-flash-free;host=archlinux
@@ -16685,7 +16681,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ObjectDoSpecialPower@@YAHPAUlua_State@@@Z,,0x002E64C0,183,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectDoSpecialPower.cpp,matched,identity proven by the 0x002EC990 Lua registration table pairing ILT 0x00015389 with ObjectDoSpecialPower; adjacent Lua binding layout and special-power vtable slots reproduce the retail body
 ?ObjectEnterAlertState@@YAHPAUlua_State@@@Z,,0x002E63C0,73,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectEnterAlertState.cpp,matched,the registration table at 0x002EC990 pushes ILT thunk 0x0002F24D then names it ObjectEnterAlertState with the next lua_setglobal; the body enables special model condition 9
 ?ObjectEnterUncontrollableCowerState@@YAHPAUlua_State@@@Z,,0x002E6420,123,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectEnterUncontrollableCowerState.cpp,matched,Lua callback named by registration table 0x002EC990 via ILT 0x0003D4BF; inline visible GameLogic::findObjectByID body lets MSVC CSE TheGameLogic across the out-of-line call which fixed the prior ESI/EDI residue;model=claude-opus-5-5
-?ObjectExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7C864,64,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?ObjectHideSubObject@@YAHPAUlua_State@@@Z,,0x002E5D40,205,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectHideSubObject.cpp,matched,Lua callback twin of ObjectHideSubObjectPermanently with the permanent flag 0
 ?ObjectHideSubObjectPermanently@@YAHPAUlua_State@@@Z,,0x002E5E40,205,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectHideSubObjectPermanently.cpp,matched,Lua ObjectHideSubObjectPermanently callback registered by LuaScriptEngine at 0x002ECD60
 ?ObjectPlaySound@@YAHPAUlua_State@@@Z,,0x002E6850,335,game/GameEngine/Source/GameLogic/ScriptEngine/ObjectPlaySound.cpp,matched,Lua binding; registration 0x002EC990 pairs ILT 0x0003C3AD with string ObjectPlaySound; carved boundary ret+int3
@@ -173637,3 +173632,8 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?GetMaxFaceInfluences@CD3DXSkinInfo@@UAGJPAUIDirect3DIndexBuffer9@@KPAK@Z,,0x00A05CA8,82,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1CD3DXSkinInfo@@QAE@XZ,,0x00A11707,85,game/Libraries/Source/D3DX9/CD3DXSkinInfoMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RemapFace@?$GXTri3Mesh@I$0A@$0?0@@AAEXIPAI0@Z,,0x00A0AB0B,96,game/Libraries/Source/D3DX9/GXTri3MeshMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?NonNull@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7BC77,49,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ObjectExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7C864,64,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ComputeExprSize@CParse@D3DXShader@@IAEXPAVCNode@2@@Z,,0x00A7CBD6,67,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CastToFloat@CParse@D3DXShader@@IAEJPANPAU_D3DXVALUE@2@PAUD3DXTOKEN@2@@Z,,0x00A7C9E7,92,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?FindDecls@CParse@D3DXShader@@IAEPAVCNode@2@PAUD3DXTOKEN@2@PAVCNodeScope@2@@Z,,0x00A7BE91,96,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
