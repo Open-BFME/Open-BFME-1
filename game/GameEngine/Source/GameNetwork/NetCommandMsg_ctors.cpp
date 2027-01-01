@@ -283,6 +283,7 @@ NetDisconnectFrameCommandMsg::NetDisconnectFrameCommandMsg() : NetCommandMsg()
 class NetDisconnectScreenOffCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectScreenOffCommandMsg();
 	NetDisconnectScreenOffCommandMsg();
 	void setNewFrame(UnsignedInt v);
 	UnsignedInt m_newFrame;
