@@ -27760,32 +27760,32 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeEffectiveTerrainZone@PathfindZoneManager@@QBEGABUPathfindMovementProfile@@G@Z,,0x00403390,60,game/GameEngine/Source/GameLogic/Pathfinder/PathfindZoneTerrain.cpp,matched,
 ?bfmeEitherQP@@YAHPAX0@Z,,0x005A7510,51,game/GameEngine/Source/Common/BfmeConv2142.cpp,matched,symmetric predicate; one or-chain with a shared true arm
 ?bfmeEmit1236@BfmeB1236@@QAEXPAXH0@Z,,0x008ADBD0,1452,game/Libraries/Source/Apt/AptCharacter.cpp,matched,Apt render-emit body; identity from matched callers bfmeGo1236 and bfmeTransform1236 plus symbols pin;model=claude-opus-5-5
-?bfmeEmit@Gen009D9360@@QAEPAV1@PBUBfmeByteValue@@@Z,,0x009D9360,54,game/GameEngine/Source/Common/Gen009D9360.cpp,matched,clean C++ byte formatting emitter
-?bfmeEmit@Gen009D93A0@@QAEPAV1@PBI@Z,,0x009D93A0,52,game/GameEngine/Source/Common/Gen009D93A0.cpp,matched,clean C++ word formatting emitter
-?bfmeEmit@Gen009D93E0@@QAEPAV1@PBC@Z,,0x009D93E0,54,game/GameEngine/Source/Common/Gen009D93E0.cpp,matched,clean C++ signed-byte formatting emitter
-?bfmeEmit@Gen009D9420@@QAEPAV1@PBE@Z,,0x009D9420,54,game/GameEngine/Source/Common/Gen009D9420.cpp,matched,clean C++ unsigned-byte formatting emitter
-?bfmeEmit@Gen009D9460@@QAEPAV1@PBE@Z,,0x009D9460,53,game/GameEngine/Source/Common/Gen009D9460.cpp,matched,clean C++ scalar-byte formatting emitter
-?bfmeEmit@Gen009D94A0@@QAEPAV1@PBH@Z,,0x009D94A0,53,game/GameEngine/Source/Common/Gen009D94A0.cpp,matched,clean C++ integer formatting emitter
-?bfmeEmit@Gen009D94E0@@QAEPAV1@PB_J@Z,,0x009D94E0,58,game/GameEngine/Source/Common/Gen009D94E0.cpp,matched,
-?bfmeEmit@Gen009D9520@@QAEPAV1@PBI@Z,,0x009D9520,53,game/GameEngine/Source/Common/Gen009D9520.cpp,matched,
-?bfmeEmit@Gen009D9560@@QAEPAV1@PBF@Z,,0x009D9560,54,game/GameEngine/Source/Common/Gen009D9560.cpp,matched,
-?bfmeEmit@Gen009D95A0@@QAEPAV1@PBG@Z,,0x009D95A0,54,game/GameEngine/Source/Common/Gen009D95A0.cpp,matched,
-?bfmeEmit@Gen009D95E0@@QAEPAV1@PBM@Z,,0x009D95E0,63,game/GameEngine/Source/Common/Gen009D95E0.cpp,matched,
-?bfmeEmit@Gen009D9620@@QAEPAV1@PBUBfmeCoord3D@@@Z,,0x009D9620,71,game/GameEngine/Source/Common/Gen009D9620.cpp,matched,
-?bfmeEmit@Gen009D9670@@QAEPAV1@PBUBfmeICoord3D@@@Z,,0x009D9670,60,game/GameEngine/Source/Common/Gen009D9670.cpp,matched,
-?bfmeEmit@Gen009D96B0@@QAEPAV1@PBUBfmeRegion3D@@@Z,,0x009D96B0,92,game/GameEngine/Source/Common/Gen009D96B0.cpp,matched,
-?bfmeEmit@Gen009D9710@@QAEPAV1@PBUBfmeIRegion3D@@@Z,,0x009D9710,72,game/GameEngine/Source/Common/Gen009D9710.cpp,matched,
-?bfmeEmit@Gen009D9760@@QAEPAV1@PBUBfmeCoord2D@@@Z,,0x009D9760,64,game/GameEngine/Source/Common/Gen009D9760.cpp,matched,
-?bfmeEmit@Gen009D97A0@@QAEPAV1@PBUBfmeICoord2D@@@Z,,0x009D97A0,56,game/GameEngine/Source/Common/Gen009D97A0.cpp,matched,
-?bfmeEmit@Gen009D97E0@@QAEPAV1@PBUBfmeRegion2D@@@Z,,0x009D97E0,78,game/GameEngine/Source/Common/Gen009D97E0.cpp,matched,
-?bfmeEmit@Gen009D9830@@QAEPAV1@PBUBfmeIRegion2D@@@Z,,0x009D9830,64,game/GameEngine/Source/Common/Gen009D9830.cpp,matched,
-?bfmeEmit@Gen009D9870@@QAEPAV1@PBUBfmeRealRange@@@Z,,0x009D9870,64,game/GameEngine/Source/Common/Gen009D9870.cpp,matched,
-?bfmeEmit@Gen009D98B0@@QAEPAV1@PBUBfmeRGBColor@@@Z,,0x009D98B0,71,game/GameEngine/Source/Common/Gen009D98B0.cpp,matched,
-?bfmeEmit@Gen009D9900@@QAEPAV1@PBUBfmeRGBAColorReal@@@Z,,0x009D9900,78,game/GameEngine/Source/Common/Gen009D9900.cpp,matched,
-?bfmeEmit@Gen009D9950@@QAEPAV1@PBUBfmeRGBAColorInt@@@Z,,0x009D9950,64,game/GameEngine/Source/Common/Gen009D9950.cpp,matched,
-?bfmeEmit@Gen009D9990@@QAEPAV1@PBDPBXI@Z,,0x009D9990,152,game/GameEngine/Source/Common/Gen009D9990.cpp,matched,four-width hex formatter and four-entry post-ret jump table byte verified through +0x97;model=openai-codex/gpt-6-sol
-?bfmeEmit@Gen009D9A30@@QAEPAV1@PAUBfmeAsciiString@@@Z,,0x009D9A30,66,game/GameEngine/Source/Common/Gen009D9A30.cpp,matched,
-?bfmeEmit@Gen009D9A80@@QAEPAV1@PAUBfmeUnicodeString@@@Z,,0x009D9A80,66,game/GameEngine/Source/Common/Gen009D9A80.cpp,matched,
+?bfmeEmit@Gen009D9360@@QAEPAV1@PBUBfmeByteValue@@@Z,,0x009D9360,54,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ byte formatting emitter
+?bfmeEmit@Gen009D93A0@@QAEPAV1@PBI@Z,,0x009D93A0,52,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ word formatting emitter
+?bfmeEmit@Gen009D93E0@@QAEPAV1@PBC@Z,,0x009D93E0,54,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ signed-byte formatting emitter
+?bfmeEmit@Gen009D9420@@QAEPAV1@PBE@Z,,0x009D9420,54,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ unsigned-byte formatting emitter
+?bfmeEmit@Gen009D9460@@QAEPAV1@PBE@Z,,0x009D9460,53,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ scalar-byte formatting emitter
+?bfmeEmit@Gen009D94A0@@QAEPAV1@PBH@Z,,0x009D94A0,53,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ integer formatting emitter
+?bfmeEmit@Gen009D94E0@@QAEPAV1@PB_J@Z,,0x009D94E0,58,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9520@@QAEPAV1@PBI@Z,,0x009D9520,53,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9560@@QAEPAV1@PBF@Z,,0x009D9560,54,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D95A0@@QAEPAV1@PBG@Z,,0x009D95A0,54,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D95E0@@QAEPAV1@PBM@Z,,0x009D95E0,63,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9620@@QAEPAV1@PBUBfmeCoord3D@@@Z,,0x009D9620,71,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9670@@QAEPAV1@PBUBfmeICoord3D@@@Z,,0x009D9670,60,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D96B0@@QAEPAV1@PBUBfmeRegion3D@@@Z,,0x009D96B0,92,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9710@@QAEPAV1@PBUBfmeIRegion3D@@@Z,,0x009D9710,72,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9760@@QAEPAV1@PBUBfmeCoord2D@@@Z,,0x009D9760,64,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D97A0@@QAEPAV1@PBUBfmeICoord2D@@@Z,,0x009D97A0,56,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D97E0@@QAEPAV1@PBUBfmeRegion2D@@@Z,,0x009D97E0,78,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9830@@QAEPAV1@PBUBfmeIRegion2D@@@Z,,0x009D9830,64,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9870@@QAEPAV1@PBUBfmeRealRange@@@Z,,0x009D9870,64,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D98B0@@QAEPAV1@PBUBfmeRGBColor@@@Z,,0x009D98B0,71,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9900@@QAEPAV1@PBUBfmeRGBAColorReal@@@Z,,0x009D9900,78,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9950@@QAEPAV1@PBUBfmeRGBAColorInt@@@Z,,0x009D9950,64,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9990@@QAEPAV1@PBDPBXI@Z,,0x009D9990,152,game/Libraries/Source/xfer/xfer_debug.cpp,matched,four-width hex formatter and four-entry post-ret jump table byte verified through +0x97;model=openai-codex/gpt-6-sol
+?bfmeEmit@Gen009D9A30@@QAEPAV1@PAUBfmeAsciiString@@@Z,,0x009D9A30,66,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
+?bfmeEmit@Gen009D9A80@@QAEPAV1@PAUBfmeUnicodeString@@@Z,,0x009D9A80,66,game/Libraries/Source/xfer/xfer_debug.cpp,matched,
 ?bfmeEmpty@Gen_00235E00@@QBE_NXZ,,0x00235E00,31,game/GameEngine/Source/Common/Bfme5TinyTwentyFour.cpp,matched,
 ?bfmeEnd982C0078B4F0@BfmeHub982@@QAEXXZ,,0x0078B4F0,1694,game/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptRendererEnd0078B4F0.cpp,matched,Complete thiscall renderer handoff; unconditional projection reset; identity and ABI evidence identity_evidence/0078b4f0-renderer-end.md;model=gpt-6.1-sol;host=fleet
 ?bfmeEndHV@BfmeOwnerHV@@QAEXH@Z,,0x0051D300,74,game/GameEngine/Source/Common/BfmeConv1782.cpp,matched,state 8 with reason 3 closes or opens the game client then resets the mouse and the state
@@ -126871,7 +126871,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?_M_create_node@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@_STL@@@2@ABU?$pair@$$CBVAsciiString@@VDetailedArchivedDirectoryInfo@@@2@@Z,,0x009CED80,33,game/Libraries/Source/file/ArchiveFile.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/file-library-helpers.md;decided by order and calls;model=claude-opus-5-6;host=ubuntu24
 ?_M_create_node@?$_Rb_tree@VAsciiString@@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@U?$_Select1st@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@U?$less@VAsciiString@@@3@V?$allocator@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@_STL@@@2@ABU?$pair@$$CBVAsciiString@@VArchivedFileInfo@@@2@@Z,,0x009CF570,33,game/Libraries/Source/file/ArchiveFile.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/file-library-helpers.md;decided by order and calls;model=claude-opus-5-6;host=ubuntu24
 ?rva009D86E0@Rva009D8630BlockWriter@@QAEXPBD@Z,,0x009D86E0,518,game/GameEngine/Source/Common/System/XferBlockWriter_rva009D86E0.cpp,matched,object-symbol=?rva009D86E0@Rva009D8630BlockWriter@@QAEXPBD@Z;preferred-stash-verified;layout=stream+0x04-flag+0x08-positions+0x0c-names+0x18-aux+0x2c;retail-vtable=0x01144090
-?rva009D9110@@YAXPAVBfmeAppendSink@@PBDZZ,,0x009D9110,77,game/GameEngine/Source/Common/Gen009D9360.cpp,matched,file-static variadic format-and-append to the sink slot 0x10 (sink in ESI; private static convention) beside bfmeAppend 0x009D9180; absent-from-retail caller;model=claude-opus-5-5;host=app
+?rva009D9110@@YAXPAVBfmeAppendSink@@PBDZZ,,0x009D9110,77,game/Libraries/Source/xfer/xfer_debug.cpp,matched,file-static variadic format-and-append to the sink slot 0x10 (sink in ESI; private static convention) beside bfmeAppend 0x009D9180; absent-from-retail caller;model=claude-opus-5-5;host=app
 ?rva009D9160@@YAXHPAVRva009D9160Stream@@@Z,,0x009D9160,26,game/Libraries/Source/xfer/xfer_debug.cpp,matched,file-static tab-indent writer (stream slot +0x10 write of a one-char tab per level) with retail private EAX/ESI convention; no direct retail caller;model=claude-opus-5-5;host=app
 ?rva009EC770@Rva009EC770Set@@QAEAAV1@ABV1@@Z,,0x009EC770,434,game/GameEngine/Source/Common/Bfme/Rva009EC770Set.cpp,matched,Q1Receiver refresh at 0x009EFF50 calls this at +0x094C with a temporary wrapper in ECX and one wrapper reference on the stack; the return and +0x10 flag fit the address-derived set type.
 ?rva009ECE80@@YAXXZ,,0x009ECE80,1,game/GameEngine/Source/Common/Rva009ECE80Returns.cpp,matched,int3-bounded complete ret;opaque identity;model=gpt-6-astra
@@ -134350,7 +134350,7 @@ _atanf,,0x0045B6F0,9,game/Libraries/Source/WWVegas/WW3D2/texproject.cpp,matched,
 _aux_stackedfunction,,0x00996290,61,game/Libraries/Source/Lua/ldebug.c,matched,vendored=lua-4.0.1
 _auxsort,,0x00995320,1038,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _bfloat,,0x009D5990,16,game/GameEngine/Source/GameNetwork/GameSpy/gstats/gbucket.c,matched,
-_bfmeAppend,,0x009D9180,150,game/GameEngine/Source/Common/Gen009D9360.cpp,matched,clean C++ varargs formatter; null resets sink entries and non-null uses _vsnprintf plus virtual append
+_bfmeAppend,,0x009D9180,150,game/Libraries/Source/xfer/xfer_debug.cpp,matched,clean C++ varargs formatter; null resets sink entries and non-null uses _vsnprintf plus virtual append
 _bfmeCbXK,,0x0065BD00,45,game/GameEngine/Source/GameNetwork/Rva0065B350MapLookupResponse.cpp,matched,pinned bfmeCbXK callback forwards five HTTP words to map-owner method via ILT 0x00049BFC; exact byte verified;model=gpt-6-sol
 _bfmeExitBZ,,0x008830B0,1,game/GameEngine/Source/Common/BfmeExitBZ.cpp,matched,pin and bfmeBootBZ caller prove the C exit body; one-byte ret
 _bfmeGoUPC,,0x00990780,59,game/Libraries/Source/Lua/lapi.c,matched,identity-correction=targets/game/reverse/identity_evidence/00990780-lua-sized-newtable.md;vendored=lua-4.0.1;EA sized lua_newtable between lua_getref and lua_setglobal;called by f_luaopen and getinfo;model=claude-opus-5.5
