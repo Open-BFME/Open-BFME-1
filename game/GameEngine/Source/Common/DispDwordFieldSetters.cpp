@@ -86,7 +86,6 @@ BFME_DISP_DWORD_SETTER( Rva00746010DwordSlot, 0x23C4 )
 BFME_DISP_DWORD_SETTER( Rva00746150DwordSlot, 0x23BC )
 BFME_DISP_DWORD_SETTER( Rva00751BB0DwordSlot, 0x314 )
 BFME_DISP_DWORD_SETTER( Rva008A0C20DwordSlot, 0x129C )
-BFME_DISP_DWORD_SETTER( Rva00955B50DwordSlot, 0xEC )
 BFME_DISP_DWORD_SETTER( Rva006D7570DwordSlot, 0x10C )
 
 // W3DStreakDrawConstructor.cpp stores the shader word with the 0x00955B50 body.
@@ -100,12 +99,12 @@ class BfmeStreakObject
 {
 public:
 	void setShader( ShaderClass shader );
+
+	char m_lead[ 0xEC ];
+	ShaderClass m_shader;
 };
 
-// ?setShader@BfmeStreakObject@@QAEXVShaderClass@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
 void BfmeStreakObject::setShader( ShaderClass shader )
 {
-	union { void ( Rva00955B50DwordSlot::*symbol )( int ); void ( BfmeStreakObject::*member )( ShaderClass ); } call;
-	call.symbol = &Rva00955B50DwordSlot::set;
-	( this->*call.member )( shader );
+	m_shader = shader;
 }

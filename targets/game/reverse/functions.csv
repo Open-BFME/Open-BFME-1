@@ -128153,7 +128153,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?set@Rva00919A30@@QAEXH@Z,,0x00919A30,42,game/GameEngine/Source/Common/Rva00919A30Clamp.cpp,matched,
 ?set@Rva00945720PairSetter@@QAEXII@Z,,0x00945720,17,game/Libraries/Source/WWVegas/WW3D2/Rva00945720PairSetter.cpp,matched,Two arguments stored at retail owner offsets 0x24 and 0x28;model=openai-codex/gpt-6-sol
 ?set@Rva009559D0@@QAEXH@Z,,0x009559D0,15,game/GameEngine/Source/Common/UnclaimedSmallLeaves02.cpp,matched,stores argument != 0 at +0x20; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus
-?set@Rva00955B50DwordSlot@@QAEXH@Z,,0x00955B50,13,game/GameEngine/Source/Common/DispDwordFieldSetters.cpp,matched,disp32 accessor at this+0xEC; address-derived placeholder name
+?setShader@BfmeStreakObject@@QAEXVShaderClass@@@Z,,0x00955B50,13,game/GameEngine/Source/Common/DispDwordFieldSetters.cpp,matched,disp32 accessor at this+0xEC; identity proven by W3DStreakDrawConstructor.cpp
 ?set@Rva00955BC0@@QAEXPBURva00955BC0Vec@@@Z,,0x00955BC0,33,game/GameEngine/Source/Common/Rva00955BC0Set.cpp,matched,Open-BFME5: three-int pointer copy setter
 ?set@Rva00955BF0@@QAEXH@Z,,0x00955BF0,13,game/GameEngine/Source/Common/UnclaimedSmallLeaves02.cpp,matched,stores its argument at +0x100; 16-aligned start after int3 pad; terminal then int3 pad; no refs; address-derived name;model=claude-opus
 ?set@Rva0097EAB0Visibility@@QAEXH@Z,,0x0097EAB0,27,game/GameEngine/Source/Common/Rva0097EAB0VirtualVisibility.cpp,matched,reconstructed visibility wrapper; base Set_Force_Visible then virtual update slot=0x214
