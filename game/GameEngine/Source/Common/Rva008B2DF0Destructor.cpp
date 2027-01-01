@@ -6,7 +6,7 @@
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
 extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
@@ -41,7 +41,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot12, Q4Base00D35D68, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Q4Base00D35D68, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, Q4Base00D35D68, "?slotAt38@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot15, Q4Base00D35D68, "?Rva008918C0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, Q4Base00D35D68, "?slotAt3C@AptValue@@UAEXXZ" )
 };
 
 // 0x01136058 is the middle vftable the dir32 record owns as

@@ -8,7 +8,7 @@ extern "C" void __identifier("??_GRva0089A4B0HeaderedDeleting@@UAEPAXI@Z")() thr
 extern "C" void __identifier("?CachedCallbackLookup008A6440@@YGPAVRva008A4630Item@@PAXPBUString008A6440@@@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?Rva008918C0Noop@@YAXXZ")() throw(...);
+extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A370Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A490Noop@@YAXXZ")() throw(...);
 extern "C" void __identifier("?Rva0089A4A0Noop@@YAXXZ")() throw(...);
@@ -91,7 +91,7 @@ public:
 	BFME_TABLE_SLOT( tableSlot12, BfmeBaseKind17, "?slotAt30@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, BfmeBaseKind17, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot14, BfmeBaseKind17, "?slotAt38@AptValue@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot15, BfmeBaseKind17, "?Rva008918C0Noop@@YAXXZ" )
+	BFME_TABLE_SLOT( tableSlot15, BfmeBaseKind17, "?slotAt3C@AptValue@@UAEXXZ" )
 };
 
 __forceinline void BfmeRegistryKind17::addOrClear(BfmeBaseKind17 *obj)

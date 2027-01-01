@@ -111,3 +111,8 @@ void AptValue::slotAt30()
 void AptValue::slotAt38()
 {
 }
+
+// RVA 0x008918C0, slot 15.
+void AptValue::slotAt3C()
+{
+}
