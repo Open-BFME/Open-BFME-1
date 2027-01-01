@@ -16918,7 +16918,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Push@CStringStack@D3DXCore@@QAEJPAD@Z,,0x00A9AF3A,176,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cstack.obj
 ?Push@CTErrors@D3DXShader@@IAEJIPAI@Z,,0x00A4040F,321,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?PushButtonImageDrawThree@Rva0059ABC0@@YAXPAVGameWindow@@H@Z,,0x0059ABC0,952,game/GameEngine/Source/GameClient/GUI/PushButtonImageDrawThreeRva0059ABC0.cpp,matched,ZH PushButtonImageDrawThree twin; address-derived owner; BFME non-POD ICoord2D (empty ctor 0x00083360) fixes x-sum operand order; inline Display::drawImage out-of-line at ILT 0x0000A114 for three sites
-?PushScope@CParse@D3DXShader@@IAEJW4_D3DXSCOPE_TYPE@2@PBD@Z,,0x00A7BCA8,106,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?PushStringGetVariable008CEB20@@YAXPAUStack008C7950@@PAPBD@Z,,0x008CEB20,309,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,BFME fused Apt opcode 0xA6 at table slot 0x00ED5D00: pooled string literal push as in StringLiteralPush008CB050 then the named dispatch at 0x008CD130;model=claude-opus-5-5
 ?PushStringStoreMember008CEC60@@YAXPAUStack008C7950@@PAPBD@Z,,0x008CEC60,309,game/Libraries/Source/Apt/AptActionInterpreter.cpp,matched,BFME fused Apt opcode 0xA7 at table slot 0x00ED5D04: pooled string literal push as in StringLiteralPush008CB050 then the member store at 0x008CE1E0;model=claude-opus-5-5
 ?PushUsageType@CParse@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A7F1B1,138,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
@@ -23291,7 +23290,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Save_W3D@AggregateDefClass@@UAE_NAAVChunkSaveClass@@@Z,,0x00980590,80,game/Libraries/Source/WWVegas/WW3D2/agg_def.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/000980590-aggregate-save-w3d-bool.md;BFME save family returns a byte bool; retail 0x00980590 tests every sub-save with cmp al against 1 and returns al from bl; same family as the landed Save_Info row at 0x00980B90;model=opencode/space-bunny-free
 ?Save_W3D@ParticleEmitterDefClass@@UAE_NAAVChunkSaveClass@@@Z,,0x0098C9F0,202,game/Libraries/Source/WWVegas/WW3D2/ParticleEmitterDefClassSaveW3DBool.cpp,matched,Open-BFME5 exact clean C++ emitter W3D save (BFME bool ABI)
 ?Save_W3D@SubObjectArrayClass@HLodDefClass@@QAE_NAAVChunkSaveClass@@@Z,,0x00978B90,289,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,
-?ScalarExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7E35F,125,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?ScalarExpr@CParse@D3DXShader@@IAEPAVCNode@2@W4_D3DXCOMPONENT_TYPE@2@INPAUD3DXTOKEN@2@@Z,,0x00A7E229,310,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Scale2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@M@Z,0x0000D4C7,0x007E5E80,27,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales Coord3DBase x/y
 ?Scale2D@Coord3D@@QAEAAV1@M@Z,0x00035918,0x007E5E60,23,game/Libraries/Source/math/MathCoord3D.cpp,matched,scales x/y in place
@@ -23935,7 +23933,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?StripReorder@?$GXTri3Mesh@G$00$0PPPP@@@AAEJKPAI0PBK@Z,,0x00A1D9B6,782,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?StripReorder@?$GXTri3Mesh@I$0A@$0?0@@AAEJKPAI0PBK@Z,,0x00A1DCC4,778,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Strip_Comments@INIClass@@SAXPAD@Z,,0x009E2120,39,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
-?StructDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82FAE,76,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Sub16Bits@@YAXPAG0GG@Z,,0x008795C0,34,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark static compiled byte-exact at this gap inside the benchmark block
 ?Sub2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x0000F1A5,0x007E5E30,28,game/Libraries/Source/math/MathCoord3D.cpp,matched,subtracts two Coord3DBase x/y values
 ?Sub2D@Coord3D@@QAEAAV1@ABUCoord3DBase@@@Z,0x0004651A,0x007E5E10,24,game/GameEngine/Source/GameLogic/AI/AIAttackMeleeApproachState_computePath.cpp,matched,subtracts Coord3DBase x/y;header inline: retail pick-any COMDAT;model=claude-opus-5-5
@@ -173637,3 +173634,6 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?CheckDependents@CPSLegacyProgram@D3DXShader@@IAEHPAVCInstruction@2@I@Z,,0x00A8BA8C,117,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?HasWriteMask@CPSLegacyProgram@D3DXShader@@IAEHPAVCInstruction@2@@Z,,0x00A8818C,118,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RegReassign@CPSLegacyProgram@D3DXShader@@IAEIPAPAVCInstruction@2@IIIPAVCArgument@2@AAH@Z,,0x00A8B252,123,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?StructDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82FAE,76,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?PushScope@CParse@D3DXShader@@IAEJW4_D3DXSCOPE_TYPE@2@PBD@Z,,0x00A7BCA8,106,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ScalarExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@@Z,,0x00A7E35F,125,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
