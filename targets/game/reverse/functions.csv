@@ -12665,7 +12665,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Already_Loaded_DIG@MeshLoadContextClass@@AAE_NXZ,,0x0096C9A0,7,game/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,matched,icf-scan
 ?Alter_Avatar_HTree@HTreeClass@@SAPAV1@PBV1@AAVVector3@@@Z,,0x00955470,641,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
 ?AnalizeArgUse@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IIPAIIAAIAAH3@Z,,0x00A8CC7A,375,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?And@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DF2,82,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Anim_Update@Animatable3DObjClass@@IAEXABVMatrix3D@@PAVHAnimClass@@M@Z,,0x00981E10,112,game/Libraries/Source/WWVegas/WW3D2/animobj.cpp,matched,
 ?Anim_Update@HTreeClass@@QAEXABVMatrix3D@@PAVHAnimClass@@M@Z,,0x00953AD0,987,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
 ?Anim_Update@HTreeClass@@QAEXABVMatrix3D@@PAVHRawAnimClass@@M@Z,,0x00953EB0,2047,game/Libraries/Source/WWVegas/WW3D2/htree.cpp,matched,
@@ -13262,7 +13261,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Copy_Wide@StringClass@@QAE_NPBG@Z,,0x009DBC30,110,game/Libraries/Source/WWVegas/WWLib/wwstring.cpp,matched,zh-sweep exact-unique placement in unclaimed .text;model=claude-opus-5-5;host=GreatFaram
 ?Cos@@YAMM@Z,0x00873920,0x00873920,7,game/GameEngine/Source/Common/System/Trig.cpp,matched,returns cosine of radians
 ?Cos@WWMath@@SAMM@Z,,0x005F0990,15,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
-?Count@CD3DXBitField256@@QAEKXZ,,0x00A04E44,36,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Count@GenericMultiListClass@@QAEHXZ,,0x009DBF10,25,game/Libraries/Source/WWVegas/WWLib/multilist.cpp,matched,
 ?CrashBegin@Debug@@QAEAAV1@PBDH@Z,,0x0088BA10,332,game/Libraries/Source/debug/Debug_CrashBegin_0088BA10.cpp,matched,BFME Debug crash begin with error stream and frame type 2
 ?Create@AptBoolean@@SAPAV1@_N@Z,,0x008996B0,184,game/Libraries/Source/Apt/AptValue/AptBooleanCreate.cpp,matched,EA Apt boolean factory; boolean callers at 0x008C7140 0x008C7210 0x008C72D0 and 0x008C73B0 plus pooled Apt constructors prove identity; free list registry allocator and vtable stores match retail
@@ -16169,7 +16167,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsRowMajor@CCompiler@D3DXShader@@IAEHPAIW4_D3DXTYPE_TEMPLATE@2@II@Z,,0x00A463B6,202,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?IsScalar@CParse@D3DXShader@@IAEHPAVCNode@2@@Z,,0x00A7C152,31,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsStoring@Xfer@@UBE_NXZ,0x0003C286,0x007E7680,3,game/GameEngine/Source/Common/System/Xfer.cpp,matched,returns false
-?IsSubset@CD3DXBitField256@@QAEHAAV1@@Z,,0x00A04D32,110,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IsSupportedCast@CParse@D3DXShader@@IAEHPAVCNode@2@0H@Z,,0x00A7DD50,822,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsTypeEqual@CParse@D3DXShader@@IAEHPAVCNode@2@0@Z,,0x00A7C26C,174,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -16670,7 +16667,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?OptimizeInternal@?$GXTri3Mesh@G$00$0PPPP@@@AAEJKPBKPAK1PAPAUID3DXBuffer@@PAUIDirect3DVertexBuffer9@@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A1E327,1877,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?OptimizeInternal@?$GXTri3Mesh@I$0A@$0?0@@AAEJKPBKPAK1PAPAUID3DXBuffer@@PAUIDirect3DVertexBuffer9@@PBU_D3DVERTEXELEMENT9@@@Z,,0x00A1EA7C,1859,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?OptimizeRGB@D3DXTex@@YGXPAUD3DXCOLOR@@0PBU2@I@Z,,0x00A66BAD,1399,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\dxtn.obj
-?Or@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DA0,82,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?OutputError@@YAXPAVCStringStack@D3DXCore@@PADZZ,,0x00A5D636,57,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cleanmesh.obj
 ?Overlap_Test@CollisionMath@@SA?AW4OverlapType@1@ABVAABoxClass@@0@Z,,0x008DD740,274,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
 ?Overlap_Test@CollisionMath@@SA?AW4OverlapType@1@ABVAABoxClass@@ABVLineSegClass@@@Z,,0x008D9B30,909,game/Libraries/Source/WWVegas/WWMath/colmathaabox.cpp,matched,
@@ -173637,3 +173633,7 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ??1CTErrors@D3DXShader@@QAE@XZ,,0x00A403C8,47,game/Libraries/Source/D3DX9/CTErrorsMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Clear@CTErrors@D3DXShader@@QAEJXZ,,0x00A40550,65,game/Libraries/Source/D3DX9/CTErrorsMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?PreformattedError@CTErrors@D3DXShader@@QAEJPBD@Z,,0x00A40591,86,game/Libraries/Source/D3DX9/CTErrorsMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Count@CD3DXBitField256@@QAEKXZ,,0x00A04E44,36,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Or@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DA0,82,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?And@CD3DXBitField256@@QAEXAAV1@0@Z,,0x00A04DF2,82,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsSubset@CD3DXBitField256@@QAEHAAV1@@Z,,0x00A04D32,110,game/Libraries/Source/D3DX9/CD3DXBitField256Leaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
