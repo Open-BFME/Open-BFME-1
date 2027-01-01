@@ -114,3 +114,26 @@ slots 2, 12, 14 and 15 only.
   name is probably wrong and is not evidence.
 - WorldBuilder asserts name `getNumGCPointer` and `getGCPointer` in
   `AptGC.cpp`; they may be the two pure slots. Not proven.
+
+## Open: the base class's own rows
+
+The base constructor (RVA 0x00899560, 118 bytes), destructor (0x00891800,
+7 bytes) and deleting destructor (0x008928B0, 31 bytes) are still rows of
+the placeholder `Rva00899560Value`, or an alias row. A private build shows
+all three reproduce retail from `AptValue.h` (the constructor from a caller
+under `#pragma inline_depth(0)`, see docs/shape_levers.md). They were not
+renamed, because two things have to change first:
+
+- `Rva00899F00Base.h` declares its own `Rva00899560Value`, and six sources
+  call the destructor through it as `??1Rva00899560Value@@QAE@XZ`
+  (non-virtual). Its derived classes, the 19-slot table at VA 0x01136058,
+  are built on that view's slot shims and on per-file definitions of the
+  base constructor and destructor. They need to be rewritten on
+  `AptValue.h` before the destructor row can change its name.
+- `AptArray.cpp` and `FindStringValue008A9C30.cpp` each hold a private
+  `AptValue` view and a private `Rva00899560Value`. Renaming the second
+  collides with the first; the two views have to become one.
+
+Thirty-four files use the placeholder name. The second constructor at
+0x008928D0 (38 bytes, two arguments, no registry insert) belongs to the
+same step.
