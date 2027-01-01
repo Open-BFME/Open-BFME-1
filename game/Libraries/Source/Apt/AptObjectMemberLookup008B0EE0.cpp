@@ -5,7 +5,7 @@ extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GAptBoolean@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptFloat@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -85,24 +85,24 @@ struct Rva008A1110Value : Rva00899560Value {
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
 };
-class Rva008A4C00Value : public Rva00899560Value {
+class AptFloat : public Rva00899560Value {
   public:
     union {
         float m_value;
-        Rva008A4C00Value *m_next;
+        AptFloat *m_next;
     };
-    __declspec(dllimport) __forceinline Rva008A4C00Value(float x) : Rva00899560Value(6), m_value(x) {}
+    __declspec(dllimport) __forceinline AptFloat(float x) : Rva00899560Value(6), m_value(x) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptFloat@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptFloat@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptFloat@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A4C90SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptFloat@@UAEPAXI@Z" )
 };
 class Rva008D2A80;
 extern Rva008D2A80 *g_rva008D2A80;
 extern "C" Rva008A1110Value *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
 #define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
-extern "C" Rva008A4C00Value *__identifier("?g_rva008D29A0@@3PAVRva008D29A0@@A");
+extern "C" AptFloat *__identifier("?g_rva008D29A0@@3PAVRva008D29A0@@A");
 #define Rva008AF330Head __identifier("?g_rva008D29A0@@3PAVRva008D29A0@@A")
 template <class T, class V> __forceinline T *pooled(T *&head, V value) {
     T *v = head;
@@ -324,9 +324,9 @@ AptValue *aptConsumeResolved008ACEA0(void *);
 extern Rva008ACAC0Releaseable *g_0133833C;
 BfmeStateGW *bfmeHide(BfmeThingGW *);
 extern Rva008ACAC0Releaseable *g_01338350;
-Rva008A4C00Value *rva008AF4C0(void *);
+AptFloat *rva008AF4C0(void *);
 extern Rva008ACAC0Releaseable *g_0133834C;
-Rva008A4C00Value *rva008AF330(void *);
+AptFloat *rva008AF330(void *);
 extern Rva008ACAC0Releaseable *g_01338344;
 int bfmeGoCBC(BfmeThingCBC *);
 extern Rva008ACAC0Releaseable *g_01338318;

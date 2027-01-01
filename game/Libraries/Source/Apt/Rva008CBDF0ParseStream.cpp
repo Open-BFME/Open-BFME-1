@@ -68,7 +68,7 @@ extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(*Rva008C5D70Alloc)(unsigned int bytes);
 extern AptValue *g_bfmeFallbackDB;
 extern "C" const char __identifier("??_7Rva00899560Value@@6B@")[];
-extern "C" const char __identifier("??_7Rva008A4C00Value@@6B@")[];
+extern "C" const char __identifier("??_7AptFloat@@6B@")[];
 extern "C" const char __identifier("??_7AptInteger@@6B@")[];
 extern "C" const char __identifier("??_7AptBoolean@@6B@")[];
 
@@ -113,7 +113,7 @@ struct AptFloat : public PooledValue
 		m_vtable = (void *)__identifier("??_7Rva00899560Value@@6B@");
 		m_flags = (m_flags & 0xf0008006) | 0x40008006;
 		g_rva01337810GcRoots->addPooled(this);
-		m_vtable = (void *)__identifier("??_7Rva008A4C00Value@@6B@");
+		m_vtable = (void *)__identifier("??_7AptFloat@@6B@");
 		m_float = value;
 	}
 };

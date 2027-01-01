@@ -12,7 +12,7 @@ extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptFloat@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -170,26 +170,26 @@ public:
 #include "Rva00899560ValueSlots.inl"
 };
 
-class Rva008A4C00Value : public Rva00899560Value
+class AptFloat : public Rva00899560Value
 {
 public:
 	static void *operator new(unsigned int bytes)
 	{
 		return Rva008C5D70Alloc(bytes);
 	}
-	__declspec(dllimport) __forceinline Rva008A4C00Value(float value)
+	__declspec(dllimport) __forceinline AptFloat(float value)
 		: Rva00899560Value(6), m_value(value) {}
 
 	union
 	{
-		Rva008A4C00Value *m_next;
+		AptFloat *m_next;
 		float m_value;
 	};
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptFloat@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptFloat@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptFloat@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A4C90SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptFloat@@UAEPAXI@Z" )
 };
 
 struct Rva008A1110Value : public Rva00899560Value
@@ -221,7 +221,7 @@ extern "C" Rva008D2A10 *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
 
 static __forceinline AptValue *makeFloat(float value)
 {
-	Rva008A4C00Value *object = (Rva008A4C00Value *)g_rva008D29A0;
+	AptFloat *object = (AptFloat *)g_rva008D29A0;
 	if (object)
 	{
 		g_rva008D29A0 = (Rva008D29A0 *)object->m_next;
@@ -229,7 +229,7 @@ static __forceinline AptValue *makeFloat(float value)
 		object->m_value = value;
 		return (AptValue *)object;
 	}
-	return (AptValue *)new Rva008A4C00Value(value);
+	return (AptValue *)new AptFloat(value);
 }
 
 static __forceinline AptValue *makeInteger(int value)

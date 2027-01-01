@@ -18,8 +18,8 @@ extern Rva008D29A0 *g_rva008D29A0;
 extern Rva00899560Pool *g_rva01337810GcRoots;
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
 extern "C" const char __identifier("??_7Rva00899560Value@@6B@")[];
-extern "C" const char __identifier("??_7Rva008A4C00Value@@6B@")[];
-// 0x01135D68 / 0x01136698 are compiler-emitted vftable COMDATs of Rva00899560Value / Rva008A4C00Value;
+extern "C" const char __identifier("??_7AptFloat@@6B@")[];
+// 0x01135D68 / 0x01136698 are compiler-emitted vftable COMDATs of Rva00899560Value / AptFloat;
 // the stand-in names declared here resolved nothing.
 struct Float008B02A0 {
  void *m_vtable; unsigned m_flags;
@@ -39,7 +39,7 @@ struct Float008B02A0 {
    m_vtable=(void*)__identifier("??_7Rva00899560Value@@6B@");
    m_flags=(m_flags&0xf0008006)|0x40008006;
    g_rva01337810GcRoots->addPooled((Rva008D2950Node*)this);
-   m_vtable=(void*)__identifier("??_7Rva008A4C00Value@@6B@");
+   m_vtable=(void*)__identifier("??_7AptFloat@@6B@");
    m_value=value;
  }
 

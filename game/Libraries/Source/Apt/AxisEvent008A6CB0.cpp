@@ -4,7 +4,7 @@ extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptFloat@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -61,14 +61,14 @@ struct Rva008A1110Value : Rva00899560Value {
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
 };
-struct Rva008A4C00Value : Rva00899560Value {
-    union { float m_value; Rva008A4C00Value *m_next; };
-    __declspec(dllimport) __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6), m_value(value) {}
+struct AptFloat : Rva00899560Value {
+    union { float m_value; AptFloat *m_next; };
+    __declspec(dllimport) __forceinline AptFloat(float value) : Rva00899560Value(6), m_value(value) {}
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptFloat@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptFloat@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptFloat@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A4C90SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptFloat@@UAEPAXI@Z" )
 };
 // The pooled-integer free head at 0x013387D0 is the defining Rva008D2A10 list
 // (see game/GameEngine/Source/Common/Rva008D2A10Link.cpp); it has no header,
@@ -88,15 +88,15 @@ static __forceinline Rva008A1110Value *makeInteger(int value) {
     }
     return new Rva008A1110Value(value);
 }
-static __forceinline Rva008A4C00Value *makeFloat(float value) {
-    Rva008A4C00Value *object = (Rva008A4C00Value *)g_rva008D29A0;
+static __forceinline AptFloat *makeFloat(float value) {
+    AptFloat *object = (AptFloat *)g_rva008D29A0;
     if (object) {
         g_rva008D29A0 = (Rva008D29A0 *)object->m_next;
         g_rva01337810GcRoots->addPooled(object);
         object->m_value = value;
         return object;
     }
-    return new Rva008A4C00Value(value);
+    return new AptFloat(value);
 }
 class BfmeItemDX;
 void bfmePush(BfmeItemDX *);

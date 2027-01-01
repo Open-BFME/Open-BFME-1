@@ -1,4 +1,4 @@
-// ?rva008AF4C0@@YAPAVRva008A4C00Value@@PAX@Z
+// ?rva008AF4C0@@YAPAVAptFloat@@PAX@Z
 // RVA 008AF4C0: twin of 008AF330 (byte-identical except EH frame 0x1058698,
 // callback slot VA 0x013378BC, and relocation targets). Same pooled-numeric
 // conversion: convert an eligible pooled string through the callback, then
@@ -12,7 +12,7 @@
 extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GRva008A4C90SizedDeleting@@UAEPAXI@Z")() throw(...);
+extern "C" void __identifier("??_GAptFloat@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
@@ -84,16 +84,16 @@ public:
 };
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned int);
 
-class Rva008A4C00Value : public Rva00899560Value {
+class AptFloat : public Rva00899560Value {
 public:
     static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
-    __declspec(dllimport) __forceinline Rva008A4C00Value(float value) : Rva00899560Value(6), m_value(value) {}
-    union { Rva008A4C00Value *m_next; float m_value; };
+    __declspec(dllimport) __forceinline AptFloat(float value) : Rva00899560Value(6), m_value(value) {}
+    union { AptFloat *m_next; float m_value; };
 	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptFloat@@UAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptFloat@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
 	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptFloat@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GRva008A4C90SizedDeleting@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptFloat@@UAEPAXI@Z" )
 };
 
 // The free-list head at 0x013387CC is the global this TU spells
@@ -104,19 +104,19 @@ class Rva008D29A0;
 extern Rva008D29A0 *g_rva008D29A0;
 extern int (__cdecl *Rva013378BC)(void *, int);
 
-static __forceinline Rva008A4C00Value *makeValue4C0(float value)
+static __forceinline AptFloat *makeValue4C0(float value)
 {
-    Rva008A4C00Value *result = (Rva008A4C00Value *)g_rva008D29A0;
+    AptFloat *result = (AptFloat *)g_rva008D29A0;
     if (result) {
         g_rva008D29A0 = (Rva008D29A0 *)result->m_next;
         g_rva01337810GcRoots->addPooled(result);
         result->m_value = value;
         return result;
     }
-    return new Rva008A4C00Value(value);
+    return new AptFloat(value);
 }
 
-Rva008A4C00Value *rva008AF4C0(void *owner)
+AptFloat *rva008AF4C0(void *owner)
 {
     BfmeStrVKJ text;
     unsigned int bits = *(unsigned int *)((char *)owner + 4);

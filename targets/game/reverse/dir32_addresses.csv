@@ -4520,7 +4520,6 @@ name,va
 ??_7Rva0089AB70Object@@6B@,0x01136348
 ??_7Rva008A1110Value@@6B@,0x01136400
 ??_7Rva008A2C80@@6B@,0x011364A4
-??_7Rva008A4C00Value@@6B@,0x01136698
 ??_7Rva008A5500@@6B@,0x01136058
 ??_7Rva008A6410HeaderedDeleting@@6B@,0x011366E0
 ??_7Rva008A6410Middle@@6B@,0x01136058
@@ -11499,7 +11498,6 @@ name,va
 ?vftable_01129CB4@@3HA,0x01129CB4
 ?vftable_0112B89C@@3HA,0x0112B89C
 ?vtable01135D68@@3QBDB,0x01135D68
-?vtable01136698@@3QBDB,0x01136698
 ?waveTypeInfo@@3PAUwaveInfo@@A,0x012BBC28
 ?wcerr@_STL@@3V?$basic_ostream@GV?$char_traits@G@_STL@@@1@A,0x0130C010
 ?wcin@_STL@@3V?$basic_istream@GV?$char_traits@G@_STL@@@1@A,0x0130BFA8
