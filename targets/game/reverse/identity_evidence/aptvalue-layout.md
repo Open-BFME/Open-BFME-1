@@ -35,6 +35,14 @@ apart.
   the value on the free list at VA 0x013387D0. Slot 3 (0x008A1180) returns
   zero. Slot 4 (0x008A1190) returns zero with `ret 4`. Slot 13 (0x008A11A0)
   calls the destructor 0x008A11D0 and frees 12 bytes through VA 0x01337830.
+- **Boolean.** `AptBoolean::Create` (RVA 0x008996B0) has the shape of the
+  integer factory: 12 bytes, type 5, the base table then the table at VA
+  0x011360A8, a one-byte value at +8, and a free list at VA 0x013387D4.
+  That table overrides slot 2 (0x008D2A90) and slot 12 (0x008D2A80), which
+  push the value on the free list, slot 3 (0x00899650, zero), slot 4
+  (0x00899660, zero with `ret 4`) and slot 13 (0x00899670, which calls the
+  destructor 0x008996A0 and frees 12 bytes). Built from the header, the
+  factory, the four overrides and both destructors reproduce retail.
 - **Flags.** Bits 0-5 hold the type (7 for an integer, 5 for a boolean).
   Bit 15 is set by the constructor and tested as "defined". Bits 16-27 are
   the reference count. Bit 30 is set when the value is queued in the

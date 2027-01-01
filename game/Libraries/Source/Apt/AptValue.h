@@ -163,4 +163,47 @@ __forceinline AptInteger *AptInteger::createInline(int value)
 	return new AptInteger(value);
 }
 
+// Twelve bytes, type 5: the value or, on the free list at VA 0x013387D4,
+// the link. Table at VA 0x011360A8.
+class Rva008D2A80;
+extern Rva008D2A80 *g_rva008D2A80;
+
+class AptBoolean : public AptValue
+{
+public:
+	static AptBoolean *Create(bool value);    // 0x008996B0
+	// The body of Create. Several action handlers have it inline.
+	static __forceinline AptBoolean *createInline(bool value);
+
+	static void *operator new(unsigned int bytes) { return Rva008C5D70Alloc(bytes); }
+	static void operator delete(void *memory, unsigned int bytes) { TheBfmeFree(memory, bytes); }
+
+	__forceinline AptBoolean(bool value) : AptValue(5), m_value(value) {}
+
+	virtual void slotAt08();                    // 0x008D2A90: onto the free list
+	virtual int slotAt0C();                     // 0x00899650: zero
+	virtual AptValue *slotAt10(int);            // 0x00899660: null
+	virtual void slotAt30();                    // 0x008D2A80: onto the free list
+	virtual ~AptBoolean() {}                  // 0x008996A0, deleting form 0x00899670
+
+	union
+	{
+		AptBoolean *m_next;
+		bool m_value;
+	};
+};
+
+__forceinline AptBoolean *AptBoolean::createInline(bool value)
+{
+	AptBoolean *object = (AptBoolean *)g_rva008D2A80;
+	if (object != 0)
+	{
+		g_rva008D2A80 = (Rva008D2A80 *)object->m_next;
+		object->queueRelease();
+		object->m_value = value;
+		return object;
+	}
+	return new AptBoolean(value);
+}
+
 #endif

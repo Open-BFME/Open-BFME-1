@@ -2660,7 +2660,7 @@ void AptActionInterpreter::_FunctionRva008C6FA0(
 // each alias lands on the address the pin or row already records.
 #pragma comment(linker, "/alternatename:?d_008a4cd0@@YAXXZ=?Rva008A4EA0MakeFloat@@YAPAVAptValue@@M@Z")
 
-class AptBoolean : public AptValue { public: static AptBoolean *Create(bool); };	// retail 0x008996B0, matched as ?Create@AptBoolean@@SAPAV1@_N@Z
+// AptBoolean::Create is retail 0x008996B0.
 
 void AptActionInterpreter::_FunctionAptActionEquals(
 	AptActionInterpreter *interpreter, LocalContextT *)
