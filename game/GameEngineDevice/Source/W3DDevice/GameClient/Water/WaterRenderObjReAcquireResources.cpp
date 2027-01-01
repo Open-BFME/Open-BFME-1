@@ -137,7 +137,7 @@ public:
 	static ChipsetType getChipset(void);
 };
 
-extern "C" void __identifier("?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ")() throw();
+extern "C" void __identifier("?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ")() throw();
 class WaterTracksRenderSystem
 {
 };
@@ -145,7 +145,7 @@ class WaterTracksRenderSystem
 static __forceinline void reAcquireWaterTracks(WaterTracksRenderSystem *sys)
 {
 	union { void (*symbol)(); void (WaterTracksRenderSystem::*member)(void); } call;
-	call.symbol = &__identifier("?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ");
+	call.symbol = &__identifier("?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ");
 	(sys->*call.member)();
 }
 

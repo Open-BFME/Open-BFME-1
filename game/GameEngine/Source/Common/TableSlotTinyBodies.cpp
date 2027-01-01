@@ -438,11 +438,11 @@ extern "C" void __cdecl __identifier( "?loadSetting@WaterRenderObjClass@@IAEXPAU
 {
 	__identifier( "?loadSetting@Rva007A2830WaterRenderObjClass@@IAEXPAUSetting@1@W4Rva007A2830TimeOfDay@@@Z" )();
 }
-extern "C" void __cdecl __identifier( "?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ" )();
+extern "C" void __cdecl __identifier( "?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ" )();
 // ?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ absent-from-retail (only a jump; the retail body is matched under the name called here)
 extern "C" void __cdecl __identifier( "?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ" )()
 {
-	__identifier( "?ReAcquireResources@Rva007AAD20WaterTracksRenderSystem@@QAEXXZ" )();
+	__identifier( "?ReAcquireResources@WaterTracksRenderSystem@@QAEXXZ" )();
 }
 extern "C" void __cdecl __identifier( "?bfmeGo1110A@@YAHPAUBfmeW1110@@@Z" )();
 // ?GetFavoriteSide@@YAHABVPSPlayerStats@@@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
