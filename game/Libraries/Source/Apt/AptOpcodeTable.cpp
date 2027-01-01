@@ -98,6 +98,7 @@ class AptActionInterpreter
 public:
 	struct LocalContextT;
 	static void _FunctionAptActionEnd(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
+	static void _FunctionAptActionWith(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSetTarget(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *, AptActionInterpreter::LocalContextT *);
@@ -209,7 +210,6 @@ void DispatchLiteral008C5840(void *, const char **);
 void bfmeReadAlignedPair8C5A20(BfmeReadPair8C5A20 *, BfmeReadCursor8C5A20 *);
 void rva008CE740(Rva8CE5C0State *, Rva8CE5C0Cursor *);
 void rva8CF1B0ProcessRecord(Rva8CF1B0State *, Rva8CF1B0Cursor *);
-void rva8CE530PopResolve(Rva8CE530State *, Rva8CE530Context *);
 void bfmeAdvanceCursor8CAE00(int *, BfmeCursor8CAE00 *);
 void rva008D16A0Dispatch(Rva008AE770Stack *, Rva008D16A0Context *);
 void rva8CE5C0AppendRecord(Rva8CE5C0State *, Rva8CE5C0Cursor *);
@@ -385,7 +385,7 @@ Op g_Va012D5A68[186] =
 	0,	// 0x91
 	0,	// 0x92
 	0,	// 0x93
-	(Op)&rva8CE530PopResolve,	// 0x94
+	(Op)&AptActionInterpreter::_FunctionAptActionWith,	// 0x94
 	0,	// 0x95
 	(Op)&AptActionInterpreter::_FunctionAptActionPush,	// 0x96
 	0,	// 0x97

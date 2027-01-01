@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionWith(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget2(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionStopDragMovie(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5034,7 +5035,7 @@ void AptActionInterpreter::_FunctionAptActionSetTarget(AptActionInterpreter *int
  value->addRef();
 }
 
-// ?rva8CE530PopResolve@@YAXPAVRva8CE530State@@PAURva8CE530Context@@@Z
+// ?_FunctionAptActionWith@AptActionInterpreter@@SAXPAV1@PAULocalContextT@1@@Z
 // readable Apt pop-and-resolve, retail 0x008CE530 (129 bytes).
 
 void rva8CCCE0ResolveValue(void *first, void *second, Rva8CCCE0Value *value,
@@ -5056,8 +5057,10 @@ struct Rva8CE530Context
 	unsigned int m_fieldC;
 };
 
-void rva8CE530PopResolve(Rva8CE530State *state, Rva8CE530Context *context)
+void AptActionInterpreter::_FunctionAptActionWith(AptActionInterpreter *interpreter, LocalContextT *localContext)
 {
+	Rva8CE530State *state = (Rva8CE530State *)interpreter;
+	Rva8CE530Context *context = (Rva8CE530Context *)localContext;
 	unsigned char *slot = (unsigned char *)(((unsigned int)context->m_field0 + 3) & ~3u);
 	context->m_field0 = (unsigned int)(slot + 4);
 
