@@ -1,109 +1,27 @@
 // cl: /O2 /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("?AddRef@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?Release@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GAptInteger@@UAEPAXI@Z")() throw(...);
-extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
-extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt3C@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt30@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt30@AptInteger@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt20@AptValue@@UAEXH@Z")() throw(...);
-extern "C" void __identifier("?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z")() throw(...);
-extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt08@AptInteger@@UAEXXZ")() throw(...);
-extern "C" void __identifier("?slotAt2C@AptValue@@UAE_NHHH@Z")() throw(...);
-extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
-extern "C" void __identifier("?slotAt0C@AptInteger@@UAEHXZ")() throw(...);
+#include "AptValue/AptString.h"
 
-// RVA 008AB0E0: Apt string property dispatch (__stdcall owner, key; ret 8).
-// The key is hashed through the string-method table Rva008A9710; id 1 returns
-// the owner's name length as a pooled integer (getName + bfmeUtf8Length), ids
-// 2..13 lazily build and cache one native callable (0x24 bytes, ctor 0x00899FC0)
-// per string method -- the landed callbacks 0x008A9E20..0x008AAFD0 (substring,
-// slice, codepoint and string-builder bodies). No symbol names the function,
-// so it keeps the address token. Model: ArrayProperties008BA0B0.cpp (pooled
-// integer and callable caches) and SubstringValue008AAB20.cpp (string handle).
-struct Rva00899560Value;
-struct Rva00899560Pool {
-    int m_capacity, m_count;
-    Rva00899560Value **m_items;
-    template <class T> __forceinline void addPooled(T *v) {
-        int &count = m_count;
-        if (count >= m_capacity) {
-            v->m_flags &= 0xBFFFFFFF;
-            return;
-        }
-        m_items[count] = (Rva00899560Value *)v;
-        ++count;
-    }
-};
-extern Rva00899560Pool *g_rva01337810GcRoots;
-extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
-struct Rva00899560Value {
-    unsigned m_flags;
-    __declspec(dllimport) __forceinline Rva00899560Value(int type) {
-        unsigned flags = (((m_flags & ~0x3f) | type) & 0xF000803F) | 0x8000;
-        m_flags = flags;
-        if (type != 0x1c && type != 0xa) {
-            m_flags = flags | 0x40000000;
-            g_rva01337810GcRoots->addPooled(this);
-        } else
-            m_flags = flags & 0xBFFFFFFF;
-    }
-    static void *operator new(unsigned n) { return Rva008C5D70Alloc(n); }
-#include "Rva00899560ValueSlots.inl"
-};
-struct AptInteger : Rva00899560Value {
-    union {
-        int m_value;
-        AptInteger *m_next;
-    };
-    __declspec(dllimport) __forceinline AptInteger(int x) : Rva00899560Value(7), m_value(x) {}
-	BFME_TABLE_SLOT( tableSlot02, Rva00899560Value, "?slotAt08@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptInteger@@UAEHXZ" )
-	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?getAiFreeToExit@AIUpdateInterface@@UBE?AW4AIFreeToExitType@@PBVObject@@@Z" )
-	BFME_TABLE_SLOT( tableSlot12, Rva00899560Value, "?slotAt30@AptInteger@@UAEXXZ" )
-	BFME_TABLE_SLOT( tableSlot13, Rva00899560Value, "??_GAptInteger@@UAEPAXI@Z" )
-};
-extern "C" AptInteger *__identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A");
-#define Rva013387D0 __identifier("?Rva008D29C0Head@@3PAURva008D29C0Node@@A")
-static __forceinline AptInteger *pooledInteger(int value) {
-    AptInteger *v = Rva013387D0;
-    if (v) {
-        Rva013387D0 = v->m_next;
-        g_rva01337810GcRoots->addPooled(v);
-        v->m_value = value;
-        return v;
-    }
-    return new AptInteger(value);
-}
-
-struct BfmeStringData3AF0 {
-    unsigned short m_refCount, m_length, m_capacity, m_unknown06;
-};
-struct BfmeStringPool3AF0 {
-    void *m_unknown00;
-    void (__cdecl *free)(void *);
-};
-class EAStringC { public: class StringDataC; int bfmeUtf8Length() const; };
-extern EAStringC::StringDataC g_rva012D5298Empty;	// shared empty string block 0x012D5298
-extern BfmeStringPool3AF0 *g_rva01337A30AllocPair;
+// RVA 0x008AB0E0: slot 10 of the AptString table (VA 0x011367C8), the
+// string's member lookup. The key is hashed through the string-method table
+// Rva008A9710; id 1 returns the owner's name length as a pooled integer, ids
+// 2..13 lazily build and cache one native callable (0x24 bytes, constructor
+// 0x00899FC0) per string method: the callbacks 0x008A9E20..0x008AAFD0.
+// The body never reads this. Evidence:
+// targets/game/reverse/identity_evidence/aptvalue-layout.md.
+// The name string. EAStringC's own destructor is not forced inline and this
+// body is too large for the compiler to expand it unasked; retail has it
+// expanded.
 class Rva8CD130String {
 public:
     __forceinline Rva8CD130String() {
-        m_data = (BfmeStringData3AF0 *)&g_rva012D5298Empty;
-        ++m_data->m_refCount;
+        m_data = sharedEmptyString012D5298();
+        ++m_data->refCount;
     }
     __forceinline ~Rva8CD130String() {
-        BfmeStringData3AF0 *old = m_data;
-        if (--old->m_refCount == 0) g_rva01337A30AllocPair->free(old);
+        EAStringData *old = m_data;
+        if (--old->refCount == 0) g_rva01337A30AllocPair->free(old);
     }
-    BfmeStringData3AF0 *m_data;
+    EAStringData *m_data;
 };
 class Rva8CD130Value { public: void getName(Rva8CD130String *output); };
 
@@ -129,9 +47,6 @@ public:
     virtual void slot04();
     unsigned flags;
 };
-struct StringBuffer008AB0E0 { unsigned short field00, field02; char field04[4]; };
-struct String008AB0E0 { StringBuffer008AB0E0 *field00; };
-
 // The twelve string-method callbacks, by retail VA.
 extern "C" void __identifier("?rva008A9E20CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")();
 #define Va00CA9E20 __identifier("?rva008A9E20CodepointStringValue@@YAPAVAptString@@PAVAptValue@@@Z")
@@ -180,18 +95,20 @@ extern Rva008A98B0Releasable *g_rva008A98B0_11;
         cache->flags = (cache->flags & 0xffffc07f) | 0x40; \
         cache->slot00(); \
     } \
-    return cache;
+    return (int)cache;
 
-void *__stdcall Rva008AB0E0StringProperties(Rva8CD130Value *owner, String008AB0E0 *key)
+int AptString::slotAt28(int ownerValue, int keyValue)
 {
+    Rva8CD130Value *owner = (Rva8CD130Value *)ownerValue;
+    const EAStringC *key = (const EAStringC *)keyValue;
     if (owner) {
-        const R4Word *word = Rva008A9710((char *)key->field00 + 8, key->field00->field02);
+        const R4Word *word = Rva008A9710((char *)key->data + 8, key->data->size);
         if (word) {
             switch (word->id) {
             case 1: {
                 Rva8CD130String name;
                 owner->getName(&name);
-                return pooledInteger(((EAStringC *)&name)->bfmeUtf8Length());
+                return (int)AptInteger::createInline(((EAStringC *)&name)->bfmeUtf8Length());
             }
             case 2: CACHED_METHOD(g_rva008A98B0_0, Va00CA9E20)
             case 3: CACHED_METHOD(g_rva008A98B0_1, Va00CA9F70)

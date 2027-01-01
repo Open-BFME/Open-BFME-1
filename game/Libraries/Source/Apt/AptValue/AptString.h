@@ -21,6 +21,7 @@ public:
 	virtual void slotAt08();                    // 0x008A9BE0: onto the free list
 	virtual int slotAt0C();                     // 0x008A9890: zero
 	virtual AptValue *slotAt10(int);            // 0x008A98A0: null
+	virtual int slotAt28(int, int);             // 0x008AB0E0: the string members
 	virtual void slotAt30();                    // 0x008A9B90: onto the free list
 	virtual ~AptString();                       // 0x008A9830, deleting form 0x008A9B60
 
