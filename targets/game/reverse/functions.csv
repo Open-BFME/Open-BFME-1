@@ -123104,12 +123104,10 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?png_set_dither@D3DX@@YGXPAUpng_struct_def@1@PAUpng_color_struct@1@HHPAGH@Z,,0x00A64952,1598,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngrtran.obj
 ?png_set_filter@D3DX@@YGXPAUpng_struct_def@1@HH@Z,,0x00A63288,452,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_set_filter_heuristics@D3DX@@YGXPAUpng_struct_def@1@HHPAN1@Z,,0x00A6344C,527,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
-?png_sig_cmp@D3DX@@YGHPAEII@Z,,0x00A62CF0,75,inputs/vendor/d3dx9/d3dx9.lib,matched,identity-correction=targets/game/reverse/identity_evidence/d3dx9-summer2003-region-ownership.md;vendored=d3dx9-summer2003;member=obj\i386\png.obj;model=claude-opus-5.5;host=JonathanPC
 ?png_write_IHDR@D3DX@@YGXPAUpng_struct_def@1@KKHHHHH@Z,,0x00AAC594,672,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_destroy@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A631A7,225,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_find_filter@D3DX@@YGXPAUpng_struct_def@1@PAUpng_row_info_struct@1@@Z,,0x00AACA99,2693,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?png_write_finish_row@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC870,383,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
-?png_write_init@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A6379F,94,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_row@D3DX@@YGXPAUpng_struct_def@1@PAE@Z,,0x00A62F08,482,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwrite.obj
 ?png_write_start_row@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00AAC1F6,317,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\pngwutil.obj
 ?point@Rva00206100Owner@@QAE?AVRva00206100Point@@H@Z,,0x00206100,61,game/GameEngine/Source/Common/Rva00206100Point.cpp,matched,range-checked point lookup with a fallback at +8; a copy constructor on the returned triple and a read-write barrier in the guarded arm reproduce retail's register use
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??0CCodec_R16F@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A375ED,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??0CCodec_D3DX_R16G16B16@D3DXTex@@QAE@PAUD3DX_BLT@@@Z,,0x00A37B6A,28,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1CCodecYUV@D3DXTex@@UAE@XZ,,0x00A3A72F,39,game/Libraries/Source/D3DX9/CCodecSubclasses1.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_sig_cmp@D3DX@@YGHPAEII@Z,,0x00A62CF0,75,game/Libraries/Source/D3DX9/D3DXPngBatch8.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?png_write_init@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A6379F,94,game/Libraries/Source/D3DX9/D3DXPngBatch8.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
