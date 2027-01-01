@@ -17,7 +17,7 @@ extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() thr
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
+extern "C" void __identifier("?slotAt24@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00899650Zero@@QBEHXZ")() throw(...);
 
 // Opcode 0x49 (0x008C8AC0, 2,954 bytes): compares the two values on top of the
