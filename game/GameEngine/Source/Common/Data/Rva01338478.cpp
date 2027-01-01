@@ -14,7 +14,7 @@
 //   * `?insertRva008A9AB0@Rva008C3B60Node@@QAEXXZ` (RVA 0x008A9AB0) is the
 //     canonical insert: `mov eax,[0x1338478] / mov [ecx+0xc],eax /
 //     mov [0x1338478],ecx`.
-//   * `?bfmeAttach@Bfme5AttachNodeA/B` (RVA 0x008A9B90 / 0x008A9BE0,
+//   * `AptString::slotAt30` / `slotAt08` (RVA 0x008A9B90 / 0x008A9BE0,
 //     game/GameEngine/Source/Common/Bfme5SharedStringAttach.cpp) do the same.
 //
 // So the cell is a `Rva008C3B60Node *` (vptr +0, flags dword +4 with bit
