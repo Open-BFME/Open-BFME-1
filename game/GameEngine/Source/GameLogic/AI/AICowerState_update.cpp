@@ -36,7 +36,7 @@ public:
 class Gen_0026FD20
 {
 public:
-    Int bfmeReady0026FD20() const;
+    Int bfmeReady() const;
 };
 
 class Thing
@@ -60,8 +60,8 @@ class Object : public Thing
 public:
     virtual Drawable *getDrawable() const;
 
-    Bool bfmeGetRecentDamageSource001BFF70( ObjectID *sourceID, UnsignedInt frames ) const;
-    Bool bfmeDamageSourceCanCauseCower001C5D00( Int sourceID ) const;
+    Bool bfmeGetRecentDamageSource( ObjectID *sourceID, UnsignedInt frames ) const;
+    Bool bfmeDamageSourceCanCauseCower( Int sourceID ) const;
 
     unsigned char m_padding[ 0x200 ];
     Gen_0026FD20 *m_ai;
@@ -128,15 +128,15 @@ StateReturnType AICowerState::update()
     {
         Bool canCauseCower = false;
         ObjectID sourceID;
-        if ( owner->bfmeGetRecentDamageSource001BFF70( &sourceID, 4 ) )
-            canCauseCower = owner->bfmeDamageSourceCanCauseCower001C5D00( sourceID );
+        if ( owner->bfmeGetRecentDamageSource( &sourceID, 4 ) )
+            canCauseCower = owner->bfmeDamageSourceCanCauseCower( sourceID );
 
         Gen_0026FD20 *ai = owner->m_ai;
         if ( ai == 0 )
             return STATE_FAILURE;
 
         // The caller consumes AL; the helper returns only zero or one in EAX.
-        if ( canCauseCower && !static_cast<unsigned char>( ai->bfmeReady0026FD20() ) )
+        if ( canCauseCower && !static_cast<unsigned char>( ai->bfmeReady() ) )
         {
             DrawableList drawables;
             Drawable *drawable = owner->getDrawable();

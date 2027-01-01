@@ -8,10 +8,18 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+extern "C" void __identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" )() throw( ... );
+
+// Retail calls the constructor body named here.
 class UpgradeModuleDataSub
 {
 public:
-	UpgradeModuleDataSub();
+	__forceinline void construct()
+	{
+		union { void (*symbol)(); void (UpgradeModuleDataSub::*member)(); } call;
+		call.symbol = &__identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 private:
 	char opaque[0x68];
@@ -53,7 +61,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl CastleUpgradeFieldParse(MultiIniFieldParse &parse);
+// The jump to Rva002D3E00::buildFieldParse, whose address retail passes.
+extern "C" void __identifier( "?j_0000d56c@@YAXXZ" )() throw( ... );
 
 class CastleUpgrade
 {
@@ -70,12 +79,13 @@ ModuleData *CastleUpgrade::friend_newModuleData(INI *ini)
 	{
 		UpgradeModuleDataSub *sub =
 			(UpgradeModuleDataSub *)((char *)data + 8);
-		sub->UpgradeModuleDataSub::UpgradeModuleDataSub();
+		sub->construct();
 		data->CastleUpgradeModuleData::CastleUpgradeModuleData();
 	}
 	else
 		data = 0;
 	if (ini)
-		ini->initFromINIMultiProc(data, &CastleUpgradeFieldParse);
+		ini->initFromINIMultiProc(data,
+			(void (__cdecl *)(MultiIniFieldParse &))&__identifier( "?j_0000d56c@@YAXXZ" ));
 	return (ModuleData *)data;
 }

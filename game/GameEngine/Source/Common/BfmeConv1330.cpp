@@ -4,6 +4,7 @@
 // The lookup below is GameLogic::findObjectByID; GameLogicObjectLookup.h holds
 // the declaration (its body stays in Thing/GameLogicFindObjectByID.cpp).
 #include "Thing/GameLogicObjectLookup.h"
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern "C" void __identifier( "?maxHeightAlongLine@HeightMapOwner006C6910@@QBEMPBUCoord3D@@0@Z" )() throw( ... );
 class BfmeSrcUDB
@@ -28,10 +29,10 @@ float __stdcall bfmeGoUDB(int a, int b)
 	return g_rva01075350;
 }
 
-class BfmeSrcUDC
+class TextureBaseClass
 {
 public:
-	void bfmeCloseUDC();
+	void Release_Ref();
 };
 
 class BfmeHandleCX;
@@ -39,24 +40,24 @@ extern BfmeHandleCX g_bfmeCurrentCZ;
 
 int bfmeGoUDC(void)
 {
-	if ((*reinterpret_cast<BfmeSrcUDC **>(&g_bfmeCurrentCZ))) {
-		(*reinterpret_cast<BfmeSrcUDC **>(&g_bfmeCurrentCZ))->bfmeCloseUDC();
-		(*reinterpret_cast<BfmeSrcUDC **>(&g_bfmeCurrentCZ)) = 0;
+	if ((*reinterpret_cast<TextureBaseClass **>(&g_bfmeCurrentCZ))) {
+		(*reinterpret_cast<TextureBaseClass **>(&g_bfmeCurrentCZ))->Release_Ref();
+		(*reinterpret_cast<TextureBaseClass **>(&g_bfmeCurrentCZ)) = 0;
 	}
 	return 1;
 }
 
-class BfmeSubUDD
+class BfmeThingHD
 {
 public:
-	void *bfmeFindUDD(int key);
+	char *bfmeGoHD(int key);
 };
 
 class BfmeMgrUDD
 {
 public:
 	char m_bfmePad[0x28];
-	BfmeSubUDD *m_bfmeSub;
+	BfmeThingHD *m_bfmeSub;
 };
 
 // Retail 0x012F1028 is EA's `LivingWorldLogic *TheLivingWorldLogic`, defined
@@ -64,7 +65,6 @@ public:
 // BfmeMgrUDD above is this TU's own view of that address, so the read casts.
 class LivingWorldLogic;
 extern LivingWorldLogic *TheLivingWorldLogic;
-extern char g_bfmeDefaultUDD[];
 
 class BfmeThingUDD
 {
@@ -77,10 +77,10 @@ public:
 void *BfmeThingUDD::bfmeGoUDD()
 {
 	int k = m_bfmeKey;
-	BfmeSubUDD *s = ((BfmeMgrUDD *)TheLivingWorldLogic)->m_bfmeSub;
+	BfmeThingHD *s = ((BfmeMgrUDD *)TheLivingWorldLogic)->m_bfmeSub;
 	if (s)
-		return s->bfmeFindUDD(k);
-	return g_bfmeDefaultUDD;
+		return s->bfmeGoHD(k);
+	return &AsciiString::TheEmptyString;
 }
 
 class BfmeRecUDE

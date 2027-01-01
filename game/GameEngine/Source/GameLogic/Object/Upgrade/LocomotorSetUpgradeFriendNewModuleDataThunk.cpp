@@ -8,10 +8,18 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+extern "C" void __identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" )() throw( ... );
+
+// Retail calls the constructor body named here.
 class UpgradeModuleDataSub
 {
 public:
-	UpgradeModuleDataSub();
+	__forceinline void construct()
+	{
+		union { void (*symbol)(); void (UpgradeModuleDataSub::*member)(); } call;
+		call.symbol = &__identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 private:
 	char opaque[0x68];
@@ -53,7 +61,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl LocomotorSetUpgradeFieldParse(MultiIniFieldParse &parse);
+// The jump to Rva001246A0::buildFieldParse, whose address retail passes.
+extern "C" void __identifier( "?j_0004a30e@@YAXXZ" )() throw( ... );
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/LocomotorSetUpgrade.h
 class LocomotorSetUpgrade
@@ -71,12 +80,13 @@ ModuleData *LocomotorSetUpgrade::friend_newModuleData(INI *ini)
 	{
 		UpgradeModuleDataSub *sub =
 			(UpgradeModuleDataSub *)((char *)data + 8);
-		sub->UpgradeModuleDataSub::UpgradeModuleDataSub();
+		sub->construct();
 		data->LocomotorSetUpgradeModuleData::LocomotorSetUpgradeModuleData();
 	}
 	else
 		data = 0;
 	if (ini)
-		ini->initFromINIMultiProc(data, &LocomotorSetUpgradeFieldParse);
+		ini->initFromINIMultiProc(data,
+			(void (__cdecl *)(MultiIniFieldParse &))&__identifier( "?j_0004a30e@@YAXXZ" ));
 	return (ModuleData *)data;
 }

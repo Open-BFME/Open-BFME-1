@@ -32,17 +32,17 @@ struct BfmeRefKB
 	unsigned int m_bfmeBits;
 };
 
-class BfmeOldKB
+class TextureBaseClass
 {
 public:
-	void bfmeRelKB();
+	void Release_Ref();
 };
 
 class BfmeThingKB
 {
 public:
 	void bfmeGoKB(BfmeRefKB *r);
-	BfmeOldKB *m_bfmeOld;
+	TextureBaseClass *m_bfmeOld;
 };
 
 void BfmeThingKB::bfmeGoKB(BfmeRefKB *r)
@@ -50,8 +50,8 @@ void BfmeThingKB::bfmeGoKB(BfmeRefKB *r)
 	if (r) {
 		++*(unsigned short *)&r->m_bfmeBits;
 		if (m_bfmeOld)
-			m_bfmeOld->bfmeRelKB();
-		m_bfmeOld = (BfmeOldKB *)r;
+			m_bfmeOld->Release_Ref();
+		m_bfmeOld = (TextureBaseClass *)r;
 		r->m_bfmeBits |= 0x1000000;
 	}
 }
@@ -74,7 +74,8 @@ char bfmeGoKD(BfmeObjKD **beg, BfmeObjKD **end, char r)
 }
 
 extern "C" __declspec(dllimport) void *__stdcall GetKeyboardLayout(int a);
-unsigned int __stdcall bfmeQueryKE(void *h, int n);
+// The import jump of ImmGetProperty.
+extern "C" void __identifier( "?ji_009f8890@@YAXXZ" )() throw( ... );
 
 class BfmeThingKE
 {
@@ -89,7 +90,7 @@ public:
 void BfmeThingKE::bfmeGoKE()
 {
 	void *h = GetKeyboardLayout(0);
-	unsigned int v = bfmeQueryKE(h, 4);
+	unsigned int v = ((unsigned int (__stdcall *)(void *, int))&__identifier( "?ji_009f8890@@YAXXZ" ))(h, 4);
 	m_bfmeA = (v >> 0x12) & 1;
 	m_bfmeB = (char)((v >> 0x13) & 1);
 }

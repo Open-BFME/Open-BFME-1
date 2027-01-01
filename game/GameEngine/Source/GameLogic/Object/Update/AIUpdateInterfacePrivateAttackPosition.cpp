@@ -37,7 +37,7 @@ class Object {
 public:
  const WeaponSetFlags &getWeaponSetFlags() const;
  Weapon *getCurrentWeapon(WeaponSlotType *slot);
- void setMode(int bit,int value);
+ void setStatusBit(int bit,bool value);
  unsigned char prefix[0x344]; unsigned char flags;
 };
 class PartitionFilter {
@@ -68,8 +68,15 @@ public:
 protected: virtual bool Allow(const Object &) const;
 private: const Object *source; CommandSourceType command; int attackType;
 };
+extern "C" void __identifier( "?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z" )() throw( ... );
 class PartitionManager {
-public: Object *getClosestObject(const Coord3D *,float,int,PartitionFilter *);
+public:
+ __forceinline Object *getClosestObjectBfme(const Coord3D *pos,float range,int calc,PartitionFilter *filters)
+ {
+  union { void (*symbol)(); Object * (PartitionManager::*member)(const Coord3D *,float,int,PartitionFilter *); } call;
+  call.symbol = &__identifier( "?bfmeGo1050D@BfmeC1050@@QAEPAXHHHH@Z" );
+  return (this->*call.member)(pos,range,calc,filters);
+ }
 };
 extern PartitionManager *ThePartitionManager;
 // Retail 0x01075350 is ?g_rva01075350@@3MB (data_rows.csv,
@@ -143,14 +150,14 @@ void AIUpdateInterface::privateAttackPosition(const Coord3D *pos,int maxShots,Co
  if (weapon) {
   volatile float range=weapon->weaponTemplate->continueRange;
   if (range>BfmeBoundaryZero3D) {
-   object->setMode(27,1);
+   object->setStatusBit(27,true);
    Object *victim;
    {
     PartitionFilterSameMapStatus mapFilter(object);
     Rva010956C4AttackFilter attackFilter(object,command);
-    victim=ThePartitionManager->getClosestObject(&localPos,*(float *)&range,0,attackFilter.link(&mapFilter));
+    victim=ThePartitionManager->getClosestObjectBfme(&localPos,*(float *)&range,0,attackFilter.link(&mapFilter));
    }
-   object->setMode(27,0);
+   object->setStatusBit(27,false);
    if (victim) {
     reinterpret_cast<AICommandInterface *>(reinterpret_cast<char *>(this)+0x20)->aiAttackObject(victim,maxShots,command);
     return;

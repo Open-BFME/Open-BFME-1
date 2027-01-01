@@ -9,28 +9,35 @@
 // bytes; that claim is retracted here.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ" )() throw( ... );
 extern "C" void __identifier( "??_GDeflectSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
 
-class DeflectSpecialPowerModuleDataBase
+// Retail calls the constructor body named here.
+class __declspec( novtable ) DeflectSpecialPowerFoldedBase
 {
 public:
-	DeflectSpecialPowerModuleDataBase();
+	__forceinline DeflectSpecialPowerFoldedBase()
+	{
+		union { void (*symbol)(); void (DeflectSpecialPowerFoldedBase::*member)(); } call;
+		call.symbol = &__identifier( "??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 	virtual void moduleDataSlot00() = 0;
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeflectSpecialPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( DeflectSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeflectSpecialPowerFoldedBase )
+	BFME_MODULE_DATA_OWN_SLOTS( DeflectSpecialPowerFoldedBase )
 };
 
-class DeflectSpecialPowerModuleData : public DeflectSpecialPowerModuleDataBase
+class DeflectSpecialPowerModuleData : public DeflectSpecialPowerFoldedBase
 {
 public:
 	DeflectSpecialPowerModuleData();
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, DeflectSpecialPowerModuleDataBase, "??_GDeflectSpecialPowerModuleData@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot00, DeflectSpecialPowerFoldedBase, "??_GDeflectSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 DeflectSpecialPowerModuleData::DeflectSpecialPowerModuleData()

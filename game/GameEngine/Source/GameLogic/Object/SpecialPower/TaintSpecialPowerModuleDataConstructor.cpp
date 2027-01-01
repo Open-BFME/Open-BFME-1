@@ -34,12 +34,19 @@
 // the compiler's own vptr store from the problem. Nothing contrived is needed.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??0RiderChangeContainModuleData@@QAE@XZ" )() throw( ... );
 extern "C" void __identifier( "??_GTaintSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
 
-class BfmeSpecialPowerModuleDataBase
+// Retail calls the constructor body named here.
+class __declspec( novtable ) SpecialPowerFoldedBase
 {
 public:
-	BfmeSpecialPowerModuleDataBase();
+	__forceinline SpecialPowerFoldedBase()
+	{
+		union { void (*symbol)(); void (SpecialPowerFoldedBase::*member)(); } call;
+		call.symbol = &__identifier( "??0RiderChangeContainModuleData@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 	virtual void moduleDataSlot00() = 0;
 
@@ -48,8 +55,8 @@ private:
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerFoldedBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerFoldedBase )
 };
 
 // The width and the zero initialiser are what the bytes show; the real type
@@ -62,7 +69,7 @@ struct BfmeZeroedWord
 	BfmeZeroedWord() { m_value = 0; }
 };
 
-class TaintSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase
+class TaintSpecialPowerModuleData : public SpecialPowerFoldedBase
 {
 public:
 	TaintSpecialPowerModuleData();
@@ -74,7 +81,7 @@ private:
 	unsigned int m_unmodelled_21C;				// +0x21C
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GTaintSpecialPowerModuleData@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot00, SpecialPowerFoldedBase, "??_GTaintSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 // ??0TaintSpecialPowerModuleData@@QAE@XZ

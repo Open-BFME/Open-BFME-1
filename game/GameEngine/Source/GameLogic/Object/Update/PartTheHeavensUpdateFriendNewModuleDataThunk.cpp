@@ -172,7 +172,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl PartTheHeavensUpdateFieldParse(MultiIniFieldParse &parse);
+// The jump to Rva002999B0, whose address retail passes.
+extern "C" void __identifier( "?j_000248a2@@YAXXZ" )() throw( ... );
 
 class PartTheHeavensUpdate
 {
@@ -185,6 +186,6 @@ ModuleData *PartTheHeavensUpdate::friend_newModuleData(INI *ini)
 {
 	PartTheHeavensUpdateModuleData *data = new PartTheHeavensUpdateModuleData;
 	if (ini)
-		ini->initFromINIMultiProc(data, &PartTheHeavensUpdateFieldParse);
+		ini->initFromINIMultiProc(data, (void (__cdecl *)(MultiIniFieldParse &))&__identifier( "?j_000248a2@@YAXXZ" ));
 	return (ModuleData *)data;
 }

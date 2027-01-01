@@ -47,11 +47,11 @@ public:
 
 extern NameKeyGenerator *TheNameKeyGenerator;
 
+extern "C" void __identifier( "?m@Gen_00369fc0@@QAEIXZ" )() throw( ... );
 class Rva00369860State
 {
 public:
 	Rva00369860State();
-	static const FieldParse *getFieldParse();
 
 	char m_unreconstructed00[ 0x10 ];
 	AsciiString m_name;
@@ -80,7 +80,7 @@ extern class AttributeModifierDefinitionStore *TheAttributeModifierDefinitionSto
 void parseModifierListDefinition( INI *ini )
 {
 	register Rva00369860State *state = new Rva00369860State;
-	const FieldParse *fields = Rva00369860State::getFieldParse();
+	const FieldParse *fields = ((const FieldParse *(*)())&__identifier( "?m@Gen_00369fc0@@QAEIXZ" ))();
 	const char *name = ini->getNextToken( 0 );
 
 	{

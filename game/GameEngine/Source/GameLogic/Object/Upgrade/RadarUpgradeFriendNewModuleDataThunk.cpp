@@ -8,10 +8,18 @@ class ModuleData;
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 
+extern "C" void __identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" )() throw( ... );
+
+// Retail calls the constructor body named here.
 class UpgradeModuleDataSub
 {
 public:
-	UpgradeModuleDataSub();
+	__forceinline void construct()
+	{
+		union { void (*symbol)(); void (UpgradeModuleDataSub::*member)(); } call;
+		call.symbol = &__identifier( "??0ArmorUpgradeModuleData@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 private:
 	char opaque[0x68];
@@ -54,7 +62,8 @@ public:
 		void (__cdecl *buildFieldParse)(MultiIniFieldParse &));
 };
 
-extern "C" void __cdecl RadarUpgradeFieldParse(MultiIniFieldParse &parse);
+// The jump to Rva002D7A70::buildFieldParse, whose address retail passes.
+extern "C" void __identifier( "?j_00029f41@@YAXXZ" )() throw( ... );
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/RadarUpgrade.h
 class RadarUpgrade
@@ -72,12 +81,13 @@ ModuleData *RadarUpgrade::friend_newModuleData(INI *ini)
 	{
 		UpgradeModuleDataSub *sub =
 			(UpgradeModuleDataSub *)((char *)data + 8);
-		sub->UpgradeModuleDataSub::UpgradeModuleDataSub();
+		sub->construct();
 		data->RadarUpgradeModuleData::RadarUpgradeModuleData();
 	}
 	else
 		data = 0;
 	if (ini)
-		ini->initFromINIMultiProc(data, &RadarUpgradeFieldParse);
+		ini->initFromINIMultiProc(data,
+			(void (__cdecl *)(MultiIniFieldParse &))&__identifier( "?j_00029f41@@YAXXZ" ));
 	return (ModuleData *)data;
 }

@@ -24,12 +24,19 @@
 // all; see the note on Taint's constructor.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
+extern "C" void __identifier( "??0RiderChangeContainModuleData@@QAE@XZ" )() throw( ... );
 extern "C" void __identifier( "??_GCloudBreakSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
 
-class BfmeSpecialPowerModuleDataBase
+// Retail calls the constructor body named here.
+class __declspec( novtable ) SpecialPowerFoldedBase
 {
 public:
-	BfmeSpecialPowerModuleDataBase();
+	__forceinline SpecialPowerFoldedBase()
+	{
+		union { void (*symbol)(); void (SpecialPowerFoldedBase::*member)(); } call;
+		call.symbol = &__identifier( "??0RiderChangeContainModuleData@@QAE@XZ" );
+		(this->*call.member)();
+	}
 
 	virtual void moduleDataSlot00() = 0;
 
@@ -38,8 +45,8 @@ private:
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BfmeSpecialPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( BfmeSpecialPowerModuleDataBase )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SpecialPowerFoldedBase )
+	BFME_MODULE_DATA_OWN_SLOTS( SpecialPowerFoldedBase )
 };
 
 // Width and zero initialiser are what the bytes show; the real type name is not
@@ -52,7 +59,7 @@ struct BfmeZeroedWord
 	BfmeZeroedWord() { m_value = 0; }
 };
 
-class CloudBreakSpecialPowerModuleData : public BfmeSpecialPowerModuleDataBase
+class CloudBreakSpecialPowerModuleData : public SpecialPowerFoldedBase
 {
 public:
 	CloudBreakSpecialPowerModuleData();
@@ -64,7 +71,7 @@ private:
 	float m_objectSpacing;						// +0x21C
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, BfmeSpecialPowerModuleDataBase, "??_GCloudBreakSpecialPowerModuleData@@UAEPAXI@Z" )
+	BFME_TABLE_SLOT( moduleDataSlot00, SpecialPowerFoldedBase, "??_GCloudBreakSpecialPowerModuleData@@UAEPAXI@Z" )
 };
 
 // ??0CloudBreakSpecialPowerModuleData@@QAE@XZ
