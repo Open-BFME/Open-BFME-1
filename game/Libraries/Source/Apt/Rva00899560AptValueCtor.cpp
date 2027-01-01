@@ -76,19 +76,6 @@ Rva00899670SizedDeleting::~Rva00899670SizedDeleting()
 {
 }
 
-class Rva008A11A0SizedDeleting : public Rva00899560Value
-{
-public:
-	virtual ~Rva008A11A0SizedDeleting();
-
-private:
-	char m_pad[4];
-};
-
-Rva008A11A0SizedDeleting::~Rva008A11A0SizedDeleting()
-{
-}
-
 class Rva008A4C90SizedDeleting : public Rva00899560Value
 {
 public:
