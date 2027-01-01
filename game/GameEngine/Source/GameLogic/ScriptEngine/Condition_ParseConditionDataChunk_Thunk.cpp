@@ -144,13 +144,8 @@ public:
 
 extern ScriptEngine *TheScriptEngine;
 
-class MemoryPoolObject
-{
-public:
-	virtual ~MemoryPoolObject();
-};
-
-class Condition : public MemoryPoolObject
+// Condition has its own single-slot table at VA 0x010E84DC (ConditionDestructor.cpp).
+class Condition
 {
 public:
 	virtual ~Condition();

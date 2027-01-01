@@ -147,14 +147,7 @@ const FieldParse TerrainType::m_terrainTypeFieldParseTable[] = {
 //-------------------------------------------------------------------------------------------------
 // Retail's constructor, including BFME's terrain-class vector and tail member,
 // is defined in TerrainTypeCtor.cpp (RVA 0x000A82F0).
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// ??1TerrainType@@ present-unmatched
-TerrainType::~TerrainType( void )
-{
-
-}  // end ~TerrainType
+// Bfme5MultiMemberVectorDtors.cpp supplies the 147-byte destructor at RVA 0x000A83D0.
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
