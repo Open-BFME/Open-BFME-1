@@ -191,6 +191,7 @@ NetDisconnectKeepAliveCommandMsg::NetDisconnectKeepAliveCommandMsg() : NetComman
 class NetDisconnectPlayerCommandMsg : public NetCommandMsg
 {
 public:
+	virtual ~NetDisconnectPlayerCommandMsg();
 	NetDisconnectPlayerCommandMsg();
 	UnsignedInt getDisconnectFrame();
 	void setDisconnectFrame(UnsignedInt v);
