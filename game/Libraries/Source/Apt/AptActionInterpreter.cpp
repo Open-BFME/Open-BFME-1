@@ -851,6 +851,7 @@ public:
 	};
 
 	static void _FunctionAptActionEnd(AptActionInterpreter *interpreter, LocalContextT *context);
+	static void _FunctionAptActionNewMethod(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionNewObject(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionWith(AptActionInterpreter *interpreter, LocalContextT *context);
 	static void _FunctionAptActionSetTarget(AptActionInterpreter *interpreter, LocalContextT *context);
@@ -5618,8 +5619,10 @@ void AptActionInterpreter::_FunctionAptActionNewObject(AptActionInterpreter *int
 
 struct Rva008D1540Context { void *m_unknown00; void *m_unknown04; void *m_scope08; };
 
-void rva008D1540ConvertPairDispatch(Rva8D0D80State *state, Rva008D1540Context *context)
+void AptActionInterpreter::_FunctionAptActionNewMethod(AptActionInterpreter *interpreter, LocalContextT *localContext)
 {
+	Rva8D0D80State *state = (Rva8D0D80State *)interpreter;
+	Rva008D1540Context *context = (Rva008D1540Context *)localContext;
     Rva8CD130Value *under = (Rva8CD130Value *)state->m_stack[state->m_count - 2];
     Rva8CD130Value *number = (Rva8CD130Value *)state->m_stack[state->m_count - 3];
     Rva8CD130Value *top = (Rva8CD130Value *)state->m_stack[state->m_count - 1];
