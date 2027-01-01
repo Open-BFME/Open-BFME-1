@@ -926,31 +926,10 @@ void AudioManager::refreshCachedVariables()
 // at RVA 0x0069FA00. Retail locks the manager and uses bfmeGenerateFilename.
 
 //-------------------------------------------------------------------------------------------------
-Bool AudioManager::isMusicAlreadyLoaded(void) const
-{
-	const AudioEventInfo *musicToLoad = NULL;
-	AudioEventInfoHash::const_iterator it;
-	for (it = m_allAudioEventInfo.begin(); it != m_allAudioEventInfo.end(); ++it) {
-		if (it->second) {
-			const AudioEventInfo *aet = it->second;
-			if (aet->m_soundType == AT_Music) {
-				musicToLoad = aet;
-			}
-		}
-	}
-
-	if (!musicToLoad) {
-		return FALSE;
-	}
-
-	AudioEventRTS aud;
-	aud.setAudioEventInfo(musicToLoad);
-	aud.generateFilename();
-
-	AsciiString astr = aud.getFilename();
-
-	return (TheFileSystem->doesFileExist(astr.str()));
-}
+// AudioManager_isMusicAlreadyLoaded.cpp owns the 456-byte BFME implementation
+// at RVA 0x006AC1A0. It retains the first eligible music event.
+// Keep the const iterator increment matched here at 0x007A51E0.
+template AudioEventInfoHash::const_iterator &AudioEventInfoHash::const_iterator::operator++();
 
 //-------------------------------------------------------------------------------------------------
 // ?findAllAudioEventsOfType@AudioManager@@ present-unmatched
