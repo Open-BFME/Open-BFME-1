@@ -13111,7 +13111,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Compact@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAI00@Z,,0x00A094BE,284,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Compact@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI00@Z,,0x00A09B90,246,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?CompactArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A7286B,247,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?CompactInstructions@CProgram@D3DXShader@@IAEJXZ,,0x00A6C603,93,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactLiterals@CProgram@D3DXShader@@AAEJPAI00@Z,,0x00A6DCEF,650,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactLiterals_Remap@CProgram@D3DXShader@@AAEJPAI0I@Z,,0x00A6DC6B,132,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?CompactOutputs@CProgram@D3DXShader@@IAEJXZ,,0x00A725E6,645,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -17205,7 +17204,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ReorderFaceData@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAI0@Z,,0x00A10319,249,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ReorderInstructions@CProgram@D3DXShader@@AAEJIPAI0@Z,,0x00A6DA88,393,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?ReorderInstructions@CProgram@D3DXShader@@IAEJXZ,,0x00A77C49,826,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?ReorderInstructions_ComputeDependency@CProgram@D3DXShader@@AAEXPAVCInstruction@2@PAIPAHI@Z,,0x00A6DA0A,126,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?ReorderNeighborData@@YGJPAIPAKK@Z,,0x00A04B48,160,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ReorderVertexData@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAIPAE@Z,,0x00A0FAD4,367,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?ReorderVertexData@?$GXTri3Mesh@I$0A@$0?0@@AAEJPAIPAE@Z,,0x00A101C8,337,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173637,3 +173635,5 @@ uw_00c5a979,,0x00C5A979,25,game/Libraries/Source/shroudmanager/shroudmanager_dat
 ?Write@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABF056,103,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Reduce@CTReorderInstructions@D3DXShader@@IAEJXZ,,0x00ABF789,107,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Read@CTReorderInstructions@D3DXShader@@IAEXII@Z,,0x00ABEFE4,114,game/Libraries/Source/D3DX9/CTReorderCompilerLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?CompactInstructions@CProgram@D3DXShader@@IAEJXZ,,0x00A6C603,93,game/Libraries/Source/D3DX9/CProgramAndPSLegacyBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ReorderInstructions_ComputeDependency@CProgram@D3DXShader@@AAEXPAVCInstruction@2@PAIPAHI@Z,,0x00A6DA0A,126,game/Libraries/Source/D3DX9/CProgramAndPSLegacyBatch.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
