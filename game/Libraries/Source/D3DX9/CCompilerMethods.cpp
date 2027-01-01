@@ -60,11 +60,18 @@ namespace D3DXShader
 	{
 	public:
 		unsigned int m_u00;             // +0x00
-		unsigned char m_pad04[0x0c];    // +0x04
+		unsigned char m_pad04[0x04];    // +0x04
+		unsigned int m_u08;             // +0x08
+		unsigned char m_pad0c[0x04];    // +0x0c
 		unsigned int m_u10;             // +0x10
-		unsigned char m_pad14[0x0c];    // +0x14
+		unsigned int m_u14;             // +0x14
+		unsigned char m_pad18[0x08];    // +0x18
 		double m_d20;                   // +0x20
-		unsigned char m_pad28[0x3c];    // +0x28
+		unsigned char m_pad28[0x10];    // +0x28
+		unsigned int m_u38;             // +0x38
+		unsigned char m_pad3c[0x14];    // +0x3c
+		unsigned int m_u50;             // +0x50
+		unsigned char m_pad54[0x10];    // +0x54
 		unsigned int m_uSemantic;       // +0x64
 		unsigned int m_u68;             // +0x68
 	};
@@ -76,6 +83,12 @@ namespace D3DXShader
 		unsigned int m_uNumVars;        // +0x08
 		unsigned char m_pad0C[0x08];    // +0x0c
 		CVar** m_ppVars;                // +0x14
+		unsigned char m_pad18[0xa4];    // +0x18
+		CTErrors* m_pErrors;            // +0xbc
+
+	private:
+	protected:
+		long __cdecl Warning(CNode* pNode, unsigned int uCode, const char* szFormat, ...);
 	};
 
 	class CCompiler
@@ -250,6 +263,34 @@ namespace D3DXShader
 			pVar->m_u00 |= pFlags[i];
 		}
 		delete[] pFlags;
+		return 0;
+	}
+
+	long __cdecl CProgram::Warning(CNode* pNode, unsigned int uCode, const char* szFormat, ...)
+	{
+		char szBuf[256];
+		va_list ap;
+		va_start(ap, szFormat);
+		_vsnprintf(szBuf, sizeof(szBuf), szFormat, ap);
+		va_end(ap);
+		szBuf[sizeof(szBuf) - 1] = 0;
+		D3DXTOKEN* pTok = 0;
+		if (pNode)
+		{
+			switch (pNode->m_type)
+			{
+			case 3:
+				pTok = (D3DXTOKEN*)((unsigned char*)pNode + 0x10);
+				break;
+			case 6:
+				pTok = (D3DXTOKEN*)((unsigned char*)pNode->m_p14 + 0x10);
+				break;
+			case 13:
+				pTok = &pNode->m_token;
+				break;
+			}
+		}
+		m_pErrors->Warning(pTok, uCode, "%s", szBuf);
 		return 0;
 	}
 }
