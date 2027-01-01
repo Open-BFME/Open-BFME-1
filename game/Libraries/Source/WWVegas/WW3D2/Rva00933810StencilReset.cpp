@@ -9,7 +9,7 @@ public:
 	static bool Has_Stencil(void);
 };
 
-int g_bfmeFirstEB;
+extern int g_bfmeFirstEB;
 int g_bfmeSecondEB;
 int g_bfmeThirdEB;
 int g_bfmeFourthEB;
