@@ -16416,7 +16416,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Multiply@Matrix4D@@QAEAAV1@ABV1@0@Z,0x00019bfa,0x007e6950,534,game/Libraries/Source/math/MathMatrix4D.cpp,matched,
 ?MultiplyInternalFPF@@YAXPAUInternalFPF@@00@Z,,0x00879C80,725,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark MultiplyInternalFPF; named DoEmFloatIteration caller and full switch-carved725B extent; BFME-2 donor3f2d993a9762 NaN receiver and ordered extra-bit OR close4byte bank residue;24relocs; native existing helper identities retained;model=gpt-6.1-sol;host=ymo-workstation
 ?Munge_Render_Obj_Name@@YAXPADPBDMHPAUStrView008FED30@@2H@Z,,0x008FED30,90,game/Libraries/Source/WWVegas/WW3D2/MungeRenderObjName.cpp,matched,clean render object key formatting with retail sentinels
-?MutuallyExclusive@CProgram@D3DXShader@@AAEHIHIH@Z,,0x00A6E8BB,179,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?MyIPAddress@@YAKH@Z,,0x00885680,178,game/Libraries/Source/WWVegas/WWDownload/MyIPAddress.cpp,matched,WWDownload FTP.CPP MyIPAddress identity from vendor body and getsockname hostname fallback loopback filter
 ?NAMEKEY@@YA?AW4NameKeyType@@ABVAsciiString@@@Z,,0x000A3AB0,44,game/GameEngine/Source/Common/NameKeyHelperThunk.cpp,matched,Open-BFME5 clean C++ NAMEKEY AsciiString helper
 ?NAMEKEY@@YA?AW4NameKeyType@@PBD@Z,,0x000B9810,17,game/GameEngine/Source/Common/RTS/Player.cpp,matched,clean C++ replaces the naked dump
@@ -24012,7 +24011,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?VariableExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A80D2A,288,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?VectorType@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82FFA,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Vectorize@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIIHH00@Z,,0x00A495A2,149,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?Vectorize@CProgram@D3DXShader@@IAEJXZ,,0x00A7B93D,196,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?VectorizeBase@CCompiler@D3DXShader@@IAEJW4_D3DXTYPE_TEMPLATE@2@IIKPAII1PAVCNode@2@1@Z,,0x00A45417,352,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeDefaults@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A45577,321,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeLeft@CProgram@D3DXShader@@IAEJXZ,,0x00A74595,3353,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?PushUsageType@CParse@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A7F1B1,138,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?CombineUsages@CParse@D3DXShader@@IAEJPAVCNode@2@0@Z,,0x00A7C059,139,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?MakeTypeConst@CParse@D3DXShader@@IAEJPAVCNode@2@H@Z,,0x00A7BFC6,147,game/Libraries/Source/D3DX9/CParseMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?MutuallyExclusive@CProgram@D3DXShader@@AAEHIHIH@Z,,0x00A6E8BB,179,game/Libraries/Source/D3DX9/CProgramBatch3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Vectorize@CProgram@D3DXShader@@IAEJXZ,,0x00A7B93D,196,game/Libraries/Source/D3DX9/CProgramBatch3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
