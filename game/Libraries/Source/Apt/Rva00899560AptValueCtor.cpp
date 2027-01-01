@@ -13,7 +13,7 @@ extern "C" void __identifier("?slotAt08@AptValue@@UAEXXZ")() throw(...);
 extern "C" void __identifier("?returnFalse@Rva00891890Object@@QAE_NHHH@Z")() throw(...);
 extern "C" void __identifier("?slotAt14@AptValue@@UAE_NXZ")() throw(...);
 extern "C" void __identifier("?slotAt18@AptValue@@UAEHXZ")() throw(...);
-extern "C" void __identifier("?value@Rva00891850Zero@@QBEHXZ")() throw(...);
+extern "C" void __identifier("?slotAt1C@AptValue@@UAEHXZ")() throw(...);
 extern "C" void __identifier("?value@Rva00891870False@@QBE_NXZ")() throw(...);
 
 // Open-BFME7: Apt script value base constructor (118 B): stores the type in

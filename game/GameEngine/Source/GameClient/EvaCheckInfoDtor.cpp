@@ -20,7 +20,7 @@ extern "C" void __identifier( "?invoke@Rva0089A7E0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?invoke@Rva0089A7F0@@QAEXXZ" )() throw( ... );
 extern "C" void __identifier( "?value@Rva0089A7D0True@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?field@Rva0089A7B0FieldAddress@@QAEPAHXZ" )() throw( ... );
-extern "C" void __identifier( "?value@Rva00891850Zero@@QBEHXZ" )() throw( ... );
+extern "C" void __identifier( "?slotAt1C@AptValue@@UAEHXZ" )() throw( ... );
 extern "C" void __identifier( "?body@Rva00891860Body@@QAEXH@Z" )() throw( ... );
 extern "C" void __identifier( "?value@Rva0089A7C0True@@QBE_NXZ" )() throw( ... );
 extern "C" void __identifier( "?rva008D2AA0@Rva89A6E0Derived@@QAEHHH@Z" )() throw( ... );
@@ -104,7 +104,7 @@ public:
 	BFME_TABLE_SLOT( memoryPoolObjectSlot04, MemoryPoolObject, "?invoke@Rva0089A7F0@@QAEXXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot05, MemoryPoolObject, "?value@Rva0089A7D0True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot06, MemoryPoolObject, "?field@Rva0089A7B0FieldAddress@@QAEPAHXZ" )
-	BFME_TABLE_SLOT( memoryPoolObjectSlot07, MemoryPoolObject, "?value@Rva00891850Zero@@QBEHXZ" )
+	BFME_TABLE_SLOT( memoryPoolObjectSlot07, MemoryPoolObject, "?slotAt1C@AptValue@@UAEHXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot08, MemoryPoolObject, "?body@Rva00891860Body@@QAEXH@Z" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot09, MemoryPoolObject, "?value@Rva0089A7C0True@@QBE_NXZ" )
 	BFME_TABLE_SLOT( memoryPoolObjectSlot10, MemoryPoolObject, "?rva008D2AA0@Rva89A6E0Derived@@QAEHHH@Z" )
