@@ -21,3 +21,8 @@ bool AptObject::slotAt14()
 {
 	return true;
 }
+
+int AptObject::slotAt18()
+{
+	return (int)&m_members;
+}

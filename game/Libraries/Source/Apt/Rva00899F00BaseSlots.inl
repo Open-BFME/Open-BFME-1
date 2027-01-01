@@ -2,7 +2,7 @@
 	BFME_TABLE_SLOT( tableSlot03, Rva00899560Value, "?slotAt0C@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot04, Rva00899560Value, "?slotAt10@AptObject@@UAEPAVAptValue@@H@Z" )
 	BFME_TABLE_SLOT( tableSlot05, Rva00899560Value, "?slotAt14@AptObject@@UAE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot06, Rva00899560Value, "?field@Rva00899490FieldAddress@@QAEPAHXZ" )
+	BFME_TABLE_SLOT( tableSlot06, Rva00899560Value, "?slotAt18@AptObject@@UAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot07, Rva00899560Value, "?getBit8@Rva008993E0Owner@@QAEHXZ" )
 	BFME_TABLE_SLOT( tableSlot08, Rva00899560Value, "?setBit8@Rva008993E0Owner@@QAEXH@Z" )
 	BFME_TABLE_SLOT( tableSlot09, Rva00899560Value, "?value@Rva008994A0True@@QBE_NXZ" )
