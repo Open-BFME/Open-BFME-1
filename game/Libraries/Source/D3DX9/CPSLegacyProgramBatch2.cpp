@@ -19,6 +19,8 @@ namespace D3DXShader
 		unsigned int m_uComp;           // +0x10
 		unsigned char m_pad14[0x24];
 		unsigned int m_uOrigin;         // +0x38
+		unsigned char m_pad3c[0x2c];
+		unsigned int m_uSemantic;       // +0x68
 	};
 
 	class CInstruction
@@ -45,6 +47,9 @@ namespace D3DXShader
 		virtual ~CProgram();
 	protected:
 		long Error(CNode* pNode, unsigned int uCode, const char* szFmt, ...);
+		long RemoveDeadCode();
+		long CompactArguments();
+		long CompactInstructions();
 	};
 
 	class CShaderProgram : public CProgram
@@ -62,11 +67,19 @@ namespace D3DXShader
 		unsigned int m_uOutputPool;             // +0x88
 		unsigned char m_pad8c[0x34];            // +0x8c
 		unsigned int m_uVersion;                // +0xc0
-		unsigned char m_padC4[0x114];           // +0xc4
+		unsigned char m_padC4[0x18];            // +0xc4
+		unsigned int m_uCurInst;                // +0xdc
+		CInstruction* m_pCurInst;               // +0xe0
+		unsigned char m_padE4[0x54];            // +0xe4
+		unsigned int m_u138;                    // +0x138
+		unsigned char m_pad13c[0x9c];           // +0x13c
 
 	protected:
+		long Emit(unsigned long uToken);
 		long EmitInst(unsigned long uToken);
 		long ValidateInst();
+		long ConstrainPorts();
+		long Reset();
 	};
 
 	class CPSLegacyProgram : public CShaderProgram
@@ -86,8 +99,21 @@ namespace D3DXShader
 		int CheckDependents(CInstruction* pInst, unsigned int uDepth);
 		int HasWriteMask(CInstruction* pInst);
 		unsigned int RegReassign(CInstruction** ppInsts, unsigned int uStart, unsigned int uEnd, unsigned int uOldArg, CArgument* pNewArg, int& bChanged);
+		long FixUpOrigins();
+		int IsDependentOnPhase2(CInstruction* pInst);
+		unsigned int EnumerateCombos();
+		long FetchInstructions(CInstruction* pInst, CInstruction** ppOut, unsigned int* puCount);
+		long InitZs();
+		long UpPropZ(CInstruction** ppInsts, unsigned int uCount, unsigned int uIndex);
 
 		long EmitPhase(CInstruction** ppInsts, unsigned int uCount);
+	};
+
+	class CPSProgram : public CShaderProgram
+	{
+	protected:
+		virtual long Constrain();
+		long Unswizzle();
 	};
 
 	long CPSLegacyProgram::EmitInstructions()
@@ -196,5 +222,47 @@ namespace D3DXShader
 			}
 		}
 		return uLast;
+	}
+
+	long CPSProgram::Constrain()
+	{
+		long hr = ConstrainPorts();
+		if (hr < 0)
+		{
+			return hr;
+		}
+		Reset();
+		unsigned int uCount = m_uInstCount;
+		for (unsigned int i = 0; i < uCount; ++i)
+		{
+			CInstruction* pInst = m_ppInsts[i];
+			m_pCurInst = pInst;
+			m_uCurInst = i;
+			if ((pInst->m_uOp & 0xfff00000) != 0)
+			{
+				hr = Unswizzle();
+				if (hr < 0)
+				{
+					return hr;
+				}
+			}
+		}
+		hr = RemoveDeadCode();
+		if (hr < 0)
+		{
+			return hr;
+		}
+		hr = CompactArguments();
+		if (hr < 0)
+		{
+			return hr;
+		}
+		hr = CompactInstructions();
+		if (hr < 0)
+		{
+			return hr;
+		}
+		Reset();
+		return 0;
 	}
 }

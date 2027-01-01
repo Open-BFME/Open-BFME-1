@@ -13123,7 +13123,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ConditionalExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@00@Z,,0x00A81079,938,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Configure_Material@MeshMatDescClass@@IAEXPAVVertexMaterialClass@@H_N@Z,,0x00929A70,89,game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,matched,zh-sweep exact-unique placement in unclaimed .text
 ?ConnectToServer@Cftp@@QAEJPBD@Z,,0x00885B50,562,game/Libraries/Source/WWVegas/WWDownload/CftpConnectToServer.cpp,matched,object-symbol=?ConnectToServer@Rva00884Ftp@@QAEJPBD@Z;ZH twin;direct Winsock thunk calls;BFME FTP status path
-?Constrain@CPSProgram@D3DXShader@@MAEJXZ,,0x00A94E9D,118,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?ConstrainPorts@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB83A6,1145,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?ConstructBigCommandPacketList@NetPacket@@SA?AV?$list@PAVNetPacket@@V?$allocator@PAVNetPacket@@@_STL@@@_STL@@PAVNetCommandRef@@@Z,,0x006814B0,725,game/GameEngine/Source/GameNetwork/NetPacket_ConstructBigCommandPacketList.cpp,matched,campaign=luna36h-20260907;lane=xfer;public static factory ABI;BFME NetCommandRef +0 layout and wrapper/packet/list lifetime flow proven;typed STL helpers exact run=20260907T092206Z-096615aa0856
 ?Contains@AABoxClass@@QBE_NABVVector3@@@Z,,0x008DDA80,139,game/Libraries/Source/WWVegas/WWMath/gridcull.cpp,matched,
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?png_write_PLTE@D3DX@@YGXPAUpng_struct_def@1@PAUpng_color_struct@1@K@Z,,0x00AAC166,144,game/Libraries/Source/D3DX9/D3DXPngBatch7.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_write_flush@D3DX@@YGXPAUpng_struct_def@1@@Z,,0x00A63101,166,game/Libraries/Source/D3DX9/D3DXPngBatch7.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?png_write_filtered_row@D3DX@@YGXPAUpng_struct_def@1@PAE@Z,,0x00AAC9EF,170,game/Libraries/Source/D3DX9/D3DXPngBatch7.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Constrain@CPSProgram@D3DXShader@@MAEJXZ,,0x00A94E9D,118,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
