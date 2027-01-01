@@ -24,13 +24,14 @@ public:
     UINT_IDX m_cFaces;
     UINT_IDX m_cArg;
     unsigned long m_padB;
-    unsigned char* m_p2;
+    unsigned long* m_p2;
 
     CMeshStatus(
         GXTri3Mesh<UINT_IDX, b16BitIndex, UNUSED>* pMesh,
         NeighborInfo<UINT_IDX>* pNeighborInfo,
         UINT_IDX cArg);
     UINT_IDX IFindInitialFace();
+    void MarkAsProcessed(UINT_IDX iFace);
 
 private:
     void RemoveElement(UINT_IDX iFace);
@@ -72,6 +73,25 @@ void CMeshStatus<UINT_IDX, b16BitIndex, UNUSED>::PrependElement(UINT_IDX iFace) 
 }
 
 template <class UINT_IDX, int b16BitIndex, int UNUSED>
+void CMeshStatus<UINT_IDX, b16BitIndex, UNUSED>::MarkAsProcessed(UINT_IDX iFace) {
+    UINT_IDX iIdx = iFace - m_iFaceOffset;
+    m_rgFaceStatus[iIdx].m_bProcessed = 1;
+    RemoveElement(iIdx);
+    UINT_IDX* pNeighbors = &((UINT_IDX*)m_pNeighborInfo)[iFace * 3];
+    for (unsigned int i = 0; i < 3; i++) {
+        UINT_IDX iNeighbor = pNeighbors[i];
+        if (iNeighbor != (UINT_IDX)UNUSED) {
+            if (!m_rgFaceStatus[iNeighbor - m_iFaceOffset].m_bProcessed) {
+                DecrementCount(iNeighbor);
+            }
+        }
+    }
+    if (m_p2) {
+        m_p2[iIdx] = (unsigned long)-1;
+    }
+}
+
+template <class UINT_IDX, int b16BitIndex, int UNUSED>
 void CMeshStatus<UINT_IDX, b16BitIndex, UNUSED>::DecrementCount(UINT_IDX iFace) {
     UINT_IDX iIdx = iFace - m_iFaceOffset;
     RemoveElement(iIdx);
@@ -91,3 +111,5 @@ template unsigned short CMeshStatus<unsigned short, 1, 0xFFFF>::IFindInitialFace
 template void CMeshStatus<unsigned int, 0, -1>::DecrementCount(unsigned int);
 template void CMeshStatus<unsigned short, 1, 0xFFFF>::DecrementCount(unsigned short);
 template void CMeshStatus<unsigned int, 0, -1>::PrependElement(unsigned int);
+template void CMeshStatus<unsigned short, 1, 0xFFFF>::PrependElement(unsigned short);
+template void CMeshStatus<unsigned int, 0, -1>::MarkAsProcessed(unsigned int);
