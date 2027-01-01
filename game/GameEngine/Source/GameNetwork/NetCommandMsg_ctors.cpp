@@ -112,7 +112,7 @@ void NetCommandMsg::attach()
 	++m_referenceCount;
 }
 
-NetCommandMsg::NetCommandMsg()
+inline NetCommandMsg::NetCommandMsg()
 {
 	m_executionFrame = -1;
 	m_id = 0;

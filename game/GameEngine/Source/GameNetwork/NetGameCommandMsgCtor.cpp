@@ -25,10 +25,8 @@ enum NetCommandType
 class NetCommandMsg
 {
 public:
-	// Defined in-class, so it is implicitly inline: retail inlines this base ctor
-	// into the derived ctor below, but the out-of-line copy is already matched at
-	// 0x006735D0 in NetCommandMsg_ctors.cpp. An in-class body gives the inlining
-	// without emitting a second external definition of the same mangled name.
+	// Retail inlines the base constructor here. MSVC also emits the same
+	// 37-byte inline copy as NetCommandMsg_ctors.cpp (RVA 0x006735D0).
 	NetCommandMsg()
 	{
 		m_executionFrame = -1;
