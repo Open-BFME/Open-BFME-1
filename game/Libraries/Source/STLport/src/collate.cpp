@@ -1,8 +1,9 @@
 // cl: /O2 /G6 /GR /EHsc /MD /DNDEBUG /DWIN32 /D_WINDOWS /D_MBCS /D_STLP_USE_STATIC_LIB /D_STLP_NO_FORCE_INSTANTIATE /D_STLP_NO_EXCEPTIONS
 // stlport
-// STLport 4.6 src/collate.cpp (STLport-4.6.tar.gz), unmodified below this
-// header. Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
+// STLport 4.6 src/collate.cpp (STLport-4.6.tar.gz).
+// Donor copy: BFME2-Rebuild vendor/stlport-4.6/src at d4b755ce.
 /*
+ * Modified for Open-BFME-1 to omit the duplicate wide do_transform definition.
  * Copyright (c) 1999
  * Silicon Graphics Computer Systems, Inc.
  *
@@ -62,12 +63,8 @@ collate<wchar_t>::do_compare(const wchar_t* low1, const wchar_t* high1,
   return __lexicographical_compare_3way(low1, high1, low2, high2);
 }
 
-
-wstring
-collate<wchar_t>::do_transform(const wchar_t* low, const wchar_t* high) const
-{
-  return wstring(low, high);
-}
+// Bfme5WideStringRanges.cpp supplies the wide transform at RVA 0x00844460.
+// Its range initializer calls the verified 0x006616A0 through ILT 0x00042BB8.
 
 long collate<wchar_t>::do_hash(const wchar_t* low, const wchar_t* high) const
 {
