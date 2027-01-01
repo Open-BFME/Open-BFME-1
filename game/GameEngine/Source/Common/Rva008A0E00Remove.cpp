@@ -4,7 +4,7 @@
 // dwords, and the first dword owns a value released through virtual slot 1.
 // AptAnimationPoolData::PreDestroy calls this on its member at +0x14.
 
-#include "AptAnimationPoolData.h"
+#include "../../../Libraries/Source/Apt/AptAnimationPoolData.h"
 
 int Rva008A0E00Owner::remove(void *key)
 {

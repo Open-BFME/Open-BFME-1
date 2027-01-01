@@ -2,7 +2,7 @@
 // Evidence: targets/game/reverse/identity_evidence/rva008b2df0.md
 // cl: /EHsc
 
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?Init@CComModule@@QAEJPAX0@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);

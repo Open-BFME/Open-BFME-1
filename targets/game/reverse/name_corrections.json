@@ -29940,5 +29940,25 @@
   "after_sha256": "98159e764c702d3082b26b851f18c774fd9f013b361154bc80dbbc729088e589",
   "evidence": "targets/game/reverse/identity_evidence/aptvalue-layout.md",
   "reason": "The private view file is deleted and its bodies are compiled in AptString.cpp on the canonical AptString, whose EAStringC at +8 is m_string. The private member was the same field read as a raw block pointer. This entry covers the final state of AptString.cpp after the series."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/HeaderedDeleteDestructors.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WWLib/Rva008D5780HeaderedDeletingDtor.cpp",
+  "old_name": "HeaderedDeleteBase",
+  "new_name": "Rva008D5780Middle",
+  "before_sha256": "5850402851e98ec08ba1f3dda957744f8230a8b81c10f1242810ca395b029cc9",
+  "after_sha256": "4c97b6168020804a54c5acb7a3c62b2807d86763b32ed4c84cae7eb1d98bc776",
+  "evidence": "docs/placement_lane.md",
+  "reason": "Not a rename. The revert of the Apt placement moves returns both files to their old paths with the content they had before the moves; the checker pairs two different files of that revert with each other. Neither file changed a name."
+ },
+ {
+  "old_path": "game/Libraries/Source/Apt/HeaderedDeleteDestructors.cpp",
+  "new_path": "game/Libraries/Source/WWVegas/WWLib/Rva008D5780HeaderedDeletingDtor.cpp",
+  "old_name": "storage",
+  "new_name": "BFME_TABLE_SLOT",
+  "before_sha256": "5850402851e98ec08ba1f3dda957744f8230a8b81c10f1242810ca395b029cc9",
+  "after_sha256": "4c97b6168020804a54c5acb7a3c62b2807d86763b32ed4c84cae7eb1d98bc776",
+  "evidence": "docs/placement_lane.md",
+  "reason": "Not a rename. The revert of the Apt placement moves returns both files to their old paths with the content they had before the moves; the checker pairs two different files of that revert with each other. Neither file changed a name."
  }
 ]

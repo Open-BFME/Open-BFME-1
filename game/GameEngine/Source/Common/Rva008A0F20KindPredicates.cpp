@@ -37,9 +37,9 @@
 // all 31 bytes of every row are concrete.
 
 typedef int Bool;
-#include "../../../GameEngine/Include/Common/ScalarTypes/Int.h"
-#include "../../../GameEngine/Include/Common/ScalarTypes/UnsignedInt.h"
-#include "../../../GameEngine/Include/Common/ScalarTypes/UnsignedByte.h"
+#include "../../Include/Common/ScalarTypes/Int.h"
+#include "../../Include/Common/ScalarTypes/UnsignedInt.h"
+#include "../../Include/Common/ScalarTypes/UnsignedByte.h"
 
 class Rva008A0F20Header
 {

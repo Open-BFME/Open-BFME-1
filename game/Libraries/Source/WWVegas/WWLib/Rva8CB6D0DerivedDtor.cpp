@@ -17,7 +17,7 @@
 // Retail calls this member's destructor through the jmp thunk 0x0089CC70, whose
 // pinned name is ??1Q4Sub00C9CC70@@QAE@XZ (as in Rva008B2DF0Destructor.cpp).
 #define Q3EhMember0089C900 Q4Sub00C9CC70
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GMemoryPoolObject@@MAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva00899500HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("??_GRva008CB760HeaderedDeleting@@UAEPAXI@Z")() throw(...);

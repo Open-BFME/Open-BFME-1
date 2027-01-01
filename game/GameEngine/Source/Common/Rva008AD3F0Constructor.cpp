@@ -1,5 +1,5 @@
 // cl: /DNDEBUG /MD /EHsc
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("??_GGen_008AC620@@QAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?go@Rva008A2C60@@QAEXXZ")() throw(...);
 extern "C" void __identifier("?scalarDelete@Gen_008AB930@@QAEPAXI@Z")() throw(...);

@@ -2,7 +2,7 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 // readable by-value string constructor, retail 0x008CBBF0 (131 bytes).
 
-#include "../../../GameEngine/Include/Common/bfme_table_slot.h"
+#include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
 extern "C" void __identifier("?m@Gen_00122d40@@QAEXXZ")() throw(...);
 extern "C" void __identifier("??_GRva008A6410HeaderedDeleting@@UAEPAXI@Z")() throw(...);
 extern "C" void __identifier("?slotAt38@AptValue@@UAEXXZ")() throw(...);
