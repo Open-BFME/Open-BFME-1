@@ -5,6 +5,7 @@ template <typename UINT_IDX, int UNUSED>
 class CIndexQueue
 {
 public:
+    long Init();
     void InsertElement(UINT_IDX elem);
     bool BElementPresent(UINT_IDX elem);
 
@@ -15,6 +16,26 @@ private:
     unsigned int m_cMax;
     UINT_IDX *m_rgElements;
 };
+
+template <typename UINT_IDX, int UNUSED>
+long CIndexQueue<UINT_IDX, UNUSED>::Init()
+{
+    if (m_rgElements == 0)
+    {
+        m_rgElements = new UINT_IDX[m_cMax];
+        if (m_rgElements == 0)
+            return 0x8007000EL;
+    }
+
+    for (unsigned int i = 0; i < m_cMax; i++)
+    {
+        m_rgElements[i] = static_cast<UINT_IDX>(UNUSED);
+    }
+    m_cElements = 0;
+    m_iTail = 0;
+    m_field00 = 0;
+    return 0;
+}
 
 template <typename UINT_IDX, int UNUSED>
 void CIndexQueue<UINT_IDX, UNUSED>::InsertElement(UINT_IDX elem)
@@ -37,6 +58,8 @@ bool CIndexQueue<UINT_IDX, UNUSED>::BElementPresent(UINT_IDX elem)
     return false;
 }
 
+template long CIndexQueue<unsigned int, -1>::Init();
+template long CIndexQueue<unsigned short, 0xFFFF>::Init();
 template void CIndexQueue<unsigned int, -1>::InsertElement(unsigned int);
 template void CIndexQueue<unsigned short, 0xFFFF>::InsertElement(unsigned short);
 template bool CIndexQueue<unsigned int, -1>::BElementPresent(unsigned int);

@@ -15807,8 +15807,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Index_ID@INISection@@QBEHXZ,,0x009E2460,15,game/Libraries/Source/WWVegas/WWLib/ini.cpp,matched,
 ?IndexedHeapSort@@YGXPAKPAMK@Z,,0x00A1891F,301,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@?$CA2WEX@$0IA@@ATL@@AAEXPBDI@Z,,0x0005DB10,101,game/GameEngine/Source/Common/Rva00060010CImageLoadAnsi.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005da80-0005db10-atl-conversion-init.md;VS2003 atlconv.h CA2WEX<128>::Init emitted by the pristine header;model=claude-opus-5.5;host=GreatFaram
-?Init@?$CIndexQueue@G$0PPPP@@@QAEJXZ,,0x00A09396,72,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?Init@?$CIndexQueue@I$0?0@@QAEJXZ,,0x00A0942C,71,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@?$CMeshStatus@G$00$0PPPP@@@QAEJGG_N@Z,,0x00A11235,252,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@?$CMeshStatus@I$0A@$0?0@@QAEJII_N@Z,,0x00A113AF,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?Init@?$CW2AEX@$0IA@@ATL@@AAEXPBGI@Z,,0x0005DA80,107,game/GameEngine/Source/Common/T3AtlCImageCreateFromGdiplusBitmap.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005da80-0005db10-atl-conversion-init.md;VS2003 atlconv.h CW2AEX<128>::Init emitted by the pristine header;model=claude-opus-5.5;host=GreatFaram
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?ExchangeRow@D3DXShader@@YGXPAVCInstruction@1@I@Z,,0x00AB13F3,105,game/Libraries/Source/D3DX9/D3DXShaderHelpers.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??1CDataCollector@D3DXTex@@QAE@XZ,,0x00A2A918,43,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Setup@CDataCollector@D3DXTex@@QAEJPBXK@Z,,0x00A27925,119,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@?$CIndexQueue@I$0?0@@QAEJXZ,,0x00A0942C,71,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Init@?$CIndexQueue@G$0PPPP@@@QAEJXZ,,0x00A09396,72,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
