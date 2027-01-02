@@ -24,7 +24,12 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-int ObjectEnterAlertState(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectEnterAlertState(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectEnterAlertState(lua_State *state)
 {
 	void *value = (void *)Rva00990030Lookup(state, 1);
 	if (!value)

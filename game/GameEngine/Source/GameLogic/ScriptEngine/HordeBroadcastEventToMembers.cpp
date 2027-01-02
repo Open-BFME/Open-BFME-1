@@ -166,9 +166,14 @@ struct BfmeCallJ3D
 	}
 };
 
+class LuaScriptEngine
+{
+	static int HordeBroadcastEventToMembers(lua_State *state);
+};
+
 // The Lua registration at 0x002EC990 binds this body to
 // HordeBroadcastEventToMembers.
-int HordeBroadcastEventToMembers(lua_State *state)
+int LuaScriptEngine::HordeBroadcastEventToMembers(lua_State *state)
 {
 	unsigned objectID = Rva00990030Lookup(state, 1);
 	if (objectID == 0)

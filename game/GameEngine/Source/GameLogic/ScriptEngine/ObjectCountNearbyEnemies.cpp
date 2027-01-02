@@ -99,8 +99,13 @@ class PartitionManager;
 extern PartitionManager *ThePartitionManager;
 
 
-// ?ObjectCountNearbyEnemies@@YAHPAUlua_State@@@Z
-int ObjectCountNearbyEnemies(lua_State *state) {
+class LuaScriptEngine
+{
+	static int ObjectCountNearbyEnemies(lua_State *state);
+};
+
+// ?ObjectCountNearbyEnemies@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectCountNearbyEnemies(lua_State *state) {
   unsigned objectID = Rva00990030Lookup(state, 1);
   if (!objectID && lua_type(state, 1) != 1) {
     lua_pushnil(state);

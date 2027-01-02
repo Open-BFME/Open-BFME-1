@@ -59,7 +59,12 @@ inline Object *GameLogic::findObjectByID(ObjectID id)
 
 extern GameLogic *TheGameLogic;
 
-int ObjectEnterUncontrollableCowerState(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectEnterUncontrollableCowerState(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectEnterUncontrollableCowerState(lua_State *state)
 {
 	unsigned objectID = Rva00990030Lookup(state, 1);
 	if (!objectID && lua_type(state, 1) != LUA_TNIL)

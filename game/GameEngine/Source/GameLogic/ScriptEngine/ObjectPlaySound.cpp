@@ -67,8 +67,13 @@ public:
 extern GameLogic *TheGameLogic;
 extern AudioManager *TheAudio;
 
-// ?ObjectPlaySound@@YAHPAUlua_State@@@Z
-int ObjectPlaySound( lua_State *state )
+class LuaScriptEngine
+{
+	static int ObjectPlaySound(lua_State *state);
+};
+
+// ?ObjectPlaySound@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectPlaySound(lua_State *state)
 {
 	if( lua_gettop( state ) < 2 || !TheAudio )
 		return 0;

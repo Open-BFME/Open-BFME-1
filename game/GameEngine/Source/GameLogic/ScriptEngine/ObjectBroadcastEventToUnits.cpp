@@ -152,8 +152,13 @@ public:
 class PartitionManager;
 extern PartitionManager *ThePartitionManager;
 
-// ?ObjectBroadcastEventToUnits@@YAHPAUlua_State@@@Z
-int ObjectBroadcastEventToUnits(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectBroadcastEventToUnits(lua_State *state);
+};
+
+// ?ObjectBroadcastEventToUnits@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectBroadcastEventToUnits(lua_State *state)
 {
 	unsigned objectID = Rva00990030Lookup(state, 1);
 	if (!objectID && lua_type(state, 1) != 1)

@@ -248,8 +248,13 @@ public:
 
 extern View *TheTacticalView;
 
-// ?ObjectBroadcastEventToEnemies@@YAHPAUlua_State@@@Z
-int ObjectBroadcastEventToEnemies(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectBroadcastEventToEnemies(lua_State *state);
+};
+
+// ?ObjectBroadcastEventToEnemies@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectBroadcastEventToEnemies(lua_State *state)
 {
 	lua_State *luaState = state;
 	Object *object;

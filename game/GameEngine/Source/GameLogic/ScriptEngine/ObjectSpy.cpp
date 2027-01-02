@@ -73,7 +73,12 @@ struct Gen_002E3AB0
 	int *bfmeFind(int key);
 };
 
-int ObjectSpy(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectSpy(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectSpy(lua_State *state)
 {
 	unsigned objectID = Rva00990030Lookup(state, 1);
 	if (objectID == 0)

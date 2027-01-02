@@ -77,8 +77,13 @@ extern "C" void __identifier("?findSpecialPowerTemplate@SpecialPowerStore@@QAEPB
 
 #define TheAudioClientUpdate ((void *)TheAudio)
 
-// ?ObjectDoSpecialPower@@YAHPAUlua_State@@@Z
-int ObjectDoSpecialPower(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectDoSpecialPower(lua_State *state);
+};
+
+// ?ObjectDoSpecialPower@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectDoSpecialPower(lua_State *state)
 {
 	if (lua_gettop(state) < 2 || !TheAudioClientUpdate)
 		return 0;

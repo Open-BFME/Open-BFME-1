@@ -46,7 +46,12 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-int ObjectHideSubObject(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectHideSubObject(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectHideSubObject(lua_State *state)
 {
 	unsigned objectID;
 	Object *object;
