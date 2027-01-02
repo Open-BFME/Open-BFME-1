@@ -1,6 +1,9 @@
 // cl: /O1 /MD
 // Additional methods for D3DXShader::CInstruction from Summer 2003 d3dx9.lib.
 
+#include <string.h>
+#pragma intrinsic(memset)
+
 namespace D3DXCore
 {
 	class CAlloc
@@ -19,7 +22,9 @@ namespace D3DXShader
 	{
 	public:
 		static void *__stdcall operator new(unsigned int cbSize);
+		static unsigned int *__stdcall Alloc(unsigned int uCount);
 		CInstruction();
+		long Initialize(unsigned long dwOp, unsigned int uNumSrcs, unsigned int uNumDsts, int bSkipCheck);
 		unsigned int GetInputs(unsigned int uParam, unsigned int **ppInputs);
 		int IsSpecial();
 		int IsScalar();
@@ -33,7 +38,7 @@ namespace D3DXShader
 		unsigned int m_uTotalParams;   // 0x04
 		unsigned int *m_pInputs;       // 0x08
 		unsigned int m_u0C;            // 0x0C
-		unsigned int m_u10;            // 0x10
+		unsigned int *m_u10;           // 0x10
 		unsigned int m_u14;            // 0x14
 		unsigned int m_u18;            // 0x18
 		unsigned int m_u1C;            // 0x1C
@@ -45,6 +50,8 @@ namespace D3DXShader
 		unsigned int m_u34;            // 0x34
 		unsigned int m_u38;            // 0x38
 		unsigned int m_u3C;            // 0x3C
+		unsigned int m_InlineInputs[8];  // 0x40
+		unsigned int m_InlineOutputs[4]; // 0x60
 	};
 
 	void *__stdcall CInstruction::operator new(unsigned int cbSize)
@@ -175,6 +182,167 @@ namespace D3DXShader
 		case 0xf4b00000:
 			return 1;
 		}
+		return 0;
+	}
+
+	long CInstruction::Initialize(unsigned long dwOp, unsigned int uNumSrcs, unsigned int uNumDsts, int bSkipCheck)
+	{
+		unsigned int uSize = dwOp & 0x000fffff;
+
+		m_uOpcode = dwOp;
+		m_uTotalParams = uNumSrcs;
+		m_u0C = uNumDsts;
+
+		if (!bSkipCheck)
+		{
+			switch (dwOp & 0xf0000000)
+			{
+			case 0x00000000:
+				uNumSrcs = 0;
+				uNumDsts = 0;
+				break;
+			case 0x10000000:
+				uNumSrcs = uSize;
+				uNumDsts = uSize;
+				break;
+			case 0x20000000:
+				uNumSrcs = uSize * 2;
+				uNumDsts = uSize;
+				break;
+			case 0x30000000:
+				uNumSrcs = uSize * 3;
+				uNumDsts = uSize;
+				break;
+			case 0x40000000:
+				uNumSrcs = uSize * 4;
+				uNumDsts = uSize;
+				break;
+			case 0x50000000:
+				switch (dwOp & 0xfff00000)
+				{
+				case 0x50000000:
+					uNumSrcs = uSize * 2;
+					if (uNumDsts == (unsigned int)-1)
+						uNumDsts = 1;
+					break;
+				case 0x50100000:
+					uNumSrcs = uSize;
+					uNumDsts = uSize;
+					break;
+				case 0x50200000:
+					uNumSrcs = uSize;
+					uNumDsts = 1;
+					break;
+				}
+				break;
+			case 0x60000000:
+				switch (dwOp & 0xfff00000)
+				{
+				case 0x60000000:
+					uNumSrcs = 4;
+					uNumDsts = 4;
+					break;
+				case 0x60100000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60200000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60300000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60400000:
+					uNumSrcs = 4;
+					uNumDsts = 4;
+					break;
+				case 0x60500000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60600000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60700000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60800000:
+					uNumSrcs = 6;
+					uNumDsts = 4;
+					break;
+				case 0x60900000:
+					uNumSrcs = 12;
+					uNumDsts = 4;
+					break;
+				case 0x60a00000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60b00000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60c00000:
+					uNumSrcs = 6;
+					uNumDsts = 4;
+					break;
+				case 0x60d00000:
+					uNumSrcs = 12;
+					uNumDsts = 4;
+					break;
+				case 0x60e00000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				case 0x60f00000:
+					uNumSrcs = 8;
+					uNumDsts = 4;
+					break;
+				}
+				break;
+			}
+
+			if (m_uTotalParams == (unsigned int)-1)
+				m_uTotalParams = uNumSrcs;
+			if (m_u0C == (unsigned int)-1)
+				m_u0C = uNumDsts;
+			if (m_uTotalParams != uNumSrcs || m_u0C != uNumDsts ||
+			    m_uTotalParams == (unsigned int)-1 || m_u0C == (unsigned int)-1)
+				return (long)0x80004005;
+		}
+
+		if (m_uTotalParams <= 8)
+		{
+			m_pInputs = m_InlineInputs;
+		}
+		else
+		{
+			m_pInputs = Alloc(m_uTotalParams);
+			if (!m_pInputs)
+				return (long)0x8007000e;
+		}
+
+		if (m_u0C <= 4)
+		{
+			m_u10 = m_InlineOutputs;
+		}
+		else
+		{
+			m_u10 = Alloc(m_u0C);
+			if (!m_u10)
+				return (long)0x8007000e;
+		}
+
+		memset(m_pInputs, 0xff, m_uTotalParams * sizeof(unsigned int));
+		memset(m_u10, 0xff, m_u0C * sizeof(unsigned int));
+		m_u24 = 0;
+		m_u2C = 0;
+		m_u38 = 0;
+		m_u3C = 0;
 		return 0;
 	}
 }
