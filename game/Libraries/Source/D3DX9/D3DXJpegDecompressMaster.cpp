@@ -228,6 +228,49 @@ void __stdcall jinit_upsampler(jpeg_decompress_struct* cinfo);
 void __stdcall jinit_color_deconverter(jpeg_decompress_struct* cinfo);
 void __stdcall jinit_merged_upsampler(jpeg_decompress_struct* cinfo);
 
+void __stdcall prepare_for_output_pass(jpeg_decompress_struct* cinfo)
+{
+    my_decomp_master* master = (my_decomp_master*) cinfo->master;
+
+    if (master->pub.is_dummy_pass) {
+        cinfo->err->msg_code = JERR_NOT_COMPILED;
+        (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+    } else {
+        if (cinfo->quantize_colors && cinfo->colormap == 0) {
+            if (cinfo->two_pass_quantize && cinfo->enable_2pass_quant) {
+                cinfo->cquantize = master->quantizer_2pass;
+                master->pub.is_dummy_pass = 1;
+            } else if (cinfo->enable_1pass_quant) {
+                cinfo->cquantize = master->quantizer_1pass;
+            } else {
+                cinfo->err->msg_code = JERR_MODE_CHANGE;
+                (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+            }
+        }
+        (*cinfo->idct->start_pass)(cinfo);
+        (*cinfo->coef->start_output_pass)(cinfo);
+        if (!cinfo->raw_data_out) {
+            if (!master->using_merged_upsample)
+                (*cinfo->cconvert->start_pass)(cinfo);
+            (*cinfo->upsample->start_pass)(cinfo);
+            if (cinfo->quantize_colors)
+                (*cinfo->cquantize->start_pass)(cinfo, master->pub.is_dummy_pass);
+            (*cinfo->post->start_pass)(cinfo,
+                (master->pub.is_dummy_pass ? JBUF_SAVE_AND_PASS : JBUF_PASS_THRU));
+            (*cinfo->main->start_pass)(cinfo, JBUF_PASS_THRU);
+        }
+    }
+
+    if (cinfo->progress != 0) {
+        cinfo->progress->completed_passes = master->pass_number;
+        cinfo->progress->total_passes = master->pass_number +
+            (master->pub.is_dummy_pass ? 2 : 1);
+        if (cinfo->buffered_image && !cinfo->inputctl->eoi_reached) {
+            cinfo->progress->total_passes += (cinfo->enable_2pass_quant ? 2 : 1);
+        }
+    }
+}
+
 void __stdcall jpeg_new_colormap(jpeg_decompress_struct* cinfo)
 {
     my_decomp_master* master = (my_decomp_master*) cinfo->master;
