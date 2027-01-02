@@ -23220,7 +23220,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SetVertexBuffer@RoadSegment@@QAEXPAUVertexFormatXYZDUV1@@H@Z,,0x00704B40,356,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?SetVertexColor@@YGJPAUSLoadedFace@@KAAUD3DXCOLOR@@PAPAUSLoadVertex@@PAK3@Z,,0x00A9A163,299,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\loadutil.obj
 ?SetVictorious@CampaignManager@@QAEX_N@Z,,0x006DAB10,10,game/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,matched,
-?SetWarningSpecifier@CTErrors@D3DXShader@@QAEJII@Z,,0x00A40B17,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?SetXAxis@Coord2D@@QAEAAV1@XZ,0x00038933,0x007E5C10,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets unit x axis
 ?SetXAxis@Coord3D@@QAEAAV1@XZ,0x00025770,0x007E5FD0,17,game/Libraries/Source/math/MathCoord3D.cpp,matched,sets unit x axis
 ?SetYAxis@Coord2D@@QAEAAV1@XZ,0x00048B62,0x007E5C30,16,game/Libraries/Source/math/MathCoord2D.cpp,matched,sets unit y axis
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Setup@CDataCollector@D3DXTex@@QAEJPBXK@Z,,0x00A27925,119,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@?$CIndexQueue@I$0?0@@QAEJXZ,,0x00A0942C,71,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@?$CIndexQueue@G$0PPPP@@@QAEJXZ,,0x00A09396,72,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SetWarningSpecifier@CTErrors@D3DXShader@@QAEJII@Z,,0x00A40B17,104,game/Libraries/Source/D3DX9/CTErrorsMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

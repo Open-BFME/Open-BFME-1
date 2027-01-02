@@ -28,6 +28,10 @@ public:
 	~CTErrors();
 	HRESULT Clear();
 	HRESULT PreformattedError(const char* szError);
+	HRESULT SetWarningSpecifier(UINT uWarning, UINT uFlags);
+
+protected:
+	HRESULT Push(UINT uWarning, UINT* pIndex);
 };
 
 CTErrors::~CTErrors()
@@ -69,6 +73,25 @@ HRESULT CTErrors::PreformattedError(const char* szError)
 	m_pErrors = pNode;
 	memcpy(pNode->m_szText, szError, cb);
 	return 0;
+}
+
+HRESULT CTErrors::SetWarningSpecifier(UINT uWarning, UINT uFlags)
+{
+	HRESULT hr = Push(uWarning, &uWarning);
+	if (hr < 0) {
+		return hr;
+	}
+	UINT uIndex = uWarning;
+	if (uFlags == 0xFF) {
+		m_pWarningFlags[uIndex] &= 0x20u;
+		m_pWarningFlags[uIndex] |= 1u;
+	} else if (uFlags == 0x10) {
+		m_pWarningFlags[uIndex] |= 0x10u;
+	} else {
+		m_pWarningFlags[uIndex] &= ~0xFu;
+		m_pWarningFlags[uIndex] |= (uFlags & 0xFu);
+	}
+	return hr;
 }
 
 } // namespace D3DXShader
