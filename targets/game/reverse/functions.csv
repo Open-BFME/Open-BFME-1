@@ -15780,8 +15780,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ID@?$VectorClass@VVector3@@@@UAEHPBVVector3@@@Z,,0x007BA040,36,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
 ?ID@?$VectorClass@VVector4@@@@UAEHABVVector4@@@Z,,0x00913090,113,game/Libraries/Source/WWVegas/WW3D2/pointgr.cpp,matched,
 ?ID@?$VectorClass@VVector4@@@@UAEHPBVVector4@@@Z,,0x00905C60,25,game/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,matched,
-?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z,,0x00A11503,248,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z,,0x00A115FB,216,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?IMECandidateMainDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4AB0,224,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateMainDraw_Thunk.cpp,matched,
 ?IMECandidateTextAreaDraw@@YAXPAVGameWindow@@PAVWinInstanceData@@@Z,,0x004C4BD0,838,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateTextAreaDraw.cpp,matched,Identity: FunctionLexicon literal 0x01087930 with ILT 0x00428C9A; ZH body plus BFME frame and inset black fill and setTextColor; ABI slice on BFME SubsystemInterface and W3D DisplayString slots;model=opus-5.5
 ?IMECandidateWindowInput@@YA?AW4WindowMsgHandledType@@PAVGameWindow@@III@Z,,0x004C4A30,6,game/GameEngine/Source/GameClient/GUI/GUICallbacks/IMECandidateWindowInput.cpp,matched,FunctionLexicon table 0x012A96E4 row 0x012A9948 pairs the string IMECandidateWindowInput with ILT thunk 0x0040A4B1 into this body
@@ -16277,7 +16275,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Mapper_ID@BumpEnvTextureMapperClass@@UBEHXZ,,0x00969390,6,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,icf-elimination unique unclaimed member of COMDAT shape set
 ?Mapper_ID@RotateTextureMapperClass@@UBEHXZ,,0x00964AE0,6,game/Libraries/Source/WWVegas/WW3D2/mapper.cpp,matched,gen-alias;object-symbol=?Mapper_ID@RotateTextureMapperClass@@UBEHXZ;C++ alias
 ?Mapper_ID@TextureMapperClass@@UBEHXZ,,0x00921410,3,game/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,matched,ZH mapper.h twin returns enum MAPPER_ID_UNKNOWN=0; ctor9645D0 stores tableVA0113BFB4 at9645E1; aligned slot2 selects921410; Ghidra/baseline complete3B XOR EAX RET+INT3; correct legacy6CF680 icf alias; identity_evidence/00921410-mapper-id.md;model=gpt-6-astra;host=steamdeck
-?MarkAsProcessed@?$CMeshStatus@G$00$0PPPP@@@QAEXG@Z,,0x00A11331,123,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?MarkCoIssues@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IIPAI@Z,,0x00A9061C,634,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?Match3xM@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@I0I@Z,,0x00A8EF7F,1572,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?MatchABS2@CShaderProgram@D3DXShader@@IAEJXZ,,0x00AB4B28,269,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?BltCopy@CBlt@D3DXTex@@IAEJXZ,,0x00A2D520,192,game/Libraries/Source/D3DX9/CBltBox2D.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?SetVertexShaderConstantB@D3DXShader@@YGJPAUIDirect3DDevice9@@IPBHI@Z,,0x00A5517D,75,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsValidSwizzle@D3DXShader@@YGHPAI0@Z,,0x00A93E47,84,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?MarkAsProcessed@?$CMeshStatus@G$00$0PPPP@@@QAEXG@Z,,0x00A11331,123,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z,,0x00A115FB,216,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z,,0x00A11503,248,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
