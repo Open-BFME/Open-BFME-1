@@ -24,7 +24,12 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-int bfmeHelper6AA0(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectSetFearFactor(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectSetFearFactor(lua_State *state)
 {
 	if (lua_gettop(state) < 2)
 		return 0;

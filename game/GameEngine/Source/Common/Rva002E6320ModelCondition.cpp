@@ -18,7 +18,12 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-int bfmeHelper6320(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectEnterCowerState(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectEnterCowerState(lua_State *state)
 {
 	void *value = (void *)Rva00990030Lookup(state, 1);
 	if (!value)

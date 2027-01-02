@@ -49,9 +49,8 @@
 // IDENTITY IS NOT RECOVERED for the global, the two structures it is walked
 // through, or the sink method: those are named after this family, the method is
 // DECLARED and pinned to the address its REL32 resolves to through the ILT thunk
-// in the way, and the global is an extern whose ADDRESS is all the bytes show.
-// WHICH script command each of the four is cannot be read out of these bytes --
-// nothing here touches a name or a string literal.
+// in the way.  The four are EA's private static members of LuaScriptEngine: see
+// targets/game/reverse/identity_evidence/lua-script-functions.md.
 
 struct lua_State;
 extern "C" int lua_gettop( lua_State *L );
@@ -79,8 +78,16 @@ struct S4Registry
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 
+class LuaScriptEngine
+{
+	static int CurDrawableHideSubObject(lua_State *state);
+	static int CurDrawableShowSubObject(lua_State *state);
+	static int CurDrawableHideSubObjectPermanently(lua_State *state);
+	static int CurDrawableShowSubObjectPermanently(lua_State *state);
+};
+
 #define S4_LUA_STRING_COMMAND( NAME, A, B )                                    \
-	int s4lua##NAME( lua_State *L )                                            \
+	int NAME( lua_State *L )                                                   \
 	{                                                                          \
 		S4Sink004135C0 *s;                                                     \
 		S4Holder *h = reinterpret_cast<S4Registry *>(TheLuaScriptEngine)->m_holder;                                  \
@@ -91,7 +98,7 @@ extern LuaScriptEngine *TheLuaScriptEngine;
 		return 0;                                                              \
 	}
 
-S4_LUA_STRING_COMMAND( 002E3450, 0, 0 )
-S4_LUA_STRING_COMMAND( 002E3510, 1, 0 )
-S4_LUA_STRING_COMMAND( 002E35D0, 0, 1 )
-S4_LUA_STRING_COMMAND( 002E3690, 1, 1 )
+S4_LUA_STRING_COMMAND( LuaScriptEngine::CurDrawableHideSubObject, 0, 0 )
+S4_LUA_STRING_COMMAND( LuaScriptEngine::CurDrawableShowSubObject, 1, 0 )
+S4_LUA_STRING_COMMAND( LuaScriptEngine::CurDrawableHideSubObjectPermanently, 0, 1 )
+S4_LUA_STRING_COMMAND( LuaScriptEngine::CurDrawableShowSubObjectPermanently, 1, 1 )

@@ -17,7 +17,13 @@ public:
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 
-int Rva002E2B50Update(void)
+struct lua_State;
+class LuaScriptEngine
+{
+	static int CurDrawableAllowToContinue(lua_State *state);
+};
+
+int LuaScriptEngine::CurDrawableAllowToContinue(lua_State *)
 {
 	Rva002E2B50Global *global = reinterpret_cast<Rva002E2B50Global *>(TheLuaScriptEngine);
 	Rva002E2B50Object *object = global->m_object;

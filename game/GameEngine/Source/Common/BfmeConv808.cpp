@@ -78,7 +78,14 @@ int BfmeThingEFE::bfmeGoEFE()
 void *__cdecl bfmeOneEFF(void *a, int n);
 void __cdecl bfmeTwoEFF(int n, void *r);
 
-int bfmeGoEFFa(void *a)
+struct lua_State;
+class LuaScriptEngine
+{
+	static int CurDrawableHideModule(lua_State *state);
+	static int CurDrawableShowModule(lua_State *state);
+};
+
+int LuaScriptEngine::CurDrawableHideModule(lua_State *a)
 {
 	bfmeTwoEFF(1, bfmeOneEFF(a, 1));
 	return 0;
@@ -127,7 +134,7 @@ BfmeThingEFG *BfmeThingEFG::bfmeGoEFGb(BfmeThingEFG *o)
 
 void __cdecl bfmeTwoEFFb(int n, void *r);
 
-int bfmeGoEFFb(void *a)
+int LuaScriptEngine::CurDrawableShowModule(lua_State *a)
 {
 	bfmeTwoEFFb(0, bfmeOneEFF(a, 1));
 	return 0;

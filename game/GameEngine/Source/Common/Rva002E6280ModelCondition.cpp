@@ -23,7 +23,12 @@ public:
 
 extern GameLogic *TheGameLogic;
 
-int bfmeHelper6280(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectEnterRunAwayPanicState(lua_State *state);
+};
+
+int LuaScriptEngine::ObjectEnterRunAwayPanicState(lua_State *state)
 {
 	void *value = (void *)Rva00990030Lookup(state, 1);
 	if (!value)

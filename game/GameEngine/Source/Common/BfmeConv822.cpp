@@ -81,9 +81,16 @@ void BfmeThingF63::doDispatch2(BfmeArgF5F *a, void *b)
 struct lua_State;
 extern "C" void lua_pushnumber(lua_State *L, double n);
 
-int __cdecl bfmeAction2A4(void *arg)
+class LuaScriptEngine
 {
-	lua_pushnumber(reinterpret_cast<lua_State *>(arg), (double)bfmeMgrF5F()->m_frame3C);
+	static int GetFrame(lua_State *state);
+	static int CurDrawablePrevAnimFraction(lua_State *state);
+	static int GetRandomNumber(lua_State *state);
+};
+
+int LuaScriptEngine::GetFrame(lua_State *arg)
+{
+	lua_pushnumber(arg, (double)bfmeMgrF5F()->m_frame3C);
 	return 1;
 }
 
@@ -107,12 +114,12 @@ class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 #define g_obj12F060C ( *(BfmeObj2B1 **)&TheLuaScriptEngine )
 
-int __cdecl bfmeAction2B1(void *arg)
+int LuaScriptEngine::CurDrawablePrevAnimFraction(lua_State *arg)
 {
 	float val = g_rva01075350;
 	if (g_obj12F060C->m_sub78)
 		val = g_obj12F060C->m_sub78->f10;
-	lua_pushnumber(reinterpret_cast<lua_State *>(arg), (double)val);
+	lua_pushnumber(arg, (double)val);
 	return 1;
 }
 
@@ -123,9 +130,9 @@ static __forceinline double __cdecl bfmeRandom2B7(int a, float b, const char *fi
     return reinterpret_cast<Function>(&__identifier("?Rva0002CCA5GetGameLogicRandomValueRealThunk@@YAMMMPADH@Z"))(a, b, file, line);
 }
 
-int __cdecl bfmeAction2B7(void *arg)
+int LuaScriptEngine::GetRandomNumber(lua_State *arg)
 {
 	double val = bfmeRandom2B7(0, 1.0f, "F:\\bfme\\Code\\gameengine\\Source\\GameLogic\\ScriptEngine\\LuaScriptEngine.cpp", 0x973);
-	lua_pushnumber(reinterpret_cast<lua_State *>(arg), val);
+	lua_pushnumber(arg, val);
 	return 1;
 }
