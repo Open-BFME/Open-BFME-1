@@ -323,7 +323,7 @@ static int __stdcall compress_first_pass(jpeg_compress_struct* cinfo, JSAMPIMAGE
     return compress_output(cinfo, input_buf);
 }
 
-void __stdcall start_pass_coef(jpeg_compress_struct* cinfo, J_BUF_MODE pass_mode)
+static void __stdcall start_pass_coef(jpeg_compress_struct* cinfo, J_BUF_MODE pass_mode)
 {
     my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
 
@@ -356,6 +356,44 @@ void __stdcall start_pass_coef(jpeg_compress_struct* cinfo, J_BUF_MODE pass_mode
         cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
         (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
         break;
+    }
+}
+
+void __stdcall jinit_c_coef_controller(jpeg_compress_struct* cinfo, int need_full_buffer)
+{
+    my_coef_controller* coef;
+
+    coef = (my_coef_controller*)
+        (*cinfo->mem->alloc_small)((jpeg_common_struct*) cinfo, JPOOL_IMAGE,
+                                   sizeof(my_coef_controller));
+    cinfo->coef = (jpeg_c_coef_controller*) coef;
+    coef->pub.start_pass = start_pass_coef;
+
+    if (need_full_buffer) {
+        int ci;
+        jpeg_component_info* compptr;
+
+        for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components;
+             ci++, compptr++) {
+            coef->whole_image[ci] = (*cinfo->mem->request_virt_barray)
+                ((jpeg_common_struct*) cinfo, JPOOL_IMAGE, 0,
+                 (JDIMENSION) jround_up((long) compptr->width_in_blocks,
+                                        (long) compptr->h_samp_factor),
+                 (JDIMENSION) jround_up((long) compptr->height_in_blocks,
+                                        (long) compptr->v_samp_factor),
+                 (JDIMENSION) compptr->v_samp_factor);
+        }
+    } else {
+        JBLOCKROW buffer;
+        int i;
+
+        buffer = (JBLOCKROW)
+            (*cinfo->mem->alloc_large)((jpeg_common_struct*) cinfo, JPOOL_IMAGE,
+                                       C_MAX_BLOCKS_IN_MCU * sizeof(JBLOCK));
+        for (i = 0; i < C_MAX_BLOCKS_IN_MCU; i++) {
+            coef->MCU_buffer[i] = buffer + i;
+        }
+        coef->whole_image[0] = 0;
     }
 }
 

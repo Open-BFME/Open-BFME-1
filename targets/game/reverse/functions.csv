@@ -119325,7 +119325,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?ji_00b028dc@@YAXXZ,,0x00B028DC,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x0135923C;target=_CIexp
 ?ji_00b028e2@@YAXXZ,,0x00B028E2,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x01359238;target=_CIcosh
 ?ji_00b028e8@@YAXXZ,,0x00B028E8,6,game/gen_small/imports_000.cpp,matched,gen-import;slot=0x013594F4;target=tmpfile
-?jinit_c_coef_controller@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00AC8B00,240,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jccoefct.obj
 ?jinit_c_master_control@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00ACDCF0,178,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcmaster.obj
 ?jinit_c_prep_controller@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00ACBDA0,168,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcprepct.obj
 ?jinit_color_converter@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00ACD160,488,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jccolor.obj
@@ -173637,3 +173636,4 @@ _Rva00997C60Truth,,0x00997C60,25,game/Libraries/Source/Lua/lvm.c,matched,identit
 ?compress_output@D3DX@@YGHPAUjpeg_compress_struct@1@PAPAPAE@Z,,0x00AC8610,526,game/Libraries/Source/D3DX9/D3DXJpegCompressCoef.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?compress_first_pass@D3DX@@YGHPAUjpeg_compress_struct@1@PAPAPAE@Z,,0x00AC8820,532,game/Libraries/Source/D3DX9/D3DXJpegCompressCoef.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?start_pass_coef@D3DX@@YGXPAUjpeg_compress_struct@1@W4J_BUF_MODE@1@@Z,,0x00AC8A40,188,game/Libraries/Source/D3DX9/D3DXJpegCompressCoef.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+?jinit_c_coef_controller@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00AC8B00,240,game/Libraries/Source/D3DX9/D3DXJpegCompressCoef.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
