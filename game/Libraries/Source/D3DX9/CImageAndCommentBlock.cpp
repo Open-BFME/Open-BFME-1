@@ -42,20 +42,35 @@ namespace D3DXShader
         unsigned char *m_pData;     // +0x00
         unsigned int m_cbSize;      // +0x04
         unsigned int m_dwFlags;     // +0x08
-        unsigned int m_pad0c;       // +0x0c
+        unsigned int m_uOffset;     // +0x0c
         CCommentNode *m_pNext;      // +0x10
     };
 
     class CCommentBlock
     {
     public:
+        ~CCommentBlock();
         long WriteComment(unsigned long *pOut, unsigned int cDwords);
 
     protected:
         unsigned int m_dwFourCC;    // +0x00
         unsigned int m_cbData;      // +0x04
         CCommentNode *m_pHead;      // +0x08
+        CCommentNode **m_ppTail;    // +0x0c
     };
+
+    CCommentBlock::~CCommentBlock()
+    {
+        while (m_pHead)
+        {
+            CCommentNode *pNode = m_pHead;
+            m_pHead = pNode->m_pNext;
+
+            if ((pNode->m_dwFlags & 8) || !(pNode->m_dwFlags & 1))
+                delete pNode->m_pData;
+            delete pNode;
+        }
+    }
 
     long CCommentBlock::WriteComment(unsigned long *pOut, unsigned int cDwords)
     {
