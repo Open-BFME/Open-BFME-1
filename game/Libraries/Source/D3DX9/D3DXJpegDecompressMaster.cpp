@@ -228,6 +228,102 @@ void __stdcall jinit_upsampler(jpeg_decompress_struct* cinfo);
 void __stdcall jinit_color_deconverter(jpeg_decompress_struct* cinfo);
 void __stdcall jinit_merged_upsampler(jpeg_decompress_struct* cinfo);
 
+static int __stdcall use_merged_upsample(jpeg_decompress_struct* cinfo)
+{
+    if (cinfo->do_fancy_upsampling || cinfo->CCIR601_sampling ||
+        cinfo->jpeg_color_space != JCS_YCbCr || cinfo->num_components != 3 ||
+        cinfo->out_color_space != JCS_RGB || cinfo->out_color_components != 3 ||
+        cinfo->comp_info[0].h_samp_factor != 2 ||
+        cinfo->comp_info[1].h_samp_factor != 1 ||
+        cinfo->comp_info[2].h_samp_factor != 1 ||
+        cinfo->comp_info[0].v_samp_factor > 2 ||
+        cinfo->comp_info[1].v_samp_factor != 1 ||
+        cinfo->comp_info[2].v_samp_factor != 1 ||
+        cinfo->comp_info[0].DCT_scaled_size != cinfo->min_DCT_scaled_size ||
+        cinfo->comp_info[1].DCT_scaled_size != cinfo->min_DCT_scaled_size ||
+        cinfo->comp_info[2].DCT_scaled_size != cinfo->min_DCT_scaled_size)
+        return 0;
+    return 1;
+}
+
+void __stdcall jpeg_calc_output_dimensions(jpeg_decompress_struct* cinfo)
+{
+    int ci;
+    jpeg_component_info* compptr;
+
+    if (cinfo->global_state != DSTATE_READY) {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+    }
+
+    if (cinfo->scale_num * 8 <= cinfo->scale_denom) {
+        cinfo->output_width = (JDIMENSION) jdiv_round_up((long) cinfo->image_width, 8L);
+        cinfo->output_height = (JDIMENSION) jdiv_round_up((long) cinfo->image_height, 8L);
+        cinfo->min_DCT_scaled_size = 1;
+    } else if (cinfo->scale_num * 4 <= cinfo->scale_denom) {
+        cinfo->output_width = (JDIMENSION) jdiv_round_up((long) cinfo->image_width, 4L);
+        cinfo->output_height = (JDIMENSION) jdiv_round_up((long) cinfo->image_height, 4L);
+        cinfo->min_DCT_scaled_size = 2;
+    } else if (cinfo->scale_num * 2 <= cinfo->scale_denom) {
+        cinfo->output_width = (JDIMENSION) jdiv_round_up((long) cinfo->image_width, 2L);
+        cinfo->output_height = (JDIMENSION) jdiv_round_up((long) cinfo->image_height, 2L);
+        cinfo->min_DCT_scaled_size = 4;
+    } else {
+        cinfo->output_width = cinfo->image_width;
+        cinfo->output_height = cinfo->image_height;
+        cinfo->min_DCT_scaled_size = DCTSIZE;
+    }
+
+    for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components;
+         ci++, compptr++) {
+        int ssize = cinfo->min_DCT_scaled_size;
+        while (ssize < DCTSIZE &&
+               (compptr->h_samp_factor * ssize * 2 <=
+                cinfo->max_h_samp_factor * cinfo->min_DCT_scaled_size) &&
+               (compptr->v_samp_factor * ssize * 2 <=
+                cinfo->max_v_samp_factor * cinfo->min_DCT_scaled_size)) {
+            ssize = ssize * 2;
+        }
+        compptr->DCT_scaled_size = ssize;
+    }
+
+    for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components;
+         ci++, compptr++) {
+        compptr->downsampled_width = (JDIMENSION)
+            jdiv_round_up((long) cinfo->image_width *
+                          (long) (compptr->h_samp_factor * compptr->DCT_scaled_size),
+                          (long) (cinfo->max_h_samp_factor * DCTSIZE));
+        compptr->downsampled_height = (JDIMENSION)
+            jdiv_round_up((long) cinfo->image_height *
+                          (long) (compptr->v_samp_factor * compptr->DCT_scaled_size),
+                          (long) (cinfo->max_v_samp_factor * DCTSIZE));
+    }
+
+    switch (cinfo->out_color_space) {
+    case JCS_GRAYSCALE:
+        cinfo->out_color_components = 1;
+        break;
+    case JCS_RGB:
+    case JCS_YCbCr:
+        cinfo->out_color_components = 3;
+        break;
+    case JCS_CMYK:
+    case JCS_YCCK:
+        cinfo->out_color_components = 4;
+        break;
+    default:
+        cinfo->out_color_components = cinfo->num_components;
+        break;
+    }
+    cinfo->output_components = (cinfo->quantize_colors ? 1 : cinfo->out_color_components);
+
+    if (use_merged_upsample(cinfo))
+        cinfo->rec_outbuf_height = cinfo->max_v_samp_factor;
+    else
+        cinfo->rec_outbuf_height = 1;
+}
+
 void __stdcall prepare_for_output_pass(jpeg_decompress_struct* cinfo)
 {
     my_decomp_master* master = (my_decomp_master*) cinfo->master;
