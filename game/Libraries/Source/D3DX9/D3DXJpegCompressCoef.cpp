@@ -144,7 +144,7 @@ static void __stdcall start_iMCU_row(jpeg_compress_struct* cinfo)
     coef->MCU_vert_offset = 0;
 }
 
-int __stdcall compress_data(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
+static int __stdcall compress_data(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
 {
     my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
     JDIMENSION MCU_col_num;
@@ -205,7 +205,7 @@ int __stdcall compress_data(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
     return 1;
 }
 
-int __stdcall compress_output(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
+static int __stdcall compress_output(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
 {
     my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
     JDIMENSION MCU_col_num;
@@ -256,7 +256,7 @@ int __stdcall compress_output(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
     return 1;
 }
 
-int __stdcall compress_first_pass(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
+static int __stdcall compress_first_pass(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
 {
     my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
     JDIMENSION last_iMCU_row = cinfo->total_iMCU_rows - 1;
@@ -321,6 +321,42 @@ int __stdcall compress_first_pass(jpeg_compress_struct* cinfo, JSAMPIMAGE input_
         }
     }
     return compress_output(cinfo, input_buf);
+}
+
+void __stdcall start_pass_coef(jpeg_compress_struct* cinfo, J_BUF_MODE pass_mode)
+{
+    my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
+
+    coef->iMCU_row_num = 0;
+    start_iMCU_row(cinfo);
+
+    switch (pass_mode) {
+    case JBUF_PASS_THRU:
+        if (coef->whole_image[0] != 0) {
+            cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+        coef->pub.compress_data = compress_data;
+        break;
+    case JBUF_SAVE_AND_PASS:
+        if (coef->whole_image[0] == 0) {
+            cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+        coef->pub.compress_data = compress_first_pass;
+        break;
+    case JBUF_CRANK_DEST:
+        if (coef->whole_image[0] == 0) {
+            cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+        coef->pub.compress_data = compress_output;
+        break;
+    default:
+        cinfo->err->msg_code = JERR_BAD_BUFFER_MODE;
+        (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        break;
+    }
 }
 
 } // namespace D3DX
