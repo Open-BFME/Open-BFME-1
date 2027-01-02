@@ -12,6 +12,7 @@
 #include "ascii_string.h"
 #include "Common/INIException.h"
 #include "../file/TextFile.h"
+#include "../sys_util/FPUControl.h"
 #include "../math/MathCoord2D.h"
 #include "../math/MathCoord3D.h"
 #include "../../Include/Lib/ICoord2D.h"
@@ -101,7 +102,6 @@ public:
 	virtual void xferUser( void *data, Int dataSize );	// +0x24
 };
 
-extern void setFPMode();
 
 enum INILoadType
 {

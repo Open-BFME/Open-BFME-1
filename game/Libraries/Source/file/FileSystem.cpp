@@ -79,7 +79,7 @@ public:
 };
 
 extern ArchiveFileSystem *TheArchiveFileSystem;
-extern char g_rva00061DE0;		// search the archives after the local files
+char g_rva00061DE0;		// search the archives after the local files
 
 class FileSystem
 {

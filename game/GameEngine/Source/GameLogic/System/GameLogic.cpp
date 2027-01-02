@@ -117,7 +117,7 @@ extern "C" StaticNameKey __identifier("?TheKey_multiplayerIsLocal@@3VStaticNameK
 #include "GameLogic/AIPathfind.h"
 #include "GameLogic/CaveSystem.h"
 #include "GameLogic/CrateSystem.h"
-#include "GameLogic/FPUControl.h"
+#include "../../../../Libraries/Source/sys_util/FPUControl.h"
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Locomotor.h"
 #include "GameLogic/Object.h"
@@ -491,30 +491,6 @@ static Waypoint * findNamedWaypoint(AsciiString name)
 		}
 	}
 	return NULL;
-}
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-__declspec(noinline) void setFPMode( void )
-{
-  // Set floating point round mode to CHOP, which only comes
-  // into play when precision is exceeded.  This is necessary
-  // for the fast float to int routines used elsewhere in the
-  // system.
-	//
-	// Also set floating point precision to low.  It could be
-	// anything as long as it is consistent, really, but this
-	// is in the (vain?) hope of any slight speed boost.
-	//
-	_fpreset();
-
-	UnsignedInt curVal = _statusfp();
-	UnsignedInt newVal = curVal;
-	newVal = (newVal & ~_MCW_RC) | (_RC_NEAR & _MCW_RC);
-	//newVal = (newVal & ~_MCW_RC) | (_RC_CHOP & _MCW_RC);
-	newVal = (newVal & ~_MCW_PC) | (_PC_24   & _MCW_PC);
-
-	_controlfp(newVal, _MCW_PC | _MCW_RC);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -5180,7 +5156,6 @@ extern bool g_deepCRC,g_liteCRC;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern class StatsCollector *TheStatsCollector;
-void setFPMode();
 class File;
 File *Rva009CB5F0CreateMemoryWriteFile(const char *name);
 inline BfmeByteStream* rva009CB5F0(const char* text) { return (BfmeByteStream*)Rva009CB5F0CreateMemoryWriteFile(text); }

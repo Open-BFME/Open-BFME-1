@@ -188,8 +188,8 @@ public:
 };
 
 extern LocalFileSystem *TheLocalFileSystem;
-extern const char *g_Va012D9030;	///< -> "BIGF"
-extern const char *g_Va012D9034;	///< -> "BIG4"
+const char *g_Va012D9030 = "BIGF";
+const char *g_Va012D9034 = "BIG4";
 
 class ArchiveFileSystem
 {

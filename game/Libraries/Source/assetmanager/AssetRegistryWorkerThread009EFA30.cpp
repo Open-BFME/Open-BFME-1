@@ -29,6 +29,7 @@
 
 #include <deque>
 #include <windows.h>
+#include "../sys_util/FPUControl.h"
 
 class Rva009EF0D0Element
 {
@@ -62,7 +63,6 @@ public:
 typedef _STL::deque<Rva009EF0D0Element *> AssetQueue;
 
 extern volatile bool g_q1Flag0134FAA8;
-void setFPMode();
 
 class AssetManagerImpl
 {

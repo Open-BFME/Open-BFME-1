@@ -16,7 +16,7 @@ int rva00061460Set()
 	return 1;
 }
 
-char g_rva00061DE0;
+extern char g_rva00061DE0;
 
 int rva00061DE0Set()
 {

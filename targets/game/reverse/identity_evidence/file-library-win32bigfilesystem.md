@@ -72,3 +72,22 @@ class now, so they carry their address:
 - 0x009CC2F0: old name `?swap@Rva009CC2F0Box@@QBEIXZ`, new name `?swap009CC2F0@Rva009CC2C0Entry@@QBEIXZ`
 - 0x009CC320: old name `?field@Rva009CC320FieldAddress@@QAEPAHXZ`, new name `?field@Rva009CC2C0Entry@@QAEPADXZ`
 - 0x009CC330: old name `?end@Rva009CC330Box@@QAEPADXZ`, new name `?end@Rva009CC2C0Entry@@QAEPADXZ`
+
+## Archive signature pointers
+
+WorldBuilder names this unit under Libraries/Source/file. Its four-byte
+header comparisons load pointers from VA 0x013C5B00 and 0x013C5B04
+(operands at RVAs 0x007AD412 and 0x007AD432), referencing the strings
+BIGF and BIG4 at VA 0x011FCEF4 and 0x011FCEEC respectively.
+
+In retail the matched openArchiveFile (RVA 0x009CC710) loads VA
+0x012D9030 and 0x012D9034 at RVAs 0x009CC818 and 0x009CC835. These
+are separate four-byte pointers to VA 0x0113CB5C and 0x0113CB54,
+respectively. Another pair at 0x012D719C/0x012D71A0 refers to the same
+strings and is not the pair used here. Keep the two existing symbol names.
+
+Open-BFME-2 e2e999599 Code/GameEngine/Source/GameClient/Win32BIGFileSystemRva006046B0.cpp
+uses a two-element array. BFME2-Rebuild d4b755ce6 has a draft file in
+src/Code/Libraries/Source/file. GeneralsMD GameEngineDevice/Source/Win32Device/Common/Win32BIGFileSystem.cpp
+has only the BIGF pointer. The two BFME 1 operands and pointees establish
+the definitions here independently.
