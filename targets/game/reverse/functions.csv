@@ -13799,7 +13799,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?FindIntrinsic@CParse@D3DXShader@@IAEJPAUD3DXTOKEN@2@PAVCNode@2@PAPAV42@2@Z,,0x00A7D349,1834,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?FindMatch@CShaderProgram@D3DXShader@@IAEPAVCInstruction@2@KPAV32@PAIII@Z,,0x00AB6BA2,609,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?FindMatchUp@CShaderProgram@D3DXShader@@IAEJKPAVCInstruction@2@PAPAV32@I@Z,,0x00AB6E03,465,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?FindObjectDims@CPSProgram@D3DXShader@@MAEJXZ,,0x00A935FF,236,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?FindOutput@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@AAK1PAH@Z,,0x00A93DB3,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?FindPackPlaces@CPSLegacyProgram@D3DXShader@@IAEJPAIPAHI@Z,,0x00A8D476,302,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?FindPoint@?$GXTri3Mesh@G$00$0PPPP@@@ABEIPAGI@Z,,0x00A09B31,71,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EmitTEXLDPT@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FA7C,208,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EmitTEXLDPR@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8F9A3,217,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?FindObjectDims@CPSProgram@D3DXShader@@MAEJXZ,,0x00A935FF,236,game/Libraries/Source/D3DX9/CPSProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
