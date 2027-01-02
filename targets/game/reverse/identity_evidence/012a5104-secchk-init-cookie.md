@@ -66,6 +66,37 @@ objects that contribute them (`20261120-crt-initializer-sentinels.md`).
 A first attempt gave the pointer external linkage and an address-derived name
 to obtain a row. That form is not the member's and was dropped.
 
+## Component check
+
+`tools/component_link.py crt` links the recovered CRT with a test program and
+checks the entry two ways.
+
+At run time the program reads the cookie after startup. It is no longer
+0xBB40E64E, and the image has no load configuration directory, so Windows did
+not set it.
+
+Against retail, the `.CRT$XCAA` section is placed at RVA 0x00EA5104. Nothing
+refers to an initializer-table entry, so no relocation in retail's code gives
+its address. The evidence is the table: between the placed delimiters `__xc_a`
+and `__xc_z`, that slot is the only one holding the address of the placed
+`___security_init_cookie`, and no other section claims it. A table entry that
+retail's table does not hold this way fails the component, because the linker
+keeps the entry of every object it links.
+
+Controls run on 2027-01-02, before and after the placement rule was added:
+
+| Change to the entry | Without the rule | With the rule |
+|---|---|---|
+| none | PASS, entry reported "unplaced, not in the image" | PASS, entry matches at 0x00EA5104 |
+| removed | FAIL: the program reads 0xBB40E64E | the same |
+| moved to `.CRT$XIAA` | PASS, the same report | FAIL: linked, no retail evidence places it |
+| pointed at `_setargv` | FAIL: the program reads 0xBB40E64E | FAIL for both reasons |
+
+The other five components print the same report with and without the rule.
+The rule does not place an entry that retail reaches through a jump or holds
+more than once (retail's two RTC tables repeat one pointer 25 times); such an
+entry fails until evidence for it is added.
+
 ## Donors
 
 Open BFME 2 at e2e99959 and BFME2-Rebuild at d4b755ce have no `init_cookie` and

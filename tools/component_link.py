@@ -35,6 +35,11 @@ It prints and checks:
               address) -- then compared byte for byte outside relocation
               fields. Two derivations that disagree are a conflict; an import
               reached through a slot other than retail's is a conflict too.
+              A CRT initializer-table entry (`.CRT$X..`, `.rtc$...`) is
+              referenced by nothing: it is placed at the one run of slots
+              between retail's delimiters that holds its pointers, and fails
+              when retail's table has no such run, because the linker keeps
+              the entry of every object it links.
   run         the driver's PASS/FAIL lines (zlib: plus Python's zlib inflating
               our streams and ours inflating Python's).
 
@@ -65,6 +70,7 @@ DIR32, DIR32NB, REL32 = 0x0006, 0x0007, 0x0014
 EXTERNAL, STATIC, WEAK_EXTERNAL = 2, 3, 105
 SKIP_FLAGS = 0x00000800 | 0x00000200 | 0x02000000  # LNK_REMOVE | LNK_INFO | DISCARDABLE (.drectve, .debug$*)
 UNINITIALIZED = 0x00000080
+LNK_COMDAT = 0x00001000
 JMP_INDIRECT = bytes([0xFF, 0x25])  # an import thunk: jmp [IAT slot]
 
 COMPONENTS = {
@@ -210,6 +216,10 @@ def coff(obj):
     for index in range(count):
         at = 20 + optional + index * 40
         name = data[at:at + 8].rstrip(b"\0").decode("latin-1")
+        if name[:1] == "/" and name[1:].isdigit():
+            # A name longer than eight bytes (.CRT$XCAA) is "/<offset>" into the string table.
+            start = table + 18 * nsyms + int(name[1:])
+            name = data[start:data.index(b"\0", start)].decode("latin-1")
         size, pointer, relocs = struct.unpack_from("<III", data, at + 16)
         nrelocs = struct.unpack_from("<H", data, at + 32)[0]
         flags = struct.unpack_from("<I", data, at + 36)[0]
@@ -330,6 +340,90 @@ class Placement:
                 continue
             if self.place(key, rva, f"PE export {name}"):
                 print(f"  retail export {name} at 0x{rva:08X} ({section['size']} exact bytes)")
+
+    def placed_address(self, obj, symbol):
+        """Retail address of a symbol of `obj` whose definition is already placed, else None."""
+        if symbol["section"] > 0:
+            key, offset = (obj, symbol["section"]), symbol["value"]
+        elif symbol["storage"] == EXTERNAL and symbol["name"] in self.defined:
+            owner, number, offset = self.defined[symbol["name"]]
+            key = (owner, number)
+        else:
+            known = self.anchors.get(symbol["name"]) or () if symbol["storage"] == EXTERNAL else ()
+            return next(iter(known)) if len(known) == 1 else None
+        return self.base[key] + offset if key in self.base else None
+
+    def initializer_tables(self):
+        """{table: (rva of its first slot, retail's slots up to the end delimiter)}.
+
+        A delimiter the component defines is where retail's own references put
+        it. One it does not define is read from its matched data row."""
+        import startup_tables
+        names = {name for _, begin, end in startup_tables.TABLES.values() for name in (begin, end)}
+        rows = collections.defaultdict(set)
+        with (ROOT / "targets/game/reverse/data_rows.csv").open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if row["name"] in names and row["status"] == "matched":
+                    rows[row["name"]].add(int(row["address"], 16) - (BASE if row["address_kind"] == "va" else 0))
+        tables = {}
+        for table, (_, begin, end) in startup_tables.TABLES.items():
+            edges = []
+            for name in (begin, end):
+                if name in self.defined:
+                    edges.append(self.placed_address(None, {"section": 0, "storage": EXTERNAL, "name": name}))
+                else:
+                    edges.append(next(iter(rows[name])) if len(rows[name]) == 1 else None)
+            if None in edges or edges[0] + 4 > edges[1]:
+                continue
+            slots = self.read(edges[0] + 4, edges[1] - edges[0] - 4)
+            if slots:
+                tables[table] = edges[0] + 4, slots
+        return tables
+
+    def place_initializer_entries(self):
+        """Place CRT initializer-table entries at the retail slots that hold them.
+
+        Startup walks the pointers between two delimiters. Nothing refers to an
+        entry, so no relocation in retail gives its address and run() cannot
+        place it. The evidence is retail's table: every pointer's target
+        already placed, and exactly one run of slots between the delimiters
+        holding those addresses in that order, claimed by no other section. A
+        slot must hold the address itself. An entry retail reaches through a
+        jump, holds more than once or does not hold stays unplaced, and
+        compare() then reports it as linked without evidence.
+        """
+        import startup_tables
+        tables = self.initializer_tables()
+        found = {}
+        for obj, (sections, symbols) in self.objs.items():
+            for section in sections:
+                key = (obj, section["number"])
+                table = startup_tables.table_of(section["name"])
+                if table not in tables or key in self.base or section["flags"] & SKIP_FLAGS or not section["body"]:
+                    continue
+                pointers = {}
+                for where, index, kind in section["relocs"]:
+                    target = symbols.get(index)
+                    address = self.placed_address(obj, target) if target and kind == DIR32 else None
+                    if address is None or where % 4 or where in pointers or where + 4 > section["size"]:
+                        pointers = None
+                        break
+                    addend = struct.unpack_from("<i", section["body"], where)[0]
+                    pointers[where] = struct.pack("<I", (BASE + address + addend) & 0xFFFFFFFF)
+                if not pointers or sorted(pointers) != list(range(0, section["size"], 4)):
+                    continue  # not a plain run of pointers to placed targets
+                start, slots = tables[table]
+                want = b"".join(pointers[where] for where in sorted(pointers))
+                hits = [at for at in range(0, len(slots) - len(want) + 1, 4) if slots[at:at + len(want)] == want]
+                if len(hits) == 1:
+                    found[key] = start + hits[0], len(want), table
+        claims = collections.Counter(rva + at for rva, size, _ in found.values() for at in range(0, size, 4))
+        for key, (rva, size, table) in found.items():
+            if all(claims[rva + at] == 1 for at in range(0, size, 4)):
+                sections, symbols = self.objs[key[0]]
+                if self.place(key, rva, f"retail's {table} initializer table"):
+                    print(f"  retail initializer table {table}: {section_label(sections, symbols, key[1])} "
+                          f"at 0x{rva:08X} ({size // 4} slot(s), the only run holding its pointers)")
 
     def read(self, rva, size):
         try:
@@ -479,6 +573,8 @@ class Placement:
                 rva = self.base.get(key)
                 if rva is None:
                     verdict = "unplaced"
+                    if table_entry(section):
+                        verdict = "unplaced table entry"
                     if section["body"] is not None and not section["relocs"] and section["size"] >= 8                             and not section["name"].startswith(".text"):
                         hits = self.find_content(section["body"])
                         if len(hits) == 1:
@@ -498,6 +594,24 @@ class Placement:
 
 
 # ------------------------------------------------------------------ link + run
+
+def table_entry(section):
+    """An initializer-table section the linker keeps for every object it links.
+
+    The map lists no static data and nothing refers to an entry, so neither
+    says whether one is in the image. Its section does: only a COMDAT is ever
+    dropped.
+    """
+    import startup_tables
+    return bool(startup_tables.table_of(section["name"])) and not section["flags"] & LNK_COMDAT
+
+
+def linked_members(verdict, members, label, in_image):
+    """Names that show an unplaced section is in the linked image; none if it was dropped."""
+    if verdict == "unplaced table entry":
+        return members or [label]
+    return [m for m in members if m in in_image]
+
 
 def toolchain():
     root = build.vc71_root()
@@ -690,6 +804,7 @@ def main(argv=None):
     if spec.get("exported_leaves"):
         from targets import load_target
         placement.place_exported_leaves(load_target("game"))
+    placement.place_initializer_entries()
     runtime = link_census.library_symbols(build.vc71_root() / "Vc7" / "lib" / "msvcrt.lib")
     stubs, imported = link_census.import_stubs(), link_census.retail_imports()
     print(f"\nexternals ({len(needs)}): name -> where the link resolved it; retail imports it?")
@@ -776,10 +891,11 @@ def main(argv=None):
           "(ledger, export or retail reference) with every relocation landing where retail's does")
     print(f"  data ({len(results) - len(code)} sections):")
     for obj, label, sname, size, rva, verdict, members in results:
-        if verdict == "unplaced":
+        if verdict.startswith("unplaced"):
             # No retail evidence places it. Harmless only if the link dropped it
             # (an inline COMDAT retail never emitted out of line, a scaffold).
-            kept = [m for m in members if m in in_image]
+            # An initializer-table entry is never dropped.
+            kept = linked_members(verdict, members, label, in_image)
             verdict = "unplaced, IN THE IMAGE" if kept else "unplaced, not in the image"
             if kept:
                 failures.append(f"{obj} {label}: linked into the image but no retail evidence places it")
