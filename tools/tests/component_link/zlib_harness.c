@@ -1,12 +1,17 @@
 /* Test driver for tools/component_link.py zlib: exercises the zlib 1.1.4
-   objects the link census links, through the public API only. No test
-   doubles: every name zlib references must come from zlib's own objects or
-   the CRT. argv[1] is a scratch directory the script cross-checks against
+   objects the link census links, through the public API only. One test
+   double (below); every other name zlib references must come from zlib's own
+   objects or the CRT. argv[1] is a scratch directory the script cross-checks against
    Python's independent zlib (text.z/random.z out, py.z in). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "zlib.h"
+
+/* TEST DOUBLE: z_errmsg.cpp points its two empty slots at the empty string
+   retail keeps at 0x0107301C, which a game file outside the library owns.
+   The name is a C++ one, so component_link.py compiles this driver with -TP. */
+extern const char g_Rva0107301CEmptyString[] = "";
 
 static int failures;
 

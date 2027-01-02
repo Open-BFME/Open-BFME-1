@@ -62,7 +62,13 @@ COMPONENTS = {
         "sources": ["game/Libraries/Source/Compression/ZLib/"],
         "driver": "zlib_harness.c",
         "include": ["game/Libraries/Source/Compression/ZLib"],
-        "doubles": {},
+        # -TP: the driver is C, but the one double below has a C++ name.
+        "flags": ["-TP"],
+        "doubles": {
+            "?g_Rva0107301CEmptyString@@3QBDB": "the empty string z_errmsg.cpp points two slots at; retail's copy "
+                                                "(0x0107301C) is owned by a game file outside the library, "
+                                                "so the driver defines an empty string",
+        },
     },
     "lzhl": {
         # mem_ops.cpp: retail's LZHL `new`/`delete` call the game's own operators
@@ -95,8 +101,9 @@ COMPONENTS = {
         "include": ["game/Libraries/Source/Lua"],
         # name -> why the driver defines it (reported as a TEST DOUBLE, never as resolved)
         "doubles": {
-            "?bfmeLogMsg574@@YAXPBD@Z": "luaB_print's game logger; retail's body is only the gen_asm "
-                                        "dump ?d_002e5090, so the driver records the text instead",
+            "?Rva002E5090ScriptLogMessage@@YAXPBD@Z": "luaB_print's game logger (0x002E5090); its body is game "
+                                                      "code outside the library, so the driver records the "
+                                                      "text instead",
             "?bfmeNotify2_574@@YAHPAX0@Z": "io_debug's game-console helper; retail's body is only "
                                            "the gen_asm dump ?d_002e5390, so the driver records the call",
         },
@@ -113,6 +120,22 @@ def rows_for(sources):
                     and any(row["source"].startswith(s) for s in sources):
                 out.append(row)
     return out
+
+
+def data_only_sources(sources, rows):
+    """Sources under `sources` that own matched data rows but no function row.
+
+    A table recovered in a file of its own (zlib's z_errmsg.cpp) has no row in
+    functions.csv, so rows_for never sees it and its object would be left out."""
+    have = {row["source"] for row in rows}
+    out = []
+    with (ROOT / "targets/game/reverse/data_rows.csv").open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            source = row.get("source") or ""
+            if row.get("status") == "matched" and source not in have and source not in out \
+                    and any(source.startswith(s) for s in sources):
+                out.append(source)
+    return [{"source": source} for source in out]
 
 
 def rel(path):
@@ -338,12 +361,24 @@ class Placement:
                 else:
                     self.outside[target["name"]].add(address)
                     known = self.anchors.get(target["name"])
+                    if known and address not in known and self.ilt_destination(address) in known:
+                        # Retail reaches a body in another TU through its ILT
+                        # entry. The name's own ledger row proves the body, and
+                        # the entry jumps exactly there.
+                        continue
                     if known and address not in known:
                         self.conflicts.append(f"{evidence}: {target['name']} at 0x{address:08X}, "
                                               f"ledger says {sorted(hex(a) for a in known)}")
                     continue
                 if self.place(key, address - offset, evidence):
                     queue.append(key)
+
+    def ilt_destination(self, address):
+        """Where the five-byte E9 jump at `address` goes, or None if it is not one."""
+        head = self.read(address, 5)
+        if not head or len(head) < 5 or head[0] != 0xE9:
+            return None
+        return (address + 5 + struct.unpack_from("<i", head, 1)[0]) & 0xFFFFFFFF
 
     def through_stub(self, key, address, target=None, offset=0):
         """Follow an ILT entry, without mistaking a real jump body for it.
@@ -485,7 +520,7 @@ def main(argv=None):
     failures = []
 
     rows = rows_for(spec["sources"])
-    objs, stale = ensure_objects(rows)
+    objs, stale = ensure_objects(rows + data_only_sources(spec["sources"], rows))
     print(f"component {args.component}: {len(rows)} matched rows in {len(objs)} objects")
     for name in stale:
         failures.append(f"stale object {name}")

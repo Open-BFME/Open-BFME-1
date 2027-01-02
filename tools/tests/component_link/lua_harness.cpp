@@ -10,10 +10,10 @@ extern "C" {
 }
 
 /* TEST DOUBLE: luaB_print writes through the game's logger
-   (retail ILT 0x0003EBAD -> 0x002E5090, a body known only as the gen_asm
-   dump ?d_002e5090). This one records what print() sends it. */
+   (retail ILT 0x0003EBAD -> 0x002E5090, game code outside the library).
+   This one records what print() sends it. */
 static char logged[1024];
-void bfmeLogMsg574(const char *message)
+void Rva002E5090ScriptLogMessage(const char *message)
 {
     if (strlen(logged) + strlen(message) < sizeof logged)
         strcat(logged, message);
