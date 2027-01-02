@@ -16,21 +16,53 @@ class State
 {
 public:
 	State(StateMachine *machine, AsciiString name);
-	virtual void stateAnchor(void);
+	virtual ~State();
 };
 
 class ActAsDozerState : public State
 {
 public:
 	ActAsDozerState(StateMachine *machine);
-	virtual void stateAnchor(void);
+	virtual ~ActAsDozerState();
+	virtual void stateSlot01();
+	virtual void stateSlot02();
+	virtual void stateSlot03();
+	virtual void stateSlot04();
+	virtual void stateSlot05();
+	virtual void stateSlot06();
+	virtual void stateSlot07();
+	virtual void stateSlot08();
+	virtual void stateSlot09();
+	virtual void stateSlot10();
+	virtual void stateSlot11();
+	virtual void stateSlot12();
+	virtual void stateSlot13();
+	virtual void stateSlot14();
+	virtual void stateSlot15();
+	virtual void stateSlot16();
 };
 
 class ActAsSupplyTruckState : public State
 {
 public:
 	ActAsSupplyTruckState(StateMachine *machine);
-	virtual void stateAnchor(void);
+	virtual ~ActAsSupplyTruckState();
+	virtual void stateSlot01();
+	virtual void stateSlot02();
+	virtual void stateSlot03();
+	virtual void stateSlot04();
+	virtual void stateSlot05();
+	virtual void stateSlot06();
+	virtual void stateSlot07();
+	virtual void stateSlot08();
+	virtual void stateSlot09();
+	virtual void stateSlot10();
+	virtual void stateSlot11();
+	virtual void stateSlot12();
+	virtual void stateSlot13();
+	virtual void stateSlot14();
+	virtual void stateSlot15();
+	virtual void stateSlot16();
 };
 
 ActAsDozerState::ActAsDozerState(StateMachine *machine) :

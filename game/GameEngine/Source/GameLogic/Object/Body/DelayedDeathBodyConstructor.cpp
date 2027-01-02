@@ -61,7 +61,6 @@ extern "C" void __identifier( "?ret4@Rva0020DC90Owner@@QAEXH@Z" )() throw( ... )
 extern "C" void __identifier( "?Rva0020DCA0Noop@@YGXPAX0@Z" )() throw( ... );
 extern "C" void __identifier( "?base@Rva0020FA60AllocProxy@@QAEPAXXZ" )() throw( ... );
 extern "C" void __identifier( "?setAudioEventInfo@AudioEventRTS@@QBEXPBUAudioEventInfo@@@Z" )() throw( ... );
-extern "C" void __identifier( "??_GDelayedDeathBody@@MAEPAXI@Z" )() throw( ... );
 extern "C" void __identifier( "?Rva002128A0Noop@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?name@Rva00212860Named@@QBEPBDXZ" )() throw( ... );
 extern "C" void __identifier( "?bfmeSeed@Gen_00212B40@@QAEXPAVBfmeSeedTarget@@@Z" )() throw( ... );
@@ -86,7 +85,7 @@ extern "C" void __identifier( "?rva002113a0@Rva002113A0Owner@@QAEXXZ" )() throw(
 class BehaviorModule
 {
 public:
-	virtual void behaviorModuleAnchor() = 0;
+	virtual ~BehaviorModule();
 
 private:
 	unsigned char m_data[8];
@@ -201,7 +200,6 @@ private:
 	bool m_unmodelled_E0;			// +0xE0
 	bool m_unmodelled_E1;			// +0xE1
 public:
-	BFME_TABLE_SLOT( behaviorModuleAnchor, BehaviorModule, "??_GDelayedDeathBody@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( behaviorModuleSlot01, BehaviorModule, "?Rva002128A0Noop@@YAXXZ" )
 	BFME_TABLE_SLOT( behaviorModuleSlot02, BehaviorModule, "?name@Rva00212860Named@@QBEPBDXZ" )
 	BFME_TABLE_SLOT( behaviorModuleSlot03, BehaviorModule, "?bfmeSeed@Gen_00212B40@@QAEXPAVBfmeSeedTarget@@@Z" )

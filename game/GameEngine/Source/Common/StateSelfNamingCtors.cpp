@@ -62,8 +62,7 @@ class AIInternalMoveToState
 {
 public:
 	AIInternalMoveToState( void *machine, AsciiString name );
-
-	virtual void stateBaseAnchor();
+	virtual ~AIInternalMoveToState();
 };
 
 #define BFME_STATE_SELF_NAMING_CTOR( NAME, BASE, TEXT )                       \
@@ -98,17 +97,35 @@ class StateMachine;
 // name, and the literal is Zero Hour's (AIDockAdvancePositionState passes
 // "AIDockApproachState" there too).
 // identity_evidence/0014f510-aidock-movetoentry-ctor.md, aidock-state-ctors.md
-#define BFME_STATE_CTOR( NAME, BASE, TEXT )                                   \
-	class NAME : public BASE                                                  \
-	{                                                                         \
-	public:                                                                   \
-		NAME( StateMachine *machine );                                        \
-	};                                                                        \
-	NAME::NAME( StateMachine *machine ) : BASE( machine, AsciiString( TEXT ) ) {}
+#define BFME_DOCK_STATE_CTOR( NAME, SLOT, TEXT ) \
+	class NAME : public AIInternalMoveToState \
+	{ \
+	public: \
+		NAME( StateMachine *machine ); \
+		virtual ~NAME(); \
+		virtual void SLOT##01(); \
+		virtual void SLOT##02(); \
+		virtual void SLOT##03(); \
+		virtual void SLOT##04(); \
+		virtual void SLOT##05(); \
+		virtual void SLOT##06(); \
+		virtual void SLOT##07(); \
+		virtual void SLOT##08(); \
+		virtual void SLOT##09(); \
+		virtual void SLOT##10(); \
+		virtual void SLOT##11(); \
+		virtual void SLOT##12(); \
+		virtual void SLOT##13(); \
+		virtual void SLOT##14(); \
+		virtual void SLOT##15(); \
+		virtual void SLOT##16(); \
+		virtual void SLOT##17(); \
+	}; \
+	NAME::NAME( StateMachine *machine ) : AIInternalMoveToState( machine, AsciiString( TEXT ) ) {}
 
-BFME_STATE_CTOR( AIDockAdvancePositionState, AIInternalMoveToState, "AIDockApproachState" )
-BFME_STATE_CTOR( AIDockMoveToEntryState, AIInternalMoveToState, "AIDockMoveToEntryState" )
-BFME_STATE_CTOR( AIDockMoveToRallyState, AIInternalMoveToState, "AIDockMoveToRallyState" )
+BFME_DOCK_STATE_CTOR( AIDockAdvancePositionState, aIDockAdvancePositionStateSlot, "AIDockApproachState" )
+BFME_DOCK_STATE_CTOR( AIDockMoveToEntryState, aIDockMoveToEntryStateSlot, "AIDockMoveToEntryState" )
+BFME_DOCK_STATE_CTOR( AIDockMoveToRallyState, aIDockMoveToRallyStateSlot, "AIDockMoveToRallyState" )
 class SupplyTruckWantsToPickUpOrDeliverBoxesState : public Rva000A19E0StateBase
 {
 public:

@@ -18,11 +18,6 @@ public:
 
 private:
 	unsigned char m_pad[0x20c];
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DevastateSpecialPowerModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( DevastateSpecialPowerModuleDataBase )
 };
 
 class DevastateSpecialPowerModuleData : public DevastateSpecialPowerModuleDataBase
@@ -30,6 +25,9 @@ class DevastateSpecialPowerModuleData : public DevastateSpecialPowerModuleDataBa
 public:
 	DevastateSpecialPowerModuleData();
 	virtual ~DevastateSpecialPowerModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DevastateSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DevastateSpecialPowerModuleData )
 
 private:
 	unsigned int m_210;

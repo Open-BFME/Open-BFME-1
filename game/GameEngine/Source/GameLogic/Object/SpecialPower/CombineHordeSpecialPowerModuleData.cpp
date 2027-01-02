@@ -15,11 +15,6 @@ public:
 	virtual ~ModuleDataBase_CombineHordeSpecialPowerModuleData();
 private:
 	unsigned char m_base[524];
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase_CombineHordeSpecialPowerModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase_CombineHordeSpecialPowerModuleData )
 };
 
 class CombineHordeSpecialPowerModuleData : public ModuleDataBase_CombineHordeSpecialPowerModuleData
@@ -27,6 +22,9 @@ class CombineHordeSpecialPowerModuleData : public ModuleDataBase_CombineHordeSpe
 public:
 	CombineHordeSpecialPowerModuleData();
 	virtual ~CombineHordeSpecialPowerModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CombineHordeSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( CombineHordeSpecialPowerModuleData )
 private:
 	float m_field;
 };

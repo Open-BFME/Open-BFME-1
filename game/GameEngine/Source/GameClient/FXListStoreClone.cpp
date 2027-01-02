@@ -36,7 +36,7 @@ class Inner010EAD58
 {
 public:
 	Inner010EAD58() : count(0) {}
-	virtual ~Inner010EAD58();
+	virtual ~Inner010EAD58() {}
 	int count;
 };
 

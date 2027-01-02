@@ -17,7 +17,7 @@ template <int Category>
 class CategoryModuleInfo
 {
 public:
-	virtual void unusedVirtual();
+	virtual void flags0() = 0;
 
 protected:
 	~CategoryModuleInfo() {}

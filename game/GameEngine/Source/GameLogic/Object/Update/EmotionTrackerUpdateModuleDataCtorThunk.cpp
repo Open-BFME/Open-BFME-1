@@ -62,10 +62,6 @@ public:
 private:
 	unsigned int m_value04;
 
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( Gen_dtor_00125260 )
-	BFME_MODULE_DATA_OWN_SLOTS( Gen_dtor_00125260 )
 };
 
 class EmotionTrackerUpdateModuleData : public Gen_dtor_00125260
@@ -73,6 +69,9 @@ class EmotionTrackerUpdateModuleData : public Gen_dtor_00125260
 public:
 	EmotionTrackerUpdateModuleData();
 	virtual ~EmotionTrackerUpdateModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( EmotionTrackerUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( EmotionTrackerUpdateModuleData )
 private:
 	unsigned int m_value08;
 	unsigned int m_value0C;

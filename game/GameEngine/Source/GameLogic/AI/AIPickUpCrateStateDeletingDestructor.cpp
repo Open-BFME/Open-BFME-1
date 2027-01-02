@@ -31,7 +31,7 @@ extern "C" void __identifier( "?computePath@Rva00178D90State@@QAE_NXZ" )() throw
 
 // The destructor (0x0015B730) is implicit: a bare jump to the base destructor
 // with no table store, the shape VC7.1 gives an implicit virtual destructor.
-class AIInternalMoveToState
+class __declspec(novtable) AIInternalMoveToState
 {
 public:
 	virtual ~AIInternalMoveToState();

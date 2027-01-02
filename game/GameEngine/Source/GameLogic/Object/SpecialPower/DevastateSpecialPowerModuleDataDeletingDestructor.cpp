@@ -25,6 +25,22 @@ public:
 class DevastateSpecialPowerModuleData : public SpecialPowerModuleData
 {
 public:
+	virtual void moduleDataSlot01();
+	virtual void moduleDataSlot02();
+	virtual void moduleDataSlot03();
+	virtual void moduleDataSlot04();
+	virtual void moduleDataSlot05();
+	virtual void moduleDataSlot06();
+	virtual void moduleDataSlot07();
+	virtual void moduleDataSlot08();
+	virtual void moduleDataSlot09();
+	virtual void moduleDataSlot10();
+	virtual void moduleDataSlot11();
+	virtual void moduleDataSlot12();
+	virtual void moduleDataSlot13();
+	virtual void moduleDataSlot14();
+	virtual void moduleDataSlot15();
+	virtual void moduleDataSlot16();
 	__forceinline DevastateSpecialPowerModuleData(SpecialPowerViewTag tag) : SpecialPowerModuleData(tag) {}
 };
 

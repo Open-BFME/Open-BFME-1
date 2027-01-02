@@ -5,12 +5,7 @@
 // installs vtable 0x0113A3A0, whose Resize/Clear/ID slots have the canonical
 // DynamicVectorClass layout.
 
-template <class T>
-class DynamicVectorClass
-{
-public:
-	virtual ~DynamicVectorClass();
-};
+#include "vector.h"
 
 void forceDynamicVectorVoidDeletingDestructor()
 {

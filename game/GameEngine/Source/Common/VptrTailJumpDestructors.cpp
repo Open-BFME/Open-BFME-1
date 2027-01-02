@@ -222,7 +222,30 @@ BFME_VPTR_TAIL_JUMP_DTOR( Rva00121D10TailDtor, Rva0002B8C8TailBase )
 // 0x0015B9D0 is AIGuardMachine's destructor: it installs vftable 0x01095FE0, the
 // one the matched AIGuardMachine ctor (0x0015D1D0) installs, and is reached via
 // ILT 0x00035D46 from the matched ??_GAIGuardMachine (0x0015C030).
-BFME_VPTR_TAIL_JUMP_DTOR( AIGuardMachine, StateMachine )
+class AIGuardMachine : public StateMachine
+{
+public:
+	virtual ~AIGuardMachine();
+	virtual void aIGuardMachineSlot01();
+	virtual void aIGuardMachineSlot02();
+	virtual void aIGuardMachineSlot03();
+	virtual void aIGuardMachineSlot04();
+	virtual void aIGuardMachineSlot05();
+	virtual void aIGuardMachineSlot06();
+	virtual void aIGuardMachineSlot07();
+	virtual void aIGuardMachineSlot08();
+	virtual void aIGuardMachineSlot09();
+	virtual void aIGuardMachineSlot10();
+	virtual void aIGuardMachineSlot11();
+	virtual void aIGuardMachineSlot12();
+	virtual void aIGuardMachineSlot13();
+	virtual void aIGuardMachineSlot14();
+	virtual void aIGuardMachineSlot15();
+};
+
+AIGuardMachine::~AIGuardMachine()
+{
+}
 BFME_VPTR_TAIL_JUMP_DTOR( Rva0015E730TailDtor, StateMachine )
 // 0x0015F730 is AIHarvestMachine's protected destructor: it installs vftable
 // 0x01096650, the one the matched AIHarvestMachine ctor (0x0015FE90) installs,
@@ -231,6 +254,23 @@ class AIHarvestMachine : public StateMachine
 {
 protected:
 	virtual ~AIHarvestMachine();
+public:
+	// AIHarvestMachine.cpp defines the fifteen slots after the deleting destructor.
+	virtual void stateMachineSlot01();
+	virtual void stateMachineSlot02();
+	virtual void stateMachineSlot03();
+	virtual void stateMachineSlot04();
+	virtual void stateMachineSlot05();
+	virtual void stateMachineSlot06();
+	virtual void stateMachineSlot07();
+	virtual void stateMachineSlot08();
+	virtual void stateMachineSlot09();
+	virtual void stateMachineSlot10();
+	virtual void stateMachineSlot11();
+	virtual void stateMachineSlot12();
+	virtual void stateMachineSlot13();
+	virtual void stateMachineSlot14();
+	virtual void stateMachineSlot15();
 };
 AIHarvestMachine::~AIHarvestMachine()
 {
@@ -304,6 +344,21 @@ class AITNGuardMachine : public StateMachine
 {
 public:
 	virtual ~AITNGuardMachine();
+	virtual void aITNGuardMachineSlot01();
+	virtual void aITNGuardMachineSlot02();
+	virtual void aITNGuardMachineSlot03();
+	virtual void aITNGuardMachineSlot04();
+	virtual void aITNGuardMachineSlot05();
+	virtual void aITNGuardMachineSlot06();
+	virtual void aITNGuardMachineSlot07();
+	virtual void aITNGuardMachineSlot08();
+	virtual void aITNGuardMachineSlot09();
+	virtual void aITNGuardMachineSlot10();
+	virtual void aITNGuardMachineSlot11();
+	virtual void aITNGuardMachineSlot12();
+	virtual void aITNGuardMachineSlot13();
+	virtual void aITNGuardMachineSlot14();
+	virtual void aITNGuardMachineSlot15();
 };
 AITNGuardMachine::~AITNGuardMachine()
 {
@@ -355,6 +410,22 @@ class AIDockMachine : public StateMachine
 {
 protected:
 	virtual ~AIDockMachine();
+public:
+	virtual void aIDockMachineSlot01();
+	virtual void aIDockMachineSlot02();
+	virtual void aIDockMachineSlot03();
+	virtual void aIDockMachineSlot04();
+	virtual void aIDockMachineSlot05();
+	virtual void aIDockMachineSlot06();
+	virtual void aIDockMachineSlot07();
+	virtual void aIDockMachineSlot08();
+	virtual void aIDockMachineSlot09();
+	virtual void aIDockMachineSlot10();
+	virtual void aIDockMachineSlot11();
+	virtual void aIDockMachineSlot12();
+	virtual void aIDockMachineSlot13();
+	virtual void aIDockMachineSlot14();
+	virtual void aIDockMachineSlot15();
 };
 
 AIDockMachine::~AIDockMachine()

@@ -100,5 +100,33 @@ R4_OWNED_PTR_DTOR_GUARDED( Rva00179550, AIInternalMoveToState, 0x5C )
 // Rva00183C10 now lives with its constructor and full 18-slot class in
 // GameLogic/AI/Rva00183AF0StateCtor.cpp.
 R4_OWNED_PTR_DTOR_PLAIN( Rva00183DC0, AIInternalMoveToState, 0x68 )
-R4_OWNED_PTR_DTOR_PLAIN( DozerActionState, R4Base000A1B30, 0x24 )
+struct DozerActionState : public R4Base000A1B30
+{
+	char m_pad[0x24];
+	GenOwned *m_owned;
+	virtual ~DozerActionState();
+	// DozerActionStateCtorThunk.cpp supplies slots 1 through 16 of 0x010C6F70.
+	virtual void stateSlot01();
+	virtual void stateSlot02();
+	virtual void stateSlot03();
+	virtual void stateSlot04();
+	virtual void stateSlot05();
+	virtual void stateSlot06();
+	virtual void stateSlot07();
+	virtual void stateSlot08();
+	virtual void stateSlot09();
+	virtual void stateSlot10();
+	virtual void stateSlot11();
+	virtual void stateSlot12();
+	virtual void stateSlot13();
+	virtual void stateSlot14();
+	virtual void stateSlot15();
+	virtual void stateSlot16();
+};
+
+DozerActionState::~DozerActionState()
+{
+	delete m_owned;
+	m_owned = 0;
+}
 R4_OWNED_PTR_DTOR_PLAIN( Rva002BF7D0, R4Base000A1B30, 0x28 )

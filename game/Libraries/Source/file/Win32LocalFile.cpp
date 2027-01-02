@@ -83,6 +83,7 @@ public:
 	virtual ~LocalFile();
 
 	virtual Bool open( const char *filename, Int access = 0 );
+	virtual void close( void );
 	virtual Int read( void *buffer, Int bytes );
 	virtual Int write( const void *buffer, Int bytes );
 	virtual Int seek( Int bytes, seekMode mode );

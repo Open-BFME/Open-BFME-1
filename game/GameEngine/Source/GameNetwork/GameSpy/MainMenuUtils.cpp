@@ -165,7 +165,6 @@ class BfmeErasedValue_00627200
 {
 public:
 	BfmeErasedValue_00627200() {}
-	BfmeErasedValue_00627200( const BfmeErasedValue_00627200 &other );
 	~BfmeErasedValue_00627200();
 
 	BfmeStartAsciiString server;
@@ -175,6 +174,14 @@ public:
 	BfmeStartAsciiString localFile;
 	BfmeStartAsciiString regKey;
 	Bool tryResume;
+};
+
+// The list copies the six strings and resume flag through 0x006270C0.
+class Open2Rec6270C0 : public BfmeErasedValue_00627200
+{
+public:
+	Open2Rec6270C0() {}
+	Open2Rec6270C0( const Open2Rec6270C0 &other );
 };
 
 class BfmeStartNodeAllocAccess
@@ -230,8 +237,8 @@ inline BfmeStartNodeAllocator<U> &__stl_alloc_rebind(
 }
 }
 
-typedef std::list<BfmeErasedValue_00627200,
-	BfmeStartNodeAllocator<BfmeErasedValue_00627200> > BfmeStartDownloadList;
+typedef std::list<Open2Rec6270C0,
+	BfmeStartNodeAllocator<Open2Rec6270C0> > BfmeStartDownloadList;
 
 class BfmeStartDownloadManager
 {
@@ -285,10 +292,10 @@ void StartDownloadingPatches( void )
 		return;
 	else
 	{
-		std::list<BfmeErasedValue_00627200>::iterator it = downloadQueue.begin();
+		std::list<Open2Rec6270C0>::iterator it = downloadQueue.begin();
 		while (it != downloadQueue.end())
 		{
-			BfmeErasedValue_00627200 q = *it;
+			Open2Rec6270C0 q = *it;
 			((BfmeStartDownloadManager *)TheDownloadManager)->queueFileForDownload(
 				q.server, q.userName, q.password,
 				q.file, q.localFile, q.regKey, q.tryResume);
@@ -1039,7 +1046,7 @@ static __forceinline const char *patchReverseFind(const AsciiString &string, cha
 
 // Open BFME 2: Code/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp.
 static void Rva0062FA20(int mandatory,AsciiString downloadURL){
- BfmeErasedValue_00627200 q;bool success=true;
+ Open2Rec6270C0 q;bool success=true;
  AsciiString connectionType;success &= downloadURL.nextToken(&connectionType,":");
  AsciiString server;success &= downloadURL.nextToken(&server,":/");
  AsciiString user;success &= downloadURL.nextToken(&user,":@");

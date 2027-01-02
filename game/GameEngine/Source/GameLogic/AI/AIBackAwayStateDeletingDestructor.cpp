@@ -27,7 +27,7 @@ extern "C" void __identifier( "?computePath@AIInternalMoveToState@@MAE_NXZ" )() 
 // That ILT reaches 0x001858C0, a five-byte jump to the matched
 // ??1AIInternalMoveToState (ILT 0x0004AAF7 -> 0x00172430): the derived
 // complete destructor has nothing of its own to tear down.
-class AIInternalMoveToState
+class __declspec(novtable) AIInternalMoveToState
 {
 public:
 	virtual ~AIInternalMoveToState();

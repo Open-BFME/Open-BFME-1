@@ -32,16 +32,15 @@ public:
 private:
 	unsigned char m_data[12];
 
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( UpdateModuleDataView )
-	BFME_MODULE_DATA_OWN_SLOTS( UpdateModuleDataView )
 };
 
 class EmotionTrackerUpdateModuleData : public UpdateModuleDataView
 {
 public:
 	virtual ~EmotionTrackerUpdateModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( EmotionTrackerUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( EmotionTrackerUpdateModuleData )
 
 private:
 	EmotionTrackerUpdateName m_name0;

@@ -119,13 +119,18 @@ struct Rva006B9320AudioFile
 class Rva006910F0Handle
 {
 public:
-	Rva006910F0Handle(const Rva006910F0Handle &other);
 	~Rva006910F0Handle();
 
 	bool isReady() const { return m_target == 0 || m_target->m_ready; }
 	bool hasFailed() const { return m_target->m_failed; }
 
 	Rva006B9320AudioFile *m_target;
+};
+
+class Rva00691110Handle : public Rva006910F0Handle
+{
+public:
+	Rva00691110Handle(const Rva00691110Handle &other);
 };
 
 // The scoped mutex hold. Its three out-of-line parts are 0x006915E0 (destructor),
@@ -247,7 +252,7 @@ struct Rva006B9320Request
 	int m_action;
 	Rva006B9320Field *m_field;
 	void *m_payload;
-	Rva006910F0Handle m_file;
+	Rva00691110Handle m_file;
 	unsigned char m_flag10;
 	unsigned char m_flag11;
 };
@@ -589,7 +594,7 @@ unsigned int AudioManager::rva006B9500(const AudioEventRTS *event,
 						unsigned char remove = 1;
 						if ((*it)->m_file.m_target)
 						{
-							Rva006910F0Handle file((*it)->m_file);
+							Rva00691110Handle file((*it)->m_file);
 							guard.release();
 							while (!file.isReady() && !file.hasFailed())
 								Sleep(1);

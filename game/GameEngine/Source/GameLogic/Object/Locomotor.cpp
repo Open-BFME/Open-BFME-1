@@ -360,11 +360,7 @@ LocomotorTemplate::LocomotorTemplate()
 #endif
 
 //-------------------------------------------------------------------------------------------------
-// ??1LocomotorTemplate@@MAE@XZ present-unmatched
-LocomotorTemplate::~LocomotorTemplate()
-{
-
-}
+// The complete destructor at 0x001B5550 is defined in BfmeConv1639.cpp.
 
 //-------------------------------------------------------------------------------------------------
 extern const Real g_rva01075350;

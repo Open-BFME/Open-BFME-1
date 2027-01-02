@@ -91,12 +91,14 @@ extern "C" __declspec(noinline) UnsignedInt __stdcall bfme_timeGetTime( void )
 class ProcessAnimateWindowSlideFromBottomTimed
 {
 public:
+	virtual ~ProcessAnimateWindowSlideFromBottomTimed();
+	virtual void initAnimateWindow( AnimateWindow * );
 	virtual void initReverseAnimateWindow( AnimateWindow *, UnsignedInt );
+	virtual Bool updateAnimateWindow( AnimateWindow * );
+	virtual Bool reverseAnimateWindow( AnimateWindow * );
+	virtual void setMaxDuration( UnsignedInt );
 
 	UnsignedInt m_maxDuration;
-
-public:
-	virtual ~ProcessAnimateWindowSlideFromBottomTimed();
 
 private:
 	friend void forceProcessAnimateWindowSlideFromBottomTimedDeletingDestructor(const ProcessAnimateWindowSlideFromBottomTimed &);

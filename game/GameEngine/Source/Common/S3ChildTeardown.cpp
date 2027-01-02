@@ -46,10 +46,10 @@ private:
 	char m_bfmePad[0x10];
 };
 
-class BfmeChildB
+class Q4Sub00C9CC70
 {
 public:
-	~BfmeChildB(void);					// retail 0x0089CC70
+	~Q4Sub00C9CC70(void);					// ILT 0x0089CC70 to 0x0089C900
 
 	void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
 
@@ -68,24 +68,14 @@ private:
 	char m_bfmePad[0x18];
 };
 
-extern "C" void __identifier("?bfmeGoVB@BfmeThingVBW@@QAEXXZ")() throw(...);
-
-class BfmeDropObjectB
+class BfmeThingVBW
 {
 public:
-	__forceinline ~BfmeDropObjectB(void)
-	{
-		union { void (*symbol)(); void (BfmeDropObjectB::*member)(); } call;
-		call.symbol = &__identifier("?bfmeGoVB@BfmeThingVBW@@QAEXXZ");
-		(this->*call.member)();
-	}
-
-	void operator delete(void *p, unsigned int bytes) { TheBfmeFree(p, bytes); }
+	void bfmeGoVB();
 
 private:
 	char m_bfmePad[0x10];
 };
-
 
 class Gen_00783A50
 {
@@ -146,7 +136,7 @@ public:
 
 private:
 	char m_bfmeHead[0x10 - 4];
-	BfmeChildB *m_bfmeChild;				// +0x10
+	Q4Sub00C9CC70 *m_bfmeChild;				// +0x10
 public:
 	BFME_TABLE_SLOT( table4Slot01, Gen_008BD820, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( table4Slot02, Gen_008BD820, "?go@Rva008A2C60@@QAEXXZ" )
@@ -162,7 +152,7 @@ public:
 
 private:
 	char m_bfmeHead[0x10 - 4];
-	BfmeChildB *m_bfmeChild;				// +0x10
+	Q4Sub00C9CC70 *m_bfmeChild;				// +0x10
 public:
 	BFME_TABLE_SLOT( tableSlot01, Gen_008BD880, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( tableSlot02, Gen_008BD880, "?go@Rva008A2C60@@QAEXXZ" )
@@ -178,7 +168,7 @@ public:
 
 private:
 	char m_bfmeHead[0x10 - 4];
-	BfmeChildB *m_bfmeChild;				// +0x10
+	Q4Sub00C9CC70 *m_bfmeChild;				// +0x10
 public:
 	BFME_TABLE_SLOT( table2Slot01, Gen_008BD8E0, "?scalarDelete@Gen_008AB930@@QAEPAXI@Z" )
 	BFME_TABLE_SLOT( table2Slot02, Gen_008BD8E0, "?go@Rva008A2C60@@QAEXXZ" )
@@ -193,7 +183,11 @@ __declspec(noinline) void bfmeDropA(void *p)
 // ?bfmeDropB@@YAXPAX@Z
 __declspec(noinline) void bfmeDropB(void *p)
 {
-	delete (BfmeDropObjectB *)p;
+	if (p)
+	{
+		static_cast<BfmeThingVBW *>(p)->bfmeGoVB();
+		TheBfmeFree(p, sizeof(BfmeThingVBW));
+	}
 }
 
 // ?bfmeCleanup@Gen_00783A50@@QAEXXZ

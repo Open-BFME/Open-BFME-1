@@ -13,11 +13,6 @@
 // The unwind slot is written once, for the base, just before the member's
 // constructor -- the only call here that can throw once something is standing.
 
-#include "../../Include/Common/bfme_table_slot.h"
-
-extern "C" void __identifier("??_GOverridable@@MAEPAXI@Z")() throw(...);
-extern "C" void __identifier("??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z")() throw(...);
-
 class LargeGroupAudioKeyMap
 {
 public:
@@ -34,29 +29,31 @@ extern "C" void __identifier( "??1Overridable@@MAE@XZ" )() throw( ... );
 class __declspec( novtable ) LargeGroupAudioUnusedKnownKeysBase
 {
 public:
-	LargeGroupAudioUnusedKnownKeysBase(
-			const LargeGroupAudioUnusedKnownKeysBase &other); // ILT 0x0001DE26
 	// The matched body this destructor reaches, still filed under another name.
-	__forceinline ~LargeGroupAudioUnusedKnownKeysBase()
+	virtual ~LargeGroupAudioUnusedKnownKeysBase()
 	{
 		union { void ( *symbol )(); void ( LargeGroupAudioUnusedKnownKeysBaseBodyView::*member )(); } call;
 		call.symbol = &__identifier( "??1Overridable@@MAE@XZ" );
 		( ( ( LargeGroupAudioUnusedKnownKeysBaseBodyView * )( void * )this )->*call.member )();
 	}
 
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GOverridable@@MAEPAXI@Z" )
-
 private:
 	char m_bfmePad[0x0C - 0x04];
 };
 
-class LargeGroupAudioUnusedKnownKeys : public LargeGroupAudioUnusedKnownKeysBase
+// ILT 0x0001DE26 takes the source address as a single word and resets the override link.
+class Rva000948E0 : public LargeGroupAudioUnusedKnownKeysBase
+{
+public:
+	Rva000948E0(int source);
+};
+
+class LargeGroupAudioUnusedKnownKeys : public Rva000948E0
 {
 public:
 	LargeGroupAudioUnusedKnownKeys(const LargeGroupAudioUnusedKnownKeys &other);
 
-	BFME_TABLE_SLOT( override0, LargeGroupAudioUnusedKnownKeysBase, "??_GLargeGroupAudioUnusedKnownKeys@@UAEPAXI@Z" )
+	virtual ~LargeGroupAudioUnusedKnownKeys();
 
 private:
 	LargeGroupAudioKeyMap m_bfmeKeys;			// +0x0C
@@ -65,7 +62,7 @@ private:
 // ??0LargeGroupAudioUnusedKnownKeys@@QAE@ABV0@@Z
 LargeGroupAudioUnusedKnownKeys::LargeGroupAudioUnusedKnownKeys(
 		const LargeGroupAudioUnusedKnownKeys &other) :
-	LargeGroupAudioUnusedKnownKeysBase(other),
+	Rva000948E0(reinterpret_cast<int>(&other)),
 	m_bfmeKeys(other.m_bfmeKeys)
 {
 }

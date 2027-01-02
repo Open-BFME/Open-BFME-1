@@ -73,15 +73,21 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameNetwork/GameInfo.h
+#include "../../Include/Common/bfme_table_slot.h"
+extern "C" void __identifier("?get@Rva0006E6F0Null@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?get@Rva0006E700Null@@QAEPAXXZ")() throw(...);
+extern "C" void __identifier("?identity@Rva00686DE0Self@@QBEPAXXZ")() throw(...);
+
 class GameSlot
 {
 public:
 	GameSlot(const GameSlot &other);		// retail 0x0006E600
 	~GameSlot();					// ILT thunk 0x0000B988
 
-	virtual void _bfme_slot0(void) = 0;
-	virtual void _bfme_slot1(void) = 0;
-	virtual void _bfme_slot2(void) = 0;
+	virtual void reset();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( asLANGameSlot, GameSlot, "?get@Rva0006E6F0Null@@QAEPAXXZ" )
+	BFME_TABLE_SLOT( asGameSpyGameSlot, GameSlot, "?get@Rva0006E700Null@@QAEPAXXZ" )
 
 	SlotState m_state;
 	Bool m_isAccepted;
@@ -142,6 +148,7 @@ class LANGameSlot : public GameSlot
 {
 public:
 	LANGameSlot(const LANGameSlot &other);
+	BFME_TABLE_SLOT( asLANGameSlot, GameSlot, "?identity@Rva00686DE0Self@@QBEPAXXZ" )
 
 private:
 	LANPlayer m_user;				// this+0x44

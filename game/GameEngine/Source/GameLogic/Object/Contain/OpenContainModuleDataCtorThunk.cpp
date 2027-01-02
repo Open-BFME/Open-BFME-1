@@ -28,12 +28,10 @@
 // The unwind funclets of 0x00227200 reach these destructors by ILT: the base
 // 0x000374D4 -> 0x00122D40, the handles 0x0001A401 -> 0x0039D550, the lists
 // 0x0003E21B -> 0x00129BB0 and 0x00038DF2. The handle constructor is 0x003A0410.
-// 0x01336E50 is the object Rva00C6DC10StaticInit.cpp defines without const.
 #pragma comment(linker, "/alternatename:??1Gen_dtor_00125260@@UAE@XZ=?m@Gen_00122d40@@QAEXXZ")
 #pragma comment(linker, "/alternatename:??0AttributeHandleStandIn@@QAE@XZ=??0Gen003A0410@@QAE@XZ")
 #pragma comment(linker, "/alternatename:??1Gen_uwm_0003e21b@@QAE@XZ=?j_0003e21b@@YAXXZ")
 #pragma comment(linker, "/alternatename:??1Gen_uwm_00038df2@@QAE@XZ=?j_00038df2@@YAXXZ")
-#pragma comment(linker, "/alternatename:?Rva01336E50EmptyString@@3VAsciiString@@B=?Rva01336E50EmptyString@@3VAsciiString@@A")
 // The clear at the end calls the erase instance at 0x00065960 (ILT 0x00024C17).
 #pragma comment(linker, "/alternatename:?erase@Rva0076F980Mid@@QAEPAVAsciiString@@PAV2@0@Z=?erase@?$vector@UGen_t_00065960_p4cd@@V?$allocator@UGen_t_00065960_p4cd@@@_STL@@@_STL@@QAEPAUGen_t_00065960_p4cd@@PAU3@0@Z")
 #pragma comment(linker, "/alternatename:??1Rva0076F980Mid@@QAE@XZ=??1?$vector@VAsciiString@@V?$allocator@VAsciiString@@@_STL@@@_STL@@QAE@XZ")
@@ -59,7 +57,7 @@ extern "C" void __identifier( "?m@Gen_00115f10@@QAE_NXZ" )() throw( ... );
 // +0x04, and the base's own constructor is trivial, so the derived constructor
 // installs the derived vtable directly (the same elision
 // LargeGroupBonusUpdateModuleDataCtor.cpp records for its base).
-class Gen_dtor_00125260
+class __declspec(novtable) Gen_dtor_00125260
 {
 public:
 	virtual ~Gen_dtor_00125260();
@@ -114,10 +112,6 @@ public:
 private:
 	char m_storage[ 0x6C ];
 };
-
-// ?Rva01336E50EmptyString@@3VAsciiString@@B - the global the body pushes for
-// both AudioEventRTS constructions.
-#define Rva01336E50EmptyString AsciiString::TheEmptyString
 
 // Retail calls 0x0082E540 for the fixed 0x24/0x3C nodes below. Its
 // freelist/lock/refill body is the pooled __node_alloc<true,0>::_M_allocate;
@@ -241,8 +235,8 @@ public:
 
 // ??0OpenContainModuleData@@QAE@XZ
 OpenContainModuleData::OpenContainModuleData()
-	: m_enterSound( Rva01336E50EmptyString, 0 )
-	, m_exitSound( Rva01336E50EmptyString, 0 )
+	: m_enterSound( AsciiString::TheEmptyString, 0 )
+	, m_exitSound( AsciiString::TheEmptyString, 0 )
 {
 	m_containMax = -1;
 	m_real138 = -1000.0f;

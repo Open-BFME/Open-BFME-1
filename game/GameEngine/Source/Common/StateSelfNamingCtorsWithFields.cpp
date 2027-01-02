@@ -62,8 +62,7 @@ class AIInternalMoveToState
 {
 public:
 	AIInternalMoveToState( void *machine, AsciiString name );
-
-	virtual void stateBaseAnchor();
+	virtual ~AIInternalMoveToState();
 };
 
 class AIDockWaitForClearanceState : public Rva000A19E0StateBase
@@ -102,6 +101,24 @@ class AIGuardReturnState : public AIInternalMoveToState
 {
 public:
 	AIGuardReturnState( StateMachine *machine );
+	virtual ~AIGuardReturnState();
+	virtual void aIGuardReturnStateSlot01();
+	virtual void aIGuardReturnStateSlot02();
+	virtual void aIGuardReturnStateSlot03();
+	virtual void aIGuardReturnStateSlot04();
+	virtual void aIGuardReturnStateSlot05();
+	virtual void aIGuardReturnStateSlot06();
+	virtual void aIGuardReturnStateSlot07();
+	virtual void aIGuardReturnStateSlot08();
+	virtual void aIGuardReturnStateSlot09();
+	virtual void aIGuardReturnStateSlot10();
+	virtual void aIGuardReturnStateSlot11();
+	virtual void aIGuardReturnStateSlot12();
+	virtual void aIGuardReturnStateSlot13();
+	virtual void aIGuardReturnStateSlot14();
+	virtual void aIGuardReturnStateSlot15();
+	virtual void aIGuardReturnStateSlot16();
+	virtual void aIGuardReturnStateSlot17();
 
 	char m_gap0[ 0x4C ];
 	int m_field0;
@@ -117,6 +134,24 @@ class AIGuardRetaliateReturnState : public AIInternalMoveToState
 {
 public:
 	AIGuardRetaliateReturnState( StateMachine *machine );
+	virtual ~AIGuardRetaliateReturnState();
+	virtual void aIGuardRetaliateReturnStateSlot01();
+	virtual void aIGuardRetaliateReturnStateSlot02();
+	virtual void aIGuardRetaliateReturnStateSlot03();
+	virtual void aIGuardRetaliateReturnStateSlot04();
+	virtual void aIGuardRetaliateReturnStateSlot05();
+	virtual void aIGuardRetaliateReturnStateSlot06();
+	virtual void aIGuardRetaliateReturnStateSlot07();
+	virtual void aIGuardRetaliateReturnStateSlot08();
+	virtual void aIGuardRetaliateReturnStateSlot09();
+	virtual void aIGuardRetaliateReturnStateSlot10();
+	virtual void aIGuardRetaliateReturnStateSlot11();
+	virtual void aIGuardRetaliateReturnStateSlot12();
+	virtual void aIGuardRetaliateReturnStateSlot13();
+	virtual void aIGuardRetaliateReturnStateSlot14();
+	virtual void aIGuardRetaliateReturnStateSlot15();
+	virtual void aIGuardRetaliateReturnStateSlot16();
+	virtual void aIGuardRetaliateReturnStateSlot17();
 
 	char m_gap0[ 0x4C ];
 	int m_field0;
@@ -355,6 +390,24 @@ class AIMoveToPositionAndDieState : public AIInternalMoveToState
 {
 public:
 	AIMoveToPositionAndDieState( StateMachine *machine );
+	virtual ~AIMoveToPositionAndDieState();
+	virtual void aIMoveToPositionAndDieStateSlot01();
+	virtual void aIMoveToPositionAndDieStateSlot02();
+	virtual void aIMoveToPositionAndDieStateSlot03();
+	virtual void aIMoveToPositionAndDieStateSlot04();
+	virtual void aIMoveToPositionAndDieStateSlot05();
+	virtual void aIMoveToPositionAndDieStateSlot06();
+	virtual void aIMoveToPositionAndDieStateSlot07();
+	virtual void aIMoveToPositionAndDieStateSlot08();
+	virtual void aIMoveToPositionAndDieStateSlot09();
+	virtual void aIMoveToPositionAndDieStateSlot10();
+	virtual void aIMoveToPositionAndDieStateSlot11();
+	virtual void aIMoveToPositionAndDieStateSlot12();
+	virtual void aIMoveToPositionAndDieStateSlot13();
+	virtual void aIMoveToPositionAndDieStateSlot14();
+	virtual void aIMoveToPositionAndDieStateSlot15();
+	virtual void aIMoveToPositionAndDieStateSlot16();
+	virtual void aIMoveToPositionAndDieStateSlot17();
 
 	char m_gap0[ 0x4C ];
 	unsigned char m_field0;
