@@ -100,6 +100,8 @@ LUA_API int   lua_stackspace (lua_State *L);
 LUA_API int            lua_type (lua_State *L, int index);
 LUA_API const char    *lua_typename (lua_State *L, int t);
 LUA_API int            lua_isnumber (lua_State *L, int index);
+/* BFME: EA's name is unknown. */
+LUA_API unsigned int   Rva00990030Lookup (lua_State *L, int index);
 LUA_API int            lua_isstring (lua_State *L, int index);
 LUA_API int            lua_iscfunction (lua_State *L, int index);
 LUA_API int            lua_tag (lua_State *L, int index);
@@ -108,6 +110,8 @@ LUA_API int            lua_equal (lua_State *L, int index1, int index2);
 LUA_API int            lua_lessthan (lua_State *L, int index1, int index2);
 
 LUA_API double         lua_tonumber (lua_State *L, int index);
+/* BFME: the truth of a value. EA's name is unknown. */
+LUA_API unsigned int   Rva00990210Lookup (lua_State *L, int index);
 LUA_API const char    *lua_tostring (lua_State *L, int index);
 LUA_API size_t         lua_strlen (lua_State *L, int index);
 LUA_API lua_CFunction  lua_tocfunction (lua_State *L, int index);
@@ -119,6 +123,8 @@ LUA_API const void    *lua_topointer (lua_State *L, int index);
 ** push functions (C -> stack)
 */
 LUA_API void  lua_pushnil (lua_State *L);
+/* BFME: EA's boolean, tag 6 */
+LUA_API void  lua_pushboolean (lua_State *L, int b);
 LUA_API void  lua_pushnumber (lua_State *L, double n);
 LUA_API void  lua_pushlstring (lua_State *L, const char *s, size_t len);
 LUA_API void  lua_pushstring (lua_State *L, const char *s);
@@ -136,7 +142,8 @@ LUA_API void  lua_rawgeti (lua_State *L, int index, int n);
 LUA_API void  lua_getglobals (lua_State *L);
 LUA_API void  lua_gettagmethod (lua_State *L, int tag, const char *event);
 LUA_API int   lua_getref (lua_State *L, int ref);
-LUA_API void  lua_newtable (lua_State *L);
+/* BFME: takes a size, in place of lua_newtable. EA's name is unknown. */
+LUA_API void  bfmeGoUPC (lua_State *L, int n);
 
 
 /*

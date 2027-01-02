@@ -53,7 +53,6 @@ static int errormessage (lua_State *L) {
 /*
 ** open parts that may cause memory-allocation errors
 */
-extern void bfmeGoUPC (lua_State *L, int n);
 static void f_luaopen (lua_State *L, void *ud) {
   int stacksize = *(int *)ud;
   if (stacksize == 0)

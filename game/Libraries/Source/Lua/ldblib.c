@@ -43,11 +43,6 @@ static void settabsi (lua_State *L, const char *i, int v) {
 }
 
 
-/* BFME reconstruction: retail's table constructor takes a requested size.
-   This is the same two-argument API used by f_luaopen in lstate.c; the
-   address-derived spelling is retained until its original name is known. */
-extern void bfmeGoUPC (lua_State *L, int n);
-
 static int getinfo (lua_State *L) {
   lua_Debug ar;
   const char *options = luaL_opt_string(L, 2, "flnSu");

@@ -366,15 +366,20 @@ static void adjust_varargs (lua_State *L, StkId base, int nfixargs) {
 
 #define dojump(pc, i)	{ int d = GETARG_S(i); pc += d; }
 
+/* BFME: the truth of a value: nil is false, a boolean (tag 6) is its payload
+   and everything else is true. luaV_execute's tests expand it; retail's own
+   copy (0x00997C60) has no caller. EA's name is unknown. */
+static __inline int Rva00997C60Truth (const TObject *o) {
+  if (ttype(o) == LUA_TNIL) return 0;
+  if (ttype(o) == 6) return bvalue(o);
+  return 1;
+}
+
+
 /*
 ** Executes the given Lua function. Parameters are between [base,top).
 ** Returns n such that the the results are between [n,top).
 */
-/* MSVC 7.1 emits no instruction for this compiler-only barrier. It keeps
-   OP_JMPONT's pop tail distinct from OP_JMPONF's identical pop tail, matching
-   retail's two basic blocks without adding a runtime operation. */
-void _WriteBarrier(void);
-#pragma intrinsic(_WriteBarrier)
 StkId luaV_execute (lua_State *L, const Closure *cl, StkId base) {
   const Proto *const tf = cl->f.l;
   StkId top;  /* keep top local, for performance */
@@ -611,13 +616,8 @@ StkId luaV_execute (lua_State *L, const Closure *cl, StkId base) {
         break;
       }
       case OP_NOT: {
-        int truthy, t;
-        ttype(top-1) = 6;  /* EA: `not' now always yields a real boolean */
-        t = ((volatile TObject *)(top-1))->ttype;
-        if (t == LUA_TNIL) truthy = 0;
-        else if (t == 6) truthy = bvalue(top-1);
-        else truthy = 1;
-        nvalue(top-1) = !truthy;  /* EA reused the old NUMBER store here verbatim */
+        ttype(top-1) = 6;  /* EA: `not' yields a boolean; it is set before the test */
+        nvalue(top-1) = !Rva00997C60Truth(top-1);
         break;
       }
       case OP_JMPNE: {
@@ -651,38 +651,21 @@ StkId luaV_execute (lua_State *L, const Closure *cl, StkId base) {
         break;
       }
       case OP_JMPT: {
-        int t = ttype(--top);
-        if (t != LUA_TNIL) {
-          if (t != 6 || bvalue(top))
-            dojump(pc, i);
-        }
+        if (Rva00997C60Truth(--top)) dojump(pc, i);
         break;
       }
       case OP_JMPF: {
-        int t = ttype(--top);
-        if (t == LUA_TNIL || (t == 6 && !bvalue(top)))
-          dojump(pc, i);
+        if (!Rva00997C60Truth(--top)) dojump(pc, i);
         break;
       }
       case OP_JMPONT: {
-        int t = ttype(top-1);
-        if (t != LUA_TNIL && (t != 6 || bvalue(top-1))) {
-          dojump(pc, i);
-        }
-        else {
-          _WriteBarrier();
-          top--;
-        }
+        if (!Rva00997C60Truth(top-1)) top--;
+        else dojump(pc, i);
         break;
       }
       case OP_JMPONF: {
-        int t = ttype(top-1);
-        if (t == LUA_TNIL || (t == 6 && !bvalue(top-1))) {
-          dojump(pc, i);
-        }
-        else {
-          top--;
-        }
+        if (Rva00997C60Truth(top-1)) top--;
+        else dojump(pc, i);
         break;
       }
       case OP_JMP: {

@@ -44,9 +44,9 @@ change is marked at the point of change in the file itself as well as here.
     lvm.c       58   the boolean tag itself: `not` yields a boolean, the four
                      conditional-jump opcodes test it, tostring/lessthan handle
                      it, and OP_PUSHBOOL is dispatched. OP_PUSHNILJMP pushes
-                     EA boolean false. A zero-instruction MSVC _WriteBarrier
-                     keeps the two conditional-jump pop tails separate;
-                     this compiler-shaping addition is not claimed as EA source.
+                     EA boolean false. `not` and the four jumps share one
+                     test, `Rva00997C60Truth`, whose own copy retail has at
+                     0x00997C60 (EA's name unwitnessed)
     lcode.c     31   OP_PUSHBOOL's opcode-mode table entry; `true` compiles to
                      OP_PUSHBOOL rather than stock's PUSHINT 1; plus
                      `codepushbool`, a function with NO upstream counterpart
@@ -67,7 +67,8 @@ change is marked at the point of change in the file itself as well as here.
                      `tostring` also takes EA's boolean (tag 6)
     ldo.c        1   parse_file reads with getc, not fgetc (MSVCR71 getc slot)
     lapi.c       2   the luaH_new call site; plus `bfmeGoUPC`, EA's sized
-                     lua_newtable at 0x00990780 (identity_evidence/
+                     lua_newtable at 0x00990780, which takes the place of
+                     upstream's lua_newtable (identity_evidence/
                      00990780-lua-sized-newtable.md; EA's name unwitnessed),
                      and three functions with no upstream counterpart:
                      `Rva00990030Lookup`, `Rva00990210Lookup` and

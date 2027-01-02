@@ -30020,5 +30020,35 @@
   "after_sha256": "159d88b2f3c069d7fd1dc95f7c7586f2b5b7e2551465b7344a8309f758243aa7",
   "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
   "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed. This entry covers the push of several commits."
+ },
+ {
+  "old_path": "game/Libraries/Source/Lua/lua.h",
+  "new_path": "game/Libraries/Source/Lua/lua.h",
+  "old_name": "lua_newtable",
+  "new_name": "bfmeGoUPC",
+  "before_sha256": "ecf14d8b6eb040d337ac52d4b8b39d84e3e0a95afd414206825fd07ad14220e7",
+  "after_sha256": "d65a776fc3d2c17fddd4610f950e640603bfc3297c5b6164e9f2bbe170c1fc9c",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. Upstream's lua_newtable(L) is not in retail and its declaration is gone; bfmeGoUPC(L, n) at 0x00990780 had its name before and is now declared here."
+ },
+ {
+  "old_path": "game/Libraries/Source/Lua/lua.h",
+  "new_path": "game/Libraries/Source/Lua/lua.h",
+  "old_name": "lua_tonumber",
+  "new_name": "Rva00990210Lookup",
+  "before_sha256": "ecf14d8b6eb040d337ac52d4b8b39d84e3e0a95afd414206825fd07ad14220e7",
+  "after_sha256": "d65a776fc3d2c17fddd4610f950e640603bfc3297c5b6164e9f2bbe170c1fc9c",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. lua_tonumber is still declared; the line after it declares Rva00990210Lookup, which had its name before."
+ },
+ {
+  "old_path": "game/Libraries/Source/Lua/lvm.c",
+  "new_path": "game/Libraries/Source/Lua/lvm.c",
+  "old_name": "ttype",
+  "new_name": "Rva00997C60Truth",
+  "before_sha256": "319321ca10c3155bc596860fdb06d1c07e895cbca8e000103e298bae7b2ec259",
+  "after_sha256": "521142a61152755cbc355d214bc3ec0b0528606970f66e92409bf0a2ba184780",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. ttype is the macro that reads a value's tag; the jumps and OP_NOT now call the shared truth test at 0x00997C60, which reads the tag."
  }
 ]
