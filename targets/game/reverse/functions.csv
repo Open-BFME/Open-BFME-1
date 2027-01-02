@@ -119359,7 +119359,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?jpeg_default_colorspace@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A628F0,355,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcparam.obj
 ?jpeg_fdct_float@D3DX@@YGXPAM@Z,,0x00AD3D80,550,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jfdctflt.obj
 ?jpeg_fill_bit_buffer@D3DX@@YGHPAUbitread_working_state@1@JHH@Z,,0x00AC3110,285,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdhuff.obj
-?jpeg_finish_compress@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A61A40,215,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcapimin.obj
 ?jpeg_gen_optimal_table@D3DX@@YGXPAUjpeg_compress_struct@1@PAUJHUFF_TBL@1@QAJ@Z,,0x00AC94B0,591,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jchuff.obj
 ?jpeg_huff_decode@D3DX@@YGHPAUbitread_working_state@1@JHPAUd_derived_tbl@1@H@Z,,0x00AC3230,218,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdhuff.obj
 ?jpeg_idct_1x1@D3DX@@YGXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z,,0x00AD3BF0,69,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jidctred.obj
@@ -173637,3 +173636,4 @@ _luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/lbaselib.c,matched,Lua 
 ?jpeg_read_header@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A5FB30,97,game/Libraries/Source/D3DX9/D3DXJpegDecompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_CreateCompress@D3DX@@YGXPAUjpeg_compress_struct@1@HI@Z,,0x00A618F0,183,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_suppress_tables@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00A619D0,104,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+?jpeg_finish_compress@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A61A40,215,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S

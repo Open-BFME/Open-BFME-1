@@ -204,4 +204,42 @@ void __stdcall jpeg_suppress_tables(jpeg_compress_struct* cinfo, int suppress)
     }
 }
 
+void __stdcall jpeg_finish_compress(jpeg_compress_struct* cinfo)
+{
+    unsigned int iMCU_row;
+
+    if (cinfo->global_state == CSTATE_SCANNING ||
+        cinfo->global_state == CSTATE_RAW_OK) {
+        if (cinfo->next_scanline < cinfo->image_height) {
+            cinfo->err->msg_code = JERR_TOO_LITTLE_DATA;
+            (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+        }
+        (*cinfo->master->finish_pass)(cinfo);
+    } else if (cinfo->global_state != CSTATE_WRCOEFS) {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+    }
+
+    while (!cinfo->master->is_last_pass) {
+        (*cinfo->master->prepare_for_pass)(cinfo);
+        for (iMCU_row = 0; iMCU_row < cinfo->total_iMCU_rows; iMCU_row++) {
+            if (cinfo->progress != 0) {
+                cinfo->progress->pass_counter = (long)iMCU_row;
+                cinfo->progress->pass_limit = (long)cinfo->total_iMCU_rows;
+                (*cinfo->progress->progress_monitor)((jpeg_common_struct*)cinfo);
+            }
+            if (!(*cinfo->coef->compress_data)(cinfo, (unsigned char***)0)) {
+                cinfo->err->msg_code = JERR_CANT_SUSPEND;
+                (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+            }
+        }
+        (*cinfo->master->finish_pass)(cinfo);
+    }
+
+    (*cinfo->marker->write_file_trailer)(cinfo);
+    (*cinfo->dest->term_destination)(cinfo);
+    jpeg_abort((jpeg_common_struct*)cinfo);
+}
+
 } // namespace D3DX
