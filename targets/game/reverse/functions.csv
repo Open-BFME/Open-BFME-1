@@ -23910,7 +23910,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?VariableDecl@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@000@Z,,0x00A838DD,2379,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?VariableExpr@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A80D2A,288,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?VectorType@CParse@D3DXShader@@IAEPAVCNode@2@PAV32@0@Z,,0x00A82FFA,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?Vectorize@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIIHH00@Z,,0x00A495A2,149,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeBase@CCompiler@D3DXShader@@IAEJW4_D3DXTYPE_TEMPLATE@2@IIKPAII1PAVCNode@2@1@Z,,0x00A45417,352,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeDefaults@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A45577,321,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?VectorizeLeft@CProgram@D3DXShader@@IAEJXZ,,0x00A74595,3353,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsValidWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A88068,103,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?GetSemanticName@D3DXShader@@YGPBDE@Z,,0x00A41A50,179,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Vectorize@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIIHH00@Z,,0x00A495A2,149,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

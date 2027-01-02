@@ -76,14 +76,41 @@ namespace D3DXShader
 		unsigned int m_u68;             // +0x68
 	};
 
-	class CProgram
+	class CPool
 	{
 	public:
-		unsigned char m_pad00[0x08];    // +0x00
+		unsigned int m_u00;             // +0x00
+		unsigned int m_dwFlags;         // +0x04
+	};
+
+	struct CArgument
+	{
+		virtual ~CArgument();
+	};
+
+	struct CInstruction
+	{
+		virtual ~CInstruction();
+	};
+
+	class CBaseProgram
+	{
+	public:
+		unsigned char m_pad00[0x04];    // +0x00
+		unsigned int m_uNumPools;       // +0x04
 		unsigned int m_uNumVars;        // +0x08
-		unsigned char m_pad0C[0x08];    // +0x0c
-		CVar** m_ppVars;                // +0x14
-		unsigned char m_pad18[0xa4];    // +0x18
+		unsigned int m_uNumInstructions;// +0x0c
+		CPool** m_ppPools;              // +0x10
+		CArgument** m_ppVars;           // +0x14
+		CInstruction** m_ppInstructions;// +0x18
+
+		unsigned int CopyPool(CPool* pPool);
+	};
+
+	class CProgram : public CBaseProgram
+	{
+	public:
+		unsigned char m_pad1c[0xa0];    // +0x1c
 		CTErrors* m_pErrors;            // +0xbc
 
 	private:
@@ -136,6 +163,8 @@ namespace D3DXShader
 		int IsNumeric(CNode* pNode);
 		long EvalRange(unsigned int uId, _D3DXRANGE* pRange);
 		long EvalValue(unsigned int uId, double* pOut);
+		long Vectorize(CNode* pNode, unsigned int* puIds, unsigned int uPool, int i1, int i2, CNode* pNode2, CNode* pNode3);
+		long VectorizeVar(CNode* pNode, unsigned int* puIds, unsigned int uPool, int i1, int i2, CNode* pNode2, unsigned int* puOut, CNode* pNode3, CNode* pNode4, unsigned int* puOut2);
 	};
 
 	int CCompiler::IsFullySemantic(unsigned int* puIds, unsigned int uCount)
@@ -143,7 +172,7 @@ namespace D3DXShader
 		for (unsigned int i = 0; i < uCount; ++i)
 		{
 			unsigned int uId = puIds[i];
-			CVar* pVar = (uId < m_pProgram->m_uNumVars) ? m_pProgram->m_ppVars[uId] : 0;
+			CVar* pVar = (uId < m_pProgram->m_uNumVars) ? (CVar*)m_pProgram->m_ppVars[uId] : 0;
 			if (!pVar || !pVar->m_uSemantic)
 			{
 				return 0;
@@ -173,7 +202,7 @@ namespace D3DXShader
 	{
 		const CCompiler* pCompiler = (const CCompiler*)pContext;
 		const unsigned int* pMap = pCompiler->m_puMap;
-		CVar** ppVars = pCompiler->m_pProgram->m_ppVars;
+		CVar** ppVars = (CVar**)pCompiler->m_pProgram->m_ppVars;
 		CVar* pVarA = ppVars[pMap[uA]];
 		CVar* pVarB = ppVars[pMap[uB]];
 		if (pVarA->m_u68 < pVarB->m_u68)
@@ -259,7 +288,7 @@ namespace D3DXShader
 		GetTypeFlags(pNode, pFlags);
 		for (unsigned int i = 0; i < uCount; ++i)
 		{
-			CVar* pVar = m_pProgram->m_ppVars[puIds[i]];
+			CVar* pVar = (CVar*)m_pProgram->m_ppVars[puIds[i]];
 			pVar->m_u00 |= pFlags[i];
 		}
 		delete[] pFlags;
@@ -292,5 +321,31 @@ namespace D3DXShader
 		}
 		m_pErrors->Warning(pTok, uCode, "%s", szBuf);
 		return 0;
+	}
+
+	long CCompiler::Vectorize(CNode* pNode, unsigned int* puIds, unsigned int uPool, int i1, int i2, CNode* pNode2, CNode* pNode3)
+	{
+		if (!pNode)
+		{
+			return 0;
+		}
+		unsigned int uOut = 0;
+		CPool* pPool = (uPool < m_pProgram->m_uNumPools) ? m_pProgram->m_ppPools[uPool] : 0;
+		if (!pPool)
+		{
+			return (long)0x80004005;
+		}
+		unsigned int uNewPool = m_pProgram->CopyPool(pPool);
+		CPool* pNewPool = (uNewPool < m_pProgram->m_uNumPools) ? m_pProgram->m_ppPools[uNewPool] : 0;
+		if (!pNewPool)
+		{
+			return (long)0x8007000e;
+		}
+		pNewPool->m_dwFlags |= 0x40;
+		if (pNewPool->m_dwFlags & 0x200)
+		{
+			pNewPool->m_dwFlags |= 0x400;
+		}
+		return VectorizeVar(pNode, puIds, uNewPool, i1, i2, pNode2, &uOut, pNode2, pNode3, 0);
 	}
 }
