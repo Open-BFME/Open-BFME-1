@@ -119388,7 +119388,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?jpeg_simple_progression@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A626B0,576,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcparam.obj
 ?jpeg_std_error@D3DX@@YGPAUjpeg_error_mgr@1@PAU21@@Z,,0x00A618A0,78,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jerror.obj
 ?jpeg_write_m_header@D3DX@@YGXPAUjpeg_compress_struct@1@HI@Z,,0x00A61BA0,75,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcapimin.obj
-?jpeg_write_marker@D3DX@@YGXPAUjpeg_compress_struct@1@HPBEI@Z,,0x00A61B20,114,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jcapimin.obj
 ?keepAt94DC20@Rva0094DC10Fields@@QAEPAU1@I@Z,,0x0094DC20,5,game/Libraries/Source/WWVegas/WWLib/Rva0094DC10ZeroFields.cpp,matched,carved from former 0x0094DC10 scaffold; independent after INT3 at 0x0094DC1F; ret 4 at 0x0094DC22;model=openai-codex/gpt-6-sol
 ?key@StaticNameKey@@QBE?AW4NameKeyType@@XZ,,0x00090290,33,game/GameEngine/Source/Common/NameKeyGenerator.cpp,matched,
 ?keyAtA@Gen_000cd680@@QBEHH@Z,,0x000CD690,17,game/GameEngine/Source/Common/Gen_000cd680.cpp,matched,
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?jpeg_CreateCompress@D3DX@@YGXPAUjpeg_compress_struct@1@HI@Z,,0x00A618F0,183,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_suppress_tables@D3DX@@YGXPAUjpeg_compress_struct@1@H@Z,,0x00A619D0,104,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_finish_compress@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A61A40,215,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+?jpeg_write_marker@D3DX@@YGXPAUjpeg_compress_struct@1@HPBEI@Z,,0x00A61B20,114,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S

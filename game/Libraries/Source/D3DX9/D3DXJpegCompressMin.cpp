@@ -242,4 +242,26 @@ void __stdcall jpeg_finish_compress(jpeg_compress_struct* cinfo)
     jpeg_abort((jpeg_common_struct*)cinfo);
 }
 
+void __stdcall jpeg_write_marker(jpeg_compress_struct* cinfo, int marker,
+                                 const unsigned char* dataptr, unsigned int datalen)
+{
+    void (__stdcall *write_marker_byte)(jpeg_compress_struct* cinfo, int val);
+
+    if (cinfo->next_scanline != 0 ||
+        (cinfo->global_state != CSTATE_SCANNING &&
+         cinfo->global_state != CSTATE_RAW_OK &&
+         cinfo->global_state != CSTATE_WRCOEFS)) {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+    }
+
+    (*cinfo->marker->write_marker_header)(cinfo, marker, datalen);
+    write_marker_byte = cinfo->marker->write_marker_byte;
+    while (datalen--) {
+        (*write_marker_byte)(cinfo, *dataptr);
+        dataptr++;
+    }
+}
+
 } // namespace D3DX
