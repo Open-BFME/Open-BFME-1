@@ -1,8 +1,18 @@
 // cl: /O1 /MD
 #include <stdarg.h>
-#include <float.h>
+#include <string.h>
+
+#pragma intrinsic(memcpy)
 
 extern "C" int _vsnprintf(char *buffer, size_t count, const char *format, va_list argptr);
+extern "C" int __cdecl _isnan(double x);
+extern "C" int __cdecl _strcmpi(const char* s1, const char* s2);
+
+namespace D3DXShader
+{
+	struct D3DXTARGET_DESC;
+}
+extern "C" long __stdcall D3DXGetTargetDescByName(const char* szName, unsigned int uFlags, D3DXShader::D3DXTARGET_DESC* pDesc);
 
 struct ID3DXBuffer;
 struct ID3DXConstantTable;
@@ -14,10 +24,31 @@ namespace D3DXShader
 		unsigned int m_pad00[4];
 	};
 
+	struct D3DXPRAGMADEF
+	{
+		const char* m_szTarget;         // +0x00
+		const char* m_szName;           // +0x04
+		double m_dValues[4];            // +0x08
+		D3DXPRAGMADEF* m_pNext;         // +0x28
+	};
+
+	struct D3DXTARGET_DESC
+	{
+		unsigned int m_u00;             // +0x00
+		unsigned int m_dwVersion;       // +0x04
+		unsigned int m_u08;             // +0x08
+	};
+
 	struct _D3DXRANGE
 	{
 		double m_dMin;
 		double m_dMax;
+	};
+
+	struct CBaseInfo
+	{
+		unsigned char m_pad00[0x18];    // +0x00
+		unsigned int m_u18;             // +0x18
 	};
 
 	class CNode
@@ -32,8 +63,16 @@ namespace D3DXShader
 			CNode* m_p10;
 			int m_i10;
 		};                              // +0x10
-		CNode* m_p14;                   // +0x14
-		CNode* m_p18;                   // +0x18
+		union
+		{
+			CNode* m_p14;
+			unsigned int m_u14;
+		};                              // +0x14
+		union
+		{
+			CNode* m_p18;
+			unsigned int m_u18;
+		};                              // +0x18
 		CNode* m_p1c;                   // +0x1c
 		CNode* m_p20;                   // +0x20
 		unsigned char m_pad24[0x0c];    // +0x24
@@ -54,13 +93,15 @@ namespace D3DXShader
 	public:
 		unsigned char m_pad00[0x18];    // +0x00
 		CTErrors m_errors;              // +0x18
+		unsigned char m_pad1c[0x20];    // +0x1c
+		D3DXPRAGMADEF* m_pPragmaDefs;   // +0x3c
 	};
 
 	class CVar
 	{
 	public:
 		unsigned int m_u00;             // +0x00
-		unsigned char m_pad04[0x04];    // +0x04
+		unsigned int m_u04;             // +0x04
 		unsigned int m_u08;             // +0x08
 		unsigned char m_pad0c[0x04];    // +0x0c
 		unsigned int m_u10;             // +0x10
@@ -105,12 +146,16 @@ namespace D3DXShader
 		CInstruction** m_ppInstructions;// +0x18
 
 		unsigned int CopyPool(CPool* pPool);
+		unsigned int AddPool(const char* szName, unsigned long dwFlags, unsigned int uCount, unsigned int uSize);
+		unsigned int AddArgument(unsigned int uPool, unsigned int uReg, unsigned int uComp, double dValue);
 	};
 
 	class CProgram : public CBaseProgram
 	{
 	public:
-		unsigned char m_pad1c[0xa0];    // +0x1c
+		unsigned char m_pad1c[0x68];    // +0x1c
+		unsigned int m_u84;             // +0x84
+		unsigned char m_pad88[0x34];    // +0x88
 		CTErrors* m_pErrors;            // +0xbc
 
 	private:
@@ -122,9 +167,11 @@ namespace D3DXShader
 	{
 	public:
 		CCompileParent* m_pParent;      // +0x00
-		void* m_p04;                    // +0x04
+		CBaseInfo* m_p04;               // +0x04
 		CProgram* m_pProgram;           // +0x08
-		unsigned char m_pad0C[0x0C];    // +0x0c
+		unsigned char m_pad0C[0x04];    // +0x0c
+		unsigned int m_dwVersion;       // +0x10
+		unsigned char m_pad14[0x04];    // +0x14
 		unsigned int* m_puMap;          // +0x18
 		unsigned char m_pad1C[0x30];    // +0x1c
 		int m_bError;                   // +0x4c
@@ -165,6 +212,12 @@ namespace D3DXShader
 		long EvalValue(unsigned int uId, double* pOut);
 		long Vectorize(CNode* pNode, unsigned int* puIds, unsigned int uPool, int i1, int i2, CNode* pNode2, CNode* pNode3);
 		long VectorizeVar(CNode* pNode, unsigned int* puIds, unsigned int uPool, int i1, int i2, CNode* pNode2, unsigned int* puOut, CNode* pNode3, CNode* pNode4, unsigned int* puOut2);
+		void EvalRange_Mul(_D3DXRANGE* pOut, _D3DXRANGE* pA, _D3DXRANGE* pB);
+		long PragmaDef();
+		long EmitEval(CNode* pNode);
+		long EmitTemp(unsigned int* puIds, unsigned int uCount);
+		long EmitExpression(CNode* pNode, unsigned int* puIds, int bFlag);
+		long EmitInst(CNode* pNode, unsigned long dwOp, unsigned int* puDst, unsigned int* puSrc0, unsigned int* puSrc1, unsigned long dwFlags);
 	};
 
 	int CCompiler::IsFullySemantic(unsigned int* puIds, unsigned int uCount)
@@ -347,5 +400,129 @@ namespace D3DXShader
 			pNewPool->m_dwFlags |= 0x400;
 		}
 		return VectorizeVar(pNode, puIds, uNewPool, i1, i2, pNode2, &uOut, pNode2, pNode3, 0);
+	}
+
+	void CCompiler::EvalRange_Mul(_D3DXRANGE* pOut, _D3DXRANGE* pA, _D3DXRANGE* pB)
+	{
+		double d[4];
+		d[0] = pA->m_dMin * pB->m_dMin;
+		d[1] = pA->m_dMin * pB->m_dMax;
+		d[2] = pA->m_dMax * pB->m_dMin;
+		d[3] = pA->m_dMax * pB->m_dMax;
+		pOut->m_dMin = m_d98;
+		pOut->m_dMax = m_da0;
+		for (unsigned int i = 0; i < 4; ++i)
+		{
+			if (_isnan(d[i]))
+			{
+				d[i] = 0.0;
+			}
+			if (pOut->m_dMin > d[i])
+			{
+				pOut->m_dMin = d[i];
+			}
+			if (pOut->m_dMax < d[i])
+			{
+				pOut->m_dMax = d[i];
+			}
+		}
+	}
+
+	long CCompiler::PragmaDef()
+	{
+		D3DXPRAGMADEF* pCur = m_pParent->m_pPragmaDefs;
+		while (pCur)
+		{
+			D3DXPRAGMADEF* pExact = 0;
+			D3DXPRAGMADEF* pFamily = 0;
+			const char* szName = pCur->m_szName;
+			while (pCur && !_strcmpi(szName, pCur->m_szName))
+			{
+				D3DXTARGET_DESC desc;
+				if (::D3DXGetTargetDescByName(pCur->m_szTarget, 0, &desc) >= 0)
+				{
+					if (m_dwVersion == desc.m_dwVersion)
+					{
+						if (!pExact)
+						{
+							pExact = pCur;
+						}
+					}
+					else if ((m_dwVersion & 0xffff0000) == desc.m_dwVersion)
+					{
+						if (!pFamily)
+						{
+							pFamily = pCur;
+						}
+					}
+				}
+				pCur = pCur->m_pNext;
+			}
+			if (!pExact)
+			{
+				pExact = pFamily;
+			}
+			if (pExact)
+			{
+				unsigned int uPool = m_pProgram->AddPool(pExact->m_szName, 0xb51, 1, 4);
+				if (uPool == (unsigned int)-1)
+				{
+					return (long)0x8007000e;
+				}
+				for (unsigned int i = 0; i < 4; ++i)
+				{
+					if (m_pProgram->AddArgument(uPool, 0, i, pExact->m_dValues[i]) == (unsigned int)-1)
+					{
+						return (long)0x8007000e;
+					}
+				}
+			}
+		}
+		return 0;
+	}
+
+	long CCompiler::EmitEval(CNode* pNode)
+	{
+		if (pNode->m_type != 13)
+		{
+			return 0;
+		}
+		long hr = 0;
+		unsigned int uCount = pNode->m_u18 * pNode->m_u14;
+		unsigned int* puIds = new unsigned int[uCount];
+		if (!puIds)
+		{
+			hr = (long)0x8007000e;
+			goto done;
+		}
+		hr = EmitTemp(puIds, uCount);
+		if (hr >= 0)
+		{
+			hr = EmitExpression(pNode, puIds, 0);
+			if (hr >= 0)
+			{
+				hr = EmitInst(pNode, 0x10000000 | (uCount & 0xfffff), puIds, puIds, 0, 0);
+				if (hr >= 0)
+				{
+					for (unsigned int i = 0; i < uCount; ++i)
+					{
+						unsigned int uId = puIds[i];
+						CVar* pVar = (uId < m_pProgram->m_uNumVars) ? (CVar*)m_pProgram->m_ppVars[uId] : 0;
+						if (pVar)
+						{
+							pVar->m_u04 = m_pProgram->m_u84;
+						}
+					}
+					hr = Vectorize(pNode->m_p10, puIds, m_pProgram->m_u84, 1, 1, 0, 0);
+				}
+			}
+		}
+	done:
+		delete[] puIds;
+		if (m_bError)
+		{
+			hr = (long)0x80004005;
+		}
+		return hr;
 	}
 }

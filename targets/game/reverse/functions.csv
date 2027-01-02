@@ -13556,7 +13556,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitDefaultValue@D3DXShader@@YGJPAVCCommentBlock@1@IIPAVCNode@1@PAK@Z,,0x00A6A0E6,193,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9fragment.obj
 ?EmitDouble@CFXLProgram@D3DXShader@@QAEJN@Z,,0x00A98DF2,52,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cfxlprogram.obj
 ?EmitENDIF@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABDEF3,458,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
-?EmitEval@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A5499F,255,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitExpression@CCompiler@D3DXShader@@IAEJPAVCNode@2@PAIH@Z,,0x00A52F87,6169,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EmitFRC@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABED64,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
 ?EmitFor@CCompiler@D3DXShader@@IAEJPAVCNode@2@000@Z,,0x00A51EA3,300,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
@@ -13696,7 +13695,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EvalColor@@YGMPAUD3DXCOLOR@@K@Z,,0x00A00D6A,73,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9tex.obj
 ?EvalIntrinsic@CParse@D3DXShader@@IAEJPAVCNode@2@PAU_D3DXVALUE@2@@Z,,0x00A7F23B,5074,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?EvalRange@CCompiler@D3DXShader@@IAEJIPAU_D3DXRANGE@2@@Z,,0x00A45744,3120,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
-?EvalRange_Mul@CCompiler@D3DXShader@@IAEXPAU_D3DXRANGE@2@00@Z,,0x00A456B8,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EvalType@CParse@D3DXShader@@IAEIPAVCNode@2@PAU_D3DXVALUE@2@@Z,,0x00A7C8A4,323,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?EvalValue@CCompiler@D3DXShader@@IAEJIPAN@Z,,0x00A46D99,127,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?EvaluateCondition@@YAHPAUlua_State@@@Z,,0x002E4760,510,game/GameEngine/Source/GameLogic/ScriptEngine/LuaEvaluateCondition.cpp,matched,Lua EvaluateCondition binding; registration 0x002EC990 pairs ILT 0x0001A0C3 with the EvaluateCondition global; loop bound numArgs-1 over raw lua_gettop with inline getNumParameters guard fixes the parameter-loop register rotation; TU-local StringBase without out-of-line dtor so ~AsciiString inlines to releaseBuffer
@@ -16672,7 +16670,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Post_Load_Process@MeshMatDescClass@@QAEX_NPAVMeshModelClass@@@Z,,0x0092A6D0,4042,game/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,matched,
 ?Post_Render_Processing@SimpleSceneClass@@MAEXAAVRenderInfoClass@@@Z,,0x00943C60,61,game/Libraries/Source/WWVegas/WW3D2/SimpleSceneClass_Post_Render_Processing.cpp,matched,SimpleScene release-list cleanup; vtable slot 25
 ?Power@VectorProcessorClass@@SAXPAM0MH@Z,,0x00B00190,56,game/Libraries/Source/WWVegas/WWMath/vp.cpp,matched,
-?PragmaDef@CCompiler@D3DXShader@@IAEJXZ,,0x00A46793,216,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccompiler.obj
 ?PreDestroy@AptAnimationPoolData@@QAEXXZ,,0x008A1460,392,game/Libraries/Source/Apt/AptAnimation.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/ea-worldbuilder-labels.md;model=glm-5-3;host=ymo-workstation
 ?PreStaticInit@Debug@@CAPAV1@XZ,0x00889500,0x00889500,114,game/Libraries/Source/debug/Debug_PreStaticInit_00889500.cpp,matched,Debug PreStaticInit singleton allocator; placement new on DebugAllocMemory then refcount at +0x9C7C; static-init caller 0x0088AF43 stores result to 0x01336E5C object-symbol=?PreStaticInit@Debug@@CAPAV1@XZ;model=claude-opus-5-5
 ?Pre_Render_Update@LightEnvironmentClass@@QAEXABVMatrix3D@@@Z,,0x0094BB40,245,game/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,matched,Open-BFME5 clean C++ conversion from retail ASM
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??1CImage@D3DXTex@@QAE@XZ,,0x00A27BA2,89,game/Libraries/Source/D3DX9/CImageAndCommentBlock.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Initialize@CImage@D3DXTex@@QAEJPAUD3DX_BLT@@@Z,,0x00A27C17,213,game/Libraries/Source/D3DX9/CImageAndCommentBlock.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?WriteComment@CCommentBlock@D3DXShader@@QAEJPAKI@Z,,0x00A69E2F,235,game/Libraries/Source/D3DX9/CImageAndCommentBlock.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EvalRange_Mul@CCompiler@D3DXShader@@IAEXPAU_D3DXRANGE@2@00@Z,,0x00A456B8,140,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?PragmaDef@CCompiler@D3DXShader@@IAEJXZ,,0x00A46793,216,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitEval@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A5499F,255,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
