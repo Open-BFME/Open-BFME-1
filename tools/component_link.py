@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link one vendored component with a test driver, run it, and account for it.
+"""Link one component with a test driver, run it, and account for it.
 
 The byte gates prove one function at a time; the census links everything under
 /FORCE. This checks one small component end to end: the objects the census
@@ -10,6 +10,9 @@ explicit msvcrt.lib + kernel32.lib. No /FORCE, no /ALTERNATENAME, no alias
 object, no weak externals: an unresolved or duplicate name fails the link.
 
   python3 tools/component_link.py zlib      # also: lzhl, lua, string
+  python3 tools/component_link.py math      # require every member of math.lib
+  python3 tools/component_link.py math --smoke  # four independent members only
+  python3 -m pytest -q -s tools/tests/test_math_retail.py  # individual emulated exports
 
 It prints and checks:
   externals   every name the component references that its own objects do
@@ -41,11 +44,12 @@ import re
 import struct
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
+import coffar  # noqa: E402
 import link_census  # noqa: E402
 
 HERE = ROOT / "tools" / "tests" / "component_link"  # fixtures: the placement hook allows sources there
@@ -58,6 +62,20 @@ UNINITIALIZED = 0x00000080
 JMP_INDIRECT = bytes([0xFF, 0x25])  # an import thunk: jmp [IAT slot]
 
 COMPONENTS = {
+    "math": {
+        "sources": ["game/Libraries/Source/math/"],
+        "driver": "math_harness.cpp",
+        # Qualify math/math.h so <math.h> still selects the CRT.
+        "include": ["game/Libraries/Source", "game/Libraries/Include/Lib"],
+        "doubles": {},
+        "archive": "math.lib",
+        # Match link_cycle.py. Coord2D and its base have distinct retail
+        # assignment addresses even though their instructions are identical.
+        "no_icf": True,
+        "exported_leaves": True,
+        # Exercise selective extraction separately from the full archive test.
+        "smoke": ["MathCoord3D.cpp", "MathMatrix4D.cpp", "icoord.cpp", "region.cpp"],
+    },
     "zlib": {
         "sources": ["game/Libraries/Source/Compression/ZLib/"],
         "driver": "zlib_harness.c",
@@ -457,11 +475,42 @@ def toolchain():
     return root, build.compiler_environment(root)
 
 
-def compile_driver(component, spec, out):
+def make_archive(objs, archive):
+    """Require the archive to contain exactly the current COFF objects."""
+    root, env = toolchain()
+    command = [str(root / "Vc7" / "bin" / "lib.exe"), "/NOLOGO", f"/OUT:{rel(archive)}",
+               *[rel(obj) for obj in objs]]
+    if sys.platform != "win32":
+        command.insert(0, "wine")
+    result = subprocess.run(command, capture_output=True, text=True, errors="replace", env=env, cwd=ROOT)
+    log = result.stdout + result.stderr
+    archive.with_suffix(".log").write_text(log, encoding="utf-8")
+    if result.returncode or re.search(r"(error|warning) LNK", log):
+        raise SystemExit(f"archive creation failed: {log}")
+    expected = collections.Counter((obj.name, obj.read_bytes()) for obj in objs)
+    actual = collections.Counter((PureWindowsPath(name).name, body)
+                                 for name, body in coffar.read_archive(archive))
+    if not expected or actual != expected:
+        raise SystemExit(f"{archive.name}: archive differs from input objects")
+    print(f"{archive.name}: {len(objs)} members verified byte for byte")
+
+
+def archive_owners(publics, archive, objs):
+    """A clean link can silently omit an archive member the driver never used."""
+    prefix = archive.stem + ":"
+    expected = {prefix + obj.name for obj in objs}
+    actual = {owner for owners in publics.values() for owner in owners if owner.startswith(prefix)}
+    return ([f"missing archive member {name}" for name in sorted(expected - actual)] +
+            [f"unexpected archive member {name}" for name in sorted(actual - expected)])
+
+
+def compile_driver(component, spec, out, *, smoke=False, no_inline=False):
     root, env = toolchain()
     source = HERE / spec["driver"]
     obj = out / (source.stem + ".obj")
     command = [str(root / "Vc7" / "bin" / "cl.exe"), "-nologo", "-c", "-O2", "-MD", "-W3", *spec.get("flags", []),
+               *(["-Ob0"] if no_inline else []),
+               *([f"-D{component.upper()}_SMOKE"] if smoke else []),
                *[f"-I{inc}" for inc in spec["include"]], f"-Fo{rel(obj)}", rel(source)]
     if sys.platform != "win32":
         command.insert(0, "wine")
@@ -471,7 +520,7 @@ def compile_driver(component, spec, out):
     return obj
 
 
-def link(objs, driver, out):
+def link(objs, driver, out, *, no_icf=False, keep_unreferenced=False):
     root, env = toolchain()
     libs = [root / "Vc7" / "lib" / "msvcrt.lib", root / "Vc7" / "lib" / "kernel32.lib"]
     # link.exe treats an absolute POSIX path beginning with / as an option.
@@ -481,6 +530,7 @@ def link(objs, driver, out):
     exe, mapfile = out / "component.exe", out / "component.map"
     command = [str(root / "Vc7" / "bin" / "link.exe"), "/NOLOGO", "/NODEFAULTLIB", "/INCREMENTAL:NO",
                "/MACHINE:X86", "/SUBSYSTEM:CONSOLE", "/VERBOSE", f"/MAP:{rel(mapfile)}", f"/OUT:{rel(exe)}",
+               *(["/OPT:NOICF"] if no_icf else []), *(["/OPT:NOREF"] if keep_unreferenced else []),
                rel(driver), *[rel(o) for o in objs], *lib_args]
     assert not any(a.upper().startswith(("/FORCE", "/ALTERNATENAME")) for a in command)
     if sys.platform != "win32":
@@ -509,9 +559,15 @@ def map_publics(mapfile, statics=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("component", choices=sorted(COMPONENTS))
+    parser.add_argument("--smoke", action="store_true", help="test only the listed independent archive members")
     args = parser.parse_args(argv)
     spec = COMPONENTS[args.component]
+    if args.smoke and "smoke" not in spec:
+        parser.error(f"{args.component} has no archive smoke test")
+    scope = args.component + (" smoke" if args.smoke else "")
     out = OUT / args.component
+    if args.smoke:
+        out /= "smoke"
     out.mkdir(parents=True, exist_ok=True)
     failures = []
 
@@ -520,6 +576,22 @@ def main(argv=None):
     print(f"component {args.component}: {len(rows)} matched rows in {len(objs)} objects")
     for name in stale:
         failures.append(f"stale object {name}")
+
+    archive = None
+    if "archive" in spec:
+        directory = ROOT / spec["sources"][0]
+        sources = {rel(p) for p in directory.rglob("*") if p.suffix.lower() in (".c", ".cpp")}
+        if stale or not sources or sources != {r["source"] for r in rows}:
+            raise SystemExit(f"{args.component}: missing ledger sources or stale objects")
+        archive = out / spec["archive"]
+        make_archive(objs, archive)
+        if args.smoke:
+            selected = {rel(directory / name) for name in spec["smoke"]}
+            if not selected or not selected <= sources:
+                raise SystemExit("invalid archive smoke test selection")
+            rows = [r for r in rows if r["source"] in selected]
+            objs = list(dict.fromkeys(build.row_object(r) for r in rows))
+            print(f"component {scope}: {len(objs)} of {len(sources)} members, excluding {sorted(sources - selected)}")
 
     # What the component needs from outside itself, from the objects.
     facts = {obj.name: link_census.object_facts(obj, truth=_NoTruth()) for obj in objs}
@@ -532,8 +604,9 @@ def main(argv=None):
             if name not in defines:
                 needs[name].add(obj)
 
-    driver = compile_driver(args.component, spec, out)
-    code, log, exe, mapfile = link(objs, driver, out)
+    driver = compile_driver(args.component, spec, out, smoke=args.smoke)
+    code, log, exe, mapfile = link([archive] if archive else objs, driver, out,
+                                  no_icf=spec.get("no_icf", False))
     for line in log.splitlines():
         if re.search(r"error LNK|warning LNK", line):
             failures.append(f"link: {line.strip()}")
@@ -543,7 +616,17 @@ def main(argv=None):
             print("FAIL", line)
         return 1
     publics, in_image = map_publics(mapfile), map_publics(mapfile, statics=True)
-    _, driver_defines, _, _ = link_census.object_facts(driver, truth=_NoTruth())
+    driver_facts = link_census.object_facts(driver, truth=_NoTruth())
+    _, driver_defines, _, _ = driver_facts
+    if archive:
+        failures.extend(archive_owners(publics, archive, objs))
+        for obj, (_, _, _, weak) in {**facts, driver.name: driver_facts}.items():
+            failures.extend(f"{obj}: weak external {name}" for name, _ in weak)
+        if failures:
+            for line in failures:
+                print("FAIL", line)
+            return 1
+        print(f"map confirmed all {len(objs)} requested members came from {archive.name}")
 
     placement = Placement(objs, rows)
     placement.run()
@@ -596,12 +679,13 @@ def main(argv=None):
         print("    none")
 
     print("\nselected definitions:")
-    names = {obj.name: obj.stem for obj in objs}
     elsewhere, shared = [], collections.defaultdict(set)
     for obj, (copies, strong, _, _) in facts.items():
         for name in strong:
             where = publics.get(name)
-            if where and not any(Path(w).name == obj for w in where):
+            expected = f"{archive.stem}:{obj}" if archive else obj
+            owners = where if archive else [Path(w).name for w in where or ()]
+            if where and expected not in owners:
                 elsewhere.append(f"{name}: defined in {obj}, map took {where}")
         for name, *_ in copies:
             shared[name].add(obj)
@@ -669,7 +753,7 @@ def main(argv=None):
     print()
     for line in failures:
         print("FAIL", line)
-    print(f"component {args.component}: {'FAIL' if failures else 'PASS'} ({len(failures)} failure(s))")
+    print(f"component {scope}: {'FAIL' if failures else 'PASS'} ({len(failures)} failure(s))")
     return 1 if failures else 0
 
 

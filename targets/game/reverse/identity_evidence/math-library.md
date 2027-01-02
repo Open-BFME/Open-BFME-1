@@ -328,3 +328,48 @@ at distinct addresses. The scoped rebuild passed 1,123 game rows across
 337 sources and 112 editor rows. All 3,747 compiler relocation sites,
 kinds and targets were unchanged. The smaller scope had eight section
 conflicts and one contradicted section before and after the change.
+
+## Standalone regression tests and retail execution
+
+Run the native tests with `py -3 tools/component_link.py math` and the
+per-export comparison with `py -3 -m pytest -q -s tools/tests/test_math_retail.py`.
+The smoke test (`py -3 tools/component_link.py math --smoke`) selects four
+archive members. The full test links all six, verifies their placement
+and runs 123 checks, including a fixed-seed loop of 4,096 cases. A derived
+Debug receiver checks all nine real Math stream operators for ordered
+values, types, punctuation and return identity. Only the test translation
+unit uses novtable for the base during receiver construction.
+
+Both clients link the Math archive, their harness and the MSVC and Windows
+runtime libraries. Both tests check the executable imports. The harness
+includes the Debug interface and Lib/trig.h. It captures virtual calls
+at the Debug interface, so these checks cover Math's stream operators
+and leave the Debug implementation and output devices untested.
+
+The original placement failure for Region3D::isInRegionNoZ arose because
+the recorded provider uses PBUCoord3D and retail exposes PBVCoord3D. For
+Math, component_link.py also checks the exact decorated name in the
+hash-verified PE and follows its validated ILT. A single matched row at
+the body RVA must establish the whole section size. The section must be
+code, start at that symbol, have no relocations and match every byte.
+Export 1658 meets those conditions for the 66 bytes at 000FBA20. The
+BuildAssistant row, caller bindings and retired spelling are unchanged.
+
+The comparison uses the MSVC 7.1 objects from the normal build. A private
+client uses /Ob0 and links with /OPT:NOREF and /OPT:NOICF so empty special
+members also have callable entries. The test pairs the verified PE exports
+with the linked map by exact name and requires distinct entries. Using
+diffexec.Image and Unicorn, it calls 187 members, nine Debug operators and seven
+trig functions on eight inputs each. All 1,624
+calls agreed on return values, object memory, stack cleanup and external
+events. Negative controls distinguish unequal float returns, vector writes
+and Debug streams. Debug virtual calls are recorded and the imported CRT
+_CIasin and _CIacos use the same host math model on both sides. The test
+also compares their x87 arguments. This covers the game wrappers, with
+no assertion about the original CRT implementation.
+
+For Matrix4D::Inverse at 007E7D10, the translated shear in the test gives
+determinant -8. The retail first row is (0.5, -0.125, -0.25, 0.375).
+The result fails the mathematical inverse property. Both tests preserve
+the measured matrix while checking left and right inverses separately
+on a shear without translation.
