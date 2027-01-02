@@ -26,6 +26,7 @@ namespace D3DXShader
 		int IsSymetric();
 		int IsCopy();
 		int IsCombine();
+		int IsFlowControl();
 
 	private:
 		unsigned int m_uOpcode;        // 0x00
@@ -130,6 +131,50 @@ namespace D3DXShader
 		unsigned int uOp = m_uOpcode & 0xfff00000;
 		if (uOp == 0x20700000 || uOp == 0x20800000 || uOp == 0x11500000)
 			return 1;
+		return 0;
+	}
+
+	int CInstruction::IsFlowControl()
+	{
+		switch (m_uOpcode & 0xfff00000)
+		{
+		case 0x10f00000:
+		case 0x11100000:
+		case 0x11200000:
+		case 0x11300000:
+		case 0x11400000:
+		case 0x11500000:
+		case 0x20700000:
+		case 0x20800000:
+		case 0x20900000:
+		case 0xf3000000:
+		case 0xf3100000:
+		case 0xf3200000:
+		case 0xf3300000:
+		case 0xf3400000:
+		case 0xf3500000:
+		case 0xf3600000:
+		case 0xf3700000:
+		case 0xf3800000:
+		case 0xf3900000:
+		case 0xf3a00000:
+		case 0xf3b00000:
+		case 0xf3c00000:
+		case 0xf3d00000:
+		case 0xf3e00000:
+		case 0xf3f00000:
+		case 0xf4000000:
+		case 0xf4100000:
+		case 0xf4200000:
+		case 0xf4300000:
+		case 0xf4400000:
+		case 0xf4500000:
+		case 0xf4600000:
+		case 0xf4700000:
+		case 0xf4a00000:
+		case 0xf4b00000:
+			return 1;
+		}
 		return 0;
 	}
 }
