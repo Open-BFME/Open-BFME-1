@@ -7730,7 +7730,6 @@ pins	0x00047E38	?getSelectedPortraitImage@ThingTemplatePortraitShim@@QBEPBVImage
 pins	0x00047EB0	?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@PBVGameWindow@@UhashConstGameWindowPtr@WindowVideoManager@@U?$_Select1st@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@U?$equal_to@PBVGameWindow@@@2@V?$allocator@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@QBVGameWindow@@PAVWindowVideo@@@_STL@@@2@XZ
 pins	0x00047EBA	?invoke@LoadGameFadeWrapper@@UAEIM_N@Z
 pins	0x00047ED8	?query@Object@@QAE_NPAV1@H@Z
-pins	0x000480F4	?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z
 pins	0x00048108	?Release_Ref@SkyBoxRenderObject@@QAEXXZ
 pins	0x000481E9	?_M_clear@?$vector@UNugget@ModuleInfo@@V?$allocator@UNugget@ModuleInfo@@@_STL@@@_STL@@IAEXXZ
 pins	0x00048338	??0DynamicGeometryInfoUpdate@@QAE@PAVThing@@PBVModuleData@@@Z
@@ -7883,7 +7882,6 @@ pins	0x00095D30	?assign@ObjectIDPairVectorAssignShim@_STL@@QAEAAV?$vector@U?$pai
 pins	0x000960A0	?insert_overflow@ObjectIDPairOverflowShim@_STL@@QAEXPAU?$pair@W4ObjectID@@I@2@ABU32@ABU__false_type@2@I_N@Z
 pins	0x00096DD0	?run@GetGameLogicRandomValueRealShim@@SAMMMPADH@Z
 pins	0x00098BD0	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAUAudioRequest@@@_STL@@U12@V?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@1@PAU?$_List_node@PAUAudioRequest@@@1@@Z
-pins	0x0009ECA0	?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z
 pins	0x0009ED80	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAUAudioRequest@@@_STL@@U12@V?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAUAudioRequest@@@_STL@@@1@PAU?$_List_node@PAUAudioRequest@@@1@@Z
 pins	0x0009F340	??$_M_insert_dispatch@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z
 pins	0x0009FA60	?getUserName@SkirmishPreferences@@QAE?AVUnicodeString@@XZ

@@ -6,7 +6,7 @@
 // the LangMap tree also used by LanguageFilter_InsertUnique_0044D960.cpp and
 // LanguageFilter_LangMap_M_insert.cpp (same UnicodeString/StringBase/
 // UnicodeStringLessThan definitions, verified matching there). The comparator
-// calls the already-matched StringBase<wchar_t>::compareNoCaseRaw at
+// calls the string library's StringNoCaseComparer at
 // 0x0009ECA0 through the same zero-sized traits shim those siblings use.
 
 #define _STLP_NO_EXCEPTIONS 1
@@ -18,9 +18,9 @@
 
 extern const unsigned short BFMEEmptyUnicodeString;
 
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-	int compareNoCaseRaw(const WideChar *a, const WideChar *b, int n) const throw();
+	int operator()(const WideChar *a, const WideChar *b, int n) const throw();
 };
 
 class UnicodeString;
@@ -69,7 +69,7 @@ public:
 		const int thisLength = m_data ? m_data->length : 0;
 		const WideChar *thisText = m_data ? m_data->text : &BFMEEmptyUnicodeString;
 		const int commonLength = thisLength < otherLength ? thisLength : otherLength;
-		int result = ((const Rva0009ECA0NoCaseTraits *)(this + 7))->compareNoCaseRaw(thisText, otherText, commonLength);
+		int result = (*(const StringNoCaseComparer *)(this + 7))(thisText, otherText, commonLength);
 		if (result == 0)
 			result = thisLength - otherLength;
 		return result;

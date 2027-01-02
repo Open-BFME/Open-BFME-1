@@ -5,9 +5,9 @@
 
 #include "../../Include/Common/ScalarTypes/WideChar.h"
 
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-	int compareNoCaseRaw(const WideChar *left, const WideChar *right,
+	int operator()(const WideChar *left, const WideChar *right,
 		int length) const throw();
 };
 
@@ -28,8 +28,8 @@ public:
 		const WideChar *myData = m_data
 			? &m_data->m_text[0] : (const WideChar *)L"";
 		const int length = myLength < otherLength ? myLength : otherLength;
-		Rva0009ECA0NoCaseTraits traits;
-		int result = traits.compareNoCaseRaw(myData, otherData, length);
+		StringNoCaseComparer traits;
+		int result = traits(myData, otherData, length);
 		if (result == 0)
 			result = myLength - otherLength;
 		return result;

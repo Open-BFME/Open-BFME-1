@@ -7,8 +7,8 @@
 // UnicodeStringLessThan definitions as the already-matched
 // UnicodeStringBoolTreeLowerBoundThunk.cpp (_M_lower_bound, 0x0044D370) and
 // LanguageFilter_LangMap_M_insert.cpp, both verified against retail. The
-// in-loop comparison is the same already-matched StringBase<wchar_t>::
-// compareNoCaseRaw at 0x0009ECA0 through the same zero-sized traits shim those
+// in-loop comparison is the string library's StringNoCaseComparer at
+// 0x0009ECA0 through the same zero-sized traits shim those
 // siblings use; the post-loop _M_key_compare goes out of line to the matched
 // UnicodeStringLessThan body at 0x0044D2A0.
 
@@ -21,9 +21,9 @@
 
 extern const unsigned short BFMEEmptyUnicodeString;
 
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-	int compareNoCaseRaw(const WideChar *a, const WideChar *b, int n) const throw();
+	int operator()(const WideChar *a, const WideChar *b, int n) const throw();
 };
 
 class UnicodeString;
@@ -76,7 +76,7 @@ public:
 		// (retail `lea ecx, [esp + 0x40]`); the _M_lower_bound TU at 0x0044D370
 		// needs 7 for the identical compareNoCase call.  Same zero-sized traits
 		// shim, one pointer apart, both byte-verified.
-		int result = ((const Rva0009ECA0NoCaseTraits *)(this + 8))->compareNoCaseRaw(thisText, otherText, commonLength);
+		int result = (*(const StringNoCaseComparer *)(this + 8))(thisText, otherText, commonLength);
 		if (result == 0)
 			result = thisLength - otherLength;
 		return result;

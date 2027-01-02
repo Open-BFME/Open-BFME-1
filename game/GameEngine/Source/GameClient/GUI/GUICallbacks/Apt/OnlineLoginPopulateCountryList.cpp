@@ -21,10 +21,10 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const unsigned sho
 
 class GameWindow;
 
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-	Rva0009ECA0NoCaseTraits() {}
-	int compareNoCaseRaw( const unsigned short *left, const unsigned short *right,
+	StringNoCaseComparer() {}
+	int operator()( const unsigned short *left, const unsigned short *right,
 		int length ) const throw();
 
 };
@@ -49,7 +49,7 @@ public:
 	{
 		int thisLength = m_data ? m_data->length : 0;
 		const T *thisText = m_data ? m_data->data : (const T *)L"";
-		int result = ((const Rva0009ECA0NoCaseTraits *)(this + 5))->compareNoCaseRaw( thisText, str,
+		int result = (*(const StringNoCaseComparer *)(this + 5))( thisText, str,
 			thisLength < strLength ? thisLength : strLength );
 		return result != 0 ? result : thisLength - strLength;
 	}

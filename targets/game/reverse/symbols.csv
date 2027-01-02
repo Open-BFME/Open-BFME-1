@@ -81063,9 +81063,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?compareNoCase@?$StringBase@D@@QBEHABV1@@Z,0x00027471,retail __linear_insert at 0x00531860 calls the StringBase<char> compareNoCase ILT
 ?compareNoCase@AsciiString@@QBEHABV1@@Z,0x00027471,skybox texture settings compares the current and replacement texture names through the StringBase<char> thunk
 ?compareNoCase@AsciiString@@QBEHPBD@Z,0x000405E8,ILT thunk to the case-insensitive AsciiString compare at 0x00075E00
-?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z,0x000480F4,route=0x0009ECA0; skirmish profile compares wide profile names through retail ILT
-?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z,0x0009ECA0,case-insensitive wide comparison helper reached by the 0x0009F090 list search
-?compareNoCaseRaw@Rva0009ECA0NoCaseTraits@@QBEHPBG0H@Z,0x000480F4,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00887120 calls; autopin
+??RStringNoCaseComparer@@QBEHPBG0H@Z,0x0009ECA0,retail's thunk table confirms the name; identity_evidence/string-comparers.md
 ?compress@LZHLCompressor@@QAEIPAEPBEI@Z,0x00825680,retail LZHLCompress 0x00823130 passes ECX handle and dst/src/size; ret12 member returns named LZHLEncoder::flush and calls named LZBuffer helpers plus compressor updateTable; canonical _lz.h signature; member body remains present-unmatched
 ?compute@Rva0018CF10Owner@@QBEMPBURva0018CF10Point@@0@Z,0x0002CEEE,pin; ILT of bfmeBoundaryDistanceSquared3D used by Rva0018CF10Owner::distanceSquaredTo
 ?computeAODFormationPosition_002310F0@@YAXXZ,0x002310F0,"address-qualified identity: AODHordeContain +0xE4 interface vtable 0x010AE230 slot 7 override; Horde and Horse tables route this slot to base 0x002458B0; writes a three-float member formation destination"

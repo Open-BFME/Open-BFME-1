@@ -26,6 +26,11 @@
 
 extern const unsigned short BFMEEmptyUnicodeString;
 
+struct StringNoCaseComparer
+{
+	int operator()(const unsigned short *left, const unsigned short *right, int length) const throw();
+};
+
 template <typename T> class StringBase
 {
 	friend class AsciiString;
@@ -37,9 +42,6 @@ private:
 public:
 
 	void set( const StringBase<T> &other );
-private:
-	int compareNoCaseRaw( const T *left, const T *right, int length ) const throw();
-
 private:
 	struct Header
 	{
@@ -59,7 +61,7 @@ private:
 		const int thisLength = m_data ? m_data->length : 0;
 		const T *thisText = m_data ? m_data->text : (const T *)((const char *)&BFMEEmptyUnicodeString);
 		const int commonLength = thisLength < otherLength ? thisLength : otherLength;
-		const int result = reinterpret_cast<const StringBase<T> *>(reinterpret_cast<const char *>(this) + 0x10)->compareNoCaseRaw( thisText, otherText, commonLength );
+		const int result = (*reinterpret_cast<const StringNoCaseComparer *>(reinterpret_cast<const char *>(this) + 0x10))( thisText, otherText, commonLength );
 		return result == 0 ? thisLength - otherLength : result;
 	}
 
@@ -157,8 +159,6 @@ private:
 	char m_unmodelled_3cc[ 0x54 ];
 	GameWindow *m_profileCombo;
 };
-
-#pragma comment(linker, "/alternatename:?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z=?j_000480f4@@YAXXZ")
 
 // ?_bfme_refreshProfile@BfmeAptScreenSkirmish@@QAEXXZ
 void BfmeAptScreenSkirmish::_bfme_refreshProfile()

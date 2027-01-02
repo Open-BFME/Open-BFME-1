@@ -4,6 +4,11 @@
 
 class UnicodeString;
 
+struct StringNoCaseComparer
+{
+	int operator()(const WideChar *left, const WideChar *right, int length) const throw();
+};
+
 template <typename T>
 class StringBase
 {
@@ -41,7 +46,7 @@ public:
 		const int thisLength = m_data ? m_data->length : 0;
 		const T *const thisText = m_data ? m_data->text : (const T *)L"";
 		const int commonLength = thisLength < otherLength ? thisLength : otherLength;
-		const int result = compareNoCaseRaw(thisText, otherText, commonLength);
+		const int result = (*(const StringNoCaseComparer *)this)(thisText, otherText, commonLength);
 		return result == 0 ? thisLength - otherLength : result;
 	}
 
@@ -55,7 +60,6 @@ private:
 	};
 
 	void releaseBuffer();
-	int compareNoCaseRaw(const T *left, const T *right, int length) const throw();
 
 	StringBase(const StringBase<T> &src);
 

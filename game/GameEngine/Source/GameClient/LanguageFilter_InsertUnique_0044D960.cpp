@@ -10,9 +10,9 @@
 #include "../../Include/Common/ScalarTypes.h"
 #include "../../Include/Common/ScalarTypes/WideChar.h"
 
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-    int compareNoCaseRaw(const WideChar *a, const WideChar *b,
+    int operator()(const WideChar *a, const WideChar *b,
         int n) const throw();
 };
 
@@ -48,8 +48,8 @@ public:
         const int thisLength = m_data ? m_data->length : 0;
         const T *thisText = m_data ? m_data->text : (const T *)&BFMEEmptyUnicodeString;
         const int commonLength = thisLength < otherLength ? thisLength : otherLength;
-        Rva0009ECA0NoCaseTraits traits;
-        int result = traits.compareNoCaseRaw(thisText, otherText,
+        StringNoCaseComparer traits;
+        int result = traits(thisText, otherText,
             commonLength);
         if (result == 0)
             result = thisLength - otherLength;
@@ -77,7 +77,7 @@ public:
         const int thisLength = m_data ? m_data->length : 0;
         const WideChar *thisText = m_data ? m_data->text : &BFMEEmptyUnicodeString;
         const int commonLength = thisLength < otherLength ? thisLength : otherLength;
-        int result = ((const Rva0009ECA0NoCaseTraits *)((const char *)this + 0x20))->compareNoCaseRaw(
+        int result = (*(const StringNoCaseComparer *)((const char *)this + 0x20))(
             thisText, otherText, commonLength);
         if (result == 0)
             result = thisLength - otherLength;

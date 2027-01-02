@@ -214,9 +214,9 @@ extern "C" __declspec(dllimport) unsigned short __cdecl towlower(unsigned short)
 // The 89-byte retail comparator never accesses its receiver. Keeping that
 // authentic body visible lets VC7.1 reuse the stateless traits temporary's
 // stack slot while retaining the out-of-line retail call.
-struct Rva0009ECA0NoCaseTraits
+struct StringNoCaseComparer
 {
-	__declspec(noinline) int compareNoCaseRaw(const wchar_t *left, const wchar_t *right, int length) const
+	__declspec(noinline) int operator()(const wchar_t *left, const wchar_t *right, int length) const
 	{
 		while (length > 0)
 		{
@@ -235,8 +235,8 @@ template <> inline int StringBase<unsigned short>::compareNoCase(const unsigned 
 {
 	const int myLen = m_data ? m_data->length : 0;
 	const unsigned short *data = m_data ? &m_data->data[0] : (const unsigned short *)L"";
-	Rva0009ECA0NoCaseTraits traits;
-	const int result = traits.compareNoCaseRaw(data, str, myLen < len ? myLen : len);
+	StringNoCaseComparer traits;
+	const int result = traits(data, str, myLen < len ? myLen : len);
 	return result == 0 ? myLen - len : result;
 }
 template <> inline int StringBase<unsigned short>::compareNoCase(const unsigned short *str) const
