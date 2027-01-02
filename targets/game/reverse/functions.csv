@@ -23720,7 +23720,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?SwapRegisters@CShaderProgram@D3DXShader@@IAEJIII@Z,,0x00AB5EC5,145,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?SwapVertex@?$GXTri3Mesh@G$00$0PPPP@@@AAEXIIPAE@Z,,0x00A0A795,173,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?SwapVertex@?$GXTri3Mesh@I$0A@$0?0@@AAEXIIPAE@Z,,0x00A0AB6B,170,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?SwizzleParameter@CProgram@D3DXShader@@AAEJPAI0IH@Z,,0x00A6EF21,223,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?SwizzleRegisters@CProgram@D3DXShader@@IAEJXZ,,0x00A77F83,506,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Sync@WW3D@@SAXI@Z,,0x008FD310,21,game/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,matched,gen-alias;object-symbol=?Sync@WW3D@@SAXI@Z;C++ alias
 ?SyntaxError@CTErrors@D3DXShader@@QAEJIPAUD3DXTOKEN@2@@Z,,0x00A40DA9,323,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?EvalRange_Mul@CCompiler@D3DXShader@@IAEXPAU_D3DXRANGE@2@00@Z,,0x00A456B8,140,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?PragmaDef@CCompiler@D3DXShader@@IAEJXZ,,0x00A46793,216,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EmitEval@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A5499F,255,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?SwizzleParameter@CProgram@D3DXShader@@AAEJPAI0IH@Z,,0x00A6EF21,223,game/Libraries/Source/D3DX9/CProgramMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

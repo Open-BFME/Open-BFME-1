@@ -8,7 +8,11 @@ namespace D3DXShader
 	class CInstruction
 	{
 	public:
-		unsigned char m_pad00[0x14];    // +0x00
+		unsigned int m_dwOp;            // +0x00
+		unsigned char m_pad04[0x04];    // +0x04
+		unsigned int* m_pSrcs;          // +0x08
+		unsigned int m_uNumDsts;        // +0x0c
+		unsigned int* m_pDsts;          // +0x10
 		unsigned int m_uNumParents;     // +0x14
 		unsigned int* m_pParents;       // +0x18
 		unsigned char m_pad1C[0x1C];    // +0x1c
@@ -44,7 +48,9 @@ namespace D3DXShader
 	class CSymbol
 	{
 	public:
-		unsigned char m_pad00[0x20];    // +0x00
+		unsigned char m_pad00[0x04];    // +0x00
+		unsigned int m_dwFlags;         // +0x04
+		unsigned char m_pad08[0x18];    // +0x08
 		unsigned int* m_pLastWrite;     // +0x20
 		unsigned char m_pad24[0x04];    // +0x24
 		unsigned int m_uFirstRead;      // +0x28
@@ -81,6 +87,7 @@ namespace D3DXShader
 		void ReadWriteInfo_WriteInfo(unsigned int uArg, unsigned int uPos);
 		long MergePredicates(CArgument* pDst, CArgument* pSrc);
 		long MergeArguments(unsigned int uDst, unsigned int uSrc);
+		long SwizzleParameter(unsigned int* puArgs, unsigned int* puMap, unsigned int uCount, int bSort);
 	};
 
 	void CProgram::ReorderInstructions_MarkParents(CInstruction* pInst, unsigned int* puCount, unsigned int uMark)
@@ -210,6 +217,44 @@ namespace D3DXShader
 		}
 		delete[] m_szName;
 		m_szName = pName;
+		return 0;
+	}
+
+	long CProgram::SwizzleParameter(unsigned int* puArgs, unsigned int* puMap, unsigned int uCount, int bSort)
+	{
+		unsigned int uTmp[4];
+		if (bSort)
+		{
+			for (unsigned int i = 0; i < uCount; ++i)
+			{
+				puMap[i] = i;
+			}
+			for (unsigned int i = 0; i < uCount; ++i)
+			{
+				unsigned int uBest = i;
+				unsigned int uBestVal = m_ppArgs[puArgs[puMap[i]]]->m_uComp;
+				for (unsigned int j = i + 1; j < uCount; ++j)
+				{
+					unsigned int uVal = m_ppArgs[puArgs[puMap[j]]]->m_uComp;
+					if (uVal < uBestVal || (uVal == uBestVal && j < uBest))
+					{
+						uBest = j;
+						uBestVal = uVal;
+					}
+				}
+				unsigned int t = puMap[i];
+				puMap[i] = puMap[uBest];
+				puMap[uBest] = t;
+			}
+		}
+		for (unsigned int i = 0; i < uCount; ++i)
+		{
+			uTmp[i] = puArgs[puMap[i]];
+		}
+		for (unsigned int i = 0; i < uCount; ++i)
+		{
+			puArgs[i] = uTmp[i];
+		}
 		return 0;
 	}
 }
