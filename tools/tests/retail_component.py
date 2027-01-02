@@ -60,13 +60,13 @@ class Machine:
         sp = mu.reg_read(X.UC_X86_REG_ESP)
         ret, a, b, n = struct.unpack("<4I", self.read(sp, 16))
         name = self.services[address]
-        if name == "msvcr71.dll!calloc":
+        if name in ("msvcr71.dll!calloc", "msvcr71.dll!malloc"):
             result = self.cursor
-            size = a * b
+            size = a * b if name.endswith("!calloc") else a
             self.cursor += (size + 15) & ~15
             assert self.cursor <= DATA + diffexec.HEAP_SIZE
             self.live[result] = size
-            self.write(result, bytes(size))
+            self.write(result, bytes(size) if name.endswith("!calloc") else b"\xcd" * size)
         elif name == "msvcr71.dll!free":
             if a:
                 self.live.pop(a)
@@ -105,7 +105,7 @@ class Machine:
         return mu.reg_read(X.UC_X86_REG_EAX)
 
 
-def machines(library, names):
+def machines(library, names, *, driver_data=None):
     """Require one matched retail row and its corresponding linked object per API."""
     vc = Path(os.environ.get("VC71_ROOT", build.DEFAULT_VC71_ROOT))
     if not build.EXE.is_file() or not (vc / "Vc7/bin/link.exe").is_file():
@@ -123,6 +123,8 @@ def machines(library, names):
     owners = {r["name"]: build.row_object(r).name for r in selected}
     objects, stale = component.ensure_objects(rows + component.data_only_sources(spec["sources"], rows))
     assert not stale
+    if driver_data:
+        original.update(driver_data)
     component.OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=component.OUT) as tmp:
         out = Path(tmp)
@@ -132,6 +134,8 @@ def machines(library, names):
             libs, _ = import_binding.scoped_import_libraries(
                 component.default_libraries(), objects, out / "source_owned_imports")
         driver = component.compile_driver(library, spec, out)
+        if driver_data:
+            owners.update(dict.fromkeys(driver_data, driver.name))
         code, log, exe, mapfile = component.link(
             objects, driver, out, no_icf=True, keep_unreferenced=True,
             entry=spec.get("entry"), libs=libs)
