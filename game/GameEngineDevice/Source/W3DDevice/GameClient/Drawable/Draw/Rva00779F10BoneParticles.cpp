@@ -200,13 +200,25 @@ struct Rva0076AA30Element
 	Bool retired;
 };
 
-// Both constructors are out of line in retail.
+// Both constructors are out of line in retail: ILT 0x00028524 -> 0x00764FA0
+// and ILT 0x00040AE3 -> 0x00765040.
+extern "C" void __identifier("?Open2Construct764FA0@@YAXPAVOpen2Rec764FA0@@ABV1@@Z")();
+extern "C" void __identifier("?Open2Construct65040@@YAXPAVOpen265040Record@@ABV1@@Z")();
+
 namespace _STL
 {
-template <> void _Construct<Rva0076A930Element, Rva0076A930Element>(Rva0076A930Element *,
-	const Rva0076A930Element &);
-template <> void _Construct<Rva0076AA30Element, Rva0076AA30Element>(Rva0076AA30Element *,
-	const Rva0076AA30Element &);
+template <> __forceinline void _Construct<Rva0076A930Element, Rva0076A930Element>(Rva0076A930Element *destination,
+	const Rva0076A930Element &value)
+{
+	typedef void (__cdecl *Construct)(Rva0076A930Element *, const Rva0076A930Element &);
+	((Construct)&__identifier("?Open2Construct764FA0@@YAXPAVOpen2Rec764FA0@@ABV1@@Z"))(destination, value);
+}
+template <> __forceinline void _Construct<Rva0076AA30Element, Rva0076AA30Element>(Rva0076AA30Element *destination,
+	const Rva0076AA30Element &value)
+{
+	typedef void (__cdecl *Construct)(Rva0076AA30Element *, const Rva0076AA30Element &);
+	((Construct)&__identifier("?Open2Construct65040@@YAXPAVOpen265040Record@@ABV1@@Z"))(destination, value);
+}
 }
 
 // Zero Hour's name for the tracker record.

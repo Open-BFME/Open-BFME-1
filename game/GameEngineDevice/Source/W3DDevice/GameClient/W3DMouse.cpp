@@ -78,8 +78,9 @@ static class MouseThreadClass : public ThreadClass
 {
 
 public:
-// ??0MouseThreadClass@@ present-unmatched
-	MouseThreadClass::MouseThreadClass() : ThreadClass() {}
+// Defined in BfmeThreeHundredThirtyNine.cpp and MouseThreadDestructor.cpp.
+	MouseThreadClass();
+	virtual ~MouseThreadClass();
 
 	void Thread_Function();
 

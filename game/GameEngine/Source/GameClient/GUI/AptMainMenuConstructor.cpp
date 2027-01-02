@@ -251,18 +251,6 @@ public:
 
 extern GameTextInterface *TheGameText;
 
-// a tracked 4-byte member: empty store ctor, real dtor
-#define RvaPtr27c BfmeTailV
-class RvaPtr27c
-{
-public:
-	RvaPtr27c() : m_v( 0 ) {}
-	~RvaPtr27c();
-
-private:
-	void *m_v;
-};
-
 class BfmeAptFunctorMarker {};
 
 struct Rva012F49B4Thing {};
@@ -368,7 +356,7 @@ private:
 	Int m_z260;
 	Int m_i264;
 	BfmeThingTTD m_ttd;
-	RvaPtr27c m_p27c;
+	AsciiString m_p27c;
 };
 
 // ??0BfmeAptScreenMainMenu@@QAE@PAX@Z

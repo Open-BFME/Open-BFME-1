@@ -67,8 +67,10 @@ class PrimaryContain2265F0 { public:
 struct TemplateElement2265F0;
 struct Template2265F0 { char pad[0x158]; _STL::vector<TemplateElement2265F0> field_158; };
 struct Logic2265F0 { char pad[0x3c]; unsigned frame; };
-extern "C" void *g_012F0898;
-#define logic2265F0 ((Logic2265F0 *)g_012F0898)
+class GameLogic;
+extern GameLogic *TheGameLogic;
+
+#define logic2265F0 ((Logic2265F0 *)TheGameLogic)
 class OpenContain { public:
  virtual void slot00() = 0;
  virtual void slot04() = 0;

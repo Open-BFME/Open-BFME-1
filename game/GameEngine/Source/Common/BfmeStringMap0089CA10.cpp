@@ -11,6 +11,7 @@ class EAStringC
 {
 public:
 	class StringDataC;
+	void rva0089E700();
 };
 extern EAStringC::StringDataC g_rva012D5298Empty;
 
@@ -188,7 +189,6 @@ __forceinline BfmeStringEntry0089CA10 *BfmeStringMap0089CA10::findInline(const B
 	return 0;
 }
 
-class BfmeThing929G { public: void bfmeInit929G(); };
 class BfmeTab1024
 {
 public:
@@ -199,7 +199,7 @@ int BfmeTab1024::bfmeFind1024(int keyArg)
 {
 	BfmeStringKey0089CA10 &key = *(BfmeStringKey0089CA10 *)keyArg;
 	if (key.m_data->m_hash == 0)
-		((BfmeThing929G *)&key)->bfmeInit929G();
+		((EAStringC *)&key)->rva0089E700();
 	int id = key.m_data->m_hash;
 	BfmeStringMap0089CA10 *map = (BfmeStringMap0089CA10 *)this;
 	if (map->m_entries)
@@ -248,7 +248,7 @@ void BfmeLookup1279::bfmeErase1279(BfmeKey1279 &keyArg)
 	if (key.m_data == localEmptyString1285())
 		return;
 	if (key.m_data->m_hash == 0)
-		((BfmeThing929G *)&key)->bfmeInit929G();
+		((EAStringC *)&key)->rva0089E700();
 	int id = key.m_data->m_hash;
 	BfmeStringMap0089CA10 *map = (BfmeStringMap0089CA10 *)this;
 	if (map->m_entries)

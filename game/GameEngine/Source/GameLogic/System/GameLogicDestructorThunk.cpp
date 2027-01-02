@@ -153,14 +153,7 @@ private:
 // The target's +0x170 member is the same typed class as the already matched
 // 0x003643C0 body.  Its raw body calls releaseBuffer on +0x04, a 0x00035D8C
 // mid-member on +0x18, and tears down the three-pointer vector at +0x24.
-class BfmeTailV
-{
-public:
-	~BfmeTailV(void);
-
-private:
-	int m_value;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class BfmeMidA
 {
@@ -190,7 +183,7 @@ public:
 	virtual void DoXfer(Xfer &xfer);
 
 private:
-	BfmeTailV m_string;                             // +0x04
+	AsciiString m_string;                              // +0x04
 	int m_pad[4];                                   // +0x08
 	BfmeMidA m_mid;                                 // +0x18
 	BfmeVecMemberV m_vector;                        // +0x24
@@ -358,8 +351,6 @@ struct RvaIntListNode
 };
 
 typedef _STL::_List_base<Rva00387480Value, _STL::allocator<Rva00387480Value> > Rva00387480IntList;
-
-#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class Rva000658A0AsciiVector
 {

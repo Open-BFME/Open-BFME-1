@@ -6,11 +6,12 @@
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-class BfmeThingRefEQ
+// Refcounted holder released by ILT 0x000362FF -> 0x000877B0.
+class Rva000B97D0Ptr
 {
 public:
-	BfmeThingRefEQ() : m_data(0) { }
-	~BfmeThingRefEQ();                                         ///< pinned 0x000362FF
+	Rva000B97D0Ptr() : m_data(0) { }
+	~Rva000B97D0Ptr();
 
 	void *m_data;
 };
@@ -135,9 +136,9 @@ public:
 	unsigned int m_at0D8;
 	unsigned int m_at0DC;
 	unsigned int m_at0E0;
-	BfmeThingRefEQ m_r0E4;
-	BfmeThingRefEQ m_r0E8;
-	BfmeThingRefEQ m_r0EC;
+	Rva000B97D0Ptr m_r0E4;
+	Rva000B97D0Ptr m_r0E8;
+	Rva000B97D0Ptr m_r0EC;
 	AsciiString m_s0F0;
 	AsciiString m_s0F4;
 	unsigned int m_at0F8;

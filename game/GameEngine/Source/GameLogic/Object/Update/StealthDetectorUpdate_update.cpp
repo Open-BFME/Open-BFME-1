@@ -311,8 +311,8 @@ class PartitionFilterAcceptByKindOf:public PartitionFilter {public:PartitionFilt
 class PartitionFilterRelationship:public PartitionFilter {public:PartitionFilterRelationship(Object*o,int f,bool b):obj(o),flags(f),flag(b){}virtual ~PartitionFilterRelationship(){}virtual bool Allow(const Object &) const;virtual unsigned int AllowPlayer() const;Object*obj;int flags;bool flag;};
 
 struct Rva002AB690Entry{Object *obj;unsigned value;};
-struct Rva002AB690ResultData{std::vector<Rva002AB690Entry> entries;Rva002AB690Entry* current;int references;};
-struct BfmeWideResult{Rva002AB690ResultData *value;BfmeWideResult();BfmeWideResult(const BfmeWideResult&);~BfmeWideResult(){if(--value->references==0)delete value;}Object *next(){if(value->current==value->entries.end())return 0;return (value->current++)->obj;}};
+struct BfmeObjectIterator{std::vector<Rva002AB690Entry> entries;Rva002AB690Entry* current;int references;};
+struct BfmeWideResult{BfmeObjectIterator *value;BfmeWideResult();BfmeWideResult(const BfmeWideResult&);~BfmeWideResult(){if(--value->references==0)delete value;}Object *next(){if(value->current==value->entries.end())return 0;return (value->current++)->obj;}};
 
 // Retail ThePartitionManager at 0x012ED5B8; the BFME wide query entry is the
 // matched ?bfmeForwardWideC@BfmeWideForwardC@@QAE?AUBfmeWideResult@@HMHHH@Z

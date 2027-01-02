@@ -143,6 +143,10 @@ extern SubsystemInterfaceList* TheSubsystemList;
 
 #include "Common/Version.h"
 
+// The map cache tree base destructor is retail's 0x00072A40 (MapCacheClearUnseenMaps.cpp).
+template <> _STL::_Rb_tree_base<_STL::pair<const AsciiString, MapMetaData>,
+	_STL::allocator<_STL::pair<const AsciiString, MapMetaData> > >::~_Rb_tree_base();
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)

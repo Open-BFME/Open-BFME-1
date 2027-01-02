@@ -13,7 +13,7 @@ struct BfmeStringPool3AF0
     void (__cdecl *free)(void *);
 };
 
-class EAStringC { public: class StringDataC; };
+class EAStringC { public: class StringDataC; void rva0089E700(); };
 extern EAStringC::StringDataC g_rva012D5298Empty;	// shared empty string block 0x012D5298
 static inline BfmeStringData3AF0 *sharedEmptyString012D5298()
 {
@@ -168,12 +168,6 @@ public:
     void bfmeSetVKI(const char *);
 };
 
-class BfmeThing929G
-{
-public:
-    void bfmeInit929G();
-};
-
 class Rva008C3C00Text
 {
 public:
@@ -238,7 +232,7 @@ Rva008C3B60Node *rva008C3C00(const char *text)
         Rva008C3C00Text temp(text);
         ((Rva8CD130String *)&node->m_data)->assign(*(Rva8CD130String *)&temp);
     }
-    ((BfmeThing929G *)&node->m_data)->bfmeInit929G();
+    ((EAStringC *)&node->m_data)->rva0089E700();
     node->m_next = g_rva008C3C00Buckets[bucket];
     g_rva008C3C00Buckets[bucket] = node;
     ((Rva008C3C00VNode *)node)->addRef();

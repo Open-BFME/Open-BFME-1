@@ -150,21 +150,7 @@ Gen_00378650::~Gen_00378650(void)
 }
 
 extern "C" void __identifier("??1?$vector@UGen00363750@@V?$allocator@UGen00363750@@@_STL@@@_STL@@QAE@XZ")() throw(...);
-extern "C" void __identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ")() throw(...);
-
-class BfmeTailV
-{
-public:
-	__forceinline ~BfmeTailV(void)
-	{
-		union { void (*symbol)(); void (BfmeTailV::*member)(); } call;
-		call.symbol = &__identifier("?releaseBuffer@?$StringBase@D@@AAEXXZ");
-		(this->*call.member)();
-	}					// retail 0x00887940
-
-private:
-	int m_bfmeField;
-};
+#include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 extern "C" void __identifier("?erase@?$vector@VLivingWorldPlayerArmy@@V?$allocator@VLivingWorldPlayerArmy@@@_STL@@@_STL@@QAEPAVLivingWorldPlayerArmy@@PAV3@0@Z")() throw(...);
 class Gen00046B00
@@ -216,7 +202,7 @@ public:
 	virtual ~Gen_003643C0(void);
 
 private:
-	BfmeTailV m_bfmeA;					// +0x04
+	AsciiString m_bfmeA;					// +0x04
 	int m_bfmePad[4];					// +0x08
 	BfmeMidA m_bfmeB;					// +0x18
 	BfmeVecMemberV m_bfmeVector;				// +0x24

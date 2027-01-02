@@ -89,6 +89,8 @@ public:
 	~Q4Sub00C9CC70();
 };
 
+#include "../../../Libraries/Source/Apt/AptObject/AptObject.h"
+
 class Q4Base00D35D68
 {
 public:
@@ -109,7 +111,6 @@ public:
 	BFME_TABLE_SLOT( v13, Q4Base00D35D68, "??_GMemoryPoolObject@@MAEPAXI@Z" )
 	BFME_TABLE_SLOT( v14, Q4Base00D35D68, "?slotAt38@AptValue@@UAEXXZ" )
 	BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?slotAt3C@AptValue@@UAEXXZ" )
-	void notify( int a, int b );   // AptObject::slotAt40, RVA 0x008975D0, defined in AptObject.cpp
 	~Q4Base00D35D68() { }
 };
 
@@ -138,7 +139,7 @@ public:
 		BFME_TABLE_SLOT( v10, Q4Base00D35D68, "?slotAt28@AptObject@@UAEHHH@Z" ) \
 		BFME_TABLE_SLOT( v13, Q4Base00D35D68, "??_GRva00899500HeaderedDeleting@@UAEPAXI@Z" ) \
 		BFME_TABLE_SLOT( v15, Q4Base00D35D68, "?slotAt3C@AptObject@@UAEXXZ" ) \
-		virtual void v16( int a, int b ) { notify( a, b ); } \
+		virtual void v16( int a, int b ) { ((AptObject *)this)->AptObject::slotAt40((AptValue **)a, b); } \
 		BFME_TABLE_SLOT( v17, Q4Base00D35D68, "?slotAt44@AptObject@@UAEPAPAVAptValue@@PAH@Z" ) \
 		BFME_TABLE_SLOT( v18, Q4Base00D35D68, "?slotAt48@AptObject@@UAE_NPAVAptValue@@@Z" ) \
 		~NAME(); \
@@ -153,7 +154,7 @@ public:
 	Q4_SLOT_BODY( NAME, v5, "?slotAt14@AptObject@@UAE_NXZ" ) \
 	NAME::~NAME() \
 	{ \
-		notify( 0, 0 ); \
+		((AptObject *)this)->AptObject::slotAt40(0, 0); \
 		m_flag = 0; \
 	}
 

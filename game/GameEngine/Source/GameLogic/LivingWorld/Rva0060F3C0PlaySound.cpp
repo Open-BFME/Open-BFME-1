@@ -58,21 +58,17 @@ enum LivingWorldID
 	INVALID_LIVING_WORLD_ID = 0
 };
 
+// The one-word view of the event name that the constructor at 0x000B4780 takes.
+struct AudioEventInfoRef;
+
 class AudioEventRTS
 {
 public:
+	AudioEventRTS(const AudioEventInfoRef &eventName, LivingWorldID ownerID);
 	~AudioEventRTS();
 
 private:
 	unsigned char m_padding[0x70];
-};
-
-// Retail has two AudioEventRTS constructors with this signature. This name
-// selects the thin one at 0x000B4780, which calls initFromName out of line.
-class Rva000B4780AudioEvent : public AudioEventRTS
-{
-public:
-	Rva000B4780AudioEvent(const AsciiString &eventName, LivingWorldID ownerID);
 };
 
 class ClientSubsystem
@@ -125,7 +121,8 @@ void BfmeLivingWorldManager::rva0060F3C0()
 	QueuedSoundName &soundName = m_soundName;
 	if (m_soundName.m_data)
 	{
-		Rva000B4780AudioEvent event(soundName.asString(), m_soundOwner);
+		AudioEventRTS event(
+			reinterpret_cast<const AudioEventInfoRef &>(soundName.asString()), m_soundOwner);
 		ClientSubsystem *audio = TheAudioClientUpdate;
 		audio->addAudioEvent(&event);
 		soundName.clear();

@@ -73,6 +73,8 @@ template <> TrackingPtr<FXParticleSystem::ParticleSystem> &TrackingPtr<FXParticl
 class ParticleSystemHandle : public TrackingPtr<FXParticleSystem::ParticleSystem>
 {
 public:
+	// Retail calls 0x005C21D0 through ILT 0x0000FA3D; do not emit a second copy here.
+	ParticleSystemHandle &operator=(const ParticleSystemHandle &) throw();
 	ParticleSystem *operator->() const { return ((ParticleSystem *)m_obj) ? ((ParticleSystem *)m_obj) : Make00001B18(); }
 };
 

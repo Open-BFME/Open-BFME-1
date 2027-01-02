@@ -39,11 +39,7 @@ public:
 	~Q4Sub00C9CC70();
 };
 
-class Q4Base00D35D68
-{
-public:
-	void notify( int a, int b );
-};
+#include "../../Apt/AptObject/AptObject.h"
 
 class Rva008D5780Root
 {
@@ -73,7 +69,7 @@ class Rva008D5780Middle : public Rva008D5780Root
 public:
 	__forceinline virtual ~Rva008D5780Middle()
 	{
-		((Q4Base00D35D68 *)this)->notify( 0, 0 );
+		((AptObject *)this)->AptObject::slotAt40(0, 0);
 		m_flag = 0;
 	}
 

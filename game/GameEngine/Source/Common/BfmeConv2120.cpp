@@ -1,16 +1,30 @@
 extern "C" void *__identifier("??_7CrushDieModuleDataBase@@6B@")[];
 #define BfmeBaseVUQVft __identifier("??_7CrushDieModuleDataBase@@6B@")
 
+// ILT 0x000187D2 -> 0x000FF7D0
+extern "C" void __identifier("??1?$vector@UGen000FF7D0@@V?$allocator@UGen000FF7D0@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 class BfmeMemAAO
 {
 public:
-	void bfmeDtorAAO();
+	__forceinline void bfmeDtorAAO()
+	{
+		union { void (*symbol)(); void (BfmeMemAAO::*member)(); } call;
+		call.symbol = &__identifier("??1?$vector@UGen000FF7D0@@V?$allocator@UGen000FF7D0@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
+// ILT 0x0000AC2C -> 0x000FF700
+extern "C" void __identifier("??1?$vector@UGen000FF700@@V?$allocator@UGen000FF700@@@_STL@@@_STL@@QAE@XZ")() throw(...);
 class BfmeMemBAAO
 {
 public:
-	void bfmeDtorBAAO();
+	__forceinline void bfmeDtorBAAO()
+	{
+		union { void (*symbol)(); void (BfmeMemBAAO::*member)(); } call;
+		call.symbol = &__identifier("??1?$vector@UGen000FF700@@V?$allocator@UGen000FF700@@@_STL@@@_STL@@QAE@XZ");
+		(this->*call.member)();
+	}
 };
 
 struct BfmeStaticAAO

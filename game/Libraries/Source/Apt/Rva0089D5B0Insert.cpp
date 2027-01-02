@@ -8,7 +8,7 @@ struct Rva8D0D80StringBlock
     unsigned short m_field04;
     unsigned short m_hash;
 };
-class EAStringC { public: class StringDataC; };
+class EAStringC { public: class StringDataC; void rva0089E700(); };
 extern EAStringC::StringDataC g_rva012D5298Empty;
 // VA 0x01337A30 is Apt.cpp's ?g_rva01337A30AllocPair@@3PAUBfmeStringPool3AF0@@A (data_rows).
 struct BfmeStringPool3AF0 { void *m_alloc; void (__cdecl *m_free)(void *storage); };
@@ -263,7 +263,6 @@ class BfmeLookup1279 { public: void bfmeErase1279(BfmeKey1279 &key); };
 class BfmeTaggedItem;
 class Gen_00897510 { public: void bfmeSet(BfmeTaggedItem *item); };
 class Gen_008974C0 { public: void bfmeSet(BfmeTaggedItem *item); };
-class BfmeThing929G { public: void bfmeInit929G(); };
 extern void *(__cdecl *Rva008C5D70Alloc)(unsigned);
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -279,7 +278,7 @@ void Rva8D0D80Table::add(Rva8D0D80String *key, Rva8D0D80Value *value)
     if (key->m_block == (void *)&g_rva012D5298Empty)
         return;
     if (key->m_block->m_hash == 0)
-        ((BfmeThing929G *)key)->bfmeInit929G();
+        ((EAStringC *)key)->rva0089E700();
     unsigned int h = key->m_block->m_hash;
     if (h == 0x699 && _strcmpi((const char *)(key->m_block + 1), "prototype") == 0)
     {

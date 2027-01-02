@@ -21,6 +21,13 @@ public:
 	virtual ~PartitionFilterPolygonTrigger();
 };
 
-PartitionFilterPolygonTrigger::~PartitionFilterPolygonTrigger()
+// Other files define this destructor inline, so this copy is COMDAT too.
+inline __declspec(noinline) PartitionFilterPolygonTrigger::~PartitionFilterPolygonTrigger()
 {
+}
+
+// ?bfmeForcePartitionFilterPolygonTriggerDtor@@YAXPAVPartitionFilterPolygonTrigger@@@Z absent-from-retail (emits the destructor above)
+void bfmeForcePartitionFilterPolygonTriggerDtor(PartitionFilterPolygonTrigger *filter)
+{
+	filter->PartitionFilterPolygonTrigger::~PartitionFilterPolygonTrigger();
 }

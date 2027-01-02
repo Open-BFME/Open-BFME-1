@@ -6,6 +6,12 @@
 #include <map>
 #include <set>
 
+// Declared only. Retail calls the pair constructor at 0x0006B500 (ILT 0x00023FE2); the link
+// uses the same-named constructor that shroudmanager_impl.cpp matches at 0x008F90F0.
+namespace _STL {
+template <> pair<unsigned int, unsigned int>::pair(const unsigned int &, const unsigned int &);
+}
+
 struct Rva00077a90Record {
     unsigned int field0[2];
     unsigned int field8;

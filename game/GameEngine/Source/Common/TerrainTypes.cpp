@@ -157,37 +157,8 @@ const FieldParse TerrainType::m_terrainTypeFieldParseTable[] = {
 //-------------------------------------------------------------------------------------------------
 // Retail's constructor is 0x000A71C0 (GameEngine::init calls it; see
 // targets/game/reverse/identity_evidence/subsystem-lifecycle-slots.md).
-// ??0TerrainTypeCollection@@ present-unmatched
-TerrainTypeCollection::TerrainTypeCollection( void )
-{
-
-	m_terrainList = NULL;
-
-}  // end TerrainTypeCollection
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-// ??1TerrainTypeCollection@@ present-unmatched
-TerrainTypeCollection::~TerrainTypeCollection( void )
-{
-	TerrainType *temp;
-
-	// delete all the type instances
-	while( m_terrainList )
-	{
-
-		// get the next element
-		temp = m_terrainList->friend_getNext();
-
-		// delete the head of the type list
-		deleteUnpooled( m_terrainList );
-
-		// set the new head of the type list
-		m_terrainList = temp;
-
-	}  // end while
-
-}  // end ~TerrainTypeCollection
+// TerrainTypeCollection's constructor is in StartupSubsystemConstructors.cpp, its
+// destructor in AnimationSteeringUpdateModuleDataDestructorThunk.cpp.
 
 //-------------------------------------------------------------------------------------------------
 /** Find a terrain type given the name */
@@ -211,5 +182,7 @@ TerrainType *keepTerrainTypeCompanions( TerrainType *next )
 {
 	TerrainType *terrain = newInstance(TerrainType);
 	terrain->friend_setNext( next );
-	return terrain;
+	// row 0x002B9D40 is the out-of-line copy of the inline friend_getNext
+	TerrainType *(TerrainType::*getNext)( void ) = &TerrainType::friend_getNext;
+	return (terrain->*getNext)();
 }

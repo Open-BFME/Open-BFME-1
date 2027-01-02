@@ -4,9 +4,8 @@
 // Open-BFME5: SiegeEngineContain module ctor.
 //
 // This is the retail OpenContain multiple-inheritance slice.  The base
-// constructor is the shared ILT already identified as HordeTransport's base
-// constructor; keeping that ABI name also makes the call resolve to the
-// existing 0x23A1 pin.  The three STLport members are laid out from the
+// constructor is TransportContain's, which retail reaches through ILT 0x23A1.
+// The three STLport members are laid out from the
 // matching destructor: list at +0xE4, map at +0xF0, and list at +0xFC.
 
 #include <list>
@@ -64,15 +63,15 @@ public:
 	virtual ~SiegeEngineContainTenthBase() {}
 };
 
-// The 0x23A1 body is shared with HordeTransportContainBase in the retail
-// image, so use its established decorated identity for this ABI slice.
-class __declspec(novtable) HordeTransportContainBase
+// ILT 0x000023A1 reaches the TransportContain constructor, 0x0022D010.
+class __declspec(novtable) TransportContain
 	: public OpenContain,
 	  public SiegeEngineContainTenthBase
 {
 public:
-	HordeTransportContainBase(Thing *, const ModuleData *);
-	virtual ~HordeTransportContainBase();
+	TransportContain(Thing *, const ModuleData *);
+protected:
+	virtual ~TransportContain();
 
 private:
 	unsigned char m_pad[0x0c];
@@ -82,7 +81,7 @@ struct Gen_t_00223550_p4pod { int a[1]; };
 bool operator==(const Gen_t_00223550_p4pod&, const Gen_t_00223550_p4pod&);
 bool operator<(const Gen_t_00223550_p4pod&, const Gen_t_00223550_p4pod&);
 
-class SiegeEngineContain : public HordeTransportContainBase
+class SiegeEngineContain : public TransportContain
 {
 public:
 	SiegeEngineContain(Thing *, const ModuleData *);
@@ -99,7 +98,7 @@ private:
 
 // ??0SiegeEngineContain@@QAE@PAVThing@@PBVModuleData@@@Z
 SiegeEngineContain::SiegeEngineContain(Thing *thing, const ModuleData *moduleData)
-	: HordeTransportContainBase(thing, moduleData), m_listB(_STL::allocator<int>())
+	: TransportContain(thing, moduleData), m_listB(_STL::allocator<int>())
 {
 	m_e8 = 0;
 	m_ec = false;

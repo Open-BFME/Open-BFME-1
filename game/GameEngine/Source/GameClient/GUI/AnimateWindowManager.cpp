@@ -78,8 +78,8 @@ public:
 	virtual void reset() = 0;
 	virtual void update() = 0;
 	virtual Bool unidentifiedSlot06( Int ) { return FALSE; }
-	virtual void unidentifiedSlot07() {}
-	virtual void unidentifiedSlot08( Int ) {}
+	virtual void unidentifiedSlot07();
+	virtual void unidentifiedSlot08( Int );
 protected:
 	AsciiString m_name;
 };

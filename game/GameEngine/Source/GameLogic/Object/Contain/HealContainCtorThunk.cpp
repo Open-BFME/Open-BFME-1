@@ -27,7 +27,8 @@ class HealContainIface6 { public: virtual ~HealContainIface6(); };
 class HealContainIface7 { public: virtual ~HealContainIface7(); };
 class HealContainIface8 { public: virtual ~HealContainIface8(); };
 
-class HealContainBase : public HealContainGrandBase,
+// The out-of-line base is OpenContain (ctor 0x002277A0, dtor 0x002262E0).
+class OpenContain : public HealContainGrandBase,
                         public HealContainIface1,
                         public HealContainIface2,
                         public HealContainIface3,
@@ -38,12 +39,12 @@ class HealContainBase : public HealContainGrandBase,
                         public HealContainIface8
 {
 public:
-    HealContainBase(Thing *, const ModuleData *);
-    virtual ~HealContainBase();
+    OpenContain(Thing *, const ModuleData *);
+    virtual ~OpenContain();
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HealContain.h
-class HealContain : public HealContainBase
+class HealContain : public OpenContain
 {
 public:
     HealContain(Thing *, const ModuleData *);
@@ -51,6 +52,6 @@ public:
 
 // ??0HealContain@@QAE@PAVThing@@PBVModuleData@@@Z
 HealContain::HealContain(Thing *t, const ModuleData *m)
-    : HealContainBase(t, m)
+    : OpenContain(t, m)
 {
 }
