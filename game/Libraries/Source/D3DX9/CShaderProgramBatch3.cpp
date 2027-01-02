@@ -70,6 +70,7 @@ namespace D3DXShader
         long Emit(unsigned long dwToken);
         long EmitInst(unsigned long dwOp);
         long ValidateInst();
+        virtual long EmitDEF(unsigned int uIndex, float* pVal);
         virtual long EmitDEFi(unsigned int uIndex, unsigned int* pVal);
 
         unsigned char m_padEC[0x4C];    // +0xEC
@@ -106,6 +107,54 @@ namespace D3DXShader
 
         char szName[32];
         sprintf(szName, "i_$zz%d", uIndex);
+        long hr = m_regAlloc.AddElement(szName, uIndex, 1);
+        if (hr < 0)
+            return hr;
+
+        CRegisterEntryNode* pNode = m_regAlloc.GetElement(szName);
+        pNode->m_uCount = 1;
+        memcpy(pNode->m_rgData, pVal, sizeof(pNode->m_rgData));
+        ++m_uNumDefI;
+        return 0;
+    }
+
+    long CShaderProgram::EmitDEF(unsigned int uIndex, float* pVal)
+    {
+        if (!m_uIsFragment)
+        {
+            unsigned int uReg;
+            if (uIndex < 0x800)
+                uReg = (uIndex & 0x7FF) | 0xA0000000;
+            else if (uIndex < 0x1000)
+                uReg = (uIndex & 0x7FF) | 0xB0000800;
+            else if (uIndex < 0x1800)
+                uReg = (uIndex & 0x7FF) | 0xC0000800;
+            else
+                uReg = (uIndex & 0x7FF) | 0xD0000800;
+
+            long hr;
+            if ((hr = EmitInst(0x51)) < 0)
+                return hr;
+            if ((hr = Vfn50(uReg, 0xF0000, 0)) < 0)
+                return hr;
+            unsigned long* pBits = (unsigned long*)pVal;
+            if ((hr = Emit(pBits[0])) < 0)
+                return hr;
+            if ((hr = Emit(pBits[1])) < 0)
+                return hr;
+            if ((hr = Emit(pBits[2])) < 0)
+                return hr;
+            if ((hr = Emit(pBits[3])) < 0)
+                return hr;
+            if ((hr = Vfn4C()) < 0)
+                return hr;
+            if ((hr = ValidateInst()) < 0)
+                return hr;
+            return 0;
+        }
+
+        char szName[32];
+        sprintf(szName, "c_$zz%d", uIndex);
         long hr = m_regAlloc.AddElement(szName, uIndex, 1);
         if (hr < 0)
             return hr;
