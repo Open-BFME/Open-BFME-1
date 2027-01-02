@@ -7,9 +7,6 @@
 class BfmeRoomAB
 {
 public:
-	BfmeRoomAB(const BfmeRoomAB &other) : m_bfmeHandleAB(other.m_bfmeHandleAB) {}
-	~BfmeRoomAB() {}
-
 	AsciiString m_bfmeHandleAB;
 };
 
@@ -32,18 +29,23 @@ public:
 
 extern ClientRoot4120 *TheGameClient;
 
-class BfmeNodeAB
+class Rva006F9900Entry
 {
 public:
 	unsigned char m_bfmeHeadAB[0x95];
 	char m_bfmeMarkAB;
 };
 
+class Rva006F9900Owner
+{
+public:
+	Rva006F9900Entry *find(int kind, AsciiString name);
+};
+
 class BfmeOwnAB
 {
 public:
 	void bfmeMarkAB(void *first, const BfmeRoomAB &room);
-	BfmeNodeAB *bfmeFindAB(void *first, BfmeRoomAB room);
 
 	unsigned char m_bfmeHeadAB[0x28];
 	char m_bfmeFlagAB;
@@ -60,7 +62,8 @@ void BfmeOwnAB::bfmeMarkAB(void *first, const BfmeRoomAB &room)
 	const int &known = client->bfmeCheckAB(first);
 	if (known && m_bfmeFlagAB)
 	{
-		BfmeNodeAB *node = bfmeFindAB(first, room);
+		Rva006F9900Entry *node = reinterpret_cast<Rva006F9900Owner *>(this)->find(
+			reinterpret_cast<int>(first), room.m_bfmeHandleAB);
 		if (node != 0)
 			node->m_bfmeMarkAB = 1;
 	}

@@ -39,6 +39,13 @@ public:
 	};
 };
 
+namespace _STL
+{
+template<> ModelConditionInfo::HideShowSubObjInfo *__copy(
+	const ModelConditionInfo::HideShowSubObjInfo *, const ModelConditionInfo::HideShowSubObjInfo *,
+	ModelConditionInfo::HideShowSubObjInfo *, const random_access_iterator_tag &, int *);
+}
+
 void BfmeHideShowSubObjInfoVectorAnchor(_STL::vector<ModelConditionInfo::HideShowSubObjInfo> &out, const _STL::vector<ModelConditionInfo::HideShowSubObjInfo> &in)
 {
 	out = in;

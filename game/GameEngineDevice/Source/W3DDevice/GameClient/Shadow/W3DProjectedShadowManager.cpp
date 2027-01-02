@@ -28,8 +28,6 @@ extern "C" void __identifier("?forward@Rva007AE9C0Dispatcher@@QAEXIII@Z")() thro
 extern "C" void __identifier("?forwardIf@Rva007AE9C0Dispatcher@@QAEIIPAXII@Z")() throw(...);
 extern "C" void __identifier("?rva007B4620@W3DProjectedShadowManager@@UAEXXZ")() throw(...);
 
-extern "C" void __identifier("??0LightEnvironmentClass@@QAE@XZ")() throw(...);
-
 // The manager holds no pointer to these: retail addresses both buffers as
 // globals, ReAcquireResources filling them and ReleaseResources emptying them.
 class ShadowBuffer
@@ -38,7 +36,7 @@ class ShadowBuffer
 
 typedef void (__stdcall *ShadowBufferRelease)(ShadowBuffer *);
 
-class W3DShadowContainerShim { public: void release(void); };
+class W3DShadowTextureManager { public: void invalidateCachedLightPositions(void); };
 
 #define DEVICE_SLOT(n) virtual void slot##n();
 
@@ -75,11 +73,11 @@ protected:
 extern "C" ShadowBuffer *__identifier("?shadowDecalVertexBufferD3D@@3PAUIDirect3DVertexBuffer8@@A");
 extern "C" ShadowBuffer *__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A");
 
-class ShadowLightEnvironment007AF5A0
+class LightEnvironmentClass
 {
 public:
-	__forceinline ShadowLightEnvironment007AF5A0() { union { void (*raw)(); void (ShadowLightEnvironment007AF5A0::*call)(); } u; u.raw = __identifier("??0LightEnvironmentClass@@QAE@XZ"); (this->*u.call)(); }
-	~ShadowLightEnvironment007AF5A0();
+	LightEnvironmentClass();
+	~LightEnvironmentClass();
 
 private:
 	unsigned char m_data[0x228];
@@ -136,8 +134,8 @@ private:
 	void *m_18;
 	void *m_1C;
 	void *m_20;
-	ShadowLightEnvironment007AF5A0 m_lightEnvironment;	// +0x24 .. +0x24B
-	W3DShadowContainerShim *m_24C;
+	LightEnvironmentClass m_lightEnvironment;	// +0x24 .. +0x24B
+	W3DShadowTextureManager *m_24C;
 	void *m_250;
 public:
 	BFME_TABLE_BASE
@@ -201,8 +199,8 @@ bool W3DProjectedShadowManager::ReAcquireResources()
 // ?ReleaseResources@W3DProjectedShadowManager@@QAEXXZ
 void W3DProjectedShadowManager::ReleaseResources(void)
 {
-	W3DShadowContainerShim *container = m_24C;
-	container->release();
+	W3DShadowTextureManager *container = m_24C;
+	container->invalidateCachedLightPositions();
 	ShadowBuffer *first =
 		__identifier("?shadowDecalIndexBufferD3D@@3PAUIDirect3DIndexBuffer8@@A");
 	if (first)

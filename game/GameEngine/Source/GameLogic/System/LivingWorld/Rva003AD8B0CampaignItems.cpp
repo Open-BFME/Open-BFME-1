@@ -11,18 +11,17 @@ struct Rva003C1C50Coord
 	int y;
 };
 
-extern "C" void __identifier("?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ")() throw(...);
+class Rva003AD380
+{
+public:
+	AsciiString rva28() const;
+};
+
 // A 0x30-byte item record. Its by-value getters are the retail copies at the
 // addresses in their names.
 class Rec003AD8B0
 {
 public:
-	__forceinline AsciiString rva003AD380() const
-	{
-		union { void (*symbol)(); AsciiString (Rec003AD8B0::*member)() const; } call;
-		call.symbol = &__identifier("?rva28@Rva003AD380@@QBE?AVAsciiString@@XZ");
-		return (this->*call.member)();
-	}
 	AsciiString rva003AD350(void) const;
 	AsciiString rva003AD320(void) const;
 	AsciiString rva003AD290(void) const;
@@ -87,7 +86,7 @@ void Glo012F1024Item::j_0001eb9b(void)
 		const Rec003AD8B0 &record = m_recs[index];
 		Glo012F1028->addItem(U(record.rva003AD260()), U(record.rva003AD290()), record.rva003AC9F0(),
 			record.isFlag(), record.isEnabled(), U(record.rva003AD320()), record.rva003AD350(),
-			U(record.rva003AD380()), record.isFinal());
+			U(reinterpret_cast<const Rva003AD380 &>(record).rva28()), record.isFinal());
 		TheLivingWorldCampaignManager->rva003B4250(record.rva003AD2F0(), record.rva003AD260(),
 			record.rva003AD2C0());
 	}

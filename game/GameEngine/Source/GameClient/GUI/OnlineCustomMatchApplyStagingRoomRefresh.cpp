@@ -25,8 +25,15 @@ void GadgetListBoxSetTopVisibleEntry( GameWindow *listbox, int index );
 
 struct GameSortStruct
 {
-	bool operator()( GameSpyStagingRoom *left, GameSpyStagingRoom *right ) const;
+	bool operator()( GameSpyStagingRoom *left, GameSpyStagingRoom *right );
 };
+
+typedef _STL::_Rb_tree<GameSpyStagingRoom *, GameSpyStagingRoom *,
+	_STL::_Identity<GameSpyStagingRoom *>, GameSortStruct,
+	_STL::allocator<GameSpyStagingRoom *> > StagingRoomTree;
+template<> StagingRoomTree::iterator StagingRoomTree::_M_insert(
+	_STL::_Rb_tree_node_base *, _STL::_Rb_tree_node_base *,
+	GameSpyStagingRoom *const &, _STL::_Rb_tree_node_base *);
 
 typedef _STL::multiset<GameSpyStagingRoom *, GameSortStruct> SortedGameList;
 typedef _STL::map<int, GameSpyStagingRoom *> StagingRoomMap;

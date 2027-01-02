@@ -1,11 +1,10 @@
-extern "C" void __identifier("??0Rva006910F0Handle@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 
-class BfmeBinkPlayerMember
+class Rva006910F0Handle
 {
 public:
-	__forceinline BfmeBinkPlayerMember() { union { void (*raw)(); void (BfmeBinkPlayerMember::*call)(); } u; u.raw = __identifier("??0Rva006910F0Handle@@QAE@XZ"); (this->*u.call)(); }
-	~BfmeBinkPlayerMember();
+	Rva006910F0Handle();
+	~Rva006910F0Handle();
 
 private:
 	unsigned int m_value;
@@ -31,7 +30,7 @@ private:
 	void *m_player;
 	Rva00691200Holder m_ownedPointers;
 	unsigned int m_state;
-	BfmeBinkPlayerMember m_member;
+	Rva006910F0Handle m_member;
 	bool m_flag10;
 	bool m_flag11;
 	bool m_flag12;

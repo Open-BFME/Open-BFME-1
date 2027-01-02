@@ -266,9 +266,6 @@ public:
 class ControlBar
 {
 public:
-	void markUIDirty() { m_uiDirty = true; }
-
-private:
 	unsigned char m_unmodelled[0x24];
 	Bool m_uiDirty;
 };
@@ -349,7 +346,7 @@ Bool doSetRallyPoint(Object *object, const Coord3D &position,
 		TheAudioClientUpdate->addAudioEvent(&rallyPointSet);
 
 		if (drawable && drawable->isSelected())
-			TheControlBar->markUIDirty();
+			TheControlBar->m_uiDirty = true;
 	}
 
 	return true;

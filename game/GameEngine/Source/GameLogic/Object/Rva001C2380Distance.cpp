@@ -30,10 +30,9 @@ class GeometryShape
 {
 public:
 	void rva0087DB10(Coord3D *pos, float angle) const;
-};
+	// ?transformCenter@GeometryShape@@QBEXPAUCoord3D@@M@Z absent-from-retail (forwards to 0x0087DB10)
+	void transformCenter(Coord3D *pos, Real angle) const { rva0087DB10(pos, angle); }
 
-struct BfmeGeometryPiece
-{
 	Int m_type;
 	Real m_height;
 	Real m_majorRadius;
@@ -42,29 +41,23 @@ struct BfmeGeometryPiece
 	unsigned char m_pad01c[4];
 	bool m_active;
 	unsigned char m_pad021[3];
-
-	void transformCenter(Coord3D *position, Real angle) const
-	{
-		((const GeometryShape *)this)->rva0087DB10(position, angle);
-	}
 };
 
-class GeometryShape;
 class GeometryInfo
 {
 public:
 	GeometryShape *rva0087E150(int index);	// Geometry.cpp, 0x0087E150
-	const BfmeGeometryPiece *pieceAt(Int index) const
+	const GeometryShape *pieceAt(Int index) const
 	{
-		return (const BfmeGeometryPiece *)const_cast<GeometryInfo *>(this)->rva0087E150(index);
+		return const_cast<GeometryInfo *>(this)->rva0087E150(index);
 	}
 
 private:
 	unsigned char m_pad000[0x10];
 	Real m_boundingCircleRadius;
 	unsigned char m_pad014[0x2c - 0x14];
-	BfmeGeometryPiece *m_begin;
-	BfmeGeometryPiece *m_end;
+	GeometryShape *m_begin;
+	GeometryShape *m_end;
 
 	friend class Object;
 };
@@ -93,7 +86,7 @@ Real Object::rva001c2380Distance(const Coord3D *position,
 
 	for (Int i = 0; i < geometry->m_end - geometry->m_begin; ++i)
 	{
-		const BfmeGeometryPiece *piece = geometry->pieceAt(i);
+		const GeometryShape *piece = geometry->pieceAt(i);
 		if (!piece->m_active)
 			continue;
 

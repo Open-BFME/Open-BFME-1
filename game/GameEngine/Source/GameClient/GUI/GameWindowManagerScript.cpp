@@ -2020,7 +2020,17 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 
 	// if info parameter is provided, copy info to the param
 	if( info )
-		*info = scriptInfo;
+	{
+		// This header has the shorter Zero Hour layout.
+		info->version = scriptInfo.version;
+		info->init = scriptInfo.init;
+		info->update = scriptInfo.update;
+		info->shutdown = scriptInfo.shutdown;
+		info->initNameString = scriptInfo.initNameString;
+		info->updateNameString = scriptInfo.updateNameString;
+		info->shutdownNameString = scriptInfo.shutdownNameString;
+		info->windows = scriptInfo.windows;
+	}
 
 	// return the first window created
 	return firstWindow;

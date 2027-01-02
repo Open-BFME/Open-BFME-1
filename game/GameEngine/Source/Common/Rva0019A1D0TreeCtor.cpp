@@ -61,20 +61,20 @@ public:
 
 }
 
-extern "C" void __identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z")() throw(...);
-class Rva0019A1D0Member
+struct Rva00196D90Element;
+namespace _STL
+{
+template<class T, class Alloc>
+class vector
 {
 public:
-	__forceinline Rva0019A1D0Member(int a1)
-	{
-		union { void (*symbol)(); void (Rva0019A1D0Member::*member)(int); } call;
-		call.symbol = &__identifier("??0?$vector@URva00196D90Element@@V?$allocator@URva00196D90Element@@@_STL@@@_STL@@QAE@I@Z");
-		(this->*call.member)(a1);
-	}
-
+	explicit vector(unsigned int count);
 private:
-	char m_body[12];
+	T *m_start;
+	T *m_finish;
+	T *m_end;
 };
+}
 
 class Rva0019A1D0Owner
 {
@@ -83,7 +83,7 @@ public:
 
 private:
 	_STL::_Rb_tree<int, int, _STL::_Select1st<int>, _STL::less<int>, _STL::allocator<int> > m_tree;
-	Rva0019A1D0Member m_member;
+	_STL::vector<Rva00196D90Element, _STL::allocator<Rva00196D90Element> > m_member;
 	short m_a;
 	short m_b;
 };

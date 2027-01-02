@@ -80,6 +80,7 @@ struct Rva000D6770ExtractKey
 typedef _STL::hashtable<Rva000D6770Value, AsciiString, rts::hash<AsciiString>,
 	Rva000D6770ExtractKey, _STL::equal_to<AsciiString>,
 	_STL::allocator<Rva000D6770Value> > ProductionTimeChangeMap;
+template<> void ProductionTimeChangeMap::_M_copy_from(const ProductionTimeChangeMap &);
 
 struct Gen_t_000e2230_p4pod
 {

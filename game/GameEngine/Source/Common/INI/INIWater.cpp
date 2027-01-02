@@ -80,6 +80,8 @@ char *TimeOfDayNames[] =
 
 OVERRIDE<WaterTransparencySetting> TheWaterTransparency = NULL;
 
+extern "C" void __identifier("??4WaterTransparencySetting@@QAEAAV0@ABV0@@Z")() throw(...);
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -143,7 +145,12 @@ void INI::parseWaterTransparencyDefinition( INI *ini )
 	} else if (ini->getLoadType() == INI_LOAD_CREATE_OVERRIDES) {
 		WaterTransparencySetting* wt = (WaterTransparencySetting*) (TheWaterTransparency.getNonOverloadedPointer());
 		WaterTransparencySetting* wtOverride = newInstance(WaterTransparencySetting);
-		*wtOverride = *wt;
+		union {
+			void (*symbol)();
+			WaterTransparencySetting &(WaterTransparencySetting::*assign)(const WaterTransparencySetting &);
+		} copy;
+		copy.symbol = &__identifier("??4WaterTransparencySetting@@QAEAAV0@ABV0@@Z");
+		(wtOverride->*copy.assign)(*wt);
 
 		// Mark that it is an override.
 		wtOverride->markAsOverride();

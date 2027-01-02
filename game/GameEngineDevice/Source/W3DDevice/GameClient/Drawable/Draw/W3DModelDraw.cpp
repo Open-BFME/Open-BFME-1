@@ -86,6 +86,13 @@
 #include "WW3D2/MeshMdl.h"
 #include "Common/BitFlagsIO.h"
 
+namespace _STL
+{
+template<> ModelConditionInfo::HideShowSubObjInfo *__copy(
+	const ModelConditionInfo::HideShowSubObjInfo *, const ModelConditionInfo::HideShowSubObjInfo *,
+	ModelConditionInfo::HideShowSubObjInfo *, const random_access_iterator_tag &, int *);
+}
+
 __declspec(noinline) void reconstructHideShowSubObjInfo(void *dest, const void *src)
 {
 	if (dest == NULL)

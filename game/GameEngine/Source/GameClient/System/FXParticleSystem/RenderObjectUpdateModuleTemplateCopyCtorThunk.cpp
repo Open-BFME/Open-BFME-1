@@ -39,6 +39,7 @@ class RenderObjectUpdateModuleTemplate : public CategoryModuleTemplate<2>, publi
 {
 public:
     RenderObjectUpdateModuleTemplate(const RenderObjectUpdateModuleTemplate &);
+    virtual ~RenderObjectUpdateModuleTemplate();
 };
 
 // ??0RenderObjectUpdateModuleTemplate@FXParticleSystem@@QAE@ABV01@@Z

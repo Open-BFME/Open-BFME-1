@@ -32,10 +32,11 @@ public:
 	Coord3D m_cachedPos;
 };
 
-class Drawable
+class Drawable;
+class Gen_00411DD0
 {
 public:
-	void rva00411DD0( bool value );
+	void bfmeSet( bool value );
 };
 
 class HordeContainInterface;
@@ -132,6 +133,9 @@ typedef _STL::_Rb_tree<unsigned int,
 	_STL::_Select1st<Rva0021BE20Pair>,
 	_STL::less<unsigned int>,
 	_STL::allocator<Rva0021BE20Pair> > Rva0021BE20Tree;
+template<> Rva0021BE20Tree::iterator Rva0021BE20Tree::_M_insert(
+	_STL::_Rb_tree_node_base *, _STL::_Rb_tree_node_base *,
+	const Rva0021BE20Pair &, _STL::_Rb_tree_node_base *);
 
 class Gen0021CE60
 {
@@ -167,7 +171,7 @@ void Gen0021CE60::handle( int value )
 		m_tree.insert_unique( Rva0021BE20Pair( ( unsigned int )obj, Rva0021BE20Value() ) );
 	}
 
-	obj->getDrawable()->rva00411DD0( true );
+	reinterpret_cast<Gen_00411DD0 *>(obj->getDrawable())->bfmeSet( true );
 	( ( GarrisonContain * )this )->removeObjectFromGarrisonPoint( obj, -1 );
 	obj->setStatus( MAKE_OBJECT_STATUS_MASK( 36 ), true );
 	obj->clearCondition( 9 );

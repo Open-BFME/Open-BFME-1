@@ -93,6 +93,7 @@ struct Rva000D6770ExtractKey
 typedef _STL::hashtable<Rva000D6770Value, AsciiString, rts::hash<AsciiString>,
 	Rva000D6770ExtractKey, _STL::equal_to<AsciiString>,
 	_STL::allocator<Rva000D6770Value> > Rva000D6770Table;
+template<> void Rva000D6770Table::_M_copy_from(const Rva000D6770Table &);
 typedef _STL::hash_map<AsciiString, Rva000D6C60Mapped, rts::hash<AsciiString>,
 	_STL::equal_to<AsciiString>,
 	_STL::allocator<_STL::pair<const AsciiString, Rva000D6C60Mapped> > > Rva000D6C60Map;

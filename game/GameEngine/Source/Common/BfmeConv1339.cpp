@@ -3,10 +3,18 @@
 extern "C" char __identifier( "?TheEmptyString@AsciiString@@2V1@A" )[];
 #define g_bfmeEmptyUPA __identifier( "?TheEmptyString@AsciiString@@2V1@A" )
 
+extern "C" void __identifier("??0?$StringBase@D@@AAE@ABV0@@Z")() throw(...);
 class BfmeStrUPA
 {
 public:
-	void bfmeSetUPA(const char *s);
+	// ?copyFrom@BfmeStrUPA@@QAEXABV1@@Z absent-from-retail (forwards to the StringBase copy constructor)
+	__forceinline void copyFrom(const BfmeStrUPA &other)
+	{
+		union { void (*symbol)(); void (BfmeStrUPA::*member)(const BfmeStrUPA &); } call;
+		call.symbol = &__identifier("??0?$StringBase@D@@AAE@ABV0@@Z");
+		(this->*call.member)(other);
+	}
+	void *m_data;
 };
 
 class BfmeThingUPA
@@ -15,16 +23,16 @@ public:
 	BfmeStrUPA *bfmeGoUPA(BfmeStrUPA *out);
 	char m_bfmePad[0x18];
 	int m_bfmeMode;
-	char m_bfmeText[4];
+	BfmeStrUPA m_bfmeText;
 };
 
 BfmeStrUPA *BfmeThingUPA::bfmeGoUPA(BfmeStrUPA *out)
 {
 	volatile int m_bfmeUnused = 0;
 	if (m_bfmeMode == 1)
-		out->bfmeSetUPA(m_bfmeText);
+		out->copyFrom(m_bfmeText);
 	else
-		out->bfmeSetUPA(g_bfmeEmptyUPA);
+		out->copyFrom(*reinterpret_cast<const BfmeStrUPA *>(g_bfmeEmptyUPA));
 	return out;
 }
 
@@ -64,11 +72,4 @@ extern "C" void __cdecl __identifier( "?bfmeGoUPA@BfmeThingUPA@@QAEPAVBfmeStrUPA
 extern "C" void __cdecl __identifier( "?getCurrentReplayFilename@RecorderClass@@QAE?AVAsciiString@@XZ" )()
 {
 	__identifier( "?bfmeGoUPA@BfmeThingUPA@@QAEPAVBfmeStrUPA@@PAV2@@Z" )();
-}
-
-extern "C" void __cdecl __identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
-// ?bfmeSetUPA@BfmeStrUPA@@QAEXPBD@Z absent-from-retail (only a jump; the retail body is matched under the name called here)
-extern "C" void __cdecl __identifier( "?bfmeSetUPA@BfmeStrUPA@@QAEXPBD@Z" )()
-{
-	__identifier( "??0?$StringBase@D@@AAE@ABV0@@Z" )();
 }

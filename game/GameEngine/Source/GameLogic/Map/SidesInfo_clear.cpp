@@ -7,9 +7,13 @@ public:
 	virtual void clear(int) = 0;
 };
 
+class Dict {
+public:
+	void clear();
+};
+
 class SidesInfoSegmentShim {
 public:
-	void reset(void);
 	void finish(void *, void *);
 };
 
@@ -22,10 +26,10 @@ void SidesInfo::clear(void)
 		*(SidesInfoNodeShim **)((unsigned char *)this + 0x00);
 	if (first)
 		first->clear(1);
-	SidesInfoSegmentShim *firstSegment =
-		(SidesInfoSegmentShim *)((unsigned char *)this + 0x04);
+	Dict *firstSegment =
+		(Dict *)((unsigned char *)this + 0x04);
 	*(SidesInfoNodeShim **)((unsigned char *)this + 0x00) = 0;
-	firstSegment->reset();
+	firstSegment->clear();
 	SidesInfoNodeShim *second =
 		*(SidesInfoNodeShim **)((unsigned char *)this + 0x08);
 	if (second)

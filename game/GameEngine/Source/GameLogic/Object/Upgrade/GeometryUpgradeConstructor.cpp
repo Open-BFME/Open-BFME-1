@@ -50,6 +50,7 @@ class GeometryUpgradeBase : public BehaviorModule
 {
 public:
 	GeometryUpgradeBase(Thing *thing, const ModuleData *moduleData);
+	virtual ~GeometryUpgradeBase();
 };
 
 class GeometryUpgrade : public GeometryUpgradeBase,

@@ -2,7 +2,6 @@
 extern "C" void __identifier("?configure@Rva0073C700@@QAEXHHHHHH@Z")() throw(...);
 extern "C" void __identifier("?invoke@Rva00740BB0Ret4@@QAEXI@Z")() throw(...);
 
-extern "C" void __identifier("??0Rva00740940@@QAE@XZ")() throw(...);
 // cl: /DNDEBUG /MD /EHsc
 //
 // Retail 0x00740AE0: constructor of the class whose destructor is 0x00740BC0.
@@ -13,11 +12,19 @@ extern "C" void __identifier("??0Rva00740940@@QAE@XZ")() throw(...);
 class Rva00740BC0Elem
 {
 public:
-	__forceinline Rva00740BC0Elem() { union { void (*raw)(); void (Rva00740BC0Elem::*call)(); } u; u.raw = __identifier("??0Rva00740940@@QAE@XZ"); (this->*u.call)(); }
+	// Same five stores as Rva00740940 in R2ZeroingConstructors.cpp.
+	Rva00740BC0Elem()
+	{
+		m_words[3] = 0;
+		m_words[0] = 0;
+		m_words[1] = 0;
+		m_words[2] = 0;
+		m_words[4] = 0;
+	}
 	~Rva00740BC0Elem();
 
 private:
-	unsigned char m_body[0x14];
+	int m_words[5];
 };
 
 extern "C" void __identifier("?setEaseTimes@ParabolicEase@@QAEXMMM@Z")() throw(...);

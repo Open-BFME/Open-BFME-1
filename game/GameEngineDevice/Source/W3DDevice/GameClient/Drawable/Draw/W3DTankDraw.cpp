@@ -225,16 +225,6 @@ struct BfmeTankSubObjectIdentityThunk
 
 //-------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDrawModuleDataCtor.cpp
-// ??0W3DTankDrawModuleData@@ present-unmatched
-W3DTankDrawModuleData::W3DTankDrawModuleData() :
-	m_treadDebrisNameLeft("TrackDebrisDirtLeft"),
-	m_treadDebrisNameRight("TrackDebrisDirtRight"),
-	m_treadAnimationRate(0.0f),
-	m_treadPivotSpeedFraction(0.6f),
-	m_treadDriveSpeedFraction(0.3f)
-{
-}
-
 //-------------------------------------------------------------------------------------------------
 // ??1W3DTankDrawModuleData@@ present-unmatched
 

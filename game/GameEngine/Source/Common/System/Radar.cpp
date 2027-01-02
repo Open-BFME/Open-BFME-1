@@ -1431,40 +1431,7 @@ void Radar::tryUnderAttackEvent( const Object *obj )
 		otherwise snuck into */ 
 // ------------------------------------------------------------------------------------------------
 // byte-exact reconstruction: game/GameEngine/Source/Common/RadarTryInfiltrationEventThunk.cpp
-// ?tryInfiltrationEvent@Radar@@ present-unmatched
-void Radar::tryInfiltrationEvent( const Object *obj )
-{
-
-	//Sanity!
-	if( !obj )
-	{
-		return;
-	}
-
-	// We should only be warned against infiltrations that are taking place against us.
-	if( obj->getControllingPlayer() != ThePlayerList->getLocalPlayer() )
-		return;
-
-	// create the radar event
-	createEvent( obj->getPosition(), RADAR_EVENT_INFILTRATION );
-
-	//
-	///@todo Should make an INI data driven table for radar event strings, and audio events
-	//
-	// UI feedback for being under attack (note that we display these messages and audio
-	// queues even if we don't have a radar)
-	//
-	Player *player = ThePlayerList->getLocalPlayer();
-
-	// display message
-	TheInGameUI->message( "RADAR:Infiltration" );
-
-	// play audio event
-	static AudioEventRTS infiltrationWarningSound = TheAudio->getMiscAudio()->m_radarInfiltrationSound;
-	infiltrationWarningSound.setPlayerIndex(player->getPlayerIndex());
-	TheAudio->addAudioEvent( &infiltrationWarningSound );
-
-}  // end tryInfiltrationEvent
+// Radar::tryInfiltrationEvent (retail 0x001083D0) is in RadarTryInfiltrationEvent.cpp.
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

@@ -2,20 +2,20 @@
 
 extern "C" char __identifier( "??_7Rva00808CB0LanGameEntry@@6B@" )[];
 
-extern "C" void __identifier( "??0SnapshotDupReplica@@QAE@XZ" )() throw( ... );
-class BfmeC994
+class SnapshotDupReplica
+{
+public:
+	SnapshotDupReplica();
+
+protected:
+	char *volatile m_bfmeVft;
+	volatile int m_bfme04;
+};
+
+class BfmeC994 : public SnapshotDupReplica
 {
 public:
 	BfmeC994(char *a, int b);
-	__forceinline void bfmeBase994C(  )
-	{
-		union { void (*symbol)(); void (BfmeC994::*member)(  ); } call;
-		call.symbol = &__identifier( "??0SnapshotDupReplica@@QAE@XZ" );
-		(this->*call.member)(  );
-	}
-
-	char *volatile m_bfmeVft;
-	volatile int m_bfme04;
 	volatile int m_bfme08;
 	volatile int m_bfme0c;
 	char *volatile m_bfme10;
@@ -31,8 +31,6 @@ public:
 
 BfmeC994::BfmeC994(char *a, int b)
 {
-	bfmeBase994C();
-
 	m_bfmeVft = __identifier( "??_7Rva00808CB0LanGameEntry@@6B@" );
 	m_bfme08 = 0;
 	m_bfme0c = 0;

@@ -52,6 +52,8 @@ inline void UnicodeString::set( const UnicodeString &stringSrc )
 		reinterpret_cast<const StringBase<WideChar> &>( stringSrc ) );
 }
 
+template<> void _STL::_List_base<QueuedDownload, _STL::allocator<QueuedDownload> >::clear();
+
 DownloadManager *TheDownloadManager;
 
 DownloadManager::~DownloadManager()

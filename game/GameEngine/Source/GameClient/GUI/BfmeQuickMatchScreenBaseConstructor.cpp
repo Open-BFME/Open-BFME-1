@@ -22,23 +22,7 @@ extern "C" void __identifier("?runShutdown@WindowLayout@@UAEXPAX@Z")() throw(...
 extern "C" void __identifier("?runUpdate@WindowLayout@@QAEXPAX@Z")() throw(...);
 
 
-extern "C" void __identifier("?set@?$StringBase@D@@QAEXABV1@@Z")() throw(...);
-
-class BfmeTailV
-{
-public:
-	BfmeTailV() { m_bfmePointer = 0; }
-	~BfmeTailV();
-	__forceinline void set(const BfmeTailV &other)
-	{
-		union { void (*symbol)(); void (BfmeTailV::*member)(const BfmeTailV &); } call;
-		call.symbol = &__identifier("?set@?$StringBase@D@@QAEXABV1@@Z");
-		(this->*call.member)(other);
-	}
-
-private:
-	void *m_bfmePointer;
-};
+#include "../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 struct BfmeQuickMatchNode
 {
@@ -60,7 +44,7 @@ public:
 	Int m_bfme08;
 	Int m_bfme0C;
 	char m_bfmePad[0x24 - 0x10];
-	BfmeTailV m_bfmeString;
+	AsciiString m_bfmeString;
 	BfmeQuickMatchList m_bfmeItems;
 };
 
@@ -88,7 +72,7 @@ public:
 private:
 	void bfmeAttach(void *screen);				// ILT 0x0000C0A4
 
-	BfmeTailV m_bfmeSlot;				// +0x04
+	AsciiString m_bfmeSlot;				// +0x04
 	Int m_bfme08;						// +0x08
 	Int m_bfme0C;						// +0x0C
 	Int m_bfme10;						// +0x10
@@ -113,7 +97,7 @@ void BfmeQuickMatchScreenBase::bfmeAttach(void *screen)
 		node = node->m_next;
 	}
 
-	m_bfmeSlot.set(*(BfmeTailV *)((char *)screen + 0x24));
+	m_bfmeSlot = ((BfmeQuickMatchScreen *)screen)->m_bfmeString;
 }
 
 // ??0BfmeQuickMatchScreenBase@@QAE@PAX@Z

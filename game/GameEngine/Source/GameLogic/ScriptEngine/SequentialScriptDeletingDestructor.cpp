@@ -10,10 +10,10 @@ class SequentialScript
 public:
 	virtual ~SequentialScript();
 private:
-	friend void forceSequentialScriptDeletingDestructor();
+	friend void forceSequentialScriptDeletingDestructor(const SequentialScript &other);
 };
 
-void forceSequentialScriptDeletingDestructor()
+void forceSequentialScriptDeletingDestructor(const SequentialScript &other)
 {
-	SequentialScript value;
+	SequentialScript value(other);
 }

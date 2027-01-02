@@ -70,10 +70,11 @@ public:
 template <typename T> class StringBase
 {
 public:
+	bool isNone() const;
 	void set(const StringBase<T> &source);	// 0x00887C90
 };
 
-class AsciiString
+class AsciiString : public StringBase<char>
 {
 private:
 	struct Data
@@ -92,7 +93,6 @@ public:
 		return !m_data || m_data->length == 0;
 	}
 
-	bool isNone() const;
 	const char *str() const
 	{
 		return m_data ? m_data->text : "";
@@ -100,7 +100,7 @@ public:
 
 	AsciiString &operator=(const AsciiString &source)
 	{
-		((StringBase<char> *)this)->set((const StringBase<char> &)source);
+		set(source);
 		return *this;
 	}
 	~AsciiString();

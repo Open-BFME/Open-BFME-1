@@ -140,6 +140,7 @@ class W3DVolumetricShadow
 protected:
 	void Update(Bool forceUpdate);
 	void updateOptimalExtrusionPadding(void);
+	void updateVolumes(Real zoffset);
 
 	void *m_vtable;
 	char m_pad4[0x68];
@@ -150,20 +151,6 @@ protected:
 	Real m_extraExtrusionPadding;		// +0x7C
 	char m_pad80[0x4880];
 	Bool m_pendingUpdate;				// +0x4900
-};
-
-// 0x007BF3C0 (still a dump): the per-light volume rebuild taking the
-// extrusion length; reached through ILT 0x00039B35 with this in ECX.
-extern "C" void __identifier("?updateVolumes@W3DVolumetricShadow@@IAEXM@Z")() throw(...);
-class Rva007BF3C0Volumes
-{
-public:
-	__forceinline void rva007BF3C0( Real zoffset )
-	{
-		union { void (*symbol)(); void (Rva007BF3C0Volumes::*member)( Real ); } call;
-		call.symbol = &__identifier("?updateVolumes@W3DVolumetricShadow@@IAEXM@Z");
-		(this->*call.member)( zoffset );
-	}
 };
 
 struct IDirect3DVertexBuffer8;
@@ -223,7 +210,7 @@ void W3DVolumetricShadow::Update(Bool forceUpdate)
 				shadowFabs(pos.Z - bcZ) > (beZ + extent))
 				return;
 
-			((Rva007BF3C0Volumes *)this)->rva007BF3C0(fabs(pos.Z - getMinHeight(TheTerrainRenderObject)) + SHADOW_EXTRUSION_BUFFER);
+			updateVolumes(fabs(pos.Z - getMinHeight(TheTerrainRenderObject)) + SHADOW_EXTRUSION_BUFFER);
 		}
 		else
 		{
@@ -235,7 +222,7 @@ void W3DVolumetricShadow::Update(Bool forceUpdate)
 			if (!m_extraExtrusionPadding)
 				updateOptimalExtrusionPadding();
 
-			((Rva007BF3C0Volumes *)this)->rva007BF3C0(m_extraExtrusionPadding);
+			updateVolumes(m_extraExtrusionPadding);
 		}
 
 		if (forceUpdate)

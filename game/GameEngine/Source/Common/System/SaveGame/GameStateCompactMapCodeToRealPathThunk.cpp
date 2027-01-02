@@ -62,11 +62,7 @@ public:
         return m_data ? (const char *)&m_data->data[0] : "";
     }
 
-    bool startsWithNoCase(const char *text) const
-    {
-        return ((const StringBase<char> *)this)->startsWithNoCase(text);
-    }
-
+    using StringBase<char>::startsWithNoCase;
 };
 
 // Both retail callees this TU needs are referenced directly by name: the

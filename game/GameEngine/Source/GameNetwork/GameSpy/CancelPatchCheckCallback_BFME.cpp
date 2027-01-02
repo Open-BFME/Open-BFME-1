@@ -11,6 +11,8 @@ public:
 	~QueuedDownload();
 };
 
+template<> void _STL::_List_base<QueuedDownload, _STL::allocator<QueuedDownload> >::clear();
+
 struct BfmeThingBHG
 {
 	char m_bfmeHead[0x259];
