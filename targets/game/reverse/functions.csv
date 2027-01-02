@@ -12698,7 +12698,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?BltBox2D_A1R5G5B5@CBlt@D3DXTex@@IAEJXZ,,0x00A2CA7C,320,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 ?BltBox2D_A4L4@CBlt@D3DXTex@@IAEJXZ,,0x00A2D2AC,304,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 ?BltBox2D_A4R4G4B4@CBlt@D3DXTex@@IAEJXZ,,0x00A2CBBC,324,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
-?BltBox2D_A8@CBlt@D3DXTex@@IAEJXZ,,0x00A2CE88,140,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 ?BltBox2D_A8L8@CBlt@D3DXTex@@IAEJXZ,,0x00A2D16F,317,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 ?BltBox2D_A8R3G3B2@CBlt@D3DXTex@@IAEJXZ,,0x00A2CF14,317,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
 ?BltBox2D_R3G3B2@CBlt@D3DXTex@@IAEJXZ,,0x00A2CD2C,304,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cblt.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?EmitAddress@CVSProgram@D3DXShader@@IAEJI@Z,,0x00A97A81,257,game/Libraries/Source/D3DX9/CVSProgramBatch3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DecodeMask@CAssembler@D3DXShader@@IAEKPAUD3DXTOKEN@2@@Z,,0x00A426A5,179,game/Libraries/Source/D3DX9/CAssemblerBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?DecodeSwizzle@CAssembler@D3DXShader@@IAEKPAUD3DXTOKEN@2@@Z,,0x00A42758,186,game/Libraries/Source/D3DX9/CAssemblerBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?BltBox2D_A8@CBlt@D3DXTex@@IAEJXZ,,0x00A2CE88,140,game/Libraries/Source/D3DX9/CBltBox2D.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
