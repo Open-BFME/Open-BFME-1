@@ -2671,7 +2671,6 @@ functions	0x002DDA40	?execute@MetaImpactNugget@@QAEXPAVWeapon@@PAVObject@@@Z
 functions	0x002DEEC0	?testSetAndClear@?$BitFlags@$0MA@@@QBE_NABV1@0@Z
 functions	0x002DFCE0	??0TPropType@@QAE@XZ
 functions	0x002E2780	?getPrototype@Team@@QAEPBVTeamPrototype@@XZ
-functions	0x002E2A80	?GetClientRandomNumberReal@@YAHPAUlua_State@@@Z
 functions	0x002E2E00	?size@?$vector@UtConnInfoStruct@@V?$allocator@UtConnInfoStruct@@@_STL@@@_STL@@QBEIXZ
 functions	0x002E2E40	?size@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@QBEIXZ
 functions	0x002E2F30	??$_Construct@VWeaponTemplateSet@@V1@@_STL@@YAXPAVWeaponTemplateSet@@ABV1@@Z
@@ -2680,14 +2679,9 @@ functions	0x002E2FD0	??$__uninitialized_copy@PBVWeaponTemplateSet@@PAV1@@_STL@@Y
 functions	0x002E3010	??$__uninitialized_fill_n@PAVWeaponTemplateSet@@IV1@@_STL@@YAPAVWeaponTemplateSet@@PAV1@IABV1@ABU__false_type@0@@Z
 functions	0x002E3110	??$__copy@PAVWeaponTemplateSet@@PAV1@H@_STL@@YAPAVWeaponTemplateSet@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 functions	0x002E3110	??$__copy@PBVWeaponTemplateSet@@PAV1@H@_STL@@YAPAVWeaponTemplateSet@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
-functions	0x002E3860	?CurDrawableGetCurrentTargetDistance@@YAHPAUlua_State@@@Z
-functions	0x002E38E0	?CurDrawableGetCurrentTargetHeight@@YAHPAUlua_State@@@Z
 functions	0x002E3950	?CurDrawableSetTransitionAnimState@@YAHPAUlua_State@@@Z
-functions	0x002E39A0	?CurDrawablePlaySound@@YAHPAUlua_State@@@Z
 functions	0x002E3E30	??$__copy_ptrs@PAVWeaponTemplateSet@@PAV1@@_STL@@YAPAVWeaponTemplateSet@@PAV1@00ABU__false_type@0@@Z
 functions	0x002E3E30	??$__copy_ptrs@PBVWeaponTemplateSet@@PAV1@@_STL@@YAPAVWeaponTemplateSet@@PBV1@0PAV1@ABU__false_type@0@@Z
-functions	0x002E45F0	?CurDrawablePrevAnimationState@@YAHPAUlua_State@@@Z
-functions	0x002E46A0	?CurDrawablePrevAnimation@@YAHPAUlua_State@@@Z
 functions	0x002E4760	?EvaluateCondition@@YAHPAUlua_State@@@Z
 functions	0x002E49E0	?ExecuteAction@@YAHPAUlua_State@@@Z
 functions	0x002E55A0	_io_debug
@@ -2709,7 +2703,6 @@ functions	0x002E78E0	?clear@?$vector@VArmorTemplateSet@@V?$allocator@VArmorTempl
 functions	0x002E78E0	?clear@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@QAEXXZ
 functions	0x002E7AA0	?_M_insert_overflow@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@IAEXPAVWeaponTemplateSet@@ABV3@ABU__false_type@2@I_N@Z
 functions	0x002E7EE0	?__lower_bound@@YAPAUQ2LowerBoundElement20@@PAU1@0ABUQ2LowerBoundString@@UQ2LowerBoundLess@@PAH@Z
-functions	0x002E8070	?CurDrawableIsCurrentTargetKindof@@YAHPAUlua_State@@@Z
 functions	0x002E8130	?ObjectCountNearbyEnemies@@YAHPAUlua_State@@@Z
 functions	0x002E8370	?ObjectBroadcastEventToEnemies@@YAHPAUlua_State@@@Z
 functions	0x002E86B0	?ObjectBroadcastEventToAllies@@YAHPAUlua_State@@@Z

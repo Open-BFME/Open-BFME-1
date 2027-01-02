@@ -39,7 +39,12 @@ struct LuaDrawableState
 
 extern LuaScriptEngine *TheLuaScriptEngine;
 
-int CurDrawableGetCurrentTargetHeight(lua_State *state)
+class LuaScriptEngine
+{
+	static int CurDrawableGetCurrentTargetHeight(lua_State *state);
+};
+
+int LuaScriptEngine::CurDrawableGetCurrentTargetHeight(lua_State *state)
 {
 	LuaDrawableLink *drawable = ((LuaDrawableState *)TheLuaScriptEngine)->m_drawable;
 	if (drawable != 0) {

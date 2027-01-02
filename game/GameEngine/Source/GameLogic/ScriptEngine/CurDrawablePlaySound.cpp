@@ -62,8 +62,13 @@ public:
 
 extern AudioManager *TheAudio;
 
-// ?CurDrawablePlaySound@@YAHPAUlua_State@@@Z
-int CurDrawablePlaySound(lua_State *state)
+class LuaScriptEngine
+{
+	static int CurDrawablePlaySound(lua_State *state);
+};
+
+// ?CurDrawablePlaySound@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::CurDrawablePlaySound(lua_State *state)
 {
 	LuaDrawableLink *selection = reinterpret_cast<LuaDrawableState *>(TheLuaScriptEngine)->m_drawable;
 	Drawable *drawable;

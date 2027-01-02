@@ -14,7 +14,16 @@ extern "C" void lua_pushstring(lua_State *state, const char *value);
 
 extern Real GetGameClientRandomValueReal(Real low, Real high, char *file, int line);
 
-int GetClientRandomNumberReal(lua_State *state)
+class LuaScriptEngine
+{
+	static int GetClientRandomNumberReal(lua_State *state);
+	static int CurDrawablePrevAnimationState(lua_State *state);
+	static int CurDrawablePrevAnimation(lua_State *state);
+	static int CurDrawableObjectStatus(lua_State *state);
+	static int CurDrawableIsCurrentTargetKindof(lua_State *state);
+};
+
+int LuaScriptEngine::GetClientRandomNumberReal(lua_State *state)
 {
 	if (lua_gettop(state) <= 1) {
 		lua_pushnumber(state, 0.0);
@@ -91,7 +100,7 @@ class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 #define g_obj12F060C ( *(LuaDrawableState **)&TheLuaScriptEngine )
 
-int CurDrawableIsCurrentTargetKindof(lua_State *state)
+int LuaScriptEngine::CurDrawableIsCurrentTargetKindof(lua_State *state)
 {
 	LuaDrawableLink *drawable = g_obj12F060C->m_drawable;
 	if (drawable != 0 && drawable->m_owner != 0 && drawable->m_owner->m_target != 0) {
@@ -111,7 +120,7 @@ int CurDrawableIsCurrentTargetKindof(lua_State *state)
 	return 1;
 }
 
-int CurDrawablePrevAnimationState(lua_State *state)
+int LuaScriptEngine::CurDrawablePrevAnimationState(lua_State *state)
 {
 	AsciiString previousState;
 	LuaDrawableLink *drawable = g_obj12F060C->m_drawable;
@@ -127,7 +136,7 @@ int CurDrawablePrevAnimationState(lua_State *state)
 	return 1;
 }
 
-int CurDrawablePrevAnimation(lua_State *state)
+int LuaScriptEngine::CurDrawablePrevAnimation(lua_State *state)
 {
 	AsciiString previousAnimation;
 	LuaDrawableLink *drawable = g_obj12F060C->m_drawable;
@@ -168,8 +177,8 @@ private:
 	unsigned int m_bits[2];
 };
 
-// ?rva002E7740@@YAHPAUlua_State@@@Z
-int rva002E7740(lua_State *state)
+// ?CurDrawableObjectStatus@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::CurDrawableObjectStatus(lua_State *state)
 {
 	LuaDrawableLink *drawable = g_obj12F060C->m_drawable;
 	if (drawable != 0) {

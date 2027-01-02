@@ -58,7 +58,12 @@ struct LuaDrawableState
 class LuaScriptEngine;
 extern LuaScriptEngine *TheLuaScriptEngine;
 
-int CurDrawableGetCurrentTargetDistance(lua_State *state)
+class LuaScriptEngine
+{
+	static int CurDrawableGetCurrentTargetDistance(lua_State *state);
+};
+
+int LuaScriptEngine::CurDrawableGetCurrentTargetDistance(lua_State *state)
 {
 	LuaDrawableLink *drawable = reinterpret_cast<LuaDrawableState *>(TheLuaScriptEngine)->m_drawable;
 	if (drawable != 0) {
