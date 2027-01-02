@@ -43,6 +43,23 @@ enum {
 };
 
 enum {
+    JCS_UNKNOWN = 0,
+    JCS_GRAYSCALE = 1,
+    JCS_RGB = 2,
+    JCS_YCbCr = 3,
+    JCS_CMYK = 4,
+    JCS_YCCK = 5
+};
+
+enum {
+    JPEG_SUSPENDED = 0,
+    JPEG_REACHED_SOS = 1,
+    JPEG_REACHED_EOI = 2,
+    JPEG_HEADER_OK = 1,
+    JPEG_HEADER_TABLES_ONLY = 2
+};
+
+enum {
     JERR_BAD_LIB_VERSION = 12,
     JERR_BAD_STATE = 20,
     JERR_BAD_STRUCT_SIZE = 21,
@@ -193,6 +210,135 @@ void __stdcall jpeg_CreateDecompress(jpeg_decompress_struct* cinfo, int version,
     jinit_input_controller(cinfo);
 
     cinfo->global_state = DSTATE_START;
+}
+
+static void __stdcall default_decompress_parms(jpeg_decompress_struct* cinfo)
+{
+    switch (cinfo->num_components) {
+    case 1:
+        cinfo->jpeg_color_space = JCS_GRAYSCALE;
+        cinfo->out_color_space = JCS_GRAYSCALE;
+        break;
+
+    case 3:
+        if (cinfo->saw_JFIF_marker) {
+            cinfo->jpeg_color_space = JCS_YCbCr;
+        } else if (cinfo->saw_Adobe_marker) {
+            switch (cinfo->Adobe_transform) {
+            case 0:
+                cinfo->jpeg_color_space = JCS_RGB;
+                break;
+            case 1:
+                cinfo->jpeg_color_space = JCS_YCbCr;
+                break;
+            default:
+                cinfo->err->msg_code = JWRN_ADOBE_XFORM;
+                cinfo->err->msg_parm.i[0] = cinfo->Adobe_transform;
+                (*cinfo->err->emit_message)((jpeg_common_struct*)cinfo, -1);
+                cinfo->jpeg_color_space = JCS_YCbCr;
+                break;
+            }
+        } else {
+            int cid0 = cinfo->comp_info[0].component_id;
+            int cid1 = cinfo->comp_info[1].component_id;
+            int cid2 = cinfo->comp_info[2].component_id;
+
+            if (cid0 == 1 && cid1 == 2 && cid2 == 3) {
+                cinfo->jpeg_color_space = JCS_YCbCr;
+            } else if (cid0 == 82 && cid1 == 71 && cid2 == 66) {
+                cinfo->jpeg_color_space = JCS_RGB;
+            } else {
+                cinfo->err->msg_parm.i[0] = cid0;
+                cinfo->err->msg_parm.i[1] = cid1;
+                cinfo->err->msg_parm.i[2] = cid2;
+                cinfo->err->msg_code = JTRC_UNKNOWN_IDS;
+                (*cinfo->err->emit_message)((jpeg_common_struct*)cinfo, 1);
+                cinfo->jpeg_color_space = JCS_YCbCr;
+            }
+        }
+        cinfo->out_color_space = JCS_RGB;
+        break;
+
+    case 4:
+        if (cinfo->saw_Adobe_marker) {
+            switch (cinfo->Adobe_transform) {
+            case 0:
+                cinfo->jpeg_color_space = JCS_CMYK;
+                break;
+            case 2:
+                cinfo->jpeg_color_space = JCS_YCCK;
+                break;
+            default:
+                cinfo->err->msg_code = JWRN_ADOBE_XFORM;
+                cinfo->err->msg_parm.i[0] = cinfo->Adobe_transform;
+                (*cinfo->err->emit_message)((jpeg_common_struct*)cinfo, -1);
+                cinfo->jpeg_color_space = JCS_YCCK;
+                break;
+            }
+        } else {
+            cinfo->jpeg_color_space = JCS_CMYK;
+        }
+        cinfo->out_color_space = JCS_CMYK;
+        break;
+
+    default:
+        cinfo->jpeg_color_space = JCS_UNKNOWN;
+        cinfo->out_color_space = JCS_UNKNOWN;
+        break;
+    }
+
+    cinfo->scale_num = 1;
+    cinfo->scale_denom = 1;
+    cinfo->output_gamma_bits = 0x3ff0000000000000ui64; // 1.0
+    cinfo->buffered_image = 0;
+    cinfo->raw_data_out = 0;
+    cinfo->dct_method = 0;
+    cinfo->do_fancy_upsampling = 1;
+    cinfo->do_block_smoothing = 1;
+    cinfo->quantize_colors = 0;
+    cinfo->dither_mode = 2;
+    cinfo->two_pass_quantize = 0;
+    cinfo->desired_number_of_colors = 256;
+    cinfo->colormap = 0;
+    cinfo->enable_1pass_quant = 0;
+    cinfo->enable_external_quant = 0;
+    cinfo->enable_2pass_quant = 0;
+}
+
+int __stdcall jpeg_consume_input(jpeg_decompress_struct* cinfo)
+{
+    int retcode = JPEG_SUSPENDED;
+
+    switch (cinfo->global_state) {
+    case DSTATE_START:
+        (*cinfo->inputctl->reset_input_controller)(cinfo);
+        (*cinfo->src->init_source)(cinfo);
+        cinfo->global_state = DSTATE_INHEADER;
+    case DSTATE_INHEADER:
+        retcode = (*cinfo->inputctl->consume_input)(cinfo);
+        if (retcode == JPEG_REACHED_SOS) {
+            default_decompress_parms(cinfo);
+            cinfo->global_state = DSTATE_READY;
+        }
+        break;
+    case DSTATE_READY:
+        retcode = JPEG_REACHED_SOS;
+        break;
+    case DSTATE_PRELOAD:
+    case DSTATE_PRESCAN:
+    case DSTATE_SCANNING:
+    case DSTATE_RAW_OK:
+    case DSTATE_BUFIMAGE:
+    case DSTATE_BUFPOST:
+    case DSTATE_STOPPING:
+        retcode = (*cinfo->inputctl->consume_input)(cinfo);
+        break;
+    default:
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+    }
+    return retcode;
 }
 
 } // namespace D3DX
