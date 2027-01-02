@@ -87,6 +87,7 @@
 #include "GameNetwork/GUIUtil.h"
 #include "GameNetwork/IPEnumeration.h"
 #include "WWDownload/Registry.h"
+#include "../../../../../Include/Common/bfme_unpooled_delete.h"
 
 // UnicodeString is StringBase<WideChar>, and retail inlined the one-line
 // forwarder away: every call site below encodes
@@ -1383,7 +1384,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 					if( skirmishMapSelectLayout )
 						{
 							skirmishMapSelectLayout->destroyWindows();
-							skirmishMapSelectLayout->deleteInstance();
+							deleteUnpooled( skirmishMapSelectLayout );
 							skirmishMapSelectLayout = NULL;
 						}
 					TheShell->pop();

@@ -73,6 +73,11 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
+// BFME's W3D classes use the global new and delete, not pools of their own:
+// targets/game/reverse/identity_evidence/w3d-memory-pools.md
+#include "always.h"
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "sphereobj.h"
 #include "w3d_util.h"
 #include "wwdebug.h"
@@ -431,7 +436,6 @@ void SphereRenderObjClass::Set_Texture(TextureClass *tf)
  * HISTORY:                                                                                    *
  *   1/19/00    gth : Created.                                                                 *
  *=============================================================================================*/
-// ?Get_Name@SphereRenderObjClass@@UBEPBDXZ present-unmatched
 const char * SphereRenderObjClass::Get_Name(void) const
 {
 	return Name;

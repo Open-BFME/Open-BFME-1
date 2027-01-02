@@ -153,6 +153,7 @@ public:
 #include "GameLogic/Weapon.h"
 #include "GameLogic/VictoryConditions.h"
 #include "GameLogic/AIPathfind.h"
+#include "../../../Include/Common/bfme_unpooled_holder.h"
 
 // KindOf.cpp defines this mask as BitFlags<192>; bind to that object.
 extern "C" KindOfMaskType __identifier("?KINDOFMASK_NONE@@3V?$BitFlags@$0MA@@@B");
@@ -3804,7 +3805,7 @@ void ScriptActions::doTeamGarrisonNearestBuilding(const AsciiString& teamName)
 	filters[count++] = NULL;
 
 	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(leader, REALLY_FAR, FROM_CENTER_3D, filters, ITER_SORTED_NEAR_TO_FAR);
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 
 	// here's what we do. Find out how many slots each building has open, and tell each unit individually to 
 	// garrison a specific building. We won't use the partition solver because we've already done most of the work
@@ -3919,7 +3920,7 @@ void ScriptActions::doUnitGarrisonNearestBuilding(const AsciiString& unitName)
 	filters[count++] = NULL;
 	
 	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(theUnit, REALLY_FAR, FROM_CENTER_3D, filters, ITER_SORTED_NEAR_TO_FAR);
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 
 	for (Object *theBuilding = iter->first(); theBuilding; theBuilding = iter->next()) 
 	{
@@ -4996,7 +4997,7 @@ void ScriptActions::doUnitStartSequentialScript(const AsciiString& unitName, con
 	
 	TheScriptEngine->appendSequentialScript(seqScript);
 
-	seqScript->deleteInstance();
+	deleteUnpooled( seqScript );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -5542,7 +5543,7 @@ void ScriptActions::doSkirmishCommandButtonOnMostValuable( const AsciiString& te
 	PartitionFilter *filters[] = { &f1, &f2, &filterMapStatus, 0 };
 	// @todo: Should we add the group's radius to the range? Seems like a possibility.
 	SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(&pos, range, FROM_CENTER_2D, filters, ITER_SORTED_EXPENSIVE_TO_CHEAP);
-	MemoryPoolObjectHolder hold(iter);
+	UnpooledObjectHolder hold(iter);
 
 	if (iter && iter->first()) {
 		theGroup->groupDoCommandButtonAtObject(commandButton, iter->first(), CMD_FROM_SCRIPT);

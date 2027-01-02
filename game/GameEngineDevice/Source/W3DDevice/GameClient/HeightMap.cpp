@@ -8,6 +8,11 @@
 #define getDataPtr(args) getDataPtr_##args
 #define getDataPtr_void getDataPtr(void); UnsignedByte *zhInlineGetDataPtr(void)
 #define getDataPtr_ getDataPtr()
+// BFME's W3D classes use the global new and delete, not pools of their own:
+// targets/game/reverse/identity_evidence/w3d-memory-pools.md
+#include "always.h"
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "../../../../Libraries/Source/WWVegas/WW3D2/rendobj.h"  // game/ WW3D2 BFME RenderObjClass must win over the reference tree's same-directory copy
 // Retail allocates the tile index buffer through the unsigned-count ctor at
 // 0x0091D0A0 (??0DX8IndexBufferClass@@QAE@IW4UsageType@0@@Z), so take BFME's

@@ -2,6 +2,11 @@
 // These copies are not the retail bodies; keep them off the retail names.
 #define Render Render_LocalView
 #define Matrix4x4 Matrix4
+// BFME's W3D classes use the global new and delete, not pools of their own:
+// targets/game/reverse/identity_evidence/w3d-memory-pools.md
+#include "always.h"
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "winbase_shim.h"
 /*
 **	Command & Conquer Generals Zero Hour(tm)

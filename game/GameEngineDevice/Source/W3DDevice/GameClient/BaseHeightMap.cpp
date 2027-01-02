@@ -55,6 +55,11 @@
 // takes the count at full width; use the BFME declaration of DX8IndexBufferClass
 // rather than the Zero Hour one the include path would otherwise find.
 #define BFME_DYNAMIC_IB_UINT_CTOR_ABI
+// BFME's W3D classes use the global new and delete, not pools of their own:
+// targets/game/reverse/identity_evidence/w3d-memory-pools.md
+#include "always.h"
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "../../../../Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.h"
 
 #include <stdio.h>

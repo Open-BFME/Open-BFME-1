@@ -139,6 +139,7 @@ public:
 #include "GameLogic/Module/JetAIUpdate.h"
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/StealthUpdate.h"
+#include "../../../Include/Common/bfme_unpooled_delete.h"
 
 // BFME keeps StateMachine's lock flag at +0x40 (lock at retail 0x0014E5E0); the Zero
 // Hour header this unit uses says +0x34, so calling lock() would emit a wrong copy.
@@ -3037,7 +3038,7 @@ AIAttackMoveToState::AIAttackMoveToState( StateMachine *machine ) : AIMoveToStat
 // ??1AIAttackMoveToState@@MAE@XZ present-unmatched
 AIAttackMoveToState::~AIAttackMoveToState()
 {
-	m_attackMoveMachine->deleteInstance();
+	deleteUnpooled( m_attackMoveMachine );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -3564,7 +3565,7 @@ StateReturnType AIFollowWaypointPathExactState::update()
 // ??1AIAttackFollowWaypointPathState@@MAE@XZ present-unmatched
 AIAttackFollowWaypointPathState::~AIAttackFollowWaypointPathState()
 {
-	m_attackFollowMachine->deleteInstance();
+	deleteUnpooled( m_attackFollowMachine );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -4714,7 +4715,7 @@ void AIAttackState::onExit( StateExitType status )
 	// destroy the attack machine
 	if (m_attackMachine)
 	{
-		m_attackMachine->deleteInstance();
+		deleteUnpooled( m_attackMachine );
 		m_attackMachine = NULL;
 	}
 
@@ -4805,7 +4806,7 @@ AIAttackSquadState::~AIAttackSquadState()
 {
 	if (m_attackSquadMachine)	{
 		m_attackSquadMachine->halt();
-		m_attackSquadMachine->deleteInstance();
+		deleteUnpooled( m_attackSquadMachine );
 	}
 }
 
@@ -4929,7 +4930,7 @@ void AIAttackSquadState::onExit( StateExitType status )
 	if( m_attackSquadMachine )
 	{
 		// destroy the attack machine
-		m_attackSquadMachine->deleteInstance();
+		deleteUnpooled( m_attackSquadMachine );
 		m_attackSquadMachine = NULL;
 	}
 }
@@ -4947,7 +4948,7 @@ AIDockState::~AIDockState()
 {
 	if (m_dockMachine) {
 		m_dockMachine->halt();
-		m_dockMachine->deleteInstance();
+		deleteUnpooled( m_dockMachine );
 	}
 }
 
@@ -5594,7 +5595,7 @@ AIGuardState::~AIGuardState()
 {
 	if (m_guardMachine)	{
 		m_guardMachine->halt();
-		m_guardMachine->deleteInstance();
+		deleteUnpooled( m_guardMachine );
 	}
 }
 
@@ -5712,7 +5713,7 @@ StateReturnType AIGuardState::onEnter()
 // ?onExit@AIGuardState@@UAEXW4StateExitType@@@Z present-unmatched
 void AIGuardState::onExit( StateExitType status )
 {
-	m_guardMachine->deleteInstance();
+	deleteUnpooled( m_guardMachine );
 	m_guardMachine = NULL;
 
 	Object *obj = getMachineOwner();
@@ -5755,7 +5756,7 @@ AIGuardRetaliateState::~AIGuardRetaliateState()
 {
 	if (m_guardRetaliateMachine)	{
 		m_guardRetaliateMachine->halt();
-		m_guardRetaliateMachine->deleteInstance();
+		deleteUnpooled( m_guardRetaliateMachine );
 	}
 }
 
@@ -5830,7 +5831,7 @@ void *forceAIStatesAIGuardRetaliateMachineSetNemesisID(void) { void (AIGuardReta
 // ?onExit@AIGuardRetaliateState@@UAEXW4StateExitType@@@Z present-unmatched
 void AIGuardRetaliateState::onExit( StateExitType status )
 {
-	m_guardRetaliateMachine->deleteInstance();
+	deleteUnpooled( m_guardRetaliateMachine );
 	m_guardRetaliateMachine = NULL;
 
 	Object *obj = getMachineOwner();
@@ -5871,7 +5872,7 @@ AITunnelNetworkGuardState::~AITunnelNetworkGuardState()
 {
 	if (m_guardMachine)	{
 		m_guardMachine->halt();
-		m_guardMachine->deleteInstance();
+		deleteUnpooled( m_guardMachine );
 	}
 }
 
@@ -5956,7 +5957,7 @@ void *forceAIStatesAITNGuardMachineSetGuardMode(void) { void (AITNGuardMachine::
 // ?onExit@AITunnelNetworkGuardState@@UAEXW4StateExitType@@@Z present-unmatched
 void AITunnelNetworkGuardState::onExit( StateExitType status )
 {
-	m_guardMachine->deleteInstance();
+	deleteUnpooled( m_guardMachine );
 	m_guardMachine = NULL;
 
 	Object *obj = getMachineOwner();
@@ -6004,7 +6005,7 @@ AIHuntState::~AIHuntState()
 	if (m_huntMachine) 
 	{
 		m_huntMachine->halt();
-		m_huntMachine->deleteInstance();
+		deleteUnpooled( m_huntMachine );
 	}
 }
 
@@ -6075,7 +6076,7 @@ Bool AIHuntState::isAttack() const
 void AIHuntState::onExit( StateExitType status )
 {
 	// destroy the hunt machine
-	m_huntMachine->deleteInstance();
+	deleteUnpooled( m_huntMachine );
 	m_huntMachine = NULL;
 
 	Object *obj = getMachineOwner();
@@ -6417,7 +6418,7 @@ AIAttackAreaState::~AIAttackAreaState()
 {
 	if (m_attackMachine) {
 		m_attackMachine->halt();
-		m_attackMachine->deleteInstance();
+		deleteUnpooled( m_attackMachine );
 	}
 }
 
@@ -6484,7 +6485,7 @@ AsciiString AIAttackAreaState::getName(  ) const
 void AIAttackAreaState::onExit( StateExitType status )
 {
 	// destroy the hunt machine
-	m_attackMachine->deleteInstance();
+	deleteUnpooled( m_attackMachine );
 	m_attackMachine = NULL;
 }
 

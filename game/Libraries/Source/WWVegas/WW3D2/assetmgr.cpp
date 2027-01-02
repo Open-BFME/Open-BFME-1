@@ -88,6 +88,11 @@
 
 // Retail inlines the BFME FastCriticalSectionClass spin-call lock (wwstring.h),
 // not the reference mutex.h class whose inline-asm constructor materializes a sentry.
+// BFME's W3D classes use the global new and delete, not pools of their own:
+// targets/game/reverse/identity_evidence/w3d-memory-pools.md
+#include "always.h"
+#undef W3DMPO_GLUE
+#define W3DMPO_GLUE(ARGCLASS)
 #include "../WWLib/wwstring.h"
 #include "../WWLib/mutex.h"
 #include "assetmgr.h"

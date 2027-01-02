@@ -88,7 +88,8 @@ inline char* skipNonWhitespace(char* p)
 // ?freeBytes@AsciiString@@ present-unmatched
 void AsciiString::freeBytes(void)
 {
-	TheDynamicMemoryAllocator->freeBytes(m_data);
+	// BFME's string buffers come from malloc and go back with free, as in StringBase::releaseBuffer.
+	free(m_data);
 }
 
 // -----------------------------------------------------
@@ -144,8 +145,10 @@ void AsciiString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData
 	if (minBytes > MAX_LEN)
 		throw ERROR_OUT_OF_MEMORY;
 
-	int actualBytes = TheDynamicMemoryAllocator->getActualAllocationSize(minBytes);
-	AsciiStringData* newData = (AsciiStringData*)TheDynamicMemoryAllocator->allocateBytesDoNotZero(actualBytes, "STR_AsciiString::ensureUniqueBufferOfSize");
+	int actualBytes = minBytes;
+	AsciiStringData* newData = (AsciiStringData*)malloc(actualBytes);
+	if (newData == NULL)
+		throw ERROR_OUT_OF_MEMORY;
 	newData->m_refCount = 1;
 	newData->m_numCharsAllocated = (actualBytes - sizeof(AsciiStringData))/sizeof(char);
 #if defined(_DEBUG) || defined(_INTERNAL)
