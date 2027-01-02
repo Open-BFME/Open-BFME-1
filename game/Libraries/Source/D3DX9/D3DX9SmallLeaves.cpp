@@ -112,4 +112,26 @@ namespace D3DXShader
 
         return 0;
     }
+
+    const char* __stdcall GetSemanticName(unsigned char bUsage)
+    {
+        switch (bUsage)
+        {
+        case 0:  return "POSITION";
+        case 1:  return "BLENDWEIGHT";
+        case 2:  return "BLENDINDICES";
+        case 3:  return "NORMAL";
+        case 4:  return "PSIZE";
+        case 5:  return "TEXCOORD";
+        case 6:  return "TANGENT";
+        case 7:  return "BINORMAL";
+        case 8:  return "TESSFACTOR";
+        case 9:  return "POSITIONT";
+        case 10: return "COLOR";
+        case 12: return "DEPTH";
+        case 11: return "FOG";
+        case 13: return "SAMPLE";
+        default: return "UNKNOWN";
+        }
+    }
 }

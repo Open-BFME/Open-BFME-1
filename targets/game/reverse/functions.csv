@@ -14906,7 +14906,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?GetRequestGameSpyStatsAuthKeyCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x0067D4B0,55,game/GameEngine/Source/GameNetwork/NetPacket_commandSizes.cpp,matched,GetBufferSizeNeededForCommand jump-table arm for command type 5; agrees numerically with the isRoomFor and add* at 0x0067E1F0/0x00680350
 ?GetRoadSegInfo@RoadSegment@@QAEXPAUTRoadSegInfo@@@Z,,0x00707EE0,16,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,matched,
 ?GetRunAheadCommandSize@NetPacket@@KAIPAVNetCommandMsg@@@Z,,0x00676BF0,6,game/GameEngine/Source/GameNetwork/NetPacket.cpp,matched,BFME exact C++ command-size helper; ICF alias promoted from address-derived ledger row
-?GetSemanticName@D3DXShader@@YGPBDE@Z,,0x00A41A50,179,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?GetSnapshotName@ButterflyDrawModuleInfo@FXParticleSystem@@UAEPBDXZ,0x000204E1,0x005D46E0,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
 ?GetSnapshotName@DefaultAlphaModuleInfo@FXParticleSystem@@UAEPBDXZ,0x00035CA6,0x005D4540,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
 ?GetSnapshotName@DefaultColorModuleInfo@FXParticleSystem@@UAEPBDXZ,0x0001B3CE,0x005D4560,6,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,returns class name
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?AddInstruction@CBaseProgram@D3DXShader@@QAEIPAVCInstruction@2@@Z,,0x00A6B9FD,184,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IsValidWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A88068,103,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?GetSemanticName@D3DXShader@@YGPBDE@Z,,0x00A41A50,179,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
