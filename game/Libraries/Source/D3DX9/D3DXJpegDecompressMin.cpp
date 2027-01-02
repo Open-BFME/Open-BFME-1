@@ -21,6 +21,7 @@ struct jpeg_input_controller;
 void __stdcall jinit_memory_mgr(jpeg_common_struct* cinfo);
 void __stdcall jinit_marker_reader(jpeg_decompress_struct* cinfo);
 void __stdcall jinit_input_controller(jpeg_decompress_struct* cinfo);
+void __stdcall jpeg_abort(jpeg_common_struct* cinfo);
 
 enum {
     JPEG_LIB_VERSION = 62,
@@ -339,6 +340,34 @@ int __stdcall jpeg_consume_input(jpeg_decompress_struct* cinfo)
         (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
     }
     return retcode;
+}
+
+int __stdcall jpeg_finish_decompress(jpeg_decompress_struct* cinfo)
+{
+    if ((cinfo->global_state == DSTATE_SCANNING ||
+         cinfo->global_state == DSTATE_RAW_OK) && !cinfo->buffered_image) {
+        if (cinfo->output_scanline < cinfo->output_height) {
+            cinfo->err->msg_code = JERR_TOO_LITTLE_DATA;
+            (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+        }
+        (*cinfo->master->finish_output_pass)(cinfo);
+        cinfo->global_state = DSTATE_STOPPING;
+    } else if (cinfo->global_state == DSTATE_BUFIMAGE) {
+        cinfo->global_state = DSTATE_STOPPING;
+    } else if (cinfo->global_state != DSTATE_STOPPING) {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+    }
+
+    while (!cinfo->inputctl->eoi_reached) {
+        if ((*cinfo->inputctl->consume_input)(cinfo) == JPEG_SUSPENDED)
+            return 0;
+    }
+
+    (*cinfo->src->term_source)(cinfo);
+    jpeg_abort((jpeg_common_struct*)cinfo);
+    return 1;
 }
 
 } // namespace D3DX
