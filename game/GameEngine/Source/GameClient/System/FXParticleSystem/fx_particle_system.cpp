@@ -846,6 +846,19 @@ Keyframe &Keyframe::operator=(const Keyframe &that)
     return *this;
 }
 
+RGBColorKeyframe &RGBColorKeyframe::operator=(const RGBColorKeyframe &that)
+{
+    struct Raw {
+        unsigned int red;
+        unsigned int green;
+        unsigned int blue;
+        unsigned int frame;
+    };
+
+    *(Raw *)this = *(const Raw *)&that;
+    return *this;
+}
+
 template <int Category>
 class DefaultModule {
 public:

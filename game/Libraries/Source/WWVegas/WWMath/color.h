@@ -49,24 +49,3 @@ struct RGBAColorReal {
 
     RGBAColorReal &operator=(const RGBAColorReal &that);
 };
-
-namespace FXParticleSystem {
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameClient/ParticleSys.h
-struct RGBColorKeyframe {
-    RGBColorKeyframe()
-    {
-        ((unsigned int *)this)[2] = 0;
-        ((unsigned int *)this)[1] = 0;
-        ((unsigned int *)this)[0] = 0;
-        ((unsigned int *)this)[3] = 0;
-    }
-    RGBColorKeyframe &operator=(const RGBColorKeyframe &that);
-
-    float red;
-    float green;
-    float blue;
-    float frame;
-};
-
-}

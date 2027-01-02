@@ -3,7 +3,7 @@
 // 0x0035018, 21 bytes: the frame member cleared first as a bit pattern
 // (`and dword ptr [eax + 0Ch], 0`), then blue, green and red each stored from
 // an x87 zero, highest offset first.
-// `WWMath/color.h` holds the game target's sibling body, which clears all four
+// `fx_particle_system.h` holds the game target's sibling body, which clears all four
 // members through `unsigned int` stores and is 16 bytes at 0x0005C700; the
 // editor build mixes one bit-pattern clear with three float stores, so this row
 // carries its own layout and body.

@@ -72,20 +72,3 @@ Debug &operator<<(Debug &debug, const RGBAColorInt &color)
     debug << "(" << color.red << ", " << color.green << ", " << color.blue << ", " << color.alpha << ")";
     return debug;
 }
-
-namespace FXParticleSystem {
-
-RGBColorKeyframe &RGBColorKeyframe::operator=(const RGBColorKeyframe &that)
-{
-    struct Raw {
-        unsigned int red;
-        unsigned int green;
-        unsigned int blue;
-        unsigned int frame;
-    };
-
-    *(Raw *)this = *(const Raw *)&that;
-    return *this;
-}
-
-}
