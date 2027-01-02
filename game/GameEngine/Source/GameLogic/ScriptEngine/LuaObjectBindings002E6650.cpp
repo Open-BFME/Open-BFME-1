@@ -78,8 +78,14 @@ extern GameLogic *TheGameLogic;
 extern WeaponStore *TheWeaponStore;
 extern AudioManager *TheAudio;
 
-// ?Rva002E6650FireTempWeaponAtObject@@YAHPAUlua_State@@@Z
-int Rva002E6650FireTempWeaponAtObject( lua_State *state )
+class LuaScriptEngine
+{
+	static int ObjectCreateAndFireTempWeapon(lua_State *state);
+	static int ObjectEnterFearState(lua_State *state);
+};
+
+// ?ObjectCreateAndFireTempWeapon@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectCreateAndFireTempWeapon(lua_State *state)
 {
 	if( lua_gettop( state ) < 2 )
 		return 0;
@@ -100,8 +106,8 @@ int Rva002E6650FireTempWeaponAtObject( lua_State *state )
 	return 0;
 }
 
-// ?Rva002E9EA0CommandObjectAtObject@@YAHPAUlua_State@@@Z
-int Rva002E9EA0CommandObjectAtObject( lua_State *state )
+// ?ObjectEnterFearState@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectEnterFearState(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )

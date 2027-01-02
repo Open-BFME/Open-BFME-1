@@ -39,8 +39,13 @@ extern UpgradeCenter *TheUpgradeCenter;
 class AudioManager;
 extern AudioManager *TheAudio;
 
-// ?Rva002E6710GiveUpgrade@@YAHPAUlua_State@@@Z
-int Rva002E6710GiveUpgrade(lua_State *state)
+class LuaScriptEngine
+{
+	static int ObjectGrantUpgrade(lua_State *state);
+};
+
+// ?ObjectGrantUpgrade@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectGrantUpgrade(lua_State *state)
 {
 	if (lua_gettop(state) < 2 || !TheAudio)
 		return 0;

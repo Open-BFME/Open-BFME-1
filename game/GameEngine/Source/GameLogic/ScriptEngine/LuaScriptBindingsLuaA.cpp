@@ -90,8 +90,23 @@ int GetGameLogicRandomValue( int lo, int hi, const char *file, int line );
 
 extern "C" void lua_pushboolean(lua_State *state, int value);
 
-// ?Rva002E6170ObjectRandomChance@@YAHPAUlua_State@@@Z
-int Rva002E6170ObjectRandomChance( lua_State *state )
+class LuaScriptEngine
+{
+	static int ObjectDescription(lua_State *state);
+	static int ObjectTeamName(lua_State *state);
+	static int ObjectTemplateName(lua_State *state);
+	static int ObjectTestCanSufferFear(lua_State *state);
+	static int ObjectSetDelayedDeath(lua_State *state);
+	static int ObjectSetChanting(lua_State *state);
+	static int ObjectSetEnragedState(lua_State *state);
+	static int ObjectDispatchEvent(lua_State *state);
+	static int CurDrawableModelcondition(lua_State *state);
+	static int ObjectTestModelCondition(lua_State *state);
+	static int ObjectEnterRampageState(lua_State *state);
+};
+
+// ?ObjectTestCanSufferFear@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectTestCanSufferFear(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -127,8 +142,8 @@ struct Rva002E5FF0Str
 extern "C" Rva002E5FF0Str __identifier("?TheEmptyString@AsciiString@@2V1@A");
 #define Rva01336E50Str __identifier("?TheEmptyString@AsciiString@@2V1@A")
 
-// ?Rva002E5FF0ObjectFieldName@@YAHPAUlua_State@@@Z
-int Rva002E5FF0ObjectFieldName( lua_State *state )
+// ?ObjectTeamName@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectTeamName(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -155,8 +170,8 @@ static __forceinline int bfmeLookup_001c62b0(void *name)
     return reinterpret_cast<Function>(&__identifier("?getSingleBitFromName@?$BitFlags@$0BDA@@@SAHPBD@Z"))(name);
 }
 
-// ?ObjectTestModelCondition@@YAHPAUlua_State@@@Z
-int ObjectTestModelCondition( lua_State *state )
+// ?ObjectTestModelCondition@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectTestModelCondition(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -227,8 +242,8 @@ public:
 	virtual void v37call( bool arg ) {}
 };
 
-// ?Rva002E9F70ObjectDock@@YAHPAUlua_State@@@Z
-int Rva002E9F70ObjectDock( lua_State *state )
+// ?ObjectEnterRampageState@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectEnterRampageState(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -300,11 +315,11 @@ public:
 	AsciiString m_name;
 };
 
-// ?Rva002E60B0ObjectOverrideName@@YAHPAUlua_State@@@Z
+// ?ObjectTemplateName@LuaScriptEngine@@CAHPAUlua_State@@@Z
 // The neutral name records the proven Lua callback boundary; no public EA
 // spelling is claimed.  Object::m_thingTemplate is the Thing +4 pointer, and
 // ThingTemplate::m_name is the source-backed AsciiString at +20.
-int Rva002E60B0ObjectOverrideName( lua_State *state )
+int LuaScriptEngine::ObjectTemplateName(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -327,8 +342,8 @@ int Rva002E60B0ObjectOverrideName( lua_State *state )
 
 AsciiString DescribeObject( const Object *object );
 
-// ?Rva002E5F40ObjectDescribe@@YAHPAUlua_State@@@Z
-int Rva002E5F40ObjectDescribe( lua_State *state )
+// ?ObjectDescription@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectDescription(lua_State *state)
 {
 	unsigned id = Rva00990030Lookup( state, 1 );
 	if( !id && lua_type( state, 1 ) != 1 )
@@ -359,8 +374,8 @@ public:
 	}
 };
 
-// ?ObjectSetEnragedState@@YAHPAUlua_State@@@Z
-int ObjectSetEnragedState( lua_State *state )
+// ?ObjectSetEnragedState@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectSetEnragedState(lua_State *state)
 {
 	if( lua_gettop( state ) < 2 )
 		return 0;
@@ -390,8 +405,8 @@ public:
 	}
 };
 
-// ?ObjectSetChanting@@YAHPAUlua_State@@@Z
-int ObjectSetChanting( lua_State *state )
+// ?ObjectSetChanting@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectSetChanting(lua_State *state)
 {
 	if( lua_gettop( state ) < 2 )
 		return 0;
@@ -406,8 +421,8 @@ int ObjectSetChanting( lua_State *state )
 	return 1;
 }
 
-// ?ObjectSetDelayedDeath@@YAHPAUlua_State@@@Z
-int ObjectSetDelayedDeath( lua_State *state )
+// ?ObjectSetDelayedDeath@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectSetDelayedDeath(lua_State *state)
 {
 	if( lua_gettop( state ) < 2 )
 		return 0;
@@ -502,8 +517,8 @@ struct BfmeObjectEventDispatch
 // RVA 0x0001A578, which jumps directly to this 320-byte body.  The body uses
 // the delayed-event list's established three-record layout: record zero is an
 // object-ID value (type 3), and record one is a copied string (type 4).
-// ?ObjectDispatchEvent@@YAHPAUlua_State@@@Z
-int ObjectDispatchEvent( lua_State *state )
+// ?ObjectDispatchEvent@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::ObjectDispatchEvent(lua_State *state)
 {
 	unsigned objectID = Rva00990030Lookup( state, 1 );
 	if( !objectID && lua_type( state, 1 ) != 1 )
@@ -551,8 +566,8 @@ extern "C" void _ReadWriteBarrier( void );
 extern LuaScriptEngine *TheLuaScriptEngine;
 
 
-// ?Rva002E7690LuaValueLookup@@YAHPAUlua_State@@@Z
-int Rva002E7690LuaValueLookup( lua_State *state )
+// ?CurDrawableModelcondition@LuaScriptEngine@@CAHPAUlua_State@@@Z
+int LuaScriptEngine::CurDrawableModelcondition(lua_State *state)
 {
 	void *field78 = *(void **)( (char *)TheLuaScriptEngine + 0x78 );
 	if( field78 )

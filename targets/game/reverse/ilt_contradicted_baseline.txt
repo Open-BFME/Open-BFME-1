@@ -2690,15 +2690,10 @@ functions	0x002E5E40	?ObjectHideSubObjectPermanently@@YAHPAUlua_State@@@Z
 functions	0x002E63C0	?ObjectEnterAlertState@@YAHPAUlua_State@@@Z
 functions	0x002E6420	?ObjectEnterUncontrollableCowerState@@YAHPAUlua_State@@@Z
 functions	0x002E64C0	?ObjectDoSpecialPower@@YAHPAUlua_State@@@Z
-functions	0x002E65B0	?ObjectSetDelayedDeath@@YAHPAUlua_State@@@Z
 functions	0x002E6850	?ObjectPlaySound@@YAHPAUlua_State@@@Z
-functions	0x002E6A00	?ObjectSetChanting@@YAHPAUlua_State@@@Z
-functions	0x002E6B70	?ObjectSetEnragedState@@YAHPAUlua_State@@@Z
-functions	0x002E6C10	?ObjectDispatchEvent@@YAHPAUlua_State@@@Z
 functions	0x002E6DA0	?HordeBroadcastEventToMembers@@YAHPAUlua_State@@@Z
 functions	0x002E6F50	?ObjectSpy@@YAHPAUlua_State@@@Z
 functions	0x002E71C0	?erase@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@QAEPAVWeaponTemplateSet@@PAV3@0@Z
-functions	0x002E77F0	?ObjectTestModelCondition@@YAHPAUlua_State@@@Z
 functions	0x002E78E0	?clear@?$vector@VArmorTemplateSet@@V?$allocator@VArmorTemplateSet@@@_STL@@@_STL@@QAEXXZ
 functions	0x002E78E0	?clear@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@QAEXXZ
 functions	0x002E7AA0	?_M_insert_overflow@?$vector@VWeaponTemplateSet@@V?$allocator@VWeaponTemplateSet@@@_STL@@@_STL@@IAEXPAVWeaponTemplateSet@@ABV3@ABU__false_type@2@I_N@Z
