@@ -296,3 +296,12 @@ readCommand:
 	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("No console input devices.  Exiting LUA debug mode.\n");
 	return 0;
 }
+
+// The Lua library's function table calls this for debug(), in place of Lua
+// 4.0.1's own io_debug, which reads stdin.
+extern "C" int __cdecl io_debug(lua_State *state)
+{
+	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(
+		"\nEntering LUA debug mode.  Type ? for help, 'cont' to exit debug mode\n");
+	return bfmeNotify2_574(state, 0);
+}

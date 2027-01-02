@@ -76,7 +76,7 @@ change is marked at the point of change in the file itself as well as here.
                      `pushresult`; read_word reads with getc, not fgetc
                      (retail's slot is MSVCR71 getc). EA also replaces the
                      stdin-based `io_debug` with a game-console callback in
-                     luaB_debug.cpp. This is a BFME-specific reconstruction
+                     the game's LuaScriptEngine.cpp. This is a BFME-specific reconstruction
                      claim, not a claim about upstream Lua.
                      File opens and numeric output are upstream's fopen and
                      fprintf: the slots retail calls through are MSVCR71's

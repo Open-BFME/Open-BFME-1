@@ -26,7 +26,7 @@ extern "C" int lua_getinfo(lua_State *state, const char *options,
 extern "C" __declspec(dllimport) int __cdecl sprintf(
 	char *buffer, const char *format, ...);
 // Retail 0x0003EBAD game-logger ILT is only defined under its address-derived name
-// (game/gen_small/thunks_030.cpp); luaB_debug.cpp spells it the same way.
+// (game/gen_small/thunks_030.cpp); LuaScriptEngine.cpp spells it the same way.
 extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
 
 // ?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z
