@@ -2,7 +2,7 @@
 
 struct lua_State;
 
-unsigned Rva00990030Lookup(lua_State *, int);
+extern "C" unsigned Rva00990030Lookup(lua_State *, int);
 extern "C" const char *lua_tostring(lua_State *, int);
 
 struct BfmeListAllocator

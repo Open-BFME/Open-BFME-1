@@ -29960,5 +29960,45 @@
   "after_sha256": "4c97b6168020804a54c5acb7a3c62b2807d86763b32ed4c84cae7eb1d98bc776",
   "evidence": "docs/placement_lane.md",
   "reason": "Not a rename. The revert of the Apt placement moves returns both files to their old paths with the content they had before the moves; the checker pairs two different files of that revert with each other. Neither file changed a name."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp",
+  "old_name": "AsciiString",
+  "new_name": "Rva002E5090StaticMessage",
+  "before_sha256": "d2f883383488411b1b745e40728b811e3a11e63ffca9e050c43235efe552fb9b",
+  "after_sha256": "dda1d575d013930844f6cb9c52b11f5a56e7926c73a97a7faddc643e54f99a1e",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. The private AsciiString copy gave way to ascii_string.h, and Rva002E5090StaticMessage came in unchanged with the logger from Rva002E5090ScriptLogMessage.cpp. The checker pairs the two classes."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5790.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5790.cpp",
+  "old_name": "__identifier",
+  "new_name": "Rva002E5090ScriptLogMessage",
+  "before_sha256": "a84709252ce75bc662b7de47c5f8363f024c66824c5de03c21a843d85ffcef18",
+  "after_sha256": "7fe35041a55df8f4631c8670f35d22fbb97f90d60515df4d2b96c1bc6d1c58e4",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5A70LuaEventDispatch.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5A70LuaEventDispatch.cpp",
+  "old_name": "__identifier",
+  "new_name": "Rva002E5090ScriptLogMessage",
+  "before_sha256": "ab724c569faeffc4a29093acaf895d812d3af016291fa55aff9159b64a8d2a23",
+  "after_sha256": "b68949139ca230e88c44ecd412a54405f8b82b41472d507347b7baaad6e70054",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed."
+ },
+ {
+  "old_path": "game/Libraries/Source/Lua/luaB_print.cpp",
+  "new_path": "game/Libraries/Source/Lua/lbaselib.c",
+  "old_name": "__identifier",
+  "new_name": "Rva002E5090ScriptLogMessage",
+  "before_sha256": "ffeddede95a670aec84b365dd079738b50b679ed75d928934a0b414eedfe95b4",
+  "after_sha256": "d256c0070b92a03fbaef39b7a38ccb5e68ed5414e99b3542854f4de939e43035",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed."
  }
 ]

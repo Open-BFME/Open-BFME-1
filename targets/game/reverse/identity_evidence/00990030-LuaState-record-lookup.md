@@ -9,3 +9,5 @@ The matched retail caller `ObjectEnterUncontrollableCowerState` at RVA 0x002E642
 The correction changes the provider's parameter type to the pinned spelling and respells the eight callers using the old type. It preserves the provider's 52-byte extent, field offsets, record stride, return contract, and instructions. A caller supplying a different object than its Lua API state, a retail target other than 0x00990030, a different field offset or slot stride, or any changed instruction byte would refute the correction.
 
 Raw retail disassembly and the pin and layout probes are in `build/rlink/run-1791067983/retail_probe.txt`. Raw before and after COFF bytes and relocations, byte gates, and link measurements are recorded beside that probe and indexed in `build/worker-final.md`.
+
+Since 2027-01-02 the body is in `game/Libraries/Source/Lua/lapi.c` with C linkage, as `_Rva00990030Lookup`: see lua-library-ownership.md.

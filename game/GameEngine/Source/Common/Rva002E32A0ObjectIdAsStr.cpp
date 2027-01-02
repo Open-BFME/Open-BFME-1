@@ -53,7 +53,7 @@ extern "C" void lua_getglobal(lua_State *state, const char *name);
 extern "C" int lua_type(lua_State *state, int index);
 extern "C" void lua_setglobal(lua_State *state, const char *name);
 
-unsigned Rva00990030Lookup(lua_State *range, int index) throw();
+extern "C" unsigned Rva00990030Lookup(lua_State *range, int index) throw();
 extern "C" void bfmeGoUPC(lua_State *state, int objectId);
 
 #define __PLACEMENT_VEC_NEW_INLINE

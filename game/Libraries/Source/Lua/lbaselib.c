@@ -69,12 +69,36 @@ static int luaB__ERRORMESSAGE (lua_State *L) {
 }
 
 
-/* BFME: `print' and `tostring' are EA's, compiled from luaB_print.cpp
-   (0x009945A0, the game logger) and luaB_tostring.c (0x00994E40, the
-   boolean tag); retail's base_funcs table points at those bodies. The
-   upstream static copies that stood here shadowed them in a real link. */
-int luaB_print (lua_State *L);
+/* BFME: `tostring' is EA's, compiled from luaB_tostring.c (0x00994E40, the
+   boolean tag); retail's base_funcs table points at that body. The upstream
+   static copy that stood here shadowed it in a real link. */
 int luaB_tostring (lua_State *L);
+
+/* BFME: the game's script debug output (retail 0x002E5090, in the game's
+   LuaScriptEngine.cpp). EA's name is unknown. */
+extern void Rva002E5090ScriptLogMessage (const char *message);
+
+
+/* BFME: upstream's loop, but the text goes to the game and not to stdout. */
+static int luaB_print (lua_State *L) {
+  int n = lua_gettop(L);  /* number of arguments */
+  int i;
+  lua_getglobal(L, "tostring");
+  for (i=1; i<=n; i++) {
+    const char *s;
+    lua_pushvalue(L, -1);  /* function to be called */
+    lua_pushvalue(L, i);   /* value to print */
+    lua_rawcall(L, 1, 1);
+    s = lua_tostring(L, -1);  /* get result */
+    if (s == NULL)
+      lua_error(L, "`tostring' must return a string to `print'");
+    if (i>1) Rva002E5090ScriptLogMessage("\t");
+    Rva002E5090ScriptLogMessage(s);
+    lua_pop(L, 1);  /* pop result */
+  }
+  Rva002E5090ScriptLogMessage("\n");
+  return 0;
+}
 
 
 static int luaB_tonumber (lua_State *L) {

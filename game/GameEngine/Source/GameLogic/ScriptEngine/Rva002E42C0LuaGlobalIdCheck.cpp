@@ -22,7 +22,7 @@ extern "C" void lua_pushnil(lua_State *state);
 extern "C" void lua_getglobal(lua_State *state, const char *name);
 extern "C" void lua_settop(lua_State *state, int index);
 
-unsigned Rva00990030Lookup(lua_State *range, int index) throw();
+extern "C" unsigned Rva00990030Lookup(lua_State *range, int index) throw();
 
 struct Rva002E32A0IdOwner
 {

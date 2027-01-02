@@ -19,7 +19,7 @@
 
 struct lua_State;
 extern "C" int lua_type(lua_State *state, int index);
-unsigned Rva00990030Lookup(lua_State *state, int index);
+extern "C" unsigned Rva00990030Lookup(lua_State *state, int index);
 
 // Lua 4.0.1 lua.h
 const int LUA_TNIL = 1;

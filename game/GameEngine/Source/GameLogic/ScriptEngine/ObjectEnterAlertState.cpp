@@ -7,7 +7,7 @@
 
 struct lua_State;
 extern "C" int lua_type(lua_State *state, int index);
-unsigned Rva00990030Lookup(lua_State *range, int index);
+extern "C" unsigned Rva00990030Lookup(lua_State *range, int index);
 
 class Object
 {

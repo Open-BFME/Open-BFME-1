@@ -18,7 +18,7 @@ extern "C" const char *lua_tostring( lua_State *state, int index );
 extern "C" void lua_pushnil( lua_State *state );
 extern "C" void lua_pushnumber( lua_State *state, double value );
 
-unsigned Rva00990030Lookup( lua_State *range, int index );
+extern "C" unsigned Rva00990030Lookup( lua_State *range, int index );
 
 #include "ascii_string.h"
 

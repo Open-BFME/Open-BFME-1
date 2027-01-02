@@ -139,6 +139,14 @@ LUA_API int lua_isnumber (lua_State *L, int index) {
   return (o == NULL) ? 0 : (tonumber(o) == 0);
 }
 
+/* BFME: the last word of a table (luaH_new's third argument), 0 for anything
+   else. Scripts keep an object's id there. Not in Lua 4.0.1, and EA's name is
+   unknown. Retail 0x00990030. */
+LUA_API unsigned int Rva00990030Lookup (lua_State *L, int index) {
+  StkId o = luaA_indexAcceptable(L, index);
+  return (o == NULL || ttype(o) != LUA_TTABLE) ? 0 : hvalue(o)->reqsize;
+}
+
 LUA_API int lua_isstring (lua_State *L, int index) {
   int t = lua_type(L, index);
   return (t == LUA_TSTRING || t == LUA_TNUMBER);
@@ -169,6 +177,16 @@ LUA_API int lua_lessthan (lua_State *L, int index1, int index2) {
 LUA_API double lua_tonumber (lua_State *L, int index) {
   StkId o = luaA_indexAcceptable(L, index);
   return (o == NULL || tonumber(o)) ? 0 : nvalue(o);
+}
+
+/* BFME: the truth of a value: nil is false, a boolean (tag 6) is its payload
+   and everything else is true. Not in Lua 4.0.1, and EA's name is unknown.
+   Retail 0x00990210. */
+LUA_API unsigned int Rva00990210Lookup (lua_State *L, int index) {
+  StkId o = luaA_indexAcceptable(L, index);
+  if (o == NULL || ttype(o) == LUA_TNIL) return 0;
+  if (ttype(o) == 6) return bvalue(o);
+  return 1;
 }
 
 LUA_API const char *lua_tostring (lua_State *L, int index) {
@@ -213,6 +231,15 @@ LUA_API const void *lua_topointer (lua_State *L, int index) {
 
 LUA_API void lua_pushnil (lua_State *L) {
   ttype(L->top) = LUA_TNIL;
+  api_incr_top(L);
+}
+
+
+/* BFME: pushes EA's boolean (tag 6). Not in Lua 4.0.1; the name is Lua 5.0's
+   and not a proven EA name. Retail 0x009903E0. */
+LUA_API void lua_pushboolean (lua_State *L, int b) {
+  ttype(L->top) = 6;
+  bvalue(L->top) = b;
   api_incr_top(L);
 }
 

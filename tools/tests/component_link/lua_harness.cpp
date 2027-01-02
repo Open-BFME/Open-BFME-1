@@ -13,7 +13,7 @@ extern "C" {
    (retail ILT 0x0003EBAD -> 0x002E5090, game code outside the library).
    This one records what print() sends it. */
 static char logged[1024];
-void Rva002E5090ScriptLogMessage(const char *message)
+extern "C" void Rva002E5090ScriptLogMessage(const char *message)
 {
     if (strlen(logged) + strlen(message) < sizeof logged)
         strcat(logged, message);

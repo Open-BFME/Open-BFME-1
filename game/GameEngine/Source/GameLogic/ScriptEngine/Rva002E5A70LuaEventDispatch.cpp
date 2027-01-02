@@ -5,7 +5,6 @@
 
 class Object;
 struct lua_State;
-struct BfmeQ1039;
 struct Rva002E32A0IdOwner;
 
 extern "C" int lua_gettop(lua_State *state);
@@ -15,13 +14,12 @@ extern "C" void lua_call(lua_State *state, int arguments, int results);
 extern "C" void lua_settop(lua_State *state, int index);
 
 extern void *g_activeObj12F0610;
-extern void bfmeGo1039E(BfmeQ1039 *q, int value);
+extern "C" void lua_pushboolean(lua_State *state, int value);
 // Retail calls ILT 0x0003EBAD (body 0x002E5090) here.
-extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")() throw(...);
+extern "C" void Rva002E5090ScriptLogMessage(const char *message) throw(...);
 static __forceinline void bfmePrintTGD(const char *message)
 {
-    typedef void (__cdecl *Function)(const char *);
-    reinterpret_cast<Function>(&__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z"))(message);
+    Rva002E5090ScriptLogMessage(message);
 }
 
 class SortedStrings2E1F80
@@ -107,14 +105,14 @@ void Rva002E5A70Call::dispatch(void *recordData, Object *object,
         switch (*(int *)(argument + 24))
         {
         case 1:
-            bfmeGo1039E((BfmeQ1039 *)*(lua_State **)((char *)this + 8),
+            lua_pushboolean(*(lua_State **)((char *)this + 8),
                 (int)*(float *)(argument + 8));
             ++argumentCount;
             break;
         case 2:
         {
             bool flag = *(bool *)(argument + 12);
-            bfmeGo1039E((BfmeQ1039 *)*(lua_State **)((char *)this + 8),
+            lua_pushboolean(*(lua_State **)((char *)this + 8),
                 flag != 0);
             ++argumentCount;
             break;

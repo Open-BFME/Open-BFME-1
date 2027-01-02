@@ -20,11 +20,10 @@ extern "C" int lua_isnumber(lua_State *state, int index);
 extern "C" double lua_tonumber(lua_State *state, int index);
 extern "C" int lua_isstring(lua_State *state, int index);
 extern "C" int lua_type(lua_State *state, int index);
-unsigned Rva00990030Lookup(lua_State*,int);
-unsigned Rva00990210Lookup(lua_State*,int);
+extern "C" unsigned Rva00990030Lookup(lua_State*,int);
+extern "C" unsigned Rva00990210Lookup(lua_State*,int);
 
-struct BfmeQ1039;
-void bfmeGo1039E(BfmeQ1039 *queue, int value);
+extern "C" void lua_pushboolean(lua_State *state, int value);
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 
@@ -185,6 +184,6 @@ int ExecuteAction(lua_State *state)
 
 	TheScriptActions->executeAction(action);
 	delete action;
-	bfmeGo1039E((BfmeQ1039 *)state, 1);
+	lua_pushboolean(state, 1);
 	return 1;
 }

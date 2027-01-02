@@ -23,8 +23,8 @@ public:
 	}
 };
 
-unsigned Rva00990030Lookup(lua_State *range, int index);
-unsigned Rva00990210Lookup(lua_State *range, int index);
+extern "C" unsigned Rva00990030Lookup(lua_State *range, int index);
+extern "C" unsigned Rva00990210Lookup(lua_State *range, int index);
 
 class Rva002DFD00Value
 {

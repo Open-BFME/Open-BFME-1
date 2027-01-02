@@ -30,7 +30,7 @@ extern "C" int lua_type(lua_State *, int);
 extern "C" double lua_tonumber(lua_State *, int);
 extern "C" void lua_pushnil(lua_State *);
 extern "C" void lua_pushnumber(lua_State *, double);
-unsigned Rva00990030Lookup(lua_State *, int);
+extern "C" unsigned Rva00990030Lookup(lua_State *, int);
 
 class Object { public: unsigned char m_pad00[0x38]; Coord3D m_position; };
 class GameLogic { public: Object *findObjectByID(int); };
