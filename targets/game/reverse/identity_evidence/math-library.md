@@ -1,6 +1,60 @@
 # BFME 1 Math library
 
-## Source attribution
+## Current Math scope
+
+The six implementation files cover coordinates, regions, ranges, Matrix4D
+and trigonometry. They expose 203 retail exports. The original
+inventory below included ten color exports and excluded the seven trig
+functions subsequently identified in the library. Those historical counts
+describe the audit at the time of the move.
+
+The FXParticleSystem keyframe and its assignment now live with the
+particle types. See [the ownership evidence](0005C720-fx-rgb-keyframe.md).
+The RGB and RGBA operators return to WWVegas/WWMath/color.cpp beside
+color.h, their location before 4f4fd865b5. This keeps them outside the
+Math archive. The original EA archive name remains unknown.
+
+## Integer coordinate and region declarations
+
+The hash-verified BFME 1 WorldBuilder executable identifies the same
+header for integer coordinates and regions. Follow each named export
+through its ILT entry. The assertion code refers to
+`z:\lotr\code\libraries\include\rts\../../source/math/math.h` at
+RVA 0x00CDC7DC. The following lines are the first reported for each
+method.
+
+| Editor body RVA | Method | Line |
+| --- | --- | ---: |
+| 0x0001AAB1 | ICoord2D::operator== | 376 |
+| 0x0001ABC9 | ICoord2D::operator!= | 382 |
+| 0x0001B0B3 | ICoord3D::length | 442 |
+| 0x0001DED0 | IRegion2D::expandBy | 407 |
+| 0x0001E219 | IRegion3D::expandBy | 529 |
+
+These sites support the Math family for both sets of methods. The header
+names alone cannot establish the original implementation filenames.
+Open-BFME-2 e2e99959 uses WWVegas/WWMath/icoord.cpp and region.cpp.
+Zero Hour GeneralsMD puts both sets of types in Libraries/Include/Lib/BaseType.h.
+The editor records the BFME 1 path directly.
+
+The game declares the integer types in math/icoord.h so clients that
+need only the layout can include it without the region types. The old
+WWMath/icoord.h path forwards to it. The two comparisons and integer length
+are inline in math/math.h, with exported copies emitted by math/icoord.cpp.
+WorldBuilder reuses that source for ten functions. Its default ICoord2D and
+ICoord3D constructors live together in the corresponding editor icoord.cpp.
+Both load the marker from editor RVA 0x00CFE3B0 once per component. Neither
+game constructor initializes the components.
+
+On 128 initialized inputs per method, the editor and game comparisons and
+length agreed on the return value and coordinate memory. The editor's CRT
+sqrt import was modeled. These checks do not cover the editor's assertion
+branches. Those branches call RVA 0x0012E0E0, which lacks an independent
+callee identity. The three editor exports remain outside the verified
+ledger. See the WorldBuilder handoff
+[on coordinate assertions](../../../worldbuilder/reverse/attempt_support/20261211-laneWB-wave11-wwmath-coordinates.md).
+
+## Source attribution in the original audit
 
 WorldBuilder.exe contains these paths under z:/lotr/code/libraries/source/math.
 
@@ -18,7 +72,7 @@ declarations. WWMath Vector3, Matrix3D and Matrix4 remain separate. The three Ma
 setters that stood in Matrix4DSetNative.cpp compile to the same bytes in MathMatrix4D.cpp.
 The two axis-angle bodies in MathMatrix4D.cpp retain their x87 scheduling blocks.
 
-## Retail scope
+## Historical retail scope before separating color
 
 Read each image's named PE exports. Count direct members of Coord2D, Coord3D,
 ICoord2D, ICoord3D and their Base types, Region2D, Region3D, IRegion2D,

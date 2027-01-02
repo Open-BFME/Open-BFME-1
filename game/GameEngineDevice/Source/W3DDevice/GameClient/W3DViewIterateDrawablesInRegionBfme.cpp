@@ -35,8 +35,6 @@
 #define TRUE true
 #define FALSE false
 
-#include "../../../../Libraries/Include/Lib/ICoord2D.h"
-
 class Vector3
 {
 public:

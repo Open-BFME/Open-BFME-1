@@ -1,7 +1,6 @@
 #include "math.h"
 
 #include "../debug/debug_debug.h"
-#include "../WWVegas/WWMath/icoord.h"
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

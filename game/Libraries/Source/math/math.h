@@ -1,12 +1,28 @@
 #pragma once
 
 #include "MathCoord3D.h"
+#include "icoord.h"
+#include <math.h>
+
+// WorldBuilder reports math.h lines 376-383 and 442 in these methods.
+// icoord.cpp emits the exported copies for clients that call them out of line.
+inline bool ICoord2D::operator==(const ICoord2DBase &that) const
+{
+    return x == that.x && y == that.y;
+}
+
+inline bool ICoord2D::operator!=(const ICoord2DBase &that) const
+{
+    return x != that.x || y != that.y;
+}
+
+inline int ICoord3D::length() const
+{
+    return (int)sqrt((double)(x * x + y * y + z * z));
+}
 
 // WorldBuilder names this header in the width and height assertions for
 // IRegion2D, Region2D and Region3D. The scalar bounds retain the game layout.
-struct ICoord2D;
-struct ICoord3D;
-
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/Libraries/Include/Lib/BaseType.h
 struct RealRange {
     RealRange &operator=(const RealRange &that);

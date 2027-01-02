@@ -1,7 +1,8 @@
-#include "../WWVegas/WWMath/icoord.h"
+#define MATH_ICOORD_EXPORT __declspec(dllexport)
+#include "math.h"
+#undef MATH_ICOORD_EXPORT
 
 #include "../debug/debug_debug.h"
-#include <math.h>
 
 ICoord2DBase &ICoord2DBase::operator=(const ICoord2DBase &that)
 {
@@ -42,16 +43,6 @@ inline __declspec(noinline) ICoord2D &ICoord2D::operator=(const ICoord2DBase &th
     return *this;
 }
 
-bool ICoord2D::operator==(const ICoord2DBase &that) const
-{
-    return x == that.x && y == that.y;
-}
-
-bool ICoord2D::operator!=(const ICoord2DBase &that) const
-{
-    return x != that.x || y != that.y;
-}
-
 ICoord3D::ICoord3D()
 {
 }
@@ -72,11 +63,6 @@ ICoord3D &ICoord3D::operator=(const ICoord3D &that)
     };
     *(Raw *)this = *(const Raw *)&that;
     return *this;
-}
-
-int ICoord3D::length() const
-{
-    return (int)sqrt((double)(x * x + y * y + z * z));
 }
 
 void ICoord3D::zero()
