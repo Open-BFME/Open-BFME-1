@@ -62,10 +62,12 @@ extern const FieldParse Rva003B82D0RecordFieldParseTable[] =
 	{ 0, 0, 0, 0 }
 };
 
-class Rva003B82D0Owner
+struct P6Elem003B1990;
+
+class Gen003B1990
 {
 public:
-	void append( Rva003B82D0Record *record );
+	void bfmeAppend( const P6Elem003B1990 *record );
 };
 
 // ?Rva003B82D0ParseArmyMoveToBlock@@YAXPAVINI@@PAX1PBX@Z
@@ -75,7 +77,7 @@ void Rva003B82D0ParseArmyMoveToBlock( INI *ini, void *instance, void *, const vo
 	{
 		Rva003B82D0Record record;
 		ini->initFromINI( &record, Rva003B82D0RecordFieldParseTable );
-		((Rva003B82D0Owner *)instance)->append( &record );
+		((Gen003B1990 *)instance)->bfmeAppend( (const P6Elem003B1990 *)&record );
 	}
 	else
 		throw INIException( 3, "ParseArmyMoveToBlock::Invalid data passed in." );

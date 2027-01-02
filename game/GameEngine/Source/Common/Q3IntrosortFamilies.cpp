@@ -185,11 +185,24 @@ extern "C" void __cdecl __identifier("?s4uis00453090@@YAXPAHUS4Range00453090@@@Z
 extern "C" void __cdecl __identifier("?s4uis007537C0@@YAXPAHUS4Range007537C0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
 #define Gen007537C0 __identifier("?s4uis007537C0@@YAXPAHUS4Range007537C0@@@Z")
 
+// These cdecl calls keep retail's full argument lists. The range-only
+// helpers at 00342CE0, 003CDC60 and 00513410 ignore trailing slots.
+extern "C" void __cdecl __identifier("?s4uis00342CE0@@YAXPAHUS4Range00342CE0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00342CE0 __identifier("?s4uis00342CE0@@YAXPAHUS4Range00342CE0@@@Z")
+extern "C" void __cdecl __identifier("?Gen003CDC60@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen003CDC60Pass __identifier("?Gen003CDC60@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
+extern "C" void __cdecl __identifier("??$__insertion_sort@PAHP6A_NHH@Z@_STL@@YAXPAH0P6A_NHH@Z@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00483B90 __identifier("??$__insertion_sort@PAHP6A_NHH@Z@_STL@@YAXPAH0P6A_NHH@Z@Z")
+extern "C" void __cdecl __identifier("??$__unguarded_insertion_sort_aux@PAHHU?$less@H@_STL@@@_STL@@YAXPAH00U?$less@H@0@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00511B90 __identifier("??$__unguarded_insertion_sort_aux@PAHHU?$less@H@_STL@@@_STL@@YAXPAH00U?$less@H@0@@Z")
+extern "C" void __cdecl __identifier("?bfmeInsertionSort@@YAXPAH0@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00513410 __identifier("?bfmeInsertionSort@@YAXPAH0@Z")
+
 BFME_FINAL_INSERTION( Rva00453EF0, Gen004539D0, BFME_DECL_QUARTET( Gen00453090 ), BFME_CALL_QUARTET( Gen00453090 ) )
 BFME_FINAL_INSERTION( Rva00453F50, Gen00453A80, BFME_DECL_QUARTET( Gen00453180 ), BFME_CALL_QUARTET( Gen00453180 ) )
 BFME_FINAL_INSERTION( Rva00754740, Gen00754430, BFME_DECL_QUARTET( Gen007537C0 ), BFME_CALL_QUARTET( Gen007537C0 ) )
 BFME_FINAL_INSERTION( Rva00347CD0, Gen00344970, BFME_DECL_QUARTET( Gen00342CE0 ), BFME_CALL_QUARTET( Gen00342CE0 ) )
-BFME_FINAL_INSERTION( Rva003CFA00, Gen003CEC30, BFME_DECL_QUARTET( Gen003CDC60 ), BFME_CALL_QUARTET( Gen003CDC60 ) )
+BFME_FINAL_INSERTION( Rva003CFA00, Gen003CEC30, BFME_DECL_QUARTET( Gen003CDC60Pass ), BFME_CALL_QUARTET( Gen003CDC60Pass ) )
 BFME_FINAL_INSERTION( Rva00483DA0, Gen00483B90, BFME_DECL_SORT_ZV, BFME_CALL_SORT_ZV )
 BFME_FINAL_INSERTION( Rva00513980, Gen00513410, BFME_DECL_QUARTET( Gen00511B90 ), BFME_CALL_QUARTET( Gen00511B90 ) )
 
@@ -268,10 +281,14 @@ extern "C" void __cdecl __identifier("?Rva00453F50@@YAXPAUQ3SortElem4@@0UQ3SortC
 #define Gen00453F50 __identifier("?Rva00453F50@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
 extern "C" void __cdecl __identifier("?Rva00754740@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
 #define Gen00754740 __identifier("?Rva00754740@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
-BFME_SORT_FINAL_DECL( Gen00347CD0, Q3SortElem4 )
-BFME_SORT_FINAL_DECL( Gen003CFA00, Q3SortElem4 )
-BFME_SORT_FINAL_DECL( Gen00483DA0, Q3SortElem4 )
-BFME_SORT_FINAL_DECL( Gen00476880, Q3SortElem16 )
+extern "C" void __cdecl __identifier("?Rva00347CD0@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00347CD0 __identifier("?Rva00347CD0@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
+extern "C" void __cdecl __identifier("?Rva003CFA00@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen003CFA00 __identifier("?Rva003CFA00@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
+extern "C" void __cdecl __identifier("?Rva00483DA0@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortCompare ) throw(...);
+#define Gen00483DA0 __identifier("?Rva00483DA0@@YAXPAUQ3SortElem4@@0UQ3SortCompare@@@Z")
+extern "C" void __cdecl __identifier("?Rva00476880@@YAXPAVRva00476880Elem@@0PAX@Z")( Q3SortElem16 *, Q3SortElem16 *, Q3SortCompare ) throw(...);
+#define Gen00476880 __identifier("?Rva00476880@@YAXPAVRva00476880Elem@@0PAX@Z")
 extern "C" void __identifier("?Rva009F3CE0@@YAXPAVRva009F3CE0Elem@@0PAX@Z")() throw(...);
 static __forceinline void Gen009F3CE0( Q3SortElem8 *first, Q3SortElem8 *last, Q3SortCompare comp )
 {
@@ -286,7 +303,8 @@ static __forceinline void Gen009F3D30( Q3SortElem8 *first, Q3SortElem8 *last, Q3
 }
 BFME_SORT_FINAL_DECL( Gen00261A20, Q3SortElem8 )
 BFME_SORT_FINAL_DECL( Gen00438270, Q3SortElem8 )
-BFME_SORT_FINAL_DECL( Gen00574E70, Q3SortElem16 )
+extern "C" void __cdecl __identifier("?Rva00574E70@@YAXPAVRva00574E70Elem@@0PAX@Z")( Q3SortElem16 *, Q3SortElem16 *, Q3SortCompare ) throw(...);
+#define Gen00574E70 __identifier("?Rva00574E70@@YAXPAVRva00574E70Elem@@0PAX@Z")
 
 extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort004566F0@@@_STL@@YAXPAH00HUQ4Sort004566F0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw(...);
 #define Gen004566F0 __identifier("??$__introsort_loop@PAHHHUQ4Sort004566F0@@@_STL@@YAXPAH00HUQ4Sort004566F0@@@Z")
@@ -294,6 +312,14 @@ extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort004567A0@@
 #define Gen004567A0 __identifier("??$__introsort_loop@PAHHHUQ4Sort004567A0@@@_STL@@YAXPAH00HUQ4Sort004567A0@@@Z")
 extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort00755050@@@_STL@@YAXPAH00HUQ4Sort00755050@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw(...);
 #define Gen00755050 __identifier("??$__introsort_loop@PAHHHUQ4Sort00755050@@@_STL@@YAXPAH00HUQ4Sort00755050@@@Z")
+extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort0034BFC0@@@_STL@@YAXPAH00HUQ4Sort0034BFC0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw(...);
+#define Gen0034BFC0 __identifier("??$__introsort_loop@PAHHHUQ4Sort0034BFC0@@@_STL@@YAXPAH00HUQ4Sort0034BFC0@@@Z")
+extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort003D15A0@@@_STL@@YAXPAH00HUQ4Sort003D15A0@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw(...);
+#define Gen003D15A0 __identifier("??$__introsort_loop@PAHHHUQ4Sort003D15A0@@@_STL@@YAXPAH00HUQ4Sort003D15A0@@@Z")
+extern "C" void __cdecl __identifier("??$__introsort_loop@PAHHHUQ4Sort00483F70@@@_STL@@YAXPAH00HUQ4Sort00483F70@@@Z")( Q3SortElem4 *, Q3SortElem4 *, Q3SortElem4 *, int, Q3SortCompare ) throw(...);
+#define Gen00483F70 __identifier("??$__introsort_loop@PAHHHUQ4Sort00483F70@@@_STL@@YAXPAH00HUQ4Sort00483F70@@@Z")
+extern "C" void __cdecl __identifier("?Gen00575450@@YAXPAUBfmeScoreEntry@@00HUBfmeScoreEntryLess@@@Z")( Q3SortElem16 *, Q3SortElem16 *, Q3SortElem16 *, int, Q3SortCompare ) throw(...);
+#define Gen00575450 __identifier("?Gen00575450@@YAXPAUBfmeScoreEntry@@00HUBfmeScoreEntryLess@@@Z")
 BFME_SORT_DRIVER( Rva00456860, Q3SortElem4,  Gen004566F0, Gen00453EF0 )
 BFME_SORT_DRIVER( Rva004568C0, Q3SortElem4,  Gen004567A0, Gen00453F50 )
 BFME_SORT_DRIVER( Rva00477960, Q3SortElem16, __introsort_loop, Gen00476880 )

@@ -29,11 +29,20 @@ private:
 class UpgradeModuleDataSub
 {
 public:
-	UpgradeModuleDataSub() throw();
 	~UpgradeModuleDataSub();
 
 private:
 	unsigned char m_data[0x68];
+};
+
+// Retail calls 0x00129C10 here, matched as the constructor of ArmorUpgradeModuleData.
+class ArmorUpgradeModuleData
+{
+public:
+	ArmorUpgradeModuleData() throw();
+
+private:
+	UpgradeModuleDataSub m_data;
 };
 
 class Rva002551A0DieMuxData
@@ -58,7 +67,7 @@ private:
 	unsigned int m_value0C;
 	bool m_enabled;
 	unsigned char m_gap11[3];
-	UpgradeModuleDataSub m_upgradeData;
+	ArmorUpgradeModuleData m_upgradeData;
 	Rva002551A0DieMuxData m_dieMuxData;
 
 public:

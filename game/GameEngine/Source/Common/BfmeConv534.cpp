@@ -55,10 +55,10 @@ struct BfmeSubBUE
 	BfmeInnerBUE m_bfmeInner;
 };
 
-class BfmeOuterBUE
+class GenOwner
 {
 public:
-	bool bfmeAskBUE();
+	bool ready();
 };
 
 class BfmeThingBUE
@@ -75,20 +75,20 @@ public:
 
 void BfmeThingBUE::bfmeGoBUE(void *what)
 {
-	if (((BfmeOuterBUE *)((char *)this - 0x10))->bfmeAskBUE())
+	if (((GenOwner *)((char *)this - 0x10))->ready())
 		m_bfmeSub->m_bfmeInner.bfmeRunBUE(what);
 }
 
 BfmeValueBUE BfmeThingBUE::bfmeGetValueBUE()
 {
-	return ((BfmeOuterBUE *)((char *)this - 0x10))->bfmeAskBUE()
+	return ((GenOwner *)((char *)this - 0x10))->ready()
 		? m_bfmeSub->m_bfmeInner.bfmeGetValueBUE()
 		: m_bfmeFallback;
 }
 
 AsciiString BfmeThingBUE::bfmeGetBUE()
 {
-	return ((BfmeOuterBUE *)((char *)this - 0x10))->bfmeAskBUE()
+	return ((GenOwner *)((char *)this - 0x10))->ready()
 		? m_bfmeSub->m_bfmeInner.bfmeGetBUE()
 		: g_Rva0107301CEmptyString;
 }

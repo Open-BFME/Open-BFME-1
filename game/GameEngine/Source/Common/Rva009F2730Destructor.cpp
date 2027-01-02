@@ -44,10 +44,19 @@ public:
 	virtual void loadPostProcess() = 0;
 };
 
-class Rva009F5970State
+class __declspec(novtable) Gen_dtor_009f2600
 {
 public:
-	~Rva009F5970State();
+	virtual ~Gen_dtor_009f2600();
+};
+
+class Rva009F2730OwnedState
+{
+public:
+	~Rva009F2730OwnedState()
+	{
+		((Gen_dtor_009f2600 *)this)->Gen_dtor_009f2600::~Gen_dtor_009f2600();
+	}
 private:
 	unsigned char m_storage[0xF4];
 };
@@ -57,7 +66,7 @@ class Rva009F2730Owner : public SubsystemInterface, public Snapshot
 public:
 	virtual ~Rva009F2730Owner();
 private:
-	Rva009F5970State *m_ownedState;
+	Rva009F2730OwnedState *m_ownedState;
 public:
 	BFME_TABLE_SLOT( tableSlot01, SubsystemInterface, "?m@Gen_009F28B0@@QAEXXZ" )
 	BFME_TABLE_SLOT( tableSlot04, SubsystemInterface, "?method@Rva009F2620@@UAEXXZ" )
