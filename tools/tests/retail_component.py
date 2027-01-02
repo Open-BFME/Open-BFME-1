@@ -44,6 +44,46 @@ class Machine:
         mu.mem_map(diffexec.MAGIC, diffexec.REGION_END - diffexec.MAGIC)
         mu.reg_write(X.UC_X86_REG_FPCW, 0x027f)
         self.initial = mu.context_save()
+        self.services = image.stub_of.copy()
+        self.live = {}
+        self.cursor = DATA + 0x10000
+        mu.hook_add(uc.UC_HOOK_CODE, self.service, None, diffexec.IMPORTS, diffexec.REGION_END - 1)
+
+    def write(self, address, data):
+        self.mu.mem_write(address, data)
+
+    def uint(self, address):
+        return int.from_bytes(self.read(address, 4), "little")
+
+    def service(self, mu, address, size, user_data):
+        # Only supply the imported runtime services used by these calls.
+        sp = mu.reg_read(X.UC_X86_REG_ESP)
+        ret, a, b, n = struct.unpack("<4I", self.read(sp, 16))
+        name = self.services[address]
+        if name == "msvcr71.dll!calloc":
+            result = self.cursor
+            size = a * b
+            self.cursor += (size + 15) & ~15
+            assert self.cursor <= DATA + diffexec.HEAP_SIZE
+            self.live[result] = size
+            self.write(result, bytes(size))
+        elif name == "msvcr71.dll!free":
+            if a:
+                self.live.pop(a)
+            if not self.live:
+                self.cursor = DATA + 0x10000
+            result = 0
+        elif name == "msvcr71.dll!memcpy":
+            self.write(a, self.read(b, n))
+            result = a
+        elif name == "msvcr71.dll!memset":
+            self.write(a, bytes([b & 255]) * n)
+            result = a
+        else:
+            raise AssertionError(f"unexpected service {name}")
+        mu.reg_write(X.UC_X86_REG_EAX, result)
+        mu.reg_write(X.UC_X86_REG_ESP, sp + 4)
+        mu.reg_write(X.UC_X86_REG_EIP, ret)
 
     def read(self, address, size):
         return bytes(self.mu.mem_read(address, size))
