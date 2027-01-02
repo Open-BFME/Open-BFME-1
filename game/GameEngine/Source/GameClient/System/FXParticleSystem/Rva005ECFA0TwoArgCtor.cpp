@@ -17,13 +17,20 @@
 
 class BfmeListCU;
 
-class V3Slot0
+class BfmeHolderCU
 {
 public:
-	V3Slot0( BfmeListCU **list, void *b );
+	BfmeHolderCU( BfmeListCU **list, void *b );
+	virtual void s0() = 0;
+	int m_a, m_b, m_c, m_d;
+};
+
+class V3Slot0 : public BfmeHolderCU
+{
+public:
+	V3Slot0( void *a, void *b ) : BfmeHolderCU( (BfmeListCU **)a, b ) {}
 	virtual void s0();
 	virtual ~V3Slot0() {}
-	int m_a, m_b, m_c, m_d;
 };
 // The +0x14 and +0x18 bases keep their own vptrs 0x0111089C / 0x0110F9E8 in
 // retail, which dir32_addresses.csv records as these two named classes.
@@ -37,7 +44,7 @@ class __declspec(novtable) V3Slot2 : public FXParticleSystem::DefaultModule2Cate
 class Rva005EC930 : public V3Slot0, public V3Slot1, public V3Slot2
 {
 public:
-	Rva005EC930( void *a, void *b ) : V3Slot0( (BfmeListCU **)a, b ) {}
+	Rva005EC930( void *a, void *b ) : V3Slot0( a, b ) {}
 };
 
 class V3Mid01113190 : public Rva005EC930

@@ -30,7 +30,7 @@ class GameWindow { public: unsigned winGetStatus(); GameWindow *winGetParent(); 
 class GameWindowManager { public: char pad00[0x14]; GameWindow *head; };
 extern GameWindowManager *TheWindowManager;
 class Rva005A67E0Owner {
-    void *vtable; char buttons[4]; char events[0x1e0];
+    void *vtable; bool buttons[4]; char events[0x1e0];
     bool flag1e8; int mode; int countLeft; int countRight;
 public: int translate(const GameMessage *msg);
 };
@@ -39,8 +39,8 @@ int Rva005A67E0Owner::translate(const GameMessage *msg)
     int disp=0;
     if(flag1e8) { flag1e8=false; return 0; }
     int type=msg->type;
-    char *button=&buttons[classifyRva005A6410Value(type)];
-    char active=1;
+    bool *button=&buttons[classifyRva005A6410Value(type)];
+    bool active=true;
     bool any=_STL::__find(buttons,buttons+4,active,_STL::random_access_iterator_tag())!=buttons+4;
     const MouseStatus *status;
     active=!any && (status=&TheMouse->status) && (status->left || status->right || status->middle);

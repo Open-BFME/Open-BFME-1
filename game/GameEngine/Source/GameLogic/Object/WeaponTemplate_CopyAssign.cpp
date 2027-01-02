@@ -40,7 +40,7 @@ private:
 class AudioEventRTS
 {
 public:
-	AudioEventRTS &assign(const AudioEventRTS &that);
+	AudioEventRTS &operator=(const AudioEventRTS &that);
 
 private:
 	unsigned char m_bytes[0x70];
@@ -226,16 +226,16 @@ WeaponTemplate &WeaponTemplate::operator=(const WeaponTemplate &that)
 	m_d0a8 = that.m_d0a8;
 	m_d0ac = that.m_d0ac;
 	m_d0b0 = that.m_d0b0;
-	m_fireSound.assign(that.m_fireSound);
+	m_fireSound = that.m_fireSound;
 	m_fireSoundLoopTime = that.m_fireSoundLoopTime;
-	m_audio128[0].assign(that.m_audio128[0]);
-	m_audio128[1].assign(that.m_audio128[1]);
-	m_audio128[2].assign(that.m_audio128[2]);
-	m_audio128[3].assign(that.m_audio128[3]);
-	m_audio128[4].assign(that.m_audio128[4]);
-	m_audio128[5].assign(that.m_audio128[5]);
-	m_audio128[6].assign(that.m_audio128[6]);
-	m_audio128[7].assign(that.m_audio128[7]);
+	m_audio128[0] = that.m_audio128[0];
+	m_audio128[1] = that.m_audio128[1];
+	m_audio128[2] = that.m_audio128[2];
+	m_audio128[3] = that.m_audio128[3];
+	m_audio128[4] = that.m_audio128[4];
+	m_audio128[5] = that.m_audio128[5];
+	m_audio128[6] = that.m_audio128[6];
+	m_audio128[7] = that.m_audio128[7];
 	m_d4a8 = that.m_d4a8;
 	m_clipSize = that.m_clipSize;
 	m_minClipReloadTime = that.m_minClipReloadTime;

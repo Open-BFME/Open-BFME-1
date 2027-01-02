@@ -22,7 +22,7 @@ public:
 	AudioEventRTS();
 	virtual ~AudioEventRTS();
 	bool isCurrentlyPlaying() const;
-	AudioEventRTS &assign( const AudioEventRTS &other );
+	AudioEventRTS &operator=( const AudioEventRTS &other );
 	void setObjectID( UnsignedInt id );
 	void setDrawableID(DrawableID id);
 	void setPlayingHandle( UnsignedInt handle );
@@ -159,7 +159,7 @@ void Drawable::refreshAmbientSound0041AE50()
 		m_selectedAmbientSound = created;
 	}
 
-	m_selectedAmbientSound->event().assign( *selected );
+	m_selectedAmbientSound->event() = *selected;
 	{
 		Rva000B97D0Ptr eventInfo( m_selectedAmbientSound->event().eventInfo() );
 

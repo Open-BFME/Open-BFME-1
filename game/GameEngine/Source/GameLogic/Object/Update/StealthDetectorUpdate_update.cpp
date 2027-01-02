@@ -63,7 +63,7 @@ class Matrix3D;
 ParticleSystemZA *bfmeNullSystemZA();
 
 // ?setPlayerIndex@AudioEventRTS@@QAEXH@Z, ??0AudioEventRTS@@QAE@ABVAsciiString@@H@Z,
-// ?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z, ?assign@AudioEventRTS@@QAEAAV1@ABV1@@Z,
+// ?setObjectID@AudioEventRTS@@QAEXW4ObjectID@@@Z, ??4AudioEventRTS@@QAEAAV0@ABV0@@Z,
 // ??1AudioEventRTS@@QAE@XZ and ??0AudioEventRTS@@QAE@ABV0@@Z are all matched
 // retail bodies; the view below spells the calls at those names.
 class AudioEventRTS {
@@ -73,7 +73,6 @@ public:
  AudioEventRTS(const AudioEventRTS&);
  ~AudioEventRTS();
  AudioEventRTS& operator=(const AudioEventRTS&);
- AudioEventRTS& assign(const AudioEventRTS&);
  void setPlayerIndex(int);
  void setObjectID(ObjectID);
 };
@@ -471,7 +470,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
   void *beaconTemplate=data->m_IRBeaconParticleSysTmpl;
   if(beaconTemplate){TrackingPtr<FXParticleSystem::ParticleSystem> created=((FXParticleSystem::ParticleSystemManager*)TheParticleSystemManager)->createParticleSystem((FXParticleSystem::ParticleSystemTemplate*)beaconTemplate,true);ParticleSystemHandle &sys=(ParticleSystemHandle&)created;if(sys.value){if(myDraw)sys->attachToDrawable(myDraw);else sys->attachToObject(self);sys->setPosition(&bonePosition);}}
   AudioEventRTS IRPingSound(Rva01336E50EmptyAscii,0);
-  if(foundSomeone)IRPingSound.assign(data->m_loudPingSound);else IRPingSound.assign(data->m_pingSound);
+  if(foundSomeone)IRPingSound = data->m_loudPingSound;else IRPingSound = data->m_pingSound;
   IRPingSound.setObjectID((ObjectID)self->id());reinterpret_cast<Rva0041D290Audio *>(TheAudio)->addAudioEvent(&IRPingSound);
  }
  return (UpdateSleepTime)data->m_updateRate;

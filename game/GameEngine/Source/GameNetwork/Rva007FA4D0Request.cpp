@@ -8,7 +8,6 @@
 class Rva007E8810Message
 {
 public:
-	Rva007E8810Message() throw();
 	~Rva007E8810Message() throw();
 	void setError(int code);
 
@@ -26,6 +25,13 @@ public:
 	int m_2C;
 	char m_30;
 	char m_pad31[3];
+};
+
+// As in Rva0080A3C0FeslDispatcher.cpp, the base owns the message cleanup.
+class Rva007E8810 : public Rva007E8810Message
+{
+public:
+	Rva007E8810() throw();
 };
 
 // Direct retail predicate at 0x007E88A0; receiver identity is opaque.
@@ -109,7 +115,7 @@ void Rva007FA2C0::rva007FA4D0(Rva007FA5E0Arg *arg, void *callback,
 	{
 		if (((Rva007E88A0 *)arg)->Rva007E88A0::method())
 		{
-			Rva007E8810Message message;
+			Rva007E8810 message;
 			message.setError(-103);
 			((Rva007FA4D0Callback)callback)(&message, context);
 			return;
@@ -126,7 +132,7 @@ void Rva007FA2C0::rva007FA4D0(Rva007FA5E0Arg *arg, void *callback,
 			((BfmeSlotPool *)this)->acquireSlot();
 		if (!slot)
 		{
-			Rva007E8810Message message;
+			Rva007E8810 message;
 			message.setError(-101);
 			((Rva007FA4D0Callback)callback)(&message, context);
 			return;

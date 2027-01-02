@@ -80,6 +80,7 @@ class PropagandaTowerBehavior : public UpdateModule,
 {
 public:
     PropagandaTowerBehavior(Thing *, const ModuleData *);
+    virtual ~PropagandaTowerBehavior();
 
 private:
     unsigned int m_lastScanFrame;

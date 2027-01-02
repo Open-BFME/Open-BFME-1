@@ -88,6 +88,7 @@
 
 namespace _STL
 {
+template<> void _Destroy(ModelConditionInfo *, ModelConditionInfo *);
 template<> ModelConditionInfo::HideShowSubObjInfo *__copy(
 	const ModelConditionInfo::HideShowSubObjInfo *, const ModelConditionInfo::HideShowSubObjInfo *,
 	ModelConditionInfo::HideShowSubObjInfo *, const random_access_iterator_tag &, int *);

@@ -4,12 +4,7 @@
 #include "../../../Include/Common/ScalarTypes.h"
 
 #include "ascii_string.h"
-
-class BfmeAsciiStringArg : public AsciiString
-{
-public:
-	BfmeAsciiStringArg(const AsciiString &that) : AsciiString(that) {}
-};
+#include "../../../Include/Common/NameKeyType.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/SupplyWarehouseDockUpdate.h
 class SupplyWarehouseDockUpdate
@@ -19,10 +14,12 @@ public:
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
+class Module;
 class Object
 {
-public:
-	SupplyWarehouseDockUpdate *findUpdateModule(Int key);
+protected:
+	Module *findModule(NameKeyType key) const;
+	friend class ScriptActions;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
@@ -56,7 +53,7 @@ public:
 	virtual void slot24() = 0;
 	virtual void slot25() = 0;
 	virtual void slot26() = 0;
-	virtual Object *getUnitNamed(BfmeAsciiStringArg) = 0;
+	virtual Object *getUnitNamed(AsciiString) = 0;
 };
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/NameKeyGenerator.h
@@ -84,7 +81,8 @@ void ScriptActions::doSetWarehouseValue(const AsciiString &warehouseName, Int ca
 		return;
 
 	static const Int warehouseModuleKey = TheNameKeyGenerator->nameToKey("SupplyWarehouseDockUpdate");
-	SupplyWarehouseDockUpdate *warehouse = object->findUpdateModule(warehouseModuleKey);
+	SupplyWarehouseDockUpdate *warehouse = reinterpret_cast<SupplyWarehouseDockUpdate *>(
+		object->findModule(static_cast<NameKeyType>(warehouseModuleKey)));
 	if (warehouse)
 		warehouse->setCashValue(cashValue);
 }

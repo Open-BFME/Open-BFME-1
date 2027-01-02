@@ -220,7 +220,7 @@ class W3DScriptedModelDrawModuleData : public BfmeBase0077CDE0
 {
 public:
 	W3DScriptedModelDrawModuleData();
-	virtual ~W3DScriptedModelDrawModuleData() {}
+	virtual ~W3DScriptedModelDrawModuleData();
 
 private:
 	unsigned int m_pad04;                                 ///< +0x04, never written by retail

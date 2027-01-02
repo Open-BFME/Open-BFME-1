@@ -6,11 +6,7 @@
 
 #include "../../../../Include/Common/bfme_table_slot.h"
 
-class PropagandaTowerBehaviorMember
-{
-public:
-    ~PropagandaTowerBehaviorMember();
-};
+#include "../../../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
 class PropagandaTowerBehaviorBase
 {
@@ -32,7 +28,7 @@ public:
     virtual ~PropagandaTowerBehavior();
 
 private:
-    PropagandaTowerBehaviorMember m_18;
+    AsciiString m_18;
 };
 
 // ??1PropagandaTowerBehavior@@UAE@XZ

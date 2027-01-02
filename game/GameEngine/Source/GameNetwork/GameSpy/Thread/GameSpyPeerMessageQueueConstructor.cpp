@@ -30,6 +30,14 @@ class PeerResponse
 	char m_body[4];
 };
 
+// The queue holds only the deque headers here. The node sizes come from
+// RvaDequeInitializeMap00644D70.cpp and RvaDequeInitializeMap00644EC0.cpp.
+namespace _STL
+{
+template<> void _Deque_base<PeerRequest, allocator<PeerRequest> >::_M_initialize_map(unsigned int);
+template<> void _Deque_base<PeerResponse, allocator<PeerResponse> >::_M_initialize_map(unsigned int);
+}
+
 class GameSpyPeerMessageQueueInterface
 {
 public:
