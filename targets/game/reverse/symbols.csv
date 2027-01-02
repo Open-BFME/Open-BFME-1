@@ -92870,3 +92870,4 @@ _setlocale,0x009F7CC6,route=MSVCR71.dll!setlocale;native original CODE import st
 ??_GRva00A3E088SizeOptDeleting@@QAEPAXI@Z,0x00A3E088,abi-view=??_GRva00A3E088SizeOptDeleting@@UAEPAXI@Z;non-virtual scalar deleting destructor ABI view matching direct push 1 call in CPreProcessor::DoUndef/AddDefine/~CPreProcessor
 _D3DXFloat32To16Array@12,0x009F9BD4,d3dx9 float32-to-float16 array dispatch thunk (ji_009f9bd4; identity_evidence/d3dx9-d3dxmath-dispatch-thunks.md)
 _D3DXFloat16To32Array@12,0x009F9C76,d3dx9 float16-to-float32 array dispatch thunk (ji_009f9c76; identity_evidence/d3dx9-d3dxmath-dispatch-thunks.md)
+??0CResource@D3DXCore@@QAE@XZ,0x00A3C880,CResource empty ctor zeroing 3 dwords (gen-shim Gen_00a3c880::m; called by CPPInclude::CPPInclude)
