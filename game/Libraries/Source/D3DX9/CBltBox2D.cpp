@@ -1,11 +1,23 @@
 // cl: /O1 /MD /GX-
 // Reconstructed from d3dx9.lib (Summer 2003) CBlt::BltBox2D_A8.
 
+class D3DXCOLOR
+{
+public:
+    D3DXCOLOR();
+    float r, g, b, a;
+};
+
 namespace D3DXTex
 {
     struct D3DX_BLT
     {
-        unsigned char m_pad00[0x20];
+        virtual ~D3DX_BLT();
+        virtual void ReadRow(unsigned int y, unsigned int z, D3DXCOLOR* pOut);
+        virtual void WriteRow(unsigned int y, unsigned int z, const D3DXCOLOR* pIn);
+        unsigned char m_pad04[0x0C];    // +0x04
+        unsigned int m_u10;             // +0x10
+        unsigned char m_pad14[0x0C];    // +0x14
         unsigned char* m_pData;         // +0x20
         unsigned char m_pad24[0x3C];
         unsigned int m_uPitch;          // +0x60
@@ -22,6 +34,7 @@ namespace D3DXTex
         D3DX_BLT* m_pDst;               // +0x04
 
         long BltBox2D_A8();
+        long BltCopy();
     };
 
     long CBlt::BltBox2D_A8()
@@ -48,6 +61,37 @@ namespace D3DXTex
             pDstRow += m_pDst->m_uPitch;
             pSrcRow += m_pSrc->m_uPitch * 2;
         }
+        return 0;
+    }
+
+    long CBlt::BltCopy()
+    {
+        unsigned int uWidth = m_pDst->m_uWidth;
+        if (uWidth != m_pSrc->m_uWidth ||
+            m_pDst->m_uHeight != m_pSrc->m_uHeight ||
+            m_pDst->m_uDepth != m_pSrc->m_uDepth)
+        {
+            return (long)0x80004005;
+        }
+        D3DXCOLOR* pRow = new D3DXCOLOR[uWidth];
+        if (!pRow)
+        {
+            return (long)0x80004005;
+        }
+        if (m_pDst->m_u10 && m_pSrc->m_u10)
+        {
+            m_pDst->m_u10 = 0;
+            m_pSrc->m_u10 = 0;
+        }
+        for (unsigned int z = 0; z < m_pDst->m_uDepth; ++z)
+        {
+            for (unsigned int y = 0; y < m_pDst->m_uHeight; ++y)
+            {
+                m_pSrc->ReadRow(y, z, pRow);
+                m_pDst->WriteRow(y, z, pRow);
+            }
+        }
+        delete pRow;
         return 0;
     }
 }
