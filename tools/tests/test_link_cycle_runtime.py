@@ -199,7 +199,7 @@ def test_native_thunk_and_crt_statics_link_without_force_at_both_bases(tmp_path,
 def onexit():
     if sys.platform != "win32" and not shutil.which("wine"):
         pytest.skip("requires the committed MSVC/Wine toolchain")
-    source = "game/Libraries/Source/WWVegas/WWDebug/AtexitThunk.c"
+    source = "game/Libraries/Source/CRT/VS2003/AtexitThunk.c"
     gate = [str(lc.ROOT / "build.cmd")] if sys.platform == "win32" else ["bash", "build.sh"]
     subprocess.run([*gate, source], cwd=lc.ROOT, check=True, timeout=10800)
     with (lc.REVERSE / "functions.csv").open(newline="", encoding="utf-8") as f:
