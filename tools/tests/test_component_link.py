@@ -32,3 +32,21 @@ def test_lzhl_takes_retails_operator_new_not_the_crts(capsys):
     out = capsys.readouterr().out
     assert "TEST DOUBLE in driver" in out
     assert "component lzhl: PASS" in out
+
+
+def test_string_links_runs_and_matches_retail(capsys):
+    assert component_link.main(["string"]) == 0
+    out = capsys.readouterr().out
+    assert "COMDATs with differing copies across the linked objects: 0" in out
+    assert "TEST DOUBLE" not in out
+    assert "PASS: 0 failure(s)" in out
+    assert "component string: PASS" in out
+
+
+def test_a_driver_that_dies_with_exit_status_0_fails(tmp_path, monkeypatch):
+    """Wine has reported 0 for a driver that ended in an unhandled exception."""
+    def died(command, **kwargs):
+        return component_link.subprocess.CompletedProcess(command, 0, "PASS one check\n", "")
+    monkeypatch.setattr(component_link.subprocess, "run", died)
+    assert component_link.run("string", tmp_path / "component.exe", tmp_path) == [
+        "driver did not reach its closing line `PASS: 0 failure(s)`"]

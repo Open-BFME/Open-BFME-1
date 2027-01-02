@@ -9,7 +9,7 @@ tools/tests/component_link/, linked by MSVC 7.1 link.exe with /NODEFAULTLIB and 
 explicit msvcrt.lib + kernel32.lib. No /FORCE, no /ALTERNATENAME, no alias
 object, no weak externals: an unresolved or duplicate name fails the link.
 
-  python3 tools/component_link.py zlib      # also: lzhl, lua
+  python3 tools/component_link.py zlib      # also: lzhl, lua, string
 
 It prints and checks:
   externals   every name the component references that its own objects do
@@ -77,6 +77,17 @@ COMPONENTS = {
                                   "the driver points it at malloc",
             "___gameMemFreePtr": "retail 0x0130E9AC, likewise; the driver points it at free",
         },
+    },
+    "string": {
+        # The wide comparisons call three bodies outside the library's own file.
+        "sources": ["game/Libraries/Source/string/",
+                    "game/GameEngine/Source/Common/Rva0005DC70CompareWideLengths.cpp",
+                    "game/GameEngine/Source/Common/Rva0005C4B0WideCompareAndBlockList.cpp",
+                    "game/Libraries/Source/WWVegas/WWLib/StringBaseWideCompareNoCaseRaw.cpp"],
+        "driver": "string_harness.cpp",
+        "include": ["game/Libraries/Source/string"],
+        "flags": ["-EHsc"],
+        "doubles": {},
     },
     "lua": {
         "sources": ["game/Libraries/Source/Lua/"],
@@ -419,7 +430,7 @@ def compile_driver(component, spec, out):
     root, env = toolchain()
     source = HERE / spec["driver"]
     obj = out / (source.stem + ".obj")
-    command = [str(root / "Vc7" / "bin" / "cl.exe"), "-nologo", "-c", "-O2", "-MD", "-W3",
+    command = [str(root / "Vc7" / "bin" / "cl.exe"), "-nologo", "-c", "-O2", "-MD", "-W3", *spec.get("flags", []),
                *[f"-I{inc}" for inc in spec["include"]], f"-Fo{rel(obj)}", rel(source)]
     if sys.platform != "win32":
         command.insert(0, "wine")
@@ -654,6 +665,9 @@ def run(component, exe, out):
     print(result.stdout.rstrip())
     if result.returncode:
         failures.append(f"driver exited {result.returncode} {result.stderr.strip()}")
+    # Wine can report 0 for a driver that died of an unhandled exception.
+    if "PASS: 0 failure(s)" not in result.stdout.splitlines():
+        failures.append("driver did not reach its closing line `PASS: 0 failure(s)`")
     if component == "zlib":
         for name in ("text", "random"):
             try:

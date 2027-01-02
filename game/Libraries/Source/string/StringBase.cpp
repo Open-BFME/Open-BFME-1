@@ -380,7 +380,7 @@ bool StringBase<T>::isNotEmpty() const
 template <typename T>
 const T *StringBase<T>::find(T c) const
 {
-    const T *start = m_data ? &m_data->data[0] : (const T *)"";
+    const T *start = m_data ? &m_data->data[0] : sizeof(T) == 1 ? (const T *)"" : (const T *)L"";
     const T *end = start + (m_data ? m_data->length : 0);
 
     for (const T *p = start; p != end; ++p) {
@@ -426,7 +426,7 @@ void StringBase<T>::concat(T c)
 template <typename T>
 const T *StringBase<T>::reverseFind(T c) const
 {
-    const T *start = m_data ? &m_data->data[0] : (const T *)"";
+    const T *start = m_data ? &m_data->data[0] : sizeof(T) == 1 ? (const T *)"" : (const T *)L"";
     const T *p = start + (m_data ? m_data->length : 0);
 
     while (p != start) {
