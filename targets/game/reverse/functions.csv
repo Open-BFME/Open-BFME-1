@@ -15997,9 +15997,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?IsStoring@Xfer@@UBE_NXZ,0x0003C286,0x007E7680,3,game/Libraries/Source/xfer/Xfer.cpp,matched,returns false
 ?IsSupportedCast@CParse@D3DXShader@@IAEHPAVCNode@2@0H@Z,,0x00A7DD50,822,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?IsTypeEqual@CParse@D3DXShader@@IAEHPAVCNode@2@0@Z,,0x00A7C26C,174,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
-?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?IsValidSwizzle@D3DXShader@@YGHPAI0I@Z,,0x00A88133,89,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?IsValidWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A88068,103,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?Is_ANSI@WideStringClass@@QAE_NXZ,,0x009E7130,40,game/Libraries/Source/WWVegas/WWLib/widestring.cpp,matched,
 ?Is_Additive@RenderObjClass@@UBEHXZ,,0x006CF800,9,game/Libraries/Source/WWVegas/WW3D2/nullrobj.cpp,matched,relocated: vtable slot 109 target (was coincidence-match at 0x979380 with pre-fix mask)
 ?Is_Alpha@RenderObjClass@@UBEHXZ,,0x006CF7C0,9,game/Libraries/Source/WWVegas/WW3D2/nullrobj.cpp,matched,
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??1CBaseProgram@D3DXShader@@UAE@XZ,,0x00A6BC9A,149,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?AddPool@CBaseProgram@D3DXShader@@QAEIPAVCPool@2@@Z,,0x00A6B7E5,184,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?AddInstruction@CBaseProgram@D3DXShader@@QAEIPAVCInstruction@2@@Z,,0x00A6B9FD,184,game/Libraries/Source/D3DX9/CBaseProgramLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsValidDotWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A880CF,100,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?IsValidWriteMask@D3DXShader@@YGHPAIK@Z,,0x00A88068,103,game/Libraries/Source/D3DX9/D3DX9SmallLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

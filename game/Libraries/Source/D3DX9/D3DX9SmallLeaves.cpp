@@ -52,4 +52,64 @@ namespace D3DXShader
         }
         return 0;
     }
+
+    int __stdcall IsValidWriteMask(unsigned int* pMask, unsigned long dwVersion)
+    {
+        if (pMask[0] == 0 && pMask[1] == 1 && pMask[2] == 2 && (pMask[3] == (unsigned int)-1 || pMask[3] == 3))
+        {
+            return 1;
+        }
+
+        if ((dwVersion & 0xffff) == 0x104)
+        {
+            unsigned int i;
+            for (i = 0; i < 4; ++i)
+            {
+                if (pMask[i] != (unsigned int)-1)
+                {
+                    break;
+                }
+            }
+            for (unsigned int j = i; j < 4; ++j)
+            {
+                if (pMask[j] != (unsigned int)-1 && pMask[i] > pMask[j])
+                {
+                    return 0;
+                }
+            }
+            return 1;
+        }
+
+        return 0;
+    }
+
+    int __stdcall IsValidDotWriteMask(unsigned int* pMask, unsigned long dwVersion)
+    {
+        if (pMask[0] == 0 && pMask[1] == 0 && pMask[2] == 0 && (pMask[3] == (unsigned int)-1 || pMask[3] == 0))
+        {
+            return 1;
+        }
+
+        if ((dwVersion & 0xffff) == 0x104)
+        {
+            unsigned int i;
+            for (i = 0; i < 4; ++i)
+            {
+                if (pMask[i] != (unsigned int)-1)
+                {
+                    break;
+                }
+            }
+            for (unsigned int j = i; j < 4; ++j)
+            {
+                if (pMask[j] != (unsigned int)-1 && pMask[i] > pMask[j])
+                {
+                    return 0;
+                }
+            }
+            return 1;
+        }
+
+        return 0;
+    }
 }
