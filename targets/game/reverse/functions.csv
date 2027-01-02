@@ -13615,8 +13615,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitSymbolTable@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABB7C0,2399,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitTEXCRD@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FC9B,335,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?EmitTEXLDD@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FB4C,335,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?EmitTEXLDPR@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8F9A3,217,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
-?EmitTEXLDPT@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FA7C,208,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?EmitTypeInfo@D3DXShader@@YGJPAVCCommentBlock@1@PAVCNode@1@IKPAK@Z,,0x00AB71A5,759,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitZeroDefaultValue@D3DXShader@@YGJPAVCCommentBlock@1@IPAK@Z,,0x00A6A1A7,84,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\d3dx9fragment.obj
 ?Emitter_Is_Dead@ParticleBufferClass@@QAEXXZ,,0x00983A40,18,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Error@CProgram@D3DXShader@@IAAJPAVCNode@2@IPBDZZ,,0x00A6F819,131,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?ReadWriteInfo_CommitOrigin@CProgram@D3DXShader@@AAEJXZ,,0x00A6F0B9,201,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitTEXLDPT@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8FA7C,208,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitTEXLDPR@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8F9A3,217,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
