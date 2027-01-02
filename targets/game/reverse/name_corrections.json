@@ -30000,5 +30000,25 @@
   "after_sha256": "d256c0070b92a03fbaef39b7a38ccb5e68ed5414e99b3542854f4de939e43035",
   "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
   "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed."
+ },
+ {
+  "old_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp",
+  "new_path": "game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp",
+  "old_name": "AsciiString",
+  "new_name": "Rva002E5090StaticMessage",
+  "before_sha256": "3ec546226a4194085e7d6327204001146579fba0b1e8feb43bfe3a7dc604197f",
+  "after_sha256": "dda1d575d013930844f6cb9c52b11f5a56e7926c73a97a7faddc643e54f99a1e",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. The private AsciiString copy gave way to ascii_string.h, and Rva002E5090StaticMessage came in unchanged with the logger from Rva002E5090ScriptLogMessage.cpp. The checker pairs the two classes. This entry covers the push of several commits."
+ },
+ {
+  "old_path": "game/Libraries/Source/Lua/luaB_print.cpp",
+  "new_path": "game/Libraries/Source/Lua/lbaselib.c",
+  "old_name": "__identifier",
+  "new_name": "Rva002E5090ScriptLogMessage",
+  "before_sha256": "ffeddede95a670aec84b365dd079738b50b679ed75d928934a0b414eedfe95b4",
+  "after_sha256": "159d88b2f3c069d7fd1dc95f7c7586f2b5b7e2551465b7344a8309f758243aa7",
+  "evidence": "targets/game/reverse/identity_evidence/lua-library-ownership.md",
+  "reason": "Not a rename. __identifier is the compiler keyword that spelled the same function's C++ name; with C linkage the function is called by its plain name, which has not changed. This entry covers the push of several commits."
  }
 ]

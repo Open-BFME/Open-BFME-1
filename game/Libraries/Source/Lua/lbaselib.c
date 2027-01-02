@@ -322,7 +322,7 @@ static int luaB_call (lua_State *L) {
 
 
 
-/* BFME: upstream's, plus EA's boolean (tag 6), which takes the number's way. */
+/* BFME: upstream's, plus EA's boolean (tag 6), which prints as true or false. */
 static int luaB_tostring (lua_State *L) {
     char buff[64];
 
