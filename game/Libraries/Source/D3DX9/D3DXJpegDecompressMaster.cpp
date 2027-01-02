@@ -324,7 +324,123 @@ void __stdcall jpeg_calc_output_dimensions(jpeg_decompress_struct* cinfo)
         cinfo->rec_outbuf_height = 1;
 }
 
-void __stdcall prepare_for_output_pass(jpeg_decompress_struct* cinfo)
+static void __stdcall prepare_range_limit_table(jpeg_decompress_struct* cinfo)
+{
+    JSAMPLE* table;
+    int i;
+
+    table = (JSAMPLE*) (*cinfo->mem->alloc_small)
+        ((jpeg_common_struct*) cinfo, JPOOL_IMAGE,
+         (5 * (MAXJSAMPLE + 1) + CENTERJSAMPLE) * sizeof(JSAMPLE));
+    table += (MAXJSAMPLE + 1);
+    cinfo->sample_range_limit = table;
+    memset(table - (MAXJSAMPLE + 1), 0, (MAXJSAMPLE + 1) * sizeof(JSAMPLE));
+    for (i = 0; i <= MAXJSAMPLE; i++)
+        table[i] = (JSAMPLE) i;
+    table += CENTERJSAMPLE;
+    for (i = CENTERJSAMPLE; i < 2 * (MAXJSAMPLE + 1); i++)
+        table[i] = MAXJSAMPLE;
+    memset(table + (2 * (MAXJSAMPLE + 1)), 0,
+           (2 * (MAXJSAMPLE + 1) - CENTERJSAMPLE) * sizeof(JSAMPLE));
+    memcpy(table + (4 * (MAXJSAMPLE + 1) - CENTERJSAMPLE),
+           cinfo->sample_range_limit, CENTERJSAMPLE * sizeof(JSAMPLE));
+}
+
+static void __stdcall master_selection(jpeg_decompress_struct* cinfo)
+{
+    my_decomp_master* master = (my_decomp_master*) cinfo->master;
+    int use_c_buffer;
+
+    jpeg_calc_output_dimensions(cinfo);
+    prepare_range_limit_table(cinfo);
+
+    master->pass_number = 0;
+    master->using_merged_upsample = use_merged_upsample(cinfo);
+
+    master->quantizer_1pass = 0;
+    master->quantizer_2pass = 0;
+    if (!cinfo->quantize_colors || !cinfo->buffered_image) {
+        cinfo->enable_1pass_quant = 0;
+        cinfo->enable_external_quant = 0;
+        cinfo->enable_2pass_quant = 0;
+    }
+
+    if (cinfo->quantize_colors) {
+        if (cinfo->raw_data_out) {
+            cinfo->err->msg_code = JERR_NOTIMPL;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+        if (cinfo->out_color_components != 3) {
+            cinfo->enable_1pass_quant = 1;
+            cinfo->enable_external_quant = 0;
+            cinfo->enable_2pass_quant = 0;
+            cinfo->colormap = 0;
+        } else if (cinfo->colormap != 0) {
+            cinfo->enable_external_quant = 1;
+        } else if (cinfo->two_pass_quantize) {
+            cinfo->enable_2pass_quant = 1;
+        } else {
+            cinfo->enable_1pass_quant = 1;
+        }
+
+        if (cinfo->enable_1pass_quant) {
+            cinfo->err->msg_code = JERR_NOT_COMPILED;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+
+        if (cinfo->enable_2pass_quant || cinfo->enable_external_quant) {
+            cinfo->err->msg_code = JERR_NOT_COMPILED;
+            (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+        }
+    }
+
+    if (!cinfo->raw_data_out) {
+        if (master->using_merged_upsample) {
+            jinit_merged_upsampler(cinfo);
+        } else {
+            jinit_color_deconverter(cinfo);
+            jinit_upsampler(cinfo);
+        }
+        jinit_d_post_controller(cinfo, cinfo->enable_2pass_quant);
+    }
+    jinit_inverse_dct(cinfo);
+    if (cinfo->arith_code) {
+        cinfo->err->msg_code = JERR_ARITH_NOTIMPL;
+        (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
+    } else {
+        if (cinfo->progressive_mode) {
+            jinit_phuff_decoder(cinfo);
+        } else {
+            jinit_huff_decoder(cinfo);
+        }
+    }
+
+    use_c_buffer = cinfo->inputctl->has_multiple_scans || cinfo->buffered_image;
+    jinit_d_coef_controller(cinfo, use_c_buffer);
+
+    if (!cinfo->raw_data_out)
+        jinit_d_main_controller(cinfo, 0);
+
+    (*cinfo->mem->realize_virt_arrays)((jpeg_common_struct*) cinfo);
+    (*cinfo->inputctl->start_input_pass)(cinfo);
+
+    if (cinfo->progress != 0 && !cinfo->buffered_image &&
+        cinfo->inputctl->has_multiple_scans) {
+        int nscans;
+        if (cinfo->progressive_mode) {
+            nscans = 2 + 3 * cinfo->num_components;
+        } else {
+            nscans = cinfo->num_components;
+        }
+        cinfo->progress->pass_counter = 0L;
+        cinfo->progress->pass_limit = (long) cinfo->total_iMCU_rows * nscans;
+        cinfo->progress->completed_passes = 0;
+        cinfo->progress->total_passes = (cinfo->enable_2pass_quant ? 3 : 2);
+        master->pass_number++;
+    }
+}
+
+static void __stdcall prepare_for_output_pass(jpeg_decompress_struct* cinfo)
 {
     my_decomp_master* master = (my_decomp_master*) cinfo->master;
 
@@ -386,6 +502,21 @@ void __stdcall jpeg_new_colormap(jpeg_decompress_struct* cinfo)
         cinfo->err->msg_code = JERR_MODE_CHANGE;
         (*cinfo->err->error_exit)((jpeg_common_struct*) cinfo);
     }
+}
+
+void __stdcall jinit_master_decompress(jpeg_decompress_struct* cinfo)
+{
+    my_decomp_master* master;
+
+    master = (my_decomp_master*)
+        (*cinfo->mem->alloc_small)((jpeg_common_struct*) cinfo, JPOOL_IMAGE,
+                                   sizeof(my_decomp_master));
+    cinfo->master = (jpeg_decomp_master*) master;
+    master->pub.prepare_for_output_pass = prepare_for_output_pass;
+    master->pub.finish_output_pass = finish_output_pass;
+    master->pub.is_dummy_pass = 0;
+
+    master_selection(cinfo);
 }
 
 } // namespace D3DX
