@@ -69,11 +69,6 @@ static int luaB__ERRORMESSAGE (lua_State *L) {
 }
 
 
-/* BFME: `tostring' is EA's, compiled from luaB_tostring.c (0x00994E40, the
-   boolean tag); retail's base_funcs table points at that body. The upstream
-   static copy that stood here shadowed it in a real link. */
-int luaB_tostring (lua_State *L);
-
 /* BFME: the game's script debug output (retail 0x002E5090, in the game's
    LuaScriptEngine.cpp). EA's name is unknown. */
 extern void Rva002E5090ScriptLogMessage (const char *message);
@@ -325,6 +320,38 @@ static int luaB_call (lua_State *L) {
 }
 
 
+
+
+/* BFME: upstream's, plus EA's boolean (tag 6), which takes the number's way. */
+static int luaB_tostring (lua_State *L) {
+    char buff[64];
+
+    switch (lua_type(L, 1)) {
+    case LUA_TNUMBER:
+    case 6:
+        lua_pushstring(L, lua_tostring(L, 1));
+        return 1;
+    case LUA_TSTRING:
+        lua_pushvalue(L, 1);
+        return 1;
+    case LUA_TTABLE:
+        sprintf(buff, "table: %p", lua_topointer(L, 1));
+        break;
+    case LUA_TFUNCTION:
+        sprintf(buff, "function: %p", lua_topointer(L, 1));
+        break;
+    case LUA_TUSERDATA:
+        sprintf(buff, "userdata(%d): %p", lua_tag(L, 1), lua_touserdata(L, 1));
+        break;
+    case LUA_TNIL:
+        lua_pushstring(L, "nil");
+        return 1;
+    default:
+        luaL_argerror(L, 1, "value expected");
+    }
+    lua_pushstring(L, buff);
+    return 1;
+}
 
 
 static int luaB_foreachi (lua_State *L) {

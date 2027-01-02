@@ -64,9 +64,7 @@ change is marked at the point of change in the file itself as well as here.
     lopcodes.h   2   OP_PUSHBOOL inserted after OP_POP
     lbaselib.c       `print` sends its text to the game's script debug output
                      (0x002E5090, LuaScriptEngine.cpp) and not to stdout.
-                     `tostring` is EA's, in luaB_tostring.c; the upstream
-                     static copy is removed (retail's base_funcs table points
-                     at EA's body)
+                     `tostring` also takes EA's boolean (tag 6)
     ldo.c        1   parse_file reads with getc, not fgetc (MSVCR71 getc slot)
     lapi.c       2   the luaH_new call site; plus `bfmeGoUPC`, EA's sized
                      lua_newtable at 0x00990780 (identity_evidence/

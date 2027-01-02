@@ -134965,7 +134965,6 @@ _luaB_sort,,0x00995730,80,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=
 _luaB_tag,,0x009947E0,53,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_tinsert,,0x00995120,170,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_tonumber,,0x00994640,289,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
-_luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/luaB_tostring.c,matched,target_size corrected from 75 to 284: compiled symbol 284 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
 _luaB_tremove,,0x009951D0,186,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_type,,0x00994B20,45,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _luaC_checkGC,,0x0099A310,22,game/Libraries/Source/Lua/lgc.c,matched,vendored=lua-4.0.1
@@ -173637,3 +173636,4 @@ _lua_pushboolean,,0x009903E0,45,game/Libraries/Source/Lua/lapi.c,matched,identit
 _io_open,,0x00993330,133,game/Libraries/Source/Lua/liolib.c,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;openfile entry of the io table;model=claude-opus-5-6;host=ubuntu24
 _luaB_print,,0x009945A0,155,game/Libraries/Source/Lua/lbaselib.c,matched,Lua tostring print loop through BFME logger;model=claude-opus-5-6;host=ubuntu24
 ?Rva00C6FE40Teardown@@YAXXZ,,0x00C6FE40,10,game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp,matched,object-symbol=_$E2;atexit teardown of the function-static message in the logger 0x002E5090;model=claude-opus-5-6;host=ubuntu24
+_luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/lbaselib.c,matched,Lua tostring with EA boolean tag 6;model=claude-opus-5-6;host=ubuntu24
