@@ -16,11 +16,6 @@ public:
 
 private:
 	unsigned char m_base[0x20c];
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RiderChangeContainModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( RiderChangeContainModuleData )
 };
 
 class GrabPassengerSpecialPowerModuleData : public RiderChangeContainModuleData
@@ -32,6 +27,11 @@ public:
 private:
 	unsigned int m_field210;
 	unsigned char m_byte214;
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( GrabPassengerSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( GrabPassengerSpecialPowerModuleData )
 };
 
 // ??0GrabPassengerSpecialPowerModuleData@@QAE@XZ

@@ -19,6 +19,7 @@ class DemoTrapUpdateModuleData
 {
 public:
 	DemoTrapUpdateModuleData();
+protected:
 	virtual ~DemoTrapUpdateModuleData();
 
 private:

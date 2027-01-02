@@ -87,6 +87,8 @@ class MoveAwayPanicState : public AIInternalMoveToState
 {
 public:
 	MoveAwayPanicState(StateMachine *machine);
+protected:
+	virtual ~MoveAwayPanicState();
 
 private:
 	int m_50;

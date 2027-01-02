@@ -19,11 +19,11 @@ public:
 	virtual ~BfmeOnlineProfileScreen();
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( bfmeOnlineProfileScreenSlot01, BfmeOnlineProfileScreen, "?aptSlot1@BfmeOnlineProfileScreen@@UAEXXZ" )
-	BFME_TABLE_SLOT( bfmeOnlineProfileScreenSlot02, BfmeOnlineProfileScreen, "?dup_00553e50@@YAXXZ" )
-	BFME_TABLE_SLOT( bfmeOnlineProfileScreenSlot03, BfmeOnlineProfileScreen, "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )
-	BFME_TABLE_SLOT( bfmeOnlineProfileScreenSlot04, BfmeOnlineProfileScreen, "?rva_00553e40_constant_one@@YGHIIII@Z" )
-	BFME_TABLE_SLOT( bfmeOnlineProfileScreenSlot05, BfmeOnlineProfileScreen, "?aptSlot5@BfmeOnlineProfileScreen@@UAEXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot01, BfmeOnlineProfileScreen, "?aptSlot1@BfmeOnlineProfileScreen@@UAEXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot02, BfmeOnlineProfileScreen, "?dup_00553e50@@YAXXZ" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot03, BfmeOnlineProfileScreen, "?OnProgressUpdate@DownloadManager@@UAEJHHHH@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot04, BfmeOnlineProfileScreen, "?rva_00553e40_constant_one@@YGHIIII@Z" )
+	BFME_TABLE_SLOT( bfmeAptGameWindowSlot05, BfmeOnlineProfileScreen, "?aptSlot5@BfmeOnlineProfileScreen@@UAEXXZ" )
 };
 
 void forceBfmeOnlineProfileScreenDeletingDestructor()

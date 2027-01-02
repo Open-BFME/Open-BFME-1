@@ -8,7 +8,19 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class RandomSoundSelectorClientBehaviorModuleData
+class __declspec(novtable) ModuleData
+{
+public:
+	virtual ~ModuleData();
+private:
+	unsigned int m_moduleTagNameKey;
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
+};
+
+class RandomSoundSelectorClientBehaviorModuleData : public ModuleData
 {
 public:
 	virtual ~RandomSoundSelectorClientBehaviorModuleData();
@@ -16,11 +28,6 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
 	#pragma comment(linker, "/alternatename:??1RandomSoundSelectorClientBehaviorModuleData@@UAE@XZ=?j_0002d84e@@YAXXZ")
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( RandomSoundSelectorClientBehaviorModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( RandomSoundSelectorClientBehaviorModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

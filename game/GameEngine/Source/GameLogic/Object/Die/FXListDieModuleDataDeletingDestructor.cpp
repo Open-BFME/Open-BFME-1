@@ -8,15 +8,21 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class FXListDieModuleData
+class __declspec(novtable) DieModuleData
 {
 public:
-	virtual ~FXListDieModuleData();
+	virtual ~DieModuleData();
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( FXListDieModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( FXListDieModuleData )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DieModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DieModuleData )
+};
+
+class FXListDieModuleData : public DieModuleData
+{
+public:
+	virtual ~FXListDieModuleData();
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

@@ -5,16 +5,23 @@
 // its second slot is the deleting wrapper at 0x00940770.
 
 #include "../../../../GameEngine/Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "??_GFontCharsClass@@UAEPAXI@Z" )() throw( ... );
 
-class FontCharsClass
+class __declspec(novtable) RefCountClass
+{
+public:
+	virtual void Delete_This();
+protected:
+	virtual ~RefCountClass();
+private:
+	int NumRefs;
+};
+
+class FontCharsClass : public RefCountClass
 {
 	friend void forceFontCharsClassDeletingDestructorCopy(const FontCharsClass &that);
 public:
 	virtual ~FontCharsClass();
-public:
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( fontCharsClassSlot01, FontCharsClass, "??_GFontCharsClass@@UAEPAXI@Z" )
+
 };
 
 

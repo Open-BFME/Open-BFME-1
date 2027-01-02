@@ -5,22 +5,16 @@
 // destructor at 0x0042D7D0, parser, and recovered field layout establish the
 // class. The destructor ILT is 0x0002499C.
 
-#include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier( "?method@Rva0042D410Owner@@QAEXHHHH@Z" )() throw( ... );
-extern "C" void __identifier( "?doFXObj@BuffNugget@@UBEXPBVObject@@0@Z" )() throw( ... );
-extern "C" void __identifier( "?bfmeGoFHH@BfmeThingFHH@@QAEXPAX0@Z" )() throw( ... );
-extern "C" void __identifier( "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )() throw( ... );
 
 class BuffNuggetFXNugget
 {
 public:
 	virtual ~BuffNuggetFXNugget();
 public:
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( buffNuggetFXNuggetSlot01, BuffNuggetFXNugget, "?method@Rva0042D410Owner@@QAEXHHHH@Z" )
-	BFME_TABLE_SLOT( buffNuggetFXNuggetSlot02, BuffNuggetFXNugget, "?doFXObj@BuffNugget@@UBEXPBVObject@@0@Z" )
-	BFME_TABLE_SLOT( buffNuggetFXNuggetSlot03, BuffNuggetFXNugget, "?bfmeGoFHH@BfmeThingFHH@@QAEXPAX0@Z" )
-	BFME_TABLE_SLOT( buffNuggetFXNuggetSlot04, BuffNuggetFXNugget, "?bfmeCheckETF@BfmeHostETF@@QAEDPAVBfmeAETF@@0@Z" )
+	virtual void fXNuggetSlot01();
+	virtual void fXNuggetSlot02();
+	virtual void fXNuggetSlot03();
+	virtual void fXNuggetSlot04();
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

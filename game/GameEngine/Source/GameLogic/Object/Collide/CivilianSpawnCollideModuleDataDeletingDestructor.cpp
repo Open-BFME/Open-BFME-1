@@ -7,15 +7,21 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class CivilianSpawnCollideModuleData
+class __declspec(novtable) ModuleData
 {
 public:
-	__declspec(noinline) virtual ~CivilianSpawnCollideModuleData();
+	virtual ~ModuleData();
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( CivilianSpawnCollideModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( CivilianSpawnCollideModuleData )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
+};
+
+class CivilianSpawnCollideModuleData : public ModuleData
+{
+public:
+	virtual ~CivilianSpawnCollideModuleData();
 };
 
 // ~CivilianSpawnCollideModuleData is matched out of line (CivilianSpawnCollideModuleDataCtorThunk.cpp). The implicit copy constructor (no

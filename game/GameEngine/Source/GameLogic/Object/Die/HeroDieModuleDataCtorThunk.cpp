@@ -9,14 +9,12 @@
 // because a throw out of the member's constructor would have nothing to unwind.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
-extern "C" void __identifier( "??_GHeroDieModuleData@@UAEPAXI@Z" )() throw( ... );
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/Module.h
-class ModuleData
+class __declspec(novtable) ModuleData
 {
 public:
-	virtual void moduleDataSlot00() = 0;
-	~ModuleData();
+	virtual ~ModuleData();
 
 	int m_moduleTagNameKey;
 
@@ -41,7 +39,7 @@ class DieModuleData : public ModuleData
 {
 public:
 	DieModuleData() {}
-
+	virtual ~DieModuleData();
 
 	InstantDeathDieMuxData m_mux;			///< 0x08
 };
@@ -50,12 +48,10 @@ class HeroDieModuleData : public DieModuleData
 {
 public:
 	HeroDieModuleData();
+	virtual ~HeroDieModuleData();
 
 
 	int m_34;								///< 0x34
-
-public:
-	BFME_TABLE_SLOT( moduleDataSlot00, ModuleData, "??_GHeroDieModuleData@@UAEPAXI@Z" )
 };
 
 // ??0HeroDieModuleData@@QAE@XZ

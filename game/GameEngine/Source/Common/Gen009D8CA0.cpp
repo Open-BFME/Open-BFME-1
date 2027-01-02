@@ -43,7 +43,7 @@ class Gen009D8CA0
 {
 public:
 	Gen009D8CA0(int first, int second, int third);
-	virtual void slot0();
+	virtual ~Gen009D8CA0();
 private:
 	int m_first;
 	int m_third;

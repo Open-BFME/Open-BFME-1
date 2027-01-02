@@ -7,17 +7,23 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class ReflectDamageModuleData
+class __declspec(novtable) ReflectDamageModuleDataBase
+{
+public:
+	virtual ~ReflectDamageModuleDataBase();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ReflectDamageModuleDataBase )
+	BFME_MODULE_DATA_OWN_SLOTS( ReflectDamageModuleDataBase )
+};
+
+class ReflectDamageModuleData : public ReflectDamageModuleDataBase
 {
 public:
 	virtual ~ReflectDamageModuleData();
 private:
 	friend void forceReflectDamageModuleDataDeletingDestructor();
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ReflectDamageModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( ReflectDamageModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

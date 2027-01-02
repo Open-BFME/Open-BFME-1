@@ -10,14 +10,21 @@ extern "C" void __identifier("?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ
 extern "C" void __identifier("?get@Rva00662790Holder@@QAEIXZ")() throw(...);
 extern "C" void __identifier("?unknownSlot08@NetCommandMsg@@UAE_NXZ")() throw(...);
 
-class BFMENetGameSpyStatsAuthKeyCommandMsg
+class __declspec(novtable) NetCommandMsg
+{
+public:
+	virtual ~NetCommandMsg();
+	BFME_TABLE_BASE
+	BFME_TABLE_SLOT( tableSlot01, NetCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
+	BFME_TABLE_SLOT( tableSlot02, NetCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
+	virtual void tableSlot03() = 0;
+};
+
+class BFMENetGameSpyStatsAuthKeyCommandMsg : public NetCommandMsg
 {
 public:
 	virtual ~BFMENetGameSpyStatsAuthKeyCommandMsg();
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( tableSlot01, BFMENetGameSpyStatsAuthKeyCommandMsg, "?get@Rva00662790Holder@@QAEIXZ" )
-	BFME_TABLE_SLOT( tableSlot02, BFMENetGameSpyStatsAuthKeyCommandMsg, "?unknownSlot08@NetCommandMsg@@UAE_NXZ" )
-	BFME_TABLE_SLOT( tableSlot03, BFMENetGameSpyStatsAuthKeyCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
+	BFME_TABLE_SLOT( tableSlot03, NetCommandMsg, "?bfmeDescribeZS@BfmeOrderZS@@QAE?AVAsciiString@@XZ" )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

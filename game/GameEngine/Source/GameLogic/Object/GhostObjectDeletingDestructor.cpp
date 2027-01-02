@@ -19,9 +19,9 @@ private:
 	friend void Force_GhostObject_Deleting_Destructor();
 public:
 	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( ghostObjectSlot01, GhostObject, "?loadPostProcess@GhostObject@@MAEXXZ" )
-	BFME_TABLE_SLOT( ghostObjectSlot02, GhostObject, "?name@Rva001B3DE0Named@@QBEPBDXZ" )
-	BFME_TABLE_SLOT( ghostObjectSlot03, GhostObject, "?DoXfer@GhostObject@@MAEXAAVXfer@@@Z" )
+	BFME_TABLE_SLOT( tableSlot01, GhostObject, "?loadPostProcess@GhostObject@@MAEXXZ" )
+	BFME_TABLE_SLOT( tableSlot02, GhostObject, "?name@Rva001B3DE0Named@@QBEPBDXZ" )
+	BFME_TABLE_SLOT( tableSlot03, GhostObject, "?DoXfer@GhostObject@@MAEXAAVXfer@@@Z" )
 };
 
 // The destructor itself is matched in GhostObjectCtorDtor.cpp.

@@ -8,7 +8,18 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class SiegeDeployHordeSpecialPowerModuleData
+class __declspec(novtable) ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData
+{
+public:
+	virtual ~ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData();
+
+public:
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData )
+};
+
+class SiegeDeployHordeSpecialPowerModuleData : public ModuleDataBase_SiegeDeployHordeSpecialPowerModuleData
 {
 public:
 	virtual ~SiegeDeployHordeSpecialPowerModuleData();
@@ -16,11 +27,6 @@ public:
 	// gen-thunk that pin_consistency routes to the body the call was matched against,
 	// so bind it there.
 	#pragma comment(linker, "/alternatename:??1SiegeDeployHordeSpecialPowerModuleData@@UAE@XZ=?j_000175b7@@YAXXZ")
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( SiegeDeployHordeSpecialPowerModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( SiegeDeployHordeSpecialPowerModuleData )
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

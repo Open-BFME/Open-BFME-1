@@ -12,9 +12,9 @@ class Snapshot
 public:
 	Snapshot() {}
 	virtual ~Snapshot() {}
-	virtual void crc(Xfer *) = 0;
-	virtual void xfer(Xfer *) = 0;
-	virtual void loadPostProcess() = 0;
+	virtual void moduleDataSlot01() = 0;
+	virtual void moduleDataSlot02() = 0;
+	virtual void moduleDataSlot03() = 0;
 
 private:
 	unsigned char m_data[4];
@@ -41,6 +41,7 @@ private:
 
 public:
 	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DieModuleData )
 	BFME_MODULE_DATA_OWN_SLOTS( DieModuleData )
 };
 

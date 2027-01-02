@@ -18,6 +18,7 @@
 #include "../../../../Include/Common/ScalarTypes.h"
 
 #include "ascii_string.h"
+#include "../../../../Include/Common/bfme_module_data_slots.h"
 
 // VA 0x01336E50 is AsciiString::TheEmptyString.
 #define TheBfmeCrateNameDefault AsciiString::TheEmptyString
@@ -42,23 +43,24 @@ private:
 	char m_bfmeBody[0x70];
 };
 
-class BfmeUpdateModuleDataBase
+class __declspec(novtable) ModuleData
 {
 public:
-	~BfmeUpdateModuleDataBase();
-
-	virtual void slot();
+	virtual ~ModuleData();
 
 private:
 	char m_bfmePad[0x08 - 0x04];
 };
 
-class BloodthirstyUpdateModuleData : public BfmeUpdateModuleDataBase
+class BloodthirstyUpdateModuleData : public ModuleData
 {
 public:
 	BloodthirstyUpdateModuleData();
+	virtual ~BloodthirstyUpdateModuleData();
 
-	virtual void slot();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( BloodthirstyUpdateModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( BloodthirstyUpdateModuleData )
 
 private:
 	RS_Member m_bfmeMember;					// +0x08

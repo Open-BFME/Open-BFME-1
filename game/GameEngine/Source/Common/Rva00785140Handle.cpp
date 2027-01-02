@@ -1,8 +1,5 @@
 // cl: /DNDEBUG /DWIN32 /D_WINDOWS /MD /EHsc
 
-#include "../../Include/Common/bfme_table_slot.h"
-extern "C" void __identifier("??_GRva00785140Handle@@UAEPAXI@Z")() throw(...);
-
 struct Rva00785140Target
 {
 	int m_first;
@@ -18,8 +15,12 @@ struct Rva00785140Plain
 class Rva00785140Handle
 {
 public:
-	BFME_TABLE_BASE
-	BFME_TABLE_SLOT( dummy, Rva00785140Handle, "??_GRva00785140Handle@@UAEPAXI@Z" )
+	// Declared only: W3DAptAux.cpp defines the slots.
+	virtual ~Rva00785140Handle();
+	virtual void tableSlot01();
+	virtual void tableSlot02();
+	virtual void tableSlot03();
+	virtual void tableSlot04();
 	Rva00785140Handle(const Rva00785140Plain &other);
 
 	Rva00785140Target *m_target;

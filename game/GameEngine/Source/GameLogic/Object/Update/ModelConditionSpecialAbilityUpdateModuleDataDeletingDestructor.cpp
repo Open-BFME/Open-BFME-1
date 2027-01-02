@@ -1,8 +1,30 @@
 // cl: /O2 /Ob0
 
-#include "../../../../Include/Common/bfme_module_data_slots.h"
+// Declared only: the constructor source defines these slots.
+class __declspec(novtable) SpecialAbilityUpdateModuleData
+{
+public:
+	SpecialAbilityUpdateModuleData();
+	virtual ~SpecialAbilityUpdateModuleData();
+	virtual void moduleDataSlot01();
+	virtual void moduleDataSlot02();
+	virtual void moduleDataSlot03();
+	virtual void moduleDataSlot04();
+	virtual void moduleDataSlot05();
+	virtual void moduleDataSlot06();
+	virtual void moduleDataSlot07();
+	virtual void moduleDataSlot08();
+	virtual void moduleDataSlot09();
+	virtual void moduleDataSlot10();
+	virtual void moduleDataSlot11();
+	virtual void moduleDataSlot12();
+	virtual void moduleDataSlot13();
+	virtual void moduleDataSlot14();
+	virtual void moduleDataSlot15();
+	virtual void moduleDataSlot16();
+};
 
-class ModelConditionSpecialAbilityUpdateModuleData
+class ModelConditionSpecialAbilityUpdateModuleData : public SpecialAbilityUpdateModuleData
 {
 public:
 	virtual ~ModelConditionSpecialAbilityUpdateModuleData();
@@ -14,11 +36,6 @@ protected:
 	// ModelConditionSpecialAbilityUpdateModuleDataDestructor.cpp.
 	ModelConditionSpecialAbilityUpdateModuleData() {}
 	friend void forceModelConditionSpecialAbilityUpdateModuleDataDeletingDestructor();
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModelConditionSpecialAbilityUpdateModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( ModelConditionSpecialAbilityUpdateModuleData )
 };
 
 void forceModelConditionSpecialAbilityUpdateModuleDataDeletingDestructor()

@@ -6,20 +6,14 @@
 // base constructor looks like.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
-extern "C" void __identifier( "??_GHordeMemberCollideModuleData@@UAEPAXI@Z" )() throw( ... );
 
-class HordeMemberCollideModuleDataBase
+class __declspec( novtable ) HordeMemberCollideModuleDataBase
 {
 public:
-	virtual void moduleDataSlot00() = 0;
+	virtual ~HordeMemberCollideModuleDataBase();
 
 private:
 	unsigned char m_unmodelled_04[4];
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HordeMemberCollideModuleDataBase )
-	BFME_MODULE_DATA_OWN_SLOTS( HordeMemberCollideModuleDataBase )
 };
 
 class HordeMemberCollideModuleData : public HordeMemberCollideModuleDataBase
@@ -28,7 +22,10 @@ public:
 	HordeMemberCollideModuleData();
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, HordeMemberCollideModuleDataBase, "??_GHordeMemberCollideModuleData@@UAEPAXI@Z" )
+	virtual ~HordeMemberCollideModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HordeMemberCollideModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( HordeMemberCollideModuleData )
 };
 
 HordeMemberCollideModuleData::HordeMemberCollideModuleData()

@@ -3,15 +3,21 @@
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/ToppleUpdate.h
-class ToppleUpdateModuleData
+class __declspec(novtable) ModuleData
 {
 public:
-    __declspec(noinline) virtual ~ToppleUpdateModuleData();
+	virtual ~ModuleData();
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ToppleUpdateModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( ToppleUpdateModuleData )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
+};
+
+class ToppleUpdateModuleData : public ModuleData
+{
+public:
+	virtual ~ToppleUpdateModuleData();
 };
 
 // The scalar destructor remains ledger-backed by its retail MASM dump; this

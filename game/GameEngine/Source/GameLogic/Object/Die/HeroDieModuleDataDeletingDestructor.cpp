@@ -7,15 +7,21 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 
-class HeroDieModuleData
+class __declspec(novtable) ModuleData
 {
 public:
-	virtual ~HeroDieModuleData();
+	virtual ~ModuleData();
 
 public:
 	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( HeroDieModuleData )
-	BFME_MODULE_DATA_OWN_SLOTS( HeroDieModuleData )
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( ModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( ModuleData )
+};
+
+class HeroDieModuleData : public ModuleData
+{
+public:
+	virtual ~HeroDieModuleData();
 };
 
 // The implicit copy constructor (no retail twin) emits the vftable and with

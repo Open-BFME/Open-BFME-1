@@ -6,12 +6,11 @@
 // Everything from +0x08 is this class's own.
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
-extern "C" void __identifier( "??_GReflectDamageModuleData@@UAEPAXI@Z" )() throw( ... );
 
-class ReflectDamageModuleDataBase
+class __declspec(novtable) ReflectDamageModuleDataBase
 {
 public:
-	virtual void moduleDataSlot00() = 0;
+	virtual ~ReflectDamageModuleDataBase();
 
 private:
 	unsigned char m_unmodelled_04[4];
@@ -26,14 +25,12 @@ class ReflectDamageModuleData : public ReflectDamageModuleDataBase
 {
 public:
 	ReflectDamageModuleData();
+	virtual ~ReflectDamageModuleData();
 
 private:
 	int m_unmodelled_08;					// +0x08
 	int m_unmodelled_0C;					// +0x0C
 	int m_unmodelled_10;					// +0x10
-
-public:
-	BFME_TABLE_SLOT( moduleDataSlot00, ReflectDamageModuleDataBase, "??_GReflectDamageModuleData@@UAEPAXI@Z" )
 };
 
 ReflectDamageModuleData::ReflectDamageModuleData()

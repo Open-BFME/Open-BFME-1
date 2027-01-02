@@ -10,7 +10,6 @@
 
 #include "../../../../Include/Common/bfme_module_data_slots.h"
 extern "C" void __identifier( "??0WeaponModeSpecialPowerUpdateModuleDataBase@@QAE@XZ" )() throw( ... );
-extern "C" void __identifier( "??_GDeflectSpecialPowerModuleData@@UAEPAXI@Z" )() throw( ... );
 
 // Retail calls the constructor body named here.
 class __declspec( novtable ) DeflectSpecialPowerFoldedBase
@@ -23,12 +22,7 @@ public:
 		(this->*call.member)();
 	}
 
-	virtual void moduleDataSlot00() = 0;
-
-public:
-	BFME_TABLE_BASE
-	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeflectSpecialPowerFoldedBase )
-	BFME_MODULE_DATA_OWN_SLOTS( DeflectSpecialPowerFoldedBase )
+	virtual ~DeflectSpecialPowerFoldedBase();
 };
 
 class DeflectSpecialPowerModuleData : public DeflectSpecialPowerFoldedBase
@@ -37,7 +31,10 @@ public:
 	DeflectSpecialPowerModuleData();
 
 public:
-	BFME_TABLE_SLOT( moduleDataSlot00, DeflectSpecialPowerFoldedBase, "??_GDeflectSpecialPowerModuleData@@UAEPAXI@Z" )
+	virtual ~DeflectSpecialPowerModuleData();
+	BFME_TABLE_BASE
+	BFME_MODULE_DATA_SNAPSHOT_SLOTS( DeflectSpecialPowerModuleData )
+	BFME_MODULE_DATA_OWN_SLOTS( DeflectSpecialPowerModuleData )
 };
 
 DeflectSpecialPowerModuleData::DeflectSpecialPowerModuleData()
