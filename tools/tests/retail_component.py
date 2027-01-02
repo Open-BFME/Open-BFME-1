@@ -60,13 +60,27 @@ class Machine:
         sp = mu.reg_read(X.UC_X86_REG_ESP)
         ret, a, b, n = struct.unpack("<4I", self.read(sp, 16))
         name = self.services[address]
-        if name in ("msvcr71.dll!calloc", "msvcr71.dll!malloc"):
+        if name in ("msvcr71.dll!calloc", "msvcr71.dll!malloc", "msvcr71.dll!realloc"):
             result = self.cursor
             size = a * b if name.endswith("!calloc") else a
+            if name.endswith("!realloc"):
+                size = b
             self.cursor += (size + 15) & ~15
             assert self.cursor <= DATA + diffexec.HEAP_SIZE
             self.live[result] = size
             self.write(result, bytes(size) if name.endswith("!calloc") else b"\xcd" * size)
+            if name.endswith("!realloc") and a:
+                self.write(result, self.read(a, min(self.live.pop(a), size)))
+        elif name == "msvcr71.dll!_setjmp3":
+            # Successful protected Lua calls take only setjmp's first return.
+            # A longjmp or other exception service is deliberately unsupported.
+            result = 0
+        elif name == "msvcr71.dll!iscntrl":
+            result = int(a < 32 or a == 127)
+        elif name in ("msvcr71.dll!isalpha", "msvcr71.dll!isalnum", "msvcr71.dll!isdigit"):
+            # C locale for the Lua lexer. EOF never belongs to a class.
+            char = bytes([a]) if a <= 255 else b""
+            result = int(getattr(char, name.split("!")[1])())
         elif name == "msvcr71.dll!free":
             if a:
                 self.live.pop(a)
