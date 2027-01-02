@@ -1,6 +1,10 @@
 // cl: /O1 /MD /GX- /Ob0
 // Reconstructed leaf methods from d3dx9.lib (Summer 2003 SDK).
 
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+extern "C" void* __cdecl memset(void* dst, int val, unsigned int size);
+#pragma intrinsic(memcpy, memset)
+
 namespace D3DXShader
 {
 class CPool
@@ -87,6 +91,41 @@ CBaseProgram::CBaseProgram()
     m_instructions = 0;
 }
 
+CBaseProgram::~CBaseProgram()
+{
+    unsigned int i;
+
+    if (m_pools)
+    {
+        for (i = 0; i < m_poolCount; ++i)
+        {
+            if (m_pools[i])
+                delete m_pools[i];
+        }
+        delete[] m_pools;
+    }
+
+    if (m_arguments)
+    {
+        for (i = 0; i < m_argumentCount; ++i)
+        {
+            if (m_arguments[i])
+                delete m_arguments[i];
+        }
+        delete[] m_arguments;
+    }
+
+    if (m_instructions)
+    {
+        for (i = 0; i < m_instructionCount; ++i)
+        {
+            if (m_instructions[i])
+                delete m_instructions[i];
+        }
+        delete[] m_instructions;
+    }
+}
+
 CPool* CBaseProgram::GetPool(unsigned int index)
 {
     if (index < m_poolCount)
@@ -106,6 +145,28 @@ CInstruction* CBaseProgram::GetInstruction(unsigned int index)
     if (index < m_instructionCount)
         return m_instructions[index];
     return 0;
+}
+
+unsigned int CBaseProgram::AddPool(CPool* pool)
+{
+    if (m_poolCount == m_poolCapacity)
+    {
+        unsigned int newCapacity = m_poolCapacity ? (m_poolCapacity * 2) : 16;
+        CPool** newPools = new CPool*[newCapacity];
+        if (!newPools)
+        {
+            delete pool;
+            return (unsigned int)-1;
+        }
+        memcpy(newPools, m_pools, m_poolCount * sizeof(CPool*));
+        memset(newPools + m_poolCount, 0, (newCapacity - m_poolCount) * sizeof(CPool*));
+        delete[] m_pools;
+        m_pools = newPools;
+        m_poolCapacity = newCapacity;
+    }
+
+    m_pools[m_poolCount] = pool;
+    return m_poolCount++;
 }
 
 unsigned int CBaseProgram::AddPool(const char* name, unsigned long usage, unsigned int count, unsigned int size)
@@ -166,6 +227,28 @@ unsigned int CBaseProgram::CopyArgument(CArgument* other)
     }
 
     return AddArgument(arg);
+}
+
+unsigned int CBaseProgram::AddInstruction(CInstruction* inst)
+{
+    if (m_instructionCount == m_instructionCapacity)
+    {
+        unsigned int newCapacity = m_instructionCapacity ? (m_instructionCapacity * 2) : 256;
+        CInstruction** newInstructions = new CInstruction*[newCapacity];
+        if (!newInstructions)
+        {
+            delete inst;
+            return (unsigned int)-1;
+        }
+        memcpy(newInstructions, m_instructions, m_instructionCount * sizeof(CInstruction*));
+        memset(newInstructions + m_instructionCount, 0, (newCapacity - m_instructionCount) * sizeof(CInstruction*));
+        delete[] m_instructions;
+        m_instructions = newInstructions;
+        m_instructionCapacity = newCapacity;
+    }
+
+    m_instructions[m_instructionCount] = inst;
+    return m_instructionCount++;
 }
 
 unsigned int CBaseProgram::AddInstruction(unsigned long opcode, unsigned int a, unsigned int b)
