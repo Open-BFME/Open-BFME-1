@@ -1,6 +1,6 @@
-#include "../WWVegas/WWMath/color.h"
+#include "color.h"
 
-#include "../debug/debug_debug.h"
+#include "../../debug/debug_debug.h"
 
 RGBColor &RGBColor::operator=(const RGBColor &that)
 {
