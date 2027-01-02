@@ -160,3 +160,43 @@ def test_security_cookie_duplicate_strong_owner_is_rejected(cookie_objects):
     assert result.returncode != 0
     assert "LNK2005" in result.stdout + result.stderr
     assert "__security_cookie" in result.stdout + result.stderr
+
+
+def test_source_cookie_check_carries_the_native_initializer_entry(cookie_objects):
+    """secchk.obj also holds the one pointer that makes startup set the cookie."""
+    import struct
+
+    import pefile
+    from coffar import read_archive
+    from reloc_ledger import parse_coff
+
+    provider, driver, _, link = cookie_objects
+    sources = [SOURCE.with_name("security_cookie_check.cpp"),
+               SOURCE.with_name("security_cookie_report.cpp")]
+    result, output = link("source-entry", [provider, driver], sources=sources)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    def entry(data):
+        sections, symbols = parse_coff(data)
+        section, = [s for s in sections if s["name"] == ".CRT$XCAA"]
+        named = [(s["name"], s["storage"], s["value"]) for s in symbols.values()
+                 if s["section"] == section["number"] and not s["name"].startswith(".")]
+        targets = [(where, symbols[index]["name"], kind) for where, index, kind in section["relocs"]]
+        return section["size"], section["flags"], section["body"], targets, named
+
+    archive = build.vc71_root() / "Vc7" / "lib" / "msvcrt.lib"
+    native, = [body for name, body in read_archive(archive) if name.lower().endswith("dll_obj\\secchk.obj")]
+    ours = entry((output.parent / "security_cookie_check.obj").read_bytes())
+    assert ours == entry(native)
+    assert ours == (4, 0xC0300040, bytes(4), [(0, "___security_init_cookie", 6)], [("_init_cookie", 3, 0)])
+
+    # Nothing calls the initializer in this link but the driver's export, which
+    # reaches it with a relative call. The entry is its only absolute pointer.
+    mapped = output.with_suffix(".map").read_text(errors="replace")
+    initializer = next(line for line in mapped.splitlines() if re.search(r"\s___security_init_cookie\s", line))
+    pointer = struct.pack("<I", int(initializer.split()[2], 16))
+    with pefile.PE(str(output)) as image:
+        found = [section.Name.rstrip(b"\0").decode() for section in image.sections
+                 if pointer in section.get_data()]
+        assert sum(section.get_data().count(pointer) for section in image.sections) == 1
+    assert found and not found[0].startswith(".text")
