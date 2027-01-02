@@ -79,3 +79,61 @@ def test_archive_checks_names_bytes_and_multiplicity(tmp_path, monkeypatch):
         members = bad
         with pytest.raises(SystemExit, match="archive differs"):
             component.make_archive([obj], archive)
+
+
+def linked(tmp_path, monkeypatch, **options):
+    root = tmp_path / "repository"
+    out = root / "build"
+    out.mkdir(parents=True)
+    monkeypatch.setattr(component, "ROOT", root)
+    monkeypatch.setattr(component.sys, "platform", "win32")
+    monkeypatch.setattr(component, "toolchain", lambda: (tmp_path / "vc", {}))
+    observed = []
+    def run(command, **kwargs):
+        observed.append(command)
+        return subprocess.CompletedProcess(command, 0, "", "")
+    monkeypatch.setattr(component.subprocess, "run", run)
+    component.link([out / "object.obj"], out / "driver.obj", out, **options)
+    return observed[0]
+
+
+def test_entry_point_is_an_option_before_the_objects_and_absent_by_default(tmp_path, monkeypatch):
+    command = linked(tmp_path, monkeypatch, entry="WinMainCRTStartup")
+    assert command.index("/ENTRY:WinMainCRTStartup") < command.index("build/driver.obj")
+    assert not any(arg.upper().startswith(("/FORCE", "/ALTERNATENAME")) for arg in command)
+
+
+def test_no_entry_option_without_an_entry(tmp_path, monkeypatch):
+    assert not any(arg.startswith("/ENTRY") for arg in linked(tmp_path, monkeypatch))
+
+
+def test_given_libraries_replace_the_default_pair(tmp_path, monkeypatch):
+    private = tmp_path / "repository" / "build" / "iat000.lib"
+    kernel = tmp_path / "vc" / "Vc7" / "lib" / "kernel32.lib"
+    command = linked(tmp_path, monkeypatch, libs=[private, kernel])
+    assert command[-2:] == [str(private), str(kernel)]
+    assert not any(arg.lower().endswith("msvcrt.lib") for arg in command)
+
+
+def test_data_only_sources_are_the_components_files_without_a_function_row(tmp_path, monkeypatch):
+    reverse = tmp_path / "targets" / "game" / "reverse"
+    reverse.mkdir(parents=True)
+    (reverse / "data_rows.csv").write_text(
+        "name,address,address_kind,size,section,source,status,evidence,model\n"
+        "_table,0x1,va,4,.data,game/Lib/table.cpp,matched,e,m\n"
+        "_other,0x2,va,4,.data,game/Lib/table.cpp,matched,e,m\n"
+        "_code,0x3,va,4,.data,game/Lib/code.c,matched,e,m\n"
+        "_open,0x4,va,4,.data,game/Lib/open.c,unmatched,e,m\n"
+        "_away,0x5,va,4,.data,game/Elsewhere/away.c,matched,e,m\n", encoding="utf-8")
+    monkeypatch.setattr(component, "ROOT", tmp_path)
+    rows = [{"source": "game/Lib/code.c"}]
+    assert component.data_only_sources(["game/Lib/"], rows) == [{"source": "game/Lib/table.cpp"}]
+
+
+def test_every_component_names_an_existing_driver_a_plain_entry_and_labelled_doubles():
+    for name, spec in component.COMPONENTS.items():
+        assert (component.HERE / spec["driver"]).is_file(), name
+        assert all(reason for reason in spec["doubles"].values()), name
+        assert spec.get("entry", "main").isidentifier(), name
+        # The entry point belongs to the component: the driver may not define it.
+        assert "_" + spec.get("entry", "") not in spec["doubles"], name

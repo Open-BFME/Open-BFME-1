@@ -8,8 +8,14 @@ command and proven current by link_census.object_current), plus a driver in
 tools/tests/component_link/, linked by MSVC 7.1 link.exe with /NODEFAULTLIB and an
 explicit msvcrt.lib + kernel32.lib. No /FORCE, no /ALTERNATENAME, no alias
 object, no weak externals: an unresolved or duplicate name fails the link.
+One duplicate is resolved rather than refused, for a component that asks
+(`source_owned_imports`): a six-byte import stub recovered as C++ under the
+import library's own name. tools/import_binding.py proves each such owner
+itself and builds a private copy of the library that supplies only the import
+address cell, the way the whole-game strict link does; the map and the linked
+image must then show the recovered stub reading the exact DLL export.
 
-  python3 tools/component_link.py zlib      # also: lzhl, lua, string
+  python3 tools/component_link.py zlib      # also: crt, lzhl, lua, string
   python3 tools/component_link.py math      # require every member of math.lib
   python3 tools/component_link.py math --smoke  # four independent members only
   python3 -m pytest -q -s tools/tests/test_math_retail.py  # individual emulated exports
@@ -108,6 +114,30 @@ COMPONENTS = {
         "include": ["game/Libraries/Source/string"],
         "flags": ["-EHsc"],
         "doubles": {},
+    },
+    "crt": {
+        # The statically linked part of the VS2003 CRT: the GUI entry point, the
+        # initializer tables, the exit table, the security cookie, the vector
+        # constructor and destructor iterators, type_info and the run-time
+        # checks. Everything it needs beyond Windows and MSVCR71 is in its own
+        # directory, except _RTC_CheckEsp: it is assembly in the original (its
+        # input is the caller's zero flag), and MASM sources live in masm_dumps.
+        "sources": ["game/Libraries/Source/CRT/",
+                    "game/masm_dumps/RTC_CheckEsp.asm"],
+        "driver": "crt_harness.cpp",
+        "include": [],
+        "flags": ["-EHsc", "-GS", "-GR"],
+        # The program starts at the component's own entry point, not msvcrt.lib's.
+        "entry": "WinMainCRTStartup",
+        # terminate and _except_handler3 are recovered import stubs.
+        "source_owned_imports": True,
+        "doubles": {
+            "_WinMain@16": "the program's own WinMain, which the entry point calls; retail's is the "
+                           "game's (0x000600F0), so the driver's is the test itself",
+            "??3@YAXPAX@Z": "the global operator delete, which a program may replace; the CRT only names it "
+                            "(type_info's deleting destructor). Retail's program replaces it (0x00881EB0), "
+                            "so the driver, as the program, supplies one",
+        },
     },
     "lua": {
         "sources": ["game/Libraries/Source/Lua/"],
@@ -519,9 +549,14 @@ def compile_driver(component, spec, out, *, smoke=False, no_inline=False):
     return obj
 
 
-def link(objs, driver, out, *, no_icf=False, keep_unreferenced=False):
+def default_libraries():
+    root, _ = toolchain()
+    return [root / "Vc7" / "lib" / "msvcrt.lib", root / "Vc7" / "lib" / "kernel32.lib"]
+
+
+def link(objs, driver, out, *, no_icf=False, keep_unreferenced=False, entry=None, libs=None):
     root, env = toolchain()
-    libs = [root / "Vc7" / "lib" / "msvcrt.lib", root / "Vc7" / "lib" / "kernel32.lib"]
+    libs = default_libraries() if libs is None else list(libs)
     # link.exe treats an absolute POSIX path beginning with / as an option.
     # Libraries may live outside ROOT, so keep native paths on Windows and
     # ask the established Wine mapping for Windows paths on other hosts.
@@ -530,6 +565,7 @@ def link(objs, driver, out, *, no_icf=False, keep_unreferenced=False):
     command = [str(root / "Vc7" / "bin" / "link.exe"), "/NOLOGO", "/NODEFAULTLIB", "/INCREMENTAL:NO",
                "/MACHINE:X86", "/SUBSYSTEM:CONSOLE", "/VERBOSE", f"/MAP:{rel(mapfile)}", f"/OUT:{rel(exe)}",
                *(["/OPT:NOICF"] if no_icf else []), *(["/OPT:NOREF"] if keep_unreferenced else []),
+               *([f"/ENTRY:{entry}"] if entry else []),
                rel(driver), *[rel(o) for o in objs], *lib_args]
     assert not any(a.upper().startswith(("/FORCE", "/ALTERNATENAME")) for a in command)
     if sys.platform != "win32":
@@ -603,9 +639,23 @@ def main(argv=None):
             if name not in defines:
                 needs[name].add(obj)
 
+    entry = spec.get("entry")
+    if entry and "_" + entry not in defines:
+        failures.append(f"entry point {entry} is not defined by the component")
+    libs = owned = None
+    if spec.get("source_owned_imports"):
+        import import_binding
+        refusals = (OSError, ValueError, KeyError, IndexError, struct.error, import_binding.Refused)
+        try:
+            libs, owned = import_binding.scoped_import_libraries(default_libraries(), objs,
+                                                                 out / "source_owned_imports")
+        except refusals as why:
+            print(f"FAIL source-owned import preparation refused: {why}")
+            return 1
+
     driver = compile_driver(args.component, spec, out, smoke=args.smoke)
     code, log, exe, mapfile = link([archive] if archive else objs, driver, out,
-                                  no_icf=spec.get("no_icf", False))
+                                  no_icf=spec.get("no_icf", False), entry=entry, libs=libs)
     for line in log.splitlines():
         if re.search(r"error LNK|warning LNK", line):
             failures.append(f"link: {line.strip()}")
@@ -626,6 +676,14 @@ def main(argv=None):
                 print("FAIL", line)
             return 1
         print(f"map confirmed all {len(objs)} requested members came from {archive.name}")
+    if owned and owned["owners"]:
+        try:
+            proof = import_binding.source_owned_selected_proof(owned, mapfile, exe)
+        except refusals as why:
+            failures.append(f"source-owned import proof refused: {why}")
+        else:
+            print(f"source-owned imports ({len(proof['bindings'])}): the recovered stub is selected and reads "
+                  f"the exact DLL export: {', '.join(sorted(owned['owners']))}")
 
     placement = Placement(objs, rows)
     placement.run()
