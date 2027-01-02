@@ -85,11 +85,7 @@ COMPONENTS = {
         },
     },
     "string": {
-        # The wide comparisons call three bodies outside the library's own file.
-        "sources": ["game/Libraries/Source/string/",
-                    "game/GameEngine/Source/Common/Rva0005DC70CompareWideLengths.cpp",
-                    "game/GameEngine/Source/Common/Rva0005C4B0WideCompareAndBlockList.cpp",
-                    "game/Libraries/Source/WWVegas/WWLib/StringBaseWideCompareNoCaseRaw.cpp"],
+        "sources": ["game/Libraries/Source/string/"],
         "driver": "string_harness.cpp",
         "include": ["game/Libraries/Source/string"],
         "flags": ["-EHsc"],

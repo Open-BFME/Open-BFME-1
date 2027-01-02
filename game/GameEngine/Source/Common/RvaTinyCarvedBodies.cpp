@@ -71,12 +71,6 @@ int Rva0005C230Field::get(void) const
 	return m_value;
 }
 
-// ?Rva0005C480Compare@@YGHPBD0H@Z
-int __stdcall Rva0005C480Compare(const char *left, const char *right, int count)
-{
-	return memcmp(left, right, count);
-}
-
 class Rva0005C6A0Field
 {
 public:

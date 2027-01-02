@@ -13810,7 +13810,7 @@ name,address,notes
 ?Rva00013642@Rva00291F20Base@@QAE_NXZ,0x00013642,address-derived name for the ILT thunk at 0x00013642 which jumps to the sibling dump body at 0x00291BD0
 ?Rva0001E6A5Helper@@YAPAXPAX00PADH@Z,0x0001E6A5,pin to matched thunk j_0001e6a5 with real argument types
 ?Rva00030891@Rva00291F20Base@@QAE_NXZ,0x00030891,address-derived name for the ILT thunk at 0x00030891 which jumps to the sibling dump body at 0x00291CD0
-?Rva0005DC70CompareWideLengths@@YAHPBGH0HURva0005DC70Flags@@@Z,0x0000A8D5,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x0005F630 calls; autopin
+??$Compare@GUStringComparer@@@@YAHPBGH0HUStringComparer@@@Z,0x0000A8D5,route=0x0005DC70; retail thunk; identity_evidence/string-comparers.md
 ?Rva00064680FieldParseTable@@3QBUFieldParse@@B,0x010753D0,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00064680 calls; autopin
 ?Rva00064680NegativeScale@@3MB,0x01075354,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00064680 calls; autopin
 ?Rva00066A40Construct@@YAXPAXPBX@Z,0x00066A40,plain two-pointer spelling of the STLport _Construct<pair<const NameKeyType DamageFX>> the ledger already names at this address (U3_node_allocators.cpp)
@@ -78593,7 +78593,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeGoVM0@BfmeStrVM0@@QAEXH@Z,0x0000BEE7,pin
 ?bfmeGoXS@AssetManagerImpl@@QAEXPAX@Z,0x008D2E00
 ?bfmeGoZF@BfmeSubZF@@QAEXPAX00PAUBfmeStateZF@@@Z,0x00008FBC
-?bfmeGoZG@BfmeSmallZG@@QAEHPAX0H@Z,0x000480F4
 ?bfmeGoal952@BfmeHolder952@@QAEPAVBfmeTarget952@@XZ,0x0000E570,pin
 ?bfmeGoalA1003@BfmeHold1003@@QAEPAXXZ,0x0000E570,pin
 ?bfmeGoalB1003@BfmeSink1003@@QAEPAXXZ,0x0000E570,pin
@@ -81054,7 +81053,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?compare@Gen_t_003d3b80_mc4@@QBEHABU1@@Z,0x00090570,family-emit payload member
 ?compare@Gen_t_00423f10_mc4@@QBEHABU1@@Z,0x0005FEB0,family-emit payload member
 ?compare@Gen_t_0054ed50_mc4@@QBEHABU1@@Z,0x0005FFA0,family-emit payload member
-?compare@Rva0005C4B0WideTraits@@QAEHPBG0H@Z,0x00020581,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x008870D0 calls; autopin
+??RStringComparer@@QBEHPBG0H@Z,0x00020581,route=0x0005C4B0; retail thunk; identity_evidence/string-comparers.md
 ?compare@Rva00203DB0AI@@QAEHHHH@Z,0x0000F4AC,address-derived TheAI compare callee of Rva00203DB0Owner::ready; ILT to 0x0014CE00
 ?compare@Rva0039C7D0Owner@@ABE_NPBURva0039C7D0Payload@@0@Z,0x00028AF6,Open-BFME5 ILT to the two-argument member worker called by 0x0039C7D0
 ?compare@Rva00518BF0Name@@QBEHABV1@@Z,0x0005FFA0,caller518BF0 via226EC; independently decoded UTF16 lexicographic compare using two four-byte string handles and word lengths; thiscall const argument ret4
@@ -81063,7 +81062,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?compareNoCase@?$StringBase@D@@QBEHABV1@@Z,0x00027471,retail __linear_insert at 0x00531860 calls the StringBase<char> compareNoCase ILT
 ?compareNoCase@AsciiString@@QBEHABV1@@Z,0x00027471,skybox texture settings compares the current and replacement texture names through the StringBase<char> thunk
 ?compareNoCase@AsciiString@@QBEHPBD@Z,0x000405E8,ILT thunk to the case-insensitive AsciiString compare at 0x00075E00
-??RStringNoCaseComparer@@QBEHPBG0H@Z,0x0009ECA0,retail's thunk table confirms the name; identity_evidence/string-comparers.md
+??RStringNoCaseComparer@@QBEHPBG0H@Z,0x000480F4,route=0x0009ECA0; retail thunk; identity_evidence/string-comparers.md
 ?compress@LZHLCompressor@@QAEIPAEPBEI@Z,0x00825680,retail LZHLCompress 0x00823130 passes ECX handle and dst/src/size; ret12 member returns named LZHLEncoder::flush and calls named LZBuffer helpers plus compressor updateTable; canonical _lz.h signature; member body remains present-unmatched
 ?compute@Rva0018CF10Owner@@QBEMPBURva0018CF10Point@@0@Z,0x0002CEEE,pin; ILT of bfmeBoundaryDistanceSquared3D used by Rva0018CF10Owner::distanceSquaredTo
 ?computeAODFormationPosition_002310F0@@YAXXZ,0x002310F0,"address-qualified identity: AODHordeContain +0xE4 interface vtable 0x010AE230 slot 7 override; Horde and Horse tables route this slot to base 0x002458B0; writes a three-float member formation destination"

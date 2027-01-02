@@ -142,35 +142,57 @@ static int stringLength(const wchar_t *s)
     return (int)wcslen(s);
 }
 
-// Retail compares wide strings through a temporary traits functor (the this
-// pointer lands in a dead parameter slot); the member is the 0x0005C4B0 body.
-struct Rva0005C4B0WideTraits
+// The two ways to compare, and the comparison with lengths that takes either. In the original they are in
+// a header: retail expands them in other sources, and its copies lie at the front of .text. Which header is
+// unproven (StringBase.h or one that it includes), so they stay here. EA's names are confirmed by retail's
+// thunk table. See targets/game/reverse/identity_evidence/string-comparers.md.
+struct StringComparer
 {
-    int compare(const wchar_t *a, const wchar_t *b, int len);
+	int operator()(const char *a, const char *b, int count) const { return memcmp(a, b, count); }
+	int operator()(const wchar_t *a, const wchar_t *b, int count) const;
 };
-// The no-case wide compare is the private StringBase<wchar_t>::compareNoCaseRaw
-// body at 0x0009ECA0, reached the same way; the length-aware compare at
-// 0x0005DC70 is a five-argument cdecl helper (the last argument selects case
-// folding). A null m_data reads str()'s TheNullChr (exported at 0x00C7388C).
-struct Rva0009ECA0NoCaseTraits
+
+struct StringNoCaseComparer
 {
+	int operator()(const char *a, const char *b, int count) const { return _memicmp(a, b, count); }
+	int operator()(const wchar_t *a, const wchar_t *b, int count) const;
 };
-extern "C" void __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z")();
-union Rva0009ECA0Call
+
+inline int StringComparer::operator()(const wchar_t *a, const wchar_t *b, int count) const
 {
-    void (__cdecl *raw)();
-    int (StringBase<wchar_t>::*member)(const wchar_t *, const wchar_t *, int) const;
-};
-struct Rva0005DC70Flags
+	while (count > 0)
+	{
+		if (*a != *b)
+			return (int)*a - (int)*b;
+		++a;
+		++b;
+		--count;
+	}
+	return 0;
+}
+
+inline int StringNoCaseComparer::operator()(const wchar_t *a, const wchar_t *b, int count) const
 {
-    bool noCase;
-};
-// Retail calls ILT 0x0000A8D5, which jumps to 0x0005DC70.
-extern "C" void __identifier("?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z")() throw(...);
-static __forceinline int __cdecl Rva0005DC70CompareWideLengths(const wchar_t *a, int aLen, const wchar_t *b, int bLen, Rva0005DC70Flags flags)
+	while (count > 0)
+	{
+		const wchar_t left = towlower(*a);
+		const wchar_t right = towlower(*b);
+		if (left != right)
+			return (int)left - (int)right;
+		++a;
+		++b;
+		--count;
+	}
+	return 0;
+}
+
+template <typename T, typename Comparer>
+int Compare(const T *a, int aLen, const T *b, int bLen, Comparer comparer)
 {
-    typedef int (__cdecl *Function)(const wchar_t *, int, const wchar_t *, int, Rva0005DC70Flags);
-    return reinterpret_cast<Function>(&__identifier("?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z"))(a, aLen, b, bLen, flags);
+	int result = comparer(a, b, aLen < bLen ? aLen : bLen);
+	if (result != 0)
+		return result;
+	return aLen - bLen;
 }
 
 // Per-character-type buffer lock. Retail guards each instantiation's shared
@@ -462,11 +484,7 @@ inline int StringBase<char>::compare(const char *str, int len) const
 template <>
 inline int StringBase<wchar_t>::compare(const wchar_t *str, int len) const
 {
-    Rva0005DC70Flags flags;
-    flags.noCase = false;
-    const int myLen = m_data ? m_data->length : 0;
-    const wchar_t *data = this->str();
-    return Rva0005DC70CompareWideLengths(data, myLen, str, len, flags);
+    return Compare(this->str(), getLength(), str, len, StringComparer());
 }
 
 template <>
@@ -512,16 +530,7 @@ inline int StringBase<char>::compareNoCase(const char *str, int len) const
 template <>
 inline int StringBase<wchar_t>::compareNoCase(const wchar_t *str, int len) const
 {
-    const int myLen = m_data ? m_data->length : 0;
-    const wchar_t *data = this->str();
-    Rva0009ECA0NoCaseTraits traits;
-    Rva0009ECA0Call call;
-    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
-    int result = (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(data, str, myLen < len ? myLen : len);
-    if (result == 0) {
-        result = myLen - len;
-    }
-    return result;
+    return Compare(this->str(), getLength(), str, len, StringNoCaseComparer());
 }
 
 template <>
@@ -584,8 +593,7 @@ bool StringBase<wchar_t>::endsWith(const wchar_t *str, int len) const
     }
     int length = m_data ? m_data->length : 0;
     const wchar_t *addr = &m_data->data[length - len];
-    Rva0005C4B0WideTraits traits;
-    return traits.compare(addr, str, len) == 0;
+    return StringComparer()(addr, str, len) == 0;
 }
 
 template <>
@@ -623,10 +631,7 @@ bool StringBase<wchar_t>::endsWithNoCase(const wchar_t *str, int len) const
     }
     int length = m_data ? m_data->length : 0;
     const wchar_t *addr = &m_data->data[length - len];
-    Rva0009ECA0NoCaseTraits traits;
-    Rva0009ECA0Call call;
-    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
-    return (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(addr, str, len) == 0;
+    return StringNoCaseComparer()(addr, str, len) == 0;
 }
 
 template <typename T>
@@ -738,8 +743,7 @@ bool StringBase<wchar_t>::startsWith(const wchar_t *str, int len) const
     if (myLen < len) {
         return false;
     }
-    Rva0005C4B0WideTraits traits;
-    return traits.compare(&m_data->data[0], str, len) == 0;
+    return StringComparer()(&m_data->data[0], str, len) == 0;
 }
 
 template <>
@@ -780,10 +784,7 @@ bool StringBase<wchar_t>::startsWithNoCase(const wchar_t *str, int len) const
     if (myLen < len) {
         return false;
     }
-    Rva0009ECA0NoCaseTraits traits;
-    Rva0009ECA0Call call;
-    call.raw = __identifier("?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z");
-    return (reinterpret_cast<const StringBase<wchar_t> *>(&traits)->*call.member)(&m_data->data[0], str, len) == 0;
+    return StringNoCaseComparer()(&m_data->data[0], str, len) == 0;
 }
 
 template <>
@@ -1360,3 +1361,13 @@ bool __stdcall Rva00887920LessNoCase(const StringBase<unsigned short> &left, con
 {
 	return left.compareNoCase(right) < 0;
 }
+
+// Retail has these copies. The narrow ones and the wide comparison without case have no caller left here.
+template int Compare(const char *, int, const char *, int, StringComparer);
+template int Compare(const wchar_t *, int, const wchar_t *, int, StringComparer);
+template int Compare(const char *, int, const char *, int, StringNoCaseComparer);
+template int Compare(const wchar_t *, int, const wchar_t *, int, StringNoCaseComparer);
+// ?forceNarrowComparer@@YAP8StringComparer@@BEHPBD0H@ZXZ absent-from-retail
+int (StringComparer::*forceNarrowComparer())(const char *, const char *, int) const { return &StringComparer::operator(); }
+// ?forceNarrowNoCaseComparer@@YAP8StringNoCaseComparer@@BEHPBD0H@ZXZ absent-from-retail
+int (StringNoCaseComparer::*forceNarrowNoCaseComparer())(const char *, const char *, int) const { return &StringNoCaseComparer::operator(); }

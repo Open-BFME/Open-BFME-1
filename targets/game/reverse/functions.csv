@@ -17271,10 +17271,7 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva0005BBB0@@YAXPAX0@Z,,0x0005BBB0,22,game/GameEngine/Source/Common/T3Gen001336E5CForwarders.cpp,matched,forwards two arguments to vtable slot 0x6C of the global at 0x01336E5C
 ?Rva0005BBD0VCall@@YAXXZ,,0x0005BBD0,11,game/GameEngine/Source/Common/VirtualCallForwarders.cpp,matched,virtual re-dispatch through the global at 0x01336E5C slot 0x74; address-derived placeholder name
 ?Rva0005BBE0@@YAXPAX@Z,,0x0005BBE0,20,game/GameEngine/Source/Common/T3Gen001336E5CForwarders.cpp,matched,forwards one argument to vtable slot 0xA0 of the global at 0x01336E5C
-?Rva0005C480Compare@@YGHPBD0H@Z,,0x0005C480,30,game/GameEngine/Source/Common/RvaTinyCarvedBodies.cpp,matched,opaque stdcall counted byte comparator intrinsic shape exact
 ?Rva0005D6D0DisableImmTextFrameService@@YAXXZ,,0x0005D6D0,47,game/GameEngine/Source/Common/Rva0005D6D0DisableImmTextFrameService.cpp,matched,late-bound ImmDisableTextFrameService(-1) from IMM32.dll; both literals verified
-?Rva0005DC30Compare@@YAHPBDH0H@Z,,0x0005DC30,50,game/gen_small/U3StringGlue.cpp,matched,counted compare; inline memcmp intrinsic then the length difference
-?Rva0005DC70CompareWideLengths@@YAHPBGH0H@Z,,0x0005DC70,77,game/GameEngine/Source/Common/Rva0005DC70CompareWideLengths.cpp,matched,wide-char run compare by length; locals defined q-then-p before the guard fix load order and esi/edx assignment
 ?Rva0005DCD0_patchWideProc@@YAJPAJJJ@Z,,0x0005DCD0,64,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,cdecl slot patcher sharing the inline Win9x predicate
 ?Rva0005DD20_lstrcmpiW9x@@YGHPBG0@Z,,0x0005DD20,201,game/gen_small/W3Win9xCharApiShims.cpp,matched,Open-BFME1 Win9x lstrcmpiW fallback; address-derived name
 ?Rva0005DE20_lstrcmpiW@@YGHPBG0@Z,,0x0005DE20,71,game/GameEngine/Source/Common/T3Win9xWideApiThunks.cpp,matched,self-patching thunk for slot 0x012A681C
@@ -17402,7 +17399,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva00069FE0Noop@@YAXXZ,,0x00069FE0,1,game/GameEngine/Source/Common/Rva00230290TinyNoops.cpp,matched,carved one-byte ret reached only through unresolved ILT 0x000099C1; no semantic owner evidence; address-qualified no-op
 ?Rva0006A030@@YAXPAX000@Z,,0x0006A030,31,game/GameEngine/Source/Common/Q2TrailingZeroForwarders.cpp,matched,31-byte __cdecl forwarder passing its four arguments plus a trailing 0 to a five-argument __cdecl callee; 27 concrete bytes outside the single REL32; address-derived name
 ?Rva0006B050@@YAXXZ,,0x0006B050,14,game/GameEngine/Source/Common/T3Gen001336E5CForwarders.cpp,matched,tail-jumps to vtable slot 0x90 of the global at 0x01336E5C
-?Rva0006B150Compare@@YGHPBX0I@Z,,0x0006B150,27,game/GameEngine/Source/Common/Rva0006B150Compare.cpp,matched,Address-derived _memicmp wrapper; retail IAT01359310; replaces false BlitBackward identity; zero new coverage
 ?Rva0006B560Noop@@YAXXZ,,0x0006B560,1,game/GameEngine/Source/Common/Rva0006B560Noop.cpp,matched,carved one-byte ret boundary with no identity evidence; address-derived name preserves the proven address
 ?Rva0006B580Noop@@YAXXZ,,0x0006B580,1,game/GameEngine/Source/Common/Rva0006B580Noop.cpp,matched,address-derived no-op; one-byte ret and generated thunk caller prove the body shape
 ?Rva0006B5A0Noop@@YAXXZ,,0x0006B5A0,1,game/GameEngine/Source/Common/Rva0006B5A0Noop.cpp,matched,address-derived no-op at carved ret boundary; caller and nearby bodies prove boundary only
@@ -17425,7 +17421,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva0006CBB0Noop@@YAXXZ,,0x0006CBB0,1,game/GameEngine/Source/Common/Rva0006CBB0Noop.cpp,matched,carved ret with no proven semantic owner
 ?Rva0006D1C0Second@@YGHHH@Z,,0x0006D1C0,7,game/GameEngine/Source/Common/SmallLeafBodies2.cpp,matched,stdcall returning its second argument; address-derived placeholder name
 ?Rva0006D980First@@YGHHH@Z,,0x0006D980,7,game/GameEngine/Source/Common/SmallLeafBodies3.cpp,matched,stdcall returning its first argument; address-derived placeholder name
-?Rva0006DF50CompareNoCase@@YAHPBDH0H@Z,,0x0006DF50,49,game/gen_small/U3StringGlue.cpp,matched,counted case-insensitive compare; dllimport _memicmp then the length difference
 ?Rva0006DFA0Empty@@YAXXZ,,0x0006DFA0,1,game/GameEngine/Source/Common/Rva0006DFA0Empty.cpp,matched,carved one-byte ret; address-derived empty body with no proven semantic identity
 ?Rva0006E0F0Noop@@YAXXZ,,0x0006E0F0,1,game/GameEngine/Source/Common/Rva0006E0F0Noop.cpp,matched,carved one-byte ret body with caller evidence and address-derived identity
 ?Rva0006E180@@YAXXZ,,0x0006E180,1,game/GameEngine/Source/Common/Rva0006E180.cpp,matched,carved one-byte ret with no semantic owner evidence
@@ -27220,7 +27215,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeClampIndex@BfmeThingEFE@@QAEHH@Z,,0x001B2260,47,game/GameEngine/Source/GameLogic/Object/BfmeThingEFEClampIndex.cpp,matched,Clean ExperienceTracker scalar-table index clamp
 ?bfmeClampToArea@Rva006DF550@@QAEXPAUCoord3D@@@Z,,0x006DF730,378,game/GameEngine/Source/Common/Rva006DF730ClampToArea.cpp,matched,
 ?bfmeClampVM@BfmeOwnerVM@@QAEXPAVBfmeItemVM@@@Z,,0x002138F0,68,game/GameEngine/Source/Common/BfmeConv1816.cpp,matched,clamps the item value against a computed limit by reference then notifies
-?bfmeClampZG@@YAHPAXH0HUBfmeSmallZG@@@Z,,0x0009EE20,49,game/GameEngine/Source/Common/BfmeConv1874.cpp,matched,clamp then delegate to the by-value receiver parameter
 ?bfmeCleanup97260@@YAXPAVRva00897260Node@@@Z,,0x00897260,75,game/Libraries/Source/Apt/AptGC.cpp,matched,recursive virtual-child cleanup with flag guard
 ?bfmeCleanup@Gen_00783A50@@QAEXXZ,,0x00783A50,35,game/GameEngine/Source/Common/S3ChildTeardown.cpp,matched,
 ?bfmeCleanup@Gen_008925F0@@QAEXXZ,,0x008925F0,35,game/GameEngine/Source/Common/S3ChildTeardown.cpp,matched,
@@ -33252,7 +33246,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?compare@?$char_traits@D@_STL@@SAHPBD0I@Z,,0x0063ACB0,28,game/GameEngine/Source/GameNetwork/GameSpy/Thread/PingThread.cpp,matched,
 ?compare@D3DXShader@@YAHPBX0@Z,,0x00A4307E,172,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
 ?compare@Q4Sort00751F50Record@@QBE_NABU1@PAH1@Z,,0x00751F50,128,game/GameEngine/Source/Common/Rva007527C0Comparator.cpp,matched,retail comparator caller passes two nested records and output slots; fields at +0x08/+0x14 and calls matched Drawable::getID and Rva00765AC0::ready
-?compare@Rva0005C4B0WideTraits@@QAEHPBG0H@Z,,0x0005C4B0,54,game/GameEngine/Source/Common/Rva0005C4B0WideCompareAndBlockList.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0005c4b0-stringbase-wide-compare-thiscall.md;counted wide comparison; thiscall member of an empty helper: all four retail callers (0x008870D0 0x00887170 0x00887320 0x00887380) load ECX with a stack temporary and the body returns ret 0Ch without reading it; address-derived name;model=claude-opus-5.5;host=steamdeck
 ?compare@Rva00203DB0AI@@QAEHHHH@Z,,0x0014CE00,634,game/GameEngine/Source/Common/Rva00203DB0AiCompare.cpp,matched,caller Rva00203DB0Owner::ready and ILT pin 0x0000F4AC;model=gpt-6-luna
 ?compare@Rva00216AD0CompareField@@QAE_NI@Z,,0x00216AD0,20,game/GameEngine/Source/Common/Bfme/Rva00216AD0CompareField.cpp,matched,address-derived comparison of dword at +0x3F8 with argument
 ?compare@Rva0079D180@@QBE_NXZ,,0x0079D180,52,game/GameEngine/Source/Common/Rva0079D180FloatPairCompare.cpp,matched,clean C++ conversion; address-derived identity; exact four-pair x87 float comparison
@@ -33263,7 +33256,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?compareNoCase@?$StringBase@G@@QBEHABV1@@Z,0x0001609F,0x0009EFE0,91,game/Libraries/Source/string/StringBase.cpp,matched,
 ?compareNoCase@?$StringBase@G@@QBEHPBG@Z,0x00041F3D,0x004EA730,89,game/Libraries/Source/string/StringBase.cpp,matched,
 ?compareNoCase@?$StringBase@G@@QBEHPBGH@Z,0x00049BA2,0x0009EE70,69,game/Libraries/Source/string/StringBase.cpp,matched,
-?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z,,0x0009ECA0,89,game/Libraries/Source/WWVegas/WWLib/StringBaseWideCompareNoCaseRaw.cpp,matched,wide towlower compare helper exact
 ?compareStringLookUpLess@@YG_NPBX0@Z,,0x004367F0,65,game/GameEngine/Source/GameClient/GameTextStringLookUpLess.cpp,matched,BFME GameText StringLookUp ordering predicate clean C++ exact
 ?compareStrings@@YAHPBD0@Z,,0x009A5A40,65,game/GameEngine/Source/Common/SmallGaps/compareStrings.cpp,matched,small gap leaf: out-of-line strcmp intrinsic expansion (two-byte unrolled compare loop)
 ?complete@Completion215930@@QAEXH_N@Z,,0x00215930,252,game/GameEngine/Source/GameLogic/Object/Completion215930.cpp,matched,Address-derived completion callback; float equality gates clear model construction flags and status bits; virtual and thiscall ABIs decoded;model=gpt-6-astra
@@ -173637,3 +173629,11 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?EmitEval@CCompiler@D3DXShader@@IAEJPAVCNode@2@@Z,,0x00A5499F,255,game/Libraries/Source/D3DX9/CCompilerMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?SwizzleParameter@CProgram@D3DXShader@@AAEJPAI0IH@Z,,0x00A6EF21,223,game/Libraries/Source/D3DX9/CProgramMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ??4RGBColorKeyframe@FXParticleSystem@@QAEAAU01@ABU01@@Z,0x00020770,0x0005C720,35,game/GameEngine/Source/GameClient/System/FXParticleSystem/fx_particle_system.cpp,matched,copy assignment; game and WorldBuilder exports; 35 bytes before INT3 padding; identity-evidence=targets/game/reverse/identity_evidence/0005C720-fx-rgb-keyframe.md;model=gpt-6;host=laptop
+??RStringComparer@@QBEHPBG0H@Z,,0x0005C4B0,54,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??RStringNoCaseComparer@@QBEHPBG0H@Z,,0x0009ECA0,89,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??RStringComparer@@QBEHPBD0H@Z,,0x0005C480,30,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??RStringNoCaseComparer@@QBEHPBD0H@Z,,0x0006B150,27,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??$Compare@DUStringComparer@@@@YAHPBDH0HUStringComparer@@@Z,,0x0005DC30,50,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??$Compare@GUStringComparer@@@@YAHPBGH0HUStringComparer@@@Z,,0x0005DC70,77,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??$Compare@DUStringNoCaseComparer@@@@YAHPBDH0HUStringNoCaseComparer@@@Z,,0x0006DF50,49,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24
+??$Compare@GUStringNoCaseComparer@@@@YAHPBGH0HUStringNoCaseComparer@@@Z,,0x0009EE20,49,game/Libraries/Source/string/StringBase.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/string-comparers.md;EA name in the thunk table;model=claude-opus-5-6;host=ubuntu24

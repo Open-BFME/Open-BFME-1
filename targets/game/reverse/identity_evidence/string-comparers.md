@@ -26,9 +26,21 @@ Established from BFME 1:
 - WorldBuilder, which expands less, has the same calls: StringBase<wchar_t>::compare 0x00055BCF and compareNoCase
   0x0001F1C0 clear a one-byte object and pass it as the fifth argument.
 
-Inferred: the home. All eight lie at the front of .text, far from StringBase.cpp's block at 0x00886FC0, where the first
-objects that used a header's function left their copies. So the original has them in StringBase.h or in a header that it
-includes. They are in StringBase.cpp here because about 4400 sources include the header.
+Home, proven: a header.
+
+- Eight functions outside the library have compareNoCase expanded in them and call 0x0009ECA0: 0x0009F090, 0x0044D370,
+  0x0044D4C0, 0x0044D960, 0x004EBE30 (updateBuddyInfo), 0x005506F0, 0x0057CAC0 and 0x00686FD0 (LANAPI::addPlayer). The
+  compiler expands only what it sees in the source it compiles.
+- Link-time code generation is ruled out: retail has the incremental linker's thunk table, and /INCREMENTAL does not work
+  with /LTCG. The Rich header stamps 1266 objects (96, 3077), which is what cl 7.1 without /GL writes.
+- The copies lie in four areas at the front of .text (0x0005C480, 0x0005DC30, 0x0006B150 and 0x0009ECA0 onwards) between
+  other sources' functions, far from StringBase.cpp's block at 0x00886FC0.
+
+Home, NOT proven: which header. It is StringBase.h or a header that it includes, as StringBase's own inline functions call
+these. WorldBuilder names z:\lotr\code\libraries\source\string\StringBase.h and no other header of this library, but it
+names only files with assertions, and these functions have none. They are in StringBase.cpp until that is settled. A trial
+in StringBase.h with <string.h> and <wchar.h> broke the compilation of BfmeConv1353.cpp, BfmeConv1494.cpp and
+WOLBuddyOverlayUpdate.cpp and the match of Rva0051BA90RankOrUnavailableText.cpp, among the first of its 543 direct users.
 
 Donor: BFME2-Rebuild d4b755ce6, include/Common/PooledString.h, found the same shape in BFME 2 (one-byte trait objects,
 compareRange 0x00005816). Its names CharCompare, WideCharCompare and compareRange do not fit BFME 1's thunk table. Zero

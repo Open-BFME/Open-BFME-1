@@ -404,7 +404,6 @@ functions	0x0009DF90	?getFavoriteSideName@SkirmishBattleHonors@@QAE?AVUnicodeStr
 functions	0x0009E3D0	?getPreferredColor@SkirmishPreferences@@QAEHXZ
 functions	0x0009E470	?getPreferredMap@SkirmishPreferences@@QAE?AVAsciiString@@XZ
 functions	0x0009E6E0	?getPreferredFaction@SkirmishPreferences@@QAEHXZ
-functions	0x0009ECA0	?compareNoCaseRaw@?$StringBase@G@@ABEHPBG0H@Z
 functions	0x0009F850	??0SkirmishPreferences@@
 functions	0x0009FA60	?getUserName@SkirmishPreferences@@QAE?AVUnicodeString@@XZ
 functions	0x0009FF30	?setInteractsWithBridge@ZoneBlock@@QAEX_N@Z
