@@ -15885,8 +15885,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Initialize@CArgument@D3DXShader@@QAEJPAV12@@Z,,0x00A6B666,177,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cargument.obj
 ?Initialize@CImage@D3DXTex@@QAEJPAUD3DX_BLT@@@Z,,0x00A27C17,213,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?Initialize@CInstruction@D3DXShader@@QAEJKIIH@Z,,0x00A6B2B5,556,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cinstruction.obj
-?Initialize@CPool@D3DXShader@@QAEJPAV12@@Z,,0x00ABEF84,96,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
-?Initialize@CPool@D3DXShader@@QAEJPBDKII@Z,,0x00ABEF3E,70,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpool.obj
 ?Initialize@CProgram@D3DXShader@@QAEJPAVCNode@2@PAVCTErrors@2@KK@Z,,0x00A6FAC7,512,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Initialize@DX8WebBrowser@@SA_NPBD000@Z,,0x00958F20,717,game/Libraries/Source/WWVegas/WW3D2/DX8WebBrowserInitialize.cpp,matched,Start after int3 at 0x00958F1F; ret at 0x009591EC then three int3; BrowserEngine.DLL DllRegisterServer strings and interface/CLSID GUIDs independently establish Initialize identity; native VS2003 COM smart pointer implementation;model=gpt-6-astra
 ?Initialize@HLodDefClass@@QAEXAAVHLodClass@@@Z,,0x0097CA80,485,game/Libraries/Source/WWVegas/WW3D2/hlod.cpp,matched,clean C++ replaces the naked dump
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?Init@?$CIndexQueue@I$0?0@@QAEJXZ,,0x00A0942C,71,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Init@?$CIndexQueue@G$0PPPP@@@QAEJXZ,,0x00A09396,72,game/Libraries/Source/D3DX9/CIndexQueueHalfEdgeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?SetWarningSpecifier@CTErrors@D3DXShader@@QAEJII@Z,,0x00A40B17,104,game/Libraries/Source/D3DX9/CTErrorsMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Initialize@CPool@D3DXShader@@QAEJPBDKII@Z,,0x00ABEF3E,70,game/Libraries/Source/D3DX9/CPoolMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Initialize@CPool@D3DXShader@@QAEJPAV12@@Z,,0x00ABEF84,96,game/Libraries/Source/D3DX9/CPoolMethods.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
