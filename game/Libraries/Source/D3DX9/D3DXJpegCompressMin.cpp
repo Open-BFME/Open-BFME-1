@@ -185,4 +185,23 @@ void __stdcall jpeg_CreateCompress(jpeg_compress_struct* cinfo, int version, uns
     cinfo->global_state = CSTATE_START;
 }
 
+void __stdcall jpeg_suppress_tables(jpeg_compress_struct* cinfo, int suppress)
+{
+    int i;
+    JQUANT_TBL* qtbl;
+    JHUFF_TBL* htbl;
+
+    for (i = 0; i < NUM_QUANT_TBLS; i++) {
+        if ((qtbl = cinfo->quant_tbl_ptrs[i]) != 0)
+            qtbl->sent_table = suppress;
+    }
+
+    for (i = 0; i < NUM_HUFF_TBLS; i++) {
+        if ((htbl = cinfo->dc_huff_tbl_ptrs[i]) != 0)
+            htbl->sent_table = suppress;
+        if ((htbl = cinfo->ac_huff_tbl_ptrs[i]) != 0)
+            htbl->sent_table = suppress;
+    }
+}
+
 } // namespace D3DX
