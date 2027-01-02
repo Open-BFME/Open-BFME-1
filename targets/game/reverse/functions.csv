@@ -12428,7 +12428,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Add@?$SimpleDynVecClass@VShaderClass@@@@QAE_NABVShaderClass@@H@Z,,0x00946330,86,game/Libraries/Source/WWVegas/WW3D2/decalmsh.cpp,matched,
 ?Add@?$SimpleDynVecClass@VVector3@@@@QAE_NABVVector3@@H@Z,,0x00701FB0,103,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
 ?Add@?$SimpleDynVecClass@VVector4@@@@QAE_NABVVector4@@H@Z,,0x00919D50,108,game/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,matched,
-?Add@CCommentBlock@D3DXShader@@QAEJPBXIKPAK@Z,,0x00A69CEC,311,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ccommentblock.obj
 ?Add@Coord2D@@QAEAAV1@ABUCoord3DBase@@@Z,0x00016EEB,0x007E5AE0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord3DBase x/y
 ?Add@Coord2D@@QAEAAV1@ABV1@@Z,0x0000FA2E,0x0022F7C0,24,game/Libraries/Source/math/MathCoord2D.cpp,matched,adds Coord2D
 ?Add@Coord3D@@QAEAAV1@ABUCoord3DBase@@0@Z,0x00021DC3,0x007E5D10,37,game/Libraries/Source/math/MathCoord3D.cpp,matched,adds two Coord3DBase values
@@ -173637,3 +173636,4 @@ _luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/lbaselib.c,matched,Lua 
 ?IsFlowControl@CInstruction@D3DXShader@@QAEHXZ,,0x00A6B0E2,359,game/Libraries/Source/D3DX9/CInstructionMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?Initialize@CInstruction@D3DXShader@@QAEJKIIH@Z,,0x00A6B2B5,556,game/Libraries/Source/D3DX9/CInstructionMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ??1CCommentBlock@D3DXShader@@QAE@XZ,,0x00A69CB6,54,game/Libraries/Source/D3DX9/CImageAndCommentBlock.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+?Add@CCommentBlock@D3DXShader@@QAEJPBXIKPAK@Z,,0x00A69CEC,311,game/Libraries/Source/D3DX9/CImageAndCommentBlock.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
