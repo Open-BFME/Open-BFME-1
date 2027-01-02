@@ -2,8 +2,10 @@
 // Reconstructed from d3dx9.lib (Summer 2003) CCommentBlock, CImage.
 
 #include <string.h>
+#pragma intrinsic(memcmp)
 #pragma intrinsic(memcpy)
 #pragma intrinsic(memset)
+#pragma intrinsic(strlen)
 
 struct D3DXCOLOR
 {
@@ -50,6 +52,7 @@ namespace D3DXShader
     {
     public:
         ~CCommentBlock();
+        long Add(const void *pData, unsigned int cbSize, unsigned long dwFlags, unsigned long *puOffset);
         long WriteComment(unsigned long *pOut, unsigned int cDwords);
 
     protected:
@@ -70,6 +73,72 @@ namespace D3DXShader
                 delete pNode->m_pData;
             delete pNode;
         }
+    }
+
+    long CCommentBlock::Add(const void *pData, unsigned int cbSize, unsigned long dwFlags, unsigned long *puOffset)
+    {
+        if (cbSize && !pData)
+            return (long)0x80004005;
+
+        if (cbSize == (unsigned int)-1)
+            cbSize = strlen((const char *)pData) + 1;
+
+        if (!(dwFlags & 1))
+            dwFlags |= 2;
+
+        if (dwFlags & 2)
+        {
+            for (CCommentNode *pNode = m_pHead; pNode; pNode = pNode->m_pNext)
+            {
+                if ((pNode->m_dwFlags & 2) &&
+                    cbSize == pNode->m_cbSize &&
+                    !memcmp(pData, pNode->m_pData, cbSize))
+                {
+                    if (puOffset)
+                        *puOffset = pNode->m_uOffset;
+                    if ((dwFlags & 1) && (dwFlags & 8))
+                        delete (void *)pData;
+                    return 0;
+                }
+            }
+        }
+
+        CCommentNode *pNode = new CCommentNode;
+        if (!pNode)
+            return (long)0x8007000e;
+
+        if (!(dwFlags & 1))
+        {
+            pNode->m_pData = new unsigned char[cbSize];
+            if (!pNode->m_pData)
+            {
+                delete pNode;
+                return (long)0x8007000e;
+            }
+            memcpy(pNode->m_pData, pData, cbSize);
+        }
+        else
+        {
+            pNode->m_pData = (unsigned char *)pData;
+        }
+
+        if (!(dwFlags & 4))
+            m_cbData = (m_cbData + 3) & ~3u;
+
+        unsigned int uOffset = m_cbData;
+        pNode->m_dwFlags = dwFlags;
+        pNode->m_pNext = 0;
+        pNode->m_uOffset = uOffset;
+        pNode->m_cbSize = cbSize;
+
+        m_cbData += cbSize;
+        *m_ppTail = pNode;
+        m_ppTail = &pNode->m_pNext;
+
+        if (puOffset)
+            *puOffset = pNode->m_uOffset;
+
+        return 0;
     }
 
     long CCommentBlock::WriteComment(unsigned long *pOut, unsigned int cDwords)
