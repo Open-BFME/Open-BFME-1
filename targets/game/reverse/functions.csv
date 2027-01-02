@@ -13600,7 +13600,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?EmitMIN@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEE22,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
 ?EmitMOV@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEC28,270,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitMUL@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABEE4A,8,game/GameEngine/Source/Common/D3DXShaderEmitSimpleWrappers.cpp,matched,
-?EmitNEG@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE2DE,242,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitNRM@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE558,162,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cshaderprogram.obj
 ?EmitObjectDCL@CPSProgram@D3DXShader@@MAEJPAVCArgument@2@@Z,,0x00A9354D,178,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpsprogram.obj
 ?EmitPhase@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@I@Z,,0x00A91CE3,888,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?EmitTEXLDPR@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8F9A3,217,game/Libraries/Source/D3DX9/CPSLegacyProgramBatch5.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?FindObjectDims@CPSProgram@D3DXShader@@MAEJXZ,,0x00A935FF,236,game/Libraries/Source/D3DX9/CPSProgramBatch2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?EmitDEFi@CShaderProgram@D3DXShader@@MAEJIPAI@Z,,0x00ABD7AA,256,game/Libraries/Source/D3DX9/CShaderProgramBatch3.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?EmitNEG@CShaderProgram@D3DXShader@@IAEJXZ,,0x00ABE2DE,242,game/Libraries/Source/D3DX9/CShaderProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
