@@ -159,7 +159,7 @@ LoadScreen::LoadScreen( void )
 }
 
 // ??1LoadScreen@@ present-unmatched
-LoadScreen::~LoadScreen( void )
+__declspec(noinline) LoadScreen::~LoadScreen( void )
 {
 	//if(m_loadScreen)
 	//	delete (m_loadScreen);

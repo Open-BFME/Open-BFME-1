@@ -16,11 +16,12 @@ public:
 class ParticleSystemManager;
 
 extern ParticleSystemManager *TheParticleSystemManager;
-void bfmeCall939A(void);
+// A member: its object arrives in ECX, which bfmeGo939A passes through untouched.
+extern "C" void __identifier("?bfmeClearERU@BfmeHostERU@@QAEXXZ")();
 
 void bfmeGo939A(void)
 {
-	bfmeCall939A();
+	__identifier("?bfmeClearERU@BfmeHostERU@@QAEXXZ")();
 	((BfmeGlob939A *)TheParticleSystemManager)->bfmeTail939A();
 }
 
@@ -106,10 +107,10 @@ int bfmeGo939C(void)
 // Retail global at 0x012F0898 is GameLogic *TheGameLogic (defined once in
 // game_logic.cpp). This TU calls through a local view type, so keep the view
 // and cast at the use; the global itself uses the canonical spelling.
-class BfmeGlob939D
+class GameLogicPortraitShim
 {
 public:
-	char bfmeCall939D();
+	bool isInMultiplayerOrSkirmishGame();
 };
 
 class GameLogic;
@@ -117,7 +118,7 @@ extern GameLogic *TheGameLogic;
 
 int __stdcall bfmeGo939D(char v)
 {
-	char r = reinterpret_cast<BfmeGlob939D *>(TheGameLogic)->bfmeCall939D();
+	char r = reinterpret_cast<GameLogicPortraitShim *>(TheGameLogic)->isInMultiplayerOrSkirmishGame();
 	return (char)(r - v) == 0;
 }
 
@@ -126,19 +127,14 @@ extern char g_bfme939Str[];
 extern "C" void __identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z")() throw(...);
 class BfmeSub939E
 {
-public:
-	__forceinline void bfmeCall939E(int *out, char *s)
-	{
-		union { void (*symbol)(); void (BfmeSub939E::*member)(int *, char *); } call;
-		call.symbol = &__identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z");
-		(this->*call.member)(out, s);
-	}
 };
 
 void bfmeGo939E(BfmeSub939E *a)
 {
 	int tmp;
-	a->bfmeCall939E(&tmp, g_bfme939Str);
+	union { void (*symbol)(); void (BfmeSub939E::*member)(int *, char *); } call;
+	call.symbol = &__identifier("?initFromINI@INI@@QAEXPAXPBUFieldParse@@@Z");
+	(a->*call.member)(&tmp, g_bfme939Str);
 }
 
 class BfmeA1042N

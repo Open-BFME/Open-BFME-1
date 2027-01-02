@@ -46,6 +46,7 @@ class LargeGroupAudioUpdateModuleData : public LargeGroupAudioUpdateModuleDataBa
 {
 public:
 	LargeGroupAudioUpdateModuleData(const LargeGroupAudioUpdateModuleData &other);
+	virtual ~LargeGroupAudioUpdateModuleData();
 
 private:
 	LargeGroupAudioKeyMap m_keys;

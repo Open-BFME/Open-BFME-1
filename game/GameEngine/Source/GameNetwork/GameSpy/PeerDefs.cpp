@@ -406,6 +406,14 @@ namespace _STL {
 template <>
 void _Construct<pair<const Int, AsciiString>, pair<const Int, AsciiString> >(
 	pair<const Int, AsciiString> *, const pair<const Int, AsciiString> &);
+// Declared only: the map subscript has its matched body in OpenContainStringMap.cpp.
+template <> AsciiString &map<int, AsciiString>::operator[](const int &);
+// The subscript used to instantiate the two tree inserts this unit's rows match.
+typedef _Rb_tree<int, pair<const int, AsciiString>, _Select1st<pair<const int, AsciiString> >,
+	less<int>, allocator<pair<const int, AsciiString> > > PeerDefsIgnoreTree;
+template pair<PeerDefsIgnoreTree::iterator, bool> PeerDefsIgnoreTree::insert_unique(const pair<const int, AsciiString> &);
+template PeerDefsIgnoreTree::iterator PeerDefsIgnoreTree::insert_unique(PeerDefsIgnoreTree::iterator, const pair<const int, AsciiString> &);
+template pair<PeerDefsIgnoreTree::iterator, bool>::pair(const PeerDefsIgnoreTree::iterator &, const bool &);
 }
 
 void GameSpyInfo::addToSavedIgnoreList( Int profileID, AsciiString nick)

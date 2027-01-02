@@ -60,8 +60,9 @@ private:
 
 #include "../../../Libraries/Source/WWVegas/WWLib/ascii_string.h"
 
-// These declarations name the matched bodies behind the retail callback ILTs.
-extern "C" void __identifier("??0IPEnumeration@@QAE@XZ")();
+// The element constructor is the ILT retail passes (body 0x0039B050, no class name known yet);
+// the destructor names the matched body behind its ILT.
+extern "C" void __identifier("?j_0003c0ba@@YAXXZ")();
 extern "C" void __identifier("??1ThingRef@@QAE@XZ")();
 extern "C" void __cdecl __identifier("??_L@YGXPAXIHP6EX0@Z1@Z")(void *,unsigned,int,void *,void *) throw(...);
 extern "C" void __cdecl __identifier("??_M@YGXPAXIHP6EX0@Z@Z")(void *,unsigned,int,void *) throw(...);
@@ -105,7 +106,7 @@ private:
         {
             reinterpret_cast<BfmeArrayCtorABI>(&__identifier("??_L@YGXPAXIHP6EX0@Z1@Z"))(
                 this, sizeof(Element), Count,
-                reinterpret_cast<void *>(&__identifier("??0IPEnumeration@@QAE@XZ")),
+                reinterpret_cast<void *>(&__identifier("?j_0003c0ba@@YAXXZ")),
                 reinterpret_cast<void *>(&__identifier("??1ThingRef@@QAE@XZ")));
         }
 

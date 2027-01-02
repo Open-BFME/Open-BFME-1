@@ -59,6 +59,13 @@ extern "C" void __identifier( "??_GLivingWorldPlayerArmy@@QAEPAXI@Z" )() throw( 
 extern "C" void __identifier( "?Rva00360A10Noop@@YAXXZ" )() throw( ... );
 extern "C" void __identifier( "?m@Gen_00362bd0@@QAEIXZ" )() throw( ... );
 extern "C" void __identifier( "?xfer@LivingWorldPlayerArmy@@UAEXPAVXfer@@@Z" )() throw( ... );
+class LivingWorldPlayerArmy;
+namespace _STL
+{
+	// The range destroy comes from LivingWorldPlayerArmyVectorRangeErase.cpp's copy.
+	template <> void _Destroy<LivingWorldPlayerArmy *>(LivingWorldPlayerArmy *, LivingWorldPlayerArmy *);
+}
+
 class LivingWorldPlayerArmy : public Snapshot
 {
 public:

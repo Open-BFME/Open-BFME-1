@@ -4,6 +4,16 @@
 #include "PreRTS.h"
 #include "Common/IgnorePreferences.h"
 
+// Declared only: the map subscript has its matched body in OpenContainStringMap.cpp.
+namespace _STL
+{
+	template <> AsciiString &map<int, AsciiString>::operator[]( const int &key );
+	// The subscript used to instantiate this pair constructor, which a row here matches.
+	typedef _Rb_tree<int, pair<const int, AsciiString>, _Select1st<pair<const int, AsciiString> >,
+		less<int>, allocator<pair<const int, AsciiString> > > IgnoreTree;
+	template pair<IgnoreTree::iterator, bool>::pair( const IgnoreTree::iterator &, const bool & );
+}
+
 // The two narrow temporaries release their buffers directly at 0x00887940.
 inline AsciiString::~AsciiString()
 {

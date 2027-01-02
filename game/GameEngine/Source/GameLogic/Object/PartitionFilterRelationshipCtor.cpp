@@ -17,6 +17,8 @@
 
 class Object;
 
+inline void *operator new(unsigned int, void *place) { return place; }
+
 class PartitionFilter
 {
 public:
@@ -42,7 +44,13 @@ private:
 };
 
 // ??0PartitionFilterRelationship@@QAE@PBVObject@@H_N@Z
-PartitionFilterRelationship::PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship)
+inline __declspec(noinline) PartitionFilterRelationship::PartitionFilterRelationship(const Object *obj, Int flags, Bool allowRelationship)
 	: m_obj(obj), m_flags(flags), m_allow(allowRelationship)
 {
+}
+
+// ?bfmeForcePartitionFilterRelationshipCtor@@YAXPAXPBVObject@@H_N@Z absent-from-retail (emits the inline constructor)
+void bfmeForcePartitionFilterRelationshipCtor(void *storage, const Object *obj, Int flags, Bool allowRelationship)
+{
+	new (storage) PartitionFilterRelationship(obj, flags, allowRelationship);
 }

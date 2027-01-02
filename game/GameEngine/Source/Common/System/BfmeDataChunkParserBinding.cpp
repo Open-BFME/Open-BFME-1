@@ -89,10 +89,19 @@ private:
 };
 
 // ??0BfmeParserBindingVE@@QAE@PAVSidesList@@P81@AE_NAAVDataChunkInput@@PAUDataChunkInfo@@@ZPAV2@ABVAsciiString@@5@Z
-BfmeParserBindingVE::BfmeParserBindingVE(SidesList *owner, BfmeSidesListChunkCallback callback,
+inline __declspec(noinline) BfmeParserBindingVE::BfmeParserBindingVE(SidesList *owner, BfmeSidesListChunkCallback callback,
 	DataChunkInput *input, const AsciiString &label, const AsciiString &parentLabel)
 	: BfmeParserBindingBaseVE((BfmeParserRegistryVE *)input, (void *)&label, (void *)&parentLabel),
 	  m_owner(owner),
 	  m_callback(callback)
 {
+}
+
+inline void *operator new(unsigned int, void *place) { return place; }
+
+// ?bfmeForceBfmeParserBindingCtor@@YAXPAXPAVSidesList@@P81@AE_NAAVDataChunkInput@@PAUDataChunkInfo@@@ZPAV2@ABVAsciiString@@6@Z absent-from-retail (emits the inline constructor)
+void bfmeForceBfmeParserBindingCtor(void *storage, SidesList *owner, BfmeSidesListChunkCallback callback,
+	DataChunkInput *input, const AsciiString &label, const AsciiString &parentLabel)
+{
+	new (storage) BfmeParserBindingVE(owner, callback, input, label, parentLabel);
 }

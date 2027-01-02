@@ -32,6 +32,8 @@ private:
 
 namespace _STL
 {
+// The range destroy comes from LivingWorldPlayerArmyVectorRangeErase.cpp's copy.
+template <> void _Destroy<LivingWorldPlayerArmy *>(LivingWorldPlayerArmy *, LivingWorldPlayerArmy *);
 template <> LivingWorldPlayerArmy *vector<LivingWorldPlayerArmy>::erase(
 	LivingWorldPlayerArmy *first, LivingWorldPlayerArmy *last);
 }
