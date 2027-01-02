@@ -205,4 +205,55 @@ int __stdcall compress_data(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
     return 1;
 }
 
+int __stdcall compress_output(jpeg_compress_struct* cinfo, JSAMPIMAGE input_buf)
+{
+    my_coef_controller* coef = (my_coef_controller*) cinfo->coef;
+    JDIMENSION MCU_col_num;
+    int blkn, ci, yindex, yoffset;
+    JDIMENSION start_col;
+    JBLOCKARRAY buffer[MAX_COMPS_IN_SCAN];
+    JBLOCKROW buffer_ptr;
+    jpeg_component_info* compptr;
+
+    for (ci = 0; ci < cinfo->comps_in_scan; ci++) {
+        compptr = cinfo->cur_comp_info[ci];
+        buffer[ci] = (*cinfo->mem->access_virt_barray)
+            ((jpeg_common_struct*) cinfo, coef->whole_image[compptr->component_index],
+             coef->iMCU_row_num * compptr->v_samp_factor,
+             (JDIMENSION) compptr->v_samp_factor, 0);
+    }
+
+    for (yoffset = coef->MCU_vert_offset; yoffset < coef->MCU_rows_per_iMCU_row;
+         yoffset++) {
+        for (MCU_col_num = coef->mcu_ctr; MCU_col_num < cinfo->MCUs_per_row;
+             MCU_col_num++) {
+            blkn = 0;
+            for (ci = 0; ci < cinfo->comps_in_scan; ci++) {
+                compptr = cinfo->cur_comp_info[ci];
+                start_col = MCU_col_num * compptr->MCU_width;
+                for (yindex = 0; yindex < compptr->MCU_height; yindex++) {
+                    buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+                    if (compptr->MCU_width > 0) {
+                        JBLOCKROW* dst = &coef->MCU_buffer[blkn];
+                        int n = compptr->MCU_width;
+                        blkn += n;
+                        do {
+                            *dst++ = buffer_ptr++;
+                        } while (--n != 0);
+                    }
+                }
+            }
+            if (! (*cinfo->entropy->encode_mcu)(cinfo, coef->MCU_buffer)) {
+                coef->MCU_vert_offset = yoffset;
+                coef->mcu_ctr = MCU_col_num;
+                return 0;
+            }
+        }
+        coef->mcu_ctr = 0;
+    }
+    coef->iMCU_row_num++;
+    start_iMCU_row(cinfo);
+    return 1;
+}
+
 } // namespace D3DX
