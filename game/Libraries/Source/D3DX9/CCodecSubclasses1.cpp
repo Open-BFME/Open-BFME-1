@@ -1,10 +1,14 @@
 // cl: /O1 /MD /GX-
 
-struct D3DX_BLT;
+struct D3DX_BLT
+{
+    unsigned char m_pad00[0x04];
+    unsigned long Format;
+};
 
 struct D3DXCOLOR
 {
-    D3DXCOLOR() {}
+    D3DXCOLOR();
     float r;
     float g;
     float b;
@@ -22,7 +26,11 @@ namespace D3DXTex
         virtual ~CCodec();
 
     protected:
-        unsigned char m_pad04[0x68];
+        unsigned char m_pad04[0x38];
+        unsigned int m_uLeft;       // +0x3c
+        unsigned char m_pad40[0x04];
+        unsigned int m_uRight;      // +0x44
+        unsigned char m_pad48[0x24];
     };
 
     class CCodec_R8G8B8 : public CCodec
@@ -64,13 +72,25 @@ namespace D3DXTex
     class CCodecYUV : public CCodec
     {
     public:
+        CCodecYUV(D3DX_BLT *pBlt);
         virtual ~CCodecYUV();
 
         long Commit();
 
     protected:
         unsigned char m_pad6c[0x14];
-        D3DXCOLOR *m_pCache;        // +0x80
+        D3DXCOLOR *m_pCache;           // +0x80
+        unsigned int m_uMinX;          // +0x84
+        unsigned int m_uCache88;       // +0x88
+        unsigned int m_uMaxX;          // +0x8c
+        unsigned int m_uCache90;       // +0x90
+        unsigned int m_uCache94;       // +0x94
+        unsigned int m_uCache98;       // +0x98
+        unsigned int m_uCacheSize;     // +0x9c
+        int m_bDirty;                  // +0xa0
+        int m_bValid;                  // +0xa4
+        unsigned int m_uOffsetY;       // +0xa8
+        unsigned int m_uOffsetUV;      // +0xac
     };
 
     CCodec_R8G8B8::CCodec_R8G8B8(D3DX_BLT *pBlt)
@@ -101,6 +121,38 @@ namespace D3DXTex
     CCodec_D3DX_R16G16B16::CCodec_D3DX_R16G16B16(D3DX_BLT *pBlt)
         : CCodec(pBlt, 48, 1)
     {
+    }
+
+    CCodecYUV::CCodecYUV(D3DX_BLT *pBlt)
+        : CCodec(pBlt, 0, 1)
+    {
+        m_uMinX = m_uLeft & ~1u;
+        m_uMaxX = (m_uRight + 1) & ~1u;
+        m_uCache88 = 0;
+        m_uCache94 = 0;
+        m_uCache90 = 0;
+        m_uCache98 = 0;
+        m_uCacheSize = m_uMaxX - m_uMinX;
+        m_bDirty = 0;
+        m_bValid = 1;
+
+        m_pCache = new D3DXCOLOR[m_uCacheSize];
+        if (!m_pCache)
+            m_bValid = 0;
+
+        switch (pBlt->Format)
+        {
+        case 0x32595559: // D3DFMT_YUY2
+        case 0x47424752: // D3DFMT_R8G8_B8G8
+            m_uOffsetY = 0;
+            m_uOffsetUV = 8;
+            break;
+        case 0x59565955: // D3DFMT_UYVY
+        case 0x42475247: // D3DFMT_G8R8_G8B8
+            m_uOffsetY = 8;
+            m_uOffsetUV = 0;
+            break;
+        }
     }
 
     CCodecYUV::~CCodecYUV()
