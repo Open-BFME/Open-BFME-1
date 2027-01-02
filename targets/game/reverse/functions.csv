@@ -6662,7 +6662,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ??1CDCCache@@QAE@XZ,,0x009F6855,29,game/GameEngine/Source/Common/CDCCacheDestructor.cpp,matched,Open-BFME5 four-entry cache allocation destructor
 ??1CDManager@@UAE@XZ,,0x00101DB0,85,game/GameEngine/Source/Common/System/CDManager.cpp,matched,
 ??1CDManagerInterface@@UAE@XZ,,0x00101BA0,11,game/GameEngine/Source/Common/System/CDManager.cpp,matched,Open-BFME5 CDManagerInterface destructor C++ recovery
-??1CDataCollector@D3DXTex@@QAE@XZ,,0x00A2A918,43,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ??1CDownload@@QAE@XZ,,0x006268C0,23,game/GameEngine/Source/GameNetwork/DownloadManager.cpp,matched,
 ??1CFile@D3DXCore@@QAE@XZ,,0x00A3C875,11,game/GameEngine/Source/Common/D3DXCoreCFileDestructor.cpp,matched,reloc-derived;d3dx9-archive;conditional-close
 ??1CFragmentRegisterAllocator@D3DXShader@@QAE@XZ,,0x00A436B3,29,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cassembler.obj
@@ -23589,7 +23588,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Set_World_Identity@DX8Wrapper@@SAXXZ,,0x007C1570,187,game/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,matched,
 ?Set_Wrapping_Width@Render2DSentenceClass@@QAE_NM@Z,,0x006F45A0,39,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplayString.cpp,matched,
 ?Set_Z_Translation@Matrix3D@@QAEXM@Z,,0x000C8F00,10,game/GameEngine/Source/Common/Thing/Thing.cpp,matched,model=claude-opus-5-5;host=GreatFaram
-?Setup@CDataCollector@D3DXTex@@QAEJPBXK@Z,,0x00A27925,119,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cimage.obj
 ?SetupCPUEmFloatArrays@@YAXPAUInternalFPF@@00K@Z,,0x0087A300,170,game/Libraries/Source/Benchmark/emfloat.cpp,matched,BYTEmark SetupCPUEmFloatArrays body uses the retail random reset plus three Int32ToInternalFPF conversions and two DivideInternalFPF calls per array element
 ?SetupDependency@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8B9AA,129,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?SetupEpsilonArray@@YGXPBU_D3DXWELDEPSILONS@@QAU_D3DVERTEXELEMENT9@@QAMQAPBU2@@Z,,0x00A06AA7,226,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
@@ -173637,3 +173635,5 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z,,0x00A115FB,216,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z,,0x00A11503,248,game/Libraries/Source/D3DX9/CMeshStatusMethods2.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?ExchangeRow@D3DXShader@@YGXPAVCInstruction@1@I@Z,,0x00AB13F3,105,game/Libraries/Source/D3DX9/D3DXShaderHelpers.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+??1CDataCollector@D3DXTex@@QAE@XZ,,0x00A2A918,43,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Setup@CDataCollector@D3DXTex@@QAEJPBXK@Z,,0x00A27925,119,game/Libraries/Source/D3DX9/D3DXCollectorCodecNodeLeaves.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE

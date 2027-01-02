@@ -30,9 +30,16 @@ public:
     unsigned int m_cb;    // +0x0C
 
     ~CFile();
+    long Create(const void* pvData, int bUnicode);
 };
 
-class CBuffer;
+class CBuffer {
+public:
+    virtual void __stdcall QueryInterface();
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    static long __stdcall Create(unsigned long cb, CBuffer** ppBuffer);
+};
 
 } // namespace D3DXCore
 
@@ -49,8 +56,47 @@ public:
     unsigned long m_cbCache;       // +0x1C
     unsigned long m_cbWritten;     // +0x20
 
+    ~CDataCollector();
+    long Setup(const void* pvData, unsigned long uMode);
     long Flush();
 };
+
+CDataCollector::~CDataCollector() {
+    Flush();
+    D3DXCore::CBuffer* pBuffer = m_pBuffer;
+    if (pBuffer) {
+        pBuffer->Release();
+    }
+    if (m_pbCache) {
+        operator delete(m_pbCache);
+    }
+}
+
+long CDataCollector::Setup(const void* pvData, unsigned long uMode) {
+    long hr;
+    if (uMode == 0 || uMode == 1) {
+        m_pbCache = static_cast<unsigned char*>(operator new(0x10000));
+        if (!m_pbCache) {
+            return 0x8007000EL;
+        }
+        hr = Create(pvData, uMode == 1);
+        if (hr < 0) {
+            return hr;
+        }
+        m_uMode = 1;
+        return 0;
+    }
+    if (uMode == 2) {
+        hr = D3DXCore::CBuffer::Create(0x400, reinterpret_cast<D3DXCore::CBuffer**>(const_cast<void*>(pvData)));
+        if (hr < 0) {
+            return hr;
+        }
+        m_pBuffer = *reinterpret_cast<D3DXCore::CBuffer**>(const_cast<void*>(pvData));
+        m_uMode = 2;
+        return 0;
+    }
+    return 0x80004005L;
+}
 
 long CDataCollector::Flush() {
     unsigned long cbWritten;
