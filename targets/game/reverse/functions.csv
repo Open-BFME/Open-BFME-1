@@ -13705,7 +13705,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Error@CParse@D3DXShader@@IAAXPAUD3DXTOKEN@2@IPBDZZ,,0x00A7BB82,84,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Error@CParse@D3DXShader@@IAAXPBDZZ,,0x00A7BA54,302,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cparse.obj
 ?Error@CPreProcessor@D3DXShader@@IAAXPBDZZ,,0x00A3CE78,184,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpreprocessor.obj
-?Error@CProgram@D3DXShader@@IAAJPAVCNode@2@IPBDZZ,,0x00A6F819,131,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Error@CTErrors@D3DXShader@@QAAJPAUD3DXTOKEN@2@IPBDZZ,,0x00A40B7F,201,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\ctokenize.obj
 ?Error@RawFileClass@@UAEXHHPBD@Z,,0x009E6560,3,game/Libraries/Source/WWVegas/WWLib/RawFileClass_Handle_Error_Thunk.cpp,matched,vtable slot 18; three arguments popped and no body in the release build
 ?Error@ResourceFileClass@@UAEXHHPBD@Z,,0x006CF660,3,game/Libraries/Source/WWVegas/WWLib/rcfile.cpp,matched,icf-owner=?Scale@RenderObjClass@@UAEXMMM@Z
@@ -16831,7 +16830,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Read@RawFileClass@@UAEHPAXH@Z,,0x009E6760,205,game/Libraries/Source/WWVegas/WWLib/rawfile.cpp,matched,
 ?Read@UDP@@QAEHPAEIPAUsockaddr_in@@@Z,,0x00684630,136,game/GameEngine/Source/GameNetwork/udp.cpp,matched,
 ?ReadWriteInfo@CProgram@D3DXShader@@IAEJXZ,,0x00A6F182,709,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
-?ReadWriteInfo_CommitOrigin@CProgram@D3DXShader@@AAEJXZ,,0x00A6F0B9,201,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?Read_Blur_Time_Keyframes@ParticleEmitterDefClass@@MAE_NAAVChunkLoadClass@@@Z,,0x0098C8C0,218,game/Libraries/Source/WWVegas/WW3D2/ParticleEmitterDefClassKeyframeChunks.cpp,matched,Open-BFME5 clean C++ BFME bool emitter blur-time reader
 ?Read_Color_Keyframe@ParticleEmitterDefClass@@MAE_NAAVChunkLoadClass@@PAMPAVVector3@@@Z,,0x0098DF50,150,game/Libraries/Source/WWVegas/WW3D2/part_ldr.cpp,matched,
 ?Read_Extra_Info@ParticleEmitterDefClass@@MAE_NAAVChunkLoadClass@@@Z,,0x0098C9A0,67,game/Libraries/Source/WWVegas/WW3D2/ParticleEmitterDefClassLoadW3DBool.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/0098c9a0-bool-extra-info.md;model=gpt-6-astra;host=steamdeck
@@ -16923,7 +16921,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Release_Render_State@DX8Wrapper@@SAXXZ,,0x00903520,192,game/Libraries/Source/WWVegas/WW3D2/DX8WrapperReleaseRenderState.cpp,matched,Zero Hour dx8wrapper.h inline emitted out of line; BFME REF_PTR_RELEASE nulls inside the test; same body SortingRendererClass::Flush inlines;model=claude-opus-5-5
 ?Release_Resources@WideStringClass@@SAXXZ,,0x009E7120,1,game/Libraries/Source/WWVegas/WWLib/widestring.cpp,matched,icf-scan
 ?Remap@CD3DXSkinInfo@@UAGJKPAK@Z,,0x00A0B835,756,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
-?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cprogram.obj
 ?RemapConstants@CPSLegacyProgram@D3DXShader@@IAEJXZ,,0x00A8CDF1,1244,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
 ?RemapFaceNeighbors@@YGXIPAIPAK@Z,,0x00A04B15,51,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\createmesh.obj
 ?RemapInput@CPSLegacyProgram@D3DXShader@@IAEJPAPAVCInstruction@2@IIIIPAI@Z,,0x00A8A120,341,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\cpslegacyprogram.obj
@@ -173637,3 +173634,6 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ??0CPPInclude@D3DXShader@@QAE@XZ,,0x00A3CA58,51,game/Libraries/Source/D3DX9/CPPIncludeAndNodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Copy@CNodeArray@D3DXShader@@UAEPAV12@XZ,,0x00A69780,74,game/Libraries/Source/D3DX9/CPPIncludeAndNodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
 ?Copy@CNodeProgram@D3DXShader@@UAEPAV12@XZ,,0x00A695CF,86,game/Libraries/Source/D3DX9/CPPIncludeAndNodes.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?Error@CProgram@D3DXShader@@IAAJPAVCNode@2@IPBDZZ,,0x00A6F819,131,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?ReadWriteInfo_CommitOrigin@CProgram@D3DXShader@@AAEJXZ,,0x00A6F0B9,201,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
+?RemapArguments@CProgram@D3DXShader@@IAEJXZ,,0x00A6F721,222,game/Libraries/Source/D3DX9/CProgramBatch4.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-helium;host=REMOTEUSE
