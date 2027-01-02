@@ -1,9 +1,8 @@
 // cl: /Od
 // Open-BFME5 conversions.
 
-// Retail calls the jump at 0x0082ADA0, not operator new itself.
-extern "C" void *__cdecl bfmeMalloc1149(unsigned int n);
-#define bfmeMalloc1150 bfmeMalloc1149
+// STLport's own function, from dll_main.cpp. Retail calls its jump at 0x0082ADA0, not operator new itself.
+void *__cdecl __stlp_chunk_malloc(unsigned int n);
 
 extern "C" { unsigned int g_bfmeHeapSize1150; }
 extern "C" { char *g_bfmeHeapEnd1150; }
@@ -40,7 +39,7 @@ char *bfmeChunk1150(unsigned int size, int *nobjs)
 			*n4 = g_bfmeHeapCur1150;
 		}
 
-		g_bfmeHeapCur1150 = (char *)bfmeMalloc1150(n5);
+		g_bfmeHeapCur1150 = (char *)__stlp_chunk_malloc(n5);
 
 		if (g_bfmeHeapCur1150 == 0) {
 			unsigned int n2;
@@ -59,7 +58,7 @@ char *bfmeChunk1150(unsigned int size, int *nobjs)
 			}
 
 			g_bfmeHeapEnd1150 = 0;
-			g_bfmeHeapCur1150 = (char *)bfmeMalloc1150(n5);
+			g_bfmeHeapCur1150 = (char *)__stlp_chunk_malloc(n5);
 		}
 
 		g_bfmeHeapSize1150 += n5;
