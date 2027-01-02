@@ -5,7 +5,7 @@ extern "C" int lua_gettop(lua_State *state);
 extern "C" int lua_type(lua_State *state, int index);
 extern "C" double lua_tonumber(lua_State *state, int index);
 
-unsigned Rva00990030Lookup(lua_State *range, int index);
+extern "C" unsigned Rva00990030Lookup(lua_State *range, int index);
 
 class Object
 {

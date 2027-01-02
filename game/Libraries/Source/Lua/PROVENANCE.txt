@@ -62,13 +62,17 @@ change is marked at the point of change in the file itself as well as here.
     ltable.c     3   luaH_new takes and stores the caller's requested size
     ltable.h     2   luaH_new's declaration follows it
     lopcodes.h   2   OP_PUSHBOOL inserted after OP_POP
-    lbaselib.c       `print` and `tostring` are EA's, in luaB_print.cpp and
-                     luaB_tostring.c; the upstream static copies are removed
-                     (retail's base_funcs table points at EA's bodies)
+    lbaselib.c       `print` sends its text to the game's script debug output
+                     (0x002E5090, LuaScriptEngine.cpp) and not to stdout.
+                     `tostring` also takes EA's boolean (tag 6)
     ldo.c        1   parse_file reads with getc, not fgetc (MSVCR71 getc slot)
     lapi.c       2   the luaH_new call site; plus `bfmeGoUPC`, EA's sized
                      lua_newtable at 0x00990780 (identity_evidence/
-                     00990780-lua-sized-newtable.md; EA's name unwitnessed)
+                     00990780-lua-sized-newtable.md; EA's name unwitnessed),
+                     and three functions with no upstream counterpart:
+                     `Rva00990030Lookup`, `Rva00990210Lookup` and
+                     `lua_pushboolean` (identity_evidence/
+                     lua-library-ownership.md; EA's names unwitnessed)
     lstate.c     2   the luaH_new call site
     liolib.c         `setreturn`, `io_open`, `io_write`, `io_remove` and
                      `io_rename` use retail's fixed generic error tuple
@@ -76,8 +80,8 @@ change is marked at the point of change in the file itself as well as here.
                      `pushresult`; read_word reads with getc, not fgetc
                      (retail's slot is MSVCR71 getc). EA also replaces the
                      stdin-based `io_debug` with a game-console callback in
-                     luaB_debug.cpp. This is a BFME-specific reconstruction
-                     claim, not a claim about upstream Lua.
+                     the game's LuaScriptEngine.cpp. This is a BFME-specific
+                     reconstruction claim, not a claim about upstream Lua.
                      File opens and numeric output are upstream's fopen and
                      fprintf: the slots retail calls through are MSVCR71's
                      (an earlier "bfmeFopenVIF"/"bfmeLogSF" import was a

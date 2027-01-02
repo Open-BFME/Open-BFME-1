@@ -115,11 +115,10 @@ COMPONENTS = {
         "include": ["game/Libraries/Source/Lua"],
         # name -> why the driver defines it (reported as a TEST DOUBLE, never as resolved)
         "doubles": {
-            "?Rva002E5090ScriptLogMessage@@YAXPBD@Z": "luaB_print's game logger (0x002E5090); its body is game "
-                                                      "code outside the library, so the driver records the "
-                                                      "text instead",
-            "?bfmeNotify2_574@@YAHPAX0@Z": "io_debug's game-console helper; retail's body is only "
-                                           "the gen_asm dump ?d_002e5390, so the driver records the call",
+            "_Rva002E5090ScriptLogMessage": "print()'s game logger (0x002E5090, LuaScriptEngine.cpp); "
+                                            "game code, so the driver records the text instead",
+            "_io_debug": "the game's debug() callback (0x002E55A0, LuaScriptEngine.cpp), named by liolib.c's "
+                         "function table; the driver's is empty and no check calls it",
         },
     },
 }

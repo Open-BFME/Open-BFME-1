@@ -62,7 +62,7 @@ struct Rva002E32A0IdOwner
 };
 
 Rva002E32A0AsciiString Rva002E32A0ObjectIdAsStr(const Rva002E32A0IdOwner *p);
-unsigned int Rva00990030Lookup(lua_State *range, int index) throw();
+extern "C" unsigned int Rva00990030Lookup(lua_State *range, int index) throw();
 
 class Object;
 

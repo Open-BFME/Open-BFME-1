@@ -3,7 +3,7 @@
 
 struct lua_State;
 
-unsigned Rva00990030Lookup(lua_State *, int);
+extern "C" unsigned Rva00990030Lookup(lua_State *, int);
 extern "C" const char *lua_tostring(lua_State *, int);
 
 #include "../../../Include/Common/NameKeyType.h"
@@ -23,7 +23,7 @@ extern NameKeyGenerator *TheNameKeyGenerator;
 
 NameKeyType NAMEKEY(const char *name);
 
-extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
+extern "C" void Rva002E5090ScriptLogMessage(const char *message);
 int bfmeNotify2_574(void *state, void *parameter);
 extern "C" int io_debug(lua_State *state);
 
@@ -119,7 +119,7 @@ int ObjectSpy(lua_State *state)
 	}
 
 debugMode:
-	__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(
+	Rva002E5090ScriptLogMessage(
 		"\nEntering LUA debug mode.  Type ? for help, 'cont' to exit debug mode\n");
 	bfmeNotify2_574(state, 0);
 	return 0;

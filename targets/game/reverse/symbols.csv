@@ -14074,8 +14074,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?Rva00959410Dispatch@@3URva00959410Ptr@@A,0x0134B280,Open-BFME7 retail REL32 target (ILT thunk) the body at 0x00959410 calls; autopin
 ?Rva00964150@BFMEVertexFVFInfo@@QAEXII@Z,0x00964150,identity-evidence=targets/game/reverse/identity_evidence/00964150-BFMEVertexFVFInfo.md; FVF layout initializer; EA member spelling unproven
 ?Rva0096CF60ClearPassBit@MeshMatDescClass@@QAEXXZ,0x0096CF60,MeshMatDescClass member called by MeshModelClass::post_process 0x0096E750 on DefMatDesc and AlternateMatDesc; clears bit 0x100000 on the description and each pass entry
-?Rva00990030Lookup@@YAIPAUlua_State@@H@Z,0x00990030,"Reviewed Lua stack16B value slots, State top0/base10 and cdecl index argument; corrected typed lua_State* alias for existing extraction helper"
-?Rva00990210Lookup@@YAIPAUlua_State@@H@Z,0x00990210,"Reviewed Lua stack16B value slots, State top0/base10 and cdecl index argument; corrected typed lua_State* alias for existing extraction helper"
 ?Rva009A1990Target@@YAXXZ,0x009A1990,audio hashtable callable alias for matched 0x009A1990 STLP alloc-proxy init (GameAudio.cpp); 0x009A1C70 zeroes head words then passes key reference on stack with subobject this+8 in ECX
 ?Rva009A4E50Configure@@YAXPAXIH@Z,0x009A4E50,Address-derived configuration switch; caller 009A89C0 at 009A89D5 passes context and selector 1 and value; callee reads all three cdecl stack args and dispatches selector
 ?Rva009A7030@@YAXXZ,0x009A7030,codec spread-table slot filler (generic tier); no ghidra boundary or identity yet
@@ -77404,7 +77402,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeCheckFH@BfmeCheckFH@@QAEDPAX@Z,0x0003E80B,pin
 ?bfmeCheckGK@BfmeMgrGK@@QAEDPAVBfmeObjGK@@HH@Z,0x000481FD,pin check for BfmeConv2065
 ?bfmeCheckJX@@YAHPAUCodecState@@@Z,0x009A89C0,pin check for BfmeConv2080
-?bfmeCheckStrVHR@@YAPBDPAUBfmeLuaVHR@@HPAI@Z,0x0099A840,pin
 ?bfmeCheckXR@BfmeOwnerXR@@QAE_NPAX@Z,0x00040390,pin
 ?bfmeCheckYX@BFMEActionManager@@QAE_NPAVBfmeObjYX@@PAVBfmeThingYX@@H@Z,0x000338D4,Open-BFME5 ILT action check the 0x002C9A70 apply calls
 ?bfmeCheckZE@@YADXZ,0x0001808E
@@ -79343,11 +79340,7 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmePushHeap00473D60@@YAXPAURva004748F0Element@@HHU1@URva004748F0Compare@@@Z,0x00049657,STLport push_heap thunk called by the 16-byte adjust_heap at 0x00474330
 ?bfmePushHeap005300E0@@YAXPAUS4SortElem12@@HHU1@PAX@Z,0x000058AD,address-derived push-heap callee of bfmeAdjustHeap005300E0; target read from the REL32 at its call site
 ?bfmePushHeapVOU@@YAXPAUBfmeElemVOU@@HHU1@PAX@Z,0x009CCF60,out-of-line push_heap callee of bfmeAdjustHeapVOU at 0x009CD1E0
-?bfmePushNilVHR@@YAXPAUBfmeLuaVHR@@@Z,0x009903B0,pin
-?bfmePushNumVHR@@YAXPAUBfmeLuaVHR@@N@Z,0x00990410,pin
 ?bfmePushQI@BfmeThingQI@@QAEXE@Z,0x0003BC23,pin
-?bfmePushStrVHR@@YAXPAUBfmeLuaVHR@@PBD@Z,0x00990480,pin
-?bfmePushUserVHR@@YAXPAUBfmeLuaVHR@@PAXH@Z,0x009904F0,pin
 ?bfmePushVJU@BfmeStackVJU@@QAEXXZ,0x008D2C80,pin
 ?bfmePushXS@AssetManagerImpl@@QAEXXZ,0x008D2C80
 ?bfmePut1242@BfmeN1242@@QAEXHPAVBfmeE1242@@@Z,0x008B84C0,pin
@@ -79953,7 +79946,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeSetTMC@BfmeBoxTMC@@QAEXHHHH@Z,0x000297C6,pin
 ?bfmeSetTQ@BfmeStrTQ@@QAEXABV1@@Z,0x00887C90,pin set for AudioEventTQ_bfmeSetNameTQ
 ?bfmeSetTexVHA@@YAXIAAPAVBfmeTexVHA@@@Z,0x00905AC0,pin
-?bfmeSetTopVIF@@YAXPAUBfmeLuaVHR@@H@Z,0x0098FDE0,pin
 ?bfmeSetTwoCAC@BfmePairCAC@@QAEXHH@Z,0x00046B00,pin
 ?bfmeSetUND@BfmeStrUND@@QAEXPBD@Z,0x00887C90,pin
 ?bfmeSetUPA@BfmeStrUPA@@QAEXPBD@Z,0x00887B60,pin
@@ -80372,7 +80364,6 @@ _SocketNtohl,0x007FFAD0,Y2 lane: the 32-bit byte swap already ledgered under thi
 ?bfmeThrowV56@BfmeStrV56@@QAEXXZ,0x000132CD,Open-BFME5 length-error pin for 0x00831A80
 ?bfmeTickAAW@BfmeHostAAW@@QAEXXZ,0x0004ACC8,Open-BFME5 ILT pre-step the 0x006FD3C0 update calls first
 ?bfmeToCellETD@BfmeGridETD@@QAEXPAVBfmePosETD@@PAUBfmePairETD@@@Z,0x000171E8,pin
-?bfmeToUserVIF@@YAPAXPAUBfmeLuaVHR@@H@Z,0x00990330,pin
 ?bfmeToggle997@Drawable@@QAEXXZ,0x000200D1,pin
 ?bfmeTopZJ@BfmeHostZJ@@QAEPAVBfmeTargetZJ@@XZ,0x0000DE9F
 ?bfmeTouch1176@BfmeW1176@@QAEXXZ,0x0003336B,pin
@@ -90613,7 +90604,6 @@ _luaV_tostring,0x00997200,vendored=lua-4.0.1
 _luaX_lex,0x009A0B60,Open-BFME5 BFME Lua lexer body
 _luaX_setinput,0x0099FEF0,additive pin for _luaY_parser call resolution
 _luaY_parser,0x0099D380,vendored=lua-4.0.1
-_lua_pushboolean,0x009903E0,BFME Lua boolean extension; API shape and tag-6 body proven by LuaScriptEngine callbacks
 _lua_pushcclosure,0x009904E0,vendored=lua-4.0.1
 _malloc,0x009F6C34,retail malloc import the pooled operator new glue calls (slot 0x0135944C)
 _markall,0x0099A170,vendored=lua-4.0.1

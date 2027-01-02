@@ -13,22 +13,16 @@ extern "C" {
    (retail ILT 0x0003EBAD -> 0x002E5090, game code outside the library).
    This one records what print() sends it. */
 static char logged[1024];
-void Rva002E5090ScriptLogMessage(const char *message)
+extern "C" void Rva002E5090ScriptLogMessage(const char *message)
 {
     if (strlen(logged) + strlen(message) < sizeof logged)
         strcat(logged, message);
 }
 
-/* TEST DOUBLE: EA's io_debug delegates to the game's console helper.  Retail
-   ILT 0x0000630C reaches the 0x002E5390 body. */
-static int debug_calls;
-static void *debug_state;
-static void *debug_parameter;
-int bfmeNotify2_574(void *state, void *parameter)
+/* TEST DOUBLE: liolib.c's function table names io_debug, which is the game's
+   (LuaScriptEngine.cpp).  This only lets the library link; no check calls it. */
+extern "C" int io_debug(lua_State *)
 {
-    debug_calls++;
-    debug_state = state;
-    debug_parameter = parameter;
     return 0;
 }
 
@@ -75,11 +69,6 @@ int main(void)
     lua_strlibopen(L);
     lua_mathlibopen(L);
     lua_iolibopen(L);
-
-    run(L, "debug()", "EA debug callback");
-    check(debug_calls == 1 && debug_state == L && debug_parameter == 0,
-        "debug delegates to the game console helper");
-    logged[0] = '\0';
 
     run(L, "x = 1 + 2 * 3 - 8 / 4", "arithmetic");
     check(number(L, "x") == 5.0, "arithmetic result");

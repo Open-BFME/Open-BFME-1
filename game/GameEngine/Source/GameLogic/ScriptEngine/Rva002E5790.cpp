@@ -8,7 +8,6 @@
 
 class Object;
 struct lua_State;
-struct BfmeQ1039;
 struct Rva002E32A0IdOwner;
 
 extern "C" void lua_pushnumber(lua_State *, double);
@@ -19,13 +18,12 @@ extern "C" void lua_call(lua_State *state, int arguments, int results);
 extern "C" void lua_settop(lua_State *state, int index);
 
 void *g_activeObj12F0610 = 0;		// 0x012F0610
-extern void bfmeGo1039E(BfmeQ1039 *q, int value);
+extern "C" void lua_pushboolean(lua_State *state, int value);
 // Retail calls ILT 0x0003EBAD (body 0x002E5090) here.
-extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")() throw(...);
+extern "C" void Rva002E5090ScriptLogMessage(const char *message) throw(...);
 static __forceinline void bfmePrintTGD(const char *message)
 {
-    typedef void (__cdecl *Function)(const char *);
-    reinterpret_cast<Function>(&__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z"))(message);
+    Rva002E5090ScriptLogMessage(message);
 }
 
 class SortedStrings2E1F80
@@ -129,7 +127,7 @@ void Rva002E5790Call::dispatch(void **recordSlot, Object *object,
         case 2:
         {
             bool flag = *(bool *)(argument + 12);
-            bfmeGo1039E((BfmeQ1039 *)field_08,
+            lua_pushboolean((lua_State *)field_08,
                 flag != 0);
             ++argumentCount;
             break;

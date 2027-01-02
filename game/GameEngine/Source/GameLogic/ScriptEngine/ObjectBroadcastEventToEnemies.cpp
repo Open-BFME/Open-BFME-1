@@ -20,7 +20,7 @@ extern "C" int lua_type(lua_State *, int);
 extern "C" const char *lua_tostring(lua_State *, int);
 extern "C" double lua_tonumber(lua_State *, int);
 
-unsigned Rva00990030Lookup(lua_State *, int);
+extern "C" unsigned Rva00990030Lookup(lua_State *, int);
 
 class Player;
 

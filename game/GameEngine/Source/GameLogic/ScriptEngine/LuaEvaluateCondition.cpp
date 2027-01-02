@@ -48,8 +48,7 @@ extern "C" double lua_tonumber(lua_State *state, int index);
 extern "C" int lua_isstring(lua_State *state, int index);
 extern "C" int lua_type(lua_State *state, int index);
 
-struct BfmeQ1039;
-void bfmeGo1039E(BfmeQ1039 *queue, int value);
+extern "C" void lua_pushboolean(lua_State *state, int value);
 
 #include "../../../../Libraries/Source/math/MathCoord3D.h"
 
@@ -221,6 +220,6 @@ int EvaluateCondition(lua_State *state)
 
 	bool result = TheScriptConditions->evaluateCondition(condition);
 	delete condition;
-	bfmeGo1039E((BfmeQ1039 *)state, result ? 1 : 0);
+	lua_pushboolean(state, result ? 1 : 0);
 	return 1;
 }

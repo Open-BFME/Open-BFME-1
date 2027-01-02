@@ -18656,7 +18656,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva002E4FA0Noop@@YAXXZ,,0x002E4FA0,1,game/GameEngine/Source/Common/Rva002E3F90Noop.cpp,matched,address-derived no-op; carved ret+int3 boundary; no named owner
 ?Rva002E4FB0Noop@@YAXXZ,,0x002E4FB0,1,game/GameEngine/Source/Common/Rva002E3F90Noop.cpp,matched,Carved boundary contains only ret before int3 padding; no semantic owner is proven so the address-derived name preserves identity
 ?Rva002E4FC0Noop@@YAXXZ,,0x002E4FC0,1,game/GameEngine/Source/Common/Rva002E4FC0Noop.cpp,matched,carved one-byte ret; address-derived identity; boundary ends before int3 padding
-?Rva002E5090ScriptLogMessage@@YAXPBD@Z,,0x002E5090,232,game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5090ScriptLogMessage.cpp,matched,Address-derived logger identity from decoded Lua callers and AppendDebugMessage; visible inline noinline reverseFind preserves cached buffer; identity-evidence=targets/game/reverse/identity_evidence/002e5090-visible-reverse-find.md;model=gpt-6.1-sol;host=fleet
 ?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z,,0x002E51C0,363,game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E51C0LuaErrorFrame.cpp,matched,target_size corrected from 331 to 363: compiled symbol 363 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
 ?Rva002E5710Noop@@YAXXZ,,0x002E5710,1,game/GameEngine/Source/Common/Rva002E5730Noop.cpp,matched,carved ret-only body with one generated thunk caller; adjacent address-derived no-op bodies share the source file
 ?Rva002E5720Noop@@YAXXZ,,0x002E5720,1,game/GameEngine/Source/Common/Rva002E5730Noop.cpp,matched,carved one-byte ret; no semantic identity evidence; address-derived name preserves the retail address
@@ -21400,8 +21399,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?Rva009728E0Noop@@YAXXZ,,0x009728E0,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D3EA94; address-derived name;model=claude-opus
 ?Rva009728F0Noop@@YAXXZ,,0x009728F0,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D3EA98; address-derived name;model=claude-opus
 ?Rva00972900Noop@@YAXXZ,,0x00972900,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; data ref 0x00D3EA9C; address-derived name;model=claude-opus
-?Rva00990030Lookup@@YAIPAUlua_State@@H@Z,,0x00990030,52,game/GameEngine/Source/Common/Rva00990030RecordLookup.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00990030-LuaState-record-lookup.md;address-derived Lua state 16-byte record lookup with type-four value extraction;identity-evidence=targets/game/reverse/identity_evidence/00990030-LuaState-record-lookup.md;model=gpt-6.1-sol;host=fleet
-?Rva00990210Lookup@@YAIPAUlua_State@@H@Z,,0x00990210,62,game/GameEngine/Source/Common/Rva00990210RecordLookup.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/00990210-LuaState-record-lookup.md;address-derived Lua state 16-byte record lookup with type-one and type-six result handling;model=gpt-6.1-sol;host=fleet
 ?Rva009A1730Noop@@YAXXZ,,0x009A1730,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ?Rva009A1780Noop@@YAXXZ,,0x009A1780,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
 ?Rva009A18D0Noop@@YAXXZ,,0x009A18D0,1,game/GameEngine/Source/Common/UnclaimedNoops.cpp,matched,one-byte ret; int3 pad before 16-aligned start; ret then int3 pad; no refs; address-derived name;model=claude-opus
@@ -28275,7 +28272,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeGo1038E@@YGHH@Z,,0x00363690,30,game/GameEngine/Source/Common/BfmeConv1038.cpp,matched,
 ?bfmeGo1038F@@YAXXZ,,0x00892040,53,game/GameEngine/Source/Common/BfmeConv1038.cpp,matched,
 ?bfmeGo1038I@BfmeI1038@@QAEXXZ,,0x00589290,44,game/GameEngine/Source/Common/BfmeConv1038.cpp,matched,
-?bfmeGo1039E@@YAXPAUBfmeQ1039@@H@Z,,0x009903E0,45,game/GameEngine/Source/Common/BfmeConv1039.cpp,matched,
 ?bfmeGo1040A@BfmeA1040@@QAEPAXI@Z,,0x008BD500,44,game/GameEngine/Source/Common/BfmeConv1040.cpp,matched,
 ?bfmeGo1040B@@YAXPAUBfmeS1040@@H@Z,,0x009A6750,45,game/GameEngine/Source/Common/BfmeConv1040.cpp,matched,
 ?bfmeGo1040C@BfmeC1040@@QAEHXZ,,0x004B5BC0,46,game/GameEngine/Source/Common/BfmeConv1040.cpp,matched,
@@ -29940,7 +29936,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?bfmeOpenHomePage@BfmeAptScreenOnlineLogin@@QAEXPBD@Z,,0x0054CF80,202,game/GameEngine/Source/GameClient/GUI/OnlineLoginOpenLinks.cpp,matched,OnlineLogin opens localized LOTR home URL then minimizes current thread window
 ?bfmeOpenLadderPage@BfmeAptScreenOnlineHome@@QAEXPBD@Z,,0x005463D0,169,game/GameEngine/Source/GameClient/GUI/OnlineHomeOpenLadder.cpp,matched,OnlineHome opens localized LOTR ladder URL then minimizes current thread window
 ?bfmeOpenTermsPage@BfmeAptScreenOnlineLogin@@QAEXPBD@Z,,0x0054D080,202,game/GameEngine/Source/GameClient/GUI/OnlineLoginOpenLinks.cpp,matched,OnlineLogin opens localized LOTR terms URL then minimizes current thread window
-?bfmeOpenVIF@@YAHPAUBfmeLuaVHR@@@Z,,0x00993330,133,game/GameEngine/Source/Common/BfmeConv1373.cpp,matched,
 ?bfmeOpenZO@BfmeChunkZO@@QAEXPADG@Z,,0x0003A256,5,game/GameEngine/Source/Common/System/Rva0003A256DataChunkOutputThunk.cpp,matched,route=0x001041F0; 23 writer callers and the BfmeChunkZO pin identify the DataChunkOutput::openDataChunk ILT
 ?bfmeOptionsYV@@YGXH@Z,,0x0058EED0,227,game/GameEngine/Source/Common/BfmeOptionsDispatchYV.cpp,matched,Open-BFME5 observer-mode options command dispatch
 ?bfmeOrWith@BfmeBitsMA@@QAEXPBV1@@Z,,0x001C0370,77,game/GameEngine/Source/Common/Bfme5NinetySeven.cpp,matched,
@@ -134900,7 +134895,6 @@ _io_appendto,,0x00993510,70,game/Libraries/Source/Lua/liolib.c,matched,vendored=
 _io_clock,,0x00993ED0,44,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _io_close,,0x009931C0,227,game/Libraries/Source/Lua/liolib.c,matched,Lua 4.0.1 io_close body identified by closed-file errors and closefile registration
 _io_date,,0x00993F00,135,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
-_io_debug,,0x002E55A0,26,game/Libraries/Source/Lua/luaB_debug.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/002e55a0-io-debug.md;Lua iolib debug registration table and component relocation prove callback identity and void(lua_State*) implementation ABI;model=gpt-6.1-sol
 _io_execute,,0x00993D70,54,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _io_exit,,0x00994000,40,game/Libraries/Source/Lua/liolib.c,matched,vendored=lua-4.0.1
 _io_flush,,0x00993CA0,194,game/Libraries/Source/Lua/liolib.c,matched,ret at +0xc1 then int3; BFME fixed generic error tuple matches adjoining io_seek;model=openai-codex/gpt-6-sol
@@ -134948,7 +134942,6 @@ _luaB_gettagmethod,,0x00994A30,99,game/Libraries/Source/Lua/lbaselib.c,matched,v
 _luaB_globals,,0x009948E0,61,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_newtag,,0x00994860,41,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_next,,0x00994B50,61,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
-_luaB_print,,0x009945A0,155,game/Libraries/Source/Lua/luaB_print.cpp,matched,Lua tostring print loop through BFME logger
 _luaB_rawget,,0x00994920,41,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _luaB_rawset,,0x00994950,49,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _luaB_setglobal,,0x00994790,37,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
@@ -134958,7 +134951,6 @@ _luaB_sort,,0x00995730,80,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=
 _luaB_tag,,0x009947E0,53,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_tinsert,,0x00995120,170,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_tonumber,,0x00994640,289,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
-_luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/luaB_tostring.c,matched,target_size corrected from 75 to 284: compiled symbol 284 B byte-equals retail over the whole extent with relocation slots masked (build/tail_check.py 2026-09-23); walk ends at ret plus int3 padding; start unchanged
 _luaB_tremove,,0x009951D0,186,game/Libraries/Source/Lua/lbaselib.c,matched,vendored=lua-4.0.1
 _luaB_type,,0x00994B20,45,game/Libraries/Source/Lua/lbaselib.c,matched,pristine Lua 4.0.1 upstream source; located by masked-body search
 _luaC_checkGC,,0x0099A310,22,game/Libraries/Source/Lua/lgc.c,matched,vendored=lua-4.0.1
@@ -166776,7 +166768,6 @@ _Rva0018A0F0Predicate,,0x0018A0F0,118,game/GameEngine/Source/GameLogic/AI/Rva001
 ?Rva00C70B80Empty@@YAXXZ,,0x00C70B80,1,game/GameEngine/Source/Common/Rva004C5480EmptyBodies.cpp,matched,unclaimed lone ret body after int3; start referenced from data or a code immediate; address-derived name;model=claude-opus-5-5;host=vm
 ?Rva00C70B90Empty@@YAXXZ,,0x00C70B90,1,game/GameEngine/Source/Common/Rva004C5480EmptyBodies.cpp,matched,unclaimed lone ret body after int3; start referenced from data or a code immediate; address-derived name;model=claude-opus-5-5;host=vm
 ?Rva00C6C700Initialize@@YAXXZ,,0x00C6C700,12,game/GameEngine/Source/Common/StaticInit/Rva00883CF0AtexitInitializers.cpp,matched,dynamic initializer: push teardown 0x00C70B80 (empty); call _atexit; unclaimed gap with data-referenced start;model=claude-opus-5-5;host=vm
-?Rva00C6FE40Teardown@@YAXXZ,,0x00C6FE40,10,game/GameEngine/Source/GameLogic/ScriptEngine/Rva002E5090ScriptLogMessage.cpp,matched,object-symbol=_$E2;atexit teardown of the function-static message 0x012F0618 that Rva002E5090ScriptLogMessage registers (push 0x0106FE40); jmp to the out-of-line string dtor ILT 0x0000D828;model=claude-opus-5-5;host=vm
 ?Rva00C6FE20Teardown@@YAXXZ,,0x00C6FE20,10,game/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate_update.cpp,matched,object-symbol=_$E4;atexit teardown (mov ecx global; jmp dtor) of a static its owning TU defines; unclaimed gap registered by push from the TU body;model=claude-opus-5-5;host=vm
 ?Rva00C6FE30Teardown@@YAXXZ,,0x00C6FE30,10,game/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate_update.cpp,matched,object-symbol=_$E5;atexit teardown (mov ecx global; jmp dtor) of a static its owning TU defines; unclaimed gap registered by push from the TU body;model=claude-opus-5-5;host=vm
 ?Rva00C70990Teardown@@YAXXZ,,0x00C70990,10,game/GameEngineDevice/Source/W3DDevice/GameClient/W3DLivingWorld.cpp,matched,object-symbol=_$E5;atexit teardown (mov ecx global; jmp dtor) of a static its owning TU defines; unclaimed gap registered by push from the TU body;model=claude-opus-5-5;host=vm
@@ -173637,3 +173628,12 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?jpeg_finish_compress@D3DX@@YGXPAUjpeg_compress_struct@1@@Z,,0x00A61A40,215,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_write_marker@D3DX@@YGXPAUjpeg_compress_struct@1@HPBEI@Z,,0x00A61B20,114,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_write_m_header@D3DX@@YGXPAUjpeg_compress_struct@1@HI@Z,,0x00A61BA0,75,game/Libraries/Source/D3DX9/D3DXJpegCompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+_io_debug,,0x002E55A0,26,game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/002e55a0-io-debug.md;home and callback identity proven there;model=claude-opus-5-6;host=ubuntu24
+_Rva002E5090ScriptLogMessage,,0x002E5090,232,game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;script debug output; EA name unknown;model=claude-opus-5-6;host=ubuntu24
+_Rva00990030Lookup,,0x00990030,52,game/Libraries/Source/Lua/lapi.c,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;table word 0x0C by stack index; EA name unknown;model=claude-opus-5-6;host=ubuntu24
+_Rva00990210Lookup,,0x00990210,62,game/Libraries/Source/Lua/lapi.c,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;truth of a value by stack index; EA name unknown;model=claude-opus-5-6;host=ubuntu24
+_lua_pushboolean,,0x009903E0,45,game/Libraries/Source/Lua/lapi.c,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;EA boolean push;model=claude-opus-5-6;host=ubuntu24
+_io_open,,0x00993330,133,game/Libraries/Source/Lua/liolib.c,matched,identity-correction=targets/game/reverse/identity_evidence/lua-library-ownership.md;openfile entry of the io table;model=claude-opus-5-6;host=ubuntu24
+_luaB_print,,0x009945A0,155,game/Libraries/Source/Lua/lbaselib.c,matched,Lua tostring print loop through BFME logger;model=claude-opus-5-6;host=ubuntu24
+?Rva00C6FE40Teardown@@YAXXZ,,0x00C6FE40,10,game/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp,matched,object-symbol=_$E2;atexit teardown of the function-static message in the logger 0x002E5090;model=claude-opus-5-6;host=ubuntu24
+_luaB_tostring,,0x00994E40,284,game/Libraries/Source/Lua/lbaselib.c,matched,Lua tostring with EA boolean tag 6;model=claude-opus-5-6;host=ubuntu24

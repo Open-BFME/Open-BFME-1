@@ -1,6 +1,6 @@
 
 extern void *g_activeObj12F0610;
-extern "C" void __identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")(const char *message);
+extern "C" void Rva002E5090ScriptLogMessage(const char *message);
 extern "C" void __identifier("?Rva002E51C0LuaErrorFrame@@YAXPAUlua_State@@PAUlua_Debug@@@Z")() throw(...);
 static __forceinline void __cdecl bfmeNotify1_574(void *obj, void *param)
 {
@@ -13,7 +13,7 @@ void __cdecl bfmeHandleDeactivation574(void *obj, void *param)
 {
 	if (g_activeObj12F0610 == obj) {
 		g_activeObj12F0610 = 0;
-		__identifier("?Rva002E5090ScriptLogMessage@@YAXPBD@Z")("Step to ");
+		Rva002E5090ScriptLogMessage("Step to ");
 		bfmeNotify1_574(obj, param);
 		bfmeNotify2_574(obj, param);
 	}
