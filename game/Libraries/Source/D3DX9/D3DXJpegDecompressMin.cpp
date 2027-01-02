@@ -370,4 +370,36 @@ int __stdcall jpeg_finish_decompress(jpeg_decompress_struct* cinfo)
     return 1;
 }
 
+int __stdcall jpeg_read_header(jpeg_decompress_struct* cinfo, int require_image)
+{
+    int retcode;
+
+    if (cinfo->global_state != DSTATE_START &&
+        cinfo->global_state != DSTATE_INHEADER) {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+    }
+
+    retcode = jpeg_consume_input(cinfo);
+
+    switch (retcode) {
+    case JPEG_REACHED_SOS:
+        retcode = JPEG_HEADER_OK;
+        break;
+    case JPEG_REACHED_EOI:
+        if (require_image) {
+            cinfo->err->msg_code = JERR_NO_IMAGE;
+            (*cinfo->err->error_exit)((jpeg_common_struct*)cinfo);
+        }
+        jpeg_abort((jpeg_common_struct*)cinfo);
+        retcode = JPEG_HEADER_TABLES_ONLY;
+        break;
+    case JPEG_SUSPENDED:
+        break;
+    }
+
+    return retcode;
+}
+
 } // namespace D3DX

@@ -119379,7 +119379,6 @@ $L314,,0x00C1FC1D,24,game/GameEngine/Source/Common/Rva00C1FC1DVecDtor.cpp,matche
 ?jpeg_make_d_derived_tbl@D3DX@@YGXPAUjpeg_decompress_struct@1@HHPAPAUd_derived_tbl@1@@Z,,0x00AC2E40,707,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdhuff.obj
 ?jpeg_new_colormap@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00AA9840,104,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmaster.obj
 ?jpeg_open_backing_store@D3DX@@YGXPAUjpeg_common_struct@1@PAUbacking_store_struct@1@J@Z,,0x00AC8120,80,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jmemansi.obj
-?jpeg_read_header@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A5FB30,97,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdapimin.obj
 ?jpeg_resync_to_restart@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A61390,242,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
 ?jpeg_save_markers@D3DX@@YGXPAUjpeg_decompress_struct@1@HI@Z,,0x00A61540,211,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
 ?jpeg_save_markers_all@D3DX@@YGXPAUjpeg_decompress_struct@1@HIP6GH0@Z@Z,,0x00A61620,210,inputs/vendor/d3dx9/d3dx9.lib,matched,vendored=d3dx9-summer2003;member=obj\i386\jdmarker.obj
@@ -173637,3 +173636,4 @@ _d3dx__tr_flush_block@16,,0x00ACF491,439,game/Libraries/Source/D3DX9/D3DXTrees.c
 ?default_decompress_parms@D3DX@@YGXPAUjpeg_decompress_struct@1@@Z,,0x00A5F7B0,359,game/Libraries/Source/D3DX9/D3DXJpegDecompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;internal ESI helper paired with jpeg_consume_input;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_consume_input@D3DX@@YGHPAUjpeg_decompress_struct@1@@Z,,0x00A5F920,175,game/Libraries/Source/D3DX9/D3DXJpegDecompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;calls internal ESI helper default_decompress_parms;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
 ?jpeg_finish_decompress@D3DX@@YGHPAUjpeg_decompress_struct@1@@Z,,0x00A5FA70,182,game/Libraries/Source/D3DX9/D3DXJpegDecompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
+?jpeg_read_header@D3DX@@YGHPAUjpeg_decompress_struct@1@H@Z,,0x00A5FB30,97,game/Libraries/Source/D3DX9/D3DXJpegDecompressMin.cpp,matched,vendored=d3dx9-summer2003;reconstructed in C++;model=gemini-4-neon-xhigh;host=DESKTOP-FRRB99S
